@@ -150,3 +150,29 @@ class PositionTests(TestCase):
             j = probe.job(arm)
             self.assertIn(trial.marker(arm, "short"), j.requires)
             self.assertEqual(j.command[-2:], ("rule_depth_patch.py", arm))
+
+
+class MatchedFileTests(TestCase):
+    def test_control_versus_tested_file(self):
+        import rule_depth_report as report
+
+        groups = [{0, 1}, {2, 3}, {4, 5}]
+        rows = report.grouped_comparisons(
+            {
+                ("repair", "base"): {1, 2},
+                ("paired", "base"): {2, 3, 4},
+                ("paired", "conditional"): {1},
+            },
+            {1, 2, 4},
+            groups,
+        )
+        self.assertEqual(
+            [x for x in rows if x.startswith("| base |")],
+            [
+                "| base | paired | repair | All | 2 | 3 | 2 | 1 | 2 | 1 | 0 | 1.0000 |",
+                "| base | paired | repair | Teacher | 2 | 2 | 1 | 1 | 1 | 1 | 1 | 1.0000 |",
+            ],
+        )
+        self.assertEqual(
+            report.grouped_comparisons({("paired", "base"): {1}}, set(), groups), []
+        )

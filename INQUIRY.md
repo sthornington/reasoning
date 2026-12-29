@@ -1,12 +1,12 @@
 # Can the student conserve reasoning and tool use?
 
-On fresh puzzles a 159,844-byte adapter raised the 2.39B student from 10 to 22 of 72 pairs after work. With immediate answers the score rose from 12 to 25. The new method lost six earlier successes after work and seven in the immediate comparison. All puzzles use one logic generator.
+On fresh puzzles a 159,844-byte adapter raised the 2.39B student from 10 to 22 of 72 pairs after work. With immediate answers the score rose from 12 to 25. The new method lost six earlier successes after work and seven in the immediate comparison. On this one puzzle generator, the 120B teacher solved 58 of 72 after work. The adapter kept 19 of those 58, up from eight. It missed 39.
 
 **We exported a 1.62B student.** Removing ten blocks cut file size by 29.1%. The [one-matrix repair](INQUIRY.md#what-happened-when-we-removed-ten-blocks) reduced the average error in the missing activation update by 67% on 22 held-out calibration prompts. On six logic pairs, the error on the change between instructions was much larger. A [second repair](INQUIRY.md#what-did-the-average-error-miss) brought that error down from 87.5% to 63.0%. Generated answers, tool use, memory and speed still need separate tests.
 
 [What repeated with the local adapter?](INQUIRY.md#what-repeated-with-the-local-adapter) · [Which prediction failed?](INQUIRY.md#did-the-recovery-prediction-hold) · [Can we protect tool requests?](INQUIRY.md#when-should-the-adapter-stay-off) · [How much of the teacher survives?](INQUIRY.md#which-teacher-successes-survived-the-filter)
 
-On a separate [sixth panel](INQUIRY.md#did-protecting-the-gate-help-on-a-fresh-panel), the teacher solved 54 pairs. A standalone weight edit kept eight, up from seven. Using the edit only at the first answer token kept eleven. The teacher comparison for the seventh panel is pending.
+On a separate [sixth panel](INQUIRY.md#did-protecting-the-gate-help-on-a-fresh-panel), the teacher solved 54 pairs. A standalone weight edit kept eight, up from seven. Using the edit only at the first answer token kept eleven. The [seventh-panel teacher comparison](INQUIRY.md#how-many-new-pairs-did-both-models-solve) tests a different intervention.
 
 The 2.39B student solved 27 of 72 logic pairs when we supplied a learned clue signal and restored the gate from before work. Its original score was six. The 120B teacher solved 59. The intervention kept 23 of those successes and lost two that Project had solved. It uses saved activations on a familiar panel.
 
@@ -6378,6 +6378,26 @@ For the seventh panel after work, restoring only the earlier gate gave twelve pa
 
 The adapter stores 39,936 coefficients, one scale and 24 row indices. Total weight storage rose from 1,413,442,464 to 1,413,602,308 bytes. For the 144 new questions, the unmodified run took 84.5 seconds and the adapted run took 94.8, summing measured phases without loading. Both used the same 4,104 MiB of GPU buffers. The extra projection runs on the CPU. The reported GPU figure excludes host memory. This result improves a skill at a small additional storage cost. It has not reduced the base model.
 
+### How many new pairs did both models solve?
+
+**The 120B teacher solved 58 of 72 complete pairs on the seventh panel.** The 2.39B student retained eight of those successes after working. The frozen clue adapter with the earlier gate retained 19. It recovered 15 teacher successes and lost four. Twelve of those 15 gains were pairs the original student missed with both an immediate reply and a longer attempt.
+
+| Seventh panel | Solved /72 | Kept /58 | Missed | Teacher gains | Teacher losses | New teacher gains |
+|---|---:|---:|---:|---:|---:|---:|
+| Original immediate | 12 | 9 | 49 | 0 | 0 | 0 |
+| Adapter immediate | 25 | 22 | 36 | 18 | 5 | 15 |
+| Original after work | 10 | 8 | 50 | 0 | 0 | 0 |
+| Earlier gate alone | 12 | 9 | 49 | 3 | 2 | 1 |
+| Clues alone | 19 | 15 | 43 | 11 | 4 | 10 |
+| Clues with earlier gate | 22 | 19 | 39 | 15 | 4 | 12 |
+| Reverse with earlier gate | 0 | 0 | 58 | 0 | 8 | 0 |
+
+Each row uses the original student at the same answer timing as its baseline. New teacher gains count the subset missed at both timings. The [detailed table](reports/cognition.md#can-the-student-use-the-clue-signal-on-a-new-prompt) uses the after-work baseline throughout. Both after-work models had a 768-token limit. The adapted student used extra computation to read the clues and recover the earlier gate.
+
+The primary prediction was directional. More teacher successes survived, and 12 of 15 gains exceeded the halfway threshold for new solutions. On the teacher subset, seven groups improved, two worsened and three tied. The two-sided grouped p-value was 0.1289. Twelve groups leave substantial uncertainty. This is evidence from one kind of puzzle, and 39 teacher successes still went missing.
+
+The immediate adapter kept all 19 of those teacher successes and three more. That student had 24 answer tokens under an extended instruction. A separate 24-token run of the teacher under its brief instruction solved only three pairs. The prompts and budgets matter. We use the longer teacher run to set the target. Both student comparisons here use the 26-block file. The 16-block files have separate tests.
+
 ### When should the adapter stay off?
 
 **Two bounds fitted only on training activations recovered every lost tool request in this check.** We measured how much the twelve learned name signals varied as the model read a prompt. The [conditional decoder](reports/cognition.md#does-the-activation-range-protect-other-tasks) used the adapter only inside the range seen on 256 training prompts. Every generated token matched the selected original or adapted reply. The two limits add 16 bytes at double precision. Every prompt still incurs the cost of the projection.
@@ -6406,7 +6426,7 @@ On two reused panels that did not enter the block choice, the adapter recovered 
 | Always on | 47 | 38 | 73 | 27 | 4 |
 | Conditional | 39 | 33 | 78 | 20 | 2 |
 
-The [panel breakdown](reports/cognition.md#which-teacher-answers-did-the-immediate-adapter-recover) shows how uneven the gains were. With the filter, the student kept 19 of the teacher’s 56 successes on Confirmation, up from six. It kept 14 of 55 on Fourth, up from nine. Across 24 groups, eleven were unchanged, ten improved and one worsened. The two-sided grouped p-value was 0.0127. This is a retrospective comparison with multiple variants. The separate seventh-panel test remains the primary comparison.
+The [panel breakdown](reports/cognition.md#which-teacher-answers-did-the-immediate-adapter-recover) shows how uneven the gains were. With the filter, the student kept 19 of the teacher’s 56 successes on Confirmation, up from six. It kept 14 of 55 on Fourth, up from nine. Across 24 groups, eleven were unchanged, ten improved and one worsened. The two-sided grouped p-value was 0.0127. This is a retrospective comparison with multiple variants. The [seventh panel](INQUIRY.md#how-many-new-pairs-did-both-models-solve) is the primary comparison.
 
 ### What happened when we removed ten blocks?
 

@@ -17364,13 +17364,13 @@ Empty gives an immediate answer. Now uses the learned signal immediately. After 
 | Fifth | double | 74 | 21 | 17 | 2 | 15 | 59 | 18 | 41 | 15 | 2 | 14 |
 | Fifth | early-double | 80 | 27 | 23 | 2 | 18 | 59 | 23 | 36 | 20 | 2 | 17 |
 | Fifth | reverse | 26 | 0 | 0 | 6 | 0 | 59 | 0 | 59 | 0 | 5 | 0 |
-| Seventh | empty | 70 | 12 | 8 | 6 | 0 | – | – | – | – | – | – |
-| Seventh | now | 89 | 25 | 21 | 6 | 17 | – | – | – | – | – | – |
-| Seventh | after | 61 | 10 | 0 | 0 | 0 | – | – | – | – | – | – |
-| Seventh | gate | 65 | 12 | 4 | 2 | 1 | – | – | – | – | – | – |
-| Seventh | double | 75 | 19 | 14 | 5 | 13 | – | – | – | – | – | – |
-| Seventh | early-double | 86 | 22 | 18 | 6 | 14 | – | – | – | – | – | – |
-| Seventh | reverse | 18 | 0 | 0 | 10 | 0 | – | – | – | – | – | – |
+| Seventh | empty | 70 | 12 | 8 | 6 | 0 | 58 | 9 | 49 | 6 | 5 | 0 |
+| Seventh | now | 89 | 25 | 21 | 6 | 17 | 58 | 22 | 36 | 18 | 4 | 15 |
+| Seventh | after | 61 | 10 | 0 | 0 | 0 | 58 | 8 | 50 | 0 | 0 | 0 |
+| Seventh | gate | 65 | 12 | 4 | 2 | 1 | 58 | 9 | 49 | 3 | 2 | 1 |
+| Seventh | double | 75 | 19 | 14 | 5 | 13 | 58 | 15 | 43 | 11 | 4 | 10 |
+| Seventh | early-double | 86 | 22 | 18 | 6 | 14 | 58 | 19 | 39 | 15 | 4 | 12 |
+| Seventh | reverse | 18 | 0 | 0 | 10 | 0 | 58 | 0 | 58 | 0 | 8 | 0 |
 
 The two-sided grouped test exchanges labels within each of twelve sets of related puzzles. It counts all 4,096 assignments. The primary test is Early-double against After on the seventh panel’s teacher successes. Other comparisons are exploratory.
 
@@ -17387,10 +17387,15 @@ The two-sided grouped test exchanges labels within each of twelve sets of relate
 | Fifth | reverse | All | 0 | 6 | 0 | 6 | 6 | 0.0312 |
 | Fifth | reverse | Teacher | 0 | 5 | 0 | 5 | 7 | 0.0625 |
 | Seventh | now | All | 21 | 6 | 8 | 2 | 2 | 0.0703 |
+| Seventh | now | Teacher | 18 | 4 | 8 | 2 | 2 | 0.0742 |
 | Seventh | gate | All | 4 | 2 | 3 | 1 | 8 | 0.6250 |
+| Seventh | gate | Teacher | 3 | 2 | 3 | 2 | 7 | 1.0000 |
 | Seventh | double | All | 14 | 5 | 7 | 2 | 3 | 0.1797 |
+| Seventh | double | Teacher | 11 | 4 | 8 | 2 | 2 | 0.2363 |
 | Seventh | early-double | All | 18 | 6 | 7 | 2 | 3 | 0.1094 |
+| Seventh | early-double | Teacher | 15 | 4 | 7 | 2 | 3 | 0.1289 |
 | Seventh | reverse | All | 0 | 10 | 0 | 6 | 6 | 0.0312 |
+| Seventh | reverse | Teacher | 0 | 8 | 0 | 5 | 7 | 0.0625 |
 
 Seconds for 144 questions on the GB10, excluding model loading. Read is a separate prompt pass and CPU projection. Before includes prompt processing and the entire immediate reply used to capture the gate. Now times a second answer on that cache. Work includes a fresh prompt pass. Base and Edited are the two final answers after work. Totals sum measured phases and omit diagnostic comparisons. The edited total includes Read and Before. The model has 768 tokens for its main response, with extra computation outside that budget. GPU buffers exclude host memory. Error is the largest absolute difference between the live signal and saved scores on Fifth only.
 

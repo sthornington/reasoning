@@ -1,6 +1,7 @@
 """Aggregate activation fit, independent behavior and deployment costs after depth reduction."""
 
 import rule_depth_trial as trial
+import rule_family_stats as family
 import rule_time_gate_report as scores
 from followups import row
 
@@ -112,6 +113,50 @@ def compare(arm, mode, base, now, teachers):
     return rows
 
 
+def grouped_comparisons(records, known, groups):
+    rows = []
+    for (arm, mode), now in records.items():
+        controls = {
+            "repair": ("cut", "repack", "reverse"),
+            "paired": ("repair", "swapped"),
+        }.get(arm, ())
+        for other in controls:
+            if (other, mode) not in records:
+                continue
+            base = records[other, mode]
+            for label, mask in (("All", None), ("Teacher", known)):
+                old, new = (base, now) if mask is None else (base & mask, now & mask)
+                g, l, up, down, tie, p = family.grouped(groups, old, new)
+                rows.append(
+                    row(
+                        mode,
+                        arm,
+                        other,
+                        label,
+                        len(old),
+                        len(new),
+                        g,
+                        l,
+                        up,
+                        down,
+                        tie,
+                        f"{p:.4f}",
+                    )
+                )
+    if not rows:
+        return []
+    return [
+        "### Did the change to the down projection improve complete answers?",
+        "",
+        "The two earlier panels provide 144 instruction pairs from 24 groups of people. Compare the physical files at the same size. Require two complete correct replies under the extended instruction with a 24-token limit. Each row compares the tested repair to a control, with both files using the indicated adapter policy. Teacher restricts the count to pairs the 120B model solved with up to 768 tokens. Better and worse count groups by net change in solved pairs. The two-sided p-value exchanges the labels of both models within each group. These comparisons reuse evaluation panels and have no adjustment for multiple tests.",
+        "",
+        "| Policy | Tested | Control | Subset | Control solved | Tested solved | Gained | Lost | Better | Worse | Tied | Grouped p |",
+        "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def short(files, arms):
     before = trial.e.checked()
     panels = trial.r.b.TEST
@@ -126,13 +171,20 @@ def short(files, arms):
         ),
     }
     rows = []
+    records = {}
+    groups = [
+        {(p, i) for i in subset}
+        for p in ("Confirmation", "Fourth")
+        for subset in family.families(panels[p])
+    ]
     for arm in arms:
         data = trial.checked(arm, "short", files)
         for mode in ("base", "conditional"):
             baseline = immediate_sets(before["scores"][mode])
             now = immediate_sets(data["scores"][mode])
             rows.extend(compare(arm, mode, baseline, now, teacher))
-    return rows
+            records[arm, mode] = now["First two extended"][1]
+    return rows, grouped_comparisons(records, teacher["First two extended"][1], groups)
 
 
 def external(task, files, arms):
@@ -169,13 +221,14 @@ def report():
         paired = trial.pair.checked()
         files = {**files, **paired["files"]}
         lines.extend(differences(paired))
-    rows, costs = [], []
+    rows, costs, comparisons = [], [], []
     for task in trial.TASKS:
         arms = [k for k in files if trial.marker(k, task).exists()]
         if not arms:
             continue
         if task == "short":
-            rows.extend(short(files, arms))
+            values, comparisons = short(files, arms)
+            rows.extend(values)
         else:
             values, resources = external(task, files, arms)
             rows.extend(values)
@@ -204,6 +257,7 @@ def report():
                 "",
             ]
         )
+    lines.extend(comparisons)
     lines.extend(patches(files))
     return lines
 

@@ -193,8 +193,9 @@ def run(arm, task):
                 executable=c.m.runtime.SERVER,
                 panel_inputs=(*broad.g.PANELS[task].panel(), inputs),
             )
-        if checksum(path) != cfg["model"] or config(arm, task, files)[0] != cfg:
+        if checksum(path) != cfg["model"]:
             raise ValueError("Changed trial")
+        # checked rebuilds the plan from its sources and compares it to the staged file.
         checked(arm, task, files, out)
         out.replace(target)
         print("Verified", arm, task)
