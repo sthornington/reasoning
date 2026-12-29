@@ -8,6 +8,7 @@ import rule_recover_report as recovery
 
 START = "### Can intact activations rescue a reduced model’s next decision?"
 END = "### Which successes changed with each additional cut or repair?"
+CURRICULUM = "### Did the training changes recover the same teacher decisions?"
 
 
 def completed(folder):
@@ -50,13 +51,14 @@ def replace_section(previous, lines):
 
 
 def generate(previous, records, published):
-    # During the intact-student trials, a decode can finish more quickly than
-    # rechecking both reduced models. Keep their previously verified prefix.
+    # A decode can finish more quickly than rechecking both reduced models.
+    # Rebuild every changing table, keeping only the verified earlier material.
     active = recovery.rule_anchor_report
     changed = [p for p, stamp in records.items() if stamp > published]
+    roots = (active.anchor.ROOT, recovery.holdout.ROOT, recovery.rule_transfer_work.ROOT)
     if (
         changed
-        and all(p.is_relative_to(active.anchor.ROOT) for p in changed)
+        and all(any(p.is_relative_to(root) for root in roots) for p in changed)
         and active.anchor.DONE.exists()
     ):
         part = active.intact()
@@ -64,7 +66,17 @@ def generate(previous, records, published):
             old = previous.splitlines()
             i, j = old.index(START), old.index(part[0])
             if i < j < old.index(END):
-                return old[i:j] + part + recovery.rule_transfer_work.report()
+                prefix = old[i:j]
+                if any(p.is_relative_to(recovery.holdout.ROOT) for p in changed):
+                    locked = recovery.holdout.report()
+                    if not locked or prefix.count(CURRICULUM) != 1:
+                        return recovery.report()
+                    stop = prefix.index(CURRICULUM)
+                    start = prefix.index(locked[0]) if locked[0] in prefix else stop
+                    if start > stop:
+                        return recovery.report()
+                    prefix = prefix[:start] + locked + prefix[stop:]
+                return prefix + part + recovery.rule_transfer_work.report()
     return recovery.report()
 
 

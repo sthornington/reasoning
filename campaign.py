@@ -32,6 +32,7 @@ def ready(p):
 
 
 def sequence_jobs():
+    import rule_anchor_flip
     import rule_anchor_trial
     import rule_joint_trial as trial
     import rule_joint_year as year
@@ -110,10 +111,19 @@ def sequence_jobs():
             for method in rule_anchor_trial.ARMS:
                 yield rule_anchor_trial.job(method, "locked")
             yield rule_anchor_trial.narrow.job()
+            yield rule_transfer_work.job("during")
     yield from rule_anchor_trial.deployments(rule_anchor_trial.narrow, rule_anchor_trial.NARROW_RESET)
     for method in rule_anchor_trial.narrow.ARMS:
         yield rule_anchor_trial.job(method, "locked")
+    yield rule_anchor_trial.turn.job()
+    for method in rule_anchor_flip.ARMS:
+        yield rule_anchor_flip.job(method)
+    for method in ("plain", "after", "shuffled"):
+        yield rule_transfer_work.job(method)
     yield from rule_recover_holdout.trials(rule_recover_holdout.FOLLOWUPS)
+    yield from rule_anchor_trial.deployments(rule_anchor_trial.turn, rule_anchor_trial.TURN_RESET)
+    for method in rule_anchor_trial.turn.ARMS:
+        yield rule_anchor_trial.job(method, "locked")
     yield from rule_anchor_trial.deployments(rule_anchor_trial.rank, rule_anchor_trial.RANK_RESET)
     for method in rule_anchor_trial.rank.ARMS:
         yield rule_anchor_trial.job(method, "locked")
@@ -124,7 +134,8 @@ def sequence_jobs():
     for method in rule_anchor_trial.route.ARMS:
         yield rule_anchor_trial.job(method, "locked")
     for method in rule_transfer_work.ARMS:
-        yield rule_transfer_work.job(method)
+        if method not in rule_anchor_trial.ARMS:
+            yield rule_transfer_work.job(method)
 
 
 def calibrate(seed):

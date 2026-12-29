@@ -1,6 +1,7 @@
 """Report intact-student transfer and changes that coincide on the very same tasks."""
 
 import rule_anchor_errors as errors
+import rule_anchor_logic as logic
 import rule_anchor_trial as trial
 import rule_recover_trial as smaller
 from followups import row
@@ -249,7 +250,7 @@ def reasoning_table(lines):
 
 def behavior(study=anchor, reset=trial.RESET):
     rows, resources, topics, stages = [], [], [], []
-    reasoning = []
+    reasoning, profiles = [], []
     for panel in trial.PANELS:
         done = [a for a in study.ARMS if trial.marker(a, panel).exists()]
         if not done:
@@ -273,13 +274,38 @@ def behavior(study=anchor, reset=trial.RESET):
         scores = {"intact": convert(raw)}
         if panel in ("fresh", "locked"):
             reasoning.append(reasoning_row(panel, "intact", raw, raw, goal))
+            suite = holdout if panel == "locked" else trial.c.fresh
+            cases = suite.panel()[0]
+            original = (
+                holdout.marker(holdout.INTACT)
+                if panel == "locked"
+                else trial.marker(
+                    trial.RESET if study == trial.narrow else reset, panel
+                )
+            )
+            profiles.extend(
+                [
+                    logic.profile(
+                        panel, "teacher", cases, read(suite.marker("teacher"))
+                    ),
+                    logic.profile(panel, "intact", cases, read(original)),
+                ]
+            )
         if study == trial.rank:
             scores["plain"] = convert(trial.checked("plain", panel)[0])
-        if study == trial.narrow:
+        if study in (trial.narrow, trial.turn):
             parent = trial.checked(study.PARENT, panel)[0]
             scores[study.PARENT] = convert(parent)
             if panel in ("fresh", "locked"):
                 reasoning.append(reasoning_row(panel, study.PARENT, parent, raw, goal))
+                profiles.append(
+                    logic.profile(
+                        panel,
+                        study.PARENT,
+                        cases,
+                        read(trial.marker(study.PARENT, panel)),
+                    )
+                )
         if study in (trial.gain, trial.route):
             for key in ("plain", "after"):
                 scores[key] = convert(trial.checked(key, panel)[0])
@@ -288,6 +314,11 @@ def behavior(study=anchor, reset=trial.RESET):
             scores[method] = convert(result)
             if panel in ("fresh", "locked"):
                 reasoning.append(reasoning_row(panel, method, result, raw, goal))
+                profiles.append(
+                    logic.profile(
+                        panel, method, cases, read(trial.marker(method, panel))
+                    )
+                )
             else:
                 resources.append(
                     row(
@@ -297,6 +328,12 @@ def behavior(study=anchor, reset=trial.RESET):
         stages.extend(errors.rows(panel, done))
         for method in done:
             controls = ["intact"]
+            if study == trial.turn:
+                controls.append(study.PARENT)
+                if method in study.EDITS and "rotated" in done:
+                    controls.append("rotated")
+                if method == "away" and "toward" in done:
+                    controls.append("toward")
             if study == trial.narrow:
                 controls.append(study.PARENT)
                 if method != "bare":
@@ -347,6 +384,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.gain: "### Did projection help at equal weight strength?",
         trial.route: "### Did the restored updates recover whole decisions?",
         trial.narrow: "### Which teacher decisions survive the narrower deployment?",
+        trial.turn: "### Do changes to the calculation assignment affect independent decisions?",
     }
     return [
         title[study],
@@ -354,6 +392,7 @@ def behavior(study=anchor, reset=trial.RESET):
         "The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.",
         "",
         *reasoning_table(reasoning),
+        *logic.table(profiles),
         *table(rows),
         *errors.table(stages),
         *(
@@ -540,6 +579,8 @@ def narrower():
 
 
 def intact():
+    import rule_anchor_flip
+
     return (
         study()
         + behavior()
@@ -550,6 +591,9 @@ def intact():
         + behavior(trial.route, trial.ROUTE_RESET)
         + narrower()
         + behavior(trial.narrow, trial.NARROW_RESET)
+        + rule_anchor_flip.summary()
+        + rule_anchor_flip.report()
+        + behavior(trial.turn, trial.TURN_RESET)
     )
 
 

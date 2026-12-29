@@ -7,6 +7,7 @@ import rule_anchor as anchor
 import rule_anchor_gain as gain
 import rule_anchor_narrow as narrow
 import rule_anchor_route as route
+import rule_anchor_turn as turn
 import rule_rank_sort as rank
 import rule_recover_holdout as holdout
 import rule_recover_trial as prior
@@ -21,6 +22,7 @@ RANK_RESET = "rank-restored"
 GAIN_RESET = "gain-restored"
 ROUTE_RESET = "route-restored"
 NARROW_RESET = "narrow-restored"
+TURN_RESET = "turn-restored"
 ARMS = anchor.ARMS
 PANELS = (*prior.PANELS, "locked")
 
@@ -36,6 +38,8 @@ def family(arm):
         return route, ROUTE_RESET
     if arm in (*narrow.ARMS, NARROW_RESET):
         return narrow, NARROW_RESET
+    if arm in (*turn.ARMS, TURN_RESET):
+        return turn, TURN_RESET
     raise ValueError("Unknown edit")
 
 
@@ -67,6 +71,8 @@ def job(arm, panel):
         deps.append(marker("plain", panel))
     if experiment in (gain, route):
         deps.extend(marker(key, panel) for key in ("plain", "after"))
+    if experiment == turn:
+        deps.append(marker(turn.PARENT, panel))
     if experiment == narrow:
         deps.append(marker(narrow.PARENT, panel))
         if arm not in ("bare", reset):

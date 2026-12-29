@@ -20054,6 +20054,38 @@ This [residual intervention](ACTIVATIONS.md#where-do-missing-blocks-change-the-n
 | Check | 16 | 2053 | 19 | work | 0.0075 | 0.1283 | 0.0274 | 14.9344 | 0.1009 |  |
 | Check | 16 | 2053 | 25 | work | 0.0075 | 0.1283 | 0.0075 | 11.9220 | 0.1208 | Yes |
 
+### Do the repairs preserve reasoning on unseen instances?
+
+These [locked problems](ACTIVATIONS.md#can-the-repairs-transfer-to-unused-questions) use unseen instances in familiar formats. Each pair requires both answers. Games require two distinct tests and the exact final order. Every model can use up to 768 tokens per turn. The teacher uses native deliberation and the students reserve their last 27 tokens. Times sum inference calls. Tokens include game moves. Buffers cover the server allocations including the adapter.
+
+| File | Pairs /56 | Kept | Missed | Games /12 | Kept | Missed | Tokens | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | 49 | 49 | 0 | 12 | 12 | 0 | 48,125 | 563.2 | – |
+| intact | 27 | 25 | 24 | 12 | 12 | 0 | 98,835 | 181.0 | 3,689.79 |
+
+Reference is the teacher for the intact student, the intact student for a reduced file, and the corresponding reduced file before training for each adapter. Kept and Missed always refer to the 120B teacher.
+
+| File | Skill | Cases | Reference | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | balance | 8 | 7 | 7 | 0 | 0 | 7 | 7 | 0 | 0 | 0 |
+| teacher | order | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| teacher | grid | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| teacher | evidence | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| teacher | logic | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| teacher | riddle | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| teacher | rule | 8 | 2 | 2 | 0 | 0 | 2 | 2 | 0 | 0 | 0 |
+| teacher | games | 12 | 12 | 12 | 0 | 0 | 12 | 12 | 0 | 0 | 0 |
+| teacher | All pairs | 56 | 49 | 49 | 0 | 0 | 49 | 49 | 0 | 0 | 0 |
+| intact | balance | 8 | 7 | 8 | 1 | 0 | 7 | 7 | 0 | 0 | 0 |
+| intact | order | 8 | 8 | 5 | 0 | 3 | 8 | 5 | 3 | 0 | 3 |
+| intact | grid | 8 | 8 | 7 | 0 | 1 | 8 | 7 | 1 | 0 | 1 |
+| intact | evidence | 8 | 8 | 4 | 0 | 4 | 8 | 4 | 4 | 0 | 4 |
+| intact | logic | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 8 | 0 | 8 |
+| intact | riddle | 8 | 8 | 1 | 0 | 7 | 8 | 1 | 7 | 0 | 7 |
+| intact | rule | 8 | 2 | 2 | 1 | 1 | 2 | 1 | 1 | 0 | 1 |
+| intact | games | 12 | 12 | 12 | 0 | 0 | 12 | 12 | 0 | 0 | 0 |
+| intact | All pairs | 56 | 49 | 27 | 2 | 24 | 49 | 25 | 24 | 0 | 24 |
+
 ### Did the training changes recover the same teacher decisions?
 
 These [four-block comparisons](ACTIVATIONS.md#can-a-smaller-file-perform-the-whole-calculation-on-its-own) use identical deployed sizes. Short repeats Spread with smaller batches. Chain expands the subtraction steps. Math and Both use the intact student's verified work on arithmetic alone or with ordering. Best and Other add a residual penalty to Both on different positions. Gained and Lost are paired changes against the listed reference. Teacher gains and losses restrict the same comparison to teacher successes.
@@ -20207,6 +20239,28 @@ Answers counts individual correct answers out of 112. Unaided counts the 48 pair
 | fresh | after | 74 | 26 | 1 | 1 | 24 | 16 | 7 | 11 | 71,633 | 201.52 | 3,691.20 |
 | fresh | during | 76 | 28 | 4 | 2 | 26 | 14 | 6 | 12 | 62,263 | 178.09 | 3,691.20 |
 | fresh | shuffled | 30 | 5 | 1 | 22 | 4 | 36 | 0 | 0 | 25,477 | 68.05 | 3,691.20 |
+| locked | intact | 63 | 23 | 0 | 0 | 21 | 20 | 4 | 12 | 73,176 | 180.99 | 3,689.79 |
+| locked | plain | 17 | 6 | 3 | 20 | 5 | 36 | 0 | 2 | 9,357 | 46.45 | 3,691.20 |
+| locked | after | 67 | 25 | 2 | 0 | 23 | 18 | 3 | 10 | 72,959 | 178.10 | 3,691.20 |
+| locked | during | 66 | 24 | 3 | 2 | 22 | 19 | 4 | 12 | 62,246 | 165.69 | 3,691.20 |
+| locked | shuffled | 22 | 4 | 2 | 21 | 3 | 38 | 0 | 2 | 22,776 | 80.44 | 3,691.20 |
+
+The sixteen logic questions require exactly one true statement. For each reply, we counted how many statements would be true if its proposed person held the key. Invalid includes unfinished responses and replies outside the four names. This diagnostic does not show how the model arrived at the answer.
+
+| Panel | File | Zero | One (correct) | Two | Three | Four | Invalid |
+|---|---|---:|---:|---:|---:|---:|---:|
+| fresh | teacher | 0 | 16 | 0 | 0 | 0 | 0 |
+| fresh | intact | 0 | 1 | 4 | 5 | 6 | 0 |
+| fresh | plain | 3 | 5 | 4 | 3 | 0 | 1 |
+| fresh | after | 0 | 1 | 3 | 7 | 5 | 0 |
+| fresh | during | 0 | 7 | 3 | 4 | 2 | 0 |
+| fresh | shuffled | 4 | 6 | 1 | 2 | 1 | 2 |
+| locked | teacher | 0 | 16 | 0 | 0 | 0 | 0 |
+| locked | intact | 0 | 0 | 2 | 8 | 6 | 0 |
+| locked | plain | 1 | 4 | 5 | 5 | 0 | 1 |
+| locked | after | 1 | 1 | 6 | 5 | 3 | 0 |
+| locked | during | 0 | 3 | 3 | 6 | 4 | 0 |
+| locked | shuffled | 4 | 6 | 2 | 1 | 0 | 3 |
 
 | Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -20322,6 +20376,78 @@ Answers counts individual correct answers out of 112. Unaided counts the 48 pair
 | fresh | shuffled | intact | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
 | fresh | shuffled | intact | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
 | fresh | shuffled | intact | All pairs | 56 | 32 | 5 | 1 | 28 | 48 | 4 | 44 | 1 | 27 |
+| locked | plain | intact | balance | 8 | 8 | 0 | 0 | 8 | 7 | 0 | 7 | 0 | 7 |
+| locked | plain | intact | order | 8 | 5 | 1 | 0 | 4 | 8 | 1 | 7 | 0 | 4 |
+| locked | plain | intact | grid | 8 | 7 | 0 | 0 | 7 | 8 | 0 | 8 | 0 | 7 |
+| locked | plain | intact | evidence | 8 | 4 | 0 | 0 | 4 | 8 | 0 | 8 | 0 | 4 |
+| locked | plain | intact | logic | 8 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| locked | plain | intact | riddle | 8 | 1 | 2 | 2 | 1 | 8 | 2 | 6 | 2 | 1 |
+| locked | plain | intact | rule | 8 | 2 | 2 | 0 | 0 | 2 | 1 | 1 | 0 | 0 |
+| locked | plain | intact | games | 12 | 12 | 2 | 0 | 10 | 12 | 2 | 10 | 0 | 10 |
+| locked | plain | intact | All pairs | 56 | 27 | 6 | 3 | 24 | 49 | 5 | 44 | 3 | 23 |
+| locked | after | intact | balance | 8 | 8 | 8 | 0 | 0 | 7 | 7 | 0 | 0 | 0 |
+| locked | after | intact | order | 8 | 5 | 6 | 1 | 0 | 8 | 6 | 2 | 1 | 0 |
+| locked | after | intact | grid | 8 | 7 | 8 | 1 | 0 | 8 | 8 | 0 | 1 | 0 |
+| locked | after | intact | evidence | 8 | 4 | 3 | 0 | 1 | 8 | 3 | 5 | 0 | 1 |
+| locked | after | intact | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| locked | after | intact | riddle | 8 | 1 | 1 | 0 | 0 | 8 | 1 | 7 | 0 | 0 |
+| locked | after | intact | rule | 8 | 2 | 2 | 0 | 0 | 2 | 1 | 1 | 0 | 0 |
+| locked | after | intact | games | 12 | 12 | 10 | 0 | 2 | 12 | 10 | 2 | 0 | 2 |
+| locked | after | intact | All pairs | 56 | 27 | 28 | 2 | 1 | 49 | 26 | 23 | 2 | 1 |
+| locked | after | plain | balance | 8 | 0 | 8 | 8 | 0 | 7 | 7 | 0 | 7 | 0 |
+| locked | after | plain | order | 8 | 1 | 6 | 5 | 0 | 8 | 6 | 2 | 5 | 0 |
+| locked | after | plain | grid | 8 | 0 | 8 | 8 | 0 | 8 | 8 | 0 | 8 | 0 |
+| locked | after | plain | evidence | 8 | 0 | 3 | 3 | 0 | 8 | 3 | 5 | 3 | 0 |
+| locked | after | plain | logic | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| locked | after | plain | riddle | 8 | 2 | 1 | 1 | 2 | 8 | 1 | 7 | 1 | 2 |
+| locked | after | plain | rule | 8 | 2 | 2 | 0 | 0 | 2 | 1 | 1 | 0 | 0 |
+| locked | after | plain | games | 12 | 2 | 10 | 8 | 0 | 12 | 10 | 2 | 8 | 0 |
+| locked | after | plain | All pairs | 56 | 6 | 28 | 25 | 3 | 49 | 26 | 23 | 24 | 3 |
+| locked | during | intact | balance | 8 | 8 | 8 | 0 | 0 | 7 | 7 | 0 | 0 | 0 |
+| locked | during | intact | order | 8 | 5 | 6 | 2 | 1 | 8 | 6 | 2 | 2 | 1 |
+| locked | during | intact | grid | 8 | 7 | 8 | 1 | 0 | 8 | 8 | 0 | 1 | 0 |
+| locked | during | intact | evidence | 8 | 4 | 4 | 1 | 1 | 8 | 4 | 4 | 1 | 1 |
+| locked | during | intact | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| locked | during | intact | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| locked | during | intact | rule | 8 | 2 | 2 | 0 | 0 | 2 | 1 | 1 | 0 | 0 |
+| locked | during | intact | games | 12 | 12 | 12 | 0 | 0 | 12 | 12 | 0 | 0 | 0 |
+| locked | during | intact | All pairs | 56 | 27 | 28 | 4 | 3 | 49 | 26 | 23 | 4 | 3 |
+| locked | during | plain | balance | 8 | 0 | 8 | 8 | 0 | 7 | 7 | 0 | 7 | 0 |
+| locked | during | plain | order | 8 | 1 | 6 | 5 | 0 | 8 | 6 | 2 | 5 | 0 |
+| locked | during | plain | grid | 8 | 0 | 8 | 8 | 0 | 8 | 8 | 0 | 8 | 0 |
+| locked | during | plain | evidence | 8 | 0 | 4 | 4 | 0 | 8 | 4 | 4 | 4 | 0 |
+| locked | during | plain | logic | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| locked | during | plain | riddle | 8 | 2 | 0 | 0 | 2 | 8 | 0 | 8 | 0 | 2 |
+| locked | during | plain | rule | 8 | 2 | 2 | 0 | 0 | 2 | 1 | 1 | 0 | 0 |
+| locked | during | plain | games | 12 | 2 | 12 | 10 | 0 | 12 | 12 | 0 | 10 | 0 |
+| locked | during | plain | All pairs | 56 | 6 | 28 | 25 | 3 | 49 | 26 | 23 | 24 | 3 |
+| locked | during | after | balance | 8 | 8 | 8 | 0 | 0 | 7 | 7 | 0 | 0 | 0 |
+| locked | during | after | order | 8 | 6 | 6 | 1 | 1 | 8 | 6 | 2 | 1 | 1 |
+| locked | during | after | grid | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| locked | during | after | evidence | 8 | 3 | 4 | 2 | 1 | 8 | 4 | 4 | 2 | 1 |
+| locked | during | after | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| locked | during | after | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| locked | during | after | rule | 8 | 2 | 2 | 0 | 0 | 2 | 1 | 1 | 0 | 0 |
+| locked | during | after | games | 12 | 10 | 12 | 2 | 0 | 12 | 12 | 0 | 2 | 0 |
+| locked | during | after | All pairs | 56 | 28 | 28 | 3 | 3 | 49 | 26 | 23 | 3 | 3 |
+| locked | during | shuffled | balance | 8 | 0 | 8 | 8 | 0 | 7 | 7 | 0 | 7 | 0 |
+| locked | during | shuffled | order | 8 | 0 | 6 | 6 | 0 | 8 | 6 | 2 | 6 | 0 |
+| locked | during | shuffled | grid | 8 | 0 | 8 | 8 | 0 | 8 | 8 | 0 | 8 | 0 |
+| locked | during | shuffled | evidence | 8 | 0 | 4 | 4 | 0 | 8 | 4 | 4 | 4 | 0 |
+| locked | during | shuffled | logic | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| locked | during | shuffled | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| locked | during | shuffled | rule | 8 | 2 | 2 | 0 | 0 | 2 | 1 | 1 | 0 | 0 |
+| locked | during | shuffled | games | 12 | 2 | 12 | 10 | 0 | 12 | 12 | 0 | 10 | 0 |
+| locked | during | shuffled | All pairs | 56 | 4 | 28 | 26 | 2 | 49 | 26 | 23 | 25 | 2 |
+| locked | shuffled | intact | balance | 8 | 8 | 0 | 0 | 8 | 7 | 0 | 7 | 0 | 7 |
+| locked | shuffled | intact | order | 8 | 5 | 0 | 0 | 5 | 8 | 0 | 8 | 0 | 5 |
+| locked | shuffled | intact | grid | 8 | 7 | 0 | 0 | 7 | 8 | 0 | 8 | 0 | 7 |
+| locked | shuffled | intact | evidence | 8 | 4 | 0 | 0 | 4 | 8 | 0 | 8 | 0 | 4 |
+| locked | shuffled | intact | logic | 8 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| locked | shuffled | intact | riddle | 8 | 1 | 1 | 1 | 1 | 8 | 1 | 7 | 1 | 1 |
+| locked | shuffled | intact | rule | 8 | 2 | 2 | 0 | 0 | 2 | 1 | 1 | 0 | 0 |
+| locked | shuffled | intact | games | 12 | 12 | 2 | 0 | 10 | 12 | 2 | 10 | 0 | 10 |
+| locked | shuffled | intact | All pairs | 56 | 27 | 4 | 2 | 25 | 49 | 3 | 46 | 2 | 24 |
 
 The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 

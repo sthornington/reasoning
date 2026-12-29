@@ -8,6 +8,37 @@ import recovery_refresh as r
 
 
 class Incremental(TestCase):
+    def test_holdout_arrives_before_and_after_first_publication(self):
+        active = r.recovery.rule_anchor_report
+        late = "### Latest"
+        holdout = "### Holdout"
+        prefix = [r.START, "| old reduction |"]
+        tail = [r.CURRICULUM, "| verified |"]
+        with (
+            patch.object(active.anchor, "DONE"),
+            patch.object(active, "intact", return_value=[late, "| new |"]),
+            patch.object(
+                r.recovery.rule_transfer_work, "report", return_value=["long"]
+            ),
+            patch.object(
+                r.recovery.holdout, "report", return_value=[holdout, "| new draw |"]
+            ),
+            patch.object(r.recovery, "report", return_value=["full"]),
+        ):
+            records = {
+                r.recovery.holdout.ROOT / "teacher.json": 2,
+                active.anchor.ROOT / "fresh.json": 2,
+            }
+            for previous in ([], [holdout, "| older draw |"]):
+                doc = "\n".join([*prefix, *previous, *tail, late, r.END])
+                self.assertEqual(
+                    r.generate(doc, records, 1),
+                    [*prefix, holdout, "| new draw |", *tail, late, "| new |", "long"],
+                )
+            self.assertEqual(
+                r.generate(doc.replace(r.CURRICULUM, "none"), records, 1), ["full"]
+            )
+
     def test_intact_trials_preserve_prior_section_unless_an_earlier_run_changed(self):
         active = r.recovery.rule_anchor_report
         title = "### Later section"

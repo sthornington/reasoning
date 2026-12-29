@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-Protecting calculation pathways throughout training raised unaided reasoning from 26 to 28 of 48 pairs and successful offline searches from 29 to 105 of 192. Shuffling the protected coordinates cut reasoning to five pairs. The student still missed 14 of the teacher’s 40 unaided pairs. This preliminary result uses the full 3.22B student plus a small adapter.
+The logic gain did not repeat. On new questions, the student with protection throughout training solved zero of eight logic pairs, down from three on development. It still solved 24 of 48 unaided pairs, compared with 23 before training and six with the unprotected update.
 
-[What changed in unaided reasoning?](INQUIRY.md#what-changed-in-unaided-reasoning) · [Per-skill counts and losses](reports/cognition.md#did-native-protection-survive-independent-generation) · [Why we are testing the card display](ACTIVATIONS.md#can-a-protected-update-learn-when-to-ask-for-the-missing-card)
+[New questions and losses](INQUIRY.md#does-the-logic-gain-repeat-on-new-questions) · [Development results](INQUIRY.md#what-changed-in-unaided-reasoning) · [Per-skill counts](reports/cognition.md#did-native-protection-survive-independent-generation)
+
+On a [separate draw of questions](INQUIRY.md#does-the-logic-gain-repeat-on-new-questions), the 120B teacher solved 41 of 48 unaided pairs, all eight supplied-evidence pairs and all twelve games. All eleven individual questions it missed were unfinished at the 768-token limit.
 
 The [next physical reduction](ACTIVATIONS.md#can-protection-survive-a-real-reduction-to-269b) keeps 6,144 feed-forward channels per layer in a 1,572,387,744-byte base. With both repairs, the planned deployment has 2,708,241,408 stored parameters and about 1.60 GB including the adapter. These are design figures. The deployed size and behavior still need verification.
 
@@ -7620,3 +7622,34 @@ In 48 diagnostic pairs, we changed whether a requested database card was present
 After got 23 pairs right. Substituting Plain only while processing the prompt dropped that to zero. Substituting it only at positions predicting the response raised the count to 26. This helps locate when the redundant lookup arises in this model.
 
 We used the same sixteen sites to fit [four static edits](reports/cognition.md#can-we-restore-teacher-actions-outside-the-protected-directions). Our prediction failed. Selective got 21 pairs right and its reversed control got 24. Response, which targeted changes only at positions predicting the answer, got 33. It also dropped from 42 to 36 exact first responses on 48 reading controls. These results concern the first command with previous tokens supplied. The test of complete independent decisions is still ahead.
+
+### Does the logic gain repeat on new questions?
+
+We froze the four original edits before running this draw. Each panel contains seven skills with eight pairs apiece, plus twelve interactive games. Both sides of a pair must be correct. The new questions and game layouts use the same generators as development. This checks generalization to new instances. It leaves performance on new kinds of problems open.
+
+The teacher answered 101 of the 112 new questions correctly. It missed one arithmetic question and ten rule-induction questions. Six of its seven missed pairs came from rule induction. It got all sixteen logic answers and all sixteen riddle answers correct. The teacher used 48,125 generated tokens including game moves, with 563.2 seconds spent in generation. All models can use 768 tokens per turn. The teacher controls its own stopping and the students reserve the final 27 tokens for closing and answering.
+
+**The teacher's score depends on that limit.** We checked the termination record for every missed question. All eleven misses on this draw and all twelve on development reached 768 tokens without a finished answer. Every answer the teacher finished was correct. We count the unfinished responses as failures. A student success in those cases does not establish that it corrected an error in the teacher's reasoning.
+
+On development, exactly one of four statements had to be true. Of the original student's sixteen proposed names, eleven made three or four statements true. During reduced that to six. It picked a name satisfying exactly one statement seven times, up from one. The [calculation assignment experiment](ACTIVATIONS.md#did-the-correct-intermediate-calculations-teach-the-protected-student) tests whether it can also switch to the three-statement rule. The 120B teacher supplied verified puzzle answers, while a program derived the intermediate calculations from the clues.
+
+| File | Unaided /48 | Shared with teacher /41 | Unaided gained | Unaided lost | Supplied evidence /8 | Strict games /12 | Logic pairs /8 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Teacher | 41 | 41 | — | — | 8 | 12 | 8 |
+| Original | 23 | 21 | — | — | 4 | 12 | 0 |
+| Plain | 6 | 5 | 3 | 20 | 0 | 2 | 1 |
+| After | 25 | 23 | 2 | 0 | 3 | 10 | 0 |
+| During | 24 | 22 | 3 | 2 | 4 | 12 | 0 |
+| Shuffled | 4 | 3 | 2 | 21 | 0 | 2 | 1 |
+
+Gains and losses compare the same unaided pairs with the original student. After preserved all 23 of its successes and gained an ordering pair and a grid pair. It still missed 18 of the teacher's 41 unaided successes. It lost one supplied-evidence pair. In both failed games it gave the correct order with extra spaces. The [strict scores](reports/cognition.md#did-native-protection-survive-independent-generation) count both as failures.
+
+On the new logic questions, fourteen of the original student's sixteen answers made three or four statements true. None made exactly one true. After got one individual logic answer right and no complete logic pairs. The tendency to favor candidates satisfying too many clues repeated. The choices alone cannot establish how the model arrived at them.
+
+**During did not reproduce the logic gain.** It got three individual logic answers right, but never solved both versions of a logic pair. It also missed all eight riddle pairs. The teacher solved all sixteen of these logic and riddle pairs. They account for sixteen of During's nineteen missed teacher successes on unaided pairs. The other three were two ordering pairs and one rule-induction pair.
+
+During gained two ordering pairs and one grid pair over the original student, lost one ordering pair and one riddle, and exchanged one supplied-evidence success for another. It answered all sixteen arithmetic questions and won all twelve games. The one-pair net gain in unaided reasoning is too small to establish an improvement. The more consistent finding is how much less damage training caused with the protected directions.
+
+Shuffled kept just two of the original student's 23 unaided successes and added two different ones. It missed all sixteen individual arithmetic questions and all sixteen grid questions. Yet it got six individual logic questions right and solved one logic pair. Across both draws, protecting the measured directions preserved far more of the student's reasoning than protecting the same number of permuted directions. The logic results provide no comparable evidence of learning the rule.
+
+The change in riddle behavior also repeated. During generated 207 tokens across all sixteen development riddles and 210 on the new draw. Before training the corresponding totals were 10,813 and 10,967. During finished the work stage voluntarily on every riddle in both draws. There is no evidence here that simply allowing it more tokens would repair this loss.
