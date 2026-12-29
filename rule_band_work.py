@@ -110,6 +110,7 @@ def report(files):
     rows = []
     costs = []
     effect = []
+    actions = []
     direct = {}
     for mode, budget in (("direct", 24), (MODE, 768)):
         reference = r.categories("direct", refs[mode])
@@ -126,6 +127,8 @@ def report(files):
                     if not marker(k).exists():
                         continue
                     scores, (seconds, usage) = checked(k, files)
+                source = t.marker(k, mode) if mode == "direct" else marker(k)
+                actions.append(r.opening(f"{budget} {k}", read(source)["data"]))
                 costs.append(
                     row(
                         budget,
@@ -179,6 +182,12 @@ def report(files):
         "| File | Task | Mode gains | Mode losses | Gains over intact | Losses from intact |",
         "|---|---|---:|---:|---:|---:|",
         *effect,
+        "",
+        "Each student has 240 opening actions. Cutoff means the model exhausted the budget before giving a complete first action. The last three columns count parsed choices regardless of correctness.",
+        "",
+        "| Budget and file | Cutoff | Invalid | Database | Web | Answer |",
+        "|---|---:|---:|---:|---:|---:|",
+        *actions,
         "",
         "Seconds sum inference calls on this panel, excluding model load. Allocated server buffers include the model, context cache and compute buffers. These values exclude host memory. The number and length of actions vary.",
         "",

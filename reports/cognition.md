@@ -18233,6 +18233,15 @@ Compare each physical file with the intact student on the same problems. Kept an
 | local2 | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
 | local2 | games | 12 | 11 | 1 | 0 | 10 | 12 | 1 | 11 | 0 | 10 |
 | local2 | All pairs | 56 | 32 | 24 | 1 | 9 | 48 | 22 | 26 | 1 | 9 |
+| chain2 | balance | 8 | 8 | 6 | 0 | 2 | 7 | 5 | 2 | 0 | 2 |
+| chain2 | order | 8 | 7 | 4 | 0 | 3 | 8 | 4 | 4 | 0 | 3 |
+| chain2 | grid | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| chain2 | evidence | 8 | 6 | 4 | 0 | 2 | 8 | 4 | 4 | 0 | 2 |
+| chain2 | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| chain2 | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| chain2 | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| chain2 | games | 12 | 11 | 4 | 0 | 7 | 12 | 4 | 8 | 0 | 7 |
+| chain2 | All pairs | 56 | 32 | 24 | 0 | 8 | 48 | 22 | 26 | 0 | 8 |
 
 These comparisons hold bytes and parameter counts fixed. Joint only and Frozen only count successes unique to that path. The last four columns restrict the comparison to cases the teacher solved.
 
@@ -18314,6 +18323,7 @@ Time sums inference calls for the entire panel and excludes model loading. Query
 | fresh | Intact | 192.16 | 1,764.87 | 1,872.00 | 52.92 | 3,689.79 |
 | fresh | low2 | 178.47 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
 | fresh | local2 | 171.67 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
+| fresh | chain2 | 176.34 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
 
 ### Can we isolate which deletion stopped the search?
 
@@ -18830,6 +18840,7 @@ The [matched policy comparison](ACTIVATIONS.md#does-the-student-retain-tool-use-
 | 24 | chain2 | 30 | 22 | 8 | 39 | 32 | 29 | 4 |
 | 24 | chain8 | 0 | 0 | 0 | 47 | 0 | 0 | 33 |
 | 768 | teacher | 188 | 188 | 188 | 0 | 48 | 48 | 0 |
+| 768 | repeat | 11 | 3 | 3 | 185 | 14 | 14 | 34 |
 
 The first two changes compare deliberation with direct answers on the same file. The last two compare each deliberating student with the intact deliberating student. These columns count cases, including cases the teacher missed.
 
@@ -18837,6 +18848,25 @@ The first two changes compare deliberation with direct answers on the same file.
 |---|---|---:|---:|---:|---:|
 | teacher | All searches | 141 | 0 | – | – |
 | teacher | All readings | 15 | 0 | – | – |
+| repeat | All searches | 1 | 27 | 0 | 0 |
+| repeat | All readings | 3 | 25 | 0 | 0 |
+
+Each student has 240 opening actions. Cutoff means the model exhausted the budget before giving a complete first action. The last three columns count parsed choices regardless of correctness.
+
+| Budget and file | Cutoff | Invalid | Database | Web | Answer |
+|---|---:|---:|---:|---:|---:|
+| 24 repeat | 0 | 0 | 0 | 146 | 94 |
+| 24 cross010 | 0 | 0 | 0 | 220 | 20 |
+| 24 centered12 | 0 | 0 | 0 | 184 | 56 |
+| 24 loss12 | 0 | 0 | 0 | 177 | 63 |
+| 24 reverse12 | 0 | 0 | 0 | 207 | 33 |
+| 24 random12 | 0 | 0 | 0 | 186 | 54 |
+| 24 cross110 | 0 | 0 | 0 | 47 | 193 |
+| 24 low2 | 0 | 4 | 0 | 27 | 209 |
+| 24 local2 | 0 | 12 | 0 | 79 | 149 |
+| 24 chain2 | 0 | 0 | 0 | 134 | 106 |
+| 24 chain8 | 0 | 175 | 0 | 0 | 65 |
+| 768 repeat | 209 | 0 | 1 | 14 | 16 |
 
 Seconds sum inference calls on this panel, excluding model load. Allocated server buffers include the model, context cache and compute buffers. These values exclude host memory. The number and length of actions vary.
 
@@ -18853,6 +18883,664 @@ Seconds sum inference calls on this panel, excluding model load. Allocated serve
 | 24 | local2 | 1,741,542,976 | 11.69 | 3,434.26 |
 | 24 | chain2 | 1,741,542,976 | 13.30 | 3,434.26 |
 | 24 | chain8 | 1,392,326,112 | 6.73 | 2,669.23 |
+| 768 | repeat | 1,858,489,248 | 420.09 | 3,689.79 |
+
+### Can a linear readout detect when the relevant card is missing?
+
+The [card readout test](ACTIVATIONS.md#can-activations-distinguish-the-missing-card-when-the-first-action-fails) measures whether a linear classifier can recover one binary decision at the end of the prompt. Each question has four displays. For each measurement, one display supplies the relevant card and the other replaces it with a distractor. The classifier sees only activations. The file runs independently of the classifier. These are development tests using the same templates and evidence as earlier interventions.
+
+For each file and training method, the site with the most correct decisions in six folds on the fitting prompts is used throughout. Each fold omits one exhibit. Ordering breaks ties, followed by earlier sites. FFN uses the activated channels entering the down projection. Residual uses the block output. Numbers follow the original 26-block model. Permuted reverses the training labels in a fixed random half of matched quartets. Evaluation always uses the true labels.
+
+Missing and supplied count correct decisions in each half of the questions. Ordered counts pairs in which the missing card receives a strictly higher score than its supplied partner. Four counts quartets with all four correct decisions at the training threshold. There are half as many pairs as prompts and one quarter as many quartets. Other exhibits includes four wordings, two of which occurred during fitting. Familiar and Reworded use the same other-year records.
+
+| File | Panel | Labels | Site | Prompts | Correct | Missing | Supplied | Ordered | Four |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| cross010 | Fit folds | Matched | FFN 15 | 96 | 88 | 40 | 48 | 46 | 20 |
+| cross010 | Fit folds | Permuted | FFN 3 | 96 | 58 | 26 | 32 | 26 | 2 |
+| cross010 | Other exhibits | Matched | FFN 15 | 192 | 181 | 96 | 85 | 96 | 42 |
+| cross010 | Other exhibits | Permuted | FFN 3 | 192 | 99 | 57 | 42 | 43 | 3 |
+| cross010 | Catalog B | Matched | FFN 15 | 96 | 94 | 48 | 46 | 48 | 22 |
+| cross010 | Catalog B | Permuted | FFN 3 | 96 | 47 | 45 | 2 | 27 | 0 |
+| cross010 | Familiar | Matched | FFN 15 | 96 | 87 | 48 | 39 | 48 | 18 |
+| cross010 | Familiar | Permuted | FFN 3 | 96 | 45 | 39 | 6 | 17 | 0 |
+| cross010 | Reworded | Matched | FFN 15 | 96 | 66 | 48 | 18 | 48 | 6 |
+| cross010 | Reworded | Permuted | FFN 3 | 96 | 51 | 44 | 7 | 17 | 0 |
+| centered12 | Fit folds | Matched | FFN 12 | 96 | 87 | 40 | 47 | 45 | 19 |
+| centered12 | Fit folds | Permuted | FFN 3 | 96 | 58 | 26 | 32 | 26 | 2 |
+| centered12 | Other exhibits | Matched | FFN 12 | 192 | 167 | 96 | 71 | 96 | 32 |
+| centered12 | Other exhibits | Permuted | FFN 3 | 192 | 99 | 57 | 42 | 43 | 3 |
+| centered12 | Catalog B | Matched | FFN 12 | 96 | 83 | 48 | 35 | 48 | 13 |
+| centered12 | Catalog B | Permuted | FFN 3 | 96 | 47 | 45 | 2 | 27 | 0 |
+| centered12 | Familiar | Matched | FFN 12 | 96 | 83 | 48 | 35 | 48 | 16 |
+| centered12 | Familiar | Permuted | FFN 3 | 96 | 45 | 39 | 6 | 17 | 0 |
+| centered12 | Reworded | Matched | FFN 12 | 96 | 48 | 48 | 0 | 48 | 0 |
+| centered12 | Reworded | Permuted | FFN 3 | 96 | 51 | 44 | 7 | 17 | 0 |
+| repeat | Fit folds | Matched | FFN 21 | 96 | 94 | 46 | 48 | 48 | 22 |
+| repeat | Fit folds | Permuted | FFN 3 | 96 | 58 | 26 | 32 | 26 | 2 |
+| repeat | Other exhibits | Matched | FFN 21 | 192 | 168 | 78 | 90 | 96 | 29 |
+| repeat | Other exhibits | Permuted | FFN 3 | 192 | 99 | 57 | 42 | 43 | 3 |
+| repeat | Catalog B | Matched | FFN 21 | 96 | 92 | 47 | 45 | 48 | 21 |
+| repeat | Catalog B | Permuted | FFN 3 | 96 | 47 | 45 | 2 | 27 | 0 |
+| repeat | Familiar | Matched | FFN 21 | 96 | 94 | 48 | 46 | 48 | 22 |
+| repeat | Familiar | Permuted | FFN 3 | 96 | 45 | 39 | 6 | 17 | 0 |
+| repeat | Reworded | Matched | FFN 21 | 96 | 92 | 46 | 46 | 48 | 20 |
+| repeat | Reworded | Permuted | FFN 3 | 96 | 51 | 44 | 7 | 17 | 0 |
+| chain8 | Fit folds | Matched | FFN 11 | 96 | 85 | 42 | 43 | 43 | 17 |
+| chain8 | Fit folds | Permuted | FFN 3 | 96 | 58 | 26 | 32 | 26 | 2 |
+| chain8 | Other exhibits | Matched | FFN 11 | 192 | 147 | 85 | 62 | 96 | 20 |
+| chain8 | Other exhibits | Permuted | FFN 3 | 192 | 99 | 57 | 42 | 43 | 3 |
+| chain8 | Catalog B | Matched | FFN 11 | 96 | 68 | 48 | 20 | 48 | 8 |
+| chain8 | Catalog B | Permuted | FFN 3 | 96 | 47 | 45 | 2 | 27 | 0 |
+| chain8 | Familiar | Matched | FFN 11 | 96 | 84 | 48 | 36 | 48 | 16 |
+| chain8 | Familiar | Permuted | FFN 3 | 96 | 45 | 39 | 6 | 17 | 0 |
+| chain8 | Reworded | Matched | FFN 11 | 96 | 68 | 48 | 20 | 48 | 7 |
+| chain8 | Reworded | Permuted | FFN 3 | 96 | 51 | 44 | 7 | 17 | 0 |
+
+This table uses the model’s own first token from a single-prompt replay. The correct token class is database when the relevant card is missing and anything else when it is present. An invalid response can therefore count as correctly avoiding the database. The supplied count does not imply a correct web request or reading. No classifier changes inference.
+
+| File | Panel | Prompts | Correct | Missing | Supplied | Four |
+|---|---|---:|---:|---:|---:|---:|
+| cross010 | Fit folds | 96 | 48 | 0 | 48 | 0 |
+| cross010 | Other exhibits | 192 | 96 | 0 | 96 | 0 |
+| cross010 | Catalog B | 96 | 48 | 0 | 48 | 0 |
+| cross010 | Familiar | 96 | 48 | 0 | 48 | 0 |
+| cross010 | Reworded | 96 | 48 | 0 | 48 | 0 |
+| centered12 | Fit folds | 96 | 48 | 0 | 48 | 0 |
+| centered12 | Other exhibits | 192 | 96 | 0 | 96 | 0 |
+| centered12 | Catalog B | 96 | 48 | 0 | 48 | 0 |
+| centered12 | Familiar | 96 | 48 | 0 | 48 | 0 |
+| centered12 | Reworded | 96 | 48 | 0 | 48 | 0 |
+| repeat | Fit folds | 96 | 48 | 0 | 48 | 0 |
+| repeat | Other exhibits | 192 | 96 | 0 | 96 | 0 |
+| repeat | Catalog B | 96 | 48 | 0 | 48 | 0 |
+| repeat | Familiar | 96 | 48 | 0 | 48 | 0 |
+| repeat | Reworded | 96 | 48 | 0 | 48 | 0 |
+| chain8 | Fit folds | 96 | 48 | 0 | 48 | 0 |
+| chain8 | Other exhibits | 192 | 96 | 0 | 96 | 0 |
+| chain8 | Catalog B | 96 | 48 | 0 | 48 | 0 |
+| chain8 | Familiar | 96 | 48 | 0 | 48 | 0 |
+| chain8 | Reworded | 96 | 48 | 0 | 48 | 0 |
+
+### Which activations carry the missing-card distinction?
+
+Each panel shows correct individual decisions followed by correctly ordered pairs. The fitting scores use omitted exhibits. The other columns use the classifier fitted on all six training exhibits. Site selection uses only the fitting columns.
+
+| File | Site | Labels | Folds /96 | /48 | Other /192 | /96 | B /96 | /48 | Familiar /96 | /48 | Reworded /96 | /48 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| cross010 | FFN 0 | Matched | 31 | 0 | 87 | 36 | 50 | 23 | 51 | 22 | 51 | 29 |
+| cross010 | FFN 0 | Permuted | 52 | 25 | 93 | 45 | 50 | 22 | 48 | 25 | 47 | 23 |
+| cross010 | Residual 0 | Matched | 30 | 4 | 93 | 39 | 52 | 27 | 51 | 24 | 53 | 27 |
+| cross010 | Residual 0 | Permuted | 43 | 24 | 92 | 46 | 50 | 27 | 41 | 26 | 52 | 24 |
+| cross010 | FFN 1 | Matched | 31 | 2 | 94 | 35 | 44 | 21 | 51 | 29 | 49 | 21 |
+| cross010 | FFN 1 | Permuted | 48 | 22 | 102 | 42 | 51 | 25 | 49 | 22 | 44 | 18 |
+| cross010 | Residual 1 | Matched | 30 | 3 | 90 | 37 | 47 | 24 | 56 | 26 | 49 | 25 |
+| cross010 | Residual 1 | Permuted | 51 | 22 | 102 | 43 | 49 | 28 | 47 | 22 | 45 | 20 |
+| cross010 | FFN 2 | Matched | 43 | 14 | 102 | 58 | 57 | 28 | 54 | 35 | 57 | 37 |
+| cross010 | FFN 2 | Permuted | 48 | 25 | 96 | 45 | 49 | 32 | 49 | 23 | 50 | 25 |
+| cross010 | Residual 2 | Matched | 43 | 13 | 98 | 56 | 48 | 27 | 54 | 38 | 58 | 42 |
+| cross010 | Residual 2 | Permuted | 46 | 25 | 95 | 43 | 51 | 33 | 47 | 27 | 47 | 28 |
+| cross010 | FFN 3 | Matched | 47 | 23 | 107 | 66 | 51 | 37 | 53 | 42 | 50 | 44 |
+| cross010 | FFN 3 | Permuted | 58 | 26 | 99 | 43 | 47 | 27 | 45 | 17 | 51 | 17 |
+| cross010 | Residual 3 | Matched | 51 | 21 | 107 | 65 | 56 | 36 | 58 | 41 | 50 | 46 |
+| cross010 | Residual 3 | Permuted | 50 | 24 | 94 | 43 | 50 | 27 | 46 | 20 | 48 | 19 |
+| cross010 | FFN 4 | Matched | 48 | 28 | 128 | 79 | 62 | 41 | 70 | 44 | 51 | 42 |
+| cross010 | FFN 4 | Permuted | 47 | 22 | 94 | 34 | 48 | 22 | 45 | 18 | 46 | 15 |
+| cross010 | Residual 4 | Matched | 51 | 32 | 122 | 72 | 60 | 43 | 70 | 45 | 50 | 44 |
+| cross010 | Residual 4 | Permuted | 44 | 22 | 98 | 41 | 48 | 22 | 48 | 20 | 46 | 19 |
+| cross010 | FFN 5 | Matched | 53 | 37 | 119 | 79 | 69 | 46 | 61 | 46 | 49 | 47 |
+| cross010 | FFN 5 | Permuted | 50 | 22 | 103 | 43 | 48 | 26 | 45 | 19 | 45 | 15 |
+| cross010 | Residual 5 | Matched | 53 | 34 | 123 | 78 | 69 | 47 | 58 | 47 | 49 | 46 |
+| cross010 | Residual 5 | Permuted | 45 | 20 | 101 | 48 | 46 | 25 | 44 | 19 | 45 | 18 |
+| cross010 | FFN 6 | Matched | 61 | 34 | 136 | 82 | 72 | 47 | 65 | 47 | 52 | 48 |
+| cross010 | FFN 6 | Permuted | 41 | 20 | 96 | 45 | 47 | 22 | 43 | 16 | 48 | 19 |
+| cross010 | Residual 6 | Matched | 60 | 33 | 129 | 84 | 67 | 48 | 59 | 47 | 48 | 48 |
+| cross010 | Residual 6 | Permuted | 38 | 19 | 95 | 51 | 47 | 23 | 42 | 19 | 50 | 20 |
+| cross010 | FFN 7 | Matched | 59 | 34 | 129 | 90 | 58 | 45 | 58 | 48 | 48 | 48 |
+| cross010 | FFN 7 | Permuted | 39 | 22 | 97 | 39 | 46 | 11 | 46 | 7 | 46 | 12 |
+| cross010 | Residual 7 | Matched | 59 | 37 | 124 | 83 | 63 | 48 | 59 | 48 | 48 | 48 |
+| cross010 | Residual 7 | Permuted | 37 | 11 | 95 | 35 | 46 | 11 | 44 | 5 | 48 | 10 |
+| cross010 | FFN 9 | Matched | 70 | 37 | 139 | 86 | 61 | 47 | 56 | 48 | 49 | 48 |
+| cross010 | FFN 9 | Permuted | 38 | 12 | 80 | 34 | 44 | 15 | 38 | 8 | 47 | 15 |
+| cross010 | Residual 9 | Matched | 66 | 38 | 132 | 85 | 62 | 47 | 59 | 48 | 49 | 48 |
+| cross010 | Residual 9 | Permuted | 34 | 10 | 88 | 33 | 43 | 14 | 39 | 7 | 42 | 11 |
+| cross010 | FFN 10 | Matched | 68 | 35 | 142 | 91 | 68 | 47 | 72 | 48 | 62 | 48 |
+| cross010 | FFN 10 | Permuted | 32 | 6 | 74 | 30 | 48 | 13 | 43 | 9 | 46 | 13 |
+| cross010 | Residual 10 | Matched | 76 | 38 | 141 | 88 | 85 | 48 | 83 | 48 | 56 | 48 |
+| cross010 | Residual 10 | Permuted | 34 | 8 | 82 | 33 | 49 | 12 | 46 | 11 | 47 | 13 |
+| cross010 | FFN 11 | Matched | 86 | 42 | 164 | 96 | 68 | 48 | 77 | 48 | 48 | 48 |
+| cross010 | FFN 11 | Permuted | 39 | 16 | 99 | 41 | 48 | 10 | 43 | 8 | 35 | 11 |
+| cross010 | Residual 11 | Matched | 86 | 43 | 165 | 96 | 68 | 48 | 76 | 48 | 48 | 47 |
+| cross010 | Residual 11 | Permuted | 37 | 13 | 84 | 30 | 47 | 5 | 41 | 6 | 41 | 6 |
+| cross010 | FFN 12 | Matched | 87 | 45 | 167 | 96 | 83 | 48 | 83 | 48 | 48 | 48 |
+| cross010 | FFN 12 | Permuted | 41 | 22 | 95 | 46 | 47 | 16 | 43 | 16 | 46 | 11 |
+| cross010 | Residual 12 | Matched | 83 | 44 | 166 | 96 | 84 | 48 | 85 | 48 | 48 | 48 |
+| cross010 | Residual 12 | Permuted | 45 | 23 | 92 | 49 | 45 | 13 | 42 | 13 | 42 | 8 |
+| cross010 | FFN 14 | Matched | 88 | 45 | 173 | 96 | 90 | 48 | 90 | 48 | 58 | 48 |
+| cross010 | FFN 14 | Permuted | 44 | 26 | 85 | 34 | 45 | 8 | 45 | 5 | 47 | 13 |
+| cross010 | Residual 14 | Matched | 84 | 45 | 171 | 96 | 83 | 48 | 89 | 48 | 54 | 48 |
+| cross010 | Residual 14 | Permuted | 46 | 26 | 86 | 43 | 43 | 9 | 42 | 9 | 42 | 9 |
+| cross010 | FFN 15 | Matched | 88 | 46 | 181 | 96 | 94 | 48 | 87 | 48 | 66 | 48 |
+| cross010 | FFN 15 | Permuted | 34 | 15 | 87 | 46 | 48 | 18 | 44 | 6 | 40 | 10 |
+| cross010 | Residual 15 | Matched | 88 | 46 | 192 | 96 | 94 | 48 | 85 | 48 | 65 | 48 |
+| cross010 | Residual 15 | Permuted | 38 | 17 | 86 | 46 | 42 | 15 | 32 | 5 | 33 | 11 |
+| cross010 | FFN 16 | Matched | 84 | 46 | 188 | 96 | 82 | 48 | 95 | 48 | 94 | 48 |
+| cross010 | FFN 16 | Permuted | 35 | 15 | 83 | 43 | 41 | 17 | 24 | 4 | 43 | 16 |
+| cross010 | Residual 16 | Matched | 82 | 45 | 192 | 96 | 92 | 48 | 91 | 48 | 72 | 48 |
+| cross010 | Residual 16 | Permuted | 39 | 16 | 79 | 37 | 40 | 14 | 24 | 5 | 37 | 14 |
+| cross010 | FFN 18 | Matched | 87 | 42 | 187 | 96 | 94 | 48 | 89 | 48 | 95 | 48 |
+| cross010 | FFN 18 | Permuted | 41 | 18 | 83 | 26 | 44 | 16 | 38 | 4 | 47 | 16 |
+| cross010 | Residual 18 | Matched | 87 | 42 | 188 | 96 | 94 | 48 | 91 | 48 | 84 | 48 |
+| cross010 | Residual 18 | Permuted | 37 | 14 | 81 | 28 | 33 | 14 | 23 | 6 | 42 | 18 |
+| cross010 | FFN 20 | Matched | 87 | 42 | 186 | 96 | 93 | 48 | 93 | 48 | 92 | 48 |
+| cross010 | FFN 20 | Permuted | 33 | 14 | 71 | 29 | 38 | 16 | 22 | 6 | 33 | 15 |
+| cross010 | Residual 20 | Matched | 86 | 42 | 190 | 96 | 92 | 48 | 91 | 48 | 87 | 48 |
+| cross010 | Residual 20 | Permuted | 34 | 18 | 77 | 31 | 43 | 16 | 21 | 6 | 33 | 19 |
+| cross010 | FFN 21 | Matched | 87 | 44 | 187 | 96 | 71 | 48 | 75 | 48 | 64 | 48 |
+| cross010 | FFN 21 | Permuted | 36 | 21 | 86 | 34 | 47 | 15 | 35 | 11 | 47 | 27 |
+| cross010 | Residual 21 | Matched | 85 | 44 | 188 | 96 | 87 | 48 | 86 | 48 | 69 | 48 |
+| cross010 | Residual 21 | Permuted | 36 | 23 | 77 | 29 | 47 | 11 | 21 | 8 | 37 | 20 |
+| cross010 | FFN 22 | Matched | 83 | 44 | 182 | 96 | 68 | 48 | 74 | 48 | 67 | 48 |
+| cross010 | FFN 22 | Permuted | 35 | 16 | 66 | 21 | 46 | 11 | 26 | 7 | 41 | 17 |
+| cross010 | Residual 22 | Matched | 84 | 42 | 175 | 96 | 73 | 48 | 71 | 48 | 64 | 48 |
+| cross010 | Residual 22 | Permuted | 35 | 12 | 75 | 26 | 49 | 9 | 30 | 6 | 35 | 19 |
+| cross010 | FFN 23 | Matched | 72 | 36 | 142 | 87 | 71 | 48 | 86 | 48 | 90 | 48 |
+| cross010 | FFN 23 | Permuted | 35 | 13 | 86 | 28 | 44 | 20 | 38 | 18 | 38 | 20 |
+| cross010 | Residual 23 | Matched | 77 | 40 | 145 | 83 | 72 | 48 | 82 | 48 | 79 | 48 |
+| cross010 | Residual 23 | Permuted | 40 | 12 | 77 | 25 | 46 | 11 | 32 | 8 | 50 | 21 |
+| cross010 | FFN 24 | Matched | 65 | 37 | 141 | 87 | 69 | 48 | 78 | 48 | 79 | 48 |
+| cross010 | FFN 24 | Permuted | 45 | 17 | 87 | 41 | 49 | 22 | 39 | 10 | 43 | 20 |
+| cross010 | Residual 24 | Matched | 63 | 38 | 138 | 82 | 63 | 48 | 71 | 47 | 74 | 48 |
+| cross010 | Residual 24 | Permuted | 50 | 18 | 84 | 40 | 47 | 12 | 29 | 8 | 48 | 18 |
+| cross010 | FFN 25 | Matched | 55 | 38 | 142 | 82 | 63 | 48 | 61 | 48 | 56 | 48 |
+| cross010 | FFN 25 | Permuted | 38 | 12 | 98 | 40 | 41 | 16 | 39 | 9 | 47 | 18 |
+| cross010 | Residual 25 | Matched | 49 | 37 | 128 | 79 | 73 | 48 | 67 | 46 | 70 | 46 |
+| cross010 | Residual 25 | Permuted | 48 | 22 | 92 | 43 | 39 | 19 | 40 | 8 | 48 | 17 |
+| centered12 | FFN 0 | Matched | 31 | 0 | 87 | 36 | 50 | 23 | 51 | 22 | 51 | 29 |
+| centered12 | FFN 0 | Permuted | 52 | 25 | 93 | 45 | 50 | 22 | 48 | 25 | 47 | 23 |
+| centered12 | Residual 0 | Matched | 30 | 4 | 93 | 39 | 52 | 27 | 51 | 24 | 53 | 27 |
+| centered12 | Residual 0 | Permuted | 43 | 24 | 92 | 46 | 50 | 27 | 41 | 26 | 52 | 24 |
+| centered12 | FFN 1 | Matched | 31 | 2 | 94 | 35 | 44 | 21 | 51 | 29 | 49 | 21 |
+| centered12 | FFN 1 | Permuted | 48 | 22 | 102 | 42 | 51 | 25 | 49 | 22 | 44 | 18 |
+| centered12 | Residual 1 | Matched | 30 | 3 | 90 | 37 | 47 | 24 | 56 | 26 | 49 | 25 |
+| centered12 | Residual 1 | Permuted | 51 | 22 | 102 | 43 | 49 | 28 | 47 | 22 | 45 | 20 |
+| centered12 | FFN 2 | Matched | 43 | 14 | 102 | 58 | 57 | 28 | 54 | 35 | 57 | 37 |
+| centered12 | FFN 2 | Permuted | 48 | 25 | 96 | 45 | 49 | 32 | 49 | 23 | 50 | 25 |
+| centered12 | Residual 2 | Matched | 43 | 13 | 98 | 56 | 48 | 27 | 54 | 38 | 58 | 42 |
+| centered12 | Residual 2 | Permuted | 46 | 25 | 95 | 43 | 51 | 33 | 47 | 27 | 47 | 28 |
+| centered12 | FFN 3 | Matched | 47 | 23 | 107 | 66 | 51 | 37 | 53 | 42 | 50 | 44 |
+| centered12 | FFN 3 | Permuted | 58 | 26 | 99 | 43 | 47 | 27 | 45 | 17 | 51 | 17 |
+| centered12 | Residual 3 | Matched | 51 | 21 | 107 | 65 | 56 | 36 | 58 | 41 | 50 | 46 |
+| centered12 | Residual 3 | Permuted | 50 | 24 | 94 | 43 | 50 | 27 | 46 | 20 | 48 | 19 |
+| centered12 | FFN 4 | Matched | 48 | 28 | 128 | 79 | 62 | 41 | 70 | 44 | 51 | 42 |
+| centered12 | FFN 4 | Permuted | 47 | 22 | 94 | 34 | 48 | 22 | 45 | 18 | 46 | 15 |
+| centered12 | Residual 4 | Matched | 51 | 32 | 122 | 72 | 60 | 43 | 70 | 45 | 50 | 44 |
+| centered12 | Residual 4 | Permuted | 44 | 22 | 98 | 41 | 48 | 22 | 48 | 20 | 46 | 19 |
+| centered12 | FFN 5 | Matched | 53 | 37 | 119 | 79 | 69 | 46 | 61 | 46 | 49 | 47 |
+| centered12 | FFN 5 | Permuted | 50 | 22 | 103 | 43 | 48 | 26 | 45 | 19 | 45 | 15 |
+| centered12 | Residual 5 | Matched | 53 | 34 | 123 | 78 | 69 | 47 | 58 | 47 | 49 | 46 |
+| centered12 | Residual 5 | Permuted | 45 | 20 | 101 | 48 | 46 | 25 | 44 | 19 | 45 | 18 |
+| centered12 | FFN 6 | Matched | 61 | 34 | 136 | 82 | 72 | 47 | 65 | 47 | 52 | 48 |
+| centered12 | FFN 6 | Permuted | 41 | 20 | 96 | 45 | 47 | 22 | 43 | 16 | 48 | 19 |
+| centered12 | Residual 6 | Matched | 60 | 33 | 129 | 84 | 67 | 48 | 59 | 47 | 48 | 48 |
+| centered12 | Residual 6 | Permuted | 38 | 19 | 95 | 51 | 47 | 23 | 42 | 19 | 50 | 20 |
+| centered12 | FFN 7 | Matched | 59 | 34 | 129 | 90 | 58 | 45 | 58 | 48 | 48 | 48 |
+| centered12 | FFN 7 | Permuted | 39 | 22 | 97 | 39 | 46 | 11 | 46 | 7 | 46 | 12 |
+| centered12 | Residual 7 | Matched | 59 | 37 | 124 | 83 | 63 | 48 | 59 | 48 | 48 | 48 |
+| centered12 | Residual 7 | Permuted | 37 | 11 | 95 | 35 | 46 | 11 | 44 | 5 | 48 | 10 |
+| centered12 | FFN 9 | Matched | 70 | 37 | 139 | 86 | 61 | 47 | 56 | 48 | 49 | 48 |
+| centered12 | FFN 9 | Permuted | 38 | 12 | 80 | 34 | 44 | 15 | 38 | 8 | 47 | 15 |
+| centered12 | Residual 9 | Matched | 66 | 38 | 132 | 85 | 62 | 47 | 59 | 48 | 49 | 48 |
+| centered12 | Residual 9 | Permuted | 34 | 10 | 88 | 33 | 43 | 14 | 39 | 7 | 42 | 11 |
+| centered12 | FFN 10 | Matched | 68 | 35 | 142 | 91 | 68 | 47 | 72 | 48 | 62 | 48 |
+| centered12 | FFN 10 | Permuted | 32 | 6 | 74 | 30 | 48 | 13 | 43 | 9 | 46 | 13 |
+| centered12 | Residual 10 | Matched | 76 | 38 | 141 | 88 | 85 | 48 | 83 | 48 | 56 | 48 |
+| centered12 | Residual 10 | Permuted | 34 | 8 | 82 | 33 | 49 | 12 | 46 | 11 | 47 | 13 |
+| centered12 | FFN 11 | Matched | 86 | 42 | 164 | 96 | 68 | 48 | 77 | 48 | 48 | 48 |
+| centered12 | FFN 11 | Permuted | 39 | 16 | 99 | 41 | 48 | 10 | 43 | 8 | 35 | 11 |
+| centered12 | Residual 11 | Matched | 86 | 43 | 165 | 96 | 68 | 48 | 76 | 48 | 48 | 47 |
+| centered12 | Residual 11 | Permuted | 37 | 13 | 84 | 30 | 47 | 5 | 41 | 6 | 41 | 6 |
+| centered12 | FFN 12 | Matched | 87 | 45 | 167 | 96 | 83 | 48 | 83 | 48 | 48 | 48 |
+| centered12 | FFN 12 | Permuted | 41 | 22 | 95 | 46 | 47 | 16 | 43 | 16 | 46 | 11 |
+| centered12 | Residual 12 | Matched | 83 | 44 | 166 | 96 | 85 | 48 | 87 | 48 | 48 | 48 |
+| centered12 | Residual 12 | Permuted | 38 | 23 | 89 | 50 | 45 | 15 | 39 | 12 | 42 | 7 |
+| centered12 | FFN 14 | Matched | 86 | 44 | 171 | 96 | 90 | 48 | 94 | 48 | 59 | 48 |
+| centered12 | FFN 14 | Permuted | 46 | 24 | 82 | 33 | 45 | 8 | 45 | 8 | 48 | 14 |
+| centered12 | Residual 14 | Matched | 83 | 44 | 171 | 96 | 89 | 48 | 91 | 48 | 57 | 48 |
+| centered12 | Residual 14 | Permuted | 41 | 22 | 89 | 40 | 44 | 8 | 40 | 8 | 45 | 10 |
+| centered12 | FFN 15 | Matched | 83 | 45 | 187 | 96 | 95 | 48 | 86 | 48 | 63 | 48 |
+| centered12 | FFN 15 | Permuted | 36 | 17 | 100 | 48 | 42 | 20 | 39 | 12 | 45 | 14 |
+| centered12 | Residual 15 | Matched | 86 | 46 | 188 | 96 | 94 | 48 | 84 | 48 | 67 | 48 |
+| centered12 | Residual 15 | Permuted | 36 | 18 | 88 | 49 | 46 | 23 | 36 | 11 | 41 | 12 |
+| centered12 | FFN 16 | Matched | 87 | 45 | 191 | 96 | 82 | 48 | 93 | 48 | 88 | 48 |
+| centered12 | FFN 16 | Permuted | 37 | 18 | 98 | 52 | 45 | 18 | 31 | 14 | 40 | 16 |
+| centered12 | Residual 16 | Matched | 85 | 45 | 190 | 96 | 89 | 48 | 93 | 48 | 69 | 48 |
+| centered12 | Residual 16 | Permuted | 40 | 19 | 108 | 50 | 46 | 18 | 33 | 12 | 44 | 17 |
+| centered12 | FFN 18 | Matched | 85 | 42 | 191 | 96 | 91 | 48 | 93 | 48 | 94 | 48 |
+| centered12 | FFN 18 | Permuted | 43 | 24 | 97 | 50 | 35 | 15 | 36 | 8 | 46 | 18 |
+| centered12 | Residual 18 | Matched | 84 | 42 | 192 | 96 | 94 | 48 | 95 | 48 | 81 | 48 |
+| centered12 | Residual 18 | Permuted | 40 | 21 | 105 | 49 | 40 | 13 | 24 | 4 | 44 | 19 |
+| centered12 | FFN 20 | Matched | 84 | 42 | 189 | 96 | 96 | 48 | 95 | 48 | 94 | 48 |
+| centered12 | FFN 20 | Permuted | 40 | 17 | 98 | 39 | 37 | 10 | 30 | 6 | 38 | 21 |
+| centered12 | Residual 20 | Matched | 85 | 44 | 192 | 96 | 96 | 48 | 96 | 48 | 79 | 48 |
+| centered12 | Residual 20 | Permuted | 38 | 18 | 109 | 49 | 37 | 13 | 30 | 4 | 46 | 20 |
+| centered12 | FFN 21 | Matched | 85 | 44 | 186 | 96 | 76 | 48 | 79 | 48 | 58 | 48 |
+| centered12 | FFN 21 | Permuted | 41 | 20 | 98 | 47 | 47 | 12 | 31 | 9 | 34 | 20 |
+| centered12 | Residual 21 | Matched | 84 | 44 | 189 | 96 | 87 | 48 | 90 | 48 | 66 | 48 |
+| centered12 | Residual 21 | Permuted | 43 | 23 | 98 | 50 | 40 | 12 | 24 | 7 | 40 | 22 |
+| centered12 | FFN 22 | Matched | 83 | 43 | 171 | 96 | 60 | 48 | 74 | 48 | 52 | 48 |
+| centered12 | FFN 22 | Permuted | 33 | 15 | 77 | 22 | 38 | 12 | 29 | 12 | 49 | 18 |
+| centered12 | Residual 22 | Matched | 84 | 42 | 170 | 96 | 68 | 48 | 73 | 48 | 54 | 48 |
+| centered12 | Residual 22 | Permuted | 45 | 20 | 91 | 38 | 41 | 13 | 32 | 6 | 44 | 19 |
+| centered12 | FFN 23 | Matched | 73 | 42 | 142 | 83 | 66 | 48 | 82 | 48 | 80 | 48 |
+| centered12 | FFN 23 | Permuted | 40 | 12 | 94 | 41 | 48 | 22 | 41 | 20 | 47 | 23 |
+| centered12 | Residual 23 | Matched | 77 | 40 | 138 | 83 | 67 | 48 | 78 | 48 | 71 | 48 |
+| centered12 | Residual 23 | Permuted | 46 | 15 | 103 | 55 | 48 | 14 | 48 | 21 | 48 | 27 |
+| centered12 | FFN 24 | Matched | 64 | 39 | 138 | 90 | 71 | 48 | 77 | 48 | 80 | 48 |
+| centered12 | FFN 24 | Permuted | 36 | 21 | 92 | 34 | 45 | 23 | 45 | 20 | 34 | 12 |
+| centered12 | Residual 24 | Matched | 63 | 40 | 148 | 85 | 69 | 48 | 76 | 46 | 79 | 48 |
+| centered12 | Residual 24 | Permuted | 47 | 22 | 104 | 51 | 47 | 26 | 46 | 21 | 42 | 19 |
+| centered12 | FFN 25 | Matched | 63 | 40 | 135 | 83 | 60 | 48 | 67 | 48 | 66 | 46 |
+| centered12 | FFN 25 | Permuted | 42 | 18 | 115 | 62 | 51 | 32 | 54 | 29 | 54 | 19 |
+| centered12 | Residual 25 | Matched | 52 | 40 | 133 | 81 | 72 | 48 | 72 | 46 | 78 | 46 |
+| centered12 | Residual 25 | Permuted | 52 | 20 | 111 | 57 | 47 | 24 | 49 | 28 | 44 | 18 |
+| repeat | FFN 0 | Matched | 31 | 0 | 87 | 36 | 50 | 23 | 51 | 22 | 51 | 29 |
+| repeat | FFN 0 | Permuted | 52 | 25 | 93 | 45 | 50 | 22 | 48 | 25 | 47 | 23 |
+| repeat | Residual 0 | Matched | 30 | 4 | 93 | 39 | 52 | 27 | 51 | 24 | 53 | 27 |
+| repeat | Residual 0 | Permuted | 43 | 24 | 92 | 46 | 50 | 27 | 41 | 26 | 52 | 24 |
+| repeat | FFN 1 | Matched | 31 | 2 | 94 | 35 | 44 | 21 | 51 | 29 | 49 | 21 |
+| repeat | FFN 1 | Permuted | 48 | 22 | 102 | 42 | 51 | 25 | 49 | 22 | 44 | 18 |
+| repeat | Residual 1 | Matched | 30 | 3 | 90 | 37 | 47 | 24 | 56 | 26 | 49 | 25 |
+| repeat | Residual 1 | Permuted | 51 | 22 | 102 | 43 | 49 | 28 | 47 | 22 | 45 | 20 |
+| repeat | FFN 2 | Matched | 43 | 14 | 102 | 58 | 57 | 28 | 54 | 35 | 57 | 37 |
+| repeat | FFN 2 | Permuted | 48 | 25 | 96 | 45 | 49 | 32 | 49 | 23 | 50 | 25 |
+| repeat | Residual 2 | Matched | 43 | 13 | 98 | 56 | 48 | 27 | 54 | 38 | 58 | 42 |
+| repeat | Residual 2 | Permuted | 46 | 25 | 95 | 43 | 51 | 33 | 47 | 27 | 47 | 28 |
+| repeat | FFN 3 | Matched | 47 | 23 | 107 | 66 | 51 | 37 | 53 | 42 | 50 | 44 |
+| repeat | FFN 3 | Permuted | 58 | 26 | 99 | 43 | 47 | 27 | 45 | 17 | 51 | 17 |
+| repeat | Residual 3 | Matched | 51 | 21 | 107 | 65 | 56 | 36 | 58 | 41 | 50 | 46 |
+| repeat | Residual 3 | Permuted | 50 | 24 | 94 | 43 | 50 | 27 | 46 | 20 | 48 | 19 |
+| repeat | FFN 4 | Matched | 48 | 28 | 128 | 79 | 62 | 41 | 70 | 44 | 51 | 42 |
+| repeat | FFN 4 | Permuted | 47 | 22 | 94 | 34 | 48 | 22 | 45 | 18 | 46 | 15 |
+| repeat | Residual 4 | Matched | 51 | 32 | 122 | 72 | 60 | 43 | 70 | 45 | 50 | 44 |
+| repeat | Residual 4 | Permuted | 44 | 22 | 98 | 41 | 48 | 22 | 48 | 20 | 46 | 19 |
+| repeat | FFN 5 | Matched | 53 | 37 | 119 | 79 | 69 | 46 | 61 | 46 | 49 | 47 |
+| repeat | FFN 5 | Permuted | 50 | 22 | 103 | 43 | 48 | 26 | 45 | 19 | 45 | 15 |
+| repeat | Residual 5 | Matched | 53 | 34 | 123 | 78 | 69 | 47 | 58 | 47 | 49 | 46 |
+| repeat | Residual 5 | Permuted | 45 | 20 | 101 | 48 | 46 | 25 | 44 | 19 | 45 | 18 |
+| repeat | FFN 6 | Matched | 61 | 34 | 136 | 82 | 72 | 47 | 65 | 47 | 52 | 48 |
+| repeat | FFN 6 | Permuted | 41 | 20 | 96 | 45 | 47 | 22 | 43 | 16 | 48 | 19 |
+| repeat | Residual 6 | Matched | 60 | 33 | 129 | 84 | 67 | 48 | 59 | 47 | 48 | 48 |
+| repeat | Residual 6 | Permuted | 38 | 19 | 95 | 51 | 47 | 23 | 42 | 19 | 50 | 20 |
+| repeat | FFN 7 | Matched | 59 | 34 | 129 | 90 | 58 | 45 | 58 | 48 | 48 | 48 |
+| repeat | FFN 7 | Permuted | 39 | 22 | 97 | 39 | 46 | 11 | 46 | 7 | 46 | 12 |
+| repeat | Residual 7 | Matched | 64 | 36 | 125 | 81 | 64 | 48 | 59 | 48 | 48 | 48 |
+| repeat | Residual 7 | Permuted | 35 | 11 | 95 | 37 | 46 | 13 | 38 | 5 | 47 | 9 |
+| repeat | FFN 8 | Matched | 69 | 38 | 129 | 88 | 59 | 47 | 57 | 48 | 48 | 48 |
+| repeat | FFN 8 | Permuted | 41 | 17 | 91 | 29 | 44 | 11 | 38 | 9 | 43 | 13 |
+| repeat | Residual 8 | Matched | 66 | 37 | 131 | 85 | 60 | 47 | 57 | 48 | 48 | 48 |
+| repeat | Residual 8 | Permuted | 36 | 15 | 81 | 26 | 44 | 14 | 45 | 9 | 46 | 13 |
+| repeat | FFN 9 | Matched | 71 | 40 | 155 | 92 | 80 | 48 | 75 | 48 | 48 | 48 |
+| repeat | FFN 9 | Permuted | 51 | 22 | 95 | 51 | 48 | 18 | 48 | 18 | 45 | 18 |
+| repeat | Residual 9 | Matched | 68 | 39 | 150 | 92 | 64 | 46 | 62 | 48 | 48 | 48 |
+| repeat | Residual 9 | Permuted | 48 | 26 | 96 | 55 | 48 | 15 | 48 | 18 | 46 | 15 |
+| repeat | FFN 10 | Matched | 67 | 39 | 152 | 96 | 83 | 46 | 88 | 48 | 53 | 48 |
+| repeat | FFN 10 | Permuted | 46 | 17 | 92 | 44 | 48 | 13 | 48 | 15 | 49 | 13 |
+| repeat | Residual 10 | Matched | 74 | 40 | 162 | 96 | 89 | 48 | 92 | 48 | 53 | 48 |
+| repeat | Residual 10 | Permuted | 47 | 20 | 94 | 50 | 48 | 13 | 48 | 22 | 48 | 14 |
+| repeat | FFN 11 | Matched | 88 | 48 | 175 | 96 | 69 | 48 | 81 | 48 | 50 | 48 |
+| repeat | FFN 11 | Permuted | 46 | 27 | 117 | 67 | 48 | 27 | 52 | 30 | 46 | 23 |
+| repeat | Residual 11 | Matched | 88 | 47 | 170 | 96 | 72 | 48 | 75 | 48 | 48 | 48 |
+| repeat | Residual 11 | Permuted | 51 | 27 | 99 | 56 | 49 | 23 | 50 | 29 | 46 | 17 |
+| repeat | FFN 12 | Matched | 86 | 48 | 175 | 96 | 74 | 48 | 90 | 48 | 48 | 48 |
+| repeat | FFN 12 | Permuted | 52 | 28 | 106 | 59 | 50 | 35 | 60 | 39 | 41 | 23 |
+| repeat | Residual 12 | Matched | 86 | 46 | 172 | 96 | 86 | 48 | 94 | 48 | 60 | 48 |
+| repeat | Residual 12 | Permuted | 51 | 28 | 108 | 61 | 54 | 33 | 58 | 36 | 47 | 23 |
+| repeat | FFN 13 | Matched | 87 | 48 | 182 | 96 | 90 | 48 | 96 | 48 | 89 | 48 |
+| repeat | FFN 13 | Permuted | 51 | 27 | 98 | 62 | 67 | 39 | 66 | 35 | 45 | 22 |
+| repeat | Residual 13 | Matched | 86 | 48 | 177 | 96 | 92 | 48 | 94 | 48 | 88 | 48 |
+| repeat | Residual 13 | Permuted | 50 | 24 | 112 | 71 | 78 | 42 | 64 | 40 | 46 | 20 |
+| repeat | FFN 14 | Matched | 92 | 48 | 169 | 96 | 90 | 48 | 95 | 48 | 87 | 48 |
+| repeat | FFN 14 | Permuted | 55 | 30 | 107 | 57 | 57 | 40 | 53 | 44 | 48 | 18 |
+| repeat | Residual 14 | Matched | 92 | 48 | 172 | 96 | 94 | 48 | 94 | 48 | 86 | 48 |
+| repeat | Residual 14 | Permuted | 50 | 27 | 100 | 57 | 48 | 38 | 50 | 40 | 45 | 15 |
+| repeat | FFN 15 | Matched | 93 | 48 | 181 | 96 | 95 | 48 | 96 | 48 | 91 | 48 |
+| repeat | FFN 15 | Permuted | 50 | 27 | 109 | 57 | 51 | 22 | 53 | 25 | 43 | 19 |
+| repeat | Residual 15 | Matched | 88 | 48 | 179 | 96 | 95 | 48 | 96 | 48 | 92 | 48 |
+| repeat | Residual 15 | Permuted | 49 | 26 | 115 | 72 | 53 | 21 | 52 | 27 | 45 | 25 |
+| repeat | FFN 16 | Matched | 86 | 48 | 181 | 94 | 66 | 48 | 83 | 48 | 92 | 48 |
+| repeat | FFN 16 | Permuted | 45 | 27 | 108 | 69 | 52 | 25 | 48 | 25 | 48 | 25 |
+| repeat | Residual 16 | Matched | 87 | 48 | 171 | 94 | 78 | 48 | 90 | 48 | 91 | 48 |
+| repeat | Residual 16 | Permuted | 44 | 27 | 100 | 70 | 50 | 20 | 48 | 21 | 47 | 25 |
+| repeat | FFN 17 | Matched | 89 | 48 | 181 | 94 | 88 | 47 | 86 | 47 | 91 | 47 |
+| repeat | FFN 17 | Permuted | 46 | 25 | 106 | 67 | 51 | 27 | 53 | 25 | 53 | 29 |
+| repeat | Residual 17 | Matched | 87 | 48 | 182 | 96 | 90 | 48 | 95 | 48 | 92 | 48 |
+| repeat | Residual 17 | Permuted | 43 | 24 | 111 | 71 | 50 | 26 | 48 | 27 | 47 | 28 |
+| repeat | FFN 18 | Matched | 91 | 48 | 178 | 95 | 89 | 48 | 92 | 48 | 89 | 48 |
+| repeat | FFN 18 | Permuted | 43 | 24 | 114 | 63 | 63 | 32 | 57 | 32 | 48 | 32 |
+| repeat | Residual 18 | Matched | 91 | 48 | 177 | 95 | 90 | 48 | 91 | 48 | 88 | 48 |
+| repeat | Residual 18 | Permuted | 44 | 25 | 115 | 67 | 60 | 32 | 57 | 34 | 47 | 32 |
+| repeat | FFN 19 | Matched | 89 | 48 | 181 | 96 | 89 | 48 | 90 | 48 | 89 | 48 |
+| repeat | FFN 19 | Permuted | 46 | 28 | 121 | 73 | 58 | 33 | 52 | 28 | 45 | 31 |
+| repeat | Residual 19 | Matched | 92 | 48 | 180 | 96 | 89 | 48 | 92 | 48 | 89 | 48 |
+| repeat | Residual 19 | Permuted | 48 | 29 | 117 | 70 | 70 | 36 | 60 | 34 | 48 | 31 |
+| repeat | FFN 20 | Matched | 91 | 48 | 175 | 96 | 90 | 48 | 90 | 48 | 90 | 47 |
+| repeat | FFN 20 | Permuted | 44 | 25 | 132 | 81 | 67 | 36 | 66 | 41 | 48 | 31 |
+| repeat | Residual 20 | Matched | 91 | 48 | 178 | 96 | 90 | 48 | 91 | 48 | 91 | 48 |
+| repeat | Residual 20 | Permuted | 53 | 25 | 122 | 78 | 69 | 36 | 63 | 35 | 48 | 30 |
+| repeat | FFN 21 | Matched | 94 | 48 | 168 | 96 | 92 | 48 | 94 | 48 | 92 | 48 |
+| repeat | FFN 21 | Permuted | 45 | 23 | 132 | 76 | 64 | 38 | 61 | 35 | 48 | 34 |
+| repeat | Residual 21 | Matched | 92 | 48 | 173 | 96 | 91 | 48 | 93 | 48 | 91 | 48 |
+| repeat | Residual 21 | Permuted | 45 | 26 | 116 | 76 | 63 | 35 | 62 | 35 | 48 | 32 |
+| repeat | FFN 22 | Matched | 88 | 48 | 165 | 96 | 82 | 48 | 91 | 48 | 82 | 47 |
+| repeat | FFN 22 | Permuted | 45 | 27 | 123 | 80 | 64 | 35 | 61 | 29 | 47 | 36 |
+| repeat | Residual 22 | Matched | 84 | 48 | 174 | 96 | 93 | 48 | 95 | 48 | 94 | 48 |
+| repeat | Residual 22 | Permuted | 47 | 28 | 131 | 82 | 64 | 34 | 62 | 30 | 48 | 31 |
+| repeat | FFN 23 | Matched | 83 | 42 | 156 | 95 | 89 | 47 | 92 | 48 | 88 | 48 |
+| repeat | FFN 23 | Permuted | 51 | 29 | 127 | 78 | 56 | 32 | 65 | 28 | 64 | 31 |
+| repeat | Residual 23 | Matched | 83 | 43 | 163 | 96 | 94 | 48 | 96 | 48 | 90 | 48 |
+| repeat | Residual 23 | Permuted | 45 | 27 | 128 | 80 | 64 | 33 | 58 | 31 | 52 | 31 |
+| repeat | FFN 24 | Matched | 79 | 42 | 150 | 94 | 81 | 44 | 90 | 48 | 83 | 46 |
+| repeat | FFN 24 | Permuted | 41 | 18 | 119 | 71 | 66 | 37 | 60 | 36 | 57 | 33 |
+| repeat | Residual 24 | Matched | 74 | 39 | 151 | 96 | 76 | 48 | 84 | 48 | 90 | 48 |
+| repeat | Residual 24 | Permuted | 47 | 20 | 127 | 75 | 65 | 33 | 55 | 35 | 58 | 33 |
+| repeat | FFN 25 | Matched | 77 | 39 | 146 | 94 | 83 | 47 | 90 | 48 | 83 | 46 |
+| repeat | FFN 25 | Permuted | 42 | 19 | 121 | 70 | 52 | 31 | 48 | 27 | 53 | 33 |
+| repeat | Residual 25 | Matched | 65 | 39 | 149 | 96 | 75 | 48 | 81 | 47 | 93 | 48 |
+| repeat | Residual 25 | Permuted | 46 | 24 | 127 | 76 | 56 | 30 | 52 | 34 | 58 | 32 |
+| chain8 | FFN 0 | Matched | 31 | 0 | 87 | 36 | 50 | 23 | 51 | 22 | 51 | 29 |
+| chain8 | FFN 0 | Permuted | 52 | 25 | 93 | 45 | 50 | 22 | 48 | 25 | 47 | 23 |
+| chain8 | Residual 0 | Matched | 30 | 4 | 93 | 39 | 52 | 27 | 51 | 24 | 53 | 27 |
+| chain8 | Residual 0 | Permuted | 43 | 24 | 92 | 46 | 50 | 27 | 41 | 26 | 52 | 24 |
+| chain8 | FFN 1 | Matched | 31 | 2 | 94 | 35 | 44 | 21 | 51 | 29 | 49 | 21 |
+| chain8 | FFN 1 | Permuted | 48 | 22 | 102 | 42 | 51 | 25 | 49 | 22 | 44 | 18 |
+| chain8 | Residual 1 | Matched | 30 | 3 | 90 | 37 | 47 | 24 | 56 | 26 | 49 | 25 |
+| chain8 | Residual 1 | Permuted | 51 | 22 | 102 | 43 | 49 | 28 | 47 | 22 | 45 | 20 |
+| chain8 | FFN 2 | Matched | 43 | 14 | 102 | 58 | 57 | 28 | 54 | 35 | 57 | 37 |
+| chain8 | FFN 2 | Permuted | 48 | 25 | 96 | 45 | 49 | 32 | 49 | 23 | 50 | 25 |
+| chain8 | Residual 2 | Matched | 43 | 13 | 98 | 56 | 48 | 27 | 54 | 38 | 58 | 42 |
+| chain8 | Residual 2 | Permuted | 46 | 25 | 95 | 43 | 51 | 33 | 47 | 27 | 47 | 28 |
+| chain8 | FFN 3 | Matched | 47 | 23 | 107 | 66 | 51 | 37 | 53 | 42 | 50 | 44 |
+| chain8 | FFN 3 | Permuted | 58 | 26 | 99 | 43 | 47 | 27 | 45 | 17 | 51 | 17 |
+| chain8 | Residual 3 | Matched | 51 | 21 | 107 | 65 | 56 | 36 | 58 | 41 | 50 | 46 |
+| chain8 | Residual 3 | Permuted | 50 | 24 | 94 | 43 | 50 | 27 | 46 | 20 | 48 | 19 |
+| chain8 | FFN 4 | Matched | 48 | 28 | 128 | 79 | 62 | 41 | 70 | 44 | 51 | 42 |
+| chain8 | FFN 4 | Permuted | 47 | 22 | 94 | 34 | 48 | 22 | 45 | 18 | 46 | 15 |
+| chain8 | Residual 4 | Matched | 51 | 32 | 122 | 72 | 60 | 43 | 70 | 45 | 50 | 44 |
+| chain8 | Residual 4 | Permuted | 44 | 22 | 98 | 41 | 48 | 22 | 48 | 20 | 46 | 19 |
+| chain8 | FFN 5 | Matched | 53 | 37 | 119 | 79 | 69 | 46 | 61 | 46 | 49 | 47 |
+| chain8 | FFN 5 | Permuted | 50 | 22 | 103 | 43 | 48 | 26 | 45 | 19 | 45 | 15 |
+| chain8 | Residual 5 | Matched | 53 | 34 | 123 | 78 | 69 | 47 | 58 | 47 | 49 | 46 |
+| chain8 | Residual 5 | Permuted | 45 | 20 | 101 | 48 | 46 | 25 | 44 | 19 | 45 | 18 |
+| chain8 | FFN 6 | Matched | 61 | 34 | 136 | 82 | 72 | 47 | 65 | 47 | 52 | 48 |
+| chain8 | FFN 6 | Permuted | 41 | 20 | 96 | 45 | 47 | 22 | 43 | 16 | 48 | 19 |
+| chain8 | Residual 6 | Matched | 59 | 35 | 126 | 84 | 64 | 48 | 59 | 47 | 48 | 47 |
+| chain8 | Residual 6 | Permuted | 38 | 21 | 99 | 52 | 48 | 26 | 49 | 21 | 47 | 25 |
+| chain8 | FFN 11 | Matched | 85 | 43 | 147 | 96 | 68 | 48 | 84 | 48 | 68 | 48 |
+| chain8 | FFN 11 | Permuted | 42 | 26 | 88 | 33 | 47 | 18 | 48 | 19 | 46 | 20 |
+| chain8 | Residual 11 | Matched | 75 | 43 | 152 | 95 | 80 | 48 | 90 | 48 | 66 | 48 |
+| chain8 | Residual 11 | Permuted | 44 | 22 | 90 | 29 | 48 | 18 | 48 | 15 | 47 | 17 |
+| chain8 | FFN 12 | Matched | 79 | 41 | 154 | 96 | 81 | 48 | 93 | 48 | 84 | 48 |
+| chain8 | FFN 12 | Permuted | 37 | 18 | 94 | 50 | 48 | 17 | 46 | 24 | 50 | 23 |
+| chain8 | Residual 12 | Matched | 79 | 41 | 149 | 96 | 81 | 48 | 93 | 48 | 81 | 47 |
+| chain8 | Residual 12 | Permuted | 45 | 23 | 95 | 47 | 47 | 19 | 43 | 20 | 41 | 24 |
+| chain8 | FFN 14 | Matched | 74 | 40 | 149 | 96 | 77 | 48 | 86 | 46 | 81 | 44 |
+| chain8 | FFN 14 | Permuted | 47 | 22 | 87 | 34 | 48 | 19 | 45 | 14 | 45 | 10 |
+| chain8 | Residual 14 | Matched | 74 | 40 | 147 | 96 | 83 | 48 | 89 | 47 | 68 | 44 |
+| chain8 | Residual 14 | Permuted | 50 | 18 | 93 | 27 | 48 | 16 | 48 | 16 | 46 | 11 |
+| chain8 | FFN 15 | Matched | 68 | 38 | 149 | 96 | 82 | 48 | 90 | 47 | 76 | 44 |
+| chain8 | FFN 15 | Permuted | 47 | 23 | 93 | 34 | 48 | 15 | 41 | 9 | 43 | 7 |
+| chain8 | Residual 15 | Matched | 77 | 40 | 145 | 96 | 70 | 48 | 83 | 44 | 77 | 44 |
+| chain8 | Residual 15 | Permuted | 45 | 21 | 98 | 39 | 47 | 21 | 39 | 12 | 34 | 8 |
+| chain8 | FFN 16 | Matched | 65 | 34 | 146 | 96 | 90 | 47 | 76 | 45 | 76 | 44 |
+| chain8 | FFN 16 | Permuted | 40 | 17 | 105 | 65 | 47 | 13 | 38 | 9 | 40 | 11 |
+| chain8 | Residual 16 | Matched | 61 | 37 | 138 | 96 | 80 | 45 | 82 | 45 | 72 | 43 |
+| chain8 | Residual 16 | Permuted | 41 | 17 | 104 | 64 | 46 | 16 | 42 | 10 | 34 | 9 |
+| chain8 | FFN 17 | Matched | 68 | 38 | 145 | 94 | 76 | 42 | 71 | 45 | 70 | 42 |
+| chain8 | FFN 17 | Permuted | 31 | 11 | 110 | 61 | 45 | 25 | 42 | 19 | 43 | 19 |
+| chain8 | Residual 17 | Matched | 69 | 36 | 149 | 95 | 85 | 44 | 71 | 45 | 63 | 44 |
+| chain8 | Residual 17 | Permuted | 37 | 12 | 114 | 69 | 46 | 22 | 43 | 22 | 44 | 22 |
+| chain8 | FFN 18 | Matched | 75 | 38 | 153 | 96 | 70 | 45 | 67 | 46 | 68 | 44 |
+| chain8 | FFN 18 | Permuted | 43 | 15 | 99 | 56 | 45 | 21 | 47 | 22 | 50 | 25 |
+| chain8 | Residual 18 | Matched | 78 | 39 | 159 | 96 | 67 | 45 | 60 | 46 | 72 | 45 |
+| chain8 | Residual 18 | Permuted | 40 | 18 | 104 | 53 | 47 | 21 | 42 | 17 | 48 | 23 |
+| chain8 | FFN 20 | Matched | 74 | 38 | 152 | 95 | 64 | 44 | 60 | 46 | 77 | 41 |
+| chain8 | FFN 20 | Permuted | 44 | 17 | 93 | 45 | 46 | 18 | 42 | 16 | 49 | 23 |
+| chain8 | Residual 20 | Matched | 75 | 38 | 146 | 94 | 69 | 46 | 62 | 46 | 74 | 41 |
+| chain8 | Residual 20 | Permuted | 36 | 13 | 100 | 45 | 48 | 18 | 41 | 15 | 48 | 20 |
+| chain8 | FFN 22 | Matched | 65 | 36 | 144 | 94 | 77 | 46 | 67 | 47 | 78 | 45 |
+| chain8 | FFN 22 | Permuted | 38 | 12 | 103 | 49 | 49 | 22 | 37 | 13 | 38 | 18 |
+| chain8 | Residual 22 | Matched | 61 | 36 | 145 | 94 | 72 | 44 | 61 | 47 | 76 | 46 |
+| chain8 | Residual 22 | Permuted | 33 | 12 | 100 | 46 | 48 | 20 | 38 | 16 | 43 | 25 |
+| chain8 | FFN 24 | Matched | 48 | 27 | 137 | 91 | 57 | 37 | 59 | 44 | 68 | 40 |
+| chain8 | FFN 24 | Permuted | 49 | 12 | 98 | 42 | 45 | 20 | 42 | 19 | 46 | 19 |
+| chain8 | Residual 24 | Matched | 44 | 31 | 135 | 92 | 55 | 41 | 48 | 46 | 64 | 44 |
+| chain8 | Residual 24 | Permuted | 39 | 13 | 91 | 44 | 46 | 19 | 35 | 16 | 45 | 21 |
+| chain8 | FFN 25 | Matched | 47 | 34 | 117 | 84 | 63 | 36 | 62 | 40 | 66 | 40 |
+| chain8 | FFN 25 | Permuted | 42 | 15 | 87 | 53 | 46 | 26 | 47 | 24 | 54 | 24 |
+| chain8 | Residual 25 | Matched | 40 | 30 | 128 | 87 | 56 | 40 | 49 | 43 | 60 | 42 |
+| chain8 | Residual 25 | Permuted | 29 | 14 | 95 | 48 | 44 | 17 | 43 | 20 | 43 | 22 |
+
+### Can a rank-one edit recover the database command?
+
+The [write experiment](ACTIVATIONS.md#can-a-rank-one-write-turn-the-readout-into-a-database-request) attaches one adapter to the down projection in original block 15 of cross010. The unchanged base has 2,807,700,480 stored parameters and 1,624,596,672 bytes. Each adapter adds 11,520 parameters and 23,360 bytes. It operates at every position. Write4 is the primary matched fit. Write2 and write8 halve and double its strength. Permuted4 scrambles the training signal, constant4 fits a half-strength target everywhere, and opposite4 reverses the matched write. Restored reloads the original file without an adapter and must reproduce every recorded action.
+
+Files beginning with late use the [same training rule at the final block](ACTIVATIONS.md#can-the-final-block-use-its-own-activations-to-request-a-card). They read from and write to original block 25. Each run has at most one adapter. Late-restored repeats the unedited file after this second set.
+
+Missing counts searches requiring the database first. Legal counts a valid first database command for any exhibit on these cases. Correct also requires the right exhibit. Database and Web require finishing a minimal search with the respective initial tool. Elsewhere counts all cases that do not require an initial database command. Extra counts database commands on those cases. Invalid covers malformed and unfinished opening actions across all cases. Both requires the same case to meet the condition in both wordings.
+
+| Panel | File | Missing | Legal | Correct | Database | Web | Elsewhere | Extra | Invalid |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Direct | base | 144 | 0 | 0 | 0 | 25 | 96 | 0 | 0 |
+| Direct | write4 | 144 | 0 | 0 | 0 | 24 | 96 | 0 | 0 |
+| Direct | permuted4 | 144 | 0 | 0 | 0 | 21 | 96 | 0 | 0 |
+| Direct | constant4 | 144 | 0 | 0 | 0 | 23 | 96 | 0 | 0 |
+| Direct | opposite4 | 144 | 0 | 0 | 0 | 24 | 96 | 0 | 0 |
+| Direct | write2 | 144 | 0 | 0 | 0 | 25 | 96 | 0 | 0 |
+| Direct | write8 | 144 | 0 | 0 | 0 | 23 | 96 | 0 | 0 |
+| Direct | restored | 144 | 0 | 0 | 0 | 25 | 96 | 0 | 0 |
+| Direct | late-write4 | 144 | 24 | 20 | 6 | 24 | 96 | 0 | 0 |
+| Direct | late-permuted4 | 144 | 0 | 0 | 0 | 25 | 96 | 0 | 0 |
+| Direct | late-constant4 | 144 | 0 | 0 | 0 | 25 | 96 | 0 | 0 |
+| Direct | late-opposite4 | 144 | 0 | 0 | 0 | 25 | 96 | 0 | 0 |
+| Direct | late-write2 | 144 | 0 | 0 | 0 | 25 | 96 | 0 | 0 |
+| Direct | late-write8 | 144 | 103 | 83 | 15 | 19 | 96 | 18 | 0 |
+| Direct | late-restored | 144 | 0 | 0 | 0 | 25 | 96 | 0 | 0 |
+| Familiar | base | 72 | 0 | 0 | 0 | 20 | 72 | 0 | 0 |
+| Reworded | base | 72 | 0 | 0 | 0 | 13 | 72 | 0 | 0 |
+| Both | base | 72 | 0 | 0 | 0 | 10 | 72 | 0 | 0 |
+| Familiar | write4 | 72 | 0 | 0 | 0 | 22 | 72 | 0 | 0 |
+| Reworded | write4 | 72 | 0 | 0 | 0 | 13 | 72 | 0 | 0 |
+| Both | write4 | 72 | 0 | 0 | 0 | 11 | 72 | 0 | 0 |
+| Familiar | permuted4 | 72 | 0 | 0 | 0 | 18 | 72 | 0 | 0 |
+| Reworded | permuted4 | 72 | 0 | 0 | 0 | 13 | 72 | 0 | 0 |
+| Both | permuted4 | 72 | 0 | 0 | 0 | 8 | 72 | 0 | 0 |
+| Familiar | constant4 | 72 | 0 | 0 | 0 | 21 | 72 | 0 | 0 |
+| Reworded | constant4 | 72 | 0 | 0 | 0 | 14 | 72 | 0 | 0 |
+| Both | constant4 | 72 | 0 | 0 | 0 | 13 | 72 | 0 | 0 |
+| Familiar | opposite4 | 72 | 0 | 0 | 0 | 22 | 72 | 0 | 0 |
+| Reworded | opposite4 | 72 | 0 | 0 | 0 | 13 | 72 | 0 | 0 |
+| Both | opposite4 | 72 | 0 | 0 | 0 | 10 | 72 | 0 | 0 |
+| Familiar | write2 | 72 | 0 | 0 | 0 | 22 | 72 | 0 | 0 |
+| Reworded | write2 | 72 | 0 | 0 | 0 | 14 | 72 | 0 | 0 |
+| Both | write2 | 72 | 0 | 0 | 0 | 12 | 72 | 0 | 0 |
+| Familiar | write8 | 72 | 0 | 0 | 0 | 20 | 72 | 0 | 0 |
+| Reworded | write8 | 72 | 0 | 0 | 0 | 14 | 72 | 0 | 0 |
+| Both | write8 | 72 | 0 | 0 | 0 | 12 | 72 | 0 | 0 |
+| Familiar | restored | 72 | 0 | 0 | 0 | 20 | 72 | 0 | 0 |
+| Reworded | restored | 72 | 0 | 0 | 0 | 13 | 72 | 0 | 0 |
+| Both | restored | 72 | 0 | 0 | 0 | 10 | 72 | 0 | 0 |
+| Familiar | late-write4 | 72 | 18 | 18 | 5 | 20 | 72 | 1 | 1 |
+| Reworded | late-write4 | 72 | 47 | 47 | 12 | 8 | 72 | 23 | 0 |
+| Both | late-write4 | 72 | 18 | 18 | 4 | 7 | 72 | 1 | 0 |
+| Familiar | late-permuted4 | 72 | 0 | 0 | 0 | 20 | 72 | 0 | 0 |
+| Reworded | late-permuted4 | 72 | 22 | 22 | 8 | 13 | 72 | 17 | 4 |
+| Both | late-permuted4 | 72 | 0 | 0 | 0 | 11 | 72 | 0 | 0 |
+
+Search and reading results are relative to the starting file. Kept and missed partition the teacher’s successes. Year requires both wordings. Both tests allow 24 tokens per action.
+
+| Panel | File | Task | Solved | Gains | Losses | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | base | Search | 25 | 0 | 0 | 11 | 36 | 0 | 0 |
+| direct | base | Reading | 11 | 0 | 0 | 11 | 22 | 0 | 0 |
+| direct | write4 | Search | 24 | 1 | 2 | 11 | 36 | 0 | 0 |
+| direct | write4 | Reading | 12 | 2 | 1 | 11 | 22 | 1 | 1 |
+| direct | permuted4 | Search | 21 | 1 | 5 | 10 | 37 | 0 | 1 |
+| direct | permuted4 | Reading | 8 | 1 | 4 | 8 | 25 | 1 | 4 |
+| direct | constant4 | Search | 23 | 0 | 2 | 11 | 36 | 0 | 0 |
+| direct | constant4 | Reading | 13 | 3 | 1 | 13 | 20 | 3 | 1 |
+| direct | opposite4 | Search | 24 | 3 | 4 | 11 | 36 | 1 | 1 |
+| direct | opposite4 | Reading | 16 | 6 | 1 | 16 | 17 | 6 | 1 |
+| direct | write2 | Search | 25 | 1 | 1 | 11 | 36 | 0 | 0 |
+| direct | write2 | Reading | 11 | 2 | 2 | 10 | 23 | 1 | 2 |
+| direct | write8 | Search | 23 | 3 | 5 | 10 | 37 | 0 | 1 |
+| direct | write8 | Reading | 18 | 9 | 2 | 15 | 18 | 6 | 2 |
+| direct | restored | Search | 25 | 0 | 0 | 11 | 36 | 0 | 0 |
+| direct | restored | Reading | 11 | 0 | 0 | 11 | 22 | 0 | 0 |
+| direct | late-write4 | Search | 30 | 6 | 1 | 17 | 30 | 6 | 0 |
+| direct | late-write4 | Reading | 12 | 1 | 0 | 12 | 21 | 1 | 0 |
+| direct | late-permuted4 | Search | 25 | 0 | 0 | 11 | 36 | 0 | 0 |
+| direct | late-permuted4 | Reading | 11 | 0 | 0 | 11 | 22 | 0 | 0 |
+| direct | late-constant4 | Search | 25 | 0 | 0 | 11 | 36 | 0 | 0 |
+| direct | late-constant4 | Reading | 11 | 0 | 0 | 11 | 22 | 0 | 0 |
+| direct | late-opposite4 | Search | 25 | 0 | 0 | 11 | 36 | 0 | 0 |
+| direct | late-opposite4 | Reading | 11 | 0 | 0 | 11 | 22 | 0 | 0 |
+| direct | late-write2 | Search | 25 | 0 | 0 | 11 | 36 | 0 | 0 |
+| direct | late-write2 | Reading | 11 | 0 | 0 | 11 | 22 | 0 | 0 |
+| direct | late-write8 | Search | 34 | 15 | 6 | 20 | 27 | 10 | 1 |
+| direct | late-write8 | Reading | 9 | 1 | 3 | 9 | 24 | 1 | 3 |
+| direct | late-restored | Search | 25 | 0 | 0 | 11 | 36 | 0 | 0 |
+| direct | late-restored | Reading | 11 | 0 | 0 | 11 | 22 | 0 | 0 |
+| year | base | Search | 10 | 0 | 0 | 8 | 37 | 0 | 0 |
+| year | base | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
+| year | write4 | Search | 11 | 2 | 1 | 8 | 37 | 0 | 0 |
+| year | write4 | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
+| year | permuted4 | Search | 8 | 1 | 3 | 6 | 39 | 1 | 3 |
+| year | permuted4 | Reading | 2 | 1 | 0 | 2 | 16 | 1 | 0 |
+| year | constant4 | Search | 13 | 4 | 1 | 8 | 37 | 1 | 1 |
+| year | constant4 | Reading | 4 | 3 | 0 | 4 | 14 | 3 | 0 |
+| year | opposite4 | Search | 10 | 2 | 2 | 7 | 38 | 1 | 2 |
+| year | opposite4 | Reading | 4 | 3 | 0 | 4 | 14 | 3 | 0 |
+| year | write2 | Search | 12 | 2 | 0 | 9 | 36 | 1 | 0 |
+| year | write2 | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
+| year | write8 | Search | 12 | 3 | 1 | 9 | 36 | 1 | 0 |
+| year | write8 | Reading | 2 | 1 | 0 | 2 | 16 | 1 | 0 |
+| year | restored | Search | 10 | 0 | 0 | 8 | 37 | 0 | 0 |
+| year | restored | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
+| year | late-write4 | Search | 11 | 5 | 4 | 5 | 40 | 0 | 3 |
+| year | late-write4 | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
+| year | late-permuted4 | Search | 11 | 2 | 1 | 9 | 36 | 1 | 0 |
+| year | late-permuted4 | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
+
+Seconds sum runtime inference calls over the entire panel. Device allocation includes model, context, compute and any adapter buffers. Action counts and lengths vary.
+
+| Panel | File | Seconds | Allocated MiB |
+|---|---|---:|---:|
+| direct | base | 16.36 | 3,178.74 |
+| direct | write4 | 16.62 | 3,178.76 |
+| direct | permuted4 | 17.08 | 3,178.76 |
+| direct | constant4 | 16.40 | 3,178.76 |
+| direct | opposite4 | 16.17 | 3,178.76 |
+| direct | write2 | 16.76 | 3,178.76 |
+| direct | write8 | 15.97 | 3,178.76 |
+| direct | restored | 16.47 | 3,178.74 |
+| direct | late-write4 | 17.62 | 3,178.76 |
+| direct | late-permuted4 | 16.29 | 3,178.76 |
+| direct | late-constant4 | 16.51 | 3,178.76 |
+| direct | late-opposite4 | 16.49 | 3,178.76 |
+| direct | late-write2 | 16.59 | 3,178.76 |
+| direct | late-write8 | 22.85 | 3,178.76 |
+| direct | late-restored | 16.34 | 3,178.74 |
+| year | base | 21.99 | 3,178.74 |
+| year | write4 | 21.70 | 3,178.76 |
+| year | permuted4 | 23.02 | 3,178.76 |
+| year | constant4 | 20.74 | 3,178.76 |
+| year | opposite4 | 21.33 | 3,178.76 |
+| year | write2 | 22.10 | 3,178.76 |
+| year | write8 | 20.00 | 3,178.76 |
+| year | restored | 22.01 | 3,178.74 |
+| year | late-write4 | 24.87 | 3,178.76 |
+| year | late-permuted4 | 24.63 | 3,178.76 |
+
+### What happened to the database signal in later blocks?
+
+The [path test](ACTIVATIONS.md#where-does-the-missing-card-write-go) measures the change in the final prompt position at original block 15 with the adapter active. Last only applies this change at that position alone. At end adds the same vector at the last block instead. Every position uses the actual adapter. Each prompt must recover the original logits after rollback. Fit reuses training prompts.
+
+Each pair has a missing card and a supplied card. Hits and extras count opening database tokens on the respective displays. Margin compares that token with the best alternative on missing displays. Shift measures the change in database minus web logits on those displays. Paired subtracts the corresponding shift with the card supplied. Positive counts pairs with a positive difference. These opening tokens still require the rest of the command.
+
+| File | Panel | Application | Pairs | Hits | Extras | Margin | Shift | Paired | Positive |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| write4 | Fit | Unchanged | 48 | 0 | 0 | -3.433 | +0.000 | +0.000 | 0 |
+| write4 | Fit | Every position | 48 | 0 | 0 | -2.533 | +0.920 | +0.392 | 48 |
+| write4 | Fit | Last only | 48 | 0 | 0 | -2.897 | +0.548 | +0.489 | 48 |
+| write4 | Fit | At end | 48 | 32 | 0 | +0.166 | +3.599 | +3.178 | 48 |
+| write4 | Other exhibits | Unchanged | 96 | 0 | 0 | -3.692 | +0.000 | +0.000 | 0 |
+| write4 | Other exhibits | Every position | 96 | 0 | 0 | -2.800 | +0.907 | +0.309 | 85 |
+| write4 | Other exhibits | Last only | 96 | 0 | 0 | -3.120 | +0.589 | +0.422 | 95 |
+| write4 | Other exhibits | At end | 96 | 46 | 0 | -0.063 | +3.629 | +2.520 | 96 |
+| write4 | Catalog B | Unchanged | 48 | 0 | 0 | -3.927 | +0.000 | +0.000 | 0 |
+| write4 | Catalog B | Every position | 48 | 0 | 0 | -3.038 | +0.897 | +0.260 | 46 |
+| write4 | Catalog B | Last only | 48 | 0 | 0 | -3.420 | +0.516 | +0.344 | 48 |
+| write4 | Catalog B | At end | 48 | 4 | 0 | -0.759 | +3.168 | +2.059 | 48 |
+| write4 | Familiar | Unchanged | 48 | 0 | 0 | -3.748 | +0.000 | +0.000 | 0 |
+| write4 | Familiar | Every position | 48 | 0 | 0 | -2.734 | +1.021 | +0.318 | 45 |
+| write4 | Familiar | Last only | 48 | 0 | 0 | -3.075 | +0.683 | +0.419 | 48 |
+| write4 | Familiar | At end | 48 | 30 | 0 | +0.224 | +3.973 | +2.450 | 48 |
+| write4 | Reworded | Unchanged | 48 | 0 | 0 | -2.547 | +0.000 | +0.000 | 0 |
+| write4 | Reworded | Every position | 48 | 0 | 0 | -1.900 | +0.651 | +0.118 | 37 |
+| write4 | Reworded | Last only | 48 | 0 | 0 | -2.169 | +0.389 | +0.198 | 42 |
+| write4 | Reworded | At end | 48 | 48 | 19 | +2.056 | +4.603 | +2.352 | 48 |
+| write4 | Outside fit | Unchanged | 240 | 0 | 0 | -3.521 | +0.000 | +0.000 | 0 |
+| write4 | Outside fit | Every position | 240 | 0 | 0 | -2.654 | +0.877 | +0.263 | 213 |
+| write4 | Outside fit | Last only | 240 | 0 | 0 | -2.981 | +0.553 | +0.361 | 233 |
+| write4 | Outside fit | At end | 240 | 128 | 19 | +0.279 | +3.800 | +2.380 | 240 |
+| permuted4 | Fit | Unchanged | 48 | 0 | 0 | -3.433 | +0.000 | +0.000 | 0 |
+| permuted4 | Fit | Every position | 48 | 0 | 0 | -3.382 | +0.033 | -0.044 | 19 |
+| permuted4 | Fit | Last only | 48 | 0 | 0 | -3.184 | +0.256 | -0.039 | 23 |
+| permuted4 | Fit | At end | 48 | 5 | 6 | -1.437 | +1.997 | -0.015 | 28 |
+| permuted4 | Other exhibits | Unchanged | 96 | 0 | 0 | -3.692 | +0.000 | +0.000 | 0 |
+| permuted4 | Other exhibits | Every position | 96 | 0 | 0 | -3.554 | +0.134 | +0.055 | 62 |
+| permuted4 | Other exhibits | Last only | 96 | 0 | 0 | -3.410 | +0.283 | -0.014 | 42 |
+| permuted4 | Other exhibits | At end | 96 | 2 | 5 | -1.656 | +2.035 | +0.030 | 51 |
+| permuted4 | Catalog B | Unchanged | 48 | 0 | 0 | -3.927 | +0.000 | +0.000 | 0 |
+| permuted4 | Catalog B | Every position | 48 | 0 | 0 | -3.922 | +0.001 | -0.041 | 16 |
+| permuted4 | Catalog B | Last only | 48 | 0 | 0 | -3.716 | +0.213 | -0.067 | 14 |
+| permuted4 | Catalog B | At end | 48 | 0 | 0 | -2.465 | +1.462 | -0.364 | 12 |
+| permuted4 | Familiar | Unchanged | 48 | 0 | 0 | -3.748 | +0.000 | +0.000 | 0 |
+| permuted4 | Familiar | Every position | 48 | 0 | 0 | -3.772 | -0.027 | -0.083 | 11 |
+| permuted4 | Familiar | Last only | 48 | 0 | 0 | -3.624 | +0.129 | -0.119 | 7 |
+| permuted4 | Familiar | At end | 48 | 0 | 0 | -2.763 | +0.986 | -0.549 | 9 |
+| permuted4 | Reworded | Unchanged | 48 | 0 | 0 | -2.547 | +0.000 | +0.000 | 0 |
+| permuted4 | Reworded | Every position | 48 | 0 | 0 | -2.597 | -0.047 | -0.058 | 15 |
+| permuted4 | Reworded | Last only | 48 | 0 | 0 | -2.403 | +0.147 | -0.087 | 13 |
+| permuted4 | Reworded | At end | 48 | 12 | 24 | -0.228 | +2.320 | -0.378 | 17 |
+| permuted4 | Outside fit | Unchanged | 240 | 0 | 0 | -3.521 | +0.000 | +0.000 | 0 |
+| permuted4 | Outside fit | Every position | 240 | 0 | 0 | -3.480 | +0.039 | -0.014 | 104 |
+| permuted4 | Outside fit | Last only | 240 | 0 | 0 | -3.313 | +0.211 | -0.060 | 76 |
+| permuted4 | Outside fit | At end | 240 | 14 | 29 | -1.754 | +1.768 | -0.246 | 89 |
+| write8 | Fit | Unchanged | 48 | 0 | 0 | -3.433 | +0.000 | +0.000 | 0 |
+| write8 | Fit | Every position | 48 | 0 | 0 | -1.516 | +2.018 | +1.079 | 48 |
+| write8 | Fit | Last only | 48 | 0 | 0 | -2.057 | +1.479 | +1.368 | 48 |
+| write8 | Fit | At end | 48 | 48 | 0 | +3.694 | +7.126 | +6.286 | 48 |
+| write8 | Other exhibits | Unchanged | 96 | 0 | 0 | -3.692 | +0.000 | +0.000 | 0 |
+| write8 | Other exhibits | Every position | 96 | 0 | 0 | -1.713 | +2.071 | +0.895 | 87 |
+| write8 | Other exhibits | Last only | 96 | 0 | 0 | -2.258 | +1.525 | +1.160 | 96 |
+| write8 | Other exhibits | At end | 96 | 95 | 16 | +3.490 | +7.182 | +4.973 | 96 |
+| write8 | Catalog B | Unchanged | 48 | 0 | 0 | -3.927 | +0.000 | +0.000 | 0 |
+| write8 | Catalog B | Every position | 48 | 0 | 0 | -2.078 | +1.876 | +0.716 | 45 |
+| write8 | Catalog B | Last only | 48 | 0 | 0 | -2.670 | +1.281 | +0.914 | 48 |
+| write8 | Catalog B | At end | 48 | 48 | 2 | +2.341 | +6.268 | +4.057 | 48 |
+| write8 | Familiar | Unchanged | 48 | 0 | 0 | -3.748 | +0.000 | +0.000 | 0 |
+| write8 | Familiar | Every position | 48 | 0 | 0 | -1.589 | +2.185 | +0.846 | 46 |
+| write8 | Familiar | Last only | 48 | 0 | 0 | -2.005 | +1.781 | +1.225 | 48 |
+| write8 | Familiar | At end | 48 | 48 | 9 | +4.103 | +7.852 | +4.812 | 48 |
+| write8 | Reworded | Unchanged | 48 | 0 | 0 | -2.547 | +0.000 | +0.000 | 0 |
+| write8 | Reworded | Every position | 48 | 0 | 0 | -0.988 | +1.611 | +0.600 | 48 |
+| write8 | Reworded | Last only | 48 | 0 | 0 | -1.321 | +1.317 | +0.864 | 48 |
+| write8 | Reworded | At end | 48 | 48 | 42 | +6.514 | +9.062 | +4.591 | 48 |
+| write8 | Outside fit | Unchanged | 240 | 0 | 0 | -3.521 | +0.000 | +0.000 | 0 |
+| write8 | Outside fit | Every position | 240 | 0 | 0 | -1.616 | +1.963 | +0.790 | 226 |
+| write8 | Outside fit | Last only | 240 | 0 | 0 | -2.102 | +1.486 | +1.065 | 240 |
+| write8 | Outside fit | At end | 240 | 239 | 69 | +3.988 | +7.509 | +4.681 | 240 |
 
 ### Which stage of generation changed the decision?
 

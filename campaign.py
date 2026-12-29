@@ -338,6 +338,11 @@ def order_followups(early_layouts, trimmed):
     import rule_bridge_general
     import rule_bridge_trial
     import rule_brief
+    import rule_card_fresh
+    import rule_card_live
+    import rule_card_path
+    import rule_card_probe
+    import rule_card_trace
     import rule_center
     import rule_chain_states
     import rule_choice
@@ -1885,15 +1890,32 @@ def order_followups(early_layouts, trimmed):
                                                     for band in rule_joint_trial.bands.ARMS:
                                                         yield rule_joint_year.job(band)
                                                     yield rule_band_work.job("repeat")
+                                                    for card_model in rule_card_trace.ARMS:
+                                                        yield rule_card_trace.job(card_model)
+                                                        yield rule_card_probe.job(card_model)
+                                                    yield rule_card_live.w.job()
                                                     for layout in rule_joint_year.REPAIRS:
                                                         yield rule_joint_trial.job(layout, "fresh")
                                                         if layout == "chain2":
+                                                            for evidence_panel in rule_card_live.PANELS:
+                                                                for edit_key in rule_card_live.ARMS:
+                                                                    yield rule_card_live.job(edit_key, evidence_panel)
+                                                            for path_edit in rule_card_path.ARMS:
+                                                                yield rule_card_path.job(path_edit)
+                                                            yield rule_card_live.w.job(late=True)
+                                                            for evidence_panel in rule_card_live.PANELS:
+                                                                for edit_key in rule_card_live.LATE:
+                                                                    yield rule_card_live.job(edit_key, evidence_panel)
+                                                            yield rule_joint_trial.job(rule_card_live.w.BASE, "fresh")
+                                                            for card_regression in rule_card_fresh.ARMS:
+                                                                yield rule_card_fresh.job(card_regression)
                                                             yield rule_band_work.job("cross010")
                                                             yield rule_band_work.job("centered12")
                                                         if layout == "chain4":
                                                             yield rule_band_work.job("loss12")
                                                     for mixed in rule_joint_trial.crossed.ARMS:
-                                                        yield rule_joint_trial.job(mixed, "fresh")
+                                                        if mixed != rule_card_live.w.BASE:
+                                                            yield rule_joint_trial.job(mixed, "fresh")
                                                     for band in rule_joint_trial.bands.ARMS:
                                                         yield rule_joint_trial.job(band, "fresh")
                                                     for layout in rule_band_work.ARMS[4:]:

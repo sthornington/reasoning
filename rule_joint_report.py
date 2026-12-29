@@ -2,6 +2,10 @@
 
 import rule_band_report
 import rule_band_work
+import rule_card_fresh
+import rule_card_live_report
+import rule_card_path
+import rule_card_report
 import rule_joint_replay as replay
 import rule_joint_trial as trial
 import rule_joint_year as year
@@ -282,6 +286,10 @@ def report():
         lines.extend(rule_band_report.report())
         lines.extend(rule_band_report.comparisons(files))
         lines.extend(rule_band_work.report(files))
+        lines.extend(rule_card_report.report())
+        lines.extend(rule_card_live_report.report())
+        lines.extend(rule_card_path.report())
+        lines.extend(rule_card_fresh.report())
     return lines
 
 

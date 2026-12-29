@@ -1,5 +1,11 @@
 # Can the student conserve reasoning and tool use?
 
+A 23,360-byte adapter in the final block raised the number of teacher searches the student kept from 11 to 17 on the first test. On the other year that count fell from eight to five. The ability to issue a database request transferred. Reliable tool choice remains unsolved.
+
+[Which searches did the final block recover?](INQUIRY.md#which-searches-did-the-final-block-recover)
+
+[Where did the edit lose its effect?](INQUIRY.md#where-did-the-edit-lose-its-effect) · [Can the model act on the signal?](INQUIRY.md#can-the-model-act-on-the-signal) · [What happens with more time to reason?](INQUIRY.md#what-happens-with-more-time-to-reason)
+
 A smaller change inside block 12 recovered 16 reading decisions without losing any earlier readings. On a different year it recovered 12. It still lost some searches the teacher solved. A random control also recovered many readings.
 
 [Which choices survived the smaller edit?](INQUIRY.md#can-a-smaller-edit-protect-search-and-reading-together) · [What did two removals cost in reasoning and games?](INQUIRY.md#what-did-two-removals-cost-in-reasoning-and-games)
@@ -6734,8 +6740,9 @@ With only block 16 switched, the first search total rose from 14 to 25. This fil
 | Intact 3.22B | 32 | 30 | 18 | 11 |
 | Two cuts | 21 | 19 | 29 | 6 |
 | Independent repair | 24 | 22 | 26 | 1 |
+| Sequential repair | 24 | 22 | 26 | 4 |
 
-The repair gained seven teacher pairs and lost four relative to the unrepaired file. It lost all six games the unrepaired file won and won a different game. It retained five of the teacher’s eight evidence pairs, up from two. The intact student retained six. All three student files missed all eight logic pairs.
+The independent repair gained seven teacher pairs and lost four relative to the unrepaired file. It lost all six games the unrepaired file won and won a different game. It retained five of the teacher’s eight evidence pairs, up from two. The intact student retained six. The sequential repair adjusted the second gap after applying the first correction. It gained five teacher pairs and lost two relative to the unrepaired file. It won two new games and lost four. Both repairs retained 22 teacher pairs. Sequential repair kept one more ordering pair and one fewer evidence pair than independent repair. All four student files missed all eight logic pairs.
 
 ### Can a smaller edit protect search and reading together?
 
@@ -6764,4 +6771,72 @@ The first evaluation includes 192 searches and 48 readings with 24 tokens per ac
 * Across the ten ways to divide the six fitting exhibits into halves, centered selection [shared an average of 3.5 groups](reports/cognition.md#did-independent-halves-of-the-lessons-select-the-same-groups) out of eleven. Independent random selections would share 3.67 on average. Loss selection shared 9.5. That stability alone did not protect complete decisions.
 * Adding all 33 isolated improvements predicted a gain of 0.510 nats in log probability for the teacher’s opening token. The actual change was −0.034. About half the discrepancy came from [converting logits into probabilities](reports/cognition.md#why-can-the-sum-of-the-effects-have-the-wrong-sign). Most of the rest came from interactions that changed the logits themselves.
 
-**The stronger comparison is still open.** The 120B teacher completed 47 searches with direct replies and 188 with deliberation on the same 192 questions. It gained 141 cases and lost none. Its reading score rose from 33 to 48. The [longer-budget comparison](reports/cognition.md#which-searches-survive-when-the-teacher-can-deliberate) scores each file against the corresponding teacher mode. The instruction and token allowance both changed. These tools work against local evidence catalogs. Open-ended internet research remains untested by this experiment.
+### What happens with more time to reason?
+
+The 120B teacher completed 47 searches with direct replies and 188 with deliberation on the same 192 questions. It gained 141 cases and lost none. Its reading score rose from 33 to 48. The [longer-budget comparison](reports/cognition.md#which-searches-survive-when-the-teacher-can-deliberate) scores each file against the corresponding teacher mode. The instruction and token allowance both changed. These tools work against local evidence catalogs. Open-ended internet research remains untested by this experiment.
+
+**The intact 3.22B student had the opposite result.** It fell from 29 searches to three and from 36 readings to 14. It missed 185 of the teacher’s 188 successful searches in deliberation mode. On 209 of the 240 prompts, it exhausted the allowance before completing even its first action. This happened zero times with direct answers. Inference time summed across the panel rose from 14.1 to 420.1 seconds. The student needs to finish its reasoning and act within the budget. This failure already occurs before removing any layers.
+
+### Can the model act on the signal?
+
+**The representation survived much more reliably than the behavior.** We showed the same question twice with the same measurement. One display included the relevant card. The other replaced it with a distractor. We fitted a [linear classifier](reports/cognition.md#can-a-linear-readout-detect-when-the-relevant-card-is-missing) using only the last prompt position on six training exhibits. We chose a site separately in each file by leaving out one training exhibit at a time. The sites were all inputs to feed-forward down projections. The table gives original block numbers and correct decisions at the fitted threshold.
+
+| Student | Block | Other exhibits /192 | Catalog B /96 | Other year /96 | Reworded /96 | Pairs ordered /240 |
+|---|---:|---:|---:|---:|---:|---:|
+| Intact | 21 | 168 | 92 | 94 | 92 | 240 |
+| Four cuts, block 16 repaired sequentially | 15 | 181 | 94 | 87 | 66 | 240 |
+| Four cuts, centered groups | 12 | 167 | 83 | 83 | 48 | 240 |
+| Eight cuts, sequential | 11 | 147 | 68 | 84 | 68 | 240 |
+
+In all four files the classifier gave the missing card a higher score within every pair outside the fit. The control with half the training quartets reversed ordered 104 of 240 correctly. All four controls selected the same early block. Rewordings reuse cases and these files share a parent, so the comparisons are correlated. The test can pick up a match between names in the question and on the cards. It does not establish general reasoning.
+
+Two results show why the distinction matters. On reworded prompts the centered file’s classifier called every card missing, giving 48 correct decisions out of 96 despite ordering all 48 pairs correctly. And on all 240 missing displays per file the unaided model never selected the database opening token.
+
+**The first attempt to use this signal failed.** We added a [rank-one adapter](reports/cognition.md#can-a-rank-one-edit-recover-the-database-command) to the four-cut file at block 15. It uses the raw activations at the selected site to predict a missing card and writes toward the first token of the database command. It acts on every token. Each adapter adds 11,520 parameters and 23,360 bytes. The base file stays at 1,624,596,672 bytes.
+
+The primary edit completed 24 of 192 searches, down from 25. It gained one and lost two, with the same 11 teacher successes retained out of 47. It completed 12 readings instead of 11, while keeping 11 of the teacher’s 33 readings. On the other year it completed 11 searches under both wordings, up from ten, and kept the same eight of the teacher’s 45. A constant target completed 13. No improvement in the teacher overlap emerged from the primary edit.
+
+All six edits, including the half-strength, double-strength, reversed and control writes, made zero valid first database requests on 144 required cases. They also made zero on the 72 required cases in each wording of the other year. The half-strength and double-strength writes each retained one additional teacher search on the other year. Neither gained a teacher search on the first test. Reloading the base file reproduced every action and generation length in both evaluations.
+
+### Where did the edit lose its effect?
+
+**Later layers weakened this particular write.** On each prompt we [recorded the change](reports/cognition.md#what-happened-to-the-database-signal-in-later-blocks) made by the primary adapter at the last prompt position in block 15. We removed the adapter and injected that same change at the original site or just after the final block. In both injections the prefix was unchanged. Removing the intervention restored all original token scores on all 576 prompts.
+
+The 240 pairs below exclude the fitting prompts. Each contains one missing card and one supplied card. Shift measures how much the database token gained over the web token on missing displays, in logits. The paired effect subtracts the change on the supplied display. An opening requires the database token to beat every alternative.
+
+| Application | Shift | Paired effect | Needed openings /240 | Unnecessary openings /240 |
+|---|---:|---:|---:|---:|
+| Base file | 0.000 | 0.000 | 0 | 0 |
+| Adapter on every token | +0.877 | +0.263 | 0 | 0 |
+| Last position in block 15 | +0.553 | +0.361 | 0 | 0 |
+| Same change at the end | +3.800 | +2.380 | 128 | 19 |
+
+The final injection increased the database preference more for the missing display in every pair. Its success depended on wording. It triggered just four of 48 required openings on Catalog B. All 19 unnecessary openings came from the reworded test. This experiment uses a temporary connection from a middle block to the end and measures only the first token. The [follow-up](ACTIVATIONS.md#can-the-final-block-use-its-own-activations-to-request-a-card) fits an adapter to the final block’s own activations and checks the complete searches.
+
+**Control with scrambled labels.** With the same nominal gain and final injection, the control triggered 14 of 240 required openings and 29 unnecessary ones. Its paired effect was −0.246 logits and favored the missing display in 89 of 240 comparisons. This supports a contribution from the fitted labels. The two updates can have different magnitudes, and the comparisons reuse templates and cases.
+
+**Double strength.** The stronger write in block 15 still produced zero required openings, whether used at every position or only the last. Transferring its last-position change to the end produced 239 of 240 needed openings along with 69 unnecessary ones. Increasing the write can trade missed requests for extra calls. A model that always chose the database token would get all 240 needed openings and all 240 unnecessary ones.
+
+### Which searches did the final block recover?
+
+**The primary adapter recovered six complete database searches on the first test.** We fitted the same type of rank-one edit on the final block’s own activations. It operates on every token without a hook or a separate classifier. No step uses the correct answer at inference. The file with four blocks removed plus its adapter occupies 1,624,620,032 bytes, 12.6% below the intact 3.22B export. This adapter changed behavior and added 23,360 bytes. The earlier block removals account for all the storage savings.
+
+With 24 tokens per action, the edited file sent 24 valid database requests on the 144 cases requiring one. Of these, 20 named the correct exhibit and six finished the entire search with the right evidence and verdict. Five came from the first catalog and one from the second. There were no extra database openings on the other 96 prompts. The [complete action counts](reports/cognition.md#can-a-rank-one-edit-recover-the-database-command) cover the offline catalogs.
+
+| File | Database searches /144 | Web searches /48 | All searches /192 | Teacher searches kept /47 | Reading /48 | Teacher readings kept /33 |
+|---|---:|---:|---:|---:|---:|---:|
+| Four cuts | 0 | 25 | 25 | 11 | 11 | 11 |
+| Final block, matched | 6 | 24 | 30 | 17 | 12 | 12 |
+| Final block, shuffled | 0 | 25 | 25 | 11 | 11 | 11 |
+| Final block, constant | 0 | 25 | 25 | 11 | 11 | 11 |
+| Final block, double gain | 15 | 19 | 34 | 20 | 9 | 9 |
+
+At the primary strength all six gains were searches the teacher solved. The one lost web search was a case the teacher missed in direct mode. The matched edit gained one teacher reading and lost none. Its inference calls took 17.62 seconds in total and the server allocated 3,178.76 MiB in model, context, compute and adapter buffers.
+
+**The higher search score cost earlier successes.** The double gain issued 103 valid database commands and named the right exhibit on 83 of the 144 required cases. It gained 15 searches and lost six. Ten gains and one loss were teacher successes. It issued 18 unnecessary database commands, gained one reading and lost three. The half gain and reversed edit reproduced the base scores.
+
+These are development cases with a constrained command language. Several variants were tested on them. We need [checks on unaided reasoning and play](ACTIVATIONS.md#does-the-final-block-tool-edit-leave-reasoning-and-games-intact). The teacher solved 188 of these searches with deliberation. Success on more direct searches leaves a large gap to that standard.
+
+**The teacher overlap fell on the other year.** Under both wordings the primary edit completed 11 of 120 searches, up from ten. It gained five and lost four. None of the gains were teacher successes and three of the losses were. It kept five of the teacher’s 45 successes, down from eight, and still kept just one of 18 teacher readings. The edited file finished four database searches under both wordings, up from zero, and seven web searches, down from ten.
+
+Of the 72 cases requiring an initial database command in each wording, the edit named the correct exhibit 18 times under familiar wording and 47 times after rewording. On the 72 cases in each wording where the database should stay closed initially, it opened it once with familiar wording and 23 times after rewording. The next improvement must distinguish a missing record from evidence already present across different phrasings.
