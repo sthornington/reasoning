@@ -46,6 +46,27 @@ class Body(torch.nn.Module):
 
 
 class Source(unittest.TestCase):
+    def test_paired_changes_keep_question_identity_across_all_cuts(self):
+        import capacity_report
+
+        groups = {"calculation": {0, 1, 2}, "logic": {3, 4}}
+        kept = {
+            m.FIXED: {0, 3},
+            m.c.LOCAL: {1, 3},
+            m.j.JOINT: {0, 1, 2, 4},
+            m.STREAM: {1},
+        }
+        rows, interaction = capacity_report.source_comparisons(groups, kept)
+        self.assertEqual(len(rows), 4)
+        self.assertIn("| 2 | 2 | 1 | 1 | 1 | 0 |", rows[0])
+        self.assertIn("| 1 | 4 | 1 | 3 | 0 | 3 |", rows[1])
+        self.assertEqual(interaction[:5], [-1, 2, 0, 3, 3])
+        split = list(
+            capacity_report.source_skills({"grid": {0, 1, 2}, "logic": {3, 4}}, kept)
+        )
+        self.assertIn("| Intact | Grid | 3 | 1 | 3 | 1 | 2 | 0 | 2 |", split[0])
+        self.assertIn("| Intact | Other skills | 2 | 1 | 1 | 0 | 1 | 1 | 0 |", split[2])
+
     def test_position_counts(self):
         ids = torch.zeros(136, 40)
         ends = torch.arange(136) % 23 + 16

@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+At the same 2.39B model size, spreading calibration samples through the prompts preserved more of the teacher’s grid reasoning. On the other 40 reasoning pairs the teacher solved, it gained two in one comparison and none in the other. All four files failed every short search.
+
+The [four-file comparison](INQUIRY.md#does-the-best-internal-score-identify-the-best-cut) shows why we cannot choose weights by their activation error alone. A [follow-up at the same sample count](ACTIVATIONS.md#does-it-matter-where-we-sample-the-same-200-positions) separates position from coverage.
+
 Two repairs of the 2.69B student each kept 43 of the 120B teacher’s 92 correct puzzle answers. The starting student kept 33. Each repair gained 25 and lost 15. Fixing two command formatting errors recovered every search the repairs had lost on one catalog.
 
 The [paired results](INQUIRY.md#can-we-restore-calculation-ability-without-losing-searches) compare the same decisions across files. Both repairs retained more teacher answers than their matched controls. Neither met the conservation target.
@@ -416,6 +420,46 @@ All three files missed every one of the short-budget teacher's 47 searches. The 
 | Other example | 4 | 4 | 44 | 1 |
 
 The same-example file lost ten teacher pairs and gained two relative to joint selection. The eight-pair gap favored joint selection by four to twelve pairs in the descriptive 95% interval. Both files have the same deployment size. The earlier search selected channels from intact inputs at 2,176 positions. The three later searches saw the effect of earlier cuts at 200 decision positions. A [crossed comparison](ACTIVATIONS.md#do-later-cuts-need-intact-inputs-or-more-positions) separates input source from how we sample positions.
+
+### Does the best internal score identify the best cut?
+
+**The internal score ranked both sampling choices backwards on this reasoning panel.** We narrowed the same 3.22B student to 2.39B parameters in four ways. The first choice was whether to select later channels from the intact model or after applying earlier cuts. The second was whether to observe 200 positions near decisions or 2,176 positions spread across the same 136 sequences. All four files use 1,413,442,464 bytes.
+
+| Inputs when choosing channels | Positions | Response error ↓ | Teacher pairs kept /48 | Grid /8 | Other /40 | Games /12 |
+|---|---:|---:|---:|---:|---:|---:|
+| Intact | 200 | 1.2694 | 4 | 2 | 2 | 0 |
+| Intact | 2,176 | 1.4272 | 12 | 8 | 4 | 1 |
+| Earlier cuts | 200 | 1.2857 | 3 | 1 | 2 | 0 |
+| Earlier cuts | 2,176 | 1.4040 | 8 | 6 | 2 | 1 |
+
+The [deployment measurements](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) show a 23.95% file reduction from 1,858,489,248 bytes. The parent has 3,221,978,112 active parameters and stores 3,244,981,248 including padding. All four cuts have 2,386,197,504 parameters. Server buffers fell from 3,689.8 to 3,251.2 MiB. Batched reasoning and game times were 173.2, 171.4, 171.7 and 192.8 seconds in table order, versus 192.2 for the parent. The runs generated different numbers of tokens.
+
+The [activation comparison](reports/cognition.md#should-channel-selection-use-inputs-from-the-intact-model) measures how much the final response to changing a premise differs from the intact student on 32 separate pairs. Lower is closer. Broader sampling increased this error by 12.43% with intact inputs and 9.20% with earlier cuts. The earlier cuts changed 7,094 and 8,139 channel choices respectively at the two sample counts.
+
+The [paired reasoning comparison](reports/cognition.md#do-internal-errors-and-autonomous-behavior-favor-the-same-cuts) gave each file 768 tokens per question or turn. With intact inputs, broader sampling gained nine teacher pairs and lost one. With earlier cuts, it gained six and lost one. The descriptive 95% intervals for the net gains were +4 to +12 and +1 to +9. These comparisons reuse the Fresh panel that motivated the experiment.
+
+We separated the grid tasks after seeing the results. Grid problems accounted for six of the eight additional pairs with intact inputs and all five with earlier cuts. On the other skills the changes were +2 (−1 to +5) and 0 (−3 to +3). All four files lost every teacher success in ordering, logic and riddles. The intact student kept 30 teacher pairs and won 11 games. Even the best cut lost 18 of those 30 pairs.
+
+**None of the four files made a valid tool call in 240 episodes each.** The [short tool tests](reports/cognition.md#do-internal-errors-and-autonomous-behavior-favor-the-same-cuts) allowed 24 tokens per turn. With the evidence supplied, the files kept 20, 21, 22 and 25 of the teacher’s 33 reading successes in table order. No file qualifies for deployment.
+
+The [location test](ACTIVATIONS.md#does-it-matter-where-we-sample-the-same-200-positions) changes the sample positions while holding the count at 200. Only 12 positions overlap with the original decision sample. The [channel gain test](ACTIVATIONS.md#can-each-surviving-channel-restore-part-of-the-deleted-signal) keeps the best cut’s channel identities fixed and changes how strongly those channels contribute.
+
+### Did adjusting channel strength restore the signal?
+
+**The fit using matched premise changes missed its prediction.** We froze the channels in the 2.39B joint cut that kept twelve teacher pairs. At each layer, we fitted one multiplier per retained channel to reproduce more of the intact 3.22B student’s output. We stored the multipliers in existing weight scales. All three files still have 2,386,197,504 parameters in 1,413,442,464 bytes.
+
+| Fit | Calibration error on answer changes | Calibration error on tool changes | Separate response error | Searches /192 | Teacher readings /33 |
+|---|---:|---:|---:|---:|---:|
+| Untreated cut | 100% | 100% | 1.4272 | 0 | 21 |
+| Ordinary activations | 100.26% | 100.03% | 1.4071 | 0 | 21 |
+| Matched changes | 92.69% | 85.94% | 1.4434 | 0 | 21 |
+| Mismatched changes | 99.57% | 86.48% | 1.4234 | 0 | 21 |
+
+The [measurement by layer](reports/cognition.md#can-we-restore-a-channels-contribution-at-the-same-size) uses the same matched changes for all fits. The percentages compare squared local error to the untreated cut. On 32 separate premise pairs the matched fit had lower final response error on only seven pairs against the ordinary fit and ten against the mismatched fit. The matched fit increased overall error by 2.58% and 1.40% respectively. Each file answered immediately on all 240 short tool and reading requests.
+
+The [first longer run](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) used the ordinary fit. It retained eight of 48 teacher pairs, including seven grids. Against the untreated cut, it gained one and lost five. It lost the one game the untreated cut had won. This is one panel and one fit. The other two files still need independent reasoning tests.
+
+**Did the file accurately represent the intended edit?** The [audit of all 126,464 up rows per file](reports/cognition.md#how-closely-did-the-packed-rows-follow-a-common-multiplier) bounds relative error at about 0.12% on decoded weights and 0.26% in the BF16 activation experiment. For the matched fit, disagreement between the activation intervention and the reloaded file reached 0.8251 times the intact model’s response to changed premises. These quantities measure different things. A [layer replay](ACTIVATIONS.md#where-do-the-scaled-activations-and-stored-weights-diverge) tests the separate effects of moving the multiplier and storing it.
 
 ### Did optimizing channel interactions help at the same size?
 

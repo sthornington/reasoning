@@ -220,6 +220,10 @@ def run(k, budget, panel=None):
     ids = panel.verified(read(panel.INPUTS))
     path = panel.marker(k, budget)
     path.parent.mkdir(parents=True, exist_ok=True)
+    if budget == LONG:
+        long_plan = plan(k, LONG, panel)
+        inputs = (panel.questions(), [], ids[LONG])
+        r.live.verify_panel_inputs(long_plan, inputs)
     ref = k == "teacher"
     if ref:
         from teach_large import LargeTeacher
@@ -251,9 +255,7 @@ def run(k, budget, panel=None):
             args["model_path"] = (
                 f.t.b.o.path(f.t.b.SOURCE) if k == r.INTACT else f.t.path(k)
             )
-        r.live.run_plan(
-            path, plan(k, LONG), panel_inputs=(panel.questions(), [], ids[LONG]), **args
-        )
+        r.live.run_plan(path, long_plan, panel_inputs=inputs, **args)
         checked(k, LONG, panel)
 
 

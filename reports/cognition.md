@@ -16648,6 +16648,99 @@ Positive reductions favor the matched file. Descriptive 95% intervals resample w
 | Uniform joint | 27 | +12.11% | +7.92% to +16.50% |
 | Uniform individual | 25 | +9.61% | +6.80% to +12.45% |
 
+### Should channel selection use inputs from the intact model?
+
+The [crossed comparison](ACTIVATIONS.md#do-later-cuts-need-intact-inputs-or-more-positions) changes which inputs reach later layers while choosing weights. Decision positions include tool actions. Distributed positions span the same 136 sequences. They also increase the position count. All files minimize local deletion error without a residual target. Changed counts channel replacements relative to selecting with intact inputs at the same positions. Error measures the reloaded response to 32 separate premise changes. The [free answers](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) test whether a closer response preserves decisions.
+
+| File | Positions | Layer inputs | Parameters | Bytes | Changed | Error |
+|---|---:|---|---:|---:|---:|---:|
+| Intact decisions 2.39B | 200 | Intact | 2,386,197,504 | 1,413,442,464 | 0 | 1.2694 |
+| Local residual 2.39B | 200 | Earlier cuts | 2,386,197,504 | 1,413,442,464 | 7094 | 1.2857 |
+| Uniform joint | 2176 | Intact | 2,386,197,504 | 1,413,442,464 | 0 | 1.4272 |
+| Propagated positions 2.39B | 2176 | Earlier cuts | 2,386,197,504 | 1,413,442,464 | 8139 | 1.4040 |
+
+### Do internal errors and autonomous behavior favor the same cuts?
+
+The first two comparisons use intact inputs instead of applying earlier cuts. The last two replace 200 decision positions with 2,176 positions across each set of sequences. A positive reduction means less final response error for the candidate on 32 premise pairs. The intervals resample the four pairs within each of eight tasks.
+
+| Candidate | Reference | Lower error /32 | Reduction | 95% interval |
+|---|---|---:|---:|---|
+| Intact decisions 2.39B | Local residual 2.39B | 22 | +1.27% | -0.67% to +3.22% |
+| Uniform joint | Propagated positions 2.39B | 17 | -1.65% | -5.85% to +1.99% |
+| Uniform joint | Intact decisions 2.39B | 5 | -12.43% | -17.32% to -8.08% |
+| Propagated positions 2.39B | Local residual 2.39B | 6 | -9.20% | -11.69% to -6.90% |
+
+With 24 tokens per reply, first actions cover 192 searches and 48 readings across both catalogs. Calls count parsed requests to either tool. Other includes invalid replies and timeouts. Kept uses the short teacher’s correct readings. Time sums batched runs without loading. MiB counts server buffers.
+
+| File | Calls | Answer | Other | Search /192 | Reading /48 | Kept /33 | MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Intact decisions 2.39B | 0 | 222 | 18 | 0 | 21 | 20 | 3,251.2 | 7.92 |
+| Local residual 2.39B | 0 | 224 | 16 | 0 | 23 | 22 | 3,251.2 | 7.89 |
+| Uniform joint | 0 | 240 | 0 | 0 | 22 | 21 | 3,251.2 | 7.19 |
+| Propagated positions 2.39B | 0 | 240 | 0 | 0 | 27 | 25 | 3,251.2 | 7.18 |
+
+On Fresh, each file received 768 tokens per question or turn. Count both answers correct on the same 48 pairs the teacher solved. The descriptive intervals resample teacher successes within each skill.
+
+| Candidate | Reference | Reference kept | Candidate kept | Both | Gain | Loss | Net | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| Intact decisions 2.39B | Local residual 2.39B | 3 | 4 | 0 | 4 | 3 | 1 | -4 to +6 |
+| Uniform joint | Propagated positions 2.39B | 8 | 12 | 7 | 5 | 1 | 4 | +0 to +9 |
+| Uniform joint | Intact decisions 2.39B | 4 | 12 | 3 | 9 | 1 | 8 | +4 to +12 |
+| Propagated positions 2.39B | Local residual 2.39B | 3 | 8 | 2 | 6 | 1 | 5 | +1 to +9 |
+
+The interaction measures how much the advantage of intact inputs changed when coverage increased. All four outcomes for a pair travel together in resampling.
+
+| More positions after cuts | More positions intact | Intact at 200 | Intact at 2,176 | Interaction | 95% interval |
+|---:|---:|---:|---:|---:|---|
+| 5 | 8 | 1 | 4 | 3 | -3 to +9 |
+
+After reviewing Fresh, we separated grid tasks from the other skills. Each row compares 2,176 distributed positions against the 200 decision positions at the same input source.
+
+| Inputs | Tasks | Teacher | Decisions | Distributed | Both | Gain | Loss | Net | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Intact | Grid | 8 | 2 | 8 | 2 | 6 | 0 | 6 | +3 to +8 |
+| Earlier cuts | Grid | 8 | 1 | 6 | 1 | 5 | 0 | 5 | +2 to +7 |
+| Intact | Other skills | 40 | 2 | 4 | 1 | 3 | 1 | 2 | -1 to +5 |
+| Earlier cuts | Other skills | 40 | 2 | 2 | 1 | 1 | 1 | 0 | -3 to +3 |
+
+### Can we restore a channel’s contribution at the same size?
+
+The [gain experiment](ACTIVATIONS.md#can-each-surviving-channel-restore-part-of-the-deleted-signal) changes existing FP16 coefficients in the 2.39B joint cut. Fields counts coefficients changed. RMS averages the per-layer root mean square adjustment. The last four columns show mean local squared error relative to the untreated cut on calibration positions and three kinds of matched change. The controls use the same comparison even when fitted on other contrasts.
+
+| File | Parameters | Bytes | Fields | RMS | Distributed | Question | Answer | Tool |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Ordinary channel gains | 2,386,197,504 | 1,413,442,464 | 3,010,733 | 7.97% | 96.771% | 100.496% | 100.264% | 100.032% |
+| Paired channel gains | 2,386,197,504 | 1,413,442,464 | 3,015,829 | 10.15% | 98.828% | 99.067% | 92.685% | 85.937% |
+| Rotated channel gains | 2,386,197,504 | 1,413,442,464 | 3,014,911 | 9.69% | 98.563% | 100.280% | 99.569% | 86.481% |
+
+On 32 separate premise pairs, final response error for the untreated cut is 1.4272. Activation applies ideal gains before each down projection. File uses all reloaded weights. Difference measures disagreement between the two interventions relative to the intact response. The numbered columns change just that layer and compare to the intact response. Lower is closer. [Standalone answers](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) measure the remaining reasoning gap.
+
+| File | Activation | File error | Difference | Layer 4 | Layer 7 | Layer 17 | Layer 25 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Ordinary channel gains | 1.4201 | 1.4071 | 0.8389 | 1.4150 | 1.4365 | 1.4194 | 1.4232 |
+| Paired channel gains | 1.4452 | 1.4434 | 0.8251 | 1.4161 | 1.4405 | 1.4294 | 1.4251 |
+| Rotated channel gains | 1.4312 | 1.4234 | 0.8293 | 1.4341 | 1.4472 | 1.4330 | 1.4260 |
+
+The 32 pairs stay matched across files. Positive reductions mean the candidate was closer to the intact response. Intervals resample within task.
+
+| Candidate | Reference | Lower error /32 | Reduction | 95% interval |
+|---|---|---:|---:|---|
+| Ordinary channel gains | Uniform joint | 18 | +1.40% | -0.39% to +3.22% |
+| Paired channel gains | Uniform joint | 13 | -1.14% | -2.98% to +0.59% |
+| Paired channel gains | Ordinary channel gains | 7 | -2.58% | -3.79% to -1.39% |
+| Paired channel gains | Rotated channel gains | 10 | -1.40% | -2.58% to -0.24% |
+| Rotated channel gains | Uniform joint | 19 | +0.26% | -1.37% to +1.83% |
+
+### How closely did the packed rows follow a common multiplier?
+
+The [audit](ACTIVATIONS.md#how-much-distortion-enters-when-a-gain-is-stored) bounds the relative weight error using all stored scale values. Span is the widest feasible interval for an individual multiplier. Decoded measures the weight distortion after changing the stored scales. BF16 also rounds both sets of decoded weights as in the activation study. The intervals describe which values the stored coefficients allow. They use a different denominator from the final response measurement.
+
+| File | Up rows | Span | Decoded | BF16 |
+|---|---:|---:|---|---|
+| Ordinary channel gains | 126,464 | 0.000727 | 0.11804% to 0.11881% | 0.26231% to 0.26273% |
+| Paired channel gains | 126,464 | 0.000745 | 0.11778% to 0.11853% | 0.26226% to 0.26267% |
+| Rotated channel gains | 126,464 | 0.000808 | 0.11789% to 0.11864% | 0.26225% to 0.26266% |
+
 ### Did complete teacher replies identify which layers to narrow?
 
 The [allocation test](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses two groups of 60 verified teacher replies. One group selects layer widths. The other checks the choices on different exhibits and puzzle families. We give each reply equal weight, averaging the negative log probability of all target tokens including the stop. Lower values are better. Each token receives the correct preceding text during this measurement. Free generation is tested separately.
@@ -17188,6 +17281,9 @@ The development panels are Main with 112 question pairs and 24 games and Repeat 
 | Fresh | Matched residual 2.39B | 5 | 4 | 44 | 0 | 0 | 77,770 | 205.3 | 3,251.2 |
 | Fresh | Local residual 2.39B | 3 | 3 | 45 | 0 | 0 | 72,290 | 171.7 | 3,251.2 |
 | Fresh | Rotated residual 2.39B | 4 | 4 | 44 | 1 | 1 | 71,374 | 204.2 | 3,251.2 |
+| Fresh | Intact decisions 2.39B | 4 | 4 | 44 | 0 | 0 | 73,432 | 173.2 | 3,251.2 |
+| Fresh | Propagated positions 2.39B | 9 | 8 | 40 | 1 | 1 | 61,512 | 192.8 | 3,251.2 |
+| Fresh | Ordinary channel gains | 9 | 8 | 40 | 0 | 0 | 66,447 | 186.8 | 3,251.2 |
 | Fresh | Uniform individual | 5 | 5 | 43 | 1 | 1 | 61,165 | 203.4 | 3,251.2 |
 | Fresh | Uniform joint | 13 | 12 | 36 | 1 | 1 | 71,124 | 171.4 | 3,251.2 |
 | Fresh | Uniform scrambled | 9 | 9 | 39 | 0 | 0 | 69,598 | 155.6 | 3,251.2 |
@@ -17219,6 +17315,9 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Fresh | Uniform joint | Matched residual 2.39B | 4 | 12 | 2 | 10 | 2 | 8 | +4 to +12 |
 | Fresh | Uniform joint | Local residual 2.39B | 3 | 12 | 2 | 10 | 1 | 9 | +5 to +13 |
 | Fresh | Uniform joint | Rotated residual 2.39B | 4 | 12 | 3 | 9 | 1 | 8 | +4 to +11 |
+| Fresh | Uniform joint | Intact decisions 2.39B | 4 | 12 | 3 | 9 | 1 | 8 | +4 to +12 |
+| Fresh | Uniform joint | Propagated positions 2.39B | 8 | 12 | 7 | 5 | 1 | 4 | +0 to +9 |
+| Fresh | Uniform joint | Ordinary channel gains | 8 | 12 | 7 | 5 | 1 | 4 | +0 to +8 |
 | Fresh | Uniform joint | Uniform individual | 5 | 12 | 4 | 8 | 1 | 7 | +3 to +12 |
 | Fresh | Paired 2.39B | Uniform individual | 5 | 9 | 4 | 5 | 1 | 4 | +0 to +8 |
 | Fresh | Decision 2.39B | Uniform individual | 5 | 7 | 3 | 4 | 2 | 2 | -2 to +6 |
@@ -17242,6 +17341,14 @@ For each teacher pair that the reference solved and the candidate lost, we check
 | Repeat | Uniform individual | Intact 3.22B | 24 | 48 | 48 | 9 | 33 |
 | Repeat | Uniform joint | Uniform individual | 2 | 4 | 4 | 2 | 4 |
 | Repeat | Uniform joint | Uniform scrambled | 1 | 2 | 2 | 0 | 2 |
+| Fresh | Intact decisions 2.39B | Local residual 2.39B | 3 | 6 | 6 | 1 | 3 |
+| Fresh | Intact decisions 2.39B | Uniform joint | 9 | 18 | 18 | 4 | 8 |
+| Fresh | Intact decisions 2.39B | Uniform individual | 2 | 4 | 4 | 1 | 0 |
+| Fresh | Propagated positions 2.39B | Local residual 2.39B | 1 | 2 | 2 | 1 | 2 |
+| Fresh | Propagated positions 2.39B | Uniform joint | 5 | 10 | 10 | 3 | 3 |
+| Fresh | Propagated positions 2.39B | Uniform individual | 2 | 4 | 4 | 2 | 2 |
+| Fresh | Ordinary channel gains | Uniform joint | 5 | 10 | 10 | 4 | 4 |
+| Fresh | Ordinary channel gains | Intact 3.22B | 22 | 44 | 44 | 13 | 32 |
 | Fresh | Matched residual 2.39B | Local residual 2.39B | 1 | 2 | 2 | 0 | 2 |
 | Fresh | Matched residual 2.39B | Rotated residual 2.39B | 3 | 6 | 6 | 1 | 6 |
 | Fresh | Matched residual 2.39B | Uniform joint | 10 | 20 | 20 | 3 | 18 |
@@ -17276,6 +17383,14 @@ For games the last four columns partition the teacher's wins into those shared b
 | Repeat | Uniform individual | Intact 3.22B | 12 | 0 | 0 | 10 | 2 |
 | Repeat | Uniform joint | Uniform individual | 12 | 0 | 0 | 0 | 12 |
 | Repeat | Uniform joint | Uniform scrambled | 12 | 0 | 0 | 2 | 10 |
+| Fresh | Intact decisions 2.39B | Local residual 2.39B | 12 | 0 | 0 | 0 | 12 |
+| Fresh | Intact decisions 2.39B | Uniform joint | 12 | 0 | 0 | 1 | 11 |
+| Fresh | Intact decisions 2.39B | Uniform individual | 12 | 0 | 0 | 1 | 11 |
+| Fresh | Propagated positions 2.39B | Local residual 2.39B | 12 | 0 | 1 | 0 | 11 |
+| Fresh | Propagated positions 2.39B | Uniform joint | 12 | 0 | 1 | 1 | 10 |
+| Fresh | Propagated positions 2.39B | Uniform individual | 12 | 0 | 1 | 1 | 10 |
+| Fresh | Ordinary channel gains | Uniform joint | 12 | 0 | 0 | 1 | 11 |
+| Fresh | Ordinary channel gains | Intact 3.22B | 12 | 0 | 0 | 11 | 1 |
 | Fresh | Matched residual 2.39B | Local residual 2.39B | 12 | 0 | 0 | 0 | 12 |
 | Fresh | Matched residual 2.39B | Rotated residual 2.39B | 12 | 0 | 0 | 1 | 11 |
 | Fresh | Matched residual 2.39B | Uniform joint | 12 | 0 | 0 | 1 | 11 |
@@ -17336,6 +17451,12 @@ From No first to Wins, each game counts once. No second means the model complete
 | Fresh | Local residual 2.39B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 1 | 0 |
 | Fresh | Rotated residual 2.39B | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 1 | 1 |
 | Fresh | Rotated residual 2.39B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 3 | 1 | 0 |
+| Fresh | Intact decisions 2.39B | 1 | 6 | 3 | 0 | 0 | 1 | 0 | 0 | 1 | 3 | 1 | 0 |
+| Fresh | Intact decisions 2.39B | 2 | 6 | 4 | 2 | 2 | 0 | 2 | 0 | 1 | 1 | 2 | 0 |
+| Fresh | Propagated positions 2.39B | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 3 | 0 | 1 |
+| Fresh | Propagated positions 2.39B | 2 | 6 | 4 | 1 | 1 | 0 | 1 | 0 | 2 | 3 | 0 | 0 |
+| Fresh | Ordinary channel gains | 1 | 6 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 2 | 0 |
+| Fresh | Ordinary channel gains | 2 | 6 | 3 | 2 | 0 | 0 | 4 | 0 | 0 | 0 | 2 | 0 |
 | Fresh | Uniform individual | 1 | 6 | 4 | 3 | 1 | 0 | 3 | 0 | 0 | 1 | 1 | 1 |
 | Fresh | Uniform individual | 2 | 6 | 3 | 2 | 1 | 0 | 3 | 0 | 0 | 1 | 2 | 0 |
 | Fresh | Uniform joint | 1 | 6 | 3 | 3 | 2 | 0 | 4 | 0 | 0 | 1 | 0 | 1 |
@@ -17374,6 +17495,9 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Matched residual 2.39B | 16 | 0 | 16 | 6.00 | 10 | 10 | 12 | 1 | 1 | 0 | 0 | 0 |
 | Fresh | Local residual 2.39B | 16 | 1 | 13 | 6.00 | 10 | 8 | 12 | 6 | 2 | 0 | 0 | 0 |
 | Fresh | Rotated residual 2.39B | 16 | 1 | 14 | 6.00 | 10 | 8 | 12 | 4 | 1 | 1 | 0 | 0 |
+| Fresh | Intact decisions 2.39B | 16 | 0 | 15 | 6.00 | 10 | 10 | 12 | 4 | 2 | 0 | 0 | 1 |
+| Fresh | Propagated positions 2.39B | 16 | 0 | 14 | 6.00 | 10 | 9 | 12 | 8 | 3 | 1 | 1 | 4 |
+| Fresh | Ordinary channel gains | 16 | 0 | 12 | 6.00 | 10 | 7 | 12 | 5 | 1 | 0 | 0 | 0 |
 | Fresh | Uniform individual | 16 | 0 | 14 | 6.00 | 10 | 10 | 12 | 5 | 3 | 1 | 1 | 0 |
 | Fresh | Uniform joint | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 2 | 0 | 1 | 0 | 0 |
 | Fresh | Uniform scrambled | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 0 | 1 | 0 | 0 | 0 |
@@ -17478,6 +17602,27 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Rotated residual 2.39B | logic | 8 | 0 | 8 |
 | Fresh | Rotated residual 2.39B | riddle | 8 | 0 | 8 |
 | Fresh | Rotated residual 2.39B | rule | 1 | 1 | 0 |
+| Fresh | Intact decisions 2.39B | balance | 7 | 1 | 6 |
+| Fresh | Intact decisions 2.39B | order | 8 | 0 | 8 |
+| Fresh | Intact decisions 2.39B | grid | 8 | 2 | 6 |
+| Fresh | Intact decisions 2.39B | evidence | 8 | 1 | 7 |
+| Fresh | Intact decisions 2.39B | logic | 8 | 0 | 8 |
+| Fresh | Intact decisions 2.39B | riddle | 8 | 0 | 8 |
+| Fresh | Intact decisions 2.39B | rule | 1 | 0 | 1 |
+| Fresh | Propagated positions 2.39B | balance | 7 | 1 | 6 |
+| Fresh | Propagated positions 2.39B | order | 8 | 0 | 8 |
+| Fresh | Propagated positions 2.39B | grid | 8 | 6 | 2 |
+| Fresh | Propagated positions 2.39B | evidence | 8 | 0 | 8 |
+| Fresh | Propagated positions 2.39B | logic | 8 | 0 | 8 |
+| Fresh | Propagated positions 2.39B | riddle | 8 | 0 | 8 |
+| Fresh | Propagated positions 2.39B | rule | 1 | 1 | 0 |
+| Fresh | Ordinary channel gains | balance | 7 | 1 | 6 |
+| Fresh | Ordinary channel gains | order | 8 | 0 | 8 |
+| Fresh | Ordinary channel gains | grid | 8 | 7 | 1 |
+| Fresh | Ordinary channel gains | evidence | 8 | 0 | 8 |
+| Fresh | Ordinary channel gains | logic | 8 | 0 | 8 |
+| Fresh | Ordinary channel gains | riddle | 8 | 0 | 8 |
+| Fresh | Ordinary channel gains | rule | 1 | 0 | 1 |
 | Fresh | Uniform individual | balance | 7 | 0 | 7 |
 | Fresh | Uniform individual | order | 8 | 0 | 8 |
 | Fresh | Uniform individual | grid | 8 | 4 | 4 |
@@ -17571,6 +17716,16 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | First | Local residual 2.39B | Read | 13 | 18 | 13 | 5 | 3.2 | 3,251.2 |
 | 24 | First | Rotated residual 2.39B | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
 | 24 | First | Rotated residual 2.39B | Read | 12 | 18 | 12 | 6 | 3.2 | 3,251.2 |
+| 24 | First | Intact decisions 2.39B | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Intact decisions 2.39B | Read | 11 | 18 | 11 | 7 | 3.2 | 3,251.2 |
+| 24 | First | Propagated positions 2.39B | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Propagated positions 2.39B | Read | 15 | 18 | 15 | 3 | 3.2 | 3,251.2 |
+| 24 | First | Ordinary channel gains | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Ordinary channel gains | Read | 11 | 18 | 11 | 7 | 3.2 | 3,251.2 |
+| 24 | First | Paired channel gains | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Paired channel gains | Read | 11 | 18 | 11 | 7 | 3.2 | 3,251.2 |
+| 24 | First | Rotated channel gains | Search | 0 | 27 | 0 | 27 | 3.2 | 3,251.2 |
+| 24 | First | Rotated channel gains | Read | 11 | 18 | 11 | 7 | 3.2 | 3,251.2 |
 | 24 | First | Card conditional | Search | 10 | 27 | 5 | 22 | 9.8 | 3,251.2 |
 | 24 | First | Card conditional | Read | 11 | 18 | 8 | 10 | 9.8 | 3,251.2 |
 | 24 | First | Card common | Search | 0 | 27 | 0 | 27 | 8.7 | 3,251.2 |
@@ -17675,6 +17830,16 @@ Search requires a correct final decision and the shortest sufficient set of MCP 
 | 24 | Second | Local residual 2.39B | Read | 10 | 15 | 9 | 6 | 4.7 | 3,251.2 |
 | 24 | Second | Rotated residual 2.39B | Search | 0 | 20 | 0 | 20 | 4.1 | 3,251.2 |
 | 24 | Second | Rotated residual 2.39B | Read | 10 | 15 | 9 | 6 | 4.1 | 3,251.2 |
+| 24 | Second | Intact decisions 2.39B | Search | 0 | 20 | 0 | 20 | 4.8 | 3,251.2 |
+| 24 | Second | Intact decisions 2.39B | Read | 10 | 15 | 9 | 6 | 4.8 | 3,251.2 |
+| 24 | Second | Propagated positions 2.39B | Search | 0 | 20 | 0 | 20 | 4.0 | 3,251.2 |
+| 24 | Second | Propagated positions 2.39B | Read | 12 | 15 | 10 | 5 | 4.0 | 3,251.2 |
+| 24 | Second | Ordinary channel gains | Search | 0 | 20 | 0 | 20 | 4.0 | 3,251.2 |
+| 24 | Second | Ordinary channel gains | Read | 11 | 15 | 10 | 5 | 4.0 | 3,251.2 |
+| 24 | Second | Paired channel gains | Search | 0 | 20 | 0 | 20 | 4.0 | 3,251.2 |
+| 24 | Second | Paired channel gains | Read | 11 | 15 | 10 | 5 | 4.0 | 3,251.2 |
+| 24 | Second | Rotated channel gains | Search | 0 | 20 | 0 | 20 | 4.1 | 3,251.2 |
+| 24 | Second | Rotated channel gains | Read | 11 | 15 | 10 | 5 | 4.1 | 3,251.2 |
 | 24 | Second | Card conditional | Search | 13 | 20 | 3 | 17 | 13.6 | 3,251.2 |
 | 24 | Second | Card conditional | Read | 12 | 15 | 9 | 6 | 13.6 | 3,251.2 |
 | 24 | Second | Card common | Search | 12 | 20 | 5 | 15 | 10.9 | 3,251.2 |
@@ -17764,6 +17929,11 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | First | Matched residual 2.39B | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Local residual 2.39B | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Rotated residual 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Intact decisions 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Propagated positions 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Ordinary channel gains | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Paired channel gains | 0 | 0 | 0 | 0 | 0 |
+| 24 | First | Rotated channel gains | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Card conditional | 0 | 0 | 10 | 0 | 0 |
 | 24 | First | Card common | 0 | 0 | 0 | 0 | 0 |
 | 24 | First | Card shuffled | 0 | 0 | 8 | 0 | 0 |
@@ -17798,6 +17968,11 @@ For the direct weight edits, the next three columns count successful searches by
 | 24 | Second | Matched residual 2.39B | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | Local residual 2.39B | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | Rotated residual 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Intact decisions 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Propagated positions 2.39B | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Ordinary channel gains | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Paired channel gains | 0 | 0 | 0 | 0 | 0 |
+| 24 | Second | Rotated channel gains | 0 | 0 | 0 | 0 | 0 |
 | 24 | Second | Card conditional | 0 | 10 | 3 | 1 | 0 |
 | 24 | Second | Card common | 0 | 12 | 0 | 1 | 0 |
 | 24 | Second | Card shuffled | 0 | 10 | 3 | 1 | 0 |
@@ -17836,6 +18011,11 @@ The first four action columns cover 24 second-catalog cases with the right card 
 | 24 | Matched residual 2.39B | 0 | 0 | 23 | 1 | 0 | 0 |
 | 24 | Local residual 2.39B | 0 | 0 | 21 | 3 | 0 | 0 |
 | 24 | Rotated residual 2.39B | 0 | 0 | 23 | 1 | 0 | 0 |
+| 24 | Intact decisions 2.39B | 0 | 0 | 19 | 5 | 0 | 0 |
+| 24 | Propagated positions 2.39B | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Ordinary channel gains | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Paired channel gains | 0 | 0 | 24 | 0 | 0 | 0 |
+| 24 | Rotated channel gains | 0 | 0 | 24 | 0 | 0 | 0 |
 | 24 | Card conditional | 14 | 13 | 0 | 10 | 15 | 5 |
 | 24 | Card common | 24 | 18 | 0 | 0 | 19 | 6 |
 | 24 | Card shuffled | 20 | 17 | 0 | 4 | 14 | 5 |
@@ -17906,6 +18086,11 @@ Among those 24 card cases, the following rows condition on a valid first call fo
 | 24 | Matched residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Local residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rotated residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Propagated positions 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Ordinary channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Paired channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rotated channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 14B interaction | 18 | 15 | 0 | 0 | 17 | 1 | 17 | 10 | 5 |
 | 24 | 14B mean | 18 | 15 | 0 | 0 | 17 | 1 | 17 | 10 | 5 |
 | 24 | 14B reversed | 17 | 14 | 1 | 0 | 15 | 1 | 15 | 9 | 4 |
@@ -17945,6 +18130,11 @@ We matched 24 requests for the same card by adding one observation from an unrel
 | 24 | Matched residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Local residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rotated residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Propagated positions 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Ordinary channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Paired channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rotated channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 14B interaction | 18 | 20 | 18 | 0 | 2 | 0 | 0 |
 | 24 | 14B mean | 18 | 20 | 18 | 0 | 2 | 0 | 0 |
 | 24 | 14B reversed | 17 | 20 | 17 | 0 | 3 | 0 | 0 |
@@ -17985,6 +18175,11 @@ The next table follows those extra-observation prompts after a correct request. 
 | 24 | Matched residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Local residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Rotated residual 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact decisions 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Propagated positions 2.39B | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Ordinary channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Paired channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Rotated channel gains | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | 14B interaction | 20 | 5 | 13 | 4 | 3 | 0 | 3 | 2 | 0 |
 | 24 | 14B mean | 20 | 5 | 11 | 5 | 4 | 0 | 4 | 3 | 0 |
 | 24 | 14B reversed | 20 | 5 | 12 | 5 | 3 | 0 | 3 | 2 | 0 |
@@ -18010,6 +18205,17 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Search | 14B interaction | Uniform individual | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | 14B mean | Common gain | 27 | 2 | 0 | 5 | 20 |
 | 24 | First | Search | 14B reversed | Common gain | 27 | 0 | 0 | 7 | 20 |
+| 24 | First | Search | Intact decisions 2.39B | Local residual 2.39B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Intact decisions 2.39B | Uniform joint | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Intact decisions 2.39B | Uniform individual | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Propagated positions 2.39B | Local residual 2.39B | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Propagated positions 2.39B | Uniform joint | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Propagated positions 2.39B | Uniform individual | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Paired channel gains | Ordinary channel gains | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Paired channel gains | Rotated channel gains | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Paired channel gains | Uniform joint | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Ordinary channel gains | Uniform joint | 27 | 0 | 0 | 0 | 27 |
+| 24 | First | Search | Rotated channel gains | Uniform joint | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Matched residual 2.39B | Local residual 2.39B | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Matched residual 2.39B | Rotated residual 2.39B | 27 | 0 | 0 | 0 | 27 |
 | 24 | First | Search | Matched residual 2.39B | Uniform joint | 27 | 0 | 0 | 0 | 27 |
@@ -18097,6 +18303,17 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | First | Read | 14B interaction | Uniform individual | 18 | 5 | 2 | 9 | 2 |
 | 24 | First | Read | 14B mean | Common gain | 18 | 2 | 0 | 5 | 11 |
 | 24 | First | Read | 14B reversed | Common gain | 18 | 0 | 0 | 7 | 11 |
+| 24 | First | Read | Intact decisions 2.39B | Local residual 2.39B | 18 | 7 | 4 | 6 | 1 |
+| 24 | First | Read | Intact decisions 2.39B | Uniform joint | 18 | 6 | 5 | 5 | 2 |
+| 24 | First | Read | Intact decisions 2.39B | Uniform individual | 18 | 8 | 3 | 6 | 1 |
+| 24 | First | Read | Propagated positions 2.39B | Local residual 2.39B | 18 | 12 | 3 | 1 | 2 |
+| 24 | First | Read | Propagated positions 2.39B | Uniform joint | 18 | 11 | 4 | 0 | 3 |
+| 24 | First | Read | Propagated positions 2.39B | Uniform individual | 18 | 14 | 1 | 0 | 3 |
+| 24 | First | Read | Paired channel gains | Ordinary channel gains | 18 | 11 | 0 | 0 | 7 |
+| 24 | First | Read | Paired channel gains | Rotated channel gains | 18 | 11 | 0 | 0 | 7 |
+| 24 | First | Read | Paired channel gains | Uniform joint | 18 | 11 | 0 | 0 | 7 |
+| 24 | First | Read | Ordinary channel gains | Uniform joint | 18 | 11 | 0 | 0 | 7 |
+| 24 | First | Read | Rotated channel gains | Uniform joint | 18 | 11 | 0 | 0 | 7 |
 | 24 | First | Read | Matched residual 2.39B | Local residual 2.39B | 18 | 11 | 2 | 2 | 3 |
 | 24 | First | Read | Matched residual 2.39B | Rotated residual 2.39B | 18 | 11 | 2 | 1 | 4 |
 | 24 | First | Read | Matched residual 2.39B | Uniform joint | 18 | 11 | 2 | 0 | 5 |
@@ -18184,6 +18401,17 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | Second | Search | 14B interaction | Uniform individual | 20 | 0 | 5 | 0 | 15 |
 | 24 | Second | Search | 14B mean | Common gain | 20 | 4 | 1 | 0 | 15 |
 | 24 | Second | Search | 14B reversed | Common gain | 20 | 4 | 0 | 0 | 16 |
+| 24 | Second | Search | Intact decisions 2.39B | Local residual 2.39B | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Intact decisions 2.39B | Uniform joint | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Intact decisions 2.39B | Uniform individual | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Propagated positions 2.39B | Local residual 2.39B | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Propagated positions 2.39B | Uniform joint | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Propagated positions 2.39B | Uniform individual | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Paired channel gains | Ordinary channel gains | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Paired channel gains | Rotated channel gains | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Paired channel gains | Uniform joint | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Ordinary channel gains | Uniform joint | 20 | 0 | 0 | 0 | 20 |
+| 24 | Second | Search | Rotated channel gains | Uniform joint | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Matched residual 2.39B | Local residual 2.39B | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Matched residual 2.39B | Rotated residual 2.39B | 20 | 0 | 0 | 0 | 20 |
 | 24 | Second | Search | Matched residual 2.39B | Uniform joint | 20 | 0 | 0 | 0 | 20 |
@@ -18271,6 +18499,17 @@ For each comparison we count only the teacher's successful decisions. Both and N
 | 24 | Second | Read | 14B interaction | Uniform individual | 15 | 3 | 4 | 7 | 1 |
 | 24 | Second | Read | 14B mean | Common gain | 15 | 0 | 0 | 9 | 6 |
 | 24 | Second | Read | 14B reversed | Common gain | 15 | 0 | 0 | 9 | 6 |
+| 24 | Second | Read | Intact decisions 2.39B | Local residual 2.39B | 15 | 8 | 1 | 1 | 5 |
+| 24 | Second | Read | Intact decisions 2.39B | Uniform joint | 15 | 9 | 0 | 1 | 5 |
+| 24 | Second | Read | Intact decisions 2.39B | Uniform individual | 15 | 9 | 0 | 1 | 5 |
+| 24 | Second | Read | Propagated positions 2.39B | Local residual 2.39B | 15 | 9 | 1 | 0 | 5 |
+| 24 | Second | Read | Propagated positions 2.39B | Uniform joint | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Propagated positions 2.39B | Uniform individual | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Paired channel gains | Ordinary channel gains | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Paired channel gains | Rotated channel gains | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Paired channel gains | Uniform joint | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Ordinary channel gains | Uniform joint | 15 | 10 | 0 | 0 | 5 |
+| 24 | Second | Read | Rotated channel gains | Uniform joint | 15 | 10 | 0 | 0 | 5 |
 | 24 | Second | Read | Matched residual 2.39B | Local residual 2.39B | 15 | 8 | 0 | 1 | 6 |
 | 24 | Second | Read | Matched residual 2.39B | Rotated residual 2.39B | 15 | 8 | 0 | 1 | 6 |
 | 24 | Second | Read | Matched residual 2.39B | Uniform joint | 15 | 8 | 0 | 2 | 5 |

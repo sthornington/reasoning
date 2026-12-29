@@ -9,10 +9,14 @@ import capacity_cross as cross
 import capacity_lessons as lessons
 import capacity_live as c
 import capacity_prefix as prefix
+import channel_amplitude as amplitude
 import channel_contrast as contrast
+import channel_coverage as coverage
 import channel_decision as decision
+import channel_drift
 import channel_feedback as feedback
 import channel_joint as joint
+import channel_rounding
 import channel_source as source_input
 import channel_wide as wide
 import evidence_gain as eg
@@ -44,8 +48,13 @@ CONTROLS = {
     trans.REVERSE: (trans.PARENT,),
     source_input.FIXED: (feedback.LOCAL, joint.JOINT, joint.BASE),
     source_input.STREAM: (feedback.LOCAL, joint.JOINT, joint.BASE),
+    coverage.FIXED: (source_input.FIXED, joint.JOINT, coverage.STREAM, c.z.t.INTACT),
+    coverage.STREAM: (feedback.LOCAL, source_input.STREAM, c.z.t.INTACT),
     decision.MATCH: (decision.SIGN, joint.JOINT, joint.BASE, c.z.t.INTACT),
     decision.SIGN: (joint.JOINT, joint.BASE, c.z.t.INTACT),
+    amplitude.PAIRED: (amplitude.PLAIN, amplitude.ROTATE, joint.JOINT, c.z.t.INTACT),
+    amplitude.PLAIN: (joint.JOINT, c.z.t.INTACT),
+    amplitude.ROTATE: (joint.JOINT, c.z.t.INTACT),
     feedback.MATCH: (
         feedback.LOCAL,
         feedback.ROTATE,
@@ -309,6 +318,165 @@ def channel_tables(data, labels, *, larger=False):
         "| Control | Wins /32 | Reduction | 95% interval |",
         "|---|---:|---:|---:|",
         *comparisons,
+        "",
+    ]
+
+
+def source_comparisons(groups, kept):
+    """Compare one change at a time, keeping the four outcomes of each pair together."""
+    fixed, local = source_input.FIXED, feedback.LOCAL
+    joint_file, stream = joint.JOINT, source_input.STREAM
+    pairs = [(fixed, local), (joint_file, stream), (joint_file, fixed), (stream, local)]
+    changes = [
+        row(LABELS[new], LABELS[old], *rec.comparison(groups, kept[old], kept[new]))
+        for new, old in pairs
+    ]
+    interaction = rec.interaction(
+        groups, kept[local], kept[fixed], kept[stream], kept[joint_file]
+    )
+    return changes, interaction
+
+
+def source_skills(groups, kept):
+    """Explore concentration of the coverage effect, retaining paired outcomes."""
+    for grid, label in [(True, "Grid"), (False, "Other skills")]:
+        strata = {k: v for k, v in groups.items() if (k == "grid") == grid}
+        if not strata:
+            continue
+        target = set.union(*strata.values())
+        for name, old, new in (
+            ("Intact", source_input.FIXED, joint.JOINT),
+            ("Earlier cuts", feedback.LOCAL, source_input.STREAM),
+        ):
+            yield row(
+                name,
+                label,
+                len(target),
+                *rec.comparison(strata, kept[old] & target, kept[new] & target),
+            )
+
+
+def crossed_inputs():
+    if not source_input.DONE.exists():
+        return []
+    fixed, local = source_input.FIXED, feedback.LOCAL
+    stream = source_input.STREAM
+    files = {
+        k: v
+        for d in (source_input.checked(), feedback.checked(), joint.checked())
+        for k, v in d["files"].items()
+    }
+    keys = (fixed, local, joint.JOINT, stream)
+    estimates = [
+        row(
+            LABELS[new],
+            LABELS[old],
+            *compare_errors(files[new]["losses"], files[old]["losses"]),
+        )
+        for new, old in [
+            (fixed, local),
+            (joint.JOINT, stream),
+            (joint.JOINT, fixed),
+            (stream, local),
+        ]
+    ]
+    lines = [
+        "### Do internal errors and autonomous behavior favor the same cuts?",
+        "",
+        "The first two comparisons use intact inputs instead of applying earlier cuts. The last two replace 200 decision positions with 2,176 positions across each set of sequences. A positive reduction means less final response error for the candidate on 32 premise pairs. The intervals resample the four pairs within each of eight tasks.",
+        "",
+        "| Candidate | Reference | Lower error /32 | Reduction | 95% interval |",
+        "|---|---|---:|---:|---|",
+        *estimates,
+        "",
+    ]
+    if all(c.marker(k, "direct").exists() for k in keys):
+        from collections import Counter
+
+        a = g.t.checked("teacher", "direct", keep_reading=True)[0]["reading"]
+        b = g.checked("teacher", "direct")[0]["reading"]
+        actions = []
+        for k in keys:
+            scores, doc = c.checked(k, "direct")
+            starts = Counter(
+                q["actions"][0][0]
+                for catalog in ("first", "second")
+                for q in doc[catalog]["rows"]
+            )
+            calls = starts["facts"] + starts["web"]
+            if sum(starts.values()) != 240:
+                raise ValueError("Incomplete action history")
+            first, second = scores["first"], scores["second"]
+            actions.append(
+                row(
+                    LABELS[k],
+                    calls,
+                    starts["answer"],
+                    240 - calls - starts["answer"],
+                    len(first["tools"]) + len(second["minimal"]),
+                    len(first["reading"]) + len(second["reading"]),
+                    len(first["reading"] & a) + len(second["reading"] & b),
+                    f"{sum(doc['buffers'].values()):,.1f}",
+                    f"{doc['first']['seconds'] + doc['second']['seconds']:.2f}",
+                )
+            )
+        lines += [
+            "With 24 tokens per reply, first actions cover 192 searches and 48 readings across both catalogs. Calls count parsed requests to either tool. Other includes invalid replies and timeouts. Kept uses the short teacher’s correct readings. Time sums batched runs without loading. MiB counts server buffers.",
+            "",
+            "| File | Calls | Answer | Other | Search /192 | Reading /48 | Kept /33 | MiB | Seconds |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *actions,
+            "",
+        ]
+    for panel, bench in {"fresh": c.fresh, **rec.ua.PANELS}.items():
+        if not all(c.marker(k, panel).exists() for k in keys):
+            continue
+        teacher = rec.get(bench, panel, "teacher")
+        outcomes = {k: c.checked(k, panel)[0] for k in keys}
+        groups, kept = rec.matched(teacher, outcomes)
+        rows, interaction = source_comparisons(groups, kept)
+        lines += [
+            f"On {panel.title()}, each file received 768 tokens per question or turn. Count both answers correct on the same {len(teacher['pairs'])} pairs the teacher solved. The descriptive intervals resample teacher successes within each skill.",
+            "",
+            "| Candidate | Reference | Reference kept | Candidate kept | Both | Gain | Loss | Net | 95% interval |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---|",
+            *rows,
+            "",
+            "The interaction measures how much the advantage of intact inputs changed when coverage increased. All four outcomes for a pair travel together in resampling.",
+            "",
+            "| More positions after cuts | More positions intact | Intact at 200 | Intact at 2,176 | Interaction | 95% interval |",
+            "|---:|---:|---:|---:|---:|---|",
+            row(*interaction),
+            "",
+            "After reviewing Fresh, we separated grid tasks from the other skills. Each row compares 2,176 distributed positions against the 200 decision positions at the same input source.",
+            "",
+            "| Inputs | Tasks | Teacher | Decisions | Distributed | Both | Gain | Loss | Net | 95% interval |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
+            *source_skills(groups, kept),
+            "",
+        ]
+    return lines
+
+
+def gain_comparisons():
+    if not amplitude.DONE.exists():
+        return []
+    data = amplitude.checked()
+    files = data["files"]
+    scores = {joint.JOINT: data["cut"], **{k: v["losses"] for k, v in files.items()}}
+    rows = []
+    for k in files:
+        for ref in (joint.JOINT, amplitude.PLAIN, amplitude.ROTATE):
+            if ref == joint.JOINT or k == amplitude.PAIRED:
+                rows.append(
+                    row(LABELS[k], LABELS[ref], *compare_errors(scores[k], scores[ref]))
+                )
+    return [
+        "The 32 pairs stay matched across files. Positive reductions mean the candidate was closer to the intact response. Intervals resample within task.",
+        "",
+        "| Candidate | Reference | Lower error /32 | Reduction | 95% interval |",
+        "|---|---|---:|---:|---|",
+        *rows,
         "",
     ]
 
@@ -1212,6 +1380,8 @@ def reasoning():
                 wide.JOINT,
                 *contrast.PAIRED,
                 *contrast.DECISIONS,
+                amplitude.PAIRED,
+                *m.COVERAGE,
                 routes.TARGET,
             ):
                 if k in ("teacher", leader) or leader not in results:
@@ -1227,6 +1397,8 @@ def reasoning():
                         wide.JOINT,
                         *contrast.PAIRED,
                         *contrast.DECISIONS,
+                        amplitude.PAIRED,
+                        *m.COVERAGE,
                         routes.TARGET,
                     )
                     and k not in CONTROLS[leader]
@@ -1449,7 +1621,9 @@ def tools():
                     *m.TIMING,
                     *m.FEEDBACK,
                     *m.SOURCE_INPUTS,
+                    *m.COVERAGE,
                     *m.DECISION,
+                    *m.AMPLITUDE,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1520,7 +1694,9 @@ def tools():
                     *m.TIMING,
                     *m.FEEDBACK,
                     *m.SOURCE_INPUTS,
+                    *m.COVERAGE,
                     *m.DECISION,
+                    *m.AMPLITUDE,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1622,7 +1798,13 @@ def report():
         + contrasts()
         + propagated()
         + source_input.report()
+        + crossed_inputs()
+        + coverage.report()
         + decision.report()
+        + amplitude.report()
+        + gain_comparisons()
+        + channel_rounding.report()
+        + channel_drift.report()
         + replies()
         + levels()
         + prefixes()

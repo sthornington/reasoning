@@ -41,10 +41,18 @@ def config(k, task):
         import channel_source
 
         info = channel_source.checked()["files"][k]
+    elif k in m.COVERAGE:
+        import channel_coverage
+
+        info = channel_coverage.checked()["files"][k]
     elif k in m.DECISION:
         import channel_decision
 
         info = channel_decision.checked()["files"][k]
+    elif k in m.AMPLITUDE:
+        import channel_amplitude
+
+        info = channel_amplitude.checked()["files"][k]
     elif k in m.FEEDBACK:
         import channel_feedback
 
@@ -255,10 +263,18 @@ def jobs(task, files=m.FILES):
             import channel_source
 
             source = channel_source.DONE
+        if k in m.COVERAGE:
+            import channel_coverage
+
+            source = channel_coverage.DONE
         if k in m.DECISION:
             import channel_decision
 
             source = channel_decision.DONE
+        if k in m.AMPLITUDE:
+            import channel_amplitude
+
+            source = channel_amplitude.DONE
         if k in m.FEEDBACK:
             import channel_feedback
 

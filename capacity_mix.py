@@ -65,9 +65,18 @@ SOURCE_INPUTS = {
     "source-fixed": "Intact decisions 2.39B",
     "source-stream": "Propagated positions 2.39B",
 }
+COVERAGE = {
+    "coverage-fixed": "Distributed 200 intact",
+    "coverage-stream": "Distributed 200 propagated",
+}
 DECISION = {
     "decision-paired": "Paired margins 2.39B",
     "decision-scramble": "Scrambled margins 2.39B",
+}
+AMPLITUDE = {
+    "amplitude-plain": "Ordinary channel gains",
+    "amplitude-paired": "Paired channel gains",
+    "amplitude-rotate": "Rotated channel gains",
 }
 FEEDBACK = {
     "feedback-match": "Matched residual 2.39B",
@@ -104,7 +113,9 @@ ALL = {
     **RECORD,
     **FEEDBACK,
     **SOURCE_INPUTS,
+    **COVERAGE,
     **DECISION,
+    **AMPLITUDE,
     **ROUTES,
     **FILES,
     **RAW,

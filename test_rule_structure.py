@@ -12,6 +12,48 @@ import rule_structure_report as rep
 
 
 class Transfer(unittest.TestCase):
+    def test_long_driver_uses_selected_panel_before_loading_teacher(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        import rule_confirm
+        import rule_rewrite
+
+        for panel in (m, rule_rewrite, rule_confirm):
+            prompts = panel.requests()
+            ids = {p: [j, 34] for j, p in enumerate(prompts)}
+            with (
+                TemporaryDirectory() as root,
+                patch.object(panel, "ROOT", Path(root)),
+                patch.object(m, "read", return_value={}),
+                patch.object(panel, "verified", return_value={m.LONG: ids}),
+                patch.object(m.r.z, "spec", return_value={"budget": m.LONG}),
+                patch.object(m, "checked", return_value=({}, {})),
+                patch.object(m.r.live, "run_plan") as runner,
+                patch("teach_large.LargeTeacher") as load,
+            ):
+                panel.marker("teacher", m.SHORT).parent.mkdir(parents=True)
+                panel.marker("teacher", m.SHORT).touch()
+                for k in ("teacher", m.r.BASE):
+                    m.run(k, m.LONG, panel)
+                    args, kwargs = runner.call_args
+                    self.assertEqual(args[1]["cases"], panel.CASES)
+                    self.assertEqual(
+                        kwargs["panel_inputs"], (panel.questions(), [], ids)
+                    )
+                    m.r.live.verify_panel_inputs(args[1], kwargs["panel_inputs"])
+                self.assertEqual(load.call_count, 1)
+                with patch.object(panel, "CASES", "different"):
+                    self.assertRaisesRegex(
+                        ValueError,
+                        "Unmatched panel inputs",
+                        m.run,
+                        "teacher",
+                        m.LONG,
+                        panel,
+                    )
+                self.assertEqual(load.call_count, 1)
+
     def test_budget_counts_match_the_teacher_and_keep_limits_separate(self):
         def scores(a, b):
             return {"first": {"answers": a, "pairs": b, "replies": a}}

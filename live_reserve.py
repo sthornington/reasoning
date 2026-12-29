@@ -430,6 +430,18 @@ def run(role, mode):
     run_plan(file, plan)
 
 
+def verify_panel_inputs(plan, panel_inputs):
+    qs, games, prompts = panel_inputs
+    requests = pr.prompts(qs, games)
+    if (
+        plan["cases"] != digest(qs)
+        or plan["layouts"] != digest((GAME, games))
+        or set(prompts) != set(requests)
+        or plan["inputs"] != digest((requests, [prompts[p] for p in requests]))
+    ):
+        raise ValueError("Unmatched panel inputs")
+
+
 def run_plan(
     file,
     plan,
@@ -451,14 +463,7 @@ def run_plan(
         qs, games = fresh(), layouts()
     else:
         qs, games, prompts = panel_inputs
-        requests = pr.prompts(qs, games)
-        if (
-            plan["cases"] != digest(qs)
-            or plan["layouts"] != digest((GAME, games))
-            or set(prompts) != set(requests)
-            or plan["inputs"] != digest((requests, [prompts[p] for p in requests]))
-        ):
-            raise ValueError("Unmatched panel inputs")
+        verify_panel_inputs(plan, panel_inputs)
         if role != "teacher":
             override["prompt_ids"] = prompts
             override["run_log"] = file.with_suffix(".log")

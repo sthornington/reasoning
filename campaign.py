@@ -209,8 +209,11 @@ def order_followups(early_layouts, trimmed):
     import card_order_cut
     import card_order_fit
     import card_parity
+    import channel_amplitude
     import channel_contrast
+    import channel_coverage
     import channel_decision
+    import channel_drift
     import channel_feedback
     import channel_joint
     import channel_policy
@@ -1525,9 +1528,17 @@ def order_followups(early_layouts, trimmed):
                                                             check,
                                                             capacity_mix.SOURCE_INPUTS,
                                                         )
+                                                    yield channel_amplitude.job()
+                                                    yield from capacity_live.jobs(
+                                                        "direct", capacity_mix.AMPLITUDE
+                                                    )
                                                     yield rule_rewrite.job(
                                                         "teacher", 768
                                                     )
+                                                    yield from capacity_live.jobs(
+                                                        "fresh", capacity_mix.AMPLITUDE
+                                                    )
+                                                    yield channel_drift.job()
                                                     for student in rule_rank.STUDENTS.values():
                                                         yield rule_rank.job(student)
                                                     yield channel_decision.job()
@@ -1538,6 +1549,11 @@ def order_followups(early_layouts, trimmed):
                                                     for name in rule_repair.RANKS:
                                                         yield transfer_trials.pop(name)
                                                     yield rule_stage.job("structure")
+                                                    yield channel_coverage.job()
+                                                    for check in ("direct", "fresh"):
+                                                        yield from capacity_live.jobs(
+                                                            check, capacity_mix.COVERAGE
+                                                        )
                                                     yield rule_signed.job()
                                                     for name in rule_switch.SIGNED:
                                                         yield rule_direct.job(name)
@@ -1598,7 +1614,9 @@ def order_followups(early_layouts, trimmed):
                                                     (
                                                         *capacity_mix.FEEDBACK,
                                                         *capacity_mix.SOURCE_INPUTS,
+                                                        *capacity_mix.COVERAGE,
                                                         *capacity_mix.DECISION,
+                                                        *capacity_mix.AMPLITUDE,
                                                     ),
                                                 )
                                             # Test the complete edit history against the
