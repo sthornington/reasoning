@@ -754,6 +754,8 @@ The two schedules using the edit at the start generated identical opening replie
 
 We have queued the [same schedules with both control edits](ACTIVATIONS.md#does-the-first-turn-benefit-require-the-evidence-contrast) to check how much the choice of training target contributed.
 
+**Will it work on new evidence?** Both catalogs used the same twelve target months. The [next test](ACTIVATIONS.md#will-the-two-row-edit-work-on-unseen-records) uses a different year of USGS observations, twelve new exhibits and new card assignments. We verified the tools and scorer with scripted correct actions on all 120 searches and 24 readings, then repeated the check under different wording. The two versions measure sensitivity to wording on the same decisions. Model scores are pending.
+
 The 2.69B student still missed 31 teacher searches and eight teacher readings. It lost one teacher reading that the original got right. In that case the original gave a valid verdict and the edited first turn produced a malformed reply. Every schedule that opened with the edit made this error. We have no evidence yet that the search gain carries over to new domains or preserves reasoning.
 
 **How large is the switchable model?** The 2.69B file and its patch together occupy 1,572,392,784 bytes. The 2.39B file and patch occupy 1,413,447,504 bytes. These numbers include a single 5,040-byte patch per model and exclude the runner, tokenizer and evidence services. We exported the alternate rows separately for all six edits. For each we reproduced the exact hash of the entire edited file by streaming only the original and those two rows. The original deployments stay intact. The extra bytes preserve both settings without another model in memory.

@@ -365,6 +365,7 @@ def order_followups(early_layouts, trimmed):
     import rule_trace
     import rule_transplant
     import rule_work
+    import season_trial
     import selection_matched
     import state_bridge
     import state_completion
@@ -1686,14 +1687,21 @@ def order_followups(early_layouts, trimmed):
                                                             yield from capacity_live.jobs("direct", control)
                                                             yield from capacity_starts.jobs(control)
                                                     yield rule_quartet.job("teacher", 768)
+                                                    yield season_trial.job("prepare")
                                                     for method in ("pooled", "reversed"):
                                                         yield verb_switch.job(24, method)
+                                                    yield season_trial.job("24-matched")
+                                                    yield season_trial.job("teacher")
+                                                    for method in ("pooled", "reversed"):
+                                                        yield season_trial.job("24-" + method)
                                                     yield rule_deliberation.job("Fourth")
                                                     yield rule_duration.job("Fourth")
                                                     yield rule_brief.job("Fourth")
                                                     yield early_reply.job("Fourth")
                                                     for method in ("pooled", "reversed"):
                                                         yield verb_switch.job(19, method)
+                                                    for method in ("matched", "pooled", "reversed"):
+                                                        yield season_trial.job("19-" + method)
                                                     yield rule_deliberation.job("Replication")
                                                     yield rule_deliberation.job("Development")
                                                     for name in rule_confirm.FILES[:-1]:

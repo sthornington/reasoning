@@ -181,9 +181,11 @@ class Trial:
         return [reply for _, reply in rows]
 
 
-def trial(server, mode):
+def trial(server, mode, panels=None):
     doc, history = {}, {}
-    for label, evaluate in (("first", c.g.t.task.evaluate), ("second", c.g.evaluate)):
+    if panels is None:
+        panels = (("first", c.g.t.task.evaluate), ("second", c.g.evaluate))
+    for label, evaluate in panels:
         student = Trial(server, mode)
         results = asyncio.run(evaluate(student, "direct"))
         doc[label] = {
@@ -195,10 +197,13 @@ def trial(server, mode):
     return doc, history
 
 
-def compare(server):
+def compare(server, panels=None):
     trials, history = {}, {}
     for mode in (*MODES, "00"):
-        result, tokens = trial(server, mode)
+        if panels is None:
+            result, tokens = trial(server, mode)
+        else:
+            result, tokens = trial(server, mode, panels)
         if mode in trials:
             if tokens != history[mode] or any(
                 result[k]["rows"] != trials[mode][k]["rows"] for k in result
@@ -235,11 +240,10 @@ def checked(n, method="matched"):
     return validate(doc["data"]), doc["data"]
 
 
-def run(n, method="matched"):
-    cfg = config(n, method)
+def execute(cfg, file, panels=None):
+    n, method = cfg["width"], cfg.get("control", "matched")
     patch = payload(cfg)
     t.build(CPP, EXE)
-    file = marker(n, method)
     log = file.with_suffix(".log")
     with (
         log.open("wb") as fp,
@@ -253,21 +257,27 @@ def run(n, method="matched"):
         try:
             model = Process(worker, cfg, patch)
             c.g.e.pr.check_template(model)
-            trials = compare(model)
+            trials = compare(model, panels)
             model.send(b"-1\n")
             if model.line() != "RESTORED" or worker.wait(timeout=60) != 0:
                 raise ValueError("Did not restore tied rows")
         finally:
             if worker.poll() is None:
                 worker.kill()
-    data = {
+    if config(n, method) != cfg or payload(cfg) != patch:
+        raise ValueError("Changed model or control")
+    return {
         "trials": trials,
         "state": model.state,
         "buffers": c.g.e.buffers(log.read_text(errors="replace")),
     }
+
+
+def run(n, method="matched"):
+    cfg = config(n, method)
+    file = marker(n, method)
+    data = execute(cfg, file)
     scores = validate(data)
-    if config(n, method) != cfg or payload(cfg) != patch:
-        raise ValueError("Changed model or control")
     write(file, {"config": cfg, "data": data, "digest": digest(data)})
     checked(n, method)
     print(n, {k: list(map(len, v)) for k, v in scores.items()})

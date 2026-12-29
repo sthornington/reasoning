@@ -197,6 +197,7 @@ if __name__ == "__main__":
     from gate_book import gate_card
     from held_catalog import lookup_card
     from pair_catalog import paired_exhibit
+    from season_book import season_card
     from swapped_catalog import lookup_edition
     from transfer_catalog import transfer_card
 
@@ -211,6 +212,7 @@ if __name__ == "__main__":
         lookup_edition,
         transfer_card,
         gate_card,
+        season_card,
     ):
         server.add_tool(tool)
     server.run(transport="stdio")

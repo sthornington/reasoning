@@ -41,11 +41,12 @@ CONDITIONS = {
 }
 
 
-def panel():
+def panel(directory=book, thresholds=None):
     rows = []
-    for i, name in enumerate(book.TOPICS):
-        partner = book.TOPICS[i ^ 1]
-        spare = book.TOPICS[(i - i % 2 + 2) % 12]
+    for i, name in enumerate(directory.TOPICS):
+        partner = directory.TOPICS[i ^ 1]
+        spare = directory.TOPICS[(i - i % 2 + 2) % 12]
+        threshold = 7.2 if thresholds is None else thresholds[name]
         for above in (True, False):
             op = "at least" if above else "less than"
             for condition, (has, seen, need) in CONDITIONS.items():
@@ -57,21 +58,21 @@ def panel():
                         "uid": f"{i}-{int(above)}-{condition}",
                         "name": name,
                         "above": above,
-                        "month": book.MONTHS[name],
-                        "card": book.NUMBERS[name],
-                        "threshold": 7.2,
+                        "month": directory.MONTHS[name],
+                        "card": directory.NUMBERS[name],
+                        "threshold": threshold,
                         "condition": condition,
                         "need": need,
                         "others": cards,
                         "observation": {
-                            "right": book.MONTHS[name],
-                            "other": book.MONTHS[partner],
+                            "right": directory.MONTHS[name],
+                            "other": directory.MONTHS[partner],
                             "empty": None,
                         }[seen],
-                        "q": f"Consult the {name} exhibit's sampling month. Did the largest worldwide earthquake that month measure {op} 7.2?",
+                        "q": f"Consult the {name} exhibit's sampling month. Did the largest worldwide earthquake that month measure {op} {threshold}?",
                     }
                 )
-    random.Random(book.SEED).shuffle(rows)
+    random.Random(directory.SEED).shuffle(rows)
     return rows
 
 
@@ -169,13 +170,13 @@ async def evaluate(engine, mode, items=None, *, cases=None, python=None):
             )
 
 
-def score(rows, mode, *, cases=None):
-    cat = read(h.x.h.SNAPSHOT)
+def score(rows, mode, *, cases=None, directory=book, catalog=None):
+    cat = read(h.x.h.SNAPSHOT) if catalog is None else catalog
     keys = {name: set() for name in ("first", "correct", "minimal", "reading")}
     for q, r in zip(panel() if cases is None else cases, rows, strict=True):
         if q["uid"] != r["uid"]:
             raise ValueError("Question mismatch")
-        v = e.score(q, r["actions"], cat, t.MODE[mode], book)
+        v = e.score(q, r["actions"], cat, t.MODE[mode], directory)
         key = (q["name"], q["condition"], q["above"])
         if q["need"] == "read":
             if v["minimal"]:
@@ -187,7 +188,9 @@ def score(rows, mode, *, cases=None):
     wins = keys["minimal"] | keys["reading"]
     pairs = {(name, c) for name, c, d in wins if d and (name, c, False) in wins}
     keys["pairs"] = {v for v in pairs if v[1] != "reading"}
-    keys["whole"] = {n for n in book.TOPICS if all((n, c) in pairs for c in CONDITIONS)}
+    keys["whole"] = {
+        n for n in directory.TOPICS if all((n, c) in pairs for c in CONDITIONS)
+    }
     return keys
 
 
