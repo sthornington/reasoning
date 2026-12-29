@@ -7,6 +7,7 @@ import rule_product_alone as alone
 import rule_product_digits as d
 import rule_product_groups as g
 import rule_product_trade as r
+import rule_product_trade_report as report
 
 
 def layout():
@@ -22,6 +23,18 @@ def selection():
 
 
 class Trade(TestCase):
+    def test_swapped_and_absent_are_distinct(self):
+        def arm(value, flags):
+            return [[value] * 4, flags]
+
+        baseline = arm(2, [1, 1, 0, 0])
+        alternative = arm(-1, [0, 1, 0, 1])
+        absent = arm(1, [1, 0, 1, 1])
+        self.assertEqual(
+            report.presence([baseline, alternative, absent]),
+            ["+1.0000", "+1.000 to +1.000", "-2.0000", 1, 2],
+        )
+
     @patch.object(r.narrow, "layout", layout)
     def test_rank(self):
         chosen = selection()

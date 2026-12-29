@@ -22744,6 +22744,128 @@ This extra check on the deployed files requires both products to be completed co
 | grow-high | grow-low | 19 | 15 | 5 | 1 |
 | grow-low | shield | 15 | 15 | 1 | 1 |
 
+### Can a layer trade groups without losing arithmetic?
+
+This [layer 23 study](ACTIVATIONS.md#can-groups-inside-layer-23-trade-places-at-the-same-size) starts from Shield. The work supplies the expression and first digit. Each retained group includes its trained adapter. Each restored group uses just its original packed weights. Matched uses the contribution for the current problem, swapped borrows it from the paired problem, and absent removes it. Only the last work position changes. Difference is the matched minus swapped margin for the correct next digit over the paired alternative. The last three columns count correct next digits over the full vocabulary. A group contains 256 aligned channels. Indices start at zero.
+
+| Group | Origin | Selection | Difference | Matched /64 | Swapped /64 | Absent /64 |
+|---:|---|---|---:|---:|---:|---:|
+| 0 | kept | — | +0.0747 | 33 | 33 | 30 |
+| 1 | kept | — | +0.0767 | 33 | 33 | 33 |
+| 2 | kept | — | +0.0679 | 33 | 33 | 34 |
+| 3 | kept | — | +0.0708 | 33 | 33 | 32 |
+| 4 | kept | — | +0.1538 | 33 | 32 | 33 |
+| 5 | kept | — | +0.1299 | 33 | 34 | 33 |
+| 6 | kept | — | +0.0723 | 33 | 33 | 34 |
+| 7 | kept | remove-high | +0.7534 | 33 | 34 | 33 |
+| 8 | kept | — | +0.3120 | 33 | 33 | 33 |
+| 9 | kept | — | +0.3311 | 33 | 33 | 33 |
+| 10 | kept | — | +0.6060 | 33 | 31 | 32 |
+| 11 | kept | remove-low | +0.0171 | 33 | 33 | 33 |
+| 12 | kept | — | +0.3042 | 33 | 34 | 32 |
+| 13 | kept | — | +0.3169 | 33 | 33 | 33 |
+| 14 | kept | remove-high | +0.8721 | 33 | 29 | 29 |
+| 15 | kept | remove-low | +0.0039 | 33 | 32 | 32 |
+| 16 | kept | — | +0.1665 | 33 | 34 | 32 |
+| 17 | kept | remove-high | +0.8745 | 33 | 32 | 34 |
+| 18 | kept | — | +0.1118 | 33 | 33 | 33 |
+| 19 | kept | — | +0.7368 | 33 | 33 | 33 |
+| 20 | kept | — | +0.5464 | 33 | 30 | 32 |
+| 21 | kept | remove-low | -0.0020 | 33 | 33 | 33 |
+| 22 | kept | — | +0.5054 | 33 | 33 | 31 |
+| 23 | absent | restore-low | +0.0420 | 35 | 34 | 33 |
+| 24 | kept | — | +0.0859 | 33 | 34 | 34 |
+| 25 | absent | restore-high | +0.4722 | 34 | 33 | 33 |
+| 26 | absent | restore-high | +0.3218 | 34 | 33 | 33 |
+| 27 | absent | restore-high | +0.2715 | 33 | 33 | 33 |
+| 28 | absent | restore-low | +0.0830 | 33 | 33 | 33 |
+| 29 | absent | — | +0.1519 | 33 | 32 | 33 |
+| 30 | absent | — | +0.1426 | 34 | 31 | 33 |
+| 31 | absent | restore-low | -0.0151 | 33 | 33 | 33 |
+
+The discovery ranking fixes sets of three groups. The following interventions measure each set together. Intervals resample 32 pairs and are descriptive. The check set helped select the layer. Wording repeats its products.
+
+| Split | Selection | Groups | Difference | 95% interval | Matched /64 | Swapped /64 | Absent /64 |
+|---|---|---|---:|---|---:|---:|---:|
+| discovery | restore-high | 25, 26, 27 | +1.0239 | +0.357 to +1.778 | 37 | 31 | 33 |
+| discovery | restore-low | 23, 28, 31 | +0.0967 | -0.297 to +0.516 | 35 | 35 | 33 |
+| discovery | remove-low | 11, 15, 21 | +0.0068 | -0.602 to +0.602 | 33 | 31 | 30 |
+| discovery | remove-high | 7, 14, 17 | +2.3916 | +1.409 to +3.505 | 33 | 29 | 25 |
+| check | restore-high | 25, 26, 27 | +0.7920 | +0.157 to +1.497 | 39 | 37 | 37 |
+| check | restore-low | 23, 28, 31 | +0.4546 | +0.156 to +0.783 | 38 | 38 | 37 |
+| check | remove-low | 11, 15, 21 | +0.0562 | -0.205 to +0.269 | 37 | 36 | 36 |
+| check | remove-high | 7, 14, 17 | +1.1924 | +0.568 to +1.919 | 37 | 36 | 37 |
+| wording | restore-high | 25, 26, 27 | +0.6846 | +0.048 to +1.339 | 41 | 37 | 38 |
+| wording | restore-low | 23, 28, 31 | +0.3472 | +0.087 to +0.609 | 41 | 39 | 38 |
+| wording | remove-low | 11, 15, 21 | +0.1382 | -0.105 to +0.367 | 38 | 38 | 38 |
+| wording | remove-high | 7, 14, 17 | +1.2188 | +0.539 to +2.048 | 38 | 38 | 38 |
+
+A large difference can come from a harmful swap. This comparison uses the absent contribution as the reference. Matched and Swapped are changes in margin from that reference. Gains and losses count individual correct next digits with the matched contribution versus leaving it out.
+
+| Split | Selection | Matched | 95% interval | Swapped | Gained | Lost |
+|---|---|---:|---|---:|---:|---:|
+| discovery | restore-high | +0.5928 | +0.230 to +1.018 | -0.4312 | 4 | 0 |
+| discovery | restore-low | +0.0532 | -0.157 to +0.258 | -0.0435 | 2 | 0 |
+| discovery | remove-low | +0.2944 | -0.091 to +0.667 | +0.2876 | 3 | 0 |
+| discovery | remove-high | +1.1475 | +0.531 to +1.746 | -1.2441 | 10 | 2 |
+| check | restore-high | +0.4326 | +0.042 to +0.915 | -0.3594 | 3 | 1 |
+| check | restore-low | +0.3892 | +0.202 to +0.599 | -0.0654 | 1 | 0 |
+| check | remove-low | +0.0337 | -0.329 to +0.360 | -0.0225 | 2 | 1 |
+| check | remove-high | +0.4810 | -0.024 to +1.033 | -0.7114 | 3 | 3 |
+| wording | restore-high | +0.4155 | +0.007 to +0.863 | -0.2690 | 3 | 0 |
+| wording | restore-low | +0.3560 | +0.149 to +0.548 | +0.0088 | 4 | 1 |
+| wording | remove-low | +0.0811 | -0.276 to +0.436 | -0.0571 | 1 | 1 |
+| wording | remove-high | +0.5220 | +0.039 to +1.069 | -0.6968 | 4 | 4 |
+
+Trade removes the three lowest ranked retained groups. Lose removes the three highest. High and Low designate the three groups brought back. Trim only drops the lowest ranked retained groups. The other 25 layers stay fixed. Totals include the adapter.
+
+| File | Added | Removed | Width | Parameters | Bytes | Adapter bytes |
+|---|---|---|---:|---:|---:|---:|
+| trade-high | 25, 26, 27 | 11, 15, 21 | 6144 | 2,708,241,408 | 1,603,062,368 | 30,674,624 |
+| trade-low | 23, 28, 31 | 11, 15, 21 | 6144 | 2,708,241,408 | 1,603,062,368 | 30,674,624 |
+| lose-high | 25, 26, 27 | 7, 14, 17 | 6144 | 2,708,241,408 | 1,603,062,368 | 30,674,624 |
+| lose-low | 23, 28, 31 | 7, 14, 17 | 6144 | 2,708,241,408 | 1,603,062,368 | 30,674,624 |
+| trim-only | — | 11, 15, 21 | 5376 | 2,701,114,368 | 1,599,296,224 | 30,576,320 |
+
+Patch applies the joint change at the last position. File uses the reloaded weights throughout. Runtime repeats the test in the deployment engine. Complete requires both missing digits and a number boundary. A pair needs both products. Blank results await verification.
+
+| Split | File | Patch /64 | File /64 | Runtime /64 | Complete /64 | Pairs /32 |
+|---|---|---:|---:|---:|---:|---:|
+| discovery | shield | 33 | 33 | 33 | 32 | 9 |
+| check | shield | 37 | 37 | 37 | 37 | 15 |
+| wording | shield | 38 | 38 | 38 | 38 | 15 |
+| discovery | trade-high | 35 | 35 | 35 | 34 | 11 |
+| check | trade-high | 39 | 39 | 39 | 39 | 16 |
+| wording | trade-high | 41 | 40 | 40 | 40 | 16 |
+| discovery | trade-low | 30 | 30 | 32 | 32 | 8 |
+| check | trade-low | 38 | 38 | 39 | 39 | 17 |
+| wording | trade-low | 40 | 43 | 43 | 43 | 16 |
+| discovery | lose-high | 28 | 29 | 29 | 28 | 9 |
+| check | lose-high | 41 | 41 | 41 | 41 | 17 |
+| wording | lose-high | 41 | 40 | 40 | 40 | 15 |
+| discovery | lose-low | 25 | 24 | 25 | 24 | 6 |
+| check | lose-low | 38 | 39 | 39 | 39 | 14 |
+| wording | lose-low | 39 | 39 | 39 | 39 | 15 |
+| discovery | trim-only | 30 | 30 | 30 | 29 | 8 |
+| check | trim-only | 36 | 36 | 36 | 36 | 14 |
+| wording | trim-only | 38 | 37 | 37 | 37 | 14 |
+
+The deployment engine must finish all four products in each pair across two phrasings to count a success. All of these prompts supply the first digit.
+
+| File | Reference | Both /32 | Reference /32 | Gained | Lost |
+|---|---|---:|---:|---:|---:|
+| trade-high | shield | 16 | 15 | 1 | 0 |
+| trade-high | trade-low | 16 | 16 | 1 | 1 |
+| trade-high | lose-high | 16 | 15 | 3 | 2 |
+| trade-high | trim-only | 16 | 14 | 2 | 0 |
+| trade-low | shield | 16 | 15 | 2 | 1 |
+| trade-low | lose-low | 16 | 13 | 4 | 1 |
+| trade-low | trim-only | 16 | 14 | 2 | 0 |
+| lose-high | shield | 15 | 15 | 2 | 2 |
+| lose-high | lose-low | 15 | 13 | 3 | 1 |
+| lose-low | shield | 13 | 15 | 1 | 3 |
+| trim-only | shield | 14 | 15 | 0 | 1 |
+
 ### Can the model multiply without a supplied digit?
 
 The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a-supplied-digit) gives only the question. Replay reuses the checked products. New uses disjoint factor pairs and Wording repeats the new set with a paraphrase. Both wordings requires all four answers per pair. Direct allows 24 tokens with model-specific answer formatting. The 120B teacher also has a 768-token deliberating run. Kept, missed and added refer to each teacher setting separately.
@@ -22827,6 +22949,41 @@ The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a
 | eighth-permuted | direct | wording | 64 | 39 | 39 | 25 | 0 | 39 | 25 | 0 |
 | eighth-permuted | direct | wording pairs | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
 | eighth-permuted | direct | both wordings | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| trade-high | direct | replay | 64 | 46 | 46 | 18 | 0 | 46 | 18 | 0 |
+| trade-high | direct | replay pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| trade-high | direct | new | 64 | 36 | 36 | 28 | 0 | 36 | 28 | 0 |
+| trade-high | direct | new pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| trade-high | direct | wording | 64 | 39 | 39 | 25 | 0 | 39 | 25 | 0 |
+| trade-high | direct | wording pairs | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| trade-high | direct | both wordings | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| trade-low | direct | replay | 64 | 43 | 43 | 21 | 0 | 43 | 21 | 0 |
+| trade-low | direct | replay pairs | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| trade-low | direct | new | 64 | 35 | 35 | 29 | 0 | 35 | 29 | 0 |
+| trade-low | direct | new pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| trade-low | direct | wording | 64 | 38 | 38 | 26 | 0 | 38 | 26 | 0 |
+| trade-low | direct | wording pairs | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
+| trade-low | direct | both wordings | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| lose-high | direct | replay | 64 | 40 | 40 | 24 | 0 | 40 | 24 | 0 |
+| lose-high | direct | replay pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| lose-high | direct | new | 64 | 36 | 36 | 28 | 0 | 36 | 28 | 0 |
+| lose-high | direct | new pairs | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| lose-high | direct | wording | 64 | 38 | 38 | 26 | 0 | 38 | 26 | 0 |
+| lose-high | direct | wording pairs | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| lose-high | direct | both wordings | 32 | 10 | 10 | 22 | 0 | 10 | 22 | 0 |
+| lose-low | direct | replay | 64 | 38 | 38 | 26 | 0 | 38 | 26 | 0 |
+| lose-low | direct | replay pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| lose-low | direct | new | 64 | 33 | 33 | 31 | 0 | 33 | 31 | 0 |
+| lose-low | direct | new pairs | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| lose-low | direct | wording | 64 | 37 | 37 | 27 | 0 | 37 | 27 | 0 |
+| lose-low | direct | wording pairs | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| lose-low | direct | both wordings | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| trim-only | direct | replay | 64 | 42 | 42 | 22 | 0 | 42 | 22 | 0 |
+| trim-only | direct | replay pairs | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| trim-only | direct | new | 64 | 35 | 35 | 29 | 0 | 35 | 29 | 0 |
+| trim-only | direct | new pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| trim-only | direct | wording | 64 | 40 | 40 | 24 | 0 | 40 | 24 | 0 |
+| trim-only | direct | wording pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| trim-only | direct | both wordings | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
 
 The following comparisons use the same short allowance on both sides. Gains and losses refer to the first file relative to the second.
 
@@ -22888,6 +23045,83 @@ The following comparisons use the same short allowance on both sides. Gains and 
 | eighth-own | eighth-source | wording | 4 | 1 | 39 |
 | eighth-own | eighth-source | wording pairs | 3 | 0 | 14 |
 | eighth-own | eighth-source | both wordings | 1 | 1 | 13 |
+| trade-high | shield | replay | 6 | 2 | 40 |
+| trade-high | shield | replay pairs | 2 | 2 | 15 |
+| trade-high | shield | new | 2 | 6 | 34 |
+| trade-high | shield | new pairs | 0 | 3 | 12 |
+| trade-high | shield | wording | 4 | 4 | 35 |
+| trade-high | shield | wording pairs | 3 | 1 | 13 |
+| trade-high | shield | both wordings | 2 | 2 | 10 |
+| trade-high | trade-low | replay | 5 | 2 | 41 |
+| trade-high | trade-low | replay pairs | 2 | 1 | 15 |
+| trade-high | trade-low | new | 5 | 4 | 31 |
+| trade-high | trade-low | new pairs | 1 | 1 | 11 |
+| trade-high | trade-low | wording | 3 | 2 | 36 |
+| trade-high | trade-low | wording pairs | 2 | 0 | 14 |
+| trade-high | trade-low | both wordings | 1 | 1 | 11 |
+| trade-high | lose-high | replay | 9 | 3 | 37 |
+| trade-high | lose-high | replay pairs | 4 | 2 | 13 |
+| trade-high | lose-high | new | 4 | 4 | 32 |
+| trade-high | lose-high | new pairs | 2 | 1 | 10 |
+| trade-high | lose-high | wording | 5 | 4 | 34 |
+| trade-high | lose-high | wording pairs | 3 | 0 | 13 |
+| trade-high | lose-high | both wordings | 3 | 1 | 9 |
+| trade-high | trim-only | replay | 5 | 1 | 41 |
+| trade-high | trim-only | replay pairs | 2 | 1 | 15 |
+| trade-high | trim-only | new | 4 | 3 | 32 |
+| trade-high | trim-only | new pairs | 1 | 1 | 11 |
+| trade-high | trim-only | wording | 1 | 2 | 38 |
+| trade-high | trim-only | wording pairs | 1 | 0 | 15 |
+| trade-high | trim-only | both wordings | 1 | 0 | 11 |
+| trade-low | shield | replay | 3 | 2 | 40 |
+| trade-low | shield | replay pairs | 0 | 1 | 16 |
+| trade-low | shield | new | 1 | 6 | 34 |
+| trade-low | shield | new pairs | 0 | 3 | 12 |
+| trade-low | shield | wording | 2 | 3 | 36 |
+| trade-low | shield | wording pairs | 1 | 1 | 13 |
+| trade-low | shield | both wordings | 1 | 1 | 11 |
+| trade-low | lose-low | replay | 6 | 1 | 37 |
+| trade-low | lose-low | replay pairs | 2 | 1 | 14 |
+| trade-low | lose-low | new | 6 | 4 | 29 |
+| trade-low | lose-low | new pairs | 3 | 2 | 9 |
+| trade-low | lose-low | wording | 3 | 2 | 35 |
+| trade-low | lose-low | wording pairs | 2 | 1 | 12 |
+| trade-low | lose-low | both wordings | 3 | 2 | 9 |
+| trade-low | trim-only | replay | 1 | 0 | 42 |
+| trade-low | trim-only | replay pairs | 0 | 0 | 16 |
+| trade-low | trim-only | new | 3 | 3 | 32 |
+| trade-low | trim-only | new pairs | 2 | 2 | 10 |
+| trade-low | trim-only | wording | 0 | 2 | 38 |
+| trade-low | trim-only | wording pairs | 0 | 1 | 14 |
+| trade-low | trim-only | both wordings | 2 | 1 | 10 |
+| lose-high | shield | replay | 4 | 6 | 36 |
+| lose-high | shield | replay pairs | 0 | 2 | 15 |
+| lose-high | shield | new | 3 | 7 | 33 |
+| lose-high | shield | new pairs | 0 | 4 | 11 |
+| lose-high | shield | wording | 5 | 6 | 33 |
+| lose-high | shield | wording pairs | 2 | 3 | 11 |
+| lose-high | shield | both wordings | 1 | 3 | 9 |
+| lose-high | lose-low | replay | 4 | 2 | 36 |
+| lose-high | lose-low | replay pairs | 1 | 1 | 14 |
+| lose-high | lose-low | new | 6 | 3 | 30 |
+| lose-high | lose-low | new pairs | 1 | 1 | 10 |
+| lose-high | lose-low | wording | 5 | 4 | 33 |
+| lose-high | lose-low | wording pairs | 1 | 1 | 12 |
+| lose-high | lose-low | both wordings | 0 | 1 | 10 |
+| lose-low | shield | replay | 2 | 6 | 36 |
+| lose-low | shield | replay pairs | 0 | 2 | 15 |
+| lose-low | shield | new | 2 | 9 | 31 |
+| lose-low | shield | new pairs | 1 | 5 | 10 |
+| lose-low | shield | wording | 2 | 4 | 35 |
+| lose-low | shield | wording pairs | 1 | 2 | 12 |
+| lose-low | shield | both wordings | 2 | 3 | 9 |
+| trim-only | shield | replay | 2 | 2 | 40 |
+| trim-only | shield | replay pairs | 0 | 1 | 16 |
+| trim-only | shield | new | 1 | 6 | 34 |
+| trim-only | shield | new pairs | 1 | 4 | 11 |
+| trim-only | shield | wording | 3 | 2 | 37 |
+| trim-only | shield | wording pairs | 2 | 1 | 13 |
+| trim-only | shield | both wordings | 2 | 3 | 9 |
 
 The following diagnostic aligns identical operands and wording. Work supplies the expression and its hundreds digit in the work field and scores the next two digits and boundary. Alone asks for a finished integer from the question. The work field, length limit and completion criterion also change. A difference cannot be attributed solely to the first digit.
 
@@ -22905,6 +23139,37 @@ The following diagnostic aligns identical operands and wording. Work supplies th
 | grow-high | replay pairs | 32 | 18 | 1 | 3 | 10 |
 | grow-low | replay | 64 | 41 | 1 | 7 | 15 |
 | grow-low | replay pairs | 32 | 15 | 0 | 4 | 13 |
+| trade-high | replay | 64 | 36 | 3 | 10 | 15 |
+| trade-high | replay pairs | 32 | 13 | 3 | 4 | 12 |
+| trade-low | replay | 64 | 38 | 1 | 5 | 20 |
+| trade-low | replay pairs | 32 | 16 | 1 | 0 | 15 |
+| lose-high | replay | 64 | 36 | 5 | 4 | 19 |
+| lose-high | replay pairs | 32 | 14 | 3 | 1 | 14 |
+| lose-low | replay | 64 | 35 | 4 | 3 | 22 |
+| lose-low | replay pairs | 32 | 13 | 1 | 2 | 16 |
+| trim-only | replay | 64 | 36 | 0 | 6 | 22 |
+| trim-only | replay pairs | 32 | 14 | 0 | 2 | 16 |
+
+This exploratory diagnostic counts 128 responses to 64 fresh products across both phrasings. The digit columns count errors among well-formed three-digit responses and can overlap. Zero counts prompts with no carry from multiplying the units digits. Misses counts all failures among them. Eligible counts wrong three-digit responses with a carry other than zero or five. Omit and Double check whether the predicted tens digit matches dropping the carry or adding it twice. Zero and five give indistinguishable predictions for those two errors. Agreement alone cannot establish how the model calculated.
+
+| File | Mode | Correct | Malformed | Hundreds | Tens | Units | Zero | Misses | Eligible | Omit | Double |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | direct | 128 | 0 | 0 | 0 | 0 | 66 | 0 | 0 | 0 | 0 |
+| teacher | deliberating | 128 | 0 | 0 | 0 | 0 | 66 | 0 | 0 | 0 | 0 |
+| during | direct | 125 | 0 | 3 | 3 | 2 | 66 | 1 | 2 | 0 | 0 |
+| shield | direct | 79 | 0 | 8 | 49 | 25 | 66 | 27 | 18 | 2 | 3 |
+| product-high | direct | 95 | 0 | 5 | 33 | 18 | 66 | 15 | 16 | 1 | 2 |
+| product-low | direct | 84 | 0 | 2 | 43 | 24 | 66 | 21 | 22 | 3 | 4 |
+| grow-high | direct | 95 | 1 | 5 | 31 | 15 | 66 | 20 | 9 | 0 | 3 |
+| grow-low | direct | 89 | 0 | 3 | 38 | 23 | 66 | 23 | 14 | 3 | 3 |
+| eighth-own | direct | 84 | 0 | 7 | 44 | 19 | 66 | 25 | 15 | 4 | 3 |
+| eighth-source | direct | 81 | 0 | 6 | 47 | 24 | 66 | 25 | 18 | 2 | 2 |
+| eighth-permuted | direct | 80 | 0 | 7 | 48 | 24 | 66 | 26 | 18 | 2 | 3 |
+| trade-high | direct | 75 | 0 | 7 | 53 | 28 | 66 | 28 | 21 | 3 | 4 |
+| trade-low | direct | 73 | 0 | 9 | 55 | 30 | 66 | 27 | 24 | 2 | 4 |
+| lose-high | direct | 74 | 1 | 7 | 51 | 29 | 66 | 31 | 19 | 3 | 4 |
+| lose-low | direct | 70 | 0 | 6 | 57 | 32 | 66 | 30 | 24 | 3 | 2 |
+| trim-only | direct | 75 | 0 | 7 | 53 | 29 | 66 | 26 | 23 | 2 | 3 |
 
 Seconds include request preparation and inference for all 192 questions after loading. Student buffers are reported allocations. The teacher uses a different engine.
 
@@ -22921,6 +23186,11 @@ Seconds include request preparation and inference for all 192 questions after lo
 | eighth-own | direct | 961 | 0 | 4.94 | 3,437.12 |
 | eighth-source | direct | 961 | 0 | 4.71 | 3,437.12 |
 | eighth-permuted | direct | 961 | 0 | 4.87 | 3,437.12 |
+| trade-high | direct | 961 | 0 | 5.01 | 3,437.12 |
+| trade-low | direct | 961 | 0 | 4.75 | 3,437.12 |
+| lose-high | direct | 962 | 0 | 4.75 | 3,437.12 |
+| lose-low | direct | 961 | 0 | 4.81 | 3,437.12 |
+| trim-only | direct | 961 | 0 | 4.68 | 3,433.53 |
 
 ### What changes the opening tool request?
 

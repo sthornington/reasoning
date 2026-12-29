@@ -3,10 +3,23 @@ from unittest import TestCase
 from unittest.mock import patch
 
 import rule_product_alone as a
+import rule_product_alone_report as report_alone
 import rule_product_copy_report as report
 
 
 class Independent(TestCase):
+    def test_position_and_carry_errors(self):
+        responses = [
+            ["214", 4, True],
+            ["282", 4, True],
+            ["234", 4, True],
+            ["252", 4, False],
+        ]
+        values = report_alone.digits([(18, 13)], responses)
+        self.assertEqual(values, (1, 1, 0, 2, 0, 0, 0, 2, 1, 1))
+        self.assertRaises(ValueError, report_alone.digits, [(18, 13)], responses[:-1])
+        self.assertEqual(report_alone.digits([(20, 10)], responses)[5:8], (4, 4, 0))
+
     def test_robust(self):
         cases = {k: [[True, True] for _ in range(64)] for k in ("check", "wording")}
         cases["check"][0][1] = False

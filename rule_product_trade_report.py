@@ -32,6 +32,20 @@ def comparison(solved):
     ]
 
 
+def presence(values):
+    matched, swapped, absent = values
+    gain = t.q.contrast([matched, absent])
+    other = t.q.contrast([swapped, absent])
+    changes = [a - b for a, b in zip(matched[1], absent[1], strict=True)]
+    return [
+        f"{mean(gain):+.4f}",
+        cp.interval(gain),
+        f"{mean(other):+.4f}",
+        changes.count(1),
+        changes.count(-1),
+    ]
+
+
 def report():
     if not t.DONE.exists():
         return []
@@ -52,10 +66,11 @@ def report():
                 *(sum(a[1]) for a in v),
             )
         )
-    bundles = []
+    bundles, effects = [], []
     for k, s in survey.items():
         for name, v in s["bundles"].items():
             gains = t.q.contrast(v[:2])
+            effects.append(row(k, name, *presence(v)))
             bundles.append(
                 row(
                     k,
@@ -114,6 +129,12 @@ def report():
         "| Split | Selection | Groups | Difference | 95% interval | Matched /64 | Swapped /64 | Absent /64 |",
         "|---|---|---|---:|---|---:|---:|---:|",
         *bundles,
+        "",
+        "A large difference can come from a harmful swap. This comparison uses the absent contribution as the reference. Matched and Swapped are changes in margin from that reference. Gains and losses count individual correct next digits with the matched contribution versus leaving it out.",
+        "",
+        "| Split | Selection | Matched | 95% interval | Swapped | Gained | Lost |",
+        "|---|---|---:|---|---:|---:|---:|",
+        *effects,
         "",
         "Trade removes the three lowest ranked retained groups. Lose removes the three highest. High and Low designate the three groups brought back. Trim only drops the lowest ranked retained groups. The other 25 layers stay fixed. Totals include the adapter.",
         "",

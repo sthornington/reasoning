@@ -161,9 +161,13 @@ def sequence_jobs():
                     yield trade.job()
                     yield from rule_product_digits.jobs(trade.ARMS)
                     yield from rule_product_alone.jobs(trade.ARMS)
+            # Check the first physical copies on reasoning and games as soon
+            # as their paired tool evaluations and rollback have finished.
+            yield from rule_anchor_trial.deployments(
+                rule_anchor_trial.product, rule_anchor_trial.PRODUCT_RESET
+            )
             for study, reset in (
                 (rule_anchor_trial.prefix, rule_anchor_trial.PREFIX_RESET),
-                (rule_anchor_trial.product, rule_anchor_trial.PRODUCT_RESET),
                 (rule_anchor_trial.stride, rule_anchor_trial.STRIDE_RESET),
                 (rule_anchor_trial.trade, rule_anchor_trial.TRADE_RESET),
             ):
@@ -172,7 +176,6 @@ def sequence_jobs():
                         yield rule_anchor_trial.job(arm, panel)
             for arm in (
                 *rule_anchor_trial.prefix.ARMS,
-                *rule_anchor_trial.product.ARMS,
                 *rule_anchor_trial.stride.ARMS,
                 *rule_anchor_trial.trade.ARMS,
             ):

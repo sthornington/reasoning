@@ -4,6 +4,48 @@ import rule_product_alone as a
 from followups import row
 
 
+def digits(pair_set, replies):
+    """Align both phrasings with the same operands. Never count a malformed numeral as a digit hit."""
+    hits = hundreds = tens = units = malformed = 0
+    no_carry = zero_failures = eligible = omit = add = 0
+    questions = [(a, b + i) for a, b in pair_set for i in (0, 1)]
+    for (x, y), (s, _, done) in zip(questions * 2, replies, strict=True):
+        target = str(x * y)
+        if len(target) != 3:
+            raise ValueError("Expected a three-digit product")
+        text = s.strip()
+        carry = (x % 10) * (y % 10) // 10
+        no_carry += carry == 0
+        ok = done and text == target
+        if ok:
+            hits += 1
+            continue
+        zero_failures += carry == 0
+        if not done or len(text) != 3 or not text.isascii() or not text.isdecimal():
+            malformed += 1
+            continue
+        hundreds += text[0] != target[0]
+        tens += text[1] != target[1]
+        units += text[2] != target[2]
+        if carry not in (0, 5):
+            eligible += 1
+            delta = (int(text[1]) - int(target[1])) % 10
+            omit += delta == (-carry) % 10
+            add += delta == carry
+    return (
+        hits,
+        malformed,
+        hundreds,
+        tens,
+        units,
+        no_carry,
+        zero_failures,
+        eligible,
+        omit,
+        add,
+    )
+
+
 def with_work(scores):
     rows = []
     for arm in (*a.d.ROLES, *a.d.trade.ARMS):
@@ -48,7 +90,7 @@ def with_work(scores):
 def report():
     if not a.marker(a.s.TEACHER).exists():
         return []
-    scores, rows, costs, edits = {}, [], [], []
+    scores, rows, costs, edits, errors = {}, [], [], [], []
     for arm in a.ARMS:
         if not a.marker(arm).exists():
             continue
@@ -59,6 +101,10 @@ def report():
         for mode, panel in tested.items():
             rec = data["runs"][mode]
             raw = rec["replies"]
+            breakdown = digits(a.pairs()[1], raw[2 * a.COUNT :])
+            if breakdown[0] != len(panel["new"]) + len(panel["wording"]):
+                raise ValueError("Mismatched product breakdown")
+            errors.append(row(arm, mode, *breakdown))
             costs.append(
                 row(
                     arm,
@@ -121,6 +167,12 @@ def report():
         *edits,
         "",
         *with_work(scores),
+        "This exploratory diagnostic counts 128 responses to 64 fresh products across both phrasings. The digit columns count errors among well-formed three-digit responses and can overlap. Zero counts prompts with no carry from multiplying the units digits. Misses counts all failures among them. Eligible counts wrong three-digit responses with a carry other than zero or five. Omit and Double check whether the predicted tens digit matches dropping the carry or adding it twice. Zero and five give indistinguishable predictions for those two errors. Agreement alone cannot establish how the model calculated.",
+        "",
+        "| File | Mode | Correct | Malformed | Hundreds | Tens | Units | Zero | Misses | Eligible | Omit | Double |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *errors,
+        "",
         "Seconds include request preparation and inference for all 192 questions after loading. Student buffers are reported allocations. The teacher uses a different engine.",
         "",
         "| File | Mode | Tokens | Cutoffs | Seconds | MiB |",

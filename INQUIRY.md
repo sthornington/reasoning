@@ -7802,6 +7802,35 @@ The evidence for the site selection is still weak. Under an exploratory paired s
 
 On the earlier 32 check pairs with the same operands and one wording, the smaller high copy passed 14 with the first digit supplied and 16 unaided. Thirteen passed in both settings. The work field, answer format, token limit and scoring rule change too. Success in a partial calculation cannot stand in for generating an answer from the question. The [next intervention](ACTIVATIONS.md#can-groups-inside-layer-23-trade-places-at-the-same-size) tests which groups can trade places within layer 23 without changing the rest of the network.
 
+### Did the model just miss a carry?
+
+Across the 64 fresh products and their paraphrases, Shield returned 128 three-digit integers. All 49 errors involved a wrong tens digit. Eight also had a wrong hundreds digit and 25 had a wrong units digit. The smaller four-layer high copy made 33 errors, again all involving the tens digit. This breakdown counts both phrasings of each product.
+
+Multiplying the units digits gave no carry on 66 prompts. Shield failed on 27 of them, and the smaller high copy failed on 15. For 18 of Shield's errors there was a nonzero carry other than five. We excluded five because dropping it and adding it twice produce the same tens digit. Of those 18 errors, just two tens digits fit a missing carry and three fit an extra one. A lost units carry cannot by itself account for the pattern. This is an exploratory analysis of answers, with no claim about which calculation the model carried out.
+
+### Did the layer 23 ranking predict the consequences of removing weights?
+
+The [group experiment](ACTIVATIONS.md#can-groups-inside-layer-23-trade-places-at-the-same-size) froze the layer after the earlier multiplication study. We screened 24 retained groups and eight absent groups. Each group contributes 256 channels to a feed-forward calculation. We kept the remaining group containing padding out of the study.
+
+On the check questions the three strongest absent groups increased the correct digit's margin over the paired alternative by 0.433 logits when added back. Adding the response from the paired problem instead reduced it by 0.359. The difference was 0.792. For the three lowest ranked absent groups the same figures were 0.389, −0.065 and 0.455. The two sets differed more in how much the wrong input hurt than in how much the right input helped.
+
+For the three highest ranked retained groups the matched response beat the swap by 1.192 logits. Removing their contribution at the final work position changed six predictions between correct and incorrect, three in each direction. On the paraphrases four switched each way. A reliable change in the margin against one competing digit did not identify a reliable loss of correct answers over the whole vocabulary.
+
+We wrote five new files and reloaded each in the deployment engine. The four exchanges changed exactly one layer, preserving the total of 2,708,241,408 parameters and 1,603,062,368 bytes. We also removed three groups without replacing them. That reduced the model to 2,701,114,368 parameters and 1,599,296,224 bytes. The [intervention and export tables](reports/cognition.md#can-a-layer-trade-groups-without-losing-arithmetic) give the exact groups as well as each step of the check.
+
+| Removed groups | Restored groups | Earlier pairs with first digit /32 | Fresh unaided pairs /32 | Unaided gains vs Shield | Unaided losses vs Shield |
+|---|---|---:|---:|---:|---:|
+| None (Shield) | None | 15 | 12 | 0 | 0 |
+| Low | High | 16 | 12 | 2 | 2 |
+| Low | Low | 16 | 12 | 1 | 1 |
+| High | High | 15 | 10 | 1 | 3 |
+| High | Low | 13 | 11 | 2 | 3 |
+| Low | None | 14 | 11 | 2 | 3 |
+
+Each pair requires both products under both phrasings. The two columns use different operands and formats. On the fresh set, keeping the higher ranked groups helped by two pairs under one choice of restoration and by one pair under the other. Bringing back the higher ranked groups gave a tie or a loss of one. The intended exchange gained two pairs and lost two against Shield. Even the small deletion without replacement cost three previous successes and recovered two. None of these files preserved every success. The 120B teacher passed all 32 unaided pairs.
+
+The activation ranking separated responses to a changed input more clearly than it predicted the benefits of restoring packed weights. The results suggest testing contribution against actual absence as its own selection criterion. The check needs to cover losses of existing successes and the outcome of joint substitutions throughout generation.
+
 ### Why did an irrelevant measurement help?
 
 A local database card identifies which month to look up. When both the card and the measurement were missing, Free, Shield and Shuffle all went straight to the web on all 48 searches. Giving Shield a measurement from the wrong month restored 45 correct database requests and 27 complete searches. The question, other cards and required actions stayed fixed. With the correct card already present, adding an irrelevant measurement instead reduced correct first requests from 22 to eight out of 24.
