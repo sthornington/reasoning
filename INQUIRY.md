@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Across four missing blocks, a small adapter consistently improved the opening prediction compared with the damaged student. No repair gained teacher searches while preserving all teacher readings on the first catalog. Removing just one more block from the two-cut baseline cost 14 of its 19 shared reasoning successes.
+
+[Which reasoning problems did both cuts break?](INQUIRY.md#which-reasoning-problems-did-both-cuts-break) · [Could a projection replace one missing block?](INQUIRY.md#could-a-projection-replace-one-missing-block)
+
 Two equal-size files made 197 and zero initial tool requests on the same 240 cases. One finished ten searches and one reading. The other finished zero searches and 23 readings. Neither preserved the intact student’s decisions.
 
 [How did the two layer rankings compare?](INQUIRY.md#did-measuring-the-calculation-help-us-choose-layers) · [Could the files use correct work?](INQUIRY.md#what-could-the-students-do-with-a-correct-calculation)
@@ -6982,3 +6986,32 @@ We used [50 training pairs from separate families](reports/cognition.md#can-the-
 On 25 riddle pairs, Span2 kept all four intact successes with correct work and added one. Open2 kept one, lost three and gained two. All three scored zero pairs with rotated or missing work. Both four-cut files scored zero pairs even with correct work, although the correct token beat the opposite answer on 33 of 50 individual questions. Neither answer won against the whole vocabulary on any question.
 
 On the 25 logic pairs, even the intact model scored zero. With the correct calculations it favored the correct token over the opposite answer on 26 of 50 questions but on both sides of only one pair. This format has too little baseline performance to measure further losses in logic. The separate unaided tests remain necessary.
+
+### Which reasoning problems did both cuts break?
+
+The 120B teacher solved 48 of 56 pairs and won all twelve games with 768 tokens per turn. The intact 3.22B student solved 32 pairs, of which 30 were teacher successes. We then removed blocks 8 and 19 and tried two different third cuts. The [paired comparison](reports/cognition.md#which-successes-changed-with-each-additional-cut-or-repair) counts an answer only when both versions of a problem were solved.
+
+| Missing blocks | Pairs solved | Teacher pairs kept | Teacher pairs missed | Games won | File bytes | Buffers MiB | Run seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 8 and 19 | 21 | 19 | 29 | 6 | 1,741,542,976 | 3,434.26 | 178.5 |
+| Also 13 | 5 | 5 | 43 | 0 | 1,683,475,328 | 3,306.89 | 207.7 |
+| Also 17 | 6 | 6 | 42 | 2 | 1,682,664,320 | 3,306.11 | 181.8 |
+
+**Both third cuts lost the same twelve previously shared pairs and five previously won games.** Each lost two more shared pairs. Removing 17 added one new teacher pair. Neither third cut retained a single balance pair, and just three of the original 19 teacher pairs survived both cuts. The file savings were about 3.4% relative to the two-cut model. Neither run finished faster on this workload. Seconds include generated answers and turns, so they depend on how the model played.
+
+### Could a projection replace one missing block?
+
+We trained [rank 16 adapters](ACTIVATIONS.md#can-a-small-down-projection-replace-one-missing-block) to predict what the missing block would have added. Each adapter needs 368,960 bytes. The donor is a local student with one more block. The reference for task performance remains the 120B teacher.
+
+**The internal effect repeated four times.** On 44 prompts excluded from training, balancing stages gave the smallest error at the opening and later command positions in all four models. Giving each token the same weight worked best on context in all four. At block 13, shifting the targets to unrelated prompts brought the next-token distribution closer to the donor than the correctly matched training did. The [diagnostics and controls](reports/cognition.md#how-much-of-one-missing-update-can-a-small-adapter-reproduce) show why a closer distribution alone cannot identify the right repair.
+
+The table follows the balanced adapter through [complete decisions](reports/cognition.md#did-replacing-the-missing-update-restore-complete-decisions) on the first catalog. Searches and supplied readings are scored separately. Each cell compares the same file before and after attaching its adapter. Teacher columns count successes on the exact cases the 120B teacher solved.
+
+| Block predicted | Searches of 192 | Teacher searches of 47 | Readings of 48 | Teacher readings of 33 |
+|---|---:|---:|---:|---:|
+| 13 | 0 → 0 | 0 → 0 | 2 → 16 | 2 → 14 |
+| 17 | 0 → 0 | 0 → 0 | 1 → 0 | 1 → 0 |
+| 24 | 10 → 14 | 5 → 6 | 1 → 0 | 1 → 0 |
+| 11 | 0 → 12 | 0 → 1 | 23 → 5 | 11 → 4 |
+
+At block 13 the student gained 14 teacher readings but lost both original ones. At block 24 it gained three teacher searches and lost two. It requested tools on 47 of 48 supplied readings. At block 11 it started 77 searches with the right tool and argument and finished twelve. Only one of those twelve was a teacher success. The next checks compare equal-size controls, another catalog, unaided reasoning and games.

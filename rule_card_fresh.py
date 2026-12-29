@@ -26,7 +26,7 @@ RERUN = "intact-rerun"
 
 
 def marker(k):
-    if k not in (*ARMS, *GRID, *INTACT, *FOLLOW, *GUARD, RERUN):
+    if k not in (*ARMS, *GRID, *INTACT, *FOLLOW, *GUARD, RERUN, *live.restore.fit.ARMS):
         raise ValueError("Unexpected final-block comparison")
     return w.ROOT / (k + "-fresh.json")
 
@@ -34,7 +34,7 @@ def marker(k):
 def job(k):
     from campaign import Work
 
-    baseline = t.job(w.BASE, "fresh")
+    baseline = t.job(live.base(k) if k in live.restore.fit.ARMS else w.BASE, "fresh")
     if k == RERUN:
         return Work(
             "rule-card-fresh-" + k,
@@ -43,7 +43,9 @@ def job(k):
             (marker("intact-plain"), c.fresh.marker(t.j.wide.MODEL)),
         )
     restored = "grid-restored" if k in GRID else "late-restored"
-    if k in GUARD:
+    if k in live.restore.fit.ARMS:
+        restored = live.base(k) + "-back"
+    elif k in GUARD:
         restored = "guard-restored"
     elif k in FOLLOW:
         restored = "follow-restored"
@@ -66,7 +68,8 @@ def job(k):
 
 def config(k):
     marker(k)
-    cfg = t.config(w.BASE, "fresh", w.trace.inventory(w.BASE))
+    parent = live.base(k) if k in live.restore.fit.ARMS else w.BASE
+    cfg = t.config(parent, "fresh", w.trace.inventory(parent))
     if live.base(k) == "repeat":
         meta = w.trace.inventory("repeat")["repeat"]
         cfg = {**cfg, "model": meta["sha256"], "widths": [t.fit.WIDTH] * 26}
@@ -94,6 +97,9 @@ def checked(k, path=None):
 
 
 def run(k):
+    if k in live.restore.fit.ARMS:
+        for panel in live.PANELS:
+            live.checked(live.base(k) + "-back", panel)
     cfg = config(k)
     model = t.study(live.base(k)).path(live.base(k))
     if checksum(model) != cfg["model"]:

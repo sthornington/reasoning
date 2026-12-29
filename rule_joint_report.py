@@ -13,6 +13,7 @@ import rule_card_shift
 import rule_joint_replay as replay
 import rule_joint_trial as trial
 import rule_joint_year as year
+import rule_restore_report
 import rule_span_read
 import rule_span_report
 from followups import row
@@ -312,6 +313,7 @@ def report():
         lines.extend(rule_card_guard.report())
         lines.extend(rule_card_external.report())
         lines.extend(rule_card_fresh.report())
+        lines.extend(rule_restore_report.report())
     return lines
 
 

@@ -395,6 +395,9 @@ def order_followups(early_layouts, trimmed):
     import rule_readout
     import rule_recovery
     import rule_repair
+    import rule_restore_fit
+    import rule_restore_replay
+    import rule_restore_trace
     import rule_reuse
     import rule_rewrite
     import rule_seventh
@@ -1955,22 +1958,37 @@ def order_followups(early_layouts, trimmed):
                                                                     yield rule_span_read.job()
                                                                     for option in rule_joint_trial.factor.ARMS:
                                                                         yield rule_joint_trial.job(option,"fresh")
+                                                                    for recipient in rule_restore_trace.BASES:
+                                                                        yield rule_restore_trace.job(recipient)
+                                                                        yield rule_restore_fit.job(recipient)
+                                                                        yield rule_restore_replay.job(recipient)
+                                                                    for recipient in rule_restore_trace.BASES:
+                                                                        yield rule_card_live.job(recipient+"-phase","direct")
                                                                     for option in rule_joint_trial.factor.ARMS:
                                                                         yield rule_joint_year.job(option)
                                                                     yield rule_joint_trial.cube.job()
                                                                     yield rule_joint_trial.cube.job(test=True)
+                                                                    for recipient in rule_restore_trace.BASES:
+                                                                        for repair_suffix in (*rule_restore_fit.MODES[1:],"back"):
+                                                                            yield rule_card_live.job(recipient+"-"+repair_suffix,"direct")
                                                                     for combination in rule_joint_trial.cube.ARMS:
                                                                         yield rule_joint_trial.job(combination,"direct")
                                                                     for span_method in rule_span.METHODS:
                                                                         yield rule_joint_year.job(span_method+"2")
                                                                     for combination in rule_joint_trial.cube.ARMS:
                                                                         yield rule_joint_year.job(combination)
+                                                                    for repair_suffix in (*rule_restore_fit.MODES,"back"):
+                                                                        for recipient in rule_restore_trace.BASES:
+                                                                            yield rule_card_live.job(recipient+"-"+repair_suffix,"year")
                                                                     for span_depth in (2,4,8):
                                                                         for span_method in rule_span.METHODS:
                                                                             yield rule_joint_trial.job(span_method+str(span_depth),"fresh")
                                                                         if span_depth != 2:
                                                                             for span_method in rule_span.METHODS:
                                                                                 yield rule_joint_year.job(span_method+str(span_depth))
+                                                                    for repair_suffix in rule_restore_fit.MODES:
+                                                                        for recipient in rule_restore_trace.BASES:
+                                                                            yield rule_card_fresh.job(recipient+"-"+repair_suffix)
                                                                     for combination in rule_joint_trial.cube.ARMS:
                                                                         yield rule_joint_trial.job(combination,"fresh")
                                                                     for evidence_panel in rule_card_live.PANELS:

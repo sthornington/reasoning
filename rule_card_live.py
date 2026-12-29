@@ -1,4 +1,4 @@
-"""Replay registered evidence tasks with the verified rank-one column edit."""
+"""Replay registered evidence tasks with verified low-rank edits."""
 
 import asyncio
 import math
@@ -9,6 +9,7 @@ import rule_card_follow as follow
 import rule_card_guard as guard
 import rule_card_interaction as interaction
 import rule_card_write as w
+import rule_restore_replay as restore
 from binding_portable import checksum
 from inquiry import write
 from skills_probe import digest
@@ -24,10 +25,13 @@ GRID = (*interaction.ARMS, "grid-restored")
 INTACT = (*interaction.INTACT, "intact-restored")
 FOLLOW = (*follow.ARMS, "follow-restored")
 GUARD = (*guard.ARMS, "guard-restored")
+REPAIRS = (*restore.fit.ARMS, *restore.fit.RESTORED)
 PANELS = ("direct", "year")
 
 
 def base(k):
+    if k in REPAIRS:
+        return restore.fit.base(k)
     return (
         "repeat"
         if k in (*INTACT, *FOLLOW, *GUARD) or k in ("intact", "intact-rerun")
@@ -36,6 +40,8 @@ def base(k):
 
 
 def provider(k):
+    if k in REPAIRS:
+        return restore.fit
     if k in GUARD:
         return guard
     if k in FOLLOW:
@@ -44,6 +50,8 @@ def provider(k):
 
 
 def manifest(k):
+    if k in REPAIRS:
+        return restore.fit.marker(base(k))
     if k in GUARD:
         return guard.DONE
     if k in FOLLOW:
@@ -54,7 +62,7 @@ def manifest(k):
 
 
 def marker(k, task):
-    if k not in (*ARMS, *LATE, *GRID, *INTACT, *FOLLOW, *GUARD) or task not in PANELS:
+    if k not in (*ARMS, *LATE, *GRID, *INTACT, *FOLLOW, *GUARD, *REPAIRS) or task not in PANELS:
         raise ValueError("Unexpected deployment")
     return w.ROOT / (k + "-" + task + ".json")
 
@@ -67,6 +75,10 @@ def job(k, task):
     from campaign import Work
 
     deps = [manifest(k), original(task, k)]
+    if k in REPAIRS:
+        deps.append(restore.marker(base(k)))
+        if k in restore.fit.RESTORED:
+            deps.extend(marker(base(k) + "-" + m, task) for m in restore.fit.MODES)
     if k == "guard-restored":
         deps.extend(marker(name, task) for name in guard.ARMS)
     if k == "follow-restored":
@@ -106,6 +118,7 @@ def config(k, task):
             "intact-restored",
             "follow-restored",
             "guard-restored",
+            *restore.fit.RESTORED,
         )
         else provider(k).checked(k)[k]["sha256"],
         "reference": digest(read(original(task, k))),
@@ -140,6 +153,8 @@ def checked(k, task):
 
 
 def run(k, task):
+    if k in REPAIRS:
+        restore.checked(base(k))
     cfg = config(k, task)
     file = t.study(base(k)).path(base(k))
     edit = provider(k).path(k) if cfg["adapter"] else None

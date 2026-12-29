@@ -18308,6 +18308,24 @@ Compare each physical file with the intact student on the same problems. Kept an
 | cross010 | rule | 8 | 2 | 0 | 0 | 2 | 1 | 0 | 1 | 0 | 1 |
 | cross010 | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
 | cross010 | All pairs | 56 | 32 | 2 | 0 | 30 | 48 | 2 | 46 | 0 | 28 |
+| plus13 | balance | 8 | 8 | 0 | 0 | 8 | 7 | 0 | 7 | 0 | 7 |
+| plus13 | order | 8 | 7 | 1 | 0 | 6 | 8 | 1 | 7 | 0 | 6 |
+| plus13 | grid | 8 | 8 | 4 | 0 | 4 | 8 | 4 | 4 | 0 | 4 |
+| plus13 | evidence | 8 | 6 | 0 | 0 | 6 | 8 | 0 | 8 | 0 | 6 |
+| plus13 | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| plus13 | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| plus13 | rule | 8 | 2 | 0 | 0 | 2 | 1 | 0 | 1 | 0 | 1 |
+| plus13 | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
+| plus13 | All pairs | 56 | 32 | 5 | 0 | 27 | 48 | 5 | 43 | 0 | 25 |
+| plus17 | balance | 8 | 8 | 0 | 0 | 8 | 7 | 0 | 7 | 0 | 7 |
+| plus17 | order | 8 | 7 | 0 | 0 | 7 | 8 | 0 | 8 | 0 | 7 |
+| plus17 | grid | 8 | 8 | 4 | 0 | 4 | 8 | 4 | 4 | 0 | 4 |
+| plus17 | evidence | 8 | 6 | 1 | 0 | 5 | 8 | 1 | 7 | 0 | 5 |
+| plus17 | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| plus17 | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| plus17 | rule | 8 | 2 | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 0 |
+| plus17 | games | 12 | 11 | 2 | 0 | 9 | 12 | 2 | 10 | 0 | 9 |
+| plus17 | All pairs | 56 | 32 | 6 | 0 | 26 | 48 | 6 | 42 | 0 | 24 |
 
 These comparisons hold bytes and parameter counts fixed. Joint only and Frozen only count successes unique to that path. The last four columns restrict the comparison to cases the teacher solved.
 
@@ -18408,6 +18426,8 @@ Time sums inference calls for the entire panel and excludes model loading. Query
 | fresh | local2 | 171.67 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
 | fresh | chain2 | 176.34 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
 | fresh | cross010 | 186.35 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| fresh | plus13 | 207.70 | 1,597.97 | 1,656.00 | 52.92 | 3,306.89 |
+| fresh | plus17 | 181.80 | 1,597.19 | 1,656.00 | 52.92 | 3,306.11 |
 
 ### What did each additional cut cost before repair?
 
@@ -18519,6 +18539,14 @@ Low2 already removes blocks 8 and 19. Plus13 and Plus17 each add one removal, an
 | open4 | span4 | All readings | 17 | 17 | 0 | 0 | 9 | 24 | 0 | 0 |
 | open8 | span8 | All searches | 0 | 0 | 0 | 0 | 0 | 47 | 0 | 0 |
 | open8 | span8 | All readings | 0 | 0 | 0 | 0 | 0 | 33 | 0 | 0 |
+| low2 | plus13 | All pairs | 21 | 5 | 0 | 16 | 5 | 43 | 0 | 14 |
+| low2 | plus13 | games | 6 | 0 | 0 | 6 | 0 | 12 | 0 | 6 |
+| low2 | plus17 | All pairs | 21 | 6 | 1 | 16 | 6 | 42 | 1 | 14 |
+| low2 | plus17 | games | 6 | 2 | 1 | 5 | 2 | 10 | 1 | 5 |
+| plus13 | low4 | All pairs | 5 | 0 | 0 | 5 | 0 | 48 | 0 | 5 |
+| plus13 | low4 | games | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 |
+| plus17 | low4 | All pairs | 6 | 0 | 0 | 6 | 0 | 48 | 0 | 6 |
+| plus17 | low4 | games | 2 | 0 | 0 | 2 | 0 | 12 | 0 | 2 |
 | low4 | cross010 | All pairs | 0 | 2 | 2 | 0 | 2 | 46 | 2 | 0 |
 | low4 | cross010 | games | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 |
 
@@ -18717,6 +18745,12 @@ The [second catalog](ACTIVATIONS.md#do-the-single-block-findings-transfer-to-oth
 | random12 | Familiar | 22 | 16 | 35 | 12 | 12 | 6 |
 | random12 | Reworded | 17 | 13 | 46 | 15 | 14 | 4 |
 | random12 | Both | 14 | 9 | 36 | 10 | 10 | 8 |
+| plus13 | Familiar | 0 | 0 | 51 | 3 | 2 | 16 |
+| plus13 | Reworded | 0 | 0 | 59 | 7 | 4 | 14 |
+| plus13 | Both | 0 | 0 | 45 | 3 | 2 | 16 |
+| plus17 | Familiar | 0 | 0 | 51 | 5 | 4 | 14 |
+| plus17 | Reworded | 0 | 0 | 59 | 5 | 4 | 14 |
+| plus17 | Both | 0 | 0 | 45 | 4 | 3 | 15 |
 
 First counts the prescribed tool and argument. Gained, lost and retained refer to completed minimal searches relative to the intact rerun in the same wording.
 
@@ -18818,6 +18852,12 @@ First counts the prescribed tool and argument. Gained, lost and retained refer t
 | random12 | Familiar | 30 | 4 | 14 | 18 |
 | random12 | Reworded | 21 | 2 | 10 | 15 |
 | random12 | Both | 19 | 2 | 12 | 12 |
+| plus13 | Familiar | 0 | 0 | 32 | 0 |
+| plus13 | Reworded | 0 | 0 | 25 | 0 |
+| plus13 | Both | 0 | 0 | 24 | 0 |
+| plus17 | Familiar | 10 | 0 | 32 | 0 |
+| plus17 | Reworded | 0 | 0 | 25 | 0 |
+| plus17 | Both | 0 | 0 | 24 | 0 |
 
 ### Do more topics benefit when we fit the actual residuals?
 
@@ -20182,6 +20222,91 @@ The intact reference here repeats the unedited student with the loader used for 
 | intact | 193.37 | 3,689.79 |
 | intact-plain | 185.67 | 3,689.81 |
 | guard-match | 180.73 | 3,689.81 |
+
+### How much of one missing update can a small adapter reproduce?
+
+The [rank 16 projection](ACTIVATIONS.md#can-a-small-down-projection-replace-one-missing-block) predicts a single missing block’s contribution. Low2 supplies targets to Plus13 and Plus17. Omit6 supplies targets to Open2 and Span2. Each donor and recipient produced identical features and residuals at the preceding block on all 2,044 sampled positions. Each adapter adds 184,320 parameters and 368,960 bytes. Totals include the adapter. The donor is absent at deployment.
+
+Phase balances tasks, prompts and stages. Uniform weights each token equally. Shift reassigns targets to different prompts within task and stage. Context, opening and later report held-out residual error as a fraction of the unedited error. Lower is better. Agreement counts top predictions matching the local donor across 44 prompts excluded from fitting. Divergence averages 1 − exp(−KL) equally by task and split. The two halves each contain 22 prompts used in previous diagnostics. Removing every adapter restored the original logits exactly. None of these measures scores the 120B teacher’s behavior.
+
+| File | Missing block | Context | Opening | Later | Agreement | Divergence | First half | Second half | Parameters | Bytes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| plus13 | 13 | 1.000 | 1.000 | 1.000 | 21 | 0.386 | 0.404 | 0.368 | 2,917,020,672 | 1,683,475,328 |
+| plus13-phase | 13 | 0.825 | 0.289 | 0.661 | 26 | 0.225 | 0.216 | 0.235 | 2,917,204,992 | 1,683,844,288 |
+| plus13-uniform | 13 | 0.763 | 0.440 | 0.725 | 28 | 0.261 | 0.253 | 0.268 | 2,917,204,992 | 1,683,844,288 |
+| plus13-shift | 13 | 0.878 | 0.337 | 0.944 | 29 | 0.158 | 0.145 | 0.171 | 2,917,204,992 | 1,683,844,288 |
+| plus17 | 17 | 1.000 | 1.000 | 1.000 | 20 | 0.406 | 0.391 | 0.422 | 2,917,020,672 | 1,682,664,320 |
+| plus17-phase | 17 | 0.826 | 0.497 | 0.690 | 24 | 0.290 | 0.309 | 0.271 | 2,917,204,992 | 1,683,033,280 |
+| plus17-uniform | 17 | 0.748 | 0.636 | 0.763 | 16 | 0.391 | 0.376 | 0.407 | 2,917,204,992 | 1,683,033,280 |
+| plus17-shift | 17 | 0.859 | 0.540 | 0.991 | 24 | 0.350 | 0.379 | 0.320 | 2,917,204,992 | 1,683,033,280 |
+| open2 | 24 | 1.000 | 1.000 | 1.000 | 33 | 0.162 | 0.167 | 0.158 | 3,026,340,864 | 1,741,542,976 |
+| open2-phase | 24 | 0.723 | 0.549 | 0.726 | 41 | 0.052 | 0.028 | 0.076 | 3,026,525,184 | 1,741,911,936 |
+| open2-uniform | 24 | 0.632 | 0.652 | 0.742 | 41 | 0.054 | 0.050 | 0.058 | 3,026,525,184 | 1,741,911,936 |
+| open2-shift | 24 | 0.776 | 0.670 | 0.911 | 41 | 0.080 | 0.079 | 0.081 | 3,026,525,184 | 1,741,911,936 |
+| span2 | 11 | 1.000 | 1.000 | 1.000 | 29 | 0.330 | 0.187 | 0.473 | 3,026,340,864 | 1,741,542,976 |
+| span2-phase | 11 | 0.800 | 0.299 | 0.699 | 35 | 0.190 | 0.116 | 0.264 | 3,026,525,184 | 1,741,911,936 |
+| span2-uniform | 11 | 0.739 | 0.475 | 0.730 | 36 | 0.175 | 0.105 | 0.245 | 3,026,525,184 | 1,741,911,936 |
+| span2-shift | 11 | 0.830 | 0.322 | 0.890 | 33 | 0.258 | 0.161 | 0.354 | 3,026,525,184 | 1,741,911,936 |
+
+### Did replacing the missing update restore complete decisions?
+
+Each reference is the same reduced model without an adapter. Back repeats it after all three tests and requires exact action records. Direct combines the two panels of the first catalog. Year requires both wordings of a case. Fresh covers unaided reasoning pairs and games. A pair needs both answers correct. The final four columns count only successes of the 120B teacher. Gains and losses compare the same problems before and after each intervention. Only completed trials appear.
+
+| Task | File | Capability | Cases | Base | Solved | Gains | Losses | Teacher | Kept | Missed | Shared gains | Shared losses |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | plus13 | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | plus13 | All readings | 48 | 2 | 2 | 0 | 0 | 33 | 2 | 31 | 0 | 0 |
+| direct | plus13-phase | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | plus13-phase | All readings | 48 | 2 | 16 | 16 | 2 | 33 | 14 | 19 | 14 | 2 |
+| direct | plus17 | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | plus17 | All readings | 48 | 1 | 1 | 0 | 0 | 33 | 1 | 32 | 0 | 0 |
+| direct | plus17-phase | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | plus17-phase | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+| direct | open2 | All searches | 192 | 10 | 10 | 0 | 0 | 47 | 5 | 42 | 0 | 0 |
+| direct | open2 | All readings | 48 | 1 | 1 | 0 | 0 | 33 | 1 | 32 | 0 | 0 |
+| direct | open2-phase | All searches | 192 | 10 | 14 | 8 | 4 | 47 | 6 | 41 | 3 | 2 |
+| direct | open2-phase | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+| direct | span2 | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | span2 | All readings | 48 | 23 | 23 | 0 | 0 | 33 | 11 | 22 | 0 | 0 |
+| direct | span2-phase | All searches | 192 | 0 | 12 | 12 | 0 | 47 | 1 | 46 | 1 | 0 |
+| direct | span2-phase | All readings | 48 | 23 | 5 | 0 | 18 | 33 | 4 | 29 | 0 | 7 |
+
+On the first catalog, the 240 opening responses include requests on supplied readings. The next table follows only the searches that started with the required tool and argument. Next counts missing or incorrect second requests. Extra counts unnecessary requests after the correct sequence. Invalid end counts malformed or unfinished final answers. The final column counts tool use on the 48 supplied readings.
+
+| File | At limit | Invalid | Database | Web | Direct answer |
+|---|---:|---:|---:|---:|---:|
+| plus13 | 0 | 123 | 0 | 0 | 117 |
+| plus13-phase | 0 | 44 | 0 | 0 | 196 |
+| plus17 | 0 | 171 | 0 | 65 | 4 |
+| plus17-phase | 0 | 238 | 0 | 2 | 0 |
+| open2 | 2 | 37 | 115 | 82 | 4 |
+| open2-phase | 1 | 1 | 64 | 174 | 0 |
+| span2 | 0 | 4 | 0 | 0 | 236 |
+| span2-phase | 0 | 3 | 178 | 0 | 59 |
+
+| File | Correct start | Next | Extra | Invalid end | Bad citation | Wrong verdict | Complete | Reading calls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| plus13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plus13-phase | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plus17 | 11 | 0 | 0 | 11 | 0 | 0 | 0 | 0 |
+| plus17-phase | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| open2 | 63 | 16 | 21 | 1 | 4 | 11 | 10 | 37 |
+| open2-phase | 51 | 9 | 12 | 4 | 2 | 10 | 14 | 47 |
+| span2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| span2-phase | 77 | 32 | 16 | 0 | 1 | 16 | 12 | 37 |
+
+Seconds cover the run’s engine calls. Buffer totals include model, cache, compute and any adapter on the GB10. These exclude process overhead and do not estimate peak resident memory. Early failures can shorten a run.
+
+| Task | File | Seconds | Buffers MiB |
+|---|---|---:|---:|
+| direct | plus13 | 8.65 | 3,306.89 |
+| direct | plus13-phase | 8.27 | 3,307.24 |
+| direct | plus17 | 11.26 | 3,306.11 |
+| direct | plus17-phase | 6.51 | 3,306.46 |
+| direct | open2 | 25.63 | 3,434.26 |
+| direct | open2-phase | 25.48 | 3,434.61 |
+| direct | span2 | 7.63 | 3,434.26 |
+| direct | span2-phase | 18.79 | 3,434.61 |
 
 ### Which stage of generation changed the decision?
 
