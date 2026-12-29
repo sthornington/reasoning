@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+We reproduced a failure of activation matching on three panels. In the 2.39B control, the response to a changed premise got smaller. That lowered squared error even when the response pointed further from the intact model’s direction. This happened on 53 of the 110 pairs where error fell.
+
+The [size and direction comparison](INQUIRY.md#when-does-a-weaker-response-look-like-a-better-one) explains why we are testing scale changes ranked by the 120B teacher’s decisions. The internal reference is the intact 3.22B model. The teacher sets the standard for performance.
+
 A scale repair gained three teacher-solved readings at 2.69B and lost three at 2.39B. The larger file also lost four teacher-solved searches. Neither repair meets the conservation goal. At 2.39B the control with the lowest final activation error retained the fewest correct readings.
 
 The [scale repair study](INQUIRY.md#did-the-scale-repair-save-the-same-teacher-decisions) compared three choices of weights while matching the size of the scale change in each output row before rounding. All three edits lost searches at 2.69B. The 2.39B files started and ended with no successful searches at the short limit.
@@ -602,6 +606,8 @@ All four 2.39B files completed zero of 192 searches at 24 tokens per turn. The 1
 
 Each 2.39B file used 3,251.2 MiB in reported server buffers. The combined search and reading batches took 7.2 to 7.3 seconds per file, excluding loading. The 2.69B files used 3,407.9 MiB. These are local GB10 measurements. Peak memory and timing on a Mac remain open.
 
+On the same 768-token reasoning panel the sorted 2.39B file kept six teacher pairs, up from five before sorting. It gained three and lost two, with an interval of −3 to +5 on the net gain. It kept five coordinate pairs and one arithmetic pair. It kept none of the teacher’s ordering, evidence, logic, riddle or rule-induction pairs. It lost the only game won before sorting. It used 63,516 question tokens and took 203.5 seconds for the full batch including games, excluding loading.
+
 ### Did the scale repair save the same teacher decisions?
 
 **The repair kept all 26 teacher-solved readings that the sorted 2.69B model got right and added three. It also lost four of that model’s ten successful teacher searches and gained none.** These were independent runs of verified files at 24 tokens per turn. The 120B teacher completed 47 of 192 searches and 33 of 48 supplied readings at the same limit.
@@ -619,7 +625,7 @@ The [activation check](reports/cognition.md#does-agreement-across-tasks-protect-
 
 Sorting itself had increased final error. Starting the comparison before sorting, the combined change reduced final error on 16 of 32 pairs and increased it on the other sixteen. The overall reduction of 0.68% had an interval from −0.71% to +2.10%. Most of the apparent 3.42% improvement reversed the earlier damage.
 
-Exchanging the correction with the opposite premise increased local squared error in 25 of 26 layers. The total effect was tiny, just 0.87 parts per million of the unedited squared error. This comparison gives little evidence that the local repair depends on the changed premise. The files used 3,407.9 MiB of reported buffers, and the tool and reading batches took between 8.0 and 8.4 seconds excluding loading. The longer reasoning and game evaluations are pending.
+Exchanging the correction with the opposite premise increased local squared error in 25 of 26 layers. The total effect was tiny, just 0.87 parts per million of the unedited squared error. This comparison gives little evidence that the local repair depends on the changed premise. The files used 3,407.9 MiB of reported buffers, and the tool and reading batches took between 8.0 and 8.4 seconds excluding loading. In the [768-token evaluations](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games), the repair kept 20 of 48 teacher pairs, down from 22. It gained two and lost four, with a net interval from −6 to +3. Both files won two of twelve games, sharing one win. The repaired file used 60,547 question tokens. The batch including games took 172.9 seconds without loading.
 
 ### Did the same repair help at 2.39B?
 
@@ -635,6 +641,24 @@ Exchanging the correction with the opposite premise increased local squared erro
 The agreed correction improved final activation error by 1.26% against the sorted file and by 2.23% against the original order. Both intervals included zero. It had 2.01% higher error than the rotation, with a paired 95% interval from 0.66% to 3.43% higher. That rotation had the worst local error, the lowest final error and the weakest reading performance. The mean retained all 24 teacher readings kept by the agreed edit and five more.
 
 The [cross-width comparison](reports/cognition.md#does-agreement-across-tasks-protect-a-sorted-model) found that rotating changes to the wrong groups increased local error in the same 24 of 26 layers at both widths. Yet it lowered final activation error on 16 of the same 32 premise pairs. A smaller distance to the intact model can arise either from moving in the correct direction or from shrinking a response that points in the wrong direction. The current distances alone cannot distinguish these possibilities.
+
+### When does a weaker response look like a better one?
+
+**The rotated changes at 2.39B lowered activation error mainly by reducing the size of the response. This repeated on both separate panels.** We took each pair of opposite questions, subtracted their final hidden activations before generation, then compared that difference with the corresponding difference in the intact 3.22B model. When a response points in the wrong direction, making it smaller can reduce the distance even if the angle gets worse.
+
+The [paired measurements](reports/cognition.md#does-a-smaller-error-mean-better-alignment-with-a-changed-premise) reproduce the original 32 distances and use the exact prompts of two additional reasoning panels. Each row compares the rotated scales with the sorted file. The three effects are percentage points of the sorted file’s **squared** error. Positive values mean less error. Rounding can affect the sum.
+
+| Panel | Pairs | Effect of size | Effect of direction | Total reduction | Lower error | Lower error and worse direction |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 32 | +7.03 | −0.73 | +6.30 | 25 | 14 |
+| Fresh | 56 | +4.71 | −0.66 | +4.05 | 38 | 18 |
+| Repeat | 56 | +4.42 | About zero | +4.41 | 47 | 21 |
+
+On each panel the size contribution exceeded the direction contribution. The paired 95% intervals for that difference were 5.35 to 10.42, 3.44 to 7.03 and 1.57 to 7.04 percentage points. The intervals for direction alone included zero in all three cases. This supports the [specific prediction about the 2.39B rotation](ACTIVATIONS.md#does-a-smaller-activation-error-reflect-a-better-response-to-evidence). At 2.69B the rotation lowered squared error on the original panel but raised it by 0.99% and 1.11% on the other two. The finding is specific to the smaller cut.
+
+The 2.69B agreement repair also shows why a decision check remains necessary. The two teacher pairs gained on Fresh both had lower activation error. So did one of the four pairs lost. Closer alignment to the parent accompanied one gain and two losses. These small counts do not support choosing weights from direction alone.
+
+The [teacher-guided test](ACTIVATIONS.md#can-the-teacher-decide-which-fitted-scales-to-keep) ranks the existing changes by their predicted effect on 30 opposite decisions. It compares them with lower-ranked and random changes of similar size. We will judge the exports on complete answers, games, searches and supplied readings.
 
 ### Did optimizing channel interactions help at the same size?
 

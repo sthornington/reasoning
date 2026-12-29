@@ -17287,6 +17287,68 @@ At 24 tokens per turn, the 120B teacher completed 47 of 192 searches, 14 of 96 o
 | Agreed scales 2.39B | Rotated scales 2.39B | Search | 0 | 0 | 0 | 47 |
 | Agreed scales 2.39B | Rotated scales 2.39B | Reading | 21 | 3 | 0 | 9 |
 
+### Does a smaller error mean better alignment with a changed premise?
+
+The [direction test](ACTIVATIONS.md#does-a-smaller-activation-error-reflect-a-better-response-to-evidence) measures the change in final hidden activations between paired questions before generation. Size and cosine pool the response vectors across pairs and use the intact 3.22B parent as reference. Premise reproduces the original distances. Fresh and Repeat use the frozen deliberation prompts from two separate reasoning panels.
+
+The next three columns split the reduction in squared error against the sorted file into contributions from size and direction. Values are percentage points of baseline squared error. Positive values mean lower error. The split uses each pair separately. Lower counts pairs with less error. Shrink counts those with a smaller response and no better cosine among those pairs. Worse angle counts lower-error pairs whose cosine fell.
+
+| Panel | File | Pairs | Size | Cosine | Size effect | Direction effect | Total | Lower | Shrink | Worse angle |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Premise | Preserve scales 2.69B | 32 | 1.179 | 0.178 | +0.00 | +0.00 | +0.00 | 0 | 0 | 0 |
+| Premise | Agreed scales 2.69B | 32 | 1.139 | 0.202 | +4.35 | +2.37 | +6.73 | 22 | 7 | 7 |
+| Premise | Norm-matched mean 2.69B | 32 | 1.155 | 0.204 | +2.80 | +2.62 | +5.42 | 20 | 3 | 3 |
+| Premise | Rotated scales 2.69B | 32 | 1.133 | 0.177 | +4.71 | -0.42 | +4.29 | 21 | 11 | 11 |
+| Premise | Preserve scales 2.39B | 32 | 1.017 | 0.072 | +0.00 | +0.00 | +0.00 | 0 | 0 | 0 |
+| Premise | Agreed scales 2.39B | 32 | 1.006 | 0.085 | +1.16 | +1.34 | +2.50 | 20 | 7 | 7 |
+| Premise | Norm-matched mean 2.39B | 32 | 1.026 | 0.089 | -0.60 | +1.54 | +0.95 | 15 | 2 | 2 |
+| Premise | Rotated scales 2.39B | 32 | 0.945 | 0.065 | +7.03 | -0.73 | +6.30 | 25 | 14 | 14 |
+| Fresh | Preserve scales 2.69B | 56 | 1.426 | 0.304 | +0.00 | +0.00 | +0.00 | 0 | 0 | 0 |
+| Fresh | Agreed scales 2.69B | 56 | 1.396 | 0.316 | +3.29 | +1.37 | +4.67 | 28 | 14 | 14 |
+| Fresh | Norm-matched mean 2.69B | 56 | 1.374 | 0.317 | +5.56 | +1.40 | +6.96 | 35 | 16 | 16 |
+| Fresh | Rotated scales 2.69B | 56 | 1.412 | 0.285 | +1.23 | -2.22 | -0.99 | 21 | 11 | 11 |
+| Fresh | Preserve scales 2.39B | 56 | 1.374 | 0.160 | +0.00 | +0.00 | +0.00 | 0 | 0 | 0 |
+| Fresh | Agreed scales 2.39B | 56 | 1.377 | 0.169 | -0.27 | +1.12 | +0.85 | 30 | 8 | 8 |
+| Fresh | Norm-matched mean 2.39B | 56 | 1.367 | 0.172 | +0.67 | +1.50 | +2.16 | 29 | 6 | 6 |
+| Fresh | Rotated scales 2.39B | 56 | 1.327 | 0.154 | +4.71 | -0.66 | +4.05 | 38 | 18 | 18 |
+| Repeat | Preserve scales 2.69B | 56 | 1.368 | 0.329 | +0.00 | +0.00 | +0.00 | 0 | 0 | 0 |
+| Repeat | Agreed scales 2.69B | 56 | 1.340 | 0.346 | +3.11 | +2.12 | +5.23 | 35 | 5 | 5 |
+| Repeat | Norm-matched mean 2.69B | 56 | 1.324 | 0.336 | +4.55 | +0.96 | +5.51 | 28 | 7 | 7 |
+| Repeat | Rotated scales 2.69B | 56 | 1.359 | 0.314 | +0.89 | -2.00 | -1.11 | 21 | 11 | 11 |
+| Repeat | Preserve scales 2.39B | 56 | 1.384 | 0.175 | +0.00 | +0.00 | +0.00 | 0 | 0 | 0 |
+| Repeat | Agreed scales 2.39B | 56 | 1.402 | 0.187 | -1.69 | +1.27 | -0.42 | 26 | 4 | 4 |
+| Repeat | Norm-matched mean 2.39B | 56 | 1.408 | 0.188 | -2.40 | +1.46 | -0.94 | 27 | 7 | 7 |
+| Repeat | Rotated scales 2.39B | 56 | 1.337 | 0.174 | +4.42 | -0.00 | +4.41 | 47 | 21 | 21 |
+
+Descriptive 95% intervals use 4,000 paired resamples within each task and difficulty group. Size minus direction tests which component contributed more. The predeclared comparison concerns the rotated scales at 2.39B. Other rows provide context. Intervals do not adjust for multiple comparisons.
+
+| Panel | File | Size effect | Direction effect | Size minus direction | Total |
+|---|---|---|---|---|---|
+| Premise | Agreed scales 2.69B | +1.16 to +8.13 | +0.80 to +3.78 | -1.37 to +5.81 | +3.00 to +10.91 |
+| Premise | Norm-matched mean 2.69B | -0.36 to +5.90 | +1.21 to +4.02 | -3.55 to +4.17 | +2.29 to +8.29 |
+| Premise | Rotated scales 2.69B | +1.61 to +7.98 | -1.72 to +0.89 | +1.38 to +8.97 | +1.33 to +7.35 |
+| Premise | Agreed scales 2.39B | -1.85 to +3.94 | +0.33 to +2.44 | -3.48 to +2.91 | -0.41 to +5.43 |
+| Premise | Norm-matched mean 2.39B | -3.14 to +2.05 | +0.48 to +2.47 | -4.79 to +0.71 | -1.88 to +3.69 |
+| Premise | Rotated scales 2.39B | +4.97 to +9.27 | -1.69 to +0.14 | +5.35 to +10.42 | +4.28 to +8.45 |
+| Fresh | Agreed scales 2.69B | -0.74 to +7.21 | +0.14 to +2.66 | -1.38 to +4.82 | -0.21 to +9.63 |
+| Fresh | Norm-matched mean 2.69B | +3.53 to +7.11 | +0.17 to +2.55 | +2.17 to +6.06 | +4.28 to +8.98 |
+| Fresh | Rotated scales 2.69B | -1.31 to +3.95 | -3.78 to -0.96 | +0.02 to +7.34 | -3.19 to +1.08 |
+| Fresh | Agreed scales 2.39B | -4.90 to +4.37 | +0.44 to +1.77 | -5.93 to +3.23 | -4.03 to +5.56 |
+| Fresh | Norm-matched mean 2.39B | -3.45 to +5.04 | +0.93 to +2.04 | -4.67 to +3.32 | -2.33 to +6.75 |
+| Fresh | Rotated scales 2.39B | +2.69 to +6.53 | -1.22 to +0.02 | +3.44 to +7.03 | +1.76 to +6.26 |
+| Repeat | Agreed scales 2.69B | +1.03 to +5.04 | +1.09 to +3.19 | -1.32 to +3.17 | +2.85 to +7.42 |
+| Repeat | Norm-matched mean 2.69B | +1.97 to +6.94 | +0.12 to +1.80 | +0.97 to +6.06 | +2.72 to +8.01 |
+| Repeat | Rotated scales 2.69B | -1.39 to +3.16 | -3.73 to -0.56 | +0.39 to +5.30 | -4.25 to +1.99 |
+| Repeat | Agreed scales 2.39B | -5.78 to +2.21 | +0.70 to +1.76 | -6.82 to +0.77 | -4.73 to +3.75 |
+| Repeat | Norm-matched mean 2.39B | -6.25 to +1.58 | +0.74 to +2.08 | -7.50 to -0.21 | -5.21 to +3.41 |
+| Repeat | Rotated scales 2.39B | +1.40 to +7.12 | -0.43 to +0.42 | +1.57 to +7.04 | +1.22 to +7.26 |
+
+For completed evaluations at 768 tokens, compare only the pairs where the 120B teacher solved both questions. Each change is relative to the sorted file of the same width. Lower counts gains or losses with lower activation error. Aligned counts those with higher cosine. These are associations on repeated questions.
+
+| Panel | File | Teacher | Before | After | Gained | Lower | Aligned | Lost | Lower | Aligned |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fresh | Agreed scales 2.69B | 48 | 22 | 20 | 2 | 2 | 1 | 4 | 1 | 2 |
+
 ### Did complete teacher replies identify which layers to narrow?
 
 The [allocation test](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses two groups of 60 verified teacher replies. One group selects layer widths. The other checks the choices on different exhibits and puzzle families. We give each reply equal weight, averaging the negative log probability of all target tokens including the stop. Lower values are better. Each token receives the correct preceding text during this measurement. Free generation is tested separately.
@@ -17835,6 +17897,8 @@ The development panels are Main with 112 question pairs and 24 games and Repeat 
 | Fresh | Joint, physical signs | 8 | 8 | 40 | 0 | 0 | 70,196 | 167.0 | 3,251.2 |
 | Fresh | Intact decisions, physical signs | 5 | 5 | 43 | 1 | 1 | 77,138 | 167.7 | 3,251.2 |
 | Fresh | Preserve scales 2.69B | 23 | 22 | 26 | 2 | 2 | 61,175 | 175.9 | 3,407.9 |
+| Fresh | Preserve scales 2.39B | 6 | 6 | 42 | 0 | 0 | 63,516 | 203.5 | 3,251.2 |
+| Fresh | Agreed scales 2.69B | 22 | 20 | 28 | 2 | 2 | 60,547 | 172.9 | 3,407.9 |
 | Fresh | Uniform individual | 5 | 5 | 43 | 1 | 1 | 61,165 | 203.4 | 3,251.2 |
 | Fresh | Uniform joint | 13 | 12 | 36 | 1 | 1 | 71,124 | 171.4 | 3,251.2 |
 | Fresh | Uniform scrambled | 9 | 9 | 39 | 0 | 0 | 69,598 | 155.6 | 3,251.2 |
@@ -17864,6 +17928,8 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Fresh | Joint, physical signs | Intact 3.22B | 30 | 8 | 8 | 0 | 22 | -22 | -26 to -18 |
 | Fresh | Intact decisions, physical signs | Intact 3.22B | 30 | 5 | 5 | 0 | 25 | -25 | -29 to -21 |
 | Fresh | Preserve scales 2.69B | Intact 3.22B | 30 | 22 | 21 | 1 | 9 | -8 | -13 to -3 |
+| Fresh | Preserve scales 2.39B | Intact 3.22B | 30 | 6 | 6 | 0 | 24 | -24 | -29 to -19 |
+| Fresh | Agreed scales 2.69B | Intact 3.22B | 30 | 20 | 19 | 1 | 11 | -10 | -15 to -4 |
 | Fresh | Uniform individual | Unfitted 2.69B | 21 | 5 | 4 | 1 | 17 | -16 | -21 to -10 |
 | Fresh | Uniform joint | Unfitted 2.69B | 21 | 12 | 11 | 1 | 10 | -9 | -14 to -4 |
 | Fresh | Joint 2.69B | Unfitted 2.69B | 21 | 21 | 15 | 6 | 6 | 0 | -6 to +6 |
@@ -17882,9 +17948,13 @@ Gains and losses compare each candidate with the named reference on the teacher'
 | Fresh | Uniform joint | Joint, physical signs | 8 | 12 | 8 | 4 | 0 | 4 | +1 to +8 |
 | Fresh | Uniform joint | Intact decisions, physical signs | 5 | 12 | 5 | 7 | 0 | 7 | +3 to +11 |
 | Fresh | Uniform joint | Preserve scales 2.69B | 22 | 12 | 10 | 2 | 12 | -10 | -16 to -4 |
+| Fresh | Agreed scales 2.69B | Preserve scales 2.69B | 22 | 20 | 18 | 2 | 4 | -2 | -6 to +3 |
+| Fresh | Uniform joint | Preserve scales 2.39B | 6 | 12 | 6 | 6 | 0 | 6 | +3 to +10 |
+| Fresh | Uniform joint | Agreed scales 2.69B | 20 | 12 | 9 | 3 | 11 | -8 | -14 to -1 |
 | Fresh | Uniform joint | Uniform individual | 5 | 12 | 4 | 8 | 1 | 7 | +3 to +12 |
 | Fresh | Paired 2.39B | Uniform individual | 5 | 9 | 4 | 5 | 1 | 4 | +0 to +8 |
 | Fresh | Decision 2.39B | Uniform individual | 5 | 7 | 3 | 4 | 2 | 2 | -2 to +6 |
+| Fresh | Preserve scales 2.39B | Uniform individual | 5 | 6 | 3 | 3 | 2 | 1 | -3 to +5 |
 | Fresh | Paired 2.39B | Uniform joint | 12 | 9 | 6 | 3 | 6 | -3 | -8 to +2 |
 | Fresh | Decision 2.39B | Uniform joint | 12 | 7 | 4 | 3 | 8 | -5 | -11 to +0 |
 | Fresh | Paired channel gains | Uniform joint | 12 | 10 | 8 | 2 | 4 | -2 | -6 to +2 |
@@ -17907,8 +17977,12 @@ For each teacher pair that the reference solved and the candidate lost, we check
 | Repeat | Uniform individual | Intact 3.22B | 24 | 48 | 48 | 9 | 33 |
 | Repeat | Uniform joint | Uniform individual | 2 | 4 | 4 | 2 | 4 |
 | Repeat | Uniform joint | Uniform scrambled | 1 | 2 | 2 | 0 | 2 |
+| Fresh | Agreed scales 2.69B | Preserve scales 2.69B | 4 | 8 | 8 | 4 | 6 |
+| Fresh | Agreed scales 2.69B | Intact 3.22B | 11 | 22 | 22 | 8 | 15 |
 | Fresh | Preserve scales 2.69B | Unfitted 2.69B | 3 | 6 | 6 | 3 | 6 |
 | Fresh | Preserve scales 2.69B | Intact 3.22B | 9 | 18 | 18 | 7 | 13 |
+| Fresh | Preserve scales 2.39B | Uniform individual | 2 | 4 | 4 | 2 | 2 |
+| Fresh | Preserve scales 2.39B | Intact 3.22B | 24 | 48 | 47 | 9 | 30 |
 | Fresh | Joint, physical signs | Uniform joint | 4 | 8 | 8 | 4 | 3 |
 | Fresh | Joint, physical signs | Intact 3.22B | 22 | 44 | 44 | 11 | 36 |
 | Fresh | Intact decisions, physical signs | Intact decisions 2.39B | 2 | 4 | 4 | 2 | 4 |
@@ -17961,8 +18035,12 @@ For games the last four columns partition the teacher's wins into those shared b
 | Repeat | Uniform individual | Intact 3.22B | 12 | 0 | 0 | 10 | 2 |
 | Repeat | Uniform joint | Uniform individual | 12 | 0 | 0 | 0 | 12 |
 | Repeat | Uniform joint | Uniform scrambled | 12 | 0 | 0 | 2 | 10 |
+| Fresh | Agreed scales 2.69B | Preserve scales 2.69B | 12 | 1 | 1 | 1 | 9 |
+| Fresh | Agreed scales 2.69B | Intact 3.22B | 12 | 1 | 1 | 10 | 0 |
 | Fresh | Preserve scales 2.69B | Unfitted 2.69B | 12 | 0 | 2 | 0 | 10 |
 | Fresh | Preserve scales 2.69B | Intact 3.22B | 12 | 2 | 0 | 9 | 1 |
+| Fresh | Preserve scales 2.39B | Uniform individual | 12 | 0 | 0 | 1 | 11 |
+| Fresh | Preserve scales 2.39B | Intact 3.22B | 12 | 0 | 0 | 11 | 1 |
 | Fresh | Joint, physical signs | Uniform joint | 12 | 0 | 0 | 1 | 11 |
 | Fresh | Joint, physical signs | Intact 3.22B | 12 | 0 | 0 | 11 | 1 |
 | Fresh | Intact decisions, physical signs | Intact decisions 2.39B | 12 | 0 | 1 | 0 | 11 |
@@ -18057,6 +18135,10 @@ From No first to Wins, each game counts once. No second means the model complete
 | Fresh | Intact decisions, physical signs | 2 | 6 | 3 | 1 | 1 | 0 | 1 | 0 | 0 | 5 | 0 | 0 |
 | Fresh | Preserve scales 2.69B | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 1 | 1 |
 | Fresh | Preserve scales 2.69B | 2 | 6 | 5 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 4 | 1 |
+| Fresh | Preserve scales 2.39B | 1 | 6 | 4 | 2 | 0 | 0 | 2 | 0 | 1 | 3 | 0 | 0 |
+| Fresh | Preserve scales 2.39B | 2 | 6 | 3 | 3 | 1 | 0 | 5 | 0 | 0 | 1 | 0 | 0 |
+| Fresh | Agreed scales 2.69B | 1 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 2 | 1 |
+| Fresh | Agreed scales 2.69B | 2 | 6 | 3 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 2 | 1 |
 | Fresh | Uniform individual | 1 | 6 | 4 | 3 | 1 | 0 | 3 | 0 | 0 | 1 | 1 | 1 |
 | Fresh | Uniform individual | 2 | 6 | 3 | 2 | 1 | 0 | 3 | 0 | 0 | 1 | 2 | 0 |
 | Fresh | Uniform joint | 1 | 6 | 3 | 3 | 2 | 0 | 4 | 0 | 0 | 1 | 0 | 1 |
@@ -18103,6 +18185,8 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Joint, physical signs | 16 | 1 | 11 | 6.00 | 10 | 7 | 12 | 3 | 2 | 1 | 0 | 0 |
 | Fresh | Intact decisions, physical signs | 16 | 1 | 12 | 6.00 | 10 | 7 | 12 | 4 | 4 | 1 | 1 | 0 |
 | Fresh | Preserve scales 2.69B | 16 | 0 | 15 | 6.00 | 10 | 9 | 12 | 9 | 1 | 2 | 0 | 3 |
+| Fresh | Preserve scales 2.39B | 16 | 0 | 14 | 6.00 | 10 | 9 | 12 | 6 | 1 | 1 | 0 | 0 |
+| Fresh | Agreed scales 2.69B | 16 | 1 | 15 | 6.00 | 10 | 10 | 12 | 7 | 1 | 1 | 0 | 2 |
 | Fresh | Uniform individual | 16 | 0 | 14 | 6.00 | 10 | 10 | 12 | 5 | 3 | 1 | 1 | 0 |
 | Fresh | Uniform joint | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 2 | 0 | 1 | 0 | 0 |
 | Fresh | Uniform scrambled | 16 | 0 | 12 | 6.00 | 10 | 8 | 12 | 0 | 1 | 0 | 0 | 0 |
@@ -18263,6 +18347,20 @@ Letters excludes puzzles whose middle and tail coincide. Head, Middle and Tail g
 | Fresh | Preserve scales 2.69B | logic | 8 | 0 | 8 |
 | Fresh | Preserve scales 2.69B | riddle | 8 | 0 | 8 |
 | Fresh | Preserve scales 2.69B | rule | 1 | 1 | 0 |
+| Fresh | Preserve scales 2.39B | balance | 7 | 1 | 6 |
+| Fresh | Preserve scales 2.39B | order | 8 | 0 | 8 |
+| Fresh | Preserve scales 2.39B | grid | 8 | 5 | 3 |
+| Fresh | Preserve scales 2.39B | evidence | 8 | 0 | 8 |
+| Fresh | Preserve scales 2.39B | logic | 8 | 0 | 8 |
+| Fresh | Preserve scales 2.39B | riddle | 8 | 0 | 8 |
+| Fresh | Preserve scales 2.39B | rule | 1 | 0 | 1 |
+| Fresh | Agreed scales 2.69B | balance | 7 | 5 | 2 |
+| Fresh | Agreed scales 2.69B | order | 8 | 4 | 4 |
+| Fresh | Agreed scales 2.69B | grid | 8 | 8 | 0 |
+| Fresh | Agreed scales 2.69B | evidence | 8 | 2 | 6 |
+| Fresh | Agreed scales 2.69B | logic | 8 | 0 | 8 |
+| Fresh | Agreed scales 2.69B | riddle | 8 | 0 | 8 |
+| Fresh | Agreed scales 2.69B | rule | 1 | 1 | 0 |
 | Fresh | Uniform individual | balance | 7 | 0 | 7 |
 | Fresh | Uniform individual | order | 8 | 0 | 8 |
 | Fresh | Uniform individual | grid | 8 | 4 | 4 |

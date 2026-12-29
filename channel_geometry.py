@@ -1,6 +1,7 @@
 """Separate directional fidelity from shrinkage after a physical channel cut."""
 
 import math
+import random
 
 import capacity_live as live
 import channel_consensus as repair
@@ -260,6 +261,36 @@ def summarize(base, trial):
     ]
 
 
+def intervals(panel, before, after, samples=4000):
+    """Pairwise bootstrap within each of the original task strata."""
+    size = SIZES[panel]
+    width = 4 if panel == "premise" else 8
+    if len(before) != size or len(after) != size or samples < 40:
+        raise ValueError("Wrong bootstrap layout")
+    terms = []
+    for a, b in zip(before, after, strict=True):
+        scale, direction, *_ = effect(a, b)
+        terms.append((a[-1], a[0] * scale, a[0] * direction))
+    rng = random.Random(732153)
+    groups = [terms[i : i + width] for i in range(0, size, width)]
+    trials = []
+    for _ in range(samples):
+        values = [v for group in groups for v in rng.choices(group, k=width)]
+        total, scale, direction = map(sum, zip(*values, strict=True))
+        trials.append(
+            tuple(
+                100 * v / total
+                for v in (scale, direction, scale - direction, scale + direction)
+            )
+        )
+    bounds = []
+    for values in zip(*trials, strict=True):
+        ordered = sorted(values)
+        lo = samples // 40
+        bounds.append(f"{ordered[lo]:+.2f} to {ordered[-lo - 1]:+.2f}")
+    return bounds
+
+
 def decisions(before, after, pair_ids, teacher, control, trial):
     all_pairs = set(pair_ids)
     if not (teacher | control | trial) <= all_pairs or len(pair_ids) != len(all_pairs):
@@ -287,7 +318,7 @@ def report():
     import reconstruction_report as rec
 
     data, cases = checked()
-    rows, links = [], []
+    rows, links, bounds = [], [], []
     for panel in SIZES:
         if panel in PANELS:
             bench = PANELS[panel]
@@ -295,6 +326,14 @@ def report():
         for n in s.SIZES:
             base, *edits = keys(n)
             before = data[base][panel]
+            for k in edits:
+                bounds.append(
+                    row(
+                        panel.capitalize(),
+                        m.ALL[k],
+                        *intervals(panel, before, data[k][panel]),
+                    )
+                )
             for k in (base, *edits):
                 trial = data[k][panel]
                 rows.append(
@@ -335,6 +374,12 @@ def report():
         "| Panel | File | Pairs | Size | Cosine | Size effect | Direction effect | Total | Lower | Shrink | Worse angle |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
+        "",
+        "Descriptive 95% intervals use 4,000 paired resamples within each task and difficulty group. Size minus direction tests which component contributed more. The predeclared comparison concerns the rotated scales at 2.39B. Other rows provide context. Intervals do not adjust for multiple comparisons.",
+        "",
+        "| Panel | File | Size effect | Direction effect | Size minus direction | Total |",
+        "|---|---|---|---|---|---|",
+        *bounds,
         "",
     ]
     if links:

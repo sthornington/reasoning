@@ -9,6 +9,20 @@ import channel_geometry as g
 
 
 class Response(unittest.TestCase):
+    def test_paired_bootstrap_uses_same_weights_and_task_strata(self):
+        a = [[1.0, 4.0, 0.0, 5.0]] * 32
+        b = [[1.0, 1.0, 0.0, 2.0]] * 16 + [[1.0, 4.0, 0.0, 5.0]] * 16
+        self.assertEqual(
+            g.intervals("premise", a, b, 80),
+            [
+                "+30.00 to +30.00",
+                "+0.00 to +0.00",
+                "+30.00 to +30.00",
+                "+30.00 to +30.00",
+            ],
+        )
+        self.assertRaises(ValueError, g.intervals, "fresh", a, b)
+
     def test_shrinking_is_distinct_from_turning(self):
         t = torch.tensor([[1.0, 0.0], [1.0, 0.0], [1.0, 0.0]])
         a = torch.tensor([[0.0, 2.0], [0.0, 1.0], [0.0, 3.0]])
