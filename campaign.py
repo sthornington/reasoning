@@ -61,6 +61,7 @@ def sequence_jobs():
     import rule_station
     import rule_station_cue
     import rule_station_time
+    import rule_transfer_fork
     import rule_transfer_stop
     import rule_transfer_work
     import rule_width_mix
@@ -296,6 +297,7 @@ def sequence_jobs():
                                 yield rule_anchor_trial.job(arm, "direct")
                             # Check the 91 first-call timeouts on the wider student.
                             yield rule_transfer_stop.job("during", "reserve")
+                            yield rule_transfer_fork.job()
                             yield from rule_letter_roles.jobs()
                             yield calc.job()
                             yield from rule_product_alone.jobs(calc.ARMS)

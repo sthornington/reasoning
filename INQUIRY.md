@@ -8590,7 +8590,7 @@ Time covers generation for both tasks. Reserving time eliminated 123 search cuto
 
 In a pair, the student has to answer both sides of a threshold question and cite the evidence correctly. The teacher solved 93 search pairs. The student kept 38 with reserved time and 41 with immediate answers. [Only seven teacher pairs](reports/cognition.md#can-the-student-finish-more-tool-decisions-with-a-reserved-action) survived all three schedules. Fifteen survived only with reserved time, 23 only with immediate answers. These differences matter even when the aggregate scores look close.
 
-All five lost searches had originally finished every reply within 223 tokens. Separate generation runs can diverge before the boundary. The comparison measures the whole decoding procedure. Isolating the effect of closing a long reply requires sharing the exact generated prefix. Neither run changed the weights.
+All five lost searches had originally finished every reply within 223 tokens. Separate generation runs can diverge before the boundary. The comparison measures the whole decoding procedure. A [paired replay](ACTIVATIONS.md#can-we-isolate-the-effect-of-closing-the-first-reply) shares the exact generated prefix and changes only the first reply. Neither run changed the weights.
 
 ### What did the smaller student lose in arithmetic?
 

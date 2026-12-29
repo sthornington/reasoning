@@ -295,6 +295,7 @@ def run(arm):
 
 
 def report():
+    import rule_transfer_fork
     import rule_transfer_pairs as pairs
     import rule_transfer_stop
     from rule_anchor_report import contrasts, table
@@ -408,6 +409,7 @@ def report():
         *pairs.route_report(records, PROJECTION),
         *pairs.settings(records, PROJECTION),
         *rule_transfer_stop.report(),
+        *rule_transfer_fork.report(),
     ]
 
 
