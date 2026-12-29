@@ -9,10 +9,20 @@ trial = r.trial
 TASKS = ("Fifth", "tools", "logic")
 
 
+def study_for(k):
+    import rule_shield
+
+    if k in fit.METHODS:
+        return fit
+    if k in rule_shield.METHODS:
+        return rule_shield
+    raise ValueError("Unknown static file")
+
+
 def marker(k, task):
-    if task not in TASKS or k not in fit.METHODS:
+    if task not in TASKS:
         raise ValueError("Unknown static gate deployment")
-    return fit.ROOT / f"{task}-{k}.json"
+    return study_for(k).ROOT / f"{task}-{k}.json"
 
 
 def job(k, task):
@@ -20,11 +30,13 @@ def job(k, task):
 
     out = marker(k, task)
     baseline = trial.job("project", task)
-    deps = [fit.DONE, baseline.marker]
+    study = study_for(k)
+    name = "time" if study is fit else "shield"
+    deps = [study.DONE, baseline.marker]
     if task == "Fifth":
         deps.append(r.marker("Fifth"))
     return Work(
-        f"rule-time-{task.lower()}-{k}",
+        f"rule-{name}-{task.lower()}-{k}",
         out,
         (*baseline.command[:-3], "rule_time_gate_trial.py", k, task),
         tuple(deps),
@@ -35,7 +47,10 @@ def config(k, task, study):
     marker(k, task)
     base, groups = trial.config("project", task)
     doc = r.read(trial.marker("project", task))
-    if base != doc["config"] or base["model"] != r.read(fit.DONE)["config"]["parent"]:
+    if (
+        base != doc["config"]
+        or base["model"] != r.read(study_for(k).DONE)["config"]["parent"]
+    ):
         raise ValueError("Unmatched Project baseline")
     cfg = {**base, "model": study["files"][k]}
     if task != "tools":
@@ -50,9 +65,9 @@ def checked(k, task, study):
 
 def run(k, task):
     with trial.mix.source_snapshot():
-        study = fit.checked()
+        study = study_for(k).checked()
         cfg, groups = config(k, task, study)
-        trial.evaluate(k, task, cfg, groups, fit.path(k), marker(k, task))
+        trial.evaluate(k, task, cfg, groups, study_for(k).path(k), marker(k, task))
         checked(k, task, study)
     print(k, task, "verified")
 

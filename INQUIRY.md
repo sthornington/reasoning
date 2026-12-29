@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The smaller 3,072-code edit kept all 22 searches the 2.39B file previously solved. It lost one reading. An equal-count edit without explicit protection kept 20 searches and all 21 readings. Neither file preserved every success.
+
+[How much did protection help?](INQUIRY.md#how-much-did-protecting-individual-positions-help)
+
 The permanent gate edit failed the tool-use test. The 2.39B model lost 13 of its 22 successful searches and gained none. It solved two more logic pairs on balance. Keeping the original weights during calculation prevented two losses on teacher-solved logic pairs in a separate timing test.
 
 [What happened to search?](INQUIRY.md#did-search-survive-the-temporal-edit) · [Which stage caused the logic losses?](INQUIRY.md#when-do-the-lost-answers-disappear)
@@ -6180,7 +6184,7 @@ On the separate fifth panel, Project solved six of 72 pairs after calculation, i
 
 The [recorded inputs](reports/cognition.md#can-a-static-gate-restore-the-earlier-response) show that the response moved toward its target. The root mean squared error fell by 49% on the fit data and 23% on the separate fifth panel. The [independent answers](reports/cognition.md#does-the-saved-gate-improve-independent-answers) show that a closer match leaves considerable room for errors. Across the 144 individual answers we gained 16 and lost ten. The 1,413,442,464-byte file and the runner’s 4,104 MiB of GPU buffers stayed the same size. This step tested whether an intervention could be made permanent. It saved no space.
 
-Reversing exactly the same changes also produced 49 correct answers out of 144. Reverse solved six complete pairs, gaining three and losing three compared with Project. The [two directions](reports/cognition.md#which-gains-did-the-earlier-gate-predict) both solved just one pair in common. Reverse recovered none of the seven gains from the gate intervention. Treating each pair as one independent observation, the exact two-sided sign test on five gains and three losses against Project gives p = 0.73. Among teacher successes it gives p = 0.69 for four gains and two losses. These exploratory comparisons do not establish an improvement.
+Reversing exactly the same changes also produced 49 correct answers out of 144. Reverse solved six complete pairs, gaining three and losing three compared with Project. The [two directions](reports/cognition.md#which-gains-did-the-earlier-gate-predict) both solved just one pair in common. Reverse recovered none of the seven gains from the gate intervention. The 72 pairs represent twelve groups of six related variations. I initially counted the variations separately in the uncertainty calculation. Swapping the two files’ labels for one entire group at a time gives an exact two-sided p-value of 0.75 both overall and on the teacher’s successes. Three groups improved, two declined and seven tied overall. On teacher successes the counts were two, one and nine. These exploratory comparisons do not establish an improvement.
 
 The second control fit the opposite rule on the same clues. That required a larger weight change and solved only two pairs. Each row below uses the same 72 questions with two versions apiece. Teacher gains and losses use Project as the reference. Seven predicted gains came from the two-pass diagnostic.
 
@@ -6222,3 +6226,11 @@ With either set of answer weights, using Matched while working reduced the numbe
 | Reading B /24 | 11 | 11 | 0 | 0 | 15 | 8 |
 
 The [same-file comparisons](reports/cognition.md#does-the-saved-gate-improve-independent-answers) gave each model the same 24-token turn budget. This is a test of local search and evidence use. The separate timing intervention has only been tested on logic. No result here establishes that a first-token intervention would protect tool use.
+
+### How much did protecting individual positions help?
+
+All 13 earlier search losses began with a broken web request. Eight happened on the first call and five on the second. The earlier edit also reduced the number of complete short logic pairs from 34 to 28 under the extended instruction, and from 27 to 23 under the brief instruction. The same 24 channels could cause errors well beyond the answer position where we found them.
+
+We fit the 24 individual gate responses on the existing four-bit grid. The new edit uses 3,072 one-step changes, down from 41,165. Each proposed step is scored on its effect on the training examples. The protected fit also penalizes changes during work and while writing whole tool requests. The [measurements before testing](reports/cognition.md#does-protecting-work-and-tool-calls-reduce-interference) show that, compared with the same fitting method without these penalties, the protected file reduced drift during work by 66%, at tool openings by 89% and on the remaining tool tokens by 70%. Training error at the answer increased from 0.266 to 0.277.
+
+On [complete tool trials](reports/cognition.md#which-successes-did-the-protected-files-retain), protection preserved two searches lost by the equal-count control. Neither was a teacher success. The protected edit also lost a teacher-solved reading by asking for a database lookup despite having the evidence. Both files kept the same eight of 47 teacher-solved searches. The large improvement over the earlier file includes the effect of changing the fitting method and the number of steps. Only the two-search difference compares the same procedure with and without protection.

@@ -366,8 +366,12 @@ def order_followups(early_layouts, trimmed):
     import rule_repair
     import rule_reuse
     import rule_rewrite
+    import rule_shield
+    import rule_shield_capture
+    import rule_shield_inputs
     import rule_signed
     import rule_sites
+    import rule_sixth
     import rule_split
     import rule_stage
     import rule_strength
@@ -1774,6 +1778,16 @@ def order_followups(early_layouts, trimmed):
                                                     yield rule_boundary.job("Fifth")
                                                     yield rule_time_gate.job()
                                                     yield rule_time_replay.job()
+                                                    yield rule_shield_inputs.job()
+                                                    for shield_panel in rule_shield_capture.TRAIN:
+                                                        yield rule_shield_capture.job(shield_panel)
+                                                    yield rule_shield.job()
+                                                    for shield_test in ('tools', 'Fifth', 'logic'):
+                                                        for shield_method in rule_shield.METHODS:
+                                                            yield rule_time_gate_trial.job(shield_method, shield_test)
+                                                    yield rule_sixth.prepare()
+                                                    for sixth_file in (*rule_sixth.STATIC, *rule_sixth.SWAP, "teacher"):
+                                                        yield rule_sixth.job(sixth_file)
                                                     for timing_task in rule_time_gate_trial.TASKS:
                                                         for timing_file in rule_time_gate.METHODS:
                                                             yield rule_time_gate_trial.job(timing_file, timing_task)

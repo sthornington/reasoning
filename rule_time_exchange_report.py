@@ -1,5 +1,6 @@
 """Check which activation gains survive and localize changes in static work."""
 
+import rule_family_stats as families
 import rule_time_exchange as e
 from followups import row
 
@@ -62,6 +63,7 @@ def report(study, static):
         "|---|" + align,
         *rows,
         "",
+        *families.table(r.b.fifth, teacher, static),
     ]
     swaps, details = [], []
     old = baseline["results"]["after"]["scores"]

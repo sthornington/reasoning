@@ -187,10 +187,27 @@ def errors(inputs, shift):
 
 
 def export(gg, cfg):
-    import numpy as np
 
     inputs = observations(cfg)
     delta = solve(*inputs)
+
+    def propose(q, unit):
+        matched = steps(q, unit, delta[:, 0])
+        return {
+            "matched": matched,
+            "reverse": -matched,
+            "flip": steps(q, unit, delta[:, 1]),
+        }
+
+    return write_updates(
+        gg, cfg, propose, path, lambda diff: errors(inputs, signed(diff.T))
+    )
+
+
+def write_updates(gg, cfg, propose, locate, measure):
+    """Export exact changes on the same Project grid and score the reloaded rows."""
+    import numpy as np
+
     ids = cfg["rows"]
     r.b.p.spans(ids[0] // 256, ids, r.b.WIDTH)
     source = gg.GGUFReader(str(PARENT))
@@ -211,13 +228,8 @@ def export(gg, cfg):
         replace(blocks, q), blocks
     ):
         raise ValueError("Decoder disagreement")
-    matched = steps(q, unit, delta[:, 0])
-    updates = {
-        "matched": matched,
-        "reverse": -matched,
-        "flip": steps(q, unit, delta[:, 1]),
-    }
-    scores = {"project": errors(inputs, np.zeros(len(delta)))}
+    updates = propose(q, unit)
+    scores = {"project": measure(np.zeros_like(original))}
     files = {}
     counts = {}
     for k, update in updates.items():
@@ -230,9 +242,9 @@ def export(gg, cfg):
             int(tensor.data_offset) + i * stride: v.tobytes()
             for i, v in zip(ids, edited, strict=True)
         }
-        tmp = path(k).with_suffix(".verified")
+        tmp = locate(k).with_suffix(".verified")
         files[k] = write_file(PARENT, tmp, chunks)
-        if path(k).exists() and checksum(path(k)) != files[k]:
+        if locate(k).exists() and checksum(locate(k)) != files[k]:
             raise ValueError("Existing file differs")
         saved = gg.GGUFReader(str(tmp))
         gate = r.b.p.values(saved)[0]
@@ -246,8 +258,8 @@ def export(gg, cfg):
             or sum(int(t.n_elements) for t in saved.tensors) != cfg["parameters"]
         ):
             raise ValueError("File verification failed")
-        tmp.replace(path(k))
-        scores[k] = errors(inputs, signed(diff.T))
+        tmp.replace(locate(k))
+        scores[k] = measure(diff)
         counts[k] = [int(np.count_nonzero(update)), float(np.linalg.norm(diff))]
         print(k, counts[k], scores[k], flush=True)
     return {"files": files, "scores": scores, "changes": counts}

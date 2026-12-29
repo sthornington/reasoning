@@ -16838,6 +16838,61 @@ Each file generates its own work and answers without activation replacement. Fif
 | Search B pairs | matched | 60 | 1 | 0 | 0 | 1 | 5 | 0 | 5 | 0 | 0 |
 | Read B | matched | 24 | 11 | 11 | 0 | 0 | 15 | 8 | 7 | 0 | 0 |
 | Read B pairs | matched | 12 | 1 | 1 | 0 | 0 | 5 | 1 | 4 | 0 | 0 |
+| Search A | reverse | 72 | 9 | 3 | 0 | 6 | 27 | 2 | 25 | 0 | 2 |
+| Search A pairs | reverse | 36 | 0 | 0 | 0 | 0 | 9 | 0 | 9 | 0 | 0 |
+| Read A | reverse | 24 | 10 | 7 | 0 | 3 | 18 | 7 | 11 | 0 | 0 |
+| Read A pairs | reverse | 12 | 1 | 0 | 0 | 1 | 6 | 0 | 6 | 0 | 0 |
+| Search B | reverse | 120 | 13 | 5 | 0 | 8 | 20 | 1 | 19 | 0 | 3 |
+| Search B pairs | reverse | 60 | 1 | 0 | 0 | 1 | 5 | 0 | 5 | 0 | 0 |
+| Read B | reverse | 24 | 11 | 10 | 0 | 1 | 15 | 7 | 8 | 0 | 1 |
+| Read B pairs | reverse | 12 | 1 | 1 | 0 | 0 | 5 | 1 | 4 | 0 | 0 |
+| Search A | flip | 72 | 9 | 8 | 1 | 2 | 27 | 4 | 23 | 0 | 0 |
+| Search A pairs | flip | 36 | 0 | 0 | 0 | 0 | 9 | 0 | 9 | 0 | 0 |
+| Read A | flip | 24 | 10 | 9 | 0 | 1 | 18 | 7 | 11 | 0 | 0 |
+| Read A pairs | flip | 12 | 1 | 0 | 0 | 1 | 6 | 0 | 6 | 0 | 0 |
+| Search B | flip | 120 | 13 | 12 | 0 | 1 | 20 | 4 | 16 | 0 | 0 |
+| Search B pairs | flip | 60 | 1 | 1 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| Read B | flip | 24 | 11 | 11 | 0 | 0 | 15 | 8 | 7 | 0 | 0 |
+| Read B pairs | flip | 12 | 1 | 1 | 0 | 0 | 5 | 1 | 4 | 0 | 0 |
+| Confirmation | project | 72 | 8 | 8 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| Fourth | project | 72 | 8 | 8 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Fifth | project | 72 | 11 | 11 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| Brief replies | project | 432 | 181 | 181 | 0 | 0 | – | – | – | – | – |
+| Confirmation extended | project | 72 | 6 | 6 | 0 | 0 | 3 | 1 | 2 | 0 | 0 |
+| Fourth extended | project | 72 | 13 | 13 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Fifth extended | project | 72 | 15 | 15 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| Extended replies | project | 432 | 189 | 189 | 0 | 0 | – | – | – | – | – |
+| logic | project | 48 | 22 | 22 | 0 | 0 | – | – | – | – | – |
+| riddle | project | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| Verdict | project | 12 | 8 | 8 | 0 | 0 | – | – | – | – | – |
+| Requests | project | 24 | 15 | 15 | 0 | 0 | – | – | – | – | – |
+| Other | project | 24 | 5 | 5 | 0 | 0 | – | – | – | – | – |
+| Confirmation | matched | 72 | 8 | 8 | 3 | 3 | 3 | 0 | 3 | 0 | 0 |
+| Fourth | matched | 72 | 8 | 6 | 1 | 3 | 2 | 0 | 2 | 0 | 0 |
+| Fifth | matched | 72 | 11 | 9 | 2 | 4 | 3 | 0 | 3 | 0 | 0 |
+| Brief replies | matched | 432 | 181 | 179 | 19 | 21 | – | – | – | – | – |
+| Confirmation extended | matched | 72 | 6 | 4 | 0 | 2 | 3 | 1 | 2 | 0 | 0 |
+| Fourth extended | matched | 72 | 13 | 13 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Fifth extended | matched | 72 | 15 | 11 | 0 | 4 | 3 | 0 | 3 | 0 | 0 |
+| Extended replies | matched | 432 | 189 | 176 | 1 | 14 | – | – | – | – | – |
+| logic | matched | 48 | 22 | 22 | 1 | 1 | – | – | – | – | – |
+| riddle | matched | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| Verdict | matched | 12 | 8 | 8 | 0 | 0 | – | – | – | – | – |
+| Requests | matched | 24 | 15 | 15 | 0 | 0 | – | – | – | – | – |
+| Other | matched | 24 | 5 | 5 | 0 | 0 | – | – | – | – | – |
+| Confirmation | reverse | 72 | 8 | 8 | 1 | 1 | 3 | 1 | 2 | 1 | 0 |
+| Fourth | reverse | 72 | 8 | 9 | 1 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Fifth | reverse | 72 | 11 | 11 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| Brief replies | reverse | 432 | 181 | 177 | 5 | 9 | – | – | – | – | – |
+| Confirmation extended | reverse | 72 | 6 | 6 | 0 | 0 | 3 | 1 | 2 | 0 | 0 |
+| Fourth extended | reverse | 72 | 13 | 12 | 1 | 2 | 2 | 0 | 2 | 0 | 0 |
+| Fifth extended | reverse | 72 | 15 | 15 | 1 | 1 | 3 | 0 | 3 | 0 | 0 |
+| Extended replies | reverse | 432 | 189 | 192 | 9 | 6 | – | – | – | – | – |
+| logic | reverse | 48 | 22 | 21 | 2 | 3 | – | – | – | – | – |
+| riddle | reverse | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| Verdict | reverse | 12 | 8 | 8 | 0 | 0 | – | – | – | – | – |
+| Requests | reverse | 24 | 15 | 11 | 0 | 4 | – | – | – | – | – |
+| Other | reverse | 24 | 5 | 5 | 1 | 1 | – | – | – | – | – |
 
 Times exclude model loading and depend on output lengths. GPU buffers describe the runner allocations. At cap counts questions that used all 741 working tokens.
 
@@ -16849,6 +16904,27 @@ Times exclude model loading and depend on output lengths. GPU buffers describe t
 | Fifth | flip | 144 | 83.57 | 4,104.47 |
 | tools | project | – | 20.80 | 3,251.25 |
 | tools | matched | – | 19.58 | 3,251.25 |
+| tools | reverse | – | 16.65 | 3,251.25 |
+| tools | flip | – | 22.16 | 3,251.25 |
+| logic | project | – | 19.63 | 2,232.47 |
+| logic | matched | – | 19.42 | 2,232.47 |
+| logic | reverse | – | 19.69 | 2,232.47 |
+
+First different parsed action or argument on every complete search or reading lost relative to Project. Invalid means the reply failed the tool grammar.
+
+| File | Task | Turn | Project | Edited | Lost |
+|---|---|---:|---|---|---:|
+| matched | Search | 1 | web | invalid | 8 |
+| matched | Search | 2 | web | invalid | 5 |
+| reverse | Read | 1 | answer | invalid | 4 |
+| reverse | Search | 1 | facts | invalid | 3 |
+| reverse | Search | 1 | facts | web | 1 |
+| reverse | Search | 1 | web | invalid | 6 |
+| reverse | Search | 2 | web | invalid | 4 |
+| flip | Read | 1 | answer | web | 1 |
+| flip | Search | 1 | facts | facts | 1 |
+| flip | Search | 1 | web | facts | 1 |
+| flip | Search | 2 | web | invalid | 1 |
 
 ### Which gains did the earlier gate predict?
 
@@ -16860,6 +16936,17 @@ Predicted counts pairs restored by substituting the earlier gate on the fifth pa
 | matched | 8 | 5 | 3 | 7 | 3 | 2 | 7 | 52 | 4 | 2 |
 | reverse | 6 | 3 | 3 | 7 | 0 | 3 | 4 | 55 | 2 | 3 |
 | flip | 2 | 1 | 5 | 7 | 1 | 0 | 2 | 57 | 1 | 4 |
+
+Each group contains six related pairs using the same four people. Better, Worse and Tied compare the total number solved per group against Project. The two-sided permutation p-value counts how often exchanging the two model labels within whole groups yields an absolute net change at least as large. It assumes exchangeability within each group under the null and enumerates all 4,096 assignments. Comparisons are exploratory with no adjustment for multiple tests. Teacher restricts the analysis to pairs the 120B model solved.
+
+| File | Subset | Pairs gained | Pairs lost | Better | Worse | Tied | Grouped p |
+|---|---|---:|---:|---:|---:|---:|---:|
+| matched | All | 5 | 3 | 3 | 2 | 7 | 0.7500 |
+| matched | Teacher | 4 | 2 | 2 | 1 | 9 | 0.7500 |
+| reverse | All | 3 | 3 | 2 | 2 | 8 | 1.0000 |
+| reverse | Teacher | 2 | 3 | 1 | 2 | 9 | 1.0000 |
+| flip | All | 1 | 5 | 1 | 5 | 6 | 0.2188 |
+| flip | Teacher | 1 | 4 | 1 | 4 | 7 | 0.3750 |
 
 ### Did the edit change the work or the reply?
 
@@ -16888,6 +16975,78 @@ Answer gains and losses compare individual questions with Project. Later changes
 | matched | project | project | 44 | 12 | 11 | 0 | 2 | 3 | 0 | 3 |
 | matched | project | matched | 44 | 12 | 11 | 0 | 2 | 3 | 0 | 3 |
 | matched | matched | project | 49 | 16 | 10 | 0 | 5 | 0 | 0 | 3 |
+
+### Does protecting work and tool calls reduce interference?
+
+The [discrete fit](ACTIVATIONS.md#can-discrete-fitting-protect-work-and-complete-tool-requests) uses 2,386,197,504 parameters and 1,413,442,464 bytes per file. Project is the starting file. Matched is the earlier edit. Protected fits 24 individual gate responses while penalizing changes on the other positions. Unprotected fits only the first two groups. Opposite reverses every Protected code change. All code changes preserve scales and offsets and pass exact reversal.
+
+Measurements are root mean squared differences across individual channels on frozen training states. Answer compares with earlier responses to the same questions. Other columns measure drift relative to Project. Norm is the Euclidean length of the decoded weight change. Work covers eight original positions per training question. Opening and Later refer to 72 verified teacher actions, including the request arguments and stop decisions. Training fit alone cannot establish accurate generation.
+
+| File | Steps | Norm | Answer /256 | Before /256 | Work /2304 | Opening /72 | Later /538 | Other /64 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| project | 0 | 0.0000 | 0.4048 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| matched | 41,165 | 1.1157 | 0.2743 | 0.1976 | 0.6491 | 0.3020 | 0.5364 | 0.3836 |
+| protected | 3,072 | 0.3111 | 0.2770 | 0.0687 | 0.0501 | 0.0166 | 0.0278 | 0.0215 |
+| unprotected | 3,072 | 0.3504 | 0.2656 | 0.0704 | 0.1491 | 0.1532 | 0.0927 | 0.1345 |
+| opposite | 3,072 | 0.3111 | 0.6052 | 0.0687 | 0.0501 | 0.0166 | 0.0278 | 0.0215 |
+
+### Which successes did the protected files retain?
+
+Each file generates its own work and answers without activation replacement. Fifth pairs and Fifth answers allow 768 tokens. The remaining tests allow 24 per reply. A pair requires both answers. Gains and losses compare with Project. The last two columns restrict changes to the teacher’s successes. A dash indicates an unavailable or inapplicable comparison.
+
+| Test | File | Cases | Project | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Search A | project | 72 | 9 | 9 | 0 | 0 | 27 | 4 | 23 | 0 | 0 |
+| Search A pairs | project | 36 | 0 | 0 | 0 | 0 | 9 | 0 | 9 | 0 | 0 |
+| Read A | project | 24 | 10 | 10 | 0 | 0 | 18 | 7 | 11 | 0 | 0 |
+| Read A pairs | project | 12 | 1 | 1 | 0 | 0 | 6 | 0 | 6 | 0 | 0 |
+| Search B | project | 120 | 13 | 13 | 0 | 0 | 20 | 4 | 16 | 0 | 0 |
+| Search B pairs | project | 60 | 1 | 1 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| Read B | project | 24 | 11 | 11 | 0 | 0 | 15 | 8 | 7 | 0 | 0 |
+| Read B pairs | project | 12 | 1 | 1 | 0 | 0 | 5 | 1 | 4 | 0 | 0 |
+| Search A | protected | 72 | 9 | 9 | 0 | 0 | 27 | 4 | 23 | 0 | 0 |
+| Search A pairs | protected | 36 | 0 | 0 | 0 | 0 | 9 | 0 | 9 | 0 | 0 |
+| Read A | protected | 24 | 10 | 10 | 0 | 0 | 18 | 7 | 11 | 0 | 0 |
+| Read A pairs | protected | 12 | 1 | 1 | 0 | 0 | 6 | 0 | 6 | 0 | 0 |
+| Search B | protected | 120 | 13 | 13 | 0 | 0 | 20 | 4 | 16 | 0 | 0 |
+| Search B pairs | protected | 60 | 1 | 1 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| Read B | protected | 24 | 11 | 10 | 0 | 1 | 15 | 7 | 8 | 0 | 1 |
+| Read B pairs | protected | 12 | 1 | 0 | 0 | 1 | 5 | 0 | 5 | 0 | 1 |
+| Search A | unprotected | 72 | 9 | 9 | 0 | 0 | 27 | 4 | 23 | 0 | 0 |
+| Search A pairs | unprotected | 36 | 0 | 0 | 0 | 0 | 9 | 0 | 9 | 0 | 0 |
+| Read A | unprotected | 24 | 10 | 10 | 0 | 0 | 18 | 7 | 11 | 0 | 0 |
+| Read A pairs | unprotected | 12 | 1 | 1 | 0 | 0 | 6 | 0 | 6 | 0 | 0 |
+| Search B | unprotected | 120 | 13 | 11 | 0 | 2 | 20 | 4 | 16 | 0 | 0 |
+| Search B pairs | unprotected | 60 | 1 | 1 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| Read B | unprotected | 24 | 11 | 11 | 0 | 0 | 15 | 8 | 7 | 0 | 0 |
+| Read B pairs | unprotected | 12 | 1 | 1 | 0 | 0 | 5 | 1 | 4 | 0 | 0 |
+| Search A | opposite | 72 | 9 | 9 | 0 | 0 | 27 | 4 | 23 | 0 | 0 |
+| Search A pairs | opposite | 36 | 0 | 0 | 0 | 0 | 9 | 0 | 9 | 0 | 0 |
+| Read A | opposite | 24 | 10 | 10 | 0 | 0 | 18 | 7 | 11 | 0 | 0 |
+| Read A pairs | opposite | 12 | 1 | 1 | 0 | 0 | 6 | 0 | 6 | 0 | 0 |
+| Search B | opposite | 120 | 13 | 11 | 0 | 2 | 20 | 4 | 16 | 0 | 0 |
+| Search B pairs | opposite | 60 | 1 | 1 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| Read B | opposite | 24 | 11 | 11 | 0 | 0 | 15 | 8 | 7 | 0 | 0 |
+| Read B pairs | opposite | 12 | 1 | 1 | 0 | 0 | 5 | 1 | 4 | 0 | 0 |
+
+Times exclude model loading and depend on output lengths. GPU buffers describe the runner allocations. At cap counts questions that used all 741 working tokens.
+
+| Task | File | At cap | Seconds | GPU buffers MiB |
+|---|---|---:|---:|---:|
+| tools | project | – | 20.80 | 3,251.25 |
+| tools | protected | – | 21.48 | 3,251.25 |
+| tools | unprotected | – | 20.87 | 3,251.25 |
+| tools | opposite | – | 21.33 | 3,251.25 |
+
+First different parsed action or argument on every complete search or reading lost relative to Project. Invalid means the reply failed the tool grammar.
+
+| File | Task | Turn | Project | Edited | Lost |
+|---|---|---:|---|---|---:|
+| protected | Read | 1 | answer | facts | 1 |
+| unprotected | Search | 1 | facts | web | 1 |
+| unprotected | Search | 1 | web | invalid | 1 |
+| opposite | Search | 1 | facts | web | 1 |
+| opposite | Search | 2 | web | invalid | 1 |
 
 ### Which stage of generation changed the decision?
 

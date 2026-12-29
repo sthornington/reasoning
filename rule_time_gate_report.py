@@ -1,5 +1,6 @@
 """Compare fixed temporal edits with Project on held-out input states and live tasks."""
 
+import rule_opening_report as actions
 import rule_time_exchange_report as exchange
 import rule_time_gate_trial as test
 import rule_time_replay as replay
@@ -107,10 +108,18 @@ def report():
         *rows,
         "",
     ]
+    results, static = comparisons(
+        fit.METHODS, study, "Does the saved gate improve independent answers?"
+    )
+    return [*lines, *results, *exchange.report(study, static)]
+
+
+def comparisons(methods, study, title):
+    lines, losses = [], []
     results, costs = [], []
     static = {}
     for task in test.TASKS:
-        files = [k for k in fit.METHODS if test.marker(k, task).exists()]
+        files = [k for k in methods if test.marker(k, task).exists()]
         if not files:
             continue
         teacher = targets(task)
@@ -121,6 +130,13 @@ def report():
                 else test.checked(k, task, study)
             )
             now, seconds, doc = groups(task, record)
+            if task == "tools":
+                if k == "project":
+                    initial = doc
+                else:
+                    losses.extend(
+                        "| " + k + " " + v for v in actions.divergence(initial, doc)
+                    )
             if task == "Fifth":
                 static[k] = now["Fifth pairs"][1]
             if k == "project":
@@ -149,7 +165,7 @@ def report():
             )
     if results:
         lines += [
-            "### Does the saved gate improve independent answers?",
+            "### " + title,
             "",
             "Each file generates its own work and answers without activation replacement. Fifth pairs and Fifth answers allow 768 tokens. The remaining tests allow 24 per reply. A pair requires both answers. Gains and losses compare with Project. The last two columns restrict changes to the teacher’s successes. A dash indicates an unavailable or inapplicable comparison.",
             "",
@@ -164,4 +180,15 @@ def report():
             *costs,
             "",
         ]
-    return [*lines, *exchange.report(study, static)]
+    if losses:
+        lines.extend(
+            [
+                "First different parsed action or argument on every complete search or reading lost relative to Project. Invalid means the reply failed the tool grammar.",
+                "",
+                "| File | Task | Turn | Project | Edited | Lost |",
+                "|---|---|---:|---|---|---:|",
+                *losses,
+                "",
+            ]
+        )
+    return lines, static
