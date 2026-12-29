@@ -31,6 +31,38 @@ def ready(p):
     return p.is_file() and p.stat().st_size > 0
 
 
+def sequence_jobs():
+    import rule_joint_trial as trial
+    import rule_joint_year as year
+    import rule_sequence_transfer as transfer
+    from skills_probe import digest
+    from width_study import read
+
+    study = trial.sequence
+    yield study.seq.inputs.job()
+    yield study.seq.job()
+    yield study.job()
+    yield study.job(True)
+    selected = []
+    if ready(study.DONE):
+        data = read(study.DONE)
+        if digest(data["files"]) != data["digest"]:
+            raise ValueError("Changed model metadata")
+        selected = [k for k in study.ARMS if k in data["files"]]
+    for arm in selected:
+        yield trial.job(arm, "direct")
+        yield year.job(arm)
+    yield trial.requests.job()
+    yield trial.requests.job(True)
+    for arm in trial.requests.ARMS:
+        yield trial.job(arm, "direct")
+        yield year.job(arm)
+    for condition in transfer.CONDITIONS:
+        yield transfer.job(condition)
+    for arm in selected:
+        yield trial.job(arm, "fresh")
+
+
 def calibrate(seed):
     return Work(
         f"calibrate-{seed}",
@@ -2016,6 +2048,7 @@ def order_followups(early_layouts, trimmed):
                                                                         yield rule_joint_year.job(eleven_arm)
                                                                     for offset_arm in rule_joint_trial.steps.ARMS:
                                                                         yield rule_joint_year.job(offset_arm)
+                                                                    yield from sequence_jobs()
                                                                     for repair_suffix in (*rule_restore_fit.MODES,"back"):
                                                                         for recipient in rule_restore_trace.BASES:
                                                                             yield rule_card_live.job(recipient+"-"+repair_suffix,"year")
@@ -2027,6 +2060,8 @@ def order_followups(early_layouts, trimmed):
                                                                             yield rule_card_live.job(recipient+"-"+component,"year")
                                                                     for offset_arm in rule_joint_trial.steps.ARMS:
                                                                         yield rule_joint_trial.job(offset_arm,"fresh")
+                                                                    for source_arm in rule_joint_trial.requests.ARMS:
+                                                                        yield rule_joint_trial.job(source_arm,"fresh")
                                                                     for recipient in rule_restore_choice.ARMS:
                                                                         for centered_mode in rule_restore_choice.MODES:
                                                                             yield rule_card_fresh.job(recipient+"-"+centered_mode)

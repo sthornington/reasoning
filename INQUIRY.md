@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Testing all 88 ways to remove two blocks at the same cost found a file that completed 20 searches under both wordings on a second evidence year. The previous repair got 10 and the intact student got 24. The new file lost five of the repair’s successful readings.
+
+[Which cuts protected more searches?](INQUIRY.md#which-cuts-protected-more-searches) · [Can the student finish the request?](INQUIRY.md#can-the-student-finish-the-request) · [Did the ranking depend on the other cut?](reports/cognition.md#how-often-did-the-preferred-block-depend-on-the-other-cut)
+
 All four smaller files failed to complete a single search under both wordings on the alternate catalog. The intact student completed 24 of 120 and the 120B teacher completed 45. We could predict how the weight changes would affect the next token. That still left the student unable to finish the task.
 
 [Did the recovery repeat?](INQUIRY.md#did-the-search-recovery-repeat-on-a-different-year) · [Which part kept search alive?](INQUIRY.md#which-part-of-block-11-kept-search-alive) · [How much did the smaller files preserve?](INQUIRY.md#how-much-did-the-smaller-files-preserve)
@@ -7157,3 +7161,38 @@ Disabling attention in block 11 while keeping the rest of the intact student gai
 | Split 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 The three and five search successes on the first panel did not translate into reliable search on the second. Among the four split files, only the two-cut file succeeded even once in either wording. Reproducing the effect of a weight edit on the next token is useful for testing the intervention. Choosing edits for deployment still requires measuring full decisions on other cases.
+
+### Which cuts protected more searches?
+
+We compared [all 88 pairs](reports/cognition.md#can-complete-responses-guide-layer-removal) of eligible blocks that remove the same number of weights and the same number of file bytes. We supplied each correct prefix in a training response and measured how much skipping two blocks changed the student’s predictions. The later block always received the input produced by the earlier intervention. The 36 training examples contained 535 token positions, including the decision to stop.
+
+Matching the student’s original distribution at three positions selected blocks 18 and 24. Scoring all positions selected the same pair. The choice ranked fifteenth under a third rule that protects the weakest skill by penalizing increases in the loss on verified response tokens. That rule preferred removing 15 and 24. The [independent exports](reports/cognition.md#did-full-response-measurements-predict-the-physical-files) exactly reproduced the measured leading token, divergence and target loss at all 1,070 positions across selection and check prompts.
+
+| File | Search /192 | Shared /47 | Read /48 | Shared /33 | Other year search /120 | Shared /45 | Other year read /24 | Shared /18 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 47 | 47 | 33 | 33 | 45 | 45 | 18 | 18 |
+| Intact student | 28 | 10 | 36 | 28 | 24 | 15 | 11 | 11 |
+| Earlier sequential repair | 22 | 8 | 32 | 29 | 10 | 5 | 13 | 13 |
+| Remove 18 and 24 | 23 | 7 | 33 | 22 | 20 | 12 | 8 | 8 |
+| Remove 15 and 24 | 4 | 3 | 24 | 18 | 0 | 0 | 5 | 5 |
+
+All three smaller files have 3,026,340,864 stored parameters including padding and use 1,741,542,976 bytes, saving 6.29% of the quantized file. Removing 18 and 24 reduced server allocations from about 3,690 to 3,434 MiB. Median processing time on the forced responses fell from 33.17 to 30.36 milliseconds. These timings exclude free generation.
+
+The [complete decision tests](reports/cognition.md#did-the-selected-cuts-preserve-full-decisions) allow 24 tokens per action. The second year requires success under both wordings. Against the earlier repair, cutting 18 and 24 gained seven teacher searches and lost none there. It lost five teacher readings and gained none. On the first test, it lost two teacher searches and gained one. The small gain in total readings there concealed eight teacher losses and one gain. The intact student and the teacher still outperform these cuts on search. The new file made no initial database requests on either test.
+
+The prediction about protecting the weakest skill failed. Removing 15 and 24 produced 73 cutoffs and 56 invalid openings on the first 240 cases. The rule evaluated the probability of a correct token after a correct prefix, even in cases where the intact student would already have made an error. Neither the original file nor any cut exactly reproduced a complete scripted logic or riddle calculation on the selection prompts. Only free generation can show which alternative calculations work.
+
+### Can the student finish the request?
+
+Four of 88 cuts reproduced at least one complete database request on the selection prompts. Three reproduced at least one web request. No cut did both. We chose a leading pair for each tool and [exchanged one of their cuts](reports/cognition.md#did-changing-one-removal-change-where-the-command-failed). These choices followed the first scan. The new prompts change wording and topics.
+
+| Blocks removed | Changed database /12 | Changed web /6 | Changed verdict /6 | Full searches /192 | Read /48 | Other year search /120 | Other year read /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 6 and 20 | 3 | 3 | 0 | 10 | 0 | 0 | 0 |
+| 6 and 24 | 0 | 2 | 0 | 10 | 1 | 6 | 0 |
+| 20 and 21 | 0 | 0 | 3 | 0 | 30 | 0 | 13 |
+| 21 and 24 | 0 | 6 | 0 | 9 | 6 | 3 | 1 |
+
+The first three columns require every target token including stop to rank first. The other columns score independent decisions. With block 21 absent, deleting either 20 or 24 preserved the opening of all six changed web requests. Deleting 20 broke the argument all six times. Deleting 24 preserved all six requests. The advantage for web requests and the opposite effect on supplied readings repeated in both decision panels.
+
+The database result was weaker. With block 6 absent, changing the other cut from 24 to 20 recovered all 12 database requests during selection. Only three survived on the changed topics. The model failed all supplied readings. A file that can finish both kinds of command can still fail to decide when it has enough information.

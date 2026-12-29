@@ -28,6 +28,8 @@ ARMS = (
     *trial.cube.ARMS,
     *trial.eleven.ARMS,
     *trial.steps.ARMS,
+    *trial.sequence.ARMS,
+    *trial.requests.ARMS,
 )
 
 
