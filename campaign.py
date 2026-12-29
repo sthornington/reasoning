@@ -356,6 +356,7 @@ def order_followups(early_layouts, trimmed):
     import rule_match
     import rule_names
     import rule_null
+    import rule_opening
     import rule_pool
     import rule_product
     import rule_protect
@@ -373,6 +374,7 @@ def order_followups(early_layouts, trimmed):
     import rule_subset
     import rule_switch
     import rule_timed
+    import rule_tool_codes
     import rule_tool_gate
     import rule_trace
     import rule_transplant
@@ -1753,9 +1755,14 @@ def order_followups(early_layouts, trimmed):
                                                         yield rule_fifth.job(method, 24)
                                                     yield rule_fifth.job("teacher", 768)
                                                     yield rule_tool_gate.job()
+                                                    yield rule_tool_codes.job()
+                                                    yield rule_opening.job()
                                                     for gate_test in ("tools", "logic"):
-                                                        for gate_method in rule_tool_gate.METHODS:
-                                                            yield rule_compose_trial.job(gate_method, gate_test)
+                                                        for gate_pair in zip(rule_tool_gate.METHODS, rule_tool_codes.METHODS, strict=True):
+                                                            for gate_method in gate_pair:
+                                                                yield rule_compose_trial.job(gate_method, gate_test)
+                                                    for long_method in rule_compose_trial.LONG:
+                                                        yield rule_compose_trial.job(long_method, "Fifth")
                                                     for method in rule_bridge_trial.FILES[3:]:
                                                         yield rule_bridge_trial.job(method)
                                                     yield rule_quartet.job(rule_quartet.r.BASE, 768)

@@ -5,6 +5,7 @@ import sys
 import rule_bridge_general as general
 import rule_compose as mix
 import rule_compose_mute as mute
+import rule_tool_codes as codes
 import rule_tool_gate as gate
 from binding_portable import checksum
 from inquiry import write
@@ -13,13 +14,16 @@ from width_study import read
 
 test, c = general.test, general.c
 TRIALS = ((mix.BOTH, "tools"), (mix.TOOL, "logic"), (mix.BOTH, "logic"))
+STUDIES = {k: study for study in (gate, codes) for k in study.METHODS}
+LONG = (mix.BOTH, *STUDIES)
 
 
 def marker(k, task):
     if (
         (k, task) not in TRIALS
         and not (task == "tools" and k in mute.FIELDS)
-        and not (k in gate.METHODS and task in ("tools", "logic"))
+        and not (k in STUDIES and task in ("tools", "logic"))
+        and not (k in LONG and task == "Fifth")
     ):
         raise ValueError("Invalid composition trial")
     return mix.ROOT / f"{task}-{k}.json"
@@ -35,8 +39,16 @@ def job(k, task):
     deps = [mix.DONE, origin.marker, c.marker(mix.e.COMMON, "direct")]
     if k in mute.FIELDS:
         deps.extend((mute.DONE, marker(mix.BOTH, "tools")))
-    if k in gate.METHODS:
-        deps.extend((gate.DONE, marker(mix.BOTH, task)))
+    if k in STUDIES:
+        deps.extend((STUDIES[k].DONE, marker(mix.BOTH, task)))
+        if task == "tools":
+            import rule_opening
+
+            deps.append(rule_opening.DONE)
+    if task == "Fifth":
+        deps.extend(
+            (marker(k, "logic"), marker(k, "tools"), mix.b.fifth.marker("teacher", 768))
+        )
     return Work(
         f"rule-compose-{task}-{k}",
         out,
@@ -47,8 +59,8 @@ def job(k, task):
 
 def config(k, task):
     marker(k, task)
-    if k in gate.METHODS:
-        sha = gate.checked()["files"][k]
+    if k in STUDIES:
+        sha = STUDIES[k].checked()["files"][k]
     elif k in mute.FIELDS:
         sha = mute.checked()[k]
     else:
@@ -69,8 +81,9 @@ def config(k, task):
         ):
             raise ValueError("Unmatched tool budgets or inputs")
         return {**raw, "role": "composed19", "model": sha}, None
-    groups = test.inputs("direct")
+    groups = test.inputs("Fifth" if task == "Fifth" else "direct")
     return {
+        **({"panel": "Fifth", "budget": 768} if task == "Fifth" else {}),
         "version": 1,
         "method": k,
         "model": sha,
@@ -87,14 +100,14 @@ def checked(k, task):
         raise ValueError("Study changed")
     if task == "tools":
         return c.score(doc["data"], cfg), doc["data"]
-    test.validate(k, "direct", doc["data"], groups)
+    test.validate(k, "Fifth" if task == "Fifth" else "direct", doc["data"], groups)
     return doc["data"]
 
 
 def run(k, task):
     cfg, groups = config(k, task)
-    if k in gate.METHODS:
-        file = gate.path(k)
+    if k in STUDIES:
+        file = STUDIES[k].path(k)
     else:
         file = mute.path(k) if k in mute.FIELDS else mix.PATHS[k]
     out = marker(k, task)
@@ -103,10 +116,19 @@ def run(k, task):
     if task == "tools":
         c.tools(k, "direct", cfg, output=out, model_path=file)
     else:
-        data = test.trial.direct(
-            file, cfg, groups, out.with_suffix(".log"), runner=test.build(True)
-        )
-        test.validate(k, "direct", data, groups)
+        if task == "Fifth":
+            data = test.d.execute(
+                cfg,
+                groups,
+                out.with_suffix(".log"),
+                path=file,
+                runner=test.build(False),
+            )
+        else:
+            data = test.trial.direct(
+                file, cfg, groups, out.with_suffix(".log"), runner=test.build(True)
+            )
+        test.validate(k, "Fifth" if task == "Fifth" else "direct", data, groups)
         if checksum(file) != cfg["model"]:
             raise ValueError("Deployment changed during evaluation")
         write(out, {"config": cfg, "data": data, "digest": digest(data)})

@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+With 768 tokens the 120B teacher solved 59 of 72 new logic pairs. Our 2.69B student kept four of those successes before the gate edit and seven afterward. Only one of the original four survived. The net gain is inconclusive.
+
+[Which answers survived with time to think?](INQUIRY.md#which-short-answer-gains-survived-calculation)
+
 The combined 2.39B model solved 34 of 216 paired logic puzzles, up from 20 with the logic edit alone. It completed 18 of 192 searches, down from 26 with the search edit alone. The file size stayed fixed at 1,413,442,464 bytes.
 
 The [combined result](INQUIRY.md#can-we-keep-both-logic-and-search) tracks which individual successes survived.
@@ -5988,6 +5992,13 @@ The fit gained seven pairs and lost four, with a 95% interval of −6 to +14 for
 
 With just 24 tokens and the brief instruction, the 120B teacher answered 55 of 144 questions correctly and solved both sides of only three pairs. The fitted 2.69B student solved 13 pairs with the brief instruction and 15 with the extended instruction. Neither set included any of the teacher’s three pairs. The [paired evaluation](reports/cognition.md#did-the-same-gate-help-on-new-name-sets) uses the 768-token teacher comparison as its primary test.
 
+**With time to work, the teacher solved 59 of 72 pairs.** It answered all 129 questions it finished correctly and did not finish 15. To count as solved, a pair needs both answers. The 2.69B student's edit added six of those 59 successes and lost three. Its remaining success outside the teacher's set cannot compensate for those losses. Resampling the twelve groups of names gives a 95% interval of −5 to +11 pairs for the change on teacher successes. The result is inconclusive.
+
+| 768-token fifth panel | Total pairs /72 | Teacher successes kept /59 | Teacher successes missed | Kept from both teacher and original |
+|---|---:|---:|---:|---:|
+| Original 2.69B | 5 | 4 | 55 | 4 |
+| Fitted 2.69B | 8 | 7 | 52 | 1 |
+
 ### Do the same channels work at a smaller width?
 
 We moved the gate and clue weights to an independently compressed 2.39B student. Both widths share a parent. On 128 pairs solved by the teacher, we fitted a correction that makes the narrower model produce the responses of the 2.69B gate and clue projections. The correction changes only 24 rows of each input projection. We also copied the 24 output columns and repacked their shared quantization group. The resulting file occupies 1,413,442,464 bytes, 10.1% less than the donor.
@@ -6049,3 +6060,12 @@ The [four-file ablation](reports/cognition.md#does-the-damage-come-from-removing
 | Transferred rows active | 18 | 17 | 7 |
 
 Muted means those 24 up rows decode to exact zeros. Removing the original contributions preserved every previous success. Repacking the group with the rows still muted added one success. Reactivation then lost ten and added one relative to the repacked control. This identifies a specific intervention that changes the decisions. A muted file alone cannot establish that the transferred logic survived.
+
+
+### Can changing individual three-bit values reduce interference?
+
+In [the first changed actions](reports/cognition.md#which-decision-first-went-wrong), the active replacement channels disrupted ten searches and five readings relative to their muted control. Fourteen failed on the first turn. Seven database requests and five direct verdicts became web requests. Both catalogs use fixed evidence and local tool calls.
+
+We used the final normalization and vocabulary weights to estimate how each of the 24 channels contributes to four possible opening tokens. We changed 2,654 values in the last feed-forward output by a single quantization step each, preserving the other columns and all scales exactly. The control reverses each change at the same positions. Each deployment still occupies 1,413,442,464 bytes.
+
+The [weight measurements](reports/cognition.md#can-individual-three-bit-changes-isolate-the-logic-channels) show a 55% reduction in the root mean square contribution to the web minus database score gap per unit activation. The largest change to a name contribution was about 0.0030. The actual effect depends on which channels activate on a given question and what else competes for the next token.

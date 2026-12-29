@@ -13,6 +13,7 @@ from width_study import read
 b = mix.b
 ROOT = mix.ROOT / "gate"
 DONE = ROOT / "fit.json"
+CACHE = ROOT / "opening.npz"
 METHODS = {"quiet": 1, "louder": -1}
 PANELS = (
     "Training tools",
@@ -159,7 +160,11 @@ def read_prompts(tok, body, items):
     seqs = b.m.r.live.pr.tokenize(tok, items)["direct"]
     if len(seqs) != len(items):
         raise ValueError("Incomplete tool prompts")
-    features = []
+    features, products, residuals = [], [], []
+
+    def observe(module, args):
+        residuals.append(args[0][pos].float())
+
     for i in range(0, len(seqs), 12):
         block = seqs[i : i + 12]
         ids = torch.nn.utils.rnn.pad_sequence(
@@ -171,8 +176,16 @@ def read_prompts(tok, body, items):
             torch.arange(len(ids), device=ids.device),
             ids.new_tensor([len(p) - 1 for p in block]),
         )
-        features.append(b.capture(body, (ids, pos))[0])
-    return torch.cat(features)
+        handle = body.norm.register_forward_pre_hook(observe)
+        try:
+            x, y = b.capture(body, (ids, pos))
+        finally:
+            handle.remove()
+        features.append(x)
+        products.append(y)
+    if len(features) != len(residuals):
+        raise ValueError("Missing final normalization")
+    return tuple(torch.cat(rows) for rows in (features, products, residuals))
 
 
 def measurements(x, old, new):
@@ -183,6 +196,7 @@ def measurements(x, old, new):
 
 
 def experiment(engine, body, gg, cfg):
+    import numpy as np
     import torch
 
     source = b.load(gg, mix.OUTPUT, body)
@@ -209,14 +223,36 @@ def experiment(engine, body, gg, cfg):
             files[k], weights[k] = export(gg, source, cfg, k, gate, delta)
             print("Verified packed gate", k, flush=True)
         checks = dict(zip(PANELS[:3], (tools, logic, other), strict=True))
+        opening = []
         for label, prompts in catalogs().items():
-            checks[label] = read_prompts(engine.tok, body, prompts)
+            x, y, r = read_prompts(engine.tok, body, prompts)
+            checks[label] = x
+            opening.append((x, y[:, cfg["rows"]], r))
+        # Keep these positions local for matched final-layer interventions.
+        with CACHE.with_suffix(".partial").open("wb") as out:
+            np.savez(
+                out,
+                **{
+                    key: torch.cat(v).cpu().numpy()
+                    for key, v in zip(
+                        ("x", "product", "residual"),
+                        zip(*opening, strict=True),
+                        strict=True,
+                    )
+                },
+            )
+        CACHE.with_suffix(".partial").replace(CACHE)
         checks["Fifth"] = b.features(engine.tok, body, b.fifth)[0]
         scores = {
             label: {k: measurements(x, gate, v) for k, v in weights.items()}
             for label, x in checks.items()
         }
-        return {"files": files, "norm": float(delta.norm()), "scores": scores}
+        return {
+            "files": files,
+            "norm": float(delta.norm()),
+            "scores": scores,
+            "openings": checksum(CACHE),
+        }
     finally:
         body.norm.weight = norm
 

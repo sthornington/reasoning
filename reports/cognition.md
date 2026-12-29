@@ -16267,8 +16267,8 @@ Each teacher comparison uses the same total token budget. The 24-token teacher u
 
 | Prompt | Budget | Gate | Correct | Gains | Losses | Interval | Teacher | Kept | Missed | Gains | Losses | Interval |
 |---|---:|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---|
-| Calculation | 768 | original | 5 | 0 | 0 | +0 to +0 | – | – | – | – | – | – |
-| Calculation | 768 | same | 8 | 7 | 4 | -6 to +14 | – | – | – | – | – | – |
+| Calculation | 768 | original | 5 | 0 | 0 | +0 to +0 | 59 | 4 | 55 | 0 | 0 | +0 to +0 |
+| Calculation | 768 | same | 8 | 7 | 4 | -6 to +14 | 59 | 7 | 52 | 6 | 3 | -5 to +11 |
 | brief | 24 | original | 14 | 0 | 0 | +0 to +0 | 3 | 0 | 3 | 0 | 0 | +0 to +0 |
 | extended | 24 | original | 5 | 0 | 0 | +0 to +0 | 3 | 1 | 2 | 0 | 0 | +0 to +0 |
 | brief | 24 | same | 13 | 2 | 3 | -5 to +3 | 3 | 0 | 3 | 0 | 0 | +0 to +0 |
@@ -16512,6 +16512,29 @@ The [ordered ablation](ACTIVATIONS.md#which-part-of-the-transfer-cost-successful
 | Read B | removed | 12 | 0 | 0 | 9 | 6 | 4 | 4 | 4 |
 | Read B | repacked | 12 | 0 | 0 | 9 | 6 | 4 | 4 | 4 |
 | Read B | combined | 8 | 0 | 4 | 5 | 10 | 4 | 0 | 0 |
+
+### Which decision first went wrong?
+
+For every previously correct trajectory lost on activating the 24 channels, compare the parsed action and argument to the muted repacked file. Turn one is the first call or verdict. Invalid includes replies that fail to parse.
+
+| Task | Turn | Muted | Activated | Lost |
+|---|---:|---|---|---:|
+| Read | 1 | answer | web | 5 |
+| Search | 1 | facts | invalid | 2 |
+| Search | 1 | facts | web | 7 |
+| Search | 2 | web | invalid | 1 |
+
+### Can individual three-bit changes isolate the logic channels?
+
+The [projection](ACTIVATIONS.md#can-we-isolate-the-logic-channels-from-the-four-tool-decisions) changes 2,654 signed codes by one step each. Reflect takes the opposite steps at the same coordinates. Reversing either edit restores the original bytes. All group scales and unselected columns survived unchanged.
+
+Each entry measures the contribution per unit channel activation before the final RMS division. The first two columns report root mean squares across the 24 output columns for four opening tokens and for the web minus database contrast. Name drift measures the change from Combined across twelve initial name tokens. These quantities describe weights. Actual searches and logic pairs are scored separately.
+
+| File | Opening RMS | Web minus database RMS | Name drift RMS | Max name drift |
+|---|---:|---:|---:|---:|
+| combined | 0.017577 | 0.029178 | 0.000000 | 0.000000 |
+| project | 0.007417 | 0.013109 | 0.000711 | 0.003013 |
+| reflect | 0.028962 | 0.047003 | 0.000711 | 0.003013 |
 
 ### Which stage of generation changed the decision?
 

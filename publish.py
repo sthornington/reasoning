@@ -675,11 +675,12 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="inquiry.html#which-short-answer-gains-survived-calculation">Which teacher successes survived with time to think? →</a> &nbsp;
+<a href="inquiry.html#can-changing-individual-three-bit-values-reduce-interference">Editing individual three-bit weights →</a> &nbsp;
 <a href="inquiry.html#can-we-keep-both-logic-and-search">Combining search and logic in one file →</a> &nbsp;
 <a href="inquiry.html#which-change-disrupted-the-tool-decisions">Which channels disrupted search? →</a> &nbsp;
 <a href="inquiry.html#did-transferring-the-gate-recover-the-same-answers">Which answers survived transfer →</a> &nbsp;
 <a href="inquiry.html#do-the-same-channels-work-at-a-smaller-width">Moving a gate into the 2.39B model →</a> &nbsp;
-<a href="inquiry.html#which-short-answer-gains-survived-calculation">Allowing time to think →</a> &nbsp;
 <a href="inquiry.html#did-the-predicted-recoveries-happen">Forecasts checked against fresh answers →</a> &nbsp;
 <a href="cognition.html#how-much-of-the-reasoning-gap-came-before-the-cut">Reasoning before and after the physical cut →</a> &nbsp;
 <a href="inquiry.html#which-individual-recoveries-could-we-predict">Predicting which answers recover →</a> &nbsp;
