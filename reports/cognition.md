@@ -15975,6 +15975,10 @@ Each panel has 144 questions in 72 pairs. Right requires an exact reply. Extra c
 | Confirmation | Double | 48 | 1 | 3 | 1 | 1 | 2 | -4 to +2 | 1 | 55 | 1 | 1 |
 | Confirmation | First only | 50 | 0 | 0 | 2 | 1 | 1 | -3 to +3 | 1 | 55 | 1 | 1 |
 | Confirmation | Later only | 48 | 1 | 2 | 1 | 0 | 1 | -3 to +0 | 1 | 55 | 0 | 0 |
+| Fourth | Original | 56 | 0 | 0 | 8 | 0 | 0 | +0 to +0 | 6 | 49 | 0 | 0 |
+| Fourth | Double | 52 | 0 | 1 | 6 | 1 | 3 | -6 to +2 | 4 | 51 | 1 | 3 |
+| Fourth | First only | 54 | 0 | 0 | 7 | 1 | 2 | -4 to +2 | 5 | 50 | 1 | 2 |
+| Fourth | Later only | 54 | 0 | 1 | 7 | 0 | 1 | -3 to +0 | 5 | 50 | 0 | 1 |
 
 Natural means the student chose to end its work. It can spend the remaining tokens on its reply. A premature stop or the 741-token work limit triggers the same fixed boundary and 24-token answer allowance as the portable runner. These counts are individual correct replies. A gain after a forced stop alone would have limited relevance to natural replies.
 
@@ -15983,6 +15987,9 @@ Natural means the student chose to end its work. It can spend the remaining toke
 | Confirmation | Natural | 1 | 0 | 0 | 0 | 0 |
 | Confirmation | Early stop | 0 | 0 | 0 | 0 | 0 |
 | Confirmation | Limit | 143 | 50 | 48 | 50 | 48 |
+| Fourth | Natural | 0 | 0 | 0 | 0 | 0 |
+| Fourth | Early stop | 0 | 0 | 0 | 0 | 0 |
+| Fourth | Limit | 144 | 56 | 52 | 54 | 54 |
 
 The single file has 2,692,905,984 parameters and occupies 1,572,387,744 bytes. Each schedule includes the same work charge, including sampled stops and any forced boundary. Work seconds include prompt processing and are repeated in each row for comparison. Answer seconds include switching and cache restoration. These are one run in fixed order with up to 24 concurrent prompts. CUDA buffers exclude the host copy of the changed rows.
 
@@ -15992,6 +15999,10 @@ The single file has 2,692,905,984 parameters and occupies 1,572,387,744 bytes. E
 | Confirmation | Double | 106974 | 91.65 | 1.33 | 0.76 | 4,256.05 | 83072 |
 | Confirmation | First only | 106884 | 91.65 | 0.52 | 0.78 | 4,256.05 | 83072 |
 | Confirmation | Later only | 106948 | 91.65 | 1.09 | 0.78 | 4,256.05 | 83072 |
+| Fourth | Original | 107466 | 86.52 | 0.53 | 0.00 | 4,256.05 | 83072 |
+| Fourth | Double | 107514 | 86.52 | 0.95 | 0.98 | 4,256.05 | 83072 |
+| Fourth | First only | 107465 | 86.52 | 0.52 | 0.78 | 4,256.05 | 83072 |
+| Fourth | Later only | 107516 | 86.52 | 0.94 | 0.73 | 4,256.05 | 83072 |
 
 ### When does the same work prefix start to hurt?
 
@@ -18160,6 +18171,10 @@ A successful search requires the needed sources in order, no extra calls and an 
 | 2.69B | Reworded | Matched first turn | 23 | 16 | 3 | 13 | 46 | 10 | 10 | 8 |
 | 2.69B | Familiar | Matched later turns | 20 | 4 | 1 | 4 | 47 | 18 | 18 | 0 |
 | 2.69B | Reworded | Matched later turns | 8 | 1 | 0 | 1 | 58 | 14 | 14 | 4 |
+| 2.69B | Familiar | Pooled first turn | 29 | 18 | 5 | 17 | 34 | 18 | 18 | 0 |
+| 2.69B | Reworded | Pooled first turn | 18 | 13 | 2 | 12 | 47 | 10 | 10 | 8 |
+| 2.69B | Familiar | Reversed first turn | 21 | 14 | 1 | 11 | 40 | 18 | 18 | 0 |
+| 2.69B | Reworded | Reversed first turn | 3 | 1 | 0 | 0 | 59 | 14 | 14 | 4 |
 
 These changes compare the matched first turn with the unedited model and other first-turn edits on teacher successes only. The original action records must match across processes. Positive and negative count month pairs. The descriptive 95% interval resamples six pairs, retaining all related comparisons in each pair. This is a small test in a single domain.
 
@@ -18169,6 +18184,14 @@ These changes compare the matched first turn with the unedited model and other f
 | 2.69B | Familiar | Original | Read | 18 | 0 | 0 | 0 | 0 | 0 | +0 to +0 |
 | 2.69B | Reworded | Original | Search | 6 | 7 | 0 | 7 | 3 | 0 | +2 to +13 |
 | 2.69B | Reworded | Original | Read | 10 | 0 | 4 | -4 | 0 | 3 | -8 to -1 |
+| 2.69B | Familiar | pooled | Search | 17 | 2 | 0 | 2 | 2 | 0 | +0 to +4 |
+| 2.69B | Familiar | pooled | Read | 18 | 0 | 0 | 0 | 0 | 0 | +0 to +0 |
+| 2.69B | Reworded | pooled | Search | 12 | 1 | 0 | 1 | 1 | 0 | +0 to +3 |
+| 2.69B | Reworded | pooled | Read | 8 | 2 | 2 | 0 | 2 | 2 | -4 to +4 |
+| 2.69B | Familiar | reversed | Search | 6 | 13 | 5 | 8 | 5 | 0 | +4 to +13 |
+| 2.69B | Familiar | reversed | Read | 18 | 0 | 0 | 0 | 0 | 0 | +0 to +0 |
+| 2.69B | Reworded | reversed | Search | 0 | 13 | 0 | 13 | 3 | 0 | +4 to +23 |
+| 2.69B | Reworded | reversed | Read | 10 | 0 | 4 | -4 | 0 | 3 | -8 to -1 |
 
 Generation covers both wordings on the GB10 and includes tokenization and row changes. It excludes loading and MCP calls. CUDA counts reported model, compute and cache buffers. The row state resides on the host.
 
@@ -18191,6 +18214,14 @@ The same student has 24 tokens per turn here. All edits are applied only on the 
 | 2.69B | Familiar | Matched | Card only | 24 | 0 | 0 | 0 | – | – | – |
 | 2.69B | Familiar | Matched | Web only | 48 | 22 | 28 | 19 | – | – | – |
 | 2.69B | Familiar | Matched | Reading | 24 | 18 | 18 | 18 | – | – | – |
+| 2.69B | Familiar | Pooled | Card then web | 48 | 0 | 23 | 0 | – | – | – |
+| 2.69B | Familiar | Pooled | Card only | 24 | 0 | 0 | 0 | – | – | – |
+| 2.69B | Familiar | Pooled | Web only | 48 | 18 | 28 | 17 | – | – | – |
+| 2.69B | Familiar | Pooled | Reading | 24 | 18 | 18 | 18 | – | – | – |
+| 2.69B | Familiar | Reversed | Card then web | 48 | 5 | 23 | 5 | – | – | – |
+| 2.69B | Familiar | Reversed | Card only | 24 | 0 | 0 | 0 | – | – | – |
+| 2.69B | Familiar | Reversed | Web only | 48 | 9 | 28 | 6 | – | – | – |
+| 2.69B | Familiar | Reversed | Reading | 24 | 18 | 18 | 18 | – | – | – |
 | 2.69B | Reworded | Original | Card then web | 48 | 0 | 35 | 0 | – | – | – |
 | 2.69B | Reworded | Original | Card only | 24 | 0 | 0 | 0 | – | – | – |
 | 2.69B | Reworded | Original | Web only | 48 | 7 | 24 | 6 | – | – | – |
@@ -18199,6 +18230,14 @@ The same student has 24 tokens per turn here. All edits are applied only on the 
 | 2.69B | Reworded | Matched | Card only | 24 | 0 | 0 | 0 | – | – | – |
 | 2.69B | Reworded | Matched | Web only | 48 | 16 | 24 | 13 | – | – | – |
 | 2.69B | Reworded | Matched | Reading | 24 | 10 | 18 | 10 | – | – | – |
+| 2.69B | Reworded | Pooled | Card then web | 48 | 0 | 35 | 0 | – | – | – |
+| 2.69B | Reworded | Pooled | Card only | 24 | 0 | 0 | 0 | – | – | – |
+| 2.69B | Reworded | Pooled | Web only | 48 | 13 | 24 | 12 | – | – | – |
+| 2.69B | Reworded | Pooled | Reading | 24 | 10 | 18 | 10 | – | – | – |
+| 2.69B | Reworded | Reversed | Card then web | 48 | 0 | 35 | 0 | – | – | – |
+| 2.69B | Reworded | Reversed | Card only | 24 | 0 | 0 | 0 | – | – | – |
+| 2.69B | Reworded | Reversed | Web only | 48 | 1 | 24 | 0 | – | – | – |
+| 2.69B | Reworded | Reversed | Reading | 24 | 14 | 18 | 14 | – | – | – |
 
 ### Which copy of the tool rows changes behavior?
 
@@ -18215,6 +18254,20 @@ Previous combines 192 searches and 48 readings. Familiar and Reworded use identi
 | 2.69B | Previous | Input, token | 8 | 6 | 6 | 41 | 0 | 3 | -6 to +0 | 28 | 26 | 7 | 0 | 0 |
 | 2.69B | Previous | Output, token | 43 | 21 | 14 | 33 | 5 | 0 | +1 to +10 | 24 | 23 | 10 | 0 | 3 |
 | 2.69B | Previous | Both, token | 41 | 19 | 15 | 32 | 6 | 0 | +2 to +11 | 27 | 25 | 8 | 0 | 1 |
+| 2.69B | Familiar | Original | 20 | 16 | 16 | 35 | 0 | 0 | +0 to +0 | 18 | 18 | 0 | 0 | 0 |
+| 2.69B | Familiar | Input, turn | 9 | 9 | 9 | 42 | 0 | 7 | -10 to -4 | 18 | 18 | 0 | 0 | 0 |
+| 2.69B | Familiar | Output, turn | 40 | 19 | 17 | 34 | 2 | 1 | +0 to +3 | 18 | 18 | 0 | 0 | 0 |
+| 2.69B | Familiar | Both, turn | 39 | 22 | 19 | 32 | 3 | 0 | +0 to +7 | 18 | 18 | 0 | 0 | 0 |
+| 2.69B | Familiar | Input, token | 9 | 9 | 9 | 42 | 0 | 7 | -10 to -4 | 18 | 18 | 0 | 0 | 0 |
+| 2.69B | Familiar | Output, token | 40 | 19 | 17 | 34 | 2 | 1 | +0 to +3 | 18 | 18 | 0 | 0 | 0 |
+| 2.69B | Familiar | Both, token | 38 | 19 | 17 | 34 | 2 | 1 | +0 to +3 | 18 | 18 | 0 | 0 | 0 |
+| 2.69B | Reworded | Original | 8 | 7 | 6 | 53 | 0 | 0 | +0 to +0 | 14 | 14 | 4 | 0 | 0 |
+| 2.69B | Reworded | Input, turn | 5 | 5 | 5 | 54 | 0 | 1 | -3 to +0 | 14 | 14 | 4 | 0 | 0 |
+| 2.69B | Reworded | Output, turn | 22 | 15 | 13 | 46 | 7 | 0 | +2 to +13 | 8 | 8 | 10 | 0 | 6 |
+| 2.69B | Reworded | Both, turn | 23 | 16 | 13 | 46 | 7 | 0 | +2 to +13 | 10 | 10 | 8 | 0 | 4 |
+| 2.69B | Reworded | Input, token | 5 | 5 | 5 | 54 | 0 | 1 | -3 to +0 | 14 | 14 | 4 | 0 | 0 |
+| 2.69B | Reworded | Output, token | 22 | 15 | 13 | 46 | 7 | 0 | +2 to +13 | 8 | 8 | 10 | 0 | 6 |
+| 2.69B | Reworded | Both, token | 22 | 15 | 12 | 47 | 6 | 0 | +2 to +10 | 10 | 10 | 8 | 0 | 4 |
 
 For each of 24 matched questions, change only which source is missing. Previous uses only its second catalog here because the first lacks a web-only condition. Quiet requires neither tool token when both sources are given. Both and Triple require the correct first tokens across the two searches and then all three states. They do not require complete answers. Turn and Token must have identical opening logits.
 
@@ -18226,12 +18279,22 @@ Gap is the average database score minus web score when the database is needed, m
 | 2.69B | Previous | Input, turn | 0 | 8 | 24 | 0 | 0 | +2.69 | -4.33 | -0.21 | -3.19 |
 | 2.69B | Previous | Output, turn | 4 | 24 | 22 | 4 | 4 | +8.64 | -0.53 | +9.09 | -1.63 |
 | 2.69B | Previous | Both, turn | 4 | 24 | 23 | 4 | 4 | +8.03 | -1.30 | +8.18 | -2.29 |
+| 2.69B | Familiar | Original | 0 | 21 | 24 | 0 | 0 | +3.87 | -3.80 | +0.25 | -3.42 |
+| 2.69B | Familiar | Input, turn | 0 | 10 | 24 | 0 | 0 | +4.00 | -4.19 | -0.09 | -3.81 |
+| 2.69B | Familiar | Output, turn | 4 | 24 | 24 | 4 | 4 | +11.17 | -0.01 | +9.04 | -3.44 |
+| 2.69B | Familiar | Both, turn | 4 | 24 | 24 | 4 | 4 | +11.06 | -0.58 | +8.14 | -4.22 |
+| 2.69B | Reworded | Original | 0 | 11 | 24 | 0 | 0 | +2.68 | -2.44 | -0.00 | -2.43 |
+| 2.69B | Reworded | Input, turn | 0 | 6 | 24 | 0 | 0 | +2.80 | -2.56 | -0.33 | -2.81 |
+| 2.69B | Reworded | Output, turn | 12 | 24 | 18 | 12 | 11 | +8.38 | +1.12 | +7.33 | -1.33 |
+| 2.69B | Reworded | Both, turn | 13 | 24 | 20 | 13 | 12 | +8.02 | +0.72 | +6.49 | -1.96 |
 
 Effects on the gap in logit units. Interaction measures how much more the input edit changes the gap when the output edit is also present.
 
 | Model | Records | Input alone | Output alone | Input after output | Output after input | Interaction |
 |---|---|---:|---:|---:|---:|---:|
 | 2.69B | Previous | +0.00 | +5.95 | -0.60 | +5.34 | -0.61 |
+| 2.69B | Familiar | +0.13 | +7.30 | -0.12 | +7.05 | -0.25 |
+| 2.69B | Reworded | +0.12 | +5.69 | -0.36 | +5.21 | -0.48 |
 
 ### Does adding the missing evidence state recover two-step decisions?
 
@@ -18254,6 +18317,120 @@ These are exact first tokens across twelve held-out questions, each with four ev
 | opposite | Input and output | 11 | 10 | 7 | 3 | 0 |
 | plain | Fixed input | 7 | 12 | 8 | 12 | 4 |
 | plain | Input and output | 7 | 12 | 8 | 12 | 4 |
+
+At 24 tokens per turn both edits apply only on the opening turn. Old is the previous matched fit. Both requires the two sources in sequence, catalog requires the card alone and read requires no calls. The last five columns compare to the 120B teacher at this same budget. The earlier results informed this change. These are development tests.
+
+| Edit | Panel | Need | Cases | Old | New | Gained | Lost | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| protected | Previous | both | 96 | 1 | 6 | 5 | 0 | 29 | 1 | 28 | 0 | 0 |
+| protected | Previous | catalog | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| protected | Previous | web | 48 | 22 | 20 | 1 | 3 | 18 | 13 | 5 | 0 | 2 |
+| protected | Previous | read | 48 | 27 | 27 | 1 | 1 | 33 | 25 | 8 | 1 | 1 |
+| protected | Familiar | both | 48 | 0 | 6 | 6 | 0 | 23 | 1 | 22 | 1 | 0 |
+| protected | Familiar | catalog | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| protected | Familiar | web | 48 | 22 | 21 | 0 | 1 | 28 | 18 | 10 | 0 | 1 |
+| protected | Familiar | read | 24 | 18 | 18 | 0 | 0 | 18 | 18 | 0 | 0 | 0 |
+| protected | Reworded | both | 48 | 0 | 0 | 0 | 0 | 35 | 0 | 35 | 0 | 0 |
+| protected | Reworded | catalog | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| protected | Reworded | web | 48 | 16 | 15 | 1 | 2 | 24 | 13 | 11 | 0 | 0 |
+| protected | Reworded | read | 24 | 10 | 10 | 1 | 1 | 18 | 10 | 8 | 1 | 1 |
+
+### Is the database request sensitive to wording, card count or order?
+
+The [opening test](ACTIVATIONS.md#what-makes-the-database-request-disappear) changes wording or the displayed cards with the same underlying task. Each cell covers 24 questions. Lesson uses the wording used for the teacher demonstrations. Swapped reverses the original two cards. Extra card appends a third unrelated record. The original, input, output and both-copy conditions use one 2.69B model. All opening logits outside the two tool tokens must reproduce across output edits. We also replay the entire unedited answer after restoration.
+
+These are opening actions only. When both sources are missing, Token counts the database prefix and Both requires the complete database request with the right name. Card and Web each need one lookup. Reading requires the full verdict, card number and magnitude. All four requires the correct opening under all four conditions. Gap is the mean database minus web logit when both sources are missing. A positive gap can still lose to a third token.
+
+| Records | Copies | Wording | Display | Token | Both | Card | Web | Reading | All four | Gap |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| New year | Both | Lesson | Two cards | 20 | 16 | 22 | 4 | 18 | 1 | +4.02 |
+| New year | Both | Lesson | Extra card | 5 | 5 | 15 | 10 | 17 | 2 | +0.84 |
+| New year | Both | Familiar | Two cards | 0 | 0 | 4 | 12 | 18 | 0 | -1.87 |
+| New year | Both | Familiar | Extra card | 0 | 0 | 0 | 17 | 15 | 0 | -3.96 |
+| New year | Both | Reworded | Two cards | 2 | 0 | 0 | 8 | 10 | 0 | -0.68 |
+| New year | Both | Reworded | Extra card | 0 | 0 | 0 | 13 | 6 | 0 | -3.26 |
+| New year | Original | Lesson | Two cards | 0 | 0 | 0 | 0 | 18 | 0 | +0.12 |
+| New year | Original | Lesson | Extra card | 0 | 0 | 0 | 0 | 17 | 0 | +0.15 |
+| New year | Original | Familiar | Two cards | 0 | 0 | 0 | 0 | 18 | 0 | -2.32 |
+| New year | Original | Familiar | Extra card | 0 | 0 | 0 | 0 | 18 | 0 | -1.65 |
+| New year | Original | Reworded | Two cards | 0 | 0 | 0 | 0 | 14 | 0 | -1.57 |
+| New year | Original | Reworded | Extra card | 0 | 0 | 0 | 0 | 13 | 0 | -1.58 |
+| New year | Input | Lesson | Two cards | 0 | 0 | 0 | 0 | 17 | 0 | +0.28 |
+| New year | Input | Lesson | Extra card | 0 | 0 | 0 | 0 | 17 | 0 | +0.28 |
+| New year | Input | Familiar | Two cards | 0 | 0 | 0 | 0 | 18 | 0 | -2.42 |
+| New year | Input | Familiar | Extra card | 0 | 0 | 0 | 0 | 18 | 0 | -1.72 |
+| New year | Input | Reworded | Two cards | 0 | 0 | 0 | 0 | 14 | 0 | -1.46 |
+| New year | Input | Reworded | Extra card | 0 | 0 | 0 | 0 | 13 | 0 | -1.47 |
+| New year | Output | Lesson | Two cards | 21 | 20 | 23 | 8 | 16 | 4 | +3.76 |
+| New year | Output | Lesson | Extra card | 9 | 9 | 13 | 15 | 17 | 3 | +0.73 |
+| New year | Output | Familiar | Two cards | 0 | 0 | 4 | 14 | 18 | 0 | -1.97 |
+| New year | Output | Familiar | Extra card | 0 | 0 | 2 | 17 | 13 | 0 | -3.94 |
+| New year | Output | Reworded | Two cards | 1 | 0 | 0 | 11 | 8 | 0 | -0.82 |
+| New year | Output | Reworded | Extra card | 0 | 0 | 0 | 13 | 6 | 0 | -3.35 |
+
+Changes in exact database requests when both sources are missing. The reference always uses two cards with the indicated wording. Changing wording keeps the cards fixed. Positive and negative count pairs of months with more or fewer correct requests. The descriptive 95% interval resamples six pairs, keeping both comparison directions and linked exhibits together. Gap shift measures the change in mean database minus web score. Both years have been used for diagnosis.
+
+| Records | Copies | Reference wording | Change | Before | After | Gained | Lost | Net | Positive | Negative | Interval | Gap shift |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| New year | Both | Familiar | Lesson | 0 | 16 | 16 | 0 | 16 | 6 | 0 | +12 to +20 | +5.89 |
+| New year | Both | Lesson | Extra card | 16 | 5 | 0 | 11 | -11 | 0 | 6 | -14 to -8 | -3.17 |
+| New year | Both | Familiar | Extra card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | -2.09 |
+| New year | Both | Familiar | Reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | +1.19 |
+| New year | Both | Reworded | Extra card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | -2.58 |
+| New year | Original | Familiar | Lesson | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | +2.45 |
+| New year | Original | Lesson | Extra card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | +0.03 |
+| New year | Original | Familiar | Extra card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | +0.67 |
+| New year | Original | Familiar | Reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | +0.75 |
+| New year | Original | Reworded | Extra card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | -0.01 |
+| New year | Input | Familiar | Lesson | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | +2.70 |
+| New year | Input | Lesson | Extra card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | -0.00 |
+| New year | Input | Familiar | Extra card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | +0.70 |
+| New year | Input | Familiar | Reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | +0.96 |
+| New year | Input | Reworded | Extra card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | -0.01 |
+| New year | Output | Familiar | Lesson | 0 | 20 | 20 | 0 | 20 | 6 | 0 | +16 to +23 | +5.73 |
+| New year | Output | Lesson | Extra card | 20 | 9 | 0 | 11 | -11 | 0 | 6 | -14 to -8 | -3.03 |
+| New year | Output | Familiar | Extra card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | -1.96 |
+| New year | Output | Familiar | Reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | +1.15 |
+| New year | Output | Reworded | Extra card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | -2.52 |
+
+With the original two cards, the next columns measure the mean change in database minus web score from Familiar to Lesson. Predict that shift for each pair of months using only readings on the other five pairs. Before and After are mean absolute changes on the 72 lookup prompts, before and after subtracting that prediction. This describes a pattern across cases. We never use the estimate to choose a reply.
+
+| Records | Copies | Card | Both | Web | Reading | Before | After |
+|---|---|---:|---:|---:|---:|---:|---:|
+| New year | Original | +1.95 | +2.45 | +2.80 | +3.47 | +2.40 | +1.18 |
+| New year | Input | +2.23 | +2.70 | +3.06 | +3.63 | +2.66 | +1.06 |
+| New year | Output | +5.20 | +5.73 | +5.39 | +6.27 | +5.44 | +1.59 |
+| New year | Both | +5.46 | +5.89 | +5.45 | +6.12 | +5.60 | +1.48 |
+
+Where did the database request fail after the right first token? These rows use both edited copies and the original two cards. Exact requires the verb and requested name alone. Extra adds text after that correct beginning. Target elsewhere contains the right name as a whole word in another position or format. Distractor names a supplied card without the requested name. Other names neither. Cutoff takes precedence over all text checks.
+
+| Records | Wording | Need | Token | Exact | Extra | Target elsewhere | Distractor | Other | Cutoff |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| New year | Lesson | Card | 24 | 22 | 1 | 0 | 1 | 0 | 0 |
+| New year | Lesson | Both | 20 | 16 | 3 | 0 | 0 | 0 | 1 |
+| New year | Familiar | Card | 4 | 4 | 0 | 0 | 0 | 0 | 0 |
+| New year | Familiar | Both | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| New year | Reworded | Card | 13 | 0 | 0 | 0 | 12 | 1 | 0 |
+| New year | Reworded | Both | 2 | 0 | 0 | 0 | 2 | 0 | 0 |
+
+### Does fitting paired paraphrases make opening decisions more reliable?
+
+The [wording fit](ACTIVATIONS.md#can-a-weight-edit-remove-the-wording-preference-without-losing-the-evidence-distinction) uses four phrasings of each question and two displayed cards in all four evidence states. Paired gives four times the weight to deviations in the two margin errors around their mean over phrasings. Shuffled uses the same penalty after pairing phrasings from different exhibits with the same required action. Ridge has no extra penalty. All fits use the same training prompts and two packed output rows. The separate check uses six different exhibits and the same wording templates.
+
+The first four counts require the correct first token out of 48. Card needs a card lookup, Both also needs the web after the card, Web needs only the web and Read requires the right verdict. Four counts correct choices for all four evidence states of a given question and phrasing. Stable requires all sixteen choices across all phrasings. Spread measures the root mean square deviation in each tool score relative to the strongest non-tool score, centering across phrasings for each question, action and evidence state. Norm measures the weight change before packing. Fixed holds the original input states, while tied recomputes them with both packed rows active.
+
+| Edit | Test | Card | Both | Web | Read | Four /48 | Stable /12 | Spread | Norm |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original | Check | 0 | 0 | 0 | 36 | 0 | 0 | 0.731 | – |
+| paired | Fit, fixed | 48 | 48 | 48 | 34 | 34 | 7 | 0.178 | 1.3869 |
+| paired | Check, fixed | 38 | 40 | 36 | 22 | 16 | 3 | 0.693 | 1.3869 |
+| paired | Check, tied | 0 | 0 | 48 | 5 | 0 | 0 | 1.014 | 1.3869 |
+| ridge | Fit, fixed | 48 | 48 | 48 | 34 | 34 | 7 | 0.364 | 1.2480 |
+| ridge | Check, fixed | 38 | 40 | 36 | 21 | 16 | 3 | 0.689 | 1.2480 |
+| ridge | Check, tied | 1 | 1 | 27 | 38 | 0 | 0 | 0.844 | 1.2480 |
+| shuffled | Fit, fixed | 48 | 48 | 48 | 34 | 34 | 7 | 0.228 | 1.4204 |
+| shuffled | Check, fixed | 37 | 40 | 36 | 24 | 16 | 3 | 0.706 | 1.4204 |
+| shuffled | Check, tied | 0 | 0 | 48 | 6 | 0 | 0 | 0.959 | 1.4204 |
 
 ### Did complete teacher replies identify which layers to narrow?
 

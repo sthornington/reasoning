@@ -1,14 +1,14 @@
 # Can the student conserve reasoning and tool use?
 
-On the new logic panel, the 120B teacher solved 55 of 72 pairs with time to think. At 24 tokens, the edited 2.69B student matched 19 of those successes, up from nine. It still missed 36.
+The 120B teacher solved 55 of 72 new logic pairs with 768 tokens. The edited 2.69B student matched 19 of those successes in short replies, up from nine. Given 768 tokens too, it kept only five, down from six. The short-answer gain disappeared on both panels we tested with longer calculations.
 
-The [budget comparison](INQUIRY.md#how-much-does-the-teacher-gain-from-time-to-think) separates what fits in a short reply from what each model can do with time to work.
+The [tool-use tests](INQUIRY.md#what-changed-when-we-added-one-irrelevant-card) show how a third irrelevant record disrupted a previously successful request. The [budget comparison](INQUIRY.md#how-much-does-the-teacher-gain-from-time-to-think) separates what fits in a short reply from what each model can do with time to work.
 
 Changing two rows only on the first turn raised the 2.69B student from 10 to 23 complete searches out of 192. It kept all nine of its earlier teacher-solved searches and added seven. It still missed 31 of the teacher’s 47 successes and lost one reading. The same method completed no searches at 2.39B.
 
 The [one-model search test](INQUIRY.md#does-restoring-two-rows-after-the-first-turn-help) compares opening and follow-up decisions separately. The [logic test](INQUIRY.md#how-much-does-the-teacher-gain-from-time-to-think) has a much larger remaining gap.
 
-The 120B teacher solved 56 of 72 logic pairs with time to think. The 2.69B student solved two and retained only one of the teacher’s successes. Amplifying 24 channels at the first answer token exchanged one success for another. The short-answer benefit disappeared.
+On the preceding panel, the 120B teacher solved 56 of 72 logic pairs with time to think. The 2.69B student solved two and retained only one of the teacher’s successes. Amplifying 24 channels at the first answer token exchanged one success for another. The short-answer benefit disappeared.
 
 The [matched calculation test](INQUIRY.md#how-much-does-the-teacher-gain-from-time-to-think) compares different ways of answering after identical work. The student exhausted its work allowance on 143 of 144 questions.
 
@@ -792,6 +792,8 @@ The edit added six searches under familiar wording and nine under changed wordin
 
 The [source breakdown](reports/cognition.md#does-the-edit-generalize-across-the-required-sources) localizes the failure. Under each wording the edited student solved none of 48 two-step searches and none of 24 card-only searches. With familiar wording it opened four card-only searches correctly, then asked for web evidence it already had in all four. The other wording produced no correct card-only openings. A web-only improvement leaves both problems open.
 
+**How much did matching each action to its evidence add?** Pooling the demonstrations retained 17 of the teacher’s 51 successes under familiar wording and twelve of 59 after rewording. Matching added two and one respectively, with no losses on the teacher's searches. Both intervals include zero. Reversing the evidence association retained eleven and zero. Yet the reversed edit solved five of 48 two-step searches with familiar wording. None survived rewording. We cannot claim that the matched fit taught the intended two-step procedure.
+
 ### Did the model read the tool names differently or choose different output tokens?
 
 **Both effects matter, and they interact.** The single model has separate runtime copies of two rows. One reads the instructions. The other scores possible replies. On the two earlier catalogs, we changed each copy separately and together, then restored the original rows. We [checked every other token score](reports/cognition.md#which-copy-of-the-tool-rows-changes-behavior) at the first prediction. Changing only the output copy left them bit-identical.
@@ -806,7 +808,30 @@ The [source breakdown](reports/cognition.md#does-the-edit-generalize-across-the-
 
 We predicted that changing the output alone on the first token would recover at least three quarters of the gain on teacher searches. It recovered five of seven, narrowly missing that threshold. Changing only the input lost three teacher searches. Adding the input change to the output edit for the whole first turn gained two teacher searches and two teacher readings over output alone, with no further losses. Even the best combination still lost one reading relative to the original.
 
-Restoring just the output edit after a token or after a turn produced identical action records in all 240 cases. When both copies changed, the first tokens still agreed, but 28 action records differed between the two durations. This includes changes in reply length. The whole-turn edit gained one teacher search over the one-token edit. These results concern the earlier catalogs. The separate-copy test on the new records is queued.
+Restoring just the output edit after a token or after a turn produced identical action records in all 240 cases. When both copies changed, the first tokens still agreed, but 28 action records differed between the two durations. This includes changes in reply length. The whole-turn edit gained one teacher search over the one-token edit. These results concern the earlier catalogs.
+
+On the new records, changing the output alone at the first token recovered one of the three net teacher gains with familiar wording. It gained two and lost one. After rewording it recovered all seven gains but cost six teacher readings, compared with four lost when both copies changed for the first turn. The input edit alone cost seven teacher searches under familiar wording and one after rewording. The predicted three-quarter recovery held in only one of the three comparisons.
+
+### What changed when we added one irrelevant card?
+
+**The edited student stopped asking for the right record in eleven of sixteen cases.** We held the requested exhibit, threshold and displayed measurement fixed. We appended a third unrelated record to a list of two. The [matched test](reports/cognition.md#is-the-database-request-sensitive-to-wording-card-count-or-order) scores the first request only. Each column covers the same 24 questions with different evidence. Both missing requires requesting the correct exhibit before finding its measurement.
+
+| Wording and display | Both missing | Only card missing | Only web missing | Read directly | Correct under all four |
+|---|---:|---:|---:|---:|---:|
+| Lesson, two cards | 16 | 22 | 4 | 18 | 1 |
+| Lesson, three cards | 5 | 15 | 10 | 17 | 2 |
+| Familiar, two cards | 0 | 4 | 12 | 18 | 0 |
+| Reworded, two cards | 0 | 0 | 8 | 10 | 0 |
+
+Changing familiar wording to the lesson wording gained sixteen requests with no losses when both records were missing. Appending the third card then lost eleven and gained none. Both effects occurred in all six pairs of months. The descriptive 95% intervals ran from twelve to twenty gains for wording and eight to fourteen losses for the extra card. The extra card also adds text and changes the position of the measurement, so this does not isolate counting.
+
+There are two separate errors. First, changing the wording moved the model's preference toward the database even on questions that needed no lookup. Estimating that shift from readings on the other five month pairs reduced the mean absolute unexplained shift on 72 lookup prompts from 5.60 to 1.48 logits. This retrospective calculation never helped select a reply. Second, on reworded questions that needed only the card, thirteen replies started with the database token, yet none requested the right exhibit. Twelve named a distractor and omitted the target.
+
+### Did the paraphrase fit improve tool decisions?
+
+**None of the three fits passed the first test.** We fitted two packed rows using four phrasings, then [checked the first token](reports/cognition.md#does-fitting-paired-paraphrases-make-opening-decisions-more-reliable) on six separate exhibits. Holding the original input activations fixed, all three fits got all four evidence conditions right on sixteen of 48 question and phrasing combinations. Just three of twelve questions passed across all four phrasings. Extra weight on consistency across paraphrases gave no advantage over ordinary ridge or deliberately mismatched paraphrases.
+
+Using the same rows to read the prompt and to score replies reduced the sixteen successes to zero for every fit. In the paired fit, correct database tokens when both records were missing fell from 40 of 48 to zero. The same fit chose the web token correctly on all 48 web-only cases. This is a reason to [test the output copy independently](ACTIVATIONS.md#can-separating-the-output-rows-recover-the-missing-requests) on whole searches. These measurements concern the first token on a small development split. They cannot establish a gain in reasoning or a reduction in model size.
 
 ### Did protecting the old activations protect the decisions?
 
@@ -821,7 +846,11 @@ On twelve other questions, we [scored the first token again](reports/cognition.m
 | Opposite correction | 3 | 0 |
 | Unconstrained correction | 12 | 4 |
 
-The protected correction already fell to three complete sets with the old input activations held fixed. The loss therefore survives removing the effect of rereading the prompt with changed weights. The earlier edit was already strong at choosing the first token on these examples, yet it finished no two-step searches on the unseen year. These examples share the training format. The full trajectory tests of the new corrections are queued.
+The protected correction already fell to three complete sets with the old input activations held fixed. The loss therefore survives removing the effect of rereading the prompt with changed weights. The earlier edit was already strong at choosing the first token on these examples, yet it finished no two-step searches on the unseen year. These examples share the training format.
+
+**Did the correction recover full searches?** Under familiar wording on the new year, the protected correction completed six of 48 two-step searches, up from zero. Only one of the six was among the 23 solved by the teacher. The correction also lost one teacher-solved web search, leaving total overlap unchanged at nineteen of 51. The student solved 27 of 120 searches overall, up from 22.
+
+After rewording the same cases, all six two-step successes disappeared. The student completed fifteen searches instead of sixteen and still missed 46 of the 59 teacher successes. On the previous catalogs, the protected correction raised the two-step total from one to six but added no teacher successes there and lost two teacher-solved web searches. It solved no card-only searches on any panel. Protecting the old activation scores did not preserve behavior.
 
 ### Did optimizing channel interactions help at the same size?
 
@@ -2106,7 +2135,18 @@ All 516 finished replies at the longer limit were correct. The other 60 reached 
 
 **Which of those 239 successes fit in a short student reply?** At 24 tokens, the original student matched 41. Amplifying 24 channels on its first token increased this to 72, gaining 33 and losing two. The edited model missed 167. Its seven additional successes on pairs the teacher missed do not offset those losses. On the fourth panel alone the edit gained ten teacher pairs and lost none. Only this last panel was fresh for the edit. The [unequal-budget comparison](reports/cognition.md#which-of-the-thinking-teachers-successes-fit-in-a-short-student-reply) measures answer overlap. It cannot tell us whether the student used the same reasoning.
 
-**What did the student keep at that budget?** We tested the signed 2.69B file on the third panel. It generated its own calculation once for each prompt. We [reused the same work](reports/cognition.md#does-the-timing-gain-survive-a-longer-calculation) and changed the timing of the same 24 rows during its answer. Every comparison below gives the student a total of 768 tokens. First only applies to the first free token after the calculation.
+**What did the student keep at that budget?** With 768 tokens each, the first-token edit retained six of the teacher's 111 successes across the third and fourth panels. The original student retained seven. Both versions failed to finish their work voluntarily on 287 of 288 prompts. They could still write a short answer after the work limit.
+
+| Panel | Student timing | Pairs /72 | Teacher kept | Teacher missed | Teacher gains / losses vs original |
+|---|---|---:|---:|---:|---:|
+| Third | Original | 2 | 1 | 55 | 0 / 0 |
+| Third | First only | 2 | 1 | 55 | 1 / 1 |
+| Fourth | Original | 8 | 6 | 49 | 0 / 0 |
+| Fourth | First only | 7 | 5 | 50 | 1 / 2 |
+
+On the fourth panel, the first-token edit gained one pair and lost two. Its descriptive 95% interval ran from four lost to two gained. All 144 calculations reached the work limit. The edit had gained twelve pairs with the short template. Changing the budget also changes the instructions and enables generated work. The comparison does not isolate extra tokens as the cause.
+
+**How did timing matter within the third panel?** We tested the signed 2.69B file on the third panel. It generated its own calculation once for each prompt. We [reused the same work](reports/cognition.md#does-the-timing-gain-survive-a-longer-calculation) and changed the timing of the same 24 rows during its answer. Every comparison below gives the student a total of 768 tokens. First only applies to the first free token after the calculation.
 
 | Answer weights | Correct /144 | Pairs /72 | Teacher pairs retained /56 | Teacher pairs missed | Teacher gains / losses vs original |
 |---|---:|---:|---:|---:|---:|

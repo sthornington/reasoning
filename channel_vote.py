@@ -375,8 +375,10 @@ def report():
     import slot_report
     import verb_boundary
     import verb_factor_report
+    import verb_format_report
     import verb_four_report
     import verb_report
+    import verb_style_report
     import verb_switch_report
 
     rows, transfer, tools = [], [], []
@@ -460,6 +462,8 @@ def report():
         *season_report.report(),
         *verb_factor_report.report(),
         *verb_four_report.report(),
+        *verb_format_report.report(),
+        *verb_style_report.report(),
     ]
 
 

@@ -393,9 +393,13 @@ def order_followups(early_layouts, trimmed):
     import venue_trial
     import verb_boundary
     import verb_factor
+    import verb_format
     import verb_four
     import verb_four_trial
     import verb_rows
+    import verb_style
+    import verb_style_copies
+    import verb_style_trial
     import verb_switch
     import verdict_fit
     import verdict_language
@@ -1699,12 +1703,26 @@ def order_followups(early_layouts, trimmed):
                                                     yield verb_four.job()
                                                     for method in ("pooled", "reversed"):
                                                         yield season_trial.job("24-" + method)
+                                                    yield verb_format.job("season", "base")
                                                     yield verb_factor.job(24, "season")
                                                     yield rule_deliberation.job("Fourth")
+                                                    yield verb_style.job()
+                                                    yield verb_format.job("season", "third")
                                                     yield verb_four_trial.job("protected")
+                                                    yield verb_style_trial.job("paired")
                                                     yield rule_duration.job("Fourth")
+                                                    yield verb_style_copies.job("paired", "season")
+                                                    yield verb_format.job("season", "reverse")
                                                     yield rule_brief.job("Fourth")
                                                     yield early_reply.job("Fourth")
+                                                    yield verb_style_copies.job("paired", "prior")
+                                                    for method in ("ridge", "shuffled"):
+                                                        yield verb_style_trial.job(method)
+                                                    for layout in verb_format.LAYOUTS:
+                                                        yield verb_format.job("prior", layout)
+                                                    for method in ("ridge", "shuffled"):
+                                                        for panel in ("season", "prior"):
+                                                            yield verb_style_copies.job(method, panel)
                                                     for method in ("plain", "opposite"):
                                                         yield verb_four_trial.job(method)
                                                     for method in ("pooled", "reversed"):

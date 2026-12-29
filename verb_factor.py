@@ -139,12 +139,12 @@ def winner(values):
     )
 
 
-def compare(model, panel):
+def compare(model, panel, modes=MODES):
     panels = None
     if panel == "season":
         panels = tuple((k, partial(t.evaluate, label=k)) for k in t.LABELS)
     trials, history = {}, {}
-    for arm in (*MODES, "0"):
+    for arm in (*modes, "0"):
         model.metrics.clear()
         result, tokens = s.trial(model, arm + "8", panels)
         first = [ids[0] for k in t.LABELS for ids in tokens[k][0]]
@@ -175,8 +175,8 @@ def panels(panel):
     return {k: t.panel(book, k) for k in t.LABELS}
 
 
-def check_scores(trials, count):
-    if set(trials) != set(MODES):
+def check_scores(trials, count, modes=MODES):
+    if set(trials) != set(modes):
         raise ValueError("Incomplete interventions")
     for arm, trial in trials.items():
         scores = trial["scores"]
@@ -195,8 +195,16 @@ def check_scores(trials, count):
 
 
 def validate(n, panel, data):
+    if panel == "prior":
+        reference = s.checked(n)[1]
+    else:
+        reference = t.checked(f"{n}-matched")[1]
+    return replay(panel, data, reference["trials"], MODES)
+
+
+def replay(panel, data, reference, modes):
     trials = data["trials"]
-    check_scores(trials, SIZES[panel])
+    check_scores(trials, SIZES[panel], modes)
     if (
         not 10080 <= data["state"] <= 10600
         or not 0 < sum(data["buffers"].values()) < 1e6
@@ -207,13 +215,9 @@ def validate(n, panel, data):
         )
     ):
         raise ValueError("Inconsistent costs")
-    if panel == "prior":
-        reference = s.checked(n)[1]
-    else:
-        reference = t.checked(f"{n}-matched")[1]
     for arm, control in (("0", "00"), ("1", "10")):
         for k in t.LABELS:
-            if trials[arm]["doc"][k]["rows"] != reference["trials"][control][k]["rows"]:
+            if trials[arm]["doc"][k]["rows"] != reference[control][k]["rows"]:
                 raise ValueError("Earlier deployment did not reproduce")
     if panel == "season":
         book = t.b.load()
