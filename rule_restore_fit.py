@@ -82,7 +82,7 @@ def design(positions):
     return mass / mass.mean(), order
 
 
-def regress(x, y, weights, rank=RANK):
+def regress(x, y, weights, rank=RANK, *, penalty=None):
     """Exact rank-constrained ridge via the spectrum of the ridge fitted response."""
     import numpy as np
 
@@ -100,7 +100,8 @@ def regress(x, y, weights, rank=RANK):
     z = x * scale
     target = y * scale
     gram = z @ z.T
-    penalty = RIDGE * np.trace(gram) / len(z)
+    if penalty is None:
+        penalty = RIDGE * np.trace(gram) / len(z)
     if not 0 < penalty < math.inf:
         raise ValueError("Empty inputs")
     eigen, basis = np.linalg.eigh(gram)

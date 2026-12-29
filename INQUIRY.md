@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Training on what differs between problems helped a small adapter track rule changes in three of four blocks. The benefit largely disappeared on different logic puzzles and riddles. A separate experiment found that removing block 11 eliminated every opening request for evidence on the first catalog.
+
+[Can the repair follow individual problems?](INQUIRY.md#can-we-preserve-the-differences-between-problems) · [Did it change the answer?](INQUIRY.md#did-the-repair-change-the-immediate-answer) · [Which block stopped search?](INQUIRY.md#which-block-stopped-the-student-from-asking-for-evidence)
+
 Across four missing blocks, a small adapter consistently improved the opening prediction compared with the damaged student. No repair gained teacher searches while preserving all teacher readings on the first catalog. Removing just one more block from the two-cut baseline cost 14 of its 19 shared reasoning successes.
 
 [Which reasoning problems did both cuts break?](INQUIRY.md#which-reasoning-problems-did-both-cuts-break) · [Could a projection replace one missing block?](INQUIRY.md#could-a-projection-replace-one-missing-block)
@@ -7015,3 +7019,66 @@ The table follows the balanced adapter through [complete decisions](reports/cogn
 | 11 | 0 → 12 | 0 → 1 | 23 → 5 | 11 → 4 |
 
 At block 13 the student gained 14 teacher readings but lost both original ones. At block 24 it gained three teacher searches and lost two. It requested tools on 47 of 48 supplied readings. At block 11 it started 77 searches with the right tool and argument and finished twelve. Only one of those twelve was a teacher success. The next checks compare equal-size controls, another catalog, unaided reasoning and games.
+
+### Why did the repairs miss the rule change?
+
+Two problems supply the same clues. Changing two instruction tokens changes the right answer. We measured how much the missing block changed its output between the two problems, then compared that change with what the adapter wrote. The [initial test](reports/cognition.md#does-the-adapter-follow-the-problem-when-the-rule-changes) used twelve pairs excluded from fitting. Error is relative to the magnitude of the actual change. Predicting no change scores 1.00.
+
+A rank 16 edit can write only along sixteen output directions. Even if it knew the exact change to make, the original directions at block 11 would leave **98.7% error**. We tested a different way to select those directions. Alongside ordinary examples we showed the fit the differences between twelve training pairs the 120B teacher had solved.
+
+| Missing block | Original error floor | New error floor | Original edit | Change input fit only | Change directions only | Change both |
+|---|---:|---:|---:|---:|---:|---:|
+| 11 | 0.987 | 0.376 | 0.990 | 0.989 | 0.385 | 0.385 |
+| 13 | 0.967 | 0.372 | 0.973 | 0.971 | 0.392 | 0.382 |
+| 17 | 0.986 | 0.674 | 0.991 | 0.992 | 0.709 | 0.710 |
+| 24 | 0.932 | 0.875 | 1.008 | 1.007 | 0.946 | 0.947 |
+
+**Changing the directions helped at every site.** Changing only how the model selects among the old directions moved error by at most 0.002. The [combined intervention](ACTIVATIONS.md#is-the-projection-missing-the-direction-or-the-input-signal) beat the change of directions alone at two of the four sites. Each adapter still used 368,960 bytes. The local donor provided the activations. The 120B teacher determined which examples qualified for training.
+
+The [first catalog](reports/cognition.md#did-replacing-the-missing-update-restore-complete-decisions) showed no corresponding improvement in teacher retention. At block 11 the combined edit held the same one teacher search and four teacher readings as the original adapter. At block 24 it gained one teacher search but lost two, leaving five of 47 and zero of 33 teacher readings. Answer generation and interactive play require separate tests.
+
+### Is the repair reading the clues or repeating the instruction?
+
+All twelve rule pairs used the same two-token change. We [replicated the test](reports/cognition.md#what-changed-after-removing-the-average-instruction-response) on another 170 pairs the teacher solved, keeping the instruction change fixed while varying the clues. The fraction of squared change that differed across problems depended on the block. At block 11 it was 15–16%. At block 24 it was 90–93%.
+
+**A constant nearly matched the improvement at block 11.** A single vector learned from the twelve training pairs had errors of 0.422, 0.427 and 0.425 across the three panels. The new adapter scored 0.423, 0.427 and 0.424. Once we removed the average switch response, its errors were 1.000, 0.999 and 0.999. This explains how a large gain in a local reconstruction test can coexist with a failure to follow individual problems.
+
+### Can we preserve the differences between problems?
+
+We [trained directly on those differences](reports/cognition.md#can-the-fit-track-variation-across-rule-switches). We moved the 56 pairs in Confirmation into training for this follow-up, bringing the training count to 68. We evaluated the remaining panels of 55 and 59 pairs separately. These are exploratory results on panels already used for diagnosis.
+
+Each entry below is the error after removing the average switch response. Lower is better. A fixed response scores 1.00. The control reassigns the new targets to different problems within each training group. The file budget remains one rank 16 adapter.
+
+| Missing block | Previous fit | Centered, 12 pairs | Centered, 68 pairs | Reassigned, 68 pairs |
+|---|---:|---:|---:|---:|
+| 11 | 0.999 / 0.999 | 0.983 / 0.982 | 0.876 / 0.873 | 0.991 / 1.014 |
+| 13 | 0.973 / 0.984 | 0.939 / 0.953 | 0.777 / 0.788 | 1.000 / 0.988 |
+| 17 | 0.975 / 0.977 | 0.972 / 0.974 | 0.869 / 0.857 | 1.024 / 1.018 |
+| 24 | 0.917 / 0.907 | 0.921 / 0.909 | 0.875 / 0.869 | 1.009 / 0.968 |
+
+Three sites cleared the [predefined screen](ACTIVATIONS.md#can-supervision-target-the-variation-between-problems). The change was smaller at block 24. On separate logic and riddle pairs with different changes, the four centered fits left relative errors between 0.986 and 1.008. The method learned some variation between problems with the same rule switch. General reasoning transfer is still unproven.
+
+### Which block stopped the student from asking for evidence?
+
+We [tested all eight combinations](reports/cognition.md#can-the-effect-of-dropping-one-block-reverse-with-a-different-neighbor) of keeping or removing blocks 6, 11 and 24. Each row uses the same 240 cases in the first catalog. The first two result columns count initial requests, including unnecessary ones. The final two count successful searches and readings with block 11 absent.
+
+| Other removals | Calls with 11 | Calls without 11 | Searches without 11 | Readings without 11 |
+|---|---:|---:|---:|---:|
+| None | 146 | 0 | 0 | 27 |
+| 6 | 240 | 0 | 0 | 23 |
+| 24 | 185 | 0 | 0 | 33 |
+| 6 and 24 | 197 | 0 | 0 | 21 |
+
+Removing block 11 eliminated every initial request across the four comparisons. The earlier prediction about block 24 held only when both other blocks remained. Removing 24 added 39 requests in that case, removed 43 when block 6 was already gone, and changed none with block 11 absent. This is a causal result for these files and this catalog. It does not identify which weights within block 11 are essential.
+
+### Did the repair change the immediate answer?
+
+The two remaining panels contain 114 pairs that the 120B teacher solved with time to work. To isolate the effect of the edit on [immediate answers](reports/cognition.md#did-a-better-representation-of-the-rule-change-the-answer), we closed the smaller model’s work field empty. Both questions had to be correct. Choosing between two names is easier than ranking the correct name first among every possible token.
+
+| Block | Two choices before | Centered | Reassigned | Full vocabulary before | Centered | Reassigned |
+|---|---:|---:|---:|---:|---:|---:|
+| 11 | 4 | 2 | 2 | 2 | 1 | 0 |
+| 13 | 3 | 6 | 5 | 2 | 3 | 2 |
+| 17 | 3 | 2 | 4 | 0 | 1 | 0 |
+
+At block 13 the centered edit led the control by one pair under both scoring rules. At block 17 it trailed the control by two pairs in the two-name test. Even the local donors solved only one or two full-vocabulary pairs. These results are too weak to demonstrate improved reasoning. The [unaided comparison](ACTIVATIONS.md#does-the-centered-fit-preserve-unaided-reasoning-with-a-work-budget) allows 768 tokens per turn for every model.

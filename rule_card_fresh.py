@@ -4,6 +4,7 @@ import math
 import sys
 
 import rule_card_live as live
+import rule_restore_choice as choice
 from binding_portable import checksum
 from followups import row
 from width_study import read
@@ -23,10 +24,36 @@ FOLLOW = ("follow-match", "follow-stop", "follow-sign")
 
 GUARD = ("guard-match", "guard-plain")
 RERUN = "intact-rerun"
+REPAIRS = (
+    *live.restore.fit.ARMS,
+    *live.pair.LIVE,
+    *(k for k in live.PARTIAL if not k.endswith("-reverse")),
+)
+
+
+CENTERED = {k + "-" + mode: (k, mode) for k in choice.ARMS for mode in choice.MODES}
+
+
+def source(k):
+    return CENTERED[k][0] if k in CENTERED else live.base(k)
+
+
+def adapter(k):
+    if k == RERUN:
+        return None
+    if k in CENTERED:
+        return choice.path(*CENTERED[k])
+    return live.provider(k).path(k)
+
+
+def rollback(k):
+    if k in live.pair.LIVE:
+        return live.base(k) + "-clear"
+    return live.base(k) + ("-reset" if k in live.PARTIAL else "-back")
 
 
 def marker(k):
-    if k not in (*ARMS, *GRID, *INTACT, *FOLLOW, *GUARD, RERUN, *live.restore.fit.ARMS):
+    if k not in (*ARMS, *GRID, *INTACT, *FOLLOW, *GUARD, RERUN, *REPAIRS, *CENTERED):
         raise ValueError("Unexpected final-block comparison")
     return w.ROOT / (k + "-fresh.json")
 
@@ -34,7 +61,14 @@ def marker(k):
 def job(k):
     from campaign import Work
 
-    baseline = t.job(live.base(k) if k in live.restore.fit.ARMS else w.BASE, "fresh")
+    baseline = t.job(source(k) if k in REPAIRS or k in CENTERED else w.BASE, "fresh")
+    if k in CENTERED:
+        return Work(
+            "rule-card-fresh-" + k,
+            marker(k),
+            (*baseline.command[:-3], "rule_card_fresh.py", k),
+            (baseline.marker, choice.marker(source(k)), choice.marker(source(k), True)),
+        )
     if k == RERUN:
         return Work(
             "rule-card-fresh-" + k,
@@ -43,8 +77,8 @@ def job(k):
             (marker("intact-plain"), c.fresh.marker(t.j.wide.MODEL)),
         )
     restored = "grid-restored" if k in GRID else "late-restored"
-    if k in live.restore.fit.ARMS:
-        restored = live.base(k) + "-back"
+    if k in REPAIRS:
+        restored = rollback(k)
     elif k in GUARD:
         restored = "guard-restored"
     elif k in FOLLOW:
@@ -68,8 +102,12 @@ def job(k):
 
 def config(k):
     marker(k)
-    parent = live.base(k) if k in live.restore.fit.ARMS else w.BASE
+    parent = source(k) if k in REPAIRS or k in CENTERED else w.BASE
     cfg = t.config(parent, "fresh", w.trace.inventory(parent))
+    if k in CENTERED:
+        original, mode = CENTERED[k]
+        meta = choice.adapters(original)[mode]
+        return {**cfg, "adapter": meta["sha256"], "role": "card-" + k}
     if live.base(k) == "repeat":
         meta = w.trace.inventory("repeat")["repeat"]
         cfg = {**cfg, "model": meta["sha256"], "widths": [t.fit.WIDTH] * 26}
@@ -97,11 +135,13 @@ def checked(k, path=None):
 
 
 def run(k):
-    if k in live.restore.fit.ARMS:
+    if k in CENTERED:
+        choice.checked(source(k))
+    if k in REPAIRS:
         for panel in live.PANELS:
-            live.checked(live.base(k) + "-back", panel)
+            live.checked(rollback(k), panel)
     cfg = config(k)
-    model = t.study(live.base(k)).path(live.base(k))
+    model = t.study(source(k)).path(source(k))
     if checksum(model) != cfg["model"]:
         raise ValueError("Changed model")
     dest = marker(k)
@@ -112,7 +152,7 @@ def run(k):
         cfg,
         model_path=model,
         executable=c.m.runtime.SERVER,
-        adapter=None if k == RERUN else live.provider(k).path(k),
+        adapter=adapter(k),
         panel_inputs=(*c.fresh.panel(), tokens),
     )
     if checksum(model) != cfg["model"] or cfg != config(k):

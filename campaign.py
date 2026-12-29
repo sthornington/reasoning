@@ -395,6 +395,9 @@ def order_followups(early_layouts, trimmed):
     import rule_readout
     import rule_recovery
     import rule_repair
+    import rule_restore_center
+    import rule_restore_check
+    import rule_restore_choice
     import rule_restore_fit
     import rule_restore_replay
     import rule_restore_trace
@@ -1969,10 +1972,29 @@ def order_followups(early_layouts, trimmed):
                                                                     yield rule_joint_trial.cube.job()
                                                                     yield rule_joint_trial.cube.job(test=True)
                                                                     for recipient in rule_restore_trace.BASES:
+                                                                        yield rule_restore_replay.parts.job(recipient)
+                                                                        yield rule_restore_replay.job(recipient,rule_restore_replay.parts)
+                                                                    for recipient in rule_restore_trace.BASES:
                                                                         for repair_suffix in (*rule_restore_fit.MODES[1:],"back"):
                                                                             yield rule_card_live.job(recipient+"-"+repair_suffix,"direct")
+                                                                    for recipient in rule_restore_trace.BASES:
+                                                                        yield rule_restore_replay.pair.job(recipient)
+                                                                        yield rule_restore_replay.job(recipient,rule_restore_replay.pair)
+                                                                    for component in ("both","clear"):
+                                                                        for recipient in rule_card_live.parts.LIVE:
+                                                                            yield rule_card_live.job(recipient+"-"+component,"direct")
+                                                                    for recipient in ("span2","plus13","plus17","open2"):
+                                                                        yield rule_restore_check.job(recipient)
+                                                                        yield rule_restore_check.job(recipient,score=True)
+                                                                        yield rule_restore_center.job(recipient)
+                                                                    for recipient in rule_restore_choice.ARMS:
+                                                                        yield rule_restore_choice.job(recipient,export=True)
+                                                                        yield rule_restore_choice.job(recipient)
                                                                     for combination in rule_joint_trial.cube.ARMS:
                                                                         yield rule_joint_trial.job(combination,"direct")
+                                                                    for component in (*rule_card_live.parts.MODES,"reset"):
+                                                                        for recipient in rule_card_live.parts.LIVE:
+                                                                            yield rule_card_live.job(recipient+"-"+component,"direct")
                                                                     for span_method in rule_span.METHODS:
                                                                         yield rule_joint_year.job(span_method+"2")
                                                                     for combination in rule_joint_trial.cube.ARMS:
@@ -1980,15 +2002,29 @@ def order_followups(early_layouts, trimmed):
                                                                     for repair_suffix in (*rule_restore_fit.MODES,"back"):
                                                                         for recipient in rule_restore_trace.BASES:
                                                                             yield rule_card_live.job(recipient+"-"+repair_suffix,"year")
+                                                                    for component in ("both","clear"):
+                                                                        for recipient in rule_card_live.parts.LIVE:
+                                                                            yield rule_card_live.job(recipient+"-"+component,"year")
+                                                                    for component in (*rule_card_live.parts.MODES,"reset"):
+                                                                        for recipient in rule_card_live.parts.LIVE:
+                                                                            yield rule_card_live.job(recipient+"-"+component,"year")
+                                                                    for recipient in rule_restore_choice.ARMS:
+                                                                        for centered_mode in rule_restore_choice.MODES:
+                                                                            yield rule_card_fresh.job(recipient+"-"+centered_mode)
                                                                     for span_depth in (2,4,8):
                                                                         for span_method in rule_span.METHODS:
                                                                             yield rule_joint_trial.job(span_method+str(span_depth),"fresh")
                                                                         if span_depth != 2:
                                                                             for span_method in rule_span.METHODS:
                                                                                 yield rule_joint_year.job(span_method+str(span_depth))
+                                                                    for recipient in rule_card_live.parts.LIVE:
+                                                                        yield rule_card_fresh.job(recipient+"-both")
                                                                     for repair_suffix in rule_restore_fit.MODES:
                                                                         for recipient in rule_restore_trace.BASES:
                                                                             yield rule_card_fresh.job(recipient+"-"+repair_suffix)
+                                                                    for component in ("shared","detail"):
+                                                                        for recipient in rule_card_live.parts.LIVE:
+                                                                            yield rule_card_fresh.job(recipient+"-"+component)
                                                                     for combination in rule_joint_trial.cube.ARMS:
                                                                         yield rule_joint_trial.job(combination,"fresh")
                                                                     for evidence_panel in rule_card_live.PANELS:

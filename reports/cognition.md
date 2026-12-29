@@ -18254,6 +18254,36 @@ Compare each physical file with the intact student on the same problems. Kept an
 | span8 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
 | span8 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
 | span8 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| omit6 | Search A | 72 | 0 | 6 | 6 | 0 | 27 | 5 | 22 | 5 | 0 |
+| omit6 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| omit6 | Search B | 120 | 28 | 13 | 2 | 17 | 20 | 3 | 17 | 0 | 7 |
+| omit6 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
+| omit6 | All searches | 192 | 28 | 19 | 8 | 17 | 47 | 8 | 39 | 5 | 7 |
+| omit6 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| omit11 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| omit11 | Read A | 24 | 16 | 14 | 2 | 4 | 18 | 14 | 4 | 2 | 4 |
+| omit11 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| omit11 | Read B | 24 | 20 | 13 | 4 | 11 | 15 | 11 | 4 | 3 | 4 |
+| omit11 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| omit11 | All readings | 48 | 36 | 27 | 6 | 15 | 33 | 25 | 8 | 5 | 8 |
+| omit24 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| omit24 | Read A | 24 | 16 | 14 | 4 | 6 | 18 | 10 | 8 | 0 | 6 |
+| omit24 | Search B | 120 | 28 | 24 | 0 | 4 | 20 | 9 | 11 | 0 | 1 |
+| omit24 | Read B | 24 | 20 | 9 | 0 | 11 | 15 | 4 | 11 | 0 | 8 |
+| omit24 | All searches | 192 | 28 | 24 | 0 | 4 | 47 | 9 | 38 | 0 | 1 |
+| omit24 | All readings | 48 | 36 | 23 | 4 | 17 | 33 | 14 | 19 | 0 | 14 |
+| omit11-24 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| omit11-24 | Read A | 24 | 16 | 16 | 4 | 4 | 18 | 12 | 6 | 0 | 4 |
+| omit11-24 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| omit11-24 | Read B | 24 | 20 | 17 | 3 | 6 | 15 | 13 | 2 | 3 | 2 |
+| omit11-24 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| omit11-24 | All readings | 48 | 36 | 33 | 7 | 10 | 33 | 25 | 8 | 3 | 6 |
+| omit6-11-24 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| omit6-11-24 | Read A | 24 | 16 | 11 | 5 | 10 | 18 | 6 | 12 | 0 | 10 |
+| omit6-11-24 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| omit6-11-24 | Read B | 24 | 20 | 10 | 0 | 10 | 15 | 5 | 10 | 0 | 7 |
+| omit6-11-24 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| omit6-11-24 | All readings | 48 | 36 | 21 | 5 | 20 | 33 | 11 | 22 | 0 | 17 |
 | Intact | balance | 8 | 8 | 8 | 0 | 0 | 7 | 7 | 0 | 0 | 0 |
 | Intact | order | 8 | 7 | 7 | 0 | 0 | 8 | 7 | 1 | 0 | 0 |
 | Intact | grid | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
@@ -18378,6 +18408,11 @@ First counts a correct first request and argument. Grounded requires the necessa
 | span4 | 0 | 0 | 0 | 9 | 0 | 0 | 0 | 8 |
 | open8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | span8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| omit6 | 24 | 11 | 6 | 0 | 45 | 17 | 13 | 0 |
+| omit11 | 0 | 0 | 0 | 14 | 0 | 0 | 0 | 13 |
+| omit24 | 0 | 0 | 0 | 14 | 35 | 24 | 24 | 9 |
+| omit11-24 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 17 |
+| omit6-11-24 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 10 |
 
 Time sums inference calls for the entire panel and excludes model loading. Query counts and reply lengths can differ. Buffers are server allocations in MiB and exclude host memory. These timings do not measure single-query latency.
 
@@ -18420,6 +18455,11 @@ Time sums inference calls for the entire panel and excludes model loading. Query
 | direct | span4 | 10.86 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
 | direct | open8 | 9.75 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
 | direct | span8 | 9.79 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
+| direct | omit6 | 26.61 | 1,709.49 | 1,800.00 | 52.92 | 3,562.41 |
+| direct | omit11 | 7.88 | 1,708.72 | 1,800.00 | 52.92 | 3,561.64 |
+| direct | omit24 | 16.76 | 1,708.72 | 1,800.00 | 52.92 | 3,561.64 |
+| direct | omit11-24 | 9.37 | 1,652.57 | 1,728.00 | 52.92 | 3,433.49 |
+| direct | omit6-11-24 | 8.78 | 1,597.19 | 1,656.00 | 52.92 | 3,306.11 |
 | fresh | Intact | 192.16 | 1,764.87 | 1,872.00 | 52.92 | 3,689.79 |
 | fresh | low2 | 178.47 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
 | fresh | low4 | 169.31 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
@@ -18512,6 +18552,38 @@ A second diagnostic asks whether the correct token outranks the one for the oppo
 | span4 | riddle | 33 | 8 | 0 | 0 |
 | open8 | riddle | 25 | 0 | 0 | 0 |
 | span8 | riddle | 25 | 0 | 0 | 0 |
+
+### Can the effect of dropping one block reverse with a different neighbor?
+
+The [three-block test](ACTIVATIONS.md#why-did-two-equally-small-files-differ-by-197-requests) checks every subset of blocks 6, 11 and 24. All other weights are unchanged. Agreement counts identical next tokens between an activation bypass and independent replay of the file. Difference measures the largest absolute change in the KL divergence from the intact student over 44 prompts.
+
+| File | Removed | Stored parameters | Bytes | Agree /44 | Difference |
+|---|---|---:|---:|---:|---:|
+| repeat | None | 3,244,981,248 | 1,858,489,248 | 44 | 0 |
+| omit6 | 6 | 3,135,661,056 | 1,800,421,600 | 44 | 0 |
+| omit11 | 11 | 3,135,661,056 | 1,799,610,592 | 44 | 0 |
+| omit24 | 24 | 3,135,661,056 | 1,799,610,592 | 44 | 0 |
+| span2 | 6, 11 | 3,026,340,864 | 1,741,542,976 | 44 | 0 |
+| open2 | 6, 24 | 3,026,340,864 | 1,741,542,976 | 44 | 0 |
+| omit11-24 | 11, 24 | 3,026,340,864 | 1,740,731,968 | 44 | 0 |
+| omit6-11-24 | 6, 11, 24 | 2,917,020,672 | 1,682,664,320 | 44 | 0 |
+
+Each row removes the named block with the other two settings fixed. Counts include opening requests for any tool even when unnecessary or incorrect. Direct covers 240 cases and each alternate wording covers the same 144 cases. New and Lost count changes on individual prompts. This diagnostic scores the choice to request evidence. The complete search and reading scores are separate.
+
+| Panel | Block | From | To | Before | After | New | Lost | Change |
+|---|---:|---|---|---:|---:|---:|---:|---:|
+| Direct | 6 | repeat | omit6 | 146 | 240 | 94 | 0 | 94 |
+| Direct | 6 | omit11 | span2 | 0 | 0 | 0 | 0 | 0 |
+| Direct | 6 | omit24 | open2 | 185 | 197 | 46 | 34 | 12 |
+| Direct | 6 | omit11-24 | omit6-11-24 | 0 | 0 | 0 | 0 | 0 |
+| Direct | 11 | repeat | omit11 | 146 | 0 | 0 | 146 | -146 |
+| Direct | 11 | omit6 | span2 | 240 | 0 | 0 | 240 | -240 |
+| Direct | 11 | omit24 | omit11-24 | 185 | 0 | 0 | 185 | -185 |
+| Direct | 11 | open2 | omit6-11-24 | 197 | 0 | 0 | 197 | -197 |
+| Direct | 24 | repeat | omit24 | 146 | 185 | 39 | 0 | 39 |
+| Direct | 24 | omit6 | open2 | 240 | 197 | 0 | 43 | -43 |
+| Direct | 24 | omit11 | omit11-24 | 0 | 0 | 0 | 0 | 0 |
+| Direct | 24 | span2 | omit6-11-24 | 0 | 0 | 0 | 0 | 0 |
 
 ### Which successes changed with each additional cut or repair?
 
@@ -20248,9 +20320,157 @@ Phase balances tasks, prompts and stages. Uniform weights each token equally. Sh
 | span2-uniform | 11 | 0.739 | 0.475 | 0.730 | 36 | 0.175 | 0.105 | 0.245 | 3,026,525,184 | 1,741,911,936 |
 | span2-shift | 11 | 0.830 | 0.322 | 0.890 | 33 | 0.258 | 0.161 | 0.354 | 3,026,525,184 | 1,741,911,936 |
 
+### Does the adapter follow the problem when the rule changes?
+
+The [decomposition](ACTIVATIONS.md#which-part-of-a-repair-follows-the-individual-problem) freezes the output directions learned by Phase. Shared fits the average target in each of seven task and stage groups. Detail fits deviations within those groups. Reverse subtracts Detail from Shared. Each component can use cues in the input. The output basis was learned with complete supervision.
+
+After export the maximum relative error in recombining these writes or reversing the deviations was 0.00012 across the four models’ recorded positions. Each deployment carries one adapter. The [paired intervention](ACTIVATIONS.md#is-the-projection-missing-the-direction-or-the-input-signal) adds twelve rule differences to the fit. Input uses those differences only to estimate coefficients, Basis only to select output directions and Both in both steps. Each file has the same storage cost as its Phase counterpart.
+
+Mean and Centered split opening error across the 44 check prompts into the error of task means and the error after subtracting those means. Switch compares the predicted and true change in the missing update when two instruction tokens change in twelve rule pairs. All three errors divide by the size of the corresponding original signal. Zero is perfect and one is the error of predicting zero. Gain measures the signed projection onto the true change. Off-axis measures the remaining perpendicular component. A perfect prediction has gain one and off-axis zero.
+
+Floor is the lowest possible switch error with the saved output directions, even if the required change were known. This uses the check targets only for diagnosis. Agreement and Divergence come from independent runtime replay against the local donor. Every completed replay includes an exact rollback. These measurements cannot establish task success.
+
+| File | Mean | Centered | Switch | Gain | Off-axis | Floor | Agreement of 44 | Divergence |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| plus13-phase | 0.1595 | 0.8651 | 0.9726 | 0.0467 | 0.1929 | 0.9674 | 26 | 0.2255 |
+| plus13-uniform | 0.3641 | 0.9453 | 0.9837 | 0.0258 | 0.1366 | – | 28 | 0.2609 |
+| plus13-shift | 0.1799 | 1.0176 | 0.9808 | 0.0418 | 0.2091 | – | 29 | 0.1577 |
+| plus13-shared | 0.1925 | 0.9892 | 0.9997 | 0.0006 | 0.0266 | 0.9674 | 27 | 0.2198 |
+| plus13-detail | 0.9807 | 0.8758 | 0.9730 | 0.0461 | 0.1918 | 0.9674 | 20 | 0.4406 |
+| plus13-reverse | 0.2740 | 1.3280 | 1.0634 | -0.0455 | 0.1943 | 0.9674 | 28 | 0.3519 |
+| plus13-input | 0.1595 | 0.8651 | 0.9706 | 0.0532 | 0.2137 | 0.9674 | 26 | 0.2290 |
+| plus13-basis | 0.1602 | 0.8483 | 0.3915 | 0.8111 | 0.3429 | 0.3723 | 26 | 0.2304 |
+| plus13-both | 0.1603 | 0.8482 | 0.3819 | 0.8391 | 0.3464 | 0.3723 | 26 | 0.2314 |
+| plus17-phase | 0.2930 | 0.9285 | 0.9914 | 0.0198 | 0.1486 | 0.9859 | 24 | 0.2898 |
+| plus17-uniform | 0.5159 | 0.9647 | 0.9916 | 0.0180 | 0.1376 | – | 16 | 0.3911 |
+| plus17-shift | 0.3149 | 1.0136 | 1.0091 | 0.0236 | 0.2548 | – | 24 | 0.3496 |
+| plus17-shared | 0.3106 | 0.9944 | 0.9992 | 0.0015 | 0.0365 | 0.9859 | 24 | 0.3199 |
+| plus17-detail | 0.9949 | 0.9307 | 0.9914 | 0.0183 | 0.1382 | 0.9859 | 20 | 0.3504 |
+| plus17-reverse | 0.3817 | 1.1943 | 1.0259 | -0.0167 | 0.1370 | 0.9859 | 22 | 0.3815 |
+| plus17-input | 0.2929 | 0.9287 | 0.9915 | 0.0202 | 0.1513 | 0.9859 | 24 | 0.2915 |
+| plus17-basis | 0.2915 | 0.9232 | 0.7085 | 0.5459 | 0.5438 | 0.6736 | 24 | 0.2843 |
+| plus17-both | 0.2914 | 0.9238 | 0.7101 | 0.5634 | 0.5600 | 0.6736 | 24 | 0.2834 |
+| open2-phase | 0.3219 | 0.9028 | 1.0078 | 0.1354 | 0.5178 | 0.9318 | 41 | 0.0519 |
+| open2-uniform | 0.4717 | 0.9747 | 0.9896 | 0.0377 | 0.2309 | – | 41 | 0.0537 |
+| open2-shift | 0.3681 | 1.1244 | 1.1250 | 0.0327 | 0.5745 | – | 41 | 0.0800 |
+| open2-shared | 0.3477 | 1.0047 | 1.0068 | 0.0051 | 0.1548 | 0.9318 | 42 | 0.0437 |
+| open2-detail | 1.0036 | 0.9060 | 1.0102 | 0.1302 | 0.5139 | 0.9318 | 35 | 0.1618 |
+| open2-reverse | 0.3989 | 1.2942 | 1.2545 | -0.1251 | 0.5550 | 0.9318 | 39 | 0.1272 |
+| open2-input | 0.3214 | 0.9025 | 1.0069 | 0.1384 | 0.5211 | 0.9318 | 41 | 0.0515 |
+| open2-basis | 0.3081 | 0.8965 | 0.9464 | 0.2066 | 0.5159 | 0.8747 | 41 | 0.0495 |
+| open2-both | 0.3077 | 0.8968 | 0.9471 | 0.2226 | 0.5410 | 0.8747 | 42 | 0.0487 |
+| span2-phase | 0.1790 | 0.9026 | 0.9895 | 0.0250 | 0.1687 | 0.9870 | 35 | 0.1898 |
+| span2-uniform | 0.4120 | 0.9702 | 0.9911 | 0.0189 | 0.1405 | – | 36 | 0.1750 |
+| span2-shift | 0.2023 | 0.9497 | 0.9898 | 0.0269 | 0.1811 | – | 33 | 0.2575 |
+| span2-shared | 0.1942 | 0.9958 | 0.9999 | 0.0006 | 0.0305 | 0.9870 | 34 | 0.2350 |
+| span2-detail | 0.9930 | 0.9072 | 0.9895 | 0.0245 | 0.1657 | 0.9870 | 29 | 0.3080 |
+| span2-reverse | 0.2314 | 1.2373 | 1.0377 | -0.0239 | 0.1683 | 0.9870 | 32 | 0.3162 |
+| span2-input | 0.1790 | 0.9024 | 0.9893 | 0.0254 | 0.1702 | 0.9870 | 35 | 0.1922 |
+| span2-basis | 0.1792 | 0.8905 | 0.3852 | 0.8502 | 0.3549 | 0.3764 | 34 | 0.1783 |
+| span2-both | 0.1793 | 0.8904 | 0.3848 | 0.8762 | 0.3644 | 0.3764 | 33 | 0.1817 |
+
+### What changed after removing the average instruction response?
+
+The [replication](ACTIVATIONS.md#does-the-repair-track-different-clues-under-the-same-instruction) uses 170 pairs solved by the teacher in three additional panels with the same instruction change. The last two panels use 50 different curriculum pairs without supplied work. These examples lie outside the fit. Each row compares the donor update change against the correction predicted on the same features in the smaller file. Inputs matched byte for byte on 440 prompts per block.
+
+Variation is the fraction of squared change remaining after removing the panel’s average change. The first five errors use the whole change. The last five subtract each panel mean separately for predictions and targets to isolate variation between problems. Fixed predicts the average rule change from the training pairs and always leaves all variation unexplained. Lower errors are better. These scores describe activations at one site.
+
+| File | Panel | Pairs | Variation | Fixed | Phase | Input | Basis | Both | Fixed centered | Phase centered | Input centered | Basis centered | Both centered |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| plus13 | Confirmation | 56 | 15.79% | 0.4400 | 0.9742 | 0.9737 | 0.4275 | 0.4258 | 1.0000 | 0.9891 | 0.9883 | 0.9747 | 0.9744 |
+| plus13 | Fourth | 55 | 16.12% | 0.4398 | 0.9739 | 0.9733 | 0.4268 | 0.4248 | 1.0000 | 0.9879 | 0.9864 | 0.9740 | 0.9726 |
+| plus13 | Fifth | 59 | 15.44% | 0.4370 | 0.9733 | 0.9727 | 0.4261 | 0.4239 | 1.0000 | 0.9932 | 0.9934 | 0.9832 | 0.9843 |
+| plus13 | Logic | 25 | 24.58% | 2.5623 | 0.9687 | 0.9686 | 0.9619 | 0.9616 | 1.0000 | 0.9949 | 0.9947 | 0.9950 | 0.9949 |
+| plus13 | Riddles | 25 | 83.87% | 2.0928 | 1.0002 | 1.0000 | 1.0002 | 1.0000 | 1.0000 | 0.9993 | 0.9993 | 0.9994 | 0.9994 |
+| plus17 | Confirmation | 56 | 50.54% | 0.7612 | 0.9904 | 0.9901 | 0.7313 | 0.7363 | 1.0000 | 1.0018 | 1.0013 | 0.9690 | 0.9755 |
+| plus17 | Fourth | 55 | 49.80% | 0.7556 | 0.9906 | 0.9903 | 0.7313 | 0.7349 | 1.0000 | 1.0004 | 0.9999 | 0.9712 | 0.9747 |
+| plus17 | Fifth | 59 | 48.69% | 0.7454 | 0.9907 | 0.9906 | 0.7188 | 0.7244 | 1.0000 | 1.0014 | 1.0012 | 0.9705 | 0.9765 |
+| plus17 | Logic | 25 | 16.26% | 1.4847 | 0.9536 | 0.9536 | 0.9529 | 0.9530 | 1.0000 | 0.9883 | 0.9882 | 0.9900 | 0.9903 |
+| plus17 | Riddles | 25 | 74.19% | 1.9383 | 0.9981 | 0.9981 | 0.9983 | 0.9986 | 1.0000 | 1.0014 | 1.0014 | 1.0009 | 1.0011 |
+| open2 | Confirmation | 56 | 90.46% | 1.0446 | 0.9675 | 0.9657 | 0.9237 | 0.9227 | 1.0000 | 0.9646 | 0.9631 | 0.9289 | 0.9284 |
+| open2 | Fourth | 55 | 91.75% | 1.0290 | 0.9571 | 0.9570 | 0.9098 | 0.9105 | 1.0000 | 0.9514 | 0.9511 | 0.9171 | 0.9171 |
+| open2 | Fifth | 59 | 92.55% | 1.0309 | 0.9446 | 0.9441 | 0.8995 | 0.9010 | 1.0000 | 0.9412 | 0.9409 | 0.9050 | 0.9070 |
+| open2 | Logic | 25 | 84.38% | 1.0525 | 0.9961 | 0.9964 | 0.9897 | 0.9915 | 1.0000 | 0.9967 | 0.9969 | 0.9896 | 0.9915 |
+| open2 | Riddles | 25 | 82.59% | 1.0393 | 1.0047 | 1.0055 | 1.0043 | 1.0053 | 1.0000 | 1.0038 | 1.0043 | 1.0035 | 1.0041 |
+| span2 | Confirmation | 56 | 15.19% | 0.4219 | 0.9884 | 0.9884 | 0.4217 | 0.4226 | 1.0000 | 0.9997 | 0.9997 | 1.0000 | 0.9998 |
+| span2 | Fourth | 55 | 15.48% | 0.4269 | 0.9885 | 0.9884 | 0.4266 | 0.4270 | 1.0000 | 1.0000 | 0.9998 | 0.9991 | 0.9987 |
+| span2 | Fifth | 59 | 15.61% | 0.4246 | 0.9876 | 0.9875 | 0.4237 | 0.4240 | 1.0000 | 0.9984 | 0.9983 | 0.9988 | 0.9986 |
+| span2 | Logic | 25 | 31.19% | 2.0372 | 1.0011 | 1.0013 | 0.9876 | 0.9878 | 1.0000 | 1.0022 | 1.0024 | 1.0023 | 1.0025 |
+| span2 | Riddles | 25 | 86.02% | 2.5580 | 0.9981 | 0.9983 | 0.9985 | 0.9987 | 1.0000 | 0.9987 | 0.9990 | 0.9991 | 0.9992 |
+
+### Can the fit track variation across rule switches?
+
+This [exploratory screen](ACTIVATIONS.md#can-supervision-target-the-variation-between-problems) uses the previously inspected Confirmation panel for training. Only the remaining panels appear below. The new target is the difference between each pair’s response and the average response to a change of rule. Center12 uses twelve training pairs. Center68 adds the 56 teacher successes from Confirmation. Rotate reassigns those centered targets across problems within each training group. All fits keep the original supervision and the Both objective.
+
+The first six errors measure the variation left unexplained, relative to a constant switch response. Floor is the lowest possible centered error with the output directions learned by Center68. Oracle fits sixteen directions to the test answers themselves and provides only an optimistic bound. The final columns include the average change again. The new matrices are evaluated in floating point on saved inputs. Scores below one can still leave most of the original error.
+
+| File | Panel | Pairs | Phase | Both | Center12 | Rotate12 | Center68 | Rotate68 | Floor | Oracle | Both overall | Center68 overall |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| plus13 | Fourth | 55 | 0.9879 | 0.9726 | 0.9391 | 1.0355 | 0.7774 | 1.0003 | 0.7485 | 0.4928 | 0.4248 | 0.3367 |
+| plus13 | Fifth | 59 | 0.9932 | 0.9843 | 0.9531 | 1.0247 | 0.7884 | 0.9877 | 0.7595 | 0.5080 | 0.4239 | 0.3377 |
+| plus13 | Logic | 25 | 0.9949 | 0.9949 | 0.9968 | 0.9986 | 0.9978 | 1.0098 | 0.9762 | 0.4606 | 0.9616 | 0.9710 |
+| plus13 | Riddles | 25 | 0.9993 | 0.9994 | 1.0004 | 1.0013 | 1.0000 | 1.0063 | 0.9839 | 0.1992 | 1.0000 | 0.9997 |
+| plus17 | Fourth | 55 | 1.0004 | 0.9747 | 0.9717 | 0.9977 | 0.8685 | 1.0241 | 0.8262 | 0.5153 | 0.7349 | 0.6642 |
+| plus17 | Fifth | 59 | 1.0014 | 0.9765 | 0.9735 | 0.9984 | 0.8572 | 1.0175 | 0.8159 | 0.5230 | 0.7244 | 0.6469 |
+| plus17 | Logic | 25 | 0.9883 | 0.9903 | 0.9924 | 0.9901 | 0.9935 | 1.0022 | 0.9738 | 0.3700 | 0.9530 | 0.9633 |
+| plus17 | Riddles | 25 | 1.0014 | 1.0011 | 1.0018 | 1.0027 | 1.0036 | 1.0156 | 0.9863 | 0.2567 | 0.9986 | 1.0008 |
+| open2 | Fourth | 55 | 0.9514 | 0.9171 | 0.9208 | 0.9421 | 0.8749 | 1.0089 | 0.8319 | 0.4965 | 0.9105 | 0.8703 |
+| open2 | Fifth | 59 | 0.9412 | 0.9070 | 0.9093 | 0.9478 | 0.8689 | 0.9679 | 0.8247 | 0.4840 | 0.9010 | 0.8663 |
+| open2 | Logic | 25 | 0.9967 | 0.9915 | 0.9916 | 1.0066 | 0.9859 | 1.0699 | 0.9463 | 0.3132 | 0.9915 | 0.9872 |
+| open2 | Riddles | 25 | 1.0038 | 1.0041 | 1.0033 | 1.0041 | 1.0074 | 1.0143 | 0.9895 | 0.2925 | 1.0053 | 1.0104 |
+| span2 | Fourth | 55 | 1.0000 | 0.9987 | 0.9834 | 1.0100 | 0.8764 | 0.9911 | 0.8553 | 0.5870 | 0.4270 | 0.3697 |
+| span2 | Fifth | 59 | 0.9984 | 0.9986 | 0.9818 | 1.0123 | 0.8727 | 1.0135 | 0.8529 | 0.5966 | 0.4240 | 0.3666 |
+| span2 | Logic | 25 | 1.0022 | 1.0025 | 1.0035 | 1.0042 | 1.0030 | 1.0106 | 0.9856 | 0.4703 | 0.9878 | 0.9884 |
+| span2 | Riddles | 25 | 0.9987 | 0.9992 | 0.9998 | 1.0010 | 0.9995 | 1.0024 | 0.9828 | 0.3476 | 0.9987 | 0.9991 |
+
+### Did a better representation of the rule change the answer?
+
+The [answer test](ACTIVATIONS.md#do-the-centered-repairs-change-the-answer) uses the three blocks that passed the screen. Center68 and Rotate68 use the same 368,960 bytes as Phase and Both. The change in measured error after export was below 0.001. Donor is the local model with the block restored. Removing the adapters recovered all original logits in the final replay.
+
+The teacher solved these cases with 768 tokens per turn. Here the student’s work field is closed empty. Two choices requires the correct name to beat the opposite name on both questions. Gains and losses are relative to Both. Full vocabulary requires the correct name to rank first on both questions. Margin averages the correct logit minus the opposite logit across individual prompts. This comparison uses the same two panels as the screen. It is an immediate answer diagnostic without a matched deliberation budget.
+
+| File | Panel | Intervention | Pairs | Two choices | Gains | Losses | Full vocabulary | Mean margin |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| span2 | Fourth | donor | 55 | 1 | 1 | 2 | 0 | +0.0629 |
+| span2 | Fourth | base | 55 | 3 | 2 | 1 | 1 | +0.0072 |
+| span2 | Fourth | phase | 55 | 2 | 0 | 0 | 1 | +0.0011 |
+| span2 | Fourth | both | 55 | 2 | 0 | 0 | 1 | -0.0083 |
+| span2 | Fourth | center68 | 55 | 1 | 0 | 1 | 0 | -0.0044 |
+| span2 | Fourth | rotate68 | 55 | 1 | 0 | 1 | 0 | -0.0038 |
+| span2 | Fifth | donor | 59 | 3 | 3 | 1 | 1 | -0.0216 |
+| span2 | Fifth | base | 59 | 1 | 1 | 1 | 1 | +0.0072 |
+| span2 | Fifth | phase | 59 | 2 | 1 | 0 | 1 | -0.0426 |
+| span2 | Fifth | both | 59 | 1 | 0 | 0 | 0 | -0.0363 |
+| span2 | Fifth | center68 | 59 | 1 | 1 | 1 | 1 | -0.0220 |
+| span2 | Fifth | rotate68 | 59 | 1 | 1 | 1 | 0 | -0.0272 |
+| plus13 | Fourth | donor | 55 | 3 | 2 | 2 | 1 | -0.0575 |
+| plus13 | Fourth | base | 55 | 2 | 1 | 2 | 1 | +0.0553 |
+| plus13 | Fourth | phase | 55 | 2 | 0 | 1 | 0 | +0.0173 |
+| plus13 | Fourth | both | 55 | 3 | 0 | 0 | 1 | +0.0495 |
+| plus13 | Fourth | center68 | 55 | 3 | 1 | 1 | 2 | +0.0402 |
+| plus13 | Fourth | rotate68 | 55 | 3 | 0 | 0 | 1 | +0.0430 |
+| plus13 | Fifth | donor | 59 | 2 | 2 | 1 | 1 | -0.0693 |
+| plus13 | Fifth | base | 59 | 1 | 1 | 1 | 1 | +0.0243 |
+| plus13 | Fifth | phase | 59 | 1 | 0 | 0 | 0 | +0.0110 |
+| plus13 | Fifth | both | 59 | 1 | 0 | 0 | 1 | +0.0361 |
+| plus13 | Fifth | center68 | 59 | 3 | 2 | 0 | 1 | +0.0249 |
+| plus13 | Fifth | rotate68 | 59 | 2 | 1 | 0 | 1 | +0.0219 |
+| plus17 | Fourth | donor | 55 | 3 | 3 | 1 | 1 | -0.0575 |
+| plus17 | Fourth | base | 55 | 1 | 1 | 1 | 0 | -0.0296 |
+| plus17 | Fourth | phase | 55 | 0 | 0 | 1 | 0 | -0.0159 |
+| plus17 | Fourth | both | 55 | 1 | 0 | 0 | 1 | -0.1330 |
+| plus17 | Fourth | center68 | 55 | 1 | 0 | 0 | 1 | -0.1479 |
+| plus17 | Fourth | rotate68 | 55 | 0 | 0 | 1 | 0 | -0.1572 |
+| plus17 | Fifth | donor | 59 | 2 | 2 | 1 | 1 | -0.0693 |
+| plus17 | Fifth | base | 59 | 2 | 2 | 1 | 0 | +0.0483 |
+| plus17 | Fifth | phase | 59 | 2 | 2 | 1 | 0 | +0.0387 |
+| plus17 | Fifth | both | 59 | 1 | 0 | 0 | 0 | -0.0588 |
+| plus17 | Fifth | center68 | 59 | 1 | 1 | 1 | 0 | -0.1162 |
+| plus17 | Fifth | rotate68 | 59 | 4 | 3 | 0 | 0 | -0.1001 |
+
 ### Did replacing the missing update restore complete decisions?
 
-Each reference is the same reduced model without an adapter. Back repeats it after all three tests and requires exact action records. Direct combines the two panels of the first catalog. Year requires both wordings of a case. Fresh covers unaided reasoning pairs and games. A pair needs both answers correct. The final four columns count only successes of the 120B teacher. Gains and losses compare the same problems before and after each intervention. Only completed trials appear.
+Each reference is the same reduced model without an adapter. Back, Clear and Reset repeat the original after the initial fits, the paired fit and the decomposition respectively. Each requires exact action records. Direct combines the two panels of the first catalog. Year requires both wordings of a case. Fresh covers unaided reasoning pairs and games. A pair needs both answers correct. The final four columns count only successes of the 120B teacher. Gains and losses compare the same problems before and after each intervention. Only completed trials appear.
 
 | Task | File | Capability | Cases | Base | Solved | Gains | Losses | Teacher | Kept | Missed | Shared gains | Shared losses |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -20258,18 +20478,63 @@ Each reference is the same reduced model without an adapter. Back repeats it aft
 | direct | plus13 | All readings | 48 | 2 | 2 | 0 | 0 | 33 | 2 | 31 | 0 | 0 |
 | direct | plus13-phase | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
 | direct | plus13-phase | All readings | 48 | 2 | 16 | 16 | 2 | 33 | 14 | 19 | 14 | 2 |
+| direct | plus13-uniform | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | plus13-uniform | All readings | 48 | 2 | 1 | 1 | 2 | 33 | 1 | 32 | 1 | 2 |
+| direct | plus13-shift | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | plus13-shift | All readings | 48 | 2 | 6 | 5 | 1 | 33 | 6 | 27 | 5 | 1 |
+| direct | plus13-back | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | plus13-back | All readings | 48 | 2 | 2 | 0 | 0 | 33 | 2 | 31 | 0 | 0 |
 | direct | plus17 | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
 | direct | plus17 | All readings | 48 | 1 | 1 | 0 | 0 | 33 | 1 | 32 | 0 | 0 |
 | direct | plus17-phase | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
 | direct | plus17-phase | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+| direct | plus17-uniform | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | plus17-uniform | All readings | 48 | 1 | 1 | 0 | 0 | 33 | 1 | 32 | 0 | 0 |
+| direct | plus17-shift | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | plus17-shift | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+| direct | plus17-back | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | plus17-back | All readings | 48 | 1 | 1 | 0 | 0 | 33 | 1 | 32 | 0 | 0 |
 | direct | open2 | All searches | 192 | 10 | 10 | 0 | 0 | 47 | 5 | 42 | 0 | 0 |
 | direct | open2 | All readings | 48 | 1 | 1 | 0 | 0 | 33 | 1 | 32 | 0 | 0 |
 | direct | open2-phase | All searches | 192 | 10 | 14 | 8 | 4 | 47 | 6 | 41 | 3 | 2 |
 | direct | open2-phase | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+| direct | open2-uniform | All searches | 192 | 10 | 12 | 6 | 4 | 47 | 4 | 43 | 1 | 2 |
+| direct | open2-uniform | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+| direct | open2-shift | All searches | 192 | 10 | 11 | 5 | 4 | 47 | 4 | 43 | 1 | 2 |
+| direct | open2-shift | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+| direct | open2-back | All searches | 192 | 10 | 10 | 0 | 0 | 47 | 5 | 42 | 0 | 0 |
+| direct | open2-back | All readings | 48 | 1 | 1 | 0 | 0 | 33 | 1 | 32 | 0 | 0 |
+| direct | open2-both | All searches | 192 | 10 | 11 | 4 | 3 | 47 | 5 | 42 | 1 | 1 |
+| direct | open2-both | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+| direct | open2-clear | All searches | 192 | 10 | 10 | 0 | 0 | 47 | 5 | 42 | 0 | 0 |
+| direct | open2-clear | All readings | 48 | 1 | 1 | 0 | 0 | 33 | 1 | 32 | 0 | 0 |
+| direct | open2-shared | All searches | 192 | 10 | 8 | 3 | 5 | 47 | 4 | 43 | 1 | 2 |
+| direct | open2-shared | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
 | direct | span2 | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
 | direct | span2 | All readings | 48 | 23 | 23 | 0 | 0 | 33 | 11 | 22 | 0 | 0 |
 | direct | span2-phase | All searches | 192 | 0 | 12 | 12 | 0 | 47 | 1 | 46 | 1 | 0 |
 | direct | span2-phase | All readings | 48 | 23 | 5 | 0 | 18 | 33 | 4 | 29 | 0 | 7 |
+| direct | span2-uniform | All searches | 192 | 0 | 11 | 11 | 0 | 47 | 1 | 46 | 1 | 0 |
+| direct | span2-uniform | All readings | 48 | 23 | 3 | 0 | 20 | 33 | 2 | 31 | 0 | 9 |
+| direct | span2-shift | All searches | 192 | 0 | 2 | 2 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | span2-shift | All readings | 48 | 23 | 19 | 1 | 5 | 33 | 9 | 24 | 0 | 2 |
+| direct | span2-back | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | span2-back | All readings | 48 | 23 | 23 | 0 | 0 | 33 | 11 | 22 | 0 | 0 |
+| direct | span2-both | All searches | 192 | 0 | 13 | 13 | 0 | 47 | 1 | 46 | 1 | 0 |
+| direct | span2-both | All readings | 48 | 23 | 7 | 0 | 16 | 33 | 4 | 29 | 0 | 7 |
+| direct | span2-clear | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | span2-clear | All readings | 48 | 23 | 23 | 0 | 0 | 33 | 11 | 22 | 0 | 0 |
+
+The table below compares the interventions with Phase at the same block and deployment cost. The last two columns count gains and losses on teacher successes relative to Phase.
+
+| Task | File | Capability | Cases | Phase | Solved | Gains | Losses | Teacher | Kept | Missed | Shared gains | Shared losses |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | open2-both | All searches | 192 | 14 | 11 | 1 | 4 | 47 | 5 | 42 | 1 | 2 |
+| direct | open2-both | All readings | 48 | 0 | 0 | 0 | 0 | 33 | 0 | 33 | 0 | 0 |
+| direct | open2-shared | All searches | 192 | 14 | 8 | 1 | 7 | 47 | 4 | 43 | 0 | 2 |
+| direct | open2-shared | All readings | 48 | 0 | 0 | 0 | 0 | 33 | 0 | 33 | 0 | 0 |
+| direct | span2-both | All searches | 192 | 12 | 13 | 3 | 2 | 47 | 1 | 46 | 0 | 0 |
+| direct | span2-both | All readings | 48 | 5 | 7 | 2 | 0 | 33 | 4 | 29 | 0 | 0 |
 
 On the first catalog, the 240 opening responses include requests on supplied readings. The next table follows only the searches that started with the required tool and argument. Next counts missing or incorrect second requests. Extra counts unnecessary requests after the correct sequence. Invalid end counts malformed or unfinished final answers. The final column counts tool use on the 48 supplied readings.
 
@@ -20277,23 +20542,57 @@ On the first catalog, the 240 opening responses include requests on supplied rea
 |---|---:|---:|---:|---:|---:|
 | plus13 | 0 | 123 | 0 | 0 | 117 |
 | plus13-phase | 0 | 44 | 0 | 0 | 196 |
+| plus13-uniform | 0 | 128 | 0 | 0 | 112 |
+| plus13-shift | 1 | 56 | 0 | 0 | 183 |
+| plus13-back | 0 | 123 | 0 | 0 | 117 |
 | plus17 | 0 | 171 | 0 | 65 | 4 |
 | plus17-phase | 0 | 238 | 0 | 2 | 0 |
+| plus17-uniform | 0 | 231 | 0 | 3 | 6 |
+| plus17-shift | 2 | 238 | 0 | 0 | 0 |
+| plus17-back | 0 | 171 | 0 | 65 | 4 |
 | open2 | 2 | 37 | 115 | 82 | 4 |
 | open2-phase | 1 | 1 | 64 | 174 | 0 |
+| open2-uniform | 7 | 8 | 51 | 174 | 0 |
+| open2-shift | 0 | 9 | 21 | 210 | 0 |
+| open2-back | 2 | 37 | 115 | 82 | 4 |
+| open2-both | 0 | 6 | 55 | 179 | 0 |
+| open2-clear | 2 | 37 | 115 | 82 | 4 |
+| open2-shared | 0 | 71 | 35 | 134 | 0 |
 | span2 | 0 | 4 | 0 | 0 | 236 |
 | span2-phase | 0 | 3 | 178 | 0 | 59 |
+| span2-uniform | 0 | 1 | 209 | 0 | 30 |
+| span2-shift | 0 | 1 | 66 | 0 | 173 |
+| span2-back | 0 | 4 | 0 | 0 | 236 |
+| span2-both | 0 | 8 | 157 | 0 | 75 |
+| span2-clear | 0 | 4 | 0 | 0 | 236 |
 
 | File | Correct start | Next | Extra | Invalid end | Bad citation | Wrong verdict | Complete | Reading calls |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | plus13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | plus13-phase | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plus13-uniform | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plus13-shift | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plus13-back | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | plus17 | 11 | 0 | 0 | 11 | 0 | 0 | 0 | 0 |
 | plus17-phase | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| plus17-uniform | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| plus17-shift | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plus17-back | 11 | 0 | 0 | 11 | 0 | 0 | 0 | 0 |
 | open2 | 63 | 16 | 21 | 1 | 4 | 11 | 10 | 37 |
 | open2-phase | 51 | 9 | 12 | 4 | 2 | 10 | 14 | 47 |
+| open2-uniform | 46 | 7 | 15 | 4 | 2 | 6 | 12 | 43 |
+| open2-shift | 37 | 2 | 5 | 7 | 3 | 9 | 11 | 43 |
+| open2-back | 63 | 16 | 21 | 1 | 4 | 11 | 10 | 37 |
+| open2-both | 46 | 5 | 15 | 4 | 2 | 9 | 11 | 44 |
+| open2-clear | 63 | 16 | 21 | 1 | 4 | 11 | 10 | 37 |
+| open2-shared | 35 | 2 | 9 | 4 | 3 | 9 | 8 | 42 |
 | span2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | span2-phase | 77 | 32 | 16 | 0 | 1 | 16 | 12 | 37 |
+| span2-uniform | 101 | 42 | 31 | 0 | 2 | 15 | 11 | 43 |
+| span2-shift | 15 | 5 | 7 | 0 | 0 | 1 | 2 | 9 |
+| span2-back | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| span2-both | 64 | 21 | 16 | 0 | 0 | 14 | 13 | 32 |
+| span2-clear | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Seconds cover the run’s engine calls. Buffer totals include model, cache, compute and any adapter on the GB10. These exclude process overhead and do not estimate peak resident memory. Early failures can shorten a run.
 
@@ -20301,12 +20600,29 @@ Seconds cover the run’s engine calls. Buffer totals include model, cache, comp
 |---|---|---:|---:|
 | direct | plus13 | 8.65 | 3,306.89 |
 | direct | plus13-phase | 8.27 | 3,307.24 |
+| direct | plus13-uniform | 8.99 | 3,307.24 |
+| direct | plus13-shift | 8.23 | 3,307.24 |
+| direct | plus13-back | 8.58 | 3,306.89 |
 | direct | plus17 | 11.26 | 3,306.11 |
 | direct | plus17-phase | 6.51 | 3,306.46 |
+| direct | plus17-uniform | 6.93 | 3,306.46 |
+| direct | plus17-shift | 6.90 | 3,306.46 |
+| direct | plus17-back | 11.11 | 3,306.11 |
 | direct | open2 | 25.63 | 3,434.26 |
 | direct | open2-phase | 25.48 | 3,434.61 |
+| direct | open2-uniform | 25.77 | 3,434.61 |
+| direct | open2-shift | 22.17 | 3,434.61 |
+| direct | open2-back | 25.36 | 3,434.26 |
+| direct | open2-both | 24.77 | 3,434.61 |
+| direct | open2-clear | 25.38 | 3,434.26 |
+| direct | open2-shared | 19.62 | 3,434.61 |
 | direct | span2 | 7.63 | 3,434.26 |
 | direct | span2-phase | 18.79 | 3,434.61 |
+| direct | span2-uniform | 21.30 | 3,434.61 |
+| direct | span2-shift | 12.80 | 3,434.61 |
+| direct | span2-back | 7.55 | 3,434.26 |
+| direct | span2-both | 17.76 | 3,434.61 |
+| direct | span2-clear | 7.68 | 3,434.26 |
 
 ### Which stage of generation changed the decision?
 
