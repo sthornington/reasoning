@@ -97,6 +97,15 @@ PHASE = {
         ("random", "random undo"),
     )
 }
+VOTE = {
+    f"vote-{n}-{method}": f"{label} {size}"
+    for n, size in ((24, "2.69B"), (19, "2.39B"))
+    for method, label in (
+        ("high", "Higher derivative"),
+        ("low", "Lower derivative"),
+        ("random", "Random derivative control"),
+    )
+}
 CONSENSUS = {
     f"consensus-{n}-{method}": f"{label} {size}"
     for n, size in ((24, "2.69B"), (19, "2.39B"))
@@ -157,6 +166,7 @@ ALL = {
     **PHASE,
     **SLOTS,
     **CONSENSUS,
+    **VOTE,
     **ROUTES,
     **FILES,
     **RAW,

@@ -16,12 +16,14 @@ import channel_coverage as coverage
 import channel_decision as decision
 import channel_drift
 import channel_feedback as feedback
+import channel_geometry
 import channel_joint as joint
 import channel_phase
 import channel_rounding
 import channel_slots as slots
 import channel_source as source_input
 import channel_transfer as remap
+import channel_vote as vote
 import channel_wide as wide
 import evidence_gain as eg
 import evidence_match_report
@@ -45,6 +47,15 @@ REFS = {
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    **{
+        vote.key(n, "high"): (
+            *vote.sources(n),
+            vote.key(n, "low"),
+            vote.key(n, "random"),
+            c.z.t.INTACT,
+        )
+        for n in slots.SIZES
+    },
     **{
         consensus.key(n, "agree"): (
             slots.key(n, "anchor"),
@@ -1488,6 +1499,7 @@ def reasoning():
                 *remap.ALIGNED,
                 *(slots.key(n, "anchor") for n in slots.SIZES),
                 *(consensus.key(n, "agree") for n in slots.SIZES),
+                *(vote.key(n, "high") for n in slots.SIZES),
                 *(channel_phase.key(layout, "paired") for layout in remap.TARGETS),
                 routes.TARGET,
             ):
@@ -1509,6 +1521,7 @@ def reasoning():
                         *remap.ALIGNED,
                         *(slots.key(n, "anchor") for n in slots.SIZES),
                         *(consensus.key(n, "agree") for n in slots.SIZES),
+                        *(vote.key(n, "high") for n in slots.SIZES),
                         *(
                             channel_phase.key(layout, "paired")
                             for layout in remap.TARGETS
@@ -1744,6 +1757,7 @@ def tools():
                     *m.PHASE,
                     *m.SLOTS,
                     *m.CONSENSUS,
+                    *m.VOTE,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1821,6 +1835,7 @@ def tools():
                     *m.PHASE,
                     *m.SLOTS,
                     *m.CONSENSUS,
+                    *m.VOTE,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1934,6 +1949,8 @@ def report():
         + channel_phase.report()
         + slot_report.report()
         + consensus.report()
+        + channel_geometry.report()
+        + vote.report()
         + replies()
         + levels()
         + prefixes()

@@ -61,6 +61,10 @@ def config(k, task):
         import channel_phase
 
         info = channel_phase.checked()["files"][k]
+    elif k in m.VOTE:
+        import channel_vote
+
+        info = channel_vote.checked(int(k.split("-")[1]))["files"][k]
     elif k in m.CONSENSUS:
         import channel_consensus
 
@@ -299,6 +303,10 @@ def jobs(task, files=m.FILES):
             import channel_phase
 
             source = channel_phase.DONE
+        if k in m.VOTE:
+            import channel_vote
+
+            source = channel_vote.done(int(k.split("-")[1]))
         if k in m.CONSENSUS:
             import channel_consensus
 

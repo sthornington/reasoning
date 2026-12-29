@@ -216,12 +216,14 @@ def order_followups(early_layouts, trimmed):
     import channel_decision
     import channel_drift
     import channel_feedback
+    import channel_geometry
     import channel_joint
     import channel_phase
     import channel_policy
     import channel_slots
     import channel_source
     import channel_transfer
+    import channel_vote
     import channel_wide
     import choice_response
     import command_margin
@@ -1599,8 +1601,12 @@ def order_followups(early_layouts, trimmed):
                                                         (
                                                             channel_slots.key(19, "anchor"),
                                                             channel_consensus.key(24, "agree"),
-                                                            channel_consensus.key(19, "agree"),
                                                         ),
+                                                    )
+                                                    yield channel_geometry.job()
+                                                    yield from capacity_live.jobs(
+                                                        "fresh",
+                                                        (channel_consensus.key(19, "agree"),),
                                                     )
                                                     # Compare physical instruction gates with the clue readout test.
                                                     yield rule_signed.job()
@@ -1608,6 +1614,15 @@ def order_followups(early_layouts, trimmed):
                                                         yield rule_direct.job(name)
                                                         yield rule_structure.job(name, 24)
                                                         yield rule_rewrite.job(name, 24)
+                                                    for n in channel_slots.SIZES:
+                                                        yield channel_vote.job(n)
+                                                        yield from capacity_live.jobs(
+                                                            "direct",
+                                                            [
+                                                                channel_vote.key(n, method)
+                                                                for method in channel_vote.METHODS
+                                                            ],
+                                                        )
                                                     yield from capacity_live.jobs(
                                                         "fresh",
                                                         [
@@ -1621,6 +1636,9 @@ def order_followups(early_layouts, trimmed):
                                                             k for k in capacity_mix.CONSENSUS
                                                             if not k.endswith("-agree")
                                                         ],
+                                                    )
+                                                    yield from capacity_live.jobs(
+                                                        "fresh", capacity_mix.VOTE
                                                     )
                                                     yield from capacity_live.jobs(
                                                         "fresh", capacity_mix.PHASE
@@ -1709,6 +1727,7 @@ def order_followups(early_layouts, trimmed):
                                                         *capacity_mix.PHASE,
                                                         *capacity_mix.SLOTS,
                                                         *capacity_mix.CONSENSUS,
+                                                        *capacity_mix.VOTE,
                                                     ),
                                                 )
                                             # Test the complete edit history against the
