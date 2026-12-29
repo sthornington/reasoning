@@ -212,9 +212,11 @@ def report():
     import rule_end
     import rule_persistence
     import rule_pool
+    import rule_quartet
     import rule_signed
     import rule_stage
     import rule_strength_report
+    import timed_report
 
     if not m.DONE.exists():
         return []
@@ -246,6 +248,8 @@ def report():
         *rule_strength_report.report(),
         *rule_end.report(),
         *rule_confirm.report(),
+        *rule_quartet.report(),
+        *timed_report.report(),
         *rule_stage.report(),
         *rule_pool.report(),
     ]

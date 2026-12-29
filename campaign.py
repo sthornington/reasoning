@@ -328,6 +328,7 @@ def order_followups(early_layouts, trimmed):
     import restore_web
     import rule_baseline
     import rule_blend
+    import rule_center
     import rule_choice
     import rule_confirm
     import rule_cross
@@ -343,6 +344,7 @@ def order_followups(early_layouts, trimmed):
     import rule_pool
     import rule_product
     import rule_protect
+    import rule_quartet
     import rule_rank
     import rule_repair
     import rule_reuse
@@ -355,6 +357,7 @@ def order_followups(early_layouts, trimmed):
     import rule_structure
     import rule_subset
     import rule_switch
+    import rule_timed
     import rule_trace
     import rule_transplant
     import rule_work
@@ -1204,6 +1207,7 @@ def order_followups(early_layouts, trimmed):
                                 or model in rule_switch.BLEND
                                 or model in rule_switch.FACTORS
                                 or model in rule_switch.REFITS
+                                or model in rule_switch.CENTER
                             }
                             yield from rotations[:3]
                             for name in rule_edits:
@@ -1647,6 +1651,14 @@ def order_followups(early_layouts, trimmed):
                                                             + [channel_vote.key(n, method) for method in channel_vote.METHODS]
                                                         )
                                                     yield rule_end.job()
+                                                    yield rule_center.job()
+                                                    for name in rule_switch.CENTER:
+                                                        yield rule_direct.job(name)
+                                                    yield rule_quartet.prepare()
+                                                    for name in rule_quartet.FILES[:-1]:
+                                                        yield rule_quartet.job(name, 24)
+                                                    yield rule_timed.prepare()
+                                                    yield rule_timed.job()
                                                     yield rule_confirm.job("teacher", 768)
                                                     for name in rule_confirm.FILES[:-1]:
                                                         yield rule_confirm.job(name, 768)
@@ -1691,6 +1703,13 @@ def order_followups(early_layouts, trimmed):
                                                         yield from capacity_live.jobs(
                                                             check, capacity_mix.COVERAGE
                                                         )
+                                                    for name in rule_switch.CENTER:
+                                                        yield from state_tools.jobs("direct", (name,))
+                                                        yield independent.pop("independent-direct-" + name)
+                                                        yield later[name]
+                                                    yield rule_quartet.job("teacher", 768)
+                                                    for name in rule_quartet.FILES[:-1]:
+                                                        yield rule_quartet.job(name, 768)
                                                     yield from rule_structure.repeat()
                                                     for name in rule_switch.REFITS:
                                                         yield rule_structure.job(
@@ -1867,7 +1886,7 @@ def order_followups(early_layouts, trimmed):
                                 "deliberating",
                                 [k for k in capacity_mix.ALL if k not in history],
                             )
-                            for name in (*rule_switch.FACTORS, *rule_switch.REFITS):
+                            for name in (*rule_switch.FACTORS, *rule_switch.REFITS, *rule_switch.CENTER):
                                 yield rule_switch.trial(name)
                             yield from layer_reserve.jobs(rule_switch.PHYSICAL)
                             yield from work_repeat.trials(rule_switch.PHYSICAL)
@@ -2173,6 +2192,7 @@ def order_followups(early_layouts, trimmed):
                                 | trajectory_cut.INVARIANT_RULE
                                 | trajectory_cut.SIGNED_RULE
                                 | trajectory_cut.STRENGTH_RULE
+                                | trajectory_cut.CENTER_RULE
                             )
                             and not (
                                 trajectory_cut.role(model)[0] == 24

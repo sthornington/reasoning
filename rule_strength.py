@@ -65,7 +65,7 @@ def scaled(buf, factor):
     return out.reshape(buf.shape)
 
 
-def export(gg, cfg, channels, key):
+def export(gg, cfg, channels, key, *, packed=None):
     import numpy as np
 
     path = t.path(key)
@@ -79,9 +79,17 @@ def export(gg, cfg, channels, key):
     shutil.copyfile(src, temp)
     changed = {}
     with temp.open("r+b") as out:
-        for i in channels:
+        if packed is not None and (
+            packed.shape != (len(channels), stride) or packed.dtype != np.uint8
+        ):
+            raise ValueError("Incorrect Q4_K rows")
+        for j, i in enumerate(channels):
             offset = up.data_offset + i * stride
-            block = scaled(source.data[offset : offset + stride], FACTORS[key])
+            block = (
+                scaled(source.data[offset : offset + stride], FACTORS[key])
+                if packed is None
+                else packed[j]
+            )
             changed[offset] = block
             out.seek(offset)
             out.write(block.tobytes())

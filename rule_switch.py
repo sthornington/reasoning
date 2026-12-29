@@ -57,7 +57,8 @@ INVARIANT = {f"track-24-{key}": label for key, label in cp.t.INVARIANT_RULE.item
 SIGNED = {f"track-24-{key}": label for key, label in cp.t.SIGNED_RULE.items()}
 STRENGTH = {f"track-24-{key}": label for key, label in cp.t.STRENGTH_RULE.items()}
 REFITS = {**INVARIANT, **SIGNED, **STRENGTH}
-PHYSICAL = {**PRODUCT, **FACTORS, **REFITS}
+CENTER = {f"track-24-{key}": label for key, label in cp.t.CENTER_RULE.items()}
+PHYSICAL = {**PRODUCT, **FACTORS, **REFITS, **CENTER}
 MODELS = {
     "teacher": "120B teacher",
     INTACT: "Intact",

@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+One loaded 2.69B model solved 22 of 72 new logic pairs, up from ten. We doubled the contribution of 24 channels while the model chose its first token and immediately restored them. On that panel it gained twelve pairs and lost none. It still failed all 24 tool requests and 48 riddles in separate short tests.
+
+The [single-model timing experiment](INQUIRY.md#can-one-loaded-model-reproduce-the-timing-gain) shows a specific gain in rule following. It does not establish that the student conserves the 120B teacher’s reasoning. The same timing rule applied to all 732 prompts.
+
 The 24 edited channels predicted the direction of a score change on 283 of 285 comparisons. On a separate set of puzzles, doubling their contribution increased correct choices among four names from nine to ten pairs out of 48. We can predict how a score will move much more reliably than whether the answer will be right.
 
 The [four-name experiment](INQUIRY.md#what-happens-when-all-four-names-compete) also checks complete replies. The change in scores alone is insufficient to establish a reasoning gain.
@@ -690,6 +694,14 @@ The [measurements after reloading](reports/cognition.md#can-paired-decisions-gui
 | 2.39B random | 7 | 0 | 25 |
 
 The higher-ranked 2.39B edit kept all nine original pairs and all 27 original teacher readings. Its one extra pair and one extra reading are weak evidence. It completed zero searches even though it preferred both teacher tokens in seven of twelve database or web pairs. At 2.69B the higher-ranked edit lost three token pairs and gained one. Its three teacher searches were a subset of the ten original successes. None of the six new files passed any of the six paired logic choices. We have no evidence of conservation from this ranking.
+
+### What did the student choose when it could give any answer?
+
+**Every one of the eight files gave a verdict on all 24 prompts that needed a database or web request.** The [free reply comparison](reports/cognition.md#do-the-teacher-token-choices-survive-a-free-reply) uses the same 60 held-out prompts as the two-token comparison. The two verbs differed on the first token. The diagnostic never compared them to the verdict tokens. All the apparent command choices disappeared under free generation. This failure concerns the 24 matched prompts. It does not imply that none of these files can search on other catalogs.
+
+On the 2.39B higher-ranked file, only two of the ten pairs that passed the token comparison produced both complete replies. One more pair passed only in free generation. At 2.69B the higher-ranked file kept five complete pairs, the same count as the sorted file.
+
+On a separate set of 144 initial actions, the 2.69B higher-ranked replay differed from the original multi-turn run on three parsed arguments. The lower-ranked replay differed on five arguments and four action types. None of these differences arose from reply length alone. We cannot assume a replay recreates the exact earlier trajectory.
 
 ### Did optimizing channel interactions help at the same size?
 
@@ -1907,7 +1919,53 @@ All entries require both questions correct out of 48 pairs. The last column scor
 
 Including all three wordings, the doubled file retained eight of 69 teacher pairs on the first panel, gaining five and losing five. On the second it retained 15 of 59, gaining eight and losing five. The respective net intervals were −9 to +11 and −6 to +12. Students had 24 tokens per question and the teacher had 768. Neither comparison establishes a gain.
 
+On the [reserved panel](reports/cognition.md#does-the-signed-gate-help-on-previously-unseen-name-groups), the signed file and the original refit each solved 12 of 72 pairs at 24 tokens. The signed file gained three and lost three against the refit. Doubling then gained six and lost three against the signed file, reaching 15. The net change had an interval from −4 to +11. Halving kept six pairs and adding the opposite instruction signal solved zero. These counts include every pair, regardless of teacher performance.
+
 An [exploratory calculation](reports/cognition.md#do-the-same-channels-respond-to-the-combination-of-rule-and-clues) used four prompts per set. Changing either the rule or the clues swaps the winner. Changing both restores it. We aligned the scores by name, added the original and double-change scores and subtracted the other two. With the original signed file, the right name then led under all four conditions in 18, 21 and 12 of 24 sets across the three panels. The uncombined scores achieved this in zero, two and zero sets. This calculation uses the candidates and multiple prompts. It suggests a signal worth studying inside the model. It earns no credit for independent reasoning.
+
+### Did the extra signal help the first token or the rest of the answer?
+
+**It helped most at the first token.** We kept that token, including mistakes, and asked either file to finish the reply with the remaining 23 tokens. Neither file received a correct prefix or a list of possible answers. The [crossed runs](reports/cognition.md#does-the-signal-that-starts-the-reply-also-finish-it) compare the exact same first choice with two different continuations. All counts below require two complete, correct replies.
+
+| Panel | Signed throughout | Signed then double | Double throughout | Double then signed | Change from double throughout |
+|---|---:|---:|---:|---:|---:|
+| Development /72 | 8 | 3 | 8 | 16 | +8 |
+| Second /72 | 14 | 9 | 16 | 24 | +8 |
+| Reserved /72 | 12 | 10 | 14 | 17 | +3 |
+
+Using the stronger signal only at the first choice gained 19 pairs and lost zero against the resumed double controls. Some replays changed. We checked the two replies in each pair for the same outcome category in the earlier full run, the new full run and the same-file resumption. Categories were exact, correct beginning with extra text, other wrong or timeout. Among the 205 stable pairs out of 216, the switch gained 18 and lost zero. Compared with the earliest uninterrupted double runs on all pairs, the switch gained 21 and lost three. The former reserved panel informed the subsequent work.
+
+### Can the change fit in one set of weights?
+
+The [new weight test](reports/cognition.md#can-a-single-up-projection-recover-the-clue-contrast) used 1,632 matched training prompts and protected the response after the first name token. Four descendants of the signed file changed only 24 rows apiece. Every file still contains 2,692,905,984 parameters in 1,572,387,744 bytes. We scored them on 144 new prompts with a 24-token allowance. The four names appeared together in none of the earlier test groups or training groups. Each prompt was asked independently.
+
+| File | Correct /144 | Invalid /144 | Pairs /72 |
+|---|---:|---:|---:|
+| Original signed | 69 | 1 | 10 |
+| Direct doubling | 75 | 17 | 17 |
+| Fitted contrast | 76 | 3 | 19 |
+| Fitted sum | 62 | 0 | 4 |
+| Fitted doubling | 79 | 0 | 20 |
+| Contrast without protection after the first token | 75 | 7 | 17 |
+
+The fitted contrast gained eleven pairs and lost two against the signed file. Its net gain had a 95% interval from +2 to +16 pairs. It clearly outperformed adding the opposite responses. Against fitted doubling it gained two and lost three, with an interval from −7 to +4. These results do not establish an advantage from using opposite clues. Protecting the token after the first choice reduced the measured change there from 2.526 to 0.525 on training inputs and cut invalid answers from seven to three on new problems. The net gain of two pairs had an interval from −2 to +7.
+
+### Can one loaded model reproduce the timing gain?
+
+**Yes, on these short logic tasks.** A [local llama.cpp runner](reports/cognition.md#can-one-model-change-the-gain-at-the-first-token) loads only the signed model. It changes two scale fields in each quantization block of the 24 edited rows for prompt processing. It restores them before predicting the second token. No task selector or answer choices are supplied. The two other timing controls amplify the signal throughout the response or only after the first choice.
+
+| Panel | Original | Double throughout | Later only | First only | First only gained / lost against original |
+|---|---:|---:|---:|---:|---:|
+| Development | 8 | 8 | 3 | 16 | 9 / 1 |
+| Second | 14 | 15 | 8 | 24 | 10 / 0 |
+| Third | 12 | 14 | 10 | 17 | 6 / 1 |
+| Fourth, new | 10 | 17 | 9 | 22 | 12 / 0 |
+
+Every cell counts pairs out of 72 requiring two exact replies at 24 tokens each. On the fourth panel the 95% interval for the net gain against the original was +5 to +19 pairs, resampling the twelve underlying families. Against constant doubling the switch gained five and lost none, with an interval of zero to +14. Different batching can change the exact answers. All comparisons in this table use the same runner and batch size. The earlier static fits used the server.
+
+Across the first three panels the switch also lost two original successes. On other short prompts it solved 29 of 48 logic questions, up from 25, and zero of 48 riddles. It matched ten of twelve reference verdicts and none of the 24 complete tool requests. Fifty of the new logic pairs still failed. The long-budget teacher comparisons are separate.
+
+The model has 2,692,905,984 parameters and occupies 1,572,387,744 bytes. The switch uses 83,072 bytes of host state. CUDA model, compute and cache buffers totaled 2,384.05 MiB. On the GB10 the first-only run took 11.698 seconds for 732 prompts including 17.12 milliseconds to switch the rows. The original took 11.548 seconds. The runs produced 1,964 and 1,972 tokens respectively. This single measurement excludes loading and detokenization. A final replay after restoring the weights reproduced every baseline token.
 
 ### When does the student stop looking for evidence?
 

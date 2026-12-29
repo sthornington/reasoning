@@ -47,6 +47,22 @@ def compare(margins, correct, answers, targets):
     ]
 
 
+def compare_actions(data, replayed, original):
+    if len(replayed) != len(original) or len(data) < len(original):
+        raise ValueError("Missing action")
+    counts = [0, 0, 0, 0]
+    for (text, n, done), doc, (_, _, same) in zip(
+        data[: len(original)], original, replayed, strict=True
+    ):
+        kind, key = replay.g.e.parse(text, done, replay.g.book)
+        old, argument, length = doc["actions"][0]
+        index = 3 if kind != old else 2 if key != argument else 1 if n != length else 0
+        if same != (index == 0):
+            raise ValueError("Mismatch in first-action verification")
+        counts[index] += 1
+    return counts
+
+
 def report():
     rows = []
     for n in vote.slots.SIZES:
@@ -63,16 +79,22 @@ def report():
             counts = compare(
                 scores[k], exact[1], doc["data"][-60:], replay.lessons.examples()[1]
             )
-            rows.append(row(vote.m.ALL[k], *counts, sum(x[-1] for x in records)))
+            _, previous = replay.c.checked(k, "direct")
+            changes = compare_actions(doc["data"], records, previous["second"]["rows"])
+            verdicts = sum(
+                replay.g.e.parse(text, done, replay.g.book)[0] == "answer"
+                for text, _, done in doc["data"][-48:-24]
+            )
+            rows.append(row(vote.m.ALL[k], *counts, verdicts, *changes))
     if not rows:
         return []
     return [
         "### Do the teacher token choices survive a free reply?",
         "",
-        "The [matched replay](ACTIVATIONS.md#which-teacher-choices-survive-a-free-reply) compares the same 30 pairs. Token uses the first differing answer token against one rival. Full requires both complete replies to match the reference at 24 tokens each without any answer prefix. The next five command columns restrict the test to the twelve database and web pairs. Verbs requires both replies to finish with the correct first word, even if their arguments are wrong. Repeated counts identical first parsed actions on the separate catalog, including length.",
+        "The [matched replay](ACTIVATIONS.md#which-teacher-choices-survive-a-free-reply) compares the same 30 pairs. Token uses the first differing answer token against one rival. Full requires both complete replies to match the reference at 24 tokens each without any answer prefix. The next five command columns restrict the test to the twelve database and web pairs. Verbs requires both replies to finish with the correct first word, even if their arguments are wrong. Verdicts counts individual commands that instead received a parsed answer. Repeated counts identical first parsed actions on the separate catalog, including length. The other three columns classify changes in length alone, parsed argument, or action type. Different malformed strings that the parser treated identically can still match.",
         "",
-        "| File | Token | Full | Both | Token only | Full only | Command token | Verbs | Verbs and token | Full commands | Full commands and token | Repeated /144 |",
-        "|---|" + "---:|" * 11,
+        "| File | Token | Full | Both | Token only | Full only | Command token | Verbs | Verbs and token | Full commands | Full commands and token | Verdicts /24 | Repeated /144 | Length | Argument | Type |",
+        "|---|" + "---:|" * 15,
         *rows,
         "",
     ]

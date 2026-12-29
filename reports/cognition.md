@@ -15747,6 +15747,9 @@ The 72 pairs per panel below include all three wordings. Gains and losses are re
 | Replication | 24 | Signed | 13 | 59 | 12 | 0 | 0 | +0 to +0 |
 | Replication | 24 | Double | 16 | 59 | 15 | 8 | 5 | -6 to +12 |
 | Replication | 24 | Half | 8 | 59 | 7 | 0 | 5 | -10 to +0 |
+| Confirmation | 24 | Signed | 12 | Pending | – | 0 | 0 | +0 to +0 |
+| Confirmation | 24 | Double | 15 | Pending | – | 6 | 3 | -4 to +11 |
+| Confirmation | 24 | Half | 6 | Pending | – | 0 | 6 | -11 to -1 |
 
 ### Do the same channels respond to the combination of rule and clues?
 
@@ -15766,6 +15769,160 @@ The [exploratory contrast](ACTIVATIONS.md#does-the-clue-signal-depend-on-the-int
 | Confirmation | Removed | 0 | 5 | 0 | 6 | 0 | 3 |
 | Confirmation | Signed | 9 | 13 | 7 | 24 | 0 | 12 |
 | Confirmation | Double | 10 | 13 | 19 | 26 | 1 | 13 |
+
+### Does the signal that starts the reply also finish it?
+
+The [first-token test](ACTIVATIONS.md#does-amplification-help-the-first-token-and-hurt-the-rest) preserves the model’s original first token, then generates up to 23 more. Repeated counts identical text, length and completion status in the original and new full runs. Self counts identical token sequences when the same file resumes. Native counts pairs in the new full run. Right, Extra and Timeout count individual replies. Extra starts with the right name but fails exact matching. Changes use the resumed same-file control.
+
+| Panel | First | Finish | Repeated /144 | Self /144 | Native /72 | Right | Extra | Timeout | Pairs /72 | Gain | Loss |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Development | Signed | Signed | 141 | 144 | 8 | 67 | 0 | 0 | 8 | 0 | 0 |
+| Development | Signed | Double | 141 | 144 | 8 | 59 | 6 | 2 | 3 | 0 | 5 |
+| Development | Double | Double | 137 | 143 | 8 | 62 | 9 | 4 | 8 | 0 | 0 |
+| Development | Double | Signed | 137 | 143 | 8 | 76 | 0 | 0 | 16 | 8 | 0 |
+| Replication | Signed | Signed | 139 | 144 | 14 | 73 | 0 | 0 | 14 | 0 | 0 |
+| Replication | Signed | Double | 139 | 144 | 14 | 59 | 11 | 7 | 9 | 0 | 5 |
+| Replication | Double | Double | 138 | 136 | 15 | 72 | 11 | 7 | 16 | 0 | 0 |
+| Replication | Double | Signed | 138 | 136 | 15 | 88 | 0 | 0 | 24 | 8 | 0 |
+| Confirmation | Signed | Signed | 142 | 144 | 12 | 72 | 0 | 0 | 12 | 0 | 0 |
+| Confirmation | Signed | Double | 142 | 144 | 12 | 64 | 6 | 2 | 10 | 0 | 2 |
+| Confirmation | Double | Double | 140 | 140 | 14 | 73 | 6 | 1 | 14 | 0 | 0 |
+| Confirmation | Double | Signed | 140 | 140 | 14 | 81 | 0 | 0 | 17 | 3 | 0 |
+
+Each interval resamples the twelve underlying puzzle families and compares with the same-file resumption. Stable restricts to pairs with the same outcome category on both questions in the original run, native replay and same-file resumption. These categories distinguish exact, extra text, other wrong and timeout. The final columns compare with each uninterrupted baseline on all pairs.
+
+| Panel | First | Finish | 95% interval | Stable /72 | Stable gain | Stable loss | Original gain | Original loss | Native gain | Native loss |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Development | Signed | Double | -11 to +0 | 71 | 0 | 5 | 0 | 5 | 0 | 5 |
+| Development | Double | Signed | +2 to +16 | 67 | 7 | 0 | 9 | 1 | 8 | 0 |
+| Replication | Signed | Double | -10 to +0 | 71 | 0 | 5 | 1 | 5 | 0 | 5 |
+| Replication | Double | Signed | +2 to +15 | 68 | 8 | 0 | 9 | 1 | 9 | 0 |
+| Confirmation | Signed | Double | -6 to +0 | 71 | 0 | 2 | 0 | 2 | 0 | 2 |
+| Confirmation | Double | Signed | +0 to +8 | 70 | 3 | 0 | 3 | 1 | 3 | 0 |
+
+### Does the signed gate help on previously unseen name groups?
+
+The [confirmation panel](ACTIVATIONS.md#can-a-signed-gate-remove-the-interference-under-three-true-statements) uses twelve new groups of four names. Each has two instructions and two clue polarities under three forms. Gains and losses compare each file with the previous combined refit at the same budget. A pair needs both instructions and a set needs all four answers in a form. Shared requires success under all three forms.
+
+| Tokens | Model | Right /144 | Gain | Loss | Pairs /72 | Gain | Loss | Sets /36 | Gain | Loss | Shared pairs /24 | Shared sets /12 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Four fitted projections | 58 | 16 | 20 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Refit both factors | 62 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Subtract three gate | 73 | 19 | 8 | 12 | 3 | 3 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Add three gate | 28 | 4 | 38 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Double clue signal | 74 | 23 | 11 | 15 | 6 | 3 | 2 | 2 | 0 | 1 | 0 |
+| 24 | Half clue signal | 64 | 19 | 17 | 6 | 3 | 9 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Intact | 57 | 20 | 25 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
+
+Compare students against the teacher on the same successful questions and pairs at the same token limit. Extra answers are student successes outside the teacher’s correct answers. Gains and losses count only teacher successes.
+
+| Tokens | Model | Form | Teacher answers | Kept | Lost | Extra | Teacher pairs | Kept | Teacher sets | Kept | Answer gain | Answer loss | Pair gain | Pair loss |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+
+Batched inference excludes loading. Memory covers student server buffers.
+
+| Tokens | Model | Generated tokens | Incomplete | Seconds | MiB |
+|---:|---|---:|---:|---:|---:|
+| 24 | Four fitted projections | 321 | 0 | 2.4 | 3,407.9 |
+| 24 | Refit both factors | 321 | 0 | 2.3 | 3,407.9 |
+| 24 | Subtract three gate | 323 | 0 | 2.4 | 3,407.9 |
+| 24 | Add three gate | 322 | 0 | 2.3 | 3,407.9 |
+| 24 | Double clue signal | 402 | 1 | 3.0 | 3,407.9 |
+| 24 | Half clue signal | 323 | 0 | 2.3 | 3,407.9 |
+| 24 | Intact | 327 | 0 | 2.6 | 3,689.8 |
+
+### Can a single up projection recover the clue contrast?
+
+The [single-prompt edit](ACTIVATIONS.md#can-one-pass-recover-the-signal-shared-by-opposite-changes) changes only 24 rows of the signed file. Each deployment has 2,692,905,984 parameters and 1,572,387,744 bytes. Changes and errors are root mean squares on training inputs. Each file has its own target. After first measures the change at the first correct name token. Anchors measures the change on the 216 protected positions.
+
+| File | Weight change | Before | Fitted | Packed | After first | Anchors |
+|---|---:|---:|---:|---:|---:|---:|
+| Paired contrast | 0.032931 | 3.5128 | 2.1058 | 2.1546 | 0.52504 | 0.41363 |
+| Paired mean | 0.032928 | 3.5107 | 2.0509 | 2.0575 | 0.32648 | 0.21896 |
+| Fit doubling | 0.026068 | 3.4916 | 0.65104 | 0.8301 | 0.55506 | 0.51777 |
+| Contrast without prefix protection | 0.038064 | 3.5128 | 2.0159 | 2.1014 | 2.5256 | 0.55492 |
+
+The new 144 questions use twelve groups of names. Invalid includes timeouts and replies outside the four names. The first gains and losses compare with the signed file on all 72 pairs. Intervals resample the twelve families. Teacher comparisons use exactly the same token budget and the last two changes use only pairs solved by the teacher. Time excludes loading. Memory covers server buffers.
+
+| Tokens | File | Right | Invalid | Pairs | Gain | Loss | 95% interval | Teacher kept | Teacher missed | Teacher gain | Teacher loss | Seconds | MiB |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | Subtract three gate | 69 | 1 | 10 | 0 | 0 | +0 to +0 | – | – | – | – | 2.5 | 3,407.9 |
+| 24 | Double clue signal | 75 | 17 | 17 | 8 | 1 | +0 to +15 | – | – | – | – | 3.5 | 3,407.9 |
+| 24 | Paired contrast | 76 | 3 | 19 | 11 | 2 | +2 to +16 | – | – | – | – | 3.0 | 3,407.9 |
+| 24 | Paired mean | 62 | 0 | 4 | 1 | 7 | -11 to -1 | – | – | – | – | 2.4 | 3,407.9 |
+| 24 | Fit doubling | 79 | 0 | 20 | 10 | 0 | +4 to +17 | – | – | – | – | 2.4 | 3,407.9 |
+| 24 | Contrast without prefix protection | 75 | 7 | 17 | 10 | 3 | +2 to +12 | – | – | – | – | 2.9 | 3,407.9 |
+| 24 | Four fitted projections | 50 | 0 | 0 | 0 | 10 | -16 to -5 | – | – | – | – | 2.3 | 3,407.9 |
+| 24 | Intact | 52 | 0 | 1 | 1 | 10 | -15 to -4 | – | – | – | – | 2.6 | 3,689.8 |
+
+The paired contrast competes with each matched control on the same 72 pairs. The intervals describe the net gain over each file.
+
+| Budget | Reference | Shared | Gained | Lost | Net 95% interval |
+|---:|---|---:|---:|---:|---:|
+| 24 | Double clue signal | 14 | 5 | 3 | -5 to +10 |
+| 24 | Paired mean | 2 | 17 | 2 | +5 to +25 |
+| 24 | Fit doubling | 17 | 2 | 3 | -7 to +4 |
+| 24 | Contrast without prefix protection | 16 | 3 | 1 | -2 to +7 |
+
+### Can one model change the gain at the first token?
+
+The [timed intervention](ACTIVATIONS.md#can-one-model-amplify-just-the-first-choice) used one file with 2,692,905,984 parameters and 1,572,387,744 bytes. All modes ran in one process. First only doubles 24 clue rows for prompt processing and restores the original before the next prediction. Later only reverses this schedule. The first tokens matched the corresponding constant run exactly. Resetting the file in memory reproduced every original token.
+
+Each of the four panels has 144 questions in 72 pairs. The fourth panel was reserved for this new test. Right requires an exact answer. Extra counts a completed reply with the right beginning and extra text. Teacher counts compare only with the 120B teacher at the same 24-token limit when available.
+
+| Panel | Timing | Right | Extra | Timeout | Pairs | Teacher kept | Teacher missed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Development | Original | 67 | 0 | 0 | 8 | 1 | 4 |
+| Development | Double | 62 | 9 | 4 | 8 | 1 | 4 |
+| Development | First only | 76 | 0 | 0 | 16 | 2 | 3 |
+| Development | Later only | 59 | 6 | 3 | 3 | 0 | 5 |
+| Replication | Original | 73 | 0 | 0 | 14 | 1 | 2 |
+| Replication | Double | 71 | 11 | 8 | 15 | 1 | 2 |
+| Replication | First only | 88 | 0 | 0 | 24 | 2 | 1 |
+| Replication | Later only | 58 | 11 | 9 | 8 | 1 | 2 |
+| Confirmation | Original | 72 | 0 | 0 | 12 | – | – |
+| Confirmation | Double | 73 | 7 | 0 | 14 | – | – |
+| Confirmation | First only | 81 | 0 | 0 | 17 | – | – |
+| Confirmation | Later only | 64 | 7 | 1 | 10 | – | – |
+| Fourth | Original | 70 | 0 | 0 | 10 | – | – |
+| Fourth | Double | 75 | 6 | 6 | 17 | – | – |
+| Fourth | First only | 84 | 0 | 0 | 22 | – | – |
+| Fourth | Later only | 64 | 5 | 4 | 9 | – | – |
+
+Gains and losses for First only against each alternative count whole pairs. Intervals resample the twelve name groups per panel.
+
+| Panel | Reference | Gained | Lost | Net 95% interval |
+|---|---|---:|---:|---:|
+| Development | Original | 9 | 1 | +0 to +19 |
+| Development | Double | 8 | 0 | +2 to +16 |
+| Development | Later only | 13 | 0 | +4 to +24 |
+| Replication | Original | 10 | 0 | +4 to +17 |
+| Replication | Double | 9 | 0 | +3 to +16 |
+| Replication | Later only | 16 | 0 | +8 to +24 |
+| Confirmation | Original | 6 | 1 | +0 to +12 |
+| Confirmation | Double | 3 | 0 | +0 to +8 |
+| Confirmation | Later only | 8 | 1 | +1 to +14 |
+| Fourth | Original | 12 | 0 | +5 to +19 |
+| Fourth | Double | 5 | 0 | +0 to +14 |
+| Fourth | Later only | 13 | 0 | +5 to +22 |
+
+Individual short answers on the earlier rule tests and the 60 teacher checks use the same schedule without a task selector. Requests require the entire reference command. Other covers logic and letter tasks. These are single replies.
+
+| Timing | Logic /48 | Riddles /48 | Verdict /12 | Requests /24 | Other /24 |
+|---|---:|---:|---:|---:|---:|
+| Original | 25 | 0 | 10 | 0 | 8 |
+| Double | 26 | 0 | 10 | 0 | 7 |
+| First only | 29 | 0 | 10 | 0 | 9 |
+| Later only | 23 | 0 | 10 | 0 | 7 |
+
+Each timing covers 732 prompts after warmup in batches of twelve. Durations include greedy selection, cache clearing and changing the rows. They exclude loading, detokenization and verification. The switching time is included in the total. The fixed run order and variable length make these single timings descriptive. CUDA buffers total 2,384.05 MiB. Extra bytes count the host structure that holds both sets of rows and indices.
+
+| Timing | Tokens | Seconds | Switching ms | Extra bytes |
+|---|---:|---:|---:|---:|
+| Original | 1972 | 11.548 | 0.00 | 83072 |
+| Double | 2716 | 17.434 | 0.12 | 83072 |
+| First only | 1964 | 11.698 | 17.12 | 83072 |
+| Later only | 2661 | 16.965 | 17.05 | 83072 |
 
 ### Which stage of generation changed the decision?
 
@@ -17626,6 +17783,21 @@ At 24 tokens per turn, the 120B teacher completed 47 of 192 searches, 14 of 96 o
 | Higher derivative 2.39B | Lower derivative 2.39B | Reading | 22 | 6 | 0 | 5 |
 | Higher derivative 2.39B | Random derivative control 2.39B | Search | 0 | 0 | 0 | 47 |
 | Higher derivative 2.39B | Random derivative control 2.39B | Reading | 25 | 3 | 0 | 5 |
+
+### Do the teacher token choices survive a free reply?
+
+The [matched replay](ACTIVATIONS.md#which-teacher-choices-survive-a-free-reply) compares the same 30 pairs. Token uses the first differing answer token against one rival. Full requires both complete replies to match the reference at 24 tokens each without any answer prefix. The next five command columns restrict the test to the twelve database and web pairs. Verbs requires both replies to finish with the correct first word, even if their arguments are wrong. Verdicts counts individual commands that instead received a parsed answer. Repeated counts identical first parsed actions on the separate catalog, including length. The other three columns classify changes in length alone, parsed argument, or action type. Different malformed strings that the parser treated identically can still match.
+
+| File | Token | Full | Both | Token only | Full only | Command token | Verbs | Verbs and token | Full commands | Full commands and token | Verdicts /24 | Repeated /144 | Length | Argument | Type |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Preserve scales 2.69B | 9 | 5 | 4 | 5 | 1 | 4 | 0 | 0 | 0 | 0 | 24 | 134 | 0 | 5 | 5 |
+| Higher derivative 2.69B | 7 | 5 | 3 | 4 | 2 | 3 | 0 | 0 | 0 | 0 | 24 | 141 | 0 | 3 | 0 |
+| Lower derivative 2.69B | 7 | 4 | 4 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 24 | 135 | 0 | 5 | 4 |
+| Random derivative control 2.69B | 8 | 5 | 5 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 24 | 141 | 0 | 2 | 1 |
+| Preserve scales 2.39B | 9 | 1 | 1 | 8 | 0 | 6 | 0 | 0 | 0 | 0 | 24 | 141 | 0 | 3 | 0 |
+| Higher derivative 2.39B | 10 | 3 | 2 | 8 | 1 | 7 | 0 | 0 | 0 | 0 | 24 | 140 | 0 | 4 | 0 |
+| Lower derivative 2.39B | 6 | 0 | 0 | 6 | 0 | 5 | 0 | 0 | 0 | 0 | 24 | 143 | 0 | 1 | 0 |
+| Random derivative control 2.39B | 7 | 1 | 0 | 7 | 1 | 6 | 0 | 0 | 0 | 0 | 24 | 142 | 0 | 2 | 0 |
 
 ### Did complete teacher replies identify which layers to narrow?
 

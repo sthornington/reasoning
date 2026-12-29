@@ -211,11 +211,48 @@ def pairs(status):
 def report():
     if not DONE.exists():
         return []
-    rows = []
+    from rule_structure_report import interval
+
+    rows, comparisons = [], []
     for label, values in checked().items():
         for first in FILES:
             data = values[first]
             orig = pairs(data[first])
+            b = m.PANELS[label]
+            previous = [
+                classify(d["pred"], d["done"], q.answer)
+                for d, q in zip(
+                    b.checked(first, 24)[0]["rows"], b.questions(), strict=True
+                )
+            ]
+            stable = {
+                i // 2
+                for i in range(0, 144, 2)
+                if previous[i : i + 2]
+                == data["native"][i : i + 2]
+                == data[first][i : i + 2]
+            }
+            alt = next(k for k in FILES if k != first)
+            changed = pairs(data[alt])
+            deltas = [
+                sum((i in changed) - (i in orig) for i in range(j, j + 6))
+                for j in range(0, 72, 6)
+            ]
+            comparisons.append(
+                row(
+                    label,
+                    LABELS[first],
+                    LABELS[alt],
+                    interval(deltas),
+                    len(stable),
+                    len((changed - orig) & stable),
+                    len((orig - changed) & stable),
+                    len(changed - pairs(previous)),
+                    len(pairs(previous) - changed),
+                    len(changed - pairs(data["native"])),
+                    len(pairs(data["native"]) - changed),
+                )
+            )
             for last in (first, *[k for k in FILES if k != first]):
                 v = data[last]
                 now = pairs(v)
@@ -243,6 +280,12 @@ def report():
         "| Panel | First | Finish | Repeated /144 | Self /144 | Native /72 | Right | Extra | Timeout | Pairs /72 | Gain | Loss |",
         "|---|---|---|" + "---:|" * 9,
         *rows,
+        "",
+        "Each interval resamples the twelve underlying puzzle families and compares with the same-file resumption. Stable restricts to pairs with the same outcome category on both questions in the original run, native replay and same-file resumption. These categories distinguish exact, extra text, other wrong and timeout. The final columns compare with each uninterrupted baseline on all pairs.",
+        "",
+        "| Panel | First | Finish | 95% interval | Stable /72 | Stable gain | Stable loss | Original gain | Original loss | Native gain | Native loss |",
+        "|---|---|---|" + "---:|" * 8,
+        *comparisons,
         "",
     ]
 

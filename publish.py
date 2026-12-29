@@ -675,6 +675,8 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="inquiry.html#can-one-loaded-model-reproduce-the-timing-gain">One model and a timed weight change →</a> &nbsp;
+<a href="inquiry.html#can-the-change-fit-in-one-set-of-weights">Four static weight edits →</a> &nbsp;
 <a href="inquiry.html#what-happens-when-all-four-names-compete">Four competing answers →</a> &nbsp;
 <a href="inquiry.html#did-the-teachers-choices-identify-useful-weight-changes">Teacher-guided changes across two widths →</a> &nbsp;
 <a href="inquiry.html#did-changing-24-rows-fix-the-rule-switch">Changing 24 rows to correct a logic error →</a> &nbsp;

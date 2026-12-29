@@ -29,6 +29,12 @@ FINISH = {
     "efinishcontrol": "8B lookup control",
 }
 WEB = {"earlyweb": "Layer 7 alone", "lateweb": "Layer 25 alone"}
+CENTER_RULE = {
+    "cuecontrast": "Paired contrast",
+    "cuecommon": "Paired mean",
+    "cueself": "Fit doubling",
+    "cueopen": "Contrast without prefix protection",
+}
 STRENGTH_RULE = {"cluedouble": "Double clue signal", "cluehalf": "Half clue signal"}
 SIGNED_RULE = {
     "signedminus": "Subtract three gate",
@@ -212,6 +218,7 @@ FILES.update(
             | INVARIANT_RULE
             | SIGNED_RULE
             | STRENGTH_RULE
+            | CENTER_RULE
         ).items()
     }
 )
@@ -257,6 +264,10 @@ def receipt(k):
         import rule_strength
 
         return rule_strength.DONE
+    if kind in CENTER_RULE:
+        import rule_center
+
+        return rule_center.DONE
     if kind in CONTINUE_WEB:
         import continue_command
 
@@ -724,6 +735,10 @@ def checked(k):
         import rule_strength
 
         return rule_strength.checked(k)
+    if kind in CENTER_RULE:
+        import rule_center
+
+        return rule_center.checked(k)
     if kind in CONTINUE_WEB:
         import continue_command
 
