@@ -645,6 +645,7 @@ def intact():
     import rule_budget_boundary
     import rule_budget_panel
     import rule_budget_report
+    import rule_budget_time
     import rule_choice_map_report
     import rule_conservation
     import rule_exchange_report
@@ -707,6 +708,7 @@ def intact():
         + behavior(trial.mix, trial.mix.reset)
         + rule_budget_boundary.report()
         + rule_budget_panel.report()
+        + rule_budget_time.report()
         + rule_narrow_report.openings()
         + rule_local_switch.outcomes()
         + rule_narrow_report.outcomes()

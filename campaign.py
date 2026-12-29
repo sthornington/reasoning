@@ -37,6 +37,7 @@ def sequence_jobs():
     import rule_balance_exchange
     import rule_budget_boundary
     import rule_budget_panel
+    import rule_budget_time
     import rule_final_channels
     import rule_handoff
     import rule_joint_trial as trial
@@ -233,6 +234,7 @@ def sequence_jobs():
                             yield rule_anchor_trial.job(arm, panel)
             for role in rule_transfer_work.LOCAL:
                 yield rule_transfer_work.job(role)
+            yield from rule_budget_time.jobs()
             for study, reset in (
                 (rule_anchor_trial.prefix, rule_anchor_trial.PREFIX_RESET),
                 (rule_anchor_trial.stride, rule_anchor_trial.STRIDE_RESET),

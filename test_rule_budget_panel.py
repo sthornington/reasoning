@@ -5,6 +5,47 @@ import rule_budget_panel as p
 
 
 class Evaluation(TestCase):
+    def test_independent_riddle_key_and_position_credit(self):
+        cases = [q for q in p.panel()[0] if q.domain == "riddle"]
+        rows = [
+            {"uid": q.uid, "done": True, "pred": q.answer.upper(), "correct": True}
+            for q in cases
+        ]
+        self.assertEqual(p.riddle_counts(cases, rows), [16] * 5)
+        a = cases[0].answer
+        rows[0].update(pred=a[0] + ("z" if a[1] != "z" else "y") + a[2], correct=False)
+        self.assertEqual(p.riddle_counts(cases, rows), [16, 16, 15, 16, 15])
+        rows[0].update(pred="", done=False)
+        self.assertEqual(p.riddle_counts(cases, rows), [15] * 5)
+        rows[0].update(correct=True)
+        self.assertRaises(ValueError, p.riddle_counts, cases, rows)
+
+    def test_completed_and_truncated_misses_have_separate_credit(self):
+        def entry(uid, done=True, correct=True, length=3):
+            return {
+                "uid": uid,
+                "domain": "rule",
+                "done": done,
+                "correct": correct,
+                "length": length,
+            }
+
+        teacher = [entry(i) for i in range(4)]
+        teacher.extend([entry(4, True, False), entry(5, False, False, 8)])
+        student = [
+            entry(5),
+            entry(4),
+            entry(3, False, False),
+            entry(2, False, False, 8),
+            entry(1, True, False),
+            entry(0),
+        ]
+        self.assertEqual(
+            p.completion(student, teacher, 8)["rule"], [3, 1, 1, 1, 1, 3, 1, 1, 23]
+        )
+        self.assertRaises(ValueError, p.completion, student[1:], teacher, 8)
+        self.assertRaises(ValueError, p.completion, student, teacher, 7)
+
     def test_priority_preserves_panel_and_dependencies(self):
         compare = (p.t.handoff.PARENT, *p.t.handoff.ARMS)
         original = list(p.jobs())

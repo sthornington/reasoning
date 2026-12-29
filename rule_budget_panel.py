@@ -1,5 +1,6 @@
 """Freeze a further autonomous reasoning sample for the two allocation rules."""
 
+import re
 import sys
 from functools import lru_cache
 
@@ -203,6 +204,76 @@ def run(role):
     )
 
 
+def completion(rows, baseline, budget):
+    """Partition misses and distinguish teacher timeouts from completed answers."""
+    teacher = {v["uid"]: v for v in baseline}
+    current = {v["uid"]: v for v in rows}
+    if (
+        len(teacher) != len(baseline)
+        or len(current) != len(rows)
+        or teacher.keys() != current.keys()
+    ):
+        raise ValueError("Unmatched questions")
+    result = {}
+    for key, v in current.items():
+        old = teacher[key]
+        if old["domain"] != v["domain"]:
+            raise ValueError("Changed domain")
+        for answer in (old, v):
+            if not 0 < answer["length"] <= budget or (
+                answer["correct"] and not answer["done"]
+            ):
+                raise ValueError("Unmatched response accounting")
+        counts = result.setdefault(v["domain"], [0] * 9)
+        if v["correct"]:
+            counts[0] += 1
+            if old["correct"]:
+                counts[4] += 1
+            elif old["done"]:
+                counts[6] += 1
+            else:
+                counts[7] += 1
+        else:
+            counts[5] += int(old["correct"])
+            if v["done"]:
+                counts[1] += 1
+            elif v["length"] == budget:
+                counts[2] += 1
+            else:
+                counts[3] += 1
+        counts[8] += v["length"]
+    return result
+
+
+def riddle_counts(cases, records):
+    """Check the key independently using the three invented source strings."""
+    valid = 0
+    letters = [0] * 3
+    exact = 0
+    for q, r in zip(cases, records, strict=True):
+        if q.domain != "riddle":
+            continue
+        match = re.fullmatch(
+            r"I have three letters\. My head is the (first|last) letter of ([a-z]{4})\. "
+            r"My tail is the second letter of ([a-z]{4})\. My middle is the third letter of ([a-z]{4})\. "
+            r"What am I\? Give only the three lowercase letters\.",
+            q.prompt,
+        )
+        if match is None or q.uid != r["uid"]:
+            raise ValueError("Changed word riddle")
+        side, a, b, c = match.groups()
+        target = a[0 if side == "first" else -1] + c[2] + b[1]
+        answer = r["pred"].strip().casefold() if r["done"] else ""
+        if q.answer != target or r["correct"] != (target == answer):
+            raise ValueError("Wrong answer key")
+        if re.fullmatch("[a-z]{3}", answer):
+            valid += 1
+            for i, v in enumerate(answer):
+                letters[i] += int(target[i] == v)
+            exact += int(answer == target)
+    return [valid, *letters, exact]
+
+
 def report():
     if not marker(TEACHER).is_file():
         return []
@@ -211,12 +282,41 @@ def report():
     from rule_joint_report import categories
 
     counts = []
+    completions = []
+    logic = []
+    riddles = []
+    for label, suite in (("fresh", t.c.fresh), ("locked", t.holdout)):
+        for role in (TEACHER, PARENT):
+            if role == TEACHER:
+                path = suite.marker(role)
+                if not path.is_file():
+                    continue
+                suite.checked(role)
+            else:
+                path = t.marker(role, label)
+                if not path.is_file():
+                    continue
+                t.checked(role, label)
+            doc = read(path)
+            cases = suite.panel()[0]
+            riddles.append(row(label, role, *riddle_counts(cases, doc["rows"])))
+            logic.append(compare.logic.profile(label, role, cases, doc))
+    reference = None
     rows = []
     scores = {}
     for role in ROLES:
         if not marker(role).is_file():
             continue
         doc, current = checked(role)
+        riddles.append(row("draw", role, *riddle_counts(panel()[0], doc["rows"])))
+        logic.append(compare.logic.profile("draw", role, panel()[0], doc))
+        if role == TEACHER:
+            reference = doc["rows"]
+        breakdown = completion(doc["rows"], reference, doc["plan"]["budget"])
+        if len(breakdown) != 7 or any(sum(v[:4]) != 16 for v in breakdown.values()):
+            raise ValueError("Unexpected sample coverage")
+        for name, values in breakdown.items():
+            completions.append(row(role, name, *values))
         _, games = rule_conservation.count(doc, *panel())
         pos = categories("fresh", current)
         scores[role] = pos
@@ -262,6 +362,21 @@ def report():
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *counts,
         "",
+        "Both sides have up to 768 tokens per question or game turn. The teacher chooses when to stop. Students reserve the last 27 tokens for ending their work and giving an answer. These are comparisons of the configured systems.",
+        "",
+        "Each row below covers 16 individual questions. Wrong includes completed replies that fail exact scoring. Limit counts unfinished replies at the token cap. Early counts other unfinished replies. Kept and Lost compare the same teacher successes. The two gains columns count answers the student solved when the teacher finished incorrectly or left the answer unfinished. Tokens exclude games.",
+        "",
+        "| File | Skill | Correct | Wrong | Limit | Early | Kept | Lost | Gains after wrong | Gains after unfinished | Tokens |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *completions,
+        "",
+        "Each word riddle asks for three letters from invented strings. First, Middle and Last count matches to the correct output positions among all 16 questions. Only replies with three letters earn any position credit here. Exact requires all three. Draw is the new sample. Fresh and Locked are the earlier comparisons on separate questions from the same generators.",
+        "",
+        "| Panel | File | Three letters | First | Middle | Last | Exact |",
+        "|---|---|---:|---:|---:|---:|---:|",
+        *riddles,
+        "",
+        *compare.logic.table(logic),
         *compare.table(rows),
     ]
 

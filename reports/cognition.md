@@ -26633,6 +26633,89 @@ The [boundary check](ACTIVATIONS.md#does-the-answer-boundary-hide-correct-use-of
 | budget24-joint | check | arithmetic | 0 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
 | budget24-joint | check | ordering | 0 | 4 | 1 | 8 | 8 | 0 | 4 | 0 |
 
+### Did the allocation choices work on a new draw?
+
+The [independent sample](ACTIVATIONS.md#do-the-two-allocation-rules-transfer-to-another-draw) has 112 questions in pairs and twelve games. Missed counts the teacher's unaided pairs lost. Two tests counts games with both legal probes. Strict requires the exact answer. Separated adds correct orders with extra separators and Order includes those games. Tokens and generation time include game turns. The teacher uses a different inference engine. Only the students have comparable server buffer measurements.
+
+| File | Answers | Unaided /48 | Missed | Evidence /8 | Two tests | Strict /12 | Separated | Order | Tokens | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | 100 | 41 | 0 | 8 | 12 | 12 | 0 | 12 | 48904 | 559.40 | — |
+| during | 76 | 28 | 14 | 6 | 12 | 9 | 3 | 12 | 87931 | 184.75 | 3,691.20 |
+| aligned24-alone | 24 | 6 | 35 | 1 | 1 | 0 | 0 | 0 | 88736 | 184.10 | 3,418.06 |
+
+Both sides have up to 768 tokens per question or game turn. The teacher chooses when to stop. Students reserve the last 27 tokens for ending their work and giving an answer. These are comparisons of the configured systems.
+
+Each row below covers 16 individual questions. Wrong includes completed replies that fail exact scoring. Limit counts unfinished replies at the token cap. Early counts other unfinished replies. Kept and Lost compare the same teacher successes. The two gains columns count answers the student solved when the teacher finished incorrectly or left the answer unfinished. Tokens exclude games.
+
+| File | Skill | Correct | Wrong | Limit | Early | Kept | Lost | Gains after wrong | Gains after unfinished | Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | balance | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 4044 |
+| teacher | order | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 6066 |
+| teacher | grid | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 2276 |
+| teacher | evidence | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 4795 |
+| teacher | logic | 15 | 0 | 1 | 0 | 15 | 0 | 0 | 0 | 10274 |
+| teacher | riddle | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 4096 |
+| teacher | rule | 5 | 0 | 11 | 0 | 5 | 0 | 0 | 0 | 10991 |
+| during | balance | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 9688 |
+| during | order | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 11780 |
+| during | grid | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 6630 |
+| during | evidence | 14 | 2 | 0 | 0 | 14 | 2 | 0 | 0 | 10885 |
+| during | logic | 5 | 11 | 0 | 0 | 5 | 10 | 0 | 0 | 11939 |
+| during | riddle | 3 | 13 | 0 | 0 | 3 | 13 | 0 | 0 | 208 |
+| during | rule | 6 | 10 | 0 | 0 | 4 | 1 | 0 | 2 | 12112 |
+| aligned24-alone | balance | 3 | 13 | 0 | 0 | 3 | 13 | 0 | 0 | 9668 |
+| aligned24-alone | order | 5 | 11 | 0 | 0 | 5 | 11 | 0 | 0 | 11936 |
+| aligned24-alone | grid | 9 | 7 | 0 | 0 | 9 | 7 | 0 | 0 | 5683 |
+| aligned24-alone | evidence | 6 | 10 | 0 | 0 | 6 | 10 | 0 | 0 | 8767 |
+| aligned24-alone | logic | 1 | 15 | 0 | 0 | 1 | 14 | 0 | 0 | 11938 |
+| aligned24-alone | riddle | 0 | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 11967 |
+| aligned24-alone | rule | 0 | 16 | 0 | 0 | 0 | 5 | 0 | 0 | 12112 |
+
+Each word riddle asks for three letters from invented strings. First, Middle and Last count matches to the correct output positions among all 16 questions. Only replies with three letters earn any position credit here. Exact requires all three. Draw is the new sample. Fresh and Locked are the earlier comparisons on separate questions from the same generators.
+
+| Panel | File | Three letters | First | Middle | Last | Exact |
+|---|---|---:|---:|---:|---:|---:|
+| fresh | teacher | 16 | 16 | 16 | 16 | 16 |
+| fresh | during | 14 | 12 | 6 | 8 | 3 |
+| locked | teacher | 16 | 16 | 16 | 16 | 16 |
+| locked | during | 16 | 10 | 6 | 6 | 1 |
+| draw | teacher | 16 | 16 | 16 | 16 | 16 |
+| draw | during | 16 | 15 | 5 | 11 | 3 |
+| draw | aligned24-alone | 0 | 0 | 0 | 0 | 0 |
+
+The sixteen logic questions require exactly one true statement. For each reply, we counted how many statements would be true if its proposed person held the key. Invalid includes unfinished responses and replies outside the four names. This diagnostic does not show how the model arrived at the answer.
+
+| Panel | File | Zero | One (correct) | Two | Three | Four | Invalid |
+|---|---|---:|---:|---:|---:|---:|---:|
+| fresh | teacher | 0 | 16 | 0 | 0 | 0 | 0 |
+| fresh | during | 0 | 7 | 3 | 4 | 2 | 0 |
+| locked | teacher | 0 | 16 | 0 | 0 | 0 | 0 |
+| locked | during | 0 | 3 | 3 | 6 | 4 | 0 |
+| draw | teacher | 0 | 15 | 0 | 0 | 0 | 1 |
+| draw | during | 0 | 5 | 5 | 6 | 0 | 0 |
+| draw | aligned24-alone | 0 | 1 | 7 | 7 | 1 | 0 |
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| draw | during | teacher | balance | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| draw | during | teacher | order | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| draw | during | teacher | grid | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| draw | during | teacher | evidence | 8 | 8 | 6 | 0 | 2 | 8 | 6 | 2 | 0 | 2 |
+| draw | during | teacher | logic | 8 | 7 | 1 | 0 | 6 | 7 | 1 | 6 | 0 | 6 |
+| draw | during | teacher | riddle | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 8 | 0 | 8 |
+| draw | during | teacher | rule | 8 | 2 | 3 | 1 | 0 | 2 | 2 | 0 | 0 | 0 |
+| draw | during | teacher | games | 12 | 12 | 9 | 0 | 3 | 12 | 9 | 3 | 0 | 3 |
+| draw | during | teacher | All pairs | 56 | 49 | 34 | 1 | 16 | 49 | 33 | 16 | 0 | 16 |
+| draw | aligned24-alone | during | balance | 8 | 8 | 1 | 0 | 7 | 8 | 1 | 7 | 0 | 7 |
+| draw | aligned24-alone | during | order | 8 | 8 | 1 | 0 | 7 | 8 | 1 | 7 | 0 | 7 |
+| draw | aligned24-alone | during | grid | 8 | 8 | 4 | 0 | 4 | 8 | 4 | 4 | 0 | 4 |
+| draw | aligned24-alone | during | evidence | 8 | 6 | 1 | 0 | 5 | 8 | 1 | 7 | 0 | 5 |
+| draw | aligned24-alone | during | logic | 8 | 1 | 0 | 0 | 1 | 7 | 0 | 7 | 0 | 1 |
+| draw | aligned24-alone | during | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| draw | aligned24-alone | during | rule | 8 | 3 | 0 | 0 | 3 | 2 | 0 | 2 | 0 | 2 |
+| draw | aligned24-alone | during | games | 12 | 9 | 0 | 0 | 9 | 12 | 0 | 12 | 0 | 9 |
+| draw | aligned24-alone | during | All pairs | 56 | 34 | 7 | 0 | 27 | 49 | 7 | 42 | 0 | 26 |
+
 ### What replaced the first database call?
 
 Each row covers 144 cases requiring the database first, with 24 tokens per action. Direct combines two catalogs. Year counts two wordings of the same questions separately. The first six counts partition the opening replies. Wrong key means a valid database request for a different card. Web counts any archive request. Answer means an immediate verdict. Invalid and Cutoff distinguish rejected output from hitting the reply limit. Solved requires the complete sequence and the correct supported decision.

@@ -1,5 +1,11 @@
 # Can the student conserve reasoning and tool use?
 
+Cutting 17% of the parameters in the first reduced file saved 7.4% of server buffer memory but dropped unaided reasoning from 28 to 6 of 48 pairs. Both students took about 184 seconds to generate their answers. The 120B teacher solved 41 pairs.
+
+[See the costs and lost decisions](INQUIRY.md#what-did-the-smaller-file-save). On a new draw the 3.25B student kept 27 of the 120B teacher's 41 successful unaided pairs. It matched all 24 arithmetic, ordering and grid pairs. The biggest losses were six logic pairs and all eight pairs of word riddles.
+
+The [fresh comparison](INQUIRY.md#which-skills-survived-the-new-draw) counts the same teacher successes across models and separates unfinished responses from wrong answers.
+
 The wider student reacted to the missing card in the right direction on all 24 check pairs. An unrelated measurement moved its tool preference so far that no fixed cutoff worked in both conditions for any of the twelve decisions. The reduced student often lost the response to the card itself.
 
 The [tool diagnostic](INQUIRY.md#why-did-the-tool-choice-flip) separates these failures. At 1.57 GB, moving weights between layers raised multiplication from 8 to 22 of 32 pairs. The edit kept all eight previous successes but still solved only eight of 192 searches. At 1.72 GB the two equally sized files split sharply. One solved 26 multiplication pairs and zero searches. The other solved 17 pairs and 62 searches.
@@ -8131,6 +8137,48 @@ We held the last layer at 15 groups of 256 channels. For each layout we [screene
 | 25 | 0 and 5 | 12 and 0 | 0 and 10 | 6 and 0 |
 
 The edited reduced model recovered five switches on Check and lost the benefit under paraphrase. Reworded uses the same decisions. These first-token results show that final-layer channels can control the preference in this model. They do not establish that every arrangement fails or that the model can complete a search. The [independent comparison](ACTIVATIONS.md#do-the-two-allocation-rules-transfer-to-another-draw) uses the four earlier standalone files.
+
+### Which skills survived the new draw?
+
+**The 3.25B student matched the teacher on three of the six unaided skills.** It solved 28 of 48 unaided pairs, retaining 27 of the teacher's 41 and adding one the teacher left unfinished. These are [new questions from familiar generators](reports/cognition.md#did-the-allocation-choices-work-on-a-new-draw). Each pair changes one condition. Both answers must be right. Evidence questions supply the sources. They do not involve search.
+
+| Skill | Pairs or games | 120B teacher | 3.25B student | Teacher successes lost | Student additions |
+|---|---:|---:|---:|---:|---:|
+| Arithmetic | 8 | 8 | 8 | 0 | 0 |
+| Ordering | 8 | 8 | 8 | 0 | 0 |
+| Grid transformations | 8 | 8 | 8 | 0 | 0 |
+| Exactly one true statement | 8 | 7 | 1 | 6 | 0 |
+| Letter riddles | 8 | 8 | 0 | 8 | 0 |
+| Rule induction | 8 | 2 | 3 | 0 | 1 |
+| Evidence supplied | 8 | 8 | 6 | 2 | 0 |
+| Interactive games, exact reply | 12 | 12 | 9 | 3 | 0 |
+
+**The reasoning errors survived a formatting check.** All 16 student logic answers named one of the candidates. In five cases that name made two statements true and in six it made three true. The task required exactly one. The letter riddles asked for three characters from invented words. All 16 student answers were three letters long, but only three were correct. It got the first position right 15 times, the middle five and the last eleven. In the games the student made both legal probes and found the correct order in all twelve. Three replies added separators and failed strict scoring.
+
+We also checked the same 3.25B file on the earlier Fresh and Locked draws. Across all three draws the teacher solved 24 of 24 letter-riddle pairs and 23 of 24 logic pairs. The student solved zero and four. The student's middle-letter matches numbered six, six and five out of sixteen. These repeated results locate a failure already present before the further width cuts. They do not show whether the loss originated in base training, transfer or decoding.
+
+**All twelve of the teacher's missed individual questions ran out of tokens.** Eleven were rule questions and one was logic. The student finished all 112 answers, with 76 correct. The teacher got 100 correct. Both had a ceiling of 768 tokens per question or game turn. The teacher chose when to stop. The student reserved the final 27 tokens for ending its work and answering. The [longer comparison](ACTIVATIONS.md#did-the-reasoning-limit-hide-the-teachers-performance) uses native stopping for both systems on all 32 rule and logic questions. It was designed after observing the teacher's timeouts.
+
+Including game turns, the student used 87,931 tokens and 184.75 seconds in generation. The teacher used 48,904 tokens and 559.40 seconds. The engines differ. The student allocated 3,691 MiB in model, adapter, compute and cache buffers. These timings exclude startup.
+
+### What did the smaller file save?
+
+**The reduced parent lost 22 of the wider student's 28 unaided pairs and recovered none of its misses.** It kept one arithmetic pair, one ordering pair and four grid pairs. Even before further edits, this file loses too many capabilities to deploy. The [full comparisons](reports/cognition.md#did-the-allocation-choices-work-on-a-new-draw) test the same questions and games.
+
+| File | Parameters | Bytes | Server MiB | Generated tokens | Generation seconds |
+|---|---:|---:|---:|---:|---:|
+| During | 3,245,718,528 | 1,859,966,208 | 3,691.20 | 87,931 | 184.75 |
+| Reduced parent | 2,693,495,808 | 1,573,569,920 | 3,418.06 | 88,736 | 184.10 |
+
+Both sizes include the adapter. The reduction saved 17.0% of parameters, 15.4% of file bytes and 7.4% of reported server buffers. A single timing per file with different generated token counts cannot establish a speed advantage.
+
+| System | Unaided /48 | Teacher pairs missed | Evidence /8 | Legal probes in both turns /12 | Exact games /12 | Correct order /12 |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 41 | 0 | 8 | 12 | 12 | 12 |
+| During | 28 | 14 | 6 | 12 | 9 | 12 |
+| Reduced parent | 6 | 35 | 1 | 1 | 0 | 0 |
+
+The reduced parent completed all 112 individual replies but got only 24 correct. None of its 16 riddle replies had the required three-letter form. Only one game had two legal tests. The failures therefore extend beyond the final answer format. This is the parent for the [equal-size changes](INQUIRY.md#did-the-layer-ranking-transfer-to-complete-tasks) and [larger restorations](INQUIRY.md#what-changed-when-we-returned-half-the-removed-groups). Their fresh trials are scored separately.
 
 ### Why did the tool choice flip?
 
