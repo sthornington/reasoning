@@ -19,7 +19,12 @@ class RuleTransfer(unittest.TestCase):
         self.assertEqual(f.marker("teacher"), f.fresh.marker("teacher"))
         self.assertNotIn(f.work.PILOT, f.FILES)
         self.assertEqual(
-            len(set(f.FILES)), 6 + len(f.r.REUSE) + len(f.r.NULL) + len(f.r.rm.SUBSET)
+            len(set(f.FILES)),
+            6
+            + len(f.r.REUSE)
+            + len(f.r.NULL)
+            + len(f.r.rm.SUBSET)
+            + len(f.r.rm.REPAIR),
         )
         self.assertTrue(set(f.r.REUSE) | set(f.r.NULL) <= set(f.FILES))
         for k, job in zip(f.FILES, f.jobs(), strict=True):

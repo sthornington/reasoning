@@ -14,6 +14,7 @@ FILES = (
     work.VALID,
     *r.NULL,
     *r.rm.SUBSET,
+    *r.rm.REPAIR,
     work.ROTATED,
     work.EMPTY,
     work.QUIET,

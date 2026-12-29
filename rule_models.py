@@ -56,5 +56,11 @@ SUBSET = {
     "rule-preserve-two": "Two layers by premise response",
     "rule-disrupt-two": "Two layers by reversed score",
 }
-WORK_FILES = {**PROCESS, **REUSE, **NULL, **SUBSET}
+REPAIR = {
+    "rule-repair-eight": "Calculation repair rank eight",
+    "rule-repair-flip": "Repair reflection rank eight",
+    "rule-repair-four": "Calculation repair rank four",
+    "rule-repair-smallflip": "Repair reflection rank four",
+}
+WORK_FILES = {**PROCESS, **REUSE, **NULL, **SUBSET, **REPAIR}
 ALL = {**ADAPTERS, **BALANCE, **PROTECT, **MATCH, **BLEND, **WORK_FILES}

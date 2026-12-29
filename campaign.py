@@ -329,6 +329,7 @@ def order_followups(early_layouts, trimmed):
     import rule_null
     import rule_product
     import rule_protect
+    import rule_repair
     import rule_reuse
     import rule_rewrite
     import rule_sites
@@ -1485,6 +1486,16 @@ def order_followups(early_layouts, trimmed):
                                                     for name in rule_rewrite.FILES[:-1]:
                                                         yield rule_rewrite.job(name, 24)
                                                     yield from rule_structure.matched()
+                                                    yield rule_repair.job()
+                                                    for name in rule_repair.RANKS:
+                                                        yield from state_tools.jobs(
+                                                            "direct", (name,)
+                                                        )
+                                                        yield independent.pop(
+                                                            "independent-direct-" + name
+                                                        )
+                                                        yield rule_switch.trial(name)
+                                                        yield rule_direct.job(name)
                                                     for name in rule_switch.INVARIANT:
                                                         yield later[name]
                                                     for name in (
@@ -1506,6 +1517,8 @@ def order_followups(early_layouts, trimmed):
                                                     yield rule_rewrite.job(
                                                         "teacher", 768
                                                     )
+                                                    for name in rule_repair.RANKS:
+                                                        yield transfer_trials.pop(name)
                                                     yield from rule_structure.repeat()
                                                     for name in rule_switch.INVARIANT:
                                                         yield rule_structure.job(

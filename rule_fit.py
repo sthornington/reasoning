@@ -28,6 +28,8 @@ def path(k):
 
 
 def marker(k):
+    if k in r.rm.REPAIR:
+        return r.ROOT / "rule-repair.json"
     if k in r.rm.SUBSET:
         return r.ROOT / "rule-subset.json"
     if k in r.NULL:
@@ -267,6 +269,10 @@ def train(engine, body, cfg, records, *, epochs=None, dimensions=(6144, dl.HIDDE
 
 
 def checked(k):
+    if k in r.rm.REPAIR:
+        import rule_repair
+
+        return rule_repair.checked()["files"][k]
     if k in r.rm.SUBSET:
         import rule_subset
 

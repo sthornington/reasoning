@@ -14078,6 +14078,463 @@ Initial replies cover all 144 cases including the 24 reading controls. Requests 
 
 Peak PyTorch allocation during generation was 27.94 GiB. Tool evaluation and evidence checks took 47.0 seconds. Puzzles took 6.0 seconds. Timing excludes loading.
 
+### Does protecting tool inputs work on the 14B student?
+
+We [froze the recipe](ACTIVATIONS.md#does-input-projection-protect-a-second-student) from the 2.69B experiment and refitted the calculation adapter and protected directions on native 14B weights. Both students belong to the same model family. The layers have the same indices. Each file passed a hidden state replay and rollback check.
+
+These direct tests allow 24 tokens per reply for every model including the 120B teacher. Search requires a minimal sequence of valid calls and the correct answer. A pair needs both directions of the comparison. The puzzle reference is the short answer teacher. Its performance is well below the deliberating teacher’s. Added and Lost compare all student successes with the unedited 14B model. Recovered counts the original successes lost by the calculation adapter that this file solves. At risk counts all those original losses.
+
+Wrong month is the subset of searches with the requested card and a measurement for a different month. Both puzzle variants must be correct to earn a logic or letter pair.
+
+The [14B test](ACTIVATIONS.md#does-the-projection-protect-14b-search-decisions) also required that the unadapted replay reproduce every decision from the earlier 14B baseline. It used exact tensor checks and a 24-prompt hidden state replay with all 192 independent probe positions retained for the energy measurement.
+
+| File | Task | Solved | Teacher | Teacher kept | Missed | Added | Lost | Recovered | At risk |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Unedited 14B | Search /120 | 38 | 20 | 18 | 2 | 0 | 0 | 2 | 2 |
+| Unedited 14B | Search pairs /60 | 13 | 5 | 5 | 0 | 0 | 0 | 1 | 1 |
+| Unedited 14B | Wrong month /24 | 19 | 5 | 5 | 0 | 0 | 0 | 1 | 1 |
+| Unedited 14B | Reading /24 | 14 | 15 | 10 | 5 | 0 | 0 | 1 | 1 |
+| Unedited 14B | Puzzles /96 | 21 | 23 | 14 | 9 | 0 | 0 | 7 | 7 |
+| Unedited 14B | Logic pairs /24 | 0 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Unedited 14B | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Verified calculation | Search /120 | 36 | 20 | 18 | 2 | 0 | 2 | 0 | 2 |
+| Verified calculation | Search pairs /60 | 12 | 5 | 5 | 0 | 0 | 1 | 0 | 1 |
+| Verified calculation | Wrong month /24 | 18 | 5 | 5 | 0 | 0 | 1 | 0 | 1 |
+| Verified calculation | Reading /24 | 19 | 15 | 10 | 5 | 6 | 1 | 0 | 1 |
+| Verified calculation | Puzzles /96 | 17 | 23 | 11 | 12 | 3 | 7 | 0 | 7 |
+| Verified calculation | Logic pairs /24 | 1 | 2 | 0 | 2 | 1 | 0 | 0 | 0 |
+| Verified calculation | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Input projection rank eight | Search /120 | 37 | 20 | 18 | 2 | 0 | 1 | 1 | 2 |
+| Input projection rank eight | Search pairs /60 | 12 | 5 | 5 | 0 | 0 | 1 | 0 | 1 |
+| Input projection rank eight | Wrong month /24 | 18 | 5 | 5 | 0 | 0 | 1 | 0 | 1 |
+| Input projection rank eight | Reading /24 | 20 | 15 | 11 | 4 | 7 | 1 | 0 | 1 |
+| Input projection rank eight | Puzzles /96 | 19 | 23 | 13 | 10 | 3 | 5 | 2 | 7 |
+| Input projection rank eight | Logic pairs /24 | 2 | 2 | 1 | 1 | 2 | 0 | 0 | 0 |
+| Input projection rank eight | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Input reflection rank eight | Search /120 | 36 | 20 | 18 | 2 | 0 | 2 | 0 | 2 |
+| Input reflection rank eight | Search pairs /60 | 12 | 5 | 5 | 0 | 0 | 1 | 0 | 1 |
+| Input reflection rank eight | Wrong month /24 | 18 | 5 | 5 | 0 | 0 | 1 | 0 | 1 |
+| Input reflection rank eight | Reading /24 | 18 | 15 | 10 | 5 | 5 | 1 | 1 | 1 |
+| Input reflection rank eight | Puzzles /96 | 16 | 23 | 11 | 12 | 2 | 7 | 0 | 7 |
+| Input reflection rank eight | Logic pairs /24 | 0 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Input reflection rank eight | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Input projection rank four | Search /120 | 37 | 20 | 18 | 2 | 0 | 1 | 1 | 2 |
+| Input projection rank four | Search pairs /60 | 12 | 5 | 5 | 0 | 0 | 1 | 0 | 1 |
+| Input projection rank four | Wrong month /24 | 18 | 5 | 5 | 0 | 0 | 1 | 0 | 1 |
+| Input projection rank four | Reading /24 | 20 | 15 | 11 | 4 | 7 | 1 | 0 | 1 |
+| Input projection rank four | Puzzles /96 | 19 | 23 | 12 | 11 | 3 | 5 | 2 | 7 |
+| Input projection rank four | Logic pairs /24 | 1 | 2 | 0 | 2 | 1 | 0 | 0 | 0 |
+| Input projection rank four | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Input reflection rank four | Search /120 | 36 | 20 | 18 | 2 | 0 | 2 | 0 | 2 |
+| Input reflection rank four | Search pairs /60 | 12 | 5 | 5 | 0 | 0 | 1 | 0 | 1 |
+| Input reflection rank four | Wrong month /24 | 18 | 5 | 5 | 0 | 0 | 1 | 0 | 1 |
+| Input reflection rank four | Reading /24 | 18 | 15 | 10 | 5 | 5 | 1 | 1 | 1 |
+| Input reflection rank four | Puzzles /96 | 16 | 23 | 11 | 12 | 2 | 7 | 0 | 7 |
+| Input reflection rank four | Logic pairs /24 | 0 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Input reflection rank four | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Initial replies cover all 144 cases including the 24 reading controls. Requests count any parseable first lookup regardless of the argument. An invalid reply finished but failed the command parser. A cutoff exhausted the 24-token allowance.
+
+| File | Database | Web | Answer | Cutoff | Invalid |
+|---|---:|---:|---:|---:|---:|
+| Unedited 14B | 4 | 115 | 25 | 0 | 0 |
+| Verified calculation | 0 | 116 | 28 | 0 | 0 |
+| Input projection rank eight | 3 | 110 | 31 | 0 | 0 |
+| Input reflection rank eight | 0 | 111 | 30 | 0 | 3 |
+| Input projection rank four | 3 | 111 | 30 | 0 | 0 |
+| Input reflection rank four | 0 | 114 | 27 | 0 | 3 |
+
+Response energy relative to the original 14B adapter uses fixed independent activations before generation. Dimension counts the calibration directions.
+
+| File | Layer | Dimension | Web | Argument | Rules |
+|---|---:|---:|---:|---:|---:|
+| Input projection rank eight | 4 | 504 | 0.006% | 0.174% | 8.332% |
+| Input reflection rank eight | 4 | 504 | 352.662% | 331.354% | 259.738% |
+| Input projection rank four | 4 | 504 | 0.005% | 0.160% | 7.612% |
+| Input reflection rank four | 4 | 504 | 337.875% | 326.816% | 248.239% |
+| Input projection rank eight | 7 | 504 | 0.028% | 0.034% | 16.491% |
+| Input reflection rank eight | 7 | 504 | 313.215% | 310.013% | 194.713% |
+| Input projection rank four | 7 | 504 | 0.028% | 0.033% | 16.486% |
+| Input reflection rank four | 7 | 504 | 313.138% | 309.882% | 194.664% |
+| Input projection rank eight | 17 | 504 | 0.037% | 0.212% | 33.283% |
+| Input reflection rank eight | 17 | 504 | 318.611% | 307.499% | 147.309% |
+| Input projection rank four | 17 | 504 | 0.037% | 0.211% | 33.269% |
+| Input reflection rank four | 17 | 504 | 318.604% | 307.461% | 147.258% |
+| Input projection rank eight | 25 | 504 | 0.086% | 0.189% | 52.895% |
+| Input reflection rank eight | 25 | 504 | 338.825% | 331.034% | 127.978% |
+| Input projection rank four | 25 | 504 | 0.085% | 0.189% | 52.880% |
+| Input reflection rank four | 25 | 504 | 338.817% | 330.947% | 127.959% |
+
+All variants share the native BF16 checkpoint. Timing excludes loading. Tool time includes checking the evidence service. Memory is the peak PyTorch allocation during evaluation. It includes the shared model and the set of adapters held for the comparison.
+
+| File | Added bytes | Tool seconds | Puzzle seconds | Peak GiB |
+|---|---:|---:|---:|---:|
+| Unedited 14B | 0 | 47.0 | 5.8 | 27.95 |
+| Verified calculation | 1,376,872 | 44.2 | 6.0 | 27.95 |
+| Input projection rank eight | 1,376,872 | 45.7 | 6.0 | 27.95 |
+| Input reflection rank eight | 1,376,872 | 47.2 | 6.0 | 27.95 |
+| Input projection rank four | 688,736 | 46.1 | 6.0 | 27.95 |
+| Input reflection rank four | 688,736 | 47.3 | 6.0 | 27.95 |
+
+### What did protecting the same inputs preserve across students?
+
+The same algorithm refits four calculation layers and protects 504 tool positions using each student's own activations. These students share a model family. The 2.69B recipient is narrowed and quantized. The larger checkpoints use native BF16. This comparison tests reproducibility of the procedure across these deployments. It cannot isolate parameter count.
+
+For each layer check the start of a web call and a later argument position on the independent catalog. Lower counts the comparisons where the protected adapter’s squared response was smaller than that of its matched reflection. All percentages compare response energy to the corresponding calculation parent. Rule columns span four layers on direct puzzle inputs.
+
+| Student | Rank | Lower /8 | Largest tool | Smallest reflection on tools | Lowest rule | Highest rule |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.69B | 8 | 8 | 0.169% | 232.426% | 5.059% | 26.901% |
+| 2.69B | 4 | 8 | 0.152% | 232.287% | 4.969% | 26.850% |
+| 8B | 8 | 8 | 0.207% | 282.691% | 2.592% | 36.305% |
+| 8B | 4 | 8 | 0.207% | 282.525% | 2.499% | 36.305% |
+| 14B | 8 | 8 | 0.212% | 307.499% | 8.332% | 52.895% |
+| 14B | 4 | 8 | 0.211% | 307.461% | 7.612% | 52.880% |
+
+Compare the exact decisions that each recipient made successfully before calculation training and then lost. The next four columns partition these losses by which file recovered them. The last two columns compare the two files across all decisions, including new successes. Wrong month is a subset of Search. The same questions occur at both ranks.
+
+| Student | Rank | Task | At risk | Both | Projection only | Reflection only | Neither | All projection only | All reflection only |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | 8 | Search /120 | 13 | 0 | 10 | 0 | 3 | 12 | 0 |
+| 2.69B | 8 | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2.69B | 8 | Reading /24 | 6 | 0 | 6 | 0 | 0 | 8 | 6 |
+| 2.69B | 8 | Puzzles /96 | 7 | 0 | 2 | 1 | 4 | 7 | 5 |
+| 2.69B | 4 | Search /120 | 13 | 0 | 10 | 0 | 3 | 12 | 0 |
+| 2.69B | 4 | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2.69B | 4 | Reading /24 | 6 | 0 | 6 | 0 | 0 | 8 | 6 |
+| 2.69B | 4 | Puzzles /96 | 7 | 0 | 2 | 1 | 4 | 6 | 6 |
+| 8B | 8 | Search /120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | 8 | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | 8 | Reading /24 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| 8B | 8 | Puzzles /96 | 15 | 0 | 9 | 0 | 6 | 18 | 0 |
+| 8B | 4 | Search /120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | 4 | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | 4 | Reading /24 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| 8B | 4 | Puzzles /96 | 15 | 0 | 9 | 0 | 6 | 16 | 0 |
+| 14B | 8 | Search /120 | 2 | 0 | 1 | 0 | 1 | 1 | 0 |
+| 14B | 8 | Wrong month /24 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 14B | 8 | Reading /24 | 1 | 0 | 0 | 1 | 0 | 3 | 1 |
+| 14B | 8 | Puzzles /96 | 7 | 0 | 2 | 0 | 5 | 4 | 1 |
+| 14B | 4 | Search /120 | 2 | 0 | 1 | 0 | 1 | 1 | 0 |
+| 14B | 4 | Wrong month /24 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 14B | 4 | Reading /24 | 1 | 0 | 0 | 1 | 0 | 3 | 1 |
+| 14B | 4 | Puzzles /96 | 7 | 0 | 2 | 0 | 5 | 3 | 0 |
+
+Every student uses 24 tokens per response. Compare the same 120 independent searches, 24 supplied readings and 96 puzzles to the 120B teacher at each available limit. The longer reference includes deliberation and measures the remaining gap across different budgets. Kept, lost and added compare to the recipient. At risk counts recipient successes lost to calculation training. Recovered counts those a file solves and New losses counts previously successful cases the calculation parent had retained. The final two columns count gains and losses of specific teacher successes relative to the recipient.
+
+| Teacher tokens | Student | File | Task | Solved | Kept | Lost | Added | At risk | Recovered | New losses | Teacher | Kept | Missed | Gain | Loss |
+|---:|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 2.69B | Recipient | Search /120 | 13 | 13 | 0 | 0 | 13 | 13 | 0 | 20 | 10 | 10 | 0 | 0 |
+| 24 | 2.69B | Recipient | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 2.69B | Recipient | Reading /24 | 17 | 17 | 0 | 0 | 6 | 6 | 0 | 15 | 15 | 0 | 0 | 0 |
+| 24 | 2.69B | Recipient | Search pairs /60 | 3 | 3 | 0 | 0 | 3 | 3 | 0 | 5 | 3 | 2 | 0 | 0 |
+| 24 | 2.69B | Recipient | Puzzles /96 | 19 | 19 | 0 | 0 | 7 | 7 | 0 | 23 | 12 | 11 | 0 | 0 |
+| 24 | 2.69B | Recipient | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| 24 | 2.69B | Recipient | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B | Verified calculation | Search /120 | 0 | 0 | 13 | 0 | 13 | 0 | 0 | 20 | 0 | 20 | 0 | 10 |
+| 24 | 2.69B | Verified calculation | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 2.69B | Verified calculation | Reading /24 | 17 | 11 | 6 | 6 | 6 | 0 | 0 | 15 | 9 | 6 | 0 | 6 |
+| 24 | 2.69B | Verified calculation | Search pairs /60 | 0 | 0 | 3 | 0 | 3 | 0 | 0 | 5 | 0 | 5 | 0 | 3 |
+| 24 | 2.69B | Verified calculation | Puzzles /96 | 18 | 12 | 7 | 6 | 7 | 0 | 0 | 23 | 11 | 12 | 3 | 4 |
+| 24 | 2.69B | Verified calculation | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| 24 | 2.69B | Verified calculation | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B | Input projection rank eight | Search /120 | 12 | 10 | 3 | 2 | 13 | 10 | 0 | 20 | 10 | 10 | 2 | 2 |
+| 24 | 2.69B | Input projection rank eight | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 2.69B | Input projection rank eight | Reading /24 | 17 | 17 | 0 | 0 | 6 | 6 | 0 | 15 | 15 | 0 | 0 | 0 |
+| 24 | 2.69B | Input projection rank eight | Search pairs /60 | 3 | 2 | 1 | 1 | 3 | 2 | 0 | 5 | 3 | 2 | 1 | 1 |
+| 24 | 2.69B | Input projection rank eight | Puzzles /96 | 18 | 12 | 7 | 6 | 7 | 2 | 2 | 23 | 12 | 11 | 4 | 4 |
+| 24 | 2.69B | Input projection rank eight | Logic pairs /24 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| 24 | 2.69B | Input projection rank eight | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B | Input reflection rank eight | Search /120 | 0 | 0 | 13 | 0 | 13 | 0 | 0 | 20 | 0 | 20 | 0 | 10 |
+| 24 | 2.69B | Input reflection rank eight | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 2.69B | Input reflection rank eight | Reading /24 | 15 | 9 | 8 | 6 | 6 | 0 | 2 | 15 | 8 | 7 | 0 | 7 |
+| 24 | 2.69B | Input reflection rank eight | Search pairs /60 | 0 | 0 | 3 | 0 | 3 | 0 | 0 | 5 | 0 | 5 | 0 | 3 |
+| 24 | 2.69B | Input reflection rank eight | Puzzles /96 | 16 | 10 | 9 | 6 | 7 | 1 | 3 | 23 | 9 | 14 | 3 | 6 |
+| 24 | 2.69B | Input reflection rank eight | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| 24 | 2.69B | Input reflection rank eight | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B | Input projection rank four | Search /120 | 12 | 10 | 3 | 2 | 13 | 10 | 0 | 20 | 10 | 10 | 2 | 2 |
+| 24 | 2.69B | Input projection rank four | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 2.69B | Input projection rank four | Reading /24 | 17 | 17 | 0 | 0 | 6 | 6 | 0 | 15 | 15 | 0 | 0 | 0 |
+| 24 | 2.69B | Input projection rank four | Search pairs /60 | 3 | 2 | 1 | 1 | 3 | 2 | 0 | 5 | 3 | 2 | 1 | 1 |
+| 24 | 2.69B | Input projection rank four | Puzzles /96 | 17 | 12 | 7 | 5 | 7 | 2 | 2 | 23 | 11 | 12 | 3 | 4 |
+| 24 | 2.69B | Input projection rank four | Logic pairs /24 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| 24 | 2.69B | Input projection rank four | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 2.69B | Input reflection rank four | Search /120 | 0 | 0 | 13 | 0 | 13 | 0 | 0 | 20 | 0 | 20 | 0 | 10 |
+| 24 | 2.69B | Input reflection rank four | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 2.69B | Input reflection rank four | Reading /24 | 15 | 9 | 8 | 6 | 6 | 0 | 2 | 15 | 8 | 7 | 0 | 7 |
+| 24 | 2.69B | Input reflection rank four | Search pairs /60 | 0 | 0 | 3 | 0 | 3 | 0 | 0 | 5 | 0 | 5 | 0 | 3 |
+| 24 | 2.69B | Input reflection rank four | Puzzles /96 | 17 | 11 | 8 | 6 | 7 | 1 | 2 | 23 | 9 | 14 | 3 | 6 |
+| 24 | 2.69B | Input reflection rank four | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| 24 | 2.69B | Input reflection rank four | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 768 | 2.69B | Recipient | Search /120 | 13 | 13 | 0 | 0 | 13 | 13 | 0 | 117 | 13 | 104 | 0 | 0 |
+| 768 | 2.69B | Recipient | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 768 | 2.69B | Recipient | Reading /24 | 17 | 17 | 0 | 0 | 6 | 6 | 0 | 24 | 17 | 7 | 0 | 0 |
+| 768 | 2.69B | Recipient | Search pairs /60 | 3 | 3 | 0 | 0 | 3 | 3 | 0 | 58 | 3 | 55 | 0 | 0 |
+| 768 | 2.69B | Recipient | Puzzles /96 | 19 | 19 | 0 | 0 | 7 | 7 | 0 | 92 | 19 | 73 | 0 | 0 |
+| 768 | 2.69B | Recipient | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | 0 | 22 | 0 | 0 |
+| 768 | 2.69B | Recipient | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 768 | 2.69B | Verified calculation | Search /120 | 0 | 0 | 13 | 0 | 13 | 0 | 0 | 117 | 0 | 117 | 0 | 13 |
+| 768 | 2.69B | Verified calculation | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 768 | 2.69B | Verified calculation | Reading /24 | 17 | 11 | 6 | 6 | 6 | 0 | 0 | 24 | 17 | 7 | 6 | 6 |
+| 768 | 2.69B | Verified calculation | Search pairs /60 | 0 | 0 | 3 | 0 | 3 | 0 | 0 | 58 | 0 | 58 | 0 | 3 |
+| 768 | 2.69B | Verified calculation | Puzzles /96 | 18 | 12 | 7 | 6 | 7 | 0 | 0 | 92 | 17 | 75 | 5 | 7 |
+| 768 | 2.69B | Verified calculation | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | 0 | 22 | 0 | 0 |
+| 768 | 2.69B | Verified calculation | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 768 | 2.69B | Input projection rank eight | Search /120 | 12 | 10 | 3 | 2 | 13 | 10 | 0 | 117 | 12 | 105 | 2 | 3 |
+| 768 | 2.69B | Input projection rank eight | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 768 | 2.69B | Input projection rank eight | Reading /24 | 17 | 17 | 0 | 0 | 6 | 6 | 0 | 24 | 17 | 7 | 0 | 0 |
+| 768 | 2.69B | Input projection rank eight | Search pairs /60 | 3 | 2 | 1 | 1 | 3 | 2 | 0 | 58 | 3 | 55 | 1 | 1 |
+| 768 | 2.69B | Input projection rank eight | Puzzles /96 | 18 | 12 | 7 | 6 | 7 | 2 | 2 | 92 | 17 | 75 | 5 | 7 |
+| 768 | 2.69B | Input projection rank eight | Logic pairs /24 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 22 | 1 | 21 | 1 | 0 |
+| 768 | 2.69B | Input projection rank eight | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 768 | 2.69B | Input reflection rank eight | Search /120 | 0 | 0 | 13 | 0 | 13 | 0 | 0 | 117 | 0 | 117 | 0 | 13 |
+| 768 | 2.69B | Input reflection rank eight | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 768 | 2.69B | Input reflection rank eight | Reading /24 | 15 | 9 | 8 | 6 | 6 | 0 | 2 | 24 | 15 | 9 | 6 | 8 |
+| 768 | 2.69B | Input reflection rank eight | Search pairs /60 | 0 | 0 | 3 | 0 | 3 | 0 | 0 | 58 | 0 | 58 | 0 | 3 |
+| 768 | 2.69B | Input reflection rank eight | Puzzles /96 | 16 | 10 | 9 | 6 | 7 | 1 | 3 | 92 | 15 | 77 | 5 | 9 |
+| 768 | 2.69B | Input reflection rank eight | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | 0 | 22 | 0 | 0 |
+| 768 | 2.69B | Input reflection rank eight | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 768 | 2.69B | Input projection rank four | Search /120 | 12 | 10 | 3 | 2 | 13 | 10 | 0 | 117 | 12 | 105 | 2 | 3 |
+| 768 | 2.69B | Input projection rank four | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 768 | 2.69B | Input projection rank four | Reading /24 | 17 | 17 | 0 | 0 | 6 | 6 | 0 | 24 | 17 | 7 | 0 | 0 |
+| 768 | 2.69B | Input projection rank four | Search pairs /60 | 3 | 2 | 1 | 1 | 3 | 2 | 0 | 58 | 3 | 55 | 1 | 1 |
+| 768 | 2.69B | Input projection rank four | Puzzles /96 | 17 | 12 | 7 | 5 | 7 | 2 | 2 | 92 | 16 | 76 | 4 | 7 |
+| 768 | 2.69B | Input projection rank four | Logic pairs /24 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 22 | 1 | 21 | 1 | 0 |
+| 768 | 2.69B | Input projection rank four | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 768 | 2.69B | Input reflection rank four | Search /120 | 0 | 0 | 13 | 0 | 13 | 0 | 0 | 117 | 0 | 117 | 0 | 13 |
+| 768 | 2.69B | Input reflection rank four | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 768 | 2.69B | Input reflection rank four | Reading /24 | 15 | 9 | 8 | 6 | 6 | 0 | 2 | 24 | 15 | 9 | 6 | 8 |
+| 768 | 2.69B | Input reflection rank four | Search pairs /60 | 0 | 0 | 3 | 0 | 3 | 0 | 0 | 58 | 0 | 58 | 0 | 3 |
+| 768 | 2.69B | Input reflection rank four | Puzzles /96 | 17 | 11 | 8 | 6 | 7 | 1 | 2 | 92 | 16 | 76 | 5 | 8 |
+| 768 | 2.69B | Input reflection rank four | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | 0 | 22 | 0 | 0 |
+| 768 | 2.69B | Input reflection rank four | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 24 | 8B | Recipient | Search /120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 | 20 | 0 | 0 |
+| 24 | 8B | Recipient | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 8B | Recipient | Reading /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | 0 | 15 | 0 | 0 |
+| 24 | 8B | Recipient | Search pairs /60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 8B | Recipient | Puzzles /96 | 15 | 15 | 0 | 0 | 15 | 15 | 0 | 23 | 14 | 9 | 0 | 0 |
+| 24 | 8B | Recipient | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| 24 | 8B | Recipient | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 8B | Verified calculation | Search /120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 | 20 | 0 | 0 |
+| 24 | 8B | Verified calculation | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 8B | Verified calculation | Reading /24 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 15 | 1 | 14 | 1 | 0 |
+| 24 | 8B | Verified calculation | Search pairs /60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 8B | Verified calculation | Puzzles /96 | 0 | 0 | 15 | 0 | 15 | 0 | 0 | 23 | 0 | 23 | 0 | 14 |
+| 24 | 8B | Verified calculation | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| 24 | 8B | Verified calculation | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 8B | Input projection rank eight | Search /120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 | 20 | 0 | 0 |
+| 24 | 8B | Input projection rank eight | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 8B | Input projection rank eight | Reading /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | 0 | 15 | 0 | 0 |
+| 24 | 8B | Input projection rank eight | Search pairs /60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 8B | Input projection rank eight | Puzzles /96 | 18 | 9 | 6 | 9 | 15 | 9 | 0 | 23 | 11 | 12 | 3 | 6 |
+| 24 | 8B | Input projection rank eight | Logic pairs /24 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 2 | 1 | 1 | 1 | 0 |
+| 24 | 8B | Input projection rank eight | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 8B | Input reflection rank eight | Search /120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 | 20 | 0 | 0 |
+| 24 | 8B | Input reflection rank eight | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 8B | Input reflection rank eight | Reading /24 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 15 | 1 | 14 | 1 | 0 |
+| 24 | 8B | Input reflection rank eight | Search pairs /60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 8B | Input reflection rank eight | Puzzles /96 | 0 | 0 | 15 | 0 | 15 | 0 | 0 | 23 | 0 | 23 | 0 | 14 |
+| 24 | 8B | Input reflection rank eight | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| 24 | 8B | Input reflection rank eight | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 8B | Input projection rank four | Search /120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 | 20 | 0 | 0 |
+| 24 | 8B | Input projection rank four | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 8B | Input projection rank four | Reading /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | 0 | 15 | 0 | 0 |
+| 24 | 8B | Input projection rank four | Search pairs /60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 8B | Input projection rank four | Puzzles /96 | 16 | 9 | 6 | 7 | 15 | 9 | 0 | 23 | 10 | 13 | 2 | 6 |
+| 24 | 8B | Input projection rank four | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| 24 | 8B | Input projection rank four | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 8B | Input reflection rank four | Search /120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 | 20 | 0 | 0 |
+| 24 | 8B | Input reflection rank four | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 8B | Input reflection rank four | Reading /24 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 15 | 1 | 14 | 1 | 0 |
+| 24 | 8B | Input reflection rank four | Search pairs /60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| 24 | 8B | Input reflection rank four | Puzzles /96 | 0 | 0 | 15 | 0 | 15 | 0 | 0 | 23 | 0 | 23 | 0 | 14 |
+| 24 | 8B | Input reflection rank four | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| 24 | 8B | Input reflection rank four | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 768 | 8B | Recipient | Search /120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 117 | 0 | 117 | 0 | 0 |
+| 768 | 8B | Recipient | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 768 | 8B | Recipient | Reading /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 768 | 8B | Recipient | Search pairs /60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 58 | 0 | 58 | 0 | 0 |
+| 768 | 8B | Recipient | Puzzles /96 | 15 | 15 | 0 | 0 | 15 | 15 | 0 | 92 | 15 | 77 | 0 | 0 |
+| 768 | 8B | Recipient | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | 0 | 22 | 0 | 0 |
+| 768 | 8B | Recipient | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 768 | 8B | Verified calculation | Search /120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 117 | 0 | 117 | 0 | 0 |
+| 768 | 8B | Verified calculation | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 768 | 8B | Verified calculation | Reading /24 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 24 | 2 | 22 | 2 | 0 |
+| 768 | 8B | Verified calculation | Search pairs /60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 58 | 0 | 58 | 0 | 0 |
+| 768 | 8B | Verified calculation | Puzzles /96 | 0 | 0 | 15 | 0 | 15 | 0 | 0 | 92 | 0 | 92 | 0 | 15 |
+| 768 | 8B | Verified calculation | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | 0 | 22 | 0 | 0 |
+| 768 | 8B | Verified calculation | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 768 | 8B | Input projection rank eight | Search /120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 117 | 0 | 117 | 0 | 0 |
+| 768 | 8B | Input projection rank eight | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 768 | 8B | Input projection rank eight | Reading /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 768 | 8B | Input projection rank eight | Search pairs /60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 58 | 0 | 58 | 0 | 0 |
+| 768 | 8B | Input projection rank eight | Puzzles /96 | 18 | 9 | 6 | 9 | 15 | 9 | 0 | 92 | 17 | 75 | 8 | 6 |
+| 768 | 8B | Input projection rank eight | Logic pairs /24 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 22 | 1 | 21 | 1 | 0 |
+| 768 | 8B | Input projection rank eight | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 768 | 8B | Input reflection rank eight | Search /120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 117 | 0 | 117 | 0 | 0 |
+| 768 | 8B | Input reflection rank eight | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 768 | 8B | Input reflection rank eight | Reading /24 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 24 | 2 | 22 | 2 | 0 |
+| 768 | 8B | Input reflection rank eight | Search pairs /60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 58 | 0 | 58 | 0 | 0 |
+| 768 | 8B | Input reflection rank eight | Puzzles /96 | 0 | 0 | 15 | 0 | 15 | 0 | 0 | 92 | 0 | 92 | 0 | 15 |
+| 768 | 8B | Input reflection rank eight | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | 0 | 22 | 0 | 0 |
+| 768 | 8B | Input reflection rank eight | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 768 | 8B | Input projection rank four | Search /120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 117 | 0 | 117 | 0 | 0 |
+| 768 | 8B | Input projection rank four | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 768 | 8B | Input projection rank four | Reading /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 768 | 8B | Input projection rank four | Search pairs /60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 58 | 0 | 58 | 0 | 0 |
+| 768 | 8B | Input projection rank four | Puzzles /96 | 16 | 9 | 6 | 7 | 15 | 9 | 0 | 92 | 15 | 77 | 6 | 6 |
+| 768 | 8B | Input projection rank four | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | 0 | 22 | 0 | 0 |
+| 768 | 8B | Input projection rank four | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 768 | 8B | Input reflection rank four | Search /120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 117 | 0 | 117 | 0 | 0 |
+| 768 | 8B | Input reflection rank four | Wrong month /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 768 | 8B | Input reflection rank four | Reading /24 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 24 | 2 | 22 | 2 | 0 |
+| 768 | 8B | Input reflection rank four | Search pairs /60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 58 | 0 | 58 | 0 | 0 |
+| 768 | 8B | Input reflection rank four | Puzzles /96 | 0 | 0 | 15 | 0 | 15 | 0 | 0 | 92 | 0 | 92 | 0 | 15 |
+| 768 | 8B | Input reflection rank four | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | 0 | 22 | 0 | 0 |
+| 768 | 8B | Input reflection rank four | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 24 | 14B | Recipient | Search /120 | 38 | 38 | 0 | 0 | 2 | 2 | 0 | 20 | 18 | 2 | 0 | 0 |
+| 24 | 14B | Recipient | Wrong month /24 | 19 | 19 | 0 | 0 | 1 | 1 | 0 | 5 | 5 | 0 | 0 | 0 |
+| 24 | 14B | Recipient | Reading /24 | 14 | 14 | 0 | 0 | 1 | 1 | 0 | 15 | 10 | 5 | 0 | 0 |
+| 24 | 14B | Recipient | Search pairs /60 | 13 | 13 | 0 | 0 | 1 | 1 | 0 | 5 | 5 | 0 | 0 | 0 |
+| 24 | 14B | Recipient | Puzzles /96 | 21 | 21 | 0 | 0 | 7 | 7 | 0 | 23 | 14 | 9 | 0 | 0 |
+| 24 | 14B | Recipient | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| 24 | 14B | Recipient | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 14B | Verified calculation | Search /120 | 36 | 36 | 2 | 0 | 2 | 0 | 0 | 20 | 18 | 2 | 0 | 0 |
+| 24 | 14B | Verified calculation | Wrong month /24 | 18 | 18 | 1 | 0 | 1 | 0 | 0 | 5 | 5 | 0 | 0 | 0 |
+| 24 | 14B | Verified calculation | Reading /24 | 19 | 13 | 1 | 6 | 1 | 0 | 0 | 15 | 10 | 5 | 1 | 1 |
+| 24 | 14B | Verified calculation | Search pairs /60 | 12 | 12 | 1 | 0 | 1 | 0 | 0 | 5 | 5 | 0 | 0 | 0 |
+| 24 | 14B | Verified calculation | Puzzles /96 | 17 | 14 | 7 | 3 | 7 | 0 | 0 | 23 | 11 | 12 | 0 | 3 |
+| 24 | 14B | Verified calculation | Logic pairs /24 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| 24 | 14B | Verified calculation | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 14B | Input projection rank eight | Search /120 | 37 | 37 | 1 | 0 | 2 | 1 | 0 | 20 | 18 | 2 | 0 | 0 |
+| 24 | 14B | Input projection rank eight | Wrong month /24 | 18 | 18 | 1 | 0 | 1 | 0 | 0 | 5 | 5 | 0 | 0 | 0 |
+| 24 | 14B | Input projection rank eight | Reading /24 | 20 | 13 | 1 | 7 | 1 | 0 | 0 | 15 | 11 | 4 | 2 | 1 |
+| 24 | 14B | Input projection rank eight | Search pairs /60 | 12 | 12 | 1 | 0 | 1 | 0 | 0 | 5 | 5 | 0 | 0 | 0 |
+| 24 | 14B | Input projection rank eight | Puzzles /96 | 19 | 16 | 5 | 3 | 7 | 2 | 0 | 23 | 13 | 10 | 1 | 2 |
+| 24 | 14B | Input projection rank eight | Logic pairs /24 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 2 | 1 | 1 | 1 | 0 |
+| 24 | 14B | Input projection rank eight | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 14B | Input reflection rank eight | Search /120 | 36 | 36 | 2 | 0 | 2 | 0 | 0 | 20 | 18 | 2 | 0 | 0 |
+| 24 | 14B | Input reflection rank eight | Wrong month /24 | 18 | 18 | 1 | 0 | 1 | 0 | 0 | 5 | 5 | 0 | 0 | 0 |
+| 24 | 14B | Input reflection rank eight | Reading /24 | 18 | 13 | 1 | 5 | 1 | 1 | 1 | 15 | 10 | 5 | 1 | 1 |
+| 24 | 14B | Input reflection rank eight | Search pairs /60 | 12 | 12 | 1 | 0 | 1 | 0 | 0 | 5 | 5 | 0 | 0 | 0 |
+| 24 | 14B | Input reflection rank eight | Puzzles /96 | 16 | 14 | 7 | 2 | 7 | 0 | 0 | 23 | 11 | 12 | 0 | 3 |
+| 24 | 14B | Input reflection rank eight | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| 24 | 14B | Input reflection rank eight | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 14B | Input projection rank four | Search /120 | 37 | 37 | 1 | 0 | 2 | 1 | 0 | 20 | 18 | 2 | 0 | 0 |
+| 24 | 14B | Input projection rank four | Wrong month /24 | 18 | 18 | 1 | 0 | 1 | 0 | 0 | 5 | 5 | 0 | 0 | 0 |
+| 24 | 14B | Input projection rank four | Reading /24 | 20 | 13 | 1 | 7 | 1 | 0 | 0 | 15 | 11 | 4 | 2 | 1 |
+| 24 | 14B | Input projection rank four | Search pairs /60 | 12 | 12 | 1 | 0 | 1 | 0 | 0 | 5 | 5 | 0 | 0 | 0 |
+| 24 | 14B | Input projection rank four | Puzzles /96 | 19 | 16 | 5 | 3 | 7 | 2 | 0 | 23 | 12 | 11 | 0 | 2 |
+| 24 | 14B | Input projection rank four | Logic pairs /24 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| 24 | 14B | Input projection rank four | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 14B | Input reflection rank four | Search /120 | 36 | 36 | 2 | 0 | 2 | 0 | 0 | 20 | 18 | 2 | 0 | 0 |
+| 24 | 14B | Input reflection rank four | Wrong month /24 | 18 | 18 | 1 | 0 | 1 | 0 | 0 | 5 | 5 | 0 | 0 | 0 |
+| 24 | 14B | Input reflection rank four | Reading /24 | 18 | 13 | 1 | 5 | 1 | 1 | 1 | 15 | 10 | 5 | 1 | 1 |
+| 24 | 14B | Input reflection rank four | Search pairs /60 | 12 | 12 | 1 | 0 | 1 | 0 | 0 | 5 | 5 | 0 | 0 | 0 |
+| 24 | 14B | Input reflection rank four | Puzzles /96 | 16 | 14 | 7 | 2 | 7 | 0 | 0 | 23 | 11 | 12 | 0 | 3 |
+| 24 | 14B | Input reflection rank four | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| 24 | 14B | Input reflection rank four | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 768 | 14B | Recipient | Search /120 | 38 | 38 | 0 | 0 | 2 | 2 | 0 | 117 | 38 | 79 | 0 | 0 |
+| 768 | 14B | Recipient | Wrong month /24 | 19 | 19 | 0 | 0 | 1 | 1 | 0 | 24 | 19 | 5 | 0 | 0 |
+| 768 | 14B | Recipient | Reading /24 | 14 | 14 | 0 | 0 | 1 | 1 | 0 | 24 | 14 | 10 | 0 | 0 |
+| 768 | 14B | Recipient | Search pairs /60 | 13 | 13 | 0 | 0 | 1 | 1 | 0 | 58 | 13 | 45 | 0 | 0 |
+| 768 | 14B | Recipient | Puzzles /96 | 21 | 21 | 0 | 0 | 7 | 7 | 0 | 92 | 20 | 72 | 0 | 0 |
+| 768 | 14B | Recipient | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | 0 | 22 | 0 | 0 |
+| 768 | 14B | Recipient | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 768 | 14B | Verified calculation | Search /120 | 36 | 36 | 2 | 0 | 2 | 0 | 0 | 117 | 36 | 81 | 0 | 2 |
+| 768 | 14B | Verified calculation | Wrong month /24 | 18 | 18 | 1 | 0 | 1 | 0 | 0 | 24 | 18 | 6 | 0 | 1 |
+| 768 | 14B | Verified calculation | Reading /24 | 19 | 13 | 1 | 6 | 1 | 0 | 0 | 24 | 19 | 5 | 6 | 1 |
+| 768 | 14B | Verified calculation | Search pairs /60 | 12 | 12 | 1 | 0 | 1 | 0 | 0 | 58 | 12 | 46 | 0 | 1 |
+| 768 | 14B | Verified calculation | Puzzles /96 | 17 | 14 | 7 | 3 | 7 | 0 | 0 | 92 | 16 | 76 | 3 | 7 |
+| 768 | 14B | Verified calculation | Logic pairs /24 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 22 | 1 | 21 | 1 | 0 |
+| 768 | 14B | Verified calculation | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 768 | 14B | Input projection rank eight | Search /120 | 37 | 37 | 1 | 0 | 2 | 1 | 0 | 117 | 37 | 80 | 0 | 1 |
+| 768 | 14B | Input projection rank eight | Wrong month /24 | 18 | 18 | 1 | 0 | 1 | 0 | 0 | 24 | 18 | 6 | 0 | 1 |
+| 768 | 14B | Input projection rank eight | Reading /24 | 20 | 13 | 1 | 7 | 1 | 0 | 0 | 24 | 20 | 4 | 7 | 1 |
+| 768 | 14B | Input projection rank eight | Search pairs /60 | 12 | 12 | 1 | 0 | 1 | 0 | 0 | 58 | 12 | 46 | 0 | 1 |
+| 768 | 14B | Input projection rank eight | Puzzles /96 | 19 | 16 | 5 | 3 | 7 | 2 | 0 | 92 | 18 | 74 | 3 | 5 |
+| 768 | 14B | Input projection rank eight | Logic pairs /24 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 22 | 2 | 20 | 2 | 0 |
+| 768 | 14B | Input projection rank eight | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 768 | 14B | Input reflection rank eight | Search /120 | 36 | 36 | 2 | 0 | 2 | 0 | 0 | 117 | 36 | 81 | 0 | 2 |
+| 768 | 14B | Input reflection rank eight | Wrong month /24 | 18 | 18 | 1 | 0 | 1 | 0 | 0 | 24 | 18 | 6 | 0 | 1 |
+| 768 | 14B | Input reflection rank eight | Reading /24 | 18 | 13 | 1 | 5 | 1 | 1 | 1 | 24 | 18 | 6 | 5 | 1 |
+| 768 | 14B | Input reflection rank eight | Search pairs /60 | 12 | 12 | 1 | 0 | 1 | 0 | 0 | 58 | 12 | 46 | 0 | 1 |
+| 768 | 14B | Input reflection rank eight | Puzzles /96 | 16 | 14 | 7 | 2 | 7 | 0 | 0 | 92 | 15 | 77 | 2 | 7 |
+| 768 | 14B | Input reflection rank eight | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | 0 | 22 | 0 | 0 |
+| 768 | 14B | Input reflection rank eight | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 768 | 14B | Input projection rank four | Search /120 | 37 | 37 | 1 | 0 | 2 | 1 | 0 | 117 | 37 | 80 | 0 | 1 |
+| 768 | 14B | Input projection rank four | Wrong month /24 | 18 | 18 | 1 | 0 | 1 | 0 | 0 | 24 | 18 | 6 | 0 | 1 |
+| 768 | 14B | Input projection rank four | Reading /24 | 20 | 13 | 1 | 7 | 1 | 0 | 0 | 24 | 20 | 4 | 7 | 1 |
+| 768 | 14B | Input projection rank four | Search pairs /60 | 12 | 12 | 1 | 0 | 1 | 0 | 0 | 58 | 12 | 46 | 0 | 1 |
+| 768 | 14B | Input projection rank four | Puzzles /96 | 19 | 16 | 5 | 3 | 7 | 2 | 0 | 92 | 18 | 74 | 3 | 5 |
+| 768 | 14B | Input projection rank four | Logic pairs /24 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 22 | 1 | 21 | 1 | 0 |
+| 768 | 14B | Input projection rank four | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| 768 | 14B | Input reflection rank four | Search /120 | 36 | 36 | 2 | 0 | 2 | 0 | 0 | 117 | 36 | 81 | 0 | 2 |
+| 768 | 14B | Input reflection rank four | Wrong month /24 | 18 | 18 | 1 | 0 | 1 | 0 | 0 | 24 | 18 | 6 | 0 | 1 |
+| 768 | 14B | Input reflection rank four | Reading /24 | 18 | 13 | 1 | 5 | 1 | 1 | 1 | 24 | 18 | 6 | 5 | 1 |
+| 768 | 14B | Input reflection rank four | Search pairs /60 | 12 | 12 | 1 | 0 | 1 | 0 | 0 | 58 | 12 | 46 | 0 | 1 |
+| 768 | 14B | Input reflection rank four | Puzzles /96 | 16 | 14 | 7 | 2 | 7 | 0 | 0 | 92 | 15 | 77 | 2 | 7 |
+| 768 | 14B | Input reflection rank four | Logic pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | 0 | 22 | 0 | 0 |
+| 768 | 14B | Input reflection rank four | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+
+### Did halving the adapter rank preserve the same decisions?
+
+Compare the saved rank-eight calculation adapter before and after tool protection. For each layer multiply the two factors and measure the share of squared weight magnitude in the leading one, two and four singular directions. Error compares the actual rank-four file to the protected rank-eight file by squared relative Frobenius norm. This measures only the adapter.
+
+| Student | Layer | Original one | Two | Four | Protected one | Two | Four | Error |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | 4 | 49.942% | 77.000% | 91.831% | 48.370% | 76.162% | 91.437% | 8.563% |
+| 2.69B | 7 | 64.441% | 89.121% | 96.764% | 61.084% | 87.797% | 96.345% | 3.655% |
+| 2.69B | 17 | 92.865% | 97.650% | 99.047% | 92.307% | 97.454% | 98.965% | 1.035% |
+| 2.69B | 25 | 76.884% | 90.589% | 97.637% | 75.633% | 90.020% | 97.513% | 2.487% |
+| 8B | 4 | 68.384% | 85.905% | 95.558% | 68.713% | 85.914% | 95.467% | 4.533% |
+| 8B | 7 | 74.372% | 92.493% | 97.478% | 72.407% | 91.871% | 97.246% | 2.754% |
+| 8B | 17 | 84.769% | 94.197% | 98.736% | 83.791% | 93.772% | 98.626% | 1.374% |
+| 8B | 25 | 94.705% | 98.497% | 99.702% | 94.421% | 98.401% | 99.681% | 0.319% |
+| 14B | 4 | 50.264% | 73.957% | 90.721% | 49.732% | 73.659% | 90.597% | 9.403% |
+| 14B | 7 | 91.099% | 95.455% | 98.899% | 90.726% | 95.174% | 98.820% | 1.180% |
+| 14B | 17 | 61.307% | 88.639% | 98.687% | 60.385% | 88.376% | 98.625% | 1.375% |
+| 14B | 25 | 54.585% | 98.407% | 99.519% | 54.545% | 98.364% | 99.504% | 0.496% |
+
+All comparisons use the same base at both ranks. File sizes count the added adapter alone. Base weights, runtime buffers and generation cost remain separate.
+
+| Student | Rank eight bytes | Rank four bytes | Saved bytes |
+|---|---:|---:|---:|
+| 2.69B | 590,560 | 295,648 | 294,912 |
+| 8B | 1,180,264 | 590,432 | 589,832 |
+| 14B | 1,376,872 | 688,736 | 688,136 |
+
+The two ranks answer the same items with a limit of 24 tokens per response. Shared requires the same successful decisions. Gains and losses follow the move from eight to four. The last two columns restrict those changes to decisions the 120B teacher also got right at 24 tokens.
+
+| Student | Task | Eight | Four | Shared | Gain | Loss | Teacher gain | Teacher loss |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | Search /120 | 12 | 12 | 12 | 0 | 0 | 0 | 0 |
+| 2.69B | Search pairs /60 | 3 | 3 | 3 | 0 | 0 | 0 | 0 |
+| 2.69B | Reading /24 | 17 | 17 | 17 | 0 | 0 | 0 | 0 |
+| 2.69B | Puzzles /96 | 18 | 17 | 17 | 0 | 1 | 0 | 1 |
+| 2.69B | Logic pairs /24 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 2.69B | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | Search /120 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | Search pairs /60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | Reading /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 8B | Puzzles /96 | 18 | 16 | 16 | 0 | 2 | 0 | 1 |
+| 8B | Logic pairs /24 | 1 | 0 | 0 | 0 | 1 | 0 | 1 |
+| 8B | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 14B | Search /120 | 37 | 37 | 37 | 0 | 0 | 0 | 0 |
+| 14B | Search pairs /60 | 12 | 12 | 12 | 0 | 0 | 0 | 0 |
+| 14B | Reading /24 | 20 | 20 | 20 | 0 | 0 | 0 | 0 |
+| 14B | Puzzles /96 | 19 | 19 | 18 | 1 | 1 | 0 | 1 |
+| 14B | Logic pairs /24 | 2 | 1 | 1 | 0 | 1 | 0 | 1 |
+| 14B | Letter pairs /24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Compare puzzle answers lost when moving from rank eight to rank four. A shared family allows a different question from the same underlying problem. The final columns count identical losses among the teacher’s successes at each response limit. These are exploratory checks on the same 96 questions.
+
+| First | Second | First lost | Second lost | Same answer | Same family | Teacher 24 | Teacher 768 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 2.69B | 8B | 1 | 2 | 0 | 0 | 0 | 0 |
+| 2.69B | 14B | 1 | 1 | 0 | 0 | 0 | 0 |
+| 8B | 14B | 2 | 1 | 1 | 1 | 1 | 1 |
+
 ### Did changing the measurement change the final answer?
 
 Each of eight Fresh pairs reverses the required A or B choice by replacing one reading. Constant means the same valid choice twice. Reversed means that both answers were incorrect and different. Invalid includes a cutoff or any unrecognized reply. Shared losses are the pairs solved by both teacher and recipient and lost by both projected ranks. The last column counts constant answers on those losses where both prompts reached the work limit before the reserved final answer.

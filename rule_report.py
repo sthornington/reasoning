@@ -312,6 +312,8 @@ def across_families(qs, results):
     matched = {
         "rule-reflect-eight": "rule-input-eight",
         "rule-reflect-four": "rule-input-four",
+        "rule-repair-flip": "rule-repair-eight",
+        "rule-repair-smallflip": "rule-repair-four",
         "rule-remeasure-flip": "rule-remeasure",
         "rule-reuse-flip": "rule-reuse",
         "rule-blend-avg": "rule-blend",
@@ -328,6 +330,7 @@ def across_families(qs, results):
                 and key not in r.REUSE
                 and key not in r.NULL
                 and key not in r.rm.SUBSET
+                and key not in r.rm.REPAIR
             ):
                 continue
             if control in matched and matched[control] != key:
@@ -446,7 +449,9 @@ def report():
         return []
     import rule_baseline
     import rule_cross
+    import rule_cross_summary
     import rule_null
+    import rule_repair_report
     import rule_reuse
     import rule_subset_report
     import rule_work
@@ -639,5 +644,7 @@ def report():
         + rule_cross.report()
         + rule_baseline.report()
         + rule_cross.report(rule_cross.FOURTEEN)
+        + rule_cross_summary.compare()
+        + rule_repair_report.report()
         + rule_subset_report.report()
     )

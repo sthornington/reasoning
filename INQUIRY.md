@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Halving the calculation adapter kept the same successful searches and readings on the 2.69B and 14B students. Both lost a logic answer the teacher solved. The 8B student also lost one of the teacher’s answers, the same one as the 14B.
+
+The [three-student comparison](INQUIRY.md#does-halving-the-adapter-preserve-the-same-skills) separates weight magnitude from preserved decisions. The [14B replication](INQUIRY.md#did-the-input-projection-protect-the-14b-model) checked search, reading and puzzles after the same four-layer procedure.
+
 The 120B teacher solved 141 of 144 logic questions with room to deliberate. Every completed answer was correct. In direct answers, the 2.69B student became more consistent under rewrites but less able to switch rules. Correct pairs fell from twelve to seven. We rejected this edit.
 
 The [three new weight edits](INQUIRY.md#did-more-consistent-clue-weights-improve-reasoning) change only 24 rows in the last layer. The strongest control by individual score solved the fewest pairs.
@@ -58,6 +62,7 @@ On the [first test](INQUIRY.md#can-we-choose-channels-before-the-first-damaging-
 
 | What changed | What repeated | What limits the result |
 |---|---|---|
+| [Tool protection at two ranks](INQUIRY.md#does-halving-the-adapter-preserve-the-same-skills) | The projected update had a smaller response than its reflection at every measured layer and tool position group in all three students. | Rank four lost at least one previously correct logic answer on each student. The 8B baseline had no successful searches to protect. |
 | [Which channels can compensate for each other](INQUIRY.md#does-changing-the-width-change-the-ranking-result) | Accounting for interactions reduced squared calibration error by 13.00% at 2.39B and 10.92% at 2.69B. | Fresh reasoning improved by seven teacher pairs at 2.39B. At 2.69B joint selection gained six and lost six. The wider edit lost two previous teacher searches. |
 | [How many actions compete](INQUIRY.md#can-we-recover-reading-without-giving-up-search) | Replaying the same prompts with and without a competing action exposes cases where the first-token test predicts the wrong behavior. | Comparing WEB against just the two verdicts overlooked 18 database calls on 24 mismatches. Measuring all first tokens still leaves command arguments, follow-up searches and verdicts untested. |
 | [Ranking channels before cutting](INQUIRY.md#does-individual-ranking-help-on-the-broader-reasoning-test) | At the same 2.69B size the individual fit kept 13 more teacher successes on 32 pairs, 24 more on 112 pairs and 11 more on 56 pairs than the block cut. | The broader comparisons change both selection and fitting. All three tests use the same student and teacher. The new file lost 23 of the intact student's 59 matches on the largest test. |
@@ -1054,7 +1059,40 @@ The unedited student exhausted the 24-token limit on every first request. The pr
 | All searches /120 | 38 | 20 | 117 |
 | Separate reading controls /24 | 14 | 15 | 24 |
 
-The 14B model retained 18 of the short teacher's 20 searches, all five complete search pairs and ten of 15 reading successes. It answered 21 direct puzzles correctly, including 14 of the teacher's 23. It still missed 79 searches solved by the deliberating teacher. The [next 14B comparison](ACTIVATIONS.md#does-the-projection-protect-14b-search-decisions) tests whether a projected calculation adapter can preserve the searches that this checkpoint already handles.
+The 14B model retained 18 of the short teacher's 20 searches, all five complete search pairs and ten of 15 reading successes. It answered 21 direct puzzles correctly, including 14 of the teacher's 23. It still missed 79 searches solved by the deliberating teacher.
+
+### Did the input projection protect the 14B model?
+
+**It recovered one of two lost searches and left the other unsolved.** We repeated the [same procedure](ACTIVATIONS.md#does-the-projection-protect-14b-search-decisions) at layers 4, 7, 17 and 25 on the native 14B model. The unadapted replay matched every earlier action and puzzle answer. The short tests give every model 24 tokens per reply. Reading supplies the evidence. Each search requires valid calls, correct arguments and the right final decision.
+
+| 14B file | Searches /120 | Wrong month /24 | Reading /24 | Puzzles /96 | Logic pairs /24 |
+|---|---:|---:|---:|---:|---:|
+| Original | 38 | 19 | 14 | 21 | 0 |
+| Calculation training | 36 | 18 | 19 | 17 | 1 |
+| Protected rank eight | 37 | 18 | 20 | 19 | 2 |
+| Rank eight reflection | 36 | 18 | 18 | 16 | 0 |
+| Protected rank four | 37 | 18 | 20 | 19 | 1 |
+| Rank four reflection | 36 | 18 | 18 | 16 | 0 |
+
+The two protected files both lost the same wrong-month search. Both gained seven supplied readings and lost one of the original fourteen. This loss fails the protection requirement. On the puzzles each gained three answers and lost five compared with the original. Neither solved a letter pair. The [individual outcomes](reports/cognition.md#does-protecting-tool-inputs-work-on-the-14b-student) distinguish individual successes from getting both directions of a comparison right.
+
+The short teacher solved 20 searches. Both protected files kept 18 of them. With deliberation and 768 tokens per turn the teacher solved 117. The short 14B files kept 37 of those, leaving 80 unsolved. They each kept 18 of the deliberating teacher’s 92 puzzle answers. Comparing across limits measures the remaining gap under these policies. It cannot tell us what the students would have done with the same allowance.
+
+### Does halving the adapter preserve the same skills?
+
+**The weight change repeated across three students. Preserving reasoning remains unresolved.** We protected the 504 activations used to write tool replies in each student. On an independent catalog the adapter’s squared response was below 0.22% of its original value at each measured layer, both at the start and later in a command. The matched reflections exceeded 232%. These checks cover two ranks and four layers on the 2.69B, 8B and 14B students from the same model family. The [full comparison](reports/cognition.md#what-did-protecting-the-same-inputs-preserve-across-students) includes every student’s original decisions.
+
+Four singular directions carried between 90.6% and 99.7% of the protected update’s squared weight magnitude across the twelve layers tested. We compared actual reloaded files on the same independent catalog and the same 96 direct puzzles. Each entry under Search and Reading counts the successes shared by both ranks. Neither rank had any other successes on those two tasks.
+
+| Student | Adapter bytes saved | Search /120 | Reading /24 | Puzzles at rank eight | Puzzles at rank four | Puzzle gains | Puzzle losses |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B | 294,912 | 12 | 17 | 18 | 17 | 0 | 1 |
+| 8B | 589,832 | 0 | 0 | 18 | 16 | 0 | 2 |
+| 14B | 688,136 | 37 | 20 | 19 | 19 | 1 | 1 |
+
+The 8B baseline completed no searches, so its zeros provide no evidence for preservation. All four lost puzzle answers were logic decisions. The 8B and 14B lost the same question that both teacher modes solved. On 14B the gain elsewhere hid a drop from two complete logic pairs to one. On 8B the only complete logic pair disappeared. The 2.69B loss came from a different problem. [Rank and overlap measurements](reports/cognition.md#did-halving-the-adapter-rank-preserve-the-same-decisions) use the saved weights and count identical decisions.
+
+These savings affect only the adapters. The 14B base stayed at 13,945,031,680 parameters. Peak PyTorch allocation was 27.95 GiB with both ranks held for comparison. The two tool evaluations took 45.7 and 46.1 seconds, respectively. We have no evidence of a speed gain here. The [next experiment](ACTIVATIONS.md#can-we-restore-calculation-responses-while-leaving-search-inputs-alone) uses calculation activations to choose what to keep in the space remaining after tool protection.
 
 ### When does the 14B model refresh the record?
 
