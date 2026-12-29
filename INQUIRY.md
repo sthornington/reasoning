@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+The [four-layer arithmetic repair](INQUIRY.md#what-did-the-arithmetic-repair-cost-in-tool-use) raised multiplication from 12 to 16 of 32 pairs. Staying under 1.60 GB cut searches from 54 to 22 of 192. Allowing the file to grow to 1.64 GB recovered the total to 55, but lost 19 of Shield's original successes. The 120B teacher solved all 32 multiplication pairs.
+
 With 768 tokens per action, the protected student solved 52 of 192 offline searches, up from three before training. The 120B teacher solved 188. Keeping the longer instructions and requiring an immediate action raised the student's score to 97, but cost it four supplied-evidence readings overall.
 
 On the [weather-station searches](INQUIRY.md#what-changed-when-the-teacher-had-time-to-think), the 120B teacher solved 119 of 120 with room to think. The full student used all 768 tokens on every search without completing its first call. Keeping the student guidance and requiring an immediate action recovered 34 searches. Only 14 of 60 pairs passed in both directions, compared with 59 for the deliberating teacher.
@@ -7831,6 +7833,26 @@ Each pair requires both products under both phrasings. The two columns use diffe
 
 The activation ranking separated responses to a changed input more clearly than it predicted the benefits of restoring packed weights. The results suggest testing contribution against actual absence as its own selection criterion. The check needs to cover losses of existing successes and the outcome of joint substitutions throughout generation.
 
+### What did the arithmetic repair cost in tool use?
+
+**The four extra multiplication pairs came with a net loss of 32 searches.** To locate the damage, we compared two ways to restore the same four feed-forward layers. One copy grew by 39.7 MB relative to Shield. The other removed three groups from each of twelve other layers to stay under Shield's file size. We repeated both treatments with four lower-ranked layers. All four files used the same action limit of 24 tokens. The two catalogs contain 192 searches and 48 readings with all the evidence supplied.
+
+| File | Bytes | Products /32 | Searches /192 | Kept from Shield /54 | Gained | Lost | Read /48 | Other year, both wordings /120 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Shield | 1,603,062,368 | 12 | 54 | 54 | 0 | 0 | 27 | 27 |
+| High with cuts | 1,597,532,896 | 16 | 22 | 13 | 9 | 41 | 27 | 7 |
+| Low with cuts | 1,597,532,896 | 13 | 28 | 16 | 12 | 38 | 32 | 11 |
+| High with growth | 1,642,728,160 | 16 | 55 | 35 | 20 | 19 | 32 | 29 |
+| Low with growth | 1,642,728,160 | 15 | 50 | 40 | 10 | 14 | 32 | 21 |
+
+For the higher-ranked restoration with cuts, 36 of the 41 lost searches failed on the first request. Two broke on a later request and three at judgment. Neither copy with cuts retained any of the 27 searches Shield solved by looking up the card and then the measurement. Without those cuts the higher-ranked restoration kept 13 of the 27, and the lower-ranked one kept 21. Compared directly with its larger counterpart, the high copy with cuts lost 39 searches and gained six. The difference isolates the combined effect of the twelve cuts for these two restorations. It leaves open which layers caused the damage or whether their effects interact.
+
+The larger high copy gained one search overall. It lost five of Shield's successes shared with the short-budget teacher and gained one such success. This left 14 of the teacher's 47 searches solved. The teacher itself solved 188 with time to think. In the other year, the larger high copy passed six of 60 paired searches under both phrasings. None of those six were among the 14 the short-budget teacher passed. The [full comparisons](reports/cognition.md#did-restoring-physical-weights-recover-independent-decisions) show new and lost successes separately for each reference.
+
+On the reused reasoning panel, the high copy with cuts solved 13 of 48 unaided pairs. Shield solved 14. The edit gained five and lost six. It gained one pair overall in arithmetic and one in rule induction while losing two in ordering and one on grids. Neither file passed any logic or riddle pairs, and neither won a game. Of 40 unaided pairs the teacher solved, the edited file kept twelve. The teacher won all twelve games. Both students passed three of eight supplied-evidence pairs, with two gains and two losses.
+
+The [next ranking](ACTIVATIONS.md#can-a-direct-test-of-complete-decisions-rank-the-same-groups-better) measures broken products and tool actions before choosing groups. It uses the original 1.60 GB student and edits one layer.
+
 ### Why did an irrelevant measurement help?
 
 A local database card identifies which month to look up. When both the card and the measurement were missing, Free, Shield and Shuffle all went straight to the web on all 48 searches. Giving Shield a measurement from the wrong month restored 45 correct database requests and 27 complete searches. The question, other cards and required actions stayed fixed. With the correct card already present, adding an irrelevant measurement instead reduced correct first requests from 22 to eight out of 24.
@@ -7931,6 +7953,8 @@ With identical guidance and 24 tokens per action, the four-layer edit took Shiel
 The two files made the same correct first call on 27 searches. Among those, the edit gained ten completions and lost two. Across the whole panel, correct openings rose only from 31 to 33. The edit changed what happened after a correct request as well as which source the model asked for first. The 18 completions included ten requiring both lookups, five requiring only the archive and three requiring only the registry. Neither condition with a distractor measurement yielded a single completion.
 
 The effect depended on the instruction. With the short instruction alone, neither file searched successfully. With the longer instruction and an open work field, the edited file ran out of time on all 120 searches and all 24 readings. The guidance comparison reuses a known panel. A [separate test](ACTIVATIONS.md#can-a-student-use-its-own-work-to-choose-the-missing-source) sets aside time for an action and checks whether the student's work distinguishes which source is missing.
+
+Training to preserve later tool decisions did worse than its shuffled control on this transfer test. Under the same immediate guidance, it solved seven of 120 searches and read 23 of 24 records. Permuting the assignment gave ten searches and 22 readings. Neither solved a search pair in both directions. Neither completed any searches with an open work field. These edits did not reproduce the earlier four-layer result.
 
 ### Did the student use its work to choose a source?
 

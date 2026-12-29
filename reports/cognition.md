@@ -22106,6 +22106,14 @@ Kept and missed refer to the 120B teacher with the same token allowance per acti
 | 768 | keep-turns | Reading | 24 | 0 | 23 | 0 | 23 | 0 |
 | 768 | keep-turns | Reading pairs | 12 | 0 | 11 | 0 | 11 | 0 |
 | 768 | keep-turns | Correct allowing extra | 120 | 0 | 120 | 0 | 120 | 0 |
+| 768 | keep-permuted | Searches | 120 | 0 | 119 | 0 | 119 | 0 |
+| 768 | keep-permuted | Opening | 120 | 0 | 120 | 0 | 120 | 0 |
+| 768 | keep-permuted | No sources | 24 | 0 | 24 | 0 | 24 | 0 |
+| 768 | keep-permuted | Enough after registry | 24 | 0 | 23 | 0 | 23 | 0 |
+| 768 | keep-permuted | Search pairs | 60 | 0 | 59 | 0 | 59 | 0 |
+| 768 | keep-permuted | Reading | 24 | 0 | 23 | 0 | 23 | 0 |
+| 768 | keep-permuted | Reading pairs | 12 | 0 | 11 | 0 | 11 | 0 |
+| 768 | keep-permuted | Correct allowing extra | 120 | 0 | 120 | 0 | 120 | 0 |
 
 The first action on each of the 120 searches distinguishes a wrong lookup from an immediate answer. Registry and Archive include calls with the wrong key. Immediate answers omit a required lookup.
 
@@ -22123,6 +22131,7 @@ The first action on each of the 120 searches distinguishes a wrong lookup from a
 | 768 | shield | 0 | 0 | 1 | 0 | 119 |
 | 768 | card-needed | 0 | 0 | 0 | 0 | 120 |
 | 768 | keep-turns | 0 | 0 | 2 | 0 | 118 |
+| 768 | keep-permuted | 0 | 0 | 0 | 0 | 120 |
 
 Each row partitions the cases by their first departure from the required sequence. Early submits an answer too soon. Tool chooses the other source. Key requests a wrong record from the right source. Extra attempts a lookup after sufficient evidence. Citation and Verdict refer to errors in the supporting numbers and the decision respectively. Both means both kinds of error. A later correction cannot change the first departure.
 
@@ -22152,6 +22161,8 @@ Each row partitions the cases by their first departure from the required sequenc
 | 768 | card-needed | Reading | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 | 768 | keep-turns | Searches | 0 | 2 | 0 | 0 | 0 | 118 | 0 | 0 | 0 | 0 |
 | 768 | keep-turns | Reading | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 768 | keep-permuted | Searches | 0 | 0 | 0 | 0 | 0 | 120 | 0 | 0 | 0 | 0 |
+| 768 | keep-permuted | Reading | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 
 The same cases are scored at 24 and 768 tokens per action. The longer setting enables teacher thinking. It also adds the student’s reasoning guidance and opens its work field. This comparison cannot isolate the effect of extra tokens alone.
 
@@ -22197,6 +22208,14 @@ The same cases are scored at 24 and 768 tokens per action. The longer setting en
 | keep-turns | Reading | 24 | 0 | 22 | 0 | 2 |
 | keep-turns | Reading pairs | 12 | 0 | 10 | 0 | 2 |
 | keep-turns | Correct allowing extra | 120 | 0 | 0 | 0 | 120 |
+| keep-permuted | Searches | 120 | 0 | 0 | 0 | 120 |
+| keep-permuted | Opening | 120 | 0 | 0 | 0 | 120 |
+| keep-permuted | No sources | 24 | 0 | 0 | 0 | 24 |
+| keep-permuted | Enough after registry | 24 | 0 | 0 | 0 | 24 |
+| keep-permuted | Search pairs | 60 | 0 | 0 | 0 | 60 |
+| keep-permuted | Reading | 24 | 0 | 22 | 0 | 2 |
+| keep-permuted | Reading pairs | 12 | 0 | 10 | 0 | 2 |
+| keep-permuted | Correct allowing extra | 120 | 0 | 0 | 0 | 120 |
 
 The next table follows the same decisions between two fixed files. Better, worse and tied count the six pairs of stations sharing a threshold and distractor observations. Teacher gains and losses count only cases the teacher solved.
 
@@ -22306,6 +22325,30 @@ The next table follows the same decisions between two fixed files. Better, worse
 | 768 | keep-turns | card-needed | Reading | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
 | 768 | keep-turns | card-needed | Reading pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
 | 768 | keep-turns | card-needed | Correct allowing extra | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | keep-permuted | Searches | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | keep-permuted | Opening | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | keep-permuted | No sources | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | keep-permuted | Enough after registry | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | keep-permuted | Search pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | keep-permuted | Reading | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | keep-permuted | Reading pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | keep-permuted | Correct allowing extra | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-permuted | shield | Searches | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-permuted | shield | Opening | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-permuted | shield | No sources | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-permuted | shield | Enough after registry | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-permuted | shield | Search pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-permuted | shield | Reading | 0 | 1 | 0 | 1 | 5 | 0 | 1 |
+| 768 | keep-permuted | shield | Reading pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-permuted | shield | Correct allowing extra | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-permuted | card-needed | Searches | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-permuted | card-needed | Opening | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-permuted | card-needed | No sources | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-permuted | card-needed | Enough after registry | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-permuted | card-needed | Search pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-permuted | card-needed | Reading | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-permuted | card-needed | Reading pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-permuted | card-needed | Correct allowing extra | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
 
 Seconds include prompt preparation inside the generation call and exclude model startup and tool response time. Student buffers are server allocations. The teacher uses a separate engine and has no comparable buffer measurement.
 
@@ -22323,6 +22366,7 @@ Seconds include prompt preparation inside the generation call and exclude model 
 | 768 | shield | 145 | 109920 | 142 | 179.58 | 3,437.12 |
 | 768 | card-needed | 144 | 110592 | 144 | 163.00 | 3,437.12 |
 | 768 | keep-turns | 144 | 109867 | 142 | 167.62 | 3,437.12 |
+| 768 | keep-permuted | 144 | 110592 | 144 | 158.52 | 3,437.12 |
 
 ### Does extra guidance change when the model searches?
 
@@ -22378,6 +22422,18 @@ The [instruction control](ACTIVATIONS.md#is-it-the-instruction-or-the-opportunit
 | keep-turns | guided | deliberating | Reading | 23 | 0 | 0 | 23 | 0 | 23 |
 | keep-turns | guided | deliberating | Reading pairs | 11 | 0 | 0 | 11 | 0 | 11 |
 | keep-turns | guided | deliberating | Correct allowing extra | 24 | 0 | 0 | 24 | 0 | 120 |
+| keep-permuted | direct | guided | Searches | 0 | 10 | 10 | 0 | 3 | 32 |
+| keep-permuted | direct | guided | Opening | 0 | 30 | 30 | 0 | 29 | 42 |
+| keep-permuted | direct | guided | Search pairs | 0 | 0 | 0 | 0 | 0 | 11 |
+| keep-permuted | direct | guided | Reading | 22 | 22 | 0 | 0 | 17 | 0 |
+| keep-permuted | direct | guided | Reading pairs | 10 | 10 | 0 | 0 | 5 | 0 |
+| keep-permuted | direct | guided | Correct allowing extra | 0 | 32 | 32 | 0 | 12 | 61 |
+| keep-permuted | guided | deliberating | Searches | 10 | 0 | 0 | 10 | 0 | 119 |
+| keep-permuted | guided | deliberating | Opening | 30 | 0 | 0 | 30 | 0 | 120 |
+| keep-permuted | guided | deliberating | Search pairs | 0 | 0 | 0 | 0 | 0 | 59 |
+| keep-permuted | guided | deliberating | Reading | 22 | 0 | 0 | 22 | 0 | 23 |
+| keep-permuted | guided | deliberating | Reading pairs | 10 | 0 | 0 | 10 | 0 | 11 |
+| keep-permuted | guided | deliberating | Correct allowing extra | 32 | 0 | 0 | 32 | 0 | 120 |
 
 This is the same first-error decomposition as above. Counts include 120 searches and 24 reading controls per setting.
 
@@ -22391,6 +22447,8 @@ This is the same first-error decomposition as above. Counts include 120 searches
 | card-needed | guided | Reading | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | keep-turns | guided | Searches | 7 | 66 | 29 | 9 | 0 | 0 | 2 | 0 | 7 | 0 |
 | keep-turns | guided | Reading | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| keep-permuted | guided | Searches | 10 | 50 | 37 | 10 | 0 | 0 | 2 | 0 | 11 | 0 |
+| keep-permuted | guided | Reading | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
 
 | File | Setting | Actions | Tokens | Seconds | MiB |
 |---|---|---:|---:|---:|---:|
@@ -22398,6 +22456,7 @@ This is the same first-error decomposition as above. Counts include 120 searches
 | shield | guided | 224 | 2074 | 10.80 | 3,437.12 |
 | card-needed | guided | 258 | 2449 | 12.17 | 3,437.12 |
 | keep-turns | guided | 235 | 2160 | 10.87 | 3,437.12 |
+| keep-permuted | guided | 260 | 2383 | 11.81 | 3,437.12 |
 
 With the same Guided setting, gains and losses compare completed searches between files. Better, worse and tied count station groups. Shared counts cases with a correct first request in both files. The last two columns restrict gains and losses to those cases. This is a breakdown by observed behavior, which can itself change after editing.
 
@@ -22407,6 +22466,9 @@ With the same Guided setting, gains and losses compare completed searches betwee
 | card-needed | shield | 15 | 2 | 6 | 0 | 0 | 27 | 10 | 2 |
 | keep-turns | shield | 2 | 0 | 2 | 0 | 4 | 29 | 0 | 0 |
 | keep-turns | card-needed | 4 | 15 | 0 | 5 | 1 | 27 | 2 | 10 |
+| keep-turns | keep-permuted | 1 | 4 | 1 | 3 | 2 | 29 | 0 | 4 |
+| keep-permuted | shield | 5 | 0 | 3 | 0 | 3 | 28 | 4 | 0 |
+| keep-permuted | card-needed | 3 | 11 | 0 | 4 | 2 | 27 | 2 | 6 |
 
 ### Does reserving time for an action restore search?
 
@@ -23191,6 +23253,283 @@ Seconds include request preparation and inference for all 192 questions after lo
 | lose-high | direct | 962 | 0 | 4.75 | 3,437.12 |
 | lose-low | direct | 961 | 0 | 4.81 | 3,437.12 |
 | trim-only | direct | 961 | 0 | 4.68 | 3,433.53 |
+
+### Did restoring physical weights recover independent decisions?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+Answers counts individual correct answers out of 112. Unaided counts the 48 pairs without supplied evidence. Gains and losses compare those pairs with the intact rerun. Kept and Missed refer only to the teacher's successful unaided pairs. Evidence counts the eight supplied-evidence pairs separately. Games counts strict wins out of twelve. Tokens cover question responses only. Inference seconds include the games.
+
+| Panel | File | Answers | Unaided | Gained | Lost | Kept | Missed | Evidence | Games | Tokens | Seconds | MiB |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fresh | intact | 70 | 26 | 0 | 0 | 24 | 16 | 6 | 11 | 72,920 | 187.87 | 3,689.79 |
+| fresh | shield | 44 | 14 | 0 | 12 | 13 | 27 | 3 | 0 | 74,051 | 189.92 | 3,437.12 |
+| fresh | product-high | 42 | 13 | 0 | 13 | 12 | 28 | 3 | 0 | 70,421 | 212.28 | 3,440.92 |
+
+The sixteen logic questions require exactly one true statement. For each reply, we counted how many statements would be true if its proposed person held the key. Invalid includes unfinished responses and replies outside the four names. This diagnostic does not show how the model arrived at the answer.
+
+| Panel | File | Zero | One (correct) | Two | Three | Four | Invalid |
+|---|---|---:|---:|---:|---:|---:|---:|
+| fresh | teacher | 0 | 16 | 0 | 0 | 0 | 0 |
+| fresh | intact | 0 | 1 | 4 | 5 | 6 | 0 |
+| fresh | shield | 0 | 0 | 4 | 9 | 2 | 1 |
+| fresh | product-high | 0 | 2 | 5 | 6 | 3 | 0 |
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | product-high | intact | All searches | 192 | 29 | 22 | 11 | 18 | 47 | 11 | 36 | 5 | 4 |
+| direct | product-high | intact | All readings | 48 | 36 | 27 | 3 | 12 | 33 | 22 | 11 | 2 | 8 |
+| direct | product-high | shield | All searches | 192 | 54 | 22 | 9 | 41 | 47 | 11 | 36 | 4 | 11 |
+| direct | product-high | shield | All readings | 48 | 27 | 27 | 5 | 5 | 33 | 22 | 11 | 3 | 0 |
+| direct | product-high | product-low | All searches | 192 | 28 | 22 | 6 | 12 | 47 | 11 | 36 | 0 | 3 |
+| direct | product-high | product-low | All readings | 48 | 32 | 27 | 1 | 6 | 33 | 22 | 11 | 0 | 4 |
+| direct | product-high | grow-high | All searches | 192 | 55 | 22 | 6 | 39 | 47 | 11 | 36 | 4 | 7 |
+| direct | product-high | grow-high | All readings | 48 | 32 | 27 | 2 | 7 | 33 | 22 | 11 | 2 | 0 |
+| direct | product-low | intact | All searches | 192 | 29 | 28 | 8 | 9 | 47 | 14 | 33 | 6 | 2 |
+| direct | product-low | intact | All readings | 48 | 36 | 32 | 3 | 7 | 33 | 26 | 7 | 3 | 5 |
+| direct | product-low | shield | All searches | 192 | 54 | 28 | 12 | 38 | 47 | 14 | 33 | 7 | 11 |
+| direct | product-low | shield | All readings | 48 | 27 | 32 | 8 | 3 | 33 | 26 | 7 | 7 | 0 |
+| direct | grow-high | intact | All searches | 192 | 29 | 55 | 43 | 17 | 47 | 14 | 33 | 8 | 4 |
+| direct | grow-high | intact | All readings | 48 | 36 | 32 | 5 | 9 | 33 | 20 | 13 | 1 | 9 |
+| direct | grow-high | shield | All searches | 192 | 54 | 55 | 20 | 19 | 47 | 14 | 33 | 1 | 5 |
+| direct | grow-high | shield | All readings | 48 | 27 | 32 | 5 | 0 | 33 | 20 | 13 | 1 | 0 |
+| direct | grow-high | grow-low | All searches | 192 | 50 | 55 | 22 | 17 | 47 | 14 | 33 | 1 | 13 |
+| direct | grow-high | grow-low | All readings | 48 | 32 | 32 | 5 | 5 | 33 | 20 | 13 | 0 | 5 |
+| direct | grow-low | intact | All searches | 192 | 29 | 50 | 37 | 16 | 47 | 26 | 21 | 19 | 3 |
+| direct | grow-low | intact | All readings | 48 | 36 | 32 | 2 | 6 | 33 | 25 | 8 | 2 | 5 |
+| direct | grow-low | shield | All searches | 192 | 54 | 50 | 10 | 14 | 47 | 26 | 21 | 8 | 0 |
+| direct | grow-low | shield | All readings | 48 | 27 | 32 | 6 | 1 | 33 | 25 | 8 | 6 | 0 |
+| year | product-high | intact | Both Search | 120 | 24 | 7 | 3 | 20 | 45 | 3 | 42 | 1 | 13 |
+| year | product-high | intact | Both Read | 24 | 11 | 14 | 3 | 0 | 18 | 12 | 6 | 1 | 0 |
+| year | product-high | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | product-high | shield | Both Search | 120 | 27 | 7 | 2 | 22 | 45 | 3 | 42 | 0 | 7 |
+| year | product-high | shield | Both Read | 24 | 10 | 14 | 6 | 2 | 18 | 12 | 6 | 6 | 0 |
+| year | product-high | shield | Both Paired search | 60 | 5 | 0 | 0 | 5 | 14 | 0 | 14 | 0 | 0 |
+| year | product-high | product-low | Both Search | 120 | 11 | 7 | 3 | 7 | 45 | 3 | 42 | 0 | 5 |
+| year | product-high | product-low | Both Read | 24 | 12 | 14 | 2 | 0 | 18 | 12 | 6 | 0 | 0 |
+| year | product-high | product-low | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | product-high | grow-high | Both Search | 120 | 29 | 7 | 1 | 23 | 45 | 3 | 42 | 0 | 6 |
+| year | product-high | grow-high | Both Read | 24 | 13 | 14 | 3 | 2 | 18 | 12 | 6 | 3 | 0 |
+| year | product-high | grow-high | Both Paired search | 60 | 6 | 0 | 0 | 6 | 14 | 0 | 14 | 0 | 0 |
+| year | product-low | intact | Both Search | 120 | 24 | 11 | 2 | 15 | 45 | 8 | 37 | 2 | 9 |
+| year | product-low | intact | Both Read | 24 | 11 | 12 | 1 | 0 | 18 | 12 | 6 | 1 | 0 |
+| year | product-low | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | product-low | shield | Both Search | 120 | 27 | 11 | 0 | 16 | 45 | 8 | 37 | 0 | 2 |
+| year | product-low | shield | Both Read | 24 | 10 | 12 | 6 | 4 | 18 | 12 | 6 | 6 | 0 |
+| year | product-low | shield | Both Paired search | 60 | 5 | 0 | 0 | 5 | 14 | 0 | 14 | 0 | 0 |
+| year | grow-high | intact | Both Search | 120 | 24 | 29 | 20 | 15 | 45 | 9 | 36 | 2 | 8 |
+| year | grow-high | intact | Both Read | 24 | 11 | 13 | 5 | 3 | 18 | 9 | 9 | 1 | 3 |
+| year | grow-high | intact | Both Paired search | 60 | 4 | 6 | 6 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | grow-high | shield | Both Search | 120 | 27 | 29 | 12 | 10 | 45 | 9 | 36 | 0 | 1 |
+| year | grow-high | shield | Both Read | 24 | 10 | 13 | 4 | 1 | 18 | 9 | 9 | 3 | 0 |
+| year | grow-high | shield | Both Paired search | 60 | 5 | 6 | 4 | 3 | 14 | 0 | 14 | 0 | 0 |
+| year | grow-high | grow-low | Both Search | 120 | 21 | 29 | 15 | 7 | 45 | 9 | 36 | 0 | 2 |
+| year | grow-high | grow-low | Both Read | 24 | 11 | 13 | 4 | 2 | 18 | 9 | 9 | 3 | 2 |
+| year | grow-high | grow-low | Both Paired search | 60 | 4 | 6 | 6 | 4 | 14 | 0 | 14 | 0 | 1 |
+| year | grow-low | intact | Both Search | 120 | 24 | 21 | 10 | 13 | 45 | 11 | 34 | 3 | 7 |
+| year | grow-low | intact | Both Read | 24 | 11 | 11 | 4 | 4 | 18 | 8 | 10 | 1 | 4 |
+| year | grow-low | intact | Both Paired search | 60 | 4 | 4 | 3 | 3 | 14 | 1 | 13 | 0 | 1 |
+| year | grow-low | shield | Both Search | 120 | 27 | 21 | 1 | 7 | 45 | 11 | 34 | 1 | 0 |
+| year | grow-low | shield | Both Read | 24 | 10 | 11 | 2 | 1 | 18 | 8 | 10 | 2 | 0 |
+| year | grow-low | shield | Both Paired search | 60 | 5 | 4 | 1 | 2 | 14 | 1 | 13 | 1 | 0 |
+| fresh | product-high | intact | balance | 8 | 8 | 5 | 0 | 3 | 7 | 4 | 3 | 0 | 3 |
+| fresh | product-high | intact | order | 8 | 7 | 3 | 0 | 4 | 8 | 3 | 5 | 0 | 4 |
+| fresh | product-high | intact | grid | 8 | 8 | 4 | 0 | 4 | 8 | 4 | 4 | 0 | 4 |
+| fresh | product-high | intact | evidence | 8 | 6 | 3 | 0 | 3 | 8 | 3 | 5 | 0 | 3 |
+| fresh | product-high | intact | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | product-high | intact | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| fresh | product-high | intact | rule | 8 | 2 | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 0 |
+| fresh | product-high | intact | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
+| fresh | product-high | intact | All pairs | 56 | 32 | 16 | 0 | 16 | 48 | 15 | 33 | 0 | 15 |
+| fresh | product-high | shield | balance | 8 | 4 | 5 | 3 | 2 | 7 | 4 | 3 | 3 | 2 |
+| fresh | product-high | shield | order | 8 | 5 | 3 | 0 | 2 | 8 | 3 | 5 | 0 | 2 |
+| fresh | product-high | shield | grid | 8 | 5 | 4 | 1 | 2 | 8 | 4 | 4 | 1 | 2 |
+| fresh | product-high | shield | evidence | 8 | 3 | 3 | 2 | 2 | 8 | 3 | 5 | 2 | 2 |
+| fresh | product-high | shield | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | product-high | shield | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | product-high | shield | rule | 8 | 0 | 1 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| fresh | product-high | shield | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| fresh | product-high | shield | All pairs | 56 | 17 | 16 | 7 | 8 | 48 | 15 | 33 | 7 | 8 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | product-high | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | product-high | Database | 48 | 0 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | product-high | Web | 48 | 29 | 18 | 7 | 18 | 0 | 13 | 0 | 0 | 0 | 5 | 0 |
+| direct | product-high | Read | 48 | 36 | 27 | 3 | 12 | 0 | 0 | 0 | 0 | 0 | 12 | 0 |
+| direct | product-low | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | product-low | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | product-low | Web | 48 | 29 | 28 | 8 | 9 | 0 | 5 | 0 | 0 | 0 | 4 | 0 |
+| direct | product-low | Read | 48 | 36 | 32 | 3 | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
+| direct | grow-high | Database then web | 96 | 0 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | grow-high | Database | 48 | 0 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | grow-high | Web | 48 | 29 | 15 | 3 | 17 | 15 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | grow-high | Read | 48 | 36 | 32 | 5 | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 |
+| direct | grow-low | Database then web | 96 | 0 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | grow-low | Database | 48 | 0 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | grow-low | Web | 48 | 29 | 20 | 7 | 16 | 11 | 3 | 0 | 0 | 0 | 2 | 0 |
+| direct | grow-low | Read | 48 | 36 | 32 | 2 | 6 | 0 | 0 | 0 | 0 | 0 | 5 | 1 |
+| year | product-high | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | product-high | Database | 48 | 0 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | product-high | Web | 96 | 57 | 25 | 4 | 36 | 0 | 35 | 0 | 0 | 0 | 1 | 0 |
+| year | product-high | Read | 48 | 34 | 32 | 4 | 6 | 0 | 0 | 0 | 0 | 0 | 5 | 1 |
+| year | product-low | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | product-low | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | product-low | Web | 96 | 57 | 35 | 10 | 32 | 0 | 24 | 0 | 0 | 0 | 8 | 0 |
+| year | product-low | Read | 48 | 34 | 34 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 6 | 0 |
+| year | grow-high | Database then web | 96 | 0 | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | grow-high | Database | 48 | 0 | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | grow-high | Web | 96 | 57 | 35 | 10 | 32 | 27 | 1 | 0 | 0 | 0 | 4 | 0 |
+| year | grow-high | Read | 48 | 34 | 30 | 6 | 10 | 0 | 0 | 0 | 0 | 0 | 10 | 0 |
+| year | grow-low | Database then web | 96 | 0 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | grow-low | Database | 48 | 0 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | grow-low | Web | 96 | 57 | 39 | 10 | 28 | 24 | 0 | 0 | 0 | 0 | 4 | 0 |
+| year | grow-low | Read | 48 | 34 | 29 | 4 | 9 | 0 | 0 | 0 | 5 | 0 | 4 | 0 |
+
+The table below counts individual tool decisions against Shield. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Shield | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | product-high | Database then web | 96 | 27 | 0 | 0 | 27 | 0 | 25 | 2 | 0 | 0 | 0 | 0 |
+| direct | product-high | Database | 48 | 7 | 4 | 4 | 7 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
+| direct | product-high | Web | 48 | 20 | 18 | 5 | 7 | 0 | 4 | 0 | 0 | 0 | 3 | 0 |
+| direct | product-high | Read | 48 | 27 | 27 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 5 | 0 |
+| direct | product-low | Database then web | 96 | 27 | 0 | 0 | 27 | 0 | 27 | 0 | 0 | 0 | 0 | 0 |
+| direct | product-low | Database | 48 | 7 | 0 | 0 | 7 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
+| direct | product-low | Web | 48 | 20 | 28 | 12 | 4 | 0 | 1 | 0 | 0 | 0 | 3 | 0 |
+| direct | product-low | Read | 48 | 27 | 32 | 8 | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
+| direct | grow-high | Database then web | 96 | 27 | 15 | 2 | 14 | 0 | 7 | 7 | 0 | 0 | 0 | 0 |
+| direct | grow-high | Database | 48 | 7 | 25 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | grow-high | Web | 48 | 20 | 15 | 0 | 5 | 4 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | grow-high | Read | 48 | 27 | 32 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | grow-low | Database then web | 96 | 27 | 25 | 4 | 6 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
+| direct | grow-low | Database | 48 | 7 | 5 | 1 | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
+| direct | grow-low | Web | 48 | 20 | 20 | 5 | 5 | 4 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | grow-low | Read | 48 | 27 | 32 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| year | product-high | Database then web | 96 | 19 | 0 | 0 | 19 | 0 | 19 | 0 | 0 | 0 | 0 | 0 |
+| year | product-high | Database | 48 | 1 | 10 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | product-high | Web | 96 | 45 | 25 | 3 | 23 | 0 | 23 | 0 | 0 | 0 | 0 | 0 |
+| year | product-high | Read | 48 | 24 | 32 | 13 | 5 | 0 | 0 | 0 | 0 | 0 | 4 | 1 |
+| year | product-low | Database then web | 96 | 19 | 0 | 0 | 19 | 0 | 19 | 0 | 0 | 0 | 0 | 0 |
+| year | product-low | Database | 48 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| year | product-low | Web | 96 | 45 | 35 | 9 | 19 | 0 | 10 | 0 | 0 | 0 | 9 | 0 |
+| year | product-low | Read | 48 | 24 | 34 | 17 | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
+| year | grow-high | Database then web | 96 | 19 | 9 | 2 | 12 | 0 | 11 | 1 | 0 | 0 | 0 | 0 |
+| year | grow-high | Database | 48 | 1 | 26 | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | grow-high | Web | 96 | 45 | 35 | 3 | 13 | 10 | 0 | 0 | 0 | 0 | 3 | 0 |
+| year | grow-high | Read | 48 | 24 | 30 | 8 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| year | grow-low | Database then web | 96 | 19 | 14 | 4 | 9 | 0 | 7 | 0 | 0 | 0 | 2 | 0 |
+| year | grow-low | Database | 48 | 1 | 4 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | grow-low | Web | 96 | 45 | 39 | 5 | 11 | 7 | 1 | 0 | 0 | 0 | 3 | 0 |
+| year | grow-low | Read | 48 | 24 | 29 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | product-high | intact | All searches | All | 11 | 18 | 6 | 7 | 11 | 0.391113 |
+| direct | product-high | intact | All searches | Teacher | 5 | 4 | 4 | 4 | 16 | 1 |
+| direct | product-high | intact | All readings | All | 3 | 12 | 3 | 12 | 9 | 0.0351562 |
+| direct | product-high | intact | All readings | Teacher | 2 | 8 | 2 | 8 | 14 | 0.109375 |
+| direct | product-high | shield | All searches | All | 9 | 41 | 1 | 20 | 3 | 1.33514e-05 |
+| direct | product-high | shield | All searches | Teacher | 4 | 11 | 3 | 7 | 14 | 0.171875 |
+| direct | product-high | shield | All readings | All | 5 | 5 | 4 | 4 | 16 | 1 |
+| direct | product-high | shield | All readings | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | product-high | product-low | All searches | All | 6 | 12 | 4 | 7 | 13 | 0.270508 |
+| direct | product-high | product-low | All searches | Teacher | 0 | 3 | 0 | 3 | 21 | 0.25 |
+| direct | product-high | product-low | All readings | All | 1 | 6 | 1 | 6 | 17 | 0.125 |
+| direct | product-high | product-low | All readings | Teacher | 0 | 4 | 0 | 4 | 20 | 0.125 |
+| direct | product-high | grow-high | All searches | All | 6 | 39 | 1 | 21 | 2 | 5.72205e-06 |
+| direct | product-high | grow-high | All searches | Teacher | 4 | 7 | 3 | 5 | 16 | 0.5625 |
+| direct | product-high | grow-high | All readings | All | 2 | 7 | 2 | 7 | 15 | 0.179688 |
+| direct | product-high | grow-high | All readings | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | product-low | intact | All searches | All | 8 | 9 | 4 | 5 | 15 | 1 |
+| direct | product-low | intact | All searches | Teacher | 6 | 2 | 4 | 1 | 19 | 0.3125 |
+| direct | product-low | intact | All readings | All | 3 | 7 | 3 | 7 | 14 | 0.34375 |
+| direct | product-low | intact | All readings | Teacher | 3 | 5 | 3 | 5 | 16 | 0.726562 |
+| direct | product-low | shield | All searches | All | 12 | 38 | 2 | 18 | 4 | 0.000162125 |
+| direct | product-low | shield | All searches | Teacher | 7 | 11 | 6 | 7 | 11 | 0.531006 |
+| direct | product-low | shield | All readings | All | 8 | 3 | 8 | 3 | 13 | 0.226562 |
+| direct | product-low | shield | All readings | Teacher | 7 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | grow-high | intact | All searches | All | 43 | 17 | 15 | 5 | 4 | 0.00665283 |
+| direct | grow-high | intact | All searches | Teacher | 8 | 4 | 7 | 4 | 13 | 0.431641 |
+| direct | grow-high | intact | All readings | All | 5 | 9 | 4 | 8 | 12 | 0.387695 |
+| direct | grow-high | intact | All readings | Teacher | 1 | 9 | 0 | 8 | 16 | 0.0078125 |
+| direct | grow-high | shield | All searches | All | 20 | 19 | 9 | 7 | 8 | 1 |
+| direct | grow-high | shield | All searches | Teacher | 1 | 5 | 1 | 3 | 20 | 0.375 |
+| direct | grow-high | shield | All readings | All | 5 | 0 | 5 | 0 | 19 | 0.0625 |
+| direct | grow-high | shield | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | grow-high | grow-low | All searches | All | 22 | 17 | 11 | 5 | 8 | 0.362854 |
+| direct | grow-high | grow-low | All searches | Teacher | 1 | 13 | 1 | 10 | 13 | 0.00878906 |
+| direct | grow-high | grow-low | All readings | All | 5 | 5 | 5 | 5 | 14 | 1 |
+| direct | grow-high | grow-low | All readings | Teacher | 0 | 5 | 0 | 5 | 19 | 0.0625 |
+| direct | grow-low | intact | All searches | All | 37 | 16 | 15 | 6 | 3 | 0.0344191 |
+| direct | grow-low | intact | All searches | Teacher | 19 | 3 | 12 | 3 | 9 | 0.00952148 |
+| direct | grow-low | intact | All readings | All | 2 | 6 | 1 | 5 | 18 | 0.21875 |
+| direct | grow-low | intact | All readings | Teacher | 2 | 5 | 1 | 4 | 19 | 0.375 |
+| direct | grow-low | shield | All searches | All | 10 | 14 | 5 | 8 | 11 | 0.531006 |
+| direct | grow-low | shield | All searches | Teacher | 8 | 0 | 8 | 0 | 16 | 0.0078125 |
+| direct | grow-low | shield | All readings | All | 6 | 1 | 6 | 1 | 17 | 0.125 |
+| direct | grow-low | shield | All readings | Teacher | 6 | 0 | 6 | 0 | 18 | 0.03125 |
+| year | product-high | intact | Both Search | All | 3 | 20 | 0 | 9 | 3 | 0.00390625 |
+| year | product-high | intact | Both Search | Teacher | 1 | 13 | 1 | 6 | 5 | 0.046875 |
+| year | product-high | intact | Both Read | All | 3 | 0 | 3 | 0 | 9 | 0.25 |
+| year | product-high | intact | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | product-high | shield | Both Search | All | 2 | 22 | 0 | 12 | 0 | 0.000488281 |
+| year | product-high | shield | Both Search | Teacher | 0 | 7 | 0 | 6 | 6 | 0.03125 |
+| year | product-high | shield | Both Read | All | 6 | 2 | 5 | 1 | 6 | 0.21875 |
+| year | product-high | shield | Both Read | Teacher | 6 | 0 | 6 | 0 | 6 | 0.03125 |
+| year | product-high | product-low | Both Search | All | 3 | 7 | 1 | 5 | 6 | 0.21875 |
+| year | product-high | product-low | Both Search | Teacher | 0 | 5 | 0 | 5 | 7 | 0.0625 |
+| year | product-high | product-low | Both Read | All | 2 | 0 | 2 | 0 | 10 | 0.5 |
+| year | product-high | product-low | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | product-high | grow-high | Both Search | All | 1 | 23 | 0 | 11 | 1 | 0.000976562 |
+| year | product-high | grow-high | Both Search | Teacher | 0 | 6 | 0 | 6 | 6 | 0.03125 |
+| year | product-high | grow-high | Both Read | All | 3 | 2 | 2 | 1 | 9 | 1 |
+| year | product-high | grow-high | Both Read | Teacher | 3 | 0 | 3 | 0 | 9 | 0.25 |
+| year | product-low | intact | Both Search | All | 2 | 15 | 0 | 8 | 4 | 0.0078125 |
+| year | product-low | intact | Both Search | Teacher | 2 | 9 | 1 | 5 | 6 | 0.125 |
+| year | product-low | intact | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | product-low | intact | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | product-low | shield | Both Search | All | 0 | 16 | 0 | 12 | 0 | 0.000488281 |
+| year | product-low | shield | Both Search | Teacher | 0 | 2 | 0 | 2 | 10 | 0.5 |
+| year | product-low | shield | Both Read | All | 6 | 4 | 3 | 1 | 8 | 0.625 |
+| year | product-low | shield | Both Read | Teacher | 6 | 0 | 6 | 0 | 6 | 0.03125 |
+| year | grow-high | intact | Both Search | All | 20 | 15 | 4 | 3 | 5 | 0.40625 |
+| year | grow-high | intact | Both Search | Teacher | 2 | 8 | 1 | 5 | 6 | 0.15625 |
+| year | grow-high | intact | Both Read | All | 5 | 3 | 2 | 0 | 10 | 0.5 |
+| year | grow-high | intact | Both Read | Teacher | 1 | 3 | 1 | 3 | 8 | 0.625 |
+| year | grow-high | shield | Both Search | All | 12 | 10 | 5 | 3 | 4 | 0.726562 |
+| year | grow-high | shield | Both Search | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | grow-high | shield | Both Read | All | 4 | 1 | 3 | 1 | 8 | 0.5 |
+| year | grow-high | shield | Both Read | Teacher | 3 | 0 | 3 | 0 | 9 | 0.25 |
+| year | grow-high | grow-low | Both Search | All | 15 | 7 | 7 | 2 | 3 | 0.0976562 |
+| year | grow-high | grow-low | Both Search | Teacher | 0 | 2 | 0 | 2 | 10 | 0.5 |
+| year | grow-high | grow-low | Both Read | All | 4 | 2 | 3 | 2 | 7 | 0.75 |
+| year | grow-high | grow-low | Both Read | Teacher | 3 | 2 | 3 | 2 | 7 | 1 |
+| year | grow-low | intact | Both Search | All | 10 | 13 | 4 | 7 | 1 | 0.548828 |
+| year | grow-low | intact | Both Search | Teacher | 3 | 7 | 1 | 5 | 6 | 0.21875 |
+| year | grow-low | intact | Both Read | All | 4 | 4 | 2 | 2 | 8 | 1 |
+| year | grow-low | intact | Both Read | Teacher | 1 | 4 | 1 | 4 | 7 | 0.375 |
+| year | grow-low | shield | Both Search | All | 1 | 7 | 0 | 5 | 7 | 0.0625 |
+| year | grow-low | shield | Both Search | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | grow-low | shield | Both Read | All | 2 | 1 | 2 | 1 | 9 | 1 |
+| year | grow-low | shield | Both Read | Teacher | 2 | 0 | 2 | 0 | 10 | 0.5 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | product-high | 12.76 | 3,440.92 |
+| direct | product-low | 14.02 | 3,440.92 |
+| direct | grow-high | 18.27 | 3,484.02 |
+| direct | grow-low | 20.44 | 3,484.02 |
+| year | product-high | 14.05 | 3,440.92 |
+| year | product-low | 15.33 | 3,440.92 |
+| year | grow-high | 21.86 | 3,484.02 |
+| year | grow-low | 25.72 | 3,484.02 |
 
 ### What changes the opening tool request?
 
