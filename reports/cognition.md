@@ -28166,6 +28166,27 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | year | group-half-paired | 27.01 | 3,554.65 |
 | year | group-half-rotated | 22.53 | 3,554.65 |
 
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is half-high. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | group-half-local | facts | 144 | 92 | 77 | 13 | 28 | 8 | 15 | 60 | 38 | 22 |
+| direct | group-half-local | web | 48 | 22 | 19 | 2 | 5 | 2 | 5 | 23 | 15 | 8 |
+| direct | group-half-path | facts | 144 | 92 | 118 | 33 | 7 | 18 | 2 | 60 | 48 | 12 |
+| direct | group-half-path | web | 48 | 22 | 11 | 0 | 11 | 0 | 9 | 23 | 11 | 12 |
+| direct | group-half-paired | facts | 144 | 92 | 108 | 26 | 10 | 14 | 5 | 60 | 49 | 11 |
+| direct | group-half-paired | web | 48 | 22 | 24 | 2 | 0 | 2 | 0 | 23 | 17 | 6 |
+| direct | group-half-rotated | facts | 144 | 92 | 100 | 26 | 18 | 14 | 7 | 60 | 51 | 9 |
+| direct | group-half-rotated | web | 48 | 22 | 8 | 0 | 14 | 0 | 10 | 23 | 8 | 15 |
+| year | group-half-local | facts | 144 | 90 | 89 | 14 | 15 | 10 | 7 | 114 | 75 | 39 |
+| year | group-half-local | web | 96 | 40 | 40 | 2 | 2 | 2 | 0 | 65 | 36 | 29 |
+| year | group-half-path | facts | 144 | 90 | 126 | 39 | 3 | 26 | 1 | 114 | 103 | 11 |
+| year | group-half-path | web | 96 | 40 | 17 | 0 | 23 | 0 | 19 | 65 | 17 | 48 |
+| year | group-half-paired | facts | 144 | 90 | 119 | 35 | 6 | 27 | 3 | 114 | 95 | 19 |
+| year | group-half-paired | web | 96 | 40 | 38 | 2 | 4 | 2 | 2 | 65 | 35 | 30 |
+| year | group-half-rotated | facts | 144 | 90 | 107 | 22 | 5 | 14 | 2 | 114 | 91 | 23 |
+| year | group-half-rotated | web | 96 | 40 | 14 | 0 | 26 | 0 | 21 | 65 | 14 | 51 |
+
 ### Which channel groups can replace the original cuts in aligned18-alone?
 
 Every [group selection](ACTIVATIONS.md#can-the-remaining-channels-correct-an-earlier-cut) kept 2,325,347,328 parameters and 1,382,638,976 bytes including 985,440 adapter bytes. Each of the four exports reproduced its assembled scores after reload. The full and previously cut layouts reproduced their own scores after rollback.
@@ -28411,6 +28432,226 @@ At each narrowed layer the two masks see exactly the same incoming state, includ
 | group-small-rotated | 23 | 5 | 0.654054 | 0.864529 | 0.653025 | 0.872351 | 2 | 4 |
 | group-small-rotated | 24 | 6 | 0.685376 | 0.977120 | 0.684638 | 0.967773 | 4 | 2 |
 | group-small-rotated | 25 | 8 | 0.781914 | 1.099853 | 0.786979 | 1.015698 | 5 | 1 |
+
+### Did new channel groups preserve aligned18-alone decisions?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | group-small-local | intact | All searches | 192 | 29 | 0 | 0 | 29 | 47 | 0 | 47 | 0 | 10 |
+| direct | group-small-local | intact | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| direct | group-small-local | aligned18-alone | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | group-small-local | aligned18-alone | All readings | 48 | 9 | 0 | 0 | 9 | 33 | 0 | 33 | 0 | 4 |
+| direct | group-small-local | during | All searches | 192 | 105 | 0 | 0 | 105 | 47 | 0 | 47 | 0 | 37 |
+| direct | group-small-local | during | All readings | 48 | 37 | 0 | 0 | 37 | 33 | 0 | 33 | 0 | 27 |
+| direct | group-small-local | group-small-path | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | group-small-local | group-small-path | All readings | 48 | 8 | 0 | 0 | 8 | 33 | 0 | 33 | 0 | 8 |
+| direct | group-small-local | group-small-paired | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | group-small-local | group-small-paired | All readings | 48 | 3 | 0 | 0 | 3 | 33 | 0 | 33 | 0 | 1 |
+| direct | group-small-local | group-small-rotated | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | group-small-local | group-small-rotated | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 0 |
+| direct | group-small-path | intact | All searches | 192 | 29 | 0 | 0 | 29 | 47 | 0 | 47 | 0 | 10 |
+| direct | group-small-path | intact | All readings | 48 | 36 | 8 | 1 | 29 | 33 | 8 | 25 | 1 | 21 |
+| direct | group-small-path | aligned18-alone | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | group-small-path | aligned18-alone | All readings | 48 | 9 | 8 | 7 | 8 | 33 | 8 | 25 | 7 | 3 |
+| direct | group-small-path | during | All searches | 192 | 105 | 0 | 0 | 105 | 47 | 0 | 47 | 0 | 37 |
+| direct | group-small-path | during | All readings | 48 | 37 | 8 | 4 | 33 | 33 | 8 | 25 | 4 | 23 |
+| direct | group-small-path | group-small-local | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | group-small-path | group-small-local | All readings | 48 | 0 | 8 | 8 | 0 | 33 | 8 | 25 | 8 | 0 |
+| direct | group-small-path | group-small-paired | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | group-small-path | group-small-paired | All readings | 48 | 3 | 8 | 8 | 3 | 33 | 8 | 25 | 8 | 1 |
+| direct | group-small-path | group-small-rotated | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | group-small-path | group-small-rotated | All readings | 48 | 1 | 8 | 8 | 1 | 33 | 8 | 25 | 8 | 0 |
+| direct | group-small-paired | intact | All searches | 192 | 29 | 0 | 0 | 29 | 47 | 0 | 47 | 0 | 10 |
+| direct | group-small-paired | intact | All readings | 48 | 36 | 3 | 0 | 33 | 33 | 1 | 32 | 0 | 27 |
+| direct | group-small-paired | aligned18-alone | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | group-small-paired | aligned18-alone | All readings | 48 | 9 | 3 | 3 | 9 | 33 | 1 | 32 | 1 | 4 |
+| direct | group-small-paired | during | All searches | 192 | 105 | 0 | 0 | 105 | 47 | 0 | 47 | 0 | 37 |
+| direct | group-small-paired | during | All readings | 48 | 37 | 3 | 0 | 34 | 33 | 1 | 32 | 0 | 26 |
+| direct | group-small-paired | group-small-local | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | group-small-paired | group-small-local | All readings | 48 | 0 | 3 | 3 | 0 | 33 | 1 | 32 | 1 | 0 |
+| direct | group-small-paired | group-small-path | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | group-small-paired | group-small-path | All readings | 48 | 8 | 3 | 3 | 8 | 33 | 1 | 32 | 1 | 8 |
+| direct | group-small-paired | group-small-rotated | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | group-small-paired | group-small-rotated | All readings | 48 | 1 | 3 | 3 | 1 | 33 | 1 | 32 | 1 | 0 |
+| direct | group-small-rotated | intact | All searches | 192 | 29 | 0 | 0 | 29 | 47 | 0 | 47 | 0 | 10 |
+| direct | group-small-rotated | intact | All readings | 48 | 36 | 1 | 1 | 36 | 33 | 0 | 33 | 0 | 28 |
+| direct | group-small-rotated | aligned18-alone | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | group-small-rotated | aligned18-alone | All readings | 48 | 9 | 1 | 0 | 8 | 33 | 0 | 33 | 0 | 4 |
+| direct | group-small-rotated | during | All searches | 192 | 105 | 0 | 0 | 105 | 47 | 0 | 47 | 0 | 37 |
+| direct | group-small-rotated | during | All readings | 48 | 37 | 1 | 0 | 36 | 33 | 0 | 33 | 0 | 27 |
+| direct | group-small-rotated | group-small-local | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | group-small-rotated | group-small-local | All readings | 48 | 0 | 1 | 1 | 0 | 33 | 0 | 33 | 0 | 0 |
+| direct | group-small-rotated | group-small-path | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | group-small-rotated | group-small-path | All readings | 48 | 8 | 1 | 1 | 8 | 33 | 0 | 33 | 0 | 8 |
+| direct | group-small-rotated | group-small-paired | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | group-small-rotated | group-small-paired | All readings | 48 | 3 | 1 | 1 | 3 | 33 | 0 | 33 | 0 | 1 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | group-small-local | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-local | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-local | Web | 48 | 29 | 0 | 0 | 29 | 1 | 28 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-local | Read | 48 | 36 | 0 | 0 | 36 | 0 | 0 | 0 | 1 | 35 | 0 | 0 |
+| direct | group-small-path | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-path | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-path | Web | 48 | 29 | 0 | 0 | 29 | 0 | 29 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-path | Read | 48 | 36 | 8 | 1 | 29 | 0 | 0 | 0 | 0 | 13 | 10 | 6 |
+| direct | group-small-paired | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-paired | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-paired | Web | 48 | 29 | 0 | 0 | 29 | 0 | 29 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-paired | Read | 48 | 36 | 3 | 0 | 33 | 0 | 0 | 0 | 0 | 30 | 2 | 1 |
+| direct | group-small-rotated | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-rotated | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-rotated | Web | 48 | 29 | 0 | 0 | 29 | 0 | 16 | 0 | 1 | 12 | 0 | 0 |
+| direct | group-small-rotated | Read | 48 | 36 | 1 | 1 | 36 | 0 | 0 | 0 | 12 | 24 | 0 | 0 |
+
+The table below counts individual tool decisions against aligned18-alone. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | aligned18-alone | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | group-small-local | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-local | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-local | Web | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-local | Read | 48 | 9 | 0 | 0 | 9 | 0 | 0 | 0 | 1 | 8 | 0 | 0 |
+| direct | group-small-path | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-path | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-path | Web | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-path | Read | 48 | 9 | 8 | 7 | 8 | 0 | 0 | 0 | 0 | 1 | 7 | 0 |
+| direct | group-small-paired | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-paired | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-paired | Web | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-paired | Read | 48 | 9 | 3 | 3 | 9 | 0 | 0 | 0 | 0 | 9 | 0 | 0 |
+| direct | group-small-rotated | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-rotated | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-rotated | Web | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-small-rotated | Read | 48 | 9 | 1 | 0 | 8 | 0 | 0 | 0 | 5 | 3 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | group-small-local | intact | All searches | All | 0 | 29 | 0 | 10 | 14 | 0.00195312 |
+| direct | group-small-local | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
+| direct | group-small-local | intact | All readings | All | 0 | 36 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | group-small-local | intact | All readings | Teacher | 0 | 28 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | group-small-local | aligned18-alone | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-local | aligned18-alone | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-local | aligned18-alone | All readings | All | 0 | 9 | 0 | 9 | 15 | 0.00390625 |
+| direct | group-small-local | aligned18-alone | All readings | Teacher | 0 | 4 | 0 | 4 | 20 | 0.125 |
+| direct | group-small-local | during | All searches | All | 0 | 105 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | group-small-local | during | All searches | Teacher | 0 | 37 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | group-small-local | during | All readings | All | 0 | 37 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | group-small-local | during | All readings | Teacher | 0 | 27 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | group-small-local | group-small-path | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-local | group-small-path | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-local | group-small-path | All readings | All | 0 | 8 | 0 | 8 | 16 | 0.0078125 |
+| direct | group-small-local | group-small-path | All readings | Teacher | 0 | 8 | 0 | 8 | 16 | 0.0078125 |
+| direct | group-small-local | group-small-paired | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-local | group-small-paired | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-local | group-small-paired | All readings | All | 0 | 3 | 0 | 3 | 21 | 0.25 |
+| direct | group-small-local | group-small-paired | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | group-small-local | group-small-rotated | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-local | group-small-rotated | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-local | group-small-rotated | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | group-small-local | group-small-rotated | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-path | intact | All searches | All | 0 | 29 | 0 | 10 | 14 | 0.00195312 |
+| direct | group-small-path | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
+| direct | group-small-path | intact | All readings | All | 1 | 29 | 1 | 21 | 2 | 7.15256e-06 |
+| direct | group-small-path | intact | All readings | Teacher | 1 | 21 | 1 | 17 | 6 | 0.000114441 |
+| direct | group-small-path | aligned18-alone | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-path | aligned18-alone | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-path | aligned18-alone | All readings | All | 7 | 8 | 4 | 5 | 15 | 1 |
+| direct | group-small-path | aligned18-alone | All readings | Teacher | 7 | 3 | 5 | 1 | 18 | 0.21875 |
+| direct | group-small-path | during | All searches | All | 0 | 105 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | group-small-path | during | All searches | Teacher | 0 | 37 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | group-small-path | during | All readings | All | 4 | 33 | 0 | 19 | 5 | 3.8147e-06 |
+| direct | group-small-path | during | All readings | Teacher | 4 | 23 | 1 | 15 | 8 | 0.000366211 |
+| direct | group-small-path | group-small-local | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-path | group-small-local | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-path | group-small-local | All readings | All | 8 | 0 | 8 | 0 | 16 | 0.0078125 |
+| direct | group-small-path | group-small-local | All readings | Teacher | 8 | 0 | 8 | 0 | 16 | 0.0078125 |
+| direct | group-small-path | group-small-paired | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-path | group-small-paired | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-path | group-small-paired | All readings | All | 8 | 3 | 8 | 3 | 13 | 0.226562 |
+| direct | group-small-path | group-small-paired | All readings | Teacher | 8 | 1 | 8 | 1 | 15 | 0.0390625 |
+| direct | group-small-path | group-small-rotated | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-path | group-small-rotated | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-path | group-small-rotated | All readings | All | 8 | 1 | 7 | 0 | 17 | 0.015625 |
+| direct | group-small-path | group-small-rotated | All readings | Teacher | 8 | 0 | 8 | 0 | 16 | 0.0078125 |
+| direct | group-small-paired | intact | All searches | All | 0 | 29 | 0 | 10 | 14 | 0.00195312 |
+| direct | group-small-paired | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
+| direct | group-small-paired | intact | All readings | All | 0 | 33 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | group-small-paired | intact | All readings | Teacher | 0 | 27 | 0 | 19 | 5 | 3.8147e-06 |
+| direct | group-small-paired | aligned18-alone | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-paired | aligned18-alone | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-paired | aligned18-alone | All readings | All | 3 | 9 | 3 | 9 | 12 | 0.145996 |
+| direct | group-small-paired | aligned18-alone | All readings | Teacher | 1 | 4 | 1 | 4 | 19 | 0.375 |
+| direct | group-small-paired | during | All searches | All | 0 | 105 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | group-small-paired | during | All searches | Teacher | 0 | 37 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | group-small-paired | during | All readings | All | 0 | 34 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | group-small-paired | during | All readings | Teacher | 0 | 26 | 0 | 19 | 5 | 3.8147e-06 |
+| direct | group-small-paired | group-small-local | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-paired | group-small-local | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-paired | group-small-local | All readings | All | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | group-small-paired | group-small-local | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | group-small-paired | group-small-path | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-paired | group-small-path | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-paired | group-small-path | All readings | All | 3 | 8 | 3 | 8 | 13 | 0.226562 |
+| direct | group-small-paired | group-small-path | All readings | Teacher | 1 | 8 | 1 | 8 | 15 | 0.0390625 |
+| direct | group-small-paired | group-small-rotated | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-paired | group-small-rotated | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-paired | group-small-rotated | All readings | All | 3 | 1 | 3 | 1 | 20 | 0.625 |
+| direct | group-small-paired | group-small-rotated | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | group-small-rotated | intact | All searches | All | 0 | 29 | 0 | 10 | 14 | 0.00195312 |
+| direct | group-small-rotated | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
+| direct | group-small-rotated | intact | All readings | All | 1 | 36 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | group-small-rotated | intact | All readings | Teacher | 0 | 28 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | group-small-rotated | aligned18-alone | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-rotated | aligned18-alone | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-rotated | aligned18-alone | All readings | All | 0 | 8 | 0 | 8 | 16 | 0.0078125 |
+| direct | group-small-rotated | aligned18-alone | All readings | Teacher | 0 | 4 | 0 | 4 | 20 | 0.125 |
+| direct | group-small-rotated | during | All searches | All | 0 | 105 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | group-small-rotated | during | All searches | Teacher | 0 | 37 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | group-small-rotated | during | All readings | All | 0 | 36 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | group-small-rotated | during | All readings | Teacher | 0 | 27 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | group-small-rotated | group-small-local | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-rotated | group-small-local | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-rotated | group-small-local | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | group-small-rotated | group-small-local | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-rotated | group-small-path | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-rotated | group-small-path | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-rotated | group-small-path | All readings | All | 1 | 8 | 0 | 7 | 17 | 0.015625 |
+| direct | group-small-rotated | group-small-path | All readings | Teacher | 0 | 8 | 0 | 8 | 16 | 0.0078125 |
+| direct | group-small-rotated | group-small-paired | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-rotated | group-small-paired | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-small-rotated | group-small-paired | All readings | All | 1 | 3 | 1 | 3 | 20 | 0.625 |
+| direct | group-small-rotated | group-small-paired | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | group-small-local | 12.92 | 3,226.91 |
+| direct | group-small-path | 11.67 | 3,226.91 |
+| direct | group-small-paired | 9.02 | 3,226.91 |
+| direct | group-small-rotated | 21.65 | 3,226.91 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is aligned18-alone. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | group-small-local | facts | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 60 | 0 | 60 |
+| direct | group-small-local | web | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 |
+| direct | group-small-path | facts | 144 | 0 | 18 | 18 | 0 | 0 | 0 | 60 | 17 | 43 |
+| direct | group-small-path | web | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 |
+| direct | group-small-paired | facts | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 60 | 0 | 60 |
+| direct | group-small-paired | web | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 |
+| direct | group-small-rotated | facts | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 60 | 0 | 60 |
+| direct | group-small-rotated | web | 48 | 0 | 23 | 23 | 0 | 0 | 0 | 23 | 17 | 6 |
 
 ### Could the same adapter reuse the response without a distractor?
 
@@ -29258,6 +29499,10 @@ Each row covers 144 cases requiring the database first, with 24 tokens per actio
 | direct | group-half-path | 118 | 15 | 0 | 11 | 0 | 0 | 62 |
 | direct | group-half-paired | 108 | 12 | 13 | 11 | 0 | 0 | 45 |
 | direct | group-half-rotated | 100 | 22 | 1 | 21 | 0 | 0 | 54 |
+| direct | group-small-local | 0 | 0 | 2 | 2 | 138 | 2 | 0 |
+| direct | group-small-path | 18 | 8 | 0 | 85 | 33 | 0 | 0 |
+| direct | group-small-paired | 0 | 0 | 2 | 19 | 123 | 0 | 0 |
+| direct | group-small-rotated | 0 | 0 | 100 | 0 | 44 | 0 | 0 |
 | year | teacher | 114 | 0 | 0 | 3 | 27 | 0 | 58 |
 | year | during | 138 | 0 | 6 | 0 | 0 | 0 | 102 |
 | year | slice | 0 | 0 | 44 | 100 | 0 | 0 | 0 |
@@ -29320,6 +29565,10 @@ Direct uses the second catalog, which has all four displays. Year requires each 
 | direct | 24 | group-half-path | 11 | 0 | 0 | 6 | 0 | 0 |
 | direct | 24 | group-half-paired | 11 | 0 | 0 | 7 | 0 | 0 |
 | direct | 24 | group-half-rotated | 6 | 0 | 0 | 4 | 0 | 0 |
+| direct | 24 | group-small-local | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | group-small-path | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | group-small-paired | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | group-small-rotated | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | 768 | teacher | 24 | 23 | 23 | 24 | 23 | 23 |
 | direct | 768 | during | 10 | 4 | 3 | 4 | 2 | 1 |
 | direct | 768 | half-high | 0 | 1 | 0 | 0 | 1 | 0 |
@@ -29384,6 +29633,10 @@ Direct uses the second catalog. Year lists the two wordings separately. The two 
 | direct | second | 24 | group-half-path | 11 | 0 | 11 | 23 | 10 | 0 | 10 | 13 |
 | direct | second | 24 | group-half-paired | 24 | 0 | 0 | 24 | 24 | 0 | 21 | 13 |
 | direct | second | 24 | group-half-rotated | 8 | 0 | 16 | 24 | 8 | 0 | 7 | 3 |
+| direct | second | 24 | group-small-local | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| direct | second | 24 | group-small-path | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | second | 24 | group-small-paired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | second | 24 | group-small-rotated | 22 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | second | 768 | teacher | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | second | 768 | during | 24 | 11 | 0 | 3 | 3 | 0 | 1 | 1 |
 | direct | second | 768 | half-high | 24 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |

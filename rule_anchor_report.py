@@ -768,12 +768,20 @@ def intact():
         + [
             line
             for s in trial.groups.STUDIES
-            for line in (rule_group_report.report(s) + behavior(s, s.reset))
+            for line in (
+                rule_group_report.report(s)
+                + behavior(s, s.reset)
+                + rule_card_contrast_report.deployment(s)
+            )
         ]
         + [
             line
             for s in trial.gates.STUDIES
-            for line in (rule_group_gate_report.report(s) + behavior(s, s.reset))
+            for line in (
+                rule_group_gate_report.report(s)
+                + behavior(s, s.reset)
+                + rule_card_contrast_report.deployment(s)
+            )
         ]
         + rule_card_pull_report.report()
         + behavior(trial.pull, trial.pull.reset)

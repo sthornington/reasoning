@@ -2,7 +2,7 @@
 
 A layer 22 edit improved the 1.72 GB student from 14 to 16 of 48 unaided reasoning pairs. It kept 15 of the 120B teacher's 41 successes. It found the right order in all twelve games, but ten replies failed the required format.
 
-The [1.38 GB replication](INQUIRY.md#did-the-pairing-advantage-repeat-at-138-gb) reduced the error in internal differences by just 1.1%. Every new layout scored zero of 32 independent multiplication pairs. We checked whether correct numbers were hidden in invalid answers.
+The [1.38 GB replication](INQUIRY.md#did-the-pairing-advantage-repeat-at-138-gb) reduced the error in internal differences by just 1.1%. Every new layout scored zero of 32 independent multiplication pairs and zero of 192 searches. The exported files saved 25.7% of the full student's bytes and 12.6% of its server buffer memory.
 
 [One failure appeared before compression](INQUIRY.md#why-did-the-student-request-a-card-it-already-had). With a card supplied, adding an irrelevant reading switched the full trained student from the right archive request to asking for that card again in 22 of 24 decisions. Removing its training adapter eliminated those redundant requests but also lost useful searches.
 
@@ -8232,6 +8232,20 @@ The larger prediction error already appeared on the examples used to choose the 
 The [paired and broader checks](reports/cognition.md#which-channel-groups-can-replace-the-original-cuts-in-aligned18-alone) supply the correct preceding tokens. Eight successes were shared across all five layouts. They were four arithmetic and four ordering pairs with the preceding work supplied. Only the mismatched control added a multiplication pair. The full student passed 42 of 56.
 
 The [independent test](reports/cognition.md#can-the-model-multiply-without-a-supplied-digit) requires four correct replies per pair. Across all five layouts, no rejected reply contained the correct product even as a separate run of digits among other text. Just one reply hit the limit. The full student got 125 individual answers and 30 pairs right. The 120B teacher got all 128 answers and all 32 pairs right at the same 24-token limit. These responses give no evidence that relaxing output format alone would recover the lost ability.
+
+**The smaller files also lost complete searches.** Each [tool trial](reports/cognition.md#did-new-channel-groups-preserve-aligned18-alone-decisions) allowed 24 tokens per action and used the same two offline catalogs. First call requires the right source and key. The reading control supplies the evidence. The teacher completed 47 searches at this limit, so each 1.38 GB model lost all 47. At 768 tokens the teacher completed 188.
+
+| File | First call /192 | Searches /192 | Readings /48 | Server buffers, MiB | Generation, seconds |
+|---|---:|---:|---:|---:|---:|
+| Full student | 152 | 105 | 37 | 3,691.20 | 22.15 |
+| Half High, 1.72 GB | 114 | 62 | 38 | 3,554.65 | 19.32 |
+| Aligned 18 Alone | 0 | 0 | 9 | 3,226.91 | 8.45 |
+| Local | 0 | 0 | 0 | 3,226.91 | 12.92 |
+| Path | 18 | 0 | 8 | 3,226.91 | 11.67 |
+| Paired | 0 | 0 | 3 | 3,226.91 | 9.02 |
+| Rotated | 23 | 0 | 1 | 3,226.91 | 21.65 |
+
+Path made 18 correct database requests but often jumped straight to an answer. Rotated made 23 correct archive requests but sent 100 of the 144 [database-first questions](reports/cognition.md#what-replaced-the-first-database-call) to the archive instead. The full student has 3,245,718,528 stored parameters and occupies 1,859,966,208 bytes. The time column sums generation calls on the 240 cases. Early failures can eliminate later calls, so a shorter run cannot establish a speed gain at equivalent performance.
 
 ### Could the student ignore an irrelevant reading by copying its own response?
 
