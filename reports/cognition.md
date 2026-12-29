@@ -27533,6 +27533,213 @@ At each narrowed layer the two masks see exactly the same incoming state, includ
 | group-half-rotated | 21 | 3 | 0.199684 | 0.436580 | 0.196741 | 0.417095 | 3 | 3 |
 | group-half-rotated | 24 | 3 | 0.209047 | 0.395685 | 0.210568 | 0.385861 | 4 | 2 |
 
+### Did new channel groups preserve half-high decisions?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | group-half-local | intact | All searches | 192 | 29 | 59 | 49 | 19 | 47 | 26 | 21 | 19 | 3 |
+| direct | group-half-local | intact | All readings | 48 | 36 | 37 | 5 | 4 | 33 | 28 | 5 | 4 | 4 |
+| direct | group-half-local | half-high | All searches | 192 | 62 | 59 | 25 | 28 | 47 | 26 | 21 | 2 | 6 |
+| direct | group-half-local | half-high | All readings | 48 | 38 | 37 | 1 | 2 | 33 | 28 | 5 | 0 | 2 |
+| direct | group-half-local | during | All searches | 192 | 105 | 59 | 17 | 63 | 47 | 26 | 21 | 3 | 14 |
+| direct | group-half-local | during | All readings | 48 | 37 | 37 | 3 | 3 | 33 | 28 | 5 | 2 | 1 |
+| direct | group-half-local | group-half-path | All searches | 192 | 73 | 59 | 18 | 32 | 47 | 26 | 21 | 4 | 5 |
+| direct | group-half-local | group-half-path | All readings | 48 | 38 | 37 | 5 | 6 | 33 | 28 | 5 | 4 | 1 |
+| direct | group-half-local | group-half-paired | All searches | 192 | 66 | 59 | 25 | 32 | 47 | 26 | 21 | 8 | 7 |
+| direct | group-half-local | group-half-paired | All readings | 48 | 35 | 37 | 7 | 5 | 33 | 28 | 5 | 6 | 1 |
+| direct | group-half-local | group-half-rotated | All searches | 192 | 61 | 59 | 19 | 21 | 47 | 26 | 21 | 9 | 4 |
+| direct | group-half-local | group-half-rotated | All readings | 48 | 40 | 37 | 0 | 3 | 33 | 28 | 5 | 0 | 2 |
+| direct | group-half-path | intact | All searches | 192 | 29 | 73 | 63 | 19 | 47 | 27 | 20 | 20 | 3 |
+| direct | group-half-path | intact | All readings | 48 | 36 | 38 | 9 | 7 | 33 | 25 | 8 | 3 | 6 |
+| direct | group-half-path | half-high | All searches | 192 | 62 | 73 | 34 | 23 | 47 | 27 | 20 | 4 | 7 |
+| direct | group-half-path | half-high | All readings | 48 | 38 | 38 | 6 | 6 | 33 | 25 | 8 | 0 | 5 |
+| direct | group-half-path | during | All searches | 192 | 105 | 73 | 23 | 55 | 47 | 27 | 20 | 3 | 13 |
+| direct | group-half-path | during | All readings | 48 | 37 | 38 | 6 | 5 | 33 | 25 | 8 | 2 | 4 |
+| direct | group-half-path | group-half-local | All searches | 192 | 59 | 73 | 32 | 18 | 47 | 27 | 20 | 5 | 4 |
+| direct | group-half-path | group-half-local | All readings | 48 | 37 | 38 | 6 | 5 | 33 | 25 | 8 | 1 | 4 |
+| direct | group-half-path | group-half-paired | All searches | 192 | 66 | 73 | 31 | 24 | 47 | 27 | 20 | 7 | 5 |
+| direct | group-half-path | group-half-paired | All readings | 48 | 35 | 38 | 5 | 2 | 33 | 25 | 8 | 3 | 1 |
+| direct | group-half-path | group-half-rotated | All searches | 192 | 61 | 73 | 30 | 18 | 47 | 27 | 20 | 9 | 3 |
+| direct | group-half-path | group-half-rotated | All readings | 48 | 40 | 38 | 4 | 6 | 33 | 25 | 8 | 0 | 5 |
+| direct | group-half-paired | intact | All searches | 192 | 29 | 66 | 52 | 15 | 47 | 25 | 22 | 18 | 3 |
+| direct | group-half-paired | intact | All readings | 48 | 36 | 35 | 7 | 8 | 33 | 23 | 10 | 2 | 7 |
+| direct | group-half-paired | half-high | All searches | 192 | 62 | 66 | 27 | 23 | 47 | 25 | 22 | 3 | 8 |
+| direct | group-half-paired | half-high | All readings | 48 | 38 | 35 | 5 | 8 | 33 | 23 | 10 | 0 | 7 |
+| direct | group-half-paired | during | All searches | 192 | 105 | 66 | 8 | 47 | 47 | 25 | 22 | 0 | 12 |
+| direct | group-half-paired | during | All readings | 48 | 37 | 35 | 4 | 6 | 33 | 23 | 10 | 1 | 5 |
+| direct | group-half-paired | group-half-local | All searches | 192 | 59 | 66 | 32 | 25 | 47 | 25 | 22 | 7 | 8 |
+| direct | group-half-paired | group-half-local | All readings | 48 | 37 | 35 | 5 | 7 | 33 | 23 | 10 | 1 | 6 |
+| direct | group-half-paired | group-half-path | All searches | 192 | 73 | 66 | 24 | 31 | 47 | 25 | 22 | 5 | 7 |
+| direct | group-half-paired | group-half-path | All readings | 48 | 38 | 35 | 2 | 5 | 33 | 23 | 10 | 1 | 3 |
+| direct | group-half-paired | group-half-rotated | All searches | 192 | 61 | 66 | 41 | 36 | 47 | 25 | 22 | 11 | 7 |
+| direct | group-half-paired | group-half-rotated | All readings | 48 | 40 | 35 | 3 | 8 | 33 | 23 | 10 | 0 | 7 |
+| direct | group-half-rotated | intact | All searches | 192 | 29 | 61 | 55 | 23 | 47 | 21 | 26 | 15 | 4 |
+| direct | group-half-rotated | intact | All readings | 48 | 36 | 40 | 6 | 2 | 33 | 30 | 3 | 4 | 2 |
+| direct | group-half-rotated | half-high | All searches | 192 | 62 | 61 | 32 | 33 | 47 | 21 | 26 | 3 | 12 |
+| direct | group-half-rotated | half-high | All readings | 48 | 38 | 40 | 2 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | group-half-rotated | during | All searches | 192 | 105 | 61 | 28 | 72 | 47 | 21 | 26 | 2 | 18 |
+| direct | group-half-rotated | during | All readings | 48 | 37 | 40 | 4 | 1 | 33 | 30 | 3 | 3 | 0 |
+| direct | group-half-rotated | group-half-local | All searches | 192 | 59 | 61 | 21 | 19 | 47 | 21 | 26 | 4 | 9 |
+| direct | group-half-rotated | group-half-local | All readings | 48 | 37 | 40 | 3 | 0 | 33 | 30 | 3 | 2 | 0 |
+| direct | group-half-rotated | group-half-path | All searches | 192 | 73 | 61 | 18 | 30 | 47 | 21 | 26 | 3 | 9 |
+| direct | group-half-rotated | group-half-path | All readings | 48 | 38 | 40 | 6 | 4 | 33 | 30 | 3 | 5 | 0 |
+| direct | group-half-rotated | group-half-paired | All searches | 192 | 66 | 61 | 36 | 41 | 47 | 21 | 26 | 7 | 11 |
+| direct | group-half-rotated | group-half-paired | All readings | 48 | 35 | 40 | 8 | 3 | 33 | 30 | 3 | 7 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | group-half-local | Database then web | 96 | 0 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-half-local | Database | 48 | 0 | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-half-local | Web | 48 | 29 | 15 | 5 | 19 | 14 | 2 | 0 | 0 | 0 | 3 | 0 |
+| direct | group-half-local | Read | 48 | 36 | 37 | 5 | 4 | 0 | 0 | 0 | 0 | 2 | 2 | 0 |
+| direct | group-half-path | Database then web | 96 | 0 | 47 | 47 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-half-path | Database | 48 | 0 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-half-path | Web | 48 | 29 | 11 | 1 | 19 | 18 | 1 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-half-path | Read | 48 | 36 | 38 | 9 | 7 | 0 | 0 | 0 | 1 | 1 | 5 | 0 |
+| direct | group-half-paired | Database then web | 96 | 0 | 37 | 37 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-half-paired | Database | 48 | 0 | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-half-paired | Web | 48 | 29 | 21 | 7 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-half-paired | Read | 48 | 36 | 35 | 7 | 8 | 0 | 0 | 0 | 1 | 0 | 7 | 0 |
+| direct | group-half-rotated | Database then web | 96 | 0 | 28 | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-half-rotated | Database | 48 | 0 | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-half-rotated | Web | 48 | 29 | 7 | 1 | 23 | 22 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | group-half-rotated | Read | 48 | 36 | 40 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+
+The table below counts individual tool decisions against half-high. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | half-high | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | group-half-local | Database then web | 96 | 29 | 25 | 8 | 12 | 0 | 10 | 1 | 0 | 0 | 1 | 0 |
+| direct | group-half-local | Database | 48 | 16 | 19 | 13 | 10 | 0 | 5 | 0 | 2 | 0 | 3 | 0 |
+| direct | group-half-local | Web | 48 | 17 | 15 | 4 | 6 | 1 | 4 | 0 | 0 | 0 | 1 | 0 |
+| direct | group-half-local | Read | 48 | 38 | 37 | 1 | 2 | 0 | 0 | 0 | 0 | 1 | 1 | 0 |
+| direct | group-half-path | Database then web | 96 | 29 | 47 | 22 | 4 | 0 | 1 | 0 | 0 | 0 | 3 | 0 |
+| direct | group-half-path | Database | 48 | 16 | 15 | 9 | 10 | 0 | 1 | 0 | 9 | 0 | 0 | 0 |
+| direct | group-half-path | Web | 48 | 17 | 11 | 3 | 9 | 7 | 2 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-half-path | Read | 48 | 38 | 38 | 6 | 6 | 0 | 0 | 0 | 1 | 1 | 4 | 0 |
+| direct | group-half-paired | Database then web | 96 | 29 | 37 | 19 | 11 | 0 | 4 | 3 | 0 | 0 | 4 | 0 |
+| direct | group-half-paired | Database | 48 | 16 | 8 | 2 | 10 | 0 | 1 | 0 | 9 | 0 | 0 | 0 |
+| direct | group-half-paired | Web | 48 | 17 | 21 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | group-half-paired | Read | 48 | 38 | 35 | 5 | 8 | 0 | 0 | 0 | 1 | 0 | 7 | 0 |
+| direct | group-half-rotated | Database then web | 96 | 29 | 28 | 13 | 14 | 0 | 4 | 9 | 0 | 0 | 1 | 0 |
+| direct | group-half-rotated | Database | 48 | 16 | 26 | 19 | 9 | 0 | 3 | 0 | 0 | 0 | 6 | 0 |
+| direct | group-half-rotated | Web | 48 | 17 | 7 | 0 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | group-half-rotated | Read | 48 | 38 | 40 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | group-half-local | intact | All searches | All | 49 | 19 | 12 | 4 | 8 | 0.0256348 |
+| direct | group-half-local | intact | All searches | Teacher | 19 | 3 | 9 | 2 | 13 | 0.0234375 |
+| direct | group-half-local | intact | All readings | All | 5 | 4 | 5 | 3 | 16 | 1 |
+| direct | group-half-local | intact | All readings | Teacher | 4 | 4 | 4 | 3 | 17 | 1 |
+| direct | group-half-local | half-high | All searches | All | 25 | 28 | 9 | 11 | 4 | 0.820938 |
+| direct | group-half-local | half-high | All searches | Teacher | 2 | 6 | 1 | 4 | 19 | 0.4375 |
+| direct | group-half-local | half-high | All readings | All | 1 | 2 | 1 | 2 | 21 | 1 |
+| direct | group-half-local | half-high | All readings | Teacher | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | group-half-local | during | All searches | All | 17 | 63 | 3 | 17 | 4 | 0.000427246 |
+| direct | group-half-local | during | All searches | Teacher | 3 | 14 | 1 | 7 | 16 | 0.046875 |
+| direct | group-half-local | during | All readings | All | 3 | 3 | 3 | 3 | 18 | 1 |
+| direct | group-half-local | during | All readings | Teacher | 2 | 1 | 2 | 1 | 21 | 1 |
+| direct | group-half-local | group-half-path | All searches | All | 18 | 32 | 6 | 11 | 7 | 0.138214 |
+| direct | group-half-local | group-half-path | All searches | Teacher | 4 | 5 | 2 | 2 | 20 | 1 |
+| direct | group-half-local | group-half-path | All readings | All | 5 | 6 | 4 | 5 | 15 | 1 |
+| direct | group-half-local | group-half-path | All readings | Teacher | 4 | 1 | 4 | 1 | 19 | 0.375 |
+| direct | group-half-local | group-half-paired | All searches | All | 25 | 32 | 7 | 8 | 9 | 0.496887 |
+| direct | group-half-local | group-half-paired | All searches | Teacher | 8 | 7 | 3 | 2 | 19 | 1 |
+| direct | group-half-local | group-half-paired | All readings | All | 7 | 5 | 7 | 5 | 12 | 0.774414 |
+| direct | group-half-local | group-half-paired | All readings | Teacher | 6 | 1 | 6 | 1 | 17 | 0.125 |
+| direct | group-half-local | group-half-rotated | All searches | All | 19 | 21 | 11 | 9 | 4 | 0.906765 |
+| direct | group-half-local | group-half-rotated | All searches | Teacher | 9 | 4 | 6 | 2 | 16 | 0.34375 |
+| direct | group-half-local | group-half-rotated | All readings | All | 0 | 3 | 0 | 3 | 21 | 0.25 |
+| direct | group-half-local | group-half-rotated | All readings | Teacher | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | group-half-path | intact | All searches | All | 63 | 19 | 17 | 3 | 4 | 0.00103951 |
+| direct | group-half-path | intact | All searches | Teacher | 20 | 3 | 7 | 2 | 15 | 0.0351562 |
+| direct | group-half-path | intact | All readings | All | 9 | 7 | 7 | 5 | 12 | 0.774414 |
+| direct | group-half-path | intact | All readings | Teacher | 3 | 6 | 3 | 6 | 15 | 0.507812 |
+| direct | group-half-path | half-high | All searches | All | 34 | 23 | 13 | 7 | 4 | 0.22748 |
+| direct | group-half-path | half-high | All searches | Teacher | 4 | 7 | 2 | 5 | 17 | 0.59375 |
+| direct | group-half-path | half-high | All readings | All | 6 | 6 | 5 | 5 | 14 | 1 |
+| direct | group-half-path | half-high | All readings | Teacher | 0 | 5 | 0 | 5 | 19 | 0.0625 |
+| direct | group-half-path | during | All searches | All | 23 | 55 | 4 | 15 | 5 | 0.00342941 |
+| direct | group-half-path | during | All searches | Teacher | 3 | 13 | 2 | 9 | 13 | 0.0458984 |
+| direct | group-half-path | during | All readings | All | 6 | 5 | 4 | 3 | 17 | 1 |
+| direct | group-half-path | during | All readings | Teacher | 2 | 4 | 2 | 4 | 18 | 0.6875 |
+| direct | group-half-path | group-half-local | All searches | All | 32 | 18 | 11 | 6 | 7 | 0.138214 |
+| direct | group-half-path | group-half-local | All searches | Teacher | 5 | 4 | 2 | 2 | 20 | 1 |
+| direct | group-half-path | group-half-local | All readings | All | 6 | 5 | 5 | 4 | 15 | 1 |
+| direct | group-half-path | group-half-local | All readings | Teacher | 1 | 4 | 1 | 4 | 19 | 0.375 |
+| direct | group-half-path | group-half-paired | All searches | All | 31 | 24 | 8 | 8 | 8 | 0.46814 |
+| direct | group-half-path | group-half-paired | All searches | Teacher | 7 | 5 | 3 | 3 | 18 | 0.8125 |
+| direct | group-half-path | group-half-paired | All readings | All | 5 | 2 | 4 | 1 | 19 | 0.375 |
+| direct | group-half-path | group-half-paired | All readings | Teacher | 3 | 1 | 3 | 1 | 20 | 0.625 |
+| direct | group-half-path | group-half-rotated | All searches | All | 30 | 18 | 11 | 5 | 8 | 0.113281 |
+| direct | group-half-path | group-half-rotated | All searches | Teacher | 9 | 3 | 5 | 1 | 18 | 0.15625 |
+| direct | group-half-path | group-half-rotated | All readings | All | 4 | 6 | 3 | 5 | 16 | 0.726562 |
+| direct | group-half-path | group-half-rotated | All readings | Teacher | 0 | 5 | 0 | 5 | 19 | 0.0625 |
+| direct | group-half-paired | intact | All searches | All | 52 | 15 | 16 | 4 | 4 | 0.000965118 |
+| direct | group-half-paired | intact | All searches | Teacher | 18 | 3 | 10 | 2 | 12 | 0.0131836 |
+| direct | group-half-paired | intact | All readings | All | 7 | 8 | 6 | 7 | 11 | 1 |
+| direct | group-half-paired | intact | All readings | Teacher | 2 | 7 | 1 | 6 | 17 | 0.125 |
+| direct | group-half-paired | half-high | All searches | All | 27 | 23 | 9 | 8 | 7 | 0.713852 |
+| direct | group-half-paired | half-high | All searches | Teacher | 3 | 8 | 1 | 6 | 17 | 0.28125 |
+| direct | group-half-paired | half-high | All readings | All | 5 | 8 | 5 | 8 | 11 | 0.581055 |
+| direct | group-half-paired | half-high | All readings | Teacher | 0 | 7 | 0 | 7 | 17 | 0.015625 |
+| direct | group-half-paired | during | All searches | All | 8 | 47 | 4 | 17 | 3 | 0.000619888 |
+| direct | group-half-paired | during | All searches | Teacher | 0 | 12 | 0 | 8 | 16 | 0.0078125 |
+| direct | group-half-paired | during | All readings | All | 4 | 6 | 4 | 6 | 14 | 0.753906 |
+| direct | group-half-paired | during | All readings | Teacher | 1 | 5 | 1 | 5 | 18 | 0.21875 |
+| direct | group-half-paired | group-half-local | All searches | All | 32 | 25 | 8 | 7 | 9 | 0.496887 |
+| direct | group-half-paired | group-half-local | All searches | Teacher | 7 | 8 | 2 | 3 | 19 | 1 |
+| direct | group-half-paired | group-half-local | All readings | All | 5 | 7 | 5 | 7 | 12 | 0.774414 |
+| direct | group-half-paired | group-half-local | All readings | Teacher | 1 | 6 | 1 | 6 | 17 | 0.125 |
+| direct | group-half-paired | group-half-path | All searches | All | 24 | 31 | 8 | 8 | 8 | 0.46814 |
+| direct | group-half-paired | group-half-path | All searches | Teacher | 5 | 7 | 3 | 3 | 18 | 0.8125 |
+| direct | group-half-paired | group-half-path | All readings | All | 2 | 5 | 1 | 4 | 19 | 0.375 |
+| direct | group-half-paired | group-half-path | All readings | Teacher | 1 | 3 | 1 | 3 | 20 | 0.625 |
+| direct | group-half-paired | group-half-rotated | All searches | All | 41 | 36 | 9 | 6 | 9 | 0.671631 |
+| direct | group-half-paired | group-half-rotated | All searches | Teacher | 11 | 7 | 5 | 1 | 18 | 0.40625 |
+| direct | group-half-paired | group-half-rotated | All readings | All | 3 | 8 | 3 | 8 | 13 | 0.226562 |
+| direct | group-half-paired | group-half-rotated | All readings | Teacher | 0 | 7 | 0 | 7 | 17 | 0.015625 |
+| direct | group-half-rotated | intact | All searches | All | 55 | 23 | 16 | 5 | 3 | 0.0123329 |
+| direct | group-half-rotated | intact | All searches | Teacher | 15 | 4 | 8 | 3 | 13 | 0.0693359 |
+| direct | group-half-rotated | intact | All readings | All | 6 | 2 | 6 | 2 | 16 | 0.289062 |
+| direct | group-half-rotated | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | group-half-rotated | half-high | All searches | All | 32 | 33 | 8 | 9 | 7 | 1 |
+| direct | group-half-rotated | half-high | All searches | Teacher | 3 | 12 | 1 | 7 | 16 | 0.046875 |
+| direct | group-half-rotated | half-high | All readings | All | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | group-half-rotated | half-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | group-half-rotated | during | All searches | All | 28 | 72 | 4 | 16 | 4 | 0.00141144 |
+| direct | group-half-rotated | during | All searches | Teacher | 2 | 18 | 0 | 12 | 12 | 0.000488281 |
+| direct | group-half-rotated | during | All readings | All | 4 | 1 | 4 | 1 | 19 | 0.375 |
+| direct | group-half-rotated | during | All readings | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | group-half-rotated | group-half-local | All searches | All | 21 | 19 | 9 | 11 | 4 | 0.906765 |
+| direct | group-half-rotated | group-half-local | All searches | Teacher | 4 | 9 | 2 | 6 | 16 | 0.34375 |
+| direct | group-half-rotated | group-half-local | All readings | All | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | group-half-rotated | group-half-local | All readings | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | group-half-rotated | group-half-path | All searches | All | 18 | 30 | 5 | 11 | 8 | 0.113281 |
+| direct | group-half-rotated | group-half-path | All searches | Teacher | 3 | 9 | 1 | 5 | 18 | 0.15625 |
+| direct | group-half-rotated | group-half-path | All readings | All | 6 | 4 | 5 | 3 | 16 | 0.726562 |
+| direct | group-half-rotated | group-half-path | All readings | Teacher | 5 | 0 | 5 | 0 | 19 | 0.0625 |
+| direct | group-half-rotated | group-half-paired | All searches | All | 36 | 41 | 6 | 9 | 9 | 0.671631 |
+| direct | group-half-rotated | group-half-paired | All searches | Teacher | 7 | 11 | 1 | 5 | 18 | 0.40625 |
+| direct | group-half-rotated | group-half-paired | All readings | All | 8 | 3 | 8 | 3 | 13 | 0.226562 |
+| direct | group-half-rotated | group-half-paired | All readings | Teacher | 7 | 0 | 7 | 0 | 17 | 0.015625 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | group-half-local | 17.80 | 3,554.65 |
+| direct | group-half-path | 21.11 | 3,554.65 |
+| direct | group-half-paired | 21.38 | 3,554.65 |
+| direct | group-half-rotated | 18.39 | 3,554.65 |
+
 ### Which width combinations did the individual interventions predict?
 
 The [two-endpoint study](ACTIVATIONS.md#can-single-layer-interventions-reconcile-the-arithmetic-and-search-results) changes the output of one feed-forward layer at a time. The other projection receives the same input. The first product and first missing-card batches also check each activation against a direct change of weights.
@@ -28313,6 +28520,10 @@ Each row covers 144 cases requiring the database first, with 24 tokens per actio
 | direct | contrast-site | 118 | 19 | 0 | 7 | 0 | 0 | 68 |
 | direct | contrast-reverse | 68 | 14 | 40 | 22 | 0 | 0 | 26 |
 | direct | contrast-last | 83 | 15 | 29 | 17 | 0 | 0 | 41 |
+| direct | group-half-local | 77 | 10 | 9 | 48 | 0 | 0 | 44 |
+| direct | group-half-path | 118 | 15 | 0 | 11 | 0 | 0 | 62 |
+| direct | group-half-paired | 108 | 12 | 13 | 11 | 0 | 0 | 45 |
+| direct | group-half-rotated | 100 | 22 | 1 | 21 | 0 | 0 | 54 |
 | year | teacher | 114 | 0 | 0 | 3 | 27 | 0 | 58 |
 | year | during | 138 | 0 | 6 | 0 | 0 | 0 | 102 |
 | year | slice | 0 | 0 | 44 | 100 | 0 | 0 | 0 |
@@ -28362,6 +28573,10 @@ Direct uses the second catalog, which has all four displays. Year requires each 
 | direct | 24 | contrast-site | 19 | 9 | 8 | 12 | 2 | 1 |
 | direct | 24 | contrast-reverse | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | 24 | contrast-last | 15 | 1 | 0 | 10 | 0 | 0 |
+| direct | 24 | group-half-local | 14 | 0 | 0 | 7 | 0 | 0 |
+| direct | 24 | group-half-path | 11 | 0 | 0 | 6 | 0 | 0 |
+| direct | 24 | group-half-paired | 11 | 0 | 0 | 7 | 0 | 0 |
+| direct | 24 | group-half-rotated | 6 | 0 | 0 | 4 | 0 | 0 |
 | direct | 768 | teacher | 24 | 23 | 23 | 24 | 23 | 23 |
 | direct | 768 | during | 10 | 4 | 3 | 4 | 2 | 1 |
 | direct | 768 | half-high | 0 | 1 | 0 | 0 | 1 | 0 |

@@ -8244,6 +8244,20 @@ The evaluator supplies the correct preceding tokens at each prediction, includin
 
 Paired solved every pair Rotated solved and five more. That makes the pairing worth testing again at the smaller size. Relative to the file we would actually replace, Paired lost four successes and recovered three. Lower internal error alone would have led us to replace a model that solved more pairs.
 
+**Where did the search gains come from?** [Independent searches](reports/cognition.md#did-new-channel-groups-preserve-half-high-decisions) allowed 24 tokens per action. The teacher also had that short limit here. The last column counts successes on the same searches the 120B teacher completed. Reading supplies the evidence directly.
+
+| Layout | Database first /144 | Archive first /48 | Searches /192 | Gained | Lost | Reading /48 | Teacher searches kept /47 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Half High | 45 | 17 | 62 | 0 | 0 | 38 | 30 |
+| Local | 44 | 15 | 59 | 25 | 28 | 37 | 26 |
+| Path | 62 | 11 | 73 | 34 | 23 | 38 | 27 |
+| Paired | 45 | 21 | 66 | 27 | 23 | 35 | 25 |
+| Rotated | 54 | 7 | 61 | 32 | 33 | 40 | 21 |
+
+Path completed 17 more database-first searches and six fewer archive-first searches. Of nine previously solved archive cases it lost, seven began with a redundant database request. Paired improved its [correct first database calls](reports/cognition.md#what-replaced-the-first-database-call) from 92 to 108, yet finished exactly 45 of those searches in both layouts.
+
+On [24 matched decisions](reports/cognition.md#does-the-deployed-model-switch-sources-when-the-card-appears), each new layout switched tools correctly at least six times when the display was otherwise empty. None did so even once when an unrelated measurement appeared. Every layout lost ground on teacher overlap. The [next experiment](ACTIVATIONS.md#can-we-keep-a-layer-change-only-when-both-decisions-survive) checks completed response pairs after changing each individual layer.
+
 ### Which restoration effects repeated?
 
 **Restoring layer 7 helped reading on average and restoring layer 20 helped multiplication on average in all four layouts.** We [specified both predictions](ACTIVATIONS.md#does-restoring-a-particular-layer-help-on-the-next-set-of-problems) before measuring these interventions on reserved cases. We restored the same 4,608 channels per layer and compared each response's weakest required token against its strongest alternative. Each step had the correct preceding tokens. These results concern one family of students and familiar task formats.
