@@ -12,6 +12,23 @@ import rule_structure_report as rep
 
 
 class Transfer(unittest.TestCase):
+    def test_teacher_pair_groups_preserve_clue_identity_and_polarity(self):
+        def panel(a, b):
+            return {"A": {"pairs": set(a)}, "B": {"pairs": set(b)}}
+
+        x, y = (0, 0), (0, 1)
+        panels = {(m.SHORT, "teacher"): panel([x, y], [])}
+        self.assertEqual(rep.budget_conservation(panels), [])
+        panels[m.LONG, "teacher"] = panel([x], [x])
+        panels[m.SHORT, m.r.BASE] = panel([y], [x, y])
+        lines = rep.budget_conservation(panels)
+        self.assertIn("Both /1 | 768 only /1 | 24 only /1 | Neither /45", lines[2])
+        self.assertIn(f"| 24 | {m.r.MODELS[m.r.BASE]} | 3 | 0 | 1 | 1 | 1 | 1 |", lines)
+        panels[m.SHORT, m.r.BASE] = panel([(m.N, 0)], [])
+        self.assertRaises(ValueError, rep.budget_conservation, panels)
+        panels[m.SHORT, m.r.BASE] = {"A": {"pairs": set()}}
+        self.assertRaises(ValueError, rep.budget_conservation, panels)
+
     def test_long_driver_uses_selected_panel_before_loading_teacher(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory

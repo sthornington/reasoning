@@ -1520,6 +1520,8 @@ The direct and deliberating modes differ in both prompt and allowance. These res
 | Starting 2.69B | 61 | 60 | 6 | 104,774 | 162.9 |
 | Refitted 2.69B | 43 | 43 | 3 | 107,048 | 146.3 |
 
+The 120B teacher solved five pairs under both policies and **64 more with deliberation**. On [those same 64 pairs](reports/cognition.md#does-the-same-decision-survive-a-change-in-clue-structure), the starting student solved zero with 24 tokens and five with 768. The refitted student solved ten with 24 tokens and three with 768. The short-answer improvement did reach some problems the teacher needed longer to solve in this run. It did not translate into better performance when both models could deliberate. The 72 pairs reuse twelve underlying problems.
+
 Both students returned a final reply to every question. The [stopping records](reports/cognition.md#did-longer-answers-preserve-the-same-teacher-decisions) show that 137 starting replies and 143 edited replies used the full 741-token work allowance. The controller then supplied the answer boundary, reserving up to 24 tokens. The starting file named a valid candidate 139 times and the refit did so 128 times. Each student allocated 3,407.9 MiB in server buffers. Timings exclude loading.
 
 The teacher used its own stopping policy. We matched the total allowance, so we can measure the gap under these policies. The edited file changes every generated step, including the tokens the model uses to reason. The [crossed replay](ACTIVATIONS.md#does-the-final-layer-edit-damage-the-work-or-the-answer) holds the work fixed while switching which file produces the answer. A second comparison holds the answering file fixed while changing who generated the work.
@@ -1564,8 +1566,9 @@ The fitted gate was trained to activate for one and stay quiet for three. The cl
 | Tie equivalent clues | 58 | 8 | 1 | 0 |
 | Tie opposite clues | 49 | 2 | 0 | 0 |
 | Intact 3.22B | 51 | 0 | 0 | 0 |
+| 120B teacher | 58 | 3 | 0 | 0 |
 
-The combined refit gained 13 pairs and lost the one pair solved by the starting student. [Changing the wording and order](reports/cognition.md#do-the-new-weights-handle-partial-rewrites-and-reordered-clues) still broke every complete pair at least once. Each response had 24 tokens. The 144 questions reuse twelve underlying problems.
+The combined refit gained 13 pairs and lost the one pair solved by the starting student. It shared one of the teacher’s three successes at this limit. [Changing the wording and order](reports/cognition.md#do-the-new-weights-handle-partial-rewrites-and-reordered-clues) still broke every complete pair at least once. Each response had 24 tokens. The 144 questions reuse twelve underlying problems.
 
 ### When does the student stop looking for evidence?
 

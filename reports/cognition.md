@@ -15106,6 +15106,25 @@ The first table compares free answers with the 2.69B recipient at the same budge
 | 768 | Refit both factors | 43 | 10 | 28 | 3 | 2 | 5 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | 141 | 81 | 1 | 69 | 63 | 0 | 33 | 33 | 0 | 21 | 9 |
 
+Which pairs did the teacher solve only with more time? Group each pair by the teacher’s two observed outcomes, then count how many pairs each model solved in each group. Match the exact problem, clue form and polarity. The two teacher runs also differ in deliberation policy. The groups describe these runs and reuse the same twelve problems.
+
+| Tokens | Model | Pairs /72 | Both /5 | 768 only /64 | 24 only /0 | Neither /3 | Missed from 768 /69 |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 24 | Four fitted projections | 1 | 1 | 0 | 0 | 0 | 68 |
+| 24 | Gate for one | 1 | 1 | 0 | 0 | 0 | 68 |
+| 24 | Refit both factors | 12 | 2 | 10 | 0 | 0 | 57 |
+| 24 | Refit instruction | 3 | 1 | 2 | 0 | 0 | 66 |
+| 24 | Refit clues | 7 | 1 | 6 | 0 | 0 | 62 |
+| 24 | Displace labels | 1 | 1 | 0 | 0 | 0 | 68 |
+| 24 | Intact | 1 | 0 | 1 | 0 | 0 | 68 |
+| 24 | 120B teacher | 5 | 5 | 0 | 0 | 0 | 64 |
+| 24 | Equivalent examples | 12 | 1 | 11 | 0 | 0 | 57 |
+| 24 | Tie equivalent clues | 7 | 1 | 6 | 0 | 0 | 62 |
+| 24 | Tie reversed clues | 3 | 0 | 3 | 0 | 0 | 66 |
+| 768 | Four fitted projections | 6 | 1 | 5 | 0 | 0 | 63 |
+| 768 | Refit both factors | 3 | 0 | 3 | 0 | 0 | 66 |
+| 768 | 120B teacher | 69 | 5 | 64 | 0 | 0 | 0 |
+
 Compare each new edit directly with the previous combined refit on the same questions. Each group of four columns gives the previous count, new count, individual gains and individual losses. A set requires both instructions under both clue polarities.
 
 | Tokens | Model | Form | Prior /48 | Answers | Gain | Loss | Prior /24 | Pairs | Gain | Loss | Prior /12 | Sets | Gain | Loss |
@@ -15406,6 +15425,7 @@ These twelve problems use name groups absent from the original panels. The first
 | 24 | Tie equivalent clues | 58 | 10 | 15 | 8 | 2 | 7 | 1 | 0 | 1 | 0 | 0 |
 | 24 | Tie reversed clues | 49 | 13 | 27 | 2 | 1 | 12 | 0 | 0 | 2 | 0 | 0 |
 | 24 | Intact | 51 | 24 | 36 | 0 | 0 | 13 | 0 | 0 | 2 | 0 | 0 |
+| 24 | 120B teacher | 58 | 32 | 37 | 3 | 2 | 12 | 0 | 0 | 2 | 0 | 0 |
 
 Compare each new edit directly with the previous combined refit on the same questions. Each group of four columns gives the previous count, new count, individual gains and individual losses. A set requires both instructions under both clue polarities.
 
@@ -15431,6 +15451,30 @@ Half the partial and reordered questions require the least-mentioned name and ha
 | 24 | Tie equivalent clues | 14 | 8 | 18 | 13 | 0 | 2.4 | 3,407.9 |
 | 24 | Tie reversed clues | 12 | 15 | 18 | 12 | 0 | 2.4 | 3,407.9 |
 | 24 | Intact | 16 | 16 | 15 | 16 | 0 | 2.6 | 3,689.8 |
+| 24 | 120B teacher | 20 | 12 | 19 | 16 | 0 | 14.5 | – |
+
+Shared answers refer to the teacher at the indicated budget. Extra counts student successes outside the teacher’s correct answers. Gains and losses are relative to the previous combined refit.
+
+| Teacher tokens | Student tokens | Model | Form | Teacher answers | Kept | Lost | Extra | Teacher pairs | Kept | Teacher sets | Kept | Gain | Loss |
+|---:|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 24 | Four fitted projections | Original | 19 | 14 | 5 | 4 | 2 | 0 | 0 | 0 | 3 | 2 |
+| 24 | 24 | Four fitted projections | Partial | 20 | 14 | 6 | 6 | 1 | 0 | 0 | 0 | 5 | 1 |
+| 24 | 24 | Four fitted projections | Reordered | 19 | 6 | 13 | 7 | 0 | 0 | 0 | 0 | 3 | 0 |
+| 24 | 24 | Refit both factors | Original | 19 | 13 | 6 | 12 | 2 | 1 | 0 | 0 | 0 | 0 |
+| 24 | 24 | Refit both factors | Partial | 20 | 10 | 10 | 13 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 24 | Refit both factors | Reordered | 19 | 3 | 16 | 12 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 24 | Equivalent examples | Original | 19 | 14 | 5 | 11 | 2 | 2 | 0 | 0 | 1 | 0 |
+| 24 | 24 | Equivalent examples | Partial | 20 | 11 | 9 | 9 | 1 | 0 | 0 | 0 | 1 | 0 |
+| 24 | 24 | Equivalent examples | Reordered | 19 | 3 | 16 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | 24 | Tie equivalent clues | Original | 19 | 16 | 3 | 10 | 2 | 1 | 0 | 0 | 3 | 0 |
+| 24 | 24 | Tie equivalent clues | Partial | 20 | 11 | 9 | 8 | 1 | 0 | 0 | 0 | 2 | 1 |
+| 24 | 24 | Tie equivalent clues | Reordered | 19 | 4 | 15 | 9 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 24 | 24 | Tie reversed clues | Original | 19 | 15 | 4 | 4 | 2 | 1 | 0 | 0 | 3 | 1 |
+| 24 | 24 | Tie reversed clues | Partial | 20 | 13 | 7 | 5 | 1 | 0 | 0 | 0 | 4 | 1 |
+| 24 | 24 | Tie reversed clues | Reordered | 19 | 5 | 14 | 7 | 0 | 0 | 0 | 0 | 2 | 0 |
+| 24 | 24 | Intact | Original | 19 | 16 | 3 | 4 | 2 | 0 | 0 | 0 | 5 | 2 |
+| 24 | 24 | Intact | Partial | 20 | 14 | 6 | 4 | 1 | 0 | 0 | 0 | 6 | 2 |
+| 24 | 24 | Intact | Reordered | 19 | 11 | 8 | 2 | 0 | 0 | 0 | 0 | 8 | 0 |
 
 ### Do the reduced adapters preserve the interaction on other prompts?
 

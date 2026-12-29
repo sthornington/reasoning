@@ -184,6 +184,7 @@ def generalization():
         "|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *totals,
         "",
+        *scores.budget_conservation(panels),
         *scores.refit_comparison(panels),
         "Half the partial and reordered questions require the least-mentioned name and half require the most-mentioned. Opposite counts choosing the other extreme. Time covers all 144 questions in batches excluding loading. Memory counts allocated server buffers.",
         "",

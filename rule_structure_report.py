@@ -100,14 +100,66 @@ def teacher(ref, trial, old):
     ]
 
 
+def solved(panel, field):
+    return {(form, key) for form, v in panel.items() for key in v[field]}
+
+
+def budget_conservation(panels):
+    direct = panels.get((m.SHORT, "teacher"))
+    longer = panels.get((m.LONG, "teacher"))
+    if not direct or not longer:
+        return []
+    universe = {
+        (form, (i, polarity))
+        for form in direct
+        for i in range(m.N)
+        for polarity in (0, 1)
+    }
+    short, long = solved(direct, "pairs"), solved(longer, "pairs")
+    groups = (short & long, long - short, short - long, universe - short - long)
+    rows = []
+    for (budget, k), panel in panels.items():
+        pairs = solved(panel, "pairs")
+        if panel.keys() != direct.keys() or not pairs <= universe:
+            raise ValueError("Unmatched instruction pairs")
+        rows.append(
+            row(
+                budget,
+                m.r.MODELS[k],
+                len(pairs),
+                *(len(pairs & group) for group in groups),
+                len(long - pairs),
+            )
+        )
+    return [
+        "Which pairs did the teacher solve only with more time? Group each pair by the teacher’s two observed outcomes, then count how many pairs each model solved in each group. Match the exact problem, clue form and polarity. The two teacher runs also differ in deliberation policy. The groups describe these runs and reuse the same twelve problems.",
+        "",
+        row(
+            "Tokens",
+            "Model",
+            f"Pairs /{len(universe)}",
+            *(
+                f"{label} /{len(group)}"
+                for label, group in zip(
+                    ("Both", "768 only", "24 only", "Neither"), groups, strict=True
+                )
+            ),
+            f"Missed from 768 /{len(long)}",
+        ),
+        "|---:|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def totals(panel, base):
     values = []
     for field in ("answers", "pairs", "sets"):
-        successes = {(form, key) for form, v in panel.items() for key in v[field]}
+        successes = solved(panel, field)
         if base is None:
             values.extend((len(successes), "–", "–"))
         else:
-            earlier = {(form, key) for form, v in base.items() for key in v[field]}
+            earlier = solved(base, field)
             values.extend(
                 (len(successes), len(successes - earlier), len(earlier - successes))
             )
@@ -142,9 +194,6 @@ def refit_comparison(panels):
 def budget_row(label, panel, ref, original, states):
     if len(states) != 144 or set(states) - {"limit", "closed", "early"}:
         raise ValueError("Missing or invalid deliberation boundary")
-
-    def solved(values, field):
-        return {(form, k) for form, v in values.items() for k in v[field]}
 
     fields = []
     for task in ("answers", "pairs"):
@@ -240,6 +289,7 @@ def report():
         "|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *overall,
         "",
+        *budget_conservation(scores),
         *refit_comparison(scores),
         "Each student answers without a shortlist on [twelve fresh problems](ACTIVATIONS.md#will-the-logic-edit-survive-equivalent-and-structurally-different-clues). Pairs uses the familiar two-name statements. Complement reverses negations and lists the other names. Mixed moves one name between two statements, keeping each candidate’s total fixed. One and Three count correct names for each instruction. Both requires both instructions on the same clues. Whole also requires both clue polarities. Changes are relative to Gate for one on the same questions. The descriptive 95% interval resamples twelve families for the difference in complete problems. It is unreliable for sparse outcomes, particularly when no changes occur.",
         "",
