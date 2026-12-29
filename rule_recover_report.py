@@ -2,7 +2,9 @@
 
 from statistics import mean
 
+import rule_recover_holdout as holdout
 import rule_recover_trial as trial
+import rule_sequence_games as games
 from followups import row
 from width_study import read
 
@@ -112,14 +114,111 @@ def panels(k, panel, files):
     )
 
 
+def by_topic(k, panel, labels, teacher, reference, observed):
+    from rule_family_stats import grouped
+    from rule_joint_report import families
+
+    rows = []
+    for j, label in enumerate(labels):
+        groups = families(panel, reading=bool(j))
+        target = teacher[label][1]
+        for method, result in observed.items():
+            current = result[label][1] & target
+            alternatives = {"intact": reference}
+            control = (
+                "random" if method == "mapped" else fit.opening.PLACEMENTS.get(method)
+            )
+            if control in observed:
+                alternatives[control] = observed[control]
+            for name, base in alternatives.items():
+                old = base[label][1] & target
+                gains, losses, better, worse, ties, p = grouped(groups, old, current)
+                rows.append(
+                    row(
+                        k,
+                        panel,
+                        label,
+                        name,
+                        method,
+                        len(old),
+                        len(current),
+                        gains,
+                        losses,
+                        better,
+                        worse,
+                        ties,
+                        f"{p:.4f}",
+                    )
+                )
+    return rows
+
+
+def first_moves(records, questions):
+    if not records:
+        raise ValueError("Missing decisions")
+    counts = [0] * 8
+    for r, q in zip(records, questions, strict=True):
+        if r["uid"] != q["uid"]:
+            raise ValueError("Misaligned feedback")
+        action, name = r["actions"][0][:2]
+        counts[0] += action == "facts"
+        counts[1] += action == "web"
+        counts[2] += action == "answer"
+        counts[3] += action not in ("answer", "facts", "web")
+        counts[4] += (
+            q["need"] in ("both", "catalog") and action == "facts" and name == q["name"]
+        )
+        counts[5] += q["need"] == "web" and action == "web" and name == q["month"]
+        counts[6] += q["need"] == "web"
+        counts[7] += q["need"] == "read" and action == "answer"
+    return counts
+
+
+def starts(k, method, panel):
+    doc = read(trial.marker(k, method, panel))["data"]
+    if panel == "direct":
+        tasks = (trial.c.g.t.task.panel(), trial.c.g.panel())
+    else:
+        season = trial.year.other.season
+        tasks = tuple(season.panel(season.b.load(), label) for label in season.LABELS)
+    return [
+        row(k, panel, name, method, len(q), *first_moves(doc[phase]["rows"], q))
+        for name, phase, q in zip(("A", "B"), ("first", "second"), tasks, strict=True)
+    ]
+
+
+def lengths(name, doc):
+    replies = doc["rows"]
+    if len(replies) != 112:
+        raise ValueError("Unexpected question count")
+    calls = [v for _, batch in doc["calls"] for v in batch]
+    if [r["length"] for r in replies] != [n for n, _ in calls[:112]]:
+        raise ValueError("Timing misalignment")
+    return row(
+        name,
+        sum(r["done"] for r in replies),
+        sum(r["correct"] for r in replies),
+        sum(state == "limit" for _, state in calls[:112]),
+        f"{sum(r['length'] for r in replies):,}",
+        len(calls) - 112,
+        f"{sum(n for n, _ in calls):,}",
+    )
+
+
 def deployment():
     rows, training, costs = [], [], []
+    grouped = []
+    diagnostic = []
+    tokens = []
+    actions = []
     for k in m.BASES:
         if not fit.marker(k).exists():
             continue
         files = read(m.large.DONE)["files"]
         parent = files[k]
         adapters = fit.checked(k)
+        if fit.marker(k, True).exists():
+            adapters.update(fit.checked(k, first=True))
         for method, rec in adapters.items():
             size = rec["bytes"] + parent["bytes"]
             losses = rec["losses"]
@@ -140,18 +239,43 @@ def deployment():
                 )
             )
         for panel in trial.PANELS:
-            if (
-                panel in trial.live.PANELS
-                and trial.marker(k, trial.RESET, panel).exists()
-            ):
-                trial.checked(k, trial.RESET, panel)
-            methods = [a for a in m.METHODS if trial.marker(k, a, panel).exists()]
+            if panel in trial.live.PANELS:
+                for reset in trial.BACK:
+                    if trial.marker(k, reset, panel).exists():
+                        trial.checked(k, reset, panel)
+            methods = [a for a in adapters if trial.marker(k, a, panel).exists()]
             if not methods:
                 continue
+            if panel == "fresh":
+                tasks = trial.c.fresh.panel()
+                diagnostic.append(
+                    games.fresh_row(k, read(trial.reference(k, panel)), *tasks)
+                )
+                if not tokens:
+                    for source in ("teacher", trial.t.j.wide.MODEL):
+                        tokens.append(
+                            lengths(source, read(trial.c.fresh.marker(source)))
+                        )
+                tokens.append(lengths(k, read(trial.reference(k, panel))))
             group, teacher, intact, base, labels = panels(k, panel, files)
+            observed = {}
             for method in methods:
                 result, (seconds, buffers) = trial.checked(k, method, panel)
+                if panel in trial.live.PANELS:
+                    actions.extend(starts(k, method, panel))
+                if panel == "fresh":
+                    tokens.append(
+                        lengths(k + " " + method, read(trial.marker(k, method, panel)))
+                    )
+                    diagnostic.append(
+                        games.fresh_row(
+                            k + " " + method,
+                            read(trial.marker(k, method, panel)),
+                            *tasks,
+                        )
+                    )
                 deployed = group(result)
+                observed[method] = deployed
                 costs.append(
                     row(
                         k,
@@ -185,6 +309,8 @@ def deployment():
                             lost,
                         )
                     )
+            if panel in trial.live.PANELS:
+                grouped.extend(by_topic(k, panel, labels, teacher, intact, observed))
     if not training:
         return []
     lines = [
@@ -214,8 +340,47 @@ def deployment():
                 "",
             ]
         )
+    if diagnostic:
+        lines.extend(
+            [
+                "The game diagnostic requires two valid tests before inspecting the order. Spaces and Separators are the same checks used for the smaller cuts above. The arithmetic columns score single questions before pairing.",
+                "",
+                "| File | Two tests /12 | Strict /12 | Spaces /12 | Separators /12 | Finished /16 | Integer /16 | Correct /16 |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|",
+                *diagnostic,
+                "",
+                "Each of the 112 unaided questions counts individually. Work limit counts student replies that reached the 741-token boundary. The teacher uses native generation. Game turns can fall below 36 after a failed move. All tokens includes game turns.",
+                "",
+                "| File | Finished | Correct | Work limit | Question tokens | Game turns | All tokens |",
+                "|---|---:|---:|---:|---:|---:|---:|",
+                *tokens,
+                "",
+            ]
+        )
+    if actions:
+        lines.extend(
+            [
+                "The first four action counts cover all initial responses. Correct database and Correct web require the missing source and its correct argument. Needs web counts cases where the web call must come first. Answers on readings counts an immediate decision when all evidence was supplied, before checking that decision. A and B denote different catalogs in Direct and two wordings of the same cases in Year. The [opening comparison](ACTIVATIONS.md#does-the-order-of-teacher-actions-teach-the-wrong-first-move) changes the history of 44 training requests. Those follow-up placements carry the open prefix.",
+                "",
+                "| File | Panel | Set | Placement | Cases | Database | Web | Answer | Other | Correct database | Correct web | Needs web | Answers on readings /24 |",
+                "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+                *actions,
+                "",
+            ]
+        )
+    if grouped:
+        lines.extend(
+            [
+                "These comparisons restrict attention to the teacher’s successful decisions. Gains and losses count questions. Better, worse and tied count topics by net change. The exploratory two-sided p-value exchanges the two file labels within whole topics. It assumes exchangeability and has no correction for multiple comparisons.",
+                "",
+                "| File | Panel | Skill | Reference | Placement | Before | After | Gained | Lost | Better | Worse | Tied | Grouped p |",
+                "|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+                *grouped,
+                "",
+            ]
+        )
     return lines
 
 
 def report():
-    return mapping() + deployment()
+    return mapping() + deployment() + holdout.report()

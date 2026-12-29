@@ -6,6 +6,7 @@ from contextlib import ExitStack, contextmanager
 
 import down_lora
 import rule_recover_lessons as lessons
+import rule_recover_open as opening
 from binding_portable import checksum
 from inquiry import write
 from skills_probe import digest
@@ -17,19 +18,26 @@ TOTAL = 64
 PARAMETERS = TOTAL * (m.WIDTH + m.HIDDEN)
 
 
-def marker(k):
-    return m.folder(k) / "trained.json"
+def marker(k, first=False):
+    return m.folder(k) / ("open-trained.json" if first else "trained.json")
 
 
 def path(k, method):
-    if method not in m.METHODS:
+    if method not in (*m.METHODS, *opening.PLACEMENTS):
         raise ValueError("Unregistered arm")
     return m.folder(k) / (method + ".gguf")
 
 
-def job(k):
+def job(k, first=False):
     from campaign import Work
 
+    if first:
+        return Work(
+            "rule-recover-open-fit-" + k,
+            marker(k, True),
+            ("./torch-run", "rule_recover_fit.py", k, "open"),
+            (opening.DONE, marker(k)),
+        )
     return Work(
         "rule-recover-fit-" + k,
         marker(k),
@@ -38,17 +46,22 @@ def job(k):
     )
 
 
-def config(k):
+def config(k, first=False):
     data, _ = m.checked(k)
+    sites = data["sites"]
+    if first:
+        sites = {
+            method: sites[original] for method, original in opening.PLACEMENTS.items()
+        }
     return {
         "version": 1,
         "seed": m.SEED,
         "rate": RATE,
         "rank_budget": TOTAL,
         "map": digest(data),
-        "sites": data["sites"],
+        "sites": sites,
         "model": m.config(k)["model"],
-        "training": digest(read(lessons.DONE)),
+        "training": digest(read(opening.DONE if first else lessons.DONE)),
     }
 
 
@@ -148,18 +161,19 @@ def train(engine, sites, schedule):
     return [(a.detach().half(), b.detach().half()) for a, b in params], losses
 
 
-def checked(k, method=None):
-    doc = read(marker(k))
+def checked(k, method=None, *, first=False):
+    first = first or method in opening.PLACEMENTS
+    doc = read(marker(k, first))
     files = doc["files"]
-    cfg = config(k)
+    cfg = config(k, first)
     if (
         doc["config"] != cfg
         or doc["digest"] != digest(files)
-        or set(files) != set(m.METHODS)
+        or set(files) != set(cfg["sites"])
         or len({v["sha256"] for v in files.values()}) != len(files)
     ):
         raise ValueError("Changed fit")
-    for name in m.METHODS if method is None else (method,):
+    for name in cfg["sites"] if method is None else (method,):
         rec = files[name]
         p = path(k, name)
         if (
@@ -177,13 +191,13 @@ def checked(k, method=None):
     return files
 
 
-def run(k):
+def run(k, first=False):
     import torch
 
     torch.set_num_threads(3)
-    cfg = config(k)
+    cfg = config(k, first)
     spec = m.config(k)
-    samples = lessons.checked(True)
+    samples = (opening if first else lessons).checked(True)
     engine, gg = m.rebuild(k, spec)
     fp = m.base.fingerprint(engine.model)
     files = {}
@@ -196,7 +210,7 @@ def run(k):
                 return m.nt.forward(engine, batch)[0]
 
         baseline = probe()
-        for method in m.METHODS:
+        for method in cfg["sites"]:
             sites = cfg["sites"][method]
             print("Fitting", k, method, sites, flush=True)
             factors, losses = train(engine, sites, samples)
@@ -224,13 +238,15 @@ def run(k):
             print("Reloaded", method, files[method]["bytes"], flush=True)
     if (
         fp != m.base.fingerprint(engine.model)
-        or cfg != config(k)
+        or cfg != config(k, first)
         or checksum(m.large.path(k)) != cfg["model"]
     ):
         raise ValueError("Changed student")
-    write(marker(k), {"config": cfg, "files": files, "digest": digest(files)})
-    checked(k)
+    write(marker(k, first), {"config": cfg, "files": files, "digest": digest(files)})
+    checked(k, first=first)
 
 
 if __name__ == "__main__":
-    run(sys.argv[1])
+    if sys.argv[2:] not in ([], ["open"]):
+        raise ValueError("Unknown lesson type")
+    run(sys.argv[1], sys.argv[2:] == ["open"])

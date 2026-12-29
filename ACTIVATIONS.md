@@ -3777,3 +3777,17 @@ Each arm gets the same 44 updates. Reuse verified 120B search trajectories under
 ### Does changing the work allowance recover switch decisions?
 
 The file missing 18 and 24 lost ten of 72 games to unfinished turns despite reserving 24 reply tokens. In another 39 games it gave the correct order with spaces. On these same games rerun the intact model and both two-block cuts with 256 work tokens instead of 741. Keep the three-token boundary, 24-token reply reserve, sampling, prompts and two required exploration moves fixed. This lowers the maximum from 768 to 283 per turn. Replay all actions. Count failures at each stage, strict wins, orders after accepting spaces, both goals for a mapping and gains and losses on the same layouts. Include token cost so that ending early with an invalid action cannot be mistaken for greater efficiency. This tests a decoding policy, separate from any change to weights.
+
+### Can the repairs transfer to unused questions?
+
+Before scoring any adapter, freeze the first new draw with seed 571620. Use 56 pairs from seven skills and twelve interactive games with two new button alphabets. Reject overlap with the repair curriculum or activation panels. Keep all benchmark content offline. This is a check on new instances in familiar task families. No prompt or answer from this draw may inform adapter selection or fitting.
+
+Evaluate the local 120B teacher, intact student, both reduced files and all three placements at each size with the same upper limit of 768 tokens per turn. Use native teacher deliberation and the standard 741-token work allowance plus the closing and reply reserve for the students. Require exact game wins. Count reasoning successes only if both answers are correct. For each edited model compare teacher successes recovered and lost relative to its unedited file. Predict that the four selected sites preserve more of the teacher’s reasoning pairs than the four control sites at each size, without losing games. Count ties as inconclusive.
+
+### Does the order of teacher actions teach the wrong first move?
+
+The first three training arms used the same 528 tool lessons. All 88 web requests followed a database call. The selected four-site adapter recovered 62 searches but made zero initial web requests. On the alternate year all 288 opening choices went to the database. This motivates an intervention on the training context while keeping each target exactly the same.
+
+In each batch supply the exhibit card up front in one of the two web lessons. Remove the action that retrieved it and restore the two available calls. Keep the card text and all other evidence, including irrelevant measurements. Alternate the changed comparison direction across batches. Verify that the resulting prompt requires a web request and independently check the minimal path through the verdict. Leave the other 484 tool examples and every reasoning example alone. Preserve target tokens, example order, initialization, optimizer, rank and placement. Fit all three placements on the four-block file.
+
+Predict more correct initial web requests on the 48 direct cases requiring that first action, plus more complete teacher searches without fewer teacher readings. Check the alternate records under both wordings, unaided reasoning and games. Report changes for each placement against its own earlier fit. Keep this exploratory follow-up separate from the frozen evaluation of the original six adapters.

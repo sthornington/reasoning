@@ -5,6 +5,8 @@ from unittest import TestCase
 from unittest.mock import Mock
 
 import answer_reserve as reserve
+import rule_recover_holdout as holdout
+import rule_recover_report as report
 import rule_recover_trial as trial
 import rule_sequence_games as game
 
@@ -124,6 +126,54 @@ class RecoveryTests(TestCase):
         self.assertRaises(
             ValueError, reserve.generate, engine, final, [[34]], cap=reserve.CAP + 1
         )
+
+    def test_new_panel(self):
+        cases, layouts = holdout.panel()
+        self.assertEqual((len(cases), len(layouts)), (112, 12))
+        self.assertEqual(len({q.domain for q in cases}), 7)
+        self.assertRaises(
+            ValueError, holdout.validate, {"ids": [], "digest": holdout.PINNED}
+        )
+        jobs = list(holdout.jobs())
+        self.assertEqual(len({j.key for j in jobs}), 11)
+        self.assertEqual(len(holdout.EDITED), 6)
+        self.assertEqual(jobs[1].command[0], "./vllm-run")
+        for item in jobs[2:]:
+            self.assertIn(holdout.marker("teacher"), item.requires)
+            self.assertEqual(item.command[0], "flock")
+        self.assertRaises(ValueError, holdout.marker, "untrained")
+
+    def test_history_only(self):
+        first = [[[5], [i, 2]] for i in range(12)]
+        modified = []
+        for i in range(fit.lessons.STEPS):
+            other = first.copy()
+            j = 1 + 6 * (i % 2)
+            other[j] = [[6], [j, 2]]
+            modified.append([other, []])
+        original = [[first, []]] * len(modified)
+        fit.opening.compare(original, modified)
+        modified[-1][0][7][1][0] = 8
+        self.assertRaises(ValueError, fit.opening.compare, original, modified)
+        self.assertRaises(ValueError, fit.opening.compare, original, original)
+        self.assertEqual(len({j.key for j in trial.openings(m.BASES[0])}), 13)
+
+    def test_initial_route(self):
+        kinds = ["web", "web", "catalog", "read"]
+        questions = [
+            {"uid": i, "need": v, "name": "n", "month": "m"}
+            for i, v in enumerate(kinds)
+        ]
+        replies = [
+            {"uid": i, "actions": [a]}
+            for i, a in enumerate(
+                [("web", "wrong"), ("web", "m"), ("facts", "n"), ("answer", "v")]
+            )
+        ]
+        self.assertEqual(
+            report.first_moves(replies, questions), [1, 2, 1, 0, 1, 1, 2, 1]
+        )
+        self.assertRaises(ValueError, report.first_moves, replies[::-1], questions)
 
     def test_turn_failure(self):
         records = [

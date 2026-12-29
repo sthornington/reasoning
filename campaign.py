@@ -35,6 +35,7 @@ def sequence_jobs():
     import rule_joint_trial as trial
     import rule_joint_year as year
     import rule_recover_fit as repair
+    import rule_recover_holdout
     import rule_recover_map as recovery
     import rule_recover_trial
     import rule_sequence_games as play
@@ -82,6 +83,9 @@ def sequence_jobs():
                 yield play.job(player)
         yield repair.job(arm)
         yield from rule_recover_trial.jobs(arm)
+        if arm == "sequence4":
+            yield from rule_recover_trial.openings(arm)
+    yield from rule_recover_holdout.jobs()
 
 
 def calibrate(seed):

@@ -198,7 +198,7 @@ def report():
         return []
     cases, layouts = t.c.fresh.panel()
     rows = []
-    for name in ("teacher", "intact", "chain2", "low2", *ARMS[1:]):
+    for name in ("teacher", "intact", "chain2", "low2", *ARMS[1:], *t.larger.ARMS):
         if name in ("teacher", "intact"):
             path = t.c.fresh.marker("teacher" if name == "teacher" else t.j.wide.MODEL)
             if name == "teacher":

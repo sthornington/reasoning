@@ -13,13 +13,15 @@ from width_study import read
 t, year, c, m = live.t, live.year, live.c, fit.m
 PANELS = (*live.PANELS, "fresh")
 RESET = "reset"
+REPEAT = "open-reset"
+BACK = (RESET, REPEAT)
 
 
 def marker(k, method, panel):
     if (
         panel not in PANELS
-        or method not in (*m.METHODS, RESET)
-        or (panel == "fresh" and method == RESET)
+        or method not in (*m.METHODS, *fit.opening.PLACEMENTS, *BACK)
+        or (panel == "fresh" and method in BACK)
     ):
         raise ValueError("Unregistered deployment")
     return m.folder(k) / (method + "-" + panel + ".json")
@@ -32,11 +34,15 @@ def reference(k, panel):
 def job(k, method, panel):
     from campaign import Work
 
-    deps = [fit.marker(k), reference(k, panel)]
-    if method == RESET:
-        deps.extend(marker(k, key, panel) for key in m.METHODS)
+    first = method in fit.opening.PLACEMENTS or method == REPEAT
+    deps = [fit.marker(k, first), reference(k, panel)]
+    if method in BACK:
+        deps.extend(
+            marker(k, key, panel)
+            for key in (fit.opening.PLACEMENTS if first else m.METHODS)
+        )
     if panel == "fresh":
-        deps.extend(marker(k, RESET, key) for key in live.PANELS)
+        deps.extend(marker(k, REPEAT if first else RESET, key) for key in live.PANELS)
     return Work(
         f"rule-recover-{k}-{method}-{panel}",
         marker(k, method, panel),
@@ -50,6 +56,16 @@ def jobs(k):
         for panel in live.PANELS:
             yield job(k, method, panel)
     for method in m.METHODS:
+        yield job(k, method, "fresh")
+
+
+def openings(k):
+    yield fit.opening.job()
+    yield fit.job(k, True)
+    for method in (*fit.opening.PLACEMENTS, REPEAT):
+        for panel in live.PANELS:
+            yield job(k, method, panel)
+    for method in fit.opening.PLACEMENTS:
         yield job(k, method, "fresh")
 
 
@@ -76,9 +92,7 @@ def config(k, method, panel):
         **settings,
         "role": f"recovery-{k}-{method}",
         "source_result": digest(original),
-        "adapter": None
-        if method == RESET
-        else fit.checked(k, method)[method]["sha256"],
+        "adapter": None if method in BACK else fit.checked(k, method)[method]["sha256"],
     }
 
 
@@ -94,7 +108,7 @@ def checked(k, method, panel, path=None):
         data = doc["data"]
         if cfg != doc["config"] or digest(data) != doc["digest"]:
             raise ValueError("Altered trials")
-        if method == RESET:
+        if method in BACK:
             original = read(reference(k, panel))["data"]
             if any(original[x]["rows"] != data[x]["rows"] for x in ("first", "second")):
                 raise ValueError("Changed actions after removal")
@@ -113,12 +127,12 @@ def run(k, method, panel):
     dest = marker(k, method, panel)
     tmp = dest.with_suffix(".partial.json")
     model = m.large.path(k)
-    edit = None if method == RESET else fit.path(k, method)
+    edit = None if method in BACK else fit.path(k, method)
     if checksum(model) != cfg["model"]:
         raise ValueError("Mismatched model")
     if panel == "fresh":
         for task in live.PANELS:
-            checked(k, RESET, task)
+            checked(k, REPEAT if method in fit.opening.PLACEMENTS else RESET, task)
         tokens = c.fresh.validate(read(c.fresh.INPUTS))
         c.live.run_plan(
             tmp,

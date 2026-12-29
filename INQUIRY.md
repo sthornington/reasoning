@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+After removing four blocks, an adapter spread across sixteen sites recovered 70 of 192 searches. It shared only two of those successes with the intact student. It solved eleven of 56 reasoning pairs and missed every arithmetic question. The 120B teacher solved 48 pairs.
+
+[Where did the search gains come from?](INQUIRY.md#did-the-student-recover-the-same-decisions) · [Which sites best preserved reasoning?](INQUIRY.md#what-did-the-adapters-do-to-unaided-thinking) · [Deployment results](reports/cognition.md#what-can-the-smaller-files-recover-from-teacher-demonstrations)
+
 On 72 games the student missing blocks 18 and 24 won 21. Another 39 answers had the right letters separated by spaces. Ten turns ran out of tokens. At the same file size, removing 15 and 24 instead produced eight wrong orders and just two wins.
 
 [Which part of play failed?](INQUIRY.md#what-did-the-72-games-reveal) · [Which surviving blocks helped after four cuts?](INQUIRY.md#where-can-a-surviving-block-still-help)
@@ -7283,3 +7287,59 @@ In the four-block cut, we [replaced one feed-forward output at a time](reports/c
 Only original blocks 20, 22 and 25 scored above zero on both panels. The four sites selected in separate depth bands were 10, 13, 20 and 22. Their score rose from 0.0135 nats on the first panel to 0.0287 on the second. The four controls scored −0.1024 and −0.1142. Riddles contributed most of the gain. Replacing activations at the selected sites gave a negative average score on the second panel’s database requests. The result varied by skill.
 
 All seven blocks before the first deletion retained identical activations. The BF16 reconstruction and the native smaller file agreed on the leading token at 1,051 of 1,070 positions. The independent deployment test trains small adapters and uses the actual files, with no donor activations during generation.
+
+### Did the games benefit from a shorter work allowance?
+
+We [repeated the 72 games](reports/cognition.md#which-missed-game-wins-were-caused-by-spaces) with a maximum of 256 work tokens instead of 741. We retained the three-token forced boundary and 24 tokens for a reply. Both conditions use the same native files, prompts and rules. All results below are out of 72 games.
+
+| File | Strict at 741 | Strict at 256 | Allow spaces at 741 | Allow spaces at 256 | Wrong orders at 741 | Wrong orders at 256 |
+|---|---:|---:|---:|---:|---:|---:|
+| Intact rerun | 60 | 24 | 72 | 63 | 0 | 3 |
+| Remove 18 and 24 | 21 | 5 | 60 | 51 | 0 | 2 |
+| Remove 15 and 24 | 2 | 1 | 31 | 15 | 8 | 18 |
+
+The shorter allowance hurt every file. With 18 and 24 removed, the shorter run used 54,528 tokens versus 154,991, including early exits. Three strict wins appeared and nineteen disappeared. Even after accepting spaces, seven wins appeared and sixteen disappeared. The earlier boundary affected the sequence of decisions as well as the final format. The shorter run took 79.7 seconds against 234.8 for the longer one, excluding loading.
+
+### What remains after the four-block cut?
+
+Before fitting an adapter, the [standalone file](reports/cognition.md#does-reconsidering-each-cut-protect-complete-decisions) solved eight of 56 reasoning pairs and won none of twelve games. Seven successes were grid problems. The other was a decision using supplied evidence. All eight were among the teacher’s 48 successes. The intact student kept 30 of those 48.
+
+With the smaller file loaded, the server allocated 3,178.74 MiB on this panel. Inference took 168.84 seconds. The follow-up keeps all three adapter placements in the comparison, including on [unused instances](ACTIVATIONS.md#can-the-repairs-transfer-to-unused-questions).
+
+### Did the student recover the same decisions?
+
+**Most of the searches it learned were different from the ones the intact student could solve.** We fitted three [down-projection adapters](reports/cognition.md#what-can-the-smaller-files-recover-from-teacher-demonstrations) to the same four-block reduction. All three used 737,280 parameters, 44 optimization steps and the same 18,117 target tokens. Training combined verified 120B tool actions under new names, paired logic and riddle lessons derived from teacher successes and short calculations checked by independent rules.
+
+| Placement | Search /192 | Teacher search kept /47 | Read /48 | Teacher read kept /33 | Alternate search /120 | Alternate read /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 47 | 47 | 33 | 33 | 45 | 18 |
+| Intact student | 28 | 10 | 36 | 28 | 24 | 11 |
+| Four cuts alone | 0 | 0 | 10 | 10 | 0 | 5 |
+| Four mapped sites | 62 | 16 | 12 | 12 | 31 | 0 |
+| Four random sites | 67 | 14 | 22 | 21 | 30 | 0 |
+| Sixteen evenly spaced sites | 70 | 18 | 25 | 20 | 31 | 1 |
+
+These offline tasks allow 24 tokens per action. Search requires the minimal calls, correct arguments and a grounded verdict. Read supplies all necessary evidence. The alternate year requires success on the same question under both wordings. This short budget limits what the teacher can demonstrate.
+
+Neither four-site adapter kept any of the intact student’s 28 successful searches. The sixteen-site adapter kept two, one of which the teacher also solved. It missed 29 of the teacher’s 47 successful searches. On the alternate year it solved just one of the 24 supplied readings under both wordings. The extra searches do not establish better overall judgment.
+
+**The activation-guided placement failed its prediction.** It kept two more teacher searches than the control and nine fewer teacher readings. Sixteen sites gave the highest search total and kept the most teacher searches. All three used the same total rank. Removing the adapters and repeating both tool panels restored the original actions exactly.
+
+The training set contained 176 opening database calls, 88 immediate answers and no opening web requests. All 88 web requests came after a database lookup. On the second direct catalog the mapped and random adapters made zero correct initial web requests out of 48 required. The sixteen-site adapter made three. The [next test](ACTIVATIONS.md#does-the-order-of-teacher-actions-teach-the-wrong-first-move) supplies the card up front in 44 of those web lessons while keeping every answer token fixed.
+
+### What did the adapters do to unaided thinking?
+
+The same exported files faced 56 pairs of questions and twelve games with 768 tokens available per turn. The question token column excludes games. The arithmetic column scores individual answers. These development examples have been used before.
+
+| Placement | Reasoning pairs /56 | Teacher pairs kept /48 | Arithmetic /16 | Games /12 | Question tokens |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 48 | 48 | 15 | 12 | 42,804 |
+| Intact student | 32 | 30 | 16 | 11 | 72,920 |
+| Four cuts alone | 8 | 8 | 0 | 0 | 75,597 |
+| Four mapped sites | 5 | 4 | 0 | 0 | 3,646 |
+| Four random sites | 5 | 5 | 0 | 0 | 7,633 |
+| Sixteen evenly spaced sites | 11 | 11 | 0 | 1 | 5,664 |
+
+At sixteen sites the student gained five teacher pairs and lost two relative to the untrained cut. Its eleven successes comprised seven grid pairs and four evidence pairs. It won one game. All three adapters returned valid integers on all sixteen arithmetic questions and answered all sixteen incorrectly. Faster completion leaves a substantial reasoning gap.
+
+The sixteen-site file plus adapter occupies 1,626,073,632 bytes, 12.51% below the intact student. It has 2,808,437,760 stored parameters including padding. The server allocated 3,180.15 MiB. The whole question and game panel took 35.72 seconds in inference calls. Shorter answers explain part of that reduction. This timing does not measure single-token latency.
