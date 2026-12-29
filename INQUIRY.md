@@ -8264,7 +8264,18 @@ At sixteen layers we measured the change in the adapter's four coefficients when
 | Other topic | Weights | −1.526 | 6 | 11 | 7 |
 | Reversed | Weights | −1.401 | 20 | 1 | 3 |
 
-The matched and reversed changes moved the score in opposite directions even before fitting the weights. This rules out fitting error as the sole explanation for the failure. The test combines all sixteen layers. Some may compensate for errors introduced earlier. A layer-by-layer test is needed to separate those effects. Complete searches are scored independently.
+The matched and reversed changes moved the score in opposite directions even before fitting the weights. This rules out fitting error as the sole explanation for the failure. The test combines all sixteen layers. Some may compensate for errors introduced earlier. A layer-by-layer test is needed to separate those effects.
+
+**What happened in independent searches?** In the [two direct catalogs](reports/cognition.md#did-the-adapter-repair-survive-complete-decisions) all models had 24 tokens per action. Each adapter edit gained two searches but lost more. All four files solved the same 38 of 48 readings and used 3,554.65 MiB of server buffers.
+
+| File | Searches /192 | Gained | Lost | Teacher searches kept /47 | Generation, seconds |
+|---|---:|---:|---:|---:|---:|
+| Half High | 62 | 0 | 0 | 30 | 19.32 |
+| Matched | 60 | 2 | 4 | 30 | 19.61 |
+| Other topic | 59 | 2 | 5 | 30 | 19.92 |
+| Reversed | 57 | 2 | 7 | 31 | 19.78 |
+
+Reversed picked up one teacher success while losing seven searches that the short-budget teacher also missed. None of the three edits gained a single correct archive opening. In the supplied-card test with an unrelated measurement, Matched and Other topic repeated the database request on all 24 decisions. Reversed did so on 23 and got the remaining opening wrong as well.
 
 ### Why did the student request a card it already had?
 
