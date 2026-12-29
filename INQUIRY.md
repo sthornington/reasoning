@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The 24 edited channels predicted the direction of a score change on 283 of 285 comparisons. On a separate set of puzzles, doubling their contribution increased correct choices among four names from nine to ten pairs out of 48. We can predict how a score will move much more reliably than whether the answer will be right.
+
+The [four-name experiment](INQUIRY.md#what-happens-when-all-four-names-compete) also checks complete replies. The change in scores alone is insufficient to establish a reasoning gain.
+
 At 2.39B, choosing weights by their predicted effect on the teacher’s decisions gained one paired choice and one teacher-solved reading without losing any previous successes on those tests. The model still completed zero of 192 searches. At 2.69B the same procedure lost seven teacher-solved searches.
 
 The [comparison at two widths](INQUIRY.md#did-the-teachers-choices-identify-useful-weight-changes) measures actual deployed files. The one-pair gain is inconclusive.
@@ -1886,6 +1890,24 @@ Including the third wording expands each panel to 72 instruction pairs. The tabl
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Development | 69 | 12 | 8 | 2 | 6 | −12 to +2 | 0 |
 | Second panel | 59 | 10 | 12 | 6 | 4 | −5 to +9 | 0 |
+
+### What happens when all four names compete?
+
+**The channel contribution predicts which way the score moves. The student still often chooses the wrong person.** In two more 2.69B files we doubled or halved just the 24 clue rows that feed the corrected gate. Every other byte stayed unchanged. For every prompt tested, the four scores after loading each file exactly matched the scores from intervening at the last position of the original prompt. Each file still takes 1,572,387,744 bytes.
+
+For a [fixed rival](reports/cognition.md#do-the-24-channels-favor-the-winner-over-all-three-rivals), the sign of the contribution from the 24 channels predicted the direction of the margin change from half to double. It agreed on 95 of 96 comparisons in development, 94 of 95 on the second panel and 94 of 94 on the reserved panel. We excluded three ties or zero predictions across the panels. These measurements concern the final layer, where a channel's contribution goes almost directly to the score. They test the local calculation and its implementation.
+
+| Panel | Two names, original → double | Four names, original → double | Four names, half | Four names, 24 channels alone |
+|---|---:|---:|---:|---:|
+| Development | 23 → 39 | 9 → 14 | 3 | 19 |
+| Second | 26 → 37 | 14 → 21 | 8 | 23 |
+| Reserved | 22 → 30 | 9 → 10 | 3 | 13 |
+
+All entries require both questions correct out of 48 pairs. The last column scores the edited channels in isolation. Among the 87 pairs the teacher solved on the first two panels, doubling raised four-name preferences from 22 to 32. Exact short answers fell from 19 to 17. [A separate test](ACTIVATIONS.md#does-amplification-help-the-first-token-and-hurt-the-rest) swaps which model finishes the first token's reply. We still require the full correct answer.
+
+Including all three wordings, the doubled file retained eight of 69 teacher pairs on the first panel, gaining five and losing five. On the second it retained 15 of 59, gaining eight and losing five. The respective net intervals were −9 to +11 and −6 to +12. Students had 24 tokens per question and the teacher had 768. Neither comparison establishes a gain.
+
+An [exploratory calculation](reports/cognition.md#do-the-same-channels-respond-to-the-combination-of-rule-and-clues) used four prompts per set. Changing either the rule or the clues swaps the winner. Changing both restores it. We aligned the scores by name, added the original and double-change scores and subtracted the other two. With the original signed file, the right name then led under all four conditions in 18, 21 and 12 of 24 sets across the three panels. The uncombined scores achieved this in zero, two and zero sets. This calculation uses the candidates and multiple prompts. It suggests a signal worth studying inside the model. It earns no credit for independent reasoning.
 
 ### When does the student stop looking for evidence?
 

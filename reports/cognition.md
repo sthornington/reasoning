@@ -15104,6 +15104,8 @@ The first table compares free answers with the 2.69B recipient at the same budge
 | 24 | Tie reversed clues | 65 | 3 | 1 | 3 | 3 | 1 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Subtract three gate | 68 | 8 | 3 | 8 | 8 | 1 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Add three gate | 26 | 24 | 61 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Double clue signal | 62 | 12 | 13 | 8 | 8 | 1 | 2 | 2 | 0 | 0 | 0 |
+| 24 | Half clue signal | 64 | 3 | 2 | 3 | 3 | 1 | 0 | 0 | 0 | 0 | 0 |
 | 768 | Four fitted projections | 61 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | Refit both factors | 43 | 10 | 28 | 3 | 2 | 5 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | 141 | 81 | 1 | 69 | 63 | 0 | 33 | 33 | 0 | 21 | 9 |
@@ -15125,6 +15127,8 @@ Which pairs did the teacher solve only with more time? Group each pair by the te
 | 24 | Tie reversed clues | 3 | 0 | 3 | 0 | 0 | 66 |
 | 24 | Subtract three gate | 8 | 1 | 7 | 0 | 0 | 61 |
 | 24 | Add three gate | 0 | 0 | 0 | 0 | 0 | 69 |
+| 24 | Double clue signal | 8 | 1 | 7 | 0 | 0 | 61 |
+| 24 | Half clue signal | 3 | 1 | 2 | 0 | 0 | 66 |
 | 768 | Four fitted projections | 6 | 1 | 5 | 0 | 0 | 63 |
 | 768 | Refit both factors | 3 | 0 | 3 | 0 | 0 | 66 |
 | 768 | 120B teacher | 69 | 5 | 64 | 0 | 0 | 0 |
@@ -15148,6 +15152,12 @@ Compare each new edit directly with the previous combined refit on the same ques
 | 24 | Add three gate | Pairs | 25 | 11 | 2 | 16 | 6 | 0 | 0 | 6 | 1 | 0 | 0 | 1 |
 | 24 | Add three gate | Complement | 19 | 6 | 2 | 15 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | 24 | Add three gate | Mixed | 17 | 9 | 4 | 12 | 3 | 0 | 0 | 3 | 1 | 0 | 0 | 1 |
+| 24 | Double clue signal | Pairs | 25 | 25 | 5 | 5 | 6 | 4 | 1 | 3 | 1 | 1 | 1 | 1 |
+| 24 | Double clue signal | Complement | 19 | 20 | 4 | 3 | 3 | 2 | 1 | 2 | 0 | 0 | 0 | 0 |
+| 24 | Double clue signal | Mixed | 17 | 17 | 5 | 5 | 3 | 2 | 0 | 1 | 1 | 1 | 0 | 0 |
+| 24 | Half clue signal | Pairs | 25 | 23 | 6 | 8 | 6 | 2 | 1 | 5 | 1 | 0 | 0 | 1 |
+| 24 | Half clue signal | Complement | 19 | 22 | 7 | 4 | 3 | 1 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 24 | Half clue signal | Mixed | 17 | 19 | 6 | 4 | 3 | 0 | 0 | 3 | 1 | 0 | 0 | 1 |
 
 Each student answers without a shortlist on [twelve fresh problems](ACTIVATIONS.md#will-the-logic-edit-survive-equivalent-and-structurally-different-clues). Pairs uses the familiar two-name statements. Complement reverses negations and lists the other names. Mixed moves one name between two statements, keeping each candidate’s total fixed. One and Three count correct names for each instruction. Both requires both instructions on the same clues. Whole also requires both clue polarities. Changes are relative to Gate for one on the same questions. The descriptive 95% interval resamples twelve families for the difference in complete problems. It is unreliable for sparse outcomes, particularly when no changes occur.
 
@@ -15192,6 +15202,12 @@ Each student answers without a shortlist on [twelve fresh problems](ACTIVATIONS.
 | 24 | Add three gate | Pairs | 10 | 1 | 0 | 0 | 11 | 15 | 0 | 0 | +0 to +0 |
 | 24 | Add three gate | Complement | 6 | 0 | 0 | 0 | 5 | 15 | 0 | 0 | +0 to +0 |
 | 24 | Add three gate | Mixed | 4 | 5 | 0 | 0 | 7 | 13 | 0 | 0 | +0 to +0 |
+| 24 | Double clue signal | Pairs | 6 | 19 | 4 | 1 | 11 | 1 | 1 | 0 | +0 to +3 |
+| 24 | Double clue signal | Complement | 4 | 16 | 2 | 0 | 8 | 4 | 0 | 0 | +0 to +0 |
+| 24 | Double clue signal | Mixed | 4 | 13 | 2 | 1 | 8 | 6 | 1 | 0 | +0 to +3 |
+| 24 | Half clue signal | Pairs | 2 | 21 | 2 | 0 | 8 | 0 | 0 | 0 | +0 to +0 |
+| 24 | Half clue signal | Complement | 2 | 20 | 1 | 0 | 6 | 0 | 0 | 0 | +0 to +0 |
+| 24 | Half clue signal | Mixed | 3 | 16 | 0 | 0 | 6 | 2 | 0 | 0 | +0 to +0 |
 | 768 | Four fitted projections | Pairs | 1 | 20 | 1 | 0 | – | – | – | – | – |
 | 768 | Four fitted projections | Complement | 3 | 16 | 2 | 0 | – | – | – | – | – |
 | 768 | Four fitted projections | Mixed | 4 | 17 | 3 | 0 | – | – | – | – | – |
@@ -15219,6 +15235,8 @@ Compare each rewrite to the original wording. Same requires the same valid name,
 | 24 | Tie reversed clues | 30 | 18 | 5 | 4 | 34 | 17 | 6 | 3 | 14 | 0 |
 | 24 | Subtract three gate | 32 | 21 | 4 | 4 | 24 | 15 | 10 | 3 | 13 | 0 |
 | 24 | Add three gate | 29 | 5 | 6 | 1 | 22 | 5 | 6 | 4 | 3 | 0 |
+| 24 | Double clue signal | 22 | 16 | 9 | 4 | 20 | 15 | 10 | 2 | 10 | 0 |
+| 24 | Half clue signal | 31 | 18 | 5 | 4 | 28 | 15 | 8 | 4 | 13 | 0 |
 | 768 | Four fitted projections | 21 | 15 | 6 | 4 | 26 | 16 | 5 | 5 | 10 | 0 |
 | 768 | Refit both factors | 17 | 6 | 10 | 6 | 18 | 6 | 10 | 9 | 1 | 0 |
 | 768 | 120B teacher | 45 | 45 | 1 | 2 | 46 | 46 | 0 | 2 | 45 | 9 |
@@ -15310,6 +15328,18 @@ Compare teacher and student on identical questions. Extra counts student success
 | 768 | 24 | Add three gate | Complement | 47 | 6 | 41 | 0 | 23 | 0 | 11 | 0 | 5 | 14 |
 | 24 | 24 | Add three gate | Mixed | 18 | 4 | 14 | 5 | 3 | 0 | 0 | 0 | 2 | 7 |
 | 768 | 24 | Add three gate | Mixed | 48 | 9 | 39 | 0 | 24 | 0 | 12 | 0 | 7 | 13 |
+| 24 | 24 | Double clue signal | Pairs | 19 | 13 | 6 | 12 | 1 | 0 | 0 | 0 | 5 | 1 |
+| 768 | 24 | Double clue signal | Pairs | 46 | 24 | 22 | 1 | 22 | 4 | 10 | 1 | 10 | 1 |
+| 24 | 24 | Double clue signal | Complement | 22 | 17 | 5 | 3 | 1 | 0 | 0 | 0 | 5 | 2 |
+| 768 | 24 | Double clue signal | Complement | 47 | 19 | 28 | 1 | 23 | 2 | 11 | 0 | 8 | 4 |
+| 24 | 24 | Double clue signal | Mixed | 18 | 9 | 9 | 8 | 3 | 1 | 0 | 0 | 3 | 3 |
+| 768 | 24 | Double clue signal | Mixed | 48 | 17 | 31 | 0 | 24 | 2 | 12 | 1 | 8 | 6 |
+| 24 | 24 | Half clue signal | Pairs | 19 | 14 | 5 | 9 | 1 | 0 | 0 | 0 | 5 | 0 |
+| 768 | 24 | Half clue signal | Pairs | 46 | 22 | 24 | 1 | 22 | 2 | 10 | 0 | 7 | 0 |
+| 24 | 24 | Half clue signal | Complement | 22 | 20 | 2 | 2 | 1 | 1 | 0 | 0 | 6 | 0 |
+| 768 | 24 | Half clue signal | Complement | 47 | 21 | 26 | 1 | 23 | 1 | 11 | 0 | 6 | 0 |
+| 24 | 24 | Half clue signal | Mixed | 18 | 10 | 8 | 9 | 3 | 0 | 0 | 0 | 2 | 1 |
+| 768 | 24 | Half clue signal | Mixed | 48 | 19 | 29 | 0 | 24 | 0 | 12 | 0 | 6 | 2 |
 
 Generation time is batched across all 144 questions and excludes loading. Buffers are server allocations. Limits count responses without a completed answer.
 
@@ -15328,6 +15358,8 @@ Generation time is batched across all 144 questions and excludes loading. Buffer
 | 24 | Tie reversed clues | 329 | 0 | 2.2 | 3,407.9 |
 | 24 | Subtract three gate | 329 | 0 | 2.3 | 3,407.9 |
 | 24 | Add three gate | 329 | 0 | 2.2 | 3,407.9 |
+| 24 | Double clue signal | 436 | 3 | 3.2 | 3,407.9 |
+| 24 | Half clue signal | 330 | 0 | 2.2 | 3,407.9 |
 | 768 | Four fitted projections | 104774 | 0 | 162.9 | 3,407.9 |
 | 768 | Refit both factors | 107048 | 0 | 146.3 | 3,407.9 |
 | 768 | 120B teacher | 95919 | 3 | 808.5 | – |
@@ -15458,6 +15490,8 @@ These twelve problems use name groups absent from the original panels. The first
 | 24 | Tie reversed clues | 49 | 13 | 27 | 2 | 1 | 12 | 0 | 0 | 2 | 0 | 0 |
 | 24 | Subtract three gate | 72 | 22 | 13 | 13 | 7 | 7 | 2 | 1 | 1 | 1 | 0 |
 | 24 | Add three gate | 36 | 5 | 32 | 0 | 0 | 13 | 0 | 0 | 2 | 0 | 0 |
+| 24 | Double clue signal | 72 | 28 | 19 | 16 | 9 | 6 | 1 | 0 | 1 | 1 | 0 |
+| 24 | Half clue signal | 65 | 23 | 21 | 8 | 5 | 10 | 0 | 0 | 2 | 1 | 0 |
 | 24 | Intact | 51 | 24 | 36 | 0 | 0 | 13 | 0 | 0 | 2 | 0 | 0 |
 | 24 | 120B teacher | 58 | 32 | 37 | 3 | 2 | 12 | 0 | 0 | 2 | 0 | 0 |
 | 768 | Four fitted projections | 52 | 32 | 25 | 3 | 3 | 7 | 0 | 0 | 1 | 0 | 0 |
@@ -15475,6 +15509,8 @@ Which pairs did the teacher solve only with more time? Group each pair by the te
 | 24 | Tie reversed clues | 2 | 1 | 1 | 0 | 0 | 57 |
 | 24 | Subtract three gate | 13 | 1 | 11 | 0 | 1 | 47 |
 | 24 | Add three gate | 0 | 0 | 0 | 0 | 0 | 59 |
+| 24 | Double clue signal | 16 | 1 | 14 | 0 | 1 | 44 |
+| 24 | Half clue signal | 8 | 0 | 7 | 0 | 1 | 52 |
 | 24 | Intact | 0 | 0 | 0 | 0 | 0 | 59 |
 | 24 | 120B teacher | 3 | 3 | 0 | 0 | 0 | 56 |
 | 768 | Four fitted projections | 3 | 0 | 3 | 0 | 0 | 56 |
@@ -15500,6 +15536,12 @@ Compare each new edit directly with the previous combined refit on the same ques
 | 24 | Add three gate | Original | 25 | 11 | 0 | 14 | 7 | 0 | 0 | 7 | 2 | 0 | 0 | 2 |
 | 24 | Add three gate | Partial | 23 | 14 | 2 | 11 | 5 | 0 | 0 | 5 | 0 | 0 | 0 | 0 |
 | 24 | Add three gate | Reordered | 15 | 11 | 3 | 7 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 24 | Double clue signal | Original | 25 | 26 | 8 | 7 | 7 | 6 | 1 | 2 | 2 | 1 | 0 | 1 |
+| 24 | Double clue signal | Partial | 23 | 25 | 10 | 8 | 5 | 6 | 4 | 3 | 0 | 0 | 0 | 0 |
+| 24 | Double clue signal | Reordered | 15 | 21 | 10 | 4 | 1 | 4 | 4 | 1 | 0 | 0 | 0 | 0 |
+| 24 | Half clue signal | Original | 25 | 24 | 6 | 7 | 7 | 4 | 1 | 4 | 2 | 0 | 0 | 2 |
+| 24 | Half clue signal | Partial | 23 | 24 | 10 | 9 | 5 | 3 | 3 | 5 | 0 | 0 | 0 | 0 |
+| 24 | Half clue signal | Reordered | 15 | 17 | 7 | 5 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 
 Half the partial and reordered questions require the least-mentioned name and half require the most-mentioned. Opposite counts choosing the other extreme. Time covers all 144 questions in batches excluding loading. Memory counts allocated server buffers.
 
@@ -15512,6 +15554,8 @@ Half the partial and reordered questions require the least-mentioned name and ha
 | 24 | Tie reversed clues | 12 | 15 | 18 | 12 | 0 | 2.4 | 3,407.9 |
 | 24 | Subtract three gate | 20 | 5 | 24 | 10 | 0 | 2.4 | 3,407.9 |
 | 24 | Add three gate | 11 | 14 | 14 | 10 | 0 | 2.3 | 3,407.9 |
+| 24 | Double clue signal | 19 | 2 | 27 | 6 | 8 | 4.5 | 3,407.9 |
+| 24 | Half clue signal | 17 | 8 | 24 | 11 | 0 | 2.4 | 3,407.9 |
 | 24 | Intact | 16 | 16 | 15 | 16 | 0 | 2.6 | 3,689.8 |
 | 24 | 120B teacher | 20 | 12 | 19 | 16 | 0 | 14.5 | – |
 | 768 | Four fitted projections | 22 | 10 | 11 | 18 | 0 | 156.7 | 3,407.9 |
@@ -15564,6 +15608,18 @@ Shared answers refer to the teacher at the indicated budget. Extra counts studen
 | 768 | 24 | Add three gate | Original | 47 | 11 | 36 | 0 | 23 | 0 | 11 | 0 | 0 | 14 |
 | 768 | 24 | Add three gate | Partial | 41 | 11 | 30 | 3 | 19 | 0 | 7 | 0 | 2 | 9 |
 | 768 | 24 | Add three gate | Reordered | 39 | 8 | 31 | 3 | 17 | 0 | 5 | 0 | 1 | 5 |
+| 24 | 24 | Double clue signal | Original | 19 | 15 | 4 | 11 | 2 | 1 | 0 | 0 | 4 | 2 |
+| 24 | 24 | Double clue signal | Partial | 20 | 14 | 6 | 11 | 1 | 0 | 0 | 0 | 7 | 3 |
+| 24 | 24 | Double clue signal | Reordered | 19 | 9 | 10 | 12 | 0 | 0 | 0 | 0 | 6 | 0 |
+| 768 | 24 | Double clue signal | Original | 47 | 26 | 21 | 0 | 23 | 6 | 11 | 1 | 8 | 7 |
+| 768 | 24 | Double clue signal | Partial | 41 | 21 | 20 | 4 | 19 | 5 | 7 | 0 | 9 | 6 |
+| 768 | 24 | Double clue signal | Reordered | 39 | 19 | 20 | 2 | 17 | 4 | 5 | 0 | 9 | 2 |
+| 24 | 24 | Half clue signal | Original | 19 | 15 | 4 | 9 | 2 | 0 | 0 | 0 | 3 | 1 |
+| 24 | 24 | Half clue signal | Partial | 20 | 17 | 3 | 7 | 1 | 0 | 0 | 0 | 8 | 1 |
+| 24 | 24 | Half clue signal | Reordered | 19 | 9 | 10 | 8 | 0 | 0 | 0 | 0 | 6 | 0 |
+| 768 | 24 | Half clue signal | Original | 47 | 24 | 23 | 0 | 23 | 4 | 11 | 0 | 6 | 7 |
+| 768 | 24 | Half clue signal | Partial | 41 | 20 | 21 | 4 | 19 | 2 | 7 | 0 | 9 | 7 |
+| 768 | 24 | Half clue signal | Reordered | 39 | 13 | 26 | 4 | 17 | 1 | 5 | 0 | 5 | 4 |
 | 24 | 24 | Intact | Original | 19 | 16 | 3 | 4 | 2 | 0 | 0 | 0 | 5 | 2 |
 | 24 | 24 | Intact | Partial | 20 | 14 | 6 | 4 | 1 | 0 | 0 | 0 | 6 | 2 |
 | 24 | 24 | Intact | Reordered | 19 | 11 | 8 | 2 | 0 | 0 | 0 | 0 | 8 | 0 |
@@ -15637,6 +15693,79 @@ Kept counts teacher pairs with both complete answers generated correctly. The ne
 | Replication | 24 | Subtract three gate | 42 | 40 | 25 | 24 | 11 | 11 | 11 | 11 | 5 | 5 | 4 | 4 |
 | Replication | 24 | Add three gate | 42 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 |
 | Replication | 768 | Refit both factors | 42 | 3 | 21 | 2 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+
+### Do the 24 channels favor the winner over all three rivals?
+
+The [strength test](ACTIVATIONS.md#does-the-signed-pathway-favor-a-different-person) varies only the 24 up projection rows in the signed gate file. Half and Double changed exactly the predicted weights after decoding. Their four first-token scores agreed exactly with changing the activations at the final prompt position. Removed zeros this contribution at that position only. Isolated scores only the contribution of these channels before the common normalization divisor. Both are diagnostics.
+
+Each count requires both questions in a pair, with 48 pairs per panel. Two compares the winner to its opposite. Four adds the other two names. Inside counts pairs also correct in the isolated channels. Changes are relative to Signed.
+
+| Panel | Signal | Two | Four | Four and inside | Gain | Gain inside | Loss | Loss inside |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Development | Removed | 0 | 0 | 0 | 0 | 0 | 9 | 6 |
+| Development | Isolated | 47 | 19 | 19 | 13 | 13 | 3 | 0 |
+| Development | Half | 9 | 3 | 1 | 1 | 0 | 7 | 5 |
+| Development | Signed | 23 | 9 | 6 | 0 | 0 | 0 | 0 |
+| Development | Double | 39 | 14 | 10 | 6 | 4 | 1 | 0 |
+| Replication | Removed | 1 | 1 | 0 | 1 | 0 | 14 | 10 |
+| Replication | Isolated | 45 | 23 | 23 | 13 | 13 | 4 | 0 |
+| Replication | Half | 13 | 8 | 5 | 0 | 0 | 6 | 5 |
+| Replication | Signed | 26 | 14 | 10 | 0 | 0 | 0 | 0 |
+| Replication | Double | 37 | 21 | 16 | 7 | 6 | 0 | 0 |
+| Confirmation | Removed | 0 | 0 | 0 | 0 | 0 | 9 | 4 |
+| Confirmation | Isolated | 41 | 13 | 13 | 9 | 9 | 5 | 0 |
+| Confirmation | Half | 7 | 3 | 1 | 0 | 0 | 6 | 3 |
+| Confirmation | Signed | 22 | 9 | 4 | 0 | 0 | 0 | 0 |
+| Confirmation | Double | 30 | 10 | 7 | 3 | 3 | 2 | 0 |
+
+For each of 96 prompts, hold fixed the strongest rival in the signed file. Predict the direction of change in the margin from Half to Double using just the 24 channels. Exclude ties between rivals and zero predictions. Positive predicts an increase.
+
+| Panel | Scored | Positive | Agreed | Reversed | Unchanged |
+|---|---:|---:|---:|---:|---:|
+| Development | 96 | 75 | 95 | 0 | 1 |
+| Replication | 95 | 75 | 94 | 1 | 0 |
+| Confirmation | 94 | 66 | 94 | 0 | 0 |
+
+Restrict the same 48 pairs to those solved by the 120B teacher at 768 tokens. Free counts both correct short answers at 24 tokens. Miss counts pairs with two correct preferences against the opposite but at least one failed reply. Neutral counts those misses where a reply named someone satisfying two statements. Four failed counts misses already lost against all three rivals.
+
+| Panel | Signal | Teacher | Two | Four | Free | Miss | Neutral | Four failed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Development | Signed | 45 | 23 | 9 | 8 | 15 | 14 | 14 |
+| Development | Double | 45 | 37 | 13 | 6 | 31 | 23 | 24 |
+| Development | Half | 45 | 9 | 3 | 3 | 6 | 6 | 6 |
+| Replication | Signed | 42 | 25 | 13 | 11 | 14 | 14 | 12 |
+| Replication | Double | 42 | 34 | 19 | 11 | 23 | 12 | 15 |
+| Replication | Half | 42 | 12 | 7 | 6 | 6 | 5 | 5 |
+
+The 72 pairs per panel below include all three wordings. Gains and losses are relative to Signed at the same budget on the pairs the teacher solved with 768 tokens. While a teacher run is pending they use all pairs. Intervals resample whole puzzle families and describe net change.
+
+| Panel | Budget | Signal | Pairs | Teacher | Kept | Gain | Loss | 95% interval |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| Development | 24 | Signed | 8 | 69 | 8 | 0 | 0 | +0 to +0 |
+| Development | 24 | Double | 8 | 69 | 8 | 5 | 5 | -9 to +11 |
+| Development | 24 | Half | 3 | 69 | 3 | 1 | 6 | -10 to -1 |
+| Replication | 24 | Signed | 13 | 59 | 12 | 0 | 0 | +0 to +0 |
+| Replication | 24 | Double | 16 | 59 | 15 | 8 | 5 | -6 to +12 |
+| Replication | 24 | Half | 8 | 59 | 7 | 0 | 5 | -10 to +0 |
+
+### Do the same channels respond to the combination of rule and clues?
+
+The [exploratory contrast](ACTIVATIONS.md#does-the-clue-signal-depend-on-the-interaction-of-two-changes) aligns four first-token scores by name. Rule subtracts scores from the opposite instruction. Clues subtracts the opposite clues. Joint keeps the interaction of both changes. Each of the 48 pairs requires two correct preferences among four names. A set requires all four answers from both instructions and both clue polarities. The joint contrast reuses the same four prompts for each set, so the 24 sets are the more useful unit. All panels informed this analysis.
+
+| Panel | Signal | Original | Rule | Clues | Joint | Original sets /24 | Joint sets /24 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Development | Isolated | 19 | 22 | 33 | 36 | 3 | 18 |
+| Development | Removed | 0 | 2 | 0 | 2 | 0 | 1 |
+| Development | Signed | 9 | 23 | 11 | 36 | 0 | 18 |
+| Development | Double | 14 | 21 | 30 | 36 | 4 | 18 |
+| Replication | Isolated | 23 | 26 | 41 | 44 | 7 | 22 |
+| Replication | Removed | 1 | 3 | 0 | 6 | 0 | 3 |
+| Replication | Signed | 14 | 28 | 11 | 42 | 2 | 21 |
+| Replication | Double | 21 | 27 | 34 | 42 | 5 | 21 |
+| Confirmation | Isolated | 13 | 14 | 23 | 26 | 2 | 13 |
+| Confirmation | Removed | 0 | 5 | 0 | 6 | 0 | 3 |
+| Confirmation | Signed | 9 | 13 | 7 | 24 | 0 | 12 |
+| Confirmation | Double | 10 | 13 | 19 | 26 | 1 | 13 |
 
 ### Which stage of generation changed the decision?
 

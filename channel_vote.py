@@ -370,6 +370,7 @@ def pairs(margins):
 
 def report():
     import capacity_live as live
+    import channel_finish
     import slot_report
 
     rows, transfer, tools = [], [], []
@@ -446,6 +447,7 @@ def report():
         *rows,
         "",
         *tools,
+        *channel_finish.report(),
     ]
 
 

@@ -39,15 +39,19 @@ def config():
     }, ref
 
 
-def contrasts(encoded):
-    """Return adjacent opposite decisions, with only shared answer tokens supplied."""
-    from rule_fit import distinguishing
-
-    pairs = (
+def indices():
+    return (
         [(i, i + 1) for i in range(0, 12, 2)]
         + [(i, i + 12) for i in range(12, 24)]
         + [(i, i + 1) for i in range(36, 60, 2)]
     )
+
+
+def contrasts(encoded):
+    """Return adjacent opposite decisions, with only shared answer tokens supplied."""
+    from rule_fit import distinguishing
+
+    pairs = indices()
     if len(encoded) != 60 or len({tuple(p) for p, _ in encoded}) != 60:
         raise ValueError("Incomplete or duplicated calibration questions")
     result = []

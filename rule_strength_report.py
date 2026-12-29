@@ -92,6 +92,7 @@ def failures(qs, records, scores, teacher):
 def report():
     if not m.DONE.exists():
         return []
+    import rule_contrast
     import rule_structure_report as stats
 
     _, data = m.verified()
@@ -186,4 +187,5 @@ def report():
                 "",
             ]
         )
+    lines.extend(rule_contrast.report(data))
     return lines

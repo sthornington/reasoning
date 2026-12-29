@@ -332,6 +332,7 @@ def order_followups(early_layouts, trimmed):
     import rule_confirm
     import rule_cross
     import rule_direct
+    import rule_end
     import rule_factor
     import rule_fit
     import rule_fresh
@@ -1640,6 +1641,12 @@ def order_followups(early_layouts, trimmed):
                                                         yield later[name]
                                                     for name in rule_confirm.FILES[:-1]:
                                                         yield rule_confirm.job(name, 24)
+                                                    for n in channel_slots.SIZES:
+                                                        yield from capacity_starts.jobs(
+                                                            [channel_vote.sources(n)[0]]
+                                                            + [channel_vote.key(n, method) for method in channel_vote.METHODS]
+                                                        )
+                                                    yield rule_end.job()
                                                     yield rule_confirm.job("teacher", 768)
                                                     for name in rule_confirm.FILES[:-1]:
                                                         yield rule_confirm.job(name, 768)
