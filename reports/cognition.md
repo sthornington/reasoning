@@ -14562,10 +14562,12 @@ Strict wins require two distinct tests and the right three letters together. The
 | Fresh | Two layers by reversed score | 12 | 10 | 8 | 9 | 1 |
 | Main | 120B teacher | 24 | 24 | 24 | – | – |
 | Main | Recipient | 24 | 24 | 8 | 20 | 12 |
+| Main | Input projection rank four | 24 | 20 | 6 | 9 | 3 |
 | Main | Two layers by premise response | 24 | 24 | 5 | 17 | 12 |
 | Main | Two layers by reversed score | 24 | 17 | 8 | 13 | 5 |
 | Repeat | 120B teacher | 12 | 12 | 12 | – | – |
 | Repeat | Recipient | 12 | 12 | 6 | 11 | 5 |
+| Repeat | Input projection rank four | 12 | 12 | 6 | 6 | 0 |
 | Repeat | Two layers by premise response | 12 | 12 | 1 | 9 | 8 |
 | Repeat | Two layers by reversed score | 12 | 11 | 8 | 8 | 0 |
 
@@ -14579,10 +14581,14 @@ Use the same teacher successes in each comparison. Shared counts decisions kept 
 | Fresh | Two layers by premise response | Reasoning pairs | 48 | 22 | 19 | 15 | 4 | 7 |
 | Fresh | Two layers by reversed score | Game wins | 12 | 2 | 8 | 1 | 7 | 1 |
 | Fresh | Two layers by reversed score | Reasoning pairs | 48 | 22 | 19 | 18 | 1 | 4 |
+| Main | Input projection rank four | Game wins | 24 | 8 | 6 | 3 | 3 | 5 |
+| Main | Input projection rank four | Reasoning pairs | 95 | 39 | 37 | 28 | 9 | 11 |
 | Main | Two layers by premise response | Game wins | 24 | 8 | 5 | 3 | 2 | 5 |
 | Main | Two layers by premise response | Reasoning pairs | 95 | 39 | 35 | 28 | 7 | 11 |
 | Main | Two layers by reversed score | Game wins | 24 | 8 | 8 | 2 | 6 | 6 |
 | Main | Two layers by reversed score | Reasoning pairs | 95 | 39 | 27 | 23 | 4 | 16 |
+| Repeat | Input projection rank four | Game wins | 12 | 6 | 6 | 4 | 2 | 2 |
+| Repeat | Input projection rank four | Reasoning pairs | 48 | 17 | 15 | 10 | 5 | 7 |
 | Repeat | Two layers by premise response | Game wins | 12 | 6 | 1 | 1 | 0 | 5 |
 | Repeat | Two layers by premise response | Reasoning pairs | 48 | 17 | 18 | 12 | 6 | 5 |
 | Repeat | Two layers by reversed score | Game wins | 12 | 6 | 8 | 4 | 4 | 2 |
@@ -14594,8 +14600,10 @@ Each pair changes one reading and requires the opposite choice. The teacher solv
 
 | Panel | File | Pairs | Solved | Shared | Gained | Lost | Repeated on losses | Both at limit |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
+| Main | Input projection rank four | 16 | 9 | 6 | 3 | 6 | 5 | 2 |
 | Main | Two layers by premise response | 16 | 9 | 7 | 2 | 5 | 5 | 5 |
 | Main | Two layers by reversed score | 16 | 4 | 3 | 1 | 9 | 9 | 1 |
+| Repeat | Input projection rank four | 8 | 3 | 2 | 1 | 3 | 3 | 2 |
 | Repeat | Two layers by premise response | 8 | 7 | 5 | 2 | 0 | 0 | 0 |
 | Repeat | Two layers by reversed score | 8 | 1 | 1 | 0 | 4 | 3 | 1 |
 

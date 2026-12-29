@@ -4,6 +4,8 @@ Choosing two adapter layers by their response to changed premises solved 16 of 2
 
 The [correction test](INQUIRY.md#did-the-layer-ranking-protect-corrected-decisions) shows how often the answer stayed fixed when the evidence required it to change.
 
+The [four-layer comparison](INQUIRY.md#did-the-layer-ranking-protect-corrected-decisions) found 18 gains and 17 losses when we removed two layer updates. We are now testing [which dense weights to keep](ACTIVATIONS.md#can-paired-teacher-decisions-guide-a-physical-width-cut) at 2.39B parameters.
+
 Halving the calculation adapter kept the same successful searches and readings on the 2.69B and 14B students. Both lost a logic answer the teacher solved. The 8B student also lost one of the teacher’s answers, the same one as the 14B.
 
 The [three-student comparison](INQUIRY.md#does-halving-the-adapter-preserve-the-same-skills) separates weight magnitude from preserved decisions. The [14B replication](INQUIRY.md#did-the-input-projection-protect-the-14b-model) checked search, reading and puzzles after the same four-layer procedure.
@@ -1220,14 +1222,18 @@ On these separate questions the edit kept 42 of 143 teacher successes. The recip
 | Both follow-up panels | Corrections /24 | Other teacher pairs /119 | All teacher pairs /143 | Games won /36 |
 |---|---:|---:|---:|---:|
 | Unadapted student | 17 | 39 | 56 | 14 |
+| All four layers | 12 | 40 | 52 | 12 |
 | Selected layers 4 and 25 | 16 | 37 | 53 | 6 |
 | Opposite choice 7 and 17 | 5 | 37 | 42 | 16 |
 
 Across the two panels the selected layers solved 12 corrections missed by the opposite choice and missed one the opposite choice solved. That accounts for the entire net difference of eleven teacher pairs. The two edits solved only 26 of the same 37 other pairs. Relative to the unadapted student, the selected edit gained 13 teacher pairs and lost 16. We reject both edits as replacements.
 
+**Removing two of the four updates traded game wins for better responses to corrections.** Relative to all four layers, the selected edit improved from 12 corrections to 16, gaining eight and losing four. It shared just 35 of the four-layer file’s 52 teacher pairs, gained 18 and lost 17. It lost eight game wins and added two. The adapter shrank from 295,648 to 147,936 bytes. The base stayed at 2.69B. A [separate experiment](ACTIVATIONS.md#can-paired-teacher-decisions-guide-a-physical-width-cut) now tests paired sensitivities when cutting the dense weights themselves.
+
 | Main panel | Teacher pairs kept /95 | Gains | Losses | Corrections solved /16 | Games won /24 |
 |---|---:|---:|---:|---:|---:|
 | Unadapted student | 39 | – | – | 12 | 8 |
+| All four layers | 37 | 9 | 11 | 9 | 6 |
 | Selected layers 4 and 25 | 35 | 7 | 11 | 9 | 5 |
 | Opposite choice 7 and 17 | 27 | 4 | 16 | 4 | 8 |
 
@@ -1236,6 +1242,7 @@ The 16 correction pairs are part of the 95. They account for five of the eight e
 | Repeat panel | Teacher pairs kept /48 | Gains | Losses | Corrections solved /8 | Games won /12 |
 |---|---:|---:|---:|---:|---:|
 | Unadapted student | 17 | – | – | 5 | 6 |
+| All four layers | 15 | 5 | 7 | 3 | 6 |
 | Selected layers 4 and 25 | 18 | 6 | 5 | 7 | 1 |
 | Opposite choice 7 and 17 | 15 | 5 | 7 | 1 | 8 |
 

@@ -676,6 +676,7 @@ def overview():
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
 <a href="inquiry.html#did-the-layer-ranking-protect-corrected-decisions">Corrected decisions →</a> &nbsp;
+<a href="interventions.html#can-paired-teacher-decisions-guide-a-physical-width-cut">Dense channel selection →</a> &nbsp;
 <a href="inquiry.html#does-halving-the-adapter-preserve-the-same-skills">Three students at two ranks →</a> &nbsp;
 <a href="inquiry.html#did-the-game-gain-repeat-on-other-buttons">36 more games →</a> &nbsp;
 <a href="inquiry.html#did-the-input-projection-protect-the-14b-model">14B protection test →</a> &nbsp;

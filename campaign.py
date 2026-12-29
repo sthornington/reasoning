@@ -210,6 +210,7 @@ def order_followups(early_layouts, trimmed):
     import card_order_fit
     import card_parity
     import channel_contrast
+    import channel_decision
     import channel_feedback
     import channel_joint
     import channel_policy
@@ -1520,6 +1521,11 @@ def order_followups(early_layouts, trimmed):
                                                     )
                                                     for student in rule_rank.STUDENTS.values():
                                                         yield rule_rank.job(student)
+                                                    yield channel_decision.job()
+                                                    for check in ("direct", "fresh"):
+                                                        yield from capacity_live.jobs(
+                                                            check, capacity_mix.DECISION
+                                                        )
                                                     for name in rule_repair.RANKS:
                                                         yield transfer_trials.pop(name)
                                                     yield from rule_structure.repeat()
@@ -1562,6 +1568,7 @@ def order_followups(early_layouts, trimmed):
                                                     (
                                                         *capacity_mix.FEEDBACK,
                                                         *capacity_mix.SOURCE_INPUTS,
+                                                        *capacity_mix.DECISION,
                                                     ),
                                                 )
                                             # Test the complete edit history against the

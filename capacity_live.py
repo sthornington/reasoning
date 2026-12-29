@@ -41,6 +41,10 @@ def config(k, task):
         import channel_source
 
         info = channel_source.checked()["files"][k]
+    elif k in m.DECISION:
+        import channel_decision
+
+        info = channel_decision.checked()["files"][k]
     elif k in m.FEEDBACK:
         import channel_feedback
 
@@ -251,6 +255,10 @@ def jobs(task, files=m.FILES):
             import channel_source
 
             source = channel_source.DONE
+        if k in m.DECISION:
+            import channel_decision
+
+            source = channel_decision.DONE
         if k in m.FEEDBACK:
             import channel_feedback
 

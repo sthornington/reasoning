@@ -65,6 +65,10 @@ SOURCE_INPUTS = {
     "source-fixed": "Intact decisions 2.39B",
     "source-stream": "Propagated positions 2.39B",
 }
+DECISION = {
+    "decision-paired": "Paired margins 2.39B",
+    "decision-scramble": "Scrambled margins 2.39B",
+}
 FEEDBACK = {
     "feedback-match": "Matched residual 2.39B",
     "feedback-local": "Local residual 2.39B",
@@ -100,6 +104,7 @@ ALL = {
     **RECORD,
     **FEEDBACK,
     **SOURCE_INPUTS,
+    **DECISION,
     **ROUTES,
     **FILES,
     **RAW,

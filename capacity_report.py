@@ -10,6 +10,7 @@ import capacity_lessons as lessons
 import capacity_live as c
 import capacity_prefix as prefix
 import channel_contrast as contrast
+import channel_decision as decision
 import channel_feedback as feedback
 import channel_joint as joint
 import channel_source as source_input
@@ -43,6 +44,8 @@ CONTROLS = {
     trans.REVERSE: (trans.PARENT,),
     source_input.FIXED: (feedback.LOCAL, joint.JOINT, joint.BASE),
     source_input.STREAM: (feedback.LOCAL, joint.JOINT, joint.BASE),
+    decision.MATCH: (decision.SIGN, joint.JOINT, joint.BASE, c.z.t.INTACT),
+    decision.SIGN: (joint.JOINT, joint.BASE, c.z.t.INTACT),
     feedback.MATCH: (
         feedback.LOCAL,
         feedback.ROTATE,
@@ -1446,6 +1449,7 @@ def tools():
                     *m.TIMING,
                     *m.FEEDBACK,
                     *m.SOURCE_INPUTS,
+                    *m.DECISION,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1516,6 +1520,7 @@ def tools():
                     *m.TIMING,
                     *m.FEEDBACK,
                     *m.SOURCE_INPUTS,
+                    *m.DECISION,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1617,6 +1622,7 @@ def report():
         + contrasts()
         + propagated()
         + source_input.report()
+        + decision.report()
         + replies()
         + levels()
         + prefixes()
