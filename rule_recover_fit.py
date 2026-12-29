@@ -170,11 +170,13 @@ def group_loss(engine, group, reason):
     return (token * w).sum() / len(group)
 
 
-def train(engine, sites, schedule, study=None, method=None):
+def train(engine, sites, schedule, study=None, method=None, *, constrain=None):
     import torch
 
     torch.manual_seed(m.SEED)
     params = init(sites)
+    if constrain is not None:
+        constrain(params)
     flat = [v for pair in params for v in pair]
     if sum(v.numel() for v in flat) != PARAMETERS:
         raise ValueError("Wrong parameter budget")
@@ -200,6 +202,8 @@ def train(engine, sites, schedule, study=None, method=None):
                     measures.append(float(loss.detach()))
             torch.nn.utils.clip_grad_norm_(flat, 1, error_if_nonfinite=True)
             opt.step()
+            if constrain is not None:
+                constrain(params)
             losses.append(measures)
             if j in (1, 5, 11, 22, 33, 44):
                 print("Step", j, *[round(v, 4) for v in measures], flush=True)

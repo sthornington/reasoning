@@ -32,6 +32,7 @@ def ready(p):
 
 
 def sequence_jobs():
+    import rule_anchor_trial
     import rule_joint_trial as trial
     import rule_joint_year as year
     import rule_recover_fit as repair
@@ -96,9 +97,12 @@ def sequence_jobs():
             yield from rule_recover_prefix.jobs()
             yield from rule_recover_repeat.jobs()
     yield from rule_recover_trial.followup("sequence4", "self")
+    yield from rule_anchor_trial.jobs()
     yield from rule_recover_repeat.jobs(True)
     yield from rule_recover_holdout.jobs()
     yield from rule_recover_holdout.trials(rule_recover_holdout.FOLLOWUPS)
+    for method in rule_anchor_trial.ARMS:
+        yield rule_anchor_trial.job(method, "locked")
 
 
 def calibrate(seed):

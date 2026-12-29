@@ -19530,6 +19530,45 @@ The models act independently without interventions. Direct uses the two offline 
 | sequence4 | fresh | open-spread | rule | 8 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
 | sequence4 | fresh | open-spread | games | 12 | 11 | 0 | 6 | 6 | 0 | 12 | 6 | 6 | 6 | 0 |
 | sequence4 | fresh | open-spread | All pairs | 56 | 32 | 8 | 9 | 4 | 3 | 48 | 9 | 39 | 4 | 3 |
+| sequence8 | direct | mapped | All searches | 192 | 28 | 0 | 34 | 34 | 0 | 47 | 9 | 38 | 9 | 0 |
+| sequence8 | direct | mapped | All readings | 48 | 36 | 0 | 8 | 8 | 0 | 33 | 4 | 29 | 4 | 0 |
+| sequence8 | direct | random | All searches | 192 | 28 | 0 | 30 | 30 | 0 | 47 | 7 | 40 | 7 | 0 |
+| sequence8 | direct | random | All readings | 48 | 36 | 0 | 10 | 10 | 0 | 33 | 10 | 23 | 10 | 0 |
+| sequence8 | direct | spread | All searches | 192 | 28 | 0 | 40 | 40 | 0 | 47 | 9 | 38 | 9 | 0 |
+| sequence8 | direct | spread | All readings | 48 | 36 | 0 | 9 | 9 | 0 | 33 | 5 | 28 | 5 | 0 |
+| sequence8 | year | mapped | Both Search | 120 | 24 | 0 | 11 | 11 | 0 | 45 | 5 | 40 | 5 | 0 |
+| sequence8 | year | mapped | Both Read | 24 | 11 | 0 | 0 | 0 | 0 | 18 | 0 | 18 | 0 | 0 |
+| sequence8 | year | random | Both Search | 120 | 24 | 0 | 17 | 17 | 0 | 45 | 8 | 37 | 8 | 0 |
+| sequence8 | year | random | Both Read | 24 | 11 | 0 | 0 | 0 | 0 | 18 | 0 | 18 | 0 | 0 |
+| sequence8 | year | spread | Both Search | 120 | 24 | 0 | 21 | 21 | 0 | 45 | 6 | 39 | 6 | 0 |
+| sequence8 | year | spread | Both Read | 24 | 11 | 0 | 0 | 0 | 0 | 18 | 0 | 18 | 0 | 0 |
+| sequence8 | fresh | mapped | balance | 8 | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence8 | fresh | mapped | order | 8 | 7 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | fresh | mapped | grid | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | fresh | mapped | evidence | 8 | 6 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | fresh | mapped | logic | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | fresh | mapped | riddle | 8 | 1 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | fresh | mapped | rule | 8 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| sequence8 | fresh | mapped | games | 12 | 11 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| sequence8 | fresh | mapped | All pairs | 56 | 32 | 0 | 0 | 0 | 0 | 48 | 0 | 48 | 0 | 0 |
+| sequence8 | fresh | random | balance | 8 | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence8 | fresh | random | order | 8 | 7 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | fresh | random | grid | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | fresh | random | evidence | 8 | 6 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | fresh | random | logic | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | fresh | random | riddle | 8 | 1 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | fresh | random | rule | 8 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| sequence8 | fresh | random | games | 12 | 11 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| sequence8 | fresh | random | All pairs | 56 | 32 | 0 | 0 | 0 | 0 | 48 | 0 | 48 | 0 | 0 |
+| sequence8 | fresh | spread | balance | 8 | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence8 | fresh | spread | order | 8 | 7 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | fresh | spread | grid | 8 | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | fresh | spread | evidence | 8 | 6 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | fresh | spread | logic | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | fresh | spread | riddle | 8 | 1 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence8 | fresh | spread | rule | 8 | 2 | 0 | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 0 |
+| sequence8 | fresh | spread | games | 12 | 11 | 0 | 1 | 1 | 0 | 12 | 1 | 11 | 1 | 0 |
+| sequence8 | fresh | spread | All pairs | 56 | 32 | 0 | 1 | 1 | 0 | 48 | 0 | 48 | 0 | 0 |
 
 Seconds sum inference calls across each workload, excluding loading. Buffers include model, adapter, compute and KV allocations on the server.
 
@@ -19553,6 +19592,15 @@ Seconds sum inference calls across each workload, excluding loading. Buffers inc
 | sequence4 | open-mapped | fresh | 30.01 | 1.41 | 3,180.15 |
 | sequence4 | open-random | fresh | 47.79 | 1.41 | 3,180.15 |
 | sequence4 | open-spread | fresh | 30.49 | 1.41 | 3,180.15 |
+| sequence8 | mapped | direct | 14.45 | 1.41 | 2,670.64 |
+| sequence8 | random | direct | 13.45 | 1.41 | 2,670.64 |
+| sequence8 | spread | direct | 15.50 | 1.41 | 2,670.64 |
+| sequence8 | mapped | year | 22.48 | 1.41 | 2,670.64 |
+| sequence8 | random | year | 20.07 | 1.41 | 2,670.64 |
+| sequence8 | spread | year | 22.12 | 1.41 | 2,670.64 |
+| sequence8 | mapped | fresh | 38.46 | 1.41 | 2,670.64 |
+| sequence8 | random | fresh | 20.85 | 1.41 | 2,670.64 |
+| sequence8 | spread | fresh | 19.30 | 1.41 | 2,670.64 |
 
 The game diagnostic requires two valid tests before inspecting the order. Spaces and Separators are the same checks used for the smaller cuts above. The arithmetic columns score single questions before pairing.
 
@@ -19565,6 +19613,10 @@ The game diagnostic requires two valid tests before inspecting the order. Spaces
 | sequence4 open-mapped | 5 | 0 | 0 | 0 | 16 | 16 | 0 |
 | sequence4 open-random | 8 | 0 | 0 | 0 | 16 | 16 | 0 |
 | sequence4 open-spread | 12 | 6 | 6 | 6 | 16 | 16 | 0 |
+| sequence8 | 0 | 0 | 0 | 0 | 7 | 0 | 0 |
+| sequence8 mapped | 6 | 0 | 0 | 0 | 16 | 16 | 0 |
+| sequence8 random | 0 | 0 | 0 | 0 | 16 | 16 | 0 |
+| sequence8 spread | 6 | 1 | 1 | 1 | 16 | 16 | 0 |
 
 Each of the 112 unaided questions counts individually. Work limit counts student replies that reached the 741-token boundary. The teacher uses native generation. Game turns can fall below 36 after a failed move. All tokens includes game turns.
 
@@ -19579,6 +19631,10 @@ Each of the 112 unaided questions counts individually. Work limit counts student
 | sequence4 open-mapped | 112 | 22 | 3 | 4,937 | 23 | 5,359 |
 | sequence4 open-random | 111 | 18 | 4 | 5,798 | 32 | 7,581 |
 | sequence4 open-spread | 112 | 33 | 4 | 5,949 | 36 | 6,717 |
+| sequence8 | 16 | 0 | 111 | 85,173 | 12 | 94,325 |
+| sequence8 mapped | 112 | 14 | 6 | 7,555 | 30 | 7,803 |
+| sequence8 random | 112 | 14 | 3 | 4,891 | 12 | 5,053 |
+| sequence8 spread | 112 | 15 | 2 | 4,159 | 30 | 4,402 |
 
 The first four action counts cover all initial responses. Correct database and Correct web require the missing source and its correct argument. Needs web counts cases where the web call must come first. Answers on readings counts an immediate decision when all evidence was supplied, before checking that decision. A and B denote different catalogs in Direct and two wordings of the same cases in Year. The [opening comparison](ACTIVATIONS.md#does-the-order-of-teacher-actions-teach-the-wrong-first-move) changes the history of 44 training requests. Those follow-up placements carry the open prefix.
 
@@ -19608,6 +19664,18 @@ The first four action counts cover all initial responses. Correct database and C
 | sequence4 | year | B | open-random | 144 | 127 | 13 | 4 | 0 | 71 | 13 | 48 | 4 |
 | sequence4 | year | A | open-spread | 144 | 118 | 10 | 16 | 0 | 72 | 10 | 48 | 16 |
 | sequence4 | year | B | open-spread | 144 | 141 | 2 | 1 | 0 | 70 | 2 | 48 | 1 |
+| sequence8 | direct | A | mapped | 96 | 70 | 0 | 21 | 5 | 66 | 0 | 0 | 21 |
+| sequence8 | direct | B | mapped | 144 | 84 | 0 | 0 | 60 | 46 | 0 | 48 | 0 |
+| sequence8 | direct | A | random | 96 | 66 | 0 | 24 | 6 | 66 | 0 | 0 | 24 |
+| sequence8 | direct | B | random | 144 | 89 | 0 | 0 | 55 | 50 | 0 | 48 | 0 |
+| sequence8 | direct | A | spread | 96 | 72 | 0 | 23 | 1 | 63 | 0 | 0 | 23 |
+| sequence8 | direct | B | spread | 144 | 98 | 0 | 0 | 46 | 44 | 0 | 48 | 0 |
+| sequence8 | year | A | mapped | 144 | 140 | 0 | 4 | 0 | 72 | 0 | 48 | 1 |
+| sequence8 | year | B | mapped | 144 | 132 | 0 | 6 | 6 | 58 | 0 | 48 | 2 |
+| sequence8 | year | A | random | 144 | 144 | 0 | 0 | 0 | 72 | 0 | 48 | 0 |
+| sequence8 | year | B | random | 144 | 133 | 0 | 0 | 11 | 66 | 0 | 48 | 0 |
+| sequence8 | year | A | spread | 144 | 144 | 0 | 0 | 0 | 66 | 0 | 48 | 0 |
+| sequence8 | year | B | spread | 144 | 138 | 0 | 0 | 6 | 66 | 0 | 48 | 0 |
 
 These comparisons restrict attention to the teacher’s successful decisions. Gains and losses count questions. Better, worse and tied count topics by net change. The exploratory two-sided p-value exchanges the two file labels within whole topics. It assumes exchangeability and has no correction for multiple comparisons.
 
@@ -19653,6 +19721,22 @@ These comparisons restrict attention to the teacher’s successful decisions. Ga
 | sequence4 | year | Both Read | random | open-random | 0 | 3 | 3 | 0 | 3 | 0 | 9 | 0.2500 |
 | sequence4 | year | Both Read | intact | open-spread | 11 | 1 | 1 | 11 | 0 | 10 | 2 | 0.0020 |
 | sequence4 | year | Both Read | spread | open-spread | 1 | 1 | 1 | 1 | 1 | 1 | 10 | 1.0000 |
+| sequence8 | direct | All searches | intact | mapped | 10 | 9 | 9 | 10 | 5 | 6 | 13 | 1.0000 |
+| sequence8 | direct | All searches | random | mapped | 7 | 9 | 7 | 5 | 5 | 4 | 15 | 0.8203 |
+| sequence8 | direct | All searches | intact | random | 10 | 7 | 7 | 10 | 6 | 6 | 12 | 0.7070 |
+| sequence8 | direct | All searches | intact | spread | 10 | 9 | 9 | 10 | 6 | 6 | 12 | 1.0000 |
+| sequence8 | direct | All readings | intact | mapped | 28 | 4 | 0 | 24 | 0 | 19 | 5 | 0.0000 |
+| sequence8 | direct | All readings | random | mapped | 10 | 4 | 3 | 9 | 0 | 6 | 18 | 0.0312 |
+| sequence8 | direct | All readings | intact | random | 28 | 10 | 1 | 19 | 0 | 13 | 11 | 0.0002 |
+| sequence8 | direct | All readings | intact | spread | 28 | 5 | 0 | 23 | 0 | 18 | 6 | 0.0000 |
+| sequence8 | year | Both Search | intact | mapped | 15 | 5 | 5 | 15 | 0 | 6 | 6 | 0.0312 |
+| sequence8 | year | Both Search | random | mapped | 8 | 5 | 4 | 7 | 2 | 5 | 5 | 0.4531 |
+| sequence8 | year | Both Search | intact | random | 15 | 8 | 8 | 15 | 1 | 6 | 5 | 0.0938 |
+| sequence8 | year | Both Search | intact | spread | 15 | 6 | 6 | 15 | 0 | 6 | 6 | 0.0312 |
+| sequence8 | year | Both Read | intact | mapped | 11 | 0 | 0 | 11 | 0 | 11 | 1 | 0.0010 |
+| sequence8 | year | Both Read | random | mapped | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| sequence8 | year | Both Read | intact | random | 11 | 0 | 0 | 11 | 0 | 11 | 1 | 0.0010 |
+| sequence8 | year | Both Read | intact | spread | 11 | 0 | 0 | 11 | 0 | 11 | 1 | 0.0010 |
 
 ### Can a wrong total still move in the right direction?
 

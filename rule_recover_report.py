@@ -2,6 +2,7 @@
 
 from statistics import mean
 
+import rule_anchor_report
 import rule_recover_holdout as holdout
 import rule_recover_trial as trial
 import rule_sequence_games as games
@@ -515,4 +516,10 @@ def arithmetic():
 
 
 def report():
-    return mapping() + deployment() + arithmetic() + holdout.report()
+    return (
+        mapping()
+        + deployment()
+        + arithmetic()
+        + holdout.report()
+        + rule_anchor_report.report()
+    )

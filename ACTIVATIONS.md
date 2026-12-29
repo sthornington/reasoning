@@ -3834,3 +3834,18 @@ Predict more correct subtotals following the true history than the compact list.
 ### Can the opening and calculation changes transfer?
 
 Before scoring any of the locked 56 pairs or twelve games, register a secondary comparison of the three opening changes and all six arithmetic variants. Preserve the original placements and both depth reductions in the primary comparison. Use the same teacher scores and scoring rules, then publish the extension separately. Compare each opening change with the same placement. Compare Short with the original distributed fit, Chain and Math with Short, Both with Math and the two residual penalties with Both. Expect the distributed opening change to gain strict game wins and the Chain variant to solve more arithmetic pairs. Require the selected penalty to preserve more teacher pairs than the other segment and the unpenalized fit without losing teacher game successes. Keep zero differences inconclusive. Do not refit on this draw.
+
+### Can we protect native calculations while learning from the 120B teacher?
+
+The four-block and eight-block removals severely damaged reasoning. The intact student with the nineteen-layer ordering already fits in 1.86 GB. Test transfer to that file before attempting any further shrinkage. Keep every block in place. Use a separate adapter with rank four at sixteen evenly spaced feed-forward down projections. At each site record the input vectors on the intact student's own successful calculations. Use the first qualifying training pair each for arithmetic and ordering, including the entire prompt and every position predicting a response token. Record each distinct token prefix once. Reserve the next qualifying pair of each type as a diagnostic check. No arithmetic or ordering targets enter the supervised training loss.
+
+Fit the same verified 120B tool demonstrations with the opening change and paired logic and riddle lessons in all conditions. Use the same relabeling and scripted work as the preceding fits. These are derived lessons, not transcripts of the teacher's private work. Keep 44 steps, equal task weighting, initialization seed, learning rate and total rank fixed.
+
+* **Plain** fits the teacher lessons with no constraint.
+* **After** projects the plain adapter's input factors onto the orthogonal complement of the recorded inputs after training.
+* **During** projects at initialization and after every optimizer step.
+* **Shuffled** applies During with the channel coordinates permuted independently at each layer. This preserves the dimension of the excluded space.
+
+Project only the adapter weights. No projection, prompt classifier or donor runs at deployment. Rebuild from the resident GGUF tensors, check the subspace and the quantized adapter reload, and verify exact baseline replay after detaching each adapter. Compare next-token changes on the protected and reserved calculations at the original prefixes. Score freely generated answers and games separately, and replay both evidence catalogs with the adapters removed.
+
+Predict fewer changed tokens than Shuffled on the reserved calculations and more teacher reasoning pairs than Plain with During. Check arithmetic and ordering separately from the new logic and riddle skills. Require a gain in teacher puzzles and teacher searches over the intact file without losing any previously solved reasoning, reading or game case to call the edit a conservation success on a panel. Use the same native runtime throughout and report the intact rerun as the direct catalog control. Keep development and locked comparisons separate.

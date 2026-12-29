@@ -1,0 +1,227 @@
+"""Report intact-student transfer and changes that coincide on the very same tasks."""
+
+import rule_anchor_trial as trial
+import rule_recover_trial as smaller
+from followups import row
+from width_study import read
+
+anchor, holdout = trial.anchor, trial.holdout
+
+
+def study():
+    if not anchor.DONE.exists():
+        return []
+    adapters = anchor.checked()
+    meta = read(anchor.DONE)["data"]
+    _, parent = anchor.m.layer_trial.file_info(anchor.MODEL)
+    rows = []
+    for arm, rec in adapters.items():
+        for j, split in enumerate(anchor.SPLITS):
+            for i, domain in enumerate(anchor.DIAGNOSTICS):
+                start = 4 * j + 2 * i
+                length, flips, base, now = map(
+                    sum, zip(*rec["predictions"][start : start + 2], strict=True)
+                )
+                rows.append(
+                    row(
+                        arm,
+                        split,
+                        domain,
+                        length,
+                        flips,
+                        f"{100 * flips / length:.2f}%",
+                        f"{base / length:.5f}",
+                        f"{now / length:.5f}",
+                    )
+                )
+    worst = max(max(pair) for pair in meta["errors"])
+    cost = adapters["plain"]["bytes"]
+    if not all(rec["bytes"] == cost for rec in adapters.values()):
+        raise ValueError("Deployment cost mismatch")
+    return [
+        "### Can we add teacher skills without changing native calculations?",
+        "",
+        f"These [intact-student adapters](ACTIVATIONS.md#can-we-protect-native-calculations-while-learning-from-the-120b-teacher) add {anchor.fit.PARAMETERS:,} parameters and {cost:,} bytes to the {parent['bytes']:,}-byte model. Each deployment contains {parent['parameters'] + anchor.fit.PARAMETERS:,} stored parameters and occupies {parent['bytes'] + cost:,} bytes in total. Training uses only teacher-derived tool actions, logic and riddles. The protection uses the inputs to sixteen down projections at {meta['positions']:,} distinct token prefixes. The maximum basis check error before adapter rounding was {worst:.2g}.",
+        "",
+        "Plain is unconstrained. After projects the input rows once after learning. During projects them throughout training. Shuffled permutes the channel coordinates of the same basis at each site. The table compares leading-token changes on the intact student's own prefixes after reloading the adapter. Loss is in nats per response token. Each row covers only one pair. Reserved uses a separate training pair with no role in the projection. None of these supplied prefixes is used in independent evaluation.",
+        "",
+        "| Method | Split | Skill | Positions | Changed | Fraction | Base loss | Edited loss |",
+        "|---|---|---|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def headings(panel):
+    from rule_joint_report import categories
+
+    if panel == "year":
+        y = trial.year.other
+        return (
+            y.categories,
+            y.categories(y.season.checked("teacher")[0]["teacher"]),
+            ("Both Search", "Both Read", "Both Paired search"),
+        )
+    task = "fresh" if panel == "locked" else panel
+
+    def convert(scores):
+        return categories(task, scores)
+
+    teacher = convert(
+        holdout.checked(holdout.TEACHER)[0]
+        if panel == "locked"
+        else trial.t.b.teacher(task)
+    )
+    return (
+        convert,
+        teacher,
+        ("All searches", "All readings") if task == "direct" else tuple(teacher),
+    )
+
+
+def contrasts(panel, arm, reference, goal, prior, current, labels):
+    return [
+        row(
+            panel,
+            arm,
+            reference,
+            label,
+            *trial.t.b.compare(goal[label], prior[label], current[label]),
+        )
+        for label in labels
+    ]
+
+
+def table(rows):
+    return [
+        "| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |",
+        "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def behavior():
+    rows, resources = [], []
+    for panel in trial.PANELS:
+        done = [a for a in trial.ARMS if trial.marker(a, panel).exists()]
+        if not done:
+            continue
+        convert, goal, labels = headings(panel)
+        if panel == "locked":
+            raw = holdout.checked(holdout.INTACT)[0]
+        elif panel == "fresh":
+            raw = trial.checked(trial.RESET, panel)[0]
+        else:
+            files = read(trial.t.isolate.DONE)["files"]
+            raw = (
+                trial.t.checked("repeat", panel, files)[0]
+                if panel == "direct"
+                else trial.year.checked("repeat", files)
+            )
+            if trial.marker(trial.RESET, panel).exists():
+                trial.checked(trial.RESET, panel)
+        scores = {"intact": convert(raw)}
+        for method in done:
+            result, (seconds, buffers) = trial.checked(method, panel)
+            scores[method] = convert(result)
+            resources.append(
+                row(panel, method, f"{seconds:.2f}", f"{sum(buffers.values()):,.2f}")
+            )
+            for control in ("intact", "plain"):
+                if (
+                    control == method
+                    or (control != "intact" and method != "during")
+                    or control not in scores
+                ):
+                    continue
+                rows.extend(
+                    contrasts(
+                        panel,
+                        method,
+                        control,
+                        goal,
+                        scores[control],
+                        scores[method],
+                        labels,
+                    )
+                )
+        if "during" in done and "shuffled" in done:
+            rows.extend(
+                contrasts(
+                    panel,
+                    "during",
+                    "shuffled",
+                    goal,
+                    scores["shuffled"],
+                    scores["during"],
+                    labels,
+                )
+            )
+    if not rows:
+        return []
+    return [
+        "### Did native protection survive independent generation?",
+        "",
+        "The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.",
+        "",
+        *table(rows),
+        "Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.",
+        "",
+        "| Panel | Method | Seconds | MiB |",
+        "|---|---|---:|---:|",
+        *resources,
+        "",
+    ]
+
+
+def curricula():
+    rows = []
+    k = "sequence4"
+    for panel in smaller.PANELS:
+        done = [
+            a
+            for a in smaller.fit.FAMILIES["self"]
+            if smaller.marker(k, a, panel).exists()
+        ]
+        if not done:
+            continue
+        convert, goal, labels = headings(panel)
+        scores = {}
+        for method in done:
+            scores[method] = convert(smaller.checked(k, method, panel)[0])
+        for method in done:
+            ref = holdout.REFERENCES[method].removeprefix(k + "-")
+            if ref == "spread":
+                scores[ref] = convert(smaller.checked(k, ref, panel)[0])
+            if ref in scores:
+                rows.extend(
+                    contrasts(
+                        panel, method, ref, goal, scores[ref], scores[method], labels
+                    )
+                )
+        if "self-best" in scores and "self-other" in scores:
+            rows.extend(
+                contrasts(
+                    panel,
+                    "self-best",
+                    "self-other",
+                    goal,
+                    scores["self-other"],
+                    scores["self-best"],
+                    labels,
+                )
+            )
+    if not rows:
+        return []
+    return [
+        "### Did the training changes recover the same teacher decisions?",
+        "",
+        "These [four-block comparisons](ACTIVATIONS.md#can-a-smaller-file-perform-the-whole-calculation-on-its-own) use identical deployed sizes. Short repeats Spread with smaller batches. Chain expands the subtraction steps. Math and Both use the intact student's verified work on arithmetic alone or with ordering. Best and Other add a residual penalty to Both on different positions. Gained and Lost are paired changes against the listed reference. Teacher gains and losses restrict the same comparison to teacher successes.",
+        "",
+        *table(rows),
+    ]
+
+
+def report():
+    return curricula() + study() + behavior()

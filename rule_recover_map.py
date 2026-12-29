@@ -101,10 +101,14 @@ def tensors(gg, k, cfg):
 
 def rebuild(k, cfg):
     """One in-memory model serves as donor and as the exact tensor subset."""
-    import torch
-
     gg = base.tensors.library()
     book = tensors(gg, k, cfg)
+    return load_deployed(gg, book)
+
+
+def load_deployed(gg, book):
+    import torch
+
     engine, _ = base.load_checked(base.b.o.t.SOURCE)
     engine.model.requires_grad_(False).eval()
     params = dict(engine.model.named_parameters())

@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Cutting eight blocks saved a quarter of the file. All three repairs lost every one of the 48 reasoning pairs solved by the 120B teacher. The most successful repair recovered 40 searches, but only nine coincided with the teacher’s 47 successes.
+
+[Eight-block results](INQUIRY.md#what-survived-the-eight-block-repairs) · [Full comparisons](reports/cognition.md#what-can-the-smaller-files-recover-from-teacher-demonstrations) · [Protecting the intact student](ACTIVATIONS.md#can-we-protect-native-calculations-while-learning-from-the-120b-teacher)
+
 The compressed student can use a running balance when earlier steps are supplied. With 48 new problems, the distributed repair got 46 fourth balances right with the correct steps and two with a list. It solved one whole problem unaided in 128 tokens.
 
 [Fresh calculations](INQUIRY.md#did-the-arithmetic-pattern-repeat-on-new-problems) · [Where did the calculation break?](INQUIRY.md#could-the-smaller-files-still-do-the-last-subtraction) · [Which activations helped?](INQUIRY.md#which-internal-states-helped-the-next-digit) · [Did better first moves help?](INQUIRY.md#did-learning-when-to-search-improve-whole-decisions)
@@ -7403,8 +7407,6 @@ The eight-block file retained 2,370,419,712 stored parameters and occupied 1,392
 
 Before training, restoring feed-forward outputs at the [four selected sites](reports/cognition.md#can-intact-activations-rescue-a-reduced-models-next-decision) improved the mean token loss by 0.1179 nats on the check split, compared with 0.0204 at the random sites. These measurements use supplied responses. Despite this difference, the file alone was unusable across all measured capabilities.
 
-The first eight-block repair with four mapped sites occupies 1,393,801,408 bytes including its adapter. It recovered 34 of 192 searches and eight of 48 readings. It kept nine of the teacher's 47 successful searches and four of its 33 readings. None of the intact student's 28 successful searches survived. This is an early tool result, separate from the unassisted reasoning and game evaluation.
-
 ### Did the arithmetic pattern repeat on new problems?
 
 With the same four-block reduction, we tested [48 new histories](reports/cognition.md#does-the-running-balance-result-repeat-on-new-histories). Each history appeared in the same batch slot across all conditions. All four middle-step probes ask for the balance after the fourth withdrawal. The teacher and intact student were not re-scored on this diagnostic.
@@ -7418,3 +7420,19 @@ With the same four-block reduction, we tested [48 new histories](reports/cogniti
 List combines the subtractions in one expression. Single supplies only the next subtraction and its true operands after the initial product. Unrelated steps precede the same subtraction with three correct calculations of equal width from a different history. Correct steps use the actual three calculations. Both withdrawals requires the right answer under the original and changed fourth withdrawal with that history supplied. Unaided total measures the whole problem including a fifth withdrawal, with up to 128 tokens and no supplied work.
 
 Across the three files, correct steps rescued 27, 28 and 30 balances respectively compared with unrelated steps. None moved in the other direction. All three solved the same 45 of the 48 cases, plus one more each. The effect depends on the relationship between the context and the pending operation. It could reflect local continuity between adjacent numbers. The experiment does not establish that the model understands the whole problem or that it can create that useful history.
+
+### What survived the eight-block repairs?
+
+We trained three [equal-budget adapters](reports/cognition.md#what-can-the-smaller-files-recover-from-teacher-demonstrations) on the same lessons for 44 steps. Each adds 737,280 parameters. The two four-site files occupy 1,393,801,408 bytes apiece including the adapter. The sixteen-site file occupies 1,393,803,072 bytes. Each deployment stores 2,371,156,992 parameters including padding and allocates 2,670.64 MiB of server buffers.
+
+| Placement | Reasoning pairs /56 | Teacher pairs kept /48 | Games /12 | Searches /192 | Teacher searches kept /47 | Readings /48 | Teacher readings kept /33 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Four mapped sites | 0 | 0 | 0 | 34 | 9 | 8 | 4 |
+| Four random sites | 0 | 0 | 0 | 30 | 7 | 10 | 10 |
+| Sixteen sites | 1 | 0 | 1 | 40 | 9 | 9 | 5 |
+
+The intact student solved 32 reasoning pairs, including 30 the teacher solved, and won eleven games. The teacher won all twelve. The sixteen-site repair solved one rule pair the teacher missed. All three repairs finished all 112 individual answers. Each returned sixteen valid integers on the arithmetic questions. Every integer was wrong. Inference on the questions and games took 38.46, 20.85 and 19.30 seconds respectively. Short wrong answers account for part of the time saving.
+
+The search test uses two offline catalogs with a 24-token limit per action. None of the repairs solved any of the intact student's 28 successful searches. On another evidence year, the repairs solved 11, 17 and 21 of 120 searches under both phrasings. They solved zero of 24 supplied readings under both phrasings.
+
+Restoring activations at mapped sites helped next-token prediction more than restoring them at random sites on supplied examples. Training at those same sites kept two more of the teacher’s searches but six fewer of its readings than the random placement, with no advantage on reasoning. This test gives us no reason to prefer the mapped sites for this repair. Our [next transfer experiment](ACTIVATIONS.md#can-we-protect-native-calculations-while-learning-from-the-120b-teacher) keeps all the student’s blocks and tests whether preserving its calculation pathways during training can prevent losses.
