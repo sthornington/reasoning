@@ -204,14 +204,16 @@ def export(gg, cfg):
     )
 
 
-def write_updates(gg, cfg, propose, locate, measure):
+def write_updates(gg, cfg, propose, locate, measure, *, projection=0, parent=PARENT):
     """Export exact changes on the same Project grid and score the reloaded rows."""
     import numpy as np
 
     ids = cfg["rows"]
     r.b.p.spans(ids[0] // 256, ids, r.b.WIDTH)
-    source = gg.GGUFReader(str(PARENT))
-    tensor = r.b.p.values(source)[0]
+    if projection not in (0, 1):
+        raise ValueError("Expected four-bit gate or up rows")
+    source = gg.GGUFReader(str(parent))
+    tensor = r.b.p.values(source)[projection]
     stride = 12 * 144
     blocks = tensor.data.reshape(r.b.WIDTH, 12, 144)[ids].copy()
 
@@ -243,11 +245,11 @@ def write_updates(gg, cfg, propose, locate, measure):
             for i, v in zip(ids, edited, strict=True)
         }
         tmp = locate(k).with_suffix(".verified")
-        files[k] = write_file(PARENT, tmp, chunks)
+        files[k] = write_file(parent, tmp, chunks)
         if locate(k).exists() and checksum(locate(k)) != files[k]:
             raise ValueError("Existing file differs")
         saved = gg.GGUFReader(str(tmp))
-        gate = r.b.p.values(saved)[0]
+        gate = r.b.p.values(saved)[projection]
         stored = gate.data.reshape(r.b.WIDTH, 12, 144)[ids]
         diff = decode(stored) - original
         if (

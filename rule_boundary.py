@@ -136,14 +136,14 @@ def payload(cfg, examples):
     return (" ".join(map(str, values)) + "\n").encode()
 
 
-def parse(text, examples):
+def parse(text, examples, arms=ARMS):
     lines = iter(text.splitlines())
     data = {
         "work": [],
-        "results": {arm: {"scores": [], "starts": [], "lengths": []} for arm in ARMS},
+        "results": {arm: {"scores": [], "starts": [], "lengths": []} for arm in arms},
     }
     for i in range(0, len(examples), BATCH):
-        for arm in ARMS:
+        for arm in arms:
             limits = [24] * BATCH
             if arm == "after":
                 if next(lines) != f"WORK {i}":
@@ -183,9 +183,9 @@ def parse(text, examples):
     return data
 
 
-def validate(data, n=144):
+def validate(data, n=144, arms=ARMS):
     if (
-        set(data["results"]) != set(ARMS)
+        set(data["results"]) != set(arms)
         or len(data["work"]) != n
         or not 0 < data["seconds"] < math.inf
         or set(data["buffers"]) != {"model", "compute", "KV"}

@@ -338,6 +338,7 @@ def order_followups(early_layouts, trimmed):
     import rule_brief
     import rule_center
     import rule_choice
+    import rule_clue_fit
     import rule_compose
     import rule_compose_mute
     import rule_compose_trial
@@ -358,11 +359,14 @@ def order_followups(early_layouts, trimmed):
     import rule_names
     import rule_null
     import rule_opening
+    import rule_people
+    import rule_people_trial
     import rule_pool
     import rule_product
     import rule_protect
     import rule_quartet
     import rule_rank
+    import rule_readout
     import rule_repair
     import rule_reuse
     import rule_rewrite
@@ -1785,9 +1789,18 @@ def order_followups(early_layouts, trimmed):
                                                     for shield_test in ('tools', 'Fifth', 'logic'):
                                                         for shield_method in rule_shield.METHODS:
                                                             yield rule_time_gate_trial.job(shield_method, shield_test)
+                                                        if shield_test == "Fifth":
+                                                            yield rule_readout.job()
+                                                            yield rule_people.job()
+                                                            for people_panel in ("Fifth", *rule_boundary.TRAIN):
+                                                                yield rule_people_trial.job(people_panel)
                                                     yield rule_sixth.prepare()
                                                     for sixth_file in (*rule_sixth.STATIC, *rule_sixth.SWAP, "teacher"):
                                                         yield rule_sixth.job(sixth_file)
+                                                    yield rule_clue_fit.job()
+                                                    for clue_task in ("Fifth","tools","logic"):
+                                                        for clue_file in rule_clue_fit.METHODS:
+                                                            yield rule_time_gate_trial.job(clue_file, clue_task)
                                                     for timing_task in rule_time_gate_trial.TASKS:
                                                         for timing_file in rule_time_gate.METHODS:
                                                             yield rule_time_gate_trial.job(timing_file, timing_task)

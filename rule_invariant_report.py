@@ -217,6 +217,7 @@ def report():
     import rule_bridge_general
     import rule_bridge_report
     import rule_brief
+    import rule_clue_report
     import rule_compose_report
     import rule_confirm
     import rule_end
@@ -224,6 +225,7 @@ def report():
     import rule_persistence
     import rule_pool
     import rule_quartet
+    import rule_readout_report
     import rule_shield_report
     import rule_signed
     import rule_stage
@@ -282,6 +284,8 @@ def report():
         *rule_boundary_report.report(),
         *rule_time_gate_report.report(),
         *rule_shield_report.report(),
+        *rule_readout_report.report(),
+        *rule_clue_report.report(),
         *rule_stage.report(),
         *rule_pool.report(),
     ]

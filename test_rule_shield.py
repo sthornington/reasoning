@@ -134,3 +134,33 @@ class RepeatTests(unittest.TestCase):
         self.assertNotIn(x.marker("teacher"), s.job().requires)
         with self.assertRaises(ValueError):
             x.marker("protected", 24)
+
+
+class ClueTests(unittest.TestCase):
+    def test_protected_rule_reused_and_frozen(self):
+        import rule_clue_fit as clue
+        import rule_sixth
+
+        self.assertEqual(clue.GATED, s.path("protected"))
+        self.assertFalse(set(clue.METHODS) & set(rule_sixth.STATIC))
+        self.assertIn(s.DONE, clue.job().requires)
+        self.assertNotIn(rule_sixth.INPUTS, clue.job().requires)
+        for k in clue.METHODS:
+            self.assertIs(t.study_for(k), clue)
+            for task in t.TASKS:
+                self.assertIn(clue.DONE, t.job(k, task).requires)
+                self.assertTrue(t.job(k, task).key.startswith("rule-clue-"))
+                self.assertNotEqual(
+                    t.job(k, task).marker, t.job("protected", task).marker
+                )
+
+    def test_same_protected_objective(self):
+        import rule_clue_fit as clue
+
+        rng = np.random.default_rng(417)
+        q = rng.integers(0, 16, size=(3, 128))
+        unit = rng.uniform(0, 0.1, size=(3, 128))
+        groups = [rng.normal(size=(10, 128)) for _ in s.SIZES]
+        y = rng.normal(size=(10, 3))
+        expected = s.propose(q, unit, groups, y)["protected"]
+        np.testing.assert_array_equal(clue.solve(q, unit, groups, y), expected)

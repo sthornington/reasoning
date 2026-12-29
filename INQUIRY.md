@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The 2.39B model solved 11 of 72 logic pairs after protecting work and tool requests during editing. The starting file solved six. The edit kept nine of the 120B teacher’s 59 successes, lost one of the original five and missed 50. Three of twelve puzzle groups improved and nine tied.
+
+[Which gains survived the controls?](INQUIRY.md#did-the-smaller-edit-also-help-reasoning) · [Where does the student lose track of the answer?](INQUIRY.md#can-the-model-tell-who-is-in-the-puzzle) · [Which channels matter at answer time?](INQUIRY.md#which-channels-could-we-silence-during-a-decision)
+
 The smaller 3,072-code edit kept all 22 searches the 2.39B file previously solved. It lost one reading. An equal-count edit without explicit protection kept 20 searches and all 21 readings. Neither file preserved every success.
 
 [How much did protection help?](INQUIRY.md#how-much-did-protecting-individual-positions-help)
@@ -6234,3 +6238,48 @@ All 13 earlier search losses began with a broken web request. Eight happened on 
 We fit the 24 individual gate responses on the existing four-bit grid. The new edit uses 3,072 one-step changes, down from 41,165. Each proposed step is scored on its effect on the training examples. The protected fit also penalizes changes during work and while writing whole tool requests. The [measurements before testing](reports/cognition.md#does-protecting-work-and-tool-calls-reduce-interference) show that, compared with the same fitting method without these penalties, the protected file reduced drift during work by 66%, at tool openings by 89% and on the remaining tool tokens by 70%. Training error at the answer increased from 0.266 to 0.277.
 
 On [complete tool trials](reports/cognition.md#which-successes-did-the-protected-files-retain), protection preserved two searches lost by the equal-count control. Neither was a teacher success. The protected edit also lost a teacher-solved reading by asking for a database lookup despite having the evidence. Both files kept the same eight of 47 teacher-solved searches. The large improvement over the earlier file includes the effect of changing the fitting method and the number of steps. Only the two-search difference compares the same procedure with and without protection.
+
+### Did the smaller edit also help reasoning?
+
+**The protected edit led both controls on this panel.** With a 768-token allowance it gained six complete logic pairs and lost one. Five gains and the loss were on pairs the 120B teacher solved. The original 1,413,442,464-byte file and each edited file contain 2,386,197,504 parameters. The edit changes the behavior of the same local model without reducing its footprint.
+
+| File | Correct answers /144 | Complete pairs /72 | Teacher successes /59 | Teacher gains | Teacher losses | Searches /192 | Readings /48 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Project | 43 | 6 | 5 | 0 | 0 | 22 | 21 |
+| Previous Matched | 49 | 8 | 7 | 4 | 2 | 9 | 21 |
+| Protected | 52 | 11 | 9 | 5 | 1 | 22 | 20 |
+| Unprotected | 44 | 4 | 3 | 0 | 2 | 20 | 21 |
+| Opposite | 38 | 4 | 3 | 0 | 2 | 20 | 21 |
+
+The [standalone comparisons](reports/cognition.md#which-successes-did-the-protected-files-retain) use Project as the reference. Opposite reverses the exact 3,072 code changes in Protected. Unprotected uses the same number of steps without penalizing changes during work and tool requests. The protected file also kept all three teacher successes of Unprotected. Across the twelve groups, the two-sided permutation test for Protected versus Project gives p = 0.25 both overall and on teacher successes. The result is inconclusive. The fifth panel has been used to compare earlier edits. A [sixth panel](ACTIVATIONS.md#does-the-timing-effect-repeat-across-new-logic-problems) tests the frozen files on fresh groups.
+
+### Can the model tell who is in the puzzle?
+
+The final block still carries information about the people involved after a long calculation. A linear readout fitted on two separate panels identified all four people in 142 of 144 questions on the fifth. It found 574 of the 576 individual mentions. Fitting a linear predictor directly to the correct name on the same training panels solved zero complete pairs among the four names it was given.
+
+| After work | Development /72 | Replication /72 | Fifth /72 |
+|---|---:|---:|---:|
+| Two answers selected with the answer key | 47 | 29 | 43 |
+| Four people named in the prompt | 14 | 12 | 9 |
+| Twelve possible names in the vocabulary used by the puzzles | 5 | 6 | 2 |
+| Four people predicted from the activations | 10 | 10 | 9 |
+| Actual answers from Project | 8 | 6 | 6 |
+
+The first four rows use exactly the same [internal score for each person](reports/cognition.md#which-people-can-the-model-identify-in-its-final-layer), derived from the gate and clue responses. Only the competitors change. The first row uses information unavailable to the model. The drop from two to four names suggests that distinguishing the two extreme roles is much easier than rejecting both distractors. Correctly identifying who appears is only one part of solving a puzzle.
+
+### Which channels could we silence during a decision?
+
+On all three panels the student solved exactly the same pairs when we silenced the channels associated with names outside the question. One individual reply changed from wrong to correct. Silencing all 24 channels lost 18 of 20 previously solved pairs and gained one different pair. This isolates a useful effect at the first answer token. It does not make those weights removable. Different questions use different names.
+
+| First answer intervention | Development /72 | Replication /72 | Fifth /72 | Pairs /216 | Teacher successes /187 |
+|---|---:|---:|---:|---:|---:|
+| Original Project | 8 | 6 | 6 | 20 | 19 |
+| Keep people in the prompt | 8 | 6 | 6 | 20 | 19 |
+| Keep predicted people | 8 | 5 | 6 | 19 | 18 |
+| Keep shifted selection | 3 | 2 | 2 | 7 | 5 |
+| Double predicted people | 10 | 9 | 8 | 27 | 25 |
+| Double shifted selection | 9 | 7 | 7 | 23 | 20 |
+| Double all 24 channels | 12 | 8 | 8 | 28 | 26 |
+| Silence all 24 channels | 2 | 1 | 0 | 3 | 2 |
+
+The [matched interventions](reports/cognition.md#does-selecting-participants-change-generated-answers) preserved the work history for each question. The predicted selection retained more teacher successes than rotating it by one name on each panel. Doubling the selected channels beat doubling all channels on one panel, tied on another and lost on the third. The extra selector has no demonstrated advantage over a uniform increase. These are diagnostic results on a single puzzle family. The interventions use the Project weights.

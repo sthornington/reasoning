@@ -9,14 +9,22 @@ trial = r.trial
 TASKS = ("Fifth", "tools", "logic")
 
 
-def study_for(k):
+def experiment(k):
+    import rule_clue_fit
     import rule_shield
 
-    if k in fit.METHODS:
-        return fit
-    if k in rule_shield.METHODS:
-        return rule_shield
+    for name, study in (
+        ("time", fit),
+        ("shield", rule_shield),
+        ("clue", rule_clue_fit),
+    ):
+        if k in study.METHODS:
+            return name, study
     raise ValueError("Unknown static file")
+
+
+def study_for(k):
+    return experiment(k)[1]
 
 
 def marker(k, task):
@@ -30,8 +38,7 @@ def job(k, task):
 
     out = marker(k, task)
     baseline = trial.job("project", task)
-    study = study_for(k)
-    name = "time" if study is fit else "shield"
+    name, study = experiment(k)
     deps = [study.DONE, baseline.marker]
     if task == "Fifth":
         deps.append(r.marker("Fifth"))

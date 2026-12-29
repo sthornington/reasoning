@@ -16996,6 +16996,14 @@ Each file generates its own work and answers without activation replacement. Fif
 
 | Test | File | Cases | Project | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fifth pairs | project | 72 | 6 | 6 | 0 | 0 | 59 | 5 | 54 | 0 | 0 |
+| Fifth answers | project | 144 | 43 | 43 | 0 | 0 | – | – | – | – | – |
+| Fifth pairs | protected | 72 | 6 | 11 | 6 | 1 | 59 | 9 | 50 | 5 | 1 |
+| Fifth answers | protected | 144 | 43 | 52 | 13 | 4 | – | – | – | – | – |
+| Fifth pairs | unprotected | 72 | 6 | 4 | 1 | 3 | 59 | 3 | 56 | 0 | 2 |
+| Fifth answers | unprotected | 144 | 43 | 44 | 10 | 9 | – | – | – | – | – |
+| Fifth pairs | opposite | 72 | 6 | 4 | 0 | 2 | 59 | 3 | 56 | 0 | 2 |
+| Fifth answers | opposite | 144 | 43 | 38 | 2 | 7 | – | – | – | – | – |
 | Search A | project | 72 | 9 | 9 | 0 | 0 | 27 | 4 | 23 | 0 | 0 |
 | Search A pairs | project | 36 | 0 | 0 | 0 | 0 | 9 | 0 | 9 | 0 | 0 |
 | Read A | project | 24 | 10 | 10 | 0 | 0 | 18 | 7 | 11 | 0 | 0 |
@@ -17033,6 +17041,10 @@ Times exclude model loading and depend on output lengths. GPU buffers describe t
 
 | Task | File | At cap | Seconds | GPU buffers MiB |
 |---|---|---:|---:|---:|
+| Fifth | project | 144 | 83.72 | 4,104.47 |
+| Fifth | protected | 144 | 83.52 | 4,104.47 |
+| Fifth | unprotected | 144 | 83.72 | 4,104.47 |
+| Fifth | opposite | 144 | 83.31 | 4,104.47 |
 | tools | project | – | 20.80 | 3,251.25 |
 | tools | protected | – | 21.48 | 3,251.25 |
 | tools | unprotected | – | 20.87 | 3,251.25 |
@@ -17047,6 +17059,101 @@ First different parsed action or argument on every complete search or reading lo
 | unprotected | Search | 1 | web | invalid | 1 |
 | opposite | Search | 1 | facts | web | 1 |
 | opposite | Search | 2 | web | invalid | 1 |
+
+Each group contains six related pairs using the same four people. Better, Worse and Tied compare the total number solved per group against Project. The two-sided permutation p-value counts how often exchanging the two model labels within whole groups yields an absolute net change at least as large. It assumes exchangeability within each group under the null and enumerates all 4,096 assignments. Comparisons are exploratory with no adjustment for multiple tests. Teacher restricts the analysis to pairs the 120B model solved.
+
+| File | Subset | Pairs gained | Pairs lost | Better | Worse | Tied | Grouped p |
+|---|---|---:|---:|---:|---:|---:|---:|
+| protected | All | 6 | 1 | 3 | 0 | 9 | 0.2500 |
+| protected | Teacher | 5 | 1 | 3 | 0 | 9 | 0.2500 |
+| unprotected | All | 1 | 3 | 1 | 3 | 8 | 0.6250 |
+| unprotected | Teacher | 0 | 2 | 0 | 2 | 10 | 0.5000 |
+| opposite | All | 0 | 2 | 0 | 2 | 10 | 0.5000 |
+| opposite | Teacher | 0 | 2 | 0 | 2 | 10 | 0.5000 |
+
+### Which people can the model identify in its final layer?
+
+Three [linear probes](ACTIVATIONS.md#which-candidates-compete-in-the-last-block) use separate training groups and the original Project activations. Empty closes the work field immediately. After uses the model’s calculation. Mentions counts how many of the four people in each prompt are among the four highest membership scores. Exact requires all four, regardless of order. A person’s presence does not indicate the correct answer.
+
+| Panel | Fit on | Stage | Mentions /576 | Exact /144 |
+|---|---|---|---:|---:|
+| Development | Replication | empty | 551 | 119 |
+| Development | Replication | after | 506 | 79 |
+| Replication | Development | empty | 559 | 127 |
+| Replication | Development | after | 538 | 106 |
+| Fifth | Development and Replication | empty | 576 | 144 |
+| Fifth | Development and Replication | after | 574 | 142 |
+
+Products subtracts the second gate-times-clue contribution from the first for each name, applying SiLU to the gates. Roles fits a signed clue role for each person and multiplies it by the sign of the original rule gate. Direct predicts the answer name in a single linear step.
+
+The first four scores require both questions in a pair to rank the correct person first. Two uses the two correct answers and is an oracle diagnostic. Four uses everyone named in the question. Twelve uses the whole name list. Predicted uses only the four people selected by the membership probe. The last three columns give individual hits, teacher successes and pairs also solved by unrestricted generation for Predicted. These are internal rankings, with no credit for model performance.
+
+| Panel | Stage | Readout | Two /72 | Four /72 | Twelve /72 | Predicted /72 | Hits /144 | Teacher overlap | Generated overlap |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Development | empty | products | 58 | 25 | 18 | 25 | 81 | 24 | 10 |
+| Development | empty | roles | 56 | 21 | 6 | 17 | 73 | 16 | 5 |
+| Development | empty | direct | 7 | 2 | 0 | 2 | 35 | 2 | 1 |
+| Development | after | products | 47 | 14 | 5 | 10 | 57 | 10 | 2 |
+| Development | after | roles | 44 | 16 | 2 | 10 | 54 | 9 | 1 |
+| Development | after | direct | 11 | 4 | 1 | 4 | 32 | 4 | 2 |
+| Replication | empty | products | 50 | 18 | 8 | 14 | 67 | 11 | 5 |
+| Replication | empty | roles | 48 | 15 | 5 | 14 | 64 | 13 | 4 |
+| Replication | empty | direct | 8 | 3 | 1 | 3 | 39 | 2 | 0 |
+| Replication | after | products | 29 | 12 | 6 | 10 | 45 | 9 | 2 |
+| Replication | after | roles | 40 | 16 | 3 | 15 | 53 | 13 | 1 |
+| Replication | after | direct | 6 | 3 | 2 | 3 | 49 | 1 | 0 |
+| Fifth | empty | products | 47 | 18 | 4 | 18 | 71 | 15 | 7 |
+| Fifth | empty | roles | 36 | 9 | 3 | 9 | 53 | 7 | 5 |
+| Fifth | empty | direct | 4 | 2 | 1 | 2 | 35 | 1 | 0 |
+| Fifth | after | products | 43 | 9 | 2 | 9 | 55 | 7 | 2 |
+| Fifth | after | roles | 34 | 6 | 1 | 6 | 45 | 6 | 2 |
+| Fifth | after | direct | 8 | 0 | 0 | 0 | 34 | 0 | 0 |
+
+### Does selecting participants change generated answers?
+
+The [selection test](ACTIVATIONS.md#can-a-decoded-set-of-people-guide-a-causal-intervention) uses the same work cache for each answer. Keep zeros the sixteen up channels for the eight unselected names. Boost doubles the eight channels for the selected names. Shift rotates each selection by one name. Prompt keeps the four people in the question. Double and Mute affect all 24 channels. Only the initial answer token is affected directly. All baseline activations matched byte for byte. Self replacement and rollback restored the original answer tokens.
+
+Changes compare with After on each panel. Better, Worse, Tied and the exact grouped p-value compare teacher successes retained in each of the twelve groups. These exploratory comparisons have no correction for multiple testing. All interventions are diagnostic.
+
+| Panel | Edit | Answers /144 | Pairs /72 | Gained | Lost | Teacher kept | Missed | Teacher gains | Teacher losses | Better | Worse | Tied | Grouped p |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Development | after | 58 | 8 | 0 | 0 | 8 | 61 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| Development | keep | 58 | 8 | 0 | 0 | 8 | 61 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| Development | keep-shift | 48 | 3 | 0 | 5 | 3 | 66 | 0 | 5 | 0 | 4 | 8 | 0.1250 |
+| Development | prompt | 58 | 8 | 0 | 0 | 8 | 61 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| Development | boost | 62 | 10 | 2 | 0 | 10 | 59 | 2 | 0 | 2 | 0 | 10 | 0.5000 |
+| Development | boost-shift | 58 | 9 | 1 | 0 | 9 | 60 | 1 | 0 | 1 | 0 | 11 | 1.0000 |
+| Development | double | 64 | 12 | 4 | 0 | 12 | 57 | 4 | 0 | 3 | 0 | 9 | 0.2500 |
+| Development | mute | 47 | 2 | 0 | 6 | 2 | 67 | 0 | 6 | 0 | 5 | 7 | 0.0625 |
+| Replication | after | 44 | 6 | 0 | 0 | 6 | 53 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| Replication | keep | 43 | 5 | 0 | 1 | 5 | 54 | 0 | 1 | 0 | 1 | 11 | 1.0000 |
+| Replication | keep-shift | 45 | 2 | 2 | 6 | 0 | 59 | 0 | 6 | 0 | 4 | 8 | 0.1250 |
+| Replication | prompt | 45 | 6 | 0 | 0 | 6 | 53 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| Replication | boost | 49 | 9 | 4 | 1 | 8 | 51 | 3 | 1 | 3 | 1 | 8 | 0.6250 |
+| Replication | boost-shift | 45 | 7 | 2 | 1 | 6 | 53 | 1 | 1 | 1 | 1 | 10 | 1.0000 |
+| Replication | double | 48 | 8 | 3 | 1 | 7 | 52 | 2 | 1 | 2 | 1 | 9 | 1.0000 |
+| Replication | mute | 40 | 1 | 1 | 6 | 0 | 59 | 0 | 6 | 0 | 4 | 8 | 0.1250 |
+| Fifth | after | 43 | 6 | 0 | 0 | 5 | 54 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| Fifth | keep | 43 | 6 | 0 | 0 | 5 | 54 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| Fifth | keep-shift | 40 | 2 | 0 | 4 | 2 | 57 | 0 | 3 | 0 | 3 | 9 | 0.2500 |
+| Fifth | prompt | 43 | 6 | 0 | 0 | 5 | 54 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| Fifth | boost | 48 | 8 | 3 | 1 | 7 | 52 | 3 | 1 | 2 | 0 | 10 | 0.5000 |
+| Fifth | boost-shift | 46 | 7 | 2 | 1 | 5 | 54 | 1 | 1 | 0 | 0 | 12 | 1.0000 |
+| Fifth | double | 48 | 8 | 3 | 1 | 7 | 52 | 3 | 1 | 2 | 0 | 10 | 0.5000 |
+| Fifth | mute | 41 | 0 | 0 | 6 | 0 | 59 | 0 | 5 | 0 | 5 | 7 | 0.0625 |
+
+### What did the clue weights learn from the earlier responses?
+
+The [clue fit](ACTIVATIONS.md#can-the-same-discrete-protection-restore-the-clue-pathway) uses the same positions and penalties as the protected gate fit. Clue changes the up projection in Project. Joint adds exactly the same codes to Protected, whose gate was already edited. Counter reverses the clue changes on Protected. Norm and code counts cover the up rows only. Each file has 2,386,197,504 parameters and 1,413,442,464 bytes.
+
+The first error column compares the later response with its target. The remaining columns measure drift relative to Project on original frozen activation inputs. These are root mean squared training errors. The earlier gate edit leaves the inputs to the parallel up projection unchanged on those saved positions.
+
+| File | Steps | Norm | Answer /256 | Before /256 | Work /2304 | Opening /72 | Later /538 | Other /64 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| project | 0 | 0.0000 | 2.5196 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| clue | 3,072 | 1.1261 | 2.0285 | 0.4469 | 0.2109 | 0.0704 | 0.1249 | 0.0982 |
+| joint | 3,072 | 1.1261 | 2.0285 | 0.4469 | 0.2109 | 0.0704 | 0.1249 | 0.0982 |
+| counter | 3,072 | 1.1261 | 3.2803 | 0.4469 | 0.2109 | 0.0704 | 0.1249 | 0.0982 |
 
 ### Which stage of generation changed the decision?
 
