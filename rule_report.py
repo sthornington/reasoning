@@ -451,6 +451,7 @@ def report():
     import rule_cross
     import rule_cross_summary
     import rule_null
+    import rule_rank_report
     import rule_repair_report
     import rule_reuse
     import rule_subset_report
@@ -645,6 +646,7 @@ def report():
         + rule_baseline.report()
         + rule_cross.report(rule_cross.FOURTEEN)
         + rule_cross_summary.compare()
+        + rule_rank_report.report()
         + rule_repair_report.report()
         + rule_subset_report.report()
     )

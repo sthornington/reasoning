@@ -10,6 +10,12 @@ import rule_subset_report as report
 
 
 class Subsets(unittest.TestCase):
+    def test_overlap_counts_only_identical_teacher_successes(self):
+        self.assertEqual(
+            report.shared({1, 2, 3, 4}, {1, 2, 5}, {1, 3, 6}),
+            [4, 2, 2, 1, 1, 1],
+        )
+
     def test_pairwise_sensitivity_and_scale(self):
         base = torch.tensor([[0.0], [2.0], [4.0], [7.0]])
         full = base.flip(0)
@@ -80,7 +86,7 @@ class Subsets(unittest.TestCase):
             patch.object(rule_fresh, "marker", return_value=marker),
             patch.object(rule_fresh.fresh, "panel", return_value=([], layouts)),
             patch.object(report, "read", return_value={"games": games}),
-            patch.object(ret.rec, "get", return_value={"wins": set()}),
+            patch.object(ret.rec, "get", return_value={"wins": set(), "pairs": set()}),
         ):
             self.assertIn(
                 "| Fresh | Recipient | 2 | 1 | 0 | 1 | 1 |", report.game_results()

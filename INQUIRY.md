@@ -4,6 +4,8 @@ Halving the calculation adapter kept the same successful searches and readings o
 
 The [three-student comparison](INQUIRY.md#does-halving-the-adapter-preserve-the-same-skills) separates weight magnitude from preserved decisions. The [14B replication](INQUIRY.md#did-the-input-projection-protect-the-14b-model) checked search, reading and puzzles after the same four-layer procedure.
 
+In [36 more games](INQUIRY.md#did-the-game-gain-repeat-on-other-buttons) the two-layer edit gained ten wins and lost eight. On the accompanying reasoning tests it gained nine teacher pairs and lost 23. We rejected it as a replacement.
+
 The 120B teacher solved 141 of 144 logic questions with room to deliberate. Every completed answer was correct. In direct answers, the 2.69B student became more consistent under rewrites but less able to switch rules. Correct pairs fell from twelve to seven. We rejected this edit.
 
 The [three new weight edits](INQUIRY.md#did-more-consistent-clue-weights-improve-reasoning) change only 24 rows in the last layer. The strongest control by individual score solved the fewest pairs.
@@ -1092,6 +1094,8 @@ Four singular directions carried between 90.6% and 99.7% of the protected update
 
 The 8B baseline completed no searches, so its zeros provide no evidence for preservation. All four lost puzzle answers were logic decisions. The 8B and 14B lost the same question that both teacher modes solved. On 14B the gain elsewhere hid a drop from two complete logic pairs to one. On 8B the only complete logic pair disappeared. The 2.69B loss came from a different problem. [Rank and overlap measurements](reports/cognition.md#did-halving-the-adapter-rank-preserve-the-same-decisions) use the saved weights and count identical decisions.
 
+On the shared loss the question asked for one true statement. The 8B and 14B students both chose the person who made three statements true. Both got the other instruction right. I verified that each rank-four file contains exactly the first four directions of the rank-eight file at each of the four sites. The [next comparison at fixed rank](ACTIVATIONS.md#can-small-adapter-directions-protect-a-rule-reversal) tests all 70 choices of four directions per layer on training questions. We will evaluate the selected files against the original leading four on other questions.
+
 These savings affect only the adapters. The 14B base stayed at 13,945,031,680 parameters. Peak PyTorch allocation was 27.95 GiB with both ranks held for comparison. The two tool evaluations took 45.7 and 46.1 seconds, respectively. We have no evidence of a speed gain here. The [next experiment](ACTIVATIONS.md#can-we-restore-calculation-responses-while-leaving-search-inputs-alone) uses calculation activations to choose what to keep in the space remaining after tool protection.
 
 ### When does the 14B model refresh the record?
@@ -1186,6 +1190,24 @@ The two endpoints each have error 0.5 by construction. The direct evidence test 
 | 7 and 17 | 19 | 8 | 9 | 10 |
 
 The teacher won all 12 games. The [game records](reports/cognition.md#did-the-layer-choice-help-infer-the-button-order) show why the eight-win gap overstates the evidence for better inference. Seven of the answers from layers 4 and 25 gave the right sequence with spaces or commas. The game requires three letters together. We kept strict scoring and [prioritized another 36 games](ACTIVATIONS.md#does-the-game-difference-replicate-on-other-buttons) with other button labels to check both outcomes.
+
+### Did the game gain repeat on other buttons?
+
+**The edit at layers 7 and 17 won two extra games overall. Its answers contained fewer correct orders.** We ran the [two additional panels](ACTIVATIONS.md#does-the-game-difference-replicate-on-other-buttons) under the same 768-token policy. The teacher won all 36 games. The student had to choose two distinct tests and give the right sequence without separators. The diagnostic permits spaces or commas in that sequence.
+
+| Panel | Games | Strict wins before | Strict wins after | Same wins | Orders before | Orders after |
+|---|---:|---:|---:|---:|---:|---:|
+| Main | 24 | 8 | 8 | 2 | 20 | 13 |
+| Repeat | 12 | 6 | 8 | 4 | 11 | 8 |
+
+Only six of the original fourteen wins survived. The edit added ten and lost eight. Allowing separators gave 21 correct orders across both panels, down from 31. The edit also completed both tests in 28 games, down from 36. The six button sets each reuse six possible mappings. We cannot treat all 36 games as independent evidence.
+
+| Reasoning panel | Teacher pairs solved | Recipient kept | Edit kept | Shared | Gain | Loss |
+|---|---:|---:|---:|---:|---:|---:|
+| Main | 95 | 39 | 27 | 23 | 4 | 16 |
+| Repeat | 48 | 17 | 15 | 10 | 5 | 7 |
+
+On these separate questions the edit kept 42 of 143 teacher successes. The recipient kept 56. These losses disqualify the two-layer file despite its two extra game wins. The [paired results](reports/cognition.md#did-the-layer-choice-help-infer-the-button-order) also track the other layer selection and the four-layer projection as their tests finish.
 
 ### Did any weight edit recover complete rule families in direct mode?
 

@@ -93,11 +93,24 @@ def outcomes():
     return [*lines, ""]
 
 
+def shared(ref, recipient, trial):
+    old = set(ref) & set(recipient)
+    new = set(ref) & set(trial)
+    return [
+        len(ref),
+        len(old),
+        len(new),
+        len(old & new),
+        len(new - old),
+        len(old - new),
+    ]
+
+
 def game_results():
     import rule_retention as retention
     from parcel_report import separators, stages
 
-    rows = []
+    rows, overlap = [], []
     for panel, bench in {"fresh": fresh, **retention.rec.ua.PANELS}.items():
         if not bench.marker(s.CONTROL).exists():
             continue
@@ -107,10 +120,12 @@ def game_results():
             layouts = fresh.fresh.panel()[1]
         else:
             layouts = bench.panel()[1]
+        cases = {}
         for k in ("teacher", r.BASE, s.PARENT, s.KEEP, s.CONTROL):
             if not bench.marker(k).exists():
                 continue
             summary = retention.rec.get(bench, panel, k)
+            cases[k] = summary
             games = read(bench.marker(k))["games"]
             total, _, two, _, _, won = stages(games, layouts)
             if won != len(summary["wins"]):
@@ -121,6 +136,23 @@ def game_results():
             order, extra = detail[3:5] if detail else ("–", "–")
             label = "120B teacher" if k == "teacher" else retention.NAMES[k]
             rows.append(row(panel.capitalize(), label, total, two, won, order, extra))
+            if k not in ("teacher", r.BASE) and {"teacher", r.BASE} <= cases.keys():
+                for task, field in (
+                    ("Game wins", "wins"),
+                    ("Reasoning pairs", "pairs"),
+                ):
+                    overlap.append(
+                        row(
+                            panel.capitalize(),
+                            label,
+                            task,
+                            *shared(
+                                cases["teacher"][field],
+                                cases[r.BASE][field],
+                                summary[field],
+                            ),
+                        )
+                    )
     if not rows:
         return []
     return [
@@ -131,6 +163,12 @@ def game_results():
         "| Panel | File | Games | Both tests | Strict wins | Correct order allowing separators | Extra |",
         "|---|---|---:|---:|---:|---:|---:|",
         *rows,
+        "",
+        "Use the same teacher successes in each comparison. Shared counts decisions kept by both the recipient and the edit. Gains and losses count the teacher successes kept by just one. Reasoning pairs require two correct answers and exclude interactive games.",
+        "",
+        "| Panel | File | Task | Teacher | Recipient kept | Edit kept | Shared | Gain | Loss |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|",
+        *overlap,
         "",
     ]
 

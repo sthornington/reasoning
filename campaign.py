@@ -329,6 +329,7 @@ def order_followups(early_layouts, trimmed):
     import rule_null
     import rule_product
     import rule_protect
+    import rule_rank
     import rule_repair
     import rule_reuse
     import rule_rewrite
@@ -1517,6 +1518,8 @@ def order_followups(early_layouts, trimmed):
                                                     yield rule_rewrite.job(
                                                         "teacher", 768
                                                     )
+                                                    for student in rule_rank.STUDENTS.values():
+                                                        yield rule_rank.job(student)
                                                     for name in rule_repair.RANKS:
                                                         yield transfer_trials.pop(name)
                                                     yield from rule_structure.repeat()
