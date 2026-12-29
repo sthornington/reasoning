@@ -2,6 +2,8 @@
 
 Restoring half the removed weights brought the best of four layouts to 14 of 48 reasoning pairs, up from six. It kept 13 of the 120B teacher’s 41 successes. The full student solved 28 pairs.
 
+In a [four-layout comparison](INQUIRY.md#does-the-same-weight-change-help-in-different-model-layouts), restoring the same channels repeatedly recovered six readings in layer 7 and five multiplication pairs in layer 20. Most changes to complete responses occurred in only one layout.
+
 A [rank-one edit](INQUIRY.md#did-the-weight-edit-work-without-a-hint) brought the full student from zero to eight of twelve tool choices correct across four evidence conditions. Three held up when reworded. The 1.72 GB version recovered three and lost all three when reworded. In complete searches its score fell from 62 to 45 of 192.
 
 The [case comparison](INQUIRY.md#which-decisions-came-back-after-restoring-weights) tracks teacher successes across two file sizes. In games, Half High produced the right order in eleven of twelve trials but followed the required format in only two. We keep the exact score for deployment.
@@ -8166,6 +8168,25 @@ We also checked the same 3.25B file on the earlier Fresh and Locked draws. Acros
 **All twelve of the teacher's missed individual questions ran out of tokens.** Eleven were rule questions and one was logic. The student finished all 112 answers, with 76 correct. The teacher got 100 correct. Both had a ceiling of 768 tokens per question or game turn. The teacher chose when to stop. The student reserved the final 27 tokens for ending its work and answering. The [longer comparison](ACTIVATIONS.md#did-the-reasoning-limit-hide-the-teachers-performance) uses native stopping for both systems on all 32 rule and logic questions. It was designed after observing the teacher's timeouts.
 
 Including game turns, the student used 87,931 tokens and 184.75 seconds in generation. The teacher used 48,904 tokens and 559.40 seconds. The engines differ. The student allocated 3,691 MiB in model, adapter, compute and cache buffers. These timings exclude startup.
+
+### Does the same weight change help in different model layouts?
+
+**A score moving in the right direction in one model gives weak evidence for keeping a weight in another.** We compared six layers where we could restore exactly the same 4,608 feed-forward channels in four different layouts. For each layer and case, compare the score of the weakest required token against its strongest alternative. Then ask whether the entire response passes. The model sees each correct prefix, including the work before an answer. These are selection diagnostics on one student.
+
+| Task | Comparisons | Margin changed direction | Large reversal | Pass changed | Changed in multiple layouts | Helped repeatedly | Hurt repeatedly | Both ways |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Multiplication | 96 | 70 | 58 | 38 | 9 | 7 | 2 | 0 |
+| Database first | 216 | 174 | 88 | 40 | 2 | 2 | 0 | 0 |
+| Web first | 144 | 116 | 50 | 16 | 4 | 4 | 0 | 0 |
+| Supplied evidence | 72 | 49 | 23 | 34 | 12 | 9 | 2 | 1 |
+| Reasoning | 192 | 126 | 60 | 38 | 2 | 1 | 1 | 0 |
+| Total | 720 | 535 | 279 | 166 | 29 | 23 | 5 | 1 |
+
+Each comparison tests one case at one layer across four layouts. Large reversals require at least half a logit in each direction. The last three columns divide the 29 cases where restoration changed pass or fail in multiple layouts. There were 137 other cases where it changed the outcome in just one. Pooling these dependent measurements cannot establish a probability of success in a new model.
+
+The [layer table](reports/cognition.md#does-restoring-the-same-channels-help-in-all-four-layouts) shows that restoring layer 7 improved the average reading margin in every layout. Six of twelve readings switched from failing to passing in multiple layouts, with no losses on those six. Restoring layer 20 improved the average multiplication margin in every layout, with five of sixteen pairs repeatedly gained. Neither result establishes that another layer can be removed to pay for it.
+
+The [follow-up](ACTIVATIONS.md#does-restoring-a-particular-layer-help-on-the-next-set-of-problems) repeats those changes on separate examples, then tests the cost of freeing the same number of channels elsewhere. The [frozen combination predictions](reports/cognition.md#which-width-combinations-did-the-individual-interventions-predict) use the original selection examples only.
 
 ### What did the smaller file save?
 

@@ -93,17 +93,18 @@ def solve(features, guards, shifts, scale, axis, ridge=RIDGE):
     return rows.float()
 
 
-def extend(params, row, direction):
+def extend(params, row, direction, site=SITE):
     """Use alpha zero (unit multiplier in llama.cpp) and keep old coefficients."""
     import torch
 
-    if old.r.a.SITES[-1] != SITE or len(params) != len(old.r.a.SITES):
+    if site not in old.r.a.SITES or len(params) != len(old.r.a.SITES):
         raise ValueError("Wrong adapter sites")
     out = [(a, 2 * w) for a, w in params]
-    a, w = out[-1]
+    index = old.r.a.SITES.index(site)
+    a, w = out[index]
     if a.shape[0] != 4 or w.shape[1] != 4 or row.ndim != 1 or direction.ndim != 1:
         raise ValueError("Invalid final rank")
-    out[-1] = (
+    out[index] = (
         torch.cat((a, row[None].to(a))),
         torch.cat((w, direction[:, None].to(w)), dim=1),
     )

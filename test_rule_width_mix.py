@@ -9,6 +9,21 @@ import rule_width_mix as m
 
 
 class WidthMix(TestCase):
+    def test_four_background_partition(self):
+        from rule_width_mix_report import reversals, stability
+
+        data = [[1, -1, x, 1, 0, 0] for x in (-1, 0, 1, 1)]
+        data[0][3] = 0
+        data[0][4] = -1
+        self.assertEqual(stability(data)[-4:], [1, 1, 1, 3])
+        self.assertEqual(reversals(data, data), [1, 5, 4, 2, 1, 1])
+        self.assertEqual(
+            reversals([[v[2] * 0.125] for v in data], [[v[2]] for v in data]),
+            [0, 1, 1, 0, 0, 1],
+        )
+        self.assertRaises(ValueError, stability, data[:3])
+        self.assertRaises(ValueError, stability, [*data[:3], [1]])
+
     def test_width_bins(self):
         x = [0, 0, 18, 18, 0, 18]
         y = [18, 18, 0, 0, 18, 0]

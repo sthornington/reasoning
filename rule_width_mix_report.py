@@ -64,6 +64,89 @@ def predicted(study, plans):
     return rows
 
 
+def stability(changes):
+    """Compare identical item-level interventions across four different contexts."""
+    if len(changes) != 4 or not changes[0]:
+        raise ValueError("Need all four backgrounds")
+    by_case = list(zip(*changes, strict=True))
+    return [
+        len(by_case),
+        *(f"{fmean(v):+.3f}" for v in changes),
+        sum(min(v) > 0 for v in by_case),
+        sum(max(v) < 0 for v in by_case),
+        sum(min(v) < 0 < max(v) for v in by_case),
+        sum((min(v) == 0 or max(v) == 0) for v in by_case),
+    ]
+
+
+def reversals(gaps, decisions):
+    """Measure sensitivity to tiny effects and to changes of the winner."""
+    if len(gaps) != 4 or len(decisions) != 4:
+        raise ValueError("Missing reversals")
+    rows = list(zip(zip(*gaps, strict=True), zip(*decisions, strict=True), strict=True))
+    return [
+        sum(min(v) <= -0.5 and max(v) >= 0.5 for v, _ in rows),
+        sum(any(d) for _, d in rows),
+        sum(sum(v != 0 for v in d) >= 2 for _, d in rows),
+        sum(sum(v > 0 for v in d) >= 2 and min(d) >= 0 for _, d in rows),
+        sum(sum(v < 0 for v in d) >= 2 and max(d) <= 0 for _, d in rows),
+        sum(min(d) < 0 < max(d) for _, d in rows),
+    ]
+
+
+def restoration(study, plans):
+    """At shared sites orient both directions as full width minus the same cut."""
+    common = set.intersection(
+        *(set(mix.different(plans[x], plans[y])) for x, y in mix.ENDS.values())
+    )
+    if len(common) != 6:
+        raise ValueError("Different overlap of edited layers")
+    cells = []
+    skills = {
+        "Products": ("Products",),
+        "Database": ("Card", "Other", "Relevant"),
+        "Web": ("Web", "Mismatch"),
+        "Reading": ("Reading",),
+        "Reasoning": mix.b.SKILLS[2:],
+    }
+    for i in sorted(common):
+        changes = {k: [] for k in skills}
+        decisions = {k: [] for k in skills}
+        for budget, arms in mix.ENDS.items():
+            if sorted(plans[k][i] for k in arms) != [0, 18]:
+                raise ValueError("Different number of channel groups")
+            for arm, scan in zip(arms, study[budget]["scans"], strict=True):
+                base = mix.group(scan["base"])
+                other = mix.group(scan["changes"][str(i)])
+                wide, short = (base, other) if plans[arm][i] == 0 else (other, base)
+                for k, subset in skills.items():
+                    pairs = [
+                        (a, b)
+                        for name in subset
+                        for a, b in zip(wide[name], short[name], strict=True)
+                    ]
+                    changes[k].append([a[0] - b[0] for a, b in pairs])
+                    decisions[k].append([int(a[1]) - int(b[1]) for a, b in pairs])
+        for k, values in changes.items():
+            cells.append(
+                row(i, k, *stability(values), *reversals(values, decisions[k]))
+            )
+    return [
+        "### Does restoring the same channels help in all four layouts?",
+        "",
+        "Six layers permit the same intervention everywhere. At each, compare the full projection with the one missing 18 channel groups, holding every other layer fixed. The four signed means give the change in the weakest required token margin in logits, always full minus cut. Positive values favor restoration. The single interventions can change storage. Only the combined files control total bytes.",
+        "",
+        "For each case compare the signs across the four backgrounds. Helps and Hurts require the same strict direction all four times. Flips requires both directions on that case. Ties covers the remaining cases with at least one zero. Database combines the three paths starting with a database request and Web combines two starting with an archive request. Reasoning uses supplied prefixes. These are repeated measurements on the selection examples within one student.",
+        "",
+        "Large flips require a change of at least 0.5 logits in each direction, an exploratory sensitivity check. Changed requires the entire response to pass with one width and fail with the other in at least one background. Repeated requires a change in at least two backgrounds. Gains and Losses partition the repeated changes that share a direction. Both ways requires restoration to turn failure into success in one background and success into failure in another. All responses use the correct preceding tokens.",
+        "",
+        "| Layer | Task | Cases | Depth High | Depth Low | Half High | Half Low | Helps | Hurts | Flips | Ties | Large flips | Changed | Repeated | Gains | Losses | Both ways |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *cells,
+        "",
+    ]
+
+
 def deployment_rows(study, data):
     costs = []
     scores = []
@@ -120,6 +203,7 @@ def report():
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *projection_rows(study, plans),
         "",
+        *restoration(study, plans),
     ]
     if not files.DONE.is_file():
         return out

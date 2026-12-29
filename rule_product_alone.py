@@ -26,6 +26,7 @@ ARMS = (
     *d.handoff.ARMS,
     *d.mix.ARMS,
     *d.center.ARMS,
+    *d.contrast.ARMS,
 )
 PARTS = ("replay", "new", "wording")
 COUNT = 32
@@ -106,6 +107,7 @@ def jobs(roles=ARMS):
                 *d.handoff.ARMS,
                 *d.mix.ARMS,
                 *d.center.ARMS,
+                *d.contrast.ARMS,
             ):
                 need.append(stride.DONE if arm in stride.ARMS else d.marker(arm))
         yield Work(

@@ -102,6 +102,7 @@ def openings():
                 *trial.handoff.ARMS,
                 *trial.mix.ARMS,
                 *trial.center.ARMS,
+                *trial.contrast.ARMS,
             )
             if trial.marker(a, panel).is_file()
         ]

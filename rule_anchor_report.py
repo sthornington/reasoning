@@ -338,6 +338,7 @@ def behavior(study=anchor, reset=trial.RESET):
             trial.handoff,
             trial.mix,
             trial.center,
+            trial.contrast,
         ):
             for method in done:
                 for ref in study.CONTROLS[method]:
@@ -372,6 +373,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.handoff,
                 trial.mix,
                 trial.center,
+                trial.contrast,
             ):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
@@ -436,6 +438,7 @@ def behavior(study=anchor, reset=trial.RESET):
             for s in trial.budget.STUDIES
         },
         trial.center: "### Did the projection correct independent searches?",
+        trial.contrast: "### Did the signed edits preserve the database calls?",
         trial.mix: "### Did predicted combinations preserve independent decisions?",
         trial.handoff: "### Did the two restoration orders predict independent decisions?",
         trial.local: "### Did local reconstruction restore independent decisions?",
@@ -457,7 +460,8 @@ def behavior(study=anchor, reset=trial.RESET):
         *errors.table(
             losses,
             study.PARENT
-            if study in (trial.local, trial.handoff, trial.mix, trial.center)
+            if study
+            in (trial.local, trial.handoff, trial.mix, trial.center, trial.contrast)
             else ("During" if study in trial.budget.STUDIES else "Shield"),
         ),
         *(
@@ -649,6 +653,7 @@ def intact():
     import rule_budget_panel
     import rule_budget_report
     import rule_budget_time
+    import rule_card_contrast_report
     import rule_choice_map_report
     import rule_conservation
     import rule_exchange_report
@@ -710,6 +715,8 @@ def intact():
         + rule_switch_gap.report()
         + rule_tool_center_report.report()
         + behavior(trial.center, trial.center.reset)
+        + rule_card_contrast_report.report()
+        + behavior(trial.contrast, trial.contrast.reset)
         + rule_width_mix_report.report()
         + behavior(trial.mix, trial.mix.reset)
         + rule_budget_boundary.report()

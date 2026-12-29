@@ -26791,6 +26791,87 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | direct | center-common | 18.47 | 3,554.68 |
 | direct | center-reversed | 18.74 | 3,554.68 |
 
+### Which width combinations did the individual interventions predict?
+
+The [two-endpoint study](ACTIVATIONS.md#can-single-layer-interventions-reconcile-the-arithmetic-and-search-results) changes the output of one feed-forward layer at a time. The other projection receives the same input. The first product and first missing-card batches also check each activation against a direct change of weights.
+
+Depth has 12 possible arrangements and Half has 1,440, including the two endpoints in each. The two predictions for each budget start from the same High layout. The random control changes the same number of sites as the ranked choice. The predicted scores use only Selection. Minimum and Mean measure the fraction of the wider student's original successes retained across skills. Solved averages success rates and Gap averages the worst token margin in each case. Both are averaged equally over skills.
+
+| File | Layers changed from High | Minimum | Mean | Solved | Gap |
+|---|---|---:|---:|---:|---:|
+| mix-depth-ranked | 5, 7, 17, 20 | 0.000 | 0.447 | 0.396 | -0.272 |
+| mix-depth-random | 5, 11, 19, 20 | 0.000 | 0.319 | 0.284 | -1.776 |
+| mix-half-ranked | 0, 2, 7, 9, 10, 13, 17, 24 | 0.455 | 0.845 | 0.742 | 2.203 |
+| mix-half-random | 5, 9, 10, 11, 15, 19, 20, 24 | 0.000 | 0.531 | 0.468 | 0.748 |
+
+High and Low give groups removed from the layer. Each effect is the mean change in the weakest required token gap when going from High to Low at that layer. Start applies that change at High. End measures the same direction at Low by undoing the reverse intervention. A change of sign indicates dependence on the other layers. Lookup averages five paths. Reasoning averages four categories with supplied work.
+
+| Size | Layer | High | Low | Product start | End | Lookup start | End | Reading start | End | Reasoning start | End |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| depth | 5 | 0 | 18 | +0.211 | -0.160 | +0.303 | -0.444 | -0.927 | -0.359 | -2.559 | -0.923 |
+| depth | 7 | 18 | 0 | +1.305 | +0.445 | +2.675 | +0.546 | +2.135 | +1.427 | +1.062 | +1.754 |
+| depth | 11 | 0 | 18 | -0.438 | -0.285 | -0.325 | -0.552 | -0.865 | +0.292 | -1.172 | -0.800 |
+| depth | 17 | 0 | 18 | +1.438 | +1.824 | +0.283 | -0.349 | +0.146 | -0.068 | -0.584 | -0.322 |
+| depth | 19 | 18 | 0 | +1.504 | +1.840 | +0.643 | -0.174 | +0.323 | +0.109 | +0.482 | +0.642 |
+| depth | 20 | 18 | 0 | +1.652 | +2.035 | +0.094 | -0.162 | -0.245 | +0.172 | +0.641 | +0.230 |
+| half | 0 | 0 | 9 | +0.219 | -0.223 | -0.415 | +0.518 | -0.516 | -0.198 | -0.420 | -0.523 |
+| half | 2 | 9 | 0 | -0.043 | +0.074 | +0.067 | +0.345 | +0.302 | +0.573 | +0.178 | +0.115 |
+| half | 5 | 0 | 18 | -0.137 | -0.578 | -0.751 | -1.353 | +0.208 | -0.448 | -0.602 | -0.311 |
+| half | 6 | 0 | 9 | -0.020 | -1.020 | -0.291 | -1.000 | +0.271 | +0.135 | +0.002 | -0.092 |
+| half | 7 | 18 | 0 | +0.266 | -0.082 | +0.486 | +1.087 | +0.927 | +0.151 | +0.928 | +0.342 |
+| half | 9 | 0 | 9 | +0.051 | +0.512 | -0.131 | +1.493 | +0.281 | +0.375 | +0.234 | +0.113 |
+| half | 10 | 0 | 9 | -0.434 | -0.516 | -0.176 | +0.328 | -0.516 | -0.260 | -0.150 | -0.592 |
+| half | 11 | 0 | 18 | +0.676 | -0.715 | -0.218 | -1.207 | -0.484 | +0.177 | -0.695 | -0.912 |
+| half | 12 | 0 | 9 | -0.078 | +0.043 | +0.041 | -1.075 | +0.104 | -0.177 | -0.115 | -0.137 |
+| half | 13 | 9 | 0 | -0.547 | +0.227 | -0.016 | +0.690 | -0.370 | +0.109 | +0.225 | -0.365 |
+| half | 15 | 9 | 0 | +0.188 | -0.074 | +0.044 | -0.596 | -0.411 | -0.005 | +0.512 | +0.283 |
+| half | 17 | 0 | 18 | +1.152 | -0.648 | -0.177 | -0.291 | -0.604 | -0.479 | +0.064 | +0.051 |
+| half | 19 | 18 | 0 | +1.469 | +0.340 | -0.101 | -0.342 | -0.302 | +0.104 | +0.160 | +0.232 |
+| half | 20 | 18 | 0 | +2.758 | +0.922 | +0.031 | -0.044 | +0.286 | +0.042 | +0.150 | -0.139 |
+| half | 21 | 9 | 0 | +1.305 | +0.973 | -0.006 | -0.084 | +0.078 | -0.010 | +0.184 | +0.123 |
+| half | 24 | 9 | 0 | +0.480 | +0.289 | +0.018 | -0.064 | +0.135 | -0.026 | +0.039 | +0.084 |
+
+### Does restoring the same channels help in all four layouts?
+
+Six layers permit the same intervention everywhere. At each, compare the full projection with the one missing 18 channel groups, holding every other layer fixed. The four signed means give the change in the weakest required token margin in logits, always full minus cut. Positive values favor restoration. The single interventions can change storage. Only the combined files control total bytes.
+
+For each case compare the signs across the four backgrounds. Helps and Hurts require the same strict direction all four times. Flips requires both directions on that case. Ties covers the remaining cases with at least one zero. Database combines the three paths starting with a database request and Web combines two starting with an archive request. Reasoning uses supplied prefixes. These are repeated measurements on the selection examples within one student.
+
+Large flips require a change of at least 0.5 logits in each direction, an exploratory sensitivity check. Changed requires the entire response to pass with one width and fail with the other in at least one background. Repeated requires a change in at least two backgrounds. Gains and Losses partition the repeated changes that share a direction. Both ways requires restoration to turn failure into success in one background and success into failure in another. All responses use the correct preceding tokens.
+
+| Layer | Task | Cases | Depth High | Depth Low | Half High | Half Low | Helps | Hurts | Flips | Ties | Large flips | Changed | Repeated | Gains | Losses | Both ways |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | Products | 16 | -0.211 | +0.160 | +0.137 | +0.578 | 4 | 0 | 12 | 0 | 12 | 5 | 0 | 0 | 0 | 0 |
+| 5 | Database | 36 | -1.064 | +0.012 | +1.451 | +1.634 | 2 | 0 | 33 | 1 | 32 | 14 | 0 | 0 | 0 | 0 |
+| 5 | Web | 24 | +0.839 | +1.091 | -0.299 | +0.932 | 1 | 0 | 22 | 1 | 14 | 3 | 0 | 0 | 0 | 0 |
+| 5 | Reading | 12 | +0.927 | +0.359 | -0.208 | +0.448 | 1 | 0 | 11 | 0 | 8 | 5 | 1 | 1 | 0 | 0 |
+| 5 | Reasoning | 32 | +2.559 | +0.923 | +0.602 | +0.311 | 15 | 0 | 16 | 1 | 8 | 8 | 1 | 0 | 1 | 0 |
+| 7 | Products | 16 | +1.305 | +0.445 | +0.266 | -0.082 | 0 | 1 | 15 | 0 | 11 | 5 | 0 | 0 | 0 | 0 |
+| 7 | Database | 36 | +2.314 | +0.517 | +0.231 | +1.306 | 13 | 0 | 23 | 0 | 17 | 8 | 0 | 0 | 0 | 0 |
+| 7 | Web | 24 | +3.216 | +0.589 | +0.870 | +0.760 | 12 | 0 | 9 | 3 | 6 | 6 | 2 | 2 | 0 | 0 |
+| 7 | Reading | 12 | +2.135 | +1.427 | +0.927 | +0.151 | 5 | 0 | 7 | 0 | 4 | 10 | 6 | 6 | 0 | 0 |
+| 7 | Reasoning | 32 | +1.062 | +1.754 | +0.928 | +0.342 | 5 | 0 | 27 | 0 | 20 | 11 | 1 | 1 | 0 | 0 |
+| 11 | Products | 16 | +0.438 | +0.285 | -0.676 | +0.715 | 5 | 0 | 11 | 0 | 11 | 5 | 0 | 0 | 0 | 0 |
+| 11 | Database | 36 | +0.300 | +0.880 | +0.530 | +1.193 | 12 | 0 | 23 | 1 | 13 | 10 | 2 | 2 | 0 | 0 |
+| 11 | Web | 24 | +0.362 | +0.060 | -0.250 | +1.229 | 2 | 0 | 22 | 0 | 20 | 3 | 1 | 1 | 0 | 0 |
+| 11 | Reading | 12 | +0.865 | -0.292 | +0.484 | -0.177 | 4 | 1 | 7 | 0 | 5 | 7 | 5 | 2 | 2 | 1 |
+| 11 | Reasoning | 32 | +1.172 | +0.800 | +0.695 | +0.912 | 16 | 0 | 13 | 3 | 6 | 5 | 0 | 0 | 0 | 0 |
+| 17 | Products | 16 | -1.438 | -1.824 | -1.152 | +0.648 | 0 | 2 | 14 | 0 | 14 | 8 | 2 | 0 | 2 | 0 |
+| 17 | Database | 36 | -0.312 | +0.634 | +0.354 | +0.562 | 6 | 2 | 28 | 0 | 13 | 2 | 0 | 0 | 0 | 0 |
+| 17 | Web | 24 | -0.240 | -0.078 | -0.089 | -0.117 | 0 | 2 | 21 | 1 | 3 | 2 | 1 | 1 | 0 | 0 |
+| 17 | Reading | 12 | -0.146 | +0.068 | +0.604 | +0.479 | 5 | 0 | 7 | 0 | 3 | 4 | 0 | 0 | 0 | 0 |
+| 17 | Reasoning | 32 | +0.584 | +0.322 | -0.064 | -0.051 | 2 | 1 | 27 | 2 | 14 | 4 | 0 | 0 | 0 | 0 |
+| 19 | Products | 16 | +1.504 | +1.840 | +1.469 | +0.340 | 8 | 0 | 6 | 2 | 3 | 5 | 2 | 2 | 0 | 0 |
+| 19 | Database | 36 | +0.609 | -0.332 | -0.115 | -0.304 | 1 | 0 | 35 | 0 | 9 | 2 | 0 | 0 | 0 | 0 |
+| 19 | Web | 24 | +0.693 | +0.062 | -0.081 | -0.398 | 0 | 3 | 21 | 0 | 4 | 1 | 0 | 0 | 0 | 0 |
+| 19 | Reading | 12 | +0.323 | +0.109 | -0.302 | +0.104 | 0 | 0 | 9 | 3 | 1 | 4 | 0 | 0 | 0 | 0 |
+| 19 | Reasoning | 32 | +0.482 | +0.642 | +0.160 | +0.232 | 10 | 1 | 17 | 4 | 2 | 6 | 0 | 0 | 0 | 0 |
+| 20 | Products | 16 | +1.652 | +2.035 | +2.758 | +0.922 | 3 | 1 | 12 | 0 | 7 | 10 | 5 | 5 | 0 | 0 |
+| 20 | Database | 36 | -0.082 | -0.232 | +0.026 | -0.017 | 1 | 2 | 32 | 1 | 4 | 4 | 0 | 0 | 0 | 0 |
+| 20 | Web | 24 | +0.357 | -0.057 | +0.039 | -0.083 | 1 | 0 | 21 | 2 | 3 | 1 | 0 | 0 | 0 | 0 |
+| 20 | Reading | 12 | -0.245 | +0.172 | +0.286 | +0.042 | 2 | 0 | 8 | 2 | 2 | 4 | 0 | 0 | 0 | 0 |
+| 20 | Reasoning | 32 | +0.641 | +0.230 | +0.150 | -0.139 | 2 | 3 | 26 | 1 | 10 | 4 | 0 | 0 | 0 | 0 |
+
 ### How much did the answer boundary change the score?
 
 The [boundary check](ACTIVATIONS.md#does-the-answer-boundary-hide-correct-use-of-supplied-work) replays eight questions per row with the same supplied work in the deployment engine. Close ends only the work field. Reserved appends the two additional controller tokens. Exact requires every target token through stop. Text requires a finished reply equal to the target after stripping outer whitespace. Unfinished means no stop. Gains and losses compare text successes. The diagnostic gives prior work that can contain the answer.

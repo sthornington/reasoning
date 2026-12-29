@@ -224,7 +224,14 @@ def sequence_jobs():
             # storage budgets before returning to older deployment controls.
             mix = rule_anchor_trial.mix
             center = rule_anchor_trial.center
-            order = (placement.PARENT, *placement.ARMS, *mix.ARMS, *center.ARMS)
+            contrast = rule_anchor_trial.contrast
+            order = (
+                placement.PARENT,
+                *placement.ARMS,
+                *mix.ARMS,
+                *center.ARMS,
+                *contrast.ARMS,
+            )
             for job in rule_budget_panel.jobs(order):
                 yield job
                 if job.marker == rule_budget_panel.marker(placement.ARMS[-1]):
@@ -233,8 +240,14 @@ def sequence_jobs():
                         yield rule_anchor_trial.job(arm, "direct")
                     yield rule_width_mix.job()
                     yield mix.job()
+                    yield contrast.job()
+                    for arm in (*contrast.ARMS, contrast.reset):
+                        yield rule_anchor_trial.job(arm, "direct")
                     yield from rule_product_alone.jobs(center.ARMS)
                     for arm in (*center.ARMS, center.reset):
+                        yield rule_anchor_trial.job(arm, "year")
+                    yield from rule_product_alone.jobs(contrast.ARMS)
+                    for arm in (*contrast.ARMS, contrast.reset):
                         yield rule_anchor_trial.job(arm, "year")
                     yield from rule_product_alone.jobs(mix.ARMS)
                     for arm in (*mix.ARMS, mix.reset):
@@ -258,6 +271,7 @@ def sequence_jobs():
                 *placement.ARMS,
                 *mix.ARMS,
                 *center.ARMS,
+                *contrast.ARMS,
                 *local_repair.ARMS,
                 *choice.ARMS,
                 *rule_anchor_trial.prefix.ARMS,
@@ -279,6 +293,7 @@ def sequence_jobs():
         *rule_anchor_trial.handoff.ARMS,
         *rule_anchor_trial.mix.ARMS,
         *rule_anchor_trial.center.ARMS,
+        *rule_anchor_trial.contrast.ARMS,
         *rule_anchor_trial.stride.ARMS,
         *rule_anchor_trial.trade.ARMS,
     ):
