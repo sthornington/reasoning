@@ -181,7 +181,9 @@ def head_to_head(budget, results):
         ("rule-work-bare", (*r.PROCESS, "rule-balanced")),
         ("rule-remeasure", ("rule-work-bare", "rule-remeasure-flip", "rule-reuse")),
         ("rule-reuse", ("rule-work-bare", "rule-reuse-flip")),
-        ("track-24-gatedone", r.PHYSICAL),
+        ("track-24-gatedone", r.PRODUCT),
+        ("track-24-factorboth", ("track-24-gatedone", *r.FACTORS)),
+        ("track-24-factorclue", ("track-24-factorgate",)),
         (reduced.KEEP, (reduced.PARENT, reduced.REST, reduced.SVD)),
         ("rule-balanced", (reduced.PARENT, "rule-skewed")),
         (

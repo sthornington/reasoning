@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The 2.69B logic edit improved a narrow test on two separate groups of puzzles. On each group, the model preferred the correct name on all four versions of 4 of 12 puzzles. The previous edit managed 2 and 0. This measures preference between two names. Independent answers are the next test.
+
+The [logic comparison](INQUIRY.md#does-practicing-every-assignment-of-names-help) separates reading the instruction from interpreting the clues. It also counts which earlier successes the edit lost.
+
 The 2.39B student made fewer unnecessary searches after it found the evidence. It still gave only two correct answers in 24 checks. The targeted edit and a simpler control produced identical replies on all 24. Neither preserved the starting model’s tool performance.
 
 The [follow-up test](INQUIRY.md#did-the-student-stop-after-finding-the-observation) separates stopping a search from making a correct decision. The [logic experiment](ACTIVATIONS.md#can-teaching-every-name-assignment-repair-the-programmed-logic-gate) tests whether the model can apply the requested rule when the names change.
@@ -372,6 +376,8 @@ At 2.08B, keeping the original down columns also produced zero short searches an
 On the [paired measurement](reports/cognition.md#can-the-next-cut-compensate-for-earlier-quantized-cuts), the same-example method reduced error by 2.44% relative to ignoring earlier errors. The descriptive 95% interval was +0.25% to +4.55%. Against a different example from the same group the reduction was −0.68%, with an interval of −2.01% to +0.72%. This fails the prediction that using the right example would beat both controls. Relative to the earlier joint selection file, the reduction was 12.11%.
 
 All three files missed every one of the short-budget teacher's 47 searches. The [two catalogs](reports/cognition.md#can-the-smaller-physical-files-still-use-tools) allowed 24 tokens per reply. The servers allocated 3,251.2 MiB per file. Batched evaluation of both catalogs took 7.3, 7.9 and 7.3 seconds respectively, summing reported times and excluding loading. These are models before tool-specific edits.
+
+The same-example file also solved five of 56 fresh reasoning pairs. Four were among the 48 pairs solved by the 120B teacher. We are checking the two matched controls separately.
 
 ### Did optimizing channel interactions help at the same size?
 
@@ -1225,6 +1231,24 @@ The conditional gate gave at least one correct instruction pair in ten of twelve
 The [matched controls](ACTIVATIONS.md#does-the-programmed-gate-explain-the-correct-instruction-changes) show that simply overwriting or silencing the same channels cannot explain the correct instruction pairs. The gate for one also changed 186 of the 576 responses when asked for three, even though the intervention was designed for one. This edit fails the joint test of instruction changes, clue changes and whole sets. All observations come from the same twelve puzzle families.
 
 At 768 tokens the [quiet sites and reversed teaching controls](reports/cognition.md#does-changing-the-instruction-change-both-answers-correctly) retained 23 and 20 of the teacher's 92 successes, respectively. The selected adapter retained 29. It outperformed both controls and still missed four more teacher successes than the recipient. Across these three adapters, the largest net losses were on letter problems.
+
+### Does practicing every assignment of names help?
+
+**The improvement repeated on a narrow diagnostic.** We changed who played each role in 36 pairs solved by the 120B teacher. A solver checked all 24 assignments for each pair. The 1,728 prompts still represent only 19 underlying training problems. We [refit the last feed-forward layer](ACTIVATIONS.md#can-teaching-every-name-assignment-repair-the-programmed-logic-gate) on those prompts. Every export uses the same 24 channels in the same 2.69B student. The four reloaded files passed the replay and rollback tests.
+
+Each test problem has two instructions and two versions of the clues. At the first token distinguishing the two competing names, we checked which name scored higher. A complete problem requires all four preferences to be correct. Each panel uses twelve other problems. These are development measurements.
+
+| File | Complete on first panel /12 | Complete on second panel /12 | One true on second /24 | Three true on second /24 |
+|---|---:|---:|---:|---:|
+| Previous gate for one | 2 | 0 | 6 | 22 |
+| Refit instruction alone | 2 | 0 | 8 | 23 |
+| Refit clues alone | 6 | 1 | 15 | 19 |
+| Refit both | 4 | 4 | 18 | 20 |
+| Refit both with displaced labels | 0 | 0 | 1 | 24 |
+
+Changing the clue weights helped more than changing the instruction weights alone in both panels. The combined edit gained three complete problems and lost one on the first panel. On the second it gained four. On individual requests for one true statement it gained twelve correct preferences in that second panel. It lost two preferences on requests for three. The control that assigned the wrong names with the same frequencies still favored the three-statement answer on every variant of eleven problems per panel.
+
+The [diagnostics and free answers](reports/cognition.md#can-balanced-names-separate-the-instruction-from-the-clues) test different skills. A student that prefers the right name to one competitor can still generate a third name or an invalid reply. This edit has the same 1,572,387,744 bytes as the previous file. We need to check complete answers, losses on other skills and transfer to other puzzle structures before using it for compression.
 
 ### When does the student stop looking for evidence?
 

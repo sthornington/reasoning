@@ -29,6 +29,12 @@ FINISH = {
     "efinishcontrol": "8B lookup control",
 }
 WEB = {"earlyweb": "Layer 7 alone", "lateweb": "Layer 25 alone"}
+FACTOR_RULE = {
+    "factorboth": "Refit both factors",
+    "factorgate": "Refit instruction",
+    "factorclue": "Refit clues",
+    "factorwrong": "Displace labels",
+}
 GATED_RULE = {
     "gatedone": "Gate for one",
     "gatedthree": "Gate for three",
@@ -192,6 +198,7 @@ FILES.update(
             | RESTORE_WEB
             | CONTINUE_WEB
             | GATED_RULE
+            | FACTOR_RULE
         ).items()
     }
 )
@@ -221,6 +228,10 @@ def receipt(k):
         import rule_product
 
         return rule_product.DONE
+    if kind in FACTOR_RULE:
+        import rule_factor
+
+        return rule_factor.DONE
     if kind in CONTINUE_WEB:
         import continue_command
 
@@ -672,6 +683,10 @@ def checked(k):
         import rule_product
 
         return rule_product.checked(k)
+    if kind in FACTOR_RULE:
+        import rule_factor
+
+        return rule_factor.checked(k)
     if kind in CONTINUE_WEB:
         import continue_command
 

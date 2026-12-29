@@ -51,7 +51,9 @@ TOKENS = {
     "train": "4072c96011fc169039229f120d8c961b643d79208fc9a7b186126ef9aaf2452e",
     "eval": "39dc0070a6b895e8c8bd71aac7b92a27fb4349a71004d0965b907b0ed9fbcb28",
 }
-PHYSICAL = {f"track-24-{key}": label for key, label in cp.t.GATED_RULE.items()}
+PRODUCT = {f"track-24-{key}": label for key, label in cp.t.GATED_RULE.items()}
+FACTORS = {f"track-24-{key}": label for key, label in cp.t.FACTOR_RULE.items()}
+PHYSICAL = {**PRODUCT, **FACTORS}
 MODELS = {
     "teacher": "120B teacher",
     INTACT: "Intact",

@@ -12,7 +12,7 @@ from width_study import read
 
 s, r, t = f.s, f.r, p.t
 DONE = r.ROOT / "product.json"
-FILES = r.PHYSICAL
+FILES = r.PRODUCT
 ONE, THREE, BOTH, ZERO, REPACK = FILES
 GAIN = 8.0
 DIAGNOSTICS = ("base", "ideal", "gate", "content", "learnt")

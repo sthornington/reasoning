@@ -13,7 +13,7 @@ LABELS = {
     "gate": "Gate supplied",
     "content": "Name direction supplied",
     "learnt": "Fitted product before packing",
-    **r.PHYSICAL,
+    **m.FILES,
 }
 
 

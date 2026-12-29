@@ -76,6 +76,30 @@ class Report(unittest.TestCase):
         }
         rows = list(rep.head_to_head(24, results))
         labels = rep.r.MODELS
+        comparisons = {
+            (labels[edit], labels[control], skill)
+            for edit, controls in {
+                "track-24-factorboth": (
+                    rep.r.BASE,
+                    "track-24-gatedone",
+                    "track-24-factorclue",
+                    "track-24-factorgate",
+                    "track-24-factorwrong",
+                ),
+                "track-24-factorclue": (rep.r.BASE, "track-24-factorgate"),
+            }.items()
+            for control in controls
+            for skill in rep.r.DOMAINS
+        }
+        for k in rep.r.FACTORS:
+            del results[k]
+        earlier = list(rep.head_to_head(24, results))
+        self.assertEqual(len(rows), len(earlier) + len(comparisons))
+        self.assertEqual(
+            {tuple(line.split(" | ")[1:4]) for line in set(rows) - set(earlier)},
+            comparisons,
+        )
+        rows = earlier
         expected = {
             (labels[key], labels[control], skill)
             for key, controls in {

@@ -14096,6 +14096,30 @@ The first two margin columns use the actual requested answer as the positive dir
 | Replication | Remove 24 channels | -4.760 | +4.546 | 1 | 23 | 24 | 0 | 11 | 1 |
 | Replication | Re-encode one block | -4.770 | +4.556 | 1 | 23 | 24 | 0 | 11 | 1 |
 
+### Can balanced names separate the instruction from the clues?
+
+The [four refits](ACTIVATIONS.md#can-teaching-every-name-assignment-repair-the-programmed-logic-gate) use 24 assignments on each of 36 previously verified instruction pairs. Each export has 2,692,905,984 parameters and 1,572,387,744 bytes. We checked that the reloaded files share the intended gate rows, clue rows and output columns. The diagnostics measure preference between two candidates at the first distinguishing token. Whole requires all four preferences. Shortcut means preferring the three-statement winner on every variant.
+
+| Panel | File | One /24 | Three /24 | Whole /12 | Shortcut /12 |
+|---|---|---:|---:|---:|---:|
+| Discovery | Gate for one | 10 | 22 | 2 | 4 |
+| Discovery | Refit both factors | 17 | 21 | 4 | 0 |
+| Discovery | Refit instruction | 10 | 22 | 2 | 4 |
+| Discovery | Refit clues | 18 | 22 | 6 | 0 |
+| Discovery | Displace labels | 1 | 23 | 0 | 11 |
+| Replication | Gate for one | 6 | 22 | 0 | 6 |
+| Replication | Refit both factors | 18 | 20 | 4 | 0 |
+| Replication | Refit instruction | 8 | 23 | 0 | 5 |
+| Replication | Refit clues | 15 | 19 | 1 | 0 |
+| Replication | Displace labels | 1 | 24 | 0 | 11 |
+
+Free generation uses 24 tokens and no candidate restriction. Gains and losses compare the same questions with Gate for one. Pairs require both instructions. Sets also require both clue polarities. Up and Down count the twelve underlying families with more or fewer complete sets across the 24 assignments. The assignments reuse each problem and the earlier results motivated this test.
+
+| File | One /576 | Gain | Loss | Three /576 | Gain | Loss | Pairs /576 | Sets /288 | Up | Down |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Four fitted projections | 1 | 0 | 96 | 430 | 124 | 35 | 0 | 0 | 0 | 1 |
+| Gate for one | 97 | 0 | 0 | 341 | 0 | 0 | 40 | 1 | 0 | 0 |
+
 ### Do the reduced adapters preserve the interaction on other prompts?
 
 At each layer we apply all three rounded projections to the same inputs from the original adapter. The percentage is one minus the squared interaction error divided by the original squared interaction, pooling the 12 families within each task. Zero matches the error from omitting the adapter. Lower and higher count families where the interaction projection has lower or higher error than SVD. These measurements exclude changes at earlier layers.
