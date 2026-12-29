@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+A smaller change inside block 12 recovered 16 reading decisions without losing any earlier readings. On a different year it recovered 12. It still lost some searches the teacher solved. A random control also recovered many readings.
+
+[Which choices survived the smaller edit?](INQUIRY.md#can-a-smaller-edit-protect-search-and-reading-together) · [What did two removals cost in reasoning and games?](INQUIRY.md#what-did-two-removals-cost-in-reasoning-and-games)
+
 Changing one matrix in the four-block reduction consistently suppressed search and improved reading. A different matrix helped search in some settings at a cost to reading. These effects repeated on a second set of records. No version retained all the teacher’s successes.
 
 [Which weight changes caused the trade-off?](INQUIRY.md#which-weight-changes-caused-the-trade-off)
@@ -6719,3 +6723,45 @@ Block 12 produced the largest average search loss on both tests, as predicted. A
 **What changed in the first action?** Starting from the independent fit and switching only block 12, the number of initial tool calls on 120 questions requiring retrieval fell from 90 to zero in the familiar wording and from 101 to five after rewording. The [opening action records](reports/cognition.md#did-the-swaps-change-when-the-model-called-a-tool) support the prediction that the model would search less in both wordings. Switching only block 16 raised unnecessary calls on the 24 supplied readings from six to ten under familiar wording. After rewording the count stayed at 14, missing the prediction of an increase.
 
 With only block 16 switched, the first search total rose from 14 to 25. This file kept 11 of 47 teacher searches while keeping just 11 of 33 teacher readings. The intact rerun kept ten searches and 28 readings. The entire search gain came from one of the two initial catalogs. On the other year the file kept eight of 45 teacher searches and just one of 18 teacher readings. These edits change how often the student acts on missing information. We still need a way to improve that decision without sacrificing the ability to use evidence already in hand.
+
+### What did two removals cost in reasoning and games?
+
+**The first repair improved reasoning pairs and damaged play.** In the wider student we removed original blocks 8 and 19. This saved 6.3% of the file. The independent repair fitted each gap from the intact student’s activations and added no bytes. All models had 768 tokens per question or game turn on the [same development problems](reports/cognition.md#does-reconsidering-each-cut-protect-complete-decisions). A pair requires two correct answers.
+
+| File | Pairs /56 | Teacher pairs kept /48 | Missed | Game wins /12 |
+|---|---:|---:|---:|---:|
+| 120B teacher | 48 | 48 | 0 | 12 |
+| Intact 3.22B | 32 | 30 | 18 | 11 |
+| Two cuts | 21 | 19 | 29 | 6 |
+| Independent repair | 24 | 22 | 26 | 1 |
+
+The repair gained seven teacher pairs and lost four relative to the unrepaired file. It lost all six games the unrepaired file won and won a different game. It retained five of the teacher’s eight evidence pairs, up from two. The intact student retained six. All three student files missed all eight logic pairs.
+
+### Can a smaller edit protect search and reading together?
+
+**The edit recovered reading on both tests. The search result depends on which cases we count.** We started with the four-block reduction that used the sequential correction only in block 16. In block 12 we switched eleven of 33 groups of 256 channels to the sequential correction. All six versions below have 2,807,700,480 stored parameters and occupy 1,624,596,672 bytes. This is 12.6% smaller than the intact file.
+
+To choose the groups, we [used verified teacher actions](reports/cognition.md#can-the-down-projection-distinguish-missing-from-supplied-evidence) and changed the evidence shown for the same question. Centered measures how much a group favors the correct action after subtracting any shift shared across the four evidence states. Loss rewards a higher probability of the correct first token. Reverse takes the lowest centered scores. Random uses one fixed sample. Each exported file reproduced the in-memory intervention on all 288 opening prompts. All original logits returned after rollback.
+
+The first evaluation includes 192 searches and 48 readings with 24 tokens per action. The other year requires success under both wordings on 120 searches and 24 readings. Kept counts the teacher’s successes on the same cases in that mode.
+
+| File | Search | Kept | Read | Kept | Other year search | Kept | Read | Kept |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 47 | 47 | 33 | 33 | 45 | 45 | 18 | 18 |
+| Intact rerun | 29 | 10 | 36 | 28 | 24 | 15 | 11 | 11 |
+| Starting file | 25 | 11 | 11 | 11 | 10 | 8 | 1 | 1 |
+| All 33 groups | 8 | 5 | 27 | 25 | 0 | 0 | 13 | 13 |
+| Centered | 27 | 9 | 27 | 26 | 12 | 9 | 13 | 13 |
+| Loss | 23 | 9 | 23 | 23 | 9 | 8 | 12 | 12 |
+| Reverse | 23 | 12 | 17 | 17 | 9 | 7 | 5 | 5 |
+| Random | 24 | 10 | 23 | 23 | 14 | 9 | 10 | 10 |
+
+**The centered selection failed the retention criterion.** On the first test it [gained five searches and lost three](reports/cognition.md#which-decisions-did-the-centered-groups-recover-or-lose) relative to the starting file. None of the five gains was a teacher success. Two losses were. It gained 16 readings without losing any. On the other year it gained four searches and lost two, including two teacher gains and one teacher loss. It recovered 12 readings without losing any. The random selection shared as many teacher searches as the centered selection on that year and one more on the first test. These results give little support for preferring the centered ranking.
+
+**Three checks explain the limits of this result.**
+
+* On six other exhibits, all files missed every [opening database request](reports/cognition.md#did-the-selected-groups-work-together-after-export). No file got all four evidence states right on a single question. Raising the probability of a command could still leave another token ahead.
+* Across the ten ways to divide the six fitting exhibits into halves, centered selection [shared an average of 3.5 groups](reports/cognition.md#did-independent-halves-of-the-lessons-select-the-same-groups) out of eleven. Independent random selections would share 3.67 on average. Loss selection shared 9.5. That stability alone did not protect complete decisions.
+* Adding all 33 isolated improvements predicted a gain of 0.510 nats in log probability for the teacher’s opening token. The actual change was −0.034. About half the discrepancy came from [converting logits into probabilities](reports/cognition.md#why-can-the-sum-of-the-effects-have-the-wrong-sign). Most of the rest came from interactions that changed the logits themselves.
+
+**The stronger comparison is still open.** The 120B teacher completed 47 searches with direct replies and 188 with deliberation on the same 192 questions. It gained 141 cases and lost none. Its reading score rose from 33 to 48. The [longer-budget comparison](reports/cognition.md#which-searches-survive-when-the-teacher-can-deliberate) scores each file against the corresponding teacher mode. The instruction and token allowance both changed. These tools work against local evidence catalogs. Open-ended internet research remains untested by this experiment.

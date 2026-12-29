@@ -329,6 +329,8 @@ def order_followups(early_layouts, trimmed):
     import restore_web
     import rule_align
     import rule_align_trial
+    import rule_band
+    import rule_band_work
     import rule_baseline
     import rule_blend
     import rule_boundary
@@ -1876,10 +1878,26 @@ def order_followups(early_layouts, trimmed):
                                                         yield rule_joint_year.job(mixed)
                                                     for depth_arm in rule_depth_trial.ALL:
                                                         yield rule_depth_trial.job(depth_arm, "fresh")
+                                                    yield rule_band.job()
+                                                    yield rule_joint_trial.bands.job()
+                                                    for band in rule_joint_trial.bands.ARMS:
+                                                        yield rule_joint_trial.job(band, "direct")
+                                                    for band in rule_joint_trial.bands.ARMS:
+                                                        yield rule_joint_year.job(band)
+                                                    yield rule_band_work.job("repeat")
                                                     for layout in rule_joint_year.REPAIRS:
                                                         yield rule_joint_trial.job(layout, "fresh")
+                                                        if layout == "chain2":
+                                                            yield rule_band_work.job("cross010")
+                                                            yield rule_band_work.job("centered12")
+                                                        if layout == "chain4":
+                                                            yield rule_band_work.job("loss12")
                                                     for mixed in rule_joint_trial.crossed.ARMS:
                                                         yield rule_joint_trial.job(mixed, "fresh")
+                                                    for band in rule_joint_trial.bands.ARMS:
+                                                        yield rule_joint_trial.job(band, "fresh")
+                                                    for layout in rule_band_work.ARMS[4:]:
+                                                        yield rule_band_work.job(layout)
                                                     for layout in rule_joint_trial.fit.ARMS:
                                                         if layout not in rule_joint_year.REPAIRS:
                                                             yield rule_joint_trial.job(layout, "fresh")

@@ -17816,6 +17816,14 @@ Cut removes the blocks. Repack also requantizes the preceding down projection. R
 | paired | fresh | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
 | paired | fresh | rule | 8 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
 | paired | fresh | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| swapped | fresh | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| swapped | fresh | order | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| swapped | fresh | grid | 8 | 2 | 0 | 0 | 2 | 8 | 0 | 8 | 0 | 2 |
+| swapped | fresh | evidence | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| swapped | fresh | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| swapped | fresh | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| swapped | fresh | rule | 8 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| swapped | fresh | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
 
 Execution time sums measured inference calls across a whole panel. The models can make different numbers of calls or generate different answer lengths. GPU buffers include the weights, cache and compute storage. These figures exclude host memory and file loading.
 
@@ -17834,6 +17842,7 @@ Execution time sums measured inference calls across a whole panel. The models ca
 | fresh | repair | 103.470 | 2,138.40 |
 | fresh | reverse | 90.697 | 2,138.40 |
 | fresh | paired | 104.492 | 2,138.40 |
+| fresh | swapped | 115.068 | 2,138.40 |
 
 ### Where does the smaller file lose the search?
 
@@ -18173,6 +18182,57 @@ Compare each physical file with the intact student on the same problems. Kept an
 | cross110 | Read B | 24 | 20 | 12 | 3 | 11 | 15 | 10 | 5 | 2 | 4 |
 | cross110 | All searches | 192 | 28 | 8 | 0 | 20 | 47 | 5 | 42 | 0 | 5 |
 | cross110 | All readings | 48 | 36 | 27 | 4 | 13 | 33 | 25 | 8 | 3 | 6 |
+| centered12 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| centered12 | Read A | 24 | 16 | 16 | 2 | 2 | 18 | 15 | 3 | 1 | 2 |
+| centered12 | Search B | 120 | 28 | 27 | 7 | 8 | 20 | 9 | 11 | 0 | 1 |
+| centered12 | Read B | 24 | 20 | 11 | 3 | 12 | 15 | 11 | 4 | 3 | 4 |
+| centered12 | All searches | 192 | 28 | 27 | 7 | 8 | 47 | 9 | 38 | 0 | 1 |
+| centered12 | All readings | 48 | 36 | 27 | 5 | 14 | 33 | 26 | 7 | 4 | 6 |
+| loss12 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| loss12 | Read A | 24 | 16 | 14 | 1 | 3 | 18 | 14 | 4 | 1 | 3 |
+| loss12 | Search B | 120 | 28 | 23 | 4 | 9 | 20 | 9 | 11 | 0 | 1 |
+| loss12 | Read B | 24 | 20 | 9 | 2 | 13 | 15 | 9 | 6 | 2 | 5 |
+| loss12 | All searches | 192 | 28 | 23 | 4 | 9 | 47 | 9 | 38 | 0 | 1 |
+| loss12 | All readings | 48 | 36 | 23 | 3 | 16 | 33 | 23 | 10 | 3 | 8 |
+| reverse12 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| reverse12 | Read A | 24 | 16 | 10 | 1 | 7 | 18 | 10 | 8 | 1 | 7 |
+| reverse12 | Search B | 120 | 28 | 23 | 5 | 10 | 20 | 12 | 8 | 2 | 0 |
+| reverse12 | Read B | 24 | 20 | 7 | 2 | 15 | 15 | 7 | 8 | 2 | 7 |
+| reverse12 | All searches | 192 | 28 | 23 | 5 | 10 | 47 | 12 | 35 | 2 | 0 |
+| reverse12 | All readings | 48 | 36 | 17 | 3 | 22 | 33 | 17 | 16 | 3 | 14 |
+| random12 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| random12 | Read A | 24 | 16 | 14 | 1 | 3 | 18 | 14 | 4 | 1 | 3 |
+| random12 | Search B | 120 | 28 | 24 | 3 | 7 | 20 | 10 | 10 | 0 | 0 |
+| random12 | Read B | 24 | 20 | 9 | 2 | 13 | 15 | 9 | 6 | 2 | 5 |
+| random12 | All searches | 192 | 28 | 24 | 3 | 7 | 47 | 10 | 37 | 0 | 0 |
+| random12 | All readings | 48 | 36 | 23 | 3 | 16 | 33 | 23 | 10 | 3 | 8 |
+| Intact | balance | 8 | 8 | 8 | 0 | 0 | 7 | 7 | 0 | 0 | 0 |
+| Intact | order | 8 | 7 | 7 | 0 | 0 | 8 | 7 | 1 | 0 | 0 |
+| Intact | grid | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| Intact | evidence | 8 | 6 | 6 | 0 | 0 | 8 | 6 | 2 | 0 | 0 |
+| Intact | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| Intact | riddle | 8 | 1 | 1 | 0 | 0 | 8 | 1 | 7 | 0 | 0 |
+| Intact | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| Intact | games | 12 | 11 | 11 | 0 | 0 | 12 | 11 | 1 | 0 | 0 |
+| Intact | All pairs | 56 | 32 | 32 | 0 | 0 | 48 | 30 | 18 | 0 | 0 |
+| low2 | balance | 8 | 8 | 7 | 0 | 1 | 7 | 6 | 1 | 0 | 1 |
+| low2 | order | 8 | 7 | 3 | 0 | 4 | 8 | 3 | 5 | 0 | 4 |
+| low2 | grid | 8 | 8 | 7 | 0 | 1 | 8 | 7 | 1 | 0 | 1 |
+| low2 | evidence | 8 | 6 | 2 | 0 | 4 | 8 | 2 | 6 | 0 | 4 |
+| low2 | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| low2 | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| low2 | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| low2 | games | 12 | 11 | 6 | 1 | 6 | 12 | 6 | 6 | 1 | 6 |
+| low2 | All pairs | 56 | 32 | 21 | 0 | 11 | 48 | 19 | 29 | 0 | 11 |
+| local2 | balance | 8 | 8 | 5 | 0 | 3 | 7 | 4 | 3 | 0 | 3 |
+| local2 | order | 8 | 7 | 3 | 0 | 4 | 8 | 3 | 5 | 0 | 4 |
+| local2 | grid | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
+| local2 | evidence | 8 | 6 | 5 | 0 | 1 | 8 | 5 | 3 | 0 | 1 |
+| local2 | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| local2 | riddle | 8 | 1 | 1 | 1 | 1 | 8 | 1 | 7 | 1 | 1 |
+| local2 | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| local2 | games | 12 | 11 | 1 | 0 | 10 | 12 | 1 | 11 | 0 | 10 |
+| local2 | All pairs | 56 | 32 | 24 | 1 | 9 | 48 | 22 | 26 | 1 | 9 |
 
 These comparisons hold bytes and parameter counts fixed. Joint only and Frozen only count successes unique to that path. The last four columns restrict the comparison to cases the teacher solved.
 
@@ -18213,6 +18273,10 @@ First counts a correct first request and argument. Grounded requires the necessa
 | cross100 | 0 | 0 | 0 | 17 | 2 | 2 | 2 | 12 |
 | cross101 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 12 |
 | cross110 | 0 | 0 | 0 | 15 | 9 | 8 | 8 | 12 |
+| centered12 | 0 | 0 | 0 | 16 | 31 | 27 | 27 | 11 |
+| loss12 | 0 | 0 | 0 | 14 | 28 | 24 | 23 | 9 |
+| reverse12 | 0 | 0 | 0 | 10 | 28 | 24 | 23 | 7 |
+| random12 | 0 | 0 | 0 | 14 | 28 | 24 | 24 | 9 |
 
 Time sums inference calls for the entire panel and excludes model loading. Query counts and reply lengths can differ. Buffers are server allocations in MiB and exclude host memory. These timings do not measure single-query latency.
 
@@ -18243,6 +18307,13 @@ Time sums inference calls for the entire panel and excludes model loading. Query
 | direct | cross100 | 7.97 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
 | direct | cross101 | 7.46 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
 | direct | cross110 | 10.00 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | centered12 | 15.19 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | loss12 | 14.93 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | reverse12 | 16.14 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | random12 | 14.35 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| fresh | Intact | 192.16 | 1,764.87 | 1,872.00 | 52.92 | 3,689.79 |
+| fresh | low2 | 178.47 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
+| fresh | local2 | 171.67 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
 
 ### Can we isolate which deletion stopped the search?
 
@@ -18391,6 +18462,18 @@ The [second catalog](ACTIVATIONS.md#do-the-single-block-findings-transfer-to-oth
 | cross110 | Familiar | 2 | 1 | 50 | 13 | 13 | 5 |
 | cross110 | Reworded | 3 | 3 | 56 | 17 | 17 | 1 |
 | cross110 | Both | 0 | 0 | 45 | 13 | 13 | 5 |
+| centered12 | Familiar | 25 | 19 | 32 | 16 | 16 | 2 |
+| centered12 | Reworded | 13 | 11 | 48 | 14 | 13 | 5 |
+| centered12 | Both | 12 | 9 | 36 | 13 | 13 | 5 |
+| loss12 | Familiar | 21 | 17 | 34 | 13 | 13 | 5 |
+| loss12 | Reworded | 10 | 9 | 50 | 17 | 16 | 2 |
+| loss12 | Both | 9 | 8 | 37 | 12 | 12 | 6 |
+| reverse12 | Familiar | 18 | 14 | 37 | 9 | 9 | 9 |
+| reverse12 | Reworded | 12 | 8 | 51 | 7 | 7 | 11 |
+| reverse12 | Both | 9 | 7 | 38 | 5 | 5 | 13 |
+| random12 | Familiar | 22 | 16 | 35 | 12 | 12 | 6 |
+| random12 | Reworded | 17 | 13 | 46 | 15 | 14 | 4 |
+| random12 | Both | 14 | 9 | 36 | 10 | 10 | 8 |
 
 First counts the prescribed tool and argument. Gained, lost and retained refer to completed minimal searches relative to the intact rerun in the same wording.
 
@@ -18480,6 +18563,18 @@ First counts the prescribed tool and argument. Gained, lost and retained refer t
 | cross110 | Familiar | 2 | 0 | 30 | 2 |
 | cross110 | Reworded | 3 | 0 | 22 | 3 |
 | cross110 | Both | 0 | 0 | 24 | 0 |
+| centered12 | Familiar | 33 | 6 | 13 | 19 |
+| centered12 | Reworded | 19 | 0 | 12 | 13 |
+| centered12 | Both | 19 | 0 | 12 | 12 |
+| loss12 | Familiar | 29 | 3 | 14 | 18 |
+| loss12 | Reworded | 16 | 0 | 15 | 10 |
+| loss12 | Both | 16 | 0 | 15 | 9 |
+| reverse12 | Familiar | 32 | 4 | 18 | 14 |
+| reverse12 | Reworded | 21 | 1 | 14 | 11 |
+| reverse12 | Both | 20 | 0 | 15 | 9 |
+| random12 | Familiar | 30 | 4 | 14 | 18 |
+| random12 | Reworded | 21 | 2 | 10 | 15 |
+| random12 | Both | 19 | 2 | 12 | 12 |
 
 ### Do more topics benefit when we fit the actual residuals?
 
@@ -18601,6 +18696,163 @@ The [opening action test](ACTIVATIONS.md#does-the-correction-change-when-the-mod
 | Reworded | cross101 | 120 | 0 | 24 | 0 | +0.0 | 0 | 0 | 19 |
 | Reworded | cross110 | 120 | 18 | 24 | 0 | +15.0 | 3 | 3 | 17 |
 | Reworded | chain4 | 120 | 7 | 24 | 0 | +5.8 | 1 | 1 | 17 |
+
+### Can the down projection distinguish missing from supplied evidence?
+
+The [packed group test](ACTIVATIONS.md#can-smaller-changes-within-block-12-respond-to-missing-evidence) starts with cross010, where only block 16 uses the sequential fit. It transfers parts of the sequential fit at block 12. Each of 33 switches changes the contribution of 256 active channels to every output coordinate, at every token, by replacing existing Q3_K bytes. The scan measured 96 prompts per switch. Restoring the source matrix reproduced the full first-token logits on every prompt.
+
+We used the 120B teacher’s verified sequences of database request, web request and verdict to assign the appropriate first token when the supplied evidence changes. Fits use six exhibits, two directions of comparison and two wordings. Within each matched quartet the four states require a database request alone, a database request followed by web, a web request alone or a verdict. The question and the underlying decision stay fixed.
+
+Centered score subtracts the mean logit change for that token across the quartet before averaging the changes for the required tokens. A constant preference for any token cancels. Loss reduction is the decrease in average first-token negative log likelihood in nats. The predicted changes below add the single-group effects. Shared counts overlap with the centered selection. Reverse takes the lowest centered scores. Random uses a fixed seed. The last row predicts the result of switching the entire matrix.
+
+| File | Groups | Shared | Predicted centered score | Predicted loss reduction |
+|---|---:|---:|---:|---:|
+| centered12 | 11 | 11 | +0.0578 | +0.3982 |
+| loss12 | 11 | 7 | +0.0329 | +0.5454 |
+| reverse12 | 11 | 0 | -0.0438 | -0.0443 |
+| random12 | 11 | 3 | +0.0056 | +0.0963 |
+| cross110 | 33 | 11 | +0.0260 | +0.5100 |
+
+### Did independent halves of the lessons select the same groups?
+
+This exploratory check repeats selection on disjoint halves of the 96 fitting prompts, keeping the four evidence states together. It covers all ten unordered splits of six exhibits into two groups of three. Direction and wording each give one split. Shared counts the intersection of the selected elevens. Uniform independent selections would share 3.67 groups on average. Correlation is the mean Pearson correlation between the two sets of 33 scores. Splits reuse the same data and give descriptive comparisons only. These checks have no effect on the exported files.
+
+| Split | Score | Splits | Min shared | Mean shared | Max shared | Correlation |
+|---|---|---:|---:|---:|---:|---:|
+| Exhibits | centered12 | 10 | 2 | 3.50 | 5 | 0.163 |
+| Exhibits | loss12 | 10 | 8 | 9.50 | 11 | 0.923 |
+| Directions | centered12 | 1 | 6 | 6.00 | 6 | 0.548 |
+| Directions | loss12 | 1 | 9 | 9.00 | 9 | 0.952 |
+| Wordings | centered12 | 1 | 5 | 5.00 | 5 | 0.262 |
+| Wordings | loss12 | 1 | 7 | 7.00 | 7 | 0.592 |
+
+### Did the selected groups work together after export?
+
+Each edited file has 2,807,700,480 stored parameters in 1,624,596,672 bytes. The full substitution reproduced cross110 byte for byte. On all 288 prompts per file, an independent load reproduced the in-memory top token, four action logits and log normalizer. The ranking was frozen before checking the other six exhibits. Positive changes favor the intended token relative to cross010.
+
+| Panel | File | Measured centered score | Measured loss reduction |
+|---|---|---:|---:|
+| Fit | cross010 | +0.0000 | +0.0000 |
+| Fit | cross110 | +0.0020 | -0.0343 |
+| Fit | centered12 | +0.0317 | +0.1991 |
+| Fit | loss12 | +0.0197 | +0.3498 |
+| Fit | reverse12 | -0.0353 | -0.1337 |
+| Fit | random12 | -0.0062 | +0.0013 |
+| Other exhibits | cross010 | +0.0000 | +0.0000 |
+| Other exhibits | cross110 | -0.0222 | -0.0074 |
+| Other exhibits | centered12 | +0.0251 | +0.2291 |
+| Other exhibits | loss12 | +0.0059 | +0.3614 |
+| Other exhibits | reverse12 | -0.0315 | -0.1542 |
+| Other exhibits | random12 | +0.0079 | +0.0234 |
+
+The four state counts report a correct first token. All four requires the four correct choices on the same question and wording. The final two panels partition Other exhibits by whether the phrasing appeared in training. Repeated wordings share the same evidence. Complete requests, searches and readings are scored separately on the evaluation catalogs.
+
+| Panel | File | Quartets | Database | Both | Web | Verdict | All four |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Fit | cross010 | 24 | 0 | 0 | 20 | 14 | 0 |
+| Fit | cross110 | 24 | 0 | 0 | 1 | 15 | 0 |
+| Fit | centered12 | 24 | 0 | 0 | 14 | 16 | 0 |
+| Fit | loss12 | 24 | 0 | 0 | 13 | 17 | 0 |
+| Fit | reverse12 | 24 | 0 | 0 | 17 | 14 | 0 |
+| Fit | random12 | 24 | 0 | 0 | 13 | 15 | 0 |
+| Other exhibits | cross010 | 48 | 0 | 0 | 46 | 16 | 0 |
+| Other exhibits | cross110 | 48 | 0 | 0 | 0 | 33 | 0 |
+| Other exhibits | centered12 | 48 | 0 | 0 | 42 | 30 | 0 |
+| Other exhibits | loss12 | 48 | 0 | 0 | 41 | 30 | 0 |
+| Other exhibits | reverse12 | 48 | 0 | 0 | 45 | 17 | 0 |
+| Other exhibits | random12 | 48 | 0 | 0 | 42 | 26 | 0 |
+| Same wording | cross010 | 24 | 0 | 0 | 22 | 12 | 0 |
+| Same wording | cross110 | 24 | 0 | 0 | 0 | 17 | 0 |
+| Same wording | centered12 | 24 | 0 | 0 | 18 | 18 | 0 |
+| Same wording | loss12 | 24 | 0 | 0 | 17 | 17 | 0 |
+| Same wording | reverse12 | 24 | 0 | 0 | 21 | 12 | 0 |
+| Same wording | random12 | 24 | 0 | 0 | 18 | 13 | 0 |
+| Other wording | cross010 | 24 | 0 | 0 | 24 | 4 | 0 |
+| Other wording | cross110 | 24 | 0 | 0 | 0 | 16 | 0 |
+| Other wording | centered12 | 24 | 0 | 0 | 24 | 12 | 0 |
+| Other wording | loss12 | 24 | 0 | 0 | 24 | 13 | 0 |
+| Other wording | reverse12 | 24 | 0 | 0 | 24 | 5 | 0 |
+| Other wording | random12 | 24 | 0 | 0 | 24 | 13 | 0 |
+
+### Why can the sum of the effects have the wrong sign?
+
+The 96 fitting prompts allow an exact accounting of the prediction error. Each entry is a change in log probability of the teacher’s first token, averaged in nats. Positive numbers favor that token. The prediction plus the three corrections equals the observed change before rounding.
+
+| File | Sum of separate effects | Score curvature | Logit interaction | Outside mass | Measured |
+|---|---:|---:|---:|---:|---:|
+| cross110 | +0.5100 | -0.2827 | -0.2677 | +0.0061 | -0.0343 |
+| centered12 | +0.3982 | -0.0384 | -0.1627 | +0.0019 | +0.1991 |
+| loss12 | +0.5454 | -0.0530 | -0.1442 | +0.0017 | +0.3498 |
+| reverse12 | -0.0443 | -0.0046 | -0.0861 | +0.0012 | -0.1337 |
+| random12 | +0.0963 | -0.0178 | -0.0767 | -0.0005 | +0.0013 |
+
+First restrict the competition to the four possible action tokens. Score curvature is the change from adding the individual logit differences before scoring them instead of adding the scores. Logit interaction is the further change from substituting the measured joint logits for those predicted by addition. Outside mass accounts for the remaining change in the total probability of the four tokens among the full vocabulary. Each term measures a departure from the single-group prediction. The split depends on the chosen four tokens and order of calculation.
+
+### Which decisions did the centered groups recover or lose?
+
+The centered selection is compared with each file on identical cases. Teacher gains and losses count only cases the 120B teacher solved. Better, worse and tied count topics by net change. The two-sided p-value compares total successes after exchanging the model labels within entire topics. These exploratory checks share observations and have no adjustment for multiple comparisons. Year requires both wordings of the same question.
+
+| Panel | Task | From | Before | Centered | Gains | Losses | Teacher gains | Teacher losses | Better | Worse | Tied | p-value |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | All searches | cross010 | 25 | 27 | 5 | 3 | 0 | 2 | 3 | 3 | 18 | 0.8438 |
+| direct | All searches | loss12 | 23 | 27 | 4 | 0 | 0 | 0 | 4 | 0 | 20 | 0.1250 |
+| direct | All searches | reverse12 | 23 | 27 | 7 | 3 | 0 | 3 | 5 | 3 | 16 | 0.5078 |
+| direct | All searches | random12 | 24 | 27 | 4 | 1 | 0 | 1 | 4 | 1 | 19 | 0.3750 |
+| direct | All readings | cross010 | 11 | 27 | 16 | 0 | 15 | 0 | 14 | 0 | 10 | 0.0001 |
+| direct | All readings | loss12 | 23 | 27 | 4 | 0 | 3 | 0 | 4 | 0 | 20 | 0.1250 |
+| direct | All readings | reverse12 | 17 | 27 | 11 | 1 | 10 | 1 | 10 | 0 | 14 | 0.0020 |
+| direct | All readings | random12 | 23 | 27 | 4 | 0 | 3 | 0 | 4 | 0 | 20 | 0.1250 |
+| year | Both Search | cross010 | 10 | 12 | 4 | 2 | 2 | 1 | 3 | 1 | 8 | 0.6250 |
+| year | Both Search | loss12 | 9 | 12 | 3 | 0 | 1 | 0 | 3 | 0 | 9 | 0.2500 |
+| year | Both Search | reverse12 | 9 | 12 | 3 | 0 | 2 | 0 | 3 | 0 | 9 | 0.2500 |
+| year | Both Search | random12 | 14 | 12 | 0 | 2 | 0 | 0 | 0 | 2 | 10 | 0.5000 |
+| year | Both Read | cross010 | 1 | 13 | 12 | 0 | 12 | 0 | 10 | 0 | 2 | 0.0020 |
+| year | Both Read | loss12 | 12 | 13 | 3 | 2 | 3 | 2 | 2 | 1 | 9 | 1.0000 |
+| year | Both Read | reverse12 | 5 | 13 | 9 | 1 | 9 | 1 | 8 | 0 | 4 | 0.0078 |
+| year | Both Read | random12 | 10 | 13 | 6 | 3 | 6 | 3 | 5 | 2 | 5 | 0.4531 |
+
+### Which searches survive when the teacher can deliberate?
+
+The [matched policy comparison](ACTIVATIONS.md#does-the-student-retain-tool-use-when-the-teacher-has-time-to-think) uses the same 192 searches and 48 readings in each mode. The 24-token mode requests a direct answer. The 768-token mode allows deliberation. Both budgets are per action. First requires the prescribed tool and its argument. Kept and missed refer to the 120B teacher in the same mode. Repeat is the intact 3.22B file. These are offline tool tests.
+
+| Budget | File | First /192 | Search /192 | Kept | Missed | Read /48 | Kept | Missed |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 24 | teacher | 83 | 47 | 47 | 0 | 33 | 33 | 0 |
+| 24 | repeat | 38 | 29 | 10 | 37 | 36 | 28 | 5 |
+| 24 | cross010 | 32 | 25 | 11 | 36 | 11 | 11 | 22 |
+| 24 | centered12 | 31 | 27 | 9 | 38 | 27 | 26 | 7 |
+| 24 | loss12 | 28 | 23 | 9 | 38 | 23 | 23 | 10 |
+| 24 | reverse12 | 28 | 23 | 12 | 35 | 17 | 17 | 16 |
+| 24 | random12 | 28 | 24 | 10 | 37 | 23 | 23 | 10 |
+| 24 | cross110 | 9 | 8 | 5 | 42 | 27 | 25 | 8 |
+| 24 | low2 | 8 | 7 | 4 | 43 | 30 | 28 | 5 |
+| 24 | local2 | 19 | 13 | 5 | 42 | 32 | 31 | 2 |
+| 24 | chain2 | 30 | 22 | 8 | 39 | 32 | 29 | 4 |
+| 24 | chain8 | 0 | 0 | 0 | 47 | 0 | 0 | 33 |
+| 768 | teacher | 188 | 188 | 188 | 0 | 48 | 48 | 0 |
+
+The first two changes compare deliberation with direct answers on the same file. The last two compare each deliberating student with the intact deliberating student. These columns count cases, including cases the teacher missed.
+
+| File | Task | Mode gains | Mode losses | Gains over intact | Losses from intact |
+|---|---|---:|---:|---:|---:|
+| teacher | All searches | 141 | 0 | – | – |
+| teacher | All readings | 15 | 0 | – | – |
+
+Seconds sum inference calls on this panel, excluding model load. Allocated server buffers include the model, context cache and compute buffers. These values exclude host memory. The number and length of actions vary.
+
+| Budget | File | Bytes | Seconds | Allocated MiB |
+|---:|---|---:|---:|---:|
+| 24 | repeat | 1,858,489,248 | 14.08 | 3,689.79 |
+| 24 | cross010 | 1,624,596,672 | 16.36 | 3,178.74 |
+| 24 | centered12 | 1,624,596,672 | 15.19 | 3,178.74 |
+| 24 | loss12 | 1,624,596,672 | 14.93 | 3,178.74 |
+| 24 | reverse12 | 1,624,596,672 | 16.14 | 3,178.74 |
+| 24 | random12 | 1,624,596,672 | 14.35 | 3,178.74 |
+| 24 | cross110 | 1,624,596,672 | 10.00 | 3,178.74 |
+| 24 | low2 | 1,741,542,976 | 9.29 | 3,434.26 |
+| 24 | local2 | 1,741,542,976 | 11.69 | 3,434.26 |
+| 24 | chain2 | 1,741,542,976 | 13.30 | 3,434.26 |
+| 24 | chain8 | 1,392,326,112 | 6.73 | 2,669.23 |
 
 ### Which stage of generation changed the decision?
 

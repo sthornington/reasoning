@@ -3,6 +3,7 @@
 import math
 import sys
 
+import rule_band_fit as bands
 import rule_bridge_general as b
 import rule_chain_fit as chain
 import rule_chain_mix as crossed
@@ -21,6 +22,8 @@ TASKS = ("direct", "fresh")
 
 
 def study(arm):
+    if arm in bands.ARMS:
+        return bands
     if arm in crossed.ARMS:
         return crossed
     if arm in chain.ARMS:

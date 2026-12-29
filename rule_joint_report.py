@@ -1,5 +1,7 @@
 """Compare joint decisions with a fixed ranking and verify deployed behavior."""
 
+import rule_band_report
+import rule_band_work
 import rule_joint_replay as replay
 import rule_joint_trial as trial
 import rule_joint_year as year
@@ -269,12 +271,17 @@ def report():
         lines.extend(sequential(files))
         if trial.crossed.DONE.exists():
             files.update(trial.crossed.checked())
+        if trial.bands.DONE.exists():
+            files.update(trial.bands.checked())
         lines.extend(behavior(files))
         lines.extend(isolated(files))
         lines.extend(components(files))
         lines.extend(year.report())
         lines.extend(contrasts(files))
         lines.extend(crossings(files))
+        lines.extend(rule_band_report.report())
+        lines.extend(rule_band_report.comparisons(files))
+        lines.extend(rule_band_work.report(files))
     return lines
 
 
@@ -541,27 +548,27 @@ def sequential(files):
     ]
 
 
-def families(task):
+def families(task, reading=False):
     if task == "direct":
         groups = {}
         for part, questions in (
-            ("Search A", trial.c.g.t.task.panel()),
-            ("Search B", trial.c.g.panel()),
+            ("Read A" if reading else "Search A", trial.c.g.t.task.panel()),
+            ("Read B" if reading else "Search B", trial.c.g.panel()),
         ):
             for q in questions:
-                if q["need"] != "read":
+                if (q["need"] == "read") == reading:
                     name = q["name"]
                     groups.setdefault((part, name), set()).add(
                         (part, (name, q["condition"], q["above"]))
                     )
-        expected = 192
+        expected = 48 if reading else 192
     elif task == "year":
         groups = {}
         for q in year.other.season.panel(year.other.season.b.load(), "first"):
-            if q["need"] != "read":
+            if (q["need"] == "read") == reading:
                 name = q["name"]
                 groups.setdefault(name, set()).add((name, q["condition"], q["above"]))
-        expected = 120
+        expected = 24 if reading else 120
     else:
         raise ValueError("Unexpected panel")
     if sum(map(len, groups.values())) != expected or len(groups) != (
