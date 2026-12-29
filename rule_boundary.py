@@ -151,7 +151,7 @@ def parse(text, examples, arms=ARMS):
                 for _ in range(BATCH):
                     kind, n, total = next(lines).split()
                     data["work"].append([kind, int(n), int(total)])
-            if arm != "empty":
+            if arm not in ("empty", "now"):
                 limits = [test.d.allowance(*x) for x in data["work"][-BATCH:]]
             if next(lines) != arm:
                 raise ValueError("Wrong intervention")
@@ -200,7 +200,7 @@ def validate(data, n=144, arms=ARMS):
         for i, (score, first, length) in enumerate(
             zip(v["scores"], v["starts"], v["lengths"], strict=True)
         ):
-            cap = 24 if k == "empty" else test.d.allowance(*data["work"][i])
+            cap = 24 if k in ("empty", "now") else test.d.allowance(*data["work"][i])
             if (
                 score not in test.t.e.KINDS
                 or first not in (0, 1)

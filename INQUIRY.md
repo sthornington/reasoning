@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+On fresh puzzles a 159,844-byte adapter raised the 2.39B student from 10 to 22 of 72 pairs after work. With immediate answers the score rose from 12 to 25. The new method lost six earlier successes after work and seven in the immediate comparison. All puzzles use one logic generator.
+
+[What repeated with the local adapter?](INQUIRY.md#what-repeated-with-the-local-adapter) · [Which prediction failed?](INQUIRY.md#did-the-recovery-prediction-hold) · [Can we protect tool requests?](INQUIRY.md#when-should-the-adapter-stay-off)
+
 The 2.39B student solved 27 of 72 logic pairs when we supplied a learned clue signal and restored the gate from before work. Its original score was six. The 120B teacher solved 59. The intervention kept 23 of those successes and lost two that Project had solved. It uses saved activations on a familiar panel.
 
 [What changed in the actual answers?](INQUIRY.md#did-the-clue-signal-reach-the-answer) · [Did the earlier static edit repeat?](INQUIRY.md#did-protecting-the-gate-help-on-a-fresh-panel)
@@ -6334,3 +6338,44 @@ We then [supplied these signals](reports/cognition.md#does-the-token-signal-chan
 | Block 5 doubled with earlier gate | 27 | 23 | 2 | 23 | 17 |
 
 At the original scale, the gain on teacher successes had a grouped p-value of 0.1094. At double strength with the earlier gate, nine groups improved and three tied, giving p = 0.0039 before adjusting for multiple comparisons. We chose block 5 after seeing the internal rankings and tried multiple variants on these puzzles. A [fresh replication](ACTIVATIONS.md#can-a-local-two-head-adapter-reproduce-the-clue-effect) will recompute the signal from the current question. The results above use saved prompt activations and a separate pass before work. They establish no reduction in model size.
+
+### Did the recovery prediction hold?
+
+**No.** Five of six gains on the fifth panel came from pairs Project could solve immediately. We predicted that more than half of the gains would be recoveries again. On the [fresh sixth panel](reports/cognition.md#which-sixth-gains-were-already-within-reach), only one of the five new pairs met that definition. Protected and Project solved exactly the same seven pairs immediately under the extended instruction. The four other gains came on pairs the original model missed both immediately and after work.
+
+The timing result also differed from the permanent edit. Using Matched only on the first answer token after working with Project raised the total from seven to twelve, gaining five and losing none. Matched throughout gained three and lost three. Only three groups improved with the timed intervention. The other nine tied and the two-sided grouped p-value was 0.25.
+
+### What repeated with the local adapter?
+
+**The live adapter computed its clue signal from each new question.** The [native decoder](reports/cognition.md#can-the-student-use-the-clue-signal-on-a-new-prompt) received no other questions as donors, no saved activations and no teacher replies. On the fifth panel the largest absolute difference from the earlier scores was below 0.000002. The complete answer count remained 27 pairs. This was a replay check.
+
+The seventh panel used twelve fresh groups from the same puzzle family. We froze the weights before generating answers. Each “New” pair below was wrong in both original conditions. The immediate comparison uses the same extended instruction and a 24-token answer limit. The after-work comparison allows 768 tokens, with extra passes to read the clues and restore the earlier gate.
+
+| Matched comparison | Original /72 | Adapter /72 | Gained | Lost | New |
+|---|---:|---:|---:|---:|---:|
+| Fifth immediate | 15 | 24 | 16 | 7 | 16 |
+| Fifth after work | 6 | 27 | 23 | 2 | 18 |
+| Seventh immediate | 12 | 25 | 20 | 7 | 17 |
+| Seventh after work | 10 | 22 | 18 | 6 | 14 |
+
+For the seventh panel after work, restoring only the earlier gate gave twelve pairs. Supplying only the new clue signal gave 19. Combining the two gave 22. Reversing the signal with the same gate gave zero. Seven groups improved with the combined change, two worsened and three tied. The grouped p-value was 0.1094. The comparison on teacher successes is separate. All 22 pairs solved after work were also among the 25 solved by the immediate adapter. On this panel, extra work lost three complete successes and added none.
+
+The adapter stores 39,936 coefficients, one scale and 24 row indices. Total weight storage rose from 1,413,442,464 to 1,413,602,308 bytes. For the 144 new questions, the unmodified run took 84.5 seconds and the adapted run took 94.8, summing measured phases without loading. Both used the same 4,104 MiB of GPU buffers. The extra projection runs on the CPU. The reported GPU figure excludes host memory. This result improves a skill at a small additional storage cost. It has not reduced the base model.
+
+### When should the adapter stay off?
+
+**Two bounds fitted only on training activations recovered every lost tool request in this check.** We measured how much the twelve learned name signals varied as the model read a prompt. The [conditional decoder](reports/cognition.md#does-the-activation-range-protect-other-tasks) used the adapter only inside the range seen on 256 training prompts. Every generated token matched the selected original or adapted reply. The two limits add 16 bytes at double precision. Every prompt still incurs the cost of the projection.
+
+| Immediate task | Cases | Base | Always on | Conditional | Conditional gains | Conditional losses |
+|---|---:|---:|---:|---:|---:|---:|
+| Extended logic pairs | 216 | 33 | 71 | 58 | 32 | 7 |
+| Brief logic pairs | 216 | 28 | 29 | 28 | 3 | 3 |
+| Other logic questions | 48 | 22 | 22 | 22 | 1 | 1 |
+| Riddles | 48 | 0 | 0 | 0 | 0 | 0 |
+| Evidence verdicts | 12 | 8 | 6 | 8 | 0 | 0 |
+| Tool requests | 24 | 15 | 6 | 15 | 0 | 0 |
+| Other decisions | 24 | 5 | 8 | 5 | 0 | 0 |
+
+The [unfiltered intervention](reports/cognition.md#what-does-the-unfiltered-adapter-cost-on-other-questions) gained 51 extended pairs and lost 13. The conditional version retained 32 of those gains and cut the losses to seven. It acted on 225 of 432 extended questions, 59 of 432 brief questions, ten of the other logic questions and none of the remaining controls. It gave up the improvements on other decisions too. These are 24-token command tests. Whether the model can complete more searches or make better research decisions remains open.
+
+These are reused test panels. For a matched baseline we separated reading the prompt from processing the answer boundary in every condition. This alone changed correctness on three extended pairs and one brief pair relative to the previous combined prompt run. That changed the earlier baselines of 34 and 27 to 33 and 28.

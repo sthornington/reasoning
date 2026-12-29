@@ -350,6 +350,8 @@ def order_followups(early_layouts, trimmed):
     import rule_direct
     import rule_duration
     import rule_end
+    import rule_energy
+    import rule_energy_trial
     import rule_factor
     import rule_fifth
     import rule_fit
@@ -374,6 +376,7 @@ def order_followups(early_layouts, trimmed):
     import rule_repair
     import rule_reuse
     import rule_rewrite
+    import rule_seventh
     import rule_shield
     import rule_shield_capture
     import rule_shield_inputs
@@ -382,6 +385,9 @@ def order_followups(early_layouts, trimmed):
     import rule_sixth
     import rule_split
     import rule_stage
+    import rule_stream
+    import rule_stream_guard
+    import rule_stream_pack
     import rule_strength
     import rule_structure
     import rule_subset
@@ -1807,8 +1813,16 @@ def order_followups(early_layouts, trimmed):
                                                         yield rule_sixth.job(sixth_file)
                                                     for sixth_file in rule_sixth.STATIC:
                                                         yield rule_recovery.job(sixth_file)
+                                                    yield rule_seventh.job("inputs")
+                                                    yield rule_stream_pack.job()
+                                                    for stream_panel in rule_stream.PANELS:
+                                                        yield rule_stream.job(stream_panel)
+                                                    yield rule_stream_guard.job()
+                                                    yield rule_energy.job()
+                                                    yield rule_energy_trial.job()
                                                     for sixth_file in (*rule_sixth.SWAP, "teacher"):
                                                         yield rule_sixth.job(sixth_file)
+                                                    yield rule_seventh.job("teacher")
                                                     yield rule_clue_fit.job()
                                                     for clue_task in ("Fifth","tools","logic"):
                                                         for clue_file in rule_clue_fit.METHODS:

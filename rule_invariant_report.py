@@ -230,6 +230,7 @@ def report():
     import rule_shield_report
     import rule_signed
     import rule_stage
+    import rule_stream_report
     import rule_strength_report
     import rule_time_gate_report
     import rule_tool_gate_report
@@ -288,6 +289,8 @@ def report():
         *rule_readout_report.report(),
         *rule_clue_report.report(),
         *rule_covary_report.report(),
+        *rule_stream_report.report(),
+        *rule_stream_report.immediate(),
         *rule_stage.report(),
         *rule_pool.report(),
     ]

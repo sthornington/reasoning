@@ -17163,6 +17163,26 @@ The [sixth panel](ACTIVATIONS.md#does-the-timing-effect-repeat-across-new-logic-
 | protected | 61 | 9 | 5 | 9 | 5 | 3 | – | – | – | – | – | 144 | 83.31 | 4,104.47 |
 | unprotected | 60 | 10 | 7 | 8 | 3 | 2 | – | – | – | – | – | 144 | 85.08 | 4,104.47 |
 | opposite | 53 | 6 | 10 | 2 | 1 | 6 | – | – | – | – | – | 144 | 83.92 | 4,104.47 |
+| first-matched | 67 | 10 | 0 | 12 | 5 | 0 | – | – | – | – | – | 144 | 84.58 | 4,104.47 |
+
+### Which Sixth gains were already within reach?
+
+The [recovery test](ACTIVATIONS.md#did-the-edit-recover-answers-the-student-already-gave) compares each standalone file with Project on the same pairs. Immediate uses 24 tokens. Work uses 768 tokens and the extended instruction throughout. Each prompt section uses the same Work results. Only the extended instruction keeps the prefix identical up to the start of work. Teacher rows restrict both budgets to the pairs the 120B teacher solved with 768 tokens.
+
+Immediate gains and losses compare immediate replies. The last four columns split gains and losses after work according to whether Project solved the pair immediately. A recovered pair was correct immediately in Project, wrong in Project after work and correct after work in the edited file. Other gains were wrong on both Project attempts with that prompt comparison. They do not establish a new reasoning skill.
+
+| Prompt | File | Subset | Pairs | Immediate | Gained | Lost | Work | Recovered | Other gains | Lost from immediate successes | Other losses |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| extended | project | All | 72 | 7 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
+| extended | matched | All | 72 | 11 | 5 | 1 | 7 | 1 | 2 | 2 | 1 |
+| extended | protected | All | 72 | 7 | 0 | 0 | 9 | 1 | 4 | 1 | 2 |
+| extended | unprotected | All | 72 | 7 | 0 | 0 | 8 | 1 | 2 | 0 | 2 |
+| extended | opposite | All | 72 | 10 | 4 | 1 | 2 | 1 | 0 | 3 | 3 |
+| brief | project | All | 72 | 11 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
+| brief | matched | All | 72 | 8 | 2 | 5 | 7 | 2 | 1 | 1 | 2 |
+| brief | protected | All | 72 | 12 | 1 | 0 | 9 | 3 | 2 | 0 | 3 |
+| brief | unprotected | All | 72 | 12 | 1 | 0 | 8 | 2 | 1 | 0 | 2 |
+| brief | opposite | All | 72 | 11 | 1 | 1 | 2 | 0 | 1 | 2 | 4 |
 
 ### Which people can the model identify in its final layer?
 
@@ -17300,6 +17320,106 @@ Gains and losses compare with After. The final eight columns restrict the compar
 | double | 74 | 21 | 17 | 2 | 18 | 41 | 15 | 2 | 8 | 1 | 3 | 0.0234 |
 | early | 77 | 23 | 19 | 2 | 19 | 40 | 16 | 2 | 8 | 1 | 3 | 0.0234 |
 | early-double | 80 | 27 | 23 | 2 | 23 | 36 | 20 | 2 | 9 | 0 | 3 | 0.0039 |
+
+### Can the student use the clue signal on a new prompt?
+
+The [frozen adapter](ACTIVATIONS.md#can-a-local-two-head-adapter-reproduce-the-clue-effect) reads the current prompt at block 5. It adds 39,937 float32 numbers including a scale and 24 integer row indices. Its 159,844 bytes bring the total to 1,413,602,308 bytes and 2,386,237,441 numerical parameters. These sizes exclude the runtime. No stored activations, answer labels, matched prompts or teacher responses enter the decoder. Each unmodified run must reproduce its original tokens after the swaps. Fifth checks the earlier diagnostic. Seventh uses disjoint sets of people.
+
+Empty gives an immediate answer. Now uses the learned signal immediately. After lets Project work. Gate restores only its pre-work gate at the first answer token. Double uses only the learned clue signal at scale twenty. Early-double combines them. Reverse negates the signal with the same earlier gate. Changes compare with After. New counts gains on pairs the student missed both immediately and after work. The final six columns use the 120B teacher at 768 tokens and appear once its independent run completes.
+
+| Panel | Method | Answers /144 | Pairs /72 | Gains | Losses | New | Teacher | Kept | Missed | Teacher gains | Teacher losses | New teacher gains |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fifth | empty | 65 | 15 | 9 | 0 | 0 | 59 | 12 | 47 | 7 | 0 | 0 |
+| Fifth | now | 76 | 24 | 20 | 2 | 16 | 59 | 20 | 39 | 17 | 2 | 15 |
+| Fifth | after | 43 | 6 | 0 | 0 | 0 | 59 | 5 | 54 | 0 | 0 | 0 |
+| Fifth | gate | 53 | 13 | 7 | 0 | 1 | 59 | 11 | 48 | 6 | 0 | 1 |
+| Fifth | double | 74 | 21 | 17 | 2 | 15 | 59 | 18 | 41 | 15 | 2 | 14 |
+| Fifth | early-double | 80 | 27 | 23 | 2 | 18 | 59 | 23 | 36 | 20 | 2 | 17 |
+| Fifth | reverse | 26 | 0 | 0 | 6 | 0 | 59 | 0 | 59 | 0 | 5 | 0 |
+| Seventh | empty | 70 | 12 | 8 | 6 | 0 | – | – | – | – | – | – |
+| Seventh | now | 89 | 25 | 21 | 6 | 17 | – | – | – | – | – | – |
+| Seventh | after | 61 | 10 | 0 | 0 | 0 | – | – | – | – | – | – |
+| Seventh | gate | 65 | 12 | 4 | 2 | 1 | – | – | – | – | – | – |
+| Seventh | double | 75 | 19 | 14 | 5 | 13 | – | – | – | – | – | – |
+| Seventh | early-double | 86 | 22 | 18 | 6 | 14 | – | – | – | – | – | – |
+| Seventh | reverse | 18 | 0 | 0 | 10 | 0 | – | – | – | – | – | – |
+
+The two-sided grouped test exchanges labels within each of twelve sets of related puzzles. It counts all 4,096 assignments. The primary test is Early-double against After on the seventh panel’s teacher successes. Other comparisons are exploratory.
+
+| Panel | Method | Subset | Gains | Losses | Better | Worse | Tied | Grouped p |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Fifth | now | All | 20 | 2 | 8 | 1 | 3 | 0.0195 |
+| Fifth | now | Teacher | 17 | 2 | 8 | 1 | 3 | 0.0273 |
+| Fifth | gate | All | 7 | 0 | 4 | 0 | 8 | 0.1250 |
+| Fifth | gate | Teacher | 6 | 0 | 4 | 0 | 8 | 0.1250 |
+| Fifth | double | All | 17 | 2 | 9 | 1 | 2 | 0.0117 |
+| Fifth | double | Teacher | 15 | 2 | 8 | 1 | 3 | 0.0234 |
+| Fifth | early-double | All | 23 | 2 | 9 | 0 | 3 | 0.0039 |
+| Fifth | early-double | Teacher | 20 | 2 | 9 | 0 | 3 | 0.0039 |
+| Fifth | reverse | All | 0 | 6 | 0 | 6 | 6 | 0.0312 |
+| Fifth | reverse | Teacher | 0 | 5 | 0 | 5 | 7 | 0.0625 |
+| Seventh | now | All | 21 | 6 | 8 | 2 | 2 | 0.0703 |
+| Seventh | gate | All | 4 | 2 | 3 | 1 | 8 | 0.6250 |
+| Seventh | double | All | 14 | 5 | 7 | 2 | 3 | 0.1797 |
+| Seventh | early-double | All | 18 | 6 | 7 | 2 | 3 | 0.1094 |
+| Seventh | reverse | All | 0 | 10 | 0 | 6 | 6 | 0.0312 |
+
+Seconds for 144 questions on the GB10, excluding model loading. Read is a separate prompt pass and CPU projection. Before includes prompt processing and the entire immediate reply used to capture the gate. Now times a second answer on that cache. Work includes a fresh prompt pass. Base and Edited are the two final answers after work. Totals sum measured phases and omit diagnostic comparisons. The edited total includes Read and Before. The model has 768 tokens for its main response, with extra computation outside that budget. GPU buffers exclude host memory. Error is the largest absolute difference between the live signal and saved scores on Fifth only.
+
+| Panel | Read | Before | Now | Work | Base | Edited | Base total | Edited total | GPU MiB | Error |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fifth | 6.336 | 3.863 | 0.423 | 83.540 | 0.487 | 0.514 | 84.027 | 94.252 | 4,104.47 | 0.0000019 |
+| Seventh | 6.325 | 3.949 | 0.376 | 84.015 | 0.503 | 0.517 | 84.518 | 94.806 | 4,104.47 | – |
+
+### What does the unfiltered adapter cost on other questions?
+
+Apply the same [immediate signal](ACTIVATIONS.md#does-the-live-clue-adapter-preserve-other-answers) without a task selector. Old uses a single prefill. Base separates the closing tokens into a second call. Changed counts cases whose correctness differs across those baselines. Measure all gains and losses against Base, keeping the timing identical. Reverse changes the sign of the same learned scores. All prompt types allow 24 reply tokens. These are short individual decisions about requests and evidence. They do not measure complete searches.
+
+| Test | Signal | Cases | Old | Base | Changed | Solved | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Brief pairs | adapter | 216 | 27 | 28 | 1 | 29 | 22 | 21 |
+| Brief answers | adapter | 432 | 181 | 180 | 3 | 147 | 52 | 85 |
+| Extended pairs | adapter | 216 | 34 | 33 | 3 | 71 | 51 | 13 |
+| Extended answers | adapter | 432 | 189 | 189 | 6 | 236 | 101 | 54 |
+| logic | adapter | 48 | 22 | 22 | 0 | 22 | 8 | 8 |
+| riddle | adapter | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Verdict | adapter | 12 | 8 | 8 | 0 | 6 | 0 | 2 |
+| Requests | adapter | 24 | 15 | 15 | 0 | 6 | 0 | 9 |
+| Other | adapter | 24 | 5 | 5 | 0 | 8 | 6 | 3 |
+| Brief pairs | reverse | 216 | 27 | 28 | 1 | 12 | 8 | 24 |
+| Brief answers | reverse | 432 | 181 | 180 | 3 | 113 | 36 | 103 |
+| Extended pairs | reverse | 216 | 34 | 33 | 3 | 0 | 0 | 33 |
+| Extended answers | reverse | 432 | 189 | 189 | 6 | 74 | 16 | 131 |
+| logic | reverse | 48 | 22 | 22 | 0 | 12 | 3 | 13 |
+| riddle | reverse | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Verdict | reverse | 12 | 8 | 8 | 0 | 6 | 0 | 2 |
+| Requests | reverse | 24 | 15 | 15 | 0 | 6 | 1 | 10 |
+| Other | reverse | 24 | 5 | 5 | 0 | 1 | 0 | 4 |
+| Brief pairs | conditional | 216 | 27 | 28 | 1 | 28 | 3 | 3 |
+| Brief answers | conditional | 432 | 181 | 180 | 3 | 173 | 5 | 12 |
+| Extended pairs | conditional | 216 | 34 | 33 | 3 | 58 | 32 | 7 |
+| Extended answers | conditional | 432 | 189 | 189 | 6 | 221 | 56 | 24 |
+| logic | conditional | 48 | 22 | 22 | 0 | 22 | 1 | 1 |
+| riddle | conditional | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Verdict | conditional | 12 | 8 | 8 | 0 | 8 | 0 | 0 |
+| Requests | conditional | 24 | 15 | 15 | 0 | 15 | 0 | 0 |
+| Other | conditional | 24 | 5 | 5 | 0 | 5 | 0 | 0 |
+
+### Does the activation range protect other tasks?
+
+The [conditional test](ACTIVATIONS.md#can-the-value-projections-identify-where-an-edit-applies) uses the same weights and two bounds. It accepts the adapter when the sum of squared deviations from the twelve column means falls between 11.6687 and 11.9071. These limits were set on the 256 training prompts. Every generated token must agree with the selected unfiltered or original reply. The adapter must still compute the projections before deciding whether to act.
+
+Active counts individual prompts. Gains counts complete pairs gained over Base by the unfiltered adapter. Survived counts those same gains retained by the conditional run. Mixed counts new pair successes that neither fixed method achieved.
+
+| Task | Prompts | Active | Gains | Survived | Mixed |
+|---|---:|---:|---:|---:|---:|
+| Brief | 432 | 59 | 22 | 3 | 0 |
+| Extended | 432 | 225 | 51 | 32 | 0 |
+| logic | 48 | 10 | – | – | – |
+| riddle | 48 | 0 | – | – | – |
+| Verdict | 12 | 0 | – | – | – |
+| Requests | 24 | 0 | – | – | – |
+| Other | 24 | 0 | – | – | – |
 
 ### Which stage of generation changed the decision?
 
