@@ -3,6 +3,7 @@
 import sys
 
 import rule_product_files as f
+import rule_product_trade as trade
 from binding_portable import checksum
 from inquiry import write
 from skills_probe import digest
@@ -15,26 +16,30 @@ LIMIT = 8
 
 
 def marker(name):
-    if name not in ROLES:
+    if name not in (*ROLES, *trade.ARMS):
         raise ValueError("Unknown product probe")
-    return f.ROOT / ("complete-" + name + ".json")
+    return study(name).ROOT / ("complete-" + name + ".json")
 
 
-def jobs():
+def study(name):
+    return trade if name in trade.ARMS else f
+
+
+def jobs(roles=ROLES):
     import rule_anchor_trial as t
     from campaign import Work
 
-    for name in ROLES:
+    for name in roles:
         yield Work(
             "rule-product-digits-" + name,
             marker(name),
             (*t.job(name, "direct").command[:-3], "rule_product_digits.py", name),
-            (f.DONE,),
+            (study(name).DONE,),
         )
 
 
 def config(name):
-    files = f.records()["files"]
+    files = study(name).records()["files"]
     if name in ex.ROLES:
         plan = ex.config(name, "draft")
     else:
@@ -102,7 +107,10 @@ def run(name):
     cfg = config(name)
     raw = restore_inputs(read(f.INPUTS))
     file = marker(name)
-    paths = ex.files(name) if name in ex.ROLES else (f.model(name), f.path(name))
+    parent = study(name)
+    paths = (
+        ex.files(name) if name in ex.ROLES else (parent.model(name), parent.path(name))
+    )
     data = {}
     n = ex.live.BATCH
     with ex.steps.server(*paths, file.with_suffix(".log"), cfg) as engine:

@@ -16,7 +16,8 @@ from width_study import read
 
 q = d.q
 ROOT = d.f.ROOT / "alone"
-ARMS = (s.TEACHER, *d.ROLES, *stride.ARMS)
+FIRST = (s.TEACHER, *d.ROLES, *stride.ARMS)
+ARMS = (*FIRST, *d.trade.ARMS)
 PARTS = ("replay", "new", "wording")
 COUNT = 32
 SEED = 391765
@@ -79,11 +80,11 @@ def marker(arm):
     return ROOT / (arm + ".json")
 
 
-def jobs():
+def jobs(roles=ARMS):
     from campaign import Work
 
-    for arm in ARMS:
-        need = [d.f.DONE]
+    for arm in roles:
+        need = [d.study(arm).DONE]
         if arm == s.TEACHER:
             launch = (".local/research-tools/bin/python", "-u")
         else:
@@ -99,8 +100,8 @@ def jobs():
 
 
 def paths(arm):
-    if arm in d.f.ARMS:
-        return d.f.model(arm), d.f.path(arm)
+    if arm in d.study(arm).ARMS:
+        return d.study(arm).model(arm), d.study(arm).path(arm)
     return stride.cpu.files(arm)
 
 

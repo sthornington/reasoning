@@ -22744,6 +22744,184 @@ This extra check on the deployed files requires both products to be completed co
 | grow-high | grow-low | 19 | 15 | 5 | 1 |
 | grow-low | shield | 15 | 15 | 1 | 1 |
 
+### Can the model multiply without a supplied digit?
+
+The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a-supplied-digit) gives only the question. Replay reuses the checked products. New uses disjoint factor pairs and Wording repeats the new set with a paraphrase. Both wordings requires all four answers per pair. Direct allows 24 tokens with model-specific answer formatting. The 120B teacher also has a 768-token deliberating run. Kept, missed and added refer to each teacher setting separately.
+
+| File | Mode | Test | Total | Solved | Kept direct | Missed direct | Added direct | Kept deliberating | Missed deliberating | Added deliberating |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | direct | replay | 64 | 64 | 64 | 0 | 0 | 64 | 0 | 0 |
+| teacher | direct | replay pairs | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| teacher | direct | new | 64 | 64 | 64 | 0 | 0 | 64 | 0 | 0 |
+| teacher | direct | new pairs | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| teacher | direct | wording | 64 | 64 | 64 | 0 | 0 | 64 | 0 | 0 |
+| teacher | direct | wording pairs | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| teacher | direct | both wordings | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| teacher | deliberating | replay | 64 | 64 | 64 | 0 | 0 | 64 | 0 | 0 |
+| teacher | deliberating | replay pairs | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| teacher | deliberating | new | 64 | 64 | 64 | 0 | 0 | 64 | 0 | 0 |
+| teacher | deliberating | new pairs | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| teacher | deliberating | wording | 64 | 64 | 64 | 0 | 0 | 64 | 0 | 0 |
+| teacher | deliberating | wording pairs | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| teacher | deliberating | both wordings | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| during | direct | replay | 64 | 64 | 64 | 0 | 0 | 64 | 0 | 0 |
+| during | direct | replay pairs | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| during | direct | new | 64 | 63 | 63 | 1 | 0 | 63 | 1 | 0 |
+| during | direct | new pairs | 32 | 31 | 31 | 1 | 0 | 31 | 1 | 0 |
+| during | direct | wording | 64 | 62 | 62 | 2 | 0 | 62 | 2 | 0 |
+| during | direct | wording pairs | 32 | 30 | 30 | 2 | 0 | 30 | 2 | 0 |
+| during | direct | both wordings | 32 | 30 | 30 | 2 | 0 | 30 | 2 | 0 |
+| shield | direct | replay | 64 | 42 | 42 | 22 | 0 | 42 | 22 | 0 |
+| shield | direct | replay pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| shield | direct | new | 64 | 40 | 40 | 24 | 0 | 40 | 24 | 0 |
+| shield | direct | new pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| shield | direct | wording | 64 | 39 | 39 | 25 | 0 | 39 | 25 | 0 |
+| shield | direct | wording pairs | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
+| shield | direct | both wordings | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| product-high | direct | replay | 64 | 43 | 43 | 21 | 0 | 43 | 21 | 0 |
+| product-high | direct | replay pairs | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| product-high | direct | new | 64 | 44 | 44 | 20 | 0 | 44 | 20 | 0 |
+| product-high | direct | new pairs | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| product-high | direct | wording | 64 | 51 | 51 | 13 | 0 | 51 | 13 | 0 |
+| product-high | direct | wording pairs | 32 | 21 | 21 | 11 | 0 | 21 | 11 | 0 |
+| product-high | direct | both wordings | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| product-low | direct | replay | 64 | 42 | 42 | 22 | 0 | 42 | 22 | 0 |
+| product-low | direct | replay pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| product-low | direct | new | 64 | 41 | 41 | 23 | 0 | 41 | 23 | 0 |
+| product-low | direct | new pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| product-low | direct | wording | 64 | 43 | 43 | 21 | 0 | 43 | 21 | 0 |
+| product-low | direct | wording pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| product-low | direct | both wordings | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| grow-high | direct | replay | 64 | 49 | 49 | 15 | 0 | 49 | 15 | 0 |
+| grow-high | direct | replay pairs | 32 | 21 | 21 | 11 | 0 | 21 | 11 | 0 |
+| grow-high | direct | new | 64 | 46 | 46 | 18 | 0 | 46 | 18 | 0 |
+| grow-high | direct | new pairs | 32 | 19 | 19 | 13 | 0 | 19 | 13 | 0 |
+| grow-high | direct | wording | 64 | 49 | 49 | 15 | 0 | 49 | 15 | 0 |
+| grow-high | direct | wording pairs | 32 | 20 | 20 | 12 | 0 | 20 | 12 | 0 |
+| grow-high | direct | both wordings | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| grow-low | direct | replay | 64 | 48 | 48 | 16 | 0 | 48 | 16 | 0 |
+| grow-low | direct | replay pairs | 32 | 19 | 19 | 13 | 0 | 19 | 13 | 0 |
+| grow-low | direct | new | 64 | 45 | 45 | 19 | 0 | 45 | 19 | 0 |
+| grow-low | direct | new pairs | 32 | 18 | 18 | 14 | 0 | 18 | 14 | 0 |
+| grow-low | direct | wording | 64 | 44 | 44 | 20 | 0 | 44 | 20 | 0 |
+| grow-low | direct | wording pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| grow-low | direct | both wordings | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| eighth-own | direct | replay | 64 | 41 | 41 | 23 | 0 | 41 | 23 | 0 |
+| eighth-own | direct | replay pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| eighth-own | direct | new | 64 | 41 | 41 | 23 | 0 | 41 | 23 | 0 |
+| eighth-own | direct | new pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| eighth-own | direct | wording | 64 | 43 | 43 | 21 | 0 | 43 | 21 | 0 |
+| eighth-own | direct | wording pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| eighth-own | direct | both wordings | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
+| eighth-source | direct | replay | 64 | 42 | 42 | 22 | 0 | 42 | 22 | 0 |
+| eighth-source | direct | replay pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| eighth-source | direct | new | 64 | 41 | 41 | 23 | 0 | 41 | 23 | 0 |
+| eighth-source | direct | new pairs | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| eighth-source | direct | wording | 64 | 40 | 40 | 24 | 0 | 40 | 24 | 0 |
+| eighth-source | direct | wording pairs | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
+| eighth-source | direct | both wordings | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
+| eighth-permuted | direct | replay | 64 | 42 | 42 | 22 | 0 | 42 | 22 | 0 |
+| eighth-permuted | direct | replay pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| eighth-permuted | direct | new | 64 | 41 | 41 | 23 | 0 | 41 | 23 | 0 |
+| eighth-permuted | direct | new pairs | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| eighth-permuted | direct | wording | 64 | 39 | 39 | 25 | 0 | 39 | 25 | 0 |
+| eighth-permuted | direct | wording pairs | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
+| eighth-permuted | direct | both wordings | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+
+The following comparisons use the same short allowance on both sides. Gains and losses refer to the first file relative to the second.
+
+| File | Reference | Test | Gained | Lost | Shared successes |
+|---|---|---|---:|---:|---:|
+| product-high | shield | replay | 6 | 5 | 37 |
+| product-high | shield | replay pairs | 1 | 2 | 15 |
+| product-high | shield | new | 10 | 6 | 34 |
+| product-high | shield | new pairs | 4 | 3 | 12 |
+| product-high | shield | wording | 13 | 1 | 38 |
+| product-high | shield | wording pairs | 7 | 0 | 14 |
+| product-high | shield | both wordings | 6 | 2 | 10 |
+| product-high | product-low | replay | 5 | 4 | 38 |
+| product-high | product-low | replay pairs | 2 | 3 | 14 |
+| product-high | product-low | new | 6 | 3 | 38 |
+| product-high | product-low | new pairs | 2 | 1 | 14 |
+| product-high | product-low | wording | 11 | 3 | 40 |
+| product-high | product-low | wording pairs | 6 | 2 | 15 |
+| product-high | product-low | both wordings | 4 | 1 | 12 |
+| grow-high | shield | replay | 8 | 1 | 41 |
+| grow-high | shield | replay pairs | 4 | 0 | 17 |
+| grow-high | shield | new | 11 | 5 | 35 |
+| grow-high | shield | new pairs | 6 | 2 | 13 |
+| grow-high | shield | wording | 11 | 1 | 38 |
+| grow-high | shield | wording pairs | 6 | 0 | 14 |
+| grow-high | shield | both wordings | 4 | 0 | 12 |
+| grow-high | grow-low | replay | 4 | 3 | 45 |
+| grow-high | grow-low | replay pairs | 3 | 1 | 18 |
+| grow-high | grow-low | new | 8 | 7 | 38 |
+| grow-high | grow-low | new pairs | 4 | 3 | 15 |
+| grow-high | grow-low | wording | 8 | 3 | 41 |
+| grow-high | grow-low | wording pairs | 4 | 1 | 16 |
+| grow-high | grow-low | both wordings | 3 | 2 | 13 |
+| product-high | grow-high | replay | 1 | 7 | 42 |
+| product-high | grow-high | replay pairs | 0 | 5 | 16 |
+| product-high | grow-high | new | 4 | 6 | 40 |
+| product-high | grow-high | new pairs | 3 | 6 | 13 |
+| product-high | grow-high | wording | 5 | 3 | 46 |
+| product-high | grow-high | wording pairs | 3 | 2 | 18 |
+| product-high | grow-high | both wordings | 5 | 5 | 11 |
+| eighth-own | shield | replay | 2 | 3 | 39 |
+| eighth-own | shield | replay pairs | 1 | 1 | 16 |
+| eighth-own | shield | new | 2 | 1 | 39 |
+| eighth-own | shield | new pairs | 1 | 1 | 14 |
+| eighth-own | shield | wording | 5 | 1 | 38 |
+| eighth-own | shield | wording pairs | 3 | 0 | 14 |
+| eighth-own | shield | both wordings | 2 | 0 | 12 |
+| eighth-own | eighth-permuted | replay | 2 | 3 | 39 |
+| eighth-own | eighth-permuted | replay pairs | 1 | 1 | 16 |
+| eighth-own | eighth-permuted | new | 2 | 2 | 39 |
+| eighth-own | eighth-permuted | new pairs | 1 | 2 | 14 |
+| eighth-own | eighth-permuted | wording | 5 | 1 | 38 |
+| eighth-own | eighth-permuted | wording pairs | 3 | 0 | 14 |
+| eighth-own | eighth-permuted | both wordings | 2 | 1 | 12 |
+| eighth-own | eighth-source | replay | 2 | 3 | 39 |
+| eighth-own | eighth-source | replay pairs | 1 | 1 | 16 |
+| eighth-own | eighth-source | new | 2 | 2 | 39 |
+| eighth-own | eighth-source | new pairs | 1 | 2 | 14 |
+| eighth-own | eighth-source | wording | 4 | 1 | 39 |
+| eighth-own | eighth-source | wording pairs | 3 | 0 | 14 |
+| eighth-own | eighth-source | both wordings | 1 | 1 | 13 |
+
+The following diagnostic aligns identical operands and wording. Work supplies the expression and its hundreds digit in the work field and scores the next two digits and boundary. Alone asks for a finished integer from the question. The work field, length limit and completion criterion also change. A difference cannot be attributed solely to the first digit.
+
+| File | Test | Cases | Both | Work only | Alone only | Neither |
+|---|---|---:|---:|---:|---:|---:|
+| during | replay | 64 | 64 | 0 | 0 | 0 |
+| during | replay pairs | 32 | 32 | 0 | 0 | 0 |
+| shield | replay | 64 | 37 | 0 | 5 | 22 |
+| shield | replay pairs | 32 | 15 | 0 | 2 | 15 |
+| product-high | replay | 64 | 38 | 1 | 5 | 20 |
+| product-high | replay pairs | 32 | 13 | 1 | 3 | 15 |
+| product-low | replay | 64 | 36 | 1 | 6 | 21 |
+| product-low | replay pairs | 32 | 14 | 0 | 3 | 15 |
+| grow-high | replay | 64 | 43 | 2 | 6 | 13 |
+| grow-high | replay pairs | 32 | 18 | 1 | 3 | 10 |
+| grow-low | replay | 64 | 41 | 1 | 7 | 15 |
+| grow-low | replay pairs | 32 | 15 | 0 | 4 | 13 |
+
+Seconds include request preparation and inference for all 192 questions after loading. Student buffers are reported allocations. The teacher uses a different engine.
+
+| File | Mode | Tokens | Cutoffs | Seconds | MiB |
+|---|---|---:|---:|---:|---:|
+| teacher | direct | 960 | 0 | 11.93 | — |
+| teacher | deliberating | 9292 | 0 | 80.47 | — |
+| during | direct | 960 | 0 | 4.84 | 3,691.20 |
+| shield | direct | 961 | 0 | 4.79 | 3,437.12 |
+| product-high | direct | 962 | 0 | 5.13 | 3,440.92 |
+| product-low | direct | 961 | 0 | 4.73 | 3,440.92 |
+| grow-high | direct | 963 | 0 | 4.79 | 3,484.02 |
+| grow-low | direct | 961 | 0 | 4.95 | 3,484.02 |
+| eighth-own | direct | 961 | 0 | 4.94 | 3,437.12 |
+| eighth-source | direct | 961 | 0 | 4.71 | 3,437.12 |
+| eighth-permuted | direct | 961 | 0 | 4.87 | 3,437.12 |
+
 ### What changes the opening tool request?
 
 Each row pairs 24 decisions by topic and threshold direction at 24 tokens per action. For No card and Given card, A has no measurement and B adds an unrelated one. The required first request stays the same, database without the card and web with it. For Add card, neither side has a measurement. B provides the card, so the required request switches from database to web. Direct uses two different catalogs. Year tests two wordings on the same topics.

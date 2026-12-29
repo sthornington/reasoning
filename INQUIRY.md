@@ -7779,6 +7779,29 @@ The larger high copy kept all 15 of Shield's successes across both phrasings and
 
 The [unaided comparison](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a-supplied-digit) uses new operand pairs, two phrasings and the 120B teacher as the reference. A supplied first digit can conceal difficulty starting a calculation.
 
+### What survived without a supplied digit?
+
+We asked the [same models to calculate unaided](reports/cognition.md#can-the-model-multiply-without-a-supplied-digit). The new questions use 32 pairs of products with a single change to an operand. The two results have the same hundreds digit. We showed no intermediate step or answer digit. To pass a pair the model must produce four correct integers, both products under two phrasings. Each model had 24 tokens per answer. The 120B teacher also solved everything with thinking and 768 tokens.
+
+| File | Wording 1 /64 | Wording 2 /64 | All four answers /32 | Teacher pairs lost /32 |
+|---|---:|---:|---:|---:|
+| 120B teacher | 64 | 64 | 32 | 0 |
+| During before narrowing | 63 | 62 | 30 | 2 |
+| Shield | 40 | 39 | 12 | 20 |
+| Restore high and trim elsewhere | 44 | 51 | 16 | 16 |
+| Restore low and trim elsewhere | 41 | 43 | 13 | 19 |
+| Restore high and allow growth | 46 | 49 | 16 | 16 |
+| Restore low and allow growth | 45 | 44 | 15 | 17 |
+| One eighth on Shield's work | 41 | 43 | 14 | 18 |
+| One eighth on During's work | 41 | 40 | 14 | 18 |
+| One eighth on shuffled channels | 41 | 39 | 13 | 19 |
+
+**The smaller high copy recovered four pairs on net.** It gained six and lost two relative to Shield. It gained four and lost one relative to the low copy at exactly the same size. The larger high copy also passed 16, gaining four and losing none against Shield. The two high copies shared only eleven successes and each solved five that the other missed. Equal totals conceal changes in what the model can do.
+
+The evidence for the site selection is still weak. Under an exploratory paired sign test, four gains and one loss against the size-matched control give a two-sided probability of 0.375 under equal win chances. This assumes independent pairs. Some pairs share factors. The teacher gap remains large and the test covers only short multiplication. The edits learned from the two sources of work also tied on this measure despite their clear difference in next-token divergence.
+
+On the earlier 32 check pairs with the same operands and one wording, the smaller high copy passed 14 with the first digit supplied and 16 unaided. Thirteen passed in both settings. The work field, answer format, token limit and scoring rule change too. Success in a partial calculation cannot stand in for generating an answer from the question. The [next intervention](ACTIVATIONS.md#can-groups-inside-layer-23-trade-places-at-the-same-size) tests which groups can trade places within layer 23 without changing the rest of the network.
+
 ### Why did an irrelevant measurement help?
 
 A local database card identifies which month to look up. When both the card and the measurement were missing, Free, Shield and Shuffle all went straight to the web on all 48 searches. Giving Shield a measurement from the wrong month restored 45 correct database requests and 27 complete searches. The question, other cards and required actions stayed fixed. With the correct card already present, adding an irrelevant measurement instead reduced correct first requests from 22 to eight out of 24.

@@ -12,6 +12,7 @@ import rule_keep_turns as keep
 import rule_narrow_card as card
 import rule_prefix_edit as prefix
 import rule_product_files as product
+import rule_product_trade as trade
 import rule_rank_sort as rank
 import rule_recover_holdout as holdout
 import rule_recover_trial as prior
@@ -31,6 +32,7 @@ CARD_RESET = "card-restored"
 KEEP_RESET = "turns-restored"
 PREFIX_RESET = "prefix-restored"
 PRODUCT_RESET = "product-restored"
+TRADE_RESET = "trade-restored"
 STRIDE_RESET = "stride-restored"
 NARROW_RESETS = (
     NARROW_RESET,
@@ -38,9 +40,11 @@ NARROW_RESETS = (
     KEEP_RESET,
     PREFIX_RESET,
     PRODUCT_RESET,
+    TRADE_RESET,
     STRIDE_RESET,
 )
-WIDTH_STUDIES = (narrow, card, keep, prefix, product, stride)
+PACKED_STUDIES = (product, trade)
+WIDTH_STUDIES = (narrow, card, keep, prefix, *PACKED_STUDIES, stride)
 TURN_RESET = "turn-restored"
 ARMS = anchor.ARMS
 PANELS = (*prior.PANELS, "locked")
@@ -65,6 +69,8 @@ def family(arm):
         return prefix, PREFIX_RESET
     if arm in (*product.ARMS, PRODUCT_RESET):
         return product, PRODUCT_RESET
+    if arm in (*trade.ARMS, TRADE_RESET):
+        return trade, TRADE_RESET
     if arm in (*stride.ARMS, STRIDE_RESET):
         return stride, STRIDE_RESET
     if arm in (*turn.ARMS, TURN_RESET):
@@ -145,7 +151,9 @@ def jobs():
 def config(arm, panel):
     marker(arm, panel)
     experiment, reset = family(arm)
-    records = product.records() if experiment == product else experiment.checked()
+    records = (
+        experiment.records() if experiment in PACKED_STUDIES else experiment.checked()
+    )
     prev = read(reference(panel))
     if panel == "locked":
         holdout.checked(holdout.INTACT)
@@ -174,7 +182,7 @@ def config(arm, panel):
             cfg["widths"] = [narrow.cut.WIDTH] * len(narrow.LAYERS)
         if arm not in ("bare", reset):
             cfg["adapter"] = records["files"][arm]["sha256"]
-            if experiment == product:
+            if experiment in PACKED_STUDIES:
                 rec = records["files"][arm]
                 cfg["model"] = rec["model"]
                 if "widths" in cfg:
@@ -231,8 +239,8 @@ def run(arm, panel):
         if experiment in WIDTH_STUDIES
         else anchor.m.layer_trial.file_info(anchor.MODEL)[0]
     )
-    if experiment == product and arm != reset:
-        model = product.model(arm)
+    if experiment in PACKED_STUDIES and arm != reset:
+        model = experiment.model(arm)
     edit = None if arm in (reset, "bare") else experiment.path(arm)
     if checksum(model) != cfg["model"]:
         raise ValueError("Changed base")

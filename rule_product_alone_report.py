@@ -4,6 +4,47 @@ import rule_product_alone as a
 from followups import row
 
 
+def with_work(scores):
+    rows = []
+    for arm in (*a.d.ROLES, *a.d.trade.ARMS):
+        if arm not in scores or not a.d.marker(arm).exists():
+            continue
+        result = a.d.checked(arm)["check"]
+        flags = a.read(a.d.marker(arm))["data"]["check"]
+        completed = {i for i, (_, ok) in enumerate(flags) if ok}
+        pairs = {j for j in range(a.COUNT) if {j * 2, j * 2 + 1} <= completed}
+        if [len(completed), len(pairs)] != result[1:] or a.pairs()[0] != tuple(
+            a.q.examples()[a.q.N :]
+        ):
+            raise ValueError("Unmatched products")
+        for task, total, work in (
+            ("replay", 64, completed),
+            ("replay pairs", 32, pairs),
+        ):
+            alone = scores[arm][task]
+            rows.append(
+                row(
+                    arm,
+                    task,
+                    total,
+                    len(work & alone),
+                    len(work - alone),
+                    len(alone - work),
+                    total - len(work | alone),
+                )
+            )
+    if not rows:
+        return []
+    return [
+        "The following diagnostic aligns identical operands and wording. Work supplies the expression and its hundreds digit in the work field and scores the next two digits and boundary. Alone asks for a finished integer from the question. The work field, length limit and completion criterion also change. A difference cannot be attributed solely to the first digit.",
+        "",
+        "| File | Test | Cases | Both | Work only | Alone only | Neither |",
+        "|---|---|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def report():
     if not a.marker(a.s.TEACHER).exists():
         return []
@@ -56,6 +97,7 @@ def report():
         ("eighth-own", "shield"),
         ("eighth-own", "eighth-permuted"),
         ("eighth-own", "eighth-source"),
+        *((name, ref) for name, refs in a.d.trade.CONTROLS.items() for ref in refs),
     ):
         if target in scores and control in scores:
             for skill, x in scores[target].items():
@@ -78,6 +120,7 @@ def report():
         "|---|---|---|---:|---:|---:|",
         *edits,
         "",
+        *with_work(scores),
         "Seconds include request preparation and inference for all 192 questions after loading. Student buffers are reported allocations. The teacher uses a different engine.",
         "",
         "| File | Mode | Tokens | Cutoffs | Seconds | MiB |",

@@ -349,6 +349,8 @@ def behavior(study=anchor, reset=trial.RESET):
                     controls.append(other)
                 if method == "product-high" and "grow-high" in done:
                     controls.append("grow-high")
+            if study == trial.trade:
+                controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
                 controls.append(study.PARENT)
                 if method != "bare":
@@ -400,6 +402,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.route: "### Did the restored updates recover whole decisions?",
         trial.narrow: "### Which teacher decisions survive the narrower deployment?",
         trial.product: "### Did restoring physical weights recover independent decisions?",
+        trial.trade: "### Did the group exchanges preserve independent decisions?",
         trial.stride: "### Do eighth-strength edits preserve independent decisions?",
         trial.prefix: "### Did prefix distillation improve independent reasoning and tools?",
         trial.keep: "### Did protection recover lost searches after reloading?",
@@ -607,6 +610,7 @@ def intact():
     import rule_prefix_report
     import rule_product_alone_report
     import rule_product_copy_report
+    import rule_product_trade_report
     import rule_stage_report
     import rule_station_report
     import rule_stride_report
@@ -634,8 +638,10 @@ def intact():
         + rule_stride_report.report()
         + behavior(trial.stride, trial.STRIDE_RESET)
         + rule_product_copy_report.report()
+        + rule_product_trade_report.report()
         + rule_product_alone_report.report()
         + behavior(trial.product, trial.PRODUCT_RESET)
+        + behavior(trial.trade, trial.TRADE_RESET)
         + rule_narrow_report.outcomes()
         + rule_anchor_flip.summary()
         + rule_anchor_flip.report()

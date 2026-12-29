@@ -156,11 +156,16 @@ def sequence_jobs():
                     for student in rule_station_time.ARMS:
                         yield rule_station_time.job(student, rule_station_time.CAPS[0])
                 if arm == keep.ARMS[0]:
-                    yield from rule_product_alone.jobs()
+                    yield from rule_product_alone.jobs(rule_product_alone.FIRST)
+                    trade = rule_anchor_trial.trade
+                    yield trade.job()
+                    yield from rule_product_digits.jobs(trade.ARMS)
+                    yield from rule_product_alone.jobs(trade.ARMS)
             for study, reset in (
                 (rule_anchor_trial.prefix, rule_anchor_trial.PREFIX_RESET),
                 (rule_anchor_trial.product, rule_anchor_trial.PRODUCT_RESET),
                 (rule_anchor_trial.stride, rule_anchor_trial.STRIDE_RESET),
+                (rule_anchor_trial.trade, rule_anchor_trial.TRADE_RESET),
             ):
                 for arm in (*study.ARMS, reset):
                     for panel in rule_anchor_trial.live.PANELS:
@@ -169,6 +174,7 @@ def sequence_jobs():
                 *rule_anchor_trial.prefix.ARMS,
                 *rule_anchor_trial.product.ARMS,
                 *rule_anchor_trial.stride.ARMS,
+                *rule_anchor_trial.trade.ARMS,
             ):
                 yield rule_anchor_trial.job(arm, "fresh")
             for student in rule_station_time.ARMS:
@@ -180,6 +186,7 @@ def sequence_jobs():
         *rule_anchor_trial.prefix.ARMS,
         *rule_anchor_trial.product.ARMS,
         *rule_anchor_trial.stride.ARMS,
+        *rule_anchor_trial.trade.ARMS,
     ):
         yield rule_anchor_trial.job(method, "locked")
     for method in keep.ARMS:
