@@ -231,6 +231,7 @@ def sequence_jobs():
             groups = rule_anchor_trial.groups
             gates = rule_anchor_trial.gates
             pull = rule_anchor_trial.pull
+            sites = rule_anchor_trial.sites
             order = (
                 placement.PARENT,
                 *placement.ARMS,
@@ -239,6 +240,7 @@ def sequence_jobs():
                 *groups.ARMS,
                 *gates.ARMS,
                 *pull.ARMS,
+                *sites.ARMS,
                 *mix.ARMS,
                 *center.ARMS,
                 *contrast.ARMS[1:],
@@ -275,14 +277,20 @@ def sequence_jobs():
                                 for arm in (*pull.ARMS, pull.reset):
                                     yield rule_anchor_trial.job(arm, panel)
                     yield from rule_product_alone.jobs(pull.ARMS)
+                    yield sites.job()
+                    for arm in (*sites.ARMS, sites.reset):
+                        yield rule_anchor_trial.job(arm, "direct")
                     yield from rule_balance_parts.jobs()
+                    for arm in (*sites.ARMS, sites.reset):
+                        yield rule_anchor_trial.job(arm, "year")
+                    yield from rule_product_alone.jobs(sites.ARMS)
                     for study in gates.STUDIES:
                         yield study.job()
                         yield from rule_product_alone.jobs(study.ARMS)
                         for panel in rule_anchor_trial.live.PANELS:
                             for arm in (*study.ARMS, study.reset):
                                 yield rule_anchor_trial.job(arm, panel)
-                    for arm in pull.ARMS:
+                    for arm in (*pull.ARMS, *sites.ARMS):
                         yield rule_transfer_work.job(arm)
                     yield from rule_product_alone.jobs(center.ARMS)
                     for arm in (*center.ARMS, center.reset):
@@ -326,6 +334,7 @@ def sequence_jobs():
                 *groups.ARMS,
                 *gates.ARMS,
                 *pull.ARMS,
+                *sites.ARMS,
                 *local_repair.ARMS,
                 *choice.ARMS,
                 *rule_anchor_trial.prefix.ARMS,
@@ -352,6 +361,7 @@ def sequence_jobs():
         *rule_anchor_trial.groups.ARMS,
         *rule_anchor_trial.gates.ARMS,
         *rule_anchor_trial.pull.ARMS,
+        *rule_anchor_trial.sites.ARMS,
         *rule_anchor_trial.stride.ARMS,
         *rule_anchor_trial.trade.ARMS,
     ):

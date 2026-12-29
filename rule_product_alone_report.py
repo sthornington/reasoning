@@ -178,6 +178,7 @@ def report():
                 *a.d.groups.STUDIES,
                 *a.d.gates.STUDIES,
                 a.d.pull,
+                a.d.sites,
             )
             for name, refs in s.CONTROLS.items()
             for ref in refs

@@ -6,6 +6,7 @@ import rule_budget_files as budget
 import rule_card_contrast as contrast
 import rule_card_port as port
 import rule_card_pull as pull
+import rule_card_sites as sites
 import rule_choice_files as choice
 import rule_group_files as groups
 import rule_group_gate as gates
@@ -44,6 +45,7 @@ def study(name):
         *groups.STUDIES,
         *gates.STUDIES,
         pull,
+        sites,
     ):
         if name in experiment.ARMS:
             return experiment

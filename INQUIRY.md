@@ -8247,6 +8247,8 @@ The [independent test](reports/cognition.md#can-the-model-multiply-without-a-sup
 
 Path made 18 correct database requests but often jumped straight to an answer. Rotated made 23 correct archive requests but sent 100 of the 144 [database-first questions](reports/cognition.md#what-replaced-the-first-database-call) to the archive instead. The full student has 3,245,718,528 stored parameters and occupies 1,859,966,208 bytes. The time column sums generation calls on the 240 cases. Early failures can eliminate later calls, so a shorter run cannot establish a speed gain at equivalent performance.
 
+The second year of records repeated the failure. Each new file finished zero of 120 searches in each of the two wordings. With the sources supplied, Local and Paired each passed one of 24 readings under both phrasings. Path passed three and Rotated passed none.
+
 ### Could the student ignore an irrelevant reading by copying its own response?
 
 **No. Even the direct activation change moved the model away from the correct action.** We tested a [self-distillation method](ACTIVATIONS.md#can-the-student-reuse-its-own-adapter-response-when-a-measurement-is-irrelevant) on the 1.72 GB student. The same card was supplied in both versions of the question. One version also displayed an unrelated measurement. The right first move in both was to ask the archive for the missing record.
@@ -8276,6 +8278,19 @@ The matched and reversed changes moved the score in opposite directions even bef
 | Reversed | 57 | 2 | 7 | 31 | 19.78 |
 
 Reversed picked up one teacher success while losing seven searches that the short-budget teacher also missed. None of the three edits gained a single correct archive opening. In the supplied-card test with an unrelated measurement, Matched and Other topic repeated the database request on all 24 decisions. Reversed did so on 23 and got the remaining opening wrong as well.
+
+**Did matching the question matter on a second year of records?** The same 24-token action limit applied. Both wordings must succeed. The last column also requires success on both sides of a threshold change.
+
+| File | Searches /120 | Gained | Lost | Teacher searches kept /45 | Readings /24 | Both directions /60 |
+|---|---:|---:|---:|---:|---:|---:|
+| Half High | 21 | 0 | 0 | 15 | 17 | 4 |
+| Matched | 22 | 2 | 1 | 16 | 16 | 5 |
+| Other topic | 23 | 3 | 1 | 16 | 17 | 5 |
+| Reversed | 21 | 2 | 2 | 16 | 16 | 6 |
+
+Other topic recovered both searches gained by Matched. Those two edits passed exactly the same five threshold pairs. The three edits also shared the same newly recovered teacher success. These few changes give little reason to favor the matched transfer. The [individual layer test](ACTIVATIONS.md#which-adapter-layers-resist-a-redundant-lookup) separates the effect of the paired change from the effect of removing each adapter contribution altogether.
+
+On [independent multiplication](reports/cognition.md#can-the-model-multiply-without-a-supplied-digit), all three edits solved the same 16 of 32 pairs under both wordings. Each lost the same one of Half High's 17 successes and gained none. The wider student solved 30 and the teacher solved all 32.
 
 ### Why did the student request a card it already had?
 

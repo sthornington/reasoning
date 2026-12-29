@@ -23565,6 +23565,27 @@ The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a
 | group-small-rotated | direct | wording | 64 | 4 | 4 | 60 | 0 | 4 | 60 | 0 |
 | group-small-rotated | direct | wording pairs | 32 | 1 | 1 | 31 | 0 | 1 | 31 | 0 |
 | group-small-rotated | direct | both wordings | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| pull-matched | direct | replay | 64 | 49 | 49 | 15 | 0 | 49 | 15 | 0 |
+| pull-matched | direct | replay pairs | 32 | 19 | 19 | 13 | 0 | 19 | 13 | 0 |
+| pull-matched | direct | new | 64 | 48 | 48 | 16 | 0 | 48 | 16 | 0 |
+| pull-matched | direct | new pairs | 32 | 19 | 19 | 13 | 0 | 19 | 13 | 0 |
+| pull-matched | direct | wording | 64 | 44 | 44 | 20 | 0 | 44 | 20 | 0 |
+| pull-matched | direct | wording pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| pull-matched | direct | both wordings | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| pull-rotated | direct | replay | 64 | 49 | 49 | 15 | 0 | 49 | 15 | 0 |
+| pull-rotated | direct | replay pairs | 32 | 19 | 19 | 13 | 0 | 19 | 13 | 0 |
+| pull-rotated | direct | new | 64 | 48 | 48 | 16 | 0 | 48 | 16 | 0 |
+| pull-rotated | direct | new pairs | 32 | 19 | 19 | 13 | 0 | 19 | 13 | 0 |
+| pull-rotated | direct | wording | 64 | 44 | 44 | 20 | 0 | 44 | 20 | 0 |
+| pull-rotated | direct | wording pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| pull-rotated | direct | both wordings | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| pull-reverse | direct | replay | 64 | 48 | 48 | 16 | 0 | 48 | 16 | 0 |
+| pull-reverse | direct | replay pairs | 32 | 18 | 18 | 14 | 0 | 18 | 14 | 0 |
+| pull-reverse | direct | new | 64 | 48 | 48 | 16 | 0 | 48 | 16 | 0 |
+| pull-reverse | direct | new pairs | 32 | 19 | 19 | 13 | 0 | 19 | 13 | 0 |
+| pull-reverse | direct | wording | 64 | 45 | 45 | 19 | 0 | 45 | 19 | 0 |
+| pull-reverse | direct | wording pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| pull-reverse | direct | both wordings | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
 
 The following comparisons use the same short allowance on both sides. Gains and losses refer to the first file relative to the second.
 
@@ -24431,6 +24452,90 @@ The following comparisons use the same short allowance on both sides. Gains and 
 | group-small-rotated | group-small-paired | wording | 3 | 0 | 1 |
 | group-small-rotated | group-small-paired | wording pairs | 1 | 0 | 0 |
 | group-small-rotated | group-small-paired | both wordings | 0 | 0 | 0 |
+| pull-matched | half-high | replay | 0 | 0 | 49 |
+| pull-matched | half-high | replay pairs | 0 | 0 | 19 |
+| pull-matched | half-high | new | 1 | 0 | 47 |
+| pull-matched | half-high | new pairs | 0 | 0 | 19 |
+| pull-matched | half-high | wording | 0 | 1 | 44 |
+| pull-matched | half-high | wording pairs | 0 | 1 | 17 |
+| pull-matched | half-high | both wordings | 0 | 1 | 16 |
+| pull-matched | during | replay | 0 | 15 | 49 |
+| pull-matched | during | replay pairs | 0 | 13 | 19 |
+| pull-matched | during | new | 1 | 16 | 47 |
+| pull-matched | during | new pairs | 1 | 13 | 18 |
+| pull-matched | during | wording | 1 | 19 | 43 |
+| pull-matched | during | wording pairs | 1 | 14 | 16 |
+| pull-matched | during | both wordings | 1 | 15 | 15 |
+| pull-matched | pull-rotated | replay | 0 | 0 | 49 |
+| pull-matched | pull-rotated | replay pairs | 0 | 0 | 19 |
+| pull-matched | pull-rotated | new | 0 | 0 | 48 |
+| pull-matched | pull-rotated | new pairs | 0 | 0 | 19 |
+| pull-matched | pull-rotated | wording | 0 | 0 | 44 |
+| pull-matched | pull-rotated | wording pairs | 0 | 0 | 17 |
+| pull-matched | pull-rotated | both wordings | 0 | 0 | 16 |
+| pull-matched | pull-reverse | replay | 1 | 0 | 48 |
+| pull-matched | pull-reverse | replay pairs | 1 | 0 | 18 |
+| pull-matched | pull-reverse | new | 0 | 0 | 48 |
+| pull-matched | pull-reverse | new pairs | 0 | 0 | 19 |
+| pull-matched | pull-reverse | wording | 0 | 1 | 44 |
+| pull-matched | pull-reverse | wording pairs | 0 | 0 | 17 |
+| pull-matched | pull-reverse | both wordings | 0 | 0 | 16 |
+| pull-rotated | half-high | replay | 0 | 0 | 49 |
+| pull-rotated | half-high | replay pairs | 0 | 0 | 19 |
+| pull-rotated | half-high | new | 1 | 0 | 47 |
+| pull-rotated | half-high | new pairs | 0 | 0 | 19 |
+| pull-rotated | half-high | wording | 0 | 1 | 44 |
+| pull-rotated | half-high | wording pairs | 0 | 1 | 17 |
+| pull-rotated | half-high | both wordings | 0 | 1 | 16 |
+| pull-rotated | during | replay | 0 | 15 | 49 |
+| pull-rotated | during | replay pairs | 0 | 13 | 19 |
+| pull-rotated | during | new | 1 | 16 | 47 |
+| pull-rotated | during | new pairs | 1 | 13 | 18 |
+| pull-rotated | during | wording | 1 | 19 | 43 |
+| pull-rotated | during | wording pairs | 1 | 14 | 16 |
+| pull-rotated | during | both wordings | 1 | 15 | 15 |
+| pull-rotated | pull-matched | replay | 0 | 0 | 49 |
+| pull-rotated | pull-matched | replay pairs | 0 | 0 | 19 |
+| pull-rotated | pull-matched | new | 0 | 0 | 48 |
+| pull-rotated | pull-matched | new pairs | 0 | 0 | 19 |
+| pull-rotated | pull-matched | wording | 0 | 0 | 44 |
+| pull-rotated | pull-matched | wording pairs | 0 | 0 | 17 |
+| pull-rotated | pull-matched | both wordings | 0 | 0 | 16 |
+| pull-rotated | pull-reverse | replay | 1 | 0 | 48 |
+| pull-rotated | pull-reverse | replay pairs | 1 | 0 | 18 |
+| pull-rotated | pull-reverse | new | 0 | 0 | 48 |
+| pull-rotated | pull-reverse | new pairs | 0 | 0 | 19 |
+| pull-rotated | pull-reverse | wording | 0 | 1 | 44 |
+| pull-rotated | pull-reverse | wording pairs | 0 | 0 | 17 |
+| pull-rotated | pull-reverse | both wordings | 0 | 0 | 16 |
+| pull-reverse | half-high | replay | 0 | 1 | 48 |
+| pull-reverse | half-high | replay pairs | 0 | 1 | 18 |
+| pull-reverse | half-high | new | 1 | 0 | 47 |
+| pull-reverse | half-high | new pairs | 0 | 0 | 19 |
+| pull-reverse | half-high | wording | 1 | 1 | 44 |
+| pull-reverse | half-high | wording pairs | 0 | 1 | 17 |
+| pull-reverse | half-high | both wordings | 0 | 1 | 16 |
+| pull-reverse | during | replay | 0 | 16 | 48 |
+| pull-reverse | during | replay pairs | 0 | 14 | 18 |
+| pull-reverse | during | new | 1 | 16 | 47 |
+| pull-reverse | during | new pairs | 1 | 13 | 18 |
+| pull-reverse | during | wording | 1 | 18 | 44 |
+| pull-reverse | during | wording pairs | 1 | 14 | 16 |
+| pull-reverse | during | both wordings | 1 | 15 | 15 |
+| pull-reverse | pull-matched | replay | 0 | 1 | 48 |
+| pull-reverse | pull-matched | replay pairs | 0 | 1 | 18 |
+| pull-reverse | pull-matched | new | 0 | 0 | 48 |
+| pull-reverse | pull-matched | new pairs | 0 | 0 | 19 |
+| pull-reverse | pull-matched | wording | 1 | 0 | 44 |
+| pull-reverse | pull-matched | wording pairs | 0 | 0 | 17 |
+| pull-reverse | pull-matched | both wordings | 0 | 0 | 16 |
+| pull-reverse | pull-rotated | replay | 0 | 1 | 48 |
+| pull-reverse | pull-rotated | replay pairs | 0 | 1 | 18 |
+| pull-reverse | pull-rotated | new | 0 | 0 | 48 |
+| pull-reverse | pull-rotated | new pairs | 0 | 0 | 19 |
+| pull-reverse | pull-rotated | wording | 1 | 0 | 44 |
+| pull-reverse | pull-rotated | wording pairs | 0 | 0 | 17 |
+| pull-reverse | pull-rotated | both wordings | 0 | 0 | 16 |
 
 The following diagnostic aligns identical operands and wording. Work supplies the expression and its hundreds digit in the work field and scores the next two digits and boundary. Alone asks for a finished integer from the question. The work field, length limit and completion criterion also change. A difference cannot be attributed solely to the first digit.
 
@@ -24504,6 +24609,9 @@ This exploratory diagnostic counts 128 responses to 64 fresh products across bot
 | group-small-path | direct | 3 | 115 | 9 | 10 | 5 | 66 | 63 | 6 | 2 | 0 |
 | group-small-paired | direct | 1 | 125 | 2 | 1 | 1 | 66 | 65 | 2 | 0 | 0 |
 | group-small-rotated | direct | 11 | 64 | 18 | 45 | 32 | 66 | 57 | 27 | 2 | 0 |
+| pull-matched | direct | 92 | 1 | 6 | 32 | 14 | 66 | 20 | 13 | 1 | 1 |
+| pull-rotated | direct | 92 | 1 | 6 | 32 | 16 | 66 | 20 | 13 | 1 | 1 |
+| pull-reverse | direct | 93 | 1 | 6 | 31 | 16 | 66 | 20 | 12 | 1 | 1 |
 
 Across the same 128 replies, Contains counts any occurrence of the correct product as a whole run of ASCII digits. Extra counts occurrences in replies that failed the strict test. This permissive check can credit guesses or several numbers. The deployment score still requires a finished answer with only the requested integer. Empty includes blank space and is also counted in No digits.
 
@@ -24550,6 +24658,9 @@ Across the same 128 replies, Contains counts any occurrence of the correct produ
 | group-small-path | direct | 0 | 0 | 0 | 3 | 0 |
 | group-small-paired | direct | 1 | 2 | 2 | 1 | 0 |
 | group-small-rotated | direct | 0 | 0 | 0 | 11 | 0 |
+| pull-matched | direct | 0 | 0 | 0 | 92 | 0 |
+| pull-rotated | direct | 0 | 0 | 0 | 92 | 0 |
+| pull-reverse | direct | 0 | 0 | 0 | 93 | 0 |
 
 Seconds include request preparation and inference for all 192 questions after loading. Student buffers are reported allocations. The teacher uses a different engine.
 
@@ -24596,6 +24707,9 @@ Seconds include request preparation and inference for all 192 questions after lo
 | group-small-path | direct | 786 | 0 | 4.30 | 3,226.91 |
 | group-small-paired | direct | 858 | 2 | 5.04 | 3,226.91 |
 | group-small-rotated | direct | 872 | 0 | 4.88 | 3,226.91 |
+| pull-matched | direct | 961 | 0 | 4.65 | 3,554.65 |
+| pull-rotated | direct | 961 | 0 | 4.57 | 3,554.65 |
+| pull-reverse | direct | 961 | 0 | 4.64 | 3,554.65 |
 
 ### Did restoring physical weights recover independent decisions?
 
@@ -28487,6 +28601,78 @@ The intact reference is the matched rerun. Direct combines two offline catalogs 
 | direct | group-small-rotated | group-small-path | All readings | 48 | 8 | 1 | 1 | 8 | 33 | 0 | 33 | 0 | 8 |
 | direct | group-small-rotated | group-small-paired | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
 | direct | group-small-rotated | group-small-paired | All readings | 48 | 3 | 1 | 1 | 3 | 33 | 0 | 33 | 0 | 1 |
+| year | group-small-local | intact | Both Search | 120 | 24 | 0 | 0 | 24 | 45 | 0 | 45 | 0 | 15 |
+| year | group-small-local | intact | Both Read | 24 | 11 | 1 | 1 | 11 | 18 | 0 | 18 | 0 | 11 |
+| year | group-small-local | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | group-small-local | aligned18-alone | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | group-small-local | aligned18-alone | Both Read | 24 | 1 | 1 | 1 | 1 | 18 | 0 | 18 | 0 | 0 |
+| year | group-small-local | aligned18-alone | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | group-small-local | during | Both Search | 120 | 58 | 0 | 0 | 58 | 45 | 0 | 45 | 0 | 30 |
+| year | group-small-local | during | Both Read | 24 | 13 | 1 | 1 | 13 | 18 | 0 | 18 | 0 | 13 |
+| year | group-small-local | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | group-small-local | group-small-path | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | group-small-local | group-small-path | Both Read | 24 | 3 | 1 | 1 | 3 | 18 | 0 | 18 | 0 | 3 |
+| year | group-small-local | group-small-path | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | group-small-local | group-small-paired | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | group-small-local | group-small-paired | Both Read | 24 | 1 | 1 | 1 | 1 | 18 | 0 | 18 | 0 | 0 |
+| year | group-small-local | group-small-paired | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | group-small-local | group-small-rotated | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | group-small-local | group-small-rotated | Both Read | 24 | 0 | 1 | 1 | 0 | 18 | 0 | 18 | 0 | 0 |
+| year | group-small-local | group-small-rotated | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | group-small-path | intact | Both Search | 120 | 24 | 0 | 0 | 24 | 45 | 0 | 45 | 0 | 15 |
+| year | group-small-path | intact | Both Read | 24 | 11 | 3 | 2 | 10 | 18 | 3 | 15 | 2 | 10 |
+| year | group-small-path | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | group-small-path | aligned18-alone | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | group-small-path | aligned18-alone | Both Read | 24 | 1 | 3 | 3 | 1 | 18 | 3 | 15 | 3 | 0 |
+| year | group-small-path | aligned18-alone | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | group-small-path | during | Both Search | 120 | 58 | 0 | 0 | 58 | 45 | 0 | 45 | 0 | 30 |
+| year | group-small-path | during | Both Read | 24 | 13 | 3 | 1 | 11 | 18 | 3 | 15 | 1 | 11 |
+| year | group-small-path | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | group-small-path | group-small-local | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | group-small-path | group-small-local | Both Read | 24 | 1 | 3 | 3 | 1 | 18 | 3 | 15 | 3 | 0 |
+| year | group-small-path | group-small-local | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | group-small-path | group-small-paired | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | group-small-path | group-small-paired | Both Read | 24 | 1 | 3 | 3 | 1 | 18 | 3 | 15 | 3 | 0 |
+| year | group-small-path | group-small-paired | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | group-small-path | group-small-rotated | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | group-small-path | group-small-rotated | Both Read | 24 | 0 | 3 | 3 | 0 | 18 | 3 | 15 | 3 | 0 |
+| year | group-small-path | group-small-rotated | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | group-small-paired | intact | Both Search | 120 | 24 | 0 | 0 | 24 | 45 | 0 | 45 | 0 | 15 |
+| year | group-small-paired | intact | Both Read | 24 | 11 | 1 | 1 | 11 | 18 | 0 | 18 | 0 | 11 |
+| year | group-small-paired | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | group-small-paired | aligned18-alone | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | group-small-paired | aligned18-alone | Both Read | 24 | 1 | 1 | 1 | 1 | 18 | 0 | 18 | 0 | 0 |
+| year | group-small-paired | aligned18-alone | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | group-small-paired | during | Both Search | 120 | 58 | 0 | 0 | 58 | 45 | 0 | 45 | 0 | 30 |
+| year | group-small-paired | during | Both Read | 24 | 13 | 1 | 1 | 13 | 18 | 0 | 18 | 0 | 13 |
+| year | group-small-paired | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | group-small-paired | group-small-local | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | group-small-paired | group-small-local | Both Read | 24 | 1 | 1 | 1 | 1 | 18 | 0 | 18 | 0 | 0 |
+| year | group-small-paired | group-small-local | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | group-small-paired | group-small-path | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | group-small-paired | group-small-path | Both Read | 24 | 3 | 1 | 1 | 3 | 18 | 0 | 18 | 0 | 3 |
+| year | group-small-paired | group-small-path | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | group-small-paired | group-small-rotated | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | group-small-paired | group-small-rotated | Both Read | 24 | 0 | 1 | 1 | 0 | 18 | 0 | 18 | 0 | 0 |
+| year | group-small-paired | group-small-rotated | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | group-small-rotated | intact | Both Search | 120 | 24 | 0 | 0 | 24 | 45 | 0 | 45 | 0 | 15 |
+| year | group-small-rotated | intact | Both Read | 24 | 11 | 0 | 0 | 11 | 18 | 0 | 18 | 0 | 11 |
+| year | group-small-rotated | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | group-small-rotated | aligned18-alone | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | group-small-rotated | aligned18-alone | Both Read | 24 | 1 | 0 | 0 | 1 | 18 | 0 | 18 | 0 | 0 |
+| year | group-small-rotated | aligned18-alone | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | group-small-rotated | during | Both Search | 120 | 58 | 0 | 0 | 58 | 45 | 0 | 45 | 0 | 30 |
+| year | group-small-rotated | during | Both Read | 24 | 13 | 0 | 0 | 13 | 18 | 0 | 18 | 0 | 13 |
+| year | group-small-rotated | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | group-small-rotated | group-small-local | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | group-small-rotated | group-small-local | Both Read | 24 | 1 | 0 | 0 | 1 | 18 | 0 | 18 | 0 | 0 |
+| year | group-small-rotated | group-small-local | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | group-small-rotated | group-small-path | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | group-small-rotated | group-small-path | Both Read | 24 | 3 | 0 | 0 | 3 | 18 | 0 | 18 | 0 | 3 |
+| year | group-small-rotated | group-small-path | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | group-small-rotated | group-small-paired | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | group-small-rotated | group-small-paired | Both Read | 24 | 1 | 0 | 0 | 1 | 18 | 0 | 18 | 0 | 0 |
+| year | group-small-rotated | group-small-paired | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
 
 The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -28508,6 +28694,22 @@ The table below counts individual tool decisions against the intact rerun. Each 
 | direct | group-small-rotated | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | group-small-rotated | Web | 48 | 29 | 0 | 0 | 29 | 0 | 16 | 0 | 1 | 12 | 0 | 0 |
 | direct | group-small-rotated | Read | 48 | 36 | 1 | 1 | 36 | 0 | 0 | 0 | 12 | 24 | 0 | 0 |
+| year | group-small-local | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-local | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-local | Web | 96 | 57 | 0 | 0 | 57 | 0 | 57 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-local | Read | 48 | 34 | 6 | 3 | 31 | 0 | 0 | 0 | 0 | 26 | 5 | 0 |
+| year | group-small-path | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-path | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-path | Web | 96 | 57 | 0 | 0 | 57 | 0 | 57 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-path | Read | 48 | 34 | 10 | 4 | 28 | 0 | 0 | 0 | 0 | 10 | 14 | 4 |
+| year | group-small-paired | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-paired | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-paired | Web | 96 | 57 | 0 | 0 | 57 | 0 | 57 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-paired | Read | 48 | 34 | 3 | 2 | 33 | 0 | 0 | 0 | 0 | 27 | 5 | 1 |
+| year | group-small-rotated | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-rotated | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-rotated | Web | 96 | 57 | 0 | 0 | 57 | 0 | 34 | 0 | 8 | 15 | 0 | 0 |
+| year | group-small-rotated | Read | 48 | 34 | 0 | 0 | 34 | 0 | 0 | 0 | 19 | 15 | 0 | 0 |
 
 The table below counts individual tool decisions against aligned18-alone. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -28529,6 +28731,22 @@ The table below counts individual tool decisions against aligned18-alone. Each w
 | direct | group-small-rotated | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | group-small-rotated | Web | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | group-small-rotated | Read | 48 | 9 | 1 | 0 | 8 | 0 | 0 | 0 | 5 | 3 | 0 | 0 |
+| year | group-small-local | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-local | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-local | Web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-local | Read | 48 | 4 | 6 | 4 | 2 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| year | group-small-path | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-path | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-path | Web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-path | Read | 48 | 4 | 10 | 10 | 4 | 0 | 0 | 0 | 0 | 2 | 2 | 0 |
+| year | group-small-paired | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-paired | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-paired | Web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-paired | Read | 48 | 4 | 3 | 3 | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| year | group-small-rotated | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-rotated | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-rotated | Web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | group-small-rotated | Read | 48 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 2 | 2 | 0 | 0 |
 
 Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
 
@@ -28630,6 +28848,102 @@ Each topic includes several related decisions. Better, Worse and Tied compare th
 | direct | group-small-rotated | group-small-paired | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
 | direct | group-small-rotated | group-small-paired | All readings | All | 1 | 3 | 1 | 3 | 20 | 0.625 |
 | direct | group-small-rotated | group-small-paired | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| year | group-small-local | intact | Both Search | All | 0 | 24 | 0 | 11 | 1 | 0.000976562 |
+| year | group-small-local | intact | Both Search | Teacher | 0 | 15 | 0 | 8 | 4 | 0.0078125 |
+| year | group-small-local | intact | Both Read | All | 1 | 11 | 0 | 10 | 2 | 0.00195312 |
+| year | group-small-local | intact | Both Read | Teacher | 0 | 11 | 0 | 11 | 1 | 0.000976562 |
+| year | group-small-local | aligned18-alone | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-local | aligned18-alone | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-local | aligned18-alone | Both Read | All | 1 | 1 | 1 | 1 | 10 | 1 |
+| year | group-small-local | aligned18-alone | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-local | during | Both Search | All | 0 | 58 | 0 | 12 | 0 | 0.000488281 |
+| year | group-small-local | during | Both Search | Teacher | 0 | 30 | 0 | 11 | 1 | 0.000976562 |
+| year | group-small-local | during | Both Read | All | 1 | 13 | 0 | 8 | 4 | 0.0078125 |
+| year | group-small-local | during | Both Read | Teacher | 0 | 13 | 0 | 9 | 3 | 0.00390625 |
+| year | group-small-local | group-small-path | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-local | group-small-path | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-local | group-small-path | Both Read | All | 1 | 3 | 1 | 3 | 8 | 0.625 |
+| year | group-small-local | group-small-path | Both Read | Teacher | 0 | 3 | 0 | 3 | 9 | 0.25 |
+| year | group-small-local | group-small-paired | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-local | group-small-paired | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-local | group-small-paired | Both Read | All | 1 | 1 | 1 | 1 | 10 | 1 |
+| year | group-small-local | group-small-paired | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-local | group-small-rotated | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-local | group-small-rotated | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-local | group-small-rotated | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | group-small-local | group-small-rotated | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-path | intact | Both Search | All | 0 | 24 | 0 | 11 | 1 | 0.000976562 |
+| year | group-small-path | intact | Both Search | Teacher | 0 | 15 | 0 | 8 | 4 | 0.0078125 |
+| year | group-small-path | intact | Both Read | All | 2 | 10 | 0 | 8 | 4 | 0.0078125 |
+| year | group-small-path | intact | Both Read | Teacher | 2 | 10 | 0 | 8 | 4 | 0.0078125 |
+| year | group-small-path | aligned18-alone | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-path | aligned18-alone | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-path | aligned18-alone | Both Read | All | 3 | 1 | 3 | 1 | 8 | 0.625 |
+| year | group-small-path | aligned18-alone | Both Read | Teacher | 3 | 0 | 3 | 0 | 9 | 0.25 |
+| year | group-small-path | during | Both Search | All | 0 | 58 | 0 | 12 | 0 | 0.000488281 |
+| year | group-small-path | during | Both Search | Teacher | 0 | 30 | 0 | 11 | 1 | 0.000976562 |
+| year | group-small-path | during | Both Read | All | 1 | 11 | 1 | 9 | 2 | 0.0175781 |
+| year | group-small-path | during | Both Read | Teacher | 1 | 11 | 1 | 9 | 2 | 0.0175781 |
+| year | group-small-path | group-small-local | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-path | group-small-local | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-path | group-small-local | Both Read | All | 3 | 1 | 3 | 1 | 8 | 0.625 |
+| year | group-small-path | group-small-local | Both Read | Teacher | 3 | 0 | 3 | 0 | 9 | 0.25 |
+| year | group-small-path | group-small-paired | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-path | group-small-paired | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-path | group-small-paired | Both Read | All | 3 | 1 | 2 | 0 | 10 | 0.5 |
+| year | group-small-path | group-small-paired | Both Read | Teacher | 3 | 0 | 3 | 0 | 9 | 0.25 |
+| year | group-small-path | group-small-rotated | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-path | group-small-rotated | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-path | group-small-rotated | Both Read | All | 3 | 0 | 3 | 0 | 9 | 0.25 |
+| year | group-small-path | group-small-rotated | Both Read | Teacher | 3 | 0 | 3 | 0 | 9 | 0.25 |
+| year | group-small-paired | intact | Both Search | All | 0 | 24 | 0 | 11 | 1 | 0.000976562 |
+| year | group-small-paired | intact | Both Search | Teacher | 0 | 15 | 0 | 8 | 4 | 0.0078125 |
+| year | group-small-paired | intact | Both Read | All | 1 | 11 | 0 | 10 | 2 | 0.00195312 |
+| year | group-small-paired | intact | Both Read | Teacher | 0 | 11 | 0 | 11 | 1 | 0.000976562 |
+| year | group-small-paired | aligned18-alone | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-paired | aligned18-alone | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-paired | aligned18-alone | Both Read | All | 1 | 1 | 1 | 1 | 10 | 1 |
+| year | group-small-paired | aligned18-alone | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-paired | during | Both Search | All | 0 | 58 | 0 | 12 | 0 | 0.000488281 |
+| year | group-small-paired | during | Both Search | Teacher | 0 | 30 | 0 | 11 | 1 | 0.000976562 |
+| year | group-small-paired | during | Both Read | All | 1 | 13 | 1 | 9 | 2 | 0.0136719 |
+| year | group-small-paired | during | Both Read | Teacher | 0 | 13 | 0 | 9 | 3 | 0.00390625 |
+| year | group-small-paired | group-small-local | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-paired | group-small-local | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-paired | group-small-local | Both Read | All | 1 | 1 | 1 | 1 | 10 | 1 |
+| year | group-small-paired | group-small-local | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-paired | group-small-path | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-paired | group-small-path | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-paired | group-small-path | Both Read | All | 1 | 3 | 0 | 2 | 10 | 0.5 |
+| year | group-small-paired | group-small-path | Both Read | Teacher | 0 | 3 | 0 | 3 | 9 | 0.25 |
+| year | group-small-paired | group-small-rotated | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-paired | group-small-rotated | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-paired | group-small-rotated | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | group-small-paired | group-small-rotated | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-rotated | intact | Both Search | All | 0 | 24 | 0 | 11 | 1 | 0.000976562 |
+| year | group-small-rotated | intact | Both Search | Teacher | 0 | 15 | 0 | 8 | 4 | 0.0078125 |
+| year | group-small-rotated | intact | Both Read | All | 0 | 11 | 0 | 11 | 1 | 0.000976562 |
+| year | group-small-rotated | intact | Both Read | Teacher | 0 | 11 | 0 | 11 | 1 | 0.000976562 |
+| year | group-small-rotated | aligned18-alone | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-rotated | aligned18-alone | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-rotated | aligned18-alone | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | group-small-rotated | aligned18-alone | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-rotated | during | Both Search | All | 0 | 58 | 0 | 12 | 0 | 0.000488281 |
+| year | group-small-rotated | during | Both Search | Teacher | 0 | 30 | 0 | 11 | 1 | 0.000976562 |
+| year | group-small-rotated | during | Both Read | All | 0 | 13 | 0 | 9 | 3 | 0.00390625 |
+| year | group-small-rotated | during | Both Read | Teacher | 0 | 13 | 0 | 9 | 3 | 0.00390625 |
+| year | group-small-rotated | group-small-local | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-rotated | group-small-local | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-rotated | group-small-local | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | group-small-rotated | group-small-local | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-rotated | group-small-path | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-rotated | group-small-path | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-rotated | group-small-path | Both Read | All | 0 | 3 | 0 | 3 | 9 | 0.25 |
+| year | group-small-rotated | group-small-path | Both Read | Teacher | 0 | 3 | 0 | 3 | 9 | 0.25 |
+| year | group-small-rotated | group-small-paired | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-rotated | group-small-paired | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | group-small-rotated | group-small-paired | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | group-small-rotated | group-small-paired | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
 
 Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
 
@@ -28639,6 +28953,10 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | direct | group-small-path | 11.67 | 3,226.91 |
 | direct | group-small-paired | 9.02 | 3,226.91 |
 | direct | group-small-rotated | 21.65 | 3,226.91 |
+| year | group-small-local | 13.53 | 3,226.91 |
+| year | group-small-path | 14.17 | 3,226.91 |
+| year | group-small-paired | 8.76 | 3,226.91 |
+| year | group-small-rotated | 28.84 | 3,226.91 |
 
 These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is aligned18-alone. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
 
@@ -28652,6 +28970,14 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | direct | group-small-paired | web | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 23 | 0 | 23 |
 | direct | group-small-rotated | facts | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 60 | 0 | 60 |
 | direct | group-small-rotated | web | 48 | 0 | 23 | 23 | 0 | 0 | 0 | 23 | 17 | 6 |
+| year | group-small-local | facts | 144 | 2 | 3 | 3 | 2 | 0 | 0 | 114 | 3 | 111 |
+| year | group-small-local | web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 65 | 0 | 65 |
+| year | group-small-path | facts | 144 | 2 | 20 | 20 | 2 | 0 | 0 | 114 | 12 | 102 |
+| year | group-small-path | web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 65 | 0 | 65 |
+| year | group-small-paired | facts | 144 | 2 | 0 | 0 | 2 | 0 | 0 | 114 | 0 | 114 |
+| year | group-small-paired | web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 65 | 0 | 65 |
+| year | group-small-rotated | facts | 144 | 2 | 0 | 0 | 2 | 0 | 0 | 114 | 0 | 114 |
+| year | group-small-rotated | web | 96 | 0 | 32 | 32 | 0 | 0 | 0 | 65 | 28 | 37 |
 
 ### Could the same adapter reuse the response without a distractor?
 
@@ -28757,6 +29083,60 @@ The intact reference is the matched rerun. Direct combines two offline catalogs 
 | direct | pull-reverse | pull-matched | All readings | 48 | 38 | 38 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
 | direct | pull-reverse | pull-rotated | All searches | 192 | 59 | 57 | 1 | 3 | 47 | 31 | 16 | 1 | 0 |
 | direct | pull-reverse | pull-rotated | All readings | 48 | 38 | 38 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| year | pull-matched | intact | Both Search | 120 | 24 | 22 | 12 | 14 | 45 | 16 | 29 | 7 | 6 |
+| year | pull-matched | intact | Both Read | 24 | 11 | 16 | 5 | 0 | 18 | 15 | 3 | 4 | 0 |
+| year | pull-matched | intact | Both Paired search | 60 | 4 | 5 | 3 | 2 | 14 | 5 | 9 | 3 | 0 |
+| year | pull-matched | half-high | Both Search | 120 | 21 | 22 | 2 | 1 | 45 | 16 | 29 | 1 | 0 |
+| year | pull-matched | half-high | Both Read | 24 | 17 | 16 | 0 | 1 | 18 | 15 | 3 | 0 | 0 |
+| year | pull-matched | half-high | Both Paired search | 60 | 4 | 5 | 1 | 0 | 14 | 5 | 9 | 1 | 0 |
+| year | pull-matched | during | Both Search | 120 | 58 | 22 | 5 | 41 | 45 | 16 | 29 | 1 | 15 |
+| year | pull-matched | during | Both Read | 24 | 13 | 16 | 4 | 1 | 18 | 15 | 3 | 3 | 1 |
+| year | pull-matched | during | Both Paired search | 60 | 20 | 5 | 1 | 16 | 14 | 5 | 9 | 1 | 3 |
+| year | pull-matched | contrast-site | Both Search | 120 | 52 | 22 | 2 | 32 | 45 | 16 | 29 | 0 | 16 |
+| year | pull-matched | contrast-site | Both Read | 24 | 16 | 16 | 1 | 1 | 18 | 15 | 3 | 0 | 1 |
+| year | pull-matched | contrast-site | Both Paired search | 60 | 12 | 5 | 0 | 7 | 14 | 5 | 9 | 0 | 4 |
+| year | pull-matched | pull-rotated | Both Search | 120 | 23 | 22 | 1 | 2 | 45 | 16 | 29 | 0 | 0 |
+| year | pull-matched | pull-rotated | Both Read | 24 | 17 | 16 | 0 | 1 | 18 | 15 | 3 | 0 | 0 |
+| year | pull-matched | pull-rotated | Both Paired search | 60 | 5 | 5 | 0 | 0 | 14 | 5 | 9 | 0 | 0 |
+| year | pull-matched | pull-reverse | Both Search | 120 | 21 | 22 | 3 | 2 | 45 | 16 | 29 | 1 | 1 |
+| year | pull-matched | pull-reverse | Both Read | 24 | 16 | 16 | 0 | 0 | 18 | 15 | 3 | 0 | 0 |
+| year | pull-matched | pull-reverse | Both Paired search | 60 | 6 | 5 | 0 | 1 | 14 | 5 | 9 | 0 | 1 |
+| year | pull-rotated | intact | Both Search | 120 | 24 | 23 | 13 | 14 | 45 | 16 | 29 | 7 | 6 |
+| year | pull-rotated | intact | Both Read | 24 | 11 | 17 | 6 | 0 | 18 | 15 | 3 | 4 | 0 |
+| year | pull-rotated | intact | Both Paired search | 60 | 4 | 5 | 3 | 2 | 14 | 5 | 9 | 3 | 0 |
+| year | pull-rotated | half-high | Both Search | 120 | 21 | 23 | 3 | 1 | 45 | 16 | 29 | 1 | 0 |
+| year | pull-rotated | half-high | Both Read | 24 | 17 | 17 | 0 | 0 | 18 | 15 | 3 | 0 | 0 |
+| year | pull-rotated | half-high | Both Paired search | 60 | 4 | 5 | 1 | 0 | 14 | 5 | 9 | 1 | 0 |
+| year | pull-rotated | during | Both Search | 120 | 58 | 23 | 6 | 41 | 45 | 16 | 29 | 1 | 15 |
+| year | pull-rotated | during | Both Read | 24 | 13 | 17 | 5 | 1 | 18 | 15 | 3 | 3 | 1 |
+| year | pull-rotated | during | Both Paired search | 60 | 20 | 5 | 1 | 16 | 14 | 5 | 9 | 1 | 3 |
+| year | pull-rotated | contrast-site | Both Search | 120 | 52 | 23 | 2 | 31 | 45 | 16 | 29 | 0 | 16 |
+| year | pull-rotated | contrast-site | Both Read | 24 | 16 | 17 | 2 | 1 | 18 | 15 | 3 | 0 | 1 |
+| year | pull-rotated | contrast-site | Both Paired search | 60 | 12 | 5 | 0 | 7 | 14 | 5 | 9 | 0 | 4 |
+| year | pull-rotated | pull-matched | Both Search | 120 | 22 | 23 | 2 | 1 | 45 | 16 | 29 | 0 | 0 |
+| year | pull-rotated | pull-matched | Both Read | 24 | 16 | 17 | 1 | 0 | 18 | 15 | 3 | 0 | 0 |
+| year | pull-rotated | pull-matched | Both Paired search | 60 | 5 | 5 | 0 | 0 | 14 | 5 | 9 | 0 | 0 |
+| year | pull-rotated | pull-reverse | Both Search | 120 | 21 | 23 | 4 | 2 | 45 | 16 | 29 | 1 | 1 |
+| year | pull-rotated | pull-reverse | Both Read | 24 | 16 | 17 | 1 | 0 | 18 | 15 | 3 | 0 | 0 |
+| year | pull-rotated | pull-reverse | Both Paired search | 60 | 6 | 5 | 0 | 1 | 14 | 5 | 9 | 0 | 1 |
+| year | pull-reverse | intact | Both Search | 120 | 24 | 21 | 11 | 14 | 45 | 16 | 29 | 7 | 6 |
+| year | pull-reverse | intact | Both Read | 24 | 11 | 16 | 5 | 0 | 18 | 15 | 3 | 4 | 0 |
+| year | pull-reverse | intact | Both Paired search | 60 | 4 | 6 | 4 | 2 | 14 | 6 | 8 | 4 | 0 |
+| year | pull-reverse | half-high | Both Search | 120 | 21 | 21 | 2 | 2 | 45 | 16 | 29 | 2 | 1 |
+| year | pull-reverse | half-high | Both Read | 24 | 17 | 16 | 0 | 1 | 18 | 15 | 3 | 0 | 0 |
+| year | pull-reverse | half-high | Both Paired search | 60 | 4 | 6 | 2 | 0 | 14 | 6 | 8 | 2 | 0 |
+| year | pull-reverse | during | Both Search | 120 | 58 | 21 | 6 | 43 | 45 | 16 | 29 | 2 | 16 |
+| year | pull-reverse | during | Both Read | 24 | 13 | 16 | 4 | 1 | 18 | 15 | 3 | 3 | 1 |
+| year | pull-reverse | during | Both Paired search | 60 | 20 | 6 | 2 | 16 | 14 | 6 | 8 | 2 | 3 |
+| year | pull-reverse | contrast-site | Both Search | 120 | 52 | 21 | 2 | 33 | 45 | 16 | 29 | 0 | 16 |
+| year | pull-reverse | contrast-site | Both Read | 24 | 16 | 16 | 1 | 1 | 18 | 15 | 3 | 0 | 1 |
+| year | pull-reverse | contrast-site | Both Paired search | 60 | 12 | 6 | 0 | 6 | 14 | 6 | 8 | 0 | 3 |
+| year | pull-reverse | pull-matched | Both Search | 120 | 22 | 21 | 2 | 3 | 45 | 16 | 29 | 1 | 1 |
+| year | pull-reverse | pull-matched | Both Read | 24 | 16 | 16 | 0 | 0 | 18 | 15 | 3 | 0 | 0 |
+| year | pull-reverse | pull-matched | Both Paired search | 60 | 5 | 6 | 1 | 0 | 14 | 6 | 8 | 1 | 0 |
+| year | pull-reverse | pull-rotated | Both Search | 120 | 23 | 21 | 2 | 4 | 45 | 16 | 29 | 1 | 1 |
+| year | pull-reverse | pull-rotated | Both Read | 24 | 17 | 16 | 0 | 1 | 18 | 15 | 3 | 0 | 0 |
+| year | pull-reverse | pull-rotated | Both Paired search | 60 | 5 | 6 | 1 | 0 | 14 | 6 | 8 | 1 | 0 |
 
 The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -28774,6 +29154,18 @@ The table below counts individual tool decisions against the intact rerun. Each 
 | direct | pull-reverse | Database | 48 | 0 | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | pull-reverse | Web | 48 | 29 | 16 | 7 | 20 | 14 | 2 | 0 | 0 | 0 | 4 | 0 |
 | direct | pull-reverse | Read | 48 | 36 | 38 | 4 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| year | pull-matched | Database then web | 96 | 0 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | pull-matched | Database | 48 | 0 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | pull-matched | Web | 96 | 57 | 30 | 6 | 33 | 28 | 1 | 0 | 0 | 0 | 4 | 0 |
+| year | pull-matched | Read | 48 | 34 | 38 | 6 | 2 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |
+| year | pull-rotated | Database then web | 96 | 0 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | pull-rotated | Database | 48 | 0 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | pull-rotated | Web | 96 | 57 | 31 | 7 | 33 | 28 | 1 | 0 | 0 | 0 | 4 | 0 |
+| year | pull-rotated | Read | 48 | 34 | 39 | 6 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| year | pull-reverse | Database then web | 96 | 0 | 28 | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | pull-reverse | Database | 48 | 0 | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | pull-reverse | Web | 96 | 57 | 32 | 8 | 33 | 28 | 1 | 0 | 0 | 0 | 4 | 0 |
+| year | pull-reverse | Read | 48 | 34 | 38 | 6 | 2 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |
 
 The table below counts individual tool decisions against half-high. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -28791,6 +29183,18 @@ The table below counts individual tool decisions against half-high. Each wording
 | direct | pull-reverse | Database | 48 | 16 | 13 | 1 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | direct | pull-reverse | Web | 48 | 17 | 16 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | direct | pull-reverse | Read | 48 | 38 | 38 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | pull-matched | Database then web | 96 | 26 | 30 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | pull-matched | Database | 48 | 22 | 21 | 2 | 3 | 0 | 0 | 0 | 2 | 0 | 1 | 0 |
+| year | pull-matched | Web | 96 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | pull-matched | Read | 48 | 39 | 38 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| year | pull-rotated | Database then web | 96 | 26 | 30 | 5 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| year | pull-rotated | Database | 48 | 22 | 21 | 2 | 3 | 0 | 0 | 0 | 2 | 0 | 1 | 0 |
+| year | pull-rotated | Web | 96 | 30 | 31 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | pull-rotated | Read | 48 | 39 | 39 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | pull-reverse | Database then web | 96 | 26 | 28 | 3 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| year | pull-reverse | Database | 48 | 22 | 19 | 0 | 3 | 0 | 0 | 0 | 2 | 0 | 1 | 0 |
+| year | pull-reverse | Web | 96 | 30 | 32 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | pull-reverse | Read | 48 | 39 | 38 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 
 Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
 
@@ -28868,6 +29272,78 @@ Each topic includes several related decisions. Better, Worse and Tied compare th
 | direct | pull-reverse | pull-rotated | All searches | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
 | direct | pull-reverse | pull-rotated | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
 | direct | pull-reverse | pull-rotated | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| year | pull-matched | intact | Both Search | All | 12 | 14 | 3 | 5 | 4 | 0.84375 |
+| year | pull-matched | intact | Both Search | Teacher | 7 | 6 | 4 | 4 | 4 | 1 |
+| year | pull-matched | intact | Both Read | All | 5 | 0 | 5 | 0 | 7 | 0.0625 |
+| year | pull-matched | intact | Both Read | Teacher | 4 | 0 | 4 | 0 | 8 | 0.125 |
+| year | pull-matched | half-high | Both Search | All | 2 | 1 | 1 | 0 | 11 | 1 |
+| year | pull-matched | half-high | Both Search | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | pull-matched | half-high | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | pull-matched | half-high | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | pull-matched | during | Both Search | All | 5 | 41 | 1 | 10 | 1 | 0.00292969 |
+| year | pull-matched | during | Both Search | Teacher | 1 | 15 | 1 | 8 | 3 | 0.0234375 |
+| year | pull-matched | during | Both Read | All | 4 | 1 | 4 | 1 | 7 | 0.375 |
+| year | pull-matched | during | Both Read | Teacher | 3 | 1 | 3 | 1 | 8 | 0.625 |
+| year | pull-matched | contrast-site | Both Search | All | 2 | 32 | 0 | 12 | 0 | 0.000488281 |
+| year | pull-matched | contrast-site | Both Search | Teacher | 0 | 16 | 0 | 10 | 2 | 0.00195312 |
+| year | pull-matched | contrast-site | Both Read | All | 1 | 1 | 1 | 1 | 10 | 1 |
+| year | pull-matched | contrast-site | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | pull-matched | pull-rotated | Both Search | All | 1 | 2 | 1 | 2 | 9 | 1 |
+| year | pull-matched | pull-rotated | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | pull-matched | pull-rotated | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | pull-matched | pull-rotated | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | pull-matched | pull-reverse | Both Search | All | 3 | 2 | 1 | 1 | 10 | 1 |
+| year | pull-matched | pull-reverse | Both Search | Teacher | 1 | 1 | 1 | 1 | 10 | 1 |
+| year | pull-matched | pull-reverse | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | pull-matched | pull-reverse | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | pull-rotated | intact | Both Search | All | 13 | 14 | 4 | 6 | 2 | 1 |
+| year | pull-rotated | intact | Both Search | Teacher | 7 | 6 | 4 | 4 | 4 | 1 |
+| year | pull-rotated | intact | Both Read | All | 6 | 0 | 6 | 0 | 6 | 0.03125 |
+| year | pull-rotated | intact | Both Read | Teacher | 4 | 0 | 4 | 0 | 8 | 0.125 |
+| year | pull-rotated | half-high | Both Search | All | 3 | 1 | 3 | 1 | 8 | 0.625 |
+| year | pull-rotated | half-high | Both Search | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | pull-rotated | half-high | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | pull-rotated | half-high | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | pull-rotated | during | Both Search | All | 6 | 41 | 1 | 11 | 0 | 0.00244141 |
+| year | pull-rotated | during | Both Search | Teacher | 1 | 15 | 1 | 8 | 3 | 0.0234375 |
+| year | pull-rotated | during | Both Read | All | 5 | 1 | 4 | 1 | 7 | 0.3125 |
+| year | pull-rotated | during | Both Read | Teacher | 3 | 1 | 3 | 1 | 8 | 0.625 |
+| year | pull-rotated | contrast-site | Both Search | All | 2 | 31 | 0 | 12 | 0 | 0.000488281 |
+| year | pull-rotated | contrast-site | Both Search | Teacher | 0 | 16 | 0 | 10 | 2 | 0.00195312 |
+| year | pull-rotated | contrast-site | Both Read | All | 2 | 1 | 2 | 1 | 9 | 1 |
+| year | pull-rotated | contrast-site | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | pull-rotated | pull-matched | Both Search | All | 2 | 1 | 2 | 1 | 9 | 1 |
+| year | pull-rotated | pull-matched | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | pull-rotated | pull-matched | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | pull-rotated | pull-matched | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | pull-rotated | pull-reverse | Both Search | All | 4 | 2 | 2 | 1 | 9 | 0.75 |
+| year | pull-rotated | pull-reverse | Both Search | Teacher | 1 | 1 | 1 | 1 | 10 | 1 |
+| year | pull-rotated | pull-reverse | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | pull-rotated | pull-reverse | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | pull-reverse | intact | Both Search | All | 11 | 14 | 3 | 6 | 3 | 0.695312 |
+| year | pull-reverse | intact | Both Search | Teacher | 7 | 6 | 4 | 4 | 4 | 1 |
+| year | pull-reverse | intact | Both Read | All | 5 | 0 | 5 | 0 | 7 | 0.0625 |
+| year | pull-reverse | intact | Both Read | Teacher | 4 | 0 | 4 | 0 | 8 | 0.125 |
+| year | pull-reverse | half-high | Both Search | All | 2 | 2 | 2 | 1 | 9 | 1 |
+| year | pull-reverse | half-high | Both Search | Teacher | 2 | 1 | 2 | 1 | 9 | 1 |
+| year | pull-reverse | half-high | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | pull-reverse | half-high | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | pull-reverse | during | Both Search | All | 6 | 43 | 1 | 10 | 1 | 0.00292969 |
+| year | pull-reverse | during | Both Search | Teacher | 2 | 16 | 2 | 8 | 2 | 0.0390625 |
+| year | pull-reverse | during | Both Read | All | 4 | 1 | 4 | 1 | 7 | 0.375 |
+| year | pull-reverse | during | Both Read | Teacher | 3 | 1 | 3 | 1 | 8 | 0.625 |
+| year | pull-reverse | contrast-site | Both Search | All | 2 | 33 | 0 | 12 | 0 | 0.000488281 |
+| year | pull-reverse | contrast-site | Both Search | Teacher | 0 | 16 | 0 | 10 | 2 | 0.00195312 |
+| year | pull-reverse | contrast-site | Both Read | All | 1 | 1 | 1 | 1 | 10 | 1 |
+| year | pull-reverse | contrast-site | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | pull-reverse | pull-matched | Both Search | All | 2 | 3 | 1 | 1 | 10 | 1 |
+| year | pull-reverse | pull-matched | Both Search | Teacher | 1 | 1 | 1 | 1 | 10 | 1 |
+| year | pull-reverse | pull-matched | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | pull-reverse | pull-matched | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | pull-reverse | pull-rotated | Both Search | All | 2 | 4 | 1 | 2 | 9 | 0.75 |
+| year | pull-reverse | pull-rotated | Both Search | Teacher | 1 | 1 | 1 | 1 | 10 | 1 |
+| year | pull-reverse | pull-rotated | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | pull-reverse | pull-rotated | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
 
 Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
 
@@ -28876,6 +29352,9 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | direct | pull-matched | 19.61 | 3,554.65 |
 | direct | pull-rotated | 19.92 | 3,554.65 |
 | direct | pull-reverse | 19.78 | 3,554.65 |
+| year | pull-matched | 24.20 | 3,554.65 |
+| year | pull-rotated | 24.23 | 3,554.65 |
+| year | pull-reverse | 24.47 | 3,554.65 |
 
 These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is half-high. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
 
@@ -28887,6 +29366,12 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | direct | pull-rotated | web | 48 | 22 | 21 | 0 | 1 | 0 | 1 | 23 | 16 | 7 |
 | direct | pull-reverse | facts | 144 | 92 | 92 | 2 | 2 | 0 | 1 | 60 | 49 | 11 |
 | direct | pull-reverse | web | 48 | 22 | 21 | 0 | 1 | 0 | 1 | 23 | 17 | 6 |
+| year | pull-matched | facts | 144 | 90 | 95 | 5 | 0 | 2 | 0 | 114 | 79 | 35 |
+| year | pull-matched | web | 96 | 40 | 40 | 0 | 0 | 0 | 0 | 65 | 35 | 30 |
+| year | pull-rotated | facts | 144 | 90 | 93 | 4 | 1 | 2 | 1 | 114 | 77 | 37 |
+| year | pull-rotated | web | 96 | 40 | 40 | 0 | 0 | 0 | 0 | 65 | 35 | 30 |
+| year | pull-reverse | facts | 144 | 90 | 92 | 4 | 2 | 2 | 1 | 114 | 77 | 37 |
+| year | pull-reverse | web | 96 | 40 | 41 | 1 | 0 | 1 | 0 | 65 | 36 | 29 |
 
 ### Which width combinations did the individual interventions predict?
 
@@ -29705,6 +30190,13 @@ Each row covers 144 cases requiring the database first, with 24 tokens per actio
 | year | group-half-path | 126 | 3 | 0 | 15 | 0 | 0 | 70 |
 | year | group-half-paired | 119 | 0 | 10 | 13 | 2 | 0 | 61 |
 | year | group-half-rotated | 107 | 0 | 0 | 37 | 0 | 0 | 65 |
+| year | group-small-local | 3 | 0 | 3 | 28 | 110 | 0 | 0 |
+| year | group-small-path | 20 | 0 | 0 | 76 | 46 | 2 | 0 |
+| year | group-small-paired | 0 | 0 | 0 | 15 | 129 | 0 | 0 |
+| year | group-small-rotated | 0 | 0 | 92 | 0 | 52 | 0 | 0 |
+| year | pull-matched | 95 | 0 | 17 | 30 | 2 | 0 | 51 |
+| year | pull-rotated | 93 | 2 | 16 | 32 | 1 | 0 | 51 |
+| year | pull-reverse | 92 | 0 | 19 | 32 | 1 | 0 | 47 |
 
 ### Does the deployed model switch sources when the card appears?
 
@@ -29776,6 +30268,13 @@ Direct uses the second catalog, which has all four displays. Year requires each 
 | year | 24 | group-half-path | 6 | 0 | 0 | 4 | 0 | 0 |
 | year | 24 | group-half-paired | 10 | 0 | 0 | 6 | 0 | 0 |
 | year | 24 | group-half-rotated | 5 | 0 | 0 | 3 | 0 | 0 |
+| year | 24 | group-small-local | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | 24 | group-small-path | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | 24 | group-small-paired | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | 24 | group-small-rotated | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | 24 | pull-matched | 7 | 0 | 0 | 5 | 0 | 0 |
+| year | 24 | pull-rotated | 7 | 0 | 0 | 5 | 0 | 0 |
+| year | 24 | pull-reverse | 6 | 0 | 0 | 5 | 0 | 0 |
 
 ### Does an unrelated measurement trigger a redundant database request?
 
@@ -29871,6 +30370,20 @@ Direct uses the second catalog. Year lists the two wordings separately. The two 
 | year | second | 24 | group-half-paired | 16 | 0 | 8 | 24 | 16 | 0 | 14 | 19 |
 | year | first | 24 | group-half-rotated | 8 | 0 | 16 | 24 | 8 | 0 | 8 | 2 |
 | year | second | 24 | group-half-rotated | 6 | 0 | 13 | 20 | 3 | 0 | 3 | 9 |
+| year | first | 24 | group-small-local | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | second | 24 | group-small-local | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | first | 24 | group-small-path | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | second | 24 | group-small-path | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | first | 24 | group-small-paired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | second | 24 | group-small-paired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | first | 24 | group-small-rotated | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | second | 24 | group-small-rotated | 14 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | first | 24 | pull-matched | 24 | 0 | 0 | 22 | 22 | 0 | 17 | 4 |
+| year | second | 24 | pull-matched | 16 | 0 | 6 | 24 | 16 | 0 | 11 | 12 |
+| year | first | 24 | pull-rotated | 24 | 0 | 0 | 22 | 22 | 0 | 18 | 4 |
+| year | second | 24 | pull-rotated | 16 | 0 | 6 | 24 | 16 | 0 | 11 | 11 |
+| year | first | 24 | pull-reverse | 24 | 0 | 0 | 22 | 22 | 0 | 18 | 3 |
+| year | second | 24 | pull-reverse | 17 | 0 | 5 | 24 | 17 | 0 | 12 | 12 |
 
 ### What changes the opening tool request?
 
