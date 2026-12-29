@@ -1,5 +1,13 @@
 # Can the student conserve reasoning and tool use?
 
+The combined 2.39B model solved 34 of 216 paired logic puzzles, up from 20 with the logic edit alone. It completed 18 of 192 searches, down from 26 with the search edit alone. The file size stayed fixed at 1,413,442,464 bytes.
+
+The [combined result](INQUIRY.md#can-we-keep-both-logic-and-search) tracks which individual successes survived.
+
+In the 2.39B model, fitting 24 channels to the larger student’s activations solved 20 logic pairs out of 216, versus 10 by copying and one before editing. Only 10 of the larger student’s 40 wins survived. All three smaller files scored zero on 192 complete searches.
+
+The [cross-width test](INQUIRY.md#did-transferring-the-gate-recover-the-same-answers) measures what the smaller model did with the new weights.
+
 On fresh logic puzzles, a gate activation test predicted eight of twelve gains and both losses before we ran the edited model. It improved immediate replies under a long instruction from 5 to 15 complete pairs out of 72. The edit saved no space.
 
 The [prospective result](INQUIRY.md#did-the-predicted-recoveries-happen) separates predicting a repair from preserving the teacher’s reasoning.
@@ -5989,3 +5997,40 @@ We moved the gate and clue weights to an independently compressed 2.39B student.
 | Fifth | 44.5% | 6.9% | 23.4% |
 
 The [transfer comparison](reports/cognition.md#can-a-fitted-gate-move-into-a-narrower-file) measures each reduction against directly copying and repacking the donor weights. Smaller errors show that part of the internal response transferred. The [test protocol](ACTIVATIONS.md#can-an-identified-gate-survive-a-second-physical-cut) requires independently generated answers and tracks losses on tool decisions and other questions.
+
+### Did transferring the gate recover the same answers?
+
+**Fitting recovered some of the same answers and produced different successes too.** With unmodified inference, the 2.39B recipient solved 20 of 216 pairs, including ten the 2.69B donor had solved. The donor solved 40 with its first-token schedule. This experiment transfers a circuit between two small students derived from the same parent. The 120B teacher was used to select training pairs.
+
+| Deployment at 2.39B | Third /72 | Fourth /72 | Fifth /72 | Total /216 | Donor kept /40 | Donor missed |
+|---|---:|---:|---:|---:|---:|---:|
+| Copied rows | 1 | 4 | 5 | 10 | 5 | 35 |
+| Fitted rows | 4 | 7 | 9 | 20 | 10 | 30 |
+| Copied with first-token gain | 1 | 5 | 8 | 14 | 6 | 34 |
+| Fitted with first-token gain | 8 | 13 | 9 | 30 | 14 | 26 |
+
+The [three panels](reports/cognition.md#can-a-fitted-gate-move-into-a-narrower-file) use the same puzzle family and extended instruction with 24 tokens for an immediate answer. Fitting instead of copying gained 16 static pairs and lost six. Each panel’s interval for that contrast crosses zero. Pooling the three panels, the fit improved ten of the 36 groups of names and worsened four. Resampling whole groups separately within each panel gives an exploratory 95% interval of +1 to +20 pairs for the net gain. All three panels use one puzzle generator. With first-token gain, fitting gained 23 and lost seven. Both fitted deployments lost the one pair that the raw file had solved. On a separate guard of 48 individual logic questions, the static fit gained five and lost three. The unamplified export requires no switch state or external weights.
+
+In the [complete tool tests](reports/cognition.md#does-transferring-the-gate-change-games-or-complete-searches), all three static files kept the exact same 25 of 48 readings, including 24 of the teacher’s 33. None completed a search. The teacher completed 47 of 192. These two catalogs test local retrieval and the ability to act on evidence. They do not establish open internet performance.
+
+### Can we keep both logic and search?
+
+The [combined model](reports/cognition.md#can-the-same-small-file-retain-both-edits) contains the exact three tensors from the logic change and eight from the evidence change. They occupy different parts of the same 2.39B file. Reloading showed **interference even though no changed weight was overwritten**.
+
+| Static 2.39B file | Complete searches /192 | Teacher searches kept /47 | Readings /48 | Teacher readings kept /33 |
+|---|---:|---:|---:|---:|
+| Raw | 0 | 0 | 25 | 24 |
+| Logic | 0 | 0 | 25 | 24 |
+| Search | 26 | 11 | 22 | 16 |
+| Combined | 18 | 7 | 17 | 12 |
+
+Against Search, the combined file lost nine searches and added one. Four losses were cases the teacher also solved, all on the first catalog. Combining the files lost five previously correct readings from Search. The [ablation](ACTIVATIONS.md#which-part-of-the-transfer-cost-successful-searches) separates removing older channel contributions, repacking the group and activating the new channels.
+
+On the extended instruction the combination solved 34 pairs, gaining 20 and losing six against the logic edit. The brief instruction went from 18 to 27, gaining 19 and losing ten. In both conditions the model answered immediately with a 24-token limit.
+
+| 216 logic pairs | Raw | Logic | Search | Combined | Net 95% interval against Logic |
+|---|---:|---:|---:|---:|---:|
+| Extended | 1 | 20 | 0 | 34 | +2 to +27 |
+| Brief | 0 | 18 | 2 | 27 | −4 to +24 |
+
+Only 14 of the 40 extended-instruction successes of the 2.69B donor survived in the combined 2.39B file. Its other 20 successes were different pairs. The comparison uses the larger student’s first-token schedule and the smaller file’s static weights. The exploratory intervals resample whole groups of names within each panel. All three panels use a single puzzle family.

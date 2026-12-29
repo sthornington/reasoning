@@ -332,10 +332,14 @@ def order_followups(early_layouts, trimmed):
     import rule_baseline
     import rule_blend
     import rule_bridge
+    import rule_bridge_general
     import rule_bridge_trial
     import rule_brief
     import rule_center
     import rule_choice
+    import rule_compose
+    import rule_compose_mute
+    import rule_compose_trial
     import rule_confirm
     import rule_cross
     import rule_deliberation
@@ -1736,11 +1740,19 @@ def order_followups(early_layouts, trimmed):
                                                     yield rule_bridge.job()
                                                     for method in rule_bridge_trial.FILES[:3]:
                                                         yield rule_bridge_trial.job(method)
+                                                        if method in rule_bridge_general.FILES:
+                                                            yield rule_bridge_general.job(method, "direct")
+                                                    yield rule_compose.job()
+                                                    for compose_method, compose_task in rule_compose_trial.TRIALS:
+                                                        yield rule_compose_trial.job(compose_method, compose_task)
+                                                    yield rule_compose_mute.job()
+                                                    for ablation in rule_compose_mute.FIELDS:
+                                                        yield rule_compose_trial.job(ablation, "tools")
                                                     for method in rule_fifth.SHORT[2:]:
                                                         yield rule_fifth.job(method, 24)
+                                                    yield rule_fifth.job("teacher", 768)
                                                     for method in rule_bridge_trial.FILES[3:]:
                                                         yield rule_bridge_trial.job(method)
-                                                    yield rule_fifth.job("teacher", 768)
                                                     yield rule_quartet.job(rule_quartet.r.BASE, 768)
                                                     yield rule_align_trial.job("same", "Confirmation")
                                                     yield rule_confirm.job(rule_confirm.r.INTACT, 768)
@@ -1754,6 +1766,9 @@ def order_followups(early_layouts, trimmed):
                                                     for method in ("anchor24", "raw19", "anchor19"):
                                                         for panel in rule_width.PANELS:
                                                             yield rule_width.job(panel, method)
+                                                    for panel in rule_bridge_general.PANELS:
+                                                        for method in rule_bridge_general.FILES:
+                                                            yield rule_bridge_general.job(method, panel)
                                                     for panel in rule_align.TEST:
                                                         for method in rule_bridge_trial.LONG:
                                                             yield rule_bridge_trial.job(method, panel)

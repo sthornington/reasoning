@@ -1,0 +1,108 @@
+"""Factorial test of static logic and search edits on one physical checkpoint."""
+
+import sys
+
+import rule_bridge_general as general
+import rule_compose as mix
+import rule_compose_mute as mute
+from binding_portable import checksum
+from inquiry import write
+from skills_probe import digest
+from width_study import read
+
+test, c = general.test, general.c
+TRIALS = ((mix.BOTH, "tools"), (mix.TOOL, "logic"), (mix.BOTH, "logic"))
+
+
+def marker(k, task):
+    if (k, task) not in TRIALS and not (task == "tools" and k in mute.FIELDS):
+        raise ValueError("Invalid composition trial")
+    return mix.ROOT / f"{task}-{k}.json"
+
+
+def job(k, task):
+    from campaign import Work
+
+    out = marker(k, task)
+    origin = (
+        general.job("matched", "direct") if task == "tools" else test.job("matched")
+    )
+    deps = [mix.DONE, origin.marker, c.marker(mix.e.COMMON, "direct")]
+    if k in mute.FIELDS:
+        deps.extend((mute.DONE, marker(mix.BOTH, "tools")))
+    return Work(
+        f"rule-compose-{task}-{k}",
+        out,
+        (*origin.command[:-3], "rule_compose_trial.py", k, task),
+        tuple(deps),
+    )
+
+
+def config(k, task):
+    marker(k, task)
+    if k in mute.FIELDS:
+        sha = mute.checked()[k]
+    else:
+        combined = mix.checked()
+        sha = (
+            combined["sha256"]
+            if k == mix.BOTH
+            else read(mix.DONE)["config"]["sources"][k]
+        )
+    cfg = read(mix.DONE)["config"]
+    if task == "tools":
+        base = c.config(mix.e.COMMON, "direct")
+        raw = c.config(general.RAW, "direct")
+        if (
+            base["model"] != cfg["sources"][mix.TOOL]
+            or raw["model"] != cfg["sources"]["raw"]
+            or {**base, "model": raw["model"], "role": raw["role"]} != raw
+        ):
+            raise ValueError("Unmatched tool budgets or inputs")
+        return {**raw, "role": "composed19", "model": sha}, None
+    groups = test.inputs("direct")
+    return {
+        "version": 1,
+        "method": k,
+        "model": sha,
+        "rows": read(mix.b.DONE)["data"]["rows"],
+        "inputs": digest(groups),
+        "runner": digest(test.sources()),
+    }, groups
+
+
+def checked(k, task):
+    cfg, groups = config(k, task)
+    doc = read(marker(k, task))
+    if cfg != doc["config"] or digest(doc["data"]) != doc["digest"]:
+        raise ValueError("Study changed")
+    if task == "tools":
+        return c.score(doc["data"], cfg), doc["data"]
+    test.validate(k, "direct", doc["data"], groups)
+    return doc["data"]
+
+
+def run(k, task):
+    cfg, groups = config(k, task)
+    file = mute.path(k) if k in mute.FIELDS else mix.PATHS[k]
+    out = marker(k, task)
+    if checksum(file) != cfg["model"]:
+        raise ValueError("Wrong physical file")
+    if task == "tools":
+        c.tools(k, "direct", cfg, output=out, model_path=file)
+    else:
+        data = test.trial.direct(
+            file, cfg, groups, out.with_suffix(".log"), runner=test.build(True)
+        )
+        test.validate(k, "direct", data, groups)
+        if checksum(file) != cfg["model"]:
+            raise ValueError("Deployment changed during evaluation")
+        write(out, {"config": cfg, "data": data, "digest": digest(data)})
+    if checksum(file) != cfg["model"]:
+        raise ValueError("Changed deployment")
+    checked(k, task)
+    print(k, task, "verified")
+
+
+if __name__ == "__main__":
+    run(*sys.argv[1:])

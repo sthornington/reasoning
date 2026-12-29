@@ -152,3 +152,51 @@ class Bridge(unittest.TestCase):
         self.assertEqual(sum("| 768 tokens | matched first |" in v for v in lines), 3)
         self.assertFalse(any("raw first" in v for v in lines))
         self.assertTrue(any("reproduced all replies" in v for v in lines))
+
+    def test_generalization_uses_the_control_runtime(self):
+        import rule_bridge_general as g
+
+        plan = list(campaign.plan())
+        for task in g.TASKS:
+            raw = next(g.c.jobs(task, (g.RAW,)))
+            for k in g.FILES:
+                job = g.job(k, task)
+                self.assertEqual(plan.count(job), 1)
+                self.assertEqual(job.command[:-3], raw.command[:-3])
+                self.assertIn(raw.marker, job.requires)
+                self.assertIn(trial.marker(k), job.requires)
+        self.assertRaises(ValueError, g.job, "raw", "fresh")
+        self.assertRaises(ValueError, g.job, "matched", "unknown")
+
+    def test_grounded_gains_count_only_full_search(self):
+        import rule_bridge_general as g
+
+        values = g.categories(
+            "direct",
+            {
+                "first": {"tools": {1, 2}, "reading": {3}, "first": 20},
+                "second": {
+                    "minimal": {0, 1, 2},
+                    "correct": {0, 1, 2, 3},
+                    "reading": {4},
+                },
+            },
+        )
+        self.assertEqual(values["Search B"], (120, {0, 1, 2}))
+        self.assertEqual(
+            g.compare((8, {1, 2, 3}), (8, {0, 1, 2}), (8, {0, 2, 3, 4})),
+            [8, 3, 4, 2, 1, 3, 2, 1, 1, 1],
+        )
+        self.assertRaises(ValueError, g.compare, (8, {0}), (12, set()), (12, set()))
+
+    def test_interval_respects_name_groups_and_panels(self):
+        from rule_bridge_report import contrast
+
+        first = {i for i in range(0, 72, 6)}
+        self.assertEqual(contrast([(set(), first)] * 3), [36, 0, 36, 0, "+36 to +36"])
+        self.assertEqual(
+            contrast([(first, set()), (set(), first), (set(), set())]),
+            [12, 12, 12, 12, "+0 to +0"],
+        )
+        self.assertRaises(ValueError, contrast, [(set(), {72})] * 3)
+        self.assertRaises(ValueError, contrast, [(set(), first)])

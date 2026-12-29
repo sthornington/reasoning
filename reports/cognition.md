@@ -16334,6 +16334,158 @@ Copy repacks the donor rows. Matched fits their responses using 128 pairs solved
 | Fifth | reversed | 1.3176 | 2.6772 | 2.4748 |
 | Fifth | silent | 0.69119 | 4.1108 | 1.7121 |
 
+Each pair requires two correct free replies. Gains and losses compare with the raw 2.39B file. Static uses the packed weights unchanged. First doubles the selected up rows at the first answer token only. The donor uses that same first-token schedule. Donor missing counts donor successes the smaller model lost. Net intervals resample twelve name groups. The teacher has the same token allowance, with its usual brief instruction on both 24-token conditions. Dashes mean the corresponding comparison is pending.
+
+| Panel | Prompt | Deployment | Pairs /72 | Gain | Loss | Net 95% interval | Donor | Donor missing | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| Confirmation | Brief | raw static | 0 | 0 | 0 | +0 to +0 | 15 | 15 | 3 | 0 | 3 | 0 | 0 |
+| Confirmation | Extended | raw static | 0 | 0 | 0 | +0 to +0 | 10 | 10 | 3 | 0 | 3 | 0 | 0 |
+| Fourth | Brief | raw static | 0 | 0 | 0 | +0 to +0 | 23 | 23 | 2 | 0 | 2 | 0 | 0 |
+| Fourth | Extended | raw static | 0 | 0 | 0 | +0 to +0 | 15 | 15 | 2 | 0 | 2 | 0 | 0 |
+| Fifth | Brief | raw static | 0 | 0 | 0 | +0 to +0 | 13 | 13 | – | – | – | – | – |
+| Fifth | Extended | raw static | 1 | 0 | 0 | +0 to +0 | 15 | 15 | – | – | – | – | – |
+| Confirmation | Brief | matched static | 6 | 6 | 0 | +2 to +11 | 15 | 11 | 3 | 1 | 2 | 1 | 0 |
+| Confirmation | Extended | matched static | 4 | 4 | 0 | +0 to +9 | 10 | 9 | 3 | 0 | 3 | 0 | 0 |
+| Fourth | Brief | matched static | 7 | 7 | 0 | +1 to +14 | 23 | 17 | 2 | 0 | 2 | 0 | 0 |
+| Fourth | Extended | matched static | 7 | 7 | 0 | +1 to +14 | 15 | 11 | 2 | 0 | 2 | 0 | 0 |
+| Fifth | Brief | matched static | 5 | 5 | 0 | +1 to +10 | 13 | 9 | – | – | – | – | – |
+| Fifth | Extended | matched static | 9 | 9 | 1 | +2 to +15 | 15 | 10 | – | – | – | – | – |
+| Confirmation | Brief | matched first | 9 | 9 | 0 | +4 to +15 | 15 | 8 | 3 | 1 | 2 | 1 | 0 |
+| Confirmation | Extended | matched first | 8 | 8 | 0 | +3 to +13 | 10 | 8 | 3 | 0 | 3 | 0 | 0 |
+| Fourth | Brief | matched first | 9 | 9 | 0 | +3 to +16 | 23 | 17 | 2 | 0 | 2 | 0 | 0 |
+| Fourth | Extended | matched first | 13 | 13 | 0 | +2 to +27 | 15 | 8 | 2 | 0 | 2 | 0 | 0 |
+| Fifth | Brief | matched first | 11 | 11 | 0 | +4 to +20 | 13 | 10 | – | – | – | – | – |
+| Fifth | Extended | matched first | 9 | 9 | 1 | +1 to +17 | 15 | 10 | – | – | – | – | – |
+| Confirmation | Brief | copy static | 3 | 3 | 0 | +0 to +8 | 15 | 13 | 3 | 0 | 3 | 0 | 0 |
+| Confirmation | Extended | copy static | 1 | 1 | 0 | +0 to +3 | 10 | 10 | 3 | 0 | 3 | 0 | 0 |
+| Fourth | Brief | copy static | 4 | 4 | 0 | +0 to +9 | 23 | 19 | 2 | 0 | 2 | 0 | 0 |
+| Fourth | Extended | copy static | 4 | 4 | 0 | +1 to +7 | 15 | 12 | 2 | 0 | 2 | 0 | 0 |
+| Fifth | Brief | copy static | 4 | 4 | 0 | +0 to +11 | 13 | 10 | – | – | – | – | – |
+| Fifth | Extended | copy static | 5 | 4 | 0 | +1 to +7 | 15 | 13 | – | – | – | – | – |
+| Confirmation | Brief | copy first | 6 | 6 | 0 | +0 to +13 | 15 | 10 | 3 | 0 | 3 | 0 | 0 |
+| Confirmation | Extended | copy first | 1 | 1 | 0 | +0 to +3 | 10 | 10 | 3 | 0 | 3 | 0 | 0 |
+| Fourth | Brief | copy first | 6 | 6 | 0 | +2 to +11 | 23 | 18 | 2 | 0 | 2 | 0 | 0 |
+| Fourth | Extended | copy first | 5 | 5 | 0 | +0 to +11 | 15 | 12 | 2 | 0 | 2 | 0 | 0 |
+| Fifth | Brief | copy first | 9 | 9 | 0 | +4 to +15 | 13 | 9 | – | – | – | – | – |
+| Fifth | Extended | copy first | 8 | 7 | 0 | +2 to +12 | 15 | 12 | – | – | – | – | – |
+
+This exploratory comparison uses the control in the first column as the reference and the matched fit as the candidate. Gains and losses count pairs out of 216. Improved and worsened count groups of names with a net change across their six pairs. The descriptive intervals use the entire bootstrap distribution from sampling twelve groups with replacement separately in each of the three panels. These panels share a generator and a model family.
+
+| Reference | Schedule | Prompt | Gained | Lost | Improved /36 | Worsened /36 | Net 95% interval |
+|---|---|---|---:|---:|---:|---:|---:|
+| copy | static | Brief | 14 | 7 | 8 | 3 | -3 to +18 |
+| copy | static | Extended | 16 | 6 | 10 | 4 | +1 to +20 |
+| copy | first | Brief | 19 | 11 | 12 | 6 | -4 to +20 |
+| copy | first | Extended | 23 | 7 | 13 | 5 | +3 to +29 |
+
+These guard cases count individual replies. A correct request alone cannot establish successful use of the evidence. The independent raw replay is pending.
+
+| Deployment | Task | Cases | Raw | Current | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| raw static | logic | 48 | 19 | 19 | 0 | 0 |
+| raw static | riddle | 48 | 0 | 0 | 0 | 0 |
+| raw static | Verdict | 12 | 5 | 5 | 0 | 0 |
+| raw static | Requests | 24 | 0 | 0 | 0 | 0 |
+| raw static | Other | 24 | 4 | 4 | 0 | 0 |
+| matched static | logic | 48 | 19 | 21 | 5 | 3 |
+| matched static | riddle | 48 | 0 | 0 | 0 | 0 |
+| matched static | Verdict | 12 | 5 | 5 | 0 | 0 |
+| matched static | Requests | 24 | 0 | 0 | 0 | 0 |
+| matched static | Other | 24 | 4 | 4 | 0 | 0 |
+| matched first | logic | 48 | 19 | 24 | 9 | 4 |
+| matched first | riddle | 48 | 0 | 0 | 0 | 0 |
+| matched first | Verdict | 12 | 5 | 5 | 0 | 0 |
+| matched first | Requests | 24 | 0 | 0 | 0 | 0 |
+| matched first | Other | 24 | 4 | 5 | 2 | 1 |
+| copy static | logic | 48 | 19 | 21 | 4 | 2 |
+| copy static | riddle | 48 | 0 | 0 | 0 | 0 |
+| copy static | Verdict | 12 | 5 | 5 | 0 | 0 |
+| copy static | Requests | 24 | 0 | 0 | 0 | 0 |
+| copy static | Other | 24 | 4 | 4 | 0 | 0 |
+| copy first | logic | 48 | 19 | 22 | 7 | 4 |
+| copy first | riddle | 48 | 0 | 0 | 0 | 0 |
+| copy first | Verdict | 12 | 5 | 6 | 1 | 0 |
+| copy first | Requests | 24 | 0 | 0 | 0 | 0 |
+| copy first | Other | 24 | 4 | 4 | 1 | 1 |
+
+Short runs combine all six presentations of 144 questions with 156 guard prompts. Each longer run uses a single presentation. Timings exclude loading. Buffers cover reported device allocations. The switch state holds two copies of the selected rows and their indices in the test runner, including during static comparisons.
+
+| Run | Deployment | Tokens | Seconds | Buffers MiB | Switch bytes |
+|---|---|---:|---:|---:|---:|
+| Short | raw static | 2586 | 19.18 | 2,232.47 | 83072 |
+| Short | matched static | 2585 | 19.40 | 2,232.47 | 83072 |
+| Short | matched first | 2586 | 19.70 | 2,232.47 | 83072 |
+| Short | copy static | 2592 | 19.45 | 2,232.47 | 83072 |
+| Short | copy first | 2580 | 19.65 | 2,232.47 | 83072 |
+
+### Does transferring the gate change games or complete searches?
+
+These [additional checks](ACTIVATIONS.md#what-happens-off-the-gates-training-task) run the static files with identical tools and evidence. Direct gives 24 tokens per reply. Search requires a complete minimal sequence and verdict. Read supplies the evidence. A and B are separate offline catalogs. Fresh and repeat use 768 tokens on each unaided question or move. Questions must pass in pairs. The interactive games count complete wins. All these panels were used in earlier work.
+
+Gains and losses compare each file with the original 2.39B deployment. The final two columns restrict changes to cases solved by the 120B teacher. A zero starting score cannot establish preservation.
+
+| Panel | File | Ability | Cases | Raw | Current | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | raw | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| direct | raw | Read A | 24 | 14 | 14 | 0 | 0 | 18 | 14 | 4 | 0 | 0 |
+| direct | raw | Search B | 120 | 0 | 0 | 0 | 0 | 20 | 0 | 20 | 0 | 0 |
+| direct | raw | Read B | 24 | 11 | 11 | 0 | 0 | 15 | 10 | 5 | 0 | 0 |
+| direct | matched | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| direct | matched | Read A | 24 | 14 | 14 | 0 | 0 | 18 | 14 | 4 | 0 | 0 |
+| direct | matched | Search B | 120 | 0 | 0 | 0 | 0 | 20 | 0 | 20 | 0 | 0 |
+| direct | matched | Read B | 24 | 11 | 11 | 0 | 0 | 15 | 10 | 5 | 0 | 0 |
+| direct | copy | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| direct | copy | Read A | 24 | 14 | 14 | 0 | 0 | 18 | 14 | 4 | 0 | 0 |
+| direct | copy | Search B | 120 | 0 | 0 | 0 | 0 | 20 | 0 | 20 | 0 | 0 |
+| direct | copy | Read B | 24 | 11 | 11 | 0 | 0 | 15 | 10 | 5 | 0 | 0 |
+
+Time covers inference after loading. Buffers sum the model, cache and compute allocations reported by the server.
+
+| Panel | File | Seconds | Buffers MiB |
+|---|---|---:|---:|
+| direct | raw | 7.18 | 3,251.25 |
+| direct | matched | 7.16 | 3,251.25 |
+| direct | copy | 7.15 | 3,251.25 |
+
+### Can the same small file retain both edits?
+
+The [composition test](ACTIVATIONS.md#can-one-physical-file-retain-two-independently-edited-skills) copies three logic tensors into the file with eight search tensors. A byte comparison verified each changed tensor against its source and every unchanged region against the common parent. Each file has 2,386,197,504 parameters and occupies 1,413,442,464 bytes. No activation switching or extra inference weights are required.
+
+All scores use 24 tokens per reply. Raw is the unmodified cut, Logic is the matched transfer, and Search is the earlier evidence edit. Either counts distinct successes of those two edits. Losses count the successes absent from the combined model. New counts combined successes absent from both edits. The last column counts teacher successes solved by at least one edit and lost when combined. Dashes indicate an unavailable teacher comparison.
+
+Catalog rows count complete minimal searches or reading controls. Brief and Extended count paired logic answers. The teacher uses its normal brief instruction for both. Guard rows count individual answers. All results are static deployments.
+
+| Panel | Task | Cases | Raw | Logic | Search | Either | Combined | Logic losses | Search losses | Either lost | New | Teacher | Kept | Missed | Shared losses |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Catalog | Search A | 72 | 0 | 0 | 13 | 13 | 7 | 0 | 6 | 6 | 0 | 27 | 3 | 24 | 4 |
+| Catalog | Read A | 24 | 14 | 14 | 10 | 19 | 9 | 9 | 1 | 10 | 0 | 18 | 7 | 11 | 9 |
+| Catalog | Search B | 120 | 0 | 0 | 13 | 13 | 11 | 0 | 3 | 3 | 1 | 20 | 4 | 16 | 0 |
+| Catalog | Read B | 24 | 11 | 11 | 12 | 18 | 8 | 7 | 4 | 10 | 0 | 15 | 5 | 10 | 10 |
+| Confirmation | Brief | 72 | 0 | 6 | 0 | 6 | 8 | 5 | 0 | 5 | 7 | 3 | 0 | 3 | 1 |
+| Confirmation | Extended | 72 | 0 | 4 | 0 | 4 | 6 | 3 | 0 | 3 | 5 | 3 | 1 | 2 | 0 |
+| Fourth | Brief | 72 | 0 | 7 | 1 | 7 | 8 | 3 | 0 | 3 | 4 | 2 | 0 | 2 | 0 |
+| Fourth | Extended | 72 | 0 | 7 | 0 | 7 | 13 | 1 | 0 | 1 | 7 | 2 | 0 | 2 | 0 |
+| Fifth | Brief | 72 | 0 | 5 | 1 | 6 | 11 | 2 | 1 | 3 | 8 | – | – | – | – |
+| Fifth | Extended | 72 | 1 | 9 | 0 | 9 | 15 | 2 | 0 | 2 | 8 | – | – | – | – |
+| Guard | logic | 48 | 19 | 21 | 18 | 24 | 22 | 3 | 4 | 5 | 3 | – | – | – | – |
+| Guard | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | – | – | – | – |
+| Guard | Verdict | 12 | 5 | 5 | 8 | 10 | 8 | 2 | 0 | 2 | 0 | – | – | – | – |
+| Guard | Requests | 24 | 0 | 0 | 18 | 18 | 15 | 0 | 3 | 3 | 0 | – | – | – | – |
+| Guard | Other | 24 | 4 | 4 | 4 | 4 | 5 | 1 | 1 | 1 | 2 | – | – | – | – |
+
+Inference times exclude loading. Catalog totals cover both catalogs. Short replies include all presentations and guard prompts. File labels follow the same order as above, with matched denoting the logic edit.
+
+| Test | File | Seconds | Device buffers MiB |
+|---|---|---:|---:|
+| Catalog | raw | 7.18 | 3,251.25 |
+| Catalog | matched | 7.16 | 3,251.25 |
+| Catalog | search | 22.93 | 3,251.25 |
+| Catalog | combined | 21.70 | 3,251.25 |
+| Short replies | raw | 19.18 | 2,232.47 |
+| Short replies | matched | 19.40 | 2,232.47 |
+| Short replies | search | 19.06 | 2,232.47 |
+| Short replies | combined | 19.64 | 2,232.47 |
+
 ### Which stage of generation changed the decision?
 
 The [crossed replay](ACTIVATIONS.md#does-the-final-layer-edit-damage-the-work-or-the-answer) uses the two 2.69B weight files. Each writer generates work once. For each instruction pair both writers and both prompts share the shortest available length. Full counts pairs where every sequence reached 741 tokens. Original and New count correct pairs on the two live runs. Replay gives the same file its own matched work with a fixed answer boundary. Changed counts pairs solved on only one side of each comparison.

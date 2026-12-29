@@ -160,14 +160,14 @@ def config(k, task):
     return {**cfg, **model}
 
 
-def tools(k, mode, plan):
-    file = marker(k, mode)
+def tools(k, mode, plan, *, output=None, model_path=None):
+    file = marker(k, mode) if output is None else output
     log = file.with_suffix(".log")
     slots = plan["batch"]
     with (
         log.open("w") as out,
         g.e.server(
-            m.path(k),
+            m.path(k) if model_path is None else model_path,
             str(m.runtime.SERVER),
             slots=slots,
             log=out,

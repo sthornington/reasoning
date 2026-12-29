@@ -60,6 +60,73 @@ def direct_donor():
     return result
 
 
+def contrast(groups):
+    """Exact percentile bounds for the empirical within-panel cluster bootstrap."""
+    from collections import Counter
+
+    if len(groups) != 3:
+        raise ValueError("Incomplete cross-width checks")
+    counts = Counter({0: 1})
+    gain = loss = positive = negative = 0
+    for start, end in groups:
+        if not (start | end) <= set(range(72)):
+            raise ValueError("Unknown prompt pair")
+        gain += len(end - start)
+        loss += len(start - end)
+        deltas = [
+            sum((i in end) - (i in start) for i in range(j, j + 6))
+            for j in range(0, 72, 6)
+        ]
+        positive += sum(v > 0 for v in deltas)
+        negative += sum(v < 0 for v in deltas)
+        freq = Counter(deltas)
+        for _ in range(12):
+            nxt = Counter()
+            for v, n in counts.items():
+                for d, f in freq.items():
+                    nxt[v + d] += n * f
+            counts = nxt
+    if counts.total() != 12**36:
+        raise ValueError("Lost bootstrap draws")
+
+    def quantile(part):
+        acc = 0
+        for x in sorted(counts):
+            acc += counts[x]
+            if acc * 40 >= part * 12**36:
+                return x
+        raise ValueError("Missing percentile")
+
+    return [gain, loss, positive, negative, f"{quantile(1):+d} to {quantile(39):+d}"]
+
+
+def paired_transfers(direct):
+    lines = []
+    for control in ("copy", "reversed", "silent"):
+        if control not in direct or "matched" not in direct:
+            continue
+        for mode, label in MODES.items():
+            for prompt, suffix in (("Brief", ""), ("Extended", " extended")):
+                groups = [
+                    tuple(
+                        t.e.pairs(direct[k][mode]["scores"][panel + suffix])
+                        for k in (control, "matched")
+                    )
+                    for panel in b.TEST
+                ]
+                lines.append(row(control, label, prompt, *contrast(groups)))
+    if not lines:
+        return []
+    return [
+        "This exploratory comparison uses the control in the first column as the reference and the matched fit as the candidate. Gains and losses count pairs out of 216. Improved and worsened count groups of names with a net change across their six pairs. The descriptive intervals use the entire bootstrap distribution from sampling twelve groups with replacement separately in each of the three panels. These panels share a generator and a model family.",
+        "",
+        "| Reference | Schedule | Prompt | Gained | Lost | Improved /36 | Worsened /36 | Net 95% interval |",
+        "|---|---|---|---:|---:|---:|---:|---:|",
+        *lines,
+        "",
+    ]
+
+
 def report():
     if not b.DONE.exists():
         return []
@@ -82,12 +149,14 @@ def report():
     if not test.marker("raw").exists():
         return lines
     wins, protected, costs = [], [], []
+    direct = {}
     donor = direct_donor()
     teacher = {k: reference(k, v, 24) for k, v in b.TEST.items()}
     for k in test.FILES:
         if not test.marker(k).exists():
             continue
         data = test.checked(k)
+        direct[k] = data["modes"]
         if k == "restore":
             continue
         if k == "raw":
@@ -172,6 +241,7 @@ def report():
         "|---|---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|",
         *wins,
         "",
+        *paired_transfers(direct),
         "These guard cases count individual replies. A correct request alone cannot establish successful use of the evidence. "
         + restore,
         "",
