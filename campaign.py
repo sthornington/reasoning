@@ -51,6 +51,7 @@ def sequence_jobs():
     import rule_sequence_transfer as transfer
     import rule_station
     import rule_station_cue
+    import rule_station_time
     import rule_transfer_stop
     import rule_transfer_work
     from skills_probe import digest
@@ -148,8 +149,11 @@ def sequence_jobs():
                 yield rule_station.job(arm, "deliberating")
                 if arm in rule_station_cue.ROLES[rule_station_cue.ADDED]:
                     yield rule_station_cue.job(arm, rule_station_cue.ADDED)
-            yield rule_anchor_trial.product.job()
-            yield from rule_product_digits.jobs()
+                if arm == keep.PARENT:
+                    yield rule_anchor_trial.product.job()
+                    yield from rule_product_digits.jobs()
+                    for student in rule_station_time.ARMS:
+                        yield rule_station_time.job(student, rule_station_time.CAPS[0])
             for study, reset in (
                 (rule_anchor_trial.prefix, rule_anchor_trial.PREFIX_RESET),
                 (rule_anchor_trial.product, rule_anchor_trial.PRODUCT_RESET),
@@ -164,6 +168,8 @@ def sequence_jobs():
                 *rule_anchor_trial.stride.ARMS,
             ):
                 yield rule_anchor_trial.job(arm, "fresh")
+            for student in rule_station_time.ARMS:
+                yield rule_station_time.job(student, rule_station_time.CAPS[1])
     for method in rule_anchor_trial.narrow.ARMS:
         yield rule_anchor_trial.job(method, "locked")
     yield rule_anchor_trial.job(keep.PARENT, "locked")

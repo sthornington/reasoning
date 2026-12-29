@@ -22090,6 +22090,22 @@ Kept and missed refer to the 120B teacher with the same token allowance per acti
 | 768 | shield | Reading | 24 | 1 | 23 | 1 | 22 | 0 |
 | 768 | shield | Reading pairs | 12 | 0 | 11 | 0 | 11 | 0 |
 | 768 | shield | Correct allowing extra | 120 | 0 | 120 | 0 | 120 | 0 |
+| 768 | card-needed | Searches | 120 | 0 | 119 | 0 | 119 | 0 |
+| 768 | card-needed | Opening | 120 | 0 | 120 | 0 | 120 | 0 |
+| 768 | card-needed | No sources | 24 | 0 | 24 | 0 | 24 | 0 |
+| 768 | card-needed | Enough after registry | 24 | 0 | 23 | 0 | 23 | 0 |
+| 768 | card-needed | Search pairs | 60 | 0 | 59 | 0 | 59 | 0 |
+| 768 | card-needed | Reading | 24 | 0 | 23 | 0 | 23 | 0 |
+| 768 | card-needed | Reading pairs | 12 | 0 | 11 | 0 | 11 | 0 |
+| 768 | card-needed | Correct allowing extra | 120 | 0 | 120 | 0 | 120 | 0 |
+| 768 | keep-turns | Searches | 120 | 0 | 119 | 0 | 119 | 0 |
+| 768 | keep-turns | Opening | 120 | 0 | 120 | 0 | 120 | 0 |
+| 768 | keep-turns | No sources | 24 | 0 | 24 | 0 | 24 | 0 |
+| 768 | keep-turns | Enough after registry | 24 | 0 | 23 | 0 | 23 | 0 |
+| 768 | keep-turns | Search pairs | 60 | 0 | 59 | 0 | 59 | 0 |
+| 768 | keep-turns | Reading | 24 | 0 | 23 | 0 | 23 | 0 |
+| 768 | keep-turns | Reading pairs | 12 | 0 | 11 | 0 | 11 | 0 |
+| 768 | keep-turns | Correct allowing extra | 120 | 0 | 120 | 0 | 120 | 0 |
 
 The first action on each of the 120 searches distinguishes a wrong lookup from an immediate answer. Registry and Archive include calls with the wrong key. Immediate answers omit a required lookup.
 
@@ -22105,6 +22121,8 @@ The first action on each of the 120 searches distinguishes a wrong lookup from a
 | 768 | teacher | 72 | 48 | 0 | 0 | 0 |
 | 768 | during | 0 | 0 | 0 | 0 | 120 |
 | 768 | shield | 0 | 0 | 1 | 0 | 119 |
+| 768 | card-needed | 0 | 0 | 0 | 0 | 120 |
+| 768 | keep-turns | 0 | 0 | 2 | 0 | 118 |
 
 Each row partitions the cases by their first departure from the required sequence. Early submits an answer too soon. Tool chooses the other source. Key requests a wrong record from the right source. Extra attempts a lookup after sufficient evidence. Citation and Verdict refer to errors in the supporting numbers and the decision respectively. Both means both kinds of error. A later correction cannot change the first departure.
 
@@ -22130,6 +22148,10 @@ Each row partitions the cases by their first departure from the required sequenc
 | 768 | during | Reading | 14 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 |
 | 768 | shield | Searches | 0 | 1 | 0 | 0 | 0 | 119 | 0 | 0 | 0 | 0 |
 | 768 | shield | Reading | 1 | 0 | 0 | 0 | 1 | 22 | 0 | 0 | 0 | 0 |
+| 768 | card-needed | Searches | 0 | 0 | 0 | 0 | 0 | 120 | 0 | 0 | 0 | 0 |
+| 768 | card-needed | Reading | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
+| 768 | keep-turns | Searches | 0 | 2 | 0 | 0 | 0 | 118 | 0 | 0 | 0 | 0 |
+| 768 | keep-turns | Reading | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 0 |
 
 The same cases are scored at 24 and 768 tokens per action. The longer setting enables teacher thinking. It also adds the student’s reasoning guidance and opens its work field. This comparison cannot isolate the effect of extra tokens alone.
 
@@ -22159,6 +22181,22 @@ The same cases are scored at 24 and 768 tokens per action. The longer setting en
 | shield | Reading | 24 | 1 | 22 | 0 | 1 |
 | shield | Reading pairs | 12 | 0 | 11 | 0 | 1 |
 | shield | Correct allowing extra | 120 | 0 | 0 | 0 | 120 |
+| card-needed | Searches | 120 | 0 | 0 | 0 | 120 |
+| card-needed | Opening | 120 | 0 | 0 | 0 | 120 |
+| card-needed | No sources | 24 | 0 | 0 | 0 | 24 |
+| card-needed | Enough after registry | 24 | 0 | 0 | 0 | 24 |
+| card-needed | Search pairs | 60 | 0 | 0 | 0 | 60 |
+| card-needed | Reading | 24 | 0 | 22 | 0 | 2 |
+| card-needed | Reading pairs | 12 | 0 | 10 | 0 | 2 |
+| card-needed | Correct allowing extra | 120 | 0 | 0 | 0 | 120 |
+| keep-turns | Searches | 120 | 0 | 0 | 0 | 120 |
+| keep-turns | Opening | 120 | 0 | 0 | 0 | 120 |
+| keep-turns | No sources | 24 | 0 | 0 | 0 | 24 |
+| keep-turns | Enough after registry | 24 | 0 | 0 | 0 | 24 |
+| keep-turns | Search pairs | 60 | 0 | 0 | 0 | 60 |
+| keep-turns | Reading | 24 | 0 | 22 | 0 | 2 |
+| keep-turns | Reading pairs | 12 | 0 | 10 | 0 | 2 |
+| keep-turns | Correct allowing extra | 120 | 0 | 0 | 0 | 120 |
 
 The next table follows the same decisions between two fixed files. Better, worse and tied count the six pairs of stations sharing a threshold and distractor observations. Teacher gains and losses count only cases the teacher solved.
 
@@ -22244,6 +22282,30 @@ The next table follows the same decisions between two fixed files. Better, worse
 | 768 | shield | during | Reading | 0 | 13 | 0 | 6 | 0 | 0 | 12 |
 | 768 | shield | during | Reading pairs | 0 | 4 | 0 | 3 | 3 | 0 | 3 |
 | 768 | shield | during | Correct allowing extra | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | card-needed | shield | Searches | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | card-needed | shield | Opening | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | card-needed | shield | No sources | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | card-needed | shield | Enough after registry | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | card-needed | shield | Search pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | card-needed | shield | Reading | 0 | 1 | 0 | 1 | 5 | 0 | 1 |
+| 768 | card-needed | shield | Reading pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | card-needed | shield | Correct allowing extra | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | shield | Searches | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | shield | Opening | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | shield | No sources | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | shield | Enough after registry | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | shield | Search pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | shield | Reading | 0 | 1 | 0 | 1 | 5 | 0 | 1 |
+| 768 | keep-turns | shield | Reading pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | shield | Correct allowing extra | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | card-needed | Searches | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | card-needed | Opening | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | card-needed | No sources | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | card-needed | Enough after registry | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | card-needed | Search pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | card-needed | Reading | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | card-needed | Reading pairs | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| 768 | keep-turns | card-needed | Correct allowing extra | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
 
 Seconds include prompt preparation inside the generation call and exclude model startup and tool response time. Student buffers are server allocations. The teacher uses a separate engine and has no comparable buffer measurement.
 
@@ -22259,6 +22321,8 @@ Seconds include prompt preparation inside the generation call and exclude model 
 | 768 | teacher | 314 | 54406 | 0 | 575.00 | — |
 | 768 | during | 144 | 105142 | 130 | 204.08 | 3,691.20 |
 | 768 | shield | 145 | 109920 | 142 | 179.58 | 3,437.12 |
+| 768 | card-needed | 144 | 110592 | 144 | 163.00 | 3,437.12 |
+| 768 | keep-turns | 144 | 109867 | 142 | 167.62 | 3,437.12 |
 
 ### Does extra guidance change when the model searches?
 
@@ -22290,6 +22354,18 @@ The [instruction control](ACTIVATIONS.md#is-it-the-instruction-or-the-opportunit
 | shield | guided | deliberating | Reading | 24 | 1 | 0 | 23 | 1 | 22 |
 | shield | guided | deliberating | Reading pairs | 12 | 0 | 0 | 12 | 0 | 11 |
 | shield | guided | deliberating | Correct allowing extra | 16 | 0 | 0 | 16 | 0 | 120 |
+| card-needed | direct | guided | Searches | 0 | 18 | 18 | 0 | 7 | 28 |
+| card-needed | direct | guided | Opening | 0 | 33 | 33 | 0 | 26 | 45 |
+| card-needed | direct | guided | Search pairs | 0 | 3 | 3 | 0 | 0 | 11 |
+| card-needed | direct | guided | Reading | 22 | 24 | 2 | 0 | 17 | 0 |
+| card-needed | direct | guided | Reading pairs | 10 | 12 | 2 | 0 | 5 | 0 |
+| card-needed | direct | guided | Correct allowing extra | 0 | 37 | 37 | 0 | 17 | 56 |
+| card-needed | guided | deliberating | Searches | 18 | 0 | 0 | 18 | 0 | 119 |
+| card-needed | guided | deliberating | Opening | 33 | 0 | 0 | 33 | 0 | 120 |
+| card-needed | guided | deliberating | Search pairs | 3 | 0 | 0 | 3 | 0 | 59 |
+| card-needed | guided | deliberating | Reading | 24 | 0 | 0 | 24 | 0 | 23 |
+| card-needed | guided | deliberating | Reading pairs | 12 | 0 | 0 | 12 | 0 | 11 |
+| card-needed | guided | deliberating | Correct allowing extra | 37 | 0 | 0 | 37 | 0 | 120 |
 
 This is the same first-error decomposition as above. Counts include 120 searches and 24 reading controls per setting.
 
@@ -22299,11 +22375,21 @@ This is the same first-error decomposition as above. Counts include 120 searches
 | during | guided | Reading | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shield | guided | Searches | 5 | 75 | 26 | 8 | 0 | 0 | 0 | 0 | 6 | 0 |
 | shield | guided | Reading | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| card-needed | guided | Searches | 18 | 52 | 25 | 11 | 3 | 0 | 2 | 0 | 9 | 0 |
+| card-needed | guided | Reading | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 | File | Setting | Actions | Tokens | Seconds | MiB |
 |---|---|---:|---:|---:|---:|
 | during | guided | 300 | 2717 | 14.41 | 3,691.20 |
 | shield | guided | 224 | 2074 | 10.80 | 3,437.12 |
+| card-needed | guided | 258 | 2449 | 12.17 | 3,437.12 |
+
+With the same Guided setting, gains and losses compare completed searches between files. Better, worse and tied count station groups. Shared counts cases with a correct first request in both files. The last two columns restrict gains and losses to those cases. This is a breakdown by observed behavior, which can itself change after editing.
+
+| File | Reference | Gained | Lost | Better | Worse | Tied | Shared | Gained after opening | Lost after opening |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| shield | during | 5 | 34 | 0 | 6 | 0 | 31 | 5 | 21 |
+| card-needed | shield | 15 | 2 | 6 | 0 | 0 | 27 | 10 | 2 |
 
 ### Which parts of the calculation and game survived?
 
@@ -22487,9 +22573,28 @@ The CPU runtime evaluates one question per arithmetic family, rotating through t
 | Selection | shield | 96 | 11 | 0.150432 | +0.000000 | 0 | 0 | 4 |
 | Selection | prefix-own | 96 | 12 | 0.386989 | -0.236557 | 0 | 4 | 0 |
 | Selection | eighth-own | 96 | 6 | 0.095669 | +0.054764 | 4 | 0 | 0 |
+| Selection | eighth-reverse | 96 | 11 | 0.247082 | -0.096650 | 0 | 4 | 0 |
+| Selection | eighth-permuted | 96 | 11 | 0.151905 | -0.001473 | 1 | 3 | 0 |
+| Selection | eighth-source | 96 | 6 | 0.153548 | -0.003116 | 2 | 2 | 0 |
+| Selection | quarter-own | 96 | 6 | 0.073702 | +0.076730 | 4 | 0 | 0 |
 | Check | shield | 288 | 26 | 0.189293 | +0.000000 | 0 | 0 | 12 |
 | Check | prefix-own | 288 | 29 | 0.276776 | -0.087484 | 0 | 12 | 0 |
 | Check | eighth-own | 288 | 24 | 0.182021 | +0.007272 | 8 | 4 | 0 |
+| Check | eighth-reverse | 288 | 37 | 0.236328 | -0.047035 | 0 | 12 | 0 |
+| Check | eighth-permuted | 288 | 27 | 0.189669 | -0.000376 | 4 | 8 | 0 |
+| Check | eighth-source | 288 | 23 | 0.196971 | -0.007679 | 1 | 11 | 0 |
+| Check | quarter-own | 288 | 26 | 0.197473 | -0.008180 | 2 | 10 | 0 |
+
+For each comparison, positive gain means the fixed one-eighth Own edit has lower divergence than the reference on the twelve check questions. The descriptive 95% intervals resample whole families 10,000 times. They do not account for reuse of this panel or comparisons across edits.
+
+| Reference | Gain | 95% interval | Better | Worse | Tied |
+|---|---:|---|---:|---:|---:|
+| shield | +0.007272 | +0.001400 to +0.015193 | 8 | 4 | 0 |
+| prefix-own | +0.094755 | +0.073686 to +0.115287 | 12 | 0 | 0 |
+| eighth-reverse | +0.054307 | +0.041476 to +0.071123 | 12 | 0 | 0 |
+| eighth-permuted | +0.007648 | +0.001699 to +0.015600 | 9 | 3 | 0 |
+| eighth-source | +0.014951 | +0.009779 to +0.021462 | 12 | 0 | 0 |
+| quarter-own | +0.015452 | +0.009538 to +0.020213 | 11 | 1 | 0 |
 
 ### What changes the opening tool request?
 

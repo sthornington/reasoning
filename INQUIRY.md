@@ -7750,6 +7750,10 @@ The independent CPU replay found an earlier warning sign. With all four changes 
 
 Reducing the same stored change to one eighth improved all four sampled selection questions, with mean divergence falling to 0.0957. It improved eight of twelve check families and worsened four. Mean check divergence fell from 0.1893 to 0.1820 nats, and the number of different leading tokens fell from 26 to 24 of 288. The full step had raised that count to 29. The smaller step is a candidate for independent tests. The 24 sampled positions within each problem are correlated, and these questions have all been studied before.
 
+Reversing the one-eighth edit raised mean check divergence to 0.2363. Shuffling its inputs gave 0.1897. The intended edit had lower divergence than the reversed version on all twelve families and lower than the shuffle on nine. Resampling the twelve families gives a descriptive 95% interval of 0.0014 to 0.0152 nats for the average reduction relative to Shield. The mean reduction on the four selection questions was about 7.5 times that on the check questions.
+
+Which work we trained on also mattered. At the one-eighth step the update learned from Shield's own histories had lower divergence than the update learned from During's histories on all twelve check questions. The latter had one fewer leading-token disagreement, 23 against 24. The identity of the most likely token and the quality of the probability distribution measure different things. Neither answers whether the exported model can finish its own calculation.
+
 ### Why did an irrelevant measurement help?
 
 A local database card identifies which month to look up. When both the card and the measurement were missing, Free, Shield and Shuffle all went straight to the web on all 48 searches. Giving Shield a measurement from the wrong month restored 45 correct database requests and 27 complete searches. The question, other cards and required actions stayed fixed. With the correct card already present, adding an irrelevant measurement instead reduced correct first requests from 22 to eight out of 24.
@@ -7842,6 +7846,14 @@ At the same 24-token limit, guidance gained ten correct openings without losing 
 The 34 guided successes include 23 of the short teacher’s 35 and 34 of the deliberating teacher’s 119. Comparing the totals 34 and 35 hides 12 of the short teacher’s successful decisions that the student lost. [Paired results and first errors](reports/cognition.md#did-the-edit-transfer-to-weather-station-records) keep the budgets separate. The [instruction controls](reports/cognition.md#does-extra-guidance-change-when-the-model-searches) vary the guidance without changing the weights or the supplied records.
 
 The smaller Shield file also solved zero of 120 searches under deliberation. It exhausted the allowance in 119 and answered too early in one. It passed only one of 24 reading controls in that mode. Adding guidance to the immediate action raised correct first calls from zero to 31 and strict searches from zero to five. All five needed just the registry. No pair passed in both directions. Shield answered correctly in 16 searches if extra calls were allowed and in all 24 readings when given both records. The guidance can change whether a compressed model starts a search, but the losses in completing searches remain large.
+
+### Where did the registry edit help on the station searches?
+
+With identical guidance and 24 tokens per action, the four-layer edit took Shield from five to 18 completed searches. It gained 15 and lost two, with a net gain in all six station groups. Both files solved all 24 readings. Only three of 60 search pairs passed in both directions after editing, up from zero. The edited file solved 18 of the deliberating teacher's 119 successes and missed 101. The teacher had more time.
+
+The two files made the same correct first call on 27 searches. Among those, the edit gained ten completions and lost two. Across the whole panel, correct openings rose only from 31 to 33. The edit changed what happened after a correct request as well as which source the model asked for first. The 18 completions included ten requiring both lookups, five requiring only the archive and three requiring only the registry. Neither condition with a distractor measurement yielded a single completion.
+
+The effect depended on the instruction. With the short instruction alone, neither file searched successfully. With the longer instruction and an open work field, the edited file ran out of time on all 120 searches and all 24 readings. The guidance comparison reuses a known panel. A [separate test](ACTIVATIONS.md#can-a-student-use-its-own-work-to-choose-the-missing-source) sets aside time for an action and checks whether the student's work distinguishes which source is missing.
 
 ### Do the search gains survive deliberation?
 

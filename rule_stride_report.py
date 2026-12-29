@@ -1,5 +1,6 @@
 """Summarize rounded weight distances and token tests without publishing trajectories."""
 
+import random
 from statistics import mean
 
 import rule_stride as s
@@ -18,6 +19,41 @@ def compare(before, after):
         sum(x > 0 for x in gains),
         sum(x < 0 for x in gains),
         gains.count(0.0),
+    ]
+
+
+def paired(records):
+    if "eighth-own" not in records:
+        return []
+    rows = []
+    for label, data in records.items():
+        if label == "eighth-own":
+            continue
+        gains = [
+            a[3] - b[3]
+            for a, b in zip(data[4:], records["eighth-own"][4:], strict=True)
+        ]
+        if len(gains) != 12:
+            raise ValueError("Unpaired replay")
+        rng = random.Random(81)
+        draws = sorted(sum(rng.choices(gains, k=12)) / 12 for _ in range(10000))
+        rows.append(
+            row(
+                label,
+                f"{mean(gains):+.6f}",
+                f"{draws[249]:+.6f} to {draws[9749]:+.6f}",
+                sum(x > 0 for x in gains),
+                sum(x < 0 for x in gains),
+                gains.count(0),
+            )
+        )
+    return [
+        "For each comparison, positive gain means the fixed one-eighth Own edit has lower divergence than the reference on the twelve check questions. The descriptive 95% intervals resample whole families 10,000 times. They do not account for reuse of this panel or comparisons across edits.",
+        "",
+        "| Reference | Gain | 95% interval | Better | Worse | Tied |",
+        "|---|---:|---|---:|---:|---:|",
+        *rows,
+        "",
     ]
 
 
@@ -71,4 +107,5 @@ def report():
         "|---|---|---:|---:|---:|---:|---:|---:|---:|",
         *scores,
         "",
+        *paired(records),
     ]

@@ -110,16 +110,56 @@ def budget_comparison(short, long):
     return counts
 
 
+def shared_openings(guided, book):
+    rows = []
+    for arm, scores in guided.items():
+        for ref in BASES[arm]:
+            if ref not in guided:
+                continue
+            base = guided[ref]
+            a, b = base["Searches"][1], scores["Searches"][1]
+            x, y = base["Opening"][1], scores["Opening"][1]
+            if not a <= x or not b <= y:
+                raise ValueError("Search without correct opening")
+            groups = [
+                {uid for uid in a | b if uid[0] in book.TOPICS[i : i + 2]}
+                for i in range(0, 12, 2)
+            ]
+            rows.append(
+                row(
+                    arm,
+                    ref,
+                    *comparison(groups, a, b),
+                    len(x & y),
+                    len((b - a) & x),
+                    len((a - b) & y),
+                )
+            )
+    if not rows:
+        return []
+    return [
+        "With the same Guided setting, gains and losses compare completed searches between files. Better, worse and tied count station groups. Shared counts cases with a correct first request in both files. The last two columns restrict gains and losses to those cases. This is a breakdown by observed behavior, which can itself change after editing.",
+        "",
+        "| File | Reference | Gained | Lost | Better | Worse | Tied | Shared | Gained after opening | Lost after opening |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def instructions(budgets, cases, book):
     import rule_station_cue as cue
 
     gaps, speeds, diagnosis = [], [], []
+    guided = {}
     for arm in s.ARMS:
         table = {k: v[arm] for k, v in budgets.items() if arm in v}
         for key in cue.MODES:
             if arm not in cue.ROLES[key] or not cue.marker(arm, key).exists():
                 continue
             scores, data = cue.checked(arm, key)
+            if key == cue.ADDED:
+                guided[arm] = scores
             table[key] = scores
             actions = [t for r in data["rows"] for t in r["actions"]]
             speeds.append(
@@ -188,10 +228,13 @@ def instructions(budgets, cases, book):
         "|---|---|---:|---:|---:|---:|",
         *speeds,
         "",
+        *shared_openings(guided, book),
     ]
 
 
 def report():
+    import rule_station_time_report as timing
+
     if not s.d.READY.exists():
         return []
     book = s.d.load()
@@ -333,4 +376,5 @@ def report():
         *cost,
         "",
         *instructions(budgets, cases, book),
+        *timing.report(budgets, cases, book),
     ]
