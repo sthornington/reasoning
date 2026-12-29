@@ -10,6 +10,7 @@ import rule_card_live_report
 import rule_card_path
 import rule_card_report
 import rule_card_shift
+import rule_eleven_report
 import rule_joint_replay as replay
 import rule_joint_trial as trial
 import rule_joint_year as year
@@ -290,11 +291,15 @@ def report():
             files.update(trial.span.checked())
         if trial.cube.DONE.exists():
             files.update(trial.cube.checked())
+        for module in (trial.eleven, trial.steps):
+            if module.DONE.exists():
+                files.update(module.checked())
         lines.extend(behavior(files))
         lines.extend(trial.factor.report())
         lines.extend(rule_span_report.selection())
         lines.extend(rule_span_read.report())
         lines.extend(trial.cube.report(files))
+        lines.extend(rule_eleven_report.report(files))
         if trial.factor.TEST.exists():
             lines.extend(rule_span_report.comparisons(files))
         lines.extend(isolated(files))

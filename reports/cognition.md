@@ -18284,6 +18284,66 @@ Compare each physical file with the intact student on the same problems. Kept an
 | omit6-11-24 | Read B | 24 | 20 | 10 | 0 | 10 | 15 | 5 | 10 | 0 | 7 |
 | omit6-11-24 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
 | omit6-11-24 | All readings | 48 | 36 | 21 | 5 | 20 | 33 | 11 | 22 | 0 | 17 |
+| repeat-attention11 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| repeat-attention11 | Read A | 24 | 16 | 17 | 1 | 0 | 18 | 17 | 1 | 1 | 0 |
+| repeat-attention11 | Search B | 120 | 28 | 16 | 4 | 16 | 20 | 11 | 9 | 2 | 1 |
+| repeat-attention11 | Read B | 24 | 20 | 16 | 3 | 7 | 15 | 14 | 1 | 3 | 1 |
+| repeat-attention11 | All searches | 192 | 28 | 16 | 4 | 16 | 47 | 11 | 36 | 2 | 1 |
+| repeat-attention11 | All readings | 48 | 36 | 33 | 4 | 7 | 33 | 31 | 2 | 4 | 1 |
+| repeat-feed11 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| repeat-feed11 | Read A | 24 | 16 | 14 | 6 | 8 | 18 | 8 | 10 | 0 | 8 |
+| repeat-feed11 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| repeat-feed11 | Read B | 24 | 20 | 14 | 1 | 7 | 15 | 7 | 8 | 1 | 6 |
+| repeat-feed11 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| repeat-feed11 | All readings | 48 | 36 | 28 | 7 | 15 | 33 | 15 | 18 | 1 | 14 |
+| repeat-joint11 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| repeat-joint11 | Read A | 24 | 16 | 14 | 2 | 4 | 18 | 14 | 4 | 2 | 4 |
+| repeat-joint11 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| repeat-joint11 | Read B | 24 | 20 | 13 | 4 | 11 | 15 | 11 | 4 | 3 | 4 |
+| repeat-joint11 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| repeat-joint11 | All readings | 48 | 36 | 27 | 6 | 15 | 33 | 25 | 8 | 5 | 8 |
+| omit6-attention11 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| omit6-attention11 | Read A | 24 | 16 | 2 | 0 | 14 | 18 | 2 | 16 | 0 | 14 |
+| omit6-attention11 | Search B | 120 | 28 | 3 | 3 | 28 | 20 | 0 | 20 | 0 | 10 |
+| omit6-attention11 | Read B | 24 | 20 | 3 | 0 | 17 | 15 | 0 | 15 | 0 | 12 |
+| omit6-attention11 | All searches | 192 | 28 | 3 | 3 | 28 | 47 | 0 | 47 | 0 | 10 |
+| omit6-attention11 | All readings | 48 | 36 | 5 | 0 | 31 | 33 | 2 | 31 | 0 | 26 |
+| omit6-feed11 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| omit6-feed11 | Read A | 24 | 16 | 11 | 5 | 10 | 18 | 6 | 12 | 0 | 10 |
+| omit6-feed11 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| omit6-feed11 | Read B | 24 | 20 | 12 | 0 | 8 | 15 | 5 | 10 | 0 | 7 |
+| omit6-feed11 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| omit6-feed11 | All readings | 48 | 36 | 23 | 5 | 18 | 33 | 11 | 22 | 0 | 17 |
+| omit6-joint11 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| omit6-joint11 | Read A | 24 | 16 | 12 | 6 | 10 | 18 | 6 | 12 | 0 | 10 |
+| omit6-joint11 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| omit6-joint11 | Read B | 24 | 20 | 11 | 0 | 9 | 15 | 5 | 10 | 0 | 7 |
+| omit6-joint11 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| omit6-joint11 | All readings | 48 | 36 | 23 | 6 | 19 | 33 | 11 | 22 | 0 | 17 |
+| offset1 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| offset1 | Read A | 24 | 16 | 14 | 3 | 5 | 18 | 11 | 7 | 0 | 5 |
+| offset1 | Search B | 120 | 28 | 3 | 0 | 25 | 20 | 3 | 17 | 0 | 7 |
+| offset1 | Read B | 24 | 20 | 18 | 1 | 3 | 15 | 10 | 5 | 1 | 3 |
+| offset1 | All searches | 192 | 28 | 3 | 0 | 25 | 47 | 3 | 44 | 0 | 7 |
+| offset1 | All readings | 48 | 36 | 32 | 4 | 8 | 33 | 21 | 12 | 1 | 8 |
+| offset2 | Search A | 72 | 0 | 4 | 4 | 0 | 27 | 3 | 24 | 3 | 0 |
+| offset2 | Read A | 24 | 16 | 6 | 3 | 13 | 18 | 3 | 15 | 0 | 13 |
+| offset2 | Search B | 120 | 28 | 1 | 1 | 28 | 20 | 0 | 20 | 0 | 10 |
+| offset2 | Read B | 24 | 20 | 7 | 0 | 13 | 15 | 3 | 12 | 0 | 9 |
+| offset2 | All searches | 192 | 28 | 5 | 5 | 28 | 47 | 3 | 44 | 3 | 10 |
+| offset2 | All readings | 48 | 36 | 13 | 3 | 26 | 33 | 6 | 27 | 0 | 22 |
+| offset4 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| offset4 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| offset4 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| offset4 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
+| offset4 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| offset4 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| offset8 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| offset8 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| offset8 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| offset8 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
+| offset8 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| offset8 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
 | Intact | balance | 8 | 8 | 8 | 0 | 0 | 7 | 7 | 0 | 0 | 0 |
 | Intact | order | 8 | 7 | 7 | 0 | 0 | 8 | 7 | 1 | 0 | 0 |
 | Intact | grid | 8 | 8 | 8 | 0 | 0 | 8 | 8 | 0 | 0 | 0 |
@@ -18413,6 +18473,16 @@ First counts a correct first request and argument. Grounded requires the necessa
 | omit24 | 0 | 0 | 0 | 14 | 35 | 24 | 24 | 9 |
 | omit11-24 | 0 | 0 | 0 | 16 | 0 | 0 | 0 | 17 |
 | omit6-11-24 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 10 |
+| repeat-attention11 | 0 | 0 | 0 | 17 | 24 | 16 | 16 | 16 |
+| repeat-feed11 | 0 | 0 | 0 | 14 | 0 | 0 | 0 | 14 |
+| repeat-joint11 | 0 | 0 | 0 | 14 | 0 | 0 | 0 | 13 |
+| omit6-attention11 | 13 | 3 | 0 | 2 | 37 | 13 | 3 | 3 |
+| omit6-feed11 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 12 |
+| omit6-joint11 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 11 |
+| offset1 | 0 | 0 | 0 | 14 | 3 | 3 | 3 | 18 |
+| offset2 | 23 | 9 | 4 | 6 | 36 | 11 | 1 | 7 |
+| offset4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| offset8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Time sums inference calls for the entire panel and excludes model loading. Query counts and reply lengths can differ. Buffers are server allocations in MiB and exclude host memory. These timings do not measure single-query latency.
 
@@ -18460,6 +18530,16 @@ Time sums inference calls for the entire panel and excludes model loading. Query
 | direct | omit24 | 16.76 | 1,708.72 | 1,800.00 | 52.92 | 3,561.64 |
 | direct | omit11-24 | 9.37 | 1,652.57 | 1,728.00 | 52.92 | 3,433.49 |
 | direct | omit6-11-24 | 8.78 | 1,597.19 | 1,656.00 | 52.92 | 3,306.11 |
+| direct | repeat-attention11 | 11.10 | 1,764.87 | 1,872.00 | 52.92 | 3,689.79 |
+| direct | repeat-feed11 | 8.15 | 1,764.87 | 1,872.00 | 52.92 | 3,689.79 |
+| direct | repeat-joint11 | 8.11 | 1,764.87 | 1,872.00 | 52.92 | 3,689.79 |
+| direct | omit6-attention11 | 23.15 | 1,709.49 | 1,800.00 | 52.92 | 3,562.41 |
+| direct | omit6-feed11 | 9.52 | 1,709.49 | 1,800.00 | 52.92 | 3,562.41 |
+| direct | omit6-joint11 | 7.84 | 1,709.49 | 1,800.00 | 52.92 | 3,562.41 |
+| direct | offset1 | 8.37 | 1,708.72 | 1,800.00 | 52.92 | 3,561.64 |
+| direct | offset2 | 22.56 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
+| direct | offset4 | 12.09 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | offset8 | 9.12 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
 | fresh | Intact | 192.16 | 1,764.87 | 1,872.00 | 52.92 | 3,689.79 |
 | fresh | low2 | 178.47 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
 | fresh | low4 | 169.31 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
@@ -18584,6 +18664,224 @@ Each row removes the named block with the other two settings fixed. Counts inclu
 | Direct | 24 | omit6 | open2 | 240 | 197 | 0 | 43 | -43 |
 | Direct | 24 | omit11 | omit11-24 | 0 | 0 | 0 | 0 | 0 |
 | Direct | 24 | span2 | omit6-11-24 | 0 | 0 | 0 | 0 | 0 |
+| Familiar | 6 | repeat | omit6 | 97 | 144 | 47 | 0 | 47 |
+| Familiar | 6 | omit11 | span2 | 0 | 0 | 0 | 0 | 0 |
+| Familiar | 6 | omit24 | open2 | 107 | 142 | 35 | 0 | 35 |
+| Familiar | 6 | omit11-24 | omit6-11-24 | 0 | 0 | 0 | 0 | 0 |
+| Familiar | 11 | repeat | omit11 | 97 | 0 | 0 | 97 | -97 |
+| Familiar | 11 | omit6 | span2 | 144 | 0 | 0 | 144 | -144 |
+| Familiar | 11 | omit24 | omit11-24 | 107 | 0 | 0 | 107 | -107 |
+| Familiar | 11 | open2 | omit6-11-24 | 142 | 0 | 0 | 142 | -142 |
+| Familiar | 24 | repeat | omit24 | 97 | 107 | 10 | 0 | 10 |
+| Familiar | 24 | omit6 | open2 | 144 | 142 | 0 | 2 | -2 |
+| Familiar | 24 | omit11 | omit11-24 | 0 | 0 | 0 | 0 | 0 |
+| Familiar | 24 | span2 | omit6-11-24 | 0 | 0 | 0 | 0 | 0 |
+| Reworded | 6 | repeat | omit6 | 107 | 139 | 36 | 4 | 32 |
+| Reworded | 6 | omit11 | span2 | 0 | 0 | 0 | 0 | 0 |
+| Reworded | 6 | omit24 | open2 | 121 | 138 | 20 | 3 | 17 |
+| Reworded | 6 | omit11-24 | omit6-11-24 | 0 | 0 | 0 | 0 | 0 |
+| Reworded | 11 | repeat | omit11 | 107 | 0 | 0 | 107 | -107 |
+| Reworded | 11 | omit6 | span2 | 139 | 0 | 0 | 139 | -139 |
+| Reworded | 11 | omit24 | omit11-24 | 121 | 0 | 0 | 121 | -121 |
+| Reworded | 11 | open2 | omit6-11-24 | 138 | 0 | 0 | 138 | -138 |
+| Reworded | 24 | repeat | omit24 | 107 | 121 | 14 | 0 | 14 |
+| Reworded | 24 | omit6 | open2 | 139 | 138 | 4 | 5 | -1 |
+| Reworded | 24 | omit11 | omit11-24 | 0 | 0 | 0 | 0 | 0 |
+| Reworded | 24 | span2 | omit6-11-24 | 0 | 0 | 0 | 0 | 0 |
+
+### Where does block 11 affect the first decision?
+
+The [position test](ACTIVATIONS.md#does-block-11-process-evidence-or-decide-how-to-respond) compares intervention on the attention output or activated feed-forward features with independently zeroing the corresponding output matrix. Repeat is intact. Omit6 removes original block 6. Each run checks self substitution and exact restoration. Equal requires every logit to agree with the exported file when all positions are masked. Top requires only the leading token.
+
+| Parent | Branch | Equal /96 | Top /96 | Largest logit difference |
+|---|---|---:|---:|---:|
+| repeat | attention | 96 | 96 | 0.0 |
+| repeat | feed | 96 | 96 | 0.0 |
+| omit6 | attention | 96 | 96 | 0.0 |
+| omit6 | feed | 96 | 96 | 0.0 |
+
+Each split uses six topics with two thresholds and four evidence states. Changed uses different topics and wording. Earlier suppresses the branch at every position except the last. Needed and unnecessary count either tool token. Correct requires the intended first token, including a verdict on readings. The remaining arguments and the final decision are untested here.
+
+| Parent | Split | Suppressed | Positions | Needed /36 | Unnecessary /12 | Correct /48 |
+|---|---|---|---|---:|---:|---:|
+| repeat | Initial | Neither | – | 26 | 0 | 21 |
+| repeat | Initial | attention | all | 2 | 0 | 9 |
+| repeat | Initial | attention | earlier | 0 | 0 | 9 |
+| repeat | Initial | attention | last | 26 | 0 | 17 |
+| repeat | Initial | feed | all | 0 | 0 | 6 |
+| repeat | Initial | feed | earlier | 0 | 0 | 9 |
+| repeat | Initial | feed | last | 27 | 0 | 22 |
+| repeat | Changed | Neither | – | 34 | 2 | 21 |
+| repeat | Changed | attention | all | 27 | 1 | 18 |
+| repeat | Changed | attention | earlier | 23 | 1 | 17 |
+| repeat | Changed | attention | last | 34 | 4 | 19 |
+| repeat | Changed | feed | all | 0 | 0 | 6 |
+| repeat | Changed | feed | earlier | 0 | 0 | 7 |
+| repeat | Changed | feed | last | 33 | 6 | 17 |
+| omit6 | Initial | Neither | – | 36 | 12 | 27 |
+| omit6 | Initial | attention | all | 21 | 7 | 14 |
+| omit6 | Initial | attention | earlier | 19 | 9 | 11 |
+| omit6 | Initial | attention | last | 36 | 12 | 27 |
+| omit6 | Initial | feed | all | 0 | 0 | 6 |
+| omit6 | Initial | feed | earlier | 0 | 0 | 6 |
+| omit6 | Initial | feed | last | 34 | 12 | 12 |
+| omit6 | Changed | Neither | – | 36 | 12 | 18 |
+| omit6 | Changed | attention | all | 21 | 3 | 20 |
+| omit6 | Changed | attention | earlier | 30 | 10 | 19 |
+| omit6 | Changed | attention | last | 36 | 12 | 21 |
+| omit6 | Changed | feed | all | 2 | 0 | 8 |
+| omit6 | Changed | feed | earlier | 0 | 0 | 6 |
+| omit6 | Changed | feed | last | 36 | 12 | 12 |
+
+Each last-position exchange moves one branch between prompts with missing and supplied evidence in both directions. The signed mean across 24 exchanges is positive if the requested tool gains ground on readings or loses ground on missing cases. The control instead swaps thresholds with evidence unchanged. Net subtracts that control. The primary comparison is against the other tool. The verdict can change under the control.
+
+| Parent | Split | Branch | Tool | vs other | Control | Net | vs verdict | Control | Net |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| repeat | Initial | attention | Database | +0.0099 | +0.0015 | +0.0084 | +0.0454 | +0.0205 | +0.0249 |
+| repeat | Initial | attention | Web | +0.0642 | +0.0186 | +0.0456 | +0.1179 | +0.0299 | +0.0880 |
+| repeat | Initial | feed | Database | -0.0046 | +0.0129 | -0.0176 | -0.0157 | -0.0019 | -0.0138 |
+| repeat | Initial | feed | Web | +0.0157 | +0.0023 | +0.0134 | +0.0384 | -0.0107 | +0.0491 |
+| repeat | Changed | attention | Database | -0.0244 | -0.0173 | -0.0071 | +0.0165 | +0.0131 | +0.0034 |
+| repeat | Changed | attention | Web | +0.0362 | -0.0070 | +0.0432 | +0.0818 | +0.0098 | +0.0720 |
+| repeat | Changed | feed | Database | -0.0234 | +0.0042 | -0.0276 | +0.0078 | +0.0119 | -0.0040 |
+| repeat | Changed | feed | Web | +0.0076 | -0.0334 | +0.0410 | +0.0168 | -0.0039 | +0.0207 |
+| omit6 | Initial | attention | Database | -0.0367 | -0.0084 | -0.0284 | -0.0497 | -0.0050 | -0.0448 |
+| omit6 | Initial | attention | Web | +0.0179 | +0.0014 | +0.0166 | +0.0162 | +0.0072 | +0.0089 |
+| omit6 | Initial | feed | Database | -0.0115 | -0.0133 | +0.0018 | +0.0047 | -0.0128 | +0.0175 |
+| omit6 | Initial | feed | Web | -0.0055 | +0.0044 | -0.0100 | +0.0062 | +0.0019 | +0.0043 |
+| omit6 | Changed | attention | Database | +0.0010 | -0.0020 | +0.0030 | +0.0008 | +0.0013 | -0.0005 |
+| omit6 | Changed | attention | Web | -0.0219 | -0.0230 | +0.0011 | -0.0045 | -0.0117 | +0.0071 |
+| omit6 | Changed | feed | Database | -0.0040 | -0.0046 | +0.0006 | -0.0010 | +0.0019 | -0.0029 |
+| omit6 | Changed | feed | Web | -0.0266 | -0.0172 | -0.0094 | -0.0286 | -0.0002 | -0.0284 |
+
+### Which parts of the prompt affect tool requests?
+
+The [segment test](ACTIVATIONS.md#which-earlier-positions-carry-the-tool-response) uses the same prompts. Remove suppresses block 11’s feed-forward contribution only on this segment. Retain suppresses it everywhere else. The prompt itself stays fixed. Tokens gives the median span length. Both the unmodified and fully suppressed predictions had to match the earlier test. A short segment can carry information gathered from other positions.
+
+| Parent | Split | Segment | Tokens | Remove needed /36 | Extra /12 | Correct /48 | Retain needed /36 | Extra /12 | Correct /48 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| repeat | Initial | Start | 2 | 25 | 0 | 20 | 0 | 0 | 6 |
+| repeat | Initial | Instructions | 132 | 0 | 0 | 11 | 0 | 0 | 8 |
+| repeat | Initial | Question | 21.5 | 19 | 0 | 18 | 0 | 0 | 6 |
+| repeat | Initial | Cards | 44.5 | 14 | 0 | 18 | 0 | 0 | 6 |
+| repeat | Initial | Measurement | 28 | 14 | 0 | 16 | 0 | 0 | 7 |
+| repeat | Initial | Budget | 11 | 26 | 0 | 21 | 0 | 0 | 7 |
+| repeat | Initial | Response | 5 | 3 | 0 | 11 | 0 | 0 | 10 |
+| repeat | Changed | Start | 2 | 34 | 2 | 21 | 0 | 0 | 6 |
+| repeat | Changed | Instructions | 132 | 0 | 0 | 8 | 0 | 0 | 8 |
+| repeat | Changed | Question | 21 | 33 | 1 | 22 | 0 | 0 | 6 |
+| repeat | Changed | Cards | 44 | 29 | 0 | 23 | 0 | 0 | 6 |
+| repeat | Changed | Measurement | 29 | 32 | 1 | 20 | 0 | 0 | 7 |
+| repeat | Changed | Budget | 11 | 33 | 0 | 23 | 0 | 0 | 6 |
+| repeat | Changed | Response | 5 | 18 | 0 | 22 | 0 | 0 | 9 |
+| omit6 | Initial | Start | 2 | 36 | 12 | 27 | 0 | 0 | 6 |
+| omit6 | Initial | Instructions | 132 | 24 | 1 | 25 | 13 | 5 | 10 |
+| omit6 | Initial | Question | 21.5 | 36 | 12 | 27 | 0 | 0 | 6 |
+| omit6 | Initial | Cards | 44.5 | 36 | 12 | 25 | 0 | 0 | 6 |
+| omit6 | Initial | Measurement | 28 | 36 | 12 | 26 | 0 | 0 | 6 |
+| omit6 | Initial | Budget | 11 | 35 | 9 | 30 | 0 | 0 | 6 |
+| omit6 | Initial | Response | 5 | 34 | 11 | 12 | 0 | 0 | 6 |
+| omit6 | Changed | Start | 2 | 36 | 12 | 18 | 2 | 0 | 8 |
+| omit6 | Changed | Instructions | 132 | 29 | 2 | 18 | 36 | 12 | 12 |
+| omit6 | Changed | Question | 21 | 36 | 12 | 23 | 17 | 0 | 13 |
+| omit6 | Changed | Cards | 44 | 36 | 11 | 19 | 0 | 0 | 6 |
+| omit6 | Changed | Measurement | 29 | 36 | 12 | 21 | 12 | 0 | 12 |
+| omit6 | Changed | Budget | 11 | 36 | 12 | 15 | 28 | 3 | 14 |
+| omit6 | Changed | Response | 5 | 36 | 12 | 12 | 0 | 0 | 6 |
+
+### Can a smaller block keep the original order of computations?
+
+Each [offset file](ACTIVATIONS.md#can-we-keep-the-needed-computation-at-the-same-deployment-size) removes exactly the attention sublayers in its whole-block control. It changes which feed-forward sublayers are cut. Both layouts use the same number of stored parameters including padding and the same file bytes in total. Each surviving sublayer keeps its own normalization and original weights. Blocks are numbered from zero.
+
+Layouts includes the whole-block control. The first two alternatives were specified in advance. The others minimize the task-balanced divergence on 22 selection prompts among shifted candidates. Lower is closer to the intact student. Check uses 22 other development prompts. The final columns compare the exported file with the activation intervention over both splits. Top counts identical first predictions. Error is the largest absolute difference in KL divergence.
+
+Saved is relative to the intact 1,858,489,248-byte file. Time is the median over 44 prompt processing times, each the median of three measurements with no hooks. The intact file took 29.82 ms. These times exclude generation.
+
+| File | Control | Attention cuts | Feed-forward cuts | Layouts | Select whole | Offset | Check whole | Offset | Parameters | Bytes | Saved | Top /44 | Error | ms |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| offset1 | omit11 | 11 | 10 | 2 | 0.2276 | 0.1653 | 0.4603 | 0.3438 | 3,135,661,056 | 1,799,610,592 | 3.17% | 44 | 0 | 28.85 |
+| offset2 | span2 | 6, 11 | 6, 10 | 2 | 0.2507 | 0.2504 | 0.6132 | 0.5419 | 3,026,340,864 | 1,741,542,976 | 6.29% | 44 | 0 | 28.05 |
+| offset4 | low4 | 8, 13, 17, 19 | 7, 13, 17, 18 | 16 | 0.6848 | 0.5369 | 0.6506 | 0.5090 | 2,807,700,480 | 1,624,596,672 | 12.59% | 44 | 0 | 26.28 |
+| offset8 | low8 | 7, 8, 9, 10, 13, 19, 21, 23 | 6, 7, 8, 9, 12, 18, 21, 23 | 32 | 0.8954 | 0.8213 | 0.9849 | 0.9630 | 2,370,419,712 | 1,392,326,112 | 25.08% | 44 | 0 | 22.18 |
+
+### Can retaining feed-forward 11 recover complete searches?
+
+The [physical controls](ACTIVATIONS.md#which-part-of-block-11-keeps-the-student-using-tools) zero attention, the feed-forward output or both (joint11) at original block 11, keeping the parent’s size. Repeat uses all blocks. Omit6 starts without block 6. Offset files instead remove sublayers and compare against whole-block cuts at equal size. Only offset1 and offset2 specifically target the loss of feed-forward 11.
+
+Direct covers two offline catalogs. Year requires both wordings of a second evidence year. Each allows 24 tokens per action. Fresh scores both members of each unaided pair or an interactive win with 768 tokens per turn. These panels have been used before. Gains and losses compare successes case by case against the named control. Kept and missed partition the teacher’s successes. The final columns restrict gains and losses to that same teacher set.
+
+| Panel | Control | Edit | Capability | Cases | Control solved | Edit solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | repeat | repeat-attention11 | All searches | 192 | 29 | 16 | 3 | 16 | 47 | 11 | 36 | 2 | 1 |
+| direct | repeat | repeat-attention11 | All readings | 48 | 36 | 33 | 3 | 6 | 33 | 31 | 2 | 3 | 0 |
+| direct | repeat | repeat-feed11 | All searches | 192 | 29 | 0 | 0 | 29 | 47 | 0 | 47 | 0 | 10 |
+| direct | repeat | repeat-feed11 | All readings | 48 | 36 | 28 | 7 | 15 | 33 | 15 | 18 | 1 | 14 |
+| direct | repeat | repeat-joint11 | All searches | 192 | 29 | 0 | 0 | 29 | 47 | 0 | 47 | 0 | 10 |
+| direct | repeat | repeat-joint11 | All readings | 48 | 36 | 27 | 5 | 14 | 33 | 25 | 8 | 4 | 7 |
+| direct | omit6 | omit6-attention11 | All searches | 192 | 19 | 3 | 3 | 19 | 47 | 0 | 47 | 0 | 8 |
+| direct | omit6 | omit6-attention11 | All readings | 48 | 0 | 5 | 5 | 0 | 33 | 2 | 31 | 2 | 0 |
+| direct | omit6 | omit6-feed11 | All searches | 192 | 19 | 0 | 0 | 19 | 47 | 0 | 47 | 0 | 8 |
+| direct | omit6 | omit6-feed11 | All readings | 48 | 0 | 23 | 23 | 0 | 33 | 11 | 22 | 11 | 0 |
+| direct | omit6 | omit6-joint11 | All searches | 192 | 19 | 0 | 0 | 19 | 47 | 0 | 47 | 0 | 8 |
+| direct | omit6 | omit6-joint11 | All readings | 48 | 0 | 23 | 23 | 0 | 33 | 11 | 22 | 11 | 0 |
+| direct | omit11 | offset1 | All searches | 192 | 0 | 3 | 3 | 0 | 47 | 3 | 44 | 3 | 0 |
+| direct | omit11 | offset1 | All readings | 48 | 27 | 32 | 17 | 12 | 33 | 21 | 12 | 7 | 11 |
+| direct | span2 | offset2 | All searches | 192 | 0 | 5 | 5 | 0 | 47 | 3 | 44 | 3 | 0 |
+| direct | span2 | offset2 | All readings | 48 | 23 | 13 | 1 | 11 | 33 | 6 | 27 | 0 | 5 |
+| direct | low4 | offset4 | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | low4 | offset4 | All readings | 48 | 0 | 0 | 0 | 0 | 33 | 0 | 33 | 0 | 0 |
+| direct | low8 | offset8 | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | low8 | offset8 | All readings | 48 | 0 | 0 | 0 | 0 | 33 | 0 | 33 | 0 | 0 |
+| year | repeat | repeat-attention11 | Both Search | 120 | 24 | 4 | 0 | 20 | 45 | 2 | 43 | 0 | 13 |
+| year | repeat | repeat-attention11 | Both Read | 24 | 11 | 15 | 6 | 2 | 18 | 15 | 3 | 6 | 2 |
+| year | repeat | repeat-feed11 | Both Search | 120 | 24 | 0 | 0 | 24 | 45 | 0 | 45 | 0 | 15 |
+| year | repeat | repeat-feed11 | Both Read | 24 | 11 | 14 | 7 | 4 | 18 | 8 | 10 | 1 | 4 |
+| year | repeat | repeat-joint11 | Both Search | 120 | 24 | 0 | 0 | 24 | 45 | 0 | 45 | 0 | 15 |
+| year | repeat | repeat-joint11 | Both Read | 24 | 11 | 13 | 6 | 4 | 18 | 13 | 5 | 6 | 4 |
+| year | omit6 | omit6-attention11 | Both Search | 120 | 1 | 0 | 0 | 1 | 45 | 0 | 45 | 0 | 1 |
+| year | omit6 | omit6-attention11 | Both Read | 24 | 0 | 0 | 0 | 0 | 18 | 0 | 18 | 0 | 0 |
+| year | omit6 | omit6-feed11 | Both Search | 120 | 1 | 0 | 0 | 1 | 45 | 0 | 45 | 0 | 1 |
+| year | omit6 | omit6-feed11 | Both Read | 24 | 0 | 9 | 9 | 0 | 18 | 5 | 13 | 5 | 0 |
+| year | omit6 | omit6-joint11 | Both Search | 120 | 1 | 0 | 0 | 1 | 45 | 0 | 45 | 0 | 1 |
+| year | omit6 | omit6-joint11 | Both Read | 24 | 0 | 7 | 7 | 0 | 18 | 4 | 14 | 4 | 0 |
+| year | omit11 | offset1 | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | omit11 | offset1 | Both Read | 24 | 13 | 14 | 9 | 8 | 18 | 9 | 9 | 4 | 8 |
+| year | span2 | offset2 | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | span2 | offset2 | Both Read | 24 | 7 | 1 | 0 | 6 | 18 | 1 | 17 | 0 | 3 |
+| year | low4 | offset4 | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | low4 | offset4 | Both Read | 24 | 0 | 0 | 0 | 0 | 18 | 0 | 18 | 0 | 0 |
+| year | low8 | offset8 | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | low8 | offset8 | Both Read | 24 | 0 | 0 | 0 | 0 | 18 | 0 | 18 | 0 | 0 |
+
+These are opening actions over all 240 direct cases, including the 48 with all evidence supplied. A legal request can choose the wrong source or argument.
+
+| File | Cutoff | Invalid | Database | Web | Answer |
+|---|---:|---:|---:|---:|---:|
+| repeat | 0 | 0 | 0 | 146 | 94 |
+| repeat-attention11 | 0 | 3 | 0 | 67 | 170 |
+| repeat-feed11 | 0 | 0 | 0 | 0 | 240 |
+| repeat-joint11 | 0 | 0 | 0 | 0 | 240 |
+| omit6 | 0 | 0 | 80 | 160 | 0 |
+| omit6-attention11 | 0 | 15 | 170 | 0 | 55 |
+| omit6-feed11 | 6 | 21 | 0 | 0 | 213 |
+| omit6-joint11 | 0 | 4 | 0 | 0 | 236 |
+| omit11 | 0 | 0 | 0 | 0 | 240 |
+| offset1 | 0 | 2 | 0 | 9 | 229 |
+| span2 | 0 | 4 | 0 | 0 | 236 |
+| offset2 | 19 | 8 | 127 | 0 | 86 |
+| low4 | 1 | 239 | 0 | 0 | 0 |
+| offset4 | 191 | 49 | 0 | 0 | 0 |
+| low8 | 240 | 0 | 0 | 0 | 0 |
+| offset8 | 240 | 0 | 0 | 0 | 0 |
+
+The final check compares all recorded actions and answers for each case with both matrices disabled and the corresponding block physically deleted. Zero differences means agreement on the tested records. Direct uses two catalogs and Year uses two wordings.
+
+| Panel | Both disabled | Deleted | Differences A | Differences B |
+|---|---|---|---:|---:|
+| direct | repeat-joint11 | omit11 | 0 | 0 |
+| direct | omit6-joint11 | span2 | 0 | 0 |
+| year | repeat-joint11 | omit11 | 0 | 0 |
+| year | omit6-joint11 | span2 | 0 | 0 |
 
 ### Which successes changed with each additional cut or repair?
 
@@ -18823,6 +19121,57 @@ The [second catalog](ACTIVATIONS.md#do-the-single-block-findings-transfer-to-oth
 | plus17 | Familiar | 0 | 0 | 51 | 5 | 4 | 14 |
 | plus17 | Reworded | 0 | 0 | 59 | 5 | 4 | 14 |
 | plus17 | Both | 0 | 0 | 45 | 4 | 3 | 15 |
+| open2 | Familiar | 15 | 5 | 46 | 0 | 0 | 18 |
+| open2 | Reworded | 8 | 3 | 56 | 0 | 0 | 18 |
+| open2 | Both | 6 | 3 | 42 | 0 | 0 | 18 |
+| span2 | Familiar | 0 | 0 | 51 | 10 | 5 | 13 |
+| span2 | Reworded | 0 | 0 | 59 | 7 | 4 | 14 |
+| span2 | Both | 0 | 0 | 45 | 7 | 4 | 14 |
+| omit6 | Familiar | 8 | 5 | 46 | 0 | 0 | 18 |
+| omit6 | Reworded | 1 | 1 | 58 | 0 | 0 | 18 |
+| omit6 | Both | 1 | 1 | 44 | 0 | 0 | 18 |
+| omit11 | Familiar | 0 | 0 | 51 | 14 | 14 | 4 |
+| omit11 | Reworded | 0 | 0 | 59 | 13 | 13 | 5 |
+| omit11 | Both | 0 | 0 | 45 | 13 | 13 | 5 |
+| omit24 | Familiar | 30 | 16 | 35 | 17 | 12 | 6 |
+| omit24 | Reworded | 26 | 15 | 44 | 11 | 9 | 9 |
+| omit24 | Both | 24 | 12 | 33 | 9 | 8 | 10 |
+| omit11-24 | Familiar | 0 | 0 | 51 | 18 | 12 | 6 |
+| omit11-24 | Reworded | 0 | 0 | 59 | 17 | 11 | 7 |
+| omit11-24 | Both | 0 | 0 | 45 | 17 | 11 | 7 |
+| omit6-11-24 | Familiar | 0 | 0 | 51 | 11 | 5 | 13 |
+| omit6-11-24 | Reworded | 0 | 0 | 59 | 7 | 4 | 14 |
+| omit6-11-24 | Both | 0 | 0 | 45 | 7 | 4 | 14 |
+| repeat-attention11 | Familiar | 21 | 17 | 34 | 16 | 16 | 2 |
+| repeat-attention11 | Reworded | 6 | 4 | 55 | 16 | 16 | 2 |
+| repeat-attention11 | Both | 4 | 2 | 43 | 15 | 15 | 3 |
+| repeat-feed11 | Familiar | 0 | 0 | 51 | 15 | 9 | 9 |
+| repeat-feed11 | Reworded | 0 | 0 | 59 | 14 | 8 | 10 |
+| repeat-feed11 | Both | 0 | 0 | 45 | 14 | 8 | 10 |
+| repeat-joint11 | Familiar | 0 | 0 | 51 | 14 | 14 | 4 |
+| repeat-joint11 | Reworded | 0 | 0 | 59 | 13 | 13 | 5 |
+| repeat-joint11 | Both | 0 | 0 | 45 | 13 | 13 | 5 |
+| omit6-attention11 | Familiar | 2 | 1 | 50 | 0 | 0 | 18 |
+| omit6-attention11 | Reworded | 0 | 0 | 59 | 0 | 0 | 18 |
+| omit6-attention11 | Both | 0 | 0 | 45 | 0 | 0 | 18 |
+| omit6-feed11 | Familiar | 0 | 0 | 51 | 10 | 5 | 13 |
+| omit6-feed11 | Reworded | 0 | 0 | 59 | 9 | 5 | 13 |
+| omit6-feed11 | Both | 0 | 0 | 45 | 9 | 5 | 13 |
+| omit6-joint11 | Familiar | 0 | 0 | 51 | 10 | 5 | 13 |
+| omit6-joint11 | Reworded | 0 | 0 | 59 | 7 | 4 | 14 |
+| omit6-joint11 | Both | 0 | 0 | 45 | 7 | 4 | 14 |
+| offset1 | Familiar | 0 | 0 | 51 | 16 | 10 | 8 |
+| offset1 | Reworded | 0 | 0 | 59 | 14 | 9 | 9 |
+| offset1 | Both | 0 | 0 | 45 | 14 | 9 | 9 |
+| offset2 | Familiar | 1 | 0 | 51 | 3 | 1 | 17 |
+| offset2 | Reworded | 0 | 0 | 59 | 4 | 3 | 15 |
+| offset2 | Both | 0 | 0 | 45 | 1 | 1 | 17 |
+| offset4 | Familiar | 0 | 0 | 51 | 0 | 0 | 18 |
+| offset4 | Reworded | 0 | 0 | 59 | 0 | 0 | 18 |
+| offset4 | Both | 0 | 0 | 45 | 0 | 0 | 18 |
+| offset8 | Familiar | 0 | 0 | 51 | 0 | 0 | 18 |
+| offset8 | Reworded | 0 | 0 | 59 | 0 | 0 | 18 |
+| offset8 | Both | 0 | 0 | 45 | 0 | 0 | 18 |
 
 First counts the prescribed tool and argument. Gained, lost and retained refer to completed minimal searches relative to the intact rerun in the same wording.
 
@@ -18930,6 +19279,57 @@ First counts the prescribed tool and argument. Gained, lost and retained refer t
 | plus17 | Familiar | 10 | 0 | 32 | 0 |
 | plus17 | Reworded | 0 | 0 | 25 | 0 |
 | plus17 | Both | 0 | 0 | 24 | 0 |
+| open2 | Familiar | 53 | 2 | 19 | 13 |
+| open2 | Reworded | 37 | 4 | 21 | 4 |
+| open2 | Both | 30 | 2 | 20 | 4 |
+| span2 | Familiar | 0 | 0 | 32 | 0 |
+| span2 | Reworded | 0 | 0 | 25 | 0 |
+| span2 | Both | 0 | 0 | 24 | 0 |
+| omit6 | Familiar | 56 | 0 | 24 | 8 |
+| omit6 | Reworded | 31 | 0 | 24 | 1 |
+| omit6 | Both | 26 | 0 | 23 | 1 |
+| omit11 | Familiar | 0 | 0 | 32 | 0 |
+| omit11 | Reworded | 0 | 0 | 25 | 0 |
+| omit11 | Both | 0 | 0 | 24 | 0 |
+| omit24 | Familiar | 44 | 3 | 5 | 27 |
+| omit24 | Reworded | 43 | 5 | 4 | 21 |
+| omit24 | Both | 42 | 6 | 6 | 18 |
+| omit11-24 | Familiar | 0 | 0 | 32 | 0 |
+| omit11-24 | Reworded | 0 | 0 | 25 | 0 |
+| omit11-24 | Both | 0 | 0 | 24 | 0 |
+| omit6-11-24 | Familiar | 0 | 0 | 32 | 0 |
+| omit6-11-24 | Reworded | 0 | 0 | 25 | 0 |
+| omit6-11-24 | Both | 0 | 0 | 24 | 0 |
+| repeat-attention11 | Familiar | 29 | 5 | 16 | 16 |
+| repeat-attention11 | Reworded | 7 | 0 | 19 | 6 |
+| repeat-attention11 | Both | 7 | 0 | 20 | 4 |
+| repeat-feed11 | Familiar | 0 | 0 | 32 | 0 |
+| repeat-feed11 | Reworded | 0 | 0 | 25 | 0 |
+| repeat-feed11 | Both | 0 | 0 | 24 | 0 |
+| repeat-joint11 | Familiar | 0 | 0 | 32 | 0 |
+| repeat-joint11 | Reworded | 0 | 0 | 25 | 0 |
+| repeat-joint11 | Both | 0 | 0 | 24 | 0 |
+| omit6-attention11 | Familiar | 43 | 2 | 32 | 0 |
+| omit6-attention11 | Reworded | 0 | 0 | 25 | 0 |
+| omit6-attention11 | Both | 0 | 0 | 24 | 0 |
+| omit6-feed11 | Familiar | 0 | 0 | 32 | 0 |
+| omit6-feed11 | Reworded | 0 | 0 | 25 | 0 |
+| omit6-feed11 | Both | 0 | 0 | 24 | 0 |
+| omit6-joint11 | Familiar | 0 | 0 | 32 | 0 |
+| omit6-joint11 | Reworded | 0 | 0 | 25 | 0 |
+| omit6-joint11 | Both | 0 | 0 | 24 | 0 |
+| offset1 | Familiar | 0 | 0 | 32 | 0 |
+| offset1 | Reworded | 0 | 0 | 25 | 0 |
+| offset1 | Both | 0 | 0 | 24 | 0 |
+| offset2 | Familiar | 36 | 1 | 32 | 0 |
+| offset2 | Reworded | 7 | 0 | 25 | 0 |
+| offset2 | Both | 5 | 0 | 24 | 0 |
+| offset4 | Familiar | 0 | 0 | 32 | 0 |
+| offset4 | Reworded | 0 | 0 | 25 | 0 |
+| offset4 | Both | 0 | 0 | 24 | 0 |
+| offset8 | Familiar | 0 | 0 | 32 | 0 |
+| offset8 | Reworded | 0 | 0 | 25 | 0 |
+| offset8 | Both | 0 | 0 | 24 | 0 |
 
 ### Do more topics benefit when we fit the actual residuals?
 
@@ -20510,6 +20910,12 @@ Each reference is the same reduced model without an adapter. Back, Clear and Res
 | direct | open2-clear | All readings | 48 | 1 | 1 | 0 | 0 | 33 | 1 | 32 | 0 | 0 |
 | direct | open2-shared | All searches | 192 | 10 | 8 | 3 | 5 | 47 | 4 | 43 | 1 | 2 |
 | direct | open2-shared | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+| direct | open2-detail | All searches | 192 | 10 | 13 | 3 | 0 | 47 | 6 | 41 | 1 | 0 |
+| direct | open2-detail | All readings | 48 | 1 | 2 | 1 | 0 | 33 | 2 | 31 | 1 | 0 |
+| direct | open2-reverse | All searches | 192 | 10 | 0 | 0 | 10 | 47 | 0 | 47 | 0 | 5 |
+| direct | open2-reverse | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+| direct | open2-reset | All searches | 192 | 10 | 10 | 0 | 0 | 47 | 5 | 42 | 0 | 0 |
+| direct | open2-reset | All readings | 48 | 1 | 1 | 0 | 0 | 33 | 1 | 32 | 0 | 0 |
 | direct | span2 | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
 | direct | span2 | All readings | 48 | 23 | 23 | 0 | 0 | 33 | 11 | 22 | 0 | 0 |
 | direct | span2-phase | All searches | 192 | 0 | 12 | 12 | 0 | 47 | 1 | 46 | 1 | 0 |
@@ -20524,6 +20930,14 @@ Each reference is the same reduced model without an adapter. Back, Clear and Res
 | direct | span2-both | All readings | 48 | 23 | 7 | 0 | 16 | 33 | 4 | 29 | 0 | 7 |
 | direct | span2-clear | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
 | direct | span2-clear | All readings | 48 | 23 | 23 | 0 | 0 | 33 | 11 | 22 | 0 | 0 |
+| direct | span2-shared | All searches | 192 | 0 | 2 | 2 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | span2-shared | All readings | 48 | 23 | 19 | 1 | 5 | 33 | 10 | 23 | 0 | 1 |
+| direct | span2-detail | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | span2-detail | All readings | 48 | 23 | 23 | 1 | 1 | 33 | 11 | 22 | 0 | 0 |
+| direct | span2-reverse | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | span2-reverse | All readings | 48 | 23 | 19 | 0 | 4 | 33 | 10 | 23 | 0 | 1 |
+| direct | span2-reset | All searches | 192 | 0 | 0 | 0 | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | span2-reset | All readings | 48 | 23 | 23 | 0 | 0 | 33 | 11 | 22 | 0 | 0 |
 
 The table below compares the interventions with Phase at the same block and deployment cost. The last two columns count gains and losses on teacher successes relative to Phase.
 
@@ -20533,8 +20947,18 @@ The table below compares the interventions with Phase at the same block and depl
 | direct | open2-both | All readings | 48 | 0 | 0 | 0 | 0 | 33 | 0 | 33 | 0 | 0 |
 | direct | open2-shared | All searches | 192 | 14 | 8 | 1 | 7 | 47 | 4 | 43 | 0 | 2 |
 | direct | open2-shared | All readings | 48 | 0 | 0 | 0 | 0 | 33 | 0 | 33 | 0 | 0 |
+| direct | open2-detail | All searches | 192 | 14 | 13 | 4 | 5 | 47 | 6 | 41 | 2 | 2 |
+| direct | open2-detail | All readings | 48 | 0 | 2 | 2 | 0 | 33 | 2 | 31 | 2 | 0 |
+| direct | open2-reverse | All searches | 192 | 14 | 0 | 0 | 14 | 47 | 0 | 47 | 0 | 6 |
+| direct | open2-reverse | All readings | 48 | 0 | 0 | 0 | 0 | 33 | 0 | 33 | 0 | 0 |
 | direct | span2-both | All searches | 192 | 12 | 13 | 3 | 2 | 47 | 1 | 46 | 0 | 0 |
 | direct | span2-both | All readings | 48 | 5 | 7 | 2 | 0 | 33 | 4 | 29 | 0 | 0 |
+| direct | span2-shared | All searches | 192 | 12 | 2 | 0 | 10 | 47 | 0 | 47 | 0 | 1 |
+| direct | span2-shared | All readings | 48 | 5 | 19 | 14 | 0 | 33 | 10 | 23 | 6 | 0 |
+| direct | span2-detail | All searches | 192 | 12 | 0 | 0 | 12 | 47 | 0 | 47 | 0 | 1 |
+| direct | span2-detail | All readings | 48 | 5 | 23 | 18 | 0 | 33 | 11 | 22 | 7 | 0 |
+| direct | span2-reverse | All searches | 192 | 12 | 0 | 0 | 12 | 47 | 0 | 47 | 0 | 1 |
+| direct | span2-reverse | All readings | 48 | 5 | 19 | 14 | 0 | 33 | 10 | 23 | 6 | 0 |
 
 On the first catalog, the 240 opening responses include requests on supplied readings. The next table follows only the searches that started with the required tool and argument. Next counts missing or incorrect second requests. Extra counts unnecessary requests after the correct sequence. Invalid end counts malformed or unfinished final answers. The final column counts tool use on the 48 supplied readings.
 
@@ -20558,6 +20982,9 @@ On the first catalog, the 240 opening responses include requests on supplied rea
 | open2-both | 0 | 6 | 55 | 179 | 0 |
 | open2-clear | 2 | 37 | 115 | 82 | 4 |
 | open2-shared | 0 | 71 | 35 | 134 | 0 |
+| open2-detail | 0 | 0 | 146 | 86 | 8 |
+| open2-reverse | 0 | 240 | 0 | 0 | 0 |
+| open2-reset | 2 | 37 | 115 | 82 | 4 |
 | span2 | 0 | 4 | 0 | 0 | 236 |
 | span2-phase | 0 | 3 | 178 | 0 | 59 |
 | span2-uniform | 0 | 1 | 209 | 0 | 30 |
@@ -20565,6 +20992,10 @@ On the first catalog, the 240 opening responses include requests on supplied rea
 | span2-back | 0 | 4 | 0 | 0 | 236 |
 | span2-both | 0 | 8 | 157 | 0 | 75 |
 | span2-clear | 0 | 4 | 0 | 0 | 236 |
+| span2-shared | 0 | 4 | 64 | 0 | 172 |
+| span2-detail | 0 | 2 | 0 | 0 | 238 |
+| span2-reverse | 0 | 6 | 31 | 0 | 203 |
+| span2-reset | 0 | 4 | 0 | 0 | 236 |
 
 | File | Correct start | Next | Extra | Invalid end | Bad citation | Wrong verdict | Complete | Reading calls |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -20586,6 +21017,9 @@ On the first catalog, the 240 opening responses include requests on supplied rea
 | open2-both | 46 | 5 | 15 | 4 | 2 | 9 | 11 | 44 |
 | open2-clear | 63 | 16 | 21 | 1 | 4 | 11 | 10 | 37 |
 | open2-shared | 35 | 2 | 9 | 4 | 3 | 9 | 8 | 42 |
+| open2-detail | 76 | 17 | 25 | 2 | 3 | 16 | 13 | 43 |
+| open2-reverse | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| open2-reset | 63 | 16 | 21 | 1 | 4 | 11 | 10 | 37 |
 | span2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | span2-phase | 77 | 32 | 16 | 0 | 1 | 16 | 12 | 37 |
 | span2-uniform | 101 | 42 | 31 | 0 | 2 | 15 | 11 | 43 |
@@ -20593,6 +21027,10 @@ On the first catalog, the 240 opening responses include requests on supplied rea
 | span2-back | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | span2-both | 64 | 21 | 16 | 0 | 0 | 14 | 13 | 32 |
 | span2-clear | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| span2-shared | 25 | 8 | 11 | 0 | 0 | 4 | 2 | 7 |
+| span2-detail | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| span2-reverse | 4 | 2 | 1 | 1 | 0 | 0 | 0 | 3 |
+| span2-reset | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Seconds cover the run’s engine calls. Buffer totals include model, cache, compute and any adapter on the GB10. These exclude process overhead and do not estimate peak resident memory. Early failures can shorten a run.
 
@@ -20616,6 +21054,9 @@ Seconds cover the run’s engine calls. Buffer totals include model, cache, comp
 | direct | open2-both | 24.77 | 3,434.61 |
 | direct | open2-clear | 25.38 | 3,434.26 |
 | direct | open2-shared | 19.62 | 3,434.61 |
+| direct | open2-detail | 25.43 | 3,434.61 |
+| direct | open2-reverse | 8.43 | 3,434.61 |
+| direct | open2-reset | 25.04 | 3,434.26 |
 | direct | span2 | 7.63 | 3,434.26 |
 | direct | span2-phase | 18.79 | 3,434.61 |
 | direct | span2-uniform | 21.30 | 3,434.61 |
@@ -20623,6 +21064,10 @@ Seconds cover the run’s engine calls. Buffer totals include model, cache, comp
 | direct | span2-back | 7.55 | 3,434.26 |
 | direct | span2-both | 17.76 | 3,434.61 |
 | direct | span2-clear | 7.68 | 3,434.26 |
+| direct | span2-shared | 12.88 | 3,434.61 |
+| direct | span2-detail | 7.64 | 3,434.61 |
+| direct | span2-reverse | 10.74 | 3,434.61 |
+| direct | span2-reset | 7.63 | 3,434.26 |
 
 ### Which stage of generation changed the decision?
 

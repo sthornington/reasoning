@@ -97,7 +97,7 @@ def observation(line, label):
     return [token, value]
 
 
-def decode(fp, groups, requests):
+def decode(fp, groups, requests, *, encode=mask):
     send, receive = fp.stdin, fp.stdout
     send.write(prefix(groups))
     send.flush()
@@ -110,7 +110,7 @@ def decode(fp, groups, requests):
     def evaluate(split, layout):
         count = len(groups[split])
         first = sum(map(len, groups[:split]))
-        key = mask(layout)
+        key = encode(layout)
         req = f"{first} {count} {key}"
         print(req, file=send, flush=True)
         results = [observation(receive.readline(), str(key)) for _ in range(count)]
@@ -126,7 +126,9 @@ def decode(fp, groups, requests):
     return output
 
 
-def interact(path, groups, requests, device="gpu", *, logs=ROOT, executable=EXE):
+def interact(
+    path, groups, requests, device="gpu", *, logs=ROOT, executable=EXE, encode=mask
+):
     with (
         (logs / f"{device}.log").open("wb") as log,
         subprocess.Popen(
@@ -138,7 +140,7 @@ def interact(path, groups, requests, device="gpu", *, logs=ROOT, executable=EXE)
         ) as proc,
     ):
         try:
-            return decode(proc, groups, requests)
+            return decode(proc, groups, requests, encode=encode)
         except BaseException:
             if proc.poll() is None:
                 proc.kill()

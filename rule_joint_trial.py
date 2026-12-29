@@ -7,6 +7,7 @@ import rule_band_fit as bands
 import rule_bridge_general as b
 import rule_chain_fit as chain
 import rule_chain_mix as crossed
+import rule_eleven as eleven
 import rule_gap_factor as factor
 import rule_joint_fit as fit
 import rule_joint_isolate as isolate
@@ -14,6 +15,7 @@ import rule_joint_parts as parts
 import rule_keep14 as protect
 import rule_span_cross as cube
 import rule_span_files as span
+import rule_substeps as steps
 from binding_portable import checksum
 from skills_probe import digest
 from width_study import read
@@ -25,6 +27,10 @@ TASKS = ("direct", "fresh")
 
 
 def study(arm):
+    if arm in steps.ARMS:
+        return steps
+    if arm in eleven.ARMS:
+        return eleven
     if arm in cube.ARMS:
         return cube
     if arm in span.ARMS:
@@ -59,6 +65,8 @@ def job(arm, task):
 
     origin = b.job("matched", task)
     fit_marker = chain.marker(chain.ARMS[arm]) if arm in chain.ARMS else study(arm).DONE
+    if arm in steps.ARMS:
+        fit_marker = steps.TEST
     if arm in span.ARMS:
         fit_marker = span.TEST
     if arm in cube.ARMS:

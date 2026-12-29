@@ -202,7 +202,9 @@ class JointTests(TestCase):
             set(y.ARMS[32:40]),
             {"plus13", "plus17", "open2", "span2", "open4", "span4", "open8", "span8"},
         )
-        self.assertEqual(set(y.ARMS[40:]), set(trial.cube.ARMS))
+        self.assertEqual(
+            y.ARMS[40:], (*trial.cube.ARMS, *trial.eleven.ARMS, *trial.steps.ARMS)
+        )
 
     def test_projection_switches(self):
         x = trial.crossed

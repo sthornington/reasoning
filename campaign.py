@@ -364,6 +364,8 @@ def order_followups(early_layouts, trimmed):
     import rule_depth_trial
     import rule_direct
     import rule_duration
+    import rule_eleven_prompt
+    import rule_eleven_time
     import rule_end
     import rule_energy
     import rule_energy_trial
@@ -1995,10 +1997,25 @@ def order_followups(early_layouts, trimmed):
                                                                     for component in (*rule_card_live.parts.MODES,"reset"):
                                                                         for recipient in rule_card_live.parts.LIVE:
                                                                             yield rule_card_live.job(recipient+"-"+component,"direct")
+                                                                    yield rule_joint_trial.eleven.job()
+                                                                    for eleven_arm in rule_joint_trial.eleven.ARMS:
+                                                                        yield rule_joint_trial.job(eleven_arm,"direct")
                                                                     for span_method in rule_span.METHODS:
                                                                         yield rule_joint_year.job(span_method+"2")
+                                                                    for parent_arm in rule_joint_trial.eleven.PARENTS:
+                                                                        yield rule_eleven_time.job(parent_arm)
+                                                                    for substep_stage in ("scan","export","test"):
+                                                                        yield rule_joint_trial.steps.job(substep_stage)
+                                                                    for offset_arm in rule_joint_trial.steps.ARMS:
+                                                                        yield rule_joint_trial.job(offset_arm,"direct")
+                                                                    for parent_arm in rule_joint_trial.eleven.PARENTS:
+                                                                        yield rule_eleven_prompt.job(parent_arm)
                                                                     for combination in rule_joint_trial.cube.ARMS:
                                                                         yield rule_joint_year.job(combination)
+                                                                    for eleven_arm in rule_joint_trial.eleven.ARMS:
+                                                                        yield rule_joint_year.job(eleven_arm)
+                                                                    for offset_arm in rule_joint_trial.steps.ARMS:
+                                                                        yield rule_joint_year.job(offset_arm)
                                                                     for repair_suffix in (*rule_restore_fit.MODES,"back"):
                                                                         for recipient in rule_restore_trace.BASES:
                                                                             yield rule_card_live.job(recipient+"-"+repair_suffix,"year")
@@ -2008,6 +2025,8 @@ def order_followups(early_layouts, trimmed):
                                                                     for component in (*rule_card_live.parts.MODES,"reset"):
                                                                         for recipient in rule_card_live.parts.LIVE:
                                                                             yield rule_card_live.job(recipient+"-"+component,"year")
+                                                                    for offset_arm in rule_joint_trial.steps.ARMS:
+                                                                        yield rule_joint_trial.job(offset_arm,"fresh")
                                                                     for recipient in rule_restore_choice.ARMS:
                                                                         for centered_mode in rule_restore_choice.MODES:
                                                                             yield rule_card_fresh.job(recipient+"-"+centered_mode)

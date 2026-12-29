@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+All four smaller files failed to complete a single search under both wordings on the alternate catalog. The intact student completed 24 of 120 and the 120B teacher completed 45. We could predict how the weight changes would affect the next token. That still left the student unable to finish the task.
+
+[Did the recovery repeat?](INQUIRY.md#did-the-search-recovery-repeat-on-a-different-year) · [Which part kept search alive?](INQUIRY.md#which-part-of-block-11-kept-search-alive) · [How much did the smaller files preserve?](INQUIRY.md#how-much-did-the-smaller-files-preserve)
+
 Training on what differs between problems helped a small adapter track rule changes in three of four blocks. The benefit largely disappeared on different logic puzzles and riddles. A separate experiment found that removing block 11 eliminated every opening request for evidence on the first catalog.
 
 [Can the repair follow individual problems?](INQUIRY.md#can-we-preserve-the-differences-between-problems) · [Did it change the answer?](INQUIRY.md#did-the-repair-change-the-immediate-answer) · [Which block stopped search?](INQUIRY.md#which-block-stopped-the-student-from-asking-for-evidence)
@@ -7082,3 +7086,74 @@ The two remaining panels contain 114 pairs that the 120B teacher solved with tim
 | 17 | 3 | 2 | 4 | 0 | 1 | 0 |
 
 At block 13 the centered edit led the control by one pair under both scoring rules. At block 17 it trailed the control by two pairs in the two-name test. Even the local donors solved only one or two full-vocabulary pairs. These results are too weak to demonstrate improved reasoning. The [unaided comparison](ACTIVATIONS.md#does-the-centered-fit-preserve-unaided-reasoning-with-a-work-budget) allows 768 tokens per turn for every model.
+
+### Which part of block 11 kept search alive?
+
+The 26-block student used a tool first on 146 of 240 offline cases. Removing block 6 raised that to 240, including 48 cases where the answer was already available. We tested [two separate outputs of block 11](reports/cognition.md#can-retaining-feed-forward-11-recover-complete-searches) on each version. We set one matrix at a time to zero and kept the file size fixed.
+
+| Starting file | Output disabled | Tool openings /240 | Completed searches /192 | Supplied readings /48 |
+|---|---|---:|---:|---:|
+| Intact | Neither | 146 | 29 | 36 |
+| Intact | Attention | 67 | 16 | 33 |
+| Intact | Feed-forward | 0 | 0 | 28 |
+| Without block 6 | Neither | 240 | 19 | 0 |
+| Without block 6 | Attention | 170 | 3 | 5 |
+| Without block 6 | Feed-forward | 0 | 0 | 23 |
+
+Disabling both outputs reproduced every recorded action and answer from deleting block 11 in each version. The effect of attention depended on what happened upstream. Disabling attention in the intact file gained two searches the teacher solved and lost one. With block 6 already gone it gained zero and lost eight. Even the 170 surviving requests went exclusively to the database, including cases that required a web measurement first.
+
+We then [changed the positions](reports/cognition.md#where-does-block-11-affect-the-first-decision) at which the feed-forward computation could contribute. The 96 demonstration prompts included 72 needing a lookup. The counts below measure whether the leading token opened either tool. Every full-position suppression matched the entire logit vector of its corresponding independently edited file across all 384 checks covering both branches and backgrounds.
+
+| Positions suppressed at block 11 | Intact /72 | Without block 6 /72 |
+|---|---:|---:|
+| None | 60 | 72 |
+| Only the last token | 60 | 70 |
+| All earlier tokens | 0 | 0 |
+| Only the instruction segment | 0 | 53 |
+| Only the two database cards | 43 | 72 |
+| Only the measurement | 46 | 72 |
+| Only the five response tokens | 21 | 70 |
+| Everywhere except the instructions | 0 | 49 |
+
+On the intact student, keeping only one of [seven segments](reports/cognition.md#which-parts-of-the-prompt-affect-tool-requests) active never produced a tool opening. Several positions appear to work together. The instruction segment is also the longest at 132 tokens. This experiment leaves length, location and content confounded. Removing block 6 changed which segments mattered. Recheck the intervention after each edit before deciding which computation to keep.
+
+### How much did the smaller files preserve?
+
+The [new physical files](reports/cognition.md#can-a-smaller-block-keep-the-original-order-of-computations) remove equal numbers of attention and feed-forward computations. In the first two, attention from block 10 now feeds the original feed-forward computation from block 11. This preserves their execution order. The four- and eight-cut experiments instead chose where to split the blocks using 22 development prompts. The files run independently.
+
+| File | Size in decimal GB | Searches /192 | Shared with teacher /47 | Readings /48 | Shared with teacher /33 |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | — | 47 | 47 | 33 | 33 |
+| Intact student, rerun | 1.858 | 29 | 10 | 36 | 28 |
+| Remove 11 | 1.800 | 0 | 0 | 27 | 25 |
+| Split one | 1.800 | 3 | 3 | 32 | 21 |
+| Remove 6 and 11 | 1.742 | 0 | 0 | 23 | 11 |
+| Split two | 1.742 | 5 | 3 | 13 | 6 |
+| Earlier sequential repair (chain2) | 1.742 | 22 | 8 | 32 | 29 |
+| Split four | 1.625 | 0 | 0 | 0 | 0 |
+| Split eight | 1.392 | 0 | 0 | 0 | 0 |
+
+The first split looks better on total readings. Among the teacher’s reading successes it gained seven and lost eleven relative to removing 11. The second gained none and lost five relative to removing both blocks. The first split made nine web requests and the second made 127 database requests. Each completed just three searches shared with the teacher. The tests allow 24 tokens per action and require the right sequence of calls and an answer grounded in the evidence. These are reused offline tests.
+
+All four splits were closer to the intact next-token distribution than their equal-size controls on another 22 development prompts. Every exported model reproduced the leading token and measured divergence of the corresponding activation experiment across all 44 prompts. The eight-cut file reduced median prompt processing from 29.82 to 22.18 milliseconds and server buffer allocation from about 3,690 to 2,669 MiB. It ran out of tokens on every opening action. The smaller files failed the capability test.
+
+Two checks put the small recoveries in context. The original intact run finished 28 searches. Its rerun gained one search outside the teacher’s successes and exchanged one teacher-solved reading for another. The earlier sequential repair at exactly the same size as the two-cut file outperformed the new split on both searches and readings. That repair still solved only 24 of 56 unaided reasoning pairs and won four of 12 games. The intact student solved 32 pairs and won 11 games. The teacher solved 48 pairs and won all 12 games.
+
+### Did the search recovery repeat on a different year?
+
+The [alternate catalog](reports/cognition.md#does-the-result-repeat-with-a-different-evidence-year) changes topics, records and dates. Each case is asked twice. Both requires a successful search and grounded decision under each wording. The reading control provides the evidence and also requires both wordings. The teacher solved 45 searches and 18 readings under both wordings.
+
+Disabling attention in block 11 while keeping the rest of the intact student gained two teacher searches and lost one on the first comparison. On the alternate catalog, it gained zero and lost 13 of the 15 searches shared with the teacher. Disabling the feed-forward output eliminated successful searches under both wordings in both backgrounds. Disabling both outputs reproduced the actions and answers from physically deleting the block on every record in each wording.
+
+| Model | Search A /120 | Search B /120 | Both /120 | Shared /45 | Read both /24 | Shared /18 |
+|---|---:|---:|---:|---:|---:|---:|
+| Intact student | 32 | 25 | 24 | 15 | 11 | 11 |
+| Remove 11 | 0 | 0 | 0 | 0 | 13 | 13 |
+| Split 1 | 0 | 0 | 0 | 0 | 14 | 9 |
+| Remove 6 and 11 | 0 | 0 | 0 | 0 | 7 | 4 |
+| Split 2 | 1 | 0 | 0 | 0 | 1 | 1 |
+| Earlier sequential repair | 14 | 19 | 10 | 5 | 13 | 13 |
+| Split 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Split 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+The three and five search successes on the first panel did not translate into reliable search on the second. Among the four split files, only the two-cut file succeeded even once in either wording. Reproducing the effect of a weight edit on the next token is useful for testing the intervention. Choosing edits for deployment still requires measuring full decisions on other cases.

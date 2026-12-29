@@ -26,6 +26,8 @@ ARMS = (
     *trial.factor.ARMS,
     *trial.span.ARMS,
     *trial.cube.ARMS,
+    *trial.eleven.ARMS,
+    *trial.steps.ARMS,
 )
 
 
