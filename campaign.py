@@ -60,6 +60,7 @@ def sequence_jobs():
     import rule_recover_trial
     import rule_sequence_games as play
     import rule_sequence_transfer as transfer
+    import rule_slot_rules
     import rule_station
     import rule_station_cue
     import rule_station_time
@@ -340,6 +341,7 @@ def sequence_jobs():
                             )
                             for role in rule_cold_room.EARLY[1:]:
                                 yield rule_cold_room.job(role)
+                            yield from rule_slot_rules.jobs()
                     for arm in (*sites.ARMS, sites.reset):
                         yield rule_anchor_trial.job(arm, "year")
                     yield from rule_product_alone.jobs(sites.ARMS)

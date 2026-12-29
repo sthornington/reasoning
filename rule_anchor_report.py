@@ -732,6 +732,7 @@ def intact():
     import rule_product_alone_report
     import rule_product_copy_report
     import rule_product_trade_report
+    import rule_slot_rules
     import rule_stage_report
     import rule_station_report
     import rule_stride_report
@@ -828,6 +829,7 @@ def intact():
         + behavior(trial.calc, trial.calc.reset)
         + rule_card_contrast_report.deployment(trial.calc)
         + rule_cold_room_report.report()
+        + rule_slot_rules.report()
         + rule_pair_distill_report.report()
         + behavior(trial.paired, trial.paired.reset)
         + rule_card_contrast_report.deployment(trial.paired)

@@ -8,6 +8,8 @@ A [paired replay](INQUIRY.md#what-did-closing-only-the-first-reply-recover) repr
 
 [Restoring weights one layer at a time](INQUIRY.md#did-removing-weights-in-isolation-predict-where-to-repair-the-smaller-file) rescued 30 of 44 lost responses across the different trials. A test that removed weights in isolation flagged a successful repair for only six of those 30. The most productive layer also broke more answers than it rescued on the second panel.
 
+[Restoration tests picked the best of 60 layouts](INQUIRY.md#did-restoration-tests-pick-a-better-layout-at-the-same-size) on the internal selection panel. Its weakest retention rose from 36% to 59% on a second panel. On independent searches the same file scored 16 of 192, ahead of Path at seven and behind the alternative chosen by isolated removals at 21. All three models occupy 1.62 GB.
+
 The [1.38 GB replication](INQUIRY.md#did-the-pairing-advantage-repeat-at-138-gb) reduced the error in internal differences by just 1.1%. Every new layout scored zero of 32 independent multiplication pairs and zero of 192 searches. The exported files saved 25.7% of the full student's bytes and 12.6% of its server buffer memory.
 
 [One failure appeared before compression](INQUIRY.md#why-did-the-student-request-a-card-it-already-had). With a card supplied, adding an irrelevant reading switched the full trained student from the right archive request to asking for that card again in 22 of 24 decisions. Removing its training adapter eliminated those redundant requests but also lost useful searches.
@@ -8622,9 +8624,37 @@ The [layer records](reports/cognition.md#do-local-predictions-add-up-after-remov
 
 Keeping the token and competitor fixed reduced mean absolute prediction error for all three Check layouts. It fell from 2.21 to 1.72 logits for Path, 2.50 to 2.06 for Point and 6.49 to 3.67 for Random. Both [advance predictions](ACTIVATIONS.md#why-did-the-sum-of-layer-predictions-miss-the-damage) held on these previously used panels. Both rollbacks passed. These measurements supply the correct history and preceding tokens. They do not show that the student can recover the same answers independently.
 
-The [next weight exchange](ACTIVATIONS.md#which-four-restorations-should-we-pay-for) compares 60 ways to place the same number of channels at 1.62 GB. It asks whether measuring the effects of restoring weights to the smaller file predicts useful placements better than measuring removals from the larger file. Each candidate gets the score of its least preserved skill first.
+### Did restoration tests pick a better layout at the same size?
 
-A [separate distillation experiment](ACTIVATIONS.md#can-the-smaller-file-learn-which-internal-change-goes-with-a-new-answer) keeps every Path cut and trains the existing adapter. It asks whether matching how the wider student's internal state changes between two related problems helps beyond learning the same verified answers. Two controls reverse the target direction or move the training signal to different layers. The exported model needs no wider reference at runtime.
+**Measuring restorations identified the winner among 60 equal-size layouts.** The [advance prediction](ACTIVATIONS.md#which-four-restorations-should-we-pay-for) used one-layer restorations in Path. It picked layers 1, 2, 7 and 21. Measuring every combination directly picked the same four. Their model and adapter files matched byte for byte, so these are one result. Each layout replaced the restored capacity by removing the same number of channel groups at layers 0, 3, 6 and 14. The exports still occupy 1,621,321,088 bytes and store 2,785,542,144 parameters including the adapter.
+
+| Method | Selection rank | Correct orderings /1,767 | Weakest retention on Selection | Weakest retention on Check |
+|---|---:|---:|---:|---:|
+| Original Path | — | — | 19.0% | 36.4% |
+| Restore and exhaustive search | 1 | 1,173 | 50.0% | 59.1% |
+| Isolated removals | 3 | 821 | 47.6% | 50.0% |
+| Random | 49 | — | 0.0% | 27.3% |
+
+The [seven-skill diagnostic](reports/cognition.md#can-four-restorations-protect-the-weakest-skill-at-the-same-size) asks how many of Half High's earlier successes a file retained in its weakest category. Restore ordered 66.4% of unequal layout pairs correctly versus 46.5% for isolated removal. The comparisons share 60 layouts. The second panel has been used before. Both advance predictions held, including the higher minimum on Check than Path and Random.
+
+Search set the minimum on Check. With correct histories and earlier tokens supplied, Restore kept 13 of Half High's 22 successful searches, up from eight for Path. It also lost a riddle pair that Path solved. These measurements do not show autonomous execution or parity with the 120B teacher.
+
+In [independent generation](reports/cognition.md#did-the-four-restorations-preserve-independent-decisions-at-the-same-cost), isolated removals led to five more searches than Restore. Restore won on [multiplication under both wordings](reports/cognition.md#can-the-model-multiply-without-a-supplied-digit). Neither preserved Half High's performance. Every file below had 24 tokens per action. Kept counts the same cases the teacher solved at that limit.
+
+| File | Multiplication /32 | Searches /192 | Kept /47 | Readings /48 | Kept /33 |
+|---|---:|---:|---:|---:|---:|
+| During | 30 | 105 | 37 | 37 | 27 |
+| Half High | 17 | 62 | 30 | 38 | 30 |
+| Path | 10 | 7 | 4 | 26 | 22 |
+| Restore and exhaustive search | 12 | 16 | 12 | 30 | 24 |
+| Isolated removals | 10 | 21 | 15 | 30 | 24 |
+| Random | 10 | 7 | 7 | 28 | 24 |
+
+Relative to Path, Restore gained 13 searches and lost four. It gained three multiplication pairs and lost one. Isolated removals gained 17 searches and lost three. Random lost all seven previous searches and gained seven different ones. The two identical exports reproduced the same case results. The teacher solved 188 searches at 768 tokens, so the 47 short successes set a limited standard.
+
+The three exchanged layouts used 3,460.58 to 3,460.59 MiB of server buffers. The independent multiplication runs took 4.51 to 4.64 seconds. Search and reading generation took 10.17 to 11.89 seconds, including different numbers of actions. These single runs do not establish a speed advantage.
+
+A [separate distillation experiment](ACTIVATIONS.md#can-the-smaller-file-learn-which-internal-change-goes-with-a-new-answer) keeps every Path cut and trains the existing adapter. It asks whether matching how the wider student's internal state changes between two related problems helps beyond learning the same verified answers. Two controls reverse the target direction or move the training signal to different layers. The exported model needs no wider reference at runtime. A new [rule-induction test](ACTIVATIONS.md#can-the-student-combine-two-incomplete-examples) asks whether the model can combine two ambiguous examples and recognize when a change to one of them matters.
 
 ### What did reserving time for a tool call change?
 

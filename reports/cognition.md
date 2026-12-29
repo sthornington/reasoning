@@ -23607,6 +23607,34 @@ The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a
 | slope-random | direct | wording | 64 | 0 | 0 | 64 | 0 | 0 | 64 | 0 |
 | slope-random | direct | wording pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
 | slope-random | direct | both wordings | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| tradeoff-restore | direct | replay | 64 | 41 | 41 | 23 | 0 | 41 | 23 | 0 |
+| tradeoff-restore | direct | replay pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| tradeoff-restore | direct | new | 64 | 34 | 34 | 30 | 0 | 34 | 30 | 0 |
+| tradeoff-restore | direct | new pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| tradeoff-restore | direct | wording | 64 | 43 | 43 | 21 | 0 | 43 | 21 | 0 |
+| tradeoff-restore | direct | wording pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| tradeoff-restore | direct | both wordings | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| tradeoff-drop | direct | replay | 64 | 41 | 41 | 23 | 0 | 41 | 23 | 0 |
+| tradeoff-drop | direct | replay pairs | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
+| tradeoff-drop | direct | new | 64 | 32 | 32 | 32 | 0 | 32 | 32 | 0 |
+| tradeoff-drop | direct | new pairs | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| tradeoff-drop | direct | wording | 64 | 41 | 41 | 23 | 0 | 41 | 23 | 0 |
+| tradeoff-drop | direct | wording pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| tradeoff-drop | direct | both wordings | 32 | 10 | 10 | 22 | 0 | 10 | 22 | 0 |
+| tradeoff-joint | direct | replay | 64 | 41 | 41 | 23 | 0 | 41 | 23 | 0 |
+| tradeoff-joint | direct | replay pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| tradeoff-joint | direct | new | 64 | 34 | 34 | 30 | 0 | 34 | 30 | 0 |
+| tradeoff-joint | direct | new pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| tradeoff-joint | direct | wording | 64 | 43 | 43 | 21 | 0 | 43 | 21 | 0 |
+| tradeoff-joint | direct | wording pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| tradeoff-joint | direct | both wordings | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| tradeoff-random | direct | replay | 64 | 42 | 42 | 22 | 0 | 42 | 22 | 0 |
+| tradeoff-random | direct | replay pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| tradeoff-random | direct | new | 64 | 33 | 33 | 31 | 0 | 33 | 31 | 0 |
+| tradeoff-random | direct | new pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| tradeoff-random | direct | wording | 64 | 35 | 35 | 29 | 0 | 35 | 29 | 0 |
+| tradeoff-random | direct | wording pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| tradeoff-random | direct | both wordings | 32 | 10 | 10 | 22 | 0 | 10 | 22 | 0 |
 
 The following comparisons use the same short allowance on both sides. Gains and losses refer to the first file relative to the second.
 
@@ -24641,6 +24669,202 @@ The following comparisons use the same short allowance on both sides. Gains and 
 | slope-random | slope-point | wording | 0 | 33 | 0 |
 | slope-random | slope-point | wording pairs | 0 | 13 | 0 |
 | slope-random | slope-point | both wordings | 0 | 11 | 0 |
+| tradeoff-restore | slope-path | replay | 7 | 4 | 34 |
+| tradeoff-restore | slope-path | replay pairs | 4 | 3 | 11 |
+| tradeoff-restore | slope-path | new | 8 | 4 | 26 |
+| tradeoff-restore | slope-path | new pairs | 3 | 2 | 9 |
+| tradeoff-restore | slope-path | wording | 11 | 1 | 32 |
+| tradeoff-restore | slope-path | wording pairs | 5 | 0 | 12 |
+| tradeoff-restore | slope-path | both wordings | 3 | 1 | 9 |
+| tradeoff-restore | half-high | replay | 1 | 9 | 40 |
+| tradeoff-restore | half-high | replay pairs | 1 | 5 | 14 |
+| tradeoff-restore | half-high | new | 3 | 16 | 31 |
+| tradeoff-restore | half-high | new pairs | 2 | 9 | 10 |
+| tradeoff-restore | half-high | wording | 2 | 4 | 41 |
+| tradeoff-restore | half-high | wording pairs | 2 | 3 | 15 |
+| tradeoff-restore | half-high | both wordings | 2 | 7 | 10 |
+| tradeoff-restore | during | replay | 0 | 23 | 41 |
+| tradeoff-restore | during | replay pairs | 0 | 17 | 15 |
+| tradeoff-restore | during | new | 1 | 30 | 33 |
+| tradeoff-restore | during | new pairs | 1 | 20 | 11 |
+| tradeoff-restore | during | wording | 1 | 20 | 42 |
+| tradeoff-restore | during | wording pairs | 1 | 14 | 16 |
+| tradeoff-restore | during | both wordings | 1 | 19 | 11 |
+| tradeoff-restore | slope-point | replay | 4 | 10 | 37 |
+| tradeoff-restore | slope-point | replay pairs | 2 | 5 | 13 |
+| tradeoff-restore | slope-point | new | 9 | 8 | 25 |
+| tradeoff-restore | slope-point | new pairs | 5 | 4 | 7 |
+| tradeoff-restore | slope-point | wording | 13 | 3 | 30 |
+| tradeoff-restore | slope-point | wording pairs | 6 | 2 | 11 |
+| tradeoff-restore | slope-point | both wordings | 5 | 4 | 7 |
+| tradeoff-restore | tradeoff-drop | replay | 1 | 1 | 40 |
+| tradeoff-restore | tradeoff-drop | replay pairs | 1 | 0 | 14 |
+| tradeoff-restore | tradeoff-drop | new | 2 | 0 | 32 |
+| tradeoff-restore | tradeoff-drop | new pairs | 1 | 0 | 11 |
+| tradeoff-restore | tradeoff-drop | wording | 2 | 0 | 41 |
+| tradeoff-restore | tradeoff-drop | wording pairs | 2 | 0 | 15 |
+| tradeoff-restore | tradeoff-drop | both wordings | 2 | 0 | 10 |
+| tradeoff-restore | tradeoff-joint | replay | 0 | 0 | 41 |
+| tradeoff-restore | tradeoff-joint | replay pairs | 0 | 0 | 15 |
+| tradeoff-restore | tradeoff-joint | new | 0 | 0 | 34 |
+| tradeoff-restore | tradeoff-joint | new pairs | 0 | 0 | 12 |
+| tradeoff-restore | tradeoff-joint | wording | 0 | 0 | 43 |
+| tradeoff-restore | tradeoff-joint | wording pairs | 0 | 0 | 17 |
+| tradeoff-restore | tradeoff-joint | both wordings | 0 | 0 | 12 |
+| tradeoff-restore | tradeoff-random | replay | 5 | 6 | 36 |
+| tradeoff-restore | tradeoff-random | replay pairs | 3 | 5 | 12 |
+| tradeoff-restore | tradeoff-random | new | 5 | 4 | 29 |
+| tradeoff-restore | tradeoff-random | new pairs | 2 | 2 | 10 |
+| tradeoff-restore | tradeoff-random | wording | 9 | 1 | 34 |
+| tradeoff-restore | tradeoff-random | wording pairs | 5 | 0 | 12 |
+| tradeoff-restore | tradeoff-random | both wordings | 3 | 1 | 9 |
+| tradeoff-drop | slope-path | replay | 6 | 3 | 35 |
+| tradeoff-drop | slope-path | replay pairs | 3 | 3 | 11 |
+| tradeoff-drop | slope-path | new | 7 | 5 | 25 |
+| tradeoff-drop | slope-path | new pairs | 3 | 3 | 8 |
+| tradeoff-drop | slope-path | wording | 10 | 2 | 31 |
+| tradeoff-drop | slope-path | wording pairs | 3 | 0 | 12 |
+| tradeoff-drop | slope-path | both wordings | 2 | 2 | 8 |
+| tradeoff-drop | half-high | replay | 2 | 10 | 39 |
+| tradeoff-drop | half-high | replay pairs | 1 | 6 | 13 |
+| tradeoff-drop | half-high | new | 2 | 17 | 30 |
+| tradeoff-drop | half-high | new pairs | 1 | 9 | 10 |
+| tradeoff-drop | half-high | wording | 0 | 4 | 41 |
+| tradeoff-drop | half-high | wording pairs | 0 | 3 | 15 |
+| tradeoff-drop | half-high | both wordings | 0 | 7 | 10 |
+| tradeoff-drop | during | replay | 0 | 23 | 41 |
+| tradeoff-drop | during | replay pairs | 0 | 18 | 14 |
+| tradeoff-drop | during | new | 1 | 32 | 31 |
+| tradeoff-drop | during | new pairs | 1 | 21 | 10 |
+| tradeoff-drop | during | wording | 1 | 22 | 40 |
+| tradeoff-drop | during | wording pairs | 1 | 16 | 14 |
+| tradeoff-drop | during | both wordings | 1 | 21 | 9 |
+| tradeoff-drop | slope-point | replay | 4 | 10 | 37 |
+| tradeoff-drop | slope-point | replay pairs | 2 | 6 | 12 |
+| tradeoff-drop | slope-point | new | 8 | 9 | 24 |
+| tradeoff-drop | slope-point | new pairs | 4 | 4 | 7 |
+| tradeoff-drop | slope-point | wording | 12 | 4 | 29 |
+| tradeoff-drop | slope-point | wording pairs | 4 | 2 | 11 |
+| tradeoff-drop | slope-point | both wordings | 3 | 4 | 7 |
+| tradeoff-drop | tradeoff-restore | replay | 1 | 1 | 40 |
+| tradeoff-drop | tradeoff-restore | replay pairs | 0 | 1 | 14 |
+| tradeoff-drop | tradeoff-restore | new | 0 | 2 | 32 |
+| tradeoff-drop | tradeoff-restore | new pairs | 0 | 1 | 11 |
+| tradeoff-drop | tradeoff-restore | wording | 0 | 2 | 41 |
+| tradeoff-drop | tradeoff-restore | wording pairs | 0 | 2 | 15 |
+| tradeoff-drop | tradeoff-restore | both wordings | 0 | 2 | 10 |
+| tradeoff-drop | tradeoff-joint | replay | 1 | 1 | 40 |
+| tradeoff-drop | tradeoff-joint | replay pairs | 0 | 1 | 14 |
+| tradeoff-drop | tradeoff-joint | new | 0 | 2 | 32 |
+| tradeoff-drop | tradeoff-joint | new pairs | 0 | 1 | 11 |
+| tradeoff-drop | tradeoff-joint | wording | 0 | 2 | 41 |
+| tradeoff-drop | tradeoff-joint | wording pairs | 0 | 2 | 15 |
+| tradeoff-drop | tradeoff-joint | both wordings | 0 | 2 | 10 |
+| tradeoff-drop | tradeoff-random | replay | 5 | 6 | 36 |
+| tradeoff-drop | tradeoff-random | replay pairs | 3 | 6 | 11 |
+| tradeoff-drop | tradeoff-random | new | 4 | 5 | 28 |
+| tradeoff-drop | tradeoff-random | new pairs | 2 | 3 | 9 |
+| tradeoff-drop | tradeoff-random | wording | 8 | 2 | 33 |
+| tradeoff-drop | tradeoff-random | wording pairs | 3 | 0 | 12 |
+| tradeoff-drop | tradeoff-random | both wordings | 2 | 2 | 8 |
+| tradeoff-joint | slope-path | replay | 7 | 4 | 34 |
+| tradeoff-joint | slope-path | replay pairs | 4 | 3 | 11 |
+| tradeoff-joint | slope-path | new | 8 | 4 | 26 |
+| tradeoff-joint | slope-path | new pairs | 3 | 2 | 9 |
+| tradeoff-joint | slope-path | wording | 11 | 1 | 32 |
+| tradeoff-joint | slope-path | wording pairs | 5 | 0 | 12 |
+| tradeoff-joint | slope-path | both wordings | 3 | 1 | 9 |
+| tradeoff-joint | half-high | replay | 1 | 9 | 40 |
+| tradeoff-joint | half-high | replay pairs | 1 | 5 | 14 |
+| tradeoff-joint | half-high | new | 3 | 16 | 31 |
+| tradeoff-joint | half-high | new pairs | 2 | 9 | 10 |
+| tradeoff-joint | half-high | wording | 2 | 4 | 41 |
+| tradeoff-joint | half-high | wording pairs | 2 | 3 | 15 |
+| tradeoff-joint | half-high | both wordings | 2 | 7 | 10 |
+| tradeoff-joint | during | replay | 0 | 23 | 41 |
+| tradeoff-joint | during | replay pairs | 0 | 17 | 15 |
+| tradeoff-joint | during | new | 1 | 30 | 33 |
+| tradeoff-joint | during | new pairs | 1 | 20 | 11 |
+| tradeoff-joint | during | wording | 1 | 20 | 42 |
+| tradeoff-joint | during | wording pairs | 1 | 14 | 16 |
+| tradeoff-joint | during | both wordings | 1 | 19 | 11 |
+| tradeoff-joint | slope-point | replay | 4 | 10 | 37 |
+| tradeoff-joint | slope-point | replay pairs | 2 | 5 | 13 |
+| tradeoff-joint | slope-point | new | 9 | 8 | 25 |
+| tradeoff-joint | slope-point | new pairs | 5 | 4 | 7 |
+| tradeoff-joint | slope-point | wording | 13 | 3 | 30 |
+| tradeoff-joint | slope-point | wording pairs | 6 | 2 | 11 |
+| tradeoff-joint | slope-point | both wordings | 5 | 4 | 7 |
+| tradeoff-joint | tradeoff-restore | replay | 0 | 0 | 41 |
+| tradeoff-joint | tradeoff-restore | replay pairs | 0 | 0 | 15 |
+| tradeoff-joint | tradeoff-restore | new | 0 | 0 | 34 |
+| tradeoff-joint | tradeoff-restore | new pairs | 0 | 0 | 12 |
+| tradeoff-joint | tradeoff-restore | wording | 0 | 0 | 43 |
+| tradeoff-joint | tradeoff-restore | wording pairs | 0 | 0 | 17 |
+| tradeoff-joint | tradeoff-restore | both wordings | 0 | 0 | 12 |
+| tradeoff-joint | tradeoff-drop | replay | 1 | 1 | 40 |
+| tradeoff-joint | tradeoff-drop | replay pairs | 1 | 0 | 14 |
+| tradeoff-joint | tradeoff-drop | new | 2 | 0 | 32 |
+| tradeoff-joint | tradeoff-drop | new pairs | 1 | 0 | 11 |
+| tradeoff-joint | tradeoff-drop | wording | 2 | 0 | 41 |
+| tradeoff-joint | tradeoff-drop | wording pairs | 2 | 0 | 15 |
+| tradeoff-joint | tradeoff-drop | both wordings | 2 | 0 | 10 |
+| tradeoff-joint | tradeoff-random | replay | 5 | 6 | 36 |
+| tradeoff-joint | tradeoff-random | replay pairs | 3 | 5 | 12 |
+| tradeoff-joint | tradeoff-random | new | 5 | 4 | 29 |
+| tradeoff-joint | tradeoff-random | new pairs | 2 | 2 | 10 |
+| tradeoff-joint | tradeoff-random | wording | 9 | 1 | 34 |
+| tradeoff-joint | tradeoff-random | wording pairs | 5 | 0 | 12 |
+| tradeoff-joint | tradeoff-random | both wordings | 3 | 1 | 9 |
+| tradeoff-random | slope-path | replay | 4 | 0 | 38 |
+| tradeoff-random | slope-path | replay pairs | 3 | 0 | 14 |
+| tradeoff-random | slope-path | new | 3 | 0 | 30 |
+| tradeoff-random | slope-path | new pairs | 1 | 0 | 11 |
+| tradeoff-random | slope-path | wording | 3 | 1 | 32 |
+| tradeoff-random | slope-path | wording pairs | 0 | 0 | 12 |
+| tradeoff-random | slope-path | both wordings | 0 | 0 | 10 |
+| tradeoff-random | half-high | replay | 2 | 9 | 40 |
+| tradeoff-random | half-high | replay pairs | 1 | 3 | 16 |
+| tradeoff-random | half-high | new | 2 | 16 | 31 |
+| tradeoff-random | half-high | new pairs | 1 | 8 | 11 |
+| tradeoff-random | half-high | wording | 2 | 12 | 33 |
+| tradeoff-random | half-high | wording pairs | 0 | 6 | 12 |
+| tradeoff-random | half-high | both wordings | 1 | 8 | 9 |
+| tradeoff-random | during | replay | 0 | 22 | 42 |
+| tradeoff-random | during | replay pairs | 0 | 15 | 17 |
+| tradeoff-random | during | new | 1 | 31 | 32 |
+| tradeoff-random | during | new pairs | 1 | 20 | 11 |
+| tradeoff-random | during | wording | 1 | 28 | 34 |
+| tradeoff-random | during | wording pairs | 1 | 19 | 11 |
+| tradeoff-random | during | both wordings | 1 | 21 | 9 |
+| tradeoff-random | slope-point | replay | 3 | 8 | 39 |
+| tradeoff-random | slope-point | replay pairs | 2 | 3 | 15 |
+| tradeoff-random | slope-point | new | 7 | 7 | 26 |
+| tradeoff-random | slope-point | new pairs | 3 | 2 | 9 |
+| tradeoff-random | slope-point | wording | 5 | 3 | 30 |
+| tradeoff-random | slope-point | wording pairs | 1 | 2 | 11 |
+| tradeoff-random | slope-point | both wordings | 2 | 3 | 8 |
+| tradeoff-random | tradeoff-restore | replay | 6 | 5 | 36 |
+| tradeoff-random | tradeoff-restore | replay pairs | 5 | 3 | 12 |
+| tradeoff-random | tradeoff-restore | new | 4 | 5 | 29 |
+| tradeoff-random | tradeoff-restore | new pairs | 2 | 2 | 10 |
+| tradeoff-random | tradeoff-restore | wording | 1 | 9 | 34 |
+| tradeoff-random | tradeoff-restore | wording pairs | 0 | 5 | 12 |
+| tradeoff-random | tradeoff-restore | both wordings | 1 | 3 | 9 |
+| tradeoff-random | tradeoff-drop | replay | 6 | 5 | 36 |
+| tradeoff-random | tradeoff-drop | replay pairs | 6 | 3 | 11 |
+| tradeoff-random | tradeoff-drop | new | 5 | 4 | 28 |
+| tradeoff-random | tradeoff-drop | new pairs | 3 | 2 | 9 |
+| tradeoff-random | tradeoff-drop | wording | 2 | 8 | 33 |
+| tradeoff-random | tradeoff-drop | wording pairs | 0 | 3 | 12 |
+| tradeoff-random | tradeoff-drop | both wordings | 2 | 2 | 8 |
+| tradeoff-random | tradeoff-joint | replay | 6 | 5 | 36 |
+| tradeoff-random | tradeoff-joint | replay pairs | 5 | 3 | 12 |
+| tradeoff-random | tradeoff-joint | new | 4 | 5 | 29 |
+| tradeoff-random | tradeoff-joint | new pairs | 2 | 2 | 10 |
+| tradeoff-random | tradeoff-joint | wording | 1 | 9 | 34 |
+| tradeoff-random | tradeoff-joint | wording pairs | 0 | 5 | 12 |
+| tradeoff-random | tradeoff-joint | both wordings | 1 | 3 | 9 |
 
 The following diagnostic aligns identical operands and wording. Work supplies the expression and its hundreds digit in the work field and scores the next two digits and boundary. Alone asks for a finished integer from the question. The work field, length limit and completion criterion also change. A difference cannot be attributed solely to the first digit.
 
@@ -24720,6 +24944,10 @@ This exploratory diagnostic counts 128 responses to 64 fresh products across bot
 | slope-path | direct | 63 | 2 | 20 | 56 | 32 | 66 | 30 | 34 | 3 | 4 |
 | slope-point | direct | 66 | 1 | 10 | 53 | 39 | 66 | 26 | 34 | 6 | 4 |
 | slope-random | direct | 8 | 74 | 27 | 40 | 37 | 66 | 58 | 24 | 3 | 3 |
+| tradeoff-restore | direct | 77 | 3 | 11 | 43 | 26 | 66 | 26 | 23 | 3 | 2 |
+| tradeoff-drop | direct | 73 | 3 | 14 | 45 | 26 | 66 | 28 | 24 | 4 | 1 |
+| tradeoff-joint | direct | 77 | 3 | 11 | 43 | 26 | 66 | 26 | 23 | 3 | 2 |
+| tradeoff-random | direct | 68 | 1 | 19 | 52 | 33 | 66 | 28 | 31 | 3 | 3 |
 
 Across the same 128 replies, Contains counts any occurrence of the correct product as a whole run of ASCII digits. Extra counts occurrences in replies that failed the strict test. This permissive check can credit guesses or several numbers. The deployment score still requires a finished answer with only the requested integer. Empty includes blank space and is also counted in No digits.
 
@@ -24772,6 +25000,10 @@ Across the same 128 replies, Contains counts any occurrence of the correct produ
 | slope-path | direct | 0 | 0 | 0 | 63 | 0 |
 | slope-point | direct | 0 | 0 | 0 | 66 | 0 |
 | slope-random | direct | 7 | 7 | 7 | 10 | 2 |
+| tradeoff-restore | direct | 0 | 0 | 0 | 77 | 0 |
+| tradeoff-drop | direct | 0 | 0 | 0 | 73 | 0 |
+| tradeoff-joint | direct | 0 | 0 | 0 | 77 | 0 |
+| tradeoff-random | direct | 0 | 0 | 0 | 68 | 0 |
 
 Seconds include request preparation and inference for all 192 questions after loading. Student buffers are reported allocations. The teacher uses a different engine.
 
@@ -24824,6 +25056,10 @@ Seconds include request preparation and inference for all 192 questions after lo
 | slope-path | direct | 961 | 0 | 4.63 | 3,460.58 |
 | slope-point | direct | 961 | 0 | 4.58 | 3,460.58 |
 | slope-random | direct | 1447 | 7 | 7.25 | 3,460.58 |
+| tradeoff-restore | direct | 963 | 0 | 4.53 | 3,460.59 |
+| tradeoff-drop | direct | 963 | 0 | 4.64 | 3,460.58 |
+| tradeoff-joint | direct | 963 | 0 | 4.68 | 3,460.59 |
+| tradeoff-random | direct | 961 | 0 | 4.51 | 3,460.58 |
 
 ### Did restoring physical weights recover independent decisions?
 
@@ -30081,6 +30317,401 @@ Drop removes a layer's three groups from Half High. Restore reinstates the same 
 | check | 24 | 0 | 7 | 0 | 5 | -0.0028 | +0.0071 | 0.2156 |
 | check | 25 | 1 | 2 | 0 | 7 | -0.0085 | +0.0032 | 0.0844 |
 
+### Can four restorations protect the weakest skill at the same size?
+
+The [layer allocation test](ACTIVATIONS.md#which-four-restorations-should-we-pay-for) ranks 60 equal-cost alternatives to Path. Each restores three groups in each listed layer and removes three more in each of layers 0, 3, 6, 14. Four rules chose 3 distinct layouts. A repeated layout is a tie. Each export has 2,785,542,144 parameters and 1,621,321,088 bytes with its adapter. Reload and rollback passed.
+
+Rank uses the measured Selection scores of all 60 layouts, with tied layouts sharing rank. The last three columns count predicted orderings among all pairs of layouts with different measured scores. These comparisons share data and layouts. Joint observes the combined effects directly. Random draws one layout.
+
+| Method | Restored layers | Rank | Correct order | Reversed | Predicted tie |
+|---|---|---:|---:|---:|---:|
+| restore | 1, 2, 7, 21 | 1 | 1173 | 594 | 0 |
+| drop | 2, 7, 21, 24 | 3 | 821 | 942 | 4 |
+| joint | 1, 2, 7, 21 | 1 | – | – | – |
+| random | 1, 2, 15, 24 | 49 | – | – | – |
+
+Minimum and mean refer to the percentage of Half High successes retained in each of seven skills. Score breaks ties by the total number of successes across those skills. Supplied histories and preceding tokens make this a diagnostic. The autonomous evaluations use independently reloaded files.
+
+| Split | Layout | Minimum | Mean | Total |
+|---|---|---:|---:|---:|
+| selection | half-high | 100.0% | 100.0% | 53 |
+| selection | slope-path | 19.0% | 70.7% | 29 |
+| selection | additional cuts only | 9.5% | 62.4% | 26 |
+| selection | tradeoff-restore | 50.0% | 75.5% | 38 |
+| selection | tradeoff-drop | 47.6% | 78.7% | 42 |
+| selection | tradeoff-joint | 50.0% | 75.5% | 38 |
+| selection | tradeoff-random | 0.0% | 69.0% | 37 |
+| check | half-high | 100.0% | 100.0% | 57 |
+| check | slope-path | 36.4% | 75.1% | 37 |
+| check | tradeoff-restore | 59.1% | 79.0% | 46 |
+| check | tradeoff-drop | 50.0% | 74.9% | 42 |
+| check | tradeoff-joint | 59.1% | 79.0% | 46 |
+| check | tradeoff-random | 27.3% | 76.1% | 40 |
+
+Each search here requires all actions through a correct verdict for one evidence condition. Supplied readings count separately. Each other skill requires both answers in a pair.
+
+| Split | Layout | Skill | Prior | Now | Kept | Missed | Added |
+|---|---|---|---:|---:|---:|---:|---:|
+| selection | half-high | product | 7 | 7 | 7 | 0 | 0 |
+| selection | half-high | search | 21 | 21 | 21 | 0 | 0 |
+| selection | half-high | reading | 11 | 11 | 11 | 0 | 0 |
+| selection | half-high | logic | 4 | 4 | 4 | 0 | 0 |
+| selection | half-high | riddle | 2 | 2 | 2 | 0 | 0 |
+| selection | half-high | arithmetic | 4 | 4 | 4 | 0 | 0 |
+| selection | half-high | ordering | 4 | 4 | 4 | 0 | 0 |
+| selection | slope-path | product | 7 | 5 | 5 | 2 | 0 |
+| selection | slope-path | search | 21 | 5 | 4 | 17 | 1 |
+| selection | slope-path | reading | 11 | 6 | 6 | 5 | 0 |
+| selection | slope-path | logic | 4 | 4 | 4 | 0 | 0 |
+| selection | slope-path | riddle | 2 | 1 | 1 | 1 | 0 |
+| selection | slope-path | arithmetic | 4 | 4 | 4 | 0 | 0 |
+| selection | slope-path | ordering | 4 | 4 | 4 | 0 | 0 |
+| selection | additional cuts only | product | 7 | 5 | 4 | 3 | 1 |
+| selection | additional cuts only | search | 21 | 3 | 2 | 19 | 1 |
+| selection | additional cuts only | reading | 11 | 6 | 5 | 6 | 1 |
+| selection | additional cuts only | logic | 4 | 3 | 3 | 1 | 0 |
+| selection | additional cuts only | riddle | 2 | 1 | 1 | 1 | 0 |
+| selection | additional cuts only | arithmetic | 4 | 4 | 4 | 0 | 0 |
+| selection | additional cuts only | ordering | 4 | 4 | 4 | 0 | 0 |
+| selection | tradeoff-restore | product | 7 | 6 | 5 | 2 | 1 |
+| selection | tradeoff-restore | search | 21 | 12 | 11 | 10 | 1 |
+| selection | tradeoff-restore | reading | 11 | 7 | 6 | 5 | 1 |
+| selection | tradeoff-restore | logic | 4 | 4 | 4 | 0 | 0 |
+| selection | tradeoff-restore | riddle | 2 | 1 | 1 | 1 | 0 |
+| selection | tradeoff-restore | arithmetic | 4 | 4 | 4 | 0 | 0 |
+| selection | tradeoff-restore | ordering | 4 | 4 | 4 | 0 | 0 |
+| selection | tradeoff-drop | product | 7 | 5 | 5 | 2 | 0 |
+| selection | tradeoff-drop | search | 21 | 14 | 10 | 11 | 4 |
+| selection | tradeoff-drop | reading | 11 | 10 | 9 | 2 | 1 |
+| selection | tradeoff-drop | logic | 4 | 4 | 4 | 0 | 0 |
+| selection | tradeoff-drop | riddle | 2 | 1 | 1 | 1 | 0 |
+| selection | tradeoff-drop | arithmetic | 4 | 4 | 4 | 0 | 0 |
+| selection | tradeoff-drop | ordering | 4 | 4 | 4 | 0 | 0 |
+| selection | tradeoff-joint | product | 7 | 6 | 5 | 2 | 1 |
+| selection | tradeoff-joint | search | 21 | 12 | 11 | 10 | 1 |
+| selection | tradeoff-joint | reading | 11 | 7 | 6 | 5 | 1 |
+| selection | tradeoff-joint | logic | 4 | 4 | 4 | 0 | 0 |
+| selection | tradeoff-joint | riddle | 2 | 1 | 1 | 1 | 0 |
+| selection | tradeoff-joint | arithmetic | 4 | 4 | 4 | 0 | 0 |
+| selection | tradeoff-joint | ordering | 4 | 4 | 4 | 0 | 0 |
+| selection | tradeoff-random | product | 7 | 6 | 5 | 2 | 1 |
+| selection | tradeoff-random | search | 21 | 12 | 12 | 9 | 0 |
+| selection | tradeoff-random | reading | 11 | 7 | 6 | 5 | 1 |
+| selection | tradeoff-random | logic | 4 | 4 | 4 | 0 | 0 |
+| selection | tradeoff-random | riddle | 2 | 0 | 0 | 2 | 0 |
+| selection | tradeoff-random | arithmetic | 4 | 4 | 4 | 0 | 0 |
+| selection | tradeoff-random | ordering | 4 | 4 | 4 | 0 | 0 |
+| check | half-high | product | 11 | 11 | 11 | 0 | 0 |
+| check | half-high | search | 22 | 22 | 22 | 0 | 0 |
+| check | half-high | reading | 9 | 9 | 9 | 0 | 0 |
+| check | half-high | logic | 4 | 4 | 4 | 0 | 0 |
+| check | half-high | riddle | 3 | 3 | 3 | 0 | 0 |
+| check | half-high | arithmetic | 4 | 4 | 4 | 0 | 0 |
+| check | half-high | ordering | 4 | 4 | 4 | 0 | 0 |
+| check | slope-path | product | 11 | 4 | 4 | 7 | 0 |
+| check | slope-path | search | 22 | 11 | 8 | 14 | 3 |
+| check | slope-path | reading | 9 | 8 | 7 | 2 | 1 |
+| check | slope-path | logic | 4 | 3 | 3 | 1 | 0 |
+| check | slope-path | riddle | 3 | 3 | 3 | 0 | 0 |
+| check | slope-path | arithmetic | 4 | 4 | 4 | 0 | 0 |
+| check | slope-path | ordering | 4 | 4 | 4 | 0 | 0 |
+| check | tradeoff-restore | product | 11 | 7 | 7 | 4 | 0 |
+| check | tradeoff-restore | search | 22 | 16 | 13 | 9 | 3 |
+| check | tradeoff-restore | reading | 9 | 10 | 8 | 1 | 2 |
+| check | tradeoff-restore | logic | 4 | 3 | 3 | 1 | 0 |
+| check | tradeoff-restore | riddle | 3 | 2 | 2 | 1 | 0 |
+| check | tradeoff-restore | arithmetic | 4 | 4 | 4 | 0 | 0 |
+| check | tradeoff-restore | ordering | 4 | 4 | 4 | 0 | 0 |
+| check | tradeoff-drop | product | 11 | 6 | 6 | 5 | 0 |
+| check | tradeoff-drop | search | 22 | 14 | 11 | 11 | 3 |
+| check | tradeoff-drop | reading | 9 | 9 | 7 | 2 | 2 |
+| check | tradeoff-drop | logic | 4 | 3 | 3 | 1 | 0 |
+| check | tradeoff-drop | riddle | 3 | 2 | 2 | 1 | 0 |
+| check | tradeoff-drop | arithmetic | 4 | 4 | 4 | 0 | 0 |
+| check | tradeoff-drop | ordering | 4 | 4 | 4 | 0 | 0 |
+| check | tradeoff-joint | product | 11 | 7 | 7 | 4 | 0 |
+| check | tradeoff-joint | search | 22 | 16 | 13 | 9 | 3 |
+| check | tradeoff-joint | reading | 9 | 10 | 8 | 1 | 2 |
+| check | tradeoff-joint | logic | 4 | 3 | 3 | 1 | 0 |
+| check | tradeoff-joint | riddle | 3 | 2 | 2 | 1 | 0 |
+| check | tradeoff-joint | arithmetic | 4 | 4 | 4 | 0 | 0 |
+| check | tradeoff-joint | ordering | 4 | 4 | 4 | 0 | 0 |
+| check | tradeoff-random | product | 11 | 3 | 3 | 8 | 0 |
+| check | tradeoff-random | search | 22 | 16 | 14 | 8 | 2 |
+| check | tradeoff-random | reading | 9 | 7 | 6 | 3 | 1 |
+| check | tradeoff-random | logic | 4 | 3 | 3 | 1 | 0 |
+| check | tradeoff-random | riddle | 3 | 3 | 3 | 0 | 0 |
+| check | tradeoff-random | arithmetic | 4 | 4 | 4 | 0 | 0 |
+| check | tradeoff-random | ordering | 4 | 4 | 4 | 0 | 0 |
+
+### Did the four restorations preserve independent decisions at the same cost?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | tradeoff-restore | intact | All searches | 192 | 29 | 16 | 9 | 22 | 47 | 12 | 35 | 5 | 3 |
+| direct | tradeoff-restore | intact | All readings | 48 | 36 | 30 | 3 | 9 | 33 | 24 | 9 | 2 | 6 |
+| direct | tradeoff-restore | slope-path | All searches | 192 | 7 | 16 | 13 | 4 | 47 | 12 | 35 | 10 | 2 |
+| direct | tradeoff-restore | slope-path | All readings | 48 | 26 | 30 | 4 | 0 | 33 | 24 | 9 | 2 | 0 |
+| direct | tradeoff-restore | half-high | All searches | 192 | 62 | 16 | 1 | 47 | 47 | 12 | 35 | 0 | 18 |
+| direct | tradeoff-restore | half-high | All readings | 48 | 38 | 30 | 1 | 9 | 33 | 24 | 9 | 0 | 6 |
+| direct | tradeoff-restore | during | All searches | 192 | 105 | 16 | 3 | 92 | 47 | 12 | 35 | 1 | 26 |
+| direct | tradeoff-restore | during | All readings | 48 | 37 | 30 | 2 | 9 | 33 | 24 | 9 | 1 | 4 |
+| direct | tradeoff-restore | slope-point | All searches | 192 | 3 | 16 | 15 | 2 | 47 | 12 | 35 | 12 | 0 |
+| direct | tradeoff-restore | slope-point | All readings | 48 | 31 | 30 | 7 | 8 | 33 | 24 | 9 | 6 | 0 |
+| direct | tradeoff-restore | tradeoff-drop | All searches | 192 | 21 | 16 | 2 | 7 | 47 | 12 | 35 | 1 | 4 |
+| direct | tradeoff-restore | tradeoff-drop | All readings | 48 | 30 | 30 | 0 | 0 | 33 | 24 | 9 | 0 | 0 |
+| direct | tradeoff-restore | tradeoff-joint | All searches | 192 | 16 | 16 | 0 | 0 | 47 | 12 | 35 | 0 | 0 |
+| direct | tradeoff-restore | tradeoff-joint | All readings | 48 | 30 | 30 | 0 | 0 | 33 | 24 | 9 | 0 | 0 |
+| direct | tradeoff-restore | tradeoff-random | All searches | 192 | 7 | 16 | 9 | 0 | 47 | 12 | 35 | 5 | 0 |
+| direct | tradeoff-restore | tradeoff-random | All readings | 48 | 28 | 30 | 2 | 0 | 33 | 24 | 9 | 0 | 0 |
+| direct | tradeoff-drop | intact | All searches | 192 | 29 | 21 | 12 | 20 | 47 | 15 | 32 | 7 | 2 |
+| direct | tradeoff-drop | intact | All readings | 48 | 36 | 30 | 3 | 9 | 33 | 24 | 9 | 2 | 6 |
+| direct | tradeoff-drop | slope-path | All searches | 192 | 7 | 21 | 17 | 3 | 47 | 15 | 32 | 12 | 1 |
+| direct | tradeoff-drop | slope-path | All readings | 48 | 26 | 30 | 4 | 0 | 33 | 24 | 9 | 2 | 0 |
+| direct | tradeoff-drop | half-high | All searches | 192 | 62 | 21 | 5 | 46 | 47 | 15 | 32 | 1 | 16 |
+| direct | tradeoff-drop | half-high | All readings | 48 | 38 | 30 | 1 | 9 | 33 | 24 | 9 | 0 | 6 |
+| direct | tradeoff-drop | during | All searches | 192 | 105 | 21 | 5 | 89 | 47 | 15 | 32 | 2 | 24 |
+| direct | tradeoff-drop | during | All readings | 48 | 37 | 30 | 2 | 9 | 33 | 24 | 9 | 1 | 4 |
+| direct | tradeoff-drop | slope-point | All searches | 192 | 3 | 21 | 20 | 2 | 47 | 15 | 32 | 15 | 0 |
+| direct | tradeoff-drop | slope-point | All readings | 48 | 31 | 30 | 7 | 8 | 33 | 24 | 9 | 6 | 0 |
+| direct | tradeoff-drop | tradeoff-restore | All searches | 192 | 16 | 21 | 7 | 2 | 47 | 15 | 32 | 4 | 1 |
+| direct | tradeoff-drop | tradeoff-restore | All readings | 48 | 30 | 30 | 0 | 0 | 33 | 24 | 9 | 0 | 0 |
+| direct | tradeoff-drop | tradeoff-joint | All searches | 192 | 16 | 21 | 7 | 2 | 47 | 15 | 32 | 4 | 1 |
+| direct | tradeoff-drop | tradeoff-joint | All readings | 48 | 30 | 30 | 0 | 0 | 33 | 24 | 9 | 0 | 0 |
+| direct | tradeoff-drop | tradeoff-random | All searches | 192 | 7 | 21 | 14 | 0 | 47 | 15 | 32 | 8 | 0 |
+| direct | tradeoff-drop | tradeoff-random | All readings | 48 | 28 | 30 | 2 | 0 | 33 | 24 | 9 | 0 | 0 |
+| direct | tradeoff-joint | intact | All searches | 192 | 29 | 16 | 9 | 22 | 47 | 12 | 35 | 5 | 3 |
+| direct | tradeoff-joint | intact | All readings | 48 | 36 | 30 | 3 | 9 | 33 | 24 | 9 | 2 | 6 |
+| direct | tradeoff-joint | slope-path | All searches | 192 | 7 | 16 | 13 | 4 | 47 | 12 | 35 | 10 | 2 |
+| direct | tradeoff-joint | slope-path | All readings | 48 | 26 | 30 | 4 | 0 | 33 | 24 | 9 | 2 | 0 |
+| direct | tradeoff-joint | half-high | All searches | 192 | 62 | 16 | 1 | 47 | 47 | 12 | 35 | 0 | 18 |
+| direct | tradeoff-joint | half-high | All readings | 48 | 38 | 30 | 1 | 9 | 33 | 24 | 9 | 0 | 6 |
+| direct | tradeoff-joint | during | All searches | 192 | 105 | 16 | 3 | 92 | 47 | 12 | 35 | 1 | 26 |
+| direct | tradeoff-joint | during | All readings | 48 | 37 | 30 | 2 | 9 | 33 | 24 | 9 | 1 | 4 |
+| direct | tradeoff-joint | slope-point | All searches | 192 | 3 | 16 | 15 | 2 | 47 | 12 | 35 | 12 | 0 |
+| direct | tradeoff-joint | slope-point | All readings | 48 | 31 | 30 | 7 | 8 | 33 | 24 | 9 | 6 | 0 |
+| direct | tradeoff-joint | tradeoff-restore | All searches | 192 | 16 | 16 | 0 | 0 | 47 | 12 | 35 | 0 | 0 |
+| direct | tradeoff-joint | tradeoff-restore | All readings | 48 | 30 | 30 | 0 | 0 | 33 | 24 | 9 | 0 | 0 |
+| direct | tradeoff-joint | tradeoff-drop | All searches | 192 | 21 | 16 | 2 | 7 | 47 | 12 | 35 | 1 | 4 |
+| direct | tradeoff-joint | tradeoff-drop | All readings | 48 | 30 | 30 | 0 | 0 | 33 | 24 | 9 | 0 | 0 |
+| direct | tradeoff-joint | tradeoff-random | All searches | 192 | 7 | 16 | 9 | 0 | 47 | 12 | 35 | 5 | 0 |
+| direct | tradeoff-joint | tradeoff-random | All readings | 48 | 28 | 30 | 2 | 0 | 33 | 24 | 9 | 0 | 0 |
+| direct | tradeoff-random | intact | All searches | 192 | 29 | 7 | 1 | 23 | 47 | 7 | 40 | 1 | 4 |
+| direct | tradeoff-random | intact | All readings | 48 | 36 | 28 | 3 | 11 | 33 | 24 | 9 | 2 | 6 |
+| direct | tradeoff-random | slope-path | All searches | 192 | 7 | 7 | 7 | 7 | 47 | 7 | 40 | 7 | 4 |
+| direct | tradeoff-random | slope-path | All readings | 48 | 26 | 28 | 2 | 0 | 33 | 24 | 9 | 2 | 0 |
+| direct | tradeoff-random | half-high | All searches | 192 | 62 | 7 | 0 | 55 | 47 | 7 | 40 | 0 | 23 |
+| direct | tradeoff-random | half-high | All readings | 48 | 38 | 28 | 1 | 11 | 33 | 24 | 9 | 0 | 6 |
+| direct | tradeoff-random | during | All searches | 192 | 105 | 7 | 0 | 98 | 47 | 7 | 40 | 0 | 30 |
+| direct | tradeoff-random | during | All readings | 48 | 37 | 28 | 2 | 11 | 33 | 24 | 9 | 1 | 4 |
+| direct | tradeoff-random | slope-point | All searches | 192 | 3 | 7 | 7 | 3 | 47 | 7 | 40 | 7 | 0 |
+| direct | tradeoff-random | slope-point | All readings | 48 | 31 | 28 | 7 | 10 | 33 | 24 | 9 | 6 | 0 |
+| direct | tradeoff-random | tradeoff-restore | All searches | 192 | 16 | 7 | 0 | 9 | 47 | 7 | 40 | 0 | 5 |
+| direct | tradeoff-random | tradeoff-restore | All readings | 48 | 30 | 28 | 0 | 2 | 33 | 24 | 9 | 0 | 0 |
+| direct | tradeoff-random | tradeoff-drop | All searches | 192 | 21 | 7 | 0 | 14 | 47 | 7 | 40 | 0 | 8 |
+| direct | tradeoff-random | tradeoff-drop | All readings | 48 | 30 | 28 | 0 | 2 | 33 | 24 | 9 | 0 | 0 |
+| direct | tradeoff-random | tradeoff-joint | All searches | 192 | 16 | 7 | 0 | 9 | 47 | 7 | 40 | 0 | 5 |
+| direct | tradeoff-random | tradeoff-joint | All readings | 48 | 30 | 28 | 0 | 2 | 33 | 24 | 9 | 0 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | tradeoff-restore | Database then web | 96 | 0 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-restore | Database | 48 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-restore | Web | 48 | 29 | 9 | 2 | 22 | 0 | 19 | 0 | 0 | 0 | 3 | 0 |
+| direct | tradeoff-restore | Read | 48 | 36 | 30 | 3 | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 |
+| direct | tradeoff-drop | Database then web | 96 | 0 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-drop | Database | 48 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-drop | Web | 48 | 29 | 13 | 4 | 20 | 0 | 18 | 0 | 0 | 0 | 2 | 0 |
+| direct | tradeoff-drop | Read | 48 | 36 | 30 | 3 | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 |
+| direct | tradeoff-joint | Database then web | 96 | 0 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-joint | Database | 48 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-joint | Web | 48 | 29 | 9 | 2 | 22 | 0 | 19 | 0 | 0 | 0 | 3 | 0 |
+| direct | tradeoff-joint | Read | 48 | 36 | 30 | 3 | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 |
+| direct | tradeoff-random | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-random | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-random | Web | 48 | 29 | 7 | 1 | 23 | 0 | 20 | 0 | 0 | 0 | 3 | 0 |
+| direct | tradeoff-random | Read | 48 | 36 | 28 | 3 | 11 | 0 | 0 | 0 | 0 | 0 | 11 | 0 |
+
+The table below counts individual tool decisions against slope-path. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | slope-path | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | tradeoff-restore | Database then web | 96 | 7 | 5 | 2 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-restore | Database | 48 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-restore | Web | 48 | 0 | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-restore | Read | 48 | 26 | 30 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-drop | Database then web | 96 | 7 | 6 | 2 | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-drop | Database | 48 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-drop | Web | 48 | 0 | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-drop | Read | 48 | 26 | 30 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-joint | Database then web | 96 | 7 | 5 | 2 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-joint | Database | 48 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-joint | Web | 48 | 0 | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-joint | Read | 48 | 26 | 30 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-random | Database then web | 96 | 7 | 0 | 0 | 7 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-random | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-random | Web | 48 | 0 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | tradeoff-random | Read | 48 | 26 | 28 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | tradeoff-restore | intact | All searches | All | 9 | 22 | 3 | 7 | 14 | 0.107422 |
+| direct | tradeoff-restore | intact | All searches | Teacher | 5 | 3 | 4 | 2 | 18 | 0.6875 |
+| direct | tradeoff-restore | intact | All readings | All | 3 | 9 | 2 | 8 | 14 | 0.109375 |
+| direct | tradeoff-restore | intact | All readings | Teacher | 2 | 6 | 1 | 5 | 18 | 0.21875 |
+| direct | tradeoff-restore | slope-path | All searches | All | 13 | 4 | 9 | 3 | 12 | 0.078125 |
+| direct | tradeoff-restore | slope-path | All searches | Teacher | 10 | 2 | 7 | 2 | 15 | 0.0976562 |
+| direct | tradeoff-restore | slope-path | All readings | All | 4 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | tradeoff-restore | slope-path | All readings | Teacher | 2 | 0 | 1 | 0 | 23 | 1 |
+| direct | tradeoff-restore | half-high | All searches | All | 1 | 47 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | tradeoff-restore | half-high | All searches | Teacher | 0 | 18 | 0 | 9 | 15 | 0.00390625 |
+| direct | tradeoff-restore | half-high | All readings | All | 1 | 9 | 1 | 9 | 14 | 0.0214844 |
+| direct | tradeoff-restore | half-high | All readings | Teacher | 0 | 6 | 0 | 6 | 18 | 0.03125 |
+| direct | tradeoff-restore | during | All searches | All | 3 | 92 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | tradeoff-restore | during | All searches | Teacher | 1 | 26 | 0 | 13 | 11 | 0.000244141 |
+| direct | tradeoff-restore | during | All readings | All | 2 | 9 | 2 | 9 | 13 | 0.0654297 |
+| direct | tradeoff-restore | during | All readings | Teacher | 1 | 4 | 1 | 4 | 19 | 0.375 |
+| direct | tradeoff-restore | slope-point | All searches | All | 15 | 2 | 10 | 1 | 13 | 0.00878906 |
+| direct | tradeoff-restore | slope-point | All searches | Teacher | 12 | 0 | 9 | 0 | 15 | 0.00390625 |
+| direct | tradeoff-restore | slope-point | All readings | All | 7 | 8 | 7 | 8 | 9 | 1 |
+| direct | tradeoff-restore | slope-point | All readings | Teacher | 6 | 0 | 6 | 0 | 18 | 0.03125 |
+| direct | tradeoff-restore | tradeoff-drop | All searches | All | 2 | 7 | 2 | 5 | 17 | 0.28125 |
+| direct | tradeoff-restore | tradeoff-drop | All searches | Teacher | 1 | 4 | 1 | 3 | 20 | 0.5 |
+| direct | tradeoff-restore | tradeoff-drop | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-restore | tradeoff-drop | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-restore | tradeoff-joint | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-restore | tradeoff-joint | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-restore | tradeoff-joint | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-restore | tradeoff-joint | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-restore | tradeoff-random | All searches | All | 9 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | tradeoff-restore | tradeoff-random | All searches | Teacher | 5 | 0 | 5 | 0 | 19 | 0.0625 |
+| direct | tradeoff-restore | tradeoff-random | All readings | All | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | tradeoff-restore | tradeoff-random | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-drop | intact | All searches | All | 12 | 20 | 4 | 7 | 13 | 0.386719 |
+| direct | tradeoff-drop | intact | All searches | Teacher | 7 | 2 | 4 | 1 | 19 | 0.25 |
+| direct | tradeoff-drop | intact | All readings | All | 3 | 9 | 2 | 8 | 14 | 0.109375 |
+| direct | tradeoff-drop | intact | All readings | Teacher | 2 | 6 | 1 | 5 | 18 | 0.21875 |
+| direct | tradeoff-drop | slope-path | All searches | All | 17 | 3 | 8 | 2 | 14 | 0.03125 |
+| direct | tradeoff-drop | slope-path | All searches | Teacher | 12 | 1 | 7 | 1 | 16 | 0.03125 |
+| direct | tradeoff-drop | slope-path | All readings | All | 4 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | tradeoff-drop | slope-path | All readings | Teacher | 2 | 0 | 1 | 0 | 23 | 1 |
+| direct | tradeoff-drop | half-high | All searches | All | 5 | 46 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | tradeoff-drop | half-high | All searches | Teacher | 1 | 16 | 1 | 8 | 15 | 0.0195312 |
+| direct | tradeoff-drop | half-high | All readings | All | 1 | 9 | 1 | 9 | 14 | 0.0214844 |
+| direct | tradeoff-drop | half-high | All readings | Teacher | 0 | 6 | 0 | 6 | 18 | 0.03125 |
+| direct | tradeoff-drop | during | All searches | All | 5 | 89 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | tradeoff-drop | during | All searches | Teacher | 2 | 24 | 1 | 10 | 13 | 0.00488281 |
+| direct | tradeoff-drop | during | All readings | All | 2 | 9 | 2 | 9 | 13 | 0.0654297 |
+| direct | tradeoff-drop | during | All readings | Teacher | 1 | 4 | 1 | 4 | 19 | 0.375 |
+| direct | tradeoff-drop | slope-point | All searches | All | 20 | 2 | 9 | 1 | 14 | 0.00976562 |
+| direct | tradeoff-drop | slope-point | All searches | Teacher | 15 | 0 | 9 | 0 | 15 | 0.00390625 |
+| direct | tradeoff-drop | slope-point | All readings | All | 7 | 8 | 7 | 8 | 9 | 1 |
+| direct | tradeoff-drop | slope-point | All readings | Teacher | 6 | 0 | 6 | 0 | 18 | 0.03125 |
+| direct | tradeoff-drop | tradeoff-restore | All searches | All | 7 | 2 | 5 | 2 | 17 | 0.28125 |
+| direct | tradeoff-drop | tradeoff-restore | All searches | Teacher | 4 | 1 | 3 | 1 | 20 | 0.5 |
+| direct | tradeoff-drop | tradeoff-restore | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-drop | tradeoff-restore | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-drop | tradeoff-joint | All searches | All | 7 | 2 | 5 | 2 | 17 | 0.28125 |
+| direct | tradeoff-drop | tradeoff-joint | All searches | Teacher | 4 | 1 | 3 | 1 | 20 | 0.5 |
+| direct | tradeoff-drop | tradeoff-joint | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-drop | tradeoff-joint | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-drop | tradeoff-random | All searches | All | 14 | 0 | 9 | 0 | 15 | 0.00390625 |
+| direct | tradeoff-drop | tradeoff-random | All searches | Teacher | 8 | 0 | 6 | 0 | 18 | 0.03125 |
+| direct | tradeoff-drop | tradeoff-random | All readings | All | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | tradeoff-drop | tradeoff-random | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-joint | intact | All searches | All | 9 | 22 | 3 | 7 | 14 | 0.107422 |
+| direct | tradeoff-joint | intact | All searches | Teacher | 5 | 3 | 4 | 2 | 18 | 0.6875 |
+| direct | tradeoff-joint | intact | All readings | All | 3 | 9 | 2 | 8 | 14 | 0.109375 |
+| direct | tradeoff-joint | intact | All readings | Teacher | 2 | 6 | 1 | 5 | 18 | 0.21875 |
+| direct | tradeoff-joint | slope-path | All searches | All | 13 | 4 | 9 | 3 | 12 | 0.078125 |
+| direct | tradeoff-joint | slope-path | All searches | Teacher | 10 | 2 | 7 | 2 | 15 | 0.0976562 |
+| direct | tradeoff-joint | slope-path | All readings | All | 4 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | tradeoff-joint | slope-path | All readings | Teacher | 2 | 0 | 1 | 0 | 23 | 1 |
+| direct | tradeoff-joint | half-high | All searches | All | 1 | 47 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | tradeoff-joint | half-high | All searches | Teacher | 0 | 18 | 0 | 9 | 15 | 0.00390625 |
+| direct | tradeoff-joint | half-high | All readings | All | 1 | 9 | 1 | 9 | 14 | 0.0214844 |
+| direct | tradeoff-joint | half-high | All readings | Teacher | 0 | 6 | 0 | 6 | 18 | 0.03125 |
+| direct | tradeoff-joint | during | All searches | All | 3 | 92 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | tradeoff-joint | during | All searches | Teacher | 1 | 26 | 0 | 13 | 11 | 0.000244141 |
+| direct | tradeoff-joint | during | All readings | All | 2 | 9 | 2 | 9 | 13 | 0.0654297 |
+| direct | tradeoff-joint | during | All readings | Teacher | 1 | 4 | 1 | 4 | 19 | 0.375 |
+| direct | tradeoff-joint | slope-point | All searches | All | 15 | 2 | 10 | 1 | 13 | 0.00878906 |
+| direct | tradeoff-joint | slope-point | All searches | Teacher | 12 | 0 | 9 | 0 | 15 | 0.00390625 |
+| direct | tradeoff-joint | slope-point | All readings | All | 7 | 8 | 7 | 8 | 9 | 1 |
+| direct | tradeoff-joint | slope-point | All readings | Teacher | 6 | 0 | 6 | 0 | 18 | 0.03125 |
+| direct | tradeoff-joint | tradeoff-restore | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-joint | tradeoff-restore | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-joint | tradeoff-restore | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-joint | tradeoff-restore | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-joint | tradeoff-drop | All searches | All | 2 | 7 | 2 | 5 | 17 | 0.28125 |
+| direct | tradeoff-joint | tradeoff-drop | All searches | Teacher | 1 | 4 | 1 | 3 | 20 | 0.5 |
+| direct | tradeoff-joint | tradeoff-drop | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-joint | tradeoff-drop | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-joint | tradeoff-random | All searches | All | 9 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | tradeoff-joint | tradeoff-random | All searches | Teacher | 5 | 0 | 5 | 0 | 19 | 0.0625 |
+| direct | tradeoff-joint | tradeoff-random | All readings | All | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | tradeoff-joint | tradeoff-random | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-random | intact | All searches | All | 1 | 23 | 0 | 9 | 15 | 0.00390625 |
+| direct | tradeoff-random | intact | All searches | Teacher | 1 | 4 | 1 | 4 | 19 | 0.375 |
+| direct | tradeoff-random | intact | All readings | All | 3 | 11 | 2 | 10 | 12 | 0.0385742 |
+| direct | tradeoff-random | intact | All readings | Teacher | 2 | 6 | 1 | 5 | 18 | 0.21875 |
+| direct | tradeoff-random | slope-path | All searches | All | 7 | 7 | 6 | 3 | 15 | 1 |
+| direct | tradeoff-random | slope-path | All searches | Teacher | 7 | 4 | 6 | 2 | 16 | 0.640625 |
+| direct | tradeoff-random | slope-path | All readings | All | 2 | 0 | 1 | 0 | 23 | 1 |
+| direct | tradeoff-random | slope-path | All readings | Teacher | 2 | 0 | 1 | 0 | 23 | 1 |
+| direct | tradeoff-random | half-high | All searches | All | 0 | 55 | 0 | 19 | 5 | 3.8147e-06 |
+| direct | tradeoff-random | half-high | All searches | Teacher | 0 | 23 | 0 | 11 | 13 | 0.000976562 |
+| direct | tradeoff-random | half-high | All readings | All | 1 | 11 | 1 | 11 | 12 | 0.00634766 |
+| direct | tradeoff-random | half-high | All readings | Teacher | 0 | 6 | 0 | 6 | 18 | 0.03125 |
+| direct | tradeoff-random | during | All searches | All | 0 | 98 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | tradeoff-random | during | All searches | Teacher | 0 | 30 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | tradeoff-random | during | All readings | All | 2 | 11 | 2 | 11 | 11 | 0.0224609 |
+| direct | tradeoff-random | during | All readings | Teacher | 1 | 4 | 1 | 4 | 19 | 0.375 |
+| direct | tradeoff-random | slope-point | All searches | All | 7 | 3 | 5 | 2 | 17 | 0.359375 |
+| direct | tradeoff-random | slope-point | All searches | Teacher | 7 | 0 | 6 | 0 | 18 | 0.03125 |
+| direct | tradeoff-random | slope-point | All readings | All | 7 | 10 | 6 | 9 | 9 | 0.607239 |
+| direct | tradeoff-random | slope-point | All readings | Teacher | 6 | 0 | 6 | 0 | 18 | 0.03125 |
+| direct | tradeoff-random | tradeoff-restore | All searches | All | 0 | 9 | 0 | 7 | 17 | 0.015625 |
+| direct | tradeoff-random | tradeoff-restore | All searches | Teacher | 0 | 5 | 0 | 5 | 19 | 0.0625 |
+| direct | tradeoff-random | tradeoff-restore | All readings | All | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | tradeoff-random | tradeoff-restore | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-random | tradeoff-drop | All searches | All | 0 | 14 | 0 | 9 | 15 | 0.00390625 |
+| direct | tradeoff-random | tradeoff-drop | All searches | Teacher | 0 | 8 | 0 | 6 | 18 | 0.03125 |
+| direct | tradeoff-random | tradeoff-drop | All readings | All | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | tradeoff-random | tradeoff-drop | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | tradeoff-random | tradeoff-joint | All searches | All | 0 | 9 | 0 | 7 | 17 | 0.015625 |
+| direct | tradeoff-random | tradeoff-joint | All searches | Teacher | 0 | 5 | 0 | 5 | 19 | 0.0625 |
+| direct | tradeoff-random | tradeoff-joint | All readings | All | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | tradeoff-random | tradeoff-joint | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | tradeoff-restore | 11.35 | 3,460.59 |
+| direct | tradeoff-drop | 11.89 | 3,460.58 |
+| direct | tradeoff-joint | 11.36 | 3,460.59 |
+| direct | tradeoff-random | 10.17 | 3,460.58 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is slope-path. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | tradeoff-restore | facts | 144 | 11 | 11 | 6 | 6 | 3 | 4 | 60 | 7 | 53 |
+| direct | tradeoff-restore | web | 48 | 0 | 12 | 12 | 0 | 9 | 0 | 23 | 12 | 11 |
+| direct | tradeoff-drop | facts | 144 | 11 | 10 | 6 | 7 | 4 | 3 | 60 | 6 | 54 |
+| direct | tradeoff-drop | web | 48 | 0 | 16 | 16 | 0 | 13 | 0 | 23 | 15 | 8 |
+| direct | tradeoff-joint | facts | 144 | 11 | 11 | 6 | 6 | 3 | 4 | 60 | 7 | 53 |
+| direct | tradeoff-joint | web | 48 | 0 | 12 | 12 | 0 | 9 | 0 | 23 | 12 | 11 |
+| direct | tradeoff-random | facts | 144 | 11 | 3 | 2 | 10 | 0 | 7 | 60 | 0 | 60 |
+| direct | tradeoff-random | web | 48 | 0 | 10 | 10 | 0 | 7 | 0 | 23 | 10 | 13 |
+
 ### Which width combinations did the individual interventions predict?
 
 The [two-endpoint study](ACTIVATIONS.md#can-single-layer-interventions-reconcile-the-arithmetic-and-search-results) changes the output of one feed-forward layer at a time. The other projection receives the same input. The first product and first missing-card batches also check each activation against a direct change of weights.
@@ -31003,6 +31634,10 @@ Each row covers 144 cases requiring the database first, with 24 tokens per actio
 | direct | slope-path | 11 | 0 | 0 | 99 | 33 | 1 | 7 |
 | direct | slope-point | 48 | 27 | 0 | 69 | 0 | 0 | 3 |
 | direct | slope-random | 0 | 0 | 0 | 0 | 58 | 86 | 0 |
+| direct | tradeoff-restore | 11 | 0 | 0 | 113 | 20 | 0 | 7 |
+| direct | tradeoff-drop | 10 | 0 | 9 | 97 | 28 | 0 | 8 |
+| direct | tradeoff-joint | 11 | 0 | 0 | 113 | 20 | 0 | 7 |
+| direct | tradeoff-random | 3 | 0 | 1 | 118 | 22 | 0 | 0 |
 | year | teacher | 114 | 0 | 0 | 3 | 27 | 0 | 58 |
 | year | during | 138 | 0 | 6 | 0 | 0 | 0 | 102 |
 | year | slice | 0 | 0 | 44 | 100 | 0 | 0 | 0 |
@@ -31085,6 +31720,10 @@ Direct uses the second catalog, which has all four displays. Year requires each 
 | direct | 24 | slope-path | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | 24 | slope-point | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | 24 | slope-random | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | tradeoff-restore | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | tradeoff-drop | 2 | 0 | 0 | 2 | 0 | 0 |
+| direct | 24 | tradeoff-joint | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | tradeoff-random | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | 768 | teacher | 24 | 23 | 23 | 24 | 23 | 23 |
 | direct | 768 | during | 10 | 4 | 3 | 4 | 2 | 1 |
 | direct | 768 | half-high | 0 | 1 | 0 | 0 | 1 | 0 |
@@ -31169,6 +31808,10 @@ Direct uses the second catalog. Year lists the two wordings separately. The two 
 | direct | second | 24 | slope-path | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 1 |
 | direct | second | 24 | slope-point | 0 | 0 | 4 | 11 | 0 | 0 | 0 | 5 |
 | direct | second | 24 | slope-random | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | second | 24 | tradeoff-restore | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | second | 24 | tradeoff-drop | 15 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | second | 24 | tradeoff-joint | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | second | 24 | tradeoff-random | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | second | 768 | teacher | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | second | 768 | during | 24 | 11 | 0 | 3 | 3 | 0 | 1 | 1 |
 | direct | second | 768 | half-high | 24 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
