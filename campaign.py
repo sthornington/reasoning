@@ -327,6 +327,8 @@ def order_followups(early_layouts, trimmed):
     import request_stop
     import residual_lora
     import restore_web
+    import rule_align
+    import rule_align_trial
     import rule_baseline
     import rule_blend
     import rule_brief
@@ -341,6 +343,7 @@ def order_followups(early_layouts, trimmed):
     import rule_factor
     import rule_fit
     import rule_fresh
+    import rule_guidance
     import rule_invariant
     import rule_match
     import rule_names
@@ -1711,15 +1714,28 @@ def order_followups(early_layouts, trimmed):
                                                     yield verb_four_trial.job("protected")
                                                     yield verb_style_trial.job("paired")
                                                     yield rule_duration.job("Fourth")
+                                                    yield rule_guidance.job()
                                                     yield verb_style_copies.job("paired", "season")
+                                                    yield rule_align.job()
+                                                    for method in rule_align_trial.FILES:
+                                                        yield rule_align_trial.job(method)
+                                                    yield rule_quartet.job(rule_quartet.r.INTACT, 768)
+                                                    yield rule_align_trial.job("same", "Fourth")
                                                     yield verb_format.job("season", "reverse")
                                                     yield rule_brief.job("Fourth")
                                                     yield early_reply.job("Fourth")
+                                                    yield rule_quartet.job(rule_quartet.r.BASE, 768)
+                                                    yield rule_align_trial.job("same", "Confirmation")
                                                     yield verb_style_copies.job("paired", "prior")
+                                                    yield rule_confirm.job(rule_confirm.r.INTACT, 768)
                                                     for method in ("ridge", "shuffled"):
                                                         yield verb_style_trial.job(method)
                                                     for layout in verb_format.LAYOUTS:
                                                         yield verb_format.job("prior", layout)
+                                                    yield rule_confirm.job(rule_confirm.r.BASE, 768)
+                                                    for panel in rule_align.TEST:
+                                                        for method in ("pooled", "opposite"):
+                                                            yield rule_align_trial.job(method, panel)
                                                     for method in ("ridge", "shuffled"):
                                                         for panel in ("season", "prior"):
                                                             yield verb_style_copies.job(method, panel)
@@ -1735,6 +1751,8 @@ def order_followups(early_layouts, trimmed):
                                                     yield rule_deliberation.job("Development")
                                                     yield season_trial.job("teacher-work")
                                                     for name in rule_confirm.FILES[:-1]:
+                                                        if name in (rule_confirm.r.INTACT, rule_confirm.r.BASE):
+                                                            continue
                                                         yield rule_confirm.job(name, 768)
                                                     yield from capacity_live.jobs(
                                                         "fresh",
@@ -1782,6 +1800,8 @@ def order_followups(early_layouts, trimmed):
                                                         yield independent.pop("independent-direct-" + name)
                                                         yield later[name]
                                                     for name in rule_quartet.FILES[:-1]:
+                                                        if name in (rule_quartet.r.INTACT, rule_quartet.r.BASE):
+                                                            continue
                                                         yield rule_quartet.job(name, 768)
                                                     yield from capacity_live.jobs("fresh", capacity_mix.VERBS)
                                                     yield from rule_structure.repeat()

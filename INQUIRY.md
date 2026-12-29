@@ -833,6 +833,10 @@ There are two separate errors. First, changing the wording moved the model's pre
 
 Using the same rows to read the prompt and to score replies reduced the sixteen successes to zero for every fit. In the paired fit, correct database tokens when both records were missing fell from 40 of 48 to zero. The same fit chose the web token correctly on all 48 web-only cases. This is a reason to [test the output copy independently](ACTIVATIONS.md#can-separating-the-output-rows-recover-the-missing-requests) on whole searches. These measurements concern the first token on a small development split. They cannot establish a gain in reasoning or a reduction in model size.
 
+In [full searches](reports/cognition.md#does-fitting-paired-paraphrases-make-opening-decisions-more-reliable), the paired fit with both copies changed failed all 192 earlier searches and 48 readings. On the new year it failed all 120 searches and 24 readings under each wording. Even the web-only requests failed despite the high rate of correct first web tokens in the smaller check. The original model reproduced its earlier responses after we restored both rows.
+
+**Separating the copies did not recover reliable tool use.** In the [output-only trial](reports/cognition.md#can-the-output-rows-alone-restore-complete-searches) the student solved two of 48 two-step searches with familiar wording. Only one was a teacher success. Both disappeared under rewording. Reading recovered to sixteen of 24 and eleven of 24 under the two wordings, still below the original eighteen and fourteen. The output-only change lost every web-only success under both wordings, sixteen and seven respectively. We rejected this fit.
+
 ### Did protecting the old activations protect the decisions?
 
 **No.** We added the combination missing from the first fit, a missing card and a measurement from the wrong month. We changed one database token row using twelve verified examples. We projected the update away from 408 hidden vectors where we wanted the existing score to stay fixed. On those vectors the largest database score change was below 0.000001 before packing. After quantization it was 0.12 logits, compared with 3.96 for the unconstrained update. The protected update needed about ten times the weight change.
@@ -2174,9 +2178,28 @@ The student with First only solved 17 pairs under the direct template. With the 
 
 Every draft reached 128 tokens. The shorter trials used prefixes of the same draft. Opposite borrows work from the paired question and serves only as a control. At the two longest prefixes, using the student’s own work did better than borrowing the opposite work. Scores remained low and did not change consistently with length.
 
-**Shortening the instruction alone was insufficient at 768 tokens.** In the [same long runner](reports/cognition.md#does-a-shorter-instruction-preserve-more-reasoning-at-768-tokens) the brief instruction led to 142 premature stops and two work limits. The extended instruction led to one voluntary closure and 143 limits. Both solved two pairs with first-token amplification, with no solved pair shared between instructions. The brief version solved two of the teacher’s 56 and missed 54. Across all prompts it used 2,976 generated or reserved tokens versus 106,884 with the extended instruction.
+**The initial drop repeated on the fourth panel.** Moving from the brief instruction to the extended one with no calculation cost eighteen correct pairs and added two, taking the score from 22 to six. The student kept six of the teacher's 55 successes, down from nineteen. With four tokens of its own work the student solved four pairs, with sixteen it solved none, with 64 it solved two and with 128 it solved four. The opposite-rule control solved four, one, zero and three respectively. A benefit from extra calculation remains unproven.
+
+**Shortening the instruction alone was insufficient at 768 tokens on the third panel.** In the [same long runner](reports/cognition.md#does-a-shorter-instruction-preserve-more-reasoning-at-768-tokens) the brief instruction led to 142 premature stops and two work limits. The extended instruction led to one voluntary closure and 143 limits. Both solved two pairs with first-token amplification, with no solved pair shared between instructions. The brief version solved two of the teacher’s 56 and missed 54. Across all prompts it used 2,976 generated or reserved tokens versus 106,884 with the extended instruction.
 
 We [checked the 142 early stops](reports/cognition.md#did-a-complete-answer-appear-before-the-premature-stop) without changing the original scores. Thirty gave exactly the correct answer, 41 gave the answer under the opposite instruction and 71 gave neither. Accepting early stops as final replies would have reduced complete pairs from two to zero.
+
+### Can we trace the instruction failure to a gate?
+
+**Changing the gate recovered more correct first choices than changing the clue responses alone.** The last feed-forward layer contains 24 channels with two inputs. The gate controls how strongly the other input, the up projection, contributes to the answer. We [exchanged those inputs](reports/cognition.md#which-final-activations-change-with-the-longer-instruction) at the last prompt position. In every comparison the recipient used the extended system instruction and the donor used the brief one. Neither generated any work. The question and answer boundary were identical except in the opposite-rule control.
+
+| Panel | Unchanged | Gate | Up | Both | Gate under opposite rule | Nearby channels |
+|---|---:|---:|---:|---:|---:|---:|
+| Development | 2 | 15 | 1 | 15 | 0 | 2 |
+| Replication | 3 | 17 | 4 | 19 | 3 | 3 |
+| Third | 4 | 9 | 5 | 16 | 0 | 4 |
+| Fourth | 6 | 18 | 5 | 18 | 0 | 6 |
+
+Each number counts pairs out of 72 where the first token matched both correct names in the full vocabulary. All arms used the same doubling of the 24 up responses. On the two check panels, changing the gate alone gained nineteen pairs and lost two, raising the total from ten to 27. Changing both inputs raised it to 34. The reverse experiment took gate responses from the extended prompt and placed them into the brief one. Correct first-token pairs fell from 38 to ten. This identifies a point at which the instructions can disrupt the choice. We have not shown which earlier layers created the error.
+
+**Can the smaller model do this by itself?** We [changed 24 gate rows](reports/cognition.md#can-we-store-the-gate-correction-in-the-smaller-model) in layer 25 of the 2.69B file. The 120B teacher selected 128 solved pairs from the first two panels. We trained the student to reproduce its own short-instruction gate response on the same question under the extended instruction. One common direction was added to twelve rows and subtracted from the other twelve, then packed to four bits. All other bytes stayed fixed. The files still have 2,692,905,984 parameters and occupy 1,572,387,744 bytes each.
+
+On the two check panels, the root mean square error of the gate response fell from 0.800 to 0.293 and from 0.809 to 0.304. Averaging the target over the two opposite rules gave errors of 0.642 and 0.608. Exchanging them made errors worse than the original. The new weights also disturbed the short-instruction responses by 0.198 and 0.176. This is a prediction about an internal signal. We score complete answers separately and count lost teacher successes.
 
 ### When does the student stop looking for evidence?
 

@@ -211,6 +211,8 @@ def report():
     import deliberation_report
     import duration_report
     import early_reply
+    import guidance_report
+    import rule_align_report
     import rule_brief
     import rule_confirm
     import rule_end
@@ -258,6 +260,8 @@ def report():
         *duration_report.report(),
         *rule_brief.report(),
         *early_reply.report(),
+        *guidance_report.report(),
+        *rule_align_report.report(),
         *rule_stage.report(),
         *rule_pool.report(),
     ]

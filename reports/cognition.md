@@ -16022,12 +16022,23 @@ Every score counts whole pairs out of 72. First only gains and losses are agains
 | Confirmation | Opposite 64 | 3 | 2 | 2 | 3 | 0 | 1 | -3 to +0 | 2 | 4 | 1 | 55 |
 | Confirmation | Own 128 | 4 | 3 | 3 | 4 | 0 | 1 | -3 to +0 | 3 | 4 | 2 | 54 |
 | Confirmation | Opposite 128 | 1 | 1 | 1 | 1 | 0 | 0 | +0 to +0 | 1 | 4 | 1 | 55 |
+| Fourth | Direct | 10 | 17 | 22 | 9 | 12 | 0 | +5 to +19 | 18 | 2 | 19 | 36 |
+| Fourth | Empty | 3 | 6 | 6 | 3 | 3 | 0 | +0 to +6 | 0 | 0 | 6 | 49 |
+| Fourth | Own 4 | 5 | 4 | 4 | 5 | 0 | 1 | -3 to +0 | 0 | 2 | 4 | 51 |
+| Fourth | Opposite 4 | 5 | 4 | 4 | 5 | 0 | 1 | -3 to +0 | 0 | 2 | 4 | 51 |
+| Fourth | Own 16 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | 0 | 6 | 0 | 55 |
+| Fourth | Opposite 16 | 0 | 1 | 1 | 0 | 1 | 0 | +0 to +3 | 0 | 5 | 1 | 54 |
+| Fourth | Own 64 | 3 | 2 | 2 | 3 | 0 | 1 | -3 to +0 | 1 | 5 | 1 | 54 |
+| Fourth | Opposite 64 | 0 | 0 | 0 | 0 | 0 | 0 | +0 to +0 | 0 | 6 | 0 | 55 |
+| Fourth | Own 128 | 2 | 4 | 4 | 2 | 2 | 0 | +0 to +5 | 3 | 5 | 3 | 52 |
+| Fourth | Opposite 128 | 2 | 3 | 3 | 2 | 1 | 0 | +0 to +3 | 2 | 5 | 3 | 52 |
 
 One draft per question supplies all lengths. We shorten both prefixes in a pair if either side stops early. Drafting and answering load the same 2.69B file in successive processes. The first two counts cover individual prompts out of 144. Buffer sizes are separate allocations.
 
 | Panel | Reached 128 | Used 128 | Draft s | Draft MiB | Answer MiB |
 |---|---:|---:|---:|---:|---:|
 | Confirmation | 144 | 144 | 25.4 | 3,407.87 | 2,384.05 |
+| Fourth | 144 | 144 | 25.3 | 3,407.87 | 2,384.05 |
 
 ### Does a shorter instruction preserve more reasoning at 768 tokens?
 
@@ -16055,6 +16066,108 @@ The [stop audit](ACTIVATIONS.md#did-the-student-give-an-answer-before-closing-th
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Confirmation | Original | 30 | 41 | 71 | 31 | 2 | 0 | 0 | 2 | 0 | 56 | 2226 |
 | Confirmation | First only | 30 | 41 | 71 | 31 | 2 | 0 | 0 | 2 | 0 | 56 | 2226 |
+
+### Which final activations change with the longer instruction?
+
+The [instruction exchange](ACTIVATIONS.md#does-the-longer-instruction-disrupt-the-final-rule-and-clue-channels) swaps the responses of 24 selected channels at the first answer position. The recipient is the instruction shown. The donor uses the other instruction length with the same rule or the opposite one. Nearby swaps a disjoint set using the same rule. Both replaces gate and up responses together. All except Original double the selected up responses after any swap. No calculation tokens appear in either prompt.
+
+Right and Opposite count first tokens chosen from the entire vocabulary on 144 prompts. Pairs requires both right out of 72. Gains, losses and the descriptive interval compare with Double, resampling twelve groups of names. Four requires a strict win among the four initial name tokens on both sides. The final two columns are mean logit margins against the opposite answer and the strongest of the three rival names. A token match does not establish that the model finished the answer. Both prompts and both rules are diagnostic inputs only.
+
+| Panel | Recipient | Swap | Right | Opposite | Pairs | Gains | Losses | Net 95% interval | Four | Rule gap | Rival gap |
+|---|---|---|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| Development | brief | Original | 66 | 27 | 9 | 1 | 9 | -16 to -1 | 9 | +4.56 | +0.57 |
+| Development | brief | Double | 76 | 15 | 17 | 0 | 0 | +0 to +0 | 17 | +9.04 | +2.18 |
+| Development | brief | Gate, same | 61 | 56 | 1 | 0 | 16 | -27 to -6 | 1 | +5.91 | +0.12 |
+| Development | brief | Gate, opposite | 56 | 61 | 1 | 1 | 17 | -28 to -5 | 1 | -6.23 | -9.73 |
+| Development | brief | Up, same | 73 | 12 | 16 | 5 | 6 | -8 to +5 | 16 | +9.42 | +1.97 |
+| Development | brief | Up, opposite | 73 | 16 | 16 | 4 | 5 | -8 to +5 | 16 | +9.41 | +2.08 |
+| Development | brief | Both, same | 59 | 52 | 2 | 1 | 16 | -27 to -4 | 2 | +6.17 | -0.29 |
+| Development | brief | Both, opposite | 50 | 58 | 0 | 0 | 17 | -28 to -7 | 0 | -6.36 | -10.36 |
+| Development | brief | Nearby | 77 | 15 | 17 | 0 | 0 | +0 to +0 | 17 | +9.04 | +2.18 |
+| Development | extended | Original | 59 | 55 | 1 | 0 | 1 | -3 to +0 | 1 | +3.52 | -1.40 |
+| Development | extended | Double | 58 | 51 | 2 | 0 | 0 | +0 to +0 | 2 | +6.29 | -0.78 |
+| Development | extended | Gate, same | 76 | 15 | 15 | 14 | 1 | +4 to +24 | 15 | +9.77 | +2.09 |
+| Development | extended | Gate, opposite | 17 | 78 | 0 | 0 | 2 | -5 to +0 | 0 | -9.84 | -12.44 |
+| Development | extended | Up, same | 58 | 55 | 1 | 0 | 1 | -3 to +0 | 1 | +6.06 | -0.18 |
+| Development | extended | Up, opposite | 58 | 56 | 0 | 0 | 2 | -5 to +0 | 0 | +6.22 | +0.09 |
+| Development | extended | Both, same | 75 | 15 | 15 | 14 | 1 | +3 to +24 | 15 | +9.40 | +2.16 |
+| Development | extended | Both, opposite | 16 | 77 | 1 | 1 | 2 | -4 to +2 | 1 | -9.49 | -11.82 |
+| Development | extended | Nearby | 58 | 51 | 2 | 0 | 0 | +0 to +0 | 2 | +6.29 | -0.78 |
+| Replication | brief | Original | 74 | 19 | 15 | 0 | 13 | -20 to -6 | 15 | +4.89 | +0.60 |
+| Replication | brief | Double | 91 | 11 | 28 | 0 | 0 | +0 to +0 | 27 | +9.56 | +2.20 |
+| Replication | brief | Gate, same | 64 | 37 | 5 | 1 | 24 | -32 to -13 | 5 | +6.35 | -1.02 |
+| Replication | brief | Gate, opposite | 36 | 65 | 0 | 0 | 28 | -37 to -18 | 0 | -6.36 | -10.52 |
+| Replication | brief | Up, same | 82 | 18 | 24 | 3 | 7 | -9 to +1 | 24 | +9.48 | +1.70 |
+| Replication | brief | Up, opposite | 79 | 16 | 22 | 2 | 8 | -11 to -2 | 22 | +9.53 | +1.40 |
+| Replication | brief | Both, same | 55 | 40 | 6 | 1 | 23 | -31 to -14 | 6 | +6.34 | -1.72 |
+| Replication | brief | Both, opposite | 42 | 57 | 1 | 1 | 28 | -36 to -18 | 1 | -6.35 | -11.11 |
+| Replication | brief | Nearby | 91 | 11 | 28 | 0 | 0 | +0 to +0 | 27 | +9.56 | +2.21 |
+| Replication | extended | Original | 50 | 42 | 0 | 0 | 3 | -6 to +0 | 0 | +3.59 | -2.35 |
+| Replication | extended | Double | 52 | 38 | 3 | 0 | 0 | +0 to +0 | 3 | +6.37 | -2.46 |
+| Replication | extended | Gate, same | 74 | 15 | 17 | 14 | 0 | +7 to +22 | 17 | +9.74 | +1.38 |
+| Replication | extended | Gate, opposite | 16 | 71 | 3 | 3 | 3 | -4 to +5 | 3 | -9.71 | -12.44 |
+| Replication | extended | Up, same | 60 | 35 | 4 | 2 | 1 | -2 to +4 | 4 | +6.43 | -1.64 |
+| Replication | extended | Up, opposite | 59 | 35 | 5 | 3 | 1 | -2 to +6 | 5 | +6.44 | -1.83 |
+| Replication | extended | Both, same | 78 | 10 | 19 | 17 | 1 | +8 to +25 | 20 | +9.84 | +1.77 |
+| Replication | extended | Both, opposite | 10 | 79 | 1 | 1 | 3 | -6 to +2 | 1 | -9.76 | -12.13 |
+| Replication | extended | Nearby | 52 | 38 | 3 | 0 | 0 | +0 to +0 | 3 | +6.37 | -2.47 |
+| Confirmation | brief | Original | 72 | 25 | 12 | 1 | 5 | -10 to +0 | 12 | +4.63 | +0.65 |
+| Confirmation | brief | Double | 80 | 16 | 16 | 0 | 0 | +0 to +0 | 15 | +9.02 | +2.20 |
+| Confirmation | brief | Gate, same | 62 | 46 | 6 | 0 | 10 | -17 to -3 | 6 | +5.91 | -0.09 |
+| Confirmation | brief | Gate, opposite | 44 | 63 | 0 | 0 | 16 | -24 to -8 | 0 | -6.17 | -10.02 |
+| Confirmation | brief | Up, same | 73 | 16 | 15 | 6 | 7 | -9 to +7 | 17 | +9.05 | +2.09 |
+| Confirmation | brief | Up, opposite | 73 | 15 | 12 | 5 | 9 | -13 to +4 | 14 | +9.17 | +1.92 |
+| Confirmation | brief | Both, same | 59 | 47 | 4 | 0 | 12 | -21 to -4 | 4 | +5.97 | -0.51 |
+| Confirmation | brief | Both, opposite | 47 | 59 | 0 | 0 | 16 | -24 to -8 | 0 | -5.97 | -10.34 |
+| Confirmation | brief | Nearby | 80 | 16 | 16 | 0 | 0 | +0 to +0 | 15 | +9.02 | +2.20 |
+| Confirmation | extended | Original | 59 | 51 | 3 | 0 | 1 | -3 to +0 | 3 | +3.40 | -1.44 |
+| Confirmation | extended | Double | 63 | 44 | 4 | 0 | 0 | +0 to +0 | 4 | +6.00 | -1.00 |
+| Confirmation | extended | Gate, same | 67 | 20 | 9 | 6 | 1 | +0 to +9 | 11 | +9.30 | +2.03 |
+| Confirmation | extended | Gate, opposite | 17 | 66 | 0 | 0 | 4 | -9 to +0 | 0 | -9.43 | -12.31 |
+| Confirmation | extended | Up, same | 61 | 44 | 5 | 4 | 3 | -5 to +7 | 4 | +5.97 | -0.43 |
+| Confirmation | extended | Up, opposite | 64 | 41 | 6 | 4 | 2 | -2 to +7 | 6 | +6.25 | -0.26 |
+| Confirmation | extended | Both, same | 75 | 19 | 16 | 12 | 0 | +4 to +23 | 16 | +9.29 | +2.13 |
+| Confirmation | extended | Both, opposite | 16 | 77 | 0 | 0 | 4 | -9 to +0 | 0 | -9.28 | -11.94 |
+| Confirmation | extended | Nearby | 63 | 44 | 4 | 0 | 0 | +0 to +0 | 4 | +6.00 | -0.99 |
+| Fourth | brief | Original | 68 | 15 | 9 | 0 | 13 | -20 to -6 | 9 | +5.08 | +0.57 |
+| Fourth | brief | Double | 83 | 9 | 22 | 0 | 0 | +0 to +0 | 22 | +9.88 | +2.12 |
+| Fourth | brief | Gate, same | 60 | 39 | 4 | 0 | 18 | -29 to -8 | 4 | +6.60 | -1.02 |
+| Fourth | brief | Gate, opposite | 42 | 61 | 0 | 0 | 22 | -34 to -13 | 0 | -6.44 | -11.11 |
+| Fourth | brief | Up, same | 71 | 11 | 13 | 1 | 10 | -16 to -3 | 12 | +9.94 | +1.61 |
+| Fourth | brief | Up, opposite | 68 | 12 | 11 | 3 | 14 | -19 to -4 | 11 | +10.02 | +1.40 |
+| Fourth | brief | Both, same | 55 | 40 | 5 | 2 | 19 | -29 to -7 | 4 | +6.57 | -1.61 |
+| Fourth | brief | Both, opposite | 42 | 53 | 0 | 0 | 22 | -34 to -13 | 0 | -6.50 | -11.89 |
+| Fourth | brief | Nearby | 83 | 9 | 22 | 0 | 0 | +0 to +0 | 22 | +9.88 | +2.13 |
+| Fourth | extended | Original | 51 | 38 | 4 | 0 | 2 | -5 to +0 | 4 | +3.75 | -2.37 |
+| Fourth | extended | Double | 53 | 39 | 6 | 0 | 0 | +0 to +0 | 6 | +6.58 | -2.36 |
+| Fourth | extended | Gate, same | 74 | 10 | 18 | 13 | 1 | +4 to +20 | 18 | +10.19 | +1.43 |
+| Fourth | extended | Gate, opposite | 11 | 69 | 0 | 0 | 6 | -11 to -2 | 0 | -10.31 | -13.69 |
+| Fourth | extended | Up, same | 63 | 40 | 5 | 0 | 1 | -3 to +0 | 5 | +6.65 | -1.65 |
+| Fourth | extended | Up, opposite | 64 | 38 | 5 | 0 | 1 | -3 to +0 | 5 | +6.56 | -1.77 |
+| Fourth | extended | Both, same | 79 | 10 | 18 | 13 | 1 | +4 to +21 | 20 | +10.14 | +1.90 |
+| Fourth | extended | Both, opposite | 10 | 80 | 0 | 0 | 6 | -11 to -2 | 0 | -10.16 | -13.42 |
+| Fourth | extended | Nearby | 53 | 38 | 6 | 0 | 0 | +0 to +0 | 6 | +6.58 | -2.36 |
+
+### Can we store the gate correction in the smaller model?
+
+The [gate fit](ACTIVATIONS.md#can-a-single-gate-direction-recover-the-short-instruction-response) changes 24 rows of the final gate in the signed 2.69B file. Each half of those rows gets one common update with opposite signs before four-bit packing. Same targets the brief gate response under the requested rule, pooled takes the average under both rules and opposite exchanges them. Training uses 128 pairs solved by the 120B teacher in the first two panels. The gate targets come from the student. Both later panels are checks on the fit, though earlier experiments used the same puzzles.
+
+Each file contains 2,692,905,984 parameters in 1,572,387,744 bytes. We verify all bytes outside the selected rows. Errors measure the root mean square of the change in the signed gate response. Extended compares the packed gate under the longer instruction with the original gate under the short instruction. Brief and Protected measure unintended changes under the short instruction and at 216 other positions.
+
+| Panel | Edit | Extended | Brief | Protected |
+|---|---|---:|---:|---:|
+| fit | original | 0.7903 | 0.0000 | 0.0000 |
+| fit | same | 0.1356 | 0.1081 | 0.0666 |
+| fit | pooled | 0.5329 | 0.1420 | 0.1319 |
+| fit | opposite | 1.0305 | 0.3232 | 0.1254 |
+| Confirmation | original | 0.8003 | 0.0000 | 0.0000 |
+| Confirmation | same | 0.2930 | 0.1980 | 0.0666 |
+| Confirmation | pooled | 0.6418 | 0.2822 | 0.1319 |
+| Confirmation | opposite | 1.2963 | 0.6732 | 0.1254 |
+| Fourth | original | 0.8093 | 0.0000 | 0.0000 |
+| Fourth | same | 0.3042 | 0.1760 | 0.0666 |
+| Fourth | pooled | 0.6078 | 0.2194 | 0.1319 |
+| Fourth | opposite | 1.2315 | 0.5770 | 0.1254 |
 
 ### Which stage of generation changed the decision?
 
@@ -18431,6 +18544,38 @@ The first four counts require the correct first token out of 48. Card needs a ca
 | shuffled | Fit, fixed | 48 | 48 | 48 | 34 | 34 | 7 | 0.228 | 1.4204 |
 | shuffled | Check, fixed | 37 | 40 | 36 | 24 | 16 | 3 | 0.706 | 1.4204 |
 | shuffled | Check, tied | 0 | 0 | 48 | 6 | 0 | 0 | 0.959 | 1.4204 |
+
+Complete searches and readings at 24 tokens per turn. Old is the earlier matched fit. Only the initial turn uses the edit. Shared successes in the last five columns use the direct 120B teacher. The development panels motivated this experiment.
+
+| Edit | Panel | Need | Cases | Old | New | Gained | Lost | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| paired | Previous | both | 96 | 1 | 0 | 0 | 1 | 29 | 0 | 29 | 0 | 1 |
+| paired | Previous | catalog | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | Previous | web | 48 | 22 | 0 | 0 | 22 | 18 | 0 | 18 | 0 | 15 |
+| paired | Previous | read | 48 | 27 | 0 | 0 | 27 | 33 | 0 | 33 | 0 | 25 |
+| paired | Familiar | both | 48 | 0 | 0 | 0 | 0 | 23 | 0 | 23 | 0 | 0 |
+| paired | Familiar | catalog | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | Familiar | web | 48 | 22 | 0 | 0 | 22 | 28 | 0 | 28 | 0 | 19 |
+| paired | Familiar | read | 24 | 18 | 0 | 0 | 18 | 18 | 0 | 18 | 0 | 18 |
+| paired | Reworded | both | 48 | 0 | 0 | 0 | 0 | 35 | 0 | 35 | 0 | 0 |
+| paired | Reworded | catalog | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | Reworded | web | 48 | 16 | 0 | 0 | 16 | 24 | 0 | 24 | 0 | 13 |
+| paired | Reworded | read | 24 | 10 | 0 | 0 | 10 | 18 | 0 | 18 | 0 | 10 |
+
+### Can the output rows alone restore complete searches?
+
+The [physical copy comparison](ACTIVATIONS.md#can-separating-the-output-rows-recover-the-missing-requests) switches the same two fitted rows at the first turn. Original and Tied must reproduce the separate deployment run. The last four columns compare Output alone with the teacher, then count teacher successes gained and lost relative to Tied. Familiar and Reworded use the same underlying questions.
+
+| Fit | Panel | Need | Cases | Original | Input | Output | Tied | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| paired | Familiar | both | 48 | 0 | 0 | 2 | 0 | 23 | 1 | 22 | 1 | 0 |
+| paired | Familiar | catalog | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | Familiar | web | 48 | 16 | 0 | 0 | 0 | 28 | 0 | 28 | 0 | 0 |
+| paired | Familiar | read | 24 | 18 | 17 | 16 | 0 | 18 | 16 | 2 | 16 | 0 |
+| paired | Reworded | both | 48 | 0 | 0 | 0 | 0 | 35 | 0 | 35 | 0 | 0 |
+| paired | Reworded | catalog | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | Reworded | web | 48 | 7 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| paired | Reworded | read | 24 | 14 | 12 | 11 | 0 | 18 | 11 | 7 | 11 | 0 |
 
 ### Did complete teacher replies identify which layers to narrow?
 

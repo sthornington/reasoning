@@ -187,8 +187,9 @@ def checked(panel):
     return doc["data"]
 
 
-def execute(cfg, examples, log):
-    path = t.m.t.path(t.m.BASE)
+def execute(cfg, examples, log, *, path=None):
+    if path is None:
+        path = t.m.t.path(t.m.BASE)
     if checksum(path) != cfg["model"]:
         raise ValueError("Wrong starting model")
     t.build(CPP, EXE)
