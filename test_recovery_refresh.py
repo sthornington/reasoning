@@ -2,11 +2,31 @@ import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 
 import recovery_refresh as r
 
 
 class Incremental(TestCase):
+    def test_late_arrival_cannot_update_only_some_tables(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "reports").mkdir()
+            target = root / "reports" / "cognition.md"
+            previous = r.START + "\n\n" + r.END + "\n"
+            target.write_text(previous)
+
+            def generate():
+                (root / "new.json").write_text("{}")
+                return [r.START, "Partial update"]
+
+            with (
+                patch.object(r.recovery.m, "ROOT", root),
+                patch.object(r.recovery, "report", side_effect=generate),
+            ):
+                self.assertRaises(SystemExit, r.refresh, root)
+            self.assertEqual(target.read_text(), previous)
+
     def test_active_only_after_complete_records(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)

@@ -1,0 +1,83 @@
+from contextlib import nullcontext
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest import TestCase
+from unittest.mock import patch
+
+import rule_transfer_work as w
+
+
+class Longer(TestCase):
+    def test_only_change_mode_and_budget(self):
+        plan = dict.fromkeys(
+            ("runtime", "batch", "sources", "first", "second", "model"), "same"
+        )
+        ref = {**plan, "budget": 768, "mode": w.work.MODE}
+        direct = {**plan, "budget": 24, "mode": "direct", "adapter": "abc"}
+        out = w.prepare("during", direct, ref)
+        self.assertEqual(out["mode"], "deliberating")
+        self.assertEqual(out["budget"], 768)
+        self.assertEqual(out["adapter"], "abc")
+        for key in plan:
+            self.assertRaises(
+                ValueError, w.prepare, "plain", {**direct, key: "different"}, ref
+            )
+        self.assertRaises(ValueError, w.prepare, w.RESET, direct, ref)
+        self.assertRaises(ValueError, w.prepare, "plain", direct, {**ref, "budget": 24})
+        self.assertRaises(ValueError, w.marker, "unregistered")
+
+    def test_same_mode_reaches_both_evaluators_and_generator(self):
+        live = w.trial.live
+        tools = live.c.g
+        modes = []
+
+        def student(_client, mode, batch):
+            modes.append(mode)
+            return SimpleNamespace(engine=SimpleNamespace(calls=[(42, 0.02)]))
+
+        async def evaluate(_student, mode):
+            modes.append(mode)
+            return []
+
+        with (
+            TemporaryDirectory() as d,
+            patch.object(tools.e, "server", return_value=nullcontext(None)),
+            patch.object(tools.e.pr, "check_template"),
+            patch.object(tools.e, "Student", side_effect=student),
+            patch.object(tools.t.task, "evaluate", evaluate),
+            patch.object(tools, "evaluate", evaluate),
+            patch.object(live.criterion.t, "budgets", return_value={}),
+        ):
+            cfg = {"mode": w.work.MODE, "batch": 8, "budget": 768, "adapter": None}
+            args = ("case", "direct", None, cfg, None, Path(d) / "log")
+            live.collect(*args, mode=w.work.MODE)
+            self.assertEqual(modes, [w.work.MODE] * 4)
+            cfg["budget"] = 24
+            self.assertRaises(ValueError, live.collect, *args, mode=w.work.MODE)
+            cfg["mode"] = "direct"
+            live.collect(*args)
+            self.assertEqual(modes[4:], ["direct"] * 4)
+
+    def test_no_direct_record_as_rollback(self):
+        jobs = [w.job(k) for k in w.ARMS]
+        self.assertEqual(len({j.marker for j in jobs}), len(jobs))
+        for key, job in zip(w.ARMS, jobs, strict=True):
+            self.assertIn(w.source(key), job.requires)
+            self.assertIn(w.work.marker("repeat"), job.requires)
+            self.assertTrue(set(w.work.job("repeat").requires) <= set(job.requires))
+            if key != w.RESET:
+                self.assertIn(job.marker, jobs[-1].requires)
+
+        def data():
+            return {
+                k: {"rows": [{"uid": i, "actions": [i]} for i in range(n)]}
+                for k, n in (("first", 96), ("second", 144))
+            }
+
+        a, b = data(), data()
+        self.assertEqual(w.replay_count(a, b), 0)
+        b["first"]["rows"][4]["actions"] = [0]
+        self.assertEqual(w.replay_count(a, b), 1)
+        b["second"]["rows"].reverse()
+        self.assertRaises(ValueError, w.replay_count, a, b)

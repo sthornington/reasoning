@@ -193,9 +193,16 @@ def run(k, task):
     print("Verified", task, k)
 
 
-def collect(k, task, file, cfg, edit, log):
+def collect(k, task, file, cfg, edit, log, *, mode="direct"):
     if task not in PANELS or (checksum(edit) if edit else None) != cfg["adapter"]:
         raise ValueError("Invalid adapter or panel")
+    if mode != "direct" and (
+        task != "direct"
+        or mode != "deliberating"
+        or cfg.get("mode") != mode
+        or cfg.get("budget") != 768
+    ):
+        raise ValueError("Invalid deliberation setup")
     e = c.g.e
     slots = cfg["batch"]
     data = {}
@@ -215,9 +222,9 @@ def collect(k, task, file, cfg, edit, log):
         if edit:
             criterion.verify_adapter(client, edit)
         for key, bench in (("first", c.g.t.task), ("second", c.g)):
-            student = e.Student(client, "direct", slots)
+            student = e.Student(client, mode, slots)
             calls = (
-                bench.evaluate(student, "direct")
+                bench.evaluate(student, mode)
                 if task == "direct"
                 else season.evaluate(student, "direct", label=key)
             )

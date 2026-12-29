@@ -10,14 +10,18 @@ START = "### Can intact activations rescue a reduced model’s next decision?"
 END = "### Which successes changed with each additional cut or repair?"
 
 
-def recent(folder, now):
+def completed(folder):
     # Only completed records count. Running decodes can update temporary files
     # many times before a single new decision is ready to be checked.
-    times = [
-        p.stat().st_mtime_ns
+    return {
+        p: p.stat().st_mtime_ns
         for p in folder.rglob("*.json")
         if "." not in p.stem and p.is_file()
-    ]
+    }
+
+
+def recent(folder, now):
+    times = completed(folder).values()
     if times and now - max(times) < 900 * 10**9:
         return f"{len(times)}-{max(times)}"
     return ""
@@ -50,10 +54,17 @@ def refresh(root):
     from route_revision import report_identifiers
 
     initial = inquiry_report.versions(root)
+    records = completed(recovery.m.ROOT)
     path = root / "reports" / "cognition.md"
     previous = path.read_text()
     with report_identifiers():
         lines = recovery.report()
+    # The same run contributes to deployment, skill and comparison tables.
+    # If it finished midway through, render all three from the next snapshot.
+    if records != completed(recovery.m.ROOT):
+        raise SystemExit(
+            "Recovery results changed during validation. Retry this refresh."
+        )
     updated = replace_section(previous, lines)
     changed = {"cognition": updated} if updated != previous else {}
     inquiry_report.save_refresh(root, initial, changed)

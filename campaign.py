@@ -46,6 +46,7 @@ def sequence_jobs():
     import rule_recover_trial
     import rule_sequence_games as play
     import rule_sequence_transfer as transfer
+    import rule_transfer_work
     from skills_probe import digest
     from width_study import read
 
@@ -108,6 +109,8 @@ def sequence_jobs():
     yield from rule_anchor_trial.deployments(rule_anchor_trial.rank, rule_anchor_trial.RANK_RESET)
     for method in rule_anchor_trial.rank.ARMS:
         yield rule_anchor_trial.job(method, "locked")
+    for method in rule_transfer_work.ARMS:
+        yield rule_transfer_work.job(method)
 
 
 def calibrate(seed):

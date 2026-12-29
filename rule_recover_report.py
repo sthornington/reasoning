@@ -6,6 +6,7 @@ import rule_anchor_report
 import rule_recover_holdout as holdout
 import rule_recover_trial as trial
 import rule_sequence_games as games
+import rule_transfer_work
 from followups import row
 from width_study import read
 
@@ -522,4 +523,5 @@ def report():
         + arithmetic()
         + holdout.report()
         + rule_anchor_report.report()
+        + rule_transfer_work.report()
     )

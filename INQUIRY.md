@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+All six ways of training the four-block reduction failed every arithmetic question. Training on the intact student's own successful calculations did help elsewhere on this panel. The resulting file retained 13 of the teacher's 48 reasoning pairs and won five of twelve games. Its size-matched control retained ten pairs and won two games.
+
+[Reasoning and games](INQUIRY.md#which-teacher-skills-survived-self-distillation) · [How much did each file cost?](reports/cognition.md#what-can-the-smaller-files-recover-from-teacher-demonstrations) · [Longer tool test](ACTIVATIONS.md#do-the-transfer-gains-survive-a-stronger-teacher-comparison)
+
 Training the smaller student on its own correct arithmetic work raised searches from 66 to 77. It lost six readings and one of the teacher’s successful searches. Together the six training variants solved 92 different searches. They recovered none of the 120B teacher’s successes missed by the earlier distributed repair on that panel.
 
 [What changed across all six variants?](INQUIRY.md#did-training-on-calculations-help-the-student-research) · [Which decisions changed?](reports/cognition.md#did-the-training-changes-recover-the-same-teacher-decisions) · [Sorting the transferred weights](ACTIVATIONS.md#can-we-separate-the-transferred-update-by-its-activations)
@@ -7460,3 +7464,27 @@ Compared with Short, learning the intact student's arithmetic work [gained 17 se
 Across the six new files, 49 searches were solved by every file and 92 by at least one. Only 17 of the latter were among the teacher's 47. The earlier distributed fit solved all 17 plus one more. On the other year, the union of the six files contained one teacher success the earlier file missed and missed one it had solved. These are retrospective counts across files. There is no deployed selector.
 
 The 24-token direct teacher is a weak search reference. It solved [188 of 192 when allowed to deliberate](INQUIRY.md#what-happens-with-more-time-to-reason). The present overlap numbers apply only to matched direct actions. The tools use offline evidence snapshots.
+
+### Which teacher skills survived self-distillation?
+
+All six files executed independently on the existing panel of 56 reasoning pairs and twelve games. Each had 768 tokens per response. One domain supplies evidence. The other six test unaided reasoning. A pair counts only if both answers are correct. The [paired comparisons](reports/cognition.md#did-the-training-changes-recover-the-same-teacher-decisions) distinguish gains on new questions from losses on previous teacher successes. The fresh draw reserved for replication is separate. Question tokens count generated responses to the 112 questions. Inference seconds include the games.
+
+| Training | Pairs /56 | Teacher pairs kept /48 | Games /12 | Arithmetic /16 | Correct change /8 | Inference seconds | Correct /112 | Question tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Earlier distributed fit | 11 | 11 | 1 | 0 | 7 | 35.72 | 32 | 5,664 |
+| Short calculation | 10 | 10 | 2 | 0 | 7 | 42.29 | 31 | 4,954 |
+| Step-by-step calculation | 10 | 10 | 2 | 0 | 6 | 64.05 | 30 | 8,326 |
+| Intact arithmetic work | 14 | 13 | 5 | 0 | 4 | 52.49 | 36 | 10,331 |
+| Intact arithmetic and ordering | 13 | 12 | 5 | 0 | 4 | 76.74 | 36 | 10,795 |
+| Both with protection during work | 14 | 13 | 4 | 0 | 3 | 67.88 | 36 | 9,442 |
+| Both with protection during input | 12 | 11 | 4 | 0 | 1 | 59.15 | 37 | 9,333 |
+
+The intact arithmetic lessons more than doubled question tokens compared with Short, from 4,954 to 10,331. Correct individual answers rose from 31 to 36. Both files finished every response. The intact student got 70 individual answers right, including all sixteen arithmetic questions. The teacher got 100, including fifteen arithmetic questions.
+
+Every file returned sixteen valid integers. All were wrong. Correct change counts the pairs for which the answer fell by one when the final withdrawal increased by one. The intact arithmetic lessons reduced this count from seven to four. Expanding each subtraction into a separate step cost 21.76 extra seconds across the panel and left the pair and game totals unchanged.
+
+Compared with Short, the arithmetic lessons gained five teacher pairs and lost two. They gained three games without losing any. One more solved rule pair was beyond the teacher's successes. This partial gain coincided with losing three teacher readings and one teacher search on the direct tool panel. The intact student retained 30 of the teacher's 48 pairs and won eleven games. It remains well ahead on both counts.
+
+Matching internal states while writing retained two more teacher pairs than matching them while reading the prompt. Each won four games, with one win unique to each version. Compared with training without the penalty, the writing constraint lost one game without picking up a new win. The proposed safeguard failed its game condition.
+
+Only seven teacher pairs survived in every variant. Five tested grids and two used supplied evidence. The six files together solved 18 distinct teacher pairs and won seven different games. No game survived in all six. We need independent replication before attributing these small gains to a general mechanism.

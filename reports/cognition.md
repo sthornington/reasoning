@@ -19569,6 +19569,51 @@ The models act independently without interventions. Direct uses the two offline 
 | sequence4 | fresh | self-short | rule | 8 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
 | sequence4 | fresh | self-short | games | 12 | 11 | 0 | 2 | 2 | 0 | 12 | 2 | 10 | 2 | 0 |
 | sequence4 | fresh | self-short | All pairs | 56 | 32 | 8 | 10 | 5 | 3 | 48 | 10 | 38 | 5 | 3 |
+| sequence4 | fresh | self-chain | balance | 8 | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence4 | fresh | self-chain | order | 8 | 7 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | self-chain | grid | 8 | 8 | 7 | 7 | 0 | 0 | 8 | 7 | 1 | 0 | 0 |
+| sequence4 | fresh | self-chain | evidence | 8 | 6 | 1 | 3 | 3 | 1 | 8 | 3 | 5 | 3 | 1 |
+| sequence4 | fresh | self-chain | logic | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | self-chain | riddle | 8 | 1 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | self-chain | rule | 8 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| sequence4 | fresh | self-chain | games | 12 | 11 | 0 | 2 | 2 | 0 | 12 | 2 | 10 | 2 | 0 |
+| sequence4 | fresh | self-chain | All pairs | 56 | 32 | 8 | 10 | 3 | 1 | 48 | 10 | 38 | 3 | 1 |
+| sequence4 | fresh | self-math | balance | 8 | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence4 | fresh | self-math | order | 8 | 7 | 0 | 2 | 2 | 0 | 8 | 2 | 6 | 2 | 0 |
+| sequence4 | fresh | self-math | grid | 8 | 8 | 7 | 6 | 0 | 1 | 8 | 6 | 2 | 0 | 1 |
+| sequence4 | fresh | self-math | evidence | 8 | 6 | 1 | 3 | 3 | 1 | 8 | 3 | 5 | 3 | 1 |
+| sequence4 | fresh | self-math | logic | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | self-math | riddle | 8 | 1 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| sequence4 | fresh | self-math | rule | 8 | 2 | 0 | 2 | 2 | 0 | 1 | 1 | 0 | 1 | 0 |
+| sequence4 | fresh | self-math | games | 12 | 11 | 0 | 5 | 5 | 0 | 12 | 5 | 7 | 5 | 0 |
+| sequence4 | fresh | self-math | All pairs | 56 | 32 | 8 | 14 | 8 | 2 | 48 | 13 | 35 | 7 | 2 |
+| sequence4 | fresh | self-both | balance | 8 | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence4 | fresh | self-both | order | 8 | 7 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| sequence4 | fresh | self-both | grid | 8 | 8 | 7 | 6 | 0 | 1 | 8 | 6 | 2 | 0 | 1 |
+| sequence4 | fresh | self-both | evidence | 8 | 6 | 1 | 3 | 3 | 1 | 8 | 3 | 5 | 3 | 1 |
+| sequence4 | fresh | self-both | logic | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | self-both | riddle | 8 | 1 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| sequence4 | fresh | self-both | rule | 8 | 2 | 0 | 2 | 2 | 0 | 1 | 1 | 0 | 1 | 0 |
+| sequence4 | fresh | self-both | games | 12 | 11 | 0 | 5 | 5 | 0 | 12 | 5 | 7 | 5 | 0 |
+| sequence4 | fresh | self-both | All pairs | 56 | 32 | 8 | 13 | 7 | 2 | 48 | 12 | 36 | 6 | 2 |
+| sequence4 | fresh | self-best | balance | 8 | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence4 | fresh | self-best | order | 8 | 7 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| sequence4 | fresh | self-best | grid | 8 | 8 | 7 | 6 | 0 | 1 | 8 | 6 | 2 | 0 | 1 |
+| sequence4 | fresh | self-best | evidence | 8 | 6 | 1 | 4 | 4 | 1 | 8 | 4 | 4 | 4 | 1 |
+| sequence4 | fresh | self-best | logic | 8 | 0 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| sequence4 | fresh | self-best | riddle | 8 | 1 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| sequence4 | fresh | self-best | rule | 8 | 2 | 0 | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 0 |
+| sequence4 | fresh | self-best | games | 12 | 11 | 0 | 4 | 4 | 0 | 12 | 4 | 8 | 4 | 0 |
+| sequence4 | fresh | self-best | All pairs | 56 | 32 | 8 | 14 | 8 | 2 | 48 | 13 | 35 | 7 | 2 |
+| sequence4 | fresh | self-other | balance | 8 | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| sequence4 | fresh | self-other | order | 8 | 7 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| sequence4 | fresh | self-other | grid | 8 | 8 | 7 | 5 | 0 | 2 | 8 | 5 | 3 | 0 | 2 |
+| sequence4 | fresh | self-other | evidence | 8 | 6 | 1 | 3 | 3 | 1 | 8 | 3 | 5 | 3 | 1 |
+| sequence4 | fresh | self-other | logic | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | fresh | self-other | riddle | 8 | 1 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| sequence4 | fresh | self-other | rule | 8 | 2 | 0 | 2 | 2 | 0 | 1 | 1 | 0 | 1 | 0 |
+| sequence4 | fresh | self-other | games | 12 | 11 | 0 | 4 | 4 | 0 | 12 | 4 | 8 | 4 | 0 |
+| sequence4 | fresh | self-other | All pairs | 56 | 32 | 8 | 12 | 7 | 3 | 48 | 11 | 37 | 6 | 3 |
 | sequence8 | direct | mapped | All searches | 192 | 28 | 0 | 34 | 34 | 0 | 47 | 9 | 38 | 9 | 0 |
 | sequence8 | direct | mapped | All readings | 48 | 36 | 0 | 8 | 8 | 0 | 33 | 4 | 29 | 4 | 0 |
 | sequence8 | direct | random | All searches | 192 | 28 | 0 | 30 | 30 | 0 | 47 | 7 | 40 | 7 | 0 |
@@ -19644,6 +19689,11 @@ Seconds sum inference calls across each workload, excluding loading. Buffers inc
 | sequence4 | open-random | fresh | 47.79 | 1.41 | 3,180.15 |
 | sequence4 | open-spread | fresh | 30.49 | 1.41 | 3,180.15 |
 | sequence4 | self-short | fresh | 42.29 | 1.41 | 3,180.15 |
+| sequence4 | self-chain | fresh | 64.05 | 1.41 | 3,180.15 |
+| sequence4 | self-math | fresh | 52.49 | 1.41 | 3,180.15 |
+| sequence4 | self-both | fresh | 76.74 | 1.41 | 3,180.15 |
+| sequence4 | self-best | fresh | 67.88 | 1.41 | 3,180.15 |
+| sequence4 | self-other | fresh | 59.15 | 1.41 | 3,180.15 |
 | sequence8 | mapped | direct | 14.45 | 1.41 | 2,670.64 |
 | sequence8 | random | direct | 13.45 | 1.41 | 2,670.64 |
 | sequence8 | spread | direct | 15.50 | 1.41 | 2,670.64 |
@@ -19666,6 +19716,11 @@ The game diagnostic requires two valid tests before inspecting the order. Spaces
 | sequence4 open-random | 8 | 0 | 0 | 0 | 16 | 16 | 0 |
 | sequence4 open-spread | 12 | 6 | 6 | 6 | 16 | 16 | 0 |
 | sequence4 self-short | 12 | 2 | 2 | 2 | 16 | 16 | 0 |
+| sequence4 self-chain | 12 | 2 | 2 | 2 | 16 | 16 | 0 |
+| sequence4 self-math | 10 | 5 | 5 | 5 | 16 | 16 | 0 |
+| sequence4 self-both | 12 | 5 | 5 | 5 | 16 | 16 | 0 |
+| sequence4 self-best | 12 | 4 | 4 | 4 | 16 | 16 | 0 |
+| sequence4 self-other | 12 | 4 | 5 | 5 | 16 | 16 | 0 |
 | sequence8 | 0 | 0 | 0 | 0 | 7 | 0 | 0 |
 | sequence8 mapped | 6 | 0 | 0 | 0 | 16 | 16 | 0 |
 | sequence8 random | 0 | 0 | 0 | 0 | 16 | 16 | 0 |
@@ -19685,6 +19740,11 @@ Each of the 112 unaided questions counts individually. Work limit counts student
 | sequence4 open-random | 111 | 18 | 4 | 5,798 | 32 | 7,581 |
 | sequence4 open-spread | 112 | 33 | 4 | 5,949 | 36 | 6,717 |
 | sequence4 self-short | 112 | 31 | 3 | 4,954 | 36 | 7,891 |
+| sequence4 self-chain | 111 | 30 | 6 | 8,326 | 36 | 11,126 |
+| sequence4 self-math | 112 | 36 | 9 | 10,331 | 34 | 11,028 |
+| sequence4 self-both | 112 | 36 | 10 | 10,795 | 36 | 13,719 |
+| sequence4 self-best | 112 | 36 | 8 | 9,442 | 36 | 14,574 |
+| sequence4 self-other | 112 | 37 | 8 | 9,333 | 36 | 10,822 |
 | sequence8 | 16 | 0 | 111 | 85,173 | 12 | 94,325 |
 | sequence8 mapped | 112 | 14 | 6 | 7,555 | 30 | 7,803 |
 | sequence8 random | 112 | 14 | 3 | 4,891 | 12 | 5,053 |
@@ -19856,6 +19916,11 @@ Each arithmetic pair raises just the last withdrawal by one. A decrease of one i
 | open-random | 8 | 5 | 0 | 0 | 447 |
 | open-spread | 8 | 7 | 0 | 0 | 430 |
 | self-short | 8 | 7 | 0 | 0 | 462 |
+| self-chain | 8 | 6 | 0 | 0 | 639 |
+| self-math | 8 | 4 | 0 | 0 | 2260 |
+| self-both | 8 | 4 | 0 | 0 | 1598 |
+| self-best | 8 | 3 | 0 | 0 | 3066 |
+| self-other | 8 | 1 | 0 | 0 | 2266 |
 
 ### Which intermediate balance restores the final answer?
 
@@ -20009,6 +20074,60 @@ These [four-block comparisons](ACTIVATIONS.md#can-a-smaller-file-perform-the-who
 | fresh | self-short | spread | rule | 8 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
 | fresh | self-short | spread | games | 12 | 1 | 2 | 1 | 0 | 12 | 2 | 10 | 1 | 0 |
 | fresh | self-short | spread | All pairs | 56 | 11 | 10 | 1 | 2 | 48 | 10 | 38 | 1 | 2 |
+| fresh | self-chain | self-short | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| fresh | self-chain | self-short | order | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| fresh | self-chain | self-short | grid | 8 | 6 | 7 | 2 | 1 | 8 | 7 | 1 | 2 | 1 |
+| fresh | self-chain | self-short | evidence | 8 | 3 | 3 | 0 | 0 | 8 | 3 | 5 | 0 | 0 |
+| fresh | self-chain | self-short | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | self-chain | self-short | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | self-chain | self-short | rule | 8 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| fresh | self-chain | self-short | games | 12 | 2 | 2 | 1 | 1 | 12 | 2 | 10 | 1 | 1 |
+| fresh | self-chain | self-short | All pairs | 56 | 10 | 10 | 2 | 2 | 48 | 10 | 38 | 2 | 2 |
+| fresh | self-math | self-short | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| fresh | self-math | self-short | order | 8 | 1 | 2 | 1 | 0 | 8 | 2 | 6 | 1 | 0 |
+| fresh | self-math | self-short | grid | 8 | 6 | 6 | 1 | 1 | 8 | 6 | 2 | 1 | 1 |
+| fresh | self-math | self-short | evidence | 8 | 3 | 3 | 1 | 1 | 8 | 3 | 5 | 1 | 1 |
+| fresh | self-math | self-short | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | self-math | self-short | riddle | 8 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| fresh | self-math | self-short | rule | 8 | 0 | 2 | 2 | 0 | 1 | 1 | 0 | 1 | 0 |
+| fresh | self-math | self-short | games | 12 | 2 | 5 | 3 | 0 | 12 | 5 | 7 | 3 | 0 |
+| fresh | self-math | self-short | All pairs | 56 | 10 | 14 | 6 | 2 | 48 | 13 | 35 | 5 | 2 |
+| fresh | self-both | self-math | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| fresh | self-both | self-math | order | 8 | 2 | 1 | 0 | 1 | 8 | 1 | 7 | 0 | 1 |
+| fresh | self-both | self-math | grid | 8 | 6 | 6 | 0 | 0 | 8 | 6 | 2 | 0 | 0 |
+| fresh | self-both | self-math | evidence | 8 | 3 | 3 | 1 | 1 | 8 | 3 | 5 | 1 | 1 |
+| fresh | self-both | self-math | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | self-both | self-math | riddle | 8 | 1 | 1 | 0 | 0 | 8 | 1 | 7 | 0 | 0 |
+| fresh | self-both | self-math | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| fresh | self-both | self-math | games | 12 | 5 | 5 | 1 | 1 | 12 | 5 | 7 | 1 | 1 |
+| fresh | self-both | self-math | All pairs | 56 | 14 | 13 | 1 | 2 | 48 | 12 | 36 | 1 | 2 |
+| fresh | self-best | self-both | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| fresh | self-best | self-both | order | 8 | 1 | 1 | 0 | 0 | 8 | 1 | 7 | 0 | 0 |
+| fresh | self-best | self-both | grid | 8 | 6 | 6 | 0 | 0 | 8 | 6 | 2 | 0 | 0 |
+| fresh | self-best | self-both | evidence | 8 | 3 | 4 | 2 | 1 | 8 | 4 | 4 | 2 | 1 |
+| fresh | self-best | self-both | logic | 8 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| fresh | self-best | self-both | riddle | 8 | 1 | 1 | 0 | 0 | 8 | 1 | 7 | 0 | 0 |
+| fresh | self-best | self-both | rule | 8 | 2 | 1 | 0 | 1 | 1 | 0 | 1 | 0 | 1 |
+| fresh | self-best | self-both | games | 12 | 5 | 4 | 0 | 1 | 12 | 4 | 8 | 0 | 1 |
+| fresh | self-best | self-both | All pairs | 56 | 13 | 14 | 3 | 2 | 48 | 13 | 35 | 3 | 2 |
+| fresh | self-other | self-both | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| fresh | self-other | self-both | order | 8 | 1 | 1 | 0 | 0 | 8 | 1 | 7 | 0 | 0 |
+| fresh | self-other | self-both | grid | 8 | 6 | 5 | 0 | 1 | 8 | 5 | 3 | 0 | 1 |
+| fresh | self-other | self-both | evidence | 8 | 3 | 3 | 1 | 1 | 8 | 3 | 5 | 1 | 1 |
+| fresh | self-other | self-both | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | self-other | self-both | riddle | 8 | 1 | 1 | 0 | 0 | 8 | 1 | 7 | 0 | 0 |
+| fresh | self-other | self-both | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| fresh | self-other | self-both | games | 12 | 5 | 4 | 1 | 2 | 12 | 4 | 8 | 1 | 2 |
+| fresh | self-other | self-both | All pairs | 56 | 13 | 12 | 1 | 2 | 48 | 11 | 37 | 1 | 2 |
+| fresh | self-best | self-other | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| fresh | self-best | self-other | order | 8 | 1 | 1 | 0 | 0 | 8 | 1 | 7 | 0 | 0 |
+| fresh | self-best | self-other | grid | 8 | 5 | 6 | 1 | 0 | 8 | 6 | 2 | 1 | 0 |
+| fresh | self-best | self-other | evidence | 8 | 3 | 4 | 1 | 0 | 8 | 4 | 4 | 1 | 0 |
+| fresh | self-best | self-other | logic | 8 | 0 | 1 | 1 | 0 | 8 | 1 | 7 | 1 | 0 |
+| fresh | self-best | self-other | riddle | 8 | 1 | 1 | 0 | 0 | 8 | 1 | 7 | 0 | 0 |
+| fresh | self-best | self-other | rule | 8 | 2 | 1 | 0 | 1 | 1 | 0 | 1 | 0 | 1 |
+| fresh | self-best | self-other | games | 12 | 4 | 4 | 1 | 1 | 12 | 4 | 8 | 1 | 1 |
+| fresh | self-best | self-other | All pairs | 56 | 12 | 14 | 3 | 1 | 48 | 13 | 35 | 3 | 1 |
 
 ### Which successes changed with each additional cut or repair?
 
