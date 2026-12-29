@@ -2,10 +2,12 @@
 
 import rule_band_report
 import rule_band_work
+import rule_card_follow
 import rule_card_fresh
 import rule_card_live_report
 import rule_card_path
 import rule_card_report
+import rule_card_shift
 import rule_joint_replay as replay
 import rule_joint_trial as trial
 import rule_joint_year as year
@@ -277,7 +279,10 @@ def report():
             files.update(trial.crossed.checked())
         if trial.bands.DONE.exists():
             files.update(trial.bands.checked())
+        if trial.factor.DONE.exists():
+            files.update(trial.factor.checked())
         lines.extend(behavior(files))
+        lines.extend(trial.factor.report())
         lines.extend(isolated(files))
         lines.extend(components(files))
         lines.extend(year.report())
@@ -289,6 +294,8 @@ def report():
         lines.extend(rule_card_report.report())
         lines.extend(rule_card_live_report.report())
         lines.extend(rule_card_path.report())
+        lines.extend(rule_card_shift.report())
+        lines.extend(rule_card_follow.report())
         lines.extend(rule_card_fresh.report())
     return lines
 

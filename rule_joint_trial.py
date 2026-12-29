@@ -7,6 +7,7 @@ import rule_band_fit as bands
 import rule_bridge_general as b
 import rule_chain_fit as chain
 import rule_chain_mix as crossed
+import rule_gap_factor as factor
 import rule_joint_fit as fit
 import rule_joint_isolate as isolate
 import rule_joint_parts as parts
@@ -22,6 +23,8 @@ TASKS = ("direct", "fresh")
 
 
 def study(arm):
+    if arm in factor.ARMS:
+        return factor
     if arm in bands.ARMS:
         return bands
     if arm in crossed.ARMS:

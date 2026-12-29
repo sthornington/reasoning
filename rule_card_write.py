@@ -105,16 +105,9 @@ def checked(k=None, *, late=False):
     return files
 
 
-def run(late=False):
-    import numpy as np
-    import torch
+def read_head(source, cfg):
 
-    import down_lora
-
-    ROOT.mkdir(parents=True, exist_ok=True)
-    cfg = config(late)
     g = trace.b.x.chain.base.bit_tensors.library()
-    source = trace.t.study(BASE).path(BASE)
     if checksum(source) != cfg["model"]:
         raise ValueError("Wrong base")
     f = g.GGUFReader(str(source))
@@ -126,6 +119,42 @@ def run(late=False):
         inp.data.reshape(131072, -1)[cfg["ids"]], inp.tensor_type
     ).astype("d")
     head *= weights["output_norm.weight"].data.ravel()
+    return g, head
+
+
+def export_factor(g, file, layer, x, a, d):
+    import numpy as np
+    import torch
+
+    import down_lora
+
+    # Balance magnitudes to preserve precision in both FP16 factors.
+    s = np.sqrt(np.linalg.norm(d) / np.linalg.norm(a))
+    first = torch.from_numpy((a * s).reshape(1, -1)).half()
+    last = torch.from_numpy((d / s).reshape(-1, 1)).half()
+    loaded = down_lora.export(g, file, [(first, last)], layers=[layer], alpha=1)
+    aa, bb = [v.double().numpy() for v in loaded[0]]
+    intended = (x @ a[:, None]) @ (d[None, :])
+    effective = x @ aa.T @ bb.T
+    error = float(np.linalg.norm(effective - intended) / np.linalg.norm(intended))
+    if not 0 <= error < 0.01:
+        raise ValueError("Excessive rounding")
+    info = {
+        "sha256": checksum(file),
+        "bytes": file.stat().st_size,
+        "parameters": aa.size + bb.size,
+        "error": error,
+    }
+    return info
+
+
+def run(late=False):
+    import numpy as np
+
+    ROOT.mkdir(parents=True, exist_ok=True)
+    cfg = config(late)
+    source = trace.t.study(BASE).path(BASE)
+    g, head = read_head(source, cfg)
     tracefile = trace.root(BASE) / "features.bin"
     if checksum(tracefile) != read(trace.marker(BASE))["data"]["trace"]:
         raise ValueError("Changed fit features")
@@ -139,26 +168,8 @@ def run(late=False):
     a, d = factors(x, head, denom)
     files = {}
     for k, (col, gain) in (LATE if late else POLICIES).items():
-        # Balance magnitudes to preserve precision in both FP16 factors.
-        s = np.sqrt(np.linalg.norm(d * gain) / np.linalg.norm(a[:, col]))
-        first = torch.from_numpy((a[:, col] * s).reshape(1, -1)).half()
-        last = torch.from_numpy((d * gain / s).reshape(-1, 1)).half()
-        loaded = down_lora.export(
-            g, path(k), [(first, last)], layers=[cfg["layer"]], alpha=1
-        )
-        aa, bb = [v.double().numpy() for v in loaded[0]]
-        intended = (x @ a[:, col, None]) @ (gain * d[None, :])
-        effective = x @ aa.T @ bb.T
-        error = float(np.linalg.norm(effective - intended) / np.linalg.norm(intended))
-        if not 0 <= error < 0.01:
-            raise ValueError("Excessive rounding")
-        files[k] = {
-            "sha256": checksum(path(k)),
-            "bytes": path(k).stat().st_size,
-            "parameters": aa.size + bb.size,
-            "error": error,
-        }
-        print("Verified", k, files[k]["bytes"], round(error, 6))
+        files[k] = export_factor(g, path(k), cfg["layer"], x, a[:, col], d * gain)
+        print("Verified", k, files[k]["bytes"], round(files[k]["error"], 6))
     if checksum(source) != cfg["model"] or cfg != config(late):
         raise ValueError("Changed inputs")
     write(

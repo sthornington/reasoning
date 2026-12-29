@@ -61,23 +61,63 @@ def counts(questions, actions, wins):
     return result
 
 
+ERRORS = ("next", "extra", "invalid_end", "citation", "verdict")
+
+
+def classify(q, actions, cat):
+    e = live.c.g.e
+    required = [(a, e.keys(q)[a]) for a in e.NEEDS[q["need"]]]
+    parsed = [tuple(a[:2]) for a in actions]
+    if not required or required[0][0] != "facts" or parsed[0] != required[0]:
+        raise ValueError("Expected a correct database opening")
+    if parsed[: len(required)] != required:
+        return "next"
+    if len(parsed) > len(required) + 1 or parsed[-1][0] in ("web", "facts"):
+        return "extra"
+    if parsed[-1][0] != "answer":
+        return "invalid_end"
+    verdict, card, number = parsed[-1][1].split()
+    if card != q["card"] or float(number) != cat[q["month"]]["magnitude"]:
+        return "citation"
+    return "database" if verdict == e.target(q, cat) else "verdict"
+
+
+def failures(qs, rows, cat, hits):
+    groups = {k: set() for k in (*ERRORS, "database")}
+    for q, item in zip(qs, rows, strict=True):
+        case = (q["name"], q["condition"], q["above"])
+        if case in hits["correct"]:
+            groups[classify(q, item["actions"], cat)].add(case)
+    if groups.pop("database") != hits["database"] or sum(
+        map(len, groups.values())
+    ) + len(hits["database"]) != len(hits["correct"]):
+        raise ValueError("Database outcomes did not partition requests")
+    return groups
+
+
 def evaluate(task, k):
     import rule_joint_report as r
 
-    if k == "base":
-        data = read(live.original(task))["data"]
-        files = w.trace.inventory(w.BASE)
+    if k in ("base", "intact"):
+        data = read(live.original(task, k))["data"]
+        files = w.trace.inventory(live.base(k))
         raw = (
-            live.t.checked(w.BASE, "direct", files)[0]
+            live.t.checked(live.base(k), "direct", files)[0]
             if task == "direct"
-            else live.year.checked(w.BASE, files)
+            else live.year.checked(live.base(k), files)
         )
     else:
         raw, data = live.checked(k, task)
     grouped = {}
+    cat = (
+        read(live.c.g.h.x.h.SNAPSHOT)
+        if task == "direct"
+        else live.season.b.load().catalog
+    )
     for key, panel in panels(task).items():
         wins = raw[key]["tools" if task == "direct" and key == "first" else "minimal"]
         grouped[key] = counts(panel, data[key]["rows"], wins)
+        grouped[key].update(failures(panel, data[key]["rows"], cat, grouped[key]))
     if task == "direct":
         values = r.categories(task, raw)
         performance = (values["All searches"][1], values["All readings"][1])
@@ -88,10 +128,15 @@ def evaluate(task, k):
     return grouped, performance, seconds, sum(data["buffers"].values())
 
 
-def tables(task):
+def tables(task, breakdown=None):
     import rule_joint_report as r
 
-    files = [k for k in (*live.ARMS, *live.LATE) if live.marker(k, task).exists()]
+    files = [
+        k for k in (*live.ARMS, *live.LATE, *live.GRID) if live.marker(k, task).exists()
+    ]
+    intact = [k for k in (*live.INTACT, *live.FOLLOW) if live.marker(k, task).exists()]
+    if intact:
+        files.extend(["intact", *intact])
     if not files:
         return [], [], []
     if task == "direct":
@@ -107,7 +152,7 @@ def tables(task):
     costs = []
     for k in ("base", *files):
         counts_by_panel, results, seconds, mem = evaluate(task, k)
-        if k == "base":
+        if k in ("base", "intact"):
             original = results
         if task == "direct":
             parts = {
@@ -130,6 +175,14 @@ def tables(task):
                 for key in counts_by_panel["first"]
             }
         for panel, ids in parts.items():
+            if breakdown is not None and panel != "Both" and ids["correct"]:
+                breakdown.append(
+                    row(
+                        panel,
+                        k,
+                        *(len(ids[v]) for v in ("correct", *ERRORS, "database")),
+                    )
+                )
             stages.append(
                 row(
                     panel,
@@ -179,8 +232,9 @@ def report():
     outcomes = []
     stages = []
     costs = []
+    breakdown = []
     for task in live.PANELS:
-        a, z, c = tables(task)
+        a, z, c = tables(task, breakdown)
         outcomes += a
         stages += z
         costs += c
@@ -191,9 +245,15 @@ def report():
     return [
         "### Can a rank-one edit recover the database command?",
         "",
-        f"The [write experiment](ACTIVATIONS.md#can-a-rank-one-write-turn-the-readout-into-a-database-request) attaches one adapter to the down projection in original block 15 of cross010. The unchanged base has {src['parameters']:,} stored parameters and {src['bytes']:,} bytes. Each adapter adds {first['parameters']:,} parameters and {first['bytes']:,} bytes. It operates at every position. Write4 is the primary matched fit. Write2 and write8 halve and double its strength. Permuted4 scrambles the training signal, constant4 fits a half-strength target everywhere, and opposite4 reverses the matched write. Restored reloads the original file without an adapter and must reproduce every recorded action.",
+        f"The [write experiment](ACTIVATIONS.md#can-a-rank-one-write-turn-the-readout-into-a-database-request) attaches one adapter to the down projection in original block 15 of cross010. The unchanged base has {src['parameters']:,} stored parameters and {src['bytes']:,} bytes. Each rank-one adapter adds {first['parameters']:,} parameters and {first['bytes']:,} bytes. It operates at every position. Write4 is the primary matched fit. Write2 and write8 halve and double its strength. Permuted4 scrambles the training signal, constant4 fits a half-strength target everywhere, and opposite4 reverses the matched write. Restored reloads the original file without an adapter and must reproduce every recorded action.",
         "",
         "Files beginning with late use the [same training rule at the final block](ACTIVATIONS.md#can-the-final-block-use-its-own-activations-to-request-a-card). They read from and write to original block 25. Each run has at most one adapter. Late-restored repeats the unedited file after this second set.",
+        "",
+        "Files beginning with grid fit [crossed questions and cards](ACTIVATIONS.md#can-crossed-questions-and-cards-isolate-the-evidence-match). Match weights the interaction between the question and displayed card. Plain fits the same target margins without reweighting. Lift fits a fixed increase for a missing card. Sign reverses the labels on half the grids. Mid targets the same margin on every prompt. Grid-restored checks the unedited file again.",
+        "",
+        "Intact files use the [same grid training on the intact student](ACTIVATIONS.md#does-the-matching-rule-transfer-to-the-intact-student). Gains and losses for this group use the unedited intact student as their reference. Other files use the four-cut base.",
+        "",
+        "Follow files add [later decision directions](ACTIVATIONS.md#can-an-edit-learn-to-finish-a-search-without-changing-the-opening) to intact-match. Stop adjusts the web preference. Match adds a verdict direction. Sign scrambles verdict labels by exhibit. Loose omits the projection protecting training openings. These files are scored against the intact base.",
         "",
         "Missing counts searches requiring the database first. Legal counts a valid first database command for any exhibit on these cases. Correct also requires the right exhibit. Database and Web require finishing a minimal search with the respective initial tool. Elsewhere counts all cases that do not require an initial database command. Extra counts database commands on those cases. Invalid covers malformed and unfinished opening actions across all cases. Both requires the same case to meet the condition in both wordings.",
         "",
@@ -213,4 +273,17 @@ def report():
         "|---|---|---:|---:|",
         *costs,
         "",
-    ]
+    ] + (
+        [
+            "### What happened after a correctly addressed database request?",
+            "",
+            "The following columns partition episodes that started with the right exhibit. Next means a required second request was absent or wrong. Extra means the model requested another source after obtaining the required evidence. Invalid means the final response was unfinished or malformed. Citation marks a wrong card or measurement. Verdict counts a wrong decision with both references correct. Complete requires the exact evidence and decision with minimal calls. Files with no correct opening are omitted. Different edits reach different subsets.",
+            "",
+            "| Panel | File | Correct opening | Next | Extra | Invalid | Citation | Verdict | Complete |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            *breakdown,
+            "",
+        ]
+        if breakdown
+        else []
+    )

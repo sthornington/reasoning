@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The four-cut student solved two of 56 reasoning pairs and won no games. One new edit recovered five teacher searches across two tests without losing earlier teacher searches. It still lost two teacher readings. This file fails the reasoning requirement.
+
+[How much reasoning survived?](INQUIRY.md#did-the-tool-edit-preserve-reasoning-and-play) · [What transferred across catalogs?](INQUIRY.md#did-crossing-the-questions-and-cards-help) · [What did the wording change?](INQUIRY.md#why-did-rewording-trigger-extra-requests)
+
 A 23,360-byte adapter in the final block raised the number of teacher searches the student kept from 11 to 17 on the first test. On the other year that count fell from eight to five. The ability to issue a database request transferred. Reliable tool choice remains unsolved.
 
 [Which searches did the final block recover?](INQUIRY.md#which-searches-did-the-final-block-recover)
@@ -6840,3 +6844,45 @@ These are development cases with a constrained command language. Several variant
 **The teacher overlap fell on the other year.** Under both wordings the primary edit completed 11 of 120 searches, up from ten. It gained five and lost four. None of the gains were teacher successes and three of the losses were. It kept five of the teacher’s 45 successes, down from eight, and still kept just one of 18 teacher readings. The edited file finished four database searches under both wordings, up from zero, and seven web searches, down from ten.
 
 Of the 72 cases requiring an initial database command in each wording, the edit named the correct exhibit 18 times under familiar wording and 47 times after rewording. On the 72 cases in each wording where the database should stay closed initially, it opened it once with familiar wording and 23 times after rewording. The next improvement must distinguish a missing record from evidence already present across different phrasings.
+
+### Did the tool edit preserve reasoning and play?
+
+**The four-cut student fails before the adapter is added.** This file removes original blocks 8, 13, 17 and 19 and uses a sequential correction in block 16. It saves 12.6% of file bytes. The separate [unaided tests](reports/cognition.md#did-the-final-block-edits-also-preserve-reasoning-and-play) gave every model 768 tokens per question or turn. A pair requires two correct answers.
+
+| File | Pairs /56 | Teacher pairs kept /48 | Missed | Games /12 |
+|---|---:|---:|---:|---:|
+| 120B teacher | 48 | 48 | 0 | 12 |
+| Intact 3.22B | 32 | 30 | 18 | 11 |
+| Two cuts without repair | 21 | 19 | 29 | 6 |
+| Four cuts with repair | 2 | 2 | 46 | 0 |
+| Same four cuts with the earlier final-block edit | 0 | 0 | 48 | 0 |
+
+The four-cut base finished all 112 replies, answered 17 correctly and solved one grid pair and one evidence pair. Every logic, riddle, ordering, rule and balance pair failed. The earlier final-block edit that gained six teacher searches answered 15 questions correctly and lost both remaining pairs. This comparison alone cannot distinguish the effect of removing two additional blocks from the effect of repairing the gaps. The [next depth test](ACTIVATIONS.md#which-of-the-additional-cuts-damaged-reasoning) isolates them.
+
+### Why did rewording trigger extra requests?
+
+Both the original model and the edit contributed. We compared the same 48 supplied displays from the second year under two wordings. The margin of the database token over the strongest other action averaged −3.90 logits on familiar prompts and −2.57 after rewording. The earlier final-block adapter added 1.64 and 2.47 respectively. Both movements favored an unnecessary request.
+
+For each record we [exchanged the two components independently](reports/cognition.md#which-part-of-the-database-preference-moved-with-the-wording). The familiar scores predicted one unnecessary opening. Substituting the reworded base margin alone predicted nine, and substituting the reworded adapter contribution alone predicted five. Combining both changes predicted 23. The two unmodified combinations matched all 96 live choices of whether to issue a database command on these supplied displays. The mixed combinations are calculations. They do not measure complete commands or searches.
+
+### Did crossing the questions and cards help?
+
+We used six training exhibits with teacher-verified search histories. For each pair of exhibits we changed which one the question requested and independently changed which record the model saw. This gave 480 [training prompts](ACTIVATIONS.md#can-crossed-questions-and-cards-isolate-the-evidence-match). A question or card alone no longer predicts whether the model needs a lookup. The edits each add 11,520 parameters in a 23,360-byte adapter. The two tests reuse development catalogs.
+
+Match places extra weight on the interaction between the question and card. Plain uses the same target margins with ordinary ridge regression. Lift asks for a fixed increase in the database score on missing displays. Sign reverses the relation on half the grids. Mid asks for the same margin everywhere. The following [results](reports/cognition.md#can-a-rank-one-edit-recover-the-database-command) use 24 tokens per action. The other year requires success on the same question in both wordings. Kept refers to teacher search successes.
+
+| Four-cut file | Searches /192 | Kept /47 | Read /48 | Other year /120 | Kept /45 | Read /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Base | 25 | 11 | 11 | 10 | 8 | 1 |
+| Earlier final-block edit | 30 | 17 | 12 | 11 | 5 | 1 |
+| Match | 24 | 12 | 12 | 11 | 8 | 1 |
+| Plain | 25 | 12 | 11 | 10 | 8 | 1 |
+| Lift | 28 | 14 | 11 | 18 | 10 | 1 |
+| Sign | 22 | 9 | 10 | 6 | 4 | 0 |
+| Mid | 25 | 11 | 11 | 10 | 7 | 0 |
+
+**The primary comparison failed to beat plain fitting on teacher overlap.** Match cut unnecessary database requests on the full reworded panel from 23 to one relative to the earlier edit. It raised them from one to 13 under familiar wording. It completed zero database-first searches under both wordings even though it named the correct exhibit 40 times in both. The eleven successes were all web-first searches.
+
+**The simpler Lift comparison deserves replication.** It kept all previously shared teacher searches and gained three on the first test and two on the other year. It lost one other search on the first test. Reading stayed at eleven because two teacher successes replaced two others. Lift missed 33 and 35 teacher searches respectively. It kept only 11 of 33 teacher readings on the first test and one of 18 on the other year. Both unedited runs reproduced all original actions after adapter removal. The intact student is the next test of whether the fitting rule transfers.
+
+**Where did the searches fail?** On the first test Match requested the right exhibit on 65 of 144 cases that needed it. The [remaining decisions](reports/cognition.md#what-happened-after-a-correctly-addressed-database-request) split into 32 wrong or absent second requests, 25 unnecessary follow-ups, five wrong verdicts with correct supporting values and three complete successes. Lift had 16 correct initial commands. Nine added an unnecessary request, three gave a wrong verdict and four finished correctly. The [follow-up experiment](ACTIVATIONS.md#can-an-edit-learn-to-finish-a-search-without-changing-the-opening) targets these later decisions.

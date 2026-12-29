@@ -339,9 +339,12 @@ def order_followups(early_layouts, trimmed):
     import rule_bridge_trial
     import rule_brief
     import rule_card_fresh
+    import rule_card_grid
+    import rule_card_interaction
     import rule_card_live
     import rule_card_path
     import rule_card_probe
+    import rule_card_shift
     import rule_card_trace
     import rule_center
     import rule_chain_states
@@ -1895,7 +1898,8 @@ def order_followups(early_layouts, trimmed):
                                                         yield rule_card_probe.job(card_model)
                                                     yield rule_card_live.w.job()
                                                     for layout in rule_joint_year.REPAIRS:
-                                                        yield rule_joint_trial.job(layout, "fresh")
+                                                        if layout not in ("low4","local4","chain4"):
+                                                            yield rule_joint_trial.job(layout, "fresh")
                                                         if layout == "chain2":
                                                             for evidence_panel in rule_card_live.PANELS:
                                                                 for edit_key in rule_card_live.ARMS:
@@ -1907,8 +1911,42 @@ def order_followups(early_layouts, trimmed):
                                                                 for edit_key in rule_card_live.LATE:
                                                                     yield rule_card_live.job(edit_key, evidence_panel)
                                                             yield rule_joint_trial.job(rule_card_live.w.BASE, "fresh")
+                                                            yield rule_card_grid.job()
+                                                            yield rule_card_interaction.job()
+                                                            yield rule_card_shift.job()
+                                                            yield rule_card_grid.job("repeat")
+                                                            yield rule_card_interaction.job("repeat")
                                                             for card_regression in rule_card_fresh.ARMS:
                                                                 yield rule_card_fresh.job(card_regression)
+                                                                if card_regression == "late-write4":
+                                                                    for evidence_panel in rule_card_live.PANELS:
+                                                                        for edit_key in rule_card_live.GRID:
+                                                                            yield rule_card_live.job(edit_key, evidence_panel)
+                                                                    yield rule_card_live.follow.job(collect=True)
+                                                                    yield rule_card_live.follow.job()
+                                                                    for evidence_panel in rule_card_live.PANELS:
+                                                                        for edit_key in rule_card_live.INTACT:
+                                                                            yield rule_card_live.job(edit_key, evidence_panel)
+                                                                    yield rule_card_fresh.job("intact-plain")
+                                                                    yield rule_joint_trial.factor.job()
+                                                                    yield rule_joint_trial.factor.test_job()
+                                                                    for option in rule_joint_trial.factor.ARMS:
+                                                                        yield rule_joint_trial.job(option,"direct")
+                                                                    for evidence_panel in rule_card_live.PANELS:
+                                                                        for edit_key in rule_card_live.FOLLOW:
+                                                                            yield rule_card_live.job(edit_key,evidence_panel)
+                                                                    yield rule_joint_trial.job("low4", "fresh")
+                                                                    yield rule_card_fresh.job("intact-match")
+                                                                    for option in rule_joint_trial.factor.ARMS:
+                                                                        yield rule_joint_trial.job(option,"fresh")
+                                                                    yield rule_joint_trial.job("local4","fresh")
+                                                                    yield rule_joint_trial.job("chain4","fresh")
+                                                                    for follow_regression in rule_card_fresh.FOLLOW:
+                                                                        yield rule_card_fresh.job(follow_regression)
+                                                                    for intact_regression in rule_card_fresh.INTACT[2:]:
+                                                                        yield rule_card_fresh.job(intact_regression)
+                                                            for grid_regression in rule_card_fresh.GRID:
+                                                                yield rule_card_fresh.job(grid_regression)
                                                             yield rule_band_work.job("cross010")
                                                             yield rule_band_work.job("centered12")
                                                         if layout == "chain4":

@@ -18242,6 +18242,15 @@ Compare each physical file with the intact student on the same problems. Kept an
 | chain2 | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
 | chain2 | games | 12 | 11 | 4 | 0 | 7 | 12 | 4 | 8 | 0 | 7 |
 | chain2 | All pairs | 56 | 32 | 24 | 0 | 8 | 48 | 22 | 26 | 0 | 8 |
+| cross010 | balance | 8 | 8 | 0 | 0 | 8 | 7 | 0 | 7 | 0 | 7 |
+| cross010 | order | 8 | 7 | 0 | 0 | 7 | 8 | 0 | 8 | 0 | 7 |
+| cross010 | grid | 8 | 8 | 1 | 0 | 7 | 8 | 1 | 7 | 0 | 7 |
+| cross010 | evidence | 8 | 6 | 1 | 0 | 5 | 8 | 1 | 7 | 0 | 5 |
+| cross010 | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| cross010 | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| cross010 | rule | 8 | 2 | 0 | 0 | 2 | 1 | 0 | 1 | 0 | 1 |
+| cross010 | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
+| cross010 | All pairs | 56 | 32 | 2 | 0 | 30 | 48 | 2 | 46 | 0 | 28 |
 
 These comparisons hold bytes and parameter counts fixed. Joint only and Frozen only count successes unique to that path. The last four columns restrict the comparison to cases the teacher solved.
 
@@ -18324,6 +18333,7 @@ Time sums inference calls for the entire panel and excludes model loading. Query
 | fresh | low2 | 178.47 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
 | fresh | local2 | 171.67 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
 | fresh | chain2 | 176.34 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
+| fresh | cross010 | 186.35 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
 
 ### Can we isolate which deletion stopped the search?
 
@@ -19322,9 +19332,15 @@ Each panel shows correct individual decisions followed by correctly ordered pair
 
 ### Can a rank-one edit recover the database command?
 
-The [write experiment](ACTIVATIONS.md#can-a-rank-one-write-turn-the-readout-into-a-database-request) attaches one adapter to the down projection in original block 15 of cross010. The unchanged base has 2,807,700,480 stored parameters and 1,624,596,672 bytes. Each adapter adds 11,520 parameters and 23,360 bytes. It operates at every position. Write4 is the primary matched fit. Write2 and write8 halve and double its strength. Permuted4 scrambles the training signal, constant4 fits a half-strength target everywhere, and opposite4 reverses the matched write. Restored reloads the original file without an adapter and must reproduce every recorded action.
+The [write experiment](ACTIVATIONS.md#can-a-rank-one-write-turn-the-readout-into-a-database-request) attaches one adapter to the down projection in original block 15 of cross010. The unchanged base has 2,807,700,480 stored parameters and 1,624,596,672 bytes. Each rank-one adapter adds 11,520 parameters and 23,360 bytes. It operates at every position. Write4 is the primary matched fit. Write2 and write8 halve and double its strength. Permuted4 scrambles the training signal, constant4 fits a half-strength target everywhere, and opposite4 reverses the matched write. Restored reloads the original file without an adapter and must reproduce every recorded action.
 
 Files beginning with late use the [same training rule at the final block](ACTIVATIONS.md#can-the-final-block-use-its-own-activations-to-request-a-card). They read from and write to original block 25. Each run has at most one adapter. Late-restored repeats the unedited file after this second set.
+
+Files beginning with grid fit [crossed questions and cards](ACTIVATIONS.md#can-crossed-questions-and-cards-isolate-the-evidence-match). Match weights the interaction between the question and displayed card. Plain fits the same target margins without reweighting. Lift fits a fixed increase for a missing card. Sign reverses the labels on half the grids. Mid targets the same margin on every prompt. Grid-restored checks the unedited file again.
+
+Intact files use the [same grid training on the intact student](ACTIVATIONS.md#does-the-matching-rule-transfer-to-the-intact-student). Gains and losses for this group use the unedited intact student as their reference. Other files use the four-cut base.
+
+Follow files add [later decision directions](ACTIVATIONS.md#can-an-edit-learn-to-finish-a-search-without-changing-the-opening) to intact-match. Stop adjusts the web preference. Match adds a verdict direction. Sign scrambles verdict labels by exhibit. Loose omits the projection protecting training openings. These files are scored against the intact base.
 
 Missing counts searches requiring the database first. Legal counts a valid first database command for any exhibit on these cases. Correct also requires the right exhibit. Database and Web require finishing a minimal search with the respective initial tool. Elsewhere counts all cases that do not require an initial database command. Extra counts database commands on those cases. Invalid covers malformed and unfinished opening actions across all cases. Both requires the same case to meet the condition in both wordings.
 
@@ -19345,6 +19361,12 @@ Missing counts searches requiring the database first. Legal counts a valid first
 | Direct | late-write2 | 144 | 0 | 0 | 0 | 25 | 96 | 0 | 0 |
 | Direct | late-write8 | 144 | 103 | 83 | 15 | 19 | 96 | 18 | 0 |
 | Direct | late-restored | 144 | 0 | 0 | 0 | 25 | 96 | 0 | 0 |
+| Direct | grid-match | 144 | 75 | 65 | 3 | 21 | 96 | 4 | 7 |
+| Direct | grid-plain | 144 | 73 | 62 | 2 | 23 | 96 | 2 | 3 |
+| Direct | grid-lift | 144 | 18 | 16 | 4 | 24 | 96 | 0 | 0 |
+| Direct | grid-sign | 144 | 0 | 0 | 0 | 22 | 96 | 0 | 8 |
+| Direct | grid-mid | 144 | 0 | 0 | 0 | 25 | 96 | 0 | 0 |
+| Direct | grid-restored | 144 | 0 | 0 | 0 | 25 | 96 | 0 | 0 |
 | Familiar | base | 72 | 0 | 0 | 0 | 20 | 72 | 0 | 0 |
 | Reworded | base | 72 | 0 | 0 | 0 | 13 | 72 | 0 | 0 |
 | Both | base | 72 | 0 | 0 | 0 | 10 | 72 | 0 | 0 |
@@ -19375,6 +19397,39 @@ Missing counts searches requiring the database first. Legal counts a valid first
 | Familiar | late-permuted4 | 72 | 0 | 0 | 0 | 20 | 72 | 0 | 0 |
 | Reworded | late-permuted4 | 72 | 22 | 22 | 8 | 13 | 72 | 17 | 4 |
 | Both | late-permuted4 | 72 | 0 | 0 | 0 | 11 | 72 | 0 | 0 |
+| Familiar | late-constant4 | 72 | 0 | 0 | 0 | 20 | 72 | 0 | 0 |
+| Reworded | late-constant4 | 72 | 7 | 7 | 1 | 15 | 72 | 1 | 0 |
+| Both | late-constant4 | 72 | 0 | 0 | 0 | 12 | 72 | 0 | 0 |
+| Familiar | late-opposite4 | 72 | 0 | 0 | 0 | 21 | 72 | 0 | 0 |
+| Reworded | late-opposite4 | 72 | 0 | 0 | 0 | 13 | 72 | 0 | 0 |
+| Both | late-opposite4 | 72 | 0 | 0 | 0 | 11 | 72 | 0 | 0 |
+| Familiar | late-write2 | 72 | 0 | 0 | 0 | 21 | 72 | 0 | 0 |
+| Reworded | late-write2 | 72 | 8 | 8 | 3 | 13 | 72 | 1 | 0 |
+| Both | late-write2 | 72 | 0 | 0 | 0 | 11 | 72 | 0 | 0 |
+| Familiar | late-write8 | 72 | 47 | 47 | 8 | 18 | 72 | 23 | 4 |
+| Reworded | late-write8 | 72 | 67 | 66 | 17 | 5 | 72 | 45 | 1 |
+| Both | late-write8 | 72 | 44 | 44 | 4 | 5 | 72 | 21 | 1 |
+| Familiar | late-restored | 72 | 0 | 0 | 0 | 20 | 72 | 0 | 0 |
+| Reworded | late-restored | 72 | 0 | 0 | 0 | 13 | 72 | 0 | 0 |
+| Both | late-restored | 72 | 0 | 0 | 0 | 10 | 72 | 0 | 0 |
+| Familiar | grid-match | 72 | 66 | 65 | 5 | 18 | 72 | 13 | 1 |
+| Reworded | grid-match | 72 | 42 | 42 | 0 | 13 | 72 | 1 | 1 |
+| Both | grid-match | 72 | 41 | 40 | 0 | 11 | 72 | 1 | 0 |
+| Familiar | grid-plain | 72 | 62 | 60 | 7 | 19 | 72 | 4 | 0 |
+| Reworded | grid-plain | 72 | 34 | 34 | 0 | 12 | 72 | 1 | 0 |
+| Both | grid-plain | 72 | 33 | 31 | 0 | 10 | 72 | 0 | 0 |
+| Familiar | grid-lift | 72 | 28 | 27 | 7 | 20 | 72 | 1 | 1 |
+| Reworded | grid-lift | 72 | 29 | 29 | 8 | 15 | 72 | 0 | 0 |
+| Both | grid-lift | 72 | 21 | 20 | 5 | 13 | 72 | 0 | 0 |
+| Familiar | grid-sign | 72 | 0 | 0 | 0 | 17 | 72 | 0 | 27 |
+| Reworded | grid-sign | 72 | 0 | 0 | 0 | 7 | 72 | 0 | 32 |
+| Both | grid-sign | 72 | 0 | 0 | 0 | 6 | 72 | 0 | 20 |
+| Familiar | grid-mid | 72 | 3 | 3 | 2 | 21 | 72 | 0 | 0 |
+| Reworded | grid-mid | 72 | 3 | 3 | 1 | 12 | 72 | 4 | 0 |
+| Both | grid-mid | 72 | 2 | 2 | 0 | 10 | 72 | 0 | 0 |
+| Familiar | grid-restored | 72 | 0 | 0 | 0 | 20 | 72 | 0 | 0 |
+| Reworded | grid-restored | 72 | 0 | 0 | 0 | 13 | 72 | 0 | 0 |
+| Both | grid-restored | 72 | 0 | 0 | 0 | 10 | 72 | 0 | 0 |
 
 Search and reading results are relative to the starting file. Kept and missed partition the teacher’s successes. Year requires both wordings. Both tests allow 24 tokens per action.
 
@@ -19410,6 +19465,18 @@ Search and reading results are relative to the starting file. Kept and missed pa
 | direct | late-write8 | Reading | 9 | 1 | 3 | 9 | 24 | 1 | 3 |
 | direct | late-restored | Search | 25 | 0 | 0 | 11 | 36 | 0 | 0 |
 | direct | late-restored | Reading | 11 | 0 | 0 | 11 | 22 | 0 | 0 |
+| direct | grid-match | Search | 24 | 3 | 4 | 12 | 35 | 2 | 1 |
+| direct | grid-match | Reading | 12 | 2 | 1 | 12 | 21 | 2 | 1 |
+| direct | grid-plain | Search | 25 | 2 | 2 | 12 | 35 | 1 | 0 |
+| direct | grid-plain | Reading | 11 | 1 | 1 | 11 | 22 | 1 | 1 |
+| direct | grid-lift | Search | 28 | 4 | 1 | 14 | 33 | 3 | 0 |
+| direct | grid-lift | Reading | 11 | 2 | 2 | 11 | 22 | 2 | 2 |
+| direct | grid-sign | Search | 22 | 0 | 3 | 9 | 38 | 0 | 2 |
+| direct | grid-sign | Reading | 10 | 1 | 2 | 10 | 23 | 1 | 2 |
+| direct | grid-mid | Search | 25 | 0 | 0 | 11 | 36 | 0 | 0 |
+| direct | grid-mid | Reading | 11 | 0 | 0 | 11 | 22 | 0 | 0 |
+| direct | grid-restored | Search | 25 | 0 | 0 | 11 | 36 | 0 | 0 |
+| direct | grid-restored | Reading | 11 | 0 | 0 | 11 | 22 | 0 | 0 |
 | year | base | Search | 10 | 0 | 0 | 8 | 37 | 0 | 0 |
 | year | base | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
 | year | write4 | Search | 11 | 2 | 1 | 8 | 37 | 0 | 0 |
@@ -19430,6 +19497,28 @@ Search and reading results are relative to the starting file. Kept and missed pa
 | year | late-write4 | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
 | year | late-permuted4 | Search | 11 | 2 | 1 | 9 | 36 | 1 | 0 |
 | year | late-permuted4 | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
+| year | late-constant4 | Search | 12 | 2 | 0 | 9 | 36 | 1 | 0 |
+| year | late-constant4 | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
+| year | late-opposite4 | Search | 11 | 2 | 1 | 9 | 36 | 1 | 0 |
+| year | late-opposite4 | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
+| year | late-write2 | Search | 11 | 2 | 1 | 8 | 37 | 1 | 1 |
+| year | late-write2 | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
+| year | late-write8 | Search | 9 | 5 | 6 | 4 | 41 | 1 | 5 |
+| year | late-write8 | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
+| year | late-restored | Search | 10 | 0 | 0 | 8 | 37 | 0 | 0 |
+| year | late-restored | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
+| year | grid-match | Search | 11 | 1 | 0 | 8 | 37 | 0 | 0 |
+| year | grid-match | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
+| year | grid-plain | Search | 10 | 1 | 1 | 8 | 37 | 0 | 0 |
+| year | grid-plain | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
+| year | grid-lift | Search | 18 | 8 | 0 | 10 | 35 | 2 | 0 |
+| year | grid-lift | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
+| year | grid-sign | Search | 6 | 1 | 5 | 4 | 41 | 0 | 4 |
+| year | grid-sign | Reading | 0 | 0 | 1 | 0 | 18 | 0 | 1 |
+| year | grid-mid | Search | 10 | 2 | 2 | 7 | 38 | 1 | 2 |
+| year | grid-mid | Reading | 0 | 0 | 1 | 0 | 18 | 0 | 1 |
+| year | grid-restored | Search | 10 | 0 | 0 | 8 | 37 | 0 | 0 |
+| year | grid-restored | Reading | 1 | 0 | 0 | 1 | 17 | 0 | 0 |
 
 Seconds sum runtime inference calls over the entire panel. Device allocation includes model, context, compute and any adapter buffers. Action counts and lengths vary.
 
@@ -19450,6 +19539,12 @@ Seconds sum runtime inference calls over the entire panel. Device allocation inc
 | direct | late-write2 | 16.59 | 3,178.76 |
 | direct | late-write8 | 22.85 | 3,178.76 |
 | direct | late-restored | 16.34 | 3,178.74 |
+| direct | grid-match | 21.13 | 3,178.76 |
+| direct | grid-plain | 21.60 | 3,178.76 |
+| direct | grid-lift | 17.74 | 3,178.76 |
+| direct | grid-sign | 16.64 | 3,178.76 |
+| direct | grid-mid | 16.36 | 3,178.76 |
+| direct | grid-restored | 16.25 | 3,178.74 |
 | year | base | 21.99 | 3,178.74 |
 | year | write4 | 21.70 | 3,178.76 |
 | year | permuted4 | 23.02 | 3,178.76 |
@@ -19460,6 +19555,44 @@ Seconds sum runtime inference calls over the entire panel. Device allocation inc
 | year | restored | 22.01 | 3,178.74 |
 | year | late-write4 | 24.87 | 3,178.76 |
 | year | late-permuted4 | 24.63 | 3,178.76 |
+| year | late-constant4 | 22.43 | 3,178.76 |
+| year | late-opposite4 | 21.97 | 3,178.76 |
+| year | late-write2 | 22.31 | 3,178.76 |
+| year | late-write8 | 27.81 | 3,178.76 |
+| year | late-restored | 21.99 | 3,178.74 |
+| year | grid-match | 27.09 | 3,178.76 |
+| year | grid-plain | 26.62 | 3,178.76 |
+| year | grid-lift | 24.52 | 3,178.76 |
+| year | grid-sign | 25.16 | 3,178.76 |
+| year | grid-mid | 22.83 | 3,178.76 |
+| year | grid-restored | 21.87 | 3,178.74 |
+
+### What happened after a correctly addressed database request?
+
+The following columns partition episodes that started with the right exhibit. Next means a required second request was absent or wrong. Extra means the model requested another source after obtaining the required evidence. Invalid means the final response was unfinished or malformed. Citation marks a wrong card or measurement. Verdict counts a wrong decision with both references correct. Complete requires the exact evidence and decision with minimal calls. Files with no correct opening are omitted. Different edits reach different subsets.
+
+| Panel | File | Correct opening | Next | Extra | Invalid | Citation | Verdict | Complete |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Direct | late-write4 | 20 | 0 | 10 | 0 | 0 | 4 | 6 |
+| Direct | late-write8 | 83 | 17 | 38 | 0 | 0 | 13 | 15 |
+| Direct | grid-match | 65 | 32 | 25 | 0 | 0 | 5 | 3 |
+| Direct | grid-plain | 62 | 30 | 25 | 0 | 0 | 5 | 2 |
+| Direct | grid-lift | 16 | 0 | 9 | 0 | 0 | 3 | 4 |
+| Familiar | late-write4 | 18 | 0 | 7 | 0 | 0 | 6 | 5 |
+| Reworded | late-write4 | 47 | 2 | 24 | 0 | 0 | 9 | 12 |
+| Reworded | late-permuted4 | 22 | 0 | 4 | 0 | 0 | 10 | 8 |
+| Reworded | late-constant4 | 7 | 0 | 2 | 0 | 0 | 4 | 1 |
+| Reworded | late-write2 | 8 | 0 | 2 | 0 | 0 | 3 | 3 |
+| Familiar | late-write8 | 47 | 8 | 22 | 0 | 0 | 9 | 8 |
+| Reworded | late-write8 | 66 | 17 | 23 | 0 | 0 | 9 | 17 |
+| Familiar | grid-match | 65 | 35 | 22 | 0 | 0 | 3 | 5 |
+| Reworded | grid-match | 42 | 22 | 20 | 0 | 0 | 0 | 0 |
+| Familiar | grid-plain | 60 | 26 | 22 | 0 | 0 | 5 | 7 |
+| Reworded | grid-plain | 34 | 17 | 17 | 0 | 0 | 0 | 0 |
+| Familiar | grid-lift | 27 | 3 | 10 | 0 | 0 | 7 | 7 |
+| Reworded | grid-lift | 29 | 2 | 12 | 0 | 0 | 7 | 8 |
+| Familiar | grid-mid | 3 | 0 | 0 | 0 | 0 | 1 | 2 |
+| Reworded | grid-mid | 3 | 0 | 0 | 0 | 0 | 2 | 1 |
 
 ### What happened to the database signal in later blocks?
 
@@ -19541,6 +19674,61 @@ Each pair has a missing card and a supplied card. Hits and extras count opening 
 | write8 | Outside fit | Every position | 240 | 0 | 0 | -1.616 | +1.963 | +0.790 | 226 |
 | write8 | Outside fit | Last only | 240 | 0 | 0 | -2.102 | +1.486 | +1.065 | 240 |
 | write8 | Outside fit | At end | 240 | 239 | 69 | +3.988 | +7.509 | +4.681 | 240 |
+
+### Which part of the database preference moved with the wording?
+
+The [component test](ACTIVATIONS.md#how-much-of-the-wording-effect-was-already-in-the-base) uses the two wordings of the same 96 displays. Each contains two exhibit cards and a measurement. It compares the database token with the strongest of the three other actions. On the 576 original prompts the mean absolute difference from the native full-vocabulary margin was 0.0074 logits and the maximum was 0.0293.
+
+F is familiar wording and R is reworded. Base and addition are mean logits in the original normalization units. Each two-letter column counts predicted database openings out of 48, with the base wording first and the adapter wording second. RF and FR are hypothetical exchanges. Parsed counts valid initial database requests for any exhibit in the live run. Agreement compares the two unmixed forecasts with those requests over 96 decisions per row. A dash means the deployment is pending.
+
+| File | Card | Base F | Base R | Add F | Add R | FF | RF | FR | RR | Parsed F | Parsed R | Agree |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| late-write4 | Missing | -3.75 | -2.55 | +3.43 | +4.05 | 20 | 39 | 26 | 46 | 18 | 47 | 91 |
+| late-write4 | Supplied | -3.90 | -2.57 | +1.64 | +2.47 | 1 | 9 | 5 | 23 | 1 | 23 | 96 |
+| late-write8 | Missing | -3.75 | -2.55 | +6.86 | +8.10 | 44 | 46 | 48 | 48 | 39 | 47 | 90 |
+| late-write8 | Supplied | -3.90 | -2.57 | +3.27 | +4.95 | 22 | 34 | 35 | 41 | 23 | 40 | 90 |
+| late-permuted4 | Missing | -3.75 | -2.55 | +1.68 | +1.91 | 0 | 7 | 0 | 9 | 0 | 10 | 95 |
+| late-permuted4 | Supplied | -3.90 | -2.57 | +1.90 | +1.85 | 0 | 8 | 0 | 8 | 0 | 9 | 95 |
+| grid-match | Missing | -3.75 | -2.55 | +5.25 | +2.97 | 45 | 48 | 8 | 34 | 44 | 32 | 93 |
+| grid-match | Supplied | -3.90 | -2.57 | +2.90 | +0.68 | 8 | 31 | 0 | 1 | 12 | 1 | 92 |
+| grid-plain | Missing | -3.75 | -2.55 | +4.76 | +2.74 | 45 | 48 | 4 | 29 | 44 | 29 | 93 |
+| grid-plain | Supplied | -3.90 | -2.57 | +2.77 | +0.85 | 4 | 30 | 0 | 1 | 4 | 1 | 96 |
+| grid-lift | Missing | -3.75 | -2.55 | +4.06 | +2.94 | 30 | 44 | 8 | 30 | 27 | 29 | 90 |
+| grid-lift | Supplied | -3.90 | -2.57 | +1.27 | +0.30 | 0 | 7 | 0 | 0 | 1 | 0 | 95 |
+| grid-sign | Missing | -3.75 | -2.55 | +1.40 | -0.58 | 6 | 17 | 0 | 6 | 0 | 0 | 84 |
+| grid-sign | Supplied | -3.90 | -2.57 | +2.94 | +1.87 | 21 | 28 | 13 | 26 | 0 | 0 | 49 |
+| grid-mid | Missing | -3.75 | -2.55 | +3.24 | +1.96 | 0 | 41 | 0 | 1 | 0 | 0 | 95 |
+| grid-mid | Supplied | -3.90 | -2.57 | +3.37 | +2.08 | 0 | 43 | 0 | 3 | 0 | 2 | 95 |
+
+### Did the final-block edits also preserve reasoning and play?
+
+The [unaided comparison](ACTIVATIONS.md#does-the-final-block-tool-edit-leave-reasoning-and-games-intact) allows 768 tokens per turn. Base is the unchanged four-cut file. Intact rows use the original 26-block student as the reference. Other gains and losses refer to base. Kept and missed split teacher successes. Shared losses are problems both the reference and the teacher solved that this file missed.
+
+| File | Skill | Cases | Solved | Gains | Losses | Teacher | Kept | Missed | Shared losses |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | balance | 8 | 0 | 0 | 0 | 7 | 0 | 7 | 0 |
+| base | order | 8 | 0 | 0 | 0 | 8 | 0 | 8 | 0 |
+| base | grid | 8 | 1 | 0 | 0 | 8 | 1 | 7 | 0 |
+| base | evidence | 8 | 1 | 0 | 0 | 8 | 1 | 7 | 0 |
+| base | logic | 8 | 0 | 0 | 0 | 8 | 0 | 8 | 0 |
+| base | riddle | 8 | 0 | 0 | 0 | 8 | 0 | 8 | 0 |
+| base | rule | 8 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |
+| base | games | 12 | 0 | 0 | 0 | 12 | 0 | 12 | 0 |
+| base | All pairs | 56 | 2 | 0 | 0 | 48 | 2 | 46 | 0 |
+| late-write4 | balance | 8 | 0 | 0 | 0 | 7 | 0 | 7 | 0 |
+| late-write4 | order | 8 | 0 | 0 | 0 | 8 | 0 | 8 | 0 |
+| late-write4 | grid | 8 | 0 | 0 | 1 | 8 | 0 | 8 | 1 |
+| late-write4 | evidence | 8 | 0 | 0 | 1 | 8 | 0 | 8 | 1 |
+| late-write4 | logic | 8 | 0 | 0 | 0 | 8 | 0 | 8 | 0 |
+| late-write4 | riddle | 8 | 0 | 0 | 0 | 8 | 0 | 8 | 0 |
+| late-write4 | rule | 8 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |
+| late-write4 | games | 12 | 0 | 0 | 0 | 12 | 0 | 12 | 0 |
+| late-write4 | All pairs | 56 | 0 | 0 | 2 | 48 | 0 | 48 | 2 |
+
+| File | Inference seconds | Allocated MiB |
+|---|---:|---:|
+| base | 186.35 | 3,178.74 |
+| late-write4 | 175.10 | 3,178.76 |
 
 ### Which stage of generation changed the decision?
 

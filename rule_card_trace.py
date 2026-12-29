@@ -138,13 +138,14 @@ def checked(k):
     return data
 
 
-def collect(k, prompts, device="gpu"):
+def collect(k, prompts, device="gpu", *, output=None):
     exe = root(k) / "observe"
-    filename = root(k) / "features.partial"
+    folder = root(k) if output is None else output
+    filename = folder / "features.partial"
     payload = f"{len(prompts)}\n".encode() + b"".join(
         b.v.request(pair) for pair in prompts
     )
-    with (root(k) / "observe.log").open("wb") as log:
+    with (folder / "observe.log").open("wb") as log:
         proc = subprocess.run(
             [exe, t.study(k).path(k), str(ARMS[k]), filename, device],
             input=payload,

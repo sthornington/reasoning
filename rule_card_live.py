@@ -5,6 +5,8 @@ import math
 import sys
 
 import criterion_trial as criterion
+import rule_card_follow as follow
+import rule_card_interaction as interaction
 import rule_card_write as w
 from binding_portable import checksum
 from inquiry import write
@@ -17,23 +19,50 @@ c = t.c
 season = year.other.season
 ARMS = (*w.POLICIES, "restored")
 LATE = (*w.LATE, "late-restored")
+GRID = (*interaction.ARMS, "grid-restored")
+INTACT = (*interaction.INTACT, "intact-restored")
+FOLLOW = (*follow.ARMS, "follow-restored")
 PANELS = ("direct", "year")
 
 
+def base(k):
+    return "repeat" if k in (*INTACT, *FOLLOW) or k == "intact" else w.BASE
+
+
+def provider(k):
+    if k in FOLLOW:
+        return follow
+    return interaction if k in (*GRID, *INTACT) else w
+
+
+def manifest(k):
+    if k in FOLLOW:
+        return follow.DONE
+    if k in (*GRID, *INTACT):
+        return interaction.manifest(base(k))
+    return w.LATE_DONE if k in LATE else w.DONE
+
+
 def marker(k, task):
-    if k not in (*ARMS, *LATE) or task not in PANELS:
+    if k not in (*ARMS, *LATE, *GRID, *INTACT, *FOLLOW) or task not in PANELS:
         raise ValueError("Unexpected deployment")
     return w.ROOT / (k + "-" + task + ".json")
 
 
-def original(task):
-    return t.marker(w.BASE, "direct") if task == "direct" else year.marker(w.BASE)
+def original(task, k="base"):
+    return t.marker(base(k), "direct") if task == "direct" else year.marker(base(k))
 
 
 def job(k, task):
     from campaign import Work
 
-    deps = [w.LATE_DONE if k in LATE else w.DONE, original(task)]
+    deps = [manifest(k), original(task, k)]
+    if k == "follow-restored":
+        deps.extend(marker(name, task) for name in follow.ARMS)
+    if k == "intact-restored":
+        deps.extend(marker(name, task) for name in interaction.INTACT)
+    if k == "grid-restored":
+        deps.extend(marker(name, task) for name in interaction.ARMS)
     if k == "late-restored":
         deps.extend(marker(name, task) for name in w.LATE)
     if k == "restored":
@@ -48,18 +77,25 @@ def job(k, task):
 
 def config(k, task):
     marker(k, task)
-    files = w.trace.inventory(w.BASE)
+    files = w.trace.inventory(base(k))
     cfg = (
-        t.config(w.BASE, "direct", files)
+        t.config(base(k), "direct", files)
         if task == "direct"
-        else year.config(w.BASE, files)
+        else year.config(base(k), files)
     )
     return {
         **cfg,
         "adapter": None
-        if k in ("restored", "late-restored")
-        else w.checked(k)[k]["sha256"],
-        "reference": digest(read(original(task))),
+        if k
+        in (
+            "restored",
+            "late-restored",
+            "grid-restored",
+            "intact-restored",
+            "follow-restored",
+        )
+        else provider(k).checked(k)[k]["sha256"],
+        "reference": digest(read(original(task, k))),
         "method": k,
         "panel": task,
     }
@@ -75,7 +111,7 @@ def results(task, data, cfg):
     bare = {**common, "buffers": {k: v for k, v in costs.items() if k != "adapter"}}
     scores = c.score(bare, cfg) if task == "direct" else year.values(bare)
     if not cfg["adapter"]:
-        old = read(original(task))["data"]
+        old = read(original(task, cfg.get("method", "base")))["data"]
         for key in ("first", "second"):
             if old[key]["rows"] != data[key]["rows"]:
                 raise ValueError("Base decisions did not replay")
@@ -92,8 +128,8 @@ def checked(k, task):
 
 def run(k, task):
     cfg = config(k, task)
-    file = t.study(w.BASE).path(w.BASE)
-    edit = w.path(k) if cfg["adapter"] else None
+    file = t.study(base(k)).path(base(k))
+    edit = provider(k).path(k) if cfg["adapter"] else None
     log = marker(k, task).with_suffix(".log")
     if checksum(file) != cfg["model"]:
         raise ValueError("Wrong file")
