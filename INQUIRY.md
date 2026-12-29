@@ -8603,6 +8603,8 @@ Half High already scored zero complete tool pairs on the internal check. That ch
 
 The local prediction broke down when we combined the cuts. On the 220 selection responses, adding the Path estimates predicted a mean drop of 0.10 logits. The measured drop was 1.31. Mean absolute prediction error reached 1.84 logits, worse than predicting no change at 1.63. A [new intervention](ACTIVATIONS.md#why-did-the-sum-of-layer-predictions-miss-the-damage) separates interactions between layers from changes to which token or competing answer determines the outcome.
 
+The [next weight exchange](ACTIVATIONS.md#which-four-restorations-should-we-pay-for) compares 60 ways to place the same number of channels at 1.62 GB. It asks whether measuring the effects of restoring weights to the smaller file predicts useful placements better than measuring removals from the larger file. Each candidate gets the score of its least preserved skill first.
+
 ### What did reserving time for a tool call change?
 
 **The same 3.25B file solved 68 more searches when it had room to finish a tool call.** The original and reserved runs both allowed up to 768 tokens per reply. If the student was still working at token 741, the reserved run used three tokens to close the work field and left 24 for the action. Immediate used the same instruction and closed the field before generation.

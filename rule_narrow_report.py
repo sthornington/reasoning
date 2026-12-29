@@ -110,6 +110,7 @@ def openings():
                 *trial.sites.ARMS,
                 *trial.slope.ARMS,
                 *trial.calc.ARMS,
+                *trial.tradeoff.ARMS,
             )
             if trial.marker(a, panel).is_file()
         ]

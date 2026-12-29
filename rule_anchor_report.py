@@ -346,6 +346,7 @@ def behavior(study=anchor, reset=trial.RESET):
             trial.sites,
             trial.slope,
             trial.calc,
+            trial.tradeoff,
         ):
             for method in done:
                 for ref in study.CONTROLS[method]:
@@ -388,6 +389,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.sites,
                 trial.slope,
                 trial.calc,
+                trial.tradeoff,
             ):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
@@ -469,6 +471,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.sites: "### Did selecting four adapter layers preserve completed decisions?",
         trial.slope: "### Did cutting three more groups per layer preserve independent decisions?",
         trial.calc: "### Did the arithmetic exchanges preserve independent decisions?",
+        trial.tradeoff: "### Did the four restorations preserve independent decisions at the same cost?",
         trial.mix: "### Did predicted combinations preserve independent decisions?",
         trial.handoff: "### Did the two restoration orders predict independent decisions?",
         trial.local: "### Did local reconstruction restore independent decisions?",
@@ -504,6 +507,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.sites,
                 trial.slope,
                 trial.calc,
+                trial.tradeoff,
             )
             else ("During" if study in trial.budget.STUDIES else "Shield"),
         ),
@@ -716,6 +720,7 @@ def intact():
     import rule_local_report
     import rule_local_switch
     import rule_margin_trace_report
+    import rule_margin_trade_report
     import rule_narrow_report
     import rule_prefix_report
     import rule_product_alone_report
@@ -810,6 +815,9 @@ def intact():
         + behavior(trial.slope, trial.slope.reset)
         + rule_card_contrast_report.deployment(trial.slope)
         + rule_margin_trace_report.report()
+        + rule_margin_trade_report.report()
+        + behavior(trial.tradeoff, trial.tradeoff.reset)
+        + rule_card_contrast_report.deployment(trial.tradeoff)
         + rule_balance_path_report.report()
         + behavior(trial.calc, trial.calc.reset)
         + rule_card_contrast_report.deployment(trial.calc)

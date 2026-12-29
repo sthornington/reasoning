@@ -181,6 +181,7 @@ def report():
                 a.d.sites,
                 a.d.slope,
                 a.d.calc,
+                a.d.tradeoff,
             )
             for name, refs in s.CONTROLS.items()
             for ref in refs

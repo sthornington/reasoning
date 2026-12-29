@@ -4341,3 +4341,24 @@ The original derivative forecast plus four signed differences must equal the obs
 All masks are frozen. Use both 220-response panels. Compute Check derivatives only to explain the frozen interventions. Predict lower mean absolute forecast error for the original position and competitor than for the unrestricted weakest margin in each of the three files on Check. For Path predict that fewer than half the Check responses recovered by a single-layer restoration would have failed when removing the same groups alone from Half High. Count each layer and response together, with no claim of independent samples. Zero recoveries leave the second prediction untested.
 
 Report individual actions and complete paths through one condition as well as paired tool success. Keep all preceding tokens and correct histories supplied for these measurements. Verify behavior independently in the deployed model.
+
+### Which four restorations should we pay for?
+
+The [individual tool results](INQUIRY.md#did-predicting-smaller-changes-protect-the-smaller-file) show that Path kept eight of Half High's 22 successful searches with correct histories supplied. Ask whether moving the same amount of computation between layers can preserve more of the weakest skill. Use the 1.62 GB Path deployment as the fixed budget. Start from its original group indices and keep each layer's partially padded final group out of the export. Changes affect the input, gate and output projections and the matching adapter columns.
+
+First fix the cost of the restoration. Among the 17 layers that were full in Half High, find the three further groups of surviving channels in each layer that minimize the squared whole-prefix shift predicted at Half High. Use only the Selection gradients and give each skill family in the original derivative test equal mass. Make the two lowest-cost cuts among layers carrying a training adapter and the two lowest among the others. These four layers are 0, 3, 6 and 14. Measure this common starting point on Selection. Never use the additional cuts by themselves as a deployment candidate.
+
+For the restorations, consider the nine layers that Half High had already narrowed. Each can recover the three groups it subsequently lost in Path. Choose two of the five layers with adapters and two of the four without. This gives 60 combinations with identical numbers of useful channels and adapter parameters. Verify the masks, parameter counts, adapter and whole-file sizes on each selected export.
+
+Score the fraction of Half High's correct cases that survive in each of seven categories. Require paired successes in multiplication, logic, riddles, arithmetic and ordering. Count each search through the supported verdict under one evidence condition, with readings separate. Require a positive starting count in all seven categories. Maximize the lowest retention fraction, breaking ties by mean retention and then total successes. Break remaining ties by the earliest sorted layer list. These internal measurements use correct histories and preceding tokens.
+
+Compare four choices of the same 12 groups' worth of capacity.
+
+1. Restore predicts each response margin from the common starting point plus the four measured effects of restoring one layer at a time to Path.
+2. Drop uses the same starting point and subtracts the four effects of removing one layer at a time from Half High. Both forecasts treat a zero margin as a miss.
+3. Joint measures every combination directly on Selection. This is the training-set maximum.
+4. Random uses one draw fixed by seed 279409.
+
+Freeze both predictions before measuring the combinations. For each pair of layouts with different measured scores, record agreement, disagreement or a predicted tie. Predict that Restore gets more strict orderings right than Drop. The layout comparisons share the same 60 candidates. Freeze all four choices before running Check. Predict that Joint retains a higher minimum fraction than both Path and Random on Check. A tie is inconclusive. Count duplicated choices once when interpreting evidence.
+
+Verify full reload and rollback. Independently evaluate multiplication without hints, complete searches, reading, reasoning and games, tracking the same teacher successes. Compare equal budgets and count every loss. The 60-way search can overfit the small Selection set. The other panels have been used in earlier studies. A promising result would need replication on fresh tasks before a claim of generalization.

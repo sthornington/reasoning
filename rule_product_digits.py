@@ -14,6 +14,7 @@ import rule_group_gate as gates
 import rule_group_slope as slope
 import rule_handoff_files as handoff
 import rule_local_repair as local
+import rule_margin_trade as tradeoff
 import rule_product_files as f
 import rule_product_trade as trade
 import rule_tool_center as center
@@ -50,6 +51,7 @@ def study(name):
         sites,
         slope,
         calc,
+        tradeoff,
     ):
         if name in experiment.ARMS:
             return experiment

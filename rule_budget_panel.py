@@ -37,6 +37,7 @@ ROLES = (
     *t.sites.ARMS,
     *t.slope.ARMS,
     *t.calc.ARMS,
+    *t.tradeoff.ARMS,
 )
 
 
