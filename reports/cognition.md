@@ -30384,6 +30384,46 @@ Each count is restricted to cases the teacher solved. Both High requires success
 | evidence | 8 | 1 | 0 | 1 | 0 | 0 | 2 |
 | games | 12 | 0 | 0 | 0 | 0 | 0 | 9 |
 
+### Which part of the calculation depends on the missing weights?
+
+The [arithmetic controls](ACTIVATIONS.md#does-supplying-the-product-or-summing-the-withdrawals-restore-the-balance) reuse 16 new histories four ways. Each pass requires both sides of a one-unit change. Full gives neither intermediate result. Product gives the starting quantity directly. Sum combines the earlier withdrawals. Both makes both changes. Only both counts histories rescued exclusively in that condition. All requires eight correct answers for the same history.
+
+Teacher overlap in the first table refers to Full alone. Only Full measures unaided performance on the original task. Simplifying a prompt also changes its wording and token positions.
+
+| File | Full | Teacher kept | Missed | Added | Product | Sum | Both | Only both | All |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | 16 | 16 | 0 | 0 | 16 | 16 | 16 | 0 | 16 |
+
+Each row changes one part of the calculation. The last three columns compare with the teacher on the destination wording.
+
+| File | From | To | Prior | Now | Gained | Lost | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| teacher | full | product | 16 | 16 | 0 | 0 | 16 | 16 | 0 |
+| teacher | full | sum | 16 | 16 | 0 | 0 | 16 | 16 | 0 |
+| teacher | product | both | 16 | 16 | 0 | 0 | 16 | 16 | 0 |
+| teacher | sum | both | 16 | 16 | 0 | 0 | 16 | 16 | 0 |
+
+Offset means two wrong integers with the right one-unit decrease. Flat repeats the same integer. Other covers every other change between two integers. Unfinished takes priority if either response failed to finish. Format requires two finished responses with at least one answer outside standard integer notation. Only Exact earns credit.
+
+| File | Wording | Exact | Offset | Flat | Other | Format | Unfinished |
+|---|---|---:|---:|---:|---:|---:|---:|
+| teacher | full | 16 | 0 | 0 | 0 | 0 | 0 |
+| teacher | product | 16 | 0 | 0 | 0 | 0 | 0 |
+| teacher | sum | 16 | 0 | 0 | 0 | 0 | 0 |
+| teacher | both | 16 | 0 | 0 | 0 | 0 | 0 |
+
+Of the Full pairs with a common offset, which became exactly correct? The middle four columns compare the two single hints on the same histories. The final column separately measures performance with both hints.
+
+| File | Offset | Product alone helped | Sum alone helped | Either helped | Neither helped | Correct with both |
+|---|---:|---:|---:|---:|---:|---:|
+| teacher | 0 | 0 | 0 | 0 | 0 | 0 |
+
+All files have up to 768 tokens per answer. Students reserve room for a final answer. Times cover generation on all 128 questions. The 120B teacher uses a different engine.
+
+| File | Tokens | Seconds | Server buffers in MiB |
+|---|---:|---:|---:|
+| teacher | 20110 | 234.51 | – |
+
 ### What replaced the first database call?
 
 Each row covers 144 cases requiring the database first, with 24 tokens per action. Direct combines two catalogs. Year counts two wordings of the same questions separately. The first six counts partition the opening replies. Wrong key means a valid database request for a different card. Web counts any archive request. Answer means an immediate verdict. Invalid and Cutoff distinguish rejected output from hitting the reply limit. Solved requires the complete sequence and the correct supported decision.

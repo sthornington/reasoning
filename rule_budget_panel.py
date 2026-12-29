@@ -35,6 +35,7 @@ ROLES = (
     *t.gates.ARMS,
     *t.pull.ARMS,
     *t.sites.ARMS,
+    *t.slope.ARMS,
 )
 
 

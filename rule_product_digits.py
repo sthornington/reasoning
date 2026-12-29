@@ -10,6 +10,7 @@ import rule_card_sites as sites
 import rule_choice_files as choice
 import rule_group_files as groups
 import rule_group_gate as gates
+import rule_group_slope as slope
 import rule_handoff_files as handoff
 import rule_local_repair as local
 import rule_product_files as f
@@ -46,6 +47,7 @@ def study(name):
         *gates.STUDIES,
         pull,
         sites,
+        slope,
     ):
         if name in experiment.ARMS:
             return experiment

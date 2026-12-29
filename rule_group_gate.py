@@ -222,16 +222,19 @@ def cache_inputs(engine, split, book, cuts):
     return cache, base
 
 
-def comparison(engine, cache, base, other, cuts, site, later):
+def comparison(engine, cache, base, other, cuts, site, later, *, alternative_cuts=None):
     """Replace the MLP on the same input, then compare to physical substitutions."""
     if any(j <= site for j in later):
         raise ValueError("Stale prefix")
     body = q.core.backbone_of(engine)
     current = mix.flip(base, other, later)
+    target = cuts if alternative_cuts is None else alternative_cuts
+    before = mix.flip(cuts, target, later)
+    after = mix.flip(before, target, [site])
     result = {k: [] for k in mix.SIZES}
     probes = []
-    with b.change(engine, current, cuts):
-        hook = mix.patch(other[site][cuts[site]])
+    with b.change(engine, current, before):
+        hook = mix.patch(other[site][target[site]])
         with body.layers[site].mlp.register_forward_hook(hook):
             for key, j, batch, pos, saved in cache:
                 hidden = h.replay.suffix(body, saved, pos, site)
@@ -241,7 +244,7 @@ def comparison(engine, cache, base, other, cuts, site, later):
                     probes.append((batch, values))
     if len(probes) != len(mix.PROBES):
         raise ValueError("Missing physical check")
-    with b.change(engine, mix.flip(current, other, [site]), cuts):
+    with b.change(engine, mix.flip(current, other, [site]), after):
         for batch, observed in probes:
             if mix.margins(q.forward(engine, batch), batch) != observed:
                 raise ValueError("Layer patch disagrees with physical weights")

@@ -88,6 +88,7 @@ class Evaluation(TestCase):
             *p.t.gates.ARMS,
             *p.t.pull.ARMS,
             *p.t.sites.ARMS,
+            *p.t.slope.ARMS,
         )
         self.assertEqual([j.marker for j in rest], list(map(p.marker, expected)))
         for role, job in zip(expected, rest, strict=True):
@@ -102,6 +103,7 @@ class Evaluation(TestCase):
                 *p.t.gates.ARMS,
                 *p.t.pull.ARMS,
                 *p.t.sites.ARMS,
+                *p.t.slope.ARMS,
             ):
                 study, reset = p.t.family(role)
                 self.assertIn(study.DONE, job.requires)

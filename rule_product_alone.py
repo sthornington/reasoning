@@ -32,6 +32,7 @@ ARMS = (
     *d.gates.ARMS,
     *d.pull.ARMS,
     *d.sites.ARMS,
+    *d.slope.ARMS,
 )
 PARTS = ("replay", "new", "wording")
 COUNT = 32
@@ -118,6 +119,7 @@ def jobs(roles=ARMS):
                 *d.gates.ARMS,
                 *d.pull.ARMS,
                 *d.sites.ARMS,
+                *d.slope.ARMS,
             ):
                 need.append(stride.DONE if arm in stride.ARMS else d.marker(arm))
         yield Work(

@@ -232,6 +232,7 @@ def sequence_jobs():
             gates = rule_anchor_trial.gates
             pull = rule_anchor_trial.pull
             sites = rule_anchor_trial.sites
+            slope = rule_anchor_trial.slope
             order = (
                 placement.PARENT,
                 *placement.ARMS,
@@ -241,6 +242,7 @@ def sequence_jobs():
                 *gates.ARMS,
                 *pull.ARMS,
                 *sites.ARMS,
+                *slope.ARMS,
                 *mix.ARMS,
                 *center.ARMS,
                 *contrast.ARMS[1:],
@@ -280,17 +282,27 @@ def sequence_jobs():
                     yield sites.job()
                     for arm in (*sites.ARMS, sites.reset):
                         yield rule_anchor_trial.job(arm, "direct")
-                    yield from rule_balance_parts.jobs()
+                    for arithmetic_job in rule_balance_parts.jobs():
+                        yield arithmetic_job
+                        if arithmetic_job.marker == rule_balance_parts.marker(
+                            slope.PARENT
+                        ):
+                            yield slope.job()
+                            yield from rule_product_alone.jobs(slope.ARMS)
+                            for arm in (*slope.ARMS, slope.reset):
+                                yield rule_anchor_trial.job(arm, "direct")
                     for arm in (*sites.ARMS, sites.reset):
                         yield rule_anchor_trial.job(arm, "year")
                     yield from rule_product_alone.jobs(sites.ARMS)
+                    for arm in (*slope.ARMS, slope.reset):
+                        yield rule_anchor_trial.job(arm, "year")
                     for study in gates.STUDIES:
                         yield study.job()
                         yield from rule_product_alone.jobs(study.ARMS)
                         for panel in rule_anchor_trial.live.PANELS:
                             for arm in (*study.ARMS, study.reset):
                                 yield rule_anchor_trial.job(arm, panel)
-                    for arm in (*pull.ARMS, *sites.ARMS):
+                    for arm in (*pull.ARMS, *sites.ARMS, *slope.ARMS):
                         yield rule_transfer_work.job(arm)
                     yield from rule_product_alone.jobs(center.ARMS)
                     for arm in (*center.ARMS, center.reset):
@@ -335,6 +347,7 @@ def sequence_jobs():
                 *gates.ARMS,
                 *pull.ARMS,
                 *sites.ARMS,
+                *slope.ARMS,
                 *local_repair.ARMS,
                 *choice.ARMS,
                 *rule_anchor_trial.prefix.ARMS,
@@ -362,6 +375,7 @@ def sequence_jobs():
         *rule_anchor_trial.gates.ARMS,
         *rule_anchor_trial.pull.ARMS,
         *rule_anchor_trial.sites.ARMS,
+        *rule_anchor_trial.slope.ARMS,
         *rule_anchor_trial.stride.ARMS,
         *rule_anchor_trial.trade.ARMS,
     ):

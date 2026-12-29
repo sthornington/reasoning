@@ -16,6 +16,7 @@ import rule_card_sites as sites
 import rule_choice_files as choice
 import rule_group_files as groups
 import rule_group_gate as gates
+import rule_group_slope as slope
 import rule_handoff_files as handoff
 import rule_keep_turns as keep
 import rule_local_repair as local
@@ -66,6 +67,7 @@ NARROW_RESETS = (
     *(s.reset for s in gates.STUDIES),
     pull.reset,
     sites.reset,
+    slope.reset,
     STRIDE_RESET,
 )
 PACKED_STUDIES = (
@@ -83,6 +85,7 @@ PACKED_STUDIES = (
     *gates.STUDIES,
     pull,
     sites,
+    slope,
 )
 WIDTH_STUDIES = (narrow, card, keep, prefix, *PACKED_STUDIES, stride)
 TURN_RESET = "turn-restored"
@@ -125,6 +128,7 @@ def family(arm):
         *gates.STUDIES,
         pull,
         sites,
+        slope,
     ):
         if arm in (*study.ARMS, study.reset):
             return study, study.reset

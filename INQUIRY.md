@@ -14,7 +14,11 @@ Choosing [new channel groups at fixed size](INQUIRY.md#did-the-new-channel-group
 
 The edit was [sensitive to the instructions](INQUIRY.md#what-changed-at-the-same-24-token-limit). At the same 24-token action limit it gained 29 searches under one instruction and lost five under the other. Only four searches succeeded in every setting tested, compared with six before the edit.
 
-The [search gain shrank under deliberation](INQUIRY.md#did-the-layer-22-edit-help-when-the-model-could-deliberate). The edit gained 18 searches and lost 14. It kept just 34 of the teacher's 188 successful searches. The two model sizes will also face [a controlled arithmetic comparison](ACTIVATIONS.md#does-supplying-the-product-or-summing-the-withdrawals-restore-the-balance).
+The [search gain shrank under deliberation](INQUIRY.md#did-the-layer-22-edit-help-when-the-model-could-deliberate). The edit gained 18 searches and lost 14. It kept just 34 of the teacher's 188 successful searches.
+
+On a [new arithmetic comparison](reports/cognition.md#which-part-of-the-calculation-depends-on-the-missing-weights), the teacher solved all 16 pairs unaided. It also solved all 16 with the product supplied, the earlier withdrawals summed, or both. The [one-unit change](ACTIVATIONS.md#does-supplying-the-product-or-summing-the-withdrawals-restore-the-balance) lets us check whether wrong answers still track the last withdrawal.
+
+The [next physical cut](ACTIVATIONS.md#can-the-weakest-token-guide-another-physical-cut) removes three groups of channels per layer. We will compare estimates based on the whole prefix with estimates from just the position predicting the weakest token and a random selection at the same size.
 
 The [longer search trial](INQUIRY.md#which-searches-did-half-high-lose-when-it-could-deliberate) exposed different errors in the two student sizes. The wider student often ran out of time. The compressed student repeatedly went straight to the archive when it needed a database record first.
 
