@@ -64,6 +64,12 @@ def keep_name(name, start):
         removed = start
     else:
         raise ValueError("Invalid layout")
+    return renumber(name, removed)
+
+
+def renumber(name, removed):
+    if name in ("token_embd.weight", "output_norm.weight"):
+        return name
     if not name.startswith("blk."):
         raise ValueError("Unexpected cut")
     _, index, suffix = name.split(".", 2)
@@ -76,6 +82,10 @@ def keep_name(name, start):
 
 
 def directory(q, start):
+    return directory_plan(q, lambda name: keep_name(name, start), t.DROP, PARAMETERS)
+
+
+def directory_plan(q, rename, drop, parameters):
     header = bytearray(q.data[: q.tensors[0].field.offset])
     if (
         q.alignment != 32
@@ -87,11 +97,11 @@ def directory(q, start):
     pos = f.offset + sum(a.nbytes for a in f.parts[: f.data[0]])
     if struct.unpack_from("<II", header, pos - 4) != (4, 26):
         raise ValueError("Wrong block count")
-    struct.pack_into("<I", header, pos, 26 - t.DROP)
+    struct.pack_into("<I", header, pos, 26 - drop)
     kept = {}
     offset = 0
     for x in q.tensors:
-        name = keep_name(x.name, start)
+        name = rename(x.name)
         if name is None:
             continue
         field = x.field
@@ -116,7 +126,10 @@ def directory(q, start):
         )
         kept[name] = x
         offset += x.n_bytes
-    if len(kept) != 146 or sum(int(x.n_elements) for x in kept.values()) != PARAMETERS:
+    if (
+        len(kept) != 236 - 9 * drop
+        or sum(int(x.n_elements) for x in kept.values()) != parameters
+    ):
         raise ValueError("Unexpected surviving tensors")
     struct.pack_into("<Q", header, 8, len(kept))
     header.extend(bytes(-len(header) % q.alignment))
@@ -130,7 +143,7 @@ def export(gg, q, plan, target, replacement, arm):
     return write_model(gg, q, plan, edits, path(arm))
 
 
-def write_model(gg, q, plan, edits, dest):
+def write_model(gg, q, plan, edits, dest, *, drop=t.DROP):
     import numpy as np
 
     header, kept, size = plan
@@ -157,7 +170,7 @@ def write_model(gg, q, plan, edits, dest):
     if (
         [x.name for x in check.tensors] != list(kept)
         or check.data_offset != len(header)
-        or check.fields["mistral3.block_count"].contents() != 26 - t.DROP
+        or check.fields["mistral3.block_count"].contents() != 26 - drop
         or bytes(check.data[: len(header)]) != header
     ):
         raise ValueError("Wrong output directory")

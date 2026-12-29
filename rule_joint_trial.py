@@ -1,0 +1,115 @@
+"""Measure full actions, reasoning and play after physical depth changes."""
+
+import math
+import sys
+
+import rule_bridge_general as b
+import rule_joint_fit as fit
+from binding_portable import checksum
+from skills_probe import digest
+from width_study import read
+
+c = b.c
+j = fit.j
+ROOT = fit.ROOT
+TASKS = ("direct", "fresh")
+
+
+def marker(arm, task):
+    if arm not in fit.ARMS or task not in TASKS:
+        raise ValueError("Unexpected deployment")
+    return ROOT / f"{arm}-{task}.json"
+
+
+def job(arm, task):
+    from campaign import Work
+
+    origin = b.job("matched", task)
+    return Work(
+        f"rule-joint-{task}-{arm}",
+        marker(arm, task),
+        (*origin.command[:-3], "rule_joint_trial.py", arm, task),
+        (fit.DONE, c.marker(b.RAW, task)),
+    )
+
+
+def config(arm, task, files):
+    marker(arm, task)
+    old = c.config(b.RAW, task)
+    return {
+        **old,
+        "model": files[arm]["sha256"],
+        "role": "joint-depth-" + arm,
+        "widths": [fit.WIDTH] * (26 - fit.ARMS[arm]),
+    }
+
+
+def original(task):
+    name = j.wide.MODEL
+    parent = read(j.DONE)["config"]["source"]
+    if task == "direct":
+        first, second = c.g.t, c.g
+        if (
+            read(first.marker(name, task))["spec"]["model"] != parent
+            or read(second.marker(name, task))["config"]["model"] != parent
+        ):
+            raise ValueError("Unexpected intact reference")
+        a, u = first.checked(name, task, keep_reading=True)
+        z, v = second.checked(name, task)
+        if u["buffers"] != v["buffers"]:
+            raise ValueError("Different intact allocation")
+        return {"first": a, "second": z}, (u["seconds"] + v["seconds"], u["buffers"])
+    doc = read(c.fresh.marker(name))
+    if doc["plan"]["model"] != parent:
+        raise ValueError("Different benchmark file")
+    result = c.fresh.checked(name)
+    return result, (result["seconds"], doc["buffers"])
+
+
+def checked(arm, task, files, file=None):
+    cfg = config(arm, task, files)
+    doc = read(marker(arm, task) if file is None else file)
+    if task == "direct":
+        if cfg != doc["config"] or digest(doc["data"]) != doc["digest"]:
+            raise ValueError("Bad tool record")
+        doc = doc["data"]
+        scores = c.score(doc, cfg)
+        elapsed = sum(doc[k]["seconds"] for k in ("first", "second"))
+    else:
+        scores = c.repeat.summary(doc, cfg, tasks=c.fresh.panel())
+        elapsed = scores["seconds"]
+    buffers = doc["buffers"]
+    if set(buffers) != {"model", "KV", "compute"} or not all(
+        0 < x < math.inf for x in (elapsed, *buffers.values())
+    ):
+        raise ValueError("Invalid runtime")
+    b.categories(task, scores)
+    return scores, (elapsed, buffers)
+
+
+def run(arm, task):
+    path = fit.path(arm)
+    files = fit.checked(arm)
+    cfg = config(arm, task, files)
+    dest = marker(arm, task)
+    tmp = dest.with_suffix(".partial.json")
+    if task == "direct":
+        c.tools(arm, task, cfg, output=tmp, model_path=path)
+    else:
+        tokens = c.fresh.validate(read(c.fresh.INPUTS))
+        c.live.run_plan(
+            tmp,
+            cfg,
+            model_path=path,
+            executable=c.m.runtime.SERVER,
+            panel_inputs=(*c.fresh.panel(), tokens),
+        )
+    if checksum(path) != cfg["model"] or cfg != config(arm, task, files):
+        raise ValueError("Model changed")
+    checked(arm, task, files, tmp)
+    tmp.replace(dest)
+    print("Verified", arm, task)
+
+
+if __name__ == "__main__":
+    run(*sys.argv[1:])

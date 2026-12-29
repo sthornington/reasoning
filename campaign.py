@@ -363,6 +363,9 @@ def order_followups(early_layouts, trimmed):
     import rule_gaps_transfer
     import rule_guidance
     import rule_invariant
+    import rule_joint
+    import rule_joint_replay
+    import rule_joint_trial
     import rule_keys
     import rule_match
     import rule_names
@@ -1838,11 +1841,17 @@ def order_followups(early_layouts, trimmed):
                                                     yield rule_gaps.job()
                                                     yield rule_depth_trial.distributed.job()
                                                     yield rule_gaps_transfer.job()
+                                                    yield rule_joint.job()
+                                                    yield rule_joint_trial.fit.job()
+                                                    for layout in rule_depth_trial.distributed.ARMS:
+                                                        yield rule_depth_trial.job(layout, "short")
+                                                    for layout in rule_joint_trial.fit.ARMS:
+                                                        yield rule_joint_trial.job(layout, "direct")
+                                                    yield rule_joint_replay.job()
                                                     for depth_arm in rule_depth_trial.ALL:
                                                         yield rule_depth_trial.job(depth_arm, "fresh")
-                                                        if depth_arm == "repair":
-                                                            for layout in rule_depth_trial.distributed.ARMS:
-                                                                yield rule_depth_trial.job(layout, "short")
+                                                    for layout in rule_joint_trial.fit.ARMS:
+                                                        yield rule_joint_trial.job(layout, "fresh")
                                                     for depth_model in rule_depth_patch.FILES:
                                                         yield rule_depth_patch.job(depth_model)
                                                     yield rule_depth_trial.mix.extra.job()

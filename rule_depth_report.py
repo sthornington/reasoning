@@ -381,6 +381,9 @@ def report():
     lines.extend(actions)
     lines.extend(comparisons)
     lines.extend(patches(files))
+    import rule_joint_report
+
+    lines.extend(rule_joint_report.report())
     return lines
 
 
