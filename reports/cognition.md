@@ -15871,14 +15871,15 @@ The new 144 questions use twelve groups of names. Invalid includes timeouts and 
 
 | Tokens | File | Right | Invalid | Pairs | Gain | Loss | 95% interval | Teacher kept | Teacher missed | Teacher gain | Teacher loss | Seconds | MiB |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 24 | Subtract three gate | 69 | 1 | 10 | 0 | 0 | +0 to +0 | – | – | – | – | 2.5 | 3,407.9 |
-| 24 | Double clue signal | 75 | 17 | 17 | 8 | 1 | +0 to +15 | – | – | – | – | 3.5 | 3,407.9 |
-| 24 | Paired contrast | 76 | 3 | 19 | 11 | 2 | +2 to +16 | – | – | – | – | 3.0 | 3,407.9 |
-| 24 | Paired mean | 62 | 0 | 4 | 1 | 7 | -11 to -1 | – | – | – | – | 2.4 | 3,407.9 |
-| 24 | Fit doubling | 79 | 0 | 20 | 10 | 0 | +4 to +17 | – | – | – | – | 2.4 | 3,407.9 |
-| 24 | Contrast without prefix protection | 75 | 7 | 17 | 10 | 3 | +2 to +12 | – | – | – | – | 2.9 | 3,407.9 |
-| 24 | Four fitted projections | 50 | 0 | 0 | 0 | 10 | -16 to -5 | – | – | – | – | 2.3 | 3,407.9 |
-| 24 | Intact | 52 | 0 | 1 | 1 | 10 | -15 to -4 | – | – | – | – | 2.6 | 3,689.8 |
+| 24 | Subtract three gate | 69 | 1 | 10 | 0 | 0 | +0 to +0 | 0 | 2 | 0 | 0 | 2.5 | 3,407.9 |
+| 24 | Double clue signal | 75 | 17 | 17 | 8 | 1 | +0 to +15 | 1 | 1 | 1 | 0 | 3.5 | 3,407.9 |
+| 24 | Paired contrast | 76 | 3 | 19 | 11 | 2 | +2 to +16 | 1 | 1 | 1 | 0 | 3.0 | 3,407.9 |
+| 24 | Paired mean | 62 | 0 | 4 | 1 | 7 | -11 to -1 | 0 | 2 | 0 | 0 | 2.4 | 3,407.9 |
+| 24 | Fit doubling | 79 | 0 | 20 | 10 | 0 | +4 to +17 | 1 | 1 | 1 | 0 | 2.4 | 3,407.9 |
+| 24 | Contrast without prefix protection | 75 | 7 | 17 | 10 | 3 | +2 to +12 | 1 | 1 | 1 | 0 | 2.9 | 3,407.9 |
+| 24 | Four fitted projections | 50 | 0 | 0 | 0 | 10 | -16 to -5 | 0 | 2 | 0 | 0 | 2.3 | 3,407.9 |
+| 24 | Intact | 52 | 0 | 1 | 1 | 10 | -15 to -4 | 0 | 2 | 0 | 0 | 2.6 | 3,689.8 |
+| 24 | 120B teacher | 61 | 0 | 2 | 2 | 10 | -15 to -1 | 2 | 0 | 2 | 0 | 16.1 | – |
 
 The paired contrast competes with each matched control on the same 72 pairs. The intervals describe the net gain over each file.
 
@@ -15909,10 +15910,10 @@ Each of the four panels has 144 questions in 72 pairs. The fourth panel was rese
 | Confirmation | Double | 73 | 7 | 0 | 14 | 1 | 2 |
 | Confirmation | First only | 81 | 0 | 0 | 17 | 1 | 2 |
 | Confirmation | Later only | 64 | 7 | 1 | 10 | 1 | 2 |
-| Fourth | Original | 70 | 0 | 0 | 10 | – | – |
-| Fourth | Double | 75 | 6 | 6 | 17 | – | – |
-| Fourth | First only | 84 | 0 | 0 | 22 | – | – |
-| Fourth | Later only | 64 | 5 | 4 | 9 | – | – |
+| Fourth | Original | 70 | 0 | 0 | 10 | 0 | 2 |
+| Fourth | Double | 75 | 6 | 6 | 17 | 1 | 1 |
+| Fourth | First only | 84 | 0 | 0 | 22 | 1 | 1 |
+| Fourth | Later only | 64 | 5 | 4 | 9 | 0 | 2 |
 
 Gains and losses for First only against each alternative count whole pairs. Intervals resample the twelve name groups per panel.
 

@@ -756,7 +756,9 @@ We have queued the [same schedules with both control edits](ACTIVATIONS.md#does-
 
 The 2.69B student still missed 31 teacher searches and eight teacher readings. It lost one teacher reading that the original got right. In that case the original gave a valid verdict and the edited first turn produced a malformed reply. Every schedule that opened with the edit made this error. We have no evidence yet that the search gain carries over to new domains or preserves reasoning.
 
-The original 2.69B file occupies 1,572,387,744 bytes. The alternate rows add 5,040 bytes, and the host structure holding both versions occupies 10,128 bytes. The run used 3,632.05 MiB of CUDA buffers. Across both catalogs, generation took 19.86 seconds with the first-turn edit and 10.81 seconds with original weights. The edited run made more calls. Row checks and changes took 1.97 milliseconds in total. These single measurements exclude loading and MCP wait time.
+**How large is the switchable model?** The 2.69B file and its patch together occupy 1,572,392,784 bytes. The 2.39B file and patch occupy 1,413,447,504 bytes. These numbers include a single 5,040-byte patch per model and exclude the runner, tokenizer and evidence services. We exported the alternate rows separately for all six edits. For each we reproduced the exact hash of the entire edited file by streaming only the original and those two rows. The original deployments stay intact. The extra bytes preserve both settings without another model in memory.
+
+The host structure holding both versions occupies 10,128 bytes. The 2.69B run used 3,632.05 MiB of CUDA buffers. Across both catalogs, generation took 19.86 seconds with the first-turn edit and 10.81 seconds with original weights. The edited run made more calls. Row checks and changes took 1.97 milliseconds in total. These single measurements exclude loading and MCP wait time.
 
 ### Did optimizing channel interactions help at the same size?
 
@@ -2020,7 +2022,7 @@ Every cell counts pairs out of 72 requiring two exact replies at 24 tokens each.
 
 Across the four panels, first-token amplification raised the total from 44 to 79 correct pairs out of 288, gaining 37 and losing two. Only the fourth panel was new. The three earlier panels influenced the choice of intervention.
 
-**How many of the teacher’s successes did we keep?** At the same 24-token limit the 120B teacher solved only eleven pairs across the first three panels. The original student solved three of those eleven and the timed student solved five, keeping the original three. On the third panel alone the timed student went from twelve to seventeen correct pairs while still solving only one of the teacher’s three. This is why the [longer comparison](ACTIVATIONS.md#does-first-token-amplification-survive-deliberation) gives each model 768 tokens.
+**How many of the teacher’s successes did we keep?** At the same 24-token limit the 120B teacher solved only thirteen pairs across the four panels. The original student solved three of those thirteen and the timed student solved six, keeping the original three. On the fourth panel the teacher solved two pairs. The student with the timed edit solved one of those two. On the third panel alone the timed student went from twelve to seventeen correct pairs while still solving only one of the teacher’s three. This is why the [longer comparison](ACTIVATIONS.md#does-first-token-amplification-survive-deliberation) gives each model 768 tokens.
 
 On other short prompts the timed student solved 29 of 48 logic questions, up from 25, and zero of 48 riddles. It matched ten of twelve reference verdicts and none of the 24 complete tool requests. Fifty of the new logic pairs still failed. The long-budget teacher comparisons are separate.
 

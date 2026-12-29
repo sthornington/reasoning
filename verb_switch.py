@@ -90,20 +90,15 @@ def config(n, method="matched"):
 
 
 def payload(cfg):
-    raw = bytearray()
-    for k, sha in zip(
-        keys(cfg["width"], cfg.get("control", "matched")), cfg["models"], strict=True
-    ):
-        path = c.m.path(k)
-        if path.stat().st_size != cfg["bytes"] or checksum(path) != sha:
-            raise ValueError("Wrong source")
-        with path.open("rb") as fp:
-            for token in cfg["rows"]:
-                fp.seek(TABLE + STRIDE * token)
-                raw.extend(fp.read(STRIDE))
-    if len(raw) != 4 * STRIDE:
-        raise ValueError("Missing row payload")
-    return bytes(raw)
+    import verb_payload
+
+    original, edited = [
+        c.m.path(k) for k in keys(cfg["width"], cfg.get("control", "matched"))
+    ]
+    patch = verb_payload.path(ROOT, cfg)
+    if patch.is_file():
+        return verb_payload.packet(original, patch.read_bytes(), cfg)
+    return verb_payload.export(ROOT, original, edited, cfg)
 
 
 def request(pair):
