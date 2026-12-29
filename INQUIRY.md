@@ -14,6 +14,8 @@ We found the same error in all 24 logic puzzle families across two panels. Swapp
 
 With [768 tokens for each model](INQUIRY.md#did-the-edit-still-help-with-768-tokens), the 120B teacher solved 69 instruction pairs, the starting 2.69B student solved six and the refit solved three. We rejected the refit for deployment.
 
+On a second panel, [only one direct success survived deliberation](INQUIRY.md#which-direct-logic-gains-survived-deliberation) again. The refit kept ten teacher pairs directly and four with room to reason.
+
 The [activation swaps](INQUIRY.md#why-did-opposite-clues-help-under-one-instruction) exposed the problem in four related weight edits. The [next experiment](ACTIVATIONS.md#can-a-signed-gate-remove-the-interference-under-three-true-statements) changes just the 24 instruction rows and reserves a third panel of puzzles for confirmation.
 
 Choosing two adapter layers by their response to changed premises solved 16 of 24 correction pairs. Reversing that ranking solved five. On the other 119 reasoning pairs the teacher solved, the two edits each kept 37. The original student still did better overall.
@@ -86,6 +88,7 @@ On the [first test](INQUIRY.md#can-we-choose-channels-before-the-first-damaging-
 
 | What changed | What repeated | What limits the result |
 |---|---|---|
+| [Logic at two budgets](INQUIRY.md#which-direct-logic-gains-survived-deliberation) | Refitting 24 channels helped direct answers on two panels, but only one teacher-solved pair in each stayed correct with deliberation. | The budgets also change generation policy. The panels use different names within the same task family. |
 | [Transferring a sparse weight edit](INQUIRY.md#can-we-move-a-search-skill-to-the-better-reasoning-file) | Correcting the direction of each physical update beat literal copying on short searches in both recipients. | Shared ancestry and catalogs. The advantage over literal copying was uncertain for one recipient. Reading fell relative to literal copying in both. |
 | [Tool protection at two ranks](INQUIRY.md#does-halving-the-adapter-preserve-the-same-skills) | The projected update had a smaller response than its reflection at every measured layer and tool position group in all three students. | Rank four lost at least one previously correct logic answer on each student. The 8B baseline had no successful searches to protect. |
 | [Which channels can compensate for each other](INQUIRY.md#does-changing-the-width-change-the-ranking-result) | Accounting for interactions reduced squared calibration error by 13.00% at 2.39B and 10.92% at 2.69B. | Fresh reasoning improved by seven teacher pairs at 2.39B. At 2.69B joint selection gained six and lost six. The wider edit lost two previous teacher searches. |
@@ -1599,6 +1602,21 @@ The 120B teacher solved five pairs under both policies and **64 more with delibe
 Both students returned a final reply to every question. The [stopping records](reports/cognition.md#did-longer-answers-preserve-the-same-teacher-decisions) show that 137 starting replies and 143 edited replies used the full 741-token work allowance. The controller then supplied the answer boundary, reserving up to 24 tokens. The starting file named a valid candidate 139 times and the refit did so 128 times. Each student allocated 3,407.9 MiB in server buffers. Timings exclude loading.
 
 The teacher used its own stopping policy. We matched the total allowance, so we can measure the gap under these policies. The edited file changes every generated step, including the tokens the model uses to reason. The [crossed replay](ACTIVATIONS.md#does-the-final-layer-edit-damage-the-work-or-the-answer) holds the work fixed while switching which file produces the answer. A second comparison holds the answering file fixed while changing who generated the work.
+
+### Which direct logic gains survived deliberation?
+
+**On each of two panels, just one teacher-solved pair stayed correct at both budgets after the refit.** We tracked the [same rule reversals](reports/cognition.md#does-deliberation-recover-the-rule-switch-on-the-same-problems) within each 2.69B file. Each pair uses identical clues and asks for the name satisfying one true statement or three. Each panel contains twelve problems, each expressed six ways. The panels use different groups of names.
+
+| Panel | File | Teacher solved /72 | Kept at 24 | Kept at 768 | Both | Lost at 768 | Gained at 768 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Structure | Starting | 69 | 1 | 6 | 0 | 1 | 6 |
+| Structure | Refit | 69 | 12 | 3 | 1 | 11 | 2 |
+| Rewrites | Starting | 59 | 1 | 3 | 0 | 1 | 3 |
+| Rewrites | Refit | 59 | 10 | 4 | 1 | 9 | 3 |
+
+The 120B reference used 768 tokens. The 24-token student answered directly and the 768-token student could deliberate. Of the 20 paired successes the refit lost when switching policies, ten repeated the same name for both instructions, one reversed the answers, six gave other incorrect combinations of valid names and three had an invalid or missing answer. On Rewrites all nine losses contained two valid names. Simply enforcing valid output could not recover these losses.
+
+The [crossed test](ACTIVATIONS.md#does-the-final-layer-edit-damage-the-work-or-the-answer) uses each model to generate the work and lets each version answer from that same work. It checks whether the edit damages the intermediate reasoning, the use of that reasoning at answer time or both. We will keep those interventions separate from stand-alone scores.
 
 ### Did more consistent clue weights improve reasoning?
 

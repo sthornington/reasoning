@@ -15426,7 +15426,9 @@ These twelve problems use name groups absent from the original panels. The first
 | 24 | Tie reversed clues | 49 | 13 | 27 | 2 | 1 | 12 | 0 | 0 | 2 | 0 | 0 |
 | 24 | Intact | 51 | 24 | 36 | 0 | 0 | 13 | 0 | 0 | 2 | 0 | 0 |
 | 24 | 120B teacher | 58 | 32 | 37 | 3 | 2 | 12 | 0 | 0 | 2 | 0 | 0 |
-| 768 | 120B teacher | 127 | – | – | 59 | – | – | 23 | – | – | 16 | 5 |
+| 768 | Four fitted projections | 52 | 32 | 25 | 3 | 3 | 7 | 0 | 0 | 1 | 0 | 0 |
+| 768 | Refit both factors | 45 | 0 | 0 | 7 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 768 | 120B teacher | 127 | 91 | 9 | 59 | 55 | 3 | 23 | 23 | 1 | 16 | 5 |
 
 Which pairs did the teacher solve only with more time? Group each pair by the teacher’s two observed outcomes, then count how many pairs each model solved in each group. Match the exact problem, clue form and polarity. The two teacher runs also differ in deliberation policy. The groups describe these runs and reuse the same twelve problems.
 
@@ -15439,6 +15441,8 @@ Which pairs did the teacher solve only with more time? Group each pair by the te
 | 24 | Tie reversed clues | 2 | 1 | 1 | 0 | 0 | 57 |
 | 24 | Intact | 0 | 0 | 0 | 0 | 0 | 59 |
 | 24 | 120B teacher | 3 | 3 | 0 | 0 | 0 | 56 |
+| 768 | Four fitted projections | 3 | 0 | 3 | 0 | 0 | 56 |
+| 768 | Refit both factors | 7 | 0 | 4 | 0 | 3 | 55 |
 | 768 | 120B teacher | 59 | 3 | 56 | 0 | 0 | 0 |
 
 Compare each new edit directly with the previous combined refit on the same questions. Each group of four columns gives the previous count, new count, individual gains and individual losses. A set requires both instructions under both clue polarities.
@@ -15466,6 +15470,8 @@ Half the partial and reordered questions require the least-mentioned name and ha
 | 24 | Tie reversed clues | 12 | 15 | 18 | 12 | 0 | 2.4 | 3,407.9 |
 | 24 | Intact | 16 | 16 | 15 | 16 | 0 | 2.6 | 3,689.8 |
 | 24 | 120B teacher | 20 | 12 | 19 | 16 | 0 | 14.5 | – |
+| 768 | Four fitted projections | 22 | 10 | 11 | 18 | 0 | 156.7 | 3,407.9 |
+| 768 | Refit both factors | 20 | 2 | 13 | 8 | 0 | 150.0 | 3,407.9 |
 | 768 | 120B teacher | 38 | 0 | 42 | 0 | 17 | 813.7 | – |
 
 Shared answers refer to the teacher at the indicated budget. Extra counts student successes outside the teacher’s correct answers. Gains and losses are relative to the previous combined refit.
@@ -15508,6 +15514,45 @@ Shared answers refer to the teacher at the indicated budget. Extra counts studen
 | 768 | 24 | Intact | Original | 47 | 20 | 27 | 0 | 23 | 0 | 11 | 0 | 7 | 12 |
 | 768 | 24 | Intact | Partial | 41 | 15 | 26 | 3 | 19 | 0 | 7 | 0 | 7 | 10 |
 | 768 | 24 | Intact | Reordered | 39 | 10 | 29 | 3 | 17 | 0 | 5 | 0 | 7 | 9 |
+| 768 | 768 | Four fitted projections | Original | 47 | 19 | 28 | 0 | 23 | 0 | 11 | 0 | 15 | 8 |
+| 768 | 768 | Four fitted projections | Partial | 41 | 18 | 23 | 1 | 19 | 3 | 7 | 0 | 11 | 3 |
+| 768 | 768 | Four fitted projections | Reordered | 39 | 10 | 29 | 4 | 17 | 0 | 5 | 0 | 4 | 8 |
+| 768 | 768 | Refit both factors | Original | 47 | 12 | 35 | 0 | 23 | 1 | 11 | 0 | 0 | 0 |
+| 768 | 768 | Refit both factors | Partial | 41 | 10 | 31 | 2 | 19 | 0 | 7 | 0 | 0 | 0 |
+| 768 | 768 | Refit both factors | Reordered | 39 | 14 | 25 | 7 | 17 | 3 | 5 | 0 | 0 | 0 |
+
+### Does deliberation recover the rule switch on the same problems?
+
+Restrict each panel to pairs the 120B teacher solved at 768 tokens. Only the requested number of true statements changes between the two questions. One, Three and Neutral count giving the same name twice, classified by which rule it satisfies. Reversed means both correct names in the wrong order. Changed covers all remaining distinct valid answers. Invalid includes an unfinished answer or a reply outside the four names. Every eligible pair enters exactly one category.
+
+| Panel | File | Tokens | Teacher pairs | Right | One | Three | Neutral | Reversed | Changed | Invalid |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Structure | Starting | 24 | 69 | 1 | 4 | 54 | 10 | 0 | 0 | 0 |
+| Structure | Starting | 768 | 69 | 6 | 0 | 34 | 10 | 0 | 16 | 3 |
+| Structure | Refit | 24 | 69 | 12 | 0 | 6 | 10 | 1 | 40 | 0 |
+| Structure | Refit | 768 | 69 | 3 | 1 | 18 | 6 | 3 | 29 | 9 |
+| Rewrites | Starting | 24 | 59 | 1 | 4 | 36 | 13 | 0 | 4 | 1 |
+| Rewrites | Starting | 768 | 59 | 3 | 2 | 21 | 4 | 0 | 20 | 9 |
+| Rewrites | Refit | 24 | 59 | 10 | 6 | 1 | 11 | 1 | 29 | 1 |
+| Rewrites | Refit | 768 | 59 | 4 | 3 | 6 | 8 | 1 | 25 | 12 |
+
+Each student uses the same file in both rows. The comparison changes both the token limit and whether the model can deliberate. The following counts follow individual teacher successes. Related pairs share twelve underlying problems per panel.
+
+| Panel | File | Teacher pairs | Both budgets | Only 24 | Only 768 |
+|---|---|---:|---:|---:|---:|
+| Structure | Starting | 69 | 0 | 1 | 6 |
+| Structure | Refit | 69 | 1 | 11 | 2 |
+| Rewrites | Starting | 59 | 0 | 1 | 3 |
+| Rewrites | Refit | 59 | 1 | 9 | 3 |
+
+For the pairs solved only at 24 tokens, how did the answer fail at 768? The categories use the same definitions as above.
+
+| Panel | File | Lost | One | Three | Neutral | Reversed | Changed | Invalid |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Structure | Starting | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| Structure | Refit | 11 | 0 | 3 | 1 | 0 | 4 | 3 |
+| Rewrites | Starting | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| Rewrites | Refit | 9 | 2 | 2 | 2 | 1 | 2 | 0 |
 
 ### Do the reduced adapters preserve the interaction on other prompts?
 
