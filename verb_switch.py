@@ -22,22 +22,22 @@ STRIDE = 2520
 MODES = {"00": "Original", "11": "Matched", "10": "First turn", "01": "Later turns"}
 
 
-def marker(n):
-    if n not in r.vote.slots.SIZES:
+def marker(n, method="matched"):
+    if n not in r.vote.slots.SIZES or method not in r.METHODS:
         raise ValueError("Unexpected width")
-    return ROOT / f"{n}.json"
+    return ROOT / (f"{n}.json" if method == "matched" else f"{n}-{method}.json")
 
 
-def keys(n):
-    return r.vote.sources(n)[0], r.key(n, "matched")
+def keys(n, method="matched"):
+    return r.vote.sources(n)[0], r.key(n, method)
 
 
-def job(n):
+def job(n, method="matched"):
     from campaign import Work
 
     return Work(
-        f"verb-switch-{n}",
-        marker(n),
+        f"verb-switch-{n}" + ("" if method == "matched" else "-" + method),
+        marker(n, method),
         (
             "flock",
             ".local/gpu.lock",
@@ -46,13 +46,14 @@ def job(n):
             "memory_watch.py",
             "verb_switch.py",
             str(n),
+            *(() if method == "matched" else (method,)),
         ),
-        (t.DONE, r.marker(n), *(c.marker(k, "direct") for k in keys(n))),
+        (t.DONE, r.marker(n), *(c.marker(k, "direct") for k in keys(n, method))),
     )
 
 
-def config(n):
-    plans = [c.config(k, "direct") for k in keys(n)]
+def config(n, method="matched"):
+    plans = [c.config(k, "direct") for k in keys(n, method)]
     if (
         set(plans[0]) != set(plans[1])
         or any(
@@ -63,14 +64,15 @@ def config(n):
         raise ValueError("Unmatched deployment conditions")
     return {
         "width": n,
+        **({} if method == "matched" else {"control": method}),
         "budget": 24,
         "batch": 12,
         "modes": list(MODES),
         "version": 1,
         "prompts": digest(plans),
         "models": [v["model"] for v in plans],
-        "bytes": r.checked(n)["files"][keys(n)[1]]["bytes"],
-        "parameters": r.checked(n)["files"][keys(n)[1]]["parameters"],
+        "bytes": r.checked(n)["files"][keys(n, method)[1]]["bytes"],
+        "parameters": r.checked(n)["files"][keys(n, method)[1]]["parameters"],
         "rows": r.SELECT,
         "offset": TABLE,
         "stride": STRIDE,
@@ -89,7 +91,9 @@ def config(n):
 
 def payload(cfg):
     raw = bytearray()
-    for k, sha in zip(keys(cfg["width"]), cfg["models"], strict=True):
+    for k, sha in zip(
+        keys(cfg["width"], cfg.get("control", "matched")), cfg["models"], strict=True
+    ):
         path = c.m.path(k)
         if path.stat().st_size != cfg["bytes"] or checksum(path) != sha:
             raise ValueError("Wrong source")
@@ -229,23 +233,23 @@ def validate(data):
     return scores
 
 
-def checked(n):
-    doc = read(marker(n))
-    if config(n) != doc["config"] or digest(doc["data"]) != doc["digest"]:
+def checked(n, method="matched"):
+    doc = read(marker(n, method))
+    if config(n, method) != doc["config"] or digest(doc["data"]) != doc["digest"]:
         raise ValueError("Changed command timing")
     return validate(doc["data"]), doc["data"]
 
 
-def run(n):
-    cfg = config(n)
+def run(n, method="matched"):
+    cfg = config(n, method)
     patch = payload(cfg)
     t.build(CPP, EXE)
-    file = marker(n)
+    file = marker(n, method)
     log = file.with_suffix(".log")
     with (
         log.open("wb") as fp,
         subprocess.Popen(
-            [str(EXE), str(c.m.path(keys(n)[0]))],
+            [str(EXE), str(c.m.path(keys(n, method)[0]))],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=fp,
@@ -267,14 +271,14 @@ def run(n):
         "buffers": c.g.e.buffers(log.read_text(errors="replace")),
     }
     scores = validate(data)
-    if config(n) != cfg or payload(cfg) != patch:
+    if config(n, method) != cfg or payload(cfg) != patch:
         raise ValueError("Changed model or control")
     write(file, {"config": cfg, "data": data, "digest": digest(data)})
-    checked(n)
+    checked(n, method)
     print(n, {k: list(map(len, v)) for k, v in scores.items()})
 
 
 if __name__ == "__main__":
     import sys
 
-    run(int(sys.argv[1]))
+    run(int(sys.argv[1]), *sys.argv[2:])

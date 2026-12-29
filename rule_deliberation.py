@@ -187,8 +187,7 @@ def checked(panel):
     return doc["data"]
 
 
-def run(panel):
-    cfg, examples = config(panel)
+def execute(cfg, examples, log):
     path = t.m.t.path(t.m.BASE)
     if checksum(path) != cfg["model"]:
         raise ValueError("Wrong starting model")
@@ -197,7 +196,6 @@ def run(panel):
     text += "".join(
         str(len(p)) + " " + " ".join(map(str, p)) + "\n" for p, _ in examples
     )
-    log = ROOT / (panel + ".log")
     with log.open("wb") as fp:
         proc = subprocess.run(
             [str(EXE), str(path)],
@@ -209,7 +207,15 @@ def run(panel):
     data = parse(proc.stdout.decode("ascii"), examples)
     data["buffers"] = budgets(log.read_text(errors="replace"), t.m.BASE, adapter=False)
     validate(data)
-    if checksum(path) != cfg["model"] or config(panel)[0] != cfg:
+    if checksum(path) != cfg["model"]:
+        raise ValueError("Runtime file changed")
+    return data
+
+
+def run(panel):
+    cfg, examples = config(panel)
+    data = execute(cfg, examples, ROOT / (panel + ".log"))
+    if config(panel)[0] != cfg:
         raise ValueError("Runtime inputs changed")
     write(marker(panel), {"config": cfg, "data": data, "digest": digest(data)})
     checked(panel)

@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Changing two rows only on the first turn raised the 2.69B student from 10 to 23 complete searches out of 192. It kept all nine of its earlier teacher-solved searches and added seven. It still missed 31 of the teacher’s 47 successes and lost one reading. The same method completed no searches at 2.39B.
+
+The [one-model search test](INQUIRY.md#does-restoring-two-rows-after-the-first-turn-help) compares opening and follow-up decisions separately. The [logic test](INQUIRY.md#how-much-does-the-teacher-gain-from-time-to-think) has a much larger remaining gap.
+
 The 120B teacher solved 56 of 72 logic pairs with time to think. The 2.69B student solved two and retained only one of the teacher’s successes. Amplifying 24 channels at the first answer token exchanged one success for another. The short-answer benefit disappeared.
 
 The [matched calculation test](INQUIRY.md#how-much-does-the-teacher-gain-from-time-to-think) compares different ways of answering after identical work. The student exhausted its work allowance on 143 of 144 questions.
@@ -720,6 +724,8 @@ On twelve separate questions we tested whether the correct first token beat ever
 | Sorted 2.39B | 0 | 0 | 0 |
 | Matched 2.39B | 3 | 0 | 0 |
 
+The pooled controls completed eight database commands at 2.69B and one at 2.39B. Neither completed a web command. Neither reversed control completed any request. The advantage on full pairs appeared at 2.69B only.
+
 We also [supplied the first token or the whole verb](reports/cognition.md#can-the-student-finish-a-request-after-the-verb) to the original files. Both interventions produced twelve correct database calls and three correct web calls at 2.69B. Neither produced any exact command at 2.39B. The signed logic model at 2.69B showed the same pattern as the sorted model. These trials ran one request at a time after concurrent attempts failed to reproduce the original tokens. The two sorted files have different retained channels as well as different sizes.
 
 | Independent MCP trials | Right first request /192 | Finished searches /192 | Teacher searches kept /47 | Teacher readings kept /33 |
@@ -730,6 +736,27 @@ We also [supplied the first token or the whole verb](reports/cognition.md#can-th
 | Matched 2.39B | 0 | 0 | 0 | 25 |
 
 The matched 2.69B file gained two teacher searches and lost seven. On 27 searches it retrieved all required evidence and asked again. These extra calls account for most failures after a correct start. The [turn experiment](ACTIVATIONS.md#does-restoring-the-old-rows-after-one-turn-prevent-repeated-searches) restores the original two rows after the first turn, including on cases where a second call is necessary.
+
+### Does restoring two rows after the first turn help?
+
+**Yes, on the two familiar search catalogs at 2.69B.** We loaded the sorted file and tried four schedules in a [single llama.cpp process](reports/cognition.md#does-switching-off-the-request-edit-prevent-unnecessary-lookups). The schedule sees the turn number alone. Every question gets up to three turns, with 24 tokens per turn. The 120B teacher solved 47 searches and 33 reading controls at this budget.
+
+| 2.69B schedule | Right first request /192 | Extra call after obtaining evidence | Finished searches /192 | Teacher searches kept /47 | Teacher readings kept /33 |
+|---|---:|---:|---:|---:|---:|
+| Original | 15 | 0 | 10 | 9 | 26 |
+| Edited throughout | 42 | 27 | 6 | 5 | 25 |
+| Edited on first turn only | 42 | 4 | 23 | 16 | 25 |
+| Edited after first turn only | 15 | 12 | 3 | 3 | 26 |
+
+The two schedules using the edit at the start generated identical opening replies, token for token. Restoring the original after the first turn cut extra calls from 27 to four. The 42 correct starts then led to 23 complete searches, fourteen wrong answers, four extra requests and one invalid reply. This isolates the effect of changing the follow-up turns. The independent server in the previous table differs slightly because the runtime and batching changed.
+
+**How repeatable is the gain?** Against Original the first-turn schedule gained thirteen searches and lost none. Seven gains were on teacher successes, covering six target months. The exploratory 95% interval for that net change was +3 to +12 teacher searches, resampling the twelve months. Six of those seven came from the second catalog. Both catalogs have informed earlier experiments. The 2.39B student failed all 192 searches with every schedule.
+
+We have queued the [same schedules with both control edits](ACTIVATIONS.md#does-the-first-turn-benefit-require-the-evidence-contrast) to check how much the choice of training target contributed.
+
+The 2.69B student still missed 31 teacher searches and eight teacher readings. It lost one teacher reading that the original got right. In that case the original gave a valid verdict and the edited first turn produced a malformed reply. Every schedule that opened with the edit made this error. We have no evidence yet that the search gain carries over to new domains or preserves reasoning.
+
+The original 2.69B file occupies 1,572,387,744 bytes. The alternate rows add 5,040 bytes, and the host structure holding both versions occupies 10,128 bytes. The run used 3,632.05 MiB of CUDA buffers. Across both catalogs, generation took 19.86 seconds with the first-turn edit and 10.81 seconds with original weights. The edited run made more calls. Row checks and changes took 1.97 milliseconds in total. These single measurements exclude loading and MCP wait time.
 
 ### Did optimizing channel interactions help at the same size?
 
@@ -2023,6 +2050,25 @@ All 393 finished replies at the longer limit were correct. Timeouts count as fai
 First only gained one pair and lost one against the original. The interval for its net change was −3 to +3 pairs, resampling groups of names. The student reached the 741-token work limit on 143 questions. Only one reply closed its own work, and that answer was wrong. The original and First only both finished every answer within budget. A finished answer could still be wrong.
 
 The student with First only solved 17 pairs under the direct template. With the longer template it lost sixteen of those and picked up one new pair. The [duration test](ACTIVATIONS.md#where-does-extra-work-start-to-cost-correct-answers) separates the change in system instruction from the amount of generated work.
+
+### Did the longer instruction or the extra work hurt?
+
+**The largest drop appeared before any calculation.** On the third panel the [prefix comparison](reports/cognition.md#when-does-the-same-work-prefix-start-to-hurt) kept the answer allowance at 24 tokens. With the brief instruction and no work, first-token amplification solved seventeen pairs. Adding the model’s standard guidance without any calculation reduced that to four. Both inputs ended with the same answer boundary. The guidance adds 121 tokens, changes the instructions and includes special delimiters. This experiment cannot distinguish those factors.
+
+| Third panel | Original /72 | First only /72 | First only with work from opposite instruction /72 |
+|---|---:|---:|---:|
+| Brief instruction, no work | 12 | 17 | – |
+| Extended instruction, no work | 2 | 4 | – |
+| Extended, 4 tokens of work | 4 | 5 | 5 |
+| Extended, 16 tokens | 1 | 1 | 2 |
+| Extended, 64 tokens | 4 | 5 | 2 |
+| Extended, 128 tokens | 4 | 3 | 1 |
+
+Every draft reached 128 tokens. The shorter trials used prefixes of the same draft. Opposite borrows work from the paired question and serves only as a control. At the two longest prefixes, using the student’s own work did better than borrowing the opposite work. Scores remained low and did not change consistently with length.
+
+**Shortening the instruction alone was insufficient at 768 tokens.** In the [same long runner](reports/cognition.md#does-a-shorter-instruction-preserve-more-reasoning-at-768-tokens) the brief instruction led to 142 premature stops and two work limits. The extended instruction led to one voluntary closure and 143 limits. Both solved two pairs with first-token amplification, with no solved pair shared between instructions. The brief version solved two of the teacher’s 56 and missed 54. Across all prompts it used 2,976 generated or reserved tokens versus 106,884 with the extended instruction.
+
+We [checked the 142 early stops](reports/cognition.md#did-a-complete-answer-appear-before-the-premature-stop) without changing the original scores. Thirty gave exactly the correct answer, 41 gave the answer under the opposite instruction and 71 gave neither. Accepting early stops as final replies would have reduced complete pairs from two to zero.
 
 ### When does the student stop looking for evidence?
 

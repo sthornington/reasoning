@@ -57,3 +57,18 @@ class SwitchTest(unittest.TestCase):
                 self.assertIn(s.c.marker(key, "direct"), task.requires)
                 (direct,) = s.c.jobs("direct", [key])
                 self.assertLess(jobs.index(direct), jobs.index(task))
+
+    def test_controls_reuse_the_original_file_and_distinct_reloaded_edits(self):
+        jobs = list(campaign.plan())
+        for n in s.r.vote.slots.SIZES:
+            original = s.job(n)
+            for arm in ("pooled", "reversed"):
+                control = s.job(n, arm)
+                self.assertNotEqual(control.marker, original.marker)
+                self.assertEqual(control.command[-1], arm)
+                self.assertEqual(jobs.count(control), 1)
+                self.assertEqual(s.keys(n)[0], s.keys(n, arm)[0])
+                self.assertIn(s.c.marker(s.r.key(n, arm), "direct"), control.requires)
+                self.assertNotIn(
+                    s.c.marker(s.r.key(n, "matched"), "direct"), control.requires
+                )

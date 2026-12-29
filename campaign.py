@@ -255,6 +255,7 @@ def order_followups(early_layouts, trimmed):
     import digit_unaided
     import display_trial as display
     import down_lora
+    import early_reply
     import evidence_gain
     import evidence_live
     import evidence_match
@@ -328,6 +329,7 @@ def order_followups(early_layouts, trimmed):
     import restore_web
     import rule_baseline
     import rule_blend
+    import rule_brief
     import rule_center
     import rule_choice
     import rule_confirm
@@ -1676,14 +1678,22 @@ def order_followups(early_layouts, trimmed):
                                                     yield rule_duration.job("Confirmation")
                                                     for n in channel_slots.SIZES:
                                                         yield verb_switch.job(n)
+                                                    yield rule_brief.job("Confirmation")
+                                                    yield early_reply.job("Confirmation")
                                                     for method in ("pooled", "reversed"):
                                                         for n in channel_slots.SIZES:
                                                             control = [verb_rows.key(n, method)]
                                                             yield from capacity_live.jobs("direct", control)
                                                             yield from capacity_starts.jobs(control)
                                                     yield rule_quartet.job("teacher", 768)
+                                                    for method in ("pooled", "reversed"):
+                                                        yield verb_switch.job(24, method)
                                                     yield rule_deliberation.job("Fourth")
                                                     yield rule_duration.job("Fourth")
+                                                    yield rule_brief.job("Fourth")
+                                                    yield early_reply.job("Fourth")
+                                                    for method in ("pooled", "reversed"):
+                                                        yield verb_switch.job(19, method)
                                                     yield rule_deliberation.job("Replication")
                                                     yield rule_deliberation.job("Development")
                                                     for name in rule_confirm.FILES[:-1]:
