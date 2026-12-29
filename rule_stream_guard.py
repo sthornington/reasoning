@@ -147,9 +147,9 @@ def parse(text, examples, arms=ARMS):
     return {"scores": out, "read": elapsed}
 
 
-def validate(data, reference):
+def validate(data, reference, arms=ARMS):
     if (
-        set(data["scores"]) != set(ARMS)
+        set(data["scores"]) != set(arms)
         or not 0 < data["read"] <= data["seconds"] < math.inf
         or set(data["buffers"]) != {"model", "compute", "KV"}
         or not all(0 < x < math.inf for x in data["buffers"].values())

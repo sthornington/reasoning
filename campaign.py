@@ -347,6 +347,7 @@ def order_followups(early_layouts, trimmed):
     import rule_covary_trial
     import rule_cross
     import rule_deliberation
+    import rule_depth_trial
     import rule_direct
     import rule_duration
     import rule_end
@@ -1823,6 +1824,15 @@ def order_followups(early_layouts, trimmed):
                                                     for sixth_file in (*rule_sixth.SWAP, "teacher"):
                                                         yield rule_sixth.job(sixth_file)
                                                     yield rule_seventh.job("teacher")
+                                                    yield rule_depth_trial.fit.t.job()
+                                                    yield rule_depth_trial.fit.job()
+                                                    for depth_task in ("short", "tools"):
+                                                        for depth_arm in rule_depth_trial.fit.ARMS:
+                                                            yield rule_depth_trial.job(depth_arm, depth_task)
+                                                    for transfer_file in (rule_compose.BOTH, "project"):
+                                                        yield rule_tool_general.job(transfer_file, "fresh")
+                                                    for depth_arm in rule_depth_trial.fit.ARMS:
+                                                        yield rule_depth_trial.job(depth_arm, "fresh")
                                                     yield rule_clue_fit.job()
                                                     for clue_task in ("Fifth","tools","logic"):
                                                         for clue_file in rule_clue_fit.METHODS:
@@ -1837,7 +1847,7 @@ def order_followups(early_layouts, trimmed):
                                                         yield rule_compose_trial.job(long_method, "Fifth")
                                                     for transfer_panel, transfer_files in rule_tool_general.FILES.items():
                                                         for transfer_file in transfer_files:
-                                                            if transfer_panel != "season" or transfer_file not in rule_tool_general.PRIMARY:
+                                                            if (transfer_panel != "season" or transfer_file not in rule_tool_general.PRIMARY) and (transfer_panel != "fresh" or transfer_file not in (rule_compose.BOTH, "project")):
                                                                 yield rule_tool_general.job(transfer_file, transfer_panel)
                                                     for method in rule_bridge_trial.FILES[3:]:
                                                         yield rule_bridge_trial.job(method)

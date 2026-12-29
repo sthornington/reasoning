@@ -221,6 +221,7 @@ def report():
     import rule_compose_report
     import rule_confirm
     import rule_covary_report
+    import rule_depth_report
     import rule_end
     import rule_fifth_report
     import rule_persistence
@@ -291,6 +292,7 @@ def report():
         *rule_covary_report.report(),
         *rule_stream_report.report(),
         *rule_stream_report.immediate(),
+        *rule_depth_report.report(),
         *rule_stage.report(),
         *rule_pool.report(),
     ]
