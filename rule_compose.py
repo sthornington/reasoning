@@ -1,6 +1,9 @@
 """Combine two independently tested, disjoint tensor changes without refitting."""
 
 import shutil
+from contextlib import contextmanager
+from contextvars import ContextVar
+from copy import deepcopy
 
 import evidence_gain as e
 import rule_bridge as b
@@ -22,6 +25,7 @@ PATHS = {
 }
 GATE = tuple(b.t.b.f.o.names(b.p.LAYER))
 SEARCH = (e.NAME, *(b.t.b.f.o.names(i)[2] for i in (3, 5, 12, 16, 18, 20, 24)))
+_sources = ContextVar("composition_sources", default=None)
 
 
 def job():
@@ -32,7 +36,32 @@ def job():
     )
 
 
+@contextmanager
+def source_snapshot():
+    """Share the common ancestors within a report and recheck them on exit."""
+    if _sources.get() is not None:
+        yield
+        return
+    state = {}
+    token = _sources.set(state)
+    try:
+        yield
+        if state and verified_sources() != state:
+            raise ValueError("Composition sources changed during report")
+    finally:
+        _sources.reset(token)
+
+
 def config():
+    state = _sources.get()
+    if state is None:
+        return verified_sources()
+    if not state:
+        state.update(verified_sources())
+    return deepcopy(state)
+
+
+def verified_sources():
     fit = b.checked()
     meta = read(b.DONE)["config"]
     tool = e.checked()["files"][e.COMMON]

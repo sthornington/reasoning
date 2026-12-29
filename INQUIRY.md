@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Changing 2,654 three-bit values in a 2.39B model added four complete searches and four readings. All previously solved logic pairs survived, but one individual answer was lost. The model still missed 39 of the teacher’s 47 successful searches.
+
+[Did the logic survive the repair?](INQUIRY.md#did-the-logic-survive-the-repair) · [What changed during search?](INQUIRY.md#did-the-projected-edit-recover-complete-searches)
+
 With 768 tokens the 120B teacher solved 59 of 72 new logic pairs. Our 2.69B student kept four of those successes before the gate edit and seven afterward. Only one of the original four survived. The net gain is inconclusive.
 
 [Which answers survived with time to think?](INQUIRY.md#which-short-answer-gains-survived-calculation)
@@ -6069,3 +6073,58 @@ In [the first changed actions](reports/cognition.md#which-decision-first-went-wr
 We used the final normalization and vocabulary weights to estimate how each of the 24 channels contributes to four possible opening tokens. We changed 2,654 values in the last feed-forward output by a single quantization step each, preserving the other columns and all scales exactly. The control reverses each change at the same positions. Each deployment still occupies 1,413,442,464 bytes.
 
 The [weight measurements](reports/cognition.md#can-individual-three-bit-changes-isolate-the-logic-channels) show a 55% reduction in the root mean square contribution to the web minus database score gap per unit activation. The largest change to a name contribution was about 0.0030. The actual effect depends on which channels activate on a given question and what else competes for the next token.
+
+### Did the input gate suppress both tool catalogs?
+
+The [input-gate fit](reports/cognition.md#can-a-gate-recover-search-without-losing-logic) reduced the root mean square of the signed gate response by 75% on its 72 training decisions. The effect was smaller on the first test catalog and reversed on the second. Test catalog measurements cover the first prompt only. Training also includes prompts after a tool call.
+
+| Positions | Original response | Quiet | Quiet change | Opposite |
+|---|---:|---:|---:|---:|
+| Tool training | 0.477 | 0.118 | −75% | 0.920 |
+| Catalog A | 0.719 | 0.573 | −20% | 0.969 |
+| Catalog B | 0.537 | 0.564 | +5% | 0.649 |
+| Fifth logic panel | 0.776 | 0.788 | +2% | 0.815 |
+
+The fifth logic panel had nearly unchanged response magnitude under Quiet. A similar magnitude can hide different responses on individual puzzles. We count gains and losses on the actual answers separately.
+
+### Did the projected edit recover complete searches?
+
+**The three-bit edit kept all 35 successes of the combined file on the two catalogs.** It added four complete searches and four readings across seven topics. All four added searches required both a database and a web request. Only one of the four was a teacher success. The earlier search-only file still kept more teacher successes.
+
+| Static 2.39B file | Searches /192 | Gained | Lost | Teacher searches kept /47 | Readings /48 | Gained | Lost | Teacher readings kept /33 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Combined | 18 | 0 | 0 | 7 | 17 | 0 | 0 | 12 |
+| Quiet input gate | 21 | 3 | 0 | 8 | 17 | 1 | 1 | 13 |
+| Opposite input gate | 12 | 1 | 7 | 6 | 17 | 2 | 2 | 13 |
+| Projected outputs | 22 | 4 | 0 | 8 | 21 | 4 | 0 | 15 |
+| Opposite outputs | 18 | 2 | 2 | 7 | 16 | 1 | 2 | 13 |
+
+Gains and losses compare with Combined. Of the nine searches and five readings lost during composition, Project recovered three searches and four readings. The other search gain was new. The edit still missed 39 of the teacher's 47 successful searches and 18 of its 33 successful readings.
+
+The [first-action replay](reports/cognition.md#did-the-24-channels-predict-the-first-action) found that the active logic channels contributed more to the web token than the database token on 221 of 240 prompts. Project reduced the mean contribution to this gap from 0.292 to 0.119 on the first catalog and from 0.181 to 0.080 on the second. It predicted 26 opening changes relative to Combined. Eleven matched both the old and new actions during free generation. Four of the eight gained cases had both endpoints predicted correctly. The forecast covered only the opening action.
+
+The [paired test](reports/cognition.md#which-successes-survived-the-gate-and-column-changes) asks each question again with the inequality reversed. Project and Combined each completed both directions on just one of 96 search pairs. The 120B teacher completed fourteen. Project solved both directions on two of 24 reading pairs, up from one. The teacher solved eleven. These results provide evidence that we can target a specific source of interference. They leave a large gap in reliable decisions.
+
+
+### Did the logic survive the repair?
+
+**All previously correct pairs survived the projected edit.** A closer look found one regression in the brief condition. The other half of that pair was already wrong. The ordinary static deployment passed our narrow check on paired logic and the two catalogs. It failed the stricter requirement of preserving every correct answer.
+
+| File | Extended pairs /216 | Pairs gained or lost | Brief pairs /216 | Pairs gained or lost | Extended answers /432 | Brief answers /432 |
+|---|---:|---|---:|---|---:|---:|
+| Combined | 34 | Reference | 27 | Reference | 189 | 182 |
+| Quiet input gate | 34 | +1, −1 | 26 | +1, −2 | 186 | 177 |
+| Projected outputs | 34 | +0, −0 | 27 | +0, −0 | 189 | 181 |
+
+The [individual and paired comparisons](reports/cognition.md#which-successes-survived-the-gate-and-column-changes) include three panels of one puzzle family with 24 tokens per reply. The two instructions pose the same questions. The separate short controls retained the same successes after projection, including 22 of 48 logic decisions. Neither Combined nor Project solved any of 48 riddles.
+
+| Deployment measure | Combined | Projected outputs |
+|---|---:|---:|
+| Parameters | 2,386,197,504 | 2,386,197,504 |
+| File bytes | 1,413,442,464 | 1,413,442,464 |
+| Short logic and controls, GPU buffers MiB | 2,232.47 | 2,232.47 |
+| Short logic and controls, seconds | 19.64 | 19.63 |
+| Catalog trials, GPU buffers MiB | 3,251.25 | 3,251.25 |
+| Catalog trials, seconds | 21.70 | 20.80 |
+
+The two runners use different batch and cache settings. Timings exclude loading and include different generated token counts. A single run cannot establish a speedup. This edit reused existing weight positions and left deployment size unchanged. The [long-budget teacher result](INQUIRY.md#which-short-answer-gains-survived-calculation) shows why these short trials alone cannot establish reasoning transfer.

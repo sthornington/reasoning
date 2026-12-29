@@ -140,6 +140,7 @@ def metrics():
     return results, costs, effects
 
 
+@mix.source_snapshot()
 def report():
     if not mix.DONE.exists():
         return []

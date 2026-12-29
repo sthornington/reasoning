@@ -34,6 +34,17 @@ def compare(n, base, current, teacher=None, search=None):
     ]
 
 
+def paired(choices):
+    if any(type(direction) is not bool for _, _, direction in choices):
+        raise ValueError("Expected both directions of the inequality")
+    return {
+        (name, case)
+        for name, case, direction in choices
+        if direction and (name, case, False) in choices
+    }
+
+
+@mix.source_snapshot()
 def report():
     checked = cache(trial.checked)
     prefix = opening.report(checked)
@@ -70,6 +81,24 @@ def report():
                         *compare(n, base[key][1], now[key][1], teacher, search[key][1]),
                     )
                 )
+                effects.append(
+                    row(
+                        key + " pairs",
+                        k,
+                        *compare(
+                            n // 2,
+                            *(
+                                paired(choice)
+                                for choice in (
+                                    base[key][1],
+                                    now[key][1],
+                                    teacher,
+                                    search[key][1],
+                                )
+                            ),
+                        ),
+                    )
+                )
     logic = [k for k in trial.STUDIES if trial.marker(k, "logic").exists()]
     if logic:
         for k in (mix.BOTH, *logic):
@@ -100,6 +129,23 @@ def report():
                             ),
                         )
                     )
+            # Even one lost answer can be hidden by an already incomplete pair.
+            for title, suffix in (
+                ("Brief replies", ""),
+                ("Extended replies", " extended"),
+            ):
+                before, after = [
+                    {
+                        (panel, i)
+                        for panel in g.b.TEST
+                        for i, value in enumerate(flags[panel + suffix])
+                        if value == "correct"
+                    }
+                    for flags in (original, scores)
+                ]
+                effects.append(
+                    row(title, k, *compare(144 * len(g.b.TEST), before, after))
+                )
             for key in trial.test.trial.GUARDS:
                 before, after = [
                     {i for i, v in enumerate(flags[key]) if v == "correct"}
@@ -121,7 +167,7 @@ def report():
         lines += [
             "### Which successes survived the gate and column changes?",
             "",
-            "Gains and losses compare the same cases against Combined. Missing counts earlier Search successes absent from Combined. Recovered counts those same cases solved by the new file. Teacher lost counts cases previously solved by both Combined and the teacher. All trials use static weights and a 24-token answer budget. Each logic pair requires both correct answers. A dash means a comparison is unavailable or inapplicable.",
+            "Gains and losses compare the same cases against Combined. Missing counts earlier Search successes absent from Combined. Recovered counts those same cases solved by the new file. Teacher lost counts cases previously solved by both Combined and the teacher. All trials use static weights and a 24-token answer budget. Each logic pair requires both correct answers. Catalog pairs require the same task to succeed with both directions of the inequality. A dash means a comparison is unavailable or inapplicable.",
             "",
             "| Task | Edit | Cases | Combined | Correct | Gains | Losses | Missing | Recovered | Teacher kept | Teacher missed | Teacher lost |",
             "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",

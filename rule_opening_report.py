@@ -64,6 +64,33 @@ def compare(before, after, left, right):
     return [matched, changes, hits, observed, both]
 
 
+def completed(doc):
+    g = trial.general.c.g
+    cat = read(g.h.x.h.SNAPSHOT)
+    flags = []
+    for p, bench in (("first", g.t.task), ("second", g)):
+        for q, v in zip(bench.panel(), doc[p]["rows"], strict=True):
+            if q["uid"] != v["uid"]:
+                raise ValueError("Changed challenge order")
+            flags.append(
+                g.e.score(q, v["actions"], cat, g.e.pr.MODES["direct"], bench.book)[
+                    "minimal"
+                ]
+            )
+    return {i for i, v in enumerate(flags) if v}
+
+
+def linked(was, now, forecasts, baseline, observed):
+    a, b = forecasts
+    predicted = {i for i, (x, y) in enumerate(zip(a, b, strict=True)) if x != y}
+    confirmed = {i for i in predicted if a[i] == baseline[i] and b[i] == observed[i]}
+    return [
+        len(cases & check)
+        for cases in (now - was, was - now)
+        for check in (cases, predicted, confirmed)
+    ]
+
+
 def report(checked):
     if not codes.DONE.exists():
         return []
@@ -97,11 +124,17 @@ def report(checked):
     d = probe.checked()
     rows = d["rows"]
     base = realized(checked(mix.BOTH, "tools")[1])
+    was = completed(checked(mix.BOTH, "tools")[1])
+    links = []
     results = []
     for k in probe.ORDER:
         if not trial.marker(k, "tools").exists():
             continue
         outcomes = realized(checked(k, "tools")[1])
+        if k in trial.STUDIES:
+            now = completed(checked(k, "tools")[1])
+            pair = (rows[mix.BOTH]["choice"], rows[k]["choice"])
+            links.append(row(k, *linked(was, now, pair, base, outcomes)))
         for label, part in (("A", slice(None, 96)), ("B", slice(96, None))):
             v = rows[k]
             gap = v["gap"][part]
@@ -133,4 +166,16 @@ def report(checked):
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         *results,
         "",
+        *(
+            [
+                "The following exploratory comparison asks how many gained or lost complete searches and readings also had a predicted change of first action. Confirmed requires the old and new actions to match both predictions. The replay predicts the opening only.",
+                "",
+                "| Edit | Gained | Predicted change | Confirmed | Lost | Predicted change | Confirmed |",
+                "|---|---:|---:|---:|---:|---:|---:|",
+                *links,
+                "",
+            ]
+            if links
+            else []
+        ),
     ]

@@ -16536,6 +16536,125 @@ Each entry measures the contribution per unit channel activation before the fina
 | project | 0.007417 | 0.013109 | 0.000711 | 0.003013 |
 | reflect | 0.028962 | 0.047003 | 0.000711 | 0.003013 |
 
+### Did the 24 channels predict the first action?
+
+The [replay](ACTIVATIONS.md#can-the-final-block-predict-which-first-actions-change) restricts the prediction to the database, web and two verdict tokens. The relative error in reproducing the original channel products was 0.041%. Web favored counts positive contributions from these channels to the web minus database gap before RMS division. Mean gap averages the signed contribution. Repacked removes those contributions.
+
+Matched counts predicted actions verified by ordinary generation. Predicted changes are relative to Combined. Both right requires a predicted change and both endpoints to match. Observed changes count only pairs of valid actions. Invalid replies always miss. Arguments and completion are tested separately. The two original deployments were already known when the four new forecasts were frozen.
+
+| Catalog | File | N | Web favored | Mean gap | Matched | Predicted changes | Both right | Observed changes | Both valid |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A | repacked | 96 | 0 | 0 | 84 | 27 | 20 | 21 | 85 |
+| B | repacked | 144 | 0 | 0 | 133 | 19 | 15 | 24 | 120 |
+| A | combined | 96 | 86 | 0.29179 | 87 | 0 | 0 | 0 | 93 |
+| B | combined | 144 | 135 | 0.18142 | 114 | 0 | 0 | 0 | 121 |
+| A | quiet | 96 | 77 | 0.1788 | 90 | 12 | 6 | 7 | 89 |
+| B | quiet | 144 | 136 | 0.16729 | 119 | 5 | 2 | 4 | 120 |
+| A | louder | 96 | 93 | 0.45945 | 77 | 12 | 9 | 14 | 81 |
+| B | louder | 144 | 138 | 0.24692 | 92 | 10 | 5 | 11 | 97 |
+| A | project | 96 | 89 | 0.11874 | 86 | 15 | 7 | 8 | 89 |
+| B | project | 144 | 135 | 0.08031 | 116 | 11 | 4 | 10 | 119 |
+| A | reflect | 96 | 85 | 0.46482 | 87 | 4 | 3 | 11 | 93 |
+| B | reflect | 144 | 135 | 0.28252 | 118 | 11 | 5 | 10 | 121 |
+
+The following exploratory comparison asks how many gained or lost complete searches and readings also had a predicted change of first action. Confirmed requires the old and new actions to match both predictions. The replay predicts the opening only.
+
+| Edit | Gained | Predicted change | Confirmed | Lost | Predicted change | Confirmed |
+|---|---:|---:|---:|---:|---:|---:|
+| quiet | 4 | 1 | 1 | 1 | 0 | 0 |
+| louder | 3 | 0 | 0 | 9 | 1 | 1 |
+| project | 8 | 4 | 4 | 0 | 0 | 0 |
+| reflect | 3 | 1 | 0 | 4 | 1 | 1 |
+
+### Can a gate recover search without losing logic?
+
+The [opposite updates](ACTIVATIONS.md#can-a-learned-gate-suppress-interference-only-on-tool-decisions) change the same 24 gate rows. Each file has 2,386,197,504 parameters and 1,413,442,464 bytes. Quiet reduces the signed response on training tool decisions. Louder reverses that update before quantization. Values measure the root mean square of the signed response before the gate nonlinearity. Drift measures the change from Combined on the same prompts. Catalogs include only the first decision, including reading controls.
+
+| Positions | Combined | Quiet | Quiet drift | Louder | Louder drift |
+|---|---:|---:|---:|---:|---:|
+| Training tools | 0.47667 | 0.11834 | 0.40072 | 0.92042 | 0.44622 |
+| Training logic | 0.71284 | 0.72199 | 0.058019 | 0.74698 | 0.10801 |
+| Other protected | 0.6143 | 0.63709 | 0.081143 | 0.69611 | 0.1583 |
+| Catalog A | 0.71902 | 0.57286 | 0.20376 | 0.96876 | 0.28551 |
+| Catalog B | 0.53699 | 0.56431 | 0.10549 | 0.6493 | 0.14649 |
+| Fifth | 0.77631 | 0.78835 | 0.053127 | 0.81517 | 0.10537 |
+
+### Which successes survived the gate and column changes?
+
+Gains and losses compare the same cases against Combined. Missing counts earlier Search successes absent from Combined. Recovered counts those same cases solved by the new file. Teacher lost counts cases previously solved by both Combined and the teacher. All trials use static weights and a 24-token answer budget. Each logic pair requires both correct answers. Catalog pairs require the same task to succeed with both directions of the inequality. A dash means a comparison is unavailable or inapplicable.
+
+| Task | Edit | Cases | Combined | Correct | Gains | Losses | Missing | Recovered | Teacher kept | Teacher missed | Teacher lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Search A | quiet | 72 | 7 | 8 | 1 | 0 | 6 | 1 | 3 | 24 | 0 |
+| Search A pairs | quiet | 36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | 0 |
+| Read A | quiet | 24 | 9 | 8 | 0 | 1 | 1 | 0 | 7 | 11 | 0 |
+| Read A pairs | quiet | 12 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 6 | 0 |
+| Search B | quiet | 120 | 11 | 13 | 2 | 0 | 3 | 0 | 5 | 15 | 0 |
+| Search B pairs | quiet | 60 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 5 | 0 |
+| Read B | quiet | 24 | 8 | 9 | 1 | 0 | 4 | 1 | 6 | 9 | 0 |
+| Read B pairs | quiet | 12 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 4 | 0 |
+| Search A | louder | 72 | 7 | 4 | 0 | 3 | 6 | 0 | 2 | 25 | 1 |
+| Search A pairs | louder | 36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | 0 |
+| Read A | louder | 24 | 9 | 8 | 0 | 1 | 1 | 0 | 7 | 11 | 0 |
+| Read A pairs | louder | 12 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 6 | 0 |
+| Search B | louder | 120 | 11 | 8 | 1 | 4 | 3 | 0 | 4 | 16 | 1 |
+| Search B pairs | louder | 60 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 5 | 0 |
+| Read B | louder | 24 | 8 | 9 | 2 | 1 | 4 | 2 | 6 | 9 | 1 |
+| Read B pairs | louder | 12 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 5 | 1 |
+| Search A | project | 72 | 7 | 9 | 2 | 0 | 6 | 2 | 4 | 23 | 0 |
+| Search A pairs | project | 36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | 0 |
+| Read A | project | 24 | 9 | 10 | 1 | 0 | 1 | 1 | 7 | 11 | 0 |
+| Read A pairs | project | 12 | 0 | 1 | 1 | 0 | 1 | 1 | 0 | 6 | 0 |
+| Search B | project | 120 | 11 | 13 | 2 | 0 | 3 | 1 | 4 | 16 | 0 |
+| Search B pairs | project | 60 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 5 | 0 |
+| Read B | project | 24 | 8 | 11 | 3 | 0 | 4 | 3 | 8 | 7 | 0 |
+| Read B pairs | project | 12 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 4 | 0 |
+| Search A | reflect | 72 | 7 | 5 | 0 | 2 | 6 | 0 | 2 | 25 | 1 |
+| Search A pairs | reflect | 36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 9 | 0 |
+| Read A | reflect | 24 | 9 | 8 | 0 | 1 | 1 | 0 | 7 | 11 | 0 |
+| Read A pairs | reflect | 12 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 6 | 0 |
+| Search B | reflect | 120 | 11 | 13 | 2 | 0 | 3 | 0 | 5 | 15 | 0 |
+| Search B pairs | reflect | 60 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 5 | 0 |
+| Read B | reflect | 24 | 8 | 8 | 1 | 1 | 4 | 1 | 6 | 9 | 0 |
+| Read B pairs | reflect | 12 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 4 | 0 |
+| Confirmation | quiet | 72 | 8 | 9 | 1 | 0 | – | – | 0 | 3 | 0 |
+| Confirmation extended | quiet | 72 | 6 | 7 | 1 | 0 | – | – | 1 | 2 | 0 |
+| Fourth | quiet | 72 | 8 | 7 | 0 | 1 | – | – | 0 | 2 | 0 |
+| Fourth extended | quiet | 72 | 13 | 12 | 0 | 1 | – | – | 0 | 2 | 0 |
+| Fifth | quiet | 72 | 11 | 10 | 0 | 1 | – | – | 0 | 3 | 0 |
+| Fifth extended | quiet | 72 | 15 | 15 | 0 | 0 | – | – | 0 | 3 | 0 |
+| Brief replies | quiet | 432 | 182 | 177 | 3 | 8 | – | – | – | – | – |
+| Extended replies | quiet | 432 | 189 | 186 | 2 | 5 | – | – | – | – | – |
+| logic | quiet | 48 | 22 | 23 | 2 | 1 | – | – | – | – | – |
+| riddle | quiet | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| Verdict | quiet | 12 | 8 | 8 | 0 | 0 | – | – | – | – | – |
+| Requests | quiet | 24 | 15 | 16 | 1 | 0 | – | – | – | – | – |
+| Other | quiet | 24 | 5 | 5 | 0 | 0 | – | – | – | – | – |
+| Confirmation | project | 72 | 8 | 8 | 0 | 0 | – | – | 0 | 3 | 0 |
+| Confirmation extended | project | 72 | 6 | 6 | 0 | 0 | – | – | 1 | 2 | 0 |
+| Fourth | project | 72 | 8 | 8 | 0 | 0 | – | – | 0 | 2 | 0 |
+| Fourth extended | project | 72 | 13 | 13 | 0 | 0 | – | – | 0 | 2 | 0 |
+| Fifth | project | 72 | 11 | 11 | 0 | 0 | – | – | 0 | 3 | 0 |
+| Fifth extended | project | 72 | 15 | 15 | 0 | 0 | – | – | 0 | 3 | 0 |
+| Brief replies | project | 432 | 182 | 181 | 0 | 1 | – | – | – | – | – |
+| Extended replies | project | 432 | 189 | 189 | 0 | 0 | – | – | – | – | – |
+| logic | project | 48 | 22 | 22 | 0 | 0 | – | – | – | – | – |
+| riddle | project | 48 | 0 | 0 | 0 | 0 | – | – | – | – | – |
+| Verdict | project | 12 | 8 | 8 | 0 | 0 | – | – | – | – | – |
+| Requests | project | 24 | 15 | 15 | 0 | 0 | – | – | – | – | – |
+| Other | project | 24 | 5 | 5 | 0 | 0 | – | – | – | – | – |
+
+| Trial | File | Seconds excluding load | GPU buffers MiB |
+|---|---|---:|---:|
+| Tools | combined | 21.70 | 3,251.25 |
+| Tools | quiet | 22.98 | 3,251.25 |
+| Tools | louder | 17.74 | 3,251.25 |
+| Tools | project | 20.80 | 3,251.25 |
+| Tools | reflect | 21.28 | 3,251.25 |
+| Logic and controls | combined | 19.64 | 2,232.47 |
+| Logic and controls | quiet | 19.32 | 2,232.47 |
+| Logic and controls | project | 19.63 | 2,232.47 |
+
 ### Which stage of generation changed the decision?
 
 The [crossed replay](ACTIVATIONS.md#does-the-final-layer-edit-damage-the-work-or-the-answer) uses the two 2.69B weight files. Each writer generates work once. For each instruction pair both writers and both prompts share the shortest available length. Full counts pairs where every sequence reached 741 tokens. Original and New count correct pairs on the two live runs. Replay gives the same file its own matched work with a fixed answer boundary. Changed counts pairs solved on only one side of each comparison.

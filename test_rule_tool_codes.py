@@ -1,6 +1,7 @@
 """Control reversible edits, paired forecasts, and independent evaluation order."""
 
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 import torch
@@ -9,9 +10,33 @@ import campaign
 import rule_opening as op
 import rule_opening_report as report
 import rule_tool_codes as c
+import rule_tool_gate_report as gate_report
+import rule_tool_general as transfer
 
 
 class Codes(unittest.TestCase):
+    def test_opposite_inequalities_use_the_same_case(self):
+        entries = {("a", "both", True), ("a", "other", False), ("b", "both", False)}
+        self.assertEqual(gate_report.paired(entries), set())
+        self.assertEqual(
+            gate_report.paired(entries | {("a", "both", False)}), {("a", "both")}
+        )
+        self.assertRaises(ValueError, gate_report.paired, {("a", "both", 1)})
+
+    def test_report_checks_ancestors_twice_and_detects_drift(self):
+        with patch.object(c.mix, "verified_sources", return_value={"a": [1]}) as check:
+            with c.mix.source_snapshot():
+                c.mix.config()["a"].append(2)
+                with c.mix.source_snapshot():
+                    self.assertEqual(c.mix.config(), {"a": [1]})
+            self.assertEqual(check.call_count, 2)
+        with patch.object(
+            c.mix, "verified_sources", side_effect=[{"a": 1}, {"a": 2}, {"a": 3}]
+        ):
+            with self.assertRaises(ValueError), c.mix.source_snapshot():
+                c.mix.config()
+            self.assertEqual(c.mix.config(), {"a": 3})
+
     def test_q3_layout_and_shared_bytes(self):
         import bit_tensors
 
@@ -70,6 +95,16 @@ class Codes(unittest.TestCase):
 
     def test_paired_openings(self):
         self.assertEqual(
+            report.linked(
+                {0, 1},
+                {0, 2, 3},
+                ([1, 1, 0, 0], [1, 0, 2, 1]),
+                [1, 1, 0, 0],
+                [1, -1, 2, 0],
+            ),
+            [2, 2, 1, 1, 1, 0],
+        )
+        self.assertEqual(
             report.compare([1, 1, 1, 1], [1, 2, 2, 0], [1, 1, -1, 0], [1, 2, 2, -1]),
             [3, 3, 1, 1, 2],
         )
@@ -93,3 +128,28 @@ class Codes(unittest.TestCase):
             t.mix.b.fifth.marker("teacher", 768), t.job("combined", "Fifth").requires
         )
         self.assertRaises(ValueError, t.marker, "removed", "Fifth")
+
+    def test_transfer(self):
+        samples = {"first": {1, 2}, "second": {2, 3}}
+        vals = transfer.categories(
+            {
+                k: dict.fromkeys(("minimal", "reading", "pairs"), v)
+                for k, v in samples.items()
+            }
+        )
+        self.assertEqual(vals["Both Search"], (120, {2}))
+        self.assertEqual(vals["Familiar Read"], (24, {1, 2}))
+        self.assertEqual(vals["Both Paired search"], (60, {2}))
+        jobs = list(campaign.plan())
+        self.assertEqual(len(jobs), len({job.key for job in jobs}))
+        self.assertEqual(len(jobs), len({job.marker for job in jobs}))
+        for task, ks in transfer.FILES.items():
+            for k in ks:
+                job = transfer.job(k, task)
+                self.assertEqual(jobs.count(job), 1)
+                self.assertIn(op.trial.marker(k, "logic"), job.requires)
+                if task == "season":
+                    self.assertIn(transfer.season.marker("teacher"), job.requires)
+                else:
+                    self.assertIn(transfer.marker(k, "season"), job.requires)
+        self.assertRaises(ValueError, transfer.job, "louder", "fresh")
