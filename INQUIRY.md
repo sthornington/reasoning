@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The permanent gate edit failed the tool-use test. The 2.39B model lost 13 of its 22 successful searches and gained none. It solved two more logic pairs on balance. Keeping the original weights during calculation prevented two losses on teacher-solved logic pairs in a separate timing test.
+
+[What happened to search?](INQUIRY.md#did-search-survive-the-temporal-edit) · [Which stage caused the logic losses?](INQUIRY.md#when-do-the-lost-answers-disappear)
+
 A fixed edit to 24 gate rows raised the 2.39B model from six to eight complete logic pairs out of 72. It gained five and lost three. The 120B teacher solved 59. The edited file kept seven of those successes.
 
 [Did the static gate recover the same answers?](INQUIRY.md#did-the-static-gate-recover-the-same-answers) · [When do the lost answers disappear?](INQUIRY.md#when-do-the-lost-answers-disappear)
@@ -6205,3 +6209,16 @@ In the reverse test the model worked with Matched and answered with Project. It 
 | Matched | Matched | 49 | 8 | 7 | 2 |
 
 With either set of answer weights, using Matched while working reduced the number of teacher successes retained. With either work history, using Matched for the first answer token increased that count. This suggests protecting the original computation during work when fitting a decision edit. We still need to replicate this effect on new problems.
+
+### Did search survive the temporal edit?
+
+**No. The static Matched file fails the conservation requirement.** It solved nine searches out of 192 across the same two local catalogs, down from 22. Four of the eight search successes it shared with the 120B teacher were lost. Both files kept the same 21 correct readings out of 48 when supplied with the relevant evidence.
+
+| Test | Project | Matched | Gained | Lost | Teacher | Teacher successes retained by Matched |
+|---|---:|---:|---:|---:|---:|---:|
+| Search A /72 | 9 | 6 | 0 | 3 | 27 | 2 |
+| Search B /120 | 13 | 3 | 0 | 10 | 20 | 2 |
+| Reading A /24 | 10 | 10 | 0 | 0 | 18 | 7 |
+| Reading B /24 | 11 | 11 | 0 | 0 | 15 | 8 |
+
+The [same-file comparisons](reports/cognition.md#does-the-saved-gate-improve-independent-answers) gave each model the same 24-token turn budget. This is a test of local search and evidence use. The separate timing intervention has only been tested on logic. No result here establishes that a first-token intervention would protect tool use.

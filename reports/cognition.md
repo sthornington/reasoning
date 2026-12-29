@@ -16822,6 +16822,22 @@ Each file generates its own work and answers without activation replacement. Fif
 | Fifth answers | reverse | 144 | 43 | 49 | 13 | 7 | – | – | – | – | – |
 | Fifth pairs | flip | 72 | 6 | 2 | 1 | 5 | 59 | 2 | 57 | 1 | 4 |
 | Fifth answers | flip | 144 | 43 | 34 | 8 | 17 | – | – | – | – | – |
+| Search A | project | 72 | 9 | 9 | 0 | 0 | 27 | 4 | 23 | 0 | 0 |
+| Search A pairs | project | 36 | 0 | 0 | 0 | 0 | 9 | 0 | 9 | 0 | 0 |
+| Read A | project | 24 | 10 | 10 | 0 | 0 | 18 | 7 | 11 | 0 | 0 |
+| Read A pairs | project | 12 | 1 | 1 | 0 | 0 | 6 | 0 | 6 | 0 | 0 |
+| Search B | project | 120 | 13 | 13 | 0 | 0 | 20 | 4 | 16 | 0 | 0 |
+| Search B pairs | project | 60 | 1 | 1 | 0 | 0 | 5 | 0 | 5 | 0 | 0 |
+| Read B | project | 24 | 11 | 11 | 0 | 0 | 15 | 8 | 7 | 0 | 0 |
+| Read B pairs | project | 12 | 1 | 1 | 0 | 0 | 5 | 1 | 4 | 0 | 0 |
+| Search A | matched | 72 | 9 | 6 | 0 | 3 | 27 | 2 | 25 | 0 | 2 |
+| Search A pairs | matched | 36 | 0 | 0 | 0 | 0 | 9 | 0 | 9 | 0 | 0 |
+| Read A | matched | 24 | 10 | 10 | 0 | 0 | 18 | 7 | 11 | 0 | 0 |
+| Read A pairs | matched | 12 | 1 | 1 | 0 | 0 | 6 | 0 | 6 | 0 | 0 |
+| Search B | matched | 120 | 13 | 3 | 0 | 10 | 20 | 2 | 18 | 0 | 2 |
+| Search B pairs | matched | 60 | 1 | 0 | 0 | 1 | 5 | 0 | 5 | 0 | 0 |
+| Read B | matched | 24 | 11 | 11 | 0 | 0 | 15 | 8 | 7 | 0 | 0 |
+| Read B pairs | matched | 12 | 1 | 1 | 0 | 0 | 5 | 1 | 4 | 0 | 0 |
 
 Times exclude model loading and depend on output lengths. GPU buffers describe the runner allocations. At cap counts questions that used all 741 working tokens.
 
@@ -16831,6 +16847,8 @@ Times exclude model loading and depend on output lengths. GPU buffers describe t
 | Fifth | matched | 143 | 88.46 | 4,104.47 |
 | Fifth | reverse | 144 | 83.28 | 4,104.47 |
 | Fifth | flip | 144 | 83.57 | 4,104.47 |
+| tools | project | – | 20.80 | 3,251.25 |
+| tools | matched | – | 19.58 | 3,251.25 |
 
 ### Which gains did the earlier gate predict?
 

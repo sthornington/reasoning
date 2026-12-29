@@ -675,6 +675,8 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="inquiry.html#did-search-survive-the-temporal-edit">Search losses after the gate edit →</a> &nbsp;
+<a href="inquiry.html#when-do-the-lost-answers-disappear">When the weight changes helped →</a> &nbsp;
 <a href="inquiry.html#did-the-static-gate-recover-the-same-answers">How much of the repair survived in the saved file? →</a> &nbsp;
 <a href="inquiry.html#what-survives-the-students-own-calculation">Which rule survives calculation? →</a> &nbsp;
 <a href="inquiry.html#did-the-search-repair-transfer-to-another-year">Search under new wording →</a> &nbsp;
