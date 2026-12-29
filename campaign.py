@@ -212,6 +212,18 @@ def sequence_jobs():
                 (local_repair, local_repair.reset),
                 (budgets[1], budgets[1].reset),
                 (aligned[1], aligned[1].reset),
+            ):
+                for arm in (*study.ARMS, reset):
+                    for panel in rule_anchor_trial.live.PANELS:
+                        yield rule_anchor_trial.job(arm, panel)
+                if study is placement:
+                    yield rule_final_channels.job()
+            # Score the same new reasoning questions and games across both
+            # storage budgets before returning to older deployment controls.
+            yield from rule_budget_panel.jobs((placement.PARENT, *placement.ARMS))
+            for role in rule_transfer_work.LOCAL:
+                yield rule_transfer_work.job(role)
+            for study, reset in (
                 (rule_anchor_trial.prefix, rule_anchor_trial.PREFIX_RESET),
                 (rule_anchor_trial.stride, rule_anchor_trial.STRIDE_RESET),
                 (rule_anchor_trial.trade, rule_anchor_trial.TRADE_RESET),
@@ -219,13 +231,8 @@ def sequence_jobs():
                 for arm in (*study.ARMS, reset):
                     for panel in rule_anchor_trial.live.PANELS:
                         yield rule_anchor_trial.job(arm, panel)
-                if study is placement:
-                    yield rule_final_channels.job()
             for role in (*budgets[1].ARMS, *aligned[0].ARMS, *aligned[1].ARMS):
                 yield rule_budget_boundary.job(role)
-            yield from rule_budget_panel.jobs()
-            for role in rule_transfer_work.LOCAL:
-                yield rule_transfer_work.job(role)
             for arm in (
                 *rule_anchor_trial.budget.ARMS,
                 *placement.ARMS,

@@ -107,7 +107,7 @@ def marker(role):
     return ROOT / (role + ".json")
 
 
-def jobs():
+def jobs(prioritize=()):
     from campaign import Work
 
     yield Work(
@@ -116,7 +116,13 @@ def jobs():
         ("./torch-run", "rule_budget_panel.py", "prepare"),
         (h.INPUTS, t.choice.DONE),
     )
-    for role in ROLES:
+    if len(set(prioritize)) != len(prioritize) or not set(prioritize) <= set(ROLES[2:]):
+        raise ValueError("Unknown or repeated comparison")
+    for role in (
+        *ROLES[:2],
+        *prioritize,
+        *(r for r in ROLES[2:] if r not in prioritize),
+    ):
         deps = [INPUTS]
         if role == TEACHER:
             launch = ("./vllm-run", "memory_watch.py")

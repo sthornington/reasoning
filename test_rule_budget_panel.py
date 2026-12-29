@@ -5,6 +5,16 @@ import rule_budget_panel as p
 
 
 class Evaluation(TestCase):
+    def test_priority_preserves_panel_and_dependencies(self):
+        compare = (p.t.handoff.PARENT, *p.t.handoff.ARMS)
+        original = list(p.jobs())
+        jobs = list(p.jobs(compare))
+        self.assertEqual(jobs[:3], original[:3])
+        self.assertEqual([j.marker for j in jobs[3:8]], list(map(p.marker, compare)))
+        self.assertCountEqual(jobs, original)
+        for invalid in [(p.TEACHER,), ("unknown",), compare * 2]:
+            self.assertRaises(ValueError, list, p.jobs(invalid))
+
     def test_panel(self):
         tasks, games = p.panel()
         self.assertEqual((len(tasks), len(games)), (112, 12))

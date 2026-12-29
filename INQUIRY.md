@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-At 1.57 GB, moving weights between layers raised multiplication from 8 to 22 of 32 pairs. The edit kept all eight previous successes. It still solved only eight of 192 searches, and its score when given the evidence fell from 25 to 20 of 48.
+At 1.57 GB, moving weights between layers raised multiplication from 8 to 22 of 32 pairs. The edit kept all eight previous successes but still solved only eight of 192 searches. At 1.72 GB the two equally sized files split sharply. One solved 26 multiplication pairs and zero searches. The other solved 17 pairs and 62 searches.
 
 We [tested the layer ranking in four standalone files](INQUIRY.md#did-the-layer-ranking-transfer-to-complete-tasks). The [same six layers ranked highest](INQUIRY.md#where-did-the-ability-to-switch-tools-go) on three samples of tool decisions. Restoring the first 13 layers gave the reduced model ten correct switches on the check set. The wider student made eleven. They shared zero. The difference was whether the prompt included an unrelated measurement. On a [stricter test of switching sources](INQUIRY.md#how-large-is-the-gap-on-switching-sources), the 120B teacher completed 23 of 24 groups when allowed to deliberate. The wider 3.25B student completed one.
 
@@ -8097,9 +8097,24 @@ The [two fixed-size edits](reports/cognition.md#which-weights-did-the-two-restor
 | Depth High | 5 | 2 | 5 | 8 | 11 | 11 | 17.33 |
 | Depth Low | 22 | 14 | 0 | 8 | 20 | 5 | 13.99 |
 
-The [multiplication test](reports/cognition.md#can-the-model-multiply-without-a-supplied-digit) requires both problems in a pair under both wordings. The 3.25B student solved 30 pairs and the 120B teacher solved 32. Depth Low still missed ten teacher successes. Restoring half of the removed groups increased the deployment to 2,969,616,384 parameters and 1,716,786,560 bytes. Low again did better on arithmetic, solving 26 pairs against 17 for High. These small samples have been reused for comparisons. We need fresh tasks for confirmation.
+The [multiplication test](reports/cognition.md#can-the-model-multiply-without-a-supplied-digit) requires both problems in a pair under both wordings. The 3.25B student solved 30 pairs and the 120B teacher solved 32. Depth Low still missed ten teacher successes. On these pairs Depth Low solved every case Depth High solved and 17 more. The comparison is exploratory because these questions have been reused.
 
 The [search and reading scores](reports/cognition.md#did-the-two-restoration-orders-predict-independent-decisions) use 24 tokens per action. The last column sums generation time for both direct catalogs, including reading. Search totals hide substitutions. High gained two and lost two of the parent's cases. Low gained three and lost three. The wider student solved 105 searches and 37 readings. Both edits missed every paired opening on the separate 24-pair check. The 120B teacher solved only 47 of 192 searches with this short limit but 188 with room to think.
+
+### What changed when we returned half the removed groups?
+
+**The layer ranking predicted which of the two larger files would make more correct calls. The arithmetic preference ran in the opposite direction.** Each file has 2,969,616,384 parameters and occupies 1,716,786,560 bytes including its adapter. Server buffers were 3,555 MiB each. Both restored layer 25. The other eight restored layers differed. We cannot yet attribute the split to any one of those layers.
+
+| File | Products /32 | Searches /192 | Readings /48 | Searches under both wordings /120 | Direct seconds |
+|---|---:|---:|---:|---:|---:|
+| Half High | 17 | 62 | 38 | 21 | 19.32 |
+| Half Low | 26 | 0 | 30 | 0 | 8.29 |
+
+Half Low solved 11 multiplication pairs that Half High missed and lost two in the other direction. Both Low files recovered ten of the same pairs that the reduced parent had missed. These two comparisons share the model, questions and many of the same cuts. They give us one hypothesis for a new student.
+
+**The first call explains much of the search gap.** In the [144 cases requiring a database request](reports/cognition.md#what-replaced-the-first-database-call), Half High asked for the correct card 92 times and completed 45 of those searches. Half Low went straight to a verdict 130 times and gave an invalid opening 14 times. Giving Half Low the evidence directly allowed 30 supported readings out of 48. Its shorter search time reflects early termination.
+
+Half High retained 30 of the short-budget teacher's 47 successful searches and missed 17. It completed 21 searches under both phrasings, compared with 58 for the wider student. Neither larger file [switched correctly in both evidence conditions](reports/cognition.md#does-the-deployed-model-switch-sources-when-the-card-appears) on any of 24 decisions. Even the better search file falls well short of the goal.
 
 ### Why did an irrelevant measurement help?
 
