@@ -18002,6 +18002,21 @@ In the [replacement test](ACTIVATIONS.md#can-we-protect-block-14-without-spendin
 
 The decisions table compares each file against the intact student. Compare Low and High against the Joint file of the same depth. All three have exactly the same file size and parameter count. The first tool panels motivated the choice to protect block 14 and remain diagnostic.
 
+### What if each correction sees the errors from earlier cuts?
+
+The [sequential distillation study](ACTIVATIONS.md#can-each-repair-learn-from-the-errors-of-earlier-repairs) changes the down projection before each gap in the Low files. Each pair starts with the same first correction. Local uses clean features from the intact student at every gap. Chain uses current features from the reduced file after all earlier corrections. The intact student supplies the targets and the 120B model remains the behavioral reference.
+
+The first and last errors are relative to the target updates in each fit, so the last target can differ between methods. Final error compares each reloaded file with the same intact residual after the last gap and divides by its norm. These diagnostics cover 1,023 training positions from 44 prompts. All test answers are generated independently.
+
+| File | Edits | Bytes | First fit error | Last fit error | Final residual error |
+|---|---:|---:|---:|---:|---:|
+| local2 | 2 | 1,741,542,976 | 0.1389 | 0.1274 | 0.0200 |
+| chain2 | 2 | 1,741,542,976 | 0.1389 | 0.1251 | 0.0066 |
+| local4 | 4 | 1,624,596,672 | 0.1389 | 0.1274 | 0.0242 |
+| chain4 | 4 | 1,624,596,672 | 0.1389 | 0.1276 | 0.0065 |
+| local8 | 5 | 1,392,326,112 | 0.0809 | 0.1180 | 0.0593 |
+| chain8 | 5 | 1,392,326,112 | 0.0809 | 0.1232 | 0.0131 |
+
 ### Does reconsidering each cut protect complete decisions?
 
 Compare each physical file with the intact student on the same problems. Kept and missed partition the 120B teacher’s successes. Teacher gains and losses restrict changes relative to the intact student to problems that the teacher solved. Search requires the designated minimal calls and a grounded answer. Read supplies all necessary evidence. These offline tasks allow 24 tokens per action. The separate reasoning panel allows 768 tokens per question or game turn and requires both members of each pair. These panels have been used before.
@@ -18086,6 +18101,42 @@ Compare each physical file with the intact student on the same problems. Kept an
 | high8 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
 | high8 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
 | high8 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| local2 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| local2 | Read A | 24 | 16 | 17 | 1 | 0 | 18 | 17 | 1 | 1 | 0 |
+| local2 | Search B | 120 | 28 | 13 | 1 | 16 | 20 | 5 | 15 | 0 | 5 |
+| local2 | Read B | 24 | 20 | 15 | 3 | 8 | 15 | 14 | 1 | 3 | 1 |
+| local2 | All searches | 192 | 28 | 13 | 1 | 16 | 47 | 5 | 42 | 0 | 5 |
+| local2 | All readings | 48 | 36 | 32 | 4 | 8 | 33 | 31 | 2 | 4 | 1 |
+| chain2 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| chain2 | Read A | 24 | 16 | 15 | 0 | 1 | 18 | 15 | 3 | 0 | 1 |
+| chain2 | Search B | 120 | 28 | 22 | 1 | 7 | 20 | 8 | 12 | 0 | 2 |
+| chain2 | Read B | 24 | 20 | 17 | 3 | 6 | 15 | 14 | 1 | 3 | 1 |
+| chain2 | All searches | 192 | 28 | 22 | 1 | 7 | 47 | 8 | 39 | 0 | 2 |
+| chain2 | All readings | 48 | 36 | 32 | 3 | 7 | 33 | 29 | 4 | 3 | 2 |
+| local4 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| local4 | Read A | 24 | 16 | 9 | 1 | 8 | 18 | 9 | 9 | 1 | 8 |
+| local4 | Search B | 120 | 28 | 14 | 2 | 16 | 20 | 8 | 12 | 0 | 2 |
+| local4 | Read B | 24 | 20 | 10 | 2 | 12 | 15 | 9 | 6 | 2 | 5 |
+| local4 | All searches | 192 | 28 | 14 | 2 | 16 | 47 | 8 | 39 | 0 | 2 |
+| local4 | All readings | 48 | 36 | 19 | 3 | 20 | 33 | 18 | 15 | 3 | 13 |
+| chain4 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| chain4 | Read A | 24 | 16 | 14 | 1 | 3 | 18 | 13 | 5 | 0 | 3 |
+| chain4 | Search B | 120 | 28 | 4 | 0 | 24 | 20 | 3 | 17 | 0 | 7 |
+| chain4 | Read B | 24 | 20 | 13 | 4 | 11 | 15 | 11 | 4 | 3 | 4 |
+| chain4 | All searches | 192 | 28 | 4 | 0 | 24 | 47 | 3 | 44 | 0 | 7 |
+| chain4 | All readings | 48 | 36 | 27 | 5 | 14 | 33 | 24 | 9 | 3 | 7 |
+| local8 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| local8 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| local8 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| local8 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
+| local8 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| local8 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| chain8 | Search A | 72 | 0 | 0 | 0 | 0 | 27 | 0 | 27 | 0 | 0 |
+| chain8 | Read A | 24 | 16 | 0 | 0 | 16 | 18 | 0 | 18 | 0 | 16 |
+| chain8 | Search B | 120 | 28 | 0 | 0 | 28 | 20 | 0 | 20 | 0 | 10 |
+| chain8 | Read B | 24 | 20 | 0 | 0 | 20 | 15 | 0 | 15 | 0 | 12 |
+| chain8 | All searches | 192 | 28 | 0 | 0 | 28 | 47 | 0 | 47 | 0 | 10 |
+| chain8 | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
 
 These comparisons hold bytes and parameter counts fixed. Joint only and Frozen only count successes unique to that path. The last four columns restrict the comparison to cases the teacher solved.
 
@@ -18114,6 +18165,12 @@ First counts a correct first request and argument. Grounded requires the necessa
 | high4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | low8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | high8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local2 | 0 | 0 | 0 | 17 | 19 | 13 | 13 | 15 |
+| chain2 | 0 | 0 | 0 | 15 | 30 | 22 | 22 | 17 |
+| local4 | 0 | 0 | 0 | 9 | 22 | 14 | 14 | 10 |
+| chain4 | 0 | 0 | 0 | 14 | 4 | 4 | 4 | 13 |
+| local8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| chain8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Time sums inference calls for the entire panel and excludes model loading. Query counts and reply lengths can differ. Buffers are server allocations in MiB and exclude host memory. These timings do not measure single-query latency.
 
@@ -18132,6 +18189,12 @@ Time sums inference calls for the entire panel and excludes model loading. Query
 | direct | high4 | 7.24 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
 | direct | low8 | 9.48 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
 | direct | high8 | 9.47 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
+| direct | local2 | 11.69 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
+| direct | chain2 | 13.30 | 1,653.34 | 1,728.00 | 52.92 | 3,434.26 |
+| direct | local4 | 16.05 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | chain4 | 8.68 | 1,541.82 | 1,584.00 | 52.92 | 3,178.74 |
+| direct | local8 | 6.40 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
+| direct | chain8 | 6.73 | 1,320.31 | 1,296.00 | 52.92 | 2,669.23 |
 
 ### Can we isolate which deletion stopped the search?
 
@@ -18217,6 +18280,51 @@ The [second catalog](ACTIVATIONS.md#do-the-single-block-findings-transfer-to-oth
 | attn19 | Familiar | 1 | 1 | 50 | 21 | 17 | 1 |
 | attn19 | Reworded | 0 | 0 | 59 | 16 | 16 | 2 |
 | attn19 | Both | 0 | 0 | 45 | 15 | 15 | 3 |
+| low2 | Familiar | 0 | 0 | 51 | 16 | 16 | 2 |
+| low2 | Reworded | 0 | 0 | 59 | 16 | 16 | 2 |
+| low2 | Both | 0 | 0 | 45 | 16 | 16 | 2 |
+| local2 | Familiar | 5 | 1 | 50 | 18 | 18 | 0 |
+| local2 | Reworded | 6 | 2 | 57 | 15 | 15 | 3 |
+| local2 | Both | 3 | 0 | 45 | 15 | 15 | 3 |
+| chain2 | Familiar | 14 | 7 | 44 | 18 | 18 | 0 |
+| chain2 | Reworded | 19 | 10 | 49 | 13 | 13 | 5 |
+| chain2 | Both | 10 | 5 | 40 | 13 | 13 | 5 |
+| joint2 | Familiar | 0 | 0 | 51 | 3 | 1 | 17 |
+| joint2 | Reworded | 0 | 0 | 59 | 4 | 1 | 17 |
+| joint2 | Both | 0 | 0 | 45 | 1 | 0 | 18 |
+| high2 | Familiar | 0 | 0 | 51 | 10 | 8 | 10 |
+| high2 | Reworded | 0 | 0 | 59 | 15 | 10 | 8 |
+| high2 | Both | 0 | 0 | 45 | 10 | 8 | 10 |
+| low4 | Familiar | 0 | 0 | 51 | 0 | 0 | 18 |
+| low4 | Reworded | 0 | 0 | 59 | 0 | 0 | 18 |
+| low4 | Both | 0 | 0 | 45 | 0 | 0 | 18 |
+| local4 | Familiar | 12 | 11 | 40 | 11 | 11 | 7 |
+| local4 | Reworded | 9 | 6 | 53 | 4 | 3 | 15 |
+| local4 | Both | 7 | 6 | 39 | 3 | 3 | 15 |
+| chain4 | Familiar | 1 | 1 | 50 | 13 | 13 | 5 |
+| chain4 | Reworded | 1 | 1 | 58 | 17 | 17 | 1 |
+| chain4 | Both | 0 | 0 | 45 | 13 | 13 | 5 |
+| joint4 | Familiar | 0 | 0 | 51 | 2 | 0 | 18 |
+| joint4 | Reworded | 0 | 0 | 59 | 4 | 1 | 17 |
+| joint4 | Both | 0 | 0 | 45 | 2 | 0 | 18 |
+| high4 | Familiar | 0 | 0 | 51 | 1 | 0 | 18 |
+| high4 | Reworded | 0 | 0 | 59 | 1 | 0 | 18 |
+| high4 | Both | 0 | 0 | 45 | 1 | 0 | 18 |
+| low8 | Familiar | 0 | 0 | 51 | 0 | 0 | 18 |
+| low8 | Reworded | 0 | 0 | 59 | 0 | 0 | 18 |
+| low8 | Both | 0 | 0 | 45 | 0 | 0 | 18 |
+| local8 | Familiar | 0 | 0 | 51 | 0 | 0 | 18 |
+| local8 | Reworded | 0 | 0 | 59 | 0 | 0 | 18 |
+| local8 | Both | 0 | 0 | 45 | 0 | 0 | 18 |
+| chain8 | Familiar | 0 | 0 | 51 | 0 | 0 | 18 |
+| chain8 | Reworded | 0 | 0 | 59 | 0 | 0 | 18 |
+| chain8 | Both | 0 | 0 | 45 | 0 | 0 | 18 |
+| joint8 | Familiar | 0 | 0 | 51 | 0 | 0 | 18 |
+| joint8 | Reworded | 0 | 0 | 59 | 0 | 0 | 18 |
+| joint8 | Both | 0 | 0 | 45 | 0 | 0 | 18 |
+| high8 | Familiar | 0 | 0 | 51 | 0 | 0 | 18 |
+| high8 | Reworded | 0 | 0 | 59 | 0 | 0 | 18 |
+| high8 | Both | 0 | 0 | 45 | 0 | 0 | 18 |
 
 First counts the prescribed tool and argument. Gained, lost and retained refer to completed minimal searches relative to the intact rerun in the same wording.
 
@@ -18243,6 +18351,70 @@ First counts the prescribed tool and argument. Gained, lost and retained refer t
 | attn19 | Familiar | 1 | 0 | 31 | 1 |
 | attn19 | Reworded | 0 | 0 | 25 | 0 |
 | attn19 | Both | 0 | 0 | 24 | 0 |
+| low2 | Familiar | 0 | 0 | 32 | 0 |
+| low2 | Reworded | 0 | 0 | 25 | 0 |
+| low2 | Both | 0 | 0 | 24 | 0 |
+| local2 | Familiar | 7 | 2 | 29 | 3 |
+| local2 | Reworded | 8 | 1 | 20 | 5 |
+| local2 | Both | 5 | 1 | 22 | 2 |
+| chain2 | Familiar | 20 | 2 | 20 | 12 |
+| chain2 | Reworded | 29 | 3 | 9 | 16 |
+| chain2 | Both | 17 | 1 | 15 | 9 |
+| joint2 | Familiar | 0 | 0 | 32 | 0 |
+| joint2 | Reworded | 0 | 0 | 25 | 0 |
+| joint2 | Both | 0 | 0 | 24 | 0 |
+| high2 | Familiar | 0 | 0 | 32 | 0 |
+| high2 | Reworded | 0 | 0 | 25 | 0 |
+| high2 | Both | 0 | 0 | 24 | 0 |
+| low4 | Familiar | 0 | 0 | 32 | 0 |
+| low4 | Reworded | 0 | 0 | 25 | 0 |
+| low4 | Both | 0 | 0 | 24 | 0 |
+| local4 | Familiar | 27 | 2 | 22 | 10 |
+| local4 | Reworded | 22 | 1 | 17 | 8 |
+| local4 | Both | 21 | 0 | 17 | 7 |
+| chain4 | Familiar | 1 | 0 | 31 | 1 |
+| chain4 | Reworded | 1 | 0 | 24 | 1 |
+| chain4 | Both | 0 | 0 | 24 | 0 |
+| joint4 | Familiar | 0 | 0 | 32 | 0 |
+| joint4 | Reworded | 0 | 0 | 25 | 0 |
+| joint4 | Both | 0 | 0 | 24 | 0 |
+| high4 | Familiar | 0 | 0 | 32 | 0 |
+| high4 | Reworded | 0 | 0 | 25 | 0 |
+| high4 | Both | 0 | 0 | 24 | 0 |
+| low8 | Familiar | 0 | 0 | 32 | 0 |
+| low8 | Reworded | 0 | 0 | 25 | 0 |
+| low8 | Both | 0 | 0 | 24 | 0 |
+| local8 | Familiar | 0 | 0 | 32 | 0 |
+| local8 | Reworded | 0 | 0 | 25 | 0 |
+| local8 | Both | 0 | 0 | 24 | 0 |
+| chain8 | Familiar | 0 | 0 | 32 | 0 |
+| chain8 | Reworded | 0 | 0 | 25 | 0 |
+| chain8 | Both | 0 | 0 | 24 | 0 |
+| joint8 | Familiar | 0 | 0 | 32 | 0 |
+| joint8 | Reworded | 0 | 0 | 25 | 0 |
+| joint8 | Both | 0 | 0 | 24 | 0 |
+| high8 | Familiar | 0 | 0 | 32 | 0 |
+| high8 | Reworded | 0 | 0 | 25 | 0 |
+| high8 | Both | 0 | 0 | 24 | 0 |
+
+### Do more topics benefit when we fit the actual residuals?
+
+Each row compares Chain with Local at equal deployment size. Direct pools 192 searches from two catalogs with separate topic sets. Year requires success under both wordings of each of the 120 other-year cases. Teacher restricts the comparison to the teacher’s successes on the corresponding panel. Gains and losses count individual cases. Better, worse and tied count topics by net change. The two-sided p-value exchanges the two model labels within whole topics. These are exploratory comparisons with no correction for multiple tests. Topics can also share prompt structure.
+
+| Panel | Cuts | Cases | Local | Chain | Gains | Losses | Better | Worse | Tied | p-value |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | 2 | All | 13 | 22 | 10 | 1 | 7 | 1 | 16 | 0.0469 |
+| direct | 2 | Teacher | 5 | 8 | 4 | 1 | 4 | 1 | 19 | 0.3750 |
+| direct | 4 | All | 14 | 4 | 1 | 11 | 1 | 6 | 17 | 0.0781 |
+| direct | 4 | Teacher | 8 | 3 | 0 | 5 | 0 | 3 | 21 | 0.2500 |
+| direct | 8 | All | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
+| direct | 8 | Teacher | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1.0000 |
+| year | 2 | All | 3 | 10 | 7 | 0 | 6 | 0 | 6 | 0.0312 |
+| year | 2 | Teacher | 0 | 5 | 5 | 0 | 4 | 0 | 8 | 0.1250 |
+| year | 4 | All | 7 | 0 | 0 | 7 | 0 | 6 | 6 | 0.0312 |
+| year | 4 | Teacher | 6 | 0 | 0 | 6 | 0 | 5 | 7 | 0.0625 |
+| year | 8 | All | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
+| year | 8 | Teacher | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 1.0000 |
 
 ### Which stage of generation changed the decision?
 

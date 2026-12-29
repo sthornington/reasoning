@@ -196,7 +196,44 @@ class JointTests(TestCase):
             self.assertIn(trial.marker(arm, "direct"), v.requires)
             self.assertEqual(v.command[-2:], ("rule_joint_year.py", arm))
             self.assertIn(y.other.season.marker("teacher"), v.requires)
-        self.assertEqual(len(set(y.ARMS)), 16)
+        self.assertEqual(len(set(y.ARMS)), 28)
+
+    def test_projection_switches(self):
+        x = trial.crossed
+        self.assertEqual(x.ORIGINAL, (12, 16, 18))
+        self.assertEqual(x.ALL[0], "local4")
+        self.assertEqual(x.ALL[-1], "chain4")
+        self.assertEqual(len(set(x.ALL)), 8)
+        for index, mask in enumerate((4, 2, 1)):
+            edges = x.edges(index)
+            self.assertEqual(len(edges), 4)
+            self.assertEqual({a for edge in edges for a in edge}, set(x.ALL))
+            for a, b in edges:
+                self.assertEqual(x.ALL.index(a) ^ x.ALL.index(b), mask)
+                self.assertEqual(x.ALL.index(b) - x.ALL.index(a), mask)
+        self.assertRaises(ValueError, x.edges, 3)
+        for arm in x.ARMS:
+            self.assertIn(x.DONE, trial.job(arm, "direct").requires)
+            self.assertRaises(ValueError, trial.marker, arm, "fresh")
+        for arm in ("local4", "chain4"):
+            self.assertIn(trial.marker(arm, "direct"), x.job().requires)
+
+    def test_paired_switches(self):
+        import rule_joint_report as r
+
+        x = trial.crossed
+        target = ({1, 2}, {3})
+        results = {}
+        for index, arm in enumerate(x.ALL):
+            left, right = ({1, 5}, {2, 1}) if index & 1 else ({2, 1}, {5})
+            results[arm] = (right, set()) if index & 4 else (left, {3})
+        pairs = r.switches(results, target, 0)
+        self.assertEqual(pairs[0][2:], (1, 2, -1, -2, 0, 1, -1, -1))
+        self.assertEqual(pairs[1][2:], (1, 1, 0, 1, 0, 1, -1, -1))
+        for entry in r.switches(results, target, 1):
+            self.assertEqual(entry[2:], (0,) * 8)
+        results.pop("local4")
+        self.assertRaises(ValueError, r.switches, results, target, 0)
 
     def test_sequential(self):
         import numpy as np
@@ -226,3 +263,33 @@ class JointTests(TestCase):
         self.assertEqual(a[0, 0], 18 * t.STRIDE)
         self.assertEqual(b[2, 0], 49 * t.STRIDE + 8448)
         self.assertRaises(ValueError, chain.arrays, allstates[:-1], [2, 1], 14)
+
+    def test_transfer_counts(self):
+        from unittest.mock import patch
+
+        import rule_joint_report as r
+
+        rows = [
+            {"name": f"topic{i}", "condition": str(j), "above": bit, "need": "web"}
+            for i in range(12)
+            for j in range(5)
+            for bit in (False, True)
+        ]
+        with (
+            patch.object(
+                r.trial.c.g.t.task,
+                "panel",
+                return_value=[v for v in rows if int(v["condition"]) < 3],
+            ),
+            patch.object(r.trial.c.g, "panel", return_value=rows),
+        ):
+            groups = r.families("direct")
+            self.assertEqual(len(groups), 24)
+            self.assertEqual(len(set.union(*groups)), 192)
+        with (
+            patch.object(r.year.other.season.b, "load", return_value=None),
+            patch.object(r.year.other.season, "panel", return_value=rows),
+        ):
+            groups = r.families("year")
+            self.assertEqual(len(groups), 12)
+            self.assertEqual(len(set.union(*groups)), 120)

@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+A repair that helped search after two block removals hurt it after four. The reversal repeated on a second evidence test. After two cuts the smaller model kept eight of 47 successful teacher searches on the first test. The intact student kept ten. The larger gap to the 120B teacher remains.
+
+[How closely did the repairs match the intact model, and which searches survived?](INQUIRY.md#does-a-closer-activation-match-restore-search)
+
 **The 1.62B model recovered the ability to finish replies but lost most of the teacher’s successes.** Removing ten blocks saved 29.1% of the file. On 1,020 short prompts, plain removal yielded no correct answers. Repairing one projection restored 200. The 2.39B student got 419 right. On two extended logic panels the smaller file kept only four of 111 teacher successes. It completed none of 192 searches.
 
 [Keeping block 14 at a fixed size](INQUIRY.md#did-keeping-block-14-improve-the-smaller-files) recovered seven of 192 searches in one layout. That gain disappeared in the larger cuts. The [second evidence catalog](INQUIRY.md#did-the-search-failure-repeat-in-another-year) tests whether the original diagnosis transfers.
@@ -6667,3 +6671,29 @@ We tested the same files on a [second catalog](reports/cognition.md#does-the-res
 **Two effects repeated.** The intact model solved 24 searches under both wordings. Removing block 14 or silencing only its feed-forward output reduced that to zero. With the feed-forward output silenced the model still solved 17 readings under both wordings, including 12 of the teacher’s 18 successes. This separates a loss of search performance from a complete loss of reading ability.
 
 In block 19, silencing attention alone left no successful searches under both wordings. Removing the entire block left 15. The original ordering between the full deletion and the attention intervention held on both catalogs. The feed-forward intervention in block 19 now kept more searches than removing the whole block. The exact ordering of all edits depends on the test. Neither study establishes that a given numbered block will have the same role in other models.
+
+### Does a closer activation match restore search?
+
+**The direction of the effect depended on how many blocks we removed.** We started with the intact 3.22B student, kept block 14 and [repaired the down projection before each gap](reports/cognition.md#what-if-each-correction-sees-the-errors-from-earlier-cuts). Independent fits used the intact student’s activations. Sequential fits used activations from the actual compressed file with earlier edits already in place. Both used the same 44 training prompts. The corrections replaced existing weights and added no bytes to the smaller files. The 120B model supplied the comparison scores. These edits teach the smaller file to approximate its own parent.
+
+Search requires the correct tool calls in order and a decision grounded in the right measurement. Reading supplies the evidence. The first test has 192 searches and 48 readings. The other year has 120 searches and 24 readings and requires success under both wordings of each case. Kept counts cases the teacher solved that the model also solved. The intact row uses the repeat run. Both tests used offline tools.
+
+| File | Search | Kept | Read | Kept | Other year search | Kept | Read | Kept |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 47 | 47 | 33 | 33 | 45 | 45 | 18 | 18 |
+| Intact rerun | 29 | 10 | 36 | 28 | 24 | 15 | 11 | 11 |
+| Unrepaired · 2 cuts | 7 | 4 | 30 | 28 | 0 | 0 | 16 | 16 |
+| Independent · 2 cuts | 13 | 5 | 32 | 31 | 3 | 0 | 15 | 15 |
+| Sequential · 2 cuts | 22 | 8 | 32 | 29 | 10 | 5 | 13 | 13 |
+| Unrepaired · 4 cuts | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Independent · 4 cuts | 14 | 8 | 19 | 18 | 7 | 6 | 3 | 3 |
+| Sequential · 4 cuts | 4 | 3 | 27 | 24 | 0 | 0 | 13 | 13 |
+| Unrepaired · 8 cuts | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Independent · 8 cuts | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Sequential · 8 cuts | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Two cuts saved 6.3% of the file.** The sequential repair gained ten first-test searches over the independent repair and lost one. All 22 searches it completed were cases the intact rerun also solved. On the other year it gained seven searches and lost none. Across the teacher’s successes, it kept three more searches on the first test and five more on the second, but lost two reading successes on each. The [topic comparisons](reports/cognition.md#do-more-topics-benefit-when-we-fit-the-actual-residuals) show how few independent topics separate the models.
+
+**Four cuts saved 12.6%.** Sequential repair reduced the final training activation error from 2.42% to 0.65%. It also lost a net ten searches on the first test and seven on the second. Reading improved in both tests. With eight cuts and a 25.1% saving, the error again fell, from 5.93% to 1.31%. Neither repair solved a search or reading case on either test.
+
+The prediction that sequential repair would retain more teacher searches held only at two cuts. These are development tests in one student. The two wordings share evidence, and the other year has appeared in previous experiments. A better match on the training activations alone cannot select a safe edit.

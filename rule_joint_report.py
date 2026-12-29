@@ -271,6 +271,8 @@ def report():
         lines.extend(isolated(files))
         lines.extend(components(files))
         lines.extend(year.report())
+        lines.extend(contrasts(files))
+        lines.extend(crossings(files))
     return lines
 
 
@@ -533,5 +535,199 @@ def sequential(files):
         "| File | Edits | Bytes | First fit error | Last fit error | Final residual error |",
         "|---|---:|---:|---:|---:|---:|",
         *details,
+        "",
+    ]
+
+
+def families(task):
+    if task == "direct":
+        groups = {}
+        for part, questions in (
+            ("Search A", trial.c.g.t.task.panel()),
+            ("Search B", trial.c.g.panel()),
+        ):
+            for q in questions:
+                if q["need"] != "read":
+                    name = q["name"]
+                    groups.setdefault((part, name), set()).add(
+                        (part, (name, q["condition"], q["above"]))
+                    )
+        expected = 192
+    elif task == "year":
+        groups = {}
+        for q in year.other.season.panel(year.other.season.b.load(), "first"):
+            if q["need"] != "read":
+                name = q["name"]
+                groups.setdefault(name, set()).add((name, q["condition"], q["above"]))
+        expected = 120
+    else:
+        raise ValueError("Unexpected panel")
+    if sum(map(len, groups.values())) != expected or len(groups) != (
+        24 if task == "direct" else 12
+    ):
+        raise ValueError("Incorrect topic set")
+    return list(groups.values())
+
+
+def contrasts(files):
+    import rule_family_stats
+
+    rows = []
+    for task in ("direct", "year"):
+        for n in trial.protect.DEPTHS:
+            suffix = str(n)
+            local, chain = "local" + suffix, "chain" + suffix
+
+            def observed(arm, task=task):
+                return (
+                    trial.marker(arm, "direct")
+                    if task == "direct"
+                    else year.marker(arm)
+                )
+
+            if not all(k in files and observed(k).exists() for k in (local, chain)):
+                continue
+            if task == "direct":
+                teacher = categories(task, b.teacher(task))
+                old = categories(task, trial.checked(local, task, files)[0])
+                new = categories(task, trial.checked(chain, task, files)[0])
+                label = "All searches"
+            else:
+                teacher = year.other.categories(
+                    year.other.season.checked("teacher")[0]["teacher"]
+                )
+                old = year.other.categories(year.checked(local, files))
+                new = year.other.categories(year.checked(chain, files))
+                label = "Both Search"
+            groups = families(task)
+            for scope, mask in (("All", None), ("Teacher", teacher[label][1])):
+                a, z = old[label][1], new[label][1]
+                if mask is not None:
+                    a, z = a & mask, z & mask
+                gain, loss, up, down, tie, prob = rule_family_stats.grouped(
+                    groups, a, z
+                )
+                rows.append(
+                    row(
+                        task,
+                        n,
+                        scope,
+                        len(a),
+                        len(z),
+                        gain,
+                        loss,
+                        up,
+                        down,
+                        tie,
+                        f"{prob:.4f}",
+                    )
+                )
+    if not rows:
+        return []
+    return [
+        "### Do more topics benefit when we fit the actual residuals?",
+        "",
+        "Each row compares Chain with Local at equal deployment size. Direct pools 192 searches from two catalogs with separate topic sets. Year requires success under both wordings of each of the 120 other-year cases. Teacher restricts the comparison to the teacher’s successes on the corresponding panel. Gains and losses count individual cases. Better, worse and tied count topics by net change. The two-sided p-value exchanges the two model labels within whole topics. These are exploratory comparisons with no correction for multiple tests. Topics can also share prompt structure.",
+        "",
+        "| Panel | Cuts | Cases | Local | Chain | Gains | Losses | Better | Worse | Tied | p-value |",
+        "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def switches(results, target, index):
+    """Count paired changes for each fixed setting of the other two projections."""
+    if set(results) != set(trial.crossed.ALL):
+        raise ValueError("Expected both endpoints and all six combinations")
+    rows = []
+    for a, z in trial.crossed.edges(index):
+        values = []
+        for start, end, teacher in zip(results[a], results[z], target, strict=True):
+            gained, lost = end - start, start - end
+            values.extend(
+                (
+                    len(gained),
+                    len(lost),
+                    len(end) - len(start),
+                    len(gained & teacher) - len(lost & teacher),
+                )
+            )
+        rows.append((a, z, *values))
+    return rows
+
+
+def crossings(files):
+    x = trial.crossed
+    if not x.DONE.exists() or not all(
+        trial.marker(k, "direct").exists() for k in x.ALL
+    ):
+        return []
+    files = {**files, **x.checked()}
+    details, effects, summary = [], [], []
+    for panel in ("direct", "year"):
+        if panel == "direct":
+            labels = ("All searches", "All readings")
+            teacher = categories(panel, b.teacher(panel))
+            observed = {
+                k: categories(panel, trial.checked(k, panel, files)[0]) for k in x.ALL
+            }
+        else:
+            if not all(year.marker(k).exists() for k in x.ALL):
+                continue
+            labels = ("Both Search", "Both Read")
+            teacher = year.other.categories(
+                year.other.season.checked("teacher")[0]["teacher"]
+            )
+            observed = {k: year.other.categories(year.checked(k, files)) for k in x.ALL}
+        target = [teacher[key][1] for key in labels]
+        results = {
+            k: [values[key][1] for key in labels] for k, values in observed.items()
+        }
+        for i, (k, (search, reading)) in enumerate(results.items()):
+            details.append(
+                row(
+                    panel,
+                    f"{i:03b}",
+                    k,
+                    len(search),
+                    len(search & target[0]),
+                    len(reading),
+                    len(reading & target[1]),
+                )
+            )
+        for index, site in enumerate(x.ORIGINAL):
+            changes = switches(results, target, index)
+            effects.extend(row(panel, site, *item) for item in changes)
+            means = []
+            for col in (4, 5, 8, 9):
+                net = [v[col] for v in changes]
+                means.extend(
+                    (
+                        f"{sum(net) / len(net):+.2f}",
+                        "yes" if min(net) < 0 < max(net) else "no",
+                    )
+                )
+            summary.append(row(panel, site, *means))
+    return [
+        "### Which projection changed the four-block result?",
+        "",
+        "The [projection switches](ACTIVATIONS.md#which-correction-changed-the-four-block-trade-off) hold the file size and all other weights fixed. Bits refer to the original blocks 12, 16 and 18 in that order. A zero uses the independent fit and a one uses the sequential fit. Replacing all three matrices reproduced the sequential file byte for byte. The direct panel has 192 searches and 48 readings. The other year requires both wordings on 120 searches and 24 readings. Kept counts the teacher’s successes that the file also solved.",
+        "",
+        "| Panel | Bits | File | Search | Kept | Read | Kept |",
+        "|---|---|---|---:|---:|---:|---:|",
+        *details,
+        "",
+        "Each mean is the change in successful cases when one matrix switches from independent to sequential, averaged over all four settings of the other matrices. Reversal means that at least one setting gained cases and another lost cases. The four settings share data and weights.",
+        "",
+        "| Panel | Block | Search | Reversal | Kept | Reversal | Read | Reversal | Kept | Reversal |",
+        "|---|---:|---:|---|---:|---|---:|---|---:|---|",
+        *summary,
+        "",
+        "Each comparison below changes one matrix. Gains and losses are paired on individual cases. Kept shows the net change among teacher successes.",
+        "",
+        "| Panel | Block | From | To | Search gains | Losses | Net | Kept | Read gains | Losses | Net | Kept |",
+        "|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *effects,
         "",
     ]

@@ -5,6 +5,7 @@ import sys
 
 import rule_bridge_general as b
 import rule_chain_fit as chain
+import rule_chain_mix as crossed
 import rule_joint_fit as fit
 import rule_joint_isolate as isolate
 import rule_joint_parts as parts
@@ -20,6 +21,8 @@ TASKS = ("direct", "fresh")
 
 
 def study(arm):
+    if arm in crossed.ARMS:
+        return crossed
     if arm in chain.ARMS:
         return chain
     if arm in protect.ARMS:
@@ -34,7 +37,9 @@ def study(arm):
 
 
 def marker(arm, task):
-    if task not in TASKS or (study(arm) in (isolate, parts) and task != "direct"):
+    if task not in TASKS or (
+        study(arm) in (isolate, parts, crossed) and task != "direct"
+    ):
         raise ValueError("Unexpected deployment")
     return ROOT / f"{arm}-{task}.json"
 

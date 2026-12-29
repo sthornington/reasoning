@@ -13,10 +13,12 @@ from width_study import read
 
 ROOT = trial.ROOT / "year"
 SPECIAL = ("repeat", "minus14", "minus19", "ffn14", "ffn19", "attn14", "attn19")
-ARMS = (
-    *SPECIAL,
-    *(kind + str(n) for n in trial.protect.DEPTHS for kind in ("joint", "low", "high")),
+REPAIRS = tuple(
+    kind + str(n)
+    for n in trial.protect.DEPTHS
+    for kind in ("low", "local", "chain", "joint", "high")
 )
+ARMS = (*SPECIAL, *REPAIRS, *trial.crossed.ARMS)
 
 
 def marker(arm):
@@ -102,7 +104,13 @@ def report():
         if arm == "teacher":
             raw = teacher
         else:
-            files = read(trial.study(arm).DONE)["files"]
+            if arm in trial.chain.ARMS:
+                rec = read(trial.chain.marker(trial.chain.ARMS[arm]))
+                if digest(rec["data"]) != rec["digest"]:
+                    raise ValueError("Repair metadata changed")
+                files = rec["data"]["files"]
+            else:
+                files = read(trial.study(arm).DONE)["files"]
             raw = checked(arm, files)
         scored = other.categories(raw)
         if arm == "repeat":
