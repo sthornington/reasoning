@@ -10,6 +10,7 @@ import capacity_lessons as lessons
 import capacity_live as c
 import capacity_prefix as prefix
 import channel_amplitude as amplitude
+import channel_consensus as consensus
 import channel_contrast as contrast
 import channel_coverage as coverage
 import channel_decision as decision
@@ -44,6 +45,15 @@ REFS = {
 }
 LABELS = {**REFS, **m.ALL}
 CONTROLS = {
+    **{
+        consensus.key(n, "agree"): (
+            slots.key(n, "anchor"),
+            consensus.key(n, "mean"),
+            consensus.key(n, "roll"),
+            c.z.t.INTACT,
+        )
+        for n in slots.SIZES
+    },
     **{
         slots.key(n, "anchor"): (
             source,
@@ -1477,6 +1487,7 @@ def reasoning():
                 *m.COVERAGE,
                 *remap.ALIGNED,
                 *(slots.key(n, "anchor") for n in slots.SIZES),
+                *(consensus.key(n, "agree") for n in slots.SIZES),
                 *(channel_phase.key(layout, "paired") for layout in remap.TARGETS),
                 routes.TARGET,
             ):
@@ -1497,6 +1508,7 @@ def reasoning():
                         *m.COVERAGE,
                         *remap.ALIGNED,
                         *(slots.key(n, "anchor") for n in slots.SIZES),
+                        *(consensus.key(n, "agree") for n in slots.SIZES),
                         *(
                             channel_phase.key(layout, "paired")
                             for layout in remap.TARGETS
@@ -1731,6 +1743,7 @@ def tools():
                     *m.TRANSFER,
                     *m.PHASE,
                     *m.SLOTS,
+                    *m.CONSENSUS,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1807,6 +1820,7 @@ def tools():
                     *m.TRANSFER,
                     *m.PHASE,
                     *m.SLOTS,
+                    *m.CONSENSUS,
                     *m.RECORD,
                     *m.RETURN,
                 ):
@@ -1919,6 +1933,7 @@ def report():
         + remap.report()
         + channel_phase.report()
         + slot_report.report()
+        + consensus.report()
         + replies()
         + levels()
         + prefixes()

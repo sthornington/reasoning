@@ -210,6 +210,7 @@ def order_followups(early_layouts, trimmed):
     import card_order_fit
     import card_parity
     import channel_amplitude
+    import channel_consensus
     import channel_contrast
     import channel_coverage
     import channel_decision
@@ -1584,11 +1585,35 @@ def order_followups(early_layouts, trimmed):
                                                             yield rule_stage.job("structure")
                                                             yield rule_stage.job("rewrite")
                                                             yield rule_pool.job()
+                                                    for n in channel_slots.SIZES:
+                                                        yield channel_consensus.job(n)
+                                                        yield from capacity_live.jobs(
+                                                            "direct",
+                                                            [
+                                                                channel_consensus.key(n, method)
+                                                                for method in channel_consensus.METHODS
+                                                            ],
+                                                        )
+                                                    yield from capacity_live.jobs(
+                                                        "fresh",
+                                                        (
+                                                            channel_slots.key(19, "anchor"),
+                                                            channel_consensus.key(24, "agree"),
+                                                            channel_consensus.key(19, "agree"),
+                                                        ),
+                                                    )
                                                     yield from capacity_live.jobs(
                                                         "fresh",
                                                         [
                                                             k for k in capacity_mix.SLOTS
-                                                            if k != channel_slots.key(24, "anchor")
+                                                            if not k.endswith("-anchor")
+                                                        ],
+                                                    )
+                                                    yield from capacity_live.jobs(
+                                                        "fresh",
+                                                        [
+                                                            k for k in capacity_mix.CONSENSUS
+                                                            if not k.endswith("-agree")
                                                         ],
                                                     )
                                                     yield from capacity_live.jobs(
@@ -1682,6 +1707,7 @@ def order_followups(early_layouts, trimmed):
                                                         *capacity_mix.TRANSFER,
                                                         *capacity_mix.PHASE,
                                                         *capacity_mix.SLOTS,
+                                                        *capacity_mix.CONSENSUS,
                                                     ),
                                                 )
                                             # Test the complete edit history against the

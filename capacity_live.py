@@ -61,6 +61,10 @@ def config(k, task):
         import channel_phase
 
         info = channel_phase.checked()["files"][k]
+    elif k in m.CONSENSUS:
+        import channel_consensus
+
+        info = channel_consensus.checked(int(k.split("-")[1]))["files"][k]
     elif k in m.SLOTS:
         import channel_slots
 
@@ -295,6 +299,10 @@ def jobs(task, files=m.FILES):
             import channel_phase
 
             source = channel_phase.DONE
+        if k in m.CONSENSUS:
+            import channel_consensus
+
+            source = channel_consensus.done(int(k.split("-")[1]))
         if k in m.SLOTS:
             import channel_slots
 

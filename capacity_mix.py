@@ -97,6 +97,15 @@ PHASE = {
         ("random", "random undo"),
     )
 }
+CONSENSUS = {
+    f"consensus-{n}-{method}": f"{label} {size}"
+    for n, size in ((24, "2.69B"), (19, "2.39B"))
+    for method, label in (
+        ("agree", "Agreed scales"),
+        ("mean", "Norm-matched mean"),
+        ("roll", "Rotated scales"),
+    )
+}
 SLOTS = {
     f"slot-{n}-{method}": f"{label} {size}"
     for n, size in ((24, "2.69B"), (19, "2.39B"))
@@ -147,6 +156,7 @@ ALL = {
     **TRANSFER,
     **PHASE,
     **SLOTS,
+    **CONSENSUS,
     **ROUTES,
     **FILES,
     **RAW,
