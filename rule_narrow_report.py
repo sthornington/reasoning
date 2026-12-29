@@ -94,7 +94,11 @@ def database_calls(inputs, doc):
 def openings():
     lines = []
     for panel in trial.live.PANELS:
-        done = [a for a in trial.budget.ARMS if trial.marker(a, panel).is_file()]
+        done = [
+            a
+            for a in (*trial.budget.ARMS, *trial.local.ARMS)
+            if trial.marker(a, panel).is_file()
+        ]
         if not done:
             continue
         inputs = errors.panels(panel)

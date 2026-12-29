@@ -17,7 +17,7 @@ from width_study import read
 q = d.q
 ROOT = d.f.ROOT / "alone"
 FIRST = (s.TEACHER, *d.ROLES, *stride.ARMS)
-ARMS = (*FIRST, *d.trade.ARMS, *d.choice.ARMS, *d.budget.ARMS)
+ARMS = (*FIRST, *d.trade.ARMS, *d.choice.ARMS, *d.budget.ARMS, *d.local.ARMS)
 PARTS = ("replay", "new", "wording")
 COUNT = 32
 SEED = 391765
@@ -90,7 +90,7 @@ def jobs(roles=ARMS):
         else:
             launch = s.t.job(arm, "direct").command[:-3]
             need.append(marker(s.TEACHER))
-            if arm not in (*d.choice.ARMS, *d.budget.ARMS):
+            if arm not in (*d.choice.ARMS, *d.budget.ARMS, *d.local.ARMS):
                 need.append(stride.DONE if arm in stride.ARMS else d.marker(arm))
         yield Work(
             "rule-product-alone-" + arm,

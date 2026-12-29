@@ -196,7 +196,11 @@ def sequence_jobs():
             yield from rule_product_alone.jobs(budgets[1].ARMS)
             yield aligned[1].job()
             yield from rule_product_alone.jobs(aligned[1].ARMS)
+            local_repair = rule_anchor_trial.local
+            yield local_repair.job()
+            yield from rule_product_alone.jobs(local_repair.ARMS)
             for study, reset in (
+                (local_repair, local_repair.reset),
                 (budgets[1], budgets[1].reset),
                 (aligned[1], aligned[1].reset),
                 (rule_anchor_trial.prefix, rule_anchor_trial.PREFIX_RESET),
@@ -211,6 +215,7 @@ def sequence_jobs():
             yield from rule_budget_panel.jobs()
             for arm in (
                 *rule_anchor_trial.budget.ARMS,
+                *local_repair.ARMS,
                 *choice.ARMS,
                 *rule_anchor_trial.prefix.ARMS,
                 *rule_anchor_trial.stride.ARMS,
@@ -227,6 +232,7 @@ def sequence_jobs():
         *rule_anchor_trial.product.ARMS,
         *rule_anchor_trial.choice.ARMS,
         *rule_anchor_trial.budget.ARMS,
+        *rule_anchor_trial.local.ARMS,
         *rule_anchor_trial.stride.ARMS,
         *rule_anchor_trial.trade.ARMS,
     ):

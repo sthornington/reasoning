@@ -14,7 +14,12 @@ class Evaluation(TestCase):
 
     def test_schedule(self):
         start, teacher, during, *rest = p.jobs()
-        self.assertEqual(len(rest), 2 + len(p.t.budget.ARMS))
+        expected = ("slice", "shield", *p.t.budget.ARMS, *p.t.local.ARMS)
+        self.assertEqual([j.marker for j in rest], list(map(p.marker, expected)))
+        for job in rest[-len(p.t.local.ARMS) :]:
+            self.assertIn(p.t.local.DONE, job.requires)
+            for panel in p.t.live.PANELS:
+                self.assertIn(p.t.marker(p.t.local.reset, panel), job.requires)
         self.assertEqual(teacher.marker, p.marker(p.TEACHER))
         self.assertIn(start.marker, teacher.requires)
         for s in p.t.budget.STUDIES:

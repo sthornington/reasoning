@@ -331,7 +331,7 @@ def behavior(study=anchor, reset=trial.RESET):
         stages.extend(errors.rows(panel, done))
         if study in trial.PACKED_STUDIES:
             losses.extend(errors.rows(panel, done, study.PARENT))
-        if study in (trial.choice, *trial.budget.STUDIES):
+        if study in (trial.choice, *trial.budget.STUDIES, trial.local):
             for method in done:
                 for ref in study.CONTROLS[method]:
                     if ref not in scores and trial.marker(ref, panel).is_file():
@@ -357,7 +357,7 @@ def behavior(study=anchor, reset=trial.RESET):
                     controls.append(other)
                 if method == "product-high" and "grow-high" in done:
                     controls.append("grow-high")
-            if study in (trial.trade, trial.choice, *trial.budget.STUDIES):
+            if study in (trial.trade, trial.choice, *trial.budget.STUDIES, trial.local):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
                 controls.append(study.PARENT)
@@ -420,6 +420,7 @@ def behavior(study=anchor, reset=trial.RESET):
             )
             for s in trial.budget.STUDIES
         },
+        trial.local: "### Did local reconstruction restore independent decisions?",
         trial.stride: "### Do eighth-strength edits preserve independent decisions?",
         trial.prefix: "### Did prefix distillation improve independent reasoning and tools?",
         trial.keep: "### Did protection recover lost searches after reloading?",
@@ -435,7 +436,12 @@ def behavior(study=anchor, reset=trial.RESET):
         *logic.table(profiles),
         *table(rows),
         *errors.table(stages),
-        *errors.table(losses, "During" if study in trial.budget.STUDIES else "Shield"),
+        *errors.table(
+            losses,
+            study.PARENT
+            if study == trial.local
+            else ("During" if study in trial.budget.STUDIES else "Shield"),
+        ),
         *(
             [
                 "Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.",
@@ -628,6 +634,7 @@ def intact():
     import rule_conservation
     import rule_exchange_report
     import rule_kept_report
+    import rule_local_report
     import rule_narrow_report
     import rule_prefix_report
     import rule_product_alone_report
@@ -668,6 +675,8 @@ def intact():
         + behavior(trial.trade, trial.TRADE_RESET)
         + behavior(trial.choice, trial.CHOICE_RESET)
         + [line for s in trial.budget.STUDIES for line in behavior(s, s.reset)]
+        + rule_local_report.report()
+        + behavior(trial.local, trial.local.reset)
         + rule_budget_boundary.report()
         + rule_budget_panel.report()
         + rule_narrow_report.openings()
