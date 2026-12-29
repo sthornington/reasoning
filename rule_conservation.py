@@ -85,6 +85,9 @@ def report():
             *t.keep.ARMS,
             *t.prefix.ARMS,
             *t.product.ARMS,
+            *t.trade.ARMS,
+            *t.choice.ARMS,
+            *t.budget.ARMS,
             *t.stride.ARMS,
         )
         for k in names:

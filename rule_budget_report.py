@@ -22,8 +22,28 @@ def allocation(budget, decision):
     return " / ".join(str(n) for n in b.OPTIONS[budget][decision])
 
 
+def solved(record):
+    return {(skill, i) for skill, rows in record.items() for i in b.choice.hits(rows)}
+
+
+def interaction(base, alone, combined):
+    """Test losses missed by the union of exact two-layer interventions."""
+    initial = solved(base)
+    failed = set().union(*(initial - solved(step) for step in alone))
+    lost = initial - solved(combined)
+    return (
+        len(initial),
+        len(failed),
+        len(lost),
+        len(failed & lost),
+        len(lost - failed),
+        len(failed - lost),
+        len(initial - (lost | failed)),
+    )
+
+
 def report():
-    areas, details, sites, files = [], [], [], []
+    areas, details, sites, files, changes = [], [], [], [], []
     for study in f.STUDIES:
         if not study.DONE.is_file():
             continue
@@ -42,7 +62,17 @@ def report():
                     ]
                 )
             sites.append(row(n, *pair, *cells))
-        for name, v in data["files"].items():
+        for mode, name in enumerate(study.ARMS):
+            v = data["files"][name]
+            selected = [step["alone"][step["choice"][mode]] for step in data["trials"]]
+            changes.append(
+                row(
+                    name,
+                    *interaction(
+                        data["baseline"]["selection"], selected, v["tests"]["selection"]
+                    ),
+                )
+            )
             files.append(
                 row(
                     name,
@@ -88,6 +118,12 @@ def report():
         "| Budget | Sample | File | Solved /48 | Gained | Lost | Worst /8 |",
         "|---|---|---|---:|---:|---:|---:|",
         *areas,
+        "",
+        "For each exported plan, we also tested each of its thirteen layer pairs in isolation, including the pairs chosen jointly. On the selection sample, Flagged counts During successes broken by any of those interventions. Lost counts those broken by the assembled file. Both appears in both sets. Only combined counts new failures that no individual intervention revealed. Only isolated counts warnings that vanished. Neither counts successes preserved by every intervention and the assembled file. These are exploratory counts. Small accumulated changes can cross a decision threshold without implying a particular interaction mechanism.",
+        "",
+        "| File | During correct | Flagged | Lost | Both | Only combined | Only isolated | Neither |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        *changes,
         "",
         "The layer table gives the chosen numbers to remove at A and B. Each subsequent count is the number of lost responses across all skills for a candidate allocation. Even splits the cuts equally. More at B and More at A put the heavier cut on the named layer. The selection rule first minimizes the worst loss count on any one skill, so the chosen allocation can have higher total losses. Rows follow the order of the joint search.",
         "",

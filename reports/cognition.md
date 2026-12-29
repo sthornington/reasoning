@@ -22531,6 +22531,9 @@ Every arithmetic pair increases the final withdrawal by one. The correct answer 
 | fresh | free | 8 | 3 | 3 | 0 | 0 | 2 | 0 | 0 |
 | fresh | shield | 9 | 4 | 3 | 1 | 0 | 0 | 0 | 0 |
 | fresh | card-needed | 10 | 4 | 2 | 1 | 1 | 0 | 0 | 0 |
+| fresh | product-high | 10 | 5 | 3 | 0 | 0 | 0 | 0 | 0 |
+| fresh | product-low | 8 | 3 | 3 | 0 | 2 | 0 | 0 | 0 |
+| fresh | grow-high | 12 | 6 | 2 | 0 | 0 | 0 | 0 | 0 |
 
 In each of twelve games the model must test two different buttons and submit the correct order. Strict is the official score. Separated counts additional correct orders using only the three required uppercase letters and spaces or commas between them. Order includes both. Wrong is a valid permutation with a different order. Invalid includes unfinished final answers. Earlier means the model failed to complete two legal tests.
 
@@ -22545,6 +22548,9 @@ In each of twelve games the model must test two different buttons and submit the
 | fresh | free | 12 | 0 | 4 | 4 | 4 | 4 | 0 |
 | fresh | shield | 12 | 0 | 8 | 8 | 3 | 1 | 0 |
 | fresh | card-needed | 12 | 0 | 8 | 8 | 3 | 1 | 0 |
+| fresh | product-high | 8 | 0 | 4 | 4 | 4 | 0 | 4 |
+| fresh | product-low | 12 | 0 | 2 | 2 | 2 | 8 | 0 |
+| fresh | grow-high | 12 | 0 | 8 | 8 | 3 | 1 | 0 |
 
 ### Where does the one-unit arithmetic response survive?
 
@@ -23001,6 +23007,92 @@ The individual interventions below use only the selection sample. Group indices 
 | 30 | Restore | 16 | 2 | 1 | 0.5146 | 13 | 0 | 0 | 0.2603 |
 | 31 | Restore | 14 | 0 | 1 | 0.5364 | 13 | 0 | 0 | 0.2602 |
 
+### Where can the wider student afford to lose channels?
+
+The [allocation test](ACTIVATIONS.md#does-the-placement-of-a-large-cut-depend-on-which-layers-have-already-changed) starts with During. Alone picks cuts for each pair of layers independently. Joint repeats the choices with the later cuts in place. Both keep the original precision and slice the same rank-four adapters. Budget gives the average groups left per layer. Each group contains 256 feed-forward channels. File totals include the adapter.
+
+| Deployment | Parameters | Bytes | Adapter bytes | Groups retained from layer 0 to 25 |
+|---|---:|---:|---:|---|
+| budget24-alone | 2,693,495,808 | 1,573,569,920 | 1,182,048 | 24, 15, 24, 33, 33, 15, 15, 15, 33, 33, 24, 15, 24, 24, 33, 24, 24, 15, 33, 24, 15, 24, 33, 33, 24, 15 |
+| budget24-joint | 2,693,495,808 | 1,573,569,920 | 1,182,048 | 33, 24, 15, 15, 24, 33, 24, 15, 33, 24, 24, 33, 24, 15, 15, 33, 24, 15, 33, 24, 15, 24, 33, 33, 24, 15 |
+
+Selection and Check use 48 responses each. The scores require every predicted token through stop to match, given the preceding correct tokens. For logic, riddles, arithmetic and ordering the prior work is also supplied. These are internal diagnostics. Check uses separate examples after freezing all choices. Gains and losses refer to the starting file on that sample. Worst is the highest loss count across the six skills.
+
+| Budget | Sample | File | Solved /48 | Gained | Lost | Worst /8 |
+|---|---|---|---:|---:|---:|---:|
+| 24 | selection | During | 29 | 0 | 0 | 0 |
+| 24 | selection | budget24-alone | 16 | 1 | 14 | 4 |
+| 24 | selection | budget24-joint | 22 | 1 | 8 | 4 |
+| 24 | check | During | 32 | 0 | 0 | 0 |
+| 24 | check | budget24-alone | 12 | 0 | 20 | 8 |
+| 24 | check | budget24-joint | 16 | 0 | 16 | 5 |
+
+For each exported plan, we also tested each of its thirteen layer pairs in isolation, including the pairs chosen jointly. On the selection sample, Flagged counts During successes broken by any of those interventions. Lost counts those broken by the assembled file. Both appears in both sets. Only combined counts new failures that no individual intervention revealed. Only isolated counts warnings that vanished. Neither counts successes preserved by every intervention and the assembled file. These are exploratory counts. Small accumulated changes can cross a decision threshold without implying a particular interaction mechanism.
+
+| File | During correct | Flagged | Lost | Both | Only combined | Only isolated | Neither |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| budget24-alone | 29 | 3 | 14 | 2 | 12 | 1 | 14 |
+| budget24-joint | 29 | 4 | 8 | 3 | 5 | 1 | 20 |
+
+The layer table gives the chosen numbers to remove at A and B. Each subsequent count is the number of lost responses across all skills for a candidate allocation. Even splits the cuts equally. More at B and More at A put the heavier cut on the named layer. The selection rule first minimizes the worst loss count on any one skill, so the chosen allocation can have higher total losses. Rows follow the order of the joint search.
+
+| Budget | A | B | Alone A / B | Even | More at B | More at A | Joint A / B | Even | More at B | More at A |
+|---:|---:|---:|---|---:|---:|---:|---|---:|---:|---:|
+| 24 | 23 | 25 | 0 / 18 | 2 | 1 | 3 | 0 / 18 | 2 | 1 | 3 |
+| 24 | 21 | 24 | 9 / 9 | 1 | 2 | 5 | 9 / 9 | 2 | 4 | 5 |
+| 24 | 20 | 22 | 18 / 0 | 1 | 5 | 1 | 18 / 0 | 3 | 6 | 3 |
+| 24 | 17 | 18 | 18 / 0 | 1 | 1 | 0 | 18 / 0 | 2 | 5 | 2 |
+| 24 | 16 | 19 | 9 / 9 | 0 | 0 | 0 | 9 / 9 | 2 | 2 | 3 |
+| 24 | 13 | 15 | 9 / 9 | 0 | 1 | 1 | 18 / 0 | 4 | 6 | 2 |
+| 24 | 11 | 14 | 18 / 0 | 1 | 1 | 1 | 0 / 18 | 4 | 2 | 3 |
+| 24 | 10 | 12 | 9 / 9 | 0 | 0 | 2 | 9 / 9 | 4 | 5 | 6 |
+| 24 | 7 | 8 | 18 / 0 | 1 | 2 | 0 | 18 / 0 | 10 | 10 | 8 |
+| 24 | 6 | 9 | 18 / 0 | 0 | 1 | 0 | 9 / 9 | 6 | 9 | 10 |
+| 24 | 3 | 5 | 0 / 18 | 0 | 0 | 1 | 18 / 0 | 8 | 11 | 7 |
+| 24 | 1 | 4 | 18 / 0 | 1 | 1 | 0 | 9 / 9 | 6 | 9 | 8 |
+| 24 | 0 | 2 | 9 / 9 | 0 | 0 | 4 | 0 / 18 | 10 | 8 | 14 |
+
+The final column reports cross entropy in nats per token with equal weight per response.
+
+| Budget | Sample | File | Skill | Solved /8 | Gained | Lost | Nats |
+|---|---|---|---|---:|---:|---:|---:|
+| 24 | selection | During | product | 8 | 0 | 0 | 0.0004 |
+| 24 | selection | During | tool | 6 | 0 | 0 | 0.0858 |
+| 24 | selection | During | logic | 8 | 0 | 0 | 0.0023 |
+| 24 | selection | During | riddle | 7 | 0 | 0 | 0.1276 |
+| 24 | selection | During | arithmetic | 0 | 0 | 0 | 3.6895 |
+| 24 | selection | During | ordering | 0 | 0 | 0 | 6.5274 |
+| 24 | selection | budget24-alone | product | 5 | 0 | 3 | 0.2183 |
+| 24 | selection | budget24-alone | tool | 4 | 1 | 3 | 0.3446 |
+| 24 | selection | budget24-alone | logic | 4 | 0 | 4 | 0.5318 |
+| 24 | selection | budget24-alone | riddle | 3 | 0 | 4 | 1.2039 |
+| 24 | selection | budget24-alone | arithmetic | 0 | 0 | 0 | 2.5190 |
+| 24 | selection | budget24-alone | ordering | 0 | 0 | 0 | 4.7864 |
+| 24 | selection | budget24-joint | product | 4 | 0 | 4 | 0.4454 |
+| 24 | selection | budget24-joint | tool | 6 | 1 | 1 | 0.2193 |
+| 24 | selection | budget24-joint | logic | 7 | 0 | 1 | 0.3689 |
+| 24 | selection | budget24-joint | riddle | 5 | 0 | 2 | 0.7566 |
+| 24 | selection | budget24-joint | arithmetic | 0 | 0 | 0 | 2.4897 |
+| 24 | selection | budget24-joint | ordering | 0 | 0 | 0 | 4.2423 |
+| 24 | check | During | product | 8 | 0 | 0 | 0.0008 |
+| 24 | check | During | tool | 8 | 0 | 0 | 0.0249 |
+| 24 | check | During | logic | 8 | 0 | 0 | 0.0054 |
+| 24 | check | During | riddle | 8 | 0 | 0 | 0.0358 |
+| 24 | check | During | arithmetic | 0 | 0 | 0 | 3.8065 |
+| 24 | check | During | ordering | 0 | 0 | 0 | 6.6016 |
+| 24 | check | budget24-alone | product | 4 | 0 | 4 | 0.1822 |
+| 24 | check | budget24-alone | tool | 0 | 0 | 8 | 0.4671 |
+| 24 | check | budget24-alone | logic | 4 | 0 | 4 | 0.8193 |
+| 24 | check | budget24-alone | riddle | 4 | 0 | 4 | 0.8318 |
+| 24 | check | budget24-alone | arithmetic | 0 | 0 | 0 | 2.7267 |
+| 24 | check | budget24-alone | ordering | 0 | 0 | 0 | 4.5673 |
+| 24 | check | budget24-joint | product | 5 | 0 | 3 | 0.1614 |
+| 24 | check | budget24-joint | tool | 3 | 0 | 5 | 0.3220 |
+| 24 | check | budget24-joint | logic | 5 | 0 | 3 | 0.5302 |
+| 24 | check | budget24-joint | riddle | 3 | 0 | 5 | 1.1329 |
+| 24 | check | budget24-joint | arithmetic | 0 | 0 | 0 | 2.7071 |
+| 24 | check | budget24-joint | ordering | 0 | 0 | 0 | 4.4128 |
+
 ### Can the model multiply without a supplied digit?
 
 The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a-supplied-digit) gives only the question. Replay reuses the checked products. New uses disjoint factor pairs and Wording repeats the new set with a paraphrase. Both wordings requires all four answers per pair. Direct allows 24 tokens with model-specific answer formatting. The 120B teacher also has a 768-token deliberating run. Kept, missed and added refer to each teacher setting separately.
@@ -23133,6 +23225,20 @@ The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a
 | choice-trim | direct | wording | 64 | 38 | 38 | 26 | 0 | 38 | 26 | 0 |
 | choice-trim | direct | wording pairs | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
 | choice-trim | direct | both wordings | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| budget24-alone | direct | replay | 64 | 45 | 45 | 19 | 0 | 45 | 19 | 0 |
+| budget24-alone | direct | replay pairs | 32 | 18 | 18 | 14 | 0 | 18 | 14 | 0 |
+| budget24-alone | direct | new | 64 | 44 | 44 | 20 | 0 | 44 | 20 | 0 |
+| budget24-alone | direct | new pairs | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| budget24-alone | direct | wording | 64 | 43 | 43 | 21 | 0 | 43 | 21 | 0 |
+| budget24-alone | direct | wording pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| budget24-alone | direct | both wordings | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
+| budget24-joint | direct | replay | 64 | 43 | 43 | 21 | 0 | 43 | 21 | 0 |
+| budget24-joint | direct | replay pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| budget24-joint | direct | new | 64 | 35 | 35 | 29 | 0 | 35 | 29 | 0 |
+| budget24-joint | direct | new pairs | 32 | 10 | 10 | 22 | 0 | 10 | 22 | 0 |
+| budget24-joint | direct | wording | 64 | 36 | 36 | 28 | 0 | 36 | 28 | 0 |
+| budget24-joint | direct | wording pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| budget24-joint | direct | both wordings | 32 | 8 | 8 | 24 | 0 | 8 | 24 | 0 |
 
 The following comparisons use the same short allowance on both sides. Gains and losses refer to the first file relative to the second.
 
@@ -23306,6 +23412,41 @@ The following comparisons use the same short allowance on both sides. Gains and 
 | choice-trim | trim-only | wording | 3 | 5 | 35 |
 | choice-trim | trim-only | wording pairs | 1 | 2 | 13 |
 | choice-trim | trim-only | both wordings | 3 | 1 | 10 |
+| budget24-alone | during | replay | 0 | 19 | 45 |
+| budget24-alone | during | replay pairs | 0 | 14 | 18 |
+| budget24-alone | during | new | 1 | 20 | 43 |
+| budget24-alone | during | new pairs | 0 | 15 | 16 |
+| budget24-alone | during | wording | 1 | 20 | 42 |
+| budget24-alone | during | wording pairs | 1 | 14 | 16 |
+| budget24-alone | during | both wordings | 0 | 16 | 14 |
+| budget24-alone | shield | replay | 8 | 5 | 37 |
+| budget24-alone | shield | replay pairs | 4 | 3 | 14 |
+| budget24-alone | shield | new | 12 | 8 | 32 |
+| budget24-alone | shield | new pairs | 5 | 4 | 11 |
+| budget24-alone | shield | wording | 10 | 6 | 33 |
+| budget24-alone | shield | wording pairs | 6 | 3 | 11 |
+| budget24-alone | shield | both wordings | 4 | 2 | 10 |
+| budget24-joint | during | replay | 0 | 21 | 43 |
+| budget24-joint | during | replay pairs | 0 | 17 | 15 |
+| budget24-joint | during | new | 1 | 29 | 34 |
+| budget24-joint | during | new pairs | 0 | 21 | 10 |
+| budget24-joint | during | wording | 1 | 27 | 35 |
+| budget24-joint | during | wording pairs | 1 | 19 | 11 |
+| budget24-joint | during | both wordings | 0 | 22 | 8 |
+| budget24-joint | shield | replay | 8 | 7 | 35 |
+| budget24-joint | shield | replay pairs | 2 | 4 | 13 |
+| budget24-joint | shield | new | 8 | 13 | 27 |
+| budget24-joint | shield | new pairs | 3 | 8 | 7 |
+| budget24-joint | shield | wording | 8 | 11 | 28 |
+| budget24-joint | shield | wording pairs | 5 | 7 | 7 |
+| budget24-joint | shield | both wordings | 2 | 6 | 6 |
+| budget24-joint | budget24-alone | replay | 2 | 4 | 41 |
+| budget24-joint | budget24-alone | replay pairs | 0 | 3 | 15 |
+| budget24-joint | budget24-alone | new | 3 | 12 | 32 |
+| budget24-joint | budget24-alone | new pairs | 2 | 8 | 8 |
+| budget24-joint | budget24-alone | wording | 0 | 7 | 36 |
+| budget24-joint | budget24-alone | wording pairs | 0 | 5 | 12 |
+| budget24-joint | budget24-alone | both wordings | 0 | 6 | 8 |
 
 The following diagnostic aligns identical operands and wording. Work supplies the expression and its hundreds digit in the work field and scores the next two digits and boundary. Alone asks for a finished integer from the question. The work field, length limit and completion criterion also change. A difference cannot be attributed solely to the first digit.
 
@@ -23356,6 +23497,8 @@ This exploratory diagnostic counts 128 responses to 64 fresh products across bot
 | trim-only | direct | 75 | 0 | 7 | 53 | 29 | 66 | 26 | 23 | 2 | 3 |
 | choice-joint | direct | 77 | 1 | 9 | 49 | 23 | 66 | 26 | 20 | 3 | 0 |
 | choice-trim | direct | 77 | 1 | 10 | 49 | 24 | 66 | 27 | 19 | 4 | 0 |
+| budget24-alone | direct | 87 | 6 | 5 | 30 | 21 | 66 | 20 | 12 | 1 | 3 |
+| budget24-joint | direct | 71 | 3 | 6 | 51 | 27 | 66 | 26 | 25 | 5 | 5 |
 
 Seconds include request preparation and inference for all 192 questions after loading. Student buffers are reported allocations. The teacher uses a different engine.
 
@@ -23379,6 +23522,8 @@ Seconds include request preparation and inference for all 192 questions after lo
 | trim-only | direct | 961 | 0 | 4.68 | 3,433.53 |
 | choice-joint | direct | 962 | 0 | 4.55 | 3,437.12 |
 | choice-trim | direct | 962 | 0 | 4.48 | 3,433.53 |
+| budget24-alone | direct | 955 | 0 | 4.62 | 3,418.06 |
+| budget24-joint | direct | 961 | 0 | 4.58 | 3,418.06 |
 
 ### Did restoring physical weights recover independent decisions?
 
@@ -23392,6 +23537,7 @@ Answers counts individual correct answers out of 112. Unaided counts the 48 pair
 | fresh | shield | 44 | 14 | 0 | 12 | 13 | 27 | 3 | 0 | 74,051 | 189.92 | 3,437.12 |
 | fresh | product-high | 42 | 13 | 0 | 13 | 12 | 28 | 3 | 0 | 70,421 | 212.28 | 3,440.92 |
 | fresh | product-low | 41 | 9 | 0 | 17 | 8 | 32 | 4 | 0 | 75,715 | 186.48 | 3,440.92 |
+| fresh | grow-high | 50 | 17 | 0 | 9 | 15 | 25 | 2 | 0 | 72,906 | 172.51 | 3,484.02 |
 
 The sixteen logic questions require exactly one true statement. For each reply, we counted how many statements would be true if its proposed person held the key. Invalid includes unfinished responses and replies outside the four names. This diagnostic does not show how the model arrived at the answer.
 
@@ -23402,6 +23548,7 @@ The sixteen logic questions require exactly one true statement. For each reply, 
 | fresh | shield | 0 | 0 | 4 | 9 | 2 | 1 |
 | fresh | product-high | 0 | 2 | 5 | 6 | 3 | 0 |
 | fresh | product-low | 0 | 2 | 3 | 6 | 5 | 0 |
+| fresh | grow-high | 0 | 1 | 4 | 7 | 4 | 0 |
 
 | Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -23487,6 +23634,15 @@ The sixteen logic questions require exactly one true statement. For each reply, 
 | fresh | product-high | product-low | rule | 8 | 1 | 1 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
 | fresh | product-high | product-low | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
 | fresh | product-high | product-low | All pairs | 56 | 13 | 16 | 8 | 5 | 48 | 15 | 33 | 8 | 5 |
+| fresh | product-high | grow-high | balance | 8 | 6 | 5 | 0 | 1 | 7 | 4 | 3 | 0 | 1 |
+| fresh | product-high | grow-high | order | 8 | 3 | 3 | 1 | 1 | 8 | 3 | 5 | 1 | 1 |
+| fresh | product-high | grow-high | grid | 8 | 6 | 4 | 0 | 2 | 8 | 4 | 4 | 0 | 2 |
+| fresh | product-high | grow-high | evidence | 8 | 2 | 3 | 3 | 2 | 8 | 3 | 5 | 3 | 2 |
+| fresh | product-high | grow-high | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | product-high | grow-high | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | product-high | grow-high | rule | 8 | 2 | 1 | 0 | 1 | 1 | 1 | 0 | 0 | 0 |
+| fresh | product-high | grow-high | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| fresh | product-high | grow-high | All pairs | 56 | 19 | 16 | 4 | 7 | 48 | 15 | 33 | 4 | 6 |
 | fresh | product-low | intact | balance | 8 | 8 | 3 | 0 | 5 | 7 | 2 | 5 | 0 | 5 |
 | fresh | product-low | intact | order | 8 | 7 | 2 | 0 | 5 | 8 | 2 | 6 | 0 | 5 |
 | fresh | product-low | intact | grid | 8 | 8 | 3 | 0 | 5 | 8 | 3 | 5 | 0 | 5 |
@@ -23505,6 +23661,24 @@ The sixteen logic questions require exactly one true statement. For each reply, 
 | fresh | product-low | shield | rule | 8 | 0 | 1 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
 | fresh | product-low | shield | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
 | fresh | product-low | shield | All pairs | 56 | 17 | 13 | 6 | 10 | 48 | 12 | 36 | 6 | 10 |
+| fresh | grow-high | intact | balance | 8 | 8 | 6 | 0 | 2 | 7 | 5 | 2 | 0 | 2 |
+| fresh | grow-high | intact | order | 8 | 7 | 3 | 0 | 4 | 8 | 3 | 5 | 0 | 4 |
+| fresh | grow-high | intact | grid | 8 | 8 | 6 | 0 | 2 | 8 | 6 | 2 | 0 | 2 |
+| fresh | grow-high | intact | evidence | 8 | 6 | 2 | 0 | 4 | 8 | 2 | 6 | 0 | 4 |
+| fresh | grow-high | intact | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | grow-high | intact | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| fresh | grow-high | intact | rule | 8 | 2 | 2 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
+| fresh | grow-high | intact | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
+| fresh | grow-high | intact | All pairs | 56 | 32 | 19 | 0 | 13 | 48 | 17 | 31 | 0 | 13 |
+| fresh | grow-high | shield | balance | 8 | 4 | 6 | 3 | 1 | 7 | 5 | 2 | 3 | 1 |
+| fresh | grow-high | shield | order | 8 | 5 | 3 | 1 | 3 | 8 | 3 | 5 | 1 | 3 |
+| fresh | grow-high | shield | grid | 8 | 5 | 6 | 2 | 1 | 8 | 6 | 2 | 2 | 1 |
+| fresh | grow-high | shield | evidence | 8 | 3 | 2 | 0 | 1 | 8 | 2 | 6 | 0 | 1 |
+| fresh | grow-high | shield | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | grow-high | shield | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | grow-high | shield | rule | 8 | 0 | 2 | 2 | 0 | 1 | 1 | 0 | 1 | 0 |
+| fresh | grow-high | shield | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| fresh | grow-high | shield | All pairs | 56 | 17 | 19 | 8 | 6 | 48 | 17 | 31 | 7 | 6 |
 
 The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 

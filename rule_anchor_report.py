@@ -617,6 +617,8 @@ def narrower():
 
 def intact():
     import rule_anchor_flip
+    import rule_budget_boundary
+    import rule_budget_panel
     import rule_budget_report
     import rule_choice_map_report
     import rule_conservation
@@ -662,6 +664,8 @@ def intact():
         + behavior(trial.trade, trial.TRADE_RESET)
         + behavior(trial.choice, trial.CHOICE_RESET)
         + [line for s in trial.budget.STUDIES for line in behavior(s, s.reset)]
+        + rule_budget_boundary.report()
+        + rule_budget_panel.report()
         + rule_narrow_report.outcomes()
         + rule_anchor_flip.summary()
         + rule_anchor_flip.report()

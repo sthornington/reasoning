@@ -35,6 +35,8 @@ def sequence_jobs():
     import rule_anchor_flip
     import rule_anchor_trial
     import rule_balance_exchange
+    import rule_budget_boundary
+    import rule_budget_panel
     import rule_joint_trial as trial
     import rule_joint_year as year
     import rule_product_alone
@@ -178,9 +180,12 @@ def sequence_jobs():
                 if task.marker == rule_anchor_trial.marker("grow-high", "fresh"):
                     yield budgets[0].job()
                     yield from rule_product_alone.jobs(budgets[0].ARMS)
+            yield rule_budget_boundary.job("during")
             for arm in (*budgets[0].ARMS, budgets[0].reset):
                 for panel in rule_anchor_trial.live.PANELS:
                     yield rule_anchor_trial.job(arm, panel)
+            for role in ("shield", *budgets[0].ARMS):
+                yield rule_budget_boundary.job(role)
             yield budgets[1].job()
             yield from rule_product_alone.jobs(budgets[1].ARMS)
             for study, reset in (
@@ -192,6 +197,9 @@ def sequence_jobs():
                 for arm in (*study.ARMS, reset):
                     for panel in rule_anchor_trial.live.PANELS:
                         yield rule_anchor_trial.job(arm, panel)
+            for role in budgets[1].ARMS:
+                yield rule_budget_boundary.job(role)
+            yield from rule_budget_panel.jobs()
             for arm in (
                 *rule_anchor_trial.budget.ARMS,
                 *choice.ARMS,

@@ -3,6 +3,7 @@ from unittest.mock import patch
 
 import rule_anchor_trial as trial
 import rule_budget_files as f
+import rule_budget_report as report
 import rule_product_alone as alone
 from test_rule_product_trade import toy
 
@@ -34,6 +35,19 @@ class Budget(TestCase):
         self.assertLess(b.rank(base, even), b.rank(base, bad))
         self.assertEqual(b.best(base, [bad, even, even]), 1)
         self.assertEqual(b.best(base, [base] * 3), 0)
+
+    def test_combination_losses(self):
+        def rec(*values):
+            return {
+                "logic": [[i in values, 0.2] for i in range(5)],
+                "product": [[True, 0.2]],
+            }
+
+        # Only question 1 fails both alone and assembled. Question 2 fails in combination.
+        counts = report.interaction(
+            rec(0, 1, 2, 3), [rec(0, 2, 3), rec(1, 2, 3, 4)], rec(0, 3, 4)
+        )
+        self.assertEqual(counts, (5, 2, 2, 1, 1, 1, 2))
 
     def test_contribution(self):
         import torch

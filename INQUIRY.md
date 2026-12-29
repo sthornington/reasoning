@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+In the [2.69B allocation study](INQUIRY.md#can-small-losses-predict-the-damage-from-a-large-cut), twelve of fourteen lost responses had survived every individual cut. Choosing cuts together improved a second internal score but hurt unaided multiplication. At the same 1.57 GB, the joint and isolated rankings solved eight and fourteen pairs respectively. The wider student solved 30 and the 120B teacher solved 32.
+
 The [four-layer arithmetic repair](INQUIRY.md#what-did-the-arithmetic-repair-cost-in-tool-use) raised multiplication from 12 to 16 of 32 pairs. Staying under 1.60 GB cut searches from 54 to 22 of 192. Allowing the file to grow to 1.64 GB recovered the total to 55, but lost 19 of Shield's original successes. The 120B teacher solved all 32 multiplication pairs.
 
 With 768 tokens per action, the protected student solved 52 of 192 offline searches, up from three before training. The 120B teacher solved 188. Keeping the longer instructions and requiring an immediate action raised the student's score to 97, but cost it four supplied-evidence readings overall.
@@ -7853,6 +7855,8 @@ On the reused reasoning panel, the high copy with cuts solved 13 of 48 unaided p
 
 At exactly the same file size the low-ranked restoration solved nine of 48 unaided pairs, keeping eight teacher successes and missing 32. The high-ranked restoration gained seven and lost three relative to the low one. It passed two more arithmetic pairs, one more ordering pair and one more grid pair on net. On supplied evidence it fell from four pairs to three. Both copies won zero games. The arithmetic ranking showed a possible advantage over the matched control while leaving every broader target out of reach.
 
+The larger high copy restored some of the arithmetic performance. It passed 17 of 48 unaided pairs, with eight gains and five losses relative to Shield. It kept 15 of the teacher's 40 unaided pairs. It passed two of eight supplied-evidence pairs. On games it completed both legal probes in all twelve and returned eight correct orders with extra spaces or commas. None passed strict scoring. During had twelve strict wins. The [game breakdown](reports/cognition.md#which-parts-of-the-calculation-and-game-survived) also shows four failures to finish the two legal tests when the compensating cuts were present.
+
 The [next ranking](ACTIVATIONS.md#can-a-direct-test-of-complete-decisions-rank-the-same-groups-better) measures broken products and tool actions before choosing groups. It uses the original 1.60 GB student and edits one layer.
 
 ### Did ranking by broken answers help on separate examples?
@@ -7883,6 +7887,41 @@ Deleting the selected groups alone saved 3,766,144 bytes, or 0.24% of the file. 
 On the other year the deletion passed 26 of 120 searches under both phrasings, down from 27 with no new gains. It retained the same five search pairs in both directions and all ten prior reading successes. It still missed 35 of 45 teacher search successes.
 
 The [larger allocation experiment](ACTIVATIONS.md#does-the-placement-of-a-large-cut-depend-on-which-layers-have-already-changed) returns to the stronger 3.25B student. It tests two deployment budgets and measures how often a decision about where to remove weights changes after other layers have already been cut.
+
+### Can small losses predict the damage from a large cut?
+
+**Twelve of fourteen lost responses had survived every cut in isolation.** We started from During, the 3.25B student trained on verified 120B demonstrations. We paired the 26 layers and removed 18 groups of 256 feed-forward channels per pair. We could remove nine from each layer or all eighteen from either one. Each choice had the same storage cost. The original rank-four adapter followed the surviving channels. No further training took place.
+
+For the [isolated ranking](ACTIVATIONS.md#does-the-placement-of-a-large-cut-depend-on-which-layers-have-already-changed), we tested each choice against During alone. For the joint ranking we worked backwards through the model, keeping all the later cuts in place. That changed the preferred allocation in six of thirteen pairs. Both files reloaded with 2,693,495,808 parameters in 1,573,569,920 bytes, including their adapters. Relative to During, that saves 17.0% of stored parameters and 15.4% of bytes.
+
+| On the selection sample | Chosen separately | Chosen jointly |
+|---|---:|---:|
+| During successes | 29 | 29 |
+| Broken by at least one chosen layer pair alone | 3 | 4 |
+| Broken after combining cuts | 14 | 8 |
+| Broken both alone and together | 2 | 3 |
+| Broken only in combination | 12 | 5 |
+
+For both files we applied each of the thirteen selected changes separately to the original model. This checks whether screening for individually harmful changes would have caught the lost answers. It missed most of them. Small changes can accumulate until a different token wins. The counts alone cannot distinguish accumulation from other interactions between layers. See the [layer choices and losses](reports/cognition.md#where-can-the-wider-student-afford-to-lose-channels).
+
+**The ranking reversed when we asked the files to multiply on their own.** On the separate internal sample the joint file kept 16 of During's 32 successes. The isolated file kept twelve. Yet in independent generation the isolated file solved fourteen multiplication pairs and the joint file solved just eight, all of which the isolated file also solved. This is a reused diagnostic with more operands and two wordings. It does not exactly repeat the internal test.
+
+| Test | During | Isolated | Joint |
+|---|---:|---:|---:|
+| Check products /8 | 8 | 4 | 5 |
+| Check tool actions /8 | 8 | 0 | 3 |
+| Logic after supplied work /8 | 8 | 4 | 5 |
+| Riddles after supplied work /8 | 8 | 4 | 3 |
+| Arithmetic after supplied work /8 | 0 | 0 | 0 |
+| Ordering after supplied work /8 | 0 | 0 | 0 |
+| Unaided products across both wordings /128 | 125 | 87 | 71 |
+| Unaided pairs correct under both wordings /32 | 30 | 14 | 8 |
+| Deployment server buffers in MiB | 3,691.20 | 3,418.06 | 3,418.06 |
+| Multiplication generation time in seconds | 4.84 | 4.62 | 4.58 |
+
+The 120B teacher passed all 32 unaided pairs. The isolated file lost eighteen teacher successes and the joint file lost 24. Times cover all 192 multiplication responses including the earlier replay, excluding model loading. Each timing is a single observation. The server allocation is a separate measure from total system memory.
+
+There is a weakness in the selection criterion. Neither sample contained a single prior success for arithmetic or ordering after supplying the native calculation. Those skills could affect the loss tie-breaker but offered no successful cases to protect. The [boundary check](ACTIVATIONS.md#does-the-answer-boundary-hide-correct-use-of-supplied-work) tests whether exact token scoring hid correct replies. A [new draw](ACTIVATIONS.md#do-the-two-allocation-rules-transfer-to-another-draw) tests the files with no supplied work.
 
 ### Why did an irrelevant measurement help?
 
