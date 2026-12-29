@@ -143,6 +143,9 @@ def grouped_comparisons(records, known, groups):
         controls = {
             "repair": ("cut", "repack", "reverse"),
             "paired": ("repair", "swapped"),
+            "least": ("most", "cut"),
+            "leastfit": ("least", "mostfit", "repair"),
+            "mostfit": ("most",),
         }.get(arm, ())
         for other in controls:
             if (other, mode) not in records:
@@ -329,6 +332,14 @@ def report():
         mixed = trial.mix.checked()
         files = {**files, **mixed["files"]}
         lines.extend(coverage(mixed))
+    if trial.distributed.gaps.DONE.exists():
+        import rule_gaps_report
+
+        fitted = None
+        if trial.distributed.DONE.exists():
+            fitted = trial.distributed.checked()
+            files = {**files, **fitted["files"]}
+        lines.extend(rule_gaps_report.report(trial.distributed.config(), fitted))
     rows, costs, comparisons, actions = [], [], [], []
     for task in trial.TASKS:
         arms = [k for k in files if trial.marker(k, task).exists()]

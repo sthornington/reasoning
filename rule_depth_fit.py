@@ -2,11 +2,13 @@
 
 import math
 import struct
+from bisect import bisect_left
 
 import bit_tensors
 import ffn_residual as packer
 import rule_depth_coverage as coverage
 import rule_depth_trace as t
+import rule_gaps as gaps
 from binding_portable import checksum
 from inquiry import write
 from skills_probe import digest
@@ -29,7 +31,7 @@ def job():
 
 
 def path(arm):
-    if arm not in (*ARMS, *CONTRAST, *coverage.ARMS):
+    if arm not in (*ARMS, *CONTRAST, *coverage.ARMS, *gaps.ARMS):
         raise ValueError("Unknown repair")
     return ROOT / (arm + ".gguf")
 
@@ -51,15 +53,26 @@ def config():
 def keep_name(name, start):
     if name in ("token_embd.weight", "output_norm.weight"):
         return name
-    if start not in t.STARTS or not name.startswith("blk."):
+    if type(start) is int and start in t.STARTS:
+        removed = tuple(range(start + 1, start + 1 + t.DROP))
+    elif (
+        isinstance(start, tuple)
+        and len(start) == t.DROP
+        and tuple(sorted(set(start))) == start
+        and all(type(k) is int and 6 <= k <= 24 for k in start)
+    ):
+        removed = start
+    else:
+        raise ValueError("Invalid layout")
+    if not name.startswith("blk."):
         raise ValueError("Unexpected cut")
     _, index, suffix = name.split(".", 2)
     i = int(index)
     if not 0 <= i < 26:
         raise ValueError("Unknown block")
-    if start < i <= start + t.DROP:
+    if i in removed:
         return None
-    return f"blk.{i if i <= start else i - t.DROP}.{suffix}"
+    return f"blk.{i - bisect_left(removed, i)}.{suffix}"
 
 
 def directory(q, start):
@@ -111,17 +124,26 @@ def directory(q, start):
 
 
 def export(gg, q, plan, target, replacement, arm):
+    if target not in plan[1] or (replacement is None) != (arm == "cut"):
+        raise ValueError("Unspecified edit")
+    edits = {} if replacement is None else {target: replacement}
+    return write_model(gg, q, plan, edits, path(arm))
+
+
+def write_model(gg, q, plan, edits, dest):
     import numpy as np
 
     header, kept, size = plan
-    dest = path(arm)
     tmp = dest.with_suffix(".partial")
-    if target not in kept or (replacement is None) != (arm == "cut"):
-        raise ValueError("Unspecified edit")
+    if any(
+        k not in kept or v.dtype != np.uint8 or v.nbytes != kept[k].n_bytes
+        for k, v in edits.items()
+    ):
+        raise ValueError("Invalid replacement tensor")
 
     def raw(name):
-        if name == target and replacement is not None:
-            return replacement.reshape(-1)
+        if name in edits:
+            return edits[name].reshape(-1)
         x = kept[name]
         return q.data[x.data_offset : x.data_offset + x.n_bytes]
 

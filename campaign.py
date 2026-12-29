@@ -359,6 +359,7 @@ def order_followups(early_layouts, trimmed):
     import rule_fit
     import rule_forecast
     import rule_fresh
+    import rule_gaps
     import rule_guidance
     import rule_invariant
     import rule_keys
@@ -1833,14 +1834,22 @@ def order_followups(early_layouts, trimmed):
                                                             yield rule_depth_trial.job(depth_arm, depth_task)
                                                     for transfer_file in (rule_compose.BOTH, "project"):
                                                         yield rule_tool_general.job(transfer_file, "fresh")
+                                                    yield rule_gaps.job()
+                                                    yield rule_depth_trial.distributed.job()
                                                     for depth_arm in rule_depth_trial.ALL:
                                                         yield rule_depth_trial.job(depth_arm, "fresh")
+                                                        if depth_arm == "repair":
+                                                            for layout in rule_depth_trial.distributed.ARMS:
+                                                                yield rule_depth_trial.job(layout, "short")
                                                     for depth_model in rule_depth_patch.FILES:
                                                         yield rule_depth_patch.job(depth_model)
                                                     yield rule_depth_trial.mix.extra.job()
                                                     yield rule_depth_trial.mix.job()
                                                     for depth_task in rule_depth_trial.TASKS:
                                                         for depth_arm in rule_depth_trial.mix.ARMS:
+                                                            yield rule_depth_trial.job(depth_arm, depth_task)
+                                                    for depth_task in ("tools", "fresh"):
+                                                        for depth_arm in rule_depth_trial.distributed.ARMS:
                                                             yield rule_depth_trial.job(depth_arm, depth_task)
                                                     yield rule_clue_fit.job()
                                                     for clue_task in ("Fifth","tools","logic"):

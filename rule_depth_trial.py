@@ -9,6 +9,7 @@ import rule_depth_fit as fit
 import rule_depth_mix as mix
 import rule_depth_pair as pair
 import rule_energy_trial as e
+import rule_gaps_fit as distributed
 import rule_tool_general as broad
 from binding_portable import checksum
 from inquiry import write
@@ -23,6 +24,8 @@ ALL = (*fit.ARMS, *pair.ARMS)
 
 
 def study(arm):
+    if arm in distributed.ARMS:
+        return distributed
     if arm in mix.ARMS:
         return mix
     if arm in pair.ARMS:
