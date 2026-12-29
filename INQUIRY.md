@@ -2,6 +2,8 @@
 
 A layer 22 edit improved the 1.72 GB student from 14 to 16 of 48 unaided reasoning pairs. It kept 15 of the 120B teacher's 41 successes. It found the right order in all twelve games, but ten replies failed the required format.
 
+The [1.38 GB replication](INQUIRY.md#did-the-pairing-advantage-repeat-at-138-gb) reduced the error in internal differences by just 1.1%. Every new layout scored zero of 32 independent multiplication pairs. We checked whether correct numbers were hidden in invalid answers.
+
 [One failure appeared before compression](INQUIRY.md#why-did-the-student-request-a-card-it-already-had). With a card supplied, adding an irrelevant reading switched the full trained student from the right archive request to asking for that card again in 22 of 24 decisions. Removing its training adapter eliminated those redundant requests but also lost useful searches.
 
 Choosing [new channel groups at fixed size](INQUIRY.md#did-the-new-channel-groups-preserve-reasoning) reduced the error in the model's internal responses by 11.3%. On independent multiplication the best new layout solved 16 of 32 pairs, ahead of the mismatched control at 11 and behind the original layout at 17. The 120B teacher solved all 32.
@@ -8212,6 +8214,22 @@ The [Check results](reports/cognition.md#did-the-reloaded-combinations-match-the
 Depth ranked gained 13 cases over its random control and lost four. Against Depth Low it gained four and lost seven. Half ranked gained 24 and lost six against its random control. Against Half High it gained five and lost seven. No ranked file retained every skill. At 1.57 GB both new files failed every database-first case. At 1.72 GB both failed every web-first case.
 
 The larger prediction error already appeared on the examples used to choose the layout. The model of layer effects predicted 85 passes for Half ranked. It passed 71, missing 18 predicted successes and adding four. The worst retained fraction across skills was predicted to be 45.5% but fell to zero. Depth ranked matched the 43 predicted passes in total while exchanging three cases in each direction. This limits how much we can trust a sum of individual effects when several layers change together.
+
+### Did the pairing advantage repeat at 1.38 GB?
+
+**The internal ranking repeated. The advantage on independent multiplication disappeared.** Paired again had the smallest error in the differences between the two sides of a problem. It reduced that error by 1.1% relative to the original cut, down from 11.3% at 1.72 GB. Every file kept 2,325,347,328 parameters and 1,382,638,976 bytes including a 985,440-byte adapter. Each new file changed all 26 layers. We verified independent reloads and rollback.
+
+| Layout | Groups exchanged | Difference error | Paired checks /56 | Broader checks /120 | Exact products /128 | Malformed /128 | Both wordings /32 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Aligned 18 Alone | 0 | 1.0023 | 8 | 18 | 0 | 127 | 0 |
+| Local | 89 | 1.2150 | 8 | 18 | 1 | 123 | 0 |
+| Path | 107 | 1.0639 | 8 | 19 | 3 | 115 | 0 |
+| Paired | 130 | 0.9913 | 8 | 21 | 1 | 125 | 0 |
+| Rotated | 129 | 1.0157 | 9 | 19 | 11 | 64 | 0 |
+
+The [paired and broader checks](reports/cognition.md#which-channel-groups-can-replace-the-original-cuts-in-aligned18-alone) supply the correct preceding tokens. Eight successes were shared across all five layouts. They were four arithmetic and four ordering pairs with the preceding work supplied. Only the mismatched control added a multiplication pair. The full student passed 42 of 56.
+
+The [independent test](reports/cognition.md#can-the-model-multiply-without-a-supplied-digit) requires four correct replies per pair. Across all five layouts, no rejected reply contained the correct product even as a separate run of digits among other text. Just one reply hit the limit. The full student got 125 individual answers and 30 pairs right. The 120B teacher got all 128 answers and all 32 pairs right at the same 24-token limit. These responses give no evidence that relaxing output format alone would recover the lost ability.
 
 ### Why did the student request a card it already had?
 

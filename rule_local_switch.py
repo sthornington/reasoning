@@ -133,6 +133,7 @@ def outcomes():
                 *t.port.ARMS,
                 *t.groups.ARMS,
                 *t.gates.ARMS,
+                *t.pull.ARMS,
             )
             if t.marker(n, panel).is_file()
         ]

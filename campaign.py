@@ -230,6 +230,7 @@ def sequence_jobs():
             port = rule_anchor_trial.port
             groups = rule_anchor_trial.groups
             gates = rule_anchor_trial.gates
+            pull = rule_anchor_trial.pull
             order = (
                 placement.PARENT,
                 *placement.ARMS,
@@ -237,6 +238,7 @@ def sequence_jobs():
                 groups.STUDIES[1].PARENT,
                 *groups.ARMS,
                 *gates.ARMS,
+                *pull.ARMS,
                 *mix.ARMS,
                 *center.ARMS,
                 *contrast.ARMS[1:],
@@ -264,9 +266,15 @@ def sequence_jobs():
                     for study in groups.STUDIES:
                         yield study.job()
                         yield from rule_product_alone.jobs(study.ARMS)
+                        if study is groups.STUDIES[1]:
+                            yield pull.job()
                         for panel in rule_anchor_trial.live.PANELS:
                             for arm in (*study.ARMS, study.reset):
                                 yield rule_anchor_trial.job(arm, panel)
+                            if study is groups.STUDIES[1]:
+                                for arm in (*pull.ARMS, pull.reset):
+                                    yield rule_anchor_trial.job(arm, panel)
+                    yield from rule_product_alone.jobs(pull.ARMS)
                     yield from rule_balance_parts.jobs()
                     for study in gates.STUDIES:
                         yield study.job()
@@ -274,6 +282,8 @@ def sequence_jobs():
                         for panel in rule_anchor_trial.live.PANELS:
                             for arm in (*study.ARMS, study.reset):
                                 yield rule_anchor_trial.job(arm, panel)
+                    for arm in pull.ARMS:
+                        yield rule_transfer_work.job(arm)
                     yield from rule_product_alone.jobs(center.ARMS)
                     for arm in (*center.ARMS, center.reset):
                         yield rule_anchor_trial.job(arm, "year")
@@ -315,6 +325,7 @@ def sequence_jobs():
                 *port.ARMS,
                 *groups.ARMS,
                 *gates.ARMS,
+                *pull.ARMS,
                 *local_repair.ARMS,
                 *choice.ARMS,
                 *rule_anchor_trial.prefix.ARMS,
@@ -340,6 +351,7 @@ def sequence_jobs():
         *rule_anchor_trial.port.ARMS,
         *rule_anchor_trial.groups.ARMS,
         *rule_anchor_trial.gates.ARMS,
+        *rule_anchor_trial.pull.ARMS,
         *rule_anchor_trial.stride.ARMS,
         *rule_anchor_trial.trade.ARMS,
     ):

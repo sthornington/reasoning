@@ -106,6 +106,7 @@ def openings():
                 *trial.port.ARMS,
                 *trial.groups.ARMS,
                 *trial.gates.ARMS,
+                *trial.pull.ARMS,
             )
             if trial.marker(a, panel).is_file()
         ]

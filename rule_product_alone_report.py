@@ -1,7 +1,22 @@
 """Compare exact products, counterfactual pairs and transfer across prompts."""
 
+import re
+
 import rule_product_alone as a
 from followups import row
+
+
+def formatting(cases, replies):
+    """Count occurrences of the correct number even in rejected or unfinished replies."""
+    cutoffs = empty = no_digits = loose = extra = 0
+    for (_, target), (text, _, done) in zip(cases, replies, strict=True):
+        numbers = re.findall(r"[0-9]+", text)
+        cutoffs += not done
+        empty += not text.strip()
+        no_digits += not numbers
+        loose += target in numbers
+        extra += target in numbers and not (done and text.strip() == target)
+    return cutoffs, empty, no_digits, loose, extra
 
 
 def digits(pair_set, replies):
@@ -90,7 +105,7 @@ def with_work(scores):
 def report():
     if not a.marker(a.s.TEACHER).exists():
         return []
-    scores, rows, costs, edits, errors = {}, [], [], [], []
+    scores, rows, costs, edits, errors, forms = {}, [], [], [], [], []
     for arm in a.ARMS:
         if not a.marker(arm).exists():
             continue
@@ -105,6 +120,11 @@ def report():
             if breakdown[0] != len(panel["new"]) + len(panel["wording"]):
                 raise ValueError("Mismatched product breakdown")
             errors.append(row(arm, mode, *breakdown))
+            start = 2 * a.COUNT
+            fmt = formatting(a.cases()[start:], raw[start:])
+            if fmt[3] - fmt[4] != breakdown[0]:
+                raise ValueError("Incorrect reply format counts")
+            forms.append(row(arm, mode, *fmt))
             costs.append(
                 row(
                     arm,
@@ -157,6 +177,7 @@ def report():
                 *a.d.port.STUDIES,
                 *a.d.groups.STUDIES,
                 *a.d.gates.STUDIES,
+                a.d.pull,
             )
             for name, refs in s.CONTROLS.items()
             for ref in refs
@@ -190,6 +211,12 @@ def report():
         "| File | Mode | Correct | Malformed | Hundreds | Tens | Units | Zero | Misses | Eligible | Omit | Double |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *errors,
+        "",
+        "Across the same 128 replies, Contains counts any occurrence of the correct product as a whole run of ASCII digits. Extra counts occurrences in replies that failed the strict test. This permissive check can credit guesses or several numbers. The deployment score still requires a finished answer with only the requested integer. Empty includes blank space and is also counted in No digits.",
+        "",
+        "| File | Mode | Cutoffs | Empty | No digits | Contains | Extra |",
+        "|---|---|---:|---:|---:|---:|---:|",
+        *forms,
         "",
         "Seconds include request preparation and inference for all 192 questions after loading. Student buffers are reported allocations. The teacher uses a different engine.",
         "",

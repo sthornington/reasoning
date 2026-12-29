@@ -8,6 +8,19 @@ import rule_product_copy_report as report
 
 
 class Independent(TestCase):
+    def test_whole_number_occurrences_include_unfinished_answers(self):
+        cases = [(None, "230")] * 6
+        replies = [
+            (" ", 2, True),
+            ("none", 1, True),
+            ("1230 2301", 7, True),
+            ("230", 3, False),
+            (" 230 ", 4, True),
+            ("maybe 230 or 240", 9, True),
+        ]
+        self.assertEqual(report_alone.formatting(cases, replies), (1, 1, 2, 3, 2))
+        self.assertRaises(ValueError, report_alone.formatting, cases, replies[:-1])
+
     def test_position_and_carry_errors(self):
         responses = [
             ["214", 4, True],

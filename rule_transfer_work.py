@@ -22,7 +22,7 @@ LOCAL = (trial.local.PARENT, *trial.local.ARMS, REPLAY)
 RESET = "back"
 PROJECTION_BACK = "contrast-back"
 PROJECTION = (trial.contrast.PARENT, *trial.contrast.ARMS, PROJECTION_BACK)
-PACKED = (*LOCAL, *PROJECTION)
+PACKED = (*LOCAL, *PROJECTION, *trial.pull.ARMS)
 ARMS = (*SMALL, *FULL, *NARROW, *PACKED, RESET)
 UNEDITED = (CUT, RESET, "bare", trial.NARROW_RESET)
 COMPARE = {
@@ -51,6 +51,7 @@ COMPARE = {
         for k in trial.contrast.ARMS
     },
     PROJECTION_BACK: (trial.contrast.PARENT,),
+    **trial.pull.CONTROLS,
 }
 
 
@@ -84,6 +85,10 @@ def job(arm):
 
     ref = work.job("repeat")
     deps = [source(arm), ref.marker, *ref.requires]
+    if arm in trial.pull.ARMS:
+        deps.extend(
+            marker(k) for k in (trial.pull.PARENT, "during", trial.contrast.ARMS[0])
+        )
     if arm in PROJECTION:
         deps.append(marker("during"))
         if arm != trial.contrast.PARENT:

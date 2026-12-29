@@ -23537,6 +23537,34 @@ The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a
 | group-half-rotated | direct | wording | 64 | 40 | 40 | 24 | 0 | 40 | 24 | 0 |
 | group-half-rotated | direct | wording pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
 | group-half-rotated | direct | both wordings | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| group-small-local | direct | replay | 64 | 1 | 1 | 63 | 0 | 1 | 63 | 0 |
+| group-small-local | direct | replay pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| group-small-local | direct | new | 64 | 0 | 0 | 64 | 0 | 0 | 64 | 0 |
+| group-small-local | direct | new pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| group-small-local | direct | wording | 64 | 1 | 1 | 63 | 0 | 1 | 63 | 0 |
+| group-small-local | direct | wording pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| group-small-local | direct | both wordings | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| group-small-path | direct | replay | 64 | 3 | 3 | 61 | 0 | 3 | 61 | 0 |
+| group-small-path | direct | replay pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| group-small-path | direct | new | 64 | 0 | 0 | 64 | 0 | 0 | 64 | 0 |
+| group-small-path | direct | new pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| group-small-path | direct | wording | 64 | 3 | 3 | 61 | 0 | 3 | 61 | 0 |
+| group-small-path | direct | wording pairs | 32 | 1 | 1 | 31 | 0 | 1 | 31 | 0 |
+| group-small-path | direct | both wordings | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| group-small-paired | direct | replay | 64 | 0 | 0 | 64 | 0 | 0 | 64 | 0 |
+| group-small-paired | direct | replay pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| group-small-paired | direct | new | 64 | 0 | 0 | 64 | 0 | 0 | 64 | 0 |
+| group-small-paired | direct | new pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| group-small-paired | direct | wording | 64 | 1 | 1 | 63 | 0 | 1 | 63 | 0 |
+| group-small-paired | direct | wording pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| group-small-paired | direct | both wordings | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| group-small-rotated | direct | replay | 64 | 10 | 10 | 54 | 0 | 10 | 54 | 0 |
+| group-small-rotated | direct | replay pairs | 32 | 1 | 1 | 31 | 0 | 1 | 31 | 0 |
+| group-small-rotated | direct | new | 64 | 7 | 7 | 57 | 0 | 7 | 57 | 0 |
+| group-small-rotated | direct | new pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| group-small-rotated | direct | wording | 64 | 4 | 4 | 60 | 0 | 4 | 60 | 0 |
+| group-small-rotated | direct | wording pairs | 32 | 1 | 1 | 31 | 0 | 1 | 31 | 0 |
+| group-small-rotated | direct | both wordings | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
 
 The following comparisons use the same short allowance on both sides. Gains and losses refer to the first file relative to the second.
 
@@ -24263,6 +24291,146 @@ The following comparisons use the same short allowance on both sides. Gains and 
 | group-half-rotated | group-half-paired | wording | 2 | 10 | 38 |
 | group-half-rotated | group-half-paired | wording pairs | 1 | 5 | 14 |
 | group-half-rotated | group-half-paired | both wordings | 0 | 5 | 11 |
+| group-small-local | aligned18-alone | replay | 1 | 0 | 0 |
+| group-small-local | aligned18-alone | replay pairs | 0 | 0 | 0 |
+| group-small-local | aligned18-alone | new | 0 | 0 | 0 |
+| group-small-local | aligned18-alone | new pairs | 0 | 0 | 0 |
+| group-small-local | aligned18-alone | wording | 1 | 0 | 0 |
+| group-small-local | aligned18-alone | wording pairs | 0 | 0 | 0 |
+| group-small-local | aligned18-alone | both wordings | 0 | 0 | 0 |
+| group-small-local | during | replay | 0 | 63 | 1 |
+| group-small-local | during | replay pairs | 0 | 32 | 0 |
+| group-small-local | during | new | 0 | 63 | 0 |
+| group-small-local | during | new pairs | 0 | 31 | 0 |
+| group-small-local | during | wording | 0 | 61 | 1 |
+| group-small-local | during | wording pairs | 0 | 30 | 0 |
+| group-small-local | during | both wordings | 0 | 30 | 0 |
+| group-small-local | group-small-path | replay | 0 | 2 | 1 |
+| group-small-local | group-small-path | replay pairs | 0 | 0 | 0 |
+| group-small-local | group-small-path | new | 0 | 0 | 0 |
+| group-small-local | group-small-path | new pairs | 0 | 0 | 0 |
+| group-small-local | group-small-path | wording | 0 | 2 | 1 |
+| group-small-local | group-small-path | wording pairs | 0 | 1 | 0 |
+| group-small-local | group-small-path | both wordings | 0 | 0 | 0 |
+| group-small-local | group-small-paired | replay | 1 | 0 | 0 |
+| group-small-local | group-small-paired | replay pairs | 0 | 0 | 0 |
+| group-small-local | group-small-paired | new | 0 | 0 | 0 |
+| group-small-local | group-small-paired | new pairs | 0 | 0 | 0 |
+| group-small-local | group-small-paired | wording | 0 | 0 | 1 |
+| group-small-local | group-small-paired | wording pairs | 0 | 0 | 0 |
+| group-small-local | group-small-paired | both wordings | 0 | 0 | 0 |
+| group-small-local | group-small-rotated | replay | 1 | 10 | 0 |
+| group-small-local | group-small-rotated | replay pairs | 0 | 1 | 0 |
+| group-small-local | group-small-rotated | new | 0 | 7 | 0 |
+| group-small-local | group-small-rotated | new pairs | 0 | 0 | 0 |
+| group-small-local | group-small-rotated | wording | 0 | 3 | 1 |
+| group-small-local | group-small-rotated | wording pairs | 0 | 1 | 0 |
+| group-small-local | group-small-rotated | both wordings | 0 | 0 | 0 |
+| group-small-path | aligned18-alone | replay | 3 | 0 | 0 |
+| group-small-path | aligned18-alone | replay pairs | 0 | 0 | 0 |
+| group-small-path | aligned18-alone | new | 0 | 0 | 0 |
+| group-small-path | aligned18-alone | new pairs | 0 | 0 | 0 |
+| group-small-path | aligned18-alone | wording | 3 | 0 | 0 |
+| group-small-path | aligned18-alone | wording pairs | 1 | 0 | 0 |
+| group-small-path | aligned18-alone | both wordings | 0 | 0 | 0 |
+| group-small-path | during | replay | 0 | 61 | 3 |
+| group-small-path | during | replay pairs | 0 | 32 | 0 |
+| group-small-path | during | new | 0 | 63 | 0 |
+| group-small-path | during | new pairs | 0 | 31 | 0 |
+| group-small-path | during | wording | 0 | 59 | 3 |
+| group-small-path | during | wording pairs | 0 | 29 | 1 |
+| group-small-path | during | both wordings | 0 | 30 | 0 |
+| group-small-path | group-small-local | replay | 2 | 0 | 1 |
+| group-small-path | group-small-local | replay pairs | 0 | 0 | 0 |
+| group-small-path | group-small-local | new | 0 | 0 | 0 |
+| group-small-path | group-small-local | new pairs | 0 | 0 | 0 |
+| group-small-path | group-small-local | wording | 2 | 0 | 1 |
+| group-small-path | group-small-local | wording pairs | 1 | 0 | 0 |
+| group-small-path | group-small-local | both wordings | 0 | 0 | 0 |
+| group-small-path | group-small-paired | replay | 3 | 0 | 0 |
+| group-small-path | group-small-paired | replay pairs | 0 | 0 | 0 |
+| group-small-path | group-small-paired | new | 0 | 0 | 0 |
+| group-small-path | group-small-paired | new pairs | 0 | 0 | 0 |
+| group-small-path | group-small-paired | wording | 2 | 0 | 1 |
+| group-small-path | group-small-paired | wording pairs | 1 | 0 | 0 |
+| group-small-path | group-small-paired | both wordings | 0 | 0 | 0 |
+| group-small-path | group-small-rotated | replay | 3 | 10 | 0 |
+| group-small-path | group-small-rotated | replay pairs | 0 | 1 | 0 |
+| group-small-path | group-small-rotated | new | 0 | 7 | 0 |
+| group-small-path | group-small-rotated | new pairs | 0 | 0 | 0 |
+| group-small-path | group-small-rotated | wording | 0 | 1 | 3 |
+| group-small-path | group-small-rotated | wording pairs | 0 | 0 | 1 |
+| group-small-path | group-small-rotated | both wordings | 0 | 0 | 0 |
+| group-small-paired | aligned18-alone | replay | 0 | 0 | 0 |
+| group-small-paired | aligned18-alone | replay pairs | 0 | 0 | 0 |
+| group-small-paired | aligned18-alone | new | 0 | 0 | 0 |
+| group-small-paired | aligned18-alone | new pairs | 0 | 0 | 0 |
+| group-small-paired | aligned18-alone | wording | 1 | 0 | 0 |
+| group-small-paired | aligned18-alone | wording pairs | 0 | 0 | 0 |
+| group-small-paired | aligned18-alone | both wordings | 0 | 0 | 0 |
+| group-small-paired | during | replay | 0 | 64 | 0 |
+| group-small-paired | during | replay pairs | 0 | 32 | 0 |
+| group-small-paired | during | new | 0 | 63 | 0 |
+| group-small-paired | during | new pairs | 0 | 31 | 0 |
+| group-small-paired | during | wording | 0 | 61 | 1 |
+| group-small-paired | during | wording pairs | 0 | 30 | 0 |
+| group-small-paired | during | both wordings | 0 | 30 | 0 |
+| group-small-paired | group-small-local | replay | 0 | 1 | 0 |
+| group-small-paired | group-small-local | replay pairs | 0 | 0 | 0 |
+| group-small-paired | group-small-local | new | 0 | 0 | 0 |
+| group-small-paired | group-small-local | new pairs | 0 | 0 | 0 |
+| group-small-paired | group-small-local | wording | 0 | 0 | 1 |
+| group-small-paired | group-small-local | wording pairs | 0 | 0 | 0 |
+| group-small-paired | group-small-local | both wordings | 0 | 0 | 0 |
+| group-small-paired | group-small-path | replay | 0 | 3 | 0 |
+| group-small-paired | group-small-path | replay pairs | 0 | 0 | 0 |
+| group-small-paired | group-small-path | new | 0 | 0 | 0 |
+| group-small-paired | group-small-path | new pairs | 0 | 0 | 0 |
+| group-small-paired | group-small-path | wording | 0 | 2 | 1 |
+| group-small-paired | group-small-path | wording pairs | 0 | 1 | 0 |
+| group-small-paired | group-small-path | both wordings | 0 | 0 | 0 |
+| group-small-paired | group-small-rotated | replay | 0 | 10 | 0 |
+| group-small-paired | group-small-rotated | replay pairs | 0 | 1 | 0 |
+| group-small-paired | group-small-rotated | new | 0 | 7 | 0 |
+| group-small-paired | group-small-rotated | new pairs | 0 | 0 | 0 |
+| group-small-paired | group-small-rotated | wording | 0 | 3 | 1 |
+| group-small-paired | group-small-rotated | wording pairs | 0 | 1 | 0 |
+| group-small-paired | group-small-rotated | both wordings | 0 | 0 | 0 |
+| group-small-rotated | aligned18-alone | replay | 10 | 0 | 0 |
+| group-small-rotated | aligned18-alone | replay pairs | 1 | 0 | 0 |
+| group-small-rotated | aligned18-alone | new | 7 | 0 | 0 |
+| group-small-rotated | aligned18-alone | new pairs | 0 | 0 | 0 |
+| group-small-rotated | aligned18-alone | wording | 4 | 0 | 0 |
+| group-small-rotated | aligned18-alone | wording pairs | 1 | 0 | 0 |
+| group-small-rotated | aligned18-alone | both wordings | 0 | 0 | 0 |
+| group-small-rotated | during | replay | 0 | 54 | 10 |
+| group-small-rotated | during | replay pairs | 0 | 31 | 1 |
+| group-small-rotated | during | new | 1 | 57 | 6 |
+| group-small-rotated | during | new pairs | 0 | 31 | 0 |
+| group-small-rotated | during | wording | 0 | 58 | 4 |
+| group-small-rotated | during | wording pairs | 0 | 29 | 1 |
+| group-small-rotated | during | both wordings | 0 | 30 | 0 |
+| group-small-rotated | group-small-local | replay | 10 | 1 | 0 |
+| group-small-rotated | group-small-local | replay pairs | 1 | 0 | 0 |
+| group-small-rotated | group-small-local | new | 7 | 0 | 0 |
+| group-small-rotated | group-small-local | new pairs | 0 | 0 | 0 |
+| group-small-rotated | group-small-local | wording | 3 | 0 | 1 |
+| group-small-rotated | group-small-local | wording pairs | 1 | 0 | 0 |
+| group-small-rotated | group-small-local | both wordings | 0 | 0 | 0 |
+| group-small-rotated | group-small-path | replay | 10 | 3 | 0 |
+| group-small-rotated | group-small-path | replay pairs | 1 | 0 | 0 |
+| group-small-rotated | group-small-path | new | 7 | 0 | 0 |
+| group-small-rotated | group-small-path | new pairs | 0 | 0 | 0 |
+| group-small-rotated | group-small-path | wording | 1 | 0 | 3 |
+| group-small-rotated | group-small-path | wording pairs | 0 | 0 | 1 |
+| group-small-rotated | group-small-path | both wordings | 0 | 0 | 0 |
+| group-small-rotated | group-small-paired | replay | 10 | 0 | 0 |
+| group-small-rotated | group-small-paired | replay pairs | 1 | 0 | 0 |
+| group-small-rotated | group-small-paired | new | 7 | 0 | 0 |
+| group-small-rotated | group-small-paired | new pairs | 0 | 0 | 0 |
+| group-small-rotated | group-small-paired | wording | 3 | 0 | 1 |
+| group-small-rotated | group-small-paired | wording pairs | 1 | 0 | 0 |
+| group-small-rotated | group-small-paired | both wordings | 0 | 0 | 0 |
 
 The following diagnostic aligns identical operands and wording. Work supplies the expression and its hundreds digit in the work field and scores the next two digits and boundary. Alone asks for a finished integer from the question. The work field, length limit and completion criterion also change. A difference cannot be attributed solely to the first digit.
 
@@ -24332,6 +24500,56 @@ This exploratory diagnostic counts 128 responses to 64 fresh products across bot
 | group-half-path | direct | 73 | 0 | 22 | 49 | 27 | 66 | 31 | 20 | 4 | 5 |
 | group-half-paired | direct | 95 | 1 | 14 | 28 | 13 | 66 | 12 | 18 | 3 | 3 |
 | group-half-rotated | direct | 74 | 2 | 18 | 47 | 30 | 66 | 27 | 21 | 2 | 4 |
+| group-small-local | direct | 1 | 123 | 2 | 3 | 2 | 66 | 65 | 2 | 1 | 0 |
+| group-small-path | direct | 3 | 115 | 9 | 10 | 5 | 66 | 63 | 6 | 2 | 0 |
+| group-small-paired | direct | 1 | 125 | 2 | 1 | 1 | 66 | 65 | 2 | 0 | 0 |
+| group-small-rotated | direct | 11 | 64 | 18 | 45 | 32 | 66 | 57 | 27 | 2 | 0 |
+
+Across the same 128 replies, Contains counts any occurrence of the correct product as a whole run of ASCII digits. Extra counts occurrences in replies that failed the strict test. This permissive check can credit guesses or several numbers. The deployment score still requires a finished answer with only the requested integer. Empty includes blank space and is also counted in No digits.
+
+| File | Mode | Cutoffs | Empty | No digits | Contains | Extra |
+|---|---|---:|---:|---:|---:|---:|
+| teacher | direct | 0 | 0 | 0 | 128 | 0 |
+| teacher | deliberating | 0 | 0 | 0 | 128 | 0 |
+| during | direct | 0 | 0 | 0 | 125 | 0 |
+| shield | direct | 0 | 0 | 0 | 79 | 0 |
+| product-high | direct | 0 | 0 | 0 | 95 | 0 |
+| product-low | direct | 0 | 0 | 0 | 84 | 0 |
+| grow-high | direct | 0 | 0 | 0 | 95 | 0 |
+| grow-low | direct | 0 | 0 | 0 | 89 | 0 |
+| eighth-own | direct | 0 | 0 | 0 | 84 | 0 |
+| eighth-source | direct | 0 | 0 | 0 | 81 | 0 |
+| eighth-permuted | direct | 0 | 0 | 0 | 80 | 0 |
+| trade-high | direct | 0 | 0 | 0 | 75 | 0 |
+| trade-low | direct | 0 | 0 | 0 | 73 | 0 |
+| lose-high | direct | 0 | 0 | 0 | 74 | 0 |
+| lose-low | direct | 0 | 0 | 0 | 70 | 0 |
+| trim-only | direct | 0 | 0 | 0 | 75 | 0 |
+| choice-joint | direct | 0 | 0 | 0 | 77 | 0 |
+| choice-trim | direct | 0 | 0 | 0 | 77 | 0 |
+| budget24-alone | direct | 0 | 0 | 0 | 87 | 0 |
+| budget24-joint | direct | 0 | 0 | 0 | 71 | 0 |
+| budget18-alone | direct | 0 | 0 | 0 | 0 | 0 |
+| budget18-joint | direct | 0 | 0 | 0 | 4 | 0 |
+| aligned24-alone | direct | 0 | 0 | 0 | 77 | 0 |
+| aligned24-joint | direct | 0 | 0 | 0 | 71 | 0 |
+| aligned18-alone | direct | 0 | 0 | 0 | 0 | 0 |
+| aligned18-joint | direct | 0 | 0 | 0 | 4 | 0 |
+| local-high | direct | 0 | 0 | 0 | 74 | 0 |
+| local-even | direct | 0 | 0 | 0 | 66 | 0 |
+| local-low | direct | 0 | 0 | 0 | 62 | 0 |
+| depth-high | direct | 0 | 0 | 0 | 64 | 0 |
+| depth-low | direct | 0 | 0 | 0 | 106 | 0 |
+| half-high | direct | 0 | 0 | 0 | 92 | 0 |
+| half-low | direct | 0 | 0 | 0 | 120 | 0 |
+| group-half-local | direct | 0 | 0 | 0 | 84 | 0 |
+| group-half-path | direct | 0 | 0 | 0 | 73 | 0 |
+| group-half-paired | direct | 0 | 0 | 0 | 95 | 0 |
+| group-half-rotated | direct | 0 | 0 | 0 | 74 | 0 |
+| group-small-local | direct | 0 | 0 | 0 | 1 | 0 |
+| group-small-path | direct | 0 | 0 | 0 | 3 | 0 |
+| group-small-paired | direct | 1 | 2 | 2 | 1 | 0 |
+| group-small-rotated | direct | 0 | 0 | 0 | 11 | 0 |
 
 Seconds include request preparation and inference for all 192 questions after loading. Student buffers are reported allocations. The teacher uses a different engine.
 
@@ -24374,6 +24592,10 @@ Seconds include request preparation and inference for all 192 questions after lo
 | group-half-path | direct | 960 | 0 | 4.71 | 3,554.65 |
 | group-half-paired | direct | 961 | 0 | 4.75 | 3,554.65 |
 | group-half-rotated | direct | 963 | 0 | 4.24 | 3,554.65 |
+| group-small-local | direct | 774 | 0 | 4.20 | 3,226.91 |
+| group-small-path | direct | 786 | 0 | 4.30 | 3,226.91 |
+| group-small-paired | direct | 858 | 2 | 5.04 | 3,226.91 |
+| group-small-rotated | direct | 872 | 0 | 4.88 | 3,226.91 |
 
 ### Did restoring physical weights recover independent decisions?
 
@@ -27943,6 +28165,252 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | year | group-half-path | 25.00 | 3,554.65 |
 | year | group-half-paired | 27.01 | 3,554.65 |
 | year | group-half-rotated | 22.53 | 3,554.65 |
+
+### Which channel groups can replace the original cuts in aligned18-alone?
+
+Every [group selection](ACTIVATIONS.md#can-the-remaining-channels-correct-an-earlier-cut) kept 2,325,347,328 parameters and 1,382,638,976 bytes including 985,440 adapter bytes. Each of the four exports reproduced its assembled scores after reload. The full and previously cut layouts reproduced their own scores after rollback.
+
+Local protects each feed-forward output on the current input. Path targets the wider residual following the block. Paired also protects differences within a decision pair. Rotated mismatches the paired target within each task during selection. Each method used 56 pairs, then froze the removals before measuring a separate 56 pairs. All four evaluations use the true pairings.
+
+State and Difference are relative squared errors after the final block, before normalization, at the first differing response position. Each task has equal weight in the mean. Smaller values indicate closer agreement with the full student.
+
+| Method | Task | State | Difference |
+|---|---|---:|---:|
+| aligned18-alone | product | 1.085753 | 1.066066 |
+| aligned18-alone | tools | 0.734119 | 1.472448 |
+| aligned18-alone | logic | 1.059830 | 0.988114 |
+| aligned18-alone | riddle | 1.117440 | 1.049696 |
+| aligned18-alone | arithmetic | 0.457392 | 0.353309 |
+| aligned18-alone | ordering | 0.809464 | 1.083976 |
+| aligned18-alone | Mean | 0.877333 | 1.002268 |
+| group-small-local | product | 0.930557 | 1.089628 |
+| group-small-local | tools | 0.713376 | 3.023422 |
+| group-small-local | logic | 0.932720 | 1.040365 |
+| group-small-local | riddle | 1.088294 | 1.070244 |
+| group-small-local | arithmetic | 0.370097 | 0.329212 |
+| group-small-local | ordering | 0.689414 | 0.737282 |
+| group-small-local | Mean | 0.787410 | 1.215025 |
+| group-small-path | product | 0.844271 | 0.954445 |
+| group-small-path | tools | 0.737859 | 2.251582 |
+| group-small-path | logic | 0.758704 | 0.955837 |
+| group-small-path | riddle | 0.964167 | 1.095541 |
+| group-small-path | arithmetic | 0.387429 | 0.323383 |
+| group-small-path | ordering | 0.678360 | 0.802716 |
+| group-small-path | Mean | 0.728465 | 1.063917 |
+| group-small-paired | product | 0.893627 | 0.990869 |
+| group-small-paired | tools | 0.826489 | 1.628404 |
+| group-small-paired | logic | 1.000513 | 1.017400 |
+| group-small-paired | riddle | 1.036984 | 1.039039 |
+| group-small-paired | arithmetic | 0.545415 | 0.411967 |
+| group-small-paired | ordering | 0.789588 | 0.860297 |
+| group-small-paired | Mean | 0.848769 | 0.991329 |
+| group-small-rotated | product | 0.839056 | 0.977759 |
+| group-small-rotated | tools | 0.774315 | 1.739078 |
+| group-small-rotated | logic | 0.847694 | 1.011370 |
+| group-small-rotated | riddle | 1.049133 | 1.091373 |
+| group-small-rotated | arithmetic | 0.399491 | 0.316053 |
+| group-small-rotated | ordering | 0.812186 | 0.958558 |
+| group-small-rotated | Mean | 0.786979 | 1.015698 |
+
+These 120 diagnostic passes use supplied prefixes. Product requires both products. A tool path requires all actions and the verdict. Gains and losses compare with the earlier cut. The last two columns refer to the wider student's successes. Independent generation and 120B teacher comparisons are separate.
+
+| Method | Task | Cases | Pass | Gains | Losses | Wide kept | Wide missed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| aligned18-alone | Products | 16 | 0 | 0 | 0 | 0 | 15 |
+| aligned18-alone | Card | 12 | 0 | 0 | 0 | 0 | 12 |
+| aligned18-alone | Web | 12 | 0 | 0 | 0 | 0 | 11 |
+| aligned18-alone | Other | 12 | 0 | 0 | 0 | 0 | 12 |
+| aligned18-alone | Mismatch | 12 | 0 | 0 | 0 | 0 | 0 |
+| aligned18-alone | Relevant | 12 | 0 | 0 | 0 | 0 | 10 |
+| aligned18-alone | Reading | 12 | 2 | 0 | 0 | 2 | 10 |
+| aligned18-alone | logic | 8 | 0 | 0 | 0 | 0 | 8 |
+| aligned18-alone | riddle | 8 | 0 | 0 | 0 | 0 | 8 |
+| aligned18-alone | arithmetic | 8 | 8 | 0 | 0 | 8 | 0 |
+| aligned18-alone | ordering | 8 | 8 | 0 | 0 | 8 | 0 |
+| aligned18-alone | Total | 120 | 18 | 0 | 0 | 18 | 86 |
+| group-small-local | Products | 16 | 0 | 0 | 0 | 0 | 15 |
+| group-small-local | Card | 12 | 0 | 0 | 0 | 0 | 12 |
+| group-small-local | Web | 12 | 0 | 0 | 0 | 0 | 11 |
+| group-small-local | Other | 12 | 0 | 0 | 0 | 0 | 12 |
+| group-small-local | Mismatch | 12 | 0 | 0 | 0 | 0 | 0 |
+| group-small-local | Relevant | 12 | 0 | 0 | 0 | 0 | 10 |
+| group-small-local | Reading | 12 | 2 | 1 | 1 | 2 | 10 |
+| group-small-local | logic | 8 | 0 | 0 | 0 | 0 | 8 |
+| group-small-local | riddle | 8 | 0 | 0 | 0 | 0 | 8 |
+| group-small-local | arithmetic | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-small-local | ordering | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-small-local | Total | 120 | 18 | 1 | 1 | 18 | 86 |
+| group-small-path | Products | 16 | 0 | 0 | 0 | 0 | 15 |
+| group-small-path | Card | 12 | 0 | 0 | 0 | 0 | 12 |
+| group-small-path | Web | 12 | 0 | 0 | 0 | 0 | 11 |
+| group-small-path | Other | 12 | 0 | 0 | 0 | 0 | 12 |
+| group-small-path | Mismatch | 12 | 0 | 0 | 0 | 0 | 0 |
+| group-small-path | Relevant | 12 | 0 | 0 | 0 | 0 | 10 |
+| group-small-path | Reading | 12 | 1 | 1 | 2 | 1 | 11 |
+| group-small-path | logic | 8 | 2 | 2 | 0 | 2 | 6 |
+| group-small-path | riddle | 8 | 0 | 0 | 0 | 0 | 8 |
+| group-small-path | arithmetic | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-small-path | ordering | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-small-path | Total | 120 | 19 | 3 | 2 | 19 | 85 |
+| group-small-paired | Products | 16 | 0 | 0 | 0 | 0 | 15 |
+| group-small-paired | Card | 12 | 0 | 0 | 0 | 0 | 12 |
+| group-small-paired | Web | 12 | 0 | 0 | 0 | 0 | 11 |
+| group-small-paired | Other | 12 | 0 | 0 | 0 | 0 | 12 |
+| group-small-paired | Mismatch | 12 | 0 | 0 | 0 | 0 | 0 |
+| group-small-paired | Relevant | 12 | 0 | 0 | 0 | 0 | 10 |
+| group-small-paired | Reading | 12 | 5 | 4 | 1 | 5 | 7 |
+| group-small-paired | logic | 8 | 0 | 0 | 0 | 0 | 8 |
+| group-small-paired | riddle | 8 | 0 | 0 | 0 | 0 | 8 |
+| group-small-paired | arithmetic | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-small-paired | ordering | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-small-paired | Total | 120 | 21 | 4 | 1 | 21 | 83 |
+| group-small-rotated | Products | 16 | 1 | 1 | 0 | 1 | 14 |
+| group-small-rotated | Card | 12 | 0 | 0 | 0 | 0 | 12 |
+| group-small-rotated | Web | 12 | 0 | 0 | 0 | 0 | 11 |
+| group-small-rotated | Other | 12 | 0 | 0 | 0 | 0 | 12 |
+| group-small-rotated | Mismatch | 12 | 0 | 0 | 0 | 0 | 0 |
+| group-small-rotated | Relevant | 12 | 0 | 0 | 0 | 0 | 10 |
+| group-small-rotated | Reading | 12 | 0 | 0 | 2 | 0 | 12 |
+| group-small-rotated | logic | 8 | 2 | 2 | 0 | 2 | 6 |
+| group-small-rotated | riddle | 8 | 0 | 0 | 0 | 0 | 8 |
+| group-small-rotated | arithmetic | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-small-rotated | ordering | 8 | 8 | 0 | 0 | 8 | 0 |
+| group-small-rotated | Total | 120 | 19 | 3 | 2 | 19 | 85 |
+
+These 56 contrasts require complete responses on both sides. The two tool calls being contrasted must each lead to the right subsequent actions and verdict. Unpaired reading and other guard cases are omitted here. The supplied prefixes are the same as above. Gains and losses compare with the original cut.
+
+| File | Products /16 | Tools /24 | Logic /4 | Riddle /4 | Arithmetic /4 | Ordering /4 | Total /56 | Gains | Losses | Wide kept | Wide missed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| aligned18-alone | 0 | 0 | 0 | 0 | 4 | 4 | 8 | 0 | 0 | 8 | 34 |
+| group-small-local | 0 | 0 | 0 | 0 | 4 | 4 | 8 | 0 | 0 | 8 | 34 |
+| group-small-path | 0 | 0 | 0 | 0 | 4 | 4 | 8 | 0 | 0 | 8 | 34 |
+| group-small-paired | 0 | 0 | 0 | 0 | 4 | 4 | 8 | 0 | 0 | 8 | 34 |
+| group-small-rotated | 1 | 0 | 0 | 0 | 4 | 4 | 9 | 1 | 0 | 9 | 33 |
+| during | 15 | 11 | 4 | 4 | 4 | 4 | 42 | 34 | 0 | 42 | 0 |
+
+Layer differences and exchanged groups compare actual mask choices. Shared counts groups removed by both methods, excluding the required removal of the partially padded group. The last column gives the expected intersection for independent uniform draws at the same widths. Agreement alone cannot establish that a group is dispensable.
+
+| First | Second | Different layers | Exchanged groups | Shared removals | Uniform expectation |
+|---|---|---:|---:|---:|---:|
+| aligned18-alone | group-small-local | 26 | 89 | 275 | 177.25 |
+| aligned18-alone | group-small-path | 26 | 107 | 257 | 177.25 |
+| aligned18-alone | group-small-paired | 26 | 130 | 234 | 177.25 |
+| aligned18-alone | group-small-rotated | 26 | 129 | 235 | 177.25 |
+| group-small-local | group-small-path | 25 | 91 | 273 | 177.25 |
+| group-small-local | group-small-paired | 26 | 108 | 256 | 177.25 |
+| group-small-local | group-small-rotated | 26 | 112 | 252 | 177.25 |
+| group-small-path | group-small-paired | 26 | 99 | 265 | 177.25 |
+| group-small-path | group-small-rotated | 26 | 80 | 284 | 177.25 |
+| group-small-paired | group-small-rotated | 26 | 85 | 279 | 177.25 |
+
+At each narrowed layer the two masks see exactly the same incoming state, including prior changes. Exchanges counts 256-channel groups newly retained in place of another group. Before and After show mean errors immediately after this layer. Better and Worse count tasks with smaller and larger difference errors. These comparisons cannot establish a causal effect on the final answer.
+
+| Method | Layer | Exchanges | State before | Difference before | State after | Difference after | Better | Worse |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| group-small-local | 0 | 3 | 0.016614 | 0.094494 | 0.015210 | 0.105341 | 1 | 5 |
+| group-small-local | 1 | 3 | 0.035972 | 0.192198 | 0.035023 | 0.185255 | 3 | 3 |
+| group-small-local | 2 | 4 | 0.108223 | 0.397807 | 0.097925 | 0.389561 | 5 | 1 |
+| group-small-local | 3 | 6 | 0.153066 | 0.706632 | 0.152003 | 0.700249 | 5 | 1 |
+| group-small-local | 4 | 4 | 0.196097 | 0.826696 | 0.191648 | 0.827246 | 3 | 3 |
+| group-small-local | 5 | 3 | 0.235623 | 0.971090 | 0.232568 | 0.968640 | 3 | 3 |
+| group-small-local | 6 | 3 | 0.297164 | 1.028691 | 0.289327 | 1.016475 | 4 | 2 |
+| group-small-local | 7 | 6 | 0.332632 | 1.202052 | 0.326340 | 1.190343 | 5 | 1 |
+| group-small-local | 8 | 7 | 0.400187 | 1.366449 | 0.394234 | 1.360838 | 3 | 3 |
+| group-small-local | 9 | 3 | 0.396683 | 1.350185 | 0.399353 | 1.352248 | 1 | 5 |
+| group-small-local | 10 | 3 | 0.454532 | 1.475216 | 0.450599 | 1.472068 | 3 | 3 |
+| group-small-local | 11 | 3 | 0.543325 | 1.590646 | 0.541146 | 1.578953 | 3 | 3 |
+| group-small-local | 12 | 3 | 0.551922 | 1.517074 | 0.554809 | 1.517744 | 3 | 3 |
+| group-small-local | 13 | 3 | 0.576064 | 1.607172 | 0.575044 | 1.611720 | 2 | 4 |
+| group-small-local | 14 | 3 | 0.555482 | 1.535500 | 0.551613 | 1.533977 | 3 | 3 |
+| group-small-local | 15 | 1 | 0.605655 | 1.573300 | 0.600955 | 1.565388 | 4 | 2 |
+| group-small-local | 16 | 3 | 0.628830 | 1.387478 | 0.635784 | 1.406893 | 0 | 6 |
+| group-small-local | 17 | 2 | 0.616499 | 1.376489 | 0.614253 | 1.370711 | 5 | 1 |
+| group-small-local | 18 | 6 | 0.672927 | 1.520900 | 0.683117 | 1.522126 | 3 | 3 |
+| group-small-local | 19 | 4 | 0.714224 | 1.570219 | 0.717111 | 1.575412 | 2 | 4 |
+| group-small-local | 20 | 4 | 0.678259 | 1.589127 | 0.682343 | 1.591007 | 3 | 3 |
+| group-small-local | 21 | 2 | 0.668857 | 0.969441 | 0.670141 | 0.971016 | 3 | 3 |
+| group-small-local | 22 | 4 | 0.699106 | 0.918625 | 0.699312 | 0.919387 | 2 | 4 |
+| group-small-local | 23 | 3 | 0.705972 | 0.992869 | 0.704400 | 0.991114 | 3 | 3 |
+| group-small-local | 24 | 2 | 0.724260 | 1.109099 | 0.721084 | 1.111118 | 3 | 3 |
+| group-small-local | 25 | 1 | 0.789355 | 1.219737 | 0.787410 | 1.215025 | 4 | 2 |
+| group-small-path | 0 | 3 | 0.016614 | 0.094494 | 0.015210 | 0.105341 | 1 | 5 |
+| group-small-path | 1 | 3 | 0.035972 | 0.192198 | 0.034515 | 0.196460 | 2 | 4 |
+| group-small-path | 2 | 4 | 0.109251 | 0.406097 | 0.097823 | 0.400250 | 2 | 4 |
+| group-small-path | 3 | 3 | 0.147354 | 0.660600 | 0.144945 | 0.657353 | 4 | 2 |
+| group-small-path | 4 | 3 | 0.192997 | 0.790611 | 0.187987 | 0.783986 | 6 | 0 |
+| group-small-path | 5 | 5 | 0.227388 | 0.880740 | 0.223449 | 0.863801 | 5 | 1 |
+| group-small-path | 6 | 3 | 0.293896 | 0.945638 | 0.284516 | 0.936151 | 3 | 3 |
+| group-small-path | 7 | 7 | 0.332836 | 1.163428 | 0.321189 | 1.172404 | 0 | 6 |
+| group-small-path | 8 | 7 | 0.403785 | 1.365098 | 0.393571 | 1.358537 | 6 | 0 |
+| group-small-path | 9 | 2 | 0.402264 | 1.374505 | 0.398268 | 1.375274 | 3 | 3 |
+| group-small-path | 10 | 3 | 0.448703 | 1.526006 | 0.442991 | 1.523756 | 4 | 2 |
+| group-small-path | 11 | 4 | 0.527447 | 1.600081 | 0.518395 | 1.600150 | 2 | 4 |
+| group-small-path | 12 | 5 | 0.525094 | 1.560903 | 0.521446 | 1.578246 | 1 | 5 |
+| group-small-path | 13 | 5 | 0.536835 | 1.502188 | 0.528603 | 1.509952 | 3 | 3 |
+| group-small-path | 14 | 4 | 0.520482 | 1.417968 | 0.513414 | 1.411298 | 5 | 1 |
+| group-small-path | 15 | 3 | 0.555037 | 1.434612 | 0.551651 | 1.429368 | 4 | 2 |
+| group-small-path | 16 | 3 | 0.579865 | 1.280849 | 0.578511 | 1.292217 | 2 | 4 |
+| group-small-path | 17 | 4 | 0.546120 | 1.221728 | 0.540201 | 1.214627 | 3 | 3 |
+| group-small-path | 18 | 7 | 0.587818 | 1.328567 | 0.577322 | 1.335135 | 3 | 3 |
+| group-small-path | 19 | 5 | 0.603753 | 1.359401 | 0.597192 | 1.340330 | 5 | 1 |
+| group-small-path | 20 | 4 | 0.576318 | 1.392153 | 0.569921 | 1.387834 | 3 | 3 |
+| group-small-path | 21 | 4 | 0.568235 | 0.903809 | 0.562306 | 0.905138 | 4 | 2 |
+| group-small-path | 22 | 4 | 0.615159 | 0.850292 | 0.612127 | 0.850399 | 3 | 3 |
+| group-small-path | 23 | 4 | 0.643047 | 0.894911 | 0.641335 | 0.890381 | 4 | 2 |
+| group-small-path | 24 | 4 | 0.662369 | 0.975298 | 0.660395 | 0.969480 | 4 | 2 |
+| group-small-path | 25 | 4 | 0.739894 | 1.096173 | 0.728465 | 1.063917 | 5 | 1 |
+| group-small-paired | 0 | 2 | 0.016614 | 0.094494 | 0.016388 | 0.093505 | 2 | 4 |
+| group-small-paired | 1 | 4 | 0.037217 | 0.192736 | 0.037323 | 0.188845 | 4 | 2 |
+| group-small-paired | 2 | 5 | 0.110303 | 0.405686 | 0.098708 | 0.396501 | 3 | 3 |
+| group-small-paired | 3 | 5 | 0.146734 | 0.628910 | 0.147691 | 0.624215 | 5 | 1 |
+| group-small-paired | 4 | 3 | 0.189678 | 0.747900 | 0.186198 | 0.740923 | 5 | 1 |
+| group-small-paired | 5 | 9 | 0.229761 | 0.887014 | 0.231760 | 0.855136 | 6 | 0 |
+| group-small-paired | 6 | 3 | 0.299617 | 0.965305 | 0.289781 | 0.953936 | 3 | 3 |
+| group-small-paired | 7 | 5 | 0.335027 | 1.157390 | 0.332854 | 1.140417 | 5 | 1 |
+| group-small-paired | 8 | 9 | 0.413713 | 1.414898 | 0.410127 | 1.405917 | 4 | 2 |
+| group-small-paired | 9 | 4 | 0.428671 | 1.452468 | 0.431336 | 1.445046 | 3 | 3 |
+| group-small-paired | 10 | 4 | 0.499120 | 1.581344 | 0.489324 | 1.570043 | 4 | 2 |
+| group-small-paired | 11 | 4 | 0.571753 | 1.766783 | 0.568776 | 1.733654 | 6 | 0 |
+| group-small-paired | 12 | 5 | 0.580895 | 1.713590 | 0.584129 | 1.705867 | 4 | 2 |
+| group-small-paired | 13 | 4 | 0.607879 | 1.584287 | 0.603456 | 1.575312 | 5 | 1 |
+| group-small-paired | 14 | 4 | 0.581904 | 1.470321 | 0.574825 | 1.457328 | 6 | 0 |
+| group-small-paired | 15 | 3 | 0.611547 | 1.474494 | 0.608191 | 1.465256 | 4 | 2 |
+| group-small-paired | 16 | 3 | 0.632549 | 1.288478 | 0.634870 | 1.289473 | 3 | 3 |
+| group-small-paired | 17 | 3 | 0.595135 | 1.228607 | 0.591987 | 1.227992 | 2 | 4 |
+| group-small-paired | 18 | 7 | 0.640302 | 1.351013 | 0.633001 | 1.343198 | 4 | 2 |
+| group-small-paired | 19 | 7 | 0.650806 | 1.391435 | 0.646586 | 1.384056 | 4 | 2 |
+| group-small-paired | 20 | 6 | 0.664958 | 1.420784 | 0.667015 | 1.397191 | 4 | 2 |
+| group-small-paired | 21 | 6 | 0.648068 | 0.937137 | 0.645411 | 0.932284 | 5 | 1 |
+| group-small-paired | 22 | 6 | 0.700000 | 0.864460 | 0.699163 | 0.860429 | 3 | 3 |
+| group-small-paired | 23 | 5 | 0.729283 | 0.882615 | 0.729650 | 0.891212 | 2 | 4 |
+| group-small-paired | 24 | 6 | 0.756412 | 0.984168 | 0.753370 | 0.967482 | 4 | 2 |
+| group-small-paired | 25 | 8 | 0.862873 | 1.050420 | 0.848769 | 0.991329 | 6 | 0 |
+| group-small-rotated | 0 | 4 | 0.016614 | 0.094494 | 0.017346 | 0.095657 | 3 | 3 |
+| group-small-rotated | 1 | 5 | 0.037200 | 0.192811 | 0.036260 | 0.192598 | 2 | 4 |
+| group-small-rotated | 2 | 4 | 0.110715 | 0.399793 | 0.099232 | 0.392431 | 4 | 2 |
+| group-small-rotated | 3 | 4 | 0.148061 | 0.635033 | 0.147930 | 0.637123 | 3 | 3 |
+| group-small-rotated | 4 | 3 | 0.191712 | 0.773582 | 0.190390 | 0.763967 | 6 | 0 |
+| group-small-rotated | 5 | 6 | 0.231456 | 0.927659 | 0.228520 | 0.912112 | 5 | 1 |
+| group-small-rotated | 6 | 4 | 0.304254 | 1.019680 | 0.292798 | 1.006208 | 4 | 2 |
+| group-small-rotated | 7 | 6 | 0.348402 | 1.245746 | 0.342569 | 1.234222 | 5 | 1 |
+| group-small-rotated | 8 | 5 | 0.466144 | 1.611845 | 0.463824 | 1.598426 | 6 | 0 |
+| group-small-rotated | 9 | 4 | 0.456823 | 1.521121 | 0.453725 | 1.533110 | 1 | 5 |
+| group-small-rotated | 10 | 6 | 0.503341 | 1.740609 | 0.495724 | 1.723435 | 5 | 1 |
+| group-small-rotated | 11 | 6 | 0.567762 | 1.774679 | 0.564114 | 1.761323 | 4 | 2 |
+| group-small-rotated | 12 | 5 | 0.572748 | 1.677061 | 0.567701 | 1.677525 | 2 | 4 |
+| group-small-rotated | 13 | 4 | 0.590918 | 1.569603 | 0.587370 | 1.575041 | 3 | 3 |
+| group-small-rotated | 14 | 6 | 0.589406 | 1.475550 | 0.583930 | 1.466920 | 5 | 1 |
+| group-small-rotated | 15 | 3 | 0.633613 | 1.472790 | 0.628214 | 1.463770 | 6 | 0 |
+| group-small-rotated | 16 | 3 | 0.646845 | 1.318197 | 0.644153 | 1.327189 | 2 | 4 |
+| group-small-rotated | 17 | 3 | 0.616521 | 1.309382 | 0.612819 | 1.307385 | 3 | 3 |
+| group-small-rotated | 18 | 7 | 0.650615 | 1.442101 | 0.633626 | 1.440260 | 4 | 2 |
+| group-small-rotated | 19 | 7 | 0.647311 | 1.484884 | 0.638978 | 1.467305 | 3 | 3 |
+| group-small-rotated | 20 | 5 | 0.606758 | 1.548835 | 0.606275 | 1.538350 | 4 | 2 |
+| group-small-rotated | 21 | 5 | 0.598925 | 0.944671 | 0.590716 | 0.938961 | 3 | 3 |
+| group-small-rotated | 22 | 5 | 0.634757 | 0.864191 | 0.634197 | 0.855892 | 4 | 2 |
+| group-small-rotated | 23 | 5 | 0.654054 | 0.864529 | 0.653025 | 0.872351 | 2 | 4 |
+| group-small-rotated | 24 | 6 | 0.685376 | 0.977120 | 0.684638 | 0.967773 | 4 | 2 |
+| group-small-rotated | 25 | 8 | 0.781914 | 1.099853 | 0.786979 | 1.015698 | 5 | 1 |
 
 ### Which width combinations did the individual interventions predict?
 
