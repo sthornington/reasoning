@@ -7586,7 +7586,9 @@ We recorded which combinations of inputs the student used during successful calc
 | During | 28 | 26 | 6 | 12 | 105 | 37 |
 | Shuffled | 5 | 4 | 0 | 0 | 95 | 42 |
 
-Shuffled uses the same training procedure as During, with the same number of directions protected at each site. We randomly permuted which input channels those directions refer to. Shuffled solved only five unaided pairs, got one arithmetic answer right and won no games. It did better on readings. This comparison suggests that the choice of directions matters for preserving the student's existing skills. It leaves open how much of the effect comes from changing the strength of the learned update.
+Shuffled uses the same training procedure as During, with the same number of directions protected at each site. We randomly permuted which input channels those directions refer to. Shuffled solved only five unaided pairs, got one arithmetic answer right and won no games. It did better on readings.
+
+**Did During simply change the weights less?** We measured the size of the exported weight changes using the Frobenius norm. During made a larger change than Shuffled at all sixteen sites, by 1.4% to 48.7% per site and 22.9% overall. The smaller update did worse at preserving the original reasoning. This comparison supports the value of choosing directions by activation. It still leaves open which changes mattered most, and a larger weight change can have a smaller effect on the inputs the model actually sees.
 
 Each pair requires both answers. After gained one riddle and lost one. Its extra pair came from supplied evidence. During gained three logic pairs and one ordering pair, but lost a different ordering pair and a riddle. It also swapped one success for one loss with evidence supplied. Both protected edits got all sixteen arithmetic answers right. Plain got one right.
 
@@ -7595,3 +7597,11 @@ During won all twelve games. The original student and After both gave the correc
 All sixteen logic questions reached the reasoning limit before the reserved final answer, both originally and with During. Correct individual logic answers rose from one to seven. On riddles, During generated just 207 tokens across all sixteen questions, down from 10,813. The loss of the original riddle pair warrants a separate check of when the model stops working.
 
 These comparisons reuse development cases. The [detailed table](reports/cognition.md#did-native-protection-survive-independent-generation) tracks each overlap and includes runtime costs. The complete deployment occupies 1,859,966,208 bytes, an increase of 1,476,960 bytes. The next checks use a new draw of questions and the [longer tool test](ACTIVATIONS.md#does-projection-after-training-also-help-when-the-student-deliberates).
+
+### When does the student decide to look up a card?
+
+In 48 diagnostic pairs, we changed whether a requested database card was present. The right first command switched between asking for the card and looking up a measurement. We supplied earlier correct tokens when checking the model's prediction at each position. Each pair requires both complete first commands.
+
+After got 23 pairs right. Substituting Plain only while processing the prompt dropped that to zero. Substituting it only at positions predicting the response raised the count to 26. This helps locate when the redundant lookup arises in this model.
+
+We used the same sixteen sites to fit [four static edits](reports/cognition.md#can-we-restore-teacher-actions-outside-the-protected-directions). Our prediction failed. Selective got 21 pairs right and its reversed control got 24. Response, which targeted changes only at positions predicting the answer, got 33. It also dropped from 42 to 36 exact first responses on 48 reading controls. These results concern the first command with previous tokens supplied. The test of complete independent decisions is still ahead.

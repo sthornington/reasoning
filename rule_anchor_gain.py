@@ -46,6 +46,28 @@ def size(pair):
     return math.sqrt(rank.inner(matrices, matrices))
 
 
+def compare_strength():
+    """Measure weight changes in the exported adapters with the common scale canceled."""
+    anchor.checked()
+    gg = m.base.tensors.library()
+    sizes = {
+        arm: [size(pair) for pair in rank.original(gg, "cpu", arm)]
+        for arm in anchor.ARMS
+    }
+    for a, b in (("during", "shuffled"), ("after", "plain"), ("during", "plain")):
+        x, y = sizes[a], sizes[b]
+        ratios = [u / v for u, v in zip(x, y, strict=True)]
+        print(
+            a,
+            b,
+            "combined",
+            math.hypot(*x) / math.hypot(*y),
+            "layer range",
+            min(ratios),
+            max(ratios),
+        )
+
+
 def match(source, target):
     import torch
 

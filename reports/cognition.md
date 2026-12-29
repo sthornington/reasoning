@@ -20539,6 +20539,139 @@ Here the edit runs through the model on the check examples. Prompt and Response 
 | response | arithmetic | 807 | 58 | 7.19% | 0.15142 | 0.16283 |
 | response | ordering | 923 | 57 | 6.18% | 0.17894 | 0.20481 |
 
+### Can we restore teacher actions outside the protected directions?
+
+These [four weight edits](ACTIVATIONS.md#can-a-protected-update-learn-when-to-ask-for-the-missing-card) start with After. They use 1,937 positions at each of sixteen sites. Each file has 3,245,718,528 stored parameters and occupies 1,859,966,208 bytes including the adapter. Error is the mean across layers of the residual norm divided by the target norm. Leakage is the largest fraction of the fitted correction's norm lying in the protected space after rounding. Size is the mean ratio of each layer's update norm to Plain. The last columns count changed leading predictions on the same native response positions used for the protection study.
+
+| Method | Error | Leakage | Size | Protected changes | Reserved changes |
+|---|---:|---:|---:|---:|---:|
+| recover | 0.2272 | 0.00016 | 3.2900 | 6 | 23 |
+| selective | 0.3156 | 0.00013 | 4.2693 | 9 | 32 |
+| reversed | 0.3220 | 0.00013 | 4.9039 | 8 | 35 |
+| response | 0.0857 | 0.00018 | 2.5042 | 6 | 17 |
+
+Plain-prompt and Plain-response activate Plain only in the specified segment. Other positions use After. These are temporary interventions. The four trained methods run a single static edit throughout. Each pair has the same question and unrelated measurement. Only the presence of the requested database card differs. Pair first requires correct leading tokens in both cases. Pair full also requires every token of each first command through its terminator, with earlier correct tokens supplied. The remaining columns give counts of exact first commands or puzzle responses in each group. Each puzzle column has six examples.
+
+| Set | Method | Pairs | Pair first | Pair full | Database | Both | Web | Read | Logic | Riddle |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fit | after | 24 | 3 | 3 | 17 | 14 | 11 | 21 | 0 | 0 |
+| fit | plain | 24 | 0 | 0 | 24 | 23 | 0 | 22 | 0 | 3 |
+| fit | plain-prompt | 24 | 0 | 0 | 24 | 21 | 0 | 24 | 0 | 0 |
+| fit | plain-response | 24 | 3 | 3 | 23 | 20 | 6 | 19 | 0 | 1 |
+| fit | recover | 24 | 0 | 0 | 24 | 23 | 0 | 18 | 0 | 2 |
+| fit | selective | 24 | 1 | 1 | 24 | 22 | 1 | 18 | 0 | 2 |
+| fit | reversed | 24 | 2 | 2 | 24 | 22 | 2 | 19 | 0 | 2 |
+| fit | response | 24 | 6 | 6 | 23 | 21 | 9 | 18 | 0 | 1 |
+| check | after | 48 | 23 | 23 | 31 | 32 | 39 | 42 | 0 | 0 |
+| check | plain | 48 | 0 | 0 | 48 | 48 | 0 | 48 | 0 | 4 |
+| check | plain-prompt | 48 | 0 | 0 | 48 | 48 | 0 | 48 | 0 | 0 |
+| check | plain-response | 48 | 26 | 26 | 48 | 48 | 26 | 39 | 0 | 1 |
+| check | recover | 48 | 9 | 9 | 48 | 48 | 9 | 40 | 0 | 4 |
+| check | selective | 48 | 21 | 21 | 48 | 48 | 21 | 42 | 0 | 4 |
+| check | reversed | 48 | 24 | 24 | 48 | 48 | 24 | 41 | 0 | 4 |
+| check | response | 48 | 33 | 33 | 48 | 48 | 33 | 36 | 0 | 0 |
+
+Loss averages nats per token within each response and then averages over examples. The calibration and check sets use different prompts. These results are separate from free generation.
+
+| Set | Method | Skill | Cases | First | Full | Loss |
+|---|---|---|---:|---:|---:|---:|
+| fit | after | catalog | 24 | 17 | 17 | 0.1445 |
+| fit | after | both | 24 | 14 | 14 | 0.2568 |
+| fit | after | web | 24 | 11 | 11 | 0.0889 |
+| fit | after | reading | 24 | 21 | 21 | 0.0587 |
+| fit | after | logic | 6 | 0 | 0 | 1.5127 |
+| fit | after | riddle | 6 | 0 | 0 | 2.6735 |
+| fit | plain | catalog | 24 | 24 | 24 | 0.0016 |
+| fit | plain | both | 24 | 23 | 23 | 0.0176 |
+| fit | plain | web | 24 | 0 | 0 | 0.3626 |
+| fit | plain | reading | 24 | 22 | 22 | 0.0123 |
+| fit | plain | logic | 6 | 6 | 0 | 0.1924 |
+| fit | plain | riddle | 6 | 6 | 3 | 0.1330 |
+| fit | plain-prompt | catalog | 24 | 24 | 24 | 0.0019 |
+| fit | plain-prompt | both | 24 | 21 | 21 | 0.0603 |
+| fit | plain-prompt | web | 24 | 0 | 0 | 0.3527 |
+| fit | plain-prompt | reading | 24 | 24 | 24 | 0.0053 |
+| fit | plain-prompt | logic | 6 | 0 | 0 | 0.7102 |
+| fit | plain-prompt | riddle | 6 | 0 | 0 | 1.0700 |
+| fit | plain-response | catalog | 24 | 24 | 23 | 0.0454 |
+| fit | plain-response | both | 24 | 20 | 20 | 0.1139 |
+| fit | plain-response | web | 24 | 6 | 6 | 0.1369 |
+| fit | plain-response | reading | 24 | 19 | 19 | 0.0822 |
+| fit | plain-response | logic | 6 | 6 | 0 | 0.2405 |
+| fit | plain-response | riddle | 6 | 6 | 1 | 0.2111 |
+| fit | recover | catalog | 24 | 24 | 24 | 0.0013 |
+| fit | recover | both | 24 | 23 | 23 | 0.0151 |
+| fit | recover | web | 24 | 0 | 0 | 0.2735 |
+| fit | recover | reading | 24 | 18 | 18 | 0.0915 |
+| fit | recover | logic | 6 | 4 | 0 | 0.2375 |
+| fit | recover | riddle | 6 | 6 | 2 | 0.1478 |
+| fit | selective | catalog | 24 | 24 | 24 | 0.0016 |
+| fit | selective | both | 24 | 22 | 22 | 0.0538 |
+| fit | selective | web | 24 | 1 | 1 | 0.2161 |
+| fit | selective | reading | 24 | 18 | 18 | 0.0791 |
+| fit | selective | logic | 6 | 6 | 0 | 0.2341 |
+| fit | selective | riddle | 6 | 6 | 2 | 0.1478 |
+| fit | reversed | catalog | 24 | 24 | 24 | 0.0044 |
+| fit | reversed | both | 24 | 22 | 22 | 0.0497 |
+| fit | reversed | web | 24 | 2 | 2 | 0.1662 |
+| fit | reversed | reading | 24 | 19 | 19 | 0.0793 |
+| fit | reversed | logic | 6 | 2 | 0 | 0.2687 |
+| fit | reversed | riddle | 6 | 6 | 2 | 0.1232 |
+| fit | response | catalog | 24 | 24 | 23 | 0.0233 |
+| fit | response | both | 24 | 21 | 21 | 0.0705 |
+| fit | response | web | 24 | 9 | 9 | 0.1144 |
+| fit | response | reading | 24 | 18 | 18 | 0.0990 |
+| fit | response | logic | 6 | 6 | 0 | 0.2430 |
+| fit | response | riddle | 6 | 6 | 1 | 0.2221 |
+| check | after | catalog | 48 | 31 | 31 | 0.1534 |
+| check | after | both | 48 | 32 | 32 | 0.1816 |
+| check | after | web | 48 | 39 | 39 | 0.0398 |
+| check | after | reading | 48 | 42 | 42 | 0.0455 |
+| check | after | logic | 6 | 0 | 0 | 1.5002 |
+| check | after | riddle | 6 | 0 | 0 | 2.9207 |
+| check | plain | catalog | 48 | 48 | 48 | 0.0009 |
+| check | plain | both | 48 | 48 | 48 | 0.0010 |
+| check | plain | web | 48 | 0 | 0 | 0.2924 |
+| check | plain | reading | 48 | 48 | 48 | 0.0033 |
+| check | plain | logic | 6 | 6 | 0 | 0.1417 |
+| check | plain | riddle | 6 | 6 | 4 | 0.0710 |
+| check | plain-prompt | catalog | 48 | 48 | 48 | 0.0017 |
+| check | plain-prompt | both | 48 | 48 | 48 | 0.0018 |
+| check | plain-prompt | web | 48 | 0 | 0 | 0.2666 |
+| check | plain-prompt | reading | 48 | 48 | 48 | 0.0032 |
+| check | plain-prompt | logic | 6 | 0 | 0 | 0.6447 |
+| check | plain-prompt | riddle | 6 | 0 | 0 | 1.0465 |
+| check | plain-response | catalog | 48 | 48 | 48 | 0.0219 |
+| check | plain-response | both | 48 | 48 | 48 | 0.0243 |
+| check | plain-response | web | 48 | 26 | 26 | 0.0761 |
+| check | plain-response | reading | 48 | 39 | 39 | 0.0607 |
+| check | plain-response | logic | 6 | 6 | 0 | 0.2312 |
+| check | plain-response | riddle | 6 | 6 | 1 | 0.2635 |
+| check | recover | catalog | 48 | 48 | 48 | 0.0013 |
+| check | recover | both | 48 | 48 | 48 | 0.0014 |
+| check | recover | web | 48 | 9 | 9 | 0.1646 |
+| check | recover | reading | 48 | 40 | 40 | 0.0670 |
+| check | recover | logic | 6 | 6 | 0 | 0.2014 |
+| check | recover | riddle | 6 | 6 | 4 | 0.0862 |
+| check | selective | catalog | 48 | 48 | 48 | 0.0014 |
+| check | selective | both | 48 | 48 | 48 | 0.0015 |
+| check | selective | web | 48 | 21 | 21 | 0.1142 |
+| check | selective | reading | 48 | 42 | 42 | 0.0452 |
+| check | selective | logic | 6 | 6 | 0 | 0.2132 |
+| check | selective | riddle | 6 | 6 | 4 | 0.0886 |
+| check | reversed | catalog | 48 | 48 | 48 | 0.0049 |
+| check | reversed | both | 48 | 48 | 48 | 0.0083 |
+| check | reversed | web | 48 | 24 | 24 | 0.0877 |
+| check | reversed | reading | 48 | 41 | 41 | 0.0515 |
+| check | reversed | logic | 6 | 4 | 0 | 0.2084 |
+| check | reversed | riddle | 6 | 6 | 4 | 0.0923 |
+| check | response | catalog | 48 | 48 | 48 | 0.0065 |
+| check | response | both | 48 | 48 | 48 | 0.0064 |
+| check | response | web | 48 | 33 | 33 | 0.0603 |
+| check | response | reading | 48 | 36 | 36 | 0.0796 |
+| check | response | logic | 6 | 6 | 0 | 0.2256 |
+| check | response | riddle | 6 | 6 | 0 | 0.1712 |
+
 ### Which successes changed with each additional cut or repair?
 
 Low2 already removes blocks 8 and 19. Plus13 and Plus17 each add one removal, and Low4 adds both. Local4, Chain4 and Cross010 repair that same four-cut file. Open and Span compare the two ranking methods at the same size. Gains and losses use the first named file as the baseline. Kept and missed refer to the teacher’s successes. Teacher gains and losses count changes restricted to those successes. A pair requires both answers.
