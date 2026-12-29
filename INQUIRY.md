@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+The 3.22B student solved 6 of 72 logic pairs with 768 tokens. The 2.69B cut solved 4 different pairs, losing all 6 original successes. The 120B teacher solved 55. The smaller file saved 15.4% in storage and showed no speedup in this run.
+
+The [width comparison](reports/cognition.md#how-much-of-the-reasoning-gap-came-before-the-cut) tracks exactly which teacher successes survived the physical cut.
+
 A change to 24 gate rows raised complete logic pairs from 10 to 25 out of 144 when the student answered immediately after a long instruction. With the brief instruction it slipped from 39 to 38. Both files are the same size. The 768-token test of this change is separate.
 
 The [gate experiment](INQUIRY.md#did-the-stored-gate-improve-complete-answers) follows a specific activation change into the packed file. The [budget comparison](INQUIRY.md#how-much-does-the-teacher-gain-from-time-to-think) below describes the earlier timing edit.
@@ -5927,3 +5931,23 @@ The baseline and all fitted students in this study start with the same 3.22B che
 The interactive benchmark appends the returned data after each successful lookup. A repeated first lookup consumes the second call. Count identical returns of the correct card, malformed first commands, correct months, complete decisions and opposite threshold pairs. Evaluate the same 24 questions in short and deliberating modes, with the standard example and a prose description. The reading control supplies both records. Deliberation changes both the prompt and the token cap.
 
 To isolate the second decision, replay the first successful card from the frozen direct teacher record on every task. Compare the unlabelled card alone, a statement that the previous action completed, and the same statement with the exact catalog request. Preserve the question, card text, month, system instructions and answer limits. No prompt supplies the next operation or a newly selected source. Score the next command without executing it. Compare gains and losses against both the card alone and the generic acknowledgement. This diagnostic is conditional on retrieval and cannot replace the end-to-end test.
+
+### How much of the gap was already there?
+
+The 120B teacher answered 123 of 144 questions correctly and solved both versions of 55 of 72 logic pairs on the fourth panel. The intact quantized student got 71 individual questions right. Only **six pairs** survived the rule reversal. It ran out of working tokens on 137 of 144 questions. Both models had 768 tokens. The student reserved room for its final answer.
+
+The [stored gate](reports/cognition.md#can-we-store-the-gate-correction-in-the-smaller-model) raised the previously edited 2.69B student from seven complete pairs to nine, including six of the teacher’s successes, up from five. It gained five teacher successes and lost four. The [physical comparisons](reports/cognition.md#how-much-of-the-reasoning-gap-came-before-the-cut) use a common server and answer policy without the timed intervention. They separate the cut from fitting four projections and from reordering the surviving channels.
+
+**Scoring correction.** The first two fifth-panel calculation runs matched the tokenizer’s sorted prompts with answers in puzzle order. We excluded both runs. The replacement checks each prompt and answer against the activation test before inference. All 576 prompts across the earlier four panels matched their keys. The fifth-panel predictions were recorded before generation, used the correct lookup and remain frozen.
+
+The unedited 2.69B cut answered 48 of 144 individual questions correctly. It retained 38 individual successes, gained ten and lost 33. **It solved four complete pairs and lost all six the intact student solved.** Three of its four successes matched the teacher. Of the 52 teacher successes the cut missed, 46 had already failed in the intact student. Both problems matter. Much of the reasoning gap predates removal, and the cut changed which problems the student can solve. The 95% interval for the change on teacher successes spans −8 to +3 pairs. We need replication.
+
+| Fourth panel | Intact | Cut |
+|---|---:|---:|
+| Active parameters | 3,221,978,112 | 2,692,905,984 |
+| File bytes | 1,858,489,248 | 1,572,387,744 |
+| Server buffers in MiB | 3,689.8 | 3,407.9 |
+| Generated tokens | 107,136 | 104,135 |
+| Seconds excluding load | 159.5 | 166.1 |
+
+The cut removed 16.4% of active parameters. It saved 15.4% of the file and 7.6% of server buffers. These single runs used different numbers of tokens and do not establish a latency difference.

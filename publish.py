@@ -675,6 +675,7 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="cognition.html#how-much-of-the-reasoning-gap-came-before-the-cut">Reasoning before and after the physical cut →</a> &nbsp;
 <a href="inquiry.html#which-individual-recoveries-could-we-predict">Predicting which answers recover →</a> &nbsp;
 <a href="inquiry.html#did-the-stored-gate-improve-complete-answers">Testing complete replies from the edited file →</a> &nbsp;
 <a href="inquiry.html#can-we-trace-the-instruction-failure-to-a-gate">Tracing a logic failure to 24 gate rows →</a> &nbsp;

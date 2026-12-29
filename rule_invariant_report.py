@@ -223,6 +223,7 @@ def report():
     import rule_signed
     import rule_stage
     import rule_strength_report
+    import rule_width_report
     import timed_report
 
     if not m.DONE.exists():
@@ -264,6 +265,7 @@ def report():
         *guidance_report.report(),
         *rule_align_report.report(),
         *rule_fifth_report.report(),
+        *rule_width_report.report(),
         *rule_stage.report(),
         *rule_pool.report(),
     ]

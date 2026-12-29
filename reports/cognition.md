@@ -16181,6 +16181,7 @@ Complete pairs out of 72, requiring both replies to match in full. The student d
 | Confirmation | Extended | same | 4 | 10 | 8 | 2 | +3 to +9 | 56 | 7 | 49 | 5 | 2 |
 | Fourth | Brief | same | 22 | 23 | 3 | 2 | -5 to +6 | 55 | 20 | 35 | 2 | 1 |
 | Fourth | Extended | same | 6 | 15 | 11 | 2 | +2 to +17 | 55 | 13 | 42 | 9 | 2 |
+| Fourth | 768 tokens | same | 7 | 9 | 8 | 6 | -5 to +10 | 55 | 6 | 49 | 5 | 4 |
 | Confirmation | Brief | pooled | 17 | 16 | 0 | 1 | -3 to +0 | 56 | 15 | 41 | 0 | 0 |
 | Confirmation | Extended | pooled | 4 | 2 | 0 | 2 | -5 to +0 | 56 | 2 | 54 | 0 | 2 |
 | Fourth | Brief | pooled | 22 | 19 | 2 | 5 | -7 to +1 | 55 | 16 | 39 | 1 | 4 |
@@ -16229,6 +16230,7 @@ Each short run uses all 732 prompts. Long runs use 144 prompts each. Timings exc
 |---|---|---:|---:|---:|---:|
 | original | Short replies | 1938 | 15.11 | 2,384.05 | 83072 |
 | same | Short replies | 1957 | 15.20 | 2,384.05 | 83072 |
+| same | Fourth 768 | 107488 | 87.01 | 4,256.05 | 83072 |
 | pooled | Short replies | 1941 | 15.03 | 2,384.05 | 83072 |
 | opposite | Short replies | 2184 | 16.57 | 2,384.05 | 83072 |
 | restore | Short replies | 1938 | 15.10 | 2,384.05 | 83072 |
@@ -16256,6 +16258,46 @@ The first two panels shown are retrospective. The fifth panel records the swap m
 | Fifth | Both, same | 10 | – | – | 3 | – | – |
 | Fifth | Gate, opposite | 0 | – | – | 5 | – | – |
 | Fifth | Nearby | 0 | – | – | 0 | – | – |
+
+### Did the same gate help on new name sets?
+
+The [fifth logic panel](ACTIVATIONS.md#will-the-frozen-gate-transfer-to-a-fifth-logic-panel) uses twelve new groups of four names with the same generator and three clue formats. Both replies have to match in full on each of 72 pairs. The primary comparison is the change on the teacher's successes at 768 tokens. All student runs double the same 24 up responses for the first answer token only. Restore repeats the original file. Brief and extended ask the same questions without work. The latter closes the work field immediately.
+
+Each teacher comparison uses the same total token budget. The 24-token teacher uses its ordinary brief instruction. The two sets of gains and losses compare with the original student, first overall and then on teacher successes alone. Descriptive 95% intervals resample the twelve groups of names. Dashes mean the corresponding teacher measurement is pending.
+
+| Prompt | Budget | Gate | Correct | Gains | Losses | Interval | Teacher | Kept | Missed | Gains | Losses | Interval |
+|---|---:|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---|
+| brief | 24 | original | 14 | 0 | 0 | +0 to +0 | – | – | – | – | – | – |
+| extended | 24 | original | 5 | 0 | 0 | +0 to +0 | – | – | – | – | – | – |
+
+Timings exclude loading and include calculations where applicable. Short runs combine two presentations of 144 questions. The 768-token runs use one presentation.
+
+| File | Budget | Tokens | Seconds | GPU buffers MiB |
+|---|---:|---:|---:|---:|
+| original | 24 | 649 | 5.96 | 2,384.05 |
+
+### How much of the reasoning gap came before the cut?
+
+Each [width comparison](ACTIVATIONS.md#how-much-of-the-long-answer-gap-predates-compression) replays the same 144 logic questions with a 768-token budget. A pair requires both exact replies after changing the rule. Each student uses the same final answer reserve. The teacher uses its native generation policy. Intact means the quantized student before channel removal. The four fits change down projections in the larger cut. Sorted repacks the same selected channels at each width. Changes in quantization can affect scores.
+
+| Panel | Model | Correct /144 | Pairs /72 | Teacher pairs kept | Missed | Student only |
+|---|---|---:|---:|---:|---:|---:|
+| Fourth | 120B teacher | 123 | 55 | 55 | 0 | 0 |
+| Fourth | 3.22B intact | 71 | 6 | 6 | 49 | 0 |
+| Fourth | 2.69B cut | 48 | 4 | 3 | 52 | 1 |
+
+Gains and losses compare the two listed files on identical pairs. Shared counts teacher successes solved by both files. The final two columns divide the candidate’s misses on teacher successes according to whether the intact student missed them too or solved them. Net intervals resample twelve groups of names. Small counts limit sensitivity to damage.
+
+| Panel | Reference | Candidate | Gained | Lost | Net 95% interval | Shared | Teacher gains | Teacher losses | Net 95% interval | Already missed | Newly missed since intact |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fourth | 3.22B intact | 2.69B cut | 4 | 6 | -8 to +7 | 0 | 3 | 6 | -8 to +3 | 46 | 6 |
+
+Parameters exclude zero padding. Bytes cover the deployed file. Limit counts questions that exhausted the allowance for working before the final answer. Seconds cover all batches on the GB10 after loading. Buffers sum model, attention cache and compute allocations reported by the server. Peak process memory can be higher.
+
+| Panel | Model | Parameters | Bytes | Limit /144 | Tokens | Seconds | Buffers MiB |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Fourth | 3.22B intact | 3,221,978,112 | 1,858,489,248 | 137 | 107136 | 159.5 | 3,689.8 |
+| Fourth | 2.69B cut | 2,692,905,984 | 1,572,387,744 | 134 | 104135 | 166.1 | 3,407.9 |
 
 ### Which stage of generation changed the decision?
 
