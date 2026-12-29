@@ -93,7 +93,7 @@ def outcomes():
             from rule_transfer_pairs import teacher
 
             qs, book, cat = inputs[1]
-            for name in ("teacher", "during", *work.LOCAL):
+            for name in ("teacher", "during", *work.PACKED):
                 if name == "teacher":
                     work.work.target(work.work.MODE)
                     doc = teacher(work.work.MODE)

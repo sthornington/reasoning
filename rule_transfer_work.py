@@ -20,7 +20,10 @@ NARROW = (*trial.narrow.ARMS, trial.NARROW_RESET)
 REPLAY = "local-replay"
 LOCAL = (trial.local.PARENT, *trial.local.ARMS, REPLAY)
 RESET = "back"
-ARMS = (*SMALL, *FULL, *NARROW, *LOCAL, RESET)
+PROJECTION_BACK = "contrast-back"
+PROJECTION = (trial.contrast.PARENT, *trial.contrast.ARMS, PROJECTION_BACK)
+PACKED = (*LOCAL, *PROJECTION)
+ARMS = (*SMALL, *FULL, *NARROW, *PACKED, RESET)
 UNEDITED = (CUT, RESET, "bare", trial.NARROW_RESET)
 COMPARE = {
     "self-short": (CUT,),
@@ -38,6 +41,16 @@ COMPARE = {
     trial.local.PARENT: ("during",),
     **trial.local.CONTROLS,
     REPLAY: (trial.local.PARENT,),
+    trial.contrast.PARENT: ("during",),
+    **{
+        k: (
+            trial.contrast.PARENT,
+            "during",
+            *(other for other in trial.contrast.ARMS if other != k),
+        )
+        for k in trial.contrast.ARMS
+    },
+    PROJECTION_BACK: (trial.contrast.PARENT,),
 }
 
 
@@ -47,10 +60,16 @@ def marker(arm):
     return ROOT / (arm + ".json")
 
 
+def resolve(arm):
+    return {REPLAY: trial.local.PARENT, PROJECTION_BACK: trial.contrast.PARENT}.get(
+        arm, arm
+    )
+
+
 def source(arm):
     marker(arm)
-    if arm == REPLAY:
-        return trial.marker(trial.local.PARENT, "direct")
+    if arm in PACKED:
+        return trial.marker(resolve(arm), "direct")
     if arm == RESET:
         return t.marker("repeat", "direct")
     if arm == CUT:
@@ -65,6 +84,12 @@ def job(arm):
 
     ref = work.job("repeat")
     deps = [source(arm), ref.marker, *ref.requires]
+    if arm in PROJECTION:
+        deps.append(marker("during"))
+        if arm != trial.contrast.PARENT:
+            deps.append(marker(trial.contrast.PARENT))
+        if arm == PROJECTION_BACK:
+            deps.extend(marker(k) for k in trial.contrast.ARMS)
     if arm in LOCAL:
         deps.append(marker("during"))
         if arm != trial.local.PARENT:
@@ -89,8 +114,8 @@ def job(arm):
 
 def files(arm):
     marker(arm)
-    if arm in LOCAL:
-        name = trial.local.PARENT if arm == REPLAY else arm
+    if arm in PACKED:
+        name = resolve(arm)
         study, _ = trial.family(name)
         return study.model(name), study.path(name)
     if arm in SMALL:
@@ -106,8 +131,8 @@ def original():
 
 
 def direct(arm):
-    if arm == REPLAY:
-        return trial.checked(trial.local.PARENT, "direct")[0]
+    if arm in PACKED:
+        return trial.checked(resolve(arm), "direct")[0]
     if arm in (CUT, RESET):
         return t.checked(
             CUT if arm == CUT else "repeat",
@@ -121,8 +146,8 @@ def direct(arm):
 
 def prepare(arm, plan, reference):
     marker(arm)
-    if arm in LOCAL:
-        name = trial.local.PARENT if arm == REPLAY else arm
+    if arm in PACKED:
+        name = resolve(arm)
         owner, _ = trial.family(name)
         record = owner.records()["files"][name]
         if any(
@@ -150,7 +175,8 @@ def prepare(arm, plan, reference):
             for k in ("runtime", "batch", "sources", "first", "second")
         )
         or (
-            arm not in (*SMALL, *NARROW, *LOCAL) and plan["model"] != reference["model"]
+            arm not in (*SMALL, *NARROW, *PACKED)
+            and plan["model"] != reference["model"]
         )
         or bool(plan.get("adapter")) != (arm not in UNEDITED)
     ):
@@ -184,9 +210,9 @@ def checked(arm, path=None):
     if doc["config"] != cfg or digest(data) != doc["digest"]:
         raise ValueError("Changed long-budget result")
     result = score(data, cfg)
-    if arm == REPLAY:
-        checked(trial.local.PARENT)
-        if replay_count(read(marker(trial.local.PARENT))["data"], data):
+    if arm in (REPLAY, PROJECTION_BACK):
+        checked(resolve(arm))
+        if replay_count(read(marker(resolve(arm)))["data"], data):
             raise ValueError("Changed parent after local reconstruction")
     if arm == trial.NARROW_RESET:
         checked("bare")
@@ -295,6 +321,11 @@ def report():
                 "The narrower model replayed all 240 action sequences after removing the repairs.",
                 "",
             ]
+        if name == PROJECTION_BACK:
+            notes += [
+                "After the signed projection trials, reloading Half High reproduced all 240 action histories at 768 tokens per action.",
+                "",
+            ]
         if name == REPLAY:
             notes += [
                 "Reloading the original isolated allocation after the three local repairs reproduced all 240 long-budget action histories.",
@@ -330,6 +361,14 @@ def report():
         "",
         "The [width comparison](ACTIVATIONS.md#does-the-narrower-model-follow-the-evidence-when-allowed-to-deliberate) uses 6,144 channels in each layer. Bare has no repair. Slice restricts During to surviving channels. Core repairs native calculations. Free, Shield and Shuffle add the transfer repair with different protection.",
         "",
+        *(
+            [
+                "The [signed projections](ACTIVATIONS.md#does-the-signed-projection-survive-deliberation) use Half High as their common starting file. Compare the same teacher successes at the longer budget and count losses separately.",
+                "",
+            ]
+            if set(done).intersection(PROJECTION)
+            else []
+        ),
         *table(comparisons),
         "Each row below compares the student's own 24-token direct and 768-token deliberation results. Gains and losses count changes on the very same questions. The prompt and the budget both change. Elapsed inference time and server buffers cover the longer run.",
         "",

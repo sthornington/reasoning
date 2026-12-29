@@ -229,9 +229,10 @@ def sequence_jobs():
             order = (
                 placement.PARENT,
                 *placement.ARMS,
+                contrast.ARMS[0],
                 *mix.ARMS,
                 *center.ARMS,
-                *contrast.ARMS,
+                *contrast.ARMS[1:],
             )
             for job in rule_budget_panel.jobs(order):
                 yield job
@@ -245,17 +246,20 @@ def sequence_jobs():
                     for arm in (*contrast.ARMS, contrast.reset):
                         yield rule_anchor_trial.job(arm, "direct")
                     yield rule_width_repeat.job()
+                    for arm in (*contrast.ARMS, contrast.reset):
+                        yield rule_anchor_trial.job(arm, "year")
+                if job.marker == rule_budget_panel.marker(contrast.ARMS[0]):
+                    for role in rule_transfer_work.PROJECTION[:2]:
+                        yield rule_transfer_work.job(role)
                     yield from rule_product_alone.jobs(center.ARMS)
                     for arm in (*center.ARMS, center.reset):
                         yield rule_anchor_trial.job(arm, "year")
                     yield from rule_product_alone.jobs(contrast.ARMS)
-                    for arm in (*contrast.ARMS, contrast.reset):
-                        yield rule_anchor_trial.job(arm, "year")
                     yield from rule_product_alone.jobs(mix.ARMS)
                     for arm in (*mix.ARMS, mix.reset):
                         for panel in rule_anchor_trial.live.PANELS:
                             yield rule_anchor_trial.job(arm, panel)
-            for role in rule_transfer_work.LOCAL:
+            for role in (*rule_transfer_work.PROJECTION[2:], *rule_transfer_work.LOCAL):
                 yield rule_transfer_work.job(role)
             yield from rule_budget_time.jobs()
             for study, reset in (
@@ -334,7 +338,7 @@ def sequence_jobs():
     for method in rule_anchor_trial.route.ARMS:
         yield rule_anchor_trial.job(method, "locked")
     for method in rule_transfer_work.ARMS:
-        if method not in (*rule_anchor_trial.ARMS, *rule_transfer_work.NARROW, *rule_transfer_work.LOCAL):
+        if method not in (*rule_anchor_trial.ARMS, *rule_transfer_work.NARROW, *rule_transfer_work.PACKED):
             yield rule_transfer_work.job(method)
 
 

@@ -26791,6 +26791,256 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | direct | center-common | 18.47 | 3,554.68 |
 | direct | center-reversed | 18.74 | 3,554.68 |
 
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is Half High. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | center-matched | facts | 144 | 92 | 47 | 1 | 46 | 0 | 24 | 60 | 30 | 30 |
+| direct | center-matched | web | 48 | 22 | 39 | 18 | 1 | 9 | 1 | 23 | 21 | 2 |
+| direct | center-common | facts | 144 | 92 | 49 | 1 | 44 | 0 | 22 | 60 | 30 | 30 |
+| direct | center-common | web | 48 | 22 | 38 | 17 | 1 | 8 | 1 | 23 | 21 | 2 |
+| direct | center-reversed | facts | 144 | 92 | 51 | 1 | 42 | 0 | 21 | 60 | 30 | 30 |
+| direct | center-reversed | web | 48 | 22 | 37 | 16 | 1 | 7 | 1 | 23 | 21 | 2 |
+
+### Which layer preserved the opening database calls?
+
+The [signed projection](ACTIVATIONS.md#where-can-one-rank-distinguish-a-missing-card-from-a-supplied-card) used Half High. We fitted 60 signed changes and 380 protected positions using the first wording, then selected layer 22 using the second wording of the same six training topics. Layer 25 was reserved as the fixed comparison. The estimate gives the projected tool margin change in logits for one unit of the fitted response. Norm gives the Frobenius norm of the added matrix.
+
+DB and Web count correct opening tokens for each tool out of 24. Gains and losses compare the same cases with Half High. Four requires all four combinations of card and measurement on one decision, out of twelve. Margin averages the score for the required token minus the strongest alternative in the full vocabulary.
+
+| Layer | Estimate | Norm | DB | DB gains | DB losses | Web | Web gains | Web losses | Four | Margin |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original | – | – | 15 | 0 | 0 | 1 | 0 | 0 | 0 | -0.626 |
+| 0 | 0.800 | 3.1200 | 15 | 0 | 0 | 1 | 0 | 0 | 0 | -0.638 |
+| 3 | 0.929 | 8.4876 | 13 | 0 | 2 | 6 | 5 | 0 | 0 | -0.383 |
+| 5 | 1.528 | 10.4376 | 8 | 0 | 7 | 12 | 11 | 0 | 0 | -0.168 |
+| 8 | 1.957 | 9.7488 | 6 | 0 | 9 | 12 | 11 | 0 | 0 | -0.066 |
+| 10 | 2.699 | 9.9776 | 3 | 0 | 12 | 12 | 11 | 0 | 0 | -0.033 |
+| 12 | 3.196 | 7.0668 | 4 | 0 | 11 | 12 | 11 | 0 | 0 | -0.132 |
+| 17 | 4.000 | 2.4849 | 15 | 1 | 1 | 16 | 15 | 0 | 2 | +0.999 |
+| 18 | 3.766 | 2.5988 | 14 | 0 | 1 | 20 | 19 | 0 | 3 | +1.020 |
+| 22 | 4.000 | 3.3611 | 17 | 2 | 0 | 20 | 19 | 0 | 4 | +1.361 |
+| 23 | 4.000 | 3.5703 | 16 | 2 | 1 | 14 | 13 | 0 | 0 | +0.991 |
+| 25 | 4.000 | 1.2010 | 17 | 3 | 1 | 17 | 16 | 0 | 1 | +1.318 |
+
+The next rows use the other six topics. Each column counts complete four-display decisions. All requires the same decision to pass in every wording, or sixteen correct opening choices. Site uses the selected projection, Reverse flips its sign and Last uses the fit at the last projection. Activation changes the decision position alone. Weight applies the exported edit at all positions.
+
+| File | Intervention | Check | Reworded | Third | Fourth | All |
+|---|---|---:|---:|---:|---:|---:|
+| Original | – | 0 | 0 | 0 | 0 | 0 |
+| contrast-site | activation | 4 | 5 | 10 | 8 | 2 |
+| contrast-site | weight | 2 | 5 | 8 | 8 | 0 |
+| contrast-reverse | activation | 0 | 0 | 0 | 0 | 0 |
+| contrast-reverse | weight | 0 | 0 | 0 | 0 | 0 |
+| contrast-last | activation | 5 | 1 | 5 | 7 | 1 |
+| contrast-last | weight | 5 | 1 | 5 | 7 | 1 |
+
+| Wording | File | Intervention | DB | DB gains | DB losses | Web | Web gains | Web losses | Four | Margin |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Check | Original | – | 21 | 0 | 0 | 0 | 0 | 0 | 0 | -0.161 |
+| Reworded | Original | – | 18 | 0 | 0 | 3 | 0 | 0 | 0 | -0.367 |
+| Third | Original | – | 19 | 0 | 0 | 10 | 0 | 0 | 0 | +0.003 |
+| Fourth | Original | – | 12 | 0 | 0 | 11 | 0 | 0 | 0 | -0.102 |
+| Check | contrast-site | activation | 24 | 3 | 0 | 16 | 16 | 0 | 4 | +2.542 |
+| Reworded | contrast-site | activation | 20 | 3 | 1 | 19 | 16 | 0 | 5 | +1.919 |
+| Third | contrast-site | activation | 22 | 3 | 0 | 24 | 14 | 0 | 10 | +2.530 |
+| Fourth | contrast-site | activation | 21 | 9 | 0 | 23 | 12 | 0 | 8 | +1.819 |
+| Check | contrast-site | weight | 24 | 3 | 0 | 14 | 14 | 0 | 2 | +2.452 |
+| Reworded | contrast-site | weight | 20 | 3 | 1 | 19 | 16 | 0 | 5 | +1.832 |
+| Third | contrast-site | weight | 22 | 3 | 0 | 22 | 13 | 1 | 8 | +2.482 |
+| Fourth | contrast-site | weight | 21 | 9 | 0 | 22 | 11 | 0 | 8 | +1.846 |
+| Check | contrast-reverse | activation | 0 | 0 | 21 | 0 | 0 | 0 | 0 | -3.339 |
+| Reworded | contrast-reverse | activation | 6 | 0 | 12 | 0 | 0 | 3 | 0 | -2.840 |
+| Third | contrast-reverse | activation | 8 | 1 | 12 | 2 | 0 | 8 | 0 | -2.928 |
+| Fourth | contrast-reverse | activation | 2 | 0 | 10 | 0 | 0 | 11 | 0 | -2.970 |
+| Check | contrast-reverse | weight | 0 | 0 | 21 | 0 | 0 | 0 | 0 | -3.400 |
+| Reworded | contrast-reverse | weight | 6 | 0 | 12 | 0 | 0 | 3 | 0 | -2.872 |
+| Third | contrast-reverse | weight | 8 | 1 | 12 | 2 | 0 | 8 | 0 | -3.044 |
+| Fourth | contrast-reverse | weight | 2 | 0 | 10 | 0 | 0 | 11 | 0 | -3.095 |
+| Check | contrast-last | activation | 24 | 3 | 0 | 15 | 15 | 0 | 5 | +1.988 |
+| Reworded | contrast-last | activation | 17 | 1 | 2 | 16 | 13 | 0 | 1 | +1.185 |
+| Third | contrast-last | activation | 14 | 1 | 6 | 24 | 14 | 0 | 5 | +2.048 |
+| Fourth | contrast-last | activation | 19 | 9 | 2 | 24 | 13 | 0 | 7 | +1.755 |
+| Check | contrast-last | weight | 24 | 3 | 0 | 15 | 15 | 0 | 5 | +1.988 |
+| Reworded | contrast-last | weight | 17 | 1 | 2 | 16 | 13 | 0 | 1 | +1.189 |
+| Third | contrast-last | weight | 14 | 1 | 6 | 24 | 14 | 0 | 5 | +2.049 |
+| Fourth | contrast-last | weight | 19 | 9 | 2 | 24 | 13 | 0 | 7 | +1.755 |
+
+Each deployment has 2,969,627,904 parameters and occupies 1,716,809,600 bytes including its adapter. Each reloaded file matched the in-memory weight edit on all 192 reserved openings. Removing it restored the baseline. Completed actions and verdicts require a separate test.
+
+### Did the signed edits preserve the database calls?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | contrast-site | intact | All searches | 192 | 29 | 91 | 75 | 13 | 47 | 27 | 20 | 19 | 2 |
+| direct | contrast-site | intact | All readings | 48 | 36 | 39 | 5 | 2 | 33 | 30 | 3 | 4 | 2 |
+| direct | contrast-site | half-high | All searches | 192 | 62 | 91 | 36 | 7 | 47 | 27 | 20 | 1 | 4 |
+| direct | contrast-site | half-high | All readings | 48 | 38 | 39 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | contrast-site | during | All searches | 192 | 105 | 91 | 31 | 45 | 47 | 27 | 20 | 4 | 14 |
+| direct | contrast-site | during | All readings | 48 | 37 | 39 | 4 | 2 | 33 | 30 | 3 | 3 | 0 |
+| direct | contrast-site | center-matched | All searches | 192 | 45 | 91 | 51 | 5 | 47 | 27 | 20 | 9 | 1 |
+| direct | contrast-site | center-matched | All readings | 48 | 39 | 39 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | contrast-site | contrast-reverse | All searches | 192 | 38 | 91 | 59 | 6 | 47 | 27 | 20 | 10 | 4 |
+| direct | contrast-site | contrast-reverse | All readings | 48 | 29 | 39 | 10 | 0 | 33 | 30 | 3 | 6 | 0 |
+| direct | contrast-site | contrast-last | All searches | 192 | 65 | 91 | 34 | 8 | 47 | 27 | 20 | 3 | 4 |
+| direct | contrast-site | contrast-last | All readings | 48 | 37 | 39 | 2 | 0 | 33 | 30 | 3 | 1 | 0 |
+| direct | contrast-reverse | intact | All searches | 192 | 29 | 38 | 29 | 20 | 47 | 21 | 26 | 14 | 3 |
+| direct | contrast-reverse | intact | All readings | 48 | 36 | 29 | 3 | 10 | 33 | 24 | 9 | 3 | 7 |
+| direct | contrast-reverse | half-high | All searches | 192 | 62 | 38 | 2 | 26 | 47 | 21 | 26 | 1 | 10 |
+| direct | contrast-reverse | half-high | All readings | 48 | 38 | 29 | 0 | 9 | 33 | 24 | 9 | 0 | 6 |
+| direct | contrast-reverse | during | All searches | 192 | 105 | 38 | 5 | 72 | 47 | 21 | 26 | 1 | 17 |
+| direct | contrast-reverse | during | All readings | 48 | 37 | 29 | 3 | 11 | 33 | 24 | 9 | 3 | 6 |
+| direct | contrast-reverse | center-matched | All searches | 192 | 45 | 38 | 9 | 16 | 47 | 21 | 26 | 4 | 2 |
+| direct | contrast-reverse | center-matched | All readings | 48 | 39 | 29 | 0 | 10 | 33 | 24 | 9 | 0 | 6 |
+| direct | contrast-reverse | contrast-site | All searches | 192 | 91 | 38 | 6 | 59 | 47 | 21 | 26 | 4 | 10 |
+| direct | contrast-reverse | contrast-site | All readings | 48 | 39 | 29 | 0 | 10 | 33 | 24 | 9 | 0 | 6 |
+| direct | contrast-reverse | contrast-last | All searches | 192 | 65 | 38 | 12 | 39 | 47 | 21 | 26 | 3 | 10 |
+| direct | contrast-reverse | contrast-last | All readings | 48 | 37 | 29 | 0 | 8 | 33 | 24 | 9 | 0 | 5 |
+| direct | contrast-last | intact | All searches | 192 | 29 | 65 | 50 | 14 | 47 | 28 | 19 | 20 | 2 |
+| direct | contrast-last | intact | All readings | 48 | 36 | 37 | 4 | 3 | 33 | 29 | 4 | 4 | 3 |
+| direct | contrast-last | half-high | All searches | 192 | 62 | 65 | 23 | 20 | 47 | 28 | 19 | 2 | 4 |
+| direct | contrast-last | half-high | All readings | 48 | 38 | 37 | 0 | 1 | 33 | 29 | 4 | 0 | 1 |
+| direct | contrast-last | during | All searches | 192 | 105 | 65 | 21 | 61 | 47 | 28 | 19 | 4 | 13 |
+| direct | contrast-last | during | All readings | 48 | 37 | 37 | 4 | 4 | 33 | 29 | 4 | 3 | 1 |
+| direct | contrast-last | center-matched | All searches | 192 | 45 | 65 | 30 | 10 | 47 | 28 | 19 | 10 | 1 |
+| direct | contrast-last | center-matched | All readings | 48 | 39 | 37 | 0 | 2 | 33 | 29 | 4 | 0 | 1 |
+| direct | contrast-last | contrast-site | All searches | 192 | 91 | 65 | 8 | 34 | 47 | 28 | 19 | 4 | 3 |
+| direct | contrast-last | contrast-site | All readings | 48 | 39 | 37 | 0 | 2 | 33 | 29 | 4 | 0 | 1 |
+| direct | contrast-last | contrast-reverse | All searches | 192 | 38 | 65 | 39 | 12 | 47 | 28 | 19 | 10 | 3 |
+| direct | contrast-last | contrast-reverse | All readings | 48 | 29 | 37 | 8 | 0 | 33 | 29 | 4 | 5 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | contrast-site | Database then web | 96 | 0 | 47 | 47 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | contrast-site | Database | 48 | 0 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | contrast-site | Web | 48 | 29 | 23 | 7 | 13 | 6 | 1 | 0 | 0 | 0 | 6 | 0 |
+| direct | contrast-site | Read | 48 | 36 | 39 | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | contrast-reverse | Database then web | 96 | 0 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | contrast-reverse | Database | 48 | 0 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | contrast-reverse | Web | 48 | 29 | 12 | 3 | 20 | 15 | 1 | 0 | 0 | 0 | 4 | 0 |
+| direct | contrast-reverse | Read | 48 | 36 | 29 | 3 | 10 | 0 | 0 | 0 | 6 | 3 | 1 | 0 |
+| direct | contrast-last | Database then web | 96 | 0 | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | contrast-last | Database | 48 | 0 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | contrast-last | Web | 48 | 29 | 24 | 9 | 14 | 6 | 1 | 0 | 0 | 0 | 7 | 0 |
+| direct | contrast-last | Read | 48 | 36 | 37 | 4 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+
+The table below counts individual tool decisions against half-high. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | half-high | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | contrast-site | Database then web | 96 | 29 | 47 | 21 | 3 | 0 | 0 | 1 | 0 | 0 | 2 | 0 |
+| direct | contrast-site | Database | 48 | 16 | 21 | 6 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| direct | contrast-site | Web | 48 | 17 | 23 | 9 | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 |
+| direct | contrast-site | Read | 48 | 38 | 39 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | contrast-reverse | Database then web | 96 | 29 | 14 | 1 | 16 | 0 | 15 | 1 | 0 | 0 | 0 | 0 |
+| direct | contrast-reverse | Database | 48 | 16 | 12 | 1 | 5 | 0 | 1 | 0 | 4 | 0 | 0 | 0 |
+| direct | contrast-reverse | Web | 48 | 17 | 12 | 0 | 5 | 4 | 1 | 0 | 0 | 0 | 0 | 0 |
+| direct | contrast-reverse | Read | 48 | 38 | 29 | 0 | 9 | 0 | 0 | 0 | 7 | 2 | 0 | 0 |
+| direct | contrast-last | Database then web | 96 | 29 | 36 | 13 | 6 | 0 | 4 | 1 | 0 | 0 | 1 | 0 |
+| direct | contrast-last | Database | 48 | 16 | 5 | 1 | 12 | 0 | 3 | 0 | 9 | 0 | 0 | 0 |
+| direct | contrast-last | Web | 48 | 17 | 24 | 9 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| direct | contrast-last | Read | 48 | 38 | 37 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | contrast-site | intact | All searches | All | 75 | 13 | 16 | 1 | 7 | 4.57764e-05 |
+| direct | contrast-site | intact | All searches | Teacher | 19 | 2 | 10 | 2 | 12 | 0.0102539 |
+| direct | contrast-site | intact | All readings | All | 5 | 2 | 5 | 2 | 17 | 0.453125 |
+| direct | contrast-site | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | contrast-site | half-high | All searches | All | 36 | 7 | 12 | 2 | 10 | 0.00231934 |
+| direct | contrast-site | half-high | All searches | Teacher | 1 | 4 | 1 | 4 | 19 | 0.375 |
+| direct | contrast-site | half-high | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | contrast-site | half-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | contrast-site | during | All searches | All | 31 | 45 | 8 | 12 | 4 | 0.249537 |
+| direct | contrast-site | during | All searches | Teacher | 4 | 14 | 2 | 9 | 13 | 0.0458984 |
+| direct | contrast-site | during | All readings | All | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | contrast-site | during | All readings | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | contrast-site | center-matched | All searches | All | 51 | 5 | 19 | 0 | 5 | 3.8147e-06 |
+| direct | contrast-site | center-matched | All searches | Teacher | 9 | 1 | 6 | 0 | 18 | 0.03125 |
+| direct | contrast-site | center-matched | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | contrast-site | center-matched | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | contrast-site | contrast-reverse | All searches | All | 59 | 6 | 18 | 2 | 4 | 4.19617e-05 |
+| direct | contrast-site | contrast-reverse | All searches | Teacher | 10 | 4 | 7 | 2 | 15 | 0.148438 |
+| direct | contrast-site | contrast-reverse | All readings | All | 10 | 0 | 9 | 0 | 15 | 0.00390625 |
+| direct | contrast-site | contrast-reverse | All readings | Teacher | 6 | 0 | 5 | 0 | 19 | 0.0625 |
+| direct | contrast-site | contrast-last | All searches | All | 34 | 8 | 15 | 1 | 8 | 0.000244141 |
+| direct | contrast-site | contrast-last | All searches | Teacher | 3 | 4 | 2 | 2 | 20 | 1 |
+| direct | contrast-site | contrast-last | All readings | All | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | contrast-site | contrast-last | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | contrast-reverse | intact | All searches | All | 29 | 20 | 12 | 7 | 5 | 0.413506 |
+| direct | contrast-reverse | intact | All searches | Teacher | 14 | 3 | 9 | 2 | 13 | 0.0380859 |
+| direct | contrast-reverse | intact | All readings | All | 3 | 10 | 3 | 8 | 13 | 0.146484 |
+| direct | contrast-reverse | intact | All readings | Teacher | 3 | 7 | 3 | 5 | 16 | 0.4375 |
+| direct | contrast-reverse | half-high | All searches | All | 2 | 26 | 1 | 13 | 10 | 0.000732422 |
+| direct | contrast-reverse | half-high | All searches | Teacher | 1 | 10 | 1 | 8 | 15 | 0.03125 |
+| direct | contrast-reverse | half-high | All readings | All | 0 | 9 | 0 | 8 | 16 | 0.0078125 |
+| direct | contrast-reverse | half-high | All readings | Teacher | 0 | 6 | 0 | 5 | 19 | 0.0625 |
+| direct | contrast-reverse | during | All searches | All | 5 | 72 | 0 | 21 | 3 | 9.53674e-07 |
+| direct | contrast-reverse | during | All searches | Teacher | 1 | 17 | 0 | 9 | 15 | 0.00390625 |
+| direct | contrast-reverse | during | All readings | All | 3 | 11 | 2 | 9 | 13 | 0.0556641 |
+| direct | contrast-reverse | during | All readings | Teacher | 3 | 6 | 2 | 4 | 18 | 0.53125 |
+| direct | contrast-reverse | center-matched | All searches | All | 9 | 16 | 6 | 10 | 8 | 0.346558 |
+| direct | contrast-reverse | center-matched | All searches | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | contrast-reverse | center-matched | All readings | All | 0 | 10 | 0 | 9 | 15 | 0.00390625 |
+| direct | contrast-reverse | center-matched | All readings | Teacher | 0 | 6 | 0 | 5 | 19 | 0.0625 |
+| direct | contrast-reverse | contrast-site | All searches | All | 6 | 59 | 2 | 18 | 4 | 4.19617e-05 |
+| direct | contrast-reverse | contrast-site | All searches | Teacher | 4 | 10 | 2 | 7 | 15 | 0.148438 |
+| direct | contrast-reverse | contrast-site | All readings | All | 0 | 10 | 0 | 9 | 15 | 0.00390625 |
+| direct | contrast-reverse | contrast-site | All readings | Teacher | 0 | 6 | 0 | 5 | 19 | 0.0625 |
+| direct | contrast-reverse | contrast-last | All searches | All | 12 | 39 | 2 | 16 | 6 | 0.00145721 |
+| direct | contrast-reverse | contrast-last | All searches | Teacher | 3 | 10 | 1 | 6 | 17 | 0.09375 |
+| direct | contrast-reverse | contrast-last | All readings | All | 0 | 8 | 0 | 7 | 17 | 0.015625 |
+| direct | contrast-reverse | contrast-last | All readings | Teacher | 0 | 5 | 0 | 4 | 20 | 0.125 |
+| direct | contrast-last | intact | All searches | All | 50 | 14 | 14 | 4 | 6 | 0.00169373 |
+| direct | contrast-last | intact | All searches | Teacher | 20 | 2 | 10 | 2 | 12 | 0.0151367 |
+| direct | contrast-last | intact | All readings | All | 4 | 3 | 4 | 3 | 17 | 1 |
+| direct | contrast-last | intact | All readings | Teacher | 4 | 3 | 4 | 3 | 17 | 1 |
+| direct | contrast-last | half-high | All searches | All | 23 | 20 | 8 | 7 | 9 | 0.76062 |
+| direct | contrast-last | half-high | All searches | Teacher | 2 | 4 | 2 | 4 | 18 | 0.6875 |
+| direct | contrast-last | half-high | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | contrast-last | half-high | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | contrast-last | during | All searches | All | 21 | 61 | 1 | 14 | 9 | 0.000305176 |
+| direct | contrast-last | during | All searches | Teacher | 4 | 13 | 3 | 8 | 13 | 0.109375 |
+| direct | contrast-last | during | All readings | All | 4 | 4 | 4 | 4 | 16 | 1 |
+| direct | contrast-last | during | All readings | Teacher | 3 | 1 | 3 | 1 | 20 | 0.625 |
+| direct | contrast-last | center-matched | All searches | All | 30 | 10 | 13 | 2 | 9 | 0.00262451 |
+| direct | contrast-last | center-matched | All searches | Teacher | 10 | 1 | 5 | 0 | 19 | 0.0625 |
+| direct | contrast-last | center-matched | All readings | All | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | contrast-last | center-matched | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | contrast-last | contrast-site | All searches | All | 8 | 34 | 1 | 15 | 8 | 0.000244141 |
+| direct | contrast-last | contrast-site | All searches | Teacher | 4 | 3 | 2 | 2 | 20 | 1 |
+| direct | contrast-last | contrast-site | All readings | All | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | contrast-last | contrast-site | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | contrast-last | contrast-reverse | All searches | All | 39 | 12 | 16 | 2 | 6 | 0.00145721 |
+| direct | contrast-last | contrast-reverse | All searches | Teacher | 10 | 3 | 6 | 1 | 17 | 0.09375 |
+| direct | contrast-last | contrast-reverse | All readings | All | 8 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | contrast-last | contrast-reverse | All readings | Teacher | 5 | 0 | 4 | 0 | 20 | 0.125 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | contrast-site | 20.25 | 3,554.68 |
+| direct | contrast-reverse | 19.37 | 3,554.68 |
+| direct | contrast-last | 21.26 | 3,554.68 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is Half High. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | contrast-site | facts | 144 | 92 | 118 | 29 | 3 | 20 | 0 | 60 | 50 | 10 |
+| direct | contrast-site | web | 48 | 22 | 35 | 16 | 3 | 8 | 3 | 23 | 20 | 3 |
+| direct | contrast-reverse | facts | 144 | 92 | 68 | 2 | 26 | 1 | 16 | 60 | 39 | 21 |
+| direct | contrast-reverse | web | 48 | 22 | 17 | 0 | 5 | 0 | 5 | 23 | 14 | 9 |
+| direct | contrast-last | facts | 144 | 92 | 83 | 14 | 23 | 11 | 7 | 60 | 34 | 26 |
+| direct | contrast-last | web | 48 | 22 | 38 | 18 | 2 | 9 | 2 | 23 | 21 | 2 |
+
 ### Which width combinations did the individual interventions predict?
 
 The [two-endpoint study](ACTIVATIONS.md#can-single-layer-interventions-reconcile-the-arithmetic-and-search-results) changes the output of one feed-forward layer at a time. The other projection receives the same input. The first product and first missing-card batches also check each activation against a direct change of weights.
@@ -27423,6 +27673,9 @@ Each row covers 144 cases requiring the database first, with 24 tokens per actio
 | direct | center-matched | 47 | 13 | 71 | 13 | 0 | 0 | 20 |
 | direct | center-common | 49 | 12 | 67 | 16 | 0 | 0 | 21 |
 | direct | center-reversed | 51 | 13 | 62 | 18 | 0 | 0 | 21 |
+| direct | contrast-site | 118 | 19 | 0 | 7 | 0 | 0 | 68 |
+| direct | contrast-reverse | 68 | 14 | 40 | 22 | 0 | 0 | 26 |
+| direct | contrast-last | 83 | 15 | 29 | 17 | 0 | 0 | 41 |
 | year | teacher | 114 | 0 | 0 | 3 | 27 | 0 | 58 |
 | year | during | 138 | 0 | 6 | 0 | 0 | 0 | 102 |
 | year | slice | 0 | 0 | 44 | 100 | 0 | 0 | 0 |
@@ -27466,6 +27719,9 @@ Direct uses the second catalog, which has all four displays. Year requires each 
 | direct | 24 | center-matched | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | 24 | center-common | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | 24 | center-reversed | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | contrast-site | 19 | 9 | 8 | 12 | 2 | 1 |
+| direct | 24 | contrast-reverse | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | contrast-last | 15 | 1 | 0 | 10 | 0 | 0 |
 | direct | 768 | teacher | 24 | 23 | 23 | 24 | 23 | 23 |
 | direct | 768 | during | 10 | 4 | 3 | 4 | 2 | 1 |
 | year | 24 | teacher | 17 | 5 | 5 | 14 | 4 | 4 |

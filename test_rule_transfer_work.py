@@ -9,6 +9,19 @@ import rule_transfer_work as w
 
 
 class Longer(TestCase):
+    def test_signed_uses_its_own_parent_and_replay(self):
+        parent, *arms, again = w.PROJECTION
+        self.assertEqual(arms, list(w.trial.contrast.ARMS))
+        self.assertEqual(w.files(again), w.files(parent))
+        self.assertEqual(w.source(again), w.source(parent))
+        self.assertNotEqual(w.files(again), w.files(w.REPLAY))
+        for key in arms:
+            self.assertIn(w.marker(parent), w.job(key).requires)
+            self.assertIn(w.marker(key), w.job(again).requires)
+            self.assertEqual(
+                w.files(key), (w.trial.contrast.model(key), w.trial.contrast.path(key))
+            )
+
     def test_local_uses_matching_packed_model_and_reloads_parent(self):
         local = w.trial.local
         self.assertEqual(w.files(w.REPLAY), w.files(local.PARENT))

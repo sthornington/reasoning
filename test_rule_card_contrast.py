@@ -31,6 +31,22 @@ class CardContrast(TestCase):
         self.assertEqual(r.counts(before, safe)[:7], [4, 1, 0, 2, 2, 1, 1])
         self.assertRaises(ValueError, e.choose, before, screen, (1, 3, 25))
 
+    def test_opening_gain_is_distinct_from_completed_search(self):
+        def entries(calls, passed):
+            return {
+                j: ("web" if j == 4 else "facts", j in calls, j in passed)
+                for j in range(5)
+            }
+
+        base = entries({0, 1, 4}, {0})
+        trial = entries({1, 2, 3}, {1, 2})
+        teacher = entries({0, 2, 3}, {2, 3})
+        self.assertEqual(
+            r.paired(base, trial, teacher, "facts"), [4, 2, 3, 2, 1, 1, 1, 3, 2, 1]
+        )
+        del teacher[1]
+        self.assertRaises(ValueError, r.paired, base, trial, teacher, "facts")
+
     def test_same_case_requires_every_wording(self):
         samples = {k: cases(set(range(12)) - {i * 4}) for i, k in enumerate(e.PANELS)}
         self.assertEqual(r.retained(samples), [2, 2, 2, 3, 0])

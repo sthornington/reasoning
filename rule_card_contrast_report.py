@@ -80,3 +80,86 @@ def report():
         f"Each deployment has {size['parameters']:,} parameters and occupies {size['bytes']:,} bytes including its adapter. Each reloaded file matched the in-memory weight edit on all 192 reserved openings. Removing it restored the baseline. Completed actions and verdicts require a separate test.",
         "",
     ]
+
+
+def opening_sets(doc, questions):
+    """Keep alternate phrasings separate and require the precise tool argument."""
+    import rule_anchor_errors as errors
+
+    slots = {}
+    for label, (items, book, cat) in zip(("first", "second"), questions, strict=True):
+        for q, rec in zip(items, doc[label]["rows"], strict=True):
+            key = (label, q["uid"])
+            if key in slots or q["uid"] != rec["uid"]:
+                raise ValueError("Unpaired openings")
+            needed = errors.e.NEEDS[q["need"]]
+            if not needed:
+                continue
+            answer = errors.e.score(q, rec["actions"], cat, 24, book)
+            if answer["minimal"] and not answer["first"]:
+                raise ValueError("Solved without the correct first call")
+            slots[key] = (needed[0], answer["first"], answer["minimal"])
+    return slots
+
+
+def paired(slots, trial, teacher, tool):
+    for ref in (trial, teacher):
+        if {k: v[0] for k, v in ref.items()} != {k: v[0] for k, v in slots.items()}:
+            raise ValueError("Different questions")
+    keys = {k for k, v in slots.items() if v[0] == tool}
+
+    def which(panel, i):
+        return {k for k in keys if panel[k][i]}
+
+    base, now, goal = [which(doc, 1) for doc in (slots, trial, teacher)]
+    passed, final = [which(doc, 2) for doc in (slots, trial)]
+    gained = now - base
+    dropped = base - now
+    return [
+        len(keys),
+        len(base),
+        len(now),
+        len(gained),
+        len(dropped),
+        len(final & gained),
+        len(passed & dropped),
+        len(goal),
+        len(now & goal),
+        len(goal - now),
+    ]
+
+
+def deployment(study):
+    import rule_anchor_trial as t
+    import rule_narrow_report as n
+    from width_study import read
+
+    lines = []
+    for panel in t.live.PANELS:
+        done = [k for k in study.ARMS if t.marker(k, panel).is_file()]
+        if not done:
+            continue
+        questions = n.errors.panels(panel)
+        goal = opening_sets(n.teacher(panel), questions)
+
+        def openings(key, panel=panel, questions=questions):
+            return opening_sets(read(t.marker(key, panel))["data"], questions)
+
+        baseline = openings(study.PARENT)
+        for key in done:
+            current = openings(key)
+            for tool in ("facts", "web"):
+                values = paired(baseline, current, goal, tool)
+                if not values[0] or values[8] + values[9] != values[7]:
+                    raise ValueError("Incomplete tool reference")
+                lines.append(row(panel, key, tool, *values))
+    if not lines:
+        return []
+    return [
+        "These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is Half High. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.",
+        "",
+        "| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *lines,
+        "",
+    ]

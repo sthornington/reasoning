@@ -1,12 +1,16 @@
 # Can the student conserve reasoning and tool use?
 
+A layer 22 edit raised completed searches from 62 to 91 of 192 in the 1.72 GB student. It gained 36 cases and lost seven. It still missed 45 of the full student's 105 successes. At the short budget it kept 27 of the 120B teacher's 47 successes, down from 30 before the edit.
+
+The [independent search results](INQUIRY.md#did-the-layer-22-edit-complete-more-independent-searches) compare three edits at identical cost. The [layer selection test](INQUIRY.md#did-an-earlier-layer-distinguish-a-missing-card-from-a-supplied-one) separates changes to activations from changes to weights.
+
 Restoring half the removed weights brought the best of four layouts to 14 of 48 reasoning pairs, up from six. It kept 13 of the 120B teacher’s 41 successes. The full student solved 28 pairs.
 
 The [new layer combinations](INQUIRY.md#did-the-activation-ranking-beat-both-earlier-layouts) passed 39 and 71 of 120 cases with correct prefixes. Random controls passed 30 and 53, while the strongest earlier layouts passed 42 and 73 at the same sizes.
 
 In a [four-layout comparison](INQUIRY.md#does-the-same-weight-change-help-in-different-model-layouts), restoring the same channels repeatedly recovered six readings in layer 7 and five multiplication pairs in layer 20. Most changes to complete responses occurred in only one layout.
 
-A [rank-one edit](INQUIRY.md#did-the-weight-edit-work-without-a-hint) brought the full student from zero to eight of twelve tool choices correct across four evidence conditions. Three held up when reworded. The 1.72 GB version recovered three and lost all three when reworded. In complete searches its score fell from 62 to 45 of 192.
+An earlier [rank-one edit](INQUIRY.md#did-the-weight-edit-work-without-a-hint) brought the full student from zero to eight of twelve tool choices correct across four evidence conditions. Three held up when reworded. The 1.72 GB version recovered three and lost all three when reworded. In complete searches its score fell from 62 to 45 of 192.
 
 The [case comparison](INQUIRY.md#which-decisions-came-back-after-restoring-weights) tracks teacher successes across two file sizes. In games, Half High produced the right order in eleven of twelve trials but followed the required format in only two. We keep the exact score for deployment.
 
@@ -8254,6 +8258,44 @@ Half Low kept four arithmetic pairs compared with one for Half High. They shared
 The games separate choosing what to test from reporting what happened. Depth High made both legal probes in six games but gave no correct orders. Half High made both probes in all twelve and gave eleven correct orders. Nine of those contained spaces or commas that broke the required answer format. We have no evidence here that a more forgiving reader would repair the reasoning losses.
 
 Half High used 3,554.65 MiB in server buffers compared with 3,691.20 MiB for the full student. It generated 98,278 tokens in 199.50 seconds against 87,931 in 184.75 seconds. The outputs differ in length and each timing is a single run. The [next experiment](ACTIVATIONS.md#can-the-final-projection-remove-the-measurement-shift-without-a-tag) asks whether a rank-one change to Half High can rescue the tool choice without a hint.
+
+### Did the layer 22 edit complete more independent searches?
+
+**Yes. It raised the 1.72 GB student's score from 62 to 91 of 192, while retaining fewer of the 120B teacher's short-budget successes.** Each model had 24 tokens per action on the same two offline catalogs. Searches required the correct requests, arguments, verdict and support. Readings supplied the complete evidence. These familiar catalogs were separate from the six topics used to fit and select the projection.
+
+| File | Searches /192 | Gained vs parent | Lost vs parent | Teacher successes kept /47 | Readings /48 | Seconds | Server MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Full student | 105 | 55 | 12 | 37 | 37 | 22.15 | 3,691.20 |
+| Half High parent | 62 | — | — | 30 | 38 | 19.32 | 3,554.65 |
+| Layer 22 | 91 | 36 | 7 | 27 | 39 | 20.25 | 3,554.68 |
+| Layer 22 reversed | 38 | 2 | 26 | 21 | 29 | 19.37 | 3,554.68 |
+| Layer 25 | 65 | 23 | 20 | 28 | 37 | 21.26 | 3,554.68 |
+
+The [paired comparison](reports/cognition.md#did-the-signed-edits-preserve-the-database-calls) shows gains over Half High on twelve topics, losses on two and ties on ten. The exploratory two-sided test that swaps labels within topics gives p = 0.0023. Among the 47 teacher successes alone the edit gained one and lost four, with p = 0.375. Neither test corrects for the many experiments on these catalogs. Each timing covers one run. Changes in the number of actions affect elapsed time.
+
+**Where the gain came from.** Layer 22 made 118 of 144 correct initial database calls, up from 92. It gained 29 and lost three. Twenty newly correct database openings led to completed searches. On the 48 web-first cases it made 35 correct first requests, up from 22. Eight newly correct web openings led to completed searches. Three lost web openings broke previously successful searches.
+
+On the [four-display switch test](reports/cognition.md#does-the-deployed-model-switch-sources-when-the-card-appears) in the second catalog, layer 22 made the right requests in all displays on eight of 24 decisions. Half High and the final layer edit each scored zero. Only one of those eight decisions also passed every subsequent step in all four displays.
+
+Compared directly with the full student, the edited model kept 60 of 105 searches, missed 45 and added 31 others. The 120B teacher itself solved only 47 searches at 24 tokens per action but solved 188 at 768. The [deliberation comparison](ACTIVATIONS.md#does-the-signed-projection-survive-deliberation) therefore needs a matching longer run on each file. This short trial gives evidence for changing the site of a weight edit. It cannot establish conservation of teacher performance.
+
+### Did an earlier layer distinguish a missing card from a supplied one?
+
+**The layer 22 edit raised correct opening tokens from 94 to 164 out of 192 on reserved topics. No decision passed every wording and display.** The [signed edit](ACTIVATIONS.md#where-can-one-rank-distinguish-a-missing-card-from-a-supplied-card) used six training topics. We measured which direction in each candidate layer raised the database score relative to the web. Then we fitted one input row to push that way when the card was absent and the opposite way when it was supplied. The weights receive the prompt alone.
+
+The first wording fitted the row. A second wording selected layer 22 among ten intermediate layers by prioritizing preservation of correct database choices. On that wording it kept all 15 correct database openings, improved total correct openings from 16 to 37 of 48 and solved all four displays for four of twelve decisions. Layer 25 was set aside for comparison.
+
+The [reserved evaluation](reports/cognition.md#which-layer-preserved-the-opening-database-calls) used six other topics, two decisions per topic, four displays per decision and four wordings. These repeated openings share the same 12 underlying decisions. The first two wordings have appeared in earlier diagnostics. The last column requires all sixteen openings on one decision. A successful token still leaves the tool argument and subsequent work to the model.
+
+| Test | Database /96 | Database gained | Database lost | Web /96 | Web gained | Web lost | Total /192 | All wordings /12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Half High | 70 | — | — | 24 | — | — | 94 | 0 |
+| Layer 22 at the decision only | 87 | 18 | 1 | 82 | 58 | 0 | 169 | 2 |
+| Layer 22 weights | 87 | 18 | 1 | 77 | 54 | 1 | 164 | 0 |
+| Layer 22 reversed | 16 | 1 | 55 | 2 | 0 | 22 | 18 | 0 |
+| Layer 25 weights | 74 | 14 | 10 | 79 | 55 | 0 | 153 | 1 |
+
+Five openings that passed with the activation intervention failed with the weight edit. None changed in the other direction. The difference matters because the activation intervention touches only the decision position, while the weight edit also affects earlier positions. The three exports have the same 2,969,627,904 parameters and 1,716,809,600 bytes each, including the adapter. All reproduced the in-memory weight measurements after loading. Removing the edits restored Half High's scores.
 
 ### Did the weight edit work without a hint?
 
