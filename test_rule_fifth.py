@@ -22,6 +22,28 @@ class Fifth(unittest.TestCase):
             self.assertEqual(f.s.solve(q.prompt)[1], q.answer)
         self.assertRaises(ValueError, f.verified, {"direct": []})
 
+    def test_sorted_cache_keeps_questions_attached_to_answers(self):
+        qs = f.questions()
+        keys = f.requests()
+        self.assertNotEqual([q.prompt for q in qs], [p for _, p in keys])
+        lookup = {k: i for i, k in enumerate(keys)}
+        brief = {
+            k: [i] * 15 + [1046, 3, 34, *f.d.reserve.END] for k, i in lookup.items()
+        }
+        long = {k: [i] * 15 + [18] * 122 + [3, 34] for k, i in lookup.items()}
+        book = {24: brief, 768: long}
+        runs = f.ordered_examples(book, qs, 24)
+        calc = f.ordered_examples(book, qs, 768)
+        for i, q in enumerate(qs):
+            key = (f.w.r.live.DIRECT, q.prompt)
+            self.assertEqual(runs["brief"][i], (brief[key], q.answer))
+            self.assertEqual(
+                runs["extended"][i], (long[key] + f.d.reserve.END, q.answer)
+            )
+            self.assertEqual(calc[i], (long[key], q.answer))
+        del long[keys[7]]
+        self.assertRaises(ValueError, f.ordered_examples, book, qs, 768)
+
     def test_plan_has_no_teacher_dependency_for_student(self):
         jobs = list(campaign.plan())
         self.assertEqual(jobs.count(f.prepare()), 1)

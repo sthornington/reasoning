@@ -35,7 +35,7 @@ def config():
 
 def ensure_blind():
     if any(
-        f.marker(k, b).exists()
+        f.marker(k, b).exists() or (f.ROOT / str(b) / (k + ".json")).exists()
         for b, files in ((24, f.SHORT), (768, f.LONG))
         for k in (*files, "teacher")
     ):

@@ -50,7 +50,8 @@ def marker(k, budget):
         *(LONG if budget == 768 else SHORT),
     ):
         raise ValueError("Unknown deployment")
-    return ROOT / str(budget) / (k + ".json")
+    folder = ROOT if k == "teacher" else ROOT / "by-prompt"
+    return folder / str(budget) / (k + ".json")
 
 
 def prepare():
@@ -87,22 +88,19 @@ def job(k, budget):
     )
 
 
-def config(k, budget):
-    marker(k, budget)
-    if k == "teacher":
-        raise ValueError("Teacher uses its own sealed plan")
-    book = verified(read(INPUTS))
-    prompts = requests()
-    qs = questions()
+def ordered_examples(book, qs, budget):
+    # The tokenizer caches sorted keys. Score in puzzle order, keeping pairs adjacent.
+    prompts = [(w.r.live.DIRECT, q.prompt) for q in qs]
+    if len(set(prompts)) != len(qs) or any(
+        set(book[b]) != set(prompts) for b in (24, 768)
+    ):
+        raise ValueError("Unmatched prompt keys")
     extended = [book[768][p] for p in prompts]
     if len(extended) != 144 or any(
         seq[-1] != 34 or len(seq) + 768 > 1024 for seq in extended
     ):
         raise ValueError("Insufficient context")
     long = [(seq, q.answer) for seq, q in zip(extended, qs, strict=True)]
-    cfg, _ = t.config()
-    if cfg != read(t.DONE)["config"]:
-        raise ValueError("Timed baseline changed")
     groups = long
     if budget == 24:
         groups = {
@@ -119,9 +117,34 @@ def config(k, budget):
                 or len(y) + 24 > 384
             ):
                 raise ValueError("Different question or answer boundary")
+    return groups
+
+
+def config(k, budget):
+    marker(k, budget)
+    if k == "teacher":
+        raise ValueError("Teacher uses its own sealed plan")
+    groups = ordered_examples(verified(read(INPUTS)), questions(), budget)
+    forecast_inputs = a.g.panel_prompts(sys.modules[__name__])
+    for i, (brief, extended, names) in enumerate(forecast_inputs):
+        label = w.r.NAMES[names[0]]
+        expected = (extended, label)
+        if budget == 24:
+            valid = (
+                groups["brief"][i] == (brief, label)
+                and groups["extended"][i] == expected
+            )
+        else:
+            tokens, answer = groups[i]
+            valid = (tokens + d.reserve.END, answer) == expected
+        if not valid:
+            raise ValueError("Decoder and activation probe disagree on case identity")
+    cfg, _ = t.config()
+    if cfg != read(t.DONE)["config"]:
+        raise ValueError("Timed baseline changed")
     file = cfg["model"] if k not in a.METHODS else a.checked()["files"][k]["sha256"]
     return {
-        "version": 1,
+        "version": 2,
         "name": k,
         "model": file,
         "rows": cfg["rows"],
