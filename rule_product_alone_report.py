@@ -156,6 +156,7 @@ def report():
                 a.d.contrast,
                 *a.d.port.STUDIES,
                 *a.d.groups.STUDIES,
+                *a.d.gates.STUDIES,
             )
             for name, refs in s.CONTROLS.items()
             for ref in refs

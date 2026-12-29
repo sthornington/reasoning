@@ -6,6 +6,34 @@ m = r.m
 
 
 class Local(TestCase):
+    def test_archive_losses_track_same_topic_and_exact_database_key(self):
+        import rule_local_switch as s
+
+        def item(condition, first, solved, repeated):
+            q = {
+                "uid": condition,
+                "condition": condition,
+                "observation": condition,
+                "need": "web",
+            }
+            return (q, first, solved, repeated)
+
+        a = {
+            "card": item("card", True, True, False),
+            "mismatch": item("mismatch", False, False, True),
+            "wrong": ({}, True),
+        }
+        b = {
+            "card": item("card", False, False, True),
+            "mismatch": item("mismatch", True, False, False),
+            "wrong": ({}, False),
+        }
+        self.assertEqual(s.redundant({0: a, 1: b}), [1, 1, 1, 1, 1, 1, 1, 1])
+        a["mismatch"] = item("mismatch", False, False, False)
+        self.assertEqual(s.redundant({0: a, 1: b}), [1, 1, 1, 0, 0, 1, 0, 0])
+        a["mismatch"][0]["need"] = "both"
+        self.assertRaises(ValueError, s.redundant, {0: a, 1: b})
+
     def test_tool_contrast_can_improve_without_correct_output(self):
         import torch
 

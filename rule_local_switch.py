@@ -18,7 +18,14 @@ def states(qs, rows, book, cat, limit=24):
             continue
         key = q["name"], q["above"]
         score = report.errors.e.score(q, rec["actions"], cat, limit, book)
-        groups.setdefault(key, {})[name] = (q, score["first"], score["minimal"])
+        kind, target = rec["actions"][0][:2]
+        repeated = kind == "facts" and target == q["name"]
+        groups.setdefault(key, {})[name] = (
+            q,
+            score["first"],
+            score["minimal"],
+            repeated,
+        )
     if len(groups) != 24:
         raise ValueError("Incomplete switch coverage")
     for g in groups.values():
@@ -59,8 +66,61 @@ def joint(blocks):
     return list(map(sum, zip(*masks, strict=True)))
 
 
+def redundant(block):
+    """Count within-question transitions when the requested card is already supplied."""
+    totals = []
+    for group in block.values():
+        empty, distractor = group["card"], group["mismatch"]
+        changed = {k for k in empty[0] if empty[0][k] != distractor[0][k]}
+        if changed != {"uid", "condition", "observation"} or any(
+            v[0]["need"] != "web" or (v[1] and v[3]) for v in (empty, distractor)
+        ):
+            raise ValueError("Invalid supplied-card comparison")
+        totals.append(
+            (
+                empty[1],
+                distractor[1],
+                empty[3],
+                distractor[3],
+                empty[1] and distractor[3],
+                empty[3] and distractor[1],
+                empty[2] and distractor[3],
+                group["wrong"][1] and distractor[3],
+            )
+        )
+    if not totals:
+        raise ValueError("Missing supplied-card decisions")
+    return list(map(sum, zip(*totals, strict=True)))
+
+
+def adapter_controls(panel):
+    """Check the adapter-only contrast and an exact repeat without the update."""
+    baseline = read(t.reference(panel))
+    repeat = read(t.marker(t.RESET, panel))
+    if (
+        baseline["config"].get("adapter") is not None
+        or repeat["config"].get("adapter") is not None
+        or any(
+            baseline["data"][key]["rows"] != repeat["data"][key]["rows"]
+            for key in ("first", "second")
+        )
+    ):
+        raise ValueError("Original trials failed to repeat")
+    prior = repeat["config"].copy()
+    if prior.pop("method", None) != "intact-restored":
+        raise ValueError("Missing rollback label")
+    for name in t.ARMS:
+        cfg = read(t.marker(name, panel))["config"]
+        if cfg.keys() != prior.keys() or {k for k in cfg if cfg[k] != prior[k]} != {
+            "adapter",
+            "role",
+        }:
+            raise ValueError("Different adapter conditions")
+    return (t.RESET, *t.ARMS, "bare")
+
+
 def outcomes():
-    lines = []
+    lines, repeats = [], []
     for panel in t.live.PANELS:
         done = [
             n
@@ -72,13 +132,23 @@ def outcomes():
                 *t.contrast.ARMS,
                 *t.port.ARMS,
                 *t.groups.ARMS,
+                *t.gates.ARMS,
             )
             if t.marker(n, panel).is_file()
         ]
         if not done:
             continue
         inputs = report.errors.panels(panel)
-        for name in ("teacher", "during", "slice", "shield", t.local.PARENT, *done):
+        for name in dict.fromkeys(
+            (
+                "teacher",
+                *adapter_controls(panel),
+                "slice",
+                "shield",
+                t.local.PARENT,
+                *done,
+            )
+        ):
             doc = (
                 report.teacher(panel)
                 if name == "teacher"
@@ -89,6 +159,7 @@ def outcomes():
                 if panel == "direct" and label == "first":
                     continue
                 blocks.append(states(qs, doc[label]["rows"], book, cat))
+                repeats.append(row(panel, label, 24, name, *redundant(blocks[-1])))
             lines.append(row(panel, 24, name, *joint(blocks)))
         if panel == "direct":
             import rule_transfer_work as work
@@ -106,6 +177,7 @@ def outcomes():
                     doc = read(work.marker(name))["data"]
                 block = states(qs, doc["second"]["rows"], book, cat, 768)
                 lines.append(row(panel, 768, name, *joint([block])))
+                repeats.append(row(panel, "second", 768, name, *redundant(block)))
     if not lines:
         return []
     return [
@@ -118,5 +190,15 @@ def outcomes():
         "| Panel | Tokens | File | First empty | First distractor | First all | Solved empty | Solved distractor | Solved all |",
         "|---|---:|---|---:|---:|---:|---:|---:|---:|",
         *lines,
+        "",
+        "### Does an unrelated measurement trigger a redundant database request?",
+        "",
+        "The correct card is already present on both sides of each of 24 comparisons. Only an unrelated measurement is added. Archive means the exact required archive request. Repeat means asking the database for the card already shown. Other replies can fail both tests. Lost completions counts cases solved before the addition that then begin with Repeat. Both database counts a correct request with the card absent and the same redundant request when supplied, both with the unrelated measurement present.",
+        "",
+        "Direct uses the second catalog. Year lists the two wordings separately. The two directions of a threshold reuse a topic. Restored exactly repeated the unadapted model's actions. Plain, After, During and Shuffled change only its adapter and run labels. These are descriptive comparisons on existing runs. Changing the token budget also changes the instructions.",
+        "",
+        "| Panel | Wording | Tokens | File | Archive before | Archive after | Repeat before | Repeat after | Archive to repeat | Repeat to archive | Lost completions | Both database |",
+        "|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *repeats,
         "",
     ]

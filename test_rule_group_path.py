@@ -81,13 +81,14 @@ class Groups(TestCase):
         class Feed(nn.Module):
             def __init__(self):
                 super().__init__()
+                self.act_fn = torch.nn.functional.silu
                 self.gate_proj = nn.Linear(6, 12, bias=False)
                 self.up_proj = nn.Linear(6, 12, bias=False)
                 self.down_proj = nn.Linear(12, 6, bias=False)
 
             def forward(self, x):
                 return self.down_proj(
-                    torch.nn.functional.silu(self.gate_proj(x)) * self.up_proj(x)
+                    self.act_fn(self.gate_proj(x)) * self.up_proj(x)
                 )
 
         class Layer(nn.Module):
@@ -155,6 +156,26 @@ class Groups(TestCase):
                     final = g.final_states(engine, split)
                 self.assertEqual(g.errors(final, ref[2][-1]), held["final"])
                 g.check_replay(engine, book, ref)
+
+            import rule_group_gate as gate
+
+            engine.model.lm_head = nn.Linear(6, 16, bias=False)
+            other = f.book_for(full, cuts, [[0, 5], [], [2, 3, 5]])
+            with (
+                patch.object(g.mix, "SIZES", {"small": 6}),
+                patch.object(g.mix, "PROBES", ("small",)),
+            ):
+                cache, base = gate.cache_inputs(engine, split, book, cuts)
+                for later in ([], [2]):
+                    result = gate.comparison(engine, cache, book, other, cuts, 0, later)
+                    chosen = g.mix.flip(book, other, [0, *later])
+                    with g.b.change(engine, chosen, cuts):
+                        self.assertEqual(g.mix.measure(engine, split), result)
+                self.assertRaises(
+                    ValueError, gate.comparison, engine, cache, book, other, cuts, 2, [0]
+                )
+                with g.b.change(engine, book, cuts):
+                    self.assertEqual(g.mix.measure(engine, split), base)
 
 
 class PairedReport(TestCase):

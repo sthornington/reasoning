@@ -2,6 +2,8 @@
 
 A layer 22 edit improved the 1.72 GB student from 14 to 16 of 48 unaided reasoning pairs. It kept 15 of the 120B teacher's 41 successes. It found the right order in all twelve games, but ten replies failed the required format.
 
+[One failure appeared before compression](INQUIRY.md#why-did-the-student-request-a-card-it-already-had). With a card supplied, adding an irrelevant reading switched the full trained student from the right archive request to asking for that card again in 22 of 24 decisions. Removing its training adapter eliminated those redundant requests but also lost useful searches.
+
 Choosing [new channel groups at fixed size](INQUIRY.md#did-the-new-channel-groups-preserve-reasoning) reduced the error in the model's internal responses by 11.3%. On independent multiplication the best new layout solved 16 of 32 pairs, ahead of the mismatched control at 11 and behind the original layout at 17. The 120B teacher solved all 32.
 
 The edit was [sensitive to the instructions](INQUIRY.md#what-changed-at-the-same-24-token-limit). At the same 24-token action limit it gained 29 searches under one instruction and lost five under the other. Only four searches succeeded in every setting tested, compared with six before the edit.
@@ -8211,6 +8213,27 @@ Depth ranked gained 13 cases over its random control and lost four. Against Dept
 
 The larger prediction error already appeared on the examples used to choose the layout. The model of layer effects predicted 85 passes for Half ranked. It passed 71, missing 18 predicted successes and adding four. The worst retained fraction across skills was predicted to be 45.5% but fell to zero. Depth ranked matched the 43 predicted passes in total while exchanging three cases in each direction. This limits how much we can trust a sum of individual effects when several layers change together.
 
+### Why did the student request a card it already had?
+
+**An unrelated measurement changed the first tool call even in the full student.** The relevant card was already on the page. The missing information was in the archive. We compared the same 24 decisions with and without an irrelevant measurement and counted exact changes from a correct archive call to requesting the very card on the page. Each topic contributes two decisions. The last two columns repeat the comparison on a different year of records under two wordings.
+
+| Model at 24 tokens per action | Correct archive before /24 | Correct archive after /24 | Switched to repeat /24 | Other year, familiar /24 | Other year, reworded /24 |
+|---|---:|---:|---:|---:|---:|
+| Full, adapter removed | 18 | 20 | 0 | 0 | 0 |
+| Full, plain transfer | 24 | 0 | 24 | 24 | 22 |
+| Full, protected after training | 23 | 24 | 0 | 2 | 8 |
+| Full, protected during training | 24 | 2 | 22 | 24 | 24 |
+| Full, shuffled protection | 24 | 0 | 21 | 21 | 24 |
+| Half High | 22 | 0 | 22 | 22 | 16 |
+| Paired | 24 | 0 | 24 | 22 | 16 |
+| Layer 22 | 19 | 16 | 4 | 0 | 3 |
+
+The [adapter comparison](reports/cognition.md#does-an-unrelated-measurement-trigger-a-redundant-database-request) holds the base file and settings fixed for the first five rows. Removing the adapter exactly reproduced the original actions. This isolates a contribution from the learned update. It does not establish which lesson or weight caused it. The last three rows use compressed versions of the model protected during training.
+
+**Why keep any of that update?** The original student completed 29 of 192 searches. Plain transfer completed 147. Without a measurement, Plain switched correctly between the database and archive on all 24 decisions when the card appeared. With an unrelated measurement it requested the database in both conditions on all 24. Protecting the update after training recovered eight correct switches with the distractor but lost all 24 switches without it. Removing the whole adapter left zero correct switches in either condition.
+
+At 768 tokens under the longer guidance, [the teacher](reports/cognition.md#does-the-deployed-model-switch-sources-when-the-card-appears) chose correctly and finished the searches on all four displays for 23 of 24 decisions. The full student protected during training finished one, Half High and the layer 22 edit finished none. The short and long settings use different instructions. A change in score between them cannot be attributed to time alone.
+
 ### Did the new channel groups preserve reasoning?
 
 **Matching the wider student's internal response more closely did not preserve more complete decisions.** We reopened the choice of [which channels to retain](ACTIVATIONS.md#can-the-remaining-channels-correct-an-earlier-cut) at all nine narrowed layers in Half High. We used 56 matched pairs to select the weights and 56 separate pairs to test them. The same deployment budget allowed 2,969,616,384 parameters in 1,716,786,560 bytes, including a 1,347,936-byte adapter. All four exports reproduced the assembled scores after reload. Rollback reproduced both original layouts.
@@ -8257,6 +8280,8 @@ Paired solved every pair Rotated solved and five more. That makes the pairing wo
 Path completed 17 more database-first searches and six fewer archive-first searches. Of nine previously solved archive cases it lost, seven began with a redundant database request. Paired improved its [correct first database calls](reports/cognition.md#what-replaced-the-first-database-call) from 92 to 108, yet finished exactly 45 of those searches in both layouts.
 
 On [24 matched decisions](reports/cognition.md#does-the-deployed-model-switch-sources-when-the-card-appears), each new layout switched tools correctly at least six times when the display was otherwise empty. None did so even once when an unrelated measurement appeared. Every layout lost ground on teacher overlap. The [next experiment](ACTIVATIONS.md#can-we-keep-a-layer-change-only-when-both-decisions-survive) checks completed response pairs after changing each individual layer.
+
+On the second year of records, requiring correct answers under both phrasings, all four layouts improved on Half High. Local reached 36 of 120 searches and kept 22 of the teacher's 45 successes, up from 21 searches and 15 shared successes. Path reached 29, Paired and Rotated each reached 30. Requiring both threshold directions too reduced Paired to seven of 60, including only two of the teacher's 14. Half High had four of 60 and shared four with the teacher. The rankings differ across panels and scoring rules.
 
 ### Which restoration effects repeated?
 

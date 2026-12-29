@@ -12,27 +12,7 @@ def panel(rows):
     return {**tasks, "Total": [v for group in tasks.values() for v in group]}
 
 
-def paired(rows):
-    """Require both continuations of the same contrast, including later calls."""
-    paths = f.mix.group(rows)
-
-    def flags(values):
-        return [v[1] for v in values]
-
-    def both(a, b):
-        return [x and y for x, y in zip(a, b, strict=True)]
-
-    hits = {
-        "product": flags(paths["Products"]),
-        "tools": both(flags(paths["Card"]), flags(paths["Web"]))
-        + both(flags(paths["Other"]), flags(paths["Mismatch"])),
-    }
-    for k in f.b.SKILLS[2:]:
-        items = flags(paths[k])
-        hits[k] = both(items[::2], items[1::2])
-    if {k: len(v) for k, v in hits.items()} != f.g.TASKS:
-        raise ValueError("Incomplete decision pairs")
-    return {(k, i) for k, v in hits.items() for i, ok in enumerate(v) if ok}
+paired = f.g.paired
 
 
 def paired_lines(data, study):

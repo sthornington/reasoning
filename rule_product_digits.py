@@ -7,6 +7,7 @@ import rule_card_contrast as contrast
 import rule_card_port as port
 import rule_choice_files as choice
 import rule_group_files as groups
+import rule_group_gate as gates
 import rule_handoff_files as handoff
 import rule_local_repair as local
 import rule_product_files as f
@@ -40,6 +41,7 @@ def study(name):
         contrast,
         *port.STUDIES,
         *groups.STUDIES,
+        *gates.STUDIES,
     ):
         if name in experiment.ARMS:
             return experiment

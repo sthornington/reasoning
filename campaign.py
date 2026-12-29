@@ -229,12 +229,14 @@ def sequence_jobs():
             contrast = rule_anchor_trial.contrast
             port = rule_anchor_trial.port
             groups = rule_anchor_trial.groups
+            gates = rule_anchor_trial.gates
             order = (
                 placement.PARENT,
                 *placement.ARMS,
                 contrast.ARMS[0],
                 groups.STUDIES[1].PARENT,
                 *groups.ARMS,
+                *gates.ARMS,
                 *mix.ARMS,
                 *center.ARMS,
                 *contrast.ARMS[1:],
@@ -266,6 +268,12 @@ def sequence_jobs():
                             for arm in (*study.ARMS, study.reset):
                                 yield rule_anchor_trial.job(arm, panel)
                     yield from rule_balance_parts.jobs()
+                    for study in gates.STUDIES:
+                        yield study.job()
+                        yield from rule_product_alone.jobs(study.ARMS)
+                        for panel in rule_anchor_trial.live.PANELS:
+                            for arm in (*study.ARMS, study.reset):
+                                yield rule_anchor_trial.job(arm, panel)
                     yield from rule_product_alone.jobs(center.ARMS)
                     for arm in (*center.ARMS, center.reset):
                         yield rule_anchor_trial.job(arm, "year")
@@ -306,6 +314,7 @@ def sequence_jobs():
                 *contrast.ARMS,
                 *port.ARMS,
                 *groups.ARMS,
+                *gates.ARMS,
                 *local_repair.ARMS,
                 *choice.ARMS,
                 *rule_anchor_trial.prefix.ARMS,
@@ -330,6 +339,7 @@ def sequence_jobs():
         *rule_anchor_trial.contrast.ARMS,
         *rule_anchor_trial.port.ARMS,
         *rule_anchor_trial.groups.ARMS,
+        *rule_anchor_trial.gates.ARMS,
         *rule_anchor_trial.stride.ARMS,
         *rule_anchor_trial.trade.ARMS,
     ):
