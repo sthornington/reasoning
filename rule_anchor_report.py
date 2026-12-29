@@ -259,9 +259,9 @@ def behavior(study=anchor, reset=trial.RESET):
         if panel == "locked":
             raw = holdout.checked(holdout.INTACT)[0]
         elif panel == "fresh":
-            raw = trial.checked(trial.RESET if study == trial.narrow else reset, panel)[
-                0
-            ]
+            raw = trial.checked(
+                trial.RESET if study in trial.WIDTH_STUDIES else reset, panel
+            )[0]
         else:
             files = read(trial.t.isolate.DONE)["files"]
             raw = (
@@ -280,7 +280,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 holdout.marker(holdout.INTACT)
                 if panel == "locked"
                 else trial.marker(
-                    trial.RESET if study == trial.narrow else reset, panel
+                    trial.RESET if study in trial.WIDTH_STUDIES else reset, panel
                 )
             )
             profiles.extend(
@@ -293,7 +293,7 @@ def behavior(study=anchor, reset=trial.RESET):
             )
         if study == trial.rank:
             scores["plain"] = convert(trial.checked("plain", panel)[0])
-        if study in (trial.narrow, trial.turn):
+        if study in (*trial.WIDTH_STUDIES, trial.turn):
             parent = trial.checked(study.PARENT, panel)[0]
             scores[study.PARENT] = convert(parent)
             if panel in ("fresh", "locked"):
@@ -334,6 +334,10 @@ def behavior(study=anchor, reset=trial.RESET):
                     controls.append("rotated")
                 if method == "away" and "toward" in done:
                     controls.append("toward")
+            if study == trial.card:
+                controls.append(study.PARENT)
+                if method == study.ARMS[0]:
+                    controls.extend(k for k in done if k != method)
             if study == trial.narrow:
                 controls.append(study.PARENT)
                 if method != "bare":
@@ -384,6 +388,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.gain: "### Did projection help at equal weight strength?",
         trial.route: "### Did the restored updates recover whole decisions?",
         trial.narrow: "### Which teacher decisions survive the narrower deployment?",
+        trial.card: "### Does card-dependent editing restore complete searches?",
         trial.turn: "### Do changes to the calculation assignment affect independent decisions?",
     }
     return [
@@ -580,6 +585,7 @@ def narrower():
 
 def intact():
     import rule_anchor_flip
+    import rule_narrow_report
     import rule_stage_report
 
     return (
@@ -592,6 +598,9 @@ def intact():
         + behavior(trial.route, trial.ROUTE_RESET)
         + narrower()
         + behavior(trial.narrow, trial.NARROW_RESET)
+        + rule_narrow_report.diagnostics()
+        + behavior(trial.card, trial.CARD_RESET)
+        + rule_narrow_report.outcomes()
         + rule_anchor_flip.summary()
         + rule_anchor_flip.report()
         + behavior(trial.turn, trial.TURN_RESET)

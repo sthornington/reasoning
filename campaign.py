@@ -117,11 +117,24 @@ def sequence_jobs():
                 yield rule_transfer_stop.job(method, "immediate")
     staged = rule_recover_trial.followup("sequence4", "stage")
     yield next(staged)
-    yield from rule_anchor_trial.deployments(rule_anchor_trial.narrow, rule_anchor_trial.NARROW_RESET)
+    for study, reset in (
+        (rule_anchor_trial.narrow, rule_anchor_trial.NARROW_RESET),
+        (rule_anchor_trial.card, rule_anchor_trial.CARD_RESET),
+    ):
+        if study == rule_anchor_trial.card:
+            yield study.job()
+        for method in (*study.ARMS, reset):
+            for panel in rule_anchor_trial.live.PANELS:
+                yield rule_anchor_trial.job(method, panel)
+    for method in rule_anchor_trial.narrow.ARMS:
+        yield rule_anchor_trial.job(method, "fresh")
     for method in rule_anchor_trial.narrow.ARMS:
         yield rule_anchor_trial.job(method, "locked")
     yield from staged
     yield from rule_recover_holdout.trials(rule_recover_holdout.STAGED)
+    for method in rule_anchor_trial.card.ARMS:
+        for panel in ("fresh", "locked"):
+            yield rule_anchor_trial.job(method, panel)
     for method in rule_transfer_stop.ARMS:
         yield rule_transfer_stop.job(method, "reserve")
     yield rule_anchor_trial.turn.job()

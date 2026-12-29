@@ -8,6 +8,7 @@ import rule_anchor_gain as gain
 import rule_anchor_narrow as narrow
 import rule_anchor_route as route
 import rule_anchor_turn as turn
+import rule_narrow_card as card
 import rule_rank_sort as rank
 import rule_recover_holdout as holdout
 import rule_recover_trial as prior
@@ -22,6 +23,9 @@ RANK_RESET = "rank-restored"
 GAIN_RESET = "gain-restored"
 ROUTE_RESET = "route-restored"
 NARROW_RESET = "narrow-restored"
+CARD_RESET = "card-restored"
+NARROW_RESETS = (NARROW_RESET, CARD_RESET)
+WIDTH_STUDIES = (narrow, card)
 TURN_RESET = "turn-restored"
 ARMS = anchor.ARMS
 PANELS = (*prior.PANELS, "locked")
@@ -38,6 +42,8 @@ def family(arm):
         return route, ROUTE_RESET
     if arm in (*narrow.ARMS, NARROW_RESET):
         return narrow, NARROW_RESET
+    if arm in (*card.ARMS, CARD_RESET):
+        return card, CARD_RESET
     if arm in (*turn.ARMS, TURN_RESET):
         return turn, TURN_RESET
     raise ValueError("Unknown edit")
@@ -48,7 +54,7 @@ def marker(arm, panel):
     if (
         panel not in PANELS
         or (panel == "locked" and arm == reset)
-        or (arm == NARROW_RESET and panel not in live.PANELS)
+        or (arm in NARROW_RESETS and panel not in live.PANELS)
     ):
         raise ValueError("Unregistered trial")
     return experiment.ROOT / (arm + "-" + panel + ".json")
@@ -73,16 +79,16 @@ def job(arm, panel):
         deps.extend(marker(key, panel) for key in ("plain", "after"))
     if experiment == turn:
         deps.append(marker(turn.PARENT, panel))
-    if experiment == narrow:
-        deps.append(marker(narrow.PARENT, panel))
-        if arm not in ("bare", reset):
+    if experiment in WIDTH_STUDIES:
+        deps.append(marker(experiment.PARENT, panel))
+        if arm not in ("bare", NARROW_RESET):
             deps.append(marker("bare", panel))
     if panel in live.PANELS:
         if arm == reset:
             deps.extend(marker(key, panel) for key in experiment.ARMS)
     elif panel == "fresh":
         deps.extend(marker(reset, task) for task in live.PANELS)
-        if experiment == narrow:
+        if experiment in WIDTH_STUDIES:
             deps.append(marker(RESET, panel))
         elif arm != reset:
             deps.append(marker(reset, panel))
@@ -103,7 +109,7 @@ def deployments(study, reset):
         for panel in live.PANELS:
             yield job(arm, panel)
     for arm in (reset, *study.ARMS):
-        if arm == NARROW_RESET:
+        if arm in NARROW_RESETS:
             continue
         yield job(arm, "fresh")
 
@@ -139,7 +145,7 @@ def config(arm, panel):
         "control_record": digest(prev),
         "runtime": c.m.runtime.checked(),
     }
-    if experiment == narrow:
+    if experiment in WIDTH_STUDIES:
         cfg["model"] = narrow.cut.checked(narrow.BASE)["sha256"]
         if "widths" in cfg:
             cfg["widths"] = [narrow.cut.WIDTH] * len(narrow.LAYERS)
@@ -161,8 +167,8 @@ def checked(arm, panel, path=None):
         data = doc["data"]
         if doc["config"] != cfg or digest(data) != doc["digest"]:
             raise ValueError("Changed catalog")
-        if arm in ("bare", NARROW_RESET):
-            if arm == NARROW_RESET:
+        if arm in ("bare", *NARROW_RESETS):
+            if arm in NARROW_RESETS:
                 checked("bare", panel)
                 old = read(marker("bare", panel))["data"]
                 if any(old[k]["rows"] != data[k]["rows"] for k in ("first", "second")):
@@ -194,7 +200,7 @@ def run(arm, panel):
     experiment, reset = family(arm)
     model = (
         narrow.MODEL
-        if experiment == narrow
+        if experiment in WIDTH_STUDIES
         else anchor.m.layer_trial.file_info(anchor.MODEL)[0]
     )
     edit = None if arm in (reset, "bare") else experiment.path(arm)
