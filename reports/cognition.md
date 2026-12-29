@@ -17522,6 +17522,28 @@ The [coverage test](ACTIVATIONS.md#does-calibration-need-both-instructions-and-b
 | longboth | Extended | Changed | 0.5840 | 0.2753 | 0.1505 |
 | mixedboth | Brief | Changed | 0.6475 | 0.2769 | 0.1552 |
 
+### Do independent bypass tests agree on which blocks to remove?
+
+We [bypassed 37 windows](ACTIVATIONS.md#can-causal-bypass-tests-place-smaller-gaps-through-the-model) in the original Project student. Each bypass removes one or two blocks from the computation. All 44 diagnostic prompts passed a self substitution and exact replay. The 22 prompts used for ranking and the separate 22 used for checking come from earlier calibration data. We evaluate each window separately. Combining seven gaps could amplify or cancel the effects.
+
+Each layout removes ten blocks. Least and Most minimize and maximize the normalized sum of seven separate divergences among 877 eligible layouts. Rank 1 has the smallest sum. General, Tool and Logic show mean next-token divergence from the original student in nats, before normalization. Changes counts how often a single bypass changed the most likely token across the seven windows. No teacher answers enter this ranking.
+
+Spearman rank correlation between selection and check across the 37 individual windows was -0.088 for general prompts, 0.893 for tool requests, 0.859 for logic and 0.639 for the equally weighted score. Across the 877 layouts it was 0.365. Each split uses just four general prompts, six requests and twelve logic prompts. Windows share blocks and layouts share windows, so these correlations describe the rankings without treating the observations as independent.
+
+| File | Split | Removed blocks | Rank | Sum | General | Tool | Logic | Changes |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| least | select | 6, 8, 9, 11, 13, 15, 16, 18, 19, 23 | 1 | 4.2958 | 0.5166 | 0.7772 | 1.9225 | 66/154 |
+| least | check | 6, 8, 9, 11, 13, 15, 16, 18, 19, 23 | 198 | 6.0042 | 1.8774 | 0.7528 | 2.0807 | 81/154 |
+| most | select | 6, 7, 10, 11, 13, 16, 19, 21, 22, 24 | 877 | 8.9708 | 1.5461 | 1.0795 | 4.2306 | 77/154 |
+| most | check | 6, 7, 10, 11, 13, 16, 19, 21, 22, 24 | 462 | 6.6429 | 1.1774 | 1.1697 | 3.2371 | 79/154 |
+
+The four reloaded exports each occupy 1,001,504,864 bytes and have 1,623,297,024 parameters. Leastfit and Mostfit add seven corrections to the respective cuts. Each projection learns from the same 1,023 fitting positions in 44 prompts. The distributed fit uses GPU activations and the earlier single-gap fit uses CPU activations. Errors below divide the remaining error after quantization by the original size of the missing update. These are training errors. See the separate decision and search tables for behavior.
+
+| File | Best gap | Mean gap error | Worst gap |
+|---|---:|---:|---:|
+| leastfit | 0.0972 | 0.1150 | 0.1344 |
+| mostfit | 0.0921 | 0.1153 | 0.1283 |
+
 ### Which decisions survive the ten-block cut?
 
 Cut removes the blocks. Repack also requantizes the preceding down projection. Repair adds the predicted update before quantization and reverse subtracts it. Compare each file to the original Project student in the same mode. Base and conditional use a 24-token answer limit without and with the conditional clue signal. Brief and Extended require both members of each logic pair. First two extended limits this comparison to Confirmation and Fourth. Teacher overlap there refers to the 768-token teacher on the extended instruction. Tools and fresh run the standalone files without that signal. They measure complete searches and reading, and separate unaided problems and games. Each row counts successes gained and lost individually. Teacher gains and losses restrict those changes to problems the teacher solved.
@@ -17652,6 +17674,38 @@ Cut removes the blocks. Repack also requantizes the preceding down projection. R
 | swapped | tools | Read A | 24 | 10 | 0 | 0 | 10 | 18 | 0 | 18 | 0 | 7 |
 | swapped | tools | Search B | 120 | 13 | 0 | 0 | 13 | 20 | 0 | 20 | 0 | 4 |
 | swapped | tools | Read B | 24 | 11 | 0 | 0 | 11 | 15 | 0 | 15 | 0 | 8 |
+| project | fresh | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| project | fresh | order | 8 | 1 | 1 | 0 | 0 | 8 | 1 | 7 | 0 | 0 |
+| project | fresh | grid | 8 | 2 | 2 | 0 | 0 | 8 | 2 | 6 | 0 | 0 |
+| project | fresh | evidence | 8 | 1 | 1 | 0 | 0 | 8 | 1 | 7 | 0 | 0 |
+| project | fresh | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| project | fresh | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| project | fresh | rule | 8 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| project | fresh | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| cut | fresh | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| cut | fresh | order | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| cut | fresh | grid | 8 | 2 | 0 | 0 | 2 | 8 | 0 | 8 | 0 | 2 |
+| cut | fresh | evidence | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| cut | fresh | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| cut | fresh | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| cut | fresh | rule | 8 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| cut | fresh | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| repack | fresh | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| repack | fresh | order | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| repack | fresh | grid | 8 | 2 | 0 | 0 | 2 | 8 | 0 | 8 | 0 | 2 |
+| repack | fresh | evidence | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| repack | fresh | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| repack | fresh | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| repack | fresh | rule | 8 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| repack | fresh | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| repair | fresh | balance | 8 | 0 | 0 | 0 | 0 | 7 | 0 | 7 | 0 | 0 |
+| repair | fresh | order | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| repair | fresh | grid | 8 | 2 | 0 | 0 | 2 | 8 | 0 | 8 | 0 | 2 |
+| repair | fresh | evidence | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| repair | fresh | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| repair | fresh | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| repair | fresh | rule | 8 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| repair | fresh | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
 
 Execution time sums measured inference calls across a whole panel. The models can make different numbers of calls or generate different answer lengths. GPU buffers include the weights, cache and compute storage. These figures exclude host memory and file loading.
 
@@ -17664,6 +17718,10 @@ Execution time sums measured inference calls across a whole panel. The models ca
 | tools | reverse | 7.716 | 2,138.40 |
 | tools | paired | 7.807 | 2,138.40 |
 | tools | swapped | 7.332 | 2,138.40 |
+| fresh | project | 156.746 | 3,251.25 |
+| fresh | cut | 91.181 | 2,138.40 |
+| fresh | repack | 90.782 | 2,138.40 |
+| fresh | repair | 103.470 | 2,138.40 |
 
 ### Where does the smaller file lose the search?
 

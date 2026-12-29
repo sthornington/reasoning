@@ -2,6 +2,8 @@
 
 **The 1.62B model recovered the ability to finish replies but lost most of the teacher’s successes.** Removing ten blocks saved 29.1% of the file. On 1,020 short prompts, plain removal yielded no correct answers. Repairing one projection restored 200. The 2.39B student got 419 right. On two extended logic panels the smaller file kept only four of 111 teacher successes. It completed none of 192 searches.
 
+The 1.62B repair also lost all four pairs the 2.39B model solved in a [broader test of reasoning and games](INQUIRY.md#how-early-did-the-broader-reasoning-loss-appear). The effect of skipping a single block was fairly repeatable for tool requests and logic. The combined ranking was much less stable. [How well did the block rankings repeat?](INQUIRY.md#how-well-did-the-block-rankings-repeat)
+
 [Could it still use tools?](INQUIRY.md#could-the-16-block-model-still-use-tools) · [Which answers survived?](INQUIRY.md#did-the-smaller-file-still-work) · [Did matching the rule change help?](INQUIRY.md#did-matching-the-rule-change-help) · [How did we remove ten blocks?](INQUIRY.md#what-happened-when-we-removed-ten-blocks) · [What did the average error miss?](INQUIRY.md#what-did-the-average-error-miss)
 
 On fresh puzzles a 159,844-byte adapter raised the 2.39B student from 10 to 22 of 72 pairs after work. With immediate answers the score rose from 12 to 25. The new method lost six earlier successes after work and seven in the immediate comparison. On this one puzzle generator, the 120B teacher solved 58 of 72 after work. The adapter kept 19 of those 58, up from eight. It missed 39.
@@ -6519,3 +6521,35 @@ The [next calibration test](ACTIVATIONS.md#does-calibration-need-both-instructio
 The [stage breakdown](reports/cognition.md#where-does-the-smaller-file-lose-the-search) checks the first tool and argument. A grounded decision requires obtaining the necessary records and returning the correct decision, record and measurement. Minimal search additionally requires exactly the designated calls in order. The reading controls require no searches.
 
 Project already missed 39 of the teacher’s 47 minimal search successes and 18 of its 33 correct readings. The ordinary and paired repairs lost the remaining eight searches and 15 readings. GPU buffers fell from 3,251.25 to 2,138.40 MiB at this context and batch size. Fewer valid calls also shorten a run. Shorter total time on failed searches cannot establish a usable speedup.
+
+### How well did the block rankings repeat?
+
+**The answer depends on what the model is doing.** We temporarily bypassed one or two blocks at a time. We ranked the 37 possible windows by how much they changed the probabilities of the next token. We then repeated the ranking on a separate subset of the calibration prompts. A correlation of 1 means an identical ordering. Zero means no association between the two rankings.
+
+| Decision | Prompts per split | All 37 windows | 19 single blocks | 18 adjacent pairs |
+|---|---:|---:|---:|---:|
+| General instruction | 4 | −0.09 | −0.31 | −0.20 |
+| First tool token | 6 | 0.89 | 0.83 | 0.78 |
+| Logic answer | 12 | 0.86 | 0.78 | 0.90 |
+| Equal weight per category | 22 | 0.64 | 0.15 | 0.79 |
+
+This is evidence for a repeatable sensitivity map on two narrow tasks in one model. A few general prompts can change the combined ranking substantially. We still need to test whether the same blocks matter on new tasks and in other models.
+
+We used these measurements to [rank 877 ways to remove ten blocks](reports/cognition.md#do-independent-bypass-tests-agree-on-which-blocks-to-remove) at the same file size. Each layout has seven gaps. On the second split, the layout predicted to cause the least disruption ranked 198th. The layout predicted to cause the most ranked 462nd. Their individual bypasses changed the top token 81 and 79 times respectively in 154 comparisons. Small changes in average divergence do not guarantee more correct decisions.
+
+We exported both layouts with and without a learned correction to the projection preceding each gap. All four files have 1,623,297,024 parameters and occupy 1,001,504,864 bytes apiece. The ranking sums seven separate interventions. The [behavioral tests](reports/cognition.md#which-decisions-survive-the-ten-block-cut) measure their combined effect after reloading each file.
+
+### How early did the broader reasoning loss appear?
+
+**Most of the deficit was already there at 2.39B.** The intact 3.22B student retained 30 of the 120B teacher’s 48 successes on this panel. Project retained four. Removing a further ten consecutive blocks lost all four even after the repair. Recovering short replies on the earlier test gave us no solved pairs on this one.
+
+| Model | Pairs /56 | Teacher successes retained /48 | Teacher successes lost | Games /12 |
+|---|---:|---:|---:|---:|
+| 120B teacher | 48 | 48 | 0 | 12 |
+| Intact 3.22B student | 32 | 30 | 18 | 11 |
+| 2.39B Project | 4 | 4 | 44 | 0 |
+| 1.62B plain removal | 0 | 0 | 48 | 0 |
+| 1.62B repacked | 0 | 0 | 48 | 0 |
+| 1.62B ordinary repair | 0 | 0 | 48 | 0 |
+
+The [earlier intact reference](reports/cognition.md#did-the-smaller-physical-files-retain-reasoning-and-games) and [new runs](reports/cognition.md#which-decisions-survive-the-ten-block-cut) use the same panel and allowance of 768 tokens per question or game turn. A pair requires both answers correct. Project solved one ordering pair, two grid pairs and one evidence pair. The intact and Project files differ in several ways, so the difference between them cannot isolate an individual edit. This panel has been used in prior research and is now a development check.
