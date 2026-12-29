@@ -17158,13 +17158,30 @@ The [sixth panel](ACTIVATIONS.md#does-the-timing-effect-repeat-across-new-logic-
 
 | Method | Answers /144 | Added | Lost | Pairs /72 | Pairs gained | Pairs lost | Teacher | Kept | Missed | Teacher gains | Teacher losses | At cap | Seconds | GPU MiB |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| project | 57 | 0 | 0 | 7 | 0 | 0 | – | – | – | – | – | 144 | 83.09 | 4,104.47 |
-| matched | 55 | 9 | 11 | 7 | 3 | 3 | – | – | – | – | – | 144 | 83.57 | 4,104.47 |
-| protected | 61 | 9 | 5 | 9 | 5 | 3 | – | – | – | – | – | 144 | 83.31 | 4,104.47 |
-| unprotected | 60 | 10 | 7 | 8 | 3 | 2 | – | – | – | – | – | 144 | 85.08 | 4,104.47 |
-| opposite | 53 | 6 | 10 | 2 | 1 | 6 | – | – | – | – | – | 144 | 83.92 | 4,104.47 |
-| first-matched | 67 | 10 | 0 | 12 | 5 | 0 | – | – | – | – | – | 144 | 84.58 | 4,104.47 |
-| first-protected | 65 | 9 | 1 | 12 | 6 | 1 | – | – | – | – | – | 144 | 83.12 | 4,104.47 |
+| project | 57 | 0 | 0 | 7 | 0 | 0 | 54 | 7 | 47 | 0 | 0 | 144 | 83.09 | 4,104.47 |
+| matched | 55 | 9 | 11 | 7 | 3 | 3 | 54 | 7 | 47 | 3 | 3 | 144 | 83.57 | 4,104.47 |
+| protected | 61 | 9 | 5 | 9 | 5 | 3 | 54 | 8 | 46 | 4 | 3 | 144 | 83.31 | 4,104.47 |
+| unprotected | 60 | 10 | 7 | 8 | 3 | 2 | 54 | 7 | 47 | 2 | 2 | 144 | 85.08 | 4,104.47 |
+| opposite | 53 | 6 | 10 | 2 | 1 | 6 | 54 | 1 | 53 | 0 | 6 | 144 | 83.92 | 4,104.47 |
+| first-matched | 67 | 10 | 0 | 12 | 5 | 0 | 54 | 11 | 43 | 4 | 0 | 144 | 84.58 | 4,104.47 |
+| first-protected | 65 | 9 | 1 | 12 | 6 | 1 | 54 | 11 | 43 | 5 | 1 | 144 | 83.12 | 4,104.47 |
+
+Each group contains six related pairs using the same four people. Better, Worse and Tied compare the total number solved per group against Project. The two-sided permutation p-value counts how often exchanging the two model labels within whole groups yields an absolute net change at least as large. It assumes exchangeability within each group under the null and enumerates all 4,096 assignments. Comparisons are exploratory with no adjustment for multiple tests. Teacher restricts the analysis to pairs the 120B model solved.
+
+| File | Subset | Pairs gained | Pairs lost | Better | Worse | Tied | Grouped p |
+|---|---|---:|---:|---:|---:|---:|---:|
+| matched | All | 3 | 3 | 2 | 1 | 9 | 1.0000 |
+| matched | Teacher | 3 | 3 | 2 | 1 | 9 | 1.0000 |
+| protected | All | 5 | 3 | 2 | 2 | 8 | 0.7500 |
+| protected | Teacher | 4 | 3 | 2 | 2 | 8 | 1.0000 |
+| unprotected | All | 3 | 2 | 3 | 2 | 7 | 1.0000 |
+| unprotected | Teacher | 2 | 2 | 2 | 2 | 8 | 1.0000 |
+| opposite | All | 1 | 6 | 1 | 4 | 7 | 0.2500 |
+| opposite | Teacher | 0 | 6 | 0 | 4 | 8 | 0.1250 |
+| first-matched | All | 5 | 0 | 3 | 0 | 9 | 0.2500 |
+| first-matched | Teacher | 4 | 0 | 3 | 0 | 9 | 0.2500 |
+| first-protected | All | 6 | 1 | 4 | 1 | 7 | 0.2500 |
+| first-protected | Teacher | 5 | 1 | 4 | 1 | 7 | 0.3125 |
 
 ### Which Sixth gains were already within reach?
 
@@ -17175,15 +17192,25 @@ Immediate gains and losses compare immediate replies. The last four columns spli
 | Prompt | File | Subset | Pairs | Immediate | Gained | Lost | Work | Recovered | Other gains | Lost from immediate successes | Other losses |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | extended | project | All | 72 | 7 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
+| extended | project | Teacher | 54 | 5 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
 | extended | matched | All | 72 | 11 | 5 | 1 | 7 | 1 | 2 | 2 | 1 |
+| extended | matched | Teacher | 54 | 10 | 5 | 0 | 7 | 1 | 2 | 2 | 1 |
 | extended | protected | All | 72 | 7 | 0 | 0 | 9 | 1 | 4 | 1 | 2 |
+| extended | protected | Teacher | 54 | 5 | 0 | 0 | 8 | 1 | 3 | 1 | 2 |
 | extended | unprotected | All | 72 | 7 | 0 | 0 | 8 | 1 | 2 | 0 | 2 |
+| extended | unprotected | Teacher | 54 | 5 | 0 | 0 | 7 | 1 | 1 | 0 | 2 |
 | extended | opposite | All | 72 | 10 | 4 | 1 | 2 | 1 | 0 | 3 | 3 |
+| extended | opposite | Teacher | 54 | 9 | 4 | 0 | 1 | 0 | 0 | 3 | 3 |
 | brief | project | All | 72 | 11 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
+| brief | project | Teacher | 54 | 9 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
 | brief | matched | All | 72 | 8 | 2 | 5 | 7 | 2 | 1 | 1 | 2 |
+| brief | matched | Teacher | 54 | 6 | 1 | 4 | 7 | 2 | 1 | 1 | 2 |
 | brief | protected | All | 72 | 12 | 1 | 0 | 9 | 3 | 2 | 0 | 3 |
+| brief | protected | Teacher | 54 | 9 | 0 | 0 | 8 | 3 | 1 | 0 | 3 |
 | brief | unprotected | All | 72 | 12 | 1 | 0 | 8 | 2 | 1 | 0 | 2 |
+| brief | unprotected | Teacher | 54 | 9 | 0 | 0 | 7 | 2 | 0 | 0 | 2 |
 | brief | opposite | All | 72 | 11 | 1 | 1 | 2 | 0 | 1 | 2 | 4 |
+| brief | opposite | Teacher | 54 | 8 | 0 | 1 | 1 | 0 | 0 | 2 | 4 |
 
 ### Which people can the model identify in its final layer?
 

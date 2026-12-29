@@ -4,6 +4,8 @@ On fresh puzzles a 159,844-byte adapter raised the 2.39B student from 10 to 22 o
 
 [What repeated with the local adapter?](INQUIRY.md#what-repeated-with-the-local-adapter) · [Which prediction failed?](INQUIRY.md#did-the-recovery-prediction-hold) · [Can we protect tool requests?](INQUIRY.md#when-should-the-adapter-stay-off) · [How much of the teacher survives?](INQUIRY.md#which-teacher-successes-survived-the-filter)
 
+On a separate [sixth panel](INQUIRY.md#did-protecting-the-gate-help-on-a-fresh-panel), the teacher solved 54 pairs. A standalone weight edit kept eight, up from seven. Using the edit only at the first answer token kept eleven. The teacher comparison for the seventh panel is pending.
+
 The 2.39B student solved 27 of 72 logic pairs when we supplied a learned clue signal and restored the gate from before work. Its original score was six. The 120B teacher solved 59. The intervention kept 23 of those successes and lost two that Project had solved. It uses saved activations on a familiar panel.
 
 [What changed in the actual answers?](INQUIRY.md#did-the-clue-signal-reach-the-answer) · [Did the earlier static edit repeat?](INQUIRY.md#did-protecting-the-gate-help-on-a-fresh-panel)
@@ -6318,6 +6320,18 @@ The [matched interventions](reports/cognition.md#does-selecting-participants-cha
 | Protected | 61 | 9 | 5 | 3 |
 | Unprotected | 60 | 8 | 3 | 2 |
 | Opposite | 53 | 2 | 1 | 6 |
+
+The 120B teacher solved **54 of 72** with the same 768-token limit. The protected file kept eight of those 54, up from seven. It recovered four teacher successes and lost three. Restricting the change to the first answer token after the original student finished working kept eleven. That timing intervention missed 43. The corresponding group comparisons gave p = 1.00 and p = 0.3125. This is a separate experiment from the learned clue adapter on the seventh panel.
+
+| Sixth panel | Kept /54 | Missed | Teacher gains | Teacher losses |
+|---|---:|---:|---:|---:|
+| Original Project | 7 | 47 | 0 | 0 |
+| Matched | 7 | 47 | 3 | 3 |
+| Protected | 8 | 46 | 4 | 3 |
+| Unprotected | 7 | 47 | 2 | 2 |
+| Opposite | 1 | 53 | 0 | 6 |
+| First token, matched | 11 | 43 | 4 | 0 |
+| First token, protected | 11 | 43 | 5 | 1 |
 
 ### Did the clue signal reach the answer?
 
