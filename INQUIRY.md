@@ -7976,6 +7976,24 @@ The [other year](reports/cognition.md#did-boundary-alignment-help-with-24-groups
 
 On the internal check, the revised isolated file matched six of eight product responses, up from four. In independent generation it gained two pairs and lost eight against the original. It lost 22 of the wider student's 30 successes and gained none. The 120B teacher passed all 32. These are repeated diagnostics. The new score remains a poor guide to which weights preserve independent performance on this sample.
 
+### Did the smaller allocation repeat the combined losses?
+
+**Yes. Testing one layer pair at a time missed at least 20 of the lost responses for each allocation.** At an average of 18 remaining channel groups per layer, a pair gave up 30 of its 66 groups. The original isolated ranking broke 27 of 29 previously correct selection responses. Of those, 21 had survived every chosen change tested individually. The joint ranking broke 26 and missed 20 by the same test. Correcting the scoring boundary raised the starting count to 45. The numbers of lost responses and missed losses stayed the same.
+
+Each [smaller file](reports/cognition.md#where-can-the-wider-student-afford-to-lose-channels) used 2,325,347,328 parameters and 1,382,638,976 bytes including its adapter. That saved 28.4% of the wider student's parameters and 25.7% of its bytes. The corrected isolated ranking changed only the pair at layers 16 and 19. The joint ranking reproduced its original base and adapter byte for byte.
+
+| File | Products /128 | Pairs under both wordings /32 | Server buffers in MiB | Generation in seconds |
+|---|---:|---:|---:|---:|
+| During | 125 | 30 | 3,691.20 | 4.84 |
+| Isolated | 0 | 0 | 3,226.91 | 4.38 |
+| Joint | 4 | 0 | 3,226.91 | 4.47 |
+| Isolated, corrected | 0 | 0 | 3,226.91 | 4.42 |
+| Joint, corrected | 4 | 0 | 3,226.91 | 4.53 |
+
+All four runs lost all 32 teacher successes. The two corrected files still matched 16 of 16 check responses on arithmetic and ordering when given the prior work. That score tells us little about their ability to derive the answer. The single timing for each file includes the 64 replay questions alongside the 128 products. It excludes model loading.
+
+The [local reconstruction test](ACTIVATIONS.md#can-surviving-channels-reconstruct-the-missing-database-decision) starts with the 2.69B file that still solved eight pairs. It measures whether the remaining channels can reconstruct the effect of those removed when the correct action changes with the available evidence.
+
 ### Why did an irrelevant measurement help?
 
 A local database card identifies which month to look up. When both the card and the measurement were missing, Free, Shield and Shuffle all went straight to the web on all 48 searches. Giving Shield a measurement from the wrong month restored 45 correct database requests and 27 complete searches. The question, other cards and required actions stayed fixed. With the correct card already present, adding an irrelevant measurement instead reduced correct first requests from 22 to eight out of 24.

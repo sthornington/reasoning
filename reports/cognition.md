@@ -23017,8 +23017,12 @@ The [allocation test](ACTIVATIONS.md#does-the-placement-of-a-large-cut-depend-on
 |---|---:|---:|---:|---|
 | budget24-alone | 2,693,495,808 | 1,573,569,920 | 1,182,048 | 24, 15, 24, 33, 33, 15, 15, 15, 33, 33, 24, 15, 24, 24, 33, 24, 24, 15, 33, 24, 15, 24, 33, 33, 24, 15 |
 | budget24-joint | 2,693,495,808 | 1,573,569,920 | 1,182,048 | 33, 24, 15, 15, 24, 33, 24, 15, 33, 24, 24, 33, 24, 15, 15, 33, 24, 15, 33, 24, 15, 24, 33, 33, 24, 15 |
+| budget18-alone | 2,325,347,328 | 1,382,638,976 | 985,440 | 24, 18, 12, 18, 18, 18, 12, 18, 18, 24, 18, 12, 18, 24, 24, 12, 12, 24, 12, 24, 12, 18, 24, 24, 18, 12 |
+| budget18-joint | 2,325,347,328 | 1,382,638,976 | 985,440 | 24, 24, 12, 12, 12, 24, 18, 24, 12, 18, 18, 24, 18, 24, 12, 12, 24, 12, 24, 12, 12, 18, 24, 24, 18, 12 |
 | aligned24-alone | 2,693,495,808 | 1,573,569,920 | 1,182,048 | 24, 15, 24, 33, 33, 15, 24, 15, 33, 24, 24, 15, 24, 24, 33, 24, 33, 15, 33, 15, 15, 24, 33, 33, 24, 15 |
 | aligned24-joint | 2,693,495,808 | 1,573,569,920 | 1,182,048 | 33, 24, 15, 15, 24, 33, 24, 15, 33, 24, 24, 33, 24, 15, 15, 33, 24, 15, 33, 24, 15, 24, 33, 33, 24, 15 |
+| aligned18-alone | 2,325,347,328 | 1,382,638,976 | 985,440 | 24, 18, 12, 18, 18, 18, 12, 18, 18, 24, 18, 12, 18, 24, 24, 12, 24, 24, 12, 12, 12, 18, 24, 24, 18, 12 |
+| aligned18-joint | 2,325,347,328 | 1,382,638,976 | 985,440 | 24, 24, 12, 12, 12, 24, 18, 24, 12, 18, 18, 24, 18, 24, 12, 12, 24, 12, 24, 12, 12, 18, 24, 24, 18, 12 |
 
 Selection and Check use 48 responses each. The scores require every predicted token through stop to match, given the preceding correct tokens. For logic, riddles, arithmetic and ordering the prior work is also supplied. These are internal diagnostics. Check uses separate examples after freezing all choices. Gains and losses refer to the starting file on that sample. Worst is the highest loss count across the six skills.
 
@@ -23030,12 +23034,24 @@ Selection and Check use 48 responses each. The scores require every predicted to
 | 24 | check | During | 32 | 0 | 0 | 0 |
 | 24 | check | budget24-alone | 12 | 0 | 20 | 8 |
 | 24 | check | budget24-joint | 16 | 0 | 16 | 5 |
+| 18 | selection | During | 29 | 0 | 0 | 0 |
+| 18 | selection | budget18-alone | 2 | 0 | 27 | 8 |
+| 18 | selection | budget18-joint | 3 | 0 | 26 | 8 |
+| 18 | check | During | 32 | 0 | 0 | 0 |
+| 18 | check | budget18-alone | 0 | 0 | 32 | 8 |
+| 18 | check | budget18-joint | 2 | 0 | 30 | 8 |
 | 24 aligned | selection | During | 45 | 0 | 0 | 0 |
 | 24 aligned | selection | aligned24-alone | 38 | 1 | 8 | 4 |
 | 24 aligned | selection | aligned24-joint | 38 | 1 | 8 | 4 |
 | 24 aligned | check | During | 48 | 0 | 0 | 0 |
 | 24 aligned | check | aligned24-alone | 32 | 0 | 16 | 8 |
 | 24 aligned | check | aligned24-joint | 32 | 0 | 16 | 5 |
+| 18 aligned | selection | During | 45 | 0 | 0 | 0 |
+| 18 aligned | selection | aligned18-alone | 18 | 0 | 27 | 8 |
+| 18 aligned | selection | aligned18-joint | 19 | 0 | 26 | 8 |
+| 18 aligned | check | During | 48 | 0 | 0 | 0 |
+| 18 aligned | check | aligned18-alone | 18 | 0 | 30 | 8 |
+| 18 aligned | check | aligned18-joint | 18 | 0 | 30 | 8 |
 
 For each exported plan, we also tested each of its thirteen layer pairs in isolation, including the pairs chosen jointly. On the selection sample, Flagged counts During successes broken by any of those interventions. Lost counts those broken by the assembled file. Both appears in both sets. Only combined counts new failures that no individual intervention revealed. Only isolated counts warnings that vanished. Neither counts successes preserved by every intervention and the assembled file. These are exploratory counts. Small accumulated changes can cross a decision threshold without implying a particular interaction mechanism.
 
@@ -23043,8 +23059,12 @@ For each exported plan, we also tested each of its thirteen layer pairs in isola
 |---|---:|---:|---:|---:|---:|---:|---:|
 | budget24-alone | 29 | 3 | 14 | 2 | 12 | 1 | 14 |
 | budget24-joint | 29 | 4 | 8 | 3 | 5 | 1 | 20 |
+| budget18-alone | 29 | 6 | 27 | 6 | 21 | 0 | 2 |
+| budget18-joint | 29 | 9 | 26 | 6 | 20 | 3 | 0 |
 | aligned24-alone | 45 | 3 | 8 | 2 | 6 | 1 | 36 |
 | aligned24-joint | 45 | 4 | 8 | 3 | 5 | 1 | 36 |
+| aligned18-alone | 45 | 6 | 27 | 6 | 21 | 0 | 18 |
+| aligned18-joint | 45 | 9 | 26 | 6 | 20 | 3 | 16 |
 
 The layer table gives the chosen numbers to remove at A and B. Each subsequent count is the number of lost responses across all skills for a candidate allocation. Even splits the cuts equally. More at B and More at A put the heavier cut on the named layer. The selection rule first minimizes the worst loss count on any one skill, so the chosen allocation can have higher total losses. Rows follow the order of the joint search.
 
@@ -23063,6 +23083,19 @@ The layer table gives the chosen numbers to remove at A and B. Each subsequent c
 | 24 | 3 | 5 | 0 / 18 | 0 | 0 | 1 | 18 / 0 | 8 | 11 | 7 |
 | 24 | 1 | 4 | 18 / 0 | 1 | 1 | 0 | 9 / 9 | 6 | 9 | 8 |
 | 24 | 0 | 2 | 9 / 9 | 0 | 0 | 4 | 0 / 18 | 10 | 8 | 14 |
+| 18 | 23 | 25 | 9 / 21 | 3 | 1 | 6 | 9 / 21 | 3 | 1 | 6 |
+| 18 | 21 | 24 | 15 / 15 | 2 | 4 | 5 | 15 / 15 | 6 | 6 | 7 |
+| 18 | 20 | 22 | 21 / 9 | 3 | 5 | 1 | 21 / 9 | 10 | 9 | 8 |
+| 18 | 17 | 18 | 9 / 21 | 1 | 1 | 1 | 21 / 9 | 10 | 9 | 7 |
+| 18 | 16 | 19 | 21 / 9 | 1 | 1 | 1 | 9 / 21 | 12 | 10 | 12 |
+| 18 | 13 | 15 | 9 / 21 | 1 | 0 | 0 | 9 / 21 | 12 | 12 | 14 |
+| 18 | 11 | 14 | 21 / 9 | 1 | 1 | 1 | 9 / 21 | 12 | 12 | 13 |
+| 18 | 10 | 12 | 15 / 15 | 2 | 3 | 5 | 15 / 15 | 13 | 16 | 16 |
+| 18 | 7 | 8 | 15 / 15 | 1 | 1 | 1 | 9 / 21 | 19 | 19 | 22 |
+| 18 | 6 | 9 | 21 / 9 | 3 | 2 | 0 | 15 / 15 | 19 | 21 | 22 |
+| 18 | 3 | 5 | 15 / 15 | 0 | 0 | 0 | 21 / 9 | 27 | 27 | 25 |
+| 18 | 1 | 4 | 15 / 15 | 0 | 0 | 0 | 9 / 21 | 26 | 25 | 26 |
+| 18 | 0 | 2 | 9 / 21 | 1 | 0 | 3 | 9 / 21 | 27 | 26 | 29 |
 | 24 aligned | 23 | 25 | 0 / 18 | 2 | 1 | 3 | 0 / 18 | 2 | 1 | 3 |
 | 24 aligned | 21 | 24 | 9 / 9 | 1 | 2 | 5 | 9 / 9 | 2 | 4 | 5 |
 | 24 aligned | 20 | 22 | 18 / 0 | 1 | 5 | 1 | 18 / 0 | 3 | 6 | 3 |
@@ -23076,6 +23109,19 @@ The layer table gives the chosen numbers to remove at A and B. Each subsequent c
 | 24 aligned | 3 | 5 | 0 / 18 | 0 | 0 | 1 | 18 / 0 | 8 | 11 | 7 |
 | 24 aligned | 1 | 4 | 18 / 0 | 1 | 1 | 0 | 9 / 9 | 6 | 9 | 8 |
 | 24 aligned | 0 | 2 | 9 / 9 | 0 | 0 | 4 | 0 / 18 | 10 | 8 | 14 |
+| 18 aligned | 23 | 25 | 9 / 21 | 3 | 1 | 6 | 9 / 21 | 3 | 1 | 6 |
+| 18 aligned | 21 | 24 | 15 / 15 | 2 | 4 | 5 | 15 / 15 | 6 | 6 | 7 |
+| 18 aligned | 20 | 22 | 21 / 9 | 3 | 5 | 1 | 21 / 9 | 10 | 9 | 8 |
+| 18 aligned | 17 | 18 | 9 / 21 | 1 | 1 | 1 | 21 / 9 | 10 | 9 | 7 |
+| 18 aligned | 16 | 19 | 9 / 21 | 1 | 1 | 1 | 9 / 21 | 12 | 10 | 12 |
+| 18 aligned | 13 | 15 | 9 / 21 | 1 | 0 | 0 | 9 / 21 | 12 | 12 | 14 |
+| 18 aligned | 11 | 14 | 21 / 9 | 1 | 1 | 1 | 9 / 21 | 12 | 12 | 13 |
+| 18 aligned | 10 | 12 | 15 / 15 | 2 | 3 | 5 | 15 / 15 | 13 | 16 | 16 |
+| 18 aligned | 7 | 8 | 15 / 15 | 1 | 1 | 1 | 9 / 21 | 19 | 19 | 22 |
+| 18 aligned | 6 | 9 | 21 / 9 | 3 | 2 | 0 | 15 / 15 | 19 | 21 | 22 |
+| 18 aligned | 3 | 5 | 15 / 15 | 0 | 0 | 0 | 21 / 9 | 27 | 27 | 25 |
+| 18 aligned | 1 | 4 | 15 / 15 | 0 | 0 | 0 | 9 / 21 | 26 | 25 | 26 |
+| 18 aligned | 0 | 2 | 9 / 21 | 1 | 0 | 3 | 9 / 21 | 27 | 26 | 30 |
 
 The final column reports cross entropy in nats per token with equal weight per response.
 
@@ -23117,6 +23163,42 @@ The final column reports cross entropy in nats per token with equal weight per r
 | 24 | check | budget24-joint | riddle | 3 | 0 | 5 | 1.1329 |
 | 24 | check | budget24-joint | arithmetic | 0 | 0 | 0 | 2.7071 |
 | 24 | check | budget24-joint | ordering | 0 | 0 | 0 | 4.4128 |
+| 18 | selection | During | product | 8 | 0 | 0 | 0.0004 |
+| 18 | selection | During | tool | 6 | 0 | 0 | 0.0858 |
+| 18 | selection | During | logic | 8 | 0 | 0 | 0.0023 |
+| 18 | selection | During | riddle | 7 | 0 | 0 | 0.1276 |
+| 18 | selection | During | arithmetic | 0 | 0 | 0 | 3.6895 |
+| 18 | selection | During | ordering | 0 | 0 | 0 | 6.5274 |
+| 18 | selection | budget18-alone | product | 0 | 0 | 8 | 2.7710 |
+| 18 | selection | budget18-alone | tool | 0 | 0 | 6 | 0.5797 |
+| 18 | selection | budget18-alone | logic | 2 | 0 | 6 | 2.6367 |
+| 18 | selection | budget18-alone | riddle | 0 | 0 | 7 | 4.8037 |
+| 18 | selection | budget18-alone | arithmetic | 0 | 0 | 0 | 2.5298 |
+| 18 | selection | budget18-alone | ordering | 0 | 0 | 0 | 4.4672 |
+| 18 | selection | budget18-joint | product | 0 | 0 | 8 | 2.1628 |
+| 18 | selection | budget18-joint | tool | 3 | 0 | 3 | 0.4007 |
+| 18 | selection | budget18-joint | logic | 0 | 0 | 8 | 4.1341 |
+| 18 | selection | budget18-joint | riddle | 0 | 0 | 7 | 4.9407 |
+| 18 | selection | budget18-joint | arithmetic | 0 | 0 | 0 | 2.7836 |
+| 18 | selection | budget18-joint | ordering | 0 | 0 | 0 | 5.0024 |
+| 18 | check | During | product | 8 | 0 | 0 | 0.0008 |
+| 18 | check | During | tool | 8 | 0 | 0 | 0.0249 |
+| 18 | check | During | logic | 8 | 0 | 0 | 0.0054 |
+| 18 | check | During | riddle | 8 | 0 | 0 | 0.0358 |
+| 18 | check | During | arithmetic | 0 | 0 | 0 | 3.8065 |
+| 18 | check | During | ordering | 0 | 0 | 0 | 6.6016 |
+| 18 | check | budget18-alone | product | 0 | 0 | 8 | 2.7823 |
+| 18 | check | budget18-alone | tool | 0 | 0 | 8 | 0.5360 |
+| 18 | check | budget18-alone | logic | 0 | 0 | 8 | 3.2062 |
+| 18 | check | budget18-alone | riddle | 0 | 0 | 8 | 4.4774 |
+| 18 | check | budget18-alone | arithmetic | 0 | 0 | 0 | 2.4636 |
+| 18 | check | budget18-alone | ordering | 0 | 0 | 0 | 5.0615 |
+| 18 | check | budget18-joint | product | 0 | 0 | 8 | 1.3048 |
+| 18 | check | budget18-joint | tool | 2 | 0 | 6 | 0.5327 |
+| 18 | check | budget18-joint | logic | 0 | 0 | 8 | 4.3197 |
+| 18 | check | budget18-joint | riddle | 0 | 0 | 8 | 4.2730 |
+| 18 | check | budget18-joint | arithmetic | 0 | 0 | 0 | 2.7035 |
+| 18 | check | budget18-joint | ordering | 0 | 0 | 0 | 5.6588 |
 | 24 aligned | selection | During | product | 8 | 0 | 0 | 0.0004 |
 | 24 aligned | selection | During | tool | 6 | 0 | 0 | 0.0858 |
 | 24 aligned | selection | During | logic | 8 | 0 | 0 | 0.0023 |
@@ -23153,6 +23235,42 @@ The final column reports cross entropy in nats per token with equal weight per r
 | 24 aligned | check | aligned24-joint | riddle | 3 | 0 | 5 | 1.1329 |
 | 24 aligned | check | aligned24-joint | arithmetic | 8 | 0 | 0 | 0.0003 |
 | 24 aligned | check | aligned24-joint | ordering | 8 | 0 | 0 | 0.0005 |
+| 18 aligned | selection | During | product | 8 | 0 | 0 | 0.0004 |
+| 18 aligned | selection | During | tool | 6 | 0 | 0 | 0.0858 |
+| 18 aligned | selection | During | logic | 8 | 0 | 0 | 0.0023 |
+| 18 aligned | selection | During | riddle | 7 | 0 | 0 | 0.1276 |
+| 18 aligned | selection | During | arithmetic | 8 | 0 | 0 | 0.0001 |
+| 18 aligned | selection | During | ordering | 8 | 0 | 0 | 0.0008 |
+| 18 aligned | selection | aligned18-alone | product | 0 | 0 | 8 | 2.4542 |
+| 18 aligned | selection | aligned18-alone | tool | 0 | 0 | 6 | 0.4978 |
+| 18 aligned | selection | aligned18-alone | logic | 2 | 0 | 6 | 2.3752 |
+| 18 aligned | selection | aligned18-alone | riddle | 0 | 0 | 7 | 5.0558 |
+| 18 aligned | selection | aligned18-alone | arithmetic | 8 | 0 | 0 | 0.0071 |
+| 18 aligned | selection | aligned18-alone | ordering | 8 | 0 | 0 | 0.0676 |
+| 18 aligned | selection | aligned18-joint | product | 0 | 0 | 8 | 2.1628 |
+| 18 aligned | selection | aligned18-joint | tool | 3 | 0 | 3 | 0.4007 |
+| 18 aligned | selection | aligned18-joint | logic | 0 | 0 | 8 | 4.1341 |
+| 18 aligned | selection | aligned18-joint | riddle | 0 | 0 | 7 | 4.9407 |
+| 18 aligned | selection | aligned18-joint | arithmetic | 8 | 0 | 0 | 0.0068 |
+| 18 aligned | selection | aligned18-joint | ordering | 8 | 0 | 0 | 0.1356 |
+| 18 aligned | check | During | product | 8 | 0 | 0 | 0.0008 |
+| 18 aligned | check | During | tool | 8 | 0 | 0 | 0.0249 |
+| 18 aligned | check | During | logic | 8 | 0 | 0 | 0.0054 |
+| 18 aligned | check | During | riddle | 8 | 0 | 0 | 0.0358 |
+| 18 aligned | check | During | arithmetic | 8 | 0 | 0 | 0.0001 |
+| 18 aligned | check | During | ordering | 8 | 0 | 0 | 0.0007 |
+| 18 aligned | check | aligned18-alone | product | 0 | 0 | 8 | 2.5162 |
+| 18 aligned | check | aligned18-alone | tool | 2 | 0 | 6 | 0.4824 |
+| 18 aligned | check | aligned18-alone | logic | 0 | 0 | 8 | 3.1939 |
+| 18 aligned | check | aligned18-alone | riddle | 0 | 0 | 8 | 4.7864 |
+| 18 aligned | check | aligned18-alone | arithmetic | 8 | 0 | 0 | 0.0158 |
+| 18 aligned | check | aligned18-alone | ordering | 8 | 0 | 0 | 0.0482 |
+| 18 aligned | check | aligned18-joint | product | 0 | 0 | 8 | 1.3048 |
+| 18 aligned | check | aligned18-joint | tool | 2 | 0 | 6 | 0.5327 |
+| 18 aligned | check | aligned18-joint | logic | 0 | 0 | 8 | 4.3197 |
+| 18 aligned | check | aligned18-joint | riddle | 0 | 0 | 8 | 4.2730 |
+| 18 aligned | check | aligned18-joint | arithmetic | 8 | 0 | 0 | 0.0069 |
+| 18 aligned | check | aligned18-joint | ordering | 8 | 0 | 0 | 0.0950 |
 
 ### Can the model multiply without a supplied digit?
 
@@ -23300,6 +23418,20 @@ The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a
 | budget24-joint | direct | wording | 64 | 36 | 36 | 28 | 0 | 36 | 28 | 0 |
 | budget24-joint | direct | wording pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
 | budget24-joint | direct | both wordings | 32 | 8 | 8 | 24 | 0 | 8 | 24 | 0 |
+| budget18-alone | direct | replay | 64 | 0 | 0 | 64 | 0 | 0 | 64 | 0 |
+| budget18-alone | direct | replay pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| budget18-alone | direct | new | 64 | 0 | 0 | 64 | 0 | 0 | 64 | 0 |
+| budget18-alone | direct | new pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| budget18-alone | direct | wording | 64 | 0 | 0 | 64 | 0 | 0 | 64 | 0 |
+| budget18-alone | direct | wording pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| budget18-alone | direct | both wordings | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| budget18-joint | direct | replay | 64 | 4 | 4 | 60 | 0 | 4 | 60 | 0 |
+| budget18-joint | direct | replay pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| budget18-joint | direct | new | 64 | 2 | 2 | 62 | 0 | 2 | 62 | 0 |
+| budget18-joint | direct | new pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| budget18-joint | direct | wording | 64 | 2 | 2 | 62 | 0 | 2 | 62 | 0 |
+| budget18-joint | direct | wording pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| budget18-joint | direct | both wordings | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
 | aligned24-alone | direct | replay | 64 | 47 | 47 | 17 | 0 | 47 | 17 | 0 |
 | aligned24-alone | direct | replay pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
 | aligned24-alone | direct | new | 64 | 36 | 36 | 28 | 0 | 36 | 28 | 0 |
@@ -23314,6 +23446,20 @@ The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a
 | aligned24-joint | direct | wording | 64 | 36 | 36 | 28 | 0 | 36 | 28 | 0 |
 | aligned24-joint | direct | wording pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
 | aligned24-joint | direct | both wordings | 32 | 8 | 8 | 24 | 0 | 8 | 24 | 0 |
+| aligned18-alone | direct | replay | 64 | 0 | 0 | 64 | 0 | 0 | 64 | 0 |
+| aligned18-alone | direct | replay pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| aligned18-alone | direct | new | 64 | 0 | 0 | 64 | 0 | 0 | 64 | 0 |
+| aligned18-alone | direct | new pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| aligned18-alone | direct | wording | 64 | 0 | 0 | 64 | 0 | 0 | 64 | 0 |
+| aligned18-alone | direct | wording pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| aligned18-alone | direct | both wordings | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| aligned18-joint | direct | replay | 64 | 4 | 4 | 60 | 0 | 4 | 60 | 0 |
+| aligned18-joint | direct | replay pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| aligned18-joint | direct | new | 64 | 2 | 2 | 62 | 0 | 2 | 62 | 0 |
+| aligned18-joint | direct | new pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| aligned18-joint | direct | wording | 64 | 2 | 2 | 62 | 0 | 2 | 62 | 0 |
+| aligned18-joint | direct | wording pairs | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
+| aligned18-joint | direct | both wordings | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 |
 
 The following comparisons use the same short allowance on both sides. Gains and losses refer to the first file relative to the second.
 
@@ -23522,6 +23668,41 @@ The following comparisons use the same short allowance on both sides. Gains and 
 | budget24-joint | budget24-alone | wording | 0 | 7 | 36 |
 | budget24-joint | budget24-alone | wording pairs | 0 | 5 | 12 |
 | budget24-joint | budget24-alone | both wordings | 0 | 6 | 8 |
+| budget18-alone | during | replay | 0 | 64 | 0 |
+| budget18-alone | during | replay pairs | 0 | 32 | 0 |
+| budget18-alone | during | new | 0 | 63 | 0 |
+| budget18-alone | during | new pairs | 0 | 31 | 0 |
+| budget18-alone | during | wording | 0 | 62 | 0 |
+| budget18-alone | during | wording pairs | 0 | 30 | 0 |
+| budget18-alone | during | both wordings | 0 | 30 | 0 |
+| budget18-alone | shield | replay | 0 | 42 | 0 |
+| budget18-alone | shield | replay pairs | 0 | 17 | 0 |
+| budget18-alone | shield | new | 0 | 40 | 0 |
+| budget18-alone | shield | new pairs | 0 | 15 | 0 |
+| budget18-alone | shield | wording | 0 | 39 | 0 |
+| budget18-alone | shield | wording pairs | 0 | 14 | 0 |
+| budget18-alone | shield | both wordings | 0 | 12 | 0 |
+| budget18-joint | during | replay | 0 | 60 | 4 |
+| budget18-joint | during | replay pairs | 0 | 32 | 0 |
+| budget18-joint | during | new | 0 | 61 | 2 |
+| budget18-joint | during | new pairs | 0 | 31 | 0 |
+| budget18-joint | during | wording | 0 | 60 | 2 |
+| budget18-joint | during | wording pairs | 0 | 30 | 0 |
+| budget18-joint | during | both wordings | 0 | 30 | 0 |
+| budget18-joint | shield | replay | 0 | 38 | 4 |
+| budget18-joint | shield | replay pairs | 0 | 17 | 0 |
+| budget18-joint | shield | new | 0 | 38 | 2 |
+| budget18-joint | shield | new pairs | 0 | 15 | 0 |
+| budget18-joint | shield | wording | 0 | 37 | 2 |
+| budget18-joint | shield | wording pairs | 0 | 14 | 0 |
+| budget18-joint | shield | both wordings | 0 | 12 | 0 |
+| budget18-joint | budget18-alone | replay | 4 | 0 | 0 |
+| budget18-joint | budget18-alone | replay pairs | 0 | 0 | 0 |
+| budget18-joint | budget18-alone | new | 2 | 0 | 0 |
+| budget18-joint | budget18-alone | new pairs | 0 | 0 | 0 |
+| budget18-joint | budget18-alone | wording | 2 | 0 | 0 |
+| budget18-joint | budget18-alone | wording pairs | 0 | 0 | 0 |
+| budget18-joint | budget18-alone | both wordings | 0 | 0 | 0 |
 | aligned24-alone | during | replay | 0 | 17 | 47 |
 | aligned24-alone | during | replay pairs | 0 | 15 | 17 |
 | aligned24-alone | during | new | 1 | 28 | 35 |
@@ -23571,6 +23752,55 @@ The following comparisons use the same short allowance on both sides. Gains and 
 | aligned24-joint | budget24-joint | wording | 0 | 0 | 36 |
 | aligned24-joint | budget24-joint | wording pairs | 0 | 0 | 12 |
 | aligned24-joint | budget24-joint | both wordings | 0 | 0 | 8 |
+| aligned18-alone | during | replay | 0 | 64 | 0 |
+| aligned18-alone | during | replay pairs | 0 | 32 | 0 |
+| aligned18-alone | during | new | 0 | 63 | 0 |
+| aligned18-alone | during | new pairs | 0 | 31 | 0 |
+| aligned18-alone | during | wording | 0 | 62 | 0 |
+| aligned18-alone | during | wording pairs | 0 | 30 | 0 |
+| aligned18-alone | during | both wordings | 0 | 30 | 0 |
+| aligned18-alone | shield | replay | 0 | 42 | 0 |
+| aligned18-alone | shield | replay pairs | 0 | 17 | 0 |
+| aligned18-alone | shield | new | 0 | 40 | 0 |
+| aligned18-alone | shield | new pairs | 0 | 15 | 0 |
+| aligned18-alone | shield | wording | 0 | 39 | 0 |
+| aligned18-alone | shield | wording pairs | 0 | 14 | 0 |
+| aligned18-alone | shield | both wordings | 0 | 12 | 0 |
+| aligned18-alone | budget18-alone | replay | 0 | 0 | 0 |
+| aligned18-alone | budget18-alone | replay pairs | 0 | 0 | 0 |
+| aligned18-alone | budget18-alone | new | 0 | 0 | 0 |
+| aligned18-alone | budget18-alone | new pairs | 0 | 0 | 0 |
+| aligned18-alone | budget18-alone | wording | 0 | 0 | 0 |
+| aligned18-alone | budget18-alone | wording pairs | 0 | 0 | 0 |
+| aligned18-alone | budget18-alone | both wordings | 0 | 0 | 0 |
+| aligned18-joint | during | replay | 0 | 60 | 4 |
+| aligned18-joint | during | replay pairs | 0 | 32 | 0 |
+| aligned18-joint | during | new | 0 | 61 | 2 |
+| aligned18-joint | during | new pairs | 0 | 31 | 0 |
+| aligned18-joint | during | wording | 0 | 60 | 2 |
+| aligned18-joint | during | wording pairs | 0 | 30 | 0 |
+| aligned18-joint | during | both wordings | 0 | 30 | 0 |
+| aligned18-joint | shield | replay | 0 | 38 | 4 |
+| aligned18-joint | shield | replay pairs | 0 | 17 | 0 |
+| aligned18-joint | shield | new | 0 | 38 | 2 |
+| aligned18-joint | shield | new pairs | 0 | 15 | 0 |
+| aligned18-joint | shield | wording | 0 | 37 | 2 |
+| aligned18-joint | shield | wording pairs | 0 | 14 | 0 |
+| aligned18-joint | shield | both wordings | 0 | 12 | 0 |
+| aligned18-joint | aligned18-alone | replay | 4 | 0 | 0 |
+| aligned18-joint | aligned18-alone | replay pairs | 0 | 0 | 0 |
+| aligned18-joint | aligned18-alone | new | 2 | 0 | 0 |
+| aligned18-joint | aligned18-alone | new pairs | 0 | 0 | 0 |
+| aligned18-joint | aligned18-alone | wording | 2 | 0 | 0 |
+| aligned18-joint | aligned18-alone | wording pairs | 0 | 0 | 0 |
+| aligned18-joint | aligned18-alone | both wordings | 0 | 0 | 0 |
+| aligned18-joint | budget18-joint | replay | 0 | 0 | 4 |
+| aligned18-joint | budget18-joint | replay pairs | 0 | 0 | 0 |
+| aligned18-joint | budget18-joint | new | 0 | 0 | 2 |
+| aligned18-joint | budget18-joint | new pairs | 0 | 0 | 0 |
+| aligned18-joint | budget18-joint | wording | 0 | 0 | 2 |
+| aligned18-joint | budget18-joint | wording pairs | 0 | 0 | 0 |
+| aligned18-joint | budget18-joint | both wordings | 0 | 0 | 0 |
 
 The following diagnostic aligns identical operands and wording. Work supplies the expression and its hundreds digit in the work field and scores the next two digits and boundary. Alone asks for a finished integer from the question. The work field, length limit and completion criterion also change. A difference cannot be attributed solely to the first digit.
 
@@ -23623,8 +23853,12 @@ This exploratory diagnostic counts 128 responses to 64 fresh products across bot
 | choice-trim | direct | 77 | 1 | 10 | 49 | 24 | 66 | 27 | 19 | 4 | 0 |
 | budget24-alone | direct | 87 | 6 | 5 | 30 | 21 | 66 | 20 | 12 | 1 | 3 |
 | budget24-joint | direct | 71 | 3 | 6 | 51 | 27 | 66 | 26 | 25 | 5 | 5 |
+| budget18-alone | direct | 0 | 128 | 0 | 0 | 0 | 66 | 66 | 0 | 0 | 0 |
+| budget18-joint | direct | 4 | 92 | 22 | 31 | 24 | 66 | 63 | 17 | 3 | 0 |
 | aligned24-alone | direct | 77 | 9 | 6 | 37 | 20 | 66 | 31 | 13 | 2 | 2 |
 | aligned24-joint | direct | 71 | 3 | 6 | 51 | 27 | 66 | 26 | 25 | 5 | 5 |
+| aligned18-alone | direct | 0 | 127 | 1 | 1 | 0 | 66 | 66 | 0 | 0 | 0 |
+| aligned18-joint | direct | 4 | 92 | 22 | 31 | 24 | 66 | 63 | 17 | 3 | 0 |
 
 Seconds include request preparation and inference for all 192 questions after loading. Student buffers are reported allocations. The teacher uses a different engine.
 
@@ -23650,8 +23884,12 @@ Seconds include request preparation and inference for all 192 questions after lo
 | choice-trim | direct | 962 | 0 | 4.48 | 3,433.53 |
 | budget24-alone | direct | 955 | 0 | 4.62 | 3,418.06 |
 | budget24-joint | direct | 961 | 0 | 4.58 | 3,418.06 |
+| budget18-alone | direct | 679 | 0 | 4.38 | 3,226.91 |
+| budget18-joint | direct | 824 | 0 | 4.47 | 3,226.91 |
 | aligned24-alone | direct | 949 | 0 | 4.76 | 3,418.06 |
 | aligned24-joint | direct | 961 | 0 | 4.70 | 3,418.06 |
+| aligned18-alone | direct | 727 | 0 | 4.42 | 3,226.91 |
+| aligned18-joint | direct | 824 | 0 | 4.53 | 3,226.91 |
 
 ### Did restoring physical weights recover independent decisions?
 
