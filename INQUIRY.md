@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-After the [2.69B allocation study](INQUIRY.md#can-small-losses-predict-the-damage-from-a-large-cut), we found a [repeatable tool signal in the final layer](INQUIRY.md#can-we-reconstruct-the-lost-tool-decision). Three repairs failed to restore the first database request. On a harder [test of switching sources](INQUIRY.md#how-large-is-the-gap-on-switching-sources), the 120B teacher completed 23 of 24 groups when allowed to deliberate. The wider 3.25B student completed one. The [2.33B files](INQUIRY.md#did-the-smaller-allocation-repeat-the-combined-losses) lost all 32 unaided multiplication pairs.
+After the [2.69B allocation study](INQUIRY.md#can-small-losses-predict-the-damage-from-a-large-cut), we found a signal about tool use in the final layer. [Restoring that layer's feed-forward output](INQUIRY.md#was-the-last-layer-enough) left the model with zero correct database openings in 48 attempts. On a harder [test of switching sources](INQUIRY.md#how-large-is-the-gap-on-switching-sources), the 120B teacher completed 23 of 24 groups when allowed to deliberate. The wider 3.25B student completed one. The [2.33B files](INQUIRY.md#did-the-smaller-allocation-repeat-the-combined-losses) lost all 32 unaided multiplication pairs.
 
 The [four-layer arithmetic repair](INQUIRY.md#what-did-the-arithmetic-repair-cost-in-tool-use) raised multiplication from 12 to 16 of 32 pairs. Staying under 1.60 GB cut searches from 54 to 22 of 192. Allowing the file to grow to 1.64 GB recovered the total to 55, but lost 19 of Shield's original successes. The 120B teacher solved all 32 multiplication pairs.
 
@@ -7992,6 +7992,8 @@ Each [smaller file](reports/cognition.md#where-can-the-wider-student-afford-to-l
 
 All four runs lost all 32 teacher successes. The two corrected files still matched 16 of 16 check responses on arithmetic and ordering when given the prior work. That score tells us little about their ability to derive the answer. The single timing for each file includes the 64 replay questions alongside the 128 products. It excludes model loading.
 
+The original 2.33B files completed zero of 192 direct searches each and zero of 120 searches under both phrasings in the other year. The isolated file passed ten of 48 direct readings and the joint file passed one. The [first requests](reports/cognition.md#what-replaced-the-first-database-call) show one exception to the larger files' failure. The joint file made thirteen correct initial database calls on the direct test. Eight failed to make the required second call, four failed to finish an answer and one reached a wrong verdict. Restoring just the first move would leave those problems unresolved.
+
 The [local reconstruction test](ACTIVATIONS.md#can-surviving-channels-reconstruct-the-missing-database-decision) starts with the 2.69B file that still solved eight pairs. It measures whether the remaining channels can reconstruct the effect of those removed when the correct action changes with the available evidence.
 
 ### Can we reconstruct the lost tool decision?
@@ -8024,7 +8026,24 @@ Each repair kept only two of the eight pairs the parent solved under both wordin
 | Even | 0 | 22 | 38 | 31 | 75 | 1 |
 | Low | 1 | 24 | 26 | 57 | 61 | 0 |
 
-These [opening action counts](reports/cognition.md#what-replaced-the-first-database-call) use 24 tokens per action. The provisional layer ranking predicted a small change in a two-token comparison. It did not identify a successful correction to the full decision. We have yet to establish whether the fitted projections preserved the original signal at the edited sites.
+These [opening action counts](reports/cognition.md#what-replaced-the-first-database-call) use 24 tokens per action. The provisional layer ranking predicted a small change in a two-token comparison. It did not identify a successful correction to the full decision.
+
+### Was the last layer enough?
+
+**Restoring the wider feed-forward output at the final position of layer 25 helped the database token compete, but it never won.** We kept the reduced model's input to that layer fixed. On the first wording the required database token was an average of 2.23 logits behind the strongest alternative. Restoring the wider layer's output reduced that deficit to 1.22. The [replay](reports/cognition.md#does-the-final-projection-preserve-the-decision-signal) also checked each exported final projection directly and reproduced the same scores with activation changes.
+
+| Intervention on the reduced model | Exchange effect | Reworded effect | Database openings /24 | Reworded /24 |
+|---|---:|---:|---:|---:|
+| Wider feed-forward output | +0.302 | +0.066 | 0 | 0 |
+| High, last projection alone | +0.052 | −0.014 | 0 | 0 |
+| Even, last projection alone | +0.013 | −0.007 | 0 | 0 |
+| Low, last projection alone | +0.009 | +0.001 | 0 | 0 |
+| High, all layers | — | — | 1 | 0 |
+| During, wider throughout | — | — | 24 | 22 |
+
+The exchange effect measures how much a prompt's own output change favors the right tool over the other tool compared with the change from the paired prompt. High retained only a small fraction of the original contrast on the first wording. The contrast changed sign on the second wording. Both samples use the same six keys and decisions. They count first tokens. A correct argument and completed search still have to follow.
+
+The wider model got both openings in a matched pair right on eleven of 24 pairs and ten when reworded. No repair achieved both on any pair. The result rules out restoring this particular output alone as a sufficient fix. It leaves open whether earlier layers lose information, whether the final layer receives the wrong representation, and whether other edits could change the decision.
 
 ### How large is the gap on switching sources?
 

@@ -6,6 +6,22 @@ m = r.m
 
 
 class Local(TestCase):
+    def test_tool_contrast_can_improve_without_correct_output(self):
+        import torch
+
+        import rule_local_fidelity as f
+
+        z = torch.tensor(
+            [[1.0, 0.0, 3.0], [0.0, 1.0, 4.0], [4.0, 0.0, 2.0], [1.0, 5.0, 3.0]]
+        )
+        targets = torch.tensor([0, 1, 0, 1])
+        margin = z[:, 0] - z[:, 1]
+        data = f.metrics(z, targets, margin)
+        self.assertEqual(data[0], [1.0, -2.0, 0.0])
+        self.assertEqual(data[1], [-1.0, -3.0, 0.0])
+        self.assertEqual(f.summary(data), [1, 1, 1, "+0.000", "-0.500"])
+        self.assertIn(r.DONE, f.job().requires)
+
     def test_card_switch_must_follow_the_same_decision_under_both_wordings(self):
         import rule_local_switch as s
 

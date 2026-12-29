@@ -634,6 +634,7 @@ def intact():
     import rule_conservation
     import rule_exchange_report
     import rule_kept_report
+    import rule_local_fidelity
     import rule_local_report
     import rule_local_switch
     import rule_narrow_report
@@ -677,6 +678,7 @@ def intact():
         + behavior(trial.choice, trial.CHOICE_RESET)
         + [line for s in trial.budget.STUDIES for line in behavior(s, s.reset)]
         + rule_local_report.report()
+        + rule_local_fidelity.report()
         + behavior(trial.local, trial.local.reset)
         + rule_budget_boundary.report()
         + rule_budget_panel.report()

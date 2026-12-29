@@ -39,6 +39,7 @@ def sequence_jobs():
     import rule_budget_panel
     import rule_joint_trial as trial
     import rule_joint_year as year
+    import rule_local_fidelity
     import rule_product_alone
     import rule_product_digits
     import rule_recover_fit as repair
@@ -199,6 +200,7 @@ def sequence_jobs():
             local_repair = rule_anchor_trial.local
             yield local_repair.job()
             yield from rule_product_alone.jobs(local_repair.ARMS)
+            yield rule_local_fidelity.job()
             for study, reset in (
                 (local_repair, local_repair.reset),
                 (budgets[1], budgets[1].reset),
