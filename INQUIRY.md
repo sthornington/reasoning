@@ -10,7 +10,7 @@ The logic gain did not repeat. On new questions, the student with protection thr
 
 On a [separate draw of questions](INQUIRY.md#does-the-logic-gain-repeat-on-new-questions), the 120B teacher solved 41 of 48 unaided pairs, all eight supplied-evidence pairs and all twelve games. All eleven individual questions it missed were unfinished at the 768-token limit.
 
-The [smaller protected file](INQUIRY.md#did-protection-survive-the-physical-cut) now occupies 1.60 GB, down from 1.86 GB. At 24 tokens per action the smaller file solved 54 of 192 searches, down from 105 before the cut. It failed every time both the reference card and the measurement were absent. [Adding an irrelevant measurement](INQUIRY.md#why-did-an-irrelevant-measurement-help) restored the correct first request in 45 of 48 cases. A [four-layer edit](INQUIRY.md#did-the-card-edit-change-both-commands) raised completed searches from 54 to 69 at the same size. It gained 28 decisions and lost 13.
+The [smaller protected file](INQUIRY.md#did-protection-survive-the-physical-cut) now occupies 1.60 GB, down from 1.86 GB. At 24 tokens per action the smaller file solved 54 of 192 searches, down from 105 before the cut. It failed every time both the reference card and the measurement were absent. [Adding an irrelevant measurement](INQUIRY.md#why-did-an-irrelevant-measurement-help) restored the correct first request in 45 of 48 cases. A [four-layer edit](INQUIRY.md#did-the-card-edit-change-both-commands) raised completed searches from 54 to 69 at the same size. It gained 28 decisions and lost 13. In [seven of those losses](INQUIRY.md#what-did-the-first-card-edit-break) the edited model collected all the evidence, then searched again.
 
 The [earlier depth repairs](INQUIRY.md#did-better-completion-restore-thinking-after-removing-blocks) recovered the ability to finish replies while losing most of the reasoning. In a [new two-stage fit](INQUIRY.md#does-protection-work-on-rebuilt-calculations), the protected update changed 18 predictions on reserved calculations compared with 154 under shuffled protection. We supplied the preceding steps.
 
@@ -7690,7 +7690,7 @@ The 120B teacher itself solved only 47 searches at this short limit. With 768 to
 
 Server buffers fell from 3,691 to 3,437 MiB. Generation took 22.15 seconds for During and 20.85 seconds for Shield on the two catalogs. The models made different numbers of calls. These single runs do not measure a speedup at fixed work.
 
-On the development reasoning panel the 120B teacher solved 40 of 48 unaided pairs. During solved 28 and shared 26 with the teacher. The bare cut and the file with copied columns each solved eight, all shared with the teacher. Each won zero of twelve games. During and the teacher both won all twelve. These are the two simplest cuts. The separate repairs have their own rows as they finish.
+On the development reasoning panel the 120B teacher solved 40 of 48 unaided pairs. During solved 28 and shared 26 with the teacher. The bare cut and the file with copied columns each solved eight, all shared with the teacher. Each won zero of twelve games. During and the teacher both won all twelve. Rebuilding calculations raised the smaller model to 14 unaided pairs and still zero wins. Adding the unrestricted tool repair yielded 15, including 14 that the teacher solved. Shield solved 14, including 13 of the teacher's 40. Both repairs solved three of eight pairs with supplied evidence and won zero games. Neither solved a logic, riddle or rule pair. The protected calculations on supplied prefixes did not translate to better independent reasoning on this panel.
 
 ### Why did an irrelevant measurement help?
 
@@ -7722,6 +7722,14 @@ The equal-strength control targeting either display made the correct first reque
 On the 47 searches solved by the 120B teacher at this limit, the edit gained eight and lost one, raising the overlap from 18 to 25. The [paired comparison](reports/cognition.md#does-card-dependent-editing-restore-complete-searches) improved on twelve topics, worsened on one and tied on eleven when counting all searches. Buffers stayed at 3,437 MiB and generation time rose from 20.85 to 22.22 seconds. We chose the problem after observing the failure on these catalogs. Testing new topics remains essential.
 
 On the other year the edited model solved 34 of 120 searches under both phrasings, up from 27. It gained ten and lost three. It kept 18 of 45 teacher searches, up from ten with no teacher losses. Requiring both threshold directions as well as both phrasings exposed the limit. It still solved exactly the same five of 60 pairs and missed all 14 pairs the teacher solved. We have evidence of a better first choice, with no improvement yet on this test of changing the verdict when the question changes.
+
+### What did the first card edit break?
+
+On the original two catalogs the edited model kept 41 of Shield's 54 searches. Of the 13 it lost, seven started with a correct card request. The applicable measurement was already visible. The card completed the evidence, yet the model went on to request a web lookup. Three losses began by requesting a card the model already had. Two involved skipping a required first lookup or asking the wrong tool. One changed the verdict after two correct calls.
+
+Of 28 gains, 26 fixed the initial choice between the database and the web. In the other two cases the edit replaced a premature answer with a database request or corrected a final verdict. Both equal-strength controls solved only 27 of the 192 searches. Removing the adapters restored the bare model's actions on both catalogs and both wordings of the other year.
+
+The [follow-up experiment](ACTIVATIONS.md#can-we-preserve-later-decisions-while-repairing-the-first-tool-request) tries to keep the new ability to request a missing card while restoring the model's behavior on later turns. The [comparison by decision](reports/cognition.md#where-did-the-four-layer-edit-first-go-wrong) counts all 41 shared wins, 28 gains and 13 losses separately.
 
 ### Do the search gains survive deliberation?
 

@@ -306,6 +306,8 @@ def behavior(study=anchor, reset=trial.RESET):
                         read(trial.marker(study.PARENT, panel)),
                     )
                 )
+        if study == trial.keep:
+            scores[study.SHIELD] = convert(trial.checked(study.SHIELD, panel)[0])
         if study in (trial.gain, trial.route):
             for key in ("plain", "after"):
                 scores[key] = convert(trial.checked(key, panel)[0])
@@ -334,7 +336,9 @@ def behavior(study=anchor, reset=trial.RESET):
                     controls.append("rotated")
                 if method == "away" and "toward" in done:
                     controls.append("toward")
-            if study == trial.card:
+            if study == trial.keep:
+                controls.append(study.SHIELD)
+            if study in (trial.card, trial.keep):
                 controls.append(study.PARENT)
                 if method == study.ARMS[0]:
                     controls.extend(k for k in done if k != method)
@@ -388,6 +392,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.gain: "### Did projection help at equal weight strength?",
         trial.route: "### Did the restored updates recover whole decisions?",
         trial.narrow: "### Which teacher decisions survive the narrower deployment?",
+        trial.keep: "### Did protection recover lost searches after reloading?",
         trial.card: "### Does card-dependent editing restore complete searches?",
         trial.turn: "### Do changes to the calculation assignment affect independent decisions?",
     }
@@ -585,6 +590,7 @@ def narrower():
 
 def intact():
     import rule_anchor_flip
+    import rule_kept_report
     import rule_narrow_report
     import rule_stage_report
 
@@ -600,6 +606,9 @@ def intact():
         + behavior(trial.narrow, trial.NARROW_RESET)
         + rule_narrow_report.diagnostics()
         + behavior(trial.card, trial.CARD_RESET)
+        + rule_kept_report.diagnostics()
+        + behavior(trial.keep, trial.KEEP_RESET)
+        + rule_kept_report.losses()
         + rule_narrow_report.outcomes()
         + rule_anchor_flip.summary()
         + rule_anchor_flip.report()

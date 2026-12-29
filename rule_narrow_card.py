@@ -133,10 +133,10 @@ def encode(tok, groups):
     return panels
 
 
-def parent(gg):
+def parent(gg, source=None):
     import torch
 
-    f = gg.GGUFReader(str(narrow.path(PARENT)))
+    f = gg.GGUFReader(str(narrow.path(PARENT) if source is None else source))
     data = {t.name: t.data for t in f.tensors}
     if (
         len(data) != 2 * len(SITES)

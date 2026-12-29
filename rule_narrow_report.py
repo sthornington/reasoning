@@ -73,7 +73,13 @@ def outcomes():
     lines = []
     for panel in trial.live.PANELS:
         inputs = errors.panels(panel)
-        for name in ("teacher", trial.narrow.PARENT, *trial.narrow.DOUBLE, *card.ARMS):
+        for name in (
+            "teacher",
+            trial.narrow.PARENT,
+            *trial.narrow.DOUBLE,
+            *card.ARMS,
+            *trial.keep.ARMS,
+        ):
             if name == "teacher":
                 doc = teacher(panel)
             else:

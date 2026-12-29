@@ -126,15 +126,27 @@ def sequence_jobs():
         for method in (*study.ARMS, reset):
             for panel in rule_anchor_trial.live.PANELS:
                 yield rule_anchor_trial.job(method, panel)
+    keep = rule_anchor_trial.keep
     for method in rule_anchor_trial.narrow.ARMS:
         yield rule_anchor_trial.job(method, "fresh")
+        if method == rule_anchor_trial.card.PARENT:
+            yield keep.job()
+            for arm in (*keep.ARMS, rule_anchor_trial.KEEP_RESET):
+                for panel in rule_anchor_trial.live.PANELS:
+                    yield rule_anchor_trial.job(arm, panel)
+            yield rule_anchor_trial.job(keep.PARENT, "fresh")
     for method in rule_anchor_trial.narrow.ARMS:
         yield rule_anchor_trial.job(method, "locked")
+    yield rule_anchor_trial.job(keep.PARENT, "locked")
+    for method in keep.ARMS:
+        for panel in ("fresh", "locked"):
+            yield rule_anchor_trial.job(method, panel)
     yield from staged
     yield from rule_recover_holdout.trials(rule_recover_holdout.STAGED)
     for method in rule_anchor_trial.card.ARMS:
-        for panel in ("fresh", "locked"):
-            yield rule_anchor_trial.job(method, panel)
+        if method != keep.PARENT:
+            for panel in ("fresh", "locked"):
+                yield rule_anchor_trial.job(method, panel)
     for method in rule_transfer_stop.ARMS:
         yield rule_transfer_stop.job(method, "reserve")
     yield rule_anchor_trial.turn.job()

@@ -20987,6 +20987,9 @@ Answers counts individual correct answers out of 112. Unaided counts the 48 pair
 | fresh | during | 76 | 28 | 4 | 2 | 26 | 14 | 6 | 12 | 62,263 | 178.09 | 3,691.20 |
 | fresh | bare | 31 | 8 | 1 | 19 | 8 | 32 | 0 | 0 | 78,751 | 191.03 | 3,407.87 |
 | fresh | slice | 30 | 8 | 1 | 19 | 8 | 32 | 1 | 0 | 73,058 | 234.06 | 3,408.99 |
+| fresh | core | 43 | 14 | 1 | 13 | 12 | 28 | 0 | 0 | 75,554 | 179.62 | 3,422.49 |
+| fresh | free | 48 | 15 | 0 | 11 | 14 | 26 | 3 | 0 | 70,414 | 203.76 | 3,437.12 |
+| fresh | shield | 44 | 14 | 0 | 12 | 13 | 27 | 3 | 0 | 74,051 | 189.92 | 3,437.12 |
 
 The sixteen logic questions require exactly one true statement. For each reply, we counted how many statements would be true if its proposed person held the key. Invalid includes unfinished responses and replies outside the four names. This diagnostic does not show how the model arrived at the answer.
 
@@ -20997,6 +21000,9 @@ The sixteen logic questions require exactly one true statement. For each reply, 
 | fresh | during | 0 | 7 | 3 | 4 | 2 | 0 |
 | fresh | bare | 0 | 0 | 3 | 8 | 5 | 0 |
 | fresh | slice | 0 | 3 | 4 | 5 | 4 | 0 |
+| fresh | core | 0 | 0 | 5 | 6 | 5 | 0 |
+| fresh | free | 0 | 0 | 5 | 7 | 4 | 0 |
+| fresh | shield | 0 | 0 | 4 | 9 | 2 | 1 |
 
 | Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -21150,6 +21156,114 @@ The sixteen logic questions require exactly one true statement. For each reply, 
 | fresh | slice | bare | rule | 8 | 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 | 1 |
 | fresh | slice | bare | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
 | fresh | slice | bare | All pairs | 56 | 8 | 9 | 6 | 5 | 48 | 9 | 39 | 6 | 5 |
+| fresh | core | intact | balance | 8 | 8 | 3 | 0 | 5 | 7 | 2 | 5 | 0 | 5 |
+| fresh | core | intact | order | 8 | 7 | 4 | 1 | 4 | 8 | 4 | 4 | 1 | 4 |
+| fresh | core | intact | grid | 8 | 8 | 6 | 0 | 2 | 8 | 6 | 2 | 0 | 2 |
+| fresh | core | intact | evidence | 8 | 6 | 0 | 0 | 6 | 8 | 0 | 8 | 0 | 6 |
+| fresh | core | intact | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | core | intact | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| fresh | core | intact | rule | 8 | 2 | 1 | 0 | 1 | 1 | 0 | 1 | 0 | 1 |
+| fresh | core | intact | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
+| fresh | core | intact | All pairs | 56 | 32 | 14 | 1 | 19 | 48 | 12 | 36 | 1 | 19 |
+| fresh | core | during | balance | 8 | 8 | 3 | 0 | 5 | 7 | 2 | 5 | 0 | 5 |
+| fresh | core | during | order | 8 | 7 | 4 | 1 | 4 | 8 | 4 | 4 | 1 | 4 |
+| fresh | core | during | grid | 8 | 8 | 6 | 0 | 2 | 8 | 6 | 2 | 0 | 2 |
+| fresh | core | during | evidence | 8 | 6 | 0 | 0 | 6 | 8 | 0 | 8 | 0 | 6 |
+| fresh | core | during | logic | 8 | 3 | 0 | 0 | 3 | 8 | 0 | 8 | 0 | 3 |
+| fresh | core | during | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | core | during | rule | 8 | 2 | 1 | 0 | 1 | 1 | 0 | 1 | 0 | 1 |
+| fresh | core | during | games | 12 | 12 | 0 | 0 | 12 | 12 | 0 | 12 | 0 | 12 |
+| fresh | core | during | All pairs | 56 | 34 | 14 | 1 | 21 | 48 | 12 | 36 | 1 | 21 |
+| fresh | core | bare | balance | 8 | 1 | 3 | 2 | 0 | 7 | 2 | 5 | 1 | 0 |
+| fresh | core | bare | order | 8 | 3 | 4 | 2 | 1 | 8 | 4 | 4 | 2 | 1 |
+| fresh | core | bare | grid | 8 | 3 | 6 | 4 | 1 | 8 | 6 | 2 | 4 | 1 |
+| fresh | core | bare | evidence | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | core | bare | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | core | bare | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | core | bare | rule | 8 | 1 | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 1 |
+| fresh | core | bare | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| fresh | core | bare | All pairs | 56 | 8 | 14 | 9 | 3 | 48 | 12 | 36 | 7 | 3 |
+| fresh | free | intact | balance | 8 | 8 | 3 | 0 | 5 | 7 | 2 | 5 | 0 | 5 |
+| fresh | free | intact | order | 8 | 7 | 6 | 0 | 1 | 8 | 6 | 2 | 0 | 1 |
+| fresh | free | intact | grid | 8 | 8 | 6 | 0 | 2 | 8 | 6 | 2 | 0 | 2 |
+| fresh | free | intact | evidence | 8 | 6 | 3 | 0 | 3 | 8 | 3 | 5 | 0 | 3 |
+| fresh | free | intact | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | free | intact | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| fresh | free | intact | rule | 8 | 2 | 0 | 0 | 2 | 1 | 0 | 1 | 0 | 1 |
+| fresh | free | intact | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
+| fresh | free | intact | All pairs | 56 | 32 | 18 | 0 | 14 | 48 | 17 | 31 | 0 | 13 |
+| fresh | free | during | balance | 8 | 8 | 3 | 0 | 5 | 7 | 2 | 5 | 0 | 5 |
+| fresh | free | during | order | 8 | 7 | 6 | 1 | 2 | 8 | 6 | 2 | 1 | 2 |
+| fresh | free | during | grid | 8 | 8 | 6 | 0 | 2 | 8 | 6 | 2 | 0 | 2 |
+| fresh | free | during | evidence | 8 | 6 | 3 | 0 | 3 | 8 | 3 | 5 | 0 | 3 |
+| fresh | free | during | logic | 8 | 3 | 0 | 0 | 3 | 8 | 0 | 8 | 0 | 3 |
+| fresh | free | during | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | free | during | rule | 8 | 2 | 0 | 0 | 2 | 1 | 0 | 1 | 0 | 1 |
+| fresh | free | during | games | 12 | 12 | 0 | 0 | 12 | 12 | 0 | 12 | 0 | 12 |
+| fresh | free | during | All pairs | 56 | 34 | 18 | 1 | 17 | 48 | 17 | 31 | 1 | 16 |
+| fresh | free | bare | balance | 8 | 1 | 3 | 3 | 1 | 7 | 2 | 5 | 2 | 1 |
+| fresh | free | bare | order | 8 | 3 | 6 | 4 | 1 | 8 | 6 | 2 | 4 | 1 |
+| fresh | free | bare | grid | 8 | 3 | 6 | 4 | 1 | 8 | 6 | 2 | 4 | 1 |
+| fresh | free | bare | evidence | 8 | 0 | 3 | 3 | 0 | 8 | 3 | 5 | 3 | 0 |
+| fresh | free | bare | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | free | bare | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | free | bare | rule | 8 | 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 | 1 |
+| fresh | free | bare | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| fresh | free | bare | All pairs | 56 | 8 | 18 | 14 | 4 | 48 | 17 | 31 | 13 | 4 |
+| fresh | shield | intact | balance | 8 | 8 | 4 | 0 | 4 | 7 | 3 | 4 | 0 | 4 |
+| fresh | shield | intact | order | 8 | 7 | 5 | 0 | 2 | 8 | 5 | 3 | 0 | 2 |
+| fresh | shield | intact | grid | 8 | 8 | 5 | 0 | 3 | 8 | 5 | 3 | 0 | 3 |
+| fresh | shield | intact | evidence | 8 | 6 | 3 | 0 | 3 | 8 | 3 | 5 | 0 | 3 |
+| fresh | shield | intact | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | shield | intact | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| fresh | shield | intact | rule | 8 | 2 | 0 | 0 | 2 | 1 | 0 | 1 | 0 | 1 |
+| fresh | shield | intact | games | 12 | 11 | 0 | 0 | 11 | 12 | 0 | 12 | 0 | 11 |
+| fresh | shield | intact | All pairs | 56 | 32 | 17 | 0 | 15 | 48 | 16 | 32 | 0 | 14 |
+| fresh | shield | during | balance | 8 | 8 | 4 | 0 | 4 | 7 | 3 | 4 | 0 | 4 |
+| fresh | shield | during | order | 8 | 7 | 5 | 1 | 3 | 8 | 5 | 3 | 1 | 3 |
+| fresh | shield | during | grid | 8 | 8 | 5 | 0 | 3 | 8 | 5 | 3 | 0 | 3 |
+| fresh | shield | during | evidence | 8 | 6 | 3 | 1 | 4 | 8 | 3 | 5 | 1 | 4 |
+| fresh | shield | during | logic | 8 | 3 | 0 | 0 | 3 | 8 | 0 | 8 | 0 | 3 |
+| fresh | shield | during | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | shield | during | rule | 8 | 2 | 0 | 0 | 2 | 1 | 0 | 1 | 0 | 1 |
+| fresh | shield | during | games | 12 | 12 | 0 | 0 | 12 | 12 | 0 | 12 | 0 | 12 |
+| fresh | shield | during | All pairs | 56 | 34 | 17 | 2 | 19 | 48 | 16 | 32 | 2 | 18 |
+| fresh | shield | bare | balance | 8 | 1 | 4 | 4 | 1 | 7 | 3 | 4 | 3 | 1 |
+| fresh | shield | bare | order | 8 | 3 | 5 | 3 | 1 | 8 | 5 | 3 | 3 | 1 |
+| fresh | shield | bare | grid | 8 | 3 | 5 | 3 | 1 | 8 | 5 | 3 | 3 | 1 |
+| fresh | shield | bare | evidence | 8 | 0 | 3 | 3 | 0 | 8 | 3 | 5 | 3 | 0 |
+| fresh | shield | bare | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | shield | bare | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | shield | bare | rule | 8 | 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 | 1 |
+| fresh | shield | bare | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| fresh | shield | bare | All pairs | 56 | 8 | 17 | 13 | 4 | 48 | 16 | 32 | 12 | 4 |
+| fresh | shield | slice | balance | 8 | 1 | 4 | 3 | 0 | 7 | 3 | 4 | 2 | 0 |
+| fresh | shield | slice | order | 8 | 1 | 5 | 4 | 0 | 8 | 5 | 3 | 4 | 0 |
+| fresh | shield | slice | grid | 8 | 5 | 5 | 3 | 3 | 8 | 5 | 3 | 3 | 3 |
+| fresh | shield | slice | evidence | 8 | 1 | 3 | 2 | 0 | 8 | 3 | 5 | 2 | 0 |
+| fresh | shield | slice | logic | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| fresh | shield | slice | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | shield | slice | rule | 8 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| fresh | shield | slice | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| fresh | shield | slice | All pairs | 56 | 9 | 17 | 12 | 4 | 48 | 16 | 32 | 11 | 4 |
+| fresh | shield | core | balance | 8 | 3 | 4 | 2 | 1 | 7 | 3 | 4 | 2 | 1 |
+| fresh | shield | core | order | 8 | 4 | 5 | 3 | 2 | 8 | 5 | 3 | 3 | 2 |
+| fresh | shield | core | grid | 8 | 6 | 5 | 0 | 1 | 8 | 5 | 3 | 0 | 1 |
+| fresh | shield | core | evidence | 8 | 0 | 3 | 3 | 0 | 8 | 3 | 5 | 3 | 0 |
+| fresh | shield | core | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | shield | core | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | shield | core | rule | 8 | 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 | 0 |
+| fresh | shield | core | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| fresh | shield | core | All pairs | 56 | 14 | 17 | 8 | 5 | 48 | 16 | 32 | 8 | 4 |
+| fresh | shield | free | balance | 8 | 3 | 4 | 1 | 0 | 7 | 3 | 4 | 1 | 0 |
+| fresh | shield | free | order | 8 | 6 | 5 | 1 | 2 | 8 | 5 | 3 | 1 | 2 |
+| fresh | shield | free | grid | 8 | 6 | 5 | 0 | 1 | 8 | 5 | 3 | 0 | 1 |
+| fresh | shield | free | evidence | 8 | 3 | 3 | 1 | 1 | 8 | 3 | 5 | 1 | 1 |
+| fresh | shield | free | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | shield | free | riddle | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| fresh | shield | free | rule | 8 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| fresh | shield | free | games | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 | 0 |
+| fresh | shield | free | All pairs | 56 | 18 | 17 | 3 | 4 | 48 | 16 | 32 | 3 | 4 |
 
 The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -21445,10 +21559,16 @@ The intact reference is the matched rerun. Direct combines two offline catalogs 
 | direct | card-needed | shield | All readings | 48 | 27 | 27 | 0 | 0 | 33 | 19 | 14 | 0 | 0 |
 | direct | card-needed | card-either | All searches | 192 | 27 | 69 | 69 | 27 | 47 | 25 | 22 | 25 | 0 |
 | direct | card-needed | card-either | All readings | 48 | 26 | 27 | 1 | 0 | 33 | 19 | 14 | 0 | 0 |
+| direct | card-needed | card-present | All searches | 192 | 27 | 69 | 67 | 25 | 47 | 25 | 22 | 25 | 0 |
+| direct | card-needed | card-present | All readings | 48 | 26 | 27 | 1 | 0 | 33 | 19 | 14 | 0 | 0 |
 | direct | card-either | intact | All searches | 192 | 29 | 27 | 27 | 29 | 47 | 0 | 47 | 0 | 10 |
 | direct | card-either | intact | All readings | 48 | 36 | 26 | 2 | 12 | 33 | 19 | 14 | 1 | 10 |
 | direct | card-either | shield | All searches | 192 | 54 | 27 | 21 | 48 | 47 | 0 | 47 | 0 | 18 |
 | direct | card-either | shield | All readings | 48 | 27 | 26 | 0 | 1 | 33 | 19 | 14 | 0 | 0 |
+| direct | card-present | intact | All searches | 192 | 29 | 27 | 25 | 27 | 47 | 0 | 47 | 0 | 10 |
+| direct | card-present | intact | All readings | 48 | 36 | 26 | 2 | 12 | 33 | 19 | 14 | 1 | 10 |
+| direct | card-present | shield | All searches | 192 | 54 | 27 | 19 | 46 | 47 | 0 | 47 | 0 | 18 |
+| direct | card-present | shield | All readings | 48 | 27 | 26 | 0 | 1 | 33 | 19 | 14 | 0 | 0 |
 | year | card-needed | intact | Both Search | 120 | 24 | 34 | 23 | 13 | 45 | 18 | 27 | 11 | 8 |
 | year | card-needed | intact | Both Read | 24 | 11 | 11 | 4 | 4 | 18 | 7 | 11 | 0 | 4 |
 | year | card-needed | intact | Both Paired search | 60 | 4 | 5 | 5 | 4 | 14 | 0 | 14 | 0 | 2 |
@@ -21458,12 +21578,21 @@ The intact reference is the matched rerun. Direct combines two offline catalogs 
 | year | card-needed | card-either | Both Search | 120 | 14 | 34 | 34 | 14 | 45 | 18 | 27 | 18 | 0 |
 | year | card-needed | card-either | Both Read | 24 | 10 | 11 | 1 | 0 | 18 | 7 | 11 | 1 | 0 |
 | year | card-needed | card-either | Both Paired search | 60 | 4 | 5 | 5 | 4 | 14 | 0 | 14 | 0 | 0 |
+| year | card-needed | card-present | Both Search | 120 | 15 | 34 | 34 | 15 | 45 | 18 | 27 | 18 | 1 |
+| year | card-needed | card-present | Both Read | 24 | 10 | 11 | 1 | 0 | 18 | 7 | 11 | 1 | 0 |
+| year | card-needed | card-present | Both Paired search | 60 | 4 | 5 | 5 | 4 | 14 | 0 | 14 | 0 | 0 |
 | year | card-either | intact | Both Search | 120 | 24 | 14 | 14 | 24 | 45 | 0 | 45 | 0 | 15 |
 | year | card-either | intact | Both Read | 24 | 11 | 10 | 4 | 5 | 18 | 6 | 12 | 0 | 5 |
 | year | card-either | intact | Both Paired search | 60 | 4 | 4 | 4 | 4 | 14 | 0 | 14 | 0 | 2 |
 | year | card-either | shield | Both Search | 120 | 27 | 14 | 14 | 27 | 45 | 0 | 45 | 0 | 10 |
 | year | card-either | shield | Both Read | 24 | 10 | 10 | 0 | 0 | 18 | 6 | 12 | 0 | 0 |
 | year | card-either | shield | Both Paired search | 60 | 5 | 4 | 4 | 5 | 14 | 0 | 14 | 0 | 0 |
+| year | card-present | intact | Both Search | 120 | 24 | 15 | 15 | 24 | 45 | 1 | 44 | 1 | 15 |
+| year | card-present | intact | Both Read | 24 | 11 | 10 | 4 | 5 | 18 | 6 | 12 | 0 | 5 |
+| year | card-present | intact | Both Paired search | 60 | 4 | 4 | 4 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | card-present | shield | Both Search | 120 | 27 | 15 | 15 | 27 | 45 | 1 | 44 | 1 | 10 |
+| year | card-present | shield | Both Read | 24 | 10 | 10 | 0 | 0 | 18 | 6 | 12 | 0 | 0 |
+| year | card-present | shield | Both Paired search | 60 | 5 | 4 | 4 | 5 | 14 | 0 | 14 | 0 | 0 |
 
 The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -21477,6 +21606,10 @@ The table below counts individual tool decisions against the intact rerun. Each 
 | direct | card-either | Database | 48 | 0 | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | card-either | Web | 48 | 29 | 0 | 0 | 29 | 24 | 5 | 0 | 0 | 0 | 0 | 0 |
 | direct | card-either | Read | 48 | 36 | 26 | 2 | 12 | 0 | 0 | 0 | 4 | 0 | 8 | 0 |
+| direct | card-present | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | card-present | Database | 48 | 0 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | card-present | Web | 48 | 29 | 3 | 1 | 27 | 22 | 4 | 0 | 0 | 0 | 1 | 0 |
+| direct | card-present | Read | 48 | 36 | 26 | 2 | 12 | 0 | 0 | 0 | 2 | 0 | 9 | 1 |
 | year | card-needed | Database then web | 96 | 0 | 38 | 38 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | year | card-needed | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | year | card-needed | Web | 96 | 57 | 46 | 15 | 26 | 14 | 1 | 0 | 0 | 0 | 11 | 0 |
@@ -21485,6 +21618,10 @@ The table below counts individual tool decisions against the intact rerun. Each 
 | year | card-either | Database | 48 | 0 | 32 | 32 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | year | card-either | Web | 96 | 57 | 0 | 0 | 57 | 48 | 9 | 0 | 0 | 0 | 0 | 0 |
 | year | card-either | Read | 48 | 34 | 23 | 4 | 15 | 0 | 0 | 0 | 6 | 0 | 9 | 0 |
+| year | card-present | Database then web | 96 | 0 | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | card-present | Database | 48 | 0 | 32 | 32 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | card-present | Web | 96 | 57 | 3 | 0 | 54 | 44 | 9 | 0 | 0 | 0 | 1 | 0 |
+| year | card-present | Read | 48 | 34 | 24 | 4 | 14 | 0 | 0 | 0 | 5 | 0 | 9 | 0 |
 
 Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
 
@@ -21502,6 +21639,10 @@ Each topic includes several related decisions. Better, Worse and Tied compare th
 | direct | card-needed | card-either | All searches | Teacher | 25 | 0 | 17 | 0 | 7 | 1.52588e-05 |
 | direct | card-needed | card-either | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
 | direct | card-needed | card-either | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | card-needed | card-present | All searches | All | 67 | 25 | 18 | 0 | 6 | 7.62939e-06 |
+| direct | card-needed | card-present | All searches | Teacher | 25 | 0 | 17 | 0 | 7 | 1.52588e-05 |
+| direct | card-needed | card-present | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | card-needed | card-present | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
 | direct | card-either | intact | All searches | All | 27 | 29 | 12 | 6 | 6 | 0.918205 |
 | direct | card-either | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
 | direct | card-either | intact | All readings | All | 2 | 12 | 1 | 11 | 12 | 0.00634766 |
@@ -21510,6 +21651,14 @@ Each topic includes several related decisions. Better, Worse and Tied compare th
 | direct | card-either | shield | All searches | Teacher | 0 | 18 | 0 | 15 | 9 | 6.10352e-05 |
 | direct | card-either | shield | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
 | direct | card-either | shield | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | card-present | intact | All searches | All | 25 | 27 | 13 | 8 | 3 | 0.920574 |
+| direct | card-present | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
+| direct | card-present | intact | All readings | All | 2 | 12 | 1 | 11 | 12 | 0.00634766 |
+| direct | card-present | intact | All readings | Teacher | 1 | 10 | 0 | 9 | 15 | 0.00390625 |
+| direct | card-present | shield | All searches | All | 19 | 46 | 2 | 13 | 9 | 0.00189209 |
+| direct | card-present | shield | All searches | Teacher | 0 | 18 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | card-present | shield | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | card-present | shield | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
 | year | card-needed | intact | Both Search | All | 23 | 13 | 7 | 1 | 4 | 0.0859375 |
 | year | card-needed | intact | Both Search | Teacher | 11 | 8 | 5 | 2 | 5 | 0.59375 |
 | year | card-needed | intact | Both Read | All | 4 | 4 | 1 | 1 | 10 | 1 |
@@ -21522,6 +21671,10 @@ Each topic includes several related decisions. Better, Worse and Tied compare th
 | year | card-needed | card-either | Both Search | Teacher | 18 | 0 | 11 | 0 | 1 | 0.000976562 |
 | year | card-needed | card-either | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
 | year | card-needed | card-either | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | card-needed | card-present | Both Search | All | 34 | 15 | 10 | 1 | 1 | 0.00390625 |
+| year | card-needed | card-present | Both Search | Teacher | 18 | 1 | 10 | 0 | 2 | 0.00195312 |
+| year | card-needed | card-present | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | card-needed | card-present | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
 | year | card-either | intact | Both Search | All | 14 | 24 | 1 | 7 | 4 | 0.0390625 |
 | year | card-either | intact | Both Search | Teacher | 0 | 15 | 0 | 8 | 4 | 0.0078125 |
 | year | card-either | intact | Both Read | All | 4 | 5 | 1 | 2 | 9 | 1 |
@@ -21530,6 +21683,14 @@ Each topic includes several related decisions. Better, Worse and Tied compare th
 | year | card-either | shield | Both Search | Teacher | 0 | 10 | 0 | 9 | 3 | 0.00390625 |
 | year | card-either | shield | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
 | year | card-either | shield | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | card-present | intact | Both Search | All | 15 | 24 | 2 | 7 | 3 | 0.078125 |
+| year | card-present | intact | Both Search | Teacher | 1 | 15 | 0 | 7 | 5 | 0.015625 |
+| year | card-present | intact | Both Read | All | 4 | 5 | 1 | 2 | 9 | 1 |
+| year | card-present | intact | Both Read | Teacher | 0 | 5 | 0 | 5 | 7 | 0.0625 |
+| year | card-present | shield | Both Search | All | 15 | 27 | 0 | 9 | 3 | 0.00390625 |
+| year | card-present | shield | Both Search | Teacher | 1 | 10 | 0 | 8 | 4 | 0.0078125 |
+| year | card-present | shield | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | card-present | shield | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
 
 Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
 
@@ -21537,8 +21698,41 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 |---|---|---:|---:|
 | direct | card-needed | 22.22 | 3,437.12 |
 | direct | card-either | 15.61 | 3,437.12 |
+| direct | card-present | 17.43 | 3,437.12 |
 | year | card-needed | 27.11 | 3,437.12 |
 | year | card-either | 19.56 | 3,437.12 |
+| year | card-present | 20.52 | 3,437.12 |
+
+### Where did the four-layer edit first go wrong?
+
+Each changed search counts once at the first different tool, argument or answer. The comparison follows the successful run on each task. For a loss the success belongs to Shield. For a gain it belongs to the card edit. Direct combines two offline catalogs. Year counts the two wordings separately. Each action has a 24-token budget.
+
+| Panel | Change | Calls required | Turn | Successful action | Other run | Searches |
+|---|---|---|---:|---|---|---:|
+| direct | gained | Database then web | 1 | facts | answer | 1 |
+| direct | gained | Database then web | 1 | facts | web | 26 |
+| direct | gained | Database then web | 3 | answer | wrong verdict | 1 |
+| direct | lost | Database | 2 | answer | web | 7 |
+| direct | lost | Database then web | 1 | facts | answer | 1 |
+| direct | lost | Database then web | 1 | facts | web | 1 |
+| direct | lost | Database then web | 3 | answer | wrong verdict | 1 |
+| direct | lost | Web | 1 | web | facts | 3 |
+| year | gained | Database then web | 1 | facts | web | 22 |
+| year | gained | Web | 1 | web | facts | 3 |
+| year | lost | Database | 2 | answer | web | 1 |
+| year | lost | Database then web | 1 | facts | answer | 2 |
+| year | lost | Database then web | 3 | answer | wrong verdict | 1 |
+| year | lost | Web | 1 | web | changed argument | 1 |
+| year | lost | Web | 1 | web | facts | 1 |
+
+The next table tracks the same searches across files. Shared counts searches solved by both Shield and the card edit. Gains and losses are relative to Shield. New counts successes of a later edit that neither earlier model solved.
+
+| Panel | File | Shared | Kept | Gains | Retained | Losses | Restored | New | Total |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | shield | 41 | 41 | 28 | 0 | 13 | 13 | 0 | 54 |
+| direct | card-needed | 41 | 41 | 28 | 28 | 13 | 0 | 0 | 69 |
+| year | shield | 59 | 59 | 25 | 0 | 6 | 6 | 0 | 65 |
+| year | card-needed | 59 | 59 | 25 | 25 | 6 | 0 | 0 | 84 |
 
 ### What changes the opening tool request?
 
@@ -21576,6 +21770,10 @@ Web A counts initial web calls regardless of argument. First requires both the c
 | direct | second | card-either | No card | 0 | 24 | 23 | 23 | 0 | 0 | 0 | 0 |
 | direct | second | card-either | Given card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | second | card-either | Add card | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | first | card-present | No card | 16 | 8 | 24 | 8 | 0 | 0 | 0 | 16 |
+| direct | second | card-present | No card | 24 | 0 | 23 | 0 | 0 | 0 | 0 | 23 |
+| direct | second | card-present | Given card | 1 | 1 | 4 | 0 | 1 | 2 | 0 | 4 |
+| direct | second | card-present | Add card | 24 | 0 | 1 | 0 | 0 | 1 | 0 | 1 |
 | year | first | teacher | No card | 0 | 21 | 9 | 9 | 17 | 6 | 6 | 0 |
 | year | first | teacher | Given card | 22 | 22 | 13 | 13 | 17 | 11 | 11 | 0 |
 | year | first | teacher | Add card | 0 | 21 | 22 | 20 | 17 | 17 | 16 | 2 |
@@ -21618,6 +21816,12 @@ Web A counts initial web calls regardless of argument. First requires both the c
 | year | second | card-either | No card | 0 | 24 | 22 | 22 | 0 | 0 | 0 | 0 |
 | year | second | card-either | Given card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | year | second | card-either | Add card | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | first | card-present | No card | 22 | 2 | 17 | 2 | 1 | 1 | 0 | 15 |
+| year | first | card-present | Given card | 0 | 0 | 7 | 0 | 0 | 3 | 0 | 7 |
+| year | first | card-present | Add card | 22 | 2 | 0 | 0 | 1 | 0 | 0 | 0 |
+| year | second | card-present | No card | 10 | 14 | 22 | 13 | 6 | 0 | 0 | 9 |
+| year | second | card-present | Given card | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | second | card-present | Add card | 10 | 14 | 0 | 0 | 6 | 0 | 0 | 0 |
 
 ### Can the four-block cut relearn calculations before tool training?
 
