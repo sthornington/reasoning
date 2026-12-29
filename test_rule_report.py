@@ -79,6 +79,11 @@ class Report(unittest.TestCase):
         comparisons = {
             (labels[edit], labels[control], skill)
             for edit, controls in {
+                "track-24-cluedouble": (
+                    rep.r.BASE,
+                    "track-24-signedminus",
+                    "track-24-cluehalf",
+                ),
                 "track-24-signedminus": (
                     rep.r.BASE,
                     "track-24-factorboth",

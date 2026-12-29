@@ -159,10 +159,11 @@ class Transfer(unittest.TestCase):
             *(m.job(k, m.SHORT) for k in m.r.INVARIANT),
             *m.matched(),
             *(m.job(k, m.SHORT) for k in m.r.SIGNED),
+            *(m.job(k, m.SHORT) for k in m.r.STRENGTH),
             *m.repeat(),
             *(m.job(k, m.LONG) for k in m.r.REFITS),
         ]
-        self.assertEqual(len(subset), 26)
+        self.assertEqual(len(subset), 30)
         self.assertEqual([j for j in jobs if "rule-structure-" in j.key], subset)
         self.assertIn(m.f.DONE, m.prepare().requires)
         for k in (*m.FILES[:-1], *m.r.REFITS):

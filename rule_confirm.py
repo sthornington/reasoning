@@ -11,7 +11,7 @@ from inquiry import write
 from skills_probe import digest
 
 s, r = w.s, w.r
-FILES = (r.BASE, s.f.BOTH, *r.SIGNED, r.INTACT, "teacher")
+FILES = (r.BASE, s.f.BOTH, *r.SIGNED, *r.STRENGTH, r.INTACT, "teacher")
 ROOT = r.ROOT / "confirm"
 INPUTS = ROOT / "inputs.json"
 SEED = 827321
@@ -69,7 +69,9 @@ def job(k, budget):
     parent = w.job(k, budget)
     if parent.command[-3:] != ("rule_rewrite.py", k, str(budget)):
         raise ValueError("Unexpected inference command")
-    deps = [INPUTS]
+    import rule_strength
+
+    deps = [INPUTS, rule_strength.DONE]
     if k != "teacher":
         deps.append(s.direct.marker(k))
         if budget == s.LONG:

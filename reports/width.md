@@ -1,8 +1,8 @@
 # Dense compression and the research queue
 
-At dispatch on Dec 28 at 22:57 UTC-05:00, **channel-vote-24** was running or queued. The last dispatch had 2323 completed steps, 1486 eligible including the current step, and 2335 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
+At dispatch on Dec 28 at 23:04 UTC-05:00, **rule-strength** was running or queued. The last dispatch had 2332 completed steps, 1508 eligible including the current step, and 2335 waiting on prerequisites or retry. The GPU is shared serially with [routing experiments](reports/loop.md). Steps include preparation, fitting and evaluation. The next batch of five fresh tests replaces the preceding batch after it finishes.
 
-The last ten-minute check ran on Dec 28 at 22:50 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
+The last ten-minute check ran on Dec 28 at 23:00 UTC-05:00. It found 0 items for review. The latest experiment output at that check was 0 minutes old.
 
 ## Does narrowing preserve previous successes?
 

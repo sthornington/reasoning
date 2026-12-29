@@ -350,6 +350,7 @@ def order_followups(early_layouts, trimmed):
     import rule_sites
     import rule_split
     import rule_stage
+    import rule_strength
     import rule_structure
     import rule_subset
     import rule_switch
@@ -1500,7 +1501,7 @@ def order_followups(early_layouts, trimmed):
                                                     yield rule_rewrite.prepare()
                                                     yield rule_transplant.job()
                                                     for name in rule_rewrite.FILES[:-1]:
-                                                        if name not in rule_switch.SIGNED:
+                                                        if name not in rule_switch.SIGNED | rule_switch.STRENGTH:
                                                             yield rule_rewrite.job(name, 24)
                                                     yield from rule_structure.matched()
                                                     yield rule_repair.job()
@@ -1623,6 +1624,25 @@ def order_followups(early_layouts, trimmed):
                                                                 for method in channel_vote.METHODS
                                                             ],
                                                         )
+                                                    yield rule_confirm.prepare()
+                                                    yield rule_strength.job()
+                                                    for name in rule_switch.STRENGTH:
+                                                        yield rule_direct.job(name)
+                                                        yield rule_structure.job(name, 24)
+                                                        yield rule_rewrite.job(name, 24)
+                                                    for name in rule_switch.SIGNED | rule_switch.STRENGTH:
+                                                        yield from state_tools.jobs(
+                                                            "direct", (name,)
+                                                        )
+                                                        yield independent.pop(
+                                                            "independent-direct-" + name
+                                                        )
+                                                        yield later[name]
+                                                    for name in rule_confirm.FILES[:-1]:
+                                                        yield rule_confirm.job(name, 24)
+                                                    yield rule_confirm.job("teacher", 768)
+                                                    for name in rule_confirm.FILES[:-1]:
+                                                        yield rule_confirm.job(name, 768)
                                                     yield from capacity_live.jobs(
                                                         "fresh",
                                                         [
@@ -1664,20 +1684,6 @@ def order_followups(early_layouts, trimmed):
                                                         yield from capacity_live.jobs(
                                                             check, capacity_mix.COVERAGE
                                                         )
-                                                    for name in rule_switch.SIGNED:
-                                                        yield from state_tools.jobs(
-                                                            "direct", (name,)
-                                                        )
-                                                        yield independent.pop(
-                                                            "independent-direct-" + name
-                                                        )
-                                                        yield later[name]
-                                                    yield rule_confirm.prepare()
-                                                    for name in rule_confirm.FILES[:-1]:
-                                                        yield rule_confirm.job(name, 24)
-                                                    yield rule_confirm.job("teacher", 768)
-                                                    for name in rule_confirm.FILES[:-1]:
-                                                        yield rule_confirm.job(name, 768)
                                                     yield from rule_structure.repeat()
                                                     for name in rule_switch.REFITS:
                                                         yield rule_structure.job(
@@ -2159,6 +2165,7 @@ def order_followups(early_layouts, trimmed):
                                 | trajectory_cut.FACTOR_RULE
                                 | trajectory_cut.INVARIANT_RULE
                                 | trajectory_cut.SIGNED_RULE
+                                | trajectory_cut.STRENGTH_RULE
                             )
                             and not (
                                 trajectory_cut.role(model)[0] == 24

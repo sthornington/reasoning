@@ -17434,6 +17434,70 @@ For completed evaluations at 768 tokens, compare only the pairs where the 120B t
 | Fresh | Agreed scales 2.69B | 48 | 22 | 20 | 2 | 2 | 1 | 4 | 1 | 2 |
 | Fresh | Agreed scales 2.39B | 48 | 6 | 6 | 2 | 0 | 1 | 2 | 1 | 2 |
 
+### Can paired decisions guide the transfer of scale changes?
+
+The [selection procedure](ACTIVATIONS.md#can-the-teacher-decide-which-fitted-scales-to-keep) chooses one of each pair of similarly sized changes within a layer. Only scales already present in the full repair may move into the sorted file. Norm measures the actual decoded weight change. Score sums the normalized training derivatives. Higher scores predict larger gains in signed margins on the training pairs.
+
+| File | Parameters | Bytes | Groups | Changed scales | Norm | Score |
+|---|---:|---:|---:|---:|---:|---:|
+| Higher derivative 2.69B | 2,692,905,984 | 1,572,387,744 | 312 | 494,853 | 6.7422 | 49.38 |
+| Lower derivative 2.69B | 2,692,905,984 | 1,572,387,744 | 312 | 495,092 | 6.7618 | -40.91 |
+| Random derivative control 2.69B | 2,692,905,984 | 1,572,387,744 | 312 | 494,411 | 6.7503 | 1.51 |
+| Higher derivative 2.39B | 2,386,197,504 | 1,413,442,464 | 234 | 375,820 | 7.7615 | 30.54 |
+| Lower derivative 2.39B | 2,386,197,504 | 1,413,442,464 | 234 | 375,752 | 7.7737 | -30.63 |
+| Random derivative control 2.39B | 2,386,197,504 | 1,413,442,464 | 234 | 375,475 | 7.7826 | 0.03 |
+
+On separate examples, each question supplies only the shared answer prefix. Count pairs where both teacher tokens beat the opposite choice at the first difference. Gains and losses compare with the sorted file before any scale changes. Worse counts individual margins that fell. These diagnostic choices do not establish successful searches or full answers.
+
+| File | Verdict /6 | Database or web /12 | Logic /6 | Letters /6 | Pairs /30 | Gain | Loss | Worse /60 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Preserve scales 2.69B | 4 | 4 | 0 | 1 | 9 | 0 | 0 | 0 |
+| Agreed scales 2.69B | 3 | 3 | 0 | 0 | 6 | 1 | 4 | 32 |
+| Higher derivative 2.69B | 3 | 3 | 0 | 1 | 7 | 1 | 3 | 24 |
+| Lower derivative 2.69B | 4 | 3 | 0 | 0 | 7 | 0 | 2 | 42 |
+| Random derivative control 2.69B | 5 | 3 | 0 | 0 | 8 | 2 | 3 | 26 |
+| Preserve scales 2.39B | 2 | 6 | 0 | 1 | 9 | 0 | 0 | 0 |
+| Agreed scales 2.39B | 1 | 5 | 0 | 1 | 7 | 1 | 3 | 36 |
+| Higher derivative 2.39B | 2 | 7 | 0 | 1 | 10 | 1 | 0 | 20 |
+| Lower derivative 2.39B | 0 | 5 | 0 | 1 | 6 | 1 | 4 | 36 |
+| Random derivative control 2.39B | 0 | 6 | 0 | 1 | 7 | 1 | 3 | 33 |
+
+At 24 tokens per turn, the 120B teacher completed 47 of 192 searches, 14 of 96 opposite-direction pairs and 33 of 48 readings. Retained and missed counts use those exact decisions across both catalogs. Time sums both batches without loading. Memory reports the larger buffer allocation.
+
+| File | Search | Retained | Missed | Pairs retained | Reading | Retained | Missed | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Preserve scales 2.69B | 11 | 10 | 37 | 3 | 28 | 26 | 7 | 8.4 | 3,407.9 |
+| Higher derivative 2.69B | 3 | 3 | 44 | 0 | 28 | 26 | 7 | 8.0 | 3,407.9 |
+| Lower derivative 2.69B | 13 | 11 | 36 | 4 | 30 | 28 | 5 | 9.0 | 3,407.9 |
+| Random derivative control 2.69B | 9 | 8 | 39 | 1 | 28 | 26 | 7 | 8.3 | 3,407.9 |
+
+| Candidate | Reference | Test | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|
+| Higher derivative 2.69B | Preserve scales 2.69B | Search | 3 | 0 | 7 | 37 |
+| Higher derivative 2.69B | Preserve scales 2.69B | Reading | 26 | 0 | 0 | 7 |
+| Higher derivative 2.69B | Lower derivative 2.69B | Search | 3 | 0 | 8 | 36 |
+| Higher derivative 2.69B | Lower derivative 2.69B | Reading | 25 | 1 | 3 | 4 |
+| Higher derivative 2.69B | Random derivative control 2.69B | Search | 3 | 0 | 5 | 39 |
+| Higher derivative 2.69B | Random derivative control 2.69B | Reading | 26 | 0 | 0 | 7 |
+
+At 24 tokens per turn, the 120B teacher completed 47 of 192 searches, 14 of 96 opposite-direction pairs and 33 of 48 readings. Retained and missed counts use those exact decisions across both catalogs. Time sums both batches without loading. Memory reports the larger buffer allocation.
+
+| File | Search | Retained | Missed | Pairs retained | Reading | Retained | Missed | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Preserve scales 2.39B | 0 | 0 | 47 | 0 | 29 | 27 | 6 | 7.2 | 3,251.2 |
+| Higher derivative 2.39B | 0 | 0 | 47 | 0 | 30 | 28 | 5 | 7.2 | 3,251.2 |
+| Lower derivative 2.39B | 0 | 0 | 47 | 0 | 23 | 22 | 11 | 7.2 | 3,251.2 |
+| Random derivative control 2.39B | 0 | 0 | 47 | 0 | 27 | 25 | 8 | 7.2 | 3,251.2 |
+
+| Candidate | Reference | Test | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|
+| Higher derivative 2.39B | Preserve scales 2.39B | Search | 0 | 0 | 0 | 47 |
+| Higher derivative 2.39B | Preserve scales 2.39B | Reading | 27 | 1 | 0 | 5 |
+| Higher derivative 2.39B | Lower derivative 2.39B | Search | 0 | 0 | 0 | 47 |
+| Higher derivative 2.39B | Lower derivative 2.39B | Reading | 22 | 6 | 0 | 5 |
+| Higher derivative 2.39B | Random derivative control 2.39B | Search | 0 | 0 | 0 | 47 |
+| Higher derivative 2.39B | Random derivative control 2.39B | Reading | 25 | 3 | 0 | 5 |
+
 ### Did complete teacher replies identify which layers to narrow?
 
 The [allocation test](ACTIVATIONS.md#can-complete-120b-replies-determine-which-layers-to-narrow) uses two groups of 60 verified teacher replies. One group selects layer widths. The other checks the choices on different exhibits and puzzle families. We give each reply equal weight, averaging the negative log probability of all target tokens including the stop. Lower values are better. Each token receives the correct preceding text during this measurement. Free generation is tested separately.

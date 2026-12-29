@@ -55,7 +55,8 @@ PRODUCT = {f"track-24-{key}": label for key, label in cp.t.GATED_RULE.items()}
 FACTORS = {f"track-24-{key}": label for key, label in cp.t.FACTOR_RULE.items()}
 INVARIANT = {f"track-24-{key}": label for key, label in cp.t.INVARIANT_RULE.items()}
 SIGNED = {f"track-24-{key}": label for key, label in cp.t.SIGNED_RULE.items()}
-REFITS = {**INVARIANT, **SIGNED}
+STRENGTH = {f"track-24-{key}": label for key, label in cp.t.STRENGTH_RULE.items()}
+REFITS = {**INVARIANT, **SIGNED, **STRENGTH}
 PHYSICAL = {**PRODUCT, **FACTORS, **REFITS}
 MODELS = {
     "teacher": "120B teacher",

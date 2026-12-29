@@ -29,6 +29,7 @@ FINISH = {
     "efinishcontrol": "8B lookup control",
 }
 WEB = {"earlyweb": "Layer 7 alone", "lateweb": "Layer 25 alone"}
+STRENGTH_RULE = {"cluedouble": "Double clue signal", "cluehalf": "Half clue signal"}
 SIGNED_RULE = {
     "signedminus": "Subtract three gate",
     "signedplus": "Add three gate",
@@ -210,6 +211,7 @@ FILES.update(
             | FACTOR_RULE
             | INVARIANT_RULE
             | SIGNED_RULE
+            | STRENGTH_RULE
         ).items()
     }
 )
@@ -251,6 +253,10 @@ def receipt(k):
         import rule_signed
 
         return rule_signed.DONE
+    if kind in STRENGTH_RULE:
+        import rule_strength
+
+        return rule_strength.DONE
     if kind in CONTINUE_WEB:
         import continue_command
 
@@ -714,6 +720,10 @@ def checked(k):
         import rule_signed
 
         return rule_signed.checked(k)
+    if kind in STRENGTH_RULE:
+        import rule_strength
+
+        return rule_strength.checked(k)
     if kind in CONTINUE_WEB:
         import continue_command
 

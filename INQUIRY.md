@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+At 2.39B, choosing weights by their predicted effect on the teacher’s decisions gained one paired choice and one teacher-solved reading without losing any previous successes on those tests. The model still completed zero of 192 searches. At 2.69B the same procedure lost seven teacher-solved searches.
+
+The [comparison at two widths](INQUIRY.md#did-the-teachers-choices-identify-useful-weight-changes) measures actual deployed files. The one-pair gain is inconclusive.
+
 Changing 24 rows of the 2.69B model made it respond more strongly to a real change in clues than to a rewrite on 84 of 87 teacher-solved puzzle pairs, up from four. It still answered both questions correctly on just 19 pairs, exactly as many as before. These were short answers on two panels used to design the edit.
 
 The [controlled edit](INQUIRY.md#did-changing-24-rows-fix-the-rule-switch) corrected the direction of the clue response under two opposite instructions. Adding the same signal instead made the error worse.
@@ -664,7 +668,24 @@ On each panel the size contribution exceeded the direction contribution. The pai
 
 The 2.69B agreement repair also shows why a decision check remains necessary. The two teacher pairs gained on Fresh both had lower activation error. So did one of the four pairs lost. Closer alignment to the parent accompanied one gain and two losses. These small counts do not support choosing weights from direction alone.
 
-The [teacher-guided test](ACTIVATIONS.md#can-the-teacher-decide-which-fitted-scales-to-keep) ranks the existing changes by their predicted effect on 30 opposite decisions. It compares them with lower-ranked and random changes of similar size. We will judge the exports on complete answers, games, searches and supplied readings.
+### Did the teacher’s choices identify useful weight changes?
+
+**The result depended on the width of the model.** The [teacher-guided test](ACTIVATIONS.md#can-the-teacher-decide-which-fitted-scales-to-keep) ranks proposed adjustments by their predicted effect on 30 pairs of teacher decisions. We grouped changes of similar magnitude in the same layer and took the higher-ranked, lower-ranked or randomly chosen adjustment from each pair. All three exports altered the same number of groups at each width, with unchanged file sizes.
+
+The [measurements after reloading](reports/cognition.md#can-paired-decisions-guide-the-transfer-of-scale-changes) use 30 different pairs. The model sees only the answer prefix common to both alternatives. A pair requires the teacher’s token to beat the opposite token for both questions. Searches and readings require full correct replies at 24 tokens per turn. Counts in the last two columns use only cases solved by the teacher at that limit.
+
+| File | Token pairs /30 | Teacher searches /47 | Teacher readings /33 |
+|---|---:|---:|---:|
+| 2.69B sorted | 9 | 10 | 26 |
+| 2.69B higher | 7 | 3 | 26 |
+| 2.69B lower | 7 | 11 | 28 |
+| 2.69B random | 8 | 8 | 26 |
+| 2.39B sorted | 9 | 0 | 27 |
+| 2.39B higher | 10 | 0 | 28 |
+| 2.39B lower | 6 | 0 | 22 |
+| 2.39B random | 7 | 0 | 25 |
+
+The higher-ranked 2.39B edit kept all nine original pairs and all 27 original teacher readings. Its one extra pair and one extra reading are weak evidence. It completed zero searches even though it preferred both teacher tokens in seven of twelve database or web pairs. At 2.69B the higher-ranked edit lost three token pairs and gained one. Its three teacher searches were a subset of the ten original successes. None of the six new files passed any of the six paired logic choices. We have no evidence of conservation from this ranking.
 
 ### Did optimizing channel interactions help at the same size?
 

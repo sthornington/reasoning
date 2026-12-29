@@ -213,6 +213,7 @@ def report():
     import rule_pool
     import rule_signed
     import rule_stage
+    import rule_strength_report
 
     if not m.DONE.exists():
         return []
@@ -241,6 +242,7 @@ def report():
         *generalization(),
         *rule_persistence.report(),
         *rule_signed.report(),
+        *rule_strength_report.report(),
         *rule_confirm.report(),
         *rule_stage.report(),
         *rule_pool.report(),
