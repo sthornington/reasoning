@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-After the [2.69B allocation study](INQUIRY.md#can-small-losses-predict-the-damage-from-a-large-cut), we found a signal about tool use in the final layer. [Restoring that layer's feed-forward output](INQUIRY.md#was-the-last-layer-enough) left the model with zero correct database openings in 48 attempts. On a harder [test of switching sources](INQUIRY.md#how-large-is-the-gap-on-switching-sources), the 120B teacher completed 23 of 24 groups when allowed to deliberate. The wider 3.25B student completed one. The [2.33B files](INQUIRY.md#did-the-smaller-allocation-repeat-the-combined-losses) lost all 32 unaided multiplication pairs.
+The [same six layers ranked highest](INQUIRY.md#where-did-the-ability-to-switch-tools-go) on three samples of tool decisions. Restoring the first 13 layers gave the reduced model ten correct switches on the check set. The wider student made eleven. They shared zero. The difference was whether the prompt included an unrelated measurement. On a [stricter test of switching sources](INQUIRY.md#how-large-is-the-gap-on-switching-sources), the 120B teacher completed 23 of 24 groups when allowed to deliberate. The wider 3.25B student completed one.
 
 The [four-layer arithmetic repair](INQUIRY.md#what-did-the-arithmetic-repair-cost-in-tool-use) raised multiplication from 12 to 16 of 32 pairs. Staying under 1.60 GB cut searches from 54 to 22 of 192. Allowing the file to grow to 1.64 GB recovered the total to 55, but lost 19 of Shield's original successes. The 120B teacher solved all 32 multiplication pairs.
 
@@ -8059,6 +8059,29 @@ The second catalog gives us a [stricter test](reports/cognition.md#does-the-depl
 The short test obscured the size of the teacher advantage. With deliberation the teacher solved all 24 groups without the unrelated measurement and 23 with it. During solved four without and two with it. Only one passed both. Even the wider student therefore has a large gap to close before reducing its size further. The prompts allow a work phase in the longer setting. We cannot attribute the difference to the token limit alone.
 
 The parent and all three local repairs scored zero on the four-opening test at 24 tokens. Their [longer runs](ACTIVATIONS.md#do-local-repairs-conserve-the-decision-to-switch-tools) use the same evidence and allowance as the deliberating teacher. These are new comparisons on familiar records. The teacher and During numbers above are a fresh analysis of existing histories.
+
+### Where did the ability to switch tools go?
+
+**Restoring the early layers recovered a different set of decisions.** We passed the wider student's hidden states into the 2.69B model after each narrowed layer. We also tested the reverse direction. Across 18 boundaries and two directions, the results on the first twelve selection prompts agreed with independently assembling the corresponding weights. The unmodified endpoints reproduced the previous scores on both check samples.
+
+Each decision has two displays. Without the database card the model should ask for it. With the card it should consult the archive. Both opening tokens must be correct. Repeat the pair with an unrelated measurement visible. The [boundary map](reports/cognition.md#where-can-the-two-widths-exchange-hidden-states) covers twelve decisions and 24 pairs per sample. The table below shows the check set and a second wording of those same decisions.
+
+| Wider computation provided | Check empty /12 | Check unrelated /12 | Reworded empty /12 | Reworded unrelated /12 |
+|---|---:|---:|---:|---:|
+| None | 0 | 0 | 0 | 0 |
+| Last 13 layers | 0 | 0 | 0 | 0 |
+| First 13 layers, last prompt position only | 0 | 0 | 0 | 0 |
+| First 13 layers, all positions | 0 | 10 | 0 | 10 |
+| First 21 layers, last prompt position only | 0 | 8 | 0 | 6 |
+| First 21 layers, all positions | 0 | 10 | 0 | 8 |
+| First 25 layers, all positions | 0 | 5 | 0 | 10 |
+| All 26 layers | 11 | 0 | 10 | 0 |
+
+At depth 13 the earlier positions mattered. Providing just the last position recovered no pairs. At depth 21 the last position alone recovered eight and six. Transferring the change from the opposite display at that depth recovered zero in both samples. No boundary solved all four displays of even one decision. These tests measure the first token. They tell us nothing yet about the argument or the final verdict.
+
+**The layer ranking was stable.** At each layer we measured the gain in the required token's score over its strongest alternative. We averaged two orders of restoring the weights, starting from the front and starting from the back. Layers 5, 6, 10, 11, 12 and 17 were the six strongest in all three samples. Spearman correlation with the selection ranking was 0.959 on six other keys and 0.963 when reworded. The top-six observation is exploratory. These measurements cover a single model pair and reuse the same channel masks. They do not establish that the same sites would work in another architecture.
+
+The [weight test](ACTIVATIONS.md#can-two-restoration-orders-guide-the-placement-of-the-same-number-of-weights) compares opposite ends of the original ranking at two storage budgets. Its hardest test is whether a fixed-size file can preserve the successes of the wider student while handling the unrelated measurement.
 
 ### Why did an irrelevant measurement help?
 

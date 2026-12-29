@@ -4,6 +4,7 @@ import sys
 
 import rule_budget_files as budget
 import rule_choice_files as choice
+import rule_handoff_files as handoff
 import rule_local_repair as local
 import rule_product_files as f
 import rule_product_trade as trade
@@ -25,7 +26,7 @@ def marker(name):
 
 
 def study(name):
-    for experiment in (*budget.STUDIES, local):
+    for experiment in (*budget.STUDIES, local, handoff):
         if name in experiment.ARMS:
             return experiment
     if name in choice.ARMS:

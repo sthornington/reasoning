@@ -37,6 +37,7 @@ def sequence_jobs():
     import rule_balance_exchange
     import rule_budget_boundary
     import rule_budget_panel
+    import rule_handoff
     import rule_joint_trial as trial
     import rule_joint_year as year
     import rule_local_fidelity
@@ -201,7 +202,12 @@ def sequence_jobs():
             yield local_repair.job()
             yield from rule_product_alone.jobs(local_repair.ARMS)
             yield rule_local_fidelity.job()
+            yield rule_handoff.job()
+            placement = rule_anchor_trial.handoff
+            yield placement.job()
+            yield from rule_product_alone.jobs(placement.ARMS)
             for study, reset in (
+                (placement, placement.reset),
                 (local_repair, local_repair.reset),
                 (budgets[1], budgets[1].reset),
                 (aligned[1], aligned[1].reset),
@@ -219,6 +225,7 @@ def sequence_jobs():
                 yield rule_transfer_work.job(role)
             for arm in (
                 *rule_anchor_trial.budget.ARMS,
+                *placement.ARMS,
                 *local_repair.ARMS,
                 *choice.ARMS,
                 *rule_anchor_trial.prefix.ARMS,
@@ -237,6 +244,7 @@ def sequence_jobs():
         *rule_anchor_trial.choice.ARMS,
         *rule_anchor_trial.budget.ARMS,
         *rule_anchor_trial.local.ARMS,
+        *rule_anchor_trial.handoff.ARMS,
         *rule_anchor_trial.stride.ARMS,
         *rule_anchor_trial.trade.ARMS,
     ):

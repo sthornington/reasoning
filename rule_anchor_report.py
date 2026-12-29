@@ -331,7 +331,7 @@ def behavior(study=anchor, reset=trial.RESET):
         stages.extend(errors.rows(panel, done))
         if study in trial.PACKED_STUDIES:
             losses.extend(errors.rows(panel, done, study.PARENT))
-        if study in (trial.choice, *trial.budget.STUDIES, trial.local):
+        if study in (trial.choice, *trial.budget.STUDIES, trial.local, trial.handoff):
             for method in done:
                 for ref in study.CONTROLS[method]:
                     if ref not in scores and trial.marker(ref, panel).is_file():
@@ -357,7 +357,13 @@ def behavior(study=anchor, reset=trial.RESET):
                     controls.append(other)
                 if method == "product-high" and "grow-high" in done:
                     controls.append("grow-high")
-            if study in (trial.trade, trial.choice, *trial.budget.STUDIES, trial.local):
+            if study in (
+                trial.trade,
+                trial.choice,
+                *trial.budget.STUDIES,
+                trial.local,
+                trial.handoff,
+            ):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
                 controls.append(study.PARENT)
@@ -420,6 +426,7 @@ def behavior(study=anchor, reset=trial.RESET):
             )
             for s in trial.budget.STUDIES
         },
+        trial.handoff: "### Did the two restoration orders predict independent decisions?",
         trial.local: "### Did local reconstruction restore independent decisions?",
         trial.stride: "### Do eighth-strength edits preserve independent decisions?",
         trial.prefix: "### Did prefix distillation improve independent reasoning and tools?",
@@ -439,7 +446,7 @@ def behavior(study=anchor, reset=trial.RESET):
         *errors.table(
             losses,
             study.PARENT
-            if study == trial.local
+            if study in (trial.local, trial.handoff)
             else ("During" if study in trial.budget.STUDIES else "Shield"),
         ),
         *(
@@ -633,6 +640,7 @@ def intact():
     import rule_choice_map_report
     import rule_conservation
     import rule_exchange_report
+    import rule_handoff_report
     import rule_kept_report
     import rule_local_fidelity
     import rule_local_report
@@ -680,6 +688,8 @@ def intact():
         + rule_local_report.report()
         + rule_local_fidelity.report()
         + behavior(trial.local, trial.local.reset)
+        + rule_handoff_report.report()
+        + behavior(trial.handoff, trial.handoff.reset)
         + rule_budget_boundary.report()
         + rule_budget_panel.report()
         + rule_narrow_report.openings()

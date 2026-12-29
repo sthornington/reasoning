@@ -18,7 +18,15 @@ TASKS = "1d4b15d23d641b32fa58425d159cd504b72a63bbe6f82ecf783d721242393dc0"
 PIN = "471df110c618ca0d1fc5e6a2b9499ca7c8991ae72be8cfbda62fd05c34a38eb2"
 TEACHER = "teacher"
 PARENT = "during"
-ROLES = (TEACHER, PARENT, "slice", "shield", *t.budget.ARMS, *t.local.ARMS)
+ROLES = (
+    TEACHER,
+    PARENT,
+    "slice",
+    "shield",
+    *t.budget.ARMS,
+    *t.local.ARMS,
+    *t.handoff.ARMS,
+)
 
 
 @lru_cache(maxsize=1)
@@ -119,7 +127,7 @@ def jobs():
             deps.extend((marker(TEACHER), study.DONE))
             if role != PARENT:
                 deps.append(marker(PARENT))
-            if role in (*t.budget.ARMS, *t.local.ARMS):
+            if role in (*t.budget.ARMS, *t.local.ARMS, *t.handoff.ARMS):
                 deps.extend(t.marker(reset, key) for key in t.live.PANELS)
         yield Work(
             "budget-panel-" + role,
@@ -165,7 +173,7 @@ def run(role):
         model = t.narrow.MODEL
         if role == PARENT:
             model = t.anchor.m.layer_trial.file_info(t.anchor.MODEL)[0]
-        if role in (*t.budget.ARMS, *t.local.ARMS):
+        if role in (*t.budget.ARMS, *t.local.ARMS, *t.handoff.ARMS):
             model = owned.model(role)
         adapter = owned.path(role)
         if checksum(model) != cfg["model"] or checksum(adapter) != cfg["adapter"]:
@@ -226,7 +234,7 @@ def report():
         if role == TEACHER:
             continue
         refs = [TEACHER] if role == PARENT else [PARENT]
-        if role in (*t.budget.ARMS, *t.local.ARMS):
+        if role in (*t.budget.ARMS, *t.local.ARMS, *t.handoff.ARMS):
             refs.extend(
                 k
                 for k in t.family(role)[0].CONTROLS[role]

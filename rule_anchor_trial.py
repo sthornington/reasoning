@@ -10,6 +10,7 @@ import rule_anchor_route as route
 import rule_anchor_turn as turn
 import rule_budget_files as budget
 import rule_choice_files as choice
+import rule_handoff_files as handoff
 import rule_keep_turns as keep
 import rule_local_repair as local
 import rule_narrow_card as card
@@ -48,9 +49,10 @@ NARROW_RESETS = (
     CHOICE_RESET,
     *(s.reset for s in budget.STUDIES),
     local.reset,
+    handoff.reset,
     STRIDE_RESET,
 )
-PACKED_STUDIES = (product, trade, choice, *budget.STUDIES, local)
+PACKED_STUDIES = (product, trade, choice, *budget.STUDIES, local, handoff)
 WIDTH_STUDIES = (narrow, card, keep, prefix, *PACKED_STUDIES, stride)
 TURN_RESET = "turn-restored"
 ARMS = anchor.ARMS
@@ -80,7 +82,7 @@ def family(arm):
         return trade, TRADE_RESET
     if arm in (*choice.ARMS, CHOICE_RESET):
         return choice, CHOICE_RESET
-    for study in (*budget.STUDIES, local):
+    for study in (*budget.STUDIES, local, handoff):
         if arm in (*study.ARMS, study.reset):
             return study, study.reset
     if arm in (*stride.ARMS, STRIDE_RESET):

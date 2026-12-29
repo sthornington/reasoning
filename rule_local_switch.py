@@ -62,7 +62,9 @@ def joint(blocks):
 def outcomes():
     lines = []
     for panel in t.live.PANELS:
-        done = [n for n in t.local.ARMS if t.marker(n, panel).is_file()]
+        done = [
+            n for n in (*t.local.ARMS, *t.handoff.ARMS) if t.marker(n, panel).is_file()
+        ]
         if not done:
             continue
         inputs = report.errors.panels(panel)
