@@ -20062,6 +20062,7 @@ These [locked problems](ACTIVATIONS.md#can-the-repairs-transfer-to-unused-questi
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | teacher | 49 | 49 | 0 | 12 | 12 | 0 | 48,125 | 563.2 | – |
 | intact | 27 | 25 | 24 | 12 | 12 | 0 | 98,835 | 181.0 | 3,689.79 |
+| sequence4 | 7 | 7 | 42 | 0 | 0 | 12 | 93,019 | 165.5 | 3,178.74 |
 
 Reference is the teacher for the intact student, the intact student for a reduced file, and the corresponding reduced file before training for each adapter. Kept and Missed always refer to the 120B teacher.
 
@@ -20085,6 +20086,15 @@ Reference is the teacher for the intact student, the intact student for a reduce
 | intact | rule | 8 | 2 | 2 | 1 | 1 | 2 | 1 | 1 | 0 | 1 |
 | intact | games | 12 | 12 | 12 | 0 | 0 | 12 | 12 | 0 | 0 | 0 |
 | intact | All pairs | 56 | 49 | 27 | 2 | 24 | 49 | 25 | 24 | 0 | 24 |
+| sequence4 | balance | 8 | 8 | 0 | 0 | 8 | 7 | 0 | 7 | 0 | 7 |
+| sequence4 | order | 8 | 5 | 1 | 1 | 5 | 8 | 1 | 7 | 1 | 5 |
+| sequence4 | grid | 8 | 7 | 5 | 1 | 3 | 8 | 5 | 3 | 1 | 3 |
+| sequence4 | evidence | 8 | 4 | 0 | 0 | 4 | 8 | 0 | 8 | 0 | 4 |
+| sequence4 | logic | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 8 | 0 | 0 |
+| sequence4 | riddle | 8 | 1 | 0 | 0 | 1 | 8 | 0 | 8 | 0 | 1 |
+| sequence4 | rule | 8 | 2 | 1 | 0 | 1 | 2 | 1 | 1 | 0 | 0 |
+| sequence4 | games | 12 | 12 | 0 | 0 | 12 | 12 | 0 | 12 | 0 | 12 |
+| sequence4 | All pairs | 56 | 27 | 7 | 2 | 22 | 49 | 7 | 42 | 2 | 20 |
 
 ### Did the training changes recover the same teacher decisions?
 
@@ -20875,6 +20885,109 @@ Changes count disagreements in leading predictions given the same correct token 
 | transfer-check | free | 220 | 23 | 54 | 0.67043 |
 | transfer-check | shield | 220 | 22 | 55 | 0.68551 |
 | transfer-check | shuffle | 220 | 23 | 54 | 0.66521 |
+
+### Can the transferred student deliberate through complete searches?
+
+The [longer tool test](ACTIVATIONS.md#do-the-transfer-gains-survive-a-stronger-teacher-comparison) gives the 120B teacher and students the same instruction and up to 768 tokens per action. The teacher completed 188 searches and 48 readings in the two offline catalogs. The intact reference is the same deployed file before training. Back repeats it after the adapter trials. Sequence4 removes four blocks without repair.
+
+The [width comparison](ACTIVATIONS.md#does-the-narrower-model-follow-the-evidence-when-allowed-to-deliberate) uses 6,144 channels in each layer. Bare has no repair. Slice restricts During to surviving channels. Core repairs native calculations. Free, Shield and Shuffle add the transfer repair with different protection.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 768 | during | intact | All searches | 192 | 3 | 52 | 50 | 1 | 188 | 51 | 137 | 49 | 1 |
+| 768 | during | intact | All readings | 48 | 14 | 35 | 26 | 5 | 48 | 35 | 13 | 26 | 5 |
+
+Each row below compares the student's own 24-token direct and 768-token deliberation results. Gains and losses count changes on the very same questions. The prompt and the budget both change. Elapsed inference time and server buffers cover the longer run.
+
+| File | Search 24 | Search 768 | Gained | Lost | Read 24 | Read 768 | Gained | Lost | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| intact | 29 | 3 | 1 | 27 | 36 | 14 | 3 | 25 | 420.09 | 3,689.79 |
+| during | 105 | 52 | 21 | 74 | 37 | 35 | 8 | 10 | 620.98 | 3,691.20 |
+
+The first attempted action across all 240 prompts can reveal whether the model exhausts the budget before calling a tool.
+
+| File | Cutoff | Invalid | Database | Web | Answer |
+|---|---:|---:|---:|---:|---:|
+| intact | 209 | 0 | 1 | 14 | 16 |
+| during | 112 | 2 | 42 | 40 | 44 |
+
+### Can the model reverse its answer with the same evidence?
+
+Each pair holds the topic, threshold, available evidence and lookup requirements fixed. One question asks whether a measurement reaches the threshold and the other asks whether it falls below. Both answers must cite the correct sources and values using the required calls. Teacher comparisons match the budget and task instructions, with each model using its own chat template. Several pairs share a topic.
+
+| Model | Tokens | Task | Pairs | Solved | Teacher | Kept | Missed | Student only |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| 120B | 24 | Searches | 96 | 14 | 14 | 14 | 0 | 0 |
+| 120B | 24 | Readings | 24 | 11 | 11 | 11 | 0 | 0 |
+| 120B | 768 | Searches | 96 | 93 | 93 | 93 | 0 | 0 |
+| 120B | 768 | Readings | 24 | 24 | 24 | 24 | 0 | 0 |
+| intact | 24 | Searches | 96 | 10 | 14 | 1 | 13 | 9 |
+| intact | 24 | Readings | 24 | 13 | 11 | 8 | 3 | 5 |
+| intact | 768 | Searches | 96 | 0 | 93 | 0 | 93 | 0 |
+| intact | 768 | Readings | 24 | 3 | 24 | 3 | 21 | 0 |
+| during | 24 | Searches | 96 | 39 | 14 | 10 | 4 | 29 |
+| during | 24 | Readings | 24 | 14 | 11 | 7 | 4 | 7 |
+| during | 768 | Searches | 96 | 15 | 93 | 15 | 78 | 0 |
+| during | 768 | Readings | 24 | 14 | 24 | 14 | 10 | 0 |
+| plain | 24 | Searches | 96 | 69 | 14 | 10 | 4 | 59 |
+| plain | 24 | Readings | 24 | 18 | 11 | 10 | 1 | 8 |
+| after | 24 | Searches | 96 | 20 | 14 | 6 | 8 | 14 |
+| after | 24 | Readings | 24 | 14 | 11 | 5 | 6 | 9 |
+| shuffled | 24 | Searches | 96 | 42 | 14 | 7 | 7 | 35 |
+| shuffled | 24 | Readings | 24 | 20 | 11 | 11 | 0 | 9 |
+
+The next table counts individual decisions. The first six counts are mutually exclusive. Strict is the original score. Detour has the correct decision and supporting details with extra calls or a different order. Missing means at least one required lookup never succeeded. With all evidence available, Unfinished means there was no valid answer, Judgment means a wrong verdict, and Citation means the verdict was right but the supporting details were wrong.
+
+The last three counts overlap those outcomes. Cutoff means a reply exhausted the token allowance. On first counts the subset that ran out before making even one valid action. Invalid counts rejected replies at any step.
+
+| Model | Tokens | Task | Strict | Detour | Missing | Unfinished | Judgment | Citation | Cutoff | On first | Invalid |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 24 | Searches | 47 | 15 | 108 | 0 | 22 | 0 | 0 | 0 | 106 |
+| 120B | 24 | Readings | 33 | 2 | 0 | 0 | 13 | 0 | 0 | 0 | 0 |
+| 120B | 768 | Searches | 188 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
+| 120B | 768 | Readings | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| intact | 24 | Searches | 29 | 0 | 154 | 0 | 9 | 0 | 0 | 0 | 0 |
+| intact | 24 | Readings | 36 | 1 | 0 | 0 | 11 | 0 | 0 | 0 | 0 |
+| intact | 768 | Searches | 3 | 0 | 182 | 7 | 0 | 0 | 187 | 175 | 0 |
+| intact | 768 | Readings | 14 | 0 | 0 | 34 | 0 | 0 | 34 | 34 | 0 |
+| during | 24 | Searches | 105 | 28 | 24 | 2 | 31 | 2 | 0 | 0 | 2 |
+| during | 24 | Readings | 37 | 2 | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
+| during | 768 | Searches | 52 | 3 | 125 | 9 | 3 | 0 | 123 | 106 | 4 |
+| during | 768 | Readings | 35 | 2 | 0 | 6 | 5 | 0 | 6 | 6 | 0 |
+| plain | 24 | Searches | 147 | 6 | 20 | 0 | 19 | 0 | 0 | 0 | 0 |
+| plain | 24 | Readings | 41 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
+| after | 24 | Searches | 60 | 29 | 75 | 0 | 26 | 2 | 0 | 0 | 0 |
+| after | 24 | Readings | 38 | 1 | 0 | 0 | 9 | 0 | 0 | 0 | 0 |
+| shuffled | 24 | Searches | 95 | 10 | 73 | 0 | 13 | 1 | 0 | 0 | 2 |
+| shuffled | 24 | Readings | 42 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+
+Of the individual successes at 24 tokens, how many survived the switch to deliberation? Cutoff counts losses that reached the token limit. On first counts the subset that never finished the first action. Other losses ended without a cutoff.
+
+| Model | Task | Solved at 24 | Kept at 768 | Lost | Cutoff | On first | Other losses |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 120B | Searches | 47 | 47 | 0 | 0 | 0 | 0 |
+| 120B | Readings | 33 | 33 | 0 | 0 | 0 | 0 |
+| intact | Searches | 29 | 2 | 27 | 27 | 24 | 0 |
+| intact | Readings | 36 | 11 | 25 | 25 | 25 | 0 |
+| during | Searches | 105 | 31 | 74 | 65 | 56 | 9 |
+| during | Readings | 37 | 27 | 10 | 5 | 5 | 5 |
+
+### Can the student finish more tool decisions with a reserved action?
+
+All runs use the [deliberation instruction](ACTIVATIONS.md#can-reserving-time-for-a-tool-action-recover-the-missing-decisions). Original allows up to 768 tokens. Immediate closes the work field before generation and allows 24 tokens to act. Reserve leaves 24 tokens for an action if the model has yet to close the field after 741 tokens. All generated tokens and any inserted closing tokens fit within 768.
+
+Solved and Cutoff count individual decisions. Pairs require both directions. Gained and Lost compare pairs to the same file under Original. Kept and Missed compare with the deliberating teacher. Seconds and server buffers cover both tasks together and repeat on the two rows.
+
+| File | Rule | Task | Solved | Cutoff | Pairs | Gained | Lost | Kept | Missed | Seconds | MiB |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| intact | original | All searches | 3 | 187 | 0 | 0 | 0 | 0 | 93 | 420.09 | 3,689.79 |
+| intact | original | All readings | 14 | 34 | 3 | 0 | 0 | 3 | 21 | 420.09 | 3,689.79 |
+| intact | immediate | All searches | 29 | 0 | 5 | 5 | 0 | 5 | 88 | 22.04 | 3,689.79 |
+| intact | immediate | All readings | 16 | 0 | 0 | 0 | 3 | 0 | 24 | 22.04 | 3,689.79 |
+| during | original | All searches | 52 | 123 | 15 | 0 | 0 | 15 | 78 | 620.98 | 3,691.20 |
+| during | original | All readings | 35 | 6 | 14 | 0 | 0 | 14 | 10 | 620.98 | 3,691.20 |
+| during | immediate | All searches | 97 | 0 | 42 | 34 | 7 | 41 | 52 | 29.10 | 3,691.20 |
+| during | immediate | All readings | 31 | 0 | 9 | 2 | 7 | 9 | 15 | 29.10 | 3,691.20 |
 
 ### Which successes changed with each additional cut or repair?
 
