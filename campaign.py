@@ -120,6 +120,8 @@ def sequence_jobs():
         yield rule_anchor_flip.job(method)
     for method in ("plain", "after", "shuffled"):
         yield rule_transfer_work.job(method)
+    for method in rule_transfer_work.NARROW:
+        yield rule_transfer_work.job(method)
     yield from rule_recover_holdout.trials(rule_recover_holdout.FOLLOWUPS)
     yield from rule_anchor_trial.deployments(rule_anchor_trial.turn, rule_anchor_trial.TURN_RESET)
     for method in rule_anchor_trial.turn.ARMS:
@@ -134,7 +136,7 @@ def sequence_jobs():
     for method in rule_anchor_trial.route.ARMS:
         yield rule_anchor_trial.job(method, "locked")
     for method in rule_transfer_work.ARMS:
-        if method not in rule_anchor_trial.ARMS:
+        if method not in (*rule_anchor_trial.ARMS, *rule_transfer_work.NARROW):
             yield rule_transfer_work.job(method)
 
 

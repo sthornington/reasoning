@@ -1,4 +1,4 @@
-"""Matched 768-token tool trials with the native adapter path and intact rollback."""
+"""Matched 768-token tool trials with independent narrow and intact rollbacks."""
 
 import math
 import sys
@@ -16,14 +16,23 @@ ROOT = m.ROOT / "deliberating"
 CUT = "sequence4"
 SMALL = (CUT, "self-short", "self-math")
 FULL = ("plain", "after", "during", "shuffled", "sorted", "matched", "magnitude")
+NARROW = (*trial.narrow.ARMS, trial.NARROW_RESET)
 RESET = "back"
-ARMS = (*SMALL, *FULL, RESET)
+ARMS = (*SMALL, *FULL, *NARROW, RESET)
+UNEDITED = (CUT, RESET, "bare", trial.NARROW_RESET)
 COMPARE = {
     "self-short": (CUT,),
     "self-math": ("self-short", CUT),
     "after": ("plain",),
     "during": ("plain", "shuffled"),
     "sorted": ("plain", "matched", "magnitude"),
+    "bare": ("during",),
+    "slice": ("during", "bare"),
+    "core": ("during", "bare"),
+    "free": ("during", "bare", "core"),
+    "shuffle": ("during", "bare", "core"),
+    "shield": ("during", "bare", "slice", "core", "free", "shuffle"),
+    trial.NARROW_RESET: ("bare",),
 }
 
 
@@ -49,6 +58,12 @@ def job(arm):
 
     ref = work.job("repeat")
     deps = [source(arm), ref.marker, *ref.requires]
+    if arm in NARROW:
+        deps.append(marker(trial.narrow.PARENT))
+        if arm == trial.NARROW_RESET:
+            deps.extend(marker(k) for k in trial.narrow.ARMS)
+        elif arm != "bare":
+            deps.append(marker("bare"))
     if arm == RESET:
         deps.extend(marker(k) for k in ARMS if k != RESET)
     return Work(
@@ -63,6 +78,8 @@ def files(arm):
     marker(arm)
     if arm in SMALL:
         return m.large.path(CUT), None if arm == CUT else short.fit.path(CUT, arm)
+    if arm in NARROW:
+        return trial.narrow.MODEL, None if arm in UNEDITED else trial.narrow.path(arm)
     model = m.layer_trial.file_info(trial.anchor.MODEL)[0]
     return model, None if arm == RESET else trial.family(arm)[0].path(arm)
 
@@ -84,6 +101,13 @@ def direct(arm):
 
 
 def prepare(arm, plan, reference):
+    marker(arm)
+    if arm in NARROW:
+        cut = trial.narrow
+        if plan["model"] != cut.cut.checked(cut.BASE)["sha256"] or plan["widths"] != [
+            cut.cut.WIDTH
+        ] * len(cut.LAYERS):
+            raise ValueError("Different reduced deployment")
     if (
         plan["mode"] != "direct"
         or plan["budget"] != 24
@@ -93,8 +117,8 @@ def prepare(arm, plan, reference):
             plan[k] != reference[k]
             for k in ("runtime", "batch", "sources", "first", "second")
         )
-        or (arm not in SMALL and plan["model"] != reference["model"])
-        or bool(plan.get("adapter")) != (arm not in (CUT, RESET))
+        or (arm not in (*SMALL, *NARROW) and plan["model"] != reference["model"])
+        or bool(plan.get("adapter")) != (arm not in UNEDITED)
     ):
         raise ValueError("Unmatched tool evaluation")
     return {
@@ -126,6 +150,10 @@ def checked(arm, path=None):
     if doc["config"] != cfg or digest(data) != doc["digest"]:
         raise ValueError("Changed long-budget result")
     result = score(data, cfg)
+    if arm == trial.NARROW_RESET:
+        checked("bare")
+        if replay_count(read(marker("bare"))["data"], data):
+            raise ValueError("Narrow rollback changed actions")
     seconds = sum(data[k]["seconds"] for k in ("first", "second"))
     if not 0 < seconds < math.inf:
         raise ValueError("Missing time")
@@ -182,6 +210,7 @@ def run(arm):
 
 
 def report():
+    import rule_transfer_pairs as pairs
     from rule_anchor_report import contrasts, table
     from rule_joint_report import categories, opening
 
@@ -189,6 +218,15 @@ def report():
     if not done:
         return []
     goal = categories("direct", work.target(work.MODE))
+    records = [
+        (
+            "120B",
+            24,
+            pairs.teacher("direct"),
+            categories("direct", work.target("direct")),
+        ),
+        ("120B", 768, pairs.teacher(work.MODE), goal),
+    ]
     base, cost = work.checked("repeat", original())
     scores = {"intact": categories("direct", base)}
     actions = []
@@ -209,17 +247,30 @@ def report():
             small = direct(name)
         if name == RESET:
             changed = replay_count(reference, data)
-            notes = [
+            notes += [
                 f"After removing all edits, {changed} of 240 action sequences differed from the intact reference.",
+                "",
+            ]
+        if name == trial.NARROW_RESET:
+            notes += [
+                "The narrower model replayed all 240 action sequences after removing the repairs.",
                 "",
             ]
         actions.append(opening(name, data))
         earlier = categories("direct", small)
+        short_record = read(source(RESET if name == "intact" else name))["data"]
+        records.extend(
+            ((name, 24, short_record, earlier), (name, 768, data, scores[name]))
+        )
         values = []
         for field in fields:
             old, new = earlier[field][1], scores[name][field][1]
             values.extend((len(old), len(new), len(new - old), len(old - new)))
         costs.append(row(name, *values, f"{secs:.2f}", f"{sum(buffers.values()):,.2f}"))
+    for name in trial.ARMS:
+        if name not in done and source(name).exists():
+            short_scores = categories("direct", direct(name))
+            records.append((name, 24, read(source(name))["data"], short_scores))
     for arm in done:
         for control in ("intact", *COMPARE.get(arm, ())):
             if control in scores:
@@ -232,6 +283,8 @@ def report():
         "### Can the transferred student deliberate through complete searches?",
         "",
         "The [longer tool test](ACTIVATIONS.md#do-the-transfer-gains-survive-a-stronger-teacher-comparison) gives the 120B teacher and students the same instruction and up to 768 tokens per action. The teacher completed 188 searches and 48 readings in the two offline catalogs. The intact reference is the same deployed file before training. Back repeats it after the adapter trials. Sequence4 removes four blocks without repair.",
+        "",
+        "The [width comparison](ACTIVATIONS.md#does-the-narrower-model-follow-the-evidence-when-allowed-to-deliberate) uses 6,144 channels in each layer. Bare has no repair. Slice restricts During to surviving channels. Core repairs native calculations. Free, Shield and Shuffle add the transfer repair with different protection.",
         "",
         *table(comparisons),
         "Each row below compares the student's own 24-token direct and 768-token deliberation results. Gains and losses count changes on the very same questions. The prompt and the budget both change. Elapsed inference time and server buffers cover the longer run.",
@@ -247,6 +300,7 @@ def report():
         *actions,
         "",
         *notes,
+        *pairs.report(records),
     ]
 
 

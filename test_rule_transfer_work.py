@@ -81,3 +81,58 @@ class Longer(TestCase):
         self.assertEqual(w.replay_count(a, b), 1)
         b["second"]["rows"].reverse()
         self.assertRaises(ValueError, w.replay_count, a, b)
+
+    def test_narrow_uses_verified_width_and_separate_rollback(self):
+        narrow = w.trial.narrow
+        reference = dict.fromkeys(
+            ("runtime", "batch", "sources", "first", "second"), "same"
+        )
+        old = {
+            **reference,
+            "model": "cut",
+            "mode": "direct",
+            "budget": 24,
+            "widths": [narrow.cut.WIDTH] * len(narrow.LAYERS),
+        }
+        ref = {**reference, "mode": w.work.MODE, "budget": 768, "model": "full"}
+        with patch.object(narrow.cut, "checked", return_value={"sha256": "cut"}):
+            for arm in w.NARROW:
+                edit = arm not in ("bare", w.trial.NARROW_RESET)
+                plan = {**old, "adapter": "repair" if edit else None}
+                cfg = w.prepare(arm, plan, ref)
+                self.assertEqual(cfg["model"], "cut")
+                self.assertEqual(cfg["budget"], 768)
+                self.assertEqual(
+                    w.files(arm), (narrow.MODEL, narrow.path(arm) if edit else None)
+                )
+                self.assertIn(w.marker("during"), w.job(arm).requires)
+                if edit:
+                    self.assertIn(w.marker("bare"), w.job(arm).requires)
+                for wrong in (
+                    {"model": "full"},
+                    {"widths": [8448] * 26},
+                    {"adapter": None if edit else "repair"},
+                ):
+                    self.assertRaises(
+                        ValueError, w.prepare, arm, {**plan, **wrong}, ref
+                    )
+        self.assertTrue(
+            {w.marker(k) for k in narrow.ARMS}
+            <= set(w.job(w.trial.NARROW_RESET).requires)
+        )
+
+    def test_narrow_replay_fails_closed(self):
+        doc = {
+            "config": {},
+            "data": {"first": {"seconds": 1}, "second": {"seconds": 1}, "buffers": {}},
+        }
+        doc["digest"] = w.digest(doc["data"])
+        with (
+            patch.object(w, "read", return_value=doc),
+            patch.object(w, "config", return_value={}),
+            patch.object(w, "score", return_value={}),
+            patch.object(w, "replay_count", return_value=1),
+        ):
+            self.assertRaisesRegex(
+                ValueError, "rollback", w.checked, w.trial.NARROW_RESET
+            )
