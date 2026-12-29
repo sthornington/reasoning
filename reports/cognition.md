@@ -23017,6 +23017,8 @@ The [allocation test](ACTIVATIONS.md#does-the-placement-of-a-large-cut-depend-on
 |---|---:|---:|---:|---|
 | budget24-alone | 2,693,495,808 | 1,573,569,920 | 1,182,048 | 24, 15, 24, 33, 33, 15, 15, 15, 33, 33, 24, 15, 24, 24, 33, 24, 24, 15, 33, 24, 15, 24, 33, 33, 24, 15 |
 | budget24-joint | 2,693,495,808 | 1,573,569,920 | 1,182,048 | 33, 24, 15, 15, 24, 33, 24, 15, 33, 24, 24, 33, 24, 15, 15, 33, 24, 15, 33, 24, 15, 24, 33, 33, 24, 15 |
+| aligned24-alone | 2,693,495,808 | 1,573,569,920 | 1,182,048 | 24, 15, 24, 33, 33, 15, 24, 15, 33, 24, 24, 15, 24, 24, 33, 24, 33, 15, 33, 15, 15, 24, 33, 33, 24, 15 |
+| aligned24-joint | 2,693,495,808 | 1,573,569,920 | 1,182,048 | 33, 24, 15, 15, 24, 33, 24, 15, 33, 24, 24, 33, 24, 15, 15, 33, 24, 15, 33, 24, 15, 24, 33, 33, 24, 15 |
 
 Selection and Check use 48 responses each. The scores require every predicted token through stop to match, given the preceding correct tokens. For logic, riddles, arithmetic and ordering the prior work is also supplied. These are internal diagnostics. Check uses separate examples after freezing all choices. Gains and losses refer to the starting file on that sample. Worst is the highest loss count across the six skills.
 
@@ -23028,6 +23030,12 @@ Selection and Check use 48 responses each. The scores require every predicted to
 | 24 | check | During | 32 | 0 | 0 | 0 |
 | 24 | check | budget24-alone | 12 | 0 | 20 | 8 |
 | 24 | check | budget24-joint | 16 | 0 | 16 | 5 |
+| 24 aligned | selection | During | 45 | 0 | 0 | 0 |
+| 24 aligned | selection | aligned24-alone | 38 | 1 | 8 | 4 |
+| 24 aligned | selection | aligned24-joint | 38 | 1 | 8 | 4 |
+| 24 aligned | check | During | 48 | 0 | 0 | 0 |
+| 24 aligned | check | aligned24-alone | 32 | 0 | 16 | 8 |
+| 24 aligned | check | aligned24-joint | 32 | 0 | 16 | 5 |
 
 For each exported plan, we also tested each of its thirteen layer pairs in isolation, including the pairs chosen jointly. On the selection sample, Flagged counts During successes broken by any of those interventions. Lost counts those broken by the assembled file. Both appears in both sets. Only combined counts new failures that no individual intervention revealed. Only isolated counts warnings that vanished. Neither counts successes preserved by every intervention and the assembled file. These are exploratory counts. Small accumulated changes can cross a decision threshold without implying a particular interaction mechanism.
 
@@ -23035,6 +23043,8 @@ For each exported plan, we also tested each of its thirteen layer pairs in isola
 |---|---:|---:|---:|---:|---:|---:|---:|
 | budget24-alone | 29 | 3 | 14 | 2 | 12 | 1 | 14 |
 | budget24-joint | 29 | 4 | 8 | 3 | 5 | 1 | 20 |
+| aligned24-alone | 45 | 3 | 8 | 2 | 6 | 1 | 36 |
+| aligned24-joint | 45 | 4 | 8 | 3 | 5 | 1 | 36 |
 
 The layer table gives the chosen numbers to remove at A and B. Each subsequent count is the number of lost responses across all skills for a candidate allocation. Even splits the cuts equally. More at B and More at A put the heavier cut on the named layer. The selection rule first minimizes the worst loss count on any one skill, so the chosen allocation can have higher total losses. Rows follow the order of the joint search.
 
@@ -23053,6 +23063,19 @@ The layer table gives the chosen numbers to remove at A and B. Each subsequent c
 | 24 | 3 | 5 | 0 / 18 | 0 | 0 | 1 | 18 / 0 | 8 | 11 | 7 |
 | 24 | 1 | 4 | 18 / 0 | 1 | 1 | 0 | 9 / 9 | 6 | 9 | 8 |
 | 24 | 0 | 2 | 9 / 9 | 0 | 0 | 4 | 0 / 18 | 10 | 8 | 14 |
+| 24 aligned | 23 | 25 | 0 / 18 | 2 | 1 | 3 | 0 / 18 | 2 | 1 | 3 |
+| 24 aligned | 21 | 24 | 9 / 9 | 1 | 2 | 5 | 9 / 9 | 2 | 4 | 5 |
+| 24 aligned | 20 | 22 | 18 / 0 | 1 | 5 | 1 | 18 / 0 | 3 | 6 | 3 |
+| 24 aligned | 17 | 18 | 18 / 0 | 1 | 1 | 0 | 18 / 0 | 2 | 5 | 2 |
+| 24 aligned | 16 | 19 | 0 / 18 | 0 | 0 | 0 | 9 / 9 | 2 | 2 | 3 |
+| 24 aligned | 13 | 15 | 9 / 9 | 0 | 1 | 1 | 18 / 0 | 4 | 6 | 2 |
+| 24 aligned | 11 | 14 | 18 / 0 | 1 | 1 | 1 | 0 / 18 | 4 | 2 | 3 |
+| 24 aligned | 10 | 12 | 9 / 9 | 0 | 0 | 2 | 9 / 9 | 4 | 5 | 6 |
+| 24 aligned | 7 | 8 | 18 / 0 | 1 | 2 | 0 | 18 / 0 | 10 | 10 | 8 |
+| 24 aligned | 6 | 9 | 9 / 9 | 0 | 1 | 0 | 9 / 9 | 6 | 9 | 10 |
+| 24 aligned | 3 | 5 | 0 / 18 | 0 | 0 | 1 | 18 / 0 | 8 | 11 | 7 |
+| 24 aligned | 1 | 4 | 18 / 0 | 1 | 1 | 0 | 9 / 9 | 6 | 9 | 8 |
+| 24 aligned | 0 | 2 | 9 / 9 | 0 | 0 | 4 | 0 / 18 | 10 | 8 | 14 |
 
 The final column reports cross entropy in nats per token with equal weight per response.
 
@@ -23094,6 +23117,42 @@ The final column reports cross entropy in nats per token with equal weight per r
 | 24 | check | budget24-joint | riddle | 3 | 0 | 5 | 1.1329 |
 | 24 | check | budget24-joint | arithmetic | 0 | 0 | 0 | 2.7071 |
 | 24 | check | budget24-joint | ordering | 0 | 0 | 0 | 4.4128 |
+| 24 aligned | selection | During | product | 8 | 0 | 0 | 0.0004 |
+| 24 aligned | selection | During | tool | 6 | 0 | 0 | 0.0858 |
+| 24 aligned | selection | During | logic | 8 | 0 | 0 | 0.0023 |
+| 24 aligned | selection | During | riddle | 7 | 0 | 0 | 0.1276 |
+| 24 aligned | selection | During | arithmetic | 8 | 0 | 0 | 0.0001 |
+| 24 aligned | selection | During | ordering | 8 | 0 | 0 | 0.0008 |
+| 24 aligned | selection | aligned24-alone | product | 8 | 0 | 0 | 0.0404 |
+| 24 aligned | selection | aligned24-alone | tool | 4 | 1 | 3 | 0.2648 |
+| 24 aligned | selection | aligned24-alone | logic | 7 | 0 | 1 | 0.2014 |
+| 24 aligned | selection | aligned24-alone | riddle | 3 | 0 | 4 | 1.1846 |
+| 24 aligned | selection | aligned24-alone | arithmetic | 8 | 0 | 0 | 0.0070 |
+| 24 aligned | selection | aligned24-alone | ordering | 8 | 0 | 0 | 0.0079 |
+| 24 aligned | selection | aligned24-joint | product | 4 | 0 | 4 | 0.4454 |
+| 24 aligned | selection | aligned24-joint | tool | 6 | 1 | 1 | 0.2193 |
+| 24 aligned | selection | aligned24-joint | logic | 7 | 0 | 1 | 0.3689 |
+| 24 aligned | selection | aligned24-joint | riddle | 5 | 0 | 2 | 0.7566 |
+| 24 aligned | selection | aligned24-joint | arithmetic | 8 | 0 | 0 | 0.0003 |
+| 24 aligned | selection | aligned24-joint | ordering | 8 | 0 | 0 | 0.0006 |
+| 24 aligned | check | During | product | 8 | 0 | 0 | 0.0008 |
+| 24 aligned | check | During | tool | 8 | 0 | 0 | 0.0249 |
+| 24 aligned | check | During | logic | 8 | 0 | 0 | 0.0054 |
+| 24 aligned | check | During | riddle | 8 | 0 | 0 | 0.0358 |
+| 24 aligned | check | During | arithmetic | 8 | 0 | 0 | 0.0001 |
+| 24 aligned | check | During | ordering | 8 | 0 | 0 | 0.0007 |
+| 24 aligned | check | aligned24-alone | product | 6 | 0 | 2 | 0.1403 |
+| 24 aligned | check | aligned24-alone | tool | 0 | 0 | 8 | 0.4080 |
+| 24 aligned | check | aligned24-alone | logic | 5 | 0 | 3 | 0.7573 |
+| 24 aligned | check | aligned24-alone | riddle | 5 | 0 | 3 | 0.7461 |
+| 24 aligned | check | aligned24-alone | arithmetic | 8 | 0 | 0 | 0.0035 |
+| 24 aligned | check | aligned24-alone | ordering | 8 | 0 | 0 | 0.0378 |
+| 24 aligned | check | aligned24-joint | product | 5 | 0 | 3 | 0.1614 |
+| 24 aligned | check | aligned24-joint | tool | 3 | 0 | 5 | 0.3220 |
+| 24 aligned | check | aligned24-joint | logic | 5 | 0 | 3 | 0.5302 |
+| 24 aligned | check | aligned24-joint | riddle | 3 | 0 | 5 | 1.1329 |
+| 24 aligned | check | aligned24-joint | arithmetic | 8 | 0 | 0 | 0.0003 |
+| 24 aligned | check | aligned24-joint | ordering | 8 | 0 | 0 | 0.0005 |
 
 ### Can the model multiply without a supplied digit?
 
@@ -23241,6 +23300,20 @@ The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a
 | budget24-joint | direct | wording | 64 | 36 | 36 | 28 | 0 | 36 | 28 | 0 |
 | budget24-joint | direct | wording pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
 | budget24-joint | direct | both wordings | 32 | 8 | 8 | 24 | 0 | 8 | 24 | 0 |
+| aligned24-alone | direct | replay | 64 | 47 | 47 | 17 | 0 | 47 | 17 | 0 |
+| aligned24-alone | direct | replay pairs | 32 | 17 | 17 | 15 | 0 | 17 | 15 | 0 |
+| aligned24-alone | direct | new | 64 | 36 | 36 | 28 | 0 | 36 | 28 | 0 |
+| aligned24-alone | direct | new pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| aligned24-alone | direct | wording | 64 | 41 | 41 | 23 | 0 | 41 | 23 | 0 |
+| aligned24-alone | direct | wording pairs | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| aligned24-alone | direct | both wordings | 32 | 8 | 8 | 24 | 0 | 8 | 24 | 0 |
+| aligned24-joint | direct | replay | 64 | 43 | 43 | 21 | 0 | 43 | 21 | 0 |
+| aligned24-joint | direct | replay pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| aligned24-joint | direct | new | 64 | 35 | 35 | 29 | 0 | 35 | 29 | 0 |
+| aligned24-joint | direct | new pairs | 32 | 10 | 10 | 22 | 0 | 10 | 22 | 0 |
+| aligned24-joint | direct | wording | 64 | 36 | 36 | 28 | 0 | 36 | 28 | 0 |
+| aligned24-joint | direct | wording pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| aligned24-joint | direct | both wordings | 32 | 8 | 8 | 24 | 0 | 8 | 24 | 0 |
 
 The following comparisons use the same short allowance on both sides. Gains and losses refer to the first file relative to the second.
 
@@ -23449,6 +23522,55 @@ The following comparisons use the same short allowance on both sides. Gains and 
 | budget24-joint | budget24-alone | wording | 0 | 7 | 36 |
 | budget24-joint | budget24-alone | wording pairs | 0 | 5 | 12 |
 | budget24-joint | budget24-alone | both wordings | 0 | 6 | 8 |
+| aligned24-alone | during | replay | 0 | 17 | 47 |
+| aligned24-alone | during | replay pairs | 0 | 15 | 17 |
+| aligned24-alone | during | new | 1 | 28 | 35 |
+| aligned24-alone | during | new pairs | 0 | 19 | 12 |
+| aligned24-alone | during | wording | 1 | 22 | 40 |
+| aligned24-alone | during | wording pairs | 1 | 15 | 15 |
+| aligned24-alone | during | both wordings | 0 | 22 | 8 |
+| aligned24-alone | shield | replay | 10 | 5 | 37 |
+| aligned24-alone | shield | replay pairs | 4 | 4 | 13 |
+| aligned24-alone | shield | new | 10 | 14 | 26 |
+| aligned24-alone | shield | new pairs | 5 | 8 | 7 |
+| aligned24-alone | shield | wording | 9 | 7 | 32 |
+| aligned24-alone | shield | wording pairs | 5 | 3 | 11 |
+| aligned24-alone | shield | both wordings | 3 | 7 | 5 |
+| aligned24-alone | budget24-alone | replay | 5 | 3 | 42 |
+| aligned24-alone | budget24-alone | replay pairs | 2 | 3 | 15 |
+| aligned24-alone | budget24-alone | new | 5 | 13 | 31 |
+| aligned24-alone | budget24-alone | new pairs | 3 | 7 | 9 |
+| aligned24-alone | budget24-alone | wording | 5 | 7 | 36 |
+| aligned24-alone | budget24-alone | wording pairs | 3 | 4 | 13 |
+| aligned24-alone | budget24-alone | both wordings | 2 | 8 | 6 |
+| aligned24-joint | during | replay | 0 | 21 | 43 |
+| aligned24-joint | during | replay pairs | 0 | 17 | 15 |
+| aligned24-joint | during | new | 1 | 29 | 34 |
+| aligned24-joint | during | new pairs | 0 | 21 | 10 |
+| aligned24-joint | during | wording | 1 | 27 | 35 |
+| aligned24-joint | during | wording pairs | 1 | 19 | 11 |
+| aligned24-joint | during | both wordings | 0 | 22 | 8 |
+| aligned24-joint | shield | replay | 8 | 7 | 35 |
+| aligned24-joint | shield | replay pairs | 2 | 4 | 13 |
+| aligned24-joint | shield | new | 8 | 13 | 27 |
+| aligned24-joint | shield | new pairs | 3 | 8 | 7 |
+| aligned24-joint | shield | wording | 8 | 11 | 28 |
+| aligned24-joint | shield | wording pairs | 5 | 7 | 7 |
+| aligned24-joint | shield | both wordings | 2 | 6 | 6 |
+| aligned24-joint | aligned24-alone | replay | 2 | 6 | 41 |
+| aligned24-joint | aligned24-alone | replay pairs | 2 | 4 | 13 |
+| aligned24-joint | aligned24-alone | new | 10 | 11 | 25 |
+| aligned24-joint | aligned24-alone | new pairs | 5 | 7 | 5 |
+| aligned24-joint | aligned24-alone | wording | 4 | 9 | 32 |
+| aligned24-joint | aligned24-alone | wording pairs | 2 | 6 | 10 |
+| aligned24-joint | aligned24-alone | both wordings | 5 | 5 | 3 |
+| aligned24-joint | budget24-joint | replay | 0 | 0 | 43 |
+| aligned24-joint | budget24-joint | replay pairs | 0 | 0 | 15 |
+| aligned24-joint | budget24-joint | new | 0 | 0 | 35 |
+| aligned24-joint | budget24-joint | new pairs | 0 | 0 | 10 |
+| aligned24-joint | budget24-joint | wording | 0 | 0 | 36 |
+| aligned24-joint | budget24-joint | wording pairs | 0 | 0 | 12 |
+| aligned24-joint | budget24-joint | both wordings | 0 | 0 | 8 |
 
 The following diagnostic aligns identical operands and wording. Work supplies the expression and its hundreds digit in the work field and scores the next two digits and boundary. Alone asks for a finished integer from the question. The work field, length limit and completion criterion also change. A difference cannot be attributed solely to the first digit.
 
@@ -23501,6 +23623,8 @@ This exploratory diagnostic counts 128 responses to 64 fresh products across bot
 | choice-trim | direct | 77 | 1 | 10 | 49 | 24 | 66 | 27 | 19 | 4 | 0 |
 | budget24-alone | direct | 87 | 6 | 5 | 30 | 21 | 66 | 20 | 12 | 1 | 3 |
 | budget24-joint | direct | 71 | 3 | 6 | 51 | 27 | 66 | 26 | 25 | 5 | 5 |
+| aligned24-alone | direct | 77 | 9 | 6 | 37 | 20 | 66 | 31 | 13 | 2 | 2 |
+| aligned24-joint | direct | 71 | 3 | 6 | 51 | 27 | 66 | 26 | 25 | 5 | 5 |
 
 Seconds include request preparation and inference for all 192 questions after loading. Student buffers are reported allocations. The teacher uses a different engine.
 
@@ -23526,6 +23650,8 @@ Seconds include request preparation and inference for all 192 questions after lo
 | choice-trim | direct | 962 | 0 | 4.48 | 3,433.53 |
 | budget24-alone | direct | 955 | 0 | 4.62 | 3,418.06 |
 | budget24-joint | direct | 961 | 0 | 4.58 | 3,418.06 |
+| aligned24-alone | direct | 949 | 0 | 4.76 | 3,418.06 |
+| aligned24-joint | direct | 961 | 0 | 4.70 | 3,418.06 |
 
 ### Did restoring physical weights recover independent decisions?
 
@@ -24199,6 +24325,212 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | year | budget24-alone | 11.09 | 3,418.06 |
 | year | budget24-joint | 16.20 | 3,418.06 |
 
+### Did boundary alignment help with 24 groups per layer on average?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | aligned24-alone | intact | All searches | 192 | 29 | 8 | 2 | 23 | 47 | 8 | 39 | 2 | 4 |
+| direct | aligned24-alone | intact | All readings | 48 | 36 | 25 | 3 | 14 | 33 | 23 | 10 | 3 | 8 |
+| direct | aligned24-alone | during | All searches | 192 | 105 | 8 | 0 | 97 | 47 | 8 | 39 | 0 | 29 |
+| direct | aligned24-alone | during | All readings | 48 | 37 | 25 | 5 | 17 | 33 | 23 | 10 | 5 | 9 |
+| direct | aligned24-alone | shield | All searches | 192 | 54 | 8 | 4 | 50 | 47 | 8 | 39 | 4 | 14 |
+| direct | aligned24-alone | shield | All readings | 48 | 27 | 25 | 13 | 15 | 33 | 23 | 10 | 13 | 9 |
+| direct | aligned24-alone | slice | All searches | 192 | 6 | 8 | 6 | 4 | 47 | 8 | 39 | 6 | 0 |
+| direct | aligned24-alone | slice | All readings | 48 | 15 | 25 | 18 | 8 | 33 | 23 | 10 | 17 | 3 |
+| direct | aligned24-alone | budget24-alone | All searches | 192 | 0 | 8 | 8 | 0 | 47 | 8 | 39 | 8 | 0 |
+| direct | aligned24-alone | budget24-alone | All readings | 48 | 18 | 25 | 9 | 2 | 33 | 23 | 10 | 8 | 1 |
+| direct | aligned24-joint | intact | All searches | 192 | 29 | 9 | 4 | 24 | 47 | 7 | 40 | 3 | 6 |
+| direct | aligned24-joint | intact | All readings | 48 | 36 | 23 | 2 | 15 | 33 | 20 | 13 | 1 | 9 |
+| direct | aligned24-joint | during | All searches | 192 | 105 | 9 | 0 | 96 | 47 | 7 | 40 | 0 | 30 |
+| direct | aligned24-joint | during | All readings | 48 | 37 | 23 | 5 | 19 | 33 | 20 | 13 | 4 | 11 |
+| direct | aligned24-joint | shield | All searches | 192 | 54 | 9 | 4 | 49 | 47 | 7 | 40 | 4 | 15 |
+| direct | aligned24-joint | shield | All readings | 48 | 27 | 23 | 9 | 13 | 33 | 20 | 13 | 8 | 7 |
+| direct | aligned24-joint | slice | All searches | 192 | 6 | 9 | 8 | 5 | 47 | 7 | 40 | 7 | 2 |
+| direct | aligned24-joint | slice | All readings | 48 | 15 | 23 | 18 | 10 | 33 | 20 | 13 | 16 | 5 |
+| direct | aligned24-joint | aligned24-alone | All searches | 192 | 8 | 9 | 5 | 4 | 47 | 7 | 40 | 3 | 4 |
+| direct | aligned24-joint | aligned24-alone | All readings | 48 | 25 | 23 | 5 | 7 | 33 | 20 | 13 | 4 | 7 |
+| direct | aligned24-joint | budget24-joint | All searches | 192 | 9 | 9 | 0 | 0 | 47 | 7 | 40 | 0 | 0 |
+| direct | aligned24-joint | budget24-joint | All readings | 48 | 23 | 23 | 0 | 0 | 33 | 20 | 13 | 0 | 0 |
+| year | aligned24-alone | intact | Both Search | 120 | 24 | 0 | 0 | 24 | 45 | 0 | 45 | 0 | 15 |
+| year | aligned24-alone | intact | Both Read | 24 | 11 | 12 | 4 | 3 | 18 | 12 | 6 | 4 | 3 |
+| year | aligned24-alone | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | aligned24-alone | during | Both Search | 120 | 58 | 0 | 0 | 58 | 45 | 0 | 45 | 0 | 30 |
+| year | aligned24-alone | during | Both Read | 24 | 13 | 12 | 4 | 5 | 18 | 12 | 6 | 4 | 5 |
+| year | aligned24-alone | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | aligned24-alone | shield | Both Search | 120 | 27 | 0 | 0 | 27 | 45 | 0 | 45 | 0 | 10 |
+| year | aligned24-alone | shield | Both Read | 24 | 10 | 12 | 8 | 6 | 18 | 12 | 6 | 8 | 2 |
+| year | aligned24-alone | shield | Both Paired search | 60 | 5 | 0 | 0 | 5 | 14 | 0 | 14 | 0 | 0 |
+| year | aligned24-alone | slice | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | aligned24-alone | slice | Both Read | 24 | 5 | 12 | 11 | 4 | 18 | 12 | 6 | 11 | 1 |
+| year | aligned24-alone | slice | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | aligned24-alone | budget24-alone | Both Search | 120 | 0 | 0 | 0 | 0 | 45 | 0 | 45 | 0 | 0 |
+| year | aligned24-alone | budget24-alone | Both Read | 24 | 8 | 12 | 5 | 1 | 18 | 12 | 6 | 5 | 1 |
+| year | aligned24-alone | budget24-alone | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | aligned24-joint | intact | Both Search | 120 | 24 | 4 | 1 | 21 | 45 | 4 | 41 | 1 | 12 |
+| year | aligned24-joint | intact | Both Read | 24 | 11 | 8 | 5 | 8 | 18 | 8 | 10 | 5 | 8 |
+| year | aligned24-joint | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | aligned24-joint | during | Both Search | 120 | 58 | 4 | 0 | 54 | 45 | 4 | 41 | 0 | 26 |
+| year | aligned24-joint | during | Both Read | 24 | 13 | 8 | 1 | 6 | 18 | 8 | 10 | 1 | 6 |
+| year | aligned24-joint | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | aligned24-joint | shield | Both Search | 120 | 27 | 4 | 2 | 25 | 45 | 4 | 41 | 2 | 8 |
+| year | aligned24-joint | shield | Both Read | 24 | 10 | 8 | 6 | 8 | 18 | 8 | 10 | 6 | 4 |
+| year | aligned24-joint | shield | Both Paired search | 60 | 5 | 0 | 0 | 5 | 14 | 0 | 14 | 0 | 0 |
+| year | aligned24-joint | slice | Both Search | 120 | 0 | 4 | 4 | 0 | 45 | 4 | 41 | 4 | 0 |
+| year | aligned24-joint | slice | Both Read | 24 | 5 | 8 | 8 | 5 | 18 | 8 | 10 | 8 | 2 |
+| year | aligned24-joint | slice | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | aligned24-joint | aligned24-alone | Both Search | 120 | 0 | 4 | 4 | 0 | 45 | 4 | 41 | 4 | 0 |
+| year | aligned24-joint | aligned24-alone | Both Read | 24 | 12 | 8 | 2 | 6 | 18 | 8 | 10 | 2 | 6 |
+| year | aligned24-joint | aligned24-alone | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | aligned24-joint | budget24-joint | Both Search | 120 | 4 | 4 | 0 | 0 | 45 | 4 | 41 | 0 | 0 |
+| year | aligned24-joint | budget24-joint | Both Read | 24 | 8 | 8 | 0 | 0 | 18 | 8 | 10 | 0 | 0 |
+| year | aligned24-joint | budget24-joint | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | aligned24-alone | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | aligned24-alone | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | aligned24-alone | Web | 48 | 29 | 8 | 2 | 23 | 0 | 19 | 0 | 0 | 0 | 2 | 2 |
+| direct | aligned24-alone | Read | 48 | 36 | 25 | 3 | 14 | 0 | 0 | 0 | 0 | 0 | 9 | 5 |
+| direct | aligned24-joint | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | aligned24-joint | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | aligned24-joint | Web | 48 | 29 | 9 | 4 | 24 | 0 | 16 | 0 | 0 | 0 | 8 | 0 |
+| direct | aligned24-joint | Read | 48 | 36 | 23 | 2 | 15 | 0 | 0 | 0 | 1 | 3 | 8 | 3 |
+| year | aligned24-alone | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | aligned24-alone | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | aligned24-alone | Web | 96 | 57 | 5 | 0 | 52 | 0 | 49 | 0 | 0 | 0 | 2 | 1 |
+| year | aligned24-alone | Read | 48 | 34 | 29 | 6 | 11 | 0 | 0 | 0 | 0 | 0 | 9 | 2 |
+| year | aligned24-joint | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | aligned24-joint | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | aligned24-joint | Web | 96 | 57 | 17 | 6 | 46 | 0 | 34 | 0 | 0 | 0 | 12 | 0 |
+| year | aligned24-joint | Read | 48 | 34 | 21 | 7 | 20 | 0 | 0 | 0 | 3 | 3 | 11 | 3 |
+
+The table below counts individual tool decisions against During. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | During | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | aligned24-alone | Database then web | 96 | 61 | 0 | 0 | 61 | 0 | 61 | 0 | 0 | 0 | 0 | 0 |
+| direct | aligned24-alone | Database | 48 | 21 | 0 | 0 | 21 | 0 | 21 | 0 | 0 | 0 | 0 | 0 |
+| direct | aligned24-alone | Web | 48 | 23 | 8 | 0 | 15 | 0 | 11 | 0 | 0 | 0 | 2 | 2 |
+| direct | aligned24-alone | Read | 48 | 37 | 25 | 5 | 17 | 0 | 0 | 0 | 0 | 0 | 12 | 5 |
+| direct | aligned24-joint | Database then web | 96 | 61 | 0 | 0 | 61 | 0 | 61 | 0 | 0 | 0 | 0 | 0 |
+| direct | aligned24-joint | Database | 48 | 21 | 0 | 0 | 21 | 0 | 21 | 0 | 0 | 0 | 0 | 0 |
+| direct | aligned24-joint | Web | 48 | 23 | 9 | 0 | 14 | 0 | 5 | 0 | 0 | 0 | 9 | 0 |
+| direct | aligned24-joint | Read | 48 | 37 | 23 | 5 | 19 | 0 | 0 | 0 | 2 | 3 | 11 | 3 |
+| year | aligned24-alone | Database then web | 96 | 78 | 0 | 0 | 78 | 0 | 78 | 0 | 0 | 0 | 0 | 0 |
+| year | aligned24-alone | Database | 48 | 24 | 0 | 0 | 24 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| year | aligned24-alone | Web | 96 | 45 | 5 | 0 | 40 | 0 | 37 | 0 | 0 | 0 | 2 | 1 |
+| year | aligned24-alone | Read | 48 | 36 | 29 | 5 | 12 | 0 | 0 | 0 | 0 | 0 | 9 | 3 |
+| year | aligned24-joint | Database then web | 96 | 78 | 0 | 0 | 78 | 0 | 78 | 0 | 0 | 0 | 0 | 0 |
+| year | aligned24-joint | Database | 48 | 24 | 0 | 0 | 24 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| year | aligned24-joint | Web | 96 | 45 | 17 | 1 | 29 | 0 | 15 | 0 | 0 | 0 | 14 | 0 |
+| year | aligned24-joint | Read | 48 | 36 | 21 | 3 | 18 | 0 | 0 | 0 | 3 | 3 | 10 | 2 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | aligned24-alone | intact | All searches | All | 2 | 23 | 0 | 8 | 16 | 0.0078125 |
+| direct | aligned24-alone | intact | All searches | Teacher | 2 | 4 | 1 | 2 | 21 | 0.75 |
+| direct | aligned24-alone | intact | All readings | All | 3 | 14 | 2 | 11 | 11 | 0.0168457 |
+| direct | aligned24-alone | intact | All readings | Teacher | 3 | 8 | 2 | 7 | 15 | 0.179688 |
+| direct | aligned24-alone | during | All searches | All | 0 | 97 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | aligned24-alone | during | All searches | Teacher | 0 | 29 | 0 | 14 | 10 | 0.00012207 |
+| direct | aligned24-alone | during | All readings | All | 5 | 17 | 4 | 12 | 8 | 0.0340576 |
+| direct | aligned24-alone | during | All readings | Teacher | 5 | 9 | 4 | 8 | 12 | 0.387695 |
+| direct | aligned24-alone | shield | All searches | All | 4 | 50 | 0 | 19 | 5 | 3.8147e-06 |
+| direct | aligned24-alone | shield | All searches | Teacher | 4 | 14 | 4 | 11 | 9 | 0.0631104 |
+| direct | aligned24-alone | shield | All readings | All | 13 | 15 | 7 | 6 | 11 | 0.835205 |
+| direct | aligned24-alone | shield | All readings | Teacher | 13 | 9 | 8 | 4 | 12 | 0.387695 |
+| direct | aligned24-alone | slice | All searches | All | 6 | 4 | 4 | 3 | 17 | 0.8125 |
+| direct | aligned24-alone | slice | All searches | Teacher | 6 | 0 | 4 | 0 | 20 | 0.125 |
+| direct | aligned24-alone | slice | All readings | All | 18 | 8 | 12 | 2 | 10 | 0.0129395 |
+| direct | aligned24-alone | slice | All readings | Teacher | 17 | 3 | 14 | 0 | 10 | 0.00012207 |
+| direct | aligned24-alone | budget24-alone | All searches | All | 8 | 0 | 4 | 0 | 20 | 0.125 |
+| direct | aligned24-alone | budget24-alone | All searches | Teacher | 8 | 0 | 4 | 0 | 20 | 0.125 |
+| direct | aligned24-alone | budget24-alone | All readings | All | 9 | 2 | 8 | 2 | 14 | 0.0917969 |
+| direct | aligned24-alone | budget24-alone | All readings | Teacher | 8 | 1 | 7 | 1 | 16 | 0.0625 |
+| direct | aligned24-joint | intact | All searches | All | 4 | 24 | 1 | 9 | 14 | 0.0078125 |
+| direct | aligned24-joint | intact | All searches | Teacher | 3 | 6 | 1 | 4 | 19 | 0.375 |
+| direct | aligned24-joint | intact | All readings | All | 2 | 15 | 1 | 10 | 13 | 0.0078125 |
+| direct | aligned24-joint | intact | All readings | Teacher | 1 | 9 | 1 | 7 | 16 | 0.0546875 |
+| direct | aligned24-joint | during | All searches | All | 0 | 96 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | aligned24-joint | during | All searches | Teacher | 0 | 30 | 0 | 16 | 8 | 3.05176e-05 |
+| direct | aligned24-joint | during | All readings | All | 5 | 19 | 4 | 14 | 6 | 0.0145035 |
+| direct | aligned24-joint | during | All readings | Teacher | 4 | 11 | 3 | 8 | 13 | 0.146484 |
+| direct | aligned24-joint | shield | All searches | All | 4 | 49 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | aligned24-joint | shield | All searches | Teacher | 4 | 15 | 0 | 8 | 16 | 0.0078125 |
+| direct | aligned24-joint | shield | All readings | All | 9 | 13 | 5 | 8 | 11 | 0.460205 |
+| direct | aligned24-joint | shield | All readings | Teacher | 8 | 7 | 4 | 3 | 17 | 1 |
+| direct | aligned24-joint | slice | All searches | All | 8 | 5 | 4 | 1 | 19 | 0.375 |
+| direct | aligned24-joint | slice | All searches | Teacher | 7 | 2 | 5 | 0 | 19 | 0.0625 |
+| direct | aligned24-joint | slice | All readings | All | 18 | 10 | 9 | 1 | 14 | 0.0214844 |
+| direct | aligned24-joint | slice | All readings | Teacher | 16 | 5 | 12 | 1 | 11 | 0.00341797 |
+| direct | aligned24-joint | aligned24-alone | All searches | All | 5 | 4 | 5 | 4 | 15 | 1 |
+| direct | aligned24-joint | aligned24-alone | All searches | Teacher | 3 | 4 | 3 | 4 | 17 | 1 |
+| direct | aligned24-joint | aligned24-alone | All readings | All | 5 | 7 | 4 | 5 | 15 | 0.78125 |
+| direct | aligned24-joint | aligned24-alone | All readings | Teacher | 4 | 7 | 3 | 5 | 16 | 0.5625 |
+| direct | aligned24-joint | budget24-joint | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | aligned24-joint | budget24-joint | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | aligned24-joint | budget24-joint | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | aligned24-joint | budget24-joint | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| year | aligned24-alone | intact | Both Search | All | 0 | 24 | 0 | 11 | 1 | 0.000976562 |
+| year | aligned24-alone | intact | Both Search | Teacher | 0 | 15 | 0 | 8 | 4 | 0.0078125 |
+| year | aligned24-alone | intact | Both Read | All | 4 | 3 | 3 | 2 | 7 | 1 |
+| year | aligned24-alone | intact | Both Read | Teacher | 4 | 3 | 3 | 2 | 7 | 1 |
+| year | aligned24-alone | during | Both Search | All | 0 | 58 | 0 | 12 | 0 | 0.000488281 |
+| year | aligned24-alone | during | Both Search | Teacher | 0 | 30 | 0 | 11 | 1 | 0.000976562 |
+| year | aligned24-alone | during | Both Read | All | 4 | 5 | 4 | 4 | 4 | 1 |
+| year | aligned24-alone | during | Both Read | Teacher | 4 | 5 | 4 | 4 | 4 | 1 |
+| year | aligned24-alone | shield | Both Search | All | 0 | 27 | 0 | 12 | 0 | 0.000488281 |
+| year | aligned24-alone | shield | Both Search | Teacher | 0 | 10 | 0 | 9 | 3 | 0.00390625 |
+| year | aligned24-alone | shield | Both Read | All | 8 | 6 | 4 | 3 | 5 | 0.765625 |
+| year | aligned24-alone | shield | Both Read | Teacher | 8 | 2 | 6 | 1 | 5 | 0.109375 |
+| year | aligned24-alone | slice | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | aligned24-alone | slice | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | aligned24-alone | slice | Both Read | All | 11 | 4 | 7 | 1 | 4 | 0.0625 |
+| year | aligned24-alone | slice | Both Read | Teacher | 11 | 1 | 9 | 0 | 3 | 0.00390625 |
+| year | aligned24-alone | budget24-alone | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | aligned24-alone | budget24-alone | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | aligned24-alone | budget24-alone | Both Read | All | 5 | 1 | 3 | 0 | 9 | 0.25 |
+| year | aligned24-alone | budget24-alone | Both Read | Teacher | 5 | 1 | 3 | 0 | 9 | 0.25 |
+| year | aligned24-joint | intact | Both Search | All | 1 | 21 | 0 | 11 | 1 | 0.000976562 |
+| year | aligned24-joint | intact | Both Search | Teacher | 1 | 12 | 0 | 7 | 5 | 0.015625 |
+| year | aligned24-joint | intact | Both Read | All | 5 | 8 | 1 | 4 | 7 | 0.375 |
+| year | aligned24-joint | intact | Both Read | Teacher | 5 | 8 | 1 | 4 | 7 | 0.375 |
+| year | aligned24-joint | during | Both Search | All | 0 | 54 | 0 | 12 | 0 | 0.000488281 |
+| year | aligned24-joint | during | Both Search | Teacher | 0 | 26 | 0 | 11 | 1 | 0.000976562 |
+| year | aligned24-joint | during | Both Read | All | 1 | 6 | 1 | 5 | 6 | 0.1875 |
+| year | aligned24-joint | during | Both Read | Teacher | 1 | 6 | 1 | 5 | 6 | 0.1875 |
+| year | aligned24-joint | shield | Both Search | All | 2 | 25 | 0 | 12 | 0 | 0.000488281 |
+| year | aligned24-joint | shield | Both Search | Teacher | 2 | 8 | 0 | 6 | 6 | 0.03125 |
+| year | aligned24-joint | shield | Both Read | All | 6 | 8 | 2 | 4 | 6 | 0.6875 |
+| year | aligned24-joint | shield | Both Read | Teacher | 6 | 4 | 3 | 1 | 8 | 0.625 |
+| year | aligned24-joint | slice | Both Search | All | 4 | 0 | 4 | 0 | 8 | 0.125 |
+| year | aligned24-joint | slice | Both Search | Teacher | 4 | 0 | 4 | 0 | 8 | 0.125 |
+| year | aligned24-joint | slice | Both Read | All | 8 | 5 | 5 | 2 | 5 | 0.453125 |
+| year | aligned24-joint | slice | Both Read | Teacher | 8 | 2 | 6 | 0 | 6 | 0.03125 |
+| year | aligned24-joint | aligned24-alone | Both Search | All | 4 | 0 | 4 | 0 | 8 | 0.125 |
+| year | aligned24-joint | aligned24-alone | Both Search | Teacher | 4 | 0 | 4 | 0 | 8 | 0.125 |
+| year | aligned24-joint | aligned24-alone | Both Read | All | 2 | 6 | 2 | 6 | 4 | 0.289062 |
+| year | aligned24-joint | aligned24-alone | Both Read | Teacher | 2 | 6 | 2 | 6 | 4 | 0.289062 |
+| year | aligned24-joint | budget24-joint | Both Search | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | aligned24-joint | budget24-joint | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | aligned24-joint | budget24-joint | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | aligned24-joint | budget24-joint | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | aligned24-alone | 10.09 | 3,418.06 |
+| direct | aligned24-joint | 13.76 | 3,418.06 |
+| year | aligned24-alone | 11.64 | 3,418.06 |
+| year | aligned24-joint | 16.08 | 3,418.06 |
+
 ### How much did the answer boundary change the score?
 
 The [boundary check](ACTIVATIONS.md#does-the-answer-boundary-hide-correct-use-of-supplied-work) replays eight questions per row with the same supplied work in the deployment engine. Close ends only the work field. Reserved appends the two additional controller tokens. Exact requires every target token through stop. Text requires a finished reply equal to the target after stripping outer whitespace. Unfinished means no stop. Gains and losses compare text successes. The diagnostic gives prior work that can contain the answer.
@@ -24237,6 +24569,29 @@ The [boundary check](ACTIVATIONS.md#does-the-answer-boundary-hide-correct-use-of
 | budget24-joint | check | riddle | 3 | 3 | 0 | 4 | 4 | 0 | 1 | 0 |
 | budget24-joint | check | arithmetic | 0 | 8 | 0 | 8 | 8 | 0 | 0 | 0 |
 | budget24-joint | check | ordering | 0 | 4 | 1 | 8 | 8 | 0 | 4 | 0 |
+
+### What replaced the first database call?
+
+Each row covers 144 cases requiring the database first, with 24 tokens per action. Direct combines two catalogs. Year counts two wordings of the same questions separately. The first six counts partition the opening replies. Wrong key means a valid database request for a different card. Web counts any archive request. Answer means an immediate verdict. Invalid and Cutoff distinguish rejected output from hitting the reply limit. Solved requires the complete sequence and the correct supported decision.
+
+| Panel | File | Right call | Wrong key | Web | Answer | Invalid | Cutoff | Solved |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | teacher | 60 | 0 | 0 | 2 | 82 | 0 | 29 |
+| direct | during | 126 | 0 | 17 | 1 | 0 | 0 | 82 |
+| direct | slice | 0 | 0 | 47 | 97 | 0 | 0 | 0 |
+| direct | shield | 89 | 0 | 52 | 3 | 0 | 0 | 34 |
+| direct | budget24-alone | 0 | 0 | 4 | 51 | 89 | 0 | 0 |
+| direct | budget24-joint | 0 | 0 | 47 | 84 | 13 | 0 | 0 |
+| direct | aligned24-alone | 0 | 0 | 22 | 120 | 2 | 0 | 0 |
+| direct | aligned24-joint | 0 | 0 | 47 | 84 | 13 | 0 | 0 |
+| year | teacher | 114 | 0 | 0 | 3 | 27 | 0 | 58 |
+| year | during | 138 | 0 | 6 | 0 | 0 | 0 | 102 |
+| year | slice | 0 | 0 | 44 | 100 | 0 | 0 | 0 |
+| year | shield | 83 | 0 | 52 | 9 | 0 | 0 | 20 |
+| year | budget24-alone | 0 | 0 | 3 | 71 | 70 | 0 | 0 |
+| year | budget24-joint | 0 | 0 | 59 | 78 | 7 | 0 | 0 |
+| year | aligned24-alone | 0 | 0 | 24 | 114 | 6 | 0 | 0 |
+| year | aligned24-joint | 0 | 0 | 59 | 78 | 7 | 0 | 0 |
 
 ### What changes the opening tool request?
 

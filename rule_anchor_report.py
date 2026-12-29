@@ -670,6 +670,7 @@ def intact():
         + [line for s in trial.budget.STUDIES for line in behavior(s, s.reset)]
         + rule_budget_boundary.report()
         + rule_budget_panel.report()
+        + rule_narrow_report.openings()
         + rule_narrow_report.outcomes()
         + rule_anchor_flip.summary()
         + rule_anchor_flip.report()

@@ -1,5 +1,7 @@
 """Replay matched tool decisions and summarize interventions without private records."""
 
+from collections import Counter
+
 import rule_anchor_errors as errors
 import rule_anchor_trial as trial
 from followups import row
@@ -65,6 +67,60 @@ def comparisons(qs, rows, book, cat):
         "Given card": compare("card", "mismatch", False),
         "Add card": compare("neither", "card", True),
     }
+
+
+def database_calls(inputs, doc):
+    """Partition the first action on trials requiring a database lookup."""
+    counts = Counter()
+    for label, (qs, book, cat) in zip(("first", "second"), inputs, strict=True):
+        seen = set()
+        for q, rec in zip(qs, doc[label]["rows"], strict=True):
+            if q["uid"] != rec["uid"] or q["uid"] in seen:
+                raise ValueError("Unmatched database trial")
+            seen.add(q["uid"])
+            if errors.e.NEEDS[q["need"]][:1] != ("facts",):
+                continue
+            actions = rec["actions"]
+            score = errors.e.score(q, actions, cat, 24, book)
+            kind = actions[0][0]
+            counts["correct" if score["first"] else kind] += 1
+            counts["solved"] += score["minimal"]
+    return [
+        counts[k]
+        for k in ("correct", "facts", "web", "answer", "invalid", "cutoff", "solved")
+    ]
+
+
+def openings():
+    lines = []
+    for panel in trial.live.PANELS:
+        done = [a for a in trial.budget.ARMS if trial.marker(a, panel).is_file()]
+        if not done:
+            continue
+        inputs = errors.panels(panel)
+        for name in ("teacher", "during", "slice", "shield", *done):
+            # The preceding deployment comparisons validate each student record.
+            doc = (
+                teacher(panel)
+                if name == "teacher"
+                else read(trial.marker(name, panel))["data"]
+            )
+            counts = database_calls(inputs, doc)
+            if sum(counts[:-1]) != 144 or counts[-1] > counts[0]:
+                raise ValueError("Incomplete database breakdown")
+            lines.append(row(panel, name, *counts))
+    if not lines:
+        return []
+    return [
+        "### What replaced the first database call?",
+        "",
+        "Each row covers 144 cases requiring the database first, with 24 tokens per action. Direct combines two catalogs. Year counts two wordings of the same questions separately. The first six counts partition the opening replies. Wrong key means a valid database request for a different card. Web counts any archive request. Answer means an immediate verdict. Invalid and Cutoff distinguish rejected output from hitting the reply limit. Solved requires the complete sequence and the correct supported decision.",
+        "",
+        "| Panel | File | Right call | Wrong key | Web | Answer | Invalid | Cutoff | Solved |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *lines,
+        "",
+    ]
 
 
 def outcomes():

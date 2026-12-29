@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-In the [2.69B allocation study](INQUIRY.md#can-small-losses-predict-the-damage-from-a-large-cut), twelve of fourteen lost responses had survived every individual cut. Choosing cuts together improved a second internal score but hurt unaided multiplication. At the same 1.57 GB, the joint and isolated rankings solved eight and fourteen pairs respectively. The wider student solved 30 and the 120B teacher solved 32. Both cuts [lost most or all searches](INQUIRY.md#which-decisions-did-the-large-cut-break). A [scoring error](INQUIRY.md#did-the-allocation-rule-miss-correct-answers) also hid 32 correct answers in the internal tests.
+In the [2.69B allocation study](INQUIRY.md#can-small-losses-predict-the-damage-from-a-large-cut), twelve of fourteen lost responses had survived every individual cut. [Correcting the scoring error](INQUIRY.md#what-changed-after-correcting-the-score) changed two layer pairs in one file. It recovered eight web searches but reduced unaided multiplication from fourteen to eight pairs out of 32. The wider student solved 30 and the 120B teacher solved 32. The corrected file still made zero correct opening database requests in 144 cases.
 
 The [four-layer arithmetic repair](INQUIRY.md#what-did-the-arithmetic-repair-cost-in-tool-use) raised multiplication from 12 to 16 of 32 pairs. Staying under 1.60 GB cut searches from 54 to 22 of 192. Allowing the file to grow to 1.64 GB recovered the total to 55, but lost 19 of Shield's original successes. The 120B teacher solved all 32 multiplication pairs.
 
@@ -7955,6 +7955,26 @@ The same change had different effects by skill on the smaller files. Each cell b
 The controller brought all four files to the same ceiling on arithmetic and ordering. It worsened logic and riddles on all three smaller files. This is why the repeat changes the arithmetic and ordering boundary only. At the ceiling those two tasks cannot distinguish how well a model can construct the missing work itself.
 
 This identifies an error in how we counted successes to protect. It cannot explain by itself why the files failed in independent generation. The original files and scores remain available. The [corrected comparison](ACTIVATIONS.md#does-aligning-the-work-boundary-change-the-physical-cuts) repeats both rankings with the original candidate weights and changes only the boundary on arithmetic and ordering. The independent tests remain unchanged.
+
+### What changed after correcting the score?
+
+**More valid replies still left the database unused.** The [corrected scoring rule](ACTIVATIONS.md#does-aligning-the-work-boundary-change-the-physical-cuts) changed the isolated allocation in layers 6 and 9 and in layers 16 and 19. The new file had the same 2.69B parameters and occupied the same 1.57 GB as the original. The joint ranking produced identical base and adapter files to its first run. Its repeat serves as a reproducibility check.
+
+| File | Unaided product pairs /32 | Searches /192 | Readings /48 | Correct first database request /144 |
+|---|---:|---:|---:|---:|
+| During | 30 | 105 | 37 | 126 |
+| Isolated, original | 14 | 0 | 18 | 0 |
+| Isolated, corrected | 8 | 8 | 25 | 0 |
+| Joint, original | 8 | 9 | 23 | 0 |
+| Joint, corrected | 8 | 9 | 23 | 0 |
+
+All 192 multiplication replies and all 528 tool and reading histories matched exactly between the two joint runs. These counts include the earlier multiplication examples and both years of tool decisions.
+
+On the 144 direct cases requiring a database request, invalid opening replies fell from 89 to two. Premature verdicts rose from 51 to 120. The other 22 replies went straight to the archive. All eight completed searches came from the separate 48 cases that required only the archive. The [first action counts](reports/cognition.md#what-replaced-the-first-database-call) separate these behaviors from requesting the wrong card. Actions had a 24-token limit.
+
+The [other year](reports/cognition.md#did-boundary-alignment-help-with-24-groups-per-layer-on-average) showed the same pattern. Across both wordings of the database cases the revised isolated file opened with 114 immediate answers, 24 archive requests and six invalid replies. It completed zero of 120 searches under both wordings. During completed 58.
+
+On the internal check, the revised isolated file matched six of eight product responses, up from four. In independent generation it gained two pairs and lost eight against the original. It lost 22 of the wider student's 30 successes and gained none. The 120B teacher passed all 32. These are repeated diagnostics. The new score remains a poor guide to which weights preserve independent performance on this sample.
 
 ### Why did an irrelevant measurement help?
 

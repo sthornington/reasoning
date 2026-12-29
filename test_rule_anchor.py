@@ -7,6 +7,36 @@ import rule_anchor_trial as t
 
 
 class Anchors(TestCase):
+    def test_database_openings_keep_wrong_key_and_early_answer_separate(self):
+        from rule_narrow_report import database_calls
+
+        actions = [
+            ("facts", "right"),
+            ("facts", "wrong"),
+            ("web", "w"),
+            ("answer", "a"),
+            ("invalid", ""),
+            ("cutoff", ""),
+            ("web", "w"),
+            ("facts", "right"),
+        ]
+        qs = [
+            {"uid": i, "need": need}
+            for i, need in enumerate(["both", *["catalog"] * 5, "web", "read"])
+        ]
+        rows = [{"uid": i, "actions": [a]} for i, a in enumerate(actions)]
+        data = {"first": {"rows": rows[:3]}, "second": {"rows": rows[3:]}}
+        inputs = [(qs[:3], None, None), (qs[3:], None, None)]
+
+        def score(q, *_):
+            return {"first": q["uid"] == 0, "minimal": False}
+
+        with patch("rule_anchor_errors.e.score", side_effect=score) as checked:
+            self.assertEqual(database_calls(inputs, data), [1, 1, 1, 1, 1, 1, 0])
+            self.assertEqual(checked.call_count, 6)
+            rows[1]["uid"] = 0
+            self.assertRaises(ValueError, database_calls, inputs, data)
+
     def test_different_phrasings_share_a_topic(self):
         import rule_joint_report
 
