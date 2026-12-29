@@ -45,6 +45,7 @@ def sequence_jobs():
     import rule_joint_year as year
     import rule_letter_roles
     import rule_local_fidelity
+    import rule_margin_trace
     import rule_product_alone
     import rule_product_digits
     import rule_recover_fit as repair
@@ -298,6 +299,7 @@ def sequence_jobs():
                             # Check the 91 first-call timeouts on the wider student.
                             yield rule_transfer_stop.job("during", "reserve")
                             yield rule_transfer_fork.job()
+                            yield rule_margin_trace.job()
                             yield from rule_letter_roles.jobs()
                             yield calc.job()
                             yield from rule_product_alone.jobs(calc.ARMS)

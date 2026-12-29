@@ -29971,6 +29971,33 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | direct | slope-random | facts | 144 | 92 | 0 | 0 | 92 | 0 | 45 | 60 | 0 | 60 |
 | direct | slope-random | web | 48 | 22 | 0 | 0 | 22 | 0 | 17 | 23 | 0 | 23 |
 
+### Do local predictions add up after removing weights across the model?
+
+For each exported layout we sum the whole-prefix derivatives of all 78 removed groups at the starting weights. We then measure the change in the weakest correct-token margin with correct preceding tokens supplied. The [decomposition](ACTIVATIONS.md#why-did-the-sum-of-layer-predictions-miss-the-damage) uses logits and gives equal weight to each of the 220 responses. Several come from the same question. These are diagnostic responses, separate from autonomous completions.
+
+Predicted and observed are signed mean changes. The last three columns show mean absolute errors. Zero predicts no change. Full compares the estimate to the new weakest margin. Fixed compares it to the gap at the original position against the original rival. All layouts used the Selection responses for calibration or comparison. Check gradients are for diagnosis after fixing all masks.
+
+| Split | Layout | Predicted | Observed | Zero error | Full error | Fixed error |
+|---|---|---:|---:|---:|---:|---:|
+| selection | slope-path | -0.1003 | -1.3148 | 1.6341 | 1.8372 | – |
+| selection | slope-point | -0.6194 | -1.7134 | 2.2230 | 2.1950 | – |
+| selection | slope-random | -0.2990 | -6.7121 | 6.8166 | 6.9223 | – |
+
+The paired tool test can reach zero while individual actions still work. Actions include intermediate requests, verdicts and supplied readings. Each search requires every action through the verdict for one evidence condition, excluding reading controls. Correct preceding tokens and tool histories are supplied. Kept, gained and lost compare the same cases with Half High. Independent deployment uses real generated histories.
+
+| Split | Layout | Actions /156 | Kept | Gained | Lost | Searches /60 | Kept | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| selection | half-high | 107 | 107 | 0 | 0 | 21 | 21 | 0 | 0 |
+| selection | slope-path | 73 | 69 | 4 | 38 | 5 | 4 | 1 | 17 |
+| selection | slope-point | 50 | 43 | 7 | 64 | 0 | 0 | 0 | 21 |
+| selection | slope-random | 0 | 0 | 0 | 107 | 0 | 0 | 0 | 21 |
+| check | half-high | 109 | 109 | 0 | 0 | 22 | 22 | 0 | 0 |
+| check | slope-path | 83 | 76 | 7 | 33 | 11 | 8 | 3 | 14 |
+| check | slope-point | 56 | 47 | 9 | 62 | 1 | 0 | 1 | 22 |
+| check | slope-random | 0 | 0 | 0 | 109 | 0 | 0 | 0 | 22 |
+
+The fixed comparisons, Check derivatives and individual restoration tests are pending.
+
 ### Which width combinations did the individual interventions predict?
 
 The [two-endpoint study](ACTIVATIONS.md#can-single-layer-interventions-reconcile-the-arithmetic-and-search-results) changes the output of one feed-forward layer at a time. The other projection receives the same input. The first product and first missing-card batches also check each activation against a direct change of weights.

@@ -715,6 +715,7 @@ def intact():
     import rule_local_fidelity
     import rule_local_report
     import rule_local_switch
+    import rule_margin_trace_report
     import rule_narrow_report
     import rule_prefix_report
     import rule_product_alone_report
@@ -808,6 +809,7 @@ def intact():
         + rule_group_slope_report.report()
         + behavior(trial.slope, trial.slope.reset)
         + rule_card_contrast_report.deployment(trial.slope)
+        + rule_margin_trace_report.report()
         + rule_balance_path_report.report()
         + behavior(trial.calc, trial.calc.reset)
         + rule_card_contrast_report.deployment(trial.calc)

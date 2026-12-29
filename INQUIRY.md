@@ -8597,7 +8597,11 @@ Each guided file gained one multiplication pair over Half High. Path lost eight 
 
 The [independent tool comparison](reports/cognition.md#did-cutting-three-more-groups-per-layer-preserve-independent-decisions) identified a failure on the very first request. Half High chose the right archive and argument in 22 of 48 searches that needed the archive first. Seventeen led to complete successes. All three smaller files lost all 22 openings. When the database came first, correct openings fell from 92 of 144 to eleven for Path, 48 for Point and zero for Random.
 
+In the [individual action audit](reports/cognition.md#do-local-predictions-add-up-after-removing-weights-across-the-model), Half High made 109 of 156 tool decisions correctly on Check. Path kept 76 of those decisions and gained seven, while Point kept 47 and gained nine. Of the 22 searches where every required action was correct in Half High, Path kept eight and Point kept none. These internal measurements supply correct earlier actions.
+
 Half High already scored zero complete tool pairs on the internal check. That check could not tell us whether we were about to lose a working search procedure. The 120B teacher solved 188 searches at its longer allowance. Its 47 short successes are a limited comparison.
+
+The local prediction broke down when we combined the cuts. On the 220 selection responses, adding the Path estimates predicted a mean drop of 0.10 logits. The measured drop was 1.31. Mean absolute prediction error reached 1.84 logits, worse than predicting no change at 1.63. A [new intervention](ACTIVATIONS.md#why-did-the-sum-of-layer-predictions-miss-the-damage) separates interactions between layers from changes to which token or competing answer determines the outcome.
 
 ### What did reserving time for a tool call change?
 
