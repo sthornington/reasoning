@@ -8652,6 +8652,19 @@ In [independent generation](reports/cognition.md#did-the-four-restorations-prese
 
 Relative to Path, Restore gained 13 searches and lost four. It gained three multiplication pairs and lost one. Isolated removals gained 17 searches and lost three. Random lost all seven previous searches and gained seven different ones. The two identical exports reproduced the same case results. The teacher solved 188 searches at 768 tokens, so the 47 short successes set a limited standard.
 
+**Most of the improvement came from searches needing the archive first.** The 144 cases needing the database first still defeated every 1.62 GB layout on more than 90% of trials. In the [first-action records](reports/cognition.md#what-replaced-the-first-database-call), the common failure was to give an immediate verdict before seeing the missing evidence. The models rarely timed out.
+
+| File | Correct first database request /144 | Immediate verdict /144 | Completed with database first /144 | Completed with archive first /48 |
+|---|---:|---:|---:|---:|
+| During | 126 | 1 | 82 | 23 |
+| Half High | 92 | 16 | 45 | 17 |
+| Path | 11 | 99 | 7 | 0 |
+| Restore and exhaustive search | 11 | 113 | 7 | 9 |
+| Isolated removals | 10 | 97 | 8 | 13 |
+| Random | 3 | 118 | 0 | 7 |
+
+A single score for complete searches obscures this difference. Random solved seven, the same as Path, by switching entirely from one starting tool to the other. The paired distillation trial can check whether the model again requests evidence when it needs it.
+
 The three exchanged layouts used 3,460.58 to 3,460.59 MiB of server buffers. The independent multiplication runs took 4.51 to 4.64 seconds. Search and reading generation took 10.17 to 11.89 seconds, including different numbers of actions. These single runs do not establish a speed advantage.
 
 A [separate distillation experiment](ACTIVATIONS.md#can-the-smaller-file-learn-which-internal-change-goes-with-a-new-answer) keeps every Path cut and trains the existing adapter. It asks whether matching how the wider student's internal state changes between two related problems helps beyond learning the same verified answers. Two controls reverse the target direction or move the training signal to different layers. The exported model needs no wider reference at runtime. A new [rule-induction test](ACTIVATIONS.md#can-the-student-combine-two-incomplete-examples) asks whether the model can combine two ambiguous examples and recognize when a change to one of them matters.
