@@ -218,6 +218,7 @@ def order_followups(early_layouts, trimmed):
     import channel_wide
     import choice_response
     import command_margin
+    import command_replay
     import command_starts
     import compact_lora
     import compact_lora_trial
@@ -338,6 +339,7 @@ def order_followups(early_layouts, trimmed):
     import rule_signed
     import rule_sites
     import rule_split
+    import rule_stage
     import rule_structure
     import rule_subset
     import rule_switch
@@ -1501,6 +1503,10 @@ def order_followups(early_layouts, trimmed):
                                                         )
                                                         yield rule_switch.trial(name)
                                                         yield rule_direct.job(name)
+                                                    yield from command_starts.jobs(
+                                                        command_starts.REPAIRS
+                                                    )
+                                                    yield from command_replay.jobs()
                                                     for name in rule_switch.INVARIANT:
                                                         yield later[name]
                                                     for name in (
@@ -1531,6 +1537,7 @@ def order_followups(early_layouts, trimmed):
                                                         )
                                                     for name in rule_repair.RANKS:
                                                         yield transfer_trials.pop(name)
+                                                    yield rule_stage.job("structure")
                                                     yield rule_signed.job()
                                                     for name in rule_switch.SIGNED:
                                                         yield rule_direct.job(name)
@@ -1559,6 +1566,7 @@ def order_followups(early_layouts, trimmed):
                                                         yield rule_rewrite.job(
                                                             name, 768
                                                         )
+                                                    yield rule_stage.job("rewrite")
                                                 yield from capacity_live.jobs(
                                                     task, capacity_mix.CONTRAST
                                                 )

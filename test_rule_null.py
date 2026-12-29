@@ -80,5 +80,6 @@ class InputProjection(unittest.TestCase):
             self.assertNotIn(k, n.r.TRAINED)
             self.assertEqual(plan.count(n.r.trial(k)), 1)
             jobs = [x for x in plan if x.key.endswith("-" + k)]
-            self.assertEqual(len(jobs), 9)
+            self.assertEqual(len(jobs), 11 if k in (n.FULL, n.HALF) else 10)
+            self.assertIn("command-starts-" + k, {t.key for t in jobs})
             self.assertTrue(all(plan.index(t) > plan.index(job) for t in jobs))

@@ -12482,6 +12482,14 @@ Right and Wrong count valid web calls to the target month or another available m
 | Transferred direction | 144 | 24 | 0 | 7 | 2 | 0 | 0 | 0 | 15 | 0 | 0 |
 | Remeasured reflection | 144 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
 | Transferred reflection | 144 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
+| Calculation repair rank eight | 144 | 23 | 0 | 13 | 4 | 0 | 0 | 0 | 4 | 3 | 0 |
+| Repair reflection rank eight | 144 | 24 | 0 | 17 | 4 | 0 | 0 | 0 | 3 | 0 | 0 |
+| Calculation repair rank four | 144 | 24 | 0 | 16 | 4 | 0 | 0 | 0 | 4 | 0 | 0 |
+| Repair reflection rank four | 144 | 22 | 0 | 16 | 3 | 0 | 0 | 0 | 3 | 2 | 0 |
+| Input projection rank eight | 144 | 23 | 0 | 16 | 4 | 0 | 0 | 0 | 3 | 1 | 0 |
+| Input reflection rank eight | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
+| Input projection rank four | 144 | 24 | 0 | 17 | 4 | 0 | 0 | 0 | 3 | 0 | 0 |
+| Input reflection rank four | 144 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 |
 
 For the rule adapters and their recipient, count responses beginning with the two-token web verb. Joined counts replies consisting solely of WEB immediately followed by a calendar month without a space. Right month counts the subset with the requested argument. These replies remain invalid in all task scores.
 
@@ -12505,6 +12513,27 @@ For the rule adapters and their recipient, count responses beginning with the tw
 | Transferred direction | 24 | 0 | 0 |
 | Remeasured reflection | 15 | 2 | 2 |
 | Transferred reflection | 1 | 0 | 0 |
+| Calculation repair rank eight | 23 | 2 | 2 |
+| Repair reflection rank eight | 24 | 0 | 0 |
+| Calculation repair rank four | 24 | 0 | 0 |
+| Repair reflection rank four | 22 | 0 | 0 |
+| Input projection rank eight | 23 | 0 | 0 |
+| Input reflection rank eight | 0 | 0 | 0 |
+| Input projection rank four | 24 | 0 | 0 |
+| Input reflection rank four | 0 | 0 | 0 |
+
+Of the starting 2.69B student’s 13 completed searches, Lost counts those the edit missed. Invalid counts rejections on the first turn. Matched requires the correct card in the prompt and identical parsed action and length on replay. The last three columns count matched invalid replies that joined the correct month to the verb, appended extra fields after the correct month, or wrote the verb alone. Other errors remain unclassified. No invalid reply earns credit.
+
+| File | Lost /13 | Invalid | Matched | Joined right | Extra after right | Bare |
+|---|---:|---:|---:|---:|---:|---:|
+| Calculation repair rank eight | 4 | 4 | 4 | 1 | 3 | 0 |
+| Repair reflection rank eight | 3 | 3 | 3 | 0 | 3 | 0 |
+| Calculation repair rank four | 3 | 3 | 3 | 0 | 3 | 0 |
+| Repair reflection rank four | 3 | 3 | 3 | 0 | 3 | 0 |
+| Input projection rank eight | 3 | 3 | 3 | 0 | 3 | 0 |
+| Input reflection rank eight | 13 | 1 | 1 | 0 | 0 | 0 |
+| Input projection rank four | 3 | 3 | 3 | 0 | 3 | 0 |
+| Input reflection rank four | 13 | 1 | 1 | 0 | 0 | 0 |
 
 The calculation adapters sometimes write the right command and month, then add more arguments. Right prefix counts valid correct calls plus finished replies whose first two whitespace-separated fields are the correct verb and month. All replies with extra fields remain invalid. A correct prefix cannot establish what the model would have done after receiving a tool result.
 
@@ -12515,6 +12544,30 @@ The calculation adapters sometimes write the right command and month, then add m
 | Transferred direction | 7 | 15 | 13 | 20 |
 | Remeasured reflection | 0 | 0 | 0 | 0 |
 | Transferred reflection | 0 | 0 | 0 | 0 |
+| Calculation repair rank eight | 13 | 4 | 4 | 17 |
+| Repair reflection rank eight | 17 | 3 | 3 | 20 |
+| Calculation repair rank four | 16 | 4 | 4 | 20 |
+| Repair reflection rank four | 16 | 3 | 3 | 19 |
+| Input projection rank eight | 16 | 3 | 3 | 19 |
+| Input reflection rank eight | 0 | 0 | 0 | 0 |
+| Input projection rank four | 17 | 3 | 3 | 20 |
+| Input reflection rank four | 0 | 0 | 0 | 0 |
+
+### Did a valid command lead to a correct decision?
+
+The [continuation test](ACTIVATIONS.md#can-the-model-use-the-evidence-after-a-malformed-first-call) freezes each first reply and runs the remaining turns against the same MCP tools. Strict uses the original parser. Drift counts search outcomes that changed on strict replay. Changed includes all modified first calls. Solved counts modified calls followed by a complete minimal search and correct decision. Recovered counts cases among those solved that the starting student originally solved and this file lost. Other changes count search outcomes that differed without any parsing change. Final counts all minimal successes after the intervention. This diagnostic leaves the original scores unchanged.
+
+Same counts the starting student’s successful searches preserved in the final run. Read changes counts individual reading outcomes that differed between parsers.
+
+| File | Strict /120 | Drift | Changed /144 | Solved | Recovered | Lost | Other changes | Final /120 | Pairs /60 | Strict read /24 | Final read /24 | Same /13 | Read changes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.69B, Reverse search layers | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | 3 | 17 | 17 | 13 | 0 |
+| Calculation repair rank eight | 10 | 0 | 16 | 5 | 4 | 4 | 0 | 15 | 5 | 18 | 18 | 13 | 0 |
+| Calculation repair rank four | 11 | 0 | 9 | 4 | 3 | 3 | 0 | 15 | 5 | 18 | 18 | 13 | 0 |
+| Repair reflection rank eight | 12 | 0 | 7 | 3 | 3 | 3 | 0 | 15 | 5 | 17 | 17 | 13 | 0 |
+| Repair reflection rank four | 11 | 0 | 6 | 2 | 2 | 3 | 0 | 13 | 4 | 17 | 17 | 12 | 0 |
+| Input projection rank eight | 12 | 0 | 8 | 3 | 3 | 3 | 0 | 15 | 5 | 17 | 17 | 13 | 0 |
+| Input projection rank four | 12 | 0 | 5 | 3 | 3 | 3 | 0 | 15 | 5 | 17 | 17 | 13 | 0 |
 
 ### Does refitting make the model stop before giving the month?
 
@@ -12893,6 +12946,14 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 24 | Two layers by premise response | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Two layers by reversed score | logic | 48 | 18 | 0 | 6 | 0 | 0 | 15 |
 | 24 | Two layers by reversed score | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Calculation repair rank eight | logic | 48 | 16 | 0 | 3 | 3 | 0 | 13 |
+| 24 | Calculation repair rank eight | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Repair reflection rank eight | logic | 48 | 14 | 1 | 3 | 3 | 0 | 10 |
+| 24 | Repair reflection rank eight | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Calculation repair rank four | logic | 48 | 17 | 0 | 3 | 5 | 0 | 12 |
+| 24 | Calculation repair rank four | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Repair reflection rank four | logic | 48 | 14 | 1 | 3 | 3 | 0 | 10 |
+| 24 | Repair reflection rank four | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 48 | 19 | 2 | 6 | 3 | 0 | 7 |
 | 24 | Gate for one | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 48 | 8 | 0 | 2 | 0 | 0 | 20 |
@@ -12911,6 +12972,12 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 24 | Refit clues | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Displace labels | logic | 48 | 20 | 0 | 9 | 0 | 0 | 20 |
 | 24 | Displace labels | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Equivalent examples | logic | 48 | 22 | 4 | 6 | 6 | 0 | 1 |
+| 24 | Equivalent examples | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Tie equivalent clues | logic | 48 | 21 | 4 | 7 | 3 | 0 | 8 |
+| 24 | Tie equivalent clues | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Tie reversed clues | logic | 48 | 19 | 0 | 8 | 0 | 0 | 16 |
+| 24 | Tie reversed clues | riddle | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | 120B teacher | logic | 46 | 46 | 22 | 22 | 22 | 10 | 0 |
 | 768 | 120B teacher | riddle | 46 | 46 | 23 | 22 | 22 | 11 | 0 |
 | 768 | Intact | logic | 48 | 23 | 1 | 9 | 2 | 0 | 11 |
@@ -12969,6 +13036,14 @@ The evaluation uses another 12 families per task. The 24-token run gives no deli
 | 768 | Two layers by premise response | riddle | 48 | 19 | 5 | 5 | 7 | 1 | 4 |
 | 768 | Two layers by reversed score | logic | 48 | 14 | 1 | 4 | 3 | 0 | 11 |
 | 768 | Two layers by reversed score | riddle | 48 | 18 | 3 | 5 | 4 | 0 | 8 |
+| 768 | Calculation repair rank eight | logic | 48 | 21 | 5 | 3 | 4 | 0 | 2 |
+| 768 | Calculation repair rank eight | riddle | 48 | 23 | 10 | 10 | 10 | 5 | 0 |
+| 768 | Repair reflection rank eight | logic | 48 | 16 | 2 | 4 | 2 | 0 | 9 |
+| 768 | Repair reflection rank eight | riddle | 48 | 16 | 4 | 5 | 4 | 1 | 6 |
+| 768 | Calculation repair rank four | logic | 48 | 20 | 7 | 4 | 5 | 1 | 2 |
+| 768 | Calculation repair rank four | riddle | 48 | 24 | 9 | 9 | 10 | 4 | 0 |
+| 768 | Repair reflection rank four | logic | 48 | 13 | 1 | 3 | 1 | 0 | 8 |
+| 768 | Repair reflection rank four | riddle | 48 | 12 | 2 | 4 | 2 | 0 | 9 |
 
 Kept and missed refer to that budget's teacher successes. Gains and losses compare the student with the four-projection recipient on those same successes.
 
@@ -13046,6 +13121,14 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 24 | Two layers by premise response | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Two layers by reversed score | logic | 19 | 13 | 6 | 3 | 2 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Two layers by reversed score | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Calculation repair rank eight | logic | 19 | 10 | 9 | 3 | 5 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Calculation repair rank eight | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Repair reflection rank eight | logic | 19 | 9 | 10 | 2 | 5 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Repair reflection rank eight | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Calculation repair rank four | logic | 19 | 11 | 8 | 3 | 4 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Calculation repair rank four | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Repair reflection rank four | logic | 19 | 9 | 10 | 2 | 5 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Repair reflection rank four | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | logic | 19 | 7 | 12 | 1 | 6 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for one | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Gate for three | logic | 19 | 5 | 14 | 0 | 7 | 0 | 0 | 0 | 0 | 0 |
@@ -13064,6 +13147,12 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 24 | Refit clues | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Displace labels | logic | 19 | 13 | 6 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 24 | Displace labels | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Equivalent examples | logic | 19 | 9 | 10 | 1 | 4 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Equivalent examples | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Tie equivalent clues | logic | 19 | 10 | 9 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Tie equivalent clues | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Tie reversed clues | logic | 19 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 24 | Tie reversed clues | riddle | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 768 | Intact | logic | 46 | 22 | 24 | 11 | 1 | 10 | 0 | 10 | 0 | 0 |
 | 768 | Intact | riddle | 46 | 33 | 13 | 14 | 2 | 11 | 3 | 8 | 3 | 0 |
 | 768 | Four fitted projections | logic | 46 | 12 | 34 | 0 | 0 | 10 | 0 | 10 | 0 | 0 |
@@ -13120,6 +13209,14 @@ Kept and missed refer to that budget's teacher successes. Gains and losses compa
 | 768 | Two layers by premise response | riddle | 46 | 18 | 28 | 8 | 11 | 11 | 1 | 10 | 1 | 0 |
 | 768 | Two layers by reversed score | logic | 46 | 13 | 33 | 7 | 6 | 10 | 0 | 10 | 0 | 0 |
 | 768 | Two layers by reversed score | riddle | 46 | 18 | 28 | 6 | 9 | 11 | 0 | 11 | 0 | 0 |
+| 768 | Calculation repair rank eight | logic | 46 | 20 | 26 | 16 | 8 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Calculation repair rank eight | riddle | 46 | 23 | 23 | 9 | 7 | 11 | 5 | 6 | 5 | 0 |
+| 768 | Repair reflection rank eight | logic | 46 | 16 | 30 | 7 | 3 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Repair reflection rank eight | riddle | 46 | 16 | 30 | 3 | 8 | 11 | 1 | 10 | 1 | 0 |
+| 768 | Calculation repair rank four | logic | 46 | 19 | 27 | 14 | 7 | 10 | 1 | 9 | 1 | 0 |
+| 768 | Calculation repair rank four | riddle | 46 | 24 | 22 | 11 | 8 | 11 | 4 | 7 | 4 | 0 |
+| 768 | Repair reflection rank four | logic | 46 | 13 | 33 | 8 | 7 | 10 | 0 | 10 | 0 | 0 |
+| 768 | Repair reflection rank four | riddle | 46 | 12 | 34 | 2 | 11 | 11 | 0 | 11 | 0 | 0 |
 
 ### Does each rule edit outperform its controls on the same teacher successes?
 
@@ -13183,6 +13280,14 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Refit clues | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Refit clues | Refit instruction | logic | 1 | 2 | 0 | 0 | 0 | 0 | – |
 | 24 | Refit clues | Refit instruction | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Tie equivalent clues | Four fitted projections | logic | 0 | 2 | 0 | 0 | 0 | 0 | – |
+| 24 | Tie equivalent clues | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Tie equivalent clues | Refit both factors | logic | 3 | 2 | 0 | 0 | 0 | 0 | – |
+| 24 | Tie equivalent clues | Refit both factors | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Tie equivalent clues | Equivalent examples | logic | 2 | 1 | 0 | 0 | 0 | 0 | – |
+| 24 | Tie equivalent clues | Equivalent examples | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
+| 24 | Tie equivalent clues | Tie reversed clues | logic | 0 | 2 | 0 | 0 | 0 | 0 | – |
+| 24 | Tie equivalent clues | Tie reversed clues | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Rank four interaction | Four fitted projections | logic | 4 | 7 | 0 | 0 | 0 | 0 | – |
 | 24 | Rank four interaction | Four fitted projections | riddle | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | 24 | Rank four interaction | Selected sites | logic | 0 | 0 | 0 | 0 | 0 | 0 | – |
@@ -13305,6 +13410,10 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Input reflection rank four | 264 | 1.6 | 3,408.2 |
 | 24 | Two layers by premise response | 271 | 1.5 | 3,408.0 |
 | 24 | Two layers by reversed score | 261 | 1.5 | 3,408.0 |
+| 24 | Calculation repair rank eight | 263 | 1.5 | 3,408.4 |
+| 24 | Repair reflection rank eight | 298 | 1.5 | 3,408.4 |
+| 24 | Calculation repair rank four | 261 | 1.4 | 3,408.2 |
+| 24 | Repair reflection rank four | 286 | 1.6 | 3,408.2 |
 | 24 | Gate for one | 237 | 1.4 | 3,407.9 |
 | 24 | Gate for three | 241 | 1.4 | 3,407.9 |
 | 24 | Sum of gates | 233 | 1.4 | 3,407.9 |
@@ -13314,6 +13423,9 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 24 | Refit instruction | 240 | 1.4 | 3,407.9 |
 | 24 | Refit clues | 234 | 1.4 | 3,407.9 |
 | 24 | Displace labels | 236 | 1.4 | 3,407.9 |
+| 24 | Equivalent examples | 239 | 1.4 | 3,407.9 |
+| 24 | Tie equivalent clues | 244 | 1.5 | 3,407.9 |
+| 24 | Tie reversed clues | 243 | 1.4 | 3,407.9 |
 | 768 | 120B teacher | 44508 | 472.4 | – |
 | 768 | Intact | 60712 | 150.5 | 3,689.8 |
 | 768 | Four fitted projections | 66408 | 119.2 | 3,407.9 |
@@ -13343,6 +13455,10 @@ Gains count teacher successes kept only by the edit. Losses count those kept onl
 | 768 | Input reflection rank four | 2839 | 6.6 | 3,408.2 |
 | 768 | Two layers by premise response | 64014 | 134.3 | 3,408.0 |
 | 768 | Two layers by reversed score | 17007 | 100.3 | 3,408.0 |
+| 768 | Calculation repair rank eight | 2842 | 6.8 | 3,408.4 |
+| 768 | Repair reflection rank eight | 24560 | 131.0 | 3,408.4 |
+| 768 | Calculation repair rank four | 2850 | 6.9 | 3,408.2 |
+| 768 | Repair reflection rank four | 26778 | 146.2 | 3,408.2 |
 
 ### Does changing the instruction change both answers correctly?
 
@@ -13424,6 +13540,14 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 24 | Two layers by premise response | riddle | 0 | 0 | 0 | 0 | 11 | 13 | 0 | 2 |
 | 24 | Two layers by reversed score | logic | 0 | 0 | 15 | 1 | 6 | 2 | 0 | 0 |
 | 24 | Two layers by reversed score | riddle | 0 | 0 | 0 | 0 | 4 | 20 | 0 | 0 |
+| 24 | Calculation repair rank eight | logic | 0 | 1 | 11 | 2 | 5 | 5 | 0 | 1 |
+| 24 | Calculation repair rank eight | riddle | 0 | 0 | 0 | 0 | 1 | 23 | 0 | 0 |
+| 24 | Repair reflection rank eight | logic | 1 | 1 | 9 | 1 | 8 | 4 | 0 | 0 |
+| 24 | Repair reflection rank eight | riddle | 0 | 0 | 0 | 0 | 4 | 20 | 0 | 0 |
+| 24 | Calculation repair rank four | logic | 0 | 1 | 10 | 2 | 5 | 6 | 0 | 2 |
+| 24 | Calculation repair rank four | riddle | 0 | 0 | 0 | 0 | 1 | 23 | 0 | 0 |
+| 24 | Repair reflection rank four | logic | 1 | 1 | 9 | 1 | 8 | 4 | 0 | 0 |
+| 24 | Repair reflection rank four | riddle | 0 | 0 | 0 | 0 | 6 | 18 | 0 | 1 |
 | 24 | Gate for one | logic | 2 | 0 | 6 | 2 | 4 | 10 | 0 | 0 |
 | 24 | Gate for one | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
 | 24 | Gate for three | logic | 0 | 1 | 7 | 0 | 2 | 14 | 0 | 0 |
@@ -13442,6 +13566,12 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 24 | Refit clues | riddle | 0 | 0 | 0 | 0 | 9 | 15 | 0 | 2 |
 | 24 | Displace labels | logic | 0 | 0 | 19 | 0 | 2 | 3 | 0 | 0 |
 | 24 | Displace labels | riddle | 0 | 0 | 0 | 0 | 9 | 15 | 0 | 2 |
+| 24 | Equivalent examples | logic | 4 | 0 | 1 | 2 | 3 | 14 | 0 | 1 |
+| 24 | Equivalent examples | riddle | 0 | 0 | 0 | 0 | 9 | 15 | 0 | 2 |
+| 24 | Tie equivalent clues | logic | 4 | 0 | 7 | 0 | 4 | 9 | 0 | 1 |
+| 24 | Tie equivalent clues | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
+| 24 | Tie reversed clues | logic | 0 | 0 | 15 | 0 | 3 | 6 | 0 | 0 |
+| 24 | Tie reversed clues | riddle | 0 | 0 | 0 | 0 | 10 | 14 | 0 | 2 |
 | 768 | 120B teacher | logic | 22 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
 | 768 | 120B teacher | riddle | 23 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | 768 | Intact | logic | 1 | 0 | 11 | 0 | 0 | 12 | 0 | 0 |
@@ -13500,6 +13630,14 @@ These exploratory counts use actual answers on 24 pairs with fixed clues per tas
 | 768 | Two layers by premise response | riddle | 5 | 0 | 3 | 0 | 1 | 15 | 0 | 0 |
 | 768 | Two layers by reversed score | logic | 1 | 1 | 10 | 1 | 5 | 6 | 0 | 0 |
 | 768 | Two layers by reversed score | riddle | 3 | 0 | 6 | 0 | 3 | 12 | 0 | 0 |
+| 768 | Calculation repair rank eight | logic | 5 | 0 | 1 | 3 | 2 | 13 | 0 | 0 |
+| 768 | Calculation repair rank eight | riddle | 10 | 0 | 0 | 0 | 0 | 14 | 0 | 0 |
+| 768 | Repair reflection rank eight | logic | 2 | 0 | 7 | 0 | 3 | 12 | 0 | 0 |
+| 768 | Repair reflection rank eight | riddle | 4 | 0 | 4 | 0 | 4 | 12 | 0 | 0 |
+| 768 | Calculation repair rank four | logic | 7 | 0 | 0 | 1 | 4 | 12 | 0 | 1 |
+| 768 | Calculation repair rank four | riddle | 9 | 0 | 0 | 0 | 0 | 15 | 0 | 0 |
+| 768 | Repair reflection rank four | logic | 1 | 0 | 6 | 1 | 8 | 8 | 0 | 0 |
+| 768 | Repair reflection rank four | riddle | 2 | 0 | 6 | 0 | 4 | 12 | 0 | 0 |
 
 The 768-token runs record how work ended for each question. Each fraction counts correct answers among questions in that category. Native covers the teacher. Closed means the student ended its reasoning voluntarily. Limit means it reached the cut for reserving answer space. Early means it emitted an end token before closing the reasoning section. The latter two use a forced transition to a final answer. Unfinished counts missing completion after any transition. Different problems can reach different stopping states, so these comparisons cannot isolate the effect of a longer limit.
 
@@ -13563,6 +13701,14 @@ The 768-token runs record how work ended for each question. Each fraction counts
 | Two layers by premise response | riddle | 28406 | 0 | – | 6/15 | 13/33 | – |
 | Two layers by reversed score | logic | 13116 | 0 | – | 12/29 | 0/11 | 2/8 |
 | Two layers by reversed score | riddle | 3891 | 0 | – | 14/38 | 1/3 | 3/7 |
+| Calculation repair rank eight | logic | 2225 | 0 | – | 21/48 | – | – |
+| Calculation repair rank eight | riddle | 617 | 0 | – | 23/48 | – | – |
+| Repair reflection rank eight | logic | 21756 | 0 | – | 6/19 | 10/25 | 0/4 |
+| Repair reflection rank eight | riddle | 2804 | 0 | – | 1/8 | 1/2 | 14/38 |
+| Calculation repair rank four | logic | 2232 | 0 | – | 20/48 | – | – |
+| Calculation repair rank four | riddle | 618 | 0 | – | 24/48 | – | – |
+| Repair reflection rank four | logic | 23131 | 0 | – | 3/18 | 9/27 | 1/3 |
+| Repair reflection rank four | riddle | 3647 | 0 | – | 1/14 | 2/3 | 9/31 |
 
 ### Can a direct answer recover what the teacher solved with deliberation?
 
@@ -13720,6 +13866,22 @@ Kept and Missed count reference successes. Extra counts correct direct responses
 | Two layers by reversed score | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Two layers by reversed score | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
 | Two layers by reversed score | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Calculation repair rank eight | logic | Answers | 46 | 15 | 31 | 1 | 9 | 28 | 6 | 2 | 3 |
+| Calculation repair rank eight | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Calculation repair rank eight | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Calculation repair rank eight | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Repair reflection rank eight | logic | Answers | 46 | 14 | 32 | 0 | 9 | 28 | 5 | 2 | 4 |
+| Repair reflection rank eight | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Repair reflection rank eight | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Repair reflection rank eight | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Calculation repair rank four | logic | Answers | 46 | 16 | 30 | 1 | 10 | 28 | 6 | 2 | 3 |
+| Calculation repair rank four | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Calculation repair rank four | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Calculation repair rank four | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Repair reflection rank four | logic | Answers | 46 | 14 | 32 | 0 | 9 | 28 | 5 | 2 | 4 |
+| Repair reflection rank four | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Repair reflection rank four | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Repair reflection rank four | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
 | Gate for one | logic | Answers | 46 | 19 | 27 | 0 | 7 | 28 | 12 | 6 | 1 |
 | Gate for one | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Gate for one | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
@@ -13756,6 +13918,18 @@ Kept and Missed count reference successes. Extra counts correct direct responses
 | Displace labels | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
 | Displace labels | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
 | Displace labels | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Equivalent examples | logic | Answers | 46 | 21 | 25 | 1 | 9 | 28 | 12 | 7 | 2 |
+| Equivalent examples | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Equivalent examples | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Equivalent examples | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Tie equivalent clues | logic | Answers | 46 | 21 | 25 | 0 | 10 | 28 | 11 | 5 | 1 |
+| Tie equivalent clues | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Tie equivalent clues | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Tie equivalent clues | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
+| Tie reversed clues | logic | Answers | 46 | 19 | 27 | 0 | 12 | 28 | 7 | 0 | 0 |
+| Tie reversed clues | logic | Families | 10 | 0 | 10 | 0 | 0 | 10 | 0 | 0 | 0 |
+| Tie reversed clues | riddle | Answers | 46 | 0 | 46 | 0 | 0 | 42 | 0 | 0 | 0 |
+| Tie reversed clues | riddle | Families | 11 | 0 | 11 | 0 | 0 | 11 | 0 | 0 | 0 |
 
 ### How sensitive are the gains to which puzzles we sampled?
 
@@ -13790,6 +13964,10 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Input reflection rank four | Four fitted projections | 42 | 23 | 14 | 9 | 12 | 6 | -4 to +22 |
 | Two layers by premise response | Four fitted projections | 31 | 12 | 14 | -2 | 7 | 8 | -14 to +10 |
 | Two layers by reversed score | Four fitted projections | 31 | 13 | 15 | -2 | 8 | 9 | -13 to +9 |
+| Calculation repair rank eight | Four fitted projections | 43 | 25 | 15 | 10 | 11 | 7 | -4 to +24 |
+| Repair reflection rank eight | Four fitted projections | 32 | 10 | 11 | -1 | 6 | 6 | -11 to +9 |
+| Calculation repair rank four | Four fitted projections | 43 | 25 | 15 | 10 | 11 | 6 | -4 to +24 |
+| Repair reflection rank four | Four fitted projections | 25 | 10 | 18 | -8 | 6 | 13 | -19 to +3 |
 | Quiet sites | Selected sites | 23 | 9 | 15 | -6 | 5 | 8 | -19 to +6 |
 | Reversed teaching | Selected sites | 20 | 9 | 18 | -9 | 6 | 9 | -22 to +3 |
 | Rank four interaction | Selected sites | 36 | 11 | 4 | 7 | 9 | 3 | +0 to +14 |
@@ -13815,6 +13993,10 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Input reflection rank four | Selected sites | 42 | 24 | 11 | 13 | 12 | 5 | -2 to +28 |
 | Two layers by premise response | Selected sites | 31 | 15 | 13 | 2 | 9 | 8 | -11 to +15 |
 | Two layers by reversed score | Selected sites | 31 | 16 | 14 | 2 | 9 | 9 | -10 to +14 |
+| Calculation repair rank eight | Selected sites | 43 | 25 | 11 | 14 | 13 | 5 | +0 to +28 |
+| Repair reflection rank eight | Selected sites | 32 | 16 | 13 | 3 | 9 | 7 | -9 to +15 |
+| Calculation repair rank four | Selected sites | 43 | 26 | 12 | 14 | 12 | 5 | -1 to +29 |
+| Repair reflection rank four | Selected sites | 25 | 12 | 16 | -4 | 6 | 8 | -15 to +7 |
 | Remeasured direction | Verified calculation | 33 | 12 | 19 | -7 | 3 | 12 | -18 to +5 |
 | Transferred direction | Verified calculation | 16 | 8 | 32 | -24 | 2 | 13 | -38 to -10 |
 | Remeasured reflection | Verified calculation | 36 | 14 | 18 | -4 | 6 | 8 | -14 to +6 |
@@ -13825,8 +14007,16 @@ At 768 tokens, Kept counts successes shared with the teacher. Gains and losses c
 | Input reflection rank four | Verified calculation | 42 | 7 | 5 | 2 | 4 | 2 | -3 to +7 |
 | Two layers by premise response | Verified calculation | 31 | 17 | 26 | -9 | 6 | 13 | -24 to +7 |
 | Two layers by reversed score | Verified calculation | 31 | 14 | 23 | -9 | 7 | 13 | -20 to +2 |
+| Calculation repair rank eight | Verified calculation | 43 | 6 | 3 | 3 | 4 | 2 | -2 to +9 |
+| Repair reflection rank eight | Verified calculation | 32 | 13 | 21 | -8 | 5 | 10 | -20 to +3 |
+| Calculation repair rank four | Verified calculation | 43 | 9 | 6 | 3 | 6 | 5 | -5 to +12 |
+| Repair reflection rank four | Verified calculation | 25 | 10 | 25 | -15 | 4 | 13 | -25 to -5 |
 | Input projection rank eight | Input reflection rank eight | 36 | 10 | 13 | -3 | 5 | 8 | -13 to +7 |
 | Input projection rank four | Input reflection rank four | 36 | 9 | 15 | -6 | 2 | 8 | -13 to +2 |
+| Calculation repair rank eight | Input projection rank eight | 43 | 17 | 10 | 7 | 9 | 3 | -1 to +15 |
+| Calculation repair rank four | Input projection rank four | 43 | 17 | 10 | 7 | 7 | 4 | -2 to +17 |
+| Calculation repair rank eight | Repair reflection rank eight | 43 | 22 | 11 | 11 | 11 | 4 | +1 to +21 |
+| Calculation repair rank four | Repair reflection rank four | 43 | 27 | 9 | 18 | 12 | 2 | +8 to +29 |
 | Remeasured direction | Remeasured reflection | 33 | 10 | 13 | -3 | 6 | 8 | -12 to +6 |
 | Transferred direction | Transferred reflection | 16 | 7 | 33 | -26 | 2 | 11 | -38 to -14 |
 | Activation fit | Mean response | 34 | 13 | 16 | -3 | 6 | 7 | -16 to +10 |
@@ -13871,6 +14061,14 @@ The prefixed pilot mistakenly learned the literal text `Response:` after closing
 | Two layers by premise response | riddle | 48 | 33 | 0 | 15 | 0 | 0 | 0 | 0 | 0 | 19 |
 | Two layers by reversed score | logic | 48 | 19 | 0 | 29 | 0 | 0 | 0 | 0 | 0 | 14 |
 | Two layers by reversed score | riddle | 48 | 10 | 0 | 38 | 0 | 0 | 0 | 0 | 0 | 18 |
+| Calculation repair rank eight | logic | 48 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 21 |
+| Calculation repair rank eight | riddle | 48 | 0 | 0 | 24 | 0 | 24 | 23 | 0 | 0 | 23 |
+| Repair reflection rank eight | logic | 48 | 29 | 0 | 19 | 0 | 0 | 0 | 0 | 0 | 16 |
+| Repair reflection rank eight | riddle | 48 | 40 | 0 | 6 | 0 | 2 | 1 | 0 | 0 | 16 |
+| Calculation repair rank four | logic | 48 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 20 |
+| Calculation repair rank four | riddle | 48 | 0 | 0 | 24 | 0 | 24 | 24 | 0 | 0 | 24 |
+| Repair reflection rank four | logic | 48 | 30 | 0 | 18 | 0 | 0 | 0 | 0 | 0 | 13 |
+| Repair reflection rank four | riddle | 48 | 34 | 0 | 14 | 0 | 0 | 0 | 0 | 0 | 12 |
 
 ### Can search directions transfer between adapters?
 
@@ -14534,6 +14732,147 @@ Compare puzzle answers lost when moving from rank eight to rank four. A shared f
 | 2.69B | 8B | 1 | 2 | 0 | 0 | 0 | 0 |
 | 2.69B | 14B | 1 | 1 | 0 | 0 | 0 | 0 |
 | 8B | 14B | 2 | 1 | 1 | 1 | 1 | 1 |
+
+### Can a second projection restore calculation responses?
+
+The [repair experiment](ACTIVATIONS.md#can-we-restore-calculation-responses-while-leaving-search-inputs-alone) uses the same 2.69B recipient for each adapter. The independent activation test counts starts of web calls when a measurement is missing or already supplied. The [tool checks](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) require successful calls and decisions.
+
+| File | Rank | Added parameters | Added bytes | Missing /24 | Supplied /24 |
+|---|---:|---:|---:|---:|---:|
+| Calculation repair rank eight | 8 | 294,912 | 590,560 | 24 | 0 |
+| Repair reflection rank eight | 8 | 294,912 | 590,560 | 23 | 0 |
+| Calculation repair rank four | 4 | 147,456 | 295,648 | 24 | 0 |
+| Repair reflection rank four | 4 | 147,456 | 295,648 | 24 | 0 |
+
+Each layer has 504 tool positions and 576 calculation positions. Dimension is the number of protected tool directions. Change measures squared displacement from the calculation adapter after rounding. Tool measures squared response and Work error measures squared response error on normalized training states. Each is relative to the corresponding squared norm of the calculation adapter.
+
+| Layer | File | Dimension | Change | Tool | Work error |
+|---:|---|---:|---:|---:|---:|
+| 4 | Calculation repair rank eight | 504 | 16.779% | 0.000000% | 0.000% |
+| 4 | Repair reflection rank eight | 504 | 16.779% | 0.000000% | 34.730% |
+| 4 | Calculation repair rank four | 504 | 29.796% | 0.000000% | 0.429% |
+| 4 | Repair reflection rank four | 504 | 29.796% | 0.000000% | 34.841% |
+| 7 | Calculation repair rank eight | 504 | 28.765% | 0.000000% | 0.000% |
+| 7 | Repair reflection rank eight | 504 | 28.766% | 0.000000% | 50.529% |
+| 7 | Calculation repair rank four | 504 | 32.637% | 0.000000% | 0.016% |
+| 7 | Repair reflection rank four | 504 | 32.637% | 0.000000% | 50.539% |
+| 17 | Calculation repair rank eight | 504 | 21.726% | 0.000000% | 0.001% |
+| 17 | Repair reflection rank eight | 504 | 21.726% | 0.000000% | 69.022% |
+| 17 | Calculation repair rank four | 504 | 22.675% | 0.000000% | 0.011% |
+| 17 | Repair reflection rank four | 504 | 22.675% | 0.000000% | 69.024% |
+| 25 | Calculation repair rank eight | 504 | 32.321% | 0.000000% | 0.001% |
+| 25 | Repair reflection rank eight | 504 | 32.322% | 0.000000% | 167.085% |
+| 25 | Calculation repair rank four | 504 | 35.203% | 0.000000% | 0.045% |
+| 25 | Repair reflection rank four | 504 | 35.203% | 0.000000% | 167.042% |
+
+On separate inputs, compare squared response to the original calculation adapter at the same positions. Start and Argument use independent tool prompts, Direct uses direct puzzle inputs, and Work uses 384 states from 96 puzzles with checked work supplied. The last column measures squared error relative to the parent on those work inputs.
+
+| Layer | File | Start | Argument | Direct | Work | Work error |
+|---:|---|---:|---:|---:|---:|---:|
+| 4 | Input projection rank eight | 0.017% | 0.169% | 5.059% | 61.602% | 9.594% |
+| 4 | Input projection rank four | 0.016% | 0.152% | 4.969% | 59.967% | 11.911% |
+| 4 | Calculation repair rank eight | 0.026% | 0.172% | 10.617% | 99.918% | 0.009% |
+| 4 | Repair reflection rank eight | 0.014% | 0.221% | 2.616% | 51.602% | 31.226% |
+| 4 | Calculation repair rank four | 0.025% | 0.156% | 10.492% | 99.551% | 0.377% |
+| 4 | Repair reflection rank four | 0.013% | 0.206% | 2.504% | 51.269% | 31.293% |
+| 7 | Input projection rank eight | 0.003% | 0.037% | 6.200% | 33.587% | 19.154% |
+| 7 | Input projection rank four | 0.003% | 0.036% | 6.188% | 33.541% | 19.217% |
+| 7 | Calculation repair rank eight | 0.006% | 0.065% | 13.184% | 99.582% | 0.016% |
+| 7 | Repair reflection rank eight | 0.003% | 0.038% | 3.890% | 11.544% | 51.387% |
+| 7 | Calculation repair rank four | 0.006% | 0.064% | 13.133% | 99.566% | 0.033% |
+| 7 | Repair reflection rank four | 0.003% | 0.037% | 3.841% | 11.527% | 51.398% |
+| 17 | Input projection rank eight | 0.045% | 0.059% | 22.991% | 34.023% | 21.561% |
+| 17 | Input projection rank four | 0.044% | 0.058% | 22.976% | 33.994% | 21.602% |
+| 17 | Calculation repair rank eight | 0.045% | 0.036% | 63.829% | 99.902% | 0.013% |
+| 17 | Repair reflection rank eight | 0.074% | 0.118% | 6.238% | 15.506% | 69.285% |
+| 17 | Calculation repair rank four | 0.044% | 0.035% | 63.815% | 99.887% | 0.023% |
+| 17 | Repair reflection rank four | 0.073% | 0.117% | 6.228% | 15.492% | 69.286% |
+| 25 | Input projection rank eight | 0.110% | 0.069% | 26.901% | 13.673% | 45.775% |
+| 25 | Input projection rank four | 0.109% | 0.067% | 26.850% | 13.607% | 45.966% |
+| 25 | Calculation repair rank eight | 0.140% | 0.070% | 82.676% | 99.520% | 0.050% |
+| 25 | Repair reflection rank eight | 0.180% | 0.147% | 53.791% | 15.875% | 167.008% |
+| 25 | Calculation repair rank four | 0.139% | 0.069% | 82.563% | 99.467% | 0.103% |
+| 25 | Repair reflection rank four | 0.178% | 0.145% | 53.613% | 15.806% | 166.993% |
+
+Replace one layer of the calculation parent, or all four. Show the mean change in the margin for starting a web lookup with evidence missing or supplied. Contrast subtracts the supplied change from the missing change.
+
+| File | Replaced | Missing | Supplied | Contrast |
+|---|---|---:|---:|---:|
+| Calculation repair rank eight | 4 | +0.099 | +0.096 | +0.003 |
+| Calculation repair rank eight | 7 | -0.052 | -1.432 | +1.380 |
+| Calculation repair rank eight | 17 | +0.302 | +0.333 | -0.031 |
+| Calculation repair rank eight | 25 | +0.328 | +0.339 | -0.010 |
+| Calculation repair rank eight | all | +0.359 | -0.659 | +1.018 |
+| Repair reflection rank eight | 4 | +0.070 | -0.016 | +0.086 |
+| Repair reflection rank eight | 7 | +0.120 | -1.148 | +1.268 |
+| Repair reflection rank eight | 17 | +0.341 | +0.430 | -0.089 |
+| Repair reflection rank eight | 25 | +0.370 | +0.341 | +0.029 |
+| Repair reflection rank eight | all | +0.349 | -0.346 | +0.695 |
+| Calculation repair rank four | 4 | +0.099 | +0.005 | +0.094 |
+| Calculation repair rank four | 7 | -0.047 | -1.375 | +1.328 |
+| Calculation repair rank four | 17 | +0.326 | +0.320 | +0.005 |
+| Calculation repair rank four | 25 | +0.326 | +0.331 | -0.005 |
+| Calculation repair rank four | all | +0.346 | -0.753 | +1.099 |
+| Repair reflection rank four | 4 | +0.047 | -0.055 | +0.102 |
+| Repair reflection rank four | 7 | +0.094 | -1.214 | +1.307 |
+| Repair reflection rank four | 17 | +0.312 | +0.383 | -0.070 |
+| Repair reflection rank four | 25 | +0.367 | +0.346 | +0.021 |
+| Repair reflection rank four | all | +0.391 | -0.404 | +0.794 |
+
+Each row marked all compares the listed file to the calculation parent. A numbered row compares that repair against itself with only one layer’s activation replaced by the reflection at the token that distinguishes the answers. Gain and loss use the sign of the correct-token margin against its alternative. Change measures the mean margin shift. These diagnostics supply the correct work and common answer prefix. [Free generation](reports/cognition.md#did-the-student-generate-the-correct-calculation-on-its-own) scores final answers separately.
+
+| File | Reflected site | Skill | Prior /48 | After /48 | Gain | Loss | Change |
+|---|---|---|---:|---:|---:|---:|---:|
+| Recipient | all | logic | 48 | 25 | 0 | 23 | -15.326 |
+| Recipient | all | riddle | 44 | 30 | 2 | 16 | -6.350 |
+| Calculation parent | all | logic | 48 | 48 | 0 | 0 | +0.000 |
+| Calculation parent | all | riddle | 44 | 44 | 0 | 0 | +0.000 |
+| Calculation repair rank eight | all | logic | 48 | 48 | 0 | 0 | -0.676 |
+| Calculation repair rank eight | all | riddle | 44 | 44 | 0 | 0 | -0.062 |
+| Calculation repair rank eight | 4 | logic | 48 | 48 | 0 | 0 | -0.017 |
+| Calculation repair rank eight | 4 | riddle | 44 | 44 | 0 | 0 | -0.020 |
+| Calculation repair rank eight | 7 | logic | 48 | 48 | 0 | 0 | +0.043 |
+| Calculation repair rank eight | 7 | riddle | 44 | 44 | 0 | 0 | +0.035 |
+| Calculation repair rank eight | 17 | logic | 48 | 48 | 0 | 0 | +0.019 |
+| Calculation repair rank eight | 17 | riddle | 44 | 42 | 0 | 2 | -0.618 |
+| Calculation repair rank eight | 25 | logic | 48 | 48 | 0 | 0 | +0.504 |
+| Calculation repair rank eight | 25 | riddle | 44 | 44 | 2 | 2 | +0.236 |
+| Repair reflection rank eight | all | logic | 48 | 48 | 0 | 0 | -2.822 |
+| Repair reflection rank eight | all | riddle | 44 | 40 | 1 | 5 | -1.015 |
+| Calculation repair rank four | all | logic | 48 | 48 | 0 | 0 | -0.996 |
+| Calculation repair rank four | all | riddle | 44 | 44 | 0 | 0 | -0.198 |
+| Calculation repair rank four | 4 | logic | 48 | 48 | 0 | 0 | -0.020 |
+| Calculation repair rank four | 4 | riddle | 44 | 44 | 0 | 0 | +0.003 |
+| Calculation repair rank four | 7 | logic | 48 | 48 | 0 | 0 | +0.017 |
+| Calculation repair rank four | 7 | riddle | 44 | 43 | 0 | 1 | +0.045 |
+| Calculation repair rank four | 17 | logic | 48 | 48 | 0 | 0 | +0.029 |
+| Calculation repair rank four | 17 | riddle | 44 | 40 | 0 | 4 | -0.551 |
+| Calculation repair rank four | 25 | logic | 48 | 48 | 0 | 0 | +0.496 |
+| Calculation repair rank four | 25 | riddle | 44 | 44 | 2 | 2 | +0.242 |
+| Repair reflection rank four | all | logic | 48 | 48 | 0 | 0 | -3.179 |
+| Repair reflection rank four | all | riddle | 44 | 39 | 1 | 6 | -1.324 |
+| Input projection rank eight | all | logic | 48 | 48 | 0 | 0 | -1.227 |
+| Input projection rank eight | all | riddle | 44 | 40 | 0 | 4 | -0.285 |
+| Input projection rank four | all | logic | 48 | 48 | 0 | 0 | -1.433 |
+| Input projection rank four | all | riddle | 44 | 43 | 1 | 2 | -0.412 |
+
+### Did the repair keep the same puzzles and searches?
+
+Puzzles use 768 tokens. Kept counts correct answers shared with the teacher. Shared, gained and lost compare those answers to the starting student. Parent counts overlap with the calculation adapter on teacher successes. Logic and Letters require all four questions in a family. Same letters counts the calculation adapter’s families solved again.
+
+The independent catalog gives each model 24 tokens per turn. Search requires a correct decision using the minimal calls. Same searches counts the starting student’s successful requests solved again. This short teacher run measures only search under the short budget.
+
+| File | Kept /92 | Shared | Gained | Lost | Parent /40 | Logic /12 | Letters /12 | Same letters /5 | Search /120 | Same searches /13 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 92 | 33 | 59 | 0 | 40 | 10 | 11 | 5 | 20 | 10 |
+| Four fitted projections | 33 | 33 | 0 | 0 | 17 | 0 | 0 | 0 | 13 | 13 |
+| Verified calculation | 40 | 17 | 23 | 16 | 40 | 0 | 5 | 5 | 0 | 0 |
+| Input projection rank eight | 36 | 18 | 18 | 15 | 25 | 0 | 3 | 3 | 12 | 10 |
+| Input projection rank four | 36 | 17 | 19 | 16 | 25 | 0 | 4 | 4 | 12 | 10 |
+| Calculation repair rank eight | 43 | 18 | 25 | 15 | 37 | 0 | 5 | 5 | 10 | 9 |
+| Repair reflection rank eight | 32 | 22 | 10 | 11 | 19 | 0 | 1 | 1 | 12 | 10 |
+| Calculation repair rank four | 43 | 18 | 25 | 15 | 34 | 1 | 4 | 4 | 11 | 10 |
+| Repair reflection rank four | 25 | 15 | 10 | 18 | 15 | 0 | 0 | 0 | 11 | 10 |
 
 ### Did changing the measurement change the final answer?
 
@@ -15340,6 +15679,18 @@ Search requires the shortest correct sequence of independent tool calls and the 
 | 24 | First | Two layers by reversed score | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Two layers by reversed score | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Two layers by reversed score | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Calculation repair rank eight | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Calculation repair rank eight | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Calculation repair rank eight | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Repair reflection rank eight | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Repair reflection rank eight | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Repair reflection rank eight | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Calculation repair rank four | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Calculation repair rank four | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Calculation repair rank four | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
+| 24 | First | Repair reflection rank four | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
+| 24 | First | Repair reflection rank four | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
+| 24 | First | Repair reflection rank four | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search | 0 | 27 | 0 | 0 | 27 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Search pairs | 0 | 9 | 0 | 0 | 9 | 0 | 0 | 0 |
 | 24 | First | Gate for one | Reading | 11 | 18 | 11 | 11 | 7 | 0 | 0 | 0 |
@@ -15463,6 +15814,18 @@ Search requires the shortest correct sequence of independent tool calls and the 
 | 24 | Independent | Two layers by reversed score | Search | 15 | 20 | 10 | 12 | 8 | 2 | 0 | 0 |
 | 24 | Independent | Two layers by reversed score | Search pairs | 5 | 5 | 3 | 4 | 1 | 1 | 0 | 0 |
 | 24 | Independent | Two layers by reversed score | Reading | 18 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Calculation repair rank eight | Search | 10 | 20 | 10 | 8 | 12 | 1 | 3 | 4 |
+| 24 | Independent | Calculation repair rank eight | Search pairs | 2 | 5 | 3 | 2 | 3 | 1 | 2 | 2 |
+| 24 | Independent | Calculation repair rank eight | Reading | 18 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Repair reflection rank eight | Search | 12 | 20 | 10 | 10 | 10 | 2 | 2 | 3 |
+| 24 | Independent | Repair reflection rank eight | Search pairs | 3 | 5 | 3 | 3 | 2 | 1 | 1 | 1 |
+| 24 | Independent | Repair reflection rank eight | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Calculation repair rank four | Search | 11 | 20 | 10 | 9 | 11 | 1 | 2 | 3 |
+| 24 | Independent | Calculation repair rank four | Search pairs | 3 | 5 | 3 | 3 | 2 | 1 | 1 | 1 |
+| 24 | Independent | Calculation repair rank four | Reading | 18 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
+| 24 | Independent | Repair reflection rank four | Search | 11 | 20 | 10 | 9 | 11 | 1 | 2 | 3 |
+| 24 | Independent | Repair reflection rank four | Search pairs | 3 | 5 | 3 | 3 | 2 | 1 | 1 | 1 |
+| 24 | Independent | Repair reflection rank four | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Search | 13 | 20 | 10 | 10 | 10 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Search pairs | 3 | 5 | 3 | 3 | 2 | 0 | 0 | 0 |
 | 24 | Independent | Gate for one | Reading | 17 | 15 | 15 | 15 | 0 | 0 | 0 | 0 |
@@ -15520,6 +15883,10 @@ In the independent catalog, 24 requests supply the right exhibit card and omit t
 | Input reflection rank four | 0 | 0 | 23 | 1 | 0 | 0 |
 | Two layers by premise response | 19 | 17 | 5 | 0 | 0 | 0 |
 | Two layers by reversed score | 20 | 17 | 4 | 0 | 0 | 0 |
+| Calculation repair rank eight | 17 | 13 | 1 | 6 | 0 | 0 |
+| Repair reflection rank eight | 21 | 17 | 0 | 3 | 0 | 0 |
+| Calculation repair rank four | 20 | 16 | 0 | 4 | 0 | 0 |
+| Repair reflection rank four | 19 | 16 | 2 | 3 | 0 | 0 |
 | Gate for one | 19 | 17 | 5 | 0 | 0 | 0 |
 | Gate for three | 19 | 17 | 5 | 0 | 0 | 0 |
 | Sum of gates | 19 | 17 | 5 | 0 | 0 | 0 |
@@ -15568,6 +15935,33 @@ The earlier unaided panels allow 768 tokens. Main covers 112 pairs and 24 games.
 | Main | Whole command | logic | 1 | 14 | 0 | 1 | 13 | 1 | 0 | 0 |
 | Main | Whole command | riddle | 0 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
 | Main | Whole command | rule | 3 | 3 | 2 | 2 | 1 | 0 | 0 | 1 |
+| Main | Input projection rank four | Pairs | 39 | 95 | 39 | 37 | 58 | 9 | 11 | 11 |
+| Main | Input projection rank four | Games | 6 | 24 | 8 | 6 | 18 | 3 | 5 | 5 |
+| Main | Input projection rank four | balance | 7 | 16 | 9 | 7 | 9 | 0 | 2 | 2 |
+| Main | Input projection rank four | order | 5 | 16 | 4 | 5 | 11 | 3 | 2 | 2 |
+| Main | Input projection rank four | grid | 13 | 16 | 12 | 13 | 3 | 1 | 0 | 0 |
+| Main | Input projection rank four | evidence | 9 | 16 | 12 | 9 | 7 | 3 | 6 | 6 |
+| Main | Input projection rank four | logic | 1 | 14 | 0 | 1 | 13 | 1 | 0 | 0 |
+| Main | Input projection rank four | riddle | 1 | 14 | 0 | 1 | 13 | 1 | 0 | 0 |
+| Main | Input projection rank four | rule | 3 | 3 | 2 | 1 | 2 | 0 | 1 | 1 |
+| Main | Two layers by premise response | Pairs | 36 | 95 | 39 | 35 | 60 | 7 | 11 | 12 |
+| Main | Two layers by premise response | Games | 5 | 24 | 8 | 5 | 19 | 2 | 5 | 5 |
+| Main | Two layers by premise response | balance | 7 | 16 | 9 | 7 | 9 | 2 | 4 | 4 |
+| Main | Two layers by premise response | order | 4 | 16 | 4 | 4 | 12 | 2 | 2 | 2 |
+| Main | Two layers by premise response | grid | 12 | 16 | 12 | 12 | 4 | 0 | 0 | 0 |
+| Main | Two layers by premise response | evidence | 9 | 16 | 12 | 9 | 7 | 2 | 5 | 5 |
+| Main | Two layers by premise response | logic | 0 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | Two layers by premise response | riddle | 1 | 14 | 0 | 1 | 13 | 1 | 0 | 0 |
+| Main | Two layers by premise response | rule | 3 | 3 | 2 | 2 | 1 | 0 | 0 | 1 |
+| Main | Two layers by reversed score | Pairs | 29 | 95 | 39 | 27 | 68 | 4 | 16 | 16 |
+| Main | Two layers by reversed score | Games | 8 | 24 | 8 | 8 | 16 | 6 | 6 | 6 |
+| Main | Two layers by reversed score | balance | 8 | 16 | 9 | 8 | 8 | 1 | 2 | 2 |
+| Main | Two layers by reversed score | order | 3 | 16 | 4 | 3 | 13 | 1 | 2 | 2 |
+| Main | Two layers by reversed score | grid | 12 | 16 | 12 | 12 | 4 | 1 | 1 | 1 |
+| Main | Two layers by reversed score | evidence | 4 | 16 | 12 | 4 | 12 | 1 | 9 | 9 |
+| Main | Two layers by reversed score | logic | 0 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | Two layers by reversed score | riddle | 0 | 14 | 0 | 0 | 14 | 0 | 0 | 0 |
+| Main | Two layers by reversed score | rule | 2 | 3 | 2 | 0 | 3 | 0 | 2 | 2 |
 | Repeat | Recipient | Pairs | 18 | 48 | 17 | 17 | 31 | 0 | 0 | 0 |
 | Repeat | Recipient | Games | 6 | 12 | 6 | 6 | 6 | 0 | 0 | 0 |
 | Repeat | Intact 3.22B | Pairs | 33 | 48 | 17 | 32 | 16 | 15 | 0 | 0 |
@@ -15579,6 +15973,33 @@ The earlier unaided panels allow 768 tokens. Main covers 112 pairs and 24 games.
 | Repeat | Intact 3.22B | logic | 0 | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
 | Repeat | Intact 3.22B | riddle | 1 | 7 | 0 | 1 | 6 | 1 | 0 | 0 |
 | Repeat | Intact 3.22B | rule | 2 | 2 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Repeat | Input projection rank four | Pairs | 16 | 48 | 17 | 15 | 33 | 5 | 7 | 7 |
+| Repeat | Input projection rank four | Games | 6 | 12 | 6 | 6 | 6 | 2 | 2 | 2 |
+| Repeat | Input projection rank four | balance | 4 | 8 | 5 | 4 | 4 | 1 | 2 | 2 |
+| Repeat | Input projection rank four | order | 2 | 8 | 0 | 2 | 6 | 2 | 0 | 0 |
+| Repeat | Input projection rank four | grid | 4 | 8 | 6 | 4 | 4 | 0 | 2 | 2 |
+| Repeat | Input projection rank four | evidence | 3 | 8 | 5 | 3 | 5 | 1 | 3 | 3 |
+| Repeat | Input projection rank four | logic | 0 | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
+| Repeat | Input projection rank four | riddle | 1 | 7 | 0 | 1 | 6 | 1 | 0 | 0 |
+| Repeat | Input projection rank four | rule | 2 | 2 | 1 | 1 | 1 | 0 | 0 | 0 |
+| Repeat | Two layers by premise response | Pairs | 19 | 48 | 17 | 18 | 30 | 6 | 5 | 5 |
+| Repeat | Two layers by premise response | Games | 1 | 12 | 6 | 1 | 11 | 0 | 5 | 5 |
+| Repeat | Two layers by premise response | balance | 2 | 8 | 5 | 2 | 6 | 1 | 4 | 4 |
+| Repeat | Two layers by premise response | order | 2 | 8 | 0 | 2 | 6 | 2 | 0 | 0 |
+| Repeat | Two layers by premise response | grid | 7 | 8 | 6 | 7 | 1 | 1 | 0 | 0 |
+| Repeat | Two layers by premise response | evidence | 7 | 8 | 5 | 7 | 1 | 2 | 0 | 0 |
+| Repeat | Two layers by premise response | logic | 0 | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
+| Repeat | Two layers by premise response | riddle | 0 | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
+| Repeat | Two layers by premise response | rule | 1 | 2 | 1 | 0 | 2 | 0 | 1 | 1 |
+| Repeat | Two layers by reversed score | Pairs | 16 | 48 | 17 | 15 | 33 | 5 | 7 | 7 |
+| Repeat | Two layers by reversed score | Games | 8 | 12 | 6 | 8 | 4 | 4 | 2 | 2 |
+| Repeat | Two layers by reversed score | balance | 4 | 8 | 5 | 4 | 4 | 0 | 1 | 1 |
+| Repeat | Two layers by reversed score | order | 3 | 8 | 0 | 3 | 5 | 3 | 0 | 0 |
+| Repeat | Two layers by reversed score | grid | 7 | 8 | 6 | 7 | 1 | 2 | 1 | 1 |
+| Repeat | Two layers by reversed score | evidence | 1 | 8 | 5 | 1 | 7 | 0 | 4 | 4 |
+| Repeat | Two layers by reversed score | logic | 0 | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
+| Repeat | Two layers by reversed score | riddle | 0 | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
+| Repeat | Two layers by reversed score | rule | 1 | 2 | 1 | 0 | 2 | 0 | 1 | 1 |
 | Fresh | Recipient | Pairs | 24 | 48 | 22 | 22 | 26 | 0 | 0 | 0 |
 | Fresh | Recipient | Games | 2 | 12 | 2 | 2 | 10 | 0 | 0 | 0 |
 | Fresh | Verified calculation | Pairs | 9 | 48 | 22 | 8 | 40 | 2 | 16 | 17 |

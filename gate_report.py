@@ -24,6 +24,7 @@ def report():
     import card_parity
     import channel_policy_report
     import command_margin_report
+    import command_replay
     import command_starts
     import continue_report
     import contract_trial
@@ -255,6 +256,7 @@ def report():
         + reconstruction_report.report()
         + restore_web_report.report()
         + command_starts.report()
+        + command_replay.report()
         + continue_report.report()
         + channel_policy_report.report()
         + rule_report.report()

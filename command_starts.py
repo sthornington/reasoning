@@ -15,12 +15,14 @@ from width_study import read
 FILES = (w.FIT, w.RAW, *w.FILES, *cc.FILES)
 RULES = {"rule-selected": g.t.rm.FILES["rule-selected"], **g.t.rm.PROTECT}
 CALCULATION = {"rule-work-bare": g.t.rm.PROCESS["rule-work-bare"], **g.t.rm.REUSE}
+REPAIRS = {**g.t.rm.REPAIR, **g.t.rm.NULL}
 ALL = {
     **{k: w.t.FILES[k] for k in FILES},
     **RULES,
     **g.t.rm.MATCH,
     **g.t.rm.BLEND,
     **CALCULATION,
+    **REPAIRS,
 }
 ROOT = w.t.ROOT / "command-starts"
 MODE = "direct"
@@ -174,14 +176,60 @@ def jobs(files=FILES):
         )
 
 
+def lost_calls(cases, prior, replay, lost):
+    """Classify only matched replays of searches the original recipient completed."""
+    counts = Counter()
+    seen = set()
+    for case, before, after in zip(cases, prior, replay, strict=True):
+        if before["uid"] != case["uid"] or after["uid"] != case["uid"]:
+            raise ValueError("Wrong replay order")
+        key = case["name"], case["condition"], case["above"]
+        if key not in lost:
+            continue
+        seen.add(key)
+        first = before["actions"][0]
+        if first[0] != "invalid":
+            continue
+        counts["invalid"] += 1
+        text = after["text"]
+        action = g.e.parse(text, after["done"], g.book)
+        if first != [*action, len(after["tokens"])] or case["condition"] != "card":
+            continue
+        counts["matched"] += 1
+        fields = text.split()
+        month = case["month"]
+        counts["joined"] += text.strip() == "WEB" + month
+        counts["extra"] += len(fields) > 2 and fields[:2] == ["WEB", month]
+        counts["bare"] += fields == ["WEB"]
+    if seen != lost:
+        raise ValueError("Missing search loss")
+    return [
+        len(lost),
+        *(counts[x] for x in ("invalid", "matched", "joined", "extra", "bare")),
+    ]
+
+
 def report(files=ALL):
     table = []
     joined = []
     extra = []
+    losses = []
+    base = None
     for k in files:
         if marker(k).exists():
             score = checked(k)
-            if k in CALCULATION:
+            if k in REPAIRS:
+                if base is None:
+                    base = g.checked(w.FILES[-1], MODE)[0]["minimal"]
+                results, data = g.checked_run(k, MODE)
+                counts = lost_calls(
+                    g.panel(),
+                    data["rows"],
+                    read(marker(k))["rows"],
+                    base - results["minimal"],
+                )
+                losses.append(row(ALL[k], *counts))
+            if k in CALCULATION or k in REPAIRS:
                 extra.append(
                     row(
                         ALL[k],
@@ -235,6 +283,18 @@ def report(files=ALL):
         "|---|---:|---:|---:|",
         *joined,
         "",
+        *(
+            [
+                "Of the starting 2.69B student’s 13 completed searches, Lost counts those the edit missed. Invalid counts rejections on the first turn. Matched requires the correct card in the prompt and identical parsed action and length on replay. The last three columns count matched invalid replies that joined the correct month to the verb, appended extra fields after the correct month, or wrote the verb alone. Other errors remain unclassified. No invalid reply earns credit.",
+                "",
+                "| File | Lost /13 | Invalid | Matched | Joined right | Extra after right | Bare |",
+                "|---|---:|---:|---:|---:|---:|---:|",
+                *losses,
+                "",
+            ]
+            if losses
+            else []
+        ),
         *(
             [
                 "The calculation adapters sometimes write the right command and month, then add more arguments. Right prefix counts valid correct calls plus finished replies whose first two whitespace-separated fields are the correct verb and month. All replies with extra fields remain invalid. A correct prefix cannot establish what the model would have done after receiving a tool result.",

@@ -313,6 +313,8 @@ def across_families(qs, results):
     matched = {
         "rule-reflect-eight": "rule-input-eight",
         "rule-reflect-four": "rule-input-four",
+        "rule-input-eight": "rule-repair-eight",
+        "rule-input-four": "rule-repair-four",
         "rule-repair-flip": "rule-repair-eight",
         "rule-repair-smallflip": "rule-repair-four",
         "rule-remeasure-flip": "rule-remeasure",
@@ -442,7 +444,17 @@ def deployments():
         strong_reference(panels.get(direct.LIMIT, {}), panels.get(r.live.BUDGET, {}))
     )
     families = list(across_families(qs, panels.get(r.live.BUDGET, {})))
-    return details, comparisons, contrasts, costs, coverage, patterns, timing, families
+    return (
+        details,
+        comparisons,
+        contrasts,
+        costs,
+        coverage,
+        patterns,
+        timing,
+        families,
+        panels.get(r.live.BUDGET, {}),
+    )
 
 
 def report():
@@ -555,9 +567,17 @@ def report():
                 )
             )
         lines.append("")
-    tests, comparisons, contrasts, costs, coverage, patterns, timing, families = (
-        deployments()
-    )
+    (
+        tests,
+        comparisons,
+        contrasts,
+        costs,
+        coverage,
+        patterns,
+        timing,
+        families,
+        deliberating,
+    ) = deployments()
     if tests:
         lines += [
             "The evaluation uses another 12 families per task. The 24-token run gives no deliberation. The 768-token run allows deliberation, with a reserved final answer for the students. Neither run receives an answer prefix or candidates. First and Second count pairs with both answers correct for each reversal. Stable counts unchanged answers matching either candidate under the double change, including consistent errors. Whole requires all four correct. Shortcut counts answers choosing the maximum when asked for one true statement or following clue order when it is incorrect.",
@@ -648,6 +668,6 @@ def report():
         + rule_cross.report(rule_cross.FOURTEEN)
         + rule_cross_summary.compare()
         + rule_rank_report.report()
-        + rule_repair_report.report()
+        + rule_repair_report.report(deliberating)
         + rule_subset_report.report()
     )

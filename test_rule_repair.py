@@ -12,6 +12,27 @@ import rule_spectrum as spectrum
 
 
 class Repair(unittest.TestCase):
+    def test_new_successes_cannot_replace_original_ones(self):
+        teacher, base, parent, edit = "teacher", m.r.BASE, m.n.PARENT, m.FULL
+
+        def record(hits, groups):
+            return {
+                "logic": {"hits": hits, "groups": set()},
+                "riddle": {"hits": set(), "groups": groups},
+            }
+
+        puzzles = {
+            teacher: record({1, 2, 3}, set()),
+            base: record({1, 2}, set()),
+            parent: record({1, 3}, {"a", "b"}),
+            edit: record({2, 3, 4}, {"b", "c"}),
+        }
+        searches = {base: {1, 2}, edit: {2, 3}}
+        self.assertEqual(
+            report.shared(puzzles, searches, edit), [2, 1, 1, 1, 1, 0, 2, 1, 2, 1]
+        )
+        self.assertEqual(report.conservation(puzzles), [])
+
     def test_rank_distortion_and_case_changes(self):
         import torch
 
@@ -175,5 +196,7 @@ class Repair(unittest.TestCase):
             self.assertEqual(m.f.marker(k), job.marker)
             self.assertIn(k, m.r.rm.WORK_FILES)
             after = [j for j in tasks if j.key.endswith("-" + k)]
-            self.assertEqual(len(after), 9)
+            self.assertEqual(len(after), 11)
+            self.assertIn("command-replay-" + k, {t.key for t in after})
+            self.assertIn("command-starts-" + k, {t.key for t in after})
             self.assertTrue(all(tasks.index(j) > tasks.index(job) for j in after))

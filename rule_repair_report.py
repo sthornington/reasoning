@@ -27,7 +27,54 @@ def effect(base, trial):
     ]
 
 
-def report():
+def shared(puzzles, searches, k):
+    def hits(key):
+        return set().union(*(puzzles[key][d]["hits"] for d in r.DOMAINS))
+
+    ref = hits("teacher")
+    base = hits(r.BASE) & ref
+    parent = hits(n.PARENT) & ref
+    now = hits(k) & ref
+    letters = puzzles[k]["riddle"]["groups"]
+    return [
+        len(now),
+        len(base & now),
+        len(now - base),
+        len(base - now),
+        len(parent & now),
+        len(puzzles[k]["logic"]["groups"]),
+        len(letters),
+        len(letters & puzzles[n.PARENT]["riddle"]["groups"]),
+        len(searches[k]),
+        len(searches[k] & searches[r.BASE]),
+    ]
+
+
+def conservation(puzzles):
+    import gate_trial as tools
+
+    keys = ("teacher", r.BASE, n.PARENT, *m.PROJECTIONS.values(), *m.RANKS)
+    if any(
+        k not in puzzles or (k != "teacher" and not tools.marker(k, "direct").exists())
+        for k in keys
+    ):
+        return []
+    searches = {k: tools.checked(k, "direct")[0]["minimal"] for k in keys}
+    return [
+        "### Did the repair keep the same puzzles and searches?",
+        "",
+        "Puzzles use 768 tokens. Kept counts correct answers shared with the teacher. Shared, gained and lost compare those answers to the starting student. Parent counts overlap with the calculation adapter on teacher successes. Logic and Letters require all four questions in a family. Same letters counts the calculation adapter’s families solved again.",
+        "",
+        "The independent catalog gives each model 24 tokens per turn. Search requires a correct decision using the minimal calls. Same searches counts the starting student’s successful requests solved again. This short teacher run measures only search under the short budget.",
+        "",
+        "| File | Kept /92 | Shared | Gained | Lost | Parent /40 | Logic /12 | Letters /12 | Same letters /5 | Search /120 | Same searches /13 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *(row(r.MODELS[k], *shared(puzzles, searches, k)) for k in keys),
+        "",
+    ]
+
+
+def report(puzzles=None):
     if not m.DONE.exists():
         return []
     data = m.checked()
@@ -130,4 +177,4 @@ def report():
         "|---|---|---|---:|---:|---:|---:|---:|",
         *sensitivity,
         "",
-    ]
+    ] + conservation(puzzles or {})

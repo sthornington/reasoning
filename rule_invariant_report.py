@@ -209,6 +209,7 @@ def generalization():
 def report():
     import rule_confirm
     import rule_signed
+    import rule_stage
 
     if not m.DONE.exists():
         return []
@@ -237,4 +238,5 @@ def report():
         *generalization(),
         *rule_signed.report(),
         *rule_confirm.report(),
+        *rule_stage.report(),
     ]

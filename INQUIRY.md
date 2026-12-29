@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+Two repairs of the 2.69B student each kept 43 of the 120B teacher’s 92 correct puzzle answers. The starting student kept 33. Each repair gained 25 and lost 15. Fixing two command formatting errors recovered every search the repairs had lost on one catalog.
+
+The [paired results](INQUIRY.md#can-we-restore-calculation-ability-without-losing-searches) compare the same decisions across files. Both repairs retained more teacher answers than their matched controls. Neither met the conservation target.
+
 We found the same error in all 24 logic puzzle families across two panels. Swapping in clues for the wrong answer weakened the right choice when the rule asked for one true statement. It strengthened the right choice when the rule asked for three.
 
 With [768 tokens for each model](INQUIRY.md#did-the-edit-still-help-with-768-tokens), the 120B teacher solved 69 instruction pairs, the starting 2.69B student solved six and the refit solved three. We rejected the refit for deployment.
@@ -1021,6 +1025,46 @@ The two projections kept 31 of the same teacher answers, with five unique to eac
 
 **The controls support a tradeoff.** Both reflections retained the parent’s five letter families and solved zero searches. Relative to its own reflection, the rank-eight projection gained ten teacher puzzle answers and lost 13. At rank four the projection gained nine and lost 15. The corresponding 95% intervals for the net changes were −13 to +7 and −13 to +2. We tested both ranks on the same questions and student. A separate student and an independent task sample would be needed to establish that the technique generalizes.
 
+### Can we restore calculation ability without losing searches?
+
+**Neither repair kept all 13 original searches and the five complete letter puzzle families.** Both preserved more of the teacher’s answers than the earlier projection. We tested the same 2.69B file with different small weight updates. Reducing the update from rank eight to rank four saved 294,912 bytes. The base model stayed the same size.
+
+| File | Teacher answers kept /92 | Complete logic families /12 | Same letter families /5 | Searches /120 | Original searches kept /13 |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 92 | 10 | 5 | 20 | 10 |
+| Starting 2.69B | 33 | 0 | 0 | 13 | 13 |
+| Calculation adapter | 40 | 0 | 5 | 0 | 0 |
+| Projection at rank eight | 36 | 0 | 3 | 12 | 10 |
+| Repair at rank eight | 43 | 0 | 5 | 10 | 9 |
+| Matched reflection at rank eight | 32 | 0 | 1 | 12 | 10 |
+| Projection at rank four | 36 | 0 | 4 | 12 | 10 |
+| Repair at rank four | 43 | 1 | 4 | 11 | 10 |
+| Matched reflection at rank four | 25 | 0 | 0 | 11 | 10 |
+
+The [paired comparison](reports/cognition.md#did-the-repair-keep-the-same-puzzles-and-searches) uses 768 tokens on 96 puzzle questions. The teacher solved 46 of 48 in each skill. Each student repair solved 44, including one the teacher missed. Each kept only 18 of the 33 answers the starting student shared with the teacher. The repairs kept 37 and 34 of the calculation adapter’s 40 teacher successes. Each complete family requires four correct answers.
+
+**The direction of the edit mattered in this experiment.** We protected the inputs seen during tool use and fitted the remaining directions to reproduce the calculation adapter’s responses. Each reflection matches the displacement and singular values before rounding. The repairs kept 11 and 18 more teacher answers than their reflections. The [95% intervals from resampling puzzle families](reports/cognition.md#how-sensitive-are-the-gains-to-which-puzzles-we-sampled) were +1 to +21 and +8 to +29. Against the starting student the interval was −4 to +24 for both. These comparisons reuse one student and one puzzle panel.
+
+The [separate activation test](reports/cognition.md#can-a-second-projection-restore-calculation-responses) supplied checked work and the common answer prefix. Both repairs preserved all 92 of the calculation adapter’s correct preferences at the first distinguishing token on that panel. Replacing just the layer 17 response with its reflection lost two letter preferences at rank eight and four at rank four. This measures a local effect with the work supplied. The independent generation scores above measure the whole task.
+
+The search test allowed 24 tokens per turn. On the independent catalog, each repair gained one new search. Both preserved all 28 previous readings across the two catalogs and added one. Both scored zero on the other catalog’s 72 searches, as did the starting student. The short teacher solved 27 there. These are [limited tool tests](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions).
+
+**Every lost search failed on the first command.** The [replay](reports/cognition.md#why-did-a-predicted-web-start-fail-to-produce-a-valid-command) reproduced the parsed first action and length on all 144 cases per repair. At rank eight, three lost requests added fields after the right month and one joined the month to the verb. At rank four, all three added fields. The [continuation test](ACTIVATIONS.md#can-the-model-use-the-evidence-after-a-malformed-first-call) checks whether the same weights can act on the returned evidence. The original scores give no credit for an invalid command.
+
+### What happened when we accepted the first month?
+
+**Both repairs completed the same 15 searches, including all 13 the starting student solved.** We replayed each file’s own first reply. On invalid requests we inserted a missing space or stopped after the first month field. The parser used the student’s month even if it was wrong. We ran the remaining turns with the same weights, tool service and answer checks.
+
+| File | Strict searches /120 | First replies changed /144 | New successes | Original losses recovered | Complete searches /120 | Correct pairs /60 |
+|---|---:|---:|---:|---:|---:|---:|
+| Starting 2.69B | 13 | 0 | 0 | 0 | 13 | 3 |
+| Repair at rank eight | 10 | 16 | 5 | 4 of 4 | 15 | 5 |
+| Repair at rank four | 11 | 9 | 4 | 3 of 3 | 15 | 5 |
+
+The [continuations and matched controls](reports/cognition.md#did-a-valid-command-lead-to-a-correct-decision) reproduced the original search outcomes under strict parsing. Neither repair changed any reading result or any search whose first reply the parser left alone. Both earlier projections and the rank-eight reflection also solved those same 15 searches. This improvement gives us no reason to prefer the fitted weights for search.
+
+The 120B teacher completed 20 searches with the original parser. Each repair now solved 12 of those same requests. We chose this test after observing the errors. We still need a new catalog and the same interface for the teacher and students before drawing a general conclusion. The result leaves the puzzle losses unchanged.
+
 ### Did protecting tool inputs also protect reasoning?
 
 **It recovered some of the ability lost during calculation training.** We gave the same 56 pairs and 12 interactive games to the 120B teacher and six versions of one 2.69B student. Each reply could use 768 tokens. Both variants of a problem had to be right to earn a pair. The [Fresh panel](reports/cognition.md#do-the-rule-edits-keep-earlier-reasoning-and-tool-decisions) excludes the training questions. It has been used for earlier comparisons.
@@ -1434,7 +1478,7 @@ The direct and deliberating modes differ in both prompt and allowance. These res
 
 Both students returned a final reply to every question. The [stopping records](reports/cognition.md#did-longer-answers-preserve-the-same-teacher-decisions) show that 137 starting replies and 143 edited replies used the full 741-token work allowance. The controller then supplied the answer boundary, reserving up to 24 tokens. The starting file named a valid candidate 139 times and the refit did so 128 times. Each student allocated 3,407.9 MiB in server buffers. Timings exclude loading.
 
-The teacher used its own stopping policy. We matched the total allowance, so we can measure the gap under these policies. The comparison does not isolate the cause of the gap. The edited file changes every generated step, including the tokens the model uses to reason. We cannot yet tell how much damage it causes during deliberation and how much when choosing the final answer.
+The teacher used its own stopping policy. We matched the total allowance, so we can measure the gap under these policies. The edited file changes every generated step, including the tokens the model uses to reason. The [crossed replay](ACTIVATIONS.md#does-the-final-layer-edit-damage-the-work-or-the-answer) holds the work fixed while switching which file produces the answer. A second comparison holds the answering file fixed while changing who generated the work.
 
 ### Did more consistent clue weights improve reasoning?
 

@@ -6,6 +6,37 @@ import command_starts as c
 
 
 class WebStarts(unittest.TestCase):
+    def test_classify_only_reproduced_lost_requests(self):
+        month = next(iter(c.g.book.MONTHS.values()))
+        cases = [
+            {
+                "uid": i,
+                "name": str(i),
+                "condition": "card",
+                "above": True,
+                "month": month,
+            }
+            for i in range(5)
+        ]
+        prior = [{"uid": i, "actions": [["invalid", "", 3]]} for i in range(5)]
+        texts = ["WEB" + month, "WEB " + month + " extra", "WEB", "WEB", "WEB"]
+        replay = [
+            {"uid": i, "tokens": [1, 3, 2], "text": t, "done": True}
+            for i, t in enumerate(texts)
+        ]
+        replay[3]["tokens"] = [1, 2]
+        lost = {(str(i), "card", True) for i in range(4)}
+        self.assertEqual(c.lost_calls(cases, prior, replay, lost), [4, 4, 3, 1, 1, 1])
+        self.assertRaises(ValueError, c.lost_calls, cases, prior, replay[::-1], lost)
+        self.assertRaises(
+            ValueError,
+            c.lost_calls,
+            cases,
+            prior,
+            replay,
+            lost | {("unknown", "card", True)},
+        )
+
     def test_correct_prefix_does_not_count_as_a_valid_command(self):
         month, other = list(dict.fromkeys(c.g.book.MONTHS.values()))[:2]
         cases = [{"uid": "one", "month": month, "condition": "card"}]
