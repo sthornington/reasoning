@@ -17470,6 +17470,24 @@ Gains and losses compare with Base on the same prompts. The last four columns me
 | Fifth | adapter | 72 | 24 | 16 | 7 | 59 | 20 | 39 | 15 | 7 | 6 | 2 | 4 | 0.2109 |
 | Fifth | conditional | 72 | 19 | 7 | 3 | 59 | 15 | 44 | 6 | 3 | 2 | 2 | 8 | 0.7500 |
 
+### Can one down projection replace ten blocks?
+
+The [activation study](ACTIVATIONS.md#can-one-down-projection-carry-ten-missing-blocks) selected blocks 6 through 15 for removal, counting from zero. All four reloaded files have 16 blocks and 1,623,297,024 parameters, down 32.0% from 2,386,197,504. They each occupy 1,001,504,864 bytes, down 29.1% from 1,413,442,464. The embedding and the final block keep their original tensor bytes. The repair changes one surviving down projection. The optional clue adapter adds 159,844 bytes plus two scalar bounds to any of these files.
+
+The target is the update made by the missing blocks in the 26-block student. The teacher selected successful training pairs. The student supplied all activations. The fit used 44 prompts, the cut choice used 22 and the diagnostic check used another 22. Each number compares the remaining error at output positions with the size of the missing update. Plain removal gives 1. Lower is better. The first three columns average the three categories equally. Only the selection score of the positive repair chose the gap. These measurements use recorded inputs to the projection and do not measure subsequent reasoning.
+
+| Removed | Weight change | Fit | Selection | Check | General check | Tool check | Logic check |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 6–15 | repack | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.9999 |
+| 6–15 | repair | 0.0949 | 0.3981 | 0.3293 | 0.5729 | 0.2691 | 0.1460 |
+| 6–15 | reverse | 1.9842 | 1.8613 | 1.9006 | 1.7703 | 1.9464 | 1.9851 |
+| 11–20 | repack | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| 11–20 | repair | 0.1056 | 0.4529 | 0.3810 | 0.6214 | 0.2709 | 0.2506 |
+| 11–20 | reverse | 1.9796 | 1.8303 | 1.8650 | 1.6737 | 1.9570 | 1.9642 |
+| 15–24 | repack | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| 15–24 | repair | 0.1420 | 0.6645 | 0.6259 | 0.8226 | 0.4268 | 0.6282 |
+| 15–24 | reverse | 1.9503 | 1.7372 | 1.7388 | 1.5470 | 1.9157 | 1.7536 |
+
 ### Which stage of generation changed the decision?
 
 The [crossed replay](ACTIVATIONS.md#does-the-final-layer-edit-damage-the-work-or-the-answer) uses the two 2.69B weight files. Each writer generates work once. For each instruction pair both writers and both prompts share the shortest available length. Full counts pairs where every sequence reached 741 tokens. Original and New count correct pairs on the two live runs. Replay gives the same file its own matched work with a fixed answer boundary. Changed counts pairs solved on only one side of each comparison.

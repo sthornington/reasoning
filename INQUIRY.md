@@ -2,6 +2,8 @@
 
 On fresh puzzles a 159,844-byte adapter raised the 2.39B student from 10 to 22 of 72 pairs after work. With immediate answers the score rose from 12 to 25. The new method lost six earlier successes after work and seven in the immediate comparison. All puzzles use one logic generator.
 
+**We exported a 1.62B student.** Removing ten blocks cut file size by 29.1%. The [one-matrix repair](INQUIRY.md#what-happened-when-we-removed-ten-blocks) reduced the average error in the missing activation update by 67% on 22 held-out calibration prompts. Generated answers, tool use, memory and speed still need separate tests.
+
 [What repeated with the local adapter?](INQUIRY.md#what-repeated-with-the-local-adapter) · [Which prediction failed?](INQUIRY.md#did-the-recovery-prediction-hold) · [Can we protect tool requests?](INQUIRY.md#when-should-the-adapter-stay-off) · [How much of the teacher survives?](INQUIRY.md#which-teacher-successes-survived-the-filter)
 
 On a separate [sixth panel](INQUIRY.md#did-protecting-the-gate-help-on-a-fresh-panel), the teacher solved 54 pairs. A standalone weight edit kept eight, up from seven. Using the edit only at the first answer token kept eleven. The teacher comparison for the seventh panel is pending.
@@ -6405,3 +6407,25 @@ On two reused panels that did not enter the block choice, the adapter recovered 
 | Conditional | 39 | 33 | 78 | 20 | 2 |
 
 The [panel breakdown](reports/cognition.md#which-teacher-answers-did-the-immediate-adapter-recover) shows how uneven the gains were. With the filter, the student kept 19 of the teacher’s 56 successes on Confirmation, up from six. It kept 14 of 55 on Fourth, up from nine. Across 24 groups, eleven were unchanged, ten improved and one worsened. The two-sided grouped p-value was 0.0127. This is a retrospective comparison with multiple variants. The separate seventh-panel test remains the primary comparison.
+
+### What happened when we removed ten blocks?
+
+The original student has 26 transformer blocks. We [measured three possible cuts](reports/cognition.md#can-one-down-projection-replace-ten-blocks) using training prompts. Removing blocks 6 through 15 gave the best fit on a separate selection set. We folded a prediction of the missing blocks’ combined update into the down projection of block 5. This repair needs no additional weights at inference. The teacher identified training logic pairs that it solved. The smaller model supplied all activations for fitting the repair.
+
+| Deployment | Blocks | Parameters | File bytes |
+|---|---:|---:|---:|
+| Project | 26 | 2,386,197,504 | 1,413,442,464 |
+| Each reduced file | 16 | 1,623,297,024 | 1,001,504,864 |
+
+We compared four ways of writing the smaller model. The table uses 22 prompts held out of fitting and selection. For each category we measured the size of the error in the predicted update relative to omitting the update altogether. A smaller number means the remaining weights reproduce more of the missing signal. The average gives each category equal weight.
+
+| Change to block 5 | General text | Tool actions | Logic | Average error |
+|---|---:|---:|---:|---:|
+| None | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| Requantize only | 1.0000 | 1.0000 | 0.9999 | 1.0000 |
+| Add the fitted update | 0.5729 | 0.2691 | 0.1460 | 0.3293 |
+| Subtract the fitted update | 1.7703 | 1.9464 | 1.9851 | 1.9006 |
+
+We also loaded all four files into the native decoder on the CPU and checked the last position on one held-out prompt from each category. Each model produced finite logits. After plain removal the block 5 outputs matched the original exactly. With the repair, relative error was 0.5723 for general text, 0.5351 for the tool example and 0.1596 for logic. These three spot checks use a single position per prompt. The table uses all sampled output positions on the 22 prompts.
+
+The fit recovered the logic signal most closely and left the largest error on general text. This test measures just one point in the forward pass. It cannot tell us whether later blocks use the predicted signal correctly. The behavioral comparison covers actual replies, complete searches, reading, other kinds of reasoning and interactive games. File bytes exclude the optional clue adapter and runtime.
