@@ -40965,6 +40965,55 @@ These are reported server buffers and total generation time on this panel.
 | local | 3,107.41 | 324.39 |
 | correct | 3,107.41 | 308.92 |
 
+### Could sixteen-channel moves preserve independent reasoning?
+
+All files receive the same 768 tokens per turn. The two draws cover 96 unaided pairs in six skills. Evidence covers 16 pairs and games covers 24 interactions. All students run without an adapter.
+
+Kept, Missed and Extra compare with the teacher. Gained and Lost count changes among teacher successes relative to the original Local file. Reopening Local requires all original outputs to match.
+
+| Method | Test | Solved | Teacher | Kept | Missed | Extra | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Wider | balance | 16 | 16 | 16 | 0 | 0 | 16 | 0 |
+| Wider | order | 14 | 15 | 13 | 2 | 1 | 13 | 0 |
+| Wider | grid | 16 | 16 | 16 | 0 | 0 | 10 | 0 |
+| Wider | evidence | 13 | 16 | 13 | 3 | 0 | 10 | 0 |
+| Wider | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| Wider | riddle | 4 | 13 | 3 | 10 | 1 | 3 | 0 |
+| Wider | rule | 5 | 4 | 3 | 1 | 2 | 3 | 0 |
+| Wider | unaided | 55 | 80 | 51 | 29 | 4 | 45 | 0 |
+| Wider | games | 11 | 24 | 11 | 13 | 0 | 11 | 0 |
+| Wider | draw 1 | 27 | 40 | 25 | 15 | 2 | 22 | 0 |
+| Wider | draw 2 | 28 | 40 | 26 | 14 | 2 | 23 | 0 |
+| local | balance | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| local | order | 0 | 15 | 0 | 15 | 0 | 0 | 0 |
+| local | grid | 6 | 16 | 6 | 10 | 0 | 0 | 0 |
+| local | evidence | 3 | 16 | 3 | 13 | 0 | 0 | 0 |
+| local | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| local | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 0 |
+| local | rule | 0 | 4 | 0 | 4 | 0 | 0 | 0 |
+| local | unaided | 6 | 80 | 6 | 74 | 0 | 0 | 0 |
+| local | games | 0 | 24 | 0 | 24 | 0 | 0 | 0 |
+| local | draw 1 | 3 | 40 | 3 | 37 | 0 | 0 | 0 |
+| local | draw 2 | 3 | 40 | 3 | 37 | 0 | 0 | 0 |
+| pair | balance | 2 | 16 | 2 | 14 | 0 | 2 | 0 |
+| pair | order | 0 | 15 | 0 | 15 | 0 | 0 | 0 |
+| pair | grid | 5 | 16 | 5 | 11 | 0 | 4 | 5 |
+| pair | evidence | 4 | 16 | 4 | 12 | 0 | 3 | 2 |
+| pair | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| pair | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 0 |
+| pair | rule | 0 | 4 | 0 | 4 | 0 | 0 | 0 |
+| pair | unaided | 7 | 80 | 7 | 73 | 0 | 6 | 5 |
+| pair | games | 0 | 24 | 0 | 24 | 0 | 0 | 0 |
+| pair | draw 1 | 4 | 40 | 4 | 36 | 0 | 3 | 2 |
+| pair | draw 2 | 3 | 40 | 3 | 37 | 0 | 3 | 3 |
+
+These are reported server buffers and total generation time on this panel.
+
+| Method | MiB | Seconds |
+|---|---:|---:|
+| local | 3,107.41 | 324.39 |
+| pair | 3,107.41 | 326.83 |
+
 ### Can the search update stay quiet on reasoning inputs?
 
 The [fixed adapter test](ACTIVATIONS.md#can-a-fixed-search-adapter-protect-the-reasoning-path) changes the input rows at 16 sites. Dual uses bare states for reasoning and original adapted states for tools. Active uses adapted states throughout. Permuted shuffles which histories to protect. Matched rescales the original update at each site to give the same total output energy on the fit mixture as Dual.
@@ -41751,6 +41800,137 @@ For each test, split the deliberating teacher’s successes by which starting fi
 | local | high | search pairs | – | – | 9/12 | 8/81 |
 | local | high | reading | 15/15 | 12/14 | 5/6 | 3/13 |
 | local | high | reading pairs | 3/3 | 4/5 | 1/2 | 5/14 |
+
+### Did one layer protect unaided reasoning?
+
+High, Weak and Low exchange a single site in Dual. Reverse imports the high site into Original. All changes and the loss breakdown use Dual as the baseline, including for Reverse. Restore reopens Original.
+
+All files had up to 768 tokens per turn. Each unaided pair requires both answers. The two draws have 48 pairs each. Evidence and interactive games are separate.
+
+Original uses the starting adapter. Restore requires exact replay after testing all edits. Rows appear after verification. Reported buffers and total generation time cover the whole panel. Early termination changes the work done.
+
+| Layout | File | Unaided /96 | First /48 | Second /48 | Evidence /16 | Games /24 | MiB | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | bare | 55 | 27 | 28 | 13 | 11 | 3,368.86 | 332.63 |
+| parent | original | 7 | 3 | 4 | 0 | 4 | 3,370.27 | 138.64 |
+| parent | dual | 50 | 24 | 26 | 14 | 13 | 3,370.27 | 351.70 |
+| parent | high | 47 | 23 | 24 | 13 | 8 | 3,370.27 | 332.13 |
+
+Kept and Missed partition the teacher's successes. Extra counts successes beyond them. Gained and Lost compare teacher successes with those retained by Dual. Lost from bare uses the unadapted file as the reference instead. Counts overlap across tasks and budgets.
+
+| Layout | File | Budget | Test | Solved | Teacher | Kept | Missed | Extra | Gained | Lost | Lost from bare |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | bare | 768 | balance | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | bare | 768 | order | 14 | 15 | 13 | 2 | 1 | 3 | 0 | 0 |
+| parent | bare | 768 | grid | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | bare | 768 | evidence | 13 | 16 | 13 | 3 | 0 | 2 | 3 | 0 |
+| parent | bare | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| parent | bare | 768 | riddle | 4 | 13 | 3 | 10 | 1 | 3 | 3 | 0 |
+| parent | bare | 768 | rule | 5 | 4 | 3 | 1 | 2 | 2 | 0 | 0 |
+| parent | bare | 768 | unaided | 55 | 80 | 51 | 29 | 4 | 8 | 3 | 0 |
+| parent | bare | 768 | games | 11 | 24 | 11 | 13 | 0 | 2 | 4 | 0 |
+| parent | bare | 768 | draw 1 | 27 | 40 | 25 | 15 | 2 | 5 | 2 | 0 |
+| parent | bare | 768 | draw 2 | 28 | 40 | 26 | 14 | 2 | 3 | 1 | 0 |
+| parent | original | 768 | balance | 0 | 16 | 0 | 16 | 0 | 0 | 16 | 16 |
+| parent | original | 768 | order | 1 | 15 | 1 | 14 | 0 | 0 | 9 | 12 |
+| parent | original | 768 | grid | 2 | 16 | 2 | 14 | 0 | 0 | 14 | 14 |
+| parent | original | 768 | evidence | 0 | 16 | 0 | 16 | 0 | 0 | 14 | 13 |
+| parent | original | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| parent | original | 768 | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 3 | 3 |
+| parent | original | 768 | rule | 4 | 4 | 2 | 2 | 2 | 1 | 0 | 1 |
+| parent | original | 768 | unaided | 7 | 80 | 5 | 75 | 2 | 1 | 42 | 46 |
+| parent | original | 768 | games | 4 | 24 | 4 | 20 | 0 | 0 | 9 | 8 |
+| parent | original | 768 | draw 1 | 3 | 40 | 2 | 38 | 1 | 1 | 21 | 23 |
+| parent | original | 768 | draw 2 | 4 | 40 | 3 | 37 | 1 | 0 | 21 | 23 |
+| parent | dual | 768 | balance | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | dual | 768 | order | 11 | 15 | 10 | 5 | 1 | 0 | 0 | 3 |
+| parent | dual | 768 | grid | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | dual | 768 | evidence | 14 | 16 | 14 | 2 | 0 | 0 | 0 | 2 |
+| parent | dual | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| parent | dual | 768 | riddle | 4 | 13 | 3 | 10 | 1 | 0 | 0 | 3 |
+| parent | dual | 768 | rule | 3 | 4 | 1 | 3 | 2 | 0 | 0 | 2 |
+| parent | dual | 768 | unaided | 50 | 80 | 46 | 34 | 4 | 0 | 0 | 8 |
+| parent | dual | 768 | games | 13 | 24 | 13 | 11 | 0 | 0 | 0 | 2 |
+| parent | dual | 768 | draw 1 | 24 | 40 | 22 | 18 | 2 | 0 | 0 | 5 |
+| parent | dual | 768 | draw 2 | 26 | 40 | 24 | 16 | 2 | 0 | 0 | 3 |
+| parent | high | 768 | balance | 15 | 16 | 15 | 1 | 0 | 0 | 1 | 1 |
+| parent | high | 768 | order | 12 | 15 | 11 | 4 | 1 | 3 | 2 | 3 |
+| parent | high | 768 | grid | 14 | 16 | 14 | 2 | 0 | 0 | 2 | 2 |
+| parent | high | 768 | evidence | 13 | 16 | 13 | 3 | 0 | 1 | 2 | 3 |
+| parent | high | 768 | logic | 1 | 16 | 1 | 15 | 0 | 1 | 0 | 0 |
+| parent | high | 768 | riddle | 2 | 13 | 2 | 11 | 0 | 0 | 1 | 3 |
+| parent | high | 768 | rule | 3 | 4 | 1 | 3 | 2 | 0 | 0 | 2 |
+| parent | high | 768 | unaided | 47 | 80 | 44 | 36 | 3 | 4 | 6 | 11 |
+| parent | high | 768 | games | 8 | 24 | 8 | 16 | 0 | 1 | 6 | 6 |
+| parent | high | 768 | draw 1 | 23 | 40 | 22 | 18 | 1 | 3 | 3 | 6 |
+| parent | high | 768 | draw 2 | 24 | 40 | 22 | 18 | 2 | 1 | 3 | 5 |
+
+For each test, split the deliberating teacher’s successes by which starting files solved them. Each fraction gives how many the edited file solved in that group. Both means both starting files. Neither shows successes gained beyond the two. A dash marks an empty group. The same edits stay active across tasks.
+
+| Layout | File | Test | Both | Bare only | Original adapter only | Neither |
+|---|---|---|---:|---:|---:|---:|
+| parent | high | unaided | 4/5 | 36/46 | – | 4/29 |
+| parent | high | draw 1 | 1/2 | 18/23 | – | 3/15 |
+| parent | high | draw 2 | 3/3 | 18/23 | – | 1/14 |
+| parent | high | evidence | – | 10/13 | – | 3/3 |
+| parent | high | games | 2/3 | 3/8 | 1/1 | 2/12 |
+
+### Did the fixed search edits transfer to another year?
+
+The [separate year protocol](ACTIVATIONS.md#does-separating-the-two-paths-transfer-to-another-year) uses the same adapters as the first two catalogs. Each wording has 120 searches, including 60 pairs with opposite verdicts, and 24 readings. Both requires success on the same item in both wordings. Changes refer to the original adapter on that layout. Restore reopens the original and checks all actions.
+
+| Layout | File | Test | Familiar | Reworded | Both | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|
+| parent | original | Search | 95 | 85 | 84 | 0 | 0 |
+| parent | original | Paired search | 47 | 38 | 38 | 0 | 0 |
+| parent | original | Read | 24 | 24 | 24 | 0 | 0 |
+| parent | dual | Search | 88 | 76 | 74 | 2 | 12 |
+| parent | dual | Paired search | 41 | 34 | 34 | 2 | 6 |
+| parent | dual | Read | 24 | 24 | 24 | 0 | 0 |
+| parent | active | Search | 91 | 75 | 73 | 2 | 13 |
+| parent | active | Paired search | 43 | 34 | 34 | 2 | 6 |
+| parent | active | Read | 24 | 24 | 24 | 0 | 0 |
+| parent | restore | Search | 95 | 85 | 84 | 0 | 0 |
+| parent | restore | Paired search | 47 | 38 | 38 | 0 | 0 |
+| parent | restore | Read | 24 | 24 | 24 | 0 | 0 |
+
+Students use 24 tokens per action. Kept and Missed partition the teacher's successes under both wordings. Extra counts other student successes. Gained and Lost count changes among teacher successes.
+
+| Layout | File | Test | Budget | Teacher | Kept | Missed | Extra | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | original | Search | 24 | 45 | 36 | 9 | 48 | 0 | 0 |
+| parent | original | Search | 768 | 117 | 81 | 36 | 3 | 0 | 0 |
+| parent | original | Paired search | 24 | 14 | 11 | 3 | 27 | 0 | 0 |
+| parent | original | Paired search | 768 | 57 | 38 | 19 | 0 | 0 | 0 |
+| parent | original | Read | 24 | 18 | 18 | 0 | 6 | 0 | 0 |
+| parent | original | Read | 768 | 24 | 24 | 0 | 0 | 0 | 0 |
+| parent | dual | Search | 24 | 45 | 37 | 8 | 37 | 1 | 0 |
+| parent | dual | Search | 768 | 117 | 72 | 45 | 2 | 2 | 11 |
+| parent | dual | Paired search | 24 | 14 | 12 | 2 | 22 | 1 | 0 |
+| parent | dual | Paired search | 768 | 57 | 34 | 23 | 0 | 2 | 6 |
+| parent | dual | Read | 24 | 18 | 18 | 0 | 6 | 0 | 0 |
+| parent | dual | Read | 768 | 24 | 24 | 0 | 0 | 0 | 0 |
+| parent | active | Search | 24 | 45 | 37 | 8 | 36 | 1 | 0 |
+| parent | active | Search | 768 | 117 | 72 | 45 | 1 | 2 | 11 |
+| parent | active | Paired search | 24 | 14 | 12 | 2 | 22 | 1 | 0 |
+| parent | active | Paired search | 768 | 57 | 34 | 23 | 0 | 2 | 6 |
+| parent | active | Read | 24 | 18 | 18 | 0 | 6 | 0 | 0 |
+| parent | active | Read | 768 | 24 | 24 | 0 | 0 | 0 | 0 |
+| parent | restore | Search | 24 | 45 | 36 | 9 | 48 | 0 | 0 |
+| parent | restore | Search | 768 | 117 | 81 | 36 | 3 | 0 | 0 |
+| parent | restore | Paired search | 24 | 14 | 11 | 3 | 27 | 0 | 0 |
+| parent | restore | Paired search | 768 | 57 | 38 | 19 | 0 | 0 | 0 |
+| parent | restore | Read | 24 | 18 | 18 | 0 | 6 | 0 | 0 |
+| parent | restore | Read | 768 | 24 | 24 | 0 | 0 | 0 | 0 |
+
+Reported server buffers and elapsed generation time cover both wordings.
+
+| Layout | File | MiB | Seconds |
+|---|---|---:|---:|
+| parent | original | 3,370.27 | 25.88 |
+| parent | dual | 3,370.27 | 27.20 |
+| parent | active | 3,370.27 | 26.97 |
+| parent | restore | 3,370.27 | 25.96 |
 
 ### Did the tied rows improve independent decisions?
 

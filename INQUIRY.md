@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-One fixed 3.25B student now solves 50 of 96 unaided pairs and 124 of 192 searches. Before the edit, enabling its search adapter took reasoning from 55 pairs down to seven while raising searches from 27 to 136. The edit recovered much of the reasoning on both draws and kept most search successes. The 120B teacher still solved 34 unaided pairs the student missed.
+One fixed 3.25B student now solves 50 of 96 unaided pairs and 124 of 192 searches. Before the edit, enabling its search adapter took reasoning from 55 pairs down to seven while raising searches from 27 to 136. The edit recovered much of the reasoning on both draws and kept most search successes. The 120B teacher still solved 34 unaided pairs the student missed. Restoring one layer recovered six searches but reduced reasoning to 47 pairs and games from 13 wins to eight.
 
 We can now suppress most of the search adapter’s activity on saved reasoning examples while keeping its response to tool inputs close to the original. The same edit had opposite effects on two 1.258 GB models. Local completed 51 searches instead of 41. Conditional fell from 68 to 36. Both still lost searches the teacher solved.
 
@@ -10467,6 +10467,40 @@ For the wider student, yes on five searches. We [ran all the searches](reports/c
 The wider model corrected five unnecessary lookups and one verdict. On Local it corrected three opening actions and two verdicts. On Conditional one verdict improved but three required follow-up calls failed. This procedure found a layer with a reproducible effect on matching a record to a question. The full behavior still depends on the other weights around it.
 
 The wider model also improved with both control edits. Restoring layer 18 gave 127 searches and 52 opposite pairs. Restoring layer 10 gave 128 and 53. They fixed two and three unnecessary calls respectively, plus one verdict each. Layer 13 leads by two or three individual searches and ties layer 10 on pairs. The reverse swap, moving Dual's layer 13 into the original search adapter, solved 137 searches compared with 136 for that starting point. Neither direction of change alone establishes that reasoning was preserved. The 50 unaided pairs above belong to Dual before any of these one-layer exchanges.
+
+### What did the six recovered searches cost?
+
+**The layer 13 edit failed the conservation test.** When we [used that exact file for independent reasoning](reports/cognition.md#did-one-layer-protect-unaided-reasoning), it gave up six unaided pairs and six games that Dual and the 120B teacher had both solved. Some losses were concealed by new successes. Gained and Lost count changes among teacher successes. The teacher here had up to 768 tokens. The two search rows overlap.
+
+| Task | Dual | Layer 13 | Teacher | Kept by layer 13 | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| Unaided pairs /96 | 50 | 47 | 80 | 44 | 4 | 6 |
+| Evidence pairs /16 | 14 | 13 | 16 | 13 | 1 | 2 |
+| Interactive games /24 | 13 | 8 | 24 | 8 | 1 | 6 |
+| Searches /192 | 124 | 130 | 188 | 126 | 6 | 0 |
+| Opposite search pairs /96 | 51 | 53 | 93 | 51 | 2 | 0 |
+
+Layer 13 recovered one logic pair and three ordering pairs among the teacher's successes. It lost two ordering pairs, two grids, one balance pair and one riddle. The cost on games was larger than the change in the total score on reasoning. Across the two unaided draws, Dual solved 24 and 26, and the new file solved 23 and 24. The two files have identical size and rank.
+
+This gives a reproducible example of finding a useful decision inside the model and changing it in an exported file. It also shows the cost of restoring all four input rows at that layer. A more selective intervention must protect the reasoning and game responses while changing when the search should end.
+
+### Did the ordering transfer to a different year?
+
+The small search advantage of Active over Dual did not repeat. We [retested the unchanged adapters](reports/cognition.md#did-the-fixed-search-edits-transfer-to-another-year) on a separate archive from 2022. A success here requires the same correct search or reading with both familiar and changed wording. The stricter pair measure requires two opposite verdicts and the right evidence under both wordings. These records were outside the fit, although we have used this archive for other experiments.
+
+| File | Tokens per action | Searches /120 | Opposite pairs /60 | Readings /24 |
+|---|---:|---:|---:|---:|
+| Wider with original search adapter | 24 | 84 | 38 | 24 |
+| Wider with Dual | 24 | 74 | 34 | 24 |
+| Wider with Active | 24 | 73 | 34 | 24 |
+| 120B teacher | 24 | 45 | 14 | 18 |
+| 120B teacher with deliberation | 768 | 117 | 57 | 24 |
+
+Both edits retained 72 of the deliberating teacher's 117 search successes. Each gained two and lost 11 compared with the original adapter on those teacher successes. The students exceeded the teacher at the short response limit. The longer teacher evaluation reveals how much performance remains available with more time to think. Reopening the original adapter reproduced every action.
+
+### Did the earlier sixteen-channel sorting method preserve reasoning?
+
+[Pair on the smaller file](reports/cognition.md#could-sixteen-channel-moves-preserve-independent-reasoning) solved seven of 96 unaided pairs, compared with six for Local and 80 for the teacher. Pair gained six teacher successes but lost five. The net gain occurred only on the first draw. Pair solved four evidence pairs and won no games. This unadapted 1,258,392,480-byte file was a separate experiment from the wider adapter results. Its small advantage in total score conceals a large change in which items it solved.
 
 ### Did the last layer still distinguish opposite questions?
 
