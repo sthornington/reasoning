@@ -448,6 +448,7 @@ def sequence_jobs():
                             import dense_bridge
                             import dense_bridge_trial
                             import dense_component
+                            import dense_contrast
                             import dense_count
                             import dense_count_fit
                             import dense_count_tools
@@ -644,6 +645,7 @@ def sequence_jobs():
                             yield from route_probes[5:]
                             yield dense_route_trial.score_job()
                             yield from dense_survivor_trial.jobs("residual")
+                            yield dense_contrast.job()
                             yield from dense_survivor_trial.jobs("tools")
                             yield from dense_route_trial.jobs("tools")
                             yield from dense_additive_transfer.jobs()

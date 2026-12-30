@@ -10107,6 +10107,10 @@ The Local cut chose the wrong tool first 92 times. The Conditional cut chose the
 
 The [rank-four comparison](reports/cognition.md#did-the-four-search-directions-survive-pruning) removes unused repair slots and leaves the search projection active at 16 layers. The resulting file and adapter together occupy 1,259,541,760 bytes. Recalibrating the four input rows on the compact model’s own activations lowered paired error from 0.948 to 0.761 and from 0.917 to 0.746. Error on the 64 tool histories fell from 0.145 to 0.0075 and from 0.165 to 0.0072. These measurements hold the activations at each layer fixed. We are testing how the smaller deployment handles complete searches.
 
+**The correction helps the first decision in both cuts, but most of the gap remains.** The wider student chose the correct first token on 55 of 64 histories. After pruning, the two files scored 26 and 24. Recalibration brought them to 32 and 31. Each still missed 31 decisions the wider student got right. New successes partly offset those losses.
+
+[Borrowing all four values from the wider model](reports/cognition.md#can-restoring-the-search-coordinates-recover-the-wider-computation) at every active layer brought the scores to 33 and 34. This intervention needs the wider model during inference. The controls reproduced all 480 original traces on each cut. Even this direct replacement left most of the first-token gap, so correcting those four values alone appears insufficient. These checks do not measure complete searches or reasoning accuracy.
+
 ### Could the teacher-guided logic edit move the answers far enough?
 
 **Only two of 48 missed changing pairs were within reach of the measured score movement.** We used 12 four-question groups the 120B teacher solved completely to identify 128 channels in layer 23. The same letter change matters under one rule and leaves the holder unchanged under another. This test requires an immediate letter and a stop from the student. The teacher had time to deliberate.

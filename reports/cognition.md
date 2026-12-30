@@ -38437,6 +38437,31 @@ The checks use the same uncorrected compact activations from 256 other histories
 
 The prediction that Live would reduce paired error against all three comparison files in both layouts passed.
 
+### Can restoring the search coordinates recover the wider computation?
+
+Transplant borrows four activations at every evaluated position of 16 layers from the wider student. Self replaces them with the restricted file’s recorded values. The wider model reproduced all original traces. Self and Restore reproduced all restricted traces. The other rows run independently. The first token of the expected action was top ranked on 55 of 64 tool histories in the wider model. Gained and lost compare to that result. A correct first token is only part of a complete action.
+
+Recovery measures the reduction in squared distance to the wider final residual relative to Restricted, pooled across prompts. Levels and changes use separate normalization for each family. Check covers 256 histories. Reasoning covers 224 prompts from two draws.
+
+| Cut | Fit | Token /64 | Gained | Lost | Check recovery | Levels | Changes | Reasoning recovery | Levels | Changes |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| local | restricted | 26 | 6 | 35 | 0.00% | 0.45394 | 1.13989 | 0.00% | 0.53996 | 1.95569 |
+| local | self | 26 | 6 | 35 | 0.00% | 0.45394 | 1.13989 | 0.00% | 0.53996 | 1.95569 |
+| local | transplant | 33 | 8 | 30 | 0.65% | 0.44825 | 1.18327 | 5.59% | 0.50850 | 2.09653 |
+| local | off | 18 | 0 | 37 | -48.80% | 0.68438 | 1.11978 | -82.68% | 0.98320 | 1.55139 |
+| local | wide | 25 | 6 | 36 | -3.85% | 0.47064 | 1.19873 | -5.15% | 0.56547 | 2.12471 |
+| local | live | 32 | 8 | 31 | 0.76% | 0.44812 | 1.17180 | 5.76% | 0.50759 | 2.02344 |
+| local | reverse | 19 | 0 | 36 | -9.89% | 0.50185 | 1.11984 | -17.29% | 0.63194 | 1.82841 |
+| local | restore | 26 | 6 | 35 | 0.00% | 0.45394 | 1.13989 | 0.00% | 0.53996 | 1.95569 |
+| conditional | restricted | 24 | 8 | 39 | 0.00% | 0.44867 | 1.16887 | 0.00% | 0.54326 | 2.06661 |
+| conditional | self | 24 | 8 | 39 | 0.00% | 0.44867 | 1.16887 | 0.00% | 0.54326 | 2.06661 |
+| conditional | transplant | 34 | 7 | 28 | -1.15% | 0.45269 | 1.21565 | -1.31% | 0.55032 | 2.12345 |
+| conditional | off | 11 | 8 | 52 | -47.18% | 0.66783 | 1.10161 | -73.89% | 0.94547 | 1.59896 |
+| conditional | wide | 29 | 5 | 31 | -6.41% | 0.47857 | 1.18695 | -12.57% | 0.61155 | 2.08086 |
+| conditional | live | 31 | 7 | 31 | -0.75% | 0.45116 | 1.19401 | -1.52% | 0.55060 | 2.02600 |
+| conditional | reverse | 17 | 8 | 46 | -8.02% | 0.48672 | 1.11822 | -14.76% | 0.62192 | 1.91815 |
+| conditional | restore | 24 | 8 | 39 | 0.00% | 0.44867 | 1.16887 | 0.00% | 0.54326 | 2.06661 |
+
 ### At which action did the compact model lose the search?
 
 Each search contributes to one column at the first departure from the required actions. The first four columns refer to the opening. Source means choosing the wrong tool, Key means the right tool with the wrong argument and Early answer means answering before a required lookup. Bad opening and Bad finish include malformed or unfinished replies. Later request covers any failure at the second required lookup. Extra is a lookup after obtaining the required evidence. Verdict requires correct citations. Every success was reconciled with the original independent score.
