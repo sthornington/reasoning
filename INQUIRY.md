@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-On 256 new decisions about missing evidence, the original 1.38 GB student with search enabled scored 183. The refit fell to 133. Removing any one training family's contribution failed to restore the original performance. The 120B teacher solved all 192 questions on a separate test. The new questions test whether to seek a document. Carrying out the search is a separate test.
+The 120B teacher got all 256 new document decisions right with time to reason. The 1.38 GB student choosing immediately got 183 right with its search adapter, 133 after a full refit and 193 when we added only the teacher’s activation signal. Adding only the teacher’s answers gave 195. Both additions lost ground on earlier questions. The 120B teacher solved all 192 questions on a separate test.
 
 On 256 immediate decisions the 120B teacher scored 191, the compact student 132 and the student with the layer 20 edit 130. Giving the student a live teacher signal and four related questions raised its score to 145. One teacher score matched eight internal coordinates on that test.
 
@@ -9953,6 +9953,31 @@ Our [prediction about logic supervision](reports/cognition.md#did-logic-supervis
 Removing the contribution from supplied evidence improved the full refit on seven name pairs and tied once. It still lost 29 correct decisions on balance relative to the original. No file got all 16 variants correct for even one name pair and document type. Restoring the original file reproduced all 832 score vectors.
 
 The full fit and the control that aimed for ties disagreed on 137 answers despite scoring one apart. That makes their similar totals weak evidence for a shared cause. The [next test](ACTIVATIONS.md#did-subtracting-the-old-preference-cause-the-damage) subtracts the control's fitted row from the full edit and tests the resulting file. All of these student decisions rank two outputs immediately.
+
+The 120B teacher solved all 256, including all 16 complete sets. It averaged 96.7 generated tokens per response with a ceiling of 768. The original student missed 73 teacher successes. The refit missed 123. This comparison includes a difference in time to deliberate. It measures whether to look for a document. It does not test carrying out a search.
+
+### How much of the change followed the question alone?
+
+**The wording of the question alone accounted for 71.6% of the squared change in the refit's YES minus NO score.** The edit shifted the student toward saying it needed another document and away from saying it had enough. That shift averaged 1.97 logits in each direction, even though the right answer depended on which document was present.
+
+We [separated the change into contrasts](reports/cognition.md#did-the-refit-track-the-question-independently-of-the-facts) within each group of 16. Only 0.14% followed the combination of which document was needed, which was available and which question was asked. The average margin favoring the right answer rose from 0.573 to 0.631 logits even as 50 fewer answers were right. A better average margin can hide many individual decisions crossing the wrong way.
+
+Removing just the question component in a calculation using all 16 variants gave 186 correct, up from 133. This uses information across questions and is not a deployed result. The [weight test](ACTIVATIONS.md#does-the-question-alone-drive-the-edit) estimates the question direction from separate examples, then changes one row of weights. Each test question must stand alone.
+
+### What if we keep the original preference and add only the teacher signal?
+
+**Keeping the original preference recovered the document score, but the gain did not hold on earlier questions.** The full fit tries to replace the student's score with a target from the teacher. We [subtracted a control row](reports/cognition.md#what-happened-when-the-students-original-margin-was-left-in-place) fitted toward a tie. The remaining change depends on the teacher signal. We tried both the measured effect of intervening on the teacher and the teacher's final answers.
+
+| Same weights for decisions and actions | Documents /256 | Recent /256 | Earlier /256 | Search /192 | Reading /48 |
+|---|---:|---:|---:|---:|---:|
+| Original | 183 | 133 | 152 | 37 | 1 |
+| Full refit | 133 | 152 | 140 | 40 | 3 |
+| Add intervention signal | 193 | 150 | 133 | 39 | 4 |
+| Add final answers | 195 | 146 | 135 | 37 | 3 |
+
+The intervention signal alone gained 60 document decisions and lost 50 relative to the original. Keeping half the change toward a tie gave 166 correct. Reversing the sign of the intervention signal gave 141. These are measured scores from exported files on questions already used for diagnosis. A new wording test is needed to establish transfer.
+
+All four deployments use the same short allowance for each local tool action. Adding the intervention signal recovered 13 searches and broke 11. Adding the final answers recovered 12 and broke 12. The document decisions ask whether to search. These separate simulated searches require issuing requests and using the evidence to make a decision.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

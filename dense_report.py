@@ -3,6 +3,7 @@
 from collections import Counter
 
 import dense_additive_report as additive
+import dense_additive_transfer as replicate
 import dense_alias_report as alias
 import dense_alias_retry as retry
 import dense_atoms_report as atoms
@@ -14,6 +15,7 @@ import dense_cross_order as order_check
 import dense_cross_report as cross
 import dense_cross_tools as cross_tools
 import dense_deduction_report as deduction
+import dense_document_parts as documents
 import dense_family_report as family
 import dense_five_report as five
 import dense_flow_fit as flow_fit
@@ -27,6 +29,7 @@ import dense_output_effect as effect
 import dense_output_report as output
 import dense_path_exchange as exchange
 import dense_path_metrics as paths
+import dense_polarity_report as polarity
 import dense_predict_report as predict
 import dense_preference_report as preference
 import dense_reply_report as reply_audit
@@ -437,5 +440,8 @@ def report():
         *resident.report(teacher, diagnostic),
         *boundary.report(),
         *family.report(),
+        *documents.report(),
         *additive.report(),
+        *polarity.report(),
+        *replicate.report(),
     ]

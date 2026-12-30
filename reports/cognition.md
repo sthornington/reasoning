@@ -37928,14 +37928,15 @@ The 256 fresh questions reuse eight name pairs, two document types and two state
 
 | File | Right /256 | Invalid | Order changes /128 | Full sets /16 | Teacher wins missed |
 |---|---:|---:|---:|---:|---:|
-| pad | 183 | 0 | 35 | 0 | — |
-| effect | 133 | 0 | 23 | 0 | — |
-| zero | 134 | 0 | 44 | 0 | — |
-| balance | 152 | 0 | 32 | 0 | — |
-| logic | 122 | 0 | 22 | 0 | — |
-| evidence | 154 | 0 | 10 | 0 | — |
-| lookup | 143 | 0 | 27 | 0 | — |
-| reopen | 183 | 0 | 35 | 0 | — |
+| teacher | 256 | 0 | 0 | 16 | 0 |
+| pad | 183 | 0 | 35 | 0 | 73 |
+| effect | 133 | 0 | 23 | 0 | 123 |
+| zero | 134 | 0 | 44 | 0 | 122 |
+| balance | 152 | 0 | 32 | 0 | 104 |
+| logic | 122 | 0 | 22 | 0 | 134 |
+| evidence | 154 | 0 | 10 | 0 | 102 |
+| lookup | 143 | 0 | 27 | 0 | 113 |
+| reopen | 183 | 0 | 35 | 0 | 73 |
 
 Each of eight name pairs occurs in 32 questions. Better, tied and worse compare scores for a whole name pair. Minimum and maximum are changes in correct counts out of 32. The individual questions within each name pair are related.
 
@@ -37959,6 +37960,8 @@ Need first places the requirement before the available evidence. Have first reve
 
 | File | Order | Need another /64 | Have enough /64 | Reversed /64 | Both right /64 | Groups /16 | Signed margin |
 |---|---|---:|---:|---:|---:|---:|---:|
+| teacher | Need first | 64 | 64 | 64 | 64 | 16 | — |
+| teacher | Have first | 64 | 64 | 64 | 64 | 16 | — |
 | pad | Need first | 57 | 40 | 37 | 35 | 1 | +0.834 |
 | pad | Have first | 45 | 41 | 46 | 34 | 0 | +0.715 |
 | effect | Need first | 24 | 41 | 39 | 20 | 0 | -0.265 |
@@ -37977,6 +37980,88 @@ Need first places the requirement before the available evidence. Have first reve
 | reopen | Have first | 45 | 41 | 46 | 34 | 0 | +0.715 |
 
 The prediction about logic supervision failed. Reopening the original adapter reproduced all 832 scores.
+
+### Did the refit track the question independently of the facts?
+
+For each set of 16 questions we split the change in YES minus NO into 16 orthogonal contrasts. Percentages give shares of squared change from Pad. Question changes sign with the question alone. Match follows name agreement regardless of the question. Answer follows both together. Order includes everything that changes when the two statements trade places. Other effects are omitted. Pad and Reopen have no change to divide up.
+
+Margin is the average score favoring the right answer in logits. The last column removes just the Question component from each measured change. This exploratory calculation needs all 16 variants together. It cannot score a single new question independently.
+
+| File | Question % | Match % | Answer % | Order % | Margin | Right /256 | Reconstructed /256 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| pad | 0.000 | 0.000 | 0.000 | 0.000 | 0.573 | 183 | 183 |
+| effect | 71.640 | 13.493 | 0.141 | 7.170 | 0.631 | 133 | 186 |
+| zero | 26.506 | 10.202 | 34.110 | 13.300 | 0.026 | 134 | 123 |
+| balance | 64.624 | 16.922 | 0.164 | 11.987 | 0.559 | 152 | 199 |
+| logic | 70.631 | 5.108 | 1.858 | 8.393 | 0.253 | 122 | 158 |
+| evidence | 87.459 | 4.904 | 0.222 | 4.498 | 0.643 | 154 | 198 |
+| lookup | 47.242 | 37.020 | 0.356 | 10.679 | 0.461 | 143 | 158 |
+| reopen | 0.000 | 0.000 | 0.000 | 0.000 | 0.573 | 183 | 183 |
+
+### What happened when the student's original margin was left in place?
+
+The [file intervention](ACTIVATIONS.md#did-subtracting-the-old-preference-cause-the-damage) subtracts the Zero row from Effect or Answer. Opposite reverses the isolated Effect row. Half retains half the correction toward a tie. All files retain the search adapter. Timing includes loading and all 832 immediate decisions. Error is the relative norm of the additional rounding change.
+
+| File | Recent /256 | Earlier /256 | Irrelevant /64 | Documents /256 | Seconds | Error |
+|---|---:|---:|---:|---:|---:|---:|
+| pad | 133 | 152 | 40 | 183 | 13.63 | — |
+| effect | 152 | 140 | 37 | 133 | 13.51 | — |
+| zero | 132 | 144 | 34 | 134 | 13.48 | — |
+| effect-alone | 150 | 133 | 39 | 193 | 13.49 | 0.000206 |
+| answer-alone | 146 | 135 | 39 | 195 | 13.57 | 0.000206 |
+| opposite | 121 | 145 | 30 | 141 | 13.51 | 0.000206 |
+| half | 152 | 136 | 38 | 166 | 13.58 | 0.000205 |
+| reopen | 133 | 152 | 40 | 183 | 13.47 | — |
+
+| File | Panel | Right | Gained vs Pad | Lost vs Pad |
+|---|---|---:|---:|---:|
+| pad | Recent | 133 | 0 | 0 |
+| pad | Earlier | 152 | 0 | 0 |
+| pad | Irrelevant | 40 | 0 | 0 |
+| pad | Documents | 183 | 0 | 0 |
+| effect | Recent | 152 | 55 | 36 |
+| effect | Earlier | 140 | 15 | 27 |
+| effect | Irrelevant | 37 | 8 | 11 |
+| effect | Documents | 133 | 61 | 111 |
+| zero | Recent | 132 | 21 | 22 |
+| zero | Earlier | 144 | 31 | 39 |
+| zero | Irrelevant | 34 | 9 | 15 |
+| zero | Documents | 134 | 33 | 82 |
+| effect-alone | Recent | 150 | 35 | 18 |
+| effect-alone | Earlier | 133 | 7 | 26 |
+| effect-alone | Irrelevant | 39 | 5 | 6 |
+| effect-alone | Documents | 193 | 60 | 50 |
+| answer-alone | Recent | 146 | 36 | 23 |
+| answer-alone | Earlier | 135 | 6 | 23 |
+| answer-alone | Irrelevant | 39 | 5 | 6 |
+| answer-alone | Documents | 195 | 64 | 52 |
+| opposite | Recent | 121 | 52 | 64 |
+| opposite | Earlier | 145 | 54 | 61 |
+| opposite | Irrelevant | 30 | 10 | 20 |
+| opposite | Documents | 141 | 10 | 52 |
+| half | Recent | 152 | 48 | 29 |
+| half | Earlier | 136 | 11 | 27 |
+| half | Irrelevant | 38 | 5 | 7 |
+| half | Documents | 166 | 61 | 78 |
+| reopen | Recent | 133 | 0 | 0 |
+| reopen | Earlier | 152 | 0 | 0 |
+| reopen | Irrelevant | 40 | 0 | 0 |
+| reopen | Documents | 183 | 0 | 0 |
+
+Restoring Pad reproduced all 832 original score vectors.
+
+| File | Search /192 | Gained | Lost | Reading /48 | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| pad | 37 | 0 | 0 | 1 | 0 | 0 |
+| effect | 40 | 13 | 10 | 3 | 2 | 0 |
+| zero | 39 | 3 | 1 | 1 | 0 | 0 |
+| effect-alone | 39 | 13 | 11 | 4 | 3 | 0 |
+| answer-alone | 37 | 12 | 12 | 3 | 2 | 0 |
+| opposite | 36 | 5 | 6 | 6 | 5 | 0 |
+| half | 39 | 13 | 11 | 3 | 2 | 0 |
+| reopen | 37 | 0 | 0 | 1 | 0 | 0 |
+
+The isolated effect failed the decision and action screen. Restoring Pad reproduced all catalog actions.
 
 ### Did the tied rows improve independent decisions?
 

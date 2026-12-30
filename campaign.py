@@ -435,6 +435,7 @@ def sequence_jobs():
                             yield rule_vote_blind.teacher_job()
                             yield from rule_vote_scope.jobs()
                             yield from rule_vote_blind.diagnostic_jobs()
+                            import dense_additive_transfer
                             import dense_additive_trial
                             import dense_alias_direct
                             import dense_alias_retry
@@ -478,6 +479,7 @@ def sequence_jobs():
                             import dense_output_path
                             import dense_output_trial
                             import dense_path_metrics
+                            import dense_polarity_trial
                             import dense_predict_check
                             import dense_predict_pool
                             import dense_predict_trial
@@ -590,6 +592,8 @@ def sequence_jobs():
                             yield from resident_trials[stop:]
                             yield from dense_family_trial.jobs()
                             yield from dense_additive_trial.jobs()
+                            yield from dense_polarity_trial.jobs()
+                            yield from dense_additive_transfer.jobs()
                             yield dense_reply_audit.job(dense_thought_free.WIDE)
                             yield from answer_conditions[2:]
                             yield from separate[:4]
