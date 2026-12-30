@@ -450,6 +450,7 @@ def sequence_jobs():
                             import dense_deduction
                             import dense_five
                             import dense_five_fit
+                            import dense_five_report
                             import dense_five_trial
                             import dense_flow
                             import dense_holdout
@@ -512,6 +513,7 @@ def sequence_jobs():
                             yield from dense_alias_trial.jobs()
                             yield from dense_narrow_trial.jobs()
                             yield from dense_five_trial.jobs()
+                            yield dense_five_report.probe_job()
                             whole_jobs = tuple(dense_whole.jobs())
                             yield from whole_jobs[:1]
                             yield from whole_jobs[4:6]

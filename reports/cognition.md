@@ -35478,6 +35478,27 @@ Fixed assigns four letters by option position. The two versions become identical
 | teacher | Names | 56 | 8 | — | 8 | 0 | 0 | 0 | 0 | 12 | — | — |
 | student | Letters | 16 | 0 | — | 0 | 8 | 0 | 0 | 52 | 0 | — | — |
 | student | Names | 17 | 0 | — | 0 | 8 | 0 | 0 | 51 | 0 | — | — |
+| plain | Letters | 29 | 1 | 0 | 0 | 8 | 0 | 1 | — | — | 842 | 236 |
+| plain | Names | 39 | 3 | 2 | 0 | 8 | 0 | 3 | — | — | 972 | 234 |
+| plain | Fixed | 30 | 0 | 0 | 0 | 6 | 0 | 0 | — | — | 940 | 222 |
+| outcome | Letters | 46 | 6 | 5 | 5 | 3 | 0 | 1 | — | — | 1040 | 228 |
+| outcome | Names | 45 | 4 | 4 | 2 | 6 | 0 | 2 | — | — | 1048 | 228 |
+| outcome | Fixed | 53 | 6 | 3 | 3 | 3 | 0 | 3 | — | — | 1082 | 234 |
+| swap | Letters | 54 | 11 | 7 | 7 | 1 | 0 | 4 | — | — | 1042 | 256 |
+| swap | Names | 54 | 10 | 9 | 5 | 3 | 0 | 5 | — | — | 1048 | 256 |
+| swap | Fixed | 62 | 12 | 8 | 4 | 2 | 0 | 8 | — | — | 1082 | 256 |
+| bonus | Letters | 57 | 13 | 10 | 7 | 1 | 0 | 6 | — | — | 1040 | 272 |
+| bonus | Names | 60 | 13 | 12 | 7 | 1 | 0 | 6 | — | — | 1048 | 272 |
+| bonus | Fixed | 67 | 16 | 14 | 5 | 1 | 0 | 11 | — | — | 1082 | 272 |
+| count | Letters | 27 | 1 | 0 | 0 | 8 | 0 | 1 | — | — | 842 | 272 |
+| count | Names | 41 | 5 | 4 | 2 | 6 | 0 | 3 | — | — | 972 | 272 |
+| count | Fixed | 34 | 1 | 1 | 0 | 6 | 0 | 1 | — | — | 940 | 272 |
+| thresholds | Letters | 51 | 9 | 5 | 5 | 3 | 0 | 4 | — | — | 1002 | 272 |
+| thresholds | Names | 59 | 12 | 11 | 7 | 1 | 0 | 5 | — | — | 1042 | 272 |
+| thresholds | Fixed | 65 | 15 | 14 | 4 | 2 | 0 | 11 | — | — | 1076 | 272 |
+| reopen | Letters | 29 | 1 | 0 | 0 | 8 | 0 | 1 | — | — | 842 | 236 |
+| reopen | Names | 39 | 3 | 2 | 0 | 8 | 0 | 3 | — | — | 972 | 234 |
+| reopen | Fixed | 30 | 0 | 0 | 0 | 6 | 0 | 0 | — | — | 940 | 222 |
 
 Agreement requires a legal answer in both versions, in the same option position, even if wrong. Both requires all eight answers in the group to be correct. The two rightmost columns count groups solved in just one form. The fixed controller is excluded from agreement.
 
@@ -35485,6 +35506,13 @@ Agreement requires a legal answer in both versions, in the same option position,
 |---|---:|---:|---:|---:|---:|---:|
 | teacher | 38 | 6 | 6 | 0 | 2 | 2 |
 | student | 52 | 7 | 0 | 6 | 0 | 0 |
+| plain | 37 | 4 | 0 | 6 | 1 | 3 |
+| outcome | 55 | 10 | 4 | 4 | 2 | 0 |
+| swap | 55 | 10 | 8 | 2 | 3 | 2 |
+| bonus | 57 | 11 | 10 | 2 | 3 | 3 |
+| count | 38 | 4 | 0 | 6 | 1 | 5 |
+| thresholds | 51 | 8 | 7 | 2 | 2 | 5 |
+| reopen | 37 | 4 | 0 | 6 | 1 | 3 |
 
 Direct times include batched generation and exclude model startup. Controller times include three launches, model loading and internal replay checks. The controller reuses identical prompts across all three forms. Unique queries and input tokens exclude replay checks. These different workloads do not estimate standalone latency.
 
@@ -35492,6 +35520,43 @@ Direct times include batched generation and exclude model startup. Controller ti
 |---|---:|---:|---:|---:|---:|---:|
 | teacher | 136 | 136 | 136 | — | 88705 | 808.25 |
 | student | 136 | 136 | 136 | — | 101469 | 141.01 |
+| plain | 204 | 4284 | 926 | 48037 | — | 18.99 |
+| outcome | 204 | 4284 | 860 | 44473 | — | 18.06 |
+| swap | 204 | 4284 | 868 | 44905 | — | 18.31 |
+| bonus | 204 | 4284 | 869 | 44959 | — | 18.08 |
+| count | 204 | 4284 | 932 | 48361 | — | 18.88 |
+| thresholds | 204 | 4284 | 889 | 46039 | — | 18.10 |
+| reopen | 204 | 4284 | 926 | 48037 | — | 18.67 |
+
+### Does the truth edit transfer to fewer physical parameters?
+
+The [smaller model test](ACTIVATIONS.md#will-the-same-truth-objective-transfer-to-a-smaller-physical-model) changes the base from 3,244,981,248 parameters in 1,521,970,080 bytes to 2,324,855,808 parameters in 1,381,653,536 bytes. The truth adapter adds 6,144 parameters in 12,608 bytes. It uses the same training questions and algorithm on the narrower hidden states. For the 512 earlier histories the narrower run uses direct measurements and the wider run uses reconstructed features.
+
+The compact YES adjustment is +3.518. The count adjustment is +0.016. Its feasible interval has signed width -1.000. A negative width means no single shift toward two can solve all original orders. Shuffle uses permuted teacher winners. Changes are relative to the corresponding wide condition. Fixed compares against teacher wins common to both versions. Seconds cover all three forms in a single run.
+
+| File | Form | Right /68 | Groups /17 | Verified | Kept | Missed | Won versus wide | Lost versus wide | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain | Letters | 15 | 0 | 0 | 0 | 8 | 0 | 1 | 13.83 |
+| plain | Names | 15 | 0 | 0 | 0 | 8 | 0 | 3 | 13.83 |
+| plain | Fixed | 15 | 0 | 0 | 0 | 6 | 0 | 0 | 13.83 |
+| outcome | Letters | 35 | 3 | 0 | 0 | 8 | 2 | 5 | 15.30 |
+| outcome | Names | 23 | 0 | 0 | 0 | 8 | 0 | 4 | 15.30 |
+| outcome | Fixed | 34 | 2 | 0 | 0 | 6 | 1 | 5 | 15.30 |
+| shuffle | Letters | 19 | 0 | 0 | 0 | 8 | — | — | 14.79 |
+| shuffle | Names | 21 | 0 | 0 | 0 | 8 | — | — | 14.79 |
+| shuffle | Fixed | 23 | 0 | 0 | 0 | 6 | — | — | 14.79 |
+| bonus | Letters | 35 | 3 | 0 | 0 | 8 | 0 | 10 | 15.28 |
+| bonus | Names | 23 | 0 | 0 | 0 | 8 | 0 | 13 | 15.28 |
+| bonus | Fixed | 34 | 2 | 0 | 0 | 6 | 0 | 14 | 15.28 |
+| count | Letters | 15 | 0 | 0 | 0 | 8 | 0 | 1 | 13.75 |
+| count | Names | 15 | 0 | 0 | 0 | 8 | 0 | 5 | 13.75 |
+| count | Fixed | 15 | 0 | 0 | 0 | 6 | 0 | 1 | 13.75 |
+| thresholds | Letters | 25 | 0 | 0 | 0 | 8 | 0 | 9 | 15.40 |
+| thresholds | Names | 24 | 0 | 0 | 0 | 8 | 0 | 12 | 15.40 |
+| thresholds | Fixed | 16 | 0 | 0 | 0 | 6 | 0 | 15 | 15.40 |
+| reopen | Letters | 15 | 0 | 0 | 0 | 8 | 0 | 1 | 13.80 |
+| reopen | Names | 15 | 0 | 0 | 0 | 8 | 0 | 3 | 13.80 |
+| reopen | Fixed | 15 | 0 | 0 | 0 | 6 | 0 | 0 | 13.80 |
 
 ### Do the edited weights help on whole puzzles?
 
@@ -35511,6 +35576,102 @@ Parameters and bytes include the active adapter. The server reports the sum of m
 | File | Parameters | Bytes | Buffers MiB | Seconds /136 | Mean output tokens |
 |---|---:|---:|---:|---:|---:|
 | wide plain | 3,244,981,248 | 1,521,970,080 | 3,368.86 | 141.01 | 746.1 |
+
+### Does a closer fit to the controller teach the student to count?
+
+The 21-step student generated the correct count for 1,536 of 1,536 training inputs. We checked against the puzzle rules only after fitting. The unedited student answered one on 1,355 inputs when asked to count directly.
+
+This exploratory calculation uses discovery data only. Each of six folds withholds one combination of changing and stable rules. Both sides of every clue change and all rotations stay together. Fit covers 7,680 comparisons because each input appears in five training subsets. Held covers each input once. All four requires a correct count for every candidate. Changed requires both counts on a candidate whose count changes with the clue.
+
+Protected uses final feed-forward activations after projecting away the previous histories. Original uses the same activations before protection. Residual uses the normalized final residual stream. Delta predicts a correction to the existing count scores. Readout predicts the target scores from scratch. These estimates use captured activations. The separate export test applies weights to every token.
+
+| Activations | Ridge | Fit /7680 | Held delta /1536 | All four /384 | Changed /384 | Held readout /1536 |
+|---|---:|---:|---:|---:|---:|---:|
+| protected | 1 | 2853 | 578 | 1 | 64 | 589 |
+| protected | 0.01 | 4722 | 610 | 13 | 62 | 609 |
+| protected | 0.0001 | 6964 | 533 | 5 | 27 | 529 |
+| protected | 1e-06 | 7680 | 462 | 1 | 19 | 460 |
+| protected | 1e-08 | 7680 | 456 | 1 | 19 | 459 |
+| original | 1 | 2740 | 564 | 0 | 62 | 548 |
+| original | 0.01 | 4135 | 605 | 10 | 58 | 606 |
+| original | 0.0001 | 6651 | 560 | 8 | 38 | 558 |
+| original | 1e-06 | 7680 | 476 | 1 | 25 | 479 |
+| original | 1e-08 | 7680 | 461 | 0 | 24 | 464 |
+| residual | 1 | 2699 | 557 | 0 | 61 | 550 |
+| residual | 0.01 | 4306 | 602 | 8 | 60 | 605 |
+| residual | 0.0001 | 6899 | 559 | 4 | 44 | 562 |
+| residual | 1e-06 | 7680 | 473 | 2 | 23 | 474 |
+| residual | 1e-08 | 7680 | 475 | 2 | 23 | 473 |
+
+The original predictions matched 381 targets. Adding one fitted shift per count matched 468 on the held subsets. The original rank-four exports used a ridge penalty of 0.01. These additional diagnostics do not select a new export.
+
+### Did the adapter change which statements rank as true?
+
+The [post-run check](ACTIVATIONS.md#does-the-truth-edit-reorder-claims-or-only-move-the-cutoff) scores all 64 judgments in a group before counting or choosing. Plain and fitted use the original weights. Fitted moves only the YES threshold learned on the discovery set. Edit uses the truth adapter. Each best column gives a single cutoff chosen with the test answers for that form. Each possible column allows a distinct cutoff per group. These are optimistic bounds, never deployed scores.
+
+Order errors compare true and false candidates for the same statement. A tie counts as a failure. The compact control permutes the teacher’s winning answers during fitting. Pairs counts every comparison in context, including repeated statements. A constant shift cannot change the ranking.
+
+| Size | Form | Plain /17 | Fitted /17 | Best plain | Possible plain | Edit /17 | Best edit | Possible edit | Plain errors | Edit errors | Shuffled errors | Pairs |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Wide | Letters | 0 | 5 | 9 | 11 | 10 | 12 | 13 | 0 | 0 | — | 988 |
+| Wide | Names | 4 | 11 | 12 | 16 | 12 | 13 | 16 | 0 | 0 | — | 988 |
+| Wide | Fixed | 1 | 14 | 14 | 17 | 14 | 17 | 17 | 0 | 0 | — | 988 |
+| Compact | Letters | 0 | 0 | 0 | 0 | 2 | 10 | 12 | 314 | 2 | 574 | 988 |
+| Compact | Names | 0 | 0 | 0 | 0 | 0 | 3 | 5 | 334 | 64 | 542 | 988 |
+| Compact | Fixed | 0 | 0 | 0 | 0 | 1 | 14 | 15 | 352 | 0 | 668 | 988 |
+
+Each row below counts an exact judgment prompt once and each ordered true and false prompt pair once. Seen counts prompts in the 315 used for the truth edit. Fresh pairs exclude either prompt being seen. Errors here use only fresh pairs. Distinct pairs can still share prompts, vocabulary and rule patterns.
+
+| Size | Form | Prompts | Seen | Distinct pairs | Fresh pairs | Plain errors | Edit errors | Shuffled errors |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Wide | Letters | 316 | 0 | 298 | 298 | 0 | 0 | — |
+| Wide | Names | 340 | 0 | 307 | 307 | 0 | 0 | — |
+| Wide | Fixed | 124 | 0 | 116 | 116 | 0 | 0 | — |
+| Compact | Letters | 316 | 0 | 298 | 298 | 88 | 1 | 171 |
+| Compact | Names | 340 | 0 | 307 | 307 | 100 | 17 | 165 |
+| Compact | Fixed | 124 | 0 | 116 | 116 | 47 | 0 | 87 |
+
+### Can five decisions preserve the verified wins?
+
+The [shorter controller](ACTIVATIONS.md#can-the-student-compress-21-decisions-into-five) asks the student for four counts and one final choice. The earlier truth adapter with its count bonus generated the training scores for 1,536 inputs. Each new adapter adds 46,080 parameters to the unedited 1.52 GB student. Scores fits the count logits. Paired emphasizes differences under a changed clue. Shuffled reassigns those targets to different candidates. Prior applies the average score change without an adapter. Reopen checks the bare replay.
+
+Counts compares each predicted count with the puzzle’s true count. All four requires four correct counts in one puzzle. Complete requires correct counts and answers on every question of a group. Missed counts the teacher’s group wins absent from the final choices. Reference counts 21-step groups with every individual judgment, count and choice correct. Lost counts those groups where the new method missed a count or a choice. Fixed uses the teacher wins common to both presentations.
+
+| File | Form | Counts /272 | All four /68 | Right /68 | Groups /17 | Complete | Missed | Reference | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 21 steps | Letters | 228 | 46 | 57 | 13 | 10 | 1 | 10 | 0 |
+| 21 steps | Names | 240 | 54 | 60 | 13 | 12 | 1 | 12 | 0 |
+| 21 steps | Fixed | 266 | 62 | 67 | 16 | 14 | 1 | 14 | 0 |
+| plain | Letters | 96 | 0 | 16 | 0 | 0 | 8 | 10 | 10 |
+| plain | Names | 82 | 0 | 17 | 0 | 0 | 8 | 12 | 12 |
+| plain | Fixed | 96 | 0 | 19 | 0 | 0 | 6 | 14 | 14 |
+| scores | Letters | 126 | 2 | 24 | 0 | 0 | 8 | 10 | 10 |
+| scores | Names | 138 | 0 | 24 | 0 | 0 | 8 | 12 | 12 |
+| scores | Fixed | 124 | 4 | 21 | 1 | 1 | 6 | 14 | 13 |
+| paired | Letters | 120 | 2 | 24 | 1 | 0 | 7 | 10 | 10 |
+| paired | Names | 140 | 2 | 24 | 0 | 0 | 8 | 12 | 12 |
+| paired | Fixed | 116 | 0 | 21 | 0 | 0 | 6 | 14 | 14 |
+| prior | Letters | 120 | 0 | 22 | 0 | 0 | 8 | 10 | 10 |
+| prior | Names | 100 | 0 | 16 | 0 | 0 | 8 | 12 | 12 |
+| prior | Fixed | 102 | 0 | 16 | 0 | 0 | 6 | 14 | 14 |
+| shuffled | Letters | 68 | 0 | 22 | 0 | 0 | 8 | 10 | 10 |
+| shuffled | Names | 64 | 0 | 12 | 0 | 0 | 8 | 12 | 12 |
+| shuffled | Fixed | 68 | 0 | 18 | 0 | 0 | 6 | 14 | 14 |
+| reopen | Letters | 96 | 0 | 16 | 0 | 0 | 8 | 10 | 10 |
+| reopen | Names | 82 | 0 | 17 | 0 | 0 | 8 | 12 | 12 |
+| reopen | Fixed | 96 | 0 | 19 | 0 | 0 | 6 | 14 | 14 |
+
+Tokens per puzzle counts every decision separately before reuse. Calls and total tokens reflect reuse of identical prompts across 204 questions. Seconds include launches and internal replay checks, which are excluded from the call and token totals.
+
+| File | Extra bytes | Tokens per puzzle | Calls | Total tokens | Seconds |
+|---|---:|---:|---:|---:|---:|
+| 21 steps | 23,360 | 1123.9 | 869 | 44959 | 18.08 |
+| plain | 0 | 443.4 | 443 | 41608 | 11.58 |
+| scores | 92,480 | 443.4 | 492 | 44254 | 12.60 |
+| paired | 92,480 | 443.4 | 483 | 43768 | 12.17 |
+| prior | 0 | 443.4 | 439 | 41392 | 11.33 |
+| shuffled | 92,480 | 443.4 | 461 | 42580 | 11.83 |
+| reopen | 0 | 443.4 | 443 | 41608 | 11.49 |
 
 ### Did the tied rows improve independent decisions?
 

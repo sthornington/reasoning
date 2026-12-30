@@ -1,8 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-On two fresh draws the 1.52 GB student with corrected weights kept 51 of the teacher’s 80 unaided wins. Uniform compression and its 1.86 GB parent each preserved 47 of the teacher’s wins. The correction beat two controls on each draw, but lost ground on evidence and games. In a separate 21-step puzzle test the student solved 22 of 24 letter groups after a 23 KB edit and a counting adjustment. It still missed two groups the teacher solved.
+On two fresh draws the 1.52 GB student with corrected weights kept 51 of the teacher’s 80 unaided wins. Uniform compression and its 1.86 GB parent each preserved 47 of the teacher’s wins. The correction beat two controls on each draw, but lost ground on evidence and games. On fresh logic puzzles, a teacher-guided edit helped the physically smaller 1.38 GB student rank candidates. It still lost every complete group the teacher solved.
 
-[Do names change the result?](INQUIRY.md#can-the-same-puzzle-change-when-we-rename-the-options) · [What happens when we repair the count?](INQUIRY.md#what-happens-when-we-repair-the-count) · [What did the student learn from final answers?](INQUIRY.md#what-did-the-student-learn-from-final-answers) · [How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
+[What survived in the smaller student?](INQUIRY.md#what-survived-in-the-smaller-student) · [Do names change the result?](INQUIRY.md#can-the-same-puzzle-change-when-we-rename-the-options) · [What happens when we repair the count?](INQUIRY.md#what-happens-when-we-repair-the-count) · [What did the student learn from final answers?](INQUIRY.md#what-did-the-student-learn-from-final-answers) · [How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
 
 The 120B teacher completed one of 64 searches with a short reply allowance. With deliberation it completed all 64 and all 64 readings. On the same simulated tasks the compressed student completed 49 searches and 58 readings with short replies. The eight layers selected for verdict accuracy improved readings to 61 but reduced searches to 47.
 
@@ -9463,6 +9463,39 @@ The teacher finished 38 questions in both forms. It finished another 18 with nam
 [The direct comparison](reports/cognition.md#do-the-edited-weights-help-on-whole-puzzles) allows 768 tokens per reply. The teacher chooses when to end its reasoning. The unedited student reached the 741-token work limit on all 136 prompts. Its answer policy then closed that section with three tokens and allowed up to 24 for the final answer. Every answer was a legal choice. Its 33 correct answers are close to the 34 expected from uniform guessing across four options. When a changed clue required a different answer, the student kept the same choice on eight of 17 letter pairs and twelve of 17 named pairs.
 
 The [presentation comparison](reports/cognition.md#what-changes-when-letters-become-names) tracks which groups each model kept, including two teacher wins unique to each presentation. A separate [longer-budget check](ACTIVATIONS.md#can-additional-time-resolve-the-teachers-unfinished-replies) will retry the 37 unfinished prompts without changing these results.
+
+### What survived in the smaller student?
+
+**The 2.32B student learned to rank candidates for individual statements. It still lost every complete group the teacher solved.** We trained the same small weight edit separately at each width using 98 correct final answers from the 120B teacher. We tested it on the 17 fresh structures above. Moving to the [smaller physical model](reports/cognition.md#does-the-truth-edit-transfer-to-fewer-physical-parameters) cut the parameter count by 28.4% and the base file by 9.2%. Both models needed an external controller to present the puzzle as 16 truth judgments, four counts and one choice.
+
+| Controller and model | Letter groups /17 | Name groups /17 | All steps correct, letters /17 | All steps correct, names /17 | Teacher wins kept, letters /8 | Teacher wins kept, names /8 |
+|---|---:|---:|---:|---:|---:|---:|
+| 1.52 GB with two fitted score adjustments | 9 | 12 | 5 | 11 | 5 | 7 |
+| 1.52 GB with truth edit and count adjustment | 13 | 13 | 10 | 12 | 7 | 7 |
+| 1.38 GB with two fitted score adjustments | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1.38 GB with truth edit and count adjustment | 3 | 0 | 0 | 0 | 0 | 0 |
+
+The larger student kept every group the two adjustments solved and added four with letters and one with names. Ten of its groups passed in both forms. Of the six the teacher solved in both, it kept four by answer and only two if we require every step to be right. All its additional wins over the teacher involved a teacher timeout. Replacing every identifier with a fixed letter by position made the two inputs identical and raised the student to 16 of 17. That transformation was done by the controller.
+
+[Comparing scores before any counting](reports/cognition.md#did-the-adapter-change-which-statements-rank-as-true) separates the two models. For each claim we compared the candidates that make it true with those that make it false. The larger student already ordered all 988 comparisons correctly in each form before editing. It struggled to use the same YES cutoff across claims. Even with the answers available to pick one global cutoff afterwards, the original scores could give perfect truth judgments on only nine letter groups. The edit got ten with its ordinary cutoff.
+
+| Smaller student, ordering errors /988 | Original | Shuffled teacher answers | Real teacher answers |
+|---|---:|---:|---:|
+| Letters | 314 | 574 | 2 |
+| Names | 334 | 542 | 64 |
+| Fixed letters | 352 | 668 | 0 |
+
+The comparisons reuse statements and do not represent 988 independent tests. A constant score shift cannot change their order. None of the individual judgment prompts appeared in the 315 used for training. Counting each distinct pair once, errors fell from 88 to one among 298 letter pairs and from 100 to 17 among 307 name pairs. All use the same puzzle format.
+
+After editing, the smaller model still got every truth judgment right on only two letter groups and no name groups. It also miscounted its own judgments on 154 of 272 letter lists and 214 of 272 name lists. No fixed adjustment to the score for two could repair all 16 calibration lists. Both original files reproduced their earlier outputs after removing the edits.
+
+### Can the student skip the individual judgments?
+
+**Neither five-decision edit kept a single fully verified group on the original letters or names.** We used the 1.52 GB student with its truth edit and count adjustment as a teacher for a fresh copy of the same student. The teacher supplied 1,536 count targets, all correct on later inspection. The new student had to predict the total directly for each candidate, then choose between them.
+
+The [five-decision runs](reports/cognition.md#can-five-decisions-preserve-the-verified-wins) used an average of 443 input tokens per puzzle, down from 1,124 before sharing repeated prompts. The first edit solved zero complete groups in either form. Giving extra weight to the effect of changing one clue solved one letter group by final answer with errors in the counts. The earlier method had every step right for ten letter groups and twelve name groups.
+
+[Holding out combinations of rules during fitting](reports/cognition.md#does-a-closer-fit-to-the-controller-teach-the-student-to-count) showed why a closer training fit alone is a poor guide. A fit that matched every training prediction matched only 462 of 1,536 withheld counts. Adding a fixed adjustment for each possible count matched 468. The more strongly regularized fit matched 610, but only got all four counts right together for 13 of 384 situations.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

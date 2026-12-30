@@ -136,3 +136,60 @@ def report():
         *costs,
         "",
     ]
+
+
+def probe_job():
+    import dense_five_probe as exploration
+    from campaign import Work
+
+    return Work(
+        "five-cross-fit",
+        exploration.DONE,
+        ("./torch-run", "dense_five_probe.py"),
+        (trial.fit.DONE,),
+    )
+
+
+def calibration():
+    import dense_five_probe as exploration
+
+    if not exploration.DONE.exists():
+        return []
+    stats = exploration.checked()
+    observe, teacher = s.checked()
+    groups = s.training()
+    targets = [max(range(5), key=values.__getitem__) for values in teacher]
+    actual = [sum(s.fit.f.truth(((name,), 0, claims))) for name, claims in groups]
+    correct = sum(a == b for a, b in zip(targets, actual, strict=True))
+    original = sum(
+        max(range(5), key=lambda j: row[2][j + 2]) == 1
+        for row in observe["student"]["rows"]
+    )
+    lines = [
+        "### Does a closer fit to the controller teach the student to count?",
+        "",
+        f"The 21-step student generated the correct count for {correct:,} of 1,536 training inputs. We checked against the puzzle rules only after fitting. The unedited student answered one on {original:,} inputs when asked to count directly.",
+        "",
+        "This exploratory calculation uses discovery data only. Each of six folds withholds one combination of changing and stable rules. Both sides of every clue change and all rotations stay together. Fit covers 7,680 comparisons because each input appears in five training subsets. Held covers each input once. All four requires a correct count for every candidate. Changed requires both counts on a candidate whose count changes with the clue.",
+        "",
+        "Protected uses final feed-forward activations after projecting away the previous histories. Original uses the same activations before protection. Residual uses the normalized final residual stream. Delta predicts a correction to the existing count scores. Readout predicts the target scores from scratch. These estimates use captured activations. The separate export test applies weights to every token.",
+        "",
+        "| Activations | Ridge | Fit /7680 | Held delta /1536 | All four /384 | Changed /384 | Held readout /1536 |",
+        "|---|" + "---:|" * 6,
+    ]
+    for key in exploration.FEATURES:
+        record = stats[key]
+        for lam in exploration.PENALTIES:
+            item = record["results"][str(lam)]
+            score = item["delta"]
+            if score[3] != 384:
+                raise ValueError("Changed discovery coverage")
+            lines.append(
+                row(key, f"{lam:g}", item["fit"], *score[:3], item["readout"][0])
+            )
+    prior = stats["protected"]
+    return lines + [
+        "",
+        f"The original predictions matched {prior['plain'][0]} targets. Adding one fitted shift per count matched {prior['prior'][0]} on the held subsets. The original rank-four exports used a ridge penalty of 0.01. These additional diagnostics do not select a new export.",
+        "",
+    ]

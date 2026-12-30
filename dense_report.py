@@ -20,6 +20,7 @@ import dense_retention as retention
 import dense_signal as signal
 import dense_stage_report as stage
 import dense_trial as t
+import dense_truth_order as rank_check
 import dense_verdict_report as verdict
 import dense_whole_report as whole
 import rule_anchor_report as a
@@ -390,5 +391,7 @@ def report():
         *alias.narrow(),
         *retry.report(),
         *whole.report(),
+        *five.calibration(),
+        *rank_check.report(),
         *five.report(),
     ]
