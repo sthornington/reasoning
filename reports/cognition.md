@@ -36691,6 +36691,116 @@ Exploratory paired differences below subtract the second condition from the firs
 | irrelevant | permuted minus eight | 0.004 | -0.031 to 0.043 | 1 | 0 to 3 |
 | irrelevant | single-permuted minus single | 1.799 | 1.689 to 1.906 | 3 | 1 to 6 |
 
+### Did the eight teacher directions help the compact student?
+
+The [alignment](ACTIVATIONS.md#can-a-smaller-model-use-the-eight-directions-at-block-66) used only Fit to pair the teacher with the 2,324,855,808 parameter compact model. The cosine after aligning the whole training arrays was 0.7389. A single teacher score contrast predicted 75.64% of the squared length of the eight training coordinates. The mapped directions covered 94.11% of the student's own layer 20 interaction energy.
+
+Eight uses the teacher coordinates. Score uses their best linear prediction from the ordinary score contrast. Self uses the student interaction in the same directions. Shuffle reassigns teacher vectors to different questions in groups of four and changes signs. Reverse negates the intended update. Reopen requires exact replay of the original scores. All trials use one prompt at a time. Error is the relative training error in the predicted coordinates after rounding the input factor. Guard is the largest absolute response of that factor on protected states. Times include loading and 448 answers.
+
+| File | Added parameters | Added bytes | Error | Guard | Seconds |
+|---|---:|---:|---:|---:|---:|
+| compact | 0 | 0 | — | — | 7.16 |
+| eight | 49152 | 98624 | 0.41209 | 0.000161 | 7.24 |
+| score | 49152 | 98624 | 0.44339 | 0.000302 | 7.21 |
+| self | 49152 | 98624 | 0.12587 | 0.000066 | 7.22 |
+| shuffle | 49152 | 98624 | 0.74164 | 0.000248 | 7.25 |
+| reverse | 49152 | 98624 | 0.41209 | 0.000161 | 7.23 |
+| reopen | 0 | 0 | — | — | 7.15 |
+
+Gains and losses compare with the compact student. Kept and missed compare against the teacher’s first ordinary pass. Missed groups count complete teacher successes the student lost. Flips count inconsistent answers to changes that should be irrelevant.
+
+| Fit | Domain | Right | Gained | Lost | Groups | Kept | Missed | Missed groups | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 72 | 0 | 0 | 0 | 65 | 36 | 18 | — |
+| eight | all | 76 | 4 | 0 | 2 | 68 | 33 | 16 | — |
+| score | all | 75 | 3 | 0 | 2 | 67 | 34 | 16 | — |
+| self | all | 74 | 3 | 1 | 2 | 67 | 34 | 16 | — |
+| shuffle | all | 72 | 0 | 0 | 0 | 65 | 36 | 18 | — |
+| reverse | all | 72 | 1 | 1 | 0 | 66 | 35 | 18 | — |
+| reopen | all | 72 | 0 | 0 | 0 | 65 | 36 | 18 | — |
+
+| First | Domain | Right | Gained | Lost | Groups | Kept | Missed | Missed groups | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 75 | 0 | 0 | 3 | 73 | 24 | 12 | — |
+| compact | balance | 16 | 0 | 0 | 0 | 14 | 4 | 0 | — |
+| compact | logic | 18 | 0 | 0 | 0 | 18 | 13 | 7 | — |
+| compact | evidence | 25 | 0 | 0 | 3 | 25 | 7 | 5 | — |
+| compact | lookup | 16 | 0 | 0 | 0 | 16 | 0 | 0 | — |
+| eight | all | 73 | 2 | 4 | 1 | 70 | 27 | 14 | — |
+| eight | balance | 16 | 1 | 1 | 0 | 13 | 5 | 0 | — |
+| eight | logic | 18 | 1 | 1 | 0 | 18 | 13 | 7 | — |
+| eight | evidence | 23 | 0 | 2 | 1 | 23 | 9 | 7 | — |
+| eight | lookup | 16 | 0 | 0 | 0 | 16 | 0 | 0 | — |
+| score | all | 72 | 3 | 6 | 0 | 68 | 29 | 15 | — |
+| score | balance | 16 | 2 | 2 | 0 | 12 | 6 | 0 | — |
+| score | logic | 18 | 1 | 1 | 0 | 18 | 13 | 7 | — |
+| score | evidence | 22 | 0 | 3 | 0 | 22 | 10 | 8 | — |
+| score | lookup | 16 | 0 | 0 | 0 | 16 | 0 | 0 | — |
+| self | all | 74 | 0 | 1 | 3 | 72 | 25 | 12 | — |
+| shuffle | all | 70 | 0 | 5 | 1 | 68 | 29 | 14 | — |
+| reverse | all | 72 | 5 | 8 | 1 | 70 | 27 | 14 | — |
+| reopen | all | 75 | 0 | 0 | 3 | 73 | 24 | 12 | — |
+
+| Second | Domain | Right | Gained | Lost | Groups | Kept | Missed | Missed groups | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 57 | 0 | 0 | 1 | 40 | 54 | 15 | — |
+| compact | balance | 16 | 0 | 0 | 0 | 0 | 16 | 0 | — |
+| compact | logic | 23 | 0 | 0 | 1 | 23 | 9 | 7 | — |
+| compact | evidence | 16 | 0 | 0 | 0 | 16 | 16 | 8 | — |
+| compact | lookup | 2 | 0 | 0 | 0 | 1 | 13 | 0 | — |
+| eight | all | 57 | 1 | 1 | 0 | 40 | 54 | 16 | — |
+| eight | balance | 16 | 0 | 0 | 0 | 0 | 16 | 0 | — |
+| eight | logic | 22 | 0 | 1 | 0 | 22 | 10 | 8 | — |
+| eight | evidence | 17 | 1 | 0 | 0 | 17 | 15 | 8 | — |
+| eight | lookup | 2 | 0 | 0 | 0 | 1 | 13 | 0 | — |
+| score | all | 57 | 1 | 1 | 0 | 40 | 54 | 16 | — |
+| score | balance | 16 | 0 | 0 | 0 | 0 | 16 | 0 | — |
+| score | logic | 22 | 0 | 1 | 0 | 22 | 10 | 8 | — |
+| score | evidence | 17 | 1 | 0 | 0 | 17 | 15 | 8 | — |
+| score | lookup | 2 | 0 | 0 | 0 | 1 | 13 | 0 | — |
+| self | all | 58 | 2 | 1 | 0 | 41 | 53 | 16 | — |
+| shuffle | all | 61 | 5 | 1 | 0 | 43 | 51 | 16 | — |
+| reverse | all | 64 | 7 | 0 | 1 | 46 | 48 | 15 | — |
+| reopen | all | 57 | 0 | 0 | 1 | 40 | 54 | 15 | — |
+
+| Irrelevant | Domain | Right | Gained | Lost | Groups | Kept | Missed | Missed groups | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 41 | 0 | 0 | 5 | 33 | 16 | 3 | 3 |
+| compact | balance | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
+| compact | logic | 16 | 0 | 0 | 4 | 16 | 0 | 0 | 0 |
+| compact | evidence | 9 | 0 | 0 | 1 | 9 | 7 | 3 | 3 |
+| compact | lookup | 8 | 0 | 0 | 0 | 8 | 1 | 0 | 0 |
+| eight | all | 40 | 0 | 1 | 5 | 32 | 17 | 3 | 4 |
+| eight | balance | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
+| eight | logic | 16 | 0 | 0 | 4 | 16 | 0 | 0 | 0 |
+| eight | evidence | 9 | 0 | 0 | 1 | 9 | 7 | 3 | 3 |
+| eight | lookup | 7 | 0 | 1 | 0 | 7 | 2 | 0 | 1 |
+| score | all | 40 | 0 | 1 | 5 | 32 | 17 | 3 | 4 |
+| score | balance | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
+| score | logic | 16 | 0 | 0 | 4 | 16 | 0 | 0 | 0 |
+| score | evidence | 9 | 0 | 0 | 1 | 9 | 7 | 3 | 3 |
+| score | lookup | 7 | 0 | 1 | 0 | 7 | 2 | 0 | 1 |
+| self | all | 41 | 0 | 0 | 5 | 33 | 16 | 3 | 3 |
+| shuffle | all | 42 | 1 | 0 | 5 | 34 | 15 | 3 | 2 |
+| reverse | all | 43 | 2 | 0 | 5 | 35 | 14 | 3 | 1 |
+| reopen | all | 41 | 0 | 0 | 5 | 33 | 16 | 3 | 3 |
+
+The saved edit failed the decision test across both new styles and the irrelevant-detail check. Restoring the original student reproduced all 448 scores. Tool performance and free responses require separate measurements.
+
+Exploratory paired differences below subtract the second condition from the first. Each 95% percentile interval uses 4,000 draws of whole quartets with replacement within each domain. The intervals describe variation across these questions. They exclude uncertainty across wording families, teacher restarts and model training runs.
+
+| Set | Comparison | Signed score | Interval | Correct count | Interval |
+|---|---|---:|---|---:|---|
+| first | eight minus compact | 0.060 | 0.044 to 0.078 | -2 | -6 to 2 |
+| first | eight minus score | 0.003 | -0.003 to 0.010 | 1 | -2 to 4 |
+| first | eight minus self | 0.005 | -0.010 to 0.019 | -1 | -6 to 4 |
+| second | eight minus compact | 0.020 | 0.008 to 0.033 | 0 | -3 to 3 |
+| second | eight minus score | 0.012 | 0.007 to 0.017 | 0 | 0 to 0 |
+| second | eight minus self | -0.032 | -0.044 to -0.020 | -1 | -4 to 2 |
+| irrelevant | eight minus compact | 0.082 | 0.041 to 0.130 | -1 | -3 to 0 |
+| irrelevant | eight minus score | -0.002 | -0.012 to 0.008 | 0 | 0 to 0 |
+| irrelevant | eight minus self | -0.002 | -0.020 to 0.018 | -1 | -3 to 0 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

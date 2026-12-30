@@ -1,0 +1,45 @@
+import unittest
+
+import dense_live_guard as g
+
+
+class LiveGuard(unittest.TestCase):
+    def test_excludes_all_probes(self):
+        import numpy as np
+
+        rng = np.random.default_rng(1103)
+        a = rng.normal(size=(768, 32))
+        b = rng.normal(size=(768, 32))
+        old = g.guard_sets(a.copy(), b.copy())
+        a[512:] *= 70
+        b[512:] *= -1
+        new = g.guard_sets(a, b)
+        for k, v in old.items():
+            np.testing.assert_array_equal(v, new[k])
+        self.assertEqual(new[g.ACTIVE].shape, (512, 32))
+        self.assertEqual(new[g.BOTH].shape, (1024, 32))
+        self.assertFalse(np.array_equal(new[g.BOTH], new[g.PERMUTE]))
+        np.testing.assert_allclose(
+            np.linalg.norm(new[g.BOTH], axis=1), np.linalg.norm(new[g.PERMUTE], axis=1)
+        )
+
+    def test_normalize_with_matching_residual(self):
+        import numpy as np
+
+        x = np.ones((768, 4))
+        v = {k: np.ones(4) for k in (g.FULL, *g.ARMS)}
+        changes = np.full(len(x), 8 / (16 + 1e-5) ** 0.5)
+        result = g.profile(x, x * 3, x * 2, x * 4, x * 2, changes, v)
+        for stats in result.values():
+            self.assertAlmostEqual(stats["unmodified"], 4 / (9 + 1e-5) ** 0.5)
+            self.assertAlmostEqual(stats["feature_change"], 1.0)
+            self.assertAlmostEqual(stats["measured"], stats[g.FULL])
+            self.assertAlmostEqual(stats["error"], 0.0)
+        with self.assertRaises(ValueError):
+            g.profile(x, x * 3, x * 2, x * 4, x, changes, v)
+
+    def test_schedule(self):
+        jobs = list(g.jobs())
+        self.assertEqual(jobs[-1].marker, g.DONE)
+        self.assertEqual(jobs[0].requires, (g.previous.marker(g.previous.RESET),))
+        self.assertEqual(len(jobs), 4)
