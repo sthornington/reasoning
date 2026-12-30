@@ -8,6 +8,30 @@ import dense_request_order_report as r
 
 
 class RequestOrder(unittest.TestCase):
+    def test_stopping_groups(self):
+        def item(pred, ok, state):
+            return (
+                {"pred": pred, "done": True, "domain": "grid", "correct": ok},
+                [3, state],
+            )
+
+        a = {
+            1: item("X", True, "closed"),
+            2: item("A", False, "limit"),
+            3: item("D", False, "limit"),
+        }
+        z = {
+            1: item("x", True, "closed"),
+            2: item("B", False, "limit"),
+            3: item("C", True, "closed"),
+        }
+        by = r.by_state(a, z)
+        self.assertEqual(by["all", "closed"], [1, 0, 1, 0, 0, 0])
+        self.assertEqual(by["grid", "limit"], [1, 1, 0, 0, 0, 1])
+        self.assertEqual(by["all", "different"], [1, 1, 0, 1, 0, 0])
+        with self.assertRaises(ValueError):
+            r.by_state(a, {})
+
     def test_permutation(self):
         before = b.indices(b.FIRST)
         self.assertEqual(before, b.indices(b.REPEAT))

@@ -41,15 +41,41 @@ def split(scores, draws):
     }
 
 
+def answer(rec):
+    value = rec[0]
+    return value["done"], value["pred"].strip().casefold()
+
+
+def by_state(a, z):
+    """Describe post-generation strata without treating stopping as randomized."""
+    if set(a) != set(z):
+        raise ValueError("Changed cases")
+    out = {}
+    for j, (x, xcall) in a.items():
+        y, ycall = z[j]
+        if x["domain"] != y["domain"]:
+            raise ValueError("Changed domain")
+        state = xcall[1] if xcall[1] == ycall[1] else "different"
+        for skill in ("all", x["domain"]):
+            bucket = out.setdefault((skill, state), [0] * 6)
+            item = (
+                1,
+                answer(a[j]) != answer(z[j]),
+                x["correct"] and y["correct"],
+                y["correct"] and not x["correct"],
+                x["correct"] and not y["correct"],
+                not x["correct"] and not y["correct"],
+            )
+            for i, count in enumerate(item):
+                bucket[i] += int(count)
+    return out
+
+
 def compare_calls(x, y):
     _, a, g, _ = x
     _, z, h, _ = y
     if set(a) != set(z) or set(g) != set(h):
         raise ValueError("Changed cases")
-
-    def answer(rec):
-        value = rec[0]
-        return value["done"], value["pred"].strip().casefold()
 
     return [
         sum(answer(a[j]) != answer(z[j]) for j in a),
@@ -72,6 +98,7 @@ def report():
     skills = ("unaided", "draw 1", "draw 2", *b.h.UNAIDED, "evidence", "games")
     families = {}
     rows, changes, edits, agreement = [], [], [], []
+    states, stable = [], []
     for arm in b.ARMS:
         ref = b.checked(arm, b.FIRST, panel)
         original = split(ref[0], draws)
@@ -83,12 +110,22 @@ def report():
             data = b.checked(arm, run, panel)
             current = split(data[0], draws)
             families[arm, run] = current
+            calls = compare_calls(ref, data)
+            if run == b.CHANGED:
+                groups = by_state(ref[1], data[1])
+                total = sum(v[1] for (skill, _), v in groups.items() if skill == "all")
+                if total != calls[0]:
+                    raise ValueError("Missing answers")
+                states.extend(
+                    row(arm, skill, state, *values)
+                    for (skill, state), values in sorted(groups.items())
+                )
             rows.append(
                 row(
                     arm,
                     run,
-                    *compare_calls(ref, data)[:3],
-                    "–" if run == b.CHANGED else compare_calls(ref, data)[3],
+                    *calls[:3],
+                    "–" if run == b.CHANGED else calls[3],
                 )
             )
             for skill in skills:
@@ -110,6 +147,9 @@ def report():
                 old = tuple(families[arm, b.FIRST][skill] for arm in b.ARMS)
                 agreement.append(
                     row(skill, *repeat(teacher[skill], old, (before, after)))
+                )
+                stable.append(
+                    row(skill, *change(teacher[skill], old[0] & before, old[1] & after))
                 )
     header = "| Before | After | Teacher | Kept | Missed | Gained | Lost | Changed |"
     lines = [
@@ -145,6 +185,24 @@ def report():
                 "|---|" + "---:|" * 7,
                 *agreement,
                 "",
+                "Require each file to solve the same item in both request orders. Before counts these stable successes for Dual and After counts them for Joint. A gain here can arise by making an intermittent success consistent. The stricter Repeat column above requires two direct wins over Dual on the same item.",
+                "",
+                "| Test " + header,
+                "|---|" + "---:|" * 8,
+                *stable,
+                "",
             ]
         )
+    lines.extend(
+        [
+            "Where did the individual answers change? This exploratory breakdown compares the original and shuffled orders. Closed means voluntary closure both times, Limit means the runner requested the answer at the work limit both times, Early means termination before closure both times and Different means two different stopping states. These groups are determined after generation. Task difficulty and other factors can influence both stopping and agreement.",
+            "",
+            "Changed counts different normalized responses or completion status. Both, Gained, Lost and Neither divide questions by correctness. Two different wrong answers count as Changed and Neither. All includes the seven individual skills.",
+            "",
+            "| File | Skill | State | Questions | Changed | Both | Gained | Lost | Neither |",
+            "|---|---|---|" + "---:|" * 6,
+            *states,
+            "",
+        ]
+    )
     return lines

@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+The apparent two-pair reasoning gain did not hold up under a change in request order. The four-row edit gained five teacher-solved pairs in one order and four in another, with zero gains in common. Both files solved 47 of 96 unaided pairs consistently, including 43 of the teacher's 80 successes.
+
 Changing four input rows at layer 13 recovered five of six targeted searches on the wider model. The same file improved from 50 to 52 unaided pairs and from 124 to 129 searches. It fell from 14 to 13 evidence pairs and from 13 to 11 games. Logic stayed at zero. The edit saved no bytes.
 
 One fixed 3.25B student now solves 50 of 96 unaided pairs and 124 of 192 searches. Before the edit, enabling its search adapter took reasoning from 55 pairs down to seven while raising searches from 27 to 136. The edit recovered much of the reasoning on both draws and kept most search successes. The 120B teacher still solved 34 unaided pairs the student missed. Restoring one layer recovered six searches but reduced reasoning to 47 pairs and games from 13 wins to eight.
@@ -10557,6 +10559,31 @@ We [read answers at three points in one new run](reports/cognition.md#does-more-
 At the longest limit, the model chose someone making the largest number of statements true 17 times. Random choice would average 12.75 including ties. Doubling the time left that count unchanged. Extra work gained three correct answers and lost one, with no pair completed. Supplying the opposite question's work happened to solve two pairs at the middle limit, both on the second draw. These are small development samples and give no reliable reason to use the wrong work.
 
 The middle readout repeated exactly within the experiment. Only **18 of 32** choices agreed with the earlier autonomous run at the same nominal budget. We changed the batch, context size, caching and handling of voluntary stops. The [request order check](ACTIVATIONS.md#do-the-same-reasoning-gains-survive-a-change-in-request-order) returns to the original settings and changes only which requests are processed together. This matters when an apparent gain is just two reasoning pairs.
+
+### Did the same reasoning gains survive shuffling the requests?
+
+**None of the five new teacher successes repeated as gains.** The [request order comparison](reports/cognition.md#which-gains-repeat-after-shuffling-the-requests) tests the same 224 questions and 24 games on the same two wider files. We kept the model, adapter, prompt tokens, greedy decoding, answer controller, 12 slots, context size and 768-token allowance fixed within each file. We changed the order in which we sent requests and mapped each result back to its original problem.
+
+| Unaided test | Dual /96 | Four-row edit /96 | Teacher successes kept by Dual /80 | Kept by edit /80 | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| Original order | 50 | 52 | 46 | 48 | 5 | 3 |
+| Shuffled order | 50 | 51 | 46 | 47 | 4 | 3 |
+| Require both orders | 47 | 47 | 43 | 43 | 3 | 3 |
+
+Gained and Lost count teacher-solved items. In the final row each file must succeed in both orders for an item to count. The edit made three intermittent successes consistent and lost three consistent successes. It never beat Dual twice on the same teacher-solved unaided pair. Two cases reversed direction, a gain in one order becoming a loss in the other. Among games, both files won nine of 24 consistently. With supplied evidence Dual solved 11 of 16 pairs consistently and the edit solved 12.
+
+The +3 and −1 change across the two original draws became −1 and +2 after shuffling. Both files scored zero consistent logic pairs. The 120B reference is fixed and the order check covers student reasoning and play. It does not test new tasks or independently replicate search results. Reopening the original order is a separate control for exact repeatability.
+
+### When did the answers change?
+
+Changing request order changed 43 of 224 individual answers with Dual and 44 with the four-row edit. A change includes switching between two different wrong answers. The counts below group questions by whether the model ended its work voluntarily or the controller had to request an answer after 741 work tokens.
+
+| File | Voluntary both times | At the limit both times | Different stopping states |
+|---|---:|---:|---:|
+| Dual | 1/97 | 39/107 | 3/20 |
+| Four-row edit | 4/104 | 37/95 | 3/25 |
+
+The fractions count changed answers among questions in that group. We saw the pattern in Dual and [predicted its direction](ACTIVATIONS.md#do-the-changed-answers-concentrate-at-the-work-limit) before the edited file finished. It repeated. The two files share most weights and the same questions. Difficult tasks can affect both completion and consistency. This comparison cannot identify the numerical source of the variation or establish that forcing a stop caused the differences.
 
 ### Did the ordering transfer to a different year?
 

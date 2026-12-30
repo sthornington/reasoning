@@ -42467,6 +42467,152 @@ Closed means that the model ended work voluntarily by this point. Early means it
 | parent | 2 | 741 | 768 | 1 | 0 | 15 | 739.0 |
 | parent | 2 | 1509 | 1536 | 1 | 0 | 15 | 1459.0 |
 
+### Which gains repeat after shuffling the requests?
+
+The [order check](ACTIVATIONS.md#do-the-same-reasoning-gains-survive-a-change-in-request-order) changes only the order of questions and games sent through the original 12-slot runner. Each file has 768 tokens per turn. Joint is the selective layer 13 edit. First is the previous run, Mixed is the shuffled run and Replay reopens the original order. These are the same tasks under different batching conditions. The 120B reference is fixed.
+
+Answers counts individual questions that changed completion status or normalized response. Records includes any change to the exact response, length or termination. Games counts changed moves or outcomes after restoring game identities. Exact replay also requires the same call lengths and termination flags for games. Timing is excluded.
+
+| File | Order | Answers /224 | Records /224 | Games /24 | Exact replay |
+|---|---|---:|---:|---:|---|
+| dual | mixed | 43 | 116 | 15 | – |
+| joint | mixed | 44 | 117 | 16 | – |
+
+Within a file, compare First with each subsequent run. Before and After count all correct pairs or games. Kept and Missed partition teacher successes in After. Gained and Lost count changes on teacher successes alone. Changed counts every case with a different success status. Unaided covers 96 pairs and includes both draws of 48 each. Each skill and evidence have 16 pairs. Games has 24 cases.
+
+| File | Order | Test | Before | After | Teacher | Kept | Missed | Gained | Lost | Changed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| dual | mixed | unaided | 50 | 50 | 80 | 46 | 34 | 3 | 3 | 6 |
+| dual | mixed | draw 1 | 24 | 26 | 40 | 24 | 16 | 3 | 1 | 4 |
+| dual | mixed | draw 2 | 26 | 24 | 40 | 22 | 18 | 0 | 2 | 2 |
+| dual | mixed | balance | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| dual | mixed | order | 11 | 12 | 15 | 11 | 4 | 2 | 1 | 3 |
+| dual | mixed | grid | 16 | 15 | 16 | 15 | 1 | 0 | 1 | 1 |
+| dual | mixed | logic | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| dual | mixed | riddle | 4 | 4 | 13 | 3 | 10 | 0 | 0 | 0 |
+| dual | mixed | rule | 3 | 3 | 4 | 1 | 3 | 1 | 1 | 2 |
+| dual | mixed | evidence | 14 | 11 | 16 | 11 | 5 | 0 | 3 | 3 |
+| dual | mixed | games | 13 | 12 | 24 | 12 | 12 | 3 | 4 | 7 |
+| joint | mixed | unaided | 52 | 51 | 80 | 47 | 33 | 4 | 5 | 9 |
+| joint | mixed | draw 1 | 27 | 25 | 40 | 23 | 17 | 1 | 3 | 4 |
+| joint | mixed | draw 2 | 25 | 26 | 40 | 24 | 16 | 3 | 2 | 5 |
+| joint | mixed | balance | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| joint | mixed | order | 14 | 11 | 15 | 10 | 5 | 1 | 4 | 5 |
+| joint | mixed | grid | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| joint | mixed | logic | 0 | 1 | 16 | 1 | 15 | 1 | 0 | 1 |
+| joint | mixed | riddle | 3 | 3 | 13 | 2 | 11 | 0 | 0 | 0 |
+| joint | mixed | rule | 3 | 4 | 4 | 2 | 2 | 2 | 1 | 3 |
+| joint | mixed | evidence | 13 | 12 | 16 | 12 | 4 | 0 | 1 | 1 |
+| joint | mixed | games | 11 | 13 | 24 | 13 | 11 | 4 | 2 | 6 |
+
+Within an order, compare Dual with Joint. The same columns now describe the effect of the four-row edit.
+
+| Order | Test | Before | After | Teacher | Kept | Missed | Gained | Lost | Changed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| first | unaided | 50 | 52 | 80 | 48 | 32 | 5 | 3 | 8 |
+| first | draw 1 | 24 | 27 | 40 | 25 | 15 | 5 | 2 | 7 |
+| first | draw 2 | 26 | 25 | 40 | 23 | 17 | 0 | 1 | 1 |
+| first | balance | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| first | order | 11 | 14 | 15 | 13 | 2 | 4 | 1 | 5 |
+| first | grid | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| first | logic | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| first | riddle | 4 | 3 | 13 | 2 | 11 | 0 | 1 | 1 |
+| first | rule | 3 | 3 | 4 | 1 | 3 | 1 | 1 | 2 |
+| first | evidence | 14 | 13 | 16 | 13 | 3 | 0 | 1 | 1 |
+| first | games | 13 | 11 | 24 | 11 | 13 | 1 | 3 | 4 |
+| mixed | unaided | 50 | 51 | 80 | 47 | 33 | 4 | 3 | 7 |
+| mixed | draw 1 | 26 | 25 | 40 | 23 | 17 | 1 | 2 | 3 |
+| mixed | draw 2 | 24 | 26 | 40 | 24 | 16 | 3 | 1 | 4 |
+| mixed | balance | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| mixed | order | 12 | 11 | 15 | 10 | 5 | 0 | 1 | 1 |
+| mixed | grid | 15 | 16 | 16 | 16 | 0 | 1 | 0 | 1 |
+| mixed | logic | 0 | 1 | 16 | 1 | 15 | 1 | 0 | 1 |
+| mixed | riddle | 4 | 3 | 13 | 2 | 11 | 0 | 1 | 1 |
+| mixed | rule | 3 | 4 | 4 | 2 | 2 | 2 | 1 | 3 |
+| mixed | evidence | 11 | 12 | 16 | 12 | 4 | 1 | 0 | 1 |
+| mixed | games | 12 | 13 | 24 | 13 | 11 | 3 | 2 | 5 |
+
+Repeat counts the same teacher successes gained or lost by editing in both First and Mixed. Reversed counts cases gained in one order and lost in the other.
+
+| Test | Gains first | Gains mixed | Repeat | Losses first | Losses mixed | Repeat | Reversed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| unaided | 5 | 4 | 0 | 3 | 3 | 1 | 2 |
+| draw 1 | 5 | 1 | 0 | 2 | 2 | 1 | 1 |
+| draw 2 | 0 | 3 | 0 | 1 | 1 | 0 | 1 |
+| balance | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | 4 | 0 | 0 | 1 | 1 | 0 | 0 |
+| grid | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| logic | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| riddle | 0 | 0 | 0 | 1 | 1 | 1 | 0 |
+| rule | 1 | 2 | 0 | 1 | 1 | 0 | 2 |
+| evidence | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
+| games | 1 | 3 | 0 | 3 | 2 | 0 | 0 |
+
+Require each file to solve the same item in both request orders. Before counts these stable successes for Dual and After counts them for Joint. A gain here can arise by making an intermittent success consistent. The stricter Repeat column above requires two direct wins over Dual on the same item.
+
+| Test | Before | After | Teacher | Kept | Missed | Gained | Lost | Changed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| unaided | 47 | 47 | 80 | 43 | 37 | 3 | 3 | 6 |
+| draw 1 | 23 | 24 | 40 | 22 | 18 | 3 | 2 | 5 |
+| draw 2 | 24 | 23 | 40 | 21 | 19 | 0 | 1 | 1 |
+| balance | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| order | 10 | 10 | 15 | 9 | 6 | 2 | 2 | 4 |
+| grid | 15 | 16 | 16 | 16 | 0 | 1 | 0 | 1 |
+| logic | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| riddle | 4 | 3 | 13 | 2 | 11 | 0 | 1 | 1 |
+| rule | 2 | 2 | 4 | 0 | 4 | 0 | 0 | 0 |
+| evidence | 11 | 12 | 16 | 12 | 4 | 1 | 0 | 1 |
+| games | 9 | 9 | 24 | 9 | 15 | 4 | 4 | 8 |
+
+Where did the individual answers change? This exploratory breakdown compares the original and shuffled orders. Closed means voluntary closure both times, Limit means the runner requested the answer at the work limit both times, Early means termination before closure both times and Different means two different stopping states. These groups are determined after generation. Task difficulty and other factors can influence both stopping and agreement.
+
+Changed counts different normalized responses or completion status. Both, Gained, Lost and Neither divide questions by correctness. Two different wrong answers count as Changed and Neither. All includes the seven individual skills.
+
+| File | Skill | State | Questions | Changed | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| dual | all | closed | 97 | 1 | 87 | 0 | 1 | 9 |
+| dual | all | different | 20 | 3 | 15 | 0 | 0 | 5 |
+| dual | all | limit | 107 | 39 | 41 | 4 | 7 | 55 |
+| dual | balance | closed | 29 | 0 | 29 | 0 | 0 | 0 |
+| dual | balance | different | 2 | 0 | 2 | 0 | 0 | 0 |
+| dual | balance | limit | 1 | 0 | 1 | 0 | 0 | 0 |
+| dual | evidence | closed | 5 | 0 | 5 | 0 | 0 | 0 |
+| dual | evidence | different | 1 | 0 | 1 | 0 | 0 | 0 |
+| dual | evidence | limit | 26 | 3 | 21 | 0 | 3 | 2 |
+| dual | grid | closed | 32 | 1 | 31 | 0 | 1 | 0 |
+| dual | logic | closed | 2 | 0 | 0 | 0 | 0 | 2 |
+| dual | logic | limit | 30 | 11 | 3 | 0 | 1 | 26 |
+| dual | order | closed | 5 | 0 | 5 | 0 | 0 | 0 |
+| dual | order | different | 10 | 1 | 9 | 0 | 0 | 1 |
+| dual | order | limit | 17 | 5 | 11 | 2 | 2 | 2 |
+| dual | riddle | closed | 21 | 0 | 14 | 0 | 0 | 7 |
+| dual | riddle | different | 7 | 2 | 3 | 0 | 0 | 4 |
+| dual | riddle | limit | 4 | 0 | 1 | 0 | 0 | 3 |
+| dual | rule | closed | 3 | 0 | 3 | 0 | 0 | 0 |
+| dual | rule | limit | 29 | 20 | 4 | 2 | 1 | 22 |
+| joint | all | closed | 104 | 4 | 90 | 0 | 1 | 13 |
+| joint | all | different | 25 | 3 | 21 | 1 | 0 | 3 |
+| joint | all | limit | 95 | 37 | 35 | 6 | 8 | 46 |
+| joint | balance | closed | 28 | 0 | 28 | 0 | 0 | 0 |
+| joint | balance | different | 3 | 0 | 3 | 0 | 0 | 0 |
+| joint | balance | limit | 1 | 0 | 1 | 0 | 0 | 0 |
+| joint | evidence | closed | 5 | 0 | 5 | 0 | 0 | 0 |
+| joint | evidence | different | 6 | 0 | 6 | 0 | 0 | 0 |
+| joint | evidence | limit | 21 | 1 | 17 | 0 | 1 | 3 |
+| joint | grid | closed | 32 | 0 | 32 | 0 | 0 | 0 |
+| joint | logic | closed | 1 | 0 | 0 | 0 | 0 | 1 |
+| joint | logic | different | 2 | 1 | 1 | 0 | 0 | 1 |
+| joint | logic | limit | 29 | 12 | 3 | 4 | 2 | 20 |
+| joint | order | closed | 9 | 1 | 8 | 0 | 1 | 0 |
+| joint | order | different | 9 | 0 | 9 | 0 | 0 | 0 |
+| joint | order | limit | 14 | 5 | 9 | 1 | 3 | 1 |
+| joint | riddle | closed | 26 | 3 | 14 | 0 | 0 | 12 |
+| joint | riddle | different | 4 | 1 | 2 | 0 | 0 | 2 |
+| joint | riddle | limit | 2 | 0 | 1 | 0 | 0 | 1 |
+| joint | rule | closed | 3 | 0 | 3 | 0 | 0 | 0 |
+| joint | rule | different | 1 | 1 | 0 | 1 | 0 | 0 |
+| joint | rule | limit | 28 | 19 | 4 | 1 | 2 | 21 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
