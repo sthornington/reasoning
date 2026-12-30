@@ -38069,20 +38069,20 @@ The [weight intervention](ACTIVATIONS.md#does-the-question-alone-drive-the-edit)
 
 | File | Wording | Right /128 | Gained | Lost | RMS | Missed |
 |---|---|---:|---:|---:|---:|---:|
-| pad | Reports | 84 | 0 | 0 | 0.0000 | — |
-| pad | Surveys | 77 | 0 | 0 | 0.0000 | — |
-| effect | Reports | 92 | 18 | 10 | 0.8581 | — |
-| effect | Surveys | 64 | 0 | 13 | 2.4489 | — |
-| question | Reports | 88 | 18 | 14 | 0.5870 | — |
-| question | Surveys | 64 | 0 | 13 | 2.1599 | — |
-| mean | Reports | 95 | 18 | 7 | 0.6052 | — |
-| mean | Surveys | 64 | 0 | 13 | 2.2197 | — |
-| order | Reports | 93 | 16 | 7 | 0.5478 | — |
-| order | Surveys | 64 | 0 | 13 | 2.1522 | — |
-| random | Reports | 91 | 21 | 14 | 0.8320 | — |
-| random | Surveys | 64 | 0 | 13 | 2.4164 | — |
-| reopen | Reports | 84 | 0 | 0 | 0.0000 | — |
-| reopen | Surveys | 77 | 0 | 0 | 0.0000 | — |
+| pad | Reports | 84 | 0 | 0 | 0.0000 | 44 |
+| pad | Surveys | 77 | 0 | 0 | 0.0000 | 51 |
+| effect | Reports | 92 | 18 | 10 | 0.8581 | 36 |
+| effect | Surveys | 64 | 0 | 13 | 2.4489 | 64 |
+| question | Reports | 88 | 18 | 14 | 0.5870 | 40 |
+| question | Surveys | 64 | 0 | 13 | 2.1599 | 64 |
+| mean | Reports | 95 | 18 | 7 | 0.6052 | 33 |
+| mean | Surveys | 64 | 0 | 13 | 2.2197 | 64 |
+| order | Reports | 93 | 16 | 7 | 0.5478 | 35 |
+| order | Surveys | 64 | 0 | 13 | 2.1522 | 64 |
+| random | Reports | 91 | 21 | 14 | 0.8320 | 37 |
+| random | Surveys | 64 | 0 | 13 | 2.4164 | 64 |
+| reopen | Reports | 84 | 0 | 0 | 0.0000 | 44 |
+| reopen | Surveys | 77 | 0 | 0 | 0.0000 | 51 |
 
 For each earlier panel, losses count Pad successes lost. Norm and distance from Effect refer to the exported input row. Time includes loading and 1,088 decisions.
 
@@ -38097,6 +38097,8 @@ For each earlier panel, losses count Pad successes lost. Norm and distance from 
 | reopen | 133 | 152 | 40 | 183 | 0 | 0 | 0 | 0 | — | — | 17.51 |
 
 The question projection failed the mechanism test. Reopening Pad reproduced all 1,088 score vectors.
+
+The teacher with up to 768 tokens solved 128 report decisions and 128 survey decisions. Students ranked both answers immediately.
 
 | File | Search /192 | Gained | Lost | Reading /48 | Gained | Lost |
 |---|---:|---:|---:|---:|---:|---:|
@@ -38163,8 +38165,52 @@ This [follow-up](ACTIVATIONS.md#which-early-repair-changed-the-next-attention-ou
 | local-fit | 1 | 0.03319 | 0.16524 | 0.17325 | 0.95732 | 1.22307 |
 | local-fit | 0, 1 | 0.05000 | 0.18531 | 0.19854 | 0.96010 | 1.23400 |
 | local-fit | 2 | 0.04167 | 0.04765 | 0.05259 | 0.27658 | 1.06313 |
+| local-fit | 0, 2 | 0.05543 | 0.05882 | 0.06484 | 0.27473 | 1.04926 |
+| local-fit | 1, 2 | 0.05072 | 0.05512 | 0.06068 | 0.28002 | 1.07765 |
+| local-fit | 0, 1, 2 | 0.06763 | 0.06946 | 0.07631 | 0.27996 | 1.05203 |
+| local-fit | 3 | 0.02401 | 0.15610 | 0.17834 | 0.93991 | 1.21321 |
+| local-fit | Reopen | 0.02401 | 0.15610 | 0.16085 | 0.94355 | 1.21356 |
 | conditional | None | 0.07095 | 0.07173 | 0.09596 | 0.44896 | 1.15819 |
 | conditional-fit | None | 0.02334 | 0.17088 | 0.18256 | 0.85805 | 1.22618 |
+| conditional-fit | 0 | 0.03766 | 0.18706 | 0.20756 | 0.86253 | 1.21539 |
+| conditional-fit | 1 | 0.03259 | 0.18027 | 0.19726 | 0.87374 | 1.23144 |
+| conditional-fit | 0, 1 | 0.04938 | 0.19982 | 0.22624 | 0.88151 | 1.21494 |
+| conditional-fit | 2 | 0.04604 | 0.05093 | 0.05612 | 0.27709 | 1.08010 |
+| conditional-fit | 0, 2 | 0.05960 | 0.06163 | 0.06720 | 0.28125 | 1.10750 |
+| conditional-fit | 1, 2 | 0.05514 | 0.05867 | 0.06391 | 0.27683 | 1.07805 |
+| conditional-fit | 0, 1, 2 | 0.07095 | 0.07173 | 0.07770 | 0.28391 | 1.10581 |
+| conditional-fit | 3 | 0.02334 | 0.17088 | 0.19970 | 0.85328 | 1.22455 |
+| conditional-fit | Reopen | 0.02334 | 0.17088 | 0.18256 | 0.85805 | 1.22618 |
+
+The single repair selected on Local was block 2. The prediction of a repeated reduction in branch 3 input error and final residual error passed. The two checks share examples. Both reopened files reproduced their complete traces.
+
+Gains and losses here compare to the corresponding fully repaired file. Early disables all three early repairs. Downstream disables only block 3.
+
+| File | Removal | Search /192 | Gained | Lost | Read /48 | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| local-fit | selected | 22 | 22 | 0 | 27 | 24 | 1 |
+| local-fit | early | 14 | 14 | 0 | 24 | 22 | 2 |
+| local-fit | downstream | 0 | 0 | 0 | 4 | 0 | 0 |
+| local-fit | reopen | 0 | 0 | 0 | 4 | 0 | 0 |
+| conditional-fit | selected | 27 | 27 | 0 | 24 | 24 | 0 |
+| conditional-fit | early | 27 | 27 | 0 | 24 | 24 | 0 |
+| conditional-fit | downstream | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional-fit | reopen | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Did fitting earlier tokens change the repair?
+
+The original down projection runs at every token but learned from final positions alone. We [refitted 28 output columns](ACTIVATIONS.md#can-a-repair-trained-across-the-prompt-survive-its-own-outputs) using the same 512 histories. The context fit reconstructs the missing contribution at five earlier positions as well as the final one. The zero control targets no repair at earlier positions. All three use the same retained channels, input factors and four tool columns. Every adapter was read back and checked at the same byte count.
+
+These are squared reconstruction errors on 256 check histories with original inputs supplied to each branch. Each value is relative to the branch output at the corresponding position. Other averages four positions between the first and last. Mean averages the 25 layers that run at all positions. The last layer is unchanged.
+
+| Layout | Fit | Block 2 last | First | Other | Mean last | First | Other |
+|---|---|---:|---:|---:|---:|---:|---:|
+| local-fit | last | 0.040451 | 0.130700 | 0.185953 | 0.040906 | 0.067786 | 0.174655 |
+| local-fit | context | 0.043380 | 0.000375 | 0.173293 | 0.045118 | 0.030675 | 0.162238 |
+| local-fit | zero | 0.043038 | 0.001295 | 0.185899 | 0.045977 | 0.054816 | 0.173674 |
+| conditional-fit | last | 0.035337 | 0.110872 | 0.193735 | 0.039291 | 0.066194 | 0.175300 |
+| conditional-fit | context | 0.038875 | 0.000359 | 0.179776 | 0.043762 | 0.029896 | 0.162595 |
+| conditional-fit | zero | 0.037719 | 0.001255 | 0.194016 | 0.044613 | 0.053400 | 0.174221 |
 
 ### Did the tied rows improve independent decisions?
 

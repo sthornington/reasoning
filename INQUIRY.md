@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-Removing 613 million stored base weights brought the stronger local deployment from 1.523 to 1.273 GB including its search adapter. The parent finished 136 of 192 searches. The smaller files finished at most 11. Both fitted repairs improved the average layer estimate and failed every search. Reopening the parent restored its actions.
+Removing 613 million stored base weights shrank the deployment from 1.523 to 1.273 GB. In both versions of the smaller model, switching off one harmful repair raised successful searches from zero to 22 and 27 out of 192. The wider student solved 136 and the 120B teacher solved 188. We can reproduce part of the failure and reverse it, but most of the gap remains.
 
 The 120B teacher got all 256 new document decisions right with time to reason. The 1.38 GB student choosing immediately got 183 right with its search adapter, 133 after a full refit and 193 when we added only the teacher’s activation signal. Adding only the teacher’s answers gave 195. Both additions lost ground on earlier questions. The 120B teacher solved all 192 questions on a separate test.
 
@@ -9994,6 +9994,8 @@ All four deployments use the same short allowance for each local tool action. Ad
 | Remove statement order directions | 93 | 64 |
 | Matched random change | 91 | 64 |
 
+The 120B teacher solved all 128 reports and all 128 surveys with up to 768 tokens per answer. The students ranked the two answers immediately. This comparison includes the difference in time to reason.
+
 The [directly measured effect of wording](reports/cognition.md#did-removing-the-question-direction-generalize) fell from 0.858 to 0.587 logits on reports and from 2.449 to 2.160 on surveys. Removing the order directions reduced it further on both. The two wordings share eight pairs of area identifiers. This test measures whether to seek more evidence. In the actual search test the eight-direction edit gained 11 and lost 10 searches against the original, finishing 38 of 192.
 
 ### Can the surviving channels replace what we remove?
@@ -10016,7 +10018,19 @@ On the second cut, the repair reduced average relative squared error from 0.173 
 
 [Tracing the error by layer](reports/cognition.md#where-did-the-repaired-residual-start-to-diverge) showed a consistent crossover. On both cuts the repair improved the residual after block 2, then made it worse by the end of the attention step in block 3. The [follow-up experiment](ACTIVATIONS.md#which-early-repair-changed-the-next-attention-output) switches the first three repairs off individually and together to locate a cause. A search failure alone cannot tell us what happened to unaided reasoning.
 
-**On the first layout, disabling only the block 2 repair reduced final error by 71%.** The relative squared error after block 2 went up from 0.024 to 0.042. After the very next attention step it went down from 0.156 to 0.048, and at the final residual it fell from 0.944 to 0.277. Disabling only block 0 or only block 1 left final error above 0.94. This isolates the effect of a particular repair in the first layout. It leaves open whether the effect repeats in the second layout or recovers useful searches.
+**Block 2 was the most damaging early repair in both layouts.** We chose it by measuring the error after the next attention step on the first layout. Disabling only this repair made the immediate error worse, from 0.024 to 0.042. After the next attention step it fell from 0.156 to 0.048. Final squared error fell from 0.944 to 0.277. On the other layout the final error fell from 0.858 to 0.277. Both layouts used the same 256 histories. Their errors on changes between paired inputs remained above 1.
+
+| Repairs disabled | Local searches /192 | Conditional searches /192 | Local reading /48 | Conditional reading /48 |
+|---|---:|---:|---:|---:|
+| None | 0 | 0 | 4 | 0 |
+| Block 2 | 22 | 27 | 27 | 24 |
+| Blocks 0 through 2 | 14 | 27 | 24 | 24 |
+| Block 3 | 0 | 0 | 4 | 0 |
+| Reopen original fit | 0 | 0 | 4 | 0 |
+
+The single intervention beat or tied disabling all three early repairs on both tasks. Reopening each file reproduced the complete sequence of actions. This is a test of search on local catalogs. Students get 24 tokens per action and the 120B teacher gets up to 768. The best compact result still trails the wider student by 109 searches and the teacher by 161.
+
+The original repair only learned from the last token, even though the same weights run at earlier positions. [Refitting with five earlier positions](reports/cognition.md#did-fitting-earlier-tokens-change-the-repair) reduced the isolated block 2 error at the first token by more than 99% on both layouts. It slightly increased the error at the last token. The [position intervention](ACTIVATIONS.md#does-the-block-2-error-reach-attention-through-earlier-tokens) tests which part matters to the next attention step.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

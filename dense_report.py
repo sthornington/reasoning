@@ -30,6 +30,7 @@ import dense_output_report as output
 import dense_path_exchange as exchange
 import dense_path_metrics as paths
 import dense_polarity_report as polarity
+import dense_position_report as positions
 import dense_predict_report as predict
 import dense_preference_report as preference
 import dense_recover_report as recover
@@ -447,4 +448,5 @@ def report():
         *replicate.report(),
         *recover.report(teacher),
         *recover.intervention(),
+        *positions.report(teacher),
     ]

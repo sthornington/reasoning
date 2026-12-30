@@ -480,6 +480,11 @@ def sequence_jobs():
                             import dense_output_trial
                             import dense_path_metrics
                             import dense_polarity_trial
+                            import dense_position_capture
+                            import dense_position_fit
+                            import dense_position_metrics
+                            import dense_position_native
+                            import dense_position_trial
                             import dense_predict_check
                             import dense_predict_pool
                             import dense_predict_trial
@@ -605,9 +610,20 @@ def sequence_jobs():
                             early_repairs = tuple(dense_recover_early.jobs())
                             yield from early_repairs[:5]
                             yield from dense_polarity_trial.jobs()
-                            yield from early_repairs[5:]
+                            yield from dense_position_capture.jobs()
+                            yield dense_position_fit.job()
+                            yield from early_repairs[5:20]
+                            position_probes = tuple(dense_position_native.jobs())
+                            yield from position_probes[:2]
+                            yield from early_repairs[20:]
+                            yield from position_probes[2:]
+                            yield dense_position_metrics.job("patch")
+                            yield from dense_position_trial.jobs("residual")
+                            yield dense_position_metrics.job("refit")
+                            yield from dense_position_trial.jobs("tools")
                             yield from dense_additive_transfer.jobs()
                             yield from dense_recover_trial.jobs("reason")
+                            yield from dense_position_trial.jobs("reason")
                             yield dense_reply_audit.job(dense_thought_free.WIDE)
                             yield from answer_conditions[2:]
                             yield from separate[:4]
