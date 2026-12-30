@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+We can now suppress most of the search adapter’s activity on saved reasoning examples while keeping its response to tool inputs close to the original. The same edit had opposite effects on two 1.258 GB models. Local completed 51 searches instead of 41. Conditional fell from 68 to 36. Both still lost searches the teacher solved.
+
 Choosing weights to correct incoming errors reduced the difference between model activations at the start of a problem. By the final step the advantage had disappeared. The new 1.258 GB file answered all 192 searches without asking for evidence. Two earlier students with static scale changes alone solved 56 and 46 of 192 individual searches, but neither solved both sides of a single pair. The deliberating teacher solved 93 of 96 pairs.
 
 The Local selection of weights kept 14 or 16 of the teacher's 80 reasoning wins, depending on which scales we applied. Conditional kept eight with either set. A [layer 25 change](INQUIRY.md#did-the-change-help-when-the-model-had-to-search) recovered ten search pairs on Conditional and eight on Local. The [rank two correction](INQUIRY.md#can-the-student-adjust-for-how-it-got-the-evidence) recovered more on Conditional and fewer on Local. Both experiments started with Conditional scales on both layouts. The [matched comparisons](INQUIRY.md#can-the-model-use-both-sides-of-a-threshold) held the threshold fixed and changed which record the model needed to check.
@@ -10367,7 +10369,29 @@ Each column below compares matched changes with the wider model. Lower is better
 
 As an exploratory check we dropped each problem pair with all three views, or one whole group of tool histories, and recalculated the four normalized errors. In all 40 comparisons, Correct still beat Local, Branch and Rotate before normalization. It beat Level in six. After normalization, it lost to Local all 40 times. The cases overlap heavily. This sensitivity check measures the influence of individual examples on the mean.
 
-On [actual tool decisions](reports/cognition.md#could-the-assembled-files-preserve-tool-decisions) Correct gave an immediate answer in all 192 cases that required a lookup. All three assemblies solved zero searches. When the evidence was supplied, Correct solved 30 of 48 readings, Branch 16, Rotate 23 and Local 29. Correct gained four teacher reading successes and lost three. It also lost the two searches that Local and the teacher both solved. The file fails the conservation requirement regardless of its eventual unaided score.
+On [actual tool decisions](reports/cognition.md#could-the-assembled-files-preserve-tool-decisions) Correct gave an immediate answer in all 192 cases that required a lookup. All three assemblies solved zero searches. When the evidence was supplied, Correct solved 30 of 48 readings, Branch 16, Rotate 23 and Local 29. Correct gained four teacher reading successes and lost three. It also lost the two searches that Local and the teacher both solved. The [unaided test](reports/cognition.md#could-the-assembled-files-preserve-independent-reasoning) found a small and uneven change. Correct solved seven of 96 pairs. Local solved six. All seven were among the 80 the teacher solved. Three teacher successes appeared and two were lost. Balance improved from zero to two while grid problems fell from six to five. The other four skills stayed at zero. The two draws went from three to four and from three to three. With evidence, the count held at three of 16 but only one original success survived. Neither model won any of the 24 games. The teacher solved all 16 evidence pairs and won all 24 games.
+
+### Can one adapter protect reasoning and tool use?
+
+The wider student solved 55 unaided pairs without its search adapter. With the adapter it solved only seven, even as complete searches rose from 27 to 136 of 192. Can we exploit that difference during fitting and ship a single set of weights? We recorded the same histories with the adapter on and off. At 16 sites we changed only the input rows, asking for almost no update on the bare reasoning states and the original update on the adapted tool states. The deployed model receives no signal from the evaluator about which task it is doing.
+
+On [256 histories outside the new fit](reports/cognition.md#can-the-search-update-stay-quiet-on-reasoning-inputs), the remaining squared update on reasoning was 1.94% of the original for the wider model, 2.43% for Conditional and 2.30% for Local. The squared error in the tool update was 3.30%, 3.22% and 3.34% respectively. Giving the two equal weight, this fit beat each of three controls in all three layouts. Using adapted inputs throughout was the closest control. It lost at 15 of 16 sites each time. At the first site both inputs coincide.
+
+The first two runs stopped at a numerical stability check. We computed the regression in double precision, repeated the check after rounding the solution to single precision, and scored the exported half-precision weights after reloading. All three files passed. The adapters have unchanged size and rank. These tests share the same examples and parent weights. They show that the responses can be separated on saved states. An edited model generates its own states at every step, so it can still lose the behavior we want to preserve.
+
+The [full searches](reports/cognition.md#did-the-fixed-edits-preserve-independent-tool-decisions) expose that distinction. Each student had 24 tokens per action. The deliberating teacher had up to 768 and solved 188 searches, including both sides of 93 pairs. Gained and Lost count individual teacher successes relative to each layout’s original adapter.
+
+| Layout | Before /192 | After /192 | Pairs before /96 | Pairs after /96 | Gained | Lost | Reading before /48 | Reading after /48 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Wider | 136 | 124 | 58 | 51 | 7 | 19 | 41 | 40 |
+| Conditional | 68 | 36 | 19 | 5 | 1 | 32 | 20 | 27 |
+| Local | 41 | 51 | 12 | 13 | 21 | 11 | 21 | 34 |
+
+The two compact files had nearly identical average errors on fixed states. Their live performance moved in opposite directions. In Local, six previously missed teacher pairs became correct and five previously correct pairs failed. On Conditional, 16 of the 32 lost teacher searches failed on the first action. For the wider model, only two of its 19 losses began on the first action. In 12 cases the model kept calling tools after it had all the evidence. In five it gave the wrong verdict.
+
+The closest control used adapted inputs for both types of history. It completed 130 searches on the wider model, 42 on Conditional and 53 on Local. All three counts exceeded the corresponding two-trajectory fit, reversing the ordering on the internal measurement. The difference on Local was only two individual questions. We cannot attribute its improvement over the original adapter to the use of bare reasoning states.
+
+This gives us two different decisions to test causally. One is choosing the required source. The other is recognizing when to stop looking. A low average error across both situations proved insufficient to decide which changes were safe to keep. None of the three edits preserved the original search successes.
 
 ### Did the last layer still distinguish opposite questions?
 

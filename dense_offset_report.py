@@ -7,6 +7,7 @@ import dense_history_report as history
 import dense_history_year as history_year
 import dense_offset_trial as t
 import dense_offset_year as season
+import dense_quiet_report as quiet
 import dense_scale_pairs as pairs
 import dense_threshold_report as thresholds
 import dense_tile_report as tiles
@@ -604,4 +605,5 @@ def report(teachers):
         *year_report(history_year),
         *thresholds.report(),
         *tiles.report(teachers),
+        *quiet.report(teachers),
     ]

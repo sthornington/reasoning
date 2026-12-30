@@ -508,6 +508,9 @@ def sequence_jobs():
                             import dense_predict_trial
                             import dense_preference
                             import dense_prefix
+                            import dense_quiet_capture
+                            import dense_quiet_fit
+                            import dense_quiet_trial
                             import dense_reason_order
                             import dense_recover_capture
                             import dense_recover_early
@@ -776,18 +779,29 @@ def sequence_jobs():
                             tile_reason = tuple(dense_tile_trial.jobs("reason"))
                             mixed_reason = tuple(dense_tile_mixed.jobs("reason"))
                             yield from mixed_reason[:1]
+                            for layout in dense_quiet_capture.LAYOUTS:
+                                yield dense_quiet_fit.job(layout)
+                            yield from dense_quiet_capture.jobs()
+                            yield from dense_quiet_trial.study.jobs("tools")
+                            quiet_reason = tuple(dense_quiet_trial.study.jobs("reason"))
+                            yield from quiet_reason[:1]
                             yield from tile_reason[:1]
+                            matched_reasoning, later_reasoning = dense_reason_order.sequence()
+                            yield from matched_reasoning
+                            yield from quiet_reason[1:4]
                             yield from cue_reason[:2]
                             threshold_long = threshold.pop("threshold-teacher-work")
                             yield from threshold.values()
                             yield from mixed_reason[1:2]
                             yield from tile_reason[1:2]
+                            yield from quiet_reason[4:9]
                             yield from year_swaps[4:]
                             history_reason = tuple(dense_history_trial.jobs("reason"))
                             yield from history_reason[:2]
                             yield from tile_reason[2:]
                             yield from mixed_reason[2:]
                             yield threshold_long
+                            yield from quiet_reason[9:]
                             yield from offset_tools[6:]
                             yield from cue_reason[2:]
                             yield from scale_reason[4:]
@@ -803,8 +817,6 @@ def sequence_jobs():
                             yield from baseline[2:]
                             for layout in dense_session_switch.ORDER[1:]:
                                 yield dense_session_switch.job(layout)
-                            matched_reasoning, later_reasoning = dense_reason_order.sequence()
-                            yield from matched_reasoning
                             yield from dense_sensitivity_trial.study.jobs("reason")
                             yield from dense_contrast_trial.jobs("tools")
                             yield from dense_repair_year.jobs()

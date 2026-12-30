@@ -40916,6 +40916,270 @@ Correct starts require the source and key in the right order. Paired requires bo
 | rotate | 0 | 0 | 0 | 0 | 9 | -9 |
 | restore | 9 | 2 | 0 | 0 | 0 | 0 |
 
+### Could the assembled files preserve independent reasoning?
+
+All files receive the same 768 tokens per turn. The two draws cover 96 unaided pairs in six skills. Evidence covers 16 pairs and games covers 24 interactions. All students run without an adapter.
+
+Kept, Missed and Extra compare with the teacher. Gained and Lost count changes among teacher successes relative to the original Local file. Reopening Local requires all original outputs to match.
+
+| Method | Test | Solved | Teacher | Kept | Missed | Extra | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Wider | balance | 16 | 16 | 16 | 0 | 0 | 16 | 0 |
+| Wider | order | 14 | 15 | 13 | 2 | 1 | 13 | 0 |
+| Wider | grid | 16 | 16 | 16 | 0 | 0 | 10 | 0 |
+| Wider | evidence | 13 | 16 | 13 | 3 | 0 | 10 | 0 |
+| Wider | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| Wider | riddle | 4 | 13 | 3 | 10 | 1 | 3 | 0 |
+| Wider | rule | 5 | 4 | 3 | 1 | 2 | 3 | 0 |
+| Wider | unaided | 55 | 80 | 51 | 29 | 4 | 45 | 0 |
+| Wider | games | 11 | 24 | 11 | 13 | 0 | 11 | 0 |
+| Wider | draw 1 | 27 | 40 | 25 | 15 | 2 | 22 | 0 |
+| Wider | draw 2 | 28 | 40 | 26 | 14 | 2 | 23 | 0 |
+| local | balance | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| local | order | 0 | 15 | 0 | 15 | 0 | 0 | 0 |
+| local | grid | 6 | 16 | 6 | 10 | 0 | 0 | 0 |
+| local | evidence | 3 | 16 | 3 | 13 | 0 | 0 | 0 |
+| local | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| local | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 0 |
+| local | rule | 0 | 4 | 0 | 4 | 0 | 0 | 0 |
+| local | unaided | 6 | 80 | 6 | 74 | 0 | 0 | 0 |
+| local | games | 0 | 24 | 0 | 24 | 0 | 0 | 0 |
+| local | draw 1 | 3 | 40 | 3 | 37 | 0 | 0 | 0 |
+| local | draw 2 | 3 | 40 | 3 | 37 | 0 | 0 | 0 |
+| correct | balance | 2 | 16 | 2 | 14 | 0 | 2 | 0 |
+| correct | order | 0 | 15 | 0 | 15 | 0 | 0 | 0 |
+| correct | grid | 5 | 16 | 5 | 11 | 0 | 1 | 2 |
+| correct | evidence | 3 | 16 | 3 | 13 | 0 | 2 | 2 |
+| correct | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| correct | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 0 |
+| correct | rule | 0 | 4 | 0 | 4 | 0 | 0 | 0 |
+| correct | unaided | 7 | 80 | 7 | 73 | 0 | 3 | 2 |
+| correct | games | 0 | 24 | 0 | 24 | 0 | 0 | 0 |
+| correct | draw 1 | 4 | 40 | 4 | 36 | 0 | 1 | 0 |
+| correct | draw 2 | 3 | 40 | 3 | 37 | 0 | 2 | 2 |
+
+These are reported server buffers and total generation time on this panel.
+
+| Method | MiB | Seconds |
+|---|---:|---:|
+| local | 3,107.41 | 324.39 |
+| correct | 3,107.41 | 308.92 |
+
+### Can the search update stay quiet on reasoning inputs?
+
+The [fixed adapter test](ACTIVATIONS.md#can-a-fixed-search-adapter-protect-the-reasoning-path) changes the input rows at 16 sites. Dual uses bare states for reasoning and original adapted states for tools. Active uses adapted states throughout. Permuted shuffles which histories to protect. Matched rescales the original update at each site to give the same total output energy on the fit mixture as Dual.
+
+Each number averages 16 ratios on 256 histories held out from this fit. Leakage is the remaining squared update on reasoning states. Tool error is the squared difference from the original update on tool states. Both are divided by original response energy for that task. Lower is better. Mean gives them equal weight. Wins counts sites where Dual has a lower mean than that control. The three layouts share questions and parent weights.
+
+| Layout | Fit | Leakage | Tool error | Mean | Dual wins /16 |
+|---|---|---:|---:|---:|---:|
+| parent | dual | 0.01944 | 0.03296 | 0.02620 | – |
+| parent | active | 0.18227 | 0.04539 | 0.11383 | 15 |
+| parent | permuted | 0.31471 | 0.81391 | 0.56431 | 16 |
+| parent | matched | 0.31951 | 0.25670 | 0.28811 | 16 |
+| conditional | dual | 0.02428 | 0.03216 | 0.02822 | – |
+| conditional | active | 0.11473 | 0.04643 | 0.08058 | 15 |
+| conditional | permuted | 0.35843 | 0.53891 | 0.44867 | 16 |
+| conditional | matched | 0.40666 | 0.17648 | 0.29157 | 16 |
+| local | dual | 0.02302 | 0.03342 | 0.02822 | – |
+| local | active | 0.11105 | 0.04534 | 0.07819 | 15 |
+| local | permuted | 0.35516 | 0.59056 | 0.47286 | 16 |
+| local | matched | 0.41230 | 0.17370 | 0.29300 | 16 |
+
+Each export has the same rank and size as its starting adapter. Every row was read back and replacing the edited bytes reproduced the original file exactly. Width counts feed-forward channels per layer. Base and adapter bytes are separate.
+
+| Layout | Width | Base bytes | Adapter parameters | Adapter bytes |
+|---|---:|---:|---:|---:|
+| parent | 8,448 | 1,521,970,080 | 737,280 | 1,476,960 |
+| conditional | 5,888 | 1,258,392,480 | 609,280 | 1,220,960 |
+| local | 5,888 | 1,258,392,480 | 609,280 | 1,220,960 |
+
+### Did the fixed edits preserve independent tool decisions?
+
+All students had 24 tokens per action. Both requires correct opposing decisions with valid actions and citations. The 120B teacher had either 24 tokens or up to 768. A correct start requires the right tool and key in the required order. Extra calls count readings where all necessary evidence was already supplied.
+
+Original uses the starting adapter. Restore requires exact replay after testing all edits. Rows appear after verification. Reported buffers and total generation time cover the whole panel. Early termination changes the work done.
+
+| Layout | File | Search /192 | Both /96 | Reading /48 | Both /24 | MiB | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|
+| parent | bare | 27 | 5 | 28 | 5 | 3,368.86 | 14.39 |
+| parent | original | 136 | 58 | 41 | 18 | 3,370.27 | 20.59 |
+| parent | dual | 124 | 51 | 40 | 17 | 3,370.27 | 22.29 |
+| parent | active | 130 | 51 | 40 | 17 | 3,370.27 | 22.41 |
+| conditional | bare | 0 | 0 | 1 | 0 | 3,107.41 | 19.31 |
+| conditional | original | 68 | 19 | 20 | 6 | 3,108.57 | 19.31 |
+| conditional | dual | 36 | 5 | 27 | 8 | 3,108.57 | 20.38 |
+| conditional | active | 42 | 7 | 26 | 8 | 3,108.57 | 19.98 |
+| local | bare | 2 | 0 | 29 | 8 | 3,107.41 | 11.06 |
+| local | original | 41 | 12 | 21 | 5 | 3,108.57 | 17.48 |
+| local | dual | 51 | 13 | 34 | 13 | 3,108.57 | 17.39 |
+| local | active | 53 | 14 | 34 | 13 | 3,108.57 | 17.32 |
+
+| Layout | File | Correct /192 | Wrong tool | Wrong key | Answer | Invalid or cut | Paired starts /96 | Extra calls /48 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | bare | 42 | 64 | 4 | 78 | 4 | 20 | 1 |
+| parent | original | 167 | 24 | 0 | 1 | 0 | 83 | 0 |
+| parent | dual | 166 | 26 | 0 | 0 | 0 | 83 | 2 |
+| parent | active | 167 | 25 | 0 | 0 | 0 | 83 | 2 |
+| conditional | bare | 23 | 61 | 6 | 4 | 98 | 10 | 1 |
+| conditional | original | 155 | 11 | 2 | 3 | 21 | 76 | 10 |
+| conditional | dual | 123 | 49 | 5 | 7 | 8 | 57 | 8 |
+| conditional | active | 131 | 42 | 2 | 6 | 11 | 60 | 7 |
+| local | bare | 9 | 16 | 2 | 145 | 20 | 2 | 0 |
+| local | original | 100 | 23 | 18 | 10 | 41 | 45 | 4 |
+| local | dual | 103 | 46 | 23 | 11 | 9 | 49 | 6 |
+| local | active | 108 | 40 | 18 | 10 | 16 | 49 | 6 |
+
+Among complete searches solved by both the starting adapter and the deliberating teacher, where did an edit first fail? Opening includes all first-call errors. Later means an incorrect required follow-up. Extra means another call after obtaining all evidence. Citation includes the record and the reported value.
+
+| Layout | File | Lost | Opening | Later | Extra | Invalid or cut | Citation | Verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | dual | 19 | 2 | 0 | 12 | 0 | 0 | 5 |
+| parent | active | 14 | 1 | 0 | 9 | 0 | 0 | 4 |
+| conditional | dual | 32 | 16 | 5 | 7 | 0 | 0 | 4 |
+| conditional | active | 27 | 13 | 5 | 5 | 0 | 0 | 4 |
+| local | dual | 11 | 3 | 2 | 0 | 0 | 3 | 3 |
+| local | active | 8 | 3 | 2 | 0 | 0 | 0 | 3 |
+
+Kept and Missed partition the teacher's successes. Extra counts successes beyond them. Gained and Lost compare teacher successes with those retained by the original adapted file. Lost from bare uses the unadapted file as the reference instead. Counts overlap across tasks and budgets.
+
+| Layout | File | Budget | Test | Solved | Teacher | Kept | Missed | Extra | Gained | Lost | Lost from bare |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | bare | 24 | search | 27 | 47 | 9 | 38 | 18 | 2 | 25 | 0 |
+| parent | bare | 24 | reading | 28 | 33 | 20 | 13 | 8 | 0 | 10 | 0 |
+| parent | bare | 24 | search pairs | 5 | 14 | 0 | 14 | 5 | 0 | 7 | 0 |
+| parent | bare | 24 | reading pairs | 5 | 11 | 1 | 10 | 4 | 0 | 8 | 0 |
+| parent | bare | 768 | search | 27 | 188 | 27 | 161 | 0 | 14 | 119 | 0 |
+| parent | bare | 768 | reading | 28 | 48 | 28 | 20 | 0 | 0 | 13 | 0 |
+| parent | bare | 768 | search pairs | 5 | 93 | 5 | 88 | 0 | 1 | 51 | 0 |
+| parent | bare | 768 | reading pairs | 5 | 24 | 5 | 19 | 0 | 0 | 13 | 0 |
+| parent | original | 24 | search | 136 | 47 | 32 | 15 | 104 | 0 | 0 | 2 |
+| parent | original | 24 | reading | 41 | 33 | 30 | 3 | 11 | 0 | 0 | 0 |
+| parent | original | 24 | search pairs | 58 | 14 | 7 | 7 | 51 | 0 | 0 | 0 |
+| parent | original | 24 | reading pairs | 18 | 11 | 9 | 2 | 9 | 0 | 0 | 0 |
+| parent | original | 768 | search | 136 | 188 | 132 | 56 | 4 | 0 | 0 | 14 |
+| parent | original | 768 | reading | 41 | 48 | 41 | 7 | 0 | 0 | 0 | 0 |
+| parent | original | 768 | search pairs | 58 | 93 | 55 | 38 | 3 | 0 | 0 | 1 |
+| parent | original | 768 | reading pairs | 18 | 24 | 18 | 6 | 0 | 0 | 0 | 0 |
+| parent | dual | 24 | search | 124 | 47 | 37 | 10 | 87 | 5 | 0 | 2 |
+| parent | dual | 24 | reading | 40 | 33 | 30 | 3 | 10 | 0 | 0 | 0 |
+| parent | dual | 24 | search pairs | 51 | 14 | 9 | 5 | 42 | 2 | 0 | 0 |
+| parent | dual | 24 | reading pairs | 17 | 11 | 9 | 2 | 8 | 0 | 0 | 0 |
+| parent | dual | 768 | search | 124 | 188 | 120 | 68 | 4 | 7 | 19 | 14 |
+| parent | dual | 768 | reading | 40 | 48 | 40 | 8 | 0 | 1 | 2 | 1 |
+| parent | dual | 768 | search pairs | 51 | 93 | 49 | 44 | 2 | 6 | 12 | 1 |
+| parent | dual | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 | 1 | 0 |
+| parent | active | 24 | search | 130 | 47 | 36 | 11 | 94 | 4 | 0 | 2 |
+| parent | active | 24 | reading | 40 | 33 | 30 | 3 | 10 | 0 | 0 | 0 |
+| parent | active | 24 | search pairs | 51 | 14 | 9 | 5 | 42 | 2 | 0 | 0 |
+| parent | active | 24 | reading pairs | 17 | 11 | 9 | 2 | 8 | 0 | 0 | 0 |
+| parent | active | 768 | search | 130 | 188 | 126 | 62 | 4 | 8 | 14 | 13 |
+| parent | active | 768 | reading | 40 | 48 | 40 | 8 | 0 | 1 | 2 | 1 |
+| parent | active | 768 | search pairs | 51 | 93 | 49 | 44 | 2 | 5 | 11 | 1 |
+| parent | active | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 | 1 | 0 |
+| conditional | bare | 24 | search | 0 | 47 | 0 | 47 | 0 | 0 | 20 | 0 |
+| conditional | bare | 24 | reading | 1 | 33 | 0 | 33 | 1 | 0 | 15 | 0 |
+| conditional | bare | 24 | search pairs | 0 | 14 | 0 | 14 | 0 | 0 | 3 | 0 |
+| conditional | bare | 24 | reading pairs | 0 | 11 | 0 | 11 | 0 | 0 | 4 | 0 |
+| conditional | bare | 768 | search | 0 | 188 | 0 | 188 | 0 | 0 | 66 | 0 |
+| conditional | bare | 768 | reading | 1 | 48 | 1 | 47 | 0 | 1 | 20 | 0 |
+| conditional | bare | 768 | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 19 | 0 |
+| conditional | bare | 768 | reading pairs | 0 | 24 | 0 | 24 | 0 | 0 | 6 | 0 |
+| conditional | original | 24 | search | 68 | 47 | 20 | 27 | 48 | 0 | 0 | 0 |
+| conditional | original | 24 | reading | 20 | 33 | 15 | 18 | 5 | 0 | 0 | 0 |
+| conditional | original | 24 | search pairs | 19 | 14 | 3 | 11 | 16 | 0 | 0 | 0 |
+| conditional | original | 24 | reading pairs | 6 | 11 | 4 | 7 | 2 | 0 | 0 | 0 |
+| conditional | original | 768 | search | 68 | 188 | 66 | 122 | 2 | 0 | 0 | 0 |
+| conditional | original | 768 | reading | 20 | 48 | 20 | 28 | 0 | 0 | 0 | 1 |
+| conditional | original | 768 | search pairs | 19 | 93 | 19 | 74 | 0 | 0 | 0 | 0 |
+| conditional | original | 768 | reading pairs | 6 | 24 | 6 | 18 | 0 | 0 | 0 | 0 |
+| conditional | dual | 24 | search | 36 | 47 | 15 | 32 | 21 | 0 | 5 | 0 |
+| conditional | dual | 24 | reading | 27 | 33 | 18 | 15 | 9 | 4 | 1 | 0 |
+| conditional | dual | 24 | search pairs | 5 | 14 | 3 | 11 | 2 | 0 | 0 | 0 |
+| conditional | dual | 24 | reading pairs | 8 | 11 | 4 | 7 | 4 | 1 | 1 | 0 |
+| conditional | dual | 768 | search | 36 | 188 | 35 | 153 | 1 | 1 | 32 | 0 |
+| conditional | dual | 768 | reading | 27 | 48 | 27 | 21 | 0 | 8 | 1 | 0 |
+| conditional | dual | 768 | search pairs | 5 | 93 | 5 | 88 | 0 | 0 | 14 | 0 |
+| conditional | dual | 768 | reading pairs | 8 | 24 | 8 | 16 | 0 | 3 | 1 | 0 |
+| conditional | active | 24 | search | 42 | 47 | 16 | 31 | 26 | 0 | 4 | 0 |
+| conditional | active | 24 | reading | 26 | 33 | 18 | 15 | 8 | 3 | 0 | 0 |
+| conditional | active | 24 | search pairs | 7 | 14 | 3 | 11 | 4 | 0 | 0 | 0 |
+| conditional | active | 24 | reading pairs | 8 | 11 | 5 | 6 | 3 | 1 | 0 | 0 |
+| conditional | active | 768 | search | 42 | 188 | 40 | 148 | 2 | 1 | 27 | 0 |
+| conditional | active | 768 | reading | 26 | 48 | 26 | 22 | 0 | 6 | 0 | 0 |
+| conditional | active | 768 | search pairs | 7 | 93 | 7 | 86 | 0 | 0 | 12 | 0 |
+| conditional | active | 768 | reading pairs | 8 | 24 | 8 | 16 | 0 | 2 | 0 | 0 |
+| local | bare | 24 | search | 2 | 47 | 2 | 45 | 0 | 1 | 14 | 0 |
+| local | bare | 24 | reading | 29 | 33 | 27 | 6 | 2 | 12 | 1 | 0 |
+| local | bare | 24 | search pairs | 0 | 14 | 0 | 14 | 0 | 0 | 5 | 0 |
+| local | bare | 24 | reading pairs | 8 | 11 | 8 | 3 | 0 | 5 | 0 | 0 |
+| local | bare | 768 | search | 2 | 188 | 2 | 186 | 0 | 1 | 39 | 0 |
+| local | bare | 768 | reading | 29 | 48 | 29 | 19 | 0 | 14 | 6 | 0 |
+| local | bare | 768 | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 12 | 0 |
+| local | bare | 768 | reading pairs | 8 | 24 | 8 | 16 | 0 | 5 | 2 | 0 |
+| local | original | 24 | search | 41 | 47 | 15 | 32 | 26 | 0 | 0 | 1 |
+| local | original | 24 | reading | 21 | 33 | 16 | 17 | 5 | 0 | 0 | 12 |
+| local | original | 24 | search pairs | 12 | 14 | 5 | 9 | 7 | 0 | 0 | 0 |
+| local | original | 24 | reading pairs | 5 | 11 | 3 | 8 | 2 | 0 | 0 | 5 |
+| local | original | 768 | search | 41 | 188 | 40 | 148 | 1 | 0 | 0 | 1 |
+| local | original | 768 | reading | 21 | 48 | 21 | 27 | 0 | 0 | 0 | 14 |
+| local | original | 768 | search pairs | 12 | 93 | 12 | 81 | 0 | 0 | 0 | 0 |
+| local | original | 768 | reading pairs | 5 | 24 | 5 | 19 | 0 | 0 | 0 | 5 |
+| local | dual | 24 | search | 51 | 47 | 16 | 31 | 35 | 4 | 3 | 0 |
+| local | dual | 24 | reading | 34 | 33 | 29 | 4 | 5 | 13 | 0 | 2 |
+| local | dual | 24 | search pairs | 13 | 14 | 4 | 10 | 9 | 0 | 1 | 0 |
+| local | dual | 24 | reading pairs | 13 | 11 | 10 | 1 | 3 | 7 | 0 | 1 |
+| local | dual | 768 | search | 51 | 188 | 50 | 138 | 1 | 21 | 11 | 0 |
+| local | dual | 768 | reading | 34 | 48 | 34 | 14 | 0 | 14 | 1 | 3 |
+| local | dual | 768 | search pairs | 13 | 93 | 13 | 80 | 0 | 6 | 5 | 0 |
+| local | dual | 768 | reading pairs | 13 | 24 | 13 | 11 | 0 | 9 | 1 | 1 |
+| local | active | 24 | search | 53 | 47 | 17 | 30 | 36 | 5 | 3 | 0 |
+| local | active | 24 | reading | 34 | 33 | 28 | 5 | 6 | 12 | 0 | 3 |
+| local | active | 24 | search pairs | 14 | 14 | 4 | 10 | 10 | 0 | 1 | 0 |
+| local | active | 24 | reading pairs | 13 | 11 | 9 | 2 | 4 | 6 | 0 | 2 |
+| local | active | 768 | search | 53 | 188 | 52 | 136 | 1 | 20 | 8 | 0 |
+| local | active | 768 | reading | 34 | 48 | 34 | 14 | 0 | 14 | 1 | 4 |
+| local | active | 768 | search pairs | 14 | 93 | 14 | 79 | 0 | 6 | 4 | 0 |
+| local | active | 768 | reading pairs | 13 | 24 | 13 | 11 | 0 | 9 | 1 | 2 |
+
+### Did the fixed edits recover unaided reasoning?
+
+All files had up to 768 tokens per turn. Each unaided pair requires both answers. The two draws have 48 pairs each. Evidence and interactive games are separate.
+
+Original uses the starting adapter. Restore requires exact replay after testing all edits. Rows appear after verification. Reported buffers and total generation time cover the whole panel. Early termination changes the work done.
+
+| Layout | File | Unaided /96 | First /48 | Second /48 | Evidence /16 | Games /24 | MiB | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | bare | 55 | 27 | 28 | 13 | 11 | 3,368.86 | 332.63 |
+| parent | original | 7 | 3 | 4 | 0 | 4 | 3,370.27 | 138.64 |
+
+Kept and Missed partition the teacher's successes. Extra counts successes beyond them. Gained and Lost compare teacher successes with those retained by the original adapted file. Lost from bare uses the unadapted file as the reference instead. Counts overlap across tasks and budgets.
+
+| Layout | File | Budget | Test | Solved | Teacher | Kept | Missed | Extra | Gained | Lost | Lost from bare |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | bare | 768 | balance | 16 | 16 | 16 | 0 | 0 | 16 | 0 | 0 |
+| parent | bare | 768 | order | 14 | 15 | 13 | 2 | 1 | 12 | 0 | 0 |
+| parent | bare | 768 | grid | 16 | 16 | 16 | 0 | 0 | 14 | 0 | 0 |
+| parent | bare | 768 | evidence | 13 | 16 | 13 | 3 | 0 | 13 | 0 | 0 |
+| parent | bare | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| parent | bare | 768 | riddle | 4 | 13 | 3 | 10 | 1 | 3 | 0 | 0 |
+| parent | bare | 768 | rule | 5 | 4 | 3 | 1 | 2 | 1 | 0 | 0 |
+| parent | bare | 768 | unaided | 55 | 80 | 51 | 29 | 4 | 46 | 0 | 0 |
+| parent | bare | 768 | games | 11 | 24 | 11 | 13 | 0 | 8 | 1 | 0 |
+| parent | bare | 768 | draw 1 | 27 | 40 | 25 | 15 | 2 | 23 | 0 | 0 |
+| parent | bare | 768 | draw 2 | 28 | 40 | 26 | 14 | 2 | 23 | 0 | 0 |
+| parent | original | 768 | balance | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 16 |
+| parent | original | 768 | order | 1 | 15 | 1 | 14 | 0 | 0 | 0 | 12 |
+| parent | original | 768 | grid | 2 | 16 | 2 | 14 | 0 | 0 | 0 | 14 |
+| parent | original | 768 | evidence | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 13 |
+| parent | original | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| parent | original | 768 | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 0 | 3 |
+| parent | original | 768 | rule | 4 | 4 | 2 | 2 | 2 | 0 | 0 | 1 |
+| parent | original | 768 | unaided | 7 | 80 | 5 | 75 | 2 | 0 | 0 | 46 |
+| parent | original | 768 | games | 4 | 24 | 4 | 20 | 0 | 0 | 0 | 8 |
+| parent | original | 768 | draw 1 | 3 | 40 | 2 | 38 | 1 | 0 | 0 | 23 |
+| parent | original | 768 | draw 2 | 4 | 40 | 3 | 37 | 1 | 0 | 0 | 23 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
