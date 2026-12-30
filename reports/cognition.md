@@ -33613,6 +33613,10 @@ Restrict both files to the same parent's successful searches. All includes every
 | year | paired-high | All | math-after | math-permuted | 68 | 68 | 61 | 7 | 0 | 5 | 0 | 7 | 0.0625 |
 | year | paired-high | All | math-throughout | math-read | 68 | 67 | 60 | 8 | 1 | 5 | 1 | 6 | 0.125 |
 | year | paired-high | All | math-throughout | math-permuted | 68 | 67 | 61 | 7 | 1 | 5 | 1 | 6 | 0.15625 |
+| year | compact-high | All | compact-after | compact-read | 15 | 13 | 9 | 5 | 1 | 4 | 1 | 7 | 0.3125 |
+| year | compact-high | All | compact-after | compact-permuted | 15 | 13 | 8 | 6 | 1 | 5 | 1 | 6 | 0.1875 |
+| year | compact-high | All | compact-throughout | compact-read | 15 | 14 | 9 | 6 | 1 | 4 | 0 | 8 | 0.125 |
+| year | compact-high | All | compact-throughout | compact-permuted | 15 | 14 | 8 | 7 | 1 | 5 | 0 | 7 | 0.0625 |
 
 The exploratory two-sided permutation test swaps file labels within entire topics, assuming exchangeability. There are 24 topics on Direct and twelve on Year. These related comparisons have no multiplicity adjustment. Even perfect overlap on one sample cannot establish equivalence.
 
@@ -34018,6 +34022,114 @@ The intact reference is the matched rerun. Direct combines two offline catalogs 
 | year | compact-joint | math-joint | Both Search | 120 | 67 | 8 | 0 | 59 | 45 | 7 | 38 | 0 | 25 |
 | year | compact-joint | math-joint | Both Read | 24 | 24 | 0 | 0 | 24 | 18 | 0 | 18 | 0 | 18 |
 | year | compact-joint | math-joint | Both Paired search | 60 | 30 | 0 | 0 | 30 | 14 | 0 | 14 | 0 | 11 |
+| year | compact-joint | compact-read | Both Search | 120 | 14 | 8 | 4 | 10 | 45 | 7 | 38 | 3 | 5 |
+| year | compact-joint | compact-read | Both Read | 24 | 0 | 0 | 0 | 0 | 18 | 0 | 18 | 0 | 0 |
+| year | compact-joint | compact-read | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-joint | compact-after | Both Search | 120 | 15 | 8 | 6 | 13 | 45 | 7 | 38 | 5 | 6 |
+| year | compact-joint | compact-after | Both Read | 24 | 1 | 0 | 0 | 1 | 18 | 0 | 18 | 0 | 1 |
+| year | compact-joint | compact-after | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-joint | compact-permuted | Both Search | 120 | 17 | 8 | 2 | 11 | 45 | 7 | 38 | 2 | 4 |
+| year | compact-joint | compact-permuted | Both Read | 24 | 0 | 0 | 0 | 0 | 18 | 0 | 18 | 0 | 0 |
+| year | compact-joint | compact-permuted | Both Paired search | 60 | 1 | 0 | 0 | 1 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-joint | compact-throughout | Both Search | 120 | 15 | 8 | 7 | 14 | 45 | 7 | 38 | 6 | 6 |
+| year | compact-joint | compact-throughout | Both Read | 24 | 1 | 0 | 0 | 1 | 18 | 0 | 18 | 0 | 1 |
+| year | compact-joint | compact-throughout | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-read | intact | Both Search | 120 | 24 | 14 | 11 | 21 | 45 | 9 | 36 | 6 | 12 |
+| year | compact-read | intact | Both Read | 24 | 11 | 0 | 0 | 11 | 18 | 0 | 18 | 0 | 11 |
+| year | compact-read | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | compact-read | compact-high | Both Search | 120 | 15 | 14 | 5 | 6 | 45 | 9 | 36 | 5 | 4 |
+| year | compact-read | compact-high | Both Read | 24 | 1 | 0 | 0 | 1 | 18 | 0 | 18 | 0 | 1 |
+| year | compact-read | compact-high | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-read | during | Both Search | 120 | 58 | 14 | 7 | 51 | 45 | 9 | 36 | 3 | 24 |
+| year | compact-read | during | Both Read | 24 | 13 | 0 | 0 | 13 | 18 | 0 | 18 | 0 | 13 |
+| year | compact-read | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | compact-read | math-read | Both Search | 120 | 69 | 14 | 3 | 58 | 45 | 9 | 36 | 0 | 24 |
+| year | compact-read | math-read | Both Read | 24 | 23 | 0 | 0 | 23 | 18 | 0 | 18 | 0 | 17 |
+| year | compact-read | math-read | Both Paired search | 60 | 31 | 0 | 0 | 31 | 14 | 0 | 14 | 0 | 12 |
+| year | compact-read | compact-joint | Both Search | 120 | 8 | 14 | 10 | 4 | 45 | 9 | 36 | 5 | 3 |
+| year | compact-read | compact-joint | Both Read | 24 | 0 | 0 | 0 | 0 | 18 | 0 | 18 | 0 | 0 |
+| year | compact-read | compact-joint | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-read | compact-after | Both Search | 120 | 15 | 14 | 5 | 6 | 45 | 9 | 36 | 5 | 4 |
+| year | compact-read | compact-after | Both Read | 24 | 1 | 0 | 0 | 1 | 18 | 0 | 18 | 0 | 1 |
+| year | compact-read | compact-after | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-read | compact-permuted | Both Search | 120 | 17 | 14 | 3 | 6 | 45 | 9 | 36 | 2 | 2 |
+| year | compact-read | compact-permuted | Both Read | 24 | 0 | 0 | 0 | 0 | 18 | 0 | 18 | 0 | 0 |
+| year | compact-read | compact-permuted | Both Paired search | 60 | 1 | 0 | 0 | 1 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-read | compact-throughout | Both Search | 120 | 15 | 14 | 6 | 7 | 45 | 9 | 36 | 6 | 4 |
+| year | compact-read | compact-throughout | Both Read | 24 | 1 | 0 | 0 | 1 | 18 | 0 | 18 | 0 | 1 |
+| year | compact-read | compact-throughout | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-after | intact | Both Search | 120 | 24 | 15 | 12 | 21 | 45 | 8 | 37 | 5 | 12 |
+| year | compact-after | intact | Both Read | 24 | 11 | 1 | 0 | 10 | 18 | 1 | 17 | 0 | 10 |
+| year | compact-after | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | compact-after | compact-high | Both Search | 120 | 15 | 15 | 2 | 2 | 45 | 8 | 37 | 1 | 1 |
+| year | compact-after | compact-high | Both Read | 24 | 1 | 1 | 0 | 0 | 18 | 1 | 17 | 0 | 0 |
+| year | compact-after | compact-high | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-after | during | Both Search | 120 | 58 | 15 | 7 | 50 | 45 | 8 | 37 | 1 | 23 |
+| year | compact-after | during | Both Read | 24 | 13 | 1 | 0 | 12 | 18 | 1 | 17 | 0 | 12 |
+| year | compact-after | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | compact-after | math-after | Both Search | 120 | 70 | 15 | 8 | 63 | 45 | 8 | 37 | 2 | 24 |
+| year | compact-after | math-after | Both Read | 24 | 22 | 1 | 0 | 21 | 18 | 1 | 17 | 0 | 15 |
+| year | compact-after | math-after | Both Paired search | 60 | 27 | 0 | 0 | 27 | 14 | 0 | 14 | 0 | 9 |
+| year | compact-after | compact-joint | Both Search | 120 | 8 | 15 | 13 | 6 | 45 | 8 | 37 | 6 | 5 |
+| year | compact-after | compact-joint | Both Read | 24 | 0 | 1 | 1 | 0 | 18 | 1 | 17 | 1 | 0 |
+| year | compact-after | compact-joint | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-after | compact-read | Both Search | 120 | 14 | 15 | 6 | 5 | 45 | 8 | 37 | 4 | 5 |
+| year | compact-after | compact-read | Both Read | 24 | 0 | 1 | 1 | 0 | 18 | 1 | 17 | 1 | 0 |
+| year | compact-after | compact-read | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-after | compact-permuted | Both Search | 120 | 17 | 15 | 7 | 9 | 45 | 8 | 37 | 4 | 5 |
+| year | compact-after | compact-permuted | Both Read | 24 | 0 | 1 | 1 | 0 | 18 | 1 | 17 | 1 | 0 |
+| year | compact-after | compact-permuted | Both Paired search | 60 | 1 | 0 | 0 | 1 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-after | compact-throughout | Both Search | 120 | 15 | 15 | 2 | 2 | 45 | 8 | 37 | 1 | 0 |
+| year | compact-after | compact-throughout | Both Read | 24 | 1 | 1 | 0 | 0 | 18 | 1 | 17 | 0 | 0 |
+| year | compact-after | compact-throughout | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-permuted | intact | Both Search | 120 | 24 | 17 | 13 | 20 | 45 | 9 | 36 | 6 | 12 |
+| year | compact-permuted | intact | Both Read | 24 | 11 | 0 | 0 | 11 | 18 | 0 | 18 | 0 | 11 |
+| year | compact-permuted | intact | Both Paired search | 60 | 4 | 1 | 1 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | compact-permuted | compact-high | Both Search | 120 | 15 | 17 | 9 | 7 | 45 | 9 | 36 | 5 | 4 |
+| year | compact-permuted | compact-high | Both Read | 24 | 1 | 0 | 0 | 1 | 18 | 0 | 18 | 0 | 1 |
+| year | compact-permuted | compact-high | Both Paired search | 60 | 0 | 1 | 1 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-permuted | during | Both Search | 120 | 58 | 17 | 5 | 46 | 45 | 9 | 36 | 2 | 23 |
+| year | compact-permuted | during | Both Read | 24 | 13 | 0 | 0 | 13 | 18 | 0 | 18 | 0 | 13 |
+| year | compact-permuted | during | Both Paired search | 60 | 20 | 1 | 0 | 19 | 14 | 0 | 14 | 0 | 7 |
+| year | compact-permuted | math-permuted | Both Search | 120 | 71 | 17 | 6 | 60 | 45 | 9 | 36 | 1 | 24 |
+| year | compact-permuted | math-permuted | Both Read | 24 | 23 | 0 | 0 | 23 | 18 | 0 | 18 | 0 | 17 |
+| year | compact-permuted | math-permuted | Both Paired search | 60 | 31 | 1 | 1 | 31 | 14 | 0 | 14 | 0 | 11 |
+| year | compact-permuted | compact-joint | Both Search | 120 | 8 | 17 | 11 | 2 | 45 | 9 | 36 | 4 | 2 |
+| year | compact-permuted | compact-joint | Both Read | 24 | 0 | 0 | 0 | 0 | 18 | 0 | 18 | 0 | 0 |
+| year | compact-permuted | compact-joint | Both Paired search | 60 | 0 | 1 | 1 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-permuted | compact-read | Both Search | 120 | 14 | 17 | 6 | 3 | 45 | 9 | 36 | 2 | 2 |
+| year | compact-permuted | compact-read | Both Read | 24 | 0 | 0 | 0 | 0 | 18 | 0 | 18 | 0 | 0 |
+| year | compact-permuted | compact-read | Both Paired search | 60 | 0 | 1 | 1 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-permuted | compact-after | Both Search | 120 | 15 | 17 | 9 | 7 | 45 | 9 | 36 | 5 | 4 |
+| year | compact-permuted | compact-after | Both Read | 24 | 1 | 0 | 0 | 1 | 18 | 0 | 18 | 0 | 1 |
+| year | compact-permuted | compact-after | Both Paired search | 60 | 0 | 1 | 1 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-permuted | compact-throughout | Both Search | 120 | 15 | 17 | 10 | 8 | 45 | 9 | 36 | 6 | 4 |
+| year | compact-permuted | compact-throughout | Both Read | 24 | 1 | 0 | 0 | 1 | 18 | 0 | 18 | 0 | 1 |
+| year | compact-permuted | compact-throughout | Both Paired search | 60 | 0 | 1 | 1 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-throughout | intact | Both Search | 120 | 24 | 15 | 13 | 22 | 45 | 7 | 38 | 5 | 13 |
+| year | compact-throughout | intact | Both Read | 24 | 11 | 1 | 0 | 10 | 18 | 1 | 17 | 0 | 10 |
+| year | compact-throughout | intact | Both Paired search | 60 | 4 | 0 | 0 | 4 | 14 | 0 | 14 | 0 | 2 |
+| year | compact-throughout | compact-high | Both Search | 120 | 15 | 15 | 1 | 1 | 45 | 7 | 38 | 0 | 1 |
+| year | compact-throughout | compact-high | Both Read | 24 | 1 | 1 | 0 | 0 | 18 | 1 | 17 | 0 | 0 |
+| year | compact-throughout | compact-high | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-throughout | during | Both Search | 120 | 58 | 15 | 7 | 50 | 45 | 7 | 38 | 1 | 24 |
+| year | compact-throughout | during | Both Read | 24 | 13 | 1 | 0 | 12 | 18 | 1 | 17 | 0 | 12 |
+| year | compact-throughout | during | Both Paired search | 60 | 20 | 0 | 0 | 20 | 14 | 0 | 14 | 0 | 7 |
+| year | compact-throughout | math-throughout | Both Search | 120 | 68 | 15 | 7 | 60 | 45 | 7 | 38 | 2 | 24 |
+| year | compact-throughout | math-throughout | Both Read | 24 | 22 | 1 | 0 | 21 | 18 | 1 | 17 | 0 | 15 |
+| year | compact-throughout | math-throughout | Both Paired search | 60 | 27 | 0 | 0 | 27 | 14 | 0 | 14 | 0 | 9 |
+| year | compact-throughout | compact-joint | Both Search | 120 | 8 | 15 | 14 | 7 | 45 | 7 | 38 | 6 | 6 |
+| year | compact-throughout | compact-joint | Both Read | 24 | 0 | 1 | 1 | 0 | 18 | 1 | 17 | 1 | 0 |
+| year | compact-throughout | compact-joint | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-throughout | compact-read | Both Search | 120 | 14 | 15 | 7 | 6 | 45 | 7 | 38 | 4 | 6 |
+| year | compact-throughout | compact-read | Both Read | 24 | 0 | 1 | 1 | 0 | 18 | 1 | 17 | 1 | 0 |
+| year | compact-throughout | compact-read | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-throughout | compact-after | Both Search | 120 | 15 | 15 | 2 | 2 | 45 | 7 | 38 | 0 | 1 |
+| year | compact-throughout | compact-after | Both Read | 24 | 1 | 1 | 0 | 0 | 18 | 1 | 17 | 0 | 0 |
+| year | compact-throughout | compact-after | Both Paired search | 60 | 0 | 0 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| year | compact-throughout | compact-permuted | Both Search | 120 | 17 | 15 | 8 | 10 | 45 | 7 | 38 | 4 | 6 |
+| year | compact-throughout | compact-permuted | Both Read | 24 | 0 | 1 | 1 | 0 | 18 | 1 | 17 | 1 | 0 |
+| year | compact-throughout | compact-permuted | Both Paired search | 60 | 1 | 0 | 0 | 1 | 14 | 0 | 14 | 0 | 0 |
 
 The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -34047,6 +34159,22 @@ The table below counts individual tool decisions against the intact rerun. Each 
 | year | compact-joint | Database | 48 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | year | compact-joint | Web | 96 | 57 | 20 | 8 | 45 | 9 | 21 | 0 | 0 | 3 | 12 | 0 |
 | year | compact-joint | Read | 48 | 34 | 0 | 0 | 34 | 0 | 0 | 0 | 10 | 24 | 0 | 0 |
+| year | compact-read | Database then web | 96 | 0 | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | compact-read | Database | 48 | 0 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | compact-read | Web | 96 | 57 | 14 | 5 | 48 | 22 | 12 | 0 | 1 | 1 | 12 | 0 |
+| year | compact-read | Read | 48 | 34 | 0 | 0 | 34 | 0 | 0 | 0 | 25 | 9 | 0 | 0 |
+| year | compact-after | Database then web | 96 | 0 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | compact-after | Database | 48 | 0 | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | compact-after | Web | 96 | 57 | 14 | 4 | 47 | 29 | 7 | 0 | 0 | 0 | 11 | 0 |
+| year | compact-after | Read | 48 | 34 | 4 | 1 | 31 | 0 | 0 | 0 | 26 | 3 | 2 | 0 |
+| year | compact-permuted | Database then web | 96 | 0 | 23 | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | compact-permuted | Database | 48 | 0 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | compact-permuted | Web | 96 | 57 | 18 | 7 | 46 | 17 | 12 | 0 | 1 | 1 | 15 | 0 |
+| year | compact-permuted | Read | 48 | 34 | 0 | 0 | 34 | 0 | 0 | 0 | 24 | 10 | 0 | 0 |
+| year | compact-throughout | Database then web | 96 | 0 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | compact-throughout | Database | 48 | 0 | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | compact-throughout | Web | 96 | 57 | 12 | 3 | 48 | 30 | 7 | 0 | 0 | 0 | 11 | 0 |
+| year | compact-throughout | Read | 48 | 34 | 3 | 1 | 32 | 0 | 0 | 0 | 27 | 3 | 2 | 0 |
 
 The table below counts individual tool decisions against compact-high. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -34076,6 +34204,22 @@ The table below counts individual tool decisions against compact-high. Each word
 | year | compact-joint | Database | 48 | 16 | 2 | 1 | 15 | 0 | 12 | 0 | 1 | 2 | 0 | 0 |
 | year | compact-joint | Web | 96 | 11 | 20 | 13 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 |
 | year | compact-joint | Read | 48 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| year | compact-read | Database then web | 96 | 16 | 16 | 9 | 9 | 0 | 3 | 0 | 0 | 3 | 3 | 0 |
+| year | compact-read | Database | 48 | 16 | 14 | 1 | 3 | 0 | 1 | 0 | 1 | 1 | 0 | 0 |
+| year | compact-read | Web | 96 | 11 | 14 | 8 | 5 | 0 | 1 | 0 | 0 | 0 | 4 | 0 |
+| year | compact-read | Read | 48 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 1 | 2 | 0 | 0 |
+| year | compact-after | Database then web | 96 | 16 | 14 | 0 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| year | compact-after | Database | 48 | 16 | 16 | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| year | compact-after | Web | 96 | 11 | 14 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| year | compact-after | Read | 48 | 3 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | compact-permuted | Database then web | 96 | 16 | 23 | 16 | 9 | 0 | 3 | 0 | 0 | 3 | 3 | 0 |
+| year | compact-permuted | Database | 48 | 16 | 12 | 1 | 5 | 0 | 2 | 0 | 2 | 1 | 0 | 0 |
+| year | compact-permuted | Web | 96 | 11 | 18 | 12 | 5 | 0 | 1 | 0 | 0 | 1 | 3 | 0 |
+| year | compact-permuted | Read | 48 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 1 | 2 | 0 | 0 |
+| year | compact-throughout | Database then web | 96 | 16 | 15 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| year | compact-throughout | Database | 48 | 16 | 17 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | compact-throughout | Web | 96 | 11 | 12 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| year | compact-throughout | Read | 48 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
 
@@ -34257,6 +34401,150 @@ Each topic includes several related decisions. Better, Worse and Tied compare th
 | year | compact-joint | math-joint | Both Search | Teacher | 0 | 25 | 0 | 11 | 1 | 0.000976562 |
 | year | compact-joint | math-joint | Both Read | All | 0 | 24 | 0 | 12 | 0 | 0.000488281 |
 | year | compact-joint | math-joint | Both Read | Teacher | 0 | 18 | 0 | 12 | 0 | 0.000488281 |
+| year | compact-joint | compact-read | Both Search | All | 4 | 10 | 2 | 5 | 5 | 0.21875 |
+| year | compact-joint | compact-read | Both Search | Teacher | 3 | 5 | 2 | 4 | 6 | 0.6875 |
+| year | compact-joint | compact-read | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-joint | compact-read | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-joint | compact-after | Both Search | All | 6 | 13 | 3 | 6 | 3 | 0.195312 |
+| year | compact-joint | compact-after | Both Search | Teacher | 5 | 6 | 3 | 4 | 5 | 1 |
+| year | compact-joint | compact-after | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-joint | compact-after | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-joint | compact-permuted | Both Search | All | 2 | 11 | 2 | 6 | 4 | 0.09375 |
+| year | compact-joint | compact-permuted | Both Search | Teacher | 2 | 4 | 2 | 4 | 6 | 0.6875 |
+| year | compact-joint | compact-permuted | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-joint | compact-permuted | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-joint | compact-throughout | Both Search | All | 7 | 14 | 2 | 6 | 4 | 0.148438 |
+| year | compact-joint | compact-throughout | Both Search | Teacher | 6 | 6 | 3 | 3 | 6 | 1 |
+| year | compact-joint | compact-throughout | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-joint | compact-throughout | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-read | intact | Both Search | All | 11 | 21 | 2 | 7 | 3 | 0.0742188 |
+| year | compact-read | intact | Both Search | Teacher | 6 | 12 | 2 | 4 | 6 | 0.28125 |
+| year | compact-read | intact | Both Read | All | 0 | 11 | 0 | 11 | 1 | 0.000976562 |
+| year | compact-read | intact | Both Read | Teacher | 0 | 11 | 0 | 11 | 1 | 0.000976562 |
+| year | compact-read | compact-high | Both Search | All | 5 | 6 | 4 | 4 | 4 | 1 |
+| year | compact-read | compact-high | Both Search | Teacher | 5 | 4 | 4 | 3 | 5 | 1 |
+| year | compact-read | compact-high | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-read | compact-high | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-read | during | Both Search | All | 7 | 51 | 1 | 11 | 0 | 0.000976562 |
+| year | compact-read | during | Both Search | Teacher | 3 | 24 | 1 | 8 | 3 | 0.015625 |
+| year | compact-read | during | Both Read | All | 0 | 13 | 0 | 9 | 3 | 0.00390625 |
+| year | compact-read | during | Both Read | Teacher | 0 | 13 | 0 | 9 | 3 | 0.00390625 |
+| year | compact-read | math-read | Both Search | All | 3 | 58 | 0 | 12 | 0 | 0.000488281 |
+| year | compact-read | math-read | Both Search | Teacher | 0 | 24 | 0 | 9 | 3 | 0.00390625 |
+| year | compact-read | math-read | Both Read | All | 0 | 23 | 0 | 12 | 0 | 0.000488281 |
+| year | compact-read | math-read | Both Read | Teacher | 0 | 17 | 0 | 12 | 0 | 0.000488281 |
+| year | compact-read | compact-joint | Both Search | All | 10 | 4 | 5 | 2 | 5 | 0.21875 |
+| year | compact-read | compact-joint | Both Search | Teacher | 5 | 3 | 4 | 2 | 6 | 0.6875 |
+| year | compact-read | compact-joint | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-read | compact-joint | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-read | compact-after | Both Search | All | 5 | 6 | 4 | 3 | 5 | 1 |
+| year | compact-read | compact-after | Both Search | Teacher | 5 | 4 | 4 | 3 | 5 | 1 |
+| year | compact-read | compact-after | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-read | compact-after | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-read | compact-permuted | Both Search | All | 3 | 6 | 1 | 2 | 9 | 0.5 |
+| year | compact-read | compact-permuted | Both Search | Teacher | 2 | 2 | 1 | 1 | 10 | 1 |
+| year | compact-read | compact-permuted | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-read | compact-permuted | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-read | compact-throughout | Both Search | All | 6 | 7 | 4 | 4 | 4 | 1 |
+| year | compact-read | compact-throughout | Both Search | Teacher | 6 | 4 | 5 | 3 | 4 | 0.726562 |
+| year | compact-read | compact-throughout | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-read | compact-throughout | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-after | intact | Both Search | All | 12 | 21 | 1 | 8 | 3 | 0.0351562 |
+| year | compact-after | intact | Both Search | Teacher | 5 | 12 | 2 | 6 | 4 | 0.179688 |
+| year | compact-after | intact | Both Read | All | 0 | 10 | 0 | 10 | 2 | 0.00195312 |
+| year | compact-after | intact | Both Read | Teacher | 0 | 10 | 0 | 10 | 2 | 0.00195312 |
+| year | compact-after | compact-high | Both Search | All | 2 | 2 | 2 | 1 | 9 | 1 |
+| year | compact-after | compact-high | Both Search | Teacher | 1 | 1 | 1 | 1 | 10 | 1 |
+| year | compact-after | compact-high | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-after | compact-high | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-after | during | Both Search | All | 7 | 50 | 0 | 11 | 1 | 0.000976562 |
+| year | compact-after | during | Both Search | Teacher | 1 | 23 | 0 | 8 | 4 | 0.0078125 |
+| year | compact-after | during | Both Read | All | 0 | 12 | 0 | 9 | 3 | 0.00390625 |
+| year | compact-after | during | Both Read | Teacher | 0 | 12 | 0 | 9 | 3 | 0.00390625 |
+| year | compact-after | math-after | Both Search | All | 8 | 63 | 0 | 11 | 1 | 0.000976562 |
+| year | compact-after | math-after | Both Search | Teacher | 2 | 24 | 0 | 8 | 4 | 0.0078125 |
+| year | compact-after | math-after | Both Read | All | 0 | 21 | 0 | 11 | 1 | 0.000976562 |
+| year | compact-after | math-after | Both Read | Teacher | 0 | 15 | 0 | 11 | 1 | 0.000976562 |
+| year | compact-after | compact-joint | Both Search | All | 13 | 6 | 6 | 3 | 3 | 0.195312 |
+| year | compact-after | compact-joint | Both Search | Teacher | 6 | 5 | 4 | 3 | 5 | 1 |
+| year | compact-after | compact-joint | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | compact-after | compact-joint | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | compact-after | compact-read | Both Search | All | 6 | 5 | 3 | 4 | 5 | 1 |
+| year | compact-after | compact-read | Both Search | Teacher | 4 | 5 | 3 | 4 | 5 | 1 |
+| year | compact-after | compact-read | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | compact-after | compact-read | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | compact-after | compact-permuted | Both Search | All | 7 | 9 | 1 | 3 | 8 | 0.625 |
+| year | compact-after | compact-permuted | Both Search | Teacher | 4 | 5 | 2 | 3 | 7 | 1 |
+| year | compact-after | compact-permuted | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | compact-after | compact-permuted | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | compact-after | compact-throughout | Both Search | All | 2 | 2 | 2 | 2 | 8 | 1 |
+| year | compact-after | compact-throughout | Both Search | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | compact-after | compact-throughout | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-after | compact-throughout | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-permuted | intact | Both Search | All | 13 | 20 | 2 | 7 | 3 | 0.121094 |
+| year | compact-permuted | intact | Both Search | Teacher | 6 | 12 | 1 | 4 | 7 | 0.1875 |
+| year | compact-permuted | intact | Both Read | All | 0 | 11 | 0 | 11 | 1 | 0.000976562 |
+| year | compact-permuted | intact | Both Read | Teacher | 0 | 11 | 0 | 11 | 1 | 0.000976562 |
+| year | compact-permuted | compact-high | Both Search | All | 9 | 7 | 4 | 2 | 6 | 0.6875 |
+| year | compact-permuted | compact-high | Both Search | Teacher | 5 | 4 | 3 | 2 | 7 | 1 |
+| year | compact-permuted | compact-high | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-permuted | compact-high | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-permuted | during | Both Search | All | 5 | 46 | 1 | 11 | 0 | 0.000976562 |
+| year | compact-permuted | during | Both Search | Teacher | 2 | 23 | 0 | 8 | 4 | 0.0078125 |
+| year | compact-permuted | during | Both Read | All | 0 | 13 | 0 | 9 | 3 | 0.00390625 |
+| year | compact-permuted | during | Both Read | Teacher | 0 | 13 | 0 | 9 | 3 | 0.00390625 |
+| year | compact-permuted | math-permuted | Both Search | All | 6 | 60 | 0 | 12 | 0 | 0.000488281 |
+| year | compact-permuted | math-permuted | Both Search | Teacher | 1 | 24 | 0 | 9 | 3 | 0.00390625 |
+| year | compact-permuted | math-permuted | Both Read | All | 0 | 23 | 0 | 12 | 0 | 0.000488281 |
+| year | compact-permuted | math-permuted | Both Read | Teacher | 0 | 17 | 0 | 12 | 0 | 0.000488281 |
+| year | compact-permuted | compact-joint | Both Search | All | 11 | 2 | 6 | 2 | 4 | 0.09375 |
+| year | compact-permuted | compact-joint | Both Search | Teacher | 4 | 2 | 4 | 2 | 6 | 0.6875 |
+| year | compact-permuted | compact-joint | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-permuted | compact-joint | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-permuted | compact-read | Both Search | All | 6 | 3 | 2 | 1 | 9 | 0.5 |
+| year | compact-permuted | compact-read | Both Search | Teacher | 2 | 2 | 1 | 1 | 10 | 1 |
+| year | compact-permuted | compact-read | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-permuted | compact-read | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-permuted | compact-after | Both Search | All | 9 | 7 | 3 | 1 | 8 | 0.625 |
+| year | compact-permuted | compact-after | Both Search | Teacher | 5 | 4 | 3 | 2 | 7 | 1 |
+| year | compact-permuted | compact-after | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-permuted | compact-after | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-permuted | compact-throughout | Both Search | All | 10 | 8 | 4 | 2 | 6 | 0.6875 |
+| year | compact-permuted | compact-throughout | Both Search | Teacher | 6 | 4 | 4 | 2 | 6 | 0.6875 |
+| year | compact-permuted | compact-throughout | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-permuted | compact-throughout | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-throughout | intact | Both Search | All | 13 | 22 | 1 | 9 | 2 | 0.0625 |
+| year | compact-throughout | intact | Both Search | Teacher | 5 | 13 | 1 | 6 | 5 | 0.09375 |
+| year | compact-throughout | intact | Both Read | All | 0 | 10 | 0 | 10 | 2 | 0.00195312 |
+| year | compact-throughout | intact | Both Read | Teacher | 0 | 10 | 0 | 10 | 2 | 0.00195312 |
+| year | compact-throughout | compact-high | Both Search | All | 1 | 1 | 1 | 1 | 10 | 1 |
+| year | compact-throughout | compact-high | Both Search | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-throughout | compact-high | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-throughout | compact-high | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-throughout | during | Both Search | All | 7 | 50 | 0 | 11 | 1 | 0.000976562 |
+| year | compact-throughout | during | Both Search | Teacher | 1 | 24 | 0 | 9 | 3 | 0.00390625 |
+| year | compact-throughout | during | Both Read | All | 0 | 12 | 0 | 9 | 3 | 0.00390625 |
+| year | compact-throughout | during | Both Read | Teacher | 0 | 12 | 0 | 9 | 3 | 0.00390625 |
+| year | compact-throughout | math-throughout | Both Search | All | 7 | 60 | 0 | 11 | 1 | 0.000976562 |
+| year | compact-throughout | math-throughout | Both Search | Teacher | 2 | 24 | 0 | 9 | 3 | 0.00390625 |
+| year | compact-throughout | math-throughout | Both Read | All | 0 | 21 | 0 | 11 | 1 | 0.000976562 |
+| year | compact-throughout | math-throughout | Both Read | Teacher | 0 | 15 | 0 | 11 | 1 | 0.000976562 |
+| year | compact-throughout | compact-joint | Both Search | All | 14 | 7 | 6 | 2 | 4 | 0.148438 |
+| year | compact-throughout | compact-joint | Both Search | Teacher | 6 | 6 | 3 | 3 | 6 | 1 |
+| year | compact-throughout | compact-joint | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | compact-throughout | compact-joint | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | compact-throughout | compact-read | Both Search | All | 7 | 6 | 4 | 4 | 4 | 1 |
+| year | compact-throughout | compact-read | Both Search | Teacher | 4 | 6 | 3 | 5 | 4 | 0.726562 |
+| year | compact-throughout | compact-read | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | compact-throughout | compact-read | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | compact-throughout | compact-after | Both Search | All | 2 | 2 | 2 | 2 | 8 | 1 |
+| year | compact-throughout | compact-after | Both Search | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | compact-throughout | compact-after | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-throughout | compact-after | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | compact-throughout | compact-permuted | Both Search | All | 8 | 10 | 2 | 4 | 6 | 0.6875 |
+| year | compact-throughout | compact-permuted | Both Search | Teacher | 4 | 6 | 2 | 4 | 6 | 0.6875 |
+| year | compact-throughout | compact-permuted | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | compact-throughout | compact-permuted | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
 
 Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
 
@@ -34268,6 +34556,10 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | direct | compact-permuted | 15.42 | 3,226.91 |
 | direct | compact-throughout | 13.89 | 3,226.91 |
 | year | compact-joint | 17.46 | 3,226.91 |
+| year | compact-read | 19.97 | 3,226.91 |
+| year | compact-after | 20.04 | 3,226.91 |
+| year | compact-permuted | 20.75 | 3,226.91 |
+| year | compact-throughout | 20.02 | 3,226.91 |
 
 These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is compact-high. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
 
@@ -34285,6 +34577,14 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | direct | compact-throughout | web | 48 | 7 | 8 | 3 | 2 | 2 | 1 | 23 | 7 | 16 |
 | year | compact-joint | facts | 144 | 114 | 33 | 5 | 86 | 1 | 26 | 114 | 18 | 96 |
 | year | compact-joint | web | 96 | 25 | 45 | 20 | 0 | 9 | 0 | 65 | 37 | 28 |
+| year | compact-read | facts | 144 | 114 | 105 | 4 | 13 | 2 | 4 | 114 | 81 | 33 |
+| year | compact-read | web | 96 | 25 | 35 | 12 | 2 | 4 | 1 | 65 | 32 | 33 |
+| year | compact-after | facts | 144 | 114 | 107 | 0 | 7 | 0 | 4 | 114 | 82 | 32 |
+| year | compact-after | web | 96 | 25 | 32 | 7 | 0 | 3 | 0 | 65 | 31 | 34 |
+| year | compact-permuted | facts | 144 | 114 | 95 | 1 | 20 | 1 | 5 | 114 | 71 | 43 |
+| year | compact-permuted | web | 96 | 25 | 46 | 22 | 1 | 8 | 1 | 65 | 38 | 27 |
+| year | compact-throughout | facts | 144 | 114 | 109 | 0 | 5 | 0 | 1 | 114 | 84 | 30 |
+| year | compact-throughout | web | 96 | 25 | 29 | 6 | 2 | 2 | 0 | 65 | 27 | 38 |
 
 ### Which width combinations did the individual interventions predict?
 

@@ -2,7 +2,7 @@
 
 Protecting the directions used for tool calls preserved 127 of 128 successful searches while the 1.62 GB student improved from 10 to 15 of 32 multiplication pairs. Shuffling the protected directions preserved 114 searches. The protected edit still lost one search and two multiplication pairs the 120B teacher solved.
 
-[On a different year of evidence](INQUIRY.md#did-protection-carry-over-to-a-different-year), the protected student retained all 68 searches it had previously solved under both wordings. The shuffled edit kept 61. Both still missed decisions the teacher made.
+[On a different year of evidence](INQUIRY.md#did-protection-carry-over-to-a-different-year), the protected 1.62 GB student retained all 68 searches it had previously solved under both wordings. The shuffled edit kept 61. At 1.38 GB the corresponding counts were 13 and eight out of 15. Both sizes still missed decisions the teacher made.
 
 [Changing two rows of weights](INQUIRY.md#what-did-the-two-row-edit-learn) raised correct comparisons from zero to eight of twelve new records. Changing the subject exposed a failure at equality. With the same earthquake data, the original model solved 19 of 24 records using “less than” and none using “below”.
 
@@ -8759,6 +8759,17 @@ Relative to High, the input restriction lost 68 database searches and gained fou
 | Protect at every step | 68 | 67 | 1 | 1 | 27 | 22 | 16 |
 
 The [paired comparison](reports/cognition.md#how-broadly-did-measured-directions-protect-the-same-searches) favors protection after training on five topics against each control. Seven tied. Each exploratory two-sided test by topic gives p = 0.0625. The protected edit kept all 26 previously correct opposite pairs and all 22 readings. It missed 15 of the short teacher's 45 successes. All models had 24 tokens per reply, which severely limits the teacher. Preservation of this student's earlier searches is only one part of the goal.
+
+**The direction repeated at both sizes on both evidence sets.** Each cell counts only the searches solved before arithmetic training. A new success cannot replace a lost one in this table.
+
+| Student | Evidence | Original successes | Protected after training | Input only | Shuffled |
+|---|---|---:|---:|---:|---:|
+| 1.62 GB | Original catalogs | 128 | 127 | 114 | 114 |
+| 1.62 GB | Another year, both wordings | 68 | 68 | 60 | 61 |
+| 1.38 GB | Original catalogs | 37 | 33 | 28 | 28 |
+| 1.38 GB | Another year, both wordings | 15 | 13 | 9 | 8 |
+
+At 1.38 GB the protected file lost two of the 15 searches and gained two others. The teacher solved one of the two lost searches. It retained one reading and solved zero opposite pairs under both phrasings. The shuffled control solved 17 searches overall and one opposite pair. The smaller file’s protection advantage on this year is uncertain, with p = 0.3125 against input only and p = 0.1875 against shuffled. The four comparisons reuse models and questions. They do not provide four independent replications or establish transfer to a different pretrained family.
 
 ### What did the two-row edit learn?
 
