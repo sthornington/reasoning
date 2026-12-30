@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+Reading prompts individually and then decoding in parallel eliminated the measured order differences in a short, controlled test. Across two files and two draws, shuffling changed 14 of 9,216 next-token choices with grouped prompts and zero with separate prompts. This test supplied identical histories. The next check lets each file generate all its own work.
+
 The apparent two-pair reasoning gain did not hold up under a change in request order. The four-row edit gained five teacher-solved pairs in one order and four in another, with zero gains in common. Both files solved 47 of 96 unaided pairs consistently, including 43 of the teacher's 80 successes.
 
 Changing four input rows at layer 13 recovered five of six targeted searches on the wider model. The same file improved from 50 to 52 unaided pairs and from 124 to 129 searches. It fell from 14 to 13 evidence pairs and from 13 to 11 games. Logic stayed at zero. The edit saved no bytes.
@@ -10584,6 +10586,31 @@ Changing request order changed 43 of 224 individual answers with Dual and 44 wit
 | Four-row edit | 4/104 | 37/95 | 3/25 |
 
 The fractions count changed answers among questions in that group. We saw the pattern in Dual and [predicted its direction](ACTIVATIONS.md#do-the-changed-answers-concentrate-at-the-work-limit) before the edited file finished. It repeated. The two files share most weights and the same questions. Difficult tasks can affect both completion and consistency. This comparison cannot identify the numerical source of the variation or establish that forcing a stop caused the differences.
+
+### Can we make the next decision repeatable?
+
+**Yes, on the first 96 positions we checked.** The [native comparison](reports/cognition.md#where-did-batching-first-change-a-greedy-decision) takes 24 questions on each draw, two pairs per unaided skill. We ran Dual and the four-row edit. The original grouped run generated the work. Every comparison evaluated the same token histories so that one early difference could not change all subsequent inputs.
+
+We kept 12 decoding lanes active and cleared each group's attention cache. In one condition the model read all 12 prompts together. In the other it read them separately. In both conditions it processed subsequent tokens in parallel. We reversed the positions within each group, then tested a shuffle that also changed which questions were grouped together.
+
+| File | Draw | Together, reversed | Together, shuffled | Separate, reversed | Separate, shuffled |
+|---|---:|---:|---:|---:|---:|
+| Dual | 1 | 3 | 4 | 0 | 0 |
+| Dual | 2 | 6 | 3 | 0 | 0 |
+| Four-row edit | 1 | 6 | 4 | 0 | 0 |
+| Four-row edit | 2 | 4 | 3 | 0 | 0 |
+
+Each entry counts changed winning tokens out of 2,304 decisions against the same method in the original order. The 9,216 positions for either comparison share prompts across files and do not represent independent trials. In the separate condition even the top two scores remained identical at every measured position. Reopening the original order reproduced all checked choices and scores for each method.
+
+Reading separately took about 1% more total time in this short test. The first token always stayed the same. With grouped prompts the winning score at that first position could already move by more than 0.1 logit, and later close decisions sometimes flipped. The [full response comparison](ACTIVATIONS.md#does-separating-prompt-processing-stabilize-full-autonomous-answers) removes the supplied history. Changing how prompts are processed can also change the initial computation, so correctness still needs an independent check against the teacher.
+
+### Did the four-row edit transfer to Conditional?
+
+**It lost one of five unaided pairs and gained none.** The [compact selective edit](reports/cognition.md#did-the-selective-edits-preserve-reasoning-and-play) solved four of 96 unaided pairs, one of 16 supplied evidence pairs and no games. All four unaided pairs were teacher successes. Three involved ordering and one a grid. The teacher solved 76 more. Conditional solved 36 of 192 searches before and after the edit. Reopening the earlier search adapter reproduced its 68 searches and 20 readings.
+
+On the [longer logic test](reports/cognition.md#does-more-time-recover-the-logic-pairs), Conditional chose two correct names out of 32 at each of the 741 and 1,509 work limits. Neither allowance produced a complete pair. At the longer limit the chosen name made the maximum number of statements true on 23 questions.
+
+The earlier [Live correction on Local](reports/cognition.md#which-reasoning-skills-survived-the-rank-four-edit) completed 16 searches but solved zero unaided pairs, zero supplied evidence pairs and one game. The gain from changing how that adapter reads the compact model's activations was specific to search.
 
 ### Did the ordering transfer to a different year?
 

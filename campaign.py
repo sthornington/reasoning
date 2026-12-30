@@ -443,6 +443,7 @@ def sequence_jobs():
                             import dense_answer_boundary
                             import dense_atoms
                             import dense_atoms_trial
+                            import dense_batch_path
                             import dense_bias
                             import dense_blind
                             import dense_bridge
@@ -501,6 +502,7 @@ def sequence_jobs():
                             import dense_option_replay
                             import dense_output_path
                             import dense_output_trial
+                            import dense_parallel
                             import dense_path_metrics
                             import dense_polarity_trial
                             import dense_position_capture
@@ -823,6 +825,9 @@ def sequence_jobs():
                                 yield from matched_reasoning[start:start + 2]
                                 yield quiet_reason[1 + layout_index]
                                 yield from order_check[2 * layout_index:2 * layout_index + 2]
+                                if layout_index == 0:
+                                    yield from dense_batch_path.jobs()
+                                    yield from dense_parallel.jobs()
                                 yield from shield_tools[4 + layout_index::3]
                                 yield shield_reason[1 + layout_index]
                                 yield dense_logic_time.job(dense_shield13_trial.a.LAYOUTS[1 + layout_index])

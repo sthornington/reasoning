@@ -38603,6 +38603,15 @@ All files use 768 tokens per turn on the same two draws with 96 unaided pairs, 1
 | parent | rule | 2 | 2 | 4 | 0 | 0 | 2 | 2 |
 | parent | evidence | 0 | 0 | 0 | 0 | 0 | 16 | 0 |
 | parent | games | 2 | 2 | 4 | 0 | 0 | 20 | 0 |
+| local/live | unaided | 0 | 0 | 0 | 0 | 7 | 80 | 0 |
+| local/live | balance | 0 | 0 | 0 | 0 | 0 | 16 | 0 |
+| local/live | order | 0 | 0 | 0 | 0 | 1 | 15 | 0 |
+| local/live | grid | 0 | 0 | 0 | 0 | 2 | 16 | 0 |
+| local/live | logic | 0 | 0 | 0 | 0 | 0 | 16 | 0 |
+| local/live | riddle | 0 | 0 | 0 | 0 | 0 | 13 | 0 |
+| local/live | rule | 0 | 0 | 0 | 0 | 4 | 4 | 0 |
+| local/live | evidence | 0 | 0 | 0 | 0 | 0 | 16 | 0 |
+| local/live | games | 0 | 1 | 1 | 1 | 4 | 23 | 0 |
 | conditional/live | unaided | 0 | 0 | 0 | 0 | 7 | 80 | 0 |
 | conditional/live | balance | 0 | 0 | 0 | 0 | 0 | 16 | 0 |
 | conditional/live | order | 0 | 0 | 0 | 0 | 1 | 15 | 0 |
@@ -38615,6 +38624,7 @@ All files use 768 tokens per turn on the same two draws with 96 unaided pairs, 1
 
 | File | Buffers MiB | Seconds | Tokens |
 |---|---:|---:|---:|
+| local/live | 3,108.50 | 232.4 | 135698 |
 | conditional/live | 3,108.50 | 305.7 | 136956 |
 
 ### At which action did the compact model lose the search?
@@ -41694,6 +41704,10 @@ Original uses the starting adapter. Restore requires exact replay after testing 
 | conditional | original | 68 | 19 | 20 | 6 | 3,108.57 | 19.31 |
 | conditional | dual | 36 | 5 | 27 | 8 | 3,108.57 | 20.38 |
 | conditional | high | 34 | 6 | 27 | 8 | 3,108.57 | 19.25 |
+| conditional | weak | 34 | 6 | 28 | 8 | 3,108.57 | 19.69 |
+| conditional | low | 38 | 7 | 27 | 8 | 3,108.57 | 19.99 |
+| conditional | reverse | 69 | 19 | 19 | 5 | 3,108.57 | 19.43 |
+| conditional | restore | 68 | 19 | 20 | 6 | 3,108.57 | 19.38 |
 | local | bare | 2 | 0 | 29 | 8 | 3,107.41 | 11.06 |
 | local | original | 41 | 12 | 21 | 5 | 3,108.57 | 17.48 |
 | local | dual | 51 | 13 | 34 | 13 | 3,108.57 | 17.39 |
@@ -41713,6 +41727,10 @@ Original uses the starting adapter. Restore requires exact replay after testing 
 | conditional | original | 155 | 11 | 2 | 3 | 21 | 76 | 10 |
 | conditional | dual | 123 | 49 | 5 | 7 | 8 | 57 | 8 |
 | conditional | high | 120 | 48 | 6 | 8 | 10 | 55 | 8 |
+| conditional | weak | 123 | 49 | 5 | 7 | 8 | 57 | 6 |
+| conditional | low | 123 | 49 | 6 | 7 | 7 | 56 | 8 |
+| conditional | reverse | 155 | 11 | 2 | 3 | 21 | 76 | 11 |
+| conditional | restore | 155 | 11 | 2 | 3 | 21 | 76 | 10 |
 | local | bare | 9 | 16 | 2 | 145 | 20 | 2 | 0 |
 | local | original | 100 | 23 | 18 | 10 | 41 | 45 | 4 |
 | local | dual | 103 | 46 | 23 | 11 | 9 | 49 | 6 |
@@ -41728,6 +41746,10 @@ Among complete searches solved by both Dual and the deliberating teacher, where 
 | parent | reverse | 7 | 1 | 1 | 0 | 0 | 0 | 5 |
 | parent | restore | 7 | 1 | 1 | 0 | 0 | 0 | 5 |
 | conditional | high | 3 | 0 | 3 | 0 | 0 | 0 | 0 |
+| conditional | weak | 2 | 0 | 1 | 1 | 0 | 0 | 0 |
+| conditional | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional | reverse | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional | restore | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
 | local | high | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Kept and Missed partition the teacher's successes. Extra counts successes beyond them. Gained and Lost compare teacher successes with those retained by Dual. Lost from bare uses the unadapted file as the reference instead. Counts overlap across tasks and budgets.
@@ -41830,6 +41852,38 @@ Kept and Missed partition the teacher's successes. Extra counts successes beyond
 | conditional | high | 768 | reading | 27 | 48 | 27 | 21 | 0 | 1 | 1 | 0 |
 | conditional | high | 768 | search pairs | 6 | 93 | 6 | 87 | 0 | 1 | 0 | 0 |
 | conditional | high | 768 | reading pairs | 8 | 24 | 8 | 16 | 0 | 0 | 0 | 0 |
+| conditional | weak | 24 | search | 34 | 47 | 15 | 32 | 19 | 0 | 0 | 0 |
+| conditional | weak | 24 | reading | 28 | 33 | 19 | 14 | 9 | 1 | 0 | 0 |
+| conditional | weak | 24 | search pairs | 6 | 14 | 3 | 11 | 3 | 0 | 0 | 0 |
+| conditional | weak | 24 | reading pairs | 8 | 11 | 4 | 7 | 4 | 0 | 0 | 0 |
+| conditional | weak | 768 | search | 34 | 188 | 34 | 154 | 0 | 1 | 2 | 0 |
+| conditional | weak | 768 | reading | 28 | 48 | 28 | 20 | 0 | 1 | 0 | 0 |
+| conditional | weak | 768 | search pairs | 6 | 93 | 6 | 87 | 0 | 1 | 0 | 0 |
+| conditional | weak | 768 | reading pairs | 8 | 24 | 8 | 16 | 0 | 0 | 0 | 0 |
+| conditional | low | 24 | search | 38 | 47 | 15 | 32 | 23 | 0 | 0 | 0 |
+| conditional | low | 24 | reading | 27 | 33 | 19 | 14 | 8 | 1 | 0 | 0 |
+| conditional | low | 24 | search pairs | 7 | 14 | 3 | 11 | 4 | 0 | 0 | 0 |
+| conditional | low | 24 | reading pairs | 8 | 11 | 4 | 7 | 4 | 0 | 0 | 0 |
+| conditional | low | 768 | search | 38 | 188 | 37 | 151 | 1 | 2 | 0 | 0 |
+| conditional | low | 768 | reading | 27 | 48 | 27 | 21 | 0 | 1 | 1 | 0 |
+| conditional | low | 768 | search pairs | 7 | 93 | 7 | 86 | 0 | 2 | 0 | 0 |
+| conditional | low | 768 | reading pairs | 8 | 24 | 8 | 16 | 0 | 0 | 0 | 0 |
+| conditional | reverse | 24 | search | 69 | 47 | 20 | 27 | 49 | 5 | 0 | 0 |
+| conditional | reverse | 24 | reading | 19 | 33 | 14 | 19 | 5 | 1 | 5 | 0 |
+| conditional | reverse | 24 | search pairs | 19 | 14 | 3 | 11 | 16 | 0 | 0 | 0 |
+| conditional | reverse | 24 | reading pairs | 5 | 11 | 3 | 8 | 2 | 0 | 1 | 0 |
+| conditional | reverse | 768 | search | 69 | 188 | 67 | 121 | 2 | 32 | 0 | 0 |
+| conditional | reverse | 768 | reading | 19 | 48 | 19 | 29 | 0 | 1 | 9 | 1 |
+| conditional | reverse | 768 | search pairs | 19 | 93 | 19 | 74 | 0 | 14 | 0 | 0 |
+| conditional | reverse | 768 | reading pairs | 5 | 24 | 5 | 19 | 0 | 0 | 3 | 0 |
+| conditional | restore | 24 | search | 68 | 47 | 20 | 27 | 48 | 5 | 0 | 0 |
+| conditional | restore | 24 | reading | 20 | 33 | 15 | 18 | 5 | 1 | 4 | 0 |
+| conditional | restore | 24 | search pairs | 19 | 14 | 3 | 11 | 16 | 0 | 0 | 0 |
+| conditional | restore | 24 | reading pairs | 6 | 11 | 4 | 7 | 2 | 1 | 1 | 0 |
+| conditional | restore | 768 | search | 68 | 188 | 66 | 122 | 2 | 32 | 1 | 0 |
+| conditional | restore | 768 | reading | 20 | 48 | 20 | 28 | 0 | 1 | 8 | 1 |
+| conditional | restore | 768 | search pairs | 19 | 93 | 19 | 74 | 0 | 14 | 0 | 0 |
+| conditional | restore | 768 | reading pairs | 6 | 24 | 6 | 18 | 0 | 1 | 3 | 0 |
 | local | bare | 24 | search | 2 | 47 | 2 | 45 | 0 | 0 | 14 | 0 |
 | local | bare | 24 | reading | 29 | 33 | 27 | 6 | 2 | 2 | 4 | 0 |
 | local | bare | 24 | search pairs | 0 | 14 | 0 | 14 | 0 | 0 | 4 | 0 |
@@ -41873,6 +41927,10 @@ Where did Dual first fail on the searches recovered by each file? Include only c
 | parent | reverse | 20 | 2 | 0 | 12 | 0 | 1 | 5 |
 | parent | restore | 19 | 2 | 0 | 12 | 0 | 0 | 5 |
 | conditional | high | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| conditional | weak | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| conditional | low | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
+| conditional | reverse | 32 | 15 | 5 | 7 | 0 | 0 | 5 |
+| conditional | restore | 32 | 16 | 5 | 7 | 0 | 0 | 4 |
 | local | high | 5 | 3 | 0 | 0 | 0 | 0 | 2 |
 
 For each test, split the deliberating teacher’s successes by which starting files solved them. Each fraction gives how many the edited file solved in that group. Both means both starting files. Neither shows successes gained beyond the two. A dash marks an empty group. The same edits stay active across tasks.
@@ -41899,6 +41957,18 @@ For each test, split the deliberating teacher’s successes by which starting fi
 | conditional | high | search pairs | – | – | 6/19 | 0/74 |
 | conditional | high | reading | – | 1/1 | 19/20 | 7/27 |
 | conditional | high | reading pairs | – | – | 5/6 | 3/18 |
+| conditional | weak | search | – | – | 33/66 | 1/122 |
+| conditional | weak | search pairs | – | – | 6/19 | 0/74 |
+| conditional | weak | reading | – | 1/1 | 19/20 | 8/27 |
+| conditional | weak | reading pairs | – | – | 5/6 | 3/18 |
+| conditional | low | search | – | – | 35/66 | 2/122 |
+| conditional | low | search pairs | – | – | 6/19 | 1/74 |
+| conditional | low | reading | – | 1/1 | 19/20 | 7/27 |
+| conditional | low | reading pairs | – | – | 5/6 | 3/18 |
+| conditional | reverse | search | – | – | 64/66 | 3/122 |
+| conditional | reverse | search pairs | – | – | 18/19 | 1/74 |
+| conditional | reverse | reading | – | 0/1 | 19/20 | 0/27 |
+| conditional | reverse | reading pairs | – | – | 5/6 | 0/18 |
 | local | high | search | 1/1 | 1/1 | 30/39 | 23/147 |
 | local | high | search pairs | – | – | 9/12 | 8/81 |
 | local | high | reading | 15/15 | 12/14 | 5/6 | 3/13 |
@@ -42101,6 +42171,10 @@ Original uses the starting adapter. Restore requires exact replay after testing 
 | conditional | original | 68 | 19 | 20 | 6 | 3,108.57 | 19.31 |
 | conditional | dual | 36 | 5 | 27 | 8 | 3,108.57 | 20.38 |
 | conditional | joint | 36 | 6 | 27 | 8 | 3,108.57 | 19.77 |
+| conditional | no-play | 36 | 6 | 28 | 9 | 3,108.57 | 19.75 |
+| conditional | tools | 34 | 6 | 28 | 8 | 3,108.57 | 19.71 |
+| conditional | scaled | 34 | 6 | 27 | 8 | 3,108.57 | 19.94 |
+| conditional | restore | 68 | 19 | 20 | 6 | 3,108.57 | 19.41 |
 | local | bare | 2 | 0 | 29 | 8 | 3,107.41 | 11.06 |
 | local | original | 41 | 12 | 21 | 5 | 3,108.57 | 17.48 |
 | local | dual | 51 | 13 | 34 | 13 | 3,108.57 | 17.39 |
@@ -42120,6 +42194,10 @@ Original uses the starting adapter. Restore requires exact replay after testing 
 | conditional | original | 155 | 11 | 2 | 3 | 21 | 76 | 10 |
 | conditional | dual | 123 | 49 | 5 | 7 | 8 | 57 | 8 |
 | conditional | joint | 122 | 48 | 6 | 8 | 8 | 56 | 7 |
+| conditional | no-play | 123 | 48 | 5 | 8 | 8 | 57 | 6 |
+| conditional | tools | 123 | 48 | 6 | 7 | 8 | 56 | 6 |
+| conditional | scaled | 122 | 48 | 6 | 7 | 9 | 55 | 7 |
+| conditional | restore | 155 | 11 | 2 | 3 | 21 | 76 | 10 |
 | local | bare | 9 | 16 | 2 | 145 | 20 | 2 | 0 |
 | local | original | 100 | 23 | 18 | 10 | 41 | 45 | 4 |
 | local | dual | 103 | 46 | 23 | 11 | 9 | 49 | 6 |
@@ -42135,6 +42213,10 @@ Among complete searches solved by both Dual and the deliberating teacher, where 
 | parent | scaled | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | parent | restore | 7 | 1 | 1 | 0 | 0 | 0 | 5 |
 | conditional | joint | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| conditional | no-play | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| conditional | tools | 2 | 0 | 1 | 1 | 0 | 0 | 0 |
+| conditional | scaled | 2 | 0 | 1 | 1 | 0 | 0 | 0 |
+| conditional | restore | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
 | local | joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Kept and Missed partition the teacher's successes. Extra counts successes beyond them. Gained and Lost compare teacher successes with those retained by Dual. Lost from bare uses the unadapted file as the reference instead. Counts overlap across tasks and budgets.
@@ -42237,6 +42319,38 @@ Kept and Missed partition the teacher's successes. Extra counts successes beyond
 | conditional | joint | 768 | reading | 27 | 48 | 27 | 21 | 0 | 1 | 1 | 0 |
 | conditional | joint | 768 | search pairs | 6 | 93 | 6 | 87 | 0 | 1 | 0 | 0 |
 | conditional | joint | 768 | reading pairs | 8 | 24 | 8 | 16 | 0 | 0 | 0 | 0 |
+| conditional | no-play | 24 | search | 36 | 47 | 15 | 32 | 21 | 0 | 0 | 0 |
+| conditional | no-play | 24 | reading | 28 | 33 | 19 | 14 | 9 | 1 | 0 | 0 |
+| conditional | no-play | 24 | search pairs | 6 | 14 | 3 | 11 | 3 | 0 | 0 | 0 |
+| conditional | no-play | 24 | reading pairs | 9 | 11 | 4 | 7 | 5 | 0 | 0 | 0 |
+| conditional | no-play | 768 | search | 36 | 188 | 35 | 153 | 1 | 1 | 1 | 0 |
+| conditional | no-play | 768 | reading | 28 | 48 | 28 | 20 | 0 | 2 | 1 | 0 |
+| conditional | no-play | 768 | search pairs | 6 | 93 | 6 | 87 | 0 | 1 | 0 | 0 |
+| conditional | no-play | 768 | reading pairs | 9 | 24 | 9 | 15 | 0 | 1 | 0 | 0 |
+| conditional | tools | 24 | search | 34 | 47 | 15 | 32 | 19 | 0 | 0 | 0 |
+| conditional | tools | 24 | reading | 28 | 33 | 19 | 14 | 9 | 1 | 0 | 0 |
+| conditional | tools | 24 | search pairs | 6 | 14 | 3 | 11 | 3 | 0 | 0 | 0 |
+| conditional | tools | 24 | reading pairs | 8 | 11 | 4 | 7 | 4 | 0 | 0 | 0 |
+| conditional | tools | 768 | search | 34 | 188 | 34 | 154 | 0 | 1 | 2 | 0 |
+| conditional | tools | 768 | reading | 28 | 48 | 28 | 20 | 0 | 1 | 0 | 0 |
+| conditional | tools | 768 | search pairs | 6 | 93 | 6 | 87 | 0 | 1 | 0 | 0 |
+| conditional | tools | 768 | reading pairs | 8 | 24 | 8 | 16 | 0 | 0 | 0 | 0 |
+| conditional | scaled | 24 | search | 34 | 47 | 15 | 32 | 19 | 0 | 0 | 0 |
+| conditional | scaled | 24 | reading | 27 | 33 | 19 | 14 | 8 | 1 | 0 | 0 |
+| conditional | scaled | 24 | search pairs | 6 | 14 | 3 | 11 | 3 | 0 | 0 | 0 |
+| conditional | scaled | 24 | reading pairs | 8 | 11 | 4 | 7 | 4 | 0 | 0 | 0 |
+| conditional | scaled | 768 | search | 34 | 188 | 34 | 154 | 0 | 1 | 2 | 0 |
+| conditional | scaled | 768 | reading | 27 | 48 | 27 | 21 | 0 | 1 | 1 | 0 |
+| conditional | scaled | 768 | search pairs | 6 | 93 | 6 | 87 | 0 | 1 | 0 | 0 |
+| conditional | scaled | 768 | reading pairs | 8 | 24 | 8 | 16 | 0 | 0 | 0 | 0 |
+| conditional | restore | 24 | search | 68 | 47 | 20 | 27 | 48 | 5 | 0 | 0 |
+| conditional | restore | 24 | reading | 20 | 33 | 15 | 18 | 5 | 1 | 4 | 0 |
+| conditional | restore | 24 | search pairs | 19 | 14 | 3 | 11 | 16 | 0 | 0 | 0 |
+| conditional | restore | 24 | reading pairs | 6 | 11 | 4 | 7 | 2 | 1 | 1 | 0 |
+| conditional | restore | 768 | search | 68 | 188 | 66 | 122 | 2 | 32 | 1 | 0 |
+| conditional | restore | 768 | reading | 20 | 48 | 20 | 28 | 0 | 1 | 8 | 1 |
+| conditional | restore | 768 | search pairs | 19 | 93 | 19 | 74 | 0 | 14 | 0 | 0 |
+| conditional | restore | 768 | reading pairs | 6 | 24 | 6 | 18 | 0 | 1 | 3 | 0 |
 | local | bare | 24 | search | 2 | 47 | 2 | 45 | 0 | 0 | 14 | 0 |
 | local | bare | 24 | reading | 29 | 33 | 27 | 6 | 2 | 2 | 4 | 0 |
 | local | bare | 24 | search pairs | 0 | 14 | 0 | 14 | 0 | 0 | 4 | 0 |
@@ -42280,6 +42394,10 @@ Where did Dual first fail on the searches recovered by each file? Include only c
 | parent | scaled | 3 | 0 | 0 | 2 | 0 | 0 | 1 |
 | parent | restore | 19 | 2 | 0 | 12 | 0 | 0 | 5 |
 | conditional | joint | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| conditional | no-play | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| conditional | tools | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| conditional | scaled | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| conditional | restore | 32 | 16 | 5 | 7 | 0 | 0 | 4 |
 | local | joint | 3 | 2 | 0 | 0 | 0 | 0 | 1 |
 
 For each test, split the deliberating teacher’s successes by which starting files solved them. Each fraction gives how many the edited file solved in that group. Both means both starting files. Neither shows successes gained beyond the two. A dash marks an empty group. The same edits stay active across tasks.
@@ -42306,6 +42424,18 @@ For each test, split the deliberating teacher’s successes by which starting fi
 | conditional | joint | search pairs | – | – | 6/19 | 0/74 |
 | conditional | joint | reading | – | 1/1 | 19/20 | 7/27 |
 | conditional | joint | reading pairs | – | – | 5/6 | 3/18 |
+| conditional | no-play | search | – | – | 34/66 | 1/122 |
+| conditional | no-play | search pairs | – | – | 6/19 | 0/74 |
+| conditional | no-play | reading | – | 1/1 | 19/20 | 8/27 |
+| conditional | no-play | reading pairs | – | – | 5/6 | 4/18 |
+| conditional | tools | search | – | – | 33/66 | 1/122 |
+| conditional | tools | search pairs | – | – | 6/19 | 0/74 |
+| conditional | tools | reading | – | 1/1 | 19/20 | 8/27 |
+| conditional | tools | reading pairs | – | – | 5/6 | 3/18 |
+| conditional | scaled | search | – | – | 33/66 | 1/122 |
+| conditional | scaled | search pairs | – | – | 6/19 | 0/74 |
+| conditional | scaled | reading | – | 1/1 | 19/20 | 7/27 |
+| conditional | scaled | reading pairs | – | – | 5/6 | 3/18 |
 | local | joint | search | 1/1 | 1/1 | 30/39 | 21/147 |
 | local | joint | search pairs | – | – | 9/12 | 6/81 |
 | local | joint | reading | 15/15 | 11/14 | 5/6 | 3/13 |
@@ -42325,6 +42455,12 @@ Which successes of the deliberating teacher did the selective edit retain? High 
 | parent | scaled | reading | – | – | 0 | 0 | 8 |
 | conditional | joint | search | 1/1 | 2/3 | 1 | 0 | 153 |
 | conditional | joint | reading | 1/1 | 0/1 | 1 | 0 | 21 |
+| conditional | no-play | search | 1/1 | 2/3 | 1 | 0 | 153 |
+| conditional | no-play | reading | 1/1 | 0/1 | 1 | 1 | 20 |
+| conditional | tools | search | 1/1 | 2/3 | 2 | 0 | 154 |
+| conditional | tools | reading | 1/1 | 1/1 | 0 | 0 | 20 |
+| conditional | scaled | search | 1/1 | 2/3 | 2 | 0 | 154 |
+| conditional | scaled | reading | 1/1 | 0/1 | 1 | 0 | 21 |
 | local | joint | search | 3/5 | – | 0 | 0 | 135 |
 | local | joint | reading | 0/1 | – | 0 | 0 | 14 |
 
@@ -42342,6 +42478,10 @@ Original uses the starting adapter. Restore requires exact replay after testing 
 | parent | original | 7 | 3 | 4 | 0 | 4 | 3,370.27 | 138.64 |
 | parent | dual | 50 | 24 | 26 | 14 | 13 | 3,370.27 | 351.70 |
 | parent | joint | 52 | 27 | 25 | 13 | 11 | 3,370.27 | 319.02 |
+| conditional | bare | 4 | 1 | 3 | 0 | 0 | 3,107.41 | 321.35 |
+| conditional | original | 0 | 0 | 0 | 2 | 1 | 3,108.57 | 305.93 |
+| conditional | dual | 5 | 3 | 2 | 1 | 0 | 3,108.57 | 326.51 |
+| conditional | joint | 4 | 2 | 2 | 1 | 0 | 3,108.57 | 343.79 |
 
 Kept and Missed partition the teacher's successes. Extra counts successes beyond them. Gained and Lost compare teacher successes with those retained by Dual. Lost from bare uses the unadapted file as the reference instead. Counts overlap across tasks and budgets.
 
@@ -42391,6 +42531,50 @@ Kept and Missed partition the teacher's successes. Extra counts successes beyond
 | parent | joint | 768 | games | 11 | 24 | 11 | 13 | 0 | 1 | 3 | 4 |
 | parent | joint | 768 | draw 1 | 27 | 40 | 25 | 15 | 2 | 5 | 2 | 3 |
 | parent | joint | 768 | draw 2 | 25 | 40 | 23 | 17 | 2 | 0 | 1 | 4 |
+| conditional | bare | 768 | balance | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | bare | 768 | order | 1 | 15 | 1 | 14 | 0 | 0 | 3 | 0 |
+| conditional | bare | 768 | grid | 2 | 16 | 2 | 14 | 0 | 1 | 0 | 0 |
+| conditional | bare | 768 | evidence | 0 | 16 | 0 | 16 | 0 | 0 | 1 | 0 |
+| conditional | bare | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | bare | 768 | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 0 | 0 |
+| conditional | bare | 768 | rule | 1 | 4 | 0 | 4 | 1 | 0 | 0 | 0 |
+| conditional | bare | 768 | unaided | 4 | 80 | 3 | 77 | 1 | 1 | 3 | 0 |
+| conditional | bare | 768 | games | 0 | 24 | 0 | 24 | 0 | 0 | 0 | 0 |
+| conditional | bare | 768 | draw 1 | 1 | 40 | 1 | 39 | 0 | 1 | 3 | 0 |
+| conditional | bare | 768 | draw 2 | 3 | 40 | 2 | 38 | 1 | 0 | 0 | 0 |
+| conditional | original | 768 | balance | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | original | 768 | order | 0 | 15 | 0 | 15 | 0 | 0 | 4 | 1 |
+| conditional | original | 768 | grid | 0 | 16 | 0 | 16 | 0 | 0 | 1 | 2 |
+| conditional | original | 768 | evidence | 2 | 16 | 2 | 14 | 0 | 2 | 1 | 0 |
+| conditional | original | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | original | 768 | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 0 | 0 |
+| conditional | original | 768 | rule | 0 | 4 | 0 | 4 | 0 | 0 | 0 | 0 |
+| conditional | original | 768 | unaided | 0 | 80 | 0 | 80 | 0 | 0 | 5 | 3 |
+| conditional | original | 768 | games | 1 | 24 | 1 | 23 | 0 | 1 | 0 | 0 |
+| conditional | original | 768 | draw 1 | 0 | 40 | 0 | 40 | 0 | 0 | 3 | 1 |
+| conditional | original | 768 | draw 2 | 0 | 40 | 0 | 40 | 0 | 0 | 2 | 2 |
+| conditional | dual | 768 | balance | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | dual | 768 | order | 4 | 15 | 4 | 11 | 0 | 0 | 0 | 0 |
+| conditional | dual | 768 | grid | 1 | 16 | 1 | 15 | 0 | 0 | 0 | 1 |
+| conditional | dual | 768 | evidence | 1 | 16 | 1 | 15 | 0 | 0 | 0 | 0 |
+| conditional | dual | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | dual | 768 | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 0 | 0 |
+| conditional | dual | 768 | rule | 0 | 4 | 0 | 4 | 0 | 0 | 0 | 0 |
+| conditional | dual | 768 | unaided | 5 | 80 | 5 | 75 | 0 | 0 | 0 | 1 |
+| conditional | dual | 768 | games | 0 | 24 | 0 | 24 | 0 | 0 | 0 | 0 |
+| conditional | dual | 768 | draw 1 | 3 | 40 | 3 | 37 | 0 | 0 | 0 | 1 |
+| conditional | dual | 768 | draw 2 | 2 | 40 | 2 | 38 | 0 | 0 | 0 | 0 |
+| conditional | joint | 768 | balance | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | joint | 768 | order | 3 | 15 | 3 | 12 | 0 | 0 | 1 | 0 |
+| conditional | joint | 768 | grid | 1 | 16 | 1 | 15 | 0 | 0 | 0 | 1 |
+| conditional | joint | 768 | evidence | 1 | 16 | 1 | 15 | 0 | 0 | 0 | 0 |
+| conditional | joint | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | joint | 768 | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 0 | 0 |
+| conditional | joint | 768 | rule | 0 | 4 | 0 | 4 | 0 | 0 | 0 | 0 |
+| conditional | joint | 768 | unaided | 4 | 80 | 4 | 76 | 0 | 0 | 1 | 1 |
+| conditional | joint | 768 | games | 0 | 24 | 0 | 24 | 0 | 0 | 0 | 0 |
+| conditional | joint | 768 | draw 1 | 2 | 40 | 2 | 38 | 0 | 0 | 1 | 1 |
+| conditional | joint | 768 | draw 2 | 2 | 40 | 2 | 38 | 0 | 0 | 0 | 0 |
 
 For each test, split the deliberating teacher’s successes by which starting files solved them. Each fraction gives how many the edited file solved in that group. Both means both starting files. Neither shows successes gained beyond the two. A dash marks an empty group. The same edits stay active across tasks.
 
@@ -42401,6 +42585,11 @@ For each test, split the deliberating teacher’s successes by which starting fi
 | parent | joint | draw 2 | 2/3 | 20/23 | – | 1/14 |
 | parent | joint | evidence | – | 10/13 | – | 3/3 |
 | parent | joint | games | 3/3 | 4/8 | 1/1 | 3/12 |
+| conditional | joint | unaided | – | 2/3 | – | 2/77 |
+| conditional | joint | draw 1 | – | 0/1 | – | 2/39 |
+| conditional | joint | draw 2 | – | 2/2 | – | 0/38 |
+| conditional | joint | evidence | – | – | 0/2 | 1/14 |
+| conditional | joint | games | – | – | 0/1 | 0/23 |
 
 Which successes of the deliberating teacher did the selective edit retain? High only and Dual only show the fraction retained among cases solved by one of those two files alone. A dash means no such cases. Lost counts every teacher success lost relative to Dual. New counts teacher successes that neither earlier file solved. Missed counts all remaining teacher successes.
 
@@ -42436,6 +42625,22 @@ Opposite counts choices of the other question's correct name. Maximum counts cho
 | parent | 2 | 741-other | 7 | 2 | 1 | 7 | 7.25 | 0 | 3 |
 | parent | 2 | 1509-own | 2 | 0 | 4 | 10 | 7.25 | 0 | 5 |
 | parent | 2 | 1509-other | 4 | 1 | 2 | 10 | 7.25 | 0 | 5 |
+| conditional | 1 | original | 0 | 0 | 1 | 12 | 5.50 | 0 | 4 |
+| conditional | 1 | empty | 0 | 0 | 2 | 13 | 5.50 | 0 | 2 |
+| conditional | 1 | 165-own | 0 | 0 | 1 | 12 | 5.50 | 0 | 4 |
+| conditional | 1 | 165-other | 1 | 0 | 0 | 10 | 5.50 | 0 | 4 |
+| conditional | 1 | 741-own | 2 | 0 | 1 | 11 | 5.50 | 0 | 2 |
+| conditional | 1 | 741-other | 1 | 0 | 2 | 9 | 5.50 | 0 | 3 |
+| conditional | 1 | 1509-own | 2 | 0 | 1 | 11 | 5.50 | 0 | 2 |
+| conditional | 1 | 1509-other | 1 | 0 | 2 | 9 | 5.50 | 0 | 3 |
+| conditional | 2 | original | 1 | 0 | 3 | 12 | 7.25 | 0 | 4 |
+| conditional | 2 | empty | 1 | 0 | 3 | 11 | 7.25 | 0 | 5 |
+| conditional | 2 | 165-own | 0 | 0 | 4 | 14 | 7.25 | 0 | 3 |
+| conditional | 2 | 165-other | 3 | 0 | 0 | 11 | 7.25 | 0 | 4 |
+| conditional | 2 | 741-own | 0 | 0 | 3 | 13 | 7.25 | 0 | 4 |
+| conditional | 2 | 741-other | 3 | 1 | 0 | 10 | 7.25 | 0 | 4 |
+| conditional | 2 | 1509-own | 0 | 0 | 3 | 12 | 7.25 | 0 | 3 |
+| conditional | 2 | 1509-other | 3 | 1 | 0 | 11 | 7.25 | 0 | 3 |
 
 For each change, Kept, Gained and Lost count correct individual answers or correct pairs. Unchanged counts the same valid answer on both runs, whether right or wrong. The first comparison checks agreement with the original 768-token deployment. Batching and the closing sequence can differ. Repeating the middle readout after the interventions required identical predictions, answer lengths and completion flags.
 
@@ -42455,6 +42660,20 @@ For each change, Kept, Gained and Lost count correct individual answers or corre
 | parent | 2 | 165-other | 165-own | 1 | 2 | 2 | 0 | 0 | 0 | 10 |
 | parent | 2 | 741-other | 741-own | 2 | 0 | 5 | 0 | 0 | 2 | 7 |
 | parent | 2 | 1509-other | 1509-own | 1 | 1 | 3 | 0 | 0 | 1 | 10 |
+| conditional | 1 | original | 741-own | 0 | 2 | 0 | 0 | 0 | 0 | 12 |
+| conditional | 1 | empty | 1509-own | 0 | 2 | 0 | 0 | 0 | 0 | 11 |
+| conditional | 1 | 165-own | 741-own | 0 | 2 | 0 | 0 | 0 | 0 | 13 |
+| conditional | 1 | 741-own | 1509-own | 2 | 0 | 0 | 0 | 0 | 0 | 16 |
+| conditional | 1 | 165-other | 165-own | 0 | 0 | 1 | 0 | 0 | 0 | 8 |
+| conditional | 1 | 741-other | 741-own | 0 | 2 | 1 | 0 | 0 | 0 | 5 |
+| conditional | 1 | 1509-other | 1509-own | 0 | 2 | 1 | 0 | 0 | 0 | 5 |
+| conditional | 2 | original | 741-own | 0 | 0 | 1 | 0 | 0 | 0 | 13 |
+| conditional | 2 | empty | 1509-own | 0 | 0 | 1 | 0 | 0 | 0 | 11 |
+| conditional | 2 | 165-own | 741-own | 0 | 0 | 0 | 0 | 0 | 0 | 12 |
+| conditional | 2 | 741-own | 1509-own | 0 | 0 | 0 | 0 | 0 | 0 | 15 |
+| conditional | 2 | 165-other | 165-own | 0 | 0 | 3 | 0 | 0 | 0 | 7 |
+| conditional | 2 | 741-other | 741-own | 0 | 0 | 3 | 0 | 0 | 1 | 8 |
+| conditional | 2 | 1509-other | 1509-own | 0 | 0 | 3 | 0 | 0 | 1 | 6 |
 
 Closed means that the model ended work voluntarily by this point. Early means it terminated before closing the work field. At limit means the readout interrupted work. Mean work excludes the boundary and final answer. Earlier readouts never feed back into the ongoing computation.
 
@@ -42466,6 +42685,12 @@ Closed means that the model ended work voluntarily by this point. Early means it
 | parent | 2 | 165 | 192 | 0 | 0 | 16 | 165.0 |
 | parent | 2 | 741 | 768 | 1 | 0 | 15 | 739.0 |
 | parent | 2 | 1509 | 1536 | 1 | 0 | 15 | 1459.0 |
+| conditional | 1 | 165 | 192 | 0 | 1 | 15 | 164.8 |
+| conditional | 1 | 741 | 768 | 0 | 3 | 13 | 645.2 |
+| conditional | 1 | 1509 | 1536 | 0 | 3 | 13 | 1269.2 |
+| conditional | 2 | 165 | 192 | 0 | 0 | 16 | 165.0 |
+| conditional | 2 | 741 | 768 | 3 | 0 | 13 | 653.0 |
+| conditional | 2 | 1509 | 1536 | 3 | 0 | 13 | 1277.0 |
 
 ### Which gains repeat after shuffling the requests?
 
@@ -42612,6 +42837,56 @@ Changed counts different normalized responses or completion status. Both, Gained
 | joint | rule | closed | 3 | 0 | 3 | 0 | 0 | 0 |
 | joint | rule | different | 1 | 1 | 0 | 1 | 0 | 0 |
 | joint | rule | limit | 28 | 19 | 4 | 1 | 2 | 21 |
+
+### Where did batching first change a greedy decision?
+
+The [fixed-history check](ACTIVATIONS.md#can-we-isolate-request-order-effects-before-the-model-generates-different-work) uses 24 questions on each of two draws, with two pairs per unaided skill. The native runner clears the cache before each group of 12. Grouped reads all 12 prompts together. Separate reads one at a time. Both then process the next tokens in parallel. Reverse changes positions within a group. Shuffle also changes group membership.
+
+The original grouped run supplies a fixed history through at most 96 decisions per question. We stop scoring after the first work closure or termination. Completed lanes receive ignored tokens to keep the decode width fixed. Reopening each original condition must reproduce every scored winner and the two highest scores. No work tokens are saved.
+
+Scores counts positions where the winner or either of the two highest scores changed. Choices counts positions where the winning token changed. Affected counts questions with any such change. First counts questions with a change at the very first decision. Step is the median position of the first changed choice among affected questions. Gap is the median lead over the runner-up on the left side of the comparison at that position. A dash means no changed choices. The final columns give the largest absolute difference in winning score at the first position and anywhere on the fixed history.
+
+Rows starting with Grouped compare against the original greedy trajectory. In the two rows starting with Separate, both sides use the original grouped history. Neither side has to generate that history independently. These rows test numerical stability. They cannot establish answer quality or identify the cause of every difference in the separate server runs.
+
+| File | Draw | Comparison | Positions | Scores | Choices | Affected /24 | First /24 | Step | Gap | Peak at start | Peak overall |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| dual | 1 | Grouped, reverse | 2304 | 2304 | 3 | 3 | 0 | 46 | 0.0150013 | 0.103298 | 0.33835 |
+| dual | 1 | Grouped, shuffle | 2304 | 2017 | 4 | 4 | 0 | 51 | 0.0177994 | 0.102377 | 0.339724 |
+| dual | 1 | Grouped to separate | 2304 | 2304 | 7 | 6 | 0 | 48 | 0.0181284 | 0.111166 | 0.604237 |
+| dual | 1 | Grouped to separate reverse | 2304 | 2304 | 7 | 6 | 0 | 48 | 0.0181284 | 0.111166 | 0.604237 |
+| dual | 1 | Grouped to separate shuffle | 2304 | 2304 | 7 | 6 | 0 | 48 | 0.0181284 | 0.111166 | 0.604237 |
+| dual | 1 | Separate, reverse | 2304 | 0 | 0 | 0 | 0 | – | – | 0 | 0 |
+| dual | 1 | Separate, shuffle | 2304 | 0 | 0 | 0 | 0 | – | – | 0 | 0 |
+| dual | 2 | Grouped, reverse | 2304 | 2304 | 6 | 6 | 0 | 29.5 | 0.028264 | 0.100182 | 0.77832 |
+| dual | 2 | Grouped, shuffle | 2304 | 2113 | 3 | 3 | 0 | 48 | 0.0102596 | 0.0922108 | 0.778013 |
+| dual | 2 | Grouped to separate | 2304 | 2304 | 4 | 4 | 0 | 28.5 | 0.0140181 | 0.106855 | 0.385395 |
+| dual | 2 | Grouped to separate reverse | 2304 | 2304 | 4 | 4 | 0 | 28.5 | 0.0140181 | 0.106855 | 0.385395 |
+| dual | 2 | Grouped to separate shuffle | 2304 | 2304 | 4 | 4 | 0 | 28.5 | 0.0140181 | 0.106855 | 0.385395 |
+| dual | 2 | Separate, reverse | 2304 | 0 | 0 | 0 | 0 | – | – | 0 | 0 |
+| dual | 2 | Separate, shuffle | 2304 | 0 | 0 | 0 | 0 | – | – | 0 | 0 |
+| joint | 1 | Grouped, reverse | 2304 | 2304 | 6 | 5 | 0 | 46 | 0.0293045 | 0.0844688 | 0.481855 |
+| joint | 1 | Grouped, shuffle | 2304 | 2016 | 4 | 4 | 0 | 36 | 0.0198746 | 0.0640793 | 0.477501 |
+| joint | 1 | Grouped to separate | 2304 | 2304 | 6 | 5 | 0 | 46 | 0.0244904 | 0.0945606 | 0.571678 |
+| joint | 1 | Grouped to separate reverse | 2304 | 2304 | 6 | 5 | 0 | 46 | 0.0244904 | 0.0945606 | 0.571678 |
+| joint | 1 | Grouped to separate shuffle | 2304 | 2304 | 6 | 5 | 0 | 46 | 0.0244904 | 0.0945606 | 0.571678 |
+| joint | 1 | Separate, reverse | 2304 | 0 | 0 | 0 | 0 | – | – | 0 | 0 |
+| joint | 1 | Separate, shuffle | 2304 | 0 | 0 | 0 | 0 | – | – | 0 | 0 |
+| joint | 2 | Grouped, reverse | 2304 | 2304 | 4 | 4 | 0 | 13.5 | 0.0266647 | 0.114634 | 0.813831 |
+| joint | 2 | Grouped, shuffle | 2304 | 2113 | 3 | 3 | 0 | 16 | 0.00633621 | 0.114155 | 0.864408 |
+| joint | 2 | Grouped to separate | 2304 | 2304 | 3 | 3 | 0 | 21 | 0.0106926 | 0.110407 | 0.393871 |
+| joint | 2 | Grouped to separate reverse | 2304 | 2304 | 3 | 3 | 0 | 21 | 0.0106926 | 0.110407 | 0.393871 |
+| joint | 2 | Grouped to separate shuffle | 2304 | 2304 | 3 | 3 | 0 | 21 | 0.0106926 | 0.110407 | 0.393871 |
+| joint | 2 | Separate, reverse | 2304 | 0 | 0 | 0 | 0 | – | – | 0 | 0 |
+| joint | 2 | Separate, shuffle | 2304 | 0 | 0 | 0 | 0 | – | – | 0 | 0 |
+
+Times in seconds cover 24 prompts and 95 subsequent batched decode steps per group. They include score checks. Totals are medians over reversed, shuffled and replay runs, excluding the initial launch of each mode. The ratio divides the separate total by the grouped total. This timing includes ignored positions and excludes server startup and cache clearing.
+
+| File | Draw | Group prompt | Group decode | Group total | Separate prompt | Separate decode | Separate total | Ratio |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| dual | 1 | 0.718 | 2.386 | 3.104 | 0.748 | 2.389 | 3.142 | 1.01 |
+| dual | 2 | 0.732 | 2.391 | 3.123 | 0.762 | 2.387 | 3.149 | 1.01 |
+| joint | 1 | 0.717 | 2.368 | 3.082 | 0.754 | 2.372 | 3.124 | 1.01 |
+| joint | 2 | 0.737 | 2.355 | 3.089 | 0.758 | 2.360 | 3.117 | 1.01 |
 
 ### Did the tied rows improve independent decisions?
 
