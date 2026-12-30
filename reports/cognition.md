@@ -38343,6 +38343,13 @@ The parent completed 136 searches and 41 readings. The 120B teacher completed 18
 | conditional-fit | donor | 27 | 3 | 112 | 162 | 1 | 24 | 3 | 20 | 24 | 0 |
 | conditional-fit | reopen | 0 | 0 | 136 | 188 | 0 | 0 | 0 | 41 | 48 | 0 |
 | local-fit | protected | 20 | 2 | 118 | 168 | 0 | 26 | 4 | 19 | 22 | 0 |
+| local-fit | plain | 19 | 1 | 118 | 169 | 0 | 26 | 4 | 19 | 22 | 0 |
+| local-fit | sham | 0 | 0 | 136 | 188 | 0 | 6 | 2 | 37 | 42 | 0 |
+| local-fit | restore | 0 | 0 | 136 | 188 | 0 | 4 | 2 | 39 | 44 | 0 |
+| conditional-fit | protected | 25 | 2 | 113 | 164 | 1 | 24 | 3 | 20 | 24 | 0 |
+| conditional-fit | plain | 25 | 1 | 112 | 164 | 1 | 24 | 3 | 20 | 24 | 0 |
+| conditional-fit | sham | 0 | 0 | 136 | 188 | 0 | 0 | 0 | 41 | 48 | 0 |
+| conditional-fit | restore | 0 | 0 | 136 | 188 | 0 | 0 | 0 | 41 | 48 | 0 |
 
 The files include the adapter. Runtime buffers are allocations. Seconds sum generation calls over the two catalogs in a single run.
 
@@ -38359,8 +38366,34 @@ The files include the adapter. Runtime buffers are allocations. Seconds sum gene
 | conditional-fit | donor | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 14.70 |
 | conditional-fit | reopen | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 13.14 |
 | local-fit | protected | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 18.35 |
+| local-fit | plain | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 18.79 |
+| local-fit | sham | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 8.80 |
+| local-fit | restore | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 8.78 |
+| conditional-fit | protected | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 14.62 |
+| conditional-fit | plain | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 14.42 |
+| conditional-fit | sham | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 12.50 |
+| conditional-fit | restore | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 13.19 |
 
 The joint prediction for final residuals and completed searches failed. Restoring each original fit reproduced every search and reading action.
+
+### Did the first-token edit preserve the same successes?
+
+Protected is the edit that limits disturbance at later positions. Sham uses a random direction. Plain subtracts the initial direction directly. Donor disables the entire block 2 repair. The Both column counts tasks solved by Protected and the comparison file. Gain and loss are from the perspective of Protected. The final two columns restrict those differences to tasks solved by the teacher. Restoring both original fits reproduced all actions.
+
+| Layout | Comparison | Task | Both | Gain | Loss | Teacher gain | Teacher loss |
+|---|---|---|---:|---:|---:|---:|---:|
+| local-fit | sham | search | 0 | 20 | 0 | 20 | 0 |
+| local-fit | sham | reading | 4 | 22 | 2 | 22 | 2 |
+| local-fit | plain | search | 19 | 1 | 0 | 1 | 0 |
+| local-fit | plain | reading | 26 | 0 | 0 | 0 | 0 |
+| local-fit | donor | search | 19 | 1 | 3 | 1 | 3 |
+| local-fit | donor | reading | 26 | 0 | 1 | 0 | 1 |
+| conditional-fit | sham | search | 0 | 25 | 0 | 24 | 0 |
+| conditional-fit | sham | reading | 0 | 24 | 0 | 24 | 0 |
+| conditional-fit | plain | search | 24 | 1 | 1 | 1 | 1 |
+| conditional-fit | plain | reading | 24 | 0 | 0 | 0 | 0 |
+| conditional-fit | donor | search | 23 | 2 | 4 | 2 | 4 |
+| conditional-fit | donor | reading | 24 | 0 | 0 | 0 | 0 |
 
 ### Did the compact inputs help preserve paired differences?
 
@@ -38427,6 +38460,10 @@ All 192 searches are included below. Rows ending in donor disable the block 2 re
 | conditional-fit/donor | 43 | 12 | 54 | 0 | 30 | 0 | 0 | 0 | 26 | 27 |
 | local-fit/protected | 98 | 25 | 11 | 12 | 8 | 1 | 0 | 5 | 12 | 20 |
 | local-fit/plain | 94 | 24 | 12 | 12 | 9 | 3 | 0 | 4 | 15 | 19 |
+| local-fit/sham | 0 | 0 | 163 | 29 | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional-fit/protected | 42 | 12 | 50 | 0 | 38 | 0 | 0 | 0 | 25 | 25 |
+| conditional-fit/plain | 42 | 12 | 51 | 0 | 38 | 0 | 0 | 0 | 24 | 25 |
+| conditional-fit/sham | 39 | 16 | 0 | 113 | 14 | 0 | 10 | 0 | 0 | 0 |
 
 The following rows cover only the 188 searches solved by the 120B teacher. Each failure in this table loses a teacher success. The models may reach different histories. These counts alone cannot establish what would happen if an earlier action were corrected.
 
@@ -38447,6 +38484,10 @@ The following rows cover only the 188 searches solved by the 120B teacher. Each 
 | conditional-fit/donor | 43 | 12 | 52 | 0 | 30 | 0 | 0 | 0 | 25 | 26 |
 | local-fit/protected | 96 | 25 | 10 | 12 | 8 | 0 | 0 | 5 | 12 | 20 |
 | local-fit/plain | 92 | 24 | 11 | 12 | 9 | 2 | 0 | 4 | 15 | 19 |
+| local-fit/sham | 0 | 0 | 159 | 29 | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional-fit/protected | 42 | 12 | 48 | 0 | 38 | 0 | 0 | 0 | 24 | 24 |
+| conditional-fit/plain | 42 | 12 | 49 | 0 | 38 | 0 | 0 | 0 | 23 | 24 |
+| conditional-fit/sham | 38 | 16 | 0 | 110 | 14 | 0 | 10 | 0 | 0 | 0 |
 
 ### Did the tied rows improve independent decisions?
 

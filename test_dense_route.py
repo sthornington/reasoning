@@ -90,3 +90,22 @@ class Routing(unittest.TestCase):
             self.assertEqual(fit[arm].tobytes(), again[arm].tobytes())
         self.assertTrue((fit[f.OFF] == 0).all())
         self.assertLess(abs(fit[f.LIVE] + fit[f.REVERSE] - 2 * fit[f.RAW]).max(), 0.01)
+
+    def test_gains_losses_and_teacher_subset(self):
+        import dense_position_report as report
+
+        matches = {}
+        for layout in report.e.LAYOUTS:
+            matches[layout, report.t.initial.PROTECT] = {
+                "search": {1, 2, 3},
+                "reading": {1, 2},
+            }
+            for arm in (report.t.initial.SHAM, report.t.initial.PLAIN, report.n.OFF):
+                matches[layout, arm] = {"search": {1, 4}, "reading": {1, 2, 4}}
+        rows = report.initial_overlap(matches, {"search": {1, 3}, "reading": {4}})
+        self.assertEqual(
+            sum(x.endswith("| search | 1 | 2 | 1 | 1 | 0 |") for x in rows), 6
+        )
+        self.assertEqual(
+            sum(x.endswith("| reading | 2 | 0 | 1 | 0 | 1 |") for x in rows), 6
+        )

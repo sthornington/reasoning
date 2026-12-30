@@ -10080,7 +10080,16 @@ Fitting on the compact model with paired changes lowered the corresponding error
 
 **Yes, almost exactly, at the next attention step.** A rank-one change in the repair input weights closed more than 99.996% of the squared distance to the first-token patch across both layouts and both prompt sets. A change of the same size in a random direction closed less than 0.1%. [The complete comparison](reports/cognition.md#did-the-saved-edit-reproduce-the-first-token-effect) also shows that direct subtraction without protecting later positions closed over 99.9%. All these files run independently.
 
-On the 224 reasoning prompts the protected edit increased final error on paired differences against the wider parent from 1.630 to 1.791 in the first layout and from 1.702 to 1.741 in the second. In the first layout, the edit completed 20 of 192 searches. Disabling the block 2 repair entirely completed 22. We can reproduce an internal effect precisely and still lose decisions.
+On the 224 reasoning prompts the protected edit increased final error on paired differences against the wider parent from 1.630 to 1.791 in the first layout and from 1.702 to 1.741 in the second.
+
+| Edit | Local search /192 | Conditional search /192 | Local reading /48 | Conditional reading /48 |
+|---|---:|---:|---:|---:|
+| Disable block 2 repair | 22 | 27 | 27 | 24 |
+| Subtract first direction | 19 | 25 | 26 | 24 |
+| Protect later responses | 20 | 25 | 26 | 24 |
+| Matched random change | 0 | 0 | 6 | 0 |
+
+**The protected edit beat the random control on both layouts, but lost two searches on each compared with disabling the repair.** On the Local layout it [gained one search and lost three](reports/cognition.md#did-the-first-token-edit-preserve-the-same-successes). On the Conditional layout it gained two and lost four. The original files reproduced every action after restoration.
 
 ### Where did the compact models lose their searches?
 

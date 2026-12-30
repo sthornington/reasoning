@@ -141,9 +141,11 @@ def tools(teachers):
     rows = []
     costs = []
     solved = {}
+    matches = {}
     for k, arm in evaluated(v.TOOLS):
         x = t.checked(t.arm_name(k, arm), v.TOOLS)
         solved[k, arm] = len(x["search"])
+        matches[k, arm] = x
         d = read(t.marker(k, arm, v.TOOLS))["data"]
         costs.append(
             row(
@@ -201,19 +203,40 @@ def tools(teachers):
             ]
         )
     if (e.LAYOUTS[-1], t.RESTORE) in solved:
-        for arm, label in (
-            (t.initial.SHAM, "the matched control"),
-            (n.OFF, "disabling the entire block 2 repair"),
-        ):
-            win = all(solved[k, t.initial.PROTECT] > solved[k, arm] for k in e.LAYOUTS)
-            result = "passed" if win else "failed"
-            lines.extend(
-                [
-                    f"The prediction that Protected would complete more searches than {label} in both layouts {result}.",
-                    "",
-                ]
-            )
+        lines.extend(initial_overlap(matches, gold))
     return lines
+
+
+def initial_overlap(matches, gold):
+    rows = []
+    for k in e.LAYOUTS:
+        protected = matches[k, t.initial.PROTECT]
+        for arm in (t.initial.SHAM, t.initial.PLAIN, n.OFF):
+            reference = matches[k, arm]
+            for task in ("search", "reading"):
+                left, right = protected[task], reference[task]
+                rows.append(
+                    row(
+                        k,
+                        arm,
+                        task,
+                        len(left & right),
+                        len(left - right),
+                        len(right - left),
+                        len((left - right) & gold[task]),
+                        len((right - left) & gold[task]),
+                    )
+                )
+    return [
+        "### Did the first-token edit preserve the same successes?",
+        "",
+        "Protected is the edit that limits disturbance at later positions. Sham uses a random direction. Plain subtracts the initial direction directly. Donor disables the entire block 2 repair. The Both column counts tasks solved by Protected and the comparison file. Gain and loss are from the perspective of Protected. The final two columns restrict those differences to tasks solved by the teacher. Restoring both original fits reproduced all actions.",
+        "",
+        "| Layout | Comparison | Task | Both | Gain | Loss | Teacher gain | Teacher loss |",
+        "|---|---|---|" + "---:|" * 5,
+        *rows,
+        "",
+    ]
 
 
 def reasoning():
