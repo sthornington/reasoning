@@ -44275,7 +44275,56 @@ The length comparison is pending.
 
 The [block exchange](ACTIVATIONS.md#which-weights-change-the-decision-to-finish) measures the effect of replacing one adapter block in Dual with the corresponding weights from Self, and the reverse. We average the increase in closure log odds from adding that block and the decrease from taking it away. Both models receive the same work up to the measured point. This tests the reconstructed models. Complete native decisions need a separate test.
 
-The block comparison is pending.
+On 32 fitting problems the largest average increase came from block 25. Block 22 was closest to it in the size of the weight change. The last column subtracts the average opening and midpoint effect from the end effect.
+
+| Block | Weight norm | Beginning | Middle | End | Mean | End excess |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0.4099 | 0.0555 | -0.0083 | 0.0066 | 0.0179 | -0.0170 |
+| 2 | 0.5350 | 1.0768 | 0.1992 | 0.4910 | 0.5890 | -0.1470 |
+| 3 | 0.4480 | 0.0279 | -0.0124 | 0.0427 | 0.0194 | 0.0349 |
+| 5 | 0.3823 | 0.0194 | 0.0065 | -0.0040 | 0.0073 | -0.0170 |
+| 7 | 0.4908 | 0.0601 | 0.0202 | 0.0234 | 0.0346 | -0.0167 |
+| 8 | 0.3996 | 0.3664 | 0.0014 | 0.1575 | 0.1751 | -0.0264 |
+| 10 | 0.6644 | 0.2066 | 0.0158 | 0.0705 | 0.0976 | -0.0407 |
+| 12 | 0.4517 | 0.1632 | 0.0308 | 0.0224 | 0.0721 | -0.0746 |
+| 13 | 0.4585 | -0.0224 | -0.0129 | -0.0121 | -0.0158 | 0.0055 |
+| 15 | 0.4070 | 0.1215 | -0.0171 | 0.0585 | 0.0543 | 0.0063 |
+| 17 | 0.3800 | 0.2306 | 0.1185 | 0.1783 | 0.1758 | 0.0037 |
+| 18 | 0.3414 | 0.5319 | 0.0528 | 0.0951 | 0.2266 | -0.1972 |
+| 20 | 0.3470 | 0.5018 | 0.0519 | -0.0158 | 0.1793 | -0.2926 |
+| 22 | 0.3198 | 0.8613 | 0.0391 | 0.0541 | 0.3181 | -0.3961 |
+| 23 | 0.4932 | 2.0381 | 0.2870 | 0.3216 | 0.8822 | -0.8410 |
+| 25 | 0.2712 | 2.4669 | 0.8577 | 0.9666 | 1.4304 | -0.6958 |
+
+The second split has 64 other problems. All exchanges the block at every position. Final exchanges only the last position. History exchanges all earlier positions. Each loaded adapter reproduced its edit, and both original models reproduced their measurements afterward.
+
+| Block | Positions | Beginning | Middle | End | Mean | End excess |
+|---:|---|---:|---:|---:|---:|---:|
+| 25 | all | 2.4740 | 0.7918 | 0.9489 | 1.4049 | -0.6840 |
+| 25 | final | 2.4740 | 0.7918 | 0.9489 | 1.4049 | -0.6840 |
+| 25 | history | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| 22 | all | 0.8548 | 0.0308 | 0.0516 | 0.3124 | -0.3913 |
+| 22 | final | 0.8330 | 0.0120 | 0.0242 | 0.2897 | -0.3983 |
+| 22 | history | 0.0204 | 0.0194 | 0.0296 | 0.0231 | 0.0096 |
+
+The selected block exceeded the control on the mean effect. The final position alone met the requirement of at least half a positive effect.
+
+Below, each arrow counts the original and edited greedy closures out of 64. Each row starts from its named recipient. The tool column counts changed next-token choices on 64 other histories. It does not score completed actions.
+
+| Block | Positions | Recipient | Beginning | Middle | End | Tool changes |
+|---:|---|---|---:|---:|---:|---:|
+| 25 | all | dual | 0 → 0 | 0 → 0 | 0 → 0 | 0 |
+| 25 | all | self | 0 → 0 | 0 → 0 | 0 → 0 | 2 |
+| 25 | final | dual | 0 → 0 | 0 → 0 | 0 → 0 | 0 |
+| 25 | final | self | 0 → 0 | 0 → 0 | 0 → 0 | 2 |
+| 25 | history | dual | 0 → 0 | 0 → 0 | 0 → 0 | 0 |
+| 25 | history | self | 0 → 0 | 0 → 0 | 0 → 0 | 0 |
+| 22 | all | dual | 0 → 0 | 0 → 0 | 0 → 0 | 0 |
+| 22 | all | self | 0 → 0 | 0 → 0 | 0 → 0 | 1 |
+| 22 | final | dual | 0 → 0 | 0 → 0 | 0 → 0 | 0 |
+| 22 | final | self | 0 → 0 | 0 → 0 | 0 → 0 | 1 |
+| 22 | history | dual | 0 → 0 | 0 → 0 | 0 → 0 | 0 |
+| 22 | history | self | 0 → 0 | 0 → 0 | 0 → 0 | 0 |
 
 ### Does an edit learned on other instructions transfer to reasoning?
 

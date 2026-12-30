@@ -907,6 +907,7 @@ def sequence_jobs():
                                     yield dense_finish_site.job()
                                     small_starts = list(dense_opening_small.jobs())
                                     yield from small_starts[:2]
+                                    yield from dense_finish_site_trial.jobs()
                                     yield from dense_count_rule.jobs()
                                     rule_trials = list(dense_count_rule_trial.jobs())
                                     rule_first = {"count-rule-dual", "count-rule-self"}
@@ -916,7 +917,6 @@ def sequence_jobs():
                                     yield from broad[1:]
                                     yield from factors[1:]
                                     yield from dense_opening_length.jobs()
-                                    yield from dense_finish_site_trial.jobs()
                                     yield from prefixes[:2]
                                     yield from (w for w in rule_trials if w.key not in rule_first)
                                     yield from attention_trials[3:]

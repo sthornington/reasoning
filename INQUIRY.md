@@ -10840,7 +10840,20 @@ The controller supplied one fixed token regardless of the question, charged it t
 
 Of 126 teacher successes, 47 were solved with either fixed start, 24 with only the common start, 30 with only the alternative and 25 with neither. Selecting whichever answer is right would require an answer key. No single policy here solved those 101 questions. The common start led on new structures by nine answers. The alternative led on new endings by nine and on negations by six. We have no evidence that copying the most frequent choice is especially useful. The [equal-length test](reports/cognition.md#does-the-first-choice-help-with-equally-long-work) and [independent rule test](reports/cognition.md#does-a-constant-opening-transfer-to-new-rules) examine the effects of extra work and unfamiliar decisions separately.
 
-The [block exchange](reports/cognition.md#which-blocks-affect-when-the-student-closes-its-work) holds the work itself fixed and asks whether a particular block of weights makes the student close its work early. We compare the effect on unfinished and completed solutions, then test whether it comes from processing the earlier history or just the current position.
+### Which weights change the urge to stop?
+
+**The last block changed the probability of stopping, but never made stopping the most likely next choice.** We gave both students the same existing work. At each of 16 adapter sites we inserted Self's version into Dual and restored Dual's version in Self. We selected block 25 on 32 fitting problems. Block 22 had the most similar change in weight magnitude and served as the control. The [block exchange](reports/cognition.md#which-blocks-affect-when-the-student-closes-its-work) reports the two directions separately as well as their average.
+
+| Change in log odds of closing work | Beginning | Midpoint | End | Mean |
+|---|---:|---:|---:|---:|
+| Block 25, fitting problems | 2.467 | 0.858 | 0.967 | 1.430 |
+| Block 25, 64 other problems | 2.474 | 0.792 | 0.949 | 1.405 |
+| Block 22, fitting problems | 0.861 | 0.039 | 0.054 | 0.318 |
+| Block 22, 64 other problems | 0.855 | 0.031 | 0.052 | 0.312 |
+
+The effect was strongest before any work was done. That is consistent with a general bias toward stopping. It gives little support to the idea that the edit specifically recognizes a completed argument. In the last block, the current position reproduced the whole effect. That follows from the architecture because no later attention layer can read that block's earlier outputs. It does not identify a unique stopping mechanism.
+
+Across the three positions on all 64 problems, neither the originals nor the edits chose voluntary closure as the next token. Restoring block 25 in Self changed two of 64 next-token choices on the separate tool histories. Restoring block 22 changed one. We verified the four reloaded adapters and exact restoration of the original measurements. The [independent generation test](ACTIVATIONS.md#does-changing-the-closing-signal-alter-complete-decisions) will measure the consequences when each file generates its own work.
 
 ### Did the same opening restore other skills?
 
