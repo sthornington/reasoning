@@ -9756,6 +9756,27 @@ The earlier edit also lost 13 searches. It was designed to leave scores unchange
 
 Fitting the protection using the active adapter reduces the predicted change to 0.003 on those 128 prefixes. On 64 other command prefixes the predicted change falls from 1.746 to 1.013. This partial improvement on unseen histories makes it important to [check the decisions](reports/cognition.md#which-guard-kept-the-students-decisions) and rerun the searches.
 
+### Where did the fifteen extra answers come from?
+
+The [two teacher runs](reports/cognition.md#did-the-gains-come-on-questions-the-teacher-solved-twice) agreed on 246 of the 256 questions. The final-layer edit gained 17 and lost 22 among the questions the teacher solved twice. It gained 31 and lost 11 on questions the teacher missed twice. The ten questions where the teacher changed its mind accounted for no change. These are immediate choices before deliberation.
+
+| Questions grouped by teacher performance | Questions | Original student | Earlier final-layer edit | Protect active states | Protect both sets | Shuffled control |
+|---|---:|---:|---:|---:|---:|---:|
+| Correct twice | 187 | 112 | 107 | 104 | 111 | 108 |
+| Incorrect twice | 59 | 17 | 37 | 36 | 26 | 38 |
+| Correct once | 10 | 3 | 3 | 3 | 4 | 3 |
+| All | 256 | 132 | 147 | 143 | 141 | 149 |
+
+The student can solve questions the teacher misses under the short deadline. Those successes matter for absolute accuracy. They also explain why accuracy alone can give a misleading impression of transfer. None of the edits matched the original student on the questions the teacher consistently solved. The shuffled control had the highest total.
+
+### How many searches did the protection recover?
+
+**Protecting the states recorded with the tool adapter active recovered 11 of 13 lost searches.** The shuffled control recovered one. Protecting both the original and active states recovered seven. This gives us a useful rule to test on a different model. Measure the activations with the same tools and adapters the deployed model will use.
+
+Two of those 13 searches still failed and three additional searches broke. The active version solved five new searches, bringing its total back to the original 37 of 192. It also lost the one reading task the original solved and gained another. The 120B teacher had more time and solved 188 searches and 48 readings.
+
+Neither candidate passed the [combined reasoning and tool test](reports/cognition.md#which-guard-kept-the-original-searches). Restoring the original weights reproduced all 512 decision scores and the original tool actions. This comparison used the same development questions throughout. It did not reduce the deployed file size.
+
 ### Could the teacher-guided logic edit move the answers far enough?
 
 **Only two of 48 missed changing pairs were within reach of the measured score movement.** We used 12 four-question groups the 120B teacher solved completely to identify 128 channels in layer 23. The same letter change matters under one rule and leaves the holder unchanged under another. This test requires an immediate letter and a stop from the student. The teacher had time to deliberate.

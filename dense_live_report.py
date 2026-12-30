@@ -1,6 +1,5 @@
 """Report guard fit, held-out intervention effects, and executed decisions separately."""
 
-
 import dense_interior_report as r
 import dense_live_trial as v
 from followups import row
@@ -45,13 +44,48 @@ def pairings():
     previous = p.items()
     old = v.f.teacher
     cfg = old.config(previous)
-    refs = [old.checked(cfg, previous, k)["runs"][0][old.REPLAY] for k in (p.A, p.B)]
+    refs = [
+        (old.checked(cfg, previous, k)["runs"][0][old.REPLAY], None) for k in (p.A, p.B)
+    ]
     later = r.t.panels()
     cfg = r.t.config(later)
     refs.extend(
-        r.t.checked(cfg, later, k)["runs"][0][r.s.REPLAY] for k in (r.t.A, r.t.B)
+        tuple(run[r.s.REPLAY] for run in r.t.checked(cfg, later, k)["runs"])
+        for k in (r.t.A, r.t.B)
     )
     return refs
+
+
+def agreement(first, second, hits, n):
+    all_items = set(range(n))
+    if set(hits) != set(v.ORDER) or not all(
+        s <= all_items for s in (first, second, *hits.values())
+    ):
+        raise ValueError("Incomplete teacher agreement comparison")
+    panels = (first & second, all_items - (first | second), first ^ second)
+    prior = hits[v.PLAIN]
+    lines = [
+        "### Did the gains come on questions the teacher solved twice?",
+        "",
+        "This additional check splits the two new wordings by the teacher’s two ordinary runs. Correct twice, incorrect twice and split refer to the teacher. Right, gained and lost refer to the student, with gains and losses relative to Compact. Each question appears in exactly one group. Reopen repeats Compact after removing the updates.",
+        "",
+    ]
+    for label, ix in zip(
+        ("Correct twice", "Incorrect twice", "Split"), panels, strict=True
+    ):
+        lines.extend(
+            [
+                f"| {label} ({len(ix)}) | Right | Gained | Lost |",
+                "|---|---:|---:|---:|",
+            ]
+        )
+        for k in v.ORDER:
+            z = hits[k]
+            lines.append(
+                row(k, len(z & ix), len((z - prior) & ix), len((prior - z) & ix))
+            )
+        lines.append("")
+    return lines
 
 
 def decisions():
@@ -70,7 +104,9 @@ def decisions():
     ]
     totals = {k: [] for k in scores}
     labels = ("Earlier first", "Earlier second", "New first", "New second")
-    for j, (style, items, ref) in enumerate(
+    pooled = {k: set() for k in scores}
+    first, second = set(), set()
+    for j, (style, items, (ref, repeat)) in enumerate(
         zip(labels, v.panels(), pairings(), strict=True)
     ):
         lines.extend(
@@ -83,8 +119,14 @@ def decisions():
         part = slice(j * p.N, (j + 1) * p.N)
         _, prior, _, _ = r.stats(items, scores[v.PLAIN][part], ix)
         _, winner, _, _ = r.stats(items, ref, ix)
+        if j >= 2:
+            offset = (j - 2) * p.N
+            first.update(i + offset for i in winner)
+            second.update(i + offset for i in r.stats(items, repeat, ix)[1])
         for k, z in scores.items():
             _, hit, groups, _ = r.stats(items, z[part], ix)
+            if j >= 2:
+                pooled[k].update(i + offset for i in hit)
             totals[k].append(len(hit))
             lines.append(
                 row(
@@ -98,6 +140,8 @@ def decisions():
                 )
             )
         lines.append("")
+    if v.RESET in pooled:
+        lines.extend(agreement(first, second, pooled, 2 * p.N))
     return lines, totals
 
 
@@ -146,6 +190,27 @@ def report(teacher):
         lines.append(row(k, *counts))
     lines.append("")
     if v.RESET in table:
+        old_wins = table["original"]["search"]
+        old_losses = old_wins - table[g.FULL]["search"]
+        lines.extend(
+            [
+                f"The Full edit lost {len(old_losses)} original search successes. Recovered counts how many of those losses the new edit repaired. New losses count original successes the Full edit kept and the new edit lost.",
+                "",
+                "| Guard | Recovered | Still lost | New losses |",
+                "|---|---:|---:|---:|",
+            ]
+        )
+        for k in g.ARMS:
+            solved = table[k]["search"]
+            lines.append(
+                row(
+                    k,
+                    len(old_losses & solved),
+                    len(old_losses - solved),
+                    len((old_wins - old_losses) - solved),
+                )
+            )
+        lines.append("")
         result = (
             ", ".join(k for k in (g.ACTIVE, g.BOTH) if passes(totals, table, k))
             or "neither"

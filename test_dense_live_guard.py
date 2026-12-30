@@ -65,6 +65,19 @@ class Deployment(unittest.TestCase):
 
 
 class Preservation(unittest.TestCase):
+    def test_teacher_repeats_have_disjoint_counts(self):
+        import dense_live_report as m
+
+        hits = {k: {0, 2, 5} for k in m.v.ORDER}
+        hits[g.FULL] = {1, 3, 4}
+        lines = m.agreement({0, 1, 2}, {0, 1, 3}, hits, 7)
+        self.assertIn("| Correct twice (2) | Right | Gained | Lost |", lines)
+        self.assertIn("| Incorrect twice (3) | Right | Gained | Lost |", lines)
+        self.assertIn("| Split (2) | Right | Gained | Lost |", lines)
+        self.assertEqual(lines.count("| full | 1 | 1 | 1 |"), 3)
+        with self.assertRaises(ValueError):
+            m.agreement({7}, set(), hits, 7)
+
     def test_critical_loss_cannot_be_offset(self):
         import dense_live_report as m
 

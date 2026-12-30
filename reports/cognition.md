@@ -37014,21 +37014,92 @@ The first two styles repeat the earlier score transfer and the next two use the 
 |---|---:|---:|---:|---:|---:|---:|
 | compact | 80 | 0 | 0 | 2 | 71 | 43 |
 | full | 90 | 28 | 18 | 11 | 83 | 31 |
+| active | 88 | 26 | 18 | 9 | 81 | 33 |
+| both | 90 | 28 | 18 | 11 | 83 | 31 |
+| permute | 90 | 29 | 19 | 11 | 83 | 31 |
+| reopen | 80 | 0 | 0 | 2 | 71 | 43 |
 
 | Earlier second | Right | Gained | Lost | Groups | Teacher wins kept | Missed |
 |---|---:|---:|---:|---:|---:|---:|
 | compact | 76 | 0 | 0 | 3 | 75 | 25 |
 | full | 77 | 5 | 4 | 5 | 77 | 23 |
+| active | 84 | 11 | 3 | 7 | 84 | 16 |
+| both | 81 | 10 | 5 | 6 | 81 | 19 |
+| permute | 79 | 6 | 3 | 6 | 79 | 21 |
+| reopen | 76 | 0 | 0 | 3 | 75 | 25 |
 
 | New first | Right | Gained | Lost | Groups | Teacher wins kept | Missed |
 |---|---:|---:|---:|---:|---:|---:|
 | compact | 75 | 0 | 0 | 3 | 73 | 24 |
 | full | 76 | 20 | 19 | 2 | 58 | 39 |
+| active | 71 | 19 | 23 | 2 | 59 | 38 |
+| both | 78 | 22 | 19 | 3 | 62 | 35 |
+| permute | 75 | 22 | 22 | 3 | 57 | 40 |
+| reopen | 75 | 0 | 0 | 3 | 73 | 24 |
 
 | New second | Right | Gained | Lost | Groups | Teacher wins kept | Missed |
 |---|---:|---:|---:|---:|---:|---:|
 | compact | 57 | 0 | 0 | 1 | 40 | 54 |
 | full | 71 | 28 | 14 | 1 | 50 | 44 |
+| active | 72 | 22 | 7 | 1 | 46 | 48 |
+| both | 63 | 20 | 14 | 0 | 50 | 44 |
+| permute | 74 | 28 | 11 | 3 | 52 | 42 |
+| reopen | 57 | 0 | 0 | 1 | 40 | 54 |
+
+### Did the gains come on questions the teacher solved twice?
+
+This additional check splits the two new wordings by the teacher’s two ordinary runs. Correct twice, incorrect twice and split refer to the teacher. Right, gained and lost refer to the student, with gains and losses relative to Compact. Each question appears in exactly one group. Reopen repeats Compact after removing the updates.
+
+| Correct twice (187) | Right | Gained | Lost |
+|---|---:|---:|---:|
+| compact | 112 | 0 | 0 |
+| full | 107 | 17 | 22 |
+| active | 104 | 18 | 26 |
+| both | 111 | 21 | 22 |
+| permute | 108 | 19 | 23 |
+| reopen | 112 | 0 | 0 |
+
+| Incorrect twice (59) | Right | Gained | Lost |
+|---|---:|---:|---:|
+| compact | 17 | 0 | 0 |
+| full | 37 | 31 | 11 |
+| active | 36 | 23 | 4 |
+| both | 26 | 20 | 11 |
+| permute | 38 | 31 | 10 |
+| reopen | 17 | 0 | 0 |
+
+| Split (10) | Right | Gained | Lost |
+|---|---:|---:|---:|
+| compact | 3 | 0 | 0 |
+| full | 3 | 0 | 0 |
+| active | 3 | 0 | 0 |
+| both | 4 | 1 | 0 |
+| permute | 3 | 0 | 0 |
+| reopen | 3 | 0 | 0 |
+
+### Which guard kept the original searches?
+
+Each new standalone correction uses 12,608 bytes. The combined search adapter uses 1,034,592 bytes. This test allows 24 tokens per student action. Losses compare with the original adapter. Missed counts successes of the teacher with more time. The supplied reading control needs no lookup.
+
+| Guard | Searches /192 | Gained | Lost | Missed | Readings /48 | Gained | Lost | Missed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 |
+| pad | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 |
+| full | 28 | 4 | 13 | 161 | 4 | 4 | 1 | 44 |
+| active | 37 | 5 | 5 | 152 | 1 | 1 | 1 | 47 |
+| both | 32 | 3 | 8 | 157 | 2 | 2 | 1 | 46 |
+| permute | 28 | 4 | 13 | 161 | 3 | 3 | 1 | 45 |
+| reopen | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 |
+
+The Full edit lost 13 original search successes. Recovered counts how many of those losses the new edit repaired. New losses count original successes the Full edit kept and the new edit lost.
+
+| Guard | Recovered | Still lost | New losses |
+|---|---:|---:|---:|
+| active | 11 | 2 | 3 |
+| both | 7 | 6 | 2 |
+| permute | 1 | 12 | 1 |
+
+The combined test required retaining all earlier tool successes, matching the Full edit on each earlier style and beating Permute on both new styles. Of the two candidates, neither passed. Restoring the original weights reproduced the original actions.
 
 ### Did the tied rows improve independent decisions?
 
