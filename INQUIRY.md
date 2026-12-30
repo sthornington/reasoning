@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-Reading prompts individually and then decoding in parallel eliminated the measured order differences in a short, controlled test. Across two files and two draws, shuffling changed 14 of 9,216 next-token choices with grouped prompts and zero with separate prompts. This test supplied identical histories. The next check lets each file generate all its own work.
+Both 3.25B files now repeat every generated answer after shuffling the questions. Each kept 48 of the 120B teacher’s 80 unaided successes. Editing four rows recovered four teacher successes and lost four others. It gained one evidence pair and dropped from 13 to 11 games. The edit saved no bytes.
 
-The apparent two-pair reasoning gain did not hold up under a change in request order. The four-row edit gained five teacher-solved pairs in one order and four in another, with zero gains in common. Both files solved 47 of 96 unaided pairs consistently, including 43 of the teacher's 80 successes.
+Reading prompts individually and then decoding in parallel eliminated the measured order differences in a short, controlled test. Across two files and two draws, shuffling changed 14 of 9,216 next-token choices with grouped prompts and zero with separate prompts. This first test supplied identical histories.
+
+On the earlier server, the apparent two-pair reasoning gain did not hold up under a change in request order. The four-row edit gained five teacher-solved pairs in one order and four in another, with zero gains in common. Both files solved 47 of 96 unaided pairs consistently, including 43 of the teacher's 80 successes.
 
 Changing four input rows at layer 13 recovered five of six targeted searches on the wider model. The same file improved from 50 to 52 unaided pairs and from 124 to 129 searches. It fell from 14 to 13 evidence pairs and from 13 to 11 games. Logic stayed at zero. The edit saved no bytes.
 
@@ -10602,7 +10604,27 @@ We kept 12 decoding lanes active and cleared each group's attention cache. In on
 
 Each entry counts changed winning tokens out of 2,304 decisions against the same method in the original order. The 9,216 positions for either comparison share prompts across files and do not represent independent trials. In the separate condition even the top two scores remained identical at every measured position. Reopening the original order reproduced all checked choices and scores for each method.
 
-Reading separately took about 1% more total time in this short test. The first token always stayed the same. With grouped prompts the winning score at that first position could already move by more than 0.1 logit, and later close decisions sometimes flipped. The [full response comparison](ACTIVATIONS.md#does-separating-prompt-processing-stabilize-full-autonomous-answers) removes the supplied history. Changing how prompts are processed can also change the initial computation, so correctness still needs an independent check against the teacher.
+Reading separately took about 1% more total time in this short test. The first token always stayed the same. With grouped prompts the winning score at that first position could already move by more than 0.1 logit, and later close decisions sometimes flipped. We then removed the supplied history in the [full response comparison](ACTIVATIONS.md#does-separating-prompt-processing-stabilize-full-autonomous-answers).
+
+### Does full generation stay stable in both orders?
+
+**Yes, for both tested files and orders.** We gave each file all 224 questions and 24 interactive games in the original order and again in a shuffled order. Both files generated identical token sequences on every question across orders. All recorded moves, outcomes and final responses in the games also matched. With the previous server, 43 question answers changed for Dual and 44 for the four-row edit. Game records changed on 15 and 16 games respectively.
+
+The [new runner](reports/cognition.md#does-the-separate-prompt-runner-stabilize-autonomous-reasoning) processes prompts individually and keeps 12 lanes active during generation. Both files used the same 768-token allowance per turn. Each success counts once. Both questions in a pair must be right. Gained and Lost compare the four-row edit with Dual on cases the teacher solved.
+
+| Test | Teacher | Dual | Four-row edit | Teacher successes kept by edit | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| Unaided pairs /96 | 80 | 52 | 52 | 48 | 4 | 4 |
+| First draw /48 | 40 | 27 | 26 | 24 | 2 | 3 |
+| Second draw /48 | 40 | 25 | 26 | 24 | 2 | 1 |
+| Supplied evidence /16 | 16 | 14 | 15 | 15 | 1 | 0 |
+| Games /24 | 24 | 13 | 11 | 11 | 2 | 4 |
+
+The edit still misses 32 teacher successes on unaided tasks. Logic accounts for 15 of them and riddles for ten. The two files each solved one logic pair and it was a different pair. Earlier the edit [recovered five searches](INQUIRY.md#could-four-rows-recover-the-same-searches) on the same wider layout. The game losses make it unsuitable as a replacement under the conservation objective.
+
+Each file contains 3,245,718,528 parameters including the adapter and occupies 1,523,447,040 bytes. Across the two files and two orders, generation time including games fell from 1,507 to 1,050 seconds in total, about 30% less. Reported GPU buffers rose from 3,370 to 3,585 MiB. This excludes loading time and host memory. Scheduling, cache management and the answer controller also changed. The timing applies to these four runs and cannot isolate the speed contribution of any one change.
+
+We reused development questions to investigate order sensitivity. The [fresh comparison](reports/cognition.md#what-transfers-to-two-fresh-draws-with-fixed-inference) tests six frozen deployments on two new draws, including both 1.26 GB versions of the narrower architecture.
 
 ### Did the four-row edit transfer to Conditional?
 

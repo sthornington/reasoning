@@ -6,6 +6,7 @@ from itertools import pairwise, permutations
 import dense_batch_path_report as batch_path
 import dense_finish_report as finish
 import dense_finish_year as annual
+import dense_fresh_report as fresh
 import dense_history_report as history
 import dense_history_year as history_year
 import dense_logic_time_report as logic_time
@@ -620,4 +621,5 @@ def report(teachers):
         *request_order.report(),
         *batch_path.report(),
         *parallel.report(),
+        *fresh.report(),
     ]

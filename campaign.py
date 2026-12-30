@@ -477,6 +477,8 @@ def sequence_jobs():
                             import dense_five_report
                             import dense_five_trial
                             import dense_flow
+                            import dense_fresh
+                            import dense_fresh_trial
                             import dense_history_fit
                             import dense_history_trial
                             import dense_history_year
@@ -828,6 +830,8 @@ def sequence_jobs():
                                 if layout_index == 0:
                                     yield from dense_batch_path.jobs()
                                     yield from dense_parallel.jobs()
+                                    yield from dense_fresh.jobs()
+                                    yield from dense_fresh_trial.jobs()
                                 yield from shield_tools[4 + layout_index::3]
                                 yield shield_reason[1 + layout_index]
                                 yield dense_logic_time.job(dense_shield13_trial.a.LAYOUTS[1 + layout_index])

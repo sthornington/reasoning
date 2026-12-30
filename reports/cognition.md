@@ -42888,6 +42888,145 @@ Times in seconds cover 24 prompts and 95 subsequent batched decode steps per gro
 | joint | 1 | 0.717 | 2.368 | 3.082 | 0.754 | 2.372 | 3.124 | 1.01 |
 | joint | 2 | 0.737 | 2.355 | 3.089 | 0.758 | 2.360 | 3.117 | 1.01 |
 
+### Does the separate prompt runner stabilize autonomous reasoning?
+
+The [autonomous check](ACTIVATIONS.md#does-separating-prompt-processing-stabilize-full-autonomous-answers) compares the same weights and tokenized inputs in the two request orders. Native reads prompts individually, clears caches between groups and maintains 12 decoding lanes with padding for finished lanes. It uses its own generated tokens throughout. The original server also differs in scheduling, cache reuse and controller implementation.
+
+The Paths column counts questions where the generated tokens or stopping choice changed. First and Median give the earliest and median positions of the first difference among those questions. The runner compares token sequences in memory. Answers compares normalized responses and completion status. Records also checks length, exact text and stopping state. Games compares recorded moves, outcomes and final responses. The server stored no work tokens.
+
+| File | Paths /224 | First | Median | Answers /224 | Records /224 | Games /24 | Server answers | Server records | Server games |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| dual | 0 | – | – | 0 | 0 | 0 | 43 | 116 | 15 |
+| joint | 0 | – | – | 0 | 0 | 0 | 44 | 117 | 16 |
+
+All runs had 768 tokens per turn. The cumulative CUDA allocations cover model, adapter, cache and compute buffers. They exclude host memory and do not measure peak process memory. Seconds cover generation calls including game turns and exclude loading. The token count includes forced boundaries when used and excludes ignored padding. Different outputs and lengths affect timing.
+
+| File | Runtime | Order | Bytes | Buffers MiB | Seconds | Tokens |
+|---|---|---|---:|---:|---:|---:|
+| dual | server | first | 1,523,447,040 | 3,370.27 | 351.70 | 183316 |
+| dual | server | mixed | 1,523,447,040 | 3,370.27 | 415.01 | 182666 |
+| dual | native | first | 1,523,447,040 | 3,585.38 | 256.30 | 182409 |
+| dual | native | mixed | 1,523,447,040 | 3,585.38 | 267.27 | 182409 |
+| joint | server | first | 1,523,447,040 | 3,370.27 | 319.02 | 180981 |
+| joint | server | mixed | 1,523,447,040 | 3,370.27 | 421.44 | 182853 |
+| joint | native | first | 1,523,447,040 | 3,585.38 | 256.44 | 182053 |
+| joint | native | mixed | 1,523,447,040 | 3,585.38 | 269.49 | 182053 |
+
+First and Mixed use the original and shuffled orders. Both requires success in both. Compare the server with the native runner on each file. Kept and Missed partition the 120B teacher's successes by the native result. Gained and Lost count changes among teacher successes. Changed includes all cases with a different success status. Unaided has 96 pairs in two draws of 48. Individual skills and evidence each have 16 pairs. Games has 24 trials.
+
+| File | Order | Test | Server | Native | Teacher | Kept | Missed | Gained | Lost | Changed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| dual | first | unaided | 50 | 52 | 80 | 48 | 32 | 4 | 2 | 6 |
+| dual | first | draw 1 | 24 | 27 | 40 | 25 | 15 | 3 | 0 | 3 |
+| dual | first | draw 2 | 26 | 25 | 40 | 23 | 17 | 1 | 2 | 3 |
+| dual | first | balance | 16 | 15 | 16 | 15 | 1 | 0 | 1 | 1 |
+| dual | first | order | 11 | 13 | 15 | 12 | 3 | 3 | 1 | 4 |
+| dual | first | grid | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| dual | first | logic | 0 | 1 | 16 | 1 | 15 | 1 | 0 | 1 |
+| dual | first | riddle | 4 | 4 | 13 | 3 | 10 | 0 | 0 | 0 |
+| dual | first | rule | 3 | 3 | 4 | 1 | 3 | 0 | 0 | 0 |
+| dual | first | evidence | 14 | 14 | 16 | 14 | 2 | 1 | 1 | 2 |
+| dual | first | games | 13 | 13 | 24 | 13 | 11 | 2 | 2 | 4 |
+| dual | mixed | unaided | 50 | 52 | 80 | 48 | 32 | 4 | 2 | 6 |
+| dual | mixed | draw 1 | 26 | 27 | 40 | 25 | 15 | 2 | 1 | 3 |
+| dual | mixed | draw 2 | 24 | 25 | 40 | 23 | 17 | 2 | 1 | 3 |
+| dual | mixed | balance | 16 | 15 | 16 | 15 | 1 | 0 | 1 | 1 |
+| dual | mixed | order | 12 | 13 | 15 | 12 | 3 | 1 | 0 | 1 |
+| dual | mixed | grid | 15 | 16 | 16 | 16 | 0 | 1 | 0 | 1 |
+| dual | mixed | logic | 0 | 1 | 16 | 1 | 15 | 1 | 0 | 1 |
+| dual | mixed | riddle | 4 | 4 | 13 | 3 | 10 | 0 | 0 | 0 |
+| dual | mixed | rule | 3 | 3 | 4 | 1 | 3 | 1 | 1 | 2 |
+| dual | mixed | evidence | 11 | 14 | 16 | 14 | 2 | 3 | 0 | 3 |
+| dual | mixed | games | 12 | 13 | 24 | 13 | 11 | 3 | 2 | 5 |
+| dual | both | unaided | 47 | 52 | 80 | 48 | 32 | 6 | 1 | 7 |
+| dual | both | draw 1 | 23 | 27 | 40 | 25 | 15 | 4 | 0 | 4 |
+| dual | both | draw 2 | 24 | 25 | 40 | 23 | 17 | 2 | 1 | 3 |
+| dual | both | balance | 16 | 15 | 16 | 15 | 1 | 0 | 1 | 1 |
+| dual | both | order | 10 | 13 | 15 | 12 | 3 | 3 | 0 | 3 |
+| dual | both | grid | 15 | 16 | 16 | 16 | 0 | 1 | 0 | 1 |
+| dual | both | logic | 0 | 1 | 16 | 1 | 15 | 1 | 0 | 1 |
+| dual | both | riddle | 4 | 4 | 13 | 3 | 10 | 0 | 0 | 0 |
+| dual | both | rule | 2 | 3 | 4 | 1 | 3 | 1 | 0 | 1 |
+| dual | both | evidence | 11 | 14 | 16 | 14 | 2 | 3 | 0 | 3 |
+| dual | both | games | 9 | 13 | 24 | 13 | 11 | 4 | 0 | 4 |
+| joint | first | unaided | 52 | 52 | 80 | 48 | 32 | 3 | 3 | 6 |
+| joint | first | draw 1 | 27 | 26 | 40 | 24 | 16 | 2 | 3 | 5 |
+| joint | first | draw 2 | 25 | 26 | 40 | 24 | 16 | 1 | 0 | 1 |
+| joint | first | balance | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| joint | first | order | 14 | 12 | 15 | 11 | 4 | 0 | 2 | 2 |
+| joint | first | grid | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| joint | first | logic | 0 | 1 | 16 | 1 | 15 | 1 | 0 | 1 |
+| joint | first | riddle | 3 | 4 | 13 | 3 | 10 | 1 | 0 | 1 |
+| joint | first | rule | 3 | 3 | 4 | 1 | 3 | 1 | 1 | 2 |
+| joint | first | evidence | 13 | 15 | 16 | 15 | 1 | 2 | 0 | 2 |
+| joint | first | games | 11 | 11 | 24 | 11 | 13 | 2 | 2 | 4 |
+| joint | mixed | unaided | 51 | 52 | 80 | 48 | 32 | 5 | 4 | 9 |
+| joint | mixed | draw 1 | 25 | 26 | 40 | 24 | 16 | 3 | 2 | 5 |
+| joint | mixed | draw 2 | 26 | 26 | 40 | 24 | 16 | 2 | 2 | 4 |
+| joint | mixed | balance | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| joint | mixed | order | 11 | 12 | 15 | 11 | 4 | 3 | 2 | 5 |
+| joint | mixed | grid | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| joint | mixed | logic | 1 | 1 | 16 | 1 | 15 | 1 | 1 | 2 |
+| joint | mixed | riddle | 3 | 4 | 13 | 3 | 10 | 1 | 0 | 1 |
+| joint | mixed | rule | 4 | 3 | 4 | 1 | 3 | 0 | 1 | 1 |
+| joint | mixed | evidence | 12 | 15 | 16 | 15 | 1 | 3 | 0 | 3 |
+| joint | mixed | games | 13 | 11 | 24 | 11 | 13 | 3 | 5 | 8 |
+| joint | both | unaided | 47 | 52 | 80 | 48 | 32 | 6 | 1 | 7 |
+| joint | both | draw 1 | 24 | 26 | 40 | 24 | 16 | 3 | 1 | 4 |
+| joint | both | draw 2 | 23 | 26 | 40 | 24 | 16 | 3 | 0 | 3 |
+| joint | both | balance | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| joint | both | order | 10 | 12 | 15 | 11 | 4 | 3 | 1 | 4 |
+| joint | both | grid | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| joint | both | logic | 0 | 1 | 16 | 1 | 15 | 1 | 0 | 1 |
+| joint | both | riddle | 3 | 4 | 13 | 3 | 10 | 1 | 0 | 1 |
+| joint | both | rule | 2 | 3 | 4 | 1 | 3 | 1 | 0 | 1 |
+| joint | both | evidence | 12 | 15 | 16 | 15 | 1 | 3 | 0 | 3 |
+| joint | both | games | 9 | 11 | 24 | 11 | 13 | 4 | 2 | 6 |
+
+Within the native runner compare the selective four-row edit (Joint) against Dual. The same labels now describe the effect of editing. These questions were reused from development.
+
+| Order | Test | Dual | Joint | Teacher | Kept | Missed | Gained | Lost | Changed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| first | unaided | 52 | 52 | 80 | 48 | 32 | 4 | 4 | 8 |
+| first | draw 1 | 27 | 26 | 40 | 24 | 16 | 2 | 3 | 5 |
+| first | draw 2 | 25 | 26 | 40 | 24 | 16 | 2 | 1 | 3 |
+| first | balance | 15 | 16 | 16 | 16 | 0 | 1 | 0 | 1 |
+| first | order | 13 | 12 | 15 | 11 | 4 | 2 | 3 | 5 |
+| first | grid | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| first | logic | 1 | 1 | 16 | 1 | 15 | 1 | 1 | 2 |
+| first | riddle | 4 | 4 | 13 | 3 | 10 | 0 | 0 | 0 |
+| first | rule | 3 | 3 | 4 | 1 | 3 | 0 | 0 | 0 |
+| first | evidence | 14 | 15 | 16 | 15 | 1 | 1 | 0 | 1 |
+| first | games | 13 | 11 | 24 | 11 | 13 | 2 | 4 | 6 |
+| mixed | unaided | 52 | 52 | 80 | 48 | 32 | 4 | 4 | 8 |
+| mixed | draw 1 | 27 | 26 | 40 | 24 | 16 | 2 | 3 | 5 |
+| mixed | draw 2 | 25 | 26 | 40 | 24 | 16 | 2 | 1 | 3 |
+| mixed | balance | 15 | 16 | 16 | 16 | 0 | 1 | 0 | 1 |
+| mixed | order | 13 | 12 | 15 | 11 | 4 | 2 | 3 | 5 |
+| mixed | grid | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| mixed | logic | 1 | 1 | 16 | 1 | 15 | 1 | 1 | 2 |
+| mixed | riddle | 4 | 4 | 13 | 3 | 10 | 0 | 0 | 0 |
+| mixed | rule | 3 | 3 | 4 | 1 | 3 | 0 | 0 | 0 |
+| mixed | evidence | 14 | 15 | 16 | 15 | 1 | 1 | 0 | 1 |
+| mixed | games | 13 | 11 | 24 | 11 | 13 | 2 | 4 | 6 |
+| both | unaided | 52 | 52 | 80 | 48 | 32 | 4 | 4 | 8 |
+| both | draw 1 | 27 | 26 | 40 | 24 | 16 | 2 | 3 | 5 |
+| both | draw 2 | 25 | 26 | 40 | 24 | 16 | 2 | 1 | 3 |
+| both | balance | 15 | 16 | 16 | 16 | 0 | 1 | 0 | 1 |
+| both | order | 13 | 12 | 15 | 11 | 4 | 2 | 3 | 5 |
+| both | grid | 16 | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| both | logic | 1 | 1 | 16 | 1 | 15 | 1 | 1 | 2 |
+| both | riddle | 4 | 4 | 13 | 3 | 10 | 0 | 0 | 0 |
+| both | rule | 3 | 3 | 4 | 1 | 3 | 0 | 0 | 0 |
+| both | evidence | 14 | 15 | 16 | 15 | 1 | 1 | 0 | 1 |
+| both | games | 13 | 11 | 24 | 11 | 13 | 2 | 4 | 6 |
+
+### What transfers to two fresh draws with fixed inference?
+
+We [registered the comparison](ACTIVATIONS.md#does-the-stable-comparison-generalize-to-fresh-questions) before scoring. Each draw has 48 unaided pairs, eight supplied evidence pairs and 12 games. Neither half of a pair earns credit alone. We excluded earlier questions and used new game controls. The task families remain familiar. All six students have fixed weights, a 768-token allowance per turn and a reserved final answer. The 120B teacher controls its own stopping within 768 tokens. No teacher answers go to students. This panel does not test independent search.
+
+All 224 questions and 24 games are locked. The teacher comparison is pending.
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
