@@ -30,6 +30,8 @@ def paired(questions, outputs):
         result.append(
             {
                 "right": sum(hits),
+                "solved": {i for i, hit in enumerate(hits) if hit},
+                "finished": finished,
                 "wrong": sum(finished) - sum(hits),
                 "timeout": len(hits) - sum(finished),
                 "flips": alias.audit.solved(
@@ -54,6 +56,7 @@ def report():
     teacher = d.checked(d.TEACHER)
     gold = paired(panel, teacher)
     lines = []
+    formats = []
     costs = []
 
     def add(label, results, baseline):
@@ -63,6 +66,30 @@ def report():
             students = baseline[j]["answers"]
             changed = sum(
                 x != y for x, y in zip(students, current["answers"], strict=True)
+            )
+            legal = sum(
+                done and answer in d.s.a.parse(question[1])[0]
+                for question, answer, done in zip(
+                    panel[j::2], current["answers"], current["finished"], strict=True
+                )
+            )
+            right = current["solved"]
+            if len(right) > legal:
+                raise ValueError("Correct answer outside options")
+            formats.append(
+                row(
+                    label,
+                    alias.LABELS[j],
+                    legal,
+                    len(right),
+                    legal - len(right),
+                    sum(current["finished"]) - legal,
+                    current["timeout"],
+                    len(right - baseline[j]["solved"]),
+                    len(baseline[j]["solved"] - right),
+                    len(reference["solved"] & right),
+                    len(reference["solved"] - right),
+                )
             )
             lines.append(
                 row(
@@ -130,10 +157,85 @@ def report():
         "|---|---|" + "---:|" * 12,
         *lines,
         "",
+        "A listed answer is one of the four options after trimming outside whitespace. Invalid includes any other finished reply, including an empty string. The first four outcome categories after Listed partition all 68 questions. Here gains and losses count individual answers against the unedited model at the same width. Teacher kept and missed count individual teacher successes.",
+        "",
+        "| File | Form | Listed | Correct | Wrong option | Invalid | Unfinished | Gained | Lost | Teacher kept | Teacher missed |",
+        "|---|---|" + "---:|" * 9,
+        *formats,
+        "",
         "Parameters and bytes include the active adapter. The server reports the sum of model, compute, cache and adapter buffers. Elapsed time covers batched generation across both presentations. These figures exclude startup and do not estimate single-request latency.",
         "",
         "| File | Parameters | Bytes | Buffers MiB | Seconds /136 | Mean output tokens |",
         "|---|" + "---:|" * 5,
+        *costs,
+        "",
+    ]
+
+
+def options():
+    import dense_option_replay as p
+
+    if not p.marker(p.ORDER[0]).is_file():
+        return []
+    panel = d.s.checked()
+    gold = paired(panel, d.checked(d.TEACHER))
+    lines = []
+    costs = []
+    for k in p.ORDER:
+        if not p.marker(k).is_file():
+            break
+        native = paired(panel, trial.checked(p.SIZE, k))
+        data = p.checked(k)
+        costs.append(row(k, *[f"{t:.2f}" for t in data["seconds"]]))
+        for j, name in enumerate(alias.LABELS[:2]):
+            qs = panel[j::2]
+            opts = [p.options(text) for _, text, _ in qs]
+            labels = [v.index(z[2]) for v, z in zip(opts, qs, strict=True)]
+            invalid = {
+                i
+                for i, (v, y) in enumerate(zip(opts, native[j]["answers"], strict=True))
+                if y not in v
+            }
+            prior = native[j]["solved"]
+            for field, mode in ((2, "Immediate"), (3, "With work")):
+                values = [z[field][0] for z in data["rows"][j::2]]
+                flags = [v == a for v, a in zip(values, labels, strict=True)]
+                solved = {i for i, b in enumerate(flags) if b}
+                if field == 2:
+                    immediate = solved
+                groups = alias.audit.solved(flags, 4)
+                lines.append(
+                    row(
+                        k,
+                        name,
+                        mode,
+                        len(solved),
+                        len(solved & invalid),
+                        len(solved - prior),
+                        len(prior - solved),
+                        len(solved - immediate),
+                        len(immediate - solved),
+                        len(solved & gold[j]["solved"]),
+                        len(gold[j]["solved"] - solved),
+                        len(groups),
+                        len(groups & gold[j]["complete"]),
+                    )
+                )
+    return [
+        "### Did restricting the final answer recover any teacher wins?",
+        "",
+        "The [format check](ACTIVATIONS.md#did-answer-formatting-hide-successful-reasoning) first replays the compact model’s original answers, lengths and termination states. Immediate ends the work field at the start. With work keeps the model’s earlier work up to its first closing token. Both allow only the four options listed on the original puzzle. They do not supply steps, evidence or a candidate answer.",
+        "",
+        "Rescued counts correct responses where the unrestricted answer did not match any listed option. Gains and losses first compare to unrestricted output. Work gains and losses compare to the immediate constrained response. Teacher kept and missed count individual questions. Groups require four correct answers.",
+        "",
+        "| File | Form | Mode | Right /68 | Rescued | Gain | Loss | Work gain | Work loss | Teacher kept | Teacher missed | Groups /17 | Teacher groups kept |",
+        "|---|---|---|" + "---:|" * 10,
+        *lines,
+        "",
+        "Seconds for all 136 prompts exclude server startup. Replay uses batches. The two constrained branches run serially with prompt caching disabled and include the cost of reading each prefix.",
+        "",
+        "| File | Replay seconds | Immediate seconds | With work seconds |",
+        "|---|---:|---:|---:|",
         *costs,
         "",
     ]

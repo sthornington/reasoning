@@ -5,6 +5,7 @@ from collections import Counter
 import dense_alias_report as alias
 import dense_alias_retry as retry
 import dense_atoms_report as atoms
+import dense_bridge_report as bridge
 import dense_count_report as count
 import dense_deduction_report as deduction
 import dense_five_report as five
@@ -394,4 +395,6 @@ def report():
         *five.calibration(),
         *rank_check.report(),
         *five.report(),
+        *bridge.report(),
+        *whole.options(),
     ]

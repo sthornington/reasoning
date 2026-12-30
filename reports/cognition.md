@@ -35570,12 +35570,31 @@ Wrong counts finished incorrect answers, including formatting errors. Flip and s
 | 120B | Names | 56 | 0 | 12 | 12 | 12 | 8 | 8 | 0 | 0 | 0 | 0 | 44328 |
 | wide plain | Letters | 16 | 52 | 0 | 1 | 4 | 0 | 0 | 8 | 0 | 0 | 0 | 50728 |
 | wide plain | Names | 17 | 51 | 0 | 1 | 6 | 0 | 0 | 8 | 0 | 0 | 0 | 50741 |
+| wide outcome | Letters | 16 | 52 | 0 | 1 | 5 | 0 | 0 | 8 | 0 | 0 | 9 | 50728 |
+| wide outcome | Names | 18 | 50 | 0 | 1 | 5 | 0 | 0 | 8 | 0 | 0 | 13 | 50743 |
+| compact plain | Letters | 7 | 61 | 0 | 0 | 1 | 0 | 0 | 8 | 0 | 0 | 0 | 7811 |
+| compact plain | Names | 1 | 67 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 9350 |
+
+A listed answer is one of the four options after trimming outside whitespace. Invalid includes any other finished reply, including an empty string. The first four outcome categories after Listed partition all 68 questions. Here gains and losses count individual answers against the unedited model at the same width. Teacher kept and missed count individual teacher successes.
+
+| File | Form | Listed | Correct | Wrong option | Invalid | Unfinished | Gained | Lost | Teacher kept | Teacher missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | Letters | 43 | 43 | 0 | 0 | 25 | 0 | 0 | 43 | 0 |
+| 120B | Names | 56 | 56 | 0 | 0 | 12 | 0 | 0 | 56 | 0 |
+| wide plain | Letters | 68 | 16 | 52 | 0 | 0 | 0 | 0 | 10 | 33 |
+| wide plain | Names | 68 | 17 | 51 | 0 | 0 | 0 | 0 | 14 | 42 |
+| wide outcome | Letters | 68 | 16 | 52 | 0 | 0 | 2 | 2 | 10 | 33 |
+| wide outcome | Names | 68 | 18 | 50 | 0 | 0 | 2 | 1 | 15 | 41 |
+| compact plain | Letters | 26 | 7 | 19 | 42 | 0 | 0 | 0 | 7 | 36 |
+| compact plain | Names | 3 | 1 | 2 | 65 | 0 | 0 | 0 | 0 | 56 |
 
 Parameters and bytes include the active adapter. The server reports the sum of model, compute, cache and adapter buffers. Elapsed time covers batched generation across both presentations. These figures exclude startup and do not estimate single-request latency.
 
 | File | Parameters | Bytes | Buffers MiB | Seconds /136 | Mean output tokens |
 |---|---:|---:|---:|---:|---:|
 | wide plain | 3,244,981,248 | 1,521,970,080 | 3,368.86 | 141.01 | 746.1 |
+| wide outcome | 3,244,992,768 | 1,521,993,440 | 3,368.88 | 141.49 | 746.1 |
+| compact plain | 2,324,855,808 | 1,381,653,536 | 3,225.97 | 125.26 | 126.2 |
 
 ### Does a closer fit to the controller teach the student to count?
 
@@ -35672,6 +35691,81 @@ Tokens per puzzle counts every decision separately before reuse. Calls and total
 | prior | 0 | 443.4 | 439 | 41392 | 11.33 |
 | shuffled | 92,480 | 443.4 | 461 | 42580 | 11.83 |
 | reopen | 0 | 443.4 | 443 | 41608 | 11.49 |
+
+### Can separate edits recover the smaller model’s lost steps?
+
+The [two-operation test](ACTIVATIONS.md#can-the-smaller-student-inherit-two-operations-from-the-larger-one) uses the same 1.38 GB base throughout. The 1.52 GB student supplied discovery scores for 315 judgment prompts and 16 count lists. Original uses the compact truth edit learned from final answers. Pad represents that same edit in the larger adapter layout. All padded files add 49,152 parameters and 98,624 bytes to the base.
+
+Count and truth add separate score corrections to pad. Both combines them. Mean uses pad with one fixed adjustment per output score at decision time. Shuffle permutes the source scores within each operation before fitting. Reopen restores original. Estimates use captured activations. Loaded counts agreement with the source after reloading. Repeat and the other four categories use the answers from the counting task. Transfer totals the 144 prompts outside calibration. Gains and losses compare with pad. The last columns count changed decisions on 770 distinct evaluation judgment prompts and 160 count prompts against pad.
+
+| File | Est. truth /315 | Loaded /315 | Est. count /16 | Loaded /16 | Repeat /16 | Phrasing /16 | NO /16 | Blue /16 | Length /96 | Transfer /144 | Gain | Loss | Truth changed | Count changed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | — | 315 | — | 9 | 9 | 5 | 2 | 11 | 41 | 59 | 0 | 0 | 0 | 0 |
+| pad | 315 | 315 | 9 | 9 | 9 | 5 | 2 | 11 | 41 | 59 | 0 | 0 | 0 | 0 |
+| count | 315 | 315 | 16 | 16 | 16 | 5 | 3 | 8 | 44 | 60 | 6 | 5 | 2 | 32 |
+| truth | 315 | 315 | 9 | 9 | 9 | 5 | 2 | 11 | 41 | 59 | 0 | 0 | 98 | 0 |
+| both | 315 | 315 | 16 | 16 | 16 | 5 | 3 | 8 | 44 | 60 | 6 | 5 | 98 | 32 |
+| mean | — | 314 | — | 9 | 9 | 13 | 6 | 13 | 28 | 60 | 22 | 21 | 34 | 91 |
+| shuffle | 155 | 155 | 5 | 5 | 5 | 8 | 6 | 5 | 34 | 53 | 16 | 22 | 471 | 67 |
+| reopen | — | 315 | — | 9 | 9 | 5 | 2 | 11 | 41 | 59 | 0 | 0 | 0 | 0 |
+
+Each group requires four answers. Verified requires every step and answer. Counts compares against each model’s own truth judgments. Kept and missed track the teacher’s eight complete groups per form, or the six in both forms for fixed letters. Last counts kept groups where every step was right. These structures motivated the repair and are diagnostic.
+
+| File | Form | Truth /1088 | Counts /272 | Right /68 | Groups /17 | Verified | Kept | Missed | Verified kept |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | Letters | 910 | 118 | 35 | 3 | 0 | 0 | 8 | 0 |
+| original | Names | 710 | 58 | 23 | 0 | 0 | 0 | 8 | 0 |
+| original | Fixed | 892 | 128 | 34 | 2 | 0 | 0 | 6 | 0 |
+| pad | Letters | 910 | 118 | 35 | 3 | 0 | 0 | 8 | 0 |
+| pad | Names | 710 | 58 | 23 | 0 | 0 | 0 | 8 | 0 |
+| pad | Fixed | 892 | 128 | 34 | 2 | 0 | 0 | 6 | 0 |
+| count | Letters | 914 | 272 | 36 | 4 | 2 | 2 | 6 | 1 |
+| count | Names | 710 | 272 | 19 | 1 | 0 | 0 | 8 | 0 |
+| count | Fixed | 890 | 272 | 27 | 1 | 1 | 0 | 6 | 0 |
+| truth | Letters | 978 | 124 | 34 | 1 | 0 | 0 | 8 | 0 |
+| truth | Names | 804 | 104 | 20 | 0 | 0 | 0 | 8 | 0 |
+| truth | Fixed | 994 | 132 | 30 | 2 | 0 | 0 | 6 | 0 |
+| both | Letters | 978 | 272 | 41 | 5 | 5 | 3 | 5 | 3 |
+| both | Names | 804 | 272 | 30 | 2 | 0 | 1 | 7 | 0 |
+| both | Fixed | 994 | 272 | 41 | 5 | 4 | 0 | 6 | 0 |
+| mean | Letters | 958 | 98 | 23 | 0 | 0 | 0 | 8 | 0 |
+| mean | Names | 752 | 46 | 15 | 0 | 0 | 0 | 8 | 0 |
+| mean | Fixed | 952 | 102 | 24 | 0 | 0 | 0 | 6 | 0 |
+| shuffle | Letters | 546 | 62 | 20 | 0 | 0 | 0 | 8 | 0 |
+| shuffle | Names | 524 | 92 | 14 | 0 | 0 | 0 | 8 | 0 |
+| shuffle | Fixed | 492 | 110 | 20 | 0 | 0 | 0 | 6 | 0 |
+| reopen | Letters | 910 | 118 | 35 | 3 | 0 | 0 | 8 | 0 |
+| reopen | Names | 710 | 58 | 23 | 0 | 0 | 0 | 8 | 0 |
+| reopen | Fixed | 892 | 128 | 34 | 2 | 0 | 0 | 6 | 0 |
+
+Each row covers 68 questions. All judgments requires all 16 truth decisions to agree with the puzzle. All counts requires correct totals of the model’s own votes for each candidate. None, one and several count the options whose predicted total matches the request. Choice errors count a failure to pick a match when at least one exists.
+
+| File | Form | All judgments | All counts | None | One | Several | Choice errors |
+|---|---|---:|---:|---:|---:|---:|---:|
+| original | Letters | 12 | 4 | 20 | 18 | 30 | 0 |
+| original | Names | 0 | 0 | 27 | 15 | 26 | 0 |
+| original | Fixed | 4 | 0 | 21 | 12 | 35 | 0 |
+| pad | Letters | 12 | 4 | 20 | 18 | 30 | 0 |
+| pad | Names | 0 | 0 | 27 | 15 | 26 | 0 |
+| pad | Fixed | 4 | 0 | 21 | 12 | 35 | 0 |
+| count | Letters | 12 | 68 | 21 | 32 | 15 | 0 |
+| count | Names | 0 | 68 | 37 | 23 | 8 | 0 |
+| count | Fixed | 4 | 68 | 18 | 25 | 25 | 0 |
+| truth | Letters | 20 | 0 | 20 | 20 | 28 | 0 |
+| truth | Names | 0 | 0 | 23 | 14 | 31 | 0 |
+| truth | Fixed | 20 | 2 | 19 | 18 | 31 | 0 |
+| both | Letters | 20 | 68 | 12 | 41 | 15 | 0 |
+| both | Names | 0 | 68 | 33 | 20 | 15 | 0 |
+| both | Fixed | 20 | 68 | 12 | 41 | 15 | 0 |
+| mean | Letters | 18 | 0 | 25 | 8 | 35 | 0 |
+| mean | Names | 0 | 0 | 26 | 18 | 24 | 0 |
+| mean | Fixed | 16 | 0 | 24 | 8 | 36 | 0 |
+| shuffle | Letters | 0 | 0 | 19 | 27 | 22 | 0 |
+| shuffle | Names | 0 | 6 | 26 | 16 | 26 | 0 |
+| shuffle | Fixed | 0 | 6 | 20 | 24 | 24 | 0 |
+| reopen | Letters | 12 | 4 | 20 | 18 | 30 | 0 |
+| reopen | Names | 0 | 0 | 27 | 15 | 26 | 0 |
+| reopen | Fixed | 4 | 0 | 21 | 12 | 35 | 0 |
 
 ### Did the tied rows improve independent decisions?
 

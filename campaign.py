@@ -442,6 +442,8 @@ def sequence_jobs():
                             import dense_atoms_trial
                             import dense_bias
                             import dense_blind
+                            import dense_bridge
+                            import dense_bridge_trial
                             import dense_count
                             import dense_count_fit
                             import dense_count_tools
@@ -457,6 +459,7 @@ def sequence_jobs():
                             import dense_map
                             import dense_margin
                             import dense_narrow_trial
+                            import dense_option_replay
                             import dense_output_path
                             import dense_output_trial
                             import dense_path_metrics
@@ -516,8 +519,12 @@ def sequence_jobs():
                             yield dense_five_report.probe_job()
                             whole_jobs = tuple(dense_whole.jobs())
                             yield from whole_jobs[:1]
-                            yield from whole_jobs[4:6]
+                            yield dense_bridge.job()
+                            yield from whole_jobs[4:5]
+                            yield from dense_bridge_trial.jobs()
+                            yield from whole_jobs[5:6]
                             yield dense_alias_retry.job()
+                            yield from dense_option_replay.jobs()
                             yield from whole_jobs[1:4]
                             yield from whole_jobs[6:]
                             yield from dense_flow.follow()
