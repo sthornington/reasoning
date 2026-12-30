@@ -565,6 +565,7 @@ def sequence_jobs():
                             import dense_route_fit
                             import dense_route_native
                             import dense_route_trial
+                            import dense_rule_deadline
                             import dense_scale_export
                             import dense_scale_train
                             import dense_scale_trial
@@ -920,6 +921,7 @@ def sequence_jobs():
                                     rule_openings = list(dense_opening_rule.jobs())
                                     yield from rule_openings[:2]
                                     yield from starts[1:3]
+                                    yield dense_rule_deadline.job()
                                     yield from rule_openings[2:]
                                     yield from dense_opening_length.jobs()
                                     yield from starts[3:]

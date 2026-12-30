@@ -10872,6 +10872,22 @@ Across the three positions on all 64 problems, neither the originals nor the edi
 
 Choosing the block that most strongly shifted the probability of stopping would have picked the more damaging edit in both directions. Compared with block 22, exchanging block 25 changed the total number of voluntary stops by just one in each model. Dual also lost both complete negation pairs. The next question is whether the first token still affects success when we hold the amount of work fixed.
 
+### Can we edit the opening without changing later choices?
+
+We changed the input rows of the existing rank-four adapters at 16 blocks. Both files have the original parameter count and size. One edit protects activation directions measured during work, at the answer boundary and on tools. A control omits protection. The largest mismatch in the size of the weight changes across blocks was 0.016%.
+
+**Neither file chose the targeted opening on any of the 96 fitting prompts, 128 other deductions or 224 fresh rule questions in the reconstructed model.** On the fresh rules the protected edit raised the target's mean log odds by 5.24. Applying it only at the last prompt position gave 5.16 and applying it only earlier gave 0.07. This locates the effect of our edit. It does not show that the model would choose the desired token.
+
+There was a measurable difference in side effects on 192 separate histories. Protection changed the leading token once, on a tool history. The matched control changed six tool choices and six choices midway through work. It also produced a larger shift toward the target at the opening, so this comparison does not establish the cost at equal effectiveness. The [intervention results](reports/cognition.md#can-a-same-size-edit-change-just-the-start-of-work) separate these next-token measurements from independent generation.
+
+### How often did the teacher finish the new rule problems?
+
+The 120B teacher answered **154 of 224** new questions correctly. It ran out of tokens on 65 and finished five more without returning one of the allowed names. Every time it returned an allowed name, that name was correct. A missing answer still counts as a failure.
+
+Each group asks four questions. Changing the requested number of true statements must change the correct name. Reversing every statement and the requested number together must preserve the correct name. The teacher solved both sides of 59 of 112 required changes and 54 of 112 equivalent pairs. It solved 15 of 56 complete groups.
+
+The teacher generated 158,188 tokens in 1,384 seconds. Both students and teacher have a limit of 768 per question. The students reserve space for an answer. We kept the [original comparison](reports/cognition.md#does-changing-one-rule-token-change-the-answer) and added a [separate teacher run](reports/cognition.md#what-if-the-teacher-also-reserves-time-for-its-answer) using the same timing rule as the students.
+
 ### Did the same opening restore other skills?
 
 **Partly.** We used the identical first token on every problem and at every game turn. The [broader comparison](reports/cognition.md#what-did-the-short-deduction-training-change-outside-the-lesson) used the same Self weights and the same two draws as before. All generated paths, answers and game records repeated after shuffling.

@@ -44950,7 +44950,18 @@ A group has four problems. With the same clues, ask which of four people would m
 
 Half the groups have truth counts of one, two, two and three. The remaining groups have four distinct counts. In those groups compare asking for three when three is the highest possible count with asking for three after reversing all clues when someone else makes four statements true. The names and clues also differ between those conditions, which limits causal interpretation. Each position supplies the correct answer equally often.
 
-The independent 120B test is pending.
+The teacher controlled its own stopping within 768 tokens. It used 158,188 tokens in 1,384.22 seconds. Students use the same budget and reserve a final answer. A disagreement in the work path or stopping point between orders disqualifies a student answer.
+
+| Model | Groups /56 | Count pairs /112 | Equivalent pairs /112 | One /112 | Three /112 | Three highest /28 | Four possible /28 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 15 | 59 | 54 | 75 | 79 | 19 | 21 |
+
+For each class of 112 questions, Missing includes noncandidate, unfinished and unstable responses. Same gives the number of times the same name was chosen on both questions among pairs of legal answers. High gives the fraction of legal choices that maximize the truth count among problems where the target differs from that maximum. The equivalent pairs have the same correct name. The count pairs require a change of name.
+
+| Model | Class | Missing | Same on count | Same on equivalent | High |
+|---|---|---:|---:|---:|---:|
+| 120B | middle-tie | 37 | 0/27 | 26/26 | 0/36 |
+| 120B | four-distinct | 33 | 0/32 | 28/28 | 0/60 |
 
 ### Does a constant opening transfer to new rules?
 
@@ -44962,7 +44973,43 @@ The transfer test is pending.
 
 The [weight intervention](ACTIVATIONS.md#can-the-existing-weights-learn-when-to-begin-longer-work) targets the better of two fixed starts on earlier deductions. The original deductions are development data. Both edits use just the existing rank-four adapters. Protected avoids activation directions seen at other positions and in tool use. Plain omits that protection. Both leave the output factors unchanged.
 
-The scale comparison is pending.
+Self chose the target on 0 of 96 fitting prompts. With protection the four scales gave 0, 0, 0, 0 target choices respectively. The frozen scale was 0.5. The largest relative difference in effective change length between the two edits over the 16 blocks was 0.016% after rounding.
+
+| Fit | Target /96 | Effective weight change |
+|---|---:|---:|
+| protected | 0 | 0.43519 |
+| plain | 0 | 0.43520 |
+
+These measurements use the reconstructed model. All applies the edit everywhere. Final applies it only at the measured position. History applies it only earlier. The target is the fixed alternate opening. Changes count any change of top choice, including changes between two other tokens. Shift is the mean change in target log odds. The last three panels measure side effects.
+
+| Panel | Edit | Positions | Cases | Before | After | Gained | Lost | Changes | Shift |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| deductions | protected | all | 128 | 0 | 0 | 0 | 0 | 21 | +5.159 |
+| deductions | protected | final | 128 | 0 | 0 | 0 | 0 | 23 | +5.087 |
+| deductions | protected | history | 128 | 0 | 0 | 0 | 0 | 2 | +0.050 |
+| deductions | plain | all | 128 | 0 | 0 | 0 | 0 | 101 | +6.168 |
+| deductions | plain | final | 128 | 0 | 0 | 0 | 0 | 96 | +6.193 |
+| deductions | plain | history | 128 | 0 | 0 | 0 | 0 | 2 | -0.019 |
+| rules | protected | all | 224 | 0 | 0 | 0 | 0 | 87 | +5.242 |
+| rules | protected | final | 224 | 0 | 0 | 0 | 0 | 86 | +5.162 |
+| rules | protected | history | 224 | 0 | 0 | 0 | 0 | 4 | +0.065 |
+| rules | plain | all | 224 | 0 | 0 | 0 | 0 | 208 | +6.229 |
+| rules | plain | final | 224 | 0 | 0 | 0 | 0 | 208 | +6.222 |
+| rules | plain | history | 224 | 0 | 0 | 0 | 0 | 6 | -0.001 |
+| middle | protected | all | 64 | 0 | 0 | 0 | 0 | 0 | +0.007 |
+| middle | plain | all | 64 | 0 | 0 | 0 | 0 | 6 | +1.932 |
+| end | protected | all | 64 | 0 | 0 | 0 | 0 | 0 | -0.140 |
+| end | plain | all | 64 | 0 | 0 | 0 | 0 | 0 | +1.334 |
+| tools | protected | all | 64 | 0 | 0 | 0 | 0 | 1 | -0.016 |
+| tools | plain | all | 64 | 0 | 0 | 0 | 0 | 6 | +2.421 |
+
+The native measurements are pending.
+
+### What if the teacher also reserves time for its answer?
+
+On 224 questions the teacher had 154 correct names, 0 incorrect names from the offered list, 5 other completed replies and 65 unfinished replies. The [timing control](ACTIVATIONS.md#how-much-does-reserving-a-final-answer-change-the-teacher-comparison) gives the same teacher the student rule of 741 work positions, a three-token boundary and 24 final positions when it has yet to finish work. The original comparison remains in force.
+
+The matched teacher comparison is pending.
 
 ### Can we choose compact attention weights from their effect on the final prediction?
 

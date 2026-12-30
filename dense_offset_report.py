@@ -30,6 +30,7 @@ import dense_partial_span_report as span
 import dense_path_vote as path_vote
 import dense_quiet_report as quiet
 import dense_request_order_report as request_order
+import dense_rule_deadline_report as deadline
 import dense_scale_pairs as pairs
 import dense_shield13_report as shield
 import dense_start_report as start_write
@@ -659,5 +660,6 @@ def report(teachers):
         *rule_target.report(),
         *opening_rule.report(),
         *start_write.report(),
+        *deadline.report(),
         *factor.report(),
     ]
