@@ -38272,6 +38272,70 @@ The 512 fitting histories are separate from the 256 checks. Initial is the fract
 
 The prediction that protection would reduce the later changes relative to Plain in both layouts passed.
 
+### Did the exported weights correct the full computation?
+
+These files run independently. Block2 refits only that block with the context objective. Donor disables its repair. Reopen restores the original last-position fit. Both controls reproduced their complete traces on all 480 prompts. The reference and denominators are the same as in the position intervention.
+
+| Layout | Fit | Set | Attention | Final levels | Final changes |
+|---|---|---|---:|---:|---:|
+| local-fit | context | check | 0.02614 | 0.28785 | 1.05229 |
+| local-fit | context | reasoning | 0.01680 | 0.29624 | 1.75319 |
+| local-fit | zero | check | 0.02990 | 0.28620 | 1.08747 |
+| local-fit | zero | reasoning | 0.02032 | 0.25746 | 1.79253 |
+| local-fit | block2 | check | 0.02805 | 0.29781 | 1.09481 |
+| local-fit | block2 | reasoning | 0.01890 | 0.31130 | 1.79848 |
+| local-fit | donor | check | 0.04765 | 0.27658 | 1.06313 |
+| local-fit | donor | reasoning | 0.03545 | 0.26691 | 1.84898 |
+| local-fit | reopen | check | 0.15610 | 0.94355 | 1.21356 |
+| local-fit | reopen | reasoning | 0.09378 | 1.03506 | 1.63030 |
+| conditional-fit | context | check | 0.02526 | 0.29033 | 1.04710 |
+| conditional-fit | context | reasoning | 0.01564 | 0.32461 | 1.89844 |
+| conditional-fit | zero | check | 0.02963 | 0.28428 | 1.12360 |
+| conditional-fit | zero | reasoning | 0.01903 | 0.28955 | 1.79741 |
+| conditional-fit | block2 | check | 0.02798 | 0.30271 | 1.10075 |
+| conditional-fit | block2 | reasoning | 0.01759 | 0.33683 | 1.82071 |
+| conditional-fit | donor | check | 0.05093 | 0.27709 | 1.08010 |
+| conditional-fit | donor | reasoning | 0.03171 | 0.29182 | 1.76205 |
+| conditional-fit | reopen | check | 0.17088 | 0.85805 | 1.22618 |
+| conditional-fit | reopen | reasoning | 0.09869 | 0.97996 | 1.70193 |
+
+The test requiring context to reduce both final errors against both zero and reopen in every comparison failed.
+
+### Could the new files finish searches?
+
+The parent completed 136 searches and 41 readings. The 120B teacher completed 188 and 48. Students have 24 tokens per action and the teacher has up to 768. Gained and lost compare with the parent. Missed and extra compare with the teacher. All models use the same local catalogs.
+
+| Layout | Fit | Search /192 | Gained | Lost | Missed | Extra | Reading /48 | Gained | Lost | Missed | Extra |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| local-fit | context | 17 | 1 | 120 | 171 | 0 | 20 | 2 | 23 | 28 | 0 |
+| local-fit | zero | 18 | 2 | 120 | 170 | 0 | 24 | 2 | 19 | 24 | 0 |
+
+The files include the adapter. Runtime buffers are allocations. Seconds sum generation calls over the two catalogs in a single run.
+
+| Layout | Fit | Parameters | Bytes | Buffers MiB | Seconds |
+|---|---|---:|---:|---:|---:|
+| local-fit | context | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 16.18 |
+| local-fit | zero | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 19.35 |
+
+### Did the compact inputs help preserve paired differences?
+
+The [predictive fits](ACTIVATIONS.md#can-the-surviving-channels-predict-what-is-missing-on-their-own-inputs) target the same missing contribution at the same positions in 512 histories. Wide uses the surviving channels as measured in the wider parent. Live takes them from the compact file running without any repairs. Levels also uses compact inputs and omits the paired differences from fitting. Each method fits both matrices for 28 directions inside a seeded 224-dimensional input subspace using ridge regression. The original four tool factors stay fixed.
+
+Branch compares the predicted missing contribution with the actual deleted contribution on the same 256 compact histories, divided by wider branch energy and averaged over layers. These estimates use decoded weights and native inputs at the last position. Check and Reasoning use the final residual in an independent run of each complete file on those histories and the separate 224 prompts. Changes compare differences within pairs. Lower is better.
+
+| Layout | Fit | Branch | Changes | Check | Changes | Reasoning | Changes |
+|---|---|---:|---:|---:|---:|---:|---:|
+| local | unrepaired | — | — | — | — | — | — |
+| local | wide | 0.05246 | 0.16772 | — | — | — | — |
+| local | live | 0.03933 | 0.15201 | — | — | — | — |
+| local | levels | 0.03195 | 0.19157 | — | — | — | — |
+| local | reopen | — | — | — | — | — | — |
+| conditional | unrepaired | — | — | — | — | — | — |
+| conditional | wide | 0.05177 | 0.16719 | — | — | — | — |
+| conditional | live | 0.03902 | 0.15072 | — | — | — | — |
+| conditional | levels | 0.03153 | 0.19250 | — | — | — | — |
+| conditional | reopen | — | — | — | — | — | — |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

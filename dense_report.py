@@ -42,6 +42,7 @@ import dense_signal as signal
 import dense_stage_report as stage
 import dense_super_report as super_report
 import dense_super_tools as super_tools
+import dense_survivor_report as survivors
 import dense_thought_free_report as thought_free
 import dense_thought_report as thought
 import dense_thought_transfer_report as thought_transfer
@@ -449,4 +450,5 @@ def report():
         *recover.report(teacher),
         *recover.intervention(),
         *positions.report(teacher),
+        *survivors.report(teacher),
     ]

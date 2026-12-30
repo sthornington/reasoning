@@ -508,6 +508,9 @@ def sequence_jobs():
                             import dense_super
                             import dense_super_fit
                             import dense_super_tools
+                            import dense_survivor_capture
+                            import dense_survivor_fit
+                            import dense_survivor_trial
                             import dense_thought_free
                             import dense_thought_target
                             import dense_thought_trial
@@ -625,14 +628,19 @@ def sequence_jobs():
                             yield dense_initial_fit.job()
                             yield from dense_position_trial.jobs("residual")
                             yield dense_position_metrics.job("refit")
+                            yield from dense_survivor_capture.jobs()
+                            yield dense_survivor_fit.job()
                             yield from dense_position_trial.jobs("tools")
                             yield from dense_position_trial.jobs("residual", first=True)
                             yield dense_initial_metrics.job()
                             yield from dense_position_trial.jobs("tools", first=True)
+                            yield from dense_survivor_trial.jobs("residual")
+                            yield from dense_survivor_trial.jobs("tools")
                             yield from dense_additive_transfer.jobs()
                             yield from dense_recover_trial.jobs("reason")
                             yield from dense_position_trial.jobs("reason")
                             yield from dense_position_trial.jobs("reason", first=True)
+                            yield from dense_survivor_trial.jobs("reason")
                             yield dense_reply_audit.job(dense_thought_free.WIDE)
                             yield from answer_conditions[2:]
                             yield from separate[:4]

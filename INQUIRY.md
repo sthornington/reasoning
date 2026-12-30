@@ -10049,6 +10049,33 @@ The first token alone brought final error against the wider parent down from 1.0
 
 **We can isolate this response with a small weight edit.** All 768 calibration histories started with the same token. We measured the inputs to the repair in the two smaller models, used 512 histories to find the initial direction and reserved 256 for the check. [One subtraction from the input weights](reports/cognition.md#can-the-weights-distinguish-the-first-token) almost completely canceled the repair at that first token. Protecting later positions during the fit reduced the squared disturbance there by factors of 75 and 53 compared with directly subtracting the initial direction. A random edit of the same norm left the initial response nearly unchanged. The files are the same size. These measurements hold the inputs to the repair fixed.
 
+### Did fitting more positions preserve the differences that matter?
+
+**The answer depended on which prompts we measured.** On the 256 check histories the context fit reduced final error on differences within pairs in both layouts. On the separate 224 reasoning prompts it made both worse. We ran each [exported model](reports/cognition.md#did-the-exported-weights-correct-the-full-computation) without supplying hidden states.
+
+| Layout | Positions used for fitting | Check changes | Reasoning changes | Reasoning levels |
+|---|---|---:|---:|---:|
+| Local | Last only | 1.214 | 1.630 | 1.035 |
+| Local | Earlier and last | 1.052 | 1.753 | 0.296 |
+| Local | Damp earlier repair | 1.087 | 1.793 | 0.257 |
+| Conditional | Last only | 1.226 | 1.702 | 0.980 |
+| Conditional | Earlier and last | 1.047 | 1.898 | 0.325 |
+| Conditional | Damp earlier repair | 1.124 | 1.797 | 0.290 |
+
+Lower is better. The damped control used the same extra positions with a target of zero. It beat the context fit on reasoning levels in both layouts. The [next comparison](ACTIVATIONS.md#can-the-surviving-channels-predict-what-is-missing-on-their-own-inputs) asks whether the repair needs to learn from the compact model’s own inputs.
+
+### Does it matter where we measure the surviving channels?
+
+**Yes for the isolated prediction.** We asked the same 28 directions per layer to predict what the deleted channels had contributed to the wider model. The [three fits](reports/cognition.md#did-the-compact-inputs-help-preserve-paired-differences) differ in where we measured the remaining channels during fitting and whether we weighted the differences between matched inputs. All were checked on the same compact activations from 256 histories outside fitting.
+
+| Inputs used for fitting | Local levels | Local changes | Conditional levels | Conditional changes |
+|---|---:|---:|---:|---:|
+| Wider model with pairs | 0.0525 | 0.1677 | 0.0518 | 0.1672 |
+| Compact model with pairs | 0.0393 | 0.1520 | 0.0390 | 0.1507 |
+| Compact model without pairs | 0.0320 | 0.1916 | 0.0315 | 0.1925 |
+
+Fitting on the compact model with paired changes lowered the corresponding error by 9–10% relative to fitting on the wider model. Leaving the paired changes out improved level error but hurt sensitivity to changes on both layouts. These tests feed each layer the inputs measured before any repairs. A running model must cope with all preceding edits.
+
 ### Could the teacher-guided logic edit move the answers far enough?
 
 **Only two of 48 missed changing pairs were within reach of the measured score movement.** We used 12 four-question groups the 120B teacher solved completely to identify 128 channels in layer 23. The same letter change matters under one rule and leaves the holder unchanged under another. This test requires an immediate letter and a stop from the student. The teacher had time to deliberate.
