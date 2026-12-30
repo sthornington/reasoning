@@ -5,6 +5,7 @@ from statistics import mean
 import dense_fresh_report as fresh
 import dense_parallel_report as parallel
 import dense_request_order_report as earlier
+import dense_system_check as audit
 import dense_system_trial as t
 from followups import row
 from width_study import read
@@ -60,6 +61,61 @@ def probe():
         "| Layout | Distance difference | Change difference | Both lower | Lower distance | Lower change error |",
         "|---|---:|---:|---|---|---|",
         *verdicts(data),
+        "",
+    ]
+
+
+def influence(info):
+    sensitivity, joint, storage, peaks = [], [], [], []
+    for k, rec in info.items():
+        h, e = rec["ranges"]
+        sensitivity.append(row(k, *(f"{n:+.6f}" for n in (*h, *e)), rec["wins"]))
+        for (x, y), series in zip(audit.PARTS, rec["ratios"], strict=True):
+            for view, (a, z, both) in zip(
+                ("responses", "differences"), series, strict=True
+            ):
+                joint.append(
+                    row(
+                        k,
+                        view,
+                        x,
+                        y,
+                        f"{a:.6f}",
+                        f"{z:.6f}",
+                        f"{both:.6f}",
+                        "yes" if both < min(1, a, z) else "no",
+                    )
+                )
+        for arm in (s.DONOR, *s.PARTS):
+            copied, changed = rec["bytes"][arm]
+            storage.append(row(k, arm, f"{copied:,}", f"{changed:,}"))
+        for arm in (s.KEYS, s.VALUES):
+            errs = rec["relative"][arm]
+            peaks.append(row(k, arm, errs.index(max(errs)), f"{max(errs):.5f}"))
+    return [
+        "The [sensitivity check](ACTIVATIONS.md#does-the-effect-depend-on-a-single-problem-or-source-topic) omits one reasoning pair at all stages or one source topic including both directions of comparison. Each entry is the smallest or largest change in error after transferring the whole prefix across those 36 omissions. Negative values favor the transplant. The last column counts how often both errors fell. The omissions overlap.",
+        "",
+        "| Layout | Low distance change | High distance change | Low change error difference | High change error difference | Both lower /36 |",
+        "|---|---:|---:|---:|---:|---:|",
+        *sensitivity,
+        "",
+        "Predict the joint shift in square roots of probabilities using each measured component alone or their sum. Repeat for differences within matched prompts. Entries are ratios of total squared prediction error to the error of predicting no shift. Zero would be exact. A sum has to beat 1 and both single components. Good prediction of a shift can coexist with worse accuracy.",
+        "",
+        "| Layout | Test | A | B | A alone | B alone | A + B | Sum wins |",
+        "|---|---|---|---|---:|---:|---:|---|",
+        *joint,
+        "",
+        "Count all key and value bytes covered by the intervention, then count individual bytes that differ. Each measured cache includes all the other fields. These counts do not establish any file savings.",
+        "",
+        "| Layout | State | Bytes covered | Bytes changed |",
+        "|---|---|---:|---:|",
+        *storage,
+        "",
+        "Layer zero agreed exactly in every case. For each later layer we summed the squared differences across the three system messages and divided by the corresponding sum of squares for the wider state. The table gives the largest ratio. A large discrepancy by itself does not tell us which layer to edit.",
+        "",
+        "| Layout | Component | Layer | Largest relative squared difference |",
+        "|---|---|---:|---:|",
+        *peaks,
         "",
     ]
 
@@ -163,4 +219,6 @@ def report():
         )
     if d.SCORE.is_file():
         lines.extend(probe())
+    if audit.DONE.is_file():
+        lines.extend(influence(audit.checked()))
     return [*lines, *autonomous()]

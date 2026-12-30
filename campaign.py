@@ -559,6 +559,7 @@ def sequence_jobs():
                             import dense_survivor_fit
                             import dense_survivor_trial
                             import dense_system
+                            import dense_system_check
                             import dense_system_probe
                             import dense_system_trial
                             import dense_thought_free
@@ -836,6 +837,7 @@ def sequence_jobs():
                                     yield from dense_fresh.jobs()
                                     yield from dense_system.jobs()
                                     yield from dense_system_probe.jobs()
+                                    yield dense_system_check.job()
                                     yield from dense_fresh_trial.jobs()
                                     yield from dense_system_trial.jobs()
                                 yield from shield_tools[4 + layout_index::3]
