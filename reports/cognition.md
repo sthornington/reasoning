@@ -37418,6 +37418,11 @@ The [paired comparison](ACTIVATIONS.md#does-the-teacher-supply-a-better-target-a
 | second | logic | 32 | 32 | 32 | 0 | 0 | 0 | 0 | 8 | 118.0 |
 | second | evidence | 32 | 32 | 32 | 0 | 0 | 0 | 0 | 8 | 34.8 |
 | second | lookup | 32 | 16 | 32 | 16 | 0 | 0 | 0 | 8 | 134.4 |
+| fit | all | 128 | 101 | 128 | 27 | 0 | 0 | 0 | 32 | 70.6 |
+| fit | balance | 32 | 21 | 32 | 11 | 0 | 0 | 0 | 8 | 60.7 |
+| fit | logic | 32 | 32 | 32 | 0 | 0 | 0 | 0 | 8 | 64.6 |
+| fit | evidence | 32 | 32 | 32 | 0 | 0 | 0 | 0 | 8 | 36.2 |
+| fit | lookup | 32 | 16 | 32 | 16 | 0 | 0 | 0 | 8 | 121.1 |
 
 Seconds exclude loading. Fit includes both intervention passes, so its timing cannot be compared directly with ordinary generation.
 
@@ -37425,6 +37430,212 @@ Seconds exclude loading. Fit includes both intervention passes, so its timing ca
 |---|---:|---:|---:|---:|
 | first | 128 | 10855 | 0 | 164.26 |
 | second | 128 | 12270 | 0 | 173.90 |
+| fit | 128 | 9042 | 0 | 211.79 |
+
+### Did the eight directions still affect the teacher after deliberation?
+
+These interventions replay training contexts only. Each context ends before the final answer, using the same two-token response prefix. The after condition includes the teacher’s earlier work. Intact is captured with hooks active. Ordinary runs without hooks. Each drop is the decrease in mean score favoring the right answer when the designated change is removed. Drift measures ordinary variation across unmodified comparisons.
+
+| Context | Run | Ordinary | Intact | Removed | Scrambled | Drop | Scrambled drop | Drift |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Before | 1 | 101 | 102 | 94 | 98 | 1.7559 | 0.0352 | 0.0469 |
+| Before | 2 | 101 | 100 | 89 | 102 | 1.7070 | -0.0918 | 0.0469 |
+| After | 1 | 128 | 128 | 128 | 128 | 1.9492 | 0.0625 | 0.0293 |
+| After | 2 | 128 | 128 | 128 | 128 | 1.9570 | 0.1172 | 0.0293 |
+
+The margin is the score for the right answer minus the score for the other answer. A positive margin favors the right answer. Gains and losses compare each modified decision with the intact capture. Both after runs replay the same generated work. They repeat the intervention, with the order reversed in the second run.
+
+| Context | Run | Intervention | Median intact | Median changed | Minimum changed | Gained | Lost |
+|---|---:|---|---:|---:|---:|---:|---:|
+| Before | 1 | Remove eight | 3.000 | 1.000 | -2.000 | 1 | 9 |
+| Before | 1 | Scrambled | 3.000 | 3.000 | -1.500 | 0 | 4 |
+| Before | 2 | Remove eight | 3.000 | 1.000 | -2.000 | 1 | 12 |
+| Before | 2 | Scrambled | 3.000 | 3.000 | -1.500 | 4 | 2 |
+| After | 1 | Remove eight | 9.000 | 7.000 | 4.500 | 0 | 0 |
+| After | 1 | Scrambled | 9.000 | 9.000 | 6.500 | 0 | 0 |
+| After | 2 | Remove eight | 9.125 | 7.000 | 4.500 | 0 | 0 |
+| After | 2 | Scrambled | 9.125 | 9.125 | 6.250 | 0 | 0 |
+
+### Could the student learn from the teacher’s work?
+
+The [matched transfer](ACTIVATIONS.md#can-a-student-use-the-effect-of-deliberation-without-seeing-the-work) retained 32 training groups with four finished replies each (8 balance, 8 logic, 8 evidence, 8 lookup). Before and After use the teacher score immediately and after deliberation. Effect uses the joint change caused by removing the eight directions from block 66. Answers uses the final replies alone. Shuffled moves the delayed effect between groups and changes signs. Protected adds output constraints to Effect after.
+
+Target RMS is the root mean square signal before rescaling to three logits. Fit error is the root mean square difference between the intended and predicted changes after rounding. Guard measures the largest absolute response of the input factor on 512 training histories. These are training measures.
+
+| File | Target RMS | Fit error | Guard | Added parameters | Added bytes | Combined tool bytes |
+|---|---:|---:|---:|---:|---:|---:|
+| before | 3.68106 | 1.2720 | 0.000872 | 6,144 | 12,608 | 1,034,592 |
+| after | 9.62556 | 1.5671 | 0.001428 | 6,144 | 12,608 | 1,034,592 |
+| effect-before | 2.10501 | 1.4667 | 0.001635 | 6,144 | 12,608 | 1,034,592 |
+| effect-after | 1.98333 | 1.8028 | 0.000820 | 6,144 | 12,608 | 1,034,592 |
+| answers | 1.00000 | 1.7040 | 0.000927 | 6,144 | 12,608 | 1,034,592 |
+| shuffled | 1.98333 | 2.2013 | 0.001929 | 6,144 | 12,608 | 1,034,592 |
+| protected | 1.98333 | 1.8028 | 0.000820 | 6,144 | 12,608 | 1,034,592 |
+
+Among 35 additional tool tokens, the largest absolute output coefficient for one unit of the intended YES minus NO change was 0.0567203 in the ordinary direction and 0.0000057 after protection. This excludes final normalization. Actual tool calls are checked separately.
+
+### Which delayed edits kept the teacher’s successes?
+
+The reference on both recent wordings is the teacher’s free reply with up to 768 tokens. Students answer independently by choosing the higher of two scores. The difference includes unequal work allowances and answer formats. Gains and losses compare to the original compact student. Kept and missed count successes of the deliberating teacher. Lost overlap counts successes of both the original student and teacher that this version missed.
+
+| Both wordings | Right /256 | Gained | Lost | Kept | Missed | Lost overlap |
+|---|---:|---:|---:|---:|---:|---:|
+| compact | 140 | 0 | 0 | 140 | 116 | 0 |
+| before | 158 | 26 | 8 | 158 | 98 | 8 |
+| after | 154 | 20 | 6 | 154 | 102 | 6 |
+| effect-before | 158 | 25 | 7 | 158 | 98 | 7 |
+| effect-after | 157 | 23 | 6 | 157 | 99 | 6 |
+| answers | 156 | 23 | 7 | 156 | 100 | 7 |
+| shuffled | 129 | 50 | 61 | 129 | 127 | 61 |
+| protected | 157 | 23 | 6 | 157 | 99 | 6 |
+| reopen | 140 | 0 | 0 | 140 | 116 | 0 |
+
+| First | Family | Right | Gained | Lost | Groups | Kept | Missed | Lost overlap |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 65 | 0 | 0 | 0 | 65 | 63 | 0 |
+| compact | balance | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| compact | logic | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| compact | evidence | 17 | 0 | 0 | 0 | 17 | 15 | 0 |
+| compact | lookup | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| before | all | 67 | 8 | 6 | 0 | 67 | 61 | 6 |
+| before | balance | 15 | 1 | 2 | 0 | 15 | 17 | 2 |
+| before | logic | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| before | evidence | 20 | 7 | 4 | 0 | 20 | 12 | 4 |
+| before | lookup | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| after | all | 69 | 6 | 2 | 0 | 69 | 59 | 2 |
+| after | balance | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| after | logic | 17 | 1 | 0 | 0 | 17 | 15 | 0 |
+| after | evidence | 20 | 5 | 2 | 0 | 20 | 12 | 2 |
+| after | lookup | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| effect-before | all | 68 | 7 | 4 | 0 | 68 | 60 | 4 |
+| effect-before | balance | 15 | 0 | 1 | 0 | 15 | 17 | 1 |
+| effect-before | logic | 17 | 1 | 0 | 0 | 17 | 15 | 0 |
+| effect-before | evidence | 20 | 6 | 3 | 0 | 20 | 12 | 3 |
+| effect-before | lookup | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| effect-after | all | 68 | 5 | 2 | 0 | 68 | 60 | 2 |
+| effect-after | balance | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| effect-after | logic | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| effect-after | evidence | 20 | 5 | 2 | 0 | 20 | 12 | 2 |
+| effect-after | lookup | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| answers | all | 69 | 7 | 3 | 0 | 69 | 59 | 3 |
+| answers | balance | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| answers | logic | 17 | 1 | 0 | 0 | 17 | 15 | 0 |
+| answers | evidence | 20 | 6 | 3 | 0 | 20 | 12 | 3 |
+| answers | lookup | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| shuffled | all | 68 | 38 | 35 | 0 | 68 | 60 | 35 |
+| shuffled | balance | 16 | 16 | 16 | 0 | 16 | 16 | 16 |
+| shuffled | logic | 20 | 6 | 2 | 0 | 20 | 12 | 2 |
+| shuffled | evidence | 16 | 0 | 1 | 0 | 16 | 16 | 1 |
+| shuffled | lookup | 16 | 16 | 16 | 0 | 16 | 16 | 16 |
+| protected | all | 68 | 5 | 2 | 0 | 68 | 60 | 2 |
+| protected | balance | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| protected | logic | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| protected | evidence | 20 | 5 | 2 | 0 | 20 | 12 | 2 |
+| protected | lookup | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| reopen | all | 65 | 0 | 0 | 0 | 65 | 63 | 0 |
+| reopen | balance | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| reopen | logic | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| reopen | evidence | 17 | 0 | 0 | 0 | 17 | 15 | 0 |
+| reopen | lookup | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+
+| Second | Family | Right | Gained | Lost | Groups | Kept | Missed | Lost overlap |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 75 | 0 | 0 | 2 | 75 | 53 | 0 |
+| compact | balance | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| compact | logic | 26 | 0 | 0 | 2 | 26 | 6 | 0 |
+| compact | evidence | 17 | 0 | 0 | 0 | 17 | 15 | 0 |
+| compact | lookup | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| before | all | 91 | 18 | 2 | 11 | 91 | 37 | 2 |
+| before | balance | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| before | logic | 31 | 6 | 1 | 7 | 31 | 1 | 1 |
+| before | evidence | 28 | 12 | 1 | 4 | 28 | 4 | 1 |
+| before | lookup | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| after | all | 85 | 14 | 4 | 8 | 85 | 43 | 4 |
+| after | balance | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| after | logic | 28 | 4 | 2 | 5 | 28 | 4 | 2 |
+| after | evidence | 25 | 10 | 2 | 3 | 25 | 7 | 2 |
+| after | lookup | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| effect-before | all | 90 | 18 | 3 | 11 | 90 | 38 | 3 |
+| effect-before | balance | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| effect-before | logic | 31 | 6 | 1 | 7 | 31 | 1 | 1 |
+| effect-before | evidence | 27 | 12 | 2 | 4 | 27 | 5 | 2 |
+| effect-before | lookup | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| effect-after | all | 89 | 18 | 4 | 8 | 89 | 39 | 4 |
+| effect-after | balance | 18 | 2 | 0 | 0 | 18 | 14 | 0 |
+| effect-after | logic | 29 | 5 | 2 | 5 | 29 | 3 | 2 |
+| effect-after | evidence | 26 | 11 | 2 | 3 | 26 | 6 | 2 |
+| effect-after | lookup | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| answers | all | 87 | 16 | 4 | 8 | 87 | 41 | 4 |
+| answers | balance | 17 | 1 | 0 | 0 | 17 | 15 | 0 |
+| answers | logic | 28 | 4 | 2 | 5 | 28 | 4 | 2 |
+| answers | evidence | 26 | 11 | 2 | 3 | 26 | 6 | 2 |
+| answers | lookup | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| shuffled | all | 61 | 12 | 26 | 0 | 61 | 67 | 26 |
+| shuffled | balance | 14 | 5 | 7 | 0 | 14 | 18 | 7 |
+| shuffled | logic | 16 | 1 | 11 | 0 | 16 | 16 | 11 |
+| shuffled | evidence | 17 | 6 | 6 | 0 | 17 | 15 | 6 |
+| shuffled | lookup | 14 | 0 | 2 | 0 | 14 | 18 | 2 |
+| protected | all | 89 | 18 | 4 | 8 | 89 | 39 | 4 |
+| protected | balance | 18 | 2 | 0 | 0 | 18 | 14 | 0 |
+| protected | logic | 29 | 5 | 2 | 5 | 29 | 3 | 2 |
+| protected | evidence | 26 | 11 | 2 | 3 | 26 | 6 | 2 |
+| protected | lookup | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| reopen | all | 75 | 0 | 0 | 2 | 75 | 53 | 0 |
+| reopen | balance | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+| reopen | logic | 26 | 0 | 0 | 2 | 26 | 6 | 0 |
+| reopen | evidence | 17 | 0 | 0 | 0 | 17 | 15 | 0 |
+| reopen | lookup | 16 | 0 | 0 | 0 | 16 | 16 | 0 |
+
+| File | Earlier first /128 | Earlier second /128 | Irrelevant /64 | Irrelevant flips | Seconds including load for 576 |
+|---|---:|---:|---:|---:|---:|
+| compact | 75 | 57 | 41 | 3 | 9.09 |
+| before | 74 | 77 | 35 | 3 | 9.22 |
+| after | 79 | 76 | 38 | 2 | 9.25 |
+| effect-before | 60 | 78 | 38 | 0 | 9.31 |
+| effect-after | 70 | 76 | 39 | 1 | 9.15 |
+| answers | 77 | 76 | 38 | 2 | 9.19 |
+| shuffled | 54 | 64 | 28 | 4 | 9.34 |
+| protected | 70 | 76 | 39 | 1 | 9.15 |
+| reopen | 75 | 57 | 41 | 3 | 9.09 |
+
+The decision screen required beating Effect before, Answers, Shuffled and the unmodified student on both recent wordings with no loss of shared teacher wins. Neither candidate passed the decision screen. All original scores replayed after removal.
+
+Exploratory paired differences below subtract the second condition from the first. Each 95% percentile interval uses 4,000 draws of whole quartets with replacement within each domain. The intervals describe variation across these questions. They exclude uncertainty across wording families, teacher restarts and model training runs.
+
+| Set | Comparison | Signed score | Interval | Correct count | Interval |
+|---|---|---:|---|---:|---|
+| first | effect-after minus compact | 0.049 | -0.013 to 0.112 | 3 | -1 to 6 |
+| first | effect-after minus effect-before | 0.008 | -0.022 to 0.037 | 0 | -3 to 3 |
+| first | effect-after minus answers | -0.004 | -0.012 to 0.005 | -1 | -4 to 2 |
+| first | effect-after minus shuffled | -0.037 | -0.139 to 0.078 | 0 | -4 to 4 |
+| first | protected minus compact | 0.049 | -0.014 to 0.112 | 3 | -1 to 6 |
+| first | protected minus effect-before | 0.007 | -0.022 to 0.036 | 0 | -3 to 3 |
+| first | protected minus answers | -0.004 | -0.012 to 0.005 | -1 | -4 to 2 |
+| first | protected minus shuffled | -0.037 | -0.139 to 0.077 | 0 | -4 to 4 |
+| second | effect-after minus compact | 0.284 | 0.210 to 0.360 | 14 | 8 to 19 |
+| second | effect-after minus effect-before | -0.052 | -0.092 to -0.013 | -1 | -5 to 3 |
+| second | effect-after minus answers | 0.032 | 0.022 to 0.042 | 2 | 0 to 5 |
+| second | effect-after minus shuffled | 0.829 | 0.691 to 0.974 | 28 | 22 to 34 |
+| second | protected minus compact | 0.283 | 0.209 to 0.360 | 14 | 8 to 19 |
+| second | protected minus effect-before | -0.052 | -0.092 to -0.014 | -1 | -5 to 3 |
+| second | protected minus answers | 0.032 | 0.022 to 0.041 | 2 | 0 to 5 |
+| second | protected minus shuffled | 0.829 | 0.691 to 0.973 | 28 | 22 to 34 |
+
+### Did the delayed edits keep the tool actions?
+
+All tool edits use the existing search adapter. Pad reuses the verified final-layer file with empty columns. Searches allow 24 tokens per student action. Reading provides the evidence. The teacher has more time. Gains and losses compare to the original adapter and missed counts teacher wins absent from the student. Timings exclude startup. Buffers are the reported model, adapter, compute and cache allocations.
+
+| File | Search /192 | Gained | Lost | Missed | Reading /48 | Gained | Lost | Missed | Seconds | Buffers MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 | 13.96 | 3226.9 |
+| pad | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 | 13.95 | 3226.9 |
+| before | 36 | 10 | 11 | 153 | 3 | 2 | 0 | 45 | 14.17 | 3226.9 |
+
+| File | Original losses | First lookup | Later lookup | Extra request | Answer or citation | Invalid |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 0 | 0 | 0 | 0 | 0 | 0 |
+| pad | 0 | 0 | 0 | 0 | 0 | 0 |
+| before | 11 | 1 | 3 | 0 | 7 | 0 |
 
 ### Did the tied rows improve independent decisions?
 

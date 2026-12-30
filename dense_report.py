@@ -32,6 +32,7 @@ import dense_signal as signal
 import dense_stage_report as stage
 import dense_super_report as super_report
 import dense_super_tools as super_tools
+import dense_thought_free_report as thought_free
 import dense_thought_report as thought
 import dense_thought_transfer_report as thought_transfer
 import dense_trial as t
@@ -425,5 +426,6 @@ def report():
         *active_guards.report(teacher),
         *predict.report(teacher),
         *thought.report(),
-        *thought_transfer.report(teacher,diagnostic),
+        *thought_transfer.report(teacher, diagnostic),
+        *thought_free.report(),
     ]

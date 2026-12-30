@@ -125,6 +125,16 @@ class MatchedWork(unittest.TestCase):
             trial.adapter(trial.RESET, True), trial.tool.path(trial.tool.RESET)
         )
 
+    def test_reused_indices_in_separate_panels(self):
+        import dense_thought_transfer_report as y
+
+        pairs = [
+            ({0, 1}, {trial.BASE: {0}, f.POST: {1}}),
+            ({0}, {trial.BASE: {0}, f.POST: {0, 1}}),
+        ]
+        self.assertEqual(y.together(pairs, f.POST), (3, 2, 1, 2, 1, 1))
+        self.assertEqual(y.together(pairs, trial.BASE), (2, 0, 0, 2, 1, 0))
+
     def test_combined_gate_rejects_traded_wins(self):
         import dense_thought_transfer_report as y
 

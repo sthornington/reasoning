@@ -487,6 +487,7 @@ def sequence_jobs():
                             import dense_super
                             import dense_super_fit
                             import dense_super_tools
+                            import dense_thought_free
                             import dense_thought_target
                             import dense_thought_trial
                             import dense_trial
@@ -568,7 +569,13 @@ def sequence_jobs():
                             yield from dense_thought_trial.jobs()
                             yield from whole_jobs[1:4]
                             yield from whole_jobs[6:]
-                            yield from dense_cross_direct.jobs()
+                            matched = tuple(dense_thought_free.jobs())
+                            separate = tuple(dense_cross_direct.jobs())
+                            # Get both unedited widths on each panel before edited generation.
+                            yield from matched[:3]
+                            yield from separate[:4]
+                            yield from matched[3:]
+                            yield from separate[4:]
                             yield from dense_flow.follow()
                             yield from dense_path_metrics.jobs()
                             yield from dense_count_tools.jobs("reserve")

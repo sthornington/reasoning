@@ -25,6 +25,24 @@ def passes(key, pairs):
     return True
 
 
+def together(pairs, key):
+    # The two independently drawn panels reuse local row numbers.
+    def union(sets):
+        return {(j, i) for j, indices in enumerate(sets) for i in indices}
+
+    before = union(hits[v.BASE] for _, hits in pairs)
+    teacher = union(ref for ref, _ in pairs)
+    current = union(hits[key] for _, hits in pairs)
+    return (
+        len(current),
+        len(current - before),
+        len(before - current),
+        len(teacher & current),
+        len(teacher - current),
+        len((teacher & before) - current),
+    )
+
+
 def fit():
     data = f.checked()
     meta = data["output"]
@@ -126,6 +144,12 @@ def decisions():
                             name, k + " minus " + base, items, values[k], values[base]
                         )
                     )
+    lines[4:4] = [
+        "| Both wordings | Right /256 | Gained | Lost | Kept | Missed | Lost overlap |",
+        "|---|" + "---:|" * 6,
+        *(row(k, *together(pairs, k)) for k in results),
+        "",
+    ]
     lines.extend(
         [
             "| File | Earlier first /128 | Earlier second /128 | Irrelevant /64 | Irrelevant flips | Seconds including load for 576 |",

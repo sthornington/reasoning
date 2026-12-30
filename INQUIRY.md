@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-With a longer reply and a different answer format, the 120B teacher improved from 192 to 256 correct on the same 256 questions. The 120B teacher solved all 192 questions on a separate test as well. The layer 23 edit moved the student's immediate score from 140 to 143 but cost ten searches on balance. We ruled it out for deployment.
+The 1.38 GB student improved from 140 to 157 correct on 256 immediate decisions after learning from the teacher's internal response to an intervention. Learning from answers alone reached 156. The 120B teacher solved all 192 questions on a separate test and all 256 here with time to deliberate. We have yet to preserve those capabilities in the student.
 
 On 256 immediate decisions the 120B teacher scored 191, the compact student 132 and the student with the layer 20 edit 130. Giving the student a live teacher signal and four related questions raised its score to 145. One teacher score matched eight internal coordinates on that test.
 
@@ -9834,7 +9834,28 @@ The [independent search test](reports/cognition.md#how-many-tool-successes-did-t
 
 The last task asks whether a document is missing. It involves no search calls. All four variants were correct in each of the 64 groups. The questions are simple, and we have used them for development. This establishes what the teacher can do here. It leaves open how much a small model can reproduce.
 
-The [next weight experiment](ACTIVATIONS.md#can-a-student-use-the-effect-of-deliberation-without-seeing-the-work) uses separate training questions. We measure the effect of removing eight directions from the teacher's block 66 before and after its work. Then we compare student edits trained on these effects with edits trained on the teacher's final answers. We also test whether protecting output tokens used in searches prevents the losses we saw at layer 23.
+### Why did the same intervention stop changing decisions?
+
+On 128 separate training questions we [removed eight directions from block 66](reports/cognition.md#did-the-eight-directions-still-affect-the-teacher-after-deliberation) at the final decision. Before deliberation, removal lowered the median lead of the right answer from 3 logits to 1. In the first run nine correct answers became wrong and one wrong answer became correct. Reversing the intervention order gave 12 losses and one gain.
+
+After deliberation, the median lead started around 9 logits and fell to 7. Even the smallest remaining lead was 4.5. The teacher kept all 128 decisions in both replays. A matched scramble left the median unchanged. The two replays used the same work and omitted the generated final answer. This tests the final decision alone. The directions might still matter while the teacher is working.
+
+The [student experiment](reports/cognition.md#could-the-student-learn-from-the-teachers-work) compares seven small edits. We test whether the effect of removing those directions teaches the student more than the final answers alone, and whether protecting tokens used in searches prevents the losses seen at layer 23. The [separate generation comparison](ACTIVATIONS.md#what-does-the-student-recover-with-the-same-time-to-think) gives both student sizes the teacher's instructions and token limit.
+
+### Did the intervention teach more than the answers?
+
+**We found no clear advantage over the answers alone.** On the [two development wordings](reports/cognition.md#which-delayed-edits-kept-the-teachers-successes), the 1.38 GB student solved 140 of 256 immediate choices. Training on the effect of removing eight directions after deliberation raised that to 157. The edit recovered 23 and lost six. Training on the teacher's generated answers alone scored 156. The two edits agreed on 251 decisions. Only three favored the internal signal and two favored the answers.
+
+| Training signal | First /128 | Second /128 | Total /256 | All four variants /64 |
+|---|---:|---:|---:|---:|
+| Original student | 65 | 75 | 140 | 2 |
+| Effect before deliberation | 68 | 90 | 158 | 11 |
+| Effect after deliberation | 68 | 89 | 157 | 8 |
+| Same effect with extra protection for search tokens | 68 | 89 | 157 | 8 |
+| Teacher's generated answers | 69 | 87 | 156 | 8 |
+| Shuffled effect | 68 | 61 | 129 | 0 |
+
+Of the 17 additional correct decisions with the delayed effect, 12 came from reading supplied evidence, three from logic, two from arithmetic and none from deciding whether information was missing. The second wording accounted for 14 of the 17. Both delayed versions gave identical choices and failed the decision criteria. The tool tests measure search and reading independently. Each edit adds 6,144 parameters in 12,608 bytes. This test kept the base file at the same size.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

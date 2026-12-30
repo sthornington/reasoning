@@ -1,6 +1,6 @@
 """Report free decisions and separate, replayed interventions on training prompts."""
 
-from statistics import mean
+from statistics import mean, median
 
 import dense_interior_report as r
 import dense_thought_target as h
@@ -59,6 +59,7 @@ def comparison(k, items, rows, prior):
 
 
 def effects(items, comparison_runs):
+    changes = []
     lines = [
         "### Did the eight directions still affect the teacher after deliberation?",
         "",
@@ -71,6 +72,24 @@ def effects(items, comparison_runs):
         _, drift = r.noise(items, runs)
         for j, run in enumerate(runs, 1):
             vals = {key: r.stats(items, run[key], range(len(items))) for key in a.MODES}
+            kept = vals[s.OPEN][1]
+            for key, label in ((t.CORE, "Remove eight"), (t.RANDOM, "Scrambled")):
+                after = vals[key][1]
+                margins = [
+                    [v if q.yes else -v for q, v in zip(items, run[k], strict=True)]
+                    for k in (s.OPEN, key)
+                ]
+                changes.append(
+                    row(
+                        name,
+                        j,
+                        label,
+                        *(f"{median(m):.3f}" for m in margins),
+                        f"{min(margins[1]):.3f}",
+                        len(after - kept),
+                        len(kept - after),
+                    )
+                )
             lines.append(
                 row(
                     name,
@@ -83,7 +102,16 @@ def effects(items, comparison_runs):
                     f"{drift:.4f}",
                 )
             )
-    return [*lines, ""]
+    return [
+        *lines,
+        "",
+        "The margin is the score for the right answer minus the score for the other answer. A positive margin favors the right answer. Gains and losses compare each modified decision with the intact capture. Both after runs replay the same generated work. They repeat the intervention, with the order reversed in the second run.",
+        "",
+        "| Context | Run | Intervention | Median intact | Median changed | Minimum changed | Gained | Lost |",
+        "|---|---:|---|" + "---:|" * 5,
+        *changes,
+        "",
+    ]
 
 
 def report():
