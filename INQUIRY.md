@@ -10727,7 +10727,19 @@ During training we transfer eight coordinates of the student's internal state at
 | New structures, should stay | 19 | 19 | 19 |
 | New structures, equivalent clues | 12 | 11 | 12 |
 
-We do not yet know whether the eight directions missed the relevant information, the punctuation mark was the wrong place to look, or the answer needed more computation. The [next comparison](reports/cognition.md#does-moving-a-longer-span-recover-the-deduction) checks the complete state at that mark, the last 24 positions through that mark and the correct recombined prompt. All 192 exchanges recreate the intended question exactly when joined at the input. The short answer test and autonomous generation can disagree.
+The [wider transfer test](reports/cognition.md#does-moving-a-longer-span-recover-the-deduction) found a limitation in the diagnostic itself. All 192 exchanges recreate the intended question exactly when joined at the input. Of the 64 exchanges requiring a changed answer, the edited student could produce the target immediately on just 11 with the correct recombined input. It already produced five of those targets before any intervention. That left only six opportunities across five groups to recover a target the model could give on its own.
+
+| Transfer after block 12 | Changed targets recovered /6 | Control gains | Control losses | Correct controls /128 |
+|---|---:|---:|---:|---:|
+| None | 0 | 0 | 0 | 57 |
+| Eight learned directions at the punctuation mark | 0 | 0 | 3 | 54 |
+| Whole state at that mark | 0 | 0 | 2 | 55 |
+| Last 24 positions through that mark | 4 | 5 | 10 | 52 |
+| Random shifts of matched length at those positions | 2 | 2 | 6 | 53 |
+
+The 24-position transfer recovered two of two available answers on new endings and two of four on new structures. Both recoveries on new structures came from the same group. The transfer failed the requirement to preserve control successes. It can also copy clue wording. This small difference from random shifts does not establish where the computation is stored.
+
+The first run stopped at a consistency check. We replaced a comparison of vector lengths across different batch shapes with exact equality of the full vectors. The repeat passed that check, reproduced the earlier predictions and restored the original outputs after each intervention.
 
 ### Did the saved student reason more efficiently?
 
@@ -10742,7 +10754,19 @@ We do not yet know whether the eight directions missed the relevant information,
 
 The [two-order runs](reports/cognition.md#can-the-student-reuse-a-partial-deduction) reproduced every work path and answer. On the 128 held-out questions Dual generated 95,525 tokens and needed the controller to end its work on all 128. The edited student generated 13,644 and needed that intervention on 11. Both deployed files occupy 1,523,447,040 bytes. The timing measurements include the 96 fitting questions. The original order took 205 seconds on Dual and 90 seconds with the edit. Shuffling the same requests took 205 and 129 seconds respectively.
 
-On new structures, there are eight pairs where the answer should change after one name changes. Dual changed all eight times and solved both questions once. The edited student changed five times and solved zero complete pairs. Where different clues give the same counts, Dual changed its choice on 12 of 16 pairs. The edited student changed on five. It appears less sensitive to both relevant and irrelevant changes. The edit also lost both complete negation pairs Dual had solved. The training controls will help distinguish the effect of the state transfer from the effect of practicing short answers.
+On new structures, there are eight pairs where the answer should change after one name changes. Dual changed all eight times and solved both questions once. The edited student changed five times and solved zero complete pairs. Where different clues give the same counts, Dual changed its choice on 12 of 16 pairs. The edited student changed on five. It appears less sensitive to both relevant and irrelevant changes. The edit also lost both complete negation pairs Dual had solved.
+
+**The training control that kept its own prefix performed best on this draw.** All four training conditions produced shorter answers. The control kept seven more teacher successes than matched transfer while generating fewer tokens. Across the two conditions, 20 successes favored the control and 13 favored transfer. Matched and mismatched transfers differed by just one retained answer overall. The evidence gives us no reason to credit the matched transfer with the reduction in tokens.
+
+| Student | Correct /128 | Teacher successes kept /126 | Gained vs Dual | Lost vs Dual | Generated tokens |
+|---|---:|---:|---:|---:|---:|
+| Dual | 31 | 29 | 0 | 0 | 95,525 |
+| Matched transfer | 31 | 30 | 25 | 24 | 13,644 |
+| Own prefix | 37 | 37 | 31 | 23 | 8,323 |
+| Mismatched transfer | 29 | 29 | 25 | 25 | 11,393 |
+| Matched transfer with all solver labels | 33 | 32 | 25 | 22 | 6,128 |
+
+All five files reproduced their work and answers in both orders. All four trained files missed every complete six-question group and every complete negation pair. The baseline retained two negation pairs. The four solver-only additions were training answers on which the teacher timed out, so that comparison also changes the amount of supervision. These findings apply to the deduction test. We have no evidence that the shorter responses preserve tool use or broader reasoning.
 
 ### Did any execution find the missing answer?
 
@@ -10804,6 +10828,12 @@ We exported all three 16-query files. Each deployment including its adapter now 
 The first two columns count disagreement with the original Dual student. The [last column](reports/cognition.md#do-paired-changes-favor-the-right-answer-token) checks the direction of the change against known answers on the 80 pairs with distinguishable first tokens. Even the original student rarely passed this test with no working time. On the 64 tool histories alone, the selected merge disagreed on 63 winning tokens. The other two files disagreed on all 64. These histories supply the evidence and prior actions, so the results give us a warning about changes in tool behavior. We still need complete autonomous runs.
 
 The original runner loaded all three files. Reported buffers fell from 3,585.38 to 3,403.90 MiB. The cache stayed at 1,872 MiB because the key and value heads were unchanged. Including startup, the merged file processed the two sets of 256 prompts in 12.09 and 11.23 seconds. The original took 12.89 and 11.97 seconds. These single timings cover fixed prompts. They cannot predict sustained generation speed. Reopening the original reproduced its logits exactly on both sets.
+
+**With independent generation the selected merge lost every retained teacher success on the development panel.** This is a different draw from the six-file fresh comparison. Here the original Dual student kept 48 of 80 teacher reasoning pairs, 14 of 16 supplied-evidence pairs and 13 of 24 games. The merged student kept zero in every category. Every work path, answer and game repeated after shuffling.
+
+Of those 80 reasoning pairs, 16 had an unfinished or empty answer. In the other 64, at least one completed response fell outside both reference answers. The controller had to close the work field on at least one question in all 80 pairs. On 32 individual logic questions the original supplied legal names every time. The merge supplied a legal name on only nine. This damage extends to producing an answer of the requested type.
+
+Generation on the development requests took 234 and 238 seconds for the merge versus 256 and 267 seconds for the original. The merge generated more tokens, 196,976 against 182,409 per order. Saving bytes and running faster came at an unacceptable cost in decisions. We have scheduled the two equal-size controls ahead of the 64 combinations to check how widely the failure occurs.
 
 ### Is the first token where the smaller attention stack goes wrong?
 

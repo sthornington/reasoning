@@ -24,6 +24,12 @@ class PartialProbe(unittest.TestCase):
         self.assertIn("| 120B | endings | Change | 8 | 8 | 8 | 8 |", c1)
         self.assertIn("| dual | endings | Equivalent | 16 | 16 | 0 | 16 |", c2)
         self.assertIn("| dual | structures | Stable | 8 | 8 | 0 | 8 |", c2)
+        gold = report.groups(cases, [True] * 224)
+        other = report.groups(cases, [False] * 97 + [True] * 127)
+        rows = report.held_summary(
+            gold, {"dual": gold, "swap": other}, {"dual": native, "swap": native}
+        )
+        self.assertIn("| swap | 127 | 128 | 127 | 1 | 0 | 1 | 128 | 95,360 |", rows)
         with self.assertRaises(ValueError):
             report.availability("dual", cases, native[::-1])
         pred = [q.answer.casefold() for q in cases[:6]]

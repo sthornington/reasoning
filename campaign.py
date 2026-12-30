@@ -879,12 +879,12 @@ def sequence_jobs():
                                     yield dense_partial_span.job()
                                     yield from computations[2:]
                                     attention_trials = list(dense_head_trial.jobs())
-                                    yield attention_trials[0]
+                                    yield from attention_trials[:3]
                                     yield from factors[1:]
                                     yield from prefixes[:2]
                                     yield from dense_count_rule.jobs()
                                     yield from dense_count_rule_trial.jobs()
-                                    yield from attention_trials[1:]
+                                    yield from attention_trials[3:]
                                     yield from prefixes[2:]
                                 yield from shield_tools[4 + layout_index::3]
                                 yield shield_reason[1 + layout_index]

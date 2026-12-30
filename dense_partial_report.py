@@ -119,11 +119,37 @@ def availability(arm, qs, responses):
     return a, b
 
 
+def held_summary(reference, scores, replies):
+    def combine(result):
+        return set().union(*(v[0] for k, v in result.items() if k != "fit"))
+
+    teacher = combine(reference)
+    base = combine(scores[z.START])
+    output = []
+    for key, cases in scores.items():
+        solved = combine(cases)
+        held = replies[key][t.N :]
+        if len(held) != 128 or any(j < t.N for j in teacher | solved):
+            raise ValueError("Training data in held summary")
+        output.append(
+            row(
+                key,
+                len(solved),
+                len(teacher),
+                *changes(teacher, base, solved),
+                sum(r[2] for r in held),
+                f"{sum(r[3] for r in held):,}",
+            )
+        )
+    return output
+
+
 def native(panel, reference, arms):
     resources = []
     totals = []
     comparisons = []
     scores = {}
+    records = {}
     availability_rows, pair_rows = [], []
     for arm in arms:
         if not trial.marker(arm).exists():
@@ -136,6 +162,7 @@ def native(panel, reference, arms):
             for r, v in zip(first["rows"], stops, strict=True)
         ]
         a, b = availability(arm, panel[0], replies)
+        records[arm] = replies
         availability_rows.extend(a)
         pair_rows.extend(b)
         diff = sum(bool(i) for i in data[trial.b.CHANGED]["divergence"])
@@ -187,6 +214,12 @@ def native(panel, reference, arms):
         "| File | Split | Answers | Complete groups |",
         "|---|---|---:|---:|",
         *totals,
+        "",
+        "These totals cover the 128 questions withheld from this fit. Gains and losses compare with Dual on the teacher's successes only. Forced and Tokens use the first order. Forced counts questions where the controller ended the work field to reserve time for the answer.",
+        "",
+        "| File | Correct | Teacher | Kept | Missing | Gained | Lost | Forced | Tokens |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *held_summary(reference, scores, records),
         "",
         "Kept and missing refer to the teacher's successes. Gains and losses compare the same teacher successes with the indicated baseline. Compare swap to each available control separately.",
         "",

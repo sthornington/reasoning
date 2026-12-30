@@ -43618,6 +43618,28 @@ The exported students generated their own work and answers with a reserved final
 | swap | endings | 14 | 0 |
 | swap | structures | 10 | 0 |
 | swap | negation | 7 | 0 |
+| self | fit | 34 | 0 |
+| self | endings | 17 | 0 |
+| self | structures | 11 | 0 |
+| self | negation | 9 | 0 |
+| mismatch | fit | 35 | 0 |
+| mismatch | endings | 12 | 0 |
+| mismatch | structures | 10 | 0 |
+| mismatch | negation | 7 | 0 |
+| solver | fit | 32 | 0 |
+| solver | endings | 15 | 0 |
+| solver | structures | 12 | 0 |
+| solver | negation | 6 | 0 |
+
+These totals cover the 128 questions withheld from this fit. Gains and losses compare with Dual on the teacher's successes only. Forced and Tokens use the first order. Forced counts questions where the controller ended the work field to reserve time for the answer.
+
+| File | Correct | Teacher | Kept | Missing | Gained | Lost | Forced | Tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| dual | 31 | 126 | 29 | 97 | 0 | 0 | 128 | 95,525 |
+| swap | 31 | 126 | 30 | 96 | 25 | 24 | 11 | 13,644 |
+| self | 37 | 126 | 37 | 89 | 31 | 23 | 5 | 8,323 |
+| mismatch | 29 | 126 | 29 | 97 | 25 | 25 | 8 | 11,393 |
+| solver | 33 | 126 | 32 | 94 | 25 | 22 | 3 | 6,128 |
 
 Kept and missing refer to the teacher's successes. Gains and losses compare the same teacher successes with the indicated baseline. Compare swap to each available control separately.
 
@@ -43639,6 +43661,54 @@ Kept and missing refer to the teacher's successes. Gains and losses compare the 
 | swap | dual | structures | groups | 0 | 8 | 0 | 0 |
 | swap | dual | negation | answers | 7 | 25 | 6 | 10 |
 | swap | dual | negation | groups | 0 | 16 | 0 | 2 |
+| swap | self | fit | answers | 39 | 53 | 17 | 11 |
+| swap | self | fit | groups | 0 | 12 | 0 | 0 |
+| swap | self | endings | answers | 13 | 33 | 5 | 9 |
+| swap | self | endings | groups | 0 | 6 | 0 | 0 |
+| swap | self | structures | answers | 10 | 38 | 6 | 7 |
+| swap | self | structures | groups | 0 | 8 | 0 | 0 |
+| swap | self | negation | answers | 7 | 25 | 2 | 4 |
+| swap | self | negation | groups | 0 | 16 | 0 | 0 |
+| swap | mismatch | fit | answers | 39 | 53 | 9 | 5 |
+| swap | mismatch | fit | groups | 0 | 12 | 0 | 0 |
+| swap | mismatch | endings | answers | 13 | 33 | 2 | 1 |
+| swap | mismatch | endings | groups | 0 | 6 | 0 | 0 |
+| swap | mismatch | structures | answers | 10 | 38 | 2 | 2 |
+| swap | mismatch | structures | groups | 0 | 8 | 0 | 0 |
+| swap | mismatch | negation | answers | 7 | 25 | 2 | 2 |
+| swap | mismatch | negation | groups | 0 | 16 | 0 | 0 |
+| swap | solver | fit | answers | 39 | 53 | 13 | 4 |
+| swap | solver | fit | groups | 0 | 12 | 0 | 0 |
+| swap | solver | endings | answers | 13 | 33 | 0 | 1 |
+| swap | solver | endings | groups | 0 | 6 | 0 | 0 |
+| swap | solver | structures | answers | 10 | 38 | 4 | 6 |
+| swap | solver | structures | groups | 0 | 8 | 0 | 0 |
+| swap | solver | negation | answers | 7 | 25 | 5 | 4 |
+| swap | solver | negation | groups | 0 | 16 | 0 | 0 |
+| self | dual | fit | answers | 33 | 59 | 23 | 7 |
+| self | dual | fit | groups | 0 | 12 | 0 | 0 |
+| self | dual | endings | answers | 17 | 29 | 14 | 7 |
+| self | dual | endings | groups | 0 | 6 | 0 | 0 |
+| self | dual | structures | answers | 11 | 37 | 10 | 7 |
+| self | dual | structures | groups | 0 | 8 | 0 | 0 |
+| self | dual | negation | answers | 9 | 23 | 7 | 9 |
+| self | dual | negation | groups | 0 | 16 | 0 | 2 |
+| mismatch | dual | fit | answers | 35 | 57 | 27 | 9 |
+| mismatch | dual | fit | groups | 0 | 12 | 0 | 0 |
+| mismatch | dual | endings | answers | 12 | 34 | 9 | 7 |
+| mismatch | dual | endings | groups | 0 | 6 | 0 | 0 |
+| mismatch | dual | structures | answers | 10 | 38 | 9 | 7 |
+| mismatch | dual | structures | groups | 0 | 8 | 0 | 0 |
+| mismatch | dual | negation | answers | 7 | 25 | 7 | 11 |
+| mismatch | dual | negation | groups | 0 | 16 | 0 | 2 |
+| solver | dual | fit | answers | 30 | 62 | 25 | 12 |
+| solver | dual | fit | groups | 0 | 12 | 0 | 0 |
+| solver | dual | endings | answers | 14 | 32 | 11 | 7 |
+| solver | dual | endings | groups | 0 | 6 | 0 | 0 |
+| solver | dual | structures | answers | 12 | 36 | 9 | 5 |
+| solver | dual | structures | groups | 0 | 8 | 0 | 0 |
+| solver | dual | negation | answers | 6 | 26 | 5 | 10 |
+| solver | dual | negation | groups | 0 | 16 | 0 | 2 |
 
 In the first order, Limit counts teacher responses that used all 768 tokens and student responses whose work was stopped to reserve room for an answer. The two policies differ. Finished counts completed responses regardless of correctness. The last column is the mean number of generated tokens per question.
 
@@ -43656,6 +43726,18 @@ In the first order, Limit counts teacher responses that used all 768 tokens and 
 | swap | endings | 48 | 48 | 10 | 184.4 |
 | swap | structures | 48 | 48 | 0 | 50.0 |
 | swap | negation | 32 | 32 | 1 | 74.8 |
+| self | fit | 96 | 96 | 3 | 63.2 |
+| self | endings | 48 | 48 | 3 | 84.7 |
+| self | structures | 48 | 48 | 0 | 37.1 |
+| self | negation | 32 | 32 | 2 | 77.4 |
+| mismatch | fit | 96 | 96 | 5 | 80.4 |
+| mismatch | endings | 48 | 48 | 8 | 154.8 |
+| mismatch | structures | 48 | 48 | 0 | 50.0 |
+| mismatch | negation | 32 | 32 | 0 | 48.8 |
+| solver | fit | 96 | 96 | 2 | 45.4 |
+| solver | endings | 48 | 48 | 3 | 73.6 |
+| solver | structures | 48 | 48 | 0 | 31.5 |
+| solver | negation | 32 | 32 | 0 | 33.9 |
 
 For each six-question group, the same one-name change requires a new answer for one ending (Change) and the same answer for the other (Stable). Equivalent compares the two openings with identical counts on both endings. Changed counts different choices among pairs of legal names in the first order. The pairs share questions. Both correct requires two right answers.
 
@@ -43688,6 +43770,33 @@ For each six-question group, the same one-name change requires a new answer for 
 | swap | structures | Change | 8 | 8 | 5 | 0 |
 | swap | structures | Stable | 8 | 8 | 3 | 1 |
 | swap | structures | Equivalent | 16 | 16 | 5 | 4 |
+| self | fit | Change | 16 | 16 | 6 | 1 |
+| self | fit | Stable | 16 | 16 | 6 | 5 |
+| self | fit | Equivalent | 32 | 32 | 14 | 7 |
+| self | endings | Change | 8 | 8 | 2 | 0 |
+| self | endings | Stable | 8 | 8 | 3 | 2 |
+| self | endings | Equivalent | 16 | 16 | 9 | 3 |
+| self | structures | Change | 8 | 8 | 4 | 0 |
+| self | structures | Stable | 8 | 8 | 7 | 0 |
+| self | structures | Equivalent | 16 | 16 | 8 | 3 |
+| mismatch | fit | Change | 16 | 16 | 8 | 1 |
+| mismatch | fit | Stable | 16 | 16 | 6 | 6 |
+| mismatch | fit | Equivalent | 32 | 32 | 14 | 8 |
+| mismatch | endings | Change | 8 | 8 | 3 | 0 |
+| mismatch | endings | Stable | 8 | 8 | 3 | 2 |
+| mismatch | endings | Equivalent | 16 | 16 | 10 | 2 |
+| mismatch | structures | Change | 8 | 8 | 6 | 0 |
+| mismatch | structures | Stable | 8 | 8 | 3 | 1 |
+| mismatch | structures | Equivalent | 16 | 16 | 6 | 3 |
+| solver | fit | Change | 16 | 16 | 5 | 0 |
+| solver | fit | Stable | 16 | 16 | 4 | 7 |
+| solver | fit | Equivalent | 32 | 32 | 14 | 7 |
+| solver | endings | Change | 8 | 8 | 1 | 0 |
+| solver | endings | Stable | 8 | 8 | 2 | 3 |
+| solver | endings | Equivalent | 16 | 16 | 2 | 5 |
+| solver | structures | Change | 8 | 8 | 3 | 0 |
+| solver | structures | Stable | 8 | 8 | 1 | 1 |
+| solver | structures | Equivalent | 16 | 16 | 4 | 3 |
 
 Path changes compare all 224 generations between the two request orders. Buffer memory is the sum of reported allocations. Time sums batch durations. The stored adapter is included.
 
@@ -43697,12 +43806,114 @@ Path changes compare all 224 generations between the two request orders. Buffer 
 | dual | mixed | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 205.15 | 166884 |
 | swap | first | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 90.17 | 24291 |
 | swap | mixed | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 129.00 | 24291 |
+| self | first | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 46.66 | 14393 |
+| self | mixed | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 74.65 | 14393 |
+| mismatch | first | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 69.99 | 19109 |
+| mismatch | mixed | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 107.85 | 19109 |
+| solver | first | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 46.71 | 10489 |
+| solver | mixed | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 56.78 | 10489 |
 
 ### Does moving a longer span recover the deduction?
 
 The [follow-up](ACTIVATIONS.md#is-the-two-clue-state-spread-over-several-positions) compares the learned directions with replacing the whole state at the end of clue two (mark) or the last 24 states up to that point (window). Random shifts match the length at each position. Actual prompt gives the model the complete recombined input. All conditions close the work field immediately and score the target on correct token histories. Each type has 32 directed exchanges from eight groups, with repeated targets. A window can carry the actual words of a clue.
 
-The span comparison is pending.
+Energy is the share of squared displacement between the original and donor states captured by the learned directions at the mark, before rounding. The summary uses only exchanges that should change the answer. Actual counts successful answers on the recombined input. Opportunities exclude cases in which the recipient already produced the target. A pass requires the window to recover more of those opportunities than the learned, mark and window random conditions, without losing successes on stable or equivalent cases.
+
+| File | Split | Energy | Actual /32 | Opportunities | Passed |
+|---|---|---:|---:|---:|---|
+| dual | endings | 0.045698 | 2 | 0 | no |
+| dual | structures | 0.032316 | 2 | 0 | no |
+| swap | endings | 0.035281 | 6 | 2 | no |
+| swap | structures | 0.027225 | 5 | 4 | no |
+
+Gains and losses compare with the unchanged recipient on the same target. Recovered counts successes within the available opportunities. A zero denominator means there was no such opportunity.
+
+| File | Split | Type | Condition | Correct /32 | Gained | Lost | Recovered |
+|---|---|---|---|---:|---:|---:|---:|
+| dual | endings | change | recipient | 5 | 0 | 0 | 0/0 |
+| dual | endings | change | actual prompt | 2 | 0 | 3 | 0/0 |
+| dual | endings | change | learned | 6 | 1 | 0 | 0/0 |
+| dual | endings | change | mark | 6 | 1 | 0 | 0/0 |
+| dual | endings | change | mark random | 4 | 0 | 1 | 0/0 |
+| dual | endings | change | window | 2 | 0 | 3 | 0/0 |
+| dual | endings | change | window random | 5 | 1 | 1 | 0/0 |
+| dual | endings | stable | recipient | 1 | 0 | 0 | 0/1 |
+| dual | endings | stable | actual prompt | 1 | 1 | 1 | 1/1 |
+| dual | endings | stable | learned | 1 | 0 | 0 | 0/1 |
+| dual | endings | stable | mark | 1 | 0 | 0 | 0/1 |
+| dual | endings | stable | mark random | 1 | 0 | 0 | 0/1 |
+| dual | endings | stable | window | 1 | 1 | 1 | 1/1 |
+| dual | endings | stable | window random | 1 | 0 | 0 | 0/1 |
+| dual | endings | equivalent | recipient | 1 | 0 | 0 | 0/1 |
+| dual | endings | equivalent | actual prompt | 1 | 1 | 1 | 1/1 |
+| dual | endings | equivalent | learned | 1 | 0 | 0 | 0/1 |
+| dual | endings | equivalent | mark | 1 | 0 | 0 | 0/1 |
+| dual | endings | equivalent | mark random | 1 | 0 | 0 | 0/1 |
+| dual | endings | equivalent | window | 1 | 1 | 1 | 1/1 |
+| dual | endings | equivalent | window random | 1 | 0 | 0 | 0/1 |
+| dual | structures | change | recipient | 13 | 0 | 0 | 0/0 |
+| dual | structures | change | actual prompt | 2 | 0 | 11 | 0/0 |
+| dual | structures | change | learned | 13 | 0 | 0 | 0/0 |
+| dual | structures | change | mark | 15 | 2 | 0 | 0/0 |
+| dual | structures | change | mark random | 14 | 1 | 0 | 0/0 |
+| dual | structures | change | window | 2 | 0 | 11 | 0/0 |
+| dual | structures | change | window random | 16 | 4 | 1 | 0/0 |
+| dual | structures | stable | recipient | 0 | 0 | 0 | 0/0 |
+| dual | structures | stable | actual prompt | 0 | 0 | 0 | 0/0 |
+| dual | structures | stable | learned | 0 | 0 | 0 | 0/0 |
+| dual | structures | stable | mark | 0 | 0 | 0 | 0/0 |
+| dual | structures | stable | mark random | 0 | 0 | 0 | 0/0 |
+| dual | structures | stable | window | 0 | 0 | 0 | 0/0 |
+| dual | structures | stable | window random | 0 | 0 | 0 | 0/0 |
+| dual | structures | equivalent | recipient | 2 | 0 | 0 | 0/2 |
+| dual | structures | equivalent | actual prompt | 2 | 2 | 2 | 2/2 |
+| dual | structures | equivalent | learned | 2 | 0 | 0 | 0/2 |
+| dual | structures | equivalent | mark | 2 | 0 | 0 | 0/2 |
+| dual | structures | equivalent | mark random | 2 | 0 | 0 | 0/2 |
+| dual | structures | equivalent | window | 2 | 2 | 2 | 2/2 |
+| dual | structures | equivalent | window random | 2 | 0 | 0 | 0/2 |
+| swap | endings | change | recipient | 4 | 0 | 0 | 0/2 |
+| swap | endings | change | actual prompt | 6 | 2 | 0 | 2/2 |
+| swap | endings | change | learned | 4 | 0 | 0 | 0/2 |
+| swap | endings | change | mark | 4 | 0 | 0 | 0/2 |
+| swap | endings | change | mark random | 4 | 0 | 0 | 0/2 |
+| swap | endings | change | window | 6 | 2 | 0 | 2/2 |
+| swap | endings | change | window random | 5 | 1 | 0 | 1/2 |
+| swap | endings | stable | recipient | 16 | 0 | 0 | 0/2 |
+| swap | endings | stable | actual prompt | 16 | 2 | 2 | 2/2 |
+| swap | endings | stable | learned | 15 | 0 | 1 | 0/2 |
+| swap | endings | stable | mark | 15 | 0 | 1 | 0/2 |
+| swap | endings | stable | mark random | 16 | 0 | 0 | 0/2 |
+| swap | endings | stable | window | 12 | 1 | 5 | 1/2 |
+| swap | endings | stable | window random | 13 | 0 | 3 | 0/2 |
+| swap | endings | equivalent | recipient | 10 | 0 | 0 | 0/2 |
+| swap | endings | equivalent | actual prompt | 10 | 2 | 2 | 2/2 |
+| swap | endings | equivalent | learned | 9 | 0 | 1 | 0/2 |
+| swap | endings | equivalent | mark | 10 | 0 | 0 | 0/2 |
+| swap | endings | equivalent | mark random | 8 | 0 | 2 | 0/2 |
+| swap | endings | equivalent | window | 10 | 2 | 2 | 2/2 |
+| swap | endings | equivalent | window random | 9 | 1 | 2 | 1/2 |
+| swap | structures | change | recipient | 1 | 0 | 0 | 0/4 |
+| swap | structures | change | actual prompt | 5 | 4 | 0 | 4/4 |
+| swap | structures | change | learned | 1 | 0 | 0 | 0/4 |
+| swap | structures | change | mark | 1 | 0 | 0 | 0/4 |
+| swap | structures | change | mark random | 1 | 0 | 0 | 0/4 |
+| swap | structures | change | window | 3 | 2 | 0 | 2/4 |
+| swap | structures | change | window random | 2 | 1 | 0 | 1/4 |
+| swap | structures | stable | recipient | 19 | 0 | 0 | 0/1 |
+| swap | structures | stable | actual prompt | 19 | 1 | 1 | 1/1 |
+| swap | structures | stable | learned | 19 | 0 | 0 | 0/1 |
+| swap | structures | stable | mark | 19 | 0 | 0 | 0/1 |
+| swap | structures | stable | mark random | 19 | 0 | 0 | 0/1 |
+| swap | structures | stable | window | 19 | 1 | 1 | 1/1 |
+| swap | structures | stable | window random | 20 | 1 | 0 | 1/1 |
+| swap | structures | equivalent | recipient | 12 | 0 | 0 | 0/2 |
+| swap | structures | equivalent | actual prompt | 12 | 2 | 2 | 2/2 |
+| swap | structures | equivalent | learned | 11 | 0 | 1 | 0/2 |
+| swap | structures | equivalent | mark | 11 | 0 | 1 | 0/2 |
+| swap | structures | equivalent | mark random | 11 | 0 | 1 | 0/2 |
+| swap | structures | equivalent | window | 11 | 1 | 2 | 1/2 |
+| swap | structures | equivalent | window random | 11 | 0 | 1 | 0/2 |
 
 ### Does an edit learned on other instructions transfer to reasoning?
 
@@ -43897,6 +44108,69 @@ Each timing includes one startup and 256 prompt evaluations. Reported buffers om
 | random | answers | 1,872.00 | 3,403.90 | 11.26 |
 | reset | histories | 1,872.00 | 3,585.38 | 12.99 |
 | reset | answers | 1,872.00 | 3,585.38 | 12.06 |
+
+Autonomous generation uses the earlier development draws. Each student has the same 768-token allowance, answer controller and adapter. Only successes in both orders count. Gained and lost compare the teacher successes of each compact file with those retained by Dual. Missing counts all remaining teacher successes. Supplied evidence does not test search.
+
+| Method | Skill | Dual | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | unaided | 52 | 52 | 80 | 48 | 32 | 0 | 0 |
+| parent | draw 1 | 27 | 27 | 40 | 25 | 15 | 0 | 0 |
+| parent | draw 2 | 25 | 25 | 40 | 23 | 17 | 0 | 0 |
+| parent | balance | 15 | 15 | 16 | 15 | 1 | 0 | 0 |
+| parent | order | 13 | 13 | 15 | 12 | 3 | 0 | 0 |
+| parent | grid | 16 | 16 | 16 | 16 | 0 | 0 | 0 |
+| parent | logic | 1 | 1 | 16 | 1 | 15 | 0 | 0 |
+| parent | riddle | 4 | 4 | 13 | 3 | 10 | 0 | 0 |
+| parent | rule | 3 | 3 | 4 | 1 | 3 | 0 | 0 |
+| parent | evidence | 14 | 14 | 16 | 14 | 2 | 0 | 0 |
+| parent | games | 13 | 13 | 24 | 13 | 11 | 0 | 0 |
+| merge | unaided | 52 | 0 | 80 | 0 | 80 | 0 | 48 |
+| merge | draw 1 | 27 | 0 | 40 | 0 | 40 | 0 | 25 |
+| merge | draw 2 | 25 | 0 | 40 | 0 | 40 | 0 | 23 |
+| merge | balance | 15 | 0 | 16 | 0 | 16 | 0 | 15 |
+| merge | order | 13 | 0 | 15 | 0 | 15 | 0 | 12 |
+| merge | grid | 16 | 0 | 16 | 0 | 16 | 0 | 16 |
+| merge | logic | 1 | 0 | 16 | 0 | 16 | 0 | 1 |
+| merge | riddle | 4 | 0 | 13 | 0 | 13 | 0 | 3 |
+| merge | rule | 3 | 0 | 4 | 0 | 4 | 0 | 1 |
+| merge | evidence | 14 | 0 | 16 | 0 | 16 | 0 | 14 |
+| merge | games | 13 | 0 | 24 | 0 | 24 | 0 | 13 |
+
+Among teacher successes, count each pair once. Changed means at least one normalized answer or completion status differed between orders. Among the rest, Missing means at least one unfinished or empty answer. Outside means a completed answer differed from both reference answers. Repeated and Reversed use only the two reference answers. Forced overlaps these categories and counts pairs for which at least one answer required the controller to close the work field in either order. The stopping state is observed after generation. It cannot establish what would happen under a different controller. Logic and riddle are subsets of unaided.
+
+| File | Skill | Teacher | Correct | Repeated | Reversed | Outside | Missing | Changed | Forced |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | unaided | 80 | 48 | 4 | 1 | 27 | 0 | 0 | 37 |
+| parent | logic | 16 | 1 | 4 | 1 | 10 | 0 | 0 | 16 |
+| parent | riddle | 13 | 3 | 0 | 0 | 10 | 0 | 0 | 3 |
+| parent | evidence | 16 | 14 | 1 | 0 | 1 | 0 | 0 | 14 |
+| merge | unaided | 80 | 0 | 0 | 0 | 64 | 16 | 0 | 80 |
+| merge | logic | 16 | 0 | 0 | 0 | 9 | 7 | 0 | 16 |
+| merge | riddle | 13 | 0 | 0 | 0 | 13 | 0 | 0 | 13 |
+| merge | evidence | 16 | 0 | 4 | 0 | 12 | 0 | 0 | 16 |
+
+As an exploratory check, enumerate the four people's truth counts on each individual question from a teacher-solved logic pair. The answer must make exactly one clue true. Highest counts wrong legal names that maximize the number true, including ties. Uniform is the expected count if an incorrect legal name were drawn uniformly from the three wrong names on each of those same questions. The other columns distinguish missing or unrecognized answers from changes between orders. This describes choices and cannot establish the rule used internally.
+
+| File | Questions | Correct | Wrong legal | Highest | Uniform | Unrecognized | Changed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | 32 | 7 | 25 | 14 | 13.67 | 0 | 0 |
+| merge | 32 | 5 | 4 | 2 | 2.00 | 23 | 0 |
+
+Differences between orders include token paths on all 224 questions, first divergence positions, answers, full answer records and 24 games.
+
+| Method | Paths | Earliest | Median | Answers | Records | Games |
+|---|---:|---:|---:|---:|---:|---:|
+| parent | 0 | – | – | 0 | 0 | 0 |
+| merge | 0 | – | – | 0 | 0 | 0 |
+
+Times sum generation calls including games and exclude loading.
+
+| Method | Order | Buffers MiB | Seconds | Tokens |
+|---|---|---:|---:|---:|
+| parent | first | 3,585.38 | 256.30 | 182409 |
+| parent | mixed | 3,585.38 | 267.27 | 182409 |
+| merge | first | 3,403.90 | 234.28 | 196976 |
+| merge | mixed | 3,403.90 | 238.03 | 196976 |
 
 ### Do paired changes favor the right answer token?
 
