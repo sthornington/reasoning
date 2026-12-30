@@ -44006,18 +44006,136 @@ Reset and reopen each require an exact replay of both Dual action logs. Seconds 
 | File | Buffers MiB | Seconds |
 |---|---:|---:|
 | dual | 3,370.27 | 22.29 |
-| self | 3,370.27 | 19.93 |
-| swap | 3,370.27 | 20.49 |
-| reset | 3,370.27 | 22.09 |
+| self | 3,370.27 | 19.80 |
+| swap | 3,370.27 | 20.41 |
+| reset | 3,370.27 | 21.93 |
 | mismatch | 3,370.27 | 20.11 |
-| solver | 3,370.27 | 19.87 |
-| reopen | 3,370.27 | 22.12 |
+| solver | 3,370.27 | 19.93 |
+| reopen | 3,370.27 | 22.21 |
 
 ### Which decisions follow the first different token?
 
 In this [first-choice intervention](ACTIVATIONS.md#does-the-first-different-token-decide-the-result) Dual and Self each answer independently. Exchange forces the other student's first differing choice for one position. Third forces a different token with the closest logit to that choice. The recipient then finishes with its own weights. Only the 128 questions withheld from deduction training enter this test. Questions within a family share clues. This is a diagnostic on a known comparison.
 
-The reciprocal interventions are pending.
+All original answers and stopping records agreed with both earlier orders. Reopening the adapters reproduced each full trajectory.
+
+Count only the teacher's successes. Work, Stop and Answer locate the first unmasked difference. Stop includes choices involving end of reply or closure of work. Median position counts the first generated token as one. Gap is the median absolute logit difference between the donor and third token under the recipient, pooling both directions.
+
+| Split | Teacher | Same | Work | Stop | Answer | Median position | Gap |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| all | 126 | 0 | 126 | 0 | 0 | 1 | 0.0026 |
+| endings | 46 | 0 | 46 | 0 | 0 | 1 | 0.0031 |
+| structures | 48 | 0 | 48 | 0 | 0 | 1 | 0.0026 |
+| negation | 32 | 0 | 32 | 0 | 0 | 1 | 0.0020 |
+
+When only one student was right, Original means that student alone stayed right and Reversed means the other student alone became right. Both and Neither refer to outcomes after both interventions. A reversal can occur without reproducing the other student's exact wrong answer.
+
+| Split | Initial winner | Forced choice | Cases | Original | Reversed | Both | Neither |
+|---|---|---|---:|---:|---:|---:|---:|
+| all | dual | exchange | 23 | 7 | 6 | 3 | 7 |
+| all | self | exchange | 31 | 18 | 1 | 5 | 7 |
+| all | dual | third | 23 | 3 | 4 | 2 | 14 |
+| all | self | third | 31 | 14 | 3 | 1 | 13 |
+| endings | dual | exchange | 7 | 2 | 2 | 2 | 1 |
+| endings | self | exchange | 14 | 8 | 1 | 2 | 3 |
+| endings | dual | third | 7 | 1 | 3 | 0 | 3 |
+| endings | self | third | 14 | 4 | 2 | 1 | 7 |
+| structures | dual | exchange | 7 | 3 | 2 | 1 | 1 |
+| structures | self | exchange | 10 | 6 | 0 | 1 | 3 |
+| structures | dual | third | 7 | 2 | 0 | 1 | 4 |
+| structures | self | third | 10 | 7 | 1 | 0 | 2 |
+| negation | dual | exchange | 9 | 2 | 2 | 0 | 5 |
+| negation | self | exchange | 7 | 4 | 0 | 2 | 1 |
+| negation | dual | third | 9 | 0 | 1 | 1 | 7 |
+| negation | self | third | 7 | 3 | 0 | 0 | 4 |
+
+The remaining questions began with both students correct or both incorrect.
+
+| Split | Initially | Forced choice | Cases | Only Dual | Only Self | Both | Neither |
+|---|---|---|---:|---:|---:|---:|---:|
+| all | both | exchange | 6 | 0 | 5 | 1 | 0 |
+| all | neither | exchange | 66 | 8 | 26 | 8 | 24 |
+| all | both | third | 6 | 1 | 1 | 1 | 3 |
+| all | neither | third | 66 | 10 | 19 | 1 | 36 |
+| endings | both | exchange | 3 | 0 | 3 | 0 | 0 |
+| endings | neither | exchange | 22 | 2 | 8 | 1 | 11 |
+| endings | both | third | 3 | 0 | 1 | 1 | 1 |
+| endings | neither | third | 22 | 0 | 4 | 0 | 18 |
+| structures | both | exchange | 1 | 0 | 1 | 0 | 0 |
+| structures | neither | exchange | 30 | 5 | 15 | 6 | 4 |
+| structures | both | third | 1 | 0 | 0 | 0 | 1 |
+| structures | neither | third | 30 | 5 | 10 | 1 | 14 |
+| negation | both | exchange | 2 | 0 | 1 | 1 | 0 |
+| negation | neither | exchange | 14 | 1 | 3 | 1 | 9 |
+| negation | both | third | 2 | 1 | 0 | 0 | 1 |
+| negation | neither | third | 14 | 5 | 5 | 0 | 4 |
+
+Each direction is also counted separately against its own original answers.
+
+| Split | Recipient | Forced choice | Original correct | Gained | Lost |
+|---|---|---|---:|---:|---:|
+| all | dual | exchange | 29 | 22 | 18 |
+| all | self | exchange | 37 | 43 | 8 |
+| all | dual | third | 29 | 15 | 22 |
+| all | self | third | 37 | 26 | 20 |
+| endings | dual | exchange | 10 | 6 | 6 |
+| endings | self | exchange | 17 | 13 | 4 |
+| endings | dual | third | 10 | 3 | 8 |
+| endings | self | third | 17 | 7 | 10 |
+| structures | dual | exchange | 8 | 12 | 4 |
+| structures | self | exchange | 11 | 24 | 3 |
+| structures | dual | third | 8 | 7 | 5 |
+| structures | self | third | 11 | 12 | 4 |
+| negation | dual | exchange | 11 | 4 | 8 |
+| negation | self | exchange | 9 | 6 | 1 |
+| negation | dual | third | 11 | 5 | 9 |
+| negation | self | third | 9 | 7 | 6 |
+
+### Can Self start the same way without a second model?
+
+All 128 held questions diverged at the first work token. The exchange used Dual to choose that token for Self or vice versa. The third-token intervention used a similarly likely alternative under the receiving model. Both require two files. The [constant opening test](ACTIVATIONS.md#can-one-fixed-opening-recover-the-benefit-of-the-exchange) only loads Self during evaluation.
+
+Dual produced 2 distinct openings on 96 fitting prompts. The most common received 94 votes. Excluding it, the control received 93 votes. Among 128 other prompts, Dual produced 2 distinct openings. The fixed choices matched 122 and 6 respectively. Choices cost one of the 768 tokens.
+
+Below, six means complete six-question groups and pairs means complete negation pairs. Limit counts work fields closed by the controller at its cap. Matches require identical final text, length, completion and stopping state to Self with the exchanged token. They do not establish equality of intermediate work.
+
+| Run | Six /16 | Pairs /16 | Limit /128 | Tokens | Matches /128 |
+|---|---:|---:|---:|---:|---:|
+| dual original | 0 | 2 | 128 | 95,525 | 23 |
+| dual exchange | 0 | 2 | 98 | 88,227 | 19 |
+| dual third | 0 | 0 | 118 | 93,683 | 19 |
+| self original | 0 | 0 | 5 | 8,323 | 2 |
+| self exchange | 0 | 3 | 109 | 91,217 | 128 |
+| self third | 0 | 2 | 48 | 43,646 | 22 |
+
+Gains and losses count teacher successes compared with the receiving student's original answers. Reset, common and alternate use Self as their reference. These questions have already been studied.
+
+| Run | Split | Correct | Teacher | Kept | Missing | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| dual original | all | 31 | 126 | 29 | 97 | 0 | 0 |
+| dual original | endings | 12 | 46 | 10 | 36 | 0 | 0 |
+| dual original | structures | 8 | 48 | 8 | 40 | 0 | 0 |
+| dual original | negation | 11 | 32 | 11 | 21 | 0 | 0 |
+| dual exchange | all | 33 | 126 | 33 | 93 | 22 | 18 |
+| dual exchange | endings | 10 | 46 | 10 | 36 | 6 | 6 |
+| dual exchange | structures | 16 | 48 | 16 | 32 | 12 | 4 |
+| dual exchange | negation | 7 | 32 | 7 | 25 | 4 | 8 |
+| dual third | all | 22 | 126 | 22 | 104 | 15 | 22 |
+| dual third | endings | 5 | 46 | 5 | 41 | 3 | 8 |
+| dual third | structures | 10 | 48 | 10 | 38 | 7 | 5 |
+| dual third | negation | 7 | 32 | 7 | 25 | 5 | 9 |
+| self original | all | 37 | 126 | 37 | 89 | 0 | 0 |
+| self original | endings | 17 | 46 | 17 | 29 | 0 | 0 |
+| self original | structures | 11 | 48 | 11 | 37 | 0 | 0 |
+| self original | negation | 9 | 32 | 9 | 23 | 0 | 0 |
+| self exchange | all | 72 | 126 | 72 | 54 | 43 | 8 |
+| self exchange | endings | 26 | 46 | 26 | 20 | 13 | 4 |
+| self exchange | structures | 32 | 48 | 32 | 16 | 24 | 3 |
+| self exchange | negation | 14 | 32 | 14 | 18 | 6 | 1 |
+| self third | all | 43 | 126 | 43 | 83 | 26 | 20 |
+| self third | endings | 14 | 46 | 14 | 32 | 7 | 10 |
+| self third | structures | 19 | 48 | 19 | 29 | 12 | 4 |
+| self third | negation | 10 | 32 | 10 | 22 | 7 | 6 |
 
 ### Which blocks affect when the student closes its work?
 

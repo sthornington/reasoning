@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**We still have a large gap to the 120B teacher.** The student that learned to answer deductions in the fewest tokens kept just 32 of 126 teacher successes. The most accurate version kept 37, gaining 31 but losing 23 previously correct answers. The [deduction study](#did-the-saved-student-reason-more-efficiently) separates each improvement from its cost in lost decisions.
+**Changing the first generated token raised retention from 37 to 72 of 126 teacher successes on deductions.** The edited student took about eleven times as many tokens. It still lost eight answers it previously shared with the 120B teacher. The [first-token test](#can-one-choice-change-the-rest-of-the-solution) gives us a specific behavior to investigate. It has yet to transfer to independent problems or a smaller file.
 
 On [offline search](#what-else-changed-when-the-student-learned-to-answer-quickly), transferring a matched clue state during training raised retention from 120 to 128 of 188 teacher successes. Transferring the wrong state reached 127. Those two training runs changed the adapter weights in [almost the same direction](#how-similar-were-the-weights-learned-with-the-wrong-donor). We cannot credit the matched clues for that gain.
 
@@ -10792,7 +10792,21 @@ The two donor conditions gave the same completed answer on 104 of 128 deductions
 
 We added the last two controls after seeing the first three results. Among teacher successes, 126 searches worked with either donor, two with the matched donor alone and one with the mismatched donor alone. That leaves little evidence for a benefit specific to matching the donor. Swap lost 12 searches that Dual had solved. It chose the wrong later action in six and reached the wrong verdict in six. An intervention limited to the opening action would miss all 12 failures. Self lost 20, including 13 at a later call. These are archived catalogs. We have yet to establish live research performance.
 
-The [first disagreement experiment](reports/cognition.md#which-decisions-follow-the-first-different-token) asks a different question. When Dual and Self start from the same prompt, can a single choice explain why one succeeds where the other fails? We exchange only the first token on which they disagree, let each finish independently and compare against a third token of similar probability. A decision that follows the exchanged token would give us a specific point to investigate inside the model.
+### Can one choice change the rest of the solution?
+
+**One choice at the start of work nearly doubled the number of teacher successes retained by Self.** In the [first disagreement experiment](reports/cognition.md#which-decisions-follow-the-first-different-token), Dual and Self diverged on the first token on every one of the 128 questions withheld from training. Each started again with the other student's first token, then finished using only its own weights. The third-token control used the closest available alternative in logit value to the donor choice under the receiving student.
+
+| Student and opening | New endings /46 | New structures /48 | Negations /32 | Kept /126 | Gained | Lost | Tokens on all 128 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Self alone | 17 | 11 | 9 | 37 | 0 | 0 | 8,323 |
+| Self with Dual's opening | 26 | 32 | 14 | 72 | 43 | 8 | 91,217 |
+| Self with third token | 14 | 19 | 10 | 43 | 26 | 20 | 43,646 |
+
+The biggest gain came on new structures, where Self won 24 answers it had missed and lost three it had solved. The cost changed sharply. With Dual's opening the controller had to close Self's work on 109 questions, up from five. The third token caused 48 forced closures. We cannot separate better reasoning from the extra time spent working here. Self with Dual's opening solved three complete negation pairs and no six-question group.
+
+The reverse exchange took Dual from 29 to 33 teacher successes with 22 gains and 18 losses. On the 54 questions where the teacher and exactly one student were initially correct, both exchanges together preserved the original winner 25 times and reversed it seven times. Eight times both students were right and 14 times both were wrong. On the 66 questions both students originally missed, Self alone recovered 26 and both recovered eight more. Those recoveries help explain why the total rose even though few original winners reversed.
+
+Both original trajectories replayed exactly after the interventions. The [constant opening comparison](reports/cognition.md#can-self-start-the-same-way-without-a-second-model) tests whether Self can reproduce the effect without loading Dual. We chose the most common first token on the 96 fitting prompts without consulting any answers. It won 94 times and matched Dual's first choice on 122 of 128 withheld prompts. Dual used only two different openings across these questions. This remains a diagnostic on familiar questions.
 
 The [block exchange](reports/cognition.md#which-blocks-affect-when-the-student-closes-its-work) holds the work itself fixed and asks whether a particular block of weights makes the student close its work early. We compare the effect on unfinished and completed solutions, then test whether it comes from processing the earlier history or just the current position.
 

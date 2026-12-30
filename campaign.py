@@ -516,6 +516,8 @@ def sequence_jobs():
                             import dense_offset_map
                             import dense_offset_trial
                             import dense_offset_year
+                            import dense_opening
+                            import dense_opening_trial
                             import dense_option_replay
                             import dense_output_path
                             import dense_output_trial
@@ -890,8 +892,12 @@ def sequence_jobs():
                                     breadth = list(dense_breadth.jobs())
                                     yield from breadth[:3]
                                     yield from dense_breadth_control.jobs()
+                                    yield dense_opening.job()
+                                    openings = list(dense_opening_trial.jobs())
+                                    yield from openings[:3]
                                     yield from breadth[3:]
                                     yield from dense_fork.jobs()
+                                    yield from openings[3:]
                                     yield dense_finish_site.job()
                                     yield from factors[1:]
                                     yield from dense_finish_site_trial.jobs()
