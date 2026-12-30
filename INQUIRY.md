@@ -1,10 +1,12 @@
 # Can the student conserve reasoning and tool use?
 
+On two fresh draws, the 3.25B student kept 50 of the 120B teacher's 80 unaided successes. Editing four rows gained two on the first draw and lost five on the second. It also lost ground on evidence and games. Both files repeated every answer and game record after shuffling.
+
 Reusing the wider student's attention state for the instructions reduced average next-token error on both smaller files. Only one became more sensitive to the right changes in the question. We still need to see whether either file solves more problems on its own.
 
 The 120B teacher solved 80 of 96 unaided pairs on two fresh draws. On earlier questions, even an answer key choosing among three runs of the edited student could retain only 55 of 80 teacher successes. Voting retained 47. Most of the remaining gap involves logic and riddles.
 
-Both 3.25B files now repeat every generated answer after shuffling the questions. Each kept 48 of the 120B teacher’s 80 unaided successes. Editing four rows recovered four teacher successes and lost four others. It gained one evidence pair and dropped from 13 to 11 games. The edit saved no bytes.
+On the earlier development questions, both 3.25B files repeated every generated answer after shuffling. Each kept 48 of the 120B teacher’s 80 unaided successes. Editing four rows recovered four teacher successes and lost four others. It gained one evidence pair and dropped from 13 to 11 games. The edit saved no bytes.
 
 Reading prompts individually and then decoding in parallel eliminated the measured order differences in a short, controlled test. Across two files and two draws, shuffling changed 14 of 9,216 next-token choices with grouped prompts and zero with separate prompts. This first test supplied identical histories.
 
@@ -10652,6 +10654,22 @@ The [attention experiment](reports/cognition.md#does-a-saved-system-message-prot
 The teacher finished 201 of 224 individual answers and got 199 right. Twenty-two rule questions and one logic question used all 768 tokens without a finished answer. Two finished riddle answers were wrong. A student can pick up a rule pair by finishing on time. We will count that success separately when asking whether the student preserved the teacher's correct decisions.
 
 The six student files were frozen before the teacher ran. No student gets the teacher's answers. Each will use the same 768-token limit, with space reserved for its final answer. The teacher chose when to stop working on its own. Both draws use familiar task families. Independent research with tools remains a separate test.
+
+### Which teacher successes survived on the fresh questions?
+
+**The four-row edit failed to transfer.** On the first draw it gained two of the teacher's reasoning pairs and lost none. On the second it lost five and gained none. Both files reproduced their full work and answers in the shuffled run. Reordering the requests cannot explain the reversal between draws in these runs.
+
+| 120B successes retained | Available | 3.25B Dual | Four-row edit | Gained | Lost |
+|---|---:|---:|---:|---:|---:|
+| Unaided, first draw | 39 | 25 | 27 | 2 | 0 |
+| Unaided, second draw | 41 | 25 | 20 | 0 | 5 |
+| Unaided, combined | 80 | 50 | 47 | 2 | 5 |
+| Supplied evidence | 16 | 16 | 14 | 0 | 2 |
+| Interactive games | 24 | 17 | 14 | 5 | 8 |
+
+The [fresh comparison](reports/cognition.md#what-transfers-to-two-fresh-draws-with-fixed-inference) also counts successes the teacher missed. Including them, Dual solved 52 of 96 unaided pairs and the edit solved 49. Neither edit nor request order changed the 1,523,447,040-byte deployment size. These games test execution after two legal observations. Both observations suffice to deduce the mapping, so winning gives little evidence about choosing the most informative experiment. Supplied evidence tests reading. It leaves independent search untested here.
+
+Logic and riddles account for 24 of the 30 teacher pairs Dual missed. Dual retained one of 15 logic pairs and four of 14 riddles. The edited file kept zero and three. To test whether the student can reuse part of a deduction, we have [separated familiar openings from new structures](reports/cognition.md#can-the-student-reuse-a-partial-deduction). Changing only the ending leaves the same correct answer in 39 of 48 questions. We will score new structures separately and require the saved student to answer without any intervention.
 
 ### Did any execution find the missing answer?
 

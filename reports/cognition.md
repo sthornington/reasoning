@@ -43103,6 +43103,90 @@ On individual questions the teacher answered 199 of 224 correctly. Of the 25 mis
 | rule | 0 | 22 |
 | evidence | 0 | 0 |
 
+Each student ran in the original and shuffled orders. Changes count different question token paths, normalized answers, full answer records and game records. Paths include all work tokens. Games compare recorded actions, final answers and outcomes.
+
+| Layout | File | Paths /224 | Answers /224 | Records /224 | Games /24 |
+|---|---|---:|---:|---:|---:|
+| parent | dual | 0 | 0 | 0 | 0 |
+| parent | joint | 0 | 0 | 0 | 0 |
+
+Count a student success once and only if it repeated in both orders. Kept and Missed partition the teacher successes. Extra counts student successes the teacher missed.
+
+| Layout | File | Skill | Solved | Teacher | Kept | Missed | Extra |
+|---|---|---|---:|---:|---:|---:|---:|
+| parent | dual | unaided | 52 | 80 | 50 | 30 | 2 |
+| parent | dual | draw 1 | 26 | 39 | 25 | 14 | 1 |
+| parent | dual | draw 2 | 26 | 41 | 25 | 16 | 1 |
+| parent | dual | balance | 15 | 16 | 15 | 1 | 0 |
+| parent | dual | order | 13 | 16 | 13 | 3 | 0 |
+| parent | dual | grid | 15 | 16 | 15 | 1 | 0 |
+| parent | dual | logic | 1 | 15 | 1 | 14 | 0 |
+| parent | dual | riddle | 5 | 14 | 4 | 10 | 1 |
+| parent | dual | rule | 3 | 3 | 2 | 1 | 1 |
+| parent | dual | evidence | 16 | 16 | 16 | 0 | 0 |
+| parent | dual | games | 17 | 24 | 17 | 7 | 0 |
+| parent | joint | unaided | 49 | 80 | 47 | 33 | 2 |
+| parent | joint | draw 1 | 28 | 39 | 27 | 12 | 1 |
+| parent | joint | draw 2 | 21 | 41 | 20 | 21 | 1 |
+| parent | joint | balance | 14 | 16 | 14 | 2 | 0 |
+| parent | joint | order | 13 | 16 | 13 | 3 | 0 |
+| parent | joint | grid | 15 | 16 | 15 | 1 | 0 |
+| parent | joint | logic | 0 | 15 | 0 | 15 | 0 |
+| parent | joint | riddle | 4 | 14 | 3 | 11 | 1 |
+| parent | joint | rule | 3 | 3 | 2 | 1 | 1 |
+| parent | joint | evidence | 14 | 16 | 14 | 2 | 0 |
+| parent | joint | games | 14 | 24 | 14 | 10 | 0 |
+
+Individual questions give a separate view. Partition student answers correct in both orders by whether the teacher answered correctly, stopped unfinished or gave a wrong answer. Answering an unfinished question says little about outreasoning a teacher that ran out of time.
+
+| Layout | File | Skill | Questions | Student correct | Both correct | Teacher unfinished | Teacher wrong |
+|---|---|---|---:|---:|---:|---:|---:|
+| parent | dual | all | 224 | 156 | 153 | 2 | 1 |
+| parent | dual | balance | 32 | 30 | 30 | 0 | 0 |
+| parent | dual | order | 32 | 29 | 29 | 0 | 0 |
+| parent | dual | grid | 32 | 31 | 31 | 0 | 0 |
+| parent | dual | logic | 32 | 10 | 9 | 1 | 0 |
+| parent | dual | riddle | 32 | 17 | 16 | 0 | 1 |
+| parent | dual | rule | 32 | 7 | 6 | 1 | 0 |
+| parent | dual | evidence | 32 | 32 | 32 | 0 | 0 |
+| parent | joint | all | 224 | 150 | 147 | 2 | 1 |
+| parent | joint | balance | 32 | 28 | 28 | 0 | 0 |
+| parent | joint | order | 32 | 29 | 29 | 0 | 0 |
+| parent | joint | grid | 32 | 31 | 31 | 0 | 0 |
+| parent | joint | logic | 32 | 9 | 8 | 1 | 0 |
+| parent | joint | riddle | 32 | 17 | 16 | 0 | 1 |
+| parent | joint | rule | 32 | 6 | 5 | 1 | 0 |
+| parent | joint | evidence | 32 | 30 | 30 | 0 | 0 |
+
+Edit compares Joint against Dual on the same layout. Cut compares a narrower layout against Parent with the same editing method. Only teacher successes enter these comparisons. Passing an edit requires a strict increase on both unaided draws. Both tests require stability and zero losses on any protected skill, evidence or games. A pass would establish retention relative to the starting student on this panel only.
+
+| Test | Layout | File | Stable | No losses | Both draws improved | Result |
+|---|---|---|---|---|---|---|
+| Edit | parent | joint | yes | no | no | fail |
+
+| Test | Layout | File | Skill | Before | After | Gained | Lost |
+|---|---|---|---|---:|---:|---:|---:|
+| Edit | parent | joint | unaided | 50 | 47 | 2 | 5 |
+| Edit | parent | joint | draw 1 | 25 | 27 | 2 | 0 |
+| Edit | parent | joint | draw 2 | 25 | 20 | 0 | 5 |
+| Edit | parent | joint | balance | 15 | 14 | 0 | 1 |
+| Edit | parent | joint | order | 13 | 13 | 1 | 1 |
+| Edit | parent | joint | grid | 15 | 15 | 0 | 0 |
+| Edit | parent | joint | logic | 1 | 0 | 0 | 1 |
+| Edit | parent | joint | riddle | 4 | 3 | 1 | 2 |
+| Edit | parent | joint | rule | 2 | 2 | 0 | 0 |
+| Edit | parent | joint | evidence | 16 | 14 | 0 | 2 |
+| Edit | parent | joint | games | 17 | 14 | 5 | 8 |
+
+Parameters and bytes include the adapter. Buffers are reported GPU allocations for weights, adapter, compute and cache. They exclude host allocations. Seconds measure generation calls including games and exclude model loading. Tokens exclude ignored padding.
+
+| Layout | File | Order | Parameters | Bytes | Buffers MiB | Seconds | Tokens |
+|---|---|---|---:|---:|---:|---:|---:|
+| parent | dual | first | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 266.75 | 189024 |
+| parent | dual | mixed | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 276.57 | 189024 |
+| parent | joint | first | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 265.44 | 186851 |
+| parent | joint | mixed | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 277.36 | 186851 |
+
 ### Does a saved system message protect the smaller model?
 
 We [registered a test](ACTIVATIONS.md#does-compression-damage-the-shared-instructions-before-the-question-arrives) of how much damage happened before the model saw any question. The wider Dual file supplies only the keys and values for the shared instructions up to the opening user delimiter. They span 139 reasoning tokens, 134 tool tokens and 165 game tokens. No question, evidence, work or answer is part of the stored prefix. The narrower model processes the rest with its own weights. This only applies when the system message matches exactly.
@@ -43189,6 +43273,16 @@ Layer zero agreed exactly in every case. For each later layer we summed the squa
 | conditional | values | 15 | 0.59245 |
 | local | keys | 17 | 0.21407 |
 | local | values | 15 | 0.56822 |
+
+### Can the student reuse a partial deduction?
+
+This test isolates the effect of reading the first two clues in a four-clue problem. On one ending a change of one name alters the answer. On another the same change leaves the answer alone. A third prefix preserves the original partial truth counts with different clues. A full group requires all six correct. Negation uses two questions per group.
+
+Only 96 fitting questions are eligible for training. On the 48 familiar prefixes with new endings, 39 correct answers repeat the fitting answer in the corresponding position. Treat those results as a familiarity check. The stronger tests use 48 questions with new prefix structures and 32 ordinary negation questions.
+
+One preliminary update on fitting examples verified gradients, export, reload and restoration. This check used enumerated labels and did not evaluate transfer.
+
+The independent 120B comparison is pending.
 
 ### Did the tied rows improve independent decisions?
 
