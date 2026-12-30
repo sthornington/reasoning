@@ -2,6 +2,7 @@
 
 from collections import Counter
 
+import dense_map_report as mapping
 import dense_signal as signal
 import dense_trial as t
 import rule_anchor_report as a
@@ -77,7 +78,7 @@ def searches(earlier, mode="direct"):
         raise ValueError("Unknown earlier condition")
     if not earlier and not t.marker(d.ORIGINAL, mode).is_file():
         return []
-    lineup = EARLIER if earlier else t.ORDER
+    lineup = EARLIER if earlier else (*t.ORDER, *mapping.s.ORDER)
     path = a.trial.marker if earlier else t.marker
     refs = teacher()
     output = {}
@@ -132,6 +133,11 @@ def searches(earlier, mode="direct"):
         )
     if not rows:
         return []
+    note = ""
+    if mode == "tools":
+        note = " The same trained adapter is active on all search and reading steps. It adds 737,280 parameters and 1,476,960 bytes to every file."
+    if set(d.SUBSETS).intersection(output):
+        note += " The map rows use the [eight-layer selections](reports/cognition.md#which-corrections-helped-at-both-ends-of-the-layer-sweep). The reset repeats uniform compression."
     return [
         "### Which tool decisions changed after correcting the smaller model?"
         if earlier
@@ -141,7 +147,7 @@ def searches(earlier, mode="direct"):
             else "### Does the same correction preserve the organized student’s searches?"
         ),
         "",
-        f"Each file has up to 24 tokens per action and must make precisely the required requests and cite its answer. Reading provides the evidence at the start. Gains and losses compare with the first row. Missed counts cases solved by the 120B teacher alone in that comparison. The teacher solved {len(refs[0]['search'])} searches and {len(refs[0]['reading'])} readings at 24 tokens, then {len(refs[1]['search'])} and {len(refs[1]['reading'])} at 768. MiB totals reported server buffers. Seconds cover batch generation.",
+        f"Each file has up to 24 tokens per action and must make precisely the required requests and cite its answer. Reading provides the evidence at the start.{note} Gains and losses compare with the first row. Missed counts cases solved by the 120B teacher alone in that comparison. The teacher solved {len(refs[0]['search'])} searches and {len(refs[0]['reading'])} readings at 24 tokens, then {len(refs[1]['search'])} and {len(refs[1]['reading'])} at 768. MiB totals reported server buffers. Seconds cover batch generation.",
         "",
         "| File | Search /192 | Gained | Lost | Missed 24 | Missed 768 | Read /48 | Lost read | Missed read 24 | Missed read 768 | Seconds | MiB |",
         "|---|" + "---:|" * 11,
@@ -218,7 +224,7 @@ def held():
 def reasoning(mode):
     if mode not in ("ordinary", "reserve", "resident"):
         raise ValueError("Invalid test")
-    order = t.PANELS[mode]
+    order = (*t.PANELS[mode], *mapping.s.ORDER)
     done = [k for k in order if t.marker(k, mode).is_file()]
     if not done:
         return []
@@ -311,7 +317,9 @@ def report():
         *searches(True),
         *deployment(),
         *held(),
+        *mapping.report(),
         *searches(False),
         *searches(False, "tools"),
+        *mapping.year(),
         *(line for m in ("reserve", "ordinary", "resident") for line in reasoning(m)),
     ]

@@ -24,45 +24,56 @@ ORDER = (
     d.ARMS[3],
     LAST,
 )
-ADAPTED = ("tools", "resident")
+ADAPTED = ("tools", "resident", "year")
 MODES = ("direct", "reserve", "ordinary", *ADAPTED)
 PANELS = {
     "direct": ORDER,
     "reserve": ORDER,
     "ordinary": (d.ORIGINAL, d.PACKED, d.ARMS[0], d.ARMS[4], LAST),
     "tools": ORDER,
+    "year": ORDER,
     "resident": (d.ORIGINAL, d.PACKED, d.ARMS[0], d.ARMS[4], LAST),
 }
 TEACHER = L.path("teacher", "ordinary")
 
 
 def marker(k, mode):
-    if k not in PANELS[mode]:
+    if k not in PANELS[mode] and k not in (*d.SUBSETS, d.BACK):
         raise ValueError("Unknown comparison")
     return d.ROOT / mode / (k + ".json")
 
 
 def model(k):
+    if k == d.BACK:
+        return d.model(d.PACKED)
     return d.model(d.ORIGINAL if k == LAST else k)
 
 
 def info(k):
+    if k in d.SUBSETS:
+        import dense_select
+
+        return dense_select.records()["files"][k]
     if k in (LAST, d.ORIGINAL):
         return d.source()
-    if k == d.PACKED:
+    if k in (d.PACKED, d.BACK):
         return d.packed()
     return edits.records()["files"][k]
 
 
 def config(k, mode):
     marker(k, mode)
-    policy = {"tools": "direct", "resident": "reserve"}.get(mode, mode)
+    policy = {"tools": "direct", "resident": "reserve", "year": "direct"}.get(
+        mode, mode
+    )
     if policy == "direct":
-        cfg = search.config("intact-restored", policy)
+        cfg = search.config("intact-restored", "year" if mode == "year" else policy)
         if (
             cfg["model"] != d.WEIGHTS
             or cfg["adapter"] is not None
-            or cfg["widths"] != [edits.N] * 26
+            or (mode != "year" and cfg["widths"] != [edits.N] * 26)
+            or cfg["mode"] != "direct"
+            or cfg["budget"] != 24
         ):
             raise ValueError("Incompatible source")
     else:
@@ -90,6 +101,9 @@ def groups(doc, cfg):
         data = doc["data"]
         if doc["config"] != cfg or digest(data) != doc["digest"]:
             raise ValueError("Changed search")
+        if cfg["panel"] == "year":
+            result = search.year.other.categories(search.results("year", data, cfg))
+            return {k: v[1] for k, v in result.items()}
         result = (
             search.results("direct", data, cfg)
             if cfg["adapter"]
@@ -117,11 +131,10 @@ def checked(k, mode, file=None):
     cfg = config(k, mode)
     doc = read(file or marker(k, mode))
     scores = groups(doc, cfg)
-    if k == LAST:
-        checked(d.ORIGINAL, mode)
-        if replay(doc, cfg["mode"]) != replay(
-            read(marker(d.ORIGINAL, mode)), cfg["mode"]
-        ):
+    if k in (LAST, d.BACK):
+        parent = d.PACKED if k == d.BACK else d.ORIGINAL
+        checked(parent, mode)
+        if replay(doc, cfg["mode"]) != replay(read(marker(parent, mode)), cfg["mode"]):
             raise ValueError("Changed original replies")
     return scores
 
@@ -137,7 +150,7 @@ def run(k, mode):
     adapter = trained.path("plain") if mode in ADAPTED else None
     if cfg["mode"] == "direct":
         data = search.collect(
-            cfg["role"], cfg["mode"], path, cfg, adapter, dest.with_suffix(".log")
+            cfg["role"], cfg["panel"], path, cfg, adapter, dest.with_suffix(".log")
         )
         write(tmp, {"config": cfg, "data": data, "digest": digest(data)})
     else:
@@ -168,6 +181,8 @@ def job(k, mode):
         deps.extend([trained.DONE, marker(k, "direct")])
     if mode == "resident":
         deps.extend([marker(k, "tools"), marker(k, "reserve")])
+    if mode == "year":
+        deps.extend([search.season.marker("teacher"), marker(k, "tools")])
     if mode in ("reserve", "ordinary"):
         deps.extend([TEACHER, L.INPUTS, marker(k, "direct")])
     return campaign.Work(
@@ -186,6 +201,8 @@ def early():
         yield job(k, "tools")
     for k in ORDER[1:4]:
         yield job(k, "reserve")
+    for k in ORDER:
+        yield job(k, "year")
 
 
 def later():

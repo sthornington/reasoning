@@ -34177,6 +34177,63 @@ Each value measures squared error relative to the original signal on 256 held st
 | Vocabulary | restored-table | 0.001705 | 0.002382 | 0.000598 | 0.000469 | 0.023875 | 0.028632 | 0.026677 | 0.008118 | 253 |
 | Vocabulary | matched-table | 0.028711 | 0.004768 | 0.004029 | 0.007807 | 0.026615 | 0.032392 | 0.031773 | 0.032157 | 251 |
 
+### Which corrections helped at both ends of the layer sweep?
+
+We [intervened on each layer](ACTIVATIONS.md#which-of-the-26-layer-corrections-should-we-keep) in the same compressed file. Add measures the reduction in mean target loss when correcting just that layer. Keep measures the cost of removing it from the fully corrected model. Positive numbers favor the correction. Rank combines the ordering by effect within each of eight domains under each intervention. Loss is in nats per scored token. The probes include supplied work and measure local decisions. The tool adapter is active only on the two tool domains.
+
+| File | Layers starting from zero | Codes changed | Bytes without adapter |
+|---|---|---:|---:|
+| map-top | 3, 4, 6, 8, 12, 16, 17, 25 | 2,843,090 | 1,521,970,080 |
+| map-bottom | 7, 10, 13, 14, 15, 18, 19, 20 | 2,854,022 | 1,521,970,080 |
+| map-random | 0, 3, 5, 6, 10, 12, 20, 24 | 2,840,230 | 1,521,970,080 |
+| map-matched | 3, 4, 6, 8, 12, 16, 17, 25 | 2,843,090 | 1,521,970,080 |
+
+The two rankings share 6 of eight highest layers. Spearman rank correlation across 26 layers is +0.440. The held ranks are diagnostic. We kept the original eight layers fixed. The mean effects of adding and keeping a correction differ in sign at 3 layers on the fit split and 4 on the held split.
+
+| Layer | Rank | Add | Keep | Held rank | Held add | Held keep |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 1 | +0.02957 | +0.02633 | 5 | +0.01090 | +0.01179 |
+| 6 | 2 | +0.02145 | +0.03024 | 3 | +0.01564 | +0.02429 |
+| 17 | 3 | +0.01233 | +0.00964 | 2 | +0.01179 | +0.01534 |
+| 25 | 4 | +0.01102 | +0.01173 | 1 | +0.01105 | +0.01442 |
+| 8 | 5 | +0.01770 | +0.02033 | 13 | +0.01436 | +0.02047 |
+| 12 | 6 | +0.00889 | +0.01324 | 6 | +0.01679 | +0.00685 |
+| 3 | 7 | +0.00683 | +0.01565 | 22 | -0.01399 | +0.00319 |
+| 16 | 8 | +0.00993 | +0.00430 | 7 | +0.01298 | +0.01009 |
+| 22 | 9 | +0.00295 | +0.00683 | 21 | +0.00190 | +0.00287 |
+| 9 | 10 | +0.00724 | +0.01246 | 26 | -0.01471 | -0.00946 |
+| 11 | 11 | -0.00594 | -0.00485 | 10 | +0.01722 | +0.00958 |
+| 2 | 12 | -0.00739 | -0.00552 | 12 | +0.00646 | +0.00383 |
+| 23 | 13 | -0.00086 | -0.00025 | 15 | -0.00229 | -0.00010 |
+| 21 | 14 | +0.00188 | -0.00385 | 23 | -0.00354 | -0.00187 |
+| 5 | 15 | -0.00037 | -0.01955 | 18 | -0.00502 | -0.00606 |
+| 1 | 16 | -0.01237 | -0.01223 | 9 | +0.00387 | +0.00490 |
+| 24 | 17 | -0.00683 | -0.00555 | 19 | -0.00882 | -0.00244 |
+| 0 | 18 | -0.00159 | +0.00886 | 11 | +0.02562 | +0.01940 |
+| 13 | 19 | -0.00976 | -0.00547 | 8 | +0.00701 | +0.00833 |
+| 14 | 20 | -0.01226 | -0.01380 | 20 | +0.00534 | -0.00295 |
+| 10 | 21 | -0.00515 | +0.00394 | 24 | -0.00604 | -0.00781 |
+| 20 | 22 | -0.00456 | -0.00841 | 14 | -0.00189 | +0.00257 |
+| 19 | 23 | -0.01513 | -0.01543 | 16 | -0.00541 | +0.00052 |
+| 7 | 24 | -0.01854 | -0.01293 | 4 | +0.00409 | +0.00947 |
+| 15 | 25 | -0.01085 | -0.00654 | 25 | -0.00636 | -0.01299 |
+| 18 | 26 | -0.00751 | -0.01489 | 17 | -0.00344 | -0.00545 |
+
+Each split has 64 training histories with two scored decisions per history. Correct counts exact top-token choices. Tools counts the subset from requests and verdicts. All configurations use the same vocabulary. Each scan returns to both starting configurations and requires identical predictions and losses.
+
+| Split and correction | Logic | Riddle | Arithmetic | Order | Grid | Evidence | Request | Verdict | Mean | Tools /32 | Correct /128 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fit uniform | 8.0265 | 4.0703 | 0.0005 | 7.0734 | 0.4398 | 8.7778 | 0.1136 | 0.0014 | 3.5629 | 31 | 73 |
+| Fit all | 7.8236 | 4.3641 | 0.0019 | 7.0612 | 0.4325 | 8.4122 | 0.0754 | 0.0017 | 3.5216 | 31 | 72 |
+| Held uniform | 8.1254 | 5.3318 | 0.0057 | 6.7690 | 0.9691 | 7.7723 | 0.0032 | 0.0016 | 3.6223 | 32 | 69 |
+| Held all | 7.8090 | 5.7139 | 0.0453 | 6.7482 | 0.8552 | 7.4803 | 0.0038 | 0.0017 | 3.5822 | 32 | 69 |
+| Held high | 8.0750 | 5.4278 | 0.0056 | 6.6234 | 0.8506 | 7.3831 | 0.0028 | 0.0011 | 3.5462 | 32 | 69 |
+| Held low | 8.0385 | 5.3686 | 0.0103 | 6.8059 | 0.9215 | 7.9736 | 0.0037 | 0.0023 | 3.6406 | 32 | 71 |
+| Held random | 8.1326 | 5.4658 | 0.0119 | 6.7097 | 0.9499 | 7.7036 | 0.0039 | 0.0017 | 3.6224 | 32 | 70 |
+| Held matched | 8.1746 | 5.3595 | 0.0087 | 6.7094 | 0.9400 | 7.5740 | 0.0034 | 0.0013 | 3.5964 | 32 | 70 |
+
+A separate reader loaded the exported files with no in-memory swaps. For uniform, all, high, low and random, every predicted token and target loss matched the in-memory intervention. We measured the matched control on disk under the same conditions.
+
 ### Does the same correction preserve the organized student’s searches?
 
 Each file has up to 24 tokens per action and must make precisely the required requests and cite its answer. Reading provides the evidence at the start. Gains and losses compare with the first row. Missed counts cases solved by the 120B teacher alone in that comparison. The teacher solved 47 searches and 33 readings at 24 tokens, then 188 and 48 at 768. MiB totals reported server buffers. Seconds cover batch generation.
@@ -34204,6 +34261,68 @@ The second row compares the initial compression against the source. All later ro
 | restored-table | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 164 | 0 | 0 | 6 | 0 |
 | matched-table | 3 | 1 | 1 | 0 | 0 | 0 | 0 | 163 | 0 | 0 | 6 | 0 |
 | organized-repeat | 9 | 1 | 1 | 0 | 0 | 0 | 0 | 154 | 0 | 0 | 9 | 0 |
+
+### What happens with the trained tool adapter?
+
+Each file has up to 24 tokens per action and must make precisely the required requests and cite its answer. Reading provides the evidence at the start. The same trained adapter is active on all search and reading steps. It adds 737,280 parameters and 1,476,960 bytes to every file. The map rows use the [eight-layer selections](reports/cognition.md#which-corrections-helped-at-both-ends-of-the-layer-sweep). The reset repeats uniform compression. Gains and losses compare with the first row. Missed counts cases solved by the 120B teacher alone in that comparison. The teacher solved 47 searches and 33 readings at 24 tokens, then 188 and 48 at 768. MiB totals reported server buffers. Seconds cover batch generation.
+
+| File | Search /192 | Gained | Lost | Missed 24 | Missed 768 | Read /48 | Lost read | Missed read 24 | Missed read 768 | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| organized | 147 | 0 | 0 | 10 | 45 | 41 | 0 | 2 | 7 | 21.7 | 3,691.20 |
+| uniform | 139 | 5 | 13 | 17 | 53 | 42 | 1 | 3 | 6 | 21.0 | 3,370.27 |
+| restored-ffn | 136 | 4 | 15 | 15 | 56 | 41 | 2 | 3 | 7 | 21.2 | 3,370.27 |
+| matched-ffn | 145 | 8 | 10 | 17 | 47 | 42 | 1 | 3 | 6 | 20.6 | 3,370.27 |
+| restored-both | 139 | 3 | 11 | 15 | 53 | 41 | 2 | 3 | 7 | 20.4 | 3,370.27 |
+| restored-table | 141 | 6 | 12 | 16 | 51 | 40 | 1 | 3 | 8 | 20.5 | 3,370.27 |
+| matched-table | 141 | 5 | 11 | 17 | 51 | 43 | 1 | 3 | 5 | 20.5 | 3,370.27 |
+| organized-repeat | 147 | 0 | 0 | 10 | 45 | 41 | 0 | 2 | 7 | 21.2 | 3,691.20 |
+| map-top | 139 | 6 | 14 | 18 | 53 | 43 | 1 | 3 | 5 | 20.5 | 3,370.27 |
+| map-bottom | 142 | 5 | 10 | 13 | 50 | 41 | 1 | 3 | 7 | 20.4 | 3,370.27 |
+| map-random | 135 | 6 | 18 | 19 | 57 | 41 | 2 | 4 | 7 | 20.6 | 3,370.27 |
+| map-matched | 139 | 6 | 14 | 19 | 53 | 42 | 1 | 3 | 6 | 20.6 | 3,370.27 |
+| map-reset | 139 | 5 | 13 | 17 | 53 | 42 | 1 | 3 | 6 | 20.6 | 3,370.27 |
+
+The second row compares the initial compression against the source. All later rows compare with the second row. The first five causes divide the lost searches. The last five divide all failed searches. First and Later include wrong or missing requests. Extra means a further request after retrieving the required records. Answer covers a wrong verdict or citation after the correct calls. Invalid means no valid final action after the right requests.
+
+| File | Gained | Lost | First | Later | Extra | Answer | Invalid | All first | All later | All extra | All answer | All invalid |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| organized | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 3 | 0 | 18 | 0 |
+| uniform | 5 | 13 | 0 | 2 | 2 | 9 | 0 | 24 | 4 | 2 | 23 | 0 |
+| restored-ffn | 5 | 8 | 1 | 0 | 0 | 7 | 0 | 25 | 1 | 1 | 29 | 0 |
+| matched-ffn | 10 | 4 | 0 | 1 | 0 | 3 | 0 | 24 | 4 | 1 | 18 | 0 |
+| restored-both | 7 | 7 | 1 | 1 | 0 | 5 | 0 | 25 | 3 | 1 | 24 | 0 |
+| restored-table | 3 | 1 | 0 | 0 | 0 | 1 | 0 | 24 | 3 | 1 | 23 | 0 |
+| matched-table | 3 | 1 | 0 | 0 | 0 | 1 | 0 | 24 | 2 | 1 | 24 | 0 |
+| organized-repeat | 13 | 5 | 0 | 1 | 0 | 4 | 0 | 24 | 3 | 0 | 18 | 0 |
+| map-top | 4 | 4 | 0 | 0 | 0 | 4 | 0 | 24 | 1 | 1 | 27 | 0 |
+| map-bottom | 6 | 3 | 0 | 0 | 0 | 3 | 0 | 24 | 1 | 2 | 23 | 0 |
+| map-random | 1 | 5 | 0 | 0 | 0 | 5 | 0 | 24 | 4 | 2 | 27 | 0 |
+| map-matched | 3 | 3 | 0 | 1 | 0 | 2 | 0 | 24 | 6 | 0 | 23 | 0 |
+| map-reset | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 4 | 2 | 23 | 0 |
+
+### Can the organized student retain its unaided reasoning after compression?
+
+This development panel uses different problems from the earlier 1.38 GB screen. Every model receives up to 768 tokens per response. The teacher ends its own work. Students may use 741 tokens before a three-token transition and a 24-token answer allowance. Prior reserve is the archived baseline from the same organized file. Unaided counts the six reasoning families and excludes supplied evidence. Games require two legal tests and a correct final mapping. Seconds cover generation and MiB totals reported buffers.
+
+| File | Unaided /96 | Arithmetic | Order | Grid | Logic | Riddles | Rule | Evidence /16 | Games /24 | Unfinished /224 | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 79 | 16 | 16 | 16 | 14 | 14 | 3 | 16 | 24 | 26 | 1044.0 | — |
+| Prior reserve | 49 | 16 | 14 | 15 | 0 | 1 | 3 | 12 | 20 | 1 | 365.8 | 3,689.79 |
+| organized | 49 | 16 | 14 | 15 | 0 | 1 | 3 | 12 | 20 | 1 | 376.8 | 3,689.79 |
+
+Changes compare with the newly loaded organized model under this same response policy. Shared losses are earlier successes shared by the teacher and that model.
+
+| File | Domain | Gained | Lost | Teacher successes missed | Shared losses |
+|---|---|---:|---:|---:|---:|
+| organized | unaided | 0 | 0 | 32 | 0 |
+| organized | balance | 0 | 0 | 0 | 0 |
+| organized | order | 0 | 0 | 2 | 0 |
+| organized | grid | 0 | 0 | 1 | 0 |
+| organized | logic | 0 | 0 | 14 | 0 |
+| organized | riddle | 0 | 0 | 13 | 0 |
+| organized | rule | 0 | 0 | 2 | 0 |
+| organized | evidence | 0 | 0 | 4 | 0 |
+| organized | games | 0 | 0 | 4 | 0 |
 
 ### Did the tied rows improve independent decisions?
 

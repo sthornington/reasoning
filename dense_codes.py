@@ -164,11 +164,13 @@ def selection(k):
     }
 
 
-def deploy(gg, k, tables, mats):
+def deploy(gg, k, tables, mats, *, subset=None):
     import numpy as np
 
     edits = {}
-    chosen = selection(k)
+    if (k in d.SUBSETS) != (subset is not None):
+        raise ValueError("Wrong correction plan")
+    chosen = selection(k) if subset is None else subset
     for key, index in chosen.items():
         file = patch(key, index)
         if checksum(file) != mats[key]["files"][index]:

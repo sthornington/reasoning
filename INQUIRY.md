@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+Six of the eight highest-ranked layers repeated on a second set of examples. Correcting just those eight layers improved the probability of the right next token. The 1.52 GB student still completed 139 of 192 searches, exactly as many as uniform compression. Its 1.86 GB parent completed 147 with the same tool adapter.
+
 The corrected 1.38 GB student improved from 716 to 746 answers with the evidence provided, but completed six fewer searches. Seven of the nine newly broken searches failed at the first request. On a second student, the same correction improved searches and hurt reading. Neither student preserved all of its parent’s successes.
 
 [The stronger reasoning student](INQUIRY.md#does-code-correction-transfer-to-the-stronger-student) shrank from 1.86 GB to 1.52 GB with all channels intact. Its corrected file completed 27 of 192 searches and 28 of 48 reading tasks. Its parent completed 29 and 36. The 120B teacher completed 188 and 48 with time to deliberate.
@@ -9280,6 +9282,59 @@ The [new activation map](ACTIVATIONS.md#can-code-correction-protect-the-stronger
 Against uniform compression the layer correction [gained seven searches and lost one](reports/cognition.md#does-the-same-correction-preserve-the-organized-students-searches). It also got eight fewer reading tasks right. The largest obstacle already existed in the source. It made a wrong or missing first request in 154 of the 192 searches. Reloading it after all six variants reproduced every original action.
 
 The reduction in isolated layer error repeated across both students. The change in autonomous search performance reversed direction. Both students belong to the same model family, and the calibration tasks changed. These results cannot establish transfer to a different architecture or teacher.
+
+### Can the trained adapter preserve independent tool use?
+
+**The adapter brought the organized student back to 147 successful searches. Uniform compression lost thirteen of those searches and gained five.** Without the adapter, the same two files completed 29 and 21 searches. We kept [the previously trained adapter](INQUIRY.md#did-the-intact-student-learn-to-use-the-tools) on for all 240 tasks in each run below. The student had to decide which offline catalog to request, what to ask and when to answer. The 48 reading controls supplied the records at the outset.
+
+| Student with adapter at 24 tokens per action | Search /192 | Gained vs parent | Lost vs parent | Read /48 | Teacher searches missed at 24 | Teacher searches missed at 768 |
+|---|---:|---:|---:|---:|---:|---:|
+| Organized parent | 147 | 0 | 0 | 41 | 10 | 45 |
+| Uniform compression | 139 | 5 | 13 | 42 | 17 | 53 |
+| All feed-forward layers corrected | 136 | 4 | 15 | 41 | 15 | 56 |
+| Matched layer changes | 145 | 8 | 10 | 42 | 17 | 47 |
+| Vocabulary corrected | 141 | 6 | 12 | 40 | 16 | 51 |
+| Matched vocabulary changes | 141 | 5 | 11 | 43 | 17 | 51 |
+| Both corrections | 139 | 3 | 11 | 41 | 15 | 53 |
+
+The 120B teacher completed 47 searches and 33 readings with the same short deadline. It completed 188 and 48 with 768 tokens per action. Even the parent missed ten searches the teacher solved under the short deadline. Reloading the parent after the six edits reproduced all of its original actions.
+
+**Where did compression hurt?** Of the thirteen lost searches, nine reached the right records and failed at the answer or citation. Two failed on a later request and two requested an extra record. None failed at the first request. Compared with uniform compression, correcting all layers gained five searches and lost eight, seven at the final decision. The [paired outcomes and timings](reports/cognition.md#what-happens-with-the-trained-tool-adapter) give the control comparisons.
+
+The adapter adds 737,280 parameters and 1,476,960 bytes. Each compressed deployment totals 3,245,718,528 stored parameters including padding and 1,523,447,040 bytes with the adapter. The parent with adapter occupies 1,859,966,208 bytes. Reported server buffers fell from 3,691.20 to 3,370.27 MiB. The first two runs took 21.7 and 21.0 seconds for the full batch. These timings include generation across parallel tasks.
+
+### Did the layer ranking repeat?
+
+**Six of the top eight layers repeated, compared with 2.46 expected for two independent random selections.** We [added and removed each correction](ACTIVATIONS.md#which-of-the-26-layer-corrections-should-we-keep) in the 1.52 GB model. We chose the eight layers using only the first 64 histories and froze them before measuring the next 64. Both sets come from training material. Rank correlation over all 26 layers was +0.440. The sign of the average effect changed between adding and removing the same correction at four layers on the second set. The other edits can change whether a layer helps.
+
+| Corrections on the second set | Mean loss in nats, lower is better | Correct tokens /128 |
+|---|---:|---:|
+| Uniform compression | 3.6223 | 69 |
+| All 26 layers | 3.5822 | 69 |
+| Highest eight | 3.5462 | 69 |
+| Lowest eight | 3.6406 | 71 |
+| Random eight | 3.6224 | 70 |
+| Matched changes in the highest eight | 3.5964 | 70 |
+
+Layers 4, 6, 12, 16, 17 and 25 ranked in the top eight both times, counting from zero. The [fixed selection](reports/cognition.md#which-corrections-helped-at-both-ends-of-the-layer-sweep) also included layers 3 and 8. Correcting 2,843,090 codes in these eight layers gave the lowest average loss, yet the number of correct first choices stayed at 69. The lowest-ranked layers had the highest loss and two more correct choices. A separate reader reproduced all 640 predictions and target losses across the five files with corresponding in-memory measurements.
+
+**The tool probes were too easy.** Every file got all 32 request and verdict tokens right with the preceding work supplied. Those tokens accounted for just 0.13% of the reduction in mean loss from uniform compression to the top eight. In [independent searches](reports/cognition.md#what-happens-with-the-trained-tool-adapter), correcting the top eight gained four searches and lost four against uniform compression. All four losses came after getting the right records. A better test would measure the first decision where plausible answers or citations diverge after the model retrieves the evidence.
+
+| Compressed student with adapter | Search /192 | Read /48 | Searches gained vs uniform | Searches lost vs uniform | Teacher searches missed at 768 |
+|---|---:|---:|---:|---:|---:|
+| Uniform | 139 | 42 | 0 | 0 | 53 |
+| Highest eight | 139 | 43 | 4 | 4 | 53 |
+| Lowest eight | 142 | 41 | 6 | 3 | 50 |
+| Random eight | 135 | 41 | 1 | 5 | 57 |
+| Matched changes in the highest eight | 139 | 42 | 3 | 3 | 53 |
+
+Reloading the uniform model reproduced all 240 action sequences. The ranking repeated in part, but it did not predict the best autonomous search score among the tested edits. The three extra searches for the lowest eight came with one fewer correct reading, and these small differences on reused tasks do not establish an advantage.
+
+### How much reasoning did the organized parent retain?
+
+**On a separate development panel the parent solved 49 of 96 unaided pairs and missed 32 of the 79 the teacher solved.** Logic and riddles accounted for 27 of those 32 misses. The student solved all sixteen arithmetic pairs, fourteen ordering pairs, fifteen grids, no logic pairs, one riddle pair and three rule pairs. The 120B teacher solved sixteen, sixteen, sixteen, fourteen, fourteen and three respectively. They shared just one successful rule pair. With evidence supplied, the student solved 12 of 16 pairs and won 20 of 24 interactive games. The teacher solved all sixteen evidence pairs and won all 24 games.
+
+This [768-token test](reports/cognition.md#can-the-organized-student-retain-its-unaided-reasoning-after-compression) reserved an answer window for the student and let the teacher decide when to answer. The parent ran without the tool adapter. Its 224 replies repeated the earlier run. The earlier [loss of reasoning with the adapter active](INQUIRY.md#what-did-the-tool-update-displace) makes it unsafe to combine this reasoning score with the adapted search score and claim a single system achieved both. The following study used different questions.
 
 ### Did the compact files retain broader reasoning?
 
