@@ -36230,6 +36230,187 @@ Gained and lost compare with Pad. Missed counts wins of the deliberating 120B te
 | permute | 40 | 5 | 3 | 149 | 0 | 0 | 1 | 48 | 16 | 14.29 | 3229.72 |
 | reopen | 37 | 1 | 2 | 152 | 1 | 0 | 0 | 47 | 8 | 13.96 | 3226.91 |
 
+### Which teacher depths matter when two clues change?
+
+The [intervention](ACTIVATIONS.md#which-parts-of-the-120b-teacher-carry-the-joint-decision) uses the local 120B Nemotron teacher. It selects block 88 for removal and block 22 as the weak comparison on calibration. Blocks are numbered from one. A number denotes removal of the joint part of the last prompt state after that block. Remove and Weak repeat the two selected interventions. Add doubles the joint contribution at the selected depth. Scramble subtracts a fixed permutation of its coordinates. Replay repeats the ordinary prompt after removing all hooks.
+
+The score is the log probability of YES minus that of NO. This is a forced choice without deliberation. Positive drop means that the intervention hurt the correct signed score on average. Gains and losses compare to intact. Ordered requires both true cases above both false ones within the same quartet. Groups counts quartets with every decision correct. The decision table uses scores averaged over two runs. Single-run effects and unmodified disagreements follow each table.
+
+This is the [repeated study](ACTIVATIONS.md#how-much-can-the-unchanged-teacher-vary). The exact teacher replay study failed. Each repeat compares the intact score captured with read-only hooks to the score after hook removal. Plain runs compares the two passes without hooks. The four interventions run in reverse order on the second repeat. A drop must exceed the weak and scrambled drops and the largest absolute mean signed shift in the three baseline comparisons.
+
+**Calibration** took 70.98 seconds after model startup. Largest score difference between the two-run intact and replay averages was 0.5.
+
+| Intervention | Domain | N | Signed margin | Drop | Right | Gained | Lost | Ordered | Groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| intact | all | 128 | 1.7861 | 0.0000 | 102 | 0 | 0 | 22 | 17 |
+| intact | balance | 32 | 0.2812 | 0.0000 | 18 | 0 | 0 | 0 | 0 |
+| intact | logic | 32 | 2.8359 | 0.0000 | 29 | 0 | 0 | 8 | 6 |
+| intact | evidence | 32 | 3.3398 | 0.0000 | 31 | 0 | 0 | 8 | 7 |
+| intact | lookup | 32 | 0.6875 | 0.0000 | 24 | 0 | 0 | 6 | 4 |
+| 22 | all | 128 | 1.7676 | 0.0186 | 100 | 2 | 4 | 20 | 15 |
+| 44 | all | 128 | 1.6133 | 0.1729 | 100 | 2 | 4 | 21 | 16 |
+| 66 | all | 128 | 0.5137 | 1.2725 | 70 | 0 | 32 | 21 | 0 |
+| 88 | all | 128 | -0.0137 | 1.7998 | 60 | 0 | 42 | 1 | 0 |
+| 88 | balance | 32 | -0.0391 | 0.3203 | 12 | 0 | 6 | 0 | 0 |
+| 88 | logic | 32 | -0.0312 | 2.8672 | 16 | 0 | 13 | 0 | 0 |
+| 88 | evidence | 32 | -0.0234 | 3.3633 | 16 | 0 | 15 | 0 | 0 |
+| 88 | lookup | 32 | 0.0391 | 0.6484 | 16 | 0 | 8 | 1 | 0 |
+| replay | all | 128 | 1.7705 | 0.0156 | 101 | 2 | 3 | 22 | 16 |
+
+**Unmodified decisions varied on this panel.**
+
+| Comparison | Decisions changed | Largest score change | Absolute mean signed shift |
+|---|---:|---:|---:|
+| Plain runs | 2 | 0.5000 | 0.0605 |
+| Repeat 1 | 6 | 0.5000 | 0.0293 |
+| Repeat 2 | 4 | 0.5000 | 0.0605 |
+
+Signed margin drops for each repeat follow. Selection only.
+
+| Repeat | 22 | 44 | 66 | 88 |
+|---|---:|---:|---:|---:|
+| 1 | 0.0215 | 0.1621 | 1.2637 | 1.7754 |
+| 2 | 0.0156 | 0.1836 | 1.2812 | 1.8242 |
+
+**Familiar** took 70.02 seconds after model startup. Largest score difference between the two-run intact and replay averages was 0.5.
+
+| Intervention | Domain | N | Signed margin | Drop | Right | Gained | Lost | Ordered | Groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| intact | all | 128 | 1.8809 | 0.0000 | 101 | 0 | 0 | 23 | 19 |
+| intact | balance | 32 | 0.3516 | 0.0000 | 14 | 0 | 0 | 1 | 0 |
+| intact | logic | 32 | 3.1250 | 0.0000 | 31 | 0 | 0 | 8 | 7 |
+| intact | evidence | 32 | 3.3281 | 0.0000 | 32 | 0 | 0 | 8 | 8 |
+| intact | lookup | 32 | 0.7187 | 0.0000 | 24 | 0 | 0 | 6 | 4 |
+| remove | all | 128 | 0.0195 | 1.8613 | 60 | 0 | 41 | 2 | 0 |
+| remove | balance | 32 | 0.0234 | 0.3281 | 12 | 0 | 2 | 0 | 0 |
+| remove | logic | 32 | 0.0156 | 3.1094 | 16 | 0 | 15 | 1 | 0 |
+| remove | evidence | 32 | -0.0078 | 3.3359 | 16 | 0 | 16 | 0 | 0 |
+| remove | lookup | 32 | 0.0469 | 0.6719 | 16 | 0 | 8 | 1 | 0 |
+| weak | all | 128 | 1.8887 | -0.0078 | 102 | 3 | 2 | 23 | 18 |
+| add | all | 128 | 3.7119 | -1.8311 | 112 | 11 | 0 | 26 | 22 |
+| scramble | all | 128 | 1.7461 | 0.1348 | 99 | 0 | 2 | 21 | 17 |
+| replay | all | 128 | 1.9053 | -0.0244 | 105 | 4 | 0 | 22 | 20 |
+
+**Unmodified decisions varied on this panel.**
+
+| Comparison | Decisions changed | Largest score change | Absolute mean signed shift |
+|---|---:|---:|---:|
+| Plain runs | 0 | 0.7500 | 0.0254 |
+| Repeat 1 | 5 | 0.5000 | 0.0117 |
+| Repeat 2 | 4 | 0.7500 | 0.0371 |
+
+Signed margin drops for each repeat follow. Both repeats cleared the controls.
+
+| Repeat | remove | weak | add | scramble |
+|---|---:|---:|---:|---:|
+| 1 | 1.8770 | -0.0156 | -1.8320 | 0.1289 |
+| 2 | 1.8457 | 0.0000 | -1.8301 | 0.1406 |
+
+**First** took 77.09 seconds after model startup. Largest score difference between the two-run intact and replay averages was 0.5.
+
+| Intervention | Domain | N | Signed margin | Drop | Right | Gained | Lost | Ordered | Groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| intact | all | 128 | 3.5605 | 0.0000 | 113 | 0 | 0 | 24 | 24 |
+| intact | balance | 32 | 0.5078 | 0.0000 | 17 | 0 | 0 | 0 | 0 |
+| intact | logic | 32 | 4.5703 | 0.0000 | 32 | 0 | 0 | 8 | 8 |
+| intact | evidence | 32 | 5.8047 | 0.0000 | 32 | 0 | 0 | 8 | 8 |
+| intact | lookup | 32 | 3.3594 | 0.0000 | 32 | 0 | 0 | 8 | 8 |
+| remove | all | 128 | 0.0391 | 3.5215 | 67 | 0 | 46 | 3 | 0 |
+| remove | balance | 32 | 0.0312 | 0.4766 | 15 | 0 | 2 | 0 | 0 |
+| remove | logic | 32 | 0.0156 | 4.5547 | 18 | 0 | 14 | 0 | 0 |
+| remove | evidence | 32 | 0.0625 | 5.7422 | 18 | 0 | 14 | 1 | 0 |
+| remove | lookup | 32 | 0.0469 | 3.3125 | 16 | 0 | 16 | 2 | 0 |
+| weak | all | 128 | 3.5527 | 0.0078 | 112 | 0 | 1 | 24 | 23 |
+| add | all | 128 | 6.9180 | -3.3574 | 117 | 4 | 0 | 27 | 25 |
+| scramble | all | 128 | 3.4531 | 0.1074 | 111 | 0 | 2 | 24 | 23 |
+| replay | all | 128 | 3.5605 | 0.0000 | 113 | 1 | 1 | 25 | 24 |
+
+**Unmodified decisions varied on this panel.**
+
+| Comparison | Decisions changed | Largest score change | Absolute mean signed shift |
+|---|---:|---:|---:|
+| Plain runs | 1 | 0.5000 | 0.0195 |
+| Repeat 1 | 1 | 1.0000 | 0.0254 |
+| Repeat 2 | 2 | 0.5000 | 0.0254 |
+
+Signed margin drops for each repeat follow. Both repeats cleared the controls.
+
+| Repeat | remove | weak | add | scramble |
+|---|---:|---:|---:|---:|
+| 1 | 3.5371 | 0.0254 | -3.3418 | 0.0996 |
+| 2 | 3.5059 | -0.0098 | -3.3730 | 0.1152 |
+
+**Second** took 71.57 seconds after model startup. Largest score difference between the two-run intact and replay averages was 0.5.
+
+| Intervention | Domain | N | Signed margin | Drop | Right | Gained | Lost | Ordered | Groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| intact | all | 128 | 2.1172 | 0.0000 | 99 | 0 | 0 | 27 | 15 |
+| intact | balance | 32 | 0.3125 | 0.0000 | 20 | 0 | 0 | 3 | 0 |
+| intact | logic | 32 | 3.9609 | 0.0000 | 32 | 0 | 0 | 8 | 8 |
+| intact | evidence | 32 | 3.5469 | 0.0000 | 31 | 0 | 0 | 8 | 7 |
+| intact | lookup | 32 | 0.6484 | 0.0000 | 16 | 0 | 0 | 8 | 0 |
+| remove | all | 128 | 0.0527 | 2.0645 | 60 | 0 | 39 | 3 | 0 |
+| remove | balance | 32 | 0.0391 | 0.2734 | 16 | 0 | 4 | 0 | 0 |
+| remove | logic | 32 | 0.0156 | 3.9453 | 16 | 0 | 16 | 0 | 0 |
+| remove | evidence | 32 | 0.0781 | 3.4688 | 12 | 0 | 19 | 0 | 0 |
+| remove | lookup | 32 | 0.0781 | 0.5703 | 16 | 0 | 0 | 3 | 0 |
+| weak | all | 128 | 2.1094 | 0.0078 | 99 | 1 | 1 | 28 | 16 |
+| add | all | 128 | 4.1709 | -2.0537 | 105 | 6 | 0 | 31 | 18 |
+| scramble | all | 128 | 1.9570 | 0.1602 | 98 | 1 | 2 | 28 | 14 |
+| replay | all | 128 | 2.1055 | 0.0117 | 100 | 1 | 0 | 28 | 15 |
+
+**Unmodified decisions varied on this panel.**
+
+| Comparison | Decisions changed | Largest score change | Absolute mean signed shift |
+|---|---:|---:|---:|
+| Plain runs | 2 | 1.0000 | 0.0234 |
+| Repeat 1 | 3 | 1.0000 | 0.0430 |
+| Repeat 2 | 3 | 0.5000 | 0.0195 |
+
+Signed margin drops for each repeat follow. Both repeats cleared the controls.
+
+| Repeat | remove | weak | add | scramble |
+|---|---:|---:|---:|---:|
+| 1 | 2.0664 | 0.0156 | -2.0703 | 0.1875 |
+| 2 | 2.0625 | -0.0000 | -2.0371 | 0.1328 |
+
+### What survived projection onto the final answer direction?
+
+The [same-state calculation](ACTIVATIONS.md#how-much-of-the-final-joint-signal-reaches-the-answer) uses two output rows and the normalization weights from the local teacher checkpoint. Its indexed model shards total 80,317,948,856 bytes. The unedited compact file is 1,381,653,536 bytes. This compares weight files alone. The student began from its own pretrained model.
+
+Error is mean absolute disagreement with the live YES minus NO score. Flips count sign disagreements out of 128 prompts. Cut compares removing the joint component after block 88. A dash means that intervention was absent in the live panel. Share is the fraction of joint squared length in the answer direction. The last four columns give signed margins using the same captured states before removal and after subtracting the indicated component. Each row is one repeat.
+
+| Panel | Run | Error | Flips | Cut error | Cut flips | Share | Intact | Remove answer direction | Remove perpendicular | Remove both |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| calibration | 1 | 0.1732 | 4 | 0.2163 | 6 | 2.7082% | 1.7745 | 0.0162 | 1.7701 | 0.0034 |
+| calibration | 2 | 0.1562 | 6 | 0.2025 | 1 | 2.7127% | 1.7899 | 0.0177 | 1.7839 | 0.0032 |
+| familiar | 1 | 0.1505 | 12 | 0.1993 | 2 | 2.6545% | 1.8792 | 0.0182 | 1.8721 | 0.0023 |
+| familiar | 2 | 0.1762 | 10 | 0.1911 | 2 | 2.6155% | 1.8698 | 0.0190 | 1.8617 | 0.0022 |
+| first | 1 | 0.1566 | 2 | 0.2143 | 8 | 4.9904% | 3.5340 | 0.0182 | 3.5446 | 0.0038 |
+| first | 2 | 0.1726 | 2 | 0.2178 | 6 | 4.9925% | 3.5488 | 0.0210 | 3.5577 | 0.0050 |
+| second | 1 | 0.1678 | 4 | 0.2150 | 3 | 2.7263% | 2.1307 | 0.0656 | 2.0895 | 0.0139 |
+| second | 2 | 0.1589 | 2 | 0.1889 | 3 | 2.6475% | 2.1237 | 0.0657 | 2.0828 | 0.0137 |
+
+### Did the intervention teach a different score?
+
+This exploratory comparison uses the 32 quartet contrasts on each panel. For each quartet take the difference between its two diagonal sums and divide by four. Compare this contrast in the intact teacher scores with the contrast in the change caused by removal. The intervention uses two-run averages. Ordinary repeats compare the two uninstrumented runs with each other to show typical variation.
+
+Cosine measures agreement after rescaling, which is how the two teaching targets enter the student fit. A value of one means the same direction. Scale is the ratio of the second vector’s length to the first. Distance is the length of their difference divided by the first length, before rescaling. A dash denotes an undefined ratio. A large drop in teacher accuracy can still give nearly the same training target as the ordinary answer scores.
+
+| Panel | Block or comparison | Cosine | Scale | Distance |
+|---|---|---:|---:|---:|
+| calibration | 22 | 0.155406 | 0.0580 | 0.9926 |
+| calibration | 44 | 0.905308 | 0.1161 | 0.8962 |
+| calibration | 66 | 0.995303 | 0.7178 | 0.2939 |
+| calibration | 88 | 0.999204 | 1.0072 | 0.0407 |
+| calibration | Ordinary repeats | 0.997355 | 0.9739 | 0.0764 |
+| familiar | 88 | 0.999452 | 0.9983 | 0.0331 |
+| familiar | Ordinary repeats | 0.998282 | 1.0211 | 0.0629 |
+| first | 88 | 0.999748 | 0.9914 | 0.0240 |
+| first | Ordinary repeats | 0.999181 | 1.0075 | 0.0413 |
+| second | 88 | 0.999366 | 0.9872 | 0.0376 |
+| second | Ordinary repeats | 0.998385 | 0.9967 | 0.0568 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

@@ -206,3 +206,40 @@ class TransferTests(unittest.TestCase):
         self.assertIn("repeat failed", noisy)
         self.assertIn("varied", noisy)
         self.assertIn("| Plain runs | 4 |", noisy)
+
+    def test_one_axis(self):
+        import dense_super_lens as l
+
+        v = [1.0, 0.0]
+        h = [[3 * x, 4 * x + 2] for x in l.SIGN]
+        scores, a, b = l.quartet(h, v, 1e-5)
+        self.assertEqual((a, b), (9, 25))
+        self.assertEqual(len(scores), 4)
+        for k, (full, parallel, other, cut) in zip(l.SIGN, scores, strict=True):
+            self.assertGreater(k * full, 0)
+            self.assertGreater(k * other, 0)
+            self.assertEqual(parallel, 0)
+            self.assertEqual(cut, 0)
+        with self.assertRaises(ValueError):
+            l.quartet(h[:3], v, 1.0e-5)
+
+    def test_intervention_targets(self):
+        import dense_super_report as r
+
+        a = [3, 1, 1, 3, -2, 2, 2, -2]
+        x = r.joint(a)
+        self.assertEqual(x, [1, -2])
+        self.assertEqual(r.similarity(x, [2, -4]), ("1.000000", "2.0000", "1.0000"))
+        self.assertEqual(r.similarity(x, [-1, 2])[0], "-1.000000")
+        self.assertEqual(r.similarity(x, [0, 0]), ("—", "0.0000", "1.0000"))
+        for bad in (a[1:], [], a + [float("inf")] * 4):
+            with self.assertRaises(ValueError):
+                r.joint(bad)
+        data = {
+            "scores": {s.OPEN: a, "remove": [2] * len(a)},
+            "pair": [87, 21],
+            "runs": [{s.REPLAY: a}, {s.REPLAY: [-z for z in a]}],
+        }
+        effect, repeat = r.alignment(data, s.p.A)
+        self.assertIn("88 | 1.000000", effect)
+        self.assertIn("Ordinary repeats | -1.000000", repeat)

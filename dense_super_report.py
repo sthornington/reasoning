@@ -1,9 +1,11 @@
 """Aggregate immediate 120B causal interventions and their independent student transfer."""
 
+import math
 from statistics import mean
 
 import dense_cross_report as r
 import dense_super_fit as f
+import dense_super_lens as lens
 from followups import row
 
 s, p = f.teacher, f.p
@@ -69,13 +71,67 @@ def replicates(data, split, items):
     ]
 
 
+def joint(scores):
+    if not scores or len(scores) % 4 or not all(map(math.isfinite, scores)):
+        raise ValueError("Expected complete finite score quartets")
+    return [
+        (a - b - c + d) / 4
+        for a, b, c, d in zip(*(scores[i::4] for i in range(4)), strict=True)
+    ]
+
+
+def similarity(ref, effect):
+    a, b = math.hypot(*ref), math.hypot(*effect)
+    xy = lens.dot(ref, effect)
+    if not a:
+        return ("—",) * 3
+    return (
+        f"{xy / (a * b):.6f}" if b else "—",
+        f"{b / a:.4f}",
+        f"{math.dist(ref, effect) / a:.4f}",
+    )
+
+
+def alignment(data, split):
+    scores = data["scores"]
+    ref = joint(scores[s.OPEN])
+    leader = data["pair"][0] + 1
+    selected = (
+        [(k, k) for k in s.conditions(split)[1:-1]]
+        if split == p.FIT
+        else [("remove", str(leader))]
+    )
+    for k, label in selected:
+        change = joint([a - b for a, b in zip(scores[s.OPEN], scores[k], strict=True)])
+        yield row(split, label, *similarity(ref, change))
+    plain = [joint(run[s.REPLAY]) for run in data["runs"]]
+    yield row(split, "Ordinary repeats", *similarity(*plain))
+
+
+def alignment_table(rows):
+    return [
+        "### Did the intervention teach a different score?",
+        "",
+        "This exploratory comparison uses the 32 quartet contrasts on each panel. For each quartet take the difference between its two diagonal sums and divide by four. Compare this contrast in the intact teacher scores with the contrast in the change caused by removal. The intervention uses two-run averages. Ordinary repeats compare the two uninstrumented runs with each other to show typical variation.",
+        "",
+        "Cosine measures agreement after rescaling, which is how the two teaching targets enter the student fit. A value of one means the same direction. Scale is the ratio of the second vector’s length to the first. Distance is the length of their difference divided by the first length, before rescaling. A dash denotes an undefined ratio. A large drop in teacher accuracy can still give nearly the same training target as the ordinary answer scores.",
+        "",
+        "| Panel | Block or comparison | Cosine | Scale | Distance |",
+        "|---|---|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def maps(panels, cfg):
     splits = {}
     lines = []
+    rows = []
     for split, items in panels.items():
         if not s.marker(split).exists():
             break
         data = s.checked(cfg, panels, split)
+        rows.extend(alignment(data, split))
         splits[split] = {s.OPEN: data["runs"][0][s.REPLAY]}
         scores = data["scores"]
         leader, weak = data["pair"]
@@ -123,7 +179,7 @@ def maps(panels, cfg):
                     )
                 )
         lines.extend(["", *replicates(data, split, items)])
-    return splits, lines
+    return splits, lines, rows
 
 
 def compare(items, scores, base, teacher, ix):
@@ -219,5 +275,11 @@ def report():
     if not s.marker(p.FIT).is_file():
         return []
     panels = p.items()
-    snapshots, lines = maps(panels, s.config(panels))
-    return [*lines, *transfer(panels, snapshots)]
+    cfg = s.config(panels)
+    snapshots, lines, rows = maps(panels, cfg)
+    return [
+        *lines,
+        *lens.report(panels, cfg),
+        *alignment_table(rows),
+        *transfer(panels, snapshots),
+    ]
