@@ -1,8 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-**One fixed opening token took a single 3.25B student from 37 to 71 of the 120B teacher's 126 successes on deductions.** The [single-model test](#can-self-reproduce-the-gain-on-its-own) recovered 44 answers and lost 10. It required about eleven times as many generated tokens. No new weights were needed. This result is on familiar questions and has yet to transfer to independent problems or a smaller file.
+**A fixed first token more than doubled the number of teacher successes retained by a 3.25B student on deductions.** The [single-model comparison](#can-self-reproduce-the-gain-on-its-own) went from 37 of 126 with the original policy to 71 with the most common opening and 77 with the alternative. Both used the same weights and much more generation. These are familiar questions. We have yet to confirm a gain on independent problems or a smaller file.
 
-The same opening recovered 32 of 41 lost reasoning pairs on a [broader comparison](#did-the-same-opening-restore-other-skills). The adjusted student and its original parent both kept 50 of 80 teacher successes, but they disagreed on which 50. The adjusted student lost ground on supplied evidence and games.
+The most common opening recovered 32 of 41 lost reasoning pairs on a [broader comparison](#did-the-same-opening-restore-other-skills). The adjusted student and its original parent both kept 50 of 80 teacher successes, but they disagreed on which 50. The adjusted student lost ground on supplied evidence and games.
 
 On [offline search](#what-else-changed-when-the-student-learned-to-answer-quickly), transferring a matched clue state during training raised retention from 120 to 128 of 188 teacher successes. Transferring the wrong state reached 127. Those two training runs changed the adapter weights in [almost the same direction](#how-similar-were-the-weights-learned-with-the-wrong-donor). We cannot credit the matched clues for that gain.
 
@@ -10832,10 +10832,13 @@ Both original trajectories replayed exactly after the interventions. The [consta
 |---|---:|---:|---:|---:|---:|---:|---:|
 | No override | 17 | 11 | 9 | 37 | 0 | 0 | 8,323 |
 | Fixed first token | 25 | 32 | 14 | 71 | 44 | 10 | 93,381 |
+| Fixed alternative | 34 | 23 | 20 | 77 | 44 | 4 | 74,611 |
 
 The controller supplied one fixed token regardless of the question, charged it to the 768-token allowance and let Self generate the rest. The 3,245,718,528 parameters, 1,523,447,040 bytes of weights and 3,585.38 MiB of reported buffers were identical. The two full runs, including 96 fitting prompts, took 47 and 77 seconds without the override and 203 seconds each with it. These are batch totals on the GB10.
 
-The starting choice let this student reach more correct answers, but 55 teacher successes remained out of reach in this run. The controller had to end work on 113 of 128 questions. Self solved three of 16 negation pairs and none of the 16 six-question groups. This exceeds the registered threshold of 64 retained successes. The alternative opening still has to be evaluated. The [equal-length test](reports/cognition.md#does-the-first-choice-help-with-equally-long-work) and [independent rule test](reports/cognition.md#does-a-constant-opening-transfer-to-new-rules) separate the cost of extra work from transfer to unfamiliar decisions.
+**The common opening cleared the minimum of 64, but lost to the control.** It required the controller to end work on 113 of 128 questions. It solved three of 16 negation pairs and none of the 16 six-question groups. The fixed alternative required intervention on 86 questions and solved five negation pairs and three six-question groups. The alternative used 20% fewer tokens than the common opening, but nine times as many as the original policy. Both orders took about 203 seconds on the full panel and reproduced every path. All three conditions used the same weights.
+
+Of 126 teacher successes, 47 were solved with either fixed start, 24 with only the common start, 30 with only the alternative and 25 with neither. Selecting whichever answer is right would require an answer key. No single policy here solved those 101 questions. The common start led on new structures by nine answers. The alternative led on new endings by nine and on negations by six. We have no evidence that copying the most frequent choice is especially useful. The [equal-length test](reports/cognition.md#does-the-first-choice-help-with-equally-long-work) and [independent rule test](reports/cognition.md#does-a-constant-opening-transfer-to-new-rules) examine the effects of extra work and unfamiliar decisions separately.
 
 The [block exchange](reports/cognition.md#which-blocks-affect-when-the-student-closes-its-work) holds the work itself fixed and asks whether a particular block of weights makes the student close its work early. We compare the effect on unfinished and completed solutions, then test whether it comes from processing the earlier history or just the current position.
 
@@ -10853,7 +10856,7 @@ The [block exchange](reports/cognition.md#which-blocks-affect-when-the-student-c
 
 We required at least 21 recoveries and zero losses from Self on the unaided pairs. The intervention recovered 32 but lost two. Compared directly with Dual, it gained 11 and lost 11. On logic, the fixed opening gained six pairs and lost Dual's one correct pair. On games it gained three but lost ten. Matching a total alone would hide these losses.
 
-The fixed start used 135,045 generated tokens per order, compared with 34,263 for Self and 189,024 for Dual. Inference took 238 and 270 seconds versus Dual's 267 and 277 seconds. Storage and buffers stayed the same. This is a way to recover some decisions at additional inference cost relative to Self. We have yet to show the same recovery after physically removing weights. The separate catalog runs used their original search controller throughout.
+The fixed start used 135,045 generated tokens per order, compared with 34,263 for Self and 189,024 for Dual. Inference took 238 and 270 seconds versus Dual's 267 and 277 seconds. Storage and buffers stayed the same. This is a way to recover some decisions at additional inference cost relative to Self. The [physical narrowing test](reports/cognition.md#can-the-same-start-recover-decisions-after-narrowing) applies the same opening choices to two 2.63B files. The separate catalog runs used their original search controller throughout.
 
 ### Did any execution find the missing answer?
 

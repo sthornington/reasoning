@@ -53,6 +53,19 @@ def tally(cases, teacher, replies, base):
     ]
 
 
+def intersection(cases, teacher, left, right):
+    both = first = second = neither = 0
+    for q, ok, x, y in zip(cases, teacher, left, right, strict=True):
+        if not ok:
+            continue
+        a, b = (r[2] and r[0].casefold() == q.answer.casefold() for r in (x, y))
+        both += int(a and b)
+        first += int(a and not b)
+        second += int(b and not a)
+        neither += int(not a and not b)
+    return [both, first, second, neither]
+
+
 def report():
     if not m.fork.DONE.exists():
         return []
@@ -130,6 +143,29 @@ def report():
             "",
         ]
     )
+    if m.FULL in decisions and m.OTHER in decisions:
+        comparison = []
+        for split in ["all", *(k for k in t.gen.SPLITS if k != "fit")]:
+            target = [
+                ok and (split == "all" or q.split == split)
+                for q, ok in zip(cases, teacher, strict=True)
+            ]
+            comparison.append(
+                row(
+                    split,
+                    *intersection(cases, target, decisions[m.FULL], decisions[m.OTHER]),
+                )
+            )
+        lines.extend(
+            [
+                "The two fixed choices divide the teacher successes as follows. Choosing the correct response after looking at the answer key cannot be counted as a student success.",
+                "",
+                "| Split | Both | Common only | Alternate only | Neither |",
+                "|---|---:|---:|---:|---:|",
+                *comparison,
+                "",
+            ]
+        )
     if cost:
         lines.extend(
             [

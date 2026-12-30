@@ -44100,6 +44100,12 @@ Among teacher successes, prior loss counts decisions Dual solved and Self lost. 
 | self-common | evidence | 15 | 12 | 0 | 0 |
 | self-common | games | 17 | 7 | 0 | 3 |
 
+### Can the same start recover decisions after narrowing?
+
+This [physical narrowing test](ACTIVATIONS.md#does-a-fixed-opening-also-help-after-physical-narrowing) transfers the two constant openings to earlier narrow Dual files. Each uses its existing adapter without deduction training. Both the teacher and original parent are unchanged. The panel is a development comparison.
+
+The two width comparisons are pending.
+
 ### Which decisions follow the first different token?
 
 In this [first-choice intervention](ACTIVATIONS.md#does-the-first-different-token-decide-the-result) Dual and Self each answer independently. Exchange forces the other student's first differing choice for one position. Third forces a different token with the closest logit to that choice. The recipient then finishes with its own weights. Only the 128 questions withheld from deduction training enter this test. Questions within a family share clues. This is a diagnostic on a known comparison.
@@ -44196,6 +44202,7 @@ Below, six means complete six-question groups and pairs means complete negation 
 | self third | 0 | 2 | 48 | 43,646 | 22 |
 | reset | 0 | 0 | 5 | 8,323 | 2 |
 | common | 0 | 3 | 113 | 93,381 | 123 |
+| alternate | 3 | 5 | 86 | 74,611 | 42 |
 
 Gains and losses count teacher successes compared with the receiving student's original answers. Reset, common and alternate use Self as their reference. These questions have already been studied.
 
@@ -44233,6 +44240,19 @@ Gains and losses count teacher successes compared with the receiving student's o
 | common | endings | 25 | 46 | 25 | 21 | 13 | 5 |
 | common | structures | 32 | 48 | 32 | 16 | 25 | 4 |
 | common | negation | 14 | 32 | 14 | 18 | 6 | 1 |
+| alternate | all | 79 | 126 | 77 | 49 | 44 | 4 |
+| alternate | endings | 36 | 46 | 34 | 12 | 18 | 1 |
+| alternate | structures | 23 | 48 | 23 | 25 | 14 | 2 |
+| alternate | negation | 20 | 32 | 20 | 12 | 12 | 1 |
+
+The two fixed choices divide the teacher successes as follows. Choosing the correct response after looking at the answer key cannot be counted as a student success.
+
+| Split | Both | Common only | Alternate only | Neither |
+|---|---:|---:|---:|---:|
+| all | 47 | 24 | 30 | 25 |
+| endings | 20 | 5 | 14 | 7 |
+| structures | 18 | 14 | 5 | 11 |
+| negation | 9 | 5 | 11 | 7 |
 
 Both orders include the 96 fitting prompts in resource measurements and path checks. The 3,245,718,528 parameters include Self's adapter. The controller also requires one token index. Reset uses no override.
 
@@ -44242,6 +44262,8 @@ Both orders include the 96 fitting prompts in resource measurements and path che
 | reset | mixed | 0 | 1,523,447,040 | 3,585.38 | 76.72 | 14393 |
 | common | first | 0 | 1,523,447,040 | 3,585.38 | 202.69 | 164548 |
 | common | mixed | 0 | 1,523,447,040 | 3,585.38 | 203.22 | 164548 |
+| alternate | first | 0 | 1,523,447,040 | 3,585.38 | 201.87 | 132025 |
+| alternate | mixed | 0 | 1,523,447,040 | 3,585.38 | 202.68 | 132025 |
 
 ### Does the first choice help with equally long work?
 

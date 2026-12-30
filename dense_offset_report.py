@@ -22,6 +22,7 @@ import dense_offset_year as season
 import dense_opening_length as length_control
 import dense_opening_report as opening
 import dense_opening_rule as opening_rule
+import dense_opening_small as smaller_start
 import dense_parallel_report as parallel
 import dense_partial_geometry as geometry
 import dense_partial_report as partial
@@ -645,6 +646,7 @@ def report(teachers):
         *span.report(),
         *geometry.report(),
         *breadth.report(teachers),
+        *smaller_start.report(),
         *fork.report(),
         *opening.report(),
         *length_control.report(),

@@ -8,6 +8,16 @@ import dense_opening_trial as n
 
 
 class Opening(unittest.TestCase):
+    def test_intersection(self):
+        cases = [Q(answer="a")] * 5
+        a, b = ("A", 4, True), ("b", 5, True)
+        self.assertEqual(
+            r.intersection(
+                cases, [True] * 4 + [False], [a, a, b, b, b], [a, b, a, b, b]
+            ),
+            [1, 1, 1, 1],
+        )
+
     def test_fixed_from_fit(self):
         fit = [(44, 45), (45, 44)] * 48
         results = m.analyze(fit + [(99, 100)] * 128 + fit[:32])
