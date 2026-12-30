@@ -71,6 +71,10 @@ def sequence_jobs():
     import rule_transfer_work
     import rule_vote_finish
     import rule_vote_gpu
+    import rule_vote_keys
+    import rule_vote_rank
+    import rule_vote_swap
+    import rule_vote_unseen
     import rule_width_mix
     import rule_width_repeat
     from skills_probe import digest
@@ -375,6 +379,14 @@ def sequence_jobs():
                             for arm in (*vote.ARMS, vote.reset):
                                 yield rule_anchor_trial.job(arm, "direct")
                             yield from rule_vote_gpu.jobs()
+                            yield from rule_vote_swap.jobs()
+                            yield rule_vote_keys.job()
+                            yield rule_vote_rank.job()
+                            yield from rule_vote_finish.attention_jobs()
+                            for panel in ("direct","year"):
+                                for arm in (*rule_vote_rank.ARMS, rule_vote_rank.reset):
+                                    yield rule_anchor_trial.job(arm,panel)
+                            yield from rule_vote_unseen.jobs()
                             complete_answers = tuple(rule_vote_finish.jobs())
                             yield from (j for j in complete_answers if j.key.endswith("-direct"))
                             # Check the registered arithmetic edits under new evidence

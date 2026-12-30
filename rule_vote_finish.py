@@ -7,6 +7,7 @@ from time import monotonic
 
 import rule_station as station
 import rule_vote_gpu as probe
+import rule_vote_rank as rank
 from binding_portable import checksum
 from followups import row
 from inquiry import write
@@ -18,7 +19,7 @@ e, t = station.e, station.t
 ROOT = cross.ROOT / "finish"
 TEACHER = "teacher"
 MODES = ("direct", "deliberating")
-ROLES = (TEACHER, *r.ARMS)
+ROLES = (TEACHER, *r.ARMS, *rank.ARMS, rank.reset)
 BUDGET = {"direct": 24, "deliberating": 768}
 
 
@@ -53,6 +54,22 @@ def jobs():
                 (*command, "rule_vote_finish.py", k, mode),
                 deps if mode == "direct" else (*deps, marker(TEACHER, mode)),
             )
+
+
+def attention_jobs():
+    from campaign import Work
+
+    command = t.job(rank.PARENT, "direct").command[:-3]
+    for arm in (*rank.ARMS, rank.reset):
+        deps = [rank.PASS, marker("parent", "direct")]
+        if arm == rank.reset:
+            deps.extend(marker(a, "direct") for a in rank.ARMS)
+        yield Work(
+            "vote-check-" + arm,
+            marker(arm, "direct"),
+            (*command, "rule_vote_finish.py", arm, "direct"),
+            tuple(deps),
+        )
 
 
 def cases():
@@ -137,7 +154,13 @@ def config(arm, mode):
         raise ValueError("Wrong prompts")
     if arm == TEACHER:
         return {**cfg, "model": e.rev.fingerprint(TEACHER), "batch": 24}
-    ref = read(probe.marker(arm))["config"]
+    variant = arm in (*rank.ARMS, rank.reset)
+    ref = read(probe.marker("parent" if variant else arm))["config"]
+    if arm in rank.ARMS:
+        fit = rank.records()["files"][arm]
+        if fit["model"] != ref["model"]:
+            raise ValueError("Wrong base")
+        ref = {**ref, "adapter": fit["sha256"]}
     return {
         **cfg,
         "model": ref["model"],
@@ -159,11 +182,13 @@ def checked(arm, mode, path=None):
         raise ValueError("Changed participant")
     if arm != TEACHER:
         station.validate_buffers(data["buffers"])
+    if arm == rank.reset and data["replies"] != checked("parent", mode)[1]["replies"]:
+        raise ValueError("Changed original replies")
     return summary(data, mode), data
 
 
-def collect(engine, cfg):
-    prompts = [p for p, _ in cases()]
+def collect(engine, cfg, samples=None):
+    prompts = [p for p, _ in (cases() if samples is None else samples)]
     start = monotonic()
     answers = []
     batch = cfg["batch"]
@@ -215,14 +240,22 @@ def run(arm, mode=None):
             checked(arm, m)
         return
     cfg = config(arm, mode)
-    model, adapter = probe.model(arm), v.ADAPTER
+    save(cfg, student(cfg, marker(arm, mode), cases()))
+
+
+def student(cfg, dest, samples):
+    arm, mode = cfg["arm"], cfg["mode"]
+    if arm in rank.ARMS:
+        model, adapter = rank.model(arm), rank.path(arm)
+    else:
+        model, adapter = probe.model("parent" if arm == rank.reset else arm), v.ADAPTER
 
     def verify():
         if checksum(model) != cfg["model"] or checksum(adapter) != cfg["adapter"]:
             raise ValueError("Changed file")
 
     verify()
-    log = marker(arm, mode).with_suffix(".log")
+    log = dest.with_suffix(".log")
     with (
         log.open("w") as stream,
         e.server(
@@ -237,12 +270,12 @@ def run(arm, mode=None):
     ):
         e.pr.check_template(client)
         t.live.criterion.verify_adapter(client, adapter)
-        data = collect(e.Student(client, mode, cfg["batch"]), cfg)
+        data = collect(e.Student(client, mode, cfg["batch"]), cfg, samples)
     data["buffers"] = t.live.criterion.t.budgets(
         log.read_text(errors="replace"), arm, adapter=True
     )
     verify()
-    save(cfg, data)
+    return data
 
 
 def report():

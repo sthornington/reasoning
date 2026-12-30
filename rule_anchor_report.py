@@ -353,6 +353,7 @@ def behavior(study=anchor, reset=trial.RESET):
             trial.compact,
             trial.compact_math,
             trial.vote,
+            trial.attention,
         ):
             for method in done:
                 for ref in study.CONTROLS[method]:
@@ -402,6 +403,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.compact,
                 trial.compact_math,
                 trial.vote,
+                trial.attention,
             ):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
@@ -488,6 +490,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.spaces: "### Which adapter subspaces preserved independent decisions?",
         trial.math_guard: "### Did arithmetic training keep independent searches?",
         trial.compact: "### Did refitting at 1.38 GB restore searches?",
+        trial.attention: "### Does the attention edit retain autonomous searches?",
         trial.vote: "### Did the tied rows improve independent decisions?",
         trial.compact_math: "### Did arithmetic protection transfer to the narrower student?",
         trial.mix: "### Did predicted combinations preserve independent decisions?",
@@ -532,6 +535,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.compact,
                 trial.compact_math,
                 trial.vote,
+                trial.attention,
             )
             else ("During" if study in trial.budget.STUDIES else "Shield"),
         ),
@@ -767,8 +771,10 @@ def intact():
     import rule_verdict_grid
     import rule_verdict_report
     import rule_verdict_search
+    import rule_vote_depth_report
     import rule_vote_finish
     import rule_vote_report
+    import rule_vote_unseen
     import rule_width_mix_report
     import rule_width_repeat
 
@@ -875,8 +881,12 @@ def intact():
         + rule_verdict_grid.report()
         + rule_vote_report.report()
         + rule_vote_finish.report()
+        + rule_vote_depth_report.report()
+        + rule_vote_unseen.report()
         + behavior(trial.vote, trial.vote.reset)
         + rule_card_contrast_report.deployment(trial.vote)
+        + behavior(trial.attention, trial.attention.reset)
+        + rule_card_contrast_report.deployment(trial.attention)
         + rule_math_guard_report.report()
         + behavior(trial.math_guard, trial.math_guard.reset)
         + rule_card_contrast_report.deployment(trial.math_guard)

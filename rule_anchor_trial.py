@@ -37,6 +37,7 @@ import rule_recover_trial as prior
 import rule_stride as stride
 import rule_tool_center as center
 import rule_vote_edit as vote
+import rule_vote_rank as attention
 import rule_width_files as mix
 from binding_portable import checksum
 from inquiry import write
@@ -84,6 +85,7 @@ NARROW_RESETS = (
     compact.reset,
     compact_math.reset,
     vote.reset,
+    attention.reset,
     STRIDE_RESET,
 )
 PACKED_STUDIES = (
@@ -110,6 +112,7 @@ PACKED_STUDIES = (
     compact,
     compact_math,
     vote,
+    attention,
 )
 WIDTH_STUDIES = (narrow, card, keep, prefix, *PACKED_STUDIES, stride)
 TURN_RESET = "turn-restored"
@@ -161,6 +164,7 @@ def family(arm):
         compact,
         compact_math,
         vote,
+        attention,
     ):
         if arm in (*study.ARMS, study.reset):
             return study, study.reset
@@ -195,6 +199,8 @@ def job(arm, panel):
 
     experiment, reset = family(arm)
     deps = [experiment.DONE, reference(panel)]
+    if experiment == attention:
+        deps.append(attention.PASS)
     if experiment == rank:
         deps.append(marker("plain", panel))
     if experiment in (gain, route):
@@ -269,7 +275,7 @@ def config(arm, panel):
         "control_record": digest(prev),
         "runtime": c.m.runtime.checked(),
     }
-    if arm == vote.reset:
+    if arm in (vote.reset, attention.reset):
         restored = config(vote.PARENT, panel)
         return {**restored, "role": cfg["role"]}
     if experiment in WIDTH_STUDIES:
@@ -299,11 +305,11 @@ def checked(arm, panel, path=None):
         data = doc["data"]
         if doc["config"] != cfg or digest(data) != doc["digest"]:
             raise ValueError("Changed catalog")
-        if arm == vote.reset:
+        if arm in (vote.reset, attention.reset):
             checked(vote.PARENT, panel)
             old = read(marker(vote.PARENT, panel))["data"]
             if any(old[k]["rows"] != data[k]["rows"] for k in ("first", "second")):
-                raise ValueError("The original tied table did not replay")
+                raise ValueError("The original paired file did not replay")
             result = live.results(panel, data, cfg)
         elif arm in ("bare", *NARROW_RESETS):
             if arm in NARROW_RESETS:
@@ -344,7 +350,7 @@ def run(arm, panel):
     if experiment in PACKED_STUDIES and arm != reset:
         model = experiment.model(arm)
     edit = None if arm in (reset, "bare") else experiment.path(arm)
-    if arm == vote.reset:
+    if arm in (vote.reset, attention.reset):
         model = paired.model(vote.PARENT)
         edit = paired.path(vote.PARENT)
     if checksum(model) != cfg["model"]:
