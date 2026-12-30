@@ -475,6 +475,8 @@ def sequence_jobs():
                             import dense_output_path
                             import dense_output_trial
                             import dense_path_metrics
+                            import dense_predict_check
+                            import dense_predict_trial
                             import dense_preference
                             import dense_prefix
                             import dense_repack
@@ -556,6 +558,8 @@ def sequence_jobs():
                             yield from dense_component.jobs()
                             yield from dense_live_guard.jobs()
                             yield from dense_live_trial.jobs()
+                            yield from dense_predict_trial.jobs()
+                            yield dense_predict_check.job()
                             yield from whole_jobs[1:4]
                             yield from whole_jobs[6:]
                             yield from dense_cross_direct.jobs()

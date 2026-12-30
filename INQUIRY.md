@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+The 120B teacher solved all 192 questions on a separate test with time to deliberate. For immediate decisions, we screened all 26 student layers for one that could predict the teacher’s internal signal from a single prompt. Even the best layer had more average prediction error than making no change.
+
 On 256 immediate decisions the 120B teacher scored 191, the compact student 132 and the student with the layer 20 edit 130. Giving the student a live teacher signal and four related questions raised its score to 145. One teacher score matched eight internal coordinates on that test.
 
 On two fresh draws the 1.52 GB student with corrected weights kept 51 of the teacher’s 80 unaided wins. Uniform compression and its 1.86 GB parent each preserved 47 of the teacher’s wins. The correction beat two controls on each draw, but lost ground on evidence and games. A 98,624-byte edit improved how the 1.38 GB student ranked related answers. Adding a second edit to repair its tendency to give the same answer gained three decisions on one new wording and none on another. The layer 20 edit tied the shuffled control on searches.
@@ -9547,7 +9549,7 @@ The five letter groups solved with both corrections were all new wins against th
 | 1.38 GB with earlier truth edit | 8 | 25 | 103 | 7 | 0 | 0 |
 | 1.38 GB with shuffled winners | 9 | 22 | 105 | 8 | 0 | 0 |
 
-The wider student’s truth edit fixed four replies and spoiled three. Its truth and counting edits together gained eight and lost five against the original file. That combined edit dropped one net answer with letters and gained four with names. The compact model originally gave 26 listed options with letters and three with names. Its edit increased those counts to 29 and four, fixing two answers and losing two. The original and truth-edited compact files each missed 92 of the teacher’s 99 correct answers. The shuffled control missed 91. Reopening the wider file reproduced all 136 replies. [The separate scores](reports/cognition.md#do-the-edited-weights-help-on-whole-puzzles) count invalid replies against the original performance objective. A [controlled test](ACTIVATIONS.md#did-answer-formatting-hide-successful-reasoning) reproduced each unrestricted reply, then required the final answer to be one of the four listed options.
+The wider student’s truth edit fixed four replies and spoiled three. Its truth and counting edits together gained eight and lost five against the original file. That combined edit dropped one net answer with letters and gained four with names. The compact model originally gave 26 listed options with letters and three with names. Its edit increased those counts to 29 and four, fixing two answers and losing two. The original and truth-edited compact files each missed 92 of the teacher’s 99 correct answers. The shuffled control missed 91. Reopening each original file reproduced all 136 replies at its width. [The separate scores](reports/cognition.md#do-the-edited-weights-help-on-whole-puzzles) count invalid replies against the original performance objective. A [controlled test](ACTIVATIONS.md#did-answer-formatting-hide-successful-reasoning) reproduced each unrestricted reply, then required the final answer to be one of the four listed options.
 
 **The compact model got 42 of 136 with its earlier work, or 41 of 136 with the truth edit.** Both files scored 36 when forced to choose immediately. Uniform guessing would average 34. Neither file solved all four variants of any puzzle in either presentation.
 
@@ -9776,6 +9778,26 @@ The student can solve questions the teacher misses under the short deadline. Tho
 Two of those 13 searches still failed and three additional searches broke. The active version solved five new searches, bringing its total back to the original 37 of 192. It also lost the one reading task the original solved and gained another. The 120B teacher had more time and solved 188 searches and 48 readings.
 
 Neither candidate passed the [combined reasoning and tool test](reports/cognition.md#which-guard-kept-the-original-searches). Restoring the original weights reproduced all 512 decision scores and the original tool actions. This comparison used the same development questions throughout. It did not reduce the deployed file size.
+
+### What can the teacher do with time to deliberate?
+
+**The local 120B teacher solved every one of 192 questions, including all four variants in each of 48 groups.** It had up to 768 tokens per answer and averaged 108. Generation took 282 seconds in batches after startup. The [separate reasoning comparison](reports/cognition.md#did-the-saved-interaction-preserve-the-teachers-free-answers) uses independent replies on this set. It covers arithmetic, logic, supplied evidence and deciding whether a lookup is necessary. The lookup questions do not require executing a search.
+
+These questions differ from the 256 immediate decisions above. The two totals cannot tell us how many extra answers deliberation alone produced. The perfect score sets a clear target for the students on this particular set.
+
+### Does moving the edit solve the prediction problem?
+
+**The best layer still struggled when a task family was unfamiliar.** We measured how well one prompt could predict the change that took four related questions to extract from the teacher. We held out arithmetic, logic, evidence and lookup in turn. [All 52 comparisons](reports/cognition.md#which-student-layer-predicts-teacher-activations-on-an-unfamiliar-task) use the same 128 training prompts. Raw inputs won at layer 23, counting from zero. The score is squared prediction error relative to making no change. Numbers below one are better.
+
+| Student inputs | Arithmetic | Logic | Evidence | Lookup | Mean |
+|---|---:|---:|---:|---:|---:|
+| No change | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| Layer 20 | 3.50 | 1.81 | 1.53 | 4.12 | 2.74 |
+| Layer 23 | 2.27 | 0.84 | 1.20 | 1.23 | 1.39 |
+
+After selection we measured the saved updates on the earlier development questions. On the first wording the error fell from 3.11 to 1.36. On the second it rose from 0.77 to 1.12. A shared shift across all four questions still accounted for 78% and 65% of the squared length of the layer 23 prediction. A useful distinction between questions can be buried under a much larger shift in the same direction for every answer.
+
+The new file adds 73,728 parameters in 147,776 bytes. We reproduced the older layer 20 updates exactly before fitting the new layer, then reproduced both the new independent files and the files with the tool adapter in a second run. The [decision test](ACTIVATIONS.md#can-the-student-predict-the-interaction-from-one-prompt-at-another-layer) uses two unseen wordings and tests each prompt independently.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

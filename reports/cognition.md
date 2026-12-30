@@ -35608,6 +35608,8 @@ Wrong counts finished incorrect answers, including formatting errors. Flip and s
 | compact outcome | Names | 2 | 66 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 16 | 7805 |
 | compact shuffle | Letters | 8 | 60 | 0 | 0 | 1 | 0 | 0 | 8 | 0 | 0 | 3 | 7721 |
 | compact shuffle | Names | 1 | 67 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 6 | 9299 |
+| compact reopen | Letters | 7 | 61 | 0 | 0 | 1 | 0 | 0 | 8 | 0 | 0 | 0 | 7811 |
+| compact reopen | Names | 1 | 67 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 9350 |
 
 A listed answer is one of the four options after trimming outside whitespace. Invalid includes any other finished reply, including an empty string. The first four outcome categories after Listed partition all 68 questions. Here gains and losses count individual answers against the unedited model at the same width. Teacher kept and missed count individual teacher successes.
 
@@ -35631,6 +35633,8 @@ A listed answer is one of the four options after trimming outside whitespace. In
 | compact outcome | Names | 4 | 2 | 2 | 64 | 0 | 2 | 1 | 1 | 55 |
 | compact shuffle | Letters | 27 | 8 | 19 | 41 | 0 | 1 | 0 | 8 | 35 |
 | compact shuffle | Names | 4 | 1 | 3 | 64 | 0 | 0 | 0 | 0 | 56 |
+| compact reopen | Letters | 26 | 7 | 19 | 42 | 0 | 0 | 0 | 7 | 36 |
+| compact reopen | Names | 3 | 1 | 2 | 65 | 0 | 0 | 0 | 0 | 56 |
 
 Parameters and bytes include the active adapter. The server reports the sum of model, compute, cache and adapter buffers. Elapsed time covers batched generation across both presentations. These figures exclude startup and do not estimate single-request latency.
 
@@ -35644,6 +35648,7 @@ Parameters and bytes include the active adapter. The server reports the sum of m
 | compact plain | 2,324,855,808 | 1,381,653,536 | 3,225.97 | 125.26 | 126.2 |
 | compact outcome | 2,324,861,952 | 1,381,666,144 | 3,225.98 | 108.36 | 118.9 |
 | compact shuffle | 2,324,861,952 | 1,381,666,144 | 3,225.98 | 123.94 | 125.1 |
+| compact reopen | 2,324,855,808 | 1,381,653,536 | 3,225.97 | 126.92 | 126.2 |
 
 ### Does a closer fit to the controller teach the student to count?
 
@@ -36047,6 +36052,26 @@ Gains and losses compare with independent decisions from the same file. These ad
 | test | reopen | logic | 48 | 7 | 31 | 2.027 | 39 | 8 | 0 | 3 |
 | test | reopen | evidence | 48 | 48 | 24 | 2.375 | 27 | 14 | 11 | 0 |
 | test | reopen | lookup | 48 | 0 | 24 | 1.892 | 40 | 21 | 5 | 7 |
+
+### Did the saved interaction preserve the teacher’s free answers?
+
+The local 120B teacher and dense students receive all 192 test questions independently with a 768-token allowance. The students reserve time for the answer. Only a finished YES or NO counts after trimming surrounding whitespace. Invalid counts other finished replies. Kept and missed refer to teacher successes. Group wins require all four answers. Gains and losses compare individual responses against compact.
+
+The four additional files [distilled from the 120B teacher](ACTIVATIONS.md#can-a-measured-change-inside-the-teacher-teach-a-smaller-model) are Causal, Full, Contrast and Shuffle. Restore repeats the compact model after these files. The teacher sees the same questions independently and is unavailable to the students.
+
+| File | Domain | N | Right | Unfinished | Invalid | Kept | Missed | Groups | Kept groups | Missed groups | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | all | 192 | 192 | 0 | 0 | 192 | 0 | 48 | 48 | 0 | — | — |
+| teacher | balance | 48 | 48 | 0 | 0 | 48 | 0 | 12 | 12 | 0 | — | — |
+| teacher | logic | 48 | 48 | 0 | 0 | 48 | 0 | 12 | 12 | 0 | — | — |
+| teacher | evidence | 48 | 48 | 0 | 0 | 48 | 0 | 12 | 12 | 0 | — | — |
+| teacher | lookup | 48 | 48 | 0 | 0 | 48 | 0 | 12 | 12 | 0 | — | — |
+
+Buffers include model, compute, cache and any adapter as reported by the server. Times cover batched generation and exclude startup.
+
+| File | Parameters | Bytes | Buffers MiB | Seconds | Mean output tokens |
+|---|---:|---:|---:|---:|---:|
+| teacher | — | — | — | 281.63 | 108.0 |
 
 ### Why did the donor fail to request a second record?
 
@@ -37100,6 +37125,80 @@ The Full edit lost 13 original search successes. Recovered counts how many of th
 | permute | 1 | 12 | 1 |
 
 The combined test required retaining all earlier tool successes, matching the Full edit on each earlier style and beating Permute on both new styles. Of the two candidates, neither passed. Restoring the original weights reproduced the original actions.
+
+### Which student layer predicts teacher activations on an unfamiliar task?
+
+The [cross-domain test](ACTIVATIONS.md#can-the-student-predict-the-interaction-from-one-prompt-at-another-layer) used 128 fitting prompts. For each column we trained on the other three families. Each entry is squared prediction error divided by squared target length on the omitted family. Predicting no change gives one. Lower is better. The target is the teacher’s interaction in the eight directions at block 66. RMS scales each input channel by its usual activity on the protected histories before fitting.
+
+Layer 23 with raw inputs won among 52 candidates by mean error. The winner benefits from selection. Each prediction uses just one prompt. The eight teacher coordinates and the other three variants are available during training and for analysis only.
+
+| Layer | Inputs | Arithmetic | Logic | Evidence | Lookup | Mean |
+|---:|---|---:|---:|---:|---:|---:|
+| 0 | raw | 3.4449 | 1.2531 | 1.3493 | 1.0648 | 1.7780 |
+| 0 | rms | 11.2148 | 1.5146 | 1.3244 | 1.0672 | 3.7802 |
+| 1 | raw | 1.6974 | 2.0358 | 1.1039 | 1.5624 | 1.5998 |
+| 1 | rms | 3.1102 | 1.6499 | 1.0482 | 2.2387 | 2.0118 |
+| 2 | raw | 22.3589 | 1.0825 | 2.3291 | 3.0476 | 7.2045 |
+| 2 | rms | 28.3572 | 1.0434 | 3.2736 | 2.8204 | 8.8737 |
+| 3 | raw | 7.1089 | 1.4753 | 1.0497 | 2.1246 | 2.9396 |
+| 3 | rms | 6.1617 | 1.1130 | 1.1142 | 1.2754 | 2.4161 |
+| 4 | raw | 8.8043 | 1.0916 | 1.2673 | 1.0785 | 3.0604 |
+| 4 | rms | 2.5342 | 1.1154 | 1.2288 | 1.1063 | 1.4962 |
+| 5 | raw | 3.4717 | 1.1557 | 1.1156 | 1.0575 | 1.7001 |
+| 5 | rms | 3.8113 | 1.1571 | 1.0356 | 1.0893 | 1.7733 |
+| 6 | raw | 11.1243 | 1.5431 | 1.2124 | 1.5083 | 3.8470 |
+| 6 | rms | 9.5738 | 1.6758 | 1.3010 | 1.3285 | 3.4698 |
+| 7 | raw | 2.6452 | 1.3714 | 1.3725 | 1.0926 | 1.6204 |
+| 7 | rms | 3.3518 | 1.4165 | 1.2239 | 1.0652 | 1.7644 |
+| 8 | raw | 3.6093 | 1.0598 | 1.9461 | 1.1413 | 1.9391 |
+| 8 | rms | 4.1787 | 1.0433 | 2.0260 | 1.0807 | 2.0822 |
+| 9 | raw | 3.7498 | 1.2708 | 2.6524 | 1.2083 | 2.2203 |
+| 9 | rms | 5.8663 | 1.3335 | 2.7049 | 2.8738 | 3.1946 |
+| 10 | raw | 9.4839 | 1.3408 | 2.6728 | 1.4027 | 3.7250 |
+| 10 | rms | 7.2006 | 1.3608 | 1.8190 | 1.1607 | 2.8853 |
+| 11 | raw | 1.7742 | 1.6887 | 1.7318 | 3.0606 | 2.0638 |
+| 11 | rms | 1.8344 | 1.8464 | 1.7710 | 2.3601 | 1.9529 |
+| 12 | raw | 1.4695 | 1.6666 | 2.5680 | 1.7009 | 1.8513 |
+| 12 | rms | 1.6030 | 1.7408 | 1.9039 | 1.7270 | 1.7437 |
+| 13 | raw | 6.2612 | 1.1863 | 1.3656 | 3.1748 | 2.9970 |
+| 13 | rms | 7.0019 | 1.4517 | 1.4263 | 1.8430 | 2.9308 |
+| 14 | raw | 3.8166 | 1.0819 | 1.4398 | 1.6622 | 2.0001 |
+| 14 | rms | 2.6243 | 1.2914 | 1.5572 | 2.0532 | 1.8815 |
+| 15 | raw | 4.8355 | 2.1552 | 1.6431 | 4.0879 | 3.1804 |
+| 15 | rms | 4.2754 | 2.5670 | 1.6174 | 4.4716 | 3.2329 |
+| 16 | raw | 5.8156 | 5.4519 | 1.2854 | 1.5980 | 3.5377 |
+| 16 | rms | 9.0588 | 5.5752 | 1.2182 | 2.1643 | 4.5041 |
+| 17 | raw | 5.5053 | 2.7284 | 1.1484 | 5.5229 | 3.7263 |
+| 17 | rms | 27.2957 | 2.5587 | 1.1760 | 3.2910 | 8.5804 |
+| 18 | raw | 3.5075 | 3.8749 | 1.0359 | 0.9952 | 2.3534 |
+| 18 | rms | 8.5051 | 2.9426 | 1.0570 | 0.9576 | 3.3656 |
+| 19 | raw | 3.0318 | 6.8444 | 1.0022 | 1.1853 | 3.0159 |
+| 19 | rms | 2.6470 | 4.3267 | 1.0612 | 1.1749 | 2.3025 |
+| 20 | raw | 3.5009 | 1.8055 | 1.5284 | 4.1178 | 2.7382 |
+| 20 | rms | 4.2668 | 2.9065 | 1.4799 | 3.9979 | 3.1628 |
+| 21 | raw | 8.6012 | 0.5644 | 1.1124 | 1.4657 | 2.9359 |
+| 21 | rms | 2.6627 | 1.5136 | 1.1075 | 1.0395 | 1.5808 |
+| 22 | raw | 21.6072 | 1.0125 | 1.2034 | 1.6163 | 6.3599 |
+| 22 | rms | 12.3901 | 0.8400 | 1.3307 | 1.2358 | 3.9492 |
+| 23 | raw | 2.2731 | 0.8440 | 1.1999 | 1.2341 | 1.3877 |
+| 23 | rms | 5.6954 | 0.5397 | 1.1451 | 4.2562 | 2.9091 |
+| 24 | raw | 9.2520 | 2.3559 | 1.1219 | 1.0029 | 3.4332 |
+| 24 | rms | 3.9168 | 2.7848 | 1.0873 | 1.4704 | 2.3148 |
+| 25 | raw | 2.0927 | 1.8878 | 1.0612 | 1.0481 | 1.5225 |
+| 25 | rms | 4.1823 | 1.6055 | 1.1028 | 1.5022 | 2.0982 |
+
+The next table checks the exported adapter on earlier development questions. Original used raw layer 20 inputs. Selected uses the winning configuration. The first four percentages partition the squared length of that file’s prediction. The final three columns compare the complete prediction with the teacher interaction after alignment at the same layer. A cosine of one means perfect direction. A scale of one means equal lengths. Near-zero teacher interactions make the relative error on irrelevant changes especially sensitive.
+
+| File | Set | Shared | First clue | Second clue | Interaction | Cosine | Scale | Relative squared error |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| original | fit | 0.17% | 0.76% | 0.55% | 98.52% | 0.9182 | 0.8043 | 0.1698 |
+| original | first | 93.57% | 1.45% | 1.94% | 3.04% | 0.1274 | 1.5853 | 3.1092 |
+| original | second | 37.18% | 5.49% | 14.45% | 42.88% | 0.4915 | 0.6101 | 0.7725 |
+| original | irrelevant | 70.38% | 27.92% | 0.60% | 1.10% | 0.0019 | 5.4430 | 30.6062 |
+| selected | fit | 0.38% | 0.80% | 0.89% | 97.94% | 0.8964 | 0.7868 | 0.2084 |
+| selected | first | 77.57% | 3.86% | 8.98% | 9.58% | 0.2420 | 0.8869 | 1.3573 |
+| selected | second | 64.95% | 3.55% | 9.04% | 22.46% | 0.3679 | 0.8726 | 1.1194 |
+| selected | irrelevant | 48.94% | 47.59% | 1.39% | 2.08% | -0.0096 | 5.0540 | 26.6406 |
 
 ### Did the tied rows improve independent decisions?
 

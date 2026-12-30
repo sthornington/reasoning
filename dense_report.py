@@ -24,6 +24,7 @@ import dense_output_effect as effect
 import dense_output_report as output
 import dense_path_exchange as exchange
 import dense_path_metrics as paths
+import dense_predict_report as predict
 import dense_preference_report as preference
 import dense_retention as retention
 import dense_retry_report as extended
@@ -420,4 +421,5 @@ def report():
         *interior.direct(),
         *component.report(),
         *active_guards.report(teacher),
+        *predict.report(teacher),
     ]
