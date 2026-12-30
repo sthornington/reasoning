@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+Changing four input rows at layer 13 recovered five of six targeted searches on the wider model. It kept all 120 searches the starting edit and deliberating teacher both solved. One compact model gained three searches and the other broke even. The edit saved no bytes.
+
 One fixed 3.25B student now solves 50 of 96 unaided pairs and 124 of 192 searches. Before the edit, enabling its search adapter took reasoning from 55 pairs down to seven while raising searches from 27 to 136. The edit recovered much of the reasoning on both draws and kept most search successes. The 120B teacher still solved 34 unaided pairs the student missed. Restoring one layer recovered six searches but reduced reasoning to 47 pairs and games from 13 wins to eight.
 
 We can now suppress most of the search adapter’s activity on saved reasoning examples while keeping its response to tool inputs close to the original. The same edit had opposite effects on two 1.258 GB models. Local completed 51 searches instead of 41. Conditional fell from 68 to 36. Both still lost searches the teacher solved.
@@ -10483,6 +10485,26 @@ The wider model also improved with both control edits. Restoring layer 18 gave 1
 Layer 13 recovered one logic pair and three ordering pairs among the teacher's successes. It lost two ordering pairs, two grids, one balance pair and one riddle. The cost on games was larger than the change in the total score on reasoning. Across the two unaided draws, Dual solved 24 and 26, and the new file solved 23 and 24. The two files have identical size and rank.
 
 This gives a reproducible example of finding a useful decision inside the model and changing it in an exported file. It also shows the cost of restoring all four input rows at that layer. A more selective intervention must protect the reasoning and game responses while changing when the search should end.
+
+### Could four rows recover the same searches?
+
+**Five of the six on the wider file.** We started from Dual, the fixed adapter that recovered reasoning. At layer 13 we [fit four input rows](ACTIVATIONS.md#can-we-restore-the-search-response-at-layer-13-selectively) to match the full layer exchange on search inputs and to leave Dual alone on reasoning and game inputs. The model runs with a single adapter and receives no signal telling it which task it is doing.
+
+The [activation measurement](reports/cognition.md#can-four-rows-change-search-behavior-selectively) repeated across three layouts. Adding game examples reduced the unwanted squared change on other game histories by a factor of 4.6 on the wider model, 3.3 on Conditional and 8.1 on Local. All three improved on simply scaling down the full exchange to the same size. We also predicted the protected fit would beat a tools-only fit on a weighted average of errors across tasks. It lost on all three because it reproduced the search update less accurately.
+
+The [independent searches](reports/cognition.md#which-complete-searches-did-the-selective-edits-recover) used the same two development catalogs as the earlier comparison. Regained counts the searches the full layer exchange recovered from Dual that the new file also solved. Lost and Missed count teacher successes lost relative to Dual and all teacher successes still missing, respectively. The 120B teacher solved 188 of 192 with up to 768 tokens per action. At the students' limit of 24 tokens, it solved 47.
+
+| Student | Dual /192 | Full exchange /192 | Selective /192 | Regained | Lost | Missed |
+|---|---:|---:|---:|---:|---:|---:|
+| Wider | 124 | 130 | 129 | 5/6 | 0 | 63 |
+| Conditional | 36 | 34 | 36 | 1/1 | 1 | 153 |
+| Local | 51 | 56 | 54 | 3/5 | 0 | 135 |
+
+Four of the five gains on the wider model corrected an unnecessary lookup after the model already had enough evidence. One corrected the verdict. The model solved both opposite questions in 53 of 96 pairs, up from 51. It still missed 63 searches the teacher solved. The unchanged total on Conditional hides a trade of one teacher success for another. We required all six recoveries and no losses. The edit fails that test even before considering reasoning. None of these changes reduce file size.
+
+Two controls on the wider model each completed 127 searches and 52 opposite pairs. One omitted games from training and the other simply scaled down the full change. The tools-only fit tied the selective edit at 129 searches, including four of the six targeted recoveries and one different teacher success. It solved 52 opposite pairs. A one-pair lead on reused questions gives little evidence that the protected fit is better at search.
+
+In a separate [compact adapter comparison](reports/cognition.md#which-reasoning-skills-survived-the-rank-four-edit), Conditional with the earlier Live correction solved zero of 96 unaided pairs, one of 16 evidence pairs and zero of 24 games. It had completed 33 searches. That model uses a different correction from the four-row edit.
 
 ### Did the ordering transfer to a different year?
 

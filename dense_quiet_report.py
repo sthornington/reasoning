@@ -98,7 +98,7 @@ def conservation(gold, bare, adapted, edited):
     return [f"{len(g & edited)}/{len(g)}" if g else "–" for g in groups]
 
 
-def comparisons(layouts, mode, teachers, *, exchange=None):
+def comparisons(layouts, mode, teachers, *, exchange=None, title=None, legend=None):
     source = exchange or t
     study = source.study
     tool = mode == v.TOOLS
@@ -325,14 +325,14 @@ def comparisons(layouts, mode, teachers, *, exchange=None):
             ]
         )
     if exchange:
-        lines[0] = (
+        lines[0] = title or (
             "### Did one layer recover complete searches?"
             if tool
             else "### Did one layer protect unaided reasoning?"
         )
         lines.insert(
             2,
-            "High, Weak and Low exchange a single site in Dual. Reverse imports the high site into Original. All changes and the loss breakdown use Dual as the baseline, including for Reverse. Restore reopens Original.",
+            legend or "High, Weak and Low exchange a single site in Dual. Reverse imports the high site into Original. All changes and the loss breakdown use Dual as the baseline, including for Reverse. Restore reopens Original.",
         )
         lines.insert(3, "")
         lines = [

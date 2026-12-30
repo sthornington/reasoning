@@ -38579,6 +38579,44 @@ Buffers are allocations. Seconds sum generation calls over both local catalogs o
 
 The joint screen on paired coordinate errors and independent searches passed. Reopening both restricted adapters reproduced every recorded action.
 
+### Which reasoning skills survived the rank-four edit?
+
+All files use 768 tokens per turn on the same two draws with 96 unaided pairs, 16 supplied evidence pairs and 24 games. Pairs require both answers right. Gained and lost compare to the wider parent. Missed and extra compare to the teacher.
+
+| File | Skill | A | B | Both | Gained | Lost | Missed | Extra |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| teacher | unaided | 40 | 40 | 80 | 75 | 2 | 0 | 0 |
+| teacher | balance | 8 | 8 | 16 | 16 | 0 | 0 | 0 |
+| teacher | order | 8 | 7 | 15 | 14 | 0 | 0 | 0 |
+| teacher | grid | 8 | 8 | 16 | 14 | 0 | 0 | 0 |
+| teacher | logic | 8 | 8 | 16 | 16 | 0 | 0 | 0 |
+| teacher | riddle | 6 | 7 | 13 | 13 | 0 | 0 | 0 |
+| teacher | rule | 2 | 2 | 4 | 2 | 2 | 0 | 0 |
+| teacher | evidence | 8 | 8 | 16 | 16 | 0 | 0 | 0 |
+| teacher | games | 12 | 12 | 24 | 20 | 0 | 0 | 0 |
+| parent | unaided | 3 | 4 | 7 | 0 | 0 | 75 | 2 |
+| parent | balance | 0 | 0 | 0 | 0 | 0 | 16 | 0 |
+| parent | order | 0 | 1 | 1 | 0 | 0 | 14 | 0 |
+| parent | grid | 1 | 1 | 2 | 0 | 0 | 14 | 0 |
+| parent | logic | 0 | 0 | 0 | 0 | 0 | 16 | 0 |
+| parent | riddle | 0 | 0 | 0 | 0 | 0 | 13 | 0 |
+| parent | rule | 2 | 2 | 4 | 0 | 0 | 2 | 2 |
+| parent | evidence | 0 | 0 | 0 | 0 | 0 | 16 | 0 |
+| parent | games | 2 | 2 | 4 | 0 | 0 | 20 | 0 |
+| conditional/live | unaided | 0 | 0 | 0 | 0 | 7 | 80 | 0 |
+| conditional/live | balance | 0 | 0 | 0 | 0 | 0 | 16 | 0 |
+| conditional/live | order | 0 | 0 | 0 | 0 | 1 | 15 | 0 |
+| conditional/live | grid | 0 | 0 | 0 | 0 | 2 | 16 | 0 |
+| conditional/live | logic | 0 | 0 | 0 | 0 | 0 | 16 | 0 |
+| conditional/live | riddle | 0 | 0 | 0 | 0 | 0 | 13 | 0 |
+| conditional/live | rule | 0 | 0 | 0 | 0 | 4 | 4 | 0 |
+| conditional/live | evidence | 1 | 0 | 1 | 1 | 0 | 15 | 0 |
+| conditional/live | games | 0 | 0 | 0 | 0 | 4 | 24 | 0 |
+
+| File | Buffers MiB | Seconds | Tokens |
+|---|---:|---:|---:|
+| conditional/live | 3,108.50 | 305.7 | 136956 |
+
 ### At which action did the compact model lose the search?
 
 Each search contributes to one column at the first departure from the required actions. The first four columns refer to the opening. Source means choosing the wrong tool, Key means the right tool with the wrong argument and Early answer means answering before a required lookup. Bad opening and Bad finish include malformed or unfinished replies. Later request covers any failure at the second required lookup. Extra is a lookup after obtaining the required evidence. Verdict requires correct citations. Every success was reconciled with the original independent score.
@@ -41931,6 +41969,299 @@ Reported server buffers and elapsed generation time cover both wordings.
 | parent | dual | 3,370.27 | 27.20 |
 | parent | active | 3,370.27 | 26.97 |
 | parent | restore | 3,370.27 | 25.96 |
+
+### Can four rows change search behavior selectively?
+
+The [layer 13 protocol](ACTIVATIONS.md#can-we-restore-the-search-response-at-layer-13-selectively) starts with Dual and targets the full layer exchange (High) on search histories. Joint also targets zero change on reasoning and game histories. No-play gives the games' weight to reasoning. Tools uses search only. Scaled shrinks the full exchange to the same weight change norm as Joint within 0.1%. Every file retains its original size and rank. The four edited rows were reloaded and the inverse edit restored the starting bytes.
+
+Each fit used up to 384 reasoning histories, 92 game histories and 128 search histories at six positions each. The table uses 192, 92 and 64 other histories respectively. Errors measure squared change from Dual on reasoning and games, and squared distance from High on search, each divided by the squared difference between High and Dual on that task. We measured after the output projection. The mean weights search by half and the other tasks by a quarter each. Lower is better. These errors measure one layer on saved states.
+
+| Layout | File | Reasoning | Games | Search | Weighted mean |
+|---|---|---:|---:|---:|---:|
+| parent | joint | 0.0000853 | 0.0000683 | 0.3030808 | 0.1515788 |
+| parent | no-play | 0.0000833 | 0.0003134 | 0.3007715 | 0.1504849 |
+| parent | tools | 0.0062656 | 0.0111378 | 0.2572103 | 0.1329560 |
+| parent | scaled | 0.0196024 | 0.0196010 | 0.7396574 | 0.3796295 |
+| conditional | joint | 0.0001038 | 0.0001054 | 0.1612507 | 0.0806777 |
+| conditional | no-play | 0.0001017 | 0.0003513 | 0.1619997 | 0.0811131 |
+| conditional | tools | 0.0087553 | 0.0149917 | 0.1347184 | 0.0732960 |
+| conditional | scaled | 0.0203139 | 0.0203092 | 0.7352287 | 0.3777701 |
+| local | joint | 0.0001125 | 0.0001007 | 0.1626572 | 0.0813819 |
+| local | no-play | 0.0001096 | 0.0008133 | 0.1614013 | 0.0809314 |
+| local | tools | 0.0113920 | 0.0240087 | 0.1303435 | 0.0740219 |
+| local | scaled | 0.0250249 | 0.0250280 | 0.7083508 | 0.3666886 |
+
+The same six crossed replication families were excluded from fitting. Change measures how much more selectively the model answers when it has enough evidence, relative to Dual, in logit units. Limits cover the middle 95% of whole-family bootstrap resamples. Positive counts families with an improvement. Verdict requires the right answer. Web requires the right tool token. Correct sums those two counts. A family needs eight correct decisions. Replaying Dual before and after and High before the edits reproduced their scores.
+
+| Layout | File | Change | Lower | Upper | Positive /6 | Answer /24 | Verdict /24 | Web /24 | Correct /48 | Families /6 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | dual | +0.0000 | +0.0000 | +0.0000 | 0 | 13 | 13 | 24 | 37 | 1 |
+| parent | high | +0.1530 | +0.1344 | +0.1748 | 6 | 15 | 15 | 24 | 39 | 1 |
+| parent | joint | +0.0637 | +0.0353 | +0.0902 | 6 | 14 | 14 | 24 | 38 | 1 |
+| parent | no-play | +0.1265 | +0.1139 | +0.1350 | 6 | 15 | 15 | 24 | 39 | 1 |
+| parent | tools | +0.0761 | +0.0325 | +0.1208 | 5 | 15 | 15 | 24 | 39 | 1 |
+| parent | scaled | +0.0034 | -0.0403 | +0.0427 | 4 | 15 | 15 | 24 | 39 | 1 |
+| conditional | dual | +0.0000 | +0.0000 | +0.0000 | 0 | 0 | 0 | 24 | 24 | 0 |
+| conditional | high | +0.0975 | +0.0349 | +0.1565 | 5 | 0 | 0 | 24 | 24 | 0 |
+| conditional | joint | +0.0246 | -0.0044 | +0.0495 | 5 | 0 | 0 | 24 | 24 | 0 |
+| conditional | no-play | +0.0240 | -0.0073 | +0.0566 | 4 | 0 | 0 | 24 | 24 | 0 |
+| conditional | tools | +0.0492 | +0.0105 | +0.0895 | 5 | 0 | 0 | 24 | 24 | 0 |
+| conditional | scaled | +0.0069 | -0.0243 | +0.0438 | 3 | 0 | 0 | 24 | 24 | 0 |
+| local | dual | +0.0000 | +0.0000 | +0.0000 | 0 | 16 | 10 | 24 | 34 | 0 |
+| local | high | +0.2774 | +0.2160 | +0.3436 | 6 | 17 | 11 | 24 | 35 | 0 |
+| local | joint | +0.1195 | +0.0842 | +0.1475 | 6 | 16 | 10 | 24 | 34 | 0 |
+| local | no-play | +0.0909 | +0.0401 | +0.1311 | 5 | 14 | 9 | 24 | 33 | 0 |
+| local | tools | +0.1560 | +0.0813 | +0.2241 | 6 | 16 | 10 | 24 | 34 | 0 |
+| local | scaled | +0.0163 | -0.0572 | +0.0692 | 5 | 15 | 10 | 24 | 34 | 0 |
+
+### Which complete searches did the selective edits recover?
+
+All changes and loss counts compare with Dual. Joint, No-play, Tools and Scaled change only the four input rows of the layer 13 adapter. Restore reopens Original. These are reused development tasks.
+
+All students had 24 tokens per action. Both requires correct opposing decisions with valid actions and citations. The 120B teacher had either 24 tokens or up to 768. A correct start requires the right tool and key in the required order. Extra calls count readings where all necessary evidence was already supplied.
+
+Original uses the starting adapter. Restore requires exact replay after testing all edits. Rows appear after verification. Reported buffers and total generation time cover the whole panel. Early termination changes the work done.
+
+| Layout | File | Search /192 | Both /96 | Reading /48 | Both /24 | MiB | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|
+| parent | bare | 27 | 5 | 28 | 5 | 3,368.86 | 14.39 |
+| parent | original | 136 | 58 | 41 | 18 | 3,370.27 | 20.59 |
+| parent | dual | 124 | 51 | 40 | 17 | 3,370.27 | 22.29 |
+| parent | joint | 129 | 53 | 40 | 17 | 3,370.27 | 21.68 |
+| parent | no-play | 127 | 52 | 40 | 17 | 3,370.27 | 22.03 |
+| parent | tools | 129 | 52 | 40 | 17 | 3,370.27 | 21.74 |
+| parent | scaled | 127 | 52 | 40 | 17 | 3,370.27 | 21.91 |
+| parent | restore | 136 | 58 | 41 | 18 | 3,370.27 | 20.38 |
+| conditional | bare | 0 | 0 | 1 | 0 | 3,107.41 | 19.31 |
+| conditional | original | 68 | 19 | 20 | 6 | 3,108.57 | 19.31 |
+| conditional | dual | 36 | 5 | 27 | 8 | 3,108.57 | 20.38 |
+| conditional | joint | 36 | 6 | 27 | 8 | 3,108.57 | 19.77 |
+| local | bare | 2 | 0 | 29 | 8 | 3,107.41 | 11.06 |
+| local | original | 41 | 12 | 21 | 5 | 3,108.57 | 17.48 |
+| local | dual | 51 | 13 | 34 | 13 | 3,108.57 | 17.39 |
+| local | joint | 54 | 15 | 34 | 13 | 3,108.57 | 16.85 |
+
+| Layout | File | Correct /192 | Wrong tool | Wrong key | Answer | Invalid or cut | Paired starts /96 | Extra calls /48 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | bare | 42 | 64 | 4 | 78 | 4 | 20 | 1 |
+| parent | original | 167 | 24 | 0 | 1 | 0 | 83 | 0 |
+| parent | dual | 166 | 26 | 0 | 0 | 0 | 83 | 2 |
+| parent | joint | 166 | 26 | 0 | 0 | 0 | 83 | 2 |
+| parent | no-play | 166 | 26 | 0 | 0 | 0 | 83 | 2 |
+| parent | tools | 166 | 26 | 0 | 0 | 0 | 83 | 2 |
+| parent | scaled | 166 | 26 | 0 | 0 | 0 | 83 | 2 |
+| parent | restore | 167 | 24 | 0 | 1 | 0 | 83 | 0 |
+| conditional | bare | 23 | 61 | 6 | 4 | 98 | 10 | 1 |
+| conditional | original | 155 | 11 | 2 | 3 | 21 | 76 | 10 |
+| conditional | dual | 123 | 49 | 5 | 7 | 8 | 57 | 8 |
+| conditional | joint | 122 | 48 | 6 | 8 | 8 | 56 | 7 |
+| local | bare | 9 | 16 | 2 | 145 | 20 | 2 | 0 |
+| local | original | 100 | 23 | 18 | 10 | 41 | 45 | 4 |
+| local | dual | 103 | 46 | 23 | 11 | 9 | 49 | 6 |
+| local | joint | 106 | 43 | 21 | 11 | 11 | 50 | 6 |
+
+Among complete searches solved by both Dual and the deliberating teacher, where did an edit first fail? Opening includes all first-call errors. Later means an incorrect required follow-up. Extra means another call after obtaining all evidence. Citation includes the record and the reported value.
+
+| Layout | File | Lost | Opening | Later | Extra | Invalid or cut | Citation | Verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parent | no-play | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parent | tools | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parent | scaled | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parent | restore | 7 | 1 | 1 | 0 | 0 | 0 | 5 |
+| conditional | joint | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| local | joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Kept and Missed partition the teacher's successes. Extra counts successes beyond them. Gained and Lost compare teacher successes with those retained by Dual. Lost from bare uses the unadapted file as the reference instead. Counts overlap across tasks and budgets.
+
+| Layout | File | Budget | Test | Solved | Teacher | Kept | Missed | Extra | Gained | Lost | Lost from bare |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | bare | 24 | search | 27 | 47 | 9 | 38 | 18 | 2 | 30 | 0 |
+| parent | bare | 24 | reading | 28 | 33 | 20 | 13 | 8 | 0 | 10 | 0 |
+| parent | bare | 24 | search pairs | 5 | 14 | 0 | 14 | 5 | 0 | 9 | 0 |
+| parent | bare | 24 | reading pairs | 5 | 11 | 1 | 10 | 4 | 0 | 8 | 0 |
+| parent | bare | 768 | search | 27 | 188 | 27 | 161 | 0 | 14 | 107 | 0 |
+| parent | bare | 768 | reading | 28 | 48 | 28 | 20 | 0 | 1 | 13 | 0 |
+| parent | bare | 768 | search pairs | 5 | 93 | 5 | 88 | 0 | 1 | 45 | 0 |
+| parent | bare | 768 | reading pairs | 5 | 24 | 5 | 19 | 0 | 0 | 12 | 0 |
+| parent | original | 24 | search | 136 | 47 | 32 | 15 | 104 | 0 | 5 | 2 |
+| parent | original | 24 | reading | 41 | 33 | 30 | 3 | 11 | 0 | 0 | 0 |
+| parent | original | 24 | search pairs | 58 | 14 | 7 | 7 | 51 | 0 | 2 | 0 |
+| parent | original | 24 | reading pairs | 18 | 11 | 9 | 2 | 9 | 0 | 0 | 0 |
+| parent | original | 768 | search | 136 | 188 | 132 | 56 | 4 | 19 | 7 | 14 |
+| parent | original | 768 | reading | 41 | 48 | 41 | 7 | 0 | 2 | 1 | 0 |
+| parent | original | 768 | search pairs | 58 | 93 | 55 | 38 | 3 | 12 | 6 | 1 |
+| parent | original | 768 | reading pairs | 18 | 24 | 18 | 6 | 0 | 1 | 0 | 0 |
+| parent | dual | 24 | search | 124 | 47 | 37 | 10 | 87 | 0 | 0 | 2 |
+| parent | dual | 24 | reading | 40 | 33 | 30 | 3 | 10 | 0 | 0 | 0 |
+| parent | dual | 24 | search pairs | 51 | 14 | 9 | 5 | 42 | 0 | 0 | 0 |
+| parent | dual | 24 | reading pairs | 17 | 11 | 9 | 2 | 8 | 0 | 0 | 0 |
+| parent | dual | 768 | search | 124 | 188 | 120 | 68 | 4 | 0 | 0 | 14 |
+| parent | dual | 768 | reading | 40 | 48 | 40 | 8 | 0 | 0 | 0 | 1 |
+| parent | dual | 768 | search pairs | 51 | 93 | 49 | 44 | 2 | 0 | 0 | 1 |
+| parent | dual | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 | 0 | 0 |
+| parent | joint | 24 | search | 129 | 47 | 37 | 10 | 92 | 0 | 0 | 2 |
+| parent | joint | 24 | reading | 40 | 33 | 30 | 3 | 10 | 0 | 0 | 0 |
+| parent | joint | 24 | search pairs | 53 | 14 | 9 | 5 | 44 | 0 | 0 | 0 |
+| parent | joint | 24 | reading pairs | 17 | 11 | 9 | 2 | 8 | 0 | 0 | 0 |
+| parent | joint | 768 | search | 129 | 188 | 125 | 63 | 4 | 5 | 0 | 13 |
+| parent | joint | 768 | reading | 40 | 48 | 40 | 8 | 0 | 0 | 0 | 1 |
+| parent | joint | 768 | search pairs | 53 | 93 | 51 | 42 | 2 | 2 | 0 | 1 |
+| parent | joint | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 | 0 | 0 |
+| parent | no-play | 24 | search | 127 | 47 | 37 | 10 | 90 | 0 | 0 | 2 |
+| parent | no-play | 24 | reading | 40 | 33 | 30 | 3 | 10 | 0 | 0 | 0 |
+| parent | no-play | 24 | search pairs | 52 | 14 | 9 | 5 | 43 | 0 | 0 | 0 |
+| parent | no-play | 24 | reading pairs | 17 | 11 | 9 | 2 | 8 | 0 | 0 | 0 |
+| parent | no-play | 768 | search | 127 | 188 | 123 | 65 | 4 | 3 | 0 | 13 |
+| parent | no-play | 768 | reading | 40 | 48 | 40 | 8 | 0 | 0 | 0 | 1 |
+| parent | no-play | 768 | search pairs | 52 | 93 | 50 | 43 | 2 | 1 | 0 | 1 |
+| parent | no-play | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 | 0 | 0 |
+| parent | tools | 24 | search | 129 | 47 | 37 | 10 | 92 | 0 | 0 | 2 |
+| parent | tools | 24 | reading | 40 | 33 | 30 | 3 | 10 | 0 | 0 | 0 |
+| parent | tools | 24 | search pairs | 52 | 14 | 9 | 5 | 43 | 0 | 0 | 0 |
+| parent | tools | 24 | reading pairs | 17 | 11 | 9 | 2 | 8 | 0 | 0 | 0 |
+| parent | tools | 768 | search | 129 | 188 | 125 | 63 | 4 | 5 | 0 | 13 |
+| parent | tools | 768 | reading | 40 | 48 | 40 | 8 | 0 | 0 | 0 | 1 |
+| parent | tools | 768 | search pairs | 52 | 93 | 50 | 43 | 2 | 1 | 0 | 1 |
+| parent | tools | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 | 0 | 0 |
+| parent | scaled | 24 | search | 127 | 47 | 37 | 10 | 90 | 0 | 0 | 2 |
+| parent | scaled | 24 | reading | 40 | 33 | 30 | 3 | 10 | 0 | 0 | 0 |
+| parent | scaled | 24 | search pairs | 52 | 14 | 9 | 5 | 43 | 0 | 0 | 0 |
+| parent | scaled | 24 | reading pairs | 17 | 11 | 9 | 2 | 8 | 0 | 0 | 0 |
+| parent | scaled | 768 | search | 127 | 188 | 123 | 65 | 4 | 3 | 0 | 13 |
+| parent | scaled | 768 | reading | 40 | 48 | 40 | 8 | 0 | 0 | 0 | 1 |
+| parent | scaled | 768 | search pairs | 52 | 93 | 50 | 43 | 2 | 1 | 0 | 1 |
+| parent | scaled | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 | 0 | 0 |
+| parent | restore | 24 | search | 136 | 47 | 32 | 15 | 104 | 0 | 5 | 2 |
+| parent | restore | 24 | reading | 41 | 33 | 30 | 3 | 11 | 0 | 0 | 0 |
+| parent | restore | 24 | search pairs | 58 | 14 | 7 | 7 | 51 | 0 | 2 | 0 |
+| parent | restore | 24 | reading pairs | 18 | 11 | 9 | 2 | 9 | 0 | 0 | 0 |
+| parent | restore | 768 | search | 136 | 188 | 132 | 56 | 4 | 19 | 7 | 14 |
+| parent | restore | 768 | reading | 41 | 48 | 41 | 7 | 0 | 2 | 1 | 0 |
+| parent | restore | 768 | search pairs | 58 | 93 | 55 | 38 | 3 | 12 | 6 | 1 |
+| parent | restore | 768 | reading pairs | 18 | 24 | 18 | 6 | 0 | 1 | 0 | 0 |
+| conditional | bare | 24 | search | 0 | 47 | 0 | 47 | 0 | 0 | 15 | 0 |
+| conditional | bare | 24 | reading | 1 | 33 | 0 | 33 | 1 | 0 | 18 | 0 |
+| conditional | bare | 24 | search pairs | 0 | 14 | 0 | 14 | 0 | 0 | 3 | 0 |
+| conditional | bare | 24 | reading pairs | 0 | 11 | 0 | 11 | 0 | 0 | 4 | 0 |
+| conditional | bare | 768 | search | 0 | 188 | 0 | 188 | 0 | 0 | 35 | 0 |
+| conditional | bare | 768 | reading | 1 | 48 | 1 | 47 | 0 | 0 | 26 | 0 |
+| conditional | bare | 768 | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 5 | 0 |
+| conditional | bare | 768 | reading pairs | 0 | 24 | 0 | 24 | 0 | 0 | 8 | 0 |
+| conditional | original | 24 | search | 68 | 47 | 20 | 27 | 48 | 5 | 0 | 0 |
+| conditional | original | 24 | reading | 20 | 33 | 15 | 18 | 5 | 1 | 4 | 0 |
+| conditional | original | 24 | search pairs | 19 | 14 | 3 | 11 | 16 | 0 | 0 | 0 |
+| conditional | original | 24 | reading pairs | 6 | 11 | 4 | 7 | 2 | 1 | 1 | 0 |
+| conditional | original | 768 | search | 68 | 188 | 66 | 122 | 2 | 32 | 1 | 0 |
+| conditional | original | 768 | reading | 20 | 48 | 20 | 28 | 0 | 1 | 8 | 1 |
+| conditional | original | 768 | search pairs | 19 | 93 | 19 | 74 | 0 | 14 | 0 | 0 |
+| conditional | original | 768 | reading pairs | 6 | 24 | 6 | 18 | 0 | 1 | 3 | 0 |
+| conditional | dual | 24 | search | 36 | 47 | 15 | 32 | 21 | 0 | 0 | 0 |
+| conditional | dual | 24 | reading | 27 | 33 | 18 | 15 | 9 | 0 | 0 | 0 |
+| conditional | dual | 24 | search pairs | 5 | 14 | 3 | 11 | 2 | 0 | 0 | 0 |
+| conditional | dual | 24 | reading pairs | 8 | 11 | 4 | 7 | 4 | 0 | 0 | 0 |
+| conditional | dual | 768 | search | 36 | 188 | 35 | 153 | 1 | 0 | 0 | 0 |
+| conditional | dual | 768 | reading | 27 | 48 | 27 | 21 | 0 | 0 | 0 | 0 |
+| conditional | dual | 768 | search pairs | 5 | 93 | 5 | 88 | 0 | 0 | 0 | 0 |
+| conditional | dual | 768 | reading pairs | 8 | 24 | 8 | 16 | 0 | 0 | 0 | 0 |
+| conditional | joint | 24 | search | 36 | 47 | 15 | 32 | 21 | 0 | 0 | 0 |
+| conditional | joint | 24 | reading | 27 | 33 | 19 | 14 | 8 | 1 | 0 | 0 |
+| conditional | joint | 24 | search pairs | 6 | 14 | 3 | 11 | 3 | 0 | 0 | 0 |
+| conditional | joint | 24 | reading pairs | 8 | 11 | 4 | 7 | 4 | 0 | 0 | 0 |
+| conditional | joint | 768 | search | 36 | 188 | 35 | 153 | 1 | 1 | 1 | 0 |
+| conditional | joint | 768 | reading | 27 | 48 | 27 | 21 | 0 | 1 | 1 | 0 |
+| conditional | joint | 768 | search pairs | 6 | 93 | 6 | 87 | 0 | 1 | 0 | 0 |
+| conditional | joint | 768 | reading pairs | 8 | 24 | 8 | 16 | 0 | 0 | 0 | 0 |
+| local | bare | 24 | search | 2 | 47 | 2 | 45 | 0 | 0 | 14 | 0 |
+| local | bare | 24 | reading | 29 | 33 | 27 | 6 | 2 | 2 | 4 | 0 |
+| local | bare | 24 | search pairs | 0 | 14 | 0 | 14 | 0 | 0 | 4 | 0 |
+| local | bare | 24 | reading pairs | 8 | 11 | 8 | 3 | 0 | 1 | 3 | 0 |
+| local | bare | 768 | search | 2 | 188 | 2 | 186 | 0 | 0 | 48 | 0 |
+| local | bare | 768 | reading | 29 | 48 | 29 | 19 | 0 | 3 | 8 | 0 |
+| local | bare | 768 | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 13 | 0 |
+| local | bare | 768 | reading pairs | 8 | 24 | 8 | 16 | 0 | 1 | 6 | 0 |
+| local | original | 24 | search | 41 | 47 | 15 | 32 | 26 | 3 | 4 | 1 |
+| local | original | 24 | reading | 21 | 33 | 16 | 17 | 5 | 0 | 13 | 12 |
+| local | original | 24 | search pairs | 12 | 14 | 5 | 9 | 7 | 1 | 0 | 0 |
+| local | original | 24 | reading pairs | 5 | 11 | 3 | 8 | 2 | 0 | 7 | 5 |
+| local | original | 768 | search | 41 | 188 | 40 | 148 | 1 | 11 | 21 | 1 |
+| local | original | 768 | reading | 21 | 48 | 21 | 27 | 0 | 1 | 14 | 14 |
+| local | original | 768 | search pairs | 12 | 93 | 12 | 81 | 0 | 5 | 6 | 0 |
+| local | original | 768 | reading pairs | 5 | 24 | 5 | 19 | 0 | 1 | 9 | 5 |
+| local | dual | 24 | search | 51 | 47 | 16 | 31 | 35 | 0 | 0 | 0 |
+| local | dual | 24 | reading | 34 | 33 | 29 | 4 | 5 | 0 | 0 | 2 |
+| local | dual | 24 | search pairs | 13 | 14 | 4 | 10 | 9 | 0 | 0 | 0 |
+| local | dual | 24 | reading pairs | 13 | 11 | 10 | 1 | 3 | 0 | 0 | 1 |
+| local | dual | 768 | search | 51 | 188 | 50 | 138 | 1 | 0 | 0 | 0 |
+| local | dual | 768 | reading | 34 | 48 | 34 | 14 | 0 | 0 | 0 | 3 |
+| local | dual | 768 | search pairs | 13 | 93 | 13 | 80 | 0 | 0 | 0 | 0 |
+| local | dual | 768 | reading pairs | 13 | 24 | 13 | 11 | 0 | 0 | 0 | 1 |
+| local | joint | 24 | search | 54 | 47 | 17 | 30 | 37 | 1 | 0 | 0 |
+| local | joint | 24 | reading | 34 | 33 | 29 | 4 | 5 | 0 | 0 | 2 |
+| local | joint | 24 | search pairs | 15 | 14 | 4 | 10 | 11 | 0 | 0 | 0 |
+| local | joint | 24 | reading pairs | 13 | 11 | 10 | 1 | 3 | 0 | 0 | 1 |
+| local | joint | 768 | search | 54 | 188 | 53 | 135 | 1 | 3 | 0 | 0 |
+| local | joint | 768 | reading | 34 | 48 | 34 | 14 | 0 | 0 | 0 | 3 |
+| local | joint | 768 | search pairs | 15 | 93 | 15 | 78 | 0 | 2 | 0 | 0 |
+| local | joint | 768 | reading pairs | 13 | 24 | 13 | 11 | 0 | 0 | 0 | 1 |
+
+Where did Dual first fail on the searches recovered by each file? Include only complete searches also solved by the deliberating teacher. Extra means the student had the evidence but asked for another lookup.
+
+| Layout | File | Recovered | Opening | Later | Extra | Invalid or cut | Citation | Verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | joint | 5 | 0 | 0 | 4 | 0 | 0 | 1 |
+| parent | no-play | 3 | 0 | 0 | 2 | 0 | 0 | 1 |
+| parent | tools | 5 | 0 | 0 | 3 | 0 | 1 | 1 |
+| parent | scaled | 3 | 0 | 0 | 2 | 0 | 0 | 1 |
+| parent | restore | 19 | 2 | 0 | 12 | 0 | 0 | 5 |
+| conditional | joint | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| local | joint | 3 | 2 | 0 | 0 | 0 | 0 | 1 |
+
+For each test, split the deliberating teacher’s successes by which starting files solved them. Each fraction gives how many the edited file solved in that group. Both means both starting files. Neither shows successes gained beyond the two. A dash marks an empty group. The same edits stay active across tasks.
+
+| Layout | File | Test | Both | Bare only | Original adapter only | Neither |
+|---|---|---|---:|---:|---:|---:|
+| parent | joint | search | 13/13 | 1/14 | 104/119 | 7/42 |
+| parent | joint | search pairs | 4/4 | 0/1 | 41/51 | 6/37 |
+| parent | joint | reading | 27/28 | – | 12/13 | 1/7 |
+| parent | joint | reading pairs | 5/5 | – | 12/13 | 0/6 |
+| parent | no-play | search | 13/13 | 1/14 | 102/119 | 7/42 |
+| parent | no-play | search pairs | 4/4 | 0/1 | 40/51 | 6/37 |
+| parent | no-play | reading | 27/28 | – | 12/13 | 1/7 |
+| parent | no-play | reading pairs | 5/5 | – | 12/13 | 0/6 |
+| parent | tools | search | 13/13 | 1/14 | 103/119 | 8/42 |
+| parent | tools | search pairs | 4/4 | 0/1 | 40/51 | 6/37 |
+| parent | tools | reading | 27/28 | – | 12/13 | 1/7 |
+| parent | tools | reading pairs | 5/5 | – | 12/13 | 0/6 |
+| parent | scaled | search | 13/13 | 1/14 | 102/119 | 7/42 |
+| parent | scaled | search pairs | 4/4 | 0/1 | 40/51 | 6/37 |
+| parent | scaled | reading | 27/28 | – | 12/13 | 1/7 |
+| parent | scaled | reading pairs | 5/5 | – | 12/13 | 0/6 |
+| conditional | joint | search | – | – | 34/66 | 1/122 |
+| conditional | joint | search pairs | – | – | 6/19 | 0/74 |
+| conditional | joint | reading | – | 1/1 | 19/20 | 7/27 |
+| conditional | joint | reading pairs | – | – | 5/6 | 3/18 |
+| local | joint | search | 1/1 | 1/1 | 30/39 | 21/147 |
+| local | joint | search pairs | – | – | 9/12 | 6/81 |
+| local | joint | reading | 15/15 | 11/14 | 5/6 | 3/13 |
+| local | joint | reading pairs | 3/3 | 4/5 | 1/2 | 5/14 |
+
+Which successes of the deliberating teacher did the selective edit retain? High only and Dual only show the fraction retained among cases solved by one of those two files alone. A dash means no such cases. Lost counts every teacher success lost relative to Dual. New counts teacher successes that neither earlier file solved. Missed counts all remaining teacher successes.
+
+| Layout | File | Test | High only | Dual only | Lost | New | Missed |
+|---|---|---|---:|---:|---:|---:|---:|
+| parent | joint | search | 5/6 | – | 0 | 0 | 63 |
+| parent | joint | reading | – | – | 0 | 0 | 8 |
+| parent | no-play | search | 3/6 | – | 0 | 0 | 65 |
+| parent | no-play | reading | – | – | 0 | 0 | 8 |
+| parent | tools | search | 4/6 | – | 0 | 1 | 63 |
+| parent | tools | reading | – | – | 0 | 0 | 8 |
+| parent | scaled | search | 3/6 | – | 0 | 0 | 65 |
+| parent | scaled | reading | – | – | 0 | 0 | 8 |
+| conditional | joint | search | 1/1 | 2/3 | 1 | 0 | 153 |
+| conditional | joint | reading | 1/1 | 0/1 | 1 | 0 | 21 |
+| local | joint | search | 3/5 | – | 0 | 0 | 135 |
+| local | joint | reading | 0/1 | – | 0 | 0 | 14 |
 
 ### Did the tied rows improve independent decisions?
 

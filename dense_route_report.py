@@ -85,9 +85,9 @@ def available(mode):
     for k in f.LAYOUTS:
         for arm in u.ORDER:
             file = u.marker(k, arm, mode)
-            if not file.exists():
-                return
-            yield k, arm, file
+            # The queue can prioritize matched deployments ahead of other arms.
+            if file.exists():
+                yield k, arm, file
 
 
 def tools(teachers, data):

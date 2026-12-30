@@ -11,6 +11,7 @@ import dense_offset_trial as t
 import dense_offset_year as season
 import dense_quiet_report as quiet
 import dense_scale_pairs as pairs
+import dense_shield13_report as shield
 import dense_threshold_report as thresholds
 import dense_tile_report as tiles
 from followups import row
@@ -610,4 +611,5 @@ def report(teachers):
         *quiet.report(teachers),
         *finish.report(teachers),
         *annual.report(),
+        *shield.report(teachers),
     ]

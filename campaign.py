@@ -540,6 +540,9 @@ def sequence_jobs():
                             import dense_sensitivity_trial
                             import dense_session_switch
                             import dense_shared
+                            import dense_shield13_capture
+                            import dense_shield13_fit
+                            import dense_shield13_trial
                             import dense_signal
                             import dense_stage
                             import dense_static_reason
@@ -802,14 +805,25 @@ def sequence_jobs():
                             yield from finish_reason[:1]
                             yield from finish_year[:3]
                             yield from tile_reason[:1]
+                            yield from dense_shield13_fit.jobs()
+                            yield from dense_shield13_capture.jobs()
+                            yield from dense_shield13_trial.probes()
+                            shield_tools = tuple(dense_shield13_trial.study.jobs("tools"))
+                            shield_reason = tuple(dense_shield13_trial.study.jobs("reason"))
+                            yield from shield_tools[:3]
+                            yield from shield_tools[3::3]
+                            yield from shield_reason[:1]
                             matched_reasoning, later_reasoning = dense_reason_order.sequence()
                             for layout_index in range(2):
                                 start = 2 * layout_index
                                 yield from matched_reasoning[start:start + 2]
                                 yield quiet_reason[1 + layout_index]
+                                yield from shield_tools[4 + layout_index::3]
+                                yield shield_reason[1 + layout_index]
                                 yield from finish_tools[4 + layout_index::3]
                             yield from finish_year[3:]
                             yield from finish_reason[1:3]
+                            yield from shield_reason[3:6]
                             yield from cue_reason[:2]
                             threshold_long = threshold.pop("threshold-teacher-work")
                             yield from threshold.values()
@@ -817,6 +831,7 @@ def sequence_jobs():
                             yield from tile_reason[1:2]
                             yield from quiet_reason[4:9]
                             yield from finish_reason[3:9]
+                            yield from shield_reason[6:12]
                             yield from year_swaps[4:]
                             history_reason = tuple(dense_history_trial.jobs("reason"))
                             yield from history_reason[:2]
@@ -825,6 +840,7 @@ def sequence_jobs():
                             yield threshold_long
                             yield from quiet_reason[9:]
                             yield from finish_reason[9:]
+                            yield from shield_reason[12:]
                             yield from offset_tools[6:]
                             yield from cue_reason[2:]
                             yield from scale_reason[4:]
