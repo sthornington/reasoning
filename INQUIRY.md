@@ -9627,7 +9627,7 @@ Each row covers 128 decisions. Correct counts use the average of two scores per 
 
 In a [separate calculation on the saved activations](reports/cognition.md#what-survived-projection-onto-the-final-answer-direction), only 2.6% to 5.0% of the joint vector’s squared length lay along the final YES versus NO direction. Removing just that part reduced the mean score in favor of the right answer by over 96% in every run. Only that direction can change the sign at this point in the model. The percentage describes the final activation for these two choices. It gives no estimate of how many weights we can remove.
 
-For the [120B transfer](ACTIVATIONS.md#can-a-measured-change-inside-the-teacher-teach-a-smaller-model), we compare what the teacher scores with how its scores respond to a change in its internal state. Each candidate edits the same final projection in the 2.325B student. The exact teacher replay study failed. On the second attempt, after we fixed the input batch, one answer changed in a group of 16. Two ordinary passes without any instrumentation also disagreed on one answer. A [separate repeated study](ACTIVATIONS.md#how-much-can-the-unchanged-teacher-vary) keeps all disagreements and measures each intervention in both orders. Neither of the failed attempts supplies training data. The [search test](ACTIVATIONS.md#does-the-teachers-joint-response-preserve-the-students-searches) will also measure any effect on choosing a source and reading the evidence.
+For the [120B transfer](ACTIVATIONS.md#can-a-measured-change-inside-the-teacher-teach-a-smaller-model), we compare what the teacher scores with how its scores respond to a change in its internal state. Each candidate edits the same final projection in the 2.325B student. The exact teacher replay study failed. On the second attempt, after we fixed the input batch, one answer changed in a group of 16. Two ordinary passes without any instrumentation also disagreed on one answer. A [separate repeated study](ACTIVATIONS.md#how-much-can-the-unchanged-teacher-vary) keeps all disagreements and measures each intervention in both orders. Neither of the failed attempts supplies training data. The [search test](ACTIVATIONS.md#does-the-teachers-joint-response-preserve-the-students-searches) also measured any effect on choosing a source and reading the evidence.
 
 ### Did changing the teacher improve the student?
 
@@ -9648,6 +9648,22 @@ Gains and losses compare with the original student on the same decisions. For th
 The full score edit solved 50 of 64 supplied-evidence questions, up from 40. Logic went from 51 to 53. Arithmetic fell from 33 to 32. Recognizing the need to look something up stayed at 32. That question tests whether the model says it needs more information. Carrying out a search and responding freely are separate tests. Even the full score edit missed 24 of the teacher’s 40 complete groups.
 
 The shuffled edit beat the full score edit on the second wording, 82 to 77. That rules out a consistent win across the two styles. No version earned a claim of general reasoning transfer.
+
+### Did training on the 120B teacher preserve search?
+
+**Every new edit lost searches.** The full score edit that added eleven correct immediate decisions cost nine successful searches. Of the 37 original successes it retained 24, then solved four previously missed cases. The [action records](reports/cognition.md#which-searches-survived-the-120b-transfer) show that only four of the 192 first requests changed. Of the 13 losses, one failed at the first request, seven at the next lookup and five at the final decision or citation after retrieving the right records. The block 88 edit lost one, six and five respectively. Protecting the first request alone would miss most of the damage.
+
+| Teaching signal | Searches /192 | Gained | Lost | Readings /48 | Teacher search wins missed |
+|---|---:|---:|---:|---:|---:|
+| Empty columns | 37 | 0 | 0 | 1 | 152 |
+| Full teacher score | 28 | 4 | 13 | 4 | 161 |
+| Combined effect from scores | 30 | 5 | 12 | 7 | 159 |
+| Combined effect from block 88 | 30 | 5 | 12 | 6 | 159 |
+| Shuffled intervention | 19 | 0 | 18 | 16 | 170 |
+
+We used two offline catalogs with a limit of 24 tokens per action for every student and supplied the evidence separately for readings. The teacher completed 188 searches and 48 readings with more time. Empty columns kept the comparison the same size as the edited adapters. Restoring the original adapter reproduced every recorded action. The 512 protected training states were insufficient to preserve behavior across a search.
+
+The next [block 66 experiment](ACTIVATIONS.md#what-does-block-66-compute-outside-the-final-answer-direction) removes a small set of directions learned from the teacher. It excludes the final YES versus NO direction and includes a test that changes a single question without access to its three alternatives.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

@@ -36512,6 +36512,22 @@ To pass on each style the causal edit had to beat the original student, full sco
 | first | 0.0952 | 128 | 0 | 0 | no | yes |
 | second | 0.1189 | 127 | 0 | 1 | no | yes |
 
+### Which searches survived the 120B transfer?
+
+The [tool comparison](ACTIVATIONS.md#does-the-teachers-joint-response-preserve-the-students-searches) gives the student 24 tokens per action on two offline catalogs. The deliberating teacher has more time. The matched adapters add 516,096 parameters in 1,034,592 bytes to the base. Pad uses empty columns at the last layer. Each nonempty edit occupies one column there. Restore returns to the original adapter and must replay the earlier actions exactly.
+
+Each gain and loss compares with Pad. Missed counts deliberating teacher successes that the student lost. Changed counts different first requests on the searches. The reading test supplies the evidence. Times exclude startup.
+
+| File | Searches /192 | Gained | Lost | Missed | Readings /48 | Gained | Lost | Missed | Changed | Seconds | Buffers MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 | 0 | 13.96 | 3226.91 |
+| pad | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 | 0 | 13.95 | 3226.95 |
+| full | 28 | 4 | 13 | 161 | 4 | 4 | 1 | 44 | 4 | 13.81 | 3226.95 |
+| contrast | 30 | 5 | 12 | 159 | 7 | 7 | 1 | 41 | 5 | 14.50 | 3226.95 |
+| causal | 30 | 5 | 12 | 159 | 6 | 6 | 1 | 42 | 6 | 14.24 | 3226.95 |
+| shuffle | 19 | 0 | 18 | 170 | 16 | 16 | 1 | 32 | 32 | 12.69 | 3226.95 |
+| restore | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 | 0 | 13.88 | 3226.91 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
