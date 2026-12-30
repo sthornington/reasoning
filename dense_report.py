@@ -6,6 +6,7 @@ import dense_alias_report as alias
 import dense_alias_retry as retry
 import dense_atoms_report as atoms
 import dense_bridge_report as bridge
+import dense_component_report as component
 import dense_count_report as count
 import dense_cross_order as order_check
 import dense_cross_report as cross
@@ -17,6 +18,7 @@ import dense_flow_transfer as transfer
 import dense_holdout as holdout
 import dense_interior_report as interior
 import dense_interior_tools as interior_tools
+import dense_live_report as active_guards
 import dense_map_report as mapping
 import dense_output_effect as effect
 import dense_output_report as output
@@ -416,4 +418,6 @@ def report():
         *interior.report(),
         *interior_tools.report(teacher, diagnostic),
         *interior.direct(),
+        *component.report(),
+        *active_guards.report(teacher),
     ]

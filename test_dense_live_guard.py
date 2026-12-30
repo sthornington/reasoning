@@ -62,3 +62,24 @@ class Deployment(unittest.TestCase):
         self.assertIsNone(d.adapter(d.RESET))
         self.assertEqual(d.adapter(d.RESET, True), d.tools.path(d.tools.RESET))
         self.assertEqual(d.adapter(d.FULL), d.f.path(d.FULL))
+
+
+class Preservation(unittest.TestCase):
+    def test_critical_loss_cannot_be_offset(self):
+        import dense_live_report as m
+
+        totals = {
+            g.ACTIVE: [90, 77, 80, 81],
+            g.FULL: [90, 77, 78, 79],
+            g.PERMUTE: [91, 78, 79, 80],
+        }
+        tools = {
+            "original": {"search": {1}, "reading": {2}},
+            g.ACTIVE: {"search": {1, 2}, "reading": {2}},
+        }
+        self.assertTrue(m.passes(totals, tools, g.ACTIVE))
+        tools[g.ACTIVE]["search"] = {2, 3}
+        self.assertFalse(m.passes(totals, tools, g.ACTIVE))
+        tools[g.ACTIVE]["search"] = {1, 2}
+        totals[g.ACTIVE][2] = 79
+        self.assertFalse(m.passes(totals, tools, g.ACTIVE))

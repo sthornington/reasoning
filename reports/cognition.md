@@ -36801,6 +36801,235 @@ Exploratory paired differences below subtract the second condition from the firs
 | irrelevant | eight minus score | -0.002 | -0.012 to 0.008 | 0 | 0 to 0 |
 | irrelevant | eight minus self | -0.002 | -0.020 to 0.018 | -1 | -3 to 0 |
 
+### Which tool actions changed with the new layer 20 weights?
+
+The [independent test](ACTIVATIONS.md#how-do-the-layer-20-changes-affect-later-tool-actions) uses a combined adapter of 565,248 parameters and 1,132,896 bytes for each candidate and for Pad. Original and Restore use the original adapter. Gains and losses compare each file with the padded file. Original losses count successes of the original tool adapter missing in each file. Missed counts successes of the teacher with a longer allowance. The student has 24 tokens per action. Timing excludes startup.
+
+| File | Searches /192 | Gained | Lost | Original losses | Missed | Readings /48 | Gained | Lost | Original losses | Missed | Seconds | Buffers MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 37 | 2 | 2 | 0 | 152 | 1 | 0 | 0 | 0 | 47 | 13.96 | 3226.91 |
+| pad | 37 | 0 | 0 | 2 | 152 | 1 | 0 | 0 | 0 | 47 | 14.18 | 3227.05 |
+| eight | 39 | 6 | 4 | 2 | 150 | 1 | 0 | 0 | 0 | 47 | 13.92 | 3227.05 |
+| score | 38 | 7 | 6 | 4 | 151 | 2 | 1 | 0 | 0 | 46 | 13.93 | 3227.05 |
+| self | 36 | 2 | 3 | 1 | 153 | 1 | 0 | 0 | 0 | 47 | 13.80 | 3227.05 |
+| shuffle | 33 | 0 | 4 | 5 | 156 | 1 | 0 | 0 | 0 | 47 | 14.01 | 3227.05 |
+| reverse | 39 | 3 | 1 | 2 | 150 | 1 | 0 | 0 | 0 | 47 | 14.04 | 3227.05 |
+| restore | 37 | 2 | 2 | 0 | 152 | 1 | 0 | 0 | 0 | 47 | 13.98 | 3226.91 |
+
+Failures below are restricted to searches the original adapter solved. Answer includes wrong citations after the correct lookups.
+
+| File | Original losses | First lookup | Later lookup | Extra request | Answer | Invalid |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 0 | 0 | 0 | 0 | 0 | 0 |
+| pad | 2 | 1 | 0 | 0 | 1 | 0 |
+| eight | 2 | 0 | 0 | 0 | 2 | 0 |
+| score | 4 | 0 | 1 | 0 | 3 | 0 |
+| self | 1 | 0 | 0 | 0 | 1 | 0 |
+| shuffle | 5 | 3 | 0 | 0 | 2 | 0 |
+| reverse | 2 | 0 | 0 | 0 | 2 | 0 |
+| restore | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Could the student use the teacher’s signal when supplied directly?
+
+The [direct test](ACTIVATIONS.md#can-the-student-use-a-teacher-signal-if-we-supply-it-directly) uses the same alignment as the saved edit. Supplied adds the actual teacher interaction at the final prompt token of student layer 20. Negative reverses this change. Permuted shuffles coordinates. These three require a teacher and related questions. Predicted uses the two saved factors on one question at the last token. Deployed applies that adapter at every position in an independent run.
+
+Cosine compares the predicted and supplied changes across all positions measured in that panel. Scale is their length ratio. Gains and losses use the captured baseline for the interventions, and the original deployed baseline for the full adapter. The zero-patch check and per-question restoration must both reproduce the captured scores and internal states.
+
+**Fit** had cosine 0.9182 and scale 0.8043. The two unedited executions disagreed on 0 decisions.
+
+| Method | Signed score | Change | Right | Gained | Lost | Groups | Irrelevant flips |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| captured | 1.0339 | +0.0000 | 72 | 0 | 0 | 0 | — |
+| supplied | 1.3496 | +0.3157 | 77 | 5 | 0 | 2 | — |
+| negative | 0.7109 | -0.3230 | 69 | 0 | 3 | 0 | — |
+| permuted | 1.0435 | +0.0096 | 72 | 0 | 0 | 0 | — |
+| predicted | 1.2528 | +0.2189 | 74 | 2 | 0 | 0 | — |
+| deployed | 1.2705 | +0.2366 | 76 | 4 | 0 | 2 | — |
+
+**First** had cosine 0.1274 and scale 1.5853. The two unedited executions disagreed on 0 decisions.
+
+| Method | Signed score | Change | Right | Gained | Lost | Groups | Irrelevant flips |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| captured | 0.3810 | +0.0000 | 75 | 0 | 0 | 3 | — |
+| supplied | 0.7762 | +0.3952 | 83 | 8 | 0 | 6 | — |
+| negative | -0.0176 | -0.3986 | 65 | 0 | 10 | 0 | — |
+| permuted | 0.4165 | +0.0355 | 76 | 1 | 0 | 3 | — |
+| predicted | 0.4414 | +0.0605 | 74 | 3 | 4 | 1 | — |
+| deployed | 0.4414 | +0.0604 | 73 | 2 | 4 | 1 | — |
+
+**Second** had cosine 0.4915 and scale 0.6101. The two unedited executions disagreed on 0 decisions.
+
+| Method | Signed score | Change | Right | Gained | Lost | Groups | Irrelevant flips |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| captured | 0.2968 | +0.0000 | 57 | 0 | 0 | 1 | — |
+| supplied | 0.5171 | +0.2204 | 62 | 5 | 0 | 4 | — |
+| negative | 0.0710 | -0.2258 | 58 | 3 | 2 | 0 | — |
+| permuted | 0.3123 | +0.0155 | 57 | 0 | 0 | 1 | — |
+| predicted | 0.3170 | +0.0202 | 56 | 0 | 1 | 0 | — |
+| deployed | 0.3170 | +0.0202 | 57 | 1 | 1 | 0 | — |
+
+**Irrelevant** had cosine 0.0019 and scale 5.4430. The two unedited executions disagreed on 0 decisions.
+
+| Method | Signed score | Change | Right | Gained | Lost | Groups | Irrelevant flips |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| captured | 0.6465 | +0.0000 | 41 | 0 | 0 | 5 | 3 |
+| supplied | 0.6440 | -0.0025 | 41 | 0 | 0 | 5 | 3 |
+| negative | 0.6407 | -0.0057 | 42 | 1 | 0 | 5 | 2 |
+| permuted | 0.6434 | -0.0031 | 41 | 0 | 0 | 5 | 3 |
+| predicted | 0.7288 | +0.0824 | 40 | 0 | 1 | 5 | 4 |
+| deployed | 0.7288 | +0.0823 | 40 | 0 | 1 | 5 | 4 |
+
+### Where did the student prediction diverge from the teacher?
+
+In this [exploratory decomposition](ACTIVATIONS.md#did-a-common-offset-hide-a-useful-prediction), the first four percentages divide the predicted update's squared length into the mean shared by a quartet, each clue acting separately, and their interaction. Cosine and scale compare only the predicted interaction with the supplied one. Scale is the length ratio. Fit supplied the training examples. All other panels are development measurements.
+
+| Set | Shared | First clue | Second clue | Interaction | Cosine | Scale |
+|---|---:|---:|---:|---:|---:|---:|
+| fit | 0.17% | 0.76% | 0.55% | 98.52% | 0.9251 | 0.7983 |
+| first | 93.57% | 1.45% | 1.94% | 3.04% | 0.7305 | 0.2764 |
+| second | 37.18% | 5.49% | 14.45% | 42.88% | 0.7506 | 0.3995 |
+| irrelevant | 70.38% | 27.92% | 0.60% | 1.10% | 0.0179 | 0.5721 |
+
+All changes below act on the last prompt token. Supplied uses the teacher interaction, Score uses its best linear prediction from the teacher score alone with length matched on Fit, and Residual subtracts the unscaled prediction. Predicted is the student's own estimate. Centered subtracts the mean across related prompts. Joint keeps only the interaction in the student estimate. Triple multiplies that interaction by three. Reverse and Scrambled use the same tripled length.
+
+Each diagnostic using related prompts or teacher measurements is unavailable to a standalone student. Gains and losses compare with the captured baseline. Kept and missed use the teacher's first ordinary run. Flips count inconsistent answers to irrelevant changes. The zero-patch and rollback checks were required for this run.
+
+| Fit | Domain | Score change | Right | Gained | Lost | Groups | Kept | Missed | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| baseline | all | +0.0000 | 72 | 0 | 0 | 0 | 65 | 36 | — |
+| supplied | all | +0.3157 | 77 | 5 | 0 | 2 | 69 | 32 | — |
+| predicted | all | +0.2189 | 74 | 2 | 0 | 0 | 66 | 35 | — |
+| score | all | +0.3261 | 75 | 3 | 0 | 0 | 67 | 34 | — |
+| residual | all | +0.0210 | 73 | 1 | 0 | 0 | 66 | 35 | — |
+| centered | all | +0.2230 | 74 | 2 | 0 | 0 | 66 | 35 | — |
+| joint | all | +0.2209 | 74 | 2 | 0 | 0 | 66 | 35 | — |
+| triple | all | +0.6497 | 82 | 10 | 0 | 6 | 73 | 28 | — |
+| reverse | all | -0.7158 | 70 | 0 | 2 | 0 | 64 | 37 | — |
+| scrambled | all | -0.0405 | 73 | 1 | 0 | 0 | 66 | 35 | — |
+
+| First | Domain | Score change | Right | Gained | Lost | Groups | Kept | Missed | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| baseline | all | +0.0000 | 75 | 0 | 0 | 3 | 73 | 24 | — |
+| baseline | balance | +0.0000 | 16 | 0 | 0 | 0 | 14 | 4 | — |
+| baseline | logic | +0.0000 | 18 | 0 | 0 | 0 | 18 | 13 | — |
+| baseline | evidence | +0.0000 | 25 | 0 | 0 | 3 | 25 | 7 | — |
+| baseline | lookup | +0.0000 | 16 | 0 | 0 | 0 | 16 | 0 | — |
+| supplied | all | +0.3952 | 83 | 8 | 0 | 6 | 81 | 16 | — |
+| supplied | balance | +0.0985 | 16 | 0 | 0 | 0 | 14 | 4 | — |
+| supplied | logic | +0.7189 | 23 | 5 | 0 | 1 | 23 | 8 | — |
+| supplied | evidence | +0.5293 | 28 | 3 | 0 | 5 | 28 | 4 | — |
+| supplied | lookup | +0.2341 | 16 | 0 | 0 | 0 | 16 | 0 | — |
+| predicted | all | +0.0605 | 74 | 3 | 4 | 1 | 71 | 26 | — |
+| score | all | +0.3279 | 82 | 7 | 0 | 5 | 80 | 17 | — |
+| score | balance | +0.0415 | 16 | 0 | 0 | 0 | 14 | 4 | — |
+| score | logic | +0.5407 | 22 | 4 | 0 | 0 | 22 | 9 | — |
+| score | evidence | +0.6308 | 28 | 3 | 0 | 5 | 28 | 4 | — |
+| score | lookup | +0.0985 | 16 | 0 | 0 | 0 | 16 | 0 | — |
+| residual | all | +0.1132 | 76 | 2 | 1 | 2 | 74 | 23 | — |
+| centered | all | +0.0607 | 77 | 2 | 0 | 4 | 75 | 22 | — |
+| joint | all | +0.0601 | 76 | 1 | 0 | 4 | 74 | 23 | — |
+| triple | all | +0.1769 | 78 | 3 | 0 | 4 | 76 | 21 | — |
+| triple | balance | -0.0071 | 16 | 0 | 0 | 0 | 14 | 4 | — |
+| triple | logic | +0.3283 | 20 | 2 | 0 | 0 | 20 | 11 | — |
+| triple | evidence | +0.4867 | 26 | 1 | 0 | 4 | 26 | 6 | — |
+| triple | lookup | -0.1005 | 16 | 0 | 0 | 0 | 16 | 0 | — |
+| reverse | all | -0.1743 | 65 | 0 | 10 | 0 | 63 | 34 | — |
+| scrambled | all | -0.0123 | 75 | 0 | 0 | 3 | 73 | 24 | — |
+
+| Second | Domain | Score change | Right | Gained | Lost | Groups | Kept | Missed | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| baseline | all | +0.0000 | 57 | 0 | 0 | 1 | 40 | 54 | — |
+| baseline | balance | +0.0000 | 16 | 0 | 0 | 0 | 0 | 16 | — |
+| baseline | logic | +0.0000 | 23 | 0 | 0 | 1 | 23 | 9 | — |
+| baseline | evidence | +0.0000 | 16 | 0 | 0 | 0 | 16 | 16 | — |
+| baseline | lookup | +0.0000 | 2 | 0 | 0 | 0 | 1 | 13 | — |
+| supplied | all | +0.2204 | 62 | 5 | 0 | 4 | 45 | 49 | — |
+| supplied | balance | +0.0921 | 16 | 0 | 0 | 0 | 0 | 16 | — |
+| supplied | logic | +0.6723 | 28 | 5 | 0 | 4 | 28 | 4 | — |
+| supplied | evidence | +0.3067 | 16 | 0 | 0 | 0 | 16 | 16 | — |
+| supplied | lookup | -0.1896 | 2 | 0 | 0 | 0 | 1 | 13 | — |
+| predicted | all | +0.0202 | 56 | 0 | 1 | 0 | 39 | 55 | — |
+| score | all | +0.2798 | 63 | 6 | 0 | 3 | 46 | 48 | — |
+| score | balance | +0.0559 | 16 | 0 | 0 | 0 | 0 | 16 | — |
+| score | logic | +0.5693 | 27 | 4 | 0 | 3 | 27 | 5 | — |
+| score | evidence | +0.5646 | 18 | 2 | 0 | 0 | 18 | 14 | — |
+| score | lookup | -0.0706 | 2 | 0 | 0 | 0 | 1 | 13 | — |
+| residual | all | -0.0213 | 57 | 0 | 0 | 1 | 40 | 54 | — |
+| centered | all | +0.0207 | 57 | 0 | 0 | 1 | 40 | 54 | — |
+| joint | all | +0.0221 | 57 | 0 | 0 | 1 | 40 | 54 | — |
+| triple | all | +0.0679 | 62 | 6 | 1 | 5 | 45 | 49 | — |
+| triple | balance | +0.0025 | 16 | 0 | 0 | 0 | 0 | 16 | — |
+| triple | logic | +0.7407 | 29 | 6 | 0 | 5 | 29 | 3 | — |
+| triple | evidence | +0.1242 | 16 | 0 | 0 | 0 | 16 | 16 | — |
+| triple | lookup | -0.5960 | 1 | 0 | 1 | 0 | 0 | 14 | — |
+| reverse | all | -0.0778 | 65 | 12 | 4 | 0 | 43 | 51 | — |
+| scrambled | all | -0.0268 | 56 | 0 | 1 | 0 | 39 | 55 | — |
+
+| Irrelevant | Domain | Score change | Right | Gained | Lost | Groups | Kept | Missed | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| baseline | all | +0.0000 | 41 | 0 | 0 | 5 | 33 | 16 | 3 |
+| supplied | all | -0.0025 | 41 | 0 | 0 | 5 | 33 | 16 | 3 |
+| predicted | all | +0.0824 | 40 | 0 | 1 | 5 | 32 | 17 | 4 |
+| score | all | -0.0021 | 41 | 0 | 0 | 5 | 33 | 16 | 3 |
+| residual | all | -0.0020 | 41 | 0 | 0 | 5 | 33 | 16 | 3 |
+| centered | all | +0.0943 | 41 | 0 | 0 | 5 | 33 | 16 | 3 |
+| joint | all | -0.0018 | 41 | 0 | 0 | 5 | 33 | 16 | 3 |
+| triple | all | -0.0028 | 41 | 0 | 0 | 5 | 33 | 16 | 3 |
+| reverse | all | -0.0046 | 41 | 1 | 1 | 5 | 33 | 16 | 1 |
+| scrambled | all | -0.0008 | 41 | 0 | 0 | 5 | 33 | 16 | 3 |
+
+Exploratory paired differences below subtract the second condition from the first. Each 95% percentile interval uses 4,000 draws of whole quartets with replacement within each domain. The intervals describe variation across these questions. They exclude uncertainty across wording families, teacher restarts and model training runs.
+
+| Set | Comparison | Signed score | Interval | Correct count | Interval |
+|---|---|---:|---|---:|---|
+| first | supplied minus baseline | 0.395 | 0.381 to 0.409 | 8 | 4 to 13 |
+| first | supplied minus score | 0.067 | 0.056 to 0.078 | 1 | 0 to 3 |
+| first | centered minus predicted | 0.000 | -0.007 to 0.008 | 3 | -1 to 7 |
+| first | triple minus baseline | 0.177 | 0.143 to 0.214 | 3 | 0 to 6 |
+| first | triple minus scrambled | 0.189 | 0.157 to 0.225 | 3 | 0 to 6 |
+| second | supplied minus baseline | 0.220 | 0.208 to 0.233 | 5 | 2 to 9 |
+| second | supplied minus score | -0.059 | -0.067 to -0.051 | -1 | -4 to 2 |
+| second | centered minus predicted | 0.001 | -0.004 to 0.005 | 1 | 0 to 3 |
+| second | triple minus baseline | 0.068 | 0.039 to 0.099 | 5 | 1 to 9 |
+| second | triple minus scrambled | 0.095 | 0.068 to 0.123 | 6 | 2 to 10 |
+
+### Did the tool adapter change the protected activations?
+
+The [matched history test](ACTIVATIONS.md#did-we-protect-the-wrong-tool-activations) uses the same 768 token sequences with the search adapter absent and present. Only the first 512 sequences enter the fit. Feature change is the length of the difference in final feed-forward inputs divided by their original length. The other columns report root mean square changes in the YES minus NO score.
+
+Native predicts the effect of the original edit with the tool adapter absent. Full predicts it with the tool adapter active. Observed measures it on the same active histories using the saved file. Error measures the difference between Full and Observed. Active protects states observed with the tool adapter. Both protects both sets. Permute pairs the original constraints with the new states after scrambling their coordinates. Those three columns give linear predictions on the active histories, before final normalization changes. The original rounded edit had to reproduce exactly.
+
+| Histories | N | Feature change | Native | Full | Observed | Error | Active | Both | Permute |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| reasoning fit | 384 | 0.544584 | 0.000966 | 1.627583 | 1.624500 | 0.011965 | 0.001370 | 0.000688 | 1.773766 |
+| commands fit | 128 | 0.747055 | 0.001728 | 1.785908 | 1.785601 | 0.011589 | 0.002819 | 0.000679 | 1.772378 |
+| reasoning probe | 192 | 0.536605 | 1.753462 | 2.215203 | 2.207434 | 0.015782 | 1.885849 | 1.798658 | 2.503968 |
+| commands probe | 64 | 0.729027 | 1.151268 | 1.745967 | 1.744120 | 0.010399 | 1.013235 | 1.102940 | 1.925525 |
+
+### Which guard kept the student’s decisions?
+
+The first two styles repeat the earlier score transfer and the next two use the new block 66 questions. Full reuses the earlier full score fit. Each style contains 128 immediate decisions. Gains and losses compare to the original compact file. Kept and missed count wins of the corresponding teacher in its first ordinary run.
+
+| Earlier first | Right | Gained | Lost | Groups | Teacher wins kept | Missed |
+|---|---:|---:|---:|---:|---:|---:|
+| compact | 80 | 0 | 0 | 2 | 71 | 43 |
+| full | 90 | 28 | 18 | 11 | 83 | 31 |
+
+| Earlier second | Right | Gained | Lost | Groups | Teacher wins kept | Missed |
+|---|---:|---:|---:|---:|---:|---:|
+| compact | 76 | 0 | 0 | 3 | 75 | 25 |
+| full | 77 | 5 | 4 | 5 | 77 | 23 |
+
+| New first | Right | Gained | Lost | Groups | Teacher wins kept | Missed |
+|---|---:|---:|---:|---:|---:|---:|
+| compact | 75 | 0 | 0 | 3 | 73 | 24 |
+| full | 76 | 20 | 19 | 2 | 58 | 39 |
+
+| New second | Right | Gained | Lost | Groups | Teacher wins kept | Missed |
+|---|---:|---:|---:|---:|---:|---:|
+| compact | 57 | 0 | 0 | 1 | 40 | 54 |
+| full | 71 | 28 | 14 | 1 | 50 | 44 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

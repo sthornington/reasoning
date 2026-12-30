@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
+On 256 immediate decisions the 120B teacher scored 191, the compact student 132 and the student with the layer 20 edit 130. Giving the student a live teacher signal and four related questions raised its score to 145. One teacher score matched eight internal coordinates on that test.
+
 On two fresh draws the 1.52 GB student with corrected weights kept 51 of the teacher’s 80 unaided wins. Uniform compression and its 1.86 GB parent each preserved 47 of the teacher’s wins. The correction beat two controls on each draw, but lost ground on evidence and games. A 98,624-byte edit improved how the 1.38 GB student ranked related answers. Adding a second edit to repair its tendency to give the same answer gained three decisions on one new wording and none on another. The layer 20 edit tied the shuffled control on searches.
 
-[Student transfer](INQUIRY.md#did-the-eight-directions-transfer-to-the-138-gb-student) · [Eight directions at block 66](INQUIRY.md#can-we-locate-a-reusable-signal-before-the-last-block) · [120B to 2.325B](INQUIRY.md#did-changing-the-teacher-improve-the-student) · [Inside the 120B teacher](INQUIRY.md#what-does-the-last-block-tell-us-about-teaching) · [A second teacher attempt](INQUIRY.md#what-did-a-second-teacher-attempt-recover) · [Two changing clues](INQUIRY.md#can-a-layer-recover-the-effect-of-combining-two-clues) · [Sentence order](INQUIRY.md#can-sentence-order-alone-break-an-edited-model) · [Second edit](INQUIRY.md#did-the-second-edit-make-the-ranking-useful) · [Combining the two edits](INQUIRY.md#did-the-two-weight-edits-work-together) · [Unaided answers](INQUIRY.md#how-much-did-the-answer-format-matter) · [What survived in the smaller student?](INQUIRY.md#what-survived-in-the-smaller-student) · [Do names change the result?](INQUIRY.md#can-the-same-puzzle-change-when-we-rename-the-options) · [What happens when we repair the count?](INQUIRY.md#what-happens-when-we-repair-the-count) · [What did the student learn from final answers?](INQUIRY.md#what-did-the-student-learn-from-final-answers) · [How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
+[Direct intervention](INQUIRY.md#does-the-signal-help-when-it-reaches-the-student) · [Student transfer](INQUIRY.md#did-the-eight-directions-transfer-to-the-138-gb-student) · [Eight directions at block 66](INQUIRY.md#can-we-locate-a-reusable-signal-before-the-last-block) · [120B to 2.325B](INQUIRY.md#did-changing-the-teacher-improve-the-student) · [Inside the 120B teacher](INQUIRY.md#what-does-the-last-block-tell-us-about-teaching) · [A second teacher attempt](INQUIRY.md#what-did-a-second-teacher-attempt-recover) · [Two changing clues](INQUIRY.md#can-a-layer-recover-the-effect-of-combining-two-clues) · [Sentence order](INQUIRY.md#can-sentence-order-alone-break-an-edited-model) · [Second edit](INQUIRY.md#did-the-second-edit-make-the-ranking-useful) · [Combining the two edits](INQUIRY.md#did-the-two-weight-edits-work-together) · [Unaided answers](INQUIRY.md#how-much-did-the-answer-format-matter) · [What survived in the smaller student?](INQUIRY.md#what-survived-in-the-smaller-student) · [Do names change the result?](INQUIRY.md#can-the-same-puzzle-change-when-we-rename-the-options) · [What happens when we repair the count?](INQUIRY.md#what-happens-when-we-repair-the-count) · [What did the student learn from final answers?](INQUIRY.md#what-did-the-student-learn-from-final-answers) · [How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
 
 The 120B teacher completed one of 64 searches with a short reply allowance. With deliberation it completed all 64 and all 64 readings. On the same simulated tasks the compressed student completed 49 searches and 58 readings with short replies. The eight layers selected for verdict accuracy improved readings to 61 but reduced searches to 47.
 
@@ -9683,7 +9685,7 @@ Changing the score only changes the answer if it crosses the decision threshold.
 
 **The single-question intervention also affected decisions that needed only one clue.** On 64 questions with an irrelevant detail, removing only the two-clue interaction in the eight directions preserved every decision. Removing the eight directions directly from each individual state cut the mean signed score from 2.60 to 0.85, lost two answers and caused two inconsistent responses to an irrelevant change. This suggests the same directions also carry information about individual clues. We cannot identify a dedicated reasoning circuit from the result.
 
-The [student comparison](ACTIVATIONS.md#can-a-smaller-model-use-the-eight-directions-at-block-66) uses only the new fitting set to align these coordinates with a smaller model. We will separately measure what the smaller model can do with [the teacher's signal supplied directly](ACTIVATIONS.md#can-the-student-use-a-teacher-signal-if-we-supply-it-directly). Only the independent student can count toward the deployment goal.
+The [student comparison](ACTIVATIONS.md#can-a-smaller-model-use-the-eight-directions-at-block-66) uses only the new fitting set to align these coordinates with a smaller model. We separately measured what the smaller model could do with [the teacher's signal supplied directly](ACTIVATIONS.md#can-the-student-use-a-teacher-signal-if-we-supply-it-directly). Only the independent student can count toward the deployment goal.
 
 ### Did the eight directions transfer to the 1.38 GB student?
 
@@ -9704,7 +9706,55 @@ As specified in advance, teacher wins count the first ordinary pass without hook
 
 The original and edited students shared the same local compact weight file. Each had to answer without a teacher, sibling prompts or deliberation. We used these immediate choices to diagnose the transfer. The student still needs to demonstrate unaided reasoning and tool use.
 
-The search losses from the earlier score-based correction motivated a [test of which activations to protect](ACTIVATIONS.md#did-we-protect-the-wrong-tool-activations). The original correction protected states measured with the search adapter switched off. We are comparing those states with measurements of the same histories while the adapter is active.
+The search losses from the earlier score-based correction motivated a [test of which activations to protect](ACTIVATIONS.md#did-we-protect-the-wrong-tool-activations). The original correction protected states measured with the search adapter switched off. We compared those states with measurements of the same histories while the adapter was active.
+
+### Does the signal help when it reaches the student?
+
+**Supplying the teacher’s internal signal fixed 13 answers and lost none on the two new wordings.** All 13 were teacher successes. Ten were logic questions and three required reading supplied evidence. Arithmetic and deciding whether to search did not improve. The student completed ten four-question groups, up from four. It still missed 65 of the teacher’s 191 correct decisions.
+
+The [direct intervention](reports/cognition.md#could-the-student-use-the-teachers-signal-when-supplied-directly) added a change to the student’s last prompt token at layer 20. The change came from the actual teacher states on all four related questions. We used exactly the alignment and scale learned from the fitting questions. Every intervention had to restore the original scores and internal states.
+
+| Source of the change | First /128 | Second /128 | Combined /256 | Groups /64 |
+|---|---:|---:|---:|---:|
+| Unmodified student | 75 | 57 | 132 | 4 |
+| Supplied teacher interaction | 83 | 62 | 145 | 10 |
+| Reversed teacher interaction | 65 | 58 | 123 | 0 |
+| Shuffled coordinates | 76 | 57 | 133 | 4 |
+| Student prediction on the last token | 74 | 56 | 130 | 1 |
+| Student weights on every token | 73 | 57 | 130 | 1 |
+
+The student can use this information when supplied. Reproducing the change from a single question remains the obstacle. With the saved edit active only at the last token, the prediction already fell short. Applying the adapter at all earlier positions made little difference to the totals. The teacher and the related questions make the supplied result unsuitable for independent use.
+
+### Did eight coordinates beat one teacher score?
+
+**Both supplied signals reached 145 of 256.** The eight coordinates solved one more question on the first wording and one fewer on the second. They completed ten groups against eight for the score alone. The paired intervals include a tie on each wording. Both methods needed the teacher to process all four variants of each question. Removing the part explained by the teacher score left only 133 correct answers.
+
+The [breakdown of the predicted changes](reports/cognition.md#where-did-the-student-prediction-diverge-from-the-teacher) shows why the weight edit struggled. During fitting, 98.5% of the squared length of the student's update tracked how the two clues interacted. On the first new wording that share fell to 3.0%. A shift shared by all four questions took up 93.6%. On the second wording the interaction accounted for 42.9%. Even when isolated, the interaction was only 28% and 40% as strong as the supplied signal.
+
+| Student intervention | First /128 | Second /128 | Total /256 | Complete groups /64 |
+|---|---:|---:|---:|---:|
+| No change | 75 | 57 | 132 | 4 |
+| Remove the shared shift | 77 | 57 | 134 | 5 |
+| Keep only the interaction | 76 | 57 | 133 | 5 |
+| Triple the interaction | 78 | 62 | 140 | 9 |
+| Reverse the tripled interaction | 65 | 65 | 130 | 0 |
+| Shuffle the tripled interaction | 75 | 56 | 131 | 4 |
+
+The student alone could recover nine answers at the cost of one by comparing four related prompts and tripling the interaction. It kept 121 of the teacher’s 191 successes and missed 70. We chose the multiplier after seeing the signal strengths on these questions. This exploratory result needs replication on new problems and a way to make the same correction from a single prompt.
+
+### Did the layer 20 adapter preserve independent tool use?
+
+**The new adapter and its reversal both solved 39 searches, up from 37. Both missed two original successes.** The two losses from the eight-direction edit occurred after the model retrieved the right records. It gave a wrong answer or citation. It still completed only one of 48 tasks when we supplied the evidence. The [paired tool results](reports/cognition.md#which-tool-actions-changed-with-the-new-layer-20-weights) give the losses for every comparison.
+
+Even introducing empty columns to match the edited layout traded two old successes for two new ones. Each combined adapter used 1,132,896 bytes on top of the base weights. The eight-direction version used 3,227 MiB of reported buffers and took 13.92 seconds for both catalogs after startup on the GB10. These buffers exclude other runtime memory. Restoring the old adapter reproduced all original actions.
+
+### What changed when we turned on the tool adapter?
+
+**An earlier score-based edit improved the total on the two new wordings from 132 to 147 while keeping fewer of the teacher’s successes.** It kept 108 of 191, down from 113. It fixed 48 student mistakes and broke 33 correct decisions. This edit operates at the final layer and is separate from the eight-direction edit at layer 20.
+
+The earlier edit also lost 13 searches. It was designed to leave scores unchanged on a set of protected histories. We [replayed the same histories](reports/cognition.md#did-the-tool-adapter-change-the-protected-activations) to check that assumption. On 128 command prefixes, we predicted a root mean square score change of 0.002 with the tool adapter off. With it on, we predicted 1.786 and measured 1.786. The adapter changed the inputs to the edited layer, even with identical tokens.
+
+Fitting the protection using the active adapter reduces the predicted change to 0.003 on those 128 prefixes. On 64 other command prefixes the predicted change falls from 1.746 to 1.013. This partial improvement on unseen histories makes it important to [check the decisions](reports/cognition.md#which-guard-kept-the-students-decisions) and rerun the searches.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

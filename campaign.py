@@ -444,6 +444,7 @@ def sequence_jobs():
                             import dense_blind
                             import dense_bridge
                             import dense_bridge_trial
+                            import dense_component
                             import dense_count
                             import dense_count_fit
                             import dense_count_tools
@@ -552,6 +553,7 @@ def sequence_jobs():
                             yield from dense_interior_fit.jobs()
                             yield from dense_interior_direct.jobs()
                             yield from dense_interior_tools.jobs()
+                            yield from dense_component.jobs()
                             yield from dense_live_guard.jobs()
                             yield from dense_live_trial.jobs()
                             yield from whole_jobs[1:4]
