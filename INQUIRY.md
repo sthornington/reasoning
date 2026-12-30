@@ -10681,6 +10681,17 @@ The four-row edit on Conditional retained both ordering pairs and gained one gri
 
 The other 2.63B selection, Local Dual, retained ten teacher reasoning successes. Eight involved grids and two involved ordering. Nine were among the 50 solved by the wider Dual student. Just one was also solved by Conditional Dual. Local Dual won one game and missed all 16 supplied-evidence pairs. Its results repeated exactly after shuffling.
 
+The four-row edit on Local lost one ordering pair and gained nothing. All six files now have results in both orders. The work, answers and game records repeated exactly within each file. The two smaller designs each saved 17.3% of the deployed bytes. Even the best of the four smaller files retained only ten of the 80 teacher reasoning successes.
+
+| File | Reasoning pairs kept /80 | Reading pairs kept /16 | Games kept /24 |
+|---|---:|---:|---:|
+| 3.25B Dual | 50 | 16 | 17 |
+| 3.25B with four rows edited | 47 | 14 | 14 |
+| 2.63B Conditional Dual | 2 | 1 | 0 |
+| 2.63B Conditional with four rows edited | 3 | 1 | 1 |
+| 2.63B Local Dual | 10 | 0 | 1 |
+| 2.63B Local with four rows edited | 9 | 0 | 1 |
+
 We then classified what the students actually answered on the 80 unaided pairs solved by the teacher. In each pair the correct answer changes. The [breakdown by skill](reports/cognition.md#what-transfers-to-two-fresh-draws-with-fixed-inference) uses the same items in both orders.
 
 | Dual model | Both correct | Repeated one of the answers | Swapped the answers | Answered outside the pair | Unfinished or empty |
@@ -10692,6 +10703,8 @@ We then classified what the students actually answered on the 80 unaided pairs s
 For example, on 12 of the 15 logic pairs solved by the teacher, even the wider student completed both responses but gave at least one answer other than either correct name. All the names it gave were among the four legal choices. Giving the student just the two correct names as its options would hide those errors.
 
 **The students often chose the name that made the most clues true.** The rule on these questions asks for exactly one true clue. We checked each answer on the 30 individual questions in the 15 pairs the teacher solved. Conditional Dual and Local Dual each named a legal candidate every time, and each got only one question right. Of the 29 mistakes, 22 on Conditional and 24 on Local picked a name tied for or holding the highest count. Uniform selection among wrong names on those same questions would give 15.33 such choices in expectation. The wider Dual student made 21 mistakes and chose a highest count 14 times, against 12 expected. This exploratory check cannot tell us which rule the models used.
+
+The [new count test](reports/cognition.md#does-changing-one-rule-token-change-the-answer) changes one token in the instruction. With the clues fixed, a different person must be chosen when the rule changes from exactly one true statement to exactly three. Reversing every clue at the same time as the rule should preserve the answer. These two checks distinguish a student that ignores the rule from one that changes answers indiscriminately. We set aside all 224 questions before fitting.
 
 Logic and riddles account for 24 of the 30 teacher pairs Dual missed. Dual retained one of 15 logic pairs and four of 14 riddles. The edited file kept zero and three. To test whether the student can reuse part of a deduction, we have [separated familiar openings from new structures](reports/cognition.md#can-the-student-reuse-a-partial-deduction). Changing only the ending leaves the same correct answer in 39 of 48 questions. We will score new structures separately and require the saved student to answer without any intervention.
 

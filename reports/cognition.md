@@ -43112,6 +43112,7 @@ Each student ran in the original and shuffled orders. Changes count different qu
 | conditional | dual | 0 | 0 | 0 | 0 |
 | conditional | joint | 0 | 0 | 0 | 0 |
 | local | dual | 0 | 0 | 0 | 0 |
+| local | joint | 0 | 0 | 0 | 0 |
 
 Count a student success once and only if it repeated in both orders. Kept and Missed partition the teacher successes. Extra counts student successes the teacher missed.
 
@@ -43172,6 +43173,17 @@ Count a student success once and only if it repeated in both orders. Kept and Mi
 | local | dual | rule | 0 | 3 | 0 | 3 | 0 |
 | local | dual | evidence | 0 | 16 | 0 | 16 | 0 |
 | local | dual | games | 1 | 24 | 1 | 23 | 0 |
+| local | joint | unaided | 9 | 80 | 9 | 71 | 0 |
+| local | joint | draw 1 | 4 | 39 | 4 | 35 | 0 |
+| local | joint | draw 2 | 5 | 41 | 5 | 36 | 0 |
+| local | joint | balance | 0 | 16 | 0 | 16 | 0 |
+| local | joint | order | 1 | 16 | 1 | 15 | 0 |
+| local | joint | grid | 8 | 16 | 8 | 8 | 0 |
+| local | joint | logic | 0 | 15 | 0 | 15 | 0 |
+| local | joint | riddle | 0 | 14 | 0 | 14 | 0 |
+| local | joint | rule | 0 | 3 | 0 | 3 | 0 |
+| local | joint | evidence | 0 | 16 | 0 | 16 | 0 |
+| local | joint | games | 1 | 24 | 1 | 23 | 0 |
 
 Individual questions give a separate view. Partition student answers correct in both orders by whether the teacher answered correctly, stopped unfinished or gave a wrong answer. Answering an unfinished question says little about outreasoning a teacher that ran out of time.
 
@@ -43217,6 +43229,14 @@ Individual questions give a separate view. Partition student answers correct in 
 | local | dual | riddle | 32 | 0 | 0 | 0 | 0 |
 | local | dual | rule | 32 | 0 | 0 | 0 | 0 |
 | local | dual | evidence | 32 | 8 | 8 | 0 | 0 |
+| local | joint | all | 224 | 34 | 34 | 0 | 0 |
+| local | joint | balance | 32 | 0 | 0 | 0 | 0 |
+| local | joint | order | 32 | 7 | 7 | 0 | 0 |
+| local | joint | grid | 32 | 19 | 19 | 0 | 0 |
+| local | joint | logic | 32 | 2 | 2 | 0 | 0 |
+| local | joint | riddle | 32 | 0 | 0 | 0 | 0 |
+| local | joint | rule | 32 | 0 | 0 | 0 | 0 |
+| local | joint | evidence | 32 | 6 | 6 | 0 | 0 |
 
 Among teacher successes, count each pair once. Changed means at least one normalized answer or completion status differed between orders. Among the rest, Missing means at least one unfinished or empty answer. Outside means a completed answer differed from both reference answers. Repeated and Reversed use only the two reference answers. Forced overlaps these categories and counts pairs for which at least one answer required the controller to close the work field in either order. The stopping state is observed after generation. It cannot establish what would happen under a different controller. Logic and riddle are subsets of unaided.
 
@@ -43242,6 +43262,10 @@ Among teacher successes, count each pair once. Changed means at least one normal
 | local dual | logic | 15 | 0 | 0 | 0 | 15 | 0 | 0 | 15 |
 | local dual | riddle | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 14 |
 | local dual | evidence | 16 | 0 | 7 | 0 | 9 | 0 | 0 | 13 |
+| local joint | unaided | 80 | 9 | 3 | 0 | 68 | 0 | 0 | 61 |
+| local joint | logic | 15 | 0 | 0 | 0 | 15 | 0 | 0 | 15 |
+| local joint | riddle | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 14 |
+| local joint | evidence | 16 | 0 | 4 | 1 | 11 | 0 | 0 | 13 |
 
 As an exploratory check, enumerate the four people's truth counts on each individual question from a teacher-solved logic pair. The answer must make exactly one clue true. Highest counts wrong legal names that maximize the number true, including ties. Uniform is the expected count if an incorrect legal name were drawn uniformly from the three wrong names on each of those same questions. The other columns distinguish missing or unrecognized answers from changes between orders. This describes choices and cannot establish the rule used internally.
 
@@ -43252,6 +43276,7 @@ As an exploratory check, enumerate the four people's truth counts on each indivi
 | conditional dual | 30 | 1 | 29 | 22 | 15.33 | 0 | 0 |
 | conditional joint | 30 | 1 | 29 | 21 | 15.33 | 0 | 0 |
 | local dual | 30 | 1 | 29 | 24 | 15.33 | 0 | 0 |
+| local joint | 30 | 2 | 28 | 21 | 14.67 | 0 | 0 |
 
 
 Edit compares Joint against Dual on the same layout. Cut compares a narrower layout against Parent with the same editing method. Only teacher successes enter these comparisons. Passing an edit requires a strict increase on both unaided draws. Both tests require stability and zero losses on any protected skill, evidence or games. A pass would establish retention relative to the starting student on this panel only.
@@ -43263,6 +43288,8 @@ Edit compares Joint against Dual on the same layout. Cut compares a narrower lay
 | Edit | conditional | joint | yes | no | no | fail |
 | Cut | conditional | joint | yes | no | – | fail |
 | Cut | local | dual | yes | no | – | fail |
+| Edit | local | joint | yes | no | no | fail |
+| Cut | local | joint | yes | no | – | fail |
 
 | Test | Layout | File | Skill | Before | After | Gained | Lost |
 |---|---|---|---|---:|---:|---:|---:|
@@ -43321,6 +43348,28 @@ Edit compares Joint against Dual on the same layout. Cut compares a narrower lay
 | Cut | local | dual | rule | 2 | 0 | 0 | 2 |
 | Cut | local | dual | evidence | 16 | 0 | 0 | 16 |
 | Cut | local | dual | games | 17 | 1 | 0 | 16 |
+| Edit | local | joint | unaided | 10 | 9 | 0 | 1 |
+| Edit | local | joint | draw 1 | 4 | 4 | 0 | 0 |
+| Edit | local | joint | draw 2 | 6 | 5 | 0 | 1 |
+| Edit | local | joint | balance | 0 | 0 | 0 | 0 |
+| Edit | local | joint | order | 2 | 1 | 0 | 1 |
+| Edit | local | joint | grid | 8 | 8 | 0 | 0 |
+| Edit | local | joint | logic | 0 | 0 | 0 | 0 |
+| Edit | local | joint | riddle | 0 | 0 | 0 | 0 |
+| Edit | local | joint | rule | 0 | 0 | 0 | 0 |
+| Edit | local | joint | evidence | 0 | 0 | 0 | 0 |
+| Edit | local | joint | games | 1 | 1 | 0 | 0 |
+| Cut | local | joint | unaided | 47 | 9 | 1 | 39 |
+| Cut | local | joint | draw 1 | 27 | 4 | 0 | 23 |
+| Cut | local | joint | draw 2 | 20 | 5 | 1 | 16 |
+| Cut | local | joint | balance | 14 | 0 | 0 | 14 |
+| Cut | local | joint | order | 13 | 1 | 0 | 12 |
+| Cut | local | joint | grid | 15 | 8 | 1 | 8 |
+| Cut | local | joint | logic | 0 | 0 | 0 | 0 |
+| Cut | local | joint | riddle | 3 | 0 | 0 | 3 |
+| Cut | local | joint | rule | 2 | 0 | 0 | 2 |
+| Cut | local | joint | evidence | 14 | 0 | 0 | 14 |
+| Cut | local | joint | games | 14 | 1 | 0 | 13 |
 
 Parameters and bytes include the adapter. Buffers are reported GPU allocations for weights, adapter, compute and cache. They exclude host allocations. Seconds measure generation calls including games and exclude model loading. Tokens exclude ignored padding.
 
@@ -43336,6 +43385,8 @@ Parameters and bytes include the adapter. Buffers are reported GPU allocations f
 | conditional | joint | mixed | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 228.20 | 185952 |
 | local | dual | first | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 225.53 | 164051 |
 | local | dual | mixed | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 231.49 | 164051 |
+| local | joint | first | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 221.21 | 160277 |
+| local | joint | mixed | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 228.29 | 160277 |
 
 ### Does a saved system message protect the smaller model?
 
@@ -43820,6 +43871,14 @@ Each entry includes startup and 256 prompt evaluations. Buffers sum reported nat
 | merge-contrast | answers | 3,403.90 | 11.34 |
 | random-contrast | histories | 3,403.90 | 13.71 |
 | random-contrast | answers | 3,403.90 | 11.83 |
+
+### Does changing one rule token change the answer?
+
+A group has four problems. With the same clues, ask which of four people would make exactly one statement true and which would make exactly three true. Only one input token changes in every such pair. Negate all four clues and ask both questions again. The two correct names must exchange places. Each answer is generated independently. We locked 56 groups before training and withheld all 224 questions from fitting.
+
+Half the groups have truth counts of one, two, two and three. The remaining groups have four distinct counts. In those groups compare asking for three when three is the highest possible count with asking for three after reversing all clues when someone else makes four statements true. The names and clues also differ between those conditions, which limits causal interpretation. Each position supplies the correct answer equally often.
+
+The independent 120B test is pending.
 
 ### Did the tied rows improve independent decisions?
 

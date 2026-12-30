@@ -453,6 +453,8 @@ def sequence_jobs():
                             import dense_contrast_trial
                             import dense_count
                             import dense_count_fit
+                            import dense_count_rule
+                            import dense_count_rule_trial
                             import dense_count_tools
                             import dense_count_trial
                             import dense_cross_direct
@@ -874,6 +876,8 @@ def sequence_jobs():
                                     yield attention_trials[0]
                                     yield from prefixes[:2]
                                     yield from computations[2:]
+                                    yield from dense_count_rule.jobs()
+                                    yield from dense_count_rule_trial.jobs()
                                     yield from attention_trials[1:]
                                     yield from prefixes[2:]
                                 yield from shield_tools[4 + layout_index::3]

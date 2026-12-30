@@ -4,6 +4,7 @@ import math
 from itertools import pairwise, permutations
 
 import dense_batch_path_report as batch_path
+import dense_count_rule_report as rule_target
 import dense_finish_report as finish
 import dense_finish_year as annual
 import dense_fresh_report as fresh
@@ -636,4 +637,5 @@ def report(teachers):
         *heads.report(),
         *token_choice.report(),
         *first_head.report(),
+        *rule_target.report(),
     ]
