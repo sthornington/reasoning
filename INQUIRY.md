@@ -9857,6 +9857,19 @@ The [student experiment](reports/cognition.md#could-the-student-learn-from-the-t
 
 Of the 17 additional correct decisions with the delayed effect, 12 came from reading supplied evidence, three from logic, two from arithmetic and none from deciding whether information was missing. The second wording accounted for 14 of the 17. Both delayed versions gave identical choices and failed the decision criteria. The tool tests measure search and reading independently. Each edit adds 6,144 parameters in 12,608 bytes. This test kept the base file at the same size.
 
+### Did protecting search tokens prevent lost searches?
+
+**No. The protected edit retained just 25 of 37 earlier search successes.** Among the 13 searches lost by the delayed effect edit, protecting token scores recovered two and broke one additional original success. The two edits both solved nine previously missed searches, seven of them in common.
+
+| Student with the search adapter | Searches /192 | Gained | Lost | Readings /48 |
+|---|---:|---:|---:|---:|
+| Before adding the edit | 37 | 0 | 0 | 1 |
+| Effect after deliberation | 33 | 9 | 13 | 3 |
+| Same effect with extra protection | 34 | 9 | 12 | 3 |
+| Final answers alone | 36 | 8 | 9 | 2 |
+
+In [the protected run](reports/cognition.md#did-the-delayed-edits-keep-the-tool-actions) two losses arose at a later lookup. Ten happened at the decision or citation after the expected lookups. Reopening the original adapter reproduced all the recorded actions. The protection kept the 157 immediate choices correct with search disabled, which leaves open how the same file would perform with search enabled. The [next comparison](ACTIVATIONS.md#can-one-set-of-weights-handle-both-decisions-and-searches) keeps the adapter on throughout.
+
 ### Could the teacher-guided logic edit move the answers far enough?
 
 **Only two of 48 missed changing pairs were within reach of the measured score movement.** We used 12 four-question groups the 120B teacher solved completely to identify 128 channels in layer 23. The same letter change matters under one rule and leaves the holder unchanged under another. This test requires an immediate letter and a stop from the student. The teacher had time to deliberate.

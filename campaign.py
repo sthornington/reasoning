@@ -481,6 +481,8 @@ def sequence_jobs():
                             import dense_preference
                             import dense_prefix
                             import dense_repack
+                            import dense_reply_audit
+                            import dense_resident_capture
                             import dense_select
                             import dense_signal
                             import dense_stage
@@ -572,7 +574,11 @@ def sequence_jobs():
                             matched = tuple(dense_thought_free.jobs())
                             separate = tuple(dense_cross_direct.jobs())
                             # Get both unedited widths on each panel before edited generation.
-                            yield from matched[:3]
+                            yield from matched[:2]
+                            yield dense_resident_capture.job()
+                            yield dense_reply_audit.job(dense_thought_free.SMALL)
+                            yield from matched[2:3]
+                            yield dense_reply_audit.job(dense_thought_free.WIDE)
                             yield from separate[:4]
                             yield from matched[3:]
                             yield from separate[4:]

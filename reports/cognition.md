@@ -37621,6 +37621,8 @@ Exploratory paired differences below subtract the second condition from the firs
 | second | protected minus answers | 0.032 | 0.022 to 0.041 | 2 | 0 to 5 |
 | second | protected minus shuffled | 0.829 | 0.691 to 0.973 | 28 | 22 to 34 |
 
+No file passed the combined decision and tool test.
+
 ### Did the delayed edits keep the tool actions?
 
 All tool edits use the existing search adapter. Pad reuses the verified final-layer file with empty columns. Searches allow 24 tokens per student action. Reading provides the evidence. The teacher has more time. Gains and losses compare to the original adapter and missed counts teacher wins absent from the student. Timings exclude startup. Buffers are the reported model, adapter, compute and cache allocations.
@@ -37630,12 +37632,28 @@ All tool edits use the existing search adapter. Pad reuses the verified final-la
 | original | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 | 13.96 | 3226.9 |
 | pad | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 | 13.95 | 3226.9 |
 | before | 36 | 10 | 11 | 153 | 3 | 2 | 0 | 45 | 14.17 | 3226.9 |
+| after | 38 | 10 | 9 | 151 | 3 | 2 | 0 | 45 | 14.10 | 3226.9 |
+| effect-before | 34 | 11 | 14 | 155 | 3 | 2 | 0 | 45 | 14.43 | 3226.9 |
+| effect-after | 33 | 9 | 13 | 155 | 3 | 2 | 0 | 45 | 14.41 | 3226.9 |
+| answers | 36 | 8 | 9 | 153 | 2 | 2 | 1 | 46 | 14.27 | 3226.9 |
+| shuffled | 29 | 5 | 13 | 160 | 4 | 4 | 1 | 44 | 14.14 | 3226.9 |
+| protected | 34 | 9 | 12 | 155 | 3 | 2 | 0 | 45 | 14.29 | 3226.9 |
+| reopen | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 | 14.11 | 3226.9 |
 
 | File | Original losses | First lookup | Later lookup | Extra request | Answer or citation | Invalid |
 |---|---:|---:|---:|---:|---:|---:|
 | original | 0 | 0 | 0 | 0 | 0 | 0 |
 | pad | 0 | 0 | 0 | 0 | 0 | 0 |
 | before | 11 | 1 | 3 | 0 | 7 | 0 |
+| after | 9 | 1 | 3 | 0 | 5 | 0 |
+| effect-before | 14 | 1 | 3 | 0 | 10 | 0 |
+| effect-after | 13 | 1 | 2 | 0 | 10 | 0 |
+| answers | 9 | 0 | 2 | 0 | 7 | 0 |
+| shuffled | 13 | 2 | 0 | 0 | 11 | 0 |
+| protected | 12 | 0 | 2 | 0 | 10 | 0 |
+| reopen | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Restoring the original adapter reproduced the original tool actions.
 
 ### Did the tied rows improve independent decisions?
 
