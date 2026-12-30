@@ -41,7 +41,7 @@ def trials(forward):
     loss = F.cross_entropy(scores, labels, reduction="none")
     success = scores.argmax(-1) == labels
     return [
-        (float(loss[owner == j].sum()), bool(success[owner == j].all()))
+        [float(loss[owner == j].sum()), bool(success[owner == j].all())]
         for j in range(6, 12)
     ]
 

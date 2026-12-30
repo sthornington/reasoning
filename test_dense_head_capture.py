@@ -32,6 +32,9 @@ class Merging(unittest.TestCase):
         self.assertLess(err, 0.004)
         arr = np.broadcast_to(gram, c.SHAPE).copy()
         arms = c.choices(arr[:, 0])
+        import json
+
+        self.assertEqual(c.digest(arms), c.digest(json.loads(json.dumps(arms))))
         errors = {k: c.losses(arr, p).mean() for k, p in arms.items()}
         self.assertLess(errors[c.MERGE], errors[c.DROP])
         self.assertRaises(ValueError, c.choices, arr)
@@ -65,3 +68,35 @@ class Merging(unittest.TestCase):
         self.assertTrue(np.array_equal(out[::2], q[::4]))
         self.assertTrue(np.array_equal(out[1::2], q[3::4]))
         self.assertEqual(p.REDUCTION, 184025088)
+
+    def test_paired_checks(self):
+        import dense_head_report as r
+
+        rows = {k: {name: [1, 1] for name in r.t.earlier.STAGES} for k in c.ARMS}
+        self.assertEqual(sum(r.checks(rows)), 0)
+        rows[c.MERGE]["end"] = [0.1, 0.2]
+        rows[c.RANDOM]["end"] = [0.4, 0.1]
+        self.assertEqual(sum(r.checks(rows)), 1)
+        sample = {k: [list(values.values())] * 2 for k, values in rows.items()}
+        self.assertIn("1 of eight", " ".join(r.local({"errors": sample})))
+        job, score = r.t.jobs()
+        self.assertIn(r.out.DONE, job.requires)
+        self.assertIn(job.marker, score.requires)
+        self.assertEqual(r.t.deployment(r.t.RESET), r.t.deployment(r.s.WIDE))
+
+    def test_choice_contrast(self):
+        import numpy as np
+
+        import dense_token_choice as t
+
+        targets = [0, 0, 0, 1, 0, 1]
+        logits = np.asarray(
+            [[1, 2, 3], [2, 3, 1], [3, 1, 0], [1, 2, 0], [3, 2, 5], [0, 2, 4]],
+            dtype="f4",
+        )
+        n, hit, pref, top = t.decisions(targets, logits)
+        self.assertEqual((n, pref, top), (2, 2, 1))
+        self.assertTrue(hit.all())
+        logits[:, 0] += 100
+        _, hit, pref, top = t.decisions(targets, logits)
+        self.assertEqual((int(hit.sum()), pref, top), (0, 2, 0))

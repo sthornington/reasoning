@@ -675,6 +675,7 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="inquiry.html#what-happened-after-we-turned-the-attention-measurement-into-a-weight-edit">From attention values to an independent weight edit →</a> &nbsp;
 <a href="inquiry.html#which-teacher-successes-survived-on-the-fresh-questions">Fresh student scores →</a> &nbsp;
 <a href="cognition.html#can-the-student-reuse-a-partial-deduction">Testing partial deductions →</a> &nbsp;
 <a href="inquiry.html#does-saving-the-wider-students-instructions-rescue-the-smaller-files">What changed when we transferred attention states? →</a> &nbsp;

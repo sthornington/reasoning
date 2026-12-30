@@ -481,6 +481,8 @@ def sequence_jobs():
                             import dense_fresh_trial
                             import dense_head_capture
                             import dense_head_pack
+                            import dense_head_probe
+                            import dense_head_trial
                             import dense_history_fit
                             import dense_history_trial
                             import dense_history_year
@@ -583,6 +585,7 @@ def sequence_jobs():
                             import dense_tile_tail
                             import dense_tile_trace
                             import dense_tile_trial
+                            import dense_token_choice
                             import dense_trial
                             import dense_value_probe
                             import dense_value_score
@@ -852,6 +855,8 @@ def sequence_jobs():
                                     yield dense_value_score.job()
                                     yield dense_head_capture.job()
                                     yield dense_head_pack.job()
+                                    yield from dense_head_probe.jobs()
+                                    yield from dense_token_choice.jobs()
                                     yield from dense_fresh_trial.jobs()
                                     yield from dense_partial.jobs()
                                     yield fit_partial
@@ -859,8 +864,11 @@ def sequence_jobs():
                                     computations = list(dense_partial_trial.jobs())
                                     prefixes = list(dense_system_trial.jobs())
                                     yield from computations[:2]
+                                    attention_trials = list(dense_head_trial.jobs())
+                                    yield attention_trials[0]
                                     yield from prefixes[:2]
                                     yield from computations[2:]
+                                    yield from attention_trials[1:]
                                     yield from prefixes[2:]
                                 yield from shield_tools[4 + layout_index::3]
                                 yield shield_reason[1 + layout_index]

@@ -52,6 +52,9 @@ class PartialProbe(unittest.TestCase):
         scores[:, 1] = 1.0
         scores[20, 1] = 0
         result = d.trials((scores, (owner, owner, label), None, None))
+        import json
+
+        self.assertEqual(result, json.loads(json.dumps(result)))
         self.assertEqual([v for _, v in result], [False] + [True] * 5)
         self.assertGreater(result[0][0], result[1][0])
         self.assertRaises(

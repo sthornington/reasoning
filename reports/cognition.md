@@ -43329,7 +43329,126 @@ Block 15 had the largest relative discrepancy in attention values in both narrow
 
 We locked two new draws of 56 pairs each and 16 further negation pairs. The inputs exclude the six-file comparison and the partial-deduction study. Close the work field immediately and compare the distribution for the first answer token with the wider 3.25B Dual student. A change in this measure alone cannot establish a gain in completed reasoning or retention of 120B behavior.
 
-Held-out predictions are pending.
+The stored-state test requires changing block 15 alone to beat the original, opposite shift and block 16. The weight test requires forward to beat raw and reverse. Value error is evaluated on the new instruction message. The two output tests each require less error on both measures in both draws. Negation is reported separately.
+
+| File | Block 15 localized | Value error reduced | Weight edit passed both draws |
+|---|---|---|---|
+| conditional | no | yes | no |
+| local | no | yes | no |
+
+Value error divides the realized squared discrepancy by the unedited discrepancy. A value below one is better. Shift error divides the squared difference between realized and intended updates by the squared length of the intended update. Cosine measures their alignment. All earlier layers and block 15 keys matched exactly after loading each weight edit.
+
+| File | Weight edit | Value error | Shift error | Cosine |
+|---|---|---:|---:|---:|
+| conditional | forward | 0.81904 | 0.00001 | 1.00000 |
+| conditional | reverse | 1.55298 | 0.00001 | 1.00000 |
+| local | forward | 0.83108 | 0.00001 | 0.99999 |
+| local | reverse | 1.51328 | 0.00001 | 0.99999 |
+
+The split-prompt tests exchange only the stored system values. Self uses the recipient, single uses block 15 from the wider file, neighbor uses block 16, opposite reverses the block 15 shift, and values uses all layers. Raw, forward and reverse process the whole prompt without saved states. Each test uses a wider reference with the same prompt processing. Distance is mean squared Hellinger distance. Change error is relative squared disagreement about the difference between paired prompts in square roots of probabilities. Flips count changes of the winning token relative to the wider reference. Each draw has 112 decisions and negation has 32.
+
+| File | Mode | Group | Distance | Change error | Flips |
+|---|---|---|---:|---:|---:|
+| conditional | self | first | 0.160958 | 1.76428 | 38 |
+| conditional | self | second | 0.120360 | 0.95554 | 28 |
+| conditional | self | negation | 0.228583 | 0.95588 | 13 |
+| conditional | single | first | 0.163959 | 1.78589 | 38 |
+| conditional | single | second | 0.122318 | 0.95528 | 29 |
+| conditional | single | negation | 0.224274 | 0.94951 | 12 |
+| conditional | neighbor | first | 0.149421 | 1.74856 | 36 |
+| conditional | neighbor | second | 0.112297 | 0.94449 | 28 |
+| conditional | neighbor | negation | 0.217812 | 0.90532 | 11 |
+| conditional | opposite | first | 0.158525 | 1.76591 | 37 |
+| conditional | opposite | second | 0.118057 | 0.94846 | 27 |
+| conditional | opposite | negation | 0.232607 | 0.94978 | 13 |
+| conditional | values | first | 0.142059 | 1.57688 | 36 |
+| conditional | values | second | 0.105669 | 0.88014 | 27 |
+| conditional | values | negation | 0.186849 | 0.76018 | 11 |
+| conditional | raw | first | 0.161543 | 1.73998 | 38 |
+| conditional | raw | second | 0.123552 | 0.96671 | 29 |
+| conditional | raw | negation | 0.223550 | 0.94619 | 12 |
+| conditional | forward | first | 0.166415 | 1.78592 | 38 |
+| conditional | forward | second | 0.123539 | 0.99569 | 27 |
+| conditional | forward | negation | 0.214940 | 0.94409 | 11 |
+| conditional | reverse | first | 0.159313 | 1.73233 | 37 |
+| conditional | reverse | second | 0.125089 | 0.93664 | 28 |
+| conditional | reverse | negation | 0.238679 | 0.99544 | 13 |
+| local | self | first | 0.174793 | 1.85129 | 36 |
+| local | self | second | 0.150200 | 0.97523 | 32 |
+| local | self | negation | 0.288969 | 1.12632 | 14 |
+| local | single | first | 0.177824 | 1.84125 | 37 |
+| local | single | second | 0.151992 | 0.95854 | 31 |
+| local | single | negation | 0.287549 | 1.12627 | 14 |
+| local | neighbor | first | 0.154842 | 1.93947 | 34 |
+| local | neighbor | second | 0.139199 | 1.04577 | 34 |
+| local | neighbor | negation | 0.282674 | 1.11351 | 14 |
+| local | opposite | first | 0.171669 | 1.86485 | 36 |
+| local | opposite | second | 0.149446 | 0.98132 | 32 |
+| local | opposite | negation | 0.289711 | 1.11516 | 14 |
+| local | values | first | 0.137187 | 1.69915 | 37 |
+| local | values | second | 0.113759 | 0.97720 | 31 |
+| local | values | negation | 0.275542 | 1.03734 | 17 |
+| local | raw | first | 0.176356 | 1.87467 | 36 |
+| local | raw | second | 0.151610 | 0.96898 | 32 |
+| local | raw | negation | 0.293542 | 1.13869 | 14 |
+| local | forward | first | 0.175214 | 1.91636 | 37 |
+| local | forward | second | 0.149237 | 1.00945 | 32 |
+| local | forward | negation | 0.282694 | 1.12106 | 11 |
+| local | reverse | first | 0.172311 | 1.88429 | 35 |
+| local | reverse | second | 0.148894 | 0.90797 | 31 |
+| local | reverse | negation | 0.301941 | 1.11451 | 14 |
+
+Reset restores self and restore reopens raw weights. Each reproduced the original logits exactly. Timing covers model startup and the 256 prompt measurements. Buffers sum the reported native allocations. Stored states are additional files on disk.
+
+| File | Mode | Model and adapter bytes | State bytes | Buffers MiB | Seconds |
+|---|---|---:|---:|---:|---:|
+| parent | self | 1,523,447,040 | 46,654,380 | 3,585.38 | 9.00 |
+| parent | raw | 1,523,447,040 | 0 | 3,585.38 | 12.16 |
+| conditional | self | 1,259,613,440 | 46,654,380 | 3,333.76 | 8.33 |
+| conditional | single | 1,259,613,440 | 46,654,380 | 3,333.76 | 8.05 |
+| conditional | neighbor | 1,259,613,440 | 46,654,380 | 3,333.76 | 8.21 |
+| conditional | opposite | 1,259,613,440 | 46,654,380 | 3,333.76 | 8.14 |
+| conditional | values | 1,259,613,440 | 46,654,380 | 3,333.76 | 8.21 |
+| conditional | reset | 1,259,613,440 | 46,654,380 | 3,333.76 | 8.20 |
+| conditional | raw | 1,259,613,440 | 0 | 3,333.76 | 10.70 |
+| conditional | forward | 1,259,679,104 | 0 | 3,333.82 | 10.76 |
+| conditional | reverse | 1,259,679,104 | 0 | 3,333.82 | 10.75 |
+| conditional | restore | 1,259,613,440 | 0 | 3,333.76 | 10.76 |
+| local | self | 1,259,613,440 | 46,654,380 | 3,333.76 | 8.32 |
+| local | single | 1,259,613,440 | 46,654,380 | 3,333.76 | 8.25 |
+| local | neighbor | 1,259,613,440 | 46,654,380 | 3,333.76 | 8.24 |
+| local | opposite | 1,259,613,440 | 46,654,380 | 3,333.76 | 8.28 |
+| local | values | 1,259,613,440 | 46,654,380 | 3,333.76 | 8.28 |
+| local | reset | 1,259,613,440 | 46,654,380 | 3,333.76 | 8.29 |
+| local | raw | 1,259,613,440 | 0 | 3,333.76 | 10.73 |
+| local | forward | 1,259,679,104 | 0 | 3,333.82 | 10.83 |
+| local | reverse | 1,259,679,104 | 0 | 3,333.82 | 10.79 |
+| local | restore | 1,259,613,440 | 0 | 3,333.76 | 10.74 |
+
+### Do paired changes favor the right answer token?
+
+This exploratory check followed the layer-15 distribution results. It includes the 80 pairs whose reference answers begin with different tokens. Each problem is evaluated separately immediately after closing the work field. Both counts pairs where each correct first token outranks the alternative first token. Gains and losses compare Both with the first file in each group. Positive counts pairs with a positive sum of the two margins, so a fixed token preference cancels. Top requires both first tokens to win over the entire vocabulary. Tokens can be partial words. These are diagnostics using the known alternatives, and do not measure complete solutions.
+
+| Group | File | Draw | Pairs | Both | Gained | Lost | Positive | Top |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| conditional | raw | first | 32 | 0 | 0 | 0 | 14 | 0 |
+| conditional | raw | second | 32 | 5 | 0 | 0 | 17 | 1 |
+| conditional | raw | negation | 16 | 4 | 0 | 0 | 7 | 0 |
+| conditional | forward | first | 32 | 0 | 0 | 0 | 15 | 0 |
+| conditional | forward | second | 32 | 3 | 0 | 2 | 19 | 0 |
+| conditional | forward | negation | 16 | 4 | 0 | 0 | 6 | 0 |
+| conditional | reverse | first | 32 | 0 | 0 | 0 | 14 | 0 |
+| conditional | reverse | second | 32 | 3 | 0 | 2 | 15 | 0 |
+| conditional | reverse | negation | 16 | 3 | 0 | 1 | 6 | 0 |
+| local | raw | first | 32 | 1 | 0 | 0 | 15 | 0 |
+| local | raw | second | 32 | 4 | 0 | 0 | 17 | 1 |
+| local | raw | negation | 16 | 3 | 0 | 0 | 7 | 0 |
+| local | forward | first | 32 | 1 | 0 | 0 | 10 | 0 |
+| local | forward | second | 32 | 4 | 0 | 0 | 17 | 1 |
+| local | forward | negation | 16 | 3 | 0 | 0 | 7 | 0 |
+| local | reverse | first | 32 | 2 | 1 | 0 | 15 | 1 |
+| local | reverse | second | 32 | 3 | 0 | 1 | 18 | 1 |
+| local | reverse | negation | 16 | 2 | 0 | 1 | 7 | 0 |
 
 ### Did the tied rows improve independent decisions?
 

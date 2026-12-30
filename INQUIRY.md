@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+We learned a small weight edit from two instruction messages. It reduced the error in the targeted attention values by 17–18% on a third message. Both smaller models then did worse at following the wider student's changes in answer preferences on both new draws.
+
 On two fresh draws, the 3.25B student kept 50 of the 120B teacher's 80 unaided successes. Editing four rows gained two on the first draw and lost five on the second. It also lost ground on evidence and games. Both files repeated every answer and game record after shuffling.
 
 Reusing the wider student's attention state for the instructions reduced average next-token error on both smaller files. Only one became more sensitive to the right changes in the question. We still need to see whether either file solves more problems on its own.
@@ -10702,6 +10704,23 @@ We predicted both errors would fall in both layouts. Conditional met that predic
 **The part that repeated was the ordering of two interventions.** Transferring values alone beat transferring keys alone on both measures in both files. Keys determine which earlier positions to draw from, and values carry what those positions contribute. The largest relative value difference occurred at layer 15 in both layouts, closely followed by layer 16. We have yet to establish whether a change at layer 15 helps. Adding the separate key and value effects failed to predict their joint effect better than values alone in three of four comparisons.
 
 All three saved system messages occupy 46,654,380 bytes together. Including these states raises each smaller deployment from 1,259,613,440 to 1,306,267,820 bytes, about 14% below the 1,523,447,040-byte wider deployment without stored states. No additional weights are required at inference. Each original cache reproduced its scores exactly on restoration. The comparison is limited to fixed instructions, supplied histories and the wider student's predictions. It does not establish recovery of 120B reasoning or independent tool use.
+
+### What happened after we turned the attention measurement into a weight edit?
+
+**The weight edit reproduced the intended change, but the answers moved in the wrong direction on our primary test of paired differences.** We learned how to shift attention values at layer 15 from the tool and game instructions alone. We put the correction into each smaller student's value projection. It added 32,768 parameters and 65,664 bytes. Neither model needed stored states or the wider model at runtime.
+
+On the held-out reasoning instructions, the actual and intended shifts had cosine similarity above 0.9999. Earlier layers and the keys at layer 15 stayed identical. The [full measurements](reports/cognition.md#does-an-edit-learned-on-other-instructions-transfer-to-reasoning) compare the smaller files to the 3.25B student. Change error measures how closely the prediction moves with the wider student's when a question changes. Lower is better.
+
+| Smaller file | Reduction in value error | Change error on first draw | Change error on second draw |
+|---|---:|---:|---:|
+| Conditional | 18.1% | 1.740 → 1.786 | 0.967 → 0.996 |
+| Local | 16.9% | 1.875 → 1.916 | 0.969 → 1.009 |
+
+Reversing the edit made the layer's values much worse but yielded lower change error than the forward edit in all four comparisons. The largest mismatch in values occurred at layer 15, yet swapping just those stored values reduced average prediction fidelity on both draws for both files. Swapping layer 16 instead reduced average prediction error in all four comparisons. Its effect on paired differences went in opposite directions across the two files. These results give us a reason to measure the effect at the output before choosing a repair.
+
+The 16 negation pairs gave a different signal. Both files improved on the distribution measures for these questions. To see whether they favored the right answers, we then [compared the two candidate first tokens](reports/cognition.md#do-paired-changes-favor-the-right-answer-token) where the alternatives were distinguishable. Both before and after the edit, Conditional favored the correct token on both sides of four negation pairs and Local did so on three. Across the 80 eligible pairs, Conditional fell from nine to seven and Local stayed at eight. No new pair passed in either file.
+
+All these measurements close the work field immediately. They test a single token and cannot establish how much independent reasoning survived. The original deployment reproduced its predictions exactly after each reversal.
 
 ### Did the four-row edit transfer to Conditional?
 

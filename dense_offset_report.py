@@ -7,6 +7,7 @@ import dense_batch_path_report as batch_path
 import dense_finish_report as finish
 import dense_finish_year as annual
 import dense_fresh_report as fresh
+import dense_head_report as heads
 import dense_history_report as history
 import dense_history_year as history_year
 import dense_logic_time_report as logic_time
@@ -22,6 +23,7 @@ import dense_shield13_report as shield
 import dense_system_report as system_state
 import dense_threshold_report as thresholds
 import dense_tile_report as tiles
+import dense_token_choice as token_choice
 import dense_value_report as value
 from followups import row
 from width_study import read
@@ -630,4 +632,6 @@ def report(teachers):
         *system_state.report(),
         *partial.report(),
         *value.report(),
+        *heads.report(),
+        *token_choice.report(),
     ]

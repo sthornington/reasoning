@@ -131,7 +131,7 @@ def choices(training):
             for k, index in ((MERGE, best), (DROP, best), (RANDOM, rand)):
                 keep = CHOICES[index]
                 mix = fits[index][1] if k != DROP else np.eye(4)[list(keep)]
-                out[k][-1].append((list(keep), mix.tolist()))
+                out[k][-1].append([list(keep), mix.tolist()])
     return out
 
 
