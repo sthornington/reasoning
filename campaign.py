@@ -486,6 +486,9 @@ def sequence_jobs():
                             import dense_map
                             import dense_margin
                             import dense_narrow_trial
+                            import dense_offset_cut
+                            import dense_offset_map
+                            import dense_offset_trial
                             import dense_option_replay
                             import dense_output_path
                             import dense_output_trial
@@ -716,12 +719,21 @@ def sequence_jobs():
                             yield dense_cue_precision.job()
                             yield from cue_tools[1:]
                             yield from scale_reason[2:4]
-                            yield from dense_static_reason.sorts.jobs("reason")
+                            yield dense_offset_map.job()
+                            for layout in dense_scale_train.CUTS:
+                                yield dense_offset_cut.job(layout)
+                            offset_tools = tuple(dense_offset_trial.study.jobs("tools"))
+                            cue_reason = tuple(dense_static_reason.sorts.jobs("reason"))
+                            yield from offset_tools[:2]
+                            yield from cue_reason[:2]
+                            yield from offset_tools[2:]
+                            yield from cue_reason[2:]
                             yield from scale_reason[4:]
                             for layout in dense_scale_train.CUTS:
                                 yield dense_decision_fit.job(layout)
                                 yield from dense_scale_trial.followup(layout, "tools")
                             yield from signed[6:]
+                            yield from dense_offset_trial.study.jobs("reason")
                             yield from dense_static_reason.verdicts.jobs("reason")
                             for layout in dense_scale_train.CUTS:
                                 yield from dense_scale_trial.followup(layout, "reason")

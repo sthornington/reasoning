@@ -10206,6 +10206,8 @@ With Conditional scales, replacing the groups gained ten teacher successes and l
 
 Only two teacher successes survived all four variants, one ordering pair and one grid pair. Even taking every success from any variant would cover just 22 of the 80. No variant solved a logic pair. The apparent advantage of Local on unaided reasoning also came with zero games won. These tests reuse two draws on one model family. Both the size of the loss and the lack of an independent replication matter.
 
+**The first control defeated the transfer prediction.** On Conditional, shifting the transferred changes to other groups in the same output row solved ten pairs and kept nine teacher successes. The correctly aligned transfer solved nine and kept eight. The shifted version gained four teacher successes and lost three compared with the aligned version. Better agreement with the wider model on supplied histories did not predict the better autonomous reasoning score.
+
 ### Did changing the scales change how the model used evidence?
 
 **A gain of one search hid 85 changed outcomes.** We held the Local model's surviving channels fixed and changed only the scales on 549 shared groups. Among the 188 individual searches the teacher solved, the student went from 44 with scales learned on Conditional to 45 with scales learned on Local. It [gained 43 and lost 42](reports/cognition.md#which-tool-successes-depended-on-the-source-of-the-scale-changes). Only two successes survived the swap.
@@ -10215,6 +10217,21 @@ For 17 pairs, both files found and cited the required evidence on both questions
 Changing the groups while keeping the scales fixed produced fewer such reversals among the pairs with correct retrieval. The [eligible cases](reports/cognition.md#which-change-flipped-the-verdict-after-correct-retrieval) differed between comparisons. Just four pairs qualified in all four files, all from the second draw. On those four the repeated verdict followed the source of the scales every time. This small subset suggests a way to study answer bias. It cannot establish which weights support reasoning in general.
 
 When the evidence was supplied directly in the reading control, Local with Conditional scales solved eight complete pairs out of 24. Switching to its own scales lost all eight. Across all four combinations, none solved a complete pair on the autonomous search test. The students had 24 tokens per tool action and the teacher had up to 768. A [planned layer test](ACTIVATIONS.md#where-does-the-transferred-preference-for-one-answer-enter-the-calculation) supplies the correct history on every case.
+
+### Did one layer cause the repeated answer?
+
+**The preference appeared across the network.** We held the Conditional weights fixed and supplied the correct evidence and earlier actions on eight training batches. Each batch contains three related pairs with opposite answers. At one feed-forward layer at a time, we [recomputed the output](reports/cognition.md#which-layer-changes-the-preference-for-yes) on the same inputs using scales learned on Local. In 24 of the 26 layers the model became more inclined to answer yes, averaging over both sides of each pair.
+
+| Scales changed | Shift toward yes in logits | Discrimination | Both verdicts correct /24 | Command pairs retained /24 |
+|---|---:|---:|---:|---:|
+| None | 0 | 0.124 | 4 | 24 |
+| Layer 25 | +0.352 | 0.111 | 2 | 24 |
+| Layer 3 | −0.027 | 0.107 | 2 | 24 |
+| All 26 | +2.553 | 0.029 | 0 | 16 |
+
+Layer 25 produced the largest shift, ranging from +0.302 to +0.396 across the eight batches. It lost all four original successes and gained two different pairs. We froze that layer and the nearest to zero, layer 3, before the separate check. The 26 shifts added up to +4.339 logits when measured separately. Changing all layers together moved the score by +2.553. Adding individual effects would overstate the measured joint change.
+
+Discrimination measures how much more the model favors yes when yes is correct, divided by two. The drop from 0.124 to 0.029 suggests another problem beyond the shared preference. A correction that subtracts the same amount on both sides cannot restore the missing distinction. These are measurements with the correct history supplied.
 
 ### Did the last layer still distinguish opposite questions?
 
@@ -10275,6 +10292,8 @@ On [independent actions](reports/cognition.md#how-did-the-new-group-selections-h
 | Highest Carried scores | 3 | 2 | 0 | 17.88 |
 
 The opposite selection kept six of the teacher's search pairs. None was the one Mixed kept. Selecting the largest effects on one kind of comparison failed to protect actual tool decisions consistently. Each file used 3,107.41 MiB of runtime buffers. Times are totals for one run across searches and readings.
+
+On [independent reasoning](reports/cognition.md#how-did-the-new-group-selections-reason-independently), Mixed kept nine of the teacher's 80 wins. Local with the same scale changes kept 14. They shared five of those successes. Switching to Mixed gained four and lost nine. On supplied evidence both scored three of 16, with only one success in common. Mixed also won four of 24 games, keeping two of Conditional's four wins. This selection failed the prediction that it would preserve more reasoning without losing earlier successes.
 
 ### Can we keep both skills in one running model?
 

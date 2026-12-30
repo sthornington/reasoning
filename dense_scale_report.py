@@ -5,6 +5,7 @@ from statistics import mean
 
 import dense_cue_report as cue
 import dense_decision_report as decisions
+import dense_offset_report as offset
 import dense_reversal_trial as reversal
 import dense_scale_pairs as paired_tools
 import dense_scale_trial as t
@@ -426,4 +427,5 @@ def report(teachers):
         *deployment(v.TOOLS, teachers),
         *deployment(v.THINK, teachers),
         *cue.report(teachers),
+        *offset.report(teachers),
     ]

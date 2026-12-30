@@ -39149,6 +39149,14 @@ Start with pairs solved by both the 120B teacher and the wider student without i
 | conditional | moved | riddle | 3 | 0 | 0 | 0 | 0 | 3 | 0/1 | 0/2 |
 | conditional | moved | rule | 3 | 1 | 0 | 2 | 0 | 0 | 0/2 | 1/1 |
 | conditional | moved | evidence | 13 | 1 | 0 | 4 | 2 | 6 | 1/5 | 0/8 |
+| conditional | cycled | unaided | 51 | 9 | 1 | 6 | 4 | 31 | 6/25 | 3/26 |
+| conditional | cycled | balance | 16 | 0 | 1 | 0 | 0 | 15 | 0/8 | 0/8 |
+| conditional | cycled | order | 13 | 3 | 0 | 3 | 1 | 6 | 1/6 | 2/7 |
+| conditional | cycled | grid | 16 | 6 | 0 | 1 | 3 | 6 | 5/8 | 1/8 |
+| conditional | cycled | logic | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| conditional | cycled | riddle | 3 | 0 | 0 | 0 | 0 | 3 | 0/1 | 0/2 |
+| conditional | cycled | rule | 3 | 0 | 0 | 2 | 0 | 1 | 0/2 | 0/1 |
+| conditional | cycled | evidence | 13 | 0 | 0 | 9 | 2 | 2 | 0/5 | 0/8 |
 | local | bare | unaided | 51 | 6 | 0 | 10 | 7 | 28 | 3/25 | 3/26 |
 | local | bare | balance | 16 | 0 | 0 | 0 | 1 | 15 | 0/8 | 0/8 |
 | local | bare | order | 13 | 0 | 0 | 8 | 2 | 3 | 0/6 | 0/7 |
@@ -39181,6 +39189,7 @@ Bare uses the compact base alone. All files here run independently with a limit 
 | conditional | bare | 34 | 24 | 4 | 196 | 25 |
 | conditional | own | 36 | 100 | 0 | 124 | 11 |
 | conditional | moved | 37 | 83 | 6 | 135 | 21 |
+| conditional | cycled | 35 | 47 | 0 | 177 | 23 |
 | local | bare | 40 | 43 | 4 | 177 | 26 |
 | local | own | 60 | 100 | 0 | 124 | 30 |
 | local | moved | 55 | 114 | 0 | 110 | 21 |
@@ -39192,6 +39201,7 @@ On games won by both references, classify the first failure by how many valid te
 | conditional | bare | 11 | 0 | 0 | 5 | 6 |
 | conditional | own | 11 | 1 | 0 | 3 | 7 |
 | conditional | moved | 11 | 0 | 0 | 1 | 10 |
+| conditional | cycled | 11 | 0 | 0 | 6 | 5 |
 | local | bare | 11 | 0 | 0 | 11 | 0 |
 | local | own | 11 | 0 | 0 | 8 | 3 |
 | local | moved | 11 | 0 | 6 | 3 | 2 |
@@ -39530,6 +39540,15 @@ Each model has 768 tokens per turn. Unaided covers 96 pairs over six skills. Evi
 | conditional | moved | rule | 2 | 1 | 0 | 4 | 1 | 3 | 0 | 1 | 5 | 3 |
 | conditional | moved | evidence | 1 | 1 | 0 | 16 | 1 | 15 | 0 | 0 | 13 | 12 |
 | conditional | moved | games | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 | 11 | 11 |
+| conditional | cycled | unaided | 10 | 7 | 1 | 80 | 9 | 71 | 1 | 1 | 55 | 45 |
+| conditional | cycled | balance | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 16 | 16 |
+| conditional | cycled | order | 3 | 2 | 0 | 15 | 3 | 12 | 0 | 0 | 14 | 11 |
+| conditional | cycled | grid | 6 | 5 | 1 | 16 | 6 | 10 | 1 | 0 | 16 | 10 |
+| conditional | cycled | logic | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | cycled | riddle | 0 | 0 | 0 | 13 | 0 | 13 | 0 | 0 | 4 | 4 |
+| conditional | cycled | rule | 1 | 0 | 0 | 4 | 0 | 4 | 0 | 1 | 5 | 4 |
+| conditional | cycled | evidence | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 13 | 13 |
+| conditional | cycled | games | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 | 11 | 11 |
 | local | bare | unaided | 6 | 0 | 0 | 80 | 6 | 74 | 0 | 0 | 55 | 49 |
 | local | bare | balance | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 16 | 16 |
 | local | bare | order | 0 | 0 | 0 | 15 | 0 | 15 | 0 | 0 | 14 | 14 |
@@ -39565,6 +39584,7 @@ Buffers are runtime allocations. Time sums generation calls on this panel.
 | conditional | bare | 3,107.41 | 321.35 |
 | conditional | own | 3,107.41 | 272.36 |
 | conditional | moved | 3,107.41 | 293.63 |
+| conditional | cycled | 3,107.41 | 327.47 |
 | local | bare | 3,107.41 | 324.39 |
 | local | own | 3,107.41 | 245.62 |
 | local | moved | 3,107.41 | 241.35 |
@@ -39683,6 +39703,87 @@ Runtime buffers and total generation time on this panel are measured separately 
 | opposite | 3,107.41 | 18.88 |
 | carried | 3,107.41 | 17.88 |
 | restore-before-sort | 3,107.41 | 20.28 |
+
+### How did the new group selections reason independently?
+
+Complete counts pairs or games. All models have 768 tokens per turn. Unaided covers 96 pairs across six skills. There are 16 evidence pairs and 24 games.
+
+Teacher, Kept, Missed and Extra compare complete successes with the 120B teacher. The last two columns compare the teacher successes unique to each side of a comparison with Mixed. The original Conditional file must replay after the three sorts.
+
+| File | Test | Complete | Teacher | Kept | Missed | Extra | File only | Mixed only |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| conditional | unaided | 8 | 80 | 8 | 72 | 0 | 4 | 5 |
+| conditional | balance | 0 | 16 | 0 | 16 | 0 | 0 | 1 |
+| conditional | order | 1 | 15 | 1 | 14 | 0 | 0 | 1 |
+| conditional | grid | 5 | 16 | 5 | 11 | 0 | 2 | 3 |
+| conditional | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| conditional | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 0 |
+| conditional | rule | 2 | 4 | 2 | 2 | 0 | 2 | 0 |
+| conditional | evidence | 0 | 16 | 0 | 16 | 0 | 0 | 3 |
+| conditional | games | 4 | 24 | 4 | 20 | 0 | 2 | 2 |
+| local | unaided | 14 | 80 | 14 | 66 | 0 | 9 | 4 |
+| local | balance | 3 | 16 | 3 | 13 | 0 | 3 | 1 |
+| local | order | 2 | 15 | 2 | 13 | 0 | 0 | 0 |
+| local | grid | 9 | 16 | 9 | 7 | 0 | 6 | 3 |
+| local | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| local | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 0 |
+| local | rule | 0 | 4 | 0 | 4 | 0 | 0 | 0 |
+| local | evidence | 3 | 16 | 3 | 13 | 0 | 2 | 2 |
+| local | games | 0 | 24 | 0 | 24 | 0 | 0 | 4 |
+| mixed | unaided | 9 | 80 | 9 | 71 | 0 | 0 | 0 |
+| mixed | balance | 1 | 16 | 1 | 15 | 0 | 0 | 0 |
+| mixed | order | 2 | 15 | 2 | 13 | 0 | 0 | 0 |
+| mixed | grid | 6 | 16 | 6 | 10 | 0 | 0 | 0 |
+| mixed | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| mixed | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 0 |
+| mixed | rule | 0 | 4 | 0 | 4 | 0 | 0 | 0 |
+| mixed | evidence | 3 | 16 | 3 | 13 | 0 | 0 | 0 |
+| mixed | games | 4 | 24 | 4 | 20 | 0 | 0 | 0 |
+
+Runtime buffers and total generation time on this panel are measured separately from model file size.
+
+| File | MiB | Seconds |
+|---|---:|---:|
+| conditional | 3,107.41 | 272.36 |
+| local | 3,107.41 | 241.35 |
+| mixed | 3,107.41 | 292.45 |
+
+### Which layer changes the preference for yes?
+
+The [layer experiment](ACTIVATIONS.md#where-does-the-transferred-preference-for-one-answer-enter-the-calculation) holds the Conditional layout fixed and starts with Conditional scales. On eight training batches with the right evidence and history supplied, we replace the output of one down projection at every prompt position. The replacement uses the same inputs with Local scales. All replaces the scales throughout the model. Each batch supplies three related verdict pairs and three pairs of stable commands.
+
+Preference averages YES minus NO logits across both questions. Discrimination is half the difference of those margins in the correct direction. Positive discrimination favors the right change of answer. Ordered counts positive differences. Both requires both correct tokens to lead the full vocabulary. Commands requires the correct leading token in both stable contexts. Shifts compare with Start. We selected the largest signed preference increase and the remaining layer closest to zero. Layer numbers start at zero.
+
+| Layer | Selection | Pairs | Ordered | Both | Commands | Preference | Shift | Discrimination | Shift |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Start | — | 24 | 17 | 4 | 24 | -0.07422 | +0.00000 | +0.12370 | +0.00000 |
+| All | — | 24 | 13 | 0 | 16 | +2.47917 | +2.55339 | +0.02865 | -0.09505 |
+| 0 | — | 24 | 15 | 2 | 24 | +0.25911 | +0.33333 | +0.11068 | -0.01302 |
+| 1 | — | 24 | 17 | 2 | 24 | +0.04297 | +0.11719 | +0.11068 | -0.01302 |
+| 2 | — | 24 | 19 | 3 | 24 | -0.10417 | -0.02995 | +0.10417 | -0.01953 |
+| 3 | weak | 24 | 17 | 2 | 24 | -0.10156 | -0.02734 | +0.10677 | -0.01693 |
+| 4 | — | 24 | 16 | 2 | 24 | +0.00521 | +0.07943 | +0.11198 | -0.01172 |
+| 5 | — | 24 | 16 | 3 | 24 | +0.03125 | +0.10547 | +0.11198 | -0.01172 |
+| 6 | — | 24 | 18 | 3 | 24 | +0.00260 | +0.07682 | +0.11198 | -0.01172 |
+| 7 | — | 24 | 16 | 2 | 24 | +0.07943 | +0.15365 | +0.10026 | -0.02344 |
+| 8 | — | 24 | 17 | 3 | 24 | +0.04427 | +0.11849 | +0.11979 | -0.00391 |
+| 9 | — | 24 | 17 | 3 | 24 | -0.00130 | +0.07292 | +0.10807 | -0.01562 |
+| 10 | — | 24 | 16 | 1 | 24 | +0.19922 | +0.27344 | +0.10547 | -0.01823 |
+| 11 | — | 24 | 17 | 1 | 24 | +0.13281 | +0.20703 | +0.10938 | -0.01432 |
+| 12 | — | 24 | 15 | 2 | 24 | +0.05078 | +0.12500 | +0.10807 | -0.01562 |
+| 13 | — | 24 | 16 | 1 | 24 | +0.15104 | +0.22526 | +0.10417 | -0.01953 |
+| 14 | — | 24 | 18 | 2 | 24 | +0.20182 | +0.27604 | +0.11328 | -0.01042 |
+| 15 | — | 24 | 17 | 2 | 24 | +0.09635 | +0.17057 | +0.11458 | -0.00911 |
+| 16 | — | 24 | 14 | 3 | 24 | +0.06510 | +0.13932 | +0.11458 | -0.00911 |
+| 17 | — | 24 | 16 | 3 | 24 | +0.11068 | +0.18490 | +0.10286 | -0.02083 |
+| 18 | — | 24 | 17 | 2 | 24 | +0.08724 | +0.16146 | +0.11589 | -0.00781 |
+| 19 | — | 24 | 16 | 3 | 24 | +0.11849 | +0.19271 | +0.11589 | -0.00781 |
+| 20 | — | 24 | 18 | 3 | 24 | +0.14323 | +0.21745 | +0.12240 | -0.00130 |
+| 21 | — | 24 | 16 | 3 | 24 | +0.12891 | +0.20312 | +0.10286 | -0.02083 |
+| 22 | — | 24 | 15 | 4 | 24 | +0.13281 | +0.20703 | +0.11458 | -0.00911 |
+| 23 | — | 24 | 16 | 4 | 24 | +0.06641 | +0.14062 | +0.12109 | -0.00260 |
+| 24 | — | 24 | 18 | 3 | 24 | +0.18880 | +0.26302 | +0.11849 | -0.00521 |
+| 25 | chosen | 24 | 16 | 2 | 24 | +0.27734 | +0.35156 | +0.11068 | -0.01302 |
 
 ### Did the tied rows improve independent decisions?
 
