@@ -415,4 +415,5 @@ def report():
         *super_tools.report(teacher, diagnostic),
         *interior.report(),
         *interior_tools.report(teacher, diagnostic),
+        *interior.direct(),
     ]

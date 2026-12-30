@@ -238,3 +238,35 @@ class Comparisons(unittest.TestCase):
         ]
         scores = {k: v * len(t.c.DOMAINS) for k, v in rows.items()}
         self.assertEqual(len(r.decisions(panel, t.FIT, scores)), len(t.ORDER) + 12)
+
+
+class Supplied(unittest.TestCase):
+    def test_direct_uses_training_rotation_only(self):
+        import numpy as np
+
+        import dense_interior_direct as d
+
+        rng = np.random.default_rng(569)
+        coords = rng.normal(size=(32, t.K))
+        x = rng.normal(size=(4 * len(coords), 16))
+        a = rng.normal(size=(t.K, 16))
+        basis = np.linalg.qr(rng.normal(size=(24, t.K)), mode="reduced")[0]
+        target = coords[:16] @ basis.T
+        patch = d.directions(coords, target, coords[:16, 0], x, a, basis)
+        np.testing.assert_array_equal(patch[:, 0], -patch[:, 1])
+        np.testing.assert_allclose(t.joint(patch[:, 0]), coords @ basis.T, atol=1e-6)
+        np.testing.assert_allclose(
+            np.linalg.norm(patch[:, 0], axis=1),
+            np.linalg.norm(patch[:, 2], axis=1),
+            rtol=1e-6,
+        )
+        np.testing.assert_allclose(patch[:, 3], x @ a.T @ basis.T, atol=1e-5)
+        coords[16:] *= 3
+        altered = d.directions(coords, target, coords[:16, 0], x, a, basis)
+        np.testing.assert_array_equal(altered[:64], patch[:64])
+        np.testing.assert_array_equal(altered[:, 3], patch[:, 3])
+        self.assertGreater(
+            np.linalg.norm(altered[64:, 0]), np.linalg.norm(patch[64:, 0])
+        )
+        with self.assertRaises(ValueError):
+            d.directions(coords, target, coords[:16, 0], x, a, -basis)

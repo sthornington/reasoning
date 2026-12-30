@@ -254,3 +254,62 @@ def report():
     cases = t.panels()
     lines, refs = teacher(cases, t.config(cases))
     return [*lines, *student(cases, refs)]
+
+
+def direct():
+    import dense_interior_direct as d
+
+    if not d.DONE.is_file():
+        return []
+    data = d.measured()
+    stats_by_panel = d.ready()["stats"]
+    original, installed = (
+        [z[0] - z[1] for _, _, z in f.verified(k)["rows"]] for k in (f.BASE, f.TRANSFER)
+    )
+    scores = {
+        k: [r[j][2] - r[j][3] for r in data["rows"]]
+        for j, k in enumerate(("captured", *d.ARMS))
+    }
+    scores["deployed"] = installed
+    lines = [
+        "### Could the student use the teacher’s signal when supplied directly?",
+        "",
+        "The [direct test](ACTIVATIONS.md#can-the-student-use-a-teacher-signal-if-we-supply-it-directly) uses the same alignment as the saved edit. Supplied adds the actual teacher interaction at the final prompt token of student layer 20. Negative reverses this change. Permuted shuffles coordinates. These three require a teacher and related questions. Predicted uses the two saved factors on one question at the last token. Deployed applies that adapter at every position in an independent run.",
+        "",
+        "Cosine compares the predicted and supplied changes across all positions measured in that panel. Scale is their length ratio. Gains and losses use the captured baseline for the interventions, and the original deployed baseline for the full adapter. The zero-patch check and per-question restoration must both reproduce the captured scores and internal states.",
+        "",
+    ]
+    start = 0
+    for split, items in t.panels().items():
+        n = len(items)
+        ix = range(n)
+        section = slice(start, start + n)
+        cosine, scale = stats_by_panel[split]
+        changes = s.drift(original[section], scores["captured"][section])
+        lines.extend(
+            [
+                f"**{split.capitalize()}** had cosine {cosine:.4f} and scale {scale:.4f}. The two unedited executions disagreed on {changes} decisions.",
+                "",
+                "| Method | Signed score | Change | Right | Gained | Lost | Groups | Irrelevant flips |",
+                "|---|" + "---:|" * 7,
+            ]
+        )
+        for k, values in scores.items():
+            reference = original if k == "deployed" else scores["captured"]
+            before, prior, _, _ = stats(items, reference[section], ix)
+            value, hits, groups, flips = stats(items, values[section], ix)
+            lines.append(
+                row(
+                    k,
+                    f"{value:.4f}",
+                    f"{value - before:+.4f}",
+                    len(hits),
+                    len(hits - prior),
+                    len(prior - hits),
+                    len(groups),
+                    flips if split == t.NULL else "—",
+                )
+            )
+        start += n
+        lines.append("")
+    return lines

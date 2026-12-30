@@ -462,6 +462,7 @@ def sequence_jobs():
                             import dense_flow
                             import dense_holdout
                             import dense_interior
+                            import dense_interior_direct
                             import dense_interior_fit
                             import dense_interior_tools
                             import dense_map
@@ -550,6 +551,7 @@ def sequence_jobs():
                             yield from dense_interior_tools.jobs()
                             yield from whole_jobs[1:4]
                             yield from whole_jobs[6:]
+                            yield from dense_interior_direct.jobs()
                             yield from dense_cross_direct.jobs()
                             yield from dense_flow.follow()
                             yield from dense_path_metrics.jobs()
