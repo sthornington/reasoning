@@ -475,6 +475,7 @@ def sequence_jobs():
                             import dense_interior_direct
                             import dense_interior_fit
                             import dense_interior_tools
+                            import dense_isolated_trial
                             import dense_live_guard
                             import dense_live_trial
                             import dense_map
@@ -495,6 +496,7 @@ def sequence_jobs():
                             import dense_predict_trial
                             import dense_preference
                             import dense_prefix
+                            import dense_reason_order
                             import dense_recover_capture
                             import dense_recover_early
                             import dense_recover_hidden
@@ -510,6 +512,7 @@ def sequence_jobs():
                             import dense_route_native
                             import dense_route_trial
                             import dense_select
+                            import dense_session_switch
                             import dense_shared
                             import dense_signal
                             import dense_stage
@@ -668,7 +671,15 @@ def sequence_jobs():
                             parent_end = dense_trial.ORDER.index(dense_repair_year.PARENT) + 1
                             yield from year_trials[:parent_end]
                             yield dense_rollback.job()
+                            yield dense_isolated_trial.edit.job()
+                            yield from dense_isolated_trial.jobs("tools")
+                            yield dense_session_switch.job(dense_session_switch.p.BASE)
                             yield from dense_repair_year.jobs(shared=True)
+                            yield from dense_isolated_trial.jobs("reason")
+                            for layout in dense_session_switch.ORDER[1:]:
+                                yield dense_session_switch.job(layout)
+                            matched_reasoning, later_reasoning = dense_reason_order.sequence()
+                            yield from matched_reasoning
                             yield from dense_contrast_trial.jobs("tools")
                             yield from dense_repair_year.jobs()
                             yield from dense_additive_transfer.jobs()
@@ -676,8 +687,7 @@ def sequence_jobs():
                             yield from dense_position_trial.jobs("reason")
                             yield from dense_position_trial.jobs("reason", first=True)
                             yield from dense_survivor_trial.jobs("reason")
-                            yield from dense_route_trial.jobs("reason")
-                            yield from dense_contrast_trial.transfer.jobs("reason")
+                            yield from later_reasoning
                             yield from dense_contrast_trial.jobs("reason")
                             yield dense_reply_audit.job(dense_thought_free.WIDE)
                             yield from answer_conditions[2:]

@@ -10107,7 +10107,9 @@ The Local cut chose the wrong tool first 92 times. The Conditional cut chose the
 
 **The search adapter cost the wider student 48 of its 55 correct unaided pairs.** The [matched comparison](reports/cognition.md#what-did-keeping-the-search-adapter-active-cost) held the wider base, controller, runtime, prompts and budget fixed. Enabling the adapter gained no new unaided pairs. On 16 supplied-evidence pairs the score fell from 13 to zero. On 24 games the adapted model gained one win and lost eight.
 
-The 120B teacher solved 80 of 96 unaided pairs, all 16 evidence pairs and all 24 games. Every model had up to 768 tokens per turn. The tool scores below use an active adapter. Combining the unadapted reasoning score with the adapted tool score would overstate what one configuration achieved. The [follow-up](ACTIVATIONS.md#does-the-active-search-adapter-account-for-the-reasoning-loss) reopens the original and separates the layer 20 correction from the existing search adapter.
+The 120B teacher solved 80 of 96 unaided pairs, all 16 evidence pairs and all 24 games. Every model had up to 768 tokens per turn. We disabled the adapter and ran the full comparison again. Every original answer, length and game action returned. Across the 224 questions the [median response length](reports/cognition.md#did-the-active-adapter-change-how-long-the-student-worked) was 746 tokens with the adapter off and 44 with it on. This does not establish that forcing longer answers would repair the losses.
+
+The tool scores below use an active adapter. Combining the unadapted reasoning score with the adapted tool score would overstate what one configuration achieved. The [single-server test](ACTIVATIONS.md#can-one-loaded-deployment-reproduce-the-separate-modes) asks whether the application can reproduce both behaviors by setting the adapter scale based on which tools the session offers.
 
 ### How many complete searches did the compact repairs restore?
 
@@ -10164,6 +10166,19 @@ The shared edit recovered 33 searches and lost eight on Local. On Conditional it
 The two catalogs also differ. On Local the shared edit beat the largest-error correction by 23 to 12 on the first catalog and trailed by 18 to 24 on the second. On Conditional it led 24 to 13 and 44 to 24. A pooled advantage does not imply a win on every catalog.
 
 The 120B teacher solved 188 of 192 searches and all 48 readings using up to 768 tokens per action. The students had 24 tokens per action. The [separate-year comparison](ACTIVATIONS.md#can-the-four-direction-repair-repeat-across-records-and-wording) gives all models 24. Generalization across catalogs and retention of unaided reasoning remain open.
+
+### What did the new directions contribute on their own?
+
+**The four new directions helped most when the original search adapter was present.** We [separated the four new columns](reports/cognition.md#can-the-four-new-directions-support-search-alone) and preserved their effective scale. The comparison uses the same 192 searches and 48 readings in each condition.
+
+| Cut | Capability | Bare | New directions only | Search adapter only | Both |
+|---|---|---:|---:|---:|---:|
+| Local | Search | 2 | 5 | 16 | 41 |
+| Conditional | Search | 0 | 0 | 33 | 68 |
+| Local | Reading | 29 | 19 | 13 | 21 |
+| Conditional | Reading | 1 | 0 | 6 | 20 |
+
+With the older adapter present, the new directions added 25 and 35 searches. With the older adapter absent, they added three and zero. On Local the combined file still lost eight readings in the total score relative to Bare. Each result depends on the rest of the model and on the capability being tested.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

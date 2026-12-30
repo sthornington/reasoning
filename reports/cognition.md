@@ -38169,6 +38169,35 @@ With up to 768 tokens per action, the 120B teacher completed 188 searches and 48
 
 The restored parent reproduced every recorded search and reading action.
 
+### What survived in independent reasoning and play?
+
+These two earlier draws include 96 unaided pairs, 16 supplied evidence pairs and 24 interactive games in total. Each pair needs both answers right. Games use strict scoring. Each model has 768 tokens per reply. Students reserve a final answer window. The files are identical to the search deployments. Gained and lost compare with the active parent. Missed and extra compare with the teacher.
+
+| File | Skill | A | B | Both | Gained | Lost | Missed | Extra |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| teacher | unaided | 40 | 40 | 80 | 75 | 2 | 0 | 0 |
+| teacher | balance | 8 | 8 | 16 | 16 | 0 | 0 | 0 |
+| teacher | order | 8 | 7 | 15 | 14 | 0 | 0 | 0 |
+| teacher | grid | 8 | 8 | 16 | 14 | 0 | 0 | 0 |
+| teacher | logic | 8 | 8 | 16 | 16 | 0 | 0 | 0 |
+| teacher | riddle | 6 | 7 | 13 | 13 | 0 | 0 | 0 |
+| teacher | rule | 2 | 2 | 4 | 2 | 2 | 0 | 0 |
+| teacher | evidence | 8 | 8 | 16 | 16 | 0 | 0 | 0 |
+| teacher | games | 12 | 12 | 24 | 20 | 0 | 0 | 0 |
+| parent | unaided | 3 | 4 | 7 | 0 | 0 | 75 | 2 |
+| parent | balance | 0 | 0 | 0 | 0 | 0 | 16 | 0 |
+| parent | order | 0 | 1 | 1 | 0 | 0 | 14 | 0 |
+| parent | grid | 1 | 1 | 2 | 0 | 0 | 14 | 0 |
+| parent | logic | 0 | 0 | 0 | 0 | 0 | 16 | 0 |
+| parent | riddle | 0 | 0 | 0 | 0 | 0 | 13 | 0 |
+| parent | rule | 2 | 2 | 4 | 0 | 0 | 2 | 2 |
+| parent | evidence | 0 | 0 | 0 | 0 | 0 | 16 | 0 |
+| parent | games | 2 | 2 | 4 | 0 | 0 | 20 | 0 |
+
+| File | Buffers MiB | Generation seconds | Tokens |
+|---|---:|---:|---:|
+| parent | 3,370.27 | 138.6 | 34379 |
+
 ### Where did the repaired residual start to diverge?
 
 This [follow-up](ACTIVATIONS.md#which-early-repair-changed-the-next-attention-output) uses the same 256 check histories. Each model sees each history separately. The first three values divide squared error by parent energy over all 256 histories. The last two use the separate averages over history types and paired changes from the preceding comparison. Block numbering starts at zero. Branch 3 input is after its attention step. The parent is the original model with search active.
@@ -38791,7 +38820,7 @@ Each row reconciles the first failed action with all 192 independent scores. A c
 
 The [same wider file](ACTIVATIONS.md#does-the-active-search-adapter-account-for-the-reasoning-loss) runs the same two draws with and without its search adapter. The base checksum, controller, prompt identifiers, batch and runtime agree. The 120B teacher and students have 768 tokens per turn. Unaided covers 96 pairs. Each skill has 16 pairs. Both answers must be correct. There are 24 interactive games.
 
-Gained and Lost track changes from Off to On. Missed counts teacher successes lost by each version. The replay after disabling the adapter is pending.
+Gained and Lost track changes from Off to On. Missed counts teacher successes lost by each version. Reopening the original file reproduced every recorded answer, length and game action.
 
 | Task | Teacher | Off | On | Gained | Lost | Missed off | Missed on |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -38804,6 +38833,60 @@ Gained and Lost track changes from Off to On. Missed counts teacher successes lo
 | rule | 4 | 5 | 4 | 0 | 1 | 1 | 2 |
 | evidence | 16 | 13 | 0 | 0 | 13 | 3 | 16 |
 | games | 24 | 11 | 4 | 1 | 8 | 13 | 20 |
+
+### Did the active adapter change how long the student worked?
+
+The same 224 individual questions include supplied evidence and exclude interactive games. Length counts the entire response, including any intermediate work. Both students had 768 tokens and reserved room for the final answer after 741 tokens. The teacher used its own response procedure with the same total allowance. Short and Long count responses of at most 24 and at least 741 tokens, respectively. A shorter response can be a consequence of a changed answer strategy.
+
+| File | Correct /224 | Finished | Median tokens | Short | Long | Total tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 199 | 201 | 285.0 | 0 | 28 | 85518 |
+| Wider off | 155 | 224 | 746.0 | 0 | 143 | 148387 |
+| Wider on | 42 | 222 | 44.0 | 60 | 33 | 33368 |
+
+### Can the four new directions support search alone?
+
+Bare has no adapter. Only uses the four additional layer 20 directions. Live uses the recalibrated search adapter. Shared combines them. Reopen reloads the bare model after Only and must match all its actions. Gained and Lost compare with Bare. Missed counts each reference’s successes absent from the file. Extra compares with the teacher.
+
+The wider reference uses its search adapter. Students get 24 tokens per action and the 120B teacher gets 768. There are 192 searches and 48 readings.
+
+| Cut | Fit | Task | Correct | Gained | Lost | Wider | Missed wider | Teacher | Missed teacher | Extra |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| local | bare | search | 2 | 0 | 0 | 136 | 134 | 188 | 186 | 0 |
+| local | bare | reading | 29 | 0 | 0 | 41 | 14 | 48 | 19 | 0 |
+| local | only | search | 5 | 3 | 0 | 136 | 131 | 188 | 183 | 0 |
+| local | only | reading | 19 | 2 | 12 | 41 | 23 | 48 | 29 | 0 |
+| local | reopen | search | 2 | 0 | 0 | 136 | 134 | 188 | 186 | 0 |
+| local | reopen | reading | 29 | 0 | 0 | 41 | 14 | 48 | 19 | 0 |
+| local | live | search | 16 | 16 | 2 | 136 | 122 | 188 | 172 | 0 |
+| local | live | reading | 13 | 6 | 22 | 41 | 30 | 48 | 35 | 0 |
+| local | shared | search | 41 | 40 | 1 | 136 | 103 | 188 | 148 | 1 |
+| local | shared | reading | 21 | 6 | 14 | 41 | 21 | 48 | 27 | 0 |
+| conditional | bare | search | 0 | 0 | 0 | 136 | 136 | 188 | 188 | 0 |
+| conditional | bare | reading | 1 | 0 | 0 | 41 | 41 | 48 | 47 | 0 |
+| conditional | only | search | 0 | 0 | 0 | 136 | 136 | 188 | 188 | 0 |
+| conditional | only | reading | 0 | 0 | 1 | 41 | 41 | 48 | 48 | 0 |
+| conditional | reopen | search | 0 | 0 | 0 | 136 | 136 | 188 | 188 | 0 |
+| conditional | reopen | reading | 1 | 0 | 0 | 41 | 41 | 48 | 47 | 0 |
+| conditional | live | search | 33 | 33 | 0 | 136 | 108 | 188 | 156 | 1 |
+| conditional | live | reading | 6 | 6 | 1 | 41 | 35 | 48 | 42 | 0 |
+| conditional | shared | search | 68 | 68 | 0 | 136 | 75 | 188 | 122 | 2 |
+| conditional | shared | reading | 20 | 20 | 1 | 41 | 22 | 48 | 28 | 0 |
+
+File costs include all deployed factors. Buffers are allocations. Seconds sum generation calls over one evaluation.
+
+| Cut | Fit | Parameters | Bytes | Buffers MiB | Seconds |
+|---|---|---:|---:|---:|---:|
+| local | bare | 2,631,564,288 | 1,258,392,480 | 3,107.41 | 11.06 |
+| local | only | 2,631,600,128 | 1,258,464,480 | 3,107.48 | 12.62 |
+| local | reopen | 2,631,564,288 | 1,258,392,480 | 3,107.41 | 11.06 |
+| local | live | 2,632,137,728 | 1,259,541,760 | 3,108.50 | 16.93 |
+| local | shared | 2,632,173,568 | 1,259,613,440 | 3,108.57 | 17.48 |
+| conditional | bare | 2,631,564,288 | 1,258,392,480 | 3,107.41 | 19.31 |
+| conditional | only | 2,631,600,128 | 1,258,464,480 | 3,107.48 | 19.47 |
+| conditional | reopen | 2,631,564,288 | 1,258,392,480 | 3,107.41 | 19.18 |
+| conditional | live | 2,632,137,728 | 1,259,541,760 | 3,108.50 | 16.16 |
+| conditional | shared | 2,632,173,568 | 1,259,613,440 | 3,108.57 | 19.31 |
 
 ### Did the tied rows improve independent decisions?
 

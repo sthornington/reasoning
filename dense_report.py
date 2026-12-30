@@ -24,6 +24,7 @@ import dense_flow_transfer as transfer
 import dense_holdout as holdout
 import dense_interior_report as interior
 import dense_interior_tools as interior_tools
+import dense_isolated_report as isolated
 import dense_live_report as active_guards
 import dense_map_report as mapping
 import dense_output_effect as effect
@@ -43,6 +44,7 @@ import dense_retry_report as extended
 import dense_rollback as rollback
 import dense_route_audit as route_audit
 import dense_route_report as routing
+import dense_session_report as sessions
 import dense_shared_report as shared
 import dense_signal as signal
 import dense_stage_report as stage
@@ -463,4 +465,6 @@ def report():
         *shared.report(teacher),
         *repair_year.report(),
         *rollback.report(),
+        *isolated.report(teacher),
+        *sessions.report(teacher),
     ]
