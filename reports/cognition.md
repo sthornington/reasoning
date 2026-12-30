@@ -33513,6 +33513,43 @@ Reconstruction checks compare with recorded original states on the same 864 prom
 | compact | 0.00787 | 0.00577 | 0.02149 | 1 |
 | low | 0.00642 | 0.00613 | 0.02533 | 0 |
 
+### Does separating the operator and the reading help?
+
+The two directions predict which comparison is requested and whether the reading reaches the threshold. Their signs must agree for YES. The training template supplies additional supervision about the comparison wording. At test time both predictors see only the same normalized input to the feed-forward block. Direct predicts the verdict from that input with one linear readout. Low is the 1.62 GB file and Compact the 1.38 GB file.
+
+Fit on 216 original questions and withhold each station pair in turn. Select among 26 feed-forward inputs by complete six-answer sets, then complete nine-answer sets, then individual decisions, then earliest layer. This selection favors the highest calibration score.
+
+| Width | Rule | Selected layer | Six /48 | Nine /24 | Decisions /216 |
+|---|---|---:|---:|---:|---:|
+| low | direct | 13 | 48 | 24 | 216 |
+| low | product | 11 | 48 | 24 | 216 |
+| compact | direct | 13 | 16 | 7 | 183 |
+| compact | product | 11 | 44 | 22 | 212 |
+
+The next comparison covers 864 previously studied questions. The unmodified files got 760 and 507 first decisions right respectively. Direct and Product are the two decision counts at each site. Both wrong counts cases where the two mistakes cancel. Gains and losses compare the product against the unmodified file at that width. Each group requires all twelve decisions. Under includes all 216 instances of the new wording “strictly under”. There are no citations or searches in these counts.
+
+| Width | Layer | Direct | Operator | Relation | Both wrong | Product | Gained | Lost | Groups /72 | Wave | Quake | Wind | Under |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| low | 11 | 791 | 851 | 862 | 0 | 849 | 103 | 14 | 61 | 286 | 285 | 278 | 216 |
+| low | 13 | 817 | 861 | 836 | 1 | 835 | 83 | 8 | 55 | 285 | 270 | 280 | 213 |
+| low | 25 | 819 | 864 | 842 | 0 | 842 | 85 | 3 | 55 | 286 | 280 | 276 | 216 |
+| compact | 11 | 411 | 864 | 761 | 0 | 761 | 280 | 26 | 30 | 264 | 248 | 249 | 194 |
+| compact | 13 | 587 | 843 | 726 | 4 | 713 | 242 | 36 | 18 | 230 | 235 | 248 | 182 |
+| compact | 25 | 584 | 731 | 721 | 17 | 622 | 211 | 96 | 7 | 212 | 225 | 185 | 180 |
+
+### What survives writing two quantized channels?
+
+Each candidate reuses two channels sharing the same output scales. Energy is their combined fraction of the sum of squared contributions before removal on calibration. Cosine compares the intended and written output column. Each control keeps the new four-bit input rows and either silences or reverses the three-bit output codes. Other decoded columns were verified unchanged. The old adapter ignores these two channels.
+
+The next table recomputes the two local channel responses using the reloaded four-bit rows and stored original inputs. Agreement compares the product sign with the full-precision predictor at that layer. The local verdict does not include any subsequent model computation.
+
+| File | First channel | Second channel | Energy | Cosine | Operator /864 | Relation /864 | Product /864 | Agreement /864 | Parameters | Bytes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| gatepair138-11-on | 1192 | 1194 | 4.5097e-08 | 0.966 | 864 | 753 | 753 | 836 | 2,325,347,328 | 1,382,638,976 |
+| gatepair138-25-on | 2240 | 2243 | 4.2084e-08 | 0.965 | 733 | 722 | 623 | 855 | 2,325,347,328 | 1,382,638,976 |
+| gatepair162-11-on | 1543 | 1550 | 3.1787e-08 | 0.966 | 845 | 861 | 842 | 857 | 2,785,542,144 | 1,621,321,088 |
+| gatepair162-25-on | 2 | 3 | 2.3406e-18 | 0.944 | 864 | 840 | 840 | 862 | 2,785,542,144 | 1,621,321,088 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

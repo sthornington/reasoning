@@ -2,6 +2,8 @@
 
 Protecting the directions used for tool calls preserved 127 of 128 successful searches while the 1.62 GB student improved from 10 to 15 of 32 multiplication pairs. Shuffling the protected directions preserved 114 searches. The protected edit still lost one search and two multiplication pairs the 120B teacher solved.
 
+[Two separate questions](INQUIRY.md#what-if-the-model-reads-the-wording-and-the-number-separately) helped both widths on the familiar 864 records. At layer 11 the narrower file’s readout went from 507 original decisions to 761, and the wider file’s from 760 to 849. The full model still needs to return the evidence and handle new questions.
+
 [On 1,440 new questions](INQUIRY.md#did-the-readout-help-on-a-third-template), the same frozen readout raised complete answers from 1,215 to 1,277. It improved the two training subjects and hurt the new temperature questions, losing 80 previous successes on that subject alone.
 
 [Choosing the first word using layer 14](INQUIRY.md#did-the-gain-survive-generating-the-citation) raised correctly cited answers from 734 to 809 of 864 with the 1.62 GB student. The change fixed 93 replies and lost 18. The model still needs all its layers. The smaller file failed its earlier readout test.
@@ -9016,6 +9018,38 @@ We exported twelve adapter changes, six at each width. In the [principal change]
 **The [first-choice forecast](reports/cognition.md#can-the-final-projection-take-over-the-earlier-readout) is mixed.** Using the stored original states, the 1.38 GB model would gain 75 and lose 50 of 864 decisions, reaching 532. It still has zero perfect groups of twelve. The 1.62 GB model would gain 54 and lose 110, dropping to 704. Preserving the additional direction with a larger adapter changes those two forecasts by zero and one answer respectively. This suggests that the rank limit alone is unlikely to explain the transfer loss.
 
 The last feed-forward contribution reconstructed from the original weights differs from the recorded contribution by about 0.8% in relative norm at 1.38 GB and 0.6% at 1.62 GB. These are checks on the calculation. Only actual generation from the reloaded files counts toward retention.
+
+### What if the model reads the wording and the number separately?
+
+**Both widths independently picked layer 11.** A direct linear predictor asks whether the answer should be YES. Two separate predictors instead ask whether the wording means “at least” and whether the reading meets the threshold. The answer is YES if the two signs match. In training, the template tells us which comparison was requested. This extra supervision matters. At test time the [two predictions](reports/cognition.md#does-separating-the-operator-and-the-reading-help) use only the same hidden state, with no text parser, second prompt or supplied number.
+
+| On the 864 questions | 1.38 GB | 1.62 GB |
+|---|---:|---:|
+| Original first choice | 507 | 760 |
+| One linear prediction at layer 11 | 411 | 791 |
+| Best calibration layer for one prediction, layer 13 | 587 | 817 |
+| Wording correct at layer 11 | 864 | 851 |
+| Numerical relation correct at layer 11 | 761 | 862 |
+| Combined decision at layer 11 | 761 | 849 |
+| Gained / lost versus original | 280 / 26 | 103 / 14 |
+| All twelve decisions for one station and subject /72 | 30 | 61 |
+
+The narrower model’s 103 mistakes included 72 readings just below the limit, 28 just above and only three at equality. At the wider setting, all thirteen wording errors involved “at least”. Ten of those occurred on wind speed, the unfamiliar subject. The two numerical errors came from a single station pair. Neither model had cases where two errors canceled at this layer.
+
+We selected the layer by holding out whole station pairs in the 216 training questions. We had already studied the 864 questions with other methods. The gain is exploratory, and the measurement excludes citations and autonomous research. The [physical test](ACTIVATIONS.md#can-two-existing-channels-carry-the-product-without-growing-the-file) replaces two channels and lets the remaining model generate every token.
+
+### Did the two calculations fit inside the quantized model?
+
+**Yes at the two edited channels. Their effect on the complete network is a separate measurement.** Two gates receive the wording signal with opposite signs. Their other inputs receive the same numerical signal. Subtracting the two gated outputs would give the product exactly before rounding. We chose an existing pair of channels that contributed little on the training questions and reused their output scales.
+
+| Size | Layer | Channels | Full-precision decisions /864 | Quantized decisions /864 | Agreements /864 |
+|---|---:|---|---:|---:|---:|
+| 1.38 GB | 11 | 1192 and 1194 | 761 | 753 | 836 |
+| 1.62 GB | 11 | 1543 and 1550 | 849 | 842 | 857 |
+| 1.38 GB | 25 | 2240 and 2243 | 622 | 623 | 855 |
+| 1.62 GB | 25 | 2 and 3 | 842 | 840 | 862 |
+
+We [recomputed the two channel responses](reports/cognition.md#what-survives-writing-two-quantized-channels) using the saved original inputs and four-bit weights read back from each file. The three-bit output columns had cosine similarities from 0.944 to 0.966 with the intended direction. No other output column changed. These files still occupy exactly 1,382,638,976 and 1,621,321,088 bytes including the adapter. The silenced and sign-reversed controls occupy the same space. Channel numbers are zero-based and specific to each physical layout.
 
 ### Did protection repeat at 1.38 GB?
 

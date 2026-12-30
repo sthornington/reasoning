@@ -38,6 +38,7 @@ import rule_stride as stride
 import rule_tool_center as center
 import rule_vote_edit as vote
 import rule_vote_port as port138
+import rule_vote_product_write as pairs
 import rule_vote_project as project
 import rule_vote_rank as attention
 import rule_vote_span as span
@@ -60,6 +61,7 @@ PRODUCT_RESET = "product-restored"
 TRADE_RESET = "trade-restored"
 CHOICE_RESET = "choice-restored"
 STRIDE_RESET = "stride-restored"
+LAST_STUDIES = (*project.STUDIES, *pairs.STUDIES)
 NARROW_RESETS = (
     NARROW_RESET,
     CARD_RESET,
@@ -91,7 +93,7 @@ NARROW_RESETS = (
     attention.reset,
     span.reset,
     port138.reset,
-    *(s.reset for s in project.STUDIES),
+    *(s.reset for s in LAST_STUDIES),
     STRIDE_RESET,
 )
 PACKED_STUDIES = (
@@ -121,9 +123,9 @@ PACKED_STUDIES = (
     attention,
     span,
     port138,
-    *project.STUDIES,
+    *LAST_STUDIES,
 )
-PACKED_RESETS = (vote.reset, attention.reset, span.reset, port138.reset, *(s.reset for s in project.STUDIES))
+PACKED_RESETS = (vote.reset, attention.reset, span.reset, port138.reset, *(s.reset for s in LAST_STUDIES))
 WIDTH_STUDIES = (narrow, card, keep, prefix, *PACKED_STUDIES, stride)
 TURN_RESET = "turn-restored"
 ARMS = anchor.ARMS
@@ -177,7 +179,7 @@ def family(arm):
         attention,
         span,
         port138,
-        *project.STUDIES,
+        *LAST_STUDIES,
     ):
         if arm in (*study.ARMS, study.reset):
             return study, study.reset
