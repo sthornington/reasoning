@@ -194,6 +194,10 @@ def export(dest, site, a, b):
         ):
             raise ValueError("Invalid factors")
         matrices[f"blk.{site}.attn_output.weight.lora_{name}"] = value
+    save_adapter(gg, dest, matrices, 34)
+
+
+def save_adapter(gg, dest, matrices, count):
     tmp = dest.with_suffix(".pending")
     writer = gg.GGUFWriter(str(tmp), "mistral3")
     writer.add_type(gg.GGUFType.ADAPTER)
@@ -208,7 +212,7 @@ def export(dest, site, a, b):
     fresh = gg.GGUFReader(str(tmp))
     data = {t.name: t.data for t in fresh.tensors}
     if (
-        len(data) != 34
+        len(data) != count
         or data.keys() != matrices.keys()
         or float(fresh.fields[gg.Keys.Adapter.LORA_ALPHA].contents()) != 8
         or any(

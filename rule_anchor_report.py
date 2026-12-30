@@ -354,6 +354,7 @@ def behavior(study=anchor, reset=trial.RESET):
             trial.compact_math,
             trial.vote,
             trial.attention,
+            trial.span,
         ):
             for method in done:
                 for ref in study.CONTROLS[method]:
@@ -404,6 +405,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.compact_math,
                 trial.vote,
                 trial.attention,
+                trial.span,
             ):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
@@ -490,6 +492,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.spaces: "### Which adapter subspaces preserved independent decisions?",
         trial.math_guard: "### Did arithmetic training keep independent searches?",
         trial.compact: "### Did refitting at 1.38 GB restore searches?",
+        trial.span: "### How does folding the correction affect independent search and reasoning?",
         trial.attention: "### Does the attention edit retain autonomous searches?",
         trial.vote: "### Did the tied rows improve independent decisions?",
         trial.compact_math: "### Did arithmetic protection transfer to the narrower student?",
@@ -536,6 +539,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.compact_math,
                 trial.vote,
                 trial.attention,
+                trial.span,
             )
             else ("During" if study in trial.budget.STUDIES else "Shield"),
         ),
@@ -887,6 +891,8 @@ def intact():
         + rule_card_contrast_report.deployment(trial.vote)
         + behavior(trial.attention, trial.attention.reset)
         + rule_card_contrast_report.deployment(trial.attention)
+        + behavior(trial.span, trial.span.reset)
+        + rule_card_contrast_report.deployment(trial.span)
         + rule_math_guard_report.report()
         + behavior(trial.math_guard, trial.math_guard.reset)
         + rule_card_contrast_report.deployment(trial.math_guard)

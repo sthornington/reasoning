@@ -144,4 +144,83 @@ def report():
         lines += exchanges(data, swap.checked(), gpu.checked("parent")["cross"])
     if rank.DONE.is_file():
         lines += fitting()
+    lines += compact()
+    return lines
+
+
+def compact():
+    import rule_vote_finish as fin
+
+    study = fin.span
+    if not study.DONE.is_file():
+        return []
+    fit = study.records()
+    stats = fit["calibration"]
+    files = []
+    outcomes = []
+    (old, _), raw = fin.checked("parent", "direct")
+    baseline = old["Replies"]
+    earlier = set(range(216))
+    training = set(rank.records()["screen"]["indices"])
+    eq = set(range(13, 432, 18))
+    for arm in (*study.ARMS, study.reset):
+        if arm != study.reset:
+            x = fit["files"][arm]
+            files.append(
+                row(
+                    arm,
+                    f"{x['parameters']:,}",
+                    f"{x['bytes']:,}",
+                    f"{x['activation_error']:.7f}",
+                    f"{x['weight_error']:.7f}",
+                )
+            )
+        if not fin.marker(arm, "direct").exists():
+            continue
+        (sets, _), measured = fin.checked(arm, "direct")
+        right = sets["Replies"]
+        same = sum(
+            u == w for u, w in zip(measured["replies"], raw["replies"], strict=True)
+        )
+        outcomes.append(
+            row(
+                arm,
+                len(right),
+                len(right - baseline),
+                len(baseline - right),
+                len(right & training),
+                len((right & eq & earlier) - training),
+                len((right & eq) - earlier),
+                len((right - baseline) - earlier),
+                len((baseline - right) - earlier),
+                len(sets["Quake Nine"]),
+                len(sets["Wave Nine"]),
+                same,
+                f"{measured['seconds']:.2f}",
+                f"{sum(measured['buffers'].values()):.2f}",
+            )
+        )
+    lines = [
+        "### Can a two-layer change fit at the original size?",
+        "",
+        "Fit a single coefficient at the input to layer 23’s feed-forward output projection. Write the average difference in the net residual addition across layers 22 and 23 at that endpoint. We use the same eight teacher-screened examples and 24 tool openings. The correction applies throughout the prompt and reply. No second request is available at inference.",
+        "",
+        f"The median calibrated gain was {fit['gain']:.3f}. The coefficient averaged {stats['unscaled']:.3f} on the eight training targets before rescaling to one. After rescaling, root mean squared responses were {stats['other']:.3f} on other final positions and {stats['prefix']:.3f} on earlier positions with equal total weight per prompt. Every final vector and score matched the original during input capture.",
+        "",
+        "Zero, Add and Reverse have eight stored slots at this projection, including three padded slots. Zero reproduces the original update, Add includes the correction, and Reverse changes its sign. Active and Weight both keep the original four slots. Active retains the four output directions carrying the most energy on calibration prompts. Weight retains the four leading directions of the weight matrix. Errors are squared residuals relative to the unrounded five-component map, normalized by its squared energy in activation or weight space. Lower error need not predict better decisions.",
+        "",
+        "| File | Parameters | Bytes | Activation error | Weight error |",
+        "|---|---:|---:|---:|---:|",
+        *files,
+        "",
+    ]
+    if outcomes:
+        lines += [
+            "Count complete decisions with citations out of 432. Changes use the original short student. The three equality columns cover eight training targets, four other first-half records and twelve in the internal check. Check gains and losses include all 216 second-half answers. Nine requires every response for that subject to be correct on a record. Identical counts exact replies including length and stop status. Seconds cover one batched pass. Buffers are server allocations, excluding other process memory.",
+            "",
+            "| File | Right | Gained | Lost | Trained /8 | Other /4 | Check /12 | Check gained | Check lost | Quake nine /24 | Wave nine /24 | Identical | Seconds | MiB |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            *outcomes,
+            "",
+        ]
     return lines

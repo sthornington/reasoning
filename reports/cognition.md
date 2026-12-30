@@ -32649,6 +32649,7 @@ Respond and Four use the preceding station definitions. Complete requires all si
 | CPU vote-reverse | reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | CPU vote-reverse | openings | – | – | – | – | 29 | 1 | 2 | 3 |
 | CPU vote-reverse | histories | – | – | – | – | 60 | 11 | 4 | 6 |
+| CPU pending rollback vote-mean | check | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
 | GPU parent | check | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
 | GPU parent | reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | GPU parent | openings | – | – | – | – | 30 | 0 | 0 | 2 |
@@ -32714,6 +32715,12 @@ Use the same 432 supplied histories. Every answer needs the right decision, thre
 | direct | attn-reverse | 375 | 0 | 0 | 52 | 5 | 4320 | 14.86 |
 | direct | attn-quiet | 363 | 0 | 0 | 63 | 6 | 4320 | 15.20 |
 | direct | attn-restored | 375 | 0 | 0 | 52 | 5 | 4320 | 14.23 |
+| direct | span-zero | 375 | 0 | 0 | 52 | 5 | 4320 | 14.44 |
+| direct | span-add | 382 | 0 | 0 | 45 | 5 | 4320 | 14.39 |
+| direct | span-reverse | 367 | 0 | 0 | 59 | 6 | 4320 | 14.43 |
+| direct | span-active | 382 | 0 | 0 | 45 | 5 | 4320 | 14.41 |
+| direct | span-weight | 382 | 0 | 0 | 45 | 5 | 4320 | 14.58 |
+| direct | span-origin | 375 | 0 | 0 | 52 | 5 | 4320 | 14.46 |
 | deliberating | teacher | 432 | 0 | 0 | 0 | 0 | 50805 | 520.17 |
 | deliberating | parent | 160 | 0 | 118 | 144 | 10 | 15519 | 42.38 |
 
@@ -32791,6 +32798,48 @@ The six-answer and nine-answer tests have 24 records per subject. Below and Less
 | direct | attn-restored | Quake Below | 0 | 0 | 0 | 0 | 8 |
 | direct | attn-restored | Quake Less than | 19 | 19 | 0 | 6 | 0 |
 | direct | attn-restored | Quake Nine | 0 | 0 | 0 | 0 | 4 |
+| direct | span-zero | Replies | 375 | 375 | 0 | 317 | 45 |
+| direct | span-zero | Wave Below | 12 | 12 | 0 | 4 | 3 |
+| direct | span-zero | Wave Less than | 15 | 15 | 0 | 3 | 2 |
+| direct | span-zero | Wave Nine | 12 | 12 | 0 | 2 | 1 |
+| direct | span-zero | Quake Below | 0 | 0 | 0 | 0 | 8 |
+| direct | span-zero | Quake Less than | 19 | 19 | 0 | 6 | 0 |
+| direct | span-zero | Quake Nine | 0 | 0 | 0 | 0 | 4 |
+| direct | span-add | Replies | 382 | 369 | 6 | 326 | 36 |
+| direct | span-add | Wave Below | 11 | 11 | 1 | 4 | 3 |
+| direct | span-add | Wave Less than | 15 | 14 | 1 | 3 | 2 |
+| direct | span-add | Wave Nine | 11 | 11 | 1 | 2 | 1 |
+| direct | span-add | Quake Below | 9 | 0 | 0 | 5 | 3 |
+| direct | span-add | Quake Less than | 18 | 18 | 1 | 5 | 1 |
+| direct | span-add | Quake Nine | 9 | 0 | 0 | 3 | 1 |
+| direct | span-reverse | Replies | 367 | 365 | 10 | 313 | 49 |
+| direct | span-reverse | Wave Below | 9 | 9 | 3 | 3 | 4 |
+| direct | span-reverse | Wave Less than | 14 | 14 | 1 | 3 | 2 |
+| direct | span-reverse | Wave Nine | 8 | 8 | 4 | 2 | 1 |
+| direct | span-reverse | Quake Below | 0 | 0 | 0 | 0 | 8 |
+| direct | span-reverse | Quake Less than | 20 | 18 | 1 | 5 | 1 |
+| direct | span-reverse | Quake Nine | 0 | 0 | 0 | 0 | 4 |
+| direct | span-active | Replies | 382 | 369 | 6 | 326 | 36 |
+| direct | span-active | Wave Below | 11 | 11 | 1 | 4 | 3 |
+| direct | span-active | Wave Less than | 15 | 14 | 1 | 3 | 2 |
+| direct | span-active | Wave Nine | 11 | 11 | 1 | 2 | 1 |
+| direct | span-active | Quake Below | 8 | 0 | 0 | 4 | 4 |
+| direct | span-active | Quake Less than | 19 | 19 | 0 | 6 | 0 |
+| direct | span-active | Quake Nine | 8 | 0 | 0 | 2 | 2 |
+| direct | span-weight | Replies | 382 | 370 | 5 | 325 | 37 |
+| direct | span-weight | Wave Below | 11 | 11 | 1 | 4 | 3 |
+| direct | span-weight | Wave Less than | 15 | 14 | 1 | 3 | 2 |
+| direct | span-weight | Wave Nine | 11 | 11 | 1 | 2 | 1 |
+| direct | span-weight | Quake Below | 8 | 0 | 0 | 4 | 4 |
+| direct | span-weight | Quake Less than | 18 | 18 | 1 | 5 | 1 |
+| direct | span-weight | Quake Nine | 8 | 0 | 0 | 2 | 2 |
+| direct | span-origin | Replies | 375 | 375 | 0 | 317 | 45 |
+| direct | span-origin | Wave Below | 12 | 12 | 0 | 4 | 3 |
+| direct | span-origin | Wave Less than | 15 | 15 | 0 | 3 | 2 |
+| direct | span-origin | Wave Nine | 12 | 12 | 0 | 2 | 1 |
+| direct | span-origin | Quake Below | 0 | 0 | 0 | 0 | 8 |
+| direct | span-origin | Quake Less than | 19 | 19 | 0 | 6 | 0 |
+| direct | span-origin | Quake Nine | 0 | 0 | 0 | 0 | 4 |
 | deliberating | teacher | Replies | 432 | 160 | 0 | 432 | 0 |
 | deliberating | teacher | Wave Below | 24 | 0 | 0 | 24 | 0 |
 | deliberating | teacher | Wave Less than | 24 | 0 | 0 | 24 | 0 |
@@ -32822,6 +32871,12 @@ The reference for kept and lost is the 120B teacher with 768 tokens. Gains and l
 | direct | attn-reverse | 375 | 57 | 0 | 0 | 0 | 0 | 0 |
 | direct | attn-quiet | 363 | 69 | 7 | 19 | 0 | 0 | 19 |
 | direct | attn-restored | 375 | 57 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-zero | 375 | 57 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-add | 382 | 50 | 13 | 6 | 7 | 4 | 6 |
+| direct | span-reverse | 367 | 65 | 2 | 10 | 0 | 0 | 10 |
+| direct | span-active | 382 | 50 | 13 | 6 | 7 | 3 | 6 |
+| direct | span-weight | 382 | 50 | 12 | 5 | 7 | 3 | 5 |
+| direct | span-origin | 375 | 57 | 0 | 0 | 0 | 0 | 0 |
 | deliberating | teacher | 432 | 0 | 57 | 0 | 12 | 12 | 0 |
 | deliberating | parent | 160 | 272 | 8 | 223 | 0 | 0 | 223 |
 
@@ -32907,6 +32962,33 @@ Norm is the Frobenius norm of the additional weight matrix. Fitted and Other sho
 | attn-double | 23 | 2 | 5.708 | 0.513 | 0.048 | 2,785,549,312 | 1,621,335,552 |
 | attn-reverse | 23 | -1 | 2.854 | 0.513 | 0.048 | 2,785,549,312 | 1,621,335,552 |
 | attn-quiet | 7 | 1 | 2.854 | 0.150 | 0.019 | 2,785,549,312 | 1,621,335,552 |
+
+### Can a two-layer change fit at the original size?
+
+Fit a single coefficient at the input to layer 23’s feed-forward output projection. Write the average difference in the net residual addition across layers 22 and 23 at that endpoint. We use the same eight teacher-screened examples and 24 tool openings. The correction applies throughout the prompt and reply. No second request is available at inference.
+
+The median calibrated gain was 1.587. The coefficient averaged 0.856 on the eight training targets before rescaling to one. After rescaling, root mean squared responses were 0.044 on other final positions and 0.027 on earlier positions with equal total weight per prompt. Every final vector and score matched the original during input capture.
+
+Zero, Add and Reverse have eight stored slots at this projection, including three padded slots. Zero reproduces the original update, Add includes the correction, and Reverse changes its sign. Active and Weight both keep the original four slots. Active retains the four output directions carrying the most energy on calibration prompts. Weight retains the four leading directions of the weight matrix. Errors are squared residuals relative to the unrounded five-component map, normalized by its squared energy in activation or weight space. Lower error need not predict better decisions.
+
+| File | Parameters | Bytes | Activation error | Weight error |
+|---|---:|---:|---:|---:|
+| span-zero | 2,785,585,152 | 1,621,407,104 | 0.4841959 | 0.9974605 |
+| span-add | 2,785,585,152 | 1,621,407,104 | 0.0000011 | 0.0000001 |
+| span-reverse | 2,785,585,152 | 1,621,407,104 | 1.9364442 | 3.9898126 |
+| span-active | 2,785,542,144 | 1,621,321,088 | 0.0002294 | 0.0000354 |
+| span-weight | 2,785,542,144 | 1,621,321,088 | 0.0002340 | 0.0000324 |
+
+Count complete decisions with citations out of 432. Changes use the original short student. The three equality columns cover eight training targets, four other first-half records and twelve in the internal check. Check gains and losses include all 216 second-half answers. Nine requires every response for that subject to be correct on a record. Identical counts exact replies including length and stop status. Seconds cover one batched pass. Buffers are server allocations, excluding other process memory.
+
+| File | Right | Gained | Lost | Trained /8 | Other /4 | Check /12 | Check gained | Check lost | Quake nine /24 | Wave nine /24 | Identical | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| span-zero | 375 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 432 | 14.44 | 3460.66 |
+| span-add | 382 | 13 | 6 | 7 | 0 | 4 | 6 | 4 | 9 | 11 | 413 | 14.39 | 3460.66 |
+| span-reverse | 367 | 2 | 10 | 0 | 0 | 0 | 1 | 9 | 0 | 8 | 420 | 14.43 | 3460.66 |
+| span-active | 382 | 13 | 6 | 7 | 0 | 3 | 5 | 4 | 8 | 11 | 413 | 14.41 | 3460.58 |
+| span-weight | 382 | 12 | 5 | 7 | 0 | 3 | 5 | 4 | 8 | 11 | 415 | 14.58 | 3460.58 |
+| span-origin | 375 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 432 | 14.46 | 3460.58 |
 
 ### Did the tied rows improve independent decisions?
 
@@ -33161,6 +33243,319 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | year | vote-reverse | web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 65 | 40 | 25 |
 | year | vote-mean | facts | 144 | 137 | 137 | 1 | 1 | 1 | 1 | 114 | 109 | 5 |
 | year | vote-mean | web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 65 | 40 | 25 |
+
+### Does the attention edit retain autonomous searches?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | attn-one | intact | All searches | 192 | 29 | 132 | 119 | 16 | 47 | 32 | 15 | 25 | 3 |
+| direct | attn-one | intact | All readings | 48 | 36 | 43 | 10 | 3 | 33 | 30 | 3 | 4 | 2 |
+| direct | attn-one | paired-low | All searches | 192 | 133 | 132 | 3 | 4 | 47 | 32 | 15 | 0 | 0 |
+| direct | attn-one | paired-low | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | attn-one | attn-double | All searches | 192 | 135 | 132 | 2 | 5 | 47 | 32 | 15 | 0 | 0 |
+| direct | attn-one | attn-double | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | attn-one | attn-reverse | All searches | 192 | 133 | 132 | 4 | 5 | 47 | 32 | 15 | 0 | 0 |
+| direct | attn-one | attn-reverse | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | attn-one | attn-quiet | All searches | 192 | 131 | 132 | 8 | 7 | 47 | 32 | 15 | 2 | 1 |
+| direct | attn-one | attn-quiet | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | attn-double | intact | All searches | 192 | 29 | 135 | 122 | 16 | 47 | 32 | 15 | 25 | 3 |
+| direct | attn-double | intact | All readings | 48 | 36 | 43 | 10 | 3 | 33 | 30 | 3 | 4 | 2 |
+| direct | attn-double | paired-low | All searches | 192 | 133 | 135 | 7 | 5 | 47 | 32 | 15 | 0 | 0 |
+| direct | attn-double | paired-low | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | attn-double | attn-one | All searches | 192 | 132 | 135 | 5 | 2 | 47 | 32 | 15 | 0 | 0 |
+| direct | attn-double | attn-one | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | attn-double | attn-reverse | All searches | 192 | 133 | 135 | 8 | 6 | 47 | 32 | 15 | 0 | 0 |
+| direct | attn-double | attn-reverse | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | attn-double | attn-quiet | All searches | 192 | 131 | 135 | 12 | 8 | 47 | 32 | 15 | 2 | 1 |
+| direct | attn-double | attn-quiet | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | attn-reverse | intact | All searches | 192 | 29 | 133 | 119 | 15 | 47 | 32 | 15 | 25 | 3 |
+| direct | attn-reverse | intact | All readings | 48 | 36 | 43 | 10 | 3 | 33 | 30 | 3 | 4 | 2 |
+| direct | attn-reverse | paired-low | All searches | 192 | 133 | 133 | 1 | 1 | 47 | 32 | 15 | 0 | 0 |
+| direct | attn-reverse | paired-low | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | attn-reverse | attn-one | All searches | 192 | 132 | 133 | 5 | 4 | 47 | 32 | 15 | 0 | 0 |
+| direct | attn-reverse | attn-one | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | attn-reverse | attn-double | All searches | 192 | 135 | 133 | 6 | 8 | 47 | 32 | 15 | 0 | 0 |
+| direct | attn-reverse | attn-double | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | attn-reverse | attn-quiet | All searches | 192 | 131 | 133 | 5 | 3 | 47 | 32 | 15 | 2 | 1 |
+| direct | attn-reverse | attn-quiet | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | attn-quiet | intact | All searches | 192 | 29 | 131 | 118 | 16 | 47 | 31 | 16 | 24 | 3 |
+| direct | attn-quiet | intact | All readings | 48 | 36 | 43 | 10 | 3 | 33 | 30 | 3 | 4 | 2 |
+| direct | attn-quiet | paired-low | All searches | 192 | 133 | 131 | 4 | 6 | 47 | 31 | 16 | 1 | 2 |
+| direct | attn-quiet | paired-low | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | attn-quiet | attn-one | All searches | 192 | 132 | 131 | 7 | 8 | 47 | 31 | 16 | 1 | 2 |
+| direct | attn-quiet | attn-one | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | attn-quiet | attn-double | All searches | 192 | 135 | 131 | 8 | 12 | 47 | 31 | 16 | 1 | 2 |
+| direct | attn-quiet | attn-double | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | attn-quiet | attn-reverse | All searches | 192 | 133 | 131 | 3 | 5 | 47 | 31 | 16 | 1 | 2 |
+| direct | attn-quiet | attn-reverse | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| year | attn-one | intact | Both Search | 120 | 24 | 75 | 65 | 14 | 45 | 34 | 11 | 25 | 6 |
+| year | attn-one | intact | Both Read | 24 | 11 | 22 | 11 | 0 | 18 | 16 | 2 | 5 | 0 |
+| year | attn-one | intact | Both Paired search | 60 | 4 | 32 | 30 | 2 | 14 | 11 | 3 | 9 | 0 |
+| year | attn-one | paired-low | Both Search | 120 | 75 | 75 | 1 | 1 | 45 | 34 | 11 | 0 | 0 |
+| year | attn-one | paired-low | Both Read | 24 | 22 | 22 | 0 | 0 | 18 | 16 | 2 | 0 | 0 |
+| year | attn-one | paired-low | Both Paired search | 60 | 31 | 32 | 1 | 0 | 14 | 11 | 3 | 0 | 0 |
+| year | attn-one | attn-double | Both Search | 120 | 76 | 75 | 2 | 3 | 45 | 34 | 11 | 0 | 0 |
+| year | attn-one | attn-double | Both Read | 24 | 23 | 22 | 0 | 1 | 18 | 16 | 2 | 0 | 1 |
+| year | attn-one | attn-double | Both Paired search | 60 | 34 | 32 | 1 | 3 | 14 | 11 | 3 | 0 | 0 |
+| year | attn-one | attn-reverse | Both Search | 120 | 75 | 75 | 2 | 2 | 45 | 34 | 11 | 0 | 0 |
+| year | attn-one | attn-reverse | Both Read | 24 | 22 | 22 | 0 | 0 | 18 | 16 | 2 | 0 | 0 |
+| year | attn-one | attn-reverse | Both Paired search | 60 | 31 | 32 | 2 | 1 | 14 | 11 | 3 | 0 | 0 |
+| year | attn-double | intact | Both Search | 120 | 24 | 76 | 66 | 14 | 45 | 34 | 11 | 25 | 6 |
+| year | attn-double | intact | Both Read | 24 | 11 | 23 | 12 | 0 | 18 | 17 | 1 | 6 | 0 |
+| year | attn-double | intact | Both Paired search | 60 | 4 | 34 | 32 | 2 | 14 | 11 | 3 | 9 | 0 |
+| year | attn-double | paired-low | Both Search | 120 | 75 | 76 | 4 | 3 | 45 | 34 | 11 | 0 | 0 |
+| year | attn-double | paired-low | Both Read | 24 | 22 | 23 | 1 | 0 | 18 | 17 | 1 | 1 | 0 |
+| year | attn-double | paired-low | Both Paired search | 60 | 31 | 34 | 4 | 1 | 14 | 11 | 3 | 0 | 0 |
+| year | attn-double | attn-one | Both Search | 120 | 75 | 76 | 3 | 2 | 45 | 34 | 11 | 0 | 0 |
+| year | attn-double | attn-one | Both Read | 24 | 22 | 23 | 1 | 0 | 18 | 17 | 1 | 1 | 0 |
+| year | attn-double | attn-one | Both Paired search | 60 | 32 | 34 | 3 | 1 | 14 | 11 | 3 | 0 | 0 |
+| year | attn-double | attn-reverse | Both Search | 120 | 75 | 76 | 5 | 4 | 45 | 34 | 11 | 0 | 0 |
+| year | attn-double | attn-reverse | Both Read | 24 | 22 | 23 | 1 | 0 | 18 | 17 | 1 | 1 | 0 |
+| year | attn-double | attn-reverse | Both Paired search | 60 | 31 | 34 | 5 | 2 | 14 | 11 | 3 | 0 | 0 |
+| year | attn-reverse | intact | Both Search | 120 | 24 | 75 | 65 | 14 | 45 | 34 | 11 | 25 | 6 |
+| year | attn-reverse | intact | Both Read | 24 | 11 | 22 | 11 | 0 | 18 | 16 | 2 | 5 | 0 |
+| year | attn-reverse | intact | Both Paired search | 60 | 4 | 31 | 29 | 2 | 14 | 11 | 3 | 9 | 0 |
+| year | attn-reverse | paired-low | Both Search | 120 | 75 | 75 | 1 | 1 | 45 | 34 | 11 | 0 | 0 |
+| year | attn-reverse | paired-low | Both Read | 24 | 22 | 22 | 0 | 0 | 18 | 16 | 2 | 0 | 0 |
+| year | attn-reverse | paired-low | Both Paired search | 60 | 31 | 31 | 1 | 1 | 14 | 11 | 3 | 0 | 0 |
+| year | attn-reverse | attn-one | Both Search | 120 | 75 | 75 | 2 | 2 | 45 | 34 | 11 | 0 | 0 |
+| year | attn-reverse | attn-one | Both Read | 24 | 22 | 22 | 0 | 0 | 18 | 16 | 2 | 0 | 0 |
+| year | attn-reverse | attn-one | Both Paired search | 60 | 32 | 31 | 1 | 2 | 14 | 11 | 3 | 0 | 0 |
+| year | attn-reverse | attn-double | Both Search | 120 | 76 | 75 | 4 | 5 | 45 | 34 | 11 | 0 | 0 |
+| year | attn-reverse | attn-double | Both Read | 24 | 23 | 22 | 0 | 1 | 18 | 16 | 2 | 0 | 1 |
+| year | attn-reverse | attn-double | Both Paired search | 60 | 34 | 31 | 2 | 5 | 14 | 11 | 3 | 0 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | attn-one | Database then web | 96 | 0 | 78 | 78 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | attn-one | Database | 48 | 0 | 34 | 34 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | attn-one | Web | 48 | 29 | 20 | 7 | 16 | 15 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | attn-one | Read | 48 | 36 | 43 | 10 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+| direct | attn-double | Database then web | 96 | 0 | 78 | 78 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | attn-double | Database | 48 | 0 | 37 | 37 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | attn-double | Web | 48 | 29 | 20 | 7 | 16 | 15 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | attn-double | Read | 48 | 36 | 43 | 10 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+| direct | attn-reverse | Database then web | 96 | 0 | 82 | 82 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | attn-reverse | Database | 48 | 0 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | attn-reverse | Web | 48 | 29 | 21 | 7 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | attn-reverse | Read | 48 | 36 | 43 | 10 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+| direct | attn-quiet | Database then web | 96 | 0 | 81 | 81 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | attn-quiet | Database | 48 | 0 | 30 | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | attn-quiet | Web | 48 | 29 | 20 | 7 | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 0 |
+| direct | attn-quiet | Read | 48 | 36 | 43 | 10 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+| year | attn-one | Database then web | 96 | 0 | 84 | 84 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-one | Database | 48 | 0 | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-one | Web | 96 | 57 | 44 | 16 | 29 | 28 | 1 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-one | Read | 48 | 34 | 45 | 12 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| year | attn-double | Database then web | 96 | 0 | 81 | 81 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-double | Database | 48 | 0 | 45 | 45 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-double | Web | 96 | 57 | 44 | 16 | 29 | 28 | 1 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-double | Read | 48 | 34 | 46 | 13 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| year | attn-reverse | Database then web | 96 | 0 | 84 | 84 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-reverse | Database | 48 | 0 | 35 | 35 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-reverse | Web | 96 | 57 | 44 | 16 | 29 | 28 | 1 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-reverse | Read | 48 | 34 | 45 | 12 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+
+The table below counts individual tool decisions against paired-low. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | paired-low | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | attn-one | Database then web | 96 | 81 | 78 | 0 | 3 | 0 | 1 | 0 | 0 | 0 | 2 | 0 |
+| direct | attn-one | Database | 48 | 31 | 34 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | attn-one | Web | 48 | 21 | 20 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | attn-one | Read | 48 | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | attn-double | Database then web | 96 | 81 | 78 | 0 | 3 | 0 | 2 | 0 | 0 | 0 | 1 | 0 |
+| direct | attn-double | Database | 48 | 31 | 37 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | attn-double | Web | 48 | 21 | 20 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | attn-double | Read | 48 | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | attn-reverse | Database then web | 96 | 81 | 82 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | attn-reverse | Database | 48 | 31 | 30 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | attn-reverse | Web | 48 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | attn-reverse | Read | 48 | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | attn-quiet | Database then web | 96 | 81 | 81 | 4 | 4 | 0 | 1 | 0 | 0 | 0 | 3 | 0 |
+| direct | attn-quiet | Database | 48 | 31 | 30 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | attn-quiet | Web | 48 | 21 | 20 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| direct | attn-quiet | Read | 48 | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-one | Database then web | 96 | 84 | 84 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-one | Database | 48 | 37 | 40 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-one | Web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-one | Read | 48 | 45 | 45 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-double | Database then web | 96 | 84 | 81 | 1 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-double | Database | 48 | 37 | 45 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-double | Web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-double | Read | 48 | 45 | 46 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-reverse | Database then web | 96 | 84 | 84 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| year | attn-reverse | Database | 48 | 37 | 35 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| year | attn-reverse | Web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-reverse | Read | 48 | 45 | 45 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | attn-one | intact | All searches | All | 119 | 16 | 23 | 1 | 0 | 4.76837e-07 |
+| direct | attn-one | intact | All searches | Teacher | 25 | 3 | 12 | 2 | 10 | 0.00402832 |
+| direct | attn-one | intact | All readings | All | 10 | 3 | 10 | 3 | 11 | 0.0922852 |
+| direct | attn-one | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | attn-one | paired-low | All searches | All | 3 | 4 | 3 | 4 | 17 | 1 |
+| direct | attn-one | paired-low | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-one | paired-low | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-one | paired-low | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-one | attn-double | All searches | All | 2 | 5 | 2 | 5 | 17 | 0.453125 |
+| direct | attn-one | attn-double | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-one | attn-double | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-one | attn-double | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-one | attn-reverse | All searches | All | 4 | 5 | 4 | 5 | 15 | 1 |
+| direct | attn-one | attn-reverse | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-one | attn-reverse | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-one | attn-reverse | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-one | attn-quiet | All searches | All | 8 | 7 | 7 | 6 | 11 | 1 |
+| direct | attn-one | attn-quiet | All searches | Teacher | 2 | 1 | 2 | 1 | 21 | 1 |
+| direct | attn-one | attn-quiet | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-one | attn-quiet | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-double | intact | All searches | All | 122 | 16 | 23 | 1 | 0 | 4.76837e-07 |
+| direct | attn-double | intact | All searches | Teacher | 25 | 3 | 12 | 2 | 10 | 0.00402832 |
+| direct | attn-double | intact | All readings | All | 10 | 3 | 10 | 3 | 11 | 0.0922852 |
+| direct | attn-double | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | attn-double | paired-low | All searches | All | 7 | 5 | 7 | 5 | 12 | 0.774414 |
+| direct | attn-double | paired-low | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-double | paired-low | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-double | paired-low | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-double | attn-one | All searches | All | 5 | 2 | 5 | 2 | 17 | 0.453125 |
+| direct | attn-double | attn-one | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-double | attn-one | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-double | attn-one | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-double | attn-reverse | All searches | All | 8 | 6 | 8 | 6 | 10 | 0.790527 |
+| direct | attn-double | attn-reverse | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-double | attn-reverse | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-double | attn-reverse | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-double | attn-quiet | All searches | All | 12 | 8 | 8 | 5 | 11 | 0.531006 |
+| direct | attn-double | attn-quiet | All searches | Teacher | 2 | 1 | 2 | 1 | 21 | 1 |
+| direct | attn-double | attn-quiet | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-double | attn-quiet | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-reverse | intact | All searches | All | 119 | 15 | 23 | 1 | 0 | 2.38419e-07 |
+| direct | attn-reverse | intact | All searches | Teacher | 25 | 3 | 12 | 2 | 10 | 0.00402832 |
+| direct | attn-reverse | intact | All readings | All | 10 | 3 | 10 | 3 | 11 | 0.0922852 |
+| direct | attn-reverse | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | attn-reverse | paired-low | All searches | All | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | attn-reverse | paired-low | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-reverse | paired-low | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-reverse | paired-low | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-reverse | attn-one | All searches | All | 5 | 4 | 5 | 4 | 15 | 1 |
+| direct | attn-reverse | attn-one | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-reverse | attn-one | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-reverse | attn-one | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-reverse | attn-double | All searches | All | 6 | 8 | 6 | 8 | 10 | 0.790527 |
+| direct | attn-reverse | attn-double | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-reverse | attn-double | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-reverse | attn-double | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-reverse | attn-quiet | All searches | All | 5 | 3 | 4 | 2 | 18 | 0.6875 |
+| direct | attn-reverse | attn-quiet | All searches | Teacher | 2 | 1 | 2 | 1 | 21 | 1 |
+| direct | attn-reverse | attn-quiet | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-reverse | attn-quiet | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-quiet | intact | All searches | All | 118 | 16 | 23 | 1 | 0 | 2.38419e-07 |
+| direct | attn-quiet | intact | All searches | Teacher | 24 | 3 | 11 | 2 | 11 | 0.00634766 |
+| direct | attn-quiet | intact | All readings | All | 10 | 3 | 10 | 3 | 11 | 0.0922852 |
+| direct | attn-quiet | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | attn-quiet | paired-low | All searches | All | 4 | 6 | 3 | 5 | 16 | 0.726562 |
+| direct | attn-quiet | paired-low | All searches | Teacher | 1 | 2 | 1 | 2 | 21 | 1 |
+| direct | attn-quiet | paired-low | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-quiet | paired-low | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-quiet | attn-one | All searches | All | 7 | 8 | 6 | 7 | 11 | 1 |
+| direct | attn-quiet | attn-one | All searches | Teacher | 1 | 2 | 1 | 2 | 21 | 1 |
+| direct | attn-quiet | attn-one | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-quiet | attn-one | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-quiet | attn-double | All searches | All | 8 | 12 | 5 | 8 | 11 | 0.531006 |
+| direct | attn-quiet | attn-double | All searches | Teacher | 1 | 2 | 1 | 2 | 21 | 1 |
+| direct | attn-quiet | attn-double | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-quiet | attn-double | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-quiet | attn-reverse | All searches | All | 3 | 5 | 2 | 4 | 18 | 0.6875 |
+| direct | attn-quiet | attn-reverse | All searches | Teacher | 1 | 2 | 1 | 2 | 21 | 1 |
+| direct | attn-quiet | attn-reverse | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | attn-quiet | attn-reverse | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| year | attn-one | intact | Both Search | All | 65 | 14 | 12 | 0 | 0 | 0.000488281 |
+| year | attn-one | intact | Both Search | Teacher | 25 | 6 | 8 | 0 | 4 | 0.0078125 |
+| year | attn-one | intact | Both Read | All | 11 | 0 | 11 | 0 | 1 | 0.000976562 |
+| year | attn-one | intact | Both Read | Teacher | 5 | 0 | 5 | 0 | 7 | 0.0625 |
+| year | attn-one | paired-low | Both Search | All | 1 | 1 | 1 | 1 | 10 | 1 |
+| year | attn-one | paired-low | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-one | paired-low | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-one | paired-low | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-one | attn-double | Both Search | All | 2 | 3 | 2 | 3 | 7 | 1 |
+| year | attn-one | attn-double | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-one | attn-double | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | attn-one | attn-double | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | attn-one | attn-reverse | Both Search | All | 2 | 2 | 2 | 2 | 8 | 1 |
+| year | attn-one | attn-reverse | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-one | attn-reverse | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-one | attn-reverse | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-double | intact | Both Search | All | 66 | 14 | 12 | 0 | 0 | 0.000488281 |
+| year | attn-double | intact | Both Search | Teacher | 25 | 6 | 8 | 0 | 4 | 0.0078125 |
+| year | attn-double | intact | Both Read | All | 12 | 0 | 12 | 0 | 0 | 0.000488281 |
+| year | attn-double | intact | Both Read | Teacher | 6 | 0 | 6 | 0 | 6 | 0.03125 |
+| year | attn-double | paired-low | Both Search | All | 4 | 3 | 3 | 2 | 7 | 1 |
+| year | attn-double | paired-low | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-double | paired-low | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | attn-double | paired-low | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | attn-double | attn-one | Both Search | All | 3 | 2 | 3 | 2 | 7 | 1 |
+| year | attn-double | attn-one | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-double | attn-one | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | attn-double | attn-one | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | attn-double | attn-reverse | Both Search | All | 5 | 4 | 3 | 2 | 7 | 1 |
+| year | attn-double | attn-reverse | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-double | attn-reverse | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | attn-double | attn-reverse | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | attn-reverse | intact | Both Search | All | 65 | 14 | 12 | 0 | 0 | 0.000488281 |
+| year | attn-reverse | intact | Both Search | Teacher | 25 | 6 | 8 | 0 | 4 | 0.0078125 |
+| year | attn-reverse | intact | Both Read | All | 11 | 0 | 11 | 0 | 1 | 0.000976562 |
+| year | attn-reverse | intact | Both Read | Teacher | 5 | 0 | 5 | 0 | 7 | 0.0625 |
+| year | attn-reverse | paired-low | Both Search | All | 1 | 1 | 1 | 1 | 10 | 1 |
+| year | attn-reverse | paired-low | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-reverse | paired-low | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-reverse | paired-low | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-reverse | attn-one | Both Search | All | 2 | 2 | 2 | 2 | 8 | 1 |
+| year | attn-reverse | attn-one | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-reverse | attn-one | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-reverse | attn-one | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-reverse | attn-double | Both Search | All | 4 | 5 | 2 | 3 | 7 | 1 |
+| year | attn-reverse | attn-double | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-reverse | attn-double | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | attn-reverse | attn-double | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | attn-one | 20.26 | 3,460.59 |
+| direct | attn-double | 20.00 | 3,460.59 |
+| direct | attn-reverse | 20.28 | 3,460.59 |
+| direct | attn-quiet | 20.58 | 3,460.59 |
+| year | attn-one | 25.45 | 3,460.59 |
+| year | attn-double | 24.93 | 3,460.59 |
+| year | attn-reverse | 25.51 | 3,460.59 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is paired-low. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | attn-one | facts | 144 | 143 | 142 | 0 | 1 | 0 | 1 | 60 | 60 | 0 |
+| direct | attn-one | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+| direct | attn-double | facts | 144 | 143 | 141 | 0 | 2 | 0 | 2 | 60 | 60 | 0 |
+| direct | attn-double | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+| direct | attn-reverse | facts | 144 | 143 | 143 | 0 | 0 | 0 | 0 | 60 | 60 | 0 |
+| direct | attn-reverse | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+| direct | attn-quiet | facts | 144 | 143 | 143 | 1 | 1 | 1 | 1 | 60 | 59 | 1 |
+| direct | attn-quiet | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+| year | attn-one | facts | 144 | 137 | 136 | 0 | 1 | 0 | 1 | 114 | 109 | 5 |
+| year | attn-one | web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 65 | 40 | 25 |
+| year | attn-double | facts | 144 | 137 | 133 | 0 | 4 | 0 | 4 | 114 | 108 | 6 |
+| year | attn-double | web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 65 | 40 | 25 |
+| year | attn-reverse | facts | 144 | 137 | 138 | 1 | 0 | 1 | 0 | 114 | 109 | 5 |
+| year | attn-reverse | web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 65 | 40 | 25 |
 
 ### Can a protected arithmetic update survive export?
 

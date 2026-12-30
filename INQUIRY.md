@@ -4,6 +4,8 @@ Protecting the directions used for tool calls preserved 127 of 128 successful se
 
 [On a different year of evidence](INQUIRY.md#did-protection-carry-over-to-a-different-year), the protected 1.62 GB student retained all 68 searches it had previously solved under both wordings. The shuffled edit kept 61. At 1.38 GB the corresponding counts were 13 and eight out of 15. Both sizes still missed decisions the teacher made.
 
+[Writing the two-layer correction into the existing adapter](INQUIRY.md#can-the-student-correct-itself-without-a-second-prompt) fixed ten of the 24 targeted errors with no increase in deployment size. Both methods of fitting the correction into four slots scored 382 of 432. Both lost prior successes.
+
 [Swapping the combined update from layers 22 and 23](INQUIRY.md#could-swapping-the-activation-change-a-decision) repaired eight of 24 earthquake cases using a second prompt. The [standalone attention edits](INQUIRY.md#did-the-repair-survive-in-the-weights) repaired none. With [the same 768-token limit](INQUIRY.md#what-happened-when-both-models-could-deliberate), the 120B teacher got 432 of 432 answers right and the student got 160. The student did better with short replies, scoring 375.
 
 [Changing two rows of weights](INQUIRY.md#what-did-the-two-row-edit-learn) raised correct comparisons from zero to eight of twelve new records. Changing the subject exposed a failure at equality. With the same earthquake data, the original model solved 19 of 24 records using “less than” and none using “below”.
@@ -8861,6 +8863,25 @@ Of the first twelve records, eight satisfied the teacher and student selection r
 Doubling the edit recovered two earthquake decisions using “less than” at equality and one using “below” above the threshold. It broke two previously correct wave decisions. The small net gain misses the intended repair. The layer 7 control lost nineteen successes despite a small measured contribution at that layer. A small contribution to this score gives no assurance that the weights can safely change.
 
 Reloading the original adapter reproduced all 432 replies exactly. The original has 2,785,542,144 parameters across 1,621,321,088 bytes. Each adapter update adds 7,168 parameters and 14,464 bytes. The reported buffers come from the inference server and exclude other process memory. Seconds cover one batched generation pass. We have no evidence of a speedup or a smaller deployment here. See [the complete answer comparisons](reports/cognition.md#what-did-the-short-replies-miss).
+
+### Can the student correct itself without a second prompt?
+
+**Yes, on part of this specific problem.** The earlier attention-only edit fixed none of the 24 targeted decisions. This time we measured the net change across two layers and wrote the average correction through the last feed-forward projection in layer 23. An input-dependent coefficient scales it on every token. The [fitting procedure](ACTIVATIONS.md#can-the-two-layer-correction-fit-inside-the-existing-adapter) used eight examples on which the deliberating teacher answered both questions correctly. The direction still comes from the student.
+
+| File | Fixed /24 | Correct /432 | Gained | Lost | All nine earthquake replies /24 | Deployment bytes |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 0 | 375 | 0 | 0 | 0 | 1,621,321,088 |
+| Repacked with no change | 0 | 375 | 0 | 0 | 0 | 1,621,407,104 |
+| Added correction | 11 | 382 | 13 | 6 | 9 | 1,621,407,104 |
+| Sign reversed | 0 | 367 | 2 | 10 | 0 | 1,621,407,104 |
+| Four directions by activation energy | 10 | 382 | 13 | 6 | 8 | 1,621,321,088 |
+| Four directions by weight SVD | 10 | 382 | 12 | 5 | 8 | 1,621,321,088 |
+
+The [two same-size files](reports/cognition.md#can-a-two-layer-change-fit-at-the-original-size) fixed seven of the eight selected cases and three of twelve cases in the internal check. On the 216 check replies, each gained five and lost four. Each solved two questions the other missed across the full set. The small difference in the fitting errors gives no clear reason to prefer one method. Repacking without the correction and restoring the original file both reproduced all 432 replies exactly.
+
+The question is whether this fixes an underlying comparison or compensates for a particular wording. The fitted examples and internal check already informed the diagnosis. Both compact files still missed 50 answers from the deliberating teacher on these records.
+
+On the [earlier attention edits](reports/cognition.md#does-the-attention-edit-retain-autonomous-searches), doubling the correction raised independent searches from 133 to 135 out of 192. Seven became correct and five failed. The deliberating teacher solved all five lost cases. All four edits preserved the same 43 of 48 supplied readings.
 
 ### Did protection repeat at 1.38 GB?
 

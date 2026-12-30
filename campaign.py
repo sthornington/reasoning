@@ -73,6 +73,8 @@ def sequence_jobs():
     import rule_vote_gpu
     import rule_vote_keys
     import rule_vote_rank
+    import rule_vote_span
+    import rule_vote_span_inputs
     import rule_vote_swap
     import rule_vote_unseen
     import rule_width_mix
@@ -382,15 +384,29 @@ def sequence_jobs():
                             yield from rule_vote_swap.jobs()
                             yield rule_vote_keys.job()
                             yield rule_vote_rank.job()
+                            yield rule_vote_span_inputs.job()
+                            yield rule_vote_span.job()
                             complete_answers = tuple(rule_vote_finish.jobs())
                             yield from (j for j in complete_answers if j.key.endswith("-direct"))
                             yield from (j for j in complete_answers if j.key == "vote-finish-teacher")
                             yield from rule_vote_finish.attention_jobs()
+                            yield from rule_vote_finish.attention_jobs(rule_vote_span)
                             yield from (j for j in complete_answers if j.key == "vote-finish-parent-deliberating")
                             for panel in ("direct", "year"):
                                 for arm in (*rule_vote_rank.ARMS, rule_vote_rank.reset):
                                     yield rule_anchor_trial.job(arm, panel)
-                            yield from rule_vote_unseen.jobs()
+                            independent_votes = tuple(rule_vote_unseen.jobs())
+                            yield from (j for j in independent_votes if j.key == "vote-independent-parent")
+                            yield from (j for j in independent_votes if j.key.startswith("vote-independent-span-"))
+                            for arm in (*rule_vote_span.ARMS, rule_vote_span.reset):
+                                yield rule_anchor_trial.job(arm, "direct")
+                            yield from (j for j in independent_votes if j.key.startswith("vote-independent-attn-"))
+                            yield from (j for j in independent_votes if j.key == "vote-independent-teacher")
+                            for arm in (*rule_vote_span.ARMS, rule_vote_span.reset):
+                                yield rule_anchor_trial.job(arm, "year")
+                            for panel in ("fresh", "locked"):
+                                for arm in rule_vote_span.ARMS:
+                                    yield rule_anchor_trial.job(arm, panel)
                             # Check the registered arithmetic edits under new evidence
                             # and on unaided problems before moving to more refits.
                             for study in replication:
@@ -683,6 +699,39 @@ def replicate_lookups(tasks):
         yield task
         for key in moves.get(task.key, ()):
             yield lookup[key]
+
+
+def prioritize_span_references(tasks):
+    """Keep the unedited parent and its comparison chain ahead of these two panels."""
+    import rule_anchor_trial as trial
+
+    anchor = trial.marker(trial.span.reset, "year")
+    by_marker = {job.marker: job for job in tasks}
+    if anchor not in by_marker:
+        yield from tasks
+        return
+    moved = {}
+    def visit(marker):
+        if marker in moved:
+            return
+        job = by_marker[marker]
+        for dep in job.requires:
+            if dep in by_marker and by_marker[dep].key.startswith("rule-anchor-") and dep.stem.endswith(("-fresh", "-locked")):
+                visit(dep)
+        moved[marker] = job
+
+    for panel in ("fresh", "locked"):
+        visit(trial.marker(trial.span.PARENT, panel))
+    # Keep already early prerequisite jobs at their original positions.
+    reached = False
+    for job in tasks:
+        if not reached:
+            moved.pop(job.marker, None)
+        if job.marker not in moved:
+            yield job
+        if job.marker == anchor:
+            reached = True
+            yield from moved.values()
 
 
 def prioritize_stopping_checks(tasks):
@@ -4489,6 +4538,7 @@ def plan():
                 fixed.extend(decision_checks(seed, early=False))
     fixed.extend(extended_plan())
     fixed = list(prioritize_stopping_checks(list(replicate_lookups(fixed))))
+    fixed = list(prioritize_span_references(fixed))
     if index < 2:
         target = f"screen-narrow_{SEEDS[index]}_5120_energy_keys"
         offset = next(i + 1 for i, job in enumerate(fixed) if job.key == target)

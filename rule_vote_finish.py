@@ -8,6 +8,7 @@ from time import monotonic
 import rule_station as station
 import rule_vote_gpu as probe
 import rule_vote_rank as rank
+import rule_vote_span as span
 from binding_portable import checksum
 from followups import row
 from inquiry import write
@@ -19,7 +20,9 @@ e, t = station.e, station.t
 ROOT = cross.ROOT / "finish"
 TEACHER = "teacher"
 MODES = ("direct", "deliberating")
-ROLES = (TEACHER, *r.ARMS, *rank.ARMS, rank.reset)
+STUDIES = {a: m for m in (rank, span) for a in (*m.ARMS, m.reset)}
+RESETS = (rank.reset, span.reset)
+ROLES = (TEACHER, *r.ARMS, *STUDIES)
 BUDGET = {"direct": 24, "deliberating": 768}
 
 
@@ -56,14 +59,14 @@ def jobs():
             )
 
 
-def attention_jobs():
+def attention_jobs(study=rank):
     from campaign import Work
 
     command = t.job(rank.PARENT, "direct").command[:-3]
-    for arm in (*rank.ARMS, rank.reset):
-        deps = [rank.PASS, marker("parent", "direct")]
-        if arm == rank.reset:
-            deps.extend(marker(a, "direct") for a in rank.ARMS)
+    for arm in (*study.ARMS, study.reset):
+        deps = [rank.PASS if study == rank else study.DONE, marker("parent", "direct")]
+        if arm == study.reset:
+            deps.extend(marker(a, "direct") for a in study.ARMS)
         yield Work(
             "vote-check-" + arm,
             marker(arm, "direct"),
@@ -154,10 +157,10 @@ def config(arm, mode):
         raise ValueError("Wrong prompts")
     if arm == TEACHER:
         return {**cfg, "model": e.rev.fingerprint(TEACHER), "batch": 24}
-    variant = arm in (*rank.ARMS, rank.reset)
+    variant = arm in STUDIES
     ref = read(probe.marker("parent" if variant else arm))["config"]
-    if arm in rank.ARMS:
-        fit = rank.records()["files"][arm]
+    if variant and arm not in RESETS:
+        fit = STUDIES[arm].records()["files"][arm]
         if fit["model"] != ref["model"]:
             raise ValueError("Wrong base")
         ref = {**ref, "adapter": fit["sha256"]}
@@ -182,7 +185,7 @@ def checked(arm, mode, path=None):
         raise ValueError("Changed participant")
     if arm != TEACHER:
         station.validate_buffers(data["buffers"])
-    if arm == rank.reset and data["replies"] != checked("parent", mode)[1]["replies"]:
+    if arm in RESETS and data["replies"] != checked("parent", mode)[1]["replies"]:
         raise ValueError("Changed original replies")
     return summary(data, mode), data
 
@@ -245,10 +248,10 @@ def run(arm, mode=None):
 
 def student(cfg, dest, samples):
     arm, mode = cfg["arm"], cfg["mode"]
-    if arm in rank.ARMS:
-        model, adapter = rank.model(arm), rank.path(arm)
+    if arm in STUDIES and arm not in RESETS:
+        model, adapter = STUDIES[arm].model(arm), STUDIES[arm].path(arm)
     else:
-        model, adapter = probe.model("parent" if arm == rank.reset else arm), v.ADAPTER
+        model, adapter = probe.model("parent" if arm in RESETS else arm), v.ADAPTER
 
     def verify():
         if checksum(model) != cfg["model"] or checksum(adapter) != cfg["adapter"]:

@@ -15,7 +15,7 @@ ROOT = rank.ROOT / "independent"
 SUBJECTS = (*cross.SUBJECTS, "maximum wind speed")
 OPS = (*cross.QUESTIONS, "strictly under")
 N = 24
-ARMS = ("parent", *rank.ARMS, rank.reset)
+ARMS = ("parent", *fin.STUDIES)
 PIN = "e6e56856809824b407329df682324114400f24d850b1376124efd66f97ae88a7"
 
 
@@ -107,10 +107,14 @@ def jobs():
         deps = (
             [rank.DONE]
             if arm == "parent"
-            else [rank.PASS, marker("parent"), fin.marker(arm, "direct")]
+            else [
+                rank.PASS if fin.STUDIES[arm] == rank else fin.span.DONE,
+                marker("parent"),
+                fin.marker(arm, "direct"),
+            ]
         )
-        if arm == rank.reset:
-            deps.extend(marker(a) for a in rank.ARMS)
+        if arm in fin.RESETS:
+            deps.extend(marker(a) for a in fin.STUDIES[arm].ARMS)
         yield Work(
             "vote-independent-" + arm,
             marker(arm),
@@ -167,7 +171,7 @@ def checked(arm, mode="direct", path=None):
         raise ValueError("Changed transfer trial")
     if arm != "teacher":
         fin.station.validate_buffers(data["buffers"])
-    if arm == rank.reset:
+    if arm in fin.RESETS:
         checked("parent")
         if data["replies"] != read(marker("parent"))["data"]["replies"]:
             raise ValueError("Original responses failed to repeat")
