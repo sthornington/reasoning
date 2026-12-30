@@ -34938,7 +34938,113 @@ These comparisons use the student answer window without the tool adapter. The st
 
 The [registered comparison](ACTIVATIONS.md#does-the-reasoning-gain-repeat-on-new-questions) uses 224 new questions and 24 games. Both answers in a pair must be correct. Unaided excludes evidence. A game requires two legal tests and a strictly correct final answer. Each model gets 768 tokens per reply. The 120B teacher ends its own deliberation. Students reserve room for a final answer and use no adapter.
 
-The draws and weight identities are frozen. No teacher score is available yet.
+| Model | Unaided /96 | Arithmetic | Order | Grid | Logic | Riddle | Rule | Evidence /16 | Games /24 | Seconds | Buffers MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | 80 | 16 | 15 | 16 | 16 | 13 | 4 | 16 | 24 | 1108.0 | — |
+
+Elapsed time covers batched generation. Buffers are the student's reported server allocations. Draws A and B each have half the cases. Missed counts teacher successes absent from the student. Lost shared counts losses among the original parent's teacher successes. Gains and losses compare against uniform compression. Recovered counts original parent successes lost during compression and restored by the edit.
+
+| Model | Domain | A | B | Missed | Lost shared | Gained | Lost | Recovered |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| teacher | unaided | 40 | 40 | — | — | — | — | — |
+| teacher | balance | 8 | 8 | — | — | — | — | — |
+| teacher | order | 8 | 7 | — | — | — | — | — |
+| teacher | grid | 8 | 8 | — | — | — | — | — |
+| teacher | logic | 8 | 8 | — | — | — | — | — |
+| teacher | riddle | 6 | 7 | — | — | — | — | — |
+| teacher | rule | 2 | 2 | — | — | — | — | — |
+| teacher | evidence | 8 | 8 | — | — | — | — | — |
+| teacher | games | 12 | 12 | — | — | — | — | — |
+
+### How much error reaches later layers on the CPU?
+
+The CPU screen uses 16 calculation histories and eight tool histories. Work changes compare eight pairs of calculations. Tool changes compare four fixed pairs of histories. We [traced each deployed file](ACTIVATIONS.md#does-the-correction-still-work-on-the-compressed-input). The tool adapter is off. At each layer we compare the incoming residual, the feed-forward branch and the outgoing residual with the organized parent. Incoming plus Branch plus Interaction equals Outgoing. These squared errors share the energy of the parent output as denominator. Interaction is twice the inner product of the two errors divided by that same energy. Negative values mean partial cancellation.
+
+Branch relative uses the energy of the parent branch alone as denominator. These five columns average the 26 layer ratios equally. After final normalization we measure relative squared error, cosine similarity and length relative to the parent, flattening the group into one vector. Each change row uses differences within pairs. Same counts matching top tokens on complete histories, including mistakes.
+
+| File | Group | Incoming | Branch | Interaction | Outgoing | Branch relative | Final error | Cosine | Relative length | Same |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| uniform | End of work | 0.025632 | 0.013120 | -0.009875 | 0.028876 | 0.063323 | 0.046101 | 0.977079 | 1.005093 | 14/16 |
+| uniform | Tool history | 0.036254 | 0.019797 | -0.015863 | 0.040188 | 0.075868 | 0.057445 | 0.971178 | 0.996310 | 6/8 |
+| uniform | Work change | 0.093962 | 0.044138 | -0.029457 | 0.108643 | 0.185571 | 0.280563 | 0.863098 | 1.022792 | — |
+| uniform | Tool change | 0.373502 | 0.290247 | -0.171751 | 0.491997 | 0.541235 | 0.243525 | 0.870421 | 0.836392 | — |
+| restored-ffn | End of work | 0.014410 | 0.006299 | -0.005529 | 0.015179 | 0.030643 | 0.021941 | 0.989035 | 1.000490 | 15/16 |
+| restored-ffn | Tool history | 0.017352 | 0.007413 | -0.007152 | 0.017613 | 0.030007 | 0.028690 | 0.985606 | 0.996048 | 6/8 |
+| restored-ffn | Work change | 0.071954 | 0.032266 | -0.023360 | 0.080859 | 0.134500 | 0.189723 | 0.904188 | 0.989507 | — |
+| restored-ffn | Tool change | 0.329729 | 0.261174 | -0.154507 | 0.436396 | 0.475442 | 0.184034 | 0.909057 | 0.806982 | — |
+| matched-ffn | End of work | 0.026861 | 0.013965 | -0.010581 | 0.030245 | 0.067367 | 0.048378 | 0.975878 | 1.002649 | 14/16 |
+| matched-ffn | Tool history | 0.036712 | 0.019906 | -0.015968 | 0.040650 | 0.076289 | 0.061345 | 0.969287 | 0.998650 | 8/8 |
+| matched-ffn | Work change | 0.090696 | 0.044195 | -0.030098 | 0.104793 | 0.185321 | 0.272866 | 0.866229 | 1.018607 | — |
+| matched-ffn | Tool change | 0.401750 | 0.307499 | -0.185497 | 0.523752 | 0.571933 | 0.246149 | 0.870035 | 0.814273 | — |
+| parent-repeat | End of work | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 1.000000 | 1.000000 | 16/16 |
+| parent-repeat | Tool history | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 1.000000 | 1.000000 | 8/8 |
+| parent-repeat | Work change | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 1.000000 | 1.000000 | — |
+| parent-repeat | Tool change | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 1.000000 | 1.000000 | — |
+
+Each calculation pair gets one vote here. We compare squared error in the final response to the changed premise. A win means a closer match to the parent on that pair. The median divides each error by the energy of the corresponding parent response before taking the middle value.
+
+| File | Compared with | Closer | Tied | Farther | Median relative error |
+|---|---|---:|---:|---:|---:|
+| restored-ffn | uniform | 7 | 0 | 1 | 0.190995 |
+| restored-ffn | matched-ffn | 8 | 0 | 0 | 0.190995 |
+
+Outgoing error by layer for the change in the calculation after changing a premise.
+
+| Layer | uniform | restored-ffn | matched-ffn | parent-repeat |
+|---|---:|---:|---:|---:|
+| 0 | 0.014591 | 0.013190 | 0.015158 | 0.000000 |
+| 1 | 0.014084 | 0.011386 | 0.014500 | 0.000000 |
+| 2 | 0.019610 | 0.014606 | 0.020110 | 0.000000 |
+| 3 | 0.022283 | 0.016820 | 0.023480 | 0.000000 |
+| 4 | 0.027572 | 0.021529 | 0.030541 | 0.000000 |
+| 5 | 0.033765 | 0.026043 | 0.037101 | 0.000000 |
+| 6 | 0.041795 | 0.029856 | 0.047292 | 0.000000 |
+| 7 | 0.054595 | 0.038268 | 0.061581 | 0.000000 |
+| 8 | 0.063548 | 0.044407 | 0.070664 | 0.000000 |
+| 9 | 0.079196 | 0.056093 | 0.086319 | 0.000000 |
+| 10 | 0.081662 | 0.055878 | 0.086908 | 0.000000 |
+| 11 | 0.091240 | 0.065386 | 0.090437 | 0.000000 |
+| 12 | 0.098087 | 0.070789 | 0.100958 | 0.000000 |
+| 13 | 0.125598 | 0.095375 | 0.123132 | 0.000000 |
+| 14 | 0.135265 | 0.111156 | 0.127708 | 0.000000 |
+| 15 | 0.132284 | 0.108561 | 0.122694 | 0.000000 |
+| 16 | 0.159487 | 0.131120 | 0.143176 | 0.000000 |
+| 17 | 0.179373 | 0.151007 | 0.156494 | 0.000000 |
+| 18 | 0.184013 | 0.149634 | 0.165747 | 0.000000 |
+| 19 | 0.169153 | 0.132703 | 0.149885 | 0.000000 |
+| 20 | 0.099393 | 0.072719 | 0.090071 | 0.000000 |
+| 21 | 0.123180 | 0.082827 | 0.110159 | 0.000000 |
+| 22 | 0.162984 | 0.118830 | 0.165380 | 0.000000 |
+| 23 | 0.189652 | 0.130951 | 0.186145 | 0.000000 |
+| 24 | 0.238661 | 0.159808 | 0.225183 | 0.000000 |
+| 25 | 0.283655 | 0.193404 | 0.273796 | 0.000000 |
+
+### What changes when the parent supplies the layer input?
+
+We replayed each of the 26 feed-forward branches separately in floating point with dequantized weights. On the same CPU histories we supplied either the parent’s incoming state or the state that reached the layer in the compressed model. Only the input changes between these two passes. The parent branch with its own input is the reference.
+
+Fixed measures squared error with parent inputs. Shift measures the additional displacement caused by substituting the actual input. Their sum plus twice their inner product gives the combined squared error. All four share the energy of the reference as denominator. Replay gap measures the squared difference between the floating-point replay on actual inputs and the native branch, divided by native branch energy. Each column averages the 26 layer ratios. This intervention stops at the layer output.
+
+The last column counts layers where Shift is larger than Fixed. Layers are linked parts of one network. They do not constitute independent trials. Large replay gaps make the tool changes especially uncertain.
+
+| File | Group | Fixed | Shift | Interaction | Combined | Replay gap | Shift larger /26 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| organized | End of work | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000389 | 0 |
+| organized | Tool history | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000375 | 0 |
+| organized | Work change | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.004925 | 0 |
+| organized | Tool change | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.067493 | 0 |
+| uniform | End of work | 0.018986 | 0.043868 | -0.000264 | 0.062590 | 0.000386 | 23 |
+| uniform | Tool history | 0.020116 | 0.055675 | -0.000725 | 0.075066 | 0.000368 | 26 |
+| uniform | Work change | 0.025868 | 0.154386 | -0.003193 | 0.177060 | 0.005171 | 25 |
+| uniform | Tool change | 0.024544 | 0.425081 | -0.008933 | 0.440692 | 0.072257 | 26 |
+| restored-ffn | End of work | 0.004718 | 0.025344 | -0.000170 | 0.029892 | 0.000390 | 26 |
+| restored-ffn | Tool history | 0.000515 | 0.028943 | -0.000169 | 0.029289 | 0.000376 | 26 |
+| restored-ffn | Work change | 0.015244 | 0.112394 | -0.002249 | 0.125389 | 0.005201 | 26 |
+| restored-ffn | Tool change | 0.005410 | 0.374873 | -0.003882 | 0.376401 | 0.070383 | 26 |
+| matched-ffn | End of work | 0.021104 | 0.046056 | -0.000515 | 0.066645 | 0.000386 | 23 |
+| matched-ffn | Tool history | 0.021016 | 0.055616 | -0.001114 | 0.075518 | 0.000372 | 26 |
+| matched-ffn | Work change | 0.028476 | 0.151015 | -0.003289 | 0.176202 | 0.005029 | 25 |
+| matched-ffn | Tool change | 0.026335 | 0.460750 | -0.010276 | 0.476809 | 0.075649 | 26 |
 
 ### Did the tied rows improve independent decisions?
 

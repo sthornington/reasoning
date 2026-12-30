@@ -4780,3 +4780,33 @@ We saw a four-pair net gain in unaided reasoning after correcting the compressed
 Freeze the seeds, question and game digests, tokenizer outputs, file identities and evaluation order locally. Run the 120B teacher, the organized student, uniform compression, the corrected feed-forward layers and an equal-scale matched edit in that order. Reload uniform compression and require identical answers, game actions, generation lengths and termination states. Each response has 768 tokens. The teacher chooses when to conclude. The students reserve a final answer window under the existing policy. Leave the tool adapter off.
 
 Report both draws separately and together. Require correction to beat uniform compression and the matched control on unaided pairs in both draws to call its advantage repeatable here. Count every teacher success missed, especially successes shared with the parent. Evaluate evidence, interactive play and each unaided domain separately. Losing any such success prevents a claim of conservation. Preserve strict game scoring. No score from this replication enters fitting or model selection.
+
+### Does the correction still work on the compressed input?
+
+A layer can reproduce the parent's output on a recorded input and fail when earlier layers deliver a different state. Test this in the unadapted organized parent, uniform compression, the feed-forward correction and a relocation of the same signed steps to other weights with the same scales. Hold the entire token history fixed across files. At each layer record the last token before the feed-forward branch and after adding its output. Record the final normalized state and the highest scoring token separately.
+
+The CPU screen takes 24 histories from the 256 reserved for diagnostics. It includes two pairs each from arithmetic, ordering, grids and supplied evidence at the end of a supplied calculation. The other eight histories come from one tool subject and define four fixed contrasts. Several details can change together in a tool contrast. These histories contain supplied work or context, so token agreement cannot establish independent problem solving. Repeat one history of each type in every run and reload the parent at the end. Require byte-identical recordings on all repeats.
+
+Compute errors on both the raw states and the differences within each pair. Define incoming error as the difference between the two inputs. Subtract each input from its output to isolate the feed-forward contribution, then take the difference between those contributions. Verify that outgoing squared error equals incoming squared error plus branch squared error plus twice their inner product. For the final states, report direction and length separately. Averages can hide a change in how a model responds when the premise changes.
+
+To intervene directly, run the feed-forward branch in floating point with dequantized weights. Compare the candidate and parent on the parent's recorded input. Then keep the candidate weights fixed and substitute its actual recorded input. Measure both displacements and their interaction relative to the parent branch. Check the replay against the native branch on the same file's input. The input substitution stops at the branch output. A large displacement could originate in many previous operations. It cannot identify a specific earlier weight or prove a change in the answer.
+
+Repeat the native path comparison on the GPU with all 256 held histories and a separate set of 512 for fitting. Score 64 each at the prompt, halfway through work, at the end of work and at a tool decision. The CPU subset overlaps this sample. Use the same backend within each comparison. Verify twelve recaptures per GPU file and reload both unedited references after the interventions.
+
+### Can the compressed layer recover the output the parent would have produced?
+
+The organized 3.24B model supplies the internal targets. The 120B model supplies behavioral comparisons. No answer from the fresh reasoning draws enters this fit. At each layer capture both the parent's normalized input A and the input B produced by uniform compression on identical histories. Keep prompt, middle, end and tool inputs and their paired changes in eight groups. Scale both members of each group by that group's norm in B. Fit the leading 16 directions across examples from B, using only the first 512 histories.
+
+For each gate and up projection, let P be B projected onto these directions, and D the corresponding projection of B minus A. For parent weights W and candidate weights V, minimize the projected discrepancy (V − W)P + WD. This targets the parent projection on A while using the student's input B. It is a single pass. Applying all the edits together can change the inputs again. Measure the resulting paths independently after reloading the exported files.
+
+| File | Target or control |
+|---|---|
+| flow-paired | Use the measured displacement D |
+| flow-local | Use the same student directions and set D to zero |
+| flow-away | Reverse the sign of D |
+| flow-matched | Relocate each signed step from flow-paired to a different eligible coordinate with the same scale |
+| flow-repeat | Reload uniform compression and check exact replay |
+
+Keep the quantization scales, vocabulary, down projections and model dimensions fixed. Allow at most one single-code step per 128 coordinates in each row. Verify untouched bytes, matched squared displacement, unique files and equal file sizes. Check signed input shifts against the native solver and require a zero displacement to reproduce the earlier solver with identical directions and random seed.
+
+Compare each exported file with uniform compression, the earlier correction and the three controls. Report reasoning by domain, teacher wins lost, games with strict formatting, independent searches and the supplied reading control. Require an advantage over the controls in behavior and replication on new tasks before claiming a transferable repair. Matching internal states alone cannot establish teacher retention.

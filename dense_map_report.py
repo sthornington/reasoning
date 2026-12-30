@@ -135,7 +135,7 @@ def report():
 
 
 def year():
-    order = (*t.ORDER, *s.ORDER, *d.DECISIONS, d.RETURN, *d.ROW_EDITS)
+    order = (*t.ORDER, *s.ORDER, *d.DECISIONS, d.RETURN, *d.ROW_EDITS, *d.FLOW_ORDER)
     done = [k for k in order if t.marker(k, "year").is_file()]
     if not done:
         return []

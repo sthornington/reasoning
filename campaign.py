@@ -438,9 +438,11 @@ def sequence_jobs():
                             import dense_bias
                             import dense_blind
                             import dense_decision_files
+                            import dense_flow
                             import dense_holdout
                             import dense_map
                             import dense_margin
+                            import dense_path_metrics
                             import dense_prefix
                             import dense_repack
                             import dense_select
@@ -469,9 +471,16 @@ def sequence_jobs():
                             yield from dense_margin.jobs()
                             first_trials = tuple(dense_trial.early())
                             yield from (trial for trial in first_trials if trial.command[-1] != "year")
-                            yield from dense_holdout.jobs()
+                            holdout_jobs = tuple(dense_holdout.jobs())
+                            yield from holdout_jobs[:2]
+                            yield from dense_flow.initial()
+                            yield from holdout_jobs[2:]
+                            yield from dense_flow.follow()
+                            yield from dense_path_metrics.jobs()
+                            yield from dense_flow.trials(("tools", "reserve"))
                             yield from (trial for trial in first_trials if trial.command[-1] == "year")
                             yield from dense_blind.jobs(long=True)
+                            yield from dense_flow.trials(("year", "direct", "resident"))
                             yield from dense_stage.later()
                             yield from dense_margin.later()
                             yield from dense_decision_files.later()

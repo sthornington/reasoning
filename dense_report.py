@@ -2,8 +2,11 @@
 
 from collections import Counter
 
+import dense_flow_fit as flow_fit
 import dense_holdout as holdout
 import dense_map_report as mapping
+import dense_path_exchange as exchange
+import dense_path_metrics as paths
 import dense_retention as retention
 import dense_signal as signal
 import dense_stage_report as stage
@@ -85,7 +88,7 @@ def searches(earlier, mode="direct"):
     lineup = (
         EARLIER
         if earlier
-        else (*t.ORDER, *mapping.s.ORDER, *verdict.f.ORDER, *d.ROW_EDITS)
+        else (*t.ORDER, *mapping.s.ORDER, *verdict.f.ORDER, *d.ROW_EDITS, *d.FLOW_ORDER)
     )
     path = a.trial.marker if earlier else t.marker
     refs = teacher()
@@ -152,6 +155,8 @@ def searches(earlier, mode="direct"):
         note += " The stage rows use the [single-row intervention](reports/cognition.md#can-one-tied-row-change-verdicts-while-preserving-lookups)."
     if set(d.MARGIN).intersection(output):
         note += " The margin rows [protect correct decisions in the fit](reports/cognition.md#can-a-margin-constraint-protect-each-correct-decision)."
+    if set(d.FLOW).intersection(output):
+        note += " The flow rows [fit the compressed inputs](ACTIVATIONS.md#can-the-compressed-layer-recover-the-output-the-parent-would-have-produced)."
     return [
         "### Which tool decisions changed after correcting the smaller model?"
         if earlier
@@ -238,7 +243,13 @@ def held():
 def reasoning(mode):
     if mode not in ("ordinary", "reserve", "resident"):
         raise ValueError("Invalid test")
-    order = (*t.PANELS[mode], *mapping.s.ORDER, *verdict.f.ORDER, *d.ROW_EDITS)
+    order = (
+        *t.PANELS[mode],
+        *mapping.s.ORDER,
+        *verdict.f.ORDER,
+        *d.ROW_EDITS,
+        *d.FLOW_ORDER,
+    )
     done = [k for k in order if t.marker(k, mode).is_file()]
     if not done:
         return []
@@ -330,6 +341,7 @@ def reasoning(mode):
                 (d.PACKED, d.ARMS[1]),
                 (d.ARMS[1], d.ARMS[0]),
                 (d.ORIGINAL, d.ARMS[0]),
+                *((base, d.FLOW[0]) for base in (d.PACKED, d.ARMS[0], *d.FLOW[1:])),
             ),
         ),
         *(verdict.game_and_format(scores) if mode == "reserve" else []),
@@ -354,4 +366,7 @@ def report():
         *mapping.year(),
         *(line for m in ("reserve", "ordinary", "resident") for line in reasoning(m)),
         *holdout.report(),
+        *paths.report(),
+        *exchange.report(),
+        *flow_fit.report(),
     ]

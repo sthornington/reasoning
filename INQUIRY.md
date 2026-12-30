@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-The 1.52 GB student recovered four of seven reasoning pairs lost during compression. A matched control recovered three and scored one more pair overall. Both retained 44 of the 120B teacher’s 79 unaided successes. Neither result establishes that the guided correction improves reasoning over the control.
+The 1.52 GB student recovered four of seven reasoning pairs lost during compression. Its internal response to a changed premise was closer to the parent’s than the matched control’s on eight of eight calculation pairs. The control still scored one more reasoning pair overall and completed nine more searches. Both retained 44 of the 120B teacher’s 79 unaided successes.
 
 The 120B teacher completed one of 64 searches with a short reply allowance. With deliberation it completed all 64 and all 64 readings. On the same simulated tasks the compressed student completed 49 searches and 58 readings with short replies. The eight layers selected for verdict accuracy improved readings to 61 but reduced searches to 47.
 
@@ -9379,7 +9379,26 @@ Supplied evidence fell from 14 to 11 of 16 pairs, with one gain and four losses.
 
 Against the matched control, the correction won four pairs and lost five. Its 95% paired resampling range ran from seven fewer pairs to four more. We cannot attribute the improvement over uniform compression to the choice of coordinates. The correction preserved two more successes shared by the parent and teacher. All four files solved every game when we allowed spaces in the final answer. The table retains the strict scores.
 
-We [froze two new draws](reports/cognition.md#does-feed-forward-correction-recover-reasoning-on-two-new-draws) with 224 questions and 24 games. We will compare the 120B teacher with the parent, uniform compression, the correction and a matched control. To call the unaided advantage repeatable here, the corrected file has to beat both uniform compression and the matched control on each draw.
+**The 120B teacher solved 40 of 48 unaided pairs on each of [two new draws](reports/cognition.md#does-feed-forward-correction-recover-reasoning-on-two-new-draws).** Across the two draws it also solved all 16 supplied evidence pairs and won all 24 games. Rule induction remained difficult even for the teacher, with four successes in sixteen pairs. The student files were fixed before the new draws. To call the unaided advantage repeatable here, the corrected file has to beat both uniform compression and the matched control on each draw.
+
+### Does closer activation matching predict better reasoning?
+
+**The guided correction won the internal comparison on all eight calculation pairs. The matched control scored higher on independent reasoning and search.** The four-point improvement over uniform compression on the 96-pair reasoning panel remains inconclusive because the control improved by five.
+
+We compared the change in the final hidden state when one premise changed. The [CPU measurements](reports/cognition.md#how-much-error-reaches-later-layers-on-the-cpu) cover eight pairs with work supplied. The reference is the organized 1.86 GB student. The 120B teacher supplies the behavioral standard. We did not try to align their different hidden states.
+
+| Student | Similarity of final states | Similarity of changes within pairs | Unaided pairs /96 | Searches with adapter /192 |
+|---|---:|---:|---:|---:|
+| Organized parent | 1.000 | 1.000 | 49 | 147 |
+| Uniform compression | 0.977 | 0.863 | 42 | 139 |
+| Guided correction | 0.989 | 0.904 | 46 | 136 |
+| Matched control | 0.976 | 0.866 | 47 | 145 |
+
+The similarity columns measure cosine over the full group. Giving each pair an equal vote, the guided response had less squared error than uniform compression on seven pairs and less than the matched control on eight. The answers come from a separate development panel, and [the search test](reports/cognition.md#what-happens-with-the-trained-tool-adapter) uses the same adapter on all four files. Internal resemblance alone would have led us to choose the wrong file for searches.
+
+**Earlier changes matter at every repaired layer in this sample.** We [replayed each feed-forward branch](reports/cognition.md#what-changes-when-the-parent-supplies-the-layer-input) with the parent's input, then switched to its actual input. In the guided model, this input switch displaced the response to a changed premise more than the local weight error did at all 26 layers. The corresponding mean relative squared distances were 0.1124 and 0.0152. The displacement includes accumulated differences from earlier operations. The layers share a network, so this is one small diagnostic. On tool contrasts the average replay discrepancy was about 7% of native branch energy, too large to interpret small differences.
+
+The next [weight edit](ACTIVATIONS.md#can-the-compressed-layer-recover-the-output-the-parent-would-have-produced) fits the states that the compressed model actually receives. We will compare it with a local fit, a reversed correction and equally large steps at other coordinates. The deciding tests remain complete reasoning pairs, games, independent searches and readings.
 
 ### Which layers help when the student cites the right number but decides incorrectly?
 

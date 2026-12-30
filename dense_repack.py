@@ -38,6 +38,9 @@ MARGIN = (
 MARGIN_RESET = "margin-reset"
 MARGIN_ORDER = (*MARGIN, MARGIN_RESET)
 ROW_EDITS = (*STAGE_ORDER, *MARGIN_ORDER)
+FLOW = ("flow-paired", "flow-local", "flow-away", "flow-matched")
+FLOW_RESET = "flow-repeat"
+FLOW_ORDER = (*FLOW, FLOW_RESET)
 KEYS = (bits.VOCAB, *(k for i in range(26) for k in bits.inputs(i)))
 DONE = ROOT / "packed.json"
 WEIGHTS = "2fc63a803423e11e0682e336dcbe8303111a01a599ed9a9d4e5845568617b358"
@@ -50,7 +53,7 @@ FIT = ROOT / "inputs.json"
 def model(k):
     if k == ORIGINAL:
         return SOURCE
-    if k not in (*ARMS, *SUBSETS, *DECISIONS, PACKED):
+    if k not in (*ARMS, *SUBSETS, *DECISIONS, *FLOW, PACKED):
         raise ValueError("Unknown weight variant")
     return ROOT / (k + ".gguf")
 
@@ -289,9 +292,6 @@ def traced():
 
 
 def capture():
-    import os
-    import subprocess
-
     import rule_vote_trace as t
 
     if TRACED.exists():
@@ -303,6 +303,24 @@ def capture():
     SRC.write_text(code())
     t.v.runner.BUILD.build(SRC, EXE)
     cfg = capture_config()
+    capture_file(SOURCE, WEIGHTS, ids, TRACE)
+    if cfg != capture_config():
+        raise ValueError("Changed capture")
+    pending = TRACED.with_suffix(".pending")
+    write(pending, {"config": cfg, "sha256": checksum(TRACE)})
+    pending.replace(TRACED)
+    traced()
+    print("Verified 768 histories and 12 exact recaptures", flush=True)
+
+
+def capture_file(path, expected, ids, dest):
+    import os
+    import subprocess
+
+    import rule_vote_trace as t
+
+    if len(ids) != 768 or digest(ids) != PIN or checksum(path) != expected:
+        raise ValueError("Unexpected inputs or weights")
     env = os.environ.copy()
     env["LD_LIBRARY_PATH"] = (
         str(t.v.layer_runtime.DEST) + os.pathsep + env.get("LD_LIBRARY_PATH", "")
@@ -313,11 +331,11 @@ def capture():
         + "\n"
         + "".join(" ".join(map(str, [len(x), *x])) + "\n" for x in rows)
     )
-    tmp = TRACE.with_suffix(".partial")
-    log = ROOT / "capture.log"
+    tmp = dest.with_suffix(".partial")
+    log = dest.with_suffix(".log")
     with log.open("wb") as err:
         subprocess.run(
-            [EXE, SOURCE, "none", tmp, "4"],
+            [EXE, path, "none", tmp, "4"],
             env=env,
             stderr=err,
             input=payload,
@@ -327,8 +345,7 @@ def capture():
     if (
         b"offloaded 27/27 layers to GPU" not in log.read_bytes()
         or tmp.stat().st_size != len(rows) * t.STRIDE
-        or checksum(SOURCE) != WEIGHTS
-        or cfg != capture_config()
+        or checksum(path) != expected
     ):
         raise ValueError("Changed deployment or offload")
     with tmp.open("r+b") as f:
@@ -339,12 +356,7 @@ def capture():
             if earlier != f.read(t.STRIDE):
                 raise ValueError("Capture did not repeat")
         f.truncate(768 * t.STRIDE)
-    tmp.replace(TRACE)
-    pending = TRACED.with_suffix(".pending")
-    write(pending, {"config": cfg, "sha256": checksum(TRACE)})
-    pending.replace(TRACED)
-    traced()
-    print("Verified 768 histories and 12 exact recaptures", flush=True)
+    tmp.replace(dest)
 
 
 def job():

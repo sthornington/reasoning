@@ -253,9 +253,7 @@ def report():
                 "—" if k == TEACHER else f"{sum(doc['buffers'].values()):,.2f}",
             )
         )
-        if k == TEACHER:
-            continue
-        parent = results[d.ORIGINAL]
+        parent = results.get(d.ORIGINAL, score)
         ref = results.get(d.PACKED, parent)
         for kind in ("unaided", *UNAIDED, "evidence", "games"):
             cur = score[kind]
@@ -272,11 +270,13 @@ def report():
                     kind,
                     split,
                     len(cur) - split,
-                    len(gold - cur),
-                    len((prior & gold) - cur),
-                    len(cur - uniform),
-                    len(uniform - cur),
-                    len((prior - uniform) & cur),
+                    len(gold - cur) if k != TEACHER else "—",
+                    len((prior & gold) - cur) if k != TEACHER else "—",
+                    len(cur - uniform) if k != TEACHER and d.PACKED in results else "—",
+                    len(uniform - cur) if k != TEACHER and d.PACKED in results else "—",
+                    len((prior - uniform) & cur)
+                    if k != TEACHER and d.PACKED in results
+                    else "—",
                 )
             )
     lines.extend(

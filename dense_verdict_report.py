@@ -197,7 +197,7 @@ def broken():
     cat = read(g.h.x.h.SNAPSHOT)
     base = {}
     rows = []
-    for k in (*t.ORDER, *v.s.ORDER, *f.ORDER, *d.ROW_EDITS):
+    for k in (*t.ORDER, *v.s.ORDER, *f.ORDER, *d.ROW_EDITS, *d.FLOW_ORDER):
         if not t.marker(k, "tools").is_file():
             continue
         doc = read(t.marker(k, "tools"))["data"]
@@ -226,7 +226,7 @@ def broken():
         if sum(counts[:3]) != sum(stage == "answer" for stage in state.values()):
             raise ValueError("Unclassified final error")
         base[k] = correct
-        if k not in (t.LAST, d.BACK, d.RETURN, d.STAGE_RESET, d.MARGIN_RESET):
+        if k not in (t.LAST, d.BACK, d.RETURN, d.STAGE_RESET, d.MARGIN_RESET, d.FLOW_RESET):
             rows.append(row(k, *counts))
     return [
         "### Did the verdict or the citation fail?",

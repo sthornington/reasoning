@@ -64,6 +64,7 @@ class Holdout(unittest.TestCase):
             patch("pathlib.Path.is_file", return_value=True),
         ):
             lines = h.report()
+        self.assertIn("| teacher | unaided | 2 | 1 | — | — | — | — | — |", lines)
         self.assertIn("| uniform | games | 2 | 1 | 0 | 0 | 0 | 0 | 0 |", lines)
         self.assertIn("| uniform | unaided | 2 | 1 | 0 | 0 | 0 | 0 | 0 |", lines)
         self.assertTrue(any("did not pass" in l for l in lines))

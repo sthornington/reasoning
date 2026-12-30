@@ -44,6 +44,7 @@ def marker(k, mode):
         *d.DECISIONS,
         d.RETURN,
         *d.ROW_EDITS,
+        *d.FLOW_ORDER,
     ):
         raise ValueError("Unknown comparison")
     return d.ROOT / mode / (k + ".json")
@@ -54,12 +55,16 @@ def model(k):
         import dense_stage
 
         return dense_stage.path(k)
-    if k in (d.BACK, d.RETURN):
+    if k in (d.BACK, d.RETURN, d.FLOW_RESET):
         return d.model(d.PACKED)
     return d.model(d.ORIGINAL if k == LAST else k)
 
 
 def info(k):
+    if k in d.FLOW:
+        import dense_flow_fit
+
+        return dense_flow_fit.records()["files"][k]
     if k in d.ROW_EDITS:
         import dense_stage
 
@@ -74,7 +79,7 @@ def info(k):
         return dense_select.records()["files"][k]
     if k in (LAST, d.ORIGINAL):
         return d.source()
-    if k in (d.PACKED, d.BACK, d.RETURN):
+    if k in (d.PACKED, d.BACK, d.RETURN, d.FLOW_RESET):
         return d.packed()
     return edits.records()["files"][k]
 
@@ -149,7 +154,7 @@ def checked(k, mode, file=None):
     cfg = config(k, mode)
     doc = read(file or marker(k, mode))
     scores = groups(doc, cfg)
-    if k in (LAST, d.BACK, d.RETURN, d.STAGE_RESET, d.MARGIN_RESET):
+    if k in (LAST, d.BACK, d.RETURN, d.STAGE_RESET, d.MARGIN_RESET, d.FLOW_RESET):
         parent = d.ORIGINAL if k == LAST else d.PACKED
         checked(parent, mode)
         if replay(doc, cfg["mode"]) != replay(read(marker(parent, mode)), cfg["mode"]):
