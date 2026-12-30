@@ -196,9 +196,13 @@ def tool_retention(studies):
 
 
 def conditional():
+    import rule_vote_allowance as allowance
+    import rule_vote_bits_replay as bits_replay
     import rule_vote_bits_trial as bits_trial
     import rule_vote_blind as blind
     import rule_vote_conditional as c
+    import rule_vote_round_replay as round_replay
+    import rule_vote_scope as scope
 
     if not c.DONE.exists():
         return []
@@ -224,6 +228,11 @@ def conditional():
         *tool_retention(c.STUDIES),
         *blind.report(),
         *bits_trial.report(),
+        *bits_replay.report(),
+        *round_replay.report(),
+        *scope.report(),
+        *scope.report(allowance.MODE),
+        *allowance.report(),
     ]
 
 

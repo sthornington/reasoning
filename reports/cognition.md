@@ -33537,6 +33537,8 @@ Repeated counts replies beginning with YES or NO and producing either verdict to
 | compact-high | 80 | 135 | 0.1360 | 80 | 0 | 0 | 0 | 0 | 51 | 64 | 1,650.08 | 933.1 |
 | project138-contrast | 90 | 136 | 1.7006 | 4 | 139 | 0 | 76 | 0 | 127 | 140 | 1,650.08 | 776.3 |
 | project138-soft | 91 | 129 | 1.7086 | 2 | 142 | 0 | 78 | 0 | 129 | 142 | 1,650.08 | 779.0 |
+| project138-hard | 87 | 124 | 2.3361 | 0 | 144 | 0 | 80 | 0 | 131 | 144 | 1,650.08 | 769.8 |
+| project138-origin | 80 | 135 | 0.1360 | 80 | 0 | 0 | 0 | 0 | 51 | 64 | 1,650.08 | 1014.1 |
 
 **GPU runs with 864 questions.** Each measurement uses one prompt at a time. First requires a correct first token. Agreement counts matching first choices between the forecast and execution. Error is the mean absolute difference in YES minus NO scores. Complete requires the right card and reading in addition to the verdict. Each group requires twelve complete replies. Teacher losses count successes by the 120B reference missed here, separately at 24 and 768 tokens. Times include model startup and generation. Buffers exclude other process memory. CPU uses four complete station pairs under a concurrent GPU workload, so its times depend on that load.
 
@@ -33699,33 +33701,43 @@ The initial comparison ends with each wait-origin replay. Off and reverse are fo
 
 | File | Complete /864 | Gained | Lost | Groups /72 | Better | Worse | Tied | p | Missed at 24 | Missed at 768 | MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 120B direct | 728 | 0 | 0 | 2 | 0 | 0 | 24 | 1 | 0 | — | — | 168.3 |
-| paired-low | 725 | 0 | 0 | 10 | 0 | 0 | 24 | 1 | 110 | — | 3,460.58 | 30.5 |
-| wait162-both | 770 | 45 | 0 | 23 | 21 | 0 | 3 | 9.5367e-07 | 84 | — | 3,460.58 | 30.6 |
-| gatepair162-25-on | 775 | 50 | 0 | 25 | 21 | 0 | 3 | 9.5367e-07 | 79 | — | 3,460.58 | 30.7 |
-| wait162-random | 776 | 51 | 0 | 27 | 21 | 0 | 3 | 9.5367e-07 | 80 | — | 3,460.58 | 30.3 |
-| wait162-origin | 725 | 0 | 0 | 10 | 0 | 0 | 24 | 1 | 110 | — | 3,460.58 | 30.1 |
-| compact-high | 468 | 0 | 0 | 0 | 0 | 0 | 24 | 1 | 302 | — | 3,226.91 | 27.9 |
-| wait138-both | 471 | 163 | 160 | 0 | 10 | 10 | 4 | 0.93221 | 313 | — | 3,226.91 | 28.8 |
-| gatepair138-25-on | 488 | 167 | 147 | 0 | 11 | 11 | 2 | 0.17608 | 329 | — | 3,226.91 | 27.8 |
-| wait138-random | 411 | 146 | 203 | 1 | 8 | 13 | 3 | 0.11904 | 385 | — | 3,226.91 | 30.4 |
-| wait138-origin | 468 | 0 | 0 | 0 | 0 | 0 | 24 | 1 | 302 | — | 3,226.91 | 27.1 |
+| 120B direct | 728 | 0 | 0 | 2 | 0 | 0 | 24 | 1 | 0 | 136 | — | 168.3 |
+| 120B deliberating | 864 | 0 | 0 | 72 | 0 | 0 | 24 | 1 | 0 | 0 | — | 1067.4 |
+| paired-low | 725 | 0 | 0 | 10 | 0 | 0 | 24 | 1 | 110 | 139 | 3,460.58 | 30.5 |
+| wait162-both | 770 | 45 | 0 | 23 | 21 | 0 | 3 | 9.5367e-07 | 84 | 94 | 3,460.58 | 30.6 |
+| gatepair162-25-on | 775 | 50 | 0 | 25 | 21 | 0 | 3 | 9.5367e-07 | 79 | 89 | 3,460.58 | 30.7 |
+| wait162-random | 776 | 51 | 0 | 27 | 21 | 0 | 3 | 9.5367e-07 | 80 | 88 | 3,460.58 | 30.3 |
+| wait162-origin | 725 | 0 | 0 | 10 | 0 | 0 | 24 | 1 | 110 | 139 | 3,460.58 | 30.1 |
+| gatepair162-25-off | 725 | 0 | 0 | 10 | 0 | 0 | 24 | 1 | 110 | 139 | 3,460.58 | 33.5 |
+| gatepair162-25-reverse | 679 | 0 | 46 | 5 | 0 | 20 | 4 | 1.9073e-06 | 132 | 185 | 3,460.58 | 33.2 |
+| compact-high | 468 | 0 | 0 | 0 | 0 | 0 | 24 | 1 | 302 | 396 | 3,226.91 | 27.9 |
+| wait138-both | 471 | 163 | 160 | 0 | 10 | 10 | 4 | 0.93221 | 313 | 393 | 3,226.91 | 28.8 |
+| gatepair138-25-on | 488 | 167 | 147 | 0 | 11 | 11 | 2 | 0.17608 | 329 | 376 | 3,226.91 | 27.8 |
+| wait138-random | 411 | 146 | 203 | 1 | 8 | 13 | 3 | 0.11904 | 385 | 453 | 3,226.91 | 30.4 |
+| wait138-origin | 468 | 0 | 0 | 0 | 0 | 0 | 24 | 1 | 302 | 396 | 3,226.91 | 27.1 |
+| gatepair138-25-off | 467 | 1 | 2 | 0 | 1 | 2 | 21 | 1 | 302 | 397 | 3,226.91 | 30.5 |
+| gatepair138-25-reverse | 358 | 136 | 246 | 0 | 3 | 20 | 1 | 5.9843e-05 | 404 | 506 | 3,226.91 | 30.3 |
 
 Require the verdict, card identifier and reading. Each group contains all twelve wordings and offsets for one subject and record. Each subject has 288 questions. Each wording has 216. The last two columns distinguish thresholds with one and two digits before the decimal point, with 432 questions each.
 
 | File | Waves | Rain | Daylight | At least | Below | No less than | Lower than | One digit | Two digits |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B direct | 240 | 248 | 240 | 216 | 150 | 216 | 146 | 366 | 362 |
+| 120B deliberating | 288 | 288 | 288 | 216 | 216 | 216 | 216 | 432 | 432 |
 | paired-low | 255 | 238 | 232 | 214 | 148 | 207 | 156 | 372 | 353 |
 | wait162-both | 272 | 249 | 249 | 215 | 175 | 207 | 173 | 403 | 367 |
 | gatepair162-25-on | 273 | 253 | 249 | 216 | 175 | 207 | 177 | 405 | 370 |
 | wait162-random | 274 | 251 | 251 | 216 | 176 | 207 | 177 | 407 | 369 |
 | wait162-origin | 255 | 238 | 232 | 214 | 148 | 207 | 156 | 372 | 353 |
+| gatepair162-25-off | 255 | 238 | 232 | 214 | 148 | 207 | 156 | 372 | 353 |
+| gatepair162-25-reverse | 242 | 224 | 213 | 211 | 124 | 207 | 137 | 349 | 330 |
 | compact-high | 151 | 160 | 157 | 121 | 114 | 112 | 121 | 232 | 236 |
 | wait138-both | 164 | 148 | 159 | 125 | 132 | 63 | 151 | 234 | 237 |
 | gatepair138-25-on | 166 | 171 | 151 | 98 | 169 | 49 | 172 | 249 | 239 |
 | wait138-random | 150 | 137 | 124 | 83 | 138 | 47 | 143 | 215 | 196 |
 | wait138-origin | 151 | 160 | 157 | 121 | 114 | 112 | 121 | 232 | 236 |
+| gatepair138-25-off | 150 | 160 | 157 | 122 | 114 | 112 | 119 | 232 | 235 |
+| gatepair138-25-reverse | 113 | 118 | 127 | 119 | 48 | 155 | 36 | 161 | 197 |
 
 Changed includes every difference in reply text, length or completion flag. Identical wins counts the original successes reproduced exactly. The two switches count changed verdicts in either direction. Gains and losses split by the reading relative to the threshold.
 
@@ -33736,11 +33748,15 @@ Changed includes every difference in reply text, length or completion flag. Iden
 | gatepair162-25-on | 50 | 725 | 30 | 20 | 20 | 29 | 1 | 0 | 0 | 0 |
 | wait162-random | 51 | 725 | 29 | 22 | 22 | 28 | 1 | 0 | 0 | 0 |
 | wait162-origin | 0 | 725 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gatepair162-25-off | 0 | 725 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gatepair162-25-reverse | 46 | 679 | 25 | 21 | 0 | 0 | 0 | 28 | 15 | 3 |
 | compact-high | 0 | 468 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | wait138-both | 363 | 308 | 188 | 121 | 54 | 47 | 62 | 48 | 47 | 65 |
 | gatepair138-25-on | 321 | 321 | 183 | 135 | 77 | 31 | 59 | 39 | 42 | 66 |
 | wait138-random | 434 | 265 | 182 | 125 | 65 | 30 | 51 | 50 | 68 | 85 |
 | wait138-origin | 0 | 468 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gatepair138-25-off | 3 | 466 | 1 | 0 | 1 | 0 | 0 | 1 | 1 | 0 |
+| gatepair138-25-reverse | 393 | 222 | 106 | 282 | 57 | 43 | 36 | 59 | 101 | 86 |
 
 ### Can the wider model fit in the smaller file?
 
@@ -33760,6 +33776,211 @@ All four [precision plans](ACTIVATIONS.md#can-fewer-bits-preserve-the-wider-mode
 | bits-shuffle | 2,785,542,144 | 1,382,565,248 | 14.73% | 32 | Yes |
 | bits-ffn | 2,785,542,144 | 1,539,851,648 | 5.02% | 32 | No |
 | bits-table | 2,785,542,144 | 1,464,034,688 | 9.70% | 0 | Yes |
+
+### Where does lower precision change the first token?
+
+Each row uses the same twelve held stations, three measurements per station and one request for missing evidence. Input and output give the shared vocabulary precision. [Replay](ACTIVATIONS.md#does-the-vocabulary-change-how-the-model-reads-or-how-it-answers) keeps the final normalized state fixed and switches only the output table. Native rows use the deployed weights. On every native row the replay must reproduce the leading verdict and competitor scores within 0.00001 and the exact winning token across all 131,072 entries. Changes and losses use the original 1.62 GB parent as reference. This small CPU diagnostic only tests the first token.
+
+| File | Feed-forward | Input | Output | Readout | Verdicts /36 | Won | Lost | Triples /12 | Tools /12 | Won | Lost | Changed /48 |
+|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| wait162-both | original | 6 | 6 | Native | 34 | 0 | 0 | 10 | 11 | 0 | 0 | 0 |
+| wait162-both | original | 6 | 3 | Replay | 34 | 0 | 0 | 10 | 12 | 1 | 0 | 1 |
+| bits-guided | guided | 3 | 6 | Replay | 32 | 0 | 2 | 8 | 12 | 1 | 0 | 3 |
+| bits-guided | guided | 3 | 3 | Native | 32 | 0 | 2 | 8 | 12 | 1 | 0 | 3 |
+| bits-ffn | guided | 6 | 6 | Native | 31 | 0 | 3 | 7 | 12 | 1 | 0 | 4 |
+| bits-ffn | guided | 6 | 3 | Replay | 31 | 0 | 3 | 7 | 12 | 1 | 0 | 4 |
+
+### Can three-bit codes preserve the original vocabulary scores?
+
+The [coordinate edit](ACTIVATIONS.md#can-the-same-three-bit-codes-protect-vocabulary-scores) moved 1,676,824 of the existing codes in 131,056 vocabulary rows. Both files still occupy 1,382,565,248 bytes with the adapter and store 2,785,542,144 parameters. The sixteen fitted directions account for 99.13% of squared activation magnitude on the training states.
+
+The second column measures squared score error restricted to those directions. The third measures ordinary squared weight difference from six-bit values. The last measures squared movement from the original three-bit table.
+
+| File | Direction error | Weight error | Movement |
+|---|---:|---:|---:|
+| bits-guided | 4833.37187 | 500.61550 | 0.00000 |
+| round-directed | 154.36405 | 520.98374 | 21.82950 |
+| round-matched | 4951.26966 | 522.41761 | 21.82950 |
+
+We reopened the files and evaluated every vocabulary row using floating point dot products on the previous student’s final states. Relative error is the norm of the score differences divided by the original score norm. Peak is the average largest absolute error per question. Changed counts changes to the original winning token. No prompt passes through the altered model in this calculation.
+
+| File | States | Count | Relative error | Peak | Changed |
+|---|---|---:|---:|---:|---:|
+| bits-guided | Fit verdict | 216 | 7.748% | 0.8785 | 1 |
+| bits-guided | Fit request | 108 | 9.384% | 0.9727 | 2 |
+| bits-guided | Held verdict | 216 | 7.851% | 0.8828 | 2 |
+| bits-guided | Held request | 108 | 9.454% | 0.9799 | 1 |
+| round-directed | Fit verdict | 216 | 1.578% | 0.1854 | 0 |
+| round-directed | Fit request | 108 | 1.853% | 0.1901 | 0 |
+| round-directed | Held verdict | 216 | 1.790% | 0.2115 | 0 |
+| round-directed | Held request | 108 | 1.981% | 0.2011 | 0 |
+| round-matched | Fit verdict | 216 | 7.803% | 0.9473 | 1 |
+| round-matched | Fit request | 108 | 9.595% | 1.0167 | 3 |
+| round-matched | Held verdict | 216 | 7.910% | 0.9513 | 2 |
+| round-matched | Held request | 108 | 9.663% | 1.0135 | 2 |
+
+We also checked three earlier sets of CPU captures. All 512 prompts differ from the 324 used for the fit. The reference is the original six-bit output table at the frozen state. Native CPU dot products must reproduce the previously recorded winning token and competitor, and match scores within 0.00001. A correct first token alone cannot establish a correct completed answer or search.
+
+| Condition | Table | Questions | Correct | Gained | Lost | Changed | Facts to web | Web to facts |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Earlier verdicts | wait162-both | 72 | 72 | 0 | 0 | 0 | 0 | 0 |
+| Earlier verdicts | bits-guided | 72 | 72 | 0 | 0 | 0 | 0 | 0 |
+| Earlier verdicts | round-directed | 72 | 72 | 0 | 0 | 0 | 0 | 0 |
+| Earlier verdicts | round-matched | 72 | 72 | 0 | 0 | 0 | 0 | 0 |
+| Requested tool | wait162-both | 72 | 52 | 0 | 0 | 0 | 0 | 0 |
+| Requested tool | bits-guided | 72 | 57 | 8 | 3 | 11 | 11 | 0 |
+| Requested tool | round-directed | 72 | 52 | 0 | 0 | 0 | 0 | 0 |
+| Requested tool | round-matched | 72 | 59 | 10 | 3 | 13 | 13 | 0 |
+| Threshold grid | wait162-both | 216 | 166 | 0 | 0 | 0 | 0 | 0 |
+| Threshold grid | bits-guided | 216 | 166 | 1 | 1 | 2 | 0 | 0 |
+| Threshold grid | round-directed | 216 | 166 | 1 | 1 | 2 | 0 | 0 |
+| Threshold grid | round-matched | 216 | 166 | 1 | 1 | 2 | 0 | 0 |
+| After searches | wait162-both | 152 | 127 | 0 | 0 | 0 | 0 | 0 |
+| After searches | bits-guided | 152 | 127 | 1 | 1 | 2 | 0 | 0 |
+| After searches | round-directed | 152 | 127 | 0 | 0 | 0 | 0 | 0 |
+| After searches | round-matched | 152 | 128 | 1 | 0 | 1 | 0 | 0 |
+
+### What did the smaller files retain outside the comparison task?
+
+The [cross-task screen](ACTIVATIONS.md#does-lower-precision-preserve-unaided-pairs-and-play) reuses the earlier reasoning and game panel. Students have up to 24 tokens per reply and the direct teacher has 24. The deliberating teacher has up to 768. Each paired task requires both answers. The first six domains form the unaided count. Evidence is supplied separately. Games require two distinct legal tests and the exact final order. MiB sums reported buffers and seconds cover batch generation and play.
+
+| Model | Answers /224 | Unaided /96 | Balance /16 | Order /16 | Grid /16 | Logic /16 | Riddle /16 | Rule /16 | Evidence /16 | Games /24 | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Teacher direct | 68 | 17 | 0 | 1 | 9 | 1 | 0 | 6 | 2 | 0 | — | — |
+| Teacher deliberating | 197 | 80 | 16 | 16 | 16 | 15 | 14 | 3 | 16 | 24 | — | — |
+| paired-low | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 6.0 | 3,460.58 |
+| wait162-both | 21 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 6.0 | 3,460.58 |
+| bits-guided | 24 | 4 | 0 | 1 | 0 | 0 | 0 | 3 | 0 | 0 | 6.0 | 3,232.89 |
+| round-directed | 25 | 4 | 0 | 1 | 0 | 0 | 0 | 3 | 0 | 0 | 5.9 | 3,232.89 |
+| round-matched | 24 | 4 | 0 | 1 | 0 | 0 | 0 | 3 | 0 | 0 | 5.9 | 3,232.89 |
+| bits-shuffle | 30 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 5.9 | 3,232.89 |
+| bits-ffn | 26 | 5 | 0 | 1 | 0 | 0 | 0 | 4 | 0 | 0 | 6.1 | 3,382.89 |
+| bits-table | 25 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 5.9 | 3,310.58 |
+| round-origin | 24 | 4 | 0 | 1 | 0 | 0 | 0 | 3 | 0 | 0 | 6.0 | 3,232.89 |
+| bits-origin | 21 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 6.0 | 3,460.58 |
+| wait162-origin | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 5.9 | 3,460.58 |
+
+All 112 pairs require different answers. Changed and Same count pairs with two completed replies. Missing means one or both replies did not finish. Domain columns break down Same. Two tests counts games reaching the final decision after two valid tests.
+
+| Model | Changed | Missing | Same | Balance | Order | Grid | Logic | Riddle | Rule | Evidence | Two tests /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Teacher direct | 73 | 0 | 39 | 4 | 10 | 0 | 8 | 4 | 0 | 13 | 24 |
+| Teacher deliberating | 98 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| paired-low | 50 | 0 | 62 | 10 | 11 | 13 | 9 | 6 | 7 | 6 | 18 |
+| wait162-both | 50 | 0 | 62 | 11 | 10 | 12 | 9 | 6 | 7 | 7 | 20 |
+| bits-guided | 51 | 0 | 61 | 11 | 12 | 9 | 11 | 5 | 6 | 7 | 18 |
+| round-directed | 53 | 0 | 59 | 7 | 12 | 9 | 13 | 5 | 6 | 7 | 18 |
+| round-matched | 50 | 0 | 62 | 9 | 12 | 10 | 11 | 6 | 6 | 8 | 18 |
+| bits-shuffle | 44 | 0 | 68 | 10 | 15 | 9 | 13 | 3 | 7 | 11 | 18 |
+| bits-ffn | 54 | 0 | 58 | 9 | 11 | 10 | 8 | 7 | 6 | 7 | 24 |
+| bits-table | 46 | 0 | 66 | 11 | 13 | 12 | 11 | 7 | 7 | 5 | 18 |
+| round-origin | 51 | 0 | 61 | 11 | 12 | 9 | 11 | 5 | 6 | 7 | 18 |
+| bits-origin | 50 | 0 | 62 | 11 | 10 | 12 | 9 | 6 | 7 | 7 | 20 |
+| wait162-origin | 50 | 0 | 62 | 10 | 11 | 13 | 9 | 6 | 7 | 6 | 18 |
+
+The final columns count teacher successes the student missed. A win elsewhere does not cancel a loss.
+
+| File | Reference | Domain | Won | Lost | Missed at 24 | Missed at 768 |
+|---|---|---|---:|---:|---:|---:|
+| paired-low | paired-low | unaided | 0 | 0 | 13 | 78 |
+| paired-low | paired-low | balance | 0 | 0 | 0 | 16 |
+| paired-low | paired-low | order | 0 | 0 | 1 | 16 |
+| paired-low | paired-low | grid | 0 | 0 | 9 | 16 |
+| paired-low | paired-low | logic | 0 | 0 | 1 | 15 |
+| paired-low | paired-low | riddle | 0 | 0 | 0 | 14 |
+| paired-low | paired-low | rule | 0 | 0 | 2 | 1 |
+| paired-low | paired-low | evidence | 0 | 0 | 2 | 16 |
+| paired-low | paired-low | games | 0 | 0 | 0 | 24 |
+| wait162-both | paired-low | unaided | 0 | 0 | 13 | 78 |
+| wait162-both | paired-low | balance | 0 | 0 | 0 | 16 |
+| wait162-both | paired-low | order | 0 | 0 | 1 | 16 |
+| wait162-both | paired-low | grid | 0 | 0 | 9 | 16 |
+| wait162-both | paired-low | logic | 0 | 0 | 1 | 15 |
+| wait162-both | paired-low | riddle | 0 | 0 | 0 | 14 |
+| wait162-both | paired-low | rule | 0 | 0 | 2 | 1 |
+| wait162-both | paired-low | evidence | 0 | 0 | 2 | 16 |
+| wait162-both | paired-low | games | 0 | 0 | 0 | 24 |
+| bits-guided | wait162-both | unaided | 1 | 1 | 14 | 78 |
+| bits-guided | wait162-both | balance | 0 | 0 | 0 | 16 |
+| bits-guided | wait162-both | order | 1 | 0 | 1 | 15 |
+| bits-guided | wait162-both | grid | 0 | 0 | 9 | 16 |
+| bits-guided | wait162-both | logic | 0 | 0 | 1 | 15 |
+| bits-guided | wait162-both | riddle | 0 | 0 | 0 | 14 |
+| bits-guided | wait162-both | rule | 0 | 1 | 3 | 2 |
+| bits-guided | wait162-both | evidence | 0 | 0 | 2 | 16 |
+| bits-guided | wait162-both | games | 0 | 0 | 0 | 24 |
+| round-directed | bits-guided | unaided | 0 | 0 | 14 | 78 |
+| round-directed | bits-guided | balance | 0 | 0 | 0 | 16 |
+| round-directed | bits-guided | order | 0 | 0 | 1 | 15 |
+| round-directed | bits-guided | grid | 0 | 0 | 9 | 16 |
+| round-directed | bits-guided | logic | 0 | 0 | 1 | 15 |
+| round-directed | bits-guided | riddle | 0 | 0 | 0 | 14 |
+| round-directed | bits-guided | rule | 0 | 0 | 3 | 2 |
+| round-directed | bits-guided | evidence | 0 | 0 | 2 | 16 |
+| round-directed | bits-guided | games | 0 | 0 | 0 | 24 |
+| round-matched | bits-guided | unaided | 0 | 0 | 14 | 78 |
+| round-matched | bits-guided | balance | 0 | 0 | 0 | 16 |
+| round-matched | bits-guided | order | 0 | 0 | 1 | 15 |
+| round-matched | bits-guided | grid | 0 | 0 | 9 | 16 |
+| round-matched | bits-guided | logic | 0 | 0 | 1 | 15 |
+| round-matched | bits-guided | riddle | 0 | 0 | 0 | 14 |
+| round-matched | bits-guided | rule | 0 | 0 | 3 | 2 |
+| round-matched | bits-guided | evidence | 0 | 0 | 2 | 16 |
+| round-matched | bits-guided | games | 0 | 0 | 0 | 24 |
+| bits-shuffle | wait162-both | unaided | 0 | 0 | 13 | 78 |
+| bits-shuffle | wait162-both | balance | 0 | 0 | 0 | 16 |
+| bits-shuffle | wait162-both | order | 0 | 0 | 1 | 16 |
+| bits-shuffle | wait162-both | grid | 0 | 0 | 9 | 16 |
+| bits-shuffle | wait162-both | logic | 0 | 0 | 1 | 15 |
+| bits-shuffle | wait162-both | riddle | 0 | 0 | 0 | 14 |
+| bits-shuffle | wait162-both | rule | 0 | 0 | 2 | 1 |
+| bits-shuffle | wait162-both | evidence | 0 | 0 | 2 | 16 |
+| bits-shuffle | wait162-both | games | 0 | 0 | 0 | 24 |
+| bits-ffn | wait162-both | unaided | 1 | 0 | 13 | 77 |
+| bits-ffn | wait162-both | balance | 0 | 0 | 0 | 16 |
+| bits-ffn | wait162-both | order | 1 | 0 | 1 | 15 |
+| bits-ffn | wait162-both | grid | 0 | 0 | 9 | 16 |
+| bits-ffn | wait162-both | logic | 0 | 0 | 1 | 15 |
+| bits-ffn | wait162-both | riddle | 0 | 0 | 0 | 14 |
+| bits-ffn | wait162-both | rule | 0 | 0 | 2 | 1 |
+| bits-ffn | wait162-both | evidence | 0 | 0 | 2 | 16 |
+| bits-ffn | wait162-both | games | 0 | 0 | 0 | 24 |
+| bits-table | wait162-both | unaided | 0 | 0 | 13 | 78 |
+| bits-table | wait162-both | balance | 0 | 0 | 0 | 16 |
+| bits-table | wait162-both | order | 0 | 0 | 1 | 16 |
+| bits-table | wait162-both | grid | 0 | 0 | 9 | 16 |
+| bits-table | wait162-both | logic | 0 | 0 | 1 | 15 |
+| bits-table | wait162-both | riddle | 0 | 0 | 0 | 14 |
+| bits-table | wait162-both | rule | 0 | 0 | 2 | 1 |
+| bits-table | wait162-both | evidence | 0 | 0 | 2 | 16 |
+| bits-table | wait162-both | games | 0 | 0 | 0 | 24 |
+| round-origin | bits-guided | unaided | 0 | 0 | 14 | 78 |
+| round-origin | bits-guided | balance | 0 | 0 | 0 | 16 |
+| round-origin | bits-guided | order | 0 | 0 | 1 | 15 |
+| round-origin | bits-guided | grid | 0 | 0 | 9 | 16 |
+| round-origin | bits-guided | logic | 0 | 0 | 1 | 15 |
+| round-origin | bits-guided | riddle | 0 | 0 | 0 | 14 |
+| round-origin | bits-guided | rule | 0 | 0 | 3 | 2 |
+| round-origin | bits-guided | evidence | 0 | 0 | 2 | 16 |
+| round-origin | bits-guided | games | 0 | 0 | 0 | 24 |
+| bits-origin | wait162-both | unaided | 0 | 0 | 13 | 78 |
+| bits-origin | wait162-both | balance | 0 | 0 | 0 | 16 |
+| bits-origin | wait162-both | order | 0 | 0 | 1 | 16 |
+| bits-origin | wait162-both | grid | 0 | 0 | 9 | 16 |
+| bits-origin | wait162-both | logic | 0 | 0 | 1 | 15 |
+| bits-origin | wait162-both | riddle | 0 | 0 | 0 | 14 |
+| bits-origin | wait162-both | rule | 0 | 0 | 2 | 1 |
+| bits-origin | wait162-both | evidence | 0 | 0 | 2 | 16 |
+| bits-origin | wait162-both | games | 0 | 0 | 0 | 24 |
+| wait162-origin | paired-low | unaided | 0 | 0 | 13 | 78 |
+| wait162-origin | paired-low | balance | 0 | 0 | 0 | 16 |
+| wait162-origin | paired-low | order | 0 | 0 | 1 | 16 |
+| wait162-origin | paired-low | grid | 0 | 0 | 9 | 16 |
+| wait162-origin | paired-low | logic | 0 | 0 | 1 | 15 |
+| wait162-origin | paired-low | riddle | 0 | 0 | 0 | 14 |
+| wait162-origin | paired-low | rule | 0 | 0 | 2 | 1 |
+| wait162-origin | paired-low | evidence | 0 | 0 | 2 | 16 |
+| wait162-origin | paired-low | games | 0 | 0 | 0 | 24 |
 
 ### Did the tied rows improve independent decisions?
 

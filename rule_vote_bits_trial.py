@@ -4,25 +4,38 @@ import sys
 
 import rule_vote_bits as v
 import rule_vote_blind as b
+import rule_vote_round as r
 from followups import row
 from inquiry import write
 from skills_probe import digest
 from width_study import read
 
 
+def study(k):
+    for m in (v, r):
+        if k in (*m.ARMS, m.reset):
+            return m
+    raise ValueError("Unknown packed participant")
+
+
 def marker(k):
-    if k not in (*v.ARMS, v.reset):
-        raise ValueError("Unknown packed participant")
-    return v.ROOT / (k + "-balanced.json")
+    return study(k).ROOT / (k + "-balanced.json")
+
+
+def parent(k):
+    m = study(k)
+    return b.marker(v.PARENT) if m is v else marker(m.PARENT)
 
 
 def cfg(k):
-    marker(k)
+    m = study(k)
     base = b.cfg(v.PARENT, "direct")
     if k != v.reset:
-        rec = v.records()["files"][k]
+        rec = (
+            v.records()["files"][r.PARENT] if k == r.reset else m.records()["files"][k]
+        )
         base.update(model=rec["model"], adapter=rec["sha256"])
-    return {**base, "arm": k, "precision": read(v.DONE)["digest"]}
+    return {**base, "arm": k, "precision": read(m.DONE)["digest"]}
 
 
 def checked(k, file=None):
@@ -35,17 +48,26 @@ def checked(k, file=None):
     ):
         raise ValueError("Different generation")
     b.fin.station.validate_buffers(data["buffers"])
-    if k == v.reset:
-        b.checked(v.PARENT)
-        if data["replies"] != read(b.marker(v.PARENT))["data"]["replies"]:
+    m = study(k)
+    if k == m.reset:
+        (b.checked if m is v else checked)(m.PARENT)
+        if data["replies"] != read(parent(k))["data"]["replies"]:
             raise ValueError("Changed restored replies")
     return b.metrics(data["replies"], "direct")
 
 
+def files(k):
+    m = study(k)
+    if k == v.reset:
+        return b.files(v.s, v.PARENT)
+    if k == r.reset:
+        return files(r.PARENT)
+    return m.model(k), m.path(k)
+
+
 def run(k):
     config = cfg(k)
-    files = b.files(v.s, v.PARENT) if k == v.reset else (v.model(k), v.path(k))
-    data = b.fin.student(config, marker(k), b.cases(), files)
+    data = b.fin.student(config, marker(k), b.cases(), files(k))
     tmp = marker(k).with_suffix(".pending")
     write(tmp, {"config": config, "data": data, "digest": digest(data)})
     hits, groups = checked(k, tmp)
@@ -56,9 +78,10 @@ def run(k):
 def job(k):
     from campaign import Work
 
-    deps = [v.DONE, b.marker(v.PARENT)]
-    if k == v.reset:
-        deps.extend(marker(a) for a in v.ARMS)
+    m = study(k)
+    deps = [m.DONE, parent(k)]
+    if k == m.reset:
+        deps.extend(marker(a) for a in m.ARMS)
     return Work(
         "vote-precision-" + k,
         marker(k),
@@ -77,20 +100,27 @@ def early_jobs():
         ("./torch-run", "rule_vote_bits.py"),
         (v.s.DONE, b.marker(v.PARENT)),
     )
-    for k in (*v.ARMS, v.reset):
-        yield job(k)
-    for k in (*v.ARMS, v.reset):
-        yield a.job(k, "direct")
+    yield Work(
+        "vote-round-export", r.DONE, ("./torch-run", "rule_vote_round.py"), (v.DONE,)
+    )
+    for m in (v, r):
+        for k in (*m.ARMS, m.reset):
+            yield job(k)
+    for m in (v, r):
+        for k in (*m.ARMS, m.reset):
+            yield a.job(k, "direct")
 
 
 def extra_jobs():
     import rule_anchor_trial as a
 
-    for k in (*v.ARMS, v.reset):
-        yield a.job(k, "year")
+    for m in (v, r):
+        for k in (*m.ARMS, m.reset):
+            yield a.job(k, "year")
     for panel in ("fresh", "locked"):
-        for k in v.ARMS:
-            yield a.job(k, panel)
+        for m in (v, r):
+            for k in m.ARMS:
+                yield a.job(k, panel)
 
 
 def report():
@@ -128,7 +158,7 @@ def report():
             )
         )
     lines.append("")
-    done = [k for k in (*v.ARMS, v.reset) if marker(k).exists()]
+    done = [k for m in (v, r) for k in (*m.ARMS, m.reset) if marker(k).exists()]
     if not done:
         return lines
     parent = b.checked(v.PARENT)
@@ -159,6 +189,23 @@ def report():
                 f"{obs['seconds']:.1f}",
             )
         )
+    if any(study(k) is r for k in done):
+        guided = checked(r.PARENT)[0]
+        lines.extend(
+            [
+                "",
+                "The following paired counts isolate the additional code changes relative to the uncorrected guided 1.38 GB file.",
+                "",
+                "| File | Gained | Lost | Original retained |",
+                "|---|---:|---:|---:|",
+            ]
+        )
+        for k in done:
+            if study(k) is r:
+                now = checked(k)[0]
+                lines.append(
+                    row(k, len(now - guided), len(guided - now), len(now & guided))
+                )
     return [*lines, ""]
 
 

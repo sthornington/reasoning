@@ -498,6 +498,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.compact: "### Did refitting at 1.38 GB restore searches?",
         trial.pairs.SMALL: "### Can two channels preserve the smaller file's searches?",
         trial.pairs.WIDE: "### Can two channels preserve the wider file's searches?",
+        trial.rounding: "### Does preserving vocabulary scores retain autonomous search?",
         trial.bits: "### Can the reduced precision file still request evidence?",
         trial.conditional.SMALL: "### Does waiting for evidence help searches at 1.38 GB?",
         trial.conditional.WIDE: "### Does waiting for evidence help searches at 1.62 GB?",
@@ -937,6 +938,8 @@ def intact():
         + rule_card_contrast_report.deployment(trial.conditional.WIDE)
         + behavior(trial.bits,trial.bits.reset)
         + rule_card_contrast_report.deployment(trial.bits)
+        + behavior(trial.rounding,trial.rounding.reset)
+        + rule_card_contrast_report.deployment(trial.rounding)
         + rule_math_guard_report.report()
         + behavior(trial.math_guard, trial.math_guard.reset)
         + rule_card_contrast_report.deployment(trial.math_guard)

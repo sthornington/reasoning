@@ -675,6 +675,10 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="inquiry.html#did-the-compact-files-retain-broader-reasoning">Reasoning pairs and interactive games →</a> &nbsp;
+<a href="inquiry.html#can-an-activation-map-guide-edits-across-the-vocabulary">Preserving vocabulary scores →</a> &nbsp;
+<a href="inquiry.html#where-did-the-smaller-file-lose-decisions">What caused the lost decisions? →</a> &nbsp;
+<a href="inquiry.html#did-the-student-keep-the-teachers-successes">The 120B teacher with both budgets →</a> &nbsp;
 <a href="inquiry.html#did-the-smaller-edit-also-help-reasoning">Logic gains and the controls →</a> &nbsp;
 <a href="inquiry.html#can-the-model-tell-who-is-in-the-puzzle">Which names compete for the answer? →</a> &nbsp;
 <a href="inquiry.html#how-much-did-protecting-individual-positions-help">Can a smaller edit protect tool use? →</a> &nbsp;

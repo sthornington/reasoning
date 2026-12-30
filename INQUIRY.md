@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
+The corrected 1.38 GB file preserved 510 of 512 first choices when we held the model’s internal state fixed. In complete runs with 24 tokens per answer it solved only four of 96 unaided pairs and won none of 24 games. The 120B teacher solved 17 pairs at the same limit. With longer deliberation it solved 80 pairs and won all 24 games.
+
 Protecting the directions used for tool calls preserved 127 of 128 successful searches while the 1.62 GB student improved from 10 to 15 of 32 multiplication pairs. Shuffling the protected directions preserved 114 searches. The protected edit still lost one search and two multiplication pairs the 120B teacher solved.
 
-[The edited student solved 770 of 864 comparisons](INQUIRY.md#did-the-student-keep-the-teachers-successes) under the short deadline. The 120B teacher solved 728, including 84 the student missed. We also [reduced the edited file by 14.73%](INQUIRY.md#can-we-keep-the-wider-models-channels-at-138-gb) while retaining every channel. Its behavioral tests are pending.
+[The edited student solved 770 of 864 comparisons](INQUIRY.md#did-the-student-keep-the-teachers-successes) under the short deadline. The 120B teacher solved 728, including 84 the student missed. With deliberation it solved all 864. We also [reduced the edited file by 14.73%](INQUIRY.md#can-we-keep-the-wider-models-channels-at-138-gb) while retaining every channel. The [first CPU test](INQUIRY.md#where-did-the-smaller-file-lose-decisions) found two lost verdicts.
 
 [On a fresh balanced test](INQUIRY.md#did-the-improvement-repeat-on-new-comparisons), the 1.62 GB student improved from 725 to 770 complete replies. All 45 changes fixed mistakes. The same edit lost 160 previous successes at 1.38 GB. In a separate [autonomous search test](INQUIRY.md#can-the-comparison-wait-for-the-measurement), the wider file gained five and lost two. The 120B teacher solved both losses with more time.
 
@@ -9038,6 +9040,8 @@ The last feed-forward contribution reconstructed from the original weights diffe
 
 At 1.38 GB all 695 malformed replies contained another YES or NO token after the opening verdict. In 418 of them the first word was correct. The same problem occurred in 139 of 144 CPU replies on four station pairs. The compact edit also failed all 192 autonomous searches. The wider file made 162 decision errors, 25 citation errors and seven formatting errors. The same fitting procedure can damage different parts of generation at different widths.
 
+The CPU replication is complete at 1.38 GB. The unmodified file finished 80 of 144 answers correctly. The contrast, soft and hard projection edits each improved first choices, from 80 to 90, 91 and 87. Complete correct replies fell to four, two and zero respectively. They repeated verdict tokens on 139, 142 and 144 questions. Reloading the original restored all 144 replies and their scores exactly. These four station pairs confirm that optimizing the first token can break what follows it.
+
 ### What if the model reads the wording and the number separately?
 
 **Both widths independently picked layer 11.** A direct linear predictor asks whether the answer should be YES. Two separate predictors instead ask whether the wording means “at least” and whether the reading meets the threshold. The answer is YES if the two signs match. In training, the template tells us which comparison was requested. This extra supervision matters. At test time the [two predictions](reports/cognition.md#does-separating-the-operator-and-the-reading-help) use only the same hidden state, with no text parser, second prompt or supplied number.
@@ -9153,11 +9157,28 @@ The random rotation scored 135 searches, gaining nine and losing seven. At 1.38 
 
 All 45 changes in the primary 1.62 GB comparison fixed mistakes. Twenty-six switched from YES to NO and 19 from NO to YES. There were 17 gains on wave height, eleven on rainfall and 17 on daylight. Twenty-five were at equality and twenty below the threshold. The two-sided test grouped by station pair gives p = 0.00000095. The [full results](reports/cognition.md#can-the-edit-keep-every-answer-on-new-comparisons) show 94 remaining errors. The largest problem is still equality, which accounts for 63 of them.
 
-**The original two-channel computation already preserved every previous success here.** It shared 44 of the 45 fixes. The random rotation kept the same computation and randomized only the extra change intended to protect searches. It shared all 45 fixes and gained another six. The evidence constraint has no demonstrated advantage for answering these supplied questions. The stronger case for it is retaining previous search successes at 1.62 GB. We have scheduled an additional comparison that silences or reverses the output to test the shared computation directly.
+**The original two-channel computation already preserved every previous success here.** It shared 44 of the 45 fixes. The random rotation kept the same computation and randomized only the extra change intended to protect searches. It shared all 45 fixes and gained another six. The evidence constraint has no demonstrated advantage for answering these supplied questions. The stronger case for it is retaining previous search successes at 1.62 GB. We next tested the shared computation by silencing and reversing its output.
 
 Reloading the two original models reproduced all 1,728 fresh replies exactly. The wider file still occupies 1,621,321,088 bytes including the adapter and stores 2,785,542,144 parameters. Its reported buffers totaled 3,460.58 MiB before and after. The two batches took 30.5 and 30.6 seconds respectively. One timing measurement cannot establish equal speed. This test demonstrates retention of earlier student successes on one task, with no further compression. The narrower transfer failed, and two independent searches still broke.
 
+### Does the direction of the programmed comparison matter?
+
+**At 1.62 GB, reversing the sign reversed the direction of the effect.** The original computation fixed 50 mistakes and lost no successes. Silencing its contribution returned every reply to the unedited baseline. Reversing the contribution broke 46 replies and fixed none. This follow-up tests the first two-channel edit on the same 864 questions, without the later constraint for missing evidence.
+
+| Layout | Contribution | Complete | Gained | Lost | Replies changed |
+|---|---|---:|---:|---:|---:|
+| 1.62 GB | Original sign | 775 | 50 | 0 | 50 |
+| 1.62 GB | Off | 725 | 0 | 0 | 0 |
+| 1.62 GB | Reversed | 679 | 0 | 46 | 46 |
+| Narrow 1.38 GB | Original sign | 488 | 167 | 147 | 321 |
+| Narrow 1.38 GB | Off | 467 | 1 | 2 | 3 |
+| Narrow 1.38 GB | Reversed | 358 | 136 | 246 | 393 |
+
+The narrow layout behaves differently even when we silence the computation. Three replies still changed. Replacing two channels can remove something the model was using. The original narrow layout and the new file compressed to the same size by reducing precision contain different numbers of parameters.
+
 ### Did the student keep the teacher’s successes?
+
+**The 120B teacher got every answer and citation right with up to 768 tokens.** It solved all 72 groups. With 24 tokens, the edited 1.62 GB student solved 770 of 864 questions and 23 groups. The unedited student missed 139 of the longer-budget teacher’s answers. The edit recovered 45 of those 139 and kept all previous successes. A gap of 94 remains. We have no longer-budget student result on this panel yet.
 
 **At 24 tokens the student got more right in total but missed 84 answers the teacher got right.** On the same 864 supplied histories the 120B teacher solved 728 and the edited 1.62 GB student solved 770. They shared 644 successes and ten failures. The student alone solved 126. With all twelve questions for a subject and station required, the teacher solved two of 72 groups and the student solved 23.
 
@@ -9165,9 +9186,50 @@ The two models made different mistakes. All 136 teacher errors were wrong verdic
 
 ### Can we keep the wider model’s channels at 1.38 GB?
 
-**We saved 14.73% on disk while retaining the full 2,785,542,144 parameters of the edited student.** The [reloaded file](reports/cognition.md#can-the-wider-model-fit-in-the-smaller-file) occupies 1,382,565,248 bytes including the adapter. This is a storage result. The behavioral tests are pending.
+**We saved 14.73% on disk while retaining the full 2,785,542,144 parameters of the edited student.** The [reloaded file](reports/cognition.md#can-the-wider-model-fit-in-the-smaller-file) occupies 1,382,565,248 bytes including the adapter. This measures storage. Complete behavioral retention remains unproven.
 
 We lowered precision in the shared vocabulary and [used activations to select](ACTIVATIONS.md#can-fewer-bits-preserve-the-wider-model) 32 of the first 50 feed-forward input matrices. On twelve held-out station pairs, the sum of four normalized local error measures fell from 0.342864 for shuffled placement to 0.317167 for guided placement, a 7.5% reduction. The two files occupy exactly the same space. This estimate excludes the vocabulary change and the effect of passing errors through later layers. We exported two more files that isolate the vocabulary and feed-forward changes.
+
+### Where did the smaller file lose decisions?
+
+**Two of the original 34 correct verdicts failed before the final output calculation.** We ran both files on 36 comparisons and twelve requests for evidence. The 1.38 GB file got 32 verdicts and twelve requests right, against 34 and eleven for the 1.62 GB parent. Both files contain the same channels, including the comparison written into the last layer.
+
+We [replayed every final activation through both vocabularies](reports/cognition.md#where-does-lower-precision-change-the-first-token). Replacing just the smaller model’s output table with the original six-bit values left all 48 choices unchanged. In the opposite direction, the three-bit output table on the original states fixed one tool request without changing any verdict. The loss on these two comparisons therefore occurred in the input or intermediate computation. Compressing the feed-forward matrices alone with the original vocabulary lost those same two verdicts and one more. These counts only test the first token.
+
+### Can an activation map guide edits across the vocabulary?
+
+**The corrected output table reproduced 510 of 512 earlier first choices.** The starting three-bit table matched 497. A control moving exactly as far in nearby coordinates matched 496. These measurements keep the state fixed before the final output, so they isolate the effect of quantizing that operation. One correct verdict still broke.
+
+We used 324 earlier states to [identify sixteen directions](ACTIVATIONS.md#can-the-same-three-bit-codes-protect-vocabulary-scores) and changed 1,676,824 existing three-bit codes. The procedure saw no answer labels. It applied the same rule to all 131,072 vocabulary rows. The file size stayed at 1,382,565,248 bytes.
+
+| Table on 512 other CPU states | Same choices | Newly correct | Correct answers lost | Tool choices changed /72 |
+|---|---:|---:|---:|---:|
+| Ordinary three-bit | 497 | 10 | 5 | 11 |
+| Directed | 510 | 1 | 1 | 0 |
+| Matched | 496 | 12 | 4 | 13 |
+
+Preservation and accuracy differ here. All eleven tool changes with ordinary quantization went from a database request to a web search. Eight helped and three hurt. The directed table restored every original tool choice, including twenty errors. On the [other held states](reports/cognition.md#can-three-bit-codes-preserve-the-original-vocabulary-scores), the directed edit reduced relative score error from 7.85% to 1.79% for verdicts and from 9.45% to 1.98% for requests. All 324 first choices matched the original under floating point projection. Complete generation tests also include the cost of changing the input embeddings.
+
+### Did the compact files retain broader reasoning?
+
+**Every student finished all 224 questions. No student solved more than five of 96 unaided pairs.** This [reused development panel](reports/cognition.md#what-did-the-smaller-files-retain-outside-the-comparison-task) requires both answers to change correctly when the premise changes. The 96 unaided pairs cover arithmetic balance, ordering, grids, logic, riddles and rule induction. Sixteen more pairs provide evidence. We also played 24 games in which the model can run two tests and must infer the order of three controls.
+
+| File | Answer budget | Correct /224 | Unaided pairs /96 | Evidence pairs /16 | Games /24 | Identical replies /112 pairs |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 768 | 197 | 80 | 16 | 24 | 0 |
+| 120B teacher | 24 | 68 | 17 | 2 | 0 | 39 |
+| 1.62 GB original | 24 | 20 | 4 | 0 | 0 | 62 |
+| 1.62 GB waits for evidence | 24 | 21 | 4 | 0 | 0 | 62 |
+| 1.38 GB guided precision | 24 | 24 | 4 | 0 | 0 | 61 |
+| 1.38 GB corrected vocabulary | 24 | 25 | 4 | 0 | 0 | 59 |
+| 1.38 GB matched code changes | 24 | 24 | 4 | 0 | 0 | 62 |
+| 1.38 GB shuffled precision | 24 | 30 | 4 | 0 | 0 | 68 |
+| 1.54 GB feed-forward only | 24 | 26 | 5 | 0 | 0 | 58 |
+| 1.46 GB vocabulary only | 24 | 25 | 4 | 0 | 0 | 66 |
+
+The corrected vocabulary file missed 78 pairs the deliberating teacher solved. Compared with the 1.62 GB parent it gained one ordering pair and lost a rule pair. On 13 of 16 logic pairs, the model repeated its answer when the correct answer changed. The longer-budget teacher completed both answers on 98 of 112 pairs and changed its answer on all 98. The other fourteen pairs had an unfinished reply.
+
+The feed-forward-only file made two valid tests in every game and still never gave the right final order. The three restoration runs reproduced all original question and game records. Reported buffers fell from 3,460.58 MiB at 1.62 GB to 3,232.89 MiB at 1.38 GB. Generating the questions and playing the games took about six seconds per file on this machine. A single timing per variant cannot establish a speed difference.
 
 ### Did protection repeat at 1.38 GB?
 
