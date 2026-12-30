@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+Removing 613 million stored base weights brought the stronger local deployment from 1.523 to 1.273 GB including its search adapter. The parent finished 136 of 192 searches. The smaller files finished at most 11. Both fitted repairs improved the average layer estimate and failed every search. Reopening the parent restored its actions.
+
 The 120B teacher got all 256 new document decisions right with time to reason. The 1.38 GB student choosing immediately got 183 right with its search adapter, 133 after a full refit and 193 when we added only the teacher’s activation signal. Adding only the teacher’s answers gave 195. Both additions lost ground on earlier questions. The 120B teacher solved all 192 questions on a separate test.
 
 On 256 immediate decisions the 120B teacher scored 191, the compact student 132 and the student with the layer 20 edit 130. Giving the student a live teacher signal and four related questions raised its score to 145. One teacher score matched eight internal coordinates on that test.
@@ -9978,6 +9980,43 @@ Removing just the question component in a calculation using all 16 variants gave
 The intervention signal alone gained 60 document decisions and lost 50 relative to the original. Keeping half the change toward a tie gave 166 correct. Reversing the sign of the intervention signal gave 141. These are measured scores from exported files on questions already used for diagnosis. A new wording test is needed to establish transfer.
 
 All four deployments use the same short allowance for each local tool action. Adding the intervention signal recovered 13 searches and broke 11. Adding the final answers recovered 12 and broke 12. The document decisions ask whether to search. These separate simulated searches require issuing requests and using the evidence to make a decision.
+
+### Did reducing the wording effect help the student answer?
+
+**It reduced the measured effect on both new wordings. Neither gained a correct decision over the full refit.** On the 1.38 GB student we used eight new groups to estimate how the activations changed when the question reversed. We removed that component from the fitted row while protecting the same training histories used for searches. Each subsequent document question was answered independently.
+
+| 1.38 GB deployment | Reports /128 | Surveys /128 |
+|---|---:|---:|
+| Original | 84 | 77 |
+| Full refit | 92 | 64 |
+| Remove eight question directions | 88 | 64 |
+| Remove their mean | 95 | 64 |
+| Remove statement order directions | 93 | 64 |
+| Matched random change | 91 | 64 |
+
+The [directly measured effect of wording](reports/cognition.md#did-removing-the-question-direction-generalize) fell from 0.858 to 0.587 logits on reports and from 2.449 to 2.160 on surveys. Removing the order directions reduced it further on both. The two wordings share eight pairs of area identifiers. This test measures whether to seek more evidence. In the actual search test the eight-direction edit gained 11 and lost 10 searches against the original, finishing 38 of 192.
+
+### Can the surviving channels replace what we remove?
+
+**The repairs worked when we supplied the original layer inputs. They made the whole model worse.** We started from the stronger 1.52 GB model with its search adapter active. This is a different file from the 1.38 GB student in the document experiment. The original adapter contributes to every comparison.
+
+In the [physical reduction](reports/cognition.md#can-a-smaller-model-repair-the-channels-it-gives-up) we removed 2,560 of 8,448 feed-forward channels in each of 26 layers. Every surviving weight retains its original encoding. One selection minimizes the immediate change in the layer output. The other favors changes predictable from surviving channels. For each choice we measured a file with a repair and one with the same weight slots set to zero.
+
+| Deployment | Stored parameters | File bytes | Buffers in MiB | Searches /192 | Reading /48 |
+|---|---:|---:|---:|---:|---:|
+| Parent with search | 3,245,718,528 | 1,523,447,040 | 3,370.27 | 136 | 41 |
+| Minimize immediate damage | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 11 | 20 |
+| Same cut with repair | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 0 | 4 |
+| Favor predictable changes | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 9 | 4 |
+| Same cut with repair | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 0 | 0 |
+
+The base lost 613,416,960 stored weights including padding. Larger adapters reduced the net saving to 606,699,520 parameters and 250,141,344 bytes. Reported buffer allocations fell by 248.64 MiB. They exclude other process memory. The 120B teacher with more time per action finished 188 searches and 48 readings. Students had 24 tokens per action. Restoring the original reproduced all 256 activation traces and every recorded tool action.
+
+On the second cut, the repair reduced average relative squared error from 0.173 to 0.038 with original inputs. When we ran the entire model, the last residual's error rose from 0.449 to 0.858. Each calculation uses the same 256 check histories. The local approximation has a larger discrepancy on differences between paired histories, so the report lists that measure separately.
+
+[Tracing the error by layer](reports/cognition.md#where-did-the-repaired-residual-start-to-diverge) showed a consistent crossover. On both cuts the repair improved the residual after block 2, then made it worse by the end of the attention step in block 3. The [follow-up experiment](ACTIVATIONS.md#which-early-repair-changed-the-next-attention-output) switches the first three repairs off individually and together to locate a cause. A search failure alone cannot tell us what happened to unaided reasoning.
+
+**On the first layout, disabling only the block 2 repair reduced final error by 71%.** The relative squared error after block 2 went up from 0.024 to 0.042. After the very next attention step it went down from 0.156 to 0.048, and at the final residual it fell from 0.944 to 0.277. Disabling only block 0 or only block 1 left final error above 0.94. This isolates the effect of a particular repair in the first layout. It leaves open whether the effect repeats in the second layout or recovers useful searches.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

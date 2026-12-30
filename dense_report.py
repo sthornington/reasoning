@@ -32,6 +32,7 @@ import dense_path_metrics as paths
 import dense_polarity_report as polarity
 import dense_predict_report as predict
 import dense_preference_report as preference
+import dense_recover_report as recover
 import dense_reply_report as reply_audit
 import dense_resident_report as resident
 import dense_retention as retention
@@ -444,4 +445,6 @@ def report():
         *additive.report(),
         *polarity.report(),
         *replicate.report(),
+        *recover.report(teacher),
+        *recover.intervention(),
     ]

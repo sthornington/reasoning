@@ -9,6 +9,7 @@ import layer_runtime
 import rule_vote_project as widths
 from binding_portable import checksum
 from inquiry import write
+from report_config import configuration
 from skills_probe import digest
 from width_study import read
 
@@ -69,6 +70,7 @@ def history():
     return a.d.inputs()[:512]
 
 
+@configuration
 def config():
     parent = widths.parent(widths.SMALL)
     if (

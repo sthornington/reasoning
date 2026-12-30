@@ -10,6 +10,7 @@ import logic_teacher as teacher
 import rule_card_trace as c
 from binding_portable import checksum
 from inquiry import write
+from report_config import configuration
 from skills_probe import digest
 from width_study import read
 
@@ -70,6 +71,7 @@ def verified(split):
     return teacher.metrics(g.panel(split), answers)["both"]
 
 
+@configuration
 def config(k):
     doc = None if k == TRAIN else read(FIT)
     ident = d.packed()["model"] if k not in SAVED else doc["data"]["files"][k]

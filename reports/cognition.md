@@ -38063,6 +38063,109 @@ Restoring Pad reproduced all 832 original score vectors.
 
 The isolated effect failed the decision and action screen. Restoring Pad reproduced all catalog actions.
 
+### Did removing the question direction generalize?
+
+The [weight intervention](ACTIVATIONS.md#does-the-question-alone-drive-the-edit) removes eight question contrasts, their mean or eight order contrasts from Effect. Random matches the size of the eight-question edit before rounding. Gains and losses compare with Pad. RMS measures the size of the question component of the change in logits. The two new wordings share eight area pairs. Missed counts teacher successes lost once the teacher has answered.
+
+| File | Wording | Right /128 | Gained | Lost | RMS | Missed |
+|---|---|---:|---:|---:|---:|---:|
+| pad | Reports | 84 | 0 | 0 | 0.0000 | — |
+| pad | Surveys | 77 | 0 | 0 | 0.0000 | — |
+| effect | Reports | 92 | 18 | 10 | 0.8581 | — |
+| effect | Surveys | 64 | 0 | 13 | 2.4489 | — |
+| question | Reports | 88 | 18 | 14 | 0.5870 | — |
+| question | Surveys | 64 | 0 | 13 | 2.1599 | — |
+| mean | Reports | 95 | 18 | 7 | 0.6052 | — |
+| mean | Surveys | 64 | 0 | 13 | 2.2197 | — |
+| order | Reports | 93 | 16 | 7 | 0.5478 | — |
+| order | Surveys | 64 | 0 | 13 | 2.1522 | — |
+| random | Reports | 91 | 21 | 14 | 0.8320 | — |
+| random | Surveys | 64 | 0 | 13 | 2.4164 | — |
+| reopen | Reports | 84 | 0 | 0 | 0.0000 | — |
+| reopen | Surveys | 77 | 0 | 0 | 0.0000 | — |
+
+For each earlier panel, losses count Pad successes lost. Norm and distance from Effect refer to the exported input row. Time includes loading and 1,088 decisions.
+
+| File | Recent /256 | Earlier /256 | Control /64 | Documents /256 | Recent losses | Earlier losses | Control losses | Document losses | Norm | Distance | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| pad | 133 | 152 | 40 | 183 | 0 | 0 | 0 | 0 | — | — | 17.17 |
+| effect | 152 | 140 | 37 | 133 | 36 | 27 | 11 | 111 | — | — | 17.22 |
+| question | 147 | 145 | 38 | 128 | 40 | 29 | 7 | 95 | 3.20891 | 0.24547 | 17.10 |
+| mean | 154 | 140 | 36 | 142 | 33 | 29 | 10 | 95 | 3.21693 | 0.09053 | 17.04 |
+| order | 152 | 146 | 36 | 149 | 36 | 28 | 10 | 90 | 3.19535 | 0.38319 | 17.09 |
+| random | 151 | 136 | 36 | 124 | 37 | 32 | 11 | 119 | 3.20886 | 0.24546 | 17.10 |
+| reopen | 133 | 152 | 40 | 183 | 0 | 0 | 0 | 0 | — | — | 17.51 |
+
+The question projection failed the mechanism test. Reopening Pad reproduced all 1,088 score vectors.
+
+| File | Search /192 | Gained | Lost | Reading /48 | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| pad | 37 | 0 | 0 | 1 | 0 | 0 |
+| effect | 40 | 13 | 10 | 3 | 2 | 0 |
+| question | 38 | 11 | 10 | 3 | 2 | 0 |
+| mean | 38 | 11 | 10 | 3 | 2 | 0 |
+| order | 38 | 11 | 10 | 3 | 2 | 0 |
+| random | 40 | 13 | 10 | 3 | 2 | 0 |
+| reopen | 37 | 0 | 0 | 1 | 0 | 0 |
+
+Restoring Pad reproduced all original search and reading actions.
+
+### Can a smaller model repair the channels it gives up?
+
+In this [physical reduction](ACTIVATIONS.md#which-channels-can-the-surviving-weights-replace) each layer loses 2,560 of 8,448 channels. Local minimizes the change to its output. Conditional discounts changes that 28 directions of surviving activations can reproduce. They select different groups in 24 of 26 layers. The rows ending in fit activate those repairs. All four use the same adapter dimensions. Every surviving weight code was checked against the parent.
+
+The 512 fitting histories are separate from the 256 checks. Branch error uses the parent’s measured channel inputs and decoded down matrices with each layer held in isolation. Final error comes from running the entire exported model. Each value is a mean ratio of squared errors to squared parent signals. Changes measure the difference within matched histories. The native model has the search adapter active throughout.
+
+Summing the independently decoded parent groups differed from the native branch output by 0.000059 for levels and 0.052574 for changes on this scale. The local predictions have this limitation. We measure the native result separately.
+
+| File | Branch levels | Branch changes | Final levels | Final changes |
+|---|---:|---:|---:|---:|
+| local | 0.167880 | 0.201811 | 0.454391 | 1.140943 |
+| local-fit | 0.039844 | 0.142562 | 0.943549 | 1.213559 |
+| conditional | 0.173294 | 0.204002 | 0.448959 | 1.158186 |
+| conditional-fit | 0.038383 | 0.140464 | 0.858048 | 1.226182 |
+
+The prediction that Conditional would beat Local after repair on both measures at both stages failed. Restoring the parent reproduced all 256 native traces exactly.
+
+File costs include the adapter, including zero entries. The tool runtime reports allocated buffers, which do not measure peak system memory. Time sums generation calls over both local catalogs, with one timing per deployment.
+
+| File | Parameters | Bytes | Tool buffers MiB | Seconds |
+|---|---:|---:|---:|---:|
+| parent | 3,245,718,528 | 1,523,447,040 | 3,370.27 | 20.59 |
+| local | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 18.24 |
+| local-fit | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 8.70 |
+| conditional | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 22.35 |
+| conditional-fit | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 12.99 |
+| reopen | 3,245,718,528 | 1,523,447,040 | 3,370.27 | 20.27 |
+
+With up to 768 tokens per action, the 120B teacher completed 188 searches and 48 readings. Students have 24 tokens per action. Gained and lost count differences from the active parent. Missed counts teacher successes lost.
+
+| File | Search /192 | Gained | Lost | Missed | Reading /48 | Gained | Lost | Missed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | 136 | 0 | 0 | 56 | 41 | 0 | 0 | 7 |
+| local | 11 | 1 | 126 | 177 | 20 | 3 | 24 | 28 |
+| local-fit | 0 | 0 | 136 | 188 | 4 | 2 | 39 | 44 |
+| conditional | 9 | 2 | 129 | 179 | 4 | 1 | 38 | 44 |
+| conditional-fit | 0 | 0 | 136 | 188 | 0 | 0 | 41 | 48 |
+| reopen | 136 | 0 | 0 | 56 | 41 | 0 | 0 | 7 |
+
+The restored parent reproduced every recorded search and reading action.
+
+### Where did the repaired residual start to diverge?
+
+This [follow-up](ACTIVATIONS.md#which-early-repair-changed-the-next-attention-output) uses the same 256 check histories. Each model sees each history separately. The first three values divide squared error by parent energy over all 256 histories. The last two use the separate averages over history types and paired changes from the preceding comparison. Block numbering starts at zero. Branch 3 input is after its attention step. The parent is the original model with search active.
+
+| File | Repairs disabled | After block 2 | Branch 3 input | After block 3 | Final levels | Final changes |
+|---|---|---:|---:|---:|---:|---:|
+| local | None | 0.06763 | 0.06946 | 0.09515 | 0.45439 | 1.14094 |
+| local-fit | None | 0.02401 | 0.15610 | 0.16085 | 0.94355 | 1.21356 |
+| local-fit | 0 | 0.03756 | 0.17164 | 0.18105 | 0.94313 | 1.22190 |
+| local-fit | 1 | 0.03319 | 0.16524 | 0.17325 | 0.95732 | 1.22307 |
+| local-fit | 0, 1 | 0.05000 | 0.18531 | 0.19854 | 0.96010 | 1.23400 |
+| local-fit | 2 | 0.04167 | 0.04765 | 0.05259 | 0.27658 | 1.06313 |
+| conditional | None | 0.07095 | 0.07173 | 0.09596 | 0.44896 | 1.15819 |
+| conditional-fit | None | 0.02334 | 0.17088 | 0.18256 | 0.85805 | 1.22618 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

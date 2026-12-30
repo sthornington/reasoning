@@ -485,6 +485,11 @@ def sequence_jobs():
                             import dense_predict_trial
                             import dense_preference
                             import dense_prefix
+                            import dense_recover_capture
+                            import dense_recover_early
+                            import dense_recover_hidden
+                            import dense_recover_pack
+                            import dense_recover_trial
                             import dense_repack
                             import dense_reply_audit
                             import dense_resident_capture
@@ -592,8 +597,17 @@ def sequence_jobs():
                             yield from resident_trials[stop:]
                             yield from dense_family_trial.jobs()
                             yield from dense_additive_trial.jobs()
+                            yield dense_recover_capture.job()
+                            yield dense_recover_hidden.job()
+                            yield dense_recover_pack.job()
+                            yield from dense_recover_trial.jobs("residual")
+                            yield from dense_recover_trial.jobs("tools")
+                            early_repairs = tuple(dense_recover_early.jobs())
+                            yield from early_repairs[:5]
                             yield from dense_polarity_trial.jobs()
+                            yield from early_repairs[5:]
                             yield from dense_additive_transfer.jobs()
+                            yield from dense_recover_trial.jobs("reason")
                             yield dense_reply_audit.job(dense_thought_free.WIDE)
                             yield from answer_conditions[2:]
                             yield from separate[:4]
