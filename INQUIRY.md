@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-The 120B teacher solved all 192 questions on a separate test with time to deliberate. On 256 new immediate decisions, the selected layer 23 edit improved the student from 140 to 143. It broke 11 searches the student previously solved and fixed only one. We ruled out the edit for deployment.
+With a longer reply and a different answer format, the 120B teacher improved from 192 to 256 correct on the same 256 questions. The 120B teacher solved all 192 questions on a separate test as well. The layer 23 edit moved the student's immediate score from 140 to 143 but cost ten searches on balance. We ruled it out for deployment.
 
 On 256 immediate decisions the 120B teacher scored 191, the compact student 132 and the student with the layer 20 edit 130. Giving the student a live teacher signal and four related questions raised its score to 145. One teacher score matched eight internal coordinates on that test.
 
@@ -9820,6 +9820,21 @@ The [independent search test](reports/cognition.md#how-many-tool-successes-did-t
 ### Did predictions from different layers cancel the shared shift?
 
 **Averaging all 26 predictions helped but fell short.** The mean error across held-out families fell from 1.39 for the best individual layer to 1.11. Predicting zero gives 1.00. On the two earlier development wordings, the shared shift still accounted for 84% and 57% of the squared length of the average prediction. None of the [six combinations](reports/cognition.md#did-combining-layers-improve-the-single-question-prediction) beat both individual comparisons and predicting zero on all three measures. We stopped before exporting a multilayer edit.
+
+### Where did deliberation change the answer?
+
+**The teacher recovered all 64 errors on the same 256 questions.** Each of two wordings went from 96 to 128 correct. The first unmodified run ranked YES against NO immediately. The second procedure let the teacher generate up to 768 tokens and required a finished YES or NO. The [paired counts and timings](reports/cognition.md#how-did-the-same-teacher-answer-with-time-to-think) show the effect of changing both the allowance and the answer format. A second immediate run scored 195 of 256.
+
+| Task | Immediate | With deliberation | Recovered | Lost |
+|---|---:|---:|---:|---:|
+| Arithmetic | 32/64 | 64/64 | 32 | 0 |
+| Logic | 64/64 | 64/64 | 0 | 0 |
+| Reading supplied evidence | 64/64 | 64/64 | 0 | 0 |
+| Deciding whether to look something up | 32/64 | 64/64 | 32 | 0 |
+
+The last task asks whether a document is missing. It involves no search calls. All four variants were correct in each of the 64 groups. The questions are simple, and we have used them for development. This establishes what the teacher can do here. It leaves open how much a small model can reproduce.
+
+The [next weight experiment](ACTIVATIONS.md#can-a-student-use-the-effect-of-deliberation-without-seeing-the-work) uses separate training questions. We measure the effect of removing eight directions from the teacher's block 66 before and after its work. Then we compare student edits trained on these effects with edits trained on the teacher's final answers. We also test whether protecting output tokens used in searches prevents the losses we saw at layer 23.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

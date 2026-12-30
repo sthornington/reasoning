@@ -37402,6 +37402,30 @@ These are independent searches with a 24-token limit per student action and a se
 
 Restoring the original tool adapter reproduced every original action.
 
+### How did the same teacher answer with time to think?
+
+The [paired comparison](ACTIVATIONS.md#does-the-teacher-supply-a-better-target-after-thinking) uses identical questions. Immediate ranks two tokens in the first unmodified run. Deliberating allows up to 768 generated tokens and requires a finished YES or NO. Both the work allowance and answer format change. Lookup asks whether more information is needed. No search takes place. Groups count four correct variants during deliberation. Fit is for training only.
+
+| Wording | Family | N | Immediate | Deliberating | Gained | Lost | Timed out | Other invalid | Groups | Mean tokens |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| first | all | 128 | 96 | 128 | 32 | 0 | 0 | 0 | 32 | 84.8 |
+| first | balance | 32 | 16 | 32 | 16 | 0 | 0 | 0 | 8 | 66.2 |
+| first | logic | 32 | 32 | 32 | 0 | 0 | 0 | 0 | 8 | 84.0 |
+| first | evidence | 32 | 32 | 32 | 0 | 0 | 0 | 0 | 8 | 44.1 |
+| first | lookup | 32 | 16 | 32 | 16 | 0 | 0 | 0 | 8 | 145.0 |
+| second | all | 128 | 96 | 128 | 32 | 0 | 0 | 0 | 32 | 95.9 |
+| second | balance | 32 | 16 | 32 | 16 | 0 | 0 | 0 | 8 | 96.2 |
+| second | logic | 32 | 32 | 32 | 0 | 0 | 0 | 0 | 8 | 118.0 |
+| second | evidence | 32 | 32 | 32 | 0 | 0 | 0 | 0 | 8 | 34.8 |
+| second | lookup | 32 | 16 | 32 | 16 | 0 | 0 | 0 | 8 | 134.4 |
+
+Seconds exclude loading. Fit includes both intervention passes, so its timing cannot be compared directly with ordinary generation.
+
+| Wording | N | Generated tokens | Work did not close | Seconds |
+|---|---:|---:|---:|---:|
+| first | 128 | 10855 | 0 | 164.26 |
+| second | 128 | 12270 | 0 | 173.90 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

@@ -488,6 +488,7 @@ def sequence_jobs():
                             import dense_super_fit
                             import dense_super_tools
                             import dense_thought_target
+                            import dense_thought_trial
                             import dense_trial
                             import dense_verdict
                             import dense_whole
@@ -564,6 +565,7 @@ def sequence_jobs():
                             yield dense_predict_check.job()
                             yield dense_predict_pool.job()
                             yield dense_thought_target.job()
+                            yield from dense_thought_trial.jobs()
                             yield from whole_jobs[1:4]
                             yield from whole_jobs[6:]
                             yield from dense_cross_direct.jobs()
