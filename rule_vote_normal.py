@@ -101,7 +101,28 @@ def intervention():
                     path.write(bytes(f.CAPTURE.size))
 
 
+def verify_normal():
+    import struct
+
+    coeff = struct.unpack("<3073f", (h.ROOT / "middle.bin").read_bytes())
+    choices = read(h.READY)["heads"]["middle"]
+    changed = 0
+    with (ROOT / "normal.set").open("rb") as stream:
+        for i, original in enumerate(choices):
+            x = f.VECTOR.unpack(stream.read(f.VECTOR.size))
+            if len(stream.read(f.CAPTURE.size)) != f.CAPTURE.size:
+                raise ValueError("Truncated replacement")
+            decision = v.YES if dot(x, coeff[:-1]) + coeff[-1] > 0 else v.NO
+            if decision != choices[donor(i)]:
+                raise ValueError("Readout failed to transfer")
+            changed += decision != original and i % 12 // 4 != 1
+        if stream.read(1) or len(choices) != pos.N:
+            raise ValueError("Wrong intervention count")
+    return changed
+
+
 def replay():
+    verify_normal()
     with d.trace("low").open("rb") as stream:
         original = [reference(stream, i) for i in range(pos.N)]
     results = {}
@@ -204,6 +225,70 @@ def run():
     checked(tmp)
     tmp.replace(DONE)
     print("Verified interventions", len(results) * pos.N, flush=True)
+
+
+def comparisons(labels, base, changed):
+    if len(labels) != pos.N or len(base) != pos.N or len(changed) != pos.N:
+        raise ValueError("Incomplete intervention")
+    out = []
+    for same in (False, True):
+        indices = [i for i, y in enumerate(labels) if (y == labels[donor(i)]) == same]
+        if len(indices) != (288 if same else 576):
+            raise ValueError("Wrong donor class")
+        old = {i for i in indices if base[i][0] == labels[i]}
+        new = {i for i in indices if changed[i][0] == labels[i]}
+        donor_right = sum(changed[i][0] == labels[donor(i)] for i in indices)
+        movement = [
+            (changed[i][1] - base[i][1]) * (1 if labels[donor(i)] == v.YES else -1)
+            for i in indices
+        ]
+        out.append(
+            [
+                "same" if same else "opposite",
+                len(indices),
+                len(old),
+                len(new),
+                len(new - old),
+                len(old - new),
+                donor_right,
+                sum(base[i][0] != changed[i][0] for i in indices),
+                sum(movement) / len(indices),
+            ]
+        )
+    return out
+
+
+def report():
+    from followups import row
+
+    if not DONE.is_file():
+        return []
+    data = checked()
+    with d.trace("low").open("rb") as stream:
+        scores = [
+            f.CAPTURE.unpack(reference(stream, i)[f.VECTOR.size :])[-4:]
+            for i in range(pos.N)
+        ]
+    base = [[f.winner(x), f.margin(x)] for x in scores]
+    if [w for w, m in base] != d.checked()["low"]["answer"]:
+        raise ValueError("Wrong baseline")
+    labels = [y for x, y in pos.inputs()]
+    rows = []
+    for name, changes in data.items():
+        for *counts, movement in comparisons(labels, base, changes):
+            rows.append(row(name, *counts, f"{movement:.4f}"))
+    return [
+        "### Does the student rely on the readable component?",
+        "",
+        "At layer 14, change only the last prompt state and retain the model’s own output path. Full replaces the state with the matched donor. Normal exchanges only the component along the classifier weights. Complement exchanges everything perpendicular to those weights. Random changes an orthogonal direction by the same length as Normal. All 192 identity and restoration checks matched exactly.",
+        "",
+        "Opposite exchanges the two readings one tenth either side of the limit. Same changes an equality reading to one tenth above. Station, subject and wording remain fixed. Recipient counts use the original question. Donor counts use the verdict on the substituted measurement. Shift is the average change in the donor answer’s score relative to the other binary answer, in logit units. These diagnostic changes test first choices only.",
+        "",
+        "| Change | Donor | Questions | Prior | Recipient | Gained | Lost | Donor verdict | Changed | Shift |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
 
 
 if __name__ == "__main__":

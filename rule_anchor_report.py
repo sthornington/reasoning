@@ -783,6 +783,7 @@ def intact():
     import rule_vote_depth_report
     import rule_vote_finish
     import rule_vote_head
+    import rule_vote_normal
     import rule_vote_port_eval
     import rule_vote_position
     import rule_vote_report
@@ -899,6 +900,7 @@ def intact():
         + rule_vote_port_eval.report()
         + rule_vote_decode.report()
         + rule_vote_head.report()
+        + rule_vote_normal.report()
         + behavior(trial.vote, trial.vote.reset)
         + rule_card_contrast_report.deployment(trial.vote)
         + behavior(trial.attention, trial.attention.reset)

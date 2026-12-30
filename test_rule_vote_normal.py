@@ -29,3 +29,18 @@ class Exchange(unittest.TestCase):
 
         self.assertAlmostEqual(sq(normal), sq(control))
         self.assertAlmostEqual(sq(normal) + sq(complement), sq(b))
+
+    def test_donor_movement(self):
+        labels = [n.v.YES if g[0] == "YES" else n.v.NO for _, g in n.h.u.cases()]
+        original = [[x, 0.0] for x in labels]
+        swap = [
+            [labels[n.donor(i)], 1 if labels[n.donor(i)] == n.v.YES else -1]
+            for i in range(864)
+        ]
+        self.assertEqual(
+            n.comparisons(labels, original, swap),
+            [
+                ["opposite", 576, 576, 0, 0, 576, 576, 576, 1.0],
+                ["same", 288, 288, 288, 0, 0, 288, 0, 1.0],
+            ],
+        )

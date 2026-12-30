@@ -8997,6 +8997,14 @@ Fourteen station pairs improved, seven declined and three tied. The two-sided pa
 
 The student had the relevant observations in the prompt. These results say nothing yet about choosing an appropriate search or matching the 120B teacher on these records. The [causal exchange](ACTIVATIONS.md#does-layer-14-influence-the-original-models-own-decision) asks whether the original model uses the component that the classifier reads.
 
+### Did the network use the signal we could read?
+
+**Exchanging the layer 14 component flipped the added classifier on 524 of 576 opposite-answer comparisons. It flipped the original model on zero.** We changed only the final prompt position and let the rest of the unmodified network run normally. The classifier correctly reproduced the donor’s own prediction on all 864 replacements, so the lack of a verdict change in the original model cannot be explained by a failed exchange.
+
+Swapping the entire state changed 44 of 576 original verdicts. Swapping everything perpendicular to the readable direction changed 42. The same-length random control changed two. The [full table](reports/cognition.md#does-the-student-rely-on-the-readable-component) includes 288 same-answer controls. All 192 identity and restoration checks passed.
+
+The added readout can use information available at layer 14. Its direction alone has little influence on the model’s ordinary decision under this intervention. That rules it out as a direct explanation of the verdict changes we measured. The earlier prompt positions and the remaining components of the state are still candidates. This result gives us no reason to remove the later layers.
+
 ### Did protection repeat at 1.38 GB?
 
 **The smaller model kept more of its previous successes with protection. It still lost four searches that both it and the 120B teacher originally solved.** We repeated the [planned test](ACTIVATIONS.md#does-the-same-protection-survive-at-138-gb) in a second physical layout of the same pretrained student. We used the same training examples and measured the directions used by tools again in the narrower layers.

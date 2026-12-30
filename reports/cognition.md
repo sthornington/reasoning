@@ -33403,6 +33403,23 @@ Independent is a conversion check because its verdict scores were already availa
 | middle | 1277 | 157 | 95 | 28 | 449 | 463 | 365 | 14 | 7 | 0.04668 | — |
 | final | 1235 | 154 | 134 | 16 | 440 | 454 | 341 | 11 | 12 | 0.5561 | — |
 
+### Does the student rely on the readable component?
+
+At layer 14, change only the last prompt state and retain the model’s own output path. Full replaces the state with the matched donor. Normal exchanges only the component along the classifier weights. Complement exchanges everything perpendicular to those weights. Random changes an orthogonal direction by the same length as Normal. All 192 identity and restoration checks matched exactly.
+
+Opposite exchanges the two readings one tenth either side of the limit. Same changes an equality reading to one tenth above. Station, subject and wording remain fixed. Recipient counts use the original question. Donor counts use the verdict on the substituted measurement. Shift is the average change in the donor answer’s score relative to the other binary answer, in logit units. These diagnostic changes test first choices only.
+
+| Change | Donor | Questions | Prior | Recipient | Gained | Lost | Donor verdict | Changed | Shift |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| full | opposite | 576 | 477 | 433 | 0 | 44 | 143 | 44 | 0.5983 |
+| full | same | 288 | 283 | 285 | 2 | 0 | 285 | 2 | 0.0287 |
+| normal | opposite | 576 | 477 | 477 | 0 | 0 | 99 | 0 | 0.0195 |
+| normal | same | 288 | 283 | 283 | 0 | 0 | 283 | 0 | -0.0046 |
+| complement | opposite | 576 | 477 | 435 | 0 | 42 | 141 | 42 | 0.5786 |
+| complement | same | 288 | 283 | 285 | 2 | 0 | 285 | 2 | 0.0323 |
+| random | opposite | 576 | 477 | 479 | 2 | 0 | 97 | 2 | -0.0353 |
+| random | same | 288 | 283 | 283 | 0 | 0 | 283 | 0 | 0.0016 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
