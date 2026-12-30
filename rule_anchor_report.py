@@ -356,6 +356,7 @@ def behavior(study=anchor, reset=trial.RESET):
             trial.attention,
             trial.span,
             trial.port138,
+            *trial.project.STUDIES,
         ):
             for method in done:
                 for ref in study.CONTROLS[method]:
@@ -408,6 +409,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.attention,
                 trial.span,
                 trial.port138,
+                *trial.project.STUDIES,
             ):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
@@ -494,6 +496,8 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.spaces: "### Which adapter subspaces preserved independent decisions?",
         trial.math_guard: "### Did arithmetic training keep independent searches?",
         trial.compact: "### Did refitting at 1.38 GB restore searches?",
+        trial.project.SMALL: "### What does the last projection retain at 1.38 GB?",
+        trial.project.WIDE: "### What does the last projection retain at 1.62 GB?",
         trial.port138: "### Can the narrower correction preserve independent searches?",
         trial.span: "### How does folding the correction affect independent search and reasoning?",
         trial.attention: "### Does the attention edit retain autonomous searches?",
@@ -544,6 +548,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.attention,
                 trial.span,
                 trial.port138,
+                *trial.project.STUDIES,
             )
             else ("During" if study in trial.budget.STUDIES else "Shield"),
         ),
@@ -786,6 +791,7 @@ def intact():
     import rule_vote_normal
     import rule_vote_port_eval
     import rule_vote_position
+    import rule_vote_project_report
     import rule_vote_report
     import rule_vote_unseen
     import rule_width_mix_report
@@ -901,6 +907,7 @@ def intact():
         + rule_vote_decode.report()
         + rule_vote_head.report()
         + rule_vote_normal.report()
+        + rule_vote_project_report.report()
         + behavior(trial.vote, trial.vote.reset)
         + rule_card_contrast_report.deployment(trial.vote)
         + behavior(trial.attention, trial.attention.reset)
@@ -909,6 +916,10 @@ def intact():
         + rule_card_contrast_report.deployment(trial.span)
         + behavior(trial.port138, trial.port138.reset)
         + rule_card_contrast_report.deployment(trial.port138)
+        + behavior(trial.project.SMALL,trial.project.SMALL.reset)
+        + rule_card_contrast_report.deployment(trial.project.SMALL)
+        + behavior(trial.project.WIDE,trial.project.WIDE.reset)
+        + rule_card_contrast_report.deployment(trial.project.WIDE)
         + rule_math_guard_report.report()
         + behavior(trial.math_guard, trial.math_guard.reset)
         + rule_card_contrast_report.deployment(trial.math_guard)

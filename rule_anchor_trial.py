@@ -38,6 +38,7 @@ import rule_stride as stride
 import rule_tool_center as center
 import rule_vote_edit as vote
 import rule_vote_port as port138
+import rule_vote_project as project
 import rule_vote_rank as attention
 import rule_vote_span as span
 import rule_width_files as mix
@@ -90,6 +91,7 @@ NARROW_RESETS = (
     attention.reset,
     span.reset,
     port138.reset,
+    *(s.reset for s in project.STUDIES),
     STRIDE_RESET,
 )
 PACKED_STUDIES = (
@@ -119,7 +121,9 @@ PACKED_STUDIES = (
     attention,
     span,
     port138,
+    *project.STUDIES,
 )
+PACKED_RESETS = (vote.reset, attention.reset, span.reset, port138.reset, *(s.reset for s in project.STUDIES))
 WIDTH_STUDIES = (narrow, card, keep, prefix, *PACKED_STUDIES, stride)
 TURN_RESET = "turn-restored"
 ARMS = anchor.ARMS
@@ -173,6 +177,7 @@ def family(arm):
         attention,
         span,
         port138,
+        *project.STUDIES,
     ):
         if arm in (*study.ARMS, study.reset):
             return study, study.reset
@@ -283,7 +288,7 @@ def config(arm, panel):
         "control_record": digest(prev),
         "runtime": c.m.runtime.checked(),
     }
-    if arm in (vote.reset, attention.reset, span.reset, port138.reset):
+    if arm in PACKED_RESETS:
         restored = config(experiment.PARENT, panel)
         return {**restored, "role": cfg["role"]}
     if experiment in WIDTH_STUDIES:
@@ -313,7 +318,7 @@ def checked(arm, panel, path=None):
         data = doc["data"]
         if doc["config"] != cfg or digest(data) != doc["digest"]:
             raise ValueError("Changed catalog")
-        if arm in (vote.reset, attention.reset, span.reset, port138.reset):
+        if arm in PACKED_RESETS:
             experiment, _ = family(arm)
             checked(experiment.PARENT, panel)
             old = read(marker(experiment.PARENT, panel))["data"]
@@ -359,7 +364,7 @@ def run(arm, panel):
     if experiment in PACKED_STUDIES and arm != reset:
         model = experiment.model(arm)
     edit = None if arm in (reset, "bare") else experiment.path(arm)
-    if arm in (vote.reset, attention.reset, span.reset, port138.reset):
+    if arm in PACKED_RESETS:
         parent_study,_=family(experiment.PARENT)
         model = parent_study.model(experiment.PARENT)
         edit = parent_study.path(experiment.PARENT)

@@ -9005,6 +9005,18 @@ Swapping the entire state changed 44 of 576 original verdicts. Swapping everythi
 
 The added readout can use information available at layer 14. Its direction alone has little influence on the model’s ordinary decision under this intervention. That rules it out as a direct explanation of the verdict changes we measured. The earlier prompt positions and the remaining components of the state are still candidates. This result gives us no reason to remove the later layers.
 
+### What does the teacher solve on these records?
+
+With a limit of 24 tokens, the 120B teacher gave 775 complete replies on the 864 independent questions. The 1.62 GB model using its layer 14 readout gave 809. It missed 47 of the teacher’s successes and solved 81 cases the teacher missed. The advantage is inconclusive after grouping related questions by station pair. Fourteen pairs favored the readout and six favored the teacher, with a two-sided p value of 0.116. This panel informed the choice to generate answers using the classifier. The short budget also restricts the teacher’s ability to deliberate.
+
+### Can we put the comparison in the existing final layer?
+
+We exported twelve adapter changes, six at each width. In the [principal change](ACTIVATIONS.md#can-the-existing-last-projection-learn-a-decision-from-layer-14), one of four existing directions learns to correct the native output based on predictions from layer 14 of the wider student. Each training record receives a score fitted without its other questions. Only the last feed-forward down projection changes. The model still has to decide on its own whether to answer or request evidence.
+
+**The [first-choice forecast](reports/cognition.md#can-the-final-projection-take-over-the-earlier-readout) is mixed.** Using the stored original states, the 1.38 GB model would gain 75 and lose 50 of 864 decisions, reaching 532. It still has zero perfect groups of twelve. The 1.62 GB model would gain 54 and lose 110, dropping to 704. Preserving the additional direction with a larger adapter changes those two forecasts by zero and one answer respectively. This suggests that the rank limit alone is unlikely to explain the transfer loss.
+
+The last feed-forward contribution reconstructed from the original weights differs from the recorded contribution by about 0.8% in relative norm at 1.38 GB and 0.6% at 1.62 GB. These are checks on the calculation. Only actual generation from the reloaded files counts toward retention.
+
 ### Did protection repeat at 1.38 GB?
 
 **The smaller model kept more of its previous successes with protection. It still lost four searches that both it and the 120B teacher originally solved.** We repeated the [planned test](ACTIVATIONS.md#does-the-same-protection-survive-at-138-gb) in a second physical layout of the same pretrained student. We used the same training examples and measured the directions used by tools again in the narrower layers.

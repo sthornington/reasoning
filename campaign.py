@@ -79,6 +79,7 @@ def sequence_jobs():
     import rule_vote_port_eval
     import rule_vote_port_inputs
     import rule_vote_position
+    import rule_vote_project_eval
     import rule_vote_rank
     import rule_vote_span
     import rule_vote_span_inputs
@@ -420,6 +421,7 @@ def sequence_jobs():
                                 yield rule_anchor_trial.job(arm, "direct")
                             yield from (j for j in independent_votes if j.key.startswith("vote-independent-attn-"))
                             yield from (j for j in independent_votes if j.key == "vote-independent-teacher")
+                            yield from rule_vote_project_eval.rapid_jobs()
                             for arm in (*rule_vote_span.ARMS, rule_vote_span.reset):
                                 yield rule_anchor_trial.job(arm, "year")
                             for panel in ("fresh", "locked"):
@@ -428,6 +430,7 @@ def sequence_jobs():
                             for arm in (*rule_vote_port.ARMS, rule_vote_port.reset):
                                 yield rule_anchor_trial.job(arm, "year")
                             yield rule_vote_head.teacher_job()
+                            yield from rule_vote_project_eval.further_jobs()
                             # Check the registered arithmetic edits under new evidence
                             # and on unaided problems before moving to more refits.
                             for study in replication:
