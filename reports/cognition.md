@@ -44956,6 +44956,7 @@ The teacher controlled its own stopping within 768 tokens. It used 158,188 token
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 120B | 15 | 59 | 54 | 75 | 79 | 19 | 21 |
 | dual | 0 | 12 | 10 | 15 | 80 | 24 | 15 |
+| local | 0 | 1 | 2 | 3 | 47 | 17 | 5 |
 | self | 1 | 5 | 15 | 27 | 34 | 8 | 8 |
 
 For each class of 112 questions, Missing includes noncandidate, unfinished and unstable responses. Same gives the number of times the same name was chosen on both questions among pairs of legal answers. High gives the fraction of legal choices that maximize the truth count among problems where the target differs from that maximum. The equivalent pairs have the same correct name. The count pairs require a change of name.
@@ -44966,6 +44967,8 @@ For each class of 112 questions, Missing includes noncandidate, unfinished and u
 | 120B | four-distinct | 33 | 0/32 | 28/28 | 0/60 |
 | dual | middle-tie | 18 | 15/38 | 9/38 | 15/39 |
 | dual | four-distinct | 19 | 13/37 | 6/37 | 28/65 |
+| local | middle-tie | 8 | 26/48 | 9/48 | 27/50 |
+| local | four-distinct | 17 | 25/39 | 1/39 | 50/68 |
 | self | middle-tie | 0 | 18/56 | 27/56 | 16/56 |
 | self | four-distinct | 1 | 25/55 | 17/55 | 30/83 |
 
@@ -44980,6 +44983,13 @@ Gains and losses refer only to decisions the teacher solved. Each row compares i
 | dual | – | three | 79 | 58 | 21 | – | – |
 | dual | – | three-highest | 19 | 18 | 1 | – | – |
 | dual | – | four-possible | 21 | 10 | 11 | – | – |
+| local | dual | groups | 15 | 0 | 15 | 0 | 0 |
+| local | dual | count | 59 | 1 | 58 | 1 | 5 |
+| local | dual | equivalent | 54 | 1 | 53 | 1 | 3 |
+| local | dual | one | 75 | 2 | 73 | 2 | 12 |
+| local | dual | three | 79 | 31 | 48 | 8 | 35 |
+| local | dual | three-highest | 19 | 11 | 8 | 1 | 8 |
+| local | dual | four-possible | 21 | 3 | 18 | 2 | 9 |
 | self | dual | groups | 15 | 0 | 15 | 0 | 0 |
 | self | dual | count | 59 | 3 | 56 | 3 | 5 |
 | self | dual | equivalent | 54 | 9 | 45 | 8 | 2 |
@@ -44992,6 +45002,8 @@ Gains and losses refer only to decisions the teacher solved. Each row compares i
 |---|---|---:|---:|---:|---:|---:|
 | dual | first | 0 | 1,523,447,040 | 3,585.38 | 204.71 | 165524 |
 | dual | mixed | 0 | 1,523,447,040 | 3,585.38 | 206.33 | 165524 |
+| local | first | 0 | 1,259,613,440 | 3,333.76 | 182.27 | 119772 |
+| local | mixed | 0 | 1,259,613,440 | 3,333.76 | 180.14 | 119772 |
 | self | first | 0 | 1,523,447,040 | 3,585.38 | 38.69 | 10713 |
 | self | mixed | 0 | 1,523,447,040 | 3,585.38 | 39.50 | 10713 |
 
@@ -45089,6 +45101,8 @@ Each row starts from 112 original questions asking for the indicated number. Bef
 | 120B | 3 | 79 | 75 | 21 | 25 | 79 | 79 | 54 | 0 | 25 |
 | dual | 1 | 15 | 80 | 70 | 5 | 75 | 12 | 55 | 47 | 4 |
 | dual | 3 | 80 | 15 | 5 | 70 | 79 | 58 | 7 | 2 | 53 |
+| local | 1 | 3 | 47 | 45 | 1 | 75 | 2 | 32 | 31 | 1 |
+| local | 3 | 47 | 3 | 1 | 45 | 79 | 31 | 3 | 1 | 29 |
 | self | 1 | 27 | 34 | 19 | 12 | 75 | 18 | 25 | 14 | 7 |
 | self | 3 | 34 | 27 | 12 | 19 | 79 | 24 | 22 | 10 | 12 |
 
@@ -45098,6 +45112,7 @@ Each of 56 groups contains two decisions asking for one and two asking for three
 |---|---:|---:|---:|---:|---:|
 | 120B | 23 | 29 | 14 | 8 | 15 |
 | dual | 0 | 27 | 27 | 0 | 0 |
+| local | 0 | 9 | 9 | 0 | 0 |
 | self | 2 | 4 | 3 | 1 | 1 |
 
 ### Can we choose compact attention weights from their effect on the final prediction?

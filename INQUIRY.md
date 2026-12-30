@@ -10906,14 +10906,17 @@ The teacher generated 158,188 tokens in 1,384 seconds. Both students and teacher
 
 ### Can the two students follow a change of rule?
 
-Both 3.25B students repeated their entire paths in shuffled order. Each cell under a capability counts teacher successes the student retained. The times include generation for 224 questions in the first order.
+All three students repeated their entire paths in shuffled order. Each cell under a capability counts teacher successes the student retained. The times include generation for 224 questions in the first order.
 
 | Student | Change /59 | Equivalent /54 | Complete /15 | One /75 | Three /79 | Tokens | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Dual | 5 | 3 | 0 | 12 | 58 | 165,524 | 204.71 |
 | Self | 3 | 9 | 0 | 18 | 24 | 10,713 | 38.69 |
+| Local, 2.63B | 1 | 1 | 0 | 2 | 31 | 119,772 | 182.27 |
 
-Training for short deductions made Self much faster. It lost all five changing-rule pairs that Dual had shared with the teacher and gained three others. It gained eight equivalent pairs and lost two. Self solved one complete group the teacher had missed. Neither student retained any of the teacher's 15 complete groups.
+Training for short deductions made Self much faster. It lost all five changing-rule pairs that Dual had shared with the teacher and gained three others. It gained eight equivalent pairs and lost two. Self solved one complete group the teacher had missed. No student retained any of the teacher's 15 complete groups.
+
+The smaller Local file lost all five changing-rule pairs and all three equivalent pairs that Dual had shared with the teacher. It gained one in each category. It saved 17.3% of weight bytes and 7.0% of reported buffers. Elapsed time fell by 11% with 28% fewer tokens generated. That time difference cannot be attributed to the smaller file alone.
 
 ### Why does the wording of an equivalent decision matter?
 
@@ -10924,8 +10927,9 @@ Consider a puzzle with four statements. If exactly one is true, exactly three of
 | 120B | 75 | 79 | 25 | 21 | 75 → 54 |
 | Dual | 15 | 80 | 70 | 5 | 12 → 55 |
 | Self | 27 | 34 | 19 | 12 | 18 → 25 |
+| Local, 2.63B | 3 | 47 | 45 | 1 | 2 → 32 |
 
-The large effect was specific to Dual. For the two different names in each group it got both right on 27 of 56 groups when asking for three and on none when asking for one. Self got both on four groups asking for three and two asking for one. These questions were already used to identify the asymmetry. Rewriting this exact form of a puzzle is a diagnostic. It requires no weight change and gives no evidence of improvement on unfamiliar reasoning tasks.
+The effect recurred in the physically smaller file. For the two different names in each group, Dual got both right on 27 of 56 groups when asking for three and on none when asking for one. Local got both right on nine groups asking for three and none asking for one. Self got both on four groups asking for three and two asking for one. These questions were already used to identify the asymmetry. Rewriting this exact form of a puzzle is a diagnostic. It requires no weight change and gives no evidence of improvement on unfamiliar reasoning tasks.
 
 ### Did the same opening restore other skills?
 
