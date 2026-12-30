@@ -43,3 +43,22 @@ class LiveGuard(unittest.TestCase):
         self.assertEqual(jobs[-1].marker, g.DONE)
         self.assertEqual(jobs[0].requires, (g.previous.marker(g.previous.RESET),))
         self.assertEqual(len(jobs), 4)
+
+
+class Deployment(unittest.TestCase):
+    def test_jobs(self):
+        import itertools
+
+        import dense_live_trial as d
+
+        jobs = list(d.jobs())
+        self.assertIn(g.DONE, jobs[0].requires)
+        for a, b in itertools.pairwise(jobs):
+            self.assertIn(a.marker, b.requires)
+        self.assertEqual(jobs[-1].marker, d.marker(d.RESET, True))
+        for k in g.ARMS:
+            self.assertEqual(d.adapter(k, True), g.path(k, True))
+            self.assertEqual(d.adapter(k), g.path(k))
+        self.assertIsNone(d.adapter(d.RESET))
+        self.assertEqual(d.adapter(d.RESET, True), d.tools.path(d.tools.RESET))
+        self.assertEqual(d.adapter(d.FULL), d.f.path(d.FULL))
