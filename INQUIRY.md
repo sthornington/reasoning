@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-The 120B teacher solved all 192 questions on a separate test with time to deliberate. For immediate decisions, we screened all 26 student layers for one that could predict the teacher’s internal signal from a single prompt. Even the best layer had more average prediction error than making no change.
+The 120B teacher solved all 192 questions on a separate test with time to deliberate. On 256 new immediate decisions, the selected layer 23 edit improved the student from 140 to 143. It broke 11 searches the student previously solved and fixed only one. We ruled out the edit for deployment.
 
 On 256 immediate decisions the 120B teacher scored 191, the compact student 132 and the student with the layer 20 edit 130. Giving the student a live teacher signal and four related questions raised its score to 145. One teacher score matched eight internal coordinates on that test.
 
@@ -9798,6 +9798,28 @@ These questions differ from the 256 immediate decisions above. The two totals ca
 After selection we measured the saved updates on the earlier development questions. On the first wording the error fell from 3.11 to 1.36. On the second it rose from 0.77 to 1.12. A shared shift across all four questions still accounted for 78% and 65% of the squared length of the layer 23 prediction. A useful distinction between questions can be buried under a much larger shift in the same direction for every answer.
 
 The new file adds 73,728 parameters in 147,776 bytes. We reproduced the older layer 20 updates exactly before fitting the new layer, then reproduced both the new independent files and the files with the tool adapter in a second run. The [decision test](ACTIVATIONS.md#can-the-student-predict-the-interaction-from-one-prompt-at-another-layer) uses two unseen wordings and tests each prompt independently.
+
+### Did the selected layer help on fresh questions?
+
+**We ruled out the layer 23 edit.** Across two new wordings the student fixed four mistakes and broke one correct answer. Its total rose by three, all on the second wording. The estimated 95% intervals for the changes were −3 to 3 and 0 to 6 answers. The [paired analysis](reports/cognition.md#did-choosing-the-site-by-prediction-improve-independent-decisions) resamples complete groups of related questions within each family.
+
+| Independent immediate decisions | First /128 | Second /128 | Total /256 | Teacher wins kept /192 | Groups /64 |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher, first ordinary run | 96 | 96 | 192 | 192 | 32 |
+| Compact student | 65 | 75 | 140 | 121 | 2 |
+| Previous layer 20 edit | 66 | 75 | 141 | 121 | 1 |
+| Selected layer 23 edit | 65 | 78 | 143 | 124 | 3 |
+| Layer 23 trained on the teacher score | 66 | 78 | 144 | 125 | 3 |
+| Shuffled supervision | 65 | 73 | 138 | 119 | 1 |
+| Reversed change | 68 | 72 | 140 | 115 | 0 |
+
+The [teacher intervention](reports/cognition.md#did-the-teacher-still-use-the-eight-directions-on-the-new-questions) repeated on both wordings. Removing the eight directions lowered the mean score favoring the right answer by 0.93 to 1.32. These drops exceeded the largest drift of 0.043 and every matched scramble. The effects on decisions varied from zero to seven losses in the total. In the first ordinary pass the teacher solved all 64 logic questions and all 64 supplied evidence questions, but only 32 of 64 in each of arithmetic and lookup. A [matched deliberation test](ACTIVATIONS.md#does-the-teacher-supply-a-better-target-after-thinking) uses the same questions.
+
+The [independent search test](reports/cognition.md#how-many-tool-successes-did-the-selected-layer-keep) found a larger cost. Search completions fell from 37 to 27 of 192. Among the 11 lost successes, two failed at the first lookup, seven at a later lookup and two at the final answer or citation. The model gained one reading with evidence supplied, reaching 2 of 48. Its combined tool adapter occupied 1,206,624 bytes. Both catalogs together took 13.93 seconds after startup with 3,227 MiB of reported buffers. The shuffled control solved 38 searches but lost eight previous successes.
+
+### Did predictions from different layers cancel the shared shift?
+
+**Averaging all 26 predictions helped but fell short.** The mean error across held-out families fell from 1.39 for the best individual layer to 1.11. Predicting zero gives 1.00. On the two earlier development wordings, the shared shift still accounted for 84% and 57% of the squared length of the average prediction. None of the [six combinations](reports/cognition.md#did-combining-layers-improve-the-single-question-prediction) beat both individual comparisons and predicting zero on all three measures. We stopped before exporting a multilayer edit.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

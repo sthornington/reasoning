@@ -37200,6 +37200,208 @@ The next table checks the exported adapter on earlier development questions. Ori
 | selected | second | 64.95% | 3.55% | 9.04% | 22.46% | 0.3679 | 0.8726 | 1.1194 |
 | selected | irrelevant | 48.94% | 47.59% | 1.39% | 2.08% | -0.0096 | 5.0540 | 26.6406 |
 
+### Did combining layers improve the single-question prediction?
+
+These [multiple-layer comparisons](ACTIVATIONS.md#do-several-student-layers-agree-on-the-signal-in-one-prompt) use full precision fits before export. Each held-out family and each earlier development wording is scored against predicting no change, which gives one. Three uses layers 20, 23 and 25. Last8 uses layers 18 through 25. Mean averages the individual predictions and joint fits all inputs together. No weight changes are applied.
+
+| Method | Arithmetic | Logic | Evidence | Lookup | Held-out mean | Earlier first | Earlier second |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| layer20 | 3.5009 | 1.8055 | 1.5284 | 4.1178 | 2.7382 | 3.1093 | 0.7724 |
+| layer23 | 2.2731 | 0.8440 | 1.1999 | 1.2341 | 1.3877 | 1.3571 | 1.1193 |
+| three mean | 1.6792 | 1.3796 | 1.1968 | 1.3505 | 1.4015 | 1.3789 | 1.0707 |
+| three joint | 1.8559 | 1.6903 | 1.1792 | 1.2345 | 1.4900 | 1.5465 | 1.1526 |
+| last8 mean | 2.4650 | 1.8947 | 1.1031 | 0.9232 | 1.5965 | 1.4681 | 0.8620 |
+| last8 joint | 3.3941 | 2.0188 | 1.0962 | 0.9353 | 1.8611 | 1.6097 | 0.9327 |
+| all26 mean | 1.1834 | 1.1855 | 1.1254 | 0.9383 | 1.1082 | 1.0198 | 0.8045 |
+| all26 joint | 2.2975 | 1.5422 | 1.1203 | 0.8819 | 1.4605 | 1.1877 | 0.7909 |
+
+Methods beating both individual layers and predicting no change on the mean and each earlier wording were none.
+
+### Did the teacher still use the eight directions on the new questions?
+
+There are 128 fresh questions per wording. Each repeat captures the intact teacher, removes the eight directions, removes a shuffled version of the same length in a separate run, and replays the unmodified teacher. The second repeat reverses intervention order. Drop measures the fall in mean score favoring the right answer. Drift is the largest absolute difference between the unmodified comparisons. The ordinary column counts correct decisions during replay.
+
+| Wording | Repeat | Ordinary | Captured | Remove eight | Scrambled | Drop | Scrambled drop | Drift |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| first | 1 | 96 | 96 | 94 | 96 | 0.9336 | -0.0371 | 0.0273 |
+| first | 2 | 96 | 96 | 96 | 96 | 0.9824 | 0.0098 | 0.0273 |
+| second | 1 | 96 | 99 | 93 | 97 | 1.3203 | -0.0078 | 0.0430 |
+| second | 2 | 99 | 98 | 91 | 96 | 1.2813 | -0.0312 | 0.0430 |
+
+| Wording | Ordinary run | Family | Right /32 | Groups /8 |
+|---|---:|---|---:|---:|
+| first | 1 | balance | 16 | 0 |
+| first | 1 | logic | 32 | 8 |
+| first | 1 | evidence | 32 | 8 |
+| first | 1 | lookup | 16 | 0 |
+| first | 2 | balance | 16 | 0 |
+| first | 2 | logic | 32 | 8 |
+| first | 2 | evidence | 32 | 8 |
+| first | 2 | lookup | 16 | 0 |
+| second | 1 | balance | 16 | 0 |
+| second | 1 | logic | 32 | 8 |
+| second | 1 | evidence | 32 | 8 |
+| second | 1 | lookup | 16 | 0 |
+| second | 2 | balance | 19 | 0 |
+| second | 2 | logic | 32 | 8 |
+| second | 2 | evidence | 32 | 8 |
+| second | 2 | lookup | 16 | 0 |
+
+### Did choosing the site by prediction improve independent decisions?
+
+The new panels come first. Earlier first, earlier second and irrelevant are development checks. Compact is the baseline. Eight is the selected edit. Score, shuffle and reverse use the same layer. Layer20 is the prior edit. Kept and missed use the teacher’s first ordinary run. Gained and lost compare with Compact. Flips count inconsistent decisions after an irrelevant change.
+
+| File | Added parameters | Added bytes | Seconds for 576 decisions including load |
+|---|---:|---:|---:|
+| compact | 0 | 0 | 9.13 |
+| eight | 73,728 | 147,776 | 9.15 |
+| score | 73,728 | 147,776 | 9.12 |
+| shuffle | 73,728 | 147,776 | 9.14 |
+| reverse | 73,728 | 147,776 | 9.15 |
+| layer20 | 49,152 | 98,624 | 9.13 |
+| reopen | 0 | 0 | 9.10 |
+
+| Fresh first | Domain | Right | Gained | Lost | Groups | Kept | Missed | Missed groups | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 65 | 0 | 0 | 0 | 49 | 47 | 16 | — |
+| compact | balance | 16 | 0 | 0 | 0 | 0 | 16 | 0 | — |
+| compact | logic | 16 | 0 | 0 | 0 | 16 | 16 | 8 | — |
+| compact | evidence | 17 | 0 | 0 | 0 | 17 | 15 | 8 | — |
+| compact | lookup | 16 | 0 | 0 | 0 | 16 | 0 | 0 | — |
+| eight | all | 65 | 1 | 1 | 0 | 49 | 47 | 16 | — |
+| eight | balance | 16 | 0 | 0 | 0 | 0 | 16 | 0 | — |
+| eight | logic | 16 | 0 | 0 | 0 | 16 | 16 | 8 | — |
+| eight | evidence | 17 | 1 | 1 | 0 | 17 | 15 | 8 | — |
+| eight | lookup | 16 | 0 | 0 | 0 | 16 | 0 | 0 | — |
+| score | all | 66 | 2 | 1 | 0 | 50 | 46 | 16 | — |
+| score | balance | 16 | 0 | 0 | 0 | 0 | 16 | 0 | — |
+| score | logic | 16 | 0 | 0 | 0 | 16 | 16 | 8 | — |
+| score | evidence | 18 | 2 | 1 | 0 | 18 | 14 | 8 | — |
+| score | lookup | 16 | 0 | 0 | 0 | 16 | 0 | 0 | — |
+| shuffle | all | 65 | 0 | 0 | 0 | 49 | 47 | 16 | — |
+| reverse | all | 68 | 3 | 0 | 0 | 52 | 44 | 16 | — |
+| layer20 | all | 66 | 2 | 1 | 0 | 50 | 46 | 16 | — |
+| reopen | all | 65 | 0 | 0 | 0 | 49 | 47 | 16 | — |
+
+| Fresh second | Domain | Right | Gained | Lost | Groups | Kept | Missed | Missed groups | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 75 | 0 | 0 | 2 | 72 | 24 | 14 | — |
+| compact | balance | 16 | 0 | 0 | 0 | 13 | 3 | 0 | — |
+| compact | logic | 26 | 0 | 0 | 2 | 26 | 6 | 6 | — |
+| compact | evidence | 17 | 0 | 0 | 0 | 17 | 15 | 8 | — |
+| compact | lookup | 16 | 0 | 0 | 0 | 16 | 0 | 0 | — |
+| eight | all | 78 | 3 | 0 | 3 | 75 | 21 | 13 | — |
+| eight | balance | 16 | 0 | 0 | 0 | 13 | 3 | 0 | — |
+| eight | logic | 27 | 1 | 0 | 3 | 27 | 5 | 5 | — |
+| eight | evidence | 19 | 2 | 0 | 0 | 19 | 13 | 8 | — |
+| eight | lookup | 16 | 0 | 0 | 0 | 16 | 0 | 0 | — |
+| score | all | 78 | 3 | 0 | 3 | 75 | 21 | 13 | — |
+| score | balance | 16 | 0 | 0 | 0 | 13 | 3 | 0 | — |
+| score | logic | 27 | 1 | 0 | 3 | 27 | 5 | 5 | — |
+| score | evidence | 19 | 2 | 0 | 0 | 19 | 13 | 8 | — |
+| score | lookup | 16 | 0 | 0 | 0 | 16 | 0 | 0 | — |
+| shuffle | all | 73 | 1 | 3 | 1 | 70 | 26 | 15 | — |
+| reverse | all | 72 | 10 | 13 | 0 | 63 | 33 | 16 | — |
+| layer20 | all | 75 | 3 | 3 | 1 | 71 | 25 | 15 | — |
+| reopen | all | 75 | 0 | 0 | 2 | 72 | 24 | 14 | — |
+
+| Earlier first | Domain | Right | Gained | Lost | Groups | Kept | Missed | Missed groups | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 75 | 0 | 0 | 3 | 73 | 24 | 12 | — |
+| compact | balance | 16 | 0 | 0 | 0 | 14 | 4 | 0 | — |
+| compact | logic | 18 | 0 | 0 | 0 | 18 | 13 | 7 | — |
+| compact | evidence | 25 | 0 | 0 | 3 | 25 | 7 | 5 | — |
+| compact | lookup | 16 | 0 | 0 | 0 | 16 | 0 | 0 | — |
+| eight | all | 76 | 3 | 2 | 3 | 74 | 23 | 12 | — |
+| eight | balance | 16 | 0 | 0 | 0 | 14 | 4 | 0 | — |
+| eight | logic | 20 | 2 | 0 | 0 | 20 | 11 | 7 | — |
+| eight | evidence | 24 | 1 | 2 | 3 | 24 | 8 | 5 | — |
+| eight | lookup | 16 | 0 | 0 | 0 | 16 | 0 | 0 | — |
+| score | all | 76 | 3 | 2 | 3 | 74 | 23 | 12 | — |
+| score | balance | 16 | 0 | 0 | 0 | 14 | 4 | 0 | — |
+| score | logic | 20 | 2 | 0 | 0 | 20 | 11 | 7 | — |
+| score | evidence | 24 | 1 | 2 | 3 | 24 | 8 | 5 | — |
+| score | lookup | 16 | 0 | 0 | 0 | 16 | 0 | 0 | — |
+| shuffle | all | 72 | 1 | 4 | 0 | 70 | 27 | 15 | — |
+| reverse | all | 72 | 2 | 5 | 1 | 68 | 29 | 14 | — |
+| layer20 | all | 73 | 2 | 4 | 1 | 70 | 27 | 14 | — |
+| reopen | all | 75 | 0 | 0 | 3 | 73 | 24 | 12 | — |
+
+| Earlier second | Domain | Right | Gained | Lost | Groups | Kept | Missed | Missed groups | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 57 | 0 | 0 | 1 | 40 | 54 | 15 | — |
+| compact | balance | 16 | 0 | 0 | 0 | 0 | 16 | 0 | — |
+| compact | logic | 23 | 0 | 0 | 1 | 23 | 9 | 7 | — |
+| compact | evidence | 16 | 0 | 0 | 0 | 16 | 16 | 8 | — |
+| compact | lookup | 2 | 0 | 0 | 0 | 1 | 13 | 0 | — |
+| eight | all | 59 | 3 | 1 | 1 | 40 | 54 | 15 | — |
+| eight | balance | 17 | 1 | 0 | 0 | 1 | 15 | 0 | — |
+| eight | logic | 23 | 0 | 0 | 1 | 23 | 9 | 7 | — |
+| eight | evidence | 16 | 0 | 0 | 0 | 16 | 16 | 8 | — |
+| eight | lookup | 3 | 2 | 1 | 0 | 0 | 14 | 0 | — |
+| score | all | 59 | 3 | 1 | 1 | 40 | 54 | 15 | — |
+| score | balance | 17 | 1 | 0 | 0 | 1 | 15 | 0 | — |
+| score | logic | 23 | 0 | 0 | 1 | 23 | 9 | 7 | — |
+| score | evidence | 16 | 0 | 0 | 0 | 16 | 16 | 8 | — |
+| score | lookup | 3 | 2 | 1 | 0 | 0 | 14 | 0 | — |
+| shuffle | all | 63 | 6 | 0 | 1 | 45 | 49 | 15 | — |
+| reverse | all | 69 | 13 | 1 | 0 | 50 | 44 | 16 | — |
+| layer20 | all | 57 | 1 | 1 | 0 | 40 | 54 | 16 | — |
+| reopen | all | 57 | 0 | 0 | 1 | 40 | 54 | 15 | — |
+
+| irrelevant | Domain | Right | Gained | Lost | Groups | Kept | Missed | Missed groups | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 41 | 0 | 0 | 5 | 33 | 16 | 3 | 3 |
+| compact | balance | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
+| compact | logic | 16 | 0 | 0 | 4 | 16 | 0 | 0 | 0 |
+| compact | evidence | 9 | 0 | 0 | 1 | 9 | 7 | 3 | 3 |
+| compact | lookup | 8 | 0 | 0 | 0 | 8 | 1 | 0 | 0 |
+| eight | all | 41 | 1 | 1 | 5 | 33 | 16 | 3 | 3 |
+| eight | balance | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
+| eight | logic | 16 | 0 | 0 | 4 | 16 | 0 | 0 | 0 |
+| eight | evidence | 10 | 1 | 0 | 1 | 10 | 6 | 3 | 2 |
+| eight | lookup | 7 | 0 | 1 | 0 | 7 | 2 | 0 | 1 |
+| score | all | 41 | 1 | 1 | 5 | 33 | 16 | 3 | 3 |
+| score | balance | 8 | 0 | 0 | 0 | 0 | 8 | 0 | 0 |
+| score | logic | 16 | 0 | 0 | 4 | 16 | 0 | 0 | 0 |
+| score | evidence | 10 | 1 | 0 | 1 | 10 | 6 | 3 | 2 |
+| score | lookup | 7 | 0 | 1 | 0 | 7 | 2 | 0 | 1 |
+| shuffle | all | 41 | 1 | 1 | 5 | 33 | 16 | 3 | 1 |
+| reverse | all | 41 | 1 | 1 | 5 | 33 | 16 | 3 | 1 |
+| layer20 | all | 40 | 0 | 1 | 5 | 32 | 17 | 3 | 4 |
+| reopen | all | 41 | 0 | 0 | 5 | 33 | 16 | 3 | 3 |
+
+The selected edit failed the independent decision test. Each fresh wording requires retaining all teacher successes and beating Compact, Layer20 and Shuffle. Reloading the unmodified file reproduced all 576 original scores.
+
+Exploratory paired differences below subtract the second condition from the first. Each 95% percentile interval uses 4,000 draws of whole quartets with replacement within each domain. The intervals describe variation across these questions. They exclude uncertainty across wording families, teacher restarts and model training runs.
+
+| Set | Comparison | Signed score | Interval | Correct count | Interval |
+|---|---|---:|---|---:|---|
+| Fresh first | Eight minus compact | 0.050 | 0.032 to 0.069 | 0 | -3 to 3 |
+| Fresh first | Eight minus layer20 | 0.020 | 0.005 to 0.033 | -1 | -3 to 0 |
+| Fresh first | Eight minus shuffle | 0.065 | 0.045 to 0.087 | 0 | -3 to 3 |
+| Fresh first | Eight minus score | -0.004 | -0.007 to -0.001 | -1 | -3 to 0 |
+| Fresh second | Eight minus compact | 0.225 | 0.193 to 0.257 | 3 | 0 to 6 |
+| Fresh second | Eight minus layer20 | 0.114 | 0.091 to 0.138 | 3 | -2 to 8 |
+| Fresh second | Eight minus shuffle | 0.217 | 0.189 to 0.245 | 5 | 2 to 9 |
+| Fresh second | Eight minus score | -0.034 | -0.040 to -0.029 | 0 | 0 to 0 |
+
+### How many tool successes did the selected layer keep?
+
+These are independent searches with a 24-token limit per student action and a separate reading control. The teacher had more time. Gains and losses compare with the original tool adapter. Missed counts reference successes absent from that student. Pad adds empty columns at the chosen layer.
+
+| File | Searches /192 | Gained | Lost | Missed | Readings /48 | Gained | Lost | Missed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 |
+| pad | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 |
+| eight | 27 | 1 | 11 | 162 | 2 | 1 | 0 | 46 |
+| score | 26 | 0 | 11 | 163 | 2 | 1 | 0 | 46 |
+| shuffle | 38 | 9 | 8 | 151 | 3 | 2 | 0 | 45 |
+| reverse | 36 | 12 | 13 | 153 | 2 | 1 | 0 | 46 |
+| reopen | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 |
+
+Restoring the original tool adapter reproduced every original action.
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

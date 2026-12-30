@@ -4,6 +4,7 @@ from statistics import mean
 
 import dense_interior_report as r
 import dense_predict_check as check
+import dense_predict_pool as pool
 import dense_predict_trial as trial
 from followups import row
 
@@ -54,6 +55,31 @@ def screen():
     return [*lines, ""]
 
 
+def multiple():
+    if not pool.DONE.exists():
+        return []
+    results = pool.checked()
+    lines = [
+        "### Did combining layers improve the single-question prediction?",
+        "",
+        "These [multiple-layer comparisons](ACTIVATIONS.md#do-several-student-layers-agree-on-the-signal-in-one-prompt) use full precision fits before export. Each held-out family and each earlier development wording is scored against predicting no change, which gives one. Three uses layers 20, 23 and 25. Last8 uses layers 18 through 25. Mean averages the individual predictions and joint fits all inputs together. No weight changes are applied.",
+        "",
+        "| Method | Arithmetic | Logic | Evidence | Lookup | Held-out mean | Earlier first | Earlier second |",
+        "|---|" + "---:|" * 7,
+    ]
+    for key, z in results.items():
+        lines.append(row(key, *[f"{v:.4f}" for v in (*z["omitted"], *pool.score(z))]))
+    passed = ", ".join(pool.passing(results)) or "none"
+    lines.extend(
+        [
+            "",
+            f"Methods beating both individual layers and predicting no change on the mean and each earlier wording were {passed}.",
+            "",
+        ]
+    )
+    return lines
+
+
 def teacher():
     lines = [
         "### Did the teacher still use the eight directions on the new questions?",
@@ -65,12 +91,17 @@ def teacher():
     ]
     cfg = a.config()
     refs = []
+    domains = []
     for name, items in c.cases().items():
         record = a.checked(cfg, name)
         runs = record["runs"]
         refs.append(runs[0][s.REPLAY])
         _, drift = r.noise(items, runs)
         for j, run in enumerate(runs, 1):
+            for domain in t.c.DOMAINS:
+                ix = [i for i, q in enumerate(items) if q.domain == domain]
+                _, right, groups, _ = r.stats(items, run[s.REPLAY], ix)
+                domains.append(row(name, j, domain, len(right), len(groups)))
             obs = {k: r.stats(items, z, range(len(items))) for k, z in run.items()}
             drops = [obs[s.OPEN][0] - obs[k][0] for k in (t.CORE, t.RANDOM)]
             lines.append(
@@ -81,7 +112,14 @@ def teacher():
                     *[f"{v:.4f}" for v in (*drops, drift)],
                 )
             )
-    return [*lines, ""], refs
+    return [
+        *lines,
+        "",
+        "| Wording | Ordinary run | Family | Right /32 | Groups /8 |",
+        "|---|---:|---|---:|---:|",
+        *domains,
+        "",
+    ], refs
 
 
 def gate(pairs):
@@ -135,6 +173,7 @@ def scores(refs):
         *[t.checked(cfg, old, k)["runs"][0][s.REPLAY] for k in (t.A, t.B, t.NULL)],
     ]
     pairs = []
+    comparisons = []
     start = 0
     names = ("Fresh first", "Fresh second", "Earlier first", "Earlier second", t.NULL)
     for j, (name, batch, ref) in enumerate(
@@ -153,6 +192,13 @@ def scores(refs):
         )
         if j < 2:
             ix = range(len(batch))
+            if trial.RESET in tests:
+                comparisons.extend(
+                    r.interval_row(
+                        name, "Eight minus " + k, batch, part[f.TRANSFER], part[k]
+                    )
+                    for k in (f.BASE, trial.PRIOR, f.SHUFFLE, f.SCORE)
+                )
             pairs.append(
                 (
                     r.stats(batch, ref, ix)[1],
@@ -167,6 +213,8 @@ def scores(refs):
                 "",
             ]
         )
+    if comparisons:
+        lines.extend(r.uncertainty(comparisons))
     return lines
 
 
@@ -210,6 +258,7 @@ def report(reference):
     if not m.DONE.exists():
         return []
     lines = screen()
+    lines.extend(multiple())
     if a.DONE.exists():
         a.complete()
         results, refs = teacher()

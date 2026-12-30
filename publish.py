@@ -675,6 +675,8 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="inquiry.html#did-the-selected-layer-help-on-fresh-questions">Fresh decisions and search losses →</a> &nbsp;
+<a href="inquiry.html#did-predictions-from-different-layers-cancel-the-shared-shift">Multiple layers →</a> &nbsp;
 <a href="inquiry.html#what-can-the-teacher-do-with-time-to-deliberate">192 independent answers →</a> &nbsp;
 <a href="inquiry.html#does-moving-the-edit-solve-the-prediction-problem">All 26 student layers →</a> &nbsp;
 <a href="inquiry.html#did-eight-coordinates-beat-one-teacher-score">One teacher score or eight coordinates? →</a> &nbsp;
