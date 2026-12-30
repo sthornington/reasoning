@@ -10233,6 +10233,27 @@ Layer 25 produced the largest shift, ranging from +0.302 to +0.396 across the ei
 
 Discrimination measures how much more the model favors yes when yes is correct, divided by two. The drop from 0.124 to 0.029 suggests another problem beyond the shared preference. A correction that subtracts the same amount on both sides cannot restore the missing distinction. These are measurements with the correct history supplied.
 
+**The prediction about preference held on Conditional.** On six [separate check batches](reports/cognition.md#does-the-preferred-answer-shift-on-held-out-histories), changing layer 25 increased the average preference for yes by 0.363 logits in BF16 and 0.344 in FP32. Changing the weak layer or rotating the same differences among other groups shifted the preference by at most 0.051 in absolute value. Starting with Local scales and reversing the layer 25 swap reduced the preference by 0.325 and 0.321 logits respectively.
+
+The exported layer 25 change modified 66,914 existing scale fields. All other bytes matched. Its verdicts after reloading reproduced the BF16 intervention. Both original files also replayed. The starting model solved two of 18 pairs. Changing layer 25 left one correct pair in BF16 and zero in FP32. Rotating the changes preserved a score of two at both precisions. We found a reproducible way to change the preference on this layout. It did not improve the decision.
+
+### Could one adjustment recover the lost decisions?
+
+**At most three of 18 pairs could be solved by shifting the preference uniformly on the starting Conditional model.** On this [exploratory check](reports/cognition.md#could-a-single-answer-adjustment-recover-the-decisions), we let the answer key choose the best possible adjustment and ignored all tokens except YES and NO. In BF16, 14 pairs changed scores in the right direction, but only three of those pairs could fit the same threshold. The other eleven needed incompatible adjustments. In FP32, 13 were correctly ordered and the upper limit stayed at three.
+
+For a transfer check we selected adjustments on eight training batches and kept them fixed on the six check batches. The model saw each question separately with the right earlier actions supplied. Three adjustments allowed a different threshold after two lookups, after a catalog lookup alone and after reading the supplied evidence.
+
+| Starting Conditional model | Training pairs /24 | Check pairs /18 in BF16 | Check pairs /18 in FP32 |
+|---|---:|---:|---:|
+| No adjustment | 4 | 2 | 2 |
+| One learned adjustment | 6 | 1 | 1 |
+| Three learned adjustments | 13 | 4 | 4 |
+| Best three chosen with that panel's answers | 13 | 7 | 6 |
+
+We [tried all six assignments](reports/cognition.md#does-it-matter-which-context-receives-each-adjustment) of the same three adjustments. On the starting model, the best alternative solved three pairs in BF16 and two in FP32. On the chosen and weak layer edits, another assignment tied the intended one at each precision. The small advantage on the starting model therefore needs independent replication.
+
+Four complete binary decisions still leave 14 failures. The model must also choose its own actions and produce a correct citation. The [calculation](ACTIVATIONS.md#how-much-can-a-fixed-preference-correction-recover) changes no deployed weights and adds no points to the autonomous results.
+
 ### Did the last layer still distinguish opposite questions?
 
 On six separate batches with the correct earlier steps supplied, the first edited model showed a small distinction between the two answers. It gave the expected verdict a higher relative score on the appropriate side in 14 of 18 pairs, but both correct tokens ranked first in just two pairs.

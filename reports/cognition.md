@@ -39785,6 +39785,76 @@ Preference averages YES minus NO logits across both questions. Discrimination is
 | 24 | — | 24 | 18 | 3 | 24 | +0.18880 | +0.26302 | +0.11849 | -0.00521 |
 | 25 | chosen | 24 | 16 | 2 | 24 | +0.27734 | +0.35156 | +0.11068 | -0.01302 |
 
+### Does the preferred answer shift on held out histories?
+
+Each row uses six separate batches. Conditional and Local in the Scales column refer to all 26 layers. Chosen and Weak replace one projection with Local scales. Cycle rotates the differences among common groups within each output row of the chosen layer. Reverse starts with Local scales and restores Conditional scales at that layer. Shifts are relative to the starting scales for each change. FP32 repeats the calculation on the same decoded weights and histories.
+
+| Layout | Precision | Scales | Pairs | Ordered | Both | Commands | Preference | Shift | Discrimination | Shift |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| conditional | bf16 | conditional | 18 | 14 | 2 | 18 | -0.01215 | +0.00000 | +0.07465 | +0.00000 |
+| conditional | bf16 | local | 18 | 6 | 0 | 12 | +2.36806 | +2.38021 | +0.00347 | -0.07118 |
+| conditional | bf16 | chosen | 18 | 14 | 1 | 18 | +0.35069 | +0.36285 | +0.06597 | -0.00868 |
+| conditional | bf16 | weak | 18 | 12 | 3 | 18 | -0.02604 | -0.01389 | +0.07118 | -0.00347 |
+| conditional | bf16 | cycle | 18 | 13 | 2 | 18 | -0.02431 | -0.01215 | +0.06944 | -0.00521 |
+| conditional | bf16 | reverse | 18 | 3 | 0 | 12 | +2.04340 | -0.32465 | -0.00868 | -0.01215 |
+| conditional | fp32 | conditional | 18 | 13 | 2 | 18 | +0.02438 | +0.00000 | +0.06596 | +0.00000 |
+| conditional | fp32 | local | 18 | 11 | 0 | 12 | +2.36845 | +2.34407 | +0.00348 | -0.06248 |
+| conditional | fp32 | chosen | 18 | 13 | 0 | 18 | +0.36854 | +0.34416 | +0.06731 | +0.00135 |
+| conditional | fp32 | weak | 18 | 13 | 1 | 18 | +0.07510 | +0.05072 | +0.06421 | -0.00175 |
+| conditional | fp32 | cycle | 18 | 13 | 2 | 18 | +0.00629 | -0.01809 | +0.06571 | -0.00025 |
+| conditional | fp32 | reverse | 18 | 11 | 0 | 12 | +2.04726 | -0.32119 | +0.00332 | -0.00016 |
+
+Fields counts modified Q3_K scale fields relative to the starting file. All other bytes matched. Each file has 2,631,564,288 parameters and occupies 1,258,392,480 bytes. Reopening reproduced the BF16 intervention and removing the interventions restored the original outputs. The prediction is scored once per layout. At both precisions the full transfer must raise preference, the chosen increase must exceed both absolute controls and the reverse change must lower preference. Autonomous decisions are a separate test.
+
+| Layout | Swap | Layer | Fields | Layout passed preference test |
+|---|---|---:|---:|---|
+| conditional | chosen | 25 | 66,914 | yes |
+| conditional | weak | 3 | 70,162 | yes |
+| conditional | cycle | 25 | 66,929 | yes |
+| conditional | reverse | 25 | 66,914 | yes |
+
+### Could a single answer adjustment recover the decisions?
+
+This exploratory calculation holds every history and both verdict scores fixed. Add one constant to YES across all questions. A pair can succeed only if that constant exceeds the NO lead on the yes question and stays at or below the NO lead on the no question. NO wins exact ties by token order. We count how many of these intervals overlap. Actual counts both correct tokens leading the full vocabulary. All other scores compare only YES and NO, in exact arithmetic on the saved margins. They cannot establish independent tool use.
+
+Zero uses the original margins. Fit applies the adjustment chosen on the eight Conditional discovery batches to the six separate check batches, even for Local. Context fits three adjustments instead, one for each earlier action history. The histories cover two lookups, a catalog lookup alone and reading with the evidence supplied. We chose among zero and the midpoints between consecutive distinct thresholds, favoring the smallest absolute adjustment and then the lower one on a tie. Cycle and Reverse had no discovery measurements.
+
+Best uses an adjustment chosen after seeing the answers in that row. Three permits one per verdict position in each batch, shared across batches. Ordered permits a different adjustment per pair. These are optimistic diagnostic limits. Wrong order counts pairs no adjustment shared within the pair can fix. Conflict counts the minimum number of correctly ordered pairs lost when all must share one adjustment.
+
+| Layout | Precision | Scales | Adjustment | Pairs | Actual | Zero | Fit | Context | Best | Three | Ordered | Wrong order | Conflict |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Discovery | bf16 | conditional | +0.750000 | 24 | 4 | 4 | — | — | 6 | 13 | 17 | 7 | 11 |
+| Discovery | bf16 | local | -2.781250 | 24 | 0 | 0 | — | — | 4 | 7 | 13 | 11 | 9 |
+| Discovery | bf16 | chosen | +0.375000 | 24 | 2 | 3 | — | — | 6 | 13 | 16 | 8 | 10 |
+| Discovery | bf16 | weak | +0.937500 | 24 | 2 | 4 | — | — | 6 | 11 | 17 | 7 | 11 |
+| conditional | bf16 | conditional | +0.750000 | 18 | 2 | 2 | 1 | 4 | 3 | 7 | 14 | 4 | 11 |
+| conditional | bf16 | local | -2.781250 | 18 | 0 | 0 | 0 | 0 | 1 | 2 | 6 | 12 | 5 |
+| conditional | bf16 | chosen | +0.375000 | 18 | 1 | 1 | 2 | 4 | 3 | 6 | 14 | 4 | 11 |
+| conditional | bf16 | weak | +0.937500 | 18 | 3 | 4 | 1 | 5 | 4 | 6 | 12 | 6 | 8 |
+| conditional | bf16 | cycle | — | 18 | 2 | 2 | — | — | 3 | 6 | 13 | 5 | 10 |
+| conditional | bf16 | reverse | — | 18 | 0 | 0 | — | — | 2 | 2 | 3 | 15 | 1 |
+| conditional | fp32 | conditional | +0.750000 | 18 | 2 | 2 | 1 | 4 | 3 | 6 | 13 | 5 | 10 |
+| conditional | fp32 | local | -2.781250 | 18 | 0 | 0 | 0 | 2 | 2 | 5 | 11 | 7 | 9 |
+| conditional | fp32 | chosen | +0.375000 | 18 | 0 | 0 | 1 | 3 | 3 | 6 | 13 | 5 | 10 |
+| conditional | fp32 | weak | +0.937500 | 18 | 1 | 1 | 1 | 3 | 4 | 6 | 13 | 5 | 9 |
+| conditional | fp32 | cycle | — | 18 | 2 | 2 | — | — | 3 | 6 | 13 | 5 | 10 |
+| conditional | fp32 | reverse | — | 18 | 0 | 0 | — | — | 3 | 5 | 11 | 7 | 8 |
+
+### Does it matter which context receives each adjustment?
+
+We assigned the same three discovery adjustments to the three histories in all six possible orders. Matched uses the intended assignment. Other best is the highest complete pair count among the five other assignments on those same 18 check pairs. Ties or better counts how many alternatives reached the matched score. The offsets appear in logit units. The two precisions reuse the same prompts.
+
+| Layout | Precision | Scales | Two lookups | Catalog | Reading | Matched | Other best | Ties or better |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| conditional | bf16 | conditional | +0.750000 | -0.218750 | +0.062500 | 4 | 3 | 0 |
+| conditional | bf16 | local | -2.843750 | -2.781250 | -2.031250 | 0 | 0 | 5 |
+| conditional | bf16 | chosen | +0.375000 | -0.468750 | -0.250000 | 4 | 4 | 1 |
+| conditional | bf16 | weak | +0.937500 | -0.093750 | +0.000000 | 5 | 5 | 1 |
+| conditional | fp32 | conditional | +0.750000 | -0.218750 | +0.062500 | 4 | 2 | 0 |
+| conditional | fp32 | local | -2.843750 | -2.781250 | -2.031250 | 2 | 2 | 1 |
+| conditional | fp32 | chosen | +0.375000 | -0.468750 | -0.250000 | 3 | 3 | 1 |
+| conditional | fp32 | weak | +0.937500 | -0.093750 | +0.000000 | 3 | 3 | 1 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

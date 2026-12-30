@@ -195,3 +195,33 @@ class OffsetReport(TestCase):
             report.measurements(changed, start)[4:],
             ("+4.00000", "+4.00000", "+2.00000", "+1.00000"),
         )
+
+    def test_shared_bias_interval_bound_distinguishes_order_and_conflicts(self):
+        # (0, 2] and (2, 4] have no common point, and (1, 1] is empty.
+        probes = [[[2, 0, 4, 2, 1, 1] + [0] * 6, [False] * 12, [9] * 12]]
+        fit = report.separate_fit(probes)
+        self.assertEqual(fit, (1, 3, 0))
+        self.assertEqual(report.bounds(probes, 1, fit), (3, 0, 0, 1, 2, 1, 2, 2, 1, 1))
+        self.assertEqual(report.bounds(probes, 1, tuple(reversed(fit)))[4], 1)
+        all_scores = report.assignments(probes, fit)
+        self.assertEqual(len(all_scores), 6)
+        self.assertEqual(all_scores[0], 2)
+        self.assertEqual(max(all_scores[1:]), 1)
+        self.assertEqual(report.assignments(probes, (0, 0, 0)), [0] * 6)
+        with self.assertRaises(ValueError):
+            report.bounds(probes, 1, fit[:2])
+        self.assertEqual(report.count([(0, 2), (2, 4)], 2), 1)
+        self.assertEqual(report.count([(-1, 0), (0, 1)], 0), 1)
+        self.assertEqual(report.optimum([(0, 0), (1, -1)]), (0, 0))
+        with self.assertRaises(ValueError):
+            report.optimum([(0, float("nan"))])
+
+    def test_one_shift_limit_matches_complete_grid_with_ties(self):
+        from itertools import product
+
+        for bounds in product(range(-1, 2), repeat=6):
+            points = list(zip(bounds[::2], bounds[1::2], strict=True))
+            best = max(report.count(points, i / 2) for i in range(-3, 4))
+            shift, score = report.optimum(points)
+            self.assertEqual(best, score)
+            self.assertEqual(report.count(points, shift), best)

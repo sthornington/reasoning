@@ -1,5 +1,8 @@
 """Publish layer effects and independently checked decisions without prompt data."""
 
+import math
+from itertools import pairwise, permutations
+
 import dense_offset_trial as t
 import dense_scale_pairs as pairs
 from followups import row
@@ -22,6 +25,144 @@ def measurements(probes, reference):
         f"{contrast:+.5f}",
         f"{contrast - baseline[5]:+.5f}",
     )
+
+
+def intervals(probes):
+    """YES needs offset > its NO lead. NO wins ties on the other question."""
+    if m.NO >= m.YES:
+        raise ValueError("Changed verdict tie break")
+    return [(z[j + 1], z[j]) for z, _, _ in probes for j in range(0, 6, 2)]
+
+
+def count(spans, shift):
+    return sum(lo < shift <= hi for lo, hi in spans)
+
+
+def optimum(spans):
+    # Every nonempty intersection includes the minimum upper endpoint.
+    # A midpoint just to its left also works and avoids fitting to exact ties.
+    if not spans or not all(math.isfinite(z) for pair in spans for z in pair):
+        raise ValueError("Missing or invalid verdict margins")
+    ends = sorted({z for pair in spans for z in pair})
+    candidates = [0.0, *((a + b) / 2 for a, b in pairwise(ends))]
+    shift = max(candidates, key=lambda z: (count(spans, z), -abs(z), -z))
+    best = count(spans, shift)
+    if best != max(count(spans, hi) for _, hi in spans):
+        raise ValueError("Interval bound disagrees with endpoint scan")
+    return shift, best
+
+
+def separate_fit(probes):
+    spans = intervals(probes)
+    return tuple(optimum(spans[j::3])[0] for j in range(3))
+
+
+def assignments(probes, adjustments):
+    if len(adjustments) != 3:
+        raise ValueError("Missing context adjustment")
+    spans = intervals(probes)
+    return [
+        sum(count(spans[j::3], shift) for j, shift in enumerate(order))
+        for order in permutations(adjustments)
+    ]
+
+
+def bounds(probes, learned=None, separate=None):
+    spans = intervals(probes)
+    n, ordered, actual = m.metrics(probes)[:3]
+    base = count(spans, 0.0)
+    _, limit = optimum(spans)
+    by_slot = sum(optimum(spans[j::3])[1] for j in range(3))
+    if separate is not None and len(separate) != 3:
+        raise ValueError("Missing context adjustment")
+    if not actual <= base <= limit <= by_slot <= ordered <= n:
+        raise ValueError("Inconsistent paired verdict ceiling")
+    return (
+        n,
+        actual,
+        base,
+        "—" if learned is None else count(spans, learned),
+        "—"
+        if separate is None
+        else sum(count(spans[j::3], delta) for j, delta in enumerate(separate)),
+        limit,
+        by_slot,
+        ordered,
+        n - ordered,
+        ordered - limit,
+    )
+
+
+def ceilings(data, held):
+    high, low = data["sites"]
+    sources = {
+        m.C: data["start"],
+        m.L: data["end"],
+        cut.CHOSEN: data["layers"][high],
+        cut.WEAK: data["layers"][low],
+    }
+    fits = {key: optimum(intervals(probes))[0] for key, probes in sources.items()}
+    contexts = {key: separate_fit(probes) for key, probes in sources.items()}
+    checks = []
+    rows = [
+        row("Discovery", cut.BF, key, f"{fits[key]:+.6f}", *bounds(probes))
+        for key, probes in sources.items()
+    ]
+    for layout, study in held.items():
+        for fmt in cut.PRECISIONS:
+            for key in (m.C, m.L, *cut.ARMS):
+                shift = fits.get(key)
+                if key in contexts:
+                    shifts = contexts[key]
+                    scores = assignments(study[fmt][key], shifts)
+                    checks.append(
+                        row(
+                            layout,
+                            fmt,
+                            key,
+                            *(f"{v:+.6f}" for v in shifts),
+                            scores[0],
+                            max(scores[1:]),
+                            sum(v >= scores[0] for v in scores[1:]),
+                        )
+                    )
+                rows.append(
+                    row(
+                        layout,
+                        fmt,
+                        key,
+                        "—" if shift is None else f"{shift:+.6f}",
+                        *bounds(study[fmt][key], shift, contexts.get(key)),
+                    )
+                )
+    return [
+        "### Could a single answer adjustment recover the decisions?",
+        "",
+        "This exploratory calculation holds every history and both verdict scores fixed. Add one constant to YES across all questions. A pair can succeed only if that constant exceeds the NO lead on the yes question and stays at or below the NO lead on the no question. NO wins exact ties by token order. We count how many of these intervals overlap. Actual counts both correct tokens leading the full vocabulary. All other scores compare only YES and NO, in exact arithmetic on the saved margins. They cannot establish independent tool use.",
+        "",
+        "Zero uses the original margins. Fit applies the adjustment chosen on the eight Conditional discovery batches to the six separate check batches, even for Local. Context fits three adjustments instead, one for each earlier action history. The histories cover two lookups, a catalog lookup alone and reading with the evidence supplied. We chose among zero and the midpoints between consecutive distinct thresholds, favoring the smallest absolute adjustment and then the lower one on a tie. Cycle and Reverse had no discovery measurements.",
+        "",
+        "Best uses an adjustment chosen after seeing the answers in that row. Three permits one per verdict position in each batch, shared across batches. Ordered permits a different adjustment per pair. These are optimistic diagnostic limits. Wrong order counts pairs no adjustment shared within the pair can fix. Conflict counts the minimum number of correctly ordered pairs lost when all must share one adjustment.",
+        "",
+        "| Layout | Precision | Scales | Adjustment | Pairs | Actual | Zero | Fit | Context | Best | Three | Ordered | Wrong order | Conflict |",
+        "|---|---|---|" + "---:|" * 11,
+        *rows,
+        "",
+        *(
+            [
+                "### Does it matter which context receives each adjustment?",
+                "",
+                "We assigned the same three discovery adjustments to the three histories in all six possible orders. Matched uses the intended assignment. Other best is the highest complete pair count among the five other assignments on those same 18 check pairs. Ties or better counts how many alternatives reached the matched score. The offsets appear in logit units. The two precisions reuse the same prompts.",
+                "",
+                "| Layout | Precision | Scales | Two lookups | Catalog | Reading | Matched | Other best | Ties or better |",
+                "|---|---|---|" + "---:|" * 6,
+                *checks,
+                "",
+            ]
+            if checks
+            else []
+        ),
+    ]
 
 
 def discovery(data):
@@ -47,12 +188,13 @@ def discovery(data):
     ]
 
 
-def replication():
+def replication(held):
     rows, costs = [], []
     for k in m.f.CUTS:
         if not cut.marker(k).exists():
             continue
         record = cut.records(k, verify=True)
+        held[k] = record["probes"]
         for fmt in cut.PRECISIONS:
             results = record["probes"][fmt]
             for arm in (m.C, m.L, *cut.ARMS):
@@ -179,9 +321,11 @@ def deployment(mode, teachers):
 def report(teachers):
     if not m.DONE.exists():
         return []
+    data, held = m.records(), {}
     return [
-        *discovery(m.records()),
-        *replication(),
+        *discovery(data),
+        *replication(held),
+        *ceilings(data, held),
         *deployment(v.TOOLS, teachers),
         *deployment(v.THINK, teachers),
     ]
