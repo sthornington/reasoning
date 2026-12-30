@@ -126,6 +126,17 @@ def origins(before, after, swap):
     )
 
 
+def direction(panels, catalog, keys):
+    high = {
+        i
+        for i, pair in panels.items()
+        if pairs.g.e.target(pair[True], catalog) == "YES"
+    }
+    if not keys <= panels.keys() or 2 * len(high) != len(panels):
+        raise ValueError("Expected balanced comparisons")
+    return len(keys & high), len(keys - high), len({i[1][0] for i in keys})
+
+
 def deployment(mode, teachers):
     active = [k for k in f.f.CUTS if t.marker(k, f.REMOVE, mode).exists()]
     if not active:
@@ -141,7 +152,13 @@ def deployment(mode, teachers):
         panel = h.dataset()
         gold = h.checked(h.TEACHER, panel)
         tasks = ("unaided", *h.UNAIDED, "evidence", "games")
-    rows, costs, traces = [], [], []
+    rows, costs, traces, sides = [], [], [], []
+    if tools:
+        panel_search = matched["search"]
+        teacher_pairs = pairs.paired(panel_search, gold["search"])
+        sides.append(
+            row("120B", "teacher", *direction(panel_search, catalog, teacher_pairs))
+        )
     for k in active:
         if tools:
             layer = offset.cut.CHOSEN
@@ -152,11 +169,17 @@ def deployment(mode, teachers):
                 matched,
                 offset.study.checked(case, mode, inputs=None),
             )
+            layer_pairs = {i for i, value in swap["search"].items() if value == "both"}
+            sides.append(
+                row(k, "layer 25", *direction(panel_search, catalog, layer_pairs))
+            )
         for arm, path, scores in entries(k, mode, panel):
             if arm == f.BASE:
                 start = scores
             if tools:
                 result = pairs.reconcile(path, catalog, matched, scores)
+                wins = pairs.paired(panel_search, scores["search"])
+                sides.append(row(k, arm, *direction(panel_search, catalog, wins)))
                 if arm == f.BASE:
                     initial = result
                 else:
@@ -231,6 +254,14 @@ def deployment(mode, teachers):
                 "| Layout | Change | Task | New | Both no | Both yes | Reversed | One | Neither | Also layer 25 |",
                 "|---|---|---|" + "---:|" * 7,
                 *traces,
+                "",
+                "### Which side of the threshold did each model solve?",
+                "",
+                "In each half of this test the evidence and required calls stay fixed across two opposite questions. The 96 search pairs split evenly by whether the measurement meets the threshold. Each row counts successes on both questions. Records counts distinct exhibit names among those successes. Multiple evidence settings use the same exhibit.",
+                "",
+                "| Layout | Edit | At least /48 | Below /48 | Records |",
+                "|---|---|---:|---:|---:|",
+                *sides,
                 "",
             ]
             if traces

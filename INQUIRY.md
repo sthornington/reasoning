@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-At 1.258 GB, the Local selection of weights kept 14 or 16 of the teacher's 80 reasoning wins, depending on which scales we applied. Conditional kept eight with either set. With their own scales, Conditional and Local solved 56 and 46 of 192 individual searches but no complete opposite-question pairs. The teacher solved 93 of 96 pairs. A [layer 25 change](INQUIRY.md#did-the-change-help-when-the-model-had-to-search) recovered ten pairs on Conditional and eight on Local. On a different year it recovered none of the 14 pairs the teacher solved in both wordings.
+Two 1.258 GB students solved 56 and 46 of 192 individual searches with their own scales, but neither solved both sides of a single pair. The deliberating teacher solved 93 of 96 pairs. A rank two edit recovered 12 pairs on one layout and seven on the other. On a different year, the wider student solved 16 of 30 matched comparisons. Both compact layouts and the teacher scored zero at the same 24-token deadline.
+
+The Local selection of weights kept 14 or 16 of the teacher's 80 reasoning wins, depending on which scales we applied. Conditional kept eight with either set. A [layer 25 change](INQUIRY.md#did-the-change-help-when-the-model-had-to-search) recovered ten search pairs on Conditional and eight on Local. The [rank two correction](INQUIRY.md#can-the-student-adjust-for-how-it-got-the-evidence) recovered more on Conditional and fewer on Local. Both experiments started with Conditional scales on both layouts. The [matched comparisons](INQUIRY.md#can-the-model-use-both-sides-of-a-threshold) held the threshold fixed and changed which record the model needed to check.
 
 Removing 613 million stored base weights shrank the deployment from 1.523 to 1.273 GB. In both versions of the smaller model, switching off one harmful repair raised successful searches from zero to 22 and 27 out of 192. The wider student solved 136 and the 120B teacher solved 188. We can reproduce part of the failure and reverse it, but most of the gap remains.
 
@@ -10280,6 +10282,25 @@ In the [independent search test](reports/cognition.md#did-removing-the-history-e
 On Local, variation fell from 0.877 to 0.369 logits. With correct histories the student gained one verdict pair and lost one command pair. It failed the command retention check. With independent actions it rose from 45 to 71 individual searches and from zero to seven complete pairs. It gained 35 and lost ten individual searches the teacher solved. It kept all eight original reading pairs and gained one.
 
 **The same failure recurred with both edits.** On [ten of 12 recovered Conditional pairs and all seven Local pairs](reports/cognition.md#which-searches-did-the-rank-two-change-recover), the starting model got the evidence and citations right but answered no twice. Six of the Conditional recoveries and four of the Local recoveries also occurred with the earlier scale swap. The two edits and the two layouts reuse the same questions. These counts cannot be added together as independent evidence.
+
+The independent search controls are complete. Adding the history difference instead of subtracting it gave one complete search pair on Conditional and none on Local. Assigning the differences to the wrong histories gave one and three. Removing the adapters reproduced every original action.
+
+### Can the model use both sides of a threshold?
+
+**The original gains favored different answers in the two layouts.** On the first 96 search pairs, the measurements divided evenly between those that met the threshold and those below it. We [split the successes](reports/cognition.md#which-side-of-the-threshold-did-each-model-solve) by the two possibilities. The model had to get the evidence, cite it and answer both the affirmative and the opposite question correctly.
+
+| Edit | Conditional at least /48 | Conditional below /48 | Local at least /48 | Local below /48 |
+|---|---:|---:|---:|---:|
+| Layer 25 swap | 2 | 8 | 7 | 1 |
+| Rank two correction | 1 | 11 | 5 | 2 |
+
+On [another year's records](reports/cognition.md#does-the-rank-two-edit-transfer-to-another-year) every model had 24 tokens per action. We required each search pair to pass under both wordings. Both starting files and both controls scored zero. Conditional with the correction solved four below the threshold. Local solved one at or above it. Of the **individual searches** that the starting files and the teacher had both solved, Conditional lost ten and gained six other teacher successes. Local lost two and gained three. Both failed the preservation test.
+
+The immediate teacher solved [14 of the 30 pairs at or above the threshold and zero of the 30 below](reports/cognition.md#which-measurements-did-the-teacher-and-students-get-right-in-both-wordings). For ten below the threshold it obtained and cited the right evidence in all four replies, then said no every time. The other 20 failed on the required calls or citations at least once. This makes agreement with the short-budget teacher particularly hard to interpret.
+
+We therefore [matched two records at the same threshold](reports/cognition.md#could-the-model-reverse-its-decision-across-two-records-at-one-threshold), one above or at it and the other below. A full success requires eight correct replies with the required actions and citations. The wider student with its search adapter got both records right in 16 of 30 cases. The teacher and all compact variants got zero at this deadline. This comparison reuses six pairs of records in five evidence conditions each. It describes a failure on this panel and does not establish a general ranking of the models.
+
+The [new test](ACTIVATIONS.md#can-the-verdict-change-when-only-the-threshold-moves) holds each record fixed and changes just the numeric threshold. Every correct verdict reverses. We score searches with no competing measurement separately from searches with a different month's measurement visible and from supplied readings.
 
 ### Did the last layer still distinguish opposite questions?
 

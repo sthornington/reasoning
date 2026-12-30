@@ -40027,6 +40027,18 @@ Kept and Missed count teacher successes. Extra counts other successes. Gained an
 | conditional | remove | search pairs | 12 | 93 | 12 | 81 | 0 | 12 | 0 |
 | conditional | remove | reading | 24 | 48 | 24 | 24 | 0 | 4 | 2 |
 | conditional | remove | reading pairs | 2 | 24 | 2 | 22 | 0 | 1 | 0 |
+| conditional | add | search | 57 | 188 | 56 | 132 | 1 | 7 | 6 |
+| conditional | add | search pairs | 1 | 93 | 1 | 92 | 0 | 1 | 0 |
+| conditional | add | reading | 0 | 48 | 0 | 48 | 0 | 0 | 22 |
+| conditional | add | reading pairs | 0 | 24 | 0 | 24 | 0 | 0 | 1 |
+| conditional | cycle | search | 57 | 188 | 56 | 132 | 1 | 4 | 3 |
+| conditional | cycle | search pairs | 1 | 93 | 1 | 92 | 0 | 1 | 0 |
+| conditional | cycle | reading | 16 | 48 | 16 | 32 | 0 | 7 | 13 |
+| conditional | cycle | reading pairs | 4 | 24 | 4 | 20 | 0 | 4 | 1 |
+| conditional | reopen | search | 56 | 188 | 55 | 133 | 1 | 0 | 0 |
+| conditional | reopen | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 |
+| conditional | reopen | reading | 22 | 48 | 22 | 26 | 0 | 0 | 0 |
+| conditional | reopen | reading pairs | 1 | 24 | 1 | 23 | 0 | 0 | 0 |
 | local | start | search | 45 | 188 | 44 | 144 | 1 | 0 | 0 |
 | local | start | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 |
 | local | start | reading | 30 | 48 | 30 | 18 | 0 | 0 | 0 |
@@ -40035,6 +40047,18 @@ Kept and Missed count teacher successes. Extra counts other successes. Gained an
 | local | remove | search pairs | 7 | 93 | 7 | 86 | 0 | 7 | 0 |
 | local | remove | reading | 33 | 48 | 33 | 15 | 0 | 3 | 0 |
 | local | remove | reading pairs | 9 | 24 | 9 | 15 | 0 | 1 | 0 |
+| local | add | search | 45 | 188 | 44 | 144 | 1 | 5 | 5 |
+| local | add | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 |
+| local | add | reading | 8 | 48 | 8 | 40 | 0 | 0 | 22 |
+| local | add | reading pairs | 2 | 24 | 2 | 22 | 0 | 0 | 6 |
+| local | cycle | search | 45 | 188 | 44 | 144 | 1 | 5 | 5 |
+| local | cycle | search pairs | 3 | 93 | 3 | 90 | 0 | 3 | 0 |
+| local | cycle | reading | 18 | 48 | 18 | 30 | 0 | 2 | 14 |
+| local | cycle | reading pairs | 1 | 24 | 1 | 23 | 0 | 1 | 8 |
+| local | reopen | search | 45 | 188 | 44 | 144 | 1 | 0 | 0 |
+| local | reopen | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 |
+| local | reopen | reading | 30 | 48 | 30 | 18 | 0 | 0 | 0 |
+| local | reopen | reading pairs | 8 | 24 | 8 | 16 | 0 | 0 | 0 |
 
 Buffer size and total generation time are measured on the same panel.
 
@@ -40042,8 +40066,14 @@ Buffer size and total generation time are measured on the same panel.
 |---|---|---:|---:|
 | conditional | start | 3,107.41 | 20.33 |
 | conditional | remove | 3,107.44 | 17.93 |
+| conditional | add | 3,107.44 | 22.65 |
+| conditional | cycle | 3,107.44 | 21.27 |
+| conditional | reopen | 3,107.41 | 20.37 |
 | local | start | 3,107.41 | 20.14 |
 | local | remove | 3,107.44 | 17.73 |
+| local | add | 3,107.44 | 22.30 |
+| local | cycle | 3,107.44 | 20.69 |
+| local | reopen | 3,107.41 | 20.12 |
 
 ### Which searches did the rank two change recover?
 
@@ -40053,8 +40083,40 @@ New counts complete pairs the starting file missed. The next five columns classi
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | conditional | remove | search | 12 | 10 | 0 | 0 | 0 | 2 | 6 |
 | conditional | remove | reading | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| conditional | add | search | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| conditional | add | reading | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional | cycle | search | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| conditional | cycle | reading | 4 | 0 | 4 | 0 | 0 | 0 | 0 |
+| conditional | reopen | search | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional | reopen | reading | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | local | remove | search | 7 | 7 | 0 | 0 | 0 | 0 | 4 |
 | local | remove | reading | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| local | add | search | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local | add | reading | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local | cycle | search | 3 | 1 | 1 | 0 | 0 | 1 | 0 |
+| local | cycle | reading | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| local | reopen | search | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local | reopen | reading | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Which side of the threshold did each model solve?
+
+In each half of this test the evidence and required calls stay fixed across two opposite questions. The 96 search pairs split evenly by whether the measurement meets the threshold. Each row counts successes on both questions. Records counts distinct exhibit names among those successes. Multiple evidence settings use the same exhibit.
+
+| Layout | Edit | At least /48 | Below /48 | Records |
+|---|---|---:|---:|---:|
+| 120B | teacher | 46 | 47 | 24 |
+| conditional | layer 25 | 2 | 8 | 9 |
+| conditional | start | 0 | 0 | 0 |
+| conditional | remove | 1 | 11 | 8 |
+| conditional | add | 1 | 0 | 1 |
+| conditional | cycle | 1 | 0 | 1 |
+| conditional | reopen | 0 | 0 | 0 |
+| local | layer 25 | 7 | 1 | 7 |
+| local | start | 0 | 0 | 0 |
+| local | remove | 5 | 2 | 6 |
+| local | add | 0 | 0 | 0 |
+| local | cycle | 3 | 0 | 3 |
+| local | reopen | 0 | 0 | 0 |
 
 ### Does the layer swap transfer to another year?
 
@@ -40092,6 +40154,182 @@ Seconds sum generation time for both wordings.
 | local | start | 3,107.41 | 24.45 |
 | conditional | chosen | 3,107.41 | 24.50 |
 | local | chosen | 3,107.41 | 24.54 |
+
+### Does the rank two edit transfer to another year?
+
+The [history transfer test](ACTIVATIONS.md#does-removing-the-history-effect-work-on-another-year) reuses the starting files and another year's records from the layer swap study. The chosen edit is Remove. Add and Cycle are its controls. We reloaded each adapter without refitting. All models get 24 tokens per action. Each wording has 120 searches, 60 opposite search pairs and 24 readings. Reopen must match every starting action.
+
+Both requires success in both wordings. Wider and Teacher show reference counts under the same rule. Kept, Missed and Extra compare to the teacher. Gained and Lost count teacher successes gained or lost against Start.
+
+| Layout | Edit | Test | Familiar | Reworded | Both | Wider | Teacher | Kept | Missed | Extra | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| conditional | start | Search | 38 | 35 | 28 | 84 | 45 | 17 | 28 | 11 | 0 | 0 |
+| conditional | start | Paired search | 2 | 2 | 0 | 38 | 14 | 0 | 14 | 0 | 0 | 0 |
+| conditional | start | Read | 12 | 11 | 11 | 24 | 18 | 6 | 12 | 5 | 0 | 0 |
+| local | start | Search | 18 | 22 | 14 | 84 | 45 | 10 | 35 | 4 | 0 | 0 |
+| local | start | Paired search | 0 | 0 | 0 | 38 | 14 | 0 | 14 | 0 | 0 | 0 |
+| local | start | Read | 13 | 13 | 10 | 24 | 18 | 6 | 12 | 4 | 0 | 0 |
+| conditional | remove | Search | 47 | 51 | 36 | 84 | 45 | 13 | 32 | 23 | 6 | 10 |
+| conditional | remove | Paired search | 6 | 12 | 4 | 38 | 14 | 0 | 14 | 4 | 0 | 0 |
+| conditional | remove | Read | 12 | 12 | 12 | 24 | 18 | 6 | 12 | 6 | 0 | 0 |
+| local | remove | Search | 31 | 32 | 19 | 84 | 45 | 11 | 34 | 8 | 3 | 2 |
+| local | remove | Paired search | 5 | 2 | 1 | 38 | 14 | 1 | 13 | 0 | 1 | 0 |
+| local | remove | Read | 15 | 13 | 12 | 24 | 18 | 10 | 8 | 2 | 4 | 0 |
+| conditional | add | Search | 31 | 31 | 29 | 84 | 45 | 20 | 25 | 9 | 3 | 0 |
+| conditional | add | Paired search | 0 | 0 | 0 | 38 | 14 | 0 | 14 | 0 | 0 | 0 |
+| conditional | add | Read | 0 | 0 | 0 | 24 | 18 | 0 | 18 | 0 | 0 | 6 |
+| local | add | Search | 20 | 23 | 19 | 84 | 45 | 14 | 31 | 5 | 4 | 0 |
+| local | add | Paired search | 0 | 0 | 0 | 38 | 14 | 0 | 14 | 0 | 0 | 0 |
+| local | add | Read | 3 | 3 | 1 | 24 | 18 | 0 | 18 | 1 | 0 | 6 |
+| conditional | cycle | Search | 32 | 32 | 27 | 84 | 45 | 18 | 27 | 9 | 1 | 0 |
+| conditional | cycle | Paired search | 0 | 2 | 0 | 38 | 14 | 0 | 14 | 0 | 0 | 0 |
+| conditional | cycle | Read | 3 | 2 | 0 | 24 | 18 | 0 | 18 | 0 | 0 | 6 |
+| local | cycle | Search | 20 | 22 | 18 | 84 | 45 | 15 | 30 | 3 | 5 | 0 |
+| local | cycle | Paired search | 0 | 0 | 0 | 38 | 14 | 0 | 14 | 0 | 0 | 0 |
+| local | cycle | Read | 8 | 12 | 8 | 24 | 18 | 6 | 12 | 2 | 1 | 1 |
+| conditional | reopen | Search | 38 | 35 | 28 | 84 | 45 | 17 | 28 | 11 | 0 | 0 |
+| conditional | reopen | Paired search | 2 | 2 | 0 | 38 | 14 | 0 | 14 | 0 | 0 | 0 |
+| conditional | reopen | Read | 12 | 11 | 11 | 24 | 18 | 6 | 12 | 5 | 0 | 0 |
+| local | reopen | Search | 18 | 22 | 14 | 84 | 45 | 10 | 35 | 4 | 0 | 0 |
+| local | reopen | Paired search | 0 | 0 | 0 | 38 | 14 | 0 | 14 | 0 | 0 | 0 |
+| local | reopen | Read | 13 | 13 | 10 | 24 | 18 | 6 | 12 | 4 | 0 | 0 |
+
+The overlap counts complete search pairs solved under both wordings by both layouts. Teacher shared also requires the teacher to solve the pair.
+
+| Edit | Conditional | Local | Shared | Union | Teacher shared |
+|---|---:|---:|---:|---:|---:|
+| start | 0 | 0 | 0 | 0 | 0 |
+| remove | 4 | 1 | 0 | 5 | 0 |
+| add | 0 | 0 | 0 | 0 | 0 |
+| cycle | 0 | 0 | 0 | 0 | 0 |
+| reopen | 0 | 0 | 0 | 0 | 0 |
+
+These comparisons count cases solved in both wordings by just one of the chosen edit and its control. The last two columns restrict these differences to cases the teacher solved.
+
+| Layout | Control | Task | Chosen only | Control only | Teacher and chosen only | Teacher and control only |
+|---|---|---|---:|---:|---:|---:|
+| conditional | add | Search | 24 | 17 | 6 | 13 |
+| conditional | add | Paired search | 4 | 0 | 0 | 0 |
+| conditional | add | Read | 12 | 0 | 6 | 0 |
+| local | add | Search | 10 | 10 | 3 | 6 |
+| local | add | Paired search | 1 | 0 | 1 | 0 |
+| local | add | Read | 12 | 1 | 10 | 0 |
+| conditional | cycle | Search | 24 | 15 | 6 | 11 |
+| conditional | cycle | Paired search | 4 | 0 | 0 | 0 |
+| conditional | cycle | Read | 12 | 0 | 6 | 0 |
+| local | cycle | Search | 11 | 10 | 3 | 7 |
+| local | cycle | Paired search | 1 | 0 | 1 | 0 |
+| local | cycle | Read | 5 | 1 | 4 | 0 |
+
+These are gains over the same starting file in both wordings. Shared counts gains under both interventions. Shared with teacher also requires the teacher to solve them. Unique with teacher counts gains shared by the teacher and Remove but absent after the scale swap.
+
+| Layout | Test | Layer 25 | Remove | Shared | Shared with teacher | Unique with teacher |
+|---|---|---:|---:|---:|---:|---:|
+| conditional | Search | 11 | 23 | 9 | 6 | 0 |
+| conditional | Paired search | 2 | 4 | 2 | 0 | 0 |
+| conditional | Read | 0 | 1 | 0 | 0 | 0 |
+| local | Search | 2 | 10 | 0 | 0 | 3 |
+| local | Paired search | 0 | 1 | 0 | 0 | 1 |
+| local | Read | 2 | 4 | 1 | 1 | 3 |
+
+After exact reopening, the chosen edit must retain more teacher pairs under both wordings than Start and each control. It must lose zero individual search or reading cases that Start and the teacher both solved under both wordings.
+
+| Layout | remove | Start | add | cycle | Lost searches | Lost readings | Passed |
+|---|---:|---:|---:|---:|---:|---:|---|
+| conditional | 0 | 0 | 0 | 0 | 10 | 0 | no |
+| local | 1 | 0 | 0 | 0 | 2 | 0 | no |
+
+Seconds sum generation time for both wordings.
+
+| Layout | Edit | MiB | Seconds |
+|---|---|---:|---:|
+| conditional | start | 3,107.41 | 24.46 |
+| local | start | 3,107.41 | 24.45 |
+| conditional | remove | 3,107.44 | 22.69 |
+| local | remove | 3,107.44 | 21.13 |
+| conditional | add | 3,107.44 | 27.30 |
+| local | add | 3,107.44 | 27.55 |
+| conditional | cycle | 3,107.44 | 26.83 |
+| local | cycle | 3,107.44 | 25.99 |
+| conditional | reopen | 3,107.41 | 24.19 |
+| local | reopen | 3,107.41 | 24.17 |
+
+### Which measurements did the teacher and students get right in both wordings?
+
+On the separate year the 60 search pairs split evenly by whether the measurement met the original threshold. Each correct pair needs both directions and both wordings. Records counts distinct exhibits among successful searches. There are 12 exhibits, each with five search conditions and one reading condition. Rows can share most of their data.
+
+Teacher uses 24 tokens per action like the students. Teacher-work is a separate 768-token reference when available. Short shared counts search pairs solved by the immediate teacher and the row model. Chosen is the layer 25 scale swap. Remove is the rank two correction.
+
+| File | At least /30 | Below /30 | Short shared | Records | Reading /12 |
+|---|---:|---:|---:|---:|---:|
+| teacher | 14 | 0 | 14 | 6 | 6 |
+| wider | 17 | 21 | 11 | 12 | 12 |
+| conditional-start | 0 | 0 | 0 | 0 | 0 |
+| local-start | 0 | 0 | 0 | 0 | 1 |
+| conditional-remove | 0 | 4 | 0 | 4 | 0 |
+| local-remove | 1 | 0 | 1 | 1 | 2 |
+| conditional-chosen | 0 | 2 | 0 | 2 | 0 |
+| local-chosen | 0 | 0 | 0 | 0 | 1 |
+| conditional-add | 0 | 0 | 0 | 0 | 0 |
+| local-add | 0 | 0 | 0 | 0 | 0 |
+| conditional-cycle | 0 | 0 | 0 | 0 | 0 |
+| local-cycle | 0 | 0 | 0 | 0 | 1 |
+| conditional-reopen | 0 | 0 | 0 | 0 | 0 |
+| local-reopen | 0 | 0 | 0 | 0 | 1 |
+
+### Could the model reverse its decision across two records at one threshold?
+
+This follow-up pairs the two records assigned to each original threshold in the same evidence condition. One measurement reaches the threshold and the other falls below it. A success requires correct lookups, citations and both opposite verdicts on both records under both wordings. The 30 comparisons share six pairs of records, each in five conditions. These are descriptive counts from the same data.
+
+| File | Complete /30 | Incomplete |
+|---|---:|---:|
+| teacher | 0 | 30 |
+| wider | 16 | 14 |
+| conditional-start | 0 | 30 |
+| local-start | 0 | 30 |
+| conditional-remove | 0 | 30 |
+| local-remove | 0 | 30 |
+| conditional-chosen | 0 | 30 |
+| local-chosen | 0 | 30 |
+| conditional-add | 0 | 30 |
+| local-add | 0 | 30 |
+| conditional-cycle | 0 | 30 |
+| local-cycle | 0 | 30 |
+| conditional-reopen | 0 | 30 |
+| local-reopen | 0 | 30 |
+
+The breakdown counts 30 single-record search pairs per side. Missing means at least one of the four questions failed to obtain or cite the right evidence with the required calls. The other columns require correct calls and citations throughout. Reversed means both answers were wrong in both wordings. Repeated no and yes require the same answer on all four questions. Mixed means the pattern changed with the wording.
+
+| File | Measurement | Missing | Complete | Reversed | Repeated no | Repeated yes | Mixed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| teacher | At least | 16 | 14 | 0 | 0 | 0 | 0 |
+| teacher | Below | 20 | 0 | 0 | 10 | 0 | 0 |
+| wider | At least | 11 | 17 | 0 | 0 | 0 | 2 |
+| wider | Below | 9 | 21 | 0 | 0 | 0 | 0 |
+| conditional-start | At least | 15 | 0 | 0 | 11 | 0 | 4 |
+| conditional-start | Below | 15 | 0 | 0 | 12 | 1 | 2 |
+| local-start | At least | 26 | 0 | 0 | 4 | 0 | 0 |
+| local-start | Below | 22 | 0 | 0 | 8 | 0 | 0 |
+| conditional-remove | At least | 13 | 0 | 0 | 3 | 7 | 7 |
+| conditional-remove | Below | 12 | 4 | 0 | 6 | 1 | 7 |
+| local-remove | At least | 21 | 1 | 0 | 0 | 3 | 5 |
+| local-remove | Below | 18 | 0 | 0 | 9 | 0 | 3 |
+| conditional-chosen | At least | 15 | 0 | 0 | 4 | 7 | 4 |
+| conditional-chosen | Below | 15 | 2 | 0 | 8 | 1 | 4 |
+| local-chosen | At least | 24 | 0 | 0 | 3 | 1 | 2 |
+| local-chosen | Below | 22 | 0 | 0 | 8 | 0 | 0 |
+| conditional-add | At least | 15 | 0 | 0 | 15 | 0 | 0 |
+| conditional-add | Below | 16 | 0 | 0 | 14 | 0 | 0 |
+| local-add | At least | 22 | 0 | 0 | 8 | 0 | 0 |
+| local-add | Below | 23 | 0 | 0 | 7 | 0 | 0 |
+| conditional-cycle | At least | 16 | 0 | 0 | 12 | 0 | 2 |
+| conditional-cycle | Below | 16 | 0 | 0 | 13 | 0 | 1 |
+| local-cycle | At least | 23 | 0 | 0 | 7 | 0 | 0 |
+| local-cycle | Below | 22 | 0 | 0 | 8 | 0 | 0 |
+| conditional-reopen | At least | 15 | 0 | 0 | 11 | 0 | 4 |
+| conditional-reopen | Below | 15 | 0 | 0 | 12 | 1 | 2 |
+| local-reopen | At least | 26 | 0 | 0 | 4 | 0 | 0 |
+| local-reopen | Below | 22 | 0 | 0 | 8 | 0 | 0 |
 
 ### Did the tied rows improve independent decisions?
 

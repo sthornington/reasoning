@@ -4,9 +4,11 @@ import math
 from itertools import pairwise, permutations
 
 import dense_history_report as history
+import dense_history_year as history_year
 import dense_offset_trial as t
 import dense_offset_year as season
 import dense_scale_pairs as pairs
+import dense_threshold_report as thresholds
 from followups import row
 from width_study import read
 
@@ -392,21 +394,48 @@ def common(scores, task):
     return hits
 
 
-def year_report():
+def conservation(scores, teacher, choice, controls):
+    def keep(variant):
+        return common(teacher, "Paired search") & common(
+            scores[variant], "Paired search"
+        )
+
+    current = keep(choice)
+    start = scores[season.START]
+    losses = [
+        len(
+            (common(start, task) & common(teacher, task)) - common(scores[choice], task)
+        )
+        for task in ("Search", "Read")
+    ]
+    others = [len(keep(arm)) for arm in (season.START, *controls)]
+    return (
+        len(current),
+        *others,
+        *losses,
+        len(current) > max(others) and not any(losses),
+    )
+
+
+def year_report(study=season):
     y = season.y
-    if not any(season.marker(k, season.START).exists() for k in m.f.CUTS):
+    adapter = study is history_year
+    choice, *controls = history.f.ARMS if adapter else (cut.CHOSEN, cut.WEAK, cut.CYCLE)
+    if not any(
+        study.marker(k, choice if adapter else study.START).exists() for k in m.f.CUTS
+    ):
         return []
     wide = y.t.checked(y.PARENT, y.MODE)
     raw = y.season.checked("teacher")[0]["teacher"]
     teacher = {key: s for key, (_, s) in y.t.search.year.other.categories(raw).items()}
-    rows, costs, overlap, comparisons = [], [], [], []
+    rows, costs, overlap, comparisons, gates, swaps = [], [], [], [], [], []
     hits = {}
-    for arm in season.ORDER:
+    for arm in study.ORDER:
         for k in m.f.CUTS:
-            file = season.marker(k, arm)
+            file = study.marker(k, arm)
             if not file.exists():
                 continue
-            scores = season.checked(season.key(k, arm), season.MODE)
+            scores = study.checked(study.key(k, arm), study.MODE)
             hits[k, arm] = scores
             for task in y.TASKS:
                 gold, before, now = (
@@ -429,9 +458,9 @@ def year_report():
                         len(gold & (before - now)),
                     )
                 )
-            if arm in (cut.WEAK, cut.CYCLE):
+            if arm in controls:
                 for task in y.TASKS:
-                    chosen = common(hits[k, cut.CHOSEN], task)
+                    chosen = common(hits[k, choice], task)
                     control, gold = common(scores, task), common(teacher, task)
                     comparisons.append(
                         row(
@@ -456,14 +485,45 @@ def year_report():
             overlap.append(
                 row(arm, len(a), len(b), len(a & b), len(a | b), len(a & b & gold))
             )
+    for k in m.f.CUTS:
+        if adapter and (k, choice) in hits:
+            prior = season.checked(season.key(k, cut.CHOSEN), season.MODE)
+            for task in y.TASKS:
+                start = common(hits[k, season.START], task)
+                layer = common(prior, task) - start
+                fitted = common(hits[k, choice], task) - start
+                gold = common(teacher, task)
+                swaps.append(
+                    row(
+                        k,
+                        task,
+                        len(layer),
+                        len(fitted),
+                        len(layer & fitted),
+                        len(layer & fitted & gold),
+                        len((fitted - layer) & gold),
+                    )
+                )
+        if all((k, arm) in hits for arm in study.ORDER):
+            scores = {arm: hits[k, arm] for arm in study.ORDER}
+            if scores[season.START] != scores[study.ORDER[-1]]:
+                raise ValueError("Reopened deployment changed the scores")
+            *counts, passed = conservation(scores, teacher, choice, controls)
+            gates.append(row(k, *counts, "yes" if passed else "no"))
     return [
-        "### Does the layer swap transfer to another year?",
+        "### Does the rank two edit transfer to another year?"
+        if adapter
+        else "### Does the layer swap transfer to another year?",
         "",
-        "The [separate year](ACTIVATIONS.md#does-the-layer-25-transfer-survive-different-records-and-wording) has different records and was used in earlier studies. Each model including the teacher gets 24 tokens per action. Each wording tests 120 searches, 60 opposite search pairs and 24 readings. The starting file uses Conditional scales on each layout. Reopen requires exact replay.",
+        "The [history transfer test](ACTIVATIONS.md#does-removing-the-history-effect-work-on-another-year) reuses the starting files and another year's records from the layer swap study. The chosen edit is Remove. Add and Cycle are its controls. We reloaded each adapter without refitting. All models get 24 tokens per action. Each wording has 120 searches, 60 opposite search pairs and 24 readings. Reopen must match every starting action."
+        if adapter
+        else "The [separate year](ACTIVATIONS.md#does-the-layer-25-transfer-survive-different-records-and-wording) has different records and was used in earlier studies. Each model including the teacher gets 24 tokens per action. Each wording tests 120 searches, 60 opposite search pairs and 24 readings. The starting file uses Conditional scales on each layout. Reopen requires exact replay.",
         "",
         "Both requires success in both wordings. Wider and Teacher show reference counts under the same rule. Kept, Missed and Extra compare to the teacher. Gained and Lost count teacher successes gained or lost against Start.",
         "",
-        "| Layout | Swap | Test | Familiar | Reworded | Both | Wider | Teacher | Kept | Missed | Extra | Gained | Lost |",
+        "| Layout | Edit | Test | Familiar | Reworded | Both | Wider | Teacher | Kept | Missed | Extra | Gained | Lost |"
+        if adapter
+        else "| Layout | Swap | Test | Familiar | Reworded | Both | Wider | Teacher | Kept | Missed | Extra | Gained | Lost |",
         "|---|---|---|" + "---:|" * 10,
         *rows,
         "",
@@ -471,7 +531,9 @@ def year_report():
             [
                 "The overlap counts complete search pairs solved under both wordings by both layouts. Teacher shared also requires the teacher to solve the pair.",
                 "",
-                "| Swap | Conditional | Local | Shared | Union | Teacher shared |",
+                "| Edit | Conditional | Local | Shared | Union | Teacher shared |"
+                if adapter
+                else "| Swap | Conditional | Local | Shared | Union | Teacher shared |",
                 "|---|" + "---:|" * 5,
                 *overlap,
                 "",
@@ -481,7 +543,7 @@ def year_report():
         ),
         *(
             [
-                "These comparisons count cases solved in both wordings by just one of the chosen swap and its control. The last two columns restrict these differences to cases the teacher solved.",
+                "These comparisons count cases solved in both wordings by just one of the chosen edit and its control. The last two columns restrict these differences to cases the teacher solved.",
                 "",
                 "| Layout | Control | Task | Chosen only | Control only | Teacher and chosen only | Teacher and control only |",
                 "|---|---|---|" + "---:|" * 4,
@@ -491,9 +553,35 @@ def year_report():
             if comparisons
             else []
         ),
+        *(
+            [
+                "These are gains over the same starting file in both wordings. Shared counts gains under both interventions. Shared with teacher also requires the teacher to solve them. Unique with teacher counts gains shared by the teacher and Remove but absent after the scale swap.",
+                "",
+                "| Layout | Test | Layer 25 | Remove | Shared | Shared with teacher | Unique with teacher |",
+                "|---|---|" + "---:|" * 5,
+                *swaps,
+                "",
+            ]
+            if swaps
+            else []
+        ),
+        *(
+            [
+                "After exact reopening, the chosen edit must retain more teacher pairs under both wordings than Start and each control. It must lose zero individual search or reading cases that Start and the teacher both solved under both wordings.",
+                "",
+                f"| Layout | {choice} | Start | {controls[0]} | {controls[1]} | Lost searches | Lost readings | Passed |",
+                "|---|" + "---:|" * 6 + "---|",
+                *gates,
+                "",
+            ]
+            if gates
+            else []
+        ),
         "Seconds sum generation time for both wordings.",
         "",
-        "| Layout | Swap | MiB | Seconds |",
+        "| Layout | Edit | MiB | Seconds |"
+        if adapter
+        else "| Layout | Swap | MiB | Seconds |",
         "|---|---|---:|---:|",
         *costs,
         "",
@@ -512,4 +600,6 @@ def report(teachers):
         *deployment(v.THINK, teachers),
         *history.report(teachers),
         *year_report(),
+        *year_report(history_year),
+        *thresholds.report(),
     ]

@@ -474,6 +474,7 @@ def sequence_jobs():
                             import dense_flow
                             import dense_history_fit
                             import dense_history_trial
+                            import dense_history_year
                             import dense_holdout
                             import dense_initial_capture
                             import dense_initial_fit
@@ -544,9 +545,11 @@ def sequence_jobs():
                             import dense_thought_free
                             import dense_thought_target
                             import dense_thought_trial
+                            import dense_threshold
                             import dense_trial
                             import dense_verdict
                             import dense_whole
+                            import season_trial
 
                             yield Work("intact-codes-inputs", dense_repack.FIT, ("./torch-run", "dense_repack.py", "prepare"), (dense_repack.SOURCE,))
                             yield Work("intact-codes-pack", dense_repack.DONE, ("./torch-run", "dense_repack.py", "pack"), (dense_repack.SOURCE,))
@@ -736,8 +739,19 @@ def sequence_jobs():
                             yield from year_swaps[:4]
                             yield dense_history_fit.job(dense_scale_train.p.LOCAL)
                             yield from history_tools[1:]
+                            yield from dense_history_year.jobs()
+                            threshold = {job.key: job for job in dense_threshold.jobs()}
+                            yield threshold.pop("threshold-prepare")
+                            yield season_trial.job("teacher-work")
+                            for name in ("teacher", "wider", "conditional-start", "local-start", "conditional-remove", "local-remove"):
+                                yield threshold.pop("threshold-" + name)
                             yield from cue_reason[:2]
+                            threshold_long = threshold.pop("threshold-teacher-work")
+                            yield from threshold.values()
                             yield from year_swaps[4:]
+                            history_reason = tuple(dense_history_trial.jobs("reason"))
+                            yield from history_reason[:2]
+                            yield threshold_long
                             yield from offset_tools[6:]
                             yield from cue_reason[2:]
                             yield from scale_reason[4:]
@@ -745,7 +759,7 @@ def sequence_jobs():
                                 yield dense_decision_fit.job(layout)
                                 yield from dense_scale_trial.followup(layout, "tools")
                             yield from signed[6:]
-                            yield from dense_history_trial.jobs("reason")
+                            yield from history_reason[2:]
                             yield from dense_offset_trial.study.jobs("reason")
                             yield from dense_static_reason.verdicts.jobs("reason")
                             for layout in dense_scale_train.CUTS:
@@ -3124,7 +3138,6 @@ def order_followups(early_layouts, trimmed):
                                                         yield verb_factor.job(19, panel)
                                                     yield rule_deliberation.job("Replication")
                                                     yield rule_deliberation.job("Development")
-                                                    yield season_trial.job("teacher-work")
                                                     for name in rule_confirm.FILES[:-1]:
                                                         if name in (rule_confirm.r.INTACT, rule_confirm.r.BASE):
                                                             continue

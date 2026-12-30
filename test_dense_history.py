@@ -3,6 +3,7 @@ from unittest import TestCase
 import dense_history_fit as f
 import dense_history_report as report
 import dense_history_trial as t
+import dense_history_year as hy
 import dense_offset_report as offset
 import dense_offset_year as year
 
@@ -53,6 +54,36 @@ class HistoryFit(TestCase):
 
 
 class Reporting(TestCase):
+    def test_conservation_requires_all_controls_and_no_losses(self):
+        def results(pairs, search, read):
+            return {
+                word + " " + task: set(hits)
+                for word in ("Both", "Familiar", "Reworded")
+                for task, hits in (
+                    ("Search", search),
+                    ("Read", read),
+                    ("Paired search", pairs),
+                )
+            }
+
+        teacher = results([1, 2, 3], [1], [2])
+        models = {
+            hy.START: results([1], [1], [2, 7]),
+            hy.CHOSEN: results([1, 2], [1], [2]),
+            hy.WEAK: results([1, 4], [], []),
+            hy.CYCLE: results([3], [], []),
+        }
+
+        def counts():
+            return offset.conservation(models, teacher, hy.CHOSEN, (hy.WEAK, hy.CYCLE))
+
+        self.assertEqual(counts(), (2, 1, 1, 1, 0, 0, True))
+        models[hy.CYCLE] = results([2, 3], [], [])
+        self.assertFalse(counts()[-1])
+        models[hy.CYCLE] = results([], [], [])
+        models[hy.CHOSEN] = results([1, 2], [], [2])
+        self.assertEqual(counts()[-3:], (1, 0, False))
+
     def test_spread_and_paired_commands(self):
         probes = [
             ([0, 0, -2, 0, -3, -1], [True] * 6 + [False, True] * 3, None),
@@ -91,6 +122,18 @@ class Reporting(TestCase):
 
 
 class Deployment(TestCase):
+    def test_history_year_reuses_the_same_start(self):
+        jobs = list(hy.jobs())
+        self.assertEqual(len({j.marker for j in jobs}), 8)
+        for j in jobs:
+            k, a = j.command[-2:]
+            self.assertEqual(hy.marker(k, a), j.marker)
+            self.assertEqual(hy.marker(k, hy.START), year.marker(k, year.START))
+            self.assertIn(year.marker(k, year.cut.CHOSEN), j.requires)
+            self.assertIn(t.marker(k, a, t.v.TOOLS), j.requires)
+            self.assertIn(hy.marker(k, hy.ORDER[hy.ORDER.index(a) - 1]), j.requires)
+            self.assertEqual(len(j.requires), len(set(j.requires)))
+
     def test_history_dependency_chain(self):
         done = set()
         for mode in (t.v.TOOLS, t.v.THINK):
