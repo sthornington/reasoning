@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-The 1.38 GB student improved from 140 to 157 correct on 256 immediate decisions after learning from the teacher's internal response to an intervention. Learning from answers alone reached 156. The 120B teacher solved all 192 questions on a separate test and all 256 here with time to deliberate. We have yet to preserve those capabilities in the student.
+With the search adapter always on, refitting the 1.38 GB student improved immediate decisions from 133 to 152 on 256 recent questions but dropped from 152 to 140 on 256 older ones. The 120B teacher solved all 192 questions on a separate test and all 256 recent questions with time to deliberate. We have yet to preserve those capabilities in the student.
 
 On 256 immediate decisions the 120B teacher scored 191, the compact student 132 and the student with the layer 20 edit 130. Giving the student a live teacher signal and four related questions raised its score to 145. One teacher score matched eight internal coordinates on that test.
 
@@ -9869,6 +9869,32 @@ Of the 17 additional correct decisions with the delayed effect, 12 came from rea
 | Final answers alone | 36 | 8 | 9 | 2 |
 
 In [the protected run](reports/cognition.md#did-the-delayed-edits-keep-the-tool-actions) two losses arose at a later lookup. Ten happened at the decision or citation after the expected lookups. Reopening the original adapter reproduced all the recorded actions. The protection kept the 157 immediate choices correct with search disabled, which leaves open how the same file would perform with search enabled. The [next comparison](ACTIVATIONS.md#can-one-set-of-weights-handle-both-decisions-and-searches) keeps the adapter on throughout.
+
+### Did using the same weights throughout help?
+
+**Refitting with search enabled recovered ten answers on the recent questions. The improvement did not carry over to earlier wordings.** Activating the search adapter changed 23 of 128 training decisions before any new edit. The student that scored 157 with search off scored 142 when we left it on. We then fitted new edits with search active, using only those 128 training inputs. Each combined adapter occupied 1,034,592 bytes.
+
+| Student with search enabled | Recent /256 | Gained | Lost | Older /256 | Complete recent groups /64 |
+|---|---:|---:|---:|---:|---:|
+| Original with empty columns | 133 | 0 | 0 | 152 | 2 |
+| Earlier fit with search off during training | 142 | 26 | 17 | 146 | 3 |
+| Control aiming for a tie | 132 | 21 | 22 | 144 | 0 |
+| Refit on intervention effects | 152 | 55 | 36 | 140 | 8 |
+| Refit on final answers | 150 | 56 | 39 | 139 | 6 |
+| Penalize only shortfalls from the intervention target | 149 | 53 | 37 | 138 | 7 |
+| Same penalty with shuffled effects | 124 | 44 | 53 | 132 | 0 |
+
+The [refit on intervention effects](reports/cognition.md#which-decisions-survived-with-the-search-weights-active) gained nine logic choices and 13 decisions about missing information relative to the original. Arithmetic lost one and reading supplied evidence lost two. The 13 additional lookup decisions brought that score to 32 of 64 on a balanced test. All eight complete groups were logic problems. Each group requires answering correctly when either of two details changes. All 576 original score vectors returned after reopening the padded file.
+
+The gain over training on final answers was two choices, both on the second wording. Increasing the overall score while losing 36 original successes violates our preservation requirement. These are development results, and the two sets of wordings differ in the underlying examples as well as phrasing.
+
+### Did the student finish its own answers?
+
+**Neither unedited student produced a valid final YES or NO with the shared system message.** Both models opened a reasoning field and had the teacher's 768-token allowance. The 1.38 GB model stopped 206 times and ran out of tokens 50 times. The 1.52 GB model stopped 252 times and ran out of tokens four times. The [strict comparison](reports/cognition.md#how-close-did-the-students-get-with-the-same-token-allowance) measures compliance as well as reasoning.
+
+The [compact replay](reports/cognition.md#what-did-the-compact-model-put-in-the-final-answer-field) reproduced the lengths, completion flags and strict answer categories. All 206 early stops occurred before the work field closed. There was no final answer to grade, even allowing common punctuation, labels and changes of case. We did not look inside the work for an answer. This leaves underlying decision quality undetermined.
+
+The [next test](ACTIVATIONS.md#can-instructions-and-a-reserved-answer-period-recover-the-missing-replies) restores the student checkpoint's own instructions and separately measures the effect of reserving a final answer period. A control supplies the same answer prefix before the student does any work.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

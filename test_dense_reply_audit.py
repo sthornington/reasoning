@@ -44,3 +44,18 @@ class AnswerFormat(unittest.TestCase):
             self.assertEqual(a.job(k).requires, (a.v.marker(k),))
         self.assertIn(c.prior.marker(c.prior.RESET, True), c.job().requires)
         self.assertNotEqual(c.pad(), c.f.path(c.f.POST, True))
+
+    def test_missing_close_is_not_a_choice(self):
+        import dense_reply_report as r
+
+        items = [r.h.t.c.Item("lookup", "", True)] * 4
+        rows = [
+            ["plain", "YES", 2, True],
+            ["response", "NO", 4, True],
+            ["no-close", "", 3, True],
+            ["timeout", "", 768, False],
+        ]
+        teachers = [["YES", 3, True, True]] * 4
+        self.assertEqual(
+            r.comparison(items, rows, teachers)[0], ("all", 4, 2, 1, 1, 2, 3, 0)
+        )

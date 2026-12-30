@@ -37655,6 +37655,129 @@ All tool edits use the existing search adapter. Pad reuses the verified final-la
 
 Restoring the original adapter reproduced the original tool actions.
 
+### How close did the students get with the same token allowance?
+
+The [independent generation test](ACTIVATIONS.md#what-does-the-student-recover-with-the-same-time-to-think) uses the same instructions, a 768-token limit and native generation. Only a finished YES or NO counts. Invalid covers other finished responses. Groups require all four answers. Kept and missed refer to the teacher’s generated successes. Gains and losses compare to compact generation. These are development questions.
+
+On the first wording, compact changed from 65 immediate choices correct to 0 correct after generation. It gained 0 and lost 65. The teacher solved 128 of 128 with generation.
+
+| First | Family | N | Right | Unfinished | Invalid | Groups | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 128 | 0 | 16 | 112 | 0 | 0 | 128 | 0 | 0 |
+| compact | balance | 32 | 0 | 15 | 17 | 0 | 0 | 32 | 0 | 0 |
+| compact | logic | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 | 0 |
+| compact | evidence | 32 | 0 | 1 | 31 | 0 | 0 | 32 | 0 | 0 |
+| compact | lookup | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 | 0 |
+| wide | all | 128 | 0 | 0 | 128 | 0 | 0 | 128 | 0 | 0 |
+| wide | balance | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 | 0 |
+| wide | logic | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 | 0 |
+| wide | evidence | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 | 0 |
+| wide | lookup | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 | 0 |
+
+On the second wording, compact changed from 75 immediate choices correct to 0 correct after generation. It gained 0 and lost 75. The teacher solved 128 of 128 with generation.
+
+| Second | Family | N | Right | Unfinished | Invalid | Groups | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 128 | 0 | 34 | 94 | 0 | 0 | 128 | 0 | 0 |
+| compact | balance | 32 | 0 | 21 | 11 | 0 | 0 | 32 | 0 | 0 |
+| compact | logic | 32 | 0 | 1 | 31 | 0 | 0 | 32 | 0 | 0 |
+| compact | evidence | 32 | 0 | 11 | 21 | 0 | 0 | 32 | 0 | 0 |
+| compact | lookup | 32 | 0 | 1 | 31 | 0 | 0 | 32 | 0 | 0 |
+| wide | all | 128 | 0 | 4 | 124 | 0 | 0 | 128 | 0 | 0 |
+| wide | balance | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 | 0 |
+| wide | logic | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 | 0 |
+| wide | evidence | 32 | 0 | 0 | 32 | 0 | 0 | 32 | 0 | 0 |
+| wide | lookup | 32 | 0 | 4 | 28 | 0 | 0 | 32 | 0 | 0 |
+
+Reported buffers include model, compute, cache and adapters. Seconds are for all 256 questions in batches, excluding startup.
+
+| File | Parameters | Bytes | Buffers MiB | Seconds | Mean output tokens |
+|---|---:|---:|---:|---:|---:|
+| compact | 2,324,855,808 | 1,381,653,536 | 3,225.97 | 186.87 | 161.5 |
+| wide | 3,244,981,248 | 1,521,970,080 | 3,368.86 | 75.08 | 93.9 |
+
+### What did the compact model put in the final answer field?
+
+This [format audit](ACTIVATIONS.md#is-the-free-answer-missing-or-in-another-format) followed the first strict failures. Replay matched all strict choices, token counts and completion flags. A finished reply with no closing token has no designated final answer. We discard work without inspecting its wording. Counts are exclusive, with timeouts assigned first.
+
+Strict allows bare uppercase YES or NO. Response and Answer allow the corresponding prefix and a colon. Plain allows a change in case or punctuation. Decorated accepts a bold or boxed choice. Both and Prose contain two or one choice words in longer replies and receive no credit.
+
+| File | Wording | Strict | Response | Answer | Plain | Decorated | Timeout | No close | Empty | Both | Prose | Other |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | first | 0 | 0 | 0 | 0 | 0 | 16 | 112 | 0 | 0 | 0 | 0 |
+| compact | second | 0 | 0 | 0 | 0 | 0 | 34 | 94 | 0 | 0 | 0 | 0 |
+
+Diagnostic counts accept only the first five forms above. The original scores stand. Missing includes every response without an accepted answer. Missed counts the teacher's strict successes absent under diagnostic scoring.
+
+| File | Wording | Family | N | Accepted | Correct | Wrong | Missing | Missed | All four |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| compact | first | all | 128 | 0 | 0 | 0 | 128 | 128 | 0 |
+| compact | first | balance | 32 | 0 | 0 | 0 | 32 | 32 | 0 |
+| compact | first | logic | 32 | 0 | 0 | 0 | 32 | 32 | 0 |
+| compact | first | evidence | 32 | 0 | 0 | 0 | 32 | 32 | 0 |
+| compact | first | lookup | 32 | 0 | 0 | 0 | 32 | 32 | 0 |
+| compact | second | all | 128 | 0 | 0 | 0 | 128 | 128 | 0 |
+| compact | second | balance | 32 | 0 | 0 | 0 | 32 | 32 | 0 |
+| compact | second | logic | 32 | 0 | 0 | 0 | 32 | 32 | 0 |
+| compact | second | evidence | 32 | 0 | 0 | 0 | 32 | 32 | 0 |
+| compact | second | lookup | 32 | 0 | 0 | 0 | 32 | 32 | 0 |
+
+### Did activating the search adapter change the fit?
+
+The [same deployable file](ACTIVATIONS.md#can-one-set-of-weights-handle-both-decisions-and-searches) now handles immediate decisions and tools. On 128 fit prompts, activating the padded search adapter changed 23 immediate choices. The root mean square change in the YES minus NO score was 1.682 logits.
+
+Zero targets a tie without using the teacher’s answers. Effect uses the intervention after deliberation. Answer uses the teacher’s final choice. Hinge penalizes only predictions that fall short of the signed target. Shuffle reassigns causal effects across training groups. Fit counts predicted agreement with the teacher on training inputs. The last three columns show the predicted root mean square change in the YES minus NO score for training histories and two separate probes. These estimates use the original normalization scale.
+
+| File | Adapter parameters | Adapter bytes | Fit /128 | Input norm | Protected /512 | Reasoning /192 | Commands /64 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| zero | 516,096 | 1,034,592 | 73 | 0.64347 | 0.00015 | 0.32581 | 0.12111 |
+| effect | 516,096 | 1,034,592 | 120 | 3.21825 | 0.00116 | 1.55071 | 0.92632 |
+| answer | 516,096 | 1,034,592 | 122 | 3.03616 | 0.00091 | 1.49650 | 0.74865 |
+| hinge-effect | 516,096 | 1,034,592 | 119 | 3.24772 | 0.00133 | 1.60843 | 0.90798 |
+| hinge-answer | 516,096 | 1,034,592 | 119 | 3.07157 | 0.00058 | 1.56190 | 0.77962 |
+| hinge-shuffle | 516,096 | 1,034,592 | 63 | 4.65328 | 0.00109 | 2.34761 | 0.97467 |
+
+### Which decisions survived with the search weights active?
+
+Pad keeps the original search adapter with empty space for the edit. Original-fit uses the previous delayed effect edit trained with search off. Each combined adapter is active for every input. Gains and losses compare against Pad. Missed counts strict teacher successes absent from immediate student choices. The teacher generated a full reply.
+
+| File | First /128 | Second /128 | Total /256 | Gained | Lost | Missed | Older first /128 | Older second /128 | Irrelevant /64 | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| pad | 54 | 79 | 133 | 0 | 0 | 123 | 84 | 68 | 40 | 9.54 |
+| original-fit | 61 | 81 | 142 | 26 | 17 | 114 | 80 | 66 | 39 | 9.59 |
+| zero | 61 | 71 | 132 | 21 | 22 | 124 | 74 | 70 | 34 | 9.57 |
+| effect | 70 | 82 | 152 | 55 | 36 | 104 | 72 | 68 | 37 | 9.61 |
+| answer | 70 | 80 | 150 | 56 | 39 | 106 | 73 | 66 | 37 | 9.59 |
+| hinge-effect | 70 | 79 | 149 | 53 | 37 | 107 | 70 | 68 | 43 | 9.57 |
+| hinge-answer | 68 | 81 | 149 | 53 | 37 | 107 | 71 | 69 | 43 | 9.55 |
+| hinge-shuffle | 60 | 64 | 124 | 44 | 53 | 132 | 68 | 59 | 28 | 9.50 |
+| reopen | 54 | 79 | 133 | 0 | 0 | 123 | 84 | 68 | 40 | 9.59 |
+
+Times include loading and all 576 immediate decisions. A group requires four correct answers. Lookup asks whether another source is needed.
+
+| File | Wording | Total | Gained | Lost | Arithmetic | Logic | Evidence | Lookup | Groups | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| pad | first | 54 | 0 | 0 | 16 | 16 | 19 | 3 | 0 | 74 |
+| original-fit | first | 61 | 10 | 3 | 16 | 17 | 16 | 12 | 0 | 67 |
+| zero | first | 61 | 12 | 5 | 16 | 16 | 16 | 13 | 0 | 67 |
+| effect | first | 70 | 35 | 19 | 16 | 19 | 19 | 16 | 0 | 58 |
+| answer | first | 70 | 35 | 19 | 16 | 19 | 19 | 16 | 0 | 58 |
+| hinge-effect | first | 70 | 34 | 18 | 16 | 18 | 20 | 16 | 0 | 58 |
+| hinge-answer | first | 68 | 32 | 18 | 16 | 17 | 19 | 16 | 0 | 60 |
+| hinge-shuffle | first | 60 | 27 | 21 | 18 | 19 | 16 | 7 | 0 | 68 |
+| reopen | first | 54 | 0 | 0 | 16 | 16 | 19 | 3 | 0 | 74 |
+| pad | second | 79 | 0 | 0 | 17 | 26 | 20 | 16 | 2 | 49 |
+| original-fit | second | 81 | 16 | 14 | 18 | 26 | 21 | 16 | 3 | 47 |
+| zero | second | 71 | 9 | 17 | 16 | 20 | 19 | 16 | 0 | 57 |
+| effect | second | 82 | 20 | 17 | 16 | 32 | 18 | 16 | 8 | 46 |
+| answer | second | 80 | 21 | 20 | 16 | 30 | 18 | 16 | 6 | 48 |
+| hinge-effect | second | 79 | 19 | 19 | 16 | 31 | 16 | 16 | 7 | 49 |
+| hinge-answer | second | 81 | 21 | 19 | 16 | 31 | 18 | 16 | 7 | 47 |
+| hinge-shuffle | second | 64 | 17 | 32 | 16 | 17 | 16 | 15 | 0 | 64 |
+| reopen | second | 79 | 0 | 0 | 17 | 26 | 20 | 16 | 2 | 49 |
+
+Reopening the padded adapter reproduced all original scores.
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

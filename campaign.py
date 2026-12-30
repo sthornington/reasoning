@@ -438,6 +438,7 @@ def sequence_jobs():
                             import dense_alias_direct
                             import dense_alias_retry
                             import dense_alias_trial
+                            import dense_answer_boundary
                             import dense_atoms
                             import dense_atoms_trial
                             import dense_bias
@@ -483,6 +484,7 @@ def sequence_jobs():
                             import dense_repack
                             import dense_reply_audit
                             import dense_resident_capture
+                            import dense_resident_trial
                             import dense_select
                             import dense_signal
                             import dense_stage
@@ -577,8 +579,15 @@ def sequence_jobs():
                             yield from matched[:2]
                             yield dense_resident_capture.job()
                             yield dense_reply_audit.job(dense_thought_free.SMALL)
+                            resident_trials = tuple(dense_resident_trial.jobs())
+                            stop = 1 + len(dense_resident_trial.f.ORDER)
+                            yield from resident_trials[:stop]
+                            answer_conditions = tuple(dense_answer_boundary.jobs())
+                            yield from answer_conditions[:2]
                             yield from matched[2:3]
+                            yield from resident_trials[stop:]
                             yield dense_reply_audit.job(dense_thought_free.WIDE)
+                            yield from answer_conditions[2:]
                             yield from separate[:4]
                             yield from matched[3:]
                             yield from separate[4:]

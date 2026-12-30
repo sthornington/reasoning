@@ -5,6 +5,7 @@ from collections import Counter
 import dense_alias_report as alias
 import dense_alias_retry as retry
 import dense_atoms_report as atoms
+import dense_boundary_report as boundary
 import dense_bridge_report as bridge
 import dense_component_report as component
 import dense_count_report as count
@@ -26,6 +27,8 @@ import dense_path_exchange as exchange
 import dense_path_metrics as paths
 import dense_predict_report as predict
 import dense_preference_report as preference
+import dense_reply_report as reply_audit
+import dense_resident_report as resident
 import dense_retention as retention
 import dense_retry_report as extended
 import dense_signal as signal
@@ -428,4 +431,7 @@ def report():
         *thought.report(),
         *thought_transfer.report(teacher, diagnostic),
         *thought_free.report(),
+        *reply_audit.report(),
+        *resident.report(teacher),
+        *boundary.report(),
     ]
