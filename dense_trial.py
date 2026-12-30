@@ -43,14 +43,14 @@ def marker(k, mode):
         d.BACK,
         *d.DECISIONS,
         d.RETURN,
-        *d.STAGE_ORDER,
+        *d.ROW_EDITS,
     ):
         raise ValueError("Unknown comparison")
     return d.ROOT / mode / (k + ".json")
 
 
 def model(k):
-    if k in d.STAGE_ORDER:
+    if k in d.ROW_EDITS:
         import dense_stage
 
         return dense_stage.path(k)
@@ -60,7 +60,7 @@ def model(k):
 
 
 def info(k):
-    if k in d.STAGE_ORDER:
+    if k in d.ROW_EDITS:
         import dense_stage
 
         return dense_stage.info(k)
@@ -149,7 +149,7 @@ def checked(k, mode, file=None):
     cfg = config(k, mode)
     doc = read(file or marker(k, mode))
     scores = groups(doc, cfg)
-    if k in (LAST, d.BACK, d.RETURN, d.STAGE_RESET):
+    if k in (LAST, d.BACK, d.RETURN, d.STAGE_RESET, d.MARGIN_RESET):
         parent = d.ORIGINAL if k == LAST else d.PACKED
         checked(parent, mode)
         if replay(doc, cfg["mode"]) != replay(read(marker(parent, mode)), cfg["mode"]):

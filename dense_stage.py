@@ -122,19 +122,27 @@ def panels(file=INPUTS):
 
 
 def marker(k):
-    if k not in ORDER:
+    if k not in (*ORDER, *d.MARGIN_ORDER):
         raise ValueError("Unknown intervention")
     return ROOT / (k + ".json")
 
 
 def path(k):
     marker(k)
-    return d.model(d.PACKED) if k in (UNIFORM, RESET) else ROOT / (k + ".gguf")
+    return (
+        d.model(d.PACKED)
+        if k in (UNIFORM, RESET, d.MARGIN_RESET)
+        else ROOT / (k + ".gguf")
+    )
 
 
 def info(k):
-    if k in (UNIFORM, RESET):
+    if k in (UNIFORM, RESET, d.MARGIN_RESET):
         return d.packed()
+    if k in d.MARGIN:
+        import dense_margin
+
+        return dense_margin.records()["files"][k]
     import dense_stage_fit
 
     return dense_stage_fit.records()["files"][k]
@@ -183,7 +191,7 @@ def checked(k, file=None):
         raise ValueError("Different measurements")
     raw = trace(k).read_bytes()
     verify_repeats(raw)
-    if k == RESET and (
+    if k in (RESET, d.MARGIN_RESET) and (
         raw != trace(UNIFORM).read_bytes()
         or doc["sha256"] != checked(UNIFORM)["sha256"]
     ):
@@ -263,63 +271,68 @@ def initial():
     )
 
 
-def follow():
+def follow(order=d.STAGE_ORDER, fit_file=FIT, prefix="stage"):
     import dense_blind as blind
     from campaign import Work
 
-    for before, k in pairwise(ORDER):
+    for before, k in pairwise((UNIFORM, *order)):
         yield Work(
-            "stage-capture-" + k,
+            prefix + "-capture-" + k,
             marker(k),
             (*d.job().command[:-2], "dense_stage.py", k),
-            (marker(before), FIT),
+            (marker(before), fit_file),
         )
-    for i, k in enumerate(d.STAGE_ORDER):
-        parents = (marker(RESET), t.marker(d.RETURN, "tools"), FIT, t.trained.DONE)
+    for i, k in enumerate(order):
+        parents = (
+            marker(order[-1]),
+            t.marker(d.RETURN, "tools"),
+            fit_file,
+            t.trained.DONE,
+        )
         if i:
-            parents += (t.marker(d.STAGE_ORDER[i - 1], "tools"),)
+            parents += (t.marker(order[i - 1], "tools"),)
         yield Work(
-            "stage-tools-" + k,
+            prefix + "-tools-" + k,
             t.marker(k, "tools"),
             (*d.job().command[:-2], "dense_trial.py", k, "tools"),
             parents,
         )
-    for i, k in enumerate(d.STAGE_ORDER):
+    for i, k in enumerate(order):
         parents = (
-            marker(RESET),
+            marker(order[-1]),
             blind.marker(d.RETURN, blind.SHORT),
-            t.marker(RESET, "tools"),
-            FIT,
+            t.marker(order[-1], "tools"),
+            fit_file,
         )
         if i:
-            parents += (blind.marker(d.STAGE_ORDER[i - 1], blind.SHORT),)
+            parents += (blind.marker(order[i - 1], blind.SHORT),)
         yield Work(
-            "stage-blind-" + k,
+            prefix + "-blind-" + k,
             blind.marker(k, blind.SHORT),
             (*d.job().command[:-2], "dense_blind.py", k, blind.SHORT),
             parents,
         )
 
 
-def later():
+def later(order=d.STAGE_ORDER, fit_file=FIT, prefix="stage"):
     from campaign import Work
 
     for mode in ("year", "reserve", "direct", "resident"):
-        for i, k in enumerate(d.STAGE_ORDER):
+        for i, k in enumerate(order):
             deps = [
-                FIT,
+                fit_file,
                 t.marker(d.PACKED, mode),
-                t.marker(RESET, "tools"),
-                marker(RESET),
+                t.marker(order[-1], "tools"),
+                marker(order[-1]),
             ]
             if mode == "year":
                 deps.append(t.search.season.marker("teacher"))
             if mode in ("reserve", "resident"):
                 deps.extend([t.L.INPUTS, t.TEACHER])
             if i:
-                deps.append(t.marker(d.STAGE_ORDER[i - 1], mode))
+                deps.append(t.marker(order[i - 1], mode))
             yield Work(
-                "stage-" + mode + "-" + k,
+                prefix + "-" + mode + "-" + k,
                 t.marker(k, mode),
                 (*d.job().command[:-2], "dense_trial.py", k, mode),
                 tuple(deps),

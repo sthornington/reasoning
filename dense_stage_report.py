@@ -5,6 +5,8 @@ from collections import Counter
 from statistics import mean
 
 import dense_blind as b
+import dense_margin as margin
+import dense_prefix as prefix
 import dense_stage as s
 import dense_stage_fit as fit
 from followups import row
@@ -158,18 +160,59 @@ def stats(base, actual, changes, rows):
     return result
 
 
+def paired_effect(base, actual, changes, rows):
+    """Measure separation, shared bias and the number of forecast errors."""
+    if not len(base) == len(actual) == len(rows) == s.COUNT:
+        raise ValueError("Missing decision histories")
+
+    def difference(x):
+        return x[-3] - x[-4]
+
+    moves = [difference(y) - difference(x) for x, y in zip(base, actual, strict=True)]
+    separation, middle, correct = [], [], []
+    for i in range(64):
+        if i % 4 >= 2:
+            continue
+        n, p = (i, i + 2) if rows[i][1] == s.data.NO else (i + 2, i)
+        if (rows[n][1], rows[p][1]) != (s.data.NO, s.data.YES):
+            raise ValueError("Unpaired observations")
+        separation.append(moves[n] - moves[p])
+        middle.append(abs(moves[n] + moves[p]) / 2)
+        correct.append(difference(actual[n]) > difference(actual[p]))
+    forecast = [prediction(x, shift(x, changes)) for x in base]
+    expected = [prediction(x) for x in base]
+    measured = [prediction(x) for x in actual]
+    return (
+        sum(correct),
+        mean(separation),
+        mean(middle),
+        max(middle),
+        sum(a != b for a, b in zip(expected, measured, strict=True)),
+        sum(a != b for a, b in zip(forecast, measured, strict=True)),
+    )
+
+
 def report():
     if not s.marker(s.UNIFORM).is_file():
         return []
     baseline = observations(s.UNIFORM)
+    lines = series(baseline, s.ARMS, s.RESET, fit, s.FIT)
+    if margin.FIT.is_file():
+        lines.extend(series(baseline, margin.ARMS, margin.RESET, margin, margin.FIT))
+    lines.extend(prefix.report(baseline))
+    return lines
+
+
+def series(baseline, arms, reset, experiment, manifest):
     summary = []
     effects = []
+    sensitivity = []
     deployments = []
-    changes = {s.UNIFORM: [], s.RESET: []}
-    if s.FIT.is_file():
-        files = fit.records()
+    changes = {s.UNIFORM: [], reset: []}
+    if manifest.is_file():
+        files = experiment.records()
         changes.update(files["changes"])
-        for k in s.ARMS:
+        for k in arms:
             info = files["files"][k]
             deployments.append(
                 row(
@@ -181,7 +224,7 @@ def report():
                 )
             )
     groups = s.panels()
-    for k in s.ORDER:
+    for k in (s.UNIFORM, *arms, reset):
         if not s.marker(k).is_file():
             continue
         obs = baseline if k == s.UNIFORM else observations(k)
@@ -189,8 +232,23 @@ def report():
             label = "Fit" if split == 0 else "Check"
             a = slice(s.COUNT * split, s.COUNT * (split + 1))
             counts = stats(baseline[a], obs[a], changes[k], rows)
+            ordered, gain, center, peak, changed, missed = paired_effect(
+                baseline[a], obs[a], changes[k], rows
+            )
+            sensitivity.append(
+                row(
+                    k,
+                    label,
+                    ordered,
+                    f"{gain:+.4f}",
+                    f"{center:.4f}",
+                    f"{peak:.4f}",
+                    changed,
+                    missed,
+                )
+            )
             for name in s.GROUPS:
-                if k in s.ARMS:
+                if k in arms:
                     part = s.GROUPS[name]
                     rel, yes, cross, rival = indirect(
                         baseline[a][part], obs[a][part], changes[k]
@@ -221,10 +279,20 @@ def report():
         "We [captured the last normalized state](ACTIVATIONS.md#can-the-no-row-distinguish-when-to-answer) at the start of each request and verdict and just before the first card digit. The adapter stays on. Lookup scores require the correct kind of tool. Citation scores require only the first card digit after a supplied correct verdict. Only the independent tests evaluate complete generated requests and answers.",
         "",
     ]
+    method = "Guided targets the verdict only. Flat targets all stages. Matched moves the same signed amounts at other coordinates with identical scales. Reverse negates the guided edit."
+    if experiment is margin:
+        lines = [
+            "### Can a margin constraint protect each correct decision?",
+            "",
+            "We [fitted the weaker answer in each pair](ACTIVATIONS.md#can-the-weakest-answer-improve-without-displacing-a-correct-request). The second set and the original search tasks were already known when we designed this follow-up. Only the first set entered the fit. The scoring and baseline are identical to the preceding study.",
+            "",
+        ]
+        method = "Protected keeps at least 75% of each protected lead in the forecast. Centered also limits the shared shift across each pair to 0.50. Free removes both constraints. Matched relocates the signed steps of Centered at the same scales. Reverse negates them."
     if deployments:
         lines.extend(
             [
-                "Guided targets the verdict only. Flat targets all stages. Matched moves the same signed amounts at other coordinates with identical scales. Reverse negates the guided edit. All four change only the row for NO. Deployment costs below exclude the common adapter of 1,476,960 bytes and 737,280 parameters.",
+                method
+                + " Each edit changes only the row for NO. Deployment costs below exclude the common adapter of 1,476,960 bytes and 737,280 parameters.",
                 "",
                 "| File | Codes changed | Change in row, L2 norm | Bytes | Parameters |",
                 "|---|---:|---:|---:|---:|",
@@ -242,6 +310,16 @@ def report():
             "",
         ]
     )
+    lines.extend(
+        [
+            "Ordered counts pairs where NO gains relative to YES when the requested observation changes to require NO. Separation is the mean change in this gap after editing. Midpoint is the absolute movement common to both observations, averaged over pairs. Maximum is the largest such movement. Changed counts first tokens that differ from the unedited model across all three stages. Missed counts disagreements between the activation forecast and the reloaded file.",
+            "",
+            "| File | Split | Ordered /32 | Separation | Midpoint | Maximum | Changed /176 | Missed /176 |",
+            "|---|---|---:|---:|---:|---:|---:|---:|",
+            *sensitivity,
+            "",
+        ]
+    )
     if effects:
         lines.extend(
             [
@@ -253,7 +331,7 @@ def report():
                 "",
             ]
         )
-    if s.marker(s.RESET).is_file():
+    if s.marker(reset).is_file():
         lines.extend(
             [
                 "Reloading uniform compression after all edits reproduced every captured vector and score exactly.",

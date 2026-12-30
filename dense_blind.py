@@ -168,7 +168,7 @@ def marker(k, mode):
     if mode not in (SHORT, LONG) or k not in (
         TEACHER,
         *(ORDER if mode == SHORT else BOTH),
-        *(d.STAGE_ORDER if mode == SHORT else ()),
+        *(d.ROW_EDITS if mode == SHORT else ()),
     ):
         raise ValueError("Unregistered file or budget")
     return ROOT / (mode + "-" + k + ".json")
@@ -229,7 +229,7 @@ def checked(k, mode, file=None):
             0 < x < 1e5 for x in costs.values()
         ):
             raise ValueError("Invalid runtime costs")
-    if k in (d.RETURN, d.STAGE_RESET):
+    if k in (d.RETURN, d.STAGE_RESET, d.MARGIN_RESET):
         checked(d.PACKED, mode)
         if read(marker(d.PACKED, mode))["data"]["rows"] != record["rows"]:
             raise ValueError("Autonomous replay failed")

@@ -2,6 +2,7 @@
 
 from collections import Counter
 
+import dense_holdout as holdout
 import dense_map_report as mapping
 import dense_signal as signal
 import dense_stage_report as stage
@@ -83,7 +84,7 @@ def searches(earlier, mode="direct"):
     lineup = (
         EARLIER
         if earlier
-        else (*t.ORDER, *mapping.s.ORDER, *verdict.f.ORDER, *d.STAGE_ORDER)
+        else (*t.ORDER, *mapping.s.ORDER, *verdict.f.ORDER, *d.ROW_EDITS)
     )
     path = a.trial.marker if earlier else t.marker
     refs = teacher()
@@ -148,6 +149,8 @@ def searches(earlier, mode="direct"):
         note += " The decision rows use the [competing measurement test](reports/cognition.md#can-the-model-distinguish-the-requested-reading-from-a-distractor)."
     if set(d.STAGE).intersection(output):
         note += " The stage rows use the [single-row intervention](reports/cognition.md#can-one-tied-row-change-verdicts-while-preserving-lookups)."
+    if set(d.MARGIN).intersection(output):
+        note += " The margin rows [protect correct decisions in the fit](reports/cognition.md#can-a-margin-constraint-protect-each-correct-decision)."
     return [
         "### Which tool decisions changed after correcting the smaller model?"
         if earlier
@@ -234,7 +237,7 @@ def held():
 def reasoning(mode):
     if mode not in ("ordinary", "reserve", "resident"):
         raise ValueError("Invalid test")
-    order = (*t.PANELS[mode], *mapping.s.ORDER, *verdict.f.ORDER, *d.STAGE_ORDER)
+    order = (*t.PANELS[mode], *mapping.s.ORDER, *verdict.f.ORDER, *d.ROW_EDITS)
     done = [k for k in order if t.marker(k, mode).is_file()]
     if not done:
         return []
@@ -338,4 +341,5 @@ def report():
         *verdict.blind(),
         *mapping.year(),
         *(line for m in ("reserve", "ordinary", "resident") for line in reasoning(m)),
+        *holdout.report(),
     ]

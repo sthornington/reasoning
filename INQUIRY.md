@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+The 1.52 GB student recovered four of seven reasoning pairs lost during compression. It also broke one pair that it had kept. In a separate test, protecting individual choices during a weight edit kept all 49 successful searches on a second catalog. The edit still cost a reading.
+
 The 120B teacher completed one of 64 searches with a short reply allowance. With deliberation it completed all 64 and all 64 readings. On the same simulated tasks the compressed student completed 49 searches and 58 readings with short replies. The eight layers selected for verdict accuracy improved readings to 61 but reduced searches to 47.
 
 The 1.52 GB student lost seven reasoning pairs after compression. It also lost eight official game wins, all because it inserted spaces between the correct letters. On the search tasks, the student sometimes cited the right measurement and still gave the wrong verdict.
@@ -9360,6 +9362,12 @@ This [768-token test](reports/cognition.md#can-the-organized-student-retain-its-
 
 The new file took 318.4 seconds for the full batch against 376.8 for its parent, despite using 202,793 tokens against 196,161. Reported buffers fell from 3,689.79 to 3,368.86 MiB. The two files have the same number of stored parameters. One run per file gives a preliminary timing comparison.
 
+**Correcting the feed-forward weights recovered four of the seven lost reasoning pairs.** On the [same 768-token development panel](reports/cognition.md#can-the-organized-student-retain-its-unaided-reasoning-after-compression), the 1.52 GB corrected file reached 46 of 96 unaided pairs. Against uniform compression it gained three ordering pairs, one grid and one riddle. It lost one rule induction pair. The teacher solved all five gains and the loss. The remaining gap includes 35 pairs the teacher solved, including all fourteen of its logic successes and twelve of its riddle successes.
+
+Supplied evidence fell from 14 to 11 of 16 pairs, with one gain and four losses. The corrected file won eleven games under strict scoring. Allowing spaces in the final order again recovered all 24. The file size and 3,368.86 MiB of reported buffers were unchanged. Generation took 321.3 seconds against 318.4 for uniform compression. These are single runs with the tool adapter off.
+
+We [froze two new draws](reports/cognition.md#does-feed-forward-correction-recover-reasoning-on-two-new-draws) with 224 questions and 24 games. We will compare the 120B teacher with the parent, uniform compression, the correction and a matched control. To call the unaided advantage repeatable here, the corrected file has to beat both uniform compression and the matched control on each draw.
+
 ### Which layers help when the student cites the right number but decides incorrectly?
 
 **All nine final-answer losses from uniform compression had correct citations.** In the [adapted search runs](reports/cognition.md#did-the-verdict-or-the-citation-fail), the parent made eighteen wrong verdicts after retrieving exactly the required evidence. The compressed student made 23. Both supplied the correct card and measurement in every one of these errors. The four newly lost searches from the earlier top-eight correction had the same pattern.
@@ -9448,7 +9456,32 @@ Moving the same signed steps to different coordinates with matching scales kept 
 
 The edit targeting all three stages equally completed 133 searches and 41 readings. It gained eight searches and lost fourteen. The matched control completed 140 searches, gaining one without losing any, and retained all 42 readings. The guided choice of coordinates has yet to demonstrate an advantage over this control.
 
-The next question is whether the model can change the verdict while keeping every correct request ahead of its closest competitor. The average movement in a score misses the individual cases where a small movement changes the action.
+On the separate [64 simulated searches](reports/cognition.md#can-each-model-find-a-changed-measurement-at-24-tokens-per-action), the guided edit fixed two mistakes and lost eight successes. Five losses were wrong verdicts despite correct citations, two were failed second requests and one was a copied distractor. Both the guided and flat edits scored 43 against 49 for uniform compression. The matched edit retained the original 49 searches but lost two readings. The reverse edit completed 47 searches. Restoring the original settings reproduced the action sequences on both panels.
+
+### Why did one pair change order between measurements?
+
+**The same file ranked 29 of 32 pairs correctly when we asked for two scores in one pass and 28 when we stopped at the verdict.** We [replayed all 128 verdict histories five ways](reports/cognition.md#does-the-scoring-layout-change-a-verdict-margin) on the GB10. Reversing the later YES or NO token in the input changed none of the earlier verdict margins. Asking for just one output instead of two changed the margins slightly. Removing the suffix as well reproduced the separate activation capture. All layouts agreed on every unedited answer.
+
+On the second set, one pair’s ordering changed from a lead of 0.068 to a deficit of 0.145. Even the smaller change from requesting just one output changed the forecast for a constant offset from 50 to 49 correct verdicts. We report the two-output scan and the single-position measurements separately. For a deployed model we score the actual generated answers.
+
+### Did the constraints save correct requests?
+
+**Both protected files completed 141 of 192 searches.** The file with no constraints completed 131. Uniform compression completed 139. We [changed 64 three-bit values in each file](reports/cognition.md#can-a-margin-constraint-protect-each-correct-decision). The new fit targets the weaker answer in each pair. One constraint limits how much of a correct choice’s lead the edit can spend. The second limits how far both sides of a comparison can move together.
+
+On 176 fitting histories, both protected files fixed one verdict and lost no correct choices. On 176 other histories they retained all correct choices but fixed none. The unconstrained edit fixed four verdicts on this second set, broke one and cost two correct requests. Its count of correctly ordered pairs fell from 28 to 27. This is another case where a better verdict total can conceal worse discrimination.
+
+| Edit | Searches /192 | Gained | Lost | Lost during retrieval | Readings /48 |
+|---|---:|---:|---:|---:|---:|
+| Uniform compression | 139 | 0 | 0 | 0 | 42 |
+| Protect each lead and limit the pair midpoint | 141 | 4 | 2 | 0 | 41 |
+| Protect each lead | 141 | 3 | 1 | 0 | 41 |
+| No constraints | 131 | 9 | 17 | 4 | 40 |
+| Matched | 138 | 2 | 3 | 0 | 42 |
+| Reverse | 139 | 3 | 3 | 0 | 42 |
+
+**On the separate 64 searches both protected edits kept exactly the original 49 successes.** The matched and reverse controls did too. The unprotected version gained two and lost eight. Both protected files gained one reading but lost two, falling from 58 to 57 of 64. The matched and reverse controls each scored 56. We had seen these tasks before designing the constraints. Protection limited the damage compared with the unconstrained fit. The two extra searches on the original catalogs did not carry over. All baseline vectors and action sequences returned exactly after rollback.
+
+The forecast can also miss the size of a score change. We limited the common shift within a pair to 0.50 on the fitting activations. After reloading, the largest shift there was 0.60. The row we changed is used both to read a word in the instructions and to write an answer. Its input effects can change the very activations used to forecast its output.
 
 ### Did the compact files retain broader reasoning?
 

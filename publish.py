@@ -677,6 +677,8 @@ def overview():
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
 <a href="inquiry.html#did-the-teacher-check-which-record-it-was-reading">The teacher and the distracting record →</a> &nbsp;
 <a href="inquiry.html#can-we-predict-which-choices-a-weight-edit-will-change">Predicting the effect of a weight edit →</a> &nbsp;
+<a href="inquiry.html#did-the-constraints-save-correct-requests">Protecting tool requests →</a> &nbsp;
+<a href="inquiry.html#why-did-one-pair-change-order-between-measurements">Checking how we measure a decision →</a> &nbsp;
 <a href="inquiry.html#what-did-compression-actually-break">Reasoning errors and game formatting →</a> &nbsp;
 <a href="inquiry.html#which-layers-help-when-the-student-cites-the-right-number-but-decides-incorrectly">Testing the verdict with two competing records →</a> &nbsp;
 <a href="inquiry.html#did-the-layer-ranking-repeat">Testing the same layers twice →</a> &nbsp;

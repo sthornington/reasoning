@@ -4748,3 +4748,35 @@ Compare with fitting the same positive shift on all three stages. For the matche
 **Measure both uses of the row.** NO appears in the prompt itself. Changing the tied input and output row can change the model's hidden state and every output score, including the untouched YES row. Compare the forecast from each fixed original state with a complete forward pass after loading each saved model. Report movement of the normalized state, movement of YES, changes among other candidate tokens and the difference between applying the weight update to the two states. Repeat the unedited deployment after all four files and require exact restoration. Check complete searches and citations separately from these supplied histories. Compare with the earlier private catalog as a follow-up, keeping the original comparison distinct.
 
 **Separate the margin from tool competition.** On the unchanged model, lower the YES score by the amount previously added to NO. For identical inputs these two changes give the same YES minus NO margin. Lowering YES leaves the score of NO relative to each tool unchanged. An existing greedy tool winner should remain ahead when only YES is lowered. A previously winning YES could still give way to a tool or a malformed response. Apply the change at every generation step. Restore the offset to zero and require exact replay of all 240 action sequences.
+
+### Can the weakest answer improve without displacing a correct request?
+
+The previous edit changed a score less during lookup than at a verdict. It still replaced correct requests. This follow-up uses the [same three decisions](ACTIVATIONS.md#can-the-no-row-distinguish-when-to-answer) and the first 176 histories for fitting. We have seen the second set and both search evaluations already. Treat them as development checks. Keep the teacher out of these fits. The target decision comes from the simulator.
+
+Form 32 pairs by changing only the requested measurement, keeping the wording and the distractor fixed. Each pair requires one YES and one NO. In all fitting verdicts YES is the strongest alternative to NO. For each proposed edit predict the new score of NO by projecting the decoded change onto the unedited final activation. Compute the correct token's lead over its competitor on each side. Take the smaller lead, and minimize the mean squared shortfall below a lead of one. A pair with both answers at least one ahead contributes zero. Use at most 64 reversible one-step changes to the same tied row. Stop when no single admissible step reduces the loss.
+
+* **Protected** requires each originally correct fitting choice to retain at least 75% of its original lead against a change in the NO score. Include lookup, verdict and first citation digit. Also protect all pending lookups where NO was behind, even if the winning token was wrong.
+* **Centered** adds a limit of 0.50 on the absolute mean shift across the two sides of each verdict pair. A training-only preview at 0.20 stopped at 25 changes and predicted zero corrections on the fitting examples. At 0.50 the fit used all 64 and predicted one correction. We fixed this choice before measuring either reloaded file.
+* **Free** minimizes the same paired loss without either constraint. **Matched** moves the centered edit's signed steps onto unused coordinates with exactly the same scales. **Reverse** negates the centered changes. Repeat the original file last.
+
+Measure predicted and actual choices, losses, gains and complete pairs. Check the forecast against the full reloaded network because the changed row also encodes the word in the prompt. Compare movement of the midpoint with the change in separation between opposite outcomes. Recheck complete searches, readings, another year of records and broader reasoning. Require exact restoration of vectors, scores and action sequences. An edit that only leaves everything unchanged cannot establish improved reasoning.
+
+### Does asking for two outputs change the earlier logits?
+
+The previous layer scan and the independent single-position capture agree on the first token of all 128 unedited verdicts. The relative order of one pair differs. Check whether this reflects the scoring procedure before pooling results. Use the same compressed file, adapter, GPU reader, context and tokenized examples. Change only the following features.
+
+1. Read the verdict and final digit in one pass, reproducing the physical replay.
+2. Repeat with the later verdict token in the input reversed and the scored prefix unchanged. This tests sensitivity to the contents of the suffix.
+3. Restore the input but request only the verdict output. Keep all later tokens in the input.
+4. Still requesting one output, end the input at the verdict position. Compare with the original activation capture.
+5. Restore the two-output layout. Require all original first choices, losses and margins to match exactly.
+
+Report differences in the YES minus NO margin at each step and whether they change the constant-offset result. This check concerns the measurement method. It does not fit an edit.
+
+### Does the reasoning gain repeat on new questions?
+
+We saw a four-pair net gain in unaided reasoning after correcting the compressed student's feed-forward weights. Freeze those files before generating two private draws. Each draw has eight pairs each for arithmetic, ordering, grids, logic, riddles, rule induction and supplied evidence, plus twelve interactive games. Require a different answer to each changed premise. Exclude repeated prompts within the draws and overlap with the original panels, the earlier replication and the inputs used to calibrate these files. The tasks use familiar generators with new instances. This cannot establish transfer to new families.
+
+Freeze the seeds, question and game digests, tokenizer outputs, file identities and evaluation order locally. Run the 120B teacher, the organized student, uniform compression, the corrected feed-forward layers and an equal-scale matched edit in that order. Reload uniform compression and require identical answers, game actions, generation lengths and termination states. Each response has 768 tokens. The teacher chooses when to conclude. The students reserve a final answer window under the existing policy. Leave the tool adapter off.
+
+Report both draws separately and together. Require correction to beat uniform compression and the matched control on unaided pairs in both draws to call its advantage repeatable here. Count every teacher success missed, especially successes shared with the parent. Evaluate evidence, interactive play and each unaided domain separately. Losing any such success prevents a claim of conservation. Preserve strict game scoring. No score from this replication enters fitting or model selection.

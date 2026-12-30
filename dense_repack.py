@@ -28,6 +28,16 @@ RETURN = "decision-reset"
 STAGE = ("stage-guided", "stage-flat", "stage-matched", "stage-reverse")
 STAGE_RESET = "stage-reset"
 STAGE_ORDER = (*STAGE, STAGE_RESET)
+MARGIN = (
+    "margin-centered",
+    "margin-protected",
+    "margin-free",
+    "margin-matched",
+    "margin-reverse",
+)
+MARGIN_RESET = "margin-reset"
+MARGIN_ORDER = (*MARGIN, MARGIN_RESET)
+ROW_EDITS = (*STAGE_ORDER, *MARGIN_ORDER)
 KEYS = (bits.VOCAB, *(k for i in range(26) for k in bits.inputs(i)))
 DONE = ROOT / "packed.json"
 WEIGHTS = "2fc63a803423e11e0682e336dcbe8303111a01a599ed9a9d4e5845568617b358"

@@ -34343,7 +34343,7 @@ The second row compares the initial compression against the source. All later ro
 
 ### What happens with the trained tool adapter?
 
-Each file has up to 24 tokens per action and must make precisely the required requests and cite its answer. Reading provides the evidence at the start. The same trained adapter is active on all search and reading steps. It adds 737,280 parameters and 1,476,960 bytes to every file. The map rows use the [eight-layer selections](reports/cognition.md#which-corrections-helped-at-both-ends-of-the-layer-sweep). The reset repeats uniform compression. The decision rows use the [competing measurement test](reports/cognition.md#can-the-model-distinguish-the-requested-reading-from-a-distractor). The stage rows use the [single-row intervention](reports/cognition.md#can-one-tied-row-change-verdicts-while-preserving-lookups). Gains and losses compare with the first row. Missed counts cases solved by the 120B teacher alone in that comparison. The teacher solved 47 searches and 33 readings at 24 tokens, then 188 and 48 at 768. MiB totals reported server buffers. Seconds cover batch generation.
+Each file has up to 24 tokens per action and must make precisely the required requests and cite its answer. Reading provides the evidence at the start. The same trained adapter is active on all search and reading steps. It adds 737,280 parameters and 1,476,960 bytes to every file. The map rows use the [eight-layer selections](reports/cognition.md#which-corrections-helped-at-both-ends-of-the-layer-sweep). The reset repeats uniform compression. The decision rows use the [competing measurement test](reports/cognition.md#can-the-model-distinguish-the-requested-reading-from-a-distractor). The stage rows use the [single-row intervention](reports/cognition.md#can-one-tied-row-change-verdicts-while-preserving-lookups). The margin rows [protect correct decisions in the fit](reports/cognition.md#can-a-margin-constraint-protect-each-correct-decision). Gains and losses compare with the first row. Missed counts cases solved by the 120B teacher alone in that comparison. The teacher solved 47 searches and 33 readings at 24 tokens, then 188 and 48 at 768. MiB totals reported server buffers. Seconds cover batch generation.
 
 | File | Search /192 | Gained | Lost | Missed 24 | Missed 768 | Read /48 | Lost read | Missed read 24 | Missed read 768 | Seconds | MiB |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -34368,6 +34368,14 @@ Each file has up to 24 tokens per action and must make precisely the required re
 | stage-guided | 138 | 2 | 11 | 13 | 53 | 41 | 0 | 2 | 7 | 20.8 | 3,370.27 |
 | stage-flat | 133 | 2 | 16 | 14 | 58 | 41 | 0 | 2 | 7 | 20.2 | 3,370.27 |
 | stage-matched | 140 | 5 | 12 | 17 | 52 | 42 | 1 | 3 | 6 | 20.9 | 3,370.27 |
+| stage-reverse | 136 | 9 | 20 | 19 | 56 | 41 | 2 | 4 | 7 | 21.0 | 3,370.27 |
+| stage-reset | 139 | 5 | 13 | 17 | 53 | 42 | 1 | 3 | 6 | 20.8 | 3,370.27 |
+| margin-centered | 141 | 6 | 12 | 15 | 51 | 41 | 1 | 3 | 7 | 21.0 | 3,370.27 |
+| margin-protected | 141 | 6 | 12 | 16 | 51 | 41 | 1 | 3 | 7 | 20.6 | 3,370.27 |
+| margin-free | 131 | 0 | 16 | 14 | 60 | 40 | 1 | 2 | 8 | 20.1 | 3,370.27 |
+| margin-matched | 138 | 6 | 15 | 18 | 54 | 42 | 1 | 3 | 6 | 20.6 | 3,370.27 |
+| margin-reverse | 139 | 6 | 14 | 18 | 53 | 42 | 1 | 3 | 6 | 20.4 | 3,370.27 |
+| margin-reset | 139 | 5 | 13 | 17 | 53 | 42 | 1 | 3 | 6 | 20.2 | 3,370.27 |
 
 The second row compares the initial compression against the source. All later rows compare with the second row. The first five causes divide the lost searches. The last five divide all failed searches. First and Later include wrong or missing requests. Extra means a further request after retrieving the required records. Answer covers a wrong verdict or citation after the correct calls. Invalid means no valid final action after the right requests.
 
@@ -34394,6 +34402,14 @@ The second row compares the initial compression against the source. All later ro
 | stage-guided | 8 | 9 | 0 | 2 | 0 | 7 | 0 | 24 | 7 | 0 | 23 | 0 |
 | stage-flat | 8 | 14 | 0 | 5 | 0 | 9 | 0 | 24 | 11 | 0 | 24 | 0 |
 | stage-matched | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 4 | 1 | 23 | 0 |
+| stage-reverse | 6 | 9 | 0 | 0 | 1 | 8 | 0 | 24 | 1 | 3 | 28 | 0 |
+| stage-reset | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 4 | 2 | 23 | 0 |
+| margin-centered | 4 | 2 | 0 | 0 | 0 | 2 | 0 | 24 | 2 | 1 | 24 | 0 |
+| margin-protected | 3 | 1 | 0 | 0 | 0 | 1 | 0 | 24 | 2 | 1 | 24 | 0 |
+| margin-free | 9 | 17 | 0 | 4 | 0 | 13 | 0 | 24 | 10 | 0 | 27 | 0 |
+| margin-matched | 2 | 3 | 0 | 0 | 0 | 3 | 0 | 24 | 2 | 1 | 27 | 0 |
+| margin-reverse | 3 | 3 | 0 | 0 | 0 | 3 | 0 | 24 | 1 | 2 | 26 | 0 |
+| margin-reset | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 4 | 2 | 23 | 0 |
 
 ### Did the verdict or the citation fail?
 
@@ -34419,6 +34435,12 @@ These are autonomous searches with the trained adapter on the two original catal
 | stage-guided | 23 | 0 | 0 | 7 | 0 |
 | stage-flat | 24 | 0 | 0 | 9 | 0 |
 | stage-matched | 23 | 0 | 0 | 0 | 0 |
+| stage-reverse | 28 | 0 | 0 | 8 | 0 |
+| margin-centered | 24 | 0 | 0 | 2 | 0 |
+| margin-protected | 24 | 0 | 0 | 1 | 0 |
+| margin-free | 27 | 0 | 0 | 13 | 0 |
+| margin-matched | 27 | 0 | 0 | 3 | 0 |
+| margin-reverse | 26 | 0 | 0 | 3 | 0 |
 
 ### Would a single change to the verdict threshold suffice?
 
@@ -34453,7 +34475,7 @@ For autonomous generation we apply the same offset at every token of every reque
 
 We [captured the last normalized state](ACTIVATIONS.md#can-the-no-row-distinguish-when-to-answer) at the start of each request and verdict and just before the first card digit. The adapter stays on. Lookup scores require the correct kind of tool. Citation scores require only the first card digit after a supplied correct verdict. Only the independent tests evaluate complete generated requests and answers.
 
-Guided targets the verdict only. Flat targets all stages. Matched moves the same signed amounts at other coordinates with identical scales. Reverse negates the guided edit. All four change only the row for NO. Deployment costs below exclude the common adapter of 1,476,960 bytes and 737,280 parameters.
+Guided targets the verdict only. Flat targets all stages. Matched moves the same signed amounts at other coordinates with identical scales. Reverse negates the guided edit. Each edit changes only the row for NO. Deployment costs below exclude the common adapter of 1,476,960 bytes and 737,280 parameters.
 
 | File | Codes changed | Change in row, L2 norm | Bytes | Parameters |
 |---|---:|---:|---:|---:|
@@ -34503,6 +34525,23 @@ Gains and losses compare with uniform compression. Predicted counts agreement be
 | stage-reset | Check | lookup | 48 | 28 | 0 | 0 | 48 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
 | stage-reset | Check | citation | 64 | 64 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
 
+Ordered counts pairs where NO gains relative to YES when the requested observation changes to require NO. Separation is the mean change in this gap after editing. Midpoint is the absolute movement common to both observations, averaged over pairs. Maximum is the largest such movement. Changed counts first tokens that differ from the unedited model across all three stages. Missed counts disagreements between the activation forecast and the reloaded file.
+
+| File | Split | Ordered /32 | Separation | Midpoint | Maximum | Changed /176 | Missed /176 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| stage-base | Fit | 32 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| stage-base | Check | 28 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| stage-guided | Fit | 32 | -0.1551 | 1.8686 | 2.1262 | 10 | 0 |
+| stage-guided | Check | 27 | -0.0814 | 1.9054 | 2.1575 | 8 | 0 |
+| stage-flat | Fit | 32 | +0.0763 | 1.9121 | 2.1577 | 14 | 2 |
+| stage-flat | Check | 27 | +0.0532 | 1.8555 | 2.1749 | 8 | 0 |
+| stage-matched | Fit | 32 | +0.0639 | 0.0798 | 0.2429 | 0 | 0 |
+| stage-matched | Check | 28 | +0.0697 | 0.0925 | 0.2821 | 1 | 1 |
+| stage-reverse | Fit | 32 | +0.2063 | 1.9041 | 2.0993 | 5 | 1 |
+| stage-reverse | Check | 28 | +0.1416 | 1.9309 | 2.3362 | 5 | 0 |
+| stage-reset | Fit | 32 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| stage-reset | Check | 28 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+
 The NO row also encodes a token in every instruction. State change is the Euclidean distance between final normalized activations divided by the original length and averaged over histories. YES shift measures absolute logit movement for an untouched output row. Interaction measures how much evaluating the same weight change on the new activation alters the predicted logit shift, in absolute value. It excludes runtime rounding. Rival change counts how often a different token led among all other options after setting YES and NO aside.
 
 | File | Split | Stage | State change | YES shift | Interaction | Rival change |
@@ -34533,6 +34572,140 @@ The NO row also encodes a token in every instruction. State change is the Euclid
 | stage-reverse | Check | citation | 2.556% | 0.0690 | 0.0044 | 0.00% |
 
 Reloading uniform compression after all edits reproduced every captured vector and score exactly.
+
+### Can a margin constraint protect each correct decision?
+
+We [fitted the weaker answer in each pair](ACTIVATIONS.md#can-the-weakest-answer-improve-without-displacing-a-correct-request). The second set and the original search tasks were already known when we designed this follow-up. Only the first set entered the fit. The scoring and baseline are identical to the preceding study.
+
+Protected keeps at least 75% of each protected lead in the forecast. Centered also limits the shared shift across each pair to 0.50. Free removes both constraints. Matched relocates the signed steps of Centered at the same scales. Reverse negates them. Each edit changes only the row for NO. Deployment costs below exclude the common adapter of 1,476,960 bytes and 737,280 parameters.
+
+| File | Codes changed | Change in row, L2 norm | Bytes | Parameters |
+|---|---:|---:|---:|---:|
+| margin-centered | 64 | 0.034364 | 1,521,970,080 | 3,244,981,248 |
+| margin-protected | 64 | 0.035138 | 1,521,970,080 | 3,244,981,248 |
+| margin-free | 64 | 0.035958 | 1,521,970,080 | 3,244,981,248 |
+| margin-matched | 64 | 0.034364 | 1,521,970,080 | 3,244,981,248 |
+| margin-reverse | 64 | 0.034364 | 1,521,970,080 | 3,244,981,248 |
+
+Gains and losses compare with uniform compression. Predicted counts agreement between forecasting the winning token from the unedited activation and running the complete file. Forecast and Observed are mean changes to the NO logit. Absolute is the mean absolute observed shift. Error is the mean absolute discrepancy between the two shifts. Pairs require correct verdicts for both requested values at a fixed distractor value.
+
+| File | Split | Stage | Trials | Correct | Gained | Lost | Predicted | Forecast | Observed | Absolute | Error | Pairs /32 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stage-base | Fit | verdict | 64 | 50 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 18 |
+| stage-base | Fit | lookup | 48 | 27 | 0 | 0 | 48 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
+| stage-base | Fit | citation | 64 | 64 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
+| stage-base | Check | verdict | 64 | 41 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 9 |
+| stage-base | Check | lookup | 48 | 28 | 0 | 0 | 48 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
+| stage-base | Check | citation | 64 | 64 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
+| margin-centered | Fit | verdict | 64 | 51 | 1 | 0 | 64 | 0.3369 | 0.2854 | 0.2859 | 0.0728 | 19 |
+| margin-centered | Fit | lookup | 48 | 27 | 0 | 0 | 48 | 0.2557 | 0.3810 | 0.3878 | 0.1521 | — |
+| margin-centered | Fit | citation | 64 | 64 | 0 | 0 | 64 | 0.0484 | 0.0332 | 0.0730 | 0.0633 | — |
+| margin-centered | Check | verdict | 64 | 41 | 0 | 0 | 64 | 0.3642 | 0.3153 | 0.3156 | 0.0986 | 9 |
+| margin-centered | Check | lookup | 48 | 28 | 0 | 0 | 48 | 0.1963 | 0.2793 | 0.2919 | 0.1201 | — |
+| margin-centered | Check | citation | 64 | 64 | 0 | 0 | 64 | 0.0625 | 0.0344 | 0.0602 | 0.0546 | — |
+| margin-protected | Fit | verdict | 64 | 51 | 1 | 0 | 64 | 0.4493 | 0.4023 | 0.4130 | 0.0834 | 19 |
+| margin-protected | Fit | lookup | 48 | 27 | 0 | 0 | 48 | 0.2918 | 0.3784 | 0.3813 | 0.1185 | — |
+| margin-protected | Fit | citation | 64 | 64 | 0 | 0 | 64 | 0.0540 | 0.0557 | 0.1045 | 0.0622 | — |
+| margin-protected | Check | verdict | 64 | 41 | 0 | 0 | 64 | 0.5374 | 0.4746 | 0.4765 | 0.0853 | 9 |
+| margin-protected | Check | lookup | 48 | 28 | 0 | 0 | 48 | 0.2356 | 0.2676 | 0.2807 | 0.1025 | — |
+| margin-protected | Check | citation | 64 | 64 | 0 | 0 | 64 | 0.0379 | 0.0433 | 0.0861 | 0.0492 | — |
+| margin-free | Fit | verdict | 64 | 52 | 5 | 3 | 63 | 2.1534 | 2.0977 | 2.0977 | 0.0788 | 20 |
+| margin-free | Fit | lookup | 48 | 23 | 0 | 4 | 47 | 1.8451 | 1.8567 | 1.8567 | 0.1000 | — |
+| margin-free | Fit | citation | 64 | 64 | 0 | 0 | 64 | 0.4737 | 0.4602 | 0.4602 | 0.0713 | — |
+| margin-free | Check | verdict | 64 | 44 | 4 | 1 | 64 | 2.2022 | 2.1310 | 2.1310 | 0.1007 | 12 |
+| margin-free | Check | lookup | 48 | 26 | 0 | 2 | 47 | 1.7812 | 1.7957 | 1.7957 | 0.1067 | — |
+| margin-free | Check | citation | 64 | 64 | 0 | 0 | 64 | 0.4449 | 0.4125 | 0.4125 | 0.0638 | — |
+| margin-matched | Fit | verdict | 64 | 50 | 0 | 0 | 64 | -0.1237 | -0.1443 | 0.1533 | 0.0739 | 18 |
+| margin-matched | Fit | lookup | 48 | 27 | 0 | 0 | 48 | -0.0799 | -0.0749 | 0.1369 | 0.1150 | — |
+| margin-matched | Fit | citation | 64 | 64 | 0 | 0 | 64 | -0.1021 | -0.0838 | 0.0872 | 0.0510 | — |
+| margin-matched | Check | verdict | 64 | 41 | 0 | 0 | 64 | -0.1228 | -0.1421 | 0.1474 | 0.0701 | 9 |
+| margin-matched | Check | lookup | 48 | 28 | 0 | 0 | 48 | -0.0893 | -0.0862 | 0.1177 | 0.0975 | — |
+| margin-matched | Check | citation | 64 | 64 | 0 | 0 | 64 | -0.0956 | -0.1037 | 0.1092 | 0.0499 | — |
+| margin-reverse | Fit | verdict | 64 | 50 | 0 | 0 | 64 | -0.3369 | -0.3706 | 0.3706 | 0.0762 | 18 |
+| margin-reverse | Fit | lookup | 48 | 27 | 0 | 0 | 48 | -0.2557 | -0.2176 | 0.2406 | 0.1213 | — |
+| margin-reverse | Fit | citation | 64 | 64 | 0 | 0 | 64 | -0.0484 | -0.0262 | 0.0709 | 0.0590 | — |
+| margin-reverse | Check | verdict | 64 | 40 | 0 | 1 | 63 | -0.3642 | -0.4349 | 0.4349 | 0.0952 | 8 |
+| margin-reverse | Check | lookup | 48 | 28 | 0 | 0 | 47 | -0.1963 | -0.2123 | 0.2416 | 0.1082 | — |
+| margin-reverse | Check | citation | 64 | 64 | 0 | 0 | 64 | -0.0625 | -0.0527 | 0.0705 | 0.0523 | — |
+| margin-reset | Fit | verdict | 64 | 50 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 18 |
+| margin-reset | Fit | lookup | 48 | 27 | 0 | 0 | 48 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
+| margin-reset | Fit | citation | 64 | 64 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
+| margin-reset | Check | verdict | 64 | 41 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 9 |
+| margin-reset | Check | lookup | 48 | 28 | 0 | 0 | 48 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
+| margin-reset | Check | citation | 64 | 64 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
+
+Ordered counts pairs where NO gains relative to YES when the requested observation changes to require NO. Separation is the mean change in this gap after editing. Midpoint is the absolute movement common to both observations, averaged over pairs. Maximum is the largest such movement. Changed counts first tokens that differ from the unedited model across all three stages. Missed counts disagreements between the activation forecast and the reloaded file.
+
+| File | Split | Ordered /32 | Separation | Midpoint | Maximum | Changed /176 | Missed /176 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| stage-base | Fit | 32 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| stage-base | Check | 28 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| margin-centered | Fit | 32 | -0.0659 | 0.2908 | 0.5987 | 1 | 0 |
+| margin-centered | Check | 27 | -0.0084 | 0.3470 | 0.6213 | 1 | 0 |
+| margin-protected | Fit | 32 | -0.2023 | 0.4113 | 0.9147 | 1 | 0 |
+| margin-protected | Check | 27 | -0.1718 | 0.4793 | 0.7920 | 1 | 0 |
+| margin-free | Fit | 32 | -0.1742 | 2.0924 | 2.3718 | 15 | 2 |
+| margin-free | Check | 27 | -0.0628 | 2.1370 | 2.4712 | 10 | 1 |
+| margin-matched | Fit | 32 | +0.0452 | 0.1569 | 0.3370 | 0 | 0 |
+| margin-matched | Check | 27 | +0.0006 | 0.1580 | 0.3604 | 0 | 0 |
+| margin-reverse | Fit | 32 | +0.1893 | 0.3712 | 0.7359 | 0 | 0 |
+| margin-reverse | Check | 28 | +0.0771 | 0.4421 | 0.7237 | 2 | 2 |
+| margin-reset | Fit | 32 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| margin-reset | Check | 28 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+
+The NO row also encodes a token in every instruction. State change is the Euclidean distance between final normalized activations divided by the original length and averaged over histories. YES shift measures absolute logit movement for an untouched output row. Interaction measures how much evaluating the same weight change on the new activation alters the predicted logit shift, in absolute value. It excludes runtime rounding. Rival change counts how often a different token led among all other options after setting YES and NO aside.
+
+| File | Split | Stage | State change | YES shift | Interaction | Rival change |
+|---|---|---|---:|---:|---:|---:|
+| margin-centered | Fit | verdict | 2.083% | 0.0450 | 0.0037 | 1.56% |
+| margin-centered | Fit | lookup | 2.618% | 0.1491 | 0.0024 | 0.00% |
+| margin-centered | Fit | citation | 2.513% | 0.0833 | 0.0026 | 0.00% |
+| margin-centered | Check | verdict | 2.082% | 0.0506 | 0.0042 | 1.56% |
+| margin-centered | Check | lookup | 2.427% | 0.1149 | 0.0026 | 2.08% |
+| margin-centered | Check | citation | 2.498% | 0.0745 | 0.0026 | 0.00% |
+| margin-protected | Fit | verdict | 2.126% | 0.0544 | 0.0064 | 4.69% |
+| margin-protected | Fit | lookup | 2.464% | 0.1057 | 0.0036 | 0.00% |
+| margin-protected | Fit | citation | 2.423% | 0.0793 | 0.0023 | 0.00% |
+| margin-protected | Check | verdict | 2.011% | 0.0419 | 0.0061 | 0.00% |
+| margin-protected | Check | lookup | 2.349% | 0.1246 | 0.0034 | 2.08% |
+| margin-protected | Check | citation | 2.346% | 0.0556 | 0.0021 | 0.00% |
+| margin-free | Fit | verdict | 2.151% | 0.0515 | 0.0041 | 1.56% |
+| margin-free | Fit | lookup | 2.418% | 0.1167 | 0.0068 | 0.00% |
+| margin-free | Fit | citation | 2.395% | 0.0860 | 0.0049 | 0.00% |
+| margin-free | Check | verdict | 2.042% | 0.0424 | 0.0042 | 1.56% |
+| margin-free | Check | lookup | 2.359% | 0.1032 | 0.0051 | 2.08% |
+| margin-free | Check | citation | 2.461% | 0.0767 | 0.0044 | 0.00% |
+| margin-matched | Fit | verdict | 2.153% | 0.0509 | 0.0017 | 3.12% |
+| margin-matched | Fit | lookup | 2.526% | 0.1312 | 0.0025 | 0.00% |
+| margin-matched | Fit | citation | 2.338% | 0.0691 | 0.0020 | 0.00% |
+| margin-matched | Check | verdict | 1.995% | 0.0444 | 0.0017 | 1.56% |
+| margin-matched | Check | lookup | 2.357% | 0.1088 | 0.0022 | 2.08% |
+| margin-matched | Check | citation | 2.337% | 0.0660 | 0.0020 | 0.00% |
+| margin-reverse | Fit | verdict | 2.119% | 0.0516 | 0.0038 | 3.12% |
+| margin-reverse | Fit | lookup | 2.462% | 0.1290 | 0.0028 | 0.00% |
+| margin-reverse | Fit | citation | 2.446% | 0.0860 | 0.0030 | 0.00% |
+| margin-reverse | Check | verdict | 1.992% | 0.0419 | 0.0033 | 3.12% |
+| margin-reverse | Check | lookup | 2.401% | 0.1030 | 0.0025 | 2.08% |
+| margin-reverse | Check | citation | 2.365% | 0.0556 | 0.0023 | 0.00% |
+
+Reloading uniform compression after all edits reproduced every captured vector and score exactly.
+
+### Does the scoring layout change a verdict margin?
+
+The [position control](ACTIVATIONS.md#does-asking-for-two-outputs-change-the-earlier-logits) keeps the model and the prefix fixed. Two outputs reads the verdict and the final digit in one pass. Swap changes only the later YES or NO token. Verdict only leaves the entire suffix in place and requests a single output. Truncate also removes the suffix. Shift adds the [same fitted NO offset](reports/cognition.md#would-a-single-change-to-the-verdict-threshold-suffice) to the recorded logits. Differences compare the YES minus NO gap with Two outputs. Tap compares with a separate capture of the final activation using the prefix alone.
+
+| Set | Layout | Correct /64 | Ordered /32 | Shift /64 | Shift pairs /32 | Gaps changed /64 | Mean absolute | Maximum | Max vs tap |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fit | Two outputs | 50 | 32 | 55 | 23 | 0 | 0.00000 | 0.00000 | 0.42619 |
+| Fit | Swap later verdict | 50 | 32 | 55 | 23 | 0 | 0.00000 | 0.00000 | 0.42619 |
+| Fit | Verdict only | 50 | 32 | 55 | 23 | 64 | 0.00372 | 0.01130 | 0.42516 |
+| Fit | Truncate | 50 | 32 | 55 | 23 | 64 | 0.05450 | 0.42619 | 0.00000 |
+| Fit | Repeat two | 50 | 32 | 55 | 23 | 0 | 0.00000 | 0.00000 | 0.42619 |
+| Check | Two outputs | 41 | 29 | 50 | 18 | 0 | 0.00000 | 0.00000 | 0.57048 |
+| Check | Swap later verdict | 41 | 29 | 50 | 18 | 0 | 0.00000 | 0.00000 | 0.57048 |
+| Check | Verdict only | 41 | 29 | 49 | 17 | 64 | 0.00421 | 0.01339 | 0.57139 |
+| Check | Truncate | 41 | 28 | 49 | 17 | 64 | 0.08991 | 0.57048 | 0.00000 |
+| Check | Repeat two | 41 | 29 | 50 | 18 | 0 | 0.00000 | 0.00000 | 0.57048 |
 
 ### Can each model find a changed measurement at 24 tokens per action?
 
@@ -34576,6 +34749,50 @@ The separate private simulation uses new exhibit names, cards and observations. 
 | decision-reset | reading | 58 | 2 | 1 | 10.9 | 3,370.27 |
 | decision-reset | search pairs | 21 | 0 | 6 | 10.9 | 3,370.27 |
 | decision-reset | reading pairs | 26 | 0 | 0 | 10.9 | 3,370.27 |
+| stage-guided | search | 43 | 0 | 14 | 9.9 | 3,370.27 |
+| stage-guided | reading | 56 | 0 | 4 | 9.9 | 3,370.27 |
+| stage-guided | search pairs | 17 | 0 | 11 | 9.9 | 3,370.27 |
+| stage-guided | reading pairs | 24 | 0 | 4 | 9.9 | 3,370.27 |
+| stage-flat | search | 43 | 0 | 14 | 9.8 | 3,370.27 |
+| stage-flat | reading | 52 | 0 | 7 | 9.8 | 3,370.27 |
+| stage-flat | search pairs | 18 | 0 | 10 | 9.8 | 3,370.27 |
+| stage-flat | reading pairs | 20 | 0 | 6 | 9.8 | 3,370.27 |
+| stage-matched | search | 49 | 0 | 7 | 10.8 | 3,370.27 |
+| stage-matched | reading | 56 | 2 | 2 | 10.8 | 3,370.27 |
+| stage-matched | search pairs | 21 | 0 | 6 | 10.8 | 3,370.27 |
+| stage-matched | reading pairs | 25 | 0 | 1 | 10.8 | 3,370.27 |
+| stage-reverse | search | 47 | 0 | 9 | 11.0 | 3,370.27 |
+| stage-reverse | reading | 55 | 4 | 4 | 11.0 | 3,370.27 |
+| stage-reverse | search pairs | 19 | 0 | 8 | 11.0 | 3,370.27 |
+| stage-reverse | reading pairs | 23 | 0 | 3 | 11.0 | 3,370.27 |
+| stage-reset | search | 49 | 0 | 7 | 10.8 | 3,370.27 |
+| stage-reset | reading | 58 | 2 | 1 | 10.8 | 3,370.27 |
+| stage-reset | search pairs | 21 | 0 | 6 | 10.8 | 3,370.27 |
+| stage-reset | reading pairs | 26 | 0 | 0 | 10.8 | 3,370.27 |
+| margin-centered | search | 49 | 0 | 7 | 10.3 | 3,370.27 |
+| margin-centered | reading | 57 | 1 | 2 | 10.3 | 3,370.27 |
+| margin-centered | search pairs | 21 | 0 | 6 | 10.3 | 3,370.27 |
+| margin-centered | reading pairs | 26 | 0 | 1 | 10.3 | 3,370.27 |
+| margin-protected | search | 49 | 0 | 7 | 10.3 | 3,370.27 |
+| margin-protected | reading | 57 | 1 | 2 | 10.3 | 3,370.27 |
+| margin-protected | search pairs | 21 | 0 | 6 | 10.3 | 3,370.27 |
+| margin-protected | reading pairs | 26 | 0 | 1 | 10.3 | 3,370.27 |
+| margin-free | search | 43 | 0 | 14 | 9.5 | 3,370.27 |
+| margin-free | reading | 53 | 0 | 7 | 9.5 | 3,370.27 |
+| margin-free | search pairs | 17 | 0 | 11 | 9.5 | 3,370.27 |
+| margin-free | reading pairs | 21 | 0 | 6 | 9.5 | 3,370.27 |
+| margin-matched | search | 49 | 0 | 7 | 10.7 | 3,370.27 |
+| margin-matched | reading | 56 | 2 | 1 | 10.7 | 3,370.27 |
+| margin-matched | search pairs | 21 | 0 | 6 | 10.7 | 3,370.27 |
+| margin-matched | reading pairs | 25 | 0 | 0 | 10.7 | 3,370.27 |
+| margin-reverse | search | 49 | 0 | 7 | 10.7 | 3,370.27 |
+| margin-reverse | reading | 56 | 2 | 1 | 10.7 | 3,370.27 |
+| margin-reverse | search pairs | 21 | 0 | 6 | 10.7 | 3,370.27 |
+| margin-reverse | reading pairs | 25 | 0 | 0 | 10.7 | 3,370.27 |
+| margin-reset | search | 49 | 0 | 7 | 10.6 | 3,370.27 |
+| margin-reset | reading | 58 | 2 | 1 | 10.6 | 3,370.27 |
+| margin-reset | search pairs | 21 | 0 | 6 | 10.6 | 3,370.27 |
+| margin-reset | reading pairs | 26 | 0 | 0 | 10.6 | 3,370.27 |
 
 We count one outcome per task at the first failure. Decoy means answering immediately with the unrelated card and measurement. Other first covers all remaining incorrect initial requests. Later means the second request failed. Extra includes requesting a record on a reading. Invalid means the final action after the correct calls was missing or malformed. Citation includes all wrong numeric fields. Verdict means the numbers were right and the decision was wrong. All four requires correct responses under both values of both records for a fixed exhibit and question direction.
 
@@ -34599,6 +34816,30 @@ We count one outcome per task at the first failure. Decoy means answering immedi
 | decision-matched | reading | 0 | 0 | 0 | 5 | 0 | 0 | 3 | 56 | 11 |
 | decision-reset | search | 8 | 0 | 0 | 0 | 0 | 0 | 7 | 49 | 7 |
 | decision-reset | reading | 0 | 0 | 0 | 4 | 0 | 0 | 2 | 58 | 12 |
+| stage-guided | search | 10 | 0 | 2 | 0 | 0 | 0 | 9 | 43 | 5 |
+| stage-guided | reading | 0 | 0 | 0 | 3 | 0 | 0 | 5 | 56 | 11 |
+| stage-flat | search | 11 | 0 | 2 | 0 | 0 | 0 | 8 | 43 | 5 |
+| stage-flat | reading | 0 | 0 | 0 | 3 | 0 | 0 | 9 | 52 | 8 |
+| stage-matched | search | 8 | 0 | 0 | 0 | 0 | 0 | 7 | 49 | 7 |
+| stage-matched | reading | 0 | 0 | 0 | 5 | 0 | 0 | 3 | 56 | 11 |
+| stage-reverse | search | 8 | 0 | 0 | 0 | 0 | 0 | 9 | 47 | 6 |
+| stage-reverse | reading | 0 | 0 | 0 | 5 | 0 | 0 | 4 | 55 | 10 |
+| stage-reset | search | 8 | 0 | 0 | 0 | 0 | 0 | 7 | 49 | 7 |
+| stage-reset | reading | 0 | 0 | 0 | 4 | 0 | 0 | 2 | 58 | 12 |
+| margin-centered | search | 8 | 0 | 0 | 0 | 0 | 0 | 7 | 49 | 7 |
+| margin-centered | reading | 0 | 0 | 0 | 4 | 0 | 0 | 3 | 57 | 12 |
+| margin-protected | search | 8 | 0 | 0 | 0 | 0 | 0 | 7 | 49 | 7 |
+| margin-protected | reading | 0 | 0 | 0 | 4 | 0 | 0 | 3 | 57 | 12 |
+| margin-free | search | 12 | 0 | 1 | 0 | 0 | 0 | 8 | 43 | 5 |
+| margin-free | reading | 0 | 0 | 0 | 3 | 0 | 0 | 8 | 53 | 9 |
+| margin-matched | search | 8 | 0 | 0 | 0 | 0 | 0 | 7 | 49 | 7 |
+| margin-matched | reading | 0 | 0 | 0 | 6 | 0 | 0 | 2 | 56 | 11 |
+| margin-reverse | search | 8 | 0 | 0 | 0 | 0 | 0 | 7 | 49 | 7 |
+| margin-reverse | reading | 0 | 0 | 0 | 6 | 0 | 0 | 2 | 56 | 11 |
+| margin-reset | search | 8 | 0 | 0 | 0 | 0 | 0 | 7 | 49 | 7 |
+| margin-reset | reading | 0 | 0 | 0 | 4 | 0 | 0 | 2 | 58 | 12 |
+
+The stage edits are follow-up evaluations added after the original comparison was sealed. They use the same tasks and scorer.
 
 ### Can each model find a changed measurement at 768 tokens per action?
 
@@ -34628,6 +34869,7 @@ This development panel uses different problems from the earlier 1.38 GB screen. 
 | Prior reserve | 49 | 16 | 14 | 15 | 0 | 1 | 3 | 12 | 20 | 1 | 365.8 | 3,689.79 |
 | organized | 49 | 16 | 14 | 15 | 0 | 1 | 3 | 12 | 20 | 1 | 376.8 | 3,689.79 |
 | uniform | 42 | 15 | 10 | 13 | 0 | 1 | 3 | 14 | 12 | 1 | 318.4 | 3,368.86 |
+| restored-ffn | 46 | 15 | 13 | 14 | 0 | 2 | 2 | 11 | 11 | 4 | 321.3 | 3,368.86 |
 
 Changes compare with the newly loaded organized model under this same response policy. Shared losses are earlier successes shared by the teacher and that model.
 
@@ -34651,6 +34893,15 @@ Changes compare with the newly loaded organized model under this same response p
 | uniform | rule | 0 | 0 | 2 | 0 |
 | uniform | evidence | 3 | 1 | 2 | 1 |
 | uniform | games | 0 | 8 | 12 | 8 |
+| restored-ffn | unaided | 1 | 4 | 35 | 4 |
+| restored-ffn | balance | 0 | 1 | 1 | 1 |
+| restored-ffn | order | 0 | 1 | 3 | 1 |
+| restored-ffn | grid | 0 | 1 | 2 | 1 |
+| restored-ffn | logic | 0 | 0 | 14 | 0 |
+| restored-ffn | riddle | 1 | 0 | 12 | 0 |
+| restored-ffn | rule | 0 | 1 | 3 | 1 |
+| restored-ffn | evidence | 2 | 3 | 5 | 3 |
+| restored-ffn | games | 1 | 10 | 13 | 10 |
 
 ### Which failures were just spaces in the final answer?
 
@@ -34660,6 +34911,13 @@ These comparisons use the student answer window without the tool adapter. The st
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | organized | 20 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 196161 |
 | uniform | 12 | 24 | 8 | 8 | 7 | 10 | 10 | 0 | 5 | 202793 |
+| restored-ffn | 11 | 24 | 10 | 10 | 4 | 5 | 5 | 0 | 2 | 200834 |
+
+### Does feed-forward correction recover reasoning on two new draws?
+
+The [registered comparison](ACTIVATIONS.md#does-the-reasoning-gain-repeat-on-new-questions) uses 224 new questions and 24 games. Both answers in a pair must be correct. Unaided excludes evidence. A game requires two legal tests and a strictly correct final answer. Each model gets 768 tokens per reply. The 120B teacher ends its own deliberation. Students reserve room for a final answer and use no adapter.
+
+The draws and weight identities are frozen. No teacher score is available yet.
 
 ### Did the tied rows improve independent decisions?
 
