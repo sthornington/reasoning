@@ -38828,6 +38828,36 @@ The [fixed-weight replication](ACTIVATIONS.md#can-the-four-direction-repair-repe
 | local | shared | Search | 17 | 12 | 8 | 5 | 0 | 84 | 77 | 45 | 41 | 4 |
 | local | shared | Paired search | 3 | 4 | 2 | 2 | 0 | 38 | 36 | 14 | 13 | 1 |
 | local | shared | Read | 5 | 9 | 3 | 1 | 3 | 24 | 21 | 18 | 16 | 1 |
+| local | drift | Search | 19 | 9 | 8 | 8 | 3 | 84 | 81 | 45 | 45 | 8 |
+| local | drift | Paired search | 1 | 1 | 0 | 0 | 0 | 38 | 38 | 14 | 14 | 0 |
+| local | drift | Read | 1 | 4 | 1 | 0 | 4 | 24 | 23 | 18 | 18 | 1 |
+| local | negative | Search | 6 | 2 | 0 | 0 | 3 | 84 | 84 | 45 | 45 | 0 |
+| local | negative | Paired search | 0 | 0 | 0 | 0 | 0 | 38 | 38 | 14 | 14 | 0 |
+| local | negative | Read | 5 | 12 | 5 | 1 | 1 | 24 | 19 | 18 | 16 | 3 |
+| local | token | Search | 9 | 9 | 3 | 0 | 0 | 84 | 81 | 45 | 43 | 1 |
+| local | token | Paired search | 0 | 0 | 0 | 0 | 0 | 38 | 38 | 14 | 14 | 0 |
+| local | token | Read | 6 | 11 | 6 | 1 | 0 | 24 | 18 | 18 | 15 | 3 |
+| local | restore | Search | 9 | 10 | 3 | 0 | 0 | 84 | 81 | 45 | 43 | 1 |
+| local | restore | Paired search | 0 | 0 | 0 | 0 | 0 | 38 | 38 | 14 | 14 | 0 |
+| local | restore | Read | 5 | 11 | 5 | 0 | 0 | 24 | 19 | 18 | 15 | 2 |
+| conditional | calibrated | Search | 23 | 14 | 14 | 0 | 0 | 84 | 71 | 45 | 40 | 9 |
+| conditional | calibrated | Paired search | 0 | 0 | 0 | 0 | 0 | 38 | 38 | 14 | 14 | 0 |
+| conditional | calibrated | Read | 5 | 4 | 3 | 0 | 0 | 24 | 21 | 18 | 18 | 3 |
+| conditional | shared | Search | 42 | 32 | 20 | 11 | 5 | 84 | 65 | 45 | 36 | 11 |
+| conditional | shared | Paired search | 12 | 6 | 4 | 4 | 0 | 38 | 34 | 14 | 13 | 3 |
+| conditional | shared | Read | 6 | 9 | 6 | 3 | 0 | 24 | 18 | 18 | 15 | 3 |
+| conditional | drift | Search | 22 | 8 | 3 | 1 | 12 | 84 | 81 | 45 | 43 | 1 |
+| conditional | drift | Paired search | 7 | 2 | 1 | 1 | 0 | 38 | 37 | 14 | 14 | 1 |
+| conditional | drift | Read | 0 | 0 | 0 | 0 | 3 | 24 | 24 | 18 | 18 | 0 |
+| conditional | negative | Search | 14 | 10 | 6 | 0 | 8 | 84 | 78 | 45 | 42 | 3 |
+| conditional | negative | Paired search | 0 | 0 | 0 | 0 | 0 | 38 | 38 | 14 | 14 | 0 |
+| conditional | negative | Read | 0 | 0 | 0 | 0 | 3 | 24 | 24 | 18 | 18 | 0 |
+| conditional | token | Search | 23 | 18 | 18 | 4 | 0 | 84 | 68 | 45 | 40 | 13 |
+| conditional | token | Paired search | 0 | 0 | 0 | 0 | 0 | 38 | 38 | 14 | 14 | 0 |
+| conditional | token | Read | 7 | 6 | 6 | 3 | 0 | 24 | 18 | 18 | 15 | 3 |
+| conditional | restore | Search | 23 | 14 | 14 | 0 | 0 | 84 | 71 | 45 | 40 | 9 |
+| conditional | restore | Paired search | 0 | 0 | 0 | 0 | 0 | 38 | 38 | 14 | 14 | 0 |
+| conditional | restore | Read | 5 | 4 | 3 | 0 | 0 | 24 | 21 | 18 | 18 | 3 |
 
 Allocated buffers and generation time cover one run over both wordings.
 
@@ -38835,6 +38865,18 @@ Allocated buffers and generation time cover one run over both wordings.
 |---|---|---:|---:|
 | local | calibrated | 3,108.50 | 18.88 |
 | local | shared | 3,108.57 | 21.09 |
+| local | drift | 3,108.57 | 18.46 |
+| local | negative | 3,108.57 | 16.52 |
+| local | token | 3,108.57 | 18.66 |
+| local | restore | 3,108.50 | 18.75 |
+| conditional | calibrated | 3,108.50 | 19.89 |
+| conditional | shared | 3,108.57 | 22.79 |
+| conditional | drift | 3,108.57 | 25.64 |
+| conditional | negative | 3,108.57 | 20.58 |
+| conditional | token | 3,108.57 | 19.96 |
+| conditional | restore | 3,108.50 | 19.96 |
+
+The requirement to beat the starting file and all three controls on searches completed in both wordings in each layout failed. The starting files replayed exactly.
 
 ### What did keeping the search adapter active cost?
 
@@ -38966,6 +39008,67 @@ The next table counts individual questions, including supplied evidence, excludi
 | parent switched | closed | limit | 14 | 9 | 10 | 1 | 0 | 3 | 14 |
 | parent switched | limit | closed | 15 | 10 | 9 | 1 | 2 | 5 | 15 |
 | parent switched | limit | limit | 128 | 70 | 63 | 4 | 11 | 39 | 9 |
+
+### Can a signed weight sort keep reasoning steps and tool calls?
+
+The [signed sort](ACTIVATIONS.md#can-the-effect-on-correct-tokens-separate-useful-search-weights-from-interference) ranks directions by their estimated effect on correct tokens. Off removes the adapter. Full uses the original four directions at each of 16 layers. Signed keeps the best two. Matched keeps the same weight norm as Signed at each layer. Energy uses the relative activation strengths. Opposite keeps the two discarded directions.
+
+On the fitting examples the estimated change in balanced mean log probability from Off to Full was +0.75832 nats. The measured change was +0.77108. The absolute discrepancy was 0.01276. This checks the approximation for the whole update only.
+
+On the other split, lower losses are better. The model receives the correct preceding tokens. Average within each example, then each skill. The first five skills together and the two calculation skills together each receive half the weight. Each calculation skill contains just one pair. Changed counts leading predictions different from Off across 2,265 tokens. Repeating Off restored every prediction and loss. The prediction that Signed would beat all three other rank-two files on balanced loss failed.
+
+| Adapter | Database | Web | Verdict | Logic | Riddle | Arithmetic | Ordering | Balanced | Changed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| off | 1.4496 | 0.0688 | 0.0576 | 2.2540 | 5.3376 | 0.1646 | 0.1938 | 1.0064 | 0 |
+| full | 0.0018 | 0.2134 | 0.0013 | 0.1606 | 0.1064 | 0.2111 | 0.2628 | 0.1668 | 312 |
+| signed | 0.0041 | 0.1237 | 0.0022 | 0.1734 | 0.1146 | 0.2061 | 0.2530 | 0.1566 | 309 |
+| matched | 0.0028 | 0.1283 | 0.0026 | 0.1719 | 0.1135 | 0.2041 | 0.2523 | 0.1560 | 306 |
+| energy | 0.0044 | 0.1869 | 0.0018 | 0.5661 | 1.4478 | 0.1516 | 0.1943 | 0.3072 | 248 |
+| opposite | 0.5281 | 0.0208 | 0.0341 | 1.8863 | 4.8007 | 0.1263 | 0.1675 | 0.8004 | 122 |
+
+The compact files keep four additional directions in layer 20. All variants of each layout have the same size. Saved bytes come from shrinking the adapter only. Error is the maximum relative error in reconstructing the original four directions by adding Signed and Opposite. Norm gap is the largest relative weight norm difference from Matched.
+
+| File | Original adapter parameters | New adapter parameters | Total parameters | Total bytes | Saved bytes | Error | Norm gap |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | 737,280 | 368,640 | 3,245,349,888 | 1,522,709,760 | 737,280 | 0.000297 | 0.000014 |
+| conditional | 609,280 | 322,560 | 2,631,886,848 | 1,259,040,000 | 573,440 | 0.000373 | 0.000013 |
+| local | 609,280 | 322,560 | 2,631,886,848 | 1,259,040,000 | 573,440 | 0.000376 | 0.000017 |
+
+### Can the signed projection complete searches?
+
+All students have 24 tokens per tool action on 192 searches and 48 readings. The 120B teacher has up to 768.
+
+Off removes all adapter weights. Full uses the starting adapter for this layout, including four extra directions for the compact files. Restore must repeat Full exactly. Gained and Lost compare with Full. Missed and Extra compare with the teacher. Shared lost counts teacher successes kept by Full and lost by this file.
+
+| File | Sort | Task | Solved | Off | Lost from off | Full | Gained | Lost | Teacher | Missed | Extra | Shared lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | signed | search | 104 | 27 | 13 | 136 | 5 | 37 | 188 | 88 | 4 | 37 |
+| parent | signed | reading | 40 | 28 | 1 | 41 | 2 | 3 | 48 | 8 | 0 | 3 |
+| conditional | signed | search | 38 | 0 | 0 | 68 | 4 | 34 | 188 | 151 | 1 | 33 |
+| conditional | signed | reading | 20 | 1 | 1 | 20 | 4 | 4 | 48 | 28 | 0 | 4 |
+| local | signed | search | 28 | 2 | 2 | 41 | 9 | 22 | 188 | 161 | 1 | 21 |
+| local | signed | reading | 25 | 29 | 13 | 21 | 6 | 2 | 48 | 23 | 0 | 2 |
+
+Buffers are runtime allocations. Time sums generation calls for this panel.
+
+| File | Sort | MiB | Seconds |
+|---|---|---:|---:|
+| parent | signed | 3,369.56 | 21.97 |
+| conditional | signed | 3,108.03 | 17.66 |
+| local | signed | 3,108.03 | 19.18 |
+
+### Where did the rank-two files lose searches?
+
+Count each loss at the first incorrect action. Full covers originally solved searches. Shared restricts those same losses to searches the teacher solved too. The first four causes are opening errors. Later means a wrong subsequent lookup. Extra means another call after obtaining all required records. Invalid covers a missing or malformed final reply. A wrong identifier or observation counts as a citation error.
+
+| File | Sort | Prior success | Lost | Wrong source | Wrong key | Answered early | Opening format | Later | Extra | Invalid | Citation | Verdict |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | signed | Full | 37 | 15 | 0 | 2 | 0 | 0 | 17 | 0 | 0 | 3 |
+| parent | signed | Shared | 37 | 15 | 0 | 2 | 0 | 0 | 17 | 0 | 0 | 3 |
+| conditional | signed | Full | 34 | 18 | 1 | 8 | 1 | 1 | 0 | 0 | 0 | 5 |
+| conditional | signed | Shared | 33 | 18 | 1 | 7 | 1 | 1 | 0 | 0 | 0 | 5 |
+| local | signed | Full | 22 | 3 | 0 | 2 | 1 | 0 | 6 | 1 | 1 | 8 |
+| local | signed | Shared | 21 | 3 | 0 | 2 | 1 | 0 | 6 | 1 | 1 | 7 |
 
 ### Did the tied rows improve independent decisions?
 

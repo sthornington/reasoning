@@ -10129,6 +10129,22 @@ Both catalog passes use the same questions and reference scores. The students ha
 
 The [exact replay requirement](ACTIVATIONS.md#can-one-loaded-deployment-reproduce-the-separate-modes) failed. The switch lost four unaided pairs and gained two relative to the standalone student. It missed 31 pairs the teacher solved, including all 16 logic pairs, and solved four the teacher missed. Whether a smaller model can choose how to work with tools always available remains open.
 
+### Did sorting weights by their effect on correct answers help?
+
+**The signed sort predicted the effect of the full adapter well on the fitting examples. It lost searches on all three files.** We [ranked the adapter directions](reports/cognition.md#can-a-signed-weight-sort-keep-reasoning-steps-and-tool-calls) by their effect on verified tool actions, teacher puzzle responses and the student's own correct calculations. The estimated change in balanced log probability was +0.758 nats. The measured change was +0.771.
+
+On a separate small check with correct earlier tokens supplied, the balanced loss fell from 0.1668 with all four directions to 0.1566 with two. A control matched in weight norm did slightly better at 0.1560. With two original directions per layer, the wider file saved 737,280 bytes and the compact files saved 573,440 bytes each. The compact files kept four additional directions at layer 20.
+
+| File | Starting searches /192 | Signed | Gained | Lost | Lost that teacher solved | Readings before /48 | Readings after /48 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Wider | 136 | 104 | 5 | 37 | 37 | 41 | 40 |
+| Local | 41 | 28 | 9 | 22 | 21 | 21 | 25 |
+| Conditional | 68 | 38 | 4 | 34 | 33 | 20 | 20 |
+
+The [first incorrect actions](reports/cognition.md#where-did-the-rank-two-files-lose-searches) differed. Of 37 lost wider searches, 17 made an extra call after getting the required evidence and 15 opened the wrong source. On Conditional 28 of 34 losses were on the first action. On Local eight of 22 losses reached the right records and cited the right values before giving the wrong verdict.
+
+The signed sort failed the requirement to retain every previously shared teacher search. All students had 24 tokens per action. The 120B teacher had up to 768. The [independent deployment results](reports/cognition.md#can-the-signed-projection-complete-searches) track the remaining controls as they finish.
+
 ### How many complete searches did the compact repairs restore?
 
 **On the first cut, the best of three repairs raised completed searches from 11 to 41 out of 192.** The [1.273 GB files](reports/cognition.md#did-the-compact-inputs-help-preserve-paired-differences) all include the same space for 28 repair directions. The wider 1.523 GB student completed 136 searches with the same action budget. The 120B teacher completed 188 with a larger budget.
@@ -10183,7 +10199,24 @@ The shared edit recovered 33 searches and lost eight on Local. On Conditional it
 
 The two catalogs also differ. On Local the shared edit beat the largest-error correction by 23 to 12 on the first catalog and trailed by 18 to 24 on the second. On Conditional it led 24 to 13 and 44 to 24. A pooled advantage does not imply a win on every catalog.
 
-The 120B teacher solved 188 of 192 searches and all 48 readings using up to 768 tokens per action. The students had 24 tokens per action. The [separate-year comparison](ACTIVATIONS.md#can-the-four-direction-repair-repeat-across-records-and-wording) gives all models 24. Generalization across catalogs and retention of unaided reasoning remain open.
+The 120B teacher solved 188 of 192 searches and all 48 readings using up to 768 tokens per action. The students had 24 tokens per action.
+
+### Did the four directions help with different records?
+
+**The repair helped relative to both starting files. It tied a simpler correction on one layout.** In the [different-year test](reports/cognition.md#do-the-four-decision-directions-transfer-to-another-year) every model had 24 tokens per action. A search counted only when it worked under both phrasings. A pair also required the correct opposite decision on the same records under both phrasings.
+
+| File | Searches /120 | Pairs /60 | Readings /24 | Teacher searches kept /45 |
+|---|---:|---:|---:|---:|
+| Local start | 3 | 0 | 5 | 2 |
+| Local repaired | 8 | 2 | 3 | 4 |
+| Conditional start | 14 | 0 | 3 | 5 |
+| Conditional repaired | 20 | 4 | 6 | 9 |
+| Wider student | 84 | 38 | 24 | 36 |
+| 120B teacher | 45 | 14 | 18 | 45 |
+
+The largest-error control solved eight searches on Local and three on Conditional. On Local it tied the repair in total searches yet kept none of the teacher's 45 successes. The [prediction](ACTIVATIONS.md#can-the-four-direction-repair-repeat-across-records-and-wording) required beating every control in both layouts. On Conditional the repair added eleven searches and lost five. On Local it added five searches without losing any, but lost three readings and gained one. Reopening each starting file reproduced its actions exactly.
+
+Each repaired file preserved only one of the teacher's 14 correct pairs. The wider student exceeded this short-budget teacher on total searches while missing nine teacher successes. This catalog cannot establish general reasoning equivalence.
 
 ### What did the new directions contribute on their own?
 

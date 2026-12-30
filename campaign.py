@@ -512,6 +512,8 @@ def sequence_jobs():
                             import dense_route_native
                             import dense_route_trial
                             import dense_select
+                            import dense_sensitivity
+                            import dense_sensitivity_trial
                             import dense_session_switch
                             import dense_shared
                             import dense_signal
@@ -675,11 +677,20 @@ def sequence_jobs():
                             yield from dense_isolated_trial.jobs("tools")
                             yield dense_session_switch.job(dense_session_switch.p.BASE)
                             yield from dense_repair_year.jobs(shared=True)
-                            yield from dense_isolated_trial.jobs("reason")
+                            yield dense_sensitivity.job()
+                            signed = tuple(dense_sensitivity_trial.study.jobs("tools"))
+                            baseline = tuple(dense_isolated_trial.jobs("reason"))
+                            yield from signed[:3]
+                            yield baseline[0]
+                            yield from signed[3:6]
+                            yield baseline[1]
+                            yield from signed[6:]
+                            yield from baseline[2:]
                             for layout in dense_session_switch.ORDER[1:]:
                                 yield dense_session_switch.job(layout)
                             matched_reasoning, later_reasoning = dense_reason_order.sequence()
                             yield from matched_reasoning
+                            yield from dense_sensitivity_trial.study.jobs("reason")
                             yield from dense_contrast_trial.jobs("tools")
                             yield from dense_repair_year.jobs()
                             yield from dense_additive_transfer.jobs()
