@@ -125,3 +125,27 @@ class VoteLayers(TestCase):
         self.assertEqual(len(sets["Wind below"]), 24)
         self.assertEqual(len(sets["Quake all"]), 24)
         self.assertIn(u.rank.PASS, list(u.jobs())[1].requires)
+
+    def test_real_screen_selects_reply_indices_not_summary_names(self):
+        from unittest.mock import patch
+
+        import rule_vote_finish as fin
+        import rule_vote_keys as k
+
+        yes = [2.0, 0.0, 100.0, -1.0]
+        no = [0.0, 2.0, 100.0, -1.0]
+        idx = [13, 31, 67]
+        base = [no] * 432
+        texts = [["NO", 2, True] for _ in base]
+        for i in idx:
+            base[i] = yes
+            texts[i] = ["YES", 2, True]
+        groups = {"46": {str(i): no for i in idx}, "14": {str(i): yes for i in idx}}
+        teacher = ({"Replies": set(range(432))}, []), {}
+        student = ({"Replies": set(range(432)) - set(idx)}, []), {"replies": texts}
+        with (
+            patch.object(fin, "checked", side_effect=[teacher, student]),
+            patch.object(k.gpu, "checked", return_value={"cross": base}),
+            patch.object(k.swap, "checked", return_value={"scores": groups}),
+        ):
+            self.assertEqual(rank.screen()["indices"], idx)

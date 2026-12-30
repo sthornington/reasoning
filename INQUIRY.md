@@ -4,7 +4,7 @@ Protecting the directions used for tool calls preserved 127 of 128 successful se
 
 [On a different year of evidence](INQUIRY.md#did-protection-carry-over-to-a-different-year), the protected 1.62 GB student retained all 68 searches it had previously solved under both wordings. The shuffled edit kept 61. At 1.38 GB the corresponding counts were 13 and eight out of 15. Both sizes still missed decisions the teacher made.
 
-[We traced an equality error](INQUIRY.md#where-does-the-equality-error-arise) to a large score difference in layers 22 and 23. The 120B teacher got 362 of 432 answers right at 24 tokens and all 432 at 768. The student got 375 at 24 tokens.
+[Swapping the combined update from layers 22 and 23](INQUIRY.md#could-swapping-the-activation-change-a-decision) repaired eight of 24 earthquake cases using a second prompt. The [standalone attention edits](INQUIRY.md#did-the-repair-survive-in-the-weights) repaired none. With [the same 768-token limit](INQUIRY.md#what-happened-when-both-models-could-deliberate), the 120B teacher got 432 of 432 answers right and the student got 160. The student did better with short replies, scoring 375.
 
 [Changing two rows of weights](INQUIRY.md#what-did-the-two-row-edit-learn) raised correct comparisons from zero to eight of twelve new records. Changing the subject exposed a failure at equality. With the same earthquake data, the original model solved 19 of 24 records using “less than” and none using “below”.
 
@@ -8808,6 +8808,19 @@ On [independent searches](reports/cognition.md#did-the-tied-rows-improve-indepen
 
 On a different year of searches the unedited file solved 75 cases under both phrasings. The fitted edit lost seven and added three, leaving 71. Reversing the edit yielded 77. The average direction also yielded 77 but lost one prior search instead of three. Different edits with the same total can fail on different questions.
 
+### What happened when both models could deliberate?
+
+**The teacher gained 70 complete answers. The 1.62 GB student lost 215 on net.** Each participant saw the same synthetic evidence. Both were allowed 768 generated tokens and used their own reasoning templates. The short comparison allowed 24 tokens. Each answer needed the decision, card identifier and measured value. [The paired counts](reports/cognition.md#what-did-the-short-replies-miss) compare the exact same questions.
+
+| Model and limit | Correct /432 | Invalid format | Wrong decision | Wrong citation | Median tokens | Seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Teacher, 24 | 362 | 0 | 70 | 0 | 10 | 88.52 |
+| Student, 24 | 375 | 0 | 52 | 5 | 10 | 14.99 |
+| Teacher, 768 | 432 | 0 | 0 | 0 | 106 | 520.17 |
+| Student, 768 | 160 | 118 | 144 | 10 | 36 | 42.38 |
+
+The longer student run solved eight previously missed questions but lost 223 previously correct ones. Of its 118 formatting failures, 100 left no final text after the response parser applied the reasoning format. No reply hit the token limit. Even if all formatting failures were counted as correct, the student would have 278 successes. It lost every complete six-answer set on both subjects. The reasoning template and token limit changed together. This test cannot isolate the effect of extra compute, and the 432 replies share 24 station pairs.
+
 ### Where does the equality error arise?
 
 The 1.62 GB student favors YES when the question asks whether an earthquake magnitude is “below” exactly its measured value. [We traced this error](reports/cognition.md#which-layers-favor-the-wrong-answer-at-equality) by changing only the question wording to “less than”. We subtracted the same difference at neighboring values and the result of repeating the test for wave height. A positive value measures an extra bias at equality specific to the earthquake question.
@@ -8815,6 +8828,39 @@ The 1.62 GB student favors YES when the question asks whether an earthquake magn
 Layers 22 and 23 contributed 86% of that excess on the first twelve records and 85% on the last twelve. Before subtracting the controls, their shares of the earthquake wording difference were 68% and 69%. These are shares of a score difference, not proportions of reasoning or removable weights. We chose the two-layer span after seeing the data. Both halves had already contributed to the overall result.
 
 The [intervention plan](ACTIVATIONS.md#can-an-attention-edit-distill-a-successful-way-of-reading-the-same-evidence) uses the teacher only to identify cases where it answered both questions correctly. The proposed edit comes from the student’s own attention outputs. A separate test adds wind speed, new measurements and a fourth question wording.
+
+### Could swapping the activation change a decision?
+
+**Only the combined change from layers 22 and 23 fixed more than two earthquake cases.** We asked the same question using “less than” and took the change those layers made to the last prompt position. We substituted that change into the “below” run and let the remaining layers finish. The donor prompt was available only for this [diagnostic intervention](reports/cognition.md#can-an-activation-swap-repair-the-decision).
+
+| Change borrowed from “less than” | Right at equality, first 12 | Right at equality, last 12 | All six right, earthquakes /24 | All six right, waves /24 |
+|---|---:|---:|---:|---:|
+| Original | 0 | 0 | 0 | 12 |
+| Attention 23 | 0 | 0 | 0 | 14 |
+| Feed-forward 23 | 0 | 0 | 0 | 14 |
+| Layers 22–23 | 3 | 5 | 8 | 17 |
+| Layers 20–21 | 1 | 1 | 2 | 16 |
+| Layers 11–12 | 0 | 0 | 0 | 12 |
+
+The six-answer test requires correct first tokens for “below” and “at least” at three values. In the reverse direction, borrowing the update from “below” destroyed all 19 previously correct “less than” earthquake sets at layers 22–23. Layers 20–21 also destroyed all 19. Neither result establishes a unique circuit. All 640 original, identity and rollback checks matched exactly.
+
+Of the first twelve records, eight satisfied the teacher and student selection rule. In all eight, exchanging attention alone at layer 23 pushed the answer in the right direction. It reduced the average YES advantage by 0.685, compared with 0.011 at layer 7. No earthquake verdict flipped at either site. This shows why we check actual decisions after measuring a score change.
+
+### Did the repair survive in the weights?
+
+**None of the four [rank-one edits](reports/cognition.md#can-a-single-rank-reproduce-the-change) repaired any of the 24 targeted earthquake decisions.** We fitted one direction in the attention output projection. The teacher screened the training records. The change itself came from the student. We reloaded each adapter with the same packed base and generated all 432 complete answers with citations. Each student had 24 tokens. The 120B reference solved all 432 with 768 tokens.
+
+| Projection | Right /432 | Gained | Lost | Missed from teacher | Seconds | Allocated buffers, MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 375 | 0 | 0 | 57 | 14.99 | 3460.58 |
+| Layer 23 | 373 | 0 | 2 | 59 | 15.18 | 3460.59 |
+| Layer 23 doubled | 376 | 3 | 2 | 56 | 15.04 | 3460.59 |
+| Layer 23 reversed | 375 | 0 | 0 | 57 | 14.86 | 3460.59 |
+| Layer 7 matched norm | 363 | 7 | 19 | 69 | 15.20 | 3460.59 |
+
+Doubling the edit recovered two earthquake decisions using “less than” at equality and one using “below” above the threshold. It broke two previously correct wave decisions. The small net gain misses the intended repair. The layer 7 control lost nineteen successes despite a small measured contribution at that layer. A small contribution to this score gives no assurance that the weights can safely change.
+
+Reloading the original adapter reproduced all 432 replies exactly. The original has 2,785,542,144 parameters across 1,621,321,088 bytes. Each adapter update adds 7,168 parameters and 14,464 bytes. The reported buffers come from the inference server and exclude other process memory. Seconds cover one batched generation pass. We have no evidence of a speedup or a smaller deployment here. See [the complete answer comparisons](reports/cognition.md#what-did-the-short-replies-miss).
 
 ### Did protection repeat at 1.38 GB?
 

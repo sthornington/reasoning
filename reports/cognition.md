@@ -32641,12 +32641,14 @@ Respond and Four use the preceding station definitions. Complete requires all si
 | Output vote-mean | reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Output vote-mean | openings | – | – | – | – | 30 | 0 | 0 | 0 |
 | Output vote-mean | histories | – | – | – | – | 56 | 4 | 1 | 0 |
-| CPU pending rollback vote-margin | check | 12 | 8 | 8 | 0 | 4 | 4 | 0 | 4 |
-| CPU pending rollback vote-margin | reworded | 12 | 4 | 4 | 0 | 0 | 0 | 0 | 6 |
-| CPU pending rollback vote-margin | openings | – | – | – | – | 31 | 1 | 0 | 1 |
-| CPU pending rollback vote-reverse | check | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| CPU pending rollback vote-reverse | reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| CPU pending rollback vote-reverse | openings | – | – | – | – | 29 | 1 | 2 | 3 |
+| CPU vote-margin | check | 12 | 8 | 8 | 0 | 4 | 4 | 0 | 4 |
+| CPU vote-margin | reworded | 12 | 4 | 4 | 0 | 0 | 0 | 0 | 6 |
+| CPU vote-margin | openings | – | – | – | – | 31 | 1 | 0 | 1 |
+| CPU vote-margin | histories | – | – | – | – | 50 | 1 | 4 | 5 |
+| CPU vote-reverse | check | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CPU vote-reverse | reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CPU vote-reverse | openings | – | – | – | – | 29 | 1 | 2 | 3 |
+| CPU vote-reverse | histories | – | – | – | – | 60 | 11 | 4 | 6 |
 | GPU parent | check | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
 | GPU parent | reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | GPU parent | openings | – | – | – | – | 30 | 0 | 0 | 2 |
@@ -32707,7 +32709,13 @@ Use the same 432 supplied histories. Every answer needs the right decision, thre
 | direct | vote-margin | 372 | 0 | 0 | 58 | 2 | 4320 | 14.77 |
 | direct | vote-reverse | 346 | 0 | 0 | 80 | 6 | 4320 | 15.08 |
 | direct | vote-mean | 374 | 0 | 0 | 53 | 5 | 4320 | 15.03 |
+| direct | attn-one | 373 | 0 | 0 | 54 | 5 | 4320 | 15.18 |
+| direct | attn-double | 376 | 0 | 0 | 51 | 5 | 4320 | 15.04 |
+| direct | attn-reverse | 375 | 0 | 0 | 52 | 5 | 4320 | 14.86 |
+| direct | attn-quiet | 363 | 0 | 0 | 63 | 6 | 4320 | 15.20 |
+| direct | attn-restored | 375 | 0 | 0 | 52 | 5 | 4320 | 14.23 |
 | deliberating | teacher | 432 | 0 | 0 | 0 | 0 | 50805 | 520.17 |
+| deliberating | parent | 160 | 0 | 118 | 144 | 10 | 15519 | 42.38 |
 
 The six-answer and nine-answer tests have 24 records per subject. Below and Less than each include the same affirmative questions. Kept and lost use the same budget and same prompts as the indicated reference. A dash marks a reference still pending.
 
@@ -32748,13 +32756,74 @@ The six-answer and nine-answer tests have 24 records per subject. Below and Less
 | direct | vote-mean | Quake Below | 0 | 0 | 0 | 0 | 8 |
 | direct | vote-mean | Quake Less than | 22 | 19 | 0 | 6 | 0 |
 | direct | vote-mean | Quake Nine | 0 | 0 | 0 | 0 | 4 |
-| deliberating | teacher | Replies | 432 | – | – | 432 | 0 |
-| deliberating | teacher | Wave Below | 24 | – | – | 24 | 0 |
-| deliberating | teacher | Wave Less than | 24 | – | – | 24 | 0 |
-| deliberating | teacher | Wave Nine | 24 | – | – | 24 | 0 |
-| deliberating | teacher | Quake Below | 24 | – | – | 24 | 0 |
-| deliberating | teacher | Quake Less than | 24 | – | – | 24 | 0 |
-| deliberating | teacher | Quake Nine | 24 | – | – | 24 | 0 |
+| direct | attn-one | Replies | 373 | 373 | 2 | 317 | 45 |
+| direct | attn-one | Wave Below | 10 | 10 | 2 | 4 | 3 |
+| direct | attn-one | Wave Less than | 15 | 15 | 0 | 3 | 2 |
+| direct | attn-one | Wave Nine | 10 | 10 | 2 | 2 | 1 |
+| direct | attn-one | Quake Below | 0 | 0 | 0 | 0 | 8 |
+| direct | attn-one | Quake Less than | 19 | 19 | 0 | 6 | 0 |
+| direct | attn-one | Quake Nine | 0 | 0 | 0 | 0 | 4 |
+| direct | attn-double | Replies | 376 | 373 | 2 | 320 | 42 |
+| direct | attn-double | Wave Below | 10 | 10 | 2 | 4 | 3 |
+| direct | attn-double | Wave Less than | 15 | 15 | 0 | 3 | 2 |
+| direct | attn-double | Wave Nine | 10 | 10 | 2 | 2 | 1 |
+| direct | attn-double | Quake Below | 0 | 0 | 0 | 0 | 8 |
+| direct | attn-double | Quake Less than | 21 | 19 | 0 | 6 | 0 |
+| direct | attn-double | Quake Nine | 0 | 0 | 0 | 0 | 4 |
+| direct | attn-reverse | Replies | 375 | 375 | 0 | 317 | 45 |
+| direct | attn-reverse | Wave Below | 12 | 12 | 0 | 4 | 3 |
+| direct | attn-reverse | Wave Less than | 15 | 15 | 0 | 3 | 2 |
+| direct | attn-reverse | Wave Nine | 12 | 12 | 0 | 2 | 1 |
+| direct | attn-reverse | Quake Below | 0 | 0 | 0 | 0 | 8 |
+| direct | attn-reverse | Quake Less than | 19 | 19 | 0 | 6 | 0 |
+| direct | attn-reverse | Quake Nine | 0 | 0 | 0 | 0 | 4 |
+| direct | attn-quiet | Replies | 363 | 356 | 19 | 300 | 62 |
+| direct | attn-quiet | Wave Below | 8 | 8 | 4 | 3 | 4 |
+| direct | attn-quiet | Wave Less than | 15 | 13 | 2 | 2 | 3 |
+| direct | attn-quiet | Wave Nine | 7 | 7 | 5 | 1 | 2 |
+| direct | attn-quiet | Quake Below | 0 | 0 | 0 | 0 | 8 |
+| direct | attn-quiet | Quake Less than | 11 | 10 | 9 | 3 | 3 |
+| direct | attn-quiet | Quake Nine | 0 | 0 | 0 | 0 | 4 |
+| direct | attn-restored | Replies | 375 | 375 | 0 | 317 | 45 |
+| direct | attn-restored | Wave Below | 12 | 12 | 0 | 4 | 3 |
+| direct | attn-restored | Wave Less than | 15 | 15 | 0 | 3 | 2 |
+| direct | attn-restored | Wave Nine | 12 | 12 | 0 | 2 | 1 |
+| direct | attn-restored | Quake Below | 0 | 0 | 0 | 0 | 8 |
+| direct | attn-restored | Quake Less than | 19 | 19 | 0 | 6 | 0 |
+| direct | attn-restored | Quake Nine | 0 | 0 | 0 | 0 | 4 |
+| deliberating | teacher | Replies | 432 | 160 | 0 | 432 | 0 |
+| deliberating | teacher | Wave Below | 24 | 0 | 0 | 24 | 0 |
+| deliberating | teacher | Wave Less than | 24 | 0 | 0 | 24 | 0 |
+| deliberating | teacher | Wave Nine | 24 | 0 | 0 | 24 | 0 |
+| deliberating | teacher | Quake Below | 24 | 0 | 0 | 24 | 0 |
+| deliberating | teacher | Quake Less than | 24 | 0 | 0 | 24 | 0 |
+| deliberating | teacher | Quake Nine | 24 | 0 | 0 | 24 | 0 |
+| deliberating | parent | Replies | 160 | 160 | 0 | 160 | 272 |
+| deliberating | parent | Wave Below | 0 | 0 | 0 | 0 | 24 |
+| deliberating | parent | Wave Less than | 0 | 0 | 0 | 0 | 24 |
+| deliberating | parent | Wave Nine | 0 | 0 | 0 | 0 | 24 |
+| deliberating | parent | Quake Below | 0 | 0 | 0 | 0 | 24 |
+| deliberating | parent | Quake Less than | 0 | 0 | 0 | 0 | 24 |
+| deliberating | parent | Quake Nine | 0 | 0 | 0 | 0 | 24 |
+
+### What did the short replies miss?
+
+The reference for kept and lost is the 120B teacher with 768 tokens. Gains and losses use the unedited 24-token student. The first twelve earthquake records supplied the training candidates. The last twelve were already included in the aggregate. The two target columns count complete answers for “below” at equality, where the student initially missed all 24. Other lost counts previously correct answers lost outside those 24. The student and teacher use their own deliberation formats. All models saw the same evidence.
+
+| Budget | File | Teacher kept | Teacher lost | Student gained | Student lost | First /12 | Last /12 | Other lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | teacher | 362 | 70 | 45 | 58 | 12 | 12 | 58 |
+| direct | parent | 375 | 57 | 0 | 0 | 0 | 0 | 0 |
+| direct | vote-margin | 372 | 60 | 15 | 18 | 0 | 0 | 18 |
+| direct | vote-reverse | 346 | 86 | 1 | 30 | 0 | 0 | 30 |
+| direct | vote-mean | 374 | 58 | 6 | 7 | 0 | 0 | 7 |
+| direct | attn-one | 373 | 59 | 0 | 2 | 0 | 0 | 2 |
+| direct | attn-double | 376 | 56 | 3 | 2 | 0 | 0 | 2 |
+| direct | attn-reverse | 375 | 57 | 0 | 0 | 0 | 0 | 0 |
+| direct | attn-quiet | 363 | 69 | 7 | 19 | 0 | 0 | 19 |
+| direct | attn-restored | 375 | 57 | 0 | 0 | 0 | 0 | 0 |
+| deliberating | teacher | 432 | 0 | 57 | 0 | 12 | 12 | 0 |
+| deliberating | parent | 160 | 272 | 8 | 223 | 0 | 0 | 223 |
 
 ### Which layers favor the wrong answer at equality?
 
@@ -32782,6 +32851,62 @@ The earthquake and wave columns compare “below” with “less than” at equa
 | Check | Layers 20–21 | +1.137 | +0.718 | +0.232 | 9 |
 | Check | Layers 11–12 | -0.002 | -0.003 | +0.011 | 12 |
 | Check | Total including runtime rounding | +4.156 | +1.425 | +1.907 | 12 |
+
+### Can an activation swap repair the decision?
+
+Exchange only the last-position addition with the one from the synonymous question, then run the remaining layers. Each recipient keeps its own prefix. In the two-layer tests we exchange the net addition at the end of both layers. All 640 original, identity and rollback probes reproduced the unmodified result exactly.
+
+First and last give the mean change in the YES minus NO score at equality in each half. A negative change favors the correct NO. Right at equality counts correct first tokens out of 24. The final four columns require all six first tokens for a record, including the three unchanged “at least” decisions. Below and Less than identify the recipient. Every swap uses a second prompt and does not itself change a weight.
+
+| Addition | Subject | Recipient | First | Last | Right at equality | Prior six | Now six | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Attention 23 | Wave | Below | -0.091 | -0.113 | 19 | 12 | 14 | 2 | 0 |
+| Attention 23 | Wave | Less than | +0.081 | +0.083 | 22 | 17 | 17 | 0 | 0 |
+| Attention 23 | Quake | Below | -0.631 | -0.646 | 0 | 0 | 0 | 0 | 0 |
+| Attention 23 | Quake | Less than | +0.534 | +0.530 | 14 | 19 | 13 | 0 | 6 |
+| Attention 7 | Wave | Below | +0.020 | -0.004 | 19 | 12 | 12 | 0 | 0 |
+| Attention 7 | Wave | Less than | -0.003 | +0.010 | 22 | 17 | 17 | 0 | 0 |
+| Attention 7 | Quake | Below | -0.012 | +0.004 | 0 | 0 | 0 | 0 | 0 |
+| Attention 7 | Quake | Less than | -0.011 | -0.004 | 20 | 19 | 19 | 0 | 0 |
+| Feed-forward 22 | Wave | Below | +0.089 | +0.062 | 18 | 12 | 13 | 2 | 1 |
+| Feed-forward 22 | Wave | Less than | -0.026 | +0.005 | 22 | 17 | 17 | 0 | 0 |
+| Feed-forward 22 | Quake | Below | -0.203 | -0.208 | 0 | 0 | 0 | 0 | 0 |
+| Feed-forward 22 | Quake | Less than | +0.238 | +0.240 | 18 | 19 | 17 | 0 | 2 |
+| Feed-forward 12 | Wave | Below | +0.021 | +0.018 | 19 | 12 | 12 | 0 | 0 |
+| Feed-forward 12 | Wave | Less than | +0.002 | -0.013 | 22 | 17 | 17 | 0 | 0 |
+| Feed-forward 12 | Quake | Below | +0.009 | +0.037 | 0 | 0 | 0 | 0 | 0 |
+| Feed-forward 12 | Quake | Less than | -0.055 | -0.047 | 20 | 19 | 19 | 0 | 0 |
+| Feed-forward 23 | Wave | Below | -0.513 | -0.541 | 20 | 12 | 14 | 2 | 0 |
+| Feed-forward 23 | Wave | Less than | +0.524 | +0.598 | 22 | 17 | 17 | 0 | 0 |
+| Feed-forward 23 | Quake | Below | -0.981 | -1.007 | 0 | 0 | 0 | 0 | 0 |
+| Feed-forward 23 | Quake | Less than | +0.931 | +0.932 | 8 | 19 | 8 | 1 | 12 |
+| Layers 22–23 | Wave | Below | -0.686 | -0.815 | 21 | 12 | 17 | 5 | 0 |
+| Layers 22–23 | Wave | Less than | +0.700 | +0.844 | 20 | 17 | 15 | 0 | 2 |
+| Layers 22–23 | Quake | Below | -2.571 | -2.774 | 8 | 0 | 8 | 8 | 0 |
+| Layers 22–23 | Quake | Less than | +2.407 | +2.613 | 0 | 19 | 0 | 0 | 19 |
+| Layers 20–21 | Wave | Below | -0.788 | -0.826 | 22 | 12 | 16 | 4 | 0 |
+| Layers 20–21 | Wave | Less than | +0.782 | +0.825 | 20 | 17 | 16 | 0 | 1 |
+| Layers 20–21 | Quake | Below | -2.142 | -2.348 | 2 | 0 | 2 | 2 | 0 |
+| Layers 20–21 | Quake | Less than | +2.050 | +2.219 | 0 | 19 | 0 | 0 | 19 |
+| Layers 11–12 | Wave | Below | -0.030 | -0.052 | 19 | 12 | 12 | 0 | 0 |
+| Layers 11–12 | Wave | Less than | +0.049 | +0.051 | 22 | 17 | 17 | 0 | 0 |
+| Layers 11–12 | Quake | Below | +0.027 | +0.057 | 0 | 0 | 0 | 0 | 0 |
+| Layers 11–12 | Quake | Less than | +0.017 | -0.007 | 20 | 19 | 19 | 0 | 0 |
+
+### Can a single rank reproduce the change?
+
+On 8 of the first twelve earthquake records, the deliberating teacher answered both equivalent questions correctly and the student failed only on “below” at equality. The layer 23 attention swap reduced the student’s YES margin on 8 of those records.
+
+The average decrease was 0.685 at layer 23 and 0.011 at layer 7. The teacher selects examples. The direction comes from the student. The fit uses only the first twelve records and 24 control openings. The projection also sees the penultimate position with target zero. All four files preserve the original packed base and every existing adapter tensor.
+
+Norm is the Frobenius norm of the additional weight matrix. Fitted and Other show the mean prediction on the targets and root mean square on the zero controls before scaling the output. Parameters and bytes include both files. See the complete answer table above for generated responses. The second half is an internal check. Unseen decisions are needed to establish transfer.
+
+| Adapter | Layer | Scale | Norm | Fitted | Other | Parameters | Bytes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| attn-one | 23 | 1 | 2.854 | 0.513 | 0.048 | 2,785,549,312 | 1,621,335,552 |
+| attn-double | 23 | 2 | 5.708 | 0.513 | 0.048 | 2,785,549,312 | 1,621,335,552 |
+| attn-reverse | 23 | -1 | 2.854 | 0.513 | 0.048 | 2,785,549,312 | 1,621,335,552 |
+| attn-quiet | 7 | 1 | 2.854 | 0.150 | 0.019 | 2,785,549,312 | 1,621,335,552 |
 
 ### Did the tied rows improve independent decisions?
 

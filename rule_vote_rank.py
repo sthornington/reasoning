@@ -104,7 +104,7 @@ def screen():
         if done and text.strip().split()[:1] == ["YES"]
     }
     base = k.gpu.checked("parent")["cross"]
-    test = selection(teacher, student, base, k.swap.checked()["scores"])
+    test = selection(teacher, student["Replies"], base, k.swap.checked()["scores"])
     if not set(test["indices"]) <= yes:
         raise ValueError("Student decision and single-prompt probe disagree")
     return test
