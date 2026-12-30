@@ -10076,6 +10076,28 @@ Lower is better. The damped control used the same extra positions with a target 
 
 Fitting on the compact model with paired changes lowered the corresponding error by 9–10% relative to fitting on the wider model. Leaving the paired changes out improved level error but hurt sensitivity to changes on both layouts. These tests feed each layer the inputs measured before any repairs. A running model must cope with all preceding edits.
 
+### Can a saved weight edit reproduce an intervention on the first token?
+
+**Yes, almost exactly, at the next attention step.** A rank-one change in the repair input weights closed more than 99.996% of the squared distance to the first-token patch across both layouts and both prompt sets. A change of the same size in a random direction closed less than 0.1%. [The complete comparison](reports/cognition.md#did-the-saved-edit-reproduce-the-first-token-effect) also shows that direct subtraction without protecting later positions closed over 99.9%. All these files run independently.
+
+On the 224 reasoning prompts the protected edit increased final error on paired differences against the wider parent from 1.630 to 1.791 in the first layout and from 1.702 to 1.741 in the second. In the first layout, the edit completed 20 of 192 searches. Disabling the block 2 repair entirely completed 22. We can reproduce an internal effect precisely and still lose decisions.
+
+### Where did the compact models lose their searches?
+
+**Most losses occurred before the model had the evidence it needed.** The [action audit](reports/cognition.md#at-which-action-did-the-compact-model-lose-the-search) counts the first failure on each of 192 searches. A separate table covers the 188 searches the 120B teacher completed. In the prompt-wide fit the two cuts showed different failures.
+
+| Deployment | Wrong first action | Wrong second request | Other failure | Completed |
+|---|---:|---:|---:|---:|
+| Wider parent | 25 | 1 | 30 | 136 |
+| Local with prompt-wide fit | 140 | 11 | 24 | 17 |
+| Conditional with prompt-wide fit | 91 | 44 | 27 | 30 |
+
+The Local cut chose the wrong tool first 92 times. The Conditional cut chose the wrong tool first 27 times and tried to answer immediately 52 times. The control trained to damp earlier output completed 18 and 30 searches. The prompt-wide reconstruction did not beat it on either layout.
+
+### Can the smaller file reuse the original search adapter?
+
+The [rank-four comparison](reports/cognition.md#did-the-four-search-directions-survive-pruning) removes unused repair slots and leaves the search projection active at 16 layers. The resulting file and adapter together occupy 1,259,541,760 bytes. Recalibrating the four input rows on the compact model’s own activations lowered paired error from 0.948 to 0.761 and from 0.917 to 0.746. Error on the 64 tool histories fell from 0.145 to 0.0075 and from 0.165 to 0.0072. These measurements hold the activations at each layer fixed. We are testing how the smaller deployment handles complete searches.
+
 ### Could the teacher-guided logic edit move the answers far enough?
 
 **Only two of 48 missed changing pairs were within reach of the measured score movement.** We used 12 four-question groups the 120B teacher solved completely to identify 128 channels in layer 23. The same letter change matters under one rule and leaves the holder unchanged under another. This test requires an immediate letter and a stop from the student. The teacher had time to deliberate.

@@ -38301,6 +38301,31 @@ These files run independently. Block2 refits only that block with the context ob
 
 The test requiring context to reduce both final errors against both zero and reopen in every comparison failed.
 
+### Did the saved edit reproduce the first-token effect?
+
+Agreement measures how much of the squared distance from the original fit to the first-token intervention disappears after the next attention step. The reference here is the experiment that patched only the first position. Attention and the two final errors still compare the independent file with the wider parent. Restore reopens the original deployment.
+
+| Layout | Edit | Set | Agreement | Attention | Final levels | Final changes |
+|---|---|---|---:|---:|---:|---:|
+| local-fit | protected | check | 99.9972% | 0.02984 | 0.27774 | 1.09067 |
+| local-fit | protected | reasoning | 99.9968% | 0.02105 | 0.26386 | 1.79076 |
+| local-fit | plain | check | 99.9510% | 0.02991 | 0.27698 | 1.08130 |
+| local-fit | plain | reasoning | 99.9585% | 0.02113 | 0.26395 | 1.79556 |
+| local-fit | sham | check | -0.0385% | 0.15614 | 0.94319 | 1.21741 |
+| local-fit | sham | reasoning | -0.0174% | 0.09380 | 1.03325 | 1.61537 |
+| local-fit | restore | check | 0.0000% | 0.15610 | 0.94355 | 1.21356 |
+| local-fit | restore | reasoning | 0.0000% | 0.09378 | 1.03506 | 1.63030 |
+| conditional-fit | protected | check | 99.9974% | 0.02948 | 0.27794 | 1.04355 |
+| conditional-fit | protected | reasoning | 99.9968% | 0.01934 | 0.28920 | 1.74143 |
+| conditional-fit | plain | check | 99.9570% | 0.02958 | 0.27835 | 1.05480 |
+| conditional-fit | plain | reasoning | 99.9510% | 0.01942 | 0.28872 | 1.74367 |
+| conditional-fit | sham | check | 0.0563% | 0.17081 | 0.85849 | 1.21678 |
+| conditional-fit | sham | reasoning | 0.0534% | 0.09865 | 0.98138 | 1.67226 |
+| conditional-fit | restore | check | 0.0000% | 0.17088 | 0.85805 | 1.22618 |
+| conditional-fit | restore | reasoning | 0.0000% | 0.09869 | 0.97996 | 1.70193 |
+
+The test requiring at least 75% agreement and a win over Sham on both layouts and both sets passed. Restoring the original weights reproduced all recorded traces.
+
 ### Could the new files finish searches?
 
 The parent completed 136 searches and 41 readings. The 120B teacher completed 188 and 48. Students have 24 tokens per action and the teacher has up to 768. Gained and lost compare with the parent. Missed and extra compare with the teacher. All models use the same local catalogs.
@@ -38309,6 +38334,15 @@ The parent completed 136 searches and 41 readings. The 120B teacher completed 18
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | local-fit | context | 17 | 1 | 120 | 171 | 0 | 20 | 2 | 23 | 28 | 0 |
 | local-fit | zero | 18 | 2 | 120 | 170 | 0 | 24 | 2 | 19 | 24 | 0 |
+| local-fit | block2 | 9 | 1 | 128 | 179 | 0 | 19 | 2 | 24 | 29 | 0 |
+| local-fit | donor | 22 | 2 | 116 | 166 | 0 | 27 | 4 | 18 | 21 | 0 |
+| local-fit | reopen | 0 | 0 | 136 | 188 | 0 | 4 | 2 | 39 | 44 | 0 |
+| conditional-fit | context | 30 | 4 | 110 | 159 | 1 | 24 | 3 | 20 | 24 | 0 |
+| conditional-fit | zero | 30 | 4 | 110 | 159 | 1 | 18 | 3 | 26 | 30 | 0 |
+| conditional-fit | block2 | 25 | 2 | 113 | 164 | 1 | 23 | 3 | 21 | 25 | 0 |
+| conditional-fit | donor | 27 | 3 | 112 | 162 | 1 | 24 | 3 | 20 | 24 | 0 |
+| conditional-fit | reopen | 0 | 0 | 136 | 188 | 0 | 0 | 0 | 41 | 48 | 0 |
+| local-fit | protected | 20 | 2 | 118 | 168 | 0 | 26 | 4 | 19 | 22 | 0 |
 
 The files include the adapter. Runtime buffers are allocations. Seconds sum generation calls over the two catalogs in a single run.
 
@@ -38316,6 +38350,17 @@ The files include the adapter. Runtime buffers are allocations. Seconds sum gene
 |---|---|---:|---:|---:|---:|
 | local-fit | context | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 16.18 |
 | local-fit | zero | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 19.35 |
+| local-fit | block2 | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 17.22 |
+| local-fit | donor | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 18.37 |
+| local-fit | reopen | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 8.88 |
+| conditional-fit | context | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 14.08 |
+| conditional-fit | zero | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 16.74 |
+| conditional-fit | block2 | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 14.89 |
+| conditional-fit | donor | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 14.70 |
+| conditional-fit | reopen | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 13.14 |
+| local-fit | protected | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 18.35 |
+
+The joint prediction for final residuals and completed searches failed. Restoring each original fit reproduced every search and reading action.
 
 ### Did the compact inputs help preserve paired differences?
 
@@ -38335,6 +38380,73 @@ Branch compares the predicted missing contribution with the actual deleted contr
 | conditional | live | 0.03902 | 0.15072 | — | — | — | — |
 | conditional | levels | 0.03153 | 0.19250 | — | — | — | — |
 | conditional | reopen | — | — | — | — | — | — |
+
+### Did the four search directions survive pruning?
+
+We removed the unused slots and layers from the [search adapter](ACTIVATIONS.md#do-the-search-adapter-inputs-still-mean-the-same-thing-after-pruning). The compact deployment now stores 2,632,137,728 parameters in 1,259,541,760 bytes. The adapter accounts for 573,440 parameters in 1,149,280 bytes. The output factors at all 16 active layers are unchanged.
+
+Restricted retains the original input rows for the channels left after the cut. Off zeros these rows. Wide refits them on the wider model’s surviving features. Live uses the compact file’s own inputs. Reverse subtracts the Live change instead of adding it. The target is the original four coordinates in the wider model. Each fit uses 512 training histories.
+
+The checks use the same uncorrected compact activations from 256 other histories. Levels and Changes compare squared errors to the energy of the wider coordinates at the final position, with equal weight for each history type. Tools counts only the 64 tool histories. Edit gives the relative norm of the change in the input weights. Each column averages 16 layers.
+
+| Cut | Fit | Levels | Changes | Tools | Edit |
+|---|---|---:|---:|---:|---:|
+| local | restricted | 0.13329 | 0.94823 | 0.14482 | 0.00000 |
+| local | off | 1.00000 | 1.00000 | 1.00000 | 1.00000 |
+| local | wide | 0.07830 | 0.99563 | 0.10291 | 0.28366 |
+| local | live | 0.01681 | 0.76108 | 0.00748 | 0.76192 |
+| local | reverse | 0.50744 | 2.26592 | 0.56872 | 0.76192 |
+| conditional | restricted | 0.13789 | 0.91697 | 0.16543 | 0.00000 |
+| conditional | off | 1.00000 | 1.00000 | 1.00000 | 1.00000 |
+| conditional | wide | 0.07792 | 0.93230 | 0.10428 | 0.28047 |
+| conditional | live | 0.01596 | 0.74613 | 0.00715 | 0.75121 |
+| conditional | reverse | 0.52705 | 2.15721 | 0.64453 | 0.75121 |
+
+The prediction that Live would reduce paired error against all three comparison files in both layouts passed.
+
+### At which action did the compact model lose the search?
+
+Each search contributes to one column at the first departure from the required actions. The first four columns refer to the opening. Source means choosing the wrong tool, Key means the right tool with the wrong argument and Early answer means answering before a required lookup. Bad opening and Bad finish include malformed or unfinished replies. Later request covers any failure at the second required lookup. Extra is a lookup after obtaining the required evidence. Verdict requires correct citations. Every success was reconciled with the original independent score.
+
+All 192 searches are included below. Rows ending in donor disable the block 2 repair.
+
+| File | Source | Key | Early answer | Bad opening | Later request | Extra | Bad finish | Citation | Verdict | Success |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | 24 | 0 | 1 | 0 | 1 | 1 | 0 | 1 | 28 | 136 |
+| local | 105 | 25 | 25 | 7 | 6 | 0 | 0 | 2 | 11 | 11 |
+| local-fit | 0 | 0 | 164 | 28 | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional | 75 | 15 | 13 | 8 | 17 | 47 | 0 | 0 | 8 | 9 |
+| conditional-fit | 35 | 19 | 0 | 113 | 13 | 0 | 12 | 0 | 0 | 0 |
+| local-fit/context | 92 | 27 | 15 | 6 | 11 | 0 | 0 | 8 | 16 | 17 |
+| local-fit/zero | 96 | 32 | 17 | 4 | 9 | 2 | 0 | 1 | 13 | 18 |
+| local-fit/block2 | 114 | 28 | 14 | 2 | 9 | 1 | 0 | 7 | 8 | 9 |
+| local-fit/donor | 90 | 23 | 12 | 15 | 11 | 2 | 0 | 5 | 12 | 22 |
+| conditional-fit/context | 27 | 12 | 52 | 0 | 44 | 0 | 0 | 1 | 26 | 30 |
+| conditional-fit/zero | 57 | 18 | 26 | 0 | 29 | 6 | 0 | 0 | 26 | 30 |
+| conditional-fit/block2 | 44 | 12 | 45 | 0 | 40 | 0 | 0 | 0 | 26 | 25 |
+| conditional-fit/donor | 43 | 12 | 54 | 0 | 30 | 0 | 0 | 0 | 26 | 27 |
+| local-fit/protected | 98 | 25 | 11 | 12 | 8 | 1 | 0 | 5 | 12 | 20 |
+| local-fit/plain | 94 | 24 | 12 | 12 | 9 | 3 | 0 | 4 | 15 | 19 |
+
+The following rows cover only the 188 searches solved by the 120B teacher. Each failure in this table loses a teacher success. The models may reach different histories. These counts alone cannot establish what would happen if an earlier action were corrected.
+
+| File | Source | Key | Early answer | Bad opening | Later request | Extra | Bad finish | Citation | Verdict | Success |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | 24 | 0 | 1 | 0 | 1 | 1 | 0 | 1 | 28 | 132 |
+| local | 102 | 25 | 24 | 7 | 6 | 0 | 0 | 2 | 11 | 11 |
+| local-fit | 0 | 0 | 160 | 28 | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional | 75 | 15 | 12 | 8 | 16 | 46 | 0 | 0 | 7 | 9 |
+| conditional-fit | 34 | 19 | 0 | 110 | 13 | 0 | 12 | 0 | 0 | 0 |
+| local-fit/context | 90 | 27 | 14 | 6 | 11 | 0 | 0 | 8 | 15 | 17 |
+| local-fit/zero | 95 | 32 | 15 | 4 | 9 | 2 | 0 | 1 | 12 | 18 |
+| local-fit/block2 | 111 | 28 | 13 | 2 | 9 | 1 | 0 | 7 | 8 | 9 |
+| local-fit/donor | 88 | 23 | 11 | 15 | 11 | 1 | 0 | 5 | 12 | 22 |
+| conditional-fit/context | 27 | 12 | 50 | 0 | 44 | 0 | 0 | 1 | 25 | 29 |
+| conditional-fit/zero | 57 | 18 | 24 | 0 | 29 | 6 | 0 | 0 | 25 | 29 |
+| conditional-fit/block2 | 44 | 12 | 43 | 0 | 40 | 0 | 0 | 0 | 25 | 24 |
+| conditional-fit/donor | 43 | 12 | 52 | 0 | 30 | 0 | 0 | 0 | 25 | 26 |
+| local-fit/protected | 96 | 25 | 10 | 12 | 8 | 0 | 0 | 5 | 12 | 20 |
+| local-fit/plain | 92 | 24 | 11 | 12 | 9 | 2 | 0 | 4 | 15 | 19 |
 
 ### Did the tied rows improve independent decisions?
 

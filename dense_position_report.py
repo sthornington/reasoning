@@ -111,7 +111,7 @@ def initial_transfer():
         for arm in t.INITIAL:
             for group in m.SETS:
                 a, *vals = data[k][arm][group]
-                rows.append(row(k, arm, group, f"{a:.2%}", *(f"{x:.5f}" for x in vals)))
+                rows.append(row(k, arm, group, f"{a:.4%}", *(f"{x:.5f}" for x in vals)))
     return [
         "### Did the saved edit reproduce the first-token effect?",
         "",
