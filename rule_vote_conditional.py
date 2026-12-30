@@ -262,10 +262,6 @@ def run():
     tmp.replace(DONE)
 
 
-if __name__ == "__main__":
-    run()
-
-
 def prepare_job():
     import rule_vote_wait as wait
     from campaign import Work
@@ -300,8 +296,14 @@ def extra_jobs():
     for s in STUDIES:
         for k in (*s.ARMS, s.reset):
             yield t.job(s, k, "third")
-            yield a.job(k, "year")
+            if s != WIDE:
+                yield a.job(k, "year")
     for panel in ("fresh", "locked"):
         for s in STUDIES:
             for k in s.ARMS:
-                yield a.job(k, panel)
+                if k != WIDE.ARMS[1]:
+                    yield a.job(k, panel)
+
+
+if __name__ == "__main__":
+    run()

@@ -69,6 +69,7 @@ def sequence_jobs():
     import rule_transfer_fork
     import rule_transfer_stop
     import rule_transfer_work
+    import rule_vote_blind
     import rule_vote_conditional
     import rule_vote_decode
     import rule_vote_finish
@@ -426,11 +427,19 @@ def sequence_jobs():
                             yield from (j for j in independent_votes if j.key == "vote-independent-teacher")
                             yield from rule_vote_product_trial.early_jobs()
                             yield from rule_vote_wait.jobs()
+                            balanced = tuple(rule_vote_blind.jobs())
+                            yield from balanced[:4]
                             yield from rule_vote_conditional.early_jobs()
+                            yield from balanced[4:]
+                            yield rule_vote_blind.teacher_job()
+                            protected = rule_vote_conditional.WIDE
+                            for k in (*protected.ARMS, protected.reset):
+                                yield rule_anchor_trial.job(k, "year")
                             yield from rule_vote_project_eval.rapid_jobs()
                             for arm in (*rule_vote_span.ARMS, rule_vote_span.reset):
                                 yield rule_anchor_trial.job(arm, "year")
                             for panel in ("fresh", "locked"):
+                                yield rule_anchor_trial.job(protected.ARMS[1], panel)
                                 for arm in rule_vote_span.ARMS:
                                     yield rule_anchor_trial.job(arm, panel)
                             for arm in (*rule_vote_port.ARMS, rule_vote_port.reset):
