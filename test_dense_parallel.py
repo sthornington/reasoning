@@ -47,3 +47,8 @@ class Decoder(unittest.TestCase):
             self.assertEqual(
                 set(j.requires), {p.READY, p.p.marker(a, 1), p.p.marker(a, 2)}
             )
+
+    def test_changed_sign(self):
+        old = (set("efg"), set("abcd"))
+        new = (set("bf"), set("ae"))
+        self.assertEqual(r.transfer(set("abcefg"), old, new), [3, 1, 1, 3, 1, 1])

@@ -558,6 +558,9 @@ def sequence_jobs():
                             import dense_survivor_capture
                             import dense_survivor_fit
                             import dense_survivor_trial
+                            import dense_system
+                            import dense_system_probe
+                            import dense_system_trial
                             import dense_thought_free
                             import dense_thought_target
                             import dense_thought_trial
@@ -831,7 +834,10 @@ def sequence_jobs():
                                     yield from dense_batch_path.jobs()
                                     yield from dense_parallel.jobs()
                                     yield from dense_fresh.jobs()
+                                    yield from dense_system.jobs()
+                                    yield from dense_system_probe.jobs()
                                     yield from dense_fresh_trial.jobs()
+                                    yield from dense_system_trial.jobs()
                                 yield from shield_tools[4 + layout_index::3]
                                 yield shield_reason[1 + layout_index]
                                 yield dense_logic_time.job(dense_shield13_trial.a.LAYOUTS[1 + layout_index])

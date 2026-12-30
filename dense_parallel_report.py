@@ -34,6 +34,18 @@ def cost(doc):
     )
 
 
+def transfer(gold, start, end):
+    """Count exact repeated and reversed effects, restricting both to teacher successes."""
+
+    def changes(arms):
+        a, z = arms
+        return (z - a) & gold, (a - z) & gold
+
+    a, b = changes(start)
+    x, y = changes(end)
+    return [len(a), len(a & x), len(a & y), len(b), len(b & y), len(b & x)]
+
+
 def report():
     ready = [a for a in b.ARMS if p.marker(a).exists()]
     if not ready:
@@ -45,7 +57,7 @@ def report():
     gold = earlier.split(p.h.checked(p.h.TEACHER, panel), draws)
     skills = ("unaided", "draw 1", "draw 2", *p.h.UNAIDED, "evidence", "games")
     checks, performance, resources, edits = [], [], [], []
-    families = {}
+    families, server_families = {}, {}
     for arm in ready:
         setup = p.layout(arm, panel)
         cfg, _, _, model, adapter = setup
@@ -75,6 +87,7 @@ def report():
                 ns, sv = native[mode][0], server[mode][0]
             families[arm, mode] = earlier.split(ns, draws)
             baseline = earlier.split(sv, draws)
+            server_families[arm, mode] = baseline
             for skill in skills:
                 performance.append(
                     row(
@@ -130,6 +143,28 @@ def report():
                 "| Order | Test | Dual | Joint | Teacher | Kept | Missed | Gained | Lost | Changed |",
                 "|---|---|" + "---:|" * 8,
                 *edits,
+                "",
+            ]
+        )
+        lines.extend(
+            [
+                "How many of the edit's gains and losses in the original server still occur on the same examples? Count cases the teacher solved. Repeated means the edit changed success in the same direction in the native runner, requiring success in both native orders. Reversed means its direction changed. Other cases no longer differed under the native comparison. These reuse the same questions across both server orders.",
+                "",
+                "| Server order | Test | Server gains | Repeated gains | Became losses | Server losses | Repeated losses | Became gains |",
+                "|---|---|" + "---:|" * 6,
+                *(
+                    row(
+                        mode,
+                        skill,
+                        *transfer(
+                            gold[skill],
+                            [server_families[a, mode][skill] for a in b.ARMS],
+                            [families[a, "both"][skill] for a in b.ARMS],
+                        ),
+                    )
+                    for mode in p.ORDERS
+                    for skill in skills
+                ),
                 "",
             ]
         )

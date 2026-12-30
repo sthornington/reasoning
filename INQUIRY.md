@@ -10626,6 +10626,21 @@ Each file contains 3,245,718,528 parameters including the adapter and occupies 1
 
 We reused development questions to investigate order sensitivity. The [fresh comparison](reports/cognition.md#what-transfers-to-two-fresh-draws-with-fixed-inference) tests six frozen deployments on two new draws, including both 1.26 GB versions of the narrower architecture.
 
+### How much did the choice of runner change the effect of editing?
+
+**On two ordering problems the same four-row edit changed from helpful to harmful.** These were both complete pairs the teacher solved. With the original server order Dual failed and the edit passed. With separate prompt processing Dual passed and the edit failed, consistently in both orders.
+
+| Test on the server | Gains there | Still gains with separate prompts | Became losses | No longer differed |
+|---|---:|---:|---:|---:|
+| Unaided, original order | 5 | 1 | 2 | 2 |
+| Unaided, shuffled order | 4 | 0 | 0 | 4 |
+| Games, original order | 1 | 0 | 0 | 1 |
+| Games, shuffled order | 3 | 2 | 1 | 0 |
+
+The [comparison by skill](reports/cognition.md#does-the-separate-prompt-runner-stabilize-autonomous-reasoning) follows the same cases across runtimes. Only one of the five original gains remained a gain. That one also involved ordering. The results give us a reason to check the direction of an edit on each example in its intended runtime. These are different executions of the same development questions, so the rows cannot be counted as separate draws.
+
+The next [attention experiment](reports/cognition.md#does-a-saved-system-message-protect-the-smaller-model) holds the runner fixed. We will exchange the state of the system instructions between widths before the model sees any user text. This tests whether we can reuse a small part of the wider computation across questions.
+
 ### Did the four-row edit transfer to Conditional?
 
 **It lost one of five unaided pairs and gained none.** The [compact selective edit](reports/cognition.md#did-the-selective-edits-preserve-reasoning-and-play) solved four of 96 unaided pairs, one of 16 supplied evidence pairs and no games. All four unaided pairs were teacher successes. Three involved ordering and one a grid. The teacher solved 76 more. Conditional solved 36 of 192 searches before and after the edit. Reopening the earlier search adapter reproduced its 68 searches and 20 readings.

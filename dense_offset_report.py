@@ -17,6 +17,7 @@ import dense_quiet_report as quiet
 import dense_request_order_report as request_order
 import dense_scale_pairs as pairs
 import dense_shield13_report as shield
+import dense_system_report as system_state
 import dense_threshold_report as thresholds
 import dense_tile_report as tiles
 from followups import row
@@ -622,4 +623,5 @@ def report(teachers):
         *batch_path.report(),
         *parallel.report(),
         *fresh.report(),
+        *system_state.report(),
     ]

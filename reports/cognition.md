@@ -43021,11 +43021,42 @@ Within the native runner compare the selective four-row edit (Joint) against Dua
 | both | evidence | 14 | 15 | 16 | 15 | 1 | 1 | 0 | 1 |
 | both | games | 13 | 11 | 24 | 11 | 13 | 2 | 4 | 6 |
 
+How many of the edit's gains and losses in the original server still occur on the same examples? Count cases the teacher solved. Repeated means the edit changed success in the same direction in the native runner, requiring success in both native orders. Reversed means its direction changed. Other cases no longer differed under the native comparison. These reuse the same questions across both server orders.
+
+| Server order | Test | Server gains | Repeated gains | Became losses | Server losses | Repeated losses | Became gains |
+|---|---|---:|---:|---:|---:|---:|---:|
+| first | unaided | 5 | 1 | 2 | 3 | 1 | 0 |
+| first | draw 1 | 5 | 1 | 2 | 2 | 1 | 0 |
+| first | draw 2 | 0 | 0 | 0 | 1 | 0 | 0 |
+| first | balance | 0 | 0 | 0 | 0 | 0 | 0 |
+| first | order | 4 | 1 | 2 | 1 | 1 | 0 |
+| first | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| first | logic | 0 | 0 | 0 | 0 | 0 | 0 |
+| first | riddle | 0 | 0 | 0 | 1 | 0 | 0 |
+| first | rule | 1 | 0 | 0 | 1 | 0 | 0 |
+| first | evidence | 0 | 0 | 0 | 1 | 0 | 0 |
+| first | games | 1 | 0 | 0 | 3 | 2 | 0 |
+| mixed | unaided | 4 | 0 | 0 | 3 | 0 | 0 |
+| mixed | draw 1 | 1 | 0 | 0 | 2 | 0 | 0 |
+| mixed | draw 2 | 3 | 0 | 0 | 1 | 0 | 0 |
+| mixed | balance | 0 | 0 | 0 | 0 | 0 | 0 |
+| mixed | order | 0 | 0 | 0 | 1 | 0 | 0 |
+| mixed | grid | 1 | 0 | 0 | 0 | 0 | 0 |
+| mixed | logic | 1 | 0 | 0 | 0 | 0 | 0 |
+| mixed | riddle | 0 | 0 | 0 | 1 | 0 | 0 |
+| mixed | rule | 2 | 0 | 0 | 1 | 0 | 0 |
+| mixed | evidence | 1 | 0 | 0 | 0 | 0 | 0 |
+| mixed | games | 3 | 2 | 1 | 2 | 0 | 0 |
+
 ### What transfers to two fresh draws with fixed inference?
 
 We [registered the comparison](ACTIVATIONS.md#does-the-stable-comparison-generalize-to-fresh-questions) before scoring. Each draw has 48 unaided pairs, eight supplied evidence pairs and 12 games. Neither half of a pair earns credit alone. We excluded earlier questions and used new game controls. The task families remain familiar. All six students have fixed weights, a 768-token allowance per turn and a reserved final answer. The 120B teacher controls its own stopping within 768 tokens. No teacher answers go to students. This panel does not test independent search.
 
 All 224 questions and 24 games are locked. The teacher comparison is pending.
+
+### Does a saved system message protect the smaller model?
+
+We [registered a test](ACTIVATIONS.md#does-compression-damage-the-shared-instructions-before-the-question-arrives) of how much damage happened before the model saw any question. The wider Dual file supplies only the keys and values for the shared instructions up to the opening user delimiter. They span 139 reasoning tokens, 134 tool tokens and 165 game tokens. No question, evidence, work or answer is part of the stored prefix. The narrower model processes the rest with its own weights. This only applies when the system message matches exactly.
 
 ### Did the tied rows improve independent decisions?
 
