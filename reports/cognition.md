@@ -43483,7 +43483,134 @@ Only 96 fitting questions are eligible for training. On the 48 familiar prefixes
 
 One preliminary update on fitting examples verified gradients, export, reload and restoration. This check used enumerated labels and did not evaluate transfer.
 
-The independent 120B comparison is pending.
+The teacher answered whole problems with up to 768 tokens per question. Only finished answers that agree with an independent enumeration count.
+
+| Split | Questions | Correct | Groups | Complete |
+|---|---:|---:|---:|---:|
+| fit | 96 | 92 | 16 | 12 |
+| endings | 48 | 46 | 8 | 6 |
+| structures | 48 | 48 | 8 | 8 |
+| negation | 32 | 32 | 16 | 16 |
+
+Each trained file began at Dual and used the same 32 updates, rehearsal and rank-four adapter size of 1,476,960 bytes. The teacher supplied 92 verified fitting answers. During training swap projects a donor state after block 12 into eight dimensions. The donor has the opposite ending and its own complete answer would be wrong. Self keeps the recipient prefix. Mismatch reverses the donor assignment while retaining swap's targets.
+
+Solver uses all enumerated fitting labels. Any difference can also reflect the number of labels.
+
+The diagnostic closes the work field immediately. It checks whether every next token of the recombined answer including the stop token wins on its correct prefix. The target changes only for change. Stable uses a different ending with the same winner. Equivalent exchanges different clues with equal partial counts. The overlapping 32 directed exchanges per category come from eight groups. Dual uses the subspace learned by swap. Each fitted file uses its own.
+
+A pass requires more exact change targets after projection than with either intact states or equal-length random shifts, and zero lost successes in both control categories. This measures an induced computation under intervention. The independent test uses normal generation.
+
+| File | Split | Passed |
+|---|---|---|
+| dual | endings | no |
+| dual | structures | no |
+| swap | endings | no |
+| swap | structures | no |
+| self | endings | no |
+| self | structures | no |
+| mismatch | endings | no |
+| mismatch | structures | no |
+| solver | endings | no |
+| solver | structures | no |
+
+| File | Split | Exchange | Intervention | Exact /32 | Gains | Losses | Mean answer loss in nats |
+|---|---|---|---|---:|---:|---:|---:|
+| dual | endings | change | intact | 5 | 0 | 0 | 4.7913 |
+| dual | endings | change | projected | 6 | 1 | 0 | 4.7899 |
+| dual | endings | change | random | 6 | 1 | 0 | 4.8335 |
+| dual | endings | stable | intact | 1 | 0 | 0 | 8.8307 |
+| dual | endings | stable | projected | 1 | 0 | 0 | 8.8206 |
+| dual | endings | stable | random | 1 | 0 | 0 | 8.8291 |
+| dual | endings | equivalent | intact | 1 | 0 | 0 | 7.7493 |
+| dual | endings | equivalent | projected | 1 | 0 | 0 | 7.7891 |
+| dual | endings | equivalent | random | 1 | 0 | 0 | 7.7584 |
+| dual | structures | change | intact | 13 | 0 | 0 | 1.7373 |
+| dual | structures | change | projected | 13 | 0 | 0 | 1.7209 |
+| dual | structures | change | random | 14 | 1 | 0 | 1.7396 |
+| dual | structures | stable | intact | 0 | 0 | 0 | 5.8174 |
+| dual | structures | stable | projected | 0 | 0 | 0 | 5.8286 |
+| dual | structures | stable | random | 0 | 0 | 0 | 5.7808 |
+| dual | structures | equivalent | intact | 2 | 0 | 0 | 5.3169 |
+| dual | structures | equivalent | projected | 2 | 0 | 0 | 5.3215 |
+| dual | structures | equivalent | random | 2 | 0 | 0 | 5.3395 |
+| swap | endings | change | intact | 4 | 0 | 0 | 2.2061 |
+| swap | endings | change | projected | 4 | 0 | 0 | 2.2082 |
+| swap | endings | change | random | 4 | 0 | 0 | 2.2116 |
+| swap | endings | stable | intact | 16 | 0 | 0 | 1.4855 |
+| swap | endings | stable | projected | 15 | 0 | 1 | 1.4936 |
+| swap | endings | stable | random | 16 | 0 | 0 | 1.4894 |
+| swap | endings | equivalent | intact | 10 | 0 | 0 | 1.7885 |
+| swap | endings | equivalent | projected | 9 | 0 | 1 | 1.7941 |
+| swap | endings | equivalent | random | 10 | 0 | 0 | 1.7877 |
+| swap | structures | change | intact | 1 | 0 | 0 | 2.0276 |
+| swap | structures | change | projected | 1 | 0 | 0 | 2.0346 |
+| swap | structures | change | random | 1 | 0 | 0 | 2.0336 |
+| swap | structures | stable | intact | 19 | 0 | 0 | 1.3538 |
+| swap | structures | stable | projected | 19 | 0 | 0 | 1.3589 |
+| swap | structures | stable | random | 19 | 0 | 0 | 1.3592 |
+| swap | structures | equivalent | intact | 12 | 0 | 0 | 1.5371 |
+| swap | structures | equivalent | projected | 11 | 0 | 1 | 1.5447 |
+| swap | structures | equivalent | random | 12 | 0 | 0 | 1.5437 |
+| self | endings | change | intact | 5 | 0 | 0 | 3.3832 |
+| self | endings | change | projected | 5 | 0 | 0 | 3.3846 |
+| self | endings | change | random | 5 | 0 | 0 | 3.3835 |
+| self | endings | stable | intact | 14 | 0 | 0 | 2.6813 |
+| self | endings | stable | projected | 14 | 0 | 0 | 2.6643 |
+| self | endings | stable | random | 14 | 0 | 0 | 2.6732 |
+| self | endings | equivalent | intact | 14 | 0 | 0 | 1.8762 |
+| self | endings | equivalent | projected | 14 | 0 | 0 | 1.8740 |
+| self | endings | equivalent | random | 14 | 0 | 0 | 1.8729 |
+| self | structures | change | intact | 3 | 0 | 0 | 3.7260 |
+| self | structures | change | projected | 3 | 0 | 0 | 3.7202 |
+| self | structures | change | random | 3 | 0 | 0 | 3.7373 |
+| self | structures | stable | intact | 28 | 0 | 0 | 0.7154 |
+| self | structures | stable | projected | 28 | 0 | 0 | 0.7160 |
+| self | structures | stable | random | 28 | 0 | 0 | 0.7074 |
+| self | structures | equivalent | intact | 24 | 0 | 0 | 0.9535 |
+| self | structures | equivalent | projected | 24 | 0 | 0 | 0.9507 |
+| self | structures | equivalent | random | 24 | 0 | 0 | 0.9487 |
+| mismatch | endings | change | intact | 4 | 0 | 0 | 2.2362 |
+| mismatch | endings | change | projected | 4 | 0 | 0 | 2.2377 |
+| mismatch | endings | change | random | 4 | 0 | 0 | 2.2420 |
+| mismatch | endings | stable | intact | 16 | 0 | 0 | 1.5033 |
+| mismatch | endings | stable | projected | 15 | 0 | 1 | 1.5015 |
+| mismatch | endings | stable | random | 16 | 0 | 0 | 1.5059 |
+| mismatch | endings | equivalent | intact | 10 | 0 | 0 | 1.8070 |
+| mismatch | endings | equivalent | projected | 9 | 0 | 1 | 1.8077 |
+| mismatch | endings | equivalent | random | 10 | 1 | 1 | 1.8082 |
+| mismatch | structures | change | intact | 1 | 0 | 0 | 2.0791 |
+| mismatch | structures | change | projected | 1 | 0 | 0 | 2.0875 |
+| mismatch | structures | change | random | 1 | 0 | 0 | 2.0813 |
+| mismatch | structures | stable | intact | 19 | 0 | 0 | 1.3137 |
+| mismatch | structures | stable | projected | 19 | 0 | 0 | 1.3136 |
+| mismatch | structures | stable | random | 19 | 0 | 0 | 1.3101 |
+| mismatch | structures | equivalent | intact | 12 | 0 | 0 | 1.4953 |
+| mismatch | structures | equivalent | projected | 12 | 1 | 1 | 1.4971 |
+| mismatch | structures | equivalent | random | 12 | 0 | 0 | 1.4891 |
+| solver | endings | change | intact | 5 | 0 | 0 | 2.2420 |
+| solver | endings | change | projected | 5 | 0 | 0 | 2.2385 |
+| solver | endings | change | random | 5 | 0 | 0 | 2.2452 |
+| solver | endings | stable | intact | 12 | 0 | 0 | 1.3872 |
+| solver | endings | stable | projected | 14 | 2 | 0 | 1.3894 |
+| solver | endings | stable | random | 13 | 1 | 0 | 1.3785 |
+| solver | endings | equivalent | intact | 10 | 0 | 0 | 1.8019 |
+| solver | endings | equivalent | projected | 10 | 0 | 0 | 1.8152 |
+| solver | endings | equivalent | random | 10 | 0 | 0 | 1.8024 |
+| solver | structures | change | intact | 2 | 0 | 0 | 1.8100 |
+| solver | structures | change | projected | 2 | 0 | 0 | 1.8131 |
+| solver | structures | change | random | 2 | 0 | 0 | 1.8157 |
+| solver | structures | stable | intact | 23 | 0 | 0 | 1.0961 |
+| solver | structures | stable | projected | 24 | 1 | 0 | 1.1069 |
+| solver | structures | stable | random | 23 | 0 | 0 | 1.0991 |
+| solver | structures | equivalent | intact | 20 | 0 | 0 | 1.2011 |
+| solver | structures | equivalent | projected | 21 | 1 | 0 | 1.2009 |
+| solver | structures | equivalent | random | 20 | 0 | 0 | 1.1961 |
+
+### Does moving a longer span recover the deduction?
+
+The [follow-up](ACTIVATIONS.md#is-the-two-clue-state-spread-over-several-positions) compares the learned directions with replacing the whole state at the end of clue two (mark) or the last 24 states up to that point (window). Random shifts match the length at each position. Actual prompt gives the model the complete recombined input. All conditions close the work field immediately and score the target on correct token histories. Each type has 32 directed exchanges from eight groups, with repeated targets. A window can carry the actual words of a clue.
+
+The span comparison is pending.
 
 ### Does an edit learned on other instructions transfer to reasoning?
 

@@ -10708,6 +10708,27 @@ The [new count test](reports/cognition.md#does-changing-one-rule-token-change-th
 
 Logic and riddles account for 24 of the 30 teacher pairs Dual missed. Dual retained one of 15 logic pairs and four of 14 riddles. The edited file kept zero and three. To test whether the student can reuse part of a deduction, we have [separated familiar openings from new structures](reports/cognition.md#can-the-student-reuse-a-partial-deduction). Changing only the ending leaves the same correct answer in 39 of 48 questions. We will score new structures separately and require the saved student to answer without any intervention.
 
+### Can the student carry a deduction into a different ending?
+
+**The teacher solved all eight new groups.** Each group contains six questions. Changing a name in the first two clues reverses the answer for one ending and preserves it for another. A third opening uses different wording with the same counts. Solving a whole group requires recognizing when the same change matters and when it does not.
+
+The 120B teacher solved 218 of 224 questions. All six misses exhausted the 768-token budget. Four were among the 96 fitting questions and two were among the 48 questions with familiar openings and new endings. That leaves 92 verified training answers. All 48 questions with new structures and all 32 negation controls were correct. Generation took 1,226 seconds for 142,410 tokens across ten batches.
+
+During training we transfer eight coordinates of the student's internal state at the end of the second clue. The source problem has a different ending, so copying its final answer would be wrong. We compare this with leaving the state alone, supplying a mismatched source, and supplying the four extra fitting answers from an independent solver. The [intervention and independent generation tests](reports/cognition.md#can-the-student-reuse-a-partial-deduction) score different claims. Only the saved student's unassisted answers count toward conservation.
+
+**Moving the learned coordinates recovered zero additional changed answers.** Each cell below counts exact target answers in 32 exchanges from eight groups. For this diagnostic we closed the work field immediately and scored every answer token with the correct preceding tokens supplied. The actual transfer dropped three successes across the unchanged and equivalent controls. None of the five files passed the causal test.
+
+| Test on the student trained to exchange states | Untouched | Learned transfer | Random shift |
+|---|---:|---:|---:|
+| New endings, should change | 4 | 4 | 4 |
+| New endings, should stay | 16 | 15 | 16 |
+| New endings, equivalent clues | 10 | 9 | 10 |
+| New structures, should change | 1 | 1 | 1 |
+| New structures, should stay | 19 | 19 | 19 |
+| New structures, equivalent clues | 12 | 11 | 12 |
+
+We do not yet know whether the eight directions missed the relevant information, the punctuation mark was the wrong place to look, or the answer needed more computation. The [next comparison](reports/cognition.md#does-moving-a-longer-span-recover-the-deduction) checks the complete state at that mark, the last 24 positions through that mark and the correct recombined prompt. All 192 exchanges recreate the intended question exactly when joined at the input. The short answer test and autonomous generation can disagree.
+
 ### Did any execution find the missing answer?
 
 **Most of the teacher's missing successes were out of reach even with the answer key.** The [selection check](reports/cognition.md#can-selecting-among-three-executions-close-the-reasoning-gap) reuses three development runs per file. The teacher solved 80 unaided pairs. For each student, Vote takes the most frequent answer to each question and uses the separate-prompt runner in a tie. The last two columns allow an impossible advantage at deployment because they consult the correct answer.

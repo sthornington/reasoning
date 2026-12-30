@@ -518,6 +518,7 @@ def sequence_jobs():
                             import dense_partial
                             import dense_partial_fit
                             import dense_partial_probe
+                            import dense_partial_span
                             import dense_partial_trial
                             import dense_path_metrics
                             import dense_polarity_trial
@@ -875,6 +876,7 @@ def sequence_jobs():
                                     factors = list(dense_head_factor.jobs())
                                     yield factors[0]
                                     yield from computations[:2]
+                                    yield dense_partial_span.job()
                                     attention_trials = list(dense_head_trial.jobs())
                                     yield attention_trials[0]
                                     yield from factors[1:]

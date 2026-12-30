@@ -18,6 +18,7 @@ import dense_offset_trial as t
 import dense_offset_year as season
 import dense_parallel_report as parallel
 import dense_partial_report as partial
+import dense_partial_span_report as span
 import dense_path_vote as path_vote
 import dense_quiet_report as quiet
 import dense_request_order_report as request_order
@@ -634,6 +635,7 @@ def report(teachers):
         *fresh.report(),
         *system_state.report(),
         *partial.report(),
+        *span.report(),
         *value.report(),
         *heads.report(),
         *token_choice.report(),
