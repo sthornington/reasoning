@@ -10032,6 +10032,23 @@ The single intervention beat or tied disabling all three early repairs on both t
 
 The original repair only learned from the last token, even though the same weights run at earlier positions. [Refitting with five earlier positions](reports/cognition.md#did-fitting-earlier-tokens-change-the-repair) reduced the isolated block 2 error at the first token by more than 99% on both layouts. It slightly increased the error at the last token. The [position intervention](ACTIVATIONS.md#does-the-block-2-error-reach-attention-through-earlier-tokens) tests which part matters to the next attention step.
 
+### How much of the error came from the first token?
+
+**Changing only the first token after block 2 reproduced most of the effect of disabling that repair.** We measured the residual with the repair switched off and transplanted selected positions into a run with the repair active. The [full comparison](reports/cognition.md#which-positions-changed-the-next-attention-step) includes the original 256 histories and 224 reasoning prompts outside fitting and discovery. On those 224 prompts we measured how much of the squared gap to the disabled version disappeared at the next attention step.
+
+| Positions replaced | Local | Conditional |
+|---|---:|---:|
+| First token alone | 86.38% | 87.21% |
+| Interior tokens together | 9.92% | 9.01% |
+| All preceding tokens | 87.19% | 87.78% |
+| Last token alone | 21.11% | 12.66% |
+
+Each row is a separate intervention. The percentages do not add. Replacing every position reproduced the disabled model exactly. Reopening the original model restored every trace.
+
+The first token alone brought final error against the wider parent down from 1.035 to 0.264 and from 0.980 to 0.290. **The error on differences within pairs got worse** on these same prompts, from 1.630 to 1.811 and from 1.702 to 1.727. An activation shared by every question can dominate the level measurement while telling us little about how well the student distinguishes two questions. These percentages measure an internal change. They give no direct estimate of the fraction of reasoning ability recovered.
+
+**We can isolate this response with a small weight edit.** All 768 calibration histories started with the same token. We measured the inputs to the repair in the two smaller models, used 512 histories to find the initial direction and reserved 256 for the check. [One subtraction from the input weights](reports/cognition.md#can-the-weights-distinguish-the-first-token) almost completely canceled the repair at that first token. Protecting later positions during the fit reduced the squared disturbance there by factors of 75 and 53 compared with directly subtracting the initial direction. A random edit of the same norm left the initial response nearly unchanged. The files are the same size. These measurements hold the inputs to the repair fixed.
+
 ### Could the teacher-guided logic edit move the answers far enough?
 
 **Only two of 48 missed changing pairs were within reach of the measured score movement.** We used 12 four-question groups the 120B teacher solved completely to identify 128 channels in layer 23. The same letter change matters under one rule and leaves the holder unchanged under another. This test requires an immediate letter and a stop from the student. The teacher had time to deliberate.

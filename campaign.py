@@ -466,6 +466,9 @@ def sequence_jobs():
                             import dense_five_trial
                             import dense_flow
                             import dense_holdout
+                            import dense_initial_capture
+                            import dense_initial_fit
+                            import dense_initial_metrics
                             import dense_interior
                             import dense_interior_direct
                             import dense_interior_fit
@@ -618,12 +621,18 @@ def sequence_jobs():
                             yield from early_repairs[20:]
                             yield from position_probes[2:]
                             yield dense_position_metrics.job("patch")
+                            yield from dense_initial_capture.jobs()
+                            yield dense_initial_fit.job()
                             yield from dense_position_trial.jobs("residual")
                             yield dense_position_metrics.job("refit")
                             yield from dense_position_trial.jobs("tools")
+                            yield from dense_position_trial.jobs("residual", first=True)
+                            yield dense_initial_metrics.job()
+                            yield from dense_position_trial.jobs("tools", first=True)
                             yield from dense_additive_transfer.jobs()
                             yield from dense_recover_trial.jobs("reason")
                             yield from dense_position_trial.jobs("reason")
+                            yield from dense_position_trial.jobs("reason", first=True)
                             yield dense_reply_audit.job(dense_thought_free.WIDE)
                             yield from answer_conditions[2:]
                             yield from separate[:4]

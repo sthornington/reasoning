@@ -2,6 +2,7 @@
 
 from statistics import mean
 
+import dense_initial_metrics as i
 import dense_position_metrics as m
 import dense_recover_report as prior
 from followups import row
@@ -75,12 +76,63 @@ def residual(stage):
     return [*intro, *rows, "", note, ""]
 
 
-def evaluated(mode):
+def initial_check():
+    g = t.initial
+    data = g.files()["checks"]
+    rows = []
     for k in e.LAYOUTS:
-        for arm in t.ARMS:
-            if not t.marker(k, arm, mode).is_file():
-                return
-            yield k, arm
+        for arm in g.ARMS:
+            rows.append(row(k, arm, *(f"{x:.6g}" for x in data[g.key(k, arm)])))
+    spill = all(
+        data[g.key(k, g.PROTECT)][1] < data[g.key(k, g.PLAIN)][1] for k in e.LAYOUTS
+    )
+    result = "passed" if spill else "failed"
+    return [
+        "### Can the weights distinguish the first token?",
+        "",
+        "All histories start with the same token. We measured each compact model’s block 2 activations while running with the original repair. A [rank-one update](ACTIVATIONS.md#can-a-single-direction-reproduce-the-first-token-intervention) subtracts the response to the mean initial activation from 28 input rows. Plain uses the initial direction. Protected first projects that vector away from 2,560 later training activations. Sham uses the same output direction and a seeded random input direction orthogonal to the initial activation, matched in norm. The four search rows and every other weight were checked after reloading.",
+        "",
+        "The 512 fitting histories are separate from the 256 checks. Initial is the fraction of squared repair output left on the first token. Later is the squared change relative to original repair energy at five sampled later positions. Final counts only the last position. These estimates hold the compact model’s measured inputs fixed. Edit gives the change in input row norm as the Frobenius norm of the difference divided by the original norm.",
+        "",
+        "| Layout | Edit type | Initial | Later | Final | Edit |",
+        "|---|---|" + "---:|" * 4,
+        *rows,
+        "",
+        f"The prediction that protection would reduce the later changes relative to Plain in both layouts {result}.",
+        "",
+    ]
+
+
+def initial_transfer():
+    data = i.checked()
+    verdict = "passed" if i.transfers(data) else "failed"
+    rows = []
+    for k in e.LAYOUTS:
+        for arm in t.INITIAL:
+            for group in m.SETS:
+                a, *vals = data[k][arm][group]
+                rows.append(row(k, arm, group, f"{a:.2%}", *(f"{x:.5f}" for x in vals)))
+    return [
+        "### Did the saved edit reproduce the first-token effect?",
+        "",
+        "Agreement measures how much of the squared distance from the original fit to the first-token intervention disappears after the next attention step. The reference here is the experiment that patched only the first position. Attention and the two final errors still compare the independent file with the wider parent. Restore reopens the original deployment.",
+        "",
+        "| Layout | Edit | Set | Agreement | Attention | Final levels | Final changes |",
+        "|---|---|---|" + "---:|" * 4,
+        *rows,
+        "",
+        f"The test requiring at least 75% agreement and a win over Sham on both layouts and both sets {verdict}. Restoring the original weights reproduced all recorded traces.",
+        "",
+    ]
+
+
+def evaluated(mode):
+    for arms in (t.ARMS, t.INITIAL):
+        for k in e.LAYOUTS:
+            for arm in arms:
+                if not t.marker(k, arm, mode).is_file():
+                    return
+                yield k, arm
 
 
 def tools(teachers):
@@ -135,7 +187,7 @@ def tools(teachers):
         *costs,
         "",
     ]
-    if len(solved) == len(e.LAYOUTS) * len(t.ARMS):
+    if len(solved) >= len(e.LAYOUTS) * len(t.ARMS):
         ok = m.improves(m.checked(m.REFIT)) and all(
             solved[k, f.ALL] > solved[k, other]
             for k in e.LAYOUTS
@@ -148,6 +200,19 @@ def tools(teachers):
                 "",
             ]
         )
+    if (e.LAYOUTS[-1], t.RESTORE) in solved:
+        for arm, label in (
+            (t.initial.SHAM, "the matched control"),
+            (n.OFF, "disabling the entire block 2 repair"),
+        ):
+            win = all(solved[k, t.initial.PROTECT] > solved[k, arm] for k in e.LAYOUTS)
+            result = "passed" if win else "failed"
+            lines.extend(
+                [
+                    f"The prediction that Protected would complete more searches than {label} in both layouts {result}.",
+                    "",
+                ]
+            )
     return lines
 
 
@@ -191,10 +256,14 @@ def report(teachers):
     if not f.DONE.exists():
         return []
     lines = local()
-    for stage in m.STAGES:
-        if not m.file(stage).exists():
-            return lines
-        lines.extend(residual(stage))
+    if m.file(m.PROBE).exists():
+        lines.extend(residual(m.PROBE))
+    if t.initial.DONE.exists():
+        lines.extend(initial_check())
+    if m.file(m.REFIT).exists():
+        lines.extend(residual(m.REFIT))
+    if i.DONE.exists():
+        lines.extend(initial_transfer())
     if any(evaluated(v.TOOLS)):
         lines.extend(tools(teachers))
     if any(evaluated(v.THINK)):

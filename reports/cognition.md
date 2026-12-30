@@ -38212,6 +38212,66 @@ These are squared reconstruction errors on 256 check histories with original inp
 | conditional-fit | context | 0.038875 | 0.000359 | 0.179776 | 0.043762 | 0.029896 | 0.162595 |
 | conditional-fit | zero | 0.037719 | 0.001255 | 0.194016 | 0.044613 | 0.053400 | 0.174221 |
 
+### Which positions changed the next attention step?
+
+The donor runs the compact model with the block 2 repair off. The recipient runs the fully fitted compact model. We [replace the residual after block 2](ACTIVATIONS.md#does-the-block-2-error-reach-attention-through-earlier-tokens) at selected positions only. Preceding includes the first token and all interior tokens. Replacing every position reproduced the entire donor trace. Reopening without intervention reproduced the fitted trace.
+
+Recovery measures how much of the squared distance to the donor disappears at the last position immediately after the next attention step. It can be negative. Attention and both final errors use the wider parent as their reference. Check covers the 256 discovery histories. Reasoning covers 224 prompts outside fitting and discovery. Final errors average separate ratios for each history type or each skill in each draw. Changes compare matched differences within each group.
+
+| Layout | Replacement | Set | Recovery | Attention | Final levels | Final changes |
+|---|---|---|---:|---:|---:|---:|
+| local-fit | donor | check | 100.00% | 0.04765 | 0.27658 | 1.06313 |
+| local-fit | donor | reasoning | 100.00% | 0.03545 | 0.26691 | 1.84898 |
+| local-fit | fitted | check | 0.00% | 0.15610 | 0.94355 | 1.21356 |
+| local-fit | fitted | reasoning | 0.00% | 0.09378 | 1.03506 | 1.63030 |
+| local-fit | first | check | 88.76% | 0.02984 | 0.27765 | 1.08930 |
+| local-fit | first | reasoning | 86.38% | 0.02106 | 0.26360 | 1.81087 |
+| local-fit | interior | check | 9.40% | 0.14718 | 0.94453 | 1.22020 |
+| local-fit | interior | reasoning | 9.92% | 0.08785 | 1.02114 | 1.61300 |
+| local-fit | preceding | check | 90.02% | 0.03134 | 0.27660 | 1.06661 |
+| local-fit | preceding | reasoning | 87.19% | 0.02215 | 0.26461 | 1.82280 |
+| local-fit | last | check | 13.65% | 0.16711 | 0.94495 | 1.21983 |
+| local-fit | last | reasoning | 21.11% | 0.10028 | 1.03995 | 1.61311 |
+| local-fit | all | check | 100.00% | 0.04765 | 0.27658 | 1.06313 |
+| local-fit | all | reasoning | 100.00% | 0.03545 | 0.26691 | 1.84898 |
+| local-fit | reopen | check | 0.00% | 0.15610 | 0.94355 | 1.21356 |
+| local-fit | reopen | reasoning | 0.00% | 0.09378 | 1.03506 | 1.63030 |
+| conditional-fit | donor | check | 100.00% | 0.05093 | 0.27709 | 1.08010 |
+| conditional-fit | donor | reasoning | 100.00% | 0.03171 | 0.29182 | 1.76205 |
+| conditional-fit | fitted | check | 0.00% | 0.17088 | 0.85805 | 1.22618 |
+| conditional-fit | fitted | reasoning | 0.00% | 0.09869 | 0.97996 | 1.70193 |
+| conditional-fit | first | check | 88.25% | 0.02947 | 0.27790 | 1.05407 |
+| conditional-fit | first | reasoning | 87.21% | 0.01935 | 0.28972 | 1.72699 |
+| conditional-fit | interior | check | 9.42% | 0.16031 | 0.84534 | 1.23070 |
+| conditional-fit | interior | reasoning | 9.01% | 0.09292 | 0.95536 | 1.66813 |
+| conditional-fit | preceding | check | 89.33% | 0.03092 | 0.27815 | 1.08694 |
+| conditional-fit | preceding | reasoning | 87.78% | 0.02040 | 0.29045 | 1.74480 |
+| conditional-fit | last | check | 11.26% | 0.19009 | 0.85967 | 1.22341 |
+| conditional-fit | last | reasoning | 12.66% | 0.10969 | 0.98792 | 1.67893 |
+| conditional-fit | all | check | 100.00% | 0.05093 | 0.27709 | 1.08010 |
+| conditional-fit | all | reasoning | 100.00% | 0.03171 | 0.29182 | 1.76205 |
+| conditional-fit | reopen | check | 0.00% | 0.17088 | 0.85805 | 1.22618 |
+| conditional-fit | reopen | reasoning | 0.00% | 0.09869 | 0.97996 | 1.70193 |
+
+The prediction that preceding positions would recover at least 75% and beat the final position alone in all four comparisons passed. This diagnostic supplies hidden states from a second run.
+
+### Can the weights distinguish the first token?
+
+All histories start with the same token. We measured each compact model’s block 2 activations while running with the original repair. A [rank-one update](ACTIVATIONS.md#can-a-single-direction-reproduce-the-first-token-intervention) subtracts the response to the mean initial activation from 28 input rows. Plain uses the initial direction. Protected first projects that vector away from 2,560 later training activations. Sham uses the same output direction and a seeded random input direction orthogonal to the initial activation, matched in norm. The four search rows and every other weight were checked after reloading.
+
+The 512 fitting histories are separate from the 256 checks. Initial is the fraction of squared repair output left on the first token. Later is the squared change relative to original repair energy at five sampled later positions. Final counts only the last position. These estimates hold the compact model’s measured inputs fixed. Edit gives the change in input row norm as the Frobenius norm of the difference divided by the original norm.
+
+| Layout | Edit type | Initial | Later | Final | Edit |
+|---|---|---:|---:|---:|---:|
+| local-fit | protected | 1.13569e-09 | 9.81724e-05 | 2.85612e-05 | 0.246539 |
+| local-fit | plain | 9.42368e-11 | 0.0073549 | 0.00193104 | 0.0983565 |
+| local-fit | sham | 1.00019 | 0.000118416 | 2.7106e-05 | 0.246536 |
+| conditional-fit | protected | 1.99248e-09 | 9.99149e-05 | 1.75365e-05 | 0.247423 |
+| conditional-fit | plain | 1.58477e-10 | 0.00530806 | 0.00126151 | 0.0972992 |
+| conditional-fit | sham | 0.999578 | 0.000107056 | 1.93826e-05 | 0.24742 |
+
+The prediction that protection would reduce the later changes relative to Plain in both layouts passed.
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

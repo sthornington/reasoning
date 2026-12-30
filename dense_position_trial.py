@@ -5,6 +5,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import dense_initial_fit as initial
 import dense_position_fit as f
 from binding_portable import checksum
 from skills_probe import digest
@@ -14,10 +15,13 @@ n, p, c, e, v = f.n, f.p, f.c, f.e, f.n.v
 ROOT = f.ROOT / "trial"
 ARMS = (*f.ARMS, n.OFF, n.RESET)
 MODES = (v.TRACE, v.TOOLS, v.THINK)
+RESTORE = "restore"
+INITIAL = (*initial.ARMS, RESTORE)
+CONTROLS = {n.OFF: n.OFF, n.RESET: n.RESET, RESTORE: n.RESET}
 
 
 def arm_name(k, arm):
-    if k not in e.LAYOUTS or arm not in ARMS:
+    if k not in e.LAYOUTS or arm not in (*ARMS, *INITIAL):
         raise ValueError("Invalid transfer")
     return k + "/" + arm
 
@@ -30,26 +34,29 @@ def marker(k, arm, mode):
 
 def path(k, arm):
     arm_name(k, arm)
-    if arm in (n.OFF, n.RESET):
-        return n.paths(k, arm)[1]
+    if arm in CONTROLS:
+        return n.paths(k, CONTROLS[arm])[1]
+    if arm in INITIAL:
+        return initial.path(k, arm)
     return f.path(k, arm)
 
 
 def config(key, mode, inputs=None):
     k, arm = key.split("/")
     arm_name(k, arm)
+    updater = initial if arm in INITIAL else f
     identity = (
-        n.identity(k, arm)[1]
-        if arm in (n.OFF, n.RESET)
-        else f.files()["weights"][f.key(k, arm)]
+        n.identity(k, CONTROLS[arm])[1]
+        if arm in CONTROLS
+        else updater.files()["weights"][updater.key(k, arm)]
     )
     return {
         **v.config(k, mode, inputs),
         "driver": checksum(Path(__file__)),
-        "role": "context-" + k + "-" + arm,
+        "role": ("initial-" if arm in INITIAL else "context-") + k + "-" + arm,
         "adapter": identity,
         "sample": read(n.SEAL)["digest"],
-        "updater": read(f.DONE)["digest"],
+        "updater": read(updater.DONE)["digest"],
     }
 
 
@@ -63,8 +70,8 @@ def checked(key, mode, file=None, inputs=None):
         if raw.stat().st_size != n.N * n.STRIDE or checksum(raw) != data["states"]:
             raise ValueError("Changed trace")
         if (
-            arm in (n.OFF, n.RESET)
-            and data["states"] != read(n.marker(k, arm))["data"]["states"]
+            arm in CONTROLS
+            and data["states"] != read(n.marker(k, CONTROLS[arm]))["data"]["states"]
         ):
             raise ValueError("Failed restoration")
         return data
@@ -80,7 +87,7 @@ def checked(key, mode, file=None, inputs=None):
         raise ValueError("Changed model between phases")
     if mode == v.TOOLS:
         result = v.t.groups(doc, cfg)
-        if arm == n.RESET and v.t.replay(doc, "direct") != v.t.replay(
+        if arm in (n.RESET, RESTORE) and v.t.replay(doc, "direct") != v.t.replay(
             read(v.marker(k, mode)), "direct"
         ):
             raise ValueError("Changed actions")
@@ -99,7 +106,7 @@ def checked(key, mode, file=None, inputs=None):
     _, pairs, groups = v.h.live.check_panel(doc, cfg, qs, games)
     if len(groups) != 7 or any(len(s) != 16 for s in groups.values()):
         raise ValueError("Unmatched reasoning draws")
-    if arm == n.RESET and v.t.replay(doc, "reserve") != v.t.replay(
+    if arm in (n.RESET, RESTORE) and v.t.replay(doc, "reserve") != v.t.replay(
         read(v.marker(k, mode)), "reserve"
     ):
         raise ValueError("Changed play or reasoning")
@@ -147,10 +154,10 @@ def measure(k, arm, dest):
     tmp.replace(raw)
     full = n.marker(k, n.ON).with_suffix(".bin")
     n.checked(k, n.ON)
-    if arm in (n.OFF, n.RESET):
-        n.checked(k, arm)
+    if arm in CONTROLS:
+        n.checked(k, CONTROLS[arm])
     else:
-        size = n.ROW * (n.SITE if arm == f.SITE else 1)
+        size = n.ROW * (n.SITE if arm == f.SITE or arm in INITIAL else 1)
         with full.open("rb") as parent, raw.open("rb") as trial:
             for j in range(n.N):
                 for fp in (parent, trial):
@@ -196,24 +203,25 @@ def run(k, arm, mode):
     )
 
 
-def jobs(mode):
+def jobs(mode, *, first=False):
     from campaign import Work
 
+    reset = RESTORE if first else n.RESET
     prev = {
         v.TRACE: n.marker(e.LAYOUTS[-1], n.RESET),
-        v.TOOLS: marker(e.LAYOUTS[-1], n.RESET, v.TRACE),
-        v.THINK: marker(e.LAYOUTS[-1], n.RESET, v.TOOLS),
+        v.TOOLS: marker(e.LAYOUTS[-1], reset, v.TRACE),
+        v.THINK: marker(e.LAYOUTS[-1], reset, v.TOOLS),
     }[mode]
     for k in e.LAYOUTS:
-        for arm in ARMS:
+        for arm in INITIAL if first else ARMS:
             dest = marker(k, arm, mode)
-            deps = [prev, f.DONE]
+            deps = [prev, initial.DONE if first else f.DONE]
             if mode == v.TOOLS:
                 deps.append(e.tool_marker(k, "reopen"))
             elif mode == v.THINK:
                 deps.append(v.marker(p.RESET, mode))
             yield Work(
-                "across-" + mode + "-" + k + "-" + arm,
+                ("initial-" if first else "across-") + mode + "-" + k + "-" + arm,
                 dest,
                 (*c.d.job().command[:-2], "dense_position_trial.py", k, arm, mode),
                 tuple(deps),
