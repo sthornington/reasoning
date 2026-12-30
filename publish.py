@@ -675,6 +675,9 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="inquiry.html#did-the-edited-model-complete-searches-independently">Searches with opposite questions →</a> &nbsp;
+<a href="inquiry.html#did-the-static-edit-help-the-model-reason-on-its-own">Unaided reasoning after the edit →</a> &nbsp;
+<a href="inquiry.html#did-the-last-layer-still-distinguish-opposite-questions">The final layer and verdicts →</a> &nbsp;
 <a href="inquiry.html#can-the-surviving-channels-replace-what-we-remove">A physical reduction to 1.27 GB →</a> &nbsp;
 <a href="inquiry.html#what-if-we-keep-the-original-preference-and-add-only-the-teacher-signal">Keeping the original preference →</a> &nbsp;
 <a href="inquiry.html#how-much-of-the-change-followed-the-question-alone">Question wording and document matching →</a> &nbsp;

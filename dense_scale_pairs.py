@@ -1,0 +1,153 @@
+"""Reconcile opposite questions with every independent tool trajectory."""
+
+from collections import Counter
+
+import dense_route_audit as audit
+import dense_sensitivity_trial as adapted
+from followups import row
+from width_study import read
+
+g = audit.g
+TESTS = {"search": ("Search", 96), "reading": ("Read", 24)}
+OUTCOMES = ("both", "yes", "no", "reversed", "one", "neither")
+
+
+def keys(task, catalog):
+    name, n = TESTS[task]
+    sides = {}
+    for suffix, panel in (("A", g.t.task), ("B", g)):
+        for q in panel.panel():
+            if (task == "reading") != (q["need"] == "read"):
+                continue
+            key = (name + " " + suffix, (q["name"], q["condition"]))
+            arm = q["above"]
+            if type(arm) is not bool or arm in sides.setdefault(key, {}):
+                raise ValueError("Missing or duplicate comparison")
+            sides[key][arm] = q
+    if len(sides) != n:
+        raise ValueError("Changed evidence panel")
+    for pair in sides.values():
+        a, b = pair[True], pair[False]
+        if (
+            {k: v for k, v in a.items() if k not in ("above", "q", "uid")}
+            != {k: v for k, v in b.items() if k not in ("above", "q", "uid")}
+            or a["q"] == b["q"]
+            or {g.e.target(q, catalog) for q in (a, b)} != {"YES", "NO"}
+        ):
+            raise ValueError("Unmatched evidence or verdicts")
+    return sides
+
+
+def item(pair, above):
+    source, key = pair
+    return (source, (*key, above))
+
+
+def paired(pairs, hits):
+    if not hits <= {item(p, direction) for p in pairs for direction in (True, False)}:
+        raise ValueError("Unexpected item")
+    return {p for p in pairs if item(p, True) in hits and item(p, False) in hits}
+
+
+def outcome(a, b):
+    """Use None when the required calls or cited observations failed."""
+    if a is None or b is None:
+        return "neither" if a is None and b is None else "one"
+    (x, u), (y, v) = a, b
+    if {u, v} != {"YES", "NO"} or {x, y} - {u, v}:
+        raise ValueError("Not opposite or not binary")
+    if x == y:
+        return x.lower()
+    return "both" if x == u else "reversed"
+
+
+def reconcile(file, catalog, panels, scores):
+    records = {}
+    data = read(file)["data"]
+    for part, label, bench in (("first", "A", g.t.task), ("second", "B", g)):
+        for q, rec in zip(bench.panel(), data[part]["rows"], strict=True):
+            task = "reading" if q["need"] == "read" else "search"
+            key = (TESTS[task][0] + " " + label, (q["name"], q["condition"]))
+            arm = q["above"]
+            uid = item(key, arm)
+            if uid in records or panels[task][key][arm] != q or rec["uid"] != q["uid"]:
+                raise ValueError("Changed question or order")
+            steps = rec["actions"]
+            reason = audit.card_failures.reason(q, steps, catalog)
+            if (reason == "pass") != (uid in scores[task]):
+                raise ValueError("Independent score did not replay")
+            records[uid] = (
+                (steps[-1][1].split()[0], g.e.target(q, catalog))
+                if reason in ("pass", "decision")
+                else None
+            )
+    result = {}
+    for task, pairs in panels.items():
+        outcomes = {
+            key: outcome(records[item(key, True)], records[item(key, False)])
+            for key in pairs
+        }
+        if {key for key, value in outcomes.items() if value == "both"} != paired(
+            pairs, scores[task]
+        ):
+            raise ValueError("Opposite decisions did not replay")
+        result[task] = Counter(outcomes.values())
+    return result
+
+
+def report(gold, wide, deployments):
+    cat = read(g.h.x.h.SNAPSHOT)
+    panels = {task: keys(task, cat) for task in TESTS}
+    rows, details = [], []
+
+    def add(layout, arm, results, path=None):
+        trace = reconcile(path, cat, panels, results) if path else None
+        for task, pairs in panels.items():
+            hits = results[task]
+            yes = paired(pairs, hits)
+            ref = paired(pairs, gold[task])
+            other = paired(pairs, wide[task])
+            rows.append(
+                row(
+                    layout,
+                    arm,
+                    task,
+                    len(hits),
+                    len(hits) - 2 * len(yes),
+                    len(yes),
+                    len(yes & ref),
+                    len(ref - yes),
+                    len(yes - ref),
+                    len(other - yes),
+                )
+            )
+            if trace:
+                stats = trace[task]
+                if sum(stats.values()) != len(pairs) or set(stats) - set(OUTCOMES):
+                    raise ValueError("Unclassified pairs")
+                details.append(
+                    row(layout, arm, task, *(stats[code] for code in OUTCOMES))
+                )
+
+    add("120B", "teacher", gold)
+    add("wider", "adapter", wide)
+    for layout, versions in deployments.items():
+        add(layout, "adapter", adapted.original(layout, adapted.v.TOOLS))
+        for arm, file, scores in versions:
+            add(layout, arm, scores, file)
+    return [
+        "### Did the verdict change when the question reversed?",
+        "",
+        "Each of 96 searches and 24 readings is asked twice with the same evidence. One question asks whether the value reaches a threshold and the other asks whether it falls below it. The two correct verdicts must differ. Hits counts individual correct replies. Single counts pairs with exactly one success. Both requires two successes. Kept, Missed and Extra compare complete pairs with the teacher. Wider missed counts the wider student's pairs lost. Adapter uses the earlier search weights on that layout.",
+        "",
+        "| Cut | File | Task | Hits | Single | Both | Kept | Missed | Extra | Wider missed |",
+        "|---|---|---|" + "---:|" * 7,
+        *rows,
+        "",
+        "We replayed each action against the required sources, lookup keys, card and measured value. For pairs with correct retrieval and citations on both questions, the first four columns separate two correct verdicts, a repeated yes, a repeated no and two wrong verdicts. The last two columns count pairs where only one or neither response reached a verdict with correct calls and citations. The six counts partition the panel. Repeating a verdict earns exactly one individual success in the first table.",
+        "",
+        "| Cut | File | Task | Both right | Both yes | Both no | Both wrong | One cited | Neither cited |",
+        "|---|---|---|" + "---:|" * 6,
+        *details,
+        "",
+    ]

@@ -39133,6 +39133,14 @@ Start with pairs solved by both the 120B teacher and the wider student without i
 | conditional | bare | riddle | 3 | 0 | 0 | 1 | 0 | 2 | 0/1 | 0/2 |
 | conditional | bare | rule | 3 | 0 | 0 | 1 | 0 | 2 | 0/2 | 0/1 |
 | conditional | bare | evidence | 13 | 0 | 0 | 7 | 5 | 1 | 0/5 | 0/8 |
+| conditional | own | unaided | 51 | 8 | 0 | 7 | 7 | 29 | 5/25 | 3/26 |
+| conditional | own | balance | 16 | 0 | 0 | 2 | 1 | 13 | 0/8 | 0/8 |
+| conditional | own | order | 13 | 1 | 0 | 4 | 1 | 7 | 0/6 | 1/7 |
+| conditional | own | grid | 16 | 5 | 0 | 0 | 5 | 6 | 4/8 | 1/8 |
+| conditional | own | logic | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| conditional | own | riddle | 3 | 0 | 0 | 0 | 0 | 3 | 0/1 | 0/2 |
+| conditional | own | rule | 3 | 2 | 0 | 1 | 0 | 0 | 1/2 | 1/1 |
+| conditional | own | evidence | 13 | 0 | 0 | 4 | 4 | 5 | 0/5 | 0/8 |
 | local | bare | unaided | 51 | 6 | 0 | 10 | 7 | 28 | 3/25 | 3/26 |
 | local | bare | balance | 16 | 0 | 0 | 0 | 1 | 15 | 0/8 | 0/8 |
 | local | bare | order | 13 | 0 | 0 | 8 | 2 | 3 | 0/6 | 0/7 |
@@ -39147,6 +39155,7 @@ Bare uses the compact base alone. All files here run independently with a limit 
 | Cut | File | Correct | Closed | Early | Limit | Correct at limit |
 |---|---|---:|---:|---:|---:|---:|
 | conditional | bare | 34 | 24 | 4 | 196 | 25 |
+| conditional | own | 36 | 100 | 0 | 124 | 11 |
 | local | bare | 40 | 43 | 4 | 177 | 26 |
 
 On games won by both references, classify the first failure by how many valid tests the model completed before losing. The final order uses the observations of both tests.
@@ -39154,6 +39163,7 @@ On games won by both references, classify the first failure by how many valid te
 | Cut | File | Shared | Kept | First test failed | Second test failed | Final order failed |
 |---|---|---:|---:|---:|---:|---:|
 | conditional | bare | 11 | 0 | 0 | 5 | 6 |
+| conditional | own | 11 | 1 | 0 | 3 | 7 |
 | local | bare | 11 | 0 | 0 | 11 | 0 |
 
 ### Can two cuts use the same scale changes?
@@ -39188,6 +39198,14 @@ Scores use withheld training examples with preceding tokens supplied. KL measure
 | local | own | puzzles | 345 | 0.20619 | 0.31136 | 315 | 302 |
 | local | own | arithmetic | 192 | 0.05872 | 0.12519 | 185 | 184 |
 | local | own | ordering | 64 | 0.21235 | 0.54717 | 51 | 51 |
+| local | moved | tools | 600 | 0.07122 | 0.08959 | 577 | 575 |
+| local | moved | puzzles | 345 | 0.30754 | 0.40431 | 289 | 286 |
+| local | moved | arithmetic | 192 | 0.06555 | 0.14142 | 185 | 184 |
+| local | moved | ordering | 64 | 0.22677 | 0.55442 | 54 | 54 |
+| local | cycled | tools | 600 | 0.91691 | 0.92532 | 513 | 515 |
+| local | cycled | puzzles | 345 | 3.53377 | 3.63255 | 165 | 172 |
+| local | cycled | arithmetic | 192 | 0.20711 | 0.32253 | 166 | 167 |
+| local | cycled | ordering | 64 | 0.28476 | 0.64430 | 52 | 52 |
 
 Each listed file reproduced its intervention on reloading. Changed counts modified scale fields. RMS measures the root mean square change in multiplier across all blocks, including those held fixed.
 
@@ -39196,6 +39214,9 @@ Each listed file reproduced its intervention on reloading. Changed counts modifi
 | conditional | own | 1,675,880 | 0.041072 | 2,631,564,288 | 1,258,392,480 |
 | conditional | moved | 1,676,047 | 0.040829 | 2,631,564,288 | 1,258,392,480 |
 | conditional | cycled | 1,676,104 | 0.040829 | 2,631,564,288 | 1,258,392,480 |
+| local | own | 1,676,047 | 0.040829 | 2,631,564,288 | 1,258,392,480 |
+| local | moved | 1,675,880 | 0.041072 | 2,631,564,288 | 1,258,392,480 |
+| local | cycled | 1,675,913 | 0.041072 | 2,631,564,288 | 1,258,392,480 |
 
 ### Did the sampled tokens include the answer change?
 
@@ -39218,6 +39239,19 @@ Each number from First through Nearby counts pairs with both target positions se
 
 Even spacing gives no direct loss or accuracy measurement at any distinguishing final answer token in the arithmetic, ordering and logic pairs. Other sampled positions may still teach the same skill indirectly. Neither the act of sampling a position nor a correct prediction on a supplied history establishes independent performance.
 
+### Can a final layer edit recover the change of verdict?
+
+The [last layer experiment](ACTIVATIONS.md#can-the-last-feed-forward-activations-restore-opposite-verdicts) fits only on 32 earlier batches. Directed targets opposite verdicts and removes their shared bias. Center only targets the bias. Rotate moves the same Directed adjustments to other groups in each row. Changed counts scale fields that differ from Own after rounding. RMS measures the fractional edit on the shared fields. Error is the largest relative discrepancy in reconstructing the projection before fitting. Reloading each file reproduced its probe results and removing the edits restored the original file's predictions.
+
+On six separate batches we supply the correct history. Each batch has three opposite verdict pairs and three command pairs. Ordered counts verdict pairs where the preference between the two possible tokens moved in the right direction. Both requires both correct tokens to win over the entire vocabulary. Stable requires both command tokens to win on the command pairs. Offset averages the absolute midpoint of the verdict logit differences. Contrast averages half the difference in the correct direction. Multiple pairs can share evidence within a batch. These are diagnostics only.
+
+| Cut | File | Changed | RMS | Error | Pairs | Ordered | Both | Stable | Offset | Contrast |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| conditional | own | 0 | 0.000000 | 1.26e-07 | 18 | 14 | 2 | 18 | 0.401 | 0.075 |
+| conditional | directed | 64,220 | 0.108377 | 1.26e-07 | 18 | 13 | 4 | 18 | 0.278 | 0.097 |
+| conditional | center | 63,098 | 0.057487 | 1.26e-07 | 18 | 11 | 1 | 18 | 0.168 | 0.047 |
+| conditional | rotate | 64,235 | 0.108377 | 1.26e-07 | 18 | 12 | 2 | 18 | 0.382 | 0.056 |
+
 ### Can the scale changes support tool use without an adapter?
 
 Each file has 2,631,564,288 parameters and occupies 1,258,392,480 bytes. No adapters are loaded in the compact models. Bare is the unedited cut. Reopen must reproduce it exactly. Own is the original evenly sampled edit. Decision and Nearby change sample placement. Repeat-even must reproduce Own exactly. Gained and Lost compare with Bare. Kept, Missed and Extra compare with the 120B teacher. Shared lost counts teacher successes Bare solved and this file missed.
@@ -39230,6 +39264,22 @@ Students have 24 tokens per action on 192 searches and 48 readings. The wider co
 | conditional | bare | reading | 1 | 0 | 0 | 48 | 1 | 47 | 0 | 0 | 41 | 41 |
 | conditional | own | search | 56 | 56 | 0 | 188 | 55 | 133 | 0 | 1 | 136 | 93 |
 | conditional | own | reading | 22 | 22 | 1 | 48 | 22 | 26 | 1 | 0 | 41 | 22 |
+| conditional | moved | search | 29 | 29 | 0 | 188 | 28 | 160 | 0 | 1 | 136 | 108 |
+| conditional | moved | reading | 1 | 1 | 1 | 48 | 1 | 47 | 1 | 0 | 41 | 40 |
+| conditional | cycled | search | 0 | 0 | 0 | 188 | 0 | 188 | 0 | 0 | 136 | 136 |
+| conditional | cycled | reading | 1 | 0 | 0 | 48 | 1 | 47 | 0 | 0 | 41 | 41 |
+| conditional | reopen | search | 0 | 0 | 0 | 188 | 0 | 188 | 0 | 0 | 136 | 136 |
+| conditional | reopen | reading | 1 | 0 | 0 | 48 | 1 | 47 | 0 | 0 | 41 | 41 |
+| local | bare | search | 2 | 0 | 0 | 188 | 2 | 186 | 0 | 0 | 136 | 134 |
+| local | bare | reading | 29 | 0 | 0 | 48 | 29 | 19 | 0 | 0 | 41 | 14 |
+| local | own | search | 46 | 46 | 2 | 188 | 45 | 143 | 2 | 1 | 136 | 96 |
+| local | own | reading | 3 | 2 | 28 | 48 | 3 | 45 | 28 | 0 | 41 | 38 |
+| local | moved | search | 45 | 43 | 0 | 188 | 44 | 144 | 0 | 1 | 136 | 103 |
+| local | moved | reading | 30 | 9 | 8 | 48 | 30 | 18 | 8 | 0 | 41 | 15 |
+| local | cycled | search | 6 | 4 | 0 | 188 | 6 | 182 | 0 | 0 | 136 | 130 |
+| local | cycled | reading | 24 | 0 | 5 | 48 | 24 | 24 | 5 | 0 | 41 | 18 |
+| local | reopen | search | 2 | 0 | 0 | 188 | 2 | 186 | 0 | 0 | 136 | 134 |
+| local | reopen | reading | 29 | 0 | 0 | 48 | 29 | 19 | 0 | 0 | 41 | 14 |
 
 Buffers are runtime allocations. Time sums generation calls on this panel.
 
@@ -39237,6 +39287,108 @@ Buffers are runtime allocations. Time sums generation calls on this panel.
 |---|---|---:|---:|
 | conditional | bare | 3,107.41 | 19.31 |
 | conditional | own | 3,107.41 | 20.33 |
+| conditional | moved | 3,107.41 | 13.65 |
+| conditional | cycled | 3,107.41 | 24.50 |
+| conditional | reopen | 3,107.41 | 19.44 |
+| local | bare | 3,107.41 | 11.06 |
+| local | own | 3,107.41 | 15.97 |
+| local | moved | 3,107.41 | 20.14 |
+| local | cycled | 3,107.41 | 13.03 |
+| local | reopen | 3,107.41 | 11.26 |
+
+### Did the verdict change when the question reversed?
+
+Each of 96 searches and 24 readings is asked twice with the same evidence. One question asks whether the value reaches a threshold and the other asks whether it falls below it. The two correct verdicts must differ. Hits counts individual correct replies. Single counts pairs with exactly one success. Both requires two successes. Kept, Missed and Extra compare complete pairs with the teacher. Wider missed counts the wider student's pairs lost. Adapter uses the earlier search weights on that layout.
+
+| Cut | File | Task | Hits | Single | Both | Kept | Missed | Extra | Wider missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B | teacher | search | 188 | 2 | 93 | 93 | 0 | 0 | 3 |
+| 120B | teacher | reading | 48 | 0 | 24 | 24 | 0 | 0 | 0 |
+| wider | adapter | search | 136 | 20 | 58 | 55 | 38 | 3 | 0 |
+| wider | adapter | reading | 41 | 5 | 18 | 18 | 6 | 0 | 0 |
+| conditional | adapter | search | 68 | 30 | 19 | 19 | 74 | 0 | 41 |
+| conditional | adapter | reading | 20 | 8 | 6 | 6 | 18 | 0 | 13 |
+| conditional | bare | search | 0 | 0 | 0 | 0 | 93 | 0 | 58 |
+| conditional | bare | reading | 1 | 1 | 0 | 0 | 24 | 0 | 18 |
+| conditional | own | search | 56 | 56 | 0 | 0 | 93 | 0 | 58 |
+| conditional | own | reading | 22 | 20 | 1 | 1 | 23 | 0 | 18 |
+| conditional | moved | search | 29 | 29 | 0 | 0 | 93 | 0 | 58 |
+| conditional | moved | reading | 1 | 1 | 0 | 0 | 24 | 0 | 18 |
+| conditional | cycled | search | 0 | 0 | 0 | 0 | 93 | 0 | 58 |
+| conditional | cycled | reading | 1 | 1 | 0 | 0 | 24 | 0 | 18 |
+| conditional | reopen | search | 0 | 0 | 0 | 0 | 93 | 0 | 58 |
+| conditional | reopen | reading | 1 | 1 | 0 | 0 | 24 | 0 | 18 |
+| local | adapter | search | 41 | 17 | 12 | 12 | 81 | 0 | 50 |
+| local | adapter | reading | 21 | 11 | 5 | 5 | 19 | 0 | 14 |
+| local | bare | search | 2 | 2 | 0 | 0 | 93 | 0 | 58 |
+| local | bare | reading | 29 | 13 | 8 | 8 | 16 | 0 | 12 |
+| local | own | search | 46 | 46 | 0 | 0 | 93 | 0 | 58 |
+| local | own | reading | 3 | 3 | 0 | 0 | 24 | 0 | 18 |
+| local | moved | search | 45 | 45 | 0 | 0 | 93 | 0 | 58 |
+| local | moved | reading | 30 | 14 | 8 | 8 | 16 | 0 | 13 |
+| local | cycled | search | 6 | 2 | 2 | 2 | 91 | 0 | 56 |
+| local | cycled | reading | 24 | 16 | 4 | 4 | 20 | 0 | 15 |
+| local | reopen | search | 2 | 2 | 0 | 0 | 93 | 0 | 58 |
+| local | reopen | reading | 29 | 13 | 8 | 8 | 16 | 0 | 12 |
+
+We replayed each action against the required sources, lookup keys, card and measured value. For pairs with correct retrieval and citations on both questions, the first four columns separate two correct verdicts, a repeated yes, a repeated no and two wrong verdicts. The last two columns count pairs where only one or neither response reached a verdict with correct calls and citations. The six counts partition the panel. Repeating a verdict earns exactly one individual success in the first table.
+
+| Cut | File | Task | Both right | Both yes | Both no | Both wrong | One cited | Neither cited |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| conditional | bare | search | 0 | 0 | 0 | 0 | 0 | 96 |
+| conditional | bare | reading | 0 | 0 | 0 | 0 | 1 | 23 |
+| conditional | own | search | 0 | 7 | 48 | 0 | 2 | 39 |
+| conditional | own | reading | 1 | 18 | 1 | 0 | 1 | 3 |
+| conditional | moved | search | 0 | 28 | 0 | 0 | 1 | 67 |
+| conditional | moved | reading | 0 | 0 | 0 | 0 | 1 | 23 |
+| conditional | cycled | search | 0 | 0 | 0 | 0 | 0 | 96 |
+| conditional | cycled | reading | 0 | 0 | 0 | 0 | 1 | 23 |
+| conditional | reopen | search | 0 | 0 | 0 | 0 | 0 | 96 |
+| conditional | reopen | reading | 0 | 0 | 0 | 0 | 1 | 23 |
+| local | bare | search | 0 | 0 | 0 | 0 | 3 | 93 |
+| local | bare | reading | 8 | 2 | 8 | 0 | 4 | 2 |
+| local | own | search | 0 | 43 | 0 | 0 | 3 | 50 |
+| local | own | reading | 0 | 3 | 0 | 0 | 0 | 21 |
+| local | moved | search | 0 | 1 | 40 | 0 | 6 | 49 |
+| local | moved | reading | 8 | 8 | 4 | 0 | 2 | 2 |
+| local | cycled | search | 2 | 1 | 0 | 0 | 1 | 92 |
+| local | cycled | reading | 4 | 2 | 7 | 0 | 8 | 3 |
+| local | reopen | search | 0 | 0 | 0 | 0 | 3 | 93 |
+| local | reopen | reading | 8 | 2 | 8 | 0 | 4 | 2 |
+
+### Can the scale changes restore independent calculation?
+
+Each file has 2,631,564,288 parameters and occupies 1,258,392,480 bytes. No adapters are loaded in the compact models. Bare is the unedited cut. Reopen must reproduce it exactly. Own is the original evenly sampled edit. Decision and Nearby change sample placement. Repeat-even must reproduce Own exactly. Gained and Lost compare with Bare. Kept, Missed and Extra compare with the 120B teacher. Shared lost counts teacher successes Bare solved and this file missed.
+
+Each model has 768 tokens per turn. Unaided covers 96 pairs over six skills. Evidence has 16 pairs. Games require two tests and a final answer in each of 24 games. The wider comparator has no adapter.
+
+| Cut | File | Test | Solved | Gained | Lost | Teacher | Kept | Missed | Shared lost | Extra | Wider | Missed wider |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| conditional | bare | unaided | 4 | 0 | 0 | 80 | 3 | 77 | 0 | 1 | 55 | 51 |
+| conditional | bare | balance | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 16 | 16 |
+| conditional | bare | order | 1 | 0 | 0 | 15 | 1 | 14 | 0 | 0 | 14 | 13 |
+| conditional | bare | grid | 2 | 0 | 0 | 16 | 2 | 14 | 0 | 0 | 16 | 14 |
+| conditional | bare | logic | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | bare | riddle | 0 | 0 | 0 | 13 | 0 | 13 | 0 | 0 | 4 | 4 |
+| conditional | bare | rule | 1 | 0 | 0 | 4 | 0 | 4 | 0 | 1 | 5 | 4 |
+| conditional | bare | evidence | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 13 | 13 |
+| conditional | bare | games | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 | 11 | 11 |
+| conditional | own | unaided | 8 | 6 | 2 | 80 | 8 | 72 | 1 | 0 | 55 | 47 |
+| conditional | own | balance | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 16 | 16 |
+| conditional | own | order | 1 | 0 | 0 | 15 | 1 | 14 | 0 | 0 | 14 | 13 |
+| conditional | own | grid | 5 | 4 | 1 | 16 | 5 | 11 | 1 | 0 | 16 | 11 |
+| conditional | own | logic | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | own | riddle | 0 | 0 | 0 | 13 | 0 | 13 | 0 | 0 | 4 | 4 |
+| conditional | own | rule | 2 | 2 | 1 | 4 | 2 | 2 | 0 | 0 | 5 | 3 |
+| conditional | own | evidence | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 13 | 13 |
+| conditional | own | games | 4 | 4 | 0 | 24 | 4 | 20 | 0 | 0 | 11 | 10 |
+
+Buffers are runtime allocations. Time sums generation calls on this panel.
+
+| Cut | File | MiB | Seconds |
+|---|---|---:|---:|
+| conditional | bare | 3,107.41 | 321.35 |
+| conditional | own | 3,107.41 | 272.36 |
 
 ### Did the tied rows improve independent decisions?
 

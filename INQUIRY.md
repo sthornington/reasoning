@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+The latest 1.258 GB models recovered some search behavior but failed the decision test. After changing existing scale fields, the two models solved 56 and 46 of 192 individual searches. Neither solved both sides of a single opposite-question pair. The teacher solved 93 of 96 pairs. Independent reasoning also remains far below the teacher.
+
 Removing 613 million stored base weights shrank the deployment from 1.523 to 1.273 GB. In both versions of the smaller model, switching off one harmful repair raised successful searches from zero to 22 and 27 out of 192. The wider student solved 136 and the 120B teacher solved 188. We can reproduce part of the failure and reverse it, but most of the gap remains.
 
 The 120B teacher got all 256 new document decisions right with time to reason. The 1.38 GB student choosing immediately got 183 right with its search adapter, 133 after a full refit and 193 when we added only the teacher’s activation signal. Adding only the teacher’s answers gave 195. Both additions lost ground on earlier questions. The 120B teacher solved all 192 questions on a separate test.
@@ -10149,17 +10151,40 @@ The [next test](ACTIVATIONS.md#did-the-scale-fit-see-the-token-that-distinguishe
 
 ### Did the edited model complete searches independently?
 
-**The first edited file went from zero to 56 completed searches out of 192.** Conditional with its own scale changes solved 26 of 72 on the first set and 30 of 120 on the second. It kept 55 of the 120B teacher's 188 successes and solved one the teacher missed. On the 48 reading controls it gained 22 and lost its sole previous success. The [deployment measurements](reports/cognition.md#can-the-scale-changes-support-tool-use-without-an-adapter) show the same 3,107.41 MiB of runtime buffers before and after. Generation time across this panel went from 19.31 to 20.33 seconds in a single run per file.
+**Neither edited model solved a single complete search pair.** Each pair asks about the same observation twice, once with “at least” and once with “below” or “less than”. Every valid pair requires opposite verdicts. Conditional solved 26 of 72 individual searches on the first set and 30 of 120 on the second. Every success came from a different pair. Counting those 56 successes alone overstated the evidence for sound decisions.
 
-| Model | Search /192 | Reading /48 |
-|---|---:|---:|
-| 120B teacher | 188 | 48 |
-| Wider student with search adapter | 136 | 41 |
-| Conditional with previous full adapter | 68 | 20 |
-| Conditional without adapter | 0 | 1 |
-| Conditional with static scale changes alone | 56 | 22 |
+| Model | Search /192 | Both /96 | Reading /48 | Both /24 |
+|---|---:|---:|---:|---:|
+| 120B teacher | 188 | 93 | 48 | 24 |
+| Wider student with search adapter | 136 | 58 | 41 | 18 |
+| Conditional with previous full adapter | 68 | 19 | 20 | 6 |
+| Conditional without adapter | 0 | 0 | 1 | 0 |
+| Conditional with static scale changes alone | 56 | 0 | 22 | 1 |
+| Local with previous full adapter | 41 | 12 | 21 | 5 |
+| Local without adapter | 2 | 0 | 29 | 8 |
+| Local with static scale changes alone | 46 | 0 | 3 | 0 |
 
-The earlier [full adapter](reports/cognition.md#can-the-signed-projection-complete-searches) on this cut still completed twelve more searches. Students had 24 tokens per action and the teacher had up to 768. These are previously studied development tasks. We still need the independent reasoning and game scores for the edited file.
+The [action audit](reports/cognition.md#did-the-verdict-change-when-the-question-reversed) found 55 search pairs where Conditional made the right calls and cited the right card and observation on both sides. It answered no twice on 48 and yes twice on seven. Local reached the same stage on 43 pairs and answered yes twice on all 43. On the reading controls Local lost 28 previously correct individual answers and gained only two.
+
+The successes barely overlapped. Of the 188 individual searches the teacher solved, both edited models solved four, Conditional alone solved 51, Local alone solved 41 and neither solved 92.
+
+Transferring the edits by group identity produced 29 individual successes on Conditional and 45 on Local, again with zero complete search pairs. Shifting those changes to other groups yielded zero and six individual successes, including two complete pairs on Local. Both original files replayed exactly. Students had 24 tokens per action and the teacher had up to 768. These are previously studied development tasks.
+
+The [deployment measurements](reports/cognition.md#can-the-scale-changes-support-tool-use-without-an-adapter) show the same 3,107.41 MiB of runtime buffers on Conditional before and after. Generation time across this panel went from 19.31 to 20.33 seconds in a single run per file. The [next experiment](ACTIVATIONS.md#can-the-last-feed-forward-activations-restore-opposite-verdicts) separates a shared preference for one answer from the response to which question was asked.
+
+### Did the static edit help the model reason on its own?
+
+Conditional with its own scale edit solved [eight of 96 unaided pairs](reports/cognition.md#can-the-scale-changes-restore-independent-calculation). It gained six and lost two compared with the unedited cut. All eight were shared successes of the teacher and the wider student. The eight included five grid pairs, one ordering pair and two rule pairs. It scored zero on balance, logic and riddles. It missed 72 pairs the teacher solved and all 16 supplied-evidence pairs.
+
+The edited file won four games out of 24. The unedited file won none. Only one of the four wins came from the eleven games the teacher and wider student had both won. On the 224 individual questions, correct replies increased from 34 to 36. The number that hit the work limit fell from 196 to 124. Shorter work by itself provides little evidence of recovery.
+
+### Did the last layer still distinguish opposite questions?
+
+On six separate batches with the correct earlier steps supplied, the first edited model showed a small distinction between the two answers. It gave the expected verdict a higher relative score on the appropriate side in 14 of 18 pairs, but both correct tokens ranked first in just two pairs.
+
+We measured how the last feed-forward activations contributed to the difference between the two verdict scores. We then [changed 64,220 existing scales](reports/cognition.md#can-a-final-layer-edit-recover-the-change-of-verdict) in that projection alone. The exported file kept both original successes and gained two more across four batches in total. A control targeting only the average preference solved one pair. Reassigning the directed changes to other groups solved two. All versions kept the first action token on all 18 stable command pairs.
+
+This is weak evidence. The directed edit decreased the number with the right relative ordering from 14 to 13. The check uses related examples within each batch, and independent searches with these new weights still need testing.
 
 ### Can we keep both skills in one running model?
 

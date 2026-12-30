@@ -4,6 +4,8 @@ from collections import Counter
 from statistics import mean
 
 import dense_decision_report as decisions
+import dense_reversal_trial as reversal
+import dense_scale_pairs as paired_tools
 import dense_scale_trial as t
 from followups import row
 from width_study import read
@@ -50,6 +52,11 @@ def versions(k, mode, panel):
         dest = t.marker(k, arm, mode)
         if dest.exists():
             yield arm, dest, t.checked(t.key(k, arm), mode, inputs=panel)
+    trial = reversal.study
+    for arm in trial.ORDER:
+        dest = trial.marker(k, arm, mode)
+        if dest.exists():
+            yield arm, dest, trial.checked(trial.key(k, arm), mode, inputs=panel)
 
 
 def behavior():
@@ -225,10 +232,12 @@ def deployment(mode, teachers):
     )
     rows = []
     costs = []
+    trials = {}
     for k in f.CUTS:
         if not t.marker(k, e.OWN, mode).exists():
             continue
-        for arm, file, results in versions(k, mode, panel):
+        trials[k] = list(versions(k, mode, panel))
+        for arm, file, results in trials[k]:
             if arm == "bare":
                 before = results
             for task in skills:
@@ -281,6 +290,48 @@ def deployment(mode, teachers):
         "|---|---|---:|---:|",
         *costs,
         "",
+        *(paired_tools.report(gold, wide, trials) if tools else []),
+    ]
+
+
+def verdicts():
+    study = reversal.fit
+    rows = []
+    for k in f.CUTS:
+        if study.marker(k).exists():
+            data = study.records(k)
+            for arm in (e.OWN, *study.ARMS):
+                probes = data["probes"][arm]
+                n, ordered, both, stable, midpoint, difference = study.stats(probes)
+                file = data["files"].get(arm, {})
+                rows.append(
+                    row(
+                        k,
+                        arm,
+                        f"{file.get('edited', 0):,}",
+                        f"{file.get('rms', 0):.6f}",
+                        f"{data['error']:.2e}",
+                        n,
+                        ordered,
+                        both,
+                        stable,
+                        f"{midpoint:.3f}",
+                        f"{difference:.3f}",
+                    )
+                )
+    if not rows:
+        return []
+    return [
+        "### Can a final layer edit recover the change of verdict?",
+        "",
+        "The [last layer experiment](ACTIVATIONS.md#can-the-last-feed-forward-activations-restore-opposite-verdicts) fits only on 32 earlier batches. Directed targets opposite verdicts and removes their shared bias. Center only targets the bias. Rotate moves the same Directed adjustments to other groups in each row. Changed counts scale fields that differ from Own after rounding. RMS measures the fractional edit on the shared fields. Error is the largest relative discrepancy in reconstructing the projection before fitting. Reloading each file reproduced its probe results and removing the edits restored the original file's predictions.",
+        "",
+        "On six separate batches we supply the correct history. Each batch has three opposite verdict pairs and three command pairs. Ordered counts verdict pairs where the preference between the two possible tokens moved in the right direction. Both requires both correct tokens to win over the entire vocabulary. Stable requires both command tokens to win on the command pairs. Offset averages the absolute midpoint of the verdict logit differences. Contrast averages half the difference in the correct direction. Multiple pairs can share evidence within a batch. These are diagnostics only.",
+        "",
+        "| Cut | File | Changed | RMS | Error | Pairs | Ordered | Both | Stable | Offset | Contrast |",
+        "|---|---|" + "---:|" * 9,
+        *rows,
+        "",
     ]
 
 
@@ -289,6 +340,7 @@ def report(teachers):
         *behavior(),
         *diagnostics(),
         *decisions.report(),
+        *verdicts(),
         *deployment(v.TOOLS, teachers),
         *deployment(v.THINK, teachers),
     ]

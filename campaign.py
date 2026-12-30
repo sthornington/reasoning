@@ -508,6 +508,8 @@ def sequence_jobs():
                             import dense_reply_audit
                             import dense_resident_capture
                             import dense_resident_trial
+                            import dense_reversal_scale
+                            import dense_reversal_trial
                             import dense_rollback
                             import dense_route_fit
                             import dense_route_native
@@ -696,11 +698,16 @@ def sequence_jobs():
                                 yield first
                             yield from scale_tools[2:]
                             scale_reason = tuple(dense_scale_trial.jobs("reason"))
-                            yield from scale_reason
+                            for first, layout in zip(scale_reason[:2], dense_scale_train.CUTS, strict=True):
+                                yield first
+                                yield dense_reversal_scale.job(layout)
+                            yield from dense_reversal_trial.study.jobs("tools")
+                            yield from scale_reason[2:]
                             for layout in dense_scale_train.CUTS:
                                 yield dense_decision_fit.job(layout)
                                 yield from dense_scale_trial.followup(layout, "tools")
                             yield from signed[6:]
+                            yield from dense_reversal_trial.study.jobs("reason")
                             for layout in dense_scale_train.CUTS:
                                 yield from dense_scale_trial.followup(layout, "reason")
                             yield from baseline[2:]
