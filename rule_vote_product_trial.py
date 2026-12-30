@@ -198,12 +198,21 @@ def prepare_jobs():
 
 
 def early_jobs():
+    import rule_anchor_trial as trial
+
     yield from prepare_jobs()
     for i in (0, 3, 1, 2, 4, 5):
         for s in w.STUDIES:
             yield job(s, s.ARMS[i], "independent")
     for s in w.STUDIES:
         yield job(s, s.reset, "independent")
+    # Check the final layer on autonomous searches immediately, then repeat
+    # on the changed template as soon as its matched batched baseline exists.
+    for s in w.STUDIES:
+        for k, site in s.mapping.items():
+            if site == (25, 1):
+                yield trial.job(k, "direct")
+                yield job(s, k, "third")
 
 
 def extra_jobs():
@@ -211,6 +220,8 @@ def extra_jobs():
 
     for s in w.STUDIES:
         for k in (*s.ARMS, s.reset):
+            if s.mapping.get(k) == (25, 1):
+                continue
             yield job(s, k, "third")
             yield trial.job(k, "direct")
     for s in w.STUDIES:

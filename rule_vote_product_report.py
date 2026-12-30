@@ -33,6 +33,17 @@ def compare(data, truth, prior):
     ]
 
 
+def complete_comparisons(hits, panel):
+    # The four wordings repeat at each offset for one station and subject.
+    size = h.PANELS[panel] // 3
+    return {
+        (group, wording)
+        for group in range(72)
+        for wording in range(4)
+        if all(i in hits for i in range(group * size + wording, (group + 1) * size, 4))
+    }
+
+
 def evaluations(panel):
     refs = h.references(panel)
     lines = []
@@ -55,6 +66,7 @@ def evaluations(panel):
                     len(hits),
                     len(hits - prior[0]),
                     len(prior[0] - hits),
+                    len(complete_comparisons(hits, panel)),
                     len(groups),
                     *(
                         sum(i % rate // (rate // 3) == j for i in hits)
@@ -73,9 +85,76 @@ def evaluations(panel):
     return [
         f"**{panel.capitalize()} generation.** All {h.PANELS[panel] * 24} responses require the correct decision, identifier and reading. The last subject is wind on Independent and temperature on Third. The last two loss columns count 120B successes missed at each of the teacher’s two token limits. Times cover batched generation. Reported buffer memory excludes other process allocations.",
         "",
-        "| File | Complete | Gained | Lost | Groups /72 | Wave | Quake | Last subject | Lost at 24 | Lost at 768 | MiB | Seconds |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "Comparisons require correct answers and citations for one wording at all three or five values, including equality. Groups require that result for all four wordings.",
+        "",
+        "| File | Complete | Gained | Lost | Comparisons /288 | Groups /72 | Wave | Quake | Last subject | Lost at 24 | Lost at 768 | MiB | Seconds |",
+        "|---|" + "---:|" * 12,
         *lines,
+        "",
+    ]
+
+
+def transitions(replies, silent, products, questions):
+    def leading(reply):
+        parts = reply[0].split(maxsplit=1)
+        return {"YES": 1, "NO": -1}.get(parts[0] if parts else "", 0)
+
+    right = missing = unfinished = agree = toward = away = gained = lost = 0
+    for current, base, sign, (_, gold) in zip(
+        replies, silent, products, questions, strict=True
+    ):
+        if sign not in (-1, 1) or gold[0] not in ("YES", "NO"):
+            raise ValueError("Invalid comparison")
+        x, y = leading(current), leading(base)
+        valid = h.fin.grade(current, gold, 24) == "correct"
+        prior = h.fin.grade(base, gold, 24) == "correct"
+        correct_word = x == (1 if gold[0] == "YES" else -1)
+        right += correct_word
+        missing += x == 0
+        unfinished += correct_word and not valid
+        agree += x == sign
+        toward += x == sign and y == -sign
+        away += x == -sign and y == sign
+        gained += valid and not prior
+        lost += prior and not valid
+    return right, missing, unfinished, agree, toward, away, gained, lost
+
+
+def controls():
+    panel = "independent"
+    questions = h.cases(panel)
+    rounded = t.checked()
+    rows = []
+
+    def replies(s, k):
+        t.verify(s, k, panel)
+        return read(t.marker(s, k, panel))["data"]["replies"]
+
+    for s in w.STUDIES:
+        for layer in w.LAYERS:
+            prefix = f"{s.prefix}-{layer}-"
+            if not t.marker(s, prefix + "off", panel).exists():
+                continue
+            silent = replies(s, prefix + "off")
+            local = rounded[prefix + "on"]["product"]
+            for mode in ("off", "on", "reverse"):
+                k = prefix + mode
+                if not t.marker(s, k, panel).exists():
+                    continue
+                responses = silent if mode == "off" else replies(s, k)
+                rows.append(row(k, *transitions(responses, silent, local, questions)))
+    if not rows:
+        return []
+    return [
+        "### Where did the two channels change the answer?",
+        "",
+        "Each row covers 864 batched replies. Right counts correct leading words, even when the rest of the answer fails. Other means the first word was neither YES nor NO. Failed after right includes every incorrect completion after the correct first word.",
+        "",
+        "Agree compares the first word to the local product reconstructed from the original prompt states and rounded rows. Toward and Away count direct YES to NO or NO to YES switches relative to the silenced output at that site. The reference sign stays fixed even when we reverse the output. Gains and losses require the whole answer including the evidence and also use the silenced control. The edit acts on all positions, so the generated answer need not follow the reconstructed sign.",
+        "",
+        "| File | Right | Other | Failed after right | Agree | Toward | Away | Gained | Lost |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
         "",
     ]
 
@@ -156,4 +235,5 @@ def report():
         "",
         *evaluations("independent"),
         *evaluations("third"),
+        *controls(),
     ]

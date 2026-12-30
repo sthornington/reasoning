@@ -8,6 +8,34 @@ import rule_vote_product_write as w
 
 
 class Factors(unittest.TestCase):
+    def test_comparison_requires_all_offsets_for_the_same_wording(self):
+        from rule_vote_product_report import complete_comparisons
+
+        hits = {1, 5, 9, 12, 16, 21}
+        self.assertEqual(complete_comparisons(hits, "independent"), {(0, 1)})
+        self.assertEqual(complete_comparisons(hits, "third"), set())
+        self.assertEqual(complete_comparisons(hits | {13, 17}, "third"), {(0, 1)})
+        self.assertEqual(len(complete_comparisons(set(range(1440)), "third")), 288)
+
+    def test_matched_changes_use_the_silent_reference(self):
+        from rule_vote_product_report import transitions
+
+        good = ["YES 123 3.0", 5, True]
+        bad = ["NO 123 3.0", 5, True]
+        cite = ["YES 777 3.0", 5, True]
+        other = ["YES!", 1, True]
+        questions = [(None, ("YES", "123", "3.0"))] * 5
+        base = [bad, good, good, good, bad]
+        changed = [good, bad, cite, other, good]
+        signal = [1, 1, -1, 1, -1]
+        self.assertEqual(
+            transitions(changed, base, signal, questions), (3, 1, 1, 1, 1, 2, 2, 3)
+        )
+        self.assertRaises(
+            ValueError, transitions, changed, base, signal[:-1], questions
+        )
+        self.assertRaises(ValueError, transitions, changed, base, [0] * 5, questions)
+
     def test_no_station_leakage(self):
         import numpy as np
 
@@ -89,10 +117,16 @@ class Factors(unittest.TestCase):
         queue = list(campaign.plan())
         jobs = {job.key: job for job in queue}
         self.assertEqual(len(jobs), len(queue))
+        priority = {job.key for job in t.early_jobs()}
+        later = {job.key for job in t.extra_jobs()}
+        self.assertFalse(priority & later)
         for job in (*t.early_jobs(), *t.extra_jobs()):
             self.assertEqual(job, jobs[job.key])
         paths = set()
         for s in w.STUDIES:
+            target = s.prefix + "-25-on"
+            self.assertIn(a.job(target, "direct").key, priority)
+            self.assertIn(t.job(s, target, "third").key, priority)
             self.assertIn(s.reset, a.PACKED_RESETS)
             for k in s.ARMS:
                 paths.add(s.model(k))
