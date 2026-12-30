@@ -143,6 +143,7 @@ def outcomes():
                 *t.math_guard.ARMS,
                 *t.compact.ARMS,
                 *t.compact_math.ARMS,
+                *t.vote.ARMS,
             )
             if t.marker(n, panel).is_file()
         ]

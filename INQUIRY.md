@@ -2,6 +2,10 @@
 
 Protecting the directions used for tool calls preserved 127 of 128 successful searches while the 1.62 GB student improved from 10 to 15 of 32 multiplication pairs. Shuffling the protected directions preserved 114 searches. The protected edit still lost one search and two multiplication pairs the 120B teacher solved.
 
+[On a different year of evidence](INQUIRY.md#did-protection-carry-over-to-a-different-year), the protected student retained all 68 searches it had previously solved under both wordings. The shuffled edit kept 61. Both still missed decisions the teacher made.
+
+[Changing two rows of weights](INQUIRY.md#what-did-the-two-row-edit-learn) raised correct comparisons from zero to eight of twelve new records. Changing the subject exposed a failure at equality. With the same earthquake data, the original model solved 19 of 24 records using “less than” and none using “below”.
+
 [At 1.38 GB](INQUIRY.md#did-protection-repeat-at-138-gb), the same procedure kept 33 of 37 previous search successes. Both controls kept 28. The protected edit finished fewer searches overall than either control and got both decisions right on zero of 30 pairs with correct evidence.
 
 [Refitting the 1.38 GB student](INQUIRY.md#what-did-the-138-gb-refit-recover) raised correct searches from zero to 37 of 192. Answers alone recovered 22. The activation-guided file cited the right evidence on both sides of 31 opposite-question pairs but repeated the same verdict on every one.
@@ -8740,6 +8744,52 @@ Switching the last token's contribution from the input restriction back to High 
 | Flip, new inputs reversed | 0 | 0 | 0 | 0 | 29 | 8 |
 
 Relative to High, the input restriction lost 68 database searches and gained four. The output restriction lost 38 and gained three. The latter also lost 19 of 21 archive searches and 16 readings without gaining any. This is evidence that the two parts contribute differently in this adapter. Flip also damaged reading and multiplication, so the new input directions have no demonstrated exclusive role in search. All four edits leave deployment size unchanged. The next check is whether these effects repeat on different records and under deliberation.
+
+### Did protection carry over to a different year?
+
+**The 1.62 GB edit preserved more old successes under new evidence. The shuffled control still solved more searches overall.** Each search here requires a correct answer, evidence and calls under two phrasings, on a different year of measurements with new names and thresholds. These files start from High. The verdict experiment below starts from a different refit called Low.
+
+| Update | Searches /120 | Kept /68 | Gained | Lost | Opposite pairs /60 | Readings /24 | Missed of teacher’s 45 searches |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| High | 68 | 68 | 0 | 0 | 26 | 22 | 15 |
+| Both adapter factors | 67 | 57 | 10 | 11 | 30 | 24 | 13 |
+| Input factor only | 69 | 60 | 9 | 8 | 31 | 23 | 12 |
+| Protect after training | 70 | 68 | 2 | 0 | 27 | 22 | 15 |
+| Shuffled projection | 71 | 61 | 10 | 7 | 31 | 23 | 13 |
+| Protect at every step | 68 | 67 | 1 | 1 | 27 | 22 | 16 |
+
+The [paired comparison](reports/cognition.md#how-broadly-did-measured-directions-protect-the-same-searches) favors protection after training on five topics against each control. Seven tied. Each exploratory two-sided test by topic gives p = 0.0625. The protected edit kept all 26 previously correct opposite pairs and all 22 readings. It missed 15 of the short teacher's 45 successes. All models had 24 tokens per reply, which severely limits the teacher. Preservation of this student's earlier searches is only one part of the goal.
+
+### What did the two-row edit learn?
+
+**It recovered a comparison under one presentation and failed to carry it across subjects.** We supplied all lookups and varied one digit of a wave measurement from just below the threshold to exactly equal, then above. At each value the student answered two opposite questions. The original 1.62 GB Low model got all four decisions at the first two values right on zero of twelve new records. Even an optimally chosen change to its final normalization, limited to 10% per coordinate, [could not put the two scores for “below” in the correct order](reports/cognition.md#how-much-could-the-normalization-weights-change-the-comparison) for ten of the twelve in the floating point calculation.
+
+We fitted the [two six-bit rows for YES and NO](reports/cognition.md#can-two-edited-rows-recover-a-comparison) on twelve other records. The edit changed 5,403 stored values and saved zero bytes. Both words appear in the instructions, so altering these weights changes how the model reads the input as well as how it scores the output. The first test held the last activation fixed. The second reprocessed each whole prompt on the GPU. These scores measure the first decision token with the evidence supplied.
+
+| Evaluation | Four /12 | Six /12 | Reworded four /12 | Reworded six /12 | Historical pairs /76 |
+|---|---:|---:|---:|---:|---:|
+| Original, GPU | 0 | 0 | 0 | 0 | 53 |
+| Edit, fixed CPU activations | 8 | 6 | 4 | 2 | 50 |
+| Edit, GPU | 8 | 5 | 3 | 0 | 48 |
+| Reverse, GPU | 0 | 0 | 0 | 0 | 61 |
+| Average preference, GPU | 0 | 0 | 0 | 0 | 52 |
+
+The historical pairs come from earlier searches where Low obtained and cited the required evidence. All 76 are retained for scoring. With the earlier evidence supplied, the edited GPU model lost five of the original 53 correct pairs and gained none. Switching devices and reprocessing the prompt both affect the comparison with fixed CPU activations. The original GPU file reproduced all 776 vectors and scores after reloading.
+
+**The wording interacts with the subject.** In a [new test on 24 matched fictional records](reports/cognition.md#does-the-comparison-transfer-across-subjects-and-wording), we kept the numbers and histories fixed while changing the measured quantity and the words for the negative comparison. Each entry requires all six decisions. The affirmative questions are shared across wordings.
+
+| File | Waves, below | Waves, less than | Earthquakes, below | Earthquakes, less than |
+|---|---:|---:|---:|---:|
+| Original | 12 | 17 | 0 | 19 |
+| Edit | 14 | 17 | 0 | 18 |
+| Reverse | 5 | 12 | 0 | 16 |
+| Average preference | 10 | 17 | 0 | 22 |
+
+When the fictional earthquake magnitude equaled the threshold, the original model incorrectly said YES to “below” 24 times and to “less than” four times. The fitted edit repeated both counts. For waves the edit gained six complete records with “below” but broke four. Answering “at least” correctly does not guarantee the model will derive the opposite answer.
+
+**The error persisted when we required a [complete answer with citations](reports/cognition.md#does-the-comparison-survive-a-complete-answer).** At 24 tokens, the original gave 375 correct replies out of 432. It gave the wrong verdict 52 times and missed five citations. The edit reduced citation errors to two but increased wrong verdicts to 58. Both files failed the same 24 earthquake questions about being below a value exactly equal to the observation. The fully generated answers confirm this particular error. This intervention used verified comparison labels. It establishes no transfer of the 120B teacher’s reasoning, and the teacher comparison on these new records is pending.
+
+On [independent searches](reports/cognition.md#did-the-tied-rows-improve-independent-decisions), the original and fitted files both solved 133 of 192. The edit traded five prior successes for five new ones. The 120B teacher with 768 tokens solved all five lost cases. The reverse edit solved 135 and raised fully correct opposite pairs from 52 to 58, losing nine individual searches the teacher solved. The parent and all three edits kept 43 readings out of 48. The students had 24 tokens per action. None of the edits passed conservation.
 
 ### Did protection repeat at 1.38 GB?
 

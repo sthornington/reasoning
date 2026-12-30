@@ -4501,3 +4501,17 @@ The first fixed-vector experiment improved decisions for stations and damaged de
 Evaluate the original and all three frozen edits on the GB10 using the same kernel settings with the adapter active. Reopen the parent and compare all recorded vectors and scores exactly. First compare the GPU with the earlier CPU result on the same twelve held station records and their rewordings. Also compare on the historical supported pairs and the 48 opening controls. Report disagreements rather than merging runtimes.
 
 On the fresh draw, count entire six-decision successes under either negative wording and all nine decisions per subject. The three affirmative questions are shared. For each wording and subject, compare the signed change in YES minus NO between just below and at the boundary. Count changes of the correct sign on both opposing questions. Report transitions against the same unedited questions. Pooling the records across conditions would count each case repeatedly. The two-row edit should retain all earlier successes and beat both controls across both quantities and wordings to support transfer. Even then, success with supplied histories cannot establish independent tool use.
+
+### Can the model return the measurement as well as the decision?
+
+Keep the 432 crossed prompts and the registered files. Compare Low, the three edits and the local 120B teacher. Generate independent final answers at 24 and 768 tokens. Score a reply only if it terminates, matches the three-field layout and includes the correct choice, card and measurement. Allow equivalent decimal spellings. Count errors in order of truncation, format, decision and then citation. Retain per-record sets for each six-decision condition and all nine decisions on each subject. Compare with the matching teacher budget, reporting successes kept and lost. This test supplies all evidence. Use the separate catalog results to assess autonomous retrieval.
+
+To reproduce the paired interventions from the pinned CPU captures, run the following in the project environment. Use the offline tokenizer environment for preparing the crossover. Keep the raw files local. The campaign schedules the physical GPU comparisons and full generations after the fit markers exist. The optional CPU replays read the entire prompt using each fitted file.
+
+```sh
+CUDA_VISIBLE_DEVICES='' python3 rule_vote_edit.py fit
+CUDA_VISIBLE_DEVICES='' python3 rule_vote_edit.py verify
+CUDA_VISIBLE_DEVICES='' python3 rule_vote_readout.py
+python3 rule_vote_cross.py
+CUDA_VISIBLE_DEVICES='' python3 rule_vote_physical.py vote-margin vote-reverse vote-mean
+```

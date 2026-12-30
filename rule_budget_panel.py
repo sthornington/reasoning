@@ -43,6 +43,7 @@ ROLES = (
     *t.math_guard.ARMS,
     *t.compact.ARMS,
     *t.compact_math.ARMS,
+    *t.vote.ARMS,
 )
 
 

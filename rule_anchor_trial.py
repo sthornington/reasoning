@@ -36,6 +36,7 @@ import rule_recover_holdout as holdout
 import rule_recover_trial as prior
 import rule_stride as stride
 import rule_tool_center as center
+import rule_vote_edit as vote
 import rule_width_files as mix
 from binding_portable import checksum
 from inquiry import write
@@ -82,6 +83,7 @@ NARROW_RESETS = (
     math_guard.reset,
     compact.reset,
     compact_math.reset,
+    vote.reset,
     STRIDE_RESET,
 )
 PACKED_STUDIES = (
@@ -107,6 +109,7 @@ PACKED_STUDIES = (
     math_guard,
     compact,
     compact_math,
+    vote,
 )
 WIDTH_STUDIES = (narrow, card, keep, prefix, *PACKED_STUDIES, stride)
 TURN_RESET = "turn-restored"
@@ -157,6 +160,7 @@ def family(arm):
         math_guard,
         compact,
         compact_math,
+        vote,
     ):
         if arm in (*study.ARMS, study.reset):
             return study, study.reset
@@ -265,6 +269,9 @@ def config(arm, panel):
         "control_record": digest(prev),
         "runtime": c.m.runtime.checked(),
     }
+    if arm == vote.reset:
+        restored = config(vote.PARENT, panel)
+        return {**restored, "role": cfg["role"]}
     if experiment in WIDTH_STUDIES:
         cfg["model"] = narrow.cut.checked(narrow.BASE)["sha256"]
         if "widths" in cfg:
@@ -292,7 +299,13 @@ def checked(arm, panel, path=None):
         data = doc["data"]
         if doc["config"] != cfg or digest(data) != doc["digest"]:
             raise ValueError("Changed catalog")
-        if arm in ("bare", *NARROW_RESETS):
+        if arm == vote.reset:
+            checked(vote.PARENT, panel)
+            old = read(marker(vote.PARENT, panel))["data"]
+            if any(old[k]["rows"] != data[k]["rows"] for k in ("first", "second")):
+                raise ValueError("The original tied table did not replay")
+            result = live.results(panel, data, cfg)
+        elif arm in ("bare", *NARROW_RESETS):
             if arm in NARROW_RESETS:
                 checked("bare", panel)
                 old = read(marker("bare", panel))["data"]
@@ -331,6 +344,9 @@ def run(arm, panel):
     if experiment in PACKED_STUDIES and arm != reset:
         model = experiment.model(arm)
     edit = None if arm in (reset, "bare") else experiment.path(arm)
+    if arm == vote.reset:
+        model = paired.model(vote.PARENT)
+        edit = paired.path(vote.PARENT)
     if checksum(model) != cfg["model"]:
         raise ValueError("Changed base")
     if panel in live.PANELS:

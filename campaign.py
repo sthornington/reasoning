@@ -69,6 +69,8 @@ def sequence_jobs():
     import rule_transfer_fork
     import rule_transfer_stop
     import rule_transfer_work
+    import rule_vote_finish
+    import rule_vote_gpu
     import rule_width_mix
     import rule_width_repeat
     from skills_probe import digest
@@ -246,6 +248,7 @@ def sequence_jobs():
             spaces = rule_anchor_trial.spaces
             math_guard = rule_anchor_trial.math_guard
             compact_math = rule_anchor_trial.compact_math
+            vote = rule_anchor_trial.vote
             order = (
                 placement.PARENT,
                 *placement.ARMS,
@@ -271,7 +274,7 @@ def sequence_jobs():
             # Evaluate the equal-cost layouts on unaided tasks before the
             # longer backlog of unrelated repairs and generation controls.
             panel_jobs = list(rule_budget_panel.jobs(order))
-            replication = (slope, paired, math_guard, rule_compact, compact_math)
+            replication = (slope, paired, math_guard, rule_compact, compact_math, vote)
             transfer_panels = {
                 rule_budget_panel.marker(arm)
                 for study in replication
@@ -368,11 +371,18 @@ def sequence_jobs():
                                 yield from rule_product_alone.jobs(module.ARMS)
                                 for arm in (*module.ARMS, module.reset):
                                     yield rule_anchor_trial.job(arm, "direct")
+                            # The CPU fitter commits its marker after verifying both tied rows.
+                            for arm in (*vote.ARMS, vote.reset):
+                                yield rule_anchor_trial.job(arm, "direct")
+                            yield from rule_vote_gpu.jobs()
+                            complete_answers = tuple(rule_vote_finish.jobs())
+                            yield from (j for j in complete_answers if j.key.endswith("-direct"))
                             # Check the registered arithmetic edits under new evidence
                             # and on unaided problems before moving to more refits.
                             for study in replication:
                                 for arm in (*study.ARMS, study.reset):
                                     yield rule_anchor_trial.job(arm, "year")
+                            yield from (j for j in complete_answers if j.key == "vote-finish-teacher")
                             yield from (
                                 trial for trial in panel_jobs
                                 if trial.marker in transfer_panels
@@ -396,6 +406,7 @@ def sequence_jobs():
                                 trial for trial in panel_jobs
                                 if trial.marker in priority_panels - transfer_panels
                             )
+                            yield from (j for j in complete_answers if j.key.endswith("-deliberating"))
                             yield from rule_slot_rules.jobs()
                     for arm in (*sites.ARMS, sites.reset):
                         yield rule_anchor_trial.job(arm, "year")

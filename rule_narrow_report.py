@@ -116,6 +116,7 @@ def openings():
                 *trial.math_guard.ARMS,
                 *trial.compact.ARMS,
                 *trial.compact_math.ARMS,
+                *trial.vote.ARMS,
             )
             if trial.marker(a, panel).is_file()
         ]
