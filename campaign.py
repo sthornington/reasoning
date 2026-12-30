@@ -69,6 +69,7 @@ def sequence_jobs():
     import rule_transfer_fork
     import rule_transfer_stop
     import rule_transfer_work
+    import rule_vote_conditional
     import rule_vote_decode
     import rule_vote_finish
     import rule_vote_gpu
@@ -86,6 +87,7 @@ def sequence_jobs():
     import rule_vote_span_inputs
     import rule_vote_swap
     import rule_vote_unseen
+    import rule_vote_wait
     import rule_width_mix
     import rule_width_repeat
     from skills_probe import digest
@@ -423,6 +425,8 @@ def sequence_jobs():
                             yield from (j for j in independent_votes if j.key.startswith("vote-independent-attn-"))
                             yield from (j for j in independent_votes if j.key == "vote-independent-teacher")
                             yield from rule_vote_product_trial.early_jobs()
+                            yield from rule_vote_wait.jobs()
+                            yield from rule_vote_conditional.early_jobs()
                             yield from rule_vote_project_eval.rapid_jobs()
                             for arm in (*rule_vote_span.ARMS, rule_vote_span.reset):
                                 yield rule_anchor_trial.job(arm, "year")
@@ -432,6 +436,7 @@ def sequence_jobs():
                             for arm in (*rule_vote_port.ARMS, rule_vote_port.reset):
                                 yield rule_anchor_trial.job(arm, "year")
                             yield rule_vote_head.teacher_job()
+                            yield from rule_vote_conditional.extra_jobs()
                             yield from rule_vote_product_trial.extra_jobs()
                             yield from rule_vote_project_eval.further_jobs()
                             # Check the registered arithmetic edits under new evidence

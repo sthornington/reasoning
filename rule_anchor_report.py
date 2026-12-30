@@ -498,6 +498,8 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.compact: "### Did refitting at 1.38 GB restore searches?",
         trial.pairs.SMALL: "### Can two channels preserve the smaller file's searches?",
         trial.pairs.WIDE: "### Can two channels preserve the wider file's searches?",
+        trial.conditional.SMALL: "### Does waiting for evidence help searches at 1.38 GB?",
+        trial.conditional.WIDE: "### Does waiting for evidence help searches at 1.62 GB?",
         trial.project.SMALL: "### What does the last projection retain at 1.38 GB?",
         trial.project.WIDE: "### What does the last projection retain at 1.62 GB?",
         trial.port138: "### Can the narrower correction preserve independent searches?",
@@ -928,6 +930,10 @@ def intact():
         + rule_card_contrast_report.deployment(trial.pairs.SMALL)
         + behavior(trial.pairs.WIDE,trial.pairs.WIDE.reset)
         + rule_card_contrast_report.deployment(trial.pairs.WIDE)
+        + behavior(trial.conditional.SMALL,trial.conditional.SMALL.reset)
+        + rule_card_contrast_report.deployment(trial.conditional.SMALL)
+        + behavior(trial.conditional.WIDE,trial.conditional.WIDE.reset)
+        + rule_card_contrast_report.deployment(trial.conditional.WIDE)
         + rule_math_guard_report.report()
         + behavior(trial.math_guard, trial.math_guard.reset)
         + rule_card_contrast_report.deployment(trial.math_guard)

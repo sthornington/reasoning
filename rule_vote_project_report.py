@@ -64,6 +64,15 @@ def trial_metrics(raw, indices, questions, forecast):
     return correct, decisions, agree, sum(error) / len(indices)
 
 
+def repeated_verdicts(raw):
+    choices = {h.v.YES, h.v.NO}
+    return {
+        j
+        for j, (tokens, _, _) in enumerate(raw)
+        if tokens[0] in choices and any(t in choices for t in tokens[1:])
+    }
+
+
 def judgments(scores, device):
     indices = e.ids(device)
     questions = h.u.cases()
@@ -96,6 +105,7 @@ def judgments(scores, device):
                     matches,
                     f"{mae:.4f}",
                     len(hits),
+                    len(repeated_verdicts(raw)),
                     len(hits - prior),
                     len(prior - hits),
                     len(complete_groups(hits, indices)),
@@ -109,8 +119,10 @@ def judgments(scores, device):
     return [
         f"**{device.upper()} runs with {len(indices)} questions.** Each measurement uses one prompt at a time. First requires a correct first token. Agreement counts matching first choices between the forecast and execution. Error is the mean absolute difference in YES minus NO scores. Complete requires the right card and reading in addition to the verdict. Each group requires twelve complete replies. Teacher losses count successes by the 120B reference missed here, separately at 24 and 768 tokens. Times include model startup and generation. Buffers exclude other process memory. CPU uses four complete station pairs under a concurrent GPU workload, so its times depend on that load.",
         "",
-        "| File | First | Agreement | Error | Complete | Gained | Lost | Groups | Lost at 24 | Lost at 768 | MiB | Seconds |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "Repeated counts replies beginning with YES or NO and producing either verdict token again in the continuation. Each reply counts at most once.",
+        "",
+        "| File | First | Agreement | Error | Complete | Repeated | Gained | Lost | Groups | Lost at 24 | Lost at 768 | MiB | Seconds |",
+        "|---|" + "---:|" * 12,
         *lines,
         "",
     ]

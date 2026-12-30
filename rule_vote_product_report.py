@@ -44,10 +44,10 @@ def complete_comparisons(hits, panel):
     }
 
 
-def evaluations(panel):
+def evaluations(panel, studies=w.STUDIES):
     refs = h.references(panel)
     lines = []
-    for s in w.STUDIES:
+    for s in studies:
         done = [k for k in (*s.ARMS, s.reset) if t.marker(s, k, panel).is_file()]
         if not done:
             continue
@@ -159,6 +159,33 @@ def controls():
     ]
 
 
+def conditional():
+    import rule_vote_conditional as c
+
+    if not c.DONE.exists():
+        return []
+    records = c.records()
+    rows = []
+    for s in c.STUDIES:
+        for key in (s.plain, *s.ARMS):
+            correct, *strength = records["metrics"][key]
+            rows.append(row(key, correct, *(f"{v:.4f}" for v in strength)))
+    return [
+        "### Can the two channels wait until the measurement arrives?",
+        "",
+        "Keep the same final layer, channels, output columns and adapter. Number changes just the numerical input. Both also changes the operator input. Random rotates both changes while preserving their lengths and inner product before quantization. All three preserve the original response on complete calibration inputs before rounding. Each file has the same parameter count and byte size as its original.",
+        "",
+        "Measure the mean absolute product inside the two channels after reloading the quantized files. The 216 complete histories and 108 earlier histories came from the same twelve training pairs. The other 108 earlier histories are from twelve different pairs. Earlier histories still require a card or an archive lookup. Held-out strength measures how much of this signal remains before receiving evidence. Only a subsequent search test can establish whether that matters.",
+        "",
+        "| Model | Complete signs right /216 | Complete strength | Earlier training strength | Earlier held-out strength |",
+        "|---|---:|---:|---:|---:|",
+        *rows,
+        "",
+        *evaluations("independent", c.STUDIES),
+        *evaluations("third", c.STUDIES),
+    ]
+
+
 def report():
     if not f.DONE.exists():
         return []
@@ -236,4 +263,5 @@ def report():
         *evaluations("independent"),
         *evaluations("third"),
         *controls(),
+        *conditional(),
     ]

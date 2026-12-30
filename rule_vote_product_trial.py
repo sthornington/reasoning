@@ -100,7 +100,11 @@ def reference(s, panel):
         return e.third_file(s.base, s.PARENT)
     if panel != "independent":
         raise ValueError("Unknown panel")
-    return port.marker(s.PARENT, panel) if s == w.SMALL else h.u.marker("parent")
+    return (
+        port.marker(s.PARENT, panel)
+        if s.width == w.SMALL.width
+        else h.u.marker("parent")
+    )
 
 
 def marker(s, k, panel):
@@ -111,7 +115,7 @@ def marker(s, k, panel):
 
 def setup(s, k, panel):
     marker(s, k, panel)
-    rec = w.p.parent(s.base) if k == s.reset else w.records()["files"][k]
+    rec = w.p.parent(s.base) if k == s.reset else s.records()["files"][k]
     base = h.fin.config("parent", "direct")
     base.pop("tokens")
     return {
@@ -127,7 +131,7 @@ def setup(s, k, panel):
 def baseline(s, panel):
     if panel == "third":
         return e.third_checked(s.base, s.PARENT)
-    if s == w.SMALL:
+    if s.width == w.SMALL.width:
         port.checked(s.PARENT, panel)
     else:
         h.u.checked("parent")
@@ -166,7 +170,7 @@ def run(s, k, panel):
 def job(s, k, panel):
     from campaign import Work
 
-    deps = [PRED, reference(s, panel)]
+    deps = [PRED, s.DONE, reference(s, panel)]
     if k == s.reset:
         deps.extend(marker(s, key, panel) for key in s.ARMS)
     if panel == "third":
@@ -237,4 +241,11 @@ if __name__ == "__main__":
         quantify()
     else:
         width, key, panel = sys.argv[1:]
-        run({s.width: s for s in w.STUDIES}[width], key, panel)
+        import rule_vote_conditional as cond
+
+        (study,) = (
+            s
+            for s in (*w.STUDIES, *cond.STUDIES)
+            if width == s.width and key in (*s.ARMS, s.reset)
+        )
+        run(study, key, panel)
