@@ -40,6 +40,7 @@ import dense_threshold_report as thresholds
 import dense_tile_report as tiles
 import dense_token_choice as token_choice
 import dense_turn_broad_report as turn_broad
+import dense_turn_pairs as turn_pairs
 import dense_turn_report as turn
 import dense_value_report as value
 from followups import row
@@ -667,5 +668,6 @@ def report(teachers):
         *turn.report(),
         *reversal.report(),
         *turn_broad.report(teachers),
+        *turn_pairs.report(),
         *factor.report(),
     ]

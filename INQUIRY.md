@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-**A fixed first token more than doubled the number of teacher successes retained by a 3.25B student on deductions.** The [single-model comparison](#can-self-reproduce-the-gain-on-its-own) went from 37 of 126 with the original policy to 71 with the most common opening and 77 with the alternative. Both used the same weights and much more generation. These are familiar questions. We have yet to confirm a gain on independent problems.
+**Reusing one direction in a 3.25B student's final adapter raised its score from 61 to 129 of 224 logic questions.** The [exported weight edit](#did-the-rotated-file-improve-whole-answers) kept 91 of the 120B teacher's 154 successes. The slower baseline kept 70 and the fast baseline kept 42. The edited file ran in about the same time as the slower baseline. It preserved just one of the teacher's 15 complete groups of four. The file size is unchanged.
+
+We [sorted the adapter](#did-sorting-the-weights-let-us-reuse-a-direction) by activity and reused the weakest of four directions. The new weights select the intended opening without changing the decoder. We picked that opening from an earlier [single-model comparison](#can-self-reproduce-the-gain-on-its-own) that went from 37 of 126 to 71 with the most common opening and 77 with the alternative. Both consumed much more generation. We still need an untouched confirmation set.
 
 **The most common opening failed to repair either [physically smaller student](#what-survived-in-the-two-narrower-files).** Each 2.63B file saved 17.3% of the weight bytes. One recovered six of 48 lost reasoning pairs and the other recovered two of 41. That is too little to justify scaling up this approach.
 
@@ -10905,6 +10907,22 @@ The 120B teacher answered **154 of 224** new questions correctly. It ran out of 
 Each group asks four questions. Changing the requested number of true statements must change the correct name. Reversing every statement and the requested number together must preserve the correct name. The teacher solved both sides of 59 of 112 required changes and 54 of 112 equivalent pairs. It solved 15 of 56 complete groups.
 
 The teacher generated 158,188 tokens in 1,384 seconds. Both students and teacher have a limit of 768 per question. The students reserve space for an answer. We kept the [original comparison](reports/cognition.md#does-changing-one-rule-token-change-the-answer) and added a [separate teacher run](reports/cognition.md#what-if-the-teacher-also-reserves-time-for-its-answer) using the same timing rule as the students.
+
+### Did the rotated file improve whole answers?
+
+**Yes, on this set.** The native decoder let each student generate its own work without an opening override. All 224 paths repeated in shuffled order. The students have identical deployment costs of 1,523,447,040 weight bytes and 3,585.38 MiB of reported buffers. Shared answers, pairs and complete groups below count only successes that the ordinary teacher also achieved.
+
+| Student | Correct /224 | Shared answers /154 | Rule changes /59 | Equivalent /54 | Complete /15 | Tokens | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Self | 61 | 42 | 3 | 9 | 0 | 10,713 | 38.69 |
+| Dual | 95 | 70 | 5 | 3 | 0 | 165,524 | 204.71 |
+| Self with the rotated direction | 129 | 91 | 20 | 20 | 1 | 151,072 | 205.41 |
+
+Compared with Self, the edited file gained 63 teacher successes and lost 14. It used 14.1 times as many tokens. The controller had to end work on 165 prompts, up from two. Compared with Dual, the edit gained 49 teacher successes and lost 28. It used 8.7% fewer tokens at nearly identical elapsed time. First-order times cover the entire batch. A model can spend more tokens on a few requests that determine batch duration.
+
+The [paired comparison](reports/cognition.md#how-reliable-is-the-change-across-rule-groups) estimates a gain of 15.2 percentage points over Dual on all answers. Resampling whole groups gave a 95% interval from 6.7 to 23.7 points. Rotation also reduced the gap between the two requested counts, with 62 correct answers asking for one and 67 asking for three. The questions were withheld from fitting, but earlier measurements informed the choice of experiment. The teacher's 65 unfinished replies and the students' reserved answer time complicate the comparison.
+
+The edited model solved six complete groups. Only one overlapped with the teacher's 15. It also lost one changing-rule pair and five equivalent pairs previously shared by Self and the teacher. That fails the requirement to preserve every success. The comparison with the fixed opening and the matched weight controls will help test how much of the gain came from choosing the opening itself.
 
 ### Can the two students follow a change of rule?
 

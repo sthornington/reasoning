@@ -45107,6 +45107,30 @@ The native engine independently took the highest scoring token for each prompt i
 | tools | projected | 64 | 0 | 0 | 0 |
 | tools | removed | 64 | 0 | 0 | 0 |
 
+**Independent generation on rules.** Count requires two correct decisions as the requested number changes. Equivalent requires both answers to remain correct as the number and the signs change together. Groups require all four. Gains and losses refer to teacher successes relative to unmodified Self. Alternate is the earlier controller intervention. The edited files choose their own openings. Any disagreement in a generated path between request orders voids that answer.
+
+| File | Test | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| self | count | 5 | 59 | 3 | 56 | 0 | 0 |
+| self | equivalent | 15 | 54 | 9 | 45 | 0 | 0 |
+| self | groups | 1 | 15 | 0 | 15 | 0 | 0 |
+| self | one | 27 | 75 | 18 | 57 | 0 | 0 |
+| self | three | 34 | 79 | 24 | 55 | 0 | 0 |
+| rotated | count | 37 | 59 | 20 | 39 | 18 | 1 |
+| rotated | equivalent | 40 | 54 | 20 | 34 | 16 | 5 |
+| rotated | groups | 6 | 15 | 1 | 14 | 1 | 0 |
+| rotated | one | 62 | 75 | 42 | 33 | 29 | 5 |
+| rotated | three | 67 | 79 | 49 | 30 | 34 | 9 |
+
+Each file has 3,245,718,528 parameters. Each row covers one complete request order. Changes compare paths between orders.
+
+| File | Order | Changes | Bytes | Buffers MiB | Seconds | Tokens |
+|---|---|---:|---:|---:|---:|---:|
+| self | first | 0 | 1,523,447,040 | 3,585.38 | 38.69 | 10713 |
+| self | mixed | 0 | 1,523,447,040 | 3,585.38 | 39.50 | 10713 |
+| rotated | first | 0 | 1,523,447,040 | 3,585.38 | 205.41 | 151072 |
+| rotated | mixed | 0 | 1,523,447,040 | 3,585.38 | 206.27 | 151072 |
+
 ### Can reversing all four clues rescue an exact count?
 
 The [wording test](ACTIVATIONS.md#is-the-same-deduction-easier-after-reversing-the-wording) reuses independently generated answers. Negate each of four clues and change the requested number from one to three or three to one. The correct name stays the same. Every transformed question matched its recorded partner. The same rule applies to all questions in each row without seeing any names chosen by a model.
@@ -45123,6 +45147,8 @@ Each row starts from 112 original questions asking for the indicated number. Bef
 | local | 3 | 47 | 3 | 1 | 45 | 79 | 31 | 3 | 1 | 29 |
 | self | 1 | 27 | 34 | 19 | 12 | 75 | 18 | 25 | 14 | 7 |
 | self | 3 | 34 | 27 | 12 | 19 | 79 | 24 | 22 | 10 | 12 |
+| rotated | 1 | 62 | 67 | 27 | 22 | 75 | 42 | 46 | 22 | 18 |
+| rotated | 3 | 67 | 62 | 22 | 27 | 79 | 49 | 43 | 12 | 18 |
 
 Each of 56 groups contains two decisions asking for one and two asking for three. The two decisions at a given count have opposite clues and different correct names. Both must be correct for that count to pass. Only the last column requires all four original responses to be correct.
 
@@ -45132,12 +45158,38 @@ Each of 56 groups contains two decisions asking for one and two asking for three
 | dual | 0 | 27 | 27 | 0 | 0 |
 | local | 0 | 9 | 9 | 0 | 0 |
 | self | 2 | 4 | 3 | 1 | 1 |
+| rotated | 17 | 21 | 15 | 11 | 6 |
 
 ### Did the rotated direction preserve complete actions and games?
 
 The [broader test](ACTIVATIONS.md#does-the-rotated-direction-preserve-complete-tool-use-and-play) evaluates the exported adapters through the original search and reasoning controllers. The earlier next-token checks used fixed histories. Here each file generates its own actions. The two catalogs and question draws have been used before.
 
 The full catalog runs are pending.
+
+### How reliable is the change across rule groups?
+
+These retrospective comparisons use the same 224 questions. The top table gives all correct answers, correct answers shared with the ordinary teacher, compulsory closures, path changes on shuffling, and first-order costs. Alternate is a controller override when available. The other rows use the unchanged decoder. Every student has the same 3,245,718,528 parameters and weight bytes.
+
+| File | Correct | Shared | At work cap | Path changes | Buffers MiB | Seconds | Tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| self | 61 | 42 | 2 | 0 | 3,585.38 | 38.69 | 10713 |
+| dual | 95 | 70 | 207 | 0 | 3,585.38 | 204.71 | 165524 |
+| rotated | 129 | 91 | 165 | 0 | 3,585.38 | 205.41 | 151072 |
+
+The rotated file is compared with each baseline. All answers includes every prompt. Other rows include only teacher successes. Gains and losses count the specific successes that differ between the two files. Net and the 95% interval are percentage points. We resampled whole four-question groups 2,000 times, keeping 28 groups from each structural class per draw. This describes variability across the observed structures. It cannot correct for earlier exploration, repeated names or selection of this task family.
+
+| Baseline | Set | Cases | Before | Rotated | Gained | Lost | Net | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| self | all answers | 224 | 61 | 129 | 89 | 21 | +30.4 | +21.9 to +38.8 |
+| self | answers | 154 | 42 | 91 | 63 | 14 | +31.8 | +21.5 to +42.8 |
+| self | count | 59 | 3 | 20 | 18 | 1 | +28.8 | +16.4 to +42.3 |
+| self | equivalent | 54 | 9 | 20 | 16 | 5 | +20.4 | +5.7 to +36.5 |
+| self | groups | 15 | 0 | 1 | 1 | 0 | +6.7 | +0.0 to +20.0 |
+| dual | all answers | 224 | 95 | 129 | 76 | 42 | +15.2 | +6.7 to +23.7 |
+| dual | answers | 154 | 70 | 91 | 49 | 28 | +13.6 | +3.8 to +23.1 |
+| dual | count | 59 | 5 | 20 | 18 | 3 | +25.4 | +12.1 to +39.3 |
+| dual | equivalent | 54 | 3 | 20 | 19 | 2 | +31.5 | +18.0 to +44.6 |
+| dual | groups | 15 | 0 | 1 | 1 | 0 | +6.7 | +0.0 to +20.0 |
 
 ### Can we choose compact attention weights from their effect on the final prediction?
 
