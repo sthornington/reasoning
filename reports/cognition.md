@@ -33037,178 +33037,192 @@ The net score for each station pair pools 36 answers. Improved, worse and tied c
 | span-weight | 738 | 23 | 15 | 10 | 6 | 8 | 0.5139 | 23 | 24 | 24 |
 | span-origin | 730 | 0 | 0 | 0 | 0 | 24 | 1.0000 | 20 | 24 | 24 |
 | 120B direct | 775 | 76 | 31 | 17 | 5 | 2 | 0.0205 | 24 | 24 | 24 |
+| 120B deliberating | 864 | 134 | 0 | 21 | 0 | 3 | 0.0000 | 24 | 24 | 24 |
 
 | File | Test | Right | Gained | Lost | Short kept | Short lost | Long kept | Long lost |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| parent | Replies | 730 | 0 | 0 | 699 | 76 | – | – |
-| parent | Wave all | 9 | 0 | 0 | 7 | 6 | – | – |
-| parent | Wave below | 11 | 0 | 0 | 7 | 7 | – | – |
-| parent | Wave less than | 11 | 0 | 0 | 8 | 7 | – | – |
-| parent | Wave strictly under | 13 | 0 | 0 | 12 | 6 | – | – |
-| parent | Quake all | 4 | 0 | 0 | 4 | 4 | – | – |
-| parent | Quake below | 5 | 0 | 0 | 5 | 4 | – | – |
-| parent | Quake less than | 11 | 0 | 0 | 6 | 4 | – | – |
-| parent | Quake strictly under | 15 | 0 | 0 | 10 | 2 | – | – |
-| parent | Wind all | 6 | 0 | 0 | 3 | 8 | – | – |
-| parent | Wind below | 10 | 0 | 0 | 8 | 6 | – | – |
-| parent | Wind less than | 7 | 0 | 0 | 5 | 11 | – | – |
-| parent | Wind strictly under | 10 | 0 | 0 | 9 | 10 | – | – |
-| attn-one | Replies | 725 | 1 | 6 | 694 | 81 | – | – |
-| attn-one | Wave all | 9 | 0 | 0 | 7 | 6 | – | – |
-| attn-one | Wave below | 11 | 0 | 0 | 7 | 7 | – | – |
-| attn-one | Wave less than | 10 | 0 | 1 | 7 | 8 | – | – |
-| attn-one | Wave strictly under | 13 | 0 | 0 | 12 | 6 | – | – |
-| attn-one | Quake all | 4 | 0 | 0 | 4 | 4 | – | – |
-| attn-one | Quake below | 4 | 0 | 1 | 4 | 5 | – | – |
-| attn-one | Quake less than | 10 | 0 | 1 | 6 | 4 | – | – |
-| attn-one | Quake strictly under | 15 | 0 | 0 | 10 | 2 | – | – |
-| attn-one | Wind all | 6 | 0 | 0 | 3 | 8 | – | – |
-| attn-one | Wind below | 10 | 1 | 1 | 7 | 7 | – | – |
-| attn-one | Wind less than | 7 | 0 | 0 | 5 | 11 | – | – |
-| attn-one | Wind strictly under | 9 | 0 | 1 | 8 | 11 | – | – |
-| attn-double | Replies | 715 | 1 | 16 | 686 | 89 | – | – |
-| attn-double | Wave all | 7 | 0 | 2 | 5 | 8 | – | – |
-| attn-double | Wave below | 10 | 0 | 1 | 6 | 8 | – | – |
-| attn-double | Wave less than | 9 | 0 | 2 | 6 | 9 | – | – |
-| attn-double | Wave strictly under | 10 | 0 | 3 | 9 | 9 | – | – |
-| attn-double | Quake all | 3 | 0 | 1 | 3 | 5 | – | – |
-| attn-double | Quake below | 3 | 0 | 2 | 3 | 6 | – | – |
-| attn-double | Quake less than | 10 | 0 | 1 | 6 | 4 | – | – |
-| attn-double | Quake strictly under | 15 | 0 | 0 | 10 | 2 | – | – |
-| attn-double | Wind all | 6 | 0 | 0 | 3 | 8 | – | – |
-| attn-double | Wind below | 8 | 0 | 2 | 6 | 8 | – | – |
-| attn-double | Wind less than | 7 | 0 | 0 | 5 | 11 | – | – |
-| attn-double | Wind strictly under | 8 | 0 | 2 | 7 | 12 | – | – |
-| attn-reverse | Replies | 737 | 7 | 0 | 704 | 71 | – | – |
-| attn-reverse | Wave all | 10 | 1 | 0 | 7 | 6 | – | – |
-| attn-reverse | Wave below | 12 | 1 | 0 | 7 | 7 | – | – |
-| attn-reverse | Wave less than | 12 | 1 | 0 | 9 | 6 | – | – |
-| attn-reverse | Wave strictly under | 13 | 0 | 0 | 12 | 6 | – | – |
-| attn-reverse | Quake all | 4 | 0 | 0 | 4 | 4 | – | – |
-| attn-reverse | Quake below | 5 | 0 | 0 | 5 | 4 | – | – |
-| attn-reverse | Quake less than | 11 | 0 | 0 | 6 | 4 | – | – |
-| attn-reverse | Quake strictly under | 17 | 2 | 0 | 11 | 1 | – | – |
-| attn-reverse | Wind all | 7 | 1 | 0 | 4 | 7 | – | – |
-| attn-reverse | Wind below | 10 | 0 | 0 | 8 | 6 | – | – |
-| attn-reverse | Wind less than | 8 | 1 | 0 | 6 | 10 | – | – |
-| attn-reverse | Wind strictly under | 10 | 0 | 0 | 9 | 10 | – | – |
-| attn-quiet | Replies | 745 | 30 | 15 | 697 | 78 | – | – |
-| attn-quiet | Wave all | 9 | 0 | 0 | 7 | 6 | – | – |
-| attn-quiet | Wave below | 12 | 1 | 0 | 7 | 7 | – | – |
-| attn-quiet | Wave less than | 12 | 2 | 1 | 10 | 5 | – | – |
-| attn-quiet | Wave strictly under | 13 | 2 | 2 | 10 | 8 | – | – |
-| attn-quiet | Quake all | 8 | 4 | 0 | 4 | 4 | – | – |
-| attn-quiet | Quake below | 9 | 4 | 0 | 6 | 3 | – | – |
-| attn-quiet | Quake less than | 16 | 6 | 1 | 8 | 2 | – | – |
-| attn-quiet | Quake strictly under | 20 | 6 | 1 | 12 | 0 | – | – |
-| attn-quiet | Wind all | 9 | 3 | 0 | 6 | 5 | – | – |
-| attn-quiet | Wind below | 12 | 2 | 0 | 9 | 5 | – | – |
-| attn-quiet | Wind less than | 10 | 3 | 0 | 8 | 8 | – | – |
-| attn-quiet | Wind strictly under | 11 | 1 | 0 | 10 | 9 | – | – |
-| attn-restored | Replies | 730 | 0 | 0 | 699 | 76 | – | – |
-| attn-restored | Wave all | 9 | 0 | 0 | 7 | 6 | – | – |
-| attn-restored | Wave below | 11 | 0 | 0 | 7 | 7 | – | – |
-| attn-restored | Wave less than | 11 | 0 | 0 | 8 | 7 | – | – |
-| attn-restored | Wave strictly under | 13 | 0 | 0 | 12 | 6 | – | – |
-| attn-restored | Quake all | 4 | 0 | 0 | 4 | 4 | – | – |
-| attn-restored | Quake below | 5 | 0 | 0 | 5 | 4 | – | – |
-| attn-restored | Quake less than | 11 | 0 | 0 | 6 | 4 | – | – |
-| attn-restored | Quake strictly under | 15 | 0 | 0 | 10 | 2 | – | – |
-| attn-restored | Wind all | 6 | 0 | 0 | 3 | 8 | – | – |
-| attn-restored | Wind below | 10 | 0 | 0 | 8 | 6 | – | – |
-| attn-restored | Wind less than | 7 | 0 | 0 | 5 | 11 | – | – |
-| attn-restored | Wind strictly under | 10 | 0 | 0 | 9 | 10 | – | – |
-| span-zero | Replies | 730 | 0 | 0 | 699 | 76 | – | – |
-| span-zero | Wave all | 9 | 0 | 0 | 7 | 6 | – | – |
-| span-zero | Wave below | 11 | 0 | 0 | 7 | 7 | – | – |
-| span-zero | Wave less than | 11 | 0 | 0 | 8 | 7 | – | – |
-| span-zero | Wave strictly under | 13 | 0 | 0 | 12 | 6 | – | – |
-| span-zero | Quake all | 4 | 0 | 0 | 4 | 4 | – | – |
-| span-zero | Quake below | 5 | 0 | 0 | 5 | 4 | – | – |
-| span-zero | Quake less than | 11 | 0 | 0 | 6 | 4 | – | – |
-| span-zero | Quake strictly under | 15 | 0 | 0 | 10 | 2 | – | – |
-| span-zero | Wind all | 6 | 0 | 0 | 3 | 8 | – | – |
-| span-zero | Wind below | 10 | 0 | 0 | 8 | 6 | – | – |
-| span-zero | Wind less than | 7 | 0 | 0 | 5 | 11 | – | – |
-| span-zero | Wind strictly under | 10 | 0 | 0 | 9 | 10 | – | – |
-| span-add | Replies | 738 | 23 | 15 | 706 | 69 | – | – |
-| span-add | Wave all | 9 | 1 | 1 | 7 | 6 | – | – |
-| span-add | Wave below | 11 | 2 | 2 | 7 | 7 | – | – |
-| span-add | Wave less than | 13 | 3 | 1 | 8 | 7 | – | – |
-| span-add | Wave strictly under | 12 | 0 | 1 | 11 | 7 | – | – |
-| span-add | Quake all | 7 | 3 | 0 | 5 | 3 | – | – |
-| span-add | Quake below | 7 | 3 | 1 | 5 | 4 | – | – |
-| span-add | Quake less than | 9 | 1 | 3 | 6 | 4 | – | – |
-| span-add | Quake strictly under | 12 | 1 | 4 | 9 | 3 | – | – |
-| span-add | Wind all | 10 | 4 | 0 | 6 | 5 | – | – |
-| span-add | Wind below | 12 | 2 | 0 | 9 | 5 | – | – |
-| span-add | Wind less than | 15 | 8 | 0 | 10 | 6 | – | – |
-| span-add | Wind strictly under | 12 | 2 | 0 | 10 | 9 | – | – |
-| span-reverse | Replies | 729 | 23 | 24 | 686 | 89 | – | – |
-| span-reverse | Wave all | 8 | 1 | 2 | 6 | 7 | – | – |
-| span-reverse | Wave below | 11 | 2 | 2 | 6 | 8 | – | – |
-| span-reverse | Wave less than | 9 | 0 | 2 | 6 | 9 | – | – |
-| span-reverse | Wave strictly under | 11 | 1 | 3 | 9 | 9 | – | – |
-| span-reverse | Quake all | 7 | 4 | 1 | 4 | 4 | – | – |
-| span-reverse | Quake below | 7 | 4 | 2 | 5 | 4 | – | – |
-| span-reverse | Quake less than | 17 | 6 | 0 | 9 | 1 | – | – |
-| span-reverse | Quake strictly under | 21 | 6 | 0 | 12 | 0 | – | – |
-| span-reverse | Wind all | 4 | 0 | 2 | 3 | 8 | – | – |
-| span-reverse | Wind below | 8 | 0 | 2 | 6 | 8 | – | – |
-| span-reverse | Wind less than | 4 | 0 | 3 | 3 | 13 | – | – |
-| span-reverse | Wind strictly under | 5 | 0 | 5 | 4 | 15 | – | – |
-| span-active | Replies | 738 | 23 | 15 | 706 | 69 | – | – |
-| span-active | Wave all | 9 | 1 | 1 | 7 | 6 | – | – |
-| span-active | Wave below | 11 | 2 | 2 | 7 | 7 | – | – |
-| span-active | Wave less than | 13 | 3 | 1 | 8 | 7 | – | – |
-| span-active | Wave strictly under | 12 | 0 | 1 | 11 | 7 | – | – |
-| span-active | Quake all | 7 | 3 | 0 | 5 | 3 | – | – |
-| span-active | Quake below | 7 | 3 | 1 | 5 | 4 | – | – |
-| span-active | Quake less than | 9 | 1 | 3 | 6 | 4 | – | – |
-| span-active | Quake strictly under | 12 | 1 | 4 | 9 | 3 | – | – |
-| span-active | Wind all | 10 | 4 | 0 | 6 | 5 | – | – |
-| span-active | Wind below | 12 | 2 | 0 | 9 | 5 | – | – |
-| span-active | Wind less than | 15 | 8 | 0 | 10 | 6 | – | – |
-| span-active | Wind strictly under | 12 | 2 | 0 | 10 | 9 | – | – |
-| span-weight | Replies | 738 | 23 | 15 | 706 | 69 | – | – |
-| span-weight | Wave all | 9 | 1 | 1 | 7 | 6 | – | – |
-| span-weight | Wave below | 11 | 2 | 2 | 7 | 7 | – | – |
-| span-weight | Wave less than | 13 | 3 | 1 | 8 | 7 | – | – |
-| span-weight | Wave strictly under | 12 | 0 | 1 | 11 | 7 | – | – |
-| span-weight | Quake all | 7 | 3 | 0 | 5 | 3 | – | – |
-| span-weight | Quake below | 7 | 3 | 1 | 5 | 4 | – | – |
-| span-weight | Quake less than | 9 | 1 | 3 | 6 | 4 | – | – |
-| span-weight | Quake strictly under | 12 | 1 | 4 | 9 | 3 | – | – |
-| span-weight | Wind all | 10 | 4 | 0 | 6 | 5 | – | – |
-| span-weight | Wind below | 12 | 2 | 0 | 9 | 5 | – | – |
-| span-weight | Wind less than | 15 | 8 | 0 | 10 | 6 | – | – |
-| span-weight | Wind strictly under | 12 | 2 | 0 | 10 | 9 | – | – |
-| span-origin | Replies | 730 | 0 | 0 | 699 | 76 | – | – |
-| span-origin | Wave all | 9 | 0 | 0 | 7 | 6 | – | – |
-| span-origin | Wave below | 11 | 0 | 0 | 7 | 7 | – | – |
-| span-origin | Wave less than | 11 | 0 | 0 | 8 | 7 | – | – |
-| span-origin | Wave strictly under | 13 | 0 | 0 | 12 | 6 | – | – |
-| span-origin | Quake all | 4 | 0 | 0 | 4 | 4 | – | – |
-| span-origin | Quake below | 5 | 0 | 0 | 5 | 4 | – | – |
-| span-origin | Quake less than | 11 | 0 | 0 | 6 | 4 | – | – |
-| span-origin | Quake strictly under | 15 | 0 | 0 | 10 | 2 | – | – |
-| span-origin | Wind all | 6 | 0 | 0 | 3 | 8 | – | – |
-| span-origin | Wind below | 10 | 0 | 0 | 8 | 6 | – | – |
-| span-origin | Wind less than | 7 | 0 | 0 | 5 | 11 | – | – |
-| span-origin | Wind strictly under | 10 | 0 | 0 | 9 | 10 | – | – |
-| 120B direct | Replies | 775 | 76 | 31 | 775 | 0 | – | – |
-| 120B direct | Wave all | 13 | 6 | 2 | 13 | 0 | – | – |
-| 120B direct | Wave below | 14 | 7 | 4 | 14 | 0 | – | – |
-| 120B direct | Wave less than | 15 | 7 | 3 | 15 | 0 | – | – |
-| 120B direct | Wave strictly under | 18 | 6 | 1 | 18 | 0 | – | – |
-| 120B direct | Quake all | 8 | 4 | 0 | 8 | 0 | – | – |
-| 120B direct | Quake below | 9 | 4 | 0 | 9 | 0 | – | – |
-| 120B direct | Quake less than | 10 | 4 | 5 | 10 | 0 | – | – |
-| 120B direct | Quake strictly under | 12 | 2 | 5 | 12 | 0 | – | – |
-| 120B direct | Wind all | 11 | 8 | 3 | 11 | 0 | – | – |
-| 120B direct | Wind below | 14 | 6 | 2 | 14 | 0 | – | – |
-| 120B direct | Wind less than | 16 | 11 | 2 | 16 | 0 | – | – |
-| 120B direct | Wind strictly under | 19 | 10 | 1 | 19 | 0 | – | – |
+| parent | Replies | 730 | 0 | 0 | 699 | 76 | 730 | 134 |
+| parent | Wave all | 9 | 0 | 0 | 7 | 6 | 9 | 15 |
+| parent | Wave below | 11 | 0 | 0 | 7 | 7 | 11 | 13 |
+| parent | Wave less than | 11 | 0 | 0 | 8 | 7 | 11 | 13 |
+| parent | Wave strictly under | 13 | 0 | 0 | 12 | 6 | 13 | 11 |
+| parent | Quake all | 4 | 0 | 0 | 4 | 4 | 4 | 20 |
+| parent | Quake below | 5 | 0 | 0 | 5 | 4 | 5 | 19 |
+| parent | Quake less than | 11 | 0 | 0 | 6 | 4 | 11 | 13 |
+| parent | Quake strictly under | 15 | 0 | 0 | 10 | 2 | 15 | 9 |
+| parent | Wind all | 6 | 0 | 0 | 3 | 8 | 6 | 18 |
+| parent | Wind below | 10 | 0 | 0 | 8 | 6 | 10 | 14 |
+| parent | Wind less than | 7 | 0 | 0 | 5 | 11 | 7 | 17 |
+| parent | Wind strictly under | 10 | 0 | 0 | 9 | 10 | 10 | 14 |
+| attn-one | Replies | 725 | 1 | 6 | 694 | 81 | 725 | 139 |
+| attn-one | Wave all | 9 | 0 | 0 | 7 | 6 | 9 | 15 |
+| attn-one | Wave below | 11 | 0 | 0 | 7 | 7 | 11 | 13 |
+| attn-one | Wave less than | 10 | 0 | 1 | 7 | 8 | 10 | 14 |
+| attn-one | Wave strictly under | 13 | 0 | 0 | 12 | 6 | 13 | 11 |
+| attn-one | Quake all | 4 | 0 | 0 | 4 | 4 | 4 | 20 |
+| attn-one | Quake below | 4 | 0 | 1 | 4 | 5 | 4 | 20 |
+| attn-one | Quake less than | 10 | 0 | 1 | 6 | 4 | 10 | 14 |
+| attn-one | Quake strictly under | 15 | 0 | 0 | 10 | 2 | 15 | 9 |
+| attn-one | Wind all | 6 | 0 | 0 | 3 | 8 | 6 | 18 |
+| attn-one | Wind below | 10 | 1 | 1 | 7 | 7 | 10 | 14 |
+| attn-one | Wind less than | 7 | 0 | 0 | 5 | 11 | 7 | 17 |
+| attn-one | Wind strictly under | 9 | 0 | 1 | 8 | 11 | 9 | 15 |
+| attn-double | Replies | 715 | 1 | 16 | 686 | 89 | 715 | 149 |
+| attn-double | Wave all | 7 | 0 | 2 | 5 | 8 | 7 | 17 |
+| attn-double | Wave below | 10 | 0 | 1 | 6 | 8 | 10 | 14 |
+| attn-double | Wave less than | 9 | 0 | 2 | 6 | 9 | 9 | 15 |
+| attn-double | Wave strictly under | 10 | 0 | 3 | 9 | 9 | 10 | 14 |
+| attn-double | Quake all | 3 | 0 | 1 | 3 | 5 | 3 | 21 |
+| attn-double | Quake below | 3 | 0 | 2 | 3 | 6 | 3 | 21 |
+| attn-double | Quake less than | 10 | 0 | 1 | 6 | 4 | 10 | 14 |
+| attn-double | Quake strictly under | 15 | 0 | 0 | 10 | 2 | 15 | 9 |
+| attn-double | Wind all | 6 | 0 | 0 | 3 | 8 | 6 | 18 |
+| attn-double | Wind below | 8 | 0 | 2 | 6 | 8 | 8 | 16 |
+| attn-double | Wind less than | 7 | 0 | 0 | 5 | 11 | 7 | 17 |
+| attn-double | Wind strictly under | 8 | 0 | 2 | 7 | 12 | 8 | 16 |
+| attn-reverse | Replies | 737 | 7 | 0 | 704 | 71 | 737 | 127 |
+| attn-reverse | Wave all | 10 | 1 | 0 | 7 | 6 | 10 | 14 |
+| attn-reverse | Wave below | 12 | 1 | 0 | 7 | 7 | 12 | 12 |
+| attn-reverse | Wave less than | 12 | 1 | 0 | 9 | 6 | 12 | 12 |
+| attn-reverse | Wave strictly under | 13 | 0 | 0 | 12 | 6 | 13 | 11 |
+| attn-reverse | Quake all | 4 | 0 | 0 | 4 | 4 | 4 | 20 |
+| attn-reverse | Quake below | 5 | 0 | 0 | 5 | 4 | 5 | 19 |
+| attn-reverse | Quake less than | 11 | 0 | 0 | 6 | 4 | 11 | 13 |
+| attn-reverse | Quake strictly under | 17 | 2 | 0 | 11 | 1 | 17 | 7 |
+| attn-reverse | Wind all | 7 | 1 | 0 | 4 | 7 | 7 | 17 |
+| attn-reverse | Wind below | 10 | 0 | 0 | 8 | 6 | 10 | 14 |
+| attn-reverse | Wind less than | 8 | 1 | 0 | 6 | 10 | 8 | 16 |
+| attn-reverse | Wind strictly under | 10 | 0 | 0 | 9 | 10 | 10 | 14 |
+| attn-quiet | Replies | 745 | 30 | 15 | 697 | 78 | 745 | 119 |
+| attn-quiet | Wave all | 9 | 0 | 0 | 7 | 6 | 9 | 15 |
+| attn-quiet | Wave below | 12 | 1 | 0 | 7 | 7 | 12 | 12 |
+| attn-quiet | Wave less than | 12 | 2 | 1 | 10 | 5 | 12 | 12 |
+| attn-quiet | Wave strictly under | 13 | 2 | 2 | 10 | 8 | 13 | 11 |
+| attn-quiet | Quake all | 8 | 4 | 0 | 4 | 4 | 8 | 16 |
+| attn-quiet | Quake below | 9 | 4 | 0 | 6 | 3 | 9 | 15 |
+| attn-quiet | Quake less than | 16 | 6 | 1 | 8 | 2 | 16 | 8 |
+| attn-quiet | Quake strictly under | 20 | 6 | 1 | 12 | 0 | 20 | 4 |
+| attn-quiet | Wind all | 9 | 3 | 0 | 6 | 5 | 9 | 15 |
+| attn-quiet | Wind below | 12 | 2 | 0 | 9 | 5 | 12 | 12 |
+| attn-quiet | Wind less than | 10 | 3 | 0 | 8 | 8 | 10 | 14 |
+| attn-quiet | Wind strictly under | 11 | 1 | 0 | 10 | 9 | 11 | 13 |
+| attn-restored | Replies | 730 | 0 | 0 | 699 | 76 | 730 | 134 |
+| attn-restored | Wave all | 9 | 0 | 0 | 7 | 6 | 9 | 15 |
+| attn-restored | Wave below | 11 | 0 | 0 | 7 | 7 | 11 | 13 |
+| attn-restored | Wave less than | 11 | 0 | 0 | 8 | 7 | 11 | 13 |
+| attn-restored | Wave strictly under | 13 | 0 | 0 | 12 | 6 | 13 | 11 |
+| attn-restored | Quake all | 4 | 0 | 0 | 4 | 4 | 4 | 20 |
+| attn-restored | Quake below | 5 | 0 | 0 | 5 | 4 | 5 | 19 |
+| attn-restored | Quake less than | 11 | 0 | 0 | 6 | 4 | 11 | 13 |
+| attn-restored | Quake strictly under | 15 | 0 | 0 | 10 | 2 | 15 | 9 |
+| attn-restored | Wind all | 6 | 0 | 0 | 3 | 8 | 6 | 18 |
+| attn-restored | Wind below | 10 | 0 | 0 | 8 | 6 | 10 | 14 |
+| attn-restored | Wind less than | 7 | 0 | 0 | 5 | 11 | 7 | 17 |
+| attn-restored | Wind strictly under | 10 | 0 | 0 | 9 | 10 | 10 | 14 |
+| span-zero | Replies | 730 | 0 | 0 | 699 | 76 | 730 | 134 |
+| span-zero | Wave all | 9 | 0 | 0 | 7 | 6 | 9 | 15 |
+| span-zero | Wave below | 11 | 0 | 0 | 7 | 7 | 11 | 13 |
+| span-zero | Wave less than | 11 | 0 | 0 | 8 | 7 | 11 | 13 |
+| span-zero | Wave strictly under | 13 | 0 | 0 | 12 | 6 | 13 | 11 |
+| span-zero | Quake all | 4 | 0 | 0 | 4 | 4 | 4 | 20 |
+| span-zero | Quake below | 5 | 0 | 0 | 5 | 4 | 5 | 19 |
+| span-zero | Quake less than | 11 | 0 | 0 | 6 | 4 | 11 | 13 |
+| span-zero | Quake strictly under | 15 | 0 | 0 | 10 | 2 | 15 | 9 |
+| span-zero | Wind all | 6 | 0 | 0 | 3 | 8 | 6 | 18 |
+| span-zero | Wind below | 10 | 0 | 0 | 8 | 6 | 10 | 14 |
+| span-zero | Wind less than | 7 | 0 | 0 | 5 | 11 | 7 | 17 |
+| span-zero | Wind strictly under | 10 | 0 | 0 | 9 | 10 | 10 | 14 |
+| span-add | Replies | 738 | 23 | 15 | 706 | 69 | 738 | 126 |
+| span-add | Wave all | 9 | 1 | 1 | 7 | 6 | 9 | 15 |
+| span-add | Wave below | 11 | 2 | 2 | 7 | 7 | 11 | 13 |
+| span-add | Wave less than | 13 | 3 | 1 | 8 | 7 | 13 | 11 |
+| span-add | Wave strictly under | 12 | 0 | 1 | 11 | 7 | 12 | 12 |
+| span-add | Quake all | 7 | 3 | 0 | 5 | 3 | 7 | 17 |
+| span-add | Quake below | 7 | 3 | 1 | 5 | 4 | 7 | 17 |
+| span-add | Quake less than | 9 | 1 | 3 | 6 | 4 | 9 | 15 |
+| span-add | Quake strictly under | 12 | 1 | 4 | 9 | 3 | 12 | 12 |
+| span-add | Wind all | 10 | 4 | 0 | 6 | 5 | 10 | 14 |
+| span-add | Wind below | 12 | 2 | 0 | 9 | 5 | 12 | 12 |
+| span-add | Wind less than | 15 | 8 | 0 | 10 | 6 | 15 | 9 |
+| span-add | Wind strictly under | 12 | 2 | 0 | 10 | 9 | 12 | 12 |
+| span-reverse | Replies | 729 | 23 | 24 | 686 | 89 | 729 | 135 |
+| span-reverse | Wave all | 8 | 1 | 2 | 6 | 7 | 8 | 16 |
+| span-reverse | Wave below | 11 | 2 | 2 | 6 | 8 | 11 | 13 |
+| span-reverse | Wave less than | 9 | 0 | 2 | 6 | 9 | 9 | 15 |
+| span-reverse | Wave strictly under | 11 | 1 | 3 | 9 | 9 | 11 | 13 |
+| span-reverse | Quake all | 7 | 4 | 1 | 4 | 4 | 7 | 17 |
+| span-reverse | Quake below | 7 | 4 | 2 | 5 | 4 | 7 | 17 |
+| span-reverse | Quake less than | 17 | 6 | 0 | 9 | 1 | 17 | 7 |
+| span-reverse | Quake strictly under | 21 | 6 | 0 | 12 | 0 | 21 | 3 |
+| span-reverse | Wind all | 4 | 0 | 2 | 3 | 8 | 4 | 20 |
+| span-reverse | Wind below | 8 | 0 | 2 | 6 | 8 | 8 | 16 |
+| span-reverse | Wind less than | 4 | 0 | 3 | 3 | 13 | 4 | 20 |
+| span-reverse | Wind strictly under | 5 | 0 | 5 | 4 | 15 | 5 | 19 |
+| span-active | Replies | 738 | 23 | 15 | 706 | 69 | 738 | 126 |
+| span-active | Wave all | 9 | 1 | 1 | 7 | 6 | 9 | 15 |
+| span-active | Wave below | 11 | 2 | 2 | 7 | 7 | 11 | 13 |
+| span-active | Wave less than | 13 | 3 | 1 | 8 | 7 | 13 | 11 |
+| span-active | Wave strictly under | 12 | 0 | 1 | 11 | 7 | 12 | 12 |
+| span-active | Quake all | 7 | 3 | 0 | 5 | 3 | 7 | 17 |
+| span-active | Quake below | 7 | 3 | 1 | 5 | 4 | 7 | 17 |
+| span-active | Quake less than | 9 | 1 | 3 | 6 | 4 | 9 | 15 |
+| span-active | Quake strictly under | 12 | 1 | 4 | 9 | 3 | 12 | 12 |
+| span-active | Wind all | 10 | 4 | 0 | 6 | 5 | 10 | 14 |
+| span-active | Wind below | 12 | 2 | 0 | 9 | 5 | 12 | 12 |
+| span-active | Wind less than | 15 | 8 | 0 | 10 | 6 | 15 | 9 |
+| span-active | Wind strictly under | 12 | 2 | 0 | 10 | 9 | 12 | 12 |
+| span-weight | Replies | 738 | 23 | 15 | 706 | 69 | 738 | 126 |
+| span-weight | Wave all | 9 | 1 | 1 | 7 | 6 | 9 | 15 |
+| span-weight | Wave below | 11 | 2 | 2 | 7 | 7 | 11 | 13 |
+| span-weight | Wave less than | 13 | 3 | 1 | 8 | 7 | 13 | 11 |
+| span-weight | Wave strictly under | 12 | 0 | 1 | 11 | 7 | 12 | 12 |
+| span-weight | Quake all | 7 | 3 | 0 | 5 | 3 | 7 | 17 |
+| span-weight | Quake below | 7 | 3 | 1 | 5 | 4 | 7 | 17 |
+| span-weight | Quake less than | 9 | 1 | 3 | 6 | 4 | 9 | 15 |
+| span-weight | Quake strictly under | 12 | 1 | 4 | 9 | 3 | 12 | 12 |
+| span-weight | Wind all | 10 | 4 | 0 | 6 | 5 | 10 | 14 |
+| span-weight | Wind below | 12 | 2 | 0 | 9 | 5 | 12 | 12 |
+| span-weight | Wind less than | 15 | 8 | 0 | 10 | 6 | 15 | 9 |
+| span-weight | Wind strictly under | 12 | 2 | 0 | 10 | 9 | 12 | 12 |
+| span-origin | Replies | 730 | 0 | 0 | 699 | 76 | 730 | 134 |
+| span-origin | Wave all | 9 | 0 | 0 | 7 | 6 | 9 | 15 |
+| span-origin | Wave below | 11 | 0 | 0 | 7 | 7 | 11 | 13 |
+| span-origin | Wave less than | 11 | 0 | 0 | 8 | 7 | 11 | 13 |
+| span-origin | Wave strictly under | 13 | 0 | 0 | 12 | 6 | 13 | 11 |
+| span-origin | Quake all | 4 | 0 | 0 | 4 | 4 | 4 | 20 |
+| span-origin | Quake below | 5 | 0 | 0 | 5 | 4 | 5 | 19 |
+| span-origin | Quake less than | 11 | 0 | 0 | 6 | 4 | 11 | 13 |
+| span-origin | Quake strictly under | 15 | 0 | 0 | 10 | 2 | 15 | 9 |
+| span-origin | Wind all | 6 | 0 | 0 | 3 | 8 | 6 | 18 |
+| span-origin | Wind below | 10 | 0 | 0 | 8 | 6 | 10 | 14 |
+| span-origin | Wind less than | 7 | 0 | 0 | 5 | 11 | 7 | 17 |
+| span-origin | Wind strictly under | 10 | 0 | 0 | 9 | 10 | 10 | 14 |
+| 120B direct | Replies | 775 | 76 | 31 | 775 | 0 | 775 | 89 |
+| 120B direct | Wave all | 13 | 6 | 2 | 13 | 0 | 13 | 11 |
+| 120B direct | Wave below | 14 | 7 | 4 | 14 | 0 | 14 | 10 |
+| 120B direct | Wave less than | 15 | 7 | 3 | 15 | 0 | 15 | 9 |
+| 120B direct | Wave strictly under | 18 | 6 | 1 | 18 | 0 | 18 | 6 |
+| 120B direct | Quake all | 8 | 4 | 0 | 8 | 0 | 8 | 16 |
+| 120B direct | Quake below | 9 | 4 | 0 | 9 | 0 | 9 | 15 |
+| 120B direct | Quake less than | 10 | 4 | 5 | 10 | 0 | 10 | 14 |
+| 120B direct | Quake strictly under | 12 | 2 | 5 | 12 | 0 | 12 | 12 |
+| 120B direct | Wind all | 11 | 8 | 3 | 11 | 0 | 11 | 13 |
+| 120B direct | Wind below | 14 | 6 | 2 | 14 | 0 | 14 | 10 |
+| 120B direct | Wind less than | 16 | 11 | 2 | 16 | 0 | 16 | 8 |
+| 120B direct | Wind strictly under | 19 | 10 | 1 | 19 | 0 | 19 | 5 |
+| 120B deliberating | Replies | 864 | 134 | 0 | 775 | 0 | 864 | 0 |
+| 120B deliberating | Wave all | 24 | 15 | 0 | 13 | 0 | 24 | 0 |
+| 120B deliberating | Wave below | 24 | 13 | 0 | 14 | 0 | 24 | 0 |
+| 120B deliberating | Wave less than | 24 | 13 | 0 | 15 | 0 | 24 | 0 |
+| 120B deliberating | Wave strictly under | 24 | 11 | 0 | 18 | 0 | 24 | 0 |
+| 120B deliberating | Quake all | 24 | 20 | 0 | 8 | 0 | 24 | 0 |
+| 120B deliberating | Quake below | 24 | 19 | 0 | 9 | 0 | 24 | 0 |
+| 120B deliberating | Quake less than | 24 | 13 | 0 | 10 | 0 | 24 | 0 |
+| 120B deliberating | Quake strictly under | 24 | 9 | 0 | 12 | 0 | 24 | 0 |
+| 120B deliberating | Wind all | 24 | 18 | 0 | 11 | 0 | 24 | 0 |
+| 120B deliberating | Wind below | 24 | 14 | 0 | 14 | 0 | 24 | 0 |
+| 120B deliberating | Wind less than | 24 | 17 | 0 | 16 | 0 | 24 | 0 |
+| 120B deliberating | Wind strictly under | 24 | 14 | 0 | 19 | 0 | 24 | 0 |
 
 ### Which positions produce the gains and losses?
 
@@ -33451,10 +33465,11 @@ Independent is a conversion check because its verdict scores were already availa
 
 | Approach | Correct /864 | Gained | Lost | Groups /72 | Wave | Quake | Wind | Pairs up | Pairs down | p | Teacher losses |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| ordinary | 734 | 0 | 0 | 20 | 247 | 246 | 241 | 0 | 0 | 1 | — |
-| middle | 809 | 93 | 18 | 47 | 271 | 264 | 274 | 18 | 2 | 0.0001392 | — |
-| final | 724 | 58 | 68 | 32 | 251 | 247 | 226 | 9 | 13 | 0.7377 | — |
-| 120B direct | 775 | 73 | 32 | 32 | 263 | 247 | 265 | 15 | 5 | 0.03142 | — |
+| ordinary | 734 | 0 | 0 | 20 | 247 | 246 | 241 | 0 | 0 | 1 | 130 |
+| middle | 809 | 93 | 18 | 47 | 271 | 264 | 274 | 18 | 2 | 0.0001392 | 55 |
+| final | 724 | 58 | 68 | 32 | 251 | 247 | 226 | 9 | 13 | 0.7377 | 140 |
+| 120B direct | 775 | 73 | 32 | 32 | 263 | 247 | 265 | 15 | 5 | 0.03142 | 89 |
+| 120B deliberating | 864 | 130 | 0 | 72 | 288 | 288 | 288 | 21 | 0 | 9.537e-07 | 0 |
 
 **Third panel.** Each of the three subjects has 480 questions. The evaluation took 201.2 seconds jointly, including model loading, shared prompts, 24 full repeats and 24 alternate continuations checked with a fresh cache. All controls matched. The runtime reported 2,204.73 MiB of buffers including 52.00 MiB of GPU key and value storage. Buffer totals omit other process memory. This joint run does not establish individual latency.
 
@@ -33513,6 +33528,12 @@ Reconstruction checks compare with recorded original states on the same 864 prom
 | compact | 0.00787 | 0.00577 | 0.02149 | 1 |
 | low | 0.00642 | 0.00613 | 0.02533 | 0 |
 
+**CPU runs with 144 questions.** Each measurement uses one prompt at a time. First requires a correct first token. Agreement counts matching first choices between the forecast and execution. Error is the mean absolute difference in YES minus NO scores. Complete requires the right card and reading in addition to the verdict. Each group requires twelve complete replies. Teacher losses count successes by the 120B reference missed here, separately at 24 and 768 tokens. Times include model startup and generation. Buffers exclude other process memory. CPU uses four complete station pairs under a concurrent GPU workload, so its times depend on that load.
+
+| File | First | Agreement | Error | Complete | Gained | Lost | Groups | Lost at 24 | Lost at 768 | MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact-high | 80 | 135 | 0.1360 | 80 | 0 | 0 | 0 | 51 | 64 | 1,650.08 | 933.1 |
+
 ### Does separating the operator and the reading help?
 
 The two directions predict which comparison is requested and whether the reading reaches the threshold. Their signs must agree for YES. The training template supplies additional supervision about the comparison wording. At test time both predictors see only the same normalized input to the feed-forward block. Direct predicts the verdict from that input with one linear readout. Low is the 1.62 GB file and Compact the 1.38 GB file.
@@ -33549,6 +33570,50 @@ The next table recomputes the two local channel responses using the reloaded fou
 | gatepair138-25-on | 2240 | 2243 | 4.2084e-08 | 0.965 | 733 | 722 | 623 | 855 | 2,325,347,328 | 1,382,638,976 |
 | gatepair162-11-on | 1543 | 1550 | 3.1787e-08 | 0.966 | 845 | 861 | 842 | 857 | 2,785,542,144 | 1,621,321,088 |
 | gatepair162-25-on | 2 | 3 | 2.3406e-18 | 0.944 | 864 | 840 | 840 | 862 | 2,785,542,144 | 1,621,321,088 |
+
+**Independent generation.** All 864 responses require the correct decision, identifier and reading. The last subject is wind on Independent and temperature on Third. The last two loss columns count 120B successes missed at each of the teacher’s two token limits. Times cover batched generation. Reported buffer memory excludes other process allocations.
+
+Comparisons require correct answers and citations for one wording at all three or five values, including equality. Groups require that result for all four wordings.
+
+| File | Complete | Gained | Lost | Comparisons /288 | Groups /72 | Wave | Quake | Last subject | Lost at 24 | Lost at 768 | MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact-high | 498 | 0 | 0 | 3 | 0 | 165 | 167 | 166 | 287 | 366 | 3,226.91 | 25.8 |
+| gatepair138-11-on | 411 | 90 | 177 | 22 | 0 | 158 | 105 | 148 | 386 | 453 | 3,226.91 | 26.7 |
+| gatepair138-11-off | 496 | 6 | 8 | 1 | 0 | 167 | 165 | 164 | 288 | 368 | 3,226.91 | 25.6 |
+| gatepair138-11-reverse | 427 | 20 | 91 | 0 | 0 | 151 | 119 | 157 | 348 | 437 | 3,226.91 | 26.4 |
+| gatepair138-25-on | 609 | 153 | 42 | 113 | 2 | 200 | 217 | 192 | 222 | 255 | 3,226.91 | 25.6 |
+| gatepair138-25-off | 498 | 0 | 0 | 3 | 0 | 165 | 167 | 166 | 287 | 366 | 3,226.91 | 25.5 |
+| gatepair138-25-reverse | 239 | 65 | 324 | 11 | 0 | 77 | 67 | 95 | 544 | 625 | 3,226.91 | 25.9 |
+| gatepair138-origin | 498 | 0 | 0 | 3 | 0 | 165 | 167 | 166 | 287 | 366 | 3,226.91 | 25.8 |
+| paired-low | 730 | 0 | 0 | 163 | 19 | 246 | 247 | 237 | 76 | 134 | 3,460.58 | 28.2 |
+| gatepair162-11-on | 260 | 48 | 518 | 25 | 0 | 18 | 202 | 40 | 560 | 604 | 3,460.58 | 30.8 |
+| gatepair162-11-off | 733 | 5 | 2 | 165 | 19 | 247 | 249 | 237 | 75 | 131 | 3,460.58 | 28.3 |
+| gatepair162-11-reverse | 226 | 6 | 510 | 8 | 0 | 14 | 152 | 60 | 555 | 638 | 3,460.58 | 29.8 |
+| gatepair162-25-on | 764 | 35 | 1 | 194 | 29 | 256 | 262 | 246 | 61 | 100 | 3,460.58 | 28.1 |
+| gatepair162-25-off | 730 | 0 | 0 | 163 | 19 | 246 | 247 | 237 | 76 | 134 | 3,460.58 | 28.2 |
+| gatepair162-25-reverse | 661 | 2 | 71 | 119 | 7 | 212 | 230 | 219 | 129 | 203 | 3,460.58 | 28.8 |
+| gatepair162-origin | 730 | 0 | 0 | 163 | 19 | 246 | 247 | 237 | 76 | 134 | 3,460.58 | 28.5 |
+
+### Where did the two channels change the answer?
+
+Each row covers 864 batched replies. Right counts correct leading words, even when the rest of the answer fails. Other means the first word was neither YES nor NO. Failed after right includes every incorrect completion after the correct first word.
+
+Agree compares the first word to the local product reconstructed from the original prompt states and rounded rows. Toward and Away count direct YES to NO or NO to YES switches relative to the silenced output at that site. The reference sign stays fixed even when we reverse the output. Gains and losses require the whole answer including the evidence and also use the silenced control. The edit acts on all positions, so the generated answer need not follow the reconstructed sign.
+
+| File | Right | Other | Failed after right | Agree | Toward | Away | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| gatepair138-11-off | 505 | 0 | 9 | 564 | 0 | 0 | 0 | 0 |
+| gatepair138-11-on | 550 | 0 | 139 | 567 | 85 | 82 | 89 | 174 |
+| gatepair138-11-reverse | 499 | 0 | 72 | 574 | 23 | 13 | 21 | 90 |
+| gatepair138-25-off | 508 | 0 | 10 | 563 | 0 | 0 | 0 | 0 |
+| gatepair138-25-on | 615 | 0 | 6 | 754 | 191 | 0 | 153 | 42 |
+| gatepair138-25-reverse | 245 | 0 | 6 | 172 | 1 | 392 | 65 | 324 |
+| gatepair162-11-off | 759 | 0 | 26 | 739 | 0 | 0 | 0 | 0 |
+| gatepair162-11-on | 409 | 141 | 149 | 391 | 95 | 306 | 46 | 519 |
+| gatepair162-11-reverse | 439 | 216 | 213 | 444 | 16 | 118 | 6 | 513 |
+| gatepair162-25-off | 757 | 0 | 27 | 775 | 0 | 0 | 0 | 0 |
+| gatepair162-25-on | 791 | 0 | 27 | 811 | 36 | 0 | 35 | 1 |
+| gatepair162-25-reverse | 685 | 0 | 24 | 701 | 0 | 74 | 2 | 71 |
 
 ### Did the tied rows improve independent decisions?
 
@@ -34710,6 +34775,116 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | direct | span138-weight | web | 48 | 7 | 6 | 2 | 3 | 1 | 2 | 23 | 6 | 17 |
 | direct | span138-local | facts | 144 | 113 | 113 | 0 | 0 | 0 | 0 | 60 | 42 | 18 |
 | direct | span138-local | web | 48 | 7 | 11 | 4 | 0 | 1 | 0 | 23 | 10 | 13 |
+
+### Can two channels preserve the smaller file's searches?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | gatepair138-25-on | intact | All searches | 192 | 29 | 30 | 28 | 27 | 47 | 4 | 43 | 3 | 9 |
+| direct | gatepair138-25-on | intact | All readings | 48 | 36 | 11 | 0 | 25 | 33 | 6 | 27 | 0 | 22 |
+| direct | gatepair138-25-on | compact-high | All searches | 192 | 37 | 30 | 2 | 9 | 47 | 4 | 43 | 1 | 4 |
+| direct | gatepair138-25-on | compact-high | All readings | 48 | 1 | 11 | 10 | 0 | 33 | 6 | 27 | 5 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | gatepair138-25-on | Database then web | 96 | 0 | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | gatepair138-25-on | Database | 48 | 0 | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | gatepair138-25-on | Web | 48 | 29 | 4 | 2 | 27 | 21 | 4 | 0 | 0 | 0 | 2 | 0 |
+| direct | gatepair138-25-on | Read | 48 | 36 | 11 | 0 | 25 | 0 | 0 | 0 | 19 | 4 | 2 | 0 |
+
+The table below counts individual tool decisions against compact-high. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | compact-high | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | gatepair138-25-on | Database then web | 96 | 15 | 8 | 1 | 8 | 0 | 0 | 5 | 0 | 1 | 2 | 0 |
+| direct | gatepair138-25-on | Database | 48 | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | gatepair138-25-on | Web | 48 | 4 | 4 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | gatepair138-25-on | Read | 48 | 1 | 11 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | gatepair138-25-on | intact | All searches | All | 28 | 27 | 11 | 7 | 6 | 1 |
+| direct | gatepair138-25-on | intact | All searches | Teacher | 3 | 9 | 2 | 5 | 17 | 0.21875 |
+| direct | gatepair138-25-on | intact | All readings | All | 0 | 25 | 0 | 19 | 5 | 3.8147e-06 |
+| direct | gatepair138-25-on | intact | All readings | Teacher | 0 | 22 | 0 | 16 | 8 | 3.05176e-05 |
+| direct | gatepair138-25-on | compact-high | All searches | All | 2 | 9 | 1 | 8 | 15 | 0.0390625 |
+| direct | gatepair138-25-on | compact-high | All searches | Teacher | 1 | 4 | 1 | 4 | 19 | 0.375 |
+| direct | gatepair138-25-on | compact-high | All readings | All | 10 | 0 | 10 | 0 | 14 | 0.00195312 |
+| direct | gatepair138-25-on | compact-high | All readings | Teacher | 5 | 0 | 5 | 0 | 19 | 0.0625 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | gatepair138-25-on | 15.25 | 3,226.91 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is compact-high. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | gatepair138-25-on | facts | 144 | 113 | 112 | 0 | 1 | 0 | 0 | 60 | 42 | 18 |
+| direct | gatepair138-25-on | web | 48 | 7 | 7 | 1 | 1 | 0 | 0 | 23 | 7 | 16 |
+
+### Can two channels preserve the wider file's searches?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | gatepair162-25-on | intact | All searches | 192 | 29 | 132 | 118 | 15 | 47 | 31 | 16 | 24 | 3 |
+| direct | gatepair162-25-on | intact | All readings | 48 | 36 | 43 | 10 | 3 | 33 | 30 | 3 | 4 | 2 |
+| direct | gatepair162-25-on | paired-low | All searches | 192 | 133 | 132 | 9 | 10 | 47 | 31 | 16 | 0 | 1 |
+| direct | gatepair162-25-on | paired-low | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | gatepair162-25-on | Database then web | 96 | 0 | 76 | 76 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | gatepair162-25-on | Database | 48 | 0 | 35 | 35 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | gatepair162-25-on | Web | 48 | 29 | 21 | 7 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | gatepair162-25-on | Read | 48 | 36 | 43 | 10 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+
+The table below counts individual tool decisions against paired-low. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | paired-low | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | gatepair162-25-on | Database then web | 96 | 81 | 76 | 1 | 6 | 0 | 2 | 4 | 0 | 0 | 0 | 0 |
+| direct | gatepair162-25-on | Database | 48 | 31 | 35 | 8 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 |
+| direct | gatepair162-25-on | Web | 48 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | gatepair162-25-on | Read | 48 | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | gatepair162-25-on | intact | All searches | All | 118 | 15 | 23 | 1 | 0 | 3.57628e-07 |
+| direct | gatepair162-25-on | intact | All searches | Teacher | 24 | 3 | 11 | 2 | 11 | 0.00634766 |
+| direct | gatepair162-25-on | intact | All readings | All | 10 | 3 | 10 | 3 | 11 | 0.0922852 |
+| direct | gatepair162-25-on | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | gatepair162-25-on | paired-low | All searches | All | 9 | 10 | 7 | 8 | 9 | 1 |
+| direct | gatepair162-25-on | paired-low | All searches | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | gatepair162-25-on | paired-low | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | gatepair162-25-on | paired-low | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | gatepair162-25-on | 19.98 | 3,460.58 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is paired-low. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | gatepair162-25-on | facts | 144 | 143 | 142 | 1 | 2 | 1 | 2 | 60 | 60 | 0 |
+| direct | gatepair162-25-on | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
 
 ### Can a protected arithmetic update survive export?
 

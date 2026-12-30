@@ -2,7 +2,9 @@
 
 Protecting the directions used for tool calls preserved 127 of 128 successful searches while the 1.62 GB student improved from 10 to 15 of 32 multiplication pairs. Shuffling the protected directions preserved 114 searches. The protected edit still lost one search and two multiplication pairs the 120B teacher solved.
 
-[Two separate questions](INQUIRY.md#what-if-the-model-reads-the-wording-and-the-number-separately) helped both widths on the familiar 864 records. At layer 11 the narrower file’s readout went from 507 original decisions to 761, and the wider file’s from 760 to 849. The full model still needs to return the evidence and handle new questions.
+[Rewriting two channels in the final layer](INQUIRY.md#did-two-channels-change-complete-answers) improved both files without increasing their size. On 864 supplied histories the 1.62 GB student went from 730 to 764 complete answers, gaining 35 and losing one. The 1.38 GB model went from 498 to 609, gaining 153 and losing 42. The 120B teacher solved all 864 with its longer budget. [Autonomous search declined](INQUIRY.md#did-the-two-channels-preserve-autonomous-search) at both sizes.
+
+[Reading the wording and the number separately](INQUIRY.md#what-if-the-model-reads-the-wording-and-the-number-separately) worked best at layer 11 in both students. Writing that calculation into layer 11 damaged both models. The layer that makes a decision easy to read can be a poor place to change it.
 
 [On 1,440 new questions](INQUIRY.md#did-the-readout-help-on-a-third-template), the same frozen readout raised complete answers from 1,215 to 1,277. It improved the two training subjects and hurt the new temperature questions, losing 80 previous successes on that subject alone.
 
@@ -9011,6 +9013,8 @@ The added readout can use information available at layer 14. Its direction alone
 
 With a limit of 24 tokens, the 120B teacher gave 775 complete replies on the 864 independent questions. The 1.62 GB model using its layer 14 readout gave 809. It missed 47 of the teacher’s successes and solved 81 cases the teacher missed. The advantage is inconclusive after grouping related questions by station pair. Fourteen pairs favored the readout and six favored the teacher, with a two-sided p value of 0.116. This panel informed the choice to generate answers using the classifier. The short budget also restricts the teacher’s ability to deliberate.
 
+**With up to 768 tokens the 120B teacher solved all 864, including all 72 groups of twelve.** The 24-token student with the layer 14 readout missed 55 of those replies and 25 groups. It solved 47 groups perfectly. The ordinary student in the same single-request test missed 130 replies and 52 groups. This measures the gap to the stronger teacher configuration. The short comparison above holds the token cap fixed. All models saw the evidence in the prompt.
+
 ### Can we put the comparison in the existing final layer?
 
 We exported twelve adapter changes, six at each width. In the [principal change](ACTIVATIONS.md#can-the-existing-last-projection-learn-a-decision-from-layer-14), one of four existing directions learns to correct the native output based on predictions from layer 14 of the wider student. Each training record receives a score fitted without its other questions. Only the last feed-forward down projection changes. The model still has to decide on its own whether to answer or request evidence.
@@ -9050,6 +9054,49 @@ We selected the layer by holding out whole station pairs in the 216 training que
 | 1.62 GB | 25 | 2 and 3 | 842 | 840 | 862 |
 
 We [recomputed the two channel responses](reports/cognition.md#what-survives-writing-two-quantized-channels) using the saved original inputs and four-bit weights read back from each file. The three-bit output columns had cosine similarities from 0.944 to 0.966 with the intended direction. No other output column changed. These files still occupy exactly 1,382,638,976 and 1,621,321,088 bytes including the adapter. The silenced and sign-reversed controls occupy the same space. Channel numbers are zero-based and specific to each physical layout.
+
+### Did two channels change complete answers?
+
+**The final layer improved both students, and layer 11 damaged both.** We reloaded each edited model and let it write the full reply, including the evidence. It had to choose a verdict and copy the correct identifier and measurement. We used the same 24-token limit and batch settings for each model and its original. The [generation tables](reports/cognition.md#what-survives-writing-two-quantized-channels) include memory, time and losses against both teacher budgets.
+
+| File | Complete /864 | Gained | Lost | All three values /288 | All four wordings /72 | Missed against longer teacher |
+|---|---:|---:|---:|---:|---:|---:|
+| 1.38 GB original | 498 | 0 | 0 | 3 | 0 | 366 |
+| 1.38 GB layer 11 | 411 | 90 | 177 | 22 | 0 | 453 |
+| 1.38 GB layer 25 | 609 | 153 | 42 | 113 | 2 | 255 |
+| 1.62 GB original | 730 | 0 | 0 | 163 | 19 | 134 |
+| 1.62 GB layer 11 | 260 | 48 | 518 | 25 | 0 | 604 |
+| 1.62 GB layer 25 | 764 | 35 | 1 | 194 | 29 | 100 |
+
+For a fixed station, subject and wording, we required all three readings to be answered correctly, one tenth below the limit, exactly equal and one tenth above. At 1.38 GB the final layer gained 111 such sets and lost one. At 1.62 GB it gained 32 and lost one. Requiring all four wordings together exposes the narrower model’s remaining weakness. It got only two of those 72 groups entirely right.
+
+Both sizes improved across wave height, earthquake magnitude and wind speed. The wider edit gained 31 of its 35 new answers on readings just below the limit. No answers changed score for “at least” at this width. Across the 24 station pairs the narrower edit improved 18 and hurt two. The wider edit improved 15 and hurt none. These questions have been studied repeatedly. We still need to see what transfers to other questions and autonomous searches.
+
+The earlier edit illustrates why a local prediction can mislead. At 1.38 GB, 550 replies started with the right word after changing layer 11, but 139 of those failed before returning a valid citation. At 1.62 GB, 141 replies no longer began with either requested word. These counts come from generated text in batches. The single-request first-token measurements above used a different execution path.
+
+### Did the programmed calculation steer the verdict?
+
+**In the final layer, all 227 verdict changes across the two files followed the sign of the programmed calculation.** The [control experiment](ACTIVATIONS.md#how-can-we-separate-steering-from-accuracy) kept the new inputs to both channels and varied only the output. The number of correct replies returned to the original score when we silenced those channels. One reply changed at 1.38 GB without changing its score. All replies matched at 1.62 GB.
+
+| Final layer | Silenced /864 | Enabled /864 | Reversed /864 | Enabled switches toward / away | Reversed switches toward / away |
+|---|---:|---:|---:|---:|---:|
+| 1.38 GB | 498 | 609 | 239 | 191 / 0 | 1 / 392 |
+| 1.62 GB | 730 | 764 | 661 | 36 / 0 | 0 / 74 |
+
+Switches compare the leading word to the silenced model. We used the same local prediction for both signs. When we reversed the output, 466 of 467 switches went against that prediction. Some answers changed only in the citation. The [complete counts](reports/cognition.md#where-did-the-two-channels-change-the-answer) include those effects. Reloading both original models reproduced all 1,728 replies exactly, including the token counts and completion flags.
+
+This shows control over one comparison in two sizes of the same model family. A sign can be wrong, and the resulting answer can still fail even with a correct sign. Both files still need every layer. We saved no additional storage with this edit, and we have yet to establish that another model family can use the same method.
+
+### Did the two channels preserve autonomous search?
+
+**Neither size preserved its previous searches.** The models had to request evidence from two offline catalogs, identify the right record and finish the decision. They had 24 tokens per action. The teacher completed 47 of these 192 searches under the same short limit. The 864 supplied histories above are a separate test.
+
+| Final layer | Searches before | After | Gained | Lost | Lost that the teacher also solved | Reading before /48 | After /48 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1.38 GB | 37 | 30 | 2 | 9 | 4 | 1 | 11 |
+| 1.62 GB | 133 | 132 | 9 | 10 | 1 | 43 | 43 |
+
+At 1.62 GB the single net loss hides ten previous successes that broke. Two of those ten lost a correct first request. At 1.38 GB none of the nine losses involved losing a correct first request. Protecting only the opening call would leave most of the failures unexplained. The reading control supplies the evidence directly. Its gains cannot compensate for the lost searches.
 
 ### Did protection repeat at 1.38 GB?
 
