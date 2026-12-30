@@ -41241,6 +41241,23 @@ Kept and Missed partition the teacher's successes. Extra counts successes beyond
 | local | restore | 768 | search pairs | 12 | 93 | 12 | 81 | 0 | 0 | 0 | 0 |
 | local | restore | 768 | reading pairs | 5 | 24 | 5 | 19 | 0 | 0 | 0 | 5 |
 
+The two fits change which reasoning states are used when estimating the input rows. Dual and Active count all correct answers. The final four columns partition the deliberating teacher’s successes on the same items.
+
+| Layout | Test | Dual | Active | Teacher | Shared | Dual only | Active only | Neither |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | search | 124 | 130 | 188 | 118 | 2 | 8 | 60 |
+| parent | reading | 40 | 40 | 48 | 40 | 0 | 0 | 8 |
+| parent | search pairs | 51 | 51 | 93 | 47 | 2 | 2 | 42 |
+| parent | reading pairs | 17 | 17 | 24 | 17 | 0 | 0 | 7 |
+| conditional | search | 36 | 42 | 188 | 34 | 1 | 6 | 147 |
+| conditional | reading | 27 | 26 | 48 | 25 | 2 | 1 | 20 |
+| conditional | search pairs | 5 | 7 | 93 | 5 | 0 | 2 | 86 |
+| conditional | reading pairs | 8 | 8 | 24 | 7 | 1 | 1 | 15 |
+| local | search | 51 | 53 | 188 | 48 | 2 | 4 | 134 |
+| local | reading | 34 | 34 | 48 | 33 | 1 | 1 | 13 |
+| local | search pairs | 13 | 14 | 93 | 13 | 0 | 1 | 79 |
+| local | reading pairs | 13 | 13 | 24 | 12 | 1 | 1 | 10 |
+
 For each test, split the deliberating teacher’s successes by which starting files solved them. Each fraction gives how many the edited file solved in that group. Both means both starting files. Neither shows successes gained beyond the two. A dash marks an empty group. The same edits stay active across tasks.
 
 | Layout | File | Test | Both | Bare only | Original adapter only | Neither |
@@ -41305,6 +41322,7 @@ Original uses the starting adapter. Restore requires exact replay after testing 
 | parent | bare | 55 | 27 | 28 | 13 | 11 | 3,368.86 | 332.63 |
 | parent | original | 7 | 3 | 4 | 0 | 4 | 3,370.27 | 138.64 |
 | parent | dual | 50 | 24 | 26 | 14 | 13 | 3,370.27 | 351.70 |
+| parent | active | 10 | 4 | 6 | 13 | 7 | 3,370.27 | 351.12 |
 
 Kept and Missed partition the teacher's successes. Extra counts successes beyond them. Gained and Lost compare teacher successes with those retained by the original adapted file. Lost from bare uses the unadapted file as the reference instead. Counts overlap across tasks and budgets.
 
@@ -41343,6 +41361,33 @@ Kept and Missed partition the teacher's successes. Extra counts successes beyond
 | parent | dual | 768 | games | 13 | 24 | 13 | 11 | 0 | 9 | 0 | 2 |
 | parent | dual | 768 | draw 1 | 24 | 40 | 22 | 18 | 2 | 21 | 1 | 5 |
 | parent | dual | 768 | draw 2 | 26 | 40 | 24 | 16 | 2 | 21 | 0 | 3 |
+| parent | active | 768 | balance | 1 | 16 | 1 | 15 | 0 | 1 | 0 | 15 |
+| parent | active | 768 | order | 4 | 15 | 4 | 11 | 0 | 3 | 0 | 9 |
+| parent | active | 768 | grid | 0 | 16 | 0 | 16 | 0 | 0 | 2 | 16 |
+| parent | active | 768 | evidence | 13 | 16 | 13 | 3 | 0 | 13 | 0 | 2 |
+| parent | active | 768 | logic | 1 | 16 | 1 | 15 | 0 | 1 | 0 | 0 |
+| parent | active | 768 | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 0 | 3 |
+| parent | active | 768 | rule | 4 | 4 | 2 | 2 | 2 | 0 | 0 | 1 |
+| parent | active | 768 | unaided | 10 | 80 | 8 | 72 | 2 | 5 | 2 | 44 |
+| parent | active | 768 | games | 7 | 24 | 7 | 17 | 0 | 4 | 1 | 7 |
+| parent | active | 768 | draw 1 | 4 | 40 | 3 | 37 | 1 | 2 | 1 | 22 |
+| parent | active | 768 | draw 2 | 6 | 40 | 5 | 35 | 1 | 3 | 1 | 22 |
+
+The two fits change which reasoning states are used when estimating the input rows. Dual and Active count all correct answers. The final four columns partition the deliberating teacher’s successes on the same items.
+
+| Layout | Test | Dual | Active | Teacher | Shared | Dual only | Active only | Neither |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | balance | 16 | 1 | 16 | 1 | 15 | 0 | 0 |
+| parent | order | 11 | 4 | 15 | 3 | 7 | 1 | 4 |
+| parent | grid | 16 | 0 | 16 | 0 | 16 | 0 | 0 |
+| parent | evidence | 14 | 13 | 16 | 11 | 3 | 2 | 0 |
+| parent | logic | 0 | 1 | 16 | 0 | 0 | 1 | 15 |
+| parent | riddle | 4 | 0 | 13 | 0 | 3 | 0 | 10 |
+| parent | rule | 3 | 4 | 4 | 1 | 0 | 1 | 2 |
+| parent | unaided | 50 | 10 | 80 | 5 | 41 | 3 | 31 |
+| parent | games | 13 | 7 | 24 | 6 | 7 | 1 | 10 |
+| parent | draw 1 | 24 | 4 | 40 | 1 | 21 | 2 | 16 |
+| parent | draw 2 | 26 | 6 | 40 | 4 | 20 | 1 | 15 |
 
 For each test, split the deliberating teacher’s successes by which starting files solved them. Each fraction gives how many the edited file solved in that group. Both means both starting files. Neither shows successes gained beyond the two. A dash marks an empty group. The same edits stay active across tasks.
 
@@ -41353,6 +41398,359 @@ For each test, split the deliberating teacher’s successes by which starting fi
 | parent | dual | draw 2 | 3/3 | 20/23 | – | 1/14 |
 | parent | dual | evidence | – | 11/13 | – | 3/3 |
 | parent | dual | games | 3/3 | 6/8 | 1/1 | 3/12 |
+| parent | active | unaided | 3/5 | 4/46 | – | 1/29 |
+| parent | active | draw 1 | 1/2 | 2/23 | – | 0/15 |
+| parent | active | draw 2 | 2/3 | 2/23 | – | 1/14 |
+| parent | active | evidence | – | 11/13 | – | 2/3 |
+| parent | active | games | 2/3 | 2/8 | 1/1 | 2/12 |
+
+### When should the model stop searching?
+
+The [crossed card test](ACTIVATIONS.md#does-the-adapter-know-when-it-has-enough-evidence) varies whether a measurement already on screen applies to the card just retrieved. Each family has two possible card months, two possible observations and two opposite questions. Discovery and replication each use six families. The combinations are new. The archives and task format are familiar.
+
+Original and Dual are unpatched endpoints. Other rows replace the adapter activations at one layer of Dual with the original model's activations on the identical prompt. Earlier states had to match. Self replacement, all-layer replacement and rollback reproduced the expected residuals and logits.
+
+The chosen layers were 13 for the largest improvement, 18 for the smallest absolute change among the rest and 10 for the lowest remaining change. Discovery determined the selection. Judge the prediction on replication.
+
+Interaction is the difference in stopping margin between matches and mismatches. Margin compares the strongest verdict logit to the strongest tool logit. Change is relative to Dual. Lower and Upper give the middle 95% of all 46,656 bootstrap resamples of six families. Positive counts families with a positive change. Six families give limited precision and the layouts share these prompts.
+
+Answer counts a verdict when enough evidence was present. Verdict requires the right polarity. Web requires the correct action when a new measurement was needed. Correct sums Verdict and Web. Families requires eight correct tokens. The top token competes against the full vocabulary. It cannot verify citations or the requested month.
+
+| Split | Layout | Role | Layer | Interaction | Change | Lower | Upper | Positive /6 | Answer /24 | Verdict /24 | Web /24 | Correct /48 | Families /6 |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| discovery | parent | original | – | 6.0890 | -0.0796 | -0.5966 | +0.5035 | 2 | 23 | 18 | 22 | 40 | 1 |
+| discovery | parent | dual | – | 6.1686 | +0.0000 | +0.0000 | +0.0000 | 0 | 17 | 14 | 24 | 38 | 1 |
+| discovery | parent | other | 0 | 6.1474 | -0.0212 | -0.1088 | +0.0825 | 2 | 18 | 15 | 24 | 39 | 1 |
+| discovery | parent | other | 2 | 6.2504 | +0.0818 | -0.2962 | +0.5660 | 2 | 23 | 18 | 24 | 42 | 2 |
+| discovery | parent | other | 3 | 6.1119 | -0.0567 | -0.1203 | +0.0214 | 2 | 18 | 14 | 24 | 38 | 1 |
+| discovery | parent | other | 5 | 6.1453 | -0.0233 | -0.1263 | +0.0725 | 3 | 16 | 14 | 24 | 38 | 1 |
+| discovery | parent | other | 7 | 6.2886 | +0.1200 | +0.0620 | +0.1902 | 6 | 17 | 14 | 24 | 38 | 1 |
+| discovery | parent | other | 8 | 6.1983 | +0.0297 | -0.0296 | +0.0753 | 4 | 17 | 15 | 24 | 39 | 1 |
+| discovery | parent | low | 10 | 6.0639 | -0.1047 | -0.2212 | +0.0041 | 1 | 17 | 15 | 24 | 39 | 1 |
+| discovery | parent | other | 12 | 6.2615 | +0.0929 | +0.0267 | +0.1582 | 5 | 18 | 15 | 24 | 39 | 1 |
+| discovery | parent | high | 13 | 6.4348 | +0.2663 | +0.2024 | +0.3271 | 6 | 18 | 14 | 24 | 38 | 1 |
+| discovery | parent | other | 15 | 6.0752 | -0.0934 | -0.1384 | -0.0475 | 0 | 15 | 14 | 24 | 38 | 1 |
+| discovery | parent | other | 17 | 6.1390 | -0.0296 | -0.0524 | +0.0031 | 1 | 17 | 14 | 24 | 38 | 1 |
+| discovery | parent | weak | 18 | 6.1729 | +0.0043 | -0.0105 | +0.0197 | 3 | 16 | 14 | 24 | 38 | 1 |
+| discovery | parent | other | 20 | 6.1241 | -0.0445 | -0.0577 | -0.0306 | 0 | 16 | 14 | 24 | 38 | 1 |
+| discovery | parent | other | 22 | 6.1811 | +0.0125 | +0.0051 | +0.0208 | 5 | 17 | 14 | 24 | 38 | 1 |
+| discovery | parent | other | 23 | 6.1767 | +0.0081 | +0.0030 | +0.0126 | 5 | 17 | 14 | 24 | 38 | 1 |
+| discovery | parent | other | 25 | 6.1940 | +0.0254 | +0.0091 | +0.0436 | 6 | 16 | 14 | 24 | 38 | 1 |
+| replication | parent | original | – | 4.2352 | -0.1535 | -0.7320 | +0.4544 | 3 | 24 | 22 | 21 | 43 | 3 |
+| replication | parent | dual | – | 4.3887 | +0.0000 | +0.0000 | +0.0000 | 0 | 13 | 13 | 24 | 37 | 1 |
+| replication | parent | high | 13 | 4.6107 | +0.2220 | +0.1863 | +0.2521 | 6 | 15 | 15 | 24 | 39 | 1 |
+| replication | parent | weak | 18 | 4.3806 | -0.0081 | -0.0200 | +0.0043 | 2 | 13 | 13 | 24 | 37 | 1 |
+| replication | parent | low | 10 | 4.3518 | -0.0369 | -0.0584 | -0.0107 | 1 | 14 | 14 | 24 | 38 | 1 |
+| replication | conditional | original | – | 1.6086 | -0.5911 | -0.7384 | -0.4551 | 0 | 7 | 5 | 24 | 29 | 0 |
+| replication | conditional | dual | – | 2.1997 | +0.0000 | +0.0000 | +0.0000 | 0 | 0 | 0 | 24 | 24 | 0 |
+| replication | conditional | high | 13 | 2.2776 | +0.0779 | +0.0200 | +0.1410 | 5 | 1 | 1 | 24 | 25 | 0 |
+| replication | conditional | weak | 18 | 2.1859 | -0.0137 | -0.0283 | +0.0021 | 2 | 0 | 0 | 24 | 24 | 0 |
+| replication | conditional | low | 10 | 2.0764 | -0.1233 | -0.1484 | -0.0901 | 0 | 0 | 0 | 24 | 24 | 0 |
+| replication | local | original | – | 3.1429 | -0.8269 | -1.0426 | -0.6013 | 0 | 4 | 3 | 24 | 27 | 0 |
+| replication | local | dual | – | 3.9698 | +0.0000 | +0.0000 | +0.0000 | 0 | 16 | 10 | 24 | 34 | 0 |
+| replication | local | high | 13 | 4.0844 | +0.1146 | +0.0514 | +0.1757 | 5 | 18 | 11 | 24 | 35 | 0 |
+| replication | local | weak | 18 | 3.9698 | +0.0000 | -0.0122 | +0.0124 | 3 | 16 | 11 | 24 | 35 | 0 |
+| replication | local | low | 10 | 4.0479 | +0.0781 | +0.0140 | +0.1316 | 5 | 15 | 10 | 24 | 34 | 0 |
+
+How much larger was the high site's change in discrimination than each control's? Differences use the same six replication families. Positive counts the families where the high site won. An interval spanning zero leaves the ordering unresolved.
+
+| Layout | Method | Control | Difference | Lower | Upper | Positive /6 |
+|---|---|---|---:|---:|---:|---:|
+| parent | patch | weak | +0.2302 | +0.1846 | +0.2672 | 6 |
+| parent | patch | low | +0.2589 | +0.1988 | +0.3091 | 6 |
+| conditional | patch | weak | +0.0917 | +0.0313 | +0.1425 | 5 |
+| conditional | patch | low | +0.2012 | +0.1608 | +0.2329 | 6 |
+| local | patch | weak | +0.1146 | +0.0434 | +0.1781 | 5 |
+| local | patch | low | +0.0365 | -0.0344 | +0.1204 | 4 |
+
+### Did restoring one input factor reproduce the activation effect?
+
+High, Weak and Low start with Dual and restore only the input rows at the indicated layer. Reverse starts from Original and imports the high site's Dual rows. Parameters counts the entries in the exchanged matrix. Output factors, rank and file size stay fixed. All exports were read back and the inverse swap reproduced the source file. Reopening the endpoints reproduced their recorded scores.
+
+Patch is the effect of the earlier activation replacement. File is the change in the same interaction from reloading the edited file alone. Reverse has no matching activation replacement. All rows use the replication histories. These are decisions at the next token.
+
+| Layout | File | Layer | Parameters | Patch | File effect | Lower | Upper | Positive /6 | Answer /24 | Verdict /24 | Web /24 | Correct /48 | Families /6 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | high | 13 | 33792 | +0.2220 | +0.1530 | +0.1344 | +0.1748 | 6 | 15 | 15 | 24 | 39 | 1 |
+| parent | weak | 18 | 33792 | -0.0081 | -0.0339 | -0.0405 | -0.0275 | 0 | 14 | 14 | 24 | 38 | 1 |
+| parent | low | 10 | 33792 | -0.0369 | +0.0537 | +0.0060 | +0.0884 | 5 | 15 | 15 | 24 | 39 | 1 |
+| parent | reverse | 13 | 33792 | – | -0.0057 | -0.0536 | +0.0324 | 3 | 24 | 22 | 21 | 43 | 3 |
+| conditional | high | 13 | 23552 | +0.0779 | +0.0975 | +0.0349 | +0.1565 | 5 | 0 | 0 | 24 | 24 | 0 |
+| conditional | weak | 18 | 23552 | -0.0137 | -0.0099 | -0.0387 | +0.0161 | 3 | 0 | 0 | 24 | 24 | 0 |
+| conditional | low | 10 | 23552 | -0.1233 | -0.0818 | -0.1305 | -0.0243 | 1 | 0 | 0 | 24 | 24 | 0 |
+| conditional | reverse | 13 | 23552 | – | -0.0277 | -0.0692 | +0.0106 | 3 | 4 | 2 | 24 | 26 | 0 |
+| local | high | 13 | 23552 | +0.1146 | +0.2774 | +0.2160 | +0.3436 | 6 | 17 | 11 | 24 | 35 | 0 |
+| local | weak | 18 | 23552 | +0.0000 | -0.0452 | -0.0843 | -0.0011 | 1 | 15 | 10 | 24 | 34 | 0 |
+| local | low | 10 | 23552 | +0.0781 | +0.1212 | +0.0208 | +0.2020 | 5 | 15 | 9 | 24 | 33 | 0 |
+| local | reverse | 13 | 23552 | – | -0.1080 | -0.1398 | -0.0780 | 0 | 2 | 2 | 24 | 26 | 0 |
+
+### Did the edit improve discrimination or simply encourage answering?
+
+A positive margin favors answering over fetching. Match means the available measurement applies. Missing means another lookup is required. Changes use Dual as reference except for Reverse, which uses Original. The common shift is the average of the two changes. Their difference is the change in discrimination. This is an exploratory breakdown on the same six replication families.
+
+| Layout | File | Match | Missing | Change on match | Change on missing | Common shift | Discrimination |
+|---|---|---:|---:|---:|---:|---:|---:|
+| parent | original | +2.8139 | -1.4213 | +2.4227 | +2.5763 | +2.4995 | -0.1535 |
+| parent | dual | +0.3911 | -3.9976 | +0.0000 | +0.0000 | +0.0000 | +0.0000 |
+| parent | high | +0.6589 | -3.8829 | +0.2677 | +0.1147 | +0.1912 | +0.1530 |
+| parent | weak | +0.3911 | -3.9637 | -0.0000 | +0.0339 | +0.0169 | -0.0339 |
+| parent | low | +0.5385 | -3.9039 | +0.1474 | +0.0937 | +0.1205 | +0.0537 |
+| parent | reverse | +2.6881 | -1.5414 | -0.1257 | -0.1201 | -0.1229 | -0.0057 |
+| conditional | original | -0.4754 | -2.0840 | +1.9101 | +2.5012 | +2.2056 | -0.5911 |
+| conditional | dual | -2.3855 | -4.5852 | +0.0000 | +0.0000 | +0.0000 | +0.0000 |
+| conditional | high | -2.1730 | -4.4703 | +0.2124 | +0.1149 | +0.1637 | +0.0975 |
+| conditional | weak | -2.3810 | -4.5708 | +0.0045 | +0.0144 | +0.0094 | -0.0099 |
+| conditional | low | -2.0857 | -4.2036 | +0.2998 | +0.3816 | +0.3407 | -0.0818 |
+| conditional | reverse | -0.5633 | -2.1442 | -0.0879 | -0.0602 | -0.0741 | -0.0277 |
+| local | original | -0.9885 | -4.1314 | -1.5042 | -0.6773 | -1.0908 | -0.8269 |
+| local | dual | +0.5158 | -3.4540 | +0.0000 | +0.0000 | +0.0000 | +0.0000 |
+| local | high | +0.6855 | -3.5617 | +0.1698 | -0.1076 | +0.0311 | +0.2774 |
+| local | weak | +0.4592 | -3.4654 | -0.0566 | -0.0114 | -0.0340 | -0.0452 |
+| local | low | +0.4463 | -3.6447 | -0.0695 | -0.1907 | -0.1301 | +0.1212 |
+| local | reverse | -1.1033 | -4.1382 | -0.1148 | -0.0069 | -0.0608 | -0.1080 |
+
+How much larger was the high site's change in discrimination than each control's? Differences use the same six replication families. Positive counts the families where the high site won. An interval spanning zero leaves the ordering unresolved.
+
+| Layout | Method | Control | Difference | Lower | Upper | Positive /6 |
+|---|---|---|---:|---:|---:|---:|
+| parent | file | weak | +0.1869 | +0.1663 | +0.2092 | 6 |
+| parent | file | low | +0.0993 | +0.0476 | +0.1666 | 6 |
+| conditional | file | weak | +0.1074 | +0.0219 | +0.1871 | 5 |
+| conditional | file | low | +0.1793 | +0.1110 | +0.2612 | 6 |
+| local | file | weak | +0.3226 | +0.2402 | +0.4138 | 6 |
+| local | file | low | +0.1562 | +0.0611 | +0.2557 | 5 |
+
+### Did one layer recover complete searches?
+
+High, Weak and Low exchange a single site in Dual. Reverse imports the high site into Original. All changes and the loss breakdown use Dual as the baseline, including for Reverse. Restore reopens Original.
+
+All students had 24 tokens per action. Both requires correct opposing decisions with valid actions and citations. The 120B teacher had either 24 tokens or up to 768. A correct start requires the right tool and key in the required order. Extra calls count readings where all necessary evidence was already supplied.
+
+Original uses the starting adapter. Restore requires exact replay after testing all edits. Rows appear after verification. Reported buffers and total generation time cover the whole panel. Early termination changes the work done.
+
+| Layout | File | Search /192 | Both /96 | Reading /48 | Both /24 | MiB | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|
+| parent | bare | 27 | 5 | 28 | 5 | 3,368.86 | 14.39 |
+| parent | original | 136 | 58 | 41 | 18 | 3,370.27 | 20.59 |
+| parent | dual | 124 | 51 | 40 | 17 | 3,370.27 | 22.29 |
+| parent | high | 130 | 53 | 40 | 17 | 3,370.27 | 21.46 |
+| parent | weak | 127 | 52 | 40 | 17 | 3,370.27 | 21.98 |
+| parent | low | 128 | 53 | 40 | 17 | 3,370.27 | 21.62 |
+| parent | reverse | 137 | 58 | 41 | 18 | 3,370.27 | 20.43 |
+| parent | restore | 136 | 58 | 41 | 18 | 3,370.27 | 20.10 |
+| conditional | bare | 0 | 0 | 1 | 0 | 3,107.41 | 19.31 |
+| conditional | original | 68 | 19 | 20 | 6 | 3,108.57 | 19.31 |
+| conditional | dual | 36 | 5 | 27 | 8 | 3,108.57 | 20.38 |
+| conditional | high | 34 | 6 | 27 | 8 | 3,108.57 | 19.25 |
+| local | bare | 2 | 0 | 29 | 8 | 3,107.41 | 11.06 |
+| local | original | 41 | 12 | 21 | 5 | 3,108.57 | 17.48 |
+| local | dual | 51 | 13 | 34 | 13 | 3,108.57 | 17.39 |
+| local | high | 56 | 17 | 35 | 13 | 3,108.57 | 16.61 |
+
+| Layout | File | Correct /192 | Wrong tool | Wrong key | Answer | Invalid or cut | Paired starts /96 | Extra calls /48 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | bare | 42 | 64 | 4 | 78 | 4 | 20 | 1 |
+| parent | original | 167 | 24 | 0 | 1 | 0 | 83 | 0 |
+| parent | dual | 166 | 26 | 0 | 0 | 0 | 83 | 2 |
+| parent | high | 166 | 26 | 0 | 0 | 0 | 83 | 2 |
+| parent | weak | 166 | 26 | 0 | 0 | 0 | 83 | 2 |
+| parent | low | 166 | 26 | 0 | 0 | 0 | 83 | 2 |
+| parent | reverse | 167 | 24 | 0 | 1 | 0 | 83 | 0 |
+| parent | restore | 167 | 24 | 0 | 1 | 0 | 83 | 0 |
+| conditional | bare | 23 | 61 | 6 | 4 | 98 | 10 | 1 |
+| conditional | original | 155 | 11 | 2 | 3 | 21 | 76 | 10 |
+| conditional | dual | 123 | 49 | 5 | 7 | 8 | 57 | 8 |
+| conditional | high | 120 | 48 | 6 | 8 | 10 | 55 | 8 |
+| local | bare | 9 | 16 | 2 | 145 | 20 | 2 | 0 |
+| local | original | 100 | 23 | 18 | 10 | 41 | 45 | 4 |
+| local | dual | 103 | 46 | 23 | 11 | 9 | 49 | 6 |
+| local | high | 111 | 38 | 19 | 11 | 13 | 51 | 5 |
+
+Among complete searches solved by both Dual and the deliberating teacher, where did an edit first fail? Opening includes all first-call errors. Later means an incorrect required follow-up. Extra means another call after obtaining all evidence. Citation includes the record and the reported value.
+
+| Layout | File | Lost | Opening | Later | Extra | Invalid or cut | Citation | Verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | high | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parent | weak | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parent | low | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parent | reverse | 7 | 1 | 1 | 0 | 0 | 0 | 5 |
+| parent | restore | 7 | 1 | 1 | 0 | 0 | 0 | 5 |
+| conditional | high | 3 | 0 | 3 | 0 | 0 | 0 | 0 |
+| local | high | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Kept and Missed partition the teacher's successes. Extra counts successes beyond them. Gained and Lost compare teacher successes with those retained by Dual. Lost from bare uses the unadapted file as the reference instead. Counts overlap across tasks and budgets.
+
+| Layout | File | Budget | Test | Solved | Teacher | Kept | Missed | Extra | Gained | Lost | Lost from bare |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | bare | 24 | search | 27 | 47 | 9 | 38 | 18 | 2 | 30 | 0 |
+| parent | bare | 24 | reading | 28 | 33 | 20 | 13 | 8 | 0 | 10 | 0 |
+| parent | bare | 24 | search pairs | 5 | 14 | 0 | 14 | 5 | 0 | 9 | 0 |
+| parent | bare | 24 | reading pairs | 5 | 11 | 1 | 10 | 4 | 0 | 8 | 0 |
+| parent | bare | 768 | search | 27 | 188 | 27 | 161 | 0 | 14 | 107 | 0 |
+| parent | bare | 768 | reading | 28 | 48 | 28 | 20 | 0 | 1 | 13 | 0 |
+| parent | bare | 768 | search pairs | 5 | 93 | 5 | 88 | 0 | 1 | 45 | 0 |
+| parent | bare | 768 | reading pairs | 5 | 24 | 5 | 19 | 0 | 0 | 12 | 0 |
+| parent | original | 24 | search | 136 | 47 | 32 | 15 | 104 | 0 | 5 | 2 |
+| parent | original | 24 | reading | 41 | 33 | 30 | 3 | 11 | 0 | 0 | 0 |
+| parent | original | 24 | search pairs | 58 | 14 | 7 | 7 | 51 | 0 | 2 | 0 |
+| parent | original | 24 | reading pairs | 18 | 11 | 9 | 2 | 9 | 0 | 0 | 0 |
+| parent | original | 768 | search | 136 | 188 | 132 | 56 | 4 | 19 | 7 | 14 |
+| parent | original | 768 | reading | 41 | 48 | 41 | 7 | 0 | 2 | 1 | 0 |
+| parent | original | 768 | search pairs | 58 | 93 | 55 | 38 | 3 | 12 | 6 | 1 |
+| parent | original | 768 | reading pairs | 18 | 24 | 18 | 6 | 0 | 1 | 0 | 0 |
+| parent | dual | 24 | search | 124 | 47 | 37 | 10 | 87 | 0 | 0 | 2 |
+| parent | dual | 24 | reading | 40 | 33 | 30 | 3 | 10 | 0 | 0 | 0 |
+| parent | dual | 24 | search pairs | 51 | 14 | 9 | 5 | 42 | 0 | 0 | 0 |
+| parent | dual | 24 | reading pairs | 17 | 11 | 9 | 2 | 8 | 0 | 0 | 0 |
+| parent | dual | 768 | search | 124 | 188 | 120 | 68 | 4 | 0 | 0 | 14 |
+| parent | dual | 768 | reading | 40 | 48 | 40 | 8 | 0 | 0 | 0 | 1 |
+| parent | dual | 768 | search pairs | 51 | 93 | 49 | 44 | 2 | 0 | 0 | 1 |
+| parent | dual | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 | 0 | 0 |
+| parent | high | 24 | search | 130 | 47 | 37 | 10 | 93 | 0 | 0 | 2 |
+| parent | high | 24 | reading | 40 | 33 | 30 | 3 | 10 | 0 | 0 | 0 |
+| parent | high | 24 | search pairs | 53 | 14 | 9 | 5 | 44 | 0 | 0 | 0 |
+| parent | high | 24 | reading pairs | 17 | 11 | 9 | 2 | 8 | 0 | 0 | 0 |
+| parent | high | 768 | search | 130 | 188 | 126 | 62 | 4 | 6 | 0 | 13 |
+| parent | high | 768 | reading | 40 | 48 | 40 | 8 | 0 | 0 | 0 | 1 |
+| parent | high | 768 | search pairs | 53 | 93 | 51 | 42 | 2 | 2 | 0 | 1 |
+| parent | high | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 | 0 | 0 |
+| parent | weak | 24 | search | 127 | 47 | 37 | 10 | 90 | 0 | 0 | 2 |
+| parent | weak | 24 | reading | 40 | 33 | 30 | 3 | 10 | 0 | 0 | 0 |
+| parent | weak | 24 | search pairs | 52 | 14 | 9 | 5 | 43 | 0 | 0 | 0 |
+| parent | weak | 24 | reading pairs | 17 | 11 | 9 | 2 | 8 | 0 | 0 | 0 |
+| parent | weak | 768 | search | 127 | 188 | 123 | 65 | 4 | 3 | 0 | 13 |
+| parent | weak | 768 | reading | 40 | 48 | 40 | 8 | 0 | 0 | 0 | 1 |
+| parent | weak | 768 | search pairs | 52 | 93 | 50 | 43 | 2 | 1 | 0 | 1 |
+| parent | weak | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 | 0 | 0 |
+| parent | low | 24 | search | 128 | 47 | 38 | 9 | 90 | 1 | 0 | 2 |
+| parent | low | 24 | reading | 40 | 33 | 30 | 3 | 10 | 0 | 0 | 0 |
+| parent | low | 24 | search pairs | 53 | 14 | 10 | 4 | 43 | 1 | 0 | 0 |
+| parent | low | 24 | reading pairs | 17 | 11 | 9 | 2 | 8 | 0 | 0 | 0 |
+| parent | low | 768 | search | 128 | 188 | 124 | 64 | 4 | 4 | 0 | 14 |
+| parent | low | 768 | reading | 40 | 48 | 40 | 8 | 0 | 0 | 0 | 1 |
+| parent | low | 768 | search pairs | 53 | 93 | 51 | 42 | 2 | 2 | 0 | 1 |
+| parent | low | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 | 0 | 0 |
+| parent | reverse | 24 | search | 137 | 47 | 32 | 15 | 105 | 0 | 5 | 2 |
+| parent | reverse | 24 | reading | 41 | 33 | 30 | 3 | 11 | 0 | 0 | 0 |
+| parent | reverse | 24 | search pairs | 58 | 14 | 7 | 7 | 51 | 0 | 2 | 0 |
+| parent | reverse | 24 | reading pairs | 18 | 11 | 9 | 2 | 9 | 0 | 0 | 0 |
+| parent | reverse | 768 | search | 137 | 188 | 133 | 55 | 4 | 20 | 7 | 14 |
+| parent | reverse | 768 | reading | 41 | 48 | 41 | 7 | 0 | 2 | 1 | 0 |
+| parent | reverse | 768 | search pairs | 58 | 93 | 55 | 38 | 3 | 12 | 6 | 1 |
+| parent | reverse | 768 | reading pairs | 18 | 24 | 18 | 6 | 0 | 1 | 0 | 0 |
+| parent | restore | 24 | search | 136 | 47 | 32 | 15 | 104 | 0 | 5 | 2 |
+| parent | restore | 24 | reading | 41 | 33 | 30 | 3 | 11 | 0 | 0 | 0 |
+| parent | restore | 24 | search pairs | 58 | 14 | 7 | 7 | 51 | 0 | 2 | 0 |
+| parent | restore | 24 | reading pairs | 18 | 11 | 9 | 2 | 9 | 0 | 0 | 0 |
+| parent | restore | 768 | search | 136 | 188 | 132 | 56 | 4 | 19 | 7 | 14 |
+| parent | restore | 768 | reading | 41 | 48 | 41 | 7 | 0 | 2 | 1 | 0 |
+| parent | restore | 768 | search pairs | 58 | 93 | 55 | 38 | 3 | 12 | 6 | 1 |
+| parent | restore | 768 | reading pairs | 18 | 24 | 18 | 6 | 0 | 1 | 0 | 0 |
+| conditional | bare | 24 | search | 0 | 47 | 0 | 47 | 0 | 0 | 15 | 0 |
+| conditional | bare | 24 | reading | 1 | 33 | 0 | 33 | 1 | 0 | 18 | 0 |
+| conditional | bare | 24 | search pairs | 0 | 14 | 0 | 14 | 0 | 0 | 3 | 0 |
+| conditional | bare | 24 | reading pairs | 0 | 11 | 0 | 11 | 0 | 0 | 4 | 0 |
+| conditional | bare | 768 | search | 0 | 188 | 0 | 188 | 0 | 0 | 35 | 0 |
+| conditional | bare | 768 | reading | 1 | 48 | 1 | 47 | 0 | 0 | 26 | 0 |
+| conditional | bare | 768 | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 5 | 0 |
+| conditional | bare | 768 | reading pairs | 0 | 24 | 0 | 24 | 0 | 0 | 8 | 0 |
+| conditional | original | 24 | search | 68 | 47 | 20 | 27 | 48 | 5 | 0 | 0 |
+| conditional | original | 24 | reading | 20 | 33 | 15 | 18 | 5 | 1 | 4 | 0 |
+| conditional | original | 24 | search pairs | 19 | 14 | 3 | 11 | 16 | 0 | 0 | 0 |
+| conditional | original | 24 | reading pairs | 6 | 11 | 4 | 7 | 2 | 1 | 1 | 0 |
+| conditional | original | 768 | search | 68 | 188 | 66 | 122 | 2 | 32 | 1 | 0 |
+| conditional | original | 768 | reading | 20 | 48 | 20 | 28 | 0 | 1 | 8 | 1 |
+| conditional | original | 768 | search pairs | 19 | 93 | 19 | 74 | 0 | 14 | 0 | 0 |
+| conditional | original | 768 | reading pairs | 6 | 24 | 6 | 18 | 0 | 1 | 3 | 0 |
+| conditional | dual | 24 | search | 36 | 47 | 15 | 32 | 21 | 0 | 0 | 0 |
+| conditional | dual | 24 | reading | 27 | 33 | 18 | 15 | 9 | 0 | 0 | 0 |
+| conditional | dual | 24 | search pairs | 5 | 14 | 3 | 11 | 2 | 0 | 0 | 0 |
+| conditional | dual | 24 | reading pairs | 8 | 11 | 4 | 7 | 4 | 0 | 0 | 0 |
+| conditional | dual | 768 | search | 36 | 188 | 35 | 153 | 1 | 0 | 0 | 0 |
+| conditional | dual | 768 | reading | 27 | 48 | 27 | 21 | 0 | 0 | 0 | 0 |
+| conditional | dual | 768 | search pairs | 5 | 93 | 5 | 88 | 0 | 0 | 0 | 0 |
+| conditional | dual | 768 | reading pairs | 8 | 24 | 8 | 16 | 0 | 0 | 0 | 0 |
+| conditional | high | 24 | search | 34 | 47 | 14 | 33 | 20 | 0 | 1 | 0 |
+| conditional | high | 24 | reading | 27 | 33 | 19 | 14 | 8 | 1 | 0 | 0 |
+| conditional | high | 24 | search pairs | 6 | 14 | 3 | 11 | 3 | 0 | 0 | 0 |
+| conditional | high | 24 | reading pairs | 8 | 11 | 4 | 7 | 4 | 0 | 0 | 0 |
+| conditional | high | 768 | search | 34 | 188 | 33 | 155 | 1 | 1 | 3 | 0 |
+| conditional | high | 768 | reading | 27 | 48 | 27 | 21 | 0 | 1 | 1 | 0 |
+| conditional | high | 768 | search pairs | 6 | 93 | 6 | 87 | 0 | 1 | 0 | 0 |
+| conditional | high | 768 | reading pairs | 8 | 24 | 8 | 16 | 0 | 0 | 0 | 0 |
+| local | bare | 24 | search | 2 | 47 | 2 | 45 | 0 | 0 | 14 | 0 |
+| local | bare | 24 | reading | 29 | 33 | 27 | 6 | 2 | 2 | 4 | 0 |
+| local | bare | 24 | search pairs | 0 | 14 | 0 | 14 | 0 | 0 | 4 | 0 |
+| local | bare | 24 | reading pairs | 8 | 11 | 8 | 3 | 0 | 1 | 3 | 0 |
+| local | bare | 768 | search | 2 | 188 | 2 | 186 | 0 | 0 | 48 | 0 |
+| local | bare | 768 | reading | 29 | 48 | 29 | 19 | 0 | 3 | 8 | 0 |
+| local | bare | 768 | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 13 | 0 |
+| local | bare | 768 | reading pairs | 8 | 24 | 8 | 16 | 0 | 1 | 6 | 0 |
+| local | original | 24 | search | 41 | 47 | 15 | 32 | 26 | 3 | 4 | 1 |
+| local | original | 24 | reading | 21 | 33 | 16 | 17 | 5 | 0 | 13 | 12 |
+| local | original | 24 | search pairs | 12 | 14 | 5 | 9 | 7 | 1 | 0 | 0 |
+| local | original | 24 | reading pairs | 5 | 11 | 3 | 8 | 2 | 0 | 7 | 5 |
+| local | original | 768 | search | 41 | 188 | 40 | 148 | 1 | 11 | 21 | 1 |
+| local | original | 768 | reading | 21 | 48 | 21 | 27 | 0 | 1 | 14 | 14 |
+| local | original | 768 | search pairs | 12 | 93 | 12 | 81 | 0 | 5 | 6 | 0 |
+| local | original | 768 | reading pairs | 5 | 24 | 5 | 19 | 0 | 1 | 9 | 5 |
+| local | dual | 24 | search | 51 | 47 | 16 | 31 | 35 | 0 | 0 | 0 |
+| local | dual | 24 | reading | 34 | 33 | 29 | 4 | 5 | 0 | 0 | 2 |
+| local | dual | 24 | search pairs | 13 | 14 | 4 | 10 | 9 | 0 | 0 | 0 |
+| local | dual | 24 | reading pairs | 13 | 11 | 10 | 1 | 3 | 0 | 0 | 1 |
+| local | dual | 768 | search | 51 | 188 | 50 | 138 | 1 | 0 | 0 | 0 |
+| local | dual | 768 | reading | 34 | 48 | 34 | 14 | 0 | 0 | 0 | 3 |
+| local | dual | 768 | search pairs | 13 | 93 | 13 | 80 | 0 | 0 | 0 | 0 |
+| local | dual | 768 | reading pairs | 13 | 24 | 13 | 11 | 0 | 0 | 0 | 1 |
+| local | high | 24 | search | 56 | 47 | 18 | 29 | 38 | 2 | 0 | 0 |
+| local | high | 24 | reading | 35 | 33 | 30 | 3 | 5 | 1 | 0 | 1 |
+| local | high | 24 | search pairs | 17 | 14 | 5 | 9 | 12 | 1 | 0 | 0 |
+| local | high | 24 | reading pairs | 13 | 11 | 10 | 1 | 3 | 0 | 0 | 1 |
+| local | high | 768 | search | 56 | 188 | 55 | 133 | 1 | 5 | 0 | 0 |
+| local | high | 768 | reading | 35 | 48 | 35 | 13 | 0 | 1 | 0 | 2 |
+| local | high | 768 | search pairs | 17 | 93 | 17 | 76 | 0 | 4 | 0 | 0 |
+| local | high | 768 | reading pairs | 13 | 24 | 13 | 11 | 0 | 0 | 0 | 1 |
+
+Where did Dual first fail on the searches recovered by each file? Include only complete searches also solved by the deliberating teacher. Extra means the student had the evidence but asked for another lookup.
+
+| Layout | File | Recovered | Opening | Later | Extra | Invalid or cut | Citation | Verdict |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | high | 6 | 0 | 0 | 5 | 0 | 0 | 1 |
+| parent | weak | 3 | 0 | 0 | 2 | 0 | 0 | 1 |
+| parent | low | 4 | 0 | 0 | 3 | 0 | 0 | 1 |
+| parent | reverse | 20 | 2 | 0 | 12 | 0 | 1 | 5 |
+| parent | restore | 19 | 2 | 0 | 12 | 0 | 0 | 5 |
+| conditional | high | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| local | high | 5 | 3 | 0 | 0 | 0 | 0 | 2 |
+
+For each test, split the deliberating teacher’s successes by which starting files solved them. Each fraction gives how many the edited file solved in that group. Both means both starting files. Neither shows successes gained beyond the two. A dash marks an empty group. The same edits stay active across tasks.
+
+| Layout | File | Test | Both | Bare only | Original adapter only | Neither |
+|---|---|---|---:|---:|---:|---:|
+| parent | high | search | 13/13 | 1/14 | 105/119 | 7/42 |
+| parent | high | search pairs | 4/4 | 0/1 | 41/51 | 6/37 |
+| parent | high | reading | 27/28 | – | 12/13 | 1/7 |
+| parent | high | reading pairs | 5/5 | – | 12/13 | 0/6 |
+| parent | weak | search | 13/13 | 1/14 | 102/119 | 7/42 |
+| parent | weak | search pairs | 4/4 | 0/1 | 40/51 | 6/37 |
+| parent | weak | reading | 27/28 | – | 12/13 | 1/7 |
+| parent | weak | reading pairs | 5/5 | – | 12/13 | 0/6 |
+| parent | low | search | 13/13 | 0/14 | 103/119 | 8/42 |
+| parent | low | search pairs | 4/4 | 0/1 | 40/51 | 7/37 |
+| parent | low | reading | 27/28 | – | 12/13 | 1/7 |
+| parent | low | reading pairs | 5/5 | – | 12/13 | 0/6 |
+| parent | reverse | search | 13/13 | 0/14 | 119/119 | 1/42 |
+| parent | reverse | search pairs | 4/4 | 0/1 | 51/51 | 0/37 |
+| parent | reverse | reading | 28/28 | – | 13/13 | 0/7 |
+| parent | reverse | reading pairs | 5/5 | – | 13/13 | 0/6 |
+| conditional | high | search | – | – | 32/66 | 1/122 |
+| conditional | high | search pairs | – | – | 6/19 | 0/74 |
+| conditional | high | reading | – | 1/1 | 19/20 | 7/27 |
+| conditional | high | reading pairs | – | – | 5/6 | 3/18 |
+| local | high | search | 1/1 | 1/1 | 30/39 | 23/147 |
+| local | high | search pairs | – | – | 9/12 | 8/81 |
+| local | high | reading | 15/15 | 12/14 | 5/6 | 3/13 |
+| local | high | reading pairs | 3/3 | 4/5 | 1/2 | 5/14 |
 
 ### Did the tied rows improve independent decisions?
 

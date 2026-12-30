@@ -796,15 +796,20 @@ def sequence_jobs():
                             yield from finish_tools[:3]
                             yield from quiet_reason[3:4]
                             finish_year = tuple(dense_finish_year.jobs())
+                            # Close the wider single-layer comparison before the long
+                            # compact reasoning runs, preserving every replay.
+                            yield from finish_tools[3::3]
+                            yield from finish_reason[:1]
                             yield from finish_year[:3]
                             yield from tile_reason[:1]
-                            yield from finish_tools[3:9]
                             matched_reasoning, later_reasoning = dense_reason_order.sequence()
-                            yield from matched_reasoning
-                            yield from finish_tools[9:]
-                            yield from quiet_reason[1:3]
+                            for layout_index in range(2):
+                                start = 2 * layout_index
+                                yield from matched_reasoning[start:start + 2]
+                                yield quiet_reason[1 + layout_index]
+                                yield from finish_tools[4 + layout_index::3]
                             yield from finish_year[3:]
-                            yield from finish_reason[:3]
+                            yield from finish_reason[1:3]
                             yield from cue_reason[:2]
                             threshold_long = threshold.pop("threshold-teacher-work")
                             yield from threshold.values()

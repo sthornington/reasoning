@@ -134,7 +134,9 @@ def comparisons(layouts, mode, teachers, *, exchange=None):
 
         refs = [(768, groups(h.checked(h.TEACHER, panel)))]
     summary, detailed, calls, failures = [], [], [], []
+    repairs = []
     conservation_rows = []
+    paired_edits = []
     for k in layouts:
         if not t.st.reference(k, mode).exists():
             continue
@@ -151,9 +153,28 @@ def comparisons(layouts, mode, teachers, *, exchange=None):
             path = study.marker(k, arm, mode)
             if path.exists():
                 files[arm] = path, study.checked(study.key(k, arm), mode, inputs=panel)
+        if not exchange and f.q.ACTIVE in files:
+            dual, active = (groups(files[arm][1]) for arm in (f.q.DUAL, f.q.ACTIVE))
+            for name, gold in refs[-1][1].items():
+                x, y = dual[name], active[name]
+                paired_edits.append(
+                    row(
+                        k,
+                        name,
+                        len(x),
+                        len(y),
+                        len(gold),
+                        len(gold & x & y),
+                        len(gold & (x - y)),
+                        len(gold & (y - x)),
+                        len(gold - (x | y)),
+                    )
+                )
         base = groups(files[BARE][1])
         adapted = groups(files[START][1])
         start = groups(files["dual" if exchange else START][1])
+        if exchange and tool:
+            dual_steps = pairs.audit.stages(*files["dual"])
         for arm, (path, hits) in files.items():
             now = groups(hits)
             doc = read(path)
@@ -162,6 +183,19 @@ def comparisons(layouts, mode, teachers, *, exchange=None):
                 calls.append(row(k, arm, *stats))
                 if arm in source.ORDER:
                     steps = pairs.audit.stages(path, hits)
+                    if exchange:
+                        repairs.append(
+                            row(
+                                k,
+                                arm,
+                                *lost_steps(
+                                    now["search"],
+                                    start["search"],
+                                    refs[1][1]["search"],
+                                    dual_steps,
+                                ),
+                            )
+                        )
                     failures.append(
                         row(
                             k,
@@ -257,6 +291,28 @@ def comparisons(layouts, mode, teachers, *, exchange=None):
         "",
     ]
 
+    if repairs:
+        lines.extend(
+            [
+                "Where did Dual first fail on the searches recovered by each file? Include only complete searches also solved by the deliberating teacher. Extra means the student had the evidence but asked for another lookup.",
+                "",
+                "| Layout | File | Recovered | Opening | Later | Extra | Invalid or cut | Citation | Verdict |",
+                "|---|---|" + "---:|" * 7,
+                *repairs,
+                "",
+            ]
+        )
+    if paired_edits:
+        lines.extend(
+            [
+                "The two fits change which reasoning states are used when estimating the input rows. Dual and Active count all correct answers. The final four columns partition the deliberating teacher’s successes on the same items.",
+                "",
+                "| Layout | Test | Dual | Active | Teacher | Shared | Dual only | Active only | Neither |",
+                "|---|---|" + "---:|" * 7,
+                *paired_edits,
+                "",
+            ]
+        )
     if conservation_rows:
         lines.extend(
             [

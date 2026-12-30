@@ -67,14 +67,64 @@ def details(k, split, doc, chosen):
     return rows
 
 
+def margins(scores):
+    vals = [max(z[:2]) - max(z[2:4]) for z in p.validate(scores)]
+    matched, missing = [
+        mean(v for i, v in enumerate(vals) if (i % 4 in (0, 3)) == ok)
+        for ok in (True, False)
+    ]
+    if abs((matched - missing) - mean(p.contrasts(scores))) > 1e-6:
+        raise ValueError("Incomplete interaction")
+    return matched, missing
+
+
+def shift(k, arm, scores, base):
+    x, y = margins(scores)
+    b, c = margins(base)
+    return row(
+        k,
+        arm,
+        *(
+            f"{z:+.4f}"
+            for z in (x, y, x - b, y - c, (x + y - b - c) / 2, x - y - b + c)
+        ),
+    )
+
+
+def paired(k, method, high, weak, low):
+    return [
+        row(k, method, control, *movement(high, scores))
+        for control, scores in ((e.WEAK, weak), (e.LOW, low))
+    ]
+
+
+def relative(rows):
+    if not rows:
+        return []
+    return [
+        "How much larger was the high site's change in discrimination than each control's? Differences use the same six replication families. Positive counts the families where the high site won. An interval spanning zero leaves the ordering unresolved.",
+        "",
+        "| Layout | Method | Control | Difference | Lower | Upper | Positive /6 |",
+        "|---|---|---|" + "---:|" * 4,
+        *rows,
+        "",
+    ]
+
+
 def measure(layouts, selected):
-    data = []
+    data, offsets, differences = [], [], []
     for k in layouts:
         orig = p.checked(k, u.REPEAT)
         edits = e.checked(k)
+        differences.extend(
+            paired(k, "file", *(edits[arm]["scores"] for arm in e.ARMS[:3]))
+        )
+        for key in (p.FULL, p.EDIT):
+            offsets.append(shift(k, key, orig[key], orig[p.EDIT]))
         for arm, site in zip(e.ARMS, (*selected, selected[0]), strict=True):
             scores = edits[arm]["scores"]
             base = orig[p.FULL if arm == e.BACK else p.EDIT]
+            offsets.append(shift(k, arm, scores, base))
             reference = "–" if arm == e.BACK else f"{mean(p.effects(orig)[site]):+.4f}"
             data.append(
                 row(
@@ -100,6 +150,15 @@ def measure(layouts, selected):
         "|---|---|" + "---:|" * 12,
         *data,
         "",
+        "### Did the edit improve discrimination or simply encourage answering?",
+        "",
+        "A positive margin favors answering over fetching. Match means the available measurement applies. Missing means another lookup is required. Changes use Dual as reference except for Reverse, which uses Original. The common shift is the average of the two changes. Their difference is the change in discrimination. This is an exploratory breakdown on the same six replication families.",
+        "",
+        "| Layout | File | Match | Missing | Change on match | Change on missing | Common shift | Discrimination |",
+        "|---|---|" + "---:|" * 6,
+        *offsets,
+        "",
+        *relative(differences),
     ]
 
 
@@ -107,10 +166,13 @@ def report(teachers):
     if not p.path(a.WIDE, u.FIND).exists():
         return []
     chosen = p.frozen()
+    differences = []
     rows = details(a.WIDE, u.FIND, p.checked(a.WIDE, u.FIND), chosen)
     for k in a.LAYOUTS:
         if p.path(k, u.REPEAT).exists():
-            rows.extend(details(k, u.REPEAT, p.checked(k, u.REPEAT), chosen))
+            doc = p.checked(k, u.REPEAT)
+            rows.extend(details(k, u.REPEAT, doc, chosen))
+            differences.extend(paired(k, "patch", *(doc[str(j)] for j in chosen)))
     complete = [k for k in a.LAYOUTS if e.marker(k).exists()]
     deploy = []
     for mode in (trial.v.TOOLS, trial.v.THINK):
@@ -134,6 +196,7 @@ def report(teachers):
         "|---|---|---|---|" + "---:|" * 10,
         *rows,
         "",
+        *relative(differences),
         *measure(complete, chosen),
         *deploy,
     ]

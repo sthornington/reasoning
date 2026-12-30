@@ -10416,6 +10416,58 @@ The remaining gap is concentrated. Dual kept all 16 teacher wins each in balance
 
 The exported base has 3,244,981,248 parameters and occupies 1,521,970,080 bytes. Both original and edited adapters have 737,280 parameters and occupy 1,476,960 bytes. Server buffers totaled 3,370.27 MiB on the reasoning run. Generation took 351.70 seconds for reasoning and games, and 22.29 seconds for the tool panel. The edit saved no bytes and used no new teacher outputs. Its value is recovering capabilities that had interfered with one another. The two smaller layouts still need to show the same joint behavior, and these development questions have been used many times.
 
+### Did the choice of reasoning states matter?
+
+Yes, for the wider model on both draws. We compared two ways to fit the adapter. **Dual** takes the reasoning examples from the model with the adapter off. **Active** takes them with the adapter on. Both use the same tool states with the adapter on, the same prompts, regression settings, target responses, fixed output factors and file size. Both run continuously during the tests.
+
+| Test | Dual | Active | Teacher solved | Teacher wins unique to Dual | Teacher wins unique to Active |
+|---|---:|---:|---:|---:|---:|
+| Unaided draw 1 /48 | 24 | 4 | 40 | 21 | 2 |
+| Unaided draw 2 /48 | 26 | 6 | 40 | 20 | 1 |
+| Evidence pairs /16 | 14 | 13 | 16 | 3 | 2 |
+| Games /24 | 13 | 7 | 24 | 7 | 1 |
+| Complete searches /192 | 124 | 130 | 188 | 2 | 8 |
+| Both opposite searches /96 | 51 | 51 | 93 | 2 | 2 |
+| Readings /48 | 40 | 40 | 48 | 0 | 0 |
+
+The last two columns count cases solved by the teacher and just one of these two edits. Each draw improved by 20 pairs overall. Of the 46 teacher successes on reasoning lost by turning on the original adapter, Dual recovered 39 and Active recovered four. Balance and grid transformations accounted for 31 of Dual's 41 unique teacher successes. Active solved one logic pair, while Dual solved none.
+
+This supports a practical rule for this student. Collect activations from the state where the behavior we want to protect actually works. Fitting the same zero-update target on states already perturbed by the search adapter left most of the damage in place. The two ways of fitting differ on every layer after the first intervention. These results do not identify a particular layer as the cause, and transfer to other models remains open.
+
+### Can a layer tell us whether to stop searching?
+
+For the wider model, unnecessary lookups accounted for 12 of 19 lost teacher searches. We tested a specific decision after the model receives a card. If the card names the month of an observation already on screen, the model should answer. If the card names another month, it must look up that measurement. We crossed the two possible card dates with the two observations and reversed the question. Each of six families contributed eight decisions. The month contrast leaves a general tendency to answer or search out of the score.
+
+We ran the same history with Dual and the original adapter, then replaced just one layer's adapter activations in Dual with their original values. The first scan failed its replay check because the layer counter started one position too early. We discarded that scan, fixed the indexing and reran it. The [verified scan](reports/cognition.md#when-should-the-model-stop-searching) reproduced the original activations and scores when we replaced all sites, and reproduced Dual with a self replacement or after removing the intervention.
+
+On the wider model we chose layer 13 for the strongest improvement in discrimination, layer 18 for the smallest absolute change, and layer 10 for the lowest remaining change. We then used the same three layers on new histories with a different year and wording. The ranking of the top layer held on average for all three layouts. On Local its advantage over layer 10 remained uncertain. The same six families were used across layouts.
+
+We next [exchanged the corresponding input rows](reports/cognition.md#did-restoring-one-input-factor-reproduce-the-activation-effect) and ran each file on its own. All three edits within a layout had the same size. We changed 33,792 entries per wider adapter or 23,552 per compact adapter. Each entry is a half-precision weight. Changes below are in logit units and compare with Dual. Higher means the model distinguishes the two evidence states more strongly. Correct counts only the first token out of 48 decisions.
+
+| Layout | Layer 13 activation change | Layer 13 weight change | Layer 18 weight change | Layer 10 weight change | Correct before | Correct after layer 13 |
+|---|---:|---:|---:|---:|---:|---:|
+| Wider | +0.2220 | +0.1530 | −0.0339 | +0.0537 | 37 | 39 |
+| Conditional | +0.0779 | +0.0975 | −0.0099 | −0.0818 | 24 | 24 |
+| Local | +0.1146 | +0.2774 | −0.0452 | +0.1212 | 34 | 35 |
+
+Layer 13 beat both control layers on the internal score for each exported model. The paired 95% bootstrap intervals for these six differences all excluded zero on this small sample. The reverse swap reduced discrimination reliably only on Local. Layer 10 on the wider model illustrates the danger of relying on an activation replacement alone. Its activation and weight effects had opposite signs.
+
+**Discrimination and the tendency to keep searching are separate problems.** On Conditional the [average margin for answering](reports/cognition.md#did-the-edit-improve-discrimination-or-simply-encourage-answering) on matching records rose from −2.39 to −2.17. The model still preferred fetching evidence on every one of those 24 histories. On Local the margin for answering rose by 0.17 on matching records and fell by 0.11 when a new measurement was needed. The same layer helped distinguish the cases in each model, but only Local moved both margins in the desired direction.
+
+### Did the layer 13 file fix unnecessary lookups?
+
+For the wider student, yes on five searches. We [ran all the searches](reports/cognition.md#did-one-layer-recover-complete-searches) again without showing any intermediate steps. The comparison starts from Dual on each layout. Gained and Lost count changes on searches solved by the deliberating teacher. A pair needs two correct searches with opposite conclusions. The teacher solved 188 searches and 93 pairs.
+
+| Layout | Searches before /192 | After | Pairs before /96 | After | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| Wider | 124 | 130 | 51 | 53 | 6 | 0 |
+| Conditional | 36 | 34 | 5 | 6 | 1 | 3 |
+| Local | 51 | 56 | 13 | 17 | 5 | 0 |
+
+The wider model corrected five unnecessary lookups and one verdict. On Local it corrected three opening actions and two verdicts. On Conditional one verdict improved but three required follow-up calls failed. This procedure found a layer with a reproducible effect on matching a record to a question. The full behavior still depends on the other weights around it.
+
+The wider model also improved with both control edits. Restoring layer 18 gave 127 searches and 52 opposite pairs. Restoring layer 10 gave 128 and 53. They fixed two and three unnecessary calls respectively, plus one verdict each. Layer 13 leads by two or three individual searches and ties layer 10 on pairs. The reverse swap, moving Dual's layer 13 into the original search adapter, solved 137 searches compared with 136 for that starting point. Neither direction of change alone establishes that reasoning was preserved. The 50 unaided pairs above belong to Dual before any of these one-layer exchanges.
+
 ### Did the last layer still distinguish opposite questions?
 
 On six separate batches with the correct earlier steps supplied, the first edited model showed a small distinction between the two answers. It gave the expected verdict a higher relative score on the appropriate side in 14 of 18 pairs, but both correct tokens ranked first in just two pairs.

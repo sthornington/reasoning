@@ -36,6 +36,9 @@ class MatchedDecisions(unittest.TestCase):
         added = [x + 3 * (i % 4 in (0, 3)) for i, x in enumerate(base)]
         self.assertEqual(p.contrasts(synthetic(base)), [0] * 6)
         self.assertEqual(p.contrasts(synthetic(added)), [3] * 6)
+        x, y = r.margins(synthetic(base))
+        self.assertEqual(x, y)
+        self.assertEqual(r.margins(synthetic(added)), (x + 3, y))
         self.assertEqual(r.interval([3] * 6), (3, 3))
         lo, hi = r.interval([-2, -1, 0, 0, 1, 2])
         self.assertAlmostEqual(lo, -hi)
