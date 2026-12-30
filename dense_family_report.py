@@ -65,6 +65,24 @@ def confirms(older, tests):
     )
 
 
+def by_pair(reference, current):
+    if not reference | current <= set(range(t.N)):
+        raise ValueError("Unregistered question")
+    deltas = []
+    for start in range(0, t.N, 32):
+        ix = set(range(start, start + 32))
+        deltas.append(len(current & ix) - len(reference & ix))
+    return (
+        len(current - reference),
+        len(reference - current),
+        sum(n > 0 for n in deltas),
+        deltas.count(0),
+        sum(n < 0 for n in deltas),
+        min(deltas),
+        max(deltas),
+    )
+
+
 def report():
     if not t.marker(f.r.PAD).exists():
         return []
@@ -100,8 +118,15 @@ def report():
         labels.append((k, [x >= 0 for x in values], values))
         changes.append(row(k, *prior, f"{doc['seconds']:.2f}"))
     summary = []
+    paired = []
+    groups = {}
     for k, choices, values in labels:
         solved = hits(items, choices)
+        groups[k] = solved
+        if k != t.TEACHER:
+            for base in (f.r.PAD, f.r.EFFECT):
+                if base in groups and k != base:
+                    paired.append(row(k, base, *by_pair(groups[base], solved)))
         changed = sum(
             choices[i] != choices[i + 8] for i in range(len(items)) if i % 16 < 8
         )
@@ -141,6 +166,12 @@ def report():
         "| File | Right /256 | Invalid | Order changes /128 | Full sets /16 | Teacher wins missed |",
         "|---|" + "---:|" * 5,
         *summary,
+        "",
+        "Each of eight name pairs occurs in 32 questions. Better, tied and worse compare scores for a whole name pair. Minimum and maximum are changes in correct counts out of 32. The individual questions within each name pair are related.",
+        "",
+        "| File | Against | Gained | Lost | Better | Tied | Worse | Minimum | Maximum |",
+        "|---|---|" + "---:|" * 7,
+        *paired,
         "",
         "Need first places the requirement before the available evidence. Have first reverses that order. Reversed counts different valid answers to opposite questions. Both right counts correct reversals. A group needs all four reversals correct. The signed margin is for the question asking whether another source is needed.",
         "",

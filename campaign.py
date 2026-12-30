@@ -435,6 +435,7 @@ def sequence_jobs():
                             yield rule_vote_blind.teacher_job()
                             yield from rule_vote_scope.jobs()
                             yield from rule_vote_blind.diagnostic_jobs()
+                            import dense_additive_trial
                             import dense_alias_direct
                             import dense_alias_retry
                             import dense_alias_trial
@@ -588,6 +589,7 @@ def sequence_jobs():
                             yield from matched[2:3]
                             yield from resident_trials[stop:]
                             yield from dense_family_trial.jobs()
+                            yield from dense_additive_trial.jobs()
                             yield dense_reply_audit.job(dense_thought_free.WIDE)
                             yield from answer_conditions[2:]
                             yield from separate[:4]

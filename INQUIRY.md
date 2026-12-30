@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-With the search adapter always on, refitting the 1.38 GB student improved immediate decisions from 133 to 152 on 256 recent questions but dropped from 152 to 140 on 256 older ones. The 120B teacher solved all 192 questions on a separate test and all 256 recent questions with time to deliberate. We have yet to preserve those capabilities in the student.
+On 256 new decisions about missing evidence, the original 1.38 GB student with search enabled scored 183. The refit fell to 133. Removing any one training family's contribution failed to restore the original performance. The 120B teacher solved all 192 questions on a separate test. The new questions test whether to seek a document. Carrying out the search is a separate test.
 
 On 256 immediate decisions the 120B teacher scored 191, the compact student 132 and the student with the layer 20 edit 130. Giving the student a live teacher signal and four related questions raised its score to 145. One teacher score matched eight internal coordinates on that test.
 
@@ -9933,6 +9933,26 @@ We reserved 24 tokens for the answer and three for the transition. Of the 36 few
 On the recent questions a shared shift alone also produced 32 correct lookups. On the earlier questions, omitting the joint component in the reconstruction gave 38 correct. These calculations use all four variants together. A student answering one independent question cannot use them.
 
 The [next intervention](ACTIVATIONS.md#do-logic-examples-change-how-the-model-decides-it-needs-a-source) removes each training family's contribution from the fitted input weights in turn. To test whether the model is following the question, we ask about the same documents twice. One question asks if another document is needed. The other asks if the student already has enough. The answers must reverse.
+
+### Did the reversal repeat on new documents?
+
+**Yes. The refit lost 111 original successes and gained 61.** It scored lower on seven of eight name pairs. Each pair appears in 32 related questions. These questions change the document type, the order of the statements, which document is needed and which is available. We also asked the opposite question while keeping the facts fixed.
+
+| Search adapter active | Right /256 | Gained vs original | Lost vs original | Both opposite questions right /128 |
+|---|---:|---:|---:|---:|
+| Original with empty columns | 183 | 0 | 0 | 69 |
+| Full intervention refit | 133 | 61 | 111 | 51 |
+| Target a tie on every training prompt | 134 | 33 | 82 | 23 |
+| Remove arithmetic contribution | 152 | 58 | 89 | 46 |
+| Remove logic contribution | 122 | 58 | 119 | 44 |
+| Remove supplied evidence contribution | 154 | 65 | 94 | 66 |
+| Remove lookup contribution | 143 | 61 | 101 | 35 |
+
+Our [prediction about logic supervision](reports/cognition.md#did-logic-supervision-cause-the-lookup-reversal) failed. Removing the logic contribution raised lookup accuracy from 19 to 30 of 64 on the earlier questions that motivated this test. On the new documents the same removal lowered accuracy from 133 to 122 of 256. The apparent repair reversed on the independent test.
+
+Removing the contribution from supplied evidence improved the full refit on seven name pairs and tied once. It still lost 29 correct decisions on balance relative to the original. No file got all 16 variants correct for even one name pair and document type. Restoring the original file reproduced all 832 score vectors.
+
+The full fit and the control that aimed for ties disagreed on 137 answers despite scoring one apart. That makes their similar totals weak evidence for a shared cause. The [next test](ACTIVATIONS.md#did-subtracting-the-old-preference-cause-the-damage) subtracts the control's fitted row from the full edit and tests the resulting file. All of these student decisions rank two outputs immediately.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

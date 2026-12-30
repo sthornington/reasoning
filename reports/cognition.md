@@ -37916,12 +37916,44 @@ In this [training intervention](ACTIVATIONS.md#do-logic-examples-change-how-the-
 | File | Arithmetic /64 | Logic /64 | Evidence /64 | Lookup /64 | Seconds |
 |---|---:|---:|---:|---:|---:|
 | pad | 32 | 42 | 42 | 36 | 13.63 |
+| effect | 32 | 47 | 42 | 19 | 13.51 |
+| zero | 31 | 39 | 42 | 32 | 13.48 |
+| balance | 32 | 46 | 41 | 22 | 13.26 |
+| logic | 33 | 41 | 39 | 30 | 13.25 |
+| evidence | 32 | 47 | 39 | 23 | 13.27 |
+| lookup | 32 | 46 | 44 | 11 | 13.22 |
+| reopen | 32 | 42 | 42 | 36 | 13.16 |
 
 The 256 fresh questions reuse eight name pairs, two document types and two statement orders. Each pair of questions asks opposite things about the same facts. Order changes count different outputs after swapping the facts. A full set requires all sixteen decisions about one pair and document type. The teacher has up to 768 tokens. Students choose immediately. Missed is blank until the teacher finishes.
 
 | File | Right /256 | Invalid | Order changes /128 | Full sets /16 | Teacher wins missed |
 |---|---:|---:|---:|---:|---:|
 | pad | 183 | 0 | 35 | 0 | — |
+| effect | 133 | 0 | 23 | 0 | — |
+| zero | 134 | 0 | 44 | 0 | — |
+| balance | 152 | 0 | 32 | 0 | — |
+| logic | 122 | 0 | 22 | 0 | — |
+| evidence | 154 | 0 | 10 | 0 | — |
+| lookup | 143 | 0 | 27 | 0 | — |
+| reopen | 183 | 0 | 35 | 0 | — |
+
+Each of eight name pairs occurs in 32 questions. Better, tied and worse compare scores for a whole name pair. Minimum and maximum are changes in correct counts out of 32. The individual questions within each name pair are related.
+
+| File | Against | Gained | Lost | Better | Tied | Worse | Minimum | Maximum |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| effect | pad | 61 | 111 | 1 | 0 | 7 | -11 | 1 |
+| zero | pad | 33 | 82 | 0 | 0 | 8 | -10 | -1 |
+| zero | effect | 69 | 68 | 4 | 1 | 3 | -4 | 5 |
+| balance | pad | 58 | 89 | 0 | 1 | 7 | -8 | 0 |
+| balance | effect | 28 | 9 | 7 | 0 | 1 | -1 | 5 |
+| logic | pad | 58 | 119 | 0 | 0 | 8 | -12 | -3 |
+| logic | effect | 8 | 19 | 1 | 1 | 6 | -4 | 2 |
+| evidence | pad | 65 | 94 | 1 | 0 | 7 | -9 | 4 |
+| evidence | effect | 27 | 6 | 7 | 1 | 0 | 0 | 5 |
+| lookup | pad | 61 | 101 | 1 | 0 | 7 | -12 | 3 |
+| lookup | effect | 33 | 23 | 7 | 0 | 1 | -4 | 4 |
+| reopen | pad | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| reopen | effect | 111 | 61 | 7 | 0 | 1 | -1 | 11 |
 
 Need first places the requirement before the available evidence. Have first reverses that order. Reversed counts different valid answers to opposite questions. Both right counts correct reversals. A group needs all four reversals correct. The signed margin is for the question asking whether another source is needed.
 
@@ -37929,6 +37961,22 @@ Need first places the requirement before the available evidence. Have first reve
 |---|---|---:|---:|---:|---:|---:|---:|
 | pad | Need first | 57 | 40 | 37 | 35 | 1 | +0.834 |
 | pad | Have first | 45 | 41 | 46 | 34 | 0 | +0.715 |
+| effect | Need first | 24 | 41 | 39 | 20 | 0 | -0.265 |
+| effect | Have first | 34 | 34 | 58 | 31 | 0 | +0.249 |
+| zero | Need first | 19 | 35 | 14 | 2 | 0 | -0.130 |
+| zero | Have first | 31 | 49 | 26 | 21 | 0 | -0.002 |
+| balance | Need first | 27 | 45 | 22 | 15 | 0 | -0.052 |
+| balance | Have first | 35 | 45 | 46 | 31 | 0 | +0.325 |
+| logic | Need first | 20 | 33 | 43 | 16 | 0 | -0.371 |
+| logic | Have first | 37 | 32 | 51 | 28 | 0 | +0.242 |
+| evidence | Need first | 38 | 40 | 54 | 34 | 0 | +0.359 |
+| evidence | Have first | 42 | 34 | 52 | 32 | 0 | +0.573 |
+| lookup | Need first | 14 | 62 | 16 | 14 | 0 | -0.867 |
+| lookup | Have first | 21 | 46 | 39 | 21 | 0 | -0.398 |
+| reopen | Need first | 57 | 40 | 37 | 35 | 1 | +0.834 |
+| reopen | Have first | 45 | 41 | 46 | 34 | 0 | +0.715 |
+
+The prediction about logic supervision failed. Reopening the original adapter reproduced all 832 scores.
 
 ### Did the tied rows improve independent decisions?
 

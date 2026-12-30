@@ -675,6 +675,8 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="inquiry.html#did-the-reversal-repeat-on-new-documents">New document decisions →</a> &nbsp;
+<a href="inquiry.html#did-the-same-file-preserve-searches">Searches with the same weights →</a> &nbsp;
 <a href="inquiry.html#did-doing-the-work-help-once-we-supplied-the-answer-field">Immediate or delayed answers? →</a> &nbsp;
 <a href="inquiry.html#why-did-the-lookup-gains-reverse-on-earlier-questions">When lookup decisions reversed →</a> &nbsp;
 <a href="inquiry.html#did-using-the-same-weights-throughout-help">Reasoning with search enabled →</a> &nbsp;

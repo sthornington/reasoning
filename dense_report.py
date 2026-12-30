@@ -2,6 +2,7 @@
 
 from collections import Counter
 
+import dense_additive_report as additive
 import dense_alias_report as alias
 import dense_alias_retry as retry
 import dense_atoms_report as atoms
@@ -436,4 +437,5 @@ def report():
         *resident.report(teacher, diagnostic),
         *boundary.report(),
         *family.report(),
+        *additive.report(),
     ]
