@@ -9,6 +9,27 @@ import rule_vote_scope as scope
 
 
 class QuantizedSubspace(unittest.TestCase):
+    def test_internal_calibration_balances_each_view(self):
+        x = np.random.default_rng(51).normal(size=(324, 6))
+        y = t.inside.contrasts(x)
+        self.assertEqual(y.shape, (540, 6))
+        for part in np.split(y, [216, 324, 396]):
+            self.assertAlmostEqual(np.linalg.norm(part), 1)
+        np.testing.assert_allclose(t.v.costs(y[:324], y[:324]), [1] * 4)
+        for delta, row in ((x[6] - x[0], 324), (x[0] - x[1], 396), (x[0] - x[2], 397)):
+            np.testing.assert_allclose(
+                y[row] / np.linalg.norm(y[row]), delta / np.linalg.norm(delta)
+            )
+        for invalid in (x[:-1], np.ones_like(x), np.vstack([x, x])):
+            self.assertRaises(ValueError, t.inside.contrasts, invalid)
+
+    def test_native_update_loop_is_shared(self):
+        source = t.inside.source()
+        self.assertIn("GGML_TYPE_Q4_K", source)
+        self.assertNotIn("GGML_TYPE_Q6_K", source)
+        start = "Codes unit=raw"
+        self.assertEqual(source.split(start)[1], r.SOURCE.read_text().split(start)[1])
+
     def test_projected_moment_matches_truncated_SVD(self):
         x = np.random.default_rng(3623).normal(size=(50, 29))
         x += np.linspace(0, 3, x.shape[1])
@@ -66,13 +87,20 @@ class QuantizedSubspace(unittest.TestCase):
             *allowance.extra_jobs(),
         ):
             self.assertEqual(job, scheduled[job.key])
-        self.assertEqual(t.files(r.reset), t.files(r.PARENT))
-        self.assertEqual(trial.family(r.reset), (r, r.reset))
-        for k in r.ARMS:
-            self.assertIn(t.marker(r.PARENT), t.job(k).requires)
-            self.assertIn(t.marker(k), t.job(r.reset).requires)
-            self.assertEqual(t.files(k)[1], t.files(r.PARENT)[1])
-            self.assertEqual(trial.family(k), (r, r.reset))
+        for study in (r, t.inside):
+            self.assertEqual(t.files(study.reset), t.files(study.PARENT))
+            self.assertEqual(trial.family(study.reset), (study, study.reset))
+            for k in study.ARMS:
+                self.assertIn(t.marker(study.PARENT), t.job(k).requires)
+                self.assertIn(t.marker(k), t.job(study.reset).requires)
+                self.assertEqual(t.files(k)[1], t.files(study.PARENT)[1])
+                self.assertEqual(trial.family(k), (study, study.reset))
+                self.assertIn(k, scope.LONG)
+        for k in t.inside.ARMS:
+            self.assertIn(allowance.marker(k), allowance.job(t.inside.reset).requires)
+        for k, original in allowance.RESTORE.items():
+            self.assertEqual(scope.files(k), scope.files(original))
+            self.assertIn(allowance.marker(original), allowance.job(k).requires)
         for k, original in scope.RESTORE.items():
             self.assertEqual(scope.files(k), scope.files(original))
             self.assertLess(scope.ORDER.index(original), scope.ORDER.index(k))

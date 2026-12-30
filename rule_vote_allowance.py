@@ -11,7 +11,16 @@ from width_study import read
 
 b, v, r, t = s.b, s.v, s.r, s.t
 MODE = "deliberating"
-ORDER = (v.PARENT, s.ORIGINAL, v.GUIDED, *r.ARMS, v.reset)
+ORDER = (
+    v.PARENT,
+    s.ORIGINAL,
+    v.GUIDED,
+    *r.ARMS,
+    v.reset,
+    *t.inside.ARMS,
+    t.inside.reset,
+)
+RESTORE = {v.reset: v.PARENT, t.inside.reset: v.GUIDED}
 ROOT = v.ROOT / "allowance"
 
 
@@ -59,9 +68,9 @@ def checked(k, file=None):
         raise ValueError("Changed replies")
     b.fin.station.validate_buffers(data["buffers"])
     before = (b.checked if k in (s.ORIGINAL, v.PARENT) else t.checked)(k)[0]
-    if k == v.reset:
-        checked(v.PARENT)
-        if data["replies"] != read(marker(v.PARENT))["data"]["replies"]:
+    if k in RESTORE:
+        checked(RESTORE[k])
+        if data["replies"] != read(marker(RESTORE[k]))["data"]["replies"]:
             raise ValueError("Restored replies differ")
     now, groups = b.metrics(data["replies"], MODE)
     errors = Counter(
@@ -96,8 +105,8 @@ def job(k):
     from campaign import Work
 
     deps = [b.marker(b.TEACHER, MODE), direct(k)]
-    if k == v.reset:
-        deps.extend(marker(a) for a in ORDER[:-1])
+    if k in RESTORE:
+        deps.extend(marker(a) for a in ORDER[: ORDER.index(k)])
     return Work(
         "vote-allowance-" + k,
         marker(k),

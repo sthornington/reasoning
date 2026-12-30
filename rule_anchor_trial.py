@@ -43,6 +43,7 @@ import rule_vote_port as port138
 import rule_vote_product_write as pairs
 import rule_vote_project as project
 import rule_vote_rank as attention
+import rule_vote_recode as inside
 import rule_vote_round as rounding
 import rule_vote_span as span
 import rule_width_files as mix
@@ -64,7 +65,7 @@ PRODUCT_RESET = "product-restored"
 TRADE_RESET = "trade-restored"
 CHOICE_RESET = "choice-restored"
 STRIDE_RESET = "stride-restored"
-LAST_STUDIES = (*project.STUDIES, *pairs.STUDIES, *conditional.STUDIES, bits, rounding)
+LAST_STUDIES = (*project.STUDIES, *pairs.STUDIES, *conditional.STUDIES, bits, rounding, inside)
 NARROW_RESETS = (
     NARROW_RESET,
     CARD_RESET,

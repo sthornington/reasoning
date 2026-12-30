@@ -201,6 +201,7 @@ def conditional():
     import rule_vote_bits_trial as bits_trial
     import rule_vote_blind as blind
     import rule_vote_conditional as c
+    import rule_vote_recode as inside
     import rule_vote_round_replay as round_replay
     import rule_vote_scope as scope
 
@@ -230,6 +231,7 @@ def conditional():
         *bits_trial.report(),
         *bits_replay.report(),
         *round_replay.report(),
+        *inside.report(),
         *scope.report(),
         *scope.report(allowance.MODE),
         *allowance.report(),

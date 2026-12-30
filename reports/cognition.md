@@ -33710,6 +33710,7 @@ The initial comparison ends with each wait-origin replay. Off and reverse are fo
 | wait162-origin | 725 | 0 | 0 | 10 | 0 | 0 | 24 | 1 | 110 | 139 | 3,460.58 | 30.1 |
 | gatepair162-25-off | 725 | 0 | 0 | 10 | 0 | 0 | 24 | 1 | 110 | 139 | 3,460.58 | 33.5 |
 | gatepair162-25-reverse | 679 | 0 | 46 | 5 | 0 | 20 | 4 | 1.9073e-06 | 132 | 185 | 3,460.58 | 33.2 |
+| gatepair162-origin | 725 | 0 | 0 | 10 | 0 | 0 | 24 | 1 | 110 | 139 | 3,460.58 | 33.4 |
 | compact-high | 468 | 0 | 0 | 0 | 0 | 0 | 24 | 1 | 302 | 396 | 3,226.91 | 27.9 |
 | wait138-both | 471 | 163 | 160 | 0 | 10 | 10 | 4 | 0.93221 | 313 | 393 | 3,226.91 | 28.8 |
 | gatepair138-25-on | 488 | 167 | 147 | 0 | 11 | 11 | 2 | 0.17608 | 329 | 376 | 3,226.91 | 27.8 |
@@ -33717,6 +33718,7 @@ The initial comparison ends with each wait-origin replay. Off and reverse are fo
 | wait138-origin | 468 | 0 | 0 | 0 | 0 | 0 | 24 | 1 | 302 | 396 | 3,226.91 | 27.1 |
 | gatepair138-25-off | 467 | 1 | 2 | 0 | 1 | 2 | 21 | 1 | 302 | 397 | 3,226.91 | 30.5 |
 | gatepair138-25-reverse | 358 | 136 | 246 | 0 | 3 | 20 | 1 | 5.9843e-05 | 404 | 506 | 3,226.91 | 30.3 |
+| gatepair138-origin | 468 | 0 | 0 | 0 | 0 | 0 | 24 | 1 | 302 | 396 | 3,226.91 | 30.0 |
 
 Require the verdict, card identifier and reading. Each group contains all twelve wordings and offsets for one subject and record. Each subject has 288 questions. Each wording has 216. The last two columns distinguish thresholds with one and two digits before the decimal point, with 432 questions each.
 
@@ -33731,6 +33733,7 @@ Require the verdict, card identifier and reading. Each group contains all twelve
 | wait162-origin | 255 | 238 | 232 | 214 | 148 | 207 | 156 | 372 | 353 |
 | gatepair162-25-off | 255 | 238 | 232 | 214 | 148 | 207 | 156 | 372 | 353 |
 | gatepair162-25-reverse | 242 | 224 | 213 | 211 | 124 | 207 | 137 | 349 | 330 |
+| gatepair162-origin | 255 | 238 | 232 | 214 | 148 | 207 | 156 | 372 | 353 |
 | compact-high | 151 | 160 | 157 | 121 | 114 | 112 | 121 | 232 | 236 |
 | wait138-both | 164 | 148 | 159 | 125 | 132 | 63 | 151 | 234 | 237 |
 | gatepair138-25-on | 166 | 171 | 151 | 98 | 169 | 49 | 172 | 249 | 239 |
@@ -33738,6 +33741,7 @@ Require the verdict, card identifier and reading. Each group contains all twelve
 | wait138-origin | 151 | 160 | 157 | 121 | 114 | 112 | 121 | 232 | 236 |
 | gatepair138-25-off | 150 | 160 | 157 | 122 | 114 | 112 | 119 | 232 | 235 |
 | gatepair138-25-reverse | 113 | 118 | 127 | 119 | 48 | 155 | 36 | 161 | 197 |
+| gatepair138-origin | 151 | 160 | 157 | 121 | 114 | 112 | 121 | 232 | 236 |
 
 Changed includes every difference in reply text, length or completion flag. Identical wins counts the original successes reproduced exactly. The two switches count changed verdicts in either direction. Gains and losses split by the reading relative to the threshold.
 
@@ -33750,6 +33754,7 @@ Changed includes every difference in reply text, length or completion flag. Iden
 | wait162-origin | 0 | 725 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | gatepair162-25-off | 0 | 725 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | gatepair162-25-reverse | 46 | 679 | 25 | 21 | 0 | 0 | 0 | 28 | 15 | 3 |
+| gatepair162-origin | 0 | 725 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | compact-high | 0 | 468 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | wait138-both | 363 | 308 | 188 | 121 | 54 | 47 | 62 | 48 | 47 | 65 |
 | gatepair138-25-on | 321 | 321 | 183 | 135 | 77 | 31 | 59 | 39 | 42 | 66 |
@@ -33757,6 +33762,7 @@ Changed includes every difference in reply text, length or completion flag. Iden
 | wait138-origin | 0 | 468 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | gatepair138-25-off | 3 | 466 | 1 | 0 | 1 | 0 | 0 | 1 | 1 | 0 |
 | gatepair138-25-reverse | 393 | 222 | 106 | 282 | 57 | 43 | 36 | 59 | 101 | 86 |
+| gatepair138-origin | 0 | 468 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Can the wider model fit in the smaller file?
 
@@ -33777,6 +33783,36 @@ All four [precision plans](ACTIVATIONS.md#can-fewer-bits-preserve-the-wider-mode
 | bits-ffn | 2,785,542,144 | 1,539,851,648 | 5.02% | 32 | No |
 | bits-table | 2,785,542,144 | 1,464,034,688 | 9.70% | 0 | Yes |
 
+We reused the balanced panel for diagnosis. Losses count previously correct complete replies from the edited 1.62 GB parent. Teacher misses count the teacher’s correct replies that the student lost at each teacher budget. MiB covers reported buffers and seconds cover batch generation.
+
+| File | Complete /864 | Gained | Lost | Groups /72 | Missed at 24 | Missed at 768 | MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| wait162-both | 770 | 0 | 0 | 23 | 84 | 94 | 3,460.58 | 30.6 |
+| bits-guided | 716 | 10 | 64 | 8 | 141 | 148 | 3,232.89 | 32.5 |
+| bits-shuffle | 722 | 8 | 56 | 19 | 131 | 142 | 3,232.89 | 32.3 |
+| bits-ffn | 726 | 10 | 54 | 10 | 131 | 138 | 3,382.89 | 32.5 |
+| bits-table | 764 | 6 | 12 | 25 | 90 | 100 | 3,310.58 | 32.1 |
+| bits-origin | 770 | 0 | 0 | 23 | 84 | 94 | 3,460.58 | 33.4 |
+| round-directed | 730 | 10 | 50 | 11 | 128 | 134 | 3,232.89 | 32.8 |
+| round-matched | 718 | 10 | 62 | 7 | 141 | 146 | 3,232.89 | 32.8 |
+| round-origin | 716 | 10 | 64 | 8 | 141 | 148 | 3,232.89 | 32.1 |
+| inside-directed | 746 | 11 | 35 | 15 | 114 | 118 | 3,232.89 | 32.3 |
+| inside-matched | 732 | 12 | 50 | 14 | 126 | 132 | 3,232.89 | 32.9 |
+| inside-both | 745 | 10 | 35 | 13 | 114 | 119 | 3,232.89 | 32.5 |
+| inside-origin | 716 | 10 | 64 | 8 | 141 | 148 | 3,232.89 | 32.8 |
+
+The following paired counts isolate the additional code changes relative to the uncorrected guided 1.38 GB file.
+
+| File | Gained | Lost | Original retained |
+|---|---:|---:|---:|
+| round-directed | 15 | 1 | 715 |
+| round-matched | 7 | 5 | 711 |
+| round-origin | 0 | 0 | 716 |
+| inside-directed | 33 | 3 | 713 |
+| inside-matched | 23 | 7 | 709 |
+| inside-both | 35 | 6 | 710 |
+| inside-origin | 0 | 0 | 716 |
+
 ### Where does lower precision change the first token?
 
 Each row uses the same twelve held stations, three measurements per station and one request for missing evidence. Input and output give the shared vocabulary precision. [Replay](ACTIVATIONS.md#does-the-vocabulary-change-how-the-model-reads-or-how-it-answers) keeps the final normalized state fixed and switches only the output table. Native rows use the deployed weights. On every native row the replay must reproduce the leading verdict and competitor scores within 0.00001 and the exact winning token across all 131,072 entries. Changes and losses use the original 1.62 GB parent as reference. This small CPU diagnostic only tests the first token.
@@ -33789,6 +33825,10 @@ Each row uses the same twelve held stations, three measurements per station and 
 | bits-guided | guided | 3 | 3 | Native | 32 | 0 | 2 | 8 | 12 | 1 | 0 | 3 |
 | bits-ffn | guided | 6 | 6 | Native | 31 | 0 | 3 | 7 | 12 | 1 | 0 | 4 |
 | bits-ffn | guided | 6 | 3 | Replay | 31 | 0 | 3 | 7 | 12 | 1 | 0 | 4 |
+| bits-table | original | 3 | 6 | Replay | 34 | 0 | 0 | 10 | 12 | 1 | 0 | 1 |
+| bits-table | original | 3 | 3 | Native | 34 | 0 | 0 | 10 | 12 | 1 | 0 | 1 |
+| bits-shuffle | shuffled | 3 | 6 | Replay | 32 | 0 | 2 | 8 | 12 | 1 | 0 | 3 |
+| bits-shuffle | shuffled | 3 | 3 | Native | 32 | 0 | 2 | 8 | 12 | 1 | 0 | 3 |
 
 ### Can three-bit codes preserve the original vocabulary scores?
 
@@ -33840,6 +33880,21 @@ We also checked three earlier sets of CPU captures. All 512 prompts differ from 
 | After searches | round-directed | 152 | 127 | 0 | 0 | 0 | 0 | 0 |
 | After searches | round-matched | 152 | 128 | 1 | 0 | 1 | 0 | 0 |
 
+### Can the same rule correct the feed-forward computation?
+
+We changed 3,244,509 existing codes in 32 matrices on the guided layout. [The correction](ACTIVATIONS.md#can-the-vocabulary-correction-transfer-to-feed-forward-layers) uses the first twelve station pairs. Matched moves the same distance in nearby coordinates. Both combines the directed internal changes with the earlier vocabulary adjustment. The three files each occupy 1,382,565,248 bytes including the adapter.
+
+The rows measure the same normalized squared errors as the precision allocation study after projecting both changed inputs through the feed-forward layer. Each layer gets its original input vector. The score for Both on these fixed inputs is identical to that for the internal edit alone. Complete generation lets changes propagate across layers.
+
+| File | Split | Answered | Pending | Measurement | Wording | Sum |
+|---|---|---:|---:|---:|---:|---:|
+| bits-guided | Fit | 0.051864 | 0.051763 | 0.102063 | 0.110725 | 0.316416 |
+| bits-guided | Held | 0.051858 | 0.051699 | 0.102230 | 0.111379 | 0.317167 |
+| inside-directed | Fit | 0.001151 | 0.001726 | 0.017709 | 0.014723 | 0.035309 |
+| inside-directed | Held | 0.001207 | 0.001784 | 0.021082 | 0.018195 | 0.042268 |
+| inside-matched | Fit | 0.051876 | 0.052010 | 0.104496 | 0.114633 | 0.323015 |
+| inside-matched | Held | 0.051865 | 0.051964 | 0.104726 | 0.115353 | 0.323908 |
+
 ### What did the smaller files retain outside the comparison task?
 
 The [cross-task screen](ACTIVATIONS.md#does-lower-precision-preserve-unaided-pairs-and-play) reuses the earlier reasoning and game panel. Students have up to 24 tokens per reply and the direct teacher has 24. The deliberating teacher has up to 768. Each paired task requires both answers. The first six domains form the unaided count. Evidence is supplied separately. Games require two distinct legal tests and the exact final order. MiB sums reported buffers and seconds cover batch generation and play.
@@ -33859,6 +33914,10 @@ The [cross-task screen](ACTIVATIONS.md#does-lower-precision-preserve-unaided-pai
 | round-origin | 24 | 4 | 0 | 1 | 0 | 0 | 0 | 3 | 0 | 0 | 6.0 | 3,232.89 |
 | bits-origin | 21 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 6.0 | 3,460.58 |
 | wait162-origin | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 5.9 | 3,460.58 |
+| inside-directed | 23 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 5.9 | 3,232.89 |
+| inside-matched | 25 | 5 | 0 | 1 | 0 | 0 | 0 | 4 | 0 | 0 | 5.8 | 3,232.89 |
+| inside-both | 25 | 6 | 0 | 1 | 0 | 1 | 0 | 4 | 0 | 0 | 5.9 | 3,232.89 |
+| inside-origin | 24 | 4 | 0 | 1 | 0 | 0 | 0 | 3 | 0 | 0 | 6.0 | 3,232.89 |
 
 All 112 pairs require different answers. Changed and Same count pairs with two completed replies. Missing means one or both replies did not finish. Domain columns break down Same. Two tests counts games reaching the final decision after two valid tests.
 
@@ -33877,6 +33936,10 @@ All 112 pairs require different answers. Changed and Same count pairs with two c
 | round-origin | 51 | 0 | 61 | 11 | 12 | 9 | 11 | 5 | 6 | 7 | 18 |
 | bits-origin | 50 | 0 | 62 | 11 | 10 | 12 | 9 | 6 | 7 | 7 | 20 |
 | wait162-origin | 50 | 0 | 62 | 10 | 11 | 13 | 9 | 6 | 7 | 6 | 18 |
+| inside-directed | 52 | 0 | 60 | 9 | 11 | 9 | 11 | 6 | 7 | 7 | 18 |
+| inside-matched | 49 | 0 | 63 | 10 | 12 | 9 | 11 | 6 | 7 | 8 | 18 |
+| inside-both | 58 | 0 | 54 | 7 | 10 | 9 | 10 | 6 | 4 | 8 | 18 |
+| inside-origin | 51 | 0 | 61 | 11 | 12 | 9 | 11 | 5 | 6 | 7 | 18 |
 
 The final columns count teacher successes the student missed. A win elsewhere does not cancel a loss.
 
@@ -33981,6 +34044,42 @@ The final columns count teacher successes the student missed. A win elsewhere do
 | wait162-origin | paired-low | rule | 0 | 0 | 2 | 1 |
 | wait162-origin | paired-low | evidence | 0 | 0 | 2 | 16 |
 | wait162-origin | paired-low | games | 0 | 0 | 0 | 24 |
+| inside-directed | bits-guided | unaided | 1 | 1 | 13 | 78 |
+| inside-directed | bits-guided | balance | 0 | 0 | 0 | 16 |
+| inside-directed | bits-guided | order | 0 | 1 | 1 | 16 |
+| inside-directed | bits-guided | grid | 0 | 0 | 9 | 16 |
+| inside-directed | bits-guided | logic | 0 | 0 | 1 | 15 |
+| inside-directed | bits-guided | riddle | 0 | 0 | 0 | 14 |
+| inside-directed | bits-guided | rule | 1 | 0 | 2 | 1 |
+| inside-directed | bits-guided | evidence | 0 | 0 | 2 | 16 |
+| inside-directed | bits-guided | games | 0 | 0 | 0 | 24 |
+| inside-matched | bits-guided | unaided | 1 | 0 | 13 | 77 |
+| inside-matched | bits-guided | balance | 0 | 0 | 0 | 16 |
+| inside-matched | bits-guided | order | 0 | 0 | 1 | 15 |
+| inside-matched | bits-guided | grid | 0 | 0 | 9 | 16 |
+| inside-matched | bits-guided | logic | 0 | 0 | 1 | 15 |
+| inside-matched | bits-guided | riddle | 0 | 0 | 0 | 14 |
+| inside-matched | bits-guided | rule | 1 | 0 | 2 | 1 |
+| inside-matched | bits-guided | evidence | 0 | 0 | 2 | 16 |
+| inside-matched | bits-guided | games | 0 | 0 | 0 | 24 |
+| inside-both | bits-guided | unaided | 2 | 0 | 13 | 76 |
+| inside-both | bits-guided | balance | 0 | 0 | 0 | 16 |
+| inside-both | bits-guided | order | 0 | 0 | 1 | 15 |
+| inside-both | bits-guided | grid | 0 | 0 | 9 | 16 |
+| inside-both | bits-guided | logic | 1 | 0 | 1 | 14 |
+| inside-both | bits-guided | riddle | 0 | 0 | 0 | 14 |
+| inside-both | bits-guided | rule | 1 | 0 | 2 | 1 |
+| inside-both | bits-guided | evidence | 0 | 0 | 2 | 16 |
+| inside-both | bits-guided | games | 0 | 0 | 0 | 24 |
+| inside-origin | bits-guided | unaided | 0 | 0 | 14 | 78 |
+| inside-origin | bits-guided | balance | 0 | 0 | 0 | 16 |
+| inside-origin | bits-guided | order | 0 | 0 | 1 | 15 |
+| inside-origin | bits-guided | grid | 0 | 0 | 9 | 16 |
+| inside-origin | bits-guided | logic | 0 | 0 | 1 | 15 |
+| inside-origin | bits-guided | riddle | 0 | 0 | 0 | 14 |
+| inside-origin | bits-guided | rule | 0 | 0 | 3 | 2 |
+| inside-origin | bits-guided | evidence | 0 | 0 | 2 | 16 |
+| inside-origin | bits-guided | games | 0 | 0 | 0 | 24 |
 
 ### Did the tied rows improve independent decisions?
 

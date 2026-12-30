@@ -27,12 +27,29 @@ ORDER = (
     r.reset,
     v.reset,
     v.s.reset,
+    *t.inside.ARMS,
+    t.inside.reset,
 )
-RESTORE = {v.s.reset: ORIGINAL, v.reset: v.PARENT, r.reset: v.GUIDED}
+RESTORE = {
+    v.s.reset: ORIGINAL,
+    v.reset: v.PARENT,
+    r.reset: v.GUIDED,
+    t.inside.reset: v.GUIDED,
+}
 KINDS = ("balance", "order", "grid", "logic", "riddle", "rule", "evidence")
 
 
-LONG = (ORIGINAL, v.PARENT, v.GUIDED, *r.ARMS, r.reset, v.reset, v.s.reset)
+LONG = (
+    ORIGINAL,
+    v.PARENT,
+    v.GUIDED,
+    *r.ARMS,
+    r.reset,
+    v.reset,
+    v.s.reset,
+    *t.inside.ARMS,
+    t.inside.reset,
+)
 
 
 def marker(k, mode="direct"):
@@ -254,7 +271,7 @@ def report(mode="direct"):
             prior = RESTORE.get(
                 k,
                 r.PARENT
-                if k in r.ARMS
+                if k in (*r.ARMS, *t.inside.ARMS)
                 else (ORIGINAL if k in (ORIGINAL, v.PARENT) else v.PARENT),
             )
             for col in ("unaided", *KINDS, "games"):

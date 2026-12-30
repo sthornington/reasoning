@@ -4,6 +4,7 @@ import sys
 
 import rule_vote_bits as v
 import rule_vote_blind as b
+import rule_vote_recode as inside
 import rule_vote_round as r
 from followups import row
 from inquiry import write
@@ -12,7 +13,7 @@ from width_study import read
 
 
 def study(k):
-    for m in (v, r):
+    for m in (v, r, inside):
         if k in (*m.ARMS, m.reset):
             return m
     raise ValueError("Unknown packed participant")
@@ -32,7 +33,7 @@ def cfg(k):
     base = b.cfg(v.PARENT, "direct")
     if k != v.reset:
         rec = (
-            v.records()["files"][r.PARENT] if k == r.reset else m.records()["files"][k]
+            v.records()["files"][m.PARENT] if k == m.reset else m.records()["files"][k]
         )
         base.update(model=rec["model"], adapter=rec["sha256"])
     return {**base, "arm": k, "precision": read(m.DONE)["digest"]}
@@ -60,8 +61,8 @@ def files(k):
     m = study(k)
     if k == v.reset:
         return b.files(v.s, v.PARENT)
-    if k == r.reset:
-        return files(r.PARENT)
+    if k == m.reset:
+        return files(m.PARENT)
     return m.model(k), m.path(k)
 
 
@@ -103,10 +104,16 @@ def early_jobs():
     yield Work(
         "vote-round-export", r.DONE, ("./torch-run", "rule_vote_round.py"), (v.DONE,)
     )
-    for m in (v, r):
+    yield Work(
+        "vote-inside-export",
+        inside.DONE,
+        ("./torch-run", "rule_vote_recode.py"),
+        (r.DONE,),
+    )
+    for m in (v, r, inside):
         for k in (*m.ARMS, m.reset):
             yield job(k)
-    for m in (v, r):
+    for m in (v, r, inside):
         for k in (*m.ARMS, m.reset):
             yield a.job(k, "direct")
 
@@ -114,11 +121,11 @@ def early_jobs():
 def extra_jobs():
     import rule_anchor_trial as a
 
-    for m in (v, r):
+    for m in (v, r, inside):
         for k in (*m.ARMS, m.reset):
             yield a.job(k, "year")
     for panel in ("fresh", "locked"):
-        for m in (v, r):
+        for m in (v, r, inside):
             for k in m.ARMS:
                 yield a.job(k, panel)
 
@@ -158,7 +165,7 @@ def report():
             )
         )
     lines.append("")
-    done = [k for m in (v, r) for k in (*m.ARMS, m.reset) if marker(k).exists()]
+    done = [k for m in (v, r, inside) for k in (*m.ARMS, m.reset) if marker(k).exists()]
     if not done:
         return lines
     parent = b.checked(v.PARENT)
@@ -189,7 +196,7 @@ def report():
                 f"{obs['seconds']:.1f}",
             )
         )
-    if any(study(k) is r for k in done):
+    if any(study(k) in (r, inside) for k in done):
         guided = checked(r.PARENT)[0]
         lines.extend(
             [
@@ -201,7 +208,7 @@ def report():
             ]
         )
         for k in done:
-            if study(k) is r:
+            if study(k) in (r, inside):
                 now = checked(k)[0]
                 lines.append(
                     row(k, len(now - guided), len(guided - now), len(now & guided))

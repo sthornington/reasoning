@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-The corrected 1.38 GB file preserved 510 of 512 first choices when we held the model’s internal state fixed. In complete runs with 24 tokens per answer it solved only four of 96 unaided pairs and won none of 24 games. The 120B teacher solved 17 pairs at the same limit. With longer deliberation it solved 80 pairs and won all 24 games.
+The corrected 1.38 GB student improved from 716 to 746 complete answers out of 864 at the same file size. Matched changes to nearby weights reached 732. The 1.62 GB parent scored 770 and still solved 35 questions the corrected student missed. The best compact result on broader reasoning was six of 96 unaided pairs and zero wins in 24 games.
+
+[Correcting the feed-forward layers](INQUIRY.md#can-changing-selected-codes-recover-complete-answers) improved scores at 20 of 24 stations and tied at four. Adding the vocabulary correction brought the score to 745. On [broader reasoning](INQUIRY.md#did-the-compact-files-retain-broader-reasoning) the teacher solved 17 pairs with the same 24-token deadline. With longer deliberation it solved 80 pairs and won all 24 games.
 
 Protecting the directions used for tool calls preserved 127 of 128 successful searches while the 1.62 GB student improved from 10 to 15 of 32 multiplication pairs. Shuffling the protected directions preserved 114 searches. The protected edit still lost one search and two multiplication pairs the 120B teacher solved.
 
@@ -9186,9 +9188,19 @@ The two models made different mistakes. All 136 teacher errors were wrong verdic
 
 ### Can we keep the wider model’s channels at 1.38 GB?
 
-**We saved 14.73% on disk while retaining the full 2,785,542,144 parameters of the edited student.** The [reloaded file](reports/cognition.md#can-the-wider-model-fit-in-the-smaller-file) occupies 1,382,565,248 bytes including the adapter. This measures storage. Complete behavioral retention remains unproven.
+**We saved 14.73% on disk while retaining the full 2,785,542,144 parameters of the edited student.** The [reloaded file](reports/cognition.md#can-the-wider-model-fit-in-the-smaller-file) occupies 1,382,565,248 bytes including the adapter. The initial choice of which matrices to compress lost 64 of the parent’s 770 complete replies and fixed ten mistakes.
 
 We lowered precision in the shared vocabulary and [used activations to select](ACTIVATIONS.md#can-fewer-bits-preserve-the-wider-model) 32 of the first 50 feed-forward input matrices. On twelve held-out station pairs, the sum of four normalized local error measures fell from 0.342864 for shuffled placement to 0.317167 for guided placement, a 7.5% reduction. The two files occupy exactly the same space. This estimate excludes the vocabulary change and the effect of passing errors through later layers. We exported two more files that isolate the vocabulary and feed-forward changes.
+
+| Precision change | GB | Complete /864 | Gained | Lost | Perfect groups /72 |
+|---|---:|---:|---:|---:|---:|
+| Parent | 1.62 | 770 | 0 | 0 | 23 |
+| Guided placement | 1.38 | 716 | 10 | 64 | 8 |
+| Shuffled placement | 1.38 | 722 | 8 | 56 | 19 |
+| Feed-forward only | 1.54 | 726 | 10 | 54 | 10 |
+| Vocabulary only | 1.46 | 764 | 6 | 12 | 25 |
+
+The shuffled placement produced six more correct replies and eleven more perfect groups despite its higher local error. Reducing the vocabulary precision alone saved more bytes than the feed-forward change and lost fewer answers. Neither single change preserved every success. Reloading the parent reproduced every reply.
 
 ### Where did the smaller file lose decisions?
 
@@ -9210,9 +9222,30 @@ We used 324 earlier states to [identify sixteen directions](ACTIVATIONS.md#can-t
 
 Preservation and accuracy differ here. All eleven tool changes with ordinary quantization went from a database request to a web search. Eight helped and three hurt. The directed table restored every original tool choice, including twenty errors. On the [other held states](reports/cognition.md#can-three-bit-codes-preserve-the-original-vocabulary-scores), the directed edit reduced relative score error from 7.85% to 1.79% for verdicts and from 9.45% to 1.98% for requests. All 324 first choices matched the original under floating point projection. Complete generation tests also include the cost of changing the input embeddings.
 
+The full model with the corrected vocabulary scored 730 of 864. Against the guided file it recovered 15 answers and lost one. The matched control recovered seven and lost five, reaching 718. The 1.62 GB parent still got 50 answers right that the corrected file missed. Reloading the original three-bit file reproduced all 864 replies.
+
+### Can changing selected codes recover complete answers?
+
+We [applied the same correction to the feed-forward layers](ACTIVATIONS.md#can-the-vocabulary-correction-transfer-to-feed-forward-layers). We changed 3,244,509 three-bit codes in 32 matrices without adding any bytes. On held-out inputs, [the sum of four normalized squared errors](reports/cognition.md#can-the-same-rule-correct-the-feed-forward-computation) fell from 0.317167 to 0.042268, an 86.7% reduction. Moving the same distance at nearby coordinates raised the error to 0.323908. This measures the output of each layer when its input stays fixed.
+
+**Correcting the layers recovered 30 of the 64 parent successes lost during compression.** It also solved three questions that both the guided file and the parent missed. It lost three guided successes, one of which the parent had solved. That leaves 35 parent successes missing. The correction used earlier student activations and no teacher answers. Reloading the guided file after these edits reproduced all 864 replies.
+
+| 1.38 GB file | Complete /864 | Gained vs guided | Lost vs guided | Perfect groups /72 | Parent successes lost | Short teacher successes lost |
+|---|---:|---:|---:|---:|---:|---:|
+| Guided precision | 716 | 0 | 0 | 8 | 64 | 141 |
+| Corrected vocabulary | 730 | 15 | 1 | 11 | 50 | 128 |
+| Matched vocabulary change | 718 | 7 | 5 | 7 | 62 | 141 |
+| Corrected layers | 746 | 33 | 3 | 15 | 35 | 114 |
+| Matched layer change | 732 | 23 | 7 | 14 | 50 | 126 |
+| Both corrections | 745 | 35 | 6 | 13 | 35 | 114 |
+
+The layer correction beat guided precision at 20 station pairs and tied at four, counting 36 questions per station pair. Compared directly with the matched change it won at twelve, tied at nine and lost at three. The corrected file gained 23 answers and lost nine against that control. The matched change itself improved on guided precision by 16 answers, so the full improvement of 30 cannot be attributed to the choice of coordinates.
+
+The separate corrections shared 14 fixes. Adding the vocabulary correction to the corrected layers gained four answers and lost five. The layer correction alone still missed 118 answers the deliberating teacher got right, including 108 wrong decisions and ten citation errors. These are reused comparisons with evidence already supplied. They do not measure finding evidence independently.
+
 ### Did the compact files retain broader reasoning?
 
-**Every student finished all 224 questions. No student solved more than five of 96 unaided pairs.** This [reused development panel](reports/cognition.md#what-did-the-smaller-files-retain-outside-the-comparison-task) requires both answers to change correctly when the premise changes. The 96 unaided pairs cover arithmetic balance, ordering, grids, logic, riddles and rule induction. Sixteen more pairs provide evidence. We also played 24 games in which the model can run two tests and must infer the order of three controls.
+**The combined correction solved six of 96 unaided pairs. Every student lost every game.** This [reused development panel](reports/cognition.md#what-did-the-smaller-files-retain-outside-the-comparison-task) requires both answers to change correctly when the premise changes. The 96 unaided pairs cover arithmetic balance, ordering, grids, logic, riddles and rule induction. Sixteen more pairs provide evidence. We also played 24 games in which the model can run two tests and must infer the order of three controls.
 
 | File | Answer budget | Correct /224 | Unaided pairs /96 | Evidence pairs /16 | Games /24 | Identical replies /112 pairs |
 |---|---:|---:|---:|---:|---:|---:|
@@ -9223,13 +9256,18 @@ Preservation and accuracy differ here. All eleven tool changes with ordinary qua
 | 1.38 GB guided precision | 24 | 24 | 4 | 0 | 0 | 61 |
 | 1.38 GB corrected vocabulary | 24 | 25 | 4 | 0 | 0 | 59 |
 | 1.38 GB matched code changes | 24 | 24 | 4 | 0 | 0 | 62 |
+| 1.38 GB corrected layers | 24 | 23 | 4 | 0 | 0 | 60 |
+| 1.38 GB matched layer changes | 24 | 25 | 5 | 0 | 0 | 63 |
+| 1.38 GB corrected layers and vocabulary | 24 | 25 | 6 | 0 | 0 | 54 |
 | 1.38 GB shuffled precision | 24 | 30 | 4 | 0 | 0 | 68 |
 | 1.54 GB feed-forward only | 24 | 26 | 5 | 0 | 0 | 58 |
 | 1.46 GB vocabulary only | 24 | 25 | 4 | 0 | 0 | 66 |
 
 The corrected vocabulary file missed 78 pairs the deliberating teacher solved. Compared with the 1.62 GB parent it gained one ordering pair and lost a rule pair. On 13 of 16 logic pairs, the model repeated its answer when the correct answer changed. The longer-budget teacher completed both answers on 98 of 112 pairs and changed its answer on all 98. The other fourteen pairs had an unfinished reply.
 
-The feed-forward-only file made two valid tests in every game and still never gave the right final order. The three restoration runs reproduced all original question and game records. Reported buffers fell from 3,460.58 MiB at 1.62 GB to 3,232.89 MiB at 1.38 GB. Generating the questions and playing the games took about six seconds per file on this machine. A single timing per variant cannot establish a speed difference.
+The combined correction kept all four unaided pairs from guided precision and added one logic and one rule pair. It missed 13 pairs the short-budget teacher solved and 76 pairs the longer-budget teacher solved. Two additional successes on reused tasks leave open whether the change will transfer.
+
+The feed-forward-only file made two valid tests in every game and still never gave the right final order. The four restoration runs reproduced all original question and game records. Reported buffers fell from 3,460.58 MiB at 1.62 GB to 3,232.89 MiB at 1.38 GB. Generating the questions and playing the games took about six seconds per file on this machine. A single timing per variant cannot establish a speed difference.
 
 ### Did protection repeat at 1.38 GB?
 
