@@ -243,3 +243,22 @@ class TransferTests(unittest.TestCase):
         effect, repeat = r.alignment(data, s.p.A)
         self.assertIn("88 | 1.000000", effect)
         self.assertIn("Ordinary repeats | -1.000000", repeat)
+
+    def test_transfer_thresholds(self):
+        import dense_super_report as r
+
+        perfect = [1, -1, -1, 1] * 3
+        items = [SimpleNamespace(yes=z > 0) for z in perfect]
+
+        def miss(*ids):
+            return [-v if j in ids else v for j, v in enumerate(perfect)]
+
+        controls = {k: miss(0, 4, 8, 9) for k in (r.p.PLAIN, *r.f.ARMS)}
+        controls[r.f.CAUSE] = miss(1, 5, 9)
+        values, ok = r.matched(items, controls)
+        self.assertTrue(ok)
+        self.assertEqual(values[1:4], [7, 3, 2])
+        tied = {**controls, r.f.CROSS: miss(0, 4, 8)}
+        self.assertFalse(r.matched(items, tied)[1])
+        fewer = {**controls, r.p.PLAIN: miss(0, 1, 2, 3)}
+        self.assertFalse(r.matched(items, fewer)[1])

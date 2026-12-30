@@ -36411,6 +36411,107 @@ Cosine measures agreement after rescaling, which is how the two teaching targets
 | second | 88 | 0.999366 | 0.9872 | 0.0376 |
 | second | Ordinary repeats | 0.998385 | 0.9967 | 0.0568 |
 
+### Can a saved student use the teacher's response to an intervention?
+
+The [matched fits](ACTIVATIONS.md#can-a-measured-change-inside-the-teacher-teach-a-smaller-model) use the original compact model. Full learns the teacher's ordinary score, Contrast the part of that score depending on both cues, and Causal the corresponding part of the effect of removing their joint signal in the teacher. Shuffle moves causal targets among training groups with random signs. Reopen removes all changes and requires exact replay. Times include model loading and 512 single-question decisions. Reported sizes are additions to the 2,324,855,808 parameter compact base.
+
+| Edit | Added parameters | Added bytes | Seconds |
+|---|---:|---:|---:|
+| full | 6144 | 12608 | 8.99 |
+| contrast | 6144 | 12608 | 8.40 |
+| causal | 6144 | 12608 | 8.30 |
+| shuffle | 6144 | 12608 | 8.39 |
+| reopen | 0 | 0 | 8.36 |
+
+Gains and losses compare to the original compact model. Kept and missed count teacher successes in the first uninstrumented run, separately for individual decisions and complete groups. Each panel contains 128 questions with 32 per domain. These development comparisons allow no work tokens or tools.
+
+| Calibration | Domain | Right | Gained | Lost | Ordered | Groups | Gained groups | Lost groups | Kept | Missed | Kept groups | Missed groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 70 | 0 | 0 | 5 | 2 | 0 | 0 | 56 | 46 | 2 | 14 |
+| full | all | 85 | 37 | 22 | 21 | 8 | 6 | 0 | 82 | 20 | 8 | 8 |
+| contrast | all | 104 | 45 | 11 | 23 | 21 | 19 | 0 | 85 | 17 | 16 | 0 |
+| causal | all | 102 | 43 | 11 | 23 | 21 | 19 | 0 | 85 | 17 | 16 | 0 |
+| shuffle | all | 95 | 44 | 19 | 21 | 19 | 17 | 0 | 76 | 26 | 12 | 4 |
+| reopen | all | 70 | 0 | 0 | 5 | 2 | 0 | 0 | 56 | 46 | 2 | 14 |
+
+| Familiar | Domain | Right | Gained | Lost | Ordered | Groups | Gained groups | Lost groups | Kept | Missed | Kept groups | Missed groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 72 | 0 | 0 | 5 | 4 | 0 | 0 | 62 | 43 | 4 | 16 |
+| full | all | 83 | 33 | 22 | 16 | 7 | 3 | 0 | 78 | 27 | 7 | 13 |
+| contrast | all | 89 | 32 | 15 | 18 | 12 | 8 | 0 | 81 | 24 | 12 | 8 |
+| causal | all | 89 | 32 | 15 | 18 | 12 | 8 | 0 | 81 | 24 | 12 | 8 |
+| shuffle | all | 84 | 30 | 18 | 17 | 10 | 7 | 1 | 70 | 35 | 7 | 13 |
+| reopen | all | 72 | 0 | 0 | 5 | 4 | 0 | 0 | 62 | 43 | 4 | 16 |
+
+| First | Domain | Right | Gained | Lost | Ordered | Groups | Gained groups | Lost groups | Kept | Missed | Kept groups | Missed groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 80 | 0 | 0 | 19 | 2 | 0 | 0 | 71 | 43 | 2 | 23 |
+| compact | balance | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 8 | 10 | 0 | 1 |
+| compact | logic | 24 | 0 | 0 | 6 | 2 | 0 | 0 | 24 | 8 | 2 | 6 |
+| compact | evidence | 23 | 0 | 0 | 5 | 0 | 0 | 0 | 23 | 9 | 0 | 8 |
+| compact | lookup | 16 | 0 | 0 | 8 | 0 | 0 | 0 | 16 | 16 | 0 | 8 |
+| full | all | 90 | 28 | 18 | 22 | 11 | 10 | 1 | 83 | 31 | 11 | 14 |
+| full | balance | 16 | 14 | 15 | 0 | 0 | 0 | 0 | 9 | 9 | 0 | 1 |
+| full | logic | 26 | 5 | 3 | 6 | 3 | 2 | 1 | 26 | 6 | 3 | 5 |
+| full | evidence | 32 | 9 | 0 | 8 | 8 | 8 | 0 | 32 | 0 | 8 | 0 |
+| full | lookup | 16 | 0 | 0 | 8 | 0 | 0 | 0 | 16 | 16 | 0 | 8 |
+| contrast | all | 80 | 24 | 24 | 22 | 4 | 3 | 1 | 73 | 41 | 4 | 21 |
+| contrast | balance | 16 | 14 | 15 | 0 | 0 | 0 | 0 | 9 | 9 | 0 | 1 |
+| contrast | logic | 21 | 6 | 9 | 6 | 1 | 0 | 1 | 21 | 11 | 1 | 7 |
+| contrast | evidence | 27 | 4 | 0 | 8 | 3 | 3 | 0 | 27 | 5 | 3 | 5 |
+| contrast | lookup | 16 | 0 | 0 | 8 | 0 | 0 | 0 | 16 | 16 | 0 | 8 |
+| causal | all | 80 | 24 | 24 | 22 | 4 | 3 | 1 | 73 | 41 | 4 | 21 |
+| causal | balance | 16 | 14 | 15 | 0 | 0 | 0 | 0 | 9 | 9 | 0 | 1 |
+| causal | logic | 21 | 6 | 9 | 6 | 1 | 0 | 1 | 21 | 11 | 1 | 7 |
+| causal | evidence | 27 | 4 | 0 | 8 | 3 | 3 | 0 | 27 | 5 | 3 | 5 |
+| causal | lookup | 16 | 0 | 0 | 8 | 0 | 0 | 0 | 16 | 16 | 0 | 8 |
+| shuffle | all | 75 | 12 | 17 | 16 | 1 | 1 | 2 | 63 | 51 | 1 | 24 |
+| shuffle | balance | 16 | 6 | 7 | 0 | 0 | 0 | 0 | 4 | 14 | 0 | 1 |
+| shuffle | logic | 20 | 4 | 8 | 0 | 0 | 0 | 2 | 20 | 12 | 0 | 8 |
+| shuffle | evidence | 23 | 2 | 2 | 8 | 1 | 1 | 0 | 23 | 9 | 1 | 7 |
+| shuffle | lookup | 16 | 0 | 0 | 8 | 0 | 0 | 0 | 16 | 16 | 0 | 8 |
+| reopen | all | 80 | 0 | 0 | 19 | 2 | 0 | 0 | 71 | 43 | 2 | 23 |
+
+| Second | Domain | Right | Gained | Lost | Ordered | Groups | Gained groups | Lost groups | Kept | Missed | Kept groups | Missed groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 76 | 0 | 0 | 13 | 3 | 0 | 0 | 75 | 25 | 3 | 12 |
+| compact | balance | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | 6 | 0 | 0 |
+| compact | logic | 27 | 0 | 0 | 7 | 3 | 0 | 0 | 27 | 5 | 3 | 5 |
+| compact | evidence | 17 | 0 | 0 | 2 | 0 | 0 | 0 | 17 | 14 | 0 | 7 |
+| compact | lookup | 16 | 0 | 0 | 4 | 0 | 0 | 0 | 16 | 0 | 0 | 0 |
+| full | all | 77 | 5 | 4 | 16 | 5 | 2 | 0 | 77 | 23 | 5 | 10 |
+| full | balance | 16 | 1 | 1 | 0 | 0 | 0 | 0 | 16 | 5 | 0 | 0 |
+| full | logic | 27 | 2 | 2 | 7 | 5 | 2 | 0 | 27 | 5 | 5 | 3 |
+| full | evidence | 18 | 2 | 1 | 2 | 0 | 0 | 0 | 18 | 13 | 0 | 7 |
+| full | lookup | 16 | 0 | 0 | 7 | 0 | 0 | 0 | 16 | 0 | 0 | 0 |
+| contrast | all | 82 | 10 | 4 | 16 | 6 | 3 | 0 | 82 | 18 | 6 | 9 |
+| contrast | balance | 16 | 1 | 1 | 0 | 0 | 0 | 0 | 16 | 5 | 0 | 0 |
+| contrast | logic | 29 | 4 | 2 | 7 | 6 | 3 | 0 | 29 | 3 | 6 | 2 |
+| contrast | evidence | 21 | 5 | 1 | 2 | 0 | 0 | 0 | 21 | 10 | 0 | 7 |
+| contrast | lookup | 16 | 0 | 0 | 7 | 0 | 0 | 0 | 16 | 0 | 0 | 0 |
+| causal | all | 81 | 10 | 5 | 16 | 6 | 3 | 0 | 81 | 19 | 6 | 9 |
+| causal | balance | 16 | 1 | 1 | 0 | 0 | 0 | 0 | 16 | 5 | 0 | 0 |
+| causal | logic | 29 | 4 | 2 | 7 | 6 | 3 | 0 | 29 | 3 | 6 | 2 |
+| causal | evidence | 20 | 5 | 2 | 2 | 0 | 0 | 0 | 20 | 11 | 0 | 7 |
+| causal | lookup | 16 | 0 | 0 | 7 | 0 | 0 | 0 | 16 | 0 | 0 | 0 |
+| shuffle | all | 82 | 35 | 29 | 10 | 5 | 5 | 3 | 64 | 36 | 0 | 15 |
+| shuffle | balance | 16 | 3 | 3 | 0 | 0 | 0 | 0 | 14 | 7 | 0 | 0 |
+| shuffle | logic | 22 | 3 | 8 | 2 | 0 | 0 | 3 | 22 | 10 | 0 | 8 |
+| shuffle | evidence | 15 | 14 | 16 | 1 | 0 | 0 | 0 | 14 | 17 | 0 | 7 |
+| shuffle | lookup | 29 | 15 | 2 | 7 | 5 | 5 | 0 | 14 | 2 | 0 | 0 |
+| reopen | all | 76 | 0 | 0 | 13 | 3 | 0 | 0 | 75 | 25 | 3 | 12 |
+
+### Did the intervention improve on teaching from scores?
+
+The causal edit failed the predeclared test across both new styles. Reopening the original student reproduced the earlier scores. Error is the mean absolute difference between the causal and contrast edits in YES minus NO score. Same counts identical decisions out of 128. Each win column counts correct decisions the other edit missed.
+
+To pass on each style the causal edit had to beat the original student, full scores, contrast and shuffle in total correct decisions. It also had to solve at least as many complete groups as the original student. These are development results on immediate decisions.
+
+| Style | Error | Same | Causal wins | Contrast wins | Beat all four | Enough groups |
+|---|---:|---:|---:|---:|---|---|
+| first | 0.0952 | 128 | 0 | 0 | no | yes |
+| second | 0.1189 | 127 | 0 | 1 | no | yes |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

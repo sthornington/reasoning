@@ -201,6 +201,29 @@ def compare(items, scores, base, teacher, ix):
     ]
 
 
+def matched(items, scores):
+    ix = range(len(items))
+    _, hits, groups, _ = r.stats(items, scores[f.CAUSE], ix)
+    _, others, _, _ = r.stats(items, scores[f.CROSS], ix)
+    wins = all(
+        len(hits) > len(r.stats(items, scores[k], ix)[1])
+        for k in (p.PLAIN, f.RAW, f.CROSS, f.RANDOM)
+    )
+    kept_count = len(groups) >= len(r.stats(items, scores[p.PLAIN], ix)[2])
+    diff = [a - b for a, b in zip(scores[f.CAUSE], scores[f.CROSS], strict=True)]
+    return (
+        [
+            f"{mean(map(abs, diff)):.4f}",
+            len(items) - len(hits ^ others),
+            len(hits - others),
+            len(others - hits),
+            "yes" if wins else "no",
+            "yes" if kept_count else "no",
+        ],
+        wins and kept_count,
+    )
+
+
 def transfer(panels, reference):
     if not f.marker(f.RAW).exists():
         return []
@@ -235,6 +258,7 @@ def transfer(panels, reference):
         "Gains and losses compare to the original compact model. Kept and missed count teacher successes in the first uninstrumented run, separately for individual decisions and complete groups. Each panel contains 128 questions with 32 per domain. These development comparisons allow no work tokens or tools.",
         "",
     ]
+    pairs = {}
     for j, (split, items) in enumerate(panels.items()):
         lines.extend(
             [
@@ -248,10 +272,12 @@ def transfer(panels, reference):
             k: [z[0] - z[1] for _, _, z in val["rows"][j * p.N : (j + 1) * p.N]]
             for k, val in results.items()
         }
+        if p.t.RESET in scores and split in (p.A, p.B):
+            pairs[split] = matched(items, scores)
         for k, row_scores in scores.items():
             for name, ix in r.panels(items):
                 if name != r.ALL and (
-                    split in (p.FIT, p.SAME) or k not in (p.PLAIN, f.CAUSE)
+                    split in (p.FIT, p.SAME) or k == p.t.RESET
                 ):
                     continue
                 lines.append(
@@ -268,6 +294,23 @@ def transfer(panels, reference):
                     )
                 )
         lines.append("")
+    if pairs:
+        passed = all(pairs[split][1] for split in (p.A, p.B))
+        status = "passed" if passed else "failed"
+        lines.extend(
+            [
+                "### Did the intervention improve on teaching from scores?",
+                "",
+                f"The causal edit {status} the predeclared test across both new styles. Reopening the original student reproduced the earlier scores. Error is the mean absolute difference between the causal and contrast edits in YES minus NO score. Same counts identical decisions out of 128. Each win column counts correct decisions the other edit missed.",
+                "",
+                "To pass on each style the causal edit had to beat the original student, full scores, contrast and shuffle in total correct decisions. It also had to solve at least as many complete groups as the original student. These are development results on immediate decisions.",
+                "",
+                "| Style | Error | Same | Causal wins | Contrast wins | Beat all four | Enough groups |",
+                "|---|---:|---:|---:|---:|---|---|",
+                *[row(split, *values) for split, (values, _) in pairs.items()],
+                "",
+            ]
+        )
     return lines
 
 
