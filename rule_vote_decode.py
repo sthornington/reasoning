@@ -380,6 +380,84 @@ def label(site):
     return ("Feed-forward" if site % 2 else "Attention") + " " + str(site // 2)
 
 
+def threshold(samples):
+    """Maximize hits with one YES-minus-NO cutoff. Break ties toward zero."""
+    import itertools
+    import math
+
+    if not samples or any(
+        not math.isfinite(x) or type(y) is not bool for x, y in samples
+    ):
+        raise ValueError("Invalid margin sample")
+    levels = sorted({x for x, _ in samples})
+    candidates = {0.0, math.nextafter(levels[0], -math.inf), levels[-1]}
+    candidates.update((a + b) / 2 for a, b in itertools.pairwise(levels))
+    return max(
+        candidates, key=lambda c: (sum((x > c) == y for x, y in samples), -abs(c), -c)
+    )
+
+
+def cutoff_results():
+    import struct
+
+    tr.checked()
+    compact.checked()
+    answers = checked()
+    train = [y for _, _, _, y in compact.rows()[:216]]
+    test = [y for _, y in pos.inputs()]
+
+    def load(path, stride, ys):
+        margins = []
+        winners = []
+        with path.open("rb") as stream:
+            for i, y in enumerate(ys):
+                stream.seek((i + 1) * stride - 16)
+                logits = struct.unpack("<4f", stream.read(16))
+                winners.append(f.winner(logits))
+                margins.append((logits[0] - logits[1], y == v.YES))
+        return margins, winners
+
+    result = []
+    for w, path in zip(WIDTHS, (tr.TRACE, compact.RESIDUAL), strict=True):
+        fit, _ = load(path, tr.STRIDE, train)
+        src = marker(w).with_suffix(".control")
+        if checksum(src) != read(marker(w))["hashes"][0]:
+            raise ValueError("Different control scores")
+        panel, base = load(src, f.CAPTURE.size, test)
+        if base != answers[w]["answer"] or not set(base) <= {v.YES, v.NO}:
+            raise ValueError("Not the same binary choices")
+
+        def correct(rows, cut):
+            return sum((x > cut) == y for x, y in rows)
+
+        global_fit = threshold(fit)
+        positive = threshold(fit[::3])
+        negative = threshold([r for i, r in enumerate(fit) if i % 3])
+        result.append(
+            row(
+                w,
+                correct(panel, 0),
+                f"{global_fit:.4f}",
+                correct(panel, global_fit),
+                correct(panel[::4], positive)
+                + sum(correct(panel[j::4], negative) for j in (1, 2, 3)),
+                correct(panel, threshold(panel)),
+                sum(correct(panel[j::4], threshold(panel[j::4])) for j in range(4)),
+                len(summary(answers[w]["selected"])["All"]),
+            )
+        )
+    return [
+        "### How much can a change in answer preference explain?",
+        "",
+        "This retrospective diagnostic uses first choices only. Predict YES if its original score minus the NO score exceeds a threshold. Fit on the same 216 original questions as the readout, with ties resolved toward zero. Two cutoffs fit “at least” separately and pool the lower-than phrasings. For the last two cutoff controls, use all 864 answers to choose the best single threshold or one per wording. Those columns are optimistic bounds for these rules on this sample. They have no role in training, generation or choosing the layer.",
+        "",
+        "| Width | Original /864 | Fitted cutoff | One fitted /864 | Two fitted /864 | Best possible one /864 | Best possible four /864 | Selected readout /864 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        *result,
+        "",
+    ]
+
+
 def report():
     if not TRAIN.is_file():
         return []
@@ -424,16 +502,20 @@ def report():
                         ),
                     )
                 )
-    return lines + [
-        "The sites were frozen before the transfer activations were measured. Each width reproduced all 864 uninstrumented vectors and scores. Answer is the model’s first token. Selected and Final use the readout at the selected boundary and final residual respectively. Other width uses the other file’s chosen direction at its own layer and matches projection means and standard deviations on the calibration records. The comparison is exploratory because the answer totals for the wider student were already known.",
-        "",
-        "Each probe must choose YES or NO. Counts exclude citations and do not measure a complete answer. Each negative wording also requires the corresponding three “at least” decisions. Twelve requires every comparison for that record and subject. Gains and losses use the model’s own first token at that width.",
-        "",
-        "| Width | Decision | Subject | Right /288 | Gained | Lost | Below /24 | Less than /24 | Strictly under /24 | Twelve /24 |",
-        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
-        *rows,
-        "",
-    ]
+    return (
+        lines
+        + [
+            "The sites were frozen before the transfer activations were measured. Each width reproduced all 864 uninstrumented vectors and scores. Answer is the model’s first token. Selected and Final use the readout at the selected boundary and final residual respectively. Other width uses the other file’s chosen direction at its own layer and matches projection means and standard deviations on the calibration records. The comparison is exploratory because the answer totals for the wider student were already known.",
+            "",
+            "Each probe must choose YES or NO. Counts exclude citations and do not measure a complete answer. Each negative wording also requires the corresponding three “at least” decisions. Twelve requires every comparison for that record and subject. Gains and losses use the model’s own first token at that width.",
+            "",
+            "| Width | Decision | Subject | Right /288 | Gained | Lost | Below /24 | Less than /24 | Strictly under /24 | Twelve /24 |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            *rows,
+            "",
+        ]
+        + cutoff_results()
+    )
 
 
 if __name__ == "__main__":

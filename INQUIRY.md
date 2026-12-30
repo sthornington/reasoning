@@ -2,7 +2,9 @@
 
 Protecting the directions used for tool calls preserved 127 of 128 successful searches while the 1.62 GB student improved from 10 to 15 of 32 multiplication pairs. Shuffling the protected directions preserved 114 searches. The protected edit still lost one search and two multiplication pairs the 120B teacher solved.
 
-[Reading layer 14](INQUIRY.md#can-we-read-a-better-verdict-before-generation) raised correct first decisions from 760 to 835 out of 864 at 1.62 GB. The same procedure reduced accuracy at 1.38 GB. These tests score only the verdict and leave the model at its original size.
+[On 1,440 new questions](INQUIRY.md#did-the-readout-help-on-a-third-template), the same frozen readout raised complete answers from 1,215 to 1,277. It improved the two training subjects and hurt the new temperature questions, losing 80 previous successes on that subject alone.
+
+[Choosing the first word using layer 14](INQUIRY.md#did-the-gain-survive-generating-the-citation) raised correctly cited answers from 734 to 809 of 864 with the 1.62 GB student. The change fixed 93 replies and lost 18. The model still needs all its layers. The smaller file failed its earlier readout test.
 
 [On a different year of evidence](INQUIRY.md#did-protection-carry-over-to-a-different-year), the protected 1.62 GB student retained all 68 searches it had previously solved under both wordings. The shuffled edit kept 61. At 1.38 GB the corresponding counts were 13 and eight out of 15. Both sizes still missed decisions the teacher made.
 
@@ -8947,6 +8949,8 @@ The locally measured change was about one sixth as long as the transferred chang
 
 On the 864 independent questions the narrower model scored 498, starting 822 responses with NO. Transfer, sign reversal, weight SVD and the local fit scored 479, 363, 478 and 491 respectively. No variant answered all twelve comparisons correctly for even one subject and station pair. Restoring the original reproduced all replies on both panels.
 
+For [search with actual tool calls on the offline catalogs](reports/cognition.md#can-the-narrower-correction-preserve-independent-searches), the original narrower model solved 37 of 192. The transferred change scored 18. Measuring the direction locally gave 40, with six gains and three losses. The longer-budget 120B teacher solved all three losses. This local change still missed 149 searches the teacher solved.
+
 ### Can we read a better verdict before generation?
 
 **At 1.62 GB a linear readout at layer 14 corrected 93 first decisions and lost 18.** We trained on the first twelve original station pairs, 216 questions in total. The deliberating teacher answered every one correctly. We selected a boundary by holding out one pair at a time and trying all 52 boundaries. We then froze the choice and measured new activations for the 864 independent questions. We already knew the wider model’s aggregate results on these questions. This makes the test exploratory.
@@ -8957,6 +8961,41 @@ On the 864 independent questions the narrower model scored 498, starting 822 res
 | 1.38 GB | 507 | Attention 12 | 385 | 514 | 0 | 0 |
 
 Each group requires all twelve verdicts for one subject and station pair. At 1.62 GB the selected readout improved all three subjects, including wind speed, which was absent from training. Using that direction in the smaller file gave 457 correct. Its own selected direction failed to transfer even to its own new prompts. The [per-subject results](reports/cognition.md#is-a-comparison-readable-before-the-model-answers) count only YES or NO. The [generation test](ACTIVATIONS.md#can-the-hidden-decision-survive-a-generated-citation) requires the model to produce the card number and measurement as well.
+
+### Would a simpler change in answer preference work?
+
+**A shift toward YES could explain part of the gain.** We [compared a cutoff on the model’s original scores](reports/cognition.md#how-much-can-a-change-in-answer-preference-explain) with the layer 14 readout. Fitting one cutoff on the same 216 training questions gave 756 of 864 first decisions, down from 760. Separating “at least” from the three lower-than phrasings also scored 756.
+
+Even using all the test answers to pick an ideal single cutoff would reach only 824. Giving each wording its own ideal cutoff raises that ceiling to 826. The layer 14 readout reached 835 without these test labels. At least nine correct decisions separate it from that second ceiling, a much smaller margin than the raw improvement of 75 suggests. At 1.38 GB two cutoffs fitted on the original examples scored 556, better than both the unchanged model at 507 and the selected readout at 385. This retrospective diagnostic does not change any weights or generated replies.
+
+### Did the gain survive generating the citation?
+
+**Yes, on the same questions.** A 12,292-byte classifier reads the state after layer 14. It can change a first choice between YES and NO. The original model then generates the rest of the answer. The classifier has no access to the correct answer or a second request. These questions supply the lookup history, so the model does not have to find the sources.
+
+| Choice | Correct with citation /864 | Gained | Lost | Perfect groups /72 | Correct YES /360 | Correct NO /504 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 734 | 0 | 0 | 20 | 260 | 474 |
+| Layer 14 | 809 | 93 | 18 | 47 | 338 | 471 |
+| Layer 25 | 724 | 58 | 68 | 32 | 245 | 479 |
+
+The [single-request experiment](reports/cognition.md#does-choosing-the-first-token-improve-the-complete-reply) uses its own matched control. The earlier batched run scored 730. All 24 repeated questions and all 24 checks of an alternative continuation from an empty cache reproduced the expected tokens. A perfect group requires twelve correct answers and citations on one subject at one station pair. Eighteen pairs improved, two declined and four tied across all three subjects. The descriptive two-sided paired test gives p = 0.00014. The first choices on this panel were already known before generation.
+
+There is a cost to the change. Eighty-eight of the 93 gains came from values one tenth below the limit. The three ways of asking about a lower value all improved, but “at least” fell from 213 to 200 correct out of 216. Of the 55 remaining failures, 29 were wrong decisions and 26 were citation errors despite a correct decision. A third template with wider measurement differences and a different subject was frozen before generation.
+
+### Did the readout help on a third template?
+
+**The overall gain repeated, with a substantial loss on the new subject.** We kept both classifiers and the 1.62 GB model fixed. The [third test](reports/cognition.md#does-choosing-the-first-token-improve-the-complete-reply) changed the station names, records and question phrasing. It also added values three tenths either side of the threshold. Every answer required the correct verdict, identifier and measurement. Each perfect group requires all twenty combinations for a subject and station pair.
+
+| Subject | Original | Layer 14 | Layer 25 | Gained at layer 14 | Lost at layer 14 | Perfect groups before | Perfect groups at layer 14 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Wave height /480 | 383 | 449 | 440 | 73 | 7 | 1 | 12 |
+| Earthquake magnitude /480 | 428 | 463 | 454 | 43 | 8 | 5 | 13 |
+| Air temperature /480 | 404 | 365 | 341 | 41 | 80 | 3 | 3 |
+| Total /1,440 | 1,215 | 1,277 | 1,235 | 157 | 95 | 9 | 28 |
+
+Fourteen station pairs improved, seven declined and three tied. The two-sided paired test gives p = 0.0467 before any correction for multiple comparisons. The overall improvement of 4.3 percentage points falls short of conserving every prior success. “Below” improved from 234 to 316 out of 360. “At least” fell from 354 to 314. This loss on “at least” repeated across both panels. The 163 remaining failures included 145 wrong decisions and 18 citation errors.
+
+The student had the relevant observations in the prompt. These results say nothing yet about choosing an appropriate search or matching the 120B teacher on these records. The [causal exchange](ACTIVATIONS.md#does-layer-14-influence-the-original-models-own-decision) asks whether the original model uses the component that the classifier reads.
 
 ### Did protection repeat at 1.38 GB?
 

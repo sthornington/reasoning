@@ -67,3 +67,18 @@ class HiddenComparisons(TestCase):
             self.assertIn(d.TRAIN, by_key["vote-decode-" + w].requires)
             self.assertIn(d.marker(w), by_key["vote-decode-score"].requires)
         self.assertNotEqual(d.trace("low"), d.trace("compact"))
+
+    def test_best_possible_cutoffs(self):
+        from itertools import product
+
+        xs = (-1.0, 0.0, 0.0, 1.0, 3.0)
+        for ys in product((True, False), repeat=len(xs)):
+            rows = list(zip(xs, ys, strict=True))
+
+            def hits(t, rows=rows):
+                return sum((x > t) == y for x, y in rows)
+
+            self.assertEqual(hits(d.threshold(rows)), max(hits(t) for t in (-2.0, *xs)))
+        self.assertEqual(d.threshold([(-1.0, False), (1.0, True)]), 0.0)
+        self.assertRaises(ValueError, d.threshold, [])
+        self.assertRaises(ValueError, d.threshold, [(float("nan"), True)])

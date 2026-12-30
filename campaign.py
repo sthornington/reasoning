@@ -74,6 +74,7 @@ def sequence_jobs():
     import rule_vote_gpu
     import rule_vote_head
     import rule_vote_keys
+    import rule_vote_normal
     import rule_vote_port
     import rule_vote_port_eval
     import rule_vote_port_inputs
@@ -414,6 +415,7 @@ def sequence_jobs():
                             yield from rule_vote_decode.jobs()
                             yield from rule_vote_port_eval.jobs("independent")
                             yield from rule_vote_head.jobs()
+                            yield rule_vote_normal.job()
                             for arm in (*rule_vote_port.ARMS, rule_vote_port.reset):
                                 yield rule_anchor_trial.job(arm, "direct")
                             yield from (j for j in independent_votes if j.key.startswith("vote-independent-attn-"))
