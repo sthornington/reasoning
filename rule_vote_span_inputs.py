@@ -61,11 +61,11 @@ def source():
     return body
 
 
-def offsets(batch):
+def offsets(batch, width=WIDTH):
     pos = 0
     for _, _, ids, _ in batch:
         yield pos, len(ids)
-        pos += len(ids) * WIDTH * 4 + f.CAPTURE.size
+        pos += len(ids) * width * 4 + f.CAPTURE.size
 
 
 def verify(path):

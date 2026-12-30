@@ -355,6 +355,7 @@ def behavior(study=anchor, reset=trial.RESET):
             trial.vote,
             trial.attention,
             trial.span,
+            trial.port138,
         ):
             for method in done:
                 for ref in study.CONTROLS[method]:
@@ -406,6 +407,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.vote,
                 trial.attention,
                 trial.span,
+                trial.port138,
             ):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
@@ -492,6 +494,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.spaces: "### Which adapter subspaces preserved independent decisions?",
         trial.math_guard: "### Did arithmetic training keep independent searches?",
         trial.compact: "### Did refitting at 1.38 GB restore searches?",
+        trial.port138: "### Can the narrower correction preserve independent searches?",
         trial.span: "### How does folding the correction affect independent search and reasoning?",
         trial.attention: "### Does the attention edit retain autonomous searches?",
         trial.vote: "### Did the tied rows improve independent decisions?",
@@ -540,6 +543,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.vote,
                 trial.attention,
                 trial.span,
+                trial.port138,
             )
             else ("During" if study in trial.budget.STUDIES else "Shield"),
         ),
@@ -777,6 +781,7 @@ def intact():
     import rule_verdict_search
     import rule_vote_depth_report
     import rule_vote_finish
+    import rule_vote_port_eval
     import rule_vote_report
     import rule_vote_unseen
     import rule_width_mix_report
@@ -887,12 +892,15 @@ def intact():
         + rule_vote_finish.report()
         + rule_vote_depth_report.report()
         + rule_vote_unseen.report()
+        + rule_vote_port_eval.report()
         + behavior(trial.vote, trial.vote.reset)
         + rule_card_contrast_report.deployment(trial.vote)
         + behavior(trial.attention, trial.attention.reset)
         + rule_card_contrast_report.deployment(trial.attention)
         + behavior(trial.span, trial.span.reset)
         + rule_card_contrast_report.deployment(trial.span)
+        + behavior(trial.port138, trial.port138.reset)
+        + rule_card_contrast_report.deployment(trial.port138)
         + rule_math_guard_report.report()
         + behavior(trial.math_guard, trial.math_guard.reset)
         + rule_card_contrast_report.deployment(trial.math_guard)

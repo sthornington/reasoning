@@ -81,12 +81,14 @@ def calibrate(positions, base, swapped):
     return max(0.5, min(3.0, median(ratios)))
 
 
-def direction(indices):
+def direction(indices, path=None):
     import numpy as np
 
     import rule_vote_trace as tr
 
-    trace = np.memmap(tr.TRACE, mode="r", dtype="<f4", shape=(432, tr.STRIDE // 4))
+    trace = np.memmap(
+        path or tr.TRACE, mode="r", dtype="<f4", shape=(216, tr.STRIDE // 4)
+    )
     h = trace[:216, : 52 * HIDDEN].reshape(216, 52, HIDDEN)
     ids = np.asarray(indices)
 
@@ -96,20 +98,21 @@ def direction(indices):
     return (delta(ids + 1) - delta(ids)).mean(axis=0)
 
 
-def covariance():
+def covariance(source=None):
     import numpy as np
     import torch
 
     import rule_vote_span_inputs as inp
 
-    if inp.WIDTH != WIDTH:
-        raise ValueError("Changed layer")
+    if source is not None:
+        inp = source
+    width = inp.WIDTH
     # The captured final normalized vector and scores following each prompt
     # are for identity checking only. They never enter the design matrix.
     buf = np.memmap(inp.TRACE, dtype="<f4", mode="c")
     ends = []
     block = []
-    gram = torch.zeros((WIDTH, WIDTH), dtype=torch.float64, device="cuda")
+    gram = torch.zeros((width, width), dtype=torch.float64, device="cuda")
 
     def accumulate():
         x = torch.cat(block, dim=0)
@@ -117,7 +120,7 @@ def covariance():
         block.clear()
 
     for j, (pos, n) in enumerate(inp.offsets(inp.rows())):
-        x = torch.from_numpy(buf[pos // 4 : pos // 4 + n * WIDTH].reshape(n, WIDTH)).to(
+        x = torch.from_numpy(buf[pos // 4 : pos // 4 + n * width].reshape(n, width)).to(
             device="cuda", dtype=torch.float64
         )
         ends.append(x[-1].clone())

@@ -246,9 +246,11 @@ def run(arm, mode=None):
     save(cfg, student(cfg, marker(arm, mode), cases()))
 
 
-def student(cfg, dest, samples):
+def student(cfg, dest, samples, files=None):
     arm, mode = cfg["arm"], cfg["mode"]
-    if arm in STUDIES and arm not in RESETS:
+    if files is not None:
+        model, adapter = files
+    elif arm in STUDIES and arm not in RESETS:
         model, adapter = STUDIES[arm].model(arm), STUDIES[arm].path(arm)
     else:
         model, adapter = probe.model("parent" if arm in RESETS else arm), v.ADAPTER

@@ -72,6 +72,9 @@ def sequence_jobs():
     import rule_vote_finish
     import rule_vote_gpu
     import rule_vote_keys
+    import rule_vote_port
+    import rule_vote_port_eval
+    import rule_vote_port_inputs
     import rule_vote_rank
     import rule_vote_span
     import rule_vote_span_inputs
@@ -397,8 +400,14 @@ def sequence_jobs():
                                     yield rule_anchor_trial.job(arm, panel)
                             independent_votes = tuple(rule_vote_unseen.jobs())
                             yield from (j for j in independent_votes if j.key == "vote-independent-parent")
+                            yield rule_vote_port_inputs.job()
+                            yield rule_vote_port.job()
                             yield from (j for j in independent_votes if j.key.startswith("vote-independent-span-"))
                             for arm in (*rule_vote_span.ARMS, rule_vote_span.reset):
+                                yield rule_anchor_trial.job(arm, "direct")
+                            yield from rule_vote_port_eval.jobs("original")
+                            yield from rule_vote_port_eval.jobs("independent")
+                            for arm in (*rule_vote_port.ARMS, rule_vote_port.reset):
                                 yield rule_anchor_trial.job(arm, "direct")
                             yield from (j for j in independent_votes if j.key.startswith("vote-independent-attn-"))
                             yield from (j for j in independent_votes if j.key == "vote-independent-teacher")
@@ -407,6 +416,8 @@ def sequence_jobs():
                             for panel in ("fresh", "locked"):
                                 for arm in rule_vote_span.ARMS:
                                     yield rule_anchor_trial.job(arm, panel)
+                            for arm in (*rule_vote_port.ARMS, rule_vote_port.reset):
+                                yield rule_anchor_trial.job(arm, "year")
                             # Check the registered arithmetic edits under new evidence
                             # and on unaided problems before moving to more refits.
                             for study in replication:

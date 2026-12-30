@@ -32650,6 +32650,8 @@ Respond and Four use the preceding station definitions. Complete requires all si
 | CPU vote-reverse | openings | – | – | – | – | 29 | 1 | 2 | 3 |
 | CPU vote-reverse | histories | – | – | – | – | 60 | 11 | 4 | 6 |
 | CPU pending rollback vote-mean | check | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| CPU pending rollback vote-mean | reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| CPU pending rollback vote-mean | openings | – | – | – | – | 30 | 2 | 2 | 4 |
 | GPU parent | check | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
 | GPU parent | reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | GPU parent | openings | – | – | – | – | 30 | 0 | 0 | 2 |
@@ -32990,6 +32992,124 @@ Count complete decisions with citations out of 432. Changes use the original sho
 | span-weight | 382 | 12 | 5 | 7 | 0 | 3 | 5 | 4 | 8 | 11 | 415 | 14.58 | 3460.58 |
 | span-origin | 375 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 432 | 14.46 | 3460.58 |
 
+### Do the weight edits transfer to new station records?
+
+Each of 24 new station pairs has three subjects, three measurements and four wordings. The 864 replies require a correct decision, identifier and value. All requires twelve correct answers in one subject. Each other row pairs a negative wording with “at least” and requires all six answers. The 24 station pairs are the independent units. No donor prompts or activation hooks are used.
+
+Gains and losses use the unmodified student. The last four columns compare the same answers with the 120B teacher at 24 and 768 tokens. Student replies have 24 tokens. A dash means the teacher result is pending.
+
+The net score for each station pair pools 36 answers. Improved, worse and tied count station pairs out of 24. The two-sided p value swaps the labels of the two models within each whole pair under an exchangeability assumption. These comparisons are exploratory with no adjustment for testing several files. The last three columns count complete replies for earthquake questions at equality out of 24.
+
+| File | Right | Gained | Lost | Improved | Worse | Tied | p | Below | Less than | Strictly under |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | 730 | 0 | 0 | 0 | 0 | 24 | 1.0000 | 20 | 24 | 24 |
+| span-zero | 730 | 0 | 0 | 0 | 0 | 24 | 1.0000 | 20 | 24 | 24 |
+| span-add | 738 | 23 | 15 | 10 | 6 | 8 | 0.5139 | 23 | 24 | 24 |
+| span-reverse | 729 | 23 | 24 | 8 | 9 | 7 | 1.0000 | 16 | 24 | 24 |
+| span-active | 738 | 23 | 15 | 10 | 6 | 8 | 0.5139 | 23 | 24 | 24 |
+| span-weight | 738 | 23 | 15 | 10 | 6 | 8 | 0.5139 | 23 | 24 | 24 |
+| span-origin | 730 | 0 | 0 | 0 | 0 | 24 | 1.0000 | 20 | 24 | 24 |
+
+| File | Test | Right | Gained | Lost | Short kept | Short lost | Long kept | Long lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | Replies | 730 | 0 | 0 | – | – | – | – |
+| parent | Wave all | 9 | 0 | 0 | – | – | – | – |
+| parent | Wave below | 11 | 0 | 0 | – | – | – | – |
+| parent | Wave less than | 11 | 0 | 0 | – | – | – | – |
+| parent | Wave strictly under | 13 | 0 | 0 | – | – | – | – |
+| parent | Quake all | 4 | 0 | 0 | – | – | – | – |
+| parent | Quake below | 5 | 0 | 0 | – | – | – | – |
+| parent | Quake less than | 11 | 0 | 0 | – | – | – | – |
+| parent | Quake strictly under | 15 | 0 | 0 | – | – | – | – |
+| parent | Wind all | 6 | 0 | 0 | – | – | – | – |
+| parent | Wind below | 10 | 0 | 0 | – | – | – | – |
+| parent | Wind less than | 7 | 0 | 0 | – | – | – | – |
+| parent | Wind strictly under | 10 | 0 | 0 | – | – | – | – |
+| span-zero | Replies | 730 | 0 | 0 | – | – | – | – |
+| span-zero | Wave all | 9 | 0 | 0 | – | – | – | – |
+| span-zero | Wave below | 11 | 0 | 0 | – | – | – | – |
+| span-zero | Wave less than | 11 | 0 | 0 | – | – | – | – |
+| span-zero | Wave strictly under | 13 | 0 | 0 | – | – | – | – |
+| span-zero | Quake all | 4 | 0 | 0 | – | – | – | – |
+| span-zero | Quake below | 5 | 0 | 0 | – | – | – | – |
+| span-zero | Quake less than | 11 | 0 | 0 | – | – | – | – |
+| span-zero | Quake strictly under | 15 | 0 | 0 | – | – | – | – |
+| span-zero | Wind all | 6 | 0 | 0 | – | – | – | – |
+| span-zero | Wind below | 10 | 0 | 0 | – | – | – | – |
+| span-zero | Wind less than | 7 | 0 | 0 | – | – | – | – |
+| span-zero | Wind strictly under | 10 | 0 | 0 | – | – | – | – |
+| span-add | Replies | 738 | 23 | 15 | – | – | – | – |
+| span-add | Wave all | 9 | 1 | 1 | – | – | – | – |
+| span-add | Wave below | 11 | 2 | 2 | – | – | – | – |
+| span-add | Wave less than | 13 | 3 | 1 | – | – | – | – |
+| span-add | Wave strictly under | 12 | 0 | 1 | – | – | – | – |
+| span-add | Quake all | 7 | 3 | 0 | – | – | – | – |
+| span-add | Quake below | 7 | 3 | 1 | – | – | – | – |
+| span-add | Quake less than | 9 | 1 | 3 | – | – | – | – |
+| span-add | Quake strictly under | 12 | 1 | 4 | – | – | – | – |
+| span-add | Wind all | 10 | 4 | 0 | – | – | – | – |
+| span-add | Wind below | 12 | 2 | 0 | – | – | – | – |
+| span-add | Wind less than | 15 | 8 | 0 | – | – | – | – |
+| span-add | Wind strictly under | 12 | 2 | 0 | – | – | – | – |
+| span-reverse | Replies | 729 | 23 | 24 | – | – | – | – |
+| span-reverse | Wave all | 8 | 1 | 2 | – | – | – | – |
+| span-reverse | Wave below | 11 | 2 | 2 | – | – | – | – |
+| span-reverse | Wave less than | 9 | 0 | 2 | – | – | – | – |
+| span-reverse | Wave strictly under | 11 | 1 | 3 | – | – | – | – |
+| span-reverse | Quake all | 7 | 4 | 1 | – | – | – | – |
+| span-reverse | Quake below | 7 | 4 | 2 | – | – | – | – |
+| span-reverse | Quake less than | 17 | 6 | 0 | – | – | – | – |
+| span-reverse | Quake strictly under | 21 | 6 | 0 | – | – | – | – |
+| span-reverse | Wind all | 4 | 0 | 2 | – | – | – | – |
+| span-reverse | Wind below | 8 | 0 | 2 | – | – | – | – |
+| span-reverse | Wind less than | 4 | 0 | 3 | – | – | – | – |
+| span-reverse | Wind strictly under | 5 | 0 | 5 | – | – | – | – |
+| span-active | Replies | 738 | 23 | 15 | – | – | – | – |
+| span-active | Wave all | 9 | 1 | 1 | – | – | – | – |
+| span-active | Wave below | 11 | 2 | 2 | – | – | – | – |
+| span-active | Wave less than | 13 | 3 | 1 | – | – | – | – |
+| span-active | Wave strictly under | 12 | 0 | 1 | – | – | – | – |
+| span-active | Quake all | 7 | 3 | 0 | – | – | – | – |
+| span-active | Quake below | 7 | 3 | 1 | – | – | – | – |
+| span-active | Quake less than | 9 | 1 | 3 | – | – | – | – |
+| span-active | Quake strictly under | 12 | 1 | 4 | – | – | – | – |
+| span-active | Wind all | 10 | 4 | 0 | – | – | – | – |
+| span-active | Wind below | 12 | 2 | 0 | – | – | – | – |
+| span-active | Wind less than | 15 | 8 | 0 | – | – | – | – |
+| span-active | Wind strictly under | 12 | 2 | 0 | – | – | – | – |
+| span-weight | Replies | 738 | 23 | 15 | – | – | – | – |
+| span-weight | Wave all | 9 | 1 | 1 | – | – | – | – |
+| span-weight | Wave below | 11 | 2 | 2 | – | – | – | – |
+| span-weight | Wave less than | 13 | 3 | 1 | – | – | – | – |
+| span-weight | Wave strictly under | 12 | 0 | 1 | – | – | – | – |
+| span-weight | Quake all | 7 | 3 | 0 | – | – | – | – |
+| span-weight | Quake below | 7 | 3 | 1 | – | – | – | – |
+| span-weight | Quake less than | 9 | 1 | 3 | – | – | – | – |
+| span-weight | Quake strictly under | 12 | 1 | 4 | – | – | – | – |
+| span-weight | Wind all | 10 | 4 | 0 | – | – | – | – |
+| span-weight | Wind below | 12 | 2 | 0 | – | – | – | – |
+| span-weight | Wind less than | 15 | 8 | 0 | – | – | – | – |
+| span-weight | Wind strictly under | 12 | 2 | 0 | – | – | – | – |
+| span-origin | Replies | 730 | 0 | 0 | – | – | – | – |
+| span-origin | Wave all | 9 | 0 | 0 | – | – | – | – |
+| span-origin | Wave below | 11 | 0 | 0 | – | – | – | – |
+| span-origin | Wave less than | 11 | 0 | 0 | – | – | – | – |
+| span-origin | Wave strictly under | 13 | 0 | 0 | – | – | – | – |
+| span-origin | Quake all | 4 | 0 | 0 | – | – | – | – |
+| span-origin | Quake below | 5 | 0 | 0 | – | – | – | – |
+| span-origin | Quake less than | 11 | 0 | 0 | – | – | – | – |
+| span-origin | Quake strictly under | 15 | 0 | 0 | – | – | – | – |
+| span-origin | Wind all | 6 | 0 | 0 | – | – | – | – |
+| span-origin | Wind below | 10 | 0 | 0 | – | – | – | – |
+| span-origin | Wind less than | 7 | 0 | 0 | – | – | – | – |
+| span-origin | Wind strictly under | 10 | 0 | 0 | – | – | – | – |
+
+### Can the 1.38 GB student use the same correction?
+
+Keep the eight examples, layer and gain fixed. Refit the input coefficient on the 6,144 inputs of the narrower down projection. The angle between the original and locally measured correction directions has cosine 0.3374. The two norms are 7.284 and 1.171. Each compact deployment contains 2,325,347,328 parameters and 1,382,638,976 bytes, matching Compact High.
+
+Transfer and Reverse use the same direction with opposite signs. Weight uses the transferred direction with ordinary SVD. Local remeasures the correction in the narrower file on the same eight cases. All other variants retain the leading output directions on the calibration activations. The input projection, template and token budget are matched across compact variants. No donor prompt is supplied at inference.
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
@@ -33302,6 +33422,9 @@ The intact reference is the matched rerun. Direct combines two offline catalogs 
 | year | attn-one | attn-reverse | Both Search | 120 | 75 | 75 | 2 | 2 | 45 | 34 | 11 | 0 | 0 |
 | year | attn-one | attn-reverse | Both Read | 24 | 22 | 22 | 0 | 0 | 18 | 16 | 2 | 0 | 0 |
 | year | attn-one | attn-reverse | Both Paired search | 60 | 31 | 32 | 2 | 1 | 14 | 11 | 3 | 0 | 0 |
+| year | attn-one | attn-quiet | Both Search | 120 | 76 | 75 | 6 | 7 | 45 | 34 | 11 | 1 | 0 |
+| year | attn-one | attn-quiet | Both Read | 24 | 22 | 22 | 0 | 0 | 18 | 16 | 2 | 0 | 0 |
+| year | attn-one | attn-quiet | Both Paired search | 60 | 29 | 32 | 6 | 3 | 14 | 11 | 3 | 0 | 0 |
 | year | attn-double | intact | Both Search | 120 | 24 | 76 | 66 | 14 | 45 | 34 | 11 | 25 | 6 |
 | year | attn-double | intact | Both Read | 24 | 11 | 23 | 12 | 0 | 18 | 17 | 1 | 6 | 0 |
 | year | attn-double | intact | Both Paired search | 60 | 4 | 34 | 32 | 2 | 14 | 11 | 3 | 9 | 0 |
@@ -33314,6 +33437,9 @@ The intact reference is the matched rerun. Direct combines two offline catalogs 
 | year | attn-double | attn-reverse | Both Search | 120 | 75 | 76 | 5 | 4 | 45 | 34 | 11 | 0 | 0 |
 | year | attn-double | attn-reverse | Both Read | 24 | 22 | 23 | 1 | 0 | 18 | 17 | 1 | 1 | 0 |
 | year | attn-double | attn-reverse | Both Paired search | 60 | 31 | 34 | 5 | 2 | 14 | 11 | 3 | 0 | 0 |
+| year | attn-double | attn-quiet | Both Search | 120 | 76 | 76 | 9 | 9 | 45 | 34 | 11 | 1 | 0 |
+| year | attn-double | attn-quiet | Both Read | 24 | 22 | 23 | 1 | 0 | 18 | 17 | 1 | 1 | 0 |
+| year | attn-double | attn-quiet | Both Paired search | 60 | 29 | 34 | 8 | 3 | 14 | 11 | 3 | 0 | 0 |
 | year | attn-reverse | intact | Both Search | 120 | 24 | 75 | 65 | 14 | 45 | 34 | 11 | 25 | 6 |
 | year | attn-reverse | intact | Both Read | 24 | 11 | 22 | 11 | 0 | 18 | 16 | 2 | 5 | 0 |
 | year | attn-reverse | intact | Both Paired search | 60 | 4 | 31 | 29 | 2 | 14 | 11 | 3 | 9 | 0 |
@@ -33326,6 +33452,24 @@ The intact reference is the matched rerun. Direct combines two offline catalogs 
 | year | attn-reverse | attn-double | Both Search | 120 | 76 | 75 | 4 | 5 | 45 | 34 | 11 | 0 | 0 |
 | year | attn-reverse | attn-double | Both Read | 24 | 23 | 22 | 0 | 1 | 18 | 16 | 2 | 0 | 1 |
 | year | attn-reverse | attn-double | Both Paired search | 60 | 34 | 31 | 2 | 5 | 14 | 11 | 3 | 0 | 0 |
+| year | attn-reverse | attn-quiet | Both Search | 120 | 76 | 75 | 4 | 5 | 45 | 34 | 11 | 1 | 0 |
+| year | attn-reverse | attn-quiet | Both Read | 24 | 22 | 22 | 0 | 0 | 18 | 16 | 2 | 0 | 0 |
+| year | attn-reverse | attn-quiet | Both Paired search | 60 | 29 | 31 | 4 | 2 | 14 | 11 | 3 | 0 | 0 |
+| year | attn-quiet | intact | Both Search | 120 | 24 | 76 | 65 | 13 | 45 | 33 | 12 | 24 | 6 |
+| year | attn-quiet | intact | Both Read | 24 | 11 | 22 | 11 | 0 | 18 | 16 | 2 | 5 | 0 |
+| year | attn-quiet | intact | Both Paired search | 60 | 4 | 29 | 27 | 2 | 14 | 11 | 3 | 9 | 0 |
+| year | attn-quiet | paired-low | Both Search | 120 | 75 | 76 | 6 | 5 | 45 | 33 | 12 | 0 | 1 |
+| year | attn-quiet | paired-low | Both Read | 24 | 22 | 22 | 0 | 0 | 18 | 16 | 2 | 0 | 0 |
+| year | attn-quiet | paired-low | Both Paired search | 60 | 31 | 29 | 3 | 5 | 14 | 11 | 3 | 0 | 0 |
+| year | attn-quiet | attn-one | Both Search | 120 | 75 | 76 | 7 | 6 | 45 | 33 | 12 | 0 | 1 |
+| year | attn-quiet | attn-one | Both Read | 24 | 22 | 22 | 0 | 0 | 18 | 16 | 2 | 0 | 0 |
+| year | attn-quiet | attn-one | Both Paired search | 60 | 32 | 29 | 3 | 6 | 14 | 11 | 3 | 0 | 0 |
+| year | attn-quiet | attn-double | Both Search | 120 | 76 | 76 | 9 | 9 | 45 | 33 | 12 | 0 | 1 |
+| year | attn-quiet | attn-double | Both Read | 24 | 23 | 22 | 0 | 1 | 18 | 16 | 2 | 0 | 1 |
+| year | attn-quiet | attn-double | Both Paired search | 60 | 34 | 29 | 3 | 8 | 14 | 11 | 3 | 0 | 0 |
+| year | attn-quiet | attn-reverse | Both Search | 120 | 75 | 76 | 5 | 4 | 45 | 33 | 12 | 0 | 1 |
+| year | attn-quiet | attn-reverse | Both Read | 24 | 22 | 22 | 0 | 0 | 18 | 16 | 2 | 0 | 0 |
+| year | attn-quiet | attn-reverse | Both Paired search | 60 | 31 | 29 | 2 | 4 | 14 | 11 | 3 | 0 | 0 |
 
 The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -33359,6 +33503,10 @@ The table below counts individual tool decisions against the intact rerun. Each 
 | year | attn-reverse | Database | 48 | 0 | 35 | 35 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | year | attn-reverse | Web | 96 | 57 | 44 | 16 | 29 | 28 | 1 | 0 | 0 | 0 | 0 | 0 |
 | year | attn-reverse | Read | 48 | 34 | 45 | 12 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| year | attn-quiet | Database then web | 96 | 0 | 87 | 87 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-quiet | Database | 48 | 0 | 29 | 29 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-quiet | Web | 96 | 57 | 46 | 17 | 28 | 28 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-quiet | Read | 48 | 34 | 44 | 11 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
 The table below counts individual tool decisions against paired-low. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -33392,6 +33540,10 @@ The table below counts individual tool decisions against paired-low. Each wordin
 | year | attn-reverse | Database | 48 | 37 | 35 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
 | year | attn-reverse | Web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | year | attn-reverse | Read | 48 | 45 | 45 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-quiet | Database then web | 96 | 84 | 87 | 5 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| year | attn-quiet | Database | 48 | 37 | 29 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 |
+| year | attn-quiet | Web | 96 | 44 | 46 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | attn-quiet | Read | 48 | 45 | 44 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
 Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
 
@@ -33493,6 +33645,10 @@ Each topic includes several related decisions. Better, Worse and Tied compare th
 | year | attn-one | attn-reverse | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
 | year | attn-one | attn-reverse | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
 | year | attn-one | attn-reverse | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-one | attn-quiet | Both Search | All | 6 | 7 | 4 | 4 | 4 | 1 |
+| year | attn-one | attn-quiet | Both Search | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | attn-one | attn-quiet | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-one | attn-quiet | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
 | year | attn-double | intact | Both Search | All | 66 | 14 | 12 | 0 | 0 | 0.000488281 |
 | year | attn-double | intact | Both Search | Teacher | 25 | 6 | 8 | 0 | 4 | 0.0078125 |
 | year | attn-double | intact | Both Read | All | 12 | 0 | 12 | 0 | 0 | 0.000488281 |
@@ -33509,6 +33665,10 @@ Each topic includes several related decisions. Better, Worse and Tied compare th
 | year | attn-double | attn-reverse | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
 | year | attn-double | attn-reverse | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
 | year | attn-double | attn-reverse | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | attn-double | attn-quiet | Both Search | All | 9 | 9 | 5 | 4 | 3 | 1 |
+| year | attn-double | attn-quiet | Both Search | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | attn-double | attn-quiet | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | attn-double | attn-quiet | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
 | year | attn-reverse | intact | Both Search | All | 65 | 14 | 12 | 0 | 0 | 0.000488281 |
 | year | attn-reverse | intact | Both Search | Teacher | 25 | 6 | 8 | 0 | 4 | 0.0078125 |
 | year | attn-reverse | intact | Both Read | All | 11 | 0 | 11 | 0 | 1 | 0.000976562 |
@@ -33525,6 +33685,30 @@ Each topic includes several related decisions. Better, Worse and Tied compare th
 | year | attn-reverse | attn-double | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
 | year | attn-reverse | attn-double | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
 | year | attn-reverse | attn-double | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | attn-reverse | attn-quiet | Both Search | All | 4 | 5 | 4 | 4 | 4 | 1 |
+| year | attn-reverse | attn-quiet | Both Search | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | attn-reverse | attn-quiet | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-reverse | attn-quiet | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-quiet | intact | Both Search | All | 65 | 13 | 12 | 0 | 0 | 0.000488281 |
+| year | attn-quiet | intact | Both Search | Teacher | 24 | 6 | 8 | 0 | 4 | 0.0078125 |
+| year | attn-quiet | intact | Both Read | All | 11 | 0 | 11 | 0 | 1 | 0.000976562 |
+| year | attn-quiet | intact | Both Read | Teacher | 5 | 0 | 5 | 0 | 7 | 0.0625 |
+| year | attn-quiet | paired-low | Both Search | All | 6 | 5 | 4 | 3 | 5 | 1 |
+| year | attn-quiet | paired-low | Both Search | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | attn-quiet | paired-low | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-quiet | paired-low | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-quiet | attn-one | Both Search | All | 7 | 6 | 4 | 4 | 4 | 1 |
+| year | attn-quiet | attn-one | Both Search | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | attn-quiet | attn-one | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-quiet | attn-one | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-quiet | attn-double | Both Search | All | 9 | 9 | 4 | 5 | 3 | 1 |
+| year | attn-quiet | attn-double | Both Search | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | attn-quiet | attn-double | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | attn-quiet | attn-double | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | attn-quiet | attn-reverse | Both Search | All | 5 | 4 | 4 | 4 | 4 | 1 |
+| year | attn-quiet | attn-reverse | Both Search | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | attn-quiet | attn-reverse | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | attn-quiet | attn-reverse | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
 
 Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
 
@@ -33537,6 +33721,7 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | year | attn-one | 25.45 | 3,460.59 |
 | year | attn-double | 24.93 | 3,460.59 |
 | year | attn-reverse | 25.51 | 3,460.59 |
+| year | attn-quiet | 26.14 | 3,460.59 |
 
 These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is paired-low. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
 
@@ -33556,6 +33741,8 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | year | attn-double | web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 65 | 40 | 25 |
 | year | attn-reverse | facts | 144 | 137 | 138 | 1 | 0 | 1 | 0 | 114 | 109 | 5 |
 | year | attn-reverse | web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 65 | 40 | 25 |
+| year | attn-quiet | facts | 144 | 137 | 141 | 4 | 0 | 4 | 0 | 114 | 111 | 3 |
+| year | attn-quiet | web | 96 | 44 | 46 | 2 | 0 | 2 | 0 | 65 | 40 | 25 |
 
 ### Can a protected arithmetic update survive export?
 

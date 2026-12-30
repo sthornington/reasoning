@@ -216,6 +216,62 @@ def run(arm):
     save(cfg, fin.student(cfg, marker(arm), cases()))
 
 
+def paired(old, new):
+    """Exact two-sided model-label swaps within whole station pairs."""
+    from collections import Counter
+
+    if not old | new <= set(range(N * 36)):
+        raise ValueError("Invalid station index")
+    change = [0] * N
+    for j in new - old:
+        change[j // 36] += 1
+    for j in old - new:
+        change[j // 36] -= 1
+    ways = Counter({0: 1})
+    for d in change:
+        update = Counter()
+        for prior, n in ways.items():
+            update[prior + d] += n
+            update[prior - d] += n
+        ways = update
+    p = sum(n for z, n in ways.items() if abs(z) >= abs(sum(change))) / (2**N)
+    return (
+        sum(d > 0 for d in change),
+        sum(d < 0 for d in change),
+        sum(d == 0 for d in change),
+        p,
+    )
+
+
+def compact_rows(results, reference):
+    old = results[reference]["Replies"]
+    rows = []
+    for key, group in results.items():
+        new = group["Replies"]
+        up, down, ties, p = paired(old, new)
+        rows.append(
+            row(
+                "120B " + key if key in fin.MODES else key,
+                len(new),
+                len(new - old),
+                len(old - new),
+                up,
+                down,
+                ties,
+                f"{p:.4f}",
+                *(sum(i in new for i in range(17 + k, 864, 36)) for k in range(3)),
+            )
+        )
+    return [
+        "The net score for each station pair pools 36 answers. Improved, worse and tied count station pairs out of 24. The two-sided p value swaps the labels of the two models within each whole pair under an exchangeability assumption. These comparisons are exploratory with no adjustment for testing several files. The last three columns count complete replies for earthquake questions at equality out of 24.",
+        "",
+        "| File | Right | Gained | Lost | Improved | Worse | Tied | p | Below | Less than | Strictly under |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def report():
     if not marker("parent").is_file():
         return []
@@ -245,12 +301,13 @@ def report():
                 )
             )
     return [
-        "### Do the attention edits transfer to new station records?",
+        "### Do the weight edits transfer to new station records?",
         "",
         "Each of 24 new station pairs has three subjects, three measurements and four wordings. The 864 replies require a correct decision, identifier and value. All requires twelve correct answers in one subject. Each other row pairs a negative wording with “at least” and requires all six answers. The 24 station pairs are the independent units. No donor prompts or activation hooks are used.",
         "",
         "Gains and losses use the unmodified student. The last four columns compare the same answers with the 120B teacher at 24 and 768 tokens. Student replies have 24 tokens. A dash means the teacher result is pending.",
         "",
+        *compact_rows(results, "parent"),
         "| File | Test | Right | Gained | Lost | Short kept | Short lost | Long kept | Long lost |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
