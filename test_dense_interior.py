@@ -270,3 +270,21 @@ class Supplied(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             d.directions(coords, target, coords[:16, 0], x, a, -basis)
+
+
+class GroupUncertainty(unittest.TestCase):
+    def test_resample_whole_quartets_by_domain(self):
+        import dense_interior_report as r
+
+        items = [
+            SimpleNamespace(yes=x, domain=d)
+            for d in ("logic", "balance")
+            for x in [True, False, False, True]
+        ]
+        a = [1, -1, -1, 1] * 2
+        b = [1, 1, 1, 1, 1, -1, -1, 1]
+        self.assertEqual(r.intervals(items, a, b), ((0.5, 0.5), (2, 2)))
+        self.assertEqual(r.intervals(items, a, a), ((0, 0), (0, 0)))
+        items[0].domain = "lookup"
+        with self.assertRaises(ValueError):
+            r.intervals(items, a, b)

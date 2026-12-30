@@ -36579,6 +36579,118 @@ Shares give the fractions of total squared interaction length. The other columns
 | 1 | 1.372% | 75.014% | 1.9707 | 0.1367 | 1.7559 | 0.0703 | 0.0352 | 1.9434 | 0.0156 |
 | 2 | 1.379% | 74.943% | 1.9023 | 0.0566 | 1.7070 | 0.0156 | -0.0918 | 1.8711 | -0.0352 |
 
+**First** took 102.55 seconds after startup. The two ordinary runs disagreed on 7 decisions. Capture versus ordinary differed on 8 and 9 decisions. The largest absolute change in the signed mean across these comparisons was 0.0469.
+
+| Removal | Domain | N | Score | Drop | Right | Gained | Lost | Groups | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| intact | all | 128 | 2.1973 | 0.0000 | 96 | 0 | 0 | 16 | — |
+| intact | balance | 32 | 0.3437 | 0.0000 | 17 | 0 | 0 | 1 | — |
+| intact | logic | 32 | 3.7266 | 0.0000 | 31 | 0 | 0 | 7 | — |
+| intact | evidence | 32 | 3.9844 | 0.0000 | 32 | 0 | 0 | 8 | — |
+| intact | lookup | 32 | 0.7344 | 0.0000 | 16 | 0 | 0 | 0 | — |
+| whole | all | 128 | 0.6680 | 1.5293 | 63 | 0 | 33 | 0 | — |
+| answer | all | 128 | 2.0830 | 0.1143 | 96 | 3 | 3 | 15 | — |
+| eight | all | 128 | 0.8398 | 1.3574 | 73 | 0 | 23 | 2 | — |
+| eight | balance | 32 | 0.1563 | 0.1875 | 12 | 0 | 5 | 0 | — |
+| eight | logic | 32 | 1.4531 | 2.2734 | 23 | 0 | 8 | 1 | — |
+| eight | evidence | 32 | 1.4844 | 2.5000 | 22 | 0 | 10 | 1 | — |
+| eight | lookup | 32 | 0.2656 | 0.4688 | 16 | 0 | 0 | 0 | — |
+| remainder | all | 128 | 2.1270 | 0.0703 | 93 | 2 | 5 | 15 | — |
+| permuted | all | 128 | 2.2070 | -0.0098 | 96 | 1 | 1 | 16 | — |
+| single | all | 128 | 0.7461 | 1.4512 | 72 | 2 | 26 | 2 | — |
+| single | balance | 32 | 0.1484 | 0.1953 | 16 | 2 | 3 | 0 | — |
+| single | logic | 32 | 1.3047 | 2.4219 | 23 | 0 | 8 | 2 | — |
+| single | evidence | 32 | 1.2422 | 2.7422 | 17 | 0 | 15 | 0 | — |
+| single | lookup | 32 | 0.2891 | 0.4453 | 16 | 0 | 0 | 0 | — |
+| single-permuted | all | 128 | 2.2324 | -0.0352 | 100 | 5 | 1 | 17 | — |
+| replay | all | 128 | 2.1787 | 0.0186 | 97 | 3 | 2 | 15 | — |
+
+Shares give the fractions of total squared interaction length. The other columns give signed score drops in each repeat. The three drops need not add up because 22 blocks still act on each changed state.
+
+| Repeat | Answer share | Eight share | Whole | Answer | Eight | Remainder | Permuted | Single | Single-permuted |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1.556% | 73.582% | 1.5430 | 0.1465 | 1.3789 | 0.1016 | 0.0117 | 1.4844 | -0.0293 |
+| 2 | 1.546% | 73.418% | 1.5156 | 0.0820 | 1.3359 | 0.0391 | -0.0312 | 1.4180 | -0.0410 |
+
+**Second** took 110.16 seconds after startup. The two ordinary runs disagreed on 3 decisions. Capture versus ordinary differed on 2 and 3 decisions. The largest absolute change in the signed mean across these comparisons was 0.0117.
+
+| Removal | Domain | N | Score | Drop | Right | Gained | Lost | Groups | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| intact | all | 128 | 2.1992 | 0.0000 | 95 | 0 | 0 | 16 | — |
+| intact | balance | 32 | 0.3203 | 0.0000 | 16 | 0 | 0 | 0 | — |
+| intact | logic | 32 | 4.0391 | 0.0000 | 32 | 0 | 0 | 8 | — |
+| intact | evidence | 32 | 4.8828 | 0.0000 | 32 | 0 | 0 | 8 | — |
+| intact | lookup | 32 | -0.4453 | 0.0000 | 15 | 0 | 0 | 0 | — |
+| whole | all | 128 | 0.8887 | 1.3105 | 91 | 1 | 5 | 12 | — |
+| answer | all | 128 | 2.1191 | 0.0801 | 93 | 1 | 3 | 16 | — |
+| eight | all | 128 | 1.0566 | 1.1426 | 95 | 1 | 1 | 15 | — |
+| eight | balance | 32 | 0.1406 | 0.1797 | 16 | 0 | 0 | 0 | — |
+| eight | logic | 32 | 1.4922 | 2.5469 | 31 | 0 | 1 | 7 | — |
+| eight | evidence | 32 | 2.6328 | 2.2500 | 32 | 0 | 0 | 8 | — |
+| eight | lookup | 32 | -0.0391 | -0.4062 | 16 | 1 | 0 | 0 | — |
+| remainder | all | 128 | 2.1777 | 0.0215 | 94 | 0 | 1 | 16 | — |
+| permuted | all | 128 | 2.2207 | -0.0215 | 94 | 0 | 1 | 16 | — |
+| single | all | 128 | 0.8379 | 1.3613 | 93 | 1 | 3 | 13 | — |
+| single | balance | 32 | 0.1250 | 0.1953 | 16 | 0 | 0 | 0 | — |
+| single | logic | 32 | 1.2578 | 2.7813 | 29 | 0 | 3 | 5 | — |
+| single | evidence | 32 | 2.0078 | 2.8750 | 32 | 0 | 0 | 8 | — |
+| single | lookup | 32 | -0.0391 | -0.4063 | 16 | 1 | 0 | 0 | — |
+| single-permuted | all | 128 | 2.2070 | -0.0078 | 93 | 0 | 2 | 16 | — |
+| replay | all | 128 | 2.2109 | -0.0117 | 96 | 1 | 0 | 16 | — |
+
+Shares give the fractions of total squared interaction length. The other columns give signed score drops in each repeat. The three drops need not add up because 22 blocks still act on each changed state.
+
+| Repeat | Answer share | Eight share | Whole | Answer | Eight | Remainder | Permuted | Single | Single-permuted |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1.277% | 69.743% | 1.2930 | 0.0742 | 1.1406 | 0.0273 | -0.0332 | 1.3477 | 0.0000 |
+| 2 | 1.287% | 69.795% | 1.3281 | 0.0859 | 1.1445 | 0.0156 | -0.0098 | 1.3750 | -0.0156 |
+
+**Irrelevant** took 51.45 seconds after startup. The two ordinary runs disagreed on 1 decisions. Capture versus ordinary differed on 1 and 0 decisions. The largest absolute change in the signed mean across these comparisons was 0.0195.
+
+| Removal | Domain | N | Score | Drop | Right | Gained | Lost | Groups | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| intact | all | 64 | 2.6035 | 0.0000 | 48 | 0 | 0 | 8 | 0 |
+| intact | balance | 16 | 0.5625 | 0.0000 | 8 | 0 | 0 | 0 | 0 |
+| intact | logic | 16 | 3.7031 | 0.0000 | 16 | 0 | 0 | 4 | 0 |
+| intact | evidence | 16 | 4.9922 | 0.0000 | 16 | 0 | 0 | 4 | 0 |
+| intact | lookup | 16 | 1.1563 | 0.0000 | 8 | 0 | 0 | 0 | 0 |
+| whole | all | 64 | 2.6035 | -0.0000 | 48 | 0 | 0 | 8 | 0 |
+| answer | all | 64 | 2.5898 | 0.0137 | 48 | 0 | 0 | 8 | 0 |
+| eight | all | 64 | 2.6250 | -0.0215 | 48 | 0 | 0 | 8 | 0 |
+| eight | balance | 16 | 0.5469 | 0.0156 | 8 | 0 | 0 | 0 | 0 |
+| eight | logic | 16 | 3.6563 | 0.0469 | 16 | 0 | 0 | 4 | 0 |
+| eight | evidence | 16 | 5.0000 | -0.0078 | 16 | 0 | 0 | 4 | 0 |
+| eight | lookup | 16 | 1.2969 | -0.1406 | 8 | 0 | 0 | 0 | 0 |
+| remainder | all | 64 | 2.6328 | -0.0293 | 48 | 0 | 0 | 8 | 0 |
+| permuted | all | 64 | 2.6289 | -0.0254 | 49 | 1 | 0 | 8 | 1 |
+| single | all | 64 | 0.8477 | 1.7559 | 46 | 0 | 2 | 6 | 2 |
+| single | balance | 16 | 0.1406 | 0.4219 | 8 | 0 | 0 | 0 | 0 |
+| single | logic | 16 | 1.2344 | 2.4687 | 14 | 0 | 2 | 2 | 2 |
+| single | evidence | 16 | 1.4688 | 3.5234 | 16 | 0 | 0 | 4 | 0 |
+| single | lookup | 16 | 0.5469 | 0.6094 | 8 | 0 | 0 | 0 | 0 |
+| single-permuted | all | 64 | 2.6465 | -0.0430 | 49 | 1 | 0 | 8 | 1 |
+| replay | all | 64 | 2.5996 | 0.0039 | 48 | 0 | 0 | 8 | 0 |
+
+Shares give the fractions of total squared interaction length. The other columns give signed score drops in each repeat. The three drops need not add up because 22 blocks still act on each changed state.
+
+| Repeat | Answer share | Eight share | Whole | Answer | Eight | Remainder | Permuted | Single | Single-permuted |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 0.042% | 28.794% | -0.0195 | -0.0039 | -0.0469 | -0.0078 | -0.0625 | 1.7383 | -0.0664 |
+| 2 | 0.042% | 29.487% | 0.0195 | 0.0312 | 0.0039 | -0.0508 | 0.0117 | 1.7734 | -0.0195 |
+
+Across the four repeats on the two new styles, Eight beat its scramble and observed variation in 4 of four. It also reached half the whole drop with a whole drop above variation in 4 of four. Single beat its own scramble and variation in 4 of four. The protocol requires four of four for each claim. These repeated measurements use the same questions within each style.
+
+Exploratory paired differences below subtract the second condition from the first. Each 95% percentile interval uses 4,000 draws of whole quartets with replacement within each domain. The intervals describe variation across these questions. They exclude uncertainty across wording families, teacher restarts and model training runs.
+
+| Set | Comparison | Signed score | Interval | Correct count | Interval |
+|---|---|---:|---|---:|---|
+| first | permuted minus eight | 1.367 | 1.312 to 1.420 | 23 | 17 to 29 |
+| first | single-permuted minus single | 1.486 | 1.432 to 1.543 | 28 | 21 to 35 |
+| second | permuted minus eight | 1.164 | 1.111 to 1.217 | -1 | -4 to 2 |
+| second | single-permuted minus single | 1.369 | 1.328 to 1.408 | 0 | -4 to 4 |
+| irrelevant | permuted minus eight | 0.004 | -0.031 to 0.043 | 1 | 0 to 3 |
+| irrelevant | single-permuted minus single | 1.799 | 1.689 to 1.906 | 3 | 1 to 6 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

@@ -1,5 +1,6 @@
 """Verified aggregate results for the interior teacher intervention and its transfer."""
 
+import random
 from statistics import mean
 
 import dense_interior_fit as f
@@ -75,6 +76,67 @@ def decisions(items, split, results):
     return lines
 
 
+def intervals(items, a, b):
+    """Compare paired scores and hit rates resampling intact quartets within domain."""
+    n = len(items)
+    if not n or n % 4 or len(a) != n or len(b) != n:
+        raise ValueError("Missing comparison")
+    strata = {}
+    for j in range(0, n, 4):
+        group = items[j : j + 4]
+        if len({q.domain for q in group}) != 1:
+            raise ValueError("Mixed group")
+        ix = range(j, j + 4)
+        diff = sum((a[i] - b[i]) * (1 if items[i].yes else -1) for i in ix)
+        hits = sum(
+            int((a[i] >= 0) == items[i].yes) - int((b[i] >= 0) == items[i].yes)
+            for i in ix
+        )
+        strata.setdefault(group[0].domain, []).append((diff, hits))
+    draws = [[], []]
+    rng = random.Random(374311)
+    for _ in range(4000):
+        score = correct = 0
+        for values in strata.values():
+            for x, y in rng.choices(values, k=len(values)):
+                score += x
+                correct += y
+        draws[0].append(score / n)
+        draws[1].append(correct)
+
+    def bounds(sample):
+        ordered = sorted(sample)
+        return ordered[99], ordered[3900]
+
+    return bounds(draws[0]), bounds(draws[1])
+
+
+def interval_row(split, label, items, a, b):
+    ix = range(len(items))
+    x, hits, _, _ = stats(items, a, ix)
+    y, other, _, _ = stats(items, b, ix)
+    (lo, hi), (left, right) = intervals(items, a, b)
+    return row(
+        split,
+        label,
+        f"{x - y:.3f}",
+        f"{lo:.3f} to {hi:.3f}",
+        len(hits) - len(other),
+        f"{left} to {right}",
+    )
+
+
+def uncertainty(records):
+    return [
+        "Exploratory paired differences below subtract the second condition from the first. Each 95% percentile interval uses 4,000 draws of whole quartets with replacement within each domain. The intervals describe variation across these questions. They exclude uncertainty across wording families, teacher restarts and model training runs.",
+        "",
+        "| Set | Comparison | Signed score | Interval | Correct count | Interval |",
+        "|---|---|---:|---|---:|---|",
+        *records,
+        "",
+    ]
+
+
 def teacher(cases, cfg):
     lines = [
         "### What survives outside the final answer direction at block 66?",
@@ -88,6 +150,7 @@ def teacher(cases, cfg):
     ]
     refs = {}
     gates = []
+    comparisons = []
     for split, items in cases.items():
         if not t.marker(split).is_file():
             break
@@ -95,6 +158,14 @@ def teacher(cases, cfg):
         runs = data["runs"]
         refs[split] = runs[0][s.REPLAY]
         disagreement, limit = noise(items, runs)
+        if split != t.FIT:
+            avg = averaged(runs)
+            for control, arm in ((t.RANDOM, t.CORE), (t.PLACEBO, t.SOLO)):
+                comparisons.append(
+                    interval_row(
+                        split, control + " minus " + arm, items, avg[control], avg[arm]
+                    )
+                )
         lines.extend(
             [
                 f"**{split.capitalize()}** took {data['seconds']:.2f} seconds after startup. The two ordinary runs disagreed on {disagreement[0]} decisions. Capture versus ordinary differed on {disagreement[1]} and {disagreement[2]} decisions. The largest absolute change in the signed mean across these comparisons was {limit:.4f}.",
@@ -130,6 +201,8 @@ def teacher(cases, cfg):
                 "",
             ]
         )
+    if comparisons:
+        lines.extend(uncertainty(comparisons))
     return lines, refs
 
 
@@ -245,6 +318,23 @@ def student(cases, refs):
                 "",
             ]
         )
+        start = 0
+        comparisons = []
+        for split, items in cases.items():
+            part = slice(start, start + len(items))
+            start += len(items)
+            if split != t.FIT:
+                for k in (f.BASE, f.SCORE, f.SELF):
+                    comparisons.append(
+                        interval_row(
+                            split,
+                            "eight minus " + k,
+                            items,
+                            raw[f.TRANSFER][part],
+                            raw[k][part],
+                        )
+                    )
+        lines.extend(uncertainty(comparisons))
     return lines
 
 
