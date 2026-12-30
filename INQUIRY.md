@@ -2,6 +2,8 @@
 
 Protecting the directions used for tool calls preserved 127 of 128 successful searches while the 1.62 GB student improved from 10 to 15 of 32 multiplication pairs. Shuffling the protected directions preserved 114 searches. The protected edit still lost one search and two multiplication pairs the 120B teacher solved.
 
+[The edited student solved 770 of 864 comparisons](INQUIRY.md#did-the-student-keep-the-teachers-successes) under the short deadline. The 120B teacher solved 728, including 84 the student missed. We also [reduced the edited file by 14.73%](INQUIRY.md#can-we-keep-the-wider-models-channels-at-138-gb) while retaining every channel. Its behavioral tests are pending.
+
 [On a fresh balanced test](INQUIRY.md#did-the-improvement-repeat-on-new-comparisons), the 1.62 GB student improved from 725 to 770 complete replies. All 45 changes fixed mistakes. The same edit lost 160 previous successes at 1.38 GB. In a separate [autonomous search test](INQUIRY.md#can-the-comparison-wait-for-the-measurement), the wider file gained five and lost two. The 120B teacher solved both losses with more time.
 
 [Rewriting two channels in the final layer](INQUIRY.md#did-two-channels-change-complete-answers) improved both files without increasing their size. On 864 supplied histories the 1.62 GB student went from 730 to 764 complete answers, gaining 35 and losing one. The 1.38 GB model went from 498 to 609, gaining 153 and losing 42. The 120B teacher solved all 864 with its longer budget. [Autonomous search declined](INQUIRY.md#did-the-two-channels-preserve-autonomous-search) at both sizes.
@@ -9154,6 +9156,18 @@ All 45 changes in the primary 1.62 GB comparison fixed mistakes. Twenty-six swit
 **The original two-channel computation already preserved every previous success here.** It shared 44 of the 45 fixes. The random rotation kept the same computation and randomized only the extra change intended to protect searches. It shared all 45 fixes and gained another six. The evidence constraint has no demonstrated advantage for answering these supplied questions. The stronger case for it is retaining previous search successes at 1.62 GB. We have scheduled an additional comparison that silences or reverses the output to test the shared computation directly.
 
 Reloading the two original models reproduced all 1,728 fresh replies exactly. The wider file still occupies 1,621,321,088 bytes including the adapter and stores 2,785,542,144 parameters. Its reported buffers totaled 3,460.58 MiB before and after. The two batches took 30.5 and 30.6 seconds respectively. One timing measurement cannot establish equal speed. This test demonstrates retention of earlier student successes on one task, with no further compression. The narrower transfer failed, and two independent searches still broke.
+
+### Did the student keep the teacher’s successes?
+
+**At 24 tokens the student got more right in total but missed 84 answers the teacher got right.** On the same 864 supplied histories the 120B teacher solved 728 and the edited 1.62 GB student solved 770. They shared 644 successes and ten failures. The student alone solved 126. With all twelve questions for a subject and station required, the teacher solved two of 72 groups and the student solved 23.
+
+The two models made different mistakes. All 136 teacher errors were wrong verdicts when the measurement was below the threshold and the question asked “below” or “lower than.” Of the 84 teacher successes that the student missed, 63 were at equality. The student made 82 verdict errors and twelve citation errors overall. The short deadline limits what this says about the teacher’s capabilities. [Both budgets are tracked separately](reports/cognition.md#can-the-edit-keep-every-answer-on-new-comparisons).
+
+### Can we keep the wider model’s channels at 1.38 GB?
+
+**We saved 14.73% on disk while retaining the full 2,785,542,144 parameters of the edited student.** The [reloaded file](reports/cognition.md#can-the-wider-model-fit-in-the-smaller-file) occupies 1,382,565,248 bytes including the adapter. This is a storage result. The behavioral tests are pending.
+
+We lowered precision in the shared vocabulary and [used activations to select](ACTIVATIONS.md#can-fewer-bits-preserve-the-wider-model) 32 of the first 50 feed-forward input matrices. On twelve held-out station pairs, the sum of four normalized local error measures fell from 0.342864 for shuffled placement to 0.317167 for guided placement, a 7.5% reduction. The two files occupy exactly the same space. This estimate excludes the vocabulary change and the effect of passing errors through later layers. We exported two more files that isolate the vocabulary and feed-forward changes.
 
 ### Did protection repeat at 1.38 GB?
 

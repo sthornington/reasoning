@@ -196,6 +196,7 @@ def tool_retention(studies):
 
 
 def conditional():
+    import rule_vote_bits_trial as bits_trial
     import rule_vote_blind as blind
     import rule_vote_conditional as c
 
@@ -222,6 +223,7 @@ def conditional():
         *evaluations("third", c.STUDIES),
         *tool_retention(c.STUDIES),
         *blind.report(),
+        *bits_trial.report(),
     ]
 
 

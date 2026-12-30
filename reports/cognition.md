@@ -33657,10 +33657,12 @@ Comparisons require correct answers and citations for one wording at all three o
 | wait138-number | 597 | 135 | 36 | 101 | 2 | 199 | 214 | 184 | 227 | 267 | 3,226.91 | 25.5 |
 | wait138-both | 587 | 135 | 46 | 88 | 2 | 188 | 208 | 191 | 222 | 277 | 3,226.91 | 27.1 |
 | wait138-random | 575 | 149 | 72 | 104 | 3 | 189 | 205 | 181 | 251 | 289 | 3,226.91 | 26.6 |
+| wait138-origin | 498 | 0 | 0 | 3 | 0 | 165 | 167 | 166 | 287 | 366 | 3,226.91 | 25.0 |
 | paired-low | 730 | 0 | 0 | 163 | 19 | 246 | 247 | 237 | 76 | 134 | 3,460.58 | 28.2 |
 | wait162-number | 775 | 45 | 0 | 205 | 35 | 257 | 269 | 249 | 57 | 89 | 3,460.58 | 28.4 |
 | wait162-both | 776 | 46 | 0 | 206 | 36 | 257 | 270 | 249 | 56 | 88 | 3,460.58 | 28.1 |
 | wait162-random | 764 | 35 | 1 | 194 | 28 | 256 | 262 | 246 | 62 | 100 | 3,460.58 | 27.4 |
+| wait162-origin | 730 | 0 | 0 | 163 | 19 | 246 | 247 | 237 | 76 | 134 | 3,460.58 | 27.2 |
 
 ### Which searches did the model keep with the new constraints?
 
@@ -33697,21 +33699,23 @@ The initial comparison ends with each wait-origin replay. Off and reverse are fo
 
 | File | Complete /864 | Gained | Lost | Groups /72 | Better | Worse | Tied | p | Missed at 24 | Missed at 768 | MiB | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| paired-low | 725 | 0 | 0 | 10 | 0 | 0 | 24 | 1 | — | — | 3,460.58 | 30.5 |
-| wait162-both | 770 | 45 | 0 | 23 | 21 | 0 | 3 | 9.5367e-07 | — | — | 3,460.58 | 30.6 |
-| gatepair162-25-on | 775 | 50 | 0 | 25 | 21 | 0 | 3 | 9.5367e-07 | — | — | 3,460.58 | 30.7 |
-| wait162-random | 776 | 51 | 0 | 27 | 21 | 0 | 3 | 9.5367e-07 | — | — | 3,460.58 | 30.3 |
-| wait162-origin | 725 | 0 | 0 | 10 | 0 | 0 | 24 | 1 | — | — | 3,460.58 | 30.1 |
-| compact-high | 468 | 0 | 0 | 0 | 0 | 0 | 24 | 1 | — | — | 3,226.91 | 27.9 |
-| wait138-both | 471 | 163 | 160 | 0 | 10 | 10 | 4 | 0.93221 | — | — | 3,226.91 | 28.8 |
-| gatepair138-25-on | 488 | 167 | 147 | 0 | 11 | 11 | 2 | 0.17608 | — | — | 3,226.91 | 27.8 |
-| wait138-random | 411 | 146 | 203 | 1 | 8 | 13 | 3 | 0.11904 | — | — | 3,226.91 | 30.4 |
-| wait138-origin | 468 | 0 | 0 | 0 | 0 | 0 | 24 | 1 | — | — | 3,226.91 | 27.1 |
+| 120B direct | 728 | 0 | 0 | 2 | 0 | 0 | 24 | 1 | 0 | — | — | 168.3 |
+| paired-low | 725 | 0 | 0 | 10 | 0 | 0 | 24 | 1 | 110 | — | 3,460.58 | 30.5 |
+| wait162-both | 770 | 45 | 0 | 23 | 21 | 0 | 3 | 9.5367e-07 | 84 | — | 3,460.58 | 30.6 |
+| gatepair162-25-on | 775 | 50 | 0 | 25 | 21 | 0 | 3 | 9.5367e-07 | 79 | — | 3,460.58 | 30.7 |
+| wait162-random | 776 | 51 | 0 | 27 | 21 | 0 | 3 | 9.5367e-07 | 80 | — | 3,460.58 | 30.3 |
+| wait162-origin | 725 | 0 | 0 | 10 | 0 | 0 | 24 | 1 | 110 | — | 3,460.58 | 30.1 |
+| compact-high | 468 | 0 | 0 | 0 | 0 | 0 | 24 | 1 | 302 | — | 3,226.91 | 27.9 |
+| wait138-both | 471 | 163 | 160 | 0 | 10 | 10 | 4 | 0.93221 | 313 | — | 3,226.91 | 28.8 |
+| gatepair138-25-on | 488 | 167 | 147 | 0 | 11 | 11 | 2 | 0.17608 | 329 | — | 3,226.91 | 27.8 |
+| wait138-random | 411 | 146 | 203 | 1 | 8 | 13 | 3 | 0.11904 | 385 | — | 3,226.91 | 30.4 |
+| wait138-origin | 468 | 0 | 0 | 0 | 0 | 0 | 24 | 1 | 302 | — | 3,226.91 | 27.1 |
 
 Require the verdict, card identifier and reading. Each group contains all twelve wordings and offsets for one subject and record. Each subject has 288 questions. Each wording has 216. The last two columns distinguish thresholds with one and two digits before the decimal point, with 432 questions each.
 
 | File | Waves | Rain | Daylight | At least | Below | No less than | Lower than | One digit | Two digits |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B direct | 240 | 248 | 240 | 216 | 150 | 216 | 146 | 366 | 362 |
 | paired-low | 255 | 238 | 232 | 214 | 148 | 207 | 156 | 372 | 353 |
 | wait162-both | 272 | 249 | 249 | 215 | 175 | 207 | 173 | 403 | 367 |
 | gatepair162-25-on | 273 | 253 | 249 | 216 | 175 | 207 | 177 | 405 | 370 |
@@ -33737,6 +33741,25 @@ Changed includes every difference in reply text, length or completion flag. Iden
 | gatepair138-25-on | 321 | 321 | 183 | 135 | 77 | 31 | 59 | 39 | 42 | 66 |
 | wait138-random | 434 | 265 | 182 | 125 | 65 | 30 | 51 | 50 | 68 | 85 |
 | wait138-origin | 0 | 468 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Can the wider model fit in the smaller file?
+
+All four [precision plans](ACTIVATIONS.md#can-fewer-bits-preserve-the-wider-model) keep every channel and the same adapter. Guided and Shuffle also lower the precision of the tied vocabulary. FFN only and Table only isolate the two changes. The errors below sum squared residual changes divided by squared signal size at each feed-forward layer. The four columns measure answered and pending questions, then the difference between two measurements or two comparison directions. They exclude vocabulary changes and compounding across layers.
+
+| Plan | Split | Answered | Pending | Measurement | Wording | Sum |
+|---|---|---:|---:|---:|---:|---:|
+| bits-guided | fit | 0.051864 | 0.051763 | 0.102063 | 0.110725 | 0.316416 |
+| bits-shuffle | fit | 0.058138 | 0.058601 | 0.107687 | 0.117522 | 0.341948 |
+| bits-guided | check | 0.051858 | 0.051699 | 0.102230 | 0.111379 | 0.317167 |
+| bits-shuffle | check | 0.058084 | 0.058522 | 0.107983 | 0.118275 | 0.342864 |
+
+| File | Stored parameters | Bytes with adapter | Saved | FFN matrices changed | Vocabulary changed |
+|---|---:|---:|---:|---:|---|
+| wait162-both | 2,785,542,144 | 1,621,321,088 | 0.00% | 0 | No |
+| bits-guided | 2,785,542,144 | 1,382,565,248 | 14.73% | 32 | Yes |
+| bits-shuffle | 2,785,542,144 | 1,382,565,248 | 14.73% | 32 | Yes |
+| bits-ffn | 2,785,542,144 | 1,539,851,648 | 5.02% | 32 | No |
+| bits-table | 2,785,542,144 | 1,464,034,688 | 9.70% | 0 | Yes |
 
 ### Did the tied rows improve independent decisions?
 

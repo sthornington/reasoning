@@ -36,6 +36,7 @@ import rule_recover_holdout as holdout
 import rule_recover_trial as prior
 import rule_stride as stride
 import rule_tool_center as center
+import rule_vote_bits as bits
 import rule_vote_conditional as conditional
 import rule_vote_edit as vote
 import rule_vote_port as port138
@@ -62,7 +63,7 @@ PRODUCT_RESET = "product-restored"
 TRADE_RESET = "trade-restored"
 CHOICE_RESET = "choice-restored"
 STRIDE_RESET = "stride-restored"
-LAST_STUDIES = (*project.STUDIES, *pairs.STUDIES, *conditional.STUDIES)
+LAST_STUDIES = (*project.STUDIES, *pairs.STUDIES, *conditional.STUDIES, bits)
 NARROW_RESETS = (
     NARROW_RESET,
     CARD_RESET,

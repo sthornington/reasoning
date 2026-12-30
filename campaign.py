@@ -69,6 +69,7 @@ def sequence_jobs():
     import rule_transfer_fork
     import rule_transfer_stop
     import rule_transfer_work
+    import rule_vote_bits_trial
     import rule_vote_blind
     import rule_vote_conditional
     import rule_vote_decode
@@ -431,6 +432,7 @@ def sequence_jobs():
                             yield from rule_vote_conditional.early_jobs()
                             yield rule_vote_blind.teacher_job()
                             yield from rule_vote_blind.diagnostic_jobs()
+                            yield from rule_vote_bits_trial.early_jobs()
                             protected = rule_vote_conditional.WIDE
                             for k in (*protected.ARMS, protected.reset):
                                 yield rule_anchor_trial.job(k, "year")
@@ -444,6 +446,7 @@ def sequence_jobs():
                             for arm in (*rule_vote_port.ARMS, rule_vote_port.reset):
                                 yield rule_anchor_trial.job(arm, "year")
                             yield rule_vote_head.teacher_job()
+                            yield from rule_vote_bits_trial.extra_jobs()
                             yield from rule_vote_conditional.extra_jobs()
                             yield from rule_vote_product_trial.extra_jobs()
                             yield from rule_vote_project_eval.further_jobs()
