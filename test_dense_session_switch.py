@@ -2,6 +2,47 @@ from unittest import TestCase
 from unittest.mock import Mock
 
 import dense_session_switch as s
+from dense_session_report import response_changes
+
+
+class Responses(TestCase):
+    @staticmethod
+    def doc(first, last):
+        return {
+            "rows": [
+                {
+                    "uid": i,
+                    "domain": "order",
+                    "correct": hit,
+                    "length": n,
+                    "pred": str(hit),
+                }
+                for i, (hit, n, _) in enumerate([first, last])
+            ],
+            "calls": [[1.0, [first[1:], last[1:]]], [1.0, [(32, "closed")]]],
+        }
+
+    def test_matched_gains_and_losses_exclude_game_actions(self):
+        a = self.doc((True, 746, "limit"), (False, 31, "closed"))
+        b = self.doc((False, 746, "limit"), (True, 37, "closed"))
+        self.assertEqual(
+            response_changes(a, b),
+            {
+                ("All", "All"): [2, 1, 1, 1, 1, 2, 1],
+                ("limit", "limit"): [1, 1, 0, 0, 1, 1, 0],
+                ("closed", "closed"): [1, 0, 1, 1, 0, 1, 1],
+            },
+        )
+
+    def test_rejects_misalignment_and_corrupt_state(self):
+        for attr, value in [("uid", 5), ("uid", 0), ("length", 91), ("domain", "rule")]:
+            a = self.doc((True, 92, "closed"), (False, 31, "closed"))
+            b = self.doc((True, 92, "closed"), (False, 31, "closed"))
+            b["rows"][1][attr] = value
+            with self.assertRaises(ValueError):
+                response_changes(a, b)
+        with self.assertRaises(ValueError):
+            response_changes(a, self.doc((True, 92, "other"), (False, 31, "closed")))
 
 
 class Session(TestCase):

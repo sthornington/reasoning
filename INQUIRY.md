@@ -10109,7 +10109,25 @@ The Local cut chose the wrong tool first 92 times. The Conditional cut chose the
 
 The 120B teacher solved 80 of 96 unaided pairs, all 16 evidence pairs and all 24 games. Every model had up to 768 tokens per turn. We disabled the adapter and ran the full comparison again. Every original answer, length and game action returned. Across the 224 questions the [median response length](reports/cognition.md#did-the-active-adapter-change-how-long-the-student-worked) was 746 tokens with the adapter off and 44 with it on. This does not establish that forcing longer answers would repair the losses.
 
-The tool scores below use an active adapter. Combining the unadapted reasoning score with the adapted tool score would overstate what one configuration achieved. The [single-server test](ACTIVATIONS.md#can-one-loaded-deployment-reproduce-the-separate-modes) asks whether the application can reproduce both behaviors by setting the adapter scale based on which tools the session offers.
+Of the 121 individual answers lost with the adapter active, 29 used all 741 tokens available before the controller closed the work field. Premature closure alone cannot account for every loss. The [paired comparison](reports/cognition.md#which-answers-changed-after-switching) includes changes in both directions.
+
+### Can we keep both skills in one running model?
+
+**The 3.25B student recovered most of its own reasoning score when the application switched the adapter off between searches.** We kept the wider student and its search adapter loaded in [one server](reports/cognition.md#can-the-same-running-model-preserve-both-modes). The application enabled the adapter for sessions with both tools and disabled it for sessions without tools. It never inspected the question to choose a setting.
+
+| Test | Separate launch | One server | 120B teacher |
+|---|---:|---:|---:|
+| First searches /192 | 136 | 136 | 188 |
+| First readings /48 | 41 | 41 | 48 |
+| Unaided pairs /96 | 55 | 53 | 80 |
+| Supplied evidence pairs /16 | 13 | 13 | 16 |
+| Games /24 | 11 | 10 | 24 |
+| Repeated searches /192 | 136 | 139 | 188 |
+| Repeated readings /48 | 41 | 42 | 48 |
+
+Both catalog passes use the same questions and reference scores. The students had 24 tokens per tool action and the teacher up to 768. All had 768 per reasoning or game turn. The first catalog pass replayed exactly. After switching back to search, the student added three searches and one reading without losing any earlier successes.
+
+The [exact replay requirement](ACTIVATIONS.md#can-one-loaded-deployment-reproduce-the-separate-modes) failed. The switch lost four unaided pairs and gained two relative to the standalone student. It missed 31 pairs the teacher solved, including all 16 logic pairs, and solved four the teacher missed. Whether a smaller model can choose how to work with tools always available remains open.
 
 ### How many complete searches did the compact repairs restore?
 

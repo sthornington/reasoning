@@ -5,6 +5,54 @@ from followups import row
 from width_study import read
 
 
+def response_changes(reference, trial):
+    """Count gains and losses on identical questions, independent of the games."""
+
+    def questions(doc):
+        calls = (entry for _, items in doc["calls"] for entry in items)
+        seen = set()
+        for item in doc["rows"]:
+            n, state = next(calls, (None, None))
+            uid = item["uid"]
+            if (
+                uid in seen
+                or n != item["length"]
+                or state not in {"early", "closed", "limit"}
+            ):
+                raise ValueError("Unmatched question or generation")
+            seen.add(uid)
+            yield item, state
+
+    counts = {}
+    for (a, first), (b, last) in zip(
+        questions(reference), questions(trial), strict=True
+    ):
+        if a["uid"] != b["uid"] or a["domain"] != b["domain"]:
+            raise ValueError("Changed question order")
+        for key in [(first, last), ("All", "All")]:
+            values = counts.setdefault(key, [0] * 7)
+            for i, change in enumerate(
+                (
+                    1,
+                    a["correct"],
+                    b["correct"],
+                    b["correct"] and not a["correct"],
+                    a["correct"] and not b["correct"],
+                    a["pred"] != b["pred"],
+                    a["length"] != b["length"],
+                )
+            ):
+                values[i] += int(change)
+    return counts
+
+
+def changes(label, reference, trial):
+    return [
+        row(label, *states, *values)
+        for states, values in sorted(response_changes(reference, trial).items())
+    ]
+
+
 def report(teachers):
     if not any(s.marker(k).exists() for k in s.ORDER):
         return []
@@ -16,6 +64,8 @@ def report(teachers):
     expected.update({"after " + g: tools[g] for g in ("search", "reading")})
     rows = []
     costs = []
+    transitions = []
+    comparisons = []
     for k in s.ORDER:
         dest = s.marker(k)
         if not dest.exists():
@@ -27,7 +77,18 @@ def report(teachers):
                 row(k, task, len(ids), len(gold), len(gold - ids), len(ids - gold))
             )
         data = read(dest)["data"]
-        model, adapter, _, _ = s.references(k)
+        model, adapter, _, plain = s.references(k)
+        original = read(plain)
+        if k == s.p.BASE:
+            baseline = s.rollback.checked(panel)
+            active = read(s.v.marker(k, s.v.THINK))
+            transitions.extend(changes("parent active", original, active))
+        else:
+            baseline = s.i.checked(s.i.key(k, s.i.REOPEN), s.v.THINK, inputs=panel)
+        transitions.extend(changes(k + " switched", original, data["reason"]))
+        for task in ("unaided", *s.h.UNAIDED, "evidence", "games"):
+            a, b = baseline[task], found[task]
+            comparisons.append(row(k, task, len(a), len(b), len(b - a), len(a - b)))
         seconds = sum(sec for sec, _ in data["reason"]["calls"]) + sum(
             data[phase][label]["seconds"]
             for phase in ("before", "after")
@@ -64,5 +125,19 @@ def report(teachers):
         "| File | Reason exact | Before exact | After exact | Parameters | Bytes | Buffers MiB | Seconds |",
         "|---|---|---|---|" + "---:|" * 4,
         *costs,
+        "",
+        "### Which answers changed after switching?",
+        "",
+        "Compare the standalone run without an adapter with the same model at scale zero after the first catalog pass. Gained and Lost count pairs or games that changed success. Unaided includes the six skills below it.",
+        "",
+        "| File | Task | Standalone | Switched | Gained | Lost |",
+        "|---|---|" + "---:|" * 4,
+        *comparisons,
+        "",
+        "The next table counts individual questions, including supplied evidence, excluding games. Each comparison starts with the standalone run. Active leaves the adapter on. Switched sets its scale to zero. Closed means the model ended its own work. Limit means the controller closed it at 741 tokens. Early means generation stopped before a closing marker. The last two columns count changed answer strings and changed lengths. These groups are determined by the responses, so differences cannot establish the effect of imposing a longer working time.",
+        "",
+        "| Comparison | Start | End | Questions | Correct before | Correct after | Gained | Lost | Answer changed | Length changed |",
+        "|---|---|---|" + "---:|" * 7,
+        *transitions,
         "",
     ]

@@ -38816,6 +38816,26 @@ Each row reconciles the first failed action with all 192 independent scores. A c
 | conditional | token | 117 | 0 | 1 | 0 | 1 | 1 | 14 | 19 |
 | conditional | live | 118 | 0 | 0 | 0 | 0 | 0 | 15 | 18 |
 
+### Do the four decision directions transfer to another year?
+
+The [fixed-weight replication](ACTIVATIONS.md#can-the-four-direction-repair-repeat-across-records-and-wording) has 120 searches in each wording, 60 pairs requiring both opposite decisions and 24 readings. Both requires success in both wordings. Every model including the 120B teacher has the same 24-token action budget. Gained and Lost compare with the recalibrated file. Missed counts reference successes lost in each comparison. Extra compares with the teacher.
+
+| Cut | Edit | Task | Familiar | Reworded | Both | Gained | Lost | Wider | Missed wider | Teacher | Missed teacher | Extra |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| local | calibrated | Search | 9 | 10 | 3 | 0 | 0 | 84 | 81 | 45 | 43 | 1 |
+| local | calibrated | Paired search | 0 | 0 | 0 | 0 | 0 | 38 | 38 | 14 | 14 | 0 |
+| local | calibrated | Read | 5 | 11 | 5 | 0 | 0 | 24 | 19 | 18 | 15 | 2 |
+| local | shared | Search | 17 | 12 | 8 | 5 | 0 | 84 | 77 | 45 | 41 | 4 |
+| local | shared | Paired search | 3 | 4 | 2 | 2 | 0 | 38 | 36 | 14 | 13 | 1 |
+| local | shared | Read | 5 | 9 | 3 | 1 | 3 | 24 | 21 | 18 | 16 | 1 |
+
+Allocated buffers and generation time cover one run over both wordings.
+
+| Cut | Edit | Buffers MiB | Seconds |
+|---|---|---:|---:|
+| local | calibrated | 3,108.50 | 18.88 |
+| local | shared | 3,108.57 | 21.09 |
+
 ### What did keeping the search adapter active cost?
 
 The [same wider file](ACTIVATIONS.md#does-the-active-search-adapter-account-for-the-reasoning-loss) runs the same two draws with and without its search adapter. The base checksum, controller, prompt identifiers, batch and runtime agree. The 120B teacher and students have 768 tokens per turn. Unaided covers 96 pairs. Each skill has 16 pairs. Both answers must be correct. There are 24 interactive games.
@@ -38887,6 +38907,65 @@ File costs include all deployed factors. Buffers are allocations. Seconds sum ge
 | conditional | reopen | 2,631,564,288 | 1,258,392,480 | 3,107.41 | 19.18 |
 | conditional | live | 2,632,137,728 | 1,259,541,760 | 3,108.50 | 16.16 |
 | conditional | shared | 2,632,173,568 | 1,259,613,440 | 3,108.57 | 19.31 |
+
+### Can the same running model preserve both modes?
+
+The [session test](ACTIVATIONS.md#can-one-loaded-deployment-reproduce-the-separate-modes) keeps one model and adapter loaded. The application requests the adapter for clients with both tools, including reading controls. It requests scale zero for clients without tools. The server confirms the scale on each generation. This requires separate tool-enabled and tool-free sessions.
+
+Before and After each cover the same 192 independent searches and 48 readings. The student has 24 tokens per action and the teacher up to 768. Between the passes both have 768 tokens per turn on 96 unaided pairs, 16 supplied evidence pairs and 24 games. Missed and Extra refer to the 120B teacher.
+
+| File | Task | Solved | Teacher | Missed | Extra |
+|---|---|---:|---:|---:|---:|
+| parent | before search | 136 | 188 | 56 | 4 |
+| parent | before reading | 41 | 48 | 7 | 0 |
+| parent | unaided | 53 | 80 | 31 | 4 |
+| parent | balance | 16 | 16 | 0 | 0 |
+| parent | order | 14 | 15 | 2 | 1 |
+| parent | grid | 16 | 16 | 0 | 0 |
+| parent | logic | 0 | 16 | 16 | 0 |
+| parent | riddle | 2 | 13 | 12 | 1 |
+| parent | rule | 5 | 4 | 1 | 2 |
+| parent | evidence | 13 | 16 | 3 | 0 |
+| parent | games | 10 | 24 | 14 | 0 |
+| parent | after search | 139 | 188 | 53 | 4 |
+| parent | after reading | 42 | 48 | 6 | 0 |
+
+The three replay columns compare the reasoning and game records with the no-adapter launch and both catalog passes with the corresponding active launch. Buffers are allocations. Seconds sum generation time across all three phases.
+
+| File | Reason exact | Before exact | After exact | Parameters | Bytes | Buffers MiB | Seconds |
+|---|---|---|---|---:|---:|---:|---:|
+| parent | no | yes | no | 3,245,718,528 | 1,523,447,040 | 3,370.27 | 366.85 |
+
+### Which answers changed after switching?
+
+Compare the standalone run without an adapter with the same model at scale zero after the first catalog pass. Gained and Lost count pairs or games that changed success. Unaided includes the six skills below it.
+
+| File | Task | Standalone | Switched | Gained | Lost |
+|---|---|---:|---:|---:|---:|
+| parent | unaided | 55 | 53 | 2 | 4 |
+| parent | balance | 16 | 16 | 0 | 0 |
+| parent | order | 14 | 14 | 2 | 2 |
+| parent | grid | 16 | 16 | 0 | 0 |
+| parent | logic | 0 | 0 | 0 | 0 |
+| parent | riddle | 4 | 2 | 0 | 2 |
+| parent | rule | 5 | 5 | 0 | 0 |
+| parent | evidence | 13 | 13 | 1 | 1 |
+| parent | games | 11 | 10 | 0 | 1 |
+
+The next table counts individual questions, including supplied evidence, excluding games. Each comparison starts with the standalone run. Active leaves the adapter on. Switched sets its scale to zero. Closed means the model ended its own work. Limit means the controller closed it at 741 tokens. Early means generation stopped before a closing marker. The last two columns count changed answer strings and changed lengths. These groups are determined by the responses, so differences cannot establish the effect of imposing a longer working time.
+
+| Comparison | Start | End | Questions | Correct before | Correct after | Gained | Lost | Answer changed | Length changed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent active | All | All | 224 | 155 | 42 | 8 | 121 | 176 | 222 |
+| parent active | closed | closed | 52 | 46 | 11 | 1 | 36 | 40 | 52 |
+| parent active | closed | limit | 29 | 29 | 3 | 0 | 26 | 26 | 29 |
+| parent active | limit | closed | 139 | 77 | 28 | 7 | 56 | 107 | 139 |
+| parent active | limit | limit | 4 | 3 | 0 | 0 | 3 | 3 | 2 |
+| parent switched | All | All | 224 | 155 | 148 | 6 | 13 | 47 | 68 |
+| parent switched | closed | closed | 67 | 66 | 66 | 0 | 0 | 0 | 30 |
+| parent switched | closed | limit | 14 | 9 | 10 | 1 | 0 | 3 | 14 |
+| parent switched | limit | closed | 15 | 10 | 9 | 1 | 2 | 5 | 15 |
+| parent switched | limit | limit | 128 | 70 | 63 | 4 | 11 | 39 | 9 |
 
 ### Did the tied rows improve independent decisions?
 
