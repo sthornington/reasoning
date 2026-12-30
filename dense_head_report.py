@@ -119,11 +119,12 @@ def report():
 
 def autonomous():
     import dense_head_trial as trial
+    import dense_pair_outcomes as outcomes
     import dense_parallel_report as parallel
 
     p = trial.p
     b = p.b
-    ready = [k for k in h.ARMS if trial.marker(k).exists()]
+    ready = [k for k in trial.ARMS if trial.marker(k).exists()]
     if not ready:
         return []
     panel = p.h.dataset()
@@ -145,9 +146,14 @@ def autonomous():
     parent = stable(base)
     observations, paths, cost = [], [], []
     first, second = p.ORDERS
+    categories, comparisons, variants = [], [], {}
+    logic = []
     for k in (s.WIDE, *ready):
         runs, data = (base, ref) if k == s.WIDE else trial.checked(k, panel)
         now = stable(runs)
+        variants[k] = now
+        categories.extend(outcomes.entries(k, gold, runs, qs, p.ORDERS))
+        logic.append(outcomes.logic(k, gold, runs, qs, p.ORDERS))
         paths.append(
             row(
                 k,
@@ -165,6 +171,36 @@ def autonomous():
             observations.append(
                 row(k, name, old, correct, total, keep, lost, gain, drop)
             )
+    for k in trial.first.w.SOURCE:
+        after = k + "-sum"
+        if after not in variants:
+            continue
+        for before in (k, k + "-contrast"):
+            if before not in variants:
+                continue
+            for skill in (
+                "unaided",
+                "draw 1",
+                "draw 2",
+                *p.h.UNAIDED,
+                "evidence",
+                "games",
+            ):
+                successes = gold[skill]
+                a = successes & variants[before][skill]
+                z = successes & variants[after][skill]
+                comparisons.append(
+                    row(after, before, skill, len(a), len(z), len(z - a), len(a - z))
+                )
+    if comparisons:
+        comparisons = [
+            "Within each survivor set, compare the sum correction to its original merge and the equal-length contrast, considering only identical teacher wins.",
+            "",
+            "| Correction | Compared with | Skill | Before | After | Gained | Lost |",
+            "|---|---|---|---:|---:|---:|---:|",
+            *comparisons,
+            "",
+        ]
     return [
         "Autonomous generation uses the earlier development draws. Each student has the same 768-token allowance, answer controller and adapter. Only successes in both orders count. Gained and lost compare the teacher successes of each compact file with those retained by Dual. Missing counts all remaining teacher successes. Supplied evidence does not test search.",
         "",
@@ -172,6 +208,9 @@ def autonomous():
         "|---|---|---:|---:|---:|---:|---:|---:|---:|",
         *observations,
         "",
+        *comparisons,
+        *outcomes.table(categories),
+        *outcomes.logic_table(logic),
         "Differences between orders include token paths on all 224 questions, first divergence positions, answers, full answer records and 24 games.",
         "",
         "| Method | Paths | Earliest | Median | Answers | Records | Games |",

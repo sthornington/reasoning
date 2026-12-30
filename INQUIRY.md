@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+We found a way to reproduce the wider student's attention values almost exactly at the first token. Applying it at every position made the compact models much worse on later decisions. In both files, the first-token measurement gave a misleading prediction about the effect of the weight edit.
+
 Halving the query heads saved 12.1% of file size and 5.1% of reported GPU buffers. Selecting heads by their activations beat both controls on all eight comparisons inside the layers. After the full model ran, the selected merge and the random merge each led on six of 14 measures. We have yet to show conservation of reasoning.
 
 We learned a small weight edit from two instruction messages. It reduced the error in the targeted attention values by 17–18% on a third message. Both smaller models then did worse at following the wider student's changes in answer preferences on both new draws.
@@ -10677,6 +10679,20 @@ The [fresh comparison](reports/cognition.md#what-transfers-to-two-fresh-draws-wi
 
 The four-row edit on Conditional retained both ordering pairs and gained one grid pair on the second draw. It won one game. It traded away the original evidence pair for a different one. The wider edited model had kept 47 teacher reasoning pairs. Cutting it down to Conditional with the edit retained two of those 47 and gained one other teacher success. Both versions of Conditional missed every logic and riddle pair the teacher solved.
 
+The other 2.63B selection, Local Dual, retained ten teacher reasoning successes. Eight involved grids and two involved ordering. Nine were among the 50 solved by the wider Dual student. Just one was also solved by Conditional Dual. Local Dual won one game and missed all 16 supplied-evidence pairs. Its results repeated exactly after shuffling.
+
+We then classified what the students actually answered on the 80 unaided pairs solved by the teacher. In each pair the correct answer changes. The [breakdown by skill](reports/cognition.md#what-transfers-to-two-fresh-draws-with-fixed-inference) uses the same items in both orders.
+
+| Dual model | Both correct | Repeated one of the answers | Swapped the answers | Answered outside the pair | Unfinished or empty |
+|---|---:|---:|---:|---:|---:|
+| Wider | 50 | 3 | 0 | 27 | 0 |
+| Conditional | 2 | 1 | 1 | 74 | 2 |
+| Local | 10 | 4 | 0 | 66 | 0 |
+
+For example, on 12 of the 15 logic pairs solved by the teacher, even the wider student completed both responses but gave at least one answer other than either correct name. All the names it gave were among the four legal choices. Giving the student just the two correct names as its options would hide those errors.
+
+**The students often chose the name that made the most clues true.** The rule on these questions asks for exactly one true clue. We checked each answer on the 30 individual questions in the 15 pairs the teacher solved. Conditional Dual and Local Dual each named a legal candidate every time, and each got only one question right. Of the 29 mistakes, 22 on Conditional and 24 on Local picked a name tied for or holding the highest count. Uniform selection among wrong names on those same questions would give 15.33 such choices in expectation. The wider Dual student made 21 mistakes and chose a highest count 14 times, against 12 expected. This exploratory check cannot tell us which rule the models used.
+
 Logic and riddles account for 24 of the 30 teacher pairs Dual missed. Dual retained one of 15 logic pairs and four of 14 riddles. The edited file kept zero and three. To test whether the student can reuse part of a deduction, we have [separated familiar openings from new structures](reports/cognition.md#can-the-student-reuse-a-partial-deduction). Changing only the ending leaves the same correct answer in 39 of 48 questions. We will score new structures separately and require the saved student to answer without any intervention.
 
 ### Did any execution find the missing answer?
@@ -10739,6 +10755,27 @@ We exported all three 16-query files. Each deployment including its adapter now 
 The first two columns count disagreement with the original Dual student. The [last column](reports/cognition.md#do-paired-changes-favor-the-right-answer-token) checks the direction of the change against known answers on the 80 pairs with distinguishable first tokens. Even the original student rarely passed this test with no working time. On the 64 tool histories alone, the selected merge disagreed on 63 winning tokens. The other two files disagreed on all 64. These histories supply the evidence and prior actions, so the results give us a warning about changes in tool behavior. We still need complete autonomous runs.
 
 The original runner loaded all three files. Reported buffers fell from 3,585.38 to 3,403.90 MiB. The cache stayed at 1,872 MiB because the key and value heads were unchanged. Including startup, the merged file processed the two sets of 256 prompts in 12.09 and 11.23 seconds. The original took 12.89 and 11.97 seconds. These single timings cover fixed prompts. They cannot predict sustained generation speed. Reopening the original reproduced its logits exactly on both sets.
+
+### Is the first token where the smaller attention stack goes wrong?
+
+**We could repair the first token, but applying that repair everywhere damaged later decisions.** At the beginning of a prompt, all four queries in a group have one position to read. They read the same value. We can preserve their combined output by making the two coefficients that replace each omitted head add to one. That identity is exact before rounding, given identical inputs. At later positions, the queries can read different mixtures of values.
+
+We changed just the attention output matrices of both 16-query models. The [shared-value test](reports/cognition.md#does-preserving-the-shared-value-improve-the-compact-model) includes a control that moved the coefficients just as far while leaving their sum alone. The correction brought the sum of the stored output matrices closer to the original in all 208 groups in both files. All three treatments used the same storage and adapter.
+
+| Selection | Treatment | First-token value error | Prediction distance | Paired change error | Different top tokens /256 |
+|---|---|---:|---:|---:|---:|
+| Selected | Original merge | 0.361984 | 0.396 | 2.097 | 155 |
+| Selected | Preserve sum | 0.000045 | 0.911 | 2.565 | 252 |
+| Selected | Control | Unmeasured | 0.426 | 2.260 | 182 |
+| Random | Original merge | 0.217538 | 0.410 | 2.073 | 111 |
+| Random | Preserve sum | 0.000071 | 0.883 | 2.559 | 241 |
+| Random | Control | Unmeasured | 0.446 | 2.281 | 118 |
+
+Each error is relative to the 3.25B student. Lower is better. The last three columns use ordinary prompts with no outside states. On both separate draws of 112 questions, the correction also increased average prediction distance in both models. These comparisons use the next token and do not establish how many problems each file can solve independently.
+
+What if the wider model supplies **only the first token's attention state**? We made the original merges compute everything after that token themselves, including the rest of the instructions. With the prompt split identically in every file, the substitution reduced average prediction distance from 0.396 to 0.392 for the selected merge and from 0.410 to 0.398 for the random merge. Mean paired change error fell slightly in each. Disagreements on the winning token rose from 159 to 176 in the selected model and fell from 111 to 110 in the random one. Restoring the original states reproduced the original logits exactly.
+
+Splitting the prompt alone also affected the paired measure. We should be cautious about small differences. The large failure of the weight correction occurred with unsplit prompts. The result argues against using agreement on the first token as a reason to apply the same weight change at every position.
 
 ### What happened after we turned the attention measurement into a weight edit?
 

@@ -480,8 +480,11 @@ def sequence_jobs():
                             import dense_fresh
                             import dense_fresh_trial
                             import dense_head_capture
+                            import dense_head_first
+                            import dense_head_first_score
                             import dense_head_pack
                             import dense_head_probe
+                            import dense_head_sum
                             import dense_head_trial
                             import dense_history_fit
                             import dense_history_trial
@@ -857,6 +860,9 @@ def sequence_jobs():
                                     yield dense_head_pack.job()
                                     yield from dense_head_probe.jobs()
                                     yield from dense_token_choice.jobs()
+                                    yield dense_head_sum.job()
+                                    yield from dense_head_first.jobs()
+                                    yield dense_head_first_score.job()
                                     yield from dense_fresh_trial.jobs()
                                     yield from dense_partial.jobs()
                                     yield fit_partial

@@ -43111,6 +43111,7 @@ Each student ran in the original and shuffled orders. Changes count different qu
 | parent | joint | 0 | 0 | 0 | 0 |
 | conditional | dual | 0 | 0 | 0 | 0 |
 | conditional | joint | 0 | 0 | 0 | 0 |
+| local | dual | 0 | 0 | 0 | 0 |
 
 Count a student success once and only if it repeated in both orders. Kept and Missed partition the teacher successes. Extra counts student successes the teacher missed.
 
@@ -43160,6 +43161,17 @@ Count a student success once and only if it repeated in both orders. Kept and Mi
 | conditional | joint | rule | 0 | 3 | 0 | 3 | 0 |
 | conditional | joint | evidence | 1 | 16 | 1 | 15 | 0 |
 | conditional | joint | games | 1 | 24 | 1 | 23 | 0 |
+| local | dual | unaided | 10 | 80 | 10 | 70 | 0 |
+| local | dual | draw 1 | 4 | 39 | 4 | 35 | 0 |
+| local | dual | draw 2 | 6 | 41 | 6 | 35 | 0 |
+| local | dual | balance | 0 | 16 | 0 | 16 | 0 |
+| local | dual | order | 2 | 16 | 2 | 14 | 0 |
+| local | dual | grid | 8 | 16 | 8 | 8 | 0 |
+| local | dual | logic | 0 | 15 | 0 | 15 | 0 |
+| local | dual | riddle | 0 | 14 | 0 | 14 | 0 |
+| local | dual | rule | 0 | 3 | 0 | 3 | 0 |
+| local | dual | evidence | 0 | 16 | 0 | 16 | 0 |
+| local | dual | games | 1 | 24 | 1 | 23 | 0 |
 
 Individual questions give a separate view. Partition student answers correct in both orders by whether the teacher answered correctly, stopped unfinished or gave a wrong answer. Answering an unfinished question says little about outreasoning a teacher that ran out of time.
 
@@ -43197,6 +43209,50 @@ Individual questions give a separate view. Partition student answers correct in 
 | conditional | joint | riddle | 32 | 0 | 0 | 0 | 0 |
 | conditional | joint | rule | 32 | 2 | 2 | 0 | 0 |
 | conditional | joint | evidence | 32 | 8 | 8 | 0 | 0 |
+| local | dual | all | 224 | 39 | 39 | 0 | 0 |
+| local | dual | balance | 32 | 0 | 0 | 0 | 0 |
+| local | dual | order | 32 | 10 | 10 | 0 | 0 |
+| local | dual | grid | 32 | 20 | 20 | 0 | 0 |
+| local | dual | logic | 32 | 1 | 1 | 0 | 0 |
+| local | dual | riddle | 32 | 0 | 0 | 0 | 0 |
+| local | dual | rule | 32 | 0 | 0 | 0 | 0 |
+| local | dual | evidence | 32 | 8 | 8 | 0 | 0 |
+
+Among teacher successes, count each pair once. Changed means at least one normalized answer or completion status differed between orders. Among the rest, Missing means at least one unfinished or empty answer. Outside means a completed answer differed from both reference answers. Repeated and Reversed use only the two reference answers. Forced overlaps these categories and counts pairs for which at least one answer required the controller to close the work field in either order. The stopping state is observed after generation. It cannot establish what would happen under a different controller. Logic and riddle are subsets of unaided.
+
+| File | Skill | Teacher | Correct | Repeated | Reversed | Outside | Missing | Changed | Forced |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent dual | unaided | 80 | 50 | 3 | 0 | 27 | 0 | 0 | 40 |
+| parent dual | logic | 15 | 1 | 2 | 0 | 12 | 0 | 0 | 15 |
+| parent dual | riddle | 14 | 4 | 0 | 0 | 10 | 0 | 0 | 6 |
+| parent dual | evidence | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 15 |
+| parent joint | unaided | 80 | 47 | 1 | 1 | 31 | 0 | 0 | 38 |
+| parent joint | logic | 15 | 0 | 0 | 1 | 14 | 0 | 0 | 15 |
+| parent joint | riddle | 14 | 3 | 0 | 0 | 11 | 0 | 0 | 5 |
+| parent joint | evidence | 16 | 14 | 0 | 0 | 2 | 0 | 0 | 16 |
+| conditional dual | unaided | 80 | 2 | 1 | 1 | 74 | 2 | 0 | 74 |
+| conditional dual | logic | 15 | 0 | 1 | 0 | 14 | 0 | 0 | 15 |
+| conditional dual | riddle | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 14 |
+| conditional dual | evidence | 16 | 1 | 3 | 1 | 11 | 0 | 0 | 9 |
+| conditional joint | unaided | 80 | 3 | 2 | 2 | 71 | 2 | 0 | 75 |
+| conditional joint | logic | 15 | 0 | 1 | 1 | 13 | 0 | 0 | 15 |
+| conditional joint | riddle | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 14 |
+| conditional joint | evidence | 16 | 1 | 5 | 0 | 9 | 1 | 0 | 13 |
+| local dual | unaided | 80 | 10 | 4 | 0 | 66 | 0 | 0 | 62 |
+| local dual | logic | 15 | 0 | 0 | 0 | 15 | 0 | 0 | 15 |
+| local dual | riddle | 14 | 0 | 0 | 0 | 14 | 0 | 0 | 14 |
+| local dual | evidence | 16 | 0 | 7 | 0 | 9 | 0 | 0 | 13 |
+
+As an exploratory check, enumerate the four people's truth counts on each individual question from a teacher-solved logic pair. The answer must make exactly one clue true. Highest counts wrong legal names that maximize the number true, including ties. Uniform is the expected count if an incorrect legal name were drawn uniformly from the three wrong names on each of those same questions. The other columns distinguish missing or unrecognized answers from changes between orders. This describes choices and cannot establish the rule used internally.
+
+| File | Questions | Correct | Wrong legal | Highest | Uniform | Unrecognized | Changed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| parent dual | 30 | 9 | 21 | 14 | 12.00 | 0 | 0 |
+| parent joint | 30 | 8 | 22 | 18 | 12.33 | 0 | 0 |
+| conditional dual | 30 | 1 | 29 | 22 | 15.33 | 0 | 0 |
+| conditional joint | 30 | 1 | 29 | 21 | 15.33 | 0 | 0 |
+| local dual | 30 | 1 | 29 | 24 | 15.33 | 0 | 0 |
+
 
 Edit compares Joint against Dual on the same layout. Cut compares a narrower layout against Parent with the same editing method. Only teacher successes enter these comparisons. Passing an edit requires a strict increase on both unaided draws. Both tests require stability and zero losses on any protected skill, evidence or games. A pass would establish retention relative to the starting student on this panel only.
 
@@ -43206,6 +43262,7 @@ Edit compares Joint against Dual on the same layout. Cut compares a narrower lay
 | Cut | conditional | dual | yes | no | – | fail |
 | Edit | conditional | joint | yes | no | no | fail |
 | Cut | conditional | joint | yes | no | – | fail |
+| Cut | local | dual | yes | no | – | fail |
 
 | Test | Layout | File | Skill | Before | After | Gained | Lost |
 |---|---|---|---|---:|---:|---:|---:|
@@ -43253,6 +43310,17 @@ Edit compares Joint against Dual on the same layout. Cut compares a narrower lay
 | Cut | conditional | joint | rule | 2 | 0 | 0 | 2 |
 | Cut | conditional | joint | evidence | 14 | 1 | 0 | 13 |
 | Cut | conditional | joint | games | 14 | 1 | 0 | 13 |
+| Cut | local | dual | unaided | 50 | 10 | 1 | 41 |
+| Cut | local | dual | draw 1 | 25 | 4 | 0 | 21 |
+| Cut | local | dual | draw 2 | 25 | 6 | 1 | 20 |
+| Cut | local | dual | balance | 15 | 0 | 0 | 15 |
+| Cut | local | dual | order | 13 | 2 | 0 | 11 |
+| Cut | local | dual | grid | 15 | 8 | 1 | 8 |
+| Cut | local | dual | logic | 1 | 0 | 0 | 1 |
+| Cut | local | dual | riddle | 4 | 0 | 0 | 4 |
+| Cut | local | dual | rule | 2 | 0 | 0 | 2 |
+| Cut | local | dual | evidence | 16 | 0 | 0 | 16 |
+| Cut | local | dual | games | 17 | 1 | 0 | 16 |
 
 Parameters and bytes include the adapter. Buffers are reported GPU allocations for weights, adapter, compute and cache. They exclude host allocations. Seconds measure generation calls including games and exclude model loading. Tokens exclude ignored padding.
 
@@ -43266,6 +43334,8 @@ Parameters and bytes include the adapter. Buffers are reported GPU allocations f
 | conditional | dual | mixed | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 229.41 | 178682 |
 | conditional | joint | first | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 225.14 | 185952 |
 | conditional | joint | mixed | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 228.20 | 185952 |
+| local | dual | first | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 225.53 | 164051 |
+| local | dual | mixed | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 231.49 | 164051 |
 
 ### Does a saved system message protect the smaller model?
 
@@ -43594,6 +43664,162 @@ This exploratory check followed the layer-15 distribution results. It includes t
 | heads | random | first | 32 | 1 | 1 | 3 | 19 | 0 |
 | heads | random | second | 32 | 1 | 1 | 4 | 19 | 1 |
 | heads | random | negation | 16 | 3 | 2 | 1 | 8 | 1 |
+
+### Does preserving the shared value improve the compact model?
+
+When every position supplies the same value vector, the attention weights sum to one for every query. This is always true at the first token. In a group of four heads, the response to a common value depends on the sum of the four output matrices. We retain the same two queries per group as the original merge or its random replication. Sum makes the two replacement coefficients for each missing head add to one. Contrast changes the coefficients by an equal distance while leaving the original sum alone.
+
+The output matrix error compares the original sum with the sum of the two stored matrices after four-bit packing. It is squared error relative to the original squared norm, averaged over 208 groups. Every compact deployment still uses 2,918,562,816 parameters and 1,339,421,952 bytes with the original adapter. All bytes outside the attention output matrices were verified unchanged against the corresponding compact file.
+
+| Selection | Correction | Matrix error | Improved groups /208 |
+|---|---|---:|---:|
+| merge | original | 0.218700 | – |
+| merge | sum | 0.006055 | 208 |
+| merge | contrast | 0.218024 | 77 |
+| random | original | 0.149181 | – |
+| random | sum | 0.005921 | 208 |
+| random | contrast | 0.149432 | 69 |
+
+Donor asks whether changing the first token alone in the starting compact model improves both mean distribution distance and mean change error. Smaller effect asks whether both absolute effects of the transplant shrink after the correction. Value asks whether the first-token value discrepancy falls. The final four columns ask whether the ordinary corrected file beats its own original and contrast control on both measures. Histories averages four stages equally. Both answer draws must pass. Negation is separate.
+
+| Selection | Donor | Smaller effect | Value | Histories | First draw | Second draw | Negation |
+|---|---|---|---|---|---|---|---|
+| merge | yes | no | yes | no | no | no | no |
+| random | yes | no | yes | no | no | no | no |
+
+Value error pools squared discrepancy on the first token from layers 1 through 25 and divides by the wider model's squared value energy. The layer-zero states matched exactly. The three split columns compare each model with itself when reading the first token separately versus the unsplit prompt. Flips count different top tokens.
+
+| File | Value error | Split distance | Split change error | Split flips /256 |
+|---|---:|---:|---:|---:|
+| parent | 0.000000 | 0.00009 | 0.27326 | 0 |
+| merge | 0.361984 | 0.00023 | 0.36430 | 4 |
+| merge-sum | 0.000045 | 0.00030 | 0.26052 | 8 |
+| random | 0.217538 | 0.00022 | 0.40200 | 0 |
+| random-sum | 0.000071 | 0.00025 | 0.56292 | 6 |
+
+For the causal test the first token is read by itself in every file. Self uses its own state. Donor substitutes the 3.25B student's state. Each recipient computes all later tokens itself. Both compare with the wider student's split run. Restoring each original state reproduced all logits exactly.
+
+| File | First token | Stage | Distance | Change error | Flips |
+|---|---|---|---:|---:|---:|
+| merge | self | average | 0.39587 | 2.07782 | 159 |
+| merge | self | begin | 0.10739 | 1.60635 | 27 |
+| merge | self | middle | 0.26467 | 1.05499 | 23 |
+| merge | self | end | 0.50990 | 4.52527 | 46 |
+| merge | self | tools | 0.70150 | 1.12466 | 63 |
+| merge | donor | average | 0.39246 | 2.03402 | 176 |
+| merge | donor | begin | 0.10909 | 1.50563 | 44 |
+| merge | donor | middle | 0.26131 | 1.05635 | 25 |
+| merge | donor | end | 0.49195 | 4.46657 | 44 |
+| merge | donor | tools | 0.70750 | 1.10753 | 63 |
+| merge-sum | self | average | 0.91095 | 2.51113 | 252 |
+| merge-sum | self | begin | 0.96689 | 2.76797 | 64 |
+| merge-sum | self | middle | 0.81904 | 1.05412 | 60 |
+| merge-sum | self | end | 0.89723 | 5.19153 | 64 |
+| merge-sum | self | tools | 0.96064 | 1.03091 | 64 |
+| merge-sum | donor | average | 0.91090 | 2.60536 | 252 |
+| merge-sum | donor | begin | 0.96686 | 2.96402 | 64 |
+| merge-sum | donor | middle | 0.81914 | 1.04833 | 60 |
+| merge-sum | donor | end | 0.89684 | 5.37712 | 64 |
+| merge-sum | donor | tools | 0.96076 | 1.03197 | 64 |
+| random | self | average | 0.40994 | 2.04609 | 111 |
+| random | self | begin | 0.15955 | 1.68938 | 0 |
+| random | self | middle | 0.39214 | 1.10561 | 30 |
+| random | self | end | 0.30215 | 4.35436 | 17 |
+| random | self | tools | 0.78594 | 1.03501 | 64 |
+| random | donor | average | 0.39778 | 2.01694 | 110 |
+| random | donor | begin | 0.14130 | 1.94573 | 0 |
+| random | donor | middle | 0.39340 | 1.09901 | 30 |
+| random | donor | end | 0.29147 | 3.98206 | 16 |
+| random | donor | tools | 0.76497 | 1.04096 | 64 |
+| random-sum | self | average | 0.88337 | 2.49097 | 241 |
+| random-sum | self | begin | 0.96299 | 2.15593 | 64 |
+| random-sum | self | middle | 0.71954 | 1.01176 | 49 |
+| random-sum | self | end | 0.90651 | 5.75747 | 64 |
+| random-sum | self | tools | 0.94446 | 1.03872 | 64 |
+| random-sum | donor | average | 0.88370 | 2.59192 | 241 |
+| random-sum | donor | begin | 0.96291 | 2.45999 | 64 |
+| random-sum | donor | middle | 0.72109 | 1.01608 | 49 |
+| random-sum | donor | end | 0.90667 | 5.85549 | 64 |
+| random-sum | donor | tools | 0.94415 | 1.03614 | 64 |
+
+In ordinary deployment all tokens come from the same model and each prompt is read in one pass. Distance measures mean squared Hellinger distance. Change error measures the relative squared discrepancy in how paired changes of input shift the square roots of probabilities. Average rows use four stages of 64 histories and sum flips over 256 decisions. First and second cover 112 immediate-answer decisions each. Negation covers 32 more. These reused panels compare to the wider student and cannot measure retention of teacher reasoning.
+
+| File | Panel | Distance | Change error | Flips |
+|---|---|---:|---:|---:|
+| merge | average | 0.39558 | 2.09671 | 155 |
+| merge | begin | 0.10749 | 1.92763 | 23 |
+| merge | middle | 0.26401 | 1.05301 | 23 |
+| merge | end | 0.50818 | 4.28546 | 46 |
+| merge | tools | 0.70266 | 1.12076 | 63 |
+| merge | first | 0.24124 | 0.97054 | 58 |
+| merge | second | 0.18876 | 0.83025 | 49 |
+| merge | negation | 0.49550 | 0.93962 | 23 |
+| merge-sum | average | 0.91134 | 2.56507 | 252 |
+| merge-sum | begin | 0.96679 | 3.21796 | 64 |
+| merge-sum | middle | 0.82047 | 1.05674 | 60 |
+| merge-sum | end | 0.89739 | 4.95388 | 64 |
+| merge-sum | tools | 0.96071 | 1.03173 | 64 |
+| merge-sum | first | 0.75669 | 1.02279 | 80 |
+| merge-sum | second | 0.75357 | 1.00532 | 81 |
+| merge-sum | negation | 0.93658 | 1.00300 | 32 |
+| random | average | 0.41029 | 2.07305 | 111 |
+| random | begin | 0.15900 | 2.00300 | 0 |
+| random | middle | 0.39234 | 1.09085 | 30 |
+| random | end | 0.30287 | 4.16349 | 17 |
+| random | tools | 0.78696 | 1.03485 | 64 |
+| random | first | 0.24057 | 0.93436 | 38 |
+| random | second | 0.20890 | 0.85061 | 39 |
+| random | negation | 0.46130 | 0.86729 | 25 |
+| random-sum | average | 0.88337 | 2.55941 | 241 |
+| random-sum | begin | 0.96301 | 2.72072 | 64 |
+| random-sum | middle | 0.71950 | 1.01357 | 49 |
+| random-sum | end | 0.90649 | 5.46436 | 64 |
+| random-sum | tools | 0.94450 | 1.03898 | 64 |
+| random-sum | first | 0.76442 | 1.00944 | 94 |
+| random-sum | second | 0.76231 | 1.00567 | 96 |
+| random-sum | negation | 0.95881 | 1.00362 | 32 |
+| merge-contrast | average | 0.42646 | 2.25967 | 182 |
+| merge-contrast | begin | 0.14869 | 1.87413 | 48 |
+| merge-contrast | middle | 0.29861 | 1.09356 | 30 |
+| merge-contrast | end | 0.49534 | 4.98541 | 40 |
+| merge-contrast | tools | 0.76321 | 1.08557 | 64 |
+| merge-contrast | first | 0.24315 | 0.99821 | 45 |
+| merge-contrast | second | 0.20114 | 0.86368 | 46 |
+| merge-contrast | negation | 0.50641 | 0.92718 | 24 |
+| random-contrast | average | 0.44565 | 2.28096 | 118 |
+| random-contrast | begin | 0.18750 | 2.52078 | 0 |
+| random-contrast | middle | 0.42164 | 1.10199 | 37 |
+| random-contrast | end | 0.33389 | 4.48979 | 17 |
+| random-contrast | tools | 0.83959 | 1.01128 | 64 |
+| random-contrast | first | 0.28518 | 1.00086 | 39 |
+| random-contrast | second | 0.27056 | 0.97643 | 43 |
+| random-contrast | negation | 0.53410 | 0.91348 | 22 |
+
+Each entry includes startup and 256 prompt evaluations. Buffers sum reported native allocations. Histories and answers use ordinary deployment. Reset repeats self. Earlier ordinary timings are in the original query reduction comparison.
+
+| File | Mode | Buffers MiB | Seconds |
+|---|---|---:|---:|
+| parent | self | 3,585.38 | 13.15 |
+| merge | self | 3,403.90 | 12.14 |
+| merge | donor | 3,403.90 | 12.14 |
+| merge | reset | 3,403.90 | 12.25 |
+| merge-sum | self | 3,403.90 | 12.25 |
+| merge-sum | donor | 3,403.90 | 12.23 |
+| merge-sum | reset | 3,403.90 | 12.29 |
+| merge-sum | histories | 3,403.90 | 12.15 |
+| merge-sum | answers | 3,403.90 | 11.30 |
+| random | self | 3,403.90 | 12.20 |
+| random | donor | 3,403.90 | 12.16 |
+| random | reset | 3,403.90 | 12.14 |
+| random-sum | self | 3,403.90 | 12.25 |
+| random-sum | donor | 3,403.90 | 12.18 |
+| random-sum | reset | 3,403.90 | 12.18 |
+| random-sum | histories | 3,403.90 | 12.19 |
+| random-sum | answers | 3,403.90 | 11.37 |
+| merge-contrast | histories | 3,403.90 | 12.20 |
+| merge-contrast | answers | 3,403.90 | 11.34 |
+| random-contrast | histories | 3,403.90 | 13.71 |
+| random-contrast | answers | 3,403.90 | 11.83 |
 
 ### Did the tied rows improve independent decisions?
 

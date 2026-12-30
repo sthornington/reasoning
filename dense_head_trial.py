@@ -4,6 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import dense_head_first_score as first
 import dense_head_probe as t
 from binding_portable import checksum
 from skills_probe import digest
@@ -12,18 +13,27 @@ from width_study import read
 p = t.s.p
 b = p.b
 ROOT = t.ROOT / "autonomous"
+ARMS = (*t.h.ARMS, *first.w.NEW)
 
 
 def marker(k):
-    t.out.file(k)
+    if k not in ARMS:
+        raise ValueError("Unknown query file")
     return ROOT / (k + ".json")
 
 
 def setup(k, panel):
+    marker(k)
     cfg, views, ids, _, adapter = p.layout(b.DUAL, panel)
-    model = t.out.file(k)
-    records = t.out.checked()
-    weights = records[k]["model"]
+    if k in first.w.NEW:
+        model = first.w.model(k)
+        weights = first.w.checked()[k]["weights"]
+        first.checked()
+        diagnostic = first.SCORE
+    else:
+        model = t.out.file(k)
+        weights = t.out.checked()[k]["model"]
+        diagnostic = t.SCORE
     for mode, (plan, _, _) in views.items():
         plan.update(model=weights, role="head-" + k + "-" + mode)
     cfg.update(
@@ -31,7 +41,7 @@ def setup(k, panel):
         arm=k,
         plans={m: v[0] for m, v in views.items()},
         bytes=model.stat().st_size + adapter.stat().st_size,
-        diagnostic=read(t.SCORE)["digest"],
+        diagnostic=read(diagnostic)["digest"],
         base=read(p.marker(b.DUAL))["digest"],
     )
     return cfg, views, ids, model, adapter
@@ -111,12 +121,15 @@ def jobs():
     from campaign import Work
 
     base = (*t.s.c.d.job().command[:-2], "dense_head_trial.py")
-    for k in t.h.ARMS:
+    for k in ARMS:
+        dependencies = (
+            (first.SCORE, marker(k.split("-")[0])) if k in first.w.NEW else ()
+        )
         yield Work(
             "head-trial-" + k,
             marker(k),
             (*base, k),
-            (t.SCORE, p.marker(b.DUAL), p.h.marker(p.h.TEACHER)),
+            (t.SCORE, p.marker(b.DUAL), p.h.marker(p.h.TEACHER), *dependencies),
         )
 
 

@@ -7,6 +7,7 @@ import dense_batch_path_report as batch_path
 import dense_finish_report as finish
 import dense_finish_year as annual
 import dense_fresh_report as fresh
+import dense_head_first_report as first_head
 import dense_head_report as heads
 import dense_history_report as history
 import dense_history_year as history_year
@@ -634,4 +635,5 @@ def report(teachers):
         *value.report(),
         *heads.report(),
         *token_choice.report(),
+        *first_head.report(),
     ]

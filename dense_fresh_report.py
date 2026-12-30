@@ -1,6 +1,7 @@
 """Compare six frozen files with the teacher on two new draws, counted once."""
 
 import dense_fresh_trial as t
+import dense_pair_outcomes as outcomes
 import dense_parallel_report as parallel
 import dense_request_order_report as earlier
 from followups import row
@@ -156,11 +157,15 @@ def report():
         ]
     )
     checks, resources, performance, singles = [], [], [], []
+    categories = []
+    logic = []
     results, stable = {}, {}
     for k, arm in f.FILES:
         if not t.marker(k, arm).is_file():
             continue
         cfg, runs, records = t.checked(k, arm, study)
+        categories.extend(outcomes.entries(k + " " + arm, gold, runs, qs, p.ORDERS))
+        logic.append(outcomes.logic(k + " " + arm, gold, runs, qs, p.ORDERS))
         first, mixed = p.ORDERS
         singles.extend(
             answers(
@@ -219,6 +224,9 @@ def report():
         "| Layout | File | Skill | Questions | Student correct | Both correct | Teacher unfinished | Teacher wrong |",
         "|---|---|---|---:|---:|---:|---:|---:|",
         *singles,
+        "",
+        *outcomes.table(categories),
+        *outcomes.logic_table(logic),
         "",
         *comparisons(results, gold, stable),
         "Parameters and bytes include the adapter. Buffers are reported GPU allocations for weights, adapter, compute and cache. They exclude host allocations. Seconds measure generation calls including games and exclude model loading. Tokens exclude ignored padding.",
