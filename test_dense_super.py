@@ -177,3 +177,32 @@ class TransferTests(unittest.TestCase):
             )
         with self.assertRaises(ValueError):
             m.merge(old, sample(2))
+
+    def test_replay_variation(self):
+        values = {k: [1.0, -0.1] for k in s.conditions(s.p.FIT)}
+        other = {**values, s.REPLAY: [1.0, 0.2]}
+        with self.assertRaises(ValueError):
+            s.confirm(other, s.p.FIT, 2)
+        self.assertEqual(s.drift(values[s.OPEN], other[s.REPLAY]), 1)
+        self.assertEqual(s.average([values, other], s.p.FIT, 2)[s.REPLAY], [1.0, 0.05])
+        with self.assertRaises(ValueError):
+            s.average([values], s.p.FIT, 2)
+        with self.assertRaises(ValueError):
+            s.average([values, {**other, s.OPEN: [1.0, float("nan")]}], s.p.FIT, 2)
+
+    def test_effect_must_repeat(self):
+        import dense_super_report as r
+
+        data = {k: [1, -1, -1, 1] for k in s.conditions(s.p.A)}
+        data["remove"] = [0] * 4
+        items = [SimpleNamespace(yes=v > 0) for v in data[s.OPEN]]
+
+        def report(other):
+            return "\n".join(r.replicates({"runs": [data, other]}, s.p.A, items))
+
+        self.assertIn("Both repeats cleared", report(data))
+        self.assertIn("repeat failed", report({**data, "scramble": [0] * 4}))
+        noisy = report({**data, s.REPLAY: [-1, 1, 1, -1]})
+        self.assertIn("repeat failed", noisy)
+        self.assertIn("varied", noisy)
+        self.assertIn("| Plain runs | 4 |", noisy)

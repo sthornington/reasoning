@@ -1,10 +1,72 @@
 """Aggregate immediate 120B causal interventions and their independent student transfer."""
 
+from statistics import mean
+
 import dense_cross_report as r
 import dense_super_fit as f
 from followups import row
 
 s, p = f.teacher, f.p
+
+
+def replicates(data, split, items):
+    first, second = data["runs"]
+    raw, other = first[s.REPLAY], second[s.REPLAY]
+
+    def signed(z):
+        return mean(v if q.yes else -v for q, v in zip(items, z, strict=True))
+
+    pairs = [(raw, other), (first[s.OPEN], raw), (second[s.OPEN], other)]
+    noise = max(abs(signed(a) - signed(b)) for a, b in pairs)
+    summary = []
+    for label, (a, b) in zip(
+        ["Plain runs", "Repeat 1", "Repeat 2"], pairs, strict=True
+    ):
+        summary.append(
+            row(
+                label,
+                s.drift(a, b),
+                f"{max(abs(x - y) for x, y in zip(a, b, strict=True)):.4f}",
+                f"{abs(signed(a) - signed(b)):.4f}",
+            )
+        )
+    arms = s.conditions(split)[1:-1]
+    answer = []
+    checks = []
+    for j, run in enumerate((first, second), 1):
+        ref = signed(run[s.OPEN])
+        drops = {k: ref - signed(run[k]) for k in arms}
+        if split != p.FIT:
+            checks.append(
+                drops["remove"] > max(noise, drops["weak"], drops["scramble"])
+            )
+        answer.append(row(j, *[f"{drops[k]:.4f}" for k in arms]))
+    status = (
+        "Selection only."
+        if not checks
+        else (
+            "Both repeats cleared the controls."
+            if all(checks)
+            else "At least one repeat failed to clear the controls."
+        )
+    )
+    exact = all(s.drift(a, b) == 0 for a, b in pairs)
+    return [
+        "Unmodified decisions agreed in all three comparisons."
+        if exact
+        else "**Unmodified decisions varied on this panel.**",
+        "",
+        "| Comparison | Decisions changed | Largest score change | Absolute mean signed shift |",
+        "|---|---:|---:|---:|",
+        *summary,
+        "",
+        f"Signed margin drops for each repeat follow. {status}",
+        "",
+        "| Repeat | " + " | ".join(arms) + " |",
+        "|---|" + "---:|" * 4,
+        *answer,
+        "",
+    ]
 
 
 def maps(panels, cfg):
@@ -14,7 +76,7 @@ def maps(panels, cfg):
         if not s.marker(split).exists():
             break
         data = s.checked(cfg, panels, split)
-        splits[split] = data["scores"]
+        splits[split] = {s.OPEN: data["runs"][0][s.REPLAY]}
         scores = data["scores"]
         leader, weak = data["pair"]
         if split == p.FIT:
@@ -24,7 +86,9 @@ def maps(panels, cfg):
                     "",
                     f"The [intervention](ACTIVATIONS.md#which-parts-of-the-120b-teacher-carry-the-joint-decision) uses the local 120B Nemotron teacher. It selects block {leader + 1} for removal and block {weak + 1} as the weak comparison on calibration. Blocks are numbered from one. A number denotes removal of the joint part of the last prompt state after that block. Remove and Weak repeat the two selected interventions. Add doubles the joint contribution at the selected depth. Scramble subtracts a fixed permutation of its coordinates. Replay repeats the ordinary prompt after removing all hooks.",
                     "",
-                    "The score is the log probability of YES minus that of NO. This is a forced choice without deliberation. Positive drop means that the intervention hurt the correct signed score on average. Gains and losses compare to intact. Ordered requires both true cases above both false ones within the same quartet. Groups counts quartets with every decision correct. The maximum replay difference covers all scores in the panel.",
+                    "The score is the log probability of YES minus that of NO. This is a forced choice without deliberation. Positive drop means that the intervention hurt the correct signed score on average. Gains and losses compare to intact. Ordered requires both true cases above both false ones within the same quartet. Groups counts quartets with every decision correct. The decision table uses scores averaged over two runs. Single-run effects and unmodified disagreements follow each table.",
+                    "",
+                    "This is the [repeated study](ACTIVATIONS.md#how-much-can-the-unchanged-teacher-vary). The exact teacher replay study failed. Each repeat compares the intact score captured with read-only hooks to the score after hook removal. Plain runs compares the two passes without hooks. The four interventions run in reverse order on the second repeat. A drop must exceed the weak and scrambled drops and the largest absolute mean signed shift in the three baseline comparisons.",
                     "",
                 ]
             )
@@ -32,7 +96,7 @@ def maps(panels, cfg):
         distance = max(abs(a - b) for a, b in zip(base, scores[s.REPLAY], strict=True))
         lines.extend(
             [
-                f"**{split.capitalize()}** took {data['seconds']:.2f} seconds after model startup. Maximum replay difference was {distance:.6g}.",
+                f"**{split.capitalize()}** took {data['seconds']:.2f} seconds after model startup. Largest score difference between the two-run intact and replay averages was {distance:.6g}.",
                 "",
                 "| Intervention | Domain | N | Signed margin | Drop | Right | Gained | Lost | Ordered | Groups |",
                 "|---|---|" + "---:|" * 8,
@@ -58,7 +122,7 @@ def maps(panels, cfg):
                         len(full),
                     )
                 )
-        lines.append("")
+        lines.extend(["", *replicates(data, split, items)])
     return splits, lines
 
 
@@ -112,7 +176,7 @@ def transfer(panels, reference):
         "|---|---:|---:|---:|",
         *files,
         "",
-        "Gains and losses compare to the original compact model. Kept and missed count immediate teacher successes, separately for individual decisions and complete groups. Each panel contains 128 questions with 32 per domain. These development comparisons allow no work tokens or tools.",
+        "Gains and losses compare to the original compact model. Kept and missed count teacher successes in the first uninstrumented run, separately for individual decisions and complete groups. Each panel contains 128 questions with 32 per domain. These development comparisons allow no work tokens or tools.",
         "",
     ]
     for j, (split, items) in enumerate(panels.items()):

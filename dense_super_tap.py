@@ -50,6 +50,8 @@ class Tape:
                 raise ValueError("Invalid intervention")
         elif delta:
             raise ValueError("Unexpected residual patch")
+        self.observed = [model.embed_tokens, *(model.layers[i] for i in LAYERS)]
+        self.original_hooks = self.registry()
         self.handles = []
         self.seen = set()
         self.indices = []
@@ -59,6 +61,15 @@ class Tape:
             self.handles.append(
                 model.layers[l].register_forward_hook(partial(self.after, l))
             )
+
+    def registry(self):
+        return [
+            (
+                tuple(module._forward_hooks.items()),
+                tuple(module._forward_pre_hooks.items()),
+            )
+            for module in self.observed
+        ]
 
     def start(self, module, args):
         tokens = args[0]
@@ -96,6 +107,8 @@ class Tape:
 
         for h in self.handles:
             h.remove()
+        if self.registry() != self.original_hooks:
+            raise ValueError("Incomplete hook restoration")
         sites = LAYERS if self.delta is None else (self.site,)
         if self.seen != {(site, i) for i in range(len(self.prompts)) for site in sites}:
             raise ValueError("Missing teacher measurements")

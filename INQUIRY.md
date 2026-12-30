@@ -9540,10 +9540,11 @@ The five letter groups solved with both corrections were all new wins against th
 | 1.52 GB | 33 | 103 | 0 | 24 | 0 | 0 |
 | 1.52 GB with earlier truth edit | 34 | 102 | 0 | 25 | 0 | 0 |
 | 1.52 GB with shuffled winners | 32 | 104 | 0 | 23 | 0 | 0 |
+| 1.52 GB with truth and counting edits | 36 | 100 | 0 | 27 | 0 | 0 |
 | 1.38 GB | 8 | 21 | 107 | 7 | 0 | 0 |
 | 1.38 GB with earlier truth edit | 8 | 25 | 103 | 7 | 0 | 0 |
 
-The wider student’s edit fixed four replies and spoiled three. The compact model originally gave 26 listed options with letters and three with names. Its edit increased those counts to 29 and four, fixing two answers and losing two. Both compact files missed 92 of the teacher’s 99 correct answers. [The separate scores](reports/cognition.md#do-the-edited-weights-help-on-whole-puzzles) count invalid replies against the original performance objective. A [controlled test](ACTIVATIONS.md#did-answer-formatting-hide-successful-reasoning) reproduced each unrestricted reply, then required the final answer to be one of the four listed options.
+The wider student’s truth edit fixed four replies and spoiled three. Its truth and counting edits together gained eight and lost five against the original file. That combined edit dropped one net answer with letters and gained four with names. The compact model originally gave 26 listed options with letters and three with names. Its edit increased those counts to 29 and four, fixing two answers and losing two. Both compact files missed 92 of the teacher’s 99 correct answers. [The separate scores](reports/cognition.md#do-the-edited-weights-help-on-whole-puzzles) count invalid replies against the original performance objective. A [controlled test](ACTIVATIONS.md#did-answer-formatting-hide-successful-reasoning) reproduced each unrestricted reply, then required the final answer to be one of the four listed options.
 
 **The compact model got 42 of 136 with its earlier work, or 41 of 136 with the truth edit.** Both files scored 36 when forced to choose immediately. Uniform guessing would average 34. Neither file solved all four variants of any puzzle in either presentation.
 
@@ -9610,7 +9611,7 @@ On the calibration sets the final correction reduced the average size of the sha
 
 The next [intervention on the 120B teacher](ACTIVATIONS.md#which-parts-of-the-120b-teacher-carry-the-joint-decision) measures what happens when the joint response to the clues is removed at four depths. It uses immediate choices. The separate free answer test allows time for deliberation.
 
-For the [120B transfer](ACTIVATIONS.md#can-a-measured-change-inside-the-teacher-teach-a-smaller-model), we compare what the teacher scores with how its scores respond to a change in its internal state. Each candidate edits the same final projection in the 2.325B student. The first run failed its batch validation before saving any usable teacher results. The revised procedure checks the replay and the batching separately. The [search test](ACTIVATIONS.md#does-the-teachers-joint-response-preserve-the-students-searches) will also measure any effect on choosing a source and reading the evidence.
+For the [120B transfer](ACTIVATIONS.md#can-a-measured-change-inside-the-teacher-teach-a-smaller-model), we compare what the teacher scores with how its scores respond to a change in its internal state. Each candidate edits the same final projection in the 2.325B student. The exact teacher replay study failed. On the second attempt, after we fixed the input batch, one answer changed in a group of 16. Two ordinary passes without any instrumentation also disagreed on one answer. A [separate repeated study](ACTIVATIONS.md#how-much-can-the-unchanged-teacher-vary) keeps all disagreements and measures each intervention in both orders. Neither of the failed attempts supplies training data. The [search test](ACTIVATIONS.md#does-the-teachers-joint-response-preserve-the-students-searches) will also measure any effect on choosing a source and reading the evidence.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

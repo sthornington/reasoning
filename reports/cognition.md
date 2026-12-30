@@ -35598,6 +35598,8 @@ Wrong counts finished incorrect answers, including formatting errors. Flip and s
 | wide outcome | Names | 18 | 50 | 0 | 1 | 5 | 0 | 0 | 8 | 0 | 0 | 13 | 50743 |
 | wide shuffle | Letters | 16 | 52 | 0 | 1 | 4 | 0 | 0 | 8 | 0 | 0 | 7 | 50728 |
 | wide shuffle | Names | 16 | 52 | 0 | 1 | 5 | 0 | 0 | 8 | 0 | 0 | 10 | 50742 |
+| wide swap | Letters | 15 | 53 | 0 | 0 | 6 | 0 | 0 | 8 | 0 | 0 | 12 | 50728 |
+| wide swap | Names | 21 | 47 | 0 | 1 | 6 | 0 | 0 | 8 | 0 | 0 | 14 | 50743 |
 | compact plain | Letters | 7 | 61 | 0 | 0 | 1 | 0 | 0 | 8 | 0 | 0 | 0 | 7811 |
 | compact plain | Names | 1 | 67 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 9350 |
 | compact outcome | Letters | 6 | 62 | 0 | 0 | 1 | 0 | 0 | 8 | 0 | 0 | 5 | 8369 |
@@ -35615,6 +35617,8 @@ A listed answer is one of the four options after trimming outside whitespace. In
 | wide outcome | Names | 68 | 18 | 50 | 0 | 0 | 2 | 1 | 15 | 41 |
 | wide shuffle | Letters | 68 | 16 | 52 | 0 | 0 | 1 | 1 | 10 | 33 |
 | wide shuffle | Names | 68 | 16 | 52 | 0 | 0 | 1 | 2 | 13 | 43 |
+| wide swap | Letters | 68 | 15 | 53 | 0 | 0 | 3 | 4 | 9 | 34 |
+| wide swap | Names | 68 | 21 | 47 | 0 | 0 | 5 | 1 | 18 | 38 |
 | compact plain | Letters | 26 | 7 | 19 | 42 | 0 | 0 | 0 | 7 | 36 |
 | compact plain | Names | 3 | 1 | 2 | 65 | 0 | 0 | 0 | 0 | 56 |
 | compact outcome | Letters | 29 | 6 | 23 | 39 | 0 | 0 | 1 | 6 | 37 |
@@ -35627,6 +35631,7 @@ Parameters and bytes include the active adapter. The server reports the sum of m
 | wide plain | 3,244,981,248 | 1,521,970,080 | 3,368.86 | 141.01 | 746.1 |
 | wide outcome | 3,244,992,768 | 1,521,993,440 | 3,368.88 | 141.49 | 746.1 |
 | wide shuffle | 3,244,992,768 | 1,521,993,440 | 3,368.88 | 140.46 | 746.1 |
+| wide swap | 3,245,004,288 | 1,522,016,640 | 3,368.90 | 141.06 | 746.1 |
 | compact plain | 2,324,855,808 | 1,381,653,536 | 3,225.97 | 125.26 | 126.2 |
 | compact outcome | 2,324,861,952 | 1,381,666,144 | 3,225.98 | 108.36 | 118.9 |
 

@@ -13,7 +13,7 @@ from dense_super_tap import LAYERS, D
 from skills_probe import digest
 from width_study import read
 
-ROOT = p.ROOT / "teacher"
+ROOT = p.ROOT / "teacher-repeat"
 IDS = (57445, 14089)
 SEED = 373441
 BATCH = 16
@@ -54,6 +54,7 @@ def config(panels):
         "thinking": False,
         "context": 512,
         "in_process": True,
+        "replications": 2,
     }
 
 
@@ -155,7 +156,7 @@ def measure(engine, prompts, mode, pair, values):
     return scores, values
 
 
-def confirm(scores, split, n):
+def confirm(scores, split, n, *, strict=True):
     if set(scores) != set(conditions(split)):
         raise ValueError("Missing intervention arm")
     for k, v in scores.items():
@@ -167,48 +168,48 @@ def confirm(scores, split, n):
     changes = sum(
         (x >= 0) != (y >= 0) for x, y in zip(scores[OPEN], scores[REPLAY], strict=True)
     )
-    if changes:
+    if changes and strict:
         raise ValueError(
             f"Unmodified replay flipped {changes}/{n} decisions with maximum drift {max(map(abs, drift)):.6f}"
         )
 
 
-def collect(engine, group, split, pair):
+def drift(a, b):
+    if not a or len(a) != len(b):
+        raise ValueError("Missing replay")
+    return sum((x >= 0) != (y >= 0) for x, y in zip(a, b, strict=True))
+
+
+def average(runs, split, n):
+    if len(runs) != 2:
+        raise ValueError("Need two complete comparisons")
+    for run in runs:
+        confirm(run, split, n, strict=False)
+    return {
+        k: [(x + y) * 0.5 for x, y in zip(runs[0][k], runs[1][k], strict=True)]
+        for k in conditions(split)
+    }
+
+
+def collect(engine, group, split, pair, reverse):
     values = None
     out = {}
-    for k in conditions(split):
+    arms = conditions(split)[1:-1]
+    for k in (OPEN, *(arms[::-1] if reverse else arms), REPLAY):
         result, values = measure(engine, group, k, pair, values)
         out[k] = result
-    try:
-        confirm(out, split, len(group))
-    except ValueError:
-        # Repeat both baselines for diagnosis only. Never accept a failed batch.
-        control, _ = measure(engine, group, REPLAY, pair, None)
-        observed, _ = measure(engine, group, OPEN, pair, None)
-        for name, a, b in (
-            ("no hooks", out[REPLAY], control),
-            ("read only", out[OPEN], observed),
-            ("read vs plain", observed, control),
-        ):
-            print(
-                name,
-                "decision changes",
-                sum((x >= 0) != (y >= 0) for x, y in zip(a, b, strict=True)),
-                "max drift",
-                max(abs(x - y) for x, y in zip(a, b, strict=True)),
-                flush=True,
-            )
-        raise
+    confirm(out, split, len(group), strict=False)
     return out, values
 
 
 def checked(cfg, panels, split, file=None):
     data = p.m.load(file or marker(split), cfg)
     rows = data["scores"]
-    confirm(rows, split, len(panels[split]))
+    if rows != average(data["runs"], split, len(panels[split])):
+        raise ValueError("Replicate scores changed")
     path = marker(split).with_suffix(".bin")
     if (
-        path.stat().st_size != len(panels[split]) * len(LAYERS) * D * 4
+        path.stat().st_size != 2 * len(panels[split]) * len(LAYERS) * D * 4
         or checksum(path) != data["states"]
         or not 0 < data["seconds"] < 1e6
         or not data["inputs"]
@@ -231,7 +232,7 @@ def inspect_split(engine, cfg, panels, split):
         return checked(cfg, panels, split)
     pair = checked(cfg, panels, p.FIT)["pair"] if split != p.FIT else None
     inputs = encode(engine.tok, panels[split])
-    scores = {k: [] for k in conditions(split)}
+    repeats = [{k: [] for k in conditions(split)} for _ in range(2)]
     path = target.with_suffix(".bin")
     tmp = path.with_suffix(".partial")
     start = monotonic()
@@ -240,17 +241,29 @@ def inspect_split(engine, cfg, panels, split):
             group = inputs[j : j + BATCH]
             if len(group) != BATCH:
                 raise ValueError("Incomplete teacher batch")
-            batch, values = collect(engine, group, split, pair)
-            for k, bucket in scores.items():
-                bucket.extend(batch[k])
-            if not np.isfinite(values).all():
-                raise ValueError("Bad teacher features")
-            values.tofile(output)
-            print("Teacher", split, j + BATCH, "verified", flush=True)
+            for rep, record in enumerate(repeats):
+                batch, values = collect(engine, group, split, pair, bool(rep))
+                for k, bucket in record.items():
+                    bucket.extend(batch[k])
+                if not np.isfinite(values).all():
+                    raise ValueError("Bad teacher features")
+                values.tofile(output)
+                print(
+                    "Teacher",
+                    split,
+                    j + BATCH,
+                    "repeat",
+                    rep + 1,
+                    "replay changes",
+                    drift(batch[OPEN], batch[REPLAY]),
+                    flush=True,
+                )
+    scores = average(repeats, split, len(inputs))
     tmp.replace(path)
     data = {
         "pair": pair or selection(scores, panels[split]),
         "scores": scores,
+        "runs": repeats,
         "states": checksum(path),
         "inputs": digest(inputs),
         "seconds": monotonic() - start,
@@ -297,7 +310,7 @@ def job():
     from campaign import Work
 
     return Work(
-        "super-residuals",
+        "super-repeat",
         DONE,
         ("./vllm-run", "memory_watch.py", "dense_super.py"),
         (p.marker(p.t.RESET),),
