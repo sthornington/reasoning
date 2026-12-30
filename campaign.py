@@ -610,6 +610,7 @@ def sequence_jobs():
                             import dense_token_choice
                             import dense_trial
                             import dense_turn
+                            import dense_turn_broad
                             import dense_value_probe
                             import dense_value_score
                             import dense_verdict
@@ -926,14 +927,16 @@ def sequence_jobs():
                                     rule_openings = list(dense_opening_rule.jobs())
                                     rotated = [w for w in turns[1:] if w.key.endswith("-rotated")]
                                     yield from rotated
+                                    full_actions = list(dense_turn_broad.jobs())
+                                    yield from full_actions[:4]
+                                    yield full_actions[4]
                                     yield from reversed(rule_openings[:2])
                                     yield from (w for w in turns[1:4] if w not in rotated)
-                                    yield starts[0]
-                                    yield from starts[1:3]
                                     yield dense_rule_deadline.job()
                                     yield from rule_openings[2:]
                                     yield from dense_opening_length.jobs()
-                                    yield from starts[3:]
+                                    yield from starts
+                                    yield from full_actions[5:]
                                     yield from (w for w in turns[4:] if w not in rotated)
                                     yield from small_starts[2:]
                                     yield from broad[1:]

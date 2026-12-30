@@ -45087,7 +45087,25 @@ The reconstructed model reproduced every recorded leading choice and target log 
 | tools | projected | 64 | 0 | 0 | 0 | 0 | -0.000 |
 | tools | removed | 64 | 0 | 0 | 0 | 0 | +0.001 |
 
-The native measurements are pending.
+The native engine independently took the highest scoring token for each prompt in isolation. Every count prompt was repeated. Reloading the unmodified student reproduced its choices. Free generation uses batches and is scored separately.
+
+| Panel | Edit | Cases | Target before | Target after | Changes |
+|---|---|---:|---:|---:|---:|
+| deductions | rotated | 128 | 0 | 128 | 128 |
+| deductions | projected | 128 | 0 | 0 | 22 |
+| deductions | removed | 128 | 0 | 0 | 1 |
+| rules | rotated | 224 | 0 | 224 | 224 |
+| rules | projected | 224 | 0 | 0 | 55 |
+| rules | removed | 224 | 0 | 0 | 0 |
+| middle | rotated | 64 | 0 | 0 | 0 |
+| middle | projected | 64 | 0 | 0 | 0 |
+| middle | removed | 64 | 0 | 0 | 0 |
+| end | rotated | 64 | 0 | 0 | 0 |
+| end | projected | 64 | 0 | 0 | 0 |
+| end | removed | 64 | 0 | 0 | 0 |
+| tools | rotated | 64 | 0 | 0 | 0 |
+| tools | projected | 64 | 0 | 0 | 0 |
+| tools | removed | 64 | 0 | 0 | 0 |
 
 ### Can reversing all four clues rescue an exact count?
 
@@ -45114,6 +45132,12 @@ Each of 56 groups contains two decisions asking for one and two asking for three
 | dual | 0 | 27 | 27 | 0 | 0 |
 | local | 0 | 9 | 9 | 0 | 0 |
 | self | 2 | 4 | 3 | 1 | 1 |
+
+### Did the rotated direction preserve complete actions and games?
+
+The [broader test](ACTIVATIONS.md#does-the-rotated-direction-preserve-complete-tool-use-and-play) evaluates the exported adapters through the original search and reasoning controllers. The earlier next-token checks used fixed histories. Here each file generates its own actions. The two catalogs and question draws have been used before.
+
+The full catalog runs are pending.
 
 ### Can we choose compact attention weights from their effect on the final prediction?
 
