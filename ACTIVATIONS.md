@@ -4515,3 +4515,11 @@ CUDA_VISIBLE_DEVICES='' python3 rule_vote_readout.py
 python3 rule_vote_cross.py
 CUDA_VISIBLE_DEVICES='' python3 rule_vote_physical.py vote-margin vote-reverse vote-mean
 ```
+
+### Which residual updates distinguish equality from the wording of the question?
+
+Start from the unedited Low student at 1.62 GB. Reuse the 24 fictional records with the aggregate failure already known. Record the last position after every attention step and feed-forward step on the previously checked 432 prompts. Require all 432 normalized vectors and vocabulary scores to reproduce the unobserved run. For each prompt decompose the YES minus NO score by differencing consecutive residual states and using the original final normalization denominator on every term. Combine the embedding with the first attention update. Verify reconstruction against the full score. This is a contribution accounting identity, not a causal claim.
+
+For each subject compute the margin on “below” minus that on “less than” at equality. Subtract the average of the corresponding differences just below and just above the threshold. Then subtract the wave result from the earthquake result on the same record. The contrast isolates an excess preference for YES on the earthquake wording at the boundary. Treat the first twelve records as discovery and the last twelve as an internal check. Both groups have already contributed to the aggregate result. Select the largest positive average contribution in each block type and the smallest absolute contribution of that type on discovery, excluding the mixed first term. Freeze all four sites. Also report the largest individual equality contribution before subtracting the controls to detect a different failure mechanism.
+
+At a chosen site, add the difference between the update for “less than” and the update for “below” to the final position of the “below” run. Exchange in both directions, holding the rest of the recipient prefix fixed. Repeat for both subjects and all three values. Measure effects relative to the same prompt without intervention. Require identity swaps to be inert and reproduce the original output after removing the hook. Count rescues and damage on complete sets of decisions. Only the follow-up weight edit can run without donor questions. Require independent examples before claiming transfer.
