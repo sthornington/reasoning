@@ -350,6 +350,8 @@ def behavior(study=anchor, reset=trial.RESET):
             trial.paired,
             trial.spaces,
             trial.math_guard,
+            trial.compact,
+            trial.compact_math,
         ):
             for method in done:
                 for ref in study.CONTROLS[method]:
@@ -396,6 +398,8 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.paired,
                 trial.spaces,
                 trial.math_guard,
+                trial.compact,
+                trial.compact_math,
             ):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
@@ -481,6 +485,8 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.paired: "### Did paired distillation improve autonomous decisions?",
         trial.spaces: "### Which adapter subspaces preserved independent decisions?",
         trial.math_guard: "### Did arithmetic training keep independent searches?",
+        trial.compact: "### Did refitting at 1.38 GB restore searches?",
+        trial.compact_math: "### Did arithmetic protection transfer to the narrower student?",
         trial.mix: "### Did predicted combinations preserve independent decisions?",
         trial.handoff: "### Did the two restoration orders predict independent decisions?",
         trial.local: "### Did local reconstruction restore independent decisions?",
@@ -520,6 +526,8 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.paired,
                 trial.spaces,
                 trial.math_guard,
+                trial.compact,
+                trial.compact_math,
             )
             else ("During" if study in trial.budget.STUDIES else "Shield"),
         ),
@@ -721,6 +729,7 @@ def intact():
     import rule_choice_map_report
     import rule_cold_finish
     import rule_cold_room_report
+    import rule_compact_report
     import rule_conservation
     import rule_exchange_report
     import rule_final_channels
@@ -750,6 +759,7 @@ def intact():
     import rule_switch_gap
     import rule_tool_center_report
     import rule_verdict_audit
+    import rule_verdict_grid
     import rule_verdict_report
     import rule_verdict_search
     import rule_width_mix_report
@@ -855,9 +865,17 @@ def intact():
         + rule_verdict_audit.report()
         + rule_verdict_report.report()
         + rule_verdict_search.report()
+        + rule_verdict_grid.report()
         + rule_math_guard_report.report()
         + behavior(trial.math_guard, trial.math_guard.reset)
         + rule_card_contrast_report.deployment(trial.math_guard)
+        + rule_compact_report.contrasts()
+        + rule_compact_report.exports()
+        + rule_compact_report.deployment()
+        + behavior(trial.compact, trial.compact.reset)
+        + rule_card_contrast_report.deployment(trial.compact)
+        + behavior(trial.compact_math, trial.compact_math.reset)
+        + rule_card_contrast_report.deployment(trial.compact_math)
         + rule_width_mix_report.report()
         + rule_width_repeat.report()
         + behavior(trial.mix, trial.mix.reset)

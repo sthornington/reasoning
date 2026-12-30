@@ -9,6 +9,8 @@ import rule_card_port as port
 import rule_card_pull as pull
 import rule_card_sites as sites
 import rule_choice_files as choice
+import rule_compact as compact
+import rule_compact_math as compact_math
 import rule_group_files as groups
 import rule_group_gate as gates
 import rule_group_slope as slope
@@ -58,6 +60,8 @@ def study(name):
         paired,
         spaces,
         math_guard,
+        compact,
+        compact_math,
     ):
         if name in experiment.ARMS:
             return experiment

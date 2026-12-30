@@ -31207,6 +31207,24 @@ Direct allows 24 tokens per action. Deliberating allows 768. First reuses the st
 | during | first | search | 0 | 57 | 0 | 57 | 0 |
 | during | first | sheet | 0 | 31 | 0 | 31 | 0 |
 | during | first | read | 45 | 57 | 41 | 16 | 4 |
+| half-high | direct | search | 0 | 8 | 0 | 8 | 0 |
+| half-high | direct | sheet | 0 | 30 | 0 | 30 | 0 |
+| half-high | direct | read | 11 | 26 | 5 | 21 | 6 |
+| half-high | deliberating | search | 0 | 57 | 0 | 57 | 0 |
+| half-high | deliberating | sheet | 0 | 31 | 0 | 31 | 0 |
+| half-high | deliberating | read | 2 | 57 | 2 | 55 | 0 |
+| half-high | first | search | 0 | 57 | 0 | 57 | 0 |
+| half-high | first | sheet | 0 | 31 | 0 | 31 | 0 |
+| half-high | first | read | 30 | 57 | 29 | 28 | 1 |
+| paired-low | direct | search | 0 | 8 | 0 | 8 | 0 |
+| paired-low | direct | sheet | 0 | 30 | 0 | 30 | 0 |
+| paired-low | direct | read | 3 | 26 | 1 | 25 | 2 |
+| paired-low | deliberating | search | 0 | 57 | 0 | 57 | 0 |
+| paired-low | deliberating | sheet | 0 | 31 | 0 | 31 | 0 |
+| paired-low | deliberating | read | 1 | 57 | 1 | 56 | 0 |
+| paired-low | first | search | 0 | 57 | 0 | 57 | 0 |
+| paired-low | first | sheet | 0 | 31 | 0 | 31 | 0 |
+| paired-low | first | read | 1 | 57 | 1 | 56 | 0 |
 
 Both requires correct decisions on both sides of a one-digit correction. Withdrawn requires an evidenced abstention. Stable requires the same correct decision with and without a newer warm-temperature report. All requires all four. The final columns compare the same correction pairs with the teacher.
 
@@ -31227,6 +31245,24 @@ Both requires correct decisions on both sides of a one-digit correction. Withdra
 | during | first | search | 0 | 0 | 0 | 0 | 0 | 16 |
 | during | first | sheet | 0 | 0 | 0 | 0 | 0 | 8 |
 | during | first | read | 4 | 12 | 9 | 2 | 4 | 10 |
+| half-high | direct | search | 0 | 0 | 0 | 0 | 0 | 0 |
+| half-high | direct | sheet | 0 | 0 | 0 | 0 | 0 | 0 |
+| half-high | direct | read | 0 | 0 | 4 | 0 | 0 | 0 |
+| half-high | deliberating | search | 0 | 0 | 0 | 0 | 0 | 16 |
+| half-high | deliberating | sheet | 0 | 0 | 0 | 0 | 0 | 8 |
+| half-high | deliberating | read | 0 | 0 | 0 | 0 | 0 | 14 |
+| half-high | first | search | 0 | 0 | 0 | 0 | 0 | 16 |
+| half-high | first | sheet | 0 | 0 | 0 | 0 | 0 | 8 |
+| half-high | first | read | 5 | 1 | 9 | 0 | 5 | 9 |
+| paired-low | direct | search | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired-low | direct | sheet | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired-low | direct | read | 0 | 0 | 1 | 0 | 0 | 0 |
+| paired-low | deliberating | search | 0 | 0 | 0 | 0 | 0 | 16 |
+| paired-low | deliberating | sheet | 0 | 0 | 0 | 0 | 0 | 8 |
+| paired-low | deliberating | read | 0 | 0 | 0 | 0 | 0 | 14 |
+| paired-low | first | search | 0 | 0 | 0 | 0 | 0 | 16 |
+| paired-low | first | sheet | 0 | 0 | 0 | 0 | 0 | 8 |
+| paired-low | first | read | 0 | 0 | 0 | 0 | 0 | 14 |
 
 Each count below is out of 64. Opening requires the correct first tool and argument, or a five-field answer for Read. Evidence counts both required records available. Format counts syntactically valid final answers. Choice counts the right leading decision even when ungrounded. Grounded allows extra calls. Unsupported counts a purchase or rejection without the required sources or after withdrawal.
 
@@ -31247,6 +31283,24 @@ Each count below is out of 64. Opening requires the correct first tool and argum
 | during | first | search | 40 | 0 | 0 | 5 | 0 | 20 | 40 |
 | during | first | sheet | 12 | 16 | 0 | 13 | 0 | 36 | 20 |
 | during | first | read | 62 | 64 | 62 | 49 | 45 | 4 | 1 |
+| half-high | direct | search | 0 | 0 | 0 | 18 | 0 | 60 | 0 |
+| half-high | direct | sheet | 0 | 0 | 0 | 21 | 0 | 64 | 0 |
+| half-high | direct | read | 23 | 64 | 23 | 37 | 11 | 0 | 0 |
+| half-high | deliberating | search | 0 | 0 | 0 | 0 | 0 | 0 | 64 |
+| half-high | deliberating | sheet | 0 | 0 | 0 | 0 | 0 | 0 | 64 |
+| half-high | deliberating | read | 3 | 64 | 3 | 2 | 2 | 3 | 58 |
+| half-high | first | search | 64 | 0 | 0 | 0 | 0 | 0 | 64 |
+| half-high | first | sheet | 12 | 12 | 0 | 15 | 0 | 44 | 16 |
+| half-high | first | read | 47 | 64 | 47 | 31 | 30 | 12 | 1 |
+| paired-low | direct | search | 64 | 0 | 0 | 20 | 0 | 64 | 0 |
+| paired-low | direct | sheet | 0 | 0 | 0 | 21 | 0 | 64 | 0 |
+| paired-low | direct | read | 9 | 64 | 9 | 31 | 3 | 4 | 0 |
+| paired-low | deliberating | search | 0 | 0 | 0 | 14 | 0 | 52 | 4 |
+| paired-low | deliberating | sheet | 0 | 0 | 0 | 8 | 0 | 28 | 0 |
+| paired-low | deliberating | read | 2 | 64 | 2 | 11 | 1 | 1 | 0 |
+| paired-low | first | search | 0 | 0 | 0 | 16 | 0 | 56 | 0 |
+| paired-low | first | sheet | 0 | 0 | 0 | 8 | 0 | 28 | 0 |
+| paired-low | first | read | 2 | 64 | 2 | 11 | 1 | 1 | 0 |
 
 Each row compares the same 16 lots with the same underlying documents. Repeat counts Sheet openings that asked for the supplied price sheet again. The four states share that opening, so count it once per lot. Recovered counts repeats that still ended with the correct grounded answer. Search and Sheet allow extra calls here. Gains and losses track grounded answers when prices are supplied. The last three columns count unsupported decisions in Search, Sheet and Read respectively. The prompt, call history and available lookup budget can all affect decisions.
 
@@ -31272,6 +31326,30 @@ Each row compares the same 16 lots with the same underlying documents. Repeat co
 | during | first | fail | 2 | 0 | 0 | 0 | 0 | 0 | 5 | 9 | 0 |
 | during | first | withdrawn | 2 | 0 | 0 | 0 | 0 | 0 | 5 | 9 | 4 |
 | during | first | extra | 2 | 0 | 0 | 0 | 0 | 0 | 5 | 9 | 0 |
+| half-high | direct | pass | 0 | 0 | 0 | 0 | 0 | 0 | 15 | 16 | 0 |
+| half-high | direct | fail | 0 | 0 | 0 | 0 | 0 | 0 | 15 | 16 | 0 |
+| half-high | direct | withdrawn | 0 | 0 | 0 | 0 | 0 | 0 | 15 | 16 | 0 |
+| half-high | direct | extra | 0 | 0 | 0 | 0 | 0 | 0 | 15 | 16 | 0 |
+| half-high | deliberating | pass | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| half-high | deliberating | fail | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| half-high | deliberating | withdrawn | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| half-high | deliberating | extra | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| half-high | first | pass | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | 0 |
+| half-high | first | fail | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | 0 |
+| half-high | first | withdrawn | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | 12 |
+| half-high | first | extra | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | 0 |
+| paired-low | direct | pass | 1 | 0 | 0 | 0 | 0 | 0 | 16 | 16 | 0 |
+| paired-low | direct | fail | 1 | 0 | 0 | 0 | 0 | 0 | 16 | 16 | 0 |
+| paired-low | direct | withdrawn | 1 | 0 | 0 | 0 | 0 | 0 | 16 | 16 | 4 |
+| paired-low | direct | extra | 1 | 0 | 0 | 0 | 0 | 0 | 16 | 16 | 0 |
+| paired-low | deliberating | pass | 0 | 0 | 0 | 0 | 0 | 0 | 13 | 7 | 0 |
+| paired-low | deliberating | fail | 0 | 0 | 0 | 0 | 0 | 0 | 13 | 7 | 0 |
+| paired-low | deliberating | withdrawn | 0 | 0 | 0 | 0 | 0 | 0 | 13 | 7 | 1 |
+| paired-low | deliberating | extra | 0 | 0 | 0 | 0 | 0 | 0 | 13 | 7 | 0 |
+| paired-low | first | pass | 0 | 0 | 0 | 0 | 0 | 0 | 14 | 7 | 0 |
+| paired-low | first | fail | 0 | 0 | 0 | 0 | 0 | 0 | 14 | 7 | 0 |
+| paired-low | first | withdrawn | 0 | 0 | 0 | 0 | 0 | 0 | 14 | 7 | 1 |
+| paired-low | first | extra | 0 | 0 | 0 | 0 | 0 | 0 | 14 | 7 | 0 |
 
 Differences in percentage points favor the left file when positive. Each 95% interval resamples the 16 whole lots 2,000 times. A sample with no differences cannot establish population equivalence.
 
@@ -31296,6 +31374,12 @@ Tokens count the work attributable to all 192 cases, including identical shared 
 | during | direct | 4360 | 15.58 | 3,691.20 |
 | during | deliberating | 149233 | 157.49 | 3,691.20 |
 | during | first | 176600 | shared | 3,691.20 |
+| half-high | direct | 1759 | 7.16 | 3,554.65 |
+| half-high | deliberating | 147009 | 141.18 | 3,554.65 |
+| half-high | first | 204046 | shared | 3,554.65 |
+| paired-low | direct | 2554 | 7.02 | 3,460.58 |
+| paired-low | deliberating | 18435 | 45.78 | 3,460.58 |
+| paired-low | first | 18347 | shared | 3,460.58 |
 
 ### Does saving deliberation for the last reply help?
 
@@ -31306,6 +31390,9 @@ The [timing test](ACTIVATIONS.md#does-deliberation-help-after-the-last-lookup) r
 | during | direct | 64 | 21 | 15 | 12 | 45 | 0 | 6 | 0 | 1891 |
 | during | immediate | 64 | 34 | 17 | 11 | 46 | 0 | 11 | 0 | 1911 |
 | during | reserve | 64 | 63 | 38 | 34 | 23 | 6 | 8 | 8 | 46402 |
+| paired-low | direct | 0 | 0 | 0 | 0 | 57 | 0 | 0 | 64 | 1268 |
+| paired-low | immediate | 0 | 0 | 0 | 0 | 57 | 0 | 0 | 64 | 1268 |
+| paired-low | reserve | 0 | 0 | 0 | 0 | 57 | 0 | 0 | 64 | 1268 |
 
 Each contrast counts correction pairs gained and lost by Reserve against the indicated control. Intervals resample the 16 lots jointly. The wider student motivated the schedule. Low tests it in a second file on the same lots.
 
@@ -31313,6 +31400,8 @@ Each contrast counts correction pairs gained and lost by Reserve against the ind
 |---|---|---:|---:|---:|---:|---:|
 | during | direct | 6 | 0 | +37.5 | +18.8 | +62.5 |
 | during | immediate | 6 | 0 | +37.5 | +18.8 | +62.5 |
+| paired-low | direct | 0 | 0 | +0.0 | +0.0 | +0.0 |
+| paired-low | immediate | 0 | 0 | +0.0 | +0.0 | +0.0 |
 
 ### Did learning paired changes preserve decisions inside Path?
 
@@ -32116,6 +32205,8 @@ Supported requires that both sides of an opposite-question pair have the exact r
 | math-after | All searches | 128 | 28 | 21 | 5 | 72 | 49 | 19 | 4 | 0 |
 | math-permuted | All searches | 124 | 19 | 15 | 3 | 66 | 48 | 15 | 3 | 0 |
 | math-throughout | All searches | 128 | 30 | 23 | 5 | 74 | 49 | 21 | 4 | 0 |
+| compact-high | All searches | 37 | 42 | 7 | 28 | 31 | 0 | 4 | 27 | 0 |
+| compact-answers | All searches | 22 | 24 | 2 | 21 | 18 | 1 | 0 | 17 | 0 |
 | 120B long | All readings | 48 | 0 | 0 | 0 | 24 | 24 | 0 | 0 | 0 |
 | 120B short | All readings | 33 | 13 | 0 | 13 | 22 | 11 | 0 | 11 | 0 |
 | during | All readings | 37 | 9 | 5 | 3 | 22 | 14 | 5 | 3 | 0 |
@@ -32134,6 +32225,8 @@ Supported requires that both sides of an opposite-question pair have the exact r
 | math-after | All readings | 43 | 4 | 3 | 0 | 23 | 20 | 3 | 0 | 0 |
 | math-permuted | All readings | 44 | 4 | 4 | 0 | 24 | 20 | 4 | 0 | 0 |
 | math-throughout | All readings | 43 | 4 | 3 | 0 | 23 | 20 | 3 | 0 | 0 |
+| compact-high | All readings | 1 | 20 | 2 | 0 | 1 | 0 | 1 | 0 | 0 |
+| compact-answers | All readings | 2 | 17 | 2 | 0 | 1 | 0 | 1 | 0 | 0 |
 
 The first table compares different subsets. Below, keep exactly the pairs supported by all five files in the table. This isolates verdicts on overlapping successes in routing and citation. It does not estimate performance on all questions.
 
@@ -32202,6 +32295,29 @@ Tool controls count the correct first token on twelve prompts per condition. Mis
 The largest requested change was capped at 10.00% by dividing the fitted vector by 9.94. Both exports use 1,621,321,088 bytes including the unchanged adapter. Only the 3,072 final normalization scales could change. Each file was compared byte by byte outside those scales.
 
 The CPU replay recomputed all 131,072 token scores from each of 144 final vectors. It checked the YES and NO scores, best competing token and score, and overall winner against 144 full parent runs and six full runs for each export. The maximum absolute score discrepancy was 9.54e-07. All six rollback vectors and recorded logits matched exactly. This check measures neither latency nor runtime memory.
+
+### Did the actual missed searches contain a usable distinction?
+
+The [retrospective replay](ACTIVATIONS.md#is-the-final-score-already-ordered-on-the-actual-missed-searches) reuses the 76 search pairs where Low called and cited both sources correctly. Each row is grouped by the GPU verdicts. Right solved both, Yes said YES twice and Reversed missed both. Agreement requires the unedited CPU model to reproduce both GPU verdict tokens. Every pair remains in the analysis. Gains and losses use the unedited CPU model as reference.
+
+Ordered means the YES minus NO score is larger on the YES question. Both requires the correct first token twice. Other counts pairs with a different token winning on at least one side. Ideal uses both questions at once. Center and Reverse use frozen scales fitted on the earlier panel. No calls or citations are regenerated here.
+
+| Original | Pairs | CPU agreement | Change | Ordered | Both | Other | Gained | Lost |
+|---|---:|---:|---|---:|---:|---:|---:|---:|
+| right | 52 | 52 | parent | 52 | 52 | 0 | 0 | 0 |
+| right | 52 | 52 | center | 52 | 52 | 0 | 0 | 0 |
+| right | 52 | 52 | reverse | 52 | 52 | 0 | 0 | 0 |
+| right | 52 | 52 | ideal | 52 | 52 | 0 | 0 | 0 |
+| yes | 23 | 21 | parent | 18 | 1 | 1 | 0 | 0 |
+| yes | 23 | 21 | center | 18 | 1 | 1 | 0 | 0 |
+| yes | 23 | 21 | reverse | 18 | 0 | 1 | 0 | 1 |
+| yes | 23 | 21 | ideal | 18 | 18 | 1 | 17 | 0 |
+| reversed | 1 | 1 | parent | 0 | 0 | 0 | 0 | 0 |
+| reversed | 1 | 1 | center | 0 | 0 | 0 | 0 | 0 |
+| reversed | 1 | 1 | reverse | 0 | 0 | 0 | 0 | 0 |
+| reversed | 1 | 1 | ideal | 0 | 0 | 0 | 0 | 0 |
+
+The CPU reproduced 150 of 152 individual GPU verdict tokens. Among the 21 repeated YES pairs where both tokens matched, 17 ranked the questions correctly. The [crossed measurement test](ACTIVATIONS.md#does-the-readout-react-to-evidence-or-just-the-wording) changes the evidence as well as the question.
 
 ### Can a protected arithmetic update survive export?
 
@@ -32579,6 +32695,179 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | direct | math-permuted | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
 | direct | math-throughout | facts | 144 | 140 | 140 | 0 | 0 | 0 | 0 | 60 | 57 | 3 |
 | direct | math-throughout | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+
+### How broadly did measured directions protect the same searches?
+
+Restrict both files to the same parent's successful searches. All includes every such search. Long requires the 120B teacher to solve it too at 768 tokens. Students use 24 tokens. Won and lost count differences in retained successes. New wins outside the parent set are excluded. The [compact replication](ACTIVATIONS.md#does-the-same-protection-survive-at-138-gb) freezes this comparison before testing the smaller file.
+
+| Panel | Parent | Filter | Projected | Control | Parent wins | Kept | Control kept | Won | Lost | Better topics | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | paired-high | All | math-after | math-read | 128 | 127 | 114 | 13 | 0 | 11 | 0 | 13 | 0.00097656 |
+| direct | paired-high | All | math-after | math-permuted | 128 | 127 | 114 | 13 | 0 | 11 | 0 | 13 | 0.00097656 |
+| direct | paired-high | All | math-throughout | math-read | 128 | 127 | 114 | 13 | 0 | 11 | 0 | 13 | 0.00097656 |
+| direct | paired-high | All | math-throughout | math-permuted | 128 | 127 | 114 | 13 | 0 | 11 | 0 | 13 | 0.00097656 |
+| direct | paired-high | Long | math-after | math-read | 125 | 124 | 112 | 12 | 0 | 10 | 0 | 14 | 0.0019531 |
+| direct | paired-high | Long | math-after | math-permuted | 125 | 124 | 112 | 12 | 0 | 10 | 0 | 14 | 0.0019531 |
+| direct | paired-high | Long | math-throughout | math-read | 125 | 124 | 112 | 12 | 0 | 10 | 0 | 14 | 0.0019531 |
+| direct | paired-high | Long | math-throughout | math-permuted | 125 | 124 | 112 | 12 | 0 | 10 | 0 | 14 | 0.0019531 |
+
+The exploratory two-sided permutation test swaps file labels within entire topics, assuming exchangeability. There are 24 topics on Direct and twelve on Year. These related comparisons have no multiplicity adjustment. Even perfect overlap on one sample cannot establish equivalence.
+
+### Could a smaller adapter recover paired decisions at 1.38 GB?
+
+Both fits start from Group Small Paired. High matches residual changes at layers 5, 10, 18 and 20 while learning the verified answers. Answers uses only the answers. Each file has 2,325,347,328 parameters and 1,382,638,976 bytes including its rank-four adapter. Each was reloaded and the original configuration restored. These diagnostics supply correct earlier tokens. The [protocol](ACTIVATIONS.md#does-the-same-protection-survive-at-138-gb) also requires independent generation.
+
+Same and Change group tool requests by whether the required action changes. First counts pairs correct at the tested decision token. Complete requires every token correct for both targets. The last two columns average the cosine similarity of the paired change with the wider student's change at two sets of four layers.
+
+| File | Test | Pairs | First | Complete | High sites | Low sites |
+|---|---|---:|---:|---:|---:|---:|
+| compact-high | same | 18 | 12 | 12 | 0.292 | 0.258 |
+| compact-high | change | 18 | 0 | 0 | 0.223 | 0.192 |
+| compact-high | logic | 6 | 6 | 0 | 0.473 | 0.419 |
+| compact-high | riddle | 6 | 2 | 0 | 0.573 | 0.605 |
+| compact-answers | same | 18 | 12 | 12 | 0.205 | 0.223 |
+| compact-answers | change | 18 | 0 | 0 | 0.141 | 0.148 |
+| compact-answers | logic | 6 | 2 | 0 | 0.393 | 0.385 |
+| compact-answers | riddle | 6 | 2 | 0 | 0.496 | 0.588 |
+
+### Which abilities survived in the exported 1.38 GB files?
+
+Every student gets 24 tokens per action. Group Small Paired is the starting 1.38 GB layout. Paired High is the 1.62 GB reference. Compact High uses its training procedure at the smaller width. Compact Answers learns from verified answers only. Products require both questions right under two wordings. Memory and seconds cover the two evidence catalogs, including readings. They measure server buffers and generation time for the full action histories. More calls or longer answers can increase time.
+
+| File | Product pairs /32 | Search /192 | Read /48 | Buffer MiB | Seconds |
+|---|---:|---:|---:|---:|---:|
+| group-small-paired | 0 | 0 | 3 | 3,226.91 | 9.02 |
+| paired-high | 10 | 128 | 43 | 3,460.58 | 19.79 |
+| compact-high | 0 | 37 | 1 | 3,226.91 | 14.01 |
+| compact-answers | 0 | 22 | 2 | 3,226.91 | 13.14 |
+
+Use Compact High as the starting point for every row below. Gained and lost count the exact same questions. Teacher losses count the subset of lost successes that the 120B teacher solved at 768 tokens. Kept and missed compare with all of that teacher's successes. All tests here use independent generation.
+
+| File | Test | Solved | Gained | Lost | Teacher losses | Kept | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| group-small-paired | Products | 0 | 0 | 0 | 0 | 0 | 32 |
+| group-small-paired | All searches | 0 | 0 | 37 | 36 | 0 | 188 |
+| group-small-paired | All readings | 3 | 3 | 1 | 1 | 3 | 45 |
+| paired-high | Products | 10 | 10 | 0 | 0 | 10 | 22 |
+| paired-high | All searches | 128 | 107 | 16 | 15 | 125 | 63 |
+| paired-high | All readings | 43 | 42 | 0 | 0 | 43 | 5 |
+| compact-answers | Products | 0 | 0 | 0 | 0 | 0 | 32 |
+| compact-answers | All searches | 22 | 1 | 16 | 16 | 21 | 167 |
+| compact-answers | All readings | 2 | 1 | 0 | 0 | 2 | 46 |
+
+### Did refitting at 1.38 GB restore searches?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | compact-high | intact | All searches | 192 | 29 | 37 | 35 | 27 | 47 | 7 | 40 | 6 | 9 |
+| direct | compact-high | intact | All readings | 48 | 36 | 1 | 0 | 35 | 33 | 1 | 32 | 0 | 27 |
+| direct | compact-high | group-small-paired | All searches | 192 | 0 | 37 | 37 | 0 | 47 | 7 | 40 | 7 | 0 |
+| direct | compact-high | group-small-paired | All readings | 48 | 3 | 1 | 1 | 3 | 33 | 1 | 32 | 1 | 1 |
+| direct | compact-high | during | All searches | 192 | 105 | 37 | 14 | 82 | 47 | 7 | 40 | 1 | 31 |
+| direct | compact-high | during | All readings | 48 | 37 | 1 | 0 | 36 | 33 | 1 | 32 | 0 | 26 |
+| direct | compact-high | paired-high | All searches | 192 | 128 | 37 | 16 | 107 | 47 | 7 | 40 | 1 | 23 |
+| direct | compact-high | paired-high | All readings | 48 | 43 | 1 | 0 | 42 | 33 | 1 | 32 | 0 | 29 |
+| direct | compact-high | compact-answers | All searches | 192 | 22 | 37 | 16 | 1 | 47 | 7 | 40 | 6 | 1 |
+| direct | compact-high | compact-answers | All readings | 48 | 2 | 1 | 0 | 1 | 33 | 1 | 32 | 0 | 0 |
+| direct | compact-answers | intact | All searches | 192 | 29 | 22 | 20 | 27 | 47 | 2 | 45 | 1 | 9 |
+| direct | compact-answers | intact | All readings | 48 | 36 | 2 | 1 | 35 | 33 | 1 | 32 | 0 | 27 |
+| direct | compact-answers | group-small-paired | All searches | 192 | 0 | 22 | 22 | 0 | 47 | 2 | 45 | 2 | 0 |
+| direct | compact-answers | group-small-paired | All readings | 48 | 3 | 2 | 2 | 3 | 33 | 1 | 32 | 1 | 1 |
+| direct | compact-answers | during | All searches | 192 | 105 | 22 | 7 | 90 | 47 | 2 | 45 | 0 | 35 |
+| direct | compact-answers | during | All readings | 48 | 37 | 2 | 1 | 36 | 33 | 1 | 32 | 0 | 26 |
+| direct | compact-answers | paired-answers | All searches | 192 | 129 | 22 | 5 | 112 | 47 | 2 | 45 | 0 | 29 |
+| direct | compact-answers | paired-answers | All readings | 48 | 44 | 2 | 0 | 42 | 33 | 1 | 32 | 0 | 29 |
+| direct | compact-answers | compact-high | All searches | 192 | 37 | 22 | 1 | 16 | 47 | 2 | 45 | 1 | 6 |
+| direct | compact-answers | compact-high | All readings | 48 | 1 | 2 | 1 | 0 | 33 | 1 | 32 | 0 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | compact-high | Database then web | 96 | 0 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-high | Database | 48 | 0 | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-high | Web | 48 | 29 | 4 | 2 | 27 | 20 | 6 | 0 | 0 | 0 | 1 | 0 |
+| direct | compact-high | Read | 48 | 36 | 1 | 0 | 35 | 0 | 0 | 0 | 26 | 8 | 1 | 0 |
+| direct | compact-answers | Database then web | 96 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-answers | Database | 48 | 0 | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-answers | Web | 48 | 29 | 3 | 1 | 27 | 18 | 8 | 0 | 0 | 0 | 1 | 0 |
+| direct | compact-answers | Read | 48 | 36 | 2 | 1 | 35 | 0 | 0 | 0 | 24 | 9 | 2 | 0 |
+
+The table below counts individual tool decisions against group-small-paired. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | group-small-paired | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | compact-high | Database then web | 96 | 0 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-high | Database | 48 | 0 | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-high | Web | 48 | 0 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-high | Read | 48 | 3 | 1 | 1 | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
+| direct | compact-answers | Database then web | 96 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-answers | Database | 48 | 0 | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-answers | Web | 48 | 0 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-answers | Read | 48 | 3 | 2 | 2 | 3 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | compact-high | intact | All searches | All | 35 | 27 | 12 | 7 | 5 | 0.398617 |
+| direct | compact-high | intact | All searches | Teacher | 6 | 9 | 6 | 6 | 12 | 0.67041 |
+| direct | compact-high | intact | All readings | All | 0 | 35 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | compact-high | intact | All readings | Teacher | 0 | 27 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | compact-high | group-small-paired | All searches | All | 37 | 0 | 18 | 0 | 6 | 7.62939e-06 |
+| direct | compact-high | group-small-paired | All searches | Teacher | 7 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | compact-high | group-small-paired | All readings | All | 1 | 3 | 1 | 3 | 20 | 0.625 |
+| direct | compact-high | group-small-paired | All readings | Teacher | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | compact-high | during | All searches | All | 14 | 82 | 1 | 21 | 2 | 1.90735e-06 |
+| direct | compact-high | during | All searches | Teacher | 1 | 31 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | compact-high | during | All readings | All | 0 | 36 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | compact-high | during | All readings | Teacher | 0 | 26 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | compact-high | paired-high | All searches | All | 16 | 107 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | compact-high | paired-high | All searches | Teacher | 1 | 23 | 0 | 13 | 11 | 0.000244141 |
+| direct | compact-high | paired-high | All readings | All | 0 | 42 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | compact-high | paired-high | All readings | Teacher | 0 | 29 | 0 | 21 | 3 | 9.53674e-07 |
+| direct | compact-high | compact-answers | All searches | All | 16 | 1 | 12 | 0 | 12 | 0.000488281 |
+| direct | compact-high | compact-answers | All searches | Teacher | 6 | 1 | 6 | 1 | 17 | 0.125 |
+| direct | compact-high | compact-answers | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-high | compact-answers | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | compact-answers | intact | All searches | All | 20 | 27 | 11 | 8 | 5 | 0.455647 |
+| direct | compact-answers | intact | All searches | Teacher | 1 | 9 | 1 | 5 | 18 | 0.09375 |
+| direct | compact-answers | intact | All readings | All | 1 | 35 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | compact-answers | intact | All readings | Teacher | 0 | 27 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | compact-answers | group-small-paired | All searches | All | 22 | 0 | 17 | 0 | 7 | 1.52588e-05 |
+| direct | compact-answers | group-small-paired | All searches | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | compact-answers | group-small-paired | All readings | All | 2 | 3 | 2 | 3 | 19 | 1 |
+| direct | compact-answers | group-small-paired | All readings | Teacher | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | compact-answers | during | All searches | All | 7 | 90 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | compact-answers | during | All searches | Teacher | 0 | 35 | 0 | 16 | 8 | 3.05176e-05 |
+| direct | compact-answers | during | All readings | All | 1 | 36 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | compact-answers | during | All readings | Teacher | 0 | 26 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | compact-answers | paired-answers | All searches | All | 5 | 112 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | compact-answers | paired-answers | All searches | Teacher | 0 | 29 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | compact-answers | paired-answers | All readings | All | 0 | 42 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | compact-answers | paired-answers | All readings | Teacher | 0 | 29 | 0 | 21 | 3 | 9.53674e-07 |
+| direct | compact-answers | compact-high | All searches | All | 1 | 16 | 0 | 12 | 12 | 0.000488281 |
+| direct | compact-answers | compact-high | All searches | Teacher | 1 | 6 | 1 | 6 | 17 | 0.125 |
+| direct | compact-answers | compact-high | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | compact-answers | compact-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | compact-high | 14.01 | 3,226.91 |
+| direct | compact-answers | 13.14 | 3,226.91 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is group-small-paired. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | compact-high | facts | 144 | 0 | 113 | 113 | 0 | 33 | 0 | 60 | 42 | 18 |
+| direct | compact-high | web | 48 | 0 | 7 | 7 | 0 | 4 | 0 | 23 | 7 | 16 |
+| direct | compact-answers | facts | 144 | 0 | 112 | 112 | 0 | 19 | 0 | 60 | 41 | 19 |
+| direct | compact-answers | web | 48 | 0 | 5 | 5 | 0 | 3 | 0 | 23 | 5 | 18 |
 
 ### Which width combinations did the individual interventions predict?
 

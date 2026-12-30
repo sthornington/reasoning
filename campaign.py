@@ -41,6 +41,7 @@ def sequence_jobs():
     import rule_budget_time
     import rule_cold_finish
     import rule_cold_room
+    import rule_compact
     import rule_final_channels
     import rule_handoff
     import rule_joint_trial as trial
@@ -244,6 +245,7 @@ def sequence_jobs():
             paired = rule_anchor_trial.paired
             spaces = rule_anchor_trial.spaces
             math_guard = rule_anchor_trial.math_guard
+            compact_math = rule_anchor_trial.compact_math
             order = (
                 placement.PARENT,
                 *placement.ARMS,
@@ -259,6 +261,8 @@ def sequence_jobs():
                 *paired.ARMS,
                 *spaces.ARMS,
                 *math_guard.ARMS,
+                *rule_compact.ARMS,
+                *compact_math.ARMS,
                 *mix.ARMS,
                 *center.ARMS,
                 *contrast.ARMS[1:],
@@ -267,9 +271,16 @@ def sequence_jobs():
             # Evaluate the equal-cost layouts on unaided tasks before the
             # longer backlog of unrelated repairs and generation controls.
             panel_jobs = list(rule_budget_panel.jobs(order))
-            priority_panels = {
+            replication = (slope, paired, math_guard, rule_compact, compact_math)
+            transfer_panels = {
                 rule_budget_panel.marker(arm)
-                for study in (slope, tradeoff, paired, spaces, math_guard)
+                for study in replication
+                for arm in study.ARMS
+            }
+            transfer_panels.add(rule_budget_panel.marker(rule_compact.PARENT))
+            priority_panels = transfer_panels | {
+                rule_budget_panel.marker(arm)
+                for study in (tradeoff, spaces)
                 for arm in study.ARMS
             }
             refit_comparisons = (paired.PARENT, *paired.ARMS)
@@ -352,24 +363,38 @@ def sequence_jobs():
                                 yield rule_anchor_trial.job(arm, "direct")
                             yield rule_cold_room.job(rule_cold_finish.ARMS[1])
                             yield rule_cold_finish.job(rule_cold_finish.ARMS[1])
-                            for role in rule_cold_room.EARLY[1:]:
-                                yield rule_cold_room.job(role)
-                            yield from rule_letter_roles.jobs()
+                            for module in (rule_compact, compact_math):
+                                yield module.job()
+                                yield from rule_product_alone.jobs(module.ARMS)
+                                for arm in (*module.ARMS, module.reset):
+                                    yield rule_anchor_trial.job(arm, "direct")
+                            # Check the registered arithmetic edits under new evidence
+                            # and on unaided problems before moving to more refits.
+                            for study in replication:
+                                for arm in (*study.ARMS, study.reset):
+                                    yield rule_anchor_trial.job(arm, "year")
+                            yield from (
+                                trial for trial in panel_jobs
+                                if trial.marker in transfer_panels
+                            )
                             yield from (
                                 j for j in arithmetic if j.marker in transfer_markers
                             )
+                            for role in rule_cold_room.EARLY[1:]:
+                                yield rule_cold_room.job(role)
+                            yield from rule_letter_roles.jobs()
                             yield calc.job()
                             yield from rule_product_alone.jobs(calc.ARMS)
                             for arm in (*calc.ARMS, calc.reset):
                                 yield rule_anchor_trial.job(arm, "direct")
                             for role in refit_comparisons:
                                 yield rule_transfer_work.job(role)
-                            for study in (slope, tradeoff, paired, spaces, math_guard):
+                            for study in (tradeoff, spaces):
                                 for arm in (*study.ARMS, study.reset):
                                     yield rule_anchor_trial.job(arm, "year")
                             yield from (
                                 trial for trial in panel_jobs
-                                if trial.marker in priority_panels
+                                if trial.marker in priority_panels - transfer_panels
                             )
                             yield from rule_slot_rules.jobs()
                     for arm in (*sites.ARMS, sites.reset):
@@ -388,7 +413,7 @@ def sequence_jobs():
                         for panel in rule_anchor_trial.live.PANELS:
                             for arm in (*study.ARMS, study.reset):
                                 yield rule_anchor_trial.job(arm, panel)
-                    for study in (pull, sites, slope, calc, tradeoff, paired, spaces, math_guard):
+                    for study in (pull, sites, slope, calc, tradeoff, paired, spaces, math_guard, rule_compact, compact_math):
                         for arm in study.ARMS:
                             if arm not in refit_comparisons:
                                 yield rule_transfer_work.job(arm)
@@ -439,6 +464,8 @@ def sequence_jobs():
                 *paired.ARMS,
                 *spaces.ARMS,
                 *math_guard.ARMS,
+                *rule_compact.ARMS,
+                *compact_math.ARMS,
                 *local_repair.ARMS,
                 *choice.ARMS,
                 *rule_anchor_trial.prefix.ARMS,
@@ -472,6 +499,8 @@ def sequence_jobs():
         *rule_anchor_trial.paired.ARMS,
         *rule_anchor_trial.spaces.ARMS,
         *rule_anchor_trial.math_guard.ARMS,
+        *rule_anchor_trial.compact.ARMS,
+        *rule_anchor_trial.compact_math.ARMS,
         *rule_anchor_trial.stride.ARMS,
         *rule_anchor_trial.trade.ARMS,
     ):

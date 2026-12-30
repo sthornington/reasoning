@@ -377,11 +377,18 @@ def checked(file=None):
 def experiment(gg, engine, parent):
     base = parent["files"][PARENT]
     sites = bands(parent, trade.t.records()["selection"])
+    return fit_layout(
+        gg, engine, base, sites, s.path(PARENT), s.model(PARENT), path, ARMS, METHODS
+    )
+
+
+def fit_layout(gg, engine, base, sites, adapter, packed, output, arms, methods):
+    """Use the same frozen lessons and matched controls for either packed width."""
     train_set, held = schedule(anchor.material(True)[0])
     panels = mix.prepare(engine)
     layers = sorted(sites["high"] + sites["low"])
     wide = trade.m.narrow.rank.original(gg, "cuda", mix.WIDE)
-    prior = factors(gg, s.path(PARENT), base)
+    prior = factors(gg, adapter, base)
     with q.fit.attach(engine, anchor.SITES, wide):
         refs = teach(engine, train_set, layers)
         out = teach(engine, held, layers)
@@ -398,17 +405,17 @@ def experiment(gg, engine, parent):
                 "tests": {k: mix.measure(engine, v) for k, v in panels.items()},
             }
 
-    book = q.m.base.decode(gg, s.model(PARENT), base["model"])
+    book = q.m.base.decode(gg, packed, base["model"])
     files = {}
     with trade.b.f.apply(engine, book, [], sites=[]):
         start = evaluate(prior)
         if start["tests"] != base["tests"]:
             raise ValueError("Packed parent did not replay")
-        for name, method in zip(ARMS, METHODS, strict=True):
+        for name, method in zip(arms, methods, strict=True):
             weights, losses = train(engine, method, prior, train_set, refs, sites)
             expected = evaluate(weights)
             loaded = q.fit.down_lora.export(
-                gg, path(name), weights, layers=anchor.SITES, alpha=8
+                gg, output(name), weights, layers=anchor.SITES, alpha=8
             )
             replay = evaluate(loaded)
             if replay != expected or replay == start:
@@ -418,7 +425,7 @@ def experiment(gg, engine, parent):
                     k: base[k]
                     for k in ("model", "widths", "bytes", "parameters", "adapter")
                 },
-                "sha256": checksum(path(name)),
+                "sha256": checksum(output(name)),
                 "losses": losses,
                 **replay,
             }

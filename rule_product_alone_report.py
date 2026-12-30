@@ -185,6 +185,8 @@ def report():
                 a.d.paired,
                 a.d.spaces,
                 a.d.math_guard,
+                a.d.compact,
+                a.d.compact_math,
             )
             for name, refs in s.CONTROLS.items()
             for ref in refs

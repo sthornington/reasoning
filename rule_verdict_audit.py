@@ -120,7 +120,12 @@ def report():
         *fixed,
         *(
             k
-            for k in (*t.spaces.ARMS, *t.math_guard.ARMS)
+            for k in (
+                *t.spaces.ARMS,
+                *t.math_guard.ARMS,
+                *t.compact.ARMS,
+                *t.compact_math.ARMS,
+            )
             if t.marker(k, DIRECT).is_file()
         ),
     )

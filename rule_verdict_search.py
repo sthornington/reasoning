@@ -244,7 +244,17 @@ def checked(doc):
 def report():
     if not DONE.exists():
         return []
-    rows = checked(read(DONE))
+    doc = read(DONE)
+    rows = checked(doc)
+    raw = read(RAW)
+    scores = doc["scores"]["parent"]
+    matched = [f.winner(s) == q["original"] for s, q in zip(scores, raw, strict=True)]
+    subset = [
+        i
+        for i in range(0, len(raw), 2)
+        if raw[i]["group"] == "yes" and all(matched[i : i + 2])
+    ]
+    ordered = sum(f.margin(scores[i]) > f.margin(scores[i + 1]) for i in subset)
     return [
         "### Did the actual missed searches contain a usable distinction?",
         "",
@@ -255,6 +265,8 @@ def report():
         "| Original | Pairs | CPU agreement | Change | Ordered | Both | Other | Gained | Lost |",
         "|---|---:|---:|---|---:|---:|---:|---:|---:|",
         *(row(*r) for r in rows),
+        "",
+        f"The CPU reproduced {sum(matched)} of {len(raw)} individual GPU verdict tokens. Among the {len(subset)} repeated YES pairs where both tokens matched, {ordered} ranked the questions correctly. The [crossed measurement test](ACTIVATIONS.md#does-the-readout-react-to-evidence-or-just-the-wording) changes the evidence as well as the question.",
         "",
     ]
 

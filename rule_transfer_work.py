@@ -33,6 +33,8 @@ PACKED = (
     *trial.paired.ARMS,
     *trial.spaces.ARMS,
     *trial.math_guard.ARMS,
+    *trial.compact.ARMS,
+    *trial.compact_math.ARMS,
 )
 ARMS = (*SMALL, *FULL, *NARROW, *PACKED, RESET)
 UNEDITED = (CUT, RESET, "bare", trial.NARROW_RESET)
@@ -70,6 +72,8 @@ COMPARE = {
     **trial.paired.CONTROLS,
     **trial.spaces.CONTROLS,
     **trial.math_guard.CONTROLS,
+    **trial.compact.CONTROLS,
+    **trial.compact_math.CONTROLS,
 }
 
 
@@ -115,7 +119,9 @@ def job(arm):
         deps.extend(marker(k) for k in (trial.tradeoff.PARENT, "during"))
     if arm in trial.paired.ARMS:
         deps.extend(marker(k) for k in (trial.paired.PARENT, "during"))
-    for study in (trial.spaces, trial.math_guard):
+    if arm in trial.compact.ARMS:
+        deps.append(marker("during"))
+    for study in (trial.spaces, trial.math_guard, trial.compact_math):
         if arm in study.ARMS:
             deps.extend(marker(k) for k in (study.PARENT, "during"))
     if arm in trial.sites.ARMS:

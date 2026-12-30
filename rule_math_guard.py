@@ -312,7 +312,7 @@ def validate_tools(data):
             raise ValueError("Invalid response counts")
 
 
-def validate(data, base):
+def validate(data, base, *, adapter_file=path, model_file=model):
     if set(data["files"]) != set(ARMS) or data["prefixes"] != 1738:
         raise ValueError("Changed tool basis or arithmetic arms")
     errors = data["basis"]
@@ -334,8 +334,8 @@ def validate(data, base):
                 for key in ("model", "widths", "bytes", "parameters", "adapter")
             )
             or v["sha256"] in digests
-            or v["adapter"] != path(k).stat().st_size
-            or v["bytes"] != model(k).stat().st_size + v["adapter"]
+            or v["adapter"] != adapter_file(k).stat().st_size
+            or v["bytes"] != model_file(k).stat().st_size + v["adapter"]
         ):
             raise ValueError("Duplicate model or different deployment cost")
         digests.add(v["sha256"])
@@ -389,6 +389,11 @@ def checked(file=None):
 
 
 def experiment(engine, gg, base):
+    return fit_layout(engine, gg, base, p.path(PARENT), model(JOINT), path)
+
+
+def fit_layout(engine, gg, base, adapter, packed, output):
+    """Recompute tool directions on this file and fit the same five treatments."""
     lessons, held = material(engine.tok)
     if digest((lessons, held)) != PIN:
         raise ValueError("Arithmetic tokens changed")
@@ -398,11 +403,11 @@ def experiment(engine, gg, base):
     if len(anchor.unique(group)) != 1738:
         raise ValueError("Changed protection sample")
     wide = spaces.rank.original(gg, "cuda", mix.WIDE)
-    prior = p.factors(gg, p.path(PARENT), base)
+    prior = p.factors(gg, adapter, base)
     with fit.attach(engine, anchor.SITES, wide):
         teacher = stage.Training(engine, lessons).teacher
         data = {"wide": arithmetic(engine, held), "files": {}, "prefixes": 1738}
-    book = q.m.base.decode(gg, model(JOINT), base["model"])
+    book = q.m.base.decode(gg, packed, base["model"])
     with p.trade.b.f.apply(engine, book, [], sites=[]):
         with fit.attach(engine, anchor.SITES, prior):
             bases, data["basis"] = anchor.collect(engine, q.pack(engine, group), group)
@@ -438,7 +443,7 @@ def experiment(engine, gg, base):
                     trained_read = weights
             expected = measure(weights)
             loaded = fit.down_lora.export(
-                gg, path(name), weights, layers=anchor.SITES, alpha=8
+                gg, output(name), weights, layers=anchor.SITES, alpha=8
             )
             if (
                 any(
@@ -453,7 +458,7 @@ def experiment(engine, gg, base):
                     key: base[key]
                     for key in ("model", "widths", "bytes", "parameters", "adapter")
                 },
-                "sha256": checksum(path(name)),
+                "sha256": checksum(output(name)),
                 "geometry": measures(prior, loaded, bases, name == JOINT),
                 "losses": losses,
                 **expected,

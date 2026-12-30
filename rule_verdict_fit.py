@@ -81,15 +81,20 @@ def shifts(stats):
 
 
 def fit(path):
-    f = ROOT / "scales.bin"
+    select = capture_rows(path, 48)
+    return fit_response(
+        select, shifts([rec[-4:] for rec in select]), ROOT / "scales.bin"
+    )
+
+
+def fit_response(select, target, f):
+    """Regress score shifts on fixed normalized states without editing the tied head."""
     offset = int(subprocess.check_output([v.HEAD, v.BASE, f, "extract"]))
     old, yes, no = VECTOR.iter_unpack(f.read_bytes())
     contrast = [a - b for a, b in zip(yes, no, strict=True)]
-    select = capture_rows(path, 48)
     features = [
         [a * b for a, b in zip(rec[:-4], contrast, strict=True)] for rec in select
     ]
-    target = shifts([rec[-4:] for rec in select])
     delta, penalty, factor = ridge(features, target)
     if not all(math.isfinite(d) and abs(d) <= 0.10000001 for d in delta):
         raise ValueError("Invalid scale change")

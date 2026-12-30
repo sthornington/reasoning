@@ -2,6 +2,8 @@
 
 Protecting the directions used for tool calls preserved 127 of 128 successful searches while the 1.62 GB student improved from 10 to 15 of 32 multiplication pairs. Shuffling the protected directions preserved 114 searches. The protected edit still lost one search and two multiplication pairs the 120B teacher solved.
 
+[Refitting the 1.38 GB student](INQUIRY.md#what-did-the-138-gb-refit-recover) raised correct searches from zero to 37 of 192. Answers alone recovered 22. The activation-guided file cited the right evidence on both sides of 31 opposite-question pairs but repeated the same verdict on every one.
+
 [See the independent comparison](INQUIRY.md#did-protecting-the-right-directions-preserve-more-searches) and the [test of changing when to deliberate](INQUIRY.md#what-changed-when-the-student-thought-only-after-both-searches).
 
 On a new sensor test, saving deliberation for the decision after two short lookups raised the 3.25B student's correct searches from 15 to 38 of 64. It solved six of 16 correction pairs. The 120B teacher solved all 16. The student spent about 25 times as many tokens as it did on short replies.
@@ -8737,6 +8739,24 @@ Switching the last token's contribution from the input restriction back to High 
 
 Relative to High, the input restriction lost 68 database searches and gained four. The output restriction lost 38 and gained three. The latter also lost 19 of 21 archive searches and 16 readings without gaining any. This is evidence that the two parts contribute differently in this adapter. Flip also damaged reading and multiplication, so the new input directions have no demonstrated exclusive role in search. All four edits leave deployment size unchanged. The next check is whether these effects repeat on different records and under deliberation.
 
+### What did the 1.38 GB refit recover?
+
+**The activation targets helped the smaller student finish individual searches. It still failed every pair that required opposite decisions.** We repeated the same 32 training steps on Group Small Paired, a narrower copy of the same pretrained family. High matched changes in the wider student's residual stream at four fixed layers. Answers learned the same verified replies without that target.
+
+| File | Searches /192 | Kept of teacher's 188 | Readings /48 | Product pairs /32 | Server buffers, MiB | Generation, seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Before refit | 0 | 0 | 3 | 0 | 3,226.91 | 9.02 |
+| Compact Answers | 22 | 21 | 2 | 0 | 3,226.91 | 13.14 |
+| Compact High | 37 | 36 | 1 | 0 | 3,226.91 | 14.01 |
+
+All three deployments contain 2,325,347,328 parameters and use 1,382,638,976 bytes including the 985,440-byte adapter. The server buffers exclude other host memory. Generation time covers both catalogs including readings. More calls mean more generated tokens, so time here measures the whole workload. The students use 24 tokens per reply. The teacher uses 768. Independent multiplication requires both products correct under both wordings.
+
+**The additional size reduction was expensive.** Compared with the [1.62 GB High refit](reports/cognition.md#which-abilities-survived-in-the-exported-138-gb-files), Compact High used 16.5% fewer parameters, 14.7% fewer file bytes and 6.8% less server buffer memory. It kept only 21 of High's 128 successful searches, lost 107 and added 16. It kept one of 43 readings and none of ten multiplication pairs. Catalog generation took 14.01 seconds against 19.79 seconds for High. The models completed different amounts of work.
+
+Against Answers, [Compact High gained 16 searches and lost one](reports/cognition.md#did-refitting-at-138-gb-restore-searches). Twelve of 24 topics improved on balance and twelve tied. But of the 31 pairs with [exact calls and citations](reports/cognition.md#when-the-evidence-is-right-does-the-verdict-change), it said NO twice on 27 and YES twice on four. Answers had 18 such pairs, with one fully right and 17 repeated NO decisions. The models can earn individual successes by finding the evidence and guessing the same verdict on opposite questions.
+
+On [internal checks](reports/cognition.md#could-a-smaller-adapter-recover-paired-decisions-at-138-gb) both refits got all target tokens right on twelve of 18 stable tool pairs and zero of 18 changing pairs. High improved the tested decision token on logic from two of six pairs to six, but neither refit completed the full logic replies. The [arithmetic protection experiment](ACTIVATIONS.md#does-the-same-protection-survive-at-138-gb) starts from Compact High as specified before these results.
+
 ### Did protecting the right directions preserve more searches?
 
 **Yes, in one controlled test.** Training the 1.62 GB student on multiplication changed its tool use. We measured which directions 24 tool prompts activated at 16 layers and removed the part of the arithmetic update pointing along those directions. The protected model retained 127 of 128 successful searches. Shuffling the directions before the same operation retained 114. The unprotected update also retained 114. Changes to the effective weights were matched in size, with a largest reported layer difference of about 0.001% relative to the unprotected input update.
@@ -8752,6 +8772,10 @@ Relative to High, the input restriction lost 68 database searches and gained fou
 | 120B with deliberation | 32 | — | — | 188 | — | — | — | 48 |
 
 Each multiplication pair requires both answers under both wordings, with no earlier digits supplied. The students have 24 tokens per action. The teacher row uses 768. All gains and losses compare the same questions with High. The second loss column counts searches and the next column counts how many of those the teacher solved.
+
+The [comparison by topic](reports/cognition.md#how-broadly-did-measured-directions-protect-the-same-searches) keeps only the 128 searches High originally solved. Against the shuffled control, the protected edit retained 13 extra successes across 11 of 24 topics, with no losses. Thirteen topics tied. Restricting the set further to High's 125 successes shared with the deliberating teacher, the protected edit retained 124 and the shuffled control 112. The advantage spanned ten topics. The two controls use the same arithmetic fit and the two protection schedules start from the same model. They are related comparisons.
+
+The [1.38 GB replication](ACTIVATIONS.md#does-the-same-protection-survive-at-138-gb) keeps the training examples, layer choices and projection rule fixed. It estimates a new basis at each narrowed layer and measures independent action histories.
 
 The [prediction about preserving searches](ACTIVATIONS.md#can-a-protected-arithmetic-update-keep-the-recovered-searches) held. The primary combined test failed. Projecting after every training step improved the multiplication total but lost three pairs that High and the teacher both solved. Even projecting at the end missed 63 of the teacher's 188 successful searches. That edit preserved all 43 of High's successful readings. Its only lost search was one that the teacher missed at 24 tokens and solved at 768.
 
@@ -8776,7 +8800,18 @@ The [weight experiment](ACTIVATIONS.md#can-a-protected-arithmetic-update-keep-th
 
 **The first test had no missed verdicts to recover.** On six held topics the original Low file got both first tokens right on every opposite-question pair. This held for two histories and two wordings. Both directions of the edit tied the original. This differs from the independent searches where Low repeated YES on 23 pairs with correct evidence.
 
-The [readout replay](reports/cognition.md#can-editing-the-last-normalization-weights-recover-a-lost-distinction) reproduced the physical model's winning token in every verification case. Each export with its adapter used 1,621,321,088 bytes. We are [replaying the 76 supported pairs](ACTIVATIONS.md#is-the-final-score-already-ordered-on-the-actual-missed-searches) with the student's own lookup histories. The edits are frozen. No fitting uses these evaluation pairs.
+The [readout replay](reports/cognition.md#can-editing-the-last-normalization-weights-recover-a-lost-distinction) reproduced the physical model's winning token in every verification case. Each export with its adapter used 1,621,321,088 bytes. We froze both edits before [replaying the 76 supported pairs](ACTIVATIONS.md#is-the-final-score-already-ordered-on-the-actual-missed-searches) with the student's own lookup histories.
+
+**Centering scores on a single question recovered no additional pairs.** The [retrospective test](reports/cognition.md#did-the-actual-missed-searches-contain-a-usable-distinction) reproduced 150 of 152 GPU verdict tokens on CPU. On the 23 pairs where the GPU gave YES twice, the CPU repeated those votes 21 times. It still ranked the true YES question higher on 17 of those 21. One further pair already had both answers right on CPU. We kept all cases in the analysis.
+
+| Method | Both first tokens correct /76 | Gained from CPU | Lost from CPU |
+|---|---:|---:|---:|
+| CPU original | 53 | 0 | 0 |
+| Edited scales | 53 | 0 | 0 |
+| Opposite change | 52 | 0 | 1 |
+| Center each pair with both questions available | 70 | 17 | 0 |
+
+The last method requires both questions simultaneously. It can also exploit wording preferences if one phrasing happens to align with the right answer. The [next test](ACTIVATIONS.md#does-the-readout-react-to-evidence-or-just-the-wording) changes one digit of the evidence and reverses the inequality separately. It asks whether the model actually uses that digit.
 
 ### What changed when the student thought only after both searches?
 
@@ -8788,7 +8823,11 @@ The [readout replay](reports/cognition.md#can-editing-the-last-normalization-wei
 | Work instruction, immediate reply | 34 | 17 | 11 | 0 | 11 | 1,911 |
 | Work instruction, up to 768 with space to finish | 63 | 38 | 34 | 6 | 8 | 46,402 |
 
-The longer reply got all 16 original pass cases right but just six of the 16 opposite cases. It made eight unsupported decisions, all after withdrawal. It still missed 23 searches the teacher solved. Reserving time changed the amount of work and the reply schedule. It saved no model bytes. The [transfer test](ACTIVATIONS.md#does-deliberation-help-after-the-last-lookup) applies this schedule to Low's own searches.
+The longer reply got all 16 original pass cases right but just six of the 16 opposite cases. It made eight unsupported decisions, all after withdrawal. It still missed 23 searches the teacher solved. Reserving time changed the amount of work and the reply schedule. It saved no model bytes. The [transfer test](ACTIVATIONS.md#does-deliberation-help-after-the-last-lookup) applied this schedule to Low's own searches.
+
+**Low never reached the decision that this policy changes.** On 64 direct searches the 1.62 GB file asked for the correct price sheet every time, then made a decision without requesting the bulletin. All 64 decisions lacked evidence. There were only 16 distinct first and second requests because the four possible bulletin states were still hidden. No last-reply intervention ran, so the identical scores represent a failed search pipeline and leave its effect on Low's final answer unknown.
+
+With both records supplied and space reserved for the first answer, Low solved one of 64 and no correction pairs. Half High solved 30 and five pairs. Half High also made the correct first request on all 64 reserve searches but timed out on each second turn. The [case breakdown](reports/cognition.md#can-a-smaller-model-find-and-use-a-corrected-test-result) separates acquiring evidence from using it.
 
 ### Could the wider student use a corrected sensor test?
 

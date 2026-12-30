@@ -141,6 +141,8 @@ def outcomes():
                 *t.paired.ARMS,
                 *t.spaces.ARMS,
                 *t.math_guard.ARMS,
+                *t.compact.ARMS,
+                *t.compact_math.ARMS,
             )
             if t.marker(n, panel).is_file()
         ]
