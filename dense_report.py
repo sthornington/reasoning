@@ -7,6 +7,7 @@ import dense_alias_retry as retry
 import dense_atoms_report as atoms
 import dense_count_report as count
 import dense_deduction_report as deduction
+import dense_five_report as five
 import dense_flow_fit as flow_fit
 import dense_flow_transfer as transfer
 import dense_holdout as holdout
@@ -20,6 +21,7 @@ import dense_signal as signal
 import dense_stage_report as stage
 import dense_trial as t
 import dense_verdict_report as verdict
+import dense_whole_report as whole
 import rule_anchor_report as a
 import rule_transfer_work as work
 from followups import row
@@ -387,4 +389,6 @@ def report():
         *alias.report(),
         *alias.narrow(),
         *retry.report(),
+        *whole.report(),
+        *five.report(),
     ]

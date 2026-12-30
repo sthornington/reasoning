@@ -448,6 +448,9 @@ def sequence_jobs():
                             import dense_count_trial
                             import dense_decision_files
                             import dense_deduction
+                            import dense_five
+                            import dense_five_fit
+                            import dense_five_trial
                             import dense_flow
                             import dense_holdout
                             import dense_map
@@ -463,6 +466,7 @@ def sequence_jobs():
                             import dense_stage
                             import dense_trial
                             import dense_verdict
+                            import dense_whole
 
                             yield Work("intact-codes-inputs", dense_repack.FIT, ("./torch-run", "dense_repack.py", "prepare"), (dense_repack.SOURCE,))
                             yield Work("intact-codes-pack", dense_repack.DONE, ("./torch-run", "dense_repack.py", "pack"), (dense_repack.SOURCE,))
@@ -503,9 +507,17 @@ def sequence_jobs():
                             yield from dense_count_trial.jobs("puzzles")
                             yield from dense_count_tools.jobs("tools")
                             yield from dense_alias_direct.jobs()
+                            yield dense_five.job()
+                            yield dense_five_fit.job()
                             yield from dense_alias_trial.jobs()
                             yield from dense_narrow_trial.jobs()
+                            yield from dense_five_trial.jobs()
+                            whole_jobs = tuple(dense_whole.jobs())
+                            yield from whole_jobs[:1]
+                            yield from whole_jobs[4:6]
                             yield dense_alias_retry.job()
+                            yield from whole_jobs[1:4]
+                            yield from whole_jobs[6:]
                             yield from dense_flow.follow()
                             yield from dense_path_metrics.jobs()
                             yield from dense_count_tools.jobs("reserve")

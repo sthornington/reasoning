@@ -2,7 +2,7 @@
 
 On two fresh draws the 1.52 GB student with corrected weights kept 51 of the teacher’s 80 unaided wins. Uniform compression and its 1.86 GB parent each preserved 47 of the teacher’s wins. The correction beat two controls on each draw, but lost ground on evidence and games. In a separate 21-step puzzle test the student solved 22 of 24 letter groups after a 23 KB edit and a counting adjustment. It still missed two groups the teacher solved.
 
-[What happens when we repair the count?](INQUIRY.md#what-happens-when-we-repair-the-count) · [What did the student learn from final answers?](INQUIRY.md#what-did-the-student-learn-from-final-answers) · [How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
+[Do names change the result?](INQUIRY.md#can-the-same-puzzle-change-when-we-rename-the-options) · [What happens when we repair the count?](INQUIRY.md#what-happens-when-we-repair-the-count) · [What did the student learn from final answers?](INQUIRY.md#what-did-the-student-learn-from-final-answers) · [How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
 
 The 120B teacher completed one of 64 searches with a short reply allowance. With deliberation it completed all 64 and all 64 readings. On the same simulated tasks the compressed student completed 49 searches and 58 readings with short replies. The eight layers selected for verdict accuracy improved readings to 61 but reduced searches to 47.
 
@@ -9446,6 +9446,23 @@ The weight edit kept all 11 earlier successes and added eight on the letter pane
 On [144 different counting prompts](reports/cognition.md#does-removing-the-order-effect-improve-counting) the entire net gain of three for the weight edit came from counting NO. The fixed adjustment gained 16 and lost two. That comparison rules out a claim that this particular weight edit was necessary to get the improvement.
 
 **The two logic edits together still lost searches.** [Repacking the tool adapter](reports/cognition.md#can-the-logic-edits-coexist-with-a-search-adapter) with zero-filled columns changed its score from 139 to 142 of 192. Against this matched layout, adding the truth edit gained two searches and lost four. Readings improved from 42 to 43 of 48. Adding the layer-22 change left the same cases solved in both categories. Reloading the original tool adapter reproduced the earlier actions exactly. The count bonus is a controller adjustment with no effect outside count prompts.
+
+### Can the same puzzle change when we rename the options?
+
+**The 120B teacher got all 99 answers it finished right. It ran out of time on 37 others.** We took 17 structures absent from the earlier deduction and truth panels, asked four related questions per structure, and presented each question with both letters and names. The number and order of claims, position of the correct choice and required total stayed fixed across the two presentations. The final instruction asked for a letter or a name as appropriate.
+
+| One reply per puzzle | Right /68 | Finished wrong | Unfinished | Changing pairs /17 | Stable pairs /17 | Whole groups /17 |
+|---|---:|---:|---:|---:|---:|---:|
+| Teacher with letters | 43 | 0 | 25 | 11 | 8 | 8 |
+| Teacher with names | 56 | 0 | 12 | 12 | 12 | 8 |
+| Unedited 3.25B with letters | 16 | 52 | 0 | 1 | 4 | 0 |
+| Unedited 3.25B with names | 17 | 51 | 0 | 1 | 6 | 0 |
+
+The teacher finished 38 questions in both forms. It finished another 18 with names only, five with letters only and seven in neither form. Names helped it finish more often on eight structures, hurt on three and tied on six. Only six complete groups were common to both sets of eight. The different completion rates occurred despite nearly equal total generation lengths of 44,377 tokens for letters and 44,328 for names. Each timeout counts against performance at the original budget.
+
+[The direct comparison](reports/cognition.md#do-the-edited-weights-help-on-whole-puzzles) allows 768 tokens per reply. The teacher chooses when to end its reasoning. The unedited student reached the 741-token work limit on all 136 prompts. Its answer policy then closed that section with three tokens and allowed up to 24 for the final answer. Every answer was a legal choice. Its 33 correct answers are close to the 34 expected from uniform guessing across four options. When a changed clue required a different answer, the student kept the same choice on eight of 17 letter pairs and twelve of 17 named pairs.
+
+The [presentation comparison](reports/cognition.md#what-changes-when-letters-become-names) tracks which groups each model kept, including two teacher wins unique to each presentation. A separate [longer-budget check](ACTIVATIONS.md#can-additional-time-resolve-the-teachers-unfinished-replies) will retry the 37 unfinished prompts without changing these results.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

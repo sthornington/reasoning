@@ -35464,6 +35464,54 @@ The zero control changed some original actions.
 | swap | 140 | 2 | 4 | 52 | 43 | 1 | 0 | 5 | 20.4 | 3,371.67 |
 | reopen | 139 | 1 | 4 | 53 | 42 | 0 | 0 | 6 | 20.3 | 3,370.27 |
 
+### What changes when letters become names?
+
+The [frozen comparison](ACTIVATIONS.md#do-names-change-reasoning-when-the-puzzle-is-held-fixed) uses 17 previously unseen structures, each with four questions in two vocabularies. All four answers must be right for a group win. Teacher and student answer directly with 768 tokens. The teacher stops its own deliberation. The student reserves room for its answer. We use exact answers after dropping outside whitespace.
+
+All further rows use 21 restricted decisions per puzzle. Plain uses the unedited student. Outcome adds the truth edit learned from the teacher’s winning options. Swap adds the layer-22 count edit to outcome. Bonus adds the count bias to outcome. Count applies only that bias to plain. Thresholds uses the YES and count biases on plain. Reopen checks a fresh unedited replay.
+
+Fixed assigns four letters by option position. The two versions become identical and are evaluated once. Compare fixed with groups the teacher solved in both original versions. Only those groups qualify for the fixed Kept and Missed columns. Added splits extra groups by whether the teacher finished every reply in the group. The fixed row requires the teacher to finish both forms. Wrong counts finished direct answers that missed the key, including invalid formats. Unfinished counts direct replies without a stopping signal. Verified requires every intermediate judgment, count and choice. Counts are scored against the model's own decisions.
+
+| File | Form | Right /68 | Groups /17 | Verified | Kept | Missed | Added finished | Added unfinished | Wrong | Unfinished | Truth /1088 | Counts /272 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | Letters | 43 | 8 | — | 8 | 0 | 0 | 0 | 0 | 25 | — | — |
+| teacher | Names | 56 | 8 | — | 8 | 0 | 0 | 0 | 0 | 12 | — | — |
+| student | Letters | 16 | 0 | — | 0 | 8 | 0 | 0 | 52 | 0 | — | — |
+| student | Names | 17 | 0 | — | 0 | 8 | 0 | 0 | 51 | 0 | — | — |
+
+Agreement requires a legal answer in both versions, in the same option position, even if wrong. Both requires all eight answers in the group to be correct. The two rightmost columns count groups solved in just one form. The fixed controller is excluded from agreement.
+
+| File | Agree /68 | Groups agree /17 | Both /17 | Teacher both missed | Letters only | Names only |
+|---|---:|---:|---:|---:|---:|---:|
+| teacher | 38 | 6 | 6 | 0 | 2 | 2 |
+| student | 52 | 7 | 0 | 6 | 0 | 0 |
+
+Direct times include batched generation and exclude model startup. Controller times include three launches, model loading and internal replay checks. The controller reuses identical prompts across all three forms. Unique queries and input tokens exclude replay checks. These different workloads do not estimate standalone latency.
+
+| File | Questions | Decisions | Queries | Input tokens | Direct output tokens | Seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| teacher | 136 | 136 | 136 | — | 88705 | 808.25 |
+| student | 136 | 136 | 136 | — | 101469 | 141.01 |
+
+### Do the edited weights help on whole puzzles?
+
+In this [independent test](ACTIVATIONS.md#can-the-edited-student-solve-the-whole-puzzle-without-the-controller) each model generates one reply per original prompt. The limit is 768 tokens. The students reserve answer space. No controller splits the input or supplies proposed answers. Plain is the unedited file. Outcome uses the fitted truth weights. Shuffle uses the same objective with permuted winners. Swap adds the layer-22 change. Reopen checks every response, length and termination state against plain.
+
+Wrong counts finished incorrect answers, including formatting errors. Flip and stable require both answers under the corresponding rule. A group requires all four. Kept and missed use the teacher’s group wins in that presentation. Gained and lost compare with the plain file at that width. Changed counts individual answers that differ from plain. Two unfinished answers both count as empty.
+
+| File | Form | Right /68 | Wrong | Unfinished | Flip /17 | Stable /17 | Groups /17 | Kept | Missed | Gained | Lost | Changed | Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | Letters | 43 | 0 | 25 | 11 | 8 | 8 | 8 | 0 | 0 | 0 | 0 | 44377 |
+| 120B | Names | 56 | 0 | 12 | 12 | 12 | 8 | 8 | 0 | 0 | 0 | 0 | 44328 |
+| wide plain | Letters | 16 | 52 | 0 | 1 | 4 | 0 | 0 | 8 | 0 | 0 | 0 | 50728 |
+| wide plain | Names | 17 | 51 | 0 | 1 | 6 | 0 | 0 | 8 | 0 | 0 | 0 | 50741 |
+
+Parameters and bytes include the active adapter. The server reports the sum of model, compute, cache and adapter buffers. Elapsed time covers batched generation across both presentations. These figures exclude startup and do not estimate single-request latency.
+
+| File | Parameters | Bytes | Buffers MiB | Seconds /136 | Mean output tokens |
+|---|---:|---:|---:|---:|---:|
+| wide plain | 3,244,981,248 | 1,521,970,080 | 3,368.86 | 141.01 | 746.1 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
