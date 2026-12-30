@@ -3,7 +3,9 @@
 import math
 from itertools import pairwise, permutations
 
+import dense_history_report as history
 import dense_offset_trial as t
+import dense_offset_year as season
 import dense_scale_pairs as pairs
 from followups import row
 from width_study import read
@@ -260,6 +262,64 @@ def entries(k, mode, panel):
             yield arm, path, hits
 
 
+def changes(before, after):
+    if before.keys() != after.keys():
+        raise ValueError("Mismatched decision pairs")
+    original = {key for key, z in before.items() if z == "both"}
+    now = {key for key, z in after.items() if z == "both"}
+    new = now - original
+    return (
+        len(now & original),
+        len(original - now),
+        len(new),
+        sum(key[0].endswith(" A") for key in new),
+        sum(key[0].endswith(" B") for key in new),
+        sum(before[key] == "no" for key in new),
+        sum(before[key] == "yes" for key in new),
+    )
+
+
+def transitions(trace, refs):
+    rows, overlap = [], []
+    for arm in cut.ARMS:
+        for task, gold in refs.items():
+            recovered = []
+            for k in m.f.CUTS:
+                if (k, arm) not in trace:
+                    continue
+                start = trace[k, cut.source(arm)][task]
+                end = trace[k, arm][task]
+                rows.append(row(k, arm, task, *changes(start, end)))
+                recovered.append(
+                    {key for key in gold if end[key] == "both" and start[key] != "both"}
+                )
+            if len(recovered) == 2:
+                a, b = recovered
+                overlap.append(row(arm, task, len(a), len(b), len(a & b), len(a | b)))
+    return [
+        "### Which opposite decisions changed after the swap?",
+        "",
+        "Each pair needs the required actions, citations and both correct verdicts. Kept, Lost and New compare with Conditional scales on the same layout, except that Reverse starts from Local scales. A and B split new successes by draw. The final columns count new successes where both original searches or readings already had valid evidence and citations but the model gave the same verdict twice.",
+        "",
+        "| Layout | Swap | Task | Kept | Lost | New | A | B | Both no before | Both yes before |",
+        "|---|---|---|" + "---:|" * 7,
+        *rows,
+        "",
+        *(
+            [
+                "Among the new successes the teacher also solved, how many did both layouts gain?",
+                "",
+                "| Swap | Task | Conditional | Local | Shared | Union |",
+                "|---|---|" + "---:|" * 4,
+                *overlap,
+                "",
+            ]
+            if overlap
+            else []
+        ),
+    ]
+
+
 def deployment(mode, teachers):
     active = [k for k in m.f.CUTS if t.study.marker(k, cut.CHOSEN, mode).exists()]
     if not active:
@@ -273,11 +333,13 @@ def deployment(mode, teachers):
         skills = tuple(pairs.TESTS)
     else:
         skills = ("unaided", *h.UNAIDED, "evidence", "games")
-    rows, costs = [], []
+    rows, costs, trace = [], [], {}
     for k in active:
         data = list(entries(k, mode, panel))
         refs = [x for _, _, x in data[:2]]
         for arm, path, scores in data:
+            if tool and arm in (*m.f.CUTS, *cut.ARMS):
+                trace[k, arm] = pairs.reconcile(path, catalog, paired, scores)
             for task in skills:
                 sets = [s[task] for s in (gold, scores, *refs)]
                 rows.append(row(k, arm, task, *matched(*sets)))
@@ -315,6 +377,126 @@ def deployment(mode, teachers):
         "|---|---|---:|---:|",
         *costs,
         "",
+        *(
+            transitions(trace, {s: pairs.paired(paired[s], gold[s]) for s in skills})
+            if tool
+            else []
+        ),
+    ]
+
+
+def common(scores, task):
+    hits = scores["Both " + task]
+    if hits != scores["Familiar " + task] & scores["Reworded " + task]:
+        raise ValueError("Inconsistent cross-wording successes")
+    return hits
+
+
+def year_report():
+    y = season.y
+    if not any(season.marker(k, season.START).exists() for k in m.f.CUTS):
+        return []
+    wide = y.t.checked(y.PARENT, y.MODE)
+    raw = y.season.checked("teacher")[0]["teacher"]
+    teacher = {key: s for key, (_, s) in y.t.search.year.other.categories(raw).items()}
+    rows, costs, overlap, comparisons = [], [], [], []
+    hits = {}
+    for arm in season.ORDER:
+        for k in m.f.CUTS:
+            file = season.marker(k, arm)
+            if not file.exists():
+                continue
+            scores = season.checked(season.key(k, arm), season.MODE)
+            hits[k, arm] = scores
+            for task in y.TASKS:
+                gold, before, now = (
+                    common(d, task) for d in (teacher, hits[k, season.START], scores)
+                )
+                rows.append(
+                    row(
+                        k,
+                        arm,
+                        task,
+                        len(scores["Familiar " + task]),
+                        len(scores["Reworded " + task]),
+                        len(now),
+                        len(common(wide, task)),
+                        len(gold),
+                        len(gold & now),
+                        len(gold - now),
+                        len(now - gold),
+                        len(gold & (now - before)),
+                        len(gold & (before - now)),
+                    )
+                )
+            if arm in (cut.WEAK, cut.CYCLE):
+                for task in y.TASKS:
+                    chosen = common(hits[k, cut.CHOSEN], task)
+                    control, gold = common(scores, task), common(teacher, task)
+                    comparisons.append(
+                        row(
+                            k,
+                            arm,
+                            task,
+                            len(chosen - control),
+                            len(control - chosen),
+                            len(gold & (chosen - control)),
+                            len(gold & (control - chosen)),
+                        )
+                    )
+            info = read(file)["data"]
+            seconds = sum(info[j]["seconds"] for j in ("first", "second"))
+            costs.append(
+                row(k, arm, f"{sum(info['buffers'].values()):,.2f}", f"{seconds:.2f}")
+            )
+        if all((k, arm) in hits for k in m.f.CUTS):
+            task = "Paired search"
+            a, b = (common(hits[k, arm], task) for k in m.f.CUTS)
+            gold = common(teacher, task)
+            overlap.append(
+                row(arm, len(a), len(b), len(a & b), len(a | b), len(a & b & gold))
+            )
+    return [
+        "### Does the layer swap transfer to another year?",
+        "",
+        "The [separate year](ACTIVATIONS.md#does-the-layer-25-transfer-survive-different-records-and-wording) has different records and was used in earlier studies. Each model including the teacher gets 24 tokens per action. Each wording tests 120 searches, 60 opposite search pairs and 24 readings. The starting file uses Conditional scales on each layout. Reopen requires exact replay.",
+        "",
+        "Both requires success in both wordings. Wider and Teacher show reference counts under the same rule. Kept, Missed and Extra compare to the teacher. Gained and Lost count teacher successes gained or lost against Start.",
+        "",
+        "| Layout | Swap | Test | Familiar | Reworded | Both | Wider | Teacher | Kept | Missed | Extra | Gained | Lost |",
+        "|---|---|---|" + "---:|" * 10,
+        *rows,
+        "",
+        *(
+            [
+                "The overlap counts complete search pairs solved under both wordings by both layouts. Teacher shared also requires the teacher to solve the pair.",
+                "",
+                "| Swap | Conditional | Local | Shared | Union | Teacher shared |",
+                "|---|" + "---:|" * 5,
+                *overlap,
+                "",
+            ]
+            if overlap
+            else []
+        ),
+        *(
+            [
+                "These comparisons count cases solved in both wordings by just one of the chosen swap and its control. The last two columns restrict these differences to cases the teacher solved.",
+                "",
+                "| Layout | Control | Task | Chosen only | Control only | Teacher and chosen only | Teacher and control only |",
+                "|---|---|---|" + "---:|" * 4,
+                *comparisons,
+                "",
+            ]
+            if comparisons
+            else []
+        ),
+        "Seconds sum generation time for both wordings.",
+        "",
+        "| Layout | Swap | MiB | Seconds |",
+        "|---|---|---:|---:|",
+        *costs,
+        "",
     ]
 
 
@@ -328,4 +510,6 @@ def report(teachers):
         *ceilings(data, held),
         *deployment(v.TOOLS, teachers),
         *deployment(v.THINK, teachers),
+        *history.report(teachers),
+        *year_report(),
     ]

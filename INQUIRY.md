@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-At 1.258 GB, the Local selection of weights kept 14 or 16 of the teacher's 80 reasoning wins, depending on which scales we applied. Conditional kept eight with either set. With their own scales, Conditional and Local solved 56 and 46 of 192 individual searches but no complete opposite-question pairs. The teacher solved 93 of 96 pairs.
+At 1.258 GB, the Local selection of weights kept 14 or 16 of the teacher's 80 reasoning wins, depending on which scales we applied. Conditional kept eight with either set. With their own scales, Conditional and Local solved 56 and 46 of 192 individual searches but no complete opposite-question pairs. The teacher solved 93 of 96 pairs. A [layer 25 change](INQUIRY.md#did-the-change-help-when-the-model-had-to-search) recovered ten pairs on Conditional and eight on Local. On a different year it recovered none of the 14 pairs the teacher solved in both wordings.
 
 Removing 613 million stored base weights shrank the deployment from 1.523 to 1.273 GB. In both versions of the smaller model, switching off one harmful repair raised successful searches from zero to 22 and 27 out of 192. The wider student solved 136 and the 120B teacher solved 188. We can reproduce part of the failure and reverse it, but most of the gap remains.
 
@@ -10216,7 +10216,7 @@ For 17 pairs, both files found and cited the required evidence on both questions
 
 Changing the groups while keeping the scales fixed produced fewer such reversals among the pairs with correct retrieval. The [eligible cases](reports/cognition.md#which-change-flipped-the-verdict-after-correct-retrieval) differed between comparisons. Just four pairs qualified in all four files, all from the second draw. On those four the repeated verdict followed the source of the scales every time. This small subset suggests a way to study answer bias. It cannot establish which weights support reasoning in general.
 
-When the evidence was supplied directly in the reading control, Local with Conditional scales solved eight complete pairs out of 24. Switching to its own scales lost all eight. Across all four combinations, none solved a complete pair on the autonomous search test. The students had 24 tokens per tool action and the teacher had up to 768. A [planned layer test](ACTIVATIONS.md#where-does-the-transferred-preference-for-one-answer-enter-the-calculation) supplies the correct history on every case.
+When the evidence was supplied directly in the reading control, Local with Conditional scales solved eight complete pairs out of 24. Switching to its own scales lost all eight. Across all four combinations, none solved a complete pair on the autonomous search test. The students had 24 tokens per tool action and the teacher had up to 768. The [layer test](ACTIVATIONS.md#where-does-the-transferred-preference-for-one-answer-enter-the-calculation) supplies the correct history on every case.
 
 ### Did one layer cause the repeated answer?
 
@@ -10237,6 +10237,21 @@ Discrimination measures how much more the model favors yes when yes is correct, 
 
 The exported layer 25 change modified 66,914 existing scale fields. All other bytes matched. Its verdicts after reloading reproduced the BF16 intervention. Both original files also replayed. The starting model solved two of 18 pairs. Changing layer 25 left one correct pair in BF16 and zero in FP32. Rotating the changes preserved a score of two at both precisions. We found a reproducible way to change the preference on this layout. It did not improve the decision.
 
+On Local, the same layer moved the preference by +0.339 in BF16 and +0.352 in FP32. Both shifts exceeded the controls. Reversing the swap shifted the preference back by 0.328 and 0.342. The direction of the effect replicated on two layouts of the same student. They share 549 of 598 groups, so this is a limited replication.
+
+### Did the change help when the model had to search?
+
+**Both layouts recovered complete searches, and they recovered different ones.** In the [independent runs](reports/cognition.md#did-the-layer-swap-help-independent-tool-decisions), both started from Conditional scales. The layer 3 control and rotating the layer 25 changes within each output row each gave zero complete search pairs on both layouts. The 120B teacher solved 93 of 96 pairs and all 24 reading pairs. Students had 24 tokens per action and the teacher had up to 768.
+
+| Layout | Search pairs before → after /96 | Gains on first and second draws | Reading pairs before → after /24 |
+|---|---:|---:|---:|
+| Conditional | 0 → 10 | 4 and 6 | 1 → 0 |
+| Local | 0 → 8 | 4 and 4 | 8 → 5 |
+
+The teacher solved all 18 new successes. On [17 of the 18](reports/cognition.md#which-opposite-decisions-changed-after-the-swap), the starting student already had the right evidence and citations on both questions and answered no twice. When we supplied the evidence directly, Local kept two of eight original successes, lost six and gained three. Conditional lost its sole success.
+
+**Neither layout recovered a single teacher pair on [another year](reports/cognition.md#does-the-layer-swap-transfer-to-another-year).** This time all models had 24 tokens per action. We required the same pair to pass under two wordings. The teacher solved 14 of 60 and the wider student solved 38. Both starting files scored zero. The swap gave Conditional two pairs outside the teacher's set. Local still scored zero. Conditional lost seven of the individual searches it originally shared with the teacher and gained eight. Local lost one and gained none. The selected layer controls an answer preference, but the gain in correct comparisons did not transfer reliably.
+
 ### Could one adjustment recover the lost decisions?
 
 **At most three of 18 pairs could be solved by shifting the preference uniformly on the starting Conditional model.** On this [exploratory check](reports/cognition.md#could-a-single-answer-adjustment-recover-the-decisions), we let the answer key choose the best possible adjustment and ignored all tokens except YES and NO. In BF16, 14 pairs changed scores in the right direction, but only three of those pairs could fit the same threshold. The other eleven needed incompatible adjustments. In FP32, 13 were correctly ordered and the upper limit stayed at three.
@@ -10253,6 +10268,18 @@ For a transfer check we selected adjustments on eight training batches and kept 
 We [tried all six assignments](reports/cognition.md#does-it-matter-which-context-receives-each-adjustment) of the same three adjustments. On the starting model, the best alternative solved three pairs in BF16 and two in FP32. On the chosen and weak layer edits, another assignment tied the intended one at each precision. The small advantage on the starting model therefore needs independent replication.
 
 Four complete binary decisions still leave 14 failures. The model must also choose its own actions and produce a correct citation. The [calculation](ACTIVATIONS.md#how-much-can-a-fixed-preference-correction-recover) changes no deployed weights and adds no points to the autonomous results.
+
+### Can the student adjust for how it got the evidence?
+
+We fitted a [rank two edit](ACTIVATIONS.md#can-a-rank-two-edit-separate-the-evidence-history-from-the-decision) to layer 25. It predicts how the average activation differs after two lookups, one lookup or a supplied reading, and subtracts that difference. It runs on every token and gets no label telling it how the evidence arrived. It adds 17,920 parameters and 36,160 bytes to the deployment.
+
+On Conditional the [variation in preference across these histories](reports/cognition.md#can-a-rank-two-change-remove-an-effect-of-the-evidence-history) fell from 0.468 to 0.199 logits. With the correct earlier actions supplied, complete pairs rose from two to five of 18. Reversing the edit or assigning the corrections to the wrong histories gave zero. All four files retained all 18 command pairs. The number of pairs whose scores changed in the right direction fell from 14 to 11. More correct verdicts here can coexist with worse discrimination.
+
+In the [independent search test](reports/cognition.md#did-removing-the-history-effect-preserve-searches), Conditional rose from 56 to 86 correct individual searches out of 192 and from zero to 12 complete pairs. All 12 were teacher successes. Of the individual searches the teacher solved, the edit gained 50 and lost 21. On supplied readings it gained four individual successes and lost two. These losses already fail the preservation requirement.
+
+On Local, variation fell from 0.877 to 0.369 logits. With correct histories the student gained one verdict pair and lost one command pair. It failed the command retention check. With independent actions it rose from 45 to 71 individual searches and from zero to seven complete pairs. It gained 35 and lost ten individual searches the teacher solved. It kept all eight original reading pairs and gained one.
+
+**The same failure recurred with both edits.** On [ten of 12 recovered Conditional pairs and all seven Local pairs](reports/cognition.md#which-searches-did-the-rank-two-change-recover), the starting model got the evidence and citations right but answered no twice. Six of the Conditional recoveries and four of the Local recoveries also occurred with the earlier scale swap. The two edits and the two layouts reuse the same questions. These counts cannot be added together as independent evidence.
 
 ### Did the last layer still distinguish opposite questions?
 

@@ -39803,6 +39803,18 @@ Each row uses six separate batches. Conditional and Local in the Scales column r
 | conditional | fp32 | weak | 18 | 13 | 1 | 18 | +0.07510 | +0.05072 | +0.06421 | -0.00175 |
 | conditional | fp32 | cycle | 18 | 13 | 2 | 18 | +0.00629 | -0.01809 | +0.06571 | -0.00025 |
 | conditional | fp32 | reverse | 18 | 11 | 0 | 12 | +2.04726 | -0.32119 | +0.00332 | -0.00016 |
+| local | bf16 | conditional | 18 | 8 | 0 | 17 | -0.09549 | +0.00000 | +0.00521 | +0.00000 |
+| local | bf16 | local | 18 | 4 | 0 | 12 | +0.89931 | +0.99479 | -0.01389 | -0.01910 |
+| local | bf16 | chosen | 18 | 9 | 1 | 17 | +0.24306 | +0.33854 | +0.00694 | +0.00174 |
+| local | bf16 | weak | 18 | 9 | 0 | 18 | +0.09549 | +0.19097 | +0.01215 | +0.00694 |
+| local | bf16 | cycle | 18 | 7 | 0 | 17 | -0.11285 | -0.01736 | -0.00521 | -0.01042 |
+| local | bf16 | reverse | 18 | 5 | 0 | 12 | +0.57118 | -0.32812 | -0.00174 | +0.01215 |
+| local | fp32 | conditional | 18 | 11 | 1 | 17 | -0.10218 | +0.00000 | +0.01498 | +0.00000 |
+| local | fp32 | local | 18 | 10 | 0 | 12 | +0.90793 | +1.01011 | +0.00541 | -0.00957 |
+| local | fp32 | chosen | 18 | 11 | 0 | 17 | +0.25021 | +0.35239 | +0.01613 | +0.00115 |
+| local | fp32 | weak | 18 | 9 | 0 | 18 | +0.09478 | +0.19696 | +0.00202 | -0.01296 |
+| local | fp32 | cycle | 18 | 11 | 1 | 17 | -0.11406 | -0.01188 | +0.01475 | -0.00023 |
+| local | fp32 | reverse | 18 | 10 | 0 | 12 | +0.56575 | -0.34218 | +0.00486 | -0.00055 |
 
 Fields counts modified Q3_K scale fields relative to the starting file. All other bytes matched. Each file has 2,631,564,288 parameters and occupies 1,258,392,480 bytes. Reopening reproduced the BF16 intervention and removing the interventions restored the original outputs. The prediction is scored once per layout. At both precisions the full transfer must raise preference, the chosen increase must exceed both absolute controls and the reverse change must lower preference. Autonomous decisions are a separate test.
 
@@ -39812,6 +39824,10 @@ Fields counts modified Q3_K scale fields relative to the starting file. All othe
 | conditional | weak | 3 | 70,162 | yes |
 | conditional | cycle | 25 | 66,929 | yes |
 | conditional | reverse | 25 | 66,914 | yes |
+| local | chosen | 25 | 66,914 | yes |
+| local | weak | 3 | 70,162 | yes |
+| local | cycle | 25 | 66,929 | yes |
+| local | reverse | 25 | 66,914 | yes |
 
 ### Could a single answer adjustment recover the decisions?
 
@@ -39839,6 +39855,18 @@ Best uses an adjustment chosen after seeing the answers in that row. Three permi
 | conditional | fp32 | weak | +0.937500 | 18 | 1 | 1 | 1 | 3 | 4 | 6 | 13 | 5 | 9 |
 | conditional | fp32 | cycle | — | 18 | 2 | 2 | — | — | 3 | 6 | 13 | 5 | 10 |
 | conditional | fp32 | reverse | — | 18 | 0 | 0 | — | — | 3 | 5 | 11 | 7 | 8 |
+| local | bf16 | conditional | +0.750000 | 18 | 0 | 0 | 0 | 1 | 2 | 4 | 8 | 10 | 6 |
+| local | bf16 | local | -2.781250 | 18 | 0 | 0 | 0 | 0 | 1 | 2 | 4 | 14 | 3 |
+| local | bf16 | chosen | +0.375000 | 18 | 1 | 1 | 0 | 1 | 2 | 5 | 9 | 9 | 7 |
+| local | bf16 | weak | +0.937500 | 18 | 0 | 0 | 0 | 0 | 2 | 4 | 9 | 9 | 7 |
+| local | bf16 | cycle | — | 18 | 0 | 0 | — | — | 2 | 4 | 7 | 11 | 5 |
+| local | bf16 | reverse | — | 18 | 0 | 0 | — | — | 2 | 2 | 5 | 13 | 3 |
+| local | fp32 | conditional | +0.750000 | 18 | 1 | 1 | 0 | 1 | 2 | 5 | 11 | 7 | 9 |
+| local | fp32 | local | -2.781250 | 18 | 0 | 0 | 0 | 0 | 2 | 4 | 10 | 8 | 8 |
+| local | fp32 | chosen | +0.375000 | 18 | 0 | 0 | 0 | 2 | 2 | 5 | 11 | 7 | 9 |
+| local | fp32 | weak | +0.937500 | 18 | 0 | 0 | 0 | 0 | 3 | 5 | 9 | 9 | 6 |
+| local | fp32 | cycle | — | 18 | 1 | 1 | — | — | 2 | 5 | 11 | 7 | 9 |
+| local | fp32 | reverse | — | 18 | 0 | 0 | — | — | 3 | 4 | 10 | 8 | 7 |
 
 ### Does it matter which context receives each adjustment?
 
@@ -39854,6 +39882,216 @@ We assigned the same three discovery adjustments to the three histories in all s
 | conditional | fp32 | local | -2.843750 | -2.781250 | -2.031250 | 2 | 2 | 1 |
 | conditional | fp32 | chosen | +0.375000 | -0.468750 | -0.250000 | 3 | 3 | 1 |
 | conditional | fp32 | weak | +0.937500 | -0.093750 | +0.000000 | 3 | 3 | 1 |
+| local | bf16 | conditional | +0.750000 | -0.218750 | +0.062500 | 1 | 1 | 1 |
+| local | bf16 | local | -2.843750 | -2.781250 | -2.031250 | 0 | 0 | 5 |
+| local | bf16 | chosen | +0.375000 | -0.468750 | -0.250000 | 1 | 1 | 1 |
+| local | bf16 | weak | +0.937500 | -0.093750 | +0.000000 | 0 | 0 | 5 |
+| local | fp32 | conditional | +0.750000 | -0.218750 | +0.062500 | 1 | 1 | 1 |
+| local | fp32 | local | -2.843750 | -2.781250 | -2.031250 | 0 | 0 | 5 |
+| local | fp32 | chosen | +0.375000 | -0.468750 | -0.250000 | 2 | 2 | 1 |
+| local | fp32 | weak | +0.937500 | -0.093750 | +0.000000 | 0 | 0 | 5 |
+
+### Did the layer swap help independent tool decisions?
+
+The two starting files for each layout differ in the source of the scale changes. Kept, Missed and Extra compare with the 120B teacher. Reference successes are teacher wins solved by either starting file. Preserved and Lost count those same cases, and New counts teacher successes neither starting file solved. Reopen runs must exactly replay the corresponding starting model.
+
+Students have 24 tokens per action. The teacher has up to 768. The 192 searches and 48 readings form 96 and 24 pairs requiring opposite decisions based on the same evidence.
+
+| Layout | Scales | Test | Solved | Teacher | Kept | Missed | Extra | Preserved | Lost | New |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| conditional | conditional | search | 56 | 188 | 55 | 133 | 1 | 55 | 26 | 0 |
+| conditional | conditional | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 | 0 |
+| conditional | conditional | reading | 22 | 48 | 22 | 26 | 0 | 22 | 0 | 0 |
+| conditional | conditional | reading pairs | 1 | 24 | 1 | 23 | 0 | 1 | 0 | 0 |
+| conditional | local | search | 29 | 188 | 28 | 160 | 1 | 28 | 53 | 0 |
+| conditional | local | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 | 0 |
+| conditional | local | reading | 1 | 48 | 1 | 47 | 0 | 1 | 21 | 0 |
+| conditional | local | reading pairs | 0 | 24 | 0 | 24 | 0 | 0 | 1 | 0 |
+| conditional | chosen | search | 64 | 188 | 63 | 125 | 1 | 47 | 34 | 16 |
+| conditional | chosen | search pairs | 10 | 93 | 10 | 83 | 0 | 0 | 0 | 10 |
+| conditional | chosen | reading | 21 | 48 | 21 | 27 | 0 | 20 | 2 | 1 |
+| conditional | chosen | reading pairs | 0 | 24 | 0 | 24 | 0 | 0 | 1 | 0 |
+| conditional | weak | search | 58 | 188 | 57 | 131 | 1 | 52 | 29 | 5 |
+| conditional | weak | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 | 0 |
+| conditional | weak | reading | 19 | 48 | 19 | 29 | 0 | 19 | 3 | 0 |
+| conditional | weak | reading pairs | 0 | 24 | 0 | 24 | 0 | 0 | 1 | 0 |
+| conditional | cycle | search | 57 | 188 | 56 | 132 | 1 | 55 | 26 | 1 |
+| conditional | cycle | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 | 0 |
+| conditional | cycle | reading | 23 | 48 | 23 | 25 | 0 | 22 | 0 | 1 |
+| conditional | cycle | reading pairs | 2 | 24 | 2 | 22 | 0 | 1 | 0 | 1 |
+| local | conditional | search | 45 | 188 | 44 | 144 | 1 | 44 | 43 | 0 |
+| local | conditional | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 | 0 |
+| local | conditional | reading | 30 | 48 | 30 | 18 | 0 | 30 | 2 | 0 |
+| local | conditional | reading pairs | 8 | 24 | 8 | 16 | 0 | 8 | 0 | 0 |
+| local | local | search | 46 | 188 | 45 | 143 | 1 | 45 | 42 | 0 |
+| local | local | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 | 0 |
+| local | local | reading | 3 | 48 | 3 | 45 | 0 | 3 | 29 | 0 |
+| local | local | reading pairs | 0 | 24 | 0 | 24 | 0 | 0 | 8 | 0 |
+| local | chosen | search | 52 | 188 | 51 | 137 | 1 | 48 | 39 | 3 |
+| local | chosen | search pairs | 8 | 93 | 8 | 85 | 0 | 0 | 0 | 8 |
+| local | chosen | reading | 27 | 48 | 27 | 21 | 0 | 26 | 6 | 1 |
+| local | chosen | reading pairs | 5 | 24 | 5 | 19 | 0 | 2 | 6 | 3 |
+| local | weak | search | 48 | 188 | 47 | 141 | 1 | 43 | 44 | 4 |
+| local | weak | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 | 0 |
+| local | weak | reading | 19 | 48 | 19 | 29 | 0 | 18 | 14 | 1 |
+| local | weak | reading pairs | 2 | 24 | 2 | 22 | 0 | 0 | 8 | 2 |
+| local | cycle | search | 44 | 188 | 43 | 145 | 1 | 43 | 44 | 0 |
+| local | cycle | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 | 0 |
+| local | cycle | reading | 30 | 48 | 30 | 18 | 0 | 30 | 2 | 0 |
+| local | cycle | reading pairs | 8 | 24 | 8 | 16 | 0 | 8 | 0 | 0 |
+
+Runtime buffers and generation time for one run on this panel follow.
+
+| Layout | Scales | MiB | Seconds |
+|---|---|---:|---:|
+| conditional | conditional | 3,107.41 | 20.33 |
+| conditional | local | 3,107.41 | 13.65 |
+| conditional | chosen | 3,107.41 | 19.91 |
+| conditional | weak | 3,107.41 | 20.28 |
+| conditional | cycle | 3,107.41 | 20.33 |
+| local | conditional | 3,107.41 | 20.14 |
+| local | local | 3,107.41 | 15.97 |
+| local | chosen | 3,107.41 | 20.01 |
+| local | weak | 3,107.41 | 21.08 |
+| local | cycle | 3,107.41 | 20.06 |
+
+### Which opposite decisions changed after the swap?
+
+Each pair needs the required actions, citations and both correct verdicts. Kept, Lost and New compare with Conditional scales on the same layout, except that Reverse starts from Local scales. A and B split new successes by draw. The final columns count new successes where both original searches or readings already had valid evidence and citations but the model gave the same verdict twice.
+
+| Layout | Swap | Task | Kept | Lost | New | A | B | Both no before | Both yes before |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| conditional | chosen | search | 0 | 0 | 10 | 4 | 6 | 9 | 0 |
+| local | chosen | search | 0 | 0 | 8 | 4 | 4 | 8 | 0 |
+| conditional | chosen | reading | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| local | chosen | reading | 2 | 6 | 3 | 3 | 0 | 3 | 0 |
+| conditional | weak | search | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local | weak | search | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional | weak | reading | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| local | weak | reading | 0 | 8 | 2 | 2 | 0 | 2 | 0 |
+| conditional | cycle | search | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local | cycle | search | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional | cycle | reading | 1 | 0 | 1 | 1 | 0 | 0 | 1 |
+| local | cycle | reading | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Among the new successes the teacher also solved, how many did both layouts gain?
+
+| Swap | Task | Conditional | Local | Shared | Union |
+|---|---|---:|---:|---:|---:|
+| chosen | search | 10 | 8 | 0 | 18 |
+| chosen | reading | 0 | 3 | 0 | 3 |
+| weak | search | 0 | 0 | 0 | 0 |
+| weak | reading | 0 | 2 | 0 | 2 |
+| cycle | search | 0 | 0 | 0 | 0 |
+| cycle | reading | 1 | 0 | 0 | 1 |
+
+### Can a rank two change remove an effect of the evidence history?
+
+Both layouts start with Conditional scales. The [rank two change](ACTIVATIONS.md#can-a-rank-two-edit-separate-the-evidence-history-from-the-decision) uses the input to the last down projection to predict and subtract an average residual difference between three ways of obtaining the same evidence. Add reverses that change. Cycle assigns each output difference to another history. Indexed subtracts the known history mean at the verdict position using the setting label. Only Indexed requires this extra information.
+
+The check uses six batches with three opposite verdict pairs and three stable command pairs in each. Ordered measures the direction of the change in scores. Both requires both correct tokens to win across the vocabulary. All three counts batches with all three verdict pairs right. Missed calls counts losses among starting command pairs. Spread is the root mean square variation of the average YES preference across the three settings within a batch. Discrimination is the mean half difference between the margin on the yes and no sides.
+
+| Layout | Change | Pairs | Ordered | Both | Gained | Lost | All three | Commands | Missed calls | Spread | Discrimination |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| conditional | start | 18 | 14 | 2 | 0 | 0 | 0 | 18 | 0 | 0.46763 | +0.07465 |
+| conditional | indexed | 18 | 12 | 6 | 4 | 0 | 0 | 18 | 0 | 0.21382 | +0.06944 |
+| conditional | remove | 18 | 11 | 5 | 3 | 0 | 0 | 18 | 0 | 0.19946 | +0.05903 |
+| conditional | add | 18 | 11 | 0 | 0 | 2 | 0 | 18 | 0 | 0.77579 | +0.04861 |
+| conditional | cycle | 18 | 13 | 0 | 0 | 2 | 0 | 18 | 0 | 0.67441 | +0.07118 |
+| local | start | 18 | 8 | 0 | 0 | 0 | 0 | 17 | 0 | 0.87711 | +0.00521 |
+| local | indexed | 18 | 7 | 0 | 0 | 0 | 0 | 17 | 0 | 0.37889 | +0.01215 |
+| local | remove | 18 | 8 | 1 | 1 | 0 | 0 | 16 | 1 | 0.36912 | +0.00174 |
+| local | add | 18 | 8 | 0 | 0 | 0 | 0 | 18 | 0 | 1.35029 | +0.00347 |
+| local | cycle | 18 | 8 | 0 | 0 | 0 | 0 | 18 | 0 | 1.09659 | +0.00521 |
+
+Each saved edit adds 17,920 parameters. Bytes includes the base file and Remove adapter. Inputs counts the calibration constraints, Rank the dimension of their span, and Remaining the fraction of the input contrast matrix norm outside it. Error and Leakage give the largest absolute deviation from the intended unit and zero responses in the stored input factors. The last three norms are the Frobenius norms of the effective weight changes. Reloading reproduced the measured results. Removing each edit restored the original outputs.
+
+| Layout | Inputs | Rank | Remaining | Error | Leakage | Remove norm | Add norm | Cycle norm | Bytes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| conditional | 493 | 467 | 0.1894 | 5.21e-05 | 1.40e-04 | 4.63270 | 4.63270 | 4.63277 | 1,258,428,640 |
+| local | 493 | 467 | 0.1536 | 3.37e-05 | 2.56e-04 | 5.41459 | 5.41459 | 5.41461 | 1,258,428,640 |
+
+### Did removing the history effect preserve searches?
+
+Each student has 24 tokens per action and the 120B teacher has up to 768. The 192 searches form 96 opposite-question pairs and the 48 readings form 24 pairs.
+
+Kept and Missed count teacher successes. Extra counts other successes. Gained and Lost compare teacher successes with the same starting model without the edit. Reopen must reproduce all original actions.
+
+| Layout | Change | Task | Solved | Teacher | Kept | Missed | Extra | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| conditional | start | search | 56 | 188 | 55 | 133 | 1 | 0 | 0 |
+| conditional | start | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 |
+| conditional | start | reading | 22 | 48 | 22 | 26 | 0 | 0 | 0 |
+| conditional | start | reading pairs | 1 | 24 | 1 | 23 | 0 | 0 | 0 |
+| conditional | remove | search | 86 | 188 | 84 | 104 | 2 | 50 | 21 |
+| conditional | remove | search pairs | 12 | 93 | 12 | 81 | 0 | 12 | 0 |
+| conditional | remove | reading | 24 | 48 | 24 | 24 | 0 | 4 | 2 |
+| conditional | remove | reading pairs | 2 | 24 | 2 | 22 | 0 | 1 | 0 |
+| local | start | search | 45 | 188 | 44 | 144 | 1 | 0 | 0 |
+| local | start | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 |
+| local | start | reading | 30 | 48 | 30 | 18 | 0 | 0 | 0 |
+| local | start | reading pairs | 8 | 24 | 8 | 16 | 0 | 0 | 0 |
+| local | remove | search | 71 | 188 | 69 | 119 | 2 | 35 | 10 |
+| local | remove | search pairs | 7 | 93 | 7 | 86 | 0 | 7 | 0 |
+| local | remove | reading | 33 | 48 | 33 | 15 | 0 | 3 | 0 |
+| local | remove | reading pairs | 9 | 24 | 9 | 15 | 0 | 1 | 0 |
+
+Buffer size and total generation time are measured on the same panel.
+
+| Layout | Change | MiB | Seconds |
+|---|---|---:|---:|
+| conditional | start | 3,107.41 | 20.33 |
+| conditional | remove | 3,107.44 | 17.93 |
+| local | start | 3,107.41 | 20.14 |
+| local | remove | 3,107.44 | 17.73 |
+
+### Which searches did the rank two change recover?
+
+New counts complete pairs the starting file missed. The next five columns classify the original actions on these pairs. After valid calls and citations the model either repeated a verdict or reversed the two answers. One or Neither means only one or neither question had the required calls and citations. The last column counts new pairs also solved by swapping scales at layer 25 on the same layout.
+
+| Layout | Change | Task | New | Both no | Both yes | Reversed | One | Neither | Also layer 25 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| conditional | remove | search | 12 | 10 | 0 | 0 | 0 | 2 | 6 |
+| conditional | remove | reading | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| local | remove | search | 7 | 7 | 0 | 0 | 0 | 0 | 4 |
+| local | remove | reading | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+
+### Does the layer swap transfer to another year?
+
+The [separate year](ACTIVATIONS.md#does-the-layer-25-transfer-survive-different-records-and-wording) has different records and was used in earlier studies. Each model including the teacher gets 24 tokens per action. Each wording tests 120 searches, 60 opposite search pairs and 24 readings. The starting file uses Conditional scales on each layout. Reopen requires exact replay.
+
+Both requires success in both wordings. Wider and Teacher show reference counts under the same rule. Kept, Missed and Extra compare to the teacher. Gained and Lost count teacher successes gained or lost against Start.
+
+| Layout | Swap | Test | Familiar | Reworded | Both | Wider | Teacher | Kept | Missed | Extra | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| conditional | start | Search | 38 | 35 | 28 | 84 | 45 | 17 | 28 | 11 | 0 | 0 |
+| conditional | start | Paired search | 2 | 2 | 0 | 38 | 14 | 0 | 14 | 0 | 0 | 0 |
+| conditional | start | Read | 12 | 11 | 11 | 24 | 18 | 6 | 12 | 5 | 0 | 0 |
+| local | start | Search | 18 | 22 | 14 | 84 | 45 | 10 | 35 | 4 | 0 | 0 |
+| local | start | Paired search | 0 | 0 | 0 | 38 | 14 | 0 | 14 | 0 | 0 | 0 |
+| local | start | Read | 13 | 13 | 10 | 24 | 18 | 6 | 12 | 4 | 0 | 0 |
+| conditional | chosen | Search | 44 | 36 | 29 | 84 | 45 | 18 | 27 | 11 | 8 | 7 |
+| conditional | chosen | Paired search | 5 | 4 | 2 | 38 | 14 | 0 | 14 | 2 | 0 | 0 |
+| conditional | chosen | Read | 12 | 11 | 11 | 24 | 18 | 6 | 12 | 5 | 0 | 0 |
+| local | chosen | Search | 22 | 21 | 15 | 84 | 45 | 9 | 36 | 6 | 0 | 1 |
+| local | chosen | Paired search | 2 | 0 | 0 | 38 | 14 | 0 | 14 | 0 | 0 | 0 |
+| local | chosen | Read | 12 | 12 | 11 | 24 | 18 | 6 | 12 | 5 | 1 | 1 |
+
+The overlap counts complete search pairs solved under both wordings by both layouts. Teacher shared also requires the teacher to solve the pair.
+
+| Swap | Conditional | Local | Shared | Union | Teacher shared |
+|---|---:|---:|---:|---:|---:|
+| start | 0 | 0 | 0 | 0 | 0 |
+| chosen | 2 | 0 | 0 | 2 | 0 |
+
+Seconds sum generation time for both wordings.
+
+| Layout | Swap | MiB | Seconds |
+|---|---|---:|---:|
+| conditional | start | 3,107.41 | 24.46 |
+| local | start | 3,107.41 | 24.45 |
+| conditional | chosen | 3,107.41 | 24.50 |
+| local | chosen | 3,107.41 | 24.54 |
 
 ### Did the tied rows improve independent decisions?
 

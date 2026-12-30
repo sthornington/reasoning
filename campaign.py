@@ -472,6 +472,8 @@ def sequence_jobs():
                             import dense_five_report
                             import dense_five_trial
                             import dense_flow
+                            import dense_history_fit
+                            import dense_history_trial
                             import dense_holdout
                             import dense_initial_capture
                             import dense_initial_fit
@@ -489,6 +491,7 @@ def sequence_jobs():
                             import dense_offset_cut
                             import dense_offset_map
                             import dense_offset_trial
+                            import dense_offset_year
                             import dense_option_replay
                             import dense_output_path
                             import dense_output_trial
@@ -725,14 +728,24 @@ def sequence_jobs():
                             offset_tools = tuple(dense_offset_trial.study.jobs("tools"))
                             cue_reason = tuple(dense_static_reason.sorts.jobs("reason"))
                             yield from offset_tools[:2]
+                            yield dense_history_fit.job(dense_scale_train.p.CONDITIONAL)
+                            yield from offset_tools[2:6]
+                            history_tools = tuple(dense_history_trial.jobs("tools"))
+                            yield history_tools[0]
+                            year_swaps = tuple(dense_offset_year.jobs())
+                            yield from year_swaps[:4]
+                            yield dense_history_fit.job(dense_scale_train.p.LOCAL)
+                            yield from history_tools[1:]
                             yield from cue_reason[:2]
-                            yield from offset_tools[2:]
+                            yield from year_swaps[4:]
+                            yield from offset_tools[6:]
                             yield from cue_reason[2:]
                             yield from scale_reason[4:]
                             for layout in dense_scale_train.CUTS:
                                 yield dense_decision_fit.job(layout)
                                 yield from dense_scale_trial.followup(layout, "tools")
                             yield from signed[6:]
+                            yield from dense_history_trial.jobs("reason")
                             yield from dense_offset_trial.study.jobs("reason")
                             yield from dense_static_reason.verdicts.jobs("reason")
                             for layout in dense_scale_train.CUTS:
