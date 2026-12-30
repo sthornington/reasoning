@@ -13,6 +13,7 @@ import dense_cross_order as order_check
 import dense_cross_report as cross
 import dense_cross_tools as cross_tools
 import dense_deduction_report as deduction
+import dense_family_report as family
 import dense_five_report as five
 import dense_flow_fit as flow_fit
 import dense_flow_transfer as transfer
@@ -434,4 +435,5 @@ def report():
         *reply_audit.report(),
         *resident.report(teacher),
         *boundary.report(),
+        *family.report(),
     ]

@@ -9894,7 +9894,30 @@ The gain over training on final answers was two choices, both on the second word
 
 The [compact replay](reports/cognition.md#what-did-the-compact-model-put-in-the-final-answer-field) reproduced the lengths, completion flags and strict answer categories. All 206 early stops occurred before the work field closed. There was no final answer to grade, even allowing common punctuation, labels and changes of case. We did not look inside the work for an answer. This leaves underlying decision quality undetermined.
 
-The [next test](ACTIVATIONS.md#can-instructions-and-a-reserved-answer-period-recover-the-missing-replies) restores the student checkpoint's own instructions and separately measures the effect of reserving a final answer period. A control supplies the same answer prefix before the student does any work.
+### Did doing the work help once we supplied the answer field?
+
+**The compact student did better when we supplied the field immediately.** We added the reasoning instructions supplied with the student checkpoint to the same 256 questions. Under [unassisted generation](reports/cognition.md#did-template-instructions-or-a-reserved-answer-period-help) the model still produced no scorable answers. It stopped without closing the work field 147 times and ran out of tokens 109 times.
+
+| Using the student instructions | Valid | Right | Wrong | Unscorable |
+|---|---:|---:|---:|---:|
+| Unassisted generation | 0 | 0 | 0 | 256 |
+| Supply the answer field immediately | 256 | 150 | 106 | 0 |
+| Supply it after work | 209 | 114 | 95 | 47 |
+
+We reserved 24 tokens for the answer and three for the transition. Of the 36 fewer correct replies after work, 24 came from questions the student had answered correctly immediately but then failed to answer in the required format. Among the 209 questions with valid replies in both conditions, it gained 61 and lost 73. That subset depends on the outputs. We cannot assume that a format repair alone would recover the 24 lost successes. This result applies to this model, wording and procedure.
+
+### Why did the lookup gains reverse on earlier questions?
+
+**The same fitted change pushed the student in opposite directions on two sets of questions.** Each group has four variants, crossing two possible values for each clue. We [separated the change in the score](reports/cognition.md#which-part-of-the-measured-weight-change-helped) that was common to the group from the separate and joint effects of its two clues.
+
+| Lookup decisions | Original /64 | Deployed /64 | Reconstruct with joint change alone /64 | Mean change favoring the right answer |
+|---|---:|---:|---:|---:|
+| Recent | 19 | 32 | 24 | +0.85 logits |
+| Earlier | 36 | 19 | 5 | −1.02 logits |
+
+On the recent questions a shared shift alone also produced 32 correct lookups. On the earlier questions, omitting the joint component in the reconstruction gave 38 correct. These calculations use all four variants together. A student answering one independent question cannot use them.
+
+The [next intervention](ACTIVATIONS.md#do-logic-examples-change-how-the-model-decides-it-needs-a-source) removes each training family's contribution from the fitted input weights in turn. To test whether the model is following the question, we ask about the same documents twice. One question asks if another document is needed. The other asks if the student already has enough. The answers must reverse.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

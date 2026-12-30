@@ -37778,6 +37778,114 @@ Times include loading and all 576 immediate decisions. A group requires four cor
 
 Reopening the padded adapter reproduced all original scores.
 
+### Which part of the measured weight change helped?
+
+This [diagnostic](ACTIVATIONS.md#which-part-of-a-weight-edit-changed-the-choices) separates the change in each deployed YES minus NO score into three components. Shared moves all four variants together, Single combines the separate effects of each clue, and Joint depends on their combination. The percentages divide the squared score change. Mean change is in logits favoring the correct answer. Original and Whole are measured. The other counts reconstruct scores using all four variants and cannot count as independent performance.
+
+| Panel | File | Shared % | Single % | Joint % | Mean change | Original | Whole | Shared only | No joint | Joint only | No shared |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Recent | original-fit | 73.33 | 22.94 | 3.73 | +0.1353 | 133 | 142 | 134 | 141 | 143 | 142 |
+| Recent | zero | 66.27 | 13.16 | 20.57 | -0.3141 | 133 | 132 | 136 | 146 | 131 | 134 |
+| Recent | effect | 86.94 | 7.06 | 5.99 | +0.4797 | 133 | 152 | 143 | 141 | 149 | 150 |
+| Recent | answer | 88.95 | 5.94 | 5.11 | +0.4523 | 133 | 150 | 142 | 138 | 148 | 151 |
+| Recent | hinge-effect | 89.04 | 4.81 | 6.15 | +0.6475 | 133 | 149 | 141 | 137 | 152 | 155 |
+| Recent | hinge-answer | 90.52 | 4.10 | 5.38 | +0.6220 | 133 | 149 | 140 | 137 | 153 | 154 |
+| Recent | hinge-shuffle | 77.29 | 13.61 | 9.10 | -0.4400 | 133 | 124 | 135 | 142 | 116 | 117 |
+| Earlier | original-fit | 83.77 | 6.05 | 10.18 | -0.0510 | 152 | 146 | 137 | 139 | 128 | 132 |
+| Earlier | zero | 69.67 | 14.39 | 15.93 | -0.2647 | 152 | 144 | 161 | 182 | 140 | 135 |
+| Earlier | effect | 65.77 | 19.08 | 15.15 | -0.0770 | 152 | 140 | 155 | 156 | 127 | 133 |
+| Earlier | answer | 71.59 | 17.85 | 10.56 | -0.0447 | 152 | 139 | 150 | 153 | 134 | 139 |
+| Earlier | hinge-effect | 75.13 | 12.47 | 12.39 | +0.0837 | 152 | 138 | 143 | 141 | 142 | 143 |
+| Earlier | hinge-answer | 78.38 | 11.91 | 9.71 | +0.0932 | 152 | 140 | 142 | 141 | 145 | 143 |
+| Earlier | hinge-shuffle | 89.32 | 5.82 | 4.86 | -0.4622 | 152 | 127 | 137 | 142 | 118 | 115 |
+
+Each panel has 256 questions and 64 groups. Each family has 64 questions. These family rows are for the intervention refit.
+
+| Panel | Family | N | Joint % | Mean change | Original | Whole | Shared only | No joint | Joint only | No shared |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Recent | balance | 64 | 0.09 | -0.0332 | 33 | 32 | 32 | 32 | 31 | 32 |
+| Recent | evidence | 64 | 5.28 | +0.4435 | 39 | 37 | 34 | 35 | 47 | 43 |
+| Recent | logic | 64 | 16.55 | +0.6579 | 42 | 51 | 45 | 42 | 47 | 47 |
+| Recent | lookup | 64 | 6.76 | +0.8508 | 19 | 32 | 32 | 32 | 24 | 28 |
+| Earlier | balance | 64 | 0.83 | +0.1159 | 32 | 32 | 32 | 32 | 32 | 33 |
+| Earlier | evidence | 64 | 10.00 | +0.2349 | 42 | 42 | 41 | 39 | 44 | 43 |
+| Earlier | logic | 64 | 14.62 | +0.3645 | 42 | 47 | 43 | 47 | 46 | 48 |
+| Earlier | lookup | 64 | 42.50 | -1.0235 | 36 | 19 | 39 | 38 | 5 | 9 |
+
+| Panel | File | Components | Right | Gained | Lost | Groups |
+|---|---|---|---:|---:|---:|---:|
+| Recent | effect | Original | 133 | 0 | 0 | 2 |
+| Recent | effect | Whole | 152 | 55 | 36 | 8 |
+| Recent | effect | Shared only | 143 | 52 | 42 | 3 |
+| Recent | effect | No joint | 141 | 49 | 41 | 1 |
+| Recent | effect | Joint only | 149 | 18 | 2 | 10 |
+| Recent | effect | No shared | 150 | 21 | 4 | 6 |
+| Recent | answer | Original | 133 | 0 | 0 | 2 |
+| Recent | answer | Whole | 150 | 56 | 39 | 6 |
+| Recent | answer | Shared only | 142 | 52 | 43 | 2 |
+| Recent | answer | No joint | 138 | 48 | 43 | 2 |
+| Recent | answer | Joint only | 148 | 16 | 1 | 8 |
+| Recent | answer | No shared | 151 | 22 | 4 | 6 |
+| Earlier | effect | Original | 152 | 0 | 0 | 3 |
+| Earlier | effect | Whole | 140 | 15 | 27 | 4 |
+| Earlier | effect | Shared only | 155 | 18 | 15 | 4 |
+| Earlier | effect | No joint | 156 | 21 | 17 | 3 |
+| Earlier | effect | Joint only | 127 | 6 | 31 | 3 |
+| Earlier | effect | No shared | 133 | 12 | 31 | 4 |
+| Earlier | answer | Original | 152 | 0 | 0 | 3 |
+| Earlier | answer | Whole | 139 | 12 | 25 | 1 |
+| Earlier | answer | Shared only | 150 | 13 | 15 | 1 |
+| Earlier | answer | No joint | 153 | 16 | 15 | 1 |
+| Earlier | answer | Joint only | 134 | 4 | 22 | 2 |
+| Earlier | answer | No shared | 139 | 12 | 25 | 5 |
+
+### Did the same file preserve the tool actions?
+
+Both catalogs allow 24 tokens per action. The teacher has a longer allowance. The runner checks that each model and adapter matches the immediate trial. Reported buffers include model, compute, cache and adapter. Timings exclude startup.
+
+| File | Searches /192 | Gained | Lost | Missed | Reading /48 | Gained | Lost | Missed | Seconds | Buffers MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| pad | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 | 14.12 | 3226.9 |
+| original-fit | 33 | 9 | 13 | 155 | 3 | 2 | 0 | 45 | 14.36 | 3226.9 |
+
+### Did template instructions or a reserved answer period help?
+
+In this [paired test](ACTIVATIONS.md#can-instructions-and-a-reserved-answer-period-recover-the-missing-replies), Same uses the teacher's instructions. Template adds the student's own formatting instructions. Ordinary allows unassisted generation. Immediate supplies the answer prefix before any work. Reserved supplies it after work if needed. Each row covers 128 questions. Valid requires a finished uppercase YES or NO. Diagnostic also accepts the previously registered case and format variants. Missed counts teacher wins lost under strict scoring.
+
+| File | Setup | Wording | Mode | Valid | Correct | Diagnostic | Timeouts | No close | Groups | Missed | Mean tokens |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | template | first | ordinary | 0 | 0 | 0 | 55 | 73 | 0 | 128 | 331.7 |
+| compact | template | first | reserved | 97 | 52 | 52 | 0 | 0 | 0 | 76 | 325.6 |
+| compact | template | first | immediate | 128 | 71 | 71 | 0 | 0 | 1 | 57 | 2.0 |
+| compact | template | second | ordinary | 0 | 0 | 0 | 54 | 74 | 0 | 128 | 327.4 |
+| compact | template | second | reserved | 112 | 62 | 62 | 0 | 0 | 0 | 66 | 321.3 |
+| compact | template | second | immediate | 128 | 79 | 79 | 0 | 0 | 2 | 49 | 2.0 |
+
+Closed counts work sections that ended without assistance by token 741. Early counts generations that ended before closing. Limit counts those still working at the cutoff. Gains and losses compare Reserved with the indicated alternative on each question.
+
+| File | Setup | Wording | Closed | Early | Limit | Gained vs ordinary | Lost vs ordinary | Gained vs immediate | Lost vs immediate |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| compact | template | first | 0 | 73 | 55 | 52 | 0 | 36 | 55 |
+| compact | template | second | 0 | 74 | 54 | 62 | 0 | 25 | 42 |
+
+These subsets are defined after generation. They separate changes among comparable final choices from losses involving at least one invalid response. They cannot establish the effect of prior work on all questions.
+
+| File | Setup | Wording | Subset | N | Immediate | Reserved | Gained | Lost |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| compact | template | first | Valid in both | 97 | 52 | 52 | 36 | 36 |
+| compact | template | first | Other | 31 | 19 | 0 | 0 | 19 |
+| compact | template | second | Valid in both | 112 | 74 | 62 | 25 | 37 |
+| compact | template | second | Other | 16 | 5 | 0 | 0 | 5 |
+
+| File | Setup | Wording | Mode | Arithmetic /32 | Logic /32 | Evidence /32 | Lookup /32 |
+|---|---|---|---|---:|---:|---:|---:|
+| compact | template | first | ordinary | 0 | 0 | 0 | 0 |
+| compact | template | first | reserved | 7 | 11 | 19 | 15 |
+| compact | template | first | immediate | 16 | 22 | 20 | 13 |
+| compact | template | second | ordinary | 0 | 0 | 0 | 0 |
+| compact | template | second | reserved | 15 | 21 | 17 | 9 |
+| compact | template | second | immediate | 16 | 26 | 21 | 16 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

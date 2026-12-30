@@ -1,5 +1,6 @@
 """Do the same model and adapter work on both tasks?"""
 
+import dense_resident_parts as parts
 import dense_resident_trial as t
 import dense_thought_report as r
 import dense_thought_transfer_report as original
@@ -140,6 +141,7 @@ def report(teacher):
         lines.extend(
             ["Reopening the padded adapter reproduced all original scores.", ""]
         )
+        lines.extend(parts.report(batches, values, f))
     if not t.marker(f.PAD, True).exists():
         return lines
     _, reference = teacher()

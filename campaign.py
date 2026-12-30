@@ -457,6 +457,7 @@ def sequence_jobs():
                             import dense_cross_trial
                             import dense_decision_files
                             import dense_deduction
+                            import dense_family_trial
                             import dense_five
                             import dense_five_fit
                             import dense_five_report
@@ -586,6 +587,7 @@ def sequence_jobs():
                             yield from answer_conditions[:2]
                             yield from matched[2:3]
                             yield from resident_trials[stop:]
+                            yield from dense_family_trial.jobs()
                             yield dense_reply_audit.job(dense_thought_free.WIDE)
                             yield from answer_conditions[2:]
                             yield from separate[:4]

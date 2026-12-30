@@ -38,6 +38,7 @@ def report():
     summary = []
     changes = []
     domains = []
+    paired = []
     for k in b.audit.ORDER:
         for setting in (b.NATIVE, b.PLAIN):
             if not b.marker(k, setting).exists():
@@ -79,6 +80,30 @@ def report():
                         )
                     )
                 treated = hit[b.RESERVED]
+                for label in ("Valid in both", "Other"):
+                    ix = {
+                        i
+                        for i, rec in enumerate(rows)
+                        if all(
+                            rec[mode][0] == "strict" for mode in (b.EMPTY, b.RESERVED)
+                        )
+                        == (label == "Valid in both")
+                    }
+                    before = hit[b.EMPTY] & ix
+                    after = treated & ix
+                    paired.append(
+                        row(
+                            k,
+                            setting,
+                            name,
+                            label,
+                            len(ix),
+                            len(before),
+                            len(after),
+                            len(after - before),
+                            len(before - after),
+                        )
+                    )
                 changes.append(
                     row(
                         k,
@@ -108,6 +133,12 @@ def report():
         "| File | Setup | Wording | Closed | Early | Limit | Gained vs ordinary | Lost vs ordinary | Gained vs immediate | Lost vs immediate |",
         "|---|---|---|" + "---:|" * 7,
         *changes,
+        "",
+        "These subsets are defined after generation. They separate changes among comparable final choices from losses involving at least one invalid response. They cannot establish the effect of prior work on all questions.",
+        "",
+        "| File | Setup | Wording | Subset | N | Immediate | Reserved | Gained | Lost |",
+        "|---|---|---|---|" + "---:|" * 5,
+        *paired,
         "",
         "| File | Setup | Wording | Mode | Arithmetic /32 | Logic /32 | Evidence /32 | Lookup /32 |",
         "|---|---|---|---|" + "---:|" * 4,
