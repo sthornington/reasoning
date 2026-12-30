@@ -463,6 +463,7 @@ def sequence_jobs():
                             import dense_holdout
                             import dense_interior
                             import dense_interior_fit
+                            import dense_interior_tools
                             import dense_map
                             import dense_margin
                             import dense_narrow_trial
@@ -546,6 +547,7 @@ def sequence_jobs():
                             yield from dense_super_tools.jobs()
                             yield dense_interior.job()
                             yield from dense_interior_fit.jobs()
+                            yield from dense_interior_tools.jobs()
                             yield from whole_jobs[1:4]
                             yield from whole_jobs[6:]
                             yield from dense_cross_direct.jobs()

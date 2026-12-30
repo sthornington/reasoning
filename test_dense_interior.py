@@ -145,3 +145,96 @@ class Student(unittest.TestCase):
             self.assertIn(a.marker, b.requires)
         self.assertIsNone(f.path(f.RESET))
         self.assertIsNone(f.path(f.BASE))
+
+
+class Tools(unittest.TestCase):
+    def test_rank_merge(self):
+        import numpy as np
+
+        import dense_interior_tools as z
+
+        rng = np.random.default_rng(92)
+
+        def sample(r):
+            return {
+                z.A: rng.normal(size=(r, z.f.net.WIDTHS[z.f.LAYER])).astype("<f2"),
+                z.B: rng.normal(size=(z.f.net.DIM, r)).astype("<f2"),
+            }
+
+        old = sample(4)
+        vec = rng.normal(size=old[z.A].shape[1])
+
+        def apply(pair):
+            if not pair:
+                return np.zeros(z.f.net.DIM)
+            return (pair[z.B].astype("d") @ (pair[z.A].astype("d") @ vec)) * (
+                8 / len(pair[z.A])
+            )
+
+        for change in (sample(8), {}):
+            combined = z.merge({**old, "prior": vec}, change)
+            self.assertIs(combined["prior"], vec)
+            np.testing.assert_allclose(
+                apply(combined), apply(old) + apply(change), rtol=1e-10, atol=1e-9
+            )
+        with self.assertRaises(ValueError):
+            z.merge(old, sample(4))
+
+    def test_lost_requests(self):
+        import dense_interior_tools as z
+
+        self.assertEqual(
+            z.reasons({1, 2, 4}, {1: "first", 2: "later", 3: "right", 4: "answer"}),
+            [1, 1, 0, 1, 0],
+        )
+        with self.assertRaises(ValueError):
+            z.reasons({3}, {3: "right"})
+        jobs = list(z.jobs())
+        self.assertEqual(jobs[-1].marker, z.marker(z.RESET))
+        self.assertIn(z.f.marker(z.f.RESET), jobs[0].requires)
+
+
+class Comparisons(unittest.TestCase):
+    def test_repetition_and_control(self):
+        import dense_interior_report as r
+
+        z = {t.WHOLE: 2, t.CORE: 1, t.RANDOM: 0, t.SOLO: 1, t.PLACEBO: 0.3}
+        self.assertEqual(r.criteria(z, 0.2), (True, True, True))
+        self.assertEqual(r.criteria(z, 1), (False, False, False))
+        self.assertEqual(r.criteria({**z, t.RANDOM: 1.0}, 0.5), (False, False, True))
+        self.assertEqual(
+            r.criteria({**z, t.WHOLE: 2.1, t.PLACEBO: 1}, 0.2), (True, False, False)
+        )
+        items = [SimpleNamespace(yes=x) for x in [True, False, True, False]]
+        actual = r.stats(items, [1, -1, -1, 1], range(4))
+        self.assertEqual(actual, (0, {0, 1}, set(), 2))
+
+    def test_require_both_styles_and_irrelevant_groups(self):
+        import dense_interior_report as r
+
+        table = {k: (60, 8) for k in r.f.ORDER}
+        table[r.f.TRANSFER] = (61, 8)
+        spec = {k: dict(table) for k in t.SPLITS}
+        self.assertTrue(r.gate(spec))
+        spec[t.B][r.f.SHUFFLE] = (61, 8)
+        self.assertFalse(r.gate(spec))
+        spec[t.B] = dict(table)
+        spec[t.NULL][r.f.TRANSFER] = (63, 7)
+        self.assertFalse(r.gate(spec))
+
+    def test_intervention_averages(self):
+        import dense_interior_report as r
+
+        obs = {k: [1, -1, -1, 1] for k in t.ORDER}
+        other = {**obs, t.s.REPLAY: [-1, -1, -1, 1]}
+        items = [SimpleNamespace(yes=v > 0, domain="logic") for v in obs[t.s.OPEN]]
+        rows = r.averaged([obs, other])
+        self.assertEqual(rows[t.s.REPLAY], [0, -1, -1, 1])
+        self.assertEqual(r.noise(items, [obs, other]), ([1, 0, 1], 0.5))
+        panel = [
+            SimpleNamespace(yes=q.yes, domain=domain)
+            for domain in t.c.DOMAINS
+            for q in items
+        ]
+        scores = {k: v * len(t.c.DOMAINS) for k, v in rows.items()}
+        self.assertEqual(len(r.decisions(panel, t.FIT, scores)), len(t.ORDER) + 12)

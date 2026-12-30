@@ -15,6 +15,8 @@ import dense_five_report as five
 import dense_flow_fit as flow_fit
 import dense_flow_transfer as transfer
 import dense_holdout as holdout
+import dense_interior_report as interior
+import dense_interior_tools as interior_tools
 import dense_map_report as mapping
 import dense_output_effect as effect
 import dense_output_report as output
@@ -411,4 +413,6 @@ def report():
         *cross_tools.report(teacher, diagnostic),
         *super_report.report(),
         *super_tools.report(teacher, diagnostic),
+        *interior.report(),
+        *interior_tools.report(teacher, diagnostic),
     ]

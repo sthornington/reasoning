@@ -35600,10 +35600,14 @@ Wrong counts finished incorrect answers, including formatting errors. Flip and s
 | wide shuffle | Names | 16 | 52 | 0 | 1 | 5 | 0 | 0 | 8 | 0 | 0 | 10 | 50742 |
 | wide swap | Letters | 15 | 53 | 0 | 0 | 6 | 0 | 0 | 8 | 0 | 0 | 12 | 50728 |
 | wide swap | Names | 21 | 47 | 0 | 1 | 6 | 0 | 0 | 8 | 0 | 0 | 14 | 50743 |
+| wide reopen | Letters | 16 | 52 | 0 | 1 | 4 | 0 | 0 | 8 | 0 | 0 | 0 | 50728 |
+| wide reopen | Names | 17 | 51 | 0 | 1 | 6 | 0 | 0 | 8 | 0 | 0 | 0 | 50741 |
 | compact plain | Letters | 7 | 61 | 0 | 0 | 1 | 0 | 0 | 8 | 0 | 0 | 0 | 7811 |
 | compact plain | Names | 1 | 67 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 9350 |
 | compact outcome | Letters | 6 | 62 | 0 | 0 | 1 | 0 | 0 | 8 | 0 | 0 | 5 | 8369 |
 | compact outcome | Names | 2 | 66 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 16 | 7805 |
+| compact shuffle | Letters | 8 | 60 | 0 | 0 | 1 | 0 | 0 | 8 | 0 | 0 | 3 | 7721 |
+| compact shuffle | Names | 1 | 67 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 6 | 9299 |
 
 A listed answer is one of the four options after trimming outside whitespace. Invalid includes any other finished reply, including an empty string. The first four outcome categories after Listed partition all 68 questions. Here gains and losses count individual answers against the unedited model at the same width. Teacher kept and missed count individual teacher successes.
 
@@ -35619,10 +35623,14 @@ A listed answer is one of the four options after trimming outside whitespace. In
 | wide shuffle | Names | 68 | 16 | 52 | 0 | 0 | 1 | 2 | 13 | 43 |
 | wide swap | Letters | 68 | 15 | 53 | 0 | 0 | 3 | 4 | 9 | 34 |
 | wide swap | Names | 68 | 21 | 47 | 0 | 0 | 5 | 1 | 18 | 38 |
+| wide reopen | Letters | 68 | 16 | 52 | 0 | 0 | 0 | 0 | 10 | 33 |
+| wide reopen | Names | 68 | 17 | 51 | 0 | 0 | 0 | 0 | 14 | 42 |
 | compact plain | Letters | 26 | 7 | 19 | 42 | 0 | 0 | 0 | 7 | 36 |
 | compact plain | Names | 3 | 1 | 2 | 65 | 0 | 0 | 0 | 0 | 56 |
 | compact outcome | Letters | 29 | 6 | 23 | 39 | 0 | 0 | 1 | 6 | 37 |
 | compact outcome | Names | 4 | 2 | 2 | 64 | 0 | 2 | 1 | 1 | 55 |
+| compact shuffle | Letters | 27 | 8 | 19 | 41 | 0 | 1 | 0 | 8 | 35 |
+| compact shuffle | Names | 4 | 1 | 3 | 64 | 0 | 0 | 0 | 0 | 56 |
 
 Parameters and bytes include the active adapter. The server reports the sum of model, compute, cache and adapter buffers. Elapsed time covers batched generation across both presentations. These figures exclude startup and do not estimate single-request latency.
 
@@ -35632,8 +35640,10 @@ Parameters and bytes include the active adapter. The server reports the sum of m
 | wide outcome | 3,244,992,768 | 1,521,993,440 | 3,368.88 | 141.49 | 746.1 |
 | wide shuffle | 3,244,992,768 | 1,521,993,440 | 3,368.88 | 140.46 | 746.1 |
 | wide swap | 3,245,004,288 | 1,522,016,640 | 3,368.90 | 141.06 | 746.1 |
+| wide reopen | 3,244,981,248 | 1,521,970,080 | 3,368.86 | 141.09 | 746.1 |
 | compact plain | 2,324,855,808 | 1,381,653,536 | 3,225.97 | 125.26 | 126.2 |
 | compact outcome | 2,324,861,952 | 1,381,666,144 | 3,225.98 | 108.36 | 118.9 |
+| compact shuffle | 2,324,861,952 | 1,381,666,144 | 3,225.98 | 123.94 | 125.1 |
 
 ### Does a closer fit to the controller teach the student to count?
 
@@ -36527,6 +36537,47 @@ Each gain and loss compares with Pad. Missed counts deliberating teacher success
 | causal | 30 | 5 | 12 | 159 | 6 | 6 | 1 | 42 | 6 | 14.24 | 3226.95 |
 | shuffle | 19 | 0 | 18 | 170 | 16 | 16 | 1 | 32 | 32 | 12.69 | 3226.95 |
 | restore | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 | 0 | 13.88 | 3226.91 |
+
+### What survives outside the final answer direction at block 66?
+
+Eight directions fitted to 32 old calibration quartets captured 95.06% of their total squared interaction length. Each is perpendicular to the final YES versus NO direction. The [intervention protocol](ACTIVATIONS.md#what-does-block-66-compute-outside-the-final-answer-direction) tests whether these directions also matter on new questions in the local 120B teacher. Fit is reserved for aligning the student. First and Second use separate new wordings. Irrelevant changes one detail that should have no effect.
+
+Whole removes the interaction of the two clues after block 66. Answer removes only its projection onto the final scoring direction. Eight removes the projection onto the fitted directions. Remainder removes what is left after those two projections. Each removal starts from the intact teacher. Permuted scrambles the eight-direction change without changing its length. Single removes the same eight directions from an individual state centered at the old calibration mean. Single-permuted scrambles that removal. Replay runs without hooks.
+
+The signed score favors the correct answer when positive. A positive drop means the intervention reduced it. Correct counts use the average of the two scores on each question. Gained and lost compare with intact. Groups require four correct answers. Flips count pairs that disagree when only the irrelevant detail changes. All results here are immediate two-option choices.
+
+**Fit** took 106.08 seconds after startup. The two ordinary runs disagreed on 4 decisions. Capture versus ordinary differed on 1 and 5 decisions. The largest absolute change in the signed mean across these comparisons was 0.0469.
+
+| Removal | Domain | N | Score | Drop | Right | Gained | Lost | Groups | Flips |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| intact | all | 128 | 2.7490 | 0.0000 | 102 | 0 | 0 | 18 | — |
+| intact | balance | 32 | 0.5078 | 0.0000 | 22 | 0 | 0 | 2 | — |
+| intact | logic | 32 | 4.5469 | 0.0000 | 32 | 0 | 0 | 8 | — |
+| intact | evidence | 32 | 4.6680 | 0.0000 | 32 | 0 | 0 | 8 | — |
+| intact | lookup | 32 | 1.2734 | 0.0000 | 16 | 0 | 0 | 0 | — |
+| whole | all | 128 | 0.8125 | 1.9365 | 79 | 0 | 23 | 4 | — |
+| answer | all | 128 | 2.6523 | 0.0967 | 100 | 0 | 2 | 18 | — |
+| eight | all | 128 | 1.0176 | 1.7314 | 89 | 1 | 14 | 11 | — |
+| eight | balance | 32 | 0.2031 | 0.3047 | 14 | 1 | 9 | 0 | — |
+| eight | logic | 32 | 1.8984 | 2.6484 | 30 | 0 | 2 | 6 | — |
+| eight | evidence | 32 | 1.5469 | 3.1211 | 29 | 0 | 3 | 5 | — |
+| eight | lookup | 32 | 0.4219 | 0.8516 | 16 | 0 | 0 | 0 | — |
+| remainder | all | 128 | 2.7061 | 0.0430 | 101 | 0 | 1 | 18 | — |
+| permuted | all | 128 | 2.7773 | -0.0283 | 100 | 1 | 3 | 17 | — |
+| single | all | 128 | 0.8418 | 1.9072 | 84 | 3 | 21 | 4 | — |
+| single | balance | 32 | 0.1875 | 0.3203 | 16 | 3 | 9 | 0 | — |
+| single | logic | 32 | 1.4766 | 3.0703 | 28 | 0 | 4 | 4 | — |
+| single | evidence | 32 | 1.2500 | 3.4180 | 24 | 0 | 8 | 0 | — |
+| single | lookup | 32 | 0.4531 | 0.8203 | 16 | 0 | 0 | 0 | — |
+| single-permuted | all | 128 | 2.7588 | -0.0098 | 102 | 1 | 1 | 17 | — |
+| replay | all | 128 | 2.7285 | 0.0205 | 101 | 0 | 1 | 17 | — |
+
+Shares give the fractions of total squared interaction length. The other columns give signed score drops in each repeat. The three drops need not add up because 22 blocks still act on each changed state.
+
+| Repeat | Answer share | Eight share | Whole | Answer | Eight | Remainder | Permuted | Single | Single-permuted |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1.372% | 75.014% | 1.9707 | 0.1367 | 1.7559 | 0.0703 | 0.0352 | 1.9434 | 0.0156 |
+| 2 | 1.379% | 74.943% | 1.9023 | 0.0566 | 1.7070 | 0.0156 | -0.0918 | 1.8711 | -0.0352 |
 
 ### Did the tied rows improve independent decisions?
 
