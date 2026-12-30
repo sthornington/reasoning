@@ -2,6 +2,8 @@
 
 Protecting the directions used for tool calls preserved 127 of 128 successful searches while the 1.62 GB student improved from 10 to 15 of 32 multiplication pairs. Shuffling the protected directions preserved 114 searches. The protected edit still lost one search and two multiplication pairs the 120B teacher solved.
 
+[On a fresh balanced test](INQUIRY.md#did-the-improvement-repeat-on-new-comparisons), the 1.62 GB student improved from 725 to 770 complete replies. All 45 changes fixed mistakes. The same edit lost 160 previous successes at 1.38 GB. In a separate [autonomous search test](INQUIRY.md#can-the-comparison-wait-for-the-measurement), the wider file gained five and lost two. The 120B teacher solved both losses with more time.
+
 [Rewriting two channels in the final layer](INQUIRY.md#did-two-channels-change-complete-answers) improved both files without increasing their size. On 864 supplied histories the 1.62 GB student went from 730 to 764 complete answers, gaining 35 and losing one. The 1.38 GB model went from 498 to 609, gaining 153 and losing 42. The 120B teacher solved all 864 with its longer budget. [Autonomous search declined](INQUIRY.md#did-the-two-channels-preserve-autonomous-search) at both sizes.
 
 [Reading the wording and the number separately](INQUIRY.md#what-if-the-model-reads-the-wording-and-the-number-separately) worked best at layer 11 in both students. Writing that calculation into layer 11 damaged both models. The layer that makes a decision easy to read can be a poor place to change it.
@@ -9023,6 +9025,17 @@ We exported twelve adapter changes, six at each width. In the [principal change]
 
 The last feed-forward contribution reconstructed from the original weights differs from the recorded contribution by about 0.8% in relative norm at 1.38 GB and 0.6% at 1.62 GB. These are checks on the calculation. Only actual generation from the reloaded files counts toward retention.
 
+**Both primary low-rank edits failed during generation.** The [single-request runs](reports/cognition.md#can-the-final-projection-take-over-the-earlier-readout) on the GB10 give a particularly clear counterexample to using first-token accuracy for model selection.
+
+| File | Correct first word | Complete reply | New | Lost | Another verdict token in the reply |
+|---|---:|---:|---:|---:|---:|
+| 1.38 GB original | 507 | 500 | 0 | 0 | 0 |
+| 1.38 GB contrast | 532 | 114 | 3 | 389 | 695 |
+| 1.62 GB original | 760 | 734 | 0 | 0 | 0 |
+| 1.62 GB contrast | 695 | 670 | 53 | 117 | 0 |
+
+At 1.38 GB all 695 malformed replies contained another YES or NO token after the opening verdict. In 418 of them the first word was correct. The same problem occurred in 139 of 144 CPU replies on four station pairs. The compact edit also failed all 192 autonomous searches. The wider file made 162 decision errors, 25 citation errors and seven formatting errors. The same fitting procedure can damage different parts of generation at different widths.
+
 ### What if the model reads the wording and the number separately?
 
 **Both widths independently picked layer 11.** A direct linear predictor asks whether the answer should be YES. Two separate predictors instead ask whether the wording means “at least” and whether the reading meets the threshold. The answer is YES if the two signs match. In training, the template tells us which comparison was requested. This extra supervision matters. At test time the [two predictions](reports/cognition.md#does-separating-the-operator-and-the-reading-help) use only the same hidden state, with no text parser, second prompt or supplied number.
@@ -9097,6 +9110,50 @@ This shows control over one comparison in two sizes of the same model family. A 
 | 1.62 GB | 133 | 132 | 9 | 10 | 1 | 43 | 43 |
 
 At 1.62 GB the single net loss hides ten previous successes that broke. Two of those ten lost a correct first request. At 1.38 GB none of the nine losses involved losing a correct first request. Protecting only the opening call would leave most of the failures unexplained. The reading control supplies the evidence directly. Its gains cannot compensate for the lost searches.
+
+### Can the comparison wait for the measurement?
+
+**At 1.62 GB, changing both inputs recovered nine of the ten searches lost by the first two-channel edit.** One previously lost search still failed and one additional search broke. The [new constraint](ACTIVATIONS.md#can-the-comparison-wait-for-evidence) reduces the computation when the model still needs a tool. The training data pairs answered questions with their earlier histories, before the model has the measurement. We held the output columns and deployment sizes fixed.
+
+On twelve held-out station pairs, the [average magnitude of the comparison](reports/cognition.md#can-the-two-channels-wait-until-the-measurement-arrives) before receiving the evidence fell from 1.925 to 0.074 in the wider model. The matching random change left it at 1.831. In the narrower model, the intended change reduced the signal from 2.309 to 0.576, yet autonomous search collapsed. A quieter internal signal alone does not establish that the model can navigate a search.
+
+| Model | Complete replies with evidence /864 | Searches /192 | New searches | Previous searches lost | Readings /48 |
+|---|---:|---:|---:|---:|---:|
+| 1.62 GB original | 730 | 133 | 0 | 0 | 43 |
+| Two channels | 764 | 132 | 9 | 10 | 43 |
+| Constrain number | 775 | 135 | 8 | 6 | 43 |
+| Constrain both | 776 | 136 | 5 | 2 | 43 |
+| Random rotation | 764 | 135 | 9 | 7 | 43 |
+| 1.38 GB original | 498 | 37 | 0 | 0 | 1 |
+| Two channels | 609 | 30 | 2 | 9 | 11 |
+| Constrain number | 597 | 28 | 3 | 12 | 5 |
+| Constrain both | 587 | 7 | 0 | 30 | 6 |
+| Random rotation | 575 | 11 | 1 | 27 | 5 |
+
+At 1.62 GB changing both inputs preserved all 730 successful replies on the familiar histories and added 46. In autonomous search it kept all 32 searches the unedited student and the short-budget teacher solved together, adding two of the teacher’s successes. The [longer-budget teacher](reports/cognition.md#which-searches-did-the-model-keep-with-the-new-constraints) solved 188 searches. The edited student missed 55 of them, including both losses. One loss was a first request error, the other a wrong judgment.
+
+The random rotation scored 135 searches, gaining nine and losing seven. At 1.38 GB it scored eleven searches, gaining one and losing 27. The targeted edit’s total at the wider setting is only one higher than the control. Its advantage over the original on searches is inconclusive across topics, with four improving, one declining and 19 tied. The paired test gives p = 0.375.
+
+### Did the improvement repeat on new comparisons?
+
+**Yes at 1.62 GB. All 725 original successes were reproduced exactly.** We froze the models, the primary comparison and the [new questions](ACTIVATIONS.md#can-the-final-layer-preserve-answers-on-a-balanced-comparison) before generation. The test uses 24 new station pairs. It adds rainfall, daylight duration, two new wordings and thresholds with two digits before the decimal point. Half the correct verdicts are YES. All questions include the relevant records and require a correct citation.
+
+| File | Complete /864 | New | Lost | Perfect groups /72 | Stations improved | Worse | Tied |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1.62 GB original | 725 | 0 | 0 | 10 | 0 | 0 | 24 |
+| Two channels | 775 | 50 | 0 | 25 | 21 | 0 | 3 |
+| Constrain both | 770 | 45 | 0 | 23 | 21 | 0 | 3 |
+| Random rotation | 776 | 51 | 0 | 27 | 21 | 0 | 3 |
+| 1.38 GB original | 468 | 0 | 0 | 0 | 0 | 0 | 24 |
+| Two channels | 488 | 167 | 147 | 0 | 11 | 11 | 2 |
+| Constrain both | 471 | 163 | 160 | 0 | 10 | 10 | 4 |
+| Random rotation | 411 | 146 | 203 | 1 | 8 | 13 | 3 |
+
+All 45 changes in the primary 1.62 GB comparison fixed mistakes. Twenty-six switched from YES to NO and 19 from NO to YES. There were 17 gains on wave height, eleven on rainfall and 17 on daylight. Twenty-five were at equality and twenty below the threshold. The two-sided test grouped by station pair gives p = 0.00000095. The [full results](reports/cognition.md#can-the-edit-keep-every-answer-on-new-comparisons) show 94 remaining errors. The largest problem is still equality, which accounts for 63 of them.
+
+**The original two-channel computation already preserved every previous success here.** It shared 44 of the 45 fixes. The random rotation kept the same computation and randomized only the extra change intended to protect searches. It shared all 45 fixes and gained another six. The evidence constraint has no demonstrated advantage for answering these supplied questions. The stronger case for it is retaining previous search successes at 1.62 GB. We have scheduled an additional comparison that silences or reverses the output to test the shared computation directly.
+
+Reloading the two original models reproduced all 1,728 fresh replies exactly. The wider file still occupies 1,621,321,088 bytes including the adapter and stores 2,785,542,144 parameters. Its reported buffers totaled 3,460.58 MiB before and after. The two batches took 30.5 and 30.6 seconds respectively. One timing measurement cannot establish equal speed. This test demonstrates retention of earlier student successes on one task, with no further compression. The narrower transfer failed, and two independent searches still broke.
 
 ### Did protection repeat at 1.38 GB?
 

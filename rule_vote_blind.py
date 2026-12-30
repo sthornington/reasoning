@@ -6,6 +6,7 @@ import sys
 
 import rule_vote_conditional as c
 import rule_vote_product_trial as t
+from followups import row
 from inquiry import write
 from skills_probe import digest
 from width_study import read
@@ -100,24 +101,36 @@ def arms(s):
     return s.PARENT, s.ARMS[1], s.plain, s.ARMS[2], s.reset
 
 
+def diagnostics(s):
+    return (
+        s.original.prefix + "-25-off",
+        s.original.prefix + "-25-reverse",
+        s.original.reset,
+    )
+
+
+def participants(s):
+    return (*arms(s), *diagnostics(s))
+
+
 def marker(k, mode="direct"):
     if not (
         (k == TEACHER and mode in fin.MODES)
-        or (mode == "direct" and any(k in arms(s) for s in c.STUDIES))
+        or (mode == "direct" and any(k in participants(s) for s in c.STUDIES))
     ):
         raise ValueError("Unknown participant")
     return ROOT / (k + "-" + mode + ".json")
 
 
 def study(k):
-    (s,) = (s for s in c.STUDIES if k in arms(s))
+    (s,) = (s for s in c.STUDIES if k in participants(s))
     return s
 
 
 def files(s, k):
-    if k in (s.PARENT, s.reset):
+    if k in (s.PARENT, s.reset, s.original.reset):
         return t.w.p.files(s.width)
-    source = s.original if k == s.plain else s
+    source = s.original if k in s.original.ARMS else s
     return source.model(k), source.path(k)
 
 
@@ -127,10 +140,10 @@ def cfg(k, mode):
     base.pop("tokens")
     if k != TEACHER:
         s = study(k)
-        if k in (s.PARENT, s.reset):
+        if k in (s.PARENT, s.reset, s.original.reset):
             info = t.w.p.parent(s.base)
         else:
-            info = (s.original if k == s.plain else s).records()["files"][k]
+            info = (s.original if k in s.original.ARMS else s).records()["files"][k]
         base.update(model=info["model"], adapter=info["sha256"], arm=k)
     return {**base, "cases": digest(cases()), "study": "balanced"}
 
@@ -157,7 +170,7 @@ def checked(k, mode="direct", file=None):
     if k != TEACHER:
         fin.station.validate_buffers(data["buffers"])
         s = study(k)
-        if k == s.reset:
+        if k in (s.reset, s.original.reset):
             checked(s.PARENT)
             if data["replies"] != read(marker(s.PARENT))["data"]["replies"]:
                 raise ValueError("Restoration changed replies")
@@ -205,13 +218,17 @@ def run(k):
 def job(s, k):
     from campaign import Work
 
-    if k not in arms(s):
+    if k not in participants(s):
         raise ValueError("Unregistered model")
     deps = [c.DONE, t.marker(s, s.ARMS[1], "independent")]
     if k != s.PARENT:
         deps.append(marker(s.PARENT))
     if k == s.reset:
         deps.extend(marker(a) for a in arms(s)[1:-1])
+    if k in diagnostics(s):
+        deps.append(marker(s.reset))
+    if k == s.original.reset:
+        deps.extend(marker(a) for a in diagnostics(s)[:-1])
     return Work(
         "vote-balanced-" + k,
         marker(k),
@@ -235,6 +252,126 @@ def jobs():
     for index in (0, 1, 2, 3, 4):
         for s in (c.WIDE, c.SMALL):
             yield job(s, arms(s)[index])
+
+
+def diagnostic_jobs():
+    for i in range(3):
+        for s in (c.WIDE, c.SMALL):
+            yield job(s, diagnostics(s)[i])
+
+
+def splits(hits):
+    return [
+        *(sum(i % 36 // 12 == j for i in hits) for j in range(3)),
+        *(sum(i % 4 == j for i in hits) for j in range(4)),
+        *(sum(i // 36 % 2 == j for i in hits) for j in range(2)),
+    ]
+
+
+def changes(prior, current, before, after):
+    """Account for every changed response, including changed failures."""
+    if len(prior) != 864 or len(current) != 864:
+        raise ValueError("Wrong number of replies")
+    changed = {i for i, (a, b) in enumerate(zip(prior, current, strict=True)) if a != b}
+    if not (before ^ after) <= changed:
+        raise ValueError("Score changed without a changed answer")
+    switches = [
+        ((prior[i][0].split() or [""])[0], (current[i][0].split() or [""])[0])
+        for i in changed
+    ]
+    return [
+        len(changed),
+        len(before - changed),
+        switches.count(("YES", "NO")),
+        switches.count(("NO", "YES")),
+        *(sum(i % 12 // 4 == j for i in after - before) for j in range(3)),
+        *(sum(i % 12 // 4 == j for i in before - after) for j in range(3)),
+    ]
+
+
+def report():
+    rows, details, switched = [], [], []
+    refs = {
+        mode: checked(TEACHER, mode)
+        for mode in fin.MODES
+        if marker(TEACHER, mode).is_file()
+    }
+
+    def add(name, hits, groups, base, ms, buf):
+        better, worse, tied, p = h.u.paired(base, hits)
+        missed = [len(refs[m][0] - hits) if m in refs else "—" for m in fin.MODES]
+        rows.append(
+            row(
+                name,
+                len(hits),
+                len(hits - base),
+                len(base - hits),
+                len(groups),
+                better,
+                worse,
+                tied,
+                f"{p:.5g}",
+                *missed,
+                buf,
+                f"{ms:.1f}",
+            )
+        )
+        details.append(row(name, *splits(hits)))
+
+    for m, (hits, groups) in refs.items():
+        add(
+            "120B " + m,
+            hits,
+            groups,
+            hits,
+            read(marker(TEACHER, m))["data"]["seconds"],
+            "—",
+        )
+    for s in (c.WIDE, c.SMALL):
+        if not marker(s.PARENT).is_file():
+            continue
+        base = checked(s.PARENT)[0]
+        original = read(marker(s.PARENT))["data"]["replies"]
+        for k in participants(s):
+            if not marker(k).is_file():
+                continue
+            hits, groups = checked(k)
+            data = read(marker(k))["data"]
+            switched.append(row(k, *changes(original, data["replies"], base, hits)))
+            add(
+                k,
+                hits,
+                groups,
+                base,
+                data["seconds"],
+                f"{sum(data['buffers'].values()):,.2f}",
+            )
+    if not rows:
+        return []
+    return [
+        "### Can the edit keep every answer on new comparisons?",
+        "",
+        "All files and the [balanced test](ACTIVATIONS.md#can-the-final-layer-preserve-answers-on-a-balanced-comparison) were fixed before generating replies. The two-input constraint at 1.62 GB is the primary comparison. Other student rows use the unedited file of their own width as reference. The teacher rows use themselves. Better, Worse and Tied count station pairs across all three subjects. The two-sided test swaps labels within whole station pairs. Misses count teacher successes lost under each token limit when measured. MiB covers reported buffers. Times cover generation in batches.",
+        "",
+        "The initial comparison ends with each wait-origin replay. Off and reverse are follow-up controls added after observing the primary results. They silence and reverse the output of the original programmed channels. Each is followed in the schedule by a separate restoration for that width.",
+        "",
+        "| File | Complete /864 | Gained | Lost | Groups /72 | Better | Worse | Tied | p | Missed at 24 | Missed at 768 | MiB | Seconds |",
+        "|---|" + "---:|" * 12,
+        *rows,
+        "",
+        "Require the verdict, card identifier and reading. Each group contains all twelve wordings and offsets for one subject and record. Each subject has 288 questions. Each wording has 216. The last two columns distinguish thresholds with one and two digits before the decimal point, with 432 questions each.",
+        "",
+        "| File | Waves | Rain | Daylight | At least | Below | No less than | Lower than | One digit | Two digits |",
+        "|---|" + "---:|" * 9,
+        *details,
+        "",
+        "Changed includes every difference in reply text, length or completion flag. Identical wins counts the original successes reproduced exactly. The two switches count changed verdicts in either direction. Gains and losses split by the reading relative to the threshold.",
+        "",
+        "| File | Changed | Identical wins | YES to NO | NO to YES | Won below | Won equal | Won above | Lost below | Lost equal | Lost above |",
+        "|---|" + "---:|" * 10,
+        *switched,
+        "",
+    ]
 
 
 if __name__ == "__main__":

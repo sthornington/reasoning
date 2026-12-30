@@ -159,7 +159,44 @@ def controls():
     ]
 
 
+def tool_retention(studies):
+    import rule_anchor_report as a
+    import rule_math_guard_report as guard
+    import rule_transfer_work as work
+
+    rows = []
+    if not any(a.trial.marker(s.ARMS[1], "direct").exists() for s in studies):
+        return []
+    convert, direct, labels = a.headings("direct")
+    longer = convert(work.work.target(work.work.MODE))
+    for s in studies:
+        if not a.trial.marker(s.ARMS[1], "direct").exists():
+            continue
+        for key in (s.PARENT, s.plain, *s.ARMS):
+            if not a.trial.marker(key, "direct").exists():
+                continue
+            current = convert(a.trial.checked(key, "direct")[0])
+            if key == s.PARENT:
+                base = current
+            for label in labels:
+                changes = guard.changes(
+                    base[label][1], current[label][1], direct[label][1], longer[label][1]
+                )
+                rows.append(row(key, label, *changes))
+    return [
+        "### Which searches did the model keep with the new constraints?",
+        "",
+        "All students use 24 tokens per action on the same 192 searches and 48 readings. Gained and lost compare with the unedited model of the same width. Lost 24 and Lost 768 restrict the losses to cases the 120B teacher solved at each budget. Missed 768 includes every longer-budget teacher success that the student missed. The teacher solved 47 searches at 24 tokens and 188 at 768 tokens.",
+        "",
+        "| File | Task | Solved | Gained | Lost | Lost 24 | Lost 768 | Missed 768 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def conditional():
+    import rule_vote_blind as blind
     import rule_vote_conditional as c
 
     if not c.DONE.exists():
@@ -183,6 +220,8 @@ def conditional():
         "",
         *evaluations("independent", c.STUDIES),
         *evaluations("third", c.STUDIES),
+        *tool_retention(c.STUDIES),
+        *blind.report(),
     ]
 
 

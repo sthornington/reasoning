@@ -33530,9 +33530,24 @@ Reconstruction checks compare with recorded original states on the same 864 prom
 
 **CPU runs with 144 questions.** Each measurement uses one prompt at a time. First requires a correct first token. Agreement counts matching first choices between the forecast and execution. Error is the mean absolute difference in YES minus NO scores. Complete requires the right card and reading in addition to the verdict. Each group requires twelve complete replies. Teacher losses count successes by the 120B reference missed here, separately at 24 and 768 tokens. Times include model startup and generation. Buffers exclude other process memory. CPU uses four complete station pairs under a concurrent GPU workload, so its times depend on that load.
 
-| File | First | Agreement | Error | Complete | Gained | Lost | Groups | Lost at 24 | Lost at 768 | MiB | Seconds |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| compact-high | 80 | 135 | 0.1360 | 80 | 0 | 0 | 0 | 51 | 64 | 1,650.08 | 933.1 |
+Repeated counts replies beginning with YES or NO and producing either verdict token again in the continuation. Each reply counts at most once.
+
+| File | First | Agreement | Error | Complete | Repeated | Gained | Lost | Groups | Lost at 24 | Lost at 768 | MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact-high | 80 | 135 | 0.1360 | 80 | 0 | 0 | 0 | 0 | 51 | 64 | 1,650.08 | 933.1 |
+| project138-contrast | 90 | 136 | 1.7006 | 4 | 139 | 0 | 76 | 0 | 127 | 140 | 1,650.08 | 776.3 |
+| project138-soft | 91 | 129 | 1.7086 | 2 | 142 | 0 | 78 | 0 | 129 | 142 | 1,650.08 | 779.0 |
+
+**GPU runs with 864 questions.** Each measurement uses one prompt at a time. First requires a correct first token. Agreement counts matching first choices between the forecast and execution. Error is the mean absolute difference in YES minus NO scores. Complete requires the right card and reading in addition to the verdict. Each group requires twelve complete replies. Teacher losses count successes by the 120B reference missed here, separately at 24 and 768 tokens. Times include model startup and generation. Buffers exclude other process memory. CPU uses four complete station pairs under a concurrent GPU workload, so its times depend on that load.
+
+Repeated counts replies beginning with YES or NO and producing either verdict token again in the continuation. Each reply counts at most once.
+
+| File | First | Agreement | Error | Complete | Repeated | Gained | Lost | Groups | Lost at 24 | Lost at 768 | MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact-high | 507 | 864 | 0.0000 | 500 | 0 | 0 | 0 | 0 | 285 | 364 | 1,977.11 | 92.3 |
+| project138-contrast | 532 | 860 | 0.1452 | 114 | 695 | 3 | 389 | 0 | 661 | 750 | 1,977.11 | 90.3 |
+| paired-low | 760 | 864 | 0.0000 | 734 | 0 | 0 | 0 | 20 | 73 | 130 | 2,204.73 | 104.3 |
+| project162-contrast | 695 | 853 | 0.0302 | 670 | 0 | 53 | 117 | 19 | 165 | 194 | 2,204.73 | 103.8 |
 
 ### Does separating the operator and the reading help?
 
@@ -33614,6 +33629,114 @@ Agree compares the first word to the local product reconstructed from the origin
 | gatepair162-25-off | 757 | 0 | 27 | 775 | 0 | 0 | 0 | 0 |
 | gatepair162-25-on | 791 | 0 | 27 | 811 | 36 | 0 | 35 | 1 |
 | gatepair162-25-reverse | 685 | 0 | 24 | 701 | 0 | 74 | 2 | 71 |
+
+### Can the two channels wait until the measurement arrives?
+
+Keep the same final layer, channels, output columns and adapter. Number changes just the numerical input. Both also changes the operator input. Random rotates both changes while preserving their lengths and inner product before quantization. All three preserve the original response on complete calibration inputs before rounding. Each file has the same parameter count and byte size as its original.
+
+Measure the mean absolute product inside the two channels after reloading the quantized files. The 216 complete histories and 108 earlier histories came from the same twelve training pairs. The other 108 earlier histories are from twelve different pairs. Earlier histories still require a card or an archive lookup. Held-out strength measures how much of this signal remains before receiving evidence. Only a subsequent search test can establish whether that matters.
+
+| Model | Complete signs right /216 | Complete strength | Earlier training strength | Earlier held-out strength |
+|---|---:|---:|---:|---:|
+| gatepair138-25-on | 216 | 1.9961 | 2.4472 | 2.3090 |
+| wait138-number | 215 | 2.0548 | 0.7279 | 1.6708 |
+| wait138-both | 215 | 1.8219 | 0.1639 | 0.5759 |
+| wait138-random | 216 | 1.9639 | 2.4224 | 2.3608 |
+| gatepair162-25-on | 216 | 2.5800 | 2.4050 | 1.9248 |
+| wait162-number | 216 | 2.4088 | 0.5364 | 0.7949 |
+| wait162-both | 216 | 2.4091 | 0.0081 | 0.0737 |
+| wait162-random | 216 | 2.5881 | 2.2496 | 1.8308 |
+
+**Independent generation.** All 864 responses require the correct decision, identifier and reading. The last subject is wind on Independent and temperature on Third. The last two loss columns count 120B successes missed at each of the teacher’s two token limits. Times cover batched generation. Reported buffer memory excludes other process allocations.
+
+Comparisons require correct answers and citations for one wording at all three or five values, including equality. Groups require that result for all four wordings.
+
+| File | Complete | Gained | Lost | Comparisons /288 | Groups /72 | Wave | Quake | Last subject | Lost at 24 | Lost at 768 | MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact-high | 498 | 0 | 0 | 3 | 0 | 165 | 167 | 166 | 287 | 366 | 3,226.91 | 25.8 |
+| wait138-number | 597 | 135 | 36 | 101 | 2 | 199 | 214 | 184 | 227 | 267 | 3,226.91 | 25.5 |
+| wait138-both | 587 | 135 | 46 | 88 | 2 | 188 | 208 | 191 | 222 | 277 | 3,226.91 | 27.1 |
+| wait138-random | 575 | 149 | 72 | 104 | 3 | 189 | 205 | 181 | 251 | 289 | 3,226.91 | 26.6 |
+| paired-low | 730 | 0 | 0 | 163 | 19 | 246 | 247 | 237 | 76 | 134 | 3,460.58 | 28.2 |
+| wait162-number | 775 | 45 | 0 | 205 | 35 | 257 | 269 | 249 | 57 | 89 | 3,460.58 | 28.4 |
+| wait162-both | 776 | 46 | 0 | 206 | 36 | 257 | 270 | 249 | 56 | 88 | 3,460.58 | 28.1 |
+| wait162-random | 764 | 35 | 1 | 194 | 28 | 256 | 262 | 246 | 62 | 100 | 3,460.58 | 27.4 |
+
+### Which searches did the model keep with the new constraints?
+
+All students use 24 tokens per action on the same 192 searches and 48 readings. Gained and lost compare with the unedited model of the same width. Lost 24 and Lost 768 restrict the losses to cases the 120B teacher solved at each budget. Missed 768 includes every longer-budget teacher success that the student missed. The teacher solved 47 searches at 24 tokens and 188 at 768 tokens.
+
+| File | Task | Solved | Gained | Lost | Lost 24 | Lost 768 | Missed 768 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| compact-high | All searches | 37 | 0 | 0 | 0 | 0 | 152 |
+| compact-high | All readings | 1 | 0 | 0 | 0 | 0 | 47 |
+| gatepair138-25-on | All searches | 30 | 2 | 9 | 4 | 9 | 159 |
+| gatepair138-25-on | All readings | 11 | 10 | 0 | 0 | 0 | 37 |
+| wait138-number | All searches | 28 | 3 | 12 | 5 | 12 | 161 |
+| wait138-number | All readings | 5 | 4 | 0 | 0 | 0 | 43 |
+| wait138-both | All searches | 7 | 0 | 30 | 7 | 29 | 181 |
+| wait138-both | All readings | 6 | 5 | 0 | 0 | 0 | 42 |
+| wait138-random | All searches | 11 | 1 | 27 | 6 | 26 | 177 |
+| wait138-random | All readings | 5 | 5 | 1 | 1 | 1 | 43 |
+| paired-low | All searches | 133 | 0 | 0 | 0 | 0 | 57 |
+| paired-low | All readings | 43 | 0 | 0 | 0 | 0 | 5 |
+| gatepair162-25-on | All searches | 132 | 9 | 10 | 1 | 10 | 59 |
+| gatepair162-25-on | All readings | 43 | 0 | 0 | 0 | 0 | 5 |
+| wait162-number | All searches | 135 | 8 | 6 | 0 | 6 | 56 |
+| wait162-number | All readings | 43 | 0 | 0 | 0 | 0 | 5 |
+| wait162-both | All searches | 136 | 5 | 2 | 0 | 2 | 55 |
+| wait162-both | All readings | 43 | 0 | 0 | 0 | 0 | 5 |
+| wait162-random | All searches | 135 | 9 | 7 | 0 | 7 | 57 |
+| wait162-random | All readings | 43 | 0 | 0 | 0 | 0 | 5 |
+
+### Can the edit keep every answer on new comparisons?
+
+All files and the [balanced test](ACTIVATIONS.md#can-the-final-layer-preserve-answers-on-a-balanced-comparison) were fixed before generating replies. The two-input constraint at 1.62 GB is the primary comparison. Other student rows use the unedited file of their own width as reference. The teacher rows use themselves. Better, Worse and Tied count station pairs across all three subjects. The two-sided test swaps labels within whole station pairs. Misses count teacher successes lost under each token limit when measured. MiB covers reported buffers. Times cover generation in batches.
+
+The initial comparison ends with each wait-origin replay. Off and reverse are follow-up controls added after observing the primary results. They silence and reverse the output of the original programmed channels. Each is followed in the schedule by a separate restoration for that width.
+
+| File | Complete /864 | Gained | Lost | Groups /72 | Better | Worse | Tied | p | Missed at 24 | Missed at 768 | MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| paired-low | 725 | 0 | 0 | 10 | 0 | 0 | 24 | 1 | — | — | 3,460.58 | 30.5 |
+| wait162-both | 770 | 45 | 0 | 23 | 21 | 0 | 3 | 9.5367e-07 | — | — | 3,460.58 | 30.6 |
+| gatepair162-25-on | 775 | 50 | 0 | 25 | 21 | 0 | 3 | 9.5367e-07 | — | — | 3,460.58 | 30.7 |
+| wait162-random | 776 | 51 | 0 | 27 | 21 | 0 | 3 | 9.5367e-07 | — | — | 3,460.58 | 30.3 |
+| wait162-origin | 725 | 0 | 0 | 10 | 0 | 0 | 24 | 1 | — | — | 3,460.58 | 30.1 |
+| compact-high | 468 | 0 | 0 | 0 | 0 | 0 | 24 | 1 | — | — | 3,226.91 | 27.9 |
+| wait138-both | 471 | 163 | 160 | 0 | 10 | 10 | 4 | 0.93221 | — | — | 3,226.91 | 28.8 |
+| gatepair138-25-on | 488 | 167 | 147 | 0 | 11 | 11 | 2 | 0.17608 | — | — | 3,226.91 | 27.8 |
+| wait138-random | 411 | 146 | 203 | 1 | 8 | 13 | 3 | 0.11904 | — | — | 3,226.91 | 30.4 |
+| wait138-origin | 468 | 0 | 0 | 0 | 0 | 0 | 24 | 1 | — | — | 3,226.91 | 27.1 |
+
+Require the verdict, card identifier and reading. Each group contains all twelve wordings and offsets for one subject and record. Each subject has 288 questions. Each wording has 216. The last two columns distinguish thresholds with one and two digits before the decimal point, with 432 questions each.
+
+| File | Waves | Rain | Daylight | At least | Below | No less than | Lower than | One digit | Two digits |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| paired-low | 255 | 238 | 232 | 214 | 148 | 207 | 156 | 372 | 353 |
+| wait162-both | 272 | 249 | 249 | 215 | 175 | 207 | 173 | 403 | 367 |
+| gatepair162-25-on | 273 | 253 | 249 | 216 | 175 | 207 | 177 | 405 | 370 |
+| wait162-random | 274 | 251 | 251 | 216 | 176 | 207 | 177 | 407 | 369 |
+| wait162-origin | 255 | 238 | 232 | 214 | 148 | 207 | 156 | 372 | 353 |
+| compact-high | 151 | 160 | 157 | 121 | 114 | 112 | 121 | 232 | 236 |
+| wait138-both | 164 | 148 | 159 | 125 | 132 | 63 | 151 | 234 | 237 |
+| gatepair138-25-on | 166 | 171 | 151 | 98 | 169 | 49 | 172 | 249 | 239 |
+| wait138-random | 150 | 137 | 124 | 83 | 138 | 47 | 143 | 215 | 196 |
+| wait138-origin | 151 | 160 | 157 | 121 | 114 | 112 | 121 | 232 | 236 |
+
+Changed includes every difference in reply text, length or completion flag. Identical wins counts the original successes reproduced exactly. The two switches count changed verdicts in either direction. Gains and losses split by the reading relative to the threshold.
+
+| File | Changed | Identical wins | YES to NO | NO to YES | Won below | Won equal | Won above | Lost below | Lost equal | Lost above |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| paired-low | 0 | 725 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| wait162-both | 45 | 725 | 26 | 19 | 20 | 25 | 0 | 0 | 0 | 0 |
+| gatepair162-25-on | 50 | 725 | 30 | 20 | 20 | 29 | 1 | 0 | 0 | 0 |
+| wait162-random | 51 | 725 | 29 | 22 | 22 | 28 | 1 | 0 | 0 | 0 |
+| wait162-origin | 0 | 725 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| compact-high | 0 | 468 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| wait138-both | 363 | 308 | 188 | 121 | 54 | 47 | 62 | 48 | 47 | 65 |
+| gatepair138-25-on | 321 | 321 | 183 | 135 | 77 | 31 | 59 | 39 | 42 | 66 |
+| wait138-random | 434 | 265 | 182 | 125 | 65 | 30 | 51 | 50 | 68 | 85 |
+| wait138-origin | 0 | 468 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Did the tied rows improve independent decisions?
 
@@ -34776,6 +34899,61 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | direct | span138-local | facts | 144 | 113 | 113 | 0 | 0 | 0 | 0 | 60 | 42 | 18 |
 | direct | span138-local | web | 48 | 7 | 11 | 4 | 0 | 1 | 0 | 23 | 10 | 13 |
 
+### What does the last projection retain at 1.38 GB?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | project138-contrast | intact | All searches | 192 | 29 | 0 | 0 | 29 | 47 | 0 | 47 | 0 | 10 |
+| direct | project138-contrast | intact | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| direct | project138-contrast | compact-high | All searches | 192 | 37 | 0 | 0 | 37 | 47 | 0 | 47 | 0 | 7 |
+| direct | project138-contrast | compact-high | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | project138-contrast | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | project138-contrast | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | project138-contrast | Web | 48 | 29 | 0 | 0 | 29 | 0 | 29 | 0 | 0 | 0 | 0 | 0 |
+| direct | project138-contrast | Read | 48 | 36 | 0 | 0 | 36 | 0 | 0 | 0 | 0 | 36 | 0 | 0 |
+
+The table below counts individual tool decisions against compact-high. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | compact-high | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | project138-contrast | Database then web | 96 | 15 | 0 | 0 | 15 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
+| direct | project138-contrast | Database | 48 | 18 | 0 | 0 | 18 | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
+| direct | project138-contrast | Web | 48 | 4 | 0 | 0 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| direct | project138-contrast | Read | 48 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | project138-contrast | intact | All searches | All | 0 | 29 | 0 | 10 | 14 | 0.00195312 |
+| direct | project138-contrast | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
+| direct | project138-contrast | intact | All readings | All | 0 | 36 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | project138-contrast | intact | All readings | Teacher | 0 | 28 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | project138-contrast | compact-high | All searches | All | 0 | 37 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | project138-contrast | compact-high | All searches | Teacher | 0 | 7 | 0 | 7 | 17 | 0.015625 |
+| direct | project138-contrast | compact-high | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | project138-contrast | compact-high | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | project138-contrast | 12.81 | 3,226.91 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is compact-high. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | project138-contrast | facts | 144 | 113 | 0 | 0 | 113 | 0 | 33 | 60 | 0 | 60 |
+| direct | project138-contrast | web | 48 | 7 | 0 | 0 | 7 | 0 | 4 | 23 | 0 | 23 |
+
 ### Can two channels preserve the smaller file's searches?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
@@ -34885,6 +35063,316 @@ These paired opening counts require the correct tool and argument. Each Year wor
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | direct | gatepair162-25-on | facts | 144 | 143 | 142 | 1 | 2 | 1 | 2 | 60 | 60 | 0 |
 | direct | gatepair162-25-on | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+
+### Does waiting for evidence help searches at 1.38 GB?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | wait138-number | intact | All searches | 192 | 29 | 28 | 25 | 26 | 47 | 4 | 43 | 2 | 8 |
+| direct | wait138-number | intact | All readings | 48 | 36 | 5 | 0 | 31 | 33 | 3 | 30 | 0 | 25 |
+| direct | wait138-number | compact-high | All searches | 192 | 37 | 28 | 3 | 12 | 47 | 4 | 43 | 2 | 5 |
+| direct | wait138-number | compact-high | All readings | 48 | 1 | 5 | 4 | 0 | 33 | 3 | 30 | 2 | 0 |
+| direct | wait138-number | gatepair138-25-on | All searches | 192 | 30 | 28 | 3 | 5 | 47 | 4 | 43 | 1 | 1 |
+| direct | wait138-number | gatepair138-25-on | All readings | 48 | 11 | 5 | 1 | 7 | 33 | 3 | 30 | 1 | 4 |
+| direct | wait138-number | wait138-both | All searches | 192 | 7 | 28 | 21 | 0 | 47 | 4 | 43 | 4 | 0 |
+| direct | wait138-number | wait138-both | All readings | 48 | 6 | 5 | 4 | 5 | 33 | 3 | 30 | 2 | 4 |
+| direct | wait138-number | wait138-random | All searches | 192 | 11 | 28 | 18 | 1 | 47 | 4 | 43 | 3 | 0 |
+| direct | wait138-number | wait138-random | All readings | 48 | 5 | 5 | 3 | 3 | 33 | 3 | 30 | 2 | 3 |
+| direct | wait138-both | intact | All searches | 192 | 29 | 7 | 7 | 29 | 47 | 0 | 47 | 0 | 10 |
+| direct | wait138-both | intact | All readings | 48 | 36 | 6 | 0 | 30 | 33 | 5 | 28 | 0 | 23 |
+| direct | wait138-both | compact-high | All searches | 192 | 37 | 7 | 0 | 30 | 47 | 0 | 47 | 0 | 7 |
+| direct | wait138-both | compact-high | All readings | 48 | 1 | 6 | 5 | 0 | 33 | 5 | 28 | 4 | 0 |
+| direct | wait138-both | gatepair138-25-on | All searches | 192 | 30 | 7 | 0 | 23 | 47 | 0 | 47 | 0 | 4 |
+| direct | wait138-both | gatepair138-25-on | All readings | 48 | 11 | 6 | 5 | 10 | 33 | 5 | 28 | 4 | 5 |
+| direct | wait138-both | wait138-number | All searches | 192 | 28 | 7 | 0 | 21 | 47 | 0 | 47 | 0 | 4 |
+| direct | wait138-both | wait138-number | All readings | 48 | 5 | 6 | 5 | 4 | 33 | 5 | 28 | 4 | 2 |
+| direct | wait138-both | wait138-random | All searches | 192 | 11 | 7 | 3 | 7 | 47 | 0 | 47 | 0 | 1 |
+| direct | wait138-both | wait138-random | All readings | 48 | 5 | 6 | 5 | 4 | 33 | 5 | 28 | 4 | 3 |
+| direct | wait138-random | intact | All searches | 192 | 29 | 11 | 9 | 27 | 47 | 1 | 46 | 0 | 9 |
+| direct | wait138-random | intact | All readings | 48 | 36 | 5 | 0 | 31 | 33 | 4 | 29 | 0 | 24 |
+| direct | wait138-random | compact-high | All searches | 192 | 37 | 11 | 1 | 27 | 47 | 1 | 46 | 0 | 6 |
+| direct | wait138-random | compact-high | All readings | 48 | 1 | 5 | 5 | 1 | 33 | 4 | 29 | 4 | 1 |
+| direct | wait138-random | gatepair138-25-on | All searches | 192 | 30 | 11 | 1 | 20 | 47 | 1 | 46 | 0 | 3 |
+| direct | wait138-random | gatepair138-25-on | All readings | 48 | 11 | 5 | 1 | 7 | 33 | 4 | 29 | 1 | 3 |
+| direct | wait138-random | wait138-number | All searches | 192 | 28 | 11 | 1 | 18 | 47 | 1 | 46 | 0 | 3 |
+| direct | wait138-random | wait138-number | All readings | 48 | 5 | 5 | 3 | 3 | 33 | 4 | 29 | 3 | 2 |
+| direct | wait138-random | wait138-both | All searches | 192 | 7 | 11 | 7 | 3 | 47 | 1 | 46 | 1 | 0 |
+| direct | wait138-random | wait138-both | All readings | 48 | 6 | 5 | 4 | 5 | 33 | 4 | 29 | 3 | 4 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | wait138-number | Database then web | 96 | 0 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait138-number | Database | 48 | 0 | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait138-number | Web | 48 | 29 | 6 | 3 | 26 | 21 | 3 | 0 | 0 | 0 | 2 | 0 |
+| direct | wait138-number | Read | 48 | 36 | 5 | 0 | 31 | 0 | 0 | 0 | 20 | 11 | 0 | 0 |
+| direct | wait138-both | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait138-both | Database | 48 | 0 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait138-both | Web | 48 | 29 | 0 | 0 | 29 | 16 | 11 | 0 | 0 | 1 | 1 | 0 |
+| direct | wait138-both | Read | 48 | 36 | 6 | 0 | 30 | 0 | 0 | 0 | 13 | 13 | 4 | 0 |
+| direct | wait138-random | Database then web | 96 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait138-random | Database | 48 | 0 | 8 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait138-random | Web | 48 | 29 | 2 | 0 | 27 | 17 | 9 | 0 | 0 | 0 | 1 | 0 |
+| direct | wait138-random | Read | 48 | 36 | 5 | 0 | 31 | 0 | 0 | 0 | 19 | 11 | 1 | 0 |
+
+The table below counts individual tool decisions against compact-high. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | compact-high | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | wait138-number | Database then web | 96 | 15 | 5 | 0 | 10 | 0 | 0 | 6 | 0 | 2 | 2 | 0 |
+| direct | wait138-number | Database | 48 | 18 | 17 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| direct | wait138-number | Web | 48 | 4 | 6 | 3 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait138-number | Read | 48 | 1 | 5 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait138-both | Database then web | 96 | 15 | 0 | 0 | 15 | 0 | 2 | 11 | 0 | 2 | 0 | 0 |
+| direct | wait138-both | Database | 48 | 18 | 7 | 0 | 11 | 0 | 3 | 0 | 0 | 8 | 0 | 0 |
+| direct | wait138-both | Web | 48 | 4 | 0 | 0 | 4 | 0 | 2 | 0 | 0 | 2 | 0 | 0 |
+| direct | wait138-both | Read | 48 | 1 | 6 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait138-random | Database then web | 96 | 15 | 1 | 0 | 14 | 0 | 8 | 2 | 0 | 1 | 3 | 0 |
+| direct | wait138-random | Database | 48 | 18 | 8 | 1 | 11 | 0 | 5 | 0 | 0 | 4 | 2 | 0 |
+| direct | wait138-random | Web | 48 | 4 | 2 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | wait138-random | Read | 48 | 1 | 5 | 5 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | wait138-number | intact | All searches | All | 25 | 26 | 10 | 8 | 6 | 1 |
+| direct | wait138-number | intact | All searches | Teacher | 2 | 8 | 1 | 5 | 18 | 0.15625 |
+| direct | wait138-number | intact | All readings | All | 0 | 31 | 0 | 21 | 3 | 9.53674e-07 |
+| direct | wait138-number | intact | All readings | Teacher | 0 | 25 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | wait138-number | compact-high | All searches | All | 3 | 12 | 2 | 9 | 13 | 0.046875 |
+| direct | wait138-number | compact-high | All searches | Teacher | 2 | 5 | 2 | 5 | 17 | 0.453125 |
+| direct | wait138-number | compact-high | All readings | All | 4 | 0 | 4 | 0 | 20 | 0.125 |
+| direct | wait138-number | compact-high | All readings | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | wait138-number | gatepair138-25-on | All searches | All | 3 | 5 | 3 | 5 | 16 | 0.726562 |
+| direct | wait138-number | gatepair138-25-on | All searches | Teacher | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | wait138-number | gatepair138-25-on | All readings | All | 1 | 7 | 1 | 7 | 16 | 0.0703125 |
+| direct | wait138-number | gatepair138-25-on | All readings | Teacher | 1 | 4 | 1 | 4 | 19 | 0.375 |
+| direct | wait138-number | wait138-both | All searches | All | 21 | 0 | 15 | 0 | 9 | 6.10352e-05 |
+| direct | wait138-number | wait138-both | All searches | Teacher | 4 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | wait138-number | wait138-both | All readings | All | 4 | 5 | 2 | 3 | 19 | 1 |
+| direct | wait138-number | wait138-both | All readings | Teacher | 2 | 4 | 2 | 4 | 18 | 0.6875 |
+| direct | wait138-number | wait138-random | All searches | All | 18 | 1 | 13 | 0 | 11 | 0.000244141 |
+| direct | wait138-number | wait138-random | All searches | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | wait138-number | wait138-random | All readings | All | 3 | 3 | 3 | 3 | 18 | 1 |
+| direct | wait138-number | wait138-random | All readings | Teacher | 2 | 3 | 2 | 3 | 19 | 1 |
+| direct | wait138-both | intact | All searches | All | 7 | 29 | 2 | 10 | 12 | 0.00683594 |
+| direct | wait138-both | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
+| direct | wait138-both | intact | All readings | All | 0 | 30 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | wait138-both | intact | All readings | Teacher | 0 | 23 | 0 | 16 | 8 | 3.05176e-05 |
+| direct | wait138-both | compact-high | All searches | All | 0 | 30 | 0 | 17 | 7 | 1.52588e-05 |
+| direct | wait138-both | compact-high | All searches | Teacher | 0 | 7 | 0 | 7 | 17 | 0.015625 |
+| direct | wait138-both | compact-high | All readings | All | 5 | 0 | 5 | 0 | 19 | 0.0625 |
+| direct | wait138-both | compact-high | All readings | Teacher | 4 | 0 | 4 | 0 | 20 | 0.125 |
+| direct | wait138-both | gatepair138-25-on | All searches | All | 0 | 23 | 0 | 17 | 7 | 1.52588e-05 |
+| direct | wait138-both | gatepair138-25-on | All searches | Teacher | 0 | 4 | 0 | 3 | 21 | 0.25 |
+| direct | wait138-both | gatepair138-25-on | All readings | All | 5 | 10 | 1 | 6 | 17 | 0.125 |
+| direct | wait138-both | gatepair138-25-on | All readings | Teacher | 4 | 5 | 4 | 5 | 15 | 1 |
+| direct | wait138-both | wait138-number | All searches | All | 0 | 21 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | wait138-both | wait138-number | All searches | Teacher | 0 | 4 | 0 | 3 | 21 | 0.25 |
+| direct | wait138-both | wait138-number | All readings | All | 5 | 4 | 3 | 2 | 19 | 1 |
+| direct | wait138-both | wait138-number | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | wait138-both | wait138-random | All searches | All | 3 | 7 | 2 | 6 | 16 | 0.289062 |
+| direct | wait138-both | wait138-random | All searches | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | wait138-both | wait138-random | All readings | All | 5 | 4 | 4 | 3 | 17 | 1 |
+| direct | wait138-both | wait138-random | All readings | Teacher | 4 | 3 | 4 | 3 | 17 | 1 |
+| direct | wait138-random | intact | All searches | All | 9 | 27 | 2 | 9 | 13 | 0.0175781 |
+| direct | wait138-random | intact | All searches | Teacher | 0 | 9 | 0 | 6 | 18 | 0.03125 |
+| direct | wait138-random | intact | All readings | All | 0 | 31 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | wait138-random | intact | All readings | Teacher | 0 | 24 | 0 | 16 | 8 | 3.05176e-05 |
+| direct | wait138-random | compact-high | All searches | All | 1 | 27 | 0 | 17 | 7 | 1.52588e-05 |
+| direct | wait138-random | compact-high | All searches | Teacher | 0 | 6 | 0 | 6 | 18 | 0.03125 |
+| direct | wait138-random | compact-high | All readings | All | 5 | 1 | 5 | 1 | 18 | 0.21875 |
+| direct | wait138-random | compact-high | All readings | Teacher | 4 | 1 | 4 | 1 | 19 | 0.375 |
+| direct | wait138-random | gatepair138-25-on | All searches | All | 1 | 20 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | wait138-random | gatepair138-25-on | All searches | Teacher | 0 | 3 | 0 | 3 | 21 | 0.25 |
+| direct | wait138-random | gatepair138-25-on | All readings | All | 1 | 7 | 0 | 6 | 18 | 0.03125 |
+| direct | wait138-random | gatepair138-25-on | All readings | Teacher | 1 | 3 | 1 | 3 | 20 | 0.625 |
+| direct | wait138-random | wait138-number | All searches | All | 1 | 18 | 0 | 13 | 11 | 0.000244141 |
+| direct | wait138-random | wait138-number | All searches | Teacher | 0 | 3 | 0 | 3 | 21 | 0.25 |
+| direct | wait138-random | wait138-number | All readings | All | 3 | 3 | 3 | 3 | 18 | 1 |
+| direct | wait138-random | wait138-number | All readings | Teacher | 3 | 2 | 3 | 2 | 19 | 1 |
+| direct | wait138-random | wait138-both | All searches | All | 7 | 3 | 6 | 2 | 16 | 0.289062 |
+| direct | wait138-random | wait138-both | All searches | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | wait138-random | wait138-both | All readings | All | 4 | 5 | 3 | 4 | 17 | 1 |
+| direct | wait138-random | wait138-both | All readings | Teacher | 3 | 4 | 3 | 4 | 17 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | wait138-number | 15.84 | 3,226.91 |
+| direct | wait138-both | 19.74 | 3,226.91 |
+| direct | wait138-random | 15.05 | 3,226.91 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is compact-high. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | wait138-number | facts | 144 | 113 | 113 | 0 | 0 | 0 | 0 | 60 | 42 | 18 |
+| direct | wait138-number | web | 48 | 7 | 8 | 3 | 2 | 1 | 1 | 23 | 7 | 16 |
+| direct | wait138-both | facts | 144 | 113 | 88 | 0 | 25 | 0 | 5 | 60 | 30 | 30 |
+| direct | wait138-both | web | 48 | 7 | 5 | 1 | 3 | 0 | 2 | 23 | 4 | 19 |
+| direct | wait138-random | facts | 144 | 113 | 78 | 0 | 35 | 0 | 13 | 60 | 20 | 40 |
+| direct | wait138-random | web | 48 | 7 | 5 | 0 | 2 | 0 | 1 | 23 | 5 | 18 |
+
+### Does waiting for evidence help searches at 1.62 GB?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | wait162-number | intact | All searches | 192 | 29 | 135 | 121 | 15 | 47 | 32 | 15 | 25 | 3 |
+| direct | wait162-number | intact | All readings | 48 | 36 | 43 | 10 | 3 | 33 | 30 | 3 | 4 | 2 |
+| direct | wait162-number | paired-low | All searches | 192 | 133 | 135 | 8 | 6 | 47 | 32 | 15 | 0 | 0 |
+| direct | wait162-number | paired-low | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | wait162-number | gatepair162-25-on | All searches | 192 | 132 | 135 | 4 | 1 | 47 | 32 | 15 | 1 | 0 |
+| direct | wait162-number | gatepair162-25-on | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | wait162-number | wait162-both | All searches | 192 | 136 | 135 | 8 | 9 | 47 | 32 | 15 | 0 | 2 |
+| direct | wait162-number | wait162-both | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | wait162-number | wait162-random | All searches | 192 | 135 | 135 | 4 | 4 | 47 | 32 | 15 | 0 | 0 |
+| direct | wait162-number | wait162-random | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | wait162-both | intact | All searches | 192 | 29 | 136 | 122 | 15 | 47 | 34 | 13 | 27 | 3 |
+| direct | wait162-both | intact | All readings | 48 | 36 | 43 | 10 | 3 | 33 | 30 | 3 | 4 | 2 |
+| direct | wait162-both | paired-low | All searches | 192 | 133 | 136 | 5 | 2 | 47 | 34 | 13 | 2 | 0 |
+| direct | wait162-both | paired-low | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | wait162-both | gatepair162-25-on | All searches | 192 | 132 | 136 | 12 | 8 | 47 | 34 | 13 | 3 | 0 |
+| direct | wait162-both | gatepair162-25-on | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | wait162-both | wait162-number | All searches | 192 | 135 | 136 | 9 | 8 | 47 | 34 | 13 | 2 | 0 |
+| direct | wait162-both | wait162-number | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | wait162-both | wait162-random | All searches | 192 | 135 | 136 | 7 | 6 | 47 | 34 | 13 | 2 | 0 |
+| direct | wait162-both | wait162-random | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | wait162-random | intact | All searches | 192 | 29 | 135 | 121 | 15 | 47 | 32 | 15 | 25 | 3 |
+| direct | wait162-random | intact | All readings | 48 | 36 | 43 | 10 | 3 | 33 | 30 | 3 | 4 | 2 |
+| direct | wait162-random | paired-low | All searches | 192 | 133 | 135 | 9 | 7 | 47 | 32 | 15 | 0 | 0 |
+| direct | wait162-random | paired-low | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | wait162-random | gatepair162-25-on | All searches | 192 | 132 | 135 | 6 | 3 | 47 | 32 | 15 | 1 | 0 |
+| direct | wait162-random | gatepair162-25-on | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | wait162-random | wait162-number | All searches | 192 | 135 | 135 | 4 | 4 | 47 | 32 | 15 | 0 | 0 |
+| direct | wait162-random | wait162-number | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | wait162-random | wait162-both | All searches | 192 | 136 | 135 | 6 | 7 | 47 | 32 | 15 | 0 | 2 |
+| direct | wait162-random | wait162-both | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | wait162-number | Database then web | 96 | 0 | 77 | 77 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait162-number | Database | 48 | 0 | 37 | 37 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait162-number | Web | 48 | 29 | 21 | 7 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait162-number | Read | 48 | 36 | 43 | 10 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+| direct | wait162-both | Database then web | 96 | 0 | 84 | 84 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait162-both | Database | 48 | 0 | 31 | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait162-both | Web | 48 | 29 | 21 | 7 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait162-both | Read | 48 | 36 | 43 | 10 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+| direct | wait162-random | Database then web | 96 | 0 | 79 | 79 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait162-random | Database | 48 | 0 | 35 | 35 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait162-random | Web | 48 | 29 | 21 | 7 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait162-random | Read | 48 | 36 | 43 | 10 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+
+The table below counts individual tool decisions against paired-low. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | paired-low | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | wait162-number | Database then web | 96 | 81 | 77 | 0 | 4 | 0 | 1 | 3 | 0 | 0 | 0 | 0 |
+| direct | wait162-number | Database | 48 | 31 | 37 | 8 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | wait162-number | Web | 48 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait162-number | Read | 48 | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait162-both | Database then web | 96 | 81 | 84 | 4 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait162-both | Database | 48 | 31 | 31 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | wait162-both | Web | 48 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait162-both | Read | 48 | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait162-random | Database then web | 96 | 81 | 79 | 2 | 4 | 0 | 3 | 1 | 0 | 0 | 0 | 0 |
+| direct | wait162-random | Database | 48 | 31 | 35 | 7 | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
+| direct | wait162-random | Web | 48 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | wait162-random | Read | 48 | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | wait162-number | intact | All searches | All | 121 | 15 | 23 | 1 | 0 | 3.57628e-07 |
+| direct | wait162-number | intact | All searches | Teacher | 25 | 3 | 12 | 2 | 10 | 0.00402832 |
+| direct | wait162-number | intact | All readings | All | 10 | 3 | 10 | 3 | 11 | 0.0922852 |
+| direct | wait162-number | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | wait162-number | paired-low | All searches | All | 8 | 6 | 8 | 6 | 10 | 0.790527 |
+| direct | wait162-number | paired-low | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-number | paired-low | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-number | paired-low | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-number | gatepair162-25-on | All searches | All | 4 | 1 | 3 | 0 | 21 | 0.25 |
+| direct | wait162-number | gatepair162-25-on | All searches | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | wait162-number | gatepair162-25-on | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-number | gatepair162-25-on | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-number | wait162-both | All searches | All | 8 | 9 | 7 | 6 | 11 | 1 |
+| direct | wait162-number | wait162-both | All searches | Teacher | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | wait162-number | wait162-both | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-number | wait162-both | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-number | wait162-random | All searches | All | 4 | 4 | 3 | 3 | 18 | 1 |
+| direct | wait162-number | wait162-random | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-number | wait162-random | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-number | wait162-random | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-both | intact | All searches | All | 122 | 15 | 23 | 1 | 0 | 2.38419e-07 |
+| direct | wait162-both | intact | All searches | Teacher | 27 | 3 | 12 | 2 | 10 | 0.0032959 |
+| direct | wait162-both | intact | All readings | All | 10 | 3 | 10 | 3 | 11 | 0.0922852 |
+| direct | wait162-both | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | wait162-both | paired-low | All searches | All | 5 | 2 | 4 | 1 | 19 | 0.375 |
+| direct | wait162-both | paired-low | All searches | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | wait162-both | paired-low | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-both | paired-low | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-both | gatepair162-25-on | All searches | All | 12 | 8 | 7 | 5 | 12 | 0.48877 |
+| direct | wait162-both | gatepair162-25-on | All searches | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | wait162-both | gatepair162-25-on | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-both | gatepair162-25-on | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-both | wait162-number | All searches | All | 9 | 8 | 6 | 7 | 11 | 1 |
+| direct | wait162-both | wait162-number | All searches | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | wait162-both | wait162-number | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-both | wait162-number | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-both | wait162-random | All searches | All | 7 | 6 | 6 | 5 | 13 | 1 |
+| direct | wait162-both | wait162-random | All searches | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | wait162-both | wait162-random | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-both | wait162-random | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-random | intact | All searches | All | 121 | 15 | 23 | 1 | 0 | 2.38419e-07 |
+| direct | wait162-random | intact | All searches | Teacher | 25 | 3 | 12 | 2 | 10 | 0.00402832 |
+| direct | wait162-random | intact | All readings | All | 10 | 3 | 10 | 3 | 11 | 0.0922852 |
+| direct | wait162-random | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | wait162-random | paired-low | All searches | All | 9 | 7 | 8 | 5 | 11 | 0.806641 |
+| direct | wait162-random | paired-low | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-random | paired-low | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-random | paired-low | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-random | gatepair162-25-on | All searches | All | 6 | 3 | 5 | 3 | 16 | 0.5625 |
+| direct | wait162-random | gatepair162-25-on | All searches | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | wait162-random | gatepair162-25-on | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-random | gatepair162-25-on | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-random | wait162-number | All searches | All | 4 | 4 | 3 | 3 | 18 | 1 |
+| direct | wait162-random | wait162-number | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-random | wait162-number | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-random | wait162-number | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-random | wait162-both | All searches | All | 6 | 7 | 5 | 6 | 13 | 1 |
+| direct | wait162-random | wait162-both | All searches | Teacher | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | wait162-random | wait162-both | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | wait162-random | wait162-both | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | wait162-number | 20.15 | 3,460.58 |
+| direct | wait162-both | 20.75 | 3,460.58 |
+| direct | wait162-random | 20.37 | 3,460.58 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is paired-low. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | wait162-number | facts | 144 | 143 | 142 | 0 | 1 | 0 | 1 | 60 | 60 | 0 |
+| direct | wait162-number | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+| direct | wait162-both | facts | 144 | 143 | 143 | 1 | 1 | 1 | 1 | 60 | 60 | 0 |
+| direct | wait162-both | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+| direct | wait162-random | facts | 144 | 143 | 141 | 1 | 3 | 1 | 3 | 60 | 60 | 0 |
+| direct | wait162-random | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
 
 ### Can a protected arithmetic update survive export?
 

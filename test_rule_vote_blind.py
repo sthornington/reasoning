@@ -6,6 +6,17 @@ import rule_vote_blind as b
 
 
 class BalancedTransfer(unittest.TestCase):
+    def test_citation_changes_are_separate_from_switches(self):
+        original = [["NO 111 2.0", 9, True]] * 864
+        edited = list(original)
+        edited[2] = ["NO 222 2.0", 9, True]
+        edited[5] = ["YES 111 2.0", 9, True]
+        self.assertEqual(
+            b.changes(original, edited, {2, 3}, {3, 5}),
+            [2, 1, 0, 1, 0, 1, 0, 1, 0, 0],
+        )
+        self.assertRaises(ValueError, b.changes, original, edited, {0}, set())
+
     def test_disjoint_records_balanced_by_station(self):
         questions = b.cases()
         old = b.fin.cases() + b.h.u.cases() + b.h.third()
@@ -43,9 +54,16 @@ class BalancedTransfer(unittest.TestCase):
         jobs = list(campaign.plan())
         plan = {j.key: i for i, j in enumerate(jobs)}
         self.assertEqual(len(plan), len(jobs))
-        for task in (*b.jobs(), b.teacher_job()):
+        for task in (*b.jobs(), *b.diagnostic_jobs(), b.teacher_job()):
             self.assertEqual(jobs[plan[task.key]], task)
         for s in b.c.STUDIES:
+            controls = b.diagnostics(s)
+            second = b.job(s, s.original.reset)
+            self.assertEqual(b.files(s, s.original.reset), b.files(s, s.PARENT))
+            for key in controls[:2]:
+                self.assertIn(b.marker(s.reset), b.job(s, key).requires)
+                self.assertIn(b.marker(key), second.requires)
+                self.assertEqual(b.files(s, key)[0], s.original.model(key))
             reset = b.job(s, s.reset)
             self.assertEqual(b.files(s, s.reset), b.files(s, s.PARENT))
             for k in b.arms(s)[1:-1]:

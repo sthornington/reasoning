@@ -427,11 +427,10 @@ def sequence_jobs():
                             yield from (j for j in independent_votes if j.key == "vote-independent-teacher")
                             yield from rule_vote_product_trial.early_jobs()
                             yield from rule_vote_wait.jobs()
-                            balanced = tuple(rule_vote_blind.jobs())
-                            yield from balanced[:4]
+                            yield from rule_vote_blind.jobs()
                             yield from rule_vote_conditional.early_jobs()
-                            yield from balanced[4:]
                             yield rule_vote_blind.teacher_job()
+                            yield from rule_vote_blind.diagnostic_jobs()
                             protected = rule_vote_conditional.WIDE
                             for k in (*protected.ARMS, protected.reset):
                                 yield rule_anchor_trial.job(k, "year")
