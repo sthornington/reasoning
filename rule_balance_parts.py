@@ -25,7 +25,16 @@ TEACHER = panel.TEACHER
 WIDE = panel.PARENT
 HALF, SMALL = t.groups.STUDIES
 BASES = (WIDE, HALF.PARENT, t.handoff.HALF[1], t.contrast.ARMS[0], SMALL.PARENT)
-ROLES = (TEACHER, *BASES[:2], *t.calc.ARMS, *BASES[2:], *HALF.ARMS[2:], *SMALL.ARMS[2:])
+REPAIRS = (t.math_guard.PARENT, *t.math_guard.ARMS)
+ROLES = (
+    TEACHER,
+    *BASES[:2],
+    *REPAIRS,
+    *t.calc.ARMS,
+    *BASES[2:],
+    *HALF.ARMS[2:],
+    *SMALL.ARMS[2:],
+)
 
 
 def values(q):
@@ -155,6 +164,8 @@ def jobs():
             req.extend((marker(TEACHER), t.family(role)[0].DONE))
             if role != WIDE:
                 req.append(marker(WIDE))
+            if role in t.math_guard.ARMS:
+                req.extend((marker(t.math_guard.PARENT), products.marker(role)))
         yield Work(
             "rule-balance-parts-" + role,
             marker(role),
@@ -267,6 +278,54 @@ def outcomes(doc, hits):
     return groups
 
 
+def transfer(before, current):
+    """Pair the same histories in both versions of each multiplication condition."""
+    universe = set(range(N))
+    for hits in (before, current):
+        if set(hits) != set(PARTS) or any(not v <= universe for v in hits.values()):
+            raise ValueError("Unmatched inventory histories")
+    changes = []
+    for keys in (("full",), ("full", "sum"), ("product", "both")):
+        old, now = (set.intersection(*(v[k] for k in keys)) for v in (before, current))
+        changes.extend([len(now), len(now - old), len(old - now)])
+    missed = universe - before["full"]
+    p, s = missed & before["product"], missed & before["sum"]
+    bins = (p - s, s - p, p & s, missed - p - s)
+    rescued = [(len(b), len(b & current["full"])) for b in bins]
+    if sum(x for _, x in rescued) != changes[1]:
+        raise ValueError("Unassigned recovery")
+    return changes, rescued
+
+
+def repair_rows(records):
+    if not records:
+        return []
+    reference = records[t.math_guard.PARENT]
+    changes, recoveries = [], []
+    for role, hits in records.items():
+        stats, rescued = transfer(reference, hits)
+        changes.append(row(role, *stats))
+        recoveries.append(
+            row(role, *(f"{passed}/{n}" if n else "–" for n, passed in rescued))
+        )
+    return [
+        "### Did product gains transfer to complete inventory decisions?",
+        "",
+        "The [transfer test](ACTIVATIONS.md#does-a-multiplication-repair-transfer-to-multistep-calculations) compares each edit to paired-high on the same 16 histories. Full requires the original calculation. Multiply requires success on both Full and Sum. Supplied requires success on both Product and Both. Each success requires two exact final answers. Gains and losses compare the same histories.",
+        "",
+        "| File | Full | Gained | Lost | Multiply | Gained | Lost | Supplied | Gained | Lost |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *changes,
+        "",
+        "Each fraction counts unaided recoveries among High's Full misses. The columns identify which single hints helped High on those histories. A dash indicates no such histories.",
+        "",
+        "| File | Product only | Sum only | Either | Neither |",
+        "|---|---:|---:|---:|---:|",
+        *recoveries,
+        "",
+    ]
+
+
 def report():
     if not marker(TEACHER).is_file():
         return []
@@ -275,12 +334,15 @@ def report():
     differences = []
     rescues = []
     costs = []
+    repairs = {}
     for role in ROLES:
         if not marker(role).is_file():
             continue
         hits, doc = checked(role)
         if role == TEACHER:
             teacher = hits
+        if role in REPAIRS:
+            repairs[role] = hits
         counts.append(row(role, *compare(hits, teacher["full"])))
         groups = outcomes(doc, hits)
         for key, bins in groups.items():
@@ -362,6 +424,7 @@ def report():
         "|---|---:|---:|---:|",
         *costs,
         "",
+        *repair_rows(repairs),
     ]
 
 

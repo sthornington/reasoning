@@ -8,6 +8,37 @@ import rule_balance_parts as p
 
 
 class Parts(TestCase):
+    def test_product_transfer_matches_histories_before_counting(self):
+        old = {"full": {1, 4}, "sum": {1, 2, 3}, "product": {2, 4, 5}, "both": {2, 4}}
+        now = {
+            "full": {1, 2, 3, 5, 6},
+            "sum": {2, 5, 6},
+            "product": {4, 5},
+            "both": {5},
+        }
+        stats, rescued = p.transfer(old, now)
+        self.assertEqual(stats, [5, 4, 1, 3, 3, 1, 1, 1, 2])
+        self.assertEqual(rescued, [(1, 1), (1, 1), (1, 1), (11, 1)])
+        self.assertEqual(p.transfer(old, old)[0], [2, 0, 0, 1, 0, 0, 2, 0, 0])
+        self.assertRaises(ValueError, p.transfer, old, {**now, "full": {p.N}})
+
+    def test_arithmetic_epochs_follow_their_controls(self):
+        import campaign
+
+        markers = [job.marker for job in campaign.sequence_jobs()]
+        for role in p.REPAIRS:
+            self.assertEqual(markers.count(p.marker(role)), 1)
+            self.assertLess(
+                markers.index(p.t.family(role)[0].DONE), markers.index(p.marker(role))
+            )
+        for role in p.t.math_guard.ARMS:
+            self.assertLess(
+                markers.index(p.marker(p.REPAIRS[0])), markers.index(p.marker(role))
+            )
+            self.assertLess(
+                markers.index(p.products.marker(role)), markers.index(p.marker(role))
+            )
+
     def test_pair_outcomes_use_complete_integers(self):
         def response(s, correct=False, done=True):
             return {"pred": s, "correct": correct, "done": done}

@@ -308,7 +308,13 @@ def sequence_jobs():
                     yield sites.job()
                     for arm in (*sites.ARMS, sites.reset):
                         yield rule_anchor_trial.job(arm, "direct")
-                    for arithmetic_job in rule_balance_parts.jobs():
+                    arithmetic = list(rule_balance_parts.jobs())
+                    transfer_markers = {
+                        rule_balance_parts.marker(k) for k in rule_balance_parts.REPAIRS
+                    }
+                    for arithmetic_job in arithmetic:
+                        if arithmetic_job.marker in transfer_markers:
+                            continue
                         yield arithmetic_job
                         if arithmetic_job.marker == rule_balance_parts.marker(
                             slope.PARENT
@@ -345,6 +351,9 @@ def sequence_jobs():
                             for role in rule_cold_room.EARLY[1:]:
                                 yield rule_cold_room.job(role)
                             yield from rule_letter_roles.jobs()
+                            yield from (
+                                j for j in arithmetic if j.marker in transfer_markers
+                            )
                             yield calc.job()
                             yield from rule_product_alone.jobs(calc.ARMS)
                             for arm in (*calc.ARMS, calc.reset):
