@@ -138,6 +138,43 @@ class CrossReportChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(r.panels(items[:3]))
 
+    def test_offset(self):
+        import dense_cross_report as r
+
+        values = [2, 4, 4, 2, -2, -6, -6, -2]
+        self.assertEqual(r.recenter(values), (3.5, [-1, 1, 1, -1, 2, -2, -2, 2]))
+        for invalid in ([], values[:-1]):
+            with self.assertRaises(ValueError):
+                r.recenter(invalid)
+
+    def test_order(self):
+        import dense_cross_order as o
+
+        rows = o.items()
+        self.assertEqual(len({v.prompt for v in rows}), 512)
+        ids = [v.prompt.split(". ")[0] for v in rows[:64]]
+        self.assertEqual(len(set(ids)), 16)
+        for j, cell in enumerate(o.CELLS):
+            batch = rows[64 * j : 64 * (j + 1)]
+            self.assertEqual(ids, [v.prompt.split(". ")[0] for v in batch])
+            for v in batch:
+                keys = re.findall(r"\b(?:" + "|".join(o.NAMES) + r")\b", v.prompt)
+                self.assertEqual(len(keys), 2)
+                self.assertEqual(v.yes, keys[0] != keys[1])
+                self.assertEqual("report" in v.prompt, bool(cell[0]))
+                self.assertEqual("search" in v.prompt, bool(cell[2]))
+                self.assertEqual(
+                    v.prompt.split(". ")[1].startswith(("The only", "You have")),
+                    bool(cell[1]),
+                )
+        for a in range(3):
+            hits = [bool(cell[a]) for cell in o.CELLS for _ in range(64)]
+            self.assertEqual(o.effects(hits, a), [256, 0, 16, 0, 0])
+            self.assertEqual(o.effects(hits, (a + 1) % 3), [0, 0, 0, 0, 16])
+            self.assertEqual(o.effects([not v for v in hits], a), [0, 256, 0, 16, 0])
+        with self.assertRaises(ValueError):
+            o.effects([True], 0)
+
     def test_preserve_product(self):
         import numpy as np
 

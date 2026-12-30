@@ -1,8 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-On two fresh draws the 1.52 GB student with corrected weights kept 51 of the teacher’s 80 unaided wins. Uniform compression and its 1.86 GB parent each preserved 47 of the teacher’s wins. The correction beat two controls on each draw, but lost ground on evidence and games. On the separate puzzles the 120B teacher recovered 15 of 37 unfinished replies on a second attempt. Only two correct retries exceeded the original token allowance. The compact student still missed every group the teacher solved in both letters and names.
+On two fresh draws the 1.52 GB student with corrected weights kept 51 of the teacher’s 80 unaided wins. Uniform compression and its 1.86 GB parent each preserved 47 of the teacher’s wins. The correction beat two controls on each draw, but lost ground on evidence and games. In a new test, a 98,624-byte edit improved how the 1.38 GB student ranked related answers. It still chose incorrectly on 91 of 192 fresh questions, two more errors than before. The change also reinforced its tendency to give the same answer regardless of the evidence.
 
-[A second teacher attempt](INQUIRY.md#what-did-a-second-teacher-attempt-recover) · [Two changing clues](INQUIRY.md#can-a-layer-recover-the-effect-of-combining-two-clues) · [Combining the two edits](INQUIRY.md#did-the-two-weight-edits-work-together) · [Unaided answers](INQUIRY.md#how-much-did-the-answer-format-matter) · [What survived in the smaller student?](INQUIRY.md#what-survived-in-the-smaller-student) · [Do names change the result?](INQUIRY.md#can-the-same-puzzle-change-when-we-rename-the-options) · [What happens when we repair the count?](INQUIRY.md#what-happens-when-we-repair-the-count) · [What did the student learn from final answers?](INQUIRY.md#what-did-the-student-learn-from-final-answers) · [How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
+[A second teacher attempt](INQUIRY.md#what-did-a-second-teacher-attempt-recover) · [Two changing clues](INQUIRY.md#can-a-layer-recover-the-effect-of-combining-two-clues) · [Sentence order](INQUIRY.md#can-sentence-order-alone-break-an-edited-model) · [Combining the two edits](INQUIRY.md#did-the-two-weight-edits-work-together) · [Unaided answers](INQUIRY.md#how-much-did-the-answer-format-matter) · [What survived in the smaller student?](INQUIRY.md#what-survived-in-the-smaller-student) · [Do names change the result?](INQUIRY.md#can-the-same-puzzle-change-when-we-rename-the-options) · [What happens when we repair the count?](INQUIRY.md#what-happens-when-we-repair-the-count) · [What did the student learn from final answers?](INQUIRY.md#what-did-the-student-learn-from-final-answers) · [How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
 
 The 120B teacher completed one of 64 searches with a short reply allowance. With deliberation it completed all 64 and all 64 readings. On the same simulated tasks the compressed student completed 49 searches and 58 readings with short replies. The eight layers selected for verdict accuracy improved readings to 61 but reduced searches to 47.
 
@@ -9546,11 +9546,39 @@ The wider student’s edit fixed four replies and spoiled three. The compact mod
 
 ### Can a layer recover the effect of combining two clues?
 
-**We are testing which parts of the smaller model still respond to the rule that connects two details.** Suppose a report gives two readings, one above a cutoff and the other below it. Changing the requested site should reverse the answer. Swapping the readings should also reverse it. Doing both should restore the original answer. A model that always prefers one site or one answer will miss some versions.
+**The layer 20 edit separated true and false cases better on the final wording, but made two more mistakes.** Suppose a report gives two readings, one above a cutoff and the other below it. Changing the requested site should reverse the answer. Swapping the readings should also reverse it. Doing both should restore the original answer. A model that always prefers one site or one answer will miss some versions.
 
 We registered 112 such groups covering balances, logical relations, evidence and whether a record is missing. Each group requires four answers. We use 32 groups to select a layer, 32 with new wording to check it and 48 for independent evaluation. All 448 prompts are distinct even after removing case identifiers.
 
 The [intervention protocol](ACTIVATIONS.md#which-layer-loses-the-interaction-between-two-instructions) measures how each of 26 layers responds to the cues together in the 1.52 GB and 1.38 GB students. The intervention can borrow activations from a second model. The weight edit must work on one question at a time without that help. The independent comparison allows the 120B teacher and the students up to 768 tokens. We also check actual tool use on two earlier offline catalogs because recognizing a need for evidence alone cannot establish that a student can find and use it.
+
+On the [activation map](reports/cognition.md#which-feed-forward-layers-recover-the-response-to-two-changing-cues), layer 20 fixed 20 discovery answers without breaking any. The same intervention fixed nine answers and lost none on the second wording. Only one of 32 groups was completely correct there. The selected weak layer fixed none. The two models differ in both width and precision, so we cannot assign the effect to width alone.
+
+A [saved rank-eight edit](reports/cognition.md#did-the-interaction-survive-an-independent-weight-edit) used 49,152 parameters in 98,624 bytes. It learned from the wider student's activations. The 120B teacher provided no answers for this fit. The following comparisons force an immediate YES or NO. Ordering requires both true cases to score above both false ones in a group. Answering all four correctly also requires those scores to fall on the right sides of zero.
+
+| File | Discovery /128 | New wording /128 | Final /192 | Final groups ordered /48 | Final groups correct /48 |
+|---|---:|---:|---:|---:|---:|
+| Wider donor | 98 | 74 | 125 | 23 | 20 |
+| Compact | 78 | 68 | 103 | 18 | 0 |
+| Compact with edit | 99 | 70 | 101 | 29 | 0 |
+| Reversed edit | 39 | 49 | 85 | 0 | 0 |
+| Permuted edit | 56 | 61 | 106 | 4 | 0 |
+
+The edit fixed 21 discovery answers without losing any. On the second wording it gained eight and lost six. On the final wording it gained none and lost two, both in logic. Removing it restored every original score. The permuted control beat the edit on final accuracy.
+
+**Why did ordering and answers disagree?** On the 48 final lookup questions the edited model answered NO every time, even when it needed a new document. It ranked all 12 groups correctly. On evidence questions the model always chose YES. The [average size of the shared score preference](reports/cognition.md#did-the-model-favor-one-answer-across-a-whole-group) across the 48 groups increased from 1.87 to 3.70.
+
+Subtracting each group's average score after the experiment would raise the compact model from 103 to 128 correct, and the edited model from 101 to 150. That calculation sees four related questions together and assumes they balance. It also hurts the edited model on the second wording, from 70 to 62. We do not count it as a deployable gain.
+
+### Can sentence order alone break an edited model?
+
+**The same 64 decisions went from 64 correct to 32 when we put the available record first.** The 1.38 GB student with the layer 20 edit went from answering all 16 groups perfectly to saying NO every time. It ranked the two cases requiring a lookup above the other two in all 16 groups in both orders. The wider model went from 64 to 63 correct.
+
+The [paired comparison](reports/cognition.md#why-did-the-donor-fail-to-request-a-second-record) uses 16 new name pairs in eight versions. Each version asks the same underlying questions. The 64 to 32 change uses archive entries and ends with a question about a lookup. Simply changing that ending to ask about a search instead, with the requirement first, took the edited student from 64 to 38.
+
+The wider donor was itself sensitive to how we described the task. Across 256 comparisons, changing the archive sentences to the report sentences gained 13 correct decisions and lost 120. Stating the available evidence first cost 47 answers and gained none. Each change hurt all 16 name pairs in aggregate. These are repeated observations on related cases. No tools were called.
+
+The [next weight experiment](ACTIVATIONS.md#can-a-single-question-reveal-the-models-shared-preference) tests whether a single question supplies enough information to correct the model's preference for one answer. We will compare the two corrections together and separately on two new wordings.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

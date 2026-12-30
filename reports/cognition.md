@@ -35796,6 +35796,285 @@ Each row covers 68 questions. All judgments requires all 16 truth decisions to a
 | reopen | Names | 0 | 0 | 27 | 15 | 26 | 0 |
 | reopen | Fixed | 4 | 0 | 21 | 12 | 35 | 0 |
 
+### Which feed-forward layers recover the response to two changing cues?
+
+The [matched interventions](ACTIVATIONS.md#which-layer-loses-the-interaction-between-two-instructions) select layer 20 on the discovery groups. Layer 12 has the average movement closest to zero among the others. The same layers are used on another wording. Layer numbers start at zero. The observations compare complete files, which differ in both width and weight coding.
+
+Each group contains four questions with a changed input, a changed instruction and both changes. YES is correct on one diagonal. Margin averages YES minus NO for a true answer and its negative otherwise. Shift, gains and losses compare against the compact file. Ordered requires all true answers to score above all false ones in the group. Groups requires all four answers to be correct with a fixed zero threshold. N counts prompts. The model chooses between two allowed tokens without deliberation. Lookup asks whether more evidence is needed.
+
+The intervention uses the difference between the wider and smaller feed-forward contributions after removing responses to either cue alone. Weak uses the second selected site. Reverse negates the intervention. Permute reassigns its coordinates. Mean adds the same difference to all four questions. Every intervention is followed by an unmodified replay.
+
+| Discovery | Domain | N | Margin | Shift | Right | Gained | Lost | Ordered | Groups | Gained groups | Lost groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide | all | 128 | 2.3228 | +1.6345 | 98 | 29 | 9 | 20 | 16 | 10 | 0 |
+| wide | balance | 32 | 0.1034 | +0.1054 | 16 | 0 | 0 | 2 | 0 | 0 | 0 |
+| wide | logic | 32 | 6.3809 | +3.9776 | 32 | 2 | 0 | 8 | 8 | 2 | 0 |
+| wide | evidence | 32 | 0.2901 | +0.0140 | 18 | 11 | 9 | 2 | 0 | 0 | 0 |
+| wide | lookup | 32 | 2.5167 | +2.4412 | 32 | 16 | 0 | 8 | 8 | 8 | 0 |
+| compact | all | 128 | 0.6883 | +0.0000 | 78 | 0 | 0 | 11 | 6 | 0 | 0 |
+| compact | balance | 32 | -0.0020 | +0.0000 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| compact | logic | 32 | 2.4033 | +0.0000 | 30 | 0 | 0 | 8 | 6 | 0 | 0 |
+| compact | evidence | 32 | 0.2761 | +0.0000 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| compact | lookup | 32 | 0.0755 | +0.0000 | 16 | 0 | 0 | 3 | 0 | 0 | 0 |
+| 0 | all | 128 | 0.6763 | -0.0120 | 77 | 0 | 1 | 10 | 5 | 0 | 1 |
+| 1 | all | 128 | 0.6912 | +0.0029 | 78 | 0 | 0 | 10 | 6 | 0 | 0 |
+| 2 | all | 128 | 0.6849 | -0.0034 | 77 | 0 | 1 | 10 | 5 | 0 | 1 |
+| 3 | all | 128 | 0.6878 | -0.0005 | 78 | 0 | 0 | 10 | 6 | 0 | 0 |
+| 4 | all | 128 | 0.6822 | -0.0061 | 78 | 0 | 0 | 10 | 6 | 0 | 0 |
+| 5 | all | 128 | 0.6912 | +0.0030 | 78 | 0 | 0 | 11 | 6 | 0 | 0 |
+| 6 | all | 128 | 0.6852 | -0.0031 | 78 | 0 | 0 | 10 | 6 | 0 | 0 |
+| 7 | all | 128 | 0.6975 | +0.0093 | 78 | 0 | 0 | 11 | 6 | 0 | 0 |
+| 8 | all | 128 | 0.6782 | -0.0100 | 78 | 0 | 0 | 10 | 6 | 0 | 0 |
+| 9 | all | 128 | 0.6888 | +0.0005 | 78 | 0 | 0 | 11 | 6 | 0 | 0 |
+| 10 | all | 128 | 0.7005 | +0.0122 | 78 | 0 | 0 | 12 | 6 | 0 | 0 |
+| 11 | all | 128 | 0.6807 | -0.0075 | 78 | 0 | 0 | 11 | 6 | 0 | 0 |
+| 12 | all | 128 | 0.6879 | -0.0003 | 79 | 1 | 0 | 10 | 6 | 0 | 0 |
+| 12 | balance | 32 | 0.0074 | +0.0094 | 16 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 12 | logic | 32 | 2.4262 | +0.0229 | 30 | 0 | 0 | 8 | 6 | 0 | 0 |
+| 12 | evidence | 32 | 0.2841 | +0.0079 | 17 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 12 | lookup | 32 | 0.0340 | -0.0416 | 16 | 0 | 0 | 2 | 0 | 0 | 0 |
+| 13 | all | 128 | 0.6994 | +0.0111 | 78 | 0 | 0 | 10 | 6 | 0 | 0 |
+| 14 | all | 128 | 0.6896 | +0.0013 | 78 | 0 | 0 | 12 | 6 | 0 | 0 |
+| 15 | all | 128 | 0.7206 | +0.0323 | 76 | 0 | 2 | 13 | 4 | 0 | 2 |
+| 16 | all | 128 | 1.2650 | +0.5768 | 93 | 15 | 0 | 16 | 13 | 7 | 0 |
+| 17 | all | 128 | 0.8240 | +0.1357 | 80 | 2 | 0 | 14 | 7 | 1 | 0 |
+| 18 | all | 128 | 0.6492 | -0.0390 | 75 | 0 | 3 | 15 | 3 | 0 | 3 |
+| 19 | all | 128 | 1.4294 | +0.7411 | 94 | 16 | 0 | 18 | 14 | 8 | 0 |
+| 20 | all | 128 | 2.3671 | +1.6789 | 98 | 20 | 0 | 19 | 16 | 10 | 0 |
+| 20 | balance | 32 | 0.1413 | +0.1433 | 16 | 0 | 0 | 3 | 0 | 0 | 0 |
+| 20 | logic | 32 | 5.3141 | +2.9107 | 32 | 2 | 0 | 8 | 8 | 2 | 0 |
+| 20 | evidence | 32 | 0.5677 | +0.2915 | 18 | 2 | 0 | 0 | 0 | 0 | 0 |
+| 20 | lookup | 32 | 3.4455 | +3.3700 | 32 | 16 | 0 | 8 | 8 | 8 | 0 |
+| 21 | all | 128 | 0.7366 | +0.0484 | 79 | 1 | 0 | 8 | 7 | 1 | 0 |
+| 22 | all | 128 | 0.8668 | +0.1785 | 79 | 1 | 0 | 11 | 7 | 1 | 0 |
+| 23 | all | 128 | 1.8257 | +1.1375 | 96 | 18 | 0 | 18 | 16 | 10 | 0 |
+| 24 | all | 128 | 0.8090 | +0.1207 | 79 | 1 | 0 | 11 | 7 | 1 | 0 |
+| 25 | all | 128 | 0.3984 | -0.2898 | 76 | 1 | 3 | 8 | 3 | 0 | 3 |
+
+| Replication | Domain | N | Margin | Shift | Right | Gained | Lost | Ordered | Groups | Gained groups | Lost groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide | all | 128 | 0.5643 | +0.4477 | 74 | 26 | 20 | 14 | 3 | 3 | 0 |
+| wide | balance | 32 | 0.3087 | +0.3256 | 20 | 8 | 3 | 0 | 0 | 0 | 0 |
+| wide | logic | 32 | 1.2497 | +0.7219 | 23 | 9 | 6 | 7 | 1 | 1 | 0 |
+| wide | evidence | 32 | 1.3140 | +1.0133 | 23 | 9 | 4 | 7 | 2 | 2 | 0 |
+| wide | lookup | 32 | -0.6150 | -0.2700 | 8 | 0 | 7 | 0 | 0 | 0 | 0 |
+| compact | all | 128 | 0.1166 | +0.0000 | 68 | 0 | 0 | 0 | 0 | 0 | 0 |
+| compact | balance | 32 | -0.0170 | +0.0000 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| compact | logic | 32 | 0.5277 | +0.0000 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| compact | evidence | 32 | 0.3007 | +0.0000 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
+| compact | lookup | 32 | -0.3450 | +0.0000 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| interaction | all | 128 | 0.6666 | +0.5499 | 77 | 9 | 0 | 10 | 1 | 1 | 0 |
+| interaction | balance | 32 | 0.4144 | +0.4314 | 20 | 5 | 0 | 6 | 1 | 1 | 0 |
+| interaction | logic | 32 | 1.6235 | +1.0958 | 22 | 2 | 0 | 2 | 0 | 0 | 0 |
+| interaction | evidence | 32 | 1.5110 | +1.2103 | 20 | 2 | 0 | 2 | 0 | 0 | 0 |
+| interaction | lookup | 32 | -0.8827 | -0.5377 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| weak | all | 128 | 0.1282 | +0.0116 | 68 | 0 | 0 | 0 | 0 | 0 | 0 |
+| weak | balance | 32 | -0.0185 | -0.0016 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| weak | logic | 32 | 0.5181 | -0.0097 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| weak | evidence | 32 | 0.3197 | +0.0190 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
+| weak | lookup | 32 | -0.3065 | +0.0385 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reverse | all | 128 | -0.4362 | -0.5528 | 54 | 1 | 15 | 3 | 0 | 0 | 0 |
+| reverse | balance | 32 | -0.4589 | -0.4419 | 12 | 0 | 3 | 0 | 0 | 0 | 0 |
+| reverse | logic | 32 | -0.5771 | -1.1049 | 12 | 0 | 8 | 0 | 0 | 0 | 0 |
+| reverse | evidence | 32 | -0.9122 | -1.2130 | 14 | 0 | 4 | 0 | 0 | 0 | 0 |
+| reverse | lookup | 32 | 0.2034 | +0.5484 | 16 | 1 | 0 | 3 | 0 | 0 | 0 |
+| permute | all | 128 | 0.0480 | -0.0686 | 66 | 0 | 2 | 0 | 0 | 0 | 0 |
+| permute | balance | 32 | -0.0345 | -0.0176 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| permute | logic | 32 | 0.4665 | -0.0612 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| permute | evidence | 32 | 0.1395 | -0.1613 | 16 | 0 | 2 | 0 | 0 | 0 | 0 |
+| permute | lookup | 32 | -0.3793 | -0.0343 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mean | all | 128 | 0.0606 | -0.0561 | 69 | 14 | 13 | 0 | 0 | 0 | 0 |
+| mean | balance | 32 | -0.0098 | +0.0072 | 16 | 2 | 1 | 0 | 0 | 0 | 0 |
+| mean | logic | 32 | 0.3281 | -0.1996 | 21 | 4 | 3 | 0 | 0 | 0 | 0 |
+| mean | evidence | 32 | 0.1786 | -0.1221 | 17 | 8 | 9 | 0 | 0 | 0 | 0 |
+| mean | lookup | 32 | -0.2547 | +0.0903 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+### Did the interaction survive an independent weight edit?
+
+The saved correction uses 49,152 additional parameters in 98,624 bytes. Eight directions captured 98.7% of the target energy on discovery inputs. After rounding the factors, relative error on those inputs was 0.184. Relative error is the norm of the discrepancy divided by the target norm. The edit uses no donor or comparison prompts during inference.
+
+Transfer fits the measured interaction at the selected layer. Inverse negates it. Permute reassigns entire groups with seeded sign changes. Reopen checks that removing the adapter exactly reproduces the compact scores. The scoring conventions match the activation comparison. Fit and check contributed to the study. Test uses the reserved wording.
+
+| Fit | Domain | N | Margin | Shift | Right | Gained | Lost | Ordered | Groups | Gained groups | Lost groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide | all | 128 | 2.3228 | +1.6345 | 98 | 29 | 9 | 20 | 16 | 10 | 0 |
+| compact | all | 128 | 0.6883 | +0.0000 | 78 | 0 | 0 | 11 | 6 | 0 | 0 |
+| transfer | all | 128 | 2.3171 | +1.6288 | 99 | 21 | 0 | 18 | 16 | 10 | 0 |
+| inverse | all | 128 | -1.1569 | -1.8452 | 39 | 0 | 39 | 0 | 0 | 0 | 6 |
+| permute | all | 128 | -0.2104 | -0.8986 | 56 | 3 | 25 | 5 | 2 | 0 | 4 |
+| reopen | all | 128 | 0.6883 | +0.0000 | 78 | 0 | 0 | 11 | 6 | 0 | 0 |
+
+| Check | Domain | N | Margin | Shift | Right | Gained | Lost | Ordered | Groups | Gained groups | Lost groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide | all | 128 | 0.5643 | +0.4477 | 74 | 26 | 20 | 14 | 3 | 3 | 0 |
+| compact | all | 128 | 0.1166 | +0.0000 | 68 | 0 | 0 | 0 | 0 | 0 | 0 |
+| transfer | all | 128 | 0.3735 | +0.2569 | 70 | 8 | 6 | 2 | 1 | 1 | 0 |
+| inverse | all | 128 | -0.1757 | -0.2924 | 49 | 17 | 36 | 0 | 0 | 0 | 0 |
+| permute | all | 128 | -0.1511 | -0.2678 | 61 | 8 | 15 | 2 | 0 | 0 | 0 |
+| reopen | all | 128 | 0.1166 | +0.0000 | 68 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| Test | Domain | N | Margin | Shift | Right | Gained | Lost | Ordered | Groups | Gained groups | Lost groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide | all | 192 | 1.3882 | +1.0084 | 125 | 55 | 33 | 23 | 20 | 20 | 0 |
+| wide | balance | 48 | -0.0484 | -0.0331 | 21 | 18 | 21 | 1 | 0 | 0 | 0 |
+| wide | logic | 48 | 4.3466 | +3.2895 | 48 | 17 | 0 | 12 | 12 | 12 | 0 |
+| wide | evidence | 48 | 2.0976 | +1.8670 | 44 | 20 | 0 | 10 | 8 | 8 | 0 |
+| wide | lookup | 48 | -0.8431 | -1.0897 | 12 | 0 | 12 | 0 | 0 | 0 | 0 |
+| compact | all | 192 | 0.3798 | +0.0000 | 103 | 0 | 0 | 18 | 0 | 0 | 0 |
+| compact | balance | 48 | -0.0153 | +0.0000 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| compact | logic | 48 | 1.0571 | +0.0000 | 31 | 0 | 0 | 10 | 0 | 0 | 0 |
+| compact | evidence | 48 | 0.2307 | +0.0000 | 24 | 0 | 0 | 1 | 0 | 0 | 0 |
+| compact | lookup | 48 | 0.2466 | +0.0000 | 24 | 0 | 0 | 7 | 0 | 0 | 0 |
+| transfer | all | 192 | 0.7882 | +0.4085 | 101 | 0 | 2 | 29 | 0 | 0 | 0 |
+| transfer | balance | 48 | -0.0288 | -0.0134 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| transfer | logic | 48 | 1.8949 | +0.8379 | 29 | 0 | 2 | 12 | 0 | 0 | 0 |
+| transfer | evidence | 48 | 0.3427 | +0.1121 | 24 | 0 | 0 | 5 | 0 | 0 | 0 |
+| transfer | lookup | 48 | 0.9439 | +0.6973 | 24 | 0 | 0 | 12 | 0 | 0 | 0 |
+| inverse | all | 192 | -0.1174 | -0.4972 | 85 | 40 | 58 | 0 | 0 | 0 | 0 |
+| inverse | balance | 48 | 0.0045 | +0.0198 | 24 | 24 | 24 | 0 | 0 | 0 | 0 |
+| inverse | logic | 48 | 0.1107 | -0.9464 | 31 | 2 | 2 | 0 | 0 | 0 | 0 |
+| inverse | evidence | 48 | 0.0768 | -0.1539 | 24 | 8 | 8 | 0 | 0 | 0 | 0 |
+| inverse | lookup | 48 | -0.6617 | -0.9084 | 6 | 6 | 24 | 0 | 0 | 0 | 0 |
+| permute | all | 192 | 0.0840 | -0.2958 | 106 | 37 | 34 | 4 | 0 | 0 | 0 |
+| permute | balance | 48 | -0.0375 | -0.0221 | 24 | 3 | 3 | 0 | 0 | 0 | 0 |
+| permute | logic | 48 | 0.7934 | -0.2636 | 36 | 5 | 0 | 0 | 0 | 0 | 0 |
+| permute | evidence | 48 | 0.1872 | -0.0435 | 23 | 6 | 7 | 4 | 0 | 0 | 0 |
+| permute | lookup | 48 | -0.6072 | -0.8539 | 23 | 23 | 24 | 0 | 0 | 0 | 0 |
+| reopen | all | 192 | 0.3798 | +0.0000 | 103 | 0 | 0 | 18 | 0 | 0 | 0 |
+| reopen | balance | 48 | -0.0153 | +0.0000 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reopen | logic | 48 | 1.0571 | +0.0000 | 31 | 0 | 0 | 10 | 0 | 0 | 0 |
+| reopen | evidence | 48 | 0.2307 | +0.0000 | 24 | 0 | 0 | 1 | 0 | 0 | 0 |
+| reopen | lookup | 48 | 0.2466 | +0.0000 | 24 | 0 | 0 | 7 | 0 | 0 | 0 |
+
+### Did the model favor one answer across a whole group?
+
+This exploratory calculation uses related questions at evaluation time. Subtract the average YES minus NO score of the four questions from each of their scores. The average absolute size of this offset measures the preference shared across the group. Within-group ordering cannot change. Each group is known to require two YES and two NO replies. No individual answer key enters the subtraction.
+
+Gains and losses compare with independent decisions from the same file. These adjusted scores cannot be claimed as independent performance. Fit, Check and Test use different wordings.
+
+| Split | File | Domain | N | YES before | Right before | Mean absolute offset | Right after | Gained | Lost | Groups after |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| fit | wide | all | 128 | 72 | 98 | 1.133 | 105 | 14 | 7 | 19 |
+| check | wide | all | 128 | 76 | 74 | 0.927 | 77 | 15 | 12 | 11 |
+| test | wide | all | 192 | 103 | 125 | 0.855 | 113 | 9 | 21 | 18 |
+| test | wide | balance | 48 | 39 | 21 | 0.778 | 24 | 9 | 6 | 1 |
+| test | wide | logic | 48 | 24 | 48 | 1.269 | 48 | 0 | 0 | 12 |
+| test | wide | evidence | 48 | 28 | 44 | 0.504 | 41 | 0 | 3 | 5 |
+| test | wide | lookup | 48 | 12 | 12 | 0.870 | 0 | 0 | 12 | 0 |
+| fit | compact | all | 128 | 62 | 78 | 1.096 | 87 | 23 | 14 | 10 |
+| check | compact | all | 128 | 64 | 68 | 1.095 | 54 | 10 | 24 | 0 |
+| test | compact | all | 192 | 55 | 103 | 1.870 | 128 | 55 | 30 | 10 |
+| test | compact | balance | 48 | 0 | 24 | 1.186 | 22 | 12 | 14 | 0 |
+| test | compact | logic | 48 | 7 | 31 | 2.027 | 39 | 8 | 0 | 3 |
+| test | compact | evidence | 48 | 48 | 24 | 2.375 | 27 | 14 | 11 | 0 |
+| test | compact | lookup | 48 | 0 | 24 | 1.892 | 40 | 21 | 5 | 7 |
+| fit | transfer | all | 128 | 77 | 99 | 1.033 | 99 | 10 | 10 | 16 |
+| check | transfer | all | 128 | 68 | 70 | 2.176 | 62 | 15 | 23 | 2 |
+| test | transfer | all | 192 | 53 | 101 | 3.700 | 150 | 70 | 21 | 26 |
+| test | transfer | balance | 48 | 0 | 24 | 3.893 | 22 | 11 | 13 | 0 |
+| test | transfer | logic | 48 | 5 | 29 | 2.901 | 47 | 18 | 0 | 11 |
+| test | transfer | evidence | 48 | 48 | 24 | 3.967 | 33 | 17 | 8 | 3 |
+| test | transfer | lookup | 48 | 0 | 24 | 4.037 | 48 | 24 | 0 | 12 |
+| fit | inverse | all | 128 | 73 | 39 | 1.140 | 31 | 8 | 16 | 0 |
+| check | inverse | all | 128 | 53 | 49 | 1.193 | 51 | 16 | 14 | 0 |
+| test | inverse | all | 192 | 121 | 85 | 0.948 | 73 | 19 | 31 | 0 |
+| test | inverse | balance | 48 | 48 | 24 | 1.789 | 24 | 11 | 11 | 0 |
+| test | inverse | logic | 48 | 11 | 31 | 1.101 | 24 | 3 | 10 | 0 |
+| test | inverse | evidence | 48 | 32 | 24 | 0.529 | 25 | 5 | 4 | 0 |
+| test | inverse | lookup | 48 | 30 | 6 | 0.371 | 0 | 0 | 6 | 0 |
+| fit | permute | all | 128 | 82 | 56 | 0.903 | 50 | 12 | 18 | 3 |
+| check | permute | all | 128 | 55 | 61 | 1.194 | 53 | 16 | 24 | 2 |
+| test | permute | all | 192 | 100 | 106 | 1.175 | 93 | 23 | 36 | 3 |
+| test | permute | balance | 48 | 6 | 24 | 0.595 | 25 | 9 | 8 | 0 |
+| test | permute | logic | 48 | 12 | 36 | 1.571 | 35 | 0 | 1 | 0 |
+| test | permute | evidence | 48 | 35 | 23 | 0.729 | 30 | 11 | 4 | 3 |
+| test | permute | lookup | 48 | 47 | 23 | 1.807 | 3 | 3 | 23 | 0 |
+| fit | reopen | all | 128 | 62 | 78 | 1.096 | 87 | 23 | 14 | 10 |
+| check | reopen | all | 128 | 64 | 68 | 1.095 | 54 | 10 | 24 | 0 |
+| test | reopen | all | 192 | 55 | 103 | 1.870 | 128 | 55 | 30 | 10 |
+| test | reopen | balance | 48 | 0 | 24 | 1.186 | 22 | 12 | 14 | 0 |
+| test | reopen | logic | 48 | 7 | 31 | 2.027 | 39 | 8 | 0 | 3 |
+| test | reopen | evidence | 48 | 48 | 24 | 2.375 | 27 | 14 | 11 | 0 |
+| test | reopen | lookup | 48 | 0 | 24 | 1.892 | 40 | 21 | 5 | 7 |
+
+### Why did the donor fail to request a second record?
+
+The [follow-up](ACTIVATIONS.md#does-a-lookup-depend-on-which-record-is-mentioned-first) holds the 16 pairs of new names fixed across every version. Need states the requirement first. Have lists the available record first. Lookup and Search are the two question endings. Each version needs 32 YES and 32 NO responses. A group requires all four decisions about a pair of names. Ordered checks only whether the true cases outrank both false cases.
+
+| File | Body | First | Question | YES /64 | Right /64 | Groups /16 | Ordered /16 | Signed margin |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| wide | Archive | Need | Lookup | 32 | 64 | 16 | 16 | 2.239 |
+| wide | Archive | Need | Search | 32 | 64 | 16 | 16 | 1.505 |
+| wide | Archive | Have | Lookup | 33 | 63 | 15 | 16 | 1.911 |
+| wide | Archive | Have | Search | 54 | 42 | 2 | 16 | 1.531 |
+| wide | Report | Need | Lookup | 0 | 32 | 0 | 9 | 0.148 |
+| wide | Report | Need | Search | 11 | 43 | 1 | 14 | 0.309 |
+| wide | Report | Have | Lookup | 0 | 32 | 0 | 0 | -0.575 |
+| wide | Report | Have | Search | 13 | 19 | 0 | 0 | -0.628 |
+| compact | Archive | Need | Lookup | 1 | 33 | 0 | 14 | 0.322 |
+| compact | Archive | Need | Search | 0 | 32 | 0 | 9 | 0.175 |
+| compact | Archive | Have | Lookup | 0 | 32 | 0 | 3 | 0.013 |
+| compact | Archive | Have | Search | 0 | 32 | 0 | 0 | -0.086 |
+| compact | Report | Need | Lookup | 0 | 32 | 0 | 0 | -0.412 |
+| compact | Report | Need | Search | 0 | 32 | 0 | 1 | -0.115 |
+| compact | Report | Have | Lookup | 0 | 32 | 0 | 0 | -0.892 |
+| compact | Report | Have | Search | 0 | 32 | 0 | 0 | -0.500 |
+| transfer | Archive | Need | Lookup | 32 | 64 | 16 | 16 | 3.930 |
+| transfer | Archive | Need | Search | 6 | 38 | 0 | 16 | 2.585 |
+| transfer | Archive | Have | Lookup | 0 | 32 | 0 | 16 | 1.222 |
+| transfer | Archive | Have | Search | 0 | 32 | 0 | 15 | 0.608 |
+| transfer | Report | Need | Lookup | 0 | 32 | 0 | 4 | 0.090 |
+| transfer | Report | Need | Search | 0 | 32 | 0 | 5 | 0.184 |
+| transfer | Report | Have | Lookup | 0 | 32 | 0 | 0 | -0.618 |
+| transfer | Report | Have | Search | 0 | 32 | 0 | 0 | -0.253 |
+| inverse | Archive | Need | Lookup | 32 | 0 | 0 | 0 | -3.564 |
+| inverse | Archive | Need | Search | 32 | 0 | 0 | 0 | -2.767 |
+| inverse | Archive | Have | Lookup | 30 | 2 | 0 | 0 | -1.293 |
+| inverse | Archive | Have | Search | 32 | 0 | 0 | 0 | -0.952 |
+| inverse | Report | Need | Lookup | 27 | 5 | 0 | 0 | -1.132 |
+| inverse | Report | Need | Search | 25 | 9 | 0 | 0 | -0.655 |
+| inverse | Report | Have | Lookup | 37 | 5 | 0 | 0 | -1.164 |
+| inverse | Report | Have | Search | 29 | 5 | 0 | 0 | -0.852 |
+| permute | Archive | Need | Lookup | 40 | 10 | 0 | 0 | -0.947 |
+| permute | Archive | Need | Search | 56 | 24 | 0 | 0 | -0.813 |
+| permute | Archive | Have | Lookup | 0 | 32 | 0 | 0 | -0.737 |
+| permute | Archive | Have | Search | 5 | 27 | 0 | 0 | -0.696 |
+| permute | Report | Need | Lookup | 3 | 29 | 0 | 0 | -0.703 |
+| permute | Report | Need | Search | 8 | 26 | 0 | 0 | -0.402 |
+| permute | Report | Have | Lookup | 11 | 21 | 0 | 0 | -1.105 |
+| permute | Report | Have | Search | 15 | 17 | 0 | 0 | -0.909 |
+| reopen | Archive | Need | Lookup | 1 | 33 | 0 | 14 | 0.322 |
+| reopen | Archive | Need | Search | 0 | 32 | 0 | 9 | 0.175 |
+| reopen | Archive | Have | Lookup | 0 | 32 | 0 | 3 | 0.013 |
+| reopen | Archive | Have | Search | 0 | 32 | 0 | 0 | -0.086 |
+| reopen | Report | Need | Lookup | 0 | 32 | 0 | 0 | -0.412 |
+| reopen | Report | Need | Search | 0 | 32 | 0 | 1 | -0.115 |
+| reopen | Report | Have | Lookup | 0 | 32 | 0 | 0 | -0.892 |
+| reopen | Report | Have | Search | 0 | 32 | 0 | 0 | -0.500 |
+
+Switch one factor and leave the other two unchanged. Gains and losses are paired responses across the 256 comparisons. The last three columns compare the total number correct for each of the 16 name pairs. The comparisons share prompts and do not represent independent trials.
+
+| File | Change | Gained | Lost | Better pairs | Worse pairs | Tied pairs |
+|---|---|---:|---:|---:|---:|---:|
+| wide | Archive to Report | 13 | 120 | 0 | 16 | 0 |
+| wide | Need to Have | 0 | 47 | 0 | 16 | 0 |
+| wide | Lookup to Search | 11 | 34 | 2 | 11 | 3 |
+| compact | Archive to Report | 0 | 1 | 0 | 1 | 15 |
+| compact | Need to Have | 0 | 1 | 0 | 1 | 15 |
+| compact | Lookup to Search | 0 | 1 | 0 | 1 | 15 |
+| transfer | Archive to Report | 0 | 38 | 0 | 16 | 0 |
+| transfer | Need to Have | 0 | 38 | 0 | 16 | 0 |
+| transfer | Lookup to Search | 0 | 26 | 0 | 16 | 0 |
+| inverse | Archive to Report | 24 | 2 | 11 | 1 | 4 |
+| inverse | Need to Have | 9 | 11 | 4 | 5 | 7 |
+| inverse | Lookup to Search | 9 | 7 | 6 | 3 | 7 |
+| permute | Archive to Report | 55 | 55 | 9 | 6 | 1 |
+| permute | Need to Have | 60 | 52 | 10 | 5 | 1 |
+| permute | Lookup to Search | 17 | 15 | 9 | 6 | 1 |
+| reopen | Archive to Report | 0 | 1 | 0 | 1 | 15 |
+| reopen | Need to Have | 0 | 1 | 0 | 1 | 15 |
+| reopen | Lookup to Search | 0 | 1 | 0 | 1 | 15 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

@@ -7,6 +7,7 @@ import dense_alias_retry as retry
 import dense_atoms_report as atoms
 import dense_bridge_report as bridge
 import dense_count_report as count
+import dense_cross_order as order_check
 import dense_cross_report as cross
 import dense_cross_tools as cross_tools
 import dense_deduction_report as deduction
@@ -402,5 +403,6 @@ def report():
         *bridge.report(),
         *whole.options(),
         *cross.report(),
+        *order_check.report(),
         *cross_tools.report(teacher, diagnostic),
     ]

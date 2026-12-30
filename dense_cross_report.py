@@ -117,6 +117,60 @@ def mapping():
     return lines
 
 
+def recenter(scores):
+    if not scores or len(scores) % 4:
+        raise ValueError("Incomplete quartet")
+    centers = [mean(scores[i : i + 4]) for i in range(0, len(scores), 4)]
+    return mean(map(abs, centers)), [v - centers[i // 4] for i, v in enumerate(scores)]
+
+
+def diagnostic():
+    if not trial.marker(trial.RESET).exists():
+        return []
+    lines = [
+        "### Did the model favor one answer across a whole group?",
+        "",
+        "This exploratory calculation uses related questions at evaluation time. Subtract the average YES minus NO score of the four questions from each of their scores. The average absolute size of this offset measures the preference shared across the group. Within-group ordering cannot change. Each group is known to require two YES and two NO replies. No individual answer key enters the subtraction.",
+        "",
+        "Gains and losses compare with independent decisions from the same file. These adjusted scores cannot be claimed as independent performance. Fit, Check and Test use different wordings.",
+        "",
+        "| Split | File | Domain | N | YES before | Right before | Mean absolute offset | Right after | Gained | Lost | Groups after |",
+        "|---|---|---|" + "---:|" * 8,
+    ]
+    for k in trial.ORDER:
+        rows = trial.checked(k)["rows"]
+        start = 0
+        for split in c.SPLITS:
+            items = c.items(split)
+            scores = [s[0] - s[1] for _, _, s in rows[start : start + len(items)]]
+            start += len(items)
+            for d, ix in panels(items):
+                if d != ALL and split != c.TEST:
+                    continue
+                ys = [items[i] for i in ix]
+                z = [scores[i] for i in ix]
+                offset, fixed = recenter(z)
+                inds = list(range(len(z)))
+                _, pre, _, _ = stats(ys, z, inds)
+                _, post, groups, _ = stats(ys, fixed, inds)
+                lines.append(
+                    row(
+                        split,
+                        k,
+                        d,
+                        len(ix),
+                        sum(v >= 0 for v in z),
+                        len(pre),
+                        f"{offset:.3f}",
+                        len(post),
+                        len(post - pre),
+                        len(pre - post),
+                        len(groups),
+                    )
+                )
+    return [*lines, ""]
+
+
 def exported():
     if not trial.marker(trial.SMALL).exists():
         return []
@@ -241,4 +295,4 @@ def free():
 
 
 def report():
-    return [*mapping(), *exported(), *free()]
+    return [*mapping(), *exported(), *diagnostic(), *free()]

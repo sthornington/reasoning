@@ -450,6 +450,7 @@ def sequence_jobs():
                             import dense_count_trial
                             import dense_cross_direct
                             import dense_cross_map
+                            import dense_cross_order
                             import dense_cross_tools
                             import dense_cross_trial
                             import dense_decision_files
@@ -530,6 +531,7 @@ def sequence_jobs():
                             yield dense_alias_retry.job()
                             yield from dense_cross_map.jobs()
                             yield from dense_cross_trial.jobs()
+                            yield from dense_cross_order.jobs()
                             yield from dense_option_replay.jobs()
                             yield from dense_cross_tools.jobs()
                             yield from whole_jobs[1:4]
