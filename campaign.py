@@ -527,6 +527,7 @@ def sequence_jobs():
                             import dense_output_path
                             import dense_output_trial
                             import dense_parallel
+                            import dense_parent_slot
                             import dense_partial
                             import dense_partial_fit
                             import dense_partial_geometry
@@ -933,12 +934,16 @@ def sequence_jobs():
                                     full_actions = list(dense_turn_broad.jobs())
                                     yield from full_actions[:4]
                                     yield full_actions[4]
+                                    parent_slots = list(dense_parent_slot.jobs())
+                                    yield from parent_slots[:2]
                                     yield from reversed(rule_openings[:2])
                                     yield from (w for w in turns[1:4] if w not in rotated)
                                     yield dense_rule_deadline.job()
+                                    yield from parent_slots[2:6]
                                     yield from rule_openings[2:]
                                     yield from dense_opening_length.jobs()
                                     yield from confirmation[1:]
+                                    yield from parent_slots[6:]
                                     yield from starts
                                     yield from full_actions[5:]
                                     yield from (w for w in turns[4:] if w not in rotated)

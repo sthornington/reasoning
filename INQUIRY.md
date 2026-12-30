@@ -10938,7 +10938,7 @@ Silencing the weakest direction also reproduced every recorded action. The contr
 
 The [224 question paths and 24 game records](reports/cognition.md#did-the-rotated-direction-preserve-complete-actions-and-games) repeated after shuffling. Each order used 53,739 tokens for the edit, 34,263 for Self and 189,024 for Dual. First-order times were 109, 93 and 267 seconds respectively. These cases have been used before. The supplied evidence pairs here involve a different task and controller from the two search catalogs above.
 
-The seven successes complement Dual's one logic success. This suggests testing the edit directly on Dual, where we can check whether it adds any of those seven while preserving the parent's other abilities. The current result does not show that the two behaviors can coexist in one file.
+The seven successes complement Dual's one logic success. We registered a [direct transfer to Dual](reports/cognition.md#does-the-frozen-direction-also-work-in-dual). It copies the two learned vectors into Dual's least active slot without additional training or a scale change. We will count which of the seven it recovers and which of Dual's earlier successes it loses. The current result does not show that the two behaviors can coexist in one file.
 
 ### How often did the teacher finish the new rule problems?
 

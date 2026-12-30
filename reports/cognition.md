@@ -45321,6 +45321,12 @@ The [confirmation set](ACTIVATIONS.md#will-the-same-edit-transfer-to-five-clues)
 
 The independent teacher decisions are pending.
 
+### Does the frozen direction also work in Dual?
+
+The [transfer test](ACTIVATIONS.md#can-a-single-direction-add-the-missing-logic-to-dual) copies two frozen vectors from the final adapter of edited Self to the least active slot in Dual. The projected control copies the vectors from the earlier projection into Self's output space. Removed leaves the slot silent. All comparisons use the existing development cases. The two students share a base model.
+
+The three exports are pending.
+
 ### Can we choose compact attention weights from their effect on the final prediction?
 
 Two equally small files differ only in which queries survived and the corresponding fitted output weights. Merge uses the best local fit. Random fits the output weights after randomly choosing survivors. In [64 combinations](ACTIVATIONS.md#can-the-final-predictions-guide-the-organization-of-attention-heads) each of 26 blocks takes each version 32 times. All other weights stay fixed. We measure the final output on 256 fitting histories without using answer labels.
