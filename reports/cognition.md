@@ -43915,6 +43915,21 @@ Gains and losses compare with the unchanged recipient on the same target. Recove
 | swap | structures | equivalent | window | 11 | 1 | 2 | 1/2 |
 | swap | structures | equivalent | window random | 11 | 0 | 1 | 0/2 |
 
+### How much did changing the donor change the weights?
+
+For each saved file subtract Dual's effective adapter weights at all 16 blocks. Compute the inner products of the resulting changes using both low-rank factors and the deployed scale. The two norms are Frobenius norms. Gap is the distance between changes divided by the first norm. Subspace overlap is the mean squared cosine of the eight principal angles between the training subspaces. Those subspaces are absent at deployment.
+
+Same counts identical completed answers on the 128 withheld deduction questions, including wrong answers. The last three columns compare correct answers among the teacher's successes. All original paths repeated after shuffling. This is an exploratory check after seeing the catalog results.
+
+| First | Second | Norm 1 | Norm 2 | Cosine | Gap | Subspace overlap | Same | Both | First only | Second only |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| swap | self | 1.7159 | 1.7388 | 0.9058 | 0.4372 | 0.7673 | 56 | 17 | 13 | 20 |
+| swap | mismatch | 1.7159 | 1.7208 | 0.9932 | 0.1169 | 0.7728 | 104 | 24 | 6 | 5 |
+| swap | solver | 1.7159 | 1.7118 | 0.9663 | 0.2592 | 0.9604 | 84 | 21 | 9 | 11 |
+| self | mismatch | 1.7388 | 1.7208 | 0.9048 | 0.4343 | 0.7776 | 51 | 16 | 21 | 13 |
+| self | solver | 1.7388 | 1.7118 | 0.9119 | 0.4169 | 0.7613 | 60 | 19 | 18 | 13 |
+| mismatch | solver | 1.7208 | 1.7118 | 0.9656 | 0.2618 | 0.7719 | 74 | 18 | 11 | 14 |
+
 ### What did the short deduction training change outside the lesson?
 
 The [broader checks](ACTIVATIONS.md#do-the-shorter-deduction-adapters-preserve-search-and-broader-reasoning) use the saved adapters without any edits. Self trained with its own opening and swap used the matched two-clue intervention. Both began at Dual. The catalogs are offline. Live research remains untested here.

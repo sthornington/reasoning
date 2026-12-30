@@ -20,6 +20,7 @@ import dense_logic_time_report as logic_time
 import dense_offset_trial as t
 import dense_offset_year as season
 import dense_parallel_report as parallel
+import dense_partial_geometry as geometry
 import dense_partial_report as partial
 import dense_partial_span_report as span
 import dense_path_vote as path_vote
@@ -639,6 +640,7 @@ def report(teachers):
         *system_state.report(),
         *partial.report(),
         *span.report(),
+        *geometry.report(),
         *breadth.report(teachers),
         *fork.report(),
         *finish_site.report(),

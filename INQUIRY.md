@@ -1,8 +1,12 @@
 # Can the student conserve reasoning and tool use?
 
+**We still have a large gap to the 120B teacher.** The student that learned to answer deductions in the fewest tokens kept just 32 of 126 teacher successes. The most accurate version kept 37, gaining 31 but losing 23 previously correct answers. The [deduction study](#did-the-saved-student-reason-more-efficiently) separates each improvement from its cost in lost decisions.
+
+On [offline search](#what-else-changed-when-the-student-learned-to-answer-quickly), transferring a matched clue state during training raised retention from 120 to 128 of 188 teacher successes. Transferring the wrong state reached 127. Those two training runs changed the adapter weights in [almost the same direction](#how-similar-were-the-weights-learned-with-the-wrong-donor). We cannot credit the matched clues for that gain.
+
 We found a way to reproduce the wider student's attention values almost exactly at the first token. Applying it at every position made the compact models much worse on later decisions. In both files, the first-token measurement gave a misleading prediction about the effect of the weight edit.
 
-Halving the query heads saved 12.1% of file size and 5.1% of reported GPU buffers. Selecting heads by their activations beat both controls on all eight comparisons inside the layers. After the full model ran, the selected merge and the random merge each led on six of 14 measures. We have yet to show conservation of reasoning.
+Halving the query heads saved 12.1% of file size and 5.1% of reported GPU buffers. Selecting heads by their activations beat both controls on all eight comparisons inside the layers. After the full model ran, the selected merge and the random merge each led on six of 14 measures. During independent generation [all three compact files](#can-two-attention-heads-take-over-the-work-of-four) lost every teacher success the original student had retained.
 
 We learned a small weight edit from two instruction messages. It reduced the error in the targeted attention values by 17–18% on a third message. Both smaller models then did worse at following the wider student's changes in answer preferences on both new draws.
 
@@ -10767,6 +10771,12 @@ On new structures, there are eight pairs where the answer should change after on
 | Matched transfer with all solver labels | 33 | 32 | 25 | 22 | 6,128 |
 
 All five files reproduced their work and answers in both orders. All four trained files missed every complete six-question group and every complete negation pair. The baseline retained two negation pairs. The four solver-only additions were training answers on which the teacher timed out, so that comparison also changes the amount of supervision.
+
+### How similar were the weights learned with the wrong donor?
+
+**The matched and mismatched training runs produced very similar changes to the weights.** We compared the actual matrices applied by all 16 low-rank adapters after subtracting their shared starting point. The [cosine between the two changes](reports/cognition.md#how-much-did-changing-the-donor-change-the-weights) was 0.9932. Their distance was 11.7% of the length of the matched change. Keeping the student's own prefix instead produced a distance of 43.7%. These measurements concern the adapters. The base weights were identical.
+
+The two donor conditions gave the same completed answer on 104 of 128 deductions. On teacher successes, 24 were right in both files, six only with the matched donor and five only with the mismatched donor. A one-answer net difference hides 11 changes in which problems succeeded. The shared part of training deserves further study. These results cannot tell us whether the main influence was the labels, the rehearsal problems or a signal common to both donors.
 
 ### What else changed when the student learned to answer quickly?
 

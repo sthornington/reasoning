@@ -522,6 +522,7 @@ def sequence_jobs():
                             import dense_parallel
                             import dense_partial
                             import dense_partial_fit
+                            import dense_partial_geometry
                             import dense_partial_probe
                             import dense_partial_span
                             import dense_partial_trial
@@ -882,6 +883,7 @@ def sequence_jobs():
                                     yield factors[0]
                                     yield from computations[:2]
                                     yield dense_partial_span.job()
+                                    yield dense_partial_geometry.job()
                                     yield from computations[2:]
                                     attention_trials = list(dense_head_trial.jobs())
                                     yield from attention_trials[:3]
