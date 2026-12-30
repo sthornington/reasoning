@@ -2,7 +2,7 @@
 
 **Reusing one direction in a 3.25B student's final adapter raised its score from 61 to 129 of 224 logic questions.** The [exported weight edit](#did-the-rotated-file-improve-whole-answers) kept 91 of the 120B teacher's 154 successes. The slower baseline kept 70 and the fast baseline kept 42. The edited file ran in about the same time as the slower baseline. It preserved just one of the teacher's 15 complete groups of four. The file size is unchanged.
 
-We [sorted the adapter](#did-sorting-the-weights-let-us-reuse-a-direction) by activity and reused the weakest of four directions. The new weights select the intended opening without changing the decoder. We picked that opening from an earlier [single-model comparison](#can-self-reproduce-the-gain-on-its-own) that went from 37 of 126 to 71 with the most common opening and 77 with the alternative. Both consumed much more generation. We still need an untouched confirmation set.
+We [sorted the adapter](#did-sorting-the-weights-let-us-reuse-a-direction) by activity and reused the weakest of four directions. The new weights select the intended opening without changing the decoder. On the earlier deductions, the [same edit](#did-the-edit-outperform-forcing-the-same-opening) kept 89 of 126 teacher successes. Forcing the chosen token kept 77 and the original file kept 37. We sealed [224 new questions](reports/cognition.md#does-the-rotated-direction-transfer-to-five-clues) for confirmation.
 
 **The most common opening failed to repair either [physically smaller student](#what-survived-in-the-two-narrower-files).** Each 2.63B file saved 17.3% of the weight bytes. One recovered six of 48 lost reasoning pairs and the other recovered two of 41. That is too little to justify scaling up this approach.
 
@@ -10899,6 +10899,28 @@ The two additions had the same input row and nearly identical weight norms. The 
 The files use the same number of parameters and bytes. In the native decoder, the exported rotated adapter chose the target on 128 of 128 deductions and 224 of 224 rule questions presented individually. The controls chose it on none. All three preserved the original choices on the 192 separate work and tool histories. Reopening Self reproduced the entire original set of choices. The controls changed some choices among other tokens, with slightly different counts in the two engines.
 
 This gives us a way to change where the student begins work without forcing a token at runtime. These prompts have been used before. The full answers and the [separate action and game tests](reports/cognition.md#did-the-rotated-direction-preserve-complete-actions-and-games) measure how useful the change is.
+
+### Did the edit outperform forcing the same opening?
+
+On the 128 earlier deductions, yes. These questions helped choose which opening to target. We count teacher successes on these questions separately from the 96 fitting prompts. The native decoder repeated every path in both request orders.
+
+| File | Endings /46 | Structures /48 | Negations /32 | Total /126 | Tokens |
+|---|---:|---:|---:|---:|---:|
+| Self | 17 | 11 | 9 | 37 | 8,323 |
+| Self with the alternative forced | 34 | 23 | 20 | 77 | 74,611 |
+| Self with the rotated direction | 33 | 34 | 22 | 89 | 84,974 |
+
+The edit recovered 16 teacher successes missed by the forced opening and lost four the forced opening had kept. It gained 12 and lost one on new structures alone. It also used 13.9% more tokens. The forced controller intervenes once, while the weight edit applies at every position. Matching the opening in isolated tests does not ensure identical paths during batched generation.
+
+The rotated file solved seven of 16 negation pairs and two of 16 six-question groups. Only one of those two groups was among the 14 the teacher solved. The forced opening had kept two teacher groups, including one that the weight edit lost. The higher total still leaves most groups incomplete.
+
+### Did the weight edit change the student's searches?
+
+**All 240 recorded action sequences were identical to Self's.** That includes every call and answer in 192 searches and 48 supplied readings across two offline catalogs. The [catalog comparison](reports/cognition.md#did-the-rotated-direction-preserve-complete-actions-and-games) follows each file from its own first action to its own verdict. Each student action had a 24-token allowance.
+
+The edited student completed 121 searches and 44 readings correctly. Of the 188 searches the teacher solved with 768 tokens per action, the student kept 118. It kept 46 of 93 complete search pairs requiring opposite verdicts. With the teacher also limited to 24 tokens, the student kept 32 of the teacher's 47 successful searches. The two allowances produce different sets of successes.
+
+Silencing the weakest direction also reproduced every recorded action. The control confined to the old output space changed two sequences even though it kept the same totals. Reopening Self reproduced both logs. This is evidence for preserving existing student behavior on these tools. It leaves a large gap to the deliberating teacher. Neither catalog tested live internet research.
 
 ### How often did the teacher finish the new rule problems?
 

@@ -9,6 +9,7 @@ import dense_count_rule_report as rule_target
 import dense_finish_report as finish
 import dense_finish_site_report as finish_site
 import dense_finish_year as annual
+import dense_five_rule_report as five
 import dense_fork_report as fork
 import dense_fresh_report as fresh
 import dense_head_factor_report as factor
@@ -669,5 +670,6 @@ def report(teachers):
         *reversal.report(),
         *turn_broad.report(teachers),
         *turn_pairs.report(),
+        *five.report(),
         *factor.report(),
     ]

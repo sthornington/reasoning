@@ -481,6 +481,7 @@ def sequence_jobs():
                             import dense_five
                             import dense_five_fit
                             import dense_five_report
+                            import dense_five_rule
                             import dense_five_trial
                             import dense_flow
                             import dense_fork
@@ -927,6 +928,8 @@ def sequence_jobs():
                                     rule_openings = list(dense_opening_rule.jobs())
                                     rotated = [w for w in turns[1:] if w.key.endswith("-rotated")]
                                     yield from rotated
+                                    confirmation = list(dense_five_rule.jobs())
+                                    yield confirmation[0]
                                     full_actions = list(dense_turn_broad.jobs())
                                     yield from full_actions[:4]
                                     yield full_actions[4]
@@ -935,6 +938,7 @@ def sequence_jobs():
                                     yield dense_rule_deadline.job()
                                     yield from rule_openings[2:]
                                     yield from dense_opening_length.jobs()
+                                    yield from confirmation[1:]
                                     yield from starts
                                     yield from full_actions[5:]
                                     yield from (w for w in turns[4:] if w not in rotated)

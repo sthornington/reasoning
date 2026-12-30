@@ -45131,6 +45131,40 @@ Each file has 3,245,718,528 parameters. Each row covers one complete request ord
 | rotated | first | 0 | 1,523,447,040 | 3,585.38 | 205.41 | 151072 |
 | rotated | mixed | 0 | 1,523,447,040 | 3,585.38 | 206.27 | 151072 |
 
+**Independent generation on deductions.** The original deductions exclude fitting questions from accuracy. Six counts complete six-question groups and pairs counts complete negation pairs. Costs include all 96 fitting prompts as well. Gains and losses refer to teacher successes relative to unmodified Self. Alternate is the earlier controller intervention. The edited files choose their own openings. Any disagreement in a generated path between request orders voids that answer.
+
+| File | Test | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| self | all | 37 | 126 | 37 | 89 | 0 | 0 |
+| self | endings | 17 | 46 | 17 | 29 | 0 | 0 |
+| self | structures | 11 | 48 | 11 | 37 | 0 | 0 |
+| self | negation | 9 | 32 | 9 | 23 | 0 | 0 |
+| self | six | 0 | 14 | 0 | 14 | 0 | 0 |
+| self | pairs | 0 | 16 | 0 | 16 | 0 | 0 |
+| alternate | all | 79 | 126 | 77 | 49 | 44 | 4 |
+| alternate | endings | 36 | 46 | 34 | 12 | 18 | 1 |
+| alternate | structures | 23 | 48 | 23 | 25 | 14 | 2 |
+| alternate | negation | 20 | 32 | 20 | 12 | 12 | 1 |
+| alternate | six | 3 | 14 | 2 | 12 | 2 | 0 |
+| alternate | pairs | 5 | 16 | 5 | 11 | 5 | 0 |
+| rotated | all | 91 | 126 | 89 | 37 | 57 | 5 |
+| rotated | endings | 35 | 46 | 33 | 13 | 19 | 3 |
+| rotated | structures | 34 | 48 | 34 | 14 | 25 | 2 |
+| rotated | negation | 22 | 32 | 22 | 10 | 13 | 0 |
+| rotated | six | 2 | 14 | 1 | 13 | 1 | 0 |
+| rotated | pairs | 7 | 16 | 7 | 9 | 7 | 0 |
+
+Each file has 3,245,718,528 parameters. Each row covers one complete request order. Changes compare paths between orders.
+
+| File | Order | Changes | Bytes | Buffers MiB | Seconds | Tokens |
+|---|---|---:|---:|---:|---:|---:|
+| self | first | 0 | 1,523,447,040 | 3,585.38 | 46.66 | 14393 |
+| self | mixed | 0 | 1,523,447,040 | 3,585.38 | 74.65 | 14393 |
+| alternate | first | 0 | 1,523,447,040 | 3,585.38 | 201.87 | 132025 |
+| alternate | mixed | 0 | 1,523,447,040 | 3,585.38 | 202.68 | 132025 |
+| rotated | first | 0 | 1,523,447,040 | 3,585.38 | 203.60 | 147221 |
+| rotated | mixed | 0 | 1,523,447,040 | 3,585.38 | 203.76 | 147221 |
+
 ### Can reversing all four clues rescue an exact count?
 
 The [wording test](ACTIVATIONS.md#is-the-same-deduction-easier-after-reversing-the-wording) reuses independently generated answers. Negate each of four clues and change the requested number from one to three or three to one. The correct name stays the same. Every transformed question matched its recorded partner. The same rule applies to all questions in each row without seeing any names chosen by a model.
@@ -45164,7 +45198,50 @@ Each of 56 groups contains two decisions asking for one and two asking for three
 
 The [broader test](ACTIVATIONS.md#does-the-rotated-direction-preserve-complete-tool-use-and-play) evaluates the exported adapters through the original search and reasoning controllers. The earlier next-token checks used fixed histories. Here each file generates its own actions. The two catalogs and question draws have been used before.
 
-The full catalog runs are pending.
+Both offline catalogs use 24 tokens per student action. Each trajectory is a complete list of actions for one of the 192 searches or 48 readings. Reset must exactly repeat the two original logs. An opposite-decision pair requires both tasks to succeed. Gains and losses refer to teacher successes relative to Self.
+
+| File | Changed trajectories /240 | Buffers MiB | Seconds |
+|---|---:|---:|---:|
+| self | 0 | 3,370.27 | 19.80 |
+| rotated | 0 | 3,370.27 | 20.09 |
+| projected | 2 | 3,370.27 | 20.10 |
+| removed | 0 | 3,370.27 | 19.92 |
+| reset | 0 | 3,370.27 | 19.95 |
+
+| File | Teacher allowance | Task | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| self | 24 | search | 121 | 47 | 32 | 15 | 0 | 0 |
+| self | 24 | reading | 44 | 33 | 31 | 2 | 0 | 0 |
+| self | 24 | search pairs | 48 | 14 | 8 | 6 | 0 | 0 |
+| self | 24 | reading pairs | 21 | 11 | 10 | 1 | 0 | 0 |
+| self | 768 | search | 121 | 188 | 118 | 70 | 0 | 0 |
+| self | 768 | reading | 44 | 48 | 44 | 4 | 0 | 0 |
+| self | 768 | search pairs | 48 | 93 | 46 | 47 | 0 | 0 |
+| self | 768 | reading pairs | 21 | 24 | 21 | 3 | 0 | 0 |
+| rotated | 24 | search | 121 | 47 | 32 | 15 | 0 | 0 |
+| rotated | 24 | reading | 44 | 33 | 31 | 2 | 0 | 0 |
+| rotated | 24 | search pairs | 48 | 14 | 8 | 6 | 0 | 0 |
+| rotated | 24 | reading pairs | 21 | 11 | 10 | 1 | 0 | 0 |
+| rotated | 768 | search | 121 | 188 | 118 | 70 | 0 | 0 |
+| rotated | 768 | reading | 44 | 48 | 44 | 4 | 0 | 0 |
+| rotated | 768 | search pairs | 48 | 93 | 46 | 47 | 0 | 0 |
+| rotated | 768 | reading pairs | 21 | 24 | 21 | 3 | 0 | 0 |
+| projected | 24 | search | 121 | 47 | 32 | 15 | 0 | 0 |
+| projected | 24 | reading | 44 | 33 | 31 | 2 | 0 | 0 |
+| projected | 24 | search pairs | 48 | 14 | 8 | 6 | 0 | 0 |
+| projected | 24 | reading pairs | 21 | 11 | 10 | 1 | 0 | 0 |
+| projected | 768 | search | 121 | 188 | 118 | 70 | 0 | 0 |
+| projected | 768 | reading | 44 | 48 | 44 | 4 | 0 | 0 |
+| projected | 768 | search pairs | 48 | 93 | 46 | 47 | 0 | 0 |
+| projected | 768 | reading pairs | 21 | 24 | 21 | 3 | 0 | 0 |
+| removed | 24 | search | 121 | 47 | 32 | 15 | 0 | 0 |
+| removed | 24 | reading | 44 | 33 | 31 | 2 | 0 | 0 |
+| removed | 24 | search pairs | 48 | 14 | 8 | 6 | 0 | 0 |
+| removed | 24 | reading pairs | 21 | 11 | 10 | 1 | 0 | 0 |
+| removed | 768 | search | 121 | 188 | 118 | 70 | 0 | 0 |
+| removed | 768 | reading | 44 | 48 | 44 | 4 | 0 | 0 |
+| removed | 768 | search pairs | 48 | 93 | 46 | 47 | 0 | 0 |
+| removed | 768 | reading pairs | 21 | 24 | 21 | 3 | 0 | 0 |
 
 ### How reliable is the change across rule groups?
 
@@ -45190,6 +45267,12 @@ The rotated file is compared with each baseline. All answers includes every prom
 | dual | count | 59 | 5 | 20 | 18 | 3 | +25.4 | +12.1 to +39.3 |
 | dual | equivalent | 54 | 3 | 20 | 19 | 2 | +31.5 | +18.0 to +44.6 |
 | dual | groups | 15 | 0 | 1 | 1 | 0 | +6.7 | +0.0 to +20.0 |
+
+### Does the rotated direction transfer to five clues?
+
+The [confirmation set](ACTIVATIONS.md#will-the-same-edit-transfer-to-five-clues) has 56 groups with five clues. Asking for one or four true statements must give different names. Reversing the clues and the requested count together must preserve the answer. The files and both controller choices were fixed before any answers were generated. The teacher and students have the same 768-token allowance with a final answer reserve.
+
+The independent teacher decisions are pending.
 
 ### Can we choose compact attention weights from their effect on the final prediction?
 
