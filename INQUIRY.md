@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+Halving the query heads saved 12.1% of file size and 5.1% of reported GPU buffers. Selecting heads by their activations beat both controls on all eight comparisons inside the layers. After the full model ran, the selected merge and the random merge each led on six of 14 measures. We have yet to show conservation of reasoning.
+
 We learned a small weight edit from two instruction messages. It reduced the error in the targeted attention values by 17–18% on a third message. Both smaller models then did worse at following the wider student's changes in answer preferences on both new draws.
 
 On two fresh draws, the 3.25B student kept 50 of the 120B teacher's 80 unaided successes. Editing four rows gained two on the first draw and lost five on the second. It also lost ground on evidence and games. Both files repeated every answer and game record after shuffling.
@@ -10673,6 +10675,8 @@ The [fresh comparison](reports/cognition.md#what-transfers-to-two-fresh-draws-wi
 
 **The first 2.63B result failed the conservation test.** Conditional Dual occupies 1,259,613,440 bytes. It held on to two of the 50 teacher reasoning successes that the wider Dual solved. It dropped 24 on each draw and gained none. Both surviving pairs involved ordering. It kept one of 16 evidence pairs and zero of 17 games won by the wider student. Both request orders gave identical answers and game records. Saving 263,833,600 bytes at that cost rules out this specific cut for deployment.
 
+The four-row edit on Conditional retained both ordering pairs and gained one grid pair on the second draw. It won one game. It traded away the original evidence pair for a different one. The wider edited model had kept 47 teacher reasoning pairs. Cutting it down to Conditional with the edit retained two of those 47 and gained one other teacher success. Both versions of Conditional missed every logic and riddle pair the teacher solved.
+
 Logic and riddles account for 24 of the 30 teacher pairs Dual missed. Dual retained one of 15 logic pairs and four of 14 riddles. The edited file kept zero and three. To test whether the student can reuse part of a deduction, we have [separated familiar openings from new structures](reports/cognition.md#can-the-student-reuse-a-partial-deduction). Changing only the ending leaves the same correct answer in 39 of 48 questions. We will score new structures separately and require the saved student to answer without any intervention.
 
 ### Did any execution find the missing answer?
@@ -10704,6 +10708,37 @@ We predicted both errors would fall in both layouts. Conditional met that predic
 **The part that repeated was the ordering of two interventions.** Transferring values alone beat transferring keys alone on both measures in both files. Keys determine which earlier positions to draw from, and values carry what those positions contribute. The largest relative value difference occurred at layer 15 in both layouts, closely followed by layer 16. We have yet to establish whether a change at layer 15 helps. Adding the separate key and value effects failed to predict their joint effect better than values alone in three of four comparisons.
 
 All three saved system messages occupy 46,654,380 bytes together. Including these states raises each smaller deployment from 1,259,613,440 to 1,306,267,820 bytes, about 14% below the 1,523,447,040-byte wider deployment without stored states. No additional weights are required at inference. Each original cache reproduced its scores exactly on restoration. The comparison is limited to fixed instructions, supplied histories and the wider student's predictions. It does not establish recovery of 120B reasoning or independent tool use.
+
+### Can two attention heads take over the work of four?
+
+**Choosing which queries to keep and where to send their outputs made a repeatable difference inside the model.** We started from the wider 3.25B Dual student. Each of its 26 layers has eight groups of four queries that read the same keys and values. Within each group we tried all six ways to keep two queries. We fitted four numbers that let the two surviving heads send some of their output through the omitted heads’ weights. We then folded those contributions into the surviving output columns.
+
+The [local comparison](reports/cognition.md#can-merging-attention-outputs-preserve-the-effect-of-four-queries-using-two) used 512 histories for selection and 256 others for checking. It measured both the output sent to the next part of the model and the change in that output between related questions. The table averages four stages equally. Each entry is squared error relative to the original group’s energy. Lower is better.
+
+| Selection and treatment | Output error | Change error |
+|---|---:|---:|
+| Selected heads, merge outputs | 0.2232 | 0.3011 |
+| Same heads, drop the other outputs | 0.4590 | 0.3868 |
+| Random heads, merge outputs | 0.3350 | 0.4612 |
+
+The selected merge improved both measures over both controls at the beginning, middle and end of supplied work and on the tool histories. Against dropping the same heads, it reduced average output error by 51% and change error by 22%. Against random selection with the same fitting procedure, the reductions were 33% and 35%. The two selection methods chose the same survivors in 33 of 208 groups.
+
+The first run failed its serialization check because the recorded pairs changed representation on disk. After fixing that representation we repeated the full capture. All activation statistics, choices, coefficients and error summaries matched exactly. This establishes repeatability on the same inputs. The eight comparisons share data and all hold incoming activations fixed. They leave open how much the errors accumulate across layers.
+
+We exported all three 16-query files. Each deployment including its adapter now occupies 1,339,421,952 bytes for 2,918,562,816 parameters. The original occupied 1,523,447,040 bytes for 3,245,718,528 parameters. That saves 12.1% of file size and 10.1% of parameters. The surviving queries kept their exact original bytes. Repacking the output weights added about 0.5% squared error relative to the intended weights on both merged files and 0.014% on the deletion control.
+
+**The advantage of the selection rule did not hold up across the whole model.** With all 26 layers changed, merge led on six of the 14 comparisons of distributions and changes between paired prompts. The random selection with fitted outputs also led on six. Deletion led on two. This comparison used one random assignment. We need further tests before drawing a general conclusion about selection.
+
+| File | Winning token differed on supplied histories /256 | Differed on short answers /256 | Both reference tokens beat the paired alternatives /80 |
+|---|---:|---:|---:|
+| Original | 0 | 0 | 9 |
+| Selected merge | 155 | 130 | 6 |
+| Same heads, deletion | 252 | 256 | 1 |
+| Random merge | 111 | 102 | 5 |
+
+The first two columns count disagreement with the original Dual student. The [last column](reports/cognition.md#do-paired-changes-favor-the-right-answer-token) checks the direction of the change against known answers on the 80 pairs with distinguishable first tokens. Even the original student rarely passed this test with no working time. On the 64 tool histories alone, the selected merge disagreed on 63 winning tokens. The other two files disagreed on all 64. These histories supply the evidence and prior actions, so the results give us a warning about changes in tool behavior. We still need complete autonomous runs.
+
+The original runner loaded all three files. Reported buffers fell from 3,585.38 to 3,403.90 MiB. The cache stayed at 1,872 MiB because the key and value heads were unchanged. Including startup, the merged file processed the two sets of 256 prompts in 12.09 and 11.23 seconds. The original took 12.89 and 11.97 seconds. These single timings cover fixed prompts. They cannot predict sustained generation speed. Reopening the original reproduced its logits exactly on both sets.
 
 ### What happened after we turned the attention measurement into a weight edit?
 
