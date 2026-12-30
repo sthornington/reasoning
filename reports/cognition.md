@@ -44399,6 +44399,63 @@ Below, each arrow counts the original and edited greedy closures out of 64. Each
 | 22 | history | dual | 0 → 0 | 0 → 0 | 0 → 0 | 0 |
 | 22 | history | self | 0 → 0 | 0 → 0 | 0 → 0 | 0 |
 
+The [native trials](ACTIVATIONS.md#does-changing-the-closing-signal-alter-complete-decisions) name the original recipient first. Each edited file uses one block from the other student. Only the 128 questions withheld from deduction training count toward stopping and decisions. Stopping counts use the original order. Path changes compare both orders across all 224 questions.
+
+| File | Voluntary | Limit | Early | Tokens | Path changes |
+|---|---:|---:|---:|---:|---:|
+| dual | 0 | 128 | 0 | 95525 | 0 |
+| dual selected 25 | 1 | 127 | 0 | 95506 | 0 |
+| dual control 22 | 0 | 128 | 0 | 95528 | 0 |
+| self | 123 | 5 | 0 | 8323 | 0 |
+| self selected 25 | 123 | 4 | 1 | 7406 | 0 |
+| self control 22 | 124 | 4 | 0 | 7485 | 0 |
+
+Correct decisions must repeat in both orders. Gains and losses count teacher successes relative to the recipient. Groups require all six answers or both answers on a negation pair. Lost groups count previously complete groups even when the teacher missed a member.
+
+| File | Split | Teacher | Kept | Missing | Gained | Lost | Correct | Groups | Lost groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| dual | endings | 46 | 10 | 36 | 0 | 0 | 12 | 0 | 0 |
+| dual | structures | 48 | 8 | 40 | 0 | 0 | 8 | 0 | 0 |
+| dual | negation | 32 | 11 | 21 | 0 | 0 | 11 | 2 | 0 |
+| dual | all | 126 | 29 | 97 | 0 | 0 | 31 | 2 | 0 |
+| dual selected 25 | endings | 46 | 6 | 40 | 3 | 7 | 6 | 0 | 0 |
+| dual selected 25 | structures | 48 | 11 | 37 | 8 | 5 | 11 | 0 | 0 |
+| dual selected 25 | negation | 32 | 2 | 30 | 0 | 9 | 2 | 0 | 2 |
+| dual selected 25 | all | 126 | 19 | 107 | 11 | 21 | 19 | 0 | 2 |
+| dual control 22 | endings | 46 | 11 | 35 | 2 | 1 | 13 | 0 | 0 |
+| dual control 22 | structures | 48 | 7 | 41 | 1 | 2 | 7 | 0 | 0 |
+| dual control 22 | negation | 32 | 9 | 23 | 1 | 3 | 9 | 3 | 0 |
+| dual control 22 | all | 126 | 27 | 99 | 4 | 6 | 29 | 3 | 0 |
+| self | endings | 46 | 17 | 29 | 0 | 0 | 17 | 0 | 0 |
+| self | structures | 48 | 11 | 37 | 0 | 0 | 11 | 0 | 0 |
+| self | negation | 32 | 9 | 23 | 0 | 0 | 9 | 0 | 0 |
+| self | all | 126 | 37 | 89 | 0 | 0 | 37 | 0 | 0 |
+| self selected 25 | endings | 46 | 16 | 30 | 6 | 7 | 16 | 0 | 0 |
+| self selected 25 | structures | 48 | 11 | 37 | 5 | 5 | 11 | 0 | 0 |
+| self selected 25 | negation | 32 | 5 | 27 | 1 | 5 | 5 | 0 | 0 |
+| self selected 25 | all | 126 | 32 | 94 | 12 | 17 | 32 | 0 | 0 |
+| self control 22 | endings | 46 | 18 | 28 | 2 | 1 | 18 | 0 | 0 |
+| self control 22 | structures | 48 | 10 | 38 | 0 | 1 | 10 | 0 | 0 |
+| self control 22 | negation | 32 | 8 | 24 | 0 | 1 | 8 | 0 | 0 |
+| self control 22 | all | 126 | 36 | 90 | 2 | 3 | 36 | 0 | 0 |
+
+Resource totals include the 96 training examples in each run.
+
+| File | Order | Parameters | Bytes | Buffers MiB | Seconds | Tokens |
+|---|---|---:|---:|---:|---:|---:|
+| dual | first | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 205.39 | 166884 |
+| dual | mixed | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 205.15 | 166884 |
+| dual selected 25 | first | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 200.85 | 165938 |
+| dual selected 25 | mixed | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 200.23 | 165938 |
+| dual control 22 | first | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 201.84 | 166915 |
+| dual control 22 | mixed | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 201.97 | 166915 |
+| self | first | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 46.66 | 14393 |
+| self | mixed | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 74.65 | 14393 |
+| self selected 25 | first | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 66.08 | 12982 |
+| self selected 25 | mixed | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 85.24 | 12982 |
+| self control 22 | first | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 46.29 | 12224 |
+| self control 22 | mixed | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 55.94 | 12224 |
+
 ### Does an edit learned on other instructions transfer to reasoning?
 
 Block 15 had the largest relative discrepancy in attention values in both narrower models. For each, fit a rank-eight map from its own values to the difference from the wider student on the tool and game instructions. Exclude the first two shared tokens. Compose the map with the value projection and retain the original feed-forward adapter. Forward adds this correction to every token. Reverse subtracts it at identical cost. Training error is the fraction of squared discrepancy remaining before conversion to the deployment format.

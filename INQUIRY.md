@@ -10855,7 +10855,22 @@ Of 126 teacher successes, 47 were solved with either fixed start, 24 with only t
 
 The effect was strongest before any work was done. That is consistent with a general bias toward stopping. It gives little support to the idea that the edit specifically recognizes a completed argument. In the last block, the current position reproduced the whole effect. That follows from the architecture because no later attention layer can read that block's earlier outputs. It does not identify a unique stopping mechanism.
 
-Across the three positions on all 64 problems, neither the originals nor the edits chose voluntary closure as the next token. Restoring block 25 in Self changed two of 64 next-token choices on the separate tool histories. Restoring block 22 changed one. We verified the four reloaded adapters and exact restoration of the original measurements. The [independent generation test](ACTIVATIONS.md#does-changing-the-closing-signal-alter-complete-decisions) will measure the consequences when each file generates its own work.
+Across the three positions on all 64 problems, neither the originals nor the edits chose voluntary closure as the next token. Restoring block 25 in Self changed two of 64 next-token choices on the separate tool histories. Restoring block 22 changed one. We verified the four reloaded adapters and exact restoration of the original measurements.
+
+### Did the block edits repair actual answers?
+
+**No. All four edits lost more teacher successes than they recovered.** We ran each file alone in the [native decoder](ACTIVATIONS.md#does-changing-the-closing-signal-alter-complete-decisions). Each edited adapter uses one block from the other student. Gains and losses are relative to its own starting file. The 128 deductions exclude the fitting questions. All paths repeated in the shuffled run.
+
+| Recipient and exchanged block | Voluntary stops /128 | Tokens | Kept /126 | Gained | Lost |
+|---|---:|---:|---:|---:|---:|
+| Dual unchanged | 0 | 95,525 | 29 | 0 | 0 |
+| Dual with Self's block 25 | 1 | 95,506 | 19 | 11 | 21 |
+| Dual with Self's block 22 | 0 | 95,528 | 27 | 4 | 6 |
+| Self unchanged | 123 | 8,323 | 37 | 0 | 0 |
+| Self with Dual's block 25 | 123 | 7,406 | 32 | 12 | 17 |
+| Self with Dual's block 22 | 124 | 7,485 | 36 | 2 | 3 |
+
+Choosing the block that most strongly shifted the probability of stopping would have picked the more damaging edit in both directions. Compared with block 22, exchanging block 25 changed the total number of voluntary stops by just one in each model. Dual also lost both complete negation pairs. The next question is whether the first token still affects success when we hold the amount of work fixed.
 
 ### Did the same opening restore other skills?
 
