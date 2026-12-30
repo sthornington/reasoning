@@ -10,6 +10,7 @@ import dense_atoms_report as atoms
 import dense_boundary_report as boundary
 import dense_bridge_report as bridge
 import dense_component_report as component
+import dense_contrast_report as contrast
 import dense_count_report as count
 import dense_cross_order as order_check
 import dense_cross_report as cross
@@ -455,4 +456,5 @@ def report():
         *survivors.report(teacher),
         *routing.report(teacher),
         *route_audit.report(teacher),
+        *contrast.report(teacher),
     ]

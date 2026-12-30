@@ -38403,16 +38403,38 @@ Branch compares the predicted missing contribution with the actual deleted contr
 
 | Layout | Fit | Branch | Changes | Check | Changes | Reasoning | Changes |
 |---|---|---:|---:|---:|---:|---:|---:|
-| local | unrepaired | — | — | — | — | — | — |
-| local | wide | 0.05246 | 0.16772 | — | — | — | — |
-| local | live | 0.03933 | 0.15201 | — | — | — | — |
-| local | levels | 0.03195 | 0.19157 | — | — | — | — |
-| local | reopen | — | — | — | — | — | — |
-| conditional | unrepaired | — | — | — | — | — | — |
-| conditional | wide | 0.05177 | 0.16719 | — | — | — | — |
-| conditional | live | 0.03902 | 0.15072 | — | — | — | — |
-| conditional | levels | 0.03153 | 0.19250 | — | — | — | — |
-| conditional | reopen | — | — | — | — | — | — |
+| local | unrepaired | — | — | 0.45439 | 1.14094 | 0.53991 | 1.95259 |
+| local | wide | 0.05246 | 0.16772 | 0.20943 | 0.87212 | 0.17798 | 1.46560 |
+| local | live | 0.03933 | 0.15201 | 0.21473 | 0.86395 | 0.20602 | 1.50381 |
+| local | levels | 0.03195 | 0.19157 | 0.19473 | 0.83806 | 0.19501 | 1.48577 |
+| local | reopen | — | — | 0.45439 | 1.14094 | 0.53991 | 1.95259 |
+| conditional | unrepaired | — | — | 0.44896 | 1.15819 | 0.54454 | 2.07387 |
+| conditional | wide | 0.05177 | 0.16719 | 0.21670 | 0.90756 | 0.19288 | 1.53305 |
+| conditional | live | 0.03902 | 0.15072 | 0.22443 | 0.90641 | 0.20815 | 1.59420 |
+| conditional | levels | 0.03153 | 0.19250 | 0.19854 | 0.86624 | 0.18978 | 1.52255 |
+| conditional | reopen | — | — | 0.44896 | 1.15819 | 0.54454 | 2.07387 |
+
+Reopening each uncorrected file reproduced all 480 traces.
+
+The wider student solved 136 searches and 41 readings. The 120B teacher solved 188 and 48. Gained and lost compare with the student. Missed and extra compare with the teacher. Students get 24 tokens per action and the teacher gets up to 768.
+
+| File | Search /192 | Gained | Lost | Missed | Extra | Read /48 | Gained | Lost | Missed | Extra |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| local/unrepaired | 11 | 1 | 126 | 177 | 0 | 20 | 3 | 24 | 28 | 0 |
+| local/wide | 39 | 3 | 100 | 150 | 1 | 36 | 3 | 8 | 12 | 0 |
+| local/live | 26 | 2 | 112 | 163 | 1 | 34 | 1 | 8 | 14 | 0 |
+| local/levels | 41 | 6 | 101 | 148 | 1 | 35 | 3 | 9 | 13 | 0 |
+| local/reopen | 11 | 1 | 126 | 177 | 0 | 20 | 3 | 24 | 28 | 0 |
+
+Costs include the adapter. Allocated buffers and generation time cover one run over the two local catalogs.
+
+| File | Parameters | Bytes | Buffers MiB | Seconds |
+|---|---:|---:|---:|---:|
+| local/unrepaired | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 18.29 |
+| local/wide | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 15.76 |
+| local/live | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 15.01 |
+| local/levels | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 14.40 |
+| local/reopen | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 18.51 |
 
 ### Did the four search directions survive pruning?
 
@@ -38489,6 +38511,9 @@ All 192 searches are included below. Rows ending in donor disable the block 2 re
 | conditional-fit/protected | 42 | 12 | 50 | 0 | 38 | 0 | 0 | 0 | 25 | 25 |
 | conditional-fit/plain | 42 | 12 | 51 | 0 | 38 | 0 | 0 | 0 | 24 | 25 |
 | conditional-fit/sham | 39 | 16 | 0 | 113 | 14 | 0 | 10 | 0 | 0 | 0 |
+| local/wide | 55 | 22 | 26 | 0 | 19 | 4 | 0 | 4 | 23 | 39 |
+| local/live | 66 | 27 | 28 | 1 | 24 | 0 | 0 | 3 | 17 | 26 |
+| local/levels | 44 | 17 | 38 | 13 | 17 | 0 | 1 | 2 | 19 | 41 |
 
 The following rows cover only the 188 searches solved by the 120B teacher. Each failure in this table loses a teacher success. The models may reach different histories. These counts alone cannot establish what would happen if an earlier action were corrected.
 
@@ -38513,6 +38538,32 @@ The following rows cover only the 188 searches solved by the 120B teacher. Each 
 | conditional-fit/protected | 42 | 12 | 48 | 0 | 38 | 0 | 0 | 0 | 24 | 24 |
 | conditional-fit/plain | 42 | 12 | 49 | 0 | 38 | 0 | 0 | 0 | 23 | 24 |
 | conditional-fit/sham | 38 | 16 | 0 | 110 | 14 | 0 | 10 | 0 | 0 | 0 |
+| local/wide | 55 | 22 | 24 | 0 | 19 | 4 | 0 | 4 | 22 | 38 |
+| local/live | 65 | 27 | 27 | 1 | 24 | 0 | 0 | 3 | 16 | 25 |
+| local/levels | 44 | 17 | 36 | 13 | 17 | 0 | 1 | 2 | 18 | 40 |
+
+### Can exchanging a single residual coordinate move the decision?
+
+At layer 20 in the decoded wider student, we [tested a different direction for each pair](ACTIVATIONS.md#which-residual-changes-actually-move-a-decision). We used the known alternatives to compute the direction from the gradient of the difference between their logit margins. Each prompt ends before the first differing token. Source contrasts database with web, Stop contrasts another call with giving a verdict, and Verdict compares opposite decisions. Logic and riddle compare the first difference in the worked responses.
+
+Positive means the original margin difference favored the expected ordering. Swap gives the average drop after exchanging the two scalar coordinates. Control is the mean absolute change after an orthogonal edit of equal length. A pair passes if the original difference is positive and the drop exceeds both 0.25 logits and the absolute control effect on that pair. The zero edit and the replay after removing the hooks reproduced all original contrasts.
+
+| Split | Task | Pairs | Positive | Passed | Swap | Control |
+|---|---|---:|---:|---:|---:|---:|
+| Fit | source | 64 | 64 | 64 | 18.058 | 0.084 |
+| Fit | stop | 64 | 64 | 64 | 23.351 | 0.075 |
+| Fit | verdict | 64 | 64 | 64 | 19.043 | 0.084 |
+| Fit | logic | 32 | 32 | 32 | 24.850 | 0.084 |
+| Fit | riddle | 32 | 32 | 22 | 2.920 | 0.071 |
+| Fit | all | 256 | 256 | 246 | 18.584 | 0.080 |
+| Check | source | 12 | 12 | 12 | 16.625 | 0.083 |
+| Check | stop | 12 | 12 | 12 | 22.807 | 0.073 |
+| Check | verdict | 12 | 12 | 12 | 17.307 | 0.083 |
+| Check | logic | 6 | 6 | 6 | 24.533 | 0.122 |
+| Check | riddle | 6 | 6 | 3 | 1.500 | 0.052 |
+| Check | all | 48 | 48 | 45 | 17.439 | 0.082 |
+
+Only Fit contributes to training. Check repeats the procedure on separate prompts, using their labels to find new directions. Passing establishes sensitivity to a targeted edit. It cannot establish that an independently deployed student can recover that signal or solve the problem.
 
 ### Did the tied rows improve independent decisions?
 

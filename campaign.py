@@ -449,6 +449,7 @@ def sequence_jobs():
                             import dense_bridge_trial
                             import dense_component
                             import dense_contrast
+                            import dense_contrast_trial
                             import dense_count
                             import dense_count_fit
                             import dense_count_tools
@@ -648,12 +649,14 @@ def sequence_jobs():
                             yield dense_contrast.job()
                             yield from dense_survivor_trial.jobs("tools")
                             yield from dense_route_trial.jobs("tools")
+                            yield from dense_contrast_trial.jobs("tools")
                             yield from dense_additive_transfer.jobs()
                             yield from dense_recover_trial.jobs("reason")
                             yield from dense_position_trial.jobs("reason")
                             yield from dense_position_trial.jobs("reason", first=True)
                             yield from dense_survivor_trial.jobs("reason")
                             yield from dense_route_trial.jobs("reason")
+                            yield from dense_contrast_trial.jobs("reason")
                             yield dense_reply_audit.job(dense_thought_free.WIDE)
                             yield from answer_conditions[2:]
                             yield from separate[:4]

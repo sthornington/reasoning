@@ -10103,6 +10103,12 @@ On the 224 reasoning prompts the protected edit increased final error on paired 
 
 The Local cut chose the wrong tool first 92 times. The Conditional cut chose the wrong tool first 27 times and tried to answer immediately 52 times. The control trained to damp earlier output completed 18 and 30 searches. The prompt-wide reconstruction did not beat it on either layout.
 
+### How many complete searches did the compact repairs restore?
+
+**On the first cut, the best of three repairs raised completed searches from 11 to 41 out of 192.** The [1.273 GB files](reports/cognition.md#did-the-compact-inputs-help-preserve-paired-differences) all include the same space for 28 repair directions. The wider 1.523 GB student completed 136 searches with the same action budget. The 120B teacher completed 188 with a larger budget.
+
+Fitting only the levels of the missing contribution recovered 33 successes and lost three relative to the uncorrected file. It missed 101 successes of the wider student. Including paired changes in the fit yielded 26 successes using compact inputs and 39 using wider inputs. Reopening the original reproduced every action. This comparison uses the same local catalogs as earlier experiments. The two-search difference between 41 and 39 is too small to establish a reliable winner.
+
 ### Can the smaller file reuse the original search adapter?
 
 The [rank-four comparison](reports/cognition.md#did-the-four-search-directions-survive-pruning) removes unused repair slots and leaves the search projection active at 16 layers. The resulting file and adapter together occupy 1,259,541,760 bytes. Recalibrating the four input rows on the compact model’s own activations lowered paired error from 0.948 to 0.761 and from 0.917 to 0.746. Error on the 64 tool histories fell from 0.145 to 0.0075 and from 0.165 to 0.0072. These measurements hold the activations at each layer fixed. We are testing how the smaller deployment handles complete searches.
@@ -10110,6 +10116,12 @@ The [rank-four comparison](reports/cognition.md#did-the-four-search-directions-s
 **The correction helps the first decision in both cuts, but most of the gap remains.** The wider student chose the correct first token on 55 of 64 histories. After pruning, the two files scored 26 and 24. Recalibration brought them to 32 and 31. Each still missed 31 decisions the wider student got right. New successes partly offset those losses.
 
 [Borrowing all four values from the wider model](reports/cognition.md#can-restoring-the-search-coordinates-recover-the-wider-computation) at every active layer brought the scores to 33 and 34. This intervention needs the wider model during inference. The controls reproduced all 480 original traces on each cut. Even this direct replacement left most of the first-token gap, so correcting those four values alone appears insufficient. These checks do not measure complete searches or reasoning accuracy.
+
+### Can we identify a residual signal that changes a decision?
+
+On a [separate set of 48 pairs](reports/cognition.md#can-exchanging-a-single-residual-coordinate-move-the-decision), exchanging one coordinate at layer 20 in the wider student passed the intervention test on 45. All 36 tool pairs and six logic pairs passed. Three of six riddle pairs passed. The average drop in the margin difference was 17.44 logits, compared with an absolute movement of 0.08 for an orthogonal change of the same length.
+
+Each direction came from the two labeled examples themselves. The result tells us where we can influence a particular comparison. We still need to learn whether those influences can be stored in a compact file that receives only the question. The [weight experiment](ACTIVATIONS.md#which-residual-changes-actually-move-a-decision) uses the 246 passing pairs from 256 training comparisons. The 48 check pairs make no contribution to the weights.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 
