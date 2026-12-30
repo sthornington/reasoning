@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+Reusing the wider student's attention state for the instructions reduced average next-token error on both smaller files. Only one became more sensitive to the right changes in the question. We still need to see whether either file solves more problems on its own.
+
 The 120B teacher solved 80 of 96 unaided pairs on two fresh draws. On earlier questions, even an answer key choosing among three runs of the edited student could retain only 55 of 80 teacher successes. Voting retained 47. Most of the remaining gap involves logic and riddles.
 
 Both 3.25B files now repeat every generated answer after shuffling the questions. Each kept 48 of the 120B teacher’s 80 unaided successes. Editing four rows recovered four teacher successes and lost four others. It gained one evidence pair and dropped from 13 to 11 games. The edit saved no bytes.
@@ -10641,7 +10643,7 @@ We reused development questions to investigate order sensitivity. The [fresh com
 
 The [comparison by skill](reports/cognition.md#does-the-separate-prompt-runner-stabilize-autonomous-reasoning) follows the same cases across runtimes. Only one of the five original gains remained a gain. That one also involved ordering. The results give us a reason to check the direction of an edit on each example in its intended runtime. These are different executions of the same development questions, so the rows cannot be counted as separate draws.
 
-The next [attention experiment](reports/cognition.md#does-a-saved-system-message-protect-the-smaller-model) holds the runner fixed. We will exchange the state of the system instructions between widths before the model sees any user text. This tests whether we can reuse a small part of the wider computation across questions.
+The [attention experiment](reports/cognition.md#does-a-saved-system-message-protect-the-smaller-model) holds the runner fixed. We exchanged the state of the system instructions between widths before the model sees any user text. This tests whether we can reuse a small part of the wider computation across questions.
 
 ### What could the teacher solve on the new questions?
 
@@ -10661,6 +10663,25 @@ The six student files were frozen before the teacher ran. No student gets the te
 | Four-row edit | 48 | 47 | 54 | 55 |
 
 Each entry counts the teacher's successes that the file retained. With both files, voting gained one teacher pair and lost two. Even choosing each answer independently by its correctness left 28 teacher pairs missing for Dual and 25 for the edited file. Of those 25, thirteen were logic pairs and ten were riddles. The three executions differ in request handling, use greedy decoding and share weights within each row. This result limits what selection among those executions could recover. A deliberately different reasoning strategy remains untested by this comparison.
+
+### Does saving the wider student's instructions rescue the smaller files?
+
+**It closed part of the gap on individual predictions. The effect on paired changes depended on which weights had survived the cut.** We ran the 3.25B student through each fixed system instruction once, stopping before any user text. We saved what the attention layers would read from those tokens. In this test the 2.63B student still has to read the question and process any supplied work itself.
+
+The [attention-state comparison](reports/cognition.md#does-a-saved-system-message-protect-the-smaller-model) keeps the point where we split the prompt identical on both sides. It compares 256 histories with the wider student. Distance measures the difference in next-token probabilities. Change error measures disagreement about how the predictions should move between matched histories. Lower is better. Flips count different winning tokens.
+
+| Layout | System state | Distance | Change error | Flips /256 |
+|---|---|---:|---:|---:|
+| Conditional | Its own | 0.1412 | 1.4435 | 85 |
+| Conditional | Wider | 0.1154 | 1.1650 | 71 |
+| Local | Its own | 0.1504 | 1.3822 | 105 |
+| Local | Wider | 0.1215 | 1.7613 | 90 |
+
+We predicted both errors would fall in both layouts. Conditional met that prediction even when we omitted any of the 32 problem pairs or four source topics. Local met it in just one of those 36 overlapping checks. On Local, the greatest deterioration came at the end of supplied work. Both files improved midway through the work. Small reference differences can make the change error sensitive even to splitting the prompt. On the wider reference, splitting alone changed two winning tokens and produced 0.2252 change error.
+
+**The part that repeated was the ordering of two interventions.** Transferring values alone beat transferring keys alone on both measures in both files. Keys determine which earlier positions to draw from, and values carry what those positions contribute. The largest relative value difference occurred at layer 15 in both layouts, closely followed by layer 16. We have yet to establish whether a change at layer 15 helps. Adding the separate key and value effects failed to predict their joint effect better than values alone in three of four comparisons.
+
+All three saved system messages occupy 46,654,380 bytes together. Including these states raises each smaller deployment from 1,259,613,440 to 1,306,267,820 bytes, about 14% below the 1,523,447,040-byte wider deployment without stored states. No additional weights are required at inference. Each original cache reproduced its scores exactly on restoration. The comparison is limited to fixed instructions, supplied histories and the wider student's predictions. It does not establish recovery of 120B reasoning or independent tool use.
 
 ### Did the four-row edit transfer to Conditional?
 

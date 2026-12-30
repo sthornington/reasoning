@@ -43115,6 +43115,81 @@ Each cache passed an exact write and reload check. The parameter count includes 
 | conditional | 2,632,173,568 | 1,259,613,440 | 46,654,380 | 1,306,267,820 |
 | local | 2,632,173,568 | 1,259,613,440 | 46,654,380 | 1,306,267,820 |
 
+Use the 256 earlier diagnostic histories. We measure all 131,072 next-token probabilities after giving each file the same text. Distance is the mean squared Hellinger distance. Change error compares the difference between the square roots of the two probability vectors in each matched pair. Divide summed squared error by the corresponding reference energy within each stage. The two means weight all four stages equally. Lower is better. Flips counts different winning tokens.
+
+Split compares a model using its own stored system message to itself reading the entire input together. All other rows compare a narrower model against the wider Dual file with both inputs split. Self uses the narrower model's own prefix. Donor substitutes the entire wider prefix. Keys and Values transfer only that component. First transfers both components at the first token only. Rest transfers both at every other prefix position. Restoring the original state reproduced every measured logit exactly.
+
+The last four columns show change error before, midway through and after supplied reasoning, then on tool decisions. The reasoning stages reuse the same 32 pairs. The tool stage uses eight related groups of histories. None of these are independent full searches.
+
+| Layout | State | Distance | Change error | Flips /256 | Begin | Middle | End | Tools |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | split | 0.000111 | 0.225210 | 2 | 0.88432 | 0.00262 | 0.01334 | 0.00056 |
+| conditional | split | 0.000259 | 0.299313 | 7 | 1.15914 | 0.01656 | 0.02002 | 0.00153 |
+| conditional | self | 0.141170 | 1.443491 | 85 | 2.15727 | 1.19995 | 2.06159 | 0.35515 |
+| conditional | donor | 0.115388 | 1.164986 | 71 | 1.96032 | 0.53553 | 1.81226 | 0.35183 |
+| conditional | keys | 0.179910 | 1.506365 | 101 | 2.37358 | 1.24648 | 1.99317 | 0.41222 |
+| conditional | values | 0.102579 | 1.173007 | 69 | 1.73097 | 0.43792 | 2.18098 | 0.34216 |
+| conditional | first | 0.143723 | 1.433589 | 87 | 2.13219 | 1.20302 | 2.03731 | 0.36183 |
+| conditional | rest | 0.113511 | 1.118213 | 71 | 1.82401 | 0.43067 | 1.86277 | 0.35540 |
+| local | split | 0.000299 | 0.176147 | 7 | 0.66478 | 0.01332 | 0.02401 | 0.00248 |
+| local | self | 0.150397 | 1.382196 | 105 | 2.04276 | 0.54057 | 2.54296 | 0.40250 |
+| local | donor | 0.121526 | 1.761342 | 90 | 2.08471 | 0.36204 | 4.11530 | 0.48332 |
+| local | keys | 0.173975 | 1.562203 | 109 | 2.64807 | 0.46705 | 2.65215 | 0.48154 |
+| local | values | 0.135566 | 1.528696 | 109 | 1.81189 | 0.29077 | 3.45808 | 0.55404 |
+| local | first | 0.151605 | 1.473274 | 100 | 2.47047 | 0.59342 | 2.43787 | 0.39133 |
+| local | rest | 0.117960 | 1.531809 | 89 | 1.79687 | 0.30553 | 3.54514 | 0.47969 |
+
+Subtract the narrower model's own score from the donor score. The prediction requires both differences to be negative in both layouts. The last two columns compare transferring keys alone with transferring values alone. A win here can occur even when both are worse than the narrower model's own prefix.
+
+| Layout | Distance difference | Change difference | Both lower | Lower distance | Lower change error |
+|---|---:|---:|---|---|---|
+| conditional | -0.025782 | -0.278504 | yes | values | values |
+| local | -0.028871 | +0.379145 | no | values | values |
+
+The [sensitivity check](ACTIVATIONS.md#does-the-effect-depend-on-a-single-problem-or-source-topic) omits one reasoning pair at all stages or one source topic including both directions of comparison. Each entry is the smallest or largest change in error after transferring the whole prefix across those 36 omissions. Negative values favor the transplant. The last column counts how often both errors fell. The omissions overlap.
+
+| Layout | Low distance change | High distance change | Low change error difference | High change error difference | Both lower /36 |
+|---|---:|---:|---:|---:|---:|
+| conditional | -0.033443 | -0.019364 | -2.503467 | -0.175497 | 36 |
+| local | -0.033555 | -0.025460 | -0.035826 | +0.511753 | 1 |
+
+Predict the joint shift in square roots of probabilities using each measured component alone or their sum. Repeat for differences within matched prompts. Entries are ratios of total squared prediction error to the error of predicting no shift. Zero would be exact. A sum has to beat 1 and both single components. Good prediction of a shift can coexist with worse accuracy.
+
+| Layout | Test | A | B | A alone | B alone | A + B | Sum wins |
+|---|---|---|---|---:|---:|---:|---|
+| conditional | responses | keys | values | 0.987893 | 0.620805 | 0.538025 | yes |
+| conditional | differences | keys | values | 1.203393 | 0.619621 | 1.061856 | no |
+| conditional | responses | first | rest | 0.999126 | 0.005313 | 0.008935 | no |
+| conditional | differences | first | rest | 1.029089 | 0.012069 | 0.025311 | no |
+| local | responses | keys | values | 1.039746 | 0.511236 | 0.631605 | no |
+| local | differences | keys | values | 0.808629 | 0.684907 | 0.961308 | no |
+| local | responses | first | rest | 1.061729 | 0.009440 | 0.014000 | no |
+| local | differences | first | rest | 1.047749 | 0.011779 | 0.019543 | no |
+
+Count all key and value bytes covered by the intervention, then count individual bytes that differ. Each measured cache includes all the other fields. These counts do not establish any file savings.
+
+| Layout | State | Bytes covered | Bytes changed |
+|---|---|---:|---:|
+| conditional | donor | 46,645,248 | 41,520,466 |
+| conditional | keys | 23,322,624 | 20,256,322 |
+| conditional | values | 23,322,624 | 21,264,144 |
+| conditional | first | 319,488 | 228,302 |
+| conditional | rest | 46,325,760 | 41,292,164 |
+| local | donor | 46,645,248 | 41,493,600 |
+| local | keys | 23,322,624 | 20,240,507 |
+| local | values | 23,322,624 | 21,253,093 |
+| local | first | 319,488 | 226,950 |
+| local | rest | 46,325,760 | 41,266,650 |
+
+Layer zero agreed exactly in every case. For each later layer we summed the squared differences across the three system messages and divided by the corresponding sum of squares for the wider state. The table gives the largest ratio. A large discrepancy by itself does not tell us which layer to edit.
+
+| Layout | Component | Layer | Largest relative squared difference |
+|---|---|---:|---:|
+| conditional | keys | 16 | 0.23318 |
+| conditional | values | 15 | 0.59245 |
+| local | keys | 17 | 0.21407 |
+| local | values | 15 | 0.56822 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
