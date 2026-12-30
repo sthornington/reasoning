@@ -436,6 +436,7 @@ def sequence_jobs():
                             yield from rule_vote_scope.jobs()
                             yield from rule_vote_blind.diagnostic_jobs()
                             import dense_alias_direct
+                            import dense_alias_retry
                             import dense_alias_trial
                             import dense_atoms
                             import dense_atoms_trial
@@ -451,6 +452,7 @@ def sequence_jobs():
                             import dense_holdout
                             import dense_map
                             import dense_margin
+                            import dense_narrow_trial
                             import dense_output_path
                             import dense_output_trial
                             import dense_path_metrics
@@ -502,6 +504,8 @@ def sequence_jobs():
                             yield from dense_count_tools.jobs("tools")
                             yield from dense_alias_direct.jobs()
                             yield from dense_alias_trial.jobs()
+                            yield from dense_narrow_trial.jobs()
+                            yield dense_alias_retry.job()
                             yield from dense_flow.follow()
                             yield from dense_path_metrics.jobs()
                             yield from dense_count_tools.jobs("reserve")

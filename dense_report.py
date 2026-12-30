@@ -2,6 +2,8 @@
 
 from collections import Counter
 
+import dense_alias_report as alias
+import dense_alias_retry as retry
 import dense_atoms_report as atoms
 import dense_count_report as count
 import dense_deduction_report as deduction
@@ -382,4 +384,7 @@ def report():
         *effect.report(),
         *atoms.report(),
         *count.report(teacher),
+        *alias.report(),
+        *alias.narrow(),
+        *retry.report(),
     ]
