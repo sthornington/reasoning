@@ -4400,3 +4400,22 @@ Each machine permutes four letters. Exactly two permutations explain either exam
 On Change, apply both rules to the same four distinct letters. On Stable, equate the two affected input letters so the correct output stays fixed. Repeat with the true order of input positions given explicitly. The full set has 96 questions. Require the exact four letters on each side, ignoring case and surrounding whitespace. Count Change, Stable and all four within each family. Compare each file to the 120B teacher, including missed and added successes. Pair the two instructions within each family to distinguish applying an explicit rule from inferring one.
 
 Allow 768 tokens per question, with the native teacher decoder and the standard answer reserve for the students. Predict more complete induced Change pairs for High than Answers and Reverse with no losses on induced Stable pairs relative to Answers. Also predict more induced Change pairs for the jointly selected exchange than Path. Ties are inconclusive. Count both explicit and inferred results even when one condition has few successes. This small panel tests a single class of rules.
+
+### Did the refit change what the adapter reads or what it writes?
+
+Start from [High](ACTIVATIONS.md#can-the-smaller-file-learn-which-internal-change-goes-with-a-new-answer) and the original Path factors. Keep every base weight, rank and site fixed. This test was proposed after seeing Path's premature answers and the geometry of High, before independent generation with the refits. Comparing individual LoRA rows is ambiguous because a basis change can leave the effective weights unchanged. Instead, form the orthogonal projectors onto the original input row space and output column space separately in each layer.
+
+Let A and B denote the new input and output factors, so the adapter is twice BA. With P the old input projector and Q the old output projector, export four rank-four products at the same scale.
+
+* Input uses BAP. It can still write new outputs, but can only read inputs in the original span.
+* Output uses QBA. It can still read new inputs, but can only write in the original span.
+* Both uses QBAP. Only the map between the original spaces can change.
+* Flip uses BA(2P − I). It reverses the newly read component while preserving every inner product between the original and changed input rows. Check the effective norm and the distance to Path within 0.1% after storage rounding.
+
+Split the squared Frobenius distance to Path into four orthogonal terms by using each projector and its complement. Verify their sum before rounding and measure the retained distance after export. The first three edits can change strength. Flip controls for that difference. Report equal-layer means alongside individual layers.
+
+Compare two requests about the same records. One is missing the correct card or the correct archive result. The other has both records. Require that exactly one evidence line differs. For each pair take the logit of the required tool minus the logit of the first token of the supported verdict, even on the display that lacks evidence. Measure the difference between those margins on the incomplete and complete displays. Also check both winning tokens against the full vocabulary. Separate database from archive. Use 12 pairs per source on Selection, 12 on different keys for Check and those same 12 reworded. These are previously used diagnostics.
+
+Take Input as the baseline for three activation interventions at all sixteen sites. Apply High's adapter instead before the last prompt position only, at the last position only or use the opposite display's change at that last position. In the latter case compute both changes on the running inputs at each layer and exchange just those increments. These paired interventions can access a second prompt. Every physical export must work alone. Reproduce the original endpoint diagnostics and the exported first-token effects, then verify rollback.
+
+Predict a larger missing-card contrast for High than Input and Flip on Check and Reworded. Predict that the matched last-position intervention improves this contrast relative to the exchanged intervention on both. In autonomous tests predict more completed database-first searches for High than Input and Flip. Report regressions in archive-first searches, readings, multiplication, other reasoning and games independently. A larger contrast without retained decisions fails the behavioral test. Check the same 120B teacher successes under the same budget for each comparison.

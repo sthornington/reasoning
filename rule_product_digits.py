@@ -16,6 +16,7 @@ import rule_handoff_files as handoff
 import rule_local_repair as local
 import rule_margin_trade as tradeoff
 import rule_pair_distill as paired
+import rule_pair_spaces as spaces
 import rule_product_files as f
 import rule_product_trade as trade
 import rule_tool_center as center
@@ -54,6 +55,7 @@ def study(name):
         calc,
         tradeoff,
         paired,
+        spaces,
     ):
         if name in experiment.ARMS:
             return experiment

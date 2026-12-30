@@ -23635,6 +23635,62 @@ The [independent test](ACTIVATIONS.md#can-the-exported-copies-multiply-without-a
 | tradeoff-random | direct | wording | 64 | 35 | 35 | 29 | 0 | 35 | 29 | 0 |
 | tradeoff-random | direct | wording pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
 | tradeoff-random | direct | both wordings | 32 | 10 | 10 | 22 | 0 | 10 | 22 | 0 |
+| paired-high | direct | replay | 64 | 41 | 41 | 23 | 0 | 41 | 23 | 0 |
+| paired-high | direct | replay pairs | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| paired-high | direct | new | 64 | 33 | 33 | 31 | 0 | 33 | 31 | 0 |
+| paired-high | direct | new pairs | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| paired-high | direct | wording | 64 | 33 | 33 | 31 | 0 | 33 | 31 | 0 |
+| paired-high | direct | wording pairs | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| paired-high | direct | both wordings | 32 | 10 | 10 | 22 | 0 | 10 | 22 | 0 |
+| paired-answers | direct | replay | 64 | 39 | 39 | 25 | 0 | 39 | 25 | 0 |
+| paired-answers | direct | replay pairs | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
+| paired-answers | direct | new | 64 | 34 | 34 | 30 | 0 | 34 | 30 | 0 |
+| paired-answers | direct | new pairs | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| paired-answers | direct | wording | 64 | 32 | 32 | 32 | 0 | 32 | 32 | 0 |
+| paired-answers | direct | wording pairs | 32 | 10 | 10 | 22 | 0 | 10 | 22 | 0 |
+| paired-answers | direct | both wordings | 32 | 10 | 10 | 22 | 0 | 10 | 22 | 0 |
+| paired-reverse | direct | replay | 64 | 35 | 35 | 29 | 0 | 35 | 29 | 0 |
+| paired-reverse | direct | replay pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| paired-reverse | direct | new | 64 | 32 | 32 | 32 | 0 | 32 | 32 | 0 |
+| paired-reverse | direct | new pairs | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| paired-reverse | direct | wording | 64 | 35 | 35 | 29 | 0 | 35 | 29 | 0 |
+| paired-reverse | direct | wording pairs | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| paired-reverse | direct | both wordings | 32 | 10 | 10 | 22 | 0 | 10 | 22 | 0 |
+| paired-low | direct | replay | 64 | 41 | 41 | 23 | 0 | 41 | 23 | 0 |
+| paired-low | direct | replay pairs | 32 | 16 | 16 | 16 | 0 | 16 | 16 | 0 |
+| paired-low | direct | new | 64 | 34 | 34 | 30 | 0 | 34 | 30 | 0 |
+| paired-low | direct | new pairs | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| paired-low | direct | wording | 64 | 35 | 35 | 29 | 0 | 35 | 29 | 0 |
+| paired-low | direct | wording pairs | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| paired-low | direct | both wordings | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| span-input | direct | replay | 64 | 39 | 39 | 25 | 0 | 39 | 25 | 0 |
+| span-input | direct | replay pairs | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
+| span-input | direct | new | 64 | 32 | 32 | 32 | 0 | 32 | 32 | 0 |
+| span-input | direct | new pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| span-input | direct | wording | 64 | 34 | 34 | 30 | 0 | 34 | 30 | 0 |
+| span-input | direct | wording pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| span-input | direct | both wordings | 32 | 10 | 10 | 22 | 0 | 10 | 22 | 0 |
+| span-output | direct | replay | 64 | 39 | 39 | 25 | 0 | 39 | 25 | 0 |
+| span-output | direct | replay pairs | 32 | 15 | 15 | 17 | 0 | 15 | 17 | 0 |
+| span-output | direct | new | 64 | 32 | 32 | 32 | 0 | 32 | 32 | 0 |
+| span-output | direct | new pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| span-output | direct | wording | 64 | 36 | 36 | 28 | 0 | 36 | 28 | 0 |
+| span-output | direct | wording pairs | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| span-output | direct | both wordings | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| span-both | direct | replay | 64 | 38 | 38 | 26 | 0 | 38 | 26 | 0 |
+| span-both | direct | replay pairs | 32 | 14 | 14 | 18 | 0 | 14 | 18 | 0 |
+| span-both | direct | new | 64 | 31 | 31 | 33 | 0 | 31 | 33 | 0 |
+| span-both | direct | new pairs | 32 | 11 | 11 | 21 | 0 | 11 | 21 | 0 |
+| span-both | direct | wording | 64 | 33 | 33 | 31 | 0 | 33 | 31 | 0 |
+| span-both | direct | wording pairs | 32 | 12 | 12 | 20 | 0 | 12 | 20 | 0 |
+| span-both | direct | both wordings | 32 | 10 | 10 | 22 | 0 | 10 | 22 | 0 |
+| span-flip | direct | replay | 64 | 37 | 37 | 27 | 0 | 37 | 27 | 0 |
+| span-flip | direct | replay pairs | 32 | 13 | 13 | 19 | 0 | 13 | 19 | 0 |
+| span-flip | direct | new | 64 | 27 | 27 | 37 | 0 | 27 | 37 | 0 |
+| span-flip | direct | new pairs | 32 | 10 | 10 | 22 | 0 | 10 | 22 | 0 |
+| span-flip | direct | wording | 64 | 29 | 29 | 35 | 0 | 29 | 35 | 0 |
+| span-flip | direct | wording pairs | 32 | 10 | 10 | 22 | 0 | 10 | 22 | 0 |
+| span-flip | direct | both wordings | 32 | 8 | 8 | 24 | 0 | 8 | 24 | 0 |
 
 The following comparisons use the same short allowance on both sides. Gains and losses refer to the first file relative to the second.
 
@@ -24865,6 +24921,398 @@ The following comparisons use the same short allowance on both sides. Gains and 
 | tradeoff-random | tradeoff-joint | wording | 1 | 9 | 34 |
 | tradeoff-random | tradeoff-joint | wording pairs | 0 | 5 | 12 |
 | tradeoff-random | tradeoff-joint | both wordings | 1 | 3 | 9 |
+| paired-high | slope-path | replay | 5 | 2 | 36 |
+| paired-high | slope-path | replay pairs | 4 | 2 | 12 |
+| paired-high | slope-path | new | 3 | 0 | 30 |
+| paired-high | slope-path | new pairs | 2 | 0 | 11 |
+| paired-high | slope-path | wording | 3 | 3 | 30 |
+| paired-high | slope-path | wording pairs | 0 | 1 | 11 |
+| paired-high | slope-path | both wordings | 1 | 1 | 9 |
+| paired-high | half-high | replay | 4 | 12 | 37 |
+| paired-high | half-high | replay pairs | 3 | 6 | 13 |
+| paired-high | half-high | new | 2 | 16 | 31 |
+| paired-high | half-high | new pairs | 1 | 7 | 12 |
+| paired-high | half-high | wording | 1 | 13 | 32 |
+| paired-high | half-high | wording pairs | 0 | 7 | 11 |
+| paired-high | half-high | both wordings | 0 | 7 | 10 |
+| paired-high | during | replay | 0 | 23 | 41 |
+| paired-high | during | replay pairs | 0 | 16 | 16 |
+| paired-high | during | new | 1 | 31 | 32 |
+| paired-high | during | new pairs | 1 | 19 | 12 |
+| paired-high | during | wording | 1 | 30 | 32 |
+| paired-high | during | wording pairs | 1 | 20 | 10 |
+| paired-high | during | both wordings | 1 | 21 | 9 |
+| paired-high | paired-answers | replay | 2 | 0 | 39 |
+| paired-high | paired-answers | replay pairs | 2 | 0 | 14 |
+| paired-high | paired-answers | new | 0 | 1 | 33 |
+| paired-high | paired-answers | new pairs | 0 | 0 | 13 |
+| paired-high | paired-answers | wording | 1 | 0 | 32 |
+| paired-high | paired-answers | wording pairs | 1 | 0 | 10 |
+| paired-high | paired-answers | both wordings | 0 | 0 | 10 |
+| paired-high | paired-reverse | replay | 7 | 1 | 34 |
+| paired-high | paired-reverse | replay pairs | 5 | 1 | 11 |
+| paired-high | paired-reverse | new | 1 | 0 | 32 |
+| paired-high | paired-reverse | new pairs | 0 | 0 | 13 |
+| paired-high | paired-reverse | wording | 1 | 3 | 32 |
+| paired-high | paired-reverse | wording pairs | 0 | 0 | 11 |
+| paired-high | paired-reverse | both wordings | 0 | 0 | 10 |
+| paired-high | paired-low | replay | 0 | 0 | 41 |
+| paired-high | paired-low | replay pairs | 0 | 0 | 16 |
+| paired-high | paired-low | new | 0 | 1 | 33 |
+| paired-high | paired-low | new pairs | 0 | 0 | 13 |
+| paired-high | paired-low | wording | 0 | 2 | 33 |
+| paired-high | paired-low | wording pairs | 0 | 2 | 11 |
+| paired-high | paired-low | both wordings | 0 | 1 | 10 |
+| paired-answers | slope-path | replay | 3 | 2 | 36 |
+| paired-answers | slope-path | replay pairs | 2 | 2 | 12 |
+| paired-answers | slope-path | new | 4 | 0 | 30 |
+| paired-answers | slope-path | new pairs | 2 | 0 | 11 |
+| paired-answers | slope-path | wording | 3 | 4 | 29 |
+| paired-answers | slope-path | wording pairs | 0 | 2 | 10 |
+| paired-answers | slope-path | both wordings | 1 | 1 | 9 |
+| paired-answers | half-high | replay | 2 | 12 | 37 |
+| paired-answers | half-high | replay pairs | 1 | 6 | 13 |
+| paired-answers | half-high | new | 3 | 16 | 31 |
+| paired-answers | half-high | new pairs | 1 | 7 | 12 |
+| paired-answers | half-high | wording | 1 | 14 | 31 |
+| paired-answers | half-high | wording pairs | 0 | 8 | 10 |
+| paired-answers | half-high | both wordings | 0 | 7 | 10 |
+| paired-answers | during | replay | 0 | 25 | 39 |
+| paired-answers | during | replay pairs | 0 | 18 | 14 |
+| paired-answers | during | new | 1 | 30 | 33 |
+| paired-answers | during | new pairs | 1 | 19 | 12 |
+| paired-answers | during | wording | 1 | 31 | 31 |
+| paired-answers | during | wording pairs | 1 | 21 | 9 |
+| paired-answers | during | both wordings | 1 | 21 | 9 |
+| paired-answers | paired-high | replay | 0 | 2 | 39 |
+| paired-answers | paired-high | replay pairs | 0 | 2 | 14 |
+| paired-answers | paired-high | new | 1 | 0 | 33 |
+| paired-answers | paired-high | new pairs | 0 | 0 | 13 |
+| paired-answers | paired-high | wording | 0 | 1 | 32 |
+| paired-answers | paired-high | wording pairs | 0 | 1 | 10 |
+| paired-answers | paired-high | both wordings | 0 | 0 | 10 |
+| paired-answers | paired-reverse | replay | 5 | 1 | 34 |
+| paired-answers | paired-reverse | replay pairs | 3 | 1 | 11 |
+| paired-answers | paired-reverse | new | 2 | 0 | 32 |
+| paired-answers | paired-reverse | new pairs | 0 | 0 | 13 |
+| paired-answers | paired-reverse | wording | 1 | 4 | 31 |
+| paired-answers | paired-reverse | wording pairs | 0 | 1 | 10 |
+| paired-answers | paired-reverse | both wordings | 0 | 0 | 10 |
+| paired-answers | paired-low | replay | 0 | 2 | 39 |
+| paired-answers | paired-low | replay pairs | 0 | 2 | 14 |
+| paired-answers | paired-low | new | 0 | 0 | 34 |
+| paired-answers | paired-low | new pairs | 0 | 0 | 13 |
+| paired-answers | paired-low | wording | 0 | 3 | 32 |
+| paired-answers | paired-low | wording pairs | 0 | 3 | 10 |
+| paired-answers | paired-low | both wordings | 0 | 1 | 10 |
+| paired-reverse | slope-path | replay | 0 | 3 | 35 |
+| paired-reverse | slope-path | replay pairs | 0 | 2 | 12 |
+| paired-reverse | slope-path | new | 2 | 0 | 30 |
+| paired-reverse | slope-path | new pairs | 2 | 0 | 11 |
+| paired-reverse | slope-path | wording | 5 | 3 | 30 |
+| paired-reverse | slope-path | wording pairs | 0 | 1 | 11 |
+| paired-reverse | slope-path | both wordings | 1 | 1 | 9 |
+| paired-reverse | half-high | replay | 0 | 14 | 35 |
+| paired-reverse | half-high | replay pairs | 0 | 7 | 12 |
+| paired-reverse | half-high | new | 2 | 17 | 30 |
+| paired-reverse | half-high | new pairs | 1 | 7 | 12 |
+| paired-reverse | half-high | wording | 4 | 14 | 31 |
+| paired-reverse | half-high | wording pairs | 0 | 7 | 11 |
+| paired-reverse | half-high | both wordings | 0 | 7 | 10 |
+| paired-reverse | during | replay | 0 | 29 | 35 |
+| paired-reverse | during | replay pairs | 0 | 20 | 12 |
+| paired-reverse | during | new | 1 | 32 | 31 |
+| paired-reverse | during | new pairs | 1 | 19 | 12 |
+| paired-reverse | during | wording | 1 | 28 | 34 |
+| paired-reverse | during | wording pairs | 1 | 20 | 10 |
+| paired-reverse | during | both wordings | 1 | 21 | 9 |
+| paired-reverse | paired-high | replay | 1 | 7 | 34 |
+| paired-reverse | paired-high | replay pairs | 1 | 5 | 11 |
+| paired-reverse | paired-high | new | 0 | 1 | 32 |
+| paired-reverse | paired-high | new pairs | 0 | 0 | 13 |
+| paired-reverse | paired-high | wording | 3 | 1 | 32 |
+| paired-reverse | paired-high | wording pairs | 0 | 0 | 11 |
+| paired-reverse | paired-high | both wordings | 0 | 0 | 10 |
+| paired-reverse | paired-answers | replay | 1 | 5 | 34 |
+| paired-reverse | paired-answers | replay pairs | 1 | 3 | 11 |
+| paired-reverse | paired-answers | new | 0 | 2 | 32 |
+| paired-reverse | paired-answers | new pairs | 0 | 0 | 13 |
+| paired-reverse | paired-answers | wording | 4 | 1 | 31 |
+| paired-reverse | paired-answers | wording pairs | 1 | 0 | 10 |
+| paired-reverse | paired-answers | both wordings | 0 | 0 | 10 |
+| paired-reverse | paired-low | replay | 1 | 7 | 34 |
+| paired-reverse | paired-low | replay pairs | 1 | 5 | 11 |
+| paired-reverse | paired-low | new | 0 | 2 | 32 |
+| paired-reverse | paired-low | new pairs | 0 | 0 | 13 |
+| paired-reverse | paired-low | wording | 3 | 3 | 32 |
+| paired-reverse | paired-low | wording pairs | 0 | 2 | 11 |
+| paired-reverse | paired-low | both wordings | 0 | 1 | 10 |
+| paired-low | slope-path | replay | 5 | 2 | 36 |
+| paired-low | slope-path | replay pairs | 4 | 2 | 12 |
+| paired-low | slope-path | new | 4 | 0 | 30 |
+| paired-low | slope-path | new pairs | 2 | 0 | 11 |
+| paired-low | slope-path | wording | 4 | 2 | 31 |
+| paired-low | slope-path | wording pairs | 2 | 1 | 11 |
+| paired-low | slope-path | both wordings | 2 | 1 | 9 |
+| paired-low | half-high | replay | 4 | 12 | 37 |
+| paired-low | half-high | replay pairs | 3 | 6 | 13 |
+| paired-low | half-high | new | 3 | 16 | 31 |
+| paired-low | half-high | new pairs | 1 | 7 | 12 |
+| paired-low | half-high | wording | 2 | 12 | 33 |
+| paired-low | half-high | wording pairs | 1 | 6 | 12 |
+| paired-low | half-high | both wordings | 0 | 6 | 11 |
+| paired-low | during | replay | 0 | 23 | 41 |
+| paired-low | during | replay pairs | 0 | 16 | 16 |
+| paired-low | during | new | 1 | 30 | 33 |
+| paired-low | during | new pairs | 1 | 19 | 12 |
+| paired-low | during | wording | 1 | 28 | 34 |
+| paired-low | during | wording pairs | 1 | 18 | 12 |
+| paired-low | during | both wordings | 1 | 20 | 10 |
+| paired-low | paired-high | replay | 0 | 0 | 41 |
+| paired-low | paired-high | replay pairs | 0 | 0 | 16 |
+| paired-low | paired-high | new | 1 | 0 | 33 |
+| paired-low | paired-high | new pairs | 0 | 0 | 13 |
+| paired-low | paired-high | wording | 2 | 0 | 33 |
+| paired-low | paired-high | wording pairs | 2 | 0 | 11 |
+| paired-low | paired-high | both wordings | 1 | 0 | 10 |
+| paired-low | paired-answers | replay | 2 | 0 | 39 |
+| paired-low | paired-answers | replay pairs | 2 | 0 | 14 |
+| paired-low | paired-answers | new | 0 | 0 | 34 |
+| paired-low | paired-answers | new pairs | 0 | 0 | 13 |
+| paired-low | paired-answers | wording | 3 | 0 | 32 |
+| paired-low | paired-answers | wording pairs | 3 | 0 | 10 |
+| paired-low | paired-answers | both wordings | 1 | 0 | 10 |
+| paired-low | paired-reverse | replay | 7 | 1 | 34 |
+| paired-low | paired-reverse | replay pairs | 5 | 1 | 11 |
+| paired-low | paired-reverse | new | 2 | 0 | 32 |
+| paired-low | paired-reverse | new pairs | 0 | 0 | 13 |
+| paired-low | paired-reverse | wording | 3 | 3 | 32 |
+| paired-low | paired-reverse | wording pairs | 2 | 0 | 11 |
+| paired-low | paired-reverse | both wordings | 1 | 0 | 10 |
+| span-input | paired-high | replay | 2 | 4 | 37 |
+| span-input | paired-high | replay pairs | 2 | 4 | 12 |
+| span-input | paired-high | new | 0 | 1 | 32 |
+| span-input | paired-high | new pairs | 0 | 1 | 12 |
+| span-input | paired-high | wording | 3 | 2 | 31 |
+| span-input | paired-high | wording pairs | 1 | 0 | 11 |
+| span-input | paired-high | both wordings | 1 | 1 | 9 |
+| span-input | slope-path | replay | 2 | 1 | 37 |
+| span-input | slope-path | replay pairs | 1 | 1 | 13 |
+| span-input | slope-path | new | 2 | 0 | 30 |
+| span-input | slope-path | new pairs | 1 | 0 | 11 |
+| span-input | slope-path | wording | 1 | 0 | 33 |
+| span-input | slope-path | wording pairs | 0 | 0 | 12 |
+| span-input | slope-path | both wordings | 0 | 0 | 10 |
+| span-input | paired-answers | replay | 2 | 2 | 37 |
+| span-input | paired-answers | replay pairs | 2 | 2 | 12 |
+| span-input | paired-answers | new | 0 | 2 | 32 |
+| span-input | paired-answers | new pairs | 0 | 1 | 12 |
+| span-input | paired-answers | wording | 4 | 2 | 30 |
+| span-input | paired-answers | wording pairs | 2 | 0 | 10 |
+| span-input | paired-answers | both wordings | 1 | 1 | 9 |
+| span-input | half-high | replay | 1 | 11 | 38 |
+| span-input | half-high | replay pairs | 0 | 5 | 14 |
+| span-input | half-high | new | 2 | 17 | 30 |
+| span-input | half-high | new pairs | 1 | 8 | 11 |
+| span-input | half-high | wording | 2 | 13 | 32 |
+| span-input | half-high | wording pairs | 0 | 6 | 12 |
+| span-input | half-high | both wordings | 1 | 8 | 9 |
+| span-input | during | replay | 0 | 25 | 39 |
+| span-input | during | replay pairs | 0 | 18 | 14 |
+| span-input | during | new | 1 | 32 | 31 |
+| span-input | during | new pairs | 1 | 20 | 11 |
+| span-input | during | wording | 1 | 29 | 33 |
+| span-input | during | wording pairs | 1 | 19 | 11 |
+| span-input | during | both wordings | 1 | 21 | 9 |
+| span-input | span-output | replay | 2 | 2 | 37 |
+| span-input | span-output | replay pairs | 1 | 2 | 13 |
+| span-input | span-output | new | 1 | 1 | 31 |
+| span-input | span-output | new pairs | 1 | 1 | 11 |
+| span-input | span-output | wording | 0 | 2 | 34 |
+| span-input | span-output | wording pairs | 0 | 1 | 12 |
+| span-input | span-output | both wordings | 0 | 1 | 10 |
+| span-input | span-both | replay | 2 | 1 | 37 |
+| span-input | span-both | replay pairs | 1 | 1 | 13 |
+| span-input | span-both | new | 1 | 0 | 31 |
+| span-input | span-both | new pairs | 1 | 0 | 11 |
+| span-input | span-both | wording | 1 | 0 | 33 |
+| span-input | span-both | wording pairs | 0 | 0 | 12 |
+| span-input | span-both | both wordings | 0 | 0 | 10 |
+| span-input | span-flip | replay | 3 | 1 | 36 |
+| span-input | span-flip | replay pairs | 2 | 1 | 12 |
+| span-input | span-flip | new | 5 | 0 | 27 |
+| span-input | span-flip | new pairs | 2 | 0 | 10 |
+| span-input | span-flip | wording | 5 | 0 | 29 |
+| span-input | span-flip | wording pairs | 2 | 0 | 10 |
+| span-input | span-flip | both wordings | 2 | 0 | 8 |
+| span-output | paired-high | replay | 2 | 4 | 37 |
+| span-output | paired-high | replay pairs | 2 | 3 | 13 |
+| span-output | paired-high | new | 0 | 1 | 32 |
+| span-output | paired-high | new pairs | 0 | 1 | 12 |
+| span-output | paired-high | wording | 3 | 0 | 33 |
+| span-output | paired-high | wording pairs | 2 | 0 | 11 |
+| span-output | paired-high | both wordings | 1 | 0 | 10 |
+| span-output | slope-path | replay | 1 | 0 | 38 |
+| span-output | slope-path | replay pairs | 1 | 0 | 14 |
+| span-output | slope-path | new | 2 | 0 | 30 |
+| span-output | slope-path | new pairs | 1 | 0 | 11 |
+| span-output | slope-path | wording | 3 | 0 | 33 |
+| span-output | slope-path | wording pairs | 1 | 0 | 12 |
+| span-output | slope-path | both wordings | 1 | 0 | 10 |
+| span-output | paired-answers | replay | 3 | 3 | 36 |
+| span-output | paired-answers | replay pairs | 3 | 2 | 12 |
+| span-output | paired-answers | new | 0 | 2 | 32 |
+| span-output | paired-answers | new pairs | 0 | 1 | 12 |
+| span-output | paired-answers | wording | 4 | 0 | 32 |
+| span-output | paired-answers | wording pairs | 3 | 0 | 10 |
+| span-output | paired-answers | both wordings | 1 | 0 | 10 |
+| span-output | half-high | replay | 2 | 12 | 37 |
+| span-output | half-high | replay pairs | 1 | 5 | 14 |
+| span-output | half-high | new | 2 | 17 | 30 |
+| span-output | half-high | new pairs | 1 | 8 | 11 |
+| span-output | half-high | wording | 3 | 12 | 33 |
+| span-output | half-high | wording pairs | 1 | 6 | 12 |
+| span-output | half-high | both wordings | 1 | 7 | 10 |
+| span-output | during | replay | 0 | 25 | 39 |
+| span-output | during | replay pairs | 0 | 17 | 15 |
+| span-output | during | new | 1 | 32 | 31 |
+| span-output | during | new pairs | 1 | 20 | 11 |
+| span-output | during | wording | 1 | 27 | 35 |
+| span-output | during | wording pairs | 1 | 18 | 12 |
+| span-output | during | both wordings | 1 | 20 | 10 |
+| span-output | span-input | replay | 2 | 2 | 37 |
+| span-output | span-input | replay pairs | 2 | 1 | 13 |
+| span-output | span-input | new | 1 | 1 | 31 |
+| span-output | span-input | new pairs | 1 | 1 | 11 |
+| span-output | span-input | wording | 2 | 0 | 34 |
+| span-output | span-input | wording pairs | 1 | 0 | 12 |
+| span-output | span-input | both wordings | 1 | 0 | 10 |
+| span-output | span-both | replay | 1 | 0 | 38 |
+| span-output | span-both | replay pairs | 1 | 0 | 14 |
+| span-output | span-both | new | 1 | 0 | 31 |
+| span-output | span-both | new pairs | 1 | 0 | 11 |
+| span-output | span-both | wording | 3 | 0 | 33 |
+| span-output | span-both | wording pairs | 1 | 0 | 12 |
+| span-output | span-both | both wordings | 1 | 0 | 10 |
+| span-output | span-flip | replay | 2 | 0 | 37 |
+| span-output | span-flip | replay pairs | 2 | 0 | 13 |
+| span-output | span-flip | new | 5 | 0 | 27 |
+| span-output | span-flip | new pairs | 2 | 0 | 10 |
+| span-output | span-flip | wording | 7 | 0 | 29 |
+| span-output | span-flip | wording pairs | 3 | 0 | 10 |
+| span-output | span-flip | both wordings | 3 | 0 | 8 |
+| span-both | paired-high | replay | 2 | 5 | 36 |
+| span-both | paired-high | replay pairs | 2 | 4 | 12 |
+| span-both | paired-high | new | 0 | 2 | 31 |
+| span-both | paired-high | new pairs | 0 | 2 | 11 |
+| span-both | paired-high | wording | 3 | 3 | 30 |
+| span-both | paired-high | wording pairs | 1 | 0 | 11 |
+| span-both | paired-high | both wordings | 1 | 1 | 9 |
+| span-both | slope-path | replay | 0 | 0 | 38 |
+| span-both | slope-path | replay pairs | 0 | 0 | 14 |
+| span-both | slope-path | new | 1 | 0 | 30 |
+| span-both | slope-path | new pairs | 0 | 0 | 11 |
+| span-both | slope-path | wording | 0 | 0 | 33 |
+| span-both | slope-path | wording pairs | 0 | 0 | 12 |
+| span-both | slope-path | both wordings | 0 | 0 | 10 |
+| span-both | paired-answers | replay | 2 | 3 | 36 |
+| span-both | paired-answers | replay pairs | 2 | 2 | 12 |
+| span-both | paired-answers | new | 0 | 3 | 31 |
+| span-both | paired-answers | new pairs | 0 | 2 | 11 |
+| span-both | paired-answers | wording | 4 | 3 | 29 |
+| span-both | paired-answers | wording pairs | 2 | 0 | 10 |
+| span-both | paired-answers | both wordings | 1 | 1 | 9 |
+| span-both | half-high | replay | 1 | 12 | 37 |
+| span-both | half-high | replay pairs | 0 | 5 | 14 |
+| span-both | half-high | new | 2 | 18 | 29 |
+| span-both | half-high | new pairs | 1 | 9 | 10 |
+| span-both | half-high | wording | 2 | 14 | 31 |
+| span-both | half-high | wording pairs | 0 | 6 | 12 |
+| span-both | half-high | both wordings | 1 | 8 | 9 |
+| span-both | during | replay | 0 | 26 | 38 |
+| span-both | during | replay pairs | 0 | 18 | 14 |
+| span-both | during | new | 1 | 33 | 30 |
+| span-both | during | new pairs | 1 | 21 | 10 |
+| span-both | during | wording | 1 | 30 | 32 |
+| span-both | during | wording pairs | 1 | 19 | 11 |
+| span-both | during | both wordings | 1 | 21 | 9 |
+| span-both | span-input | replay | 1 | 2 | 37 |
+| span-both | span-input | replay pairs | 1 | 1 | 13 |
+| span-both | span-input | new | 0 | 1 | 31 |
+| span-both | span-input | new pairs | 0 | 1 | 11 |
+| span-both | span-input | wording | 0 | 1 | 33 |
+| span-both | span-input | wording pairs | 0 | 0 | 12 |
+| span-both | span-input | both wordings | 0 | 0 | 10 |
+| span-both | span-output | replay | 0 | 1 | 38 |
+| span-both | span-output | replay pairs | 0 | 1 | 14 |
+| span-both | span-output | new | 0 | 1 | 31 |
+| span-both | span-output | new pairs | 0 | 1 | 11 |
+| span-both | span-output | wording | 0 | 3 | 33 |
+| span-both | span-output | wording pairs | 0 | 1 | 12 |
+| span-both | span-output | both wordings | 0 | 1 | 10 |
+| span-both | span-flip | replay | 1 | 0 | 37 |
+| span-both | span-flip | replay pairs | 1 | 0 | 13 |
+| span-both | span-flip | new | 4 | 0 | 27 |
+| span-both | span-flip | new pairs | 1 | 0 | 10 |
+| span-both | span-flip | wording | 4 | 0 | 29 |
+| span-both | span-flip | wording pairs | 2 | 0 | 10 |
+| span-both | span-flip | both wordings | 2 | 0 | 8 |
+| span-flip | paired-high | replay | 2 | 6 | 35 |
+| span-flip | paired-high | replay pairs | 2 | 5 | 11 |
+| span-flip | paired-high | new | 0 | 6 | 27 |
+| span-flip | paired-high | new pairs | 0 | 3 | 10 |
+| span-flip | paired-high | wording | 3 | 7 | 26 |
+| span-flip | paired-high | wording pairs | 1 | 2 | 9 |
+| span-flip | paired-high | both wordings | 1 | 3 | 7 |
+| span-flip | slope-path | replay | 0 | 1 | 37 |
+| span-flip | slope-path | replay pairs | 0 | 1 | 13 |
+| span-flip | slope-path | new | 0 | 3 | 27 |
+| span-flip | slope-path | new pairs | 0 | 1 | 10 |
+| span-flip | slope-path | wording | 0 | 4 | 29 |
+| span-flip | slope-path | wording pairs | 0 | 2 | 10 |
+| span-flip | slope-path | both wordings | 0 | 2 | 8 |
+| span-flip | paired-answers | replay | 2 | 4 | 35 |
+| span-flip | paired-answers | replay pairs | 2 | 3 | 11 |
+| span-flip | paired-answers | new | 0 | 7 | 27 |
+| span-flip | paired-answers | new pairs | 0 | 3 | 10 |
+| span-flip | paired-answers | wording | 4 | 7 | 25 |
+| span-flip | paired-answers | wording pairs | 2 | 2 | 8 |
+| span-flip | paired-answers | both wordings | 1 | 3 | 7 |
+| span-flip | half-high | replay | 1 | 13 | 36 |
+| span-flip | half-high | replay pairs | 0 | 6 | 13 |
+| span-flip | half-high | new | 1 | 21 | 26 |
+| span-flip | half-high | new pairs | 1 | 10 | 9 |
+| span-flip | half-high | wording | 2 | 18 | 27 |
+| span-flip | half-high | wording pairs | 0 | 8 | 10 |
+| span-flip | half-high | both wordings | 1 | 10 | 7 |
+| span-flip | during | replay | 0 | 27 | 37 |
+| span-flip | during | replay pairs | 0 | 19 | 13 |
+| span-flip | during | new | 1 | 37 | 26 |
+| span-flip | during | new pairs | 1 | 22 | 9 |
+| span-flip | during | wording | 1 | 34 | 28 |
+| span-flip | during | wording pairs | 1 | 21 | 9 |
+| span-flip | during | both wordings | 1 | 23 | 7 |
+| span-flip | span-input | replay | 1 | 3 | 36 |
+| span-flip | span-input | replay pairs | 1 | 2 | 12 |
+| span-flip | span-input | new | 0 | 5 | 27 |
+| span-flip | span-input | new pairs | 0 | 2 | 10 |
+| span-flip | span-input | wording | 0 | 5 | 29 |
+| span-flip | span-input | wording pairs | 0 | 2 | 10 |
+| span-flip | span-input | both wordings | 0 | 2 | 8 |
+| span-flip | span-output | replay | 0 | 2 | 37 |
+| span-flip | span-output | replay pairs | 0 | 2 | 13 |
+| span-flip | span-output | new | 0 | 5 | 27 |
+| span-flip | span-output | new pairs | 0 | 2 | 10 |
+| span-flip | span-output | wording | 0 | 7 | 29 |
+| span-flip | span-output | wording pairs | 0 | 3 | 10 |
+| span-flip | span-output | both wordings | 0 | 3 | 8 |
+| span-flip | span-both | replay | 0 | 1 | 37 |
+| span-flip | span-both | replay pairs | 0 | 1 | 13 |
+| span-flip | span-both | new | 0 | 4 | 27 |
+| span-flip | span-both | new pairs | 0 | 1 | 10 |
+| span-flip | span-both | wording | 0 | 4 | 29 |
+| span-flip | span-both | wording pairs | 0 | 2 | 10 |
+| span-flip | span-both | both wordings | 0 | 2 | 8 |
 
 The following diagnostic aligns identical operands and wording. Work supplies the expression and its hundreds digit in the work field and scores the next two digits and boundary. Alone asks for a finished integer from the question. The work field, length limit and completion criterion also change. A difference cannot be attributed solely to the first digit.
 
@@ -24948,6 +25396,14 @@ This exploratory diagnostic counts 128 responses to 64 fresh products across bot
 | tradeoff-drop | direct | 73 | 3 | 14 | 45 | 26 | 66 | 28 | 24 | 4 | 1 |
 | tradeoff-joint | direct | 77 | 3 | 11 | 43 | 26 | 66 | 26 | 23 | 3 | 2 |
 | tradeoff-random | direct | 68 | 1 | 19 | 52 | 33 | 66 | 28 | 31 | 3 | 3 |
+| paired-high | direct | 66 | 2 | 18 | 53 | 33 | 66 | 28 | 33 | 5 | 5 |
+| paired-answers | direct | 66 | 1 | 19 | 52 | 31 | 66 | 27 | 34 | 6 | 2 |
+| paired-reverse | direct | 67 | 1 | 17 | 52 | 32 | 66 | 26 | 34 | 6 | 3 |
+| paired-low | direct | 69 | 2 | 18 | 50 | 34 | 66 | 27 | 31 | 4 | 1 |
+| span-input | direct | 66 | 2 | 19 | 52 | 30 | 66 | 30 | 31 | 3 | 3 |
+| span-output | direct | 68 | 1 | 19 | 51 | 30 | 66 | 27 | 32 | 4 | 4 |
+| span-both | direct | 64 | 2 | 19 | 54 | 32 | 66 | 30 | 33 | 3 | 4 |
+| span-flip | direct | 56 | 2 | 20 | 60 | 36 | 66 | 35 | 35 | 3 | 4 |
 
 Across the same 128 replies, Contains counts any occurrence of the correct product as a whole run of ASCII digits. Extra counts occurrences in replies that failed the strict test. This permissive check can credit guesses or several numbers. The deployment score still requires a finished answer with only the requested integer. Empty includes blank space and is also counted in No digits.
 
@@ -25004,6 +25460,14 @@ Across the same 128 replies, Contains counts any occurrence of the correct produ
 | tradeoff-drop | direct | 0 | 0 | 0 | 73 | 0 |
 | tradeoff-joint | direct | 0 | 0 | 0 | 77 | 0 |
 | tradeoff-random | direct | 0 | 0 | 0 | 68 | 0 |
+| paired-high | direct | 0 | 0 | 0 | 66 | 0 |
+| paired-answers | direct | 0 | 0 | 0 | 66 | 0 |
+| paired-reverse | direct | 0 | 0 | 0 | 67 | 0 |
+| paired-low | direct | 0 | 0 | 0 | 69 | 0 |
+| span-input | direct | 0 | 0 | 0 | 66 | 0 |
+| span-output | direct | 0 | 0 | 0 | 68 | 0 |
+| span-both | direct | 0 | 0 | 0 | 64 | 0 |
+| span-flip | direct | 0 | 0 | 0 | 56 | 0 |
 
 Seconds include request preparation and inference for all 192 questions after loading. Student buffers are reported allocations. The teacher uses a different engine.
 
@@ -25060,6 +25524,14 @@ Seconds include request preparation and inference for all 192 questions after lo
 | tradeoff-drop | direct | 963 | 0 | 4.64 | 3,460.58 |
 | tradeoff-joint | direct | 963 | 0 | 4.68 | 3,460.59 |
 | tradeoff-random | direct | 961 | 0 | 4.51 | 3,460.58 |
+| paired-high | direct | 962 | 0 | 4.60 | 3,460.58 |
+| paired-answers | direct | 961 | 0 | 4.67 | 3,460.58 |
+| paired-reverse | direct | 961 | 0 | 4.67 | 3,460.58 |
+| paired-low | direct | 962 | 0 | 4.59 | 3,460.58 |
+| span-input | direct | 961 | 0 | 4.72 | 3,460.58 |
+| span-output | direct | 960 | 0 | 4.82 | 3,460.58 |
+| span-both | direct | 961 | 0 | 4.43 | 3,460.58 |
+| span-flip | direct | 981 | 1 | 5.13 | 3,460.58 |
 
 ### Did restoring physical weights recover independent decisions?
 
@@ -30712,6 +31184,746 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | direct | tradeoff-random | facts | 144 | 11 | 3 | 2 | 10 | 0 | 7 | 60 | 0 | 60 |
 | direct | tradeoff-random | web | 48 | 0 | 10 | 10 | 0 | 7 | 0 | 23 | 10 | 13 |
 
+### Did learning paired changes preserve decisions inside Path?
+
+The [paired training protocol](ACTIVATIONS.md#can-the-smaller-file-learn-which-internal-change-goes-with-a-new-answer) leaves Path's 2,785,542,144 parameters, 1,621,321,088 deployment bytes and 1,249,632 adapter bytes unchanged. High targets layers 5, 10, 18, 20. Low targets 3, 12, 13, 23. Reverse flips the High target. Answers uses only the shared action and reasoning losses. All four started from the same compressed file and passed reload and rollback tests.
+
+The losses are averages of 32 updates per file. The direction cost is one minus the signed cosine. Answers gives that term zero weight.
+
+| Fit | Tool loss | Tool direction | Puzzle loss | Puzzle direction |
+|---|---:|---:|---:|---:|
+| paired-high | 0.05993 | 0.46396 | 0.26928 | 0.29379 |
+| paired-answers | 0.07155 | 0.00000 | 0.27004 | 0.00000 |
+| paired-reverse | 0.11284 | 1.12523 | 0.39678 | 1.47602 |
+| paired-low | 0.06014 | 0.48068 | 0.27316 | 0.27771 |
+
+On the six reserved batches, Decision requires both next tokens at the first different target, or the first token for unchanged actions. Complete requires all tokens of both responses given correct prefixes. Cosines compare the paired residual differences with During. These prompts were withheld from this fit but were available to During. Same and Change concern tool trajectories.
+
+| File | Type | Pairs | Decision | Complete | High cosine | Low cosine |
+|---|---|---:|---:|---:|---:|---:|
+| during | same | 18 | 13 | 13 | 1.0000 | 1.0000 |
+| during | change | 18 | 15 | 15 | 1.0000 | 1.0000 |
+| during | logic | 6 | 6 | 0 | 1.0000 | 1.0000 |
+| during | riddle | 6 | 5 | 4 | 1.0000 | 1.0000 |
+| slope-path | same | 18 | 10 | 8 | 0.4195 | 0.4095 |
+| slope-path | change | 18 | 5 | 5 | 0.3487 | 0.2960 |
+| slope-path | logic | 6 | 5 | 0 | 0.4911 | 0.5178 |
+| slope-path | riddle | 6 | 1 | 0 | 0.7206 | 0.7643 |
+| paired-high | same | 18 | 16 | 16 | 0.5999 | 0.5470 |
+| paired-high | change | 18 | 15 | 15 | 0.6101 | 0.5136 |
+| paired-high | logic | 6 | 6 | 0 | 0.6901 | 0.6115 |
+| paired-high | riddle | 6 | 5 | 3 | 0.7889 | 0.7889 |
+| paired-answers | same | 18 | 14 | 14 | 0.4133 | 0.4223 |
+| paired-answers | change | 18 | 17 | 17 | 0.4293 | 0.3896 |
+| paired-answers | logic | 6 | 6 | 0 | 0.6166 | 0.5407 |
+| paired-answers | riddle | 6 | 5 | 4 | 0.7246 | 0.7498 |
+| paired-reverse | same | 18 | 12 | 12 | 0.0316 | 0.1358 |
+| paired-reverse | change | 18 | 0 | 0 | 0.0109 | 0.0511 |
+| paired-reverse | logic | 6 | 4 | 0 | 0.2229 | 0.3235 |
+| paired-reverse | riddle | 6 | 5 | 2 | 0.5393 | 0.6899 |
+| paired-low | same | 18 | 16 | 16 | 0.5392 | 0.6111 |
+| paired-low | change | 18 | 15 | 15 | 0.5302 | 0.5427 |
+| paired-low | logic | 6 | 6 | 0 | 0.6625 | 0.7067 |
+| paired-low | riddle | 6 | 5 | 4 | 0.7577 | 0.8123 |
+
+The two previous intervention panels supply correct histories. Kept and missed refer to Half High, gained and lost to the unrefitted Path file. Search requires all actions in a case. The autonomous comparisons below test full executions.
+
+| Split | File | Skill | Half High | Solved | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| selection | slope-path | product | 7 | 5 | 5 | 2 | 0 | 0 |
+| selection | slope-path | search | 21 | 5 | 4 | 17 | 0 | 0 |
+| selection | slope-path | reading | 11 | 6 | 6 | 5 | 0 | 0 |
+| selection | slope-path | logic | 4 | 4 | 4 | 0 | 0 | 0 |
+| selection | slope-path | riddle | 2 | 1 | 1 | 1 | 0 | 0 |
+| selection | slope-path | arithmetic | 4 | 4 | 4 | 0 | 0 | 0 |
+| selection | slope-path | ordering | 4 | 4 | 4 | 0 | 0 | 0 |
+| selection | paired-high | product | 7 | 7 | 6 | 1 | 2 | 0 |
+| selection | paired-high | search | 21 | 43 | 19 | 2 | 39 | 1 |
+| selection | paired-high | reading | 11 | 12 | 11 | 0 | 6 | 0 |
+| selection | paired-high | logic | 4 | 4 | 4 | 0 | 0 | 0 |
+| selection | paired-high | riddle | 2 | 4 | 2 | 0 | 3 | 0 |
+| selection | paired-high | arithmetic | 4 | 4 | 4 | 0 | 0 | 0 |
+| selection | paired-high | ordering | 4 | 4 | 4 | 0 | 0 | 0 |
+| selection | paired-answers | product | 7 | 6 | 5 | 2 | 1 | 0 |
+| selection | paired-answers | search | 21 | 34 | 20 | 1 | 30 | 1 |
+| selection | paired-answers | reading | 11 | 12 | 11 | 0 | 6 | 0 |
+| selection | paired-answers | logic | 4 | 4 | 4 | 0 | 0 | 0 |
+| selection | paired-answers | riddle | 2 | 3 | 2 | 0 | 2 | 0 |
+| selection | paired-answers | arithmetic | 4 | 4 | 4 | 0 | 0 | 0 |
+| selection | paired-answers | ordering | 4 | 4 | 4 | 0 | 0 | 0 |
+| selection | paired-reverse | product | 7 | 5 | 5 | 2 | 1 | 1 |
+| selection | paired-reverse | search | 21 | 10 | 3 | 18 | 10 | 5 |
+| selection | paired-reverse | reading | 11 | 0 | 0 | 11 | 0 | 6 |
+| selection | paired-reverse | logic | 4 | 4 | 4 | 0 | 0 | 0 |
+| selection | paired-reverse | riddle | 2 | 2 | 2 | 0 | 1 | 0 |
+| selection | paired-reverse | arithmetic | 4 | 4 | 4 | 0 | 0 | 0 |
+| selection | paired-reverse | ordering | 4 | 4 | 4 | 0 | 0 | 0 |
+| selection | paired-low | product | 7 | 7 | 6 | 1 | 2 | 0 |
+| selection | paired-low | search | 21 | 42 | 20 | 1 | 38 | 1 |
+| selection | paired-low | reading | 11 | 12 | 11 | 0 | 6 | 0 |
+| selection | paired-low | logic | 4 | 4 | 4 | 0 | 0 | 0 |
+| selection | paired-low | riddle | 2 | 3 | 2 | 0 | 2 | 0 |
+| selection | paired-low | arithmetic | 4 | 4 | 4 | 0 | 0 | 0 |
+| selection | paired-low | ordering | 4 | 4 | 4 | 0 | 0 | 0 |
+| check | slope-path | product | 11 | 4 | 4 | 7 | 0 | 0 |
+| check | slope-path | search | 22 | 11 | 8 | 14 | 0 | 0 |
+| check | slope-path | reading | 9 | 8 | 7 | 2 | 0 | 0 |
+| check | slope-path | logic | 4 | 3 | 3 | 1 | 0 | 0 |
+| check | slope-path | riddle | 3 | 3 | 3 | 0 | 0 | 0 |
+| check | slope-path | arithmetic | 4 | 4 | 4 | 0 | 0 | 0 |
+| check | slope-path | ordering | 4 | 4 | 4 | 0 | 0 | 0 |
+| check | paired-high | product | 11 | 3 | 3 | 8 | 0 | 1 |
+| check | paired-high | search | 22 | 43 | 20 | 2 | 32 | 0 |
+| check | paired-high | reading | 9 | 12 | 9 | 0 | 4 | 0 |
+| check | paired-high | logic | 4 | 4 | 4 | 0 | 1 | 0 |
+| check | paired-high | riddle | 3 | 4 | 3 | 0 | 1 | 0 |
+| check | paired-high | arithmetic | 4 | 4 | 4 | 0 | 0 | 0 |
+| check | paired-high | ordering | 4 | 4 | 4 | 0 | 0 | 0 |
+| check | paired-answers | product | 11 | 3 | 3 | 8 | 0 | 1 |
+| check | paired-answers | search | 22 | 35 | 21 | 1 | 25 | 1 |
+| check | paired-answers | reading | 9 | 12 | 9 | 0 | 4 | 0 |
+| check | paired-answers | logic | 4 | 4 | 4 | 0 | 1 | 0 |
+| check | paired-answers | riddle | 3 | 4 | 3 | 0 | 1 | 0 |
+| check | paired-answers | arithmetic | 4 | 4 | 4 | 0 | 0 | 0 |
+| check | paired-answers | ordering | 4 | 4 | 4 | 0 | 0 | 0 |
+| check | paired-reverse | product | 11 | 4 | 4 | 7 | 0 | 0 |
+| check | paired-reverse | search | 22 | 12 | 6 | 16 | 9 | 8 |
+| check | paired-reverse | reading | 9 | 0 | 0 | 9 | 0 | 8 |
+| check | paired-reverse | logic | 4 | 3 | 3 | 1 | 1 | 1 |
+| check | paired-reverse | riddle | 3 | 4 | 3 | 0 | 1 | 0 |
+| check | paired-reverse | arithmetic | 4 | 4 | 4 | 0 | 0 | 0 |
+| check | paired-reverse | ordering | 4 | 4 | 4 | 0 | 0 | 0 |
+| check | paired-low | product | 11 | 3 | 3 | 8 | 0 | 1 |
+| check | paired-low | search | 22 | 37 | 19 | 3 | 27 | 1 |
+| check | paired-low | reading | 9 | 12 | 9 | 0 | 4 | 0 |
+| check | paired-low | logic | 4 | 4 | 4 | 0 | 1 | 0 |
+| check | paired-low | riddle | 3 | 4 | 3 | 0 | 1 | 0 |
+| check | paired-low | arithmetic | 4 | 4 | 4 | 0 | 0 | 0 |
+| check | paired-low | ordering | 4 | 4 | 4 | 0 | 0 | 0 |
+
+### Did paired distillation improve autonomous decisions?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | paired-high | intact | All searches | 192 | 29 | 128 | 114 | 15 | 47 | 29 | 18 | 22 | 3 |
+| direct | paired-high | intact | All readings | 48 | 36 | 43 | 10 | 3 | 33 | 30 | 3 | 4 | 2 |
+| direct | paired-high | slope-path | All searches | 192 | 7 | 128 | 121 | 0 | 47 | 29 | 18 | 25 | 0 |
+| direct | paired-high | slope-path | All readings | 48 | 26 | 43 | 18 | 1 | 33 | 30 | 3 | 8 | 0 |
+| direct | paired-high | half-high | All searches | 192 | 62 | 128 | 80 | 14 | 47 | 29 | 18 | 3 | 4 |
+| direct | paired-high | half-high | All readings | 48 | 38 | 43 | 6 | 1 | 33 | 30 | 3 | 0 | 0 |
+| direct | paired-high | during | All searches | 192 | 105 | 128 | 46 | 23 | 47 | 29 | 18 | 3 | 11 |
+| direct | paired-high | during | All readings | 48 | 37 | 43 | 6 | 0 | 33 | 30 | 3 | 3 | 0 |
+| direct | paired-high | paired-answers | All searches | 192 | 129 | 128 | 14 | 15 | 47 | 29 | 18 | 3 | 5 |
+| direct | paired-high | paired-answers | All readings | 48 | 44 | 43 | 0 | 1 | 33 | 30 | 3 | 0 | 0 |
+| direct | paired-high | paired-reverse | All searches | 192 | 44 | 128 | 89 | 5 | 47 | 29 | 18 | 21 | 1 |
+| direct | paired-high | paired-reverse | All readings | 48 | 12 | 43 | 31 | 0 | 33 | 30 | 3 | 24 | 0 |
+| direct | paired-high | paired-low | All searches | 192 | 133 | 128 | 5 | 10 | 47 | 29 | 18 | 0 | 3 |
+| direct | paired-high | paired-low | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | paired-answers | intact | All searches | 192 | 29 | 129 | 117 | 17 | 47 | 31 | 16 | 24 | 3 |
+| direct | paired-answers | intact | All readings | 48 | 36 | 44 | 10 | 2 | 33 | 30 | 3 | 4 | 2 |
+| direct | paired-answers | slope-path | All searches | 192 | 7 | 129 | 122 | 0 | 47 | 31 | 16 | 27 | 0 |
+| direct | paired-answers | slope-path | All readings | 48 | 26 | 44 | 18 | 0 | 33 | 30 | 3 | 8 | 0 |
+| direct | paired-answers | half-high | All searches | 192 | 62 | 129 | 76 | 9 | 47 | 31 | 16 | 4 | 3 |
+| direct | paired-answers | half-high | All readings | 48 | 38 | 44 | 6 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | paired-answers | during | All searches | 192 | 105 | 129 | 48 | 24 | 47 | 31 | 16 | 3 | 9 |
+| direct | paired-answers | during | All readings | 48 | 37 | 44 | 7 | 0 | 33 | 30 | 3 | 3 | 0 |
+| direct | paired-answers | paired-high | All searches | 192 | 128 | 129 | 15 | 14 | 47 | 31 | 16 | 5 | 3 |
+| direct | paired-answers | paired-high | All readings | 48 | 43 | 44 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | paired-answers | paired-reverse | All searches | 192 | 44 | 129 | 92 | 7 | 47 | 31 | 16 | 23 | 1 |
+| direct | paired-answers | paired-reverse | All readings | 48 | 12 | 44 | 32 | 0 | 33 | 30 | 3 | 24 | 0 |
+| direct | paired-answers | paired-low | All searches | 192 | 133 | 129 | 14 | 18 | 47 | 31 | 16 | 3 | 4 |
+| direct | paired-answers | paired-low | All readings | 48 | 43 | 44 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | paired-reverse | intact | All searches | 192 | 29 | 44 | 42 | 27 | 47 | 9 | 38 | 7 | 8 |
+| direct | paired-reverse | intact | All readings | 48 | 36 | 12 | 6 | 30 | 33 | 6 | 27 | 0 | 22 |
+| direct | paired-reverse | slope-path | All searches | 192 | 7 | 44 | 41 | 4 | 47 | 9 | 38 | 7 | 2 |
+| direct | paired-reverse | slope-path | All readings | 48 | 26 | 12 | 5 | 19 | 33 | 6 | 27 | 0 | 16 |
+| direct | paired-reverse | half-high | All searches | 192 | 62 | 44 | 30 | 48 | 47 | 9 | 38 | 1 | 22 |
+| direct | paired-reverse | half-high | All readings | 48 | 38 | 12 | 6 | 32 | 33 | 6 | 27 | 0 | 24 |
+| direct | paired-reverse | during | All searches | 192 | 105 | 44 | 17 | 78 | 47 | 9 | 38 | 1 | 29 |
+| direct | paired-reverse | during | All readings | 48 | 37 | 12 | 3 | 28 | 33 | 6 | 27 | 0 | 21 |
+| direct | paired-reverse | paired-high | All searches | 192 | 128 | 44 | 5 | 89 | 47 | 9 | 38 | 1 | 21 |
+| direct | paired-reverse | paired-high | All readings | 48 | 43 | 12 | 0 | 31 | 33 | 6 | 27 | 0 | 24 |
+| direct | paired-reverse | paired-answers | All searches | 192 | 129 | 44 | 7 | 92 | 47 | 9 | 38 | 1 | 23 |
+| direct | paired-reverse | paired-answers | All readings | 48 | 44 | 12 | 0 | 32 | 33 | 6 | 27 | 0 | 24 |
+| direct | paired-reverse | paired-low | All searches | 192 | 133 | 44 | 3 | 92 | 47 | 9 | 38 | 1 | 24 |
+| direct | paired-reverse | paired-low | All readings | 48 | 43 | 12 | 0 | 31 | 33 | 6 | 27 | 0 | 24 |
+| direct | paired-low | intact | All searches | 192 | 29 | 133 | 119 | 15 | 47 | 32 | 15 | 25 | 3 |
+| direct | paired-low | intact | All readings | 48 | 36 | 43 | 10 | 3 | 33 | 30 | 3 | 4 | 2 |
+| direct | paired-low | slope-path | All searches | 192 | 7 | 133 | 126 | 0 | 47 | 32 | 15 | 28 | 0 |
+| direct | paired-low | slope-path | All readings | 48 | 26 | 43 | 18 | 1 | 33 | 30 | 3 | 8 | 0 |
+| direct | paired-low | half-high | All searches | 192 | 62 | 133 | 87 | 16 | 47 | 32 | 15 | 5 | 3 |
+| direct | paired-low | half-high | All readings | 48 | 38 | 43 | 6 | 1 | 33 | 30 | 3 | 0 | 0 |
+| direct | paired-low | during | All searches | 192 | 105 | 133 | 52 | 24 | 47 | 32 | 15 | 3 | 8 |
+| direct | paired-low | during | All readings | 48 | 37 | 43 | 6 | 0 | 33 | 30 | 3 | 3 | 0 |
+| direct | paired-low | paired-high | All searches | 192 | 128 | 133 | 10 | 5 | 47 | 32 | 15 | 3 | 0 |
+| direct | paired-low | paired-high | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | paired-low | paired-answers | All searches | 192 | 129 | 133 | 18 | 14 | 47 | 32 | 15 | 4 | 3 |
+| direct | paired-low | paired-answers | All readings | 48 | 44 | 43 | 0 | 1 | 33 | 30 | 3 | 0 | 0 |
+| direct | paired-low | paired-reverse | All searches | 192 | 44 | 133 | 92 | 3 | 47 | 32 | 15 | 24 | 1 |
+| direct | paired-low | paired-reverse | All readings | 48 | 12 | 43 | 31 | 0 | 33 | 30 | 3 | 24 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | paired-high | Database then web | 96 | 0 | 73 | 73 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-high | Database | 48 | 0 | 34 | 34 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-high | Web | 48 | 29 | 21 | 7 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-high | Read | 48 | 36 | 43 | 10 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+| direct | paired-answers | Database then web | 96 | 0 | 73 | 73 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-answers | Database | 48 | 0 | 37 | 37 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-answers | Web | 48 | 29 | 19 | 7 | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-answers | Read | 48 | 36 | 44 | 10 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | paired-reverse | Database then web | 96 | 0 | 38 | 38 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-reverse | Database | 48 | 0 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-reverse | Web | 48 | 29 | 2 | 0 | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-reverse | Read | 48 | 36 | 12 | 6 | 30 | 0 | 0 | 0 | 20 | 0 | 10 | 0 |
+| direct | paired-low | Database then web | 96 | 0 | 81 | 81 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-low | Database | 48 | 0 | 31 | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-low | Web | 48 | 29 | 21 | 7 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-low | Read | 48 | 36 | 43 | 10 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+
+The table below counts individual tool decisions against slope-path. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | slope-path | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | paired-high | Database then web | 96 | 7 | 73 | 66 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-high | Database | 48 | 0 | 34 | 34 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-high | Web | 48 | 0 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-high | Read | 48 | 26 | 43 | 18 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| direct | paired-answers | Database then web | 96 | 7 | 73 | 66 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-answers | Database | 48 | 0 | 37 | 37 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-answers | Web | 48 | 0 | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-answers | Read | 48 | 26 | 44 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-reverse | Database then web | 96 | 7 | 38 | 35 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 |
+| direct | paired-reverse | Database | 48 | 0 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-reverse | Web | 48 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-reverse | Read | 48 | 26 | 12 | 5 | 19 | 0 | 0 | 0 | 14 | 0 | 5 | 0 |
+| direct | paired-low | Database then web | 96 | 7 | 81 | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-low | Database | 48 | 0 | 31 | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-low | Web | 48 | 0 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | paired-low | Read | 48 | 26 | 43 | 18 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | paired-high | intact | All searches | All | 114 | 15 | 23 | 0 | 1 | 2.38419e-07 |
+| direct | paired-high | intact | All searches | Teacher | 22 | 3 | 11 | 2 | 11 | 0.00634766 |
+| direct | paired-high | intact | All readings | All | 10 | 3 | 10 | 3 | 11 | 0.0922852 |
+| direct | paired-high | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | paired-high | slope-path | All searches | All | 121 | 0 | 24 | 0 | 0 | 1.19209e-07 |
+| direct | paired-high | slope-path | All searches | Teacher | 25 | 0 | 15 | 0 | 9 | 6.10352e-05 |
+| direct | paired-high | slope-path | All readings | All | 18 | 1 | 17 | 1 | 6 | 0.000137329 |
+| direct | paired-high | slope-path | All readings | Teacher | 8 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | paired-high | half-high | All searches | All | 80 | 14 | 18 | 1 | 5 | 1.52588e-05 |
+| direct | paired-high | half-high | All searches | Teacher | 3 | 4 | 1 | 3 | 20 | 1 |
+| direct | paired-high | half-high | All readings | All | 6 | 1 | 6 | 1 | 17 | 0.125 |
+| direct | paired-high | half-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | paired-high | during | All searches | All | 46 | 23 | 15 | 4 | 5 | 0.0188065 |
+| direct | paired-high | during | All searches | Teacher | 3 | 11 | 1 | 7 | 16 | 0.0625 |
+| direct | paired-high | during | All readings | All | 6 | 0 | 6 | 0 | 18 | 0.03125 |
+| direct | paired-high | during | All readings | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | paired-high | paired-answers | All searches | All | 14 | 15 | 6 | 6 | 12 | 1 |
+| direct | paired-high | paired-answers | All searches | Teacher | 3 | 5 | 0 | 2 | 22 | 0.5 |
+| direct | paired-high | paired-answers | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | paired-high | paired-answers | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | paired-high | paired-reverse | All searches | All | 89 | 5 | 24 | 0 | 0 | 1.19209e-07 |
+| direct | paired-high | paired-reverse | All searches | Teacher | 21 | 1 | 15 | 1 | 8 | 0.000366211 |
+| direct | paired-high | paired-reverse | All readings | All | 31 | 0 | 20 | 0 | 4 | 1.90735e-06 |
+| direct | paired-high | paired-reverse | All readings | Teacher | 24 | 0 | 19 | 0 | 5 | 3.8147e-06 |
+| direct | paired-high | paired-low | All searches | All | 5 | 10 | 2 | 7 | 15 | 0.179688 |
+| direct | paired-high | paired-low | All searches | Teacher | 0 | 3 | 0 | 3 | 21 | 0.25 |
+| direct | paired-high | paired-low | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | paired-high | paired-low | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | paired-answers | intact | All searches | All | 117 | 17 | 23 | 0 | 1 | 2.38419e-07 |
+| direct | paired-answers | intact | All searches | Teacher | 24 | 3 | 12 | 2 | 10 | 0.0032959 |
+| direct | paired-answers | intact | All readings | All | 10 | 2 | 10 | 2 | 12 | 0.0385742 |
+| direct | paired-answers | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | paired-answers | slope-path | All searches | All | 122 | 0 | 24 | 0 | 0 | 1.19209e-07 |
+| direct | paired-answers | slope-path | All searches | Teacher | 27 | 0 | 16 | 0 | 8 | 3.05176e-05 |
+| direct | paired-answers | slope-path | All readings | All | 18 | 0 | 17 | 0 | 7 | 1.52588e-05 |
+| direct | paired-answers | slope-path | All readings | Teacher | 8 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | paired-answers | half-high | All searches | All | 76 | 9 | 18 | 1 | 5 | 1.52588e-05 |
+| direct | paired-answers | half-high | All searches | Teacher | 4 | 3 | 2 | 2 | 20 | 1 |
+| direct | paired-answers | half-high | All readings | All | 6 | 0 | 6 | 0 | 18 | 0.03125 |
+| direct | paired-answers | half-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | paired-answers | during | All searches | All | 48 | 24 | 16 | 5 | 3 | 0.0128536 |
+| direct | paired-answers | during | All searches | Teacher | 3 | 9 | 1 | 6 | 17 | 0.109375 |
+| direct | paired-answers | during | All readings | All | 7 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | paired-answers | during | All readings | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | paired-answers | paired-high | All searches | All | 15 | 14 | 6 | 6 | 12 | 1 |
+| direct | paired-answers | paired-high | All searches | Teacher | 5 | 3 | 2 | 0 | 22 | 0.5 |
+| direct | paired-answers | paired-high | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | paired-answers | paired-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | paired-answers | paired-reverse | All searches | All | 92 | 7 | 24 | 0 | 0 | 1.19209e-07 |
+| direct | paired-answers | paired-reverse | All searches | Teacher | 23 | 1 | 16 | 1 | 7 | 0.000183105 |
+| direct | paired-answers | paired-reverse | All readings | All | 32 | 0 | 21 | 0 | 3 | 9.53674e-07 |
+| direct | paired-answers | paired-reverse | All readings | Teacher | 24 | 0 | 19 | 0 | 5 | 3.8147e-06 |
+| direct | paired-answers | paired-low | All searches | All | 14 | 18 | 7 | 9 | 8 | 0.59613 |
+| direct | paired-answers | paired-low | All searches | Teacher | 3 | 4 | 1 | 2 | 21 | 1 |
+| direct | paired-answers | paired-low | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | paired-answers | paired-low | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | paired-reverse | intact | All searches | All | 42 | 27 | 15 | 6 | 3 | 0.106059 |
+| direct | paired-reverse | intact | All searches | Teacher | 7 | 8 | 5 | 5 | 14 | 1 |
+| direct | paired-reverse | intact | All readings | All | 6 | 30 | 1 | 17 | 6 | 8.39233e-05 |
+| direct | paired-reverse | intact | All readings | Teacher | 0 | 22 | 0 | 19 | 5 | 3.8147e-06 |
+| direct | paired-reverse | slope-path | All searches | All | 41 | 4 | 19 | 2 | 3 | 3.05176e-05 |
+| direct | paired-reverse | slope-path | All searches | Teacher | 7 | 2 | 5 | 2 | 17 | 0.28125 |
+| direct | paired-reverse | slope-path | All readings | All | 5 | 19 | 0 | 11 | 13 | 0.000976562 |
+| direct | paired-reverse | slope-path | All readings | Teacher | 0 | 16 | 0 | 13 | 11 | 0.000244141 |
+| direct | paired-reverse | half-high | All searches | All | 30 | 48 | 2 | 10 | 12 | 0.0361328 |
+| direct | paired-reverse | half-high | All searches | Teacher | 1 | 22 | 1 | 14 | 9 | 0.000610352 |
+| direct | paired-reverse | half-high | All readings | All | 6 | 32 | 1 | 16 | 7 | 0.000106812 |
+| direct | paired-reverse | half-high | All readings | Teacher | 0 | 24 | 0 | 19 | 5 | 3.8147e-06 |
+| direct | paired-reverse | during | All searches | All | 17 | 78 | 2 | 22 | 0 | 4.17233e-06 |
+| direct | paired-reverse | during | All searches | Teacher | 1 | 29 | 0 | 17 | 7 | 1.52588e-05 |
+| direct | paired-reverse | during | All readings | All | 3 | 28 | 0 | 16 | 8 | 3.05176e-05 |
+| direct | paired-reverse | during | All readings | Teacher | 0 | 21 | 0 | 17 | 7 | 1.52588e-05 |
+| direct | paired-reverse | paired-high | All searches | All | 5 | 89 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | paired-reverse | paired-high | All searches | Teacher | 1 | 21 | 1 | 15 | 8 | 0.000366211 |
+| direct | paired-reverse | paired-high | All readings | All | 0 | 31 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | paired-reverse | paired-high | All readings | Teacher | 0 | 24 | 0 | 19 | 5 | 3.8147e-06 |
+| direct | paired-reverse | paired-answers | All searches | All | 7 | 92 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | paired-reverse | paired-answers | All searches | Teacher | 1 | 23 | 1 | 16 | 7 | 0.000183105 |
+| direct | paired-reverse | paired-answers | All readings | All | 0 | 32 | 0 | 21 | 3 | 9.53674e-07 |
+| direct | paired-reverse | paired-answers | All readings | Teacher | 0 | 24 | 0 | 19 | 5 | 3.8147e-06 |
+| direct | paired-reverse | paired-low | All searches | All | 3 | 92 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | paired-reverse | paired-low | All searches | Teacher | 1 | 24 | 1 | 16 | 7 | 0.000183105 |
+| direct | paired-reverse | paired-low | All readings | All | 0 | 31 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | paired-reverse | paired-low | All readings | Teacher | 0 | 24 | 0 | 19 | 5 | 3.8147e-06 |
+| direct | paired-low | intact | All searches | All | 119 | 15 | 23 | 1 | 0 | 2.38419e-07 |
+| direct | paired-low | intact | All searches | Teacher | 25 | 3 | 12 | 2 | 10 | 0.00402832 |
+| direct | paired-low | intact | All readings | All | 10 | 3 | 10 | 3 | 11 | 0.0922852 |
+| direct | paired-low | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | paired-low | slope-path | All searches | All | 126 | 0 | 24 | 0 | 0 | 1.19209e-07 |
+| direct | paired-low | slope-path | All searches | Teacher | 28 | 0 | 16 | 0 | 8 | 3.05176e-05 |
+| direct | paired-low | slope-path | All readings | All | 18 | 1 | 17 | 1 | 6 | 0.000137329 |
+| direct | paired-low | slope-path | All readings | Teacher | 8 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | paired-low | half-high | All searches | All | 87 | 16 | 18 | 2 | 4 | 1.71661e-05 |
+| direct | paired-low | half-high | All searches | Teacher | 5 | 3 | 4 | 3 | 17 | 0.765625 |
+| direct | paired-low | half-high | All readings | All | 6 | 1 | 6 | 1 | 17 | 0.125 |
+| direct | paired-low | half-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | paired-low | during | All searches | All | 52 | 24 | 16 | 3 | 5 | 0.00839996 |
+| direct | paired-low | during | All searches | Teacher | 3 | 8 | 2 | 6 | 16 | 0.234375 |
+| direct | paired-low | during | All readings | All | 6 | 0 | 6 | 0 | 18 | 0.03125 |
+| direct | paired-low | during | All readings | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | paired-low | paired-high | All searches | All | 10 | 5 | 7 | 2 | 15 | 0.179688 |
+| direct | paired-low | paired-high | All searches | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | paired-low | paired-high | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | paired-low | paired-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | paired-low | paired-answers | All searches | All | 18 | 14 | 9 | 7 | 8 | 0.59613 |
+| direct | paired-low | paired-answers | All searches | Teacher | 4 | 3 | 2 | 1 | 21 | 1 |
+| direct | paired-low | paired-answers | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | paired-low | paired-answers | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | paired-low | paired-reverse | All searches | All | 92 | 3 | 23 | 0 | 1 | 2.38419e-07 |
+| direct | paired-low | paired-reverse | All searches | Teacher | 24 | 1 | 16 | 1 | 7 | 0.000183105 |
+| direct | paired-low | paired-reverse | All readings | All | 31 | 0 | 20 | 0 | 4 | 1.90735e-06 |
+| direct | paired-low | paired-reverse | All readings | Teacher | 24 | 0 | 19 | 0 | 5 | 3.8147e-06 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | paired-high | 19.79 | 3,460.58 |
+| direct | paired-answers | 19.69 | 3,460.58 |
+| direct | paired-reverse | 20.05 | 3,460.58 |
+| direct | paired-low | 19.86 | 3,460.58 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is slope-path. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | paired-high | facts | 144 | 11 | 140 | 129 | 0 | 99 | 0 | 60 | 57 | 3 |
+| direct | paired-high | web | 48 | 0 | 22 | 22 | 0 | 21 | 0 | 23 | 16 | 7 |
+| direct | paired-answers | facts | 144 | 11 | 139 | 128 | 0 | 102 | 0 | 60 | 60 | 0 |
+| direct | paired-answers | web | 48 | 0 | 20 | 20 | 0 | 19 | 0 | 23 | 16 | 7 |
+| direct | paired-reverse | facts | 144 | 11 | 120 | 109 | 0 | 37 | 0 | 60 | 39 | 21 |
+| direct | paired-reverse | web | 48 | 0 | 2 | 2 | 0 | 2 | 0 | 23 | 2 | 21 |
+| direct | paired-low | facts | 144 | 11 | 143 | 132 | 0 | 105 | 0 | 60 | 60 | 0 |
+| direct | paired-low | web | 48 | 0 | 22 | 22 | 0 | 21 | 0 | 23 | 16 | 7 |
+
+### Where did the change in the refitted adapter go?
+
+All four [subspace edits](ACTIVATIONS.md#did-the-refit-change-what-the-adapter-reads-or-what-it-writes) use 2,785,542,144 parameters and 1,621,321,088 bytes. Input keeps the original input space. Output keeps the original output space. Both keeps the two spaces. Flip reflects the new input component. Each adapter reproduced its first-token interventions after export and rollback passed.
+
+The first four numbers in each row partition the squared distance of High from Path before rounding, as percentages. The remaining columns measure each export's distance from Path as a percentage of the original change, using ordinary Frobenius distance after rounding. Means weight the layers equally.
+
+| Layer | Old spaces | New input only | New output only | Both new | Input | Output | Both | Flip |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 1.939 | 30.511 | 59.170 | 8.380 | 78.172 | 56.964 | 13.922 | 100.000 |
+| 2 | 1.022 | 31.754 | 59.349 | 7.875 | 77.698 | 57.251 | 10.107 | 100.000 |
+| 3 | 2.438 | 31.367 | 57.572 | 8.623 | 77.466 | 58.142 | 15.613 | 100.000 |
+| 5 | 4.276 | 30.156 | 58.630 | 6.938 | 79.313 | 58.679 | 20.679 | 100.000 |
+| 7 | 5.987 | 29.518 | 58.563 | 5.931 | 80.343 | 59.587 | 24.468 | 99.999 |
+| 8 | 4.604 | 33.556 | 55.905 | 5.935 | 77.787 | 61.774 | 21.456 | 100.000 |
+| 10 | 3.246 | 33.898 | 56.817 | 6.039 | 77.501 | 60.946 | 18.017 | 100.000 |
+| 12 | 2.743 | 35.440 | 56.573 | 5.244 | 77.017 | 61.792 | 16.561 | 100.000 |
+| 13 | 3.781 | 33.837 | 57.034 | 5.348 | 77.984 | 61.333 | 19.445 | 100.000 |
+| 15 | 2.127 | 35.313 | 56.269 | 6.292 | 76.417 | 61.188 | 14.585 | 100.000 |
+| 17 | 4.571 | 36.345 | 52.741 | 6.343 | 75.705 | 63.966 | 21.382 | 100.000 |
+| 18 | 0.436 | 31.208 | 61.569 | 6.786 | 78.743 | 56.253 | 6.601 | 100.000 |
+| 20 | 1.410 | 43.249 | 48.352 | 6.989 | 70.543 | 66.827 | 11.874 | 100.000 |
+| 22 | 7.277 | 39.295 | 46.435 | 6.993 | 73.289 | 68.244 | 26.977 | 99.999 |
+| 23 | 6.103 | 40.823 | 45.331 | 7.742 | 71.718 | 68.503 | 24.706 | 100.000 |
+| 25 | 13.629 | 44.707 | 37.336 | 4.327 | 71.389 | 76.378 | 36.916 | 100.000 |
+| Mean | 4.099 | 35.061 | 54.228 | 6.612 | 76.318 | 62.364 | 18.957 | 100.000 |
+
+Each row covers 12 pairs. Ask and verdict count the required first tokens on incomplete and complete displays. Both requires the two successes on the same pair. Early means a premature yes or no. Extra means a tool call on complete evidence. Margins compare the required tool with the same supported verdict token under both conditions. Contrast is missing minus complete. Reworded uses the same keys as Check.
+
+Earlier and Last switch from Input to High only on earlier positions or on the last prompt token. Exchange substitutes the other prompt's change there. These three are diagnostic interventions. The file comparisons below use independent generation.
+
+| Split | Tool needed | Edit | Ask | Verdict | Both | Early | Extra | Missing | Complete | Contrast |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| selection | database | slope-path | 12 | 6 | 6 | 0 | 3 | +0.9896 | -0.3802 | +1.3698 |
+| selection | database | paired-high | 12 | 12 | 12 | 0 | 0 | +10.0469 | -2.0938 | +12.1406 |
+| selection | database | span-input | 12 | 12 | 12 | 0 | 0 | +3.4323 | -1.5417 | +4.9740 |
+| selection | database | span-output | 12 | 6 | 6 | 0 | 6 | +5.6823 | +0.1146 | +5.5677 |
+| selection | database | span-both | 12 | 6 | 6 | 0 | 3 | +1.2240 | -0.3021 | +1.5260 |
+| selection | database | span-flip | 0 | 8 | 0 | 12 | 0 | -1.1458 | -1.4792 | +0.3333 |
+| selection | database | earlier | 12 | 12 | 12 | 0 | 0 | +7.1979 | -2.5990 | +9.7969 |
+| selection | database | last | 12 | 12 | 12 | 0 | 0 | +6.3802 | -1.3906 | +7.7708 |
+| selection | database | exchange | 12 | 12 | 12 | 0 | 0 | +5.9219 | -1.2760 | +7.1979 |
+| selection | archive | slope-path | 0 | 6 | 0 | 3 | 3 | -1.7396 | -3.6146 | +1.8750 |
+| selection | archive | paired-high | 0 | 12 | 0 | 0 | 0 | +0.7135 | -9.0833 | +9.7969 |
+| selection | archive | span-input | 0 | 12 | 0 | 5 | 0 | -0.7240 | -4.9375 | +4.2135 |
+| selection | archive | span-output | 0 | 6 | 0 | 0 | 6 | +0.0260 | -5.2812 | +5.3073 |
+| selection | archive | span-both | 0 | 6 | 0 | 3 | 3 | -1.6719 | -3.7917 | +2.1198 |
+| selection | archive | span-flip | 0 | 8 | 0 | 12 | 0 | -2.5417 | -2.6042 | +0.0625 |
+| selection | archive | earlier | 0 | 12 | 0 | 1 | 0 | +0.2812 | -7.3490 | +7.6302 |
+| selection | archive | last | 0 | 12 | 0 | 0 | 0 | -0.4635 | -6.9948 | +6.5312 |
+| selection | archive | exchange | 0 | 12 | 0 | 2 | 0 | -0.6406 | -6.8854 | +6.2448 |
+| check | database | slope-path | 11 | 8 | 7 | 1 | 2 | +1.1250 | -0.3542 | +1.4792 |
+| check | database | paired-high | 12 | 12 | 12 | 0 | 0 | +10.3099 | -1.6979 | +12.0078 |
+| check | database | span-input | 12 | 11 | 11 | 0 | 1 | +3.8281 | -1.5052 | +5.3333 |
+| check | database | span-output | 12 | 2 | 2 | 0 | 10 | +6.1198 | +0.4115 | +5.7083 |
+| check | database | span-both | 12 | 8 | 8 | 0 | 2 | +1.3698 | -0.2917 | +1.6615 |
+| check | database | span-flip | 0 | 8 | 0 | 12 | 0 | -1.0469 | -1.3906 | +0.3438 |
+| check | database | earlier | 12 | 12 | 12 | 0 | 0 | +7.7031 | -2.2812 | +9.9844 |
+| check | database | last | 12 | 11 | 11 | 0 | 1 | +6.7552 | -1.2552 | +8.0104 |
+| check | database | exchange | 12 | 11 | 11 | 0 | 1 | +6.2917 | -1.1562 | +7.4479 |
+| check | archive | slope-path | 0 | 8 | 0 | 2 | 2 | -1.4375 | -3.4219 | +1.9844 |
+| check | archive | paired-high | 0 | 12 | 0 | 0 | 0 | +1.6250 | -8.8906 | +10.5156 |
+| check | archive | span-input | 0 | 11 | 0 | 3 | 1 | -0.3802 | -5.0156 | +4.6354 |
+| check | archive | span-output | 0 | 2 | 0 | 0 | 10 | +0.6094 | -4.6667 | +5.2760 |
+| check | archive | span-both | 0 | 8 | 0 | 2 | 2 | -1.3542 | -3.5677 | +2.2135 |
+| check | archive | span-flip | 0 | 8 | 0 | 12 | 0 | -2.0469 | -2.3646 | +0.3177 |
+| check | archive | earlier | 0 | 12 | 0 | 1 | 0 | +0.8854 | -7.2396 | +8.1250 |
+| check | archive | last | 0 | 11 | 0 | 1 | 1 | +0.1458 | -6.9635 | +7.1094 |
+| check | archive | exchange | 0 | 11 | 0 | 2 | 1 | -0.0781 | -6.8594 | +6.7812 |
+| reworded | database | slope-path | 11 | 7 | 7 | 1 | 3 | +0.7969 | -0.2448 | +1.0417 |
+| reworded | database | paired-high | 12 | 12 | 12 | 0 | 0 | +5.4062 | -1.7292 | +7.1354 |
+| reworded | database | span-input | 10 | 11 | 9 | 2 | 0 | +1.4115 | -1.5000 | +2.9115 |
+| reworded | database | span-output | 12 | 3 | 3 | 0 | 9 | +4.4531 | +0.7656 | +3.6875 |
+| reworded | database | span-both | 12 | 6 | 6 | 0 | 4 | +0.9792 | -0.1510 | +1.1302 |
+| reworded | database | span-flip | 0 | 8 | 0 | 12 | 0 | -1.1823 | -1.3073 | +0.1250 |
+| reworded | database | earlier | 11 | 11 | 10 | 1 | 0 | +3.2448 | -2.1979 | +5.4427 |
+| reworded | database | last | 11 | 11 | 10 | 1 | 0 | +3.1198 | -1.2188 | +4.3385 |
+| reworded | database | exchange | 11 | 11 | 10 | 1 | 0 | +2.9219 | -1.1354 | +4.0573 |
+| reworded | archive | slope-path | 0 | 7 | 0 | 3 | 3 | -1.4896 | -3.1354 | +1.6458 |
+| reworded | archive | paired-high | 0 | 12 | 0 | 0 | 0 | +1.1719 | -7.0104 | +8.1823 |
+| reworded | archive | span-input | 0 | 11 | 0 | 4 | 0 | -0.6458 | -4.1354 | +3.4896 |
+| reworded | archive | span-output | 0 | 3 | 0 | 0 | 9 | +0.3698 | -3.3698 | +3.7396 |
+| reworded | archive | span-both | 0 | 6 | 0 | 2 | 4 | -1.4583 | -3.1979 | +1.7396 |
+| reworded | archive | span-flip | 0 | 8 | 0 | 12 | 0 | -1.9479 | -2.2917 | +0.3437 |
+| reworded | archive | earlier | 0 | 11 | 0 | 2 | 0 | +0.5677 | -5.3750 | +5.9427 |
+| reworded | archive | last | 0 | 11 | 0 | 2 | 0 | -0.2135 | -5.6979 | +5.4844 |
+| reworded | archive | exchange | 0 | 11 | 0 | 2 | 0 | -0.4479 | -5.5260 | +5.0781 |
+
+### Which adapter subspaces preserved independent decisions?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | span-input | intact | All searches | 192 | 29 | 57 | 49 | 21 | 47 | 21 | 26 | 14 | 3 |
+| direct | span-input | intact | All readings | 48 | 36 | 38 | 8 | 6 | 33 | 24 | 9 | 2 | 6 |
+| direct | span-input | paired-high | All searches | 192 | 128 | 57 | 4 | 75 | 47 | 21 | 26 | 0 | 8 |
+| direct | span-input | paired-high | All readings | 48 | 43 | 38 | 1 | 6 | 33 | 24 | 9 | 0 | 6 |
+| direct | span-input | slope-path | All searches | 192 | 7 | 57 | 50 | 0 | 47 | 21 | 26 | 17 | 0 |
+| direct | span-input | slope-path | All readings | 48 | 26 | 38 | 12 | 0 | 33 | 24 | 9 | 2 | 0 |
+| direct | span-input | paired-answers | All searches | 192 | 129 | 57 | 1 | 73 | 47 | 21 | 26 | 0 | 10 |
+| direct | span-input | paired-answers | All readings | 48 | 44 | 38 | 0 | 6 | 33 | 24 | 9 | 0 | 6 |
+| direct | span-input | half-high | All searches | 192 | 62 | 57 | 22 | 27 | 47 | 21 | 26 | 0 | 9 |
+| direct | span-input | half-high | All readings | 48 | 38 | 38 | 6 | 6 | 33 | 24 | 9 | 0 | 6 |
+| direct | span-input | during | All searches | 192 | 105 | 57 | 21 | 69 | 47 | 21 | 26 | 3 | 19 |
+| direct | span-input | during | All readings | 48 | 37 | 38 | 5 | 4 | 33 | 24 | 9 | 1 | 4 |
+| direct | span-input | span-output | All searches | 192 | 74 | 57 | 20 | 37 | 47 | 21 | 26 | 12 | 5 |
+| direct | span-input | span-output | All readings | 48 | 27 | 38 | 11 | 0 | 33 | 24 | 9 | 6 | 0 |
+| direct | span-input | span-both | All searches | 192 | 9 | 57 | 48 | 0 | 47 | 21 | 26 | 17 | 0 |
+| direct | span-input | span-both | All readings | 48 | 27 | 38 | 11 | 0 | 33 | 24 | 9 | 2 | 0 |
+| direct | span-input | span-flip | All searches | 192 | 0 | 57 | 57 | 0 | 47 | 21 | 26 | 21 | 0 |
+| direct | span-input | span-flip | All readings | 48 | 29 | 38 | 17 | 8 | 33 | 24 | 9 | 5 | 8 |
+| direct | span-output | intact | All searches | 192 | 29 | 74 | 72 | 27 | 47 | 14 | 33 | 12 | 8 |
+| direct | span-output | intact | All readings | 48 | 36 | 27 | 6 | 15 | 33 | 18 | 15 | 0 | 10 |
+| direct | span-output | paired-high | All searches | 192 | 128 | 74 | 3 | 57 | 47 | 14 | 33 | 1 | 16 |
+| direct | span-output | paired-high | All readings | 48 | 43 | 27 | 0 | 16 | 33 | 18 | 15 | 0 | 12 |
+| direct | span-output | slope-path | All searches | 192 | 7 | 74 | 69 | 2 | 47 | 14 | 33 | 12 | 2 |
+| direct | span-output | slope-path | All readings | 48 | 26 | 27 | 7 | 6 | 33 | 18 | 15 | 0 | 4 |
+| direct | span-output | paired-answers | All searches | 192 | 129 | 74 | 4 | 59 | 47 | 14 | 33 | 0 | 17 |
+| direct | span-output | paired-answers | All readings | 48 | 44 | 27 | 0 | 17 | 33 | 18 | 15 | 0 | 12 |
+| direct | span-output | half-high | All searches | 192 | 62 | 74 | 51 | 39 | 47 | 14 | 33 | 3 | 19 |
+| direct | span-output | half-high | All readings | 48 | 38 | 27 | 6 | 17 | 33 | 18 | 15 | 0 | 12 |
+| direct | span-output | during | All searches | 192 | 105 | 74 | 33 | 64 | 47 | 14 | 33 | 1 | 24 |
+| direct | span-output | during | All readings | 48 | 37 | 27 | 3 | 13 | 33 | 18 | 15 | 0 | 9 |
+| direct | span-output | span-input | All searches | 192 | 57 | 74 | 37 | 20 | 47 | 14 | 33 | 5 | 12 |
+| direct | span-output | span-input | All readings | 48 | 38 | 27 | 0 | 11 | 33 | 18 | 15 | 0 | 6 |
+| direct | span-output | span-both | All searches | 192 | 9 | 74 | 68 | 3 | 47 | 14 | 33 | 12 | 2 |
+| direct | span-output | span-both | All readings | 48 | 27 | 27 | 7 | 7 | 33 | 18 | 15 | 0 | 4 |
+| direct | span-output | span-flip | All searches | 192 | 0 | 74 | 74 | 0 | 47 | 14 | 33 | 14 | 0 |
+| direct | span-output | span-flip | All readings | 48 | 29 | 27 | 11 | 13 | 33 | 18 | 15 | 3 | 12 |
+| direct | span-both | intact | All searches | 192 | 29 | 9 | 9 | 29 | 47 | 4 | 43 | 4 | 10 |
+| direct | span-both | intact | All readings | 48 | 36 | 27 | 3 | 12 | 33 | 22 | 11 | 2 | 8 |
+| direct | span-both | paired-high | All searches | 192 | 128 | 9 | 1 | 120 | 47 | 4 | 43 | 0 | 25 |
+| direct | span-both | paired-high | All readings | 48 | 43 | 27 | 1 | 17 | 33 | 22 | 11 | 0 | 8 |
+| direct | span-both | slope-path | All searches | 192 | 7 | 9 | 2 | 0 | 47 | 4 | 43 | 0 | 0 |
+| direct | span-both | slope-path | All readings | 48 | 26 | 27 | 1 | 0 | 33 | 22 | 11 | 0 | 0 |
+| direct | span-both | paired-answers | All searches | 192 | 129 | 9 | 0 | 120 | 47 | 4 | 43 | 0 | 27 |
+| direct | span-both | paired-answers | All readings | 48 | 44 | 27 | 0 | 17 | 33 | 22 | 11 | 0 | 8 |
+| direct | span-both | half-high | All searches | 192 | 62 | 9 | 1 | 54 | 47 | 4 | 43 | 0 | 26 |
+| direct | span-both | half-high | All readings | 48 | 38 | 27 | 1 | 12 | 33 | 22 | 11 | 0 | 8 |
+| direct | span-both | during | All searches | 192 | 105 | 9 | 2 | 98 | 47 | 4 | 43 | 2 | 35 |
+| direct | span-both | during | All readings | 48 | 37 | 27 | 2 | 12 | 33 | 22 | 11 | 1 | 6 |
+| direct | span-both | span-input | All searches | 192 | 57 | 9 | 0 | 48 | 47 | 4 | 43 | 0 | 17 |
+| direct | span-both | span-input | All readings | 48 | 38 | 27 | 0 | 11 | 33 | 22 | 11 | 0 | 2 |
+| direct | span-both | span-output | All searches | 192 | 74 | 9 | 3 | 68 | 47 | 4 | 43 | 2 | 12 |
+| direct | span-both | span-output | All readings | 48 | 27 | 27 | 7 | 7 | 33 | 22 | 11 | 4 | 0 |
+| direct | span-both | span-flip | All searches | 192 | 0 | 9 | 9 | 0 | 47 | 4 | 43 | 4 | 0 |
+| direct | span-both | span-flip | All readings | 48 | 29 | 27 | 7 | 9 | 33 | 22 | 11 | 4 | 9 |
+| direct | span-flip | intact | All searches | 192 | 29 | 0 | 0 | 29 | 47 | 0 | 47 | 0 | 10 |
+| direct | span-flip | intact | All readings | 48 | 36 | 29 | 3 | 10 | 33 | 27 | 6 | 3 | 4 |
+| direct | span-flip | paired-high | All searches | 192 | 128 | 0 | 0 | 128 | 47 | 0 | 47 | 0 | 29 |
+| direct | span-flip | paired-high | All readings | 48 | 43 | 29 | 2 | 16 | 33 | 27 | 6 | 2 | 5 |
+| direct | span-flip | slope-path | All searches | 192 | 7 | 0 | 0 | 7 | 47 | 0 | 47 | 0 | 4 |
+| direct | span-flip | slope-path | All readings | 48 | 26 | 29 | 9 | 6 | 33 | 27 | 6 | 9 | 4 |
+| direct | span-flip | paired-answers | All searches | 192 | 129 | 0 | 0 | 129 | 47 | 0 | 47 | 0 | 31 |
+| direct | span-flip | paired-answers | All readings | 48 | 44 | 29 | 2 | 17 | 33 | 27 | 6 | 2 | 5 |
+| direct | span-flip | half-high | All searches | 192 | 62 | 0 | 0 | 62 | 47 | 0 | 47 | 0 | 30 |
+| direct | span-flip | half-high | All readings | 48 | 38 | 29 | 2 | 11 | 33 | 27 | 6 | 2 | 5 |
+| direct | span-flip | during | All searches | 192 | 105 | 0 | 0 | 105 | 47 | 0 | 47 | 0 | 37 |
+| direct | span-flip | during | All readings | 48 | 37 | 29 | 5 | 13 | 33 | 27 | 6 | 5 | 5 |
+| direct | span-flip | span-input | All searches | 192 | 57 | 0 | 0 | 57 | 47 | 0 | 47 | 0 | 21 |
+| direct | span-flip | span-input | All readings | 48 | 38 | 29 | 8 | 17 | 33 | 27 | 6 | 8 | 5 |
+| direct | span-flip | span-output | All searches | 192 | 74 | 0 | 0 | 74 | 47 | 0 | 47 | 0 | 14 |
+| direct | span-flip | span-output | All readings | 48 | 27 | 29 | 13 | 11 | 33 | 27 | 6 | 12 | 3 |
+| direct | span-flip | span-both | All searches | 192 | 9 | 0 | 0 | 9 | 47 | 0 | 47 | 0 | 4 |
+| direct | span-flip | span-both | All readings | 48 | 27 | 29 | 9 | 7 | 33 | 27 | 6 | 9 | 4 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | span-input | Database then web | 96 | 0 | 29 | 29 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-input | Database | 48 | 0 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-input | Web | 48 | 29 | 14 | 6 | 21 | 11 | 8 | 0 | 0 | 0 | 2 | 0 |
+| direct | span-input | Read | 48 | 36 | 38 | 8 | 6 | 0 | 0 | 0 | 0 | 0 | 6 | 0 |
+| direct | span-output | Database then web | 96 | 0 | 48 | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-output | Database | 48 | 0 | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-output | Web | 48 | 29 | 2 | 0 | 27 | 18 | 9 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-output | Read | 48 | 36 | 27 | 6 | 15 | 0 | 0 | 0 | 8 | 2 | 5 | 0 |
+| direct | span-both | Database then web | 96 | 0 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-both | Database | 48 | 0 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-both | Web | 48 | 29 | 0 | 0 | 29 | 2 | 27 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-both | Read | 48 | 36 | 27 | 3 | 12 | 0 | 0 | 0 | 1 | 3 | 8 | 0 |
+| direct | span-flip | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-flip | Database | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-flip | Web | 48 | 29 | 0 | 0 | 29 | 0 | 29 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-flip | Read | 48 | 36 | 29 | 3 | 10 | 0 | 0 | 0 | 0 | 0 | 10 | 0 |
+
+The table below counts individual tool decisions against paired-high. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | paired-high | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | span-input | Database then web | 96 | 73 | 29 | 0 | 44 | 0 | 34 | 2 | 0 | 0 | 8 | 0 |
+| direct | span-input | Database | 48 | 34 | 14 | 4 | 24 | 0 | 22 | 0 | 1 | 0 | 1 | 0 |
+| direct | span-input | Web | 48 | 21 | 14 | 0 | 7 | 5 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | span-input | Read | 48 | 43 | 38 | 1 | 6 | 0 | 0 | 0 | 0 | 0 | 6 | 0 |
+| direct | span-output | Database then web | 96 | 73 | 48 | 2 | 27 | 0 | 8 | 1 | 0 | 0 | 17 | 1 |
+| direct | span-output | Database | 48 | 34 | 24 | 1 | 11 | 0 | 5 | 0 | 3 | 0 | 3 | 0 |
+| direct | span-output | Web | 48 | 21 | 2 | 0 | 19 | 10 | 9 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-output | Read | 48 | 43 | 27 | 0 | 16 | 0 | 0 | 0 | 9 | 3 | 4 | 0 |
+| direct | span-both | Database then web | 96 | 73 | 7 | 0 | 66 | 0 | 64 | 0 | 0 | 0 | 2 | 0 |
+| direct | span-both | Database | 48 | 34 | 2 | 1 | 33 | 0 | 33 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-both | Web | 48 | 21 | 0 | 0 | 21 | 0 | 21 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-both | Read | 48 | 43 | 27 | 1 | 17 | 0 | 0 | 0 | 1 | 3 | 13 | 0 |
+| direct | span-flip | Database then web | 96 | 73 | 0 | 0 | 73 | 0 | 73 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-flip | Database | 48 | 34 | 0 | 0 | 34 | 0 | 34 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-flip | Web | 48 | 21 | 0 | 0 | 21 | 0 | 21 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-flip | Read | 48 | 43 | 29 | 2 | 16 | 0 | 0 | 0 | 0 | 2 | 14 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | span-input | intact | All searches | All | 49 | 21 | 15 | 5 | 4 | 0.00990105 |
+| direct | span-input | intact | All searches | Teacher | 14 | 3 | 9 | 2 | 13 | 0.0322266 |
+| direct | span-input | intact | All readings | All | 8 | 6 | 7 | 5 | 12 | 0.774414 |
+| direct | span-input | intact | All readings | Teacher | 2 | 6 | 1 | 5 | 18 | 0.21875 |
+| direct | span-input | paired-high | All searches | All | 4 | 75 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | span-input | paired-high | All searches | Teacher | 0 | 8 | 0 | 6 | 18 | 0.03125 |
+| direct | span-input | paired-high | All readings | All | 1 | 6 | 1 | 6 | 17 | 0.125 |
+| direct | span-input | paired-high | All readings | Teacher | 0 | 6 | 0 | 6 | 18 | 0.03125 |
+| direct | span-input | slope-path | All searches | All | 50 | 0 | 19 | 0 | 5 | 3.8147e-06 |
+| direct | span-input | slope-path | All searches | Teacher | 17 | 0 | 12 | 0 | 12 | 0.000488281 |
+| direct | span-input | slope-path | All readings | All | 12 | 0 | 11 | 0 | 13 | 0.000976562 |
+| direct | span-input | slope-path | All readings | Teacher | 2 | 0 | 1 | 0 | 23 | 1 |
+| direct | span-input | paired-answers | All searches | All | 1 | 73 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | span-input | paired-answers | All searches | Teacher | 0 | 10 | 0 | 8 | 16 | 0.0078125 |
+| direct | span-input | paired-answers | All readings | All | 0 | 6 | 0 | 6 | 18 | 0.03125 |
+| direct | span-input | paired-answers | All readings | Teacher | 0 | 6 | 0 | 6 | 18 | 0.03125 |
+| direct | span-input | half-high | All searches | All | 22 | 27 | 6 | 8 | 10 | 0.592041 |
+| direct | span-input | half-high | All searches | Teacher | 0 | 9 | 0 | 7 | 17 | 0.015625 |
+| direct | span-input | half-high | All readings | All | 6 | 6 | 6 | 6 | 12 | 1 |
+| direct | span-input | half-high | All readings | Teacher | 0 | 6 | 0 | 6 | 18 | 0.03125 |
+| direct | span-input | during | All searches | All | 21 | 69 | 3 | 17 | 4 | 0.000125885 |
+| direct | span-input | during | All searches | Teacher | 3 | 19 | 1 | 10 | 13 | 0.00683594 |
+| direct | span-input | during | All readings | All | 5 | 4 | 5 | 4 | 15 | 1 |
+| direct | span-input | during | All readings | Teacher | 1 | 4 | 1 | 4 | 19 | 0.375 |
+| direct | span-input | span-output | All searches | All | 20 | 37 | 6 | 13 | 5 | 0.0624924 |
+| direct | span-input | span-output | All searches | Teacher | 12 | 5 | 7 | 3 | 14 | 0.236328 |
+| direct | span-input | span-output | All readings | All | 11 | 0 | 10 | 0 | 14 | 0.00195312 |
+| direct | span-input | span-output | All readings | Teacher | 6 | 0 | 5 | 0 | 19 | 0.0625 |
+| direct | span-input | span-both | All searches | All | 48 | 0 | 19 | 0 | 5 | 3.8147e-06 |
+| direct | span-input | span-both | All searches | Teacher | 17 | 0 | 12 | 0 | 12 | 0.000488281 |
+| direct | span-input | span-both | All readings | All | 11 | 0 | 10 | 0 | 14 | 0.00195312 |
+| direct | span-input | span-both | All readings | Teacher | 2 | 0 | 1 | 0 | 23 | 1 |
+| direct | span-input | span-flip | All searches | All | 57 | 0 | 20 | 0 | 4 | 1.90735e-06 |
+| direct | span-input | span-flip | All searches | Teacher | 21 | 0 | 14 | 0 | 10 | 0.00012207 |
+| direct | span-input | span-flip | All readings | All | 17 | 8 | 13 | 4 | 7 | 0.0490417 |
+| direct | span-input | span-flip | All readings | Teacher | 5 | 8 | 1 | 4 | 19 | 0.375 |
+| direct | span-output | intact | All searches | All | 72 | 27 | 18 | 2 | 4 | 0.000423431 |
+| direct | span-output | intact | All searches | Teacher | 12 | 8 | 8 | 5 | 11 | 0.61377 |
+| direct | span-output | intact | All readings | All | 6 | 15 | 6 | 14 | 4 | 0.0931396 |
+| direct | span-output | intact | All readings | Teacher | 0 | 10 | 0 | 9 | 15 | 0.00390625 |
+| direct | span-output | paired-high | All searches | All | 3 | 57 | 0 | 21 | 3 | 9.53674e-07 |
+| direct | span-output | paired-high | All searches | Teacher | 1 | 16 | 0 | 10 | 14 | 0.00195312 |
+| direct | span-output | paired-high | All readings | All | 0 | 16 | 0 | 13 | 11 | 0.000244141 |
+| direct | span-output | paired-high | All readings | Teacher | 0 | 12 | 0 | 10 | 14 | 0.00195312 |
+| direct | span-output | slope-path | All searches | All | 69 | 2 | 21 | 0 | 3 | 9.53674e-07 |
+| direct | span-output | slope-path | All searches | Teacher | 12 | 2 | 8 | 1 | 15 | 0.0273438 |
+| direct | span-output | slope-path | All readings | All | 7 | 6 | 7 | 6 | 11 | 1 |
+| direct | span-output | slope-path | All readings | Teacher | 0 | 4 | 0 | 4 | 20 | 0.125 |
+| direct | span-output | paired-answers | All searches | All | 4 | 59 | 1 | 22 | 1 | 1.90735e-06 |
+| direct | span-output | paired-answers | All searches | Teacher | 0 | 17 | 0 | 12 | 12 | 0.000488281 |
+| direct | span-output | paired-answers | All readings | All | 0 | 17 | 0 | 14 | 10 | 0.00012207 |
+| direct | span-output | paired-answers | All readings | Teacher | 0 | 12 | 0 | 10 | 14 | 0.00195312 |
+| direct | span-output | half-high | All searches | All | 51 | 39 | 11 | 8 | 5 | 0.273918 |
+| direct | span-output | half-high | All searches | Teacher | 3 | 19 | 1 | 11 | 12 | 0.0107422 |
+| direct | span-output | half-high | All readings | All | 6 | 17 | 6 | 14 | 4 | 0.060812 |
+| direct | span-output | half-high | All readings | Teacher | 0 | 12 | 0 | 10 | 14 | 0.00195312 |
+| direct | span-output | during | All searches | All | 33 | 64 | 4 | 14 | 6 | 0.0119705 |
+| direct | span-output | during | All searches | Teacher | 1 | 24 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | span-output | during | All readings | All | 3 | 13 | 3 | 11 | 10 | 0.0396729 |
+| direct | span-output | during | All readings | Teacher | 0 | 9 | 0 | 7 | 17 | 0.015625 |
+| direct | span-output | span-input | All searches | All | 37 | 20 | 13 | 6 | 5 | 0.0624924 |
+| direct | span-output | span-input | All searches | Teacher | 5 | 12 | 3 | 7 | 14 | 0.236328 |
+| direct | span-output | span-input | All readings | All | 0 | 11 | 0 | 10 | 14 | 0.00195312 |
+| direct | span-output | span-input | All readings | Teacher | 0 | 6 | 0 | 5 | 19 | 0.0625 |
+| direct | span-output | span-both | All searches | All | 68 | 3 | 21 | 0 | 3 | 9.53674e-07 |
+| direct | span-output | span-both | All searches | Teacher | 12 | 2 | 8 | 1 | 15 | 0.0273438 |
+| direct | span-output | span-both | All readings | All | 7 | 7 | 7 | 7 | 10 | 1 |
+| direct | span-output | span-both | All readings | Teacher | 0 | 4 | 0 | 4 | 20 | 0.125 |
+| direct | span-output | span-flip | All searches | All | 74 | 0 | 21 | 0 | 3 | 9.53674e-07 |
+| direct | span-output | span-flip | All searches | Teacher | 14 | 0 | 10 | 0 | 14 | 0.00195312 |
+| direct | span-output | span-flip | All readings | All | 11 | 13 | 8 | 9 | 7 | 0.825439 |
+| direct | span-output | span-flip | All readings | Teacher | 3 | 12 | 0 | 9 | 15 | 0.00390625 |
+| direct | span-both | intact | All searches | All | 9 | 29 | 2 | 8 | 14 | 0.0507812 |
+| direct | span-both | intact | All searches | Teacher | 4 | 10 | 2 | 6 | 16 | 0.335938 |
+| direct | span-both | intact | All readings | All | 3 | 12 | 2 | 10 | 12 | 0.0332031 |
+| direct | span-both | intact | All readings | Teacher | 2 | 8 | 1 | 6 | 17 | 0.109375 |
+| direct | span-both | paired-high | All searches | All | 1 | 120 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | span-both | paired-high | All searches | Teacher | 0 | 25 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | span-both | paired-high | All readings | All | 1 | 17 | 1 | 16 | 7 | 0.000259399 |
+| direct | span-both | paired-high | All readings | Teacher | 0 | 8 | 0 | 7 | 17 | 0.015625 |
+| direct | span-both | slope-path | All searches | All | 2 | 0 | 1 | 0 | 23 | 1 |
+| direct | span-both | slope-path | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-both | slope-path | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | span-both | slope-path | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-both | paired-answers | All searches | All | 0 | 120 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | span-both | paired-answers | All searches | Teacher | 0 | 27 | 0 | 16 | 8 | 3.05176e-05 |
+| direct | span-both | paired-answers | All readings | All | 0 | 17 | 0 | 16 | 8 | 3.05176e-05 |
+| direct | span-both | paired-answers | All readings | Teacher | 0 | 8 | 0 | 7 | 17 | 0.015625 |
+| direct | span-both | half-high | All searches | All | 1 | 54 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | span-both | half-high | All searches | Teacher | 0 | 26 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | span-both | half-high | All readings | All | 1 | 12 | 1 | 11 | 12 | 0.00585938 |
+| direct | span-both | half-high | All readings | Teacher | 0 | 8 | 0 | 7 | 17 | 0.015625 |
+| direct | span-both | during | All searches | All | 2 | 98 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | span-both | during | All searches | Teacher | 2 | 35 | 0 | 17 | 7 | 1.52588e-05 |
+| direct | span-both | during | All readings | All | 2 | 12 | 2 | 11 | 11 | 0.0195312 |
+| direct | span-both | during | All readings | Teacher | 1 | 6 | 1 | 5 | 18 | 0.1875 |
+| direct | span-both | span-input | All searches | All | 0 | 48 | 0 | 19 | 5 | 3.8147e-06 |
+| direct | span-both | span-input | All searches | Teacher | 0 | 17 | 0 | 12 | 12 | 0.000488281 |
+| direct | span-both | span-input | All readings | All | 0 | 11 | 0 | 10 | 14 | 0.00195312 |
+| direct | span-both | span-input | All readings | Teacher | 0 | 2 | 0 | 1 | 23 | 1 |
+| direct | span-both | span-output | All searches | All | 3 | 68 | 0 | 21 | 3 | 9.53674e-07 |
+| direct | span-both | span-output | All searches | Teacher | 2 | 12 | 1 | 8 | 15 | 0.0273438 |
+| direct | span-both | span-output | All readings | All | 7 | 7 | 7 | 7 | 10 | 1 |
+| direct | span-both | span-output | All readings | Teacher | 4 | 0 | 4 | 0 | 20 | 0.125 |
+| direct | span-both | span-flip | All searches | All | 9 | 0 | 4 | 0 | 20 | 0.125 |
+| direct | span-both | span-flip | All searches | Teacher | 4 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | span-both | span-flip | All readings | All | 7 | 9 | 3 | 5 | 16 | 0.726562 |
+| direct | span-both | span-flip | All readings | Teacher | 4 | 9 | 0 | 5 | 19 | 0.0625 |
+| direct | span-flip | intact | All searches | All | 0 | 29 | 0 | 10 | 14 | 0.00195312 |
+| direct | span-flip | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
+| direct | span-flip | intact | All readings | All | 3 | 10 | 3 | 10 | 11 | 0.0922852 |
+| direct | span-flip | intact | All readings | Teacher | 3 | 4 | 3 | 4 | 17 | 1 |
+| direct | span-flip | paired-high | All searches | All | 0 | 128 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | span-flip | paired-high | All searches | Teacher | 0 | 29 | 0 | 16 | 8 | 3.05176e-05 |
+| direct | span-flip | paired-high | All readings | All | 2 | 16 | 2 | 16 | 6 | 0.00131226 |
+| direct | span-flip | paired-high | All readings | Teacher | 2 | 5 | 2 | 5 | 17 | 0.453125 |
+| direct | span-flip | slope-path | All searches | All | 0 | 7 | 0 | 3 | 21 | 0.25 |
+| direct | span-flip | slope-path | All searches | Teacher | 0 | 4 | 0 | 2 | 22 | 0.5 |
+| direct | span-flip | slope-path | All readings | All | 9 | 6 | 5 | 2 | 17 | 0.453125 |
+| direct | span-flip | slope-path | All readings | Teacher | 9 | 4 | 5 | 0 | 19 | 0.0625 |
+| direct | span-flip | paired-answers | All searches | All | 0 | 129 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | span-flip | paired-answers | All searches | Teacher | 0 | 31 | 0 | 17 | 7 | 1.52588e-05 |
+| direct | span-flip | paired-answers | All readings | All | 2 | 17 | 2 | 17 | 5 | 0.000728607 |
+| direct | span-flip | paired-answers | All readings | Teacher | 2 | 5 | 2 | 5 | 17 | 0.453125 |
+| direct | span-flip | half-high | All searches | All | 0 | 62 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | span-flip | half-high | All searches | Teacher | 0 | 30 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | span-flip | half-high | All readings | All | 2 | 11 | 2 | 11 | 11 | 0.0224609 |
+| direct | span-flip | half-high | All readings | Teacher | 2 | 5 | 2 | 5 | 17 | 0.453125 |
+| direct | span-flip | during | All searches | All | 0 | 105 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | span-flip | during | All searches | Teacher | 0 | 37 | 0 | 18 | 6 | 7.62939e-06 |
+| direct | span-flip | during | All readings | All | 5 | 13 | 4 | 12 | 8 | 0.0768127 |
+| direct | span-flip | during | All readings | Teacher | 5 | 5 | 4 | 4 | 16 | 1 |
+| direct | span-flip | span-input | All searches | All | 0 | 57 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | span-flip | span-input | All searches | Teacher | 0 | 21 | 0 | 14 | 10 | 0.00012207 |
+| direct | span-flip | span-input | All readings | All | 8 | 17 | 4 | 13 | 7 | 0.0490417 |
+| direct | span-flip | span-input | All readings | Teacher | 8 | 5 | 4 | 1 | 19 | 0.375 |
+| direct | span-flip | span-output | All searches | All | 0 | 74 | 0 | 21 | 3 | 9.53674e-07 |
+| direct | span-flip | span-output | All searches | Teacher | 0 | 14 | 0 | 10 | 14 | 0.00195312 |
+| direct | span-flip | span-output | All readings | All | 13 | 11 | 9 | 8 | 7 | 0.825439 |
+| direct | span-flip | span-output | All readings | Teacher | 12 | 3 | 9 | 0 | 15 | 0.00390625 |
+| direct | span-flip | span-both | All searches | All | 0 | 9 | 0 | 4 | 20 | 0.125 |
+| direct | span-flip | span-both | All searches | Teacher | 0 | 4 | 0 | 2 | 22 | 0.5 |
+| direct | span-flip | span-both | All readings | All | 9 | 7 | 5 | 3 | 16 | 0.726562 |
+| direct | span-flip | span-both | All readings | Teacher | 9 | 4 | 5 | 0 | 19 | 0.0625 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | span-input | 16.39 | 3,460.58 |
+| direct | span-output | 18.48 | 3,460.58 |
+| direct | span-both | 12.19 | 3,460.58 |
+| direct | span-flip | 8.27 | 3,460.58 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is paired-high. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | span-input | facts | 144 | 140 | 68 | 1 | 73 | 0 | 56 | 60 | 23 | 37 |
+| direct | span-input | web | 48 | 22 | 16 | 0 | 6 | 0 | 5 | 23 | 14 | 9 |
+| direct | span-output | facts | 144 | 140 | 124 | 3 | 19 | 1 | 13 | 60 | 51 | 9 |
+| direct | span-output | web | 48 | 22 | 2 | 0 | 20 | 0 | 19 | 23 | 2 | 21 |
+| direct | span-both | facts | 144 | 140 | 14 | 0 | 126 | 0 | 97 | 60 | 6 | 54 |
+| direct | span-both | web | 48 | 22 | 0 | 0 | 22 | 0 | 21 | 23 | 0 | 23 |
+| direct | span-flip | facts | 144 | 140 | 0 | 0 | 140 | 0 | 107 | 60 | 0 | 60 |
+| direct | span-flip | web | 48 | 22 | 0 | 0 | 22 | 0 | 21 | 23 | 0 | 23 |
+
 ### Which width combinations did the individual interventions predict?
 
 The [two-endpoint study](ACTIVATIONS.md#can-single-layer-interventions-reconcile-the-arithmetic-and-search-results) changes the output of one feed-forward layer at a time. The other projection receives the same input. The first product and first missing-card batches also check each activation against a direct change of weights.
@@ -31638,6 +32850,14 @@ Each row covers 144 cases requiring the database first, with 24 tokens per actio
 | direct | tradeoff-drop | 10 | 0 | 9 | 97 | 28 | 0 | 8 |
 | direct | tradeoff-joint | 11 | 0 | 0 | 113 | 20 | 0 | 7 |
 | direct | tradeoff-random | 3 | 0 | 1 | 118 | 22 | 0 | 0 |
+| direct | paired-high | 140 | 0 | 3 | 1 | 0 | 0 | 107 |
+| direct | paired-answers | 139 | 0 | 0 | 5 | 0 | 0 | 110 |
+| direct | paired-reverse | 120 | 24 | 0 | 0 | 0 | 0 | 42 |
+| direct | paired-low | 143 | 0 | 0 | 1 | 0 | 0 | 112 |
+| direct | span-input | 68 | 11 | 5 | 60 | 0 | 0 | 43 |
+| direct | span-output | 124 | 8 | 0 | 2 | 10 | 0 | 72 |
+| direct | span-both | 14 | 3 | 0 | 92 | 34 | 1 | 9 |
+| direct | span-flip | 0 | 0 | 0 | 143 | 0 | 1 | 0 |
 | year | teacher | 114 | 0 | 0 | 3 | 27 | 0 | 58 |
 | year | during | 138 | 0 | 6 | 0 | 0 | 0 | 102 |
 | year | slice | 0 | 0 | 44 | 100 | 0 | 0 | 0 |
@@ -31724,6 +32944,14 @@ Direct uses the second catalog, which has all four displays. Year requires each 
 | direct | 24 | tradeoff-drop | 2 | 0 | 0 | 2 | 0 | 0 |
 | direct | 24 | tradeoff-joint | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | 24 | tradeoff-random | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | paired-high | 22 | 0 | 0 | 19 | 0 | 0 |
+| direct | 24 | paired-answers | 20 | 0 | 0 | 18 | 0 | 0 |
+| direct | 24 | paired-reverse | 2 | 0 | 0 | 2 | 0 | 0 |
+| direct | 24 | paired-low | 22 | 0 | 0 | 20 | 0 | 0 |
+| direct | 24 | span-input | 13 | 0 | 0 | 8 | 0 | 0 |
+| direct | 24 | span-output | 2 | 0 | 0 | 2 | 0 | 0 |
+| direct | 24 | span-both | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 24 | span-flip | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | 768 | teacher | 24 | 23 | 23 | 24 | 23 | 23 |
 | direct | 768 | during | 10 | 4 | 3 | 4 | 2 | 1 |
 | direct | 768 | half-high | 0 | 1 | 0 | 0 | 1 | 0 |
@@ -31812,6 +33040,14 @@ Direct uses the second catalog. Year lists the two wordings separately. The two 
 | direct | second | 24 | tradeoff-drop | 15 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | second | 24 | tradeoff-joint | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | second | 24 | tradeoff-random | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | second | 24 | paired-high | 22 | 0 | 0 | 22 | 20 | 0 | 19 | 21 |
+| direct | second | 24 | paired-answers | 20 | 0 | 2 | 24 | 20 | 0 | 19 | 19 |
+| direct | second | 24 | paired-reverse | 2 | 0 | 22 | 24 | 2 | 0 | 2 | 24 |
+| direct | second | 24 | paired-low | 22 | 0 | 0 | 24 | 22 | 0 | 21 | 23 |
+| direct | second | 24 | span-input | 16 | 0 | 8 | 8 | 4 | 0 | 3 | 4 |
+| direct | second | 24 | span-output | 2 | 0 | 13 | 20 | 2 | 0 | 2 | 17 |
+| direct | second | 24 | span-both | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
+| direct | second | 24 | span-flip | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | second | 768 | teacher | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | second | 768 | during | 24 | 11 | 0 | 3 | 3 | 0 | 1 | 1 |
 | direct | second | 768 | half-high | 24 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |

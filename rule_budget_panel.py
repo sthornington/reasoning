@@ -39,6 +39,7 @@ ROLES = (
     *t.calc.ARMS,
     *t.tradeoff.ARMS,
     *t.paired.ARMS,
+    *t.spaces.ARMS,
 )
 
 

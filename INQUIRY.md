@@ -2,6 +2,8 @@
 
 [Saving room for a tool call](INQUIRY.md#what-did-reserving-time-for-a-tool-call-change) raised the wider student's completed searches from 52 to 120 of 192 at the same limit per action. It kept 118 of the teacher's 188 successful searches. Asking for an immediate decision still won more pairs requiring opposite decisions on the same evidence.
 
+[Retraining the 1.62 GB student's adapter](INQUIRY.md#did-training-on-internal-changes-help-beyond-learning-the-same-answers) raised completed searches from 7 to 129 of 192 using verified answers alone. The activation targets chosen in advance scored 128. The best of four fits scored 133. Adding an irrelevant measurement dropped its correct archive requests from 22 of 24 to zero. It solved 11 of 32 multiplication pairs. The teacher solved all 32.
+
 A layer 22 edit improved the 1.72 GB student from 14 to 16 of 48 unaided reasoning pairs. It kept 15 of the 120B teacher's 41 successes. It found the right order in all twelve games, but ten replies failed the required format.
 
 A [paired replay](INQUIRY.md#what-did-closing-only-the-first-reply-recover) reproduced all 240 original action histories. Intervening only on long first replies recovered 41 complete searches and five readings. All treated cases had originally timed out. The student still missed 98 of the teacher's 188 successful searches.
@@ -8667,7 +8669,63 @@ A single score for complete searches obscures this difference. Random solved sev
 
 The three exchanged layouts used 3,460.58 to 3,460.59 MiB of server buffers. The independent multiplication runs took 4.51 to 4.64 seconds. Search and reading generation took 10.17 to 11.89 seconds, including different numbers of actions. These single runs do not establish a speed advantage.
 
+### Did training on internal changes help beyond learning the same answers?
+
 A [separate distillation experiment](ACTIVATIONS.md#can-the-smaller-file-learn-which-internal-change-goes-with-a-new-answer) keeps every Path cut and trains the existing adapter. It asks whether matching how the wider student's internal state changes between two related problems helps beyond learning the same verified answers. Two controls reverse the target direction or move the training signal to different layers. The exported model needs no wider reference at runtime. A new [rule-induction test](ACTIVATIONS.md#can-the-student-combine-two-incomplete-examples) asks whether the model can combine two ambiguous examples and recognize when a change to one of them matters.
+
+The [controlled refit](reports/cognition.md#did-learning-paired-changes-preserve-decisions-inside-path) trained all four adapters for 32 updates on the same 486 distinct prompts. High learned the direction of the wider student's change at layers 5, 10, 18 and 20, chosen using restorations. Low used the opposite end of each depth ranking. Reverse aimed in the opposite direction at High's sites. Answers used just the shared action and reasoning losses. Every file stayed at 2,785,542,144 parameters, 1,621,321,088 bytes including 1,249,632 adapter bytes. Both rollback tests passed.
+
+| Model | Direction agreement | Changed pairs /18 | Stable pairs /18 | Check searches /60 | Unaided products /32 |
+|---|---:|---:|---:|---:|---:|
+| Path | 0.349 | 5 | 8 | 11 | 10 |
+| High | 0.610 | 15 | 16 | 43 | 10 |
+| Answers | 0.429 | 17 | 14 | 35 | 10 |
+| Reverse | 0.011 | 0 | 12 | 12 | 10 |
+| Low | 0.530 | 15 | 16 | 37 | 11 |
+
+The first column is the mean cosine of paired changes at High's four layers on reserved tool pairs with different answers. The next two require all tokens correct on both sides with correct earlier tokens supplied. The wider student had seen the reserved prompts. High improved direction agreement as predicted. Answers led on changed decisions and tied High at 31 of 36 complete pairs.
+
+Check uses a different diagnostic with earlier actions supplied. High kept all eleven searches Path solved and added 32. It also kept 20 of Half High's 22 successes, one fewer than Answers. These comparisons share questions across evidence conditions. Only the products column uses independent generation in this table. High, Answers and Reverse solved the same ten pairs across both wordings, gaining one over Path and losing one. The 120B teacher solved 32.
+
+**The search recovery survived independent generation. Our prediction about which layers would help failed.** All students below had 24 tokens per action. Each search required the right sources, verdict and supporting values without unnecessary calls. Pairs require both opposite decisions on the same evidence. Readings supplied the evidence. The last two columns separately count the exact searches each file kept from the same 120B teacher with 24 and 768 tokens per action.
+
+| File | Searches /192 | Pairs /96 | Readings /48 | Kept at 24 /47 | Kept from 768 /188 |
+|---|---:|---:|---:|---:|---:|
+| Wider student, During | 105 | 39 | 37 | 37 | 101 |
+| Half High | 62 | 15 | 38 | 30 | 61 |
+| Path | 7 | 3 | 26 | 4 | 7 |
+| High | 128 | 49 | 43 | 29 | 125 |
+| Answers | 129 | 51 | 44 | 31 | 125 |
+| Reverse | 44 | 1 | 12 | 9 | 42 |
+| Low | 133 | 52 | 43 | 32 | 131 |
+
+High, Answers and Low kept all seven Path successes. Answers gained 15 and lost 14 relative to High. Low gained 18 and lost 14 relative to Answers. These small net differences on 24 topics do not establish a ranking. Against the short teacher, High kept fewer searches than either control. It tied Answers on multiplication. The stronger teacher completed 93 search pairs and all 48 readings. Low missed 57 of its individual searches and 42 of those pairs. This comparison across budgets measures the remaining gap to the stronger performance. It cannot establish equal-budget retention.
+
+**The clearest change was knowing when to start a database lookup.** On [144 searches requiring the database first](reports/cognition.md#what-replaced-the-first-database-call), Path gave 99 premature verdicts. High and Low gave one each. Low made 143 correct opening calls and finished 112 of those searches. But on the [second catalog](reports/cognition.md#does-an-unrelated-measurement-trigger-a-redundant-database-request), with the card already supplied, Low requested the correct archive record 22 of 24 times. Adding an irrelevant measurement dropped that to zero. It asked for the supplied card in all 24 cases. The deliberating teacher requested the correct record in all 24 cases under both displays.
+
+An offline audit reconstructed both catalog renderers and the tool lessons. None of the 240 initial prompts, 468 distinct follow-ups observed across Path, the four refits and both teacher budgets, or 288 follow-ups on efficient routes matched the direct student input tokens of any of the 486 refit or 666 wider training prompts. None of the 24 correct database keys, 12 archive keys or 48 verdict and evidence combinations occurred as training targets in those tool lessons. This rules out exact reuse in those lessons. The catalogs have been used repeatedly during development and share the training format.
+
+Each refit used 3,460.58 MiB of server buffers and took 19.69 to 20.05 seconds for all 240 cases on the GB10. During used 3,691.20 MiB and took 22.15 seconds. These are batched generation times with different numbers of actions. Buffers exclude other process memory.
+
+### Which refitted weights make the model ask for a missing record?
+
+The [weight decomposition](reports/cognition.md#where-did-the-change-in-the-refitted-adapter-go) separates changes to the adapter's inputs from changes to its outputs. Across layers, 54.2% of the mean squared change came from writing new outputs from familiar inputs, 35.1% from reading new inputs into familiar outputs, 6.6% from changing both and 4.1% from changing the mapping between familiar directions. Each layer contributes equally to these percentages.
+
+On 12 matched database displays, High both asked for the missing card and started the correct verdict when it was supplied in all 12 pairs. Restricting the adapter to its original input directions left 11 successful pairs. Restricting it to the original outputs left two. Reflecting the new input directions at matched strength left zero and caused 12 premature verdicts. Rewording the same questions yielded 12, nine, three and zero respectively. These tests score the first token only.
+
+Switching the last token's contribution from the input restriction back to High raised the missing-card contrast from 5.33 to 8.01. Exchanging that contribution across the two displays reached 7.45. Both versions got the same 11 pairs right. The predicted margin difference repeated under rewording, again without changing the success count. On the archive displays with a distractor, even High failed all 12 first-token pairs despite a large positive contrast.
+
+**The reflected input directions also stopped every independent search.** All four exports passed replay and rollback. Flip preserved the size of the adapter update and its distance to Path within 0.1% at each layer. On 144 cases requiring the database first it gave 143 premature verdicts and ran out of tokens once. It could still read 29 of 48 complete displays. Database and Archive below count completed searches grouped by the first source required. All actions and teacher comparisons here use 24 tokens per reply.
+
+| Adapter restrictions | Database /144 | Archive /48 | Searches /192 | Teacher searches kept /47 | Readings /48 | Products /32 |
+|---|---:|---:|---:|---:|---:|---:|
+| High, unrestricted | 107 | 21 | 128 | 29 | 43 | 10 |
+| Input, original inputs only | 43 | 14 | 57 | 21 | 38 | 10 |
+| Output, original outputs only | 72 | 2 | 74 | 14 | 27 | 11 |
+| Both restrictions | 9 | 0 | 9 | 4 | 27 | 10 |
+| Flip, new inputs reversed | 0 | 0 | 0 | 0 | 29 | 8 |
+
+Relative to High, the input restriction lost 68 database searches and gained four. The output restriction lost 38 and gained three. The latter also lost 19 of 21 archive searches and 16 readings without gaining any. This is evidence that the two parts contribute differently in this adapter. Flip also damaged reading and multiplication, so the new input directions have no demonstrated exclusive role in search. All four edits leave deployment size unchanged. The next check is whether these effects repeat on different records and under deliberation.
 
 ### What did reserving time for a tool call change?
 

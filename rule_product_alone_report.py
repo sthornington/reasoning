@@ -183,6 +183,7 @@ def report():
                 a.d.calc,
                 a.d.tradeoff,
                 a.d.paired,
+                a.d.spaces,
             )
             for name, refs in s.CONTROLS.items()
             for ref in refs

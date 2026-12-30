@@ -241,6 +241,7 @@ def sequence_jobs():
             calc = rule_anchor_trial.calc
             tradeoff = rule_anchor_trial.tradeoff
             paired = rule_anchor_trial.paired
+            spaces = rule_anchor_trial.spaces
             order = (
                 placement.PARENT,
                 *placement.ARMS,
@@ -254,6 +255,7 @@ def sequence_jobs():
                 *calc.ARMS,
                 *tradeoff.ARMS,
                 *paired.ARMS,
+                *spaces.ARMS,
                 *mix.ARMS,
                 *center.ARMS,
                 *contrast.ARMS[1:],
@@ -264,9 +266,10 @@ def sequence_jobs():
             panel_jobs = list(rule_budget_panel.jobs(order))
             priority_panels = {
                 rule_budget_panel.marker(arm)
-                for study in (slope, tradeoff, paired)
+                for study in (slope, tradeoff, paired, spaces)
                 for arm in study.ARMS
             }
+            refit_comparisons = (paired.PARENT, *paired.ARMS)
             for job in panel_jobs:
                 if job.marker in priority_panels:
                     continue
@@ -324,23 +327,30 @@ def sequence_jobs():
                             yield from rule_product_alone.jobs(paired.ARMS)
                             for arm in (*paired.ARMS, paired.reset):
                                 yield rule_anchor_trial.job(arm, "direct")
+                            yield spaces.job()
+                            yield from rule_product_alone.jobs(spaces.ARMS)
+                            for arm in (*spaces.ARMS, spaces.reset):
+                                yield rule_anchor_trial.job(arm, "direct")
+                            # Freeze the files now and test the new task family
+                            # before doing more work on the familiar catalogs.
+                            yield rule_cold_room.prepare_job()
+                            yield rule_cold_room.job(rule_cold_room.TEACHER)
+                            for role in rule_cold_room.EARLY:
+                                yield rule_cold_room.job(role)
                             yield from rule_letter_roles.jobs()
                             yield calc.job()
                             yield from rule_product_alone.jobs(calc.ARMS)
                             for arm in (*calc.ARMS, calc.reset):
                                 yield rule_anchor_trial.job(arm, "direct")
-                            yield rule_cold_room.prepare_job()
-                            yield rule_cold_room.job(rule_cold_room.TEACHER)
-                            yield rule_cold_room.job("during")
-                            for study in (slope, tradeoff, paired):
+                            for role in refit_comparisons:
+                                yield rule_transfer_work.job(role)
+                            for study in (slope, tradeoff, paired, spaces):
                                 for arm in (*study.ARMS, study.reset):
                                     yield rule_anchor_trial.job(arm, "year")
                             yield from (
                                 trial for trial in panel_jobs
                                 if trial.marker in priority_panels
                             )
-                            for role in rule_cold_room.EARLY[1:]:
-                                yield rule_cold_room.job(role)
                             yield from rule_slot_rules.jobs()
                     for arm in (*sites.ARMS, sites.reset):
                         yield rule_anchor_trial.job(arm, "year")
@@ -357,8 +367,9 @@ def sequence_jobs():
                         for panel in rule_anchor_trial.live.PANELS:
                             for arm in (*study.ARMS, study.reset):
                                 yield rule_anchor_trial.job(arm, panel)
-                    for arm in (*pull.ARMS, *sites.ARMS, *slope.ARMS, *calc.ARMS, *tradeoff.ARMS, *paired.ARMS):
-                        yield rule_transfer_work.job(arm)
+                    for arm in (*pull.ARMS, *sites.ARMS, *slope.ARMS, *calc.ARMS, *tradeoff.ARMS, *paired.ARMS, *spaces.ARMS):
+                        if arm not in refit_comparisons:
+                            yield rule_transfer_work.job(arm)
                     yield from rule_product_alone.jobs(center.ARMS)
                     for arm in (*center.ARMS, center.reset):
                         yield rule_anchor_trial.job(arm, "year")
@@ -404,6 +415,7 @@ def sequence_jobs():
                 *calc.ARMS,
                 *tradeoff.ARMS,
                 *paired.ARMS,
+                *spaces.ARMS,
                 *local_repair.ARMS,
                 *choice.ARMS,
                 *rule_anchor_trial.prefix.ARMS,
@@ -435,6 +447,7 @@ def sequence_jobs():
         *rule_anchor_trial.calc.ARMS,
         *rule_anchor_trial.tradeoff.ARMS,
         *rule_anchor_trial.paired.ARMS,
+        *rule_anchor_trial.spaces.ARMS,
         *rule_anchor_trial.stride.ARMS,
         *rule_anchor_trial.trade.ARMS,
     ):
