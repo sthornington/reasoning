@@ -8,6 +8,7 @@ import dense_count_rule_report as rule_target
 import dense_finish_report as finish
 import dense_finish_year as annual
 import dense_fresh_report as fresh
+import dense_head_factor_report as factor
 import dense_head_first_report as first_head
 import dense_head_report as heads
 import dense_history_report as history
@@ -638,4 +639,5 @@ def report(teachers):
         *token_choice.report(),
         *first_head.report(),
         *rule_target.report(),
+        *factor.report(),
     ]

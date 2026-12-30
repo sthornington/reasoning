@@ -10790,6 +10790,8 @@ What if the wider model supplies **only the first token's attention state**? We 
 
 Splitting the prompt alone also affected the paired measure. We should be cautious about small differences. The large failure of the weight correction occurred with unsplit prompts. The result argues against using agreement on the first token as a reason to apply the same weight change at every position.
 
+The [next attention experiment](reports/cognition.md#can-we-choose-compact-attention-weights-from-their-effect-on-the-final-prediction) keeps the smaller file size fixed. At every layer we already have two ways of choosing and combining heads. We will measure which choices improve the model's final prediction across 64 combinations. We will then change the four most influential layers one at a time, in two different backgrounds, to check whether the predicted effects hold. The final test puts all the preferred choices into one file and checks whether they work together.
+
 ### What happened after we turned the attention measurement into a weight edit?
 
 **The weight edit reproduced the intended change, but the answers moved in the wrong direction on our primary test of paired differences.** We learned how to shift attention values at layer 15 from the tool and game instructions alone. We put the correction into each smaller student's value projection. It added 32,768 parameters and 65,664 bytes. Neither model needed stored states or the wider model at runtime.

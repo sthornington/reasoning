@@ -43880,6 +43880,14 @@ Half the groups have truth counts of one, two, two and three. The remaining grou
 
 The independent 120B test is pending.
 
+### Can we choose compact attention weights from their effect on the final prediction?
+
+Two equally small files differ only in which queries survived and the corresponding fitted output weights. Merge uses the best local fit. Random fits the output weights after randomly choosing survivors. In [64 combinations](ACTIVATIONS.md#can-the-final-predictions-guide-the-organization-of-attention-heads) each of 26 blocks takes each version 32 times. All other weights stay fixed. We measure the final output on 256 fitting histories without using answer labels.
+
+For each file we average the squared Hellinger distance to the wider student over four stages. We do the same for relative squared error in the change between matched histories. Divide each mean by its value in Merge and average the ratios. Compare the scores with and without each block switched. Three-way interactions can bias that estimate. Test the four strongest estimates by changing a single block on separate histories in two backgrounds.
+
+The choices are pending.
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

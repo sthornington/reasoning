@@ -482,6 +482,7 @@ def sequence_jobs():
                             import dense_fresh
                             import dense_fresh_trial
                             import dense_head_capture
+                            import dense_head_factor
                             import dense_head_first
                             import dense_head_first_score
                             import dense_head_pack
@@ -871,9 +872,12 @@ def sequence_jobs():
                                     yield dense_partial_probe.job()
                                     computations = list(dense_partial_trial.jobs())
                                     prefixes = list(dense_system_trial.jobs())
+                                    factors = list(dense_head_factor.jobs())
+                                    yield factors[0]
                                     yield from computations[:2]
                                     attention_trials = list(dense_head_trial.jobs())
                                     yield attention_trials[0]
+                                    yield from factors[1:]
                                     yield from prefixes[:2]
                                     yield from computations[2:]
                                     yield from dense_count_rule.jobs()
