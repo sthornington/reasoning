@@ -779,9 +779,11 @@ def intact():
     import rule_verdict_grid
     import rule_verdict_report
     import rule_verdict_search
+    import rule_vote_decode
     import rule_vote_depth_report
     import rule_vote_finish
     import rule_vote_port_eval
+    import rule_vote_position
     import rule_vote_report
     import rule_vote_unseen
     import rule_width_mix_report
@@ -892,7 +894,9 @@ def intact():
         + rule_vote_finish.report()
         + rule_vote_depth_report.report()
         + rule_vote_unseen.report()
+        + rule_vote_position.report()
         + rule_vote_port_eval.report()
+        + rule_vote_decode.report()
         + behavior(trial.vote, trial.vote.reset)
         + rule_card_contrast_report.deployment(trial.vote)
         + behavior(trial.attention, trial.attention.reset)

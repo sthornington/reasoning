@@ -2,7 +2,11 @@
 
 Protecting the directions used for tool calls preserved 127 of 128 successful searches while the 1.62 GB student improved from 10 to 15 of 32 multiplication pairs. Shuffling the protected directions preserved 114 searches. The protected edit still lost one search and two multiplication pairs the 120B teacher solved.
 
+[Reading layer 14](INQUIRY.md#can-we-read-a-better-verdict-before-generation) raised correct first decisions from 760 to 835 out of 864 at 1.62 GB. The same procedure reduced accuracy at 1.38 GB. These tests score only the verdict and leave the model at its original size.
+
 [On a different year of evidence](INQUIRY.md#did-protection-carry-over-to-a-different-year), the protected 1.62 GB student retained all 68 searches it had previously solved under both wordings. The shuffled edit kept 61. At 1.38 GB the corresponding counts were 13 and eight out of 15. Both sizes still missed decisions the teacher made.
+
+[Transferring the correction to the 1.38 GB file](INQUIRY.md#did-the-correction-survive-at-a-smaller-physical-width) reduced its original-panel score from 232 to 224. At 1.62 GB, [the same-size edits](INQUIRY.md#which-searches-did-the-two-layer-edit-lose) also lost autonomous searches despite their gains on supplied records.
 
 [On new station records](INQUIRY.md#does-the-repair-transfer-to-new-questions), the two same-size edits returned identical answers to the larger edit. All three gained 23 answers and lost 15. The gain came from wind speed. Both earlier subjects declined.
 
@@ -8899,6 +8903,60 @@ On the [earlier attention edits](reports/cognition.md#does-the-attention-edit-re
 Pooling the 36 replies from each station pair, ten pairs improved, six declined and eight tied. A two-sided paired permutation test gives p = 0.514. The overall gain is inconclusive. The sign reversal produced 729 correct answers. No procedure has yet preserved every success.
 
 The starting student got 20 of 24 earthquake questions right for “below” at equality on these records, compared with zero on the earlier records. Several things changed together. The edits raised that to 23, and the reversal lowered it to 16. All fifteen losses occurred one tenth below the threshold, where the negative comparisons require YES. No answer changed one tenth above it. The new subject gained thirteen answers but both familiar subjects lost ground. This calls for another independent sample before generalizing.
+
+### Which searches did the two-layer edit lose?
+
+**Seven of the eight search losses for the activation-based file were bad judgments after correct lookups.** One was a missed follow-up call. We counted success only when the student requested the necessary sources and returned the correct action and evidence. The original model and the zero-change control both solved 133 of 192. The original file also replayed exactly after removing the edits.
+
+| File | Correct searches /192 | Gained | Lost | Correct when YES /96 | Correct when NO /96 | Supplied readings /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 133 | 0 | 0 | 79 | 54 | 43 |
+| Added correction | 130 | 4 | 7 | 80 | 50 | 43 |
+| Sign reversed | 138 | 14 | 9 | 70 | 68 | 42 |
+| Four directions by activation energy | 129 | 4 | 8 | 80 | 49 | 42 |
+| Four directions by weight SVD | 130 | 4 | 7 | 80 | 50 | 43 |
+
+All 14 new search successes on the reversed file required NO and all nine losses required YES. The [breakdown by required verdict](reports/cognition.md#did-the-edit-favor-one-answer-on-autonomous-searches) suggests a shift in answer preference. Every prior search lost by any of the four edits was solved by the deliberating teacher. The [search and tool results](reports/cognition.md#how-does-folding-the-correction-affect-independent-search-and-reasoning) include paired comparisons and opening requests.
+
+### Where did the new errors enter the computation?
+
+At the last feed-forward projection of layer 23, the original and edited files can be run on the same independent question. We [exchanged only the last prompt position](reports/cognition.md#which-positions-produce-the-gains-and-losses) after this projection, with earlier positions held fixed. The rank-four activation-based edit changes this projection alone.
+
+| Where the edit takes effect | Correct first tokens /864 | Gained | Lost | Agreement with full edit |
+|---|---:|---:|---:|---:|
+| Nowhere | 760 | 0 | 0 | 825 |
+| Earlier positions only | 758 | 0 | 2 | 823 |
+| Final position only | 765 | 22 | 17 | 862 |
+| All prompt positions | 763 | 21 | 18 | 864 |
+
+The final-position change alone gave a correct verdict on all 23 complete-answer gains and an incorrect verdict on all fifteen losses. The changes to earlier positions explain little of this effect. All 96 self-exchange and rollback controls matched. The single-request probe disagreed with the batched generated verdict on five original and three edited replies. First tokens omit citations, so these counts differ from complete-answer scores.
+
+### Did the correction survive at a smaller physical width?
+
+**None of the four variants improved the original 1.38 GB student on the original panel.** We repeated the input measurement in a narrower projection, using 6,144 inputs in place of 7,680. The [eight examples, layer and gain stayed fixed](ACTIVATIONS.md#does-a-correction-transfer-across-different-physical-widths). Both models have a 3,072-dimensional residual stream. The shared dimensions permit a direct test of whether an output direction still helps after changing the underlying weights.
+
+| Compact file | Correct /432 | Gained | Lost | Replies starting with NO | All nine wave records /24 | All nine earthquake records /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 232 | 0 | 0 | 413 | 0 | 0 |
+| Transfer | 224 | 45 | 53 | 336 | 0 | 0 |
+| Reversed transfer | 203 | 45 | 74 | 306 | 0 | 0 |
+| Weight SVD | 225 | 45 | 52 | 339 | 0 | 0 |
+| Locally measured direction | 229 | 0 | 3 | 414 | 0 | 0 |
+
+The locally measured change was about one sixth as long as the transferred change and had a cosine similarity of 0.337 with it. The [compact files](reports/cognition.md#can-the-138-gb-student-use-the-same-correction) each contain 2,325,347,328 parameters and occupy 1,382,638,976 bytes. They used 3,226.91 MiB of recorded server buffers. All five took 13.1 to 13.3 seconds for this batched test. The wider original took 15.0 seconds and solved 375 cases. The 120B teacher with a longer reasoning budget solved all 432.
+
+On the 864 independent questions the narrower model scored 498, starting 822 responses with NO. Transfer, sign reversal, weight SVD and the local fit scored 479, 363, 478 and 491 respectively. No variant answered all twelve comparisons correctly for even one subject and station pair. Restoring the original reproduced all replies on both panels.
+
+### Can we read a better verdict before generation?
+
+**At 1.62 GB a linear readout at layer 14 corrected 93 first decisions and lost 18.** We trained on the first twelve original station pairs, 216 questions in total. The deliberating teacher answered every one correctly. We selected a boundary by holding out one pair at a time and trying all 52 boundaries. We then froze the choice and measured new activations for the 864 independent questions. We already knew the wider model’s aggregate results on these questions. This makes the test exploratory.
+
+| File | Model’s first choice /864 | Selected layer | Readout /864 | Final layer readout /864 | Complete groups before /72 | Complete groups with selected readout /72 |
+|---|---:|---|---:|---:|---:|---:|
+| 1.62 GB | 760 | Feed-forward 14 | 835 | 749 | 26 | 53 |
+| 1.38 GB | 507 | Attention 12 | 385 | 514 | 0 | 0 |
+
+Each group requires all twelve verdicts for one subject and station pair. At 1.62 GB the selected readout improved all three subjects, including wind speed, which was absent from training. Using that direction in the smaller file gave 457 correct. Its own selected direction failed to transfer even to its own new prompts. The [per-subject results](reports/cognition.md#is-a-comparison-readable-before-the-model-answers) count only YES or NO. The [generation test](ACTIVATIONS.md#can-the-hidden-decision-survive-a-generated-citation) requires the model to produce the card number and measurement as well.
 
 ### Did protection repeat at 1.38 GB?
 

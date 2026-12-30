@@ -69,12 +69,14 @@ def sequence_jobs():
     import rule_transfer_fork
     import rule_transfer_stop
     import rule_transfer_work
+    import rule_vote_decode
     import rule_vote_finish
     import rule_vote_gpu
     import rule_vote_keys
     import rule_vote_port
     import rule_vote_port_eval
     import rule_vote_port_inputs
+    import rule_vote_position
     import rule_vote_rank
     import rule_vote_span
     import rule_vote_span_inputs
@@ -406,6 +408,9 @@ def sequence_jobs():
                             for arm in (*rule_vote_span.ARMS, rule_vote_span.reset):
                                 yield rule_anchor_trial.job(arm, "direct")
                             yield from rule_vote_port_eval.jobs("original")
+                            yield rule_vote_position.prepare_job()
+                            yield rule_vote_position.job()
+                            yield from rule_vote_decode.jobs()
                             yield from rule_vote_port_eval.jobs("independent")
                             for arm in (*rule_vote_port.ARMS, rule_vote_port.reset):
                                 yield rule_anchor_trial.job(arm, "direct")

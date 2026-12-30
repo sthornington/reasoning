@@ -145,6 +145,7 @@ def report():
     if rank.DONE.is_file():
         lines += fitting()
     lines += compact()
+    lines += tool_changes()
     return lines
 
 
@@ -224,3 +225,71 @@ def compact():
             "",
         ]
     return lines
+
+
+def tool_changes():
+    import rule_anchor_errors as errors
+    from width_study import read
+
+    trial = errors.trial
+    study = trial.span
+    rows = []
+    for panel in trial.live.PANELS:
+        finished = [a for a in study.ARMS if trial.marker(a, panel).is_file()]
+        if not finished:
+            continue
+        questions = errors.panels(panel)
+        gold = {
+            (label, q["uid"]): errors.e.target(q, cat)
+            for label, (items, book, cat) in zip(
+                ("first", "second"), questions, strict=True
+            )
+            for q in items
+        }
+        needs, base = errors.status(
+            read(trial.marker(study.PARENT, panel))["data"], questions
+        )
+        if set(gold) != set(base) or set(gold.values()) != {"YES", "NO"}:
+            raise ValueError("Misaligned targets")
+        for arm in finished:
+            current, now = errors.status(
+                read(trial.marker(arm, panel))["data"], questions
+            )
+            if current != needs:
+                raise ValueError("Different search requirements")
+            for sign in ("YES", "NO"):
+                keys = {j for j, z in gold.items() if z == sign and needs[j] != "read"}
+                old = {j for j in keys if base[j] == "solved"}
+                edited = {j for j in keys if now[j] == "solved"}
+                lost = old - edited
+                early = sum(
+                    now[j] in {"redundant", "first", "later", "extra"} for j in lost
+                )
+                wrong = sum(now[j] == "judgment" for j in lost)
+                rows.append(
+                    row(
+                        panel,
+                        arm,
+                        sign,
+                        len(keys),
+                        len(old),
+                        len(edited),
+                        len(edited - old),
+                        len(lost),
+                        early,
+                        wrong,
+                        len(lost) - early - wrong,
+                    )
+                )
+    if not rows:
+        return []
+    return [
+        "### Did the edit favor one answer on autonomous searches?",
+        "",
+        "Group each search by its required verdict and compare the edited student to the original. Year counts both wordings separately. Exclude tasks with all evidence supplied. A lost search is assigned to its earliest failure. Tool covers wrong, redundant or extra lookups. Judgment requires the necessary lookups followed by the wrong decision. Other includes unfinished replies and citation errors.",
+        "",
+        "| Panel | Edit | Required | Cases | Prior | Now | Gained | Lost | Tool | Judgment | Other |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]

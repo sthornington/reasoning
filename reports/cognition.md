@@ -32992,6 +32992,23 @@ Count complete decisions with citations out of 432. Changes use the original sho
 | span-weight | 382 | 12 | 5 | 7 | 0 | 3 | 5 | 4 | 8 | 11 | 415 | 14.58 | 3460.58 |
 | span-origin | 375 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 432 | 14.46 | 3460.58 |
 
+### Did the edit favor one answer on autonomous searches?
+
+Group each search by its required verdict and compare the edited student to the original. Year counts both wordings separately. Exclude tasks with all evidence supplied. A lost search is assigned to its earliest failure. Tool covers wrong, redundant or extra lookups. Judgment requires the necessary lookups followed by the wrong decision. Other includes unfinished replies and citation errors.
+
+| Panel | Edit | Required | Cases | Prior | Now | Gained | Lost | Tool | Judgment | Other |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | span-zero | YES | 96 | 79 | 79 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-zero | NO | 96 | 54 | 54 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-add | YES | 96 | 79 | 80 | 2 | 1 | 0 | 1 | 0 |
+| direct | span-add | NO | 96 | 54 | 50 | 2 | 6 | 1 | 5 | 0 |
+| direct | span-reverse | YES | 96 | 79 | 70 | 0 | 9 | 3 | 6 | 0 |
+| direct | span-reverse | NO | 96 | 54 | 68 | 14 | 0 | 0 | 0 | 0 |
+| direct | span-active | YES | 96 | 79 | 80 | 2 | 1 | 0 | 1 | 0 |
+| direct | span-active | NO | 96 | 54 | 49 | 2 | 7 | 1 | 6 | 0 |
+| direct | span-weight | YES | 96 | 79 | 80 | 2 | 1 | 0 | 1 | 0 |
+| direct | span-weight | NO | 96 | 54 | 50 | 2 | 6 | 1 | 5 | 0 |
+
 ### Do the weight edits transfer to new station records?
 
 Each of 24 new station pairs has three subjects, three measurements and four wordings. The 864 replies require a correct decision, identifier and value. All requires twelve correct answers in one subject. Each other row pairs a negative wording with “at least” and requires all six answers. The 24 station pairs are the independent units. No donor prompts or activation hooks are used.
@@ -33104,11 +33121,225 @@ The net score for each station pair pools 36 answers. Improved, worse and tied c
 | span-origin | Wind less than | 7 | 0 | 0 | – | – | – | – |
 | span-origin | Wind strictly under | 10 | 0 | 0 | – | – | – | – |
 
+### Which positions produce the gains and losses?
+
+At the output of layer 23 on 864 independent questions, replace the last position with its counterpart from the other file on the same prompt. Last uses the original prefix and edited last position. Prefix uses the opposite combination. Only the down projection at this site changed between files. All 96 identity and rollback controls matched. First tokens agreed with full generated verdicts in 859 original and 861 edited answers.
+
+Only first tokens are scored here. Of the 23 complete answers previously gained by the activation-based file, count correct first tokens. Of the 15 complete answers it lost, count incorrect first tokens. Agreement compares all first tokens to the fully edited file. The two hybrids are diagnostic interventions.
+
+| Condition | Right | Gained | Lost | Correct on gains | Wrong on losses | Agreement |
+|---|---:|---:|---:|---:|---:|---:|
+| base | 760 | 0 | 0 | 3 | 1 | 825 |
+| last | 765 | 22 | 17 | 23 | 15 | 862 |
+| prefix | 758 | 0 | 2 | 2 | 1 | 823 |
+| full | 763 | 21 | 18 | 23 | 15 | 864 |
+
 ### Can the 1.38 GB student use the same correction?
 
 Keep the eight examples, layer and gain fixed. Refit the input coefficient on the 6,144 inputs of the narrower down projection. The angle between the original and locally measured correction directions has cosine 0.3374. The two norms are 7.284 and 1.171. Each compact deployment contains 2,325,347,328 parameters and 1,382,638,976 bytes, matching Compact High.
 
 Transfer and Reverse use the same direction with opposite signs. Weight uses the transferred direction with ordinary SVD. Local remeasures the correction in the narrower file on the same eight cases. All other variants retain the leading output directions on the calibration activations. The input projection, template and token budget are matched across compact variants. No donor prompt is supplied at inference.
+
+The original panel has 432 complete answers from 24 records. Gains and losses compare against Compact High. Wide is the original 1.62 GB Low student. The last two columns compare with the deliberating teacher. A dash indicates a pending reference.
+
+| Adapter | Test | Right | Gained | Lost | Wide | Wide lost | Teacher kept | Teacher lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| compact-high | Replies | 232 | 0 | 0 | 375 | 180 | 232 | 200 |
+| compact-high | Wave Below | 0 | 0 | 0 | 12 | 12 | 0 | 24 |
+| compact-high | Wave Less than | 0 | 0 | 0 | 15 | 15 | 0 | 24 |
+| compact-high | Wave Nine | 0 | 0 | 0 | 12 | 12 | 0 | 24 |
+| compact-high | Quake Below | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| compact-high | Quake Less than | 0 | 0 | 0 | 19 | 19 | 0 | 24 |
+| compact-high | Quake Nine | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| span138-transfer | Replies | 224 | 45 | 53 | 375 | 187 | 224 | 208 |
+| span138-transfer | Wave Below | 0 | 0 | 0 | 12 | 12 | 0 | 24 |
+| span138-transfer | Wave Less than | 1 | 1 | 0 | 15 | 14 | 1 | 23 |
+| span138-transfer | Wave Nine | 0 | 0 | 0 | 12 | 12 | 0 | 24 |
+| span138-transfer | Quake Below | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| span138-transfer | Quake Less than | 0 | 0 | 0 | 19 | 19 | 0 | 24 |
+| span138-transfer | Quake Nine | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| span138-reverse | Replies | 203 | 45 | 74 | 375 | 186 | 203 | 229 |
+| span138-reverse | Wave Below | 0 | 0 | 0 | 12 | 12 | 0 | 24 |
+| span138-reverse | Wave Less than | 0 | 0 | 0 | 15 | 15 | 0 | 24 |
+| span138-reverse | Wave Nine | 0 | 0 | 0 | 12 | 12 | 0 | 24 |
+| span138-reverse | Quake Below | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| span138-reverse | Quake Less than | 0 | 0 | 0 | 19 | 19 | 0 | 24 |
+| span138-reverse | Quake Nine | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| span138-weight | Replies | 225 | 45 | 52 | 375 | 186 | 225 | 207 |
+| span138-weight | Wave Below | 0 | 0 | 0 | 12 | 12 | 0 | 24 |
+| span138-weight | Wave Less than | 1 | 1 | 0 | 15 | 14 | 1 | 23 |
+| span138-weight | Wave Nine | 0 | 0 | 0 | 12 | 12 | 0 | 24 |
+| span138-weight | Quake Below | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| span138-weight | Quake Less than | 0 | 0 | 0 | 19 | 19 | 0 | 24 |
+| span138-weight | Quake Nine | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| span138-local | Replies | 229 | 0 | 3 | 375 | 183 | 229 | 203 |
+| span138-local | Wave Below | 0 | 0 | 0 | 12 | 12 | 0 | 24 |
+| span138-local | Wave Less than | 0 | 0 | 0 | 15 | 15 | 0 | 24 |
+| span138-local | Wave Nine | 0 | 0 | 0 | 12 | 12 | 0 | 24 |
+| span138-local | Quake Below | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| span138-local | Quake Less than | 0 | 0 | 0 | 19 | 19 | 0 | 24 |
+| span138-local | Quake Nine | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| span138-origin | Replies | 232 | 0 | 0 | 375 | 180 | 232 | 200 |
+| span138-origin | Wave Below | 0 | 0 | 0 | 12 | 12 | 0 | 24 |
+| span138-origin | Wave Less than | 0 | 0 | 0 | 15 | 15 | 0 | 24 |
+| span138-origin | Wave Nine | 0 | 0 | 0 | 12 | 12 | 0 | 24 |
+| span138-origin | Quake Below | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| span138-origin | Quake Less than | 0 | 0 | 0 | 19 | 19 | 0 | 24 |
+| span138-origin | Quake Nine | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+
+| Adapter | Seconds | Server buffers in MiB |
+|---|---:|---:|
+| compact-high | 13.16 | 3226.91 |
+| span138-transfer | 13.16 | 3226.91 |
+| span138-reverse | 13.18 | 3226.91 |
+| span138-weight | 13.26 | 3226.91 |
+| span138-local | 13.18 | 3226.91 |
+| span138-origin | 13.11 | 3226.91 |
+
+The net score for each station pair pools 36 answers. Improved, worse and tied count station pairs out of 24. The two-sided p value swaps the labels of the two models within each whole pair under an exchangeability assumption. These comparisons are exploratory with no adjustment for testing several files. The last three columns count complete replies for earthquake questions at equality out of 24.
+
+| File | Right | Gained | Lost | Improved | Worse | Tied | p | Below | Less than | Strictly under |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact-high | 498 | 0 | 0 | 0 | 0 | 24 | 1.0000 | 23 | 22 | 22 |
+| span138-transfer | 479 | 39 | 58 | 4 | 13 | 7 | 0.0190 | 23 | 24 | 23 |
+| span138-reverse | 363 | 213 | 348 | 0 | 24 | 0 | 0.0000 | 0 | 6 | 1 |
+| span138-weight | 478 | 39 | 59 | 4 | 13 | 7 | 0.0171 | 23 | 24 | 23 |
+| span138-local | 491 | 5 | 12 | 2 | 7 | 15 | 0.1211 | 23 | 22 | 21 |
+| span138-origin | 498 | 0 | 0 | 0 | 0 | 24 | 1.0000 | 23 | 22 | 22 |
+
+The independent panel has 864 complete answers from 24 records. Gains and losses compare against Compact High. Wide is the original 1.62 GB Low student. The last two columns compare with the deliberating teacher. A dash indicates a pending reference.
+
+| Adapter | Test | Right | Gained | Lost | Wide | Wide lost | Teacher kept | Teacher lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| compact-high | Replies | 498 | 0 | 0 | 730 | 271 | – | – |
+| compact-high | Wave all | 0 | 0 | 0 | 9 | 9 | – | – |
+| compact-high | Wave below | 0 | 0 | 0 | 11 | 11 | – | – |
+| compact-high | Wave less than | 0 | 0 | 0 | 11 | 11 | – | – |
+| compact-high | Wave strictly under | 0 | 0 | 0 | 13 | 13 | – | – |
+| compact-high | Quake all | 0 | 0 | 0 | 4 | 4 | – | – |
+| compact-high | Quake below | 0 | 0 | 0 | 5 | 5 | – | – |
+| compact-high | Quake less than | 0 | 0 | 0 | 11 | 11 | – | – |
+| compact-high | Quake strictly under | 0 | 0 | 0 | 15 | 15 | – | – |
+| compact-high | Wind all | 0 | 0 | 0 | 6 | 6 | – | – |
+| compact-high | Wind below | 0 | 0 | 0 | 10 | 10 | – | – |
+| compact-high | Wind less than | 0 | 0 | 0 | 7 | 7 | – | – |
+| compact-high | Wind strictly under | 0 | 0 | 0 | 10 | 10 | – | – |
+| span138-transfer | Replies | 479 | 39 | 58 | 730 | 284 | – | – |
+| span138-transfer | Wave all | 0 | 0 | 0 | 9 | 9 | – | – |
+| span138-transfer | Wave below | 0 | 0 | 0 | 11 | 11 | – | – |
+| span138-transfer | Wave less than | 0 | 0 | 0 | 11 | 11 | – | – |
+| span138-transfer | Wave strictly under | 0 | 0 | 0 | 13 | 13 | – | – |
+| span138-transfer | Quake all | 0 | 0 | 0 | 4 | 4 | – | – |
+| span138-transfer | Quake below | 0 | 0 | 0 | 5 | 5 | – | – |
+| span138-transfer | Quake less than | 0 | 0 | 0 | 11 | 11 | – | – |
+| span138-transfer | Quake strictly under | 0 | 0 | 0 | 15 | 15 | – | – |
+| span138-transfer | Wind all | 0 | 0 | 0 | 6 | 6 | – | – |
+| span138-transfer | Wind below | 0 | 0 | 0 | 10 | 10 | – | – |
+| span138-transfer | Wind less than | 0 | 0 | 0 | 7 | 7 | – | – |
+| span138-transfer | Wind strictly under | 0 | 0 | 0 | 10 | 10 | – | – |
+| span138-reverse | Replies | 363 | 213 | 348 | 730 | 437 | – | – |
+| span138-reverse | Wave all | 0 | 0 | 0 | 9 | 9 | – | – |
+| span138-reverse | Wave below | 0 | 0 | 0 | 11 | 11 | – | – |
+| span138-reverse | Wave less than | 0 | 0 | 0 | 11 | 11 | – | – |
+| span138-reverse | Wave strictly under | 0 | 0 | 0 | 13 | 13 | – | – |
+| span138-reverse | Quake all | 0 | 0 | 0 | 4 | 4 | – | – |
+| span138-reverse | Quake below | 0 | 0 | 0 | 5 | 5 | – | – |
+| span138-reverse | Quake less than | 0 | 0 | 0 | 11 | 11 | – | – |
+| span138-reverse | Quake strictly under | 0 | 0 | 0 | 15 | 15 | – | – |
+| span138-reverse | Wind all | 0 | 0 | 0 | 6 | 6 | – | – |
+| span138-reverse | Wind below | 0 | 0 | 0 | 10 | 10 | – | – |
+| span138-reverse | Wind less than | 0 | 0 | 0 | 7 | 7 | – | – |
+| span138-reverse | Wind strictly under | 0 | 0 | 0 | 10 | 10 | – | – |
+| span138-weight | Replies | 478 | 39 | 59 | 730 | 285 | – | – |
+| span138-weight | Wave all | 0 | 0 | 0 | 9 | 9 | – | – |
+| span138-weight | Wave below | 0 | 0 | 0 | 11 | 11 | – | – |
+| span138-weight | Wave less than | 0 | 0 | 0 | 11 | 11 | – | – |
+| span138-weight | Wave strictly under | 0 | 0 | 0 | 13 | 13 | – | – |
+| span138-weight | Quake all | 0 | 0 | 0 | 4 | 4 | – | – |
+| span138-weight | Quake below | 0 | 0 | 0 | 5 | 5 | – | – |
+| span138-weight | Quake less than | 0 | 0 | 0 | 11 | 11 | – | – |
+| span138-weight | Quake strictly under | 0 | 0 | 0 | 15 | 15 | – | – |
+| span138-weight | Wind all | 0 | 0 | 0 | 6 | 6 | – | – |
+| span138-weight | Wind below | 0 | 0 | 0 | 10 | 10 | – | – |
+| span138-weight | Wind less than | 0 | 0 | 0 | 7 | 7 | – | – |
+| span138-weight | Wind strictly under | 0 | 0 | 0 | 10 | 10 | – | – |
+| span138-local | Replies | 491 | 5 | 12 | 730 | 276 | – | – |
+| span138-local | Wave all | 0 | 0 | 0 | 9 | 9 | – | – |
+| span138-local | Wave below | 0 | 0 | 0 | 11 | 11 | – | – |
+| span138-local | Wave less than | 0 | 0 | 0 | 11 | 11 | – | – |
+| span138-local | Wave strictly under | 0 | 0 | 0 | 13 | 13 | – | – |
+| span138-local | Quake all | 0 | 0 | 0 | 4 | 4 | – | – |
+| span138-local | Quake below | 0 | 0 | 0 | 5 | 5 | – | – |
+| span138-local | Quake less than | 0 | 0 | 0 | 11 | 11 | – | – |
+| span138-local | Quake strictly under | 0 | 0 | 0 | 15 | 15 | – | – |
+| span138-local | Wind all | 0 | 0 | 0 | 6 | 6 | – | – |
+| span138-local | Wind below | 0 | 0 | 0 | 10 | 10 | – | – |
+| span138-local | Wind less than | 0 | 0 | 0 | 7 | 7 | – | – |
+| span138-local | Wind strictly under | 0 | 0 | 0 | 10 | 10 | – | – |
+| span138-origin | Replies | 498 | 0 | 0 | 730 | 271 | – | – |
+| span138-origin | Wave all | 0 | 0 | 0 | 9 | 9 | – | – |
+| span138-origin | Wave below | 0 | 0 | 0 | 11 | 11 | – | – |
+| span138-origin | Wave less than | 0 | 0 | 0 | 11 | 11 | – | – |
+| span138-origin | Wave strictly under | 0 | 0 | 0 | 13 | 13 | – | – |
+| span138-origin | Quake all | 0 | 0 | 0 | 4 | 4 | – | – |
+| span138-origin | Quake below | 0 | 0 | 0 | 5 | 5 | – | – |
+| span138-origin | Quake less than | 0 | 0 | 0 | 11 | 11 | – | – |
+| span138-origin | Quake strictly under | 0 | 0 | 0 | 15 | 15 | – | – |
+| span138-origin | Wind all | 0 | 0 | 0 | 6 | 6 | – | – |
+| span138-origin | Wind below | 0 | 0 | 0 | 10 | 10 | – | – |
+| span138-origin | Wind less than | 0 | 0 | 0 | 7 | 7 | – | – |
+| span138-origin | Wind strictly under | 0 | 0 | 0 | 10 | 10 | – | – |
+
+| Adapter | Seconds | Server buffers in MiB |
+|---|---:|---:|
+| compact-high | 25.85 | 3226.91 |
+| span138-transfer | 25.66 | 3226.91 |
+| span138-reverse | 26.17 | 3226.91 |
+| span138-weight | 25.42 | 3226.91 |
+| span138-local | 25.29 | 3226.91 |
+| span138-origin | 24.79 | 3226.91 |
+
+### Is a comparison readable before the model answers?
+
+Fit a separate linear readout to the last prompt position at each of 52 boundaries. The training examples are 216 prompts from twelve records. The deliberating teacher answered each correctly. Each prediction here withholds all eighteen prompts of one record. Select by complete six-answer sets, then complete nine-answer sets, then individual questions. The selected scores are optimistic because these records chose the site. Low uses 1.62 GB and Compact uses 1.38 GB.
+
+| Width | Boundary | Six /48 | Nine /24 | Right /216 |
+|---|---|---:|---:|---:|
+| low | Feed-forward 14 | 48 | 24 | 216 |
+| low | Feed-forward 25 | 45 | 21 | 213 |
+| compact | Attention 12 | 18 | 6 | 187 |
+| compact | Feed-forward 25 | 2 | 0 | 133 |
+
+The sites were frozen before the transfer activations were measured. Each width reproduced all 864 uninstrumented vectors and scores. Answer is the model’s first token. Selected and Final use the readout at the selected boundary and final residual respectively. Other width uses the other file’s chosen direction at its own layer and matches projection means and standard deviations on the calibration records. The comparison is exploratory because the answer totals for the wider student were already known.
+
+Each probe must choose YES or NO. Counts exclude citations and do not measure a complete answer. Each negative wording also requires the corresponding three “at least” decisions. Twelve requires every comparison for that record and subject. Gains and losses use the model’s own first token at that width.
+
+| Width | Decision | Subject | Right /288 | Gained | Lost | Below /24 | Less than /24 | Strictly under /24 | Twelve /24 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| low | answer | Wave | 261 | 0 | 0 | 13 | 15 | 17 | 13 |
+| low | answer | Quake | 250 | 0 | 0 | 5 | 12 | 17 | 5 |
+| low | answer | Wind | 249 | 0 | 0 | 12 | 9 | 12 | 8 |
+| low | selected | Wave | 285 | 27 | 3 | 22 | 22 | 22 | 22 |
+| low | selected | Quake | 268 | 28 | 10 | 12 | 16 | 14 | 12 |
+| low | selected | Wind | 282 | 38 | 5 | 19 | 20 | 20 | 19 |
+| low | final | Wave | 265 | 18 | 14 | 15 | 17 | 18 | 15 |
+| low | final | Quake | 250 | 24 | 24 | 12 | 11 | 12 | 11 |
+| low | final | Wind | 234 | 16 | 31 | 7 | 7 | 8 | 7 |
+| low | other width | Wave | 170 | 23 | 114 | 0 | 0 | 0 | 0 |
+| low | other width | Quake | 163 | 21 | 108 | 0 | 1 | 1 | 0 |
+| low | other width | Wind | 172 | 24 | 101 | 0 | 1 | 0 | 0 |
+| compact | answer | Wave | 167 | 0 | 0 | 0 | 0 | 0 | 0 |
+| compact | answer | Quake | 173 | 0 | 0 | 0 | 0 | 0 | 0 |
+| compact | answer | Wind | 167 | 0 | 0 | 0 | 0 | 0 | 0 |
+| compact | selected | Wave | 126 | 120 | 161 | 0 | 0 | 0 | 0 |
+| compact | selected | Quake | 138 | 102 | 137 | 0 | 0 | 0 | 0 |
+| compact | selected | Wind | 121 | 117 | 163 | 0 | 0 | 0 | 0 |
+| compact | final | Wave | 169 | 43 | 41 | 1 | 0 | 0 | 0 |
+| compact | final | Quake | 174 | 36 | 35 | 0 | 1 | 0 | 0 |
+| compact | final | Wind | 171 | 25 | 21 | 0 | 0 | 0 | 0 |
+| compact | other width | Wave | 154 | 56 | 69 | 0 | 0 | 0 | 0 |
+| compact | other width | Quake | 152 | 79 | 100 | 0 | 0 | 0 | 0 |
+| compact | other width | Wind | 151 | 62 | 78 | 0 | 0 | 0 | 0 |
 
 ### Did the tied rows improve independent decisions?
 
@@ -33743,6 +33974,363 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | year | attn-reverse | web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 65 | 40 | 25 |
 | year | attn-quiet | facts | 144 | 137 | 141 | 4 | 0 | 4 | 0 | 114 | 111 | 3 |
 | year | attn-quiet | web | 96 | 44 | 46 | 2 | 0 | 2 | 0 | 65 | 40 | 25 |
+
+### How does folding the correction affect independent search and reasoning?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | span-zero | intact | All searches | 192 | 29 | 133 | 119 | 15 | 47 | 32 | 15 | 25 | 3 |
+| direct | span-zero | intact | All readings | 48 | 36 | 43 | 10 | 3 | 33 | 30 | 3 | 4 | 2 |
+| direct | span-zero | paired-low | All searches | 192 | 133 | 133 | 0 | 0 | 47 | 32 | 15 | 0 | 0 |
+| direct | span-zero | paired-low | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | span-zero | span-add | All searches | 192 | 130 | 133 | 7 | 4 | 47 | 32 | 15 | 0 | 2 |
+| direct | span-zero | span-add | All readings | 48 | 43 | 43 | 1 | 1 | 33 | 30 | 3 | 1 | 0 |
+| direct | span-zero | span-reverse | All searches | 192 | 138 | 133 | 9 | 14 | 47 | 32 | 15 | 0 | 0 |
+| direct | span-zero | span-reverse | All readings | 48 | 42 | 43 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | span-zero | span-active | All searches | 192 | 129 | 133 | 8 | 4 | 47 | 32 | 15 | 0 | 2 |
+| direct | span-zero | span-active | All readings | 48 | 42 | 43 | 2 | 1 | 33 | 30 | 3 | 2 | 0 |
+| direct | span-zero | span-weight | All searches | 192 | 130 | 133 | 7 | 4 | 47 | 32 | 15 | 0 | 2 |
+| direct | span-zero | span-weight | All readings | 48 | 43 | 43 | 1 | 1 | 33 | 30 | 3 | 1 | 0 |
+| direct | span-add | intact | All searches | 192 | 29 | 130 | 116 | 15 | 47 | 34 | 13 | 27 | 3 |
+| direct | span-add | intact | All readings | 48 | 36 | 43 | 9 | 2 | 33 | 29 | 4 | 3 | 2 |
+| direct | span-add | paired-low | All searches | 192 | 133 | 130 | 4 | 7 | 47 | 34 | 13 | 2 | 0 |
+| direct | span-add | paired-low | All readings | 48 | 43 | 43 | 1 | 1 | 33 | 29 | 4 | 0 | 1 |
+| direct | span-add | span-zero | All searches | 192 | 133 | 130 | 4 | 7 | 47 | 34 | 13 | 2 | 0 |
+| direct | span-add | span-zero | All readings | 48 | 43 | 43 | 1 | 1 | 33 | 29 | 4 | 0 | 1 |
+| direct | span-add | span-reverse | All searches | 192 | 138 | 130 | 13 | 21 | 47 | 34 | 13 | 2 | 0 |
+| direct | span-add | span-reverse | All readings | 48 | 42 | 43 | 2 | 1 | 33 | 29 | 4 | 0 | 1 |
+| direct | span-add | span-active | All searches | 192 | 129 | 130 | 1 | 0 | 47 | 34 | 13 | 0 | 0 |
+| direct | span-add | span-active | All readings | 48 | 42 | 43 | 1 | 0 | 33 | 29 | 4 | 1 | 0 |
+| direct | span-add | span-weight | All searches | 192 | 130 | 130 | 0 | 0 | 47 | 34 | 13 | 0 | 0 |
+| direct | span-add | span-weight | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 29 | 4 | 0 | 0 |
+| direct | span-reverse | intact | All searches | 192 | 29 | 138 | 125 | 16 | 47 | 32 | 15 | 25 | 3 |
+| direct | span-reverse | intact | All readings | 48 | 36 | 42 | 9 | 3 | 33 | 30 | 3 | 4 | 2 |
+| direct | span-reverse | paired-low | All searches | 192 | 133 | 138 | 14 | 9 | 47 | 32 | 15 | 0 | 0 |
+| direct | span-reverse | paired-low | All readings | 48 | 43 | 42 | 0 | 1 | 33 | 30 | 3 | 0 | 0 |
+| direct | span-reverse | span-zero | All searches | 192 | 133 | 138 | 14 | 9 | 47 | 32 | 15 | 0 | 0 |
+| direct | span-reverse | span-zero | All readings | 48 | 43 | 42 | 0 | 1 | 33 | 30 | 3 | 0 | 0 |
+| direct | span-reverse | span-add | All searches | 192 | 130 | 138 | 21 | 13 | 47 | 32 | 15 | 0 | 2 |
+| direct | span-reverse | span-add | All readings | 48 | 43 | 42 | 1 | 2 | 33 | 30 | 3 | 1 | 0 |
+| direct | span-reverse | span-active | All searches | 192 | 129 | 138 | 22 | 13 | 47 | 32 | 15 | 0 | 2 |
+| direct | span-reverse | span-active | All readings | 48 | 42 | 42 | 2 | 2 | 33 | 30 | 3 | 2 | 0 |
+| direct | span-reverse | span-weight | All searches | 192 | 130 | 138 | 21 | 13 | 47 | 32 | 15 | 0 | 2 |
+| direct | span-reverse | span-weight | All readings | 48 | 43 | 42 | 1 | 2 | 33 | 30 | 3 | 1 | 0 |
+| direct | span-active | intact | All searches | 192 | 29 | 129 | 115 | 15 | 47 | 34 | 13 | 27 | 3 |
+| direct | span-active | intact | All readings | 48 | 36 | 42 | 9 | 3 | 33 | 28 | 5 | 3 | 3 |
+| direct | span-active | paired-low | All searches | 192 | 133 | 129 | 4 | 8 | 47 | 34 | 13 | 2 | 0 |
+| direct | span-active | paired-low | All readings | 48 | 43 | 42 | 1 | 2 | 33 | 28 | 5 | 0 | 2 |
+| direct | span-active | span-zero | All searches | 192 | 133 | 129 | 4 | 8 | 47 | 34 | 13 | 2 | 0 |
+| direct | span-active | span-zero | All readings | 48 | 43 | 42 | 1 | 2 | 33 | 28 | 5 | 0 | 2 |
+| direct | span-active | span-add | All searches | 192 | 130 | 129 | 0 | 1 | 47 | 34 | 13 | 0 | 0 |
+| direct | span-active | span-add | All readings | 48 | 43 | 42 | 0 | 1 | 33 | 28 | 5 | 0 | 1 |
+| direct | span-active | span-reverse | All searches | 192 | 138 | 129 | 13 | 22 | 47 | 34 | 13 | 2 | 0 |
+| direct | span-active | span-reverse | All readings | 48 | 42 | 42 | 2 | 2 | 33 | 28 | 5 | 0 | 2 |
+| direct | span-active | span-weight | All searches | 192 | 130 | 129 | 0 | 1 | 47 | 34 | 13 | 0 | 0 |
+| direct | span-active | span-weight | All readings | 48 | 43 | 42 | 0 | 1 | 33 | 28 | 5 | 0 | 1 |
+| direct | span-weight | intact | All searches | 192 | 29 | 130 | 116 | 15 | 47 | 34 | 13 | 27 | 3 |
+| direct | span-weight | intact | All readings | 48 | 36 | 43 | 9 | 2 | 33 | 29 | 4 | 3 | 2 |
+| direct | span-weight | paired-low | All searches | 192 | 133 | 130 | 4 | 7 | 47 | 34 | 13 | 2 | 0 |
+| direct | span-weight | paired-low | All readings | 48 | 43 | 43 | 1 | 1 | 33 | 29 | 4 | 0 | 1 |
+| direct | span-weight | span-zero | All searches | 192 | 133 | 130 | 4 | 7 | 47 | 34 | 13 | 2 | 0 |
+| direct | span-weight | span-zero | All readings | 48 | 43 | 43 | 1 | 1 | 33 | 29 | 4 | 0 | 1 |
+| direct | span-weight | span-add | All searches | 192 | 130 | 130 | 0 | 0 | 47 | 34 | 13 | 0 | 0 |
+| direct | span-weight | span-add | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 29 | 4 | 0 | 0 |
+| direct | span-weight | span-reverse | All searches | 192 | 138 | 130 | 13 | 21 | 47 | 34 | 13 | 2 | 0 |
+| direct | span-weight | span-reverse | All readings | 48 | 42 | 43 | 2 | 1 | 33 | 29 | 4 | 0 | 1 |
+| direct | span-weight | span-active | All searches | 192 | 129 | 130 | 1 | 0 | 47 | 34 | 13 | 0 | 0 |
+| direct | span-weight | span-active | All readings | 48 | 42 | 43 | 1 | 0 | 33 | 29 | 4 | 1 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | span-zero | Database then web | 96 | 0 | 81 | 81 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-zero | Database | 48 | 0 | 31 | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-zero | Web | 48 | 29 | 21 | 7 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-zero | Read | 48 | 36 | 43 | 10 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+| direct | span-add | Database then web | 96 | 0 | 83 | 83 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-add | Database | 48 | 0 | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-add | Web | 48 | 29 | 21 | 7 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-add | Read | 48 | 36 | 43 | 9 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | span-reverse | Database then web | 96 | 0 | 78 | 78 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-reverse | Database | 48 | 0 | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-reverse | Web | 48 | 29 | 20 | 7 | 16 | 15 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | span-reverse | Read | 48 | 36 | 42 | 9 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+| direct | span-active | Database then web | 96 | 0 | 83 | 83 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-active | Database | 48 | 0 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-active | Web | 48 | 29 | 21 | 7 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-active | Read | 48 | 36 | 42 | 9 | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
+| direct | span-weight | Database then web | 96 | 0 | 83 | 83 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-weight | Database | 48 | 0 | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-weight | Web | 48 | 29 | 21 | 7 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-weight | Read | 48 | 36 | 43 | 9 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+
+The table below counts individual tool decisions against paired-low. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | paired-low | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | span-zero | Database then web | 96 | 81 | 81 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-zero | Database | 48 | 31 | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-zero | Web | 48 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-zero | Read | 48 | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-add | Database then web | 96 | 81 | 83 | 4 | 2 | 0 | 0 | 1 | 0 | 0 | 1 | 0 |
+| direct | span-add | Database | 48 | 31 | 26 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 5 | 0 |
+| direct | span-add | Web | 48 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-add | Read | 48 | 43 | 43 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | span-reverse | Database then web | 96 | 81 | 78 | 1 | 4 | 0 | 2 | 1 | 0 | 0 | 1 | 0 |
+| direct | span-reverse | Database | 48 | 31 | 40 | 13 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 |
+| direct | span-reverse | Web | 48 | 21 | 20 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | span-reverse | Read | 48 | 43 | 42 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | span-active | Database then web | 96 | 81 | 83 | 4 | 2 | 0 | 0 | 1 | 0 | 0 | 1 | 0 |
+| direct | span-active | Database | 48 | 31 | 25 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 6 | 0 |
+| direct | span-active | Web | 48 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-active | Read | 48 | 43 | 42 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | span-weight | Database then web | 96 | 81 | 83 | 4 | 2 | 0 | 0 | 1 | 0 | 0 | 1 | 0 |
+| direct | span-weight | Database | 48 | 31 | 26 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 5 | 0 |
+| direct | span-weight | Web | 48 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span-weight | Read | 48 | 43 | 43 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | span-zero | intact | All searches | All | 119 | 15 | 23 | 1 | 0 | 2.38419e-07 |
+| direct | span-zero | intact | All searches | Teacher | 25 | 3 | 12 | 2 | 10 | 0.00402832 |
+| direct | span-zero | intact | All readings | All | 10 | 3 | 10 | 3 | 11 | 0.0922852 |
+| direct | span-zero | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | span-zero | paired-low | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-zero | paired-low | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-zero | paired-low | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-zero | paired-low | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-zero | span-add | All searches | All | 7 | 4 | 6 | 3 | 15 | 0.507812 |
+| direct | span-zero | span-add | All searches | Teacher | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | span-zero | span-add | All readings | All | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | span-zero | span-add | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | span-zero | span-reverse | All searches | All | 9 | 14 | 7 | 12 | 5 | 0.359283 |
+| direct | span-zero | span-reverse | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-zero | span-reverse | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | span-zero | span-reverse | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-zero | span-active | All searches | All | 8 | 4 | 7 | 3 | 14 | 0.34375 |
+| direct | span-zero | span-active | All searches | Teacher | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | span-zero | span-active | All readings | All | 2 | 1 | 2 | 1 | 21 | 1 |
+| direct | span-zero | span-active | All readings | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | span-zero | span-weight | All searches | All | 7 | 4 | 6 | 3 | 15 | 0.507812 |
+| direct | span-zero | span-weight | All searches | Teacher | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | span-zero | span-weight | All readings | All | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | span-zero | span-weight | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | span-add | intact | All searches | All | 116 | 15 | 23 | 0 | 1 | 2.38419e-07 |
+| direct | span-add | intact | All searches | Teacher | 27 | 3 | 13 | 2 | 9 | 0.00250244 |
+| direct | span-add | intact | All readings | All | 9 | 2 | 9 | 2 | 13 | 0.0654297 |
+| direct | span-add | intact | All readings | Teacher | 3 | 2 | 3 | 2 | 19 | 1 |
+| direct | span-add | paired-low | All searches | All | 4 | 7 | 3 | 6 | 15 | 0.507812 |
+| direct | span-add | paired-low | All searches | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | span-add | paired-low | All readings | All | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | span-add | paired-low | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | span-add | span-zero | All searches | All | 4 | 7 | 3 | 6 | 15 | 0.507812 |
+| direct | span-add | span-zero | All searches | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | span-add | span-zero | All readings | All | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | span-add | span-zero | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | span-add | span-reverse | All searches | All | 13 | 21 | 4 | 12 | 8 | 0.135132 |
+| direct | span-add | span-reverse | All searches | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | span-add | span-reverse | All readings | All | 2 | 1 | 2 | 1 | 21 | 1 |
+| direct | span-add | span-reverse | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | span-add | span-active | All searches | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | span-add | span-active | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-add | span-active | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | span-add | span-active | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | span-add | span-weight | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-add | span-weight | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-add | span-weight | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-add | span-weight | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-reverse | intact | All searches | All | 125 | 16 | 23 | 1 | 0 | 3.57628e-07 |
+| direct | span-reverse | intact | All searches | Teacher | 25 | 3 | 12 | 2 | 10 | 0.00402832 |
+| direct | span-reverse | intact | All readings | All | 9 | 3 | 9 | 3 | 12 | 0.145996 |
+| direct | span-reverse | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | span-reverse | paired-low | All searches | All | 14 | 9 | 12 | 7 | 5 | 0.359283 |
+| direct | span-reverse | paired-low | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-reverse | paired-low | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | span-reverse | paired-low | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-reverse | span-zero | All searches | All | 14 | 9 | 12 | 7 | 5 | 0.359283 |
+| direct | span-reverse | span-zero | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-reverse | span-zero | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | span-reverse | span-zero | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-reverse | span-add | All searches | All | 21 | 13 | 12 | 4 | 8 | 0.135132 |
+| direct | span-reverse | span-add | All searches | Teacher | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | span-reverse | span-add | All readings | All | 1 | 2 | 1 | 2 | 21 | 1 |
+| direct | span-reverse | span-add | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | span-reverse | span-active | All searches | All | 22 | 13 | 12 | 3 | 9 | 0.0780029 |
+| direct | span-reverse | span-active | All searches | Teacher | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | span-reverse | span-active | All readings | All | 2 | 2 | 2 | 2 | 20 | 1 |
+| direct | span-reverse | span-active | All readings | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | span-reverse | span-weight | All searches | All | 21 | 13 | 12 | 4 | 8 | 0.135132 |
+| direct | span-reverse | span-weight | All searches | Teacher | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | span-reverse | span-weight | All readings | All | 1 | 2 | 1 | 2 | 21 | 1 |
+| direct | span-reverse | span-weight | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | span-active | intact | All searches | All | 115 | 15 | 23 | 0 | 1 | 2.38419e-07 |
+| direct | span-active | intact | All searches | Teacher | 27 | 3 | 13 | 2 | 9 | 0.00250244 |
+| direct | span-active | intact | All readings | All | 9 | 3 | 9 | 3 | 12 | 0.145996 |
+| direct | span-active | intact | All readings | Teacher | 3 | 3 | 3 | 3 | 18 | 1 |
+| direct | span-active | paired-low | All searches | All | 4 | 8 | 3 | 7 | 14 | 0.34375 |
+| direct | span-active | paired-low | All searches | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | span-active | paired-low | All readings | All | 1 | 2 | 1 | 2 | 21 | 1 |
+| direct | span-active | paired-low | All readings | Teacher | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | span-active | span-zero | All searches | All | 4 | 8 | 3 | 7 | 14 | 0.34375 |
+| direct | span-active | span-zero | All searches | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | span-active | span-zero | All readings | All | 1 | 2 | 1 | 2 | 21 | 1 |
+| direct | span-active | span-zero | All readings | Teacher | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | span-active | span-add | All searches | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | span-active | span-add | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-active | span-add | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | span-active | span-add | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | span-active | span-reverse | All searches | All | 13 | 22 | 3 | 12 | 9 | 0.0780029 |
+| direct | span-active | span-reverse | All searches | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | span-active | span-reverse | All readings | All | 2 | 2 | 2 | 2 | 20 | 1 |
+| direct | span-active | span-reverse | All readings | Teacher | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | span-active | span-weight | All searches | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | span-active | span-weight | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-active | span-weight | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | span-active | span-weight | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | span-weight | intact | All searches | All | 116 | 15 | 23 | 0 | 1 | 2.38419e-07 |
+| direct | span-weight | intact | All searches | Teacher | 27 | 3 | 13 | 2 | 9 | 0.00250244 |
+| direct | span-weight | intact | All readings | All | 9 | 2 | 9 | 2 | 13 | 0.0654297 |
+| direct | span-weight | intact | All readings | Teacher | 3 | 2 | 3 | 2 | 19 | 1 |
+| direct | span-weight | paired-low | All searches | All | 4 | 7 | 3 | 6 | 15 | 0.507812 |
+| direct | span-weight | paired-low | All searches | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | span-weight | paired-low | All readings | All | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | span-weight | paired-low | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | span-weight | span-zero | All searches | All | 4 | 7 | 3 | 6 | 15 | 0.507812 |
+| direct | span-weight | span-zero | All searches | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | span-weight | span-zero | All readings | All | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | span-weight | span-zero | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | span-weight | span-add | All searches | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-weight | span-add | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-weight | span-add | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-weight | span-add | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-weight | span-reverse | All searches | All | 13 | 21 | 4 | 12 | 8 | 0.135132 |
+| direct | span-weight | span-reverse | All searches | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | span-weight | span-reverse | All readings | All | 2 | 1 | 2 | 1 | 21 | 1 |
+| direct | span-weight | span-reverse | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | span-weight | span-active | All searches | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | span-weight | span-active | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | span-weight | span-active | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | span-weight | span-active | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | span-zero | 20.45 | 3,460.66 |
+| direct | span-add | 20.36 | 3,460.66 |
+| direct | span-reverse | 20.28 | 3,460.66 |
+| direct | span-active | 20.39 | 3,460.58 |
+| direct | span-weight | 20.29 | 3,460.58 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is paired-low. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | span-zero | facts | 144 | 143 | 143 | 0 | 0 | 0 | 0 | 60 | 60 | 0 |
+| direct | span-zero | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+| direct | span-add | facts | 144 | 143 | 143 | 0 | 0 | 0 | 0 | 60 | 60 | 0 |
+| direct | span-add | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+| direct | span-reverse | facts | 144 | 143 | 142 | 1 | 2 | 1 | 2 | 60 | 60 | 0 |
+| direct | span-reverse | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+| direct | span-active | facts | 144 | 143 | 143 | 0 | 0 | 0 | 0 | 60 | 60 | 0 |
+| direct | span-active | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+| direct | span-weight | facts | 144 | 143 | 143 | 0 | 0 | 0 | 0 | 60 | 60 | 0 |
+| direct | span-weight | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+
+### Can the narrower correction preserve independent searches?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | span138-transfer | intact | All searches | 192 | 29 | 18 | 16 | 27 | 47 | 3 | 44 | 1 | 8 |
+| direct | span138-transfer | intact | All readings | 48 | 36 | 3 | 0 | 33 | 33 | 3 | 30 | 0 | 25 |
+| direct | span138-transfer | compact-high | All searches | 192 | 37 | 18 | 10 | 29 | 47 | 3 | 44 | 3 | 7 |
+| direct | span138-transfer | compact-high | All readings | 48 | 1 | 3 | 2 | 0 | 33 | 3 | 30 | 2 | 0 |
+| direct | span138-transfer | span138-reverse | All searches | 192 | 14 | 18 | 15 | 11 | 47 | 3 | 44 | 3 | 0 |
+| direct | span138-transfer | span138-reverse | All readings | 48 | 10 | 3 | 3 | 10 | 33 | 3 | 30 | 3 | 3 |
+| direct | span138-reverse | intact | All searches | 192 | 29 | 14 | 13 | 28 | 47 | 0 | 47 | 0 | 10 |
+| direct | span138-reverse | intact | All readings | 48 | 36 | 10 | 3 | 29 | 33 | 3 | 30 | 0 | 25 |
+| direct | span138-reverse | compact-high | All searches | 192 | 37 | 14 | 1 | 24 | 47 | 0 | 47 | 0 | 7 |
+| direct | span138-reverse | compact-high | All readings | 48 | 1 | 10 | 10 | 1 | 33 | 3 | 30 | 3 | 1 |
+| direct | span138-reverse | span138-transfer | All searches | 192 | 18 | 14 | 11 | 15 | 47 | 0 | 47 | 0 | 3 |
+| direct | span138-reverse | span138-transfer | All readings | 48 | 3 | 10 | 10 | 3 | 33 | 3 | 30 | 3 | 3 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | span138-transfer | Database then web | 96 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span138-transfer | Database | 48 | 0 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span138-transfer | Web | 48 | 29 | 3 | 1 | 27 | 13 | 12 | 0 | 0 | 0 | 2 | 0 |
+| direct | span138-transfer | Read | 48 | 36 | 3 | 0 | 33 | 0 | 0 | 0 | 19 | 7 | 7 | 0 |
+| direct | span138-reverse | Database then web | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span138-reverse | Database | 48 | 0 | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span138-reverse | Web | 48 | 29 | 1 | 0 | 28 | 20 | 7 | 0 | 0 | 0 | 1 | 0 |
+| direct | span138-reverse | Read | 48 | 36 | 10 | 3 | 29 | 0 | 0 | 0 | 16 | 10 | 3 | 0 |
+
+The table below counts individual tool decisions against compact-high. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | compact-high | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | span138-transfer | Database then web | 96 | 15 | 1 | 0 | 14 | 0 | 3 | 10 | 0 | 0 | 1 | 0 |
+| direct | span138-transfer | Database | 48 | 18 | 14 | 7 | 11 | 0 | 2 | 0 | 0 | 1 | 8 | 0 |
+| direct | span138-transfer | Web | 48 | 4 | 3 | 3 | 4 | 0 | 2 | 0 | 0 | 0 | 2 | 0 |
+| direct | span138-transfer | Read | 48 | 1 | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | span138-reverse | Database then web | 96 | 15 | 0 | 0 | 15 | 0 | 2 | 13 | 0 | 0 | 0 | 0 |
+| direct | span138-reverse | Database | 48 | 18 | 13 | 1 | 6 | 0 | 3 | 0 | 0 | 0 | 3 | 0 |
+| direct | span138-reverse | Web | 48 | 4 | 1 | 0 | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 |
+| direct | span138-reverse | Read | 48 | 1 | 10 | 10 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | span138-transfer | intact | All searches | All | 16 | 27 | 7 | 9 | 8 | 0.183868 |
+| direct | span138-transfer | intact | All searches | Teacher | 1 | 8 | 0 | 5 | 19 | 0.0625 |
+| direct | span138-transfer | intact | All readings | All | 0 | 33 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | span138-transfer | intact | All readings | Teacher | 0 | 25 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | span138-transfer | compact-high | All searches | All | 10 | 29 | 0 | 14 | 10 | 0.00012207 |
+| direct | span138-transfer | compact-high | All searches | Teacher | 3 | 7 | 2 | 6 | 16 | 0.289062 |
+| direct | span138-transfer | compact-high | All readings | All | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | span138-transfer | compact-high | All readings | Teacher | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | span138-transfer | span138-reverse | All searches | All | 15 | 11 | 6 | 2 | 16 | 0.289062 |
+| direct | span138-transfer | span138-reverse | All searches | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | span138-transfer | span138-reverse | All readings | All | 3 | 10 | 3 | 9 | 12 | 0.119141 |
+| direct | span138-transfer | span138-reverse | All readings | Teacher | 3 | 3 | 3 | 3 | 18 | 1 |
+| direct | span138-reverse | intact | All searches | All | 13 | 28 | 5 | 10 | 9 | 0.055542 |
+| direct | span138-reverse | intact | All searches | Teacher | 0 | 10 | 0 | 6 | 18 | 0.03125 |
+| direct | span138-reverse | intact | All readings | All | 3 | 29 | 1 | 18 | 5 | 4.19617e-05 |
+| direct | span138-reverse | intact | All readings | Teacher | 0 | 25 | 0 | 17 | 7 | 1.52588e-05 |
+| direct | span138-reverse | compact-high | All searches | All | 1 | 24 | 0 | 17 | 7 | 1.52588e-05 |
+| direct | span138-reverse | compact-high | All searches | Teacher | 0 | 7 | 0 | 7 | 17 | 0.015625 |
+| direct | span138-reverse | compact-high | All readings | All | 10 | 1 | 9 | 1 | 14 | 0.0195312 |
+| direct | span138-reverse | compact-high | All readings | Teacher | 3 | 1 | 3 | 1 | 20 | 0.625 |
+| direct | span138-reverse | span138-transfer | All searches | All | 11 | 15 | 2 | 6 | 16 | 0.289062 |
+| direct | span138-reverse | span138-transfer | All searches | Teacher | 0 | 3 | 0 | 3 | 21 | 0.25 |
+| direct | span138-reverse | span138-transfer | All readings | All | 10 | 3 | 9 | 3 | 12 | 0.119141 |
+| direct | span138-reverse | span138-transfer | All readings | Teacher | 3 | 3 | 3 | 3 | 18 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | span138-transfer | 13.98 | 3,226.91 |
+| direct | span138-reverse | 12.76 | 3,226.91 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is compact-high. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | span138-transfer | facts | 144 | 113 | 92 | 0 | 21 | 0 | 5 | 60 | 37 | 23 |
+| direct | span138-transfer | web | 48 | 7 | 5 | 1 | 3 | 1 | 2 | 23 | 5 | 18 |
+| direct | span138-reverse | facts | 144 | 113 | 90 | 1 | 24 | 0 | 5 | 60 | 34 | 26 |
+| direct | span138-reverse | web | 48 | 7 | 3 | 0 | 4 | 0 | 3 | 23 | 3 | 20 |
 
 ### Can a protected arithmetic update survive export?
 
