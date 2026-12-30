@@ -39,6 +39,7 @@ def sequence_jobs():
     import rule_budget_boundary
     import rule_budget_panel
     import rule_budget_time
+    import rule_cold_finish
     import rule_cold_room
     import rule_final_channels
     import rule_handoff
@@ -345,9 +346,12 @@ def sequence_jobs():
                             yield rule_cold_room.job(rule_cold_room.TEACHER)
                             yield rule_cold_room.job("during")
                             yield math_guard.job()
+                            yield rule_cold_finish.job("during")
                             yield from rule_product_alone.jobs(math_guard.ARMS)
                             for arm in (*math_guard.ARMS, math_guard.reset):
                                 yield rule_anchor_trial.job(arm, "direct")
+                            yield rule_cold_room.job(rule_cold_finish.ARMS[1])
+                            yield rule_cold_finish.job(rule_cold_finish.ARMS[1])
                             for role in rule_cold_room.EARLY[1:]:
                                 yield rule_cold_room.job(role)
                             yield from rule_letter_roles.jobs()
@@ -376,7 +380,8 @@ def sequence_jobs():
                     for role in rule_transfer_stop.EXTRA:
                         yield rule_transfer_stop.job(role, "reserve")
                     for role in rule_cold_room.LATER:
-                        yield rule_cold_room.job(role)
+                        if role not in rule_cold_finish.ARMS:
+                            yield rule_cold_room.job(role)
                     for study in gates.STUDIES:
                         yield study.job()
                         yield from rule_product_alone.jobs(study.ARMS)

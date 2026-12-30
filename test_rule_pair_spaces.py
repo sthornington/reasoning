@@ -12,6 +12,7 @@ except ImportError:
 class Spaces(TestCase):
     def test_refit_queue(self):
         import campaign
+        import rule_cold_finish as finish
         import rule_cold_room as cold
         import rule_transfer_work as w
 
@@ -22,6 +23,7 @@ class Spaces(TestCase):
         for trial in (
             cold.prepare_job(),
             *(cold.job(role) for role in cold.ROLES),
+            *(finish.job(role) for role in finish.ARMS),
             *(w.job(role) for role in (a.p.PARENT, *a.p.ARMS, *a.ARMS)),
         ):
             indices = [i for i, j in enumerate(jobs) if j.marker == trial.marker]

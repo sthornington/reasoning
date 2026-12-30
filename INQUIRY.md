@@ -1,6 +1,12 @@
 # Can the student conserve reasoning and tool use?
 
-On a new sensor test, the wider student found both documents on 64 of 64 short searches. It completed just 15 correctly and missed every correction pair. With the records supplied and time reserved to finish its reply it solved 45 of 64. The teacher solved 57 of 64 in each setting.
+Protecting the directions used for tool calls preserved 127 of 128 successful searches while the 1.62 GB student improved from 10 to 15 of 32 multiplication pairs. Shuffling the protected directions preserved 114 searches. The protected edit still lost one search and two multiplication pairs the 120B teacher solved.
+
+[See the independent comparison](INQUIRY.md#did-protecting-the-right-directions-preserve-more-searches) and the [test of changing when to deliberate](INQUIRY.md#what-changed-when-the-student-thought-only-after-both-searches).
+
+On a new sensor test, saving deliberation for the decision after two short lookups raised the 3.25B student's correct searches from 15 to 38 of 64. It solved six of 16 correction pairs. The 120B teacher solved all 16. The student spent about 25 times as many tokens as it did on short replies.
+
+[Protecting tool activations after arithmetic training](INQUIRY.md#did-protecting-tool-activations-help-the-arithmetic-repair) preserved all 594 previously correct token predictions on the reserved prompts. Direct multiplication improved from 14 to 22 of 32 pairs in a test that supplied earlier digits.
 
 [Saving room for a tool call](INQUIRY.md#what-did-reserving-time-for-a-tool-call-change) raised the wider student's completed searches from 52 to 120 of 192 at the same limit per action. It kept 118 of the teacher's 188 successful searches. Asking for an immediate decision still won more pairs requiring opposite decisions on the same evidence.
 
@@ -8730,6 +8736,59 @@ Switching the last token's contribution from the input restriction back to High 
 | Flip, new inputs reversed | 0 | 0 | 0 | 0 | 29 | 8 |
 
 Relative to High, the input restriction lost 68 database searches and gained four. The output restriction lost 38 and gained three. The latter also lost 19 of 21 archive searches and 16 readings without gaining any. This is evidence that the two parts contribute differently in this adapter. Flip also damaged reading and multiplication, so the new input directions have no demonstrated exclusive role in search. All four edits leave deployment size unchanged. The next check is whether these effects repeat on different records and under deliberation.
+
+### Did protecting the right directions preserve more searches?
+
+**Yes, in one controlled test.** Training the 1.62 GB student on multiplication changed its tool use. We measured which directions 24 tool prompts activated at 16 layers and removed the part of the arithmetic update pointing along those directions. The protected model retained 127 of 128 successful searches. Shuffling the directions before the same operation retained 114. The unprotected update also retained 114. Changes to the effective weights were matched in size, with a largest reported layer difference of about 0.001% relative to the unprotected input update.
+
+| Update | Products /32 | Gained | Lost | Searches /192 | Gained | Lost | Losses the long teacher solved | Reading /48 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| High, before training | 10 | 0 | 0 | 128 | 0 | 0 | 0 | 43 |
+| Both adapter factors | 22 | 14 | 2 | 114 | 14 | 28 | 27 | 44 |
+| Input factor only | 15 | 9 | 4 | 123 | 9 | 14 | 13 | 44 |
+| Project after training | 15 | 7 | 2 | 128 | 1 | 1 | 1 | 43 |
+| Shuffled projection | 16 | 9 | 3 | 124 | 10 | 14 | 13 | 44 |
+| Project at every step | 12 | 5 | 3 | 128 | 1 | 1 | 1 | 43 |
+| 120B with deliberation | 32 | — | — | 188 | — | — | — | 48 |
+
+Each multiplication pair requires both answers under both wordings, with no earlier digits supplied. The students have 24 tokens per action. The teacher row uses 768. All gains and losses compare the same questions with High. The second loss column counts searches and the next column counts how many of those the teacher solved.
+
+The [prediction about preserving searches](ACTIVATIONS.md#can-a-protected-arithmetic-update-keep-the-recovered-searches) held. The primary combined test failed. Projecting after every training step improved the multiplication total but lost three pairs that High and the teacher both solved. Even projecting at the end missed 63 of the teacher's 188 successful searches. That edit preserved all 43 of High's successful readings. Its only lost search was one that the teacher missed at 24 tokens and solved at 768.
+
+This is evidence that measured activations can guide a less disruptive edit at fixed size. All five updates used the same 2,785,542,144 parameters and 1,621,321,088 bytes. The comparison covers a single student and one training run with multiple questions per topic. [See the matched losses](reports/cognition.md#did-the-same-searches-and-calculations-survive-together) and [how the edits changed individual calls](reports/cognition.md#did-arithmetic-training-keep-independent-searches).
+
+### Did protecting tool activations help the arithmetic repair?
+
+**Projecting the completed update away from tool activations preserved 594 previously correct token predictions on 72 reserved tool prompts.** The unprotected input update lost four. The shuffled projection lost two. The protected projection also recovered one previously wrong token. The same projection increased fully correct pairs on direct multiplication from 14 to 22 of 32. These tests supply earlier correct tokens. A model generating its own replies can still make a mistake that changes the rest of the search.
+
+| 1.62 GB file | Direct pairs /32 | Expression pairs /32 | Correct tool tokens /600 | New correct | Lost correct |
+|---|---:|---:|---:|---:|---:|
+| High before training | 14 | 14 | 594 | 0 | 0 |
+| Both adapter factors | 24 | 26 | 591 | 2 | 5 |
+| Input factor only | 21 | 17 | 592 | 2 | 4 |
+| Project after training | 22 | 16 | 595 | 1 | 0 |
+| Shuffled projection | 20 | 16 | 594 | 2 | 2 |
+| Project at every step | 17 | 14 | 595 | 1 | 0 |
+
+The [weight experiment](ACTIVATIONS.md#can-a-protected-arithmetic-update-keep-the-recovered-searches) estimates the protected directions using 24 other tool prompts. Projecting the completed update and shuffling the directions changed effective weights by nearly identical amounts. Their difference is small and requires replication. See [export checks and per-digit results](reports/cognition.md#can-a-protected-arithmetic-update-survive-export). The independent tests require both product wordings and count every search lost against the 120B teacher.
+
+### Could the final weights fix a repeated verdict?
+
+**The first test had no missed verdicts to recover.** On six held topics the original Low file got both first tokens right on every opposite-question pair. This held for two histories and two wordings. Both directions of the edit tied the original. This differs from the independent searches where Low repeated YES on 23 pairs with correct evidence.
+
+The [readout replay](reports/cognition.md#can-editing-the-last-normalization-weights-recover-a-lost-distinction) reproduced the physical model's winning token in every verification case. Each export with its adapter used 1,621,321,088 bytes. We are [replaying the 76 supported pairs](ACTIVATIONS.md#is-the-final-score-already-ordered-on-the-actual-missed-searches) with the student's own lookup histories. The edits are frozen. No fitting uses these evaluation pairs.
+
+### What changed when the student thought only after both searches?
+
+**The same 3.25B file solved 38 of 64 searches instead of 15.** We held its two short calls and both tool responses fixed. Changing only the last reply gained 28 searches and lost five. It got both sides of six one-digit changes right. Neither short control solved a single pair. The [paired comparison](reports/cognition.md#does-saving-deliberation-for-the-last-reply-help) resamples the same 16 lots. These lots motivated the change, so a new test is needed to assess generalization.
+
+| Last reply | All fields /64 | Solved /64 | Kept of teacher's 57 | Both sides /16 | Correct withdrawals /16 | Tokens across all turns |
+|---|---:|---:|---:|---:|---:|---:|
+| Direct, 24 tokens | 21 | 15 | 12 | 0 | 6 | 1,891 |
+| Work instruction, immediate reply | 34 | 17 | 11 | 0 | 11 | 1,911 |
+| Work instruction, up to 768 with space to finish | 63 | 38 | 34 | 6 | 8 | 46,402 |
+
+The longer reply got all 16 original pass cases right but just six of the 16 opposite cases. It made eight unsupported decisions, all after withdrawal. It still missed 23 searches the teacher solved. Reserving time changed the amount of work and the reply schedule. It saved no model bytes. The [transfer test](ACTIVATIONS.md#does-deliberation-help-after-the-last-lookup) applies this schedule to Low's own searches.
 
 ### Could the wider student use a corrected sensor test?
 

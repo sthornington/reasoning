@@ -719,6 +719,7 @@ def intact():
     import rule_card_pull_report
     import rule_card_sites_report
     import rule_choice_map_report
+    import rule_cold_finish
     import rule_cold_room_report
     import rule_conservation
     import rule_exchange_report
@@ -749,6 +750,8 @@ def intact():
     import rule_switch_gap
     import rule_tool_center_report
     import rule_verdict_audit
+    import rule_verdict_report
+    import rule_verdict_search
     import rule_width_mix_report
     import rule_width_repeat
 
@@ -840,6 +843,7 @@ def intact():
         + behavior(trial.calc, trial.calc.reset)
         + rule_card_contrast_report.deployment(trial.calc)
         + rule_cold_room_report.report()
+        + rule_cold_finish.results()
         + rule_slot_rules.report()
         + rule_pair_distill_report.report()
         + behavior(trial.paired, trial.paired.reset)
@@ -849,6 +853,8 @@ def intact():
         + rule_card_contrast_report.deployment(trial.spaces)
         + rule_math_guard_report.retention()
         + rule_verdict_audit.report()
+        + rule_verdict_report.report()
+        + rule_verdict_search.report()
         + rule_math_guard_report.report()
         + behavior(trial.math_guard, trial.math_guard.reset)
         + rule_card_contrast_report.deployment(trial.math_guard)

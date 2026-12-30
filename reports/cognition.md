@@ -31297,6 +31297,23 @@ Tokens count the work attributable to all 192 cases, including identical shared 
 | during | deliberating | 149233 | 157.49 | 3,691.20 |
 | during | first | 176600 | shared | 3,691.20 |
 
+### Does saving deliberation for the last reply help?
+
+The [timing test](ACTIVATIONS.md#does-deliberation-help-after-the-last-lookup) reuses each model's own two direct requests, including errors and early stops. Only searches that used both calls receive a new final prompt. Immediate closes the work field right away. Reserve allows up to 768 tokens with the same work instruction. Tokens include the two original calls when made. Kept and missed compare strict successes with the 120B deliberating teacher.
+
+| File | Final policy | Two calls /64 | Format | Solved | Kept | Missed | Both /16 | Withdrawn /16 | Unsupported | Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| during | direct | 64 | 21 | 15 | 12 | 45 | 0 | 6 | 0 | 1891 |
+| during | immediate | 64 | 34 | 17 | 11 | 46 | 0 | 11 | 0 | 1911 |
+| during | reserve | 64 | 63 | 38 | 34 | 23 | 6 | 8 | 8 | 46402 |
+
+Each contrast counts correction pairs gained and lost by Reserve against the indicated control. Intervals resample the 16 lots jointly. The wider student motivated the schedule. Low tests it in a second file on the same lots.
+
+| File | Control | Gained | Lost | Difference in points | Lower | Upper |
+|---|---|---:|---:|---:|---:|---:|
+| during | direct | 6 | 0 | +37.5 | +18.8 | +62.5 |
+| during | immediate | 6 | 0 | +37.5 | +18.8 | +62.5 |
+
 ### Did learning paired changes preserve decisions inside Path?
 
 The [paired training protocol](ACTIVATIONS.md#can-the-smaller-file-learn-which-internal-change-goes-with-a-new-answer) leaves Path's 2,785,542,144 parameters, 1,621,321,088 deployment bytes and 1,249,632 adapter bytes unchanged. High targets layers 5, 10, 18, 20. Low targets 3, 12, 13, 23. Reverse flips the High target. Answers uses only the shared action and reasoning losses. All four started from the same compressed file and passed reload and rollback tests.
@@ -32057,6 +32074,21 @@ The paired files are retrospective controls. The [arithmetic prediction](ACTIVAT
 | paired-low | Products | 11 | 1 | 0 | 0 | 0 | 21 |
 | paired-low | All searches | 133 | 10 | 5 | 0 | 4 | 57 |
 | paired-low | All readings | 43 | 0 | 0 | 0 | 0 | 5 |
+| math-joint | Products | 22 | 14 | 2 | 2 | 2 | 10 |
+| math-joint | All searches | 114 | 14 | 28 | 3 | 27 | 77 |
+| math-joint | All readings | 44 | 1 | 0 | 0 | 0 | 4 |
+| math-read | Products | 15 | 9 | 4 | 4 | 4 | 17 |
+| math-read | All searches | 123 | 9 | 14 | 1 | 13 | 68 |
+| math-read | All readings | 44 | 1 | 0 | 0 | 0 | 4 |
+| math-after | Products | 15 | 7 | 2 | 2 | 2 | 17 |
+| math-after | All searches | 128 | 1 | 1 | 0 | 1 | 63 |
+| math-after | All readings | 43 | 0 | 0 | 0 | 0 | 5 |
+| math-permuted | Products | 16 | 9 | 3 | 3 | 3 | 16 |
+| math-permuted | All searches | 124 | 10 | 14 | 1 | 13 | 67 |
+| math-permuted | All readings | 44 | 1 | 0 | 0 | 0 | 4 |
+| math-throughout | Products | 12 | 5 | 3 | 3 | 3 | 20 |
+| math-throughout | All searches | 128 | 1 | 1 | 0 | 1 | 63 |
+| math-throughout | All readings | 43 | 0 | 0 | 0 | 0 | 5 |
 
 ### When the evidence is right, does the verdict change?
 
@@ -32079,6 +32111,11 @@ Supported requires that both sides of an opposite-question pair have the exact r
 | span-output | All searches | 74 | 54 | 32 | 10 | 54 | 13 | 31 | 10 | 0 |
 | span-both | All searches | 9 | 5 | 1 | 2 | 6 | 4 | 0 | 1 | 1 |
 | span-flip | All searches | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| math-joint | All searches | 114 | 17 | 11 | 6 | 61 | 45 | 10 | 5 | 1 |
+| math-read | All searches | 123 | 20 | 14 | 5 | 65 | 47 | 13 | 4 | 1 |
+| math-after | All searches | 128 | 28 | 21 | 5 | 72 | 49 | 19 | 4 | 0 |
+| math-permuted | All searches | 124 | 19 | 15 | 3 | 66 | 48 | 15 | 3 | 0 |
+| math-throughout | All searches | 128 | 30 | 23 | 5 | 74 | 49 | 21 | 4 | 0 |
 | 120B long | All readings | 48 | 0 | 0 | 0 | 24 | 24 | 0 | 0 | 0 |
 | 120B short | All readings | 33 | 13 | 0 | 13 | 22 | 11 | 0 | 11 | 0 |
 | during | All readings | 37 | 9 | 5 | 3 | 22 | 14 | 5 | 3 | 0 |
@@ -32092,6 +32129,11 @@ Supported requires that both sides of an opposite-question pair have the exact r
 | span-output | All readings | 27 | 11 | 7 | 0 | 14 | 7 | 7 | 0 | 0 |
 | span-both | All readings | 27 | 17 | 9 | 7 | 20 | 4 | 9 | 7 | 0 |
 | span-flip | All readings | 29 | 15 | 0 | 15 | 20 | 7 | 0 | 13 | 0 |
+| math-joint | All readings | 44 | 4 | 4 | 0 | 24 | 20 | 4 | 0 | 0 |
+| math-read | All readings | 44 | 4 | 4 | 0 | 24 | 20 | 4 | 0 | 0 |
+| math-after | All readings | 43 | 4 | 3 | 0 | 23 | 20 | 3 | 0 | 0 |
+| math-permuted | All readings | 44 | 4 | 4 | 0 | 24 | 20 | 4 | 0 | 0 |
+| math-throughout | All readings | 43 | 4 | 3 | 0 | 23 | 20 | 3 | 0 | 0 |
 
 The first table compares different subsets. Below, keep exactly the pairs supported by all five files in the table. This isolates verdicts on overlapping successes in routing and citation. It does not estimate performance on all questions.
 
@@ -32107,6 +32149,436 @@ The first table compares different subsets. Below, keep exactly the pairs suppor
 | paired-high | All readings | 22 | 19 | 3 | 0 | 0 |
 | paired-answers | All readings | 22 | 19 | 3 | 0 | 0 |
 | paired-low | All readings | 22 | 19 | 3 | 0 | 0 |
+
+### Can editing the last normalization weights recover a lost distinction?
+
+The [paired readout experiment](ACTIVATIONS.md#does-the-model-distinguish-opposite-questions-behind-a-repeated-verdict) uses the exported Low student. Reading supplies both records directly. Both supplies a completed two-call history. Each condition contains the same six pairs of opposite questions. Select fits the change. Check uses different topics. Reworded repeats the Check topics with new wording. These are first-token diagnostics, with no autonomous tool use.
+
+Ordered counts pairs where the YES minus NO score is higher on the YES question. Right requires both correct first tokens against the entire vocabulary. YES and NO count repeated decisions. Reversed counts pairs where both decisions were backwards. Other means at least one winner was a different token. Gains and losses compare fully correct pairs with the parent.
+
+| Panel | Change | History | Ordered /6 | Right | YES | NO | Reversed | Other | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| select | parent | reading | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| select | parent | both | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| select | center | reading | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| select | center | both | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| select | reverse | reading | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| select | reverse | both | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| select | ideal | reading | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| select | ideal | both | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| check | parent | reading | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| check | parent | both | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| check | center | reading | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| check | center | both | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| check | reverse | reading | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| check | reverse | both | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| check | ideal | reading | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| check | ideal | both | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reworded | parent | reading | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reworded | parent | both | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reworded | center | reading | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reworded | center | both | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reworded | reverse | reading | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reworded | reverse | both | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reworded | ideal | reading | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reworded | ideal | both | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Center fits a common shift for each training pair without telling the fit which answer is correct. Reverse applies the opposite change. Ideal centers the scores separately using both questions at evaluation time. It illustrates the effect of removing a shared bias and cannot run on a single question.
+
+Tool controls count the correct first token on twelve prompts per condition. Missing needs the fact database first. Supplied needs the archive. The fit targets zero change in the YES minus NO score for these controls, which leaves the other vocabulary scores unconstrained.
+
+| Panel | Change | Fact /12 | Gained | Lost | Archive /12 | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| select | parent | 12 | 0 | 0 | 10 | 0 | 0 |
+| select | center | 12 | 0 | 0 | 10 | 0 | 0 |
+| select | reverse | 12 | 0 | 0 | 10 | 0 | 0 |
+| check | parent | 12 | 0 | 0 | 4 | 0 | 0 |
+| check | center | 12 | 0 | 0 | 4 | 0 | 0 |
+| check | reverse | 12 | 0 | 0 | 4 | 0 | 0 |
+| reworded | parent | 7 | 0 | 0 | 7 | 0 | 0 |
+| reworded | center | 7 | 0 | 0 | 7 | 0 | 0 |
+| reworded | reverse | 8 | 1 | 0 | 7 | 0 | 0 |
+
+The largest requested change was capped at 10.00% by dividing the fitted vector by 9.94. Both exports use 1,621,321,088 bytes including the unchanged adapter. Only the 3,072 final normalization scales could change. Each file was compared byte by byte outside those scales.
+
+The CPU replay recomputed all 131,072 token scores from each of 144 final vectors. It checked the YES and NO scores, best competing token and score, and overall winner against 144 full parent runs and six full runs for each export. The maximum absolute score discrepancy was 9.54e-07. All six rollback vectors and recorded logits matched exactly. This check measures neither latency nor runtime memory.
+
+### Can a protected arithmetic update survive export?
+
+The [five edits](ACTIVATIONS.md#can-a-protected-arithmetic-update-keep-the-recovered-searches) retain High's 2,785,542,144 parameters and 1,621,321,088 deployment bytes. Joint changes both adapter factors. Read changes only the input factor. After and Permuted project that same change away from the tool activations or a shuffled basis and restore its strength. Throughout projects after every update. All five reloaded their weights and predictions. Both rollback checks passed.
+
+Each basis uses 1,738 distinct prefixes at a single layer. Size is the mean Frobenius norm of the effective weight change across the sixteen layers. Mismatch is the largest relative difference from Read in any layer. Inside is the mean fraction of the change in the original protected span, measured by norm. Losses average 64 updates. The projected copies reuse Read's fit.
+
+| File | Size | Mismatch | Inside | Digit loss | KL from During |
+|---|---:|---:|---:|---:|---:|
+| math-joint | 0.48766 | 67.224% | 58.995% | 0.24582 | 0.28148 |
+| math-read | 0.33962 | 0.000% | 62.431% | 0.36394 | 0.38339 |
+| math-after | 0.33962 | 0.001% | 0.024% | – | – |
+| math-permuted | 0.33962 | 0.001% | 59.992% | – | – |
+| math-throughout | 0.29765 | 35.305% | 0.028% | 0.43942 | 0.45527 |
+
+Earlier digits are supplied. Each context has 64 reserved products. Direct starts just after the space in the response. Expression starts after the equals sign in a supplied calculation. A pair needs both three-digit products. During is the wider intermediate teacher.
+
+| File | Context | Hundreds | Tens | Ones | All digits | Pairs /32 |
+|---|---|---:|---:|---:|---:|---:|
+| during | direct | 62 | 64 | 64 | 62 | 30 |
+| during | expression | 64 | 63 | 64 | 63 | 31 |
+| paired-high | direct | 58 | 49 | 54 | 38 | 14 |
+| paired-high | expression | 54 | 45 | 58 | 37 | 14 |
+| math-joint | direct | 61 | 59 | 63 | 55 | 24 |
+| math-joint | expression | 62 | 59 | 64 | 57 | 26 |
+| math-read | direct | 62 | 58 | 58 | 51 | 21 |
+| math-read | expression | 60 | 51 | 61 | 47 | 17 |
+| math-after | direct | 61 | 57 | 58 | 51 | 22 |
+| math-after | expression | 58 | 50 | 61 | 44 | 16 |
+| math-permuted | direct | 62 | 58 | 56 | 50 | 20 |
+| math-permuted | expression | 58 | 51 | 60 | 44 | 16 |
+| math-throughout | direct | 60 | 57 | 56 | 47 | 17 |
+| math-throughout | expression | 57 | 47 | 57 | 39 | 14 |
+
+On the 24 protected and 72 reserved tool prompts, count next-token predictions before and after the edit with earlier correct tokens supplied. Gained and lost refer to individual tokens relative to High. Changed includes wrong answers replaced by different wrong answers. Complete requires all tokens of a single action. Independent generation is measured separately.
+
+| File | Set | Tokens | High correct | Now correct | Gained | Lost | Changed | Complete |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| paired-high | protected | 200 | 200 | 200 | 0 | 0 | 0 | 24 |
+| paired-high | reserved | 600 | 594 | 594 | 0 | 0 | 0 | 66 |
+| math-joint | protected | 200 | 200 | 199 | 0 | 1 | 1 | 23 |
+| math-joint | reserved | 600 | 594 | 591 | 2 | 5 | 7 | 63 |
+| math-read | protected | 200 | 200 | 198 | 0 | 2 | 2 | 22 |
+| math-read | reserved | 600 | 594 | 592 | 2 | 4 | 6 | 64 |
+| math-after | protected | 200 | 200 | 200 | 0 | 0 | 0 | 24 |
+| math-after | reserved | 600 | 594 | 595 | 1 | 0 | 1 | 67 |
+| math-permuted | protected | 200 | 200 | 199 | 0 | 1 | 1 | 23 |
+| math-permuted | reserved | 600 | 594 | 594 | 2 | 2 | 4 | 66 |
+| math-throughout | protected | 200 | 200 | 200 | 0 | 0 | 0 | 24 |
+| math-throughout | reserved | 600 | 594 | 595 | 1 | 0 | 1 | 67 |
+
+### Did arithmetic training keep independent searches?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | math-joint | intact | All searches | 192 | 29 | 114 | 100 | 15 | 47 | 28 | 19 | 21 | 3 |
+| direct | math-joint | intact | All readings | 48 | 36 | 44 | 10 | 2 | 33 | 30 | 3 | 4 | 2 |
+| direct | math-joint | paired-high | All searches | 192 | 128 | 114 | 14 | 28 | 47 | 28 | 19 | 2 | 3 |
+| direct | math-joint | paired-high | All readings | 48 | 43 | 44 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-joint | slope-path | All searches | 192 | 7 | 114 | 108 | 1 | 47 | 28 | 19 | 24 | 0 |
+| direct | math-joint | slope-path | All readings | 48 | 26 | 44 | 18 | 0 | 33 | 30 | 3 | 8 | 0 |
+| direct | math-joint | during | All searches | 192 | 105 | 114 | 45 | 36 | 47 | 28 | 19 | 3 | 12 |
+| direct | math-joint | during | All readings | 48 | 37 | 44 | 7 | 0 | 33 | 30 | 3 | 3 | 0 |
+| direct | math-joint | math-read | All searches | 192 | 123 | 114 | 8 | 17 | 47 | 28 | 19 | 1 | 2 |
+| direct | math-joint | math-read | All readings | 48 | 44 | 44 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-joint | math-after | All searches | 192 | 128 | 114 | 13 | 27 | 47 | 28 | 19 | 2 | 3 |
+| direct | math-joint | math-after | All readings | 48 | 43 | 44 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-joint | math-permuted | All searches | 192 | 124 | 114 | 7 | 17 | 47 | 28 | 19 | 1 | 2 |
+| direct | math-joint | math-permuted | All readings | 48 | 44 | 44 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-joint | math-throughout | All searches | 192 | 128 | 114 | 14 | 28 | 47 | 28 | 19 | 2 | 4 |
+| direct | math-joint | math-throughout | All readings | 48 | 43 | 44 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-read | intact | All searches | 192 | 29 | 123 | 109 | 15 | 47 | 29 | 18 | 22 | 3 |
+| direct | math-read | intact | All readings | 48 | 36 | 44 | 10 | 2 | 33 | 30 | 3 | 4 | 2 |
+| direct | math-read | paired-high | All searches | 192 | 128 | 123 | 9 | 14 | 47 | 29 | 18 | 1 | 1 |
+| direct | math-read | paired-high | All readings | 48 | 43 | 44 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-read | slope-path | All searches | 192 | 7 | 123 | 116 | 0 | 47 | 29 | 18 | 25 | 0 |
+| direct | math-read | slope-path | All readings | 48 | 26 | 44 | 18 | 0 | 33 | 30 | 3 | 8 | 0 |
+| direct | math-read | during | All searches | 192 | 105 | 123 | 48 | 30 | 47 | 29 | 18 | 3 | 11 |
+| direct | math-read | during | All readings | 48 | 37 | 44 | 7 | 0 | 33 | 30 | 3 | 3 | 0 |
+| direct | math-read | math-joint | All searches | 192 | 114 | 123 | 17 | 8 | 47 | 29 | 18 | 2 | 1 |
+| direct | math-read | math-joint | All readings | 48 | 44 | 44 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-read | math-after | All searches | 192 | 128 | 123 | 8 | 13 | 47 | 29 | 18 | 1 | 1 |
+| direct | math-read | math-after | All readings | 48 | 43 | 44 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-read | math-permuted | All searches | 192 | 124 | 123 | 2 | 3 | 47 | 29 | 18 | 0 | 0 |
+| direct | math-read | math-permuted | All readings | 48 | 44 | 44 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-read | math-throughout | All searches | 192 | 128 | 123 | 9 | 14 | 47 | 29 | 18 | 1 | 2 |
+| direct | math-read | math-throughout | All readings | 48 | 43 | 44 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-after | intact | All searches | 192 | 29 | 128 | 114 | 15 | 47 | 29 | 18 | 22 | 3 |
+| direct | math-after | intact | All readings | 48 | 36 | 43 | 10 | 3 | 33 | 30 | 3 | 4 | 2 |
+| direct | math-after | paired-high | All searches | 192 | 128 | 128 | 1 | 1 | 47 | 29 | 18 | 0 | 0 |
+| direct | math-after | paired-high | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-after | slope-path | All searches | 192 | 7 | 128 | 121 | 0 | 47 | 29 | 18 | 25 | 0 |
+| direct | math-after | slope-path | All readings | 48 | 26 | 43 | 18 | 1 | 33 | 30 | 3 | 8 | 0 |
+| direct | math-after | during | All searches | 192 | 105 | 128 | 46 | 23 | 47 | 29 | 18 | 3 | 11 |
+| direct | math-after | during | All readings | 48 | 37 | 43 | 6 | 0 | 33 | 30 | 3 | 3 | 0 |
+| direct | math-after | math-joint | All searches | 192 | 114 | 128 | 27 | 13 | 47 | 29 | 18 | 3 | 2 |
+| direct | math-after | math-joint | All readings | 48 | 44 | 43 | 0 | 1 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-after | math-read | All searches | 192 | 123 | 128 | 13 | 8 | 47 | 29 | 18 | 1 | 1 |
+| direct | math-after | math-read | All readings | 48 | 44 | 43 | 0 | 1 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-after | math-permuted | All searches | 192 | 124 | 128 | 13 | 9 | 47 | 29 | 18 | 1 | 1 |
+| direct | math-after | math-permuted | All readings | 48 | 44 | 43 | 0 | 1 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-after | math-throughout | All searches | 192 | 128 | 128 | 1 | 1 | 47 | 29 | 18 | 0 | 1 |
+| direct | math-after | math-throughout | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-permuted | intact | All searches | 192 | 29 | 124 | 110 | 15 | 47 | 29 | 18 | 22 | 3 |
+| direct | math-permuted | intact | All readings | 48 | 36 | 44 | 10 | 2 | 33 | 30 | 3 | 4 | 2 |
+| direct | math-permuted | paired-high | All searches | 192 | 128 | 124 | 10 | 14 | 47 | 29 | 18 | 1 | 1 |
+| direct | math-permuted | paired-high | All readings | 48 | 43 | 44 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-permuted | slope-path | All searches | 192 | 7 | 124 | 118 | 1 | 47 | 29 | 18 | 25 | 0 |
+| direct | math-permuted | slope-path | All readings | 48 | 26 | 44 | 18 | 0 | 33 | 30 | 3 | 8 | 0 |
+| direct | math-permuted | during | All searches | 192 | 105 | 124 | 50 | 31 | 47 | 29 | 18 | 3 | 11 |
+| direct | math-permuted | during | All readings | 48 | 37 | 44 | 7 | 0 | 33 | 30 | 3 | 3 | 0 |
+| direct | math-permuted | math-joint | All searches | 192 | 114 | 124 | 17 | 7 | 47 | 29 | 18 | 2 | 1 |
+| direct | math-permuted | math-joint | All readings | 48 | 44 | 44 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-permuted | math-read | All searches | 192 | 123 | 124 | 3 | 2 | 47 | 29 | 18 | 0 | 0 |
+| direct | math-permuted | math-read | All readings | 48 | 44 | 44 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-permuted | math-after | All searches | 192 | 128 | 124 | 9 | 13 | 47 | 29 | 18 | 1 | 1 |
+| direct | math-permuted | math-after | All readings | 48 | 43 | 44 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-permuted | math-throughout | All searches | 192 | 128 | 124 | 10 | 14 | 47 | 29 | 18 | 1 | 2 |
+| direct | math-permuted | math-throughout | All readings | 48 | 43 | 44 | 1 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-throughout | intact | All searches | 192 | 29 | 128 | 114 | 15 | 47 | 30 | 17 | 23 | 3 |
+| direct | math-throughout | intact | All readings | 48 | 36 | 43 | 10 | 3 | 33 | 30 | 3 | 4 | 2 |
+| direct | math-throughout | paired-high | All searches | 192 | 128 | 128 | 1 | 1 | 47 | 30 | 17 | 1 | 0 |
+| direct | math-throughout | paired-high | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-throughout | slope-path | All searches | 192 | 7 | 128 | 121 | 0 | 47 | 30 | 17 | 26 | 0 |
+| direct | math-throughout | slope-path | All readings | 48 | 26 | 43 | 18 | 1 | 33 | 30 | 3 | 8 | 0 |
+| direct | math-throughout | during | All searches | 192 | 105 | 128 | 45 | 22 | 47 | 30 | 17 | 3 | 10 |
+| direct | math-throughout | during | All readings | 48 | 37 | 43 | 6 | 0 | 33 | 30 | 3 | 3 | 0 |
+| direct | math-throughout | math-joint | All searches | 192 | 114 | 128 | 28 | 14 | 47 | 30 | 17 | 4 | 2 |
+| direct | math-throughout | math-joint | All readings | 48 | 44 | 43 | 0 | 1 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-throughout | math-read | All searches | 192 | 123 | 128 | 14 | 9 | 47 | 30 | 17 | 2 | 1 |
+| direct | math-throughout | math-read | All readings | 48 | 44 | 43 | 0 | 1 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-throughout | math-after | All searches | 192 | 128 | 128 | 1 | 1 | 47 | 30 | 17 | 1 | 0 |
+| direct | math-throughout | math-after | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| direct | math-throughout | math-permuted | All searches | 192 | 124 | 128 | 14 | 10 | 47 | 30 | 17 | 2 | 1 |
+| direct | math-throughout | math-permuted | All readings | 48 | 44 | 43 | 0 | 1 | 33 | 30 | 3 | 0 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | math-joint | Database then web | 96 | 0 | 50 | 50 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-joint | Database | 48 | 0 | 41 | 41 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-joint | Web | 48 | 29 | 23 | 9 | 15 | 14 | 1 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-joint | Read | 48 | 36 | 44 | 10 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | math-read | Database then web | 96 | 0 | 63 | 63 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-read | Database | 48 | 0 | 39 | 39 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-read | Web | 48 | 29 | 21 | 7 | 15 | 12 | 3 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-read | Read | 48 | 36 | 44 | 10 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | math-after | Database then web | 96 | 0 | 73 | 73 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-after | Database | 48 | 0 | 34 | 34 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-after | Web | 48 | 29 | 21 | 7 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-after | Read | 48 | 36 | 43 | 10 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+| direct | math-permuted | Database then web | 96 | 0 | 63 | 63 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-permuted | Database | 48 | 0 | 40 | 40 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-permuted | Web | 48 | 29 | 21 | 7 | 15 | 14 | 1 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-permuted | Read | 48 | 36 | 44 | 10 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | math-throughout | Database then web | 96 | 0 | 74 | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-throughout | Database | 48 | 0 | 33 | 33 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-throughout | Web | 48 | 29 | 21 | 7 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-throughout | Read | 48 | 36 | 43 | 10 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+
+The table below counts individual tool decisions against paired-high. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | paired-high | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | math-joint | Database then web | 96 | 73 | 50 | 3 | 26 | 0 | 10 | 15 | 0 | 0 | 1 | 0 |
+| direct | math-joint | Database | 48 | 34 | 41 | 9 | 2 | 0 | 1 | 0 | 0 | 0 | 1 | 0 |
+| direct | math-joint | Web | 48 | 21 | 23 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-joint | Read | 48 | 43 | 44 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-read | Database then web | 96 | 73 | 63 | 2 | 12 | 0 | 7 | 5 | 0 | 0 | 0 | 0 |
+| direct | math-read | Database | 48 | 34 | 39 | 7 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | math-read | Web | 48 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-read | Read | 48 | 43 | 44 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-after | Database then web | 96 | 73 | 73 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-after | Database | 48 | 34 | 34 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | math-after | Web | 48 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-after | Read | 48 | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-permuted | Database then web | 96 | 73 | 63 | 3 | 13 | 0 | 6 | 7 | 0 | 0 | 0 | 0 |
+| direct | math-permuted | Database | 48 | 34 | 40 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | math-permuted | Web | 48 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-permuted | Read | 48 | 43 | 44 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-throughout | Database then web | 96 | 73 | 74 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-throughout | Database | 48 | 34 | 33 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | math-throughout | Web | 48 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | math-throughout | Read | 48 | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | math-joint | intact | All searches | All | 100 | 15 | 23 | 0 | 1 | 2.38419e-07 |
+| direct | math-joint | intact | All searches | Teacher | 21 | 3 | 11 | 2 | 11 | 0.0065918 |
+| direct | math-joint | intact | All readings | All | 10 | 2 | 10 | 2 | 12 | 0.0385742 |
+| direct | math-joint | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | math-joint | paired-high | All searches | All | 14 | 28 | 3 | 14 | 7 | 0.0211487 |
+| direct | math-joint | paired-high | All searches | Teacher | 2 | 3 | 1 | 2 | 21 | 1 |
+| direct | math-joint | paired-high | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | math-joint | paired-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-joint | slope-path | All searches | All | 108 | 1 | 24 | 0 | 0 | 1.19209e-07 |
+| direct | math-joint | slope-path | All searches | Teacher | 24 | 0 | 15 | 0 | 9 | 6.10352e-05 |
+| direct | math-joint | slope-path | All readings | All | 18 | 0 | 17 | 0 | 7 | 1.52588e-05 |
+| direct | math-joint | slope-path | All readings | Teacher | 8 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | math-joint | during | All searches | All | 45 | 36 | 11 | 5 | 8 | 0.35849 |
+| direct | math-joint | during | All searches | Teacher | 3 | 12 | 2 | 8 | 14 | 0.0742188 |
+| direct | math-joint | during | All readings | All | 7 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | math-joint | during | All readings | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | math-joint | math-read | All searches | All | 8 | 17 | 5 | 15 | 4 | 0.0931396 |
+| direct | math-joint | math-read | All searches | Teacher | 1 | 2 | 1 | 2 | 21 | 1 |
+| direct | math-joint | math-read | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-joint | math-read | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-joint | math-after | All searches | All | 13 | 27 | 3 | 15 | 6 | 0.0145035 |
+| direct | math-joint | math-after | All searches | Teacher | 2 | 3 | 1 | 2 | 21 | 1 |
+| direct | math-joint | math-after | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | math-joint | math-after | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-joint | math-permuted | All searches | All | 7 | 17 | 5 | 13 | 6 | 0.0991821 |
+| direct | math-joint | math-permuted | All searches | Teacher | 1 | 2 | 1 | 2 | 21 | 1 |
+| direct | math-joint | math-permuted | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-joint | math-permuted | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-joint | math-throughout | All searches | All | 14 | 28 | 3 | 14 | 7 | 0.0182953 |
+| direct | math-joint | math-throughout | All searches | Teacher | 2 | 4 | 1 | 2 | 21 | 0.75 |
+| direct | math-joint | math-throughout | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | math-joint | math-throughout | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-read | intact | All searches | All | 109 | 15 | 23 | 0 | 1 | 2.38419e-07 |
+| direct | math-read | intact | All searches | Teacher | 22 | 3 | 11 | 2 | 11 | 0.00634766 |
+| direct | math-read | intact | All readings | All | 10 | 2 | 10 | 2 | 12 | 0.0385742 |
+| direct | math-read | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | math-read | paired-high | All searches | All | 9 | 14 | 5 | 7 | 12 | 0.391602 |
+| direct | math-read | paired-high | All searches | Teacher | 1 | 1 | 0 | 0 | 24 | 1 |
+| direct | math-read | paired-high | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | math-read | paired-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-read | slope-path | All searches | All | 116 | 0 | 24 | 0 | 0 | 1.19209e-07 |
+| direct | math-read | slope-path | All searches | Teacher | 25 | 0 | 15 | 0 | 9 | 6.10352e-05 |
+| direct | math-read | slope-path | All readings | All | 18 | 0 | 17 | 0 | 7 | 1.52588e-05 |
+| direct | math-read | slope-path | All readings | Teacher | 8 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | math-read | during | All searches | All | 48 | 30 | 15 | 4 | 5 | 0.0685158 |
+| direct | math-read | during | All searches | Teacher | 3 | 11 | 1 | 7 | 16 | 0.0625 |
+| direct | math-read | during | All readings | All | 7 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | math-read | during | All readings | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | math-read | math-joint | All searches | All | 17 | 8 | 15 | 5 | 4 | 0.0931396 |
+| direct | math-read | math-joint | All searches | Teacher | 2 | 1 | 2 | 1 | 21 | 1 |
+| direct | math-read | math-joint | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-read | math-joint | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-read | math-after | All searches | All | 8 | 13 | 4 | 7 | 13 | 0.34082 |
+| direct | math-read | math-after | All searches | Teacher | 1 | 1 | 0 | 0 | 24 | 1 |
+| direct | math-read | math-after | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | math-read | math-after | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-read | math-permuted | All searches | All | 2 | 3 | 2 | 3 | 19 | 1 |
+| direct | math-read | math-permuted | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-read | math-permuted | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-read | math-permuted | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-read | math-throughout | All searches | All | 9 | 14 | 5 | 8 | 11 | 0.366211 |
+| direct | math-read | math-throughout | All searches | Teacher | 1 | 2 | 0 | 1 | 23 | 1 |
+| direct | math-read | math-throughout | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | math-read | math-throughout | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-after | intact | All searches | All | 114 | 15 | 23 | 0 | 1 | 2.38419e-07 |
+| direct | math-after | intact | All searches | Teacher | 22 | 3 | 11 | 2 | 11 | 0.00634766 |
+| direct | math-after | intact | All readings | All | 10 | 3 | 10 | 3 | 11 | 0.0922852 |
+| direct | math-after | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | math-after | paired-high | All searches | All | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | math-after | paired-high | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-after | paired-high | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-after | paired-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-after | slope-path | All searches | All | 121 | 0 | 24 | 0 | 0 | 1.19209e-07 |
+| direct | math-after | slope-path | All searches | Teacher | 25 | 0 | 15 | 0 | 9 | 6.10352e-05 |
+| direct | math-after | slope-path | All readings | All | 18 | 1 | 17 | 1 | 6 | 0.000137329 |
+| direct | math-after | slope-path | All readings | Teacher | 8 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | math-after | during | All searches | All | 46 | 23 | 16 | 4 | 4 | 0.0160999 |
+| direct | math-after | during | All searches | Teacher | 3 | 11 | 1 | 7 | 16 | 0.0625 |
+| direct | math-after | during | All readings | All | 6 | 0 | 6 | 0 | 18 | 0.03125 |
+| direct | math-after | during | All readings | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | math-after | math-joint | All searches | All | 27 | 13 | 15 | 3 | 6 | 0.0145035 |
+| direct | math-after | math-joint | All searches | Teacher | 3 | 2 | 2 | 1 | 21 | 1 |
+| direct | math-after | math-joint | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | math-after | math-joint | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-after | math-read | All searches | All | 13 | 8 | 7 | 4 | 13 | 0.34082 |
+| direct | math-after | math-read | All searches | Teacher | 1 | 1 | 0 | 0 | 24 | 1 |
+| direct | math-after | math-read | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | math-after | math-read | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-after | math-permuted | All searches | All | 13 | 9 | 7 | 5 | 12 | 0.48877 |
+| direct | math-after | math-permuted | All searches | Teacher | 1 | 1 | 0 | 0 | 24 | 1 |
+| direct | math-after | math-permuted | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | math-after | math-permuted | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-after | math-throughout | All searches | All | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | math-after | math-throughout | All searches | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | math-after | math-throughout | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-after | math-throughout | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-permuted | intact | All searches | All | 110 | 15 | 23 | 0 | 1 | 2.38419e-07 |
+| direct | math-permuted | intact | All searches | Teacher | 22 | 3 | 11 | 2 | 11 | 0.00634766 |
+| direct | math-permuted | intact | All readings | All | 10 | 2 | 10 | 2 | 12 | 0.0385742 |
+| direct | math-permuted | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | math-permuted | paired-high | All searches | All | 10 | 14 | 6 | 7 | 11 | 0.531006 |
+| direct | math-permuted | paired-high | All searches | Teacher | 1 | 1 | 0 | 0 | 24 | 1 |
+| direct | math-permuted | paired-high | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | math-permuted | paired-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-permuted | slope-path | All searches | All | 118 | 1 | 24 | 0 | 0 | 1.19209e-07 |
+| direct | math-permuted | slope-path | All searches | Teacher | 25 | 0 | 15 | 0 | 9 | 6.10352e-05 |
+| direct | math-permuted | slope-path | All readings | All | 18 | 0 | 17 | 0 | 7 | 1.52588e-05 |
+| direct | math-permuted | slope-path | All readings | Teacher | 8 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | math-permuted | during | All searches | All | 50 | 31 | 14 | 4 | 6 | 0.0721436 |
+| direct | math-permuted | during | All searches | Teacher | 3 | 11 | 1 | 7 | 16 | 0.0625 |
+| direct | math-permuted | during | All readings | All | 7 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | math-permuted | during | All readings | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | math-permuted | math-joint | All searches | All | 17 | 7 | 13 | 5 | 6 | 0.0991821 |
+| direct | math-permuted | math-joint | All searches | Teacher | 2 | 1 | 2 | 1 | 21 | 1 |
+| direct | math-permuted | math-joint | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-permuted | math-joint | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-permuted | math-read | All searches | All | 3 | 2 | 3 | 2 | 19 | 1 |
+| direct | math-permuted | math-read | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-permuted | math-read | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-permuted | math-read | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-permuted | math-after | All searches | All | 9 | 13 | 5 | 7 | 12 | 0.48877 |
+| direct | math-permuted | math-after | All searches | Teacher | 1 | 1 | 0 | 0 | 24 | 1 |
+| direct | math-permuted | math-after | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | math-permuted | math-after | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-permuted | math-throughout | All searches | All | 10 | 14 | 6 | 8 | 10 | 0.509888 |
+| direct | math-permuted | math-throughout | All searches | Teacher | 1 | 2 | 0 | 1 | 23 | 1 |
+| direct | math-permuted | math-throughout | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | math-permuted | math-throughout | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-throughout | intact | All searches | All | 114 | 15 | 23 | 0 | 1 | 2.38419e-07 |
+| direct | math-throughout | intact | All searches | Teacher | 23 | 3 | 11 | 2 | 11 | 0.00634766 |
+| direct | math-throughout | intact | All readings | All | 10 | 3 | 10 | 3 | 11 | 0.0922852 |
+| direct | math-throughout | intact | All readings | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | math-throughout | paired-high | All searches | All | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | math-throughout | paired-high | All searches | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | math-throughout | paired-high | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-throughout | paired-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-throughout | slope-path | All searches | All | 121 | 0 | 24 | 0 | 0 | 1.19209e-07 |
+| direct | math-throughout | slope-path | All searches | Teacher | 26 | 0 | 15 | 0 | 9 | 6.10352e-05 |
+| direct | math-throughout | slope-path | All readings | All | 18 | 1 | 17 | 1 | 6 | 0.000137329 |
+| direct | math-throughout | slope-path | All readings | Teacher | 8 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | math-throughout | during | All searches | All | 45 | 22 | 16 | 4 | 4 | 0.0160999 |
+| direct | math-throughout | during | All searches | Teacher | 3 | 10 | 2 | 7 | 15 | 0.144531 |
+| direct | math-throughout | during | All readings | All | 6 | 0 | 6 | 0 | 18 | 0.03125 |
+| direct | math-throughout | during | All readings | Teacher | 3 | 0 | 3 | 0 | 21 | 0.25 |
+| direct | math-throughout | math-joint | All searches | All | 28 | 14 | 14 | 3 | 7 | 0.0182953 |
+| direct | math-throughout | math-joint | All searches | Teacher | 4 | 2 | 2 | 1 | 21 | 0.75 |
+| direct | math-throughout | math-joint | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | math-throughout | math-joint | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-throughout | math-read | All searches | All | 14 | 9 | 8 | 5 | 11 | 0.366211 |
+| direct | math-throughout | math-read | All searches | Teacher | 2 | 1 | 1 | 0 | 23 | 1 |
+| direct | math-throughout | math-read | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | math-throughout | math-read | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-throughout | math-after | All searches | All | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | math-throughout | math-after | All searches | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | math-throughout | math-after | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-throughout | math-after | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | math-throughout | math-permuted | All searches | All | 14 | 10 | 8 | 6 | 10 | 0.509888 |
+| direct | math-throughout | math-permuted | All searches | Teacher | 2 | 1 | 1 | 0 | 23 | 1 |
+| direct | math-throughout | math-permuted | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | math-throughout | math-permuted | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | math-joint | 18.30 | 3,460.58 |
+| direct | math-read | 18.99 | 3,460.58 |
+| direct | math-after | 20.28 | 3,460.58 |
+| direct | math-permuted | 19.12 | 3,460.58 |
+| direct | math-throughout | 20.36 | 3,460.58 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is paired-high. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | math-joint | facts | 144 | 140 | 132 | 3 | 11 | 1 | 11 | 60 | 60 | 0 |
+| direct | math-joint | web | 48 | 22 | 24 | 2 | 0 | 2 | 0 | 23 | 17 | 6 |
+| direct | math-read | facts | 144 | 140 | 135 | 3 | 8 | 2 | 7 | 60 | 59 | 1 |
+| direct | math-read | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+| direct | math-after | facts | 144 | 140 | 140 | 0 | 0 | 0 | 0 | 60 | 57 | 3 |
+| direct | math-after | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+| direct | math-permuted | facts | 144 | 140 | 137 | 3 | 6 | 2 | 6 | 60 | 60 | 0 |
+| direct | math-permuted | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+| direct | math-throughout | facts | 144 | 140 | 140 | 0 | 0 | 0 | 0 | 60 | 57 | 3 |
+| direct | math-throughout | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
 
 ### Which width combinations did the individual interventions predict?
 

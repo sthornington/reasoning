@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
+import rule_cold_finish as finish
 import rule_cold_room as c
 import rule_cold_room_report as report
 
@@ -91,6 +92,35 @@ class Cold(TestCase):
         changes = report.transitions(scores, self.book, data)
         self.assertIn(("withdrawn", 1, 1, 15, 15, 1, 1, 1, 0, 0), changes)
         self.assertIn(("pass", 1, 1, 16, 16, 0, 0, 0, 0, 0), changes)
+
+    def test_finish_uses_own_calls_only(self):
+        panel = finish.searches(self.book, self.ideal_run())
+        first = next(iter(panel))
+        second = list(panel)[4]
+        for key in panel:
+            if key.lot == first.lot:
+                panel[key]["actions"] = [["cutoff", "", 24]]
+                panel[key]["sources"] = []
+
+        class Engine:
+            def generate(self, requests, budget):
+                return [("", budget, False)] * len(requests)
+
+        run = finish.replay(self.book, panel, Engine())
+        self.assertEqual(run["rows"][0], panel[first])
+        self.assertEqual(len(finish.requests(self.book, panel)), 60)
+        self.assertTrue(
+            all(
+                x["cutoff"]
+                for x in finish.validate(self.book, panel, run, "reserve").values()
+            )
+        )
+        self.assertRaises(
+            ValueError, finish.validate, self.book, panel, run, "immediate"
+        )
+        run["rows"][4]["actions"][0][2] = 2
+        self.assertNotEqual(run["rows"][4], panel[second])
+        self.assertRaises(ValueError, finish.validate, self.book, panel, run, "reserve")
 
     def test_oracle_scores_and_replay(self):
         data = self.ideal_run()
