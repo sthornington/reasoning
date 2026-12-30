@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-The 1.52 GB student recovered four of seven reasoning pairs lost during compression. Its internal response to a changed premise was closer to the parent’s than the matched control’s on eight of eight calculation pairs. The control still scored one more reasoning pair overall and completed nine more searches. Both retained 44 of the 120B teacher’s 79 unaided successes.
+On two fresh draws the 1.52 GB student and its 1.86 GB parent each preserved 47 of the teacher’s 80 unaided successes. The smaller file lost four of those successes and gained four different ones. Logic and riddles account for 27 of the 33 teacher wins each model missed.
+
+[How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
 
 The 120B teacher completed one of 64 searches with a short reply allowance. With deliberation it completed all 64 and all 64 readings. On the same simulated tasks the compressed student completed 49 searches and 58 readings with short replies. The eight layers selected for verdict accuracy improved readings to 61 but reduced searches to 47.
 
@@ -9380,6 +9382,48 @@ Supplied evidence fell from 14 to 11 of 16 pairs, with one gain and four losses.
 Against the matched control, the correction won four pairs and lost five. Its 95% paired resampling range ran from seven fewer pairs to four more. We cannot attribute the improvement over uniform compression to the choice of coordinates. The correction preserved two more successes shared by the parent and teacher. All four files solved every game when we allowed spaces in the final answer. The table retains the strict scores.
 
 **The 120B teacher solved 40 of 48 unaided pairs on each of [two new draws](reports/cognition.md#does-feed-forward-correction-recover-reasoning-on-two-new-draws).** Across the two draws it also solved all 16 supplied evidence pairs and won all 24 games. Rule induction remained difficult even for the teacher, with four successes in sixteen pairs. The student files were fixed before the new draws. To call the unaided advantage repeatable here, the corrected file has to beat both uniform compression and the matched control on each draw.
+
+### Did the seven-pair loss repeat on new questions?
+
+**The first drop did not repeat.** On the two fresh draws the smaller file gained five pairs and lost four against the parent. The paired 95% resampling interval spans four fewer to six more pairs. That result leaves a material difference in either direction plausible. Four of the gains and all four losses were pairs the teacher solved.
+
+| Model | Draw A /48 | Draw B /48 | Both /96 | Teacher wins kept /80 | Evidence /16 | Strict games /24 | Games allowing spaces /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 40 | 40 | 80 | 80 | 16 | 24 | 24 |
+| Organized 1.86 GB | 24 | 26 | 50 | 47 | 12 | 18 | 21 |
+| Uniform 1.52 GB | 26 | 25 | 51 | 47 | 15 | 12 | 23 |
+
+Both students made two legal moves in every game. [Ignoring spaces between letters](reports/cognition.md#did-the-game-formatting-problem-repeat-on-the-fresh-draws) recovered 11 of the smaller model's 12 missed wins. The official score remains 12. Both students solved zero of 16 logic pairs and missed 11 of the 13 riddle pairs the teacher solved. This gap predates the file reduction.
+
+The smaller model took 330.8 seconds of batched generation versus 363.3 seconds for its parent on these questions and games. Reported buffers fell from 3,689.79 to 3,368.86 MiB. File size fell by 18.1%. Both files still store 3,244,981,248 parameters. These measurements describe one local run per model.
+
+### Could the teacher-guided logic edit move the answers far enough?
+
+**Only two of 48 missed changing pairs were within reach of the measured score movement.** We used 12 four-question groups the 120B teacher solved completely to identify 128 channels in layer 23. The same letter change matters under one rule and leaves the holder unchanged under another. This test requires an immediate letter and a stop from the student. The teacher had time to deliberate.
+
+[Editing the saved weights](reports/cognition.md#can-a-small-change-preserve-the-distinction-between-relevant-and-irrelevant-clues) left changing pairs at one of 24 on the teacher panel and five of 30 on other structures. No version solved a complete four-question group. The teacher solved 13 of the 24 groups for which we have its answers. The reversed and shuffled edits also failed to improve the pair counts.
+
+We then calculated the [minimum movement needed for both correct letters to tie for first](reports/cognition.md#did-the-letter-scores-move-far-enough-to-change-the-answers). On the two panels the median observed movement was only 7.74% and 7.07% of that requirement. Redirecting the observed displacement perfectly would still leave 46 pairs short. This says nothing about how far other edits could move the scores.
+
+### Did correcting the full layer output help the deployed model?
+
+**The correction reduced error in isolated layers but cost 34 completed searches.** On [identical compressed inputs](reports/cognition.md#does-the-correction-help-on-the-same-unseen-compressed-inputs), fitting the parent's response cut feed-forward error for tool changes by 32.4% relative to a local correction. Once we added the incoming residual, the reduction was only 5.0%. The corresponding reductions for changes to calculations were 7.4% and 1.1%.
+
+We therefore [fitted rank-eight down projections](reports/cognition.md#can-a-down-projection-correct-the-state-passed-to-the-next-layer) to the full state passed to the next layer. This improved the isolated estimate for tool changes from 0.3104 to 0.2218 relative squared error compared with fitting only the branch. Each standalone correction adds 4,796,096 bytes. With the existing tool weights, each combined adapter is 7,192,256 bytes.
+
+| Combined adapter | Searches /192 | Newly solved | Lost | Reading /48 |
+|---|---:|---:|---:|---:|
+| Zero correction | 138 | 0 | 0 | 42 |
+| Full outgoing state | 104 | 16 | 50 | 36 |
+| Branch alone | 107 | 7 | 38 | 38 |
+| Reversed input correction | 1 | 1 | 138 | 39 |
+| Permuted outputs | 138 | 14 | 14 | 43 |
+
+Of the 50 searches lost by the full correction, [28 failed at the final answer](reports/cognition.md#do-outgoing-corrections-preserve-actual-searches), 14 on the first request and eight on an extra request. Reversing the input correction broke the first request on 135 searches. Repacking the tool adapter alone lost two searches and gained one. That is why we compare each edit with the repacked zero control. Reopening the original reproduced all its action records.
+
+**The full correction moved far off course when all layers ran together.** On 64 tool histories, its [final normalized state](reports/cognition.md#did-the-deployed-corrections-go-too-far) moved 1.034 times the desired distance along the direction toward the parent. That small overshoot accounts for only 0.001 of the original squared error. Movement perpendicular to the desired correction contributed 10.076 times the original squared error. The branch correction also finished farther from the parent, at 2.430 times the original error.
+
+The live trace includes the tool adapter, while the isolated calculation used the bare student. Both live reference files used the same repacked tool adapter, and the uniform replay matched byte for byte. The measurements show where the mismatch accumulated. They cannot establish that the perpendicular movement caused any particular failed search.
 
 ### Does closer activation matching predict better reasoning?
 

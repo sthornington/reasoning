@@ -313,7 +313,7 @@ def capture():
     print("Verified 768 histories and 12 exact recaptures", flush=True)
 
 
-def capture_file(path, expected, ids, dest):
+def capture_file(path, expected, ids, dest, *, adapter=None, held=False):
     import os
     import subprocess
 
@@ -321,6 +321,8 @@ def capture_file(path, expected, ids, dest):
 
     if len(ids) != 768 or digest(ids) != PIN or checksum(path) != expected:
         raise ValueError("Unexpected inputs or weights")
+    if held:
+        ids = ids[512:]
     env = os.environ.copy()
     env["LD_LIBRARY_PATH"] = (
         str(t.v.layer_runtime.DEST) + os.pathsep + env.get("LD_LIBRARY_PATH", "")
@@ -335,7 +337,7 @@ def capture_file(path, expected, ids, dest):
     log = dest.with_suffix(".log")
     with log.open("wb") as err:
         subprocess.run(
-            [EXE, path, "none", tmp, "4"],
+            [t.EXE if adapter else EXE, path, adapter or "none", tmp, "4"],
             env=env,
             stderr=err,
             input=payload,
@@ -349,13 +351,13 @@ def capture_file(path, expected, ids, dest):
     ):
         raise ValueError("Changed deployment or offload")
     with tmp.open("r+b") as f:
-        for j in range(12):
+        for j in range(len(ids) // 64):
             f.seek(64 * j * t.STRIDE)
             earlier = f.read(t.STRIDE)
-            f.seek((768 + j) * t.STRIDE)
+            f.seek((len(ids) + j) * t.STRIDE)
             if earlier != f.read(t.STRIDE):
                 raise ValueError("Capture did not repeat")
-        f.truncate(768 * t.STRIDE)
+        f.truncate(len(ids) * t.STRIDE)
     tmp.replace(dest)
 
 

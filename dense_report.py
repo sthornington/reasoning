@@ -2,9 +2,13 @@
 
 from collections import Counter
 
+import dense_deduction_report as deduction
 import dense_flow_fit as flow_fit
+import dense_flow_transfer as transfer
 import dense_holdout as holdout
 import dense_map_report as mapping
+import dense_output_effect as effect
+import dense_output_report as output
 import dense_path_exchange as exchange
 import dense_path_metrics as paths
 import dense_retention as retention
@@ -366,7 +370,12 @@ def report():
         *mapping.year(),
         *(line for m in ("reserve", "ordinary", "resident") for line in reasoning(m)),
         *holdout.report(),
+        *holdout.spacing(),
         *paths.report(),
         *exchange.report(),
         *flow_fit.report(),
+        *transfer.report(),
+        *deduction.report(),
+        *output.report(teacher),
+        *effect.report(),
     ]

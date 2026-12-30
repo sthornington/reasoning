@@ -34941,6 +34941,8 @@ The [registered comparison](ACTIVATIONS.md#does-the-reasoning-gain-repeat-on-new
 | Model | Unaided /96 | Arithmetic | Order | Grid | Logic | Riddle | Rule | Evidence /16 | Games /24 | Seconds | Buffers MiB |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | teacher | 80 | 16 | 15 | 16 | 16 | 13 | 4 | 16 | 24 | 1108.0 | — |
+| organized | 50 | 15 | 13 | 16 | 0 | 2 | 4 | 12 | 18 | 363.3 | 3,689.79 |
+| uniform | 51 | 16 | 13 | 16 | 0 | 3 | 3 | 15 | 12 | 330.8 | 3,368.86 |
 
 Elapsed time covers batched generation. Buffers are the student's reported server allocations. Draws A and B each have half the cases. Missed counts teacher successes absent from the student. Lost shared counts losses among the original parent's teacher successes. Gains and losses compare against uniform compression. Recovered counts original parent successes lost during compression and restored by the edit.
 
@@ -34955,6 +34957,42 @@ Elapsed time covers batched generation. Buffers are the student's reported serve
 | teacher | rule | 2 | 2 | — | — | — | — | — |
 | teacher | evidence | 8 | 8 | — | — | — | — | — |
 | teacher | games | 12 | 12 | — | — | — | — | — |
+| organized | unaided | 24 | 26 | 33 | 0 | — | — | — |
+| organized | balance | 7 | 8 | 1 | 0 | — | — | — |
+| organized | order | 6 | 7 | 3 | 0 | — | — | — |
+| organized | grid | 8 | 8 | 0 | 0 | — | — | — |
+| organized | logic | 0 | 0 | 16 | 0 | — | — | — |
+| organized | riddle | 1 | 1 | 11 | 0 | — | — | — |
+| organized | rule | 2 | 2 | 2 | 0 | — | — | — |
+| organized | evidence | 6 | 6 | 4 | 0 | — | — | — |
+| organized | games | 9 | 9 | 6 | 0 | — | — | — |
+| uniform | unaided | 26 | 25 | 33 | 4 | 0 | 0 | 0 |
+| uniform | balance | 8 | 8 | 0 | 0 | 0 | 0 | 0 |
+| uniform | order | 8 | 5 | 3 | 2 | 0 | 0 | 0 |
+| uniform | grid | 8 | 8 | 0 | 0 | 0 | 0 | 0 |
+| uniform | logic | 0 | 0 | 16 | 0 | 0 | 0 | 0 |
+| uniform | riddle | 1 | 2 | 11 | 1 | 0 | 0 | 0 |
+| uniform | rule | 1 | 2 | 3 | 1 | 0 | 0 | 0 |
+| uniform | evidence | 8 | 7 | 1 | 1 | 0 | 0 | 0 |
+| uniform | games | 6 | 6 | 12 | 9 | 0 | 0 | 0 |
+
+We count complete unaided pairs. Each row compares the second file with the first. Teacher gains and losses restrict those changes to pairs the teacher solved. Strongest is the skill with the largest net gain. Remainder removes one such skill. The 95% range resamples pairs within each skill and draw, retaining both versions of each question together. We compute the empirical bootstrap distribution exactly. It measures variation across these examples and cannot establish equivalence or transfer to new task families.
+
+| Set | First | Second | Won | Lost | Teacher gains | Teacher losses | Net | 95% range | Strongest | Remainder |
+|---|---|---|---:|---:|---:|---:|---:|---|---|---:|
+| A | organized | uniform | 4 | 2 | 3 | 2 | +2 | -2 to +7 | order | +0 |
+| B | organized | uniform | 1 | 2 | 1 | 2 | -1 | -4 to +2 | riddle | -2 |
+| Both | organized | uniform | 5 | 4 | 4 | 4 | +1 | -4 to +6 | balance, riddle | +0 |
+
+### Did the game formatting problem repeat on the fresh draws?
+
+Spaces uses the existing diagnostic that accepts spaces between three otherwise correct letters. It still requires both legal moves and a completed reply. The official measure is Strict. Both loss columns compare with the 1.86 GB parent under the indicated scoring rule.
+
+| Model | Two legal moves /24 | Strict /24 | Spaces /24 | Strict losses | Spaces losses |
+|---|---:|---:|---:|---:|---:|
+| teacher | 24 | 24 | 24 | 0 | 0 |
+| organized | 24 | 18 | 21 | 0 | 0 |
+| uniform | 24 | 12 | 23 | 9 | 1 |
 
 ### How much error reaches later layers on the CPU?
 
@@ -35045,6 +35083,207 @@ The last column counts layers where Shift is larger than Fixed. Layers are linke
 | matched-ffn | Tool history | 0.021016 | 0.055616 | -0.001114 | 0.075518 | 0.000372 | 26 |
 | matched-ffn | Work change | 0.028476 | 0.151015 | -0.003289 | 0.176202 | 0.005029 | 25 |
 | matched-ffn | Tool change | 0.026335 | 0.460750 | -0.010276 | 0.476809 | 0.075649 | 26 |
+
+### Can we compensate for changes to the compressed layer inputs?
+
+We [fit 52 feed-forward matrices](ACTIVATIONS.md#can-the-compressed-layer-recover-the-output-the-parent-would-have-produced) on the first 512 histories. Each file has 3,244,981,248 stored parameters and 1,521,970,080 bytes. This table excludes the optional tool adapter.
+
+The last two columns sum squared projected error across matrices and divide by the initial sum for each objective. The local and reversed fits have different targets. Only the paired fit and its matched control share a target here. Behavioral comparisons use the exported files.
+
+| File | Changed codes | Squared weight displacement | Remaining projected error | Relocated steps on same target |
+|---|---:|---:|---:|---:|
+| flow-paired | 10,526,915 | 182.295119 | 25.7822% | 102.7112% |
+| flow-local | 9,248,203 | 117.316792 | 3.4568% | 108.8973% |
+| flow-away | 10,527,842 | 182.452019 | 25.8581% | 102.6742% |
+
+Only the matched steps from flow-paired are deployed as flow-matched.
+
+### Does the correction help on the same unseen compressed inputs?
+
+We gave each edited branch the exact input that reached the unedited compressed model at that layer. The target is the organized parent on its own input. Only the 256 histories outside the fit enter this comparison. Each branch is replayed separately in floating point from decoded weights. The next layer never receives that replayed output.
+
+Gate and up pools the two linear projections. Branch includes the nonlinearity and down projection. Outgoing adds the incoming residual from the corresponding model. Each cell is the mean over 26 layers of squared error divided by parent energy for that group and stage. Lower is better. The four change columns use differences within pairs.
+
+| File | Stage | Prompt | Middle | End of work | Tool history | Prompt change | Middle change | Work change | Tool change |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| uniform | Gate and up | 0.033005 | 0.028185 | 0.024961 | 0.032589 | 1.476688 | 0.285275 | 0.116772 | 0.303660 |
+| uniform | Branch | 0.059270 | 0.067031 | 0.059558 | 0.077211 | 1.457631 | 0.286204 | 0.139613 | 0.321853 |
+| uniform | Outgoing | 0.029611 | 0.032447 | 0.027051 | 0.041196 | 1.445524 | 0.252565 | 0.077867 | 0.293263 |
+| restored-ffn | Gate and up | 0.020331 | 0.023293 | 0.017357 | 0.021853 | 1.477078 | 0.283034 | 0.111398 | 0.293209 |
+| restored-ffn | Branch | 0.039385 | 0.058619 | 0.045355 | 0.058192 | 1.450272 | 0.280475 | 0.128963 | 0.306756 |
+| restored-ffn | Outgoing | 0.025528 | 0.030556 | 0.024101 | 0.036351 | 1.441345 | 0.250189 | 0.075239 | 0.285921 |
+| matched-ffn | Gate and up | 0.034137 | 0.029304 | 0.026099 | 0.033096 | 1.477843 | 0.286976 | 0.118966 | 0.305103 |
+| matched-ffn | Branch | 0.060942 | 0.068870 | 0.061568 | 0.078052 | 1.459095 | 0.288257 | 0.142397 | 0.323015 |
+| matched-ffn | Outgoing | 0.029994 | 0.032864 | 0.027474 | 0.041384 | 1.446137 | 0.253461 | 0.078568 | 0.293726 |
+| flow-paired | Gate and up | 0.004170 | 0.022025 | 0.013057 | 0.004461 | 1.476532 | 0.283359 | 0.105185 | 0.201887 |
+| flow-paired | Branch | 0.008793 | 0.054557 | 0.032530 | 0.014310 | 1.445971 | 0.280026 | 0.119501 | 0.207263 |
+| flow-paired | Outgoing | 0.023229 | 0.031176 | 0.024245 | 0.036314 | 1.437074 | 0.250732 | 0.074413 | 0.271338 |
+| flow-local | Gate and up | 0.020121 | 0.023261 | 0.017260 | 0.021648 | 1.477171 | 0.282938 | 0.111359 | 0.292192 |
+| flow-local | Branch | 0.038997 | 0.058580 | 0.045204 | 0.057885 | 1.449871 | 0.280468 | 0.129038 | 0.306510 |
+| flow-local | Outgoing | 0.025396 | 0.030529 | 0.024044 | 0.036174 | 1.441102 | 0.250210 | 0.075242 | 0.285491 |
+| flow-away | Gate and up | 0.063649 | 0.031003 | 0.031032 | 0.067561 | 1.481717 | 0.291090 | 0.130386 | 0.483216 |
+| flow-away | Branch | 0.119614 | 0.076323 | 0.080143 | 0.172134 | 1.489858 | 0.293472 | 0.157887 | 0.518833 |
+| flow-away | Outgoing | 0.038458 | 0.033068 | 0.028657 | 0.055227 | 1.460573 | 0.254658 | 0.080973 | 0.353243 |
+| flow-matched | Gate and up | 0.034750 | 0.029725 | 0.026507 | 0.033079 | 1.478642 | 0.288044 | 0.119802 | 0.305826 |
+| flow-matched | Branch | 0.061902 | 0.069597 | 0.062304 | 0.077516 | 1.460230 | 0.289143 | 0.143152 | 0.323630 |
+| flow-matched | Outgoing | 0.030220 | 0.033025 | 0.027624 | 0.041447 | 1.446579 | 0.253625 | 0.078742 | 0.294085 |
+
+### Can a small change preserve the distinction between relevant and irrelevant clues?
+
+We used the [teacher’s verified answers](ACTIVATIONS.md#can-a-teacher-show-the-student-which-clue-matters) from 12 of 48 training groups. The predicted effect selected layer 23 counting from zero. Its mean prediction across discovery folds was +0.00463 logit units. This estimate includes layer selection.
+
+We raised 64 channels and lowered 64 by a quarter. The three files each contain 3,244,981,248 parameters in 1,521,970,080 bytes. All three had a squared weight displacement of 0.97555673 after decoding. The last and all rows intervene directly on activations at the last prompt position or throughout the sequence. The signed, inverse and permuted rows use saved weights with the chosen, reversed or shuffled directions. Reopen repeats the unedited file.
+
+The teacher answered with up to 768 tokens. It solved both changing questions in 14 of the 24 teacher groups, both stable questions in 15 and all four questions in 13. The student must emit a letter and then stop immediately. First scores the letter alone and Complete also requires the stop. Flip and Stable count pairs. Group counts all four. Missed counts complete teacher groups the student missed. The other 30 groups have no matched teacher results.
+
+| Panel | File | First | Complete | Flip | Stable | Group | Missed | Flip gained | Flip lost | Stable lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Teacher panel | uniform | 16/96 | 16/96 | 1/24 | 4/24 | 0/24 | 13 | 0 | 0 | 0 |
+| Teacher panel | last | 16/96 | 16/96 | 1/24 | 4/24 | 0/24 | 13 | 0 | 0 | 0 |
+| Teacher panel | all | 16/96 | 16/96 | 1/24 | 4/24 | 0/24 | 13 | 0 | 0 | 0 |
+| Teacher panel | signed | 16/96 | 16/96 | 1/24 | 4/24 | 0/24 | 13 | 0 | 0 | 0 |
+| Teacher panel | inverse | 16/96 | 16/96 | 1/24 | 4/24 | 0/24 | 13 | 0 | 0 | 0 |
+| Teacher panel | permuted | 16/96 | 16/96 | 1/24 | 4/24 | 0/24 | 13 | 0 | 0 | 0 |
+| Teacher panel | reopen | 16/96 | 16/96 | 1/24 | 4/24 | 0/24 | 13 | 0 | 0 | 0 |
+| Other structures | uniform | 27/120 | 27/120 | 5/30 | 5/30 | 0/30 | — | 0 | 0 | 0 |
+| Other structures | last | 25/120 | 25/120 | 5/30 | 5/30 | 0/30 | — | 0 | 0 | 0 |
+| Other structures | all | 26/120 | 26/120 | 5/30 | 5/30 | 0/30 | — | 0 | 0 | 0 |
+| Other structures | signed | 26/120 | 26/120 | 5/30 | 5/30 | 0/30 | — | 0 | 0 | 0 |
+| Other structures | inverse | 27/120 | 27/120 | 5/30 | 5/30 | 0/30 | — | 0 | 0 | 0 |
+| Other structures | permuted | 25/120 | 25/120 | 5/30 | 5/30 | 0/30 | — | 0 | 0 | 0 |
+| Other structures | reopen | 27/120 | 27/120 | 5/30 | 5/30 | 0/30 | — | 0 | 0 | 0 |
+
+Each margin compares the two letters that would solve the changing pair. We take half the difference in that margin between the two clues under each rule. Interaction subtracts the stable response from the changing response. The table gives the change from uniform compression in logit units. The last three columns count groups by change in interaction.
+
+| Panel | File | Changing | Stable | Interaction | Higher | Same | Lower |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Teacher panel | uniform | +0.000000 | +0.000000 | +0.000000 | 0 | 24 | 0 |
+| Teacher panel | last | -0.008931 | -0.001433 | -0.007498 | 9 | 0 | 15 |
+| Teacher panel | all | -0.006832 | -0.002123 | -0.004709 | 7 | 0 | 17 |
+| Teacher panel | signed | -0.007998 | +0.002323 | -0.010321 | 6 | 0 | 18 |
+| Teacher panel | inverse | +0.003283 | +0.006062 | -0.002779 | 11 | 0 | 13 |
+| Teacher panel | permuted | +0.003104 | +0.007021 | -0.003916 | 7 | 0 | 17 |
+| Teacher panel | reopen | +0.000000 | +0.000000 | +0.000000 | 0 | 24 | 0 |
+| Other structures | uniform | +0.000000 | +0.000000 | +0.000000 | 0 | 30 | 0 |
+| Other structures | last | -0.003120 | -0.001506 | -0.001614 | 12 | 0 | 18 |
+| Other structures | all | -0.003378 | -0.001815 | -0.001563 | 15 | 0 | 15 |
+| Other structures | signed | -0.002389 | -0.003771 | +0.001383 | 16 | 0 | 14 |
+| Other structures | inverse | -0.002417 | +0.002022 | -0.004439 | 15 | 0 | 15 |
+| Other structures | permuted | -0.004382 | +0.000890 | -0.005272 | 10 | 0 | 20 |
+| Other structures | reopen | +0.000000 | +0.000000 | +0.000000 | 0 | 30 | 0 |
+
+Reloading the original file reproduced the letter scores, first tokens and termination checks exactly.
+
+The saved edit failed the screen for a new comparison. It must beat uniform compression and both sign controls on complete changing pairs on both panels while retaining every stable success of the original.
+
+### Did the letter scores move far enough to change the answers?
+
+After the trial we measured the [minimum movement needed to tie for first](ACTIVATIONS.md#how-far-must-the-scores-move-to-change-a-pair) among the 26 letter tokens. We allow any direction of movement and pool the observed squared displacement across both prompts in a missed changing pair. We ignore all nonletter tokens and the need to stop. Even with those advantages, pairs above the available displacement cannot be repaired by redirecting that same amount of movement.
+
+Possible is an upper bound for that observed output displacement, with no claim that a weight edit can reach it. Actual counts complete repairs. The median is the ratio of observed length to required length among missed pairs with a positive requirement.
+
+| Panel | File | Missed changing pairs | Possible | Actual | Median ratio |
+|---|---|---:|---:|---:|---:|
+| Teacher panel | last | 23 | 1 | 0 | 8.02% |
+| Teacher panel | all | 23 | 1 | 0 | 7.90% |
+| Teacher panel | signed | 23 | 1 | 0 | 7.74% |
+| Teacher panel | inverse | 23 | 1 | 0 | 7.97% |
+| Teacher panel | permuted | 23 | 0 | 0 | 7.61% |
+| Other structures | last | 25 | 1 | 0 | 6.44% |
+| Other structures | all | 25 | 1 | 0 | 7.21% |
+| Other structures | signed | 25 | 1 | 0 | 7.07% |
+| Other structures | inverse | 25 | 1 | 0 | 6.49% |
+| Other structures | permuted | 25 | 1 | 0 | 6.01% |
+
+### Can a down projection correct the state passed to the next layer?
+
+The [rank-eight fits](ACTIVATIONS.md#can-a-down-projection-correct-errors-arriving-from-earlier-layers) add 2,396,160 parameters and 4,796,096 bytes to the 1,521,970,080-byte model. All four use the same input directions. State targets the full outgoing residual. Branch targets only the feed-forward contribution. Reverse changes the sign of the input correction. Permuted rearranges the output coordinates of the state fit.
+
+These estimates use each recorded compressed input separately, with all earlier layers unchanged. Add the predicted adapter displacement to the native output before computing relative squared error against the native parent. The held set has 256 histories. Change columns use differences within pairs. Each column averages 26 layer ratios. Earlier fixed-input code comparisons replay both branches in floating point, so their reference values differ slightly.
+
+| Adapter | Target measured | Prompt | Middle | End of work | Tool history | Prompt change | Middle change | Work change | Tool change |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| uniform | Branch | 0.059460 | 0.067216 | 0.059736 | 0.077390 | 1.597738 | 0.339895 | 0.142146 | 0.376985 |
+| uniform | Outgoing | 0.029651 | 0.032489 | 0.027089 | 0.041242 | 1.510241 | 0.285772 | 0.078510 | 0.325452 |
+| out-state | Branch | 0.105831 | 0.082431 | 0.085657 | 0.145092 | 1.603030 | 0.347557 | 0.151108 | 0.478078 |
+| out-state | Outgoing | 0.005159 | 0.030693 | 0.016469 | 0.008186 | 1.510303 | 0.286713 | 0.075927 | 0.221759 |
+| out-branch | Branch | 0.009861 | 0.062858 | 0.035538 | 0.014099 | 1.596832 | 0.340626 | 0.135731 | 0.259301 |
+| out-branch | Outgoing | 0.024145 | 0.032891 | 0.025906 | 0.037837 | 1.510128 | 0.286585 | 0.079000 | 0.310414 |
+| out-reverse | Branch | 0.107213 | 0.085495 | 0.088058 | 0.146052 | 1.602845 | 0.350739 | 0.152508 | 0.476424 |
+| out-reverse | Outgoing | 0.080905 | 0.044375 | 0.056214 | 0.131850 | 1.514015 | 0.292862 | 0.091233 | 0.569380 |
+| out-permuted | Branch | 0.180571 | 0.091865 | 0.119913 | 0.230443 | 1.606063 | 0.350836 | 0.162155 | 0.631632 |
+| out-permuted | Outgoing | 0.054152 | 0.038002 | 0.039368 | 0.077767 | 1.512838 | 0.289936 | 0.084683 | 0.424937 |
+
+### Do outgoing corrections preserve actual searches?
+
+The combined adapter stores 3,594,240 parameters in 7,192,256 bytes, including the frozen search adapter. Each student gets 24 tokens per action. The teacher completed 47 searches at that budget and 188 with deliberation. The reading control supplies the evidence. Changes compare with the zero-correction file in the same combined layout. The original and reloaded rows use only the earlier search adapter.
+
+| File | Search /192 | Gained | Lost | Missed teacher 24 | Missed teacher 768 | Read /48 | Gained | Lost | Missed teacher 768 | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 139 | 2 | 1 | 17 | 53 | 42 | 0 | 0 | 6 | 21.0 | 3,370.27 |
+| out-zero | 138 | 0 | 0 | 16 | 54 | 42 | 0 | 0 | 6 | 20.9 | 3,375.72 |
+| out-state | 104 | 16 | 50 | 9 | 88 | 36 | 2 | 8 | 12 | 22.1 | 3,375.72 |
+| out-branch | 107 | 7 | 38 | 20 | 83 | 38 | 1 | 5 | 10 | 20.3 | 3,375.72 |
+| out-reverse | 1 | 1 | 138 | 47 | 187 | 39 | 2 | 5 | 9 | 9.2 | 3,375.72 |
+| out-permuted | 138 | 14 | 14 | 14 | 54 | 43 | 1 | 0 | 5 | 20.6 | 3,375.72 |
+| out-reload | 139 | 2 | 1 | 17 | 53 | 42 | 0 | 0 | 6 | 20.8 | 3,370.27 |
+
+Repacking the tool weights with zero correction changed some recorded actions. Compare each correction with out-zero.
+
+Reloading the original search adapter reproduced all original action records exactly.
+
+First failure on previously successful searches lost against out-zero. Answer includes incorrect verdicts and citations after the correct requests.
+
+| File | First request | Later request | Extra request | Answer | Missing or invalid |
+|---|---:|---:|---:|---:|---:|
+| original | 0 | 1 | 0 | 0 | 0 |
+| out-zero | 0 | 0 | 0 | 0 | 0 |
+| out-state | 14 | 0 | 8 | 28 | 0 |
+| out-branch | 6 | 7 | 0 | 25 | 0 |
+| out-reverse | 135 | 1 | 0 | 2 | 0 |
+| out-permuted | 6 | 6 | 0 | 2 | 0 |
+| out-reload | 0 | 1 | 0 | 0 | 0 |
+
+### Did the deployed corrections go too far?
+
+Here every earlier layer runs with its actual correction. The parent and uniform reference carry the same zero-padded tool adapter. Each edited file carries the tool weights and its own down corrections. The inputs are 256 held token histories, including 64 tool histories. Reopening the uniform reference reproduced every captured state. The isolated estimates above used the bare model, so this check also changes the presence of the tool adapter.
+
+The desired movement points from the uniform state to the parent state. Along is the actual displacement projected onto that direction, in units of its length. A value of one reaches the target along that axis and above one passes it. Other is squared displacement perpendicular to that axis, divided by the original squared error. Remaining equals Other plus the square of one minus Along. Remaining below one means closer to the parent. Counts cover 26 layer outputs. Final columns use the last normalized state.
+
+| File | Group | Closer /26 | Past target /26 | Mean remaining | Final along | Final other | Final remaining |
+|---|---|---:|---:|---:|---:|---:|---:|
+| out-state | Prompt | 2 | 21 | 7.21756 | 0.78799 | 5.19223 | 5.23718 |
+| out-state | Middle | 0 | 0 | 3.32264 | 0.66946 | 4.93964 | 5.04890 |
+| out-state | End of work | 0 | 21 | 4.49648 | 1.49258 | 6.28290 | 6.52553 |
+| out-state | Tool history | 2 | 21 | 6.04048 | 1.03365 | 10.07642 | 10.07755 |
+| out-state | Prompt change | 14 | 0 | 0.99522 | 0.65345 | 0.69790 | 0.81800 |
+| out-state | Middle change | 1 | 0 | 1.93166 | 0.56174 | 2.36194 | 2.55401 |
+| out-state | Work change | 0 | 0 | 2.36312 | 0.68417 | 2.28275 | 2.38250 |
+| out-state | Tool change | 3 | 0 | 3.50712 | 0.60508 | 9.33922 | 9.49518 |
+| out-branch | Prompt | 3 | 1 | 1.56635 | 0.39640 | 0.90049 | 1.26482 |
+| out-branch | Middle | 0 | 0 | 1.83822 | 0.21078 | 1.05261 | 1.67547 |
+| out-branch | End of work | 1 | 0 | 1.69477 | 0.60555 | 1.30864 | 1.46422 |
+| out-branch | Tool history | 3 | 7 | 2.08524 | 0.47482 | 2.15376 | 2.42957 |
+| out-branch | Prompt change | 2 | 0 | 1.04410 | 0.50326 | 0.71617 | 0.96292 |
+| out-branch | Middle change | 1 | 0 | 1.36097 | 0.25552 | 0.79849 | 1.35275 |
+| out-branch | Work change | 0 | 0 | 1.55645 | 0.35885 | 0.84685 | 1.25791 |
+| out-branch | Tool change | 4 | 0 | 1.77700 | 0.36361 | 2.52924 | 2.93423 |
+| out-reverse | Prompt | 1 | 0 | 9.40987 | 0.10569 | 4.74994 | 5.54972 |
+| out-reverse | Middle | 0 | 0 | 4.77938 | -0.00035 | 4.84561 | 5.84632 |
+| out-reverse | End of work | 0 | 0 | 6.81620 | -0.29178 | 6.02803 | 7.69672 |
+| out-reverse | Tool history | 0 | 0 | 8.66309 | -0.19903 | 9.33627 | 10.77395 |
+| out-reverse | Prompt change | 1 | 0 | 1.34443 | 0.48551 | 1.92476 | 2.18946 |
+| out-reverse | Middle change | 1 | 0 | 2.07220 | 0.29107 | 2.16638 | 2.66896 |
+| out-reverse | Work change | 0 | 0 | 3.49854 | 0.27574 | 2.69607 | 3.22062 |
+| out-reverse | Tool change | 1 | 0 | 4.08399 | -0.11751 | 7.36327 | 8.61209 |
+| out-permuted | Prompt | 0 | 0 | 4.02577 | 0.04950 | 2.15569 | 3.05914 |
+| out-permuted | Middle | 0 | 0 | 2.56857 | 0.06419 | 2.13175 | 3.00749 |
+| out-permuted | End of work | 0 | 0 | 3.02208 | 0.02650 | 2.52513 | 3.47284 |
+| out-permuted | Tool history | 0 | 0 | 3.68126 | 0.06868 | 3.39106 | 4.25842 |
+| out-permuted | Prompt change | 5 | 0 | 1.06755 | 0.51942 | 0.89736 | 1.12832 |
+| out-permuted | Middle change | 0 | 0 | 1.52641 | 0.26747 | 1.15139 | 1.68799 |
+| out-permuted | Work change | 0 | 0 | 2.09225 | 0.12389 | 1.29428 | 2.06186 |
+| out-permuted | Tool change | 0 | 0 | 2.18564 | -0.01274 | 2.55889 | 3.58454 |
 
 ### Did the tied rows improve independent decisions?
 

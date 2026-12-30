@@ -163,14 +163,16 @@ def checked(k, mode, file=None):
 
 
 def run(k, mode):
-    cfg = config(k, mode)
-    path = model(k)
-    dest = marker(k, mode)
+    adapter = trained.path("plain") if mode in ADAPTED else None
+    evaluate(k, mode, model(k), marker(k, mode), adapter, config, checked)
+
+
+def evaluate(k, mode, path, dest, adapter, configuration, verify):
+    cfg = configuration(k, mode)
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(".pending.json")
     if checksum(path) != cfg["model"]:
         raise ValueError("Changed GGUF")
-    adapter = trained.path("plain") if mode in ADAPTED else None
     if cfg["mode"] == "direct":
         data = search.collect(
             cfg["role"], cfg["panel"], path, cfg, adapter, dest.with_suffix(".log")
@@ -184,9 +186,9 @@ def run(k, mode):
             executable=search.c.m.runtime.SERVER,
             adapter=adapter,
         )
-    if checksum(path) != cfg["model"] or cfg != config(k, mode):
+    if checksum(path) != cfg["model"] or cfg != configuration(k, mode):
         raise ValueError("Changed deployment")
-    scores = checked(k, mode, tmp)
+    scores = verify(k, mode, tmp)
     tmp.replace(dest)
     print("Verified", k, mode, {key: len(v) for key, v in scores.items()}, flush=True)
 

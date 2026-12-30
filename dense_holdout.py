@@ -317,6 +317,41 @@ def report():
     return lines
 
 
+def spacing():
+    if not marker(d.ORIGINAL).is_file():
+        return []
+    import rule_sequence_games as game
+
+    data = dataset()
+    layouts = data[0][1]
+    parent, parent_spaces = game.match(read(marker(d.ORIGINAL))["games"], layouts)
+    lines = [
+        "### Did the game formatting problem repeat on the fresh draws?",
+        "",
+        "Spaces uses the existing diagnostic that accepts spaces between three otherwise correct letters. It still requires both legal moves and a completed reply. The official measure is Strict. Both loss columns compare with the 1.86 GB parent under the indicated scoring rule.",
+        "",
+        "| Model | Two legal moves /24 | Strict /24 | Spaces /24 | Strict losses | Spaces losses |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for k in ORDER:
+        if not marker(k).exists():
+            break
+        checked(k, data)
+        games = read(marker(k))["games"]
+        strict, relaxed = game.match(games, layouts)
+        lines.append(
+            row(
+                k,
+                sum(len(g["moves"]) == 2 for g in games),
+                len(strict),
+                len(relaxed),
+                len(parent - strict),
+                len(parent_spaces - relaxed),
+            )
+        )
+    return [*lines, ""]
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "prepare":
         prepare()
