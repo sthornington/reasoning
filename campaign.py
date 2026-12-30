@@ -435,6 +435,8 @@ def sequence_jobs():
                             yield rule_vote_blind.teacher_job()
                             yield from rule_vote_scope.jobs()
                             yield from rule_vote_blind.diagnostic_jobs()
+                            import dense_atoms
+                            import dense_atoms_trial
                             import dense_bias
                             import dense_blind
                             import dense_decision_files
@@ -482,7 +484,11 @@ def sequence_jobs():
                             yield from holdout_jobs[3:4]
                             yield from dense_output_trial.jobs("tools")
                             yield from dense_output_path.jobs()
-                            yield from holdout_jobs[4:]
+                            yield from holdout_jobs[4:5]
+                            yield dense_atoms.job()
+                            yield from holdout_jobs[5:6]
+                            yield from dense_atoms_trial.jobs()
+                            yield from holdout_jobs[6:]
                             yield from dense_flow.follow()
                             yield from dense_path_metrics.jobs()
                             yield from dense_flow.trials(("tools", "reserve"))

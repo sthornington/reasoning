@@ -1,12 +1,12 @@
 # Can the student conserve reasoning and tool use?
 
-On two fresh draws the 1.52 GB student and its 1.86 GB parent each preserved 47 of the teacher’s 80 unaided successes. The smaller file lost four of those successes and gained four different ones. Logic and riddles account for 27 of the 33 teacher wins each model missed.
+On two fresh draws the 1.52 GB student with corrected weights kept 51 of the teacher’s 80 unaided wins. Uniform compression and its 1.86 GB parent each preserved 47 of the teacher’s wins. The correction beat two controls on each draw, but lost ground on evidence and games. A separate 23 KB edit helped on letter puzzles and tied a simple threshold on named puzzles.
 
-[How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
+[What did the student learn from final answers?](INQUIRY.md#what-did-the-student-learn-from-final-answers) · [How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
 
 The 120B teacher completed one of 64 searches with a short reply allowance. With deliberation it completed all 64 and all 64 readings. On the same simulated tasks the compressed student completed 49 searches and 58 readings with short replies. The eight layers selected for verdict accuracy improved readings to 61 but reduced searches to 47.
 
-The 1.52 GB student lost seven reasoning pairs after compression. It also lost eight official game wins, all because it inserted spaces between the correct letters. On the search tasks, the student sometimes cited the right measurement and still gave the wrong verdict.
+On the original panel the 1.52 GB student lost seven reasoning pairs after compression. It also lost eight official game wins, all because it inserted spaces between the correct letters. On the search tasks, the student sometimes cited the right measurement and still gave the wrong verdict.
 
 [Ranking layers by the hardest verdicts](INQUIRY.md#which-layers-help-when-the-student-cites-the-right-number-but-decides-incorrectly) brought the 1.52 GB file from 139 to 144 searches. An equally large random selection tied it. The 1.86 GB parent completed 147 with the same tool adapter. A [constant shift in the verdict threshold](INQUIRY.md#did-the-selected-layer-edits-improve-discrimination) helped when the right evidence was supplied but cost 27 searches when the model had to act independently.
 
@@ -9392,10 +9392,38 @@ Against the matched control, the correction won four pairs and lost five. Its 95
 | 120B teacher | 40 | 40 | 80 | 80 | 16 | 24 | 24 |
 | Organized 1.86 GB | 24 | 26 | 50 | 47 | 12 | 18 | 21 |
 | Uniform 1.52 GB | 26 | 25 | 51 | 47 | 15 | 12 | 23 |
+| Corrected 1.52 GB | 27 | 28 | 55 | 51 | 13 | 11 | 21 |
+| Matched control 1.52 GB | 26 | 24 | 50 | 46 | 13 | 12 | 23 |
 
-Both students made two legal moves in every game. [Ignoring spaces between letters](reports/cognition.md#did-the-game-formatting-problem-repeat-on-the-fresh-draws) recovered 11 of the smaller model's 12 missed wins. The official score remains 12. Both students solved zero of 16 logic pairs and missed 11 of the 13 riddle pairs the teacher solved. This gap predates the file reduction.
+**The corrected weights beat both controls on each draw.** This passed the [preset directional test](ACTIVATIONS.md#does-the-reasoning-gain-repeat-on-new-questions). Against uniform compression the corrected file gained eight unaided pairs and lost four. Seven gains and three losses were teacher successes. The net improvement was four pairs with a 95% paired resampling range from two fewer to ten more. Against matched edits it gained seven and lost two, with a range from zero to eleven more. The advantage is still uncertain.
+
+The corrected file missed 29 of the teacher’s 80 unaided wins, including all 16 logic pairs. It lost three evidence pairs that uniform compression solved and gained one. In games it lost five and gained four. Neither the size of the file nor its parameter count increased. This result supports another local replication. It falls short of conservation.
+
+The parent and uniform student made two legal moves in every game. [Ignoring spaces between letters](reports/cognition.md#did-the-game-formatting-problem-repeat-on-the-fresh-draws) recovered 11 of the smaller model's 12 missed wins. The official score remains 12. The parent and uniform student each solved zero of 16 logic pairs and missed 11 of the 13 riddle pairs the teacher solved. This gap predates the file reduction.
 
 The smaller model took 330.8 seconds of batched generation versus 363.3 seconds for its parent on these questions and games. Reported buffers fell from 3,689.79 to 3,368.86 MiB. File size fell by 18.1%. Both files still store 3,244,981,248 parameters. These measurements describe one local run per model.
+
+### What did the student learn from final answers?
+
+**Correct final answers taught the student to judge individual claims on unfamiliar letter puzzles.** The effect weakened when the options were names. A single learned adjustment to the YES threshold tied the weight edit on named pairs. Our [test for a repeatable advantage in both formats](ACTIVATIONS.md#can-final-puzzle-answers-teach-the-student-to-judge-individual-claims) therefore failed.
+
+We took 98 training puzzles the 120B teacher solved correctly. For each possible key holder, we asked the 3.245B student to judge four statements separately. Training encouraged the teacher’s chosen holder to meet the required count and the others to miss it. We used the student's final feed-forward activations to fit a rank-one change to the projection back into the residual stream. The adapter adds 11,520 parameters and 23,360 bytes. Only the explicit control received individual truth labels.
+
+An external controller splits each puzzle into 16 judgments, four counts and one choice. The student supplies all 21 decisions, each restricted to one of the allowed first tokens. This changes the task and the cost. None of the 969 distinct judgment prompts occurred in training. The puzzles come from previously tested families.
+
+| Same controller | Letter groups /24 | Teacher wins kept /13 | Other groups /30 | Named pairs /16 | Named pairs with every step right /16 |
+|---|---:|---:|---:|---:|---:|
+| Original weights | 0 | 0 | 1 | 4 | 1 |
+| Fitted YES threshold | 6 | 2 | 5 | 8 | 3 |
+| Shuffled winners | 0 | 0 | 0 | 0 | 0 |
+| Teacher’s final answers | 11 | 5 | 8 | 8 | 3 |
+| Explicit truth labels | 11 | 5 | 7 | 8 | 3 |
+
+Each letter group requires four correct answers. The final-answer edit kept every group the threshold solved and added five on the teacher panel and three on other structures. On the teacher panel it got all 16 judgments right in 88 of 96 questions, up from 52 for the threshold and four for the unedited model. Only nine of its 11 successful groups had every step right.
+
+The 120B teacher solved all 16 named pairs. The edited student traded one pair for another against the threshold. Both got every step right on the same three pairs. [The independent step scores and timings](reports/cognition.md#can-the-student-solve-a-puzzle-one-statement-at-a-time) expose a second problem. All six runs counted only one YES for the same three of six possible arrangements containing two. The unedited replay reproduced every recorded output after the adapters were removed.
+
+These scores cannot be added to the unaided results above. A next test is to swap activations between equal-count permutations and between different counts, then see whether an edit can remove the ordering error without disrupting the truth judgments.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

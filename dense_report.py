@@ -2,6 +2,7 @@
 
 from collections import Counter
 
+import dense_atoms_report as atoms
 import dense_deduction_report as deduction
 import dense_flow_fit as flow_fit
 import dense_flow_transfer as transfer
@@ -378,4 +379,5 @@ def report():
         *deduction.report(),
         *output.report(teacher),
         *effect.report(),
+        *atoms.report(),
     ]

@@ -34943,6 +34943,8 @@ The [registered comparison](ACTIVATIONS.md#does-the-reasoning-gain-repeat-on-new
 | teacher | 80 | 16 | 15 | 16 | 16 | 13 | 4 | 16 | 24 | 1108.0 | — |
 | organized | 50 | 15 | 13 | 16 | 0 | 2 | 4 | 12 | 18 | 363.3 | 3,689.79 |
 | uniform | 51 | 16 | 13 | 16 | 0 | 3 | 3 | 15 | 12 | 330.8 | 3,368.86 |
+| restored-ffn | 55 | 16 | 14 | 16 | 0 | 4 | 5 | 13 | 11 | 332.6 | 3,368.86 |
+| matched-ffn | 50 | 15 | 12 | 16 | 0 | 3 | 4 | 13 | 12 | 313.0 | 3,368.86 |
 
 Elapsed time covers batched generation. Buffers are the student's reported server allocations. Draws A and B each have half the cases. Missed counts teacher successes absent from the student. Lost shared counts losses among the original parent's teacher successes. Gains and losses compare against uniform compression. Recovered counts original parent successes lost during compression and restored by the edit.
 
@@ -34975,6 +34977,24 @@ Elapsed time covers batched generation. Buffers are the student's reported serve
 | uniform | rule | 1 | 2 | 3 | 1 | 0 | 0 | 0 |
 | uniform | evidence | 8 | 7 | 1 | 1 | 0 | 0 | 0 |
 | uniform | games | 6 | 6 | 12 | 9 | 0 | 0 | 0 |
+| restored-ffn | unaided | 27 | 28 | 29 | 3 | 8 | 4 | 3 |
+| restored-ffn | balance | 8 | 8 | 0 | 0 | 0 | 0 | 0 |
+| restored-ffn | order | 6 | 8 | 2 | 2 | 3 | 2 | 2 |
+| restored-ffn | grid | 8 | 8 | 0 | 0 | 0 | 0 | 0 |
+| restored-ffn | logic | 0 | 0 | 16 | 0 | 0 | 0 | 0 |
+| restored-ffn | riddle | 2 | 2 | 10 | 1 | 3 | 2 | 0 |
+| restored-ffn | rule | 3 | 2 | 1 | 0 | 2 | 0 | 1 |
+| restored-ffn | evidence | 5 | 8 | 3 | 3 | 1 | 3 | 1 |
+| restored-ffn | games | 4 | 7 | 13 | 10 | 4 | 5 | 3 |
+| matched-ffn | unaided | 26 | 24 | 34 | 5 | 4 | 5 | 2 |
+| matched-ffn | balance | 8 | 7 | 1 | 1 | 0 | 1 | 0 |
+| matched-ffn | order | 6 | 6 | 3 | 2 | 2 | 3 | 2 |
+| matched-ffn | grid | 8 | 8 | 0 | 0 | 0 | 0 | 0 |
+| matched-ffn | logic | 0 | 0 | 16 | 0 | 0 | 0 | 0 |
+| matched-ffn | riddle | 2 | 1 | 12 | 1 | 1 | 1 | 0 |
+| matched-ffn | rule | 2 | 2 | 2 | 1 | 1 | 0 | 0 |
+| matched-ffn | evidence | 7 | 6 | 3 | 3 | 0 | 2 | 0 |
+| matched-ffn | games | 3 | 9 | 12 | 10 | 4 | 4 | 3 |
 
 We count complete unaided pairs. Each row compares the second file with the first. Teacher gains and losses restrict those changes to pairs the teacher solved. Strongest is the skill with the largest net gain. Remainder removes one such skill. The 95% range resamples pairs within each skill and draw, retaining both versions of each question together. We compute the empirical bootstrap distribution exactly. It measures variation across these examples and cannot establish equivalence or transfer to new task families.
 
@@ -34983,6 +35003,20 @@ We count complete unaided pairs. Each row compares the second file with the firs
 | A | organized | uniform | 4 | 2 | 3 | 2 | +2 | -2 to +7 | order | +0 |
 | B | organized | uniform | 1 | 2 | 1 | 2 | -1 | -4 to +2 | riddle | -2 |
 | Both | organized | uniform | 5 | 4 | 4 | 4 | +1 | -4 to +6 | balance, riddle | +0 |
+| A | uniform | restored-ffn | 4 | 3 | 3 | 2 | +1 | -4 to +6 | rule | -1 |
+| B | uniform | restored-ffn | 4 | 1 | 4 | 1 | +3 | -1 to +7 | order | +0 |
+| Both | uniform | restored-ffn | 8 | 4 | 7 | 3 | +4 | -2 to +10 | rule | +2 |
+| A | uniform | matched-ffn | 2 | 2 | 1 | 2 | +0 | -3 to +4 | riddle, rule | -1 |
+| B | uniform | matched-ffn | 2 | 3 | 2 | 2 | -1 | -5 to +3 | order | -2 |
+| Both | uniform | matched-ffn | 4 | 5 | 3 | 4 | -1 | -7 to +4 | rule | -2 |
+| A | matched-ffn | restored-ffn | 3 | 2 | 3 | 1 | +1 | -3 to +5 | rule | +0 |
+| B | matched-ffn | restored-ffn | 4 | 0 | 3 | 0 | +4 | +1 to +8 | order | +2 |
+| Both | matched-ffn | restored-ffn | 7 | 2 | 6 | 1 | +5 | +0 to +11 | order | +3 |
+| A | organized | restored-ffn | 6 | 3 | 5 | 3 | +3 | -3 to +9 | balance, riddle, rule | +2 |
+| B | organized | restored-ffn | 2 | 0 | 2 | 0 | +2 | +0 to +5 | order, riddle | +1 |
+| Both | organized | restored-ffn | 8 | 3 | 7 | 3 | +5 | -1 to +11 | riddle | +3 |
+
+The correction beat uniform compression and the matched edit on each draw. This meets the registered test for a repeated advantage in unaided pairs.
 
 ### Did the game formatting problem repeat on the fresh draws?
 
@@ -34993,6 +35027,8 @@ Spaces uses the existing diagnostic that accepts spaces between three otherwise 
 | teacher | 24 | 24 | 24 | 0 | 0 |
 | organized | 24 | 18 | 21 | 0 | 0 |
 | uniform | 24 | 12 | 23 | 9 | 1 |
+| restored-ffn | 23 | 11 | 21 | 10 | 2 |
+| matched-ffn | 24 | 12 | 23 | 10 | 1 |
 
 ### How much error reaches later layers on the CPU?
 
@@ -35284,6 +35320,46 @@ The desired movement points from the uniform state to the parent state. Along is
 | out-permuted | Middle change | 0 | 0 | 1.52641 | 0.26747 | 1.15139 | 1.68799 |
 | out-permuted | Work change | 0 | 0 | 2.09225 | 0.12389 | 1.29428 | 2.06186 |
 | out-permuted | Tool change | 0 | 0 | 2.18564 | -0.01274 | 2.55889 | 3.58454 |
+
+### Can the student solve a puzzle one statement at a time?
+
+The [registered procedure](ACTIVATIONS.md#can-final-puzzle-answers-teach-the-student-to-judge-individual-claims) uses the 1.52 GB student with 16 binary judgments, four counts and one choice per puzzle. Each decision takes the highest scoring allowed first token. The controller supplies the structure and reuses identical prompts. All 969 unique claim prompts differ from training. These are previously tested puzzle families. They measure transfer within a specific format.
+
+Outcome uses the winning option from each of 98 correct teacher answers. Shuffle permutes the winning options within each required count. Explicit uses the truth of every claim. All three add 11,520 parameters in a rank-one adapter of 23,360 bytes. Threshold adds -0.875 to the YES score, fitted using the same teacher answers as outcome. Baseline and reopen have no edit. At inference the student sees the requested total in the puzzle. It receives no answer key or computed count.
+
+A complete table requires all 16 judgments. We score counts against the model’s own judgments. A group requires the right final answer on all four versions of a letter puzzle or both versions of a named puzzle. Verified groups also require every judgment and count to be correct. Kept and missed use the teacher’s successful groups and the student's final answers. Other structures have no teacher comparison.
+
+| Student | Panel | Truth calls | Tables | Counts | Answers | Groups | Verified | Kept | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| baseline | Letter | 1242/1536 | 4 | 344/384 | 34/96 | 0/24 | 0 | 0/13 | 13 |
+| baseline | Other | 1430/1920 | 0 | 426/480 | 41/120 | 1/30 | 0 | — | — |
+| baseline | Names | 458/512 | 7 | 108/128 | 18/32 | 4/16 | 1 | 4/16 | 12 |
+| outcome | Letter | 1528/1536 | 88 | 334/384 | 71/96 | 11/24 | 9 | 5/13 | 8 |
+| outcome | Other | 1760/1920 | 56 | 380/480 | 74/120 | 8/30 | 6 | — | — |
+| outcome | Names | 462/512 | 15 | 111/128 | 20/32 | 8/16 | 3 | 8/16 | 8 |
+| threshold | Letter | 1480/1536 | 52 | 324/384 | 59/96 | 6/24 | 4 | 2/13 | 11 |
+| threshold | Other | 1670/1920 | 34 | 386/480 | 67/120 | 5/30 | 3 | — | — |
+| threshold | Names | 467/512 | 15 | 111/128 | 20/32 | 8/16 | 3 | 8/16 | 8 |
+| shuffle | Letter | 800/1536 | 0 | 272/384 | 22/96 | 0/24 | 0 | 0/13 | 13 |
+| shuffle | Other | 1034/1920 | 0 | 386/480 | 33/120 | 0/30 | 0 | — | — |
+| shuffle | Names | 256/512 | 0 | 108/128 | 8/32 | 0/16 | 0 | 0/16 | 16 |
+| explicit | Letter | 1528/1536 | 88 | 334/384 | 71/96 | 11/24 | 9 | 5/13 | 8 |
+| explicit | Other | 1746/1920 | 48 | 374/480 | 73/120 | 7/30 | 5 | — | — |
+| explicit | Names | 461/512 | 15 | 111/128 | 20/32 | 8/16 | 3 | 8/16 | 8 |
+| reopen | Letter | 1242/1536 | 4 | 344/384 | 34/96 | 0/24 | 0 | 0/13 | 13 |
+| reopen | Other | 1430/1920 | 0 | 426/480 | 41/120 | 1/30 | 0 | — | — |
+| reopen | Names | 458/512 | 7 | 108/128 | 18/32 | 4/16 | 1 | 4/16 | 12 |
+
+Each of the first three columns below counts distinct prompts where the unconstrained top token was in the allowed set, before applying any bias. Seconds include all three process launches, loading and internal replay checks. Calls and input tokens exclude replay checks. These times include reuse across questions and do not estimate standalone latency.
+
+| Student | Truth | Count | Choice | Counts correct | Calls | Input tokens | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| baseline | 969/969 | 16/16 | 143/177 | 13/16 | 1162 | 60238 | 22.92 |
+| outcome | 969/969 | 16/16 | 171/195 | 13/16 | 1180 | 61210 | 23.16 |
+| threshold | 969/969 | 16/16 | 165/193 | 13/16 | 1178 | 61102 | 22.40 |
+| shuffle | 969/969 | 16/16 | 73/98 | 13/16 | 1083 | 55972 | 21.56 |
+| explicit | 969/969 | 16/16 | 172/197 | 13/16 | 1182 | 61318 | 22.88 |
+| reopen | 969/969 | 16/16 | 143/177 | 13/16 | 1162 | 60238 | 22.02 |
 
 ### Did the tied rows improve independent decisions?
 
