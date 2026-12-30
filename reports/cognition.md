@@ -44104,7 +44104,80 @@ Among teacher successes, prior loss counts decisions Dual solved and Self lost. 
 
 This [physical narrowing test](ACTIVATIONS.md#does-a-fixed-opening-also-help-after-physical-narrowing) transfers the two constant openings to earlier narrow Dual files. Each uses its existing adapter without deduction training. Both the teacher and original parent are unchanged. The panel is a development comparison.
 
-The two width comparisons are pending.
+Only repeated teacher successes count. Prior loss counts parent successes lost on narrowing. Restored counts those regained by the opening. Own loss is relative to the same file without an override. The final two columns compare with the wider parent.
+
+| File | Opening | Skill | Teacher | Kept | Prior loss | Restored | Own loss | Parent lost | Parent gained |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | original | unaided | 80 | 50 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | draw 1 | 39 | 25 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | draw 2 | 41 | 25 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | balance | 16 | 15 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | order | 16 | 13 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | grid | 16 | 15 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | logic | 15 | 1 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | riddle | 14 | 4 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | rule | 3 | 2 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | evidence | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | games | 24 | 17 | 0 | 0 | 0 | 0 | 0 |
+| conditional | original | unaided | 80 | 2 | 48 | 0 | 0 | 48 | 0 |
+| conditional | original | draw 1 | 39 | 1 | 24 | 0 | 0 | 24 | 0 |
+| conditional | original | draw 2 | 41 | 1 | 24 | 0 | 0 | 24 | 0 |
+| conditional | original | balance | 16 | 0 | 15 | 0 | 0 | 15 | 0 |
+| conditional | original | order | 16 | 2 | 11 | 0 | 0 | 11 | 0 |
+| conditional | original | grid | 16 | 0 | 15 | 0 | 0 | 15 | 0 |
+| conditional | original | logic | 15 | 0 | 1 | 0 | 0 | 1 | 0 |
+| conditional | original | riddle | 14 | 0 | 4 | 0 | 0 | 4 | 0 |
+| conditional | original | rule | 3 | 0 | 2 | 0 | 0 | 2 | 0 |
+| conditional | original | evidence | 16 | 1 | 15 | 0 | 0 | 15 | 0 |
+| conditional | original | games | 24 | 0 | 17 | 0 | 0 | 17 | 0 |
+| conditional | common | unaided | 80 | 7 | 48 | 6 | 2 | 44 | 1 |
+| conditional | common | draw 1 | 39 | 3 | 24 | 2 | 1 | 23 | 1 |
+| conditional | common | draw 2 | 41 | 4 | 24 | 4 | 1 | 21 | 0 |
+| conditional | common | balance | 16 | 0 | 15 | 0 | 0 | 15 | 0 |
+| conditional | common | order | 16 | 2 | 11 | 1 | 2 | 12 | 1 |
+| conditional | common | grid | 16 | 5 | 15 | 5 | 0 | 10 | 0 |
+| conditional | common | logic | 15 | 0 | 1 | 0 | 0 | 1 | 0 |
+| conditional | common | riddle | 14 | 0 | 4 | 0 | 0 | 4 | 0 |
+| conditional | common | rule | 3 | 0 | 2 | 0 | 0 | 2 | 0 |
+| conditional | common | evidence | 16 | 0 | 15 | 0 | 1 | 16 | 0 |
+| conditional | common | games | 24 | 0 | 17 | 0 | 0 | 17 | 0 |
+| local | original | unaided | 80 | 10 | 41 | 0 | 0 | 41 | 1 |
+| local | original | draw 1 | 39 | 4 | 21 | 0 | 0 | 21 | 0 |
+| local | original | draw 2 | 41 | 6 | 20 | 0 | 0 | 20 | 1 |
+| local | original | balance | 16 | 0 | 15 | 0 | 0 | 15 | 0 |
+| local | original | order | 16 | 2 | 11 | 0 | 0 | 11 | 0 |
+| local | original | grid | 16 | 8 | 8 | 0 | 0 | 8 | 1 |
+| local | original | logic | 15 | 0 | 1 | 0 | 0 | 1 | 0 |
+| local | original | riddle | 14 | 0 | 4 | 0 | 0 | 4 | 0 |
+| local | original | rule | 3 | 0 | 2 | 0 | 0 | 2 | 0 |
+| local | original | evidence | 16 | 0 | 16 | 0 | 0 | 16 | 0 |
+| local | original | games | 24 | 1 | 16 | 0 | 0 | 16 | 0 |
+| local | common | unaided | 80 | 5 | 41 | 2 | 7 | 45 | 0 |
+| local | common | draw 1 | 39 | 3 | 21 | 1 | 2 | 22 | 0 |
+| local | common | draw 2 | 41 | 2 | 20 | 1 | 5 | 23 | 0 |
+| local | common | balance | 16 | 1 | 15 | 1 | 0 | 14 | 0 |
+| local | common | order | 16 | 1 | 11 | 1 | 2 | 12 | 0 |
+| local | common | grid | 16 | 3 | 8 | 0 | 5 | 12 | 0 |
+| local | common | logic | 15 | 0 | 1 | 0 | 0 | 1 | 0 |
+| local | common | riddle | 14 | 0 | 4 | 0 | 0 | 4 | 0 |
+| local | common | rule | 3 | 0 | 2 | 0 | 0 | 2 | 0 |
+| local | common | evidence | 16 | 1 | 16 | 1 | 0 | 15 | 0 |
+| local | common | games | 24 | 1 | 16 | 0 | 0 | 16 | 0 |
+
+Changes count different trajectories and games after shuffling. Buffers include the cache and adapter. Each fixed policy also requires a single token index.
+
+| File | Opening | Order | Path changes | Game changes | Parameters | Bytes | MiB | Seconds | Tokens |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | original | first | 0 | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 266.75 | 189024 |
+| parent | original | mixed | 0 | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 276.57 | 189024 |
+| conditional | original | first | 0 | 0 | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 225.14 | 178682 |
+| conditional | original | mixed | 0 | 0 | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 229.41 | 178682 |
+| conditional | common | first | 0 | 0 | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 225.85 | 175274 |
+| conditional | common | mixed | 0 | 0 | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 228.54 | 175274 |
+| local | original | first | 0 | 0 | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 225.53 | 164051 |
+| local | original | mixed | 0 | 0 | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 231.49 | 164051 |
+| local | common | first | 0 | 0 | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 226.07 | 180282 |
+| local | common | mixed | 0 | 0 | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 229.83 | 180282 |
 
 ### Which decisions follow the first different token?
 

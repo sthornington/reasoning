@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-**A fixed first token more than doubled the number of teacher successes retained by a 3.25B student on deductions.** The [single-model comparison](#can-self-reproduce-the-gain-on-its-own) went from 37 of 126 with the original policy to 71 with the most common opening and 77 with the alternative. Both used the same weights and much more generation. These are familiar questions. We have yet to confirm a gain on independent problems or a smaller file.
+**A fixed first token more than doubled the number of teacher successes retained by a 3.25B student on deductions.** The [single-model comparison](#can-self-reproduce-the-gain-on-its-own) went from 37 of 126 with the original policy to 71 with the most common opening and 77 with the alternative. Both used the same weights and much more generation. These are familiar questions. We have yet to confirm a gain on independent problems.
+
+**The most common opening failed to repair either [physically smaller student](#what-survived-in-the-two-narrower-files).** Each 2.63B file saved 17.3% of the weight bytes. One recovered six of 48 lost reasoning pairs and the other recovered two of 41. That is too little to justify scaling up this approach.
 
 The most common opening recovered 32 of 41 lost reasoning pairs on a [broader comparison](#did-the-same-opening-restore-other-skills). The adjusted student and its original parent both kept 50 of 80 teacher successes, but they disagreed on which 50. The adjusted student lost ground on supplied evidence and games.
 
@@ -10870,6 +10872,25 @@ Across the three positions on all 64 problems, neither the originals nor the edi
 We required at least 21 recoveries and zero losses from Self on the unaided pairs. The intervention recovered 32 but lost two. Compared directly with Dual, it gained 11 and lost 11. On logic, the fixed opening gained six pairs and lost Dual's one correct pair. On games it gained three but lost ten. Matching a total alone would hide these losses.
 
 The fixed start used 135,045 generated tokens per order, compared with 34,263 for Self and 189,024 for Dual. Inference took 238 and 270 seconds versus Dual's 267 and 277 seconds. Storage and buffers stayed the same. This is a way to recover some decisions at additional inference cost relative to Self. The [physical narrowing test](reports/cognition.md#can-the-same-start-recover-decisions-after-narrowing) applies the same opening choices to two 2.63B files. The separate catalog runs used their original search controller throughout.
+
+### What survived in the two narrower files?
+
+The [narrower files](reports/cognition.md#can-the-same-start-recover-decisions-after-narrowing) kept their own Dual adapters. They did not receive Self's deduction training. The fixed opening was identical across all problems and game turns. The wider parent retained 50 of 80 unaided teacher successes, 16 of 16 supplied-evidence pairs and 17 of 24 games.
+
+| Narrow model | Unaided before | Unaided with opening | Recovered from parent | Lost from narrow model | Evidence with opening | Games with opening |
+|---|---:|---:|---:|---:|---:|---:|
+| Conditional | 2 | 7 | 6 of 48 | 2 | 0 | 0 |
+| Local | 10 | 5 | 2 of 41 | 7 | 1 | 1 |
+
+Conditional lost both successes it previously retained and gained one that the parent had missed. Local held on to three of its ten and gained two. On the first and second draws respectively, Conditional recovered two and four lost pairs, and Local recovered one on each. Every path and game repeated after shuffling. The 32 of 41 recovery after training the wider student did not generalize to either cut.
+
+| Model with its tested opening | Parameters | Weight bytes | GPU buffers MiB | Tokens per order | First order, seconds | Shuffled, seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Dual, original | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 189,024 | 267 | 277 |
+| Conditional, fixed | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 175,274 | 226 | 229 |
+| Local, fixed | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 180,282 | 226 | 230 |
+
+The narrow models each saved 263,833,600 bytes of weights and 251.62 MiB of reported GPU buffers. Generation time is the total across the panel and varies with output length. Both models still generated more tokens than the wider Self model with the fixed opening, which used 135,045 per order. More work alone did not restore these decisions.
 
 ### Did any execution find the missing answer?
 
