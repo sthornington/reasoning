@@ -10526,6 +10526,38 @@ The edit preserved five of the six teacher reasoning successes and four of the s
 
 The base and adapter together still occupy 1,523,447,040 bytes. Reported buffers were 3,370.27 MiB. Generation took 319.02 seconds for reasoning and games and 21.68 seconds for tools. The runs can produce different numbers of tokens, so the timing difference alone cannot establish a speedup.
 
+### What did the shared correction on Conditional preserve?
+
+The [four extra directions at layer 20](reports/cognition.md#did-the-shared-subspace-preserve-reasoning-and-games) lifted complete searches from 33 to 68 out of 192 and supplied readings from six to 20 out of 48. The compact student solved **zero of 96 unaided pairs** with either setting. It solved two evidence pairs and one game with the correction. The teacher solved 80 unaided pairs, all 16 evidence pairs and all 24 games.
+
+At 1,259,613,440 bytes including the adapter, this file is about 17% smaller than the wider student. The saved space came at a severe cost. Even a doubling of searches from a weak starting point gives no reason to deploy it as a general reasoning core.
+
+The [Dual input edit on this same compact file](reports/cognition.md#did-the-fixed-edits-recover-unaided-reasoning) solved five unaided pairs, three on the first draw and two on the second. Four were ordering problems and one was a grid. The teacher solved those five and 75 more. The bare compact model solved four pairs. Dual kept only two of its three successes shared with the teacher.
+
+| Conditional deployment | Unaided /96 | Evidence /16 | Games /24 | Searches /192 |
+|---|---:|---:|---:|---:|
+| Shared | 0 | 2 | 1 | 68 |
+| Dual | 5 | 1 | 0 | 36 |
+
+Dual lost both evidence pairs and the game that Shared had solved, while gaining one different evidence pair. The 32-search drop and the lost evidence and game successes rule out conservation. The five reasoning successes alone overstate the value of this edit.
+
+### Did the wider model just need more time for logic?
+
+**It still solved zero of 16 pairs at twice the teacher's allowance.** Each question asks which of four people would make exactly one statement true. Changing one negation changes the answer. The teacher solved all 16 pairs with 768 tokens per turn. The wider student's selective edit got six individual answers right and reached the work limit on 30 of 32 questions in the original run.
+
+We [read answers at three points in one new run](reports/cognition.md#does-more-time-recover-the-logic-pairs). Each response had the same 24-token allowance after closing the work field. The work stayed private. A separate check supplied the work from the other side of the pair while leaving the question unchanged.
+
+| Work allowance | Correct names /32 | Complete pairs /16 | Chose a maximum /32 | Closed voluntarily /32 | Pairs with exchanged work /16 |
+|---|---:|---:|---:|---:|---:|
+| None | 4 | 0 | 21 | — | — |
+| 165 | 3 | 0 | 24 | 0 | 0 |
+| 741 | 4 | 0 | 17 | 3 | 2 |
+| 1,509 | 6 | 0 | 17 | 6 | 1 |
+
+At the longest limit, the model chose someone making the largest number of statements true 17 times. Random choice would average 12.75 including ties. Doubling the time left that count unchanged. Extra work gained three correct answers and lost one, with no pair completed. Supplying the opposite question's work happened to solve two pairs at the middle limit, both on the second draw. These are small development samples and give no reliable reason to use the wrong work.
+
+The middle readout repeated exactly within the experiment. Only **18 of 32** choices agreed with the earlier autonomous run at the same nominal budget. We changed the batch, context size, caching and handling of voluntary stops. The [request order check](ACTIVATIONS.md#do-the-same-reasoning-gains-survive-a-change-in-request-order) returns to the original settings and changes only which requests are processed together. This matters when an apparent gain is just two reasoning pairs.
+
 ### Did the ordering transfer to a different year?
 
 The small search advantage of Active over Dual did not repeat. We [retested the unchanged adapters](reports/cognition.md#did-the-fixed-search-edits-transfer-to-another-year) on a separate archive from 2022. A success here requires the same correct search or reading with both familiar and changed wording. The stricter pair measure requires two opposite verdicts and the right evidence under both wordings. These records were outside the fit, although we have used this archive for other experiments.

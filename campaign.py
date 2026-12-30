@@ -490,6 +490,7 @@ def sequence_jobs():
                             import dense_isolated_trial
                             import dense_live_guard
                             import dense_live_trial
+                            import dense_logic_time
                             import dense_map
                             import dense_margin
                             import dense_narrow_trial
@@ -524,6 +525,7 @@ def sequence_jobs():
                             import dense_repack
                             import dense_repair_year
                             import dense_reply_audit
+                            import dense_request_order
                             import dense_resident_capture
                             import dense_resident_trial
                             import dense_reversal_scale
@@ -813,13 +815,17 @@ def sequence_jobs():
                             yield from shield_tools[:3]
                             yield from shield_tools[3::3]
                             yield from shield_reason[:1]
+                            yield dense_logic_time.job(dense_shield13_trial.a.WIDE)
+                            order_check = tuple(dense_request_order.jobs())
                             matched_reasoning, later_reasoning = dense_reason_order.sequence()
                             for layout_index in range(2):
                                 start = 2 * layout_index
                                 yield from matched_reasoning[start:start + 2]
                                 yield quiet_reason[1 + layout_index]
+                                yield from order_check[2 * layout_index:2 * layout_index + 2]
                                 yield from shield_tools[4 + layout_index::3]
                                 yield shield_reason[1 + layout_index]
+                                yield dense_logic_time.job(dense_shield13_trial.a.LAYOUTS[1 + layout_index])
                                 yield from finish_tools[4 + layout_index::3]
                             yield from finish_year[3:]
                             yield from finish_reason[1:3]

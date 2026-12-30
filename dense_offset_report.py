@@ -7,9 +7,11 @@ import dense_finish_report as finish
 import dense_finish_year as annual
 import dense_history_report as history
 import dense_history_year as history_year
+import dense_logic_time_report as logic_time
 import dense_offset_trial as t
 import dense_offset_year as season
 import dense_quiet_report as quiet
+import dense_request_order_report as request_order
 import dense_scale_pairs as pairs
 import dense_shield13_report as shield
 import dense_threshold_report as thresholds
@@ -612,4 +614,6 @@ def report(teachers):
         *finish.report(teachers),
         *annual.report(),
         *shield.report(teachers),
+        *logic_time.report(),
+        *request_order.report(),
     ]

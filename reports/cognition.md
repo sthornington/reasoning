@@ -38854,6 +38854,30 @@ Each row reconciles the first failed action with all 192 independent scores. A c
 | conditional | token | 117 | 0 | 1 | 0 | 1 | 1 | 14 | 19 |
 | conditional | live | 118 | 0 | 0 | 0 | 0 | 0 | 15 | 18 |
 
+### Did the shared subspace preserve reasoning and games?
+
+All models have 768 tokens per turn. There are 96 unaided pairs, 16 evidence pairs and 24 games. A pair requires both answers.
+
+Start is the recalibrated compact file. Live reopens that file after the edits and must reproduce every original action. Gained and Lost compare with Start. Wider is the uncut student. Missed and Extra compare with the 120B teacher.
+
+| File | Skill | Solved | Start | Gained | Lost | Wider | Teacher | Missed | Extra |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| conditional/shared | unaided | 0 | 0 | 0 | 0 | 7 | 80 | 80 | 0 |
+| conditional/shared | balance | 0 | 0 | 0 | 0 | 0 | 16 | 16 | 0 |
+| conditional/shared | order | 0 | 0 | 0 | 0 | 1 | 15 | 15 | 0 |
+| conditional/shared | grid | 0 | 0 | 0 | 0 | 2 | 16 | 16 | 0 |
+| conditional/shared | logic | 0 | 0 | 0 | 0 | 0 | 16 | 16 | 0 |
+| conditional/shared | riddle | 0 | 0 | 0 | 0 | 0 | 13 | 13 | 0 |
+| conditional/shared | rule | 0 | 0 | 0 | 0 | 4 | 4 | 4 | 0 |
+| conditional/shared | evidence | 2 | 1 | 2 | 1 | 0 | 16 | 14 | 0 |
+| conditional/shared | games | 1 | 0 | 1 | 0 | 4 | 24 | 23 | 0 |
+
+Buffers are allocations. Seconds sum generation calls over one run.
+
+| File | Buffers MiB | Seconds |
+|---|---:|---:|
+| conditional/shared | 3,108.57 | 305.93 |
+
 ### Do the four decision directions transfer to another year?
 
 The [fixed-weight replication](ACTIVATIONS.md#can-the-four-direction-repair-repeat-across-records-and-wording) has 120 searches in each wording, 60 pairs requiring both opposite decisions and 24 readings. Both requires success in both wordings. Every model including the 120B teacher has the same 24-token action budget. Gained and Lost compare with the recalibrated file. Missed counts reference successes lost in each comparison. Extra compares with the teacher.
@@ -41410,6 +41434,9 @@ Original uses the starting adapter. Restore requires exact replay after testing 
 | parent | original | 7 | 3 | 4 | 0 | 4 | 3,370.27 | 138.64 |
 | parent | dual | 50 | 24 | 26 | 14 | 13 | 3,370.27 | 351.70 |
 | parent | active | 10 | 4 | 6 | 13 | 7 | 3,370.27 | 351.12 |
+| conditional | bare | 4 | 1 | 3 | 0 | 0 | 3,107.41 | 321.35 |
+| conditional | original | 0 | 0 | 0 | 2 | 1 | 3,108.57 | 305.93 |
+| conditional | dual | 5 | 3 | 2 | 1 | 0 | 3,108.57 | 326.51 |
 
 Kept and Missed partition the teacher's successes. Extra counts successes beyond them. Gained and Lost compare teacher successes with those retained by the original adapted file. Lost from bare uses the unadapted file as the reference instead. Counts overlap across tasks and budgets.
 
@@ -41459,6 +41486,39 @@ Kept and Missed partition the teacher's successes. Extra counts successes beyond
 | parent | active | 768 | games | 7 | 24 | 7 | 17 | 0 | 4 | 1 | 7 |
 | parent | active | 768 | draw 1 | 4 | 40 | 3 | 37 | 1 | 2 | 1 | 22 |
 | parent | active | 768 | draw 2 | 6 | 40 | 5 | 35 | 1 | 3 | 1 | 22 |
+| conditional | bare | 768 | balance | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | bare | 768 | order | 1 | 15 | 1 | 14 | 0 | 1 | 0 | 0 |
+| conditional | bare | 768 | grid | 2 | 16 | 2 | 14 | 0 | 2 | 0 | 0 |
+| conditional | bare | 768 | evidence | 0 | 16 | 0 | 16 | 0 | 0 | 2 | 0 |
+| conditional | bare | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | bare | 768 | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 0 | 0 |
+| conditional | bare | 768 | rule | 1 | 4 | 0 | 4 | 1 | 0 | 0 | 0 |
+| conditional | bare | 768 | unaided | 4 | 80 | 3 | 77 | 1 | 3 | 0 | 0 |
+| conditional | bare | 768 | games | 0 | 24 | 0 | 24 | 0 | 0 | 1 | 0 |
+| conditional | bare | 768 | draw 1 | 1 | 40 | 1 | 39 | 0 | 1 | 0 | 0 |
+| conditional | bare | 768 | draw 2 | 3 | 40 | 2 | 38 | 1 | 2 | 0 | 0 |
+| conditional | original | 768 | balance | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | original | 768 | order | 0 | 15 | 0 | 15 | 0 | 0 | 0 | 1 |
+| conditional | original | 768 | grid | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 2 |
+| conditional | original | 768 | evidence | 2 | 16 | 2 | 14 | 0 | 0 | 0 | 0 |
+| conditional | original | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | original | 768 | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 0 | 0 |
+| conditional | original | 768 | rule | 0 | 4 | 0 | 4 | 0 | 0 | 0 | 0 |
+| conditional | original | 768 | unaided | 0 | 80 | 0 | 80 | 0 | 0 | 0 | 3 |
+| conditional | original | 768 | games | 1 | 24 | 1 | 23 | 0 | 0 | 0 | 0 |
+| conditional | original | 768 | draw 1 | 0 | 40 | 0 | 40 | 0 | 0 | 0 | 1 |
+| conditional | original | 768 | draw 2 | 0 | 40 | 0 | 40 | 0 | 0 | 0 | 2 |
+| conditional | dual | 768 | balance | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | dual | 768 | order | 4 | 15 | 4 | 11 | 0 | 4 | 0 | 0 |
+| conditional | dual | 768 | grid | 1 | 16 | 1 | 15 | 0 | 1 | 0 | 1 |
+| conditional | dual | 768 | evidence | 1 | 16 | 1 | 15 | 0 | 1 | 2 | 0 |
+| conditional | dual | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | dual | 768 | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 0 | 0 |
+| conditional | dual | 768 | rule | 0 | 4 | 0 | 4 | 0 | 0 | 0 | 0 |
+| conditional | dual | 768 | unaided | 5 | 80 | 5 | 75 | 0 | 5 | 0 | 1 |
+| conditional | dual | 768 | games | 0 | 24 | 0 | 24 | 0 | 0 | 1 | 0 |
+| conditional | dual | 768 | draw 1 | 3 | 40 | 3 | 37 | 0 | 3 | 0 | 1 |
+| conditional | dual | 768 | draw 2 | 2 | 40 | 2 | 38 | 0 | 2 | 0 | 0 |
 
 The two fits change which reasoning states are used when estimating the input rows. Dual and Active count all correct answers. The final four columns partition the deliberating teacher’s successes on the same items.
 
@@ -41490,6 +41550,11 @@ For each test, split the deliberating teacher’s successes by which starting fi
 | parent | active | draw 2 | 2/3 | 2/23 | – | 1/14 |
 | parent | active | evidence | – | 11/13 | – | 2/3 |
 | parent | active | games | 2/3 | 2/8 | 1/1 | 2/12 |
+| conditional | dual | unaided | – | 2/3 | – | 3/77 |
+| conditional | dual | draw 1 | – | 0/1 | – | 3/39 |
+| conditional | dual | draw 2 | – | 2/2 | – | 0/38 |
+| conditional | dual | evidence | – | – | 0/2 | 1/14 |
+| conditional | dual | games | – | – | 0/1 | 0/23 |
 
 ### When should the model stop searching?
 
@@ -42344,6 +42409,63 @@ Which successes of the deliberating teacher did the selective edit retain? High 
 | parent | joint | unaided | 3/4 | 5/6 | 3 | 2 | 32 |
 | parent | joint | evidence | 0/1 | 2/2 | 1 | 0 | 3 |
 | parent | joint | games | 0/1 | 4/6 | 3 | 1 | 13 |
+
+### Does more time recover the logic pairs?
+
+Each draw contains eight pairs. A single negation changes which person makes exactly one of four statements true. The 120B teacher solved all eight pairs on both draws at 768 tokens. These are reused development problems. The [timing experiment](ACTIVATIONS.md#does-more-time-correct-the-logic-decision) uses the selective layer 13 student on each layout.
+
+Original is the earlier autonomous run. The other conditions read out one fresh greedy trajectory at different times. Empty requests an immediate answer. Own uses at most the indicated number of work tokens. Other supplies only the work from the paired question as a diagnostic. The question stays fixed. We allow three tokens to close work and 24 for the answer. The longest run gives the student twice the teacher's budget. No answer key enters the generation.
+
+Opposite counts choices of the other question's correct name. Maximum counts choices making as many statements true as possible. Guess is the expected maximum count under uniform random choice among the four names, including ties. Invalid includes missing answers. Same counts pairs with one valid name repeated. These counts overlap.
+
+| Layout | Draw | Work | Answers /16 | Pairs /8 | Opposite /16 | Maximum /16 | Guess | Invalid /16 | Same /8 |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | 1 | original | 2 | 0 | 2 | 7 | 5.50 | 0 | 3 |
+| parent | 1 | empty | 1 | 0 | 1 | 11 | 5.50 | 0 | 4 |
+| parent | 1 | 165-own | 0 | 0 | 0 | 15 | 5.50 | 0 | 5 |
+| parent | 1 | 165-other | 1 | 0 | 0 | 11 | 5.50 | 0 | 5 |
+| parent | 1 | 741-own | 2 | 0 | 2 | 9 | 5.50 | 0 | 6 |
+| parent | 1 | 741-other | 2 | 0 | 2 | 7 | 5.50 | 0 | 7 |
+| parent | 1 | 1509-own | 4 | 0 | 2 | 7 | 5.50 | 1 | 1 |
+| parent | 1 | 1509-other | 2 | 0 | 4 | 7 | 5.50 | 0 | 3 |
+| parent | 2 | original | 4 | 0 | 3 | 10 | 7.25 | 0 | 5 |
+| parent | 2 | empty | 3 | 0 | 3 | 10 | 7.25 | 0 | 3 |
+| parent | 2 | 165-own | 3 | 0 | 6 | 9 | 7.25 | 0 | 4 |
+| parent | 2 | 165-other | 3 | 0 | 5 | 8 | 7.25 | 0 | 6 |
+| parent | 2 | 741-own | 2 | 0 | 6 | 8 | 7.25 | 0 | 4 |
+| parent | 2 | 741-other | 7 | 2 | 1 | 7 | 7.25 | 0 | 3 |
+| parent | 2 | 1509-own | 2 | 0 | 4 | 10 | 7.25 | 0 | 5 |
+| parent | 2 | 1509-other | 4 | 1 | 2 | 10 | 7.25 | 0 | 5 |
+
+For each change, Kept, Gained and Lost count correct individual answers or correct pairs. Unchanged counts the same valid answer on both runs, whether right or wrong. The first comparison checks agreement with the original 768-token deployment. Batching and the closing sequence can differ. Repeating the middle readout after the interventions required identical predictions, answer lengths and completion flags.
+
+| Layout | Draw | From | To | Answers kept | Gained | Lost | Pairs kept | Gained | Lost | Unchanged /16 |
+|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | 1 | original | 741-own | 1 | 1 | 1 | 0 | 0 | 0 | 9 |
+| parent | 1 | empty | 1509-own | 0 | 4 | 1 | 0 | 0 | 0 | 6 |
+| parent | 1 | 165-own | 741-own | 0 | 2 | 0 | 0 | 0 | 0 | 7 |
+| parent | 1 | 741-own | 1509-own | 2 | 2 | 0 | 0 | 0 | 0 | 10 |
+| parent | 1 | 165-other | 165-own | 0 | 0 | 1 | 0 | 0 | 0 | 10 |
+| parent | 1 | 741-other | 741-own | 2 | 0 | 0 | 0 | 0 | 0 | 13 |
+| parent | 1 | 1509-other | 1509-own | 1 | 3 | 1 | 0 | 0 | 0 | 4 |
+| parent | 2 | original | 741-own | 2 | 0 | 2 | 0 | 0 | 0 | 9 |
+| parent | 2 | empty | 1509-own | 0 | 2 | 3 | 0 | 0 | 0 | 8 |
+| parent | 2 | 165-own | 741-own | 0 | 2 | 3 | 0 | 0 | 0 | 5 |
+| parent | 2 | 741-own | 1509-own | 1 | 1 | 1 | 0 | 0 | 0 | 10 |
+| parent | 2 | 165-other | 165-own | 1 | 2 | 2 | 0 | 0 | 0 | 10 |
+| parent | 2 | 741-other | 741-own | 2 | 0 | 5 | 0 | 0 | 2 | 7 |
+| parent | 2 | 1509-other | 1509-own | 1 | 1 | 3 | 0 | 0 | 1 | 10 |
+
+Closed means that the model ended work voluntarily by this point. Early means it terminated before closing the work field. At limit means the readout interrupted work. Mean work excludes the boundary and final answer. Earlier readouts never feed back into the ongoing computation.
+
+| Layout | Draw | Work cap | Total allowance | Closed /16 | Early /16 | At limit /16 | Mean work |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | 1 | 165 | 192 | 0 | 0 | 16 | 165.0 |
+| parent | 1 | 741 | 768 | 2 | 0 | 14 | 730.4 |
+| parent | 1 | 1509 | 1536 | 5 | 0 | 11 | 1296.1 |
+| parent | 2 | 165 | 192 | 0 | 0 | 16 | 165.0 |
+| parent | 2 | 741 | 768 | 1 | 0 | 15 | 739.0 |
+| parent | 2 | 1509 | 1536 | 1 | 0 | 15 | 1459.0 |
 
 ### Did the tied rows improve independent decisions?
 
