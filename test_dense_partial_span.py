@@ -45,8 +45,15 @@ class SpanTest(unittest.TestCase):
         pos = list(range(39, 45))
         noise = torch.randn((6, 24, 18), generator=gen)
         donors = p.z.design(1, p.z.SWAP)[1]
+        expected = torch.stack(
+            [
+                h[k, pos[k]].float() - h[6 + j, pos[j]].float()
+                for j, k in enumerate(donors)
+            ]
+        )
         for width in (1, 24):
             out, delta = p.transfer(h, pos, donors, width)
+            self.assertTrue(torch.equal(delta, expected))
             sham, mag = p.transfer(h, pos, donors, width, noise)
             self.assertTrue(torch.equal(delta, mag))
             self.assertTrue(torch.equal(out[:6], h[:6]))

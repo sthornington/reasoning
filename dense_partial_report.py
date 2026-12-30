@@ -6,6 +6,7 @@ import dense_parallel_report as parallel
 import dense_partial_probe as d
 import dense_partial_trial as trial
 from followups import row
+from width_study import read
 
 t, z = d.t, d.z
 TITLE = "### Can the student reuse a partial deduction?"
@@ -50,15 +51,93 @@ def changes(gold, base, test):
     return len(new), len(gold - new), len(new - old), len(old - new)
 
 
+def contrasts(qs, predictions):
+    """A and B differ by one name. A and C have the same partial counts."""
+    if len(qs) != len(predictions) or len(qs) % 6:
+        raise ValueError("Whole six-question groups required")
+    choices = []
+    for case, value in zip(qs, predictions, strict=True):
+        names = (
+            case.prompt.split(" holds a key.", 1)[0]
+            .removeprefix("One of ")
+            .casefold()
+            .split(", ")
+        )
+        if len(set(names)) != 4 or case.answer.casefold() not in names:
+            raise ValueError("Unrecognized candidates")
+        choices.append(value if value in names else None)
+    result = []
+    for label, links, expect in (
+        ("Change", ((0, 1),), True),
+        ("Stable", ((3, 4),), False),
+        ("Equivalent", ((0, 2), (3, 5)), False),
+    ):
+        valid = changed = correct = 0
+        for i in range(0, len(qs), 6):
+            for a, b in links:
+                j, k = i + a, i + b
+                if (qs[j].answer != qs[k].answer) != expect or qs[j].group != qs[
+                    k
+                ].group:
+                    raise ValueError("Bad comparison")
+                if choices[j] and choices[k]:
+                    valid += 1
+                    changed += choices[j] != choices[k]
+                    correct += all(
+                        choices[p] == qs[p].answer.casefold() for p in (j, k)
+                    )
+        result.append((label, len(qs) // 6 * len(links), valid, changed, correct))
+    return result
+
+
+def availability(arm, qs, responses):
+    a, b = [], []
+    if len(qs) != len(responses):
+        raise ValueError("Missing responses")
+    for split in t.gen.SPLITS:
+        ids = [j for j, item in enumerate(qs) if item.split == split]
+        items = [responses[j] for j in ids]
+        if any(
+            (qs[j].uid if arm == "120B" else trial.prompt(qs[j]).uid) != responses[j][0]
+            for j in ids
+        ):
+            raise ValueError("Changed order")
+        a.append(
+            row(
+                arm,
+                split,
+                len(ids),
+                sum(r[1] for r in items),
+                sum(r[2] for r in items),
+                f"{sum(r[3] for r in items) / len(ids):.1f}",
+            )
+        )
+        if split != "negation":
+            part = [qs[j] for j in ids]
+            choices = [r[4].strip().casefold() if r[1] else "" for r in items]
+            b.extend(row(arm, split, *v) for v in contrasts(part, choices))
+    return a, b
+
+
 def native(panel, reference, arms):
     resources = []
     totals = []
     comparisons = []
     scores = {}
+    availability_rows, pair_rows = [], []
     for arm in arms:
         if not trial.marker(arm).exists():
             continue
         cfg, hits, data = trial.checked(arm, panel)
+        first = data[trial.b.FIRST]
+        stops = [v for _, batch in first["calls"] for _, v in batch]
+        replies = [
+            (r["uid"], r["done"], v == "limit", r["length"], r["pred"])
+            for r, v in zip(first["rows"], stops, strict=True)
+        ]
+        a, b = availability(arm, panel[0], replies)
+        availability_rows.extend(a)
+        pair_rows.extend(b)
         diff = sum(bool(i) for i in data[trial.b.CHANGED]["divergence"])
         params = trial.b.t.c.d.PARAMS + trial.b.t.t.fit.count(t.K)
         for mode in trial.p.ORDERS:
@@ -77,6 +156,12 @@ def native(panel, reference, arms):
             totals.append(row(arm, split, len(items), len(complete)))
     if not scores:
         return []
+    teacher = read(t.TEACHER)["data"]["rows"]
+    a, b = availability(
+        "120B",
+        panel[0],
+        [(uid, done, n == 768, n, text) for uid, text, n, done in teacher],
+    )
     for arm, result in scores.items():
         for baseline in dict.fromkeys((z.START, z.SELF, z.WRONG, z.ORACLE)):
             if baseline not in scores or (baseline != z.START and arm != z.SWAP):
@@ -108,6 +193,20 @@ def native(panel, reference, arms):
         "| File | Baseline | Split | Unit | Kept | Missing | Gained | Lost |",
         "|---|---|---|---|---:|---:|---:|---:|",
         *comparisons,
+        "",
+        "In the first order, Limit counts teacher responses that used all 768 tokens and student responses whose work was stopped to reserve room for an answer. The two policies differ. Finished counts completed responses regardless of correctness. The last column is the mean number of generated tokens per question.",
+        "",
+        "| File | Split | Questions | Finished | Limit | Mean tokens |",
+        "|---|---|---:|---:|---:|---:|",
+        *a,
+        *availability_rows,
+        "",
+        "For each six-question group, the same one-name change requires a new answer for one ending (Change) and the same answer for the other (Stable). Equivalent compares the two openings with identical counts on both endings. Changed counts different choices among pairs of legal names in the first order. The pairs share questions. Both correct requires two right answers.",
+        "",
+        "| File | Split | Type | Pairs | Legal pairs | Changed | Both correct |",
+        "|---|---|---|---:|---:|---:|---:|",
+        *b,
+        *pair_rows,
         "",
         "Path changes compare all 224 generations between the two request orders. Buffer memory is the sum of reported allocations. Time sums batch durations. The stored adapter is included.",
         "",

@@ -11,6 +11,33 @@ t, z = d.t, d.z
 
 
 class PartialProbe(unittest.TestCase):
+    def test_stopping_and_changes(self):
+        import dense_partial_report as report
+
+        cases = t.samples(1315)
+        actual = [(q.uid, True, False, 32, q.answer) for q in cases]
+        native = [(trial.prompt(q).uid, True, True, 745, q.answer) for q in cases]
+        s1, c1 = report.availability("120B", cases, actual)
+        s2, c2 = report.availability("dual", cases, native)
+        self.assertIn("| 120B | structures | 48 | 48 | 0 | 32.0 |", s1)
+        self.assertIn("| dual | structures | 48 | 48 | 48 | 745.0 |", s2)
+        self.assertIn("| 120B | endings | Change | 8 | 8 | 8 | 8 |", c1)
+        self.assertIn("| dual | endings | Equivalent | 16 | 16 | 0 | 16 |", c2)
+        self.assertIn("| dual | structures | Stable | 8 | 8 | 0 | 8 |", c2)
+        with self.assertRaises(ValueError):
+            report.availability("dual", cases, native[::-1])
+        pred = [q.answer.casefold() for q in cases[:6]]
+        pred[0] = ""
+        rows = report.contrasts(cases[:6], pred)
+        self.assertEqual(
+            rows,
+            [
+                ("Change", 1, 0, 0, 0),
+                ("Stable", 1, 1, 0, 1),
+                ("Equivalent", 2, 1, 0, 1),
+            ],
+        )
+
     def test_new_endings(self):
         cases = t.samples(45855)
         for start in range(t.N, 192, 6):

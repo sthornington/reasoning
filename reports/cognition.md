@@ -43606,6 +43606,98 @@ A pass requires more exact change targets after projection than with either inta
 | solver | structures | equivalent | projected | 21 | 1 | 0 | 1.2009 |
 | solver | structures | equivalent | random | 20 | 0 | 0 | 1.1961 |
 
+The exported students generated their own work and answers with a reserved final answer within 768 tokens. Each problem used its own prompt. No donor, learned axes or solver were present. An answer must be correct in both orders to count. Entries for fit describe training performance only.
+
+| File | Split | Answers | Complete groups |
+|---|---|---:|---:|
+| dual | fit | 17 | 0 |
+| dual | endings | 12 | 0 |
+| dual | structures | 8 | 0 |
+| dual | negation | 11 | 2 |
+| swap | fit | 40 | 0 |
+| swap | endings | 14 | 0 |
+| swap | structures | 10 | 0 |
+| swap | negation | 7 | 0 |
+
+Kept and missing refer to the teacher's successes. Gains and losses compare the same teacher successes with the indicated baseline. Compare swap to each available control separately.
+
+| File | Baseline | Split | Unit | Kept | Missing | Gained | Lost |
+|---|---|---|---|---:|---:|---:|---:|
+| dual | dual | fit | answers | 17 | 75 | 0 | 0 |
+| dual | dual | fit | groups | 0 | 12 | 0 | 0 |
+| dual | dual | endings | answers | 10 | 36 | 0 | 0 |
+| dual | dual | endings | groups | 0 | 6 | 0 | 0 |
+| dual | dual | structures | answers | 8 | 40 | 0 | 0 |
+| dual | dual | structures | groups | 0 | 8 | 0 | 0 |
+| dual | dual | negation | answers | 11 | 21 | 0 | 0 |
+| dual | dual | negation | groups | 2 | 14 | 0 | 0 |
+| swap | dual | fit | answers | 39 | 53 | 30 | 8 |
+| swap | dual | fit | groups | 0 | 12 | 0 | 0 |
+| swap | dual | endings | answers | 13 | 33 | 10 | 7 |
+| swap | dual | endings | groups | 0 | 6 | 0 | 0 |
+| swap | dual | structures | answers | 10 | 38 | 9 | 7 |
+| swap | dual | structures | groups | 0 | 8 | 0 | 0 |
+| swap | dual | negation | answers | 7 | 25 | 6 | 10 |
+| swap | dual | negation | groups | 0 | 16 | 0 | 2 |
+
+In the first order, Limit counts teacher responses that used all 768 tokens and student responses whose work was stopped to reserve room for an answer. The two policies differ. Finished counts completed responses regardless of correctness. The last column is the mean number of generated tokens per question.
+
+| File | Split | Questions | Finished | Limit | Mean tokens |
+|---|---|---:|---:|---:|---:|
+| 120B | fit | 96 | 92 | 4 | 673.3 |
+| 120B | endings | 48 | 46 | 2 | 662.2 |
+| 120B | structures | 48 | 48 | 0 | 560.2 |
+| 120B | negation | 32 | 32 | 0 | 596.8 |
+| dual | fit | 96 | 96 | 95 | 743.3 |
+| dual | endings | 48 | 48 | 48 | 746.3 |
+| dual | structures | 48 | 48 | 48 | 746.3 |
+| dual | negation | 32 | 32 | 32 | 746.2 |
+| swap | fit | 96 | 96 | 9 | 110.9 |
+| swap | endings | 48 | 48 | 10 | 184.4 |
+| swap | structures | 48 | 48 | 0 | 50.0 |
+| swap | negation | 32 | 32 | 1 | 74.8 |
+
+For each six-question group, the same one-name change requires a new answer for one ending (Change) and the same answer for the other (Stable). Equivalent compares the two openings with identical counts on both endings. Changed counts different choices among pairs of legal names in the first order. The pairs share questions. Both correct requires two right answers.
+
+| File | Split | Type | Pairs | Legal pairs | Changed | Both correct |
+|---|---|---|---:|---:|---:|---:|
+| 120B | fit | Change | 16 | 14 | 14 | 14 |
+| 120B | fit | Stable | 16 | 15 | 0 | 15 |
+| 120B | fit | Equivalent | 32 | 30 | 0 | 30 |
+| 120B | endings | Change | 8 | 6 | 6 | 6 |
+| 120B | endings | Stable | 8 | 8 | 0 | 8 |
+| 120B | endings | Equivalent | 16 | 15 | 0 | 15 |
+| 120B | structures | Change | 8 | 8 | 8 | 8 |
+| 120B | structures | Stable | 8 | 8 | 0 | 8 |
+| 120B | structures | Equivalent | 16 | 16 | 0 | 16 |
+| dual | fit | Change | 16 | 16 | 11 | 0 |
+| dual | fit | Stable | 16 | 16 | 11 | 1 |
+| dual | fit | Equivalent | 32 | 32 | 19 | 2 |
+| dual | endings | Change | 8 | 8 | 6 | 1 |
+| dual | endings | Stable | 8 | 8 | 7 | 0 |
+| dual | endings | Equivalent | 16 | 16 | 13 | 0 |
+| dual | structures | Change | 8 | 8 | 8 | 1 |
+| dual | structures | Stable | 8 | 8 | 3 | 0 |
+| dual | structures | Equivalent | 16 | 16 | 12 | 0 |
+| swap | fit | Change | 16 | 16 | 9 | 2 |
+| swap | fit | Stable | 16 | 16 | 7 | 6 |
+| swap | fit | Equivalent | 32 | 32 | 16 | 9 |
+| swap | endings | Change | 8 | 8 | 3 | 0 |
+| swap | endings | Stable | 8 | 8 | 2 | 3 |
+| swap | endings | Equivalent | 16 | 16 | 6 | 4 |
+| swap | structures | Change | 8 | 8 | 5 | 0 |
+| swap | structures | Stable | 8 | 8 | 3 | 1 |
+| swap | structures | Equivalent | 16 | 16 | 5 | 4 |
+
+Path changes compare all 224 generations between the two request orders. Buffer memory is the sum of reported allocations. Time sums batch durations. The stored adapter is included.
+
+| File | Order | Changed paths | Parameters | Bytes | Buffers MiB | Seconds | Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|
+| dual | first | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 205.39 | 166884 |
+| dual | mixed | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 205.15 | 166884 |
+| swap | first | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 90.17 | 24291 |
+| swap | mixed | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 129.00 | 24291 |
+
 ### Does moving a longer span recover the deduction?
 
 The [follow-up](ACTIVATIONS.md#is-the-two-clue-state-spread-over-several-positions) compares the learned directions with replacing the whole state at the end of clue two (mark) or the last 24 states up to that point (window). Random shifts match the length at each position. Actual prompt gives the model the complete recombined input. All conditions close the work field immediately and score the target on correct token histories. Each type has 32 directed exchanges from eight groups, with repeated targets. A window can carry the actual words of a clue.

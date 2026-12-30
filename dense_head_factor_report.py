@@ -108,7 +108,7 @@ def report():
     lines.extend(results(plan, {**t.summaries(), **scores}))
     lines.extend(
         [
-            "File sizes include the adapter. Memory sums reported GPU buffers. Times include loading the model for each measurement.",
+            "Parameter counts and file sizes include the adapter. Memory sums reported GPU buffers. Times include loading the model for each measurement.",
             "",
             "| File | Panel | Parameters | Bytes | Buffers MiB | Seconds |",
             "|---|---|---:|---:|---:|---:|",
@@ -122,7 +122,7 @@ def report():
                 row(
                     k,
                     view,
-                    f"{m.out.PARAMS:,}",
+                    f"{m.out.PARAMS + m.s.b.t.t.fit.count(m.s.WIDE):,}",
                     f"{size:,}",
                     f"{sum(record['buffers'].values()):,.2f}",
                     f"{record['seconds']:,.2f}",

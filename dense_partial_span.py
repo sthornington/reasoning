@@ -79,7 +79,9 @@ def transfer(h, positions, donors, width, noise=None):
             raise ValueError("Control changed size")
     result = h.clone()
     result[dst, loc] = replacement.to(h.dtype)
-    return result, magnitude[:, 0, 0]
+    # Compare the entire vector, avoiding any dependence on the reduction
+    # order of a norm computed over different batch shapes.
+    return result, delta[:, 0, :].contiguous()
 
 
 def one_batch(engine, rows, axes, direction, seed):
@@ -109,15 +111,15 @@ def one_batch(engine, rows, axes, direction, seed):
     rng = torch.Generator(device=axes.device).manual_seed(seed)
     noise = torch.randn((6, SPAN, axes.size(0)), generator=rng, device=axes.device)
     layer = q.core.layers_of(engine)[t.BLOCK]
-    lengths = []
+    marks = []
 
     def apply(width, sham):
         def hook(module, args, out):
             h = out[0] if isinstance(out, tuple) else out
-            patched, size = transfer(
+            patched, mark = transfer(
                 h, positions, donors, width, noise if sham else None
             )
-            lengths.append(size)
+            marks.append(mark)
             return (patched, *out[1:]) if isinstance(out, tuple) else patched
 
         with layer.register_forward_hook(hook):
@@ -125,18 +127,18 @@ def one_batch(engine, rows, axes, direction, seed):
 
     for _, width, sham in EDITS:
         outcomes.append(evaluate(apply(width, sham)))
-    if (
-        len(lengths) != len(EDITS)
-        or any(not torch.equal(v, lengths[0]) for v in lengths)
-        or not torch.equal(base, q.forward(engine, batch))
-    ):
-        raise ValueError("Mismatched positions or rollback")
+    if len(marks) != len(EDITS):
+        raise ValueError("Unexpected hook count")
+    if any(not torch.equal(v, marks[0]) for v in marks):
+        raise ValueError("Boundary vectors changed between interventions")
+    if not torch.equal(base, q.forward(engine, batch)):
+        raise ValueError("Rollback changed predictions")
     for j, g in enumerate(goals):
         yield (
             d.category(j, g),
             [
                 float(shift[j].square().sum()),
-                float(lengths[0][j].square()),
+                float(marks[0][j].square().sum()),
                 [r[j] for r in outcomes],
             ],
         )

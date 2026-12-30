@@ -10729,6 +10729,21 @@ During training we transfer eight coordinates of the student's internal state at
 
 We do not yet know whether the eight directions missed the relevant information, the punctuation mark was the wrong place to look, or the answer needed more computation. The [next comparison](reports/cognition.md#does-moving-a-longer-span-recover-the-deduction) checks the complete state at that mark, the last 24 positions through that mark and the correct recombined prompt. All 192 exchanges recreate the intended question exactly when joined at the input. The short answer test and autonomous generation can disagree.
 
+### Did the saved student reason more efficiently?
+
+**The edited student used 85.7% fewer generated tokens and lost 24 answers the original student shared with the teacher.** The 120B teacher solved 126 of the 128 questions withheld from this fit. Both students got 31 right. Of the teacher's successes, the original Dual student kept 29 and the edited student kept 30. The edit recovered 25 and lost 24. Only five of those teacher successes survived in both students. Neither student solved a complete six-question group.
+
+| Held-out questions | Teacher successes | Dual kept | Edited kept | Gained | Lost |
+|---|---:|---:|---:|---:|---:|
+| New endings | 46 | 10 | 13 | 10 | 7 |
+| New structures | 48 | 8 | 10 | 9 | 7 |
+| Negation | 32 | 11 | 7 | 6 | 10 |
+| All three | 126 | 29 | 30 | 25 | 24 |
+
+The [two-order runs](reports/cognition.md#can-the-student-reuse-a-partial-deduction) reproduced every work path and answer. On the 128 held-out questions Dual generated 95,525 tokens and needed the controller to end its work on all 128. The edited student generated 13,644 and needed that intervention on 11. Both deployed files occupy 1,523,447,040 bytes. The timing measurements include the 96 fitting questions. The original order took 205 seconds on Dual and 90 seconds with the edit. Shuffling the same requests took 205 and 129 seconds respectively.
+
+On new structures, there are eight pairs where the answer should change after one name changes. Dual changed all eight times and solved both questions once. The edited student changed five times and solved zero complete pairs. Where different clues give the same counts, Dual changed its choice on 12 of 16 pairs. The edited student changed on five. It appears less sensitive to both relevant and irrelevant changes. The edit also lost both complete negation pairs Dual had solved. The training controls will help distinguish the effect of the state transfer from the effect of practicing short answers.
+
 ### Did any execution find the missing answer?
 
 **Most of the teacher's missing successes were out of reach even with the answer key.** The [selection check](reports/cognition.md#can-selecting-among-three-executions-close-the-reasoning-gap) reuses three development runs per file. The teacher solved 80 unaided pairs. For each student, Vote takes the most frequent answer to each question and uses the separate-prompt runner in a tie. The last two columns allow an impossible advantage at deployment because they consult the correct answer.
