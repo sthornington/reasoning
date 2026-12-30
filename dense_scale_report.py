@@ -3,6 +3,7 @@
 from collections import Counter
 from statistics import mean
 
+import dense_decision_report as decisions
 import dense_scale_trial as t
 from followups import row
 from width_study import read
@@ -45,7 +46,7 @@ def versions(k, mode, panel):
     if not source.exists():
         return
     yield "bare", source, i.checked(i.key(k, i.BARE), mode, inputs=panel)
-    for arm in t.ORDER:
+    for arm in t.ORDER + t.FOLLOWUP:
         dest = t.marker(k, arm, mode)
         if dest.exists():
             yield arm, dest, t.checked(t.key(k, arm), mode, inputs=panel)
@@ -264,7 +265,7 @@ def deployment(mode, teachers):
         if tools
         else "### Can the scale changes restore independent calculation?",
         "",
-        "Each file has 2,631,564,288 parameters and occupies 1,258,392,480 bytes. No adapters are loaded in the compact models. Bare is the unedited cut. Reopen must reproduce it exactly. Gained and Lost compare with Bare. Kept, Missed and Extra compare with the 120B teacher. Shared lost counts teacher successes Bare solved and this file missed.",
+        "Each file has 2,631,564,288 parameters and occupies 1,258,392,480 bytes. No adapters are loaded in the compact models. Bare is the unedited cut. Reopen must reproduce it exactly. Own is the original evenly sampled edit. Decision and Nearby change sample placement. Repeat-even must reproduce Own exactly. Gained and Lost compare with Bare. Kept, Missed and Extra compare with the 120B teacher. Shared lost counts teacher successes Bare solved and this file missed.",
         "",
         "Students have 24 tokens per action on 192 searches and 48 readings. The wider comparator has its search adapter active. The teacher has up to 768 tokens per action."
         if tools
@@ -287,6 +288,7 @@ def report(teachers):
     return [
         *behavior(),
         *diagnostics(),
+        *decisions.report(),
         *deployment(v.TOOLS, teachers),
         *deployment(v.THINK, teachers),
     ]

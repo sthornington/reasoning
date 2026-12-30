@@ -460,6 +460,7 @@ def sequence_jobs():
                             import dense_cross_tools
                             import dense_cross_trial
                             import dense_decision_files
+                            import dense_decision_fit
                             import dense_deduction
                             import dense_family_trial
                             import dense_five
@@ -695,9 +696,13 @@ def sequence_jobs():
                                 yield first
                             yield from scale_tools[2:]
                             scale_reason = tuple(dense_scale_trial.jobs("reason"))
-                            yield from scale_reason[:2]
+                            yield from scale_reason
+                            for layout in dense_scale_train.CUTS:
+                                yield dense_decision_fit.job(layout)
+                                yield from dense_scale_trial.followup(layout, "tools")
                             yield from signed[6:]
-                            yield from scale_reason[2:]
+                            for layout in dense_scale_train.CUTS:
+                                yield from dense_scale_trial.followup(layout, "reason")
                             yield from baseline[2:]
                             for layout in dense_session_switch.ORDER[1:]:
                                 yield dense_session_switch.job(layout)

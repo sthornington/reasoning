@@ -3,6 +3,7 @@
 import sys
 from pathlib import Path
 
+import dense_decision_fit as decision
 import dense_isolated_trial as i
 import dense_scale_export as e
 from binding_portable import checksum
@@ -11,11 +12,13 @@ from width_study import read
 v, h, t, p = i.v, i.h, i.t, i.p
 RESET = "reopen"
 ORDER = (e.OWN, e.MOVED, e.ROTATED, RESET)
+REPEAT = "repeat-even"
+FOLLOWUP = (*decision.pos.EDITS, REPEAT)
 ROOT = e.ROOT / "deploy"
 
 
 def key(k, arm):
-    if k not in e.fit.CUTS or arm not in ORDER:
+    if k not in e.fit.CUTS or arm not in ORDER + FOLLOWUP:
         raise ValueError("Invalid transfer")
     return k + "/" + arm
 
@@ -32,13 +35,20 @@ def config(name, mode, inputs=None):
     cfg = i.config(i.key(k, i.BARE), mode, inputs)
     if cfg.get("adapter") is not None:
         raise ValueError("Unexpected adapter")
-    if arm != RESET:
+    source = e.marker(k)
+    if arm in FOLLOWUP:
+        source = decision.marker(k)
+        if arm != REPEAT:
+            cfg["model"] = decision.records(k)["files"][arm]["sha256"]
+        else:
+            cfg["model"] = e.records(k)["files"][e.OWN]["sha256"]
+    elif arm != RESET:
         cfg["model"] = e.records(k)["files"][arm]["sha256"]
     return {
         **cfg,
         "role": "common-scale-" + k + "-" + arm,
         "driver": checksum(Path(__file__)),
-        "fit": read(e.marker(k))["digest"],
+        "fit": read(source)["digest"],
     }
 
 
@@ -52,6 +62,11 @@ def checked(name, mode, file=None, inputs=None):
         style = "direct" if mode == v.TOOLS else "reserve"
         if t.replay(doc, style) != t.replay(read(original), style):
             raise ValueError("Bare file failed exact replay")
+    if arm == REPEAT:
+        checked(key(k, e.OWN), mode, inputs=inputs)
+        style = "direct" if mode == v.TOOLS else "reserve"
+        if t.replay(doc, style) != t.replay(read(marker(k, e.OWN, mode)), style):
+            raise ValueError("Even failed exact replay")
     if mode == v.TOOLS:
         return t.groups(doc, cfg)
     prev = read(marker(k, arm, v.TOOLS))
@@ -81,7 +96,10 @@ def run(k, arm, mode):
     if dest.exists():
         return checked(name, mode)
     ROOT.mkdir(parents=True, exist_ok=True)
-    model = p.paths(k)[0] if arm == RESET else e.path(k, arm)
+    if arm in FOLLOWUP:
+        model = e.path(k, e.OWN) if arm == REPEAT else decision.path(k, arm)
+    else:
+        model = p.paths(k)[0] if arm == RESET else e.path(k, arm)
     if mode == v.TOOLS:
         return t.evaluate(name, mode, model, dest, None, config, checked)
     panel = h.dataset()
@@ -119,6 +137,24 @@ def jobs(mode):
                 (*i.c.d.job().command[:-2], "dense_scale_trial.py", k, arm, mode),
                 req,
             )
+
+
+def followup(k, mode):
+    from campaign import Work
+
+    previous = decision.marker(k)
+    for arm in FOLLOWUP:
+        deps = (marker(k, e.OWN, mode), previous)
+        if mode == v.THINK:
+            deps += (marker(k, REPEAT, v.TOOLS),)
+        dest = marker(k, arm, mode)
+        yield Work(
+            "decision-" + mode + "-" + k + "-" + arm,
+            dest,
+            (*i.c.d.job().command[:-2], "dense_scale_trial.py", k, arm, mode),
+            deps,
+        )
+        previous = dest
 
 
 if __name__ == "__main__":

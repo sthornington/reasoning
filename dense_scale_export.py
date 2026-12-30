@@ -93,12 +93,15 @@ def interventions(k):
 
 
 def export(gg, k, arm, gains):
+    return write_file(gg, k, path(k, arm), gains)
+
+
+def write_file(gg, k, dest, gains):
     import numpy as np
 
     from packed_gain import replace_scales
 
     source = p.paths(k)[0]
-    dest = path(k, arm)
     tmp = dest.with_suffix(".partial")
     before = gg.GGUFReader(str(source))
     targets = {fit.layer_name(j): j for j in range(fit.N)}

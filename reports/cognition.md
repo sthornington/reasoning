@@ -38958,6 +38958,15 @@ The wider reference has its search adapter disabled. Each model gets 768 tokens 
 
 | Cut | Fit | Task | Correct | Gained | Lost | Wider | Missed wider | Teacher | Missed teacher | Extra |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| local | bare | unaided | 6 | 0 | 0 | 55 | 49 | 80 | 74 | 0 |
+| local | bare | balance | 0 | 0 | 0 | 16 | 16 | 16 | 16 | 0 |
+| local | bare | order | 0 | 0 | 0 | 14 | 14 | 15 | 15 | 0 |
+| local | bare | grid | 6 | 0 | 0 | 16 | 10 | 16 | 10 | 0 |
+| local | bare | logic | 0 | 0 | 0 | 0 | 0 | 16 | 16 | 0 |
+| local | bare | riddle | 0 | 0 | 0 | 4 | 4 | 13 | 13 | 0 |
+| local | bare | rule | 0 | 0 | 0 | 5 | 5 | 4 | 4 | 0 |
+| local | bare | evidence | 3 | 0 | 0 | 13 | 10 | 16 | 13 | 0 |
+| local | bare | games | 0 | 0 | 0 | 11 | 11 | 24 | 24 | 0 |
 | conditional | bare | unaided | 4 | 0 | 0 | 55 | 51 | 80 | 77 | 1 |
 | conditional | bare | balance | 0 | 0 | 0 | 16 | 16 | 16 | 16 | 0 |
 | conditional | bare | order | 1 | 0 | 0 | 14 | 13 | 15 | 14 | 0 |
@@ -38972,6 +38981,7 @@ File costs include all deployed factors. Buffers are allocations. Seconds sum ge
 
 | Cut | Fit | Parameters | Bytes | Buffers MiB | Seconds |
 |---|---|---:|---:|---:|---:|
+| local | bare | 2,631,564,288 | 1,258,392,480 | 3,107.41 | 324.39 |
 | conditional | bare | 2,631,564,288 | 1,258,392,480 | 3,107.41 | 321.35 |
 
 ### Can the same running model preserve both modes?
@@ -39123,18 +39133,28 @@ Start with pairs solved by both the 120B teacher and the wider student without i
 | conditional | bare | riddle | 3 | 0 | 0 | 1 | 0 | 2 | 0/1 | 0/2 |
 | conditional | bare | rule | 3 | 0 | 0 | 1 | 0 | 2 | 0/2 | 0/1 |
 | conditional | bare | evidence | 13 | 0 | 0 | 7 | 5 | 1 | 0/5 | 0/8 |
+| local | bare | unaided | 51 | 6 | 0 | 10 | 7 | 28 | 3/25 | 3/26 |
+| local | bare | balance | 16 | 0 | 0 | 0 | 1 | 15 | 0/8 | 0/8 |
+| local | bare | order | 13 | 0 | 0 | 8 | 2 | 3 | 0/6 | 0/7 |
+| local | bare | grid | 16 | 6 | 0 | 1 | 4 | 5 | 3/8 | 3/8 |
+| local | bare | logic | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| local | bare | riddle | 3 | 0 | 0 | 0 | 0 | 3 | 0/1 | 0/2 |
+| local | bare | rule | 3 | 0 | 0 | 1 | 0 | 2 | 0/2 | 0/1 |
+| local | bare | evidence | 13 | 3 | 0 | 7 | 3 | 0 | 1/5 | 2/8 |
 
 Bare uses the compact base alone. All files here run independently with a limit of 768 tokens. The 224 individual questions include supplied evidence. Closed counts responses that ended their own work, Early counts a stop before the end marker and Limit counts responses where the controller closed work at 741 tokens.
 
 | Cut | File | Correct | Closed | Early | Limit | Correct at limit |
 |---|---|---:|---:|---:|---:|---:|
 | conditional | bare | 34 | 24 | 4 | 196 | 25 |
+| local | bare | 40 | 43 | 4 | 177 | 26 |
 
 On games won by both references, classify the first failure by how many valid tests the model completed before losing. The final order uses the observations of both tests.
 
 | Cut | File | Shared | Kept | First test failed | Second test failed | Final order failed |
 |---|---|---:|---:|---:|---:|---:|
 | conditional | bare | 11 | 0 | 0 | 5 | 6 |
+| local | bare | 11 | 0 | 0 | 11 | 0 |
 
 ### Can two cuts use the same scale changes?
 
@@ -39152,6 +39172,71 @@ Scores use withheld training examples with preceding tokens supplied. KL measure
 | conditional | own | puzzles | 345 | 0.15771 | 0.25301 | 313 | 304 |
 | conditional | own | arithmetic | 192 | 0.07096 | 0.13279 | 183 | 182 |
 | conditional | own | ordering | 64 | 0.19128 | 0.53196 | 54 | 54 |
+| conditional | moved | tools | 600 | 0.13262 | 0.14030 | 563 | 565 |
+| conditional | moved | puzzles | 345 | 0.23793 | 0.34156 | 308 | 295 |
+| conditional | moved | arithmetic | 192 | 0.08161 | 0.15032 | 184 | 183 |
+| conditional | moved | ordering | 64 | 0.27313 | 0.64289 | 52 | 52 |
+| conditional | cycled | tools | 600 | 0.80181 | 0.81630 | 474 | 474 |
+| conditional | cycled | puzzles | 345 | 3.58020 | 3.67230 | 161 | 167 |
+| conditional | cycled | arithmetic | 192 | 0.19905 | 0.29764 | 172 | 173 |
+| conditional | cycled | ordering | 64 | 0.32493 | 0.73781 | 53 | 53 |
+| local | bare | tools | 600 | 0.91079 | 0.91858 | 515 | 517 |
+| local | bare | puzzles | 345 | 3.59083 | 3.69189 | 165 | 172 |
+| local | bare | arithmetic | 192 | 0.21326 | 0.33071 | 166 | 167 |
+| local | bare | ordering | 64 | 0.29195 | 0.64448 | 52 | 52 |
+| local | own | tools | 600 | 0.09146 | 0.09906 | 565 | 567 |
+| local | own | puzzles | 345 | 0.20619 | 0.31136 | 315 | 302 |
+| local | own | arithmetic | 192 | 0.05872 | 0.12519 | 185 | 184 |
+| local | own | ordering | 64 | 0.21235 | 0.54717 | 51 | 51 |
+
+Each listed file reproduced its intervention on reloading. Changed counts modified scale fields. RMS measures the root mean square change in multiplier across all blocks, including those held fixed.
+
+| Cut | File | Changed | RMS | Parameters | Bytes |
+|---|---|---:|---:|---:|---:|
+| conditional | own | 1,675,880 | 0.041072 | 2,631,564,288 | 1,258,392,480 |
+| conditional | moved | 1,676,047 | 0.040829 | 2,631,564,288 | 1,258,392,480 |
+| conditional | cycled | 1,676,104 | 0.040829 | 2,631,564,288 | 1,258,392,480 |
+
+### Did the sampled tokens include the answer change?
+
+Each number from First through Nearby counts pairs with both target positions selected. First uses the first differing continuation token. Answer uses the first differing final answer token. The first two columns use the original even spacing. Decision and Nearby use the [matched replacements](ACTIVATIONS.md#did-the-scale-fit-see-the-token-that-distinguishes-the-answers) and show final answer coverage. The command control has identical replies and uses the first action token throughout. Positions and Replaced count individual tokens in each split.
+
+| Split | Skill | Pairs | First | Answer | Decision | Nearby | Positions | Replaced |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Fit | command | 96 | 96 | 96 | 96 | 96 | 1248 | 0 |
+| Fit | verdict | 96 | 96 | 96 | 96 | 96 | 1920 | 0 |
+| Fit | logic | 32 | 0 | 0 | 32 | 0 | 1024 | 64 |
+| Fit | riddle | 32 | 32 | 32 | 32 | 32 | 820 | 0 |
+| Fit | arithmetic | 32 | 0 | 0 | 32 | 0 | 1024 | 128 |
+| Fit | ordering | 6 | 3 | 0 | 6 | 0 | 192 | 18 |
+| Check | command | 18 | 18 | 18 | 18 | 18 | 240 | 0 |
+| Check | verdict | 18 | 18 | 18 | 18 | 18 | 360 | 0 |
+| Check | logic | 6 | 0 | 0 | 6 | 0 | 192 | 12 |
+| Check | riddle | 6 | 6 | 6 | 6 | 6 | 153 | 0 |
+| Check | arithmetic | 6 | 0 | 0 | 6 | 0 | 192 | 24 |
+| Check | ordering | 2 | 0 | 0 | 2 | 0 | 64 | 8 |
+
+Even spacing gives no direct loss or accuracy measurement at any distinguishing final answer token in the arithmetic, ordering and logic pairs. Other sampled positions may still teach the same skill indirectly. Neither the act of sampling a position nor a correct prediction on a supplied history establishes independent performance.
+
+### Can the scale changes support tool use without an adapter?
+
+Each file has 2,631,564,288 parameters and occupies 1,258,392,480 bytes. No adapters are loaded in the compact models. Bare is the unedited cut. Reopen must reproduce it exactly. Own is the original evenly sampled edit. Decision and Nearby change sample placement. Repeat-even must reproduce Own exactly. Gained and Lost compare with Bare. Kept, Missed and Extra compare with the 120B teacher. Shared lost counts teacher successes Bare solved and this file missed.
+
+Students have 24 tokens per action on 192 searches and 48 readings. The wider comparator has its search adapter active. The teacher has up to 768 tokens per action.
+
+| Cut | File | Test | Solved | Gained | Lost | Teacher | Kept | Missed | Shared lost | Extra | Wider | Missed wider |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| conditional | bare | search | 0 | 0 | 0 | 188 | 0 | 188 | 0 | 0 | 136 | 136 |
+| conditional | bare | reading | 1 | 0 | 0 | 48 | 1 | 47 | 0 | 0 | 41 | 41 |
+| conditional | own | search | 56 | 56 | 0 | 188 | 55 | 133 | 0 | 1 | 136 | 93 |
+| conditional | own | reading | 22 | 22 | 1 | 48 | 22 | 26 | 1 | 0 | 41 | 22 |
+
+Buffers are runtime allocations. Time sums generation calls on this panel.
+
+| Cut | File | MiB | Seconds |
+|---|---|---:|---:|
+| conditional | bare | 3,107.41 | 19.31 |
+| conditional | own | 3,107.41 | 20.33 |
 
 ### Did the tied rows improve independent decisions?
 

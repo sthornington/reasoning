@@ -10113,24 +10113,53 @@ Of the 121 individual answers lost with the adapter active, 29 used all 741 toke
 
 ### What did compression alone cost?
 
-**Removing the search adapter left the Conditional cut with only four correct unaided pairs out of 96.** The [same test without any adapter](reports/cognition.md#can-the-isolated-correction-preserve-unaided-reasoning) gave the wider student 55 pairs. Both used a 768-token limit. The 120B teacher solved 80. The compact file has 2,631,564,288 parameters and occupies 1,258,392,480 bytes.
+**Both compact layouts lost most of the wider student's reasoning ability even without the search adapter.** The [unadapted students](reports/cognition.md#can-the-isolated-correction-preserve-unaided-reasoning) and 120B teacher each had 768 tokens per turn. Each compact base has 2,631,564,288 parameters and occupies 1,258,392,480 bytes.
+
+| Model | Unaided /96 | Evidence /16 | Games /24 |
+|---|---:|---:|---:|
+| 120B teacher | 80 | 16 | 24 |
+| Wider student | 55 | 13 | 11 |
+| Conditional | 4 | 0 | 0 |
+| Local | 6 | 3 | 0 |
 
 The teacher and wider student both solved 51 pairs. Conditional kept three of them, one of 25 on the first draw and two of 26 on the second. On the [48 lost pairs](reports/cognition.md#which-reasoning-pairs-survive-the-physical-cut) it gave the same answer twice on ten, changed its answer with one correct on twelve and changed its answer with neither correct on 26. Every lost pair had two finished replies. It also lost all 13 shared evidence pairs and all eleven shared games. On five of those games it failed the second test and on six it failed the final order.
 
-Across 224 individual questions the compact file answered 34 correctly and used all 741 available work tokens on 196 questions. The wider file answered 155 correctly. The loss extends to questions where the model has time to work.
+Local kept six of the same 51 pairs, three per draw. All six were grid problems. It lost all eleven shared games on the second test. Across 224 individual questions, Conditional answered 34 correctly and Local answered 40. They used all 741 available work tokens on 196 and 177 questions respectively. The wider file answered 155 correctly.
 
 ### Can the surviving scales carry both skills?
 
-The [first scale fit](reports/cognition.md#can-two-cuts-use-the-same-scale-changes) used the wider student's predictions on the training prompts and the verified target tokens. The wider student used its search adapter for tools and puzzles. It used its original weights alone for arithmetic and ordering. The compact file has no adapter. We verified a physical export that changed 1,675,880 existing scale fields in Conditional without changing any other bytes or adding parameters.
+The [two scale fits](reports/cognition.md#can-two-cuts-use-the-same-scale-changes) used the wider student's predictions on the training prompts and the verified target tokens. The wider student used its search adapter for tools and puzzles. It used its original weights alone for arithmetic and ordering. Neither compact model needs an adapter. We verified a physical export that changed 1,675,880 existing scale fields in Conditional without changing any other bytes or adding parameters.
 
-| Held-out tokens with preceding steps supplied | Bare correct | Edited correct | Positions |
-|---|---:|---:|---:|
-| Tool actions | 465 | 577 | 600 |
-| Logic and riddles | 166 | 304 | 345 |
-| Arithmetic | 167 | 182 | 192 |
-| Ordering | 51 | 54 | 64 |
+| Held-out tokens with preceding steps supplied | Conditional before | After | Local before | After | Positions per model |
+|---|---:|---:|---:|---:|---:|
+| Tool actions | 465 | 577 | 517 | 567 | 600 |
+| Logic and riddles | 166 | 304 | 172 | 302 | 345 |
+| Arithmetic | 167 | 182 | 167 | 184 | 192 |
+| Ordering | 51 | 54 | 52 | 51 | 64 |
 
-These are predictions with supplied context, measured during the weight intervention. The separate numerical check contains only six arithmetic pairs and two ordering pairs. The [full test](ACTIVATIONS.md#can-a-scale-edit-transfer-between-two-physical-cuts) compares autonomous deployment, transfer to different surviving weights and a control with deliberately misplaced changes. Earlier improvements with supplied steps failed to preserve independent searches.
+Both edits helped predict tool, puzzle and arithmetic tokens with the preceding steps supplied. The small gain on ordering did not repeat. The numerical check contains only six arithmetic pairs and two ordering pairs. The [full test](ACTIVATIONS.md#can-a-scale-edit-transfer-between-two-physical-cuts) compares autonomous deployment, transfer to different surviving weights and a control with deliberately misplaced changes.
+
+**Where we put the changes mattered.** We transferred the Local edit to Conditional by matching the surviving groups by their original identities. With earlier steps supplied, it predicted 565 of 600 tool tokens correctly and 295 of 345 puzzle tokens. Moving the exact same multipliers to other groups in each layer and output row reduced those scores to 474 and 167. Both files reproduced the intervention after reloading. The two layouts share 549 of 598 surviving groups and come from the same model. This result leaves transfer between different model families open.
+
+### Did the numerical checks measure the answer change?
+
+**None of the eight numerical check pairs included the first token distinguishing the final answers in the sampled scores.** The scale fit used all tokens of short responses and 16 evenly spaced positions in longer ones. This [coverage audit](reports/cognition.md#did-the-sampled-tokens-include-the-answer-change) also found zero coverage on the 38 numerical training pairs and all 32 logic training pairs. The correct-token counts above describe only the sampled positions.
+
+The [next test](ACTIVATIONS.md#did-the-scale-fit-see-the-token-that-distinguishes-the-answers) moves 210 of 6,228 training positions to include the first differing step and the first differing final answer token. A control moves the same positions to nearby tokens. Both keep the same contexts and number of optimizer steps. The independent runs will require the compact model to produce its own work.
+
+### Did the edited model complete searches independently?
+
+**The first edited file went from zero to 56 completed searches out of 192.** Conditional with its own scale changes solved 26 of 72 on the first set and 30 of 120 on the second. It kept 55 of the 120B teacher's 188 successes and solved one the teacher missed. On the 48 reading controls it gained 22 and lost its sole previous success. The [deployment measurements](reports/cognition.md#can-the-scale-changes-support-tool-use-without-an-adapter) show the same 3,107.41 MiB of runtime buffers before and after. Generation time across this panel went from 19.31 to 20.33 seconds in a single run per file.
+
+| Model | Search /192 | Reading /48 |
+|---|---:|---:|
+| 120B teacher | 188 | 48 |
+| Wider student with search adapter | 136 | 41 |
+| Conditional with previous full adapter | 68 | 20 |
+| Conditional without adapter | 0 | 1 |
+| Conditional with static scale changes alone | 56 | 22 |
+
+The earlier [full adapter](reports/cognition.md#can-the-signed-projection-complete-searches) on this cut still completed twelve more searches. Students had 24 tokens per action and the teacher had up to 768. These are previously studied development tasks. We still need the independent reasoning and game scores for the edited file.
 
 ### Can we keep both skills in one running model?
 
