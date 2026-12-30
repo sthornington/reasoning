@@ -45243,6 +45243,53 @@ Both offline catalogs use 24 tokens per student action. Each trajectory is a com
 | removed | 768 | search pairs | 48 | 93 | 46 | 47 | 0 | 0 |
 | removed | 768 | reading pairs | 21 | 24 | 21 | 3 | 0 | 0 |
 
+The broader test has 224 questions in pairs and 24 interactive games. Reordering must reproduce the question paths and the recorded game actions. Changes give the number of excluded pairs or games. All weights have 3,245,718,528 parameters including the adapter. Gains and losses compare against Self on the same teacher successes.
+
+| File | Task | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| self | unaided | 10 | 80 | 9 | 71 | 0 | 0 |
+| self | draw 1 | 6 | 39 | 5 | 34 | 0 | 0 |
+| self | draw 2 | 4 | 41 | 4 | 37 | 0 | 0 |
+| self | balance | 4 | 16 | 4 | 12 | 0 | 0 |
+| self | order | 2 | 16 | 2 | 14 | 0 | 0 |
+| self | grid | 0 | 16 | 0 | 16 | 0 | 0 |
+| self | logic | 0 | 15 | 0 | 15 | 0 | 0 |
+| self | riddle | 1 | 14 | 1 | 13 | 0 | 0 |
+| self | rule | 3 | 3 | 2 | 1 | 0 | 0 |
+| self | evidence | 1 | 16 | 1 | 15 | 0 | 0 |
+| self | games | 0 | 24 | 0 | 24 | 0 | 0 |
+| dual | unaided | 52 | 80 | 50 | 30 | 41 | 0 |
+| dual | draw 1 | 26 | 39 | 25 | 14 | 20 | 0 |
+| dual | draw 2 | 26 | 41 | 25 | 16 | 21 | 0 |
+| dual | balance | 15 | 16 | 15 | 1 | 11 | 0 |
+| dual | order | 13 | 16 | 13 | 3 | 11 | 0 |
+| dual | grid | 15 | 16 | 15 | 1 | 15 | 0 |
+| dual | logic | 1 | 15 | 1 | 14 | 1 | 0 |
+| dual | riddle | 5 | 14 | 4 | 10 | 3 | 0 |
+| dual | rule | 3 | 3 | 2 | 1 | 0 | 0 |
+| dual | evidence | 16 | 16 | 16 | 0 | 15 | 0 |
+| dual | games | 17 | 24 | 17 | 7 | 17 | 0 |
+| rotated | unaided | 18 | 80 | 16 | 64 | 7 | 0 |
+| rotated | draw 1 | 11 | 39 | 9 | 30 | 4 | 0 |
+| rotated | draw 2 | 7 | 41 | 7 | 34 | 3 | 0 |
+| rotated | balance | 4 | 16 | 4 | 12 | 0 | 0 |
+| rotated | order | 2 | 16 | 2 | 14 | 0 | 0 |
+| rotated | grid | 0 | 16 | 0 | 16 | 0 | 0 |
+| rotated | logic | 8 | 15 | 7 | 8 | 7 | 0 |
+| rotated | riddle | 1 | 14 | 1 | 13 | 0 | 0 |
+| rotated | rule | 3 | 3 | 2 | 1 | 0 | 0 |
+| rotated | evidence | 1 | 16 | 1 | 15 | 0 | 0 |
+| rotated | games | 0 | 24 | 0 | 24 | 0 | 0 |
+
+| File | Order | Changed pairs | Changed games | Bytes | Buffers MiB | Seconds | Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|
+| self | first | 0 | 0 | 1,523,447,040 | 3,585.38 | 92.74 | 34263 |
+| self | mixed | 0 | 0 | 1,523,447,040 | 3,585.38 | 177.65 | 34263 |
+| dual | first | 0 | 0 | 1,523,447,040 | 3,585.38 | 266.75 | 189024 |
+| dual | mixed | 0 | 0 | 1,523,447,040 | 3,585.38 | 276.57 | 189024 |
+| rotated | first | 0 | 0 | 1,523,447,040 | 3,585.38 | 109.44 | 53739 |
+| rotated | mixed | 0 | 0 | 1,523,447,040 | 3,585.38 | 201.58 | 53739 |
+
 ### How reliable is the change across rule groups?
 
 These retrospective comparisons use the same 224 questions. The top table gives all correct answers, correct answers shared with the ordinary teacher, compulsory closures, path changes on shuffling, and first-order costs. Alternate is a controller override when available. The other rows use the unchanged decoder. Every student has the same 3,245,718,528 parameters and weight bytes.

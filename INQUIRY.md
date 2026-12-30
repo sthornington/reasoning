@@ -4,6 +4,8 @@
 
 We [sorted the adapter](#did-sorting-the-weights-let-us-reuse-a-direction) by activity and reused the weakest of four directions. The new weights select the intended opening without changing the decoder. On the earlier deductions, the [same edit](#did-the-edit-outperform-forcing-the-same-opening) kept 89 of 126 teacher successes. Forcing the chosen token kept 77 and the original file kept 37. We sealed [224 new questions](reports/cognition.md#does-the-rotated-direction-transfer-to-five-clues) for confirmation.
 
+On the [broader test](#where-did-the-seven-new-pairs-come-from) the edit added seven logic pairs missed by both students and kept all nine unaided teacher successes of the starting file. It recovered none of the 41 lost from the stronger student. The edit preserved all [240 catalog action sequences](#did-the-weight-edit-change-the-students-searches) including the errors.
+
 **The most common opening failed to repair either [physically smaller student](#what-survived-in-the-two-narrower-files).** Each 2.63B file saved 17.3% of the weight bytes. One recovered six of 48 lost reasoning pairs and the other recovered two of 41. That is too little to justify scaling up this approach.
 
 The most common opening recovered 32 of 41 lost reasoning pairs on a [broader comparison](#did-the-same-opening-restore-other-skills). The adjusted student and its original parent both kept 50 of 80 teacher successes, but they disagreed on which 50. The adjusted student lost ground on supplied evidence and games.
@@ -10921,6 +10923,22 @@ The rotated file solved seven of 16 negation pairs and two of 16 six-question gr
 The edited student completed 121 searches and 44 readings correctly. Of the 188 searches the teacher solved with 768 tokens per action, the student kept 118. It kept 46 of 93 complete search pairs requiring opposite verdicts. With the teacher also limited to 24 tokens, the student kept 32 of the teacher's 47 successful searches. The two allowances produce different sets of successes.
 
 Silencing the weakest direction also reproduced every recorded action. The control confined to the old output space changed two sequences even though it kept the same totals. Reopening Self reproduced both logs. This is evidence for preserving existing student behavior on these tools. It leaves a large gap to the deliberating teacher. Neither catalog tested live internet research.
+
+### Where did the seven new pairs come from?
+
+**Every gain was in logic.** Self was trained from Dual and had lost 41 of Dual's 50 unaided pairs shared with the teacher. The edit kept all nine remaining pairs. It added four on the first draw and three on the second, each a pair both students had missed. The 41 earlier losses remained. The two other weight controls still need to run on this panel.
+
+| Teacher successes retained | Dual | Self | Edited Self | Gained vs Dual | Lost vs Dual |
+|---|---:|---:|---:|---:|---:|
+| Unaided pairs /80 | 50 | 9 | 16 | 7 | 41 |
+| Logic within unaided /15 | 1 | 0 | 7 | 7 | 1 |
+| Other unaided /65 | 49 | 9 | 9 | 0 | 40 |
+| Supplied evidence pairs /16 | 16 | 1 | 1 | 0 | 15 |
+| Games /24 | 17 | 0 | 0 | 0 | 17 |
+
+The [224 question paths and 24 game records](reports/cognition.md#did-the-rotated-direction-preserve-complete-actions-and-games) repeated after shuffling. Each order used 53,739 tokens for the edit, 34,263 for Self and 189,024 for Dual. First-order times were 109, 93 and 267 seconds respectively. These cases have been used before. The supplied evidence pairs here involve a different task and controller from the two search catalogs above.
+
+The seven successes complement Dual's one logic success. This suggests testing the edit directly on Dual, where we can check whether it adds any of those seven while preserving the parent's other abilities. The current result does not show that the two behaviors can coexist in one file.
 
 ### How often did the teacher finish the new rule problems?
 
