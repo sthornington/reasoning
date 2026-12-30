@@ -20,6 +20,7 @@ import dense_history_year as history_year
 import dense_logic_time_report as logic_time
 import dense_offset_trial as t
 import dense_offset_year as season
+import dense_opening_choice as choice
 import dense_opening_length as length_control
 import dense_opening_report as opening
 import dense_opening_rule as opening_rule
@@ -672,6 +673,7 @@ def report(teachers):
         *reversal.report(),
         *turn_broad.report(teachers),
         *turn_pairs.report(),
+        *choice.report(),
         *five.report(),
         *parent_slot.report(teachers),
         *width_slot.report(teachers),

@@ -45369,6 +45369,50 @@ The rotated file is compared with each baseline. All answers includes every prom
 | common | equivalent | 54 | 24 | 20 | 7 | 11 | -7.4 | -22.4 to +9.4 |
 | common | groups | 15 | 4 | 1 | 0 | 3 | -20.0 | -43.8 to +0.0 |
 
+### How much reasoning could choosing between two openings recover?
+
+The [two-opening diagnostic](ACTIVATIONS.md#do-the-two-openings-miss-different-reasoning-steps) uses the same 224 four-clue questions twice with identical Self weights. All recorded paths repeated on shuffling. This retrospective comparison leaves the five-clue confirmation unchanged.
+
+Retry starts with common and tries alternate only when the first run reaches its work limit. It switches answers only when alternate closes work voluntarily. Reverse always runs both and switches only when common closes voluntarily and alternate reaches its limit. The selector sees only the stop events. Costs sum recorded tokens for the attempts each rule would require. No combined wall time was measured.
+
+| Rule | Correct /224 | Teacher answers /154 | Count /59 | Equivalent /54 | Groups /15 | Attempts | Tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| common | 142 | 98 | 26 | 24 | 4 | 224 | 154,230 |
+| alternate | 130 | 91 | 19 | 18 | 0 | 224 | 144,894 |
+| retry | 148 | 104 | 31 | 26 | 5 | 372 | 250,400 |
+| reverse | 137 | 95 | 24 | 23 | 3 | 448 | 299,124 |
+
+All includes every question. The other comparisons are limited to teacher successes. Gains and losses use common as the baseline. The intervals resample whole groups within the two structure classes, with 2,000 draws.
+
+| Rule | Set | Cases | Common | Selected | Gained | Lost | Difference, points | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| alternate | all | 224 | 142 | 130 | 34 | 46 | -5.4 | -13.4 to +2.2 |
+| alternate | answers | 154 | 98 | 91 | 27 | 34 | -4.5 | -14.2 to +5.2 |
+| alternate | count | 59 | 26 | 19 | 9 | 16 | -11.9 | -26.2 to +4.5 |
+| alternate | equivalent | 54 | 24 | 18 | 7 | 13 | -11.1 | -26.2 to +6.7 |
+| alternate | groups | 15 | 4 | 0 | 0 | 4 | -26.7 | -50.0 to -6.7 |
+| retry | all | 224 | 142 | 148 | 12 | 6 | +2.7 | -1.3 to +6.7 |
+| retry | answers | 154 | 98 | 104 | 10 | 4 | +3.9 | -1.4 to +9.0 |
+| retry | count | 59 | 26 | 31 | 7 | 2 | +8.5 | -1.6 to +19.0 |
+| retry | equivalent | 54 | 24 | 26 | 3 | 1 | +3.7 | -3.6 to +11.5 |
+| retry | groups | 15 | 4 | 5 | 1 | 0 | +6.7 | +0.0 to +22.7 |
+| reverse | all | 224 | 142 | 137 | 4 | 9 | -2.2 | -4.9 to +0.4 |
+| reverse | answers | 154 | 98 | 95 | 4 | 7 | -1.9 | -6.1 to +2.1 |
+| reverse | count | 59 | 26 | 24 | 2 | 4 | -3.4 | -12.1 to +5.0 |
+| reverse | equivalent | 54 | 24 | 23 | 2 | 3 | -1.9 | -9.8 to +6.4 |
+| reverse | groups | 15 | 4 | 3 | 0 | 1 | -6.7 | -21.4 to +0.0 |
+
+One or both openings solved 176 of 224 questions. Both gave the same valid name on 122 questions. They agreed on a wrong name 26 times, including 13 questions the teacher solved.
+
+The next table uses the answer key to measure what was reachable. Both, common only and alternate only require each full item, pair or group to be correct in that run. Either chooses a single opening for the entire item. Per question permits a separate choice for each member. Missing counts teacher successes outside even that upper bound. These choices cannot be made from the model's answers alone.
+
+| Task | Teacher | Both | Common only | Alternate only | Either | Per question | Missing |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| answers | 154 | 64 | 34 | 27 | 125 | 125 | 29 |
+| count | 59 | 10 | 16 | 9 | 35 | 39 | 20 |
+| equivalent | 54 | 11 | 13 | 7 | 31 | 37 | 17 |
+| groups | 15 | 0 | 4 | 0 | 4 | 7 | 8 |
+
 ### Does the rotated direction transfer to five clues?
 
 The [confirmation set](ACTIVATIONS.md#will-the-same-edit-transfer-to-five-clues) has 56 groups with five clues. Asking for one or four true statements must give different names. Reversing the clues and the requested count together must preserve the answer. The files and both controller choices were fixed before any answers were generated. The teacher and students have the same 768-token allowance with a final answer reserve.

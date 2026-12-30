@@ -11013,6 +11013,22 @@ The common opening led the edit by 13 answers. They traded 83 correct answers, w
 
 The edit had a larger advantage on the [earlier deductions](#did-the-edit-outperform-forcing-the-same-opening), which informed the opening choice. So far the evidence supports a reproducible way to change when the student starts a longer calculation. It does not establish that the student learned new reasoning from the teacher.
 
+### Can choosing the better opening recover all the losses?
+
+**No. Even with the answer key, the two openings together missed 29 of the 154 questions the teacher solved.** On 13 of those 29 both attempts agreed on the same wrong name. Across all 224 questions the two openings agreed on a valid name 122 times, including 26 mistakes.
+
+We used a [retrospective comparison](reports/cognition.md#how-much-reasoning-could-choosing-between-two-openings-recover) to see whether a model could benefit from a second attempt. Start with the common opening. Retry with the alternate after hitting the work limit and switch only if the alternate closed its work voluntarily. The stopping events are available without an answer key.
+
+| Selection | Correct /224 | Teacher answers /154 | Changed rule /59 | Equivalent /54 | Complete /15 | Tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| Common opening alone | 142 | 98 | 26 | 24 | 4 | 154,230 |
+| Retry on reaching the limit | 148 | 104 | 31 | 26 | 5 | 250,400 |
+| Answer key per question, diagnostic only | 176 | 125 | 39 | 37 | 7 | 299,124 |
+
+The retry rule gained ten teacher successes and lost four. It required 148 extra attempts and 62% more tokens. The difference on all answers was +2.7 percentage points with a 95% interval from −1.3 to +6.7. The token costs sum the recorded attempts. We have not measured the latency of a combined controller.
+
+Even selecting by the answer key separately for every question would leave eight complete teacher groups out of reach. If all four members have to use the same opening, only four of 15 groups are reachable. Improving how the calculation proceeds after the first token is a priority.
+
 ### Can the two students follow a change of rule?
 
 All three students repeated their entire paths in shuffled order. Each cell under a capability counts teacher successes the student retained. The times include generation for 224 questions in the first order.
