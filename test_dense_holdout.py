@@ -53,7 +53,8 @@ class Holdout(unittest.TestCase):
 
     def test_reporting_counts_each_draw(self):
         first = {"draw0-x", "draw0-y", "draw1-z"}
-        scores = {k: first for k in (*h.repeat.DOMAINS, "unaided")}
+        scores = {k: set() for k in h.repeat.DOMAINS}
+        scores["order"] = scores["unaided"] = first
         scores["games"] = {"1", "4", "17"}
         record = {"calls": [[1, []]], "buffers": {"model": 2.0}}
         with (
@@ -65,8 +66,38 @@ class Holdout(unittest.TestCase):
             lines = h.report()
         self.assertIn("| uniform | games | 2 | 1 | 0 | 0 | 0 | 0 | 0 |", lines)
         self.assertIn("| uniform | unaided | 2 | 1 | 0 | 0 | 0 | 0 | 0 |", lines)
+        self.assertTrue(any("did not pass" in l for l in lines))
         for table in "\n".join(lines).split("\n\n"):
             if table.startswith("|"):
                 self.assertEqual(
                     len({line.count("|") for line in table.splitlines()}), 1
                 )
+
+    def test_paired_distribution_and_registered_direction(self):
+        r = h.retention
+        self.assertEqual(r.interval([(2, 1, 1)]), (-2, 2))
+        self.assertEqual(r.interval([(16, 16, 0), (8, 0, 8)]), (8, 8))
+        self.assertEqual(r.interval([(16, 0, 0)] * 6), (0, 0))
+        self.assertRaises(ValueError, r.interval, [(3, 2, 2)])
+
+        def panel(values):
+            scores = {k: set() for k in r.SKILLS}
+            scores["unaided"] = scores["order"] = set(values)
+            return scores
+
+        a, b = "draw0-a", "draw1-b"
+        base = panel([])
+        winner = panel([a, b])
+        inputs = {"uniform": base, "matched-ffn": base, "restored-ffn": winner}
+        pairs = [("uniform", "restored-ffn"), ("matched-ffn", "restored-ffn")]
+        lines = r.report(inputs, panel([a]), pairs, fresh=True)
+        self.assertTrue(any("meets the registered" in line for line in lines))
+        self.assertTrue(
+            any(
+                "| Both | uniform | restored-ffn | 2 | 0 | 1 | 0 | +2 |" in line
+                for line in lines
+            )
+        )
+        inputs["matched-ffn"] = panel([b])
+        lines = r.report(inputs, panel([a]), pairs, fresh=True)
+        self.assertTrue(any("did not pass" in line for line in lines))

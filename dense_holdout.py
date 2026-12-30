@@ -4,6 +4,7 @@ import secrets
 import sys
 from functools import lru_cache
 
+import dense_retention as retention
 import dense_trial as t
 import work_repeat as repeat
 from binding_portable import checksum
@@ -291,6 +292,20 @@ def report():
             *comparisons,
             "",
         ]
+    )
+    lines.extend(
+        retention.report(
+            results,
+            results[TEACHER],
+            (
+                (d.ORIGINAL, d.PACKED),
+                (d.PACKED, d.ARMS[0]),
+                (d.PACKED, d.ARMS[1]),
+                (d.ARMS[1], d.ARMS[0]),
+                (d.ORIGINAL, d.ARMS[0]),
+            ),
+            fresh=True,
+        )
     )
     if RESET in results:
         lines.extend(

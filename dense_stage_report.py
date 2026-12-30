@@ -192,6 +192,12 @@ def paired_effect(base, actual, changes, rows):
     )
 
 
+def projected_effect(base, changes, rows):
+    """Freeze the input representation and change only the output logit of NO."""
+    projected = [(x[-4], x[-3] + shift(x, changes), x[-2], x[-1]) for x in base]
+    return paired_effect(base, projected, changes, rows)
+
+
 def report():
     if not s.marker(s.UNIFORM).is_file():
         return []
@@ -235,11 +241,14 @@ def series(baseline, arms, reset, experiment, manifest):
             ordered, gain, center, peak, changed, missed = paired_effect(
                 baseline[a], obs[a], changes[k], rows
             )
+            forecast = projected_effect(baseline[a], changes[k], rows)
             sensitivity.append(
                 row(
                     k,
                     label,
+                    forecast[0],
                     ordered,
+                    f"{forecast[1]:+.4f}",
                     f"{gain:+.4f}",
                     f"{center:.4f}",
                     f"{peak:.4f}",
@@ -312,10 +321,10 @@ def series(baseline, arms, reset, experiment, manifest):
     )
     lines.extend(
         [
-            "Ordered counts pairs where NO gains relative to YES when the requested observation changes to require NO. Separation is the mean change in this gap after editing. Midpoint is the absolute movement common to both observations, averaged over pairs. Maximum is the largest such movement. Changed counts first tokens that differ from the unedited model across all three stages. Missed counts disagreements between the activation forecast and the reloaded file.",
+            "Ordered counts pairs where NO gains relative to YES when the requested observation changes to require NO. Separation is the mean change in this gap after editing. Forecast holds the original activation fixed and changes just the score of NO. Measured values use the reloaded file. Midpoint is the absolute movement common to both observations, averaged over pairs. Maximum is the largest such movement. Changed counts first tokens that differ from the unedited model across all three stages. Missed counts disagreements between the activation forecast and the reloaded file.",
             "",
-            "| File | Split | Ordered /32 | Separation | Midpoint | Maximum | Changed /176 | Missed /176 |",
-            "|---|---|---:|---:|---:|---:|---:|---:|",
+            "| File | Split | Forecast ordered /32 | Ordered /32 | Forecast separation | Separation | Midpoint | Maximum | Changed /176 | Missed /176 |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
             *sensitivity,
             "",
         ]

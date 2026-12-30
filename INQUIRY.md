@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-The 1.52 GB student recovered four of seven reasoning pairs lost during compression. It also broke one pair that it had kept. In a separate test, protecting individual choices during a weight edit kept all 49 successful searches on a second catalog. The edit still cost a reading.
+The 1.52 GB student recovered four of seven reasoning pairs lost during compression. A matched control recovered three and scored one more pair overall. Both retained 44 of the 120B teacher’s 79 unaided successes. Neither result establishes that the guided correction improves reasoning over the control.
 
 The 120B teacher completed one of 64 searches with a short reply allowance. With deliberation it completed all 64 and all 64 readings. On the same simulated tasks the compressed student completed 49 searches and 58 readings with short replies. The eight layers selected for verdict accuracy improved readings to 61 but reduced searches to 47.
 
@@ -9366,6 +9366,19 @@ The new file took 318.4 seconds for the full batch against 376.8 for its parent,
 
 Supplied evidence fell from 14 to 11 of 16 pairs, with one gain and four losses. The corrected file won eleven games under strict scoring. Allowing spaces in the final order again recovered all 24. The file size and 3,368.86 MiB of reported buffers were unchanged. Generation took 321.3 seconds against 318.4 for uniform compression. These are single runs with the tool adapter off.
 
+**Ordering accounts for three of the four extra pairs.** Excluding that skill leaves a gain of one. The central 95% of paired resamples within each skill spans zero to nine additional pairs for the correction over uniform compression. We keep both versions of a problem together. This describes sensitivity to the examples on this panel. It cannot establish equivalence.
+
+**The matched control slightly exceeded the corrected file on the total score.** It moved the same signed steps to different eligible coordinates with matching scales. It recovered three of the seven original losses, broke two previously retained pairs and solved four new ones. Both edits solved 44 of the teacher’s 79 successes. Only 40 of those successes were common to both edits.
+
+| File | Unaided /96 | Teacher successes kept /79 | Shared parent and teacher successes kept /47 | Evidence /16 | Games /24 |
+|---|---:|---:|---:|---:|---:|
+| Organized parent | 49 | 47 | 47 | 12 | 20 |
+| Uniform compression | 42 | 40 | 40 | 14 | 12 |
+| Feed-forward correction | 46 | 44 | 43 | 11 | 11 |
+| Matched control | 47 | 44 | 41 | 13 | 13 |
+
+Against the matched control, the correction won four pairs and lost five. Its 95% paired resampling range ran from seven fewer pairs to four more. We cannot attribute the improvement over uniform compression to the choice of coordinates. The correction preserved two more successes shared by the parent and teacher. All four files solved every game when we allowed spaces in the final answer. The table retains the strict scores.
+
 We [froze two new draws](reports/cognition.md#does-feed-forward-correction-recover-reasoning-on-two-new-draws) with 224 questions and 24 games. We will compare the 120B teacher with the parent, uniform compression, the correction and a matched control. To call the unaided advantage repeatable here, the corrected file has to beat both uniform compression and the matched control on each draw.
 
 ### Which layers help when the student cites the right number but decides incorrectly?
@@ -9480,6 +9493,8 @@ On 176 fitting histories, both protected files fixed one verdict and lost no cor
 | Reverse | 139 | 3 | 3 | 0 | 42 |
 
 **On the separate 64 searches both protected edits kept exactly the original 49 successes.** The matched and reverse controls did too. The unprotected version gained two and lost eight. Both protected files gained one reading but lost two, falling from 58 to 57 of 64. The matched and reverse controls each scored 56. We had seen these tasks before designing the constraints. Protection limited the damage compared with the unconstrained fit. The two extra searches on the original catalogs did not carry over. All baseline vectors and action sequences returned exactly after rollback.
+
+**None of the three fits made opposite observations easier to distinguish on average.** We measured how much the score of NO relative to YES rose when the requested measurement changed to require NO. The original model ordered 28 pairs correctly. All three fits ordered 27. Even with the input state held fixed, the projected output changes slightly reduced the average separation. Increasing the number of correct decisions can come from moving a threshold.
 
 The forecast can also miss the size of a score change. We limited the common shift within a pair to 0.50 on the fitting activations. After reloading, the largest shift there was 0.60. The row we changed is used both to read a word in the instructions and to write an answer. Its input effects can change the very activations used to forecast its output.
 

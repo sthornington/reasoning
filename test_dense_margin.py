@@ -75,6 +75,7 @@ class Margins(unittest.TestCase):
         b = a.copy()
         b[:64, -3] += 0.5
         result = r.paired_effect(a, b, [[1, 1, 0.5]], rows)
+        self.assertEqual(result, r.projected_effect(a, [[1, 1, 0.5]], rows))
         np.testing.assert_allclose(result, [32, 0, 0.5, 0.5, 32, 0], atol=1e-8)
         b[np.flatnonzero(y == Y), -3] -= 1
         result = r.paired_effect(a, b, [[1, 1, 0.5]], rows)

@@ -4,6 +4,7 @@ from collections import Counter
 
 import dense_holdout as holdout
 import dense_map_report as mapping
+import dense_retention as retention
 import dense_signal as signal
 import dense_stage_report as stage
 import dense_trial as t
@@ -320,6 +321,17 @@ def reasoning(mode):
         "|---|---|---:|---:|---:|---:|",
         *detail,
         "",
+        *retention.report(
+            scores,
+            goals,
+            (
+                (d.ORIGINAL, d.PACKED),
+                (d.PACKED, d.ARMS[0]),
+                (d.PACKED, d.ARMS[1]),
+                (d.ARMS[1], d.ARMS[0]),
+                (d.ORIGINAL, d.ARMS[0]),
+            ),
+        ),
         *(verdict.game_and_format(scores) if mode == "reserve" else []),
     ]
 

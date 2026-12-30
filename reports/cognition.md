@@ -34525,22 +34525,22 @@ Gains and losses compare with uniform compression. Predicted counts agreement be
 | stage-reset | Check | lookup | 48 | 28 | 0 | 0 | 48 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
 | stage-reset | Check | citation | 64 | 64 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
 
-Ordered counts pairs where NO gains relative to YES when the requested observation changes to require NO. Separation is the mean change in this gap after editing. Midpoint is the absolute movement common to both observations, averaged over pairs. Maximum is the largest such movement. Changed counts first tokens that differ from the unedited model across all three stages. Missed counts disagreements between the activation forecast and the reloaded file.
+Ordered counts pairs where NO gains relative to YES when the requested observation changes to require NO. Separation is the mean change in this gap after editing. Forecast holds the original activation fixed and changes just the score of NO. Measured values use the reloaded file. Midpoint is the absolute movement common to both observations, averaged over pairs. Maximum is the largest such movement. Changed counts first tokens that differ from the unedited model across all three stages. Missed counts disagreements between the activation forecast and the reloaded file.
 
-| File | Split | Ordered /32 | Separation | Midpoint | Maximum | Changed /176 | Missed /176 |
-|---|---|---:|---:|---:|---:|---:|---:|
-| stage-base | Fit | 32 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
-| stage-base | Check | 28 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
-| stage-guided | Fit | 32 | -0.1551 | 1.8686 | 2.1262 | 10 | 0 |
-| stage-guided | Check | 27 | -0.0814 | 1.9054 | 2.1575 | 8 | 0 |
-| stage-flat | Fit | 32 | +0.0763 | 1.9121 | 2.1577 | 14 | 2 |
-| stage-flat | Check | 27 | +0.0532 | 1.8555 | 2.1749 | 8 | 0 |
-| stage-matched | Fit | 32 | +0.0639 | 0.0798 | 0.2429 | 0 | 0 |
-| stage-matched | Check | 28 | +0.0697 | 0.0925 | 0.2821 | 1 | 1 |
-| stage-reverse | Fit | 32 | +0.2063 | 1.9041 | 2.0993 | 5 | 1 |
-| stage-reverse | Check | 28 | +0.1416 | 1.9309 | 2.3362 | 5 | 0 |
-| stage-reset | Fit | 32 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
-| stage-reset | Check | 28 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| File | Split | Forecast ordered /32 | Ordered /32 | Forecast separation | Separation | Midpoint | Maximum | Changed /176 | Missed /176 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| stage-base | Fit | 32 | 32 | +0.0000 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| stage-base | Check | 28 | 28 | +0.0000 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| stage-guided | Fit | 32 | 32 | -0.1677 | -0.1551 | 1.8686 | 2.1262 | 10 | 0 |
+| stage-guided | Check | 28 | 27 | -0.0851 | -0.0814 | 1.9054 | 2.1575 | 8 | 0 |
+| stage-flat | Fit | 32 | 32 | +0.0643 | +0.0763 | 1.9121 | 2.1577 | 14 | 2 |
+| stage-flat | Check | 27 | 27 | +0.0596 | +0.0532 | 1.8555 | 2.1749 | 8 | 0 |
+| stage-matched | Fit | 32 | 32 | +0.0417 | +0.0639 | 0.0798 | 0.2429 | 0 | 0 |
+| stage-matched | Check | 27 | 28 | +0.0271 | +0.0697 | 0.0925 | 0.2821 | 1 | 1 |
+| stage-reverse | Fit | 32 | 32 | +0.1677 | +0.2063 | 1.9041 | 2.0993 | 5 | 1 |
+| stage-reverse | Check | 27 | 28 | +0.0851 | +0.1416 | 1.9309 | 2.3362 | 5 | 0 |
+| stage-reset | Fit | 32 | 32 | +0.0000 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| stage-reset | Check | 28 | 28 | +0.0000 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
 
 The NO row also encodes a token in every instruction. State change is the Euclidean distance between final normalized activations divided by the original length and averaged over histories. YES shift measures absolute logit movement for an untouched output row. Interaction measures how much evaluating the same weight change on the new activation alters the predicted logit shift, in absolute value. It excludes runtime rounding. Rival change counts how often a different token led among all other options after setting YES and NO aside.
 
@@ -34634,24 +34634,24 @@ Gains and losses compare with uniform compression. Predicted counts agreement be
 | margin-reset | Check | lookup | 48 | 28 | 0 | 0 | 48 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
 | margin-reset | Check | citation | 64 | 64 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
 
-Ordered counts pairs where NO gains relative to YES when the requested observation changes to require NO. Separation is the mean change in this gap after editing. Midpoint is the absolute movement common to both observations, averaged over pairs. Maximum is the largest such movement. Changed counts first tokens that differ from the unedited model across all three stages. Missed counts disagreements between the activation forecast and the reloaded file.
+Ordered counts pairs where NO gains relative to YES when the requested observation changes to require NO. Separation is the mean change in this gap after editing. Forecast holds the original activation fixed and changes just the score of NO. Measured values use the reloaded file. Midpoint is the absolute movement common to both observations, averaged over pairs. Maximum is the largest such movement. Changed counts first tokens that differ from the unedited model across all three stages. Missed counts disagreements between the activation forecast and the reloaded file.
 
-| File | Split | Ordered /32 | Separation | Midpoint | Maximum | Changed /176 | Missed /176 |
-|---|---|---:|---:|---:|---:|---:|---:|
-| stage-base | Fit | 32 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
-| stage-base | Check | 28 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
-| margin-centered | Fit | 32 | -0.0659 | 0.2908 | 0.5987 | 1 | 0 |
-| margin-centered | Check | 27 | -0.0084 | 0.3470 | 0.6213 | 1 | 0 |
-| margin-protected | Fit | 32 | -0.2023 | 0.4113 | 0.9147 | 1 | 0 |
-| margin-protected | Check | 27 | -0.1718 | 0.4793 | 0.7920 | 1 | 0 |
-| margin-free | Fit | 32 | -0.1742 | 2.0924 | 2.3718 | 15 | 2 |
-| margin-free | Check | 27 | -0.0628 | 2.1370 | 2.4712 | 10 | 1 |
-| margin-matched | Fit | 32 | +0.0452 | 0.1569 | 0.3370 | 0 | 0 |
-| margin-matched | Check | 27 | +0.0006 | 0.1580 | 0.3604 | 0 | 0 |
-| margin-reverse | Fit | 32 | +0.1893 | 0.3712 | 0.7359 | 0 | 0 |
-| margin-reverse | Check | 28 | +0.0771 | 0.4421 | 0.7237 | 2 | 2 |
-| margin-reset | Fit | 32 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
-| margin-reset | Check | 28 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| File | Split | Forecast ordered /32 | Ordered /32 | Forecast separation | Separation | Midpoint | Maximum | Changed /176 | Missed /176 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| stage-base | Fit | 32 | 32 | +0.0000 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| stage-base | Check | 28 | 28 | +0.0000 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| margin-centered | Fit | 32 | 32 | -0.1047 | -0.0659 | 0.2908 | 0.5987 | 1 | 0 |
+| margin-centered | Check | 27 | 27 | -0.0509 | -0.0084 | 0.3470 | 0.6213 | 1 | 0 |
+| margin-protected | Fit | 32 | 32 | -0.2677 | -0.2023 | 0.4113 | 0.9147 | 1 | 0 |
+| margin-protected | Check | 27 | 27 | -0.1641 | -0.1718 | 0.4793 | 0.7920 | 1 | 0 |
+| margin-free | Fit | 32 | 32 | -0.1695 | -0.1742 | 2.0924 | 2.3718 | 15 | 2 |
+| margin-free | Check | 27 | 27 | -0.0827 | -0.0628 | 2.1370 | 2.4712 | 10 | 1 |
+| margin-matched | Fit | 32 | 32 | +0.0152 | +0.0452 | 0.1569 | 0.3370 | 0 | 0 |
+| margin-matched | Check | 28 | 27 | +0.0174 | +0.0006 | 0.1580 | 0.3604 | 0 | 0 |
+| margin-reverse | Fit | 32 | 32 | +0.1047 | +0.1893 | 0.3712 | 0.7359 | 0 | 0 |
+| margin-reverse | Check | 29 | 28 | +0.0509 | +0.0771 | 0.4421 | 0.7237 | 2 | 2 |
+| margin-reset | Fit | 32 | 32 | +0.0000 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
+| margin-reset | Check | 28 | 28 | +0.0000 | +0.0000 | 0.0000 | 0.0000 | 0 | 0 |
 
 The NO row also encodes a token in every instruction. State change is the Euclidean distance between final normalized activations divided by the original length and averaged over histories. YES shift measures absolute logit movement for an untouched output row. Interaction measures how much evaluating the same weight change on the new activation alters the predicted logit shift, in absolute value. It excludes runtime rounding. Rival change counts how often a different token led among all other options after setting YES and NO aside.
 
@@ -34870,6 +34870,7 @@ This development panel uses different problems from the earlier 1.38 GB screen. 
 | organized | 49 | 16 | 14 | 15 | 0 | 1 | 3 | 12 | 20 | 1 | 376.8 | 3,689.79 |
 | uniform | 42 | 15 | 10 | 13 | 0 | 1 | 3 | 14 | 12 | 1 | 318.4 | 3,368.86 |
 | restored-ffn | 46 | 15 | 13 | 14 | 0 | 2 | 2 | 11 | 11 | 4 | 321.3 | 3,368.86 |
+| matched-ffn | 47 | 15 | 10 | 15 | 0 | 3 | 4 | 13 | 13 | 0 | 313.9 | 3,368.86 |
 
 Changes compare with the newly loaded organized model under this same response policy. Shared losses are earlier successes shared by the teacher and that model.
 
@@ -34902,6 +34903,25 @@ Changes compare with the newly loaded organized model under this same response p
 | restored-ffn | rule | 0 | 1 | 3 | 1 |
 | restored-ffn | evidence | 2 | 3 | 5 | 3 |
 | restored-ffn | games | 1 | 10 | 13 | 10 |
+| matched-ffn | unaided | 4 | 6 | 35 | 6 |
+| matched-ffn | balance | 0 | 1 | 1 | 1 |
+| matched-ffn | order | 0 | 4 | 6 | 4 |
+| matched-ffn | grid | 1 | 1 | 1 | 1 |
+| matched-ffn | logic | 0 | 0 | 14 | 0 |
+| matched-ffn | riddle | 2 | 0 | 12 | 0 |
+| matched-ffn | rule | 1 | 0 | 1 | 0 |
+| matched-ffn | evidence | 1 | 0 | 3 | 0 |
+| matched-ffn | games | 1 | 8 | 11 | 8 |
+
+We count complete unaided pairs. Each row compares the second file with the first. Teacher gains and losses restrict those changes to pairs the teacher solved. Strongest is the skill with the largest net gain. Remainder removes one such skill. The 95% range resamples pairs within each skill and draw, retaining both versions of each question together. We compute the empirical bootstrap distribution exactly. It measures variation across these examples and cannot establish equivalence or transfer to new task families.
+
+| Set | First | Second | Won | Lost | Teacher gains | Teacher losses | Net | 95% range | Strongest | Remainder |
+|---|---|---|---:|---:|---:|---:|---:|---|---|---:|
+| Development | organized | uniform | 0 | 7 | 0 | 7 | -7 | -12 to -3 | logic, riddle, rule | -7 |
+| Development | uniform | restored-ffn | 5 | 1 | 5 | 1 | +4 | +0 to +9 | order | +1 |
+| Development | uniform | matched-ffn | 7 | 2 | 6 | 2 | +5 | +0 to +11 | grid, riddle | +3 |
+| Development | matched-ffn | restored-ffn | 4 | 5 | 4 | 4 | -1 | -7 to +4 | order | -4 |
+| Development | organized | restored-ffn | 1 | 4 | 1 | 4 | -3 | -7 to +1 | riddle | -4 |
 
 ### Which failures were just spaces in the final answer?
 
@@ -34912,6 +34932,7 @@ These comparisons use the student answer window without the tool adapter. The st
 | organized | 20 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 196161 |
 | uniform | 12 | 24 | 8 | 8 | 7 | 10 | 10 | 0 | 5 | 202793 |
 | restored-ffn | 11 | 24 | 10 | 10 | 4 | 5 | 5 | 0 | 2 | 200834 |
+| matched-ffn | 13 | 24 | 8 | 8 | 6 | 10 | 10 | 0 | 6 | 204878 |
 
 ### Does feed-forward correction recover reasoning on two new draws?
 
