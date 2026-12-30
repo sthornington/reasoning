@@ -172,6 +172,26 @@ def report():
     ]
 
 
+def work_changes(pairs):
+    """Compare whole sets of four changes with both ways of naming options."""
+    if (
+        len(pairs) != 2
+        or not pairs[0]
+        or len(pairs[0]) % 4
+        or len(pairs[0]) != len(pairs[1])
+    ):
+        raise ValueError("Incomplete paired comparison")
+    delta = [sum(sum(v[i : i + 4]) for v in pairs) for i in range(0, len(pairs[0]), 4)]
+    if any(x not in {-1, 0, 1} for v in pairs for x in v):
+        raise ValueError("Expected differences of binary outcomes")
+    return (
+        sum(v > 0 for v in delta),
+        sum(v < 0 for v in delta),
+        delta.count(0),
+        sum(delta),
+    )
+
+
 def options():
     import dense_option_replay as p
 
@@ -181,12 +201,14 @@ def options():
     gold = paired(panel, d.checked(d.TEACHER))
     lines = []
     costs = []
+    groups_by_file = []
     for k in p.ORDER:
         if not p.marker(k).is_file():
             break
         native = paired(panel, trial.checked(p.SIZE, k))
         data = p.checked(k)
         costs.append(row(k, *[f"{t:.2f}" for t in data["seconds"]]))
+        diffs = []
         for j, name in enumerate(alias.LABELS[:2]):
             qs = panel[j::2]
             opts = [p.options(text) for _, text, _ in qs]
@@ -203,6 +225,10 @@ def options():
                 solved = {i for i, b in enumerate(flags) if b}
                 if field == 2:
                     immediate = solved
+                else:
+                    diffs.append(
+                        [int(b) - int(i in immediate) for i, b in enumerate(flags)]
+                    )
                 groups = alias.audit.solved(flags, 4)
                 lines.append(
                     row(
@@ -221,6 +247,7 @@ def options():
                         len(groups & gold[j]["complete"]),
                     )
                 )
+        groups_by_file.append(row(k, *work_changes(diffs)))
     return [
         "### Did restricting the final answer recover any teacher wins?",
         "",
@@ -231,6 +258,12 @@ def options():
         "| File | Form | Mode | Right /68 | Rescued | Gain | Loss | Work gain | Work loss | Teacher kept | Teacher missed | Groups /17 | Teacher groups kept |",
         "|---|---|---|" + "---:|" * 10,
         *lines,
+        "",
+        "Each underlying puzzle contributes four variants with letters and the same four with names. Compare the total correct out of eight with work to the total without work. The 136 questions share 17 underlying puzzles.",
+        "",
+        "| File | Puzzles better | Worse | Tied | Net answers gained |",
+        "|---|---:|---:|---:|---:|",
+        *groups_by_file,
         "",
         "Seconds for all 136 prompts exclude server startup. Replay uses batches. The two constrained branches run serially with prompt caching disabled and include the cost of reading each prefix.",
         "",

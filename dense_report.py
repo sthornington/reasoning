@@ -20,6 +20,7 @@ import dense_output_effect as effect
 import dense_output_report as output
 import dense_path_exchange as exchange
 import dense_path_metrics as paths
+import dense_preference_report as preference
 import dense_retention as retention
 import dense_retry_report as extended
 import dense_signal as signal
@@ -404,5 +405,6 @@ def report():
         *whole.options(),
         *cross.report(),
         *order_check.report(),
+        *preference.report(),
         *cross_tools.report(teacher, diagnostic),
     ]

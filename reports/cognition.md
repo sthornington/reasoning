@@ -35796,6 +35796,37 @@ Each row covers 68 questions. All judgments requires all 16 truth decisions to a
 | reopen | Names | 0 | 0 | 27 | 15 | 26 | 0 |
 | reopen | Fixed | 4 | 0 | 21 | 12 | 35 | 0 |
 
+### Did restricting the final answer recover any teacher wins?
+
+The [format check](ACTIVATIONS.md#did-answer-formatting-hide-successful-reasoning) first replays the compact model’s original answers, lengths and termination states. Immediate ends the work field at the start. With work keeps the model’s earlier work up to its first closing token. Both allow only the four options listed on the original puzzle. They do not supply steps, evidence or a candidate answer.
+
+Rescued counts correct responses where the unrestricted answer did not match any listed option. Gains and losses first compare to unrestricted output. Work gains and losses compare to the immediate constrained response. Teacher kept and missed count individual questions. Groups require four correct answers.
+
+| File | Form | Mode | Right /68 | Rescued | Gain | Loss | Work gain | Work loss | Teacher kept | Teacher missed | Groups /17 | Teacher groups kept |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain | Letters | Immediate | 17 | 13 | 13 | 3 | 0 | 0 | 10 | 33 | 0 | 0 |
+| plain | Letters | With work | 22 | 15 | 15 | 0 | 8 | 3 | 13 | 30 | 0 | 0 |
+| plain | Names | Immediate | 19 | 18 | 18 | 0 | 0 | 0 | 14 | 42 | 0 | 0 |
+| plain | Names | With work | 20 | 19 | 19 | 0 | 4 | 3 | 15 | 41 | 0 | 0 |
+| outcome | Letters | Immediate | 17 | 13 | 13 | 2 | 0 | 0 | 10 | 33 | 0 | 0 |
+| outcome | Letters | With work | 21 | 15 | 15 | 0 | 7 | 3 | 12 | 31 | 0 | 0 |
+| outcome | Names | Immediate | 19 | 17 | 17 | 0 | 0 | 0 | 14 | 42 | 0 | 0 |
+| outcome | Names | With work | 20 | 18 | 18 | 0 | 4 | 3 | 15 | 41 | 0 | 0 |
+
+Each underlying puzzle contributes four variants with letters and the same four with names. Compare the total correct out of eight with work to the total without work. The 136 questions share 17 underlying puzzles.
+
+| File | Puzzles better | Worse | Tied | Net answers gained |
+|---|---:|---:|---:|---:|
+| plain | 6 | 2 | 9 | 6 |
+| outcome | 6 | 2 | 9 | 5 |
+
+Seconds for all 136 prompts exclude server startup. Replay uses batches. The two constrained branches run serially with prompt caching disabled and include the cost of reading each prefix.
+
+| File | Replay seconds | Immediate seconds | With work seconds |
+|---|---:|---:|---:|
+| plain | 125.60 | 6.33 | 8.89 |
+| outcome | 110.36 | 6.39 | 8.83 |
+
 ### Which feed-forward layers recover the response to two changing cues?
 
 The [matched interventions](ACTIVATIONS.md#which-layer-loses-the-interaction-between-two-instructions) select layer 20 on the discovery groups. Layer 12 has the average movement closest to zero among the others. The same layers are used on another wording. Layer numbers start at zero. The observations compare complete files, which differ in both width and weight coding.

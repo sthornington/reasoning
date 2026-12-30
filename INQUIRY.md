@@ -9542,7 +9542,16 @@ The five letter groups solved with both corrections were all new wins against th
 | 1.38 GB | 8 | 21 | 107 | 7 | 0 | 0 |
 | 1.38 GB with earlier truth edit | 8 | 25 | 103 | 7 | 0 | 0 |
 
-The wider student’s edit fixed four replies and spoiled three. The compact model originally gave 26 listed options with letters and three with names. Its edit increased those counts to 29 and four, fixing two answers and losing two. Both compact files missed 92 of the teacher’s 99 correct answers. [The separate scores](reports/cognition.md#do-the-edited-weights-help-on-whole-puzzles) count invalid replies against the original performance objective. A [controlled test](ACTIVATIONS.md#did-answer-formatting-hide-successful-reasoning) will restrict the final reply to the four listed options and compare the model’s choice with and without its earlier work.
+The wider student’s edit fixed four replies and spoiled three. The compact model originally gave 26 listed options with letters and three with names. Its edit increased those counts to 29 and four, fixing two answers and losing two. Both compact files missed 92 of the teacher’s 99 correct answers. [The separate scores](reports/cognition.md#do-the-edited-weights-help-on-whole-puzzles) count invalid replies against the original performance objective. A [controlled test](ACTIVATIONS.md#did-answer-formatting-hide-successful-reasoning) reproduced each unrestricted reply, then required the final answer to be one of the four listed options.
+
+**The compact model got 42 of 136 with its earlier work, or 41 of 136 with the truth edit.** Both files scored 36 when forced to choose immediately. Uniform guessing would average 34. Neither file solved all four variants of any puzzle in either presentation.
+
+| Compact file | Immediate /136 | With work /136 | Work gained | Work lost | Teacher answers kept with work /99 | Teacher answers missed with work |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 36 | 42 | 12 | 6 | 28 | 71 |
+| Earlier truth edit | 36 | 41 | 11 | 6 | 27 | 72 |
+
+The [paired results](reports/cognition.md#did-restricting-the-final-answer-recover-any-teacher-wins) count the teacher’s first attempts. Each underlying puzzle has four variants and two presentations. For each student, using its earlier work increased the number correct on six puzzles, reduced it on two and left nine unchanged. Forcing an option lets an invalid answer turn into a correct guess. The extra correct choices provide limited evidence for the value of the generated work, and no advantage for the truth edit.
 
 ### Can a layer recover the effect of combining two clues?
 
