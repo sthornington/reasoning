@@ -135,17 +135,19 @@ def report():
         if not (old[role] | new.get(role, set())) <= set.union(*pools.values()):
             raise ValueError("Unrecognized case")
     rows, matched, references, costs, records, breakdown = [], [], [], [], [], []
-    keys = pools[MAIN] | pools[OTHER]
+    search_cases = pools[MAIN] | pools[OTHER]
     for role, previous in old.items():
-        pairs = paired_records(book, keys, high, previous)
+        pairs = paired_records(book, search_cases, high, previous)
         records.append(row(role, pairs, 30 - pairs))
-        counts = audit(book, read(t.original(role)[0])["data"], keys, high, previous)
+        counts = audit(
+            book, read(t.original(role)[0])["data"], search_cases, high, previous
+        )
         for sign, stats in zip(("At least", "Below"), counts, strict=True):
             breakdown.append(row(role, sign, *stats))
         is_student = role not in (*s.TEACHERS, t.WIDE)
         start = role.split("-")[0] + "-" + t.h.START if is_student else role
-        search = previous & (pools[MAIN] | pools[OTHER])
-        short = old[t.SHORT] & (pools[MAIN] | pools[OTHER])
+        search = previous & search_cases
+        short = old[t.SHORT] & search_cases
         rows.append(
             row(
                 role,

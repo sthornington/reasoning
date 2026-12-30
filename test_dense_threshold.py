@@ -80,6 +80,35 @@ class Threshold(TestCase):
             report.comparisons({1, 2, 5}, {2, 3, 4}, {1, 2, 3, 6}), (2, 2, 1, 1, 1)
         )
 
+    def test_second_threshold_run_keeps_both_original_search_groups(self):
+        from pathlib import Path
+        from unittest.mock import patch
+
+        file = Path(__file__)
+        pools = {
+            report.MAIN: {("a", 1)},
+            report.OTHER: {("a", 2)},
+            report.READ: {("a", 3)},
+        }
+        all_search = pools[report.MAIN] | pools[report.OTHER]
+        with (
+            patch.object(t.h, "marker", return_value=file),
+            patch.object(t.s.b, "load"),
+            patch.object(t, "ROLES", (t.SHORT, t.LONG)),
+            patch.object(t, "original", return_value=(file, None, None)),
+            patch.object(t, "marker", return_value=file),
+            patch.object(t, "reference"),
+            patch.object(t, "checked"),
+            patch.object(report, "read", return_value={"data": {}}),
+            patch.object(report, "complete", return_value=all_search),
+            patch.object(report, "groups", return_value=(pools, set())),
+            patch.object(report, "paired_records", return_value=1) as pairs,
+            patch.object(report, "audit", return_value=[(0,) * 6] * 2) as audit,
+        ):
+            report.report()
+        self.assertEqual([x.args[1] for x in pairs.call_args_list], [all_search] * 2)
+        self.assertEqual([x.args[2] for x in audit.call_args_list], [all_search] * 2)
+
     def test_same_files_and_serial_restoration(self):
         jobs = list(t.jobs())
         self.assertEqual(len(jobs), 16)

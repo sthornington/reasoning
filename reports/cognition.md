@@ -40335,6 +40335,63 @@ The breakdown counts 30 single-record search pairs per side. Missing means at le
 | local-reopen | At least | 26 | 0 | 0 | 4 | 0 | 0 |
 | local-reopen | Below | 22 | 0 | 0 | 8 | 0 | 0 |
 
+### Can the decision follow a new threshold on the same evidence?
+
+The [threshold experiment](ACTIVATIONS.md#can-the-verdict-change-when-only-the-threshold-moves) changes only the number in the question. Old and New require four correct action sequences each, covering both directions in both wordings. Complete requires all eight. Dropped counts old successes that failed the change. Records counts the distinct exhibits in complete cases. Gained and Lost compare complete cases to Start on the same layout. Reference rows use themselves as Start.
+
+Search excludes distractor measurements. Other month covers the two conditions where a different month's measurement is visible and can suggest a different verdict after the change. Reading supplies both pieces of required evidence.
+
+| File | Test | Cases | Old | New | Complete | Dropped | Records | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | Search | 36 | 11 | 9 | 0 | 11 | 0 | 0 | 0 |
+| teacher | Other month | 24 | 3 | 4 | 0 | 3 | 0 | 0 | 0 |
+| teacher | Reading | 12 | 6 | 6 | 0 | 6 | 0 | 0 | 0 |
+| wider | Search | 36 | 29 | 24 | 24 | 5 | 11 | 0 | 0 |
+| wider | Other month | 24 | 9 | 5 | 5 | 4 | 5 | 0 | 0 |
+| wider | Reading | 12 | 12 | 11 | 11 | 1 | 11 | 0 | 0 |
+| conditional-start | Search | 36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional-start | Other month | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional-start | Reading | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local-start | Search | 36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local-start | Other month | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local-start | Reading | 12 | 1 | 1 | 0 | 1 | 0 | 0 | 0 |
+| conditional-remove | Search | 36 | 3 | 5 | 0 | 3 | 0 | 0 | 0 |
+| conditional-remove | Other month | 24 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| conditional-remove | Reading | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local-remove | Search | 36 | 1 | 3 | 0 | 1 | 0 | 0 | 0 |
+| local-remove | Other month | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local-remove | Reading | 12 | 2 | 1 | 0 | 2 | 0 | 0 | 0 |
+
+Only complete cases count in this comparison. Gained and Lost count changes among teacher successes relative to Start. The wider file serves as its own reference for these changes.
+
+| File | Test | Reference | Teacher | Kept | Missed | Extra | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| wider | Search | teacher | 0 | 0 | 0 | 24 | 0 | 0 |
+| wider | Other month | teacher | 0 | 0 | 0 | 5 | 0 | 0 |
+| wider | Reading | teacher | 0 | 0 | 0 | 11 | 0 | 0 |
+| conditional-start | Search | teacher | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional-start | Other month | teacher | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional-start | Reading | teacher | 0 | 0 | 0 | 0 | 0 | 0 |
+| local-start | Search | teacher | 0 | 0 | 0 | 0 | 0 | 0 |
+| local-start | Other month | teacher | 0 | 0 | 0 | 0 | 0 | 0 |
+| local-start | Reading | teacher | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional-remove | Search | teacher | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional-remove | Other month | teacher | 0 | 0 | 0 | 0 | 0 | 0 |
+| conditional-remove | Reading | teacher | 0 | 0 | 0 | 0 | 0 | 0 |
+| local-remove | Search | teacher | 0 | 0 | 0 | 0 | 0 | 0 |
+| local-remove | Other month | teacher | 0 | 0 | 0 | 0 | 0 | 0 |
+| local-remove | Reading | teacher | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Buffers and total generation time on the changed thresholds include both wordings.
+
+| File | MiB | Seconds |
+|---|---:|---:|
+| wider | 3,370.27 | 26.75 |
+| conditional-start | 3,107.41 | 24.64 |
+| local-start | 3,107.41 | 25.08 |
+| conditional-remove | 3,107.44 | 23.00 |
+| local-remove | 3,107.44 | 21.51 |
+
 ### Can we replace sixteen channels without changing their neighbors?
 
 The [smaller exchange experiment](ACTIVATIONS.md#can-we-move-sixteen-channels-at-a-time-without-disturbing-their-neighbors) starts with Local. It kept 23 blocks of 256 per feed-forward layer. We ranked units of 16 channels from the wider model. Pair uses the change in activation under matched changes in the input. Level uses activation strength. Shift pairs each left side with an unrelated right side. Each score includes squared output column norm. The 512 inputs used for ranking were recorded with the wider model's search adapter active. We use its unadapted projection weights and export standalone files.
@@ -40415,11 +40472,21 @@ The [decomposition and weight exchanges](ACTIVATIONS.md#did-the-last-two-feed-fo
 | level | -0.091316 | -0.093487 | -0.037517 | +0.099326 | -0.019015 | +0.002261 | -0.013995 | -0.030748 |
 | shift | +0.000899 | +0.043826 | +0.078131 | +0.665501 | +0.052395 | +0.035528 | +0.109166 | +0.197089 |
 
+### Did exchanging the last two feed-forward layers reverse the error?
+
+Early changes only layers 0 through 23. Late changes only layers 24 and 25. Both applies the full ranking. Each effect is the change in error from adding the late edits to the indicated starting file. Interaction is the difference between those effects. The prediction requires both effects to be positive for Pair and Shift. Norm uses the final normalized state. Each exchange preserved all recorded states up to the first exchanged projection. Reversing it restored the exact file.
+
+| Method | Local | Early | Late | Both | Effect on Local | Effect on Early | Interaction | Early norm | Late norm |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| pair | 1.348910 | 1.559270 | 1.343179 | 1.559951 | -0.005731 | 0.000681 | 0.006413 | 1.848991 | 1.478018 |
+| level | 1.348910 | 1.329480 | 1.342153 | 1.318162 | -0.006757 | -0.011318 | -0.004561 | 1.604537 | 1.485626 |
+| shift | 1.348910 | 1.561645 | 1.337863 | 1.545999 | -0.011047 | -0.015645 | -0.004599 | 1.884927 | 1.488922 |
+
 ### Could sixteen-channel moves preserve tool decisions?
 
 All small files use 24 tokens per action and the 120B teacher has up to 768. There are 192 independent searches and 48 readings. A pair needs both opposite verdicts with correct actions and citations. The wider model is measured with and without its separate search adapter.
 
-Kept, Missed and Extra compare with the teacher. Gained and Lost count changes among teacher successes relative to the original Local file. Reopen requires all original outputs to match.
+Kept, Missed and Extra compare with the teacher. Gained and Lost count changes among teacher successes relative to the original Local file. Reopening Local requires all original outputs to match.
 
 | Method | Test | Solved | Teacher | Kept | Missed | Extra | Gained | Lost |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -40461,6 +40528,393 @@ These are reported server buffers and total generation time on this panel.
 | level | 3,107.41 | 7.39 |
 | shift | 3,107.41 | 7.21 |
 | reopen | 3,107.41 | 11.22 |
+
+### Did the last two layers change whether the student requested evidence?
+
+The [first action test](ACTIVATIONS.md#did-the-late-edits-make-the-student-skip-a-required-lookup) uses the same files as the internal comparison. Early applies the ranking through layer 23 only. Late uses it in layers 24 and 25 only. A bare ranking name means all layers. Restore is a fresh replay of Local. A correct start needs the required tool and key in the right order. Wrong tool, wrong key, premature answer and invalid or truncated action partition the remaining searches. Paired starts require both opposing questions. Extra calls count readings where the model requested a source despite already having all the evidence.
+
+| File | Correct /192 | Wrong tool | Wrong key | Answer | Invalid or cut | Paired starts /96 | Extra calls /48 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| local | 9 | 16 | 2 | 145 | 20 | 2 | 0 |
+| pair | 0 | 1 | 0 | 139 | 52 | 0 | 0 |
+| level | 0 | 0 | 0 | 178 | 14 | 0 | 0 |
+| shift | 0 | 0 | 0 | 183 | 9 | 0 | 0 |
+| pair-early | 0 | 0 | 0 | 156 | 36 | 0 | 0 |
+| pair-late | 4 | 6 | 2 | 158 | 22 | 1 | 0 |
+| level-early | 0 | 0 | 0 | 191 | 1 | 0 | 0 |
+| level-late | 4 | 4 | 0 | 154 | 30 | 1 | 0 |
+| shift-early | 0 | 0 | 0 | 191 | 1 | 0 | 0 |
+| shift-late | 2 | 0 | 0 | 155 | 35 | 1 | 0 |
+| restore | 9 | 16 | 2 | 145 | 20 | 2 | 0 |
+
+The late edit replaces layers 24 and 25 with the indicated ranking. Earlier layers either match Local or already have that ranking. Gains and losses count changes in correct first calls on the same questions. The prediction requires a decrease in both contexts for each ranking.
+
+| Ranking | Earlier layers | Before | After | Gained | Lost | Net |
+|---|---|---:|---:|---:|---:|---:|
+| pair | Local | 9 | 4 | 0 | 5 | -5 |
+| pair | Edited | 0 | 0 | 0 | 0 | 0 |
+| level | Local | 9 | 4 | 0 | 5 | -5 |
+| level | Edited | 0 | 0 | 0 | 0 | 0 |
+| shift | Local | 9 | 2 | 0 | 7 | -7 |
+| shift | Edited | 0 | 0 | 0 | 0 | 0 |
+
+All students have 24 tokens per action. Seconds count generation over the full panel. Early termination reduces the work performed.
+
+| File | Search /192 | Both /96 | Reading /48 | Both /24 | Buffers MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| local | 2 | 0 | 29 | 8 | 3,107.41 | 11.06 |
+| pair | 0 | 0 | 19 | 6 | 3,107.41 | 9.30 |
+| level | 0 | 0 | 20 | 3 | 3,107.41 | 7.39 |
+| shift | 0 | 0 | 28 | 6 | 3,107.41 | 7.21 |
+| pair-early | 0 | 0 | 21 | 6 | 3,107.41 | 8.80 |
+| pair-late | 2 | 0 | 29 | 8 | 3,107.41 | 9.64 |
+| level-early | 0 | 0 | 19 | 3 | 3,107.41 | 7.22 |
+| level-late | 2 | 0 | 29 | 7 | 3,107.41 | 9.96 |
+| shift-early | 0 | 0 | 28 | 7 | 3,107.41 | 7.20 |
+| shift-late | 1 | 0 | 30 | 8 | 3,107.41 | 9.26 |
+| restore | 2 | 0 | 29 | 8 | 3,107.41 | 11.32 |
+
+### Which complete tool decisions survived the crossed edits?
+
+The 120B teacher used either 24 tokens per action or deliberation with up to 768. Kept and Missed partition teacher wins. Extra counts other successes. Gained and Lost compare teacher wins to those retained by Local on exactly the same items.
+
+| File | Test | Teacher budget | Teacher | Kept | Missed | Extra | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| local | search | 24 | 47 | 2 | 45 | 0 | 0 | 0 |
+| local | reading | 24 | 33 | 27 | 6 | 2 | 0 | 0 |
+| local | search pairs | 24 | 14 | 0 | 14 | 0 | 0 | 0 |
+| local | reading pairs | 24 | 11 | 8 | 3 | 0 | 0 | 0 |
+| local | search | 768 | 188 | 2 | 186 | 0 | 0 | 0 |
+| local | reading | 768 | 48 | 29 | 19 | 0 | 0 | 0 |
+| local | search pairs | 768 | 93 | 0 | 93 | 0 | 0 | 0 |
+| local | reading pairs | 768 | 24 | 8 | 16 | 0 | 0 | 0 |
+| pair | search | 24 | 47 | 0 | 47 | 0 | 0 | 2 |
+| pair | reading | 24 | 33 | 18 | 15 | 1 | 2 | 11 |
+| pair | search pairs | 24 | 14 | 0 | 14 | 0 | 0 | 0 |
+| pair | reading pairs | 24 | 11 | 6 | 5 | 0 | 1 | 3 |
+| pair | search | 768 | 188 | 0 | 188 | 0 | 0 | 2 |
+| pair | reading | 768 | 48 | 19 | 29 | 0 | 2 | 12 |
+| pair | search pairs | 768 | 93 | 0 | 93 | 0 | 0 | 0 |
+| pair | reading pairs | 768 | 24 | 6 | 18 | 0 | 1 | 3 |
+| level | search | 24 | 47 | 0 | 47 | 0 | 0 | 2 |
+| level | reading | 24 | 33 | 12 | 21 | 8 | 2 | 17 |
+| level | search pairs | 24 | 14 | 0 | 14 | 0 | 0 | 0 |
+| level | reading pairs | 24 | 11 | 2 | 9 | 1 | 0 | 6 |
+| level | search | 768 | 188 | 0 | 188 | 0 | 0 | 2 |
+| level | reading | 768 | 48 | 20 | 28 | 0 | 9 | 18 |
+| level | search pairs | 768 | 93 | 0 | 93 | 0 | 0 | 0 |
+| level | reading pairs | 768 | 24 | 3 | 21 | 0 | 1 | 6 |
+| shift | search | 24 | 47 | 0 | 47 | 0 | 0 | 2 |
+| shift | reading | 24 | 33 | 16 | 17 | 12 | 3 | 14 |
+| shift | search pairs | 24 | 14 | 0 | 14 | 0 | 0 | 0 |
+| shift | reading pairs | 24 | 11 | 2 | 9 | 4 | 1 | 7 |
+| shift | search | 768 | 188 | 0 | 188 | 0 | 0 | 2 |
+| shift | reading | 768 | 48 | 28 | 20 | 0 | 13 | 14 |
+| shift | search pairs | 768 | 93 | 0 | 93 | 0 | 0 | 0 |
+| shift | reading pairs | 768 | 24 | 6 | 18 | 0 | 5 | 7 |
+| pair-early | search | 24 | 47 | 0 | 47 | 0 | 0 | 2 |
+| pair-early | reading | 24 | 33 | 19 | 14 | 2 | 2 | 10 |
+| pair-early | search pairs | 24 | 14 | 0 | 14 | 0 | 0 | 0 |
+| pair-early | reading pairs | 24 | 11 | 6 | 5 | 0 | 1 | 3 |
+| pair-early | search | 768 | 188 | 0 | 188 | 0 | 0 | 2 |
+| pair-early | reading | 768 | 48 | 21 | 27 | 0 | 3 | 11 |
+| pair-early | search pairs | 768 | 93 | 0 | 93 | 0 | 0 | 0 |
+| pair-early | reading pairs | 768 | 24 | 6 | 18 | 0 | 1 | 3 |
+| pair-late | search | 24 | 47 | 0 | 47 | 2 | 0 | 2 |
+| pair-late | reading | 24 | 33 | 27 | 6 | 2 | 2 | 2 |
+| pair-late | search pairs | 24 | 14 | 0 | 14 | 0 | 0 | 0 |
+| pair-late | reading pairs | 24 | 11 | 8 | 3 | 0 | 2 | 2 |
+| pair-late | search | 768 | 188 | 2 | 186 | 0 | 2 | 2 |
+| pair-late | reading | 768 | 48 | 29 | 19 | 0 | 3 | 3 |
+| pair-late | search pairs | 768 | 93 | 0 | 93 | 0 | 0 | 0 |
+| pair-late | reading pairs | 768 | 24 | 8 | 16 | 0 | 2 | 2 |
+| level-early | search | 24 | 47 | 0 | 47 | 0 | 0 | 2 |
+| level-early | reading | 24 | 33 | 12 | 21 | 7 | 2 | 17 |
+| level-early | search pairs | 24 | 14 | 0 | 14 | 0 | 0 | 0 |
+| level-early | reading pairs | 24 | 11 | 2 | 9 | 1 | 0 | 6 |
+| level-early | search | 768 | 188 | 0 | 188 | 0 | 0 | 2 |
+| level-early | reading | 768 | 48 | 19 | 29 | 0 | 7 | 17 |
+| level-early | search pairs | 768 | 93 | 0 | 93 | 0 | 0 | 0 |
+| level-early | reading pairs | 768 | 24 | 3 | 21 | 0 | 1 | 6 |
+| level-late | search | 24 | 47 | 0 | 47 | 2 | 0 | 2 |
+| level-late | reading | 24 | 33 | 26 | 7 | 3 | 2 | 3 |
+| level-late | search pairs | 24 | 14 | 0 | 14 | 0 | 0 | 0 |
+| level-late | reading pairs | 24 | 11 | 7 | 4 | 0 | 2 | 3 |
+| level-late | search | 768 | 188 | 2 | 186 | 0 | 2 | 2 |
+| level-late | reading | 768 | 48 | 29 | 19 | 0 | 4 | 4 |
+| level-late | search pairs | 768 | 93 | 0 | 93 | 0 | 0 | 0 |
+| level-late | reading pairs | 768 | 24 | 7 | 17 | 0 | 2 | 3 |
+| shift-early | search | 24 | 47 | 0 | 47 | 0 | 0 | 2 |
+| shift-early | reading | 24 | 33 | 23 | 10 | 5 | 5 | 9 |
+| shift-early | search pairs | 24 | 14 | 0 | 14 | 0 | 0 | 0 |
+| shift-early | reading pairs | 24 | 11 | 5 | 6 | 2 | 2 | 5 |
+| shift-early | search | 768 | 188 | 0 | 188 | 0 | 0 | 2 |
+| shift-early | reading | 768 | 48 | 28 | 20 | 0 | 8 | 9 |
+| shift-early | search pairs | 768 | 93 | 0 | 93 | 0 | 0 | 0 |
+| shift-early | reading pairs | 768 | 24 | 7 | 17 | 0 | 4 | 5 |
+| shift-late | search | 24 | 47 | 0 | 47 | 1 | 0 | 2 |
+| shift-late | reading | 24 | 33 | 27 | 6 | 3 | 3 | 3 |
+| shift-late | search pairs | 24 | 14 | 0 | 14 | 0 | 0 | 0 |
+| shift-late | reading pairs | 24 | 11 | 7 | 4 | 1 | 2 | 3 |
+| shift-late | search | 768 | 188 | 1 | 187 | 0 | 1 | 2 |
+| shift-late | reading | 768 | 48 | 30 | 18 | 0 | 5 | 4 |
+| shift-late | search pairs | 768 | 93 | 0 | 93 | 0 | 0 | 0 |
+| shift-late | reading pairs | 768 | 24 | 8 | 16 | 0 | 3 | 3 |
+| restore | search | 24 | 47 | 2 | 45 | 0 | 0 | 0 |
+| restore | reading | 24 | 33 | 27 | 6 | 2 | 0 | 0 |
+| restore | search pairs | 24 | 14 | 0 | 14 | 0 | 0 | 0 |
+| restore | reading pairs | 24 | 11 | 8 | 3 | 0 | 0 | 0 |
+| restore | search | 768 | 188 | 2 | 186 | 0 | 0 | 0 |
+| restore | reading | 768 | 48 | 29 | 19 | 0 | 0 | 0 |
+| restore | search pairs | 768 | 93 | 0 | 93 | 0 | 0 | 0 |
+| restore | reading pairs | 768 | 24 | 8 | 16 | 0 | 0 | 0 |
+
+### How much did the inputs and the weights each change the computation?
+
+The [native input exchanges](ACTIVATIONS.md#does-each-branch-still-help-on-the-actual-inputs-from-the-compact-model) replay 256 prompts with no adapter. At every layer we measure the feed-forward output at the last prompt position for each combination of the wider and compact weights with the wider and compact inputs. We read back every injected state, rerun four interventions per launch and reproduce four original trajectories after disabling the intervention.
+
+Each cell measures the squared error in matched changes relative to the wider branch's response on its own inputs. We average over four prompt types and then layers. Weight W and Weight C change only the weights, holding the input fixed to that of the wider or compact file. Input W and Input C change only the input with the indicated weights held fixed. Interaction measures the squared change in the weight effect across the two input sources. Total changes both together. These squared quantities do not add. Closer counts layers where the compact weights on compact inputs reduced the distance to the original response compared with using wider weights on those same compact inputs.
+
+| File | Weight W | Weight C | Input W | Input C | Interaction | Total | Closer /26 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| local | 0.199523 | 0.205117 | 1.113188 | 0.825261 | 0.244978 | 1.046074 | 20 |
+| pair | 0.182811 | 0.192241 | 1.148484 | 0.885087 | 0.241046 | 1.079817 | 23 |
+| level | 0.191580 | 0.185589 | 1.047261 | 0.801647 | 0.228420 | 1.004565 | 20 |
+| shift | 0.190090 | 0.202923 | 1.163188 | 0.890901 | 0.248349 | 1.093246 | 22 |
+
+Pair must have a lower mean error from changing weights and win at least 14 layers against each control. When comparing on compact inputs each ranking supplies its own states. The interventions share inputs within each comparison of two sets of weights. They do not share them across all four rankings in this second test.
+
+| Input source | Comparison | Pair lower /26 | Pair minus comparison | Result |
+|---|---|---:|---:|---|
+| Wider | local | 25 | -0.0167113 | Pass |
+| Wider | level | 23 | -0.0087686 | Pass |
+| Wider | shift | 25 | -0.0072787 | Pass |
+| Each compact file | local | 20 | -0.0128761 | Pass |
+| Each compact file | level | 12 | +0.0066516 | Fail |
+| Each compact file | shift | 21 | -0.0106822 | Pass |
+
+### At which layers did a change of input matter more than a change of weights?
+
+The prediction for Pair and Shift is that Input W exceeds Weight W in both layers 24 and 25. Net is Total minus Input W. A negative value means that switching to compact weights partly corrected an input error at that site.
+
+| File | Layer | Weight W | Weight C | Input W | Input C | Interaction | Total | Net |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| local | 0 | 0.139707 | 0.139707 | 0.000000 | 0.000000 | 0.000000 | 0.139707 | +0.139707 |
+| local | 1 | 0.146319 | 0.133358 | 0.650336 | 0.517651 | 0.121115 | 0.674616 | +0.024280 |
+| local | 2 | 0.180183 | 0.193249 | 0.663665 | 0.500993 | 0.142296 | 0.691982 | +0.028316 |
+| local | 3 | 0.176185 | 0.195483 | 0.701550 | 0.533687 | 0.150101 | 0.717964 | +0.016414 |
+| local | 4 | 0.210899 | 0.229527 | 0.764447 | 0.572150 | 0.161919 | 0.797574 | +0.033128 |
+| local | 5 | 0.209434 | 0.224371 | 0.856571 | 0.629352 | 0.191492 | 0.858514 | +0.001943 |
+| local | 6 | 0.182797 | 0.199214 | 0.907248 | 0.684638 | 0.182261 | 0.886964 | -0.020285 |
+| local | 7 | 0.221065 | 0.249443 | 0.935216 | 0.650016 | 0.213908 | 0.900210 | -0.035007 |
+| local | 8 | 0.201240 | 0.228610 | 1.025049 | 0.745954 | 0.232319 | 0.964942 | -0.060106 |
+| local | 9 | 0.219699 | 0.223286 | 1.149344 | 0.823407 | 0.260949 | 1.076051 | -0.073293 |
+| local | 10 | 0.196923 | 0.223210 | 1.221745 | 0.908617 | 0.253748 | 1.136359 | -0.085386 |
+| local | 11 | 0.208102 | 0.227188 | 1.271777 | 0.929029 | 0.277713 | 1.167569 | -0.104208 |
+| local | 12 | 0.196949 | 0.206383 | 1.322205 | 0.972451 | 0.275828 | 1.206176 | -0.116029 |
+| local | 13 | 0.219278 | 0.226169 | 1.301002 | 0.913061 | 0.311239 | 1.170418 | -0.130584 |
+| local | 14 | 0.209056 | 0.213001 | 1.373129 | 0.988917 | 0.305256 | 1.231556 | -0.141573 |
+| local | 15 | 0.199178 | 0.188481 | 1.303113 | 0.946559 | 0.286888 | 1.187548 | -0.115566 |
+| local | 16 | 0.231514 | 0.241096 | 1.358983 | 0.954344 | 0.349855 | 1.205621 | -0.153362 |
+| local | 17 | 0.238818 | 0.252427 | 1.376744 | 0.944543 | 0.358781 | 1.223108 | -0.153637 |
+| local | 18 | 0.235869 | 0.250208 | 1.408342 | 0.992420 | 0.353321 | 1.267239 | -0.141102 |
+| local | 19 | 0.225524 | 0.226385 | 1.352665 | 0.967408 | 0.342107 | 1.217738 | -0.134927 |
+| local | 20 | 0.204609 | 0.192926 | 1.267445 | 0.896023 | 0.319401 | 1.123021 | -0.144424 |
+| local | 21 | 0.210438 | 0.189768 | 1.240257 | 0.961063 | 0.280756 | 1.166818 | -0.073439 |
+| local | 22 | 0.206254 | 0.197578 | 1.266354 | 0.982826 | 0.284385 | 1.183649 | -0.082706 |
+| local | 23 | 0.202783 | 0.198157 | 1.361735 | 1.070164 | 0.283936 | 1.277250 | -0.084484 |
+| local | 24 | 0.209450 | 0.187453 | 1.365865 | 1.067019 | 0.278603 | 1.290677 | -0.075188 |
+| local | 25 | 0.105319 | 0.096358 | 1.498103 | 1.304483 | 0.151253 | 1.434643 | -0.063461 |
+| pair | 0 | 0.199416 | 0.199416 | 0.000000 | 0.000000 | 0.000000 | 0.199416 | +0.199416 |
+| pair | 1 | 0.144896 | 0.141616 | 0.673708 | 0.559043 | 0.180561 | 0.673668 | -0.000040 |
+| pair | 2 | 0.153801 | 0.170658 | 0.702580 | 0.571246 | 0.167499 | 0.707867 | +0.005287 |
+| pair | 3 | 0.175837 | 0.189771 | 0.709041 | 0.551368 | 0.177301 | 0.716653 | +0.007612 |
+| pair | 4 | 0.174821 | 0.190762 | 0.786247 | 0.622421 | 0.185419 | 0.783698 | -0.002550 |
+| pair | 5 | 0.188698 | 0.216076 | 0.868302 | 0.673414 | 0.206371 | 0.857287 | -0.011015 |
+| pair | 6 | 0.175474 | 0.201295 | 0.923233 | 0.715028 | 0.197485 | 0.893565 | -0.029668 |
+| pair | 7 | 0.198240 | 0.218119 | 0.937543 | 0.679443 | 0.221234 | 0.898552 | -0.038991 |
+| pair | 8 | 0.186371 | 0.215007 | 1.033879 | 0.783072 | 0.232418 | 0.983668 | -0.050211 |
+| pair | 9 | 0.200676 | 0.224928 | 1.201823 | 0.899267 | 0.268221 | 1.112248 | -0.089575 |
+| pair | 10 | 0.184458 | 0.204341 | 1.204582 | 0.919325 | 0.257989 | 1.121440 | -0.083141 |
+| pair | 11 | 0.193527 | 0.200721 | 1.207940 | 0.894642 | 0.260048 | 1.115120 | -0.092820 |
+| pair | 12 | 0.178796 | 0.191560 | 1.244861 | 0.936571 | 0.255115 | 1.147857 | -0.097003 |
+| pair | 13 | 0.195590 | 0.194847 | 1.225393 | 0.901827 | 0.270225 | 1.121544 | -0.103848 |
+| pair | 14 | 0.193619 | 0.184897 | 1.310693 | 0.979941 | 0.264646 | 1.208101 | -0.102592 |
+| pair | 15 | 0.193847 | 0.187195 | 1.277530 | 0.936017 | 0.278197 | 1.169135 | -0.108395 |
+| pair | 16 | 0.210419 | 0.215614 | 1.355039 | 0.991207 | 0.312529 | 1.231820 | -0.123218 |
+| pair | 17 | 0.207858 | 0.218790 | 1.358922 | 0.998962 | 0.310459 | 1.238570 | -0.120352 |
+| pair | 18 | 0.212385 | 0.223949 | 1.437586 | 1.062144 | 0.320901 | 1.308380 | -0.129206 |
+| pair | 19 | 0.199717 | 0.208274 | 1.357965 | 1.010778 | 0.313442 | 1.224334 | -0.133631 |
+| pair | 20 | 0.186807 | 0.206740 | 1.362728 | 0.983226 | 0.323721 | 1.196364 | -0.166364 |
+| pair | 21 | 0.186101 | 0.184873 | 1.331186 | 1.051444 | 0.279039 | 1.233371 | -0.097815 |
+| pair | 22 | 0.186509 | 0.179922 | 1.493816 | 1.193463 | 0.290216 | 1.382102 | -0.111714 |
+| pair | 23 | 0.167154 | 0.155583 | 1.419182 | 1.160486 | 0.255638 | 1.328032 | -0.091150 |
+| pair | 24 | 0.169766 | 0.171283 | 1.614709 | 1.324106 | 0.282442 | 1.494489 | -0.120220 |
+| pair | 25 | 0.088311 | 0.102021 | 1.822098 | 1.613811 | 0.156072 | 1.727971 | -0.094128 |
+| level | 0 | 0.195750 | 0.195750 | 0.000000 | 0.000000 | 0.000000 | 0.195750 | +0.195750 |
+| level | 1 | 0.150998 | 0.151603 | 0.681247 | 0.572049 | 0.176599 | 0.695457 | +0.014210 |
+| level | 2 | 0.160919 | 0.167788 | 0.648135 | 0.527906 | 0.167440 | 0.666074 | +0.017939 |
+| level | 3 | 0.183904 | 0.201388 | 0.713248 | 0.557101 | 0.173688 | 0.729905 | +0.016657 |
+| level | 4 | 0.191312 | 0.202249 | 0.744919 | 0.588461 | 0.193896 | 0.755781 | +0.010862 |
+| level | 5 | 0.207917 | 0.226860 | 0.819229 | 0.625996 | 0.212130 | 0.820747 | +0.001517 |
+| level | 6 | 0.187322 | 0.204394 | 0.883696 | 0.674846 | 0.192121 | 0.864551 | -0.019145 |
+| level | 7 | 0.223600 | 0.231804 | 0.885843 | 0.628765 | 0.225603 | 0.870155 | -0.015688 |
+| level | 8 | 0.198330 | 0.215563 | 0.991864 | 0.743441 | 0.229141 | 0.956972 | -0.034892 |
+| level | 9 | 0.209313 | 0.211105 | 1.118856 | 0.829646 | 0.251267 | 1.060729 | -0.058127 |
+| level | 10 | 0.197338 | 0.204002 | 1.172065 | 0.889556 | 0.252465 | 1.107586 | -0.064479 |
+| level | 11 | 0.208254 | 0.199845 | 1.167407 | 0.854277 | 0.260103 | 1.093110 | -0.074297 |
+| level | 12 | 0.190296 | 0.181640 | 1.197681 | 0.890521 | 0.255804 | 1.110647 | -0.087034 |
+| level | 13 | 0.205652 | 0.173831 | 1.140938 | 0.842629 | 0.254073 | 1.074138 | -0.066799 |
+| level | 14 | 0.200859 | 0.165940 | 1.162498 | 0.856278 | 0.254976 | 1.088466 | -0.074032 |
+| level | 15 | 0.197160 | 0.156342 | 1.141122 | 0.833884 | 0.248087 | 1.073295 | -0.067827 |
+| level | 16 | 0.208221 | 0.180054 | 1.182249 | 0.864613 | 0.273881 | 1.096238 | -0.086011 |
+| level | 17 | 0.215701 | 0.180041 | 1.195744 | 0.869234 | 0.274163 | 1.119675 | -0.076069 |
+| level | 18 | 0.225420 | 0.194333 | 1.218733 | 0.889250 | 0.285282 | 1.147570 | -0.071163 |
+| level | 19 | 0.200548 | 0.173186 | 1.193318 | 0.883885 | 0.277487 | 1.106076 | -0.087242 |
+| level | 20 | 0.190814 | 0.164497 | 1.116429 | 0.803600 | 0.277173 | 1.018387 | -0.098042 |
+| level | 21 | 0.202766 | 0.191490 | 1.180965 | 0.926402 | 0.262646 | 1.126859 | -0.054105 |
+| level | 22 | 0.198475 | 0.198129 | 1.326814 | 1.053248 | 0.277990 | 1.247542 | -0.079272 |
+| level | 23 | 0.165516 | 0.167440 | 1.333487 | 1.083019 | 0.243903 | 1.253955 | -0.079532 |
+| level | 24 | 0.175866 | 0.180758 | 1.449715 | 1.179838 | 0.272217 | 1.356150 | -0.093565 |
+| level | 25 | 0.088827 | 0.105284 | 1.562592 | 1.374380 | 0.146786 | 1.482883 | -0.079709 |
+| shift | 0 | 0.209899 | 0.209899 | 0.000000 | 0.000000 | 0.000000 | 0.209899 | +0.209899 |
+| shift | 1 | 0.151120 | 0.143656 | 0.681525 | 0.557824 | 0.185339 | 0.680816 | -0.000709 |
+| shift | 2 | 0.162048 | 0.182675 | 0.694223 | 0.560653 | 0.174862 | 0.702422 | +0.008198 |
+| shift | 3 | 0.184415 | 0.206828 | 0.713592 | 0.551907 | 0.176613 | 0.723223 | +0.009630 |
+| shift | 4 | 0.185622 | 0.203755 | 0.794117 | 0.627034 | 0.200048 | 0.795498 | +0.001381 |
+| shift | 5 | 0.193278 | 0.216812 | 0.866504 | 0.662425 | 0.204879 | 0.859833 | -0.006671 |
+| shift | 6 | 0.179965 | 0.200286 | 0.898733 | 0.683629 | 0.197067 | 0.870588 | -0.028145 |
+| shift | 7 | 0.206683 | 0.222316 | 0.920977 | 0.659729 | 0.223957 | 0.888283 | -0.032694 |
+| shift | 8 | 0.193856 | 0.217612 | 1.014182 | 0.758075 | 0.235937 | 0.965080 | -0.049102 |
+| shift | 9 | 0.212159 | 0.228185 | 1.166453 | 0.850161 | 0.275793 | 1.079355 | -0.087099 |
+| shift | 10 | 0.188506 | 0.209670 | 1.205435 | 0.904821 | 0.254401 | 1.119322 | -0.086113 |
+| shift | 11 | 0.198495 | 0.204021 | 1.204998 | 0.893829 | 0.261737 | 1.118268 | -0.086730 |
+| shift | 12 | 0.181461 | 0.189031 | 1.233076 | 0.923213 | 0.258095 | 1.137482 | -0.095593 |
+| shift | 13 | 0.205150 | 0.196421 | 1.265292 | 0.925473 | 0.281912 | 1.164552 | -0.100740 |
+| shift | 14 | 0.198762 | 0.183539 | 1.292144 | 0.940461 | 0.276560 | 1.181143 | -0.111001 |
+| shift | 15 | 0.197581 | 0.183099 | 1.250964 | 0.916423 | 0.277591 | 1.150573 | -0.100391 |
+| shift | 16 | 0.206530 | 0.198924 | 1.318342 | 0.973408 | 0.302728 | 1.201904 | -0.116438 |
+| shift | 17 | 0.216196 | 0.224142 | 1.365998 | 0.996225 | 0.306141 | 1.251033 | -0.114966 |
+| shift | 18 | 0.218344 | 0.229426 | 1.409515 | 1.037791 | 0.322402 | 1.288358 | -0.121157 |
+| shift | 19 | 0.204084 | 0.212125 | 1.376376 | 1.026077 | 0.315481 | 1.249529 | -0.126847 |
+| shift | 20 | 0.190479 | 0.214524 | 1.324179 | 0.948663 | 0.318344 | 1.164860 | -0.159319 |
+| shift | 21 | 0.216013 | 0.222535 | 1.428142 | 1.105938 | 0.314407 | 1.310330 | -0.117811 |
+| shift | 22 | 0.197361 | 0.228802 | 1.668231 | 1.359391 | 0.313210 | 1.545589 | -0.122641 |
+| shift | 23 | 0.176885 | 0.202796 | 1.543401 | 1.249182 | 0.288298 | 1.426718 | -0.116683 |
+| shift | 24 | 0.175645 | 0.218862 | 1.674221 | 1.351252 | 0.314824 | 1.529912 | -0.144309 |
+| shift | 25 | 0.091805 | 0.126052 | 1.932256 | 1.699841 | 0.176437 | 1.809818 | -0.122437 |
+
+### Which weights best compensated for the incoming state?
+
+The [selection experiment](ACTIVATIONS.md#can-we-choose-weights-that-correct-an-incoming-error) used 512 calibration histories with no adapter. All four options saw the same Local input at each site. Correct selects the closest residual after the branch. Branch selects the closest feed-forward output alone. Rotate shifts the Correct choices by thirteen layers. Each file has 2,631,564,288 parameters and 1,258,392,480 bytes. All three are distinct. We checked every copied range and restored the Local hash by reversing the exchanges.
+
+The first four columns count selected layers. Errors are averages across layers in the calibration intervention, normalized by the wider branch output in each view. Change compares matched differences. The assembled files can produce different inputs when deployed.
+
+| Rule | Local | Pair | Level | Shift | Residual | Residual change | Branch | Branch change |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| correct | 9 | 0 | 13 | 4 | 1.253891 | 2.933086 | 0.459062 | 1.128345 |
+| branch | 6 | 0 | 18 | 2 | 1.251649 | 2.936524 | 0.455953 | 1.129350 |
+| rotate | 9 | 0 | 13 | 4 | 1.264506 | 2.945059 | 0.466721 | 1.136517 |
+
+| Layer | Correct | Branch | Rotate |
+|---:|---|---|---|
+| 0 | local | local | shift |
+| 1 | level | level | local |
+| 2 | level | level | local |
+| 3 | level | level | local |
+| 4 | level | level | local |
+| 5 | level | level | local |
+| 6 | shift | shift | local |
+| 7 | level | level | level |
+| 8 | level | level | level |
+| 9 | level | level | level |
+| 10 | level | level | local |
+| 11 | local | shift | level |
+| 12 | shift | level | shift |
+| 13 | shift | level | local |
+| 14 | local | local | level |
+| 15 | local | level | level |
+| 16 | local | level | level |
+| 17 | local | local | level |
+| 18 | local | local | level |
+| 19 | local | local | shift |
+| 20 | level | level | level |
+| 21 | level | level | level |
+| 22 | level | level | level |
+| 23 | local | level | level |
+| 24 | level | level | local |
+| 25 | shift | local | shift |
+
+### Did correcting the incoming state improve the assembled model?
+
+Here each file computes its own inputs on the other 256 histories. We compare changes against the wider student. The prediction requires the lowest error after layer 25 for Correct. Norm is the result after final normalization. Restore requires an exact replay of Local.
+
+| File | Layer 2 | Layer 9 | Layer 17 | Layer 25 | Norm |
+|---|---:|---:|---:|---:|---:|
+| local | 0.523470 | 0.944639 | 1.157539 | 1.348910 | 1.484966 |
+| correct | 0.526984 | 0.929571 | 1.023335 | 1.320563 | 1.528988 |
+| branch | 0.526984 | 0.929571 | 0.992016 | 1.327002 | 1.516473 |
+| rotate | 0.547014 | 0.989515 | 1.080793 | 1.448691 | 1.722146 |
+| restore | 0.523470 | 0.944639 | 1.157539 | 1.348910 | 1.484966 |
+
+The prediction passed. Reopening Local reproduced all traces.
+
+### Could the assembled files preserve tool decisions?
+
+All small files use 24 tokens per action and the 120B teacher has up to 768. There are 192 independent searches and 48 readings. A pair needs both opposite verdicts with correct actions and citations. The wider model is measured with and without its separate search adapter.
+
+Kept, Missed and Extra compare with the teacher. Gained and Lost count changes among teacher successes relative to the original Local file. Reopening Local requires all original outputs to match.
+
+| Method | Test | Solved | Teacher | Kept | Missed | Extra | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Wider | search | 27 | 188 | 27 | 161 | 0 | 25 | 0 |
+| Wider | search pairs | 5 | 93 | 5 | 88 | 0 | 5 | 0 |
+| Wider | reading | 28 | 48 | 28 | 20 | 0 | 10 | 11 |
+| Wider | reading pairs | 5 | 24 | 5 | 19 | 0 | 5 | 8 |
+| Wider with adapter | search | 136 | 188 | 132 | 56 | 4 | 130 | 0 |
+| Wider with adapter | search pairs | 58 | 93 | 55 | 38 | 3 | 55 | 0 |
+| Wider with adapter | reading | 41 | 48 | 41 | 7 | 0 | 14 | 2 |
+| Wider with adapter | reading pairs | 18 | 24 | 18 | 6 | 0 | 12 | 2 |
+| local | search | 2 | 188 | 2 | 186 | 0 | 0 | 0 |
+| local | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 |
+| local | reading | 29 | 48 | 29 | 19 | 0 | 0 | 0 |
+| local | reading pairs | 8 | 24 | 8 | 16 | 0 | 0 | 0 |
+| correct | search | 0 | 188 | 0 | 188 | 0 | 0 | 2 |
+| correct | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 |
+| correct | reading | 30 | 48 | 30 | 18 | 0 | 4 | 3 |
+| correct | reading pairs | 9 | 24 | 9 | 15 | 0 | 2 | 1 |
+| branch | search | 0 | 188 | 0 | 188 | 0 | 0 | 2 |
+| branch | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 |
+| branch | reading | 16 | 48 | 16 | 32 | 0 | 2 | 15 |
+| branch | reading pairs | 2 | 24 | 2 | 22 | 0 | 1 | 7 |
+| rotate | search | 0 | 188 | 0 | 188 | 0 | 0 | 2 |
+| rotate | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 |
+| rotate | reading | 23 | 48 | 23 | 25 | 0 | 11 | 17 |
+| rotate | reading pairs | 2 | 24 | 2 | 22 | 0 | 1 | 7 |
+| restore | search | 2 | 188 | 2 | 186 | 0 | 0 | 0 |
+| restore | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 |
+| restore | reading | 29 | 48 | 29 | 19 | 0 | 0 | 0 |
+| restore | reading pairs | 8 | 24 | 8 | 16 | 0 | 0 | 0 |
+
+These are reported server buffers and total generation time on this panel.
+
+| Method | MiB | Seconds |
+|---|---:|---:|
+| local | 3,107.41 | 11.06 |
+| correct | 3,107.41 | 7.16 |
+| branch | 3,107.41 | 7.55 |
+| rotate | 3,107.41 | 9.49 |
+| restore | 3,107.41 | 11.40 |
+
+Correct starts require the source and key in the right order. Paired requires both directions. Extra counts lookups when supplied evidence sufficed. Changes compare starts to Local.
+
+| File | Correct /192 | Paired /96 | Extra /48 | Gained | Lost | Net |
+|---|---:|---:|---:|---:|---:|---:|
+| local | 9 | 2 | 0 | 0 | 0 | 0 |
+| correct | 0 | 0 | 0 | 0 | 9 | -9 |
+| branch | 0 | 0 | 0 | 0 | 9 | -9 |
+| rotate | 0 | 0 | 0 | 0 | 9 | -9 |
+| restore | 9 | 2 | 0 | 0 | 0 | 0 |
 
 ### Did the tied rows improve independent decisions?
 

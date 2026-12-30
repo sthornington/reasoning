@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-Sorting weights by how they react to a changed premise reduced error by 21.5% in isolated projections. In the full model, error at the last layer rose 15.6%. The three new 1.258 GB files without adapters solved zero searches. Two earlier students with static scale changes alone solved 56 and 46 of 192 individual searches, but neither solved both sides of a single pair. The deliberating teacher solved 93 of 96 pairs.
+Choosing weights to correct incoming errors reduced the difference between model activations at the start of a problem. By the final step the advantage had disappeared. The new 1.258 GB file answered all 192 searches without asking for evidence. Two earlier students with static scale changes alone solved 56 and 46 of 192 individual searches, but neither solved both sides of a single pair. The deliberating teacher solved 93 of 96 pairs.
 
 The Local selection of weights kept 14 or 16 of the teacher's 80 reasoning wins, depending on which scales we applied. Conditional kept eight with either set. A [layer 25 change](INQUIRY.md#did-the-change-help-when-the-model-had-to-search) recovered ten search pairs on Conditional and eight on Local. The [rank two correction](INQUIRY.md#can-the-student-adjust-for-how-it-got-the-evidence) recovered more on Conditional and fewer on Local. Both experiments started with Conditional scales on both layouts. The [matched comparisons](INQUIRY.md#can-the-model-use-both-sides-of-a-threshold) held the threshold fixed and changed which record the model needed to check.
 
@@ -10304,6 +10304,10 @@ We therefore [matched two records at the same threshold](reports/cognition.md#co
 
 The [new test](ACTIVATIONS.md#can-the-verdict-change-when-only-the-threshold-moves) holds each record fixed and changes just the numeric threshold. Every correct verdict reverses. We score searches with no competing measurement separately from searches with a different month's measurement visible and from supplied readings.
 
+**The wider student changed its answers correctly in 24 of 36 searches without a competing observation.** Each of these [complete cases](reports/cognition.md#can-the-decision-follow-a-new-threshold-on-the-same-evidence) needs eight correct replies, including all required actions and citations. They cover 11 of 12 records. The same student with its search adapter passed five of 24 with a competing observation and 11 of 12 supplied readings. Both compact starting files passed none in any group. At this 24-token limit the teacher passed 11 of 36 primary cases with the original thresholds and nine with the new ones. The sets did not overlap. The 768-token teacher result of 27 above uses the original thresholds and different records for each comparison.
+
+Removing the two directions associated with the evidence history also yielded zero complete cases on both compact layouts. Conditional solved three primary cases before and five after the threshold changed, with no overlap. Local solved one before and three after, again with no overlap. A complete case needs correct decisions on both sides of the change.
+
 ### Does sorting weights by changes in the input help?
 
 **At fixed size, choosing channels by how they react to a changed premise preserved more of the resulting change in each layer.** We [exchanged groups of 16 channels](reports/cognition.md#can-we-replace-sixteen-channels-without-changing-their-neighbors) in the 2.63B Local model. Each of three rankings replaced 34,816 channels across 26 layers. All files stayed at 1.258 GB. The wider source occupies 1.522 GB. Reversing the edits restored the original projection bytes.
@@ -10325,6 +10329,45 @@ On [independent searches](reports/cognition.md#could-sixteen-channel-moves-prese
 | Level | 0 | 178 | 14 | 0 |
 | Shift | 0 | 183 | 9 | 0 |
 | Local reopened | 27 | 145 | 6 | 14 |
+
+### Did the final layers cause the additional error?
+
+**Changing only the final two feed-forward layers removed almost none of the extra error.** Starting with Pair and [restoring layers 24 and 25 from Local](reports/cognition.md#did-exchanging-the-last-two-feed-forward-layers-reverse-the-error) reduced the error from 1.55995 to 1.55927. That removed 0.3% of the gap to Local. In the opposite direction, putting the two Pair layers into Local slightly improved this error, from 1.34891 to 1.34318. The Shift control showed the same dependence on the earlier computation. For every exchange, states matched the starting model through the input to the first changed branch. Reversing the six tensor swaps restored the original bytes.
+
+**The small improvement hid lost tool skills.** Only nine of Local's 27 opening lookups had the required source and key in the correct order. The [late-only edit](reports/cognition.md#did-the-last-two-layers-change-whether-the-student-requested-evidence) retained four of those nine and gained none. The model still completed two searches, but it lost both of Local's successes and solved two different cases. It also exchanged three correct readings for three others. Applying the first 24 layers of Pair alone lost all nine correct starts and both searches. With that starting point the final two edits could cause no further decrease in correct starts.
+
+**The loss repeated for the other two rankings.** Changing only the early layers eliminated all nine correct starts for each ranking. With Local's early layers intact, Pair and Level each made the same four correct starts and solved the same two searches. Shift made two of those four starts and solved one of those two searches. None retained either original search success. Reopening Local exactly restored all the original actions. The prediction that changing the last two layers would reduce correct starts held with Local's early layers. With the changed early layers, every score was already zero. This comparison cannot resolve a further loss.
+
+### Does a good weight choice depend on the incoming state?
+
+**The preferred method changed with the input to the branch.** In [eight native interventions](reports/cognition.md#how-much-did-the-inputs-and-the-weights-each-change-the-computation) we passed wider-model states into compact feed-forward branches and compact states into wider branches on 256 previously studied prompts. No model used an adapter. We changed the final prompt position independently at every layer. With wider-model inputs, Pair's weights produced less error in matched changes than Level's at 23 of 26 layers. With each compact model supplying its own inputs, Pair won at only 12. The average error on compact inputs was 0.192 for Pair and 0.186 for Level. These comparisons isolate the cost of changing weights within each input source.
+
+At layer 25, [switching the input alone](reports/cognition.md#at-which-layers-did-a-change-of-input-matter-more-than-a-change-of-weights) from the wider file to Pair raised the normalized squared error from zero to 1.822. Changing only the weights on the wider input gave 0.088. Changing both gave 1.728. The compact weights therefore corrected part of the incoming discrepancy. This happened for all four compact files at layers 24 and 25. The ratios describe branch responses on these prompts and cannot be read as percentages of intelligence lost.
+
+### Could we compensate for errors already in the input?
+
+**The choice helped with some internal responses and failed on autonomous searches.** We [tested four sets of weights at each layer](reports/cognition.md#which-weights-best-compensated-for-the-incoming-state) using identical Local inputs from 512 calibration histories. The Branch rule tried to reproduce the wider feed-forward output. The Correct rule also accounted for the difference already present in the input. It kept Local in nine layers, used Level in 13, Shift in four and Pair in none. The Rotate control moved these choices by thirteen layers. Every file still occupies 1.258 GB.
+
+On 256 other histories, the [error after layer 25](reports/cognition.md#did-correcting-the-incoming-state-improve-the-assembled-model) was 1.321 for Correct, 1.349 for Local, 1.327 for Branch and 1.449 for Rotate. Correct met the prediction against those three controls. The simpler Level file did slightly better at 1.318. After normalization, Correct had 3.0% more error than Local.
+
+Each column below compares matched changes with the wider model. Lower is better. The first three columns use the same 32 problem pairs with increasing amounts of preceding work supplied. The tool column covers eight groups of histories. These are activation measurements, so they do not show how much reasoning the student can do independently.
+
+| File | Site | Start | Halfway | Final work | Tools |
+|---|---|---:|---:|---:|---:|
+| Local | Layer 25 | 1.70615 | 0.92594 | 0.90805 | 1.85550 |
+| Level | Layer 25 | 1.61483 | 0.83246 | 0.87053 | 1.95482 |
+| Correct | Layer 25 | 1.53885 | 0.81029 | 0.92028 | 2.01283 |
+| Branch | Layer 25 | 1.58327 | 0.84507 | 0.91772 | 1.96195 |
+| Rotate | Layer 25 | 1.61980 | 0.96640 | 0.91230 | 2.29626 |
+| Local | Final norm | 1.95218 | 1.00123 | 1.03503 | 1.95143 |
+| Level | Final norm | 1.94564 | 0.97747 | 1.12148 | 2.35186 |
+| Correct | Final norm | 1.73798 | 0.91170 | 1.18122 | 2.28506 |
+| Branch | Final norm | 1.81849 | 0.91720 | 1.18113 | 2.14907 |
+| Rotate | Final norm | 1.83540 | 1.15029 | 1.14377 | 2.75913 |
+
+As an exploratory check we dropped each problem pair with all three views, or one whole group of tool histories, and recalculated the four normalized errors. In all 40 comparisons, Correct still beat Local, Branch and Rotate before normalization. It beat Level in six. After normalization, it lost to Local all 40 times. The cases overlap heavily. This sensitivity check measures the influence of individual examples on the mean.
+
+On [actual tool decisions](reports/cognition.md#could-the-assembled-files-preserve-tool-decisions) Correct gave an immediate answer in all 192 cases that required a lookup. All three assemblies solved zero searches. When the evidence was supplied, Correct solved 30 of 48 readings, Branch 16, Rotate 23 and Local 29. Correct gained four teacher reading successes and lost three. It also lost the two searches that Local and the teacher both solved. The file fails the conservation requirement regardless of its eventual unaided score.
 
 ### Did the last layer still distinguish opposite questions?
 

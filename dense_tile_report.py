@@ -3,6 +3,9 @@
 from statistics import mean
 
 import dense_scale_pairs as pairs
+import dense_tile_lookup_report as lookups
+import dense_tile_mixed as mix
+import dense_tile_response_report as responses
 import dense_tile_tail as tail
 import dense_tile_trace as trace
 import dense_tile_trial as t
@@ -177,8 +180,9 @@ def compare(gold, before, now):
     )
 
 
-def deployment(mode, teachers):
-    if not t.marker(m.PAIR, mode).exists():
+def deployment(mode, teachers, *, assembled=False):
+    trial = mix if assembled else t
+    if not trial.marker(trial.ORDER[0], mode).exists():
         return []
     tool = mode == v.TOOLS
     panel = None if tool else h.dataset()
@@ -213,10 +217,13 @@ def deployment(mode, teachers):
         }
 
     gold = groups(ref)
+    files = {
+        t.BASE: t,
+        **{k: trial for k in trial.ORDER if trial.marker(k, mode).exists()},
+    }
     measured = {
-        key: groups(t.checked(key, mode, inputs=panel))
-        for key in (t.BASE, *t.ORDER)
-        if t.marker(key, mode).exists()
+        key: groups(study.checked(key, mode, inputs=panel))
+        for key, study in files.items()
     }
     start = measured[t.BASE]
     rows, costs = [], []
@@ -228,7 +235,7 @@ def deployment(mode, teachers):
             rows.append(row(key, name, *compare(gold[name], start[name], scores[name])))
         if key in refs:
             continue
-        doc = read(t.marker(key, mode))
+        doc = read(files[key].marker(key, mode))
         info = doc["data"] if tool else doc
         seconds = (
             sum(info[k]["seconds"] for k in ("first", "second"))
@@ -238,16 +245,42 @@ def deployment(mode, teachers):
         costs.append(
             row(key, f"{sum(info['buffers'].values()):,.2f}", f"{seconds:.2f}")
         )
+    subject = "the assembled files" if assembled else "sixteen-channel moves"
+    task = "tool decisions" if tool else "independent reasoning"
+    openings = []
+    if tool and assembled:
+        starts = {}
+        first = []
+        for key, study in files.items():
+            good, stats = lookups.openings(
+                study.marker(key, mode), measured[key], panels
+            )
+            starts[key] = good
+            first.append(
+                row(
+                    key,
+                    len(good),
+                    stats[5],
+                    stats[6],
+                    *lookups.changes(starts[t.BASE], good),
+                )
+            )
+        openings = [
+            "Correct starts require the source and key in the right order. Paired requires both directions. Extra counts lookups when supplied evidence sufficed. Changes compare starts to Local.",
+            "",
+            "| File | Correct /192 | Paired /96 | Extra /48 | Gained | Lost | Net |",
+            "|---|" + "---:|" * 6,
+            *first,
+            "",
+        ]
     return [
-        "### Could sixteen-channel moves preserve tool decisions?"
-        if tool
-        else "### Could sixteen-channel moves preserve independent reasoning?",
+        f"### Could {subject} preserve {task}?",
         "",
         "All small files use 24 tokens per action and the 120B teacher has up to 768. There are 192 independent searches and 48 readings. A pair needs both opposite verdicts with correct actions and citations. The wider model is measured with and without its separate search adapter."
         if tool
         else "All files receive the same 768 tokens per turn. The two draws cover 96 unaided pairs in six skills. Evidence covers 16 pairs and games covers 24 interactions. All students run without an adapter.",
         "",
-        "Kept, Missed and Extra compare with the teacher. Gained and Lost count changes among teacher successes relative to the original Local file. Reopen requires all original outputs to match.",
+        "Kept, Missed and Extra compare with the teacher. Gained and Lost count changes among teacher successes relative to the original Local file. Reopening Local requires all original outputs to match.",
         "",
         "| Method | Test | Solved | Teacher | Kept | Missed | Extra | Gained | Lost |",
         "|---|---|" + "---:|" * 7,
@@ -259,6 +292,84 @@ def deployment(mode, teachers):
         "|---|---:|---:|",
         *costs,
         "",
+        *openings,
+    ]
+
+
+def assembly(teachers):
+    x = mix.x
+    if not x.DONE.exists():
+        return []
+    doc = x.verified()
+    choices = doc["choices"]
+    rows = []
+    for k in x.ORDER:
+        selected = choices[k]
+        scores = [z[choice] for z, choice in zip(doc["rows"], selected, strict=True)]
+        rows.append(
+            row(
+                k,
+                *(selected.count(option) for option in mix.i.SMALL),
+                *(f"{mean(v):.6f}" for v in zip(*scores, strict=True)),
+            )
+        )
+    labels = [
+        "### Which weights best compensated for the incoming state?",
+        "",
+        "The [selection experiment](ACTIVATIONS.md#can-we-choose-weights-that-correct-an-incoming-error) used 512 calibration histories with no adapter. All four options saw the same Local input at each site. Correct selects the closest residual after the branch. Branch selects the closest feed-forward output alone. Rotate shifts the Correct choices by thirteen layers. Each file has 2,631,564,288 parameters and 1,258,392,480 bytes. All three are distinct. We checked every copied range and restored the Local hash by reversing the exchanges.",
+        "",
+        "The first four columns count selected layers. Errors are averages across layers in the calibration intervention, normalized by the wider branch output in each view. Change compares matched differences. The assembled files can produce different inputs when deployed.",
+        "",
+        "| Rule | Local | Pair | Level | Shift | Residual | Residual change | Branch | Branch change |",
+        "|---|" + "---:|" * 8,
+        *rows,
+        "",
+        "| Layer | Correct | Branch | Rotate |",
+        "|---:|---|---|---|",
+        *(row(j, *(choices[k][j] for k in x.ORDER)) for j in range(26)),
+        "",
+    ]
+    if mix.marker(x.CORRECT, mix.TRACE).exists():
+        curves = {t.BASE: trace.checked(t.BASE)["errors"]}
+        curves.update(
+            {
+                k: mix.checked(k, mix.TRACE)["errors"]
+                for k in mix.ORDER
+                if mix.marker(k, mix.TRACE).exists()
+            }
+        )
+        labels.extend(
+            [
+                "### Did correcting the incoming state improve the assembled model?",
+                "",
+                "Here each file computes its own inputs on the other 256 histories. We compare changes against the wider student. The prediction requires the lowest error after layer 25 for Correct. Norm is the result after final normalization. Restore requires an exact replay of Local.",
+                "",
+                "| File | Layer 2 | Layer 9 | Layer 17 | Layer 25 | Norm |",
+                "|---|" + "---:|" * 5,
+                *(
+                    row(k, *(f"{delta:.6f}" for _, delta in values))
+                    for k, values in curves.items()
+                ),
+                "",
+            ]
+        )
+        if mix.RESET in curves:
+            passed = all(
+                curves[x.CORRECT][3][1] < curves[z][3][1]
+                for z in (t.BASE, x.BRANCH, x.ROTATE)
+            )
+            labels.extend(
+                [
+                    "The prediction "
+                    + ("passed." if passed else "failed.")
+                    + " Reopening Local reproduced all traces.",
+                    "",
+                ]
+            )
+    return [
+        *labels,
+        *deployment(v.TOOLS, teachers, assembled=True),
+        *deployment(v.THINK, teachers, assembled=True),
     ]
 
 
@@ -301,5 +412,8 @@ def report(teachers):
         *propagated(),
         *tail_report(),
         *deployment(v.TOOLS, teachers),
+        *lookups.report(teachers),
+        *responses.report(),
+        *assembly(teachers),
         *deployment(v.THINK, teachers),
     ]

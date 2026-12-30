@@ -546,8 +546,14 @@ def sequence_jobs():
                             import dense_thought_target
                             import dense_thought_trial
                             import dense_threshold
+                            import dense_tile_calibrate
                             import dense_tile_check
+                            import dense_tile_compose
+                            import dense_tile_input
+                            import dense_tile_lookup
+                            import dense_tile_mixed
                             import dense_tile_pack
+                            import dense_tile_response
                             import dense_tile_tail
                             import dense_tile_trace
                             import dense_tile_trial
@@ -753,18 +759,34 @@ def sequence_jobs():
                             yield from dense_tile_trace.jobs()
                             yield from dense_tile_trial.jobs("tools")
                             yield from dense_tile_tail.jobs()
-                            for name in ("teacher", "wider", "conditional-start", "local-start", "conditional-remove", "local-remove"):
+                            lookups = tuple(dense_tile_lookup.jobs())
+                            yield from lookups[:2]
+                            yield from dense_tile_input.jobs()
+                            for layout in dense_tile_input.SMALL:
+                                yield dense_tile_response.job(layout)
+                            for name in ("teacher", "wider", "conditional-start", "local-start"):
                                 yield threshold.pop("threshold-" + name)
+                            yield from dense_tile_calibrate.jobs()
+                            yield dense_tile_compose.job()
+                            yield from dense_tile_mixed.jobs("trace")
+                            for name in ("conditional-remove", "local-remove"):
+                                yield threshold.pop("threshold-" + name)
+                            yield from dense_tile_mixed.jobs("tools")
+                            yield from lookups[2:]
                             tile_reason = tuple(dense_tile_trial.jobs("reason"))
+                            mixed_reason = tuple(dense_tile_mixed.jobs("reason"))
+                            yield from mixed_reason[:1]
                             yield from tile_reason[:1]
                             yield from cue_reason[:2]
                             threshold_long = threshold.pop("threshold-teacher-work")
                             yield from threshold.values()
+                            yield from mixed_reason[1:2]
                             yield from tile_reason[1:2]
                             yield from year_swaps[4:]
                             history_reason = tuple(dense_history_trial.jobs("reason"))
                             yield from history_reason[:2]
                             yield from tile_reason[2:]
+                            yield from mixed_reason[2:]
                             yield threshold_long
                             yield from offset_tools[6:]
                             yield from cue_reason[2:]
