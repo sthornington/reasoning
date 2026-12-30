@@ -1,3 +1,4 @@
+import itertools
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -87,3 +88,60 @@ class Interior(unittest.TestCase):
         data["runs"][1].pop(t.SOLO)
         with self.assertRaises(ValueError):
             t.validate(data, 2)
+
+
+class Student(unittest.TestCase):
+    def test_known_rotation_and_controls(self):
+        import numpy as np
+
+        import dense_interior_fit as f
+
+        rng = np.random.default_rng(119)
+        coords = rng.normal(size=(32, t.K))
+        oracle = np.linalg.qr(rng.normal(size=(31, t.K)), mode="reduced")[0].T
+        out = coords @ oracle
+        rotation, targets, stats = f.align(coords, out, coords[:, 0])
+        np.testing.assert_allclose(rotation, oracle, atol=1e-12)
+        self.assertAlmostEqual(stats["aligned"], 1.0)
+        self.assertLess(stats["score_share"], 1.0)
+        self.assertEqual(np.linalg.matrix_rank(targets[f.SCORE]), 1)
+        np.testing.assert_allclose(targets[f.SELF], targets[f.TRANSFER], atol=1e-12)
+        np.testing.assert_allclose(targets[f.REVERSE], -targets[f.TRANSFER])
+        self.assertFalse(np.allclose(targets[f.SHUFFLE], targets[f.TRANSFER]))
+        for z in targets.values():
+            self.assertAlmostEqual(np.linalg.norm(t.joint(z)), np.linalg.norm(out))
+            np.testing.assert_allclose(z[::4], z[3::4])
+            np.testing.assert_allclose(z[::4], -z[1::4])
+        with self.assertRaises(ValueError):
+            f.align(coords, out, np.zeros(32))
+        with self.assertRaises(ValueError):
+            f.align(coords, np.zeros_like(out), coords[:, 0])
+
+    def test_protected_projection(self):
+        import numpy as np
+
+        import dense_interior_fit as f
+
+        rng = np.random.default_rng(53)
+        x = rng.normal(size=(48, 224))
+        g = rng.normal(size=(22, 224))
+        targets = {k: rng.normal(size=(len(x), t.K)) for k in f.ARMS}
+        weights = f.solve(x, g, targets)
+        for v, stats in weights.values():
+            self.assertEqual(v.shape, (t.K, 224))
+            self.assertLess(stats["error"], 0.1)
+            self.assertLess(stats["guard"], 0.01)
+            np.testing.assert_allclose(np.max(abs(g @ v.astype("d").T)), stats["guard"])
+        with self.assertRaises(ValueError):
+            f.solve(x, g[:, :-1], targets)
+
+    def test_dependencies(self):
+        import dense_interior_fit as f
+
+        jobs = list(f.jobs())
+        self.assertIn(t.DONE, jobs[0].requires)
+        self.assertEqual(jobs[-1].marker, f.marker(f.RESET))
+        for a, b in itertools.pairwise(jobs):
+            self.assertIn(a.marker, b.requires)
+        self.assertIsNone(f.path(f.RESET))
+        self.assertIsNone(f.path(f.BASE))
