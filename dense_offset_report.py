@@ -13,6 +13,7 @@ import dense_logic_time_report as logic_time
 import dense_offset_trial as t
 import dense_offset_year as season
 import dense_parallel_report as parallel
+import dense_partial_report as partial
 import dense_path_vote as path_vote
 import dense_quiet_report as quiet
 import dense_request_order_report as request_order
@@ -626,4 +627,5 @@ def report(teachers):
         *path_vote.report(),
         *fresh.report(),
         *system_state.report(),
+        *partial.report(),
     ]

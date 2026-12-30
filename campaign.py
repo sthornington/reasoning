@@ -506,6 +506,9 @@ def sequence_jobs():
                             import dense_output_trial
                             import dense_parallel
                             import dense_partial
+                            import dense_partial_fit
+                            import dense_partial_probe
+                            import dense_partial_trial
                             import dense_path_metrics
                             import dense_polarity_trial
                             import dense_position_capture
@@ -839,9 +842,18 @@ def sequence_jobs():
                                     yield from dense_system.jobs()
                                     yield from dense_system_probe.jobs()
                                     yield dense_system_check.job()
+                                    validate_partial, fit_partial = dense_partial_fit.jobs()
+                                    yield validate_partial
                                     yield from dense_fresh_trial.jobs()
                                     yield from dense_partial.jobs()
-                                    yield from dense_system_trial.jobs()
+                                    yield fit_partial
+                                    yield dense_partial_probe.job()
+                                    computations = list(dense_partial_trial.jobs())
+                                    prefixes = list(dense_system_trial.jobs())
+                                    yield from computations[:2]
+                                    yield from prefixes[:2]
+                                    yield from computations[2:]
+                                    yield from prefixes[2:]
                                 yield from shield_tools[4 + layout_index::3]
                                 yield shield_reason[1 + layout_index]
                                 yield dense_logic_time.job(dense_shield13_trial.a.LAYOUTS[1 + layout_index])
