@@ -15,6 +15,7 @@ import rule_group_slope as slope
 import rule_handoff_files as handoff
 import rule_local_repair as local
 import rule_margin_trade as tradeoff
+import rule_math_guard as math_guard
 import rule_pair_distill as paired
 import rule_pair_spaces as spaces
 import rule_product_files as f
@@ -56,6 +57,7 @@ def study(name):
         tradeoff,
         paired,
         spaces,
+        math_guard,
     ):
         if name in experiment.ARMS:
             return experiment

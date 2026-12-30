@@ -31924,6 +31924,27 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | direct | span-flip | facts | 144 | 140 | 0 | 0 | 140 | 0 | 107 | 60 | 0 | 60 |
 | direct | span-flip | web | 48 | 22 | 0 | 0 | 22 | 0 | 21 | 23 | 0 | 23 |
 
+### Did the same searches and calculations survive together?
+
+Every row uses 24 tokens per action for the student. Compare with paired-high on the same 32 product pairs under both wordings, 192 searches and 48 readings. Lost 24 and Lost 768 count the subset of High's losses also solved by the teacher under the indicated budget. Missed 768 counts all successes of the longer-budget teacher missing from the file. This last comparison uses unequal budgets.
+
+The paired files are retrospective controls. The [arithmetic prediction](ACTIVATIONS.md#can-a-protected-arithmetic-update-keep-the-recovered-searches) requires math-throughout to add product pairs and have zero Lost 24 on products and searches. That diagnostic alone falls short of full conservation.
+
+| File | Test | Solved | Gained | Lost | Lost 24 | Lost 768 | Missed 768 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| paired-high | Products | 10 | 0 | 0 | 0 | 0 | 22 |
+| paired-high | All searches | 128 | 0 | 0 | 0 | 0 | 63 |
+| paired-high | All readings | 43 | 0 | 0 | 0 | 0 | 5 |
+| paired-answers | Products | 10 | 0 | 0 | 0 | 0 | 22 |
+| paired-answers | All searches | 129 | 15 | 14 | 3 | 14 | 63 |
+| paired-answers | All readings | 44 | 1 | 0 | 0 | 0 | 4 |
+| paired-reverse | Products | 10 | 0 | 0 | 0 | 0 | 22 |
+| paired-reverse | All searches | 44 | 5 | 89 | 21 | 88 | 146 |
+| paired-reverse | All readings | 12 | 0 | 31 | 24 | 31 | 36 |
+| paired-low | Products | 11 | 1 | 0 | 0 | 0 | 21 |
+| paired-low | All searches | 133 | 10 | 5 | 0 | 4 | 57 |
+| paired-low | All readings | 43 | 0 | 0 | 0 | 0 | 5 |
+
 ### Which width combinations did the individual interventions predict?
 
 The [two-endpoint study](ACTIVATIONS.md#can-single-layer-interventions-reconcile-the-arithmetic-and-search-results) changes the output of one feed-forward layer at a time. The other projection receives the same input. The first product and first missing-card batches also check each activation against a direct change of weights.

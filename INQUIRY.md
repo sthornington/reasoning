@@ -8727,6 +8727,14 @@ Switching the last token's contribution from the input restriction back to High 
 
 Relative to High, the input restriction lost 68 database searches and gained four. The output restriction lost 38 and gained three. The latter also lost 19 of 21 archive searches and 16 readings without gaining any. This is evidence that the two parts contribute differently in this adapter. Flip also damaged reading and multiplication, so the new input directions have no demonstrated exclusive role in search. All four edits leave deployment size unchanged. The next check is whether these effects repeat on different records and under deliberation.
 
+### Which losses did the short teacher miss?
+
+**Switching from High to Low improved both totals while losing four searches the deliberating teacher solved.** Low kept all ten High multiplication pairs and added one. It kept the same 43 readings. Across 192 searches it gained ten and lost five. The teacher at 24 tokens had solved none of the five. At 768 tokens it solved four.
+
+The [same-case comparison](reports/cognition.md#did-the-same-searches-and-calculations-survive-together) shows a similar risk for Answers. It completed one more search than High on balance, gaining 15 and losing 14. The short teacher identified only three of the losses. The longer-budget teacher solved all 14. Both High and Answers retained 125 of its 188 searches, but they disagreed on 28 of those successes.
+
+The next [arithmetic repair](ACTIVATIONS.md#can-a-protected-arithmetic-update-keep-the-recovered-searches) protects a set of directions High uses on tool prompts, then tests whether the remaining directions can learn arithmetic from the wider student. The comparison includes a shuffled control of matched strength. The short-budget comparison can detect a regression at the same reply limit. We will also report every loss against the stronger teacher, including losses that comparison would overlook.
+
 ### What did reserving time for a tool call change?
 
 **The same 3.25B file solved 68 more searches when it had room to finish a tool call.** The original and reserved runs both allowed up to 768 tokens per reply. If the student was still working at token 741, the reserved run used three tokens to close the work field and left 24 for the action. Immediate used the same instruction and closed the field before generation.

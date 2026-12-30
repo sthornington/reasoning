@@ -242,6 +242,7 @@ def sequence_jobs():
             tradeoff = rule_anchor_trial.tradeoff
             paired = rule_anchor_trial.paired
             spaces = rule_anchor_trial.spaces
+            math_guard = rule_anchor_trial.math_guard
             order = (
                 placement.PARENT,
                 *placement.ARMS,
@@ -256,6 +257,7 @@ def sequence_jobs():
                 *tradeoff.ARMS,
                 *paired.ARMS,
                 *spaces.ARMS,
+                *math_guard.ARMS,
                 *mix.ARMS,
                 *center.ARMS,
                 *contrast.ARMS[1:],
@@ -266,7 +268,7 @@ def sequence_jobs():
             panel_jobs = list(rule_budget_panel.jobs(order))
             priority_panels = {
                 rule_budget_panel.marker(arm)
-                for study in (slope, tradeoff, paired, spaces)
+                for study in (slope, tradeoff, paired, spaces, math_guard)
                 for arm in study.ARMS
             }
             refit_comparisons = (paired.PARENT, *paired.ARMS)
@@ -335,7 +337,12 @@ def sequence_jobs():
                             # before doing more work on the familiar catalogs.
                             yield rule_cold_room.prepare_job()
                             yield rule_cold_room.job(rule_cold_room.TEACHER)
-                            for role in rule_cold_room.EARLY:
+                            yield rule_cold_room.job("during")
+                            yield math_guard.job()
+                            yield from rule_product_alone.jobs(math_guard.ARMS)
+                            for arm in (*math_guard.ARMS, math_guard.reset):
+                                yield rule_anchor_trial.job(arm, "direct")
+                            for role in rule_cold_room.EARLY[1:]:
                                 yield rule_cold_room.job(role)
                             yield from rule_letter_roles.jobs()
                             yield calc.job()
@@ -344,7 +351,7 @@ def sequence_jobs():
                                 yield rule_anchor_trial.job(arm, "direct")
                             for role in refit_comparisons:
                                 yield rule_transfer_work.job(role)
-                            for study in (slope, tradeoff, paired, spaces):
+                            for study in (slope, tradeoff, paired, spaces, math_guard):
                                 for arm in (*study.ARMS, study.reset):
                                     yield rule_anchor_trial.job(arm, "year")
                             yield from (
@@ -367,9 +374,10 @@ def sequence_jobs():
                         for panel in rule_anchor_trial.live.PANELS:
                             for arm in (*study.ARMS, study.reset):
                                 yield rule_anchor_trial.job(arm, panel)
-                    for arm in (*pull.ARMS, *sites.ARMS, *slope.ARMS, *calc.ARMS, *tradeoff.ARMS, *paired.ARMS, *spaces.ARMS):
-                        if arm not in refit_comparisons:
-                            yield rule_transfer_work.job(arm)
+                    for study in (pull, sites, slope, calc, tradeoff, paired, spaces, math_guard):
+                        for arm in study.ARMS:
+                            if arm not in refit_comparisons:
+                                yield rule_transfer_work.job(arm)
                     yield from rule_product_alone.jobs(center.ARMS)
                     for arm in (*center.ARMS, center.reset):
                         yield rule_anchor_trial.job(arm, "year")
@@ -416,6 +424,7 @@ def sequence_jobs():
                 *tradeoff.ARMS,
                 *paired.ARMS,
                 *spaces.ARMS,
+                *math_guard.ARMS,
                 *local_repair.ARMS,
                 *choice.ARMS,
                 *rule_anchor_trial.prefix.ARMS,
@@ -448,6 +457,7 @@ def sequence_jobs():
         *rule_anchor_trial.tradeoff.ARMS,
         *rule_anchor_trial.paired.ARMS,
         *rule_anchor_trial.spaces.ARMS,
+        *rule_anchor_trial.math_guard.ARMS,
         *rule_anchor_trial.stride.ARMS,
         *rule_anchor_trial.trade.ARMS,
     ):

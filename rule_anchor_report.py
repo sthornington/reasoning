@@ -349,6 +349,7 @@ def behavior(study=anchor, reset=trial.RESET):
             trial.tradeoff,
             trial.paired,
             trial.spaces,
+            trial.math_guard,
         ):
             for method in done:
                 for ref in study.CONTROLS[method]:
@@ -394,6 +395,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.tradeoff,
                 trial.paired,
                 trial.spaces,
+                trial.math_guard,
             ):
                 controls.extend(k for k in study.CONTROLS[method] if k in scores)
             if study == trial.narrow:
@@ -478,6 +480,7 @@ def behavior(study=anchor, reset=trial.RESET):
         trial.tradeoff: "### Did the four restorations preserve independent decisions at the same cost?",
         trial.paired: "### Did paired distillation improve autonomous decisions?",
         trial.spaces: "### Which adapter subspaces preserved independent decisions?",
+        trial.math_guard: "### Did arithmetic training keep independent searches?",
         trial.mix: "### Did predicted combinations preserve independent decisions?",
         trial.handoff: "### Did the two restoration orders predict independent decisions?",
         trial.local: "### Did local reconstruction restore independent decisions?",
@@ -516,6 +519,7 @@ def behavior(study=anchor, reset=trial.RESET):
                 trial.tradeoff,
                 trial.paired,
                 trial.spaces,
+                trial.math_guard,
             )
             else ("During" if study in trial.budget.STUDIES else "Shield"),
         ),
@@ -730,6 +734,7 @@ def intact():
     import rule_local_switch
     import rule_margin_trace_report
     import rule_margin_trade_report
+    import rule_math_guard_report
     import rule_narrow_report
     import rule_pair_distill_report
     import rule_pair_spaces_report
@@ -841,6 +846,10 @@ def intact():
         + rule_pair_spaces_report.report()
         + behavior(trial.spaces, trial.spaces.reset)
         + rule_card_contrast_report.deployment(trial.spaces)
+        + rule_math_guard_report.retention()
+        + rule_math_guard_report.report()
+        + behavior(trial.math_guard, trial.math_guard.reset)
+        + rule_card_contrast_report.deployment(trial.math_guard)
         + rule_width_mix_report.report()
         + rule_width_repeat.report()
         + behavior(trial.mix, trial.mix.reset)

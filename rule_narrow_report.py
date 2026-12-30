@@ -113,6 +113,7 @@ def openings():
                 *trial.tradeoff.ARMS,
                 *trial.paired.ARMS,
                 *trial.spaces.ARMS,
+                *trial.math_guard.ARMS,
             )
             if trial.marker(a, panel).is_file()
         ]
