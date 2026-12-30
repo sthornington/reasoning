@@ -160,8 +160,90 @@ def planned(k, file=None):
     return data
 
 
-def load(gg, k, source):
-    return z.r.factors(gg, source, {"widths": [b.t.a.sizes(k)] * 26})
+def load(gg, k, source, device="cuda"):
+    import torch
+
+    from dense_count_fit import load as load_raw
+    from dense_quiet_fit import rank
+
+    folder(k)
+    bank = load_raw(gg, source)
+    pairs = []
+    for j in f.SITES:
+        prefix = q.m.base.b.f.o.names(j)[2]
+        a, out = (
+            torch.from_numpy(bank.pop(prefix + suffix)).to(device)
+            for suffix in (".lora_a", ".lora_b")
+        )
+        r = rank(k, j)
+        if (
+            a.shape != (r, b.t.a.sizes(k))
+            or out.shape != (q.m.HIDDEN, r)
+            or a.dtype != torch.float16
+            or out.dtype != torch.float16
+        ):
+            raise ValueError("Unexpected physical adapter shape")
+        pairs.append((a, out))
+    if bank or len(pairs[-1][0]) != 4:
+        raise ValueError("Unexpected adapter sites")
+    return pairs
+
+
+def apply_pair(value, pair):
+    """Apply the GGUF scale after both multiplications to avoid FP16 underflow."""
+    from torch.nn import functional
+
+    a, b = pair
+    if len(a) not in (4, 8) or b.shape[1] != len(a):
+        raise ValueError("Unknown rank")
+    return (8 / len(a)) * functional.linear(
+        functional.linear(value, a.to(value)), b.to(value)
+    )
+
+
+def predict(engine, params, batches, token=None, other=None, mode=f.BOTH):
+    from contextlib import ExitStack
+
+    import torch
+
+    captured, choices = [], []
+
+    def hook(j, pair, control):
+        def apply(module, args, out):
+            pos = tuple(batch[1][:2])
+            if token is None and j == 25:
+                captured.append(args[0][pos].detach().float())
+            branch = apply_pair(args[0], pair)
+            if j != 25 or control is None:
+                return out + branch
+            return f.apply_at(out, branch, apply_pair(args[0], control), pos, mode)
+
+        return apply
+
+    if other is not None and not all(
+        torch.equal(a, b)
+        for x, y in zip(params[:-1], other[:-1], strict=True)
+        for a, b in zip(x, y, strict=True)
+    ):
+        raise ValueError("Earlier factors differ")
+    with ExitStack() as stack:
+        for j, pair in zip(f.SITES, params, strict=True):
+            down = q.core.layers_of(engine)[j].mlp.down_proj
+            stack.enter_context(
+                down.register_forward_hook(hook(j, pair, other[-1] if other else None))
+            )
+        for batch in batches:
+            scores = q.forward(engine, batch)
+            if token is not None:
+                choices.extend(
+                    [i, v]
+                    for i, v in zip(
+                        scores.argmax(1).tolist(),
+                        w.odds(scores, token).tolist(),
+                        strict=True,
+                    )
+                )
+    return choices if token is not None else torch.cat(captured)
 
 
 def install(engine, book):
@@ -184,16 +266,16 @@ def prepare(gg, engine, parent, book, k, token, donor):
     target = signal(wide, donor[0][-1])
     narrow = load(gg, k, s.files(k)[0][1])
     with install(engine, book):
-        compact = m.collect(engine, narrow, ids)
+        compact = predict(engine, narrow, f.batches(engine, ids))
         cut, _, _, energy = m.remove(narrow[-1], compact[len(openings) :])
         pairs = candidates(cut, donor, columns(k), compact, target)
         norms = verify_vectors(pairs, donor, columns(k))
         files, reloaded = {}, {}
         batches = f.batches(engine, openings)
-        original = w.predict(engine, narrow, batches, token)
+        original = predict(engine, narrow, batches, token)
         for arm in ARMS:
             params = [*narrow[:-1], pairs[arm]]
-            expected = w.predict(engine, params, batches, token)
+            expected = predict(engine, params, batches, token)
             saved = q.fit.down_lora.export(
                 gg, adapter(k, arm), params, layers=f.SITES, alpha=8
             )
@@ -203,11 +285,11 @@ def prepare(gg, engine, parent, book, k, token, donor):
                 for a, b in zip(p, r, strict=True)
             ):
                 raise ValueError("Changed export")
-            f.replay(expected, w.predict(engine, saved, batches, token))
+            f.replay(expected, predict(engine, saved, batches, token))
             reloaded[arm] = saved[-1]
             files[arm] = checksum(adapter(k, arm))
         verify_vectors(reloaded, donor, columns(k))
-        f.replay(original, w.predict(engine, narrow, batches, token))
+        f.replay(original, predict(engine, narrow, batches, token))
     data = {
         "energy": energy,
         "norms": norms,
@@ -279,29 +361,29 @@ def run(k):
         data = {}
         with install(engine, book):
             for key, ids in held.items():
-                features = m.collect(engine, narrow, ids)
+                features = predict(engine, narrow, f.batches(engine, ids))
                 batches = f.batches(engine, ids)
-                before = w.predict(engine, narrow, batches, token)
-                empty = w.predict(engine, weights[EMPTY], batches, token)
+                before = predict(engine, narrow, batches, token)
+                empty = predict(engine, weights[EMPTY], batches, token)
                 panel = {}
                 for arm, params in weights.items():
                     after = (
                         empty
                         if arm == EMPTY
-                        else w.predict(engine, params, batches, token)
+                        else predict(engine, params, batches, token)
                     )
                     if arm == FIT:
                         for mode, expected in ((f.LAST, after), (f.PAST, empty)):
                             f.replay(
                                 expected,
-                                w.predict(
+                                predict(
                                     engine, weights[EMPTY], batches, token, params, mode
                                 ),
                             )
                     a, b, _, _, changes, _ = w.summary(before, after, token)
                     gap = signal(features, params[-1][0][-1]) - targets[key]
                     panel[arm] = [a, b, changes, float(gap.square().mean() / scale)]
-                f.replay(before, w.predict(engine, narrow, batches, token))
+                f.replay(before, predict(engine, narrow, batches, token))
                 data[key] = panel
                 print("Replayed", k, key, panel, flush=True)
     if q.m.base.fingerprint(engine.model) != original:

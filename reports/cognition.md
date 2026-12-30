@@ -45155,6 +45155,16 @@ The native engine independently took the highest scoring token for each prompt i
 | rotated | groups | 6 | 15 | 1 | 14 | 1 | 0 |
 | rotated | one | 62 | 75 | 42 | 33 | 29 | 5 |
 | rotated | three | 67 | 79 | 49 | 30 | 34 | 9 |
+| projected | count | 6 | 59 | 5 | 54 | 2 | 0 |
+| projected | equivalent | 15 | 54 | 8 | 46 | 4 | 5 |
+| projected | groups | 1 | 15 | 0 | 15 | 0 | 0 |
+| projected | one | 25 | 75 | 17 | 58 | 3 | 4 |
+| projected | three | 39 | 79 | 29 | 50 | 11 | 6 |
+| removed | count | 6 | 59 | 3 | 56 | 0 | 0 |
+| removed | equivalent | 13 | 54 | 7 | 47 | 0 | 2 |
+| removed | groups | 1 | 15 | 0 | 15 | 0 | 0 |
+| removed | one | 26 | 75 | 17 | 58 | 1 | 2 |
+| removed | three | 34 | 79 | 24 | 55 | 0 | 0 |
 
 Each file has 3,245,718,528 parameters. Each row covers one complete request order. Changes compare paths between orders.
 
@@ -45166,6 +45176,10 @@ Each file has 3,245,718,528 parameters. Each row covers one complete request ord
 | alternate | mixed | 0 | 1,523,447,040 | 3,585.38 | 205.10 | 144894 |
 | rotated | first | 0 | 1,523,447,040 | 3,585.38 | 205.41 | 151072 |
 | rotated | mixed | 0 | 1,523,447,040 | 3,585.38 | 206.27 | 151072 |
+| projected | first | 0 | 1,523,447,040 | 3,585.38 | 38.60 | 12157 |
+| projected | mixed | 0 | 1,523,447,040 | 3,585.38 | 52.78 | 12157 |
+| removed | first | 0 | 1,523,447,040 | 3,585.38 | 29.30 | 9935 |
+| removed | mixed | 0 | 1,523,447,040 | 3,585.38 | 30.54 | 9935 |
 
 **Independent generation on deductions.** The original deductions exclude fitting questions from accuracy. Six counts complete six-question groups and pairs counts complete negation pairs. Costs include all 96 fitting prompts as well. Gains and losses refer to teacher successes relative to unmodified Self. Alternate is the earlier controller intervention. The edited files choose their own openings. Any disagreement in a generated path between request orders voids that answer.
 
@@ -45341,6 +45355,8 @@ These retrospective comparisons use the same 224 questions. The top table gives 
 | self | 61 | 42 | 2 | 0 | 3,585.38 | 38.69 | 10713 |
 | dual | 95 | 70 | 207 | 0 | 3,585.38 | 204.71 | 165524 |
 | rotated | 129 | 91 | 165 | 0 | 3,585.38 | 205.41 | 151072 |
+| projected | 64 | 46 | 3 | 0 | 3,585.38 | 38.60 | 12157 |
+| removed | 60 | 41 | 1 | 0 | 3,585.38 | 29.30 | 9935 |
 | alternate | 130 | 91 | 153 | 0 | 3,585.38 | 203.79 | 144894 |
 | common | 142 | 98 | 148 | 0 | 3,585.38 | 204.81 | 154230 |
 
@@ -45358,6 +45374,16 @@ The rotated file is compared with each baseline. All answers includes every prom
 | dual | count | 59 | 5 | 20 | 18 | 3 | +25.4 | +12.1 to +39.3 |
 | dual | equivalent | 54 | 3 | 20 | 19 | 2 | +31.5 | +18.0 to +44.6 |
 | dual | groups | 15 | 0 | 1 | 1 | 0 | +6.7 | +0.0 to +20.0 |
+| projected | all answers | 224 | 64 | 129 | 86 | 21 | +29.0 | +20.5 to +37.5 |
+| projected | answers | 154 | 46 | 91 | 58 | 13 | +29.2 | +19.3 to +39.6 |
+| projected | count | 59 | 5 | 20 | 18 | 3 | +25.4 | +11.7 to +39.7 |
+| projected | equivalent | 54 | 8 | 20 | 16 | 4 | +22.2 | +8.9 to +36.4 |
+| projected | groups | 15 | 0 | 1 | 1 | 0 | +6.7 | +0.0 to +20.0 |
+| removed | all answers | 224 | 60 | 129 | 89 | 20 | +30.8 | +21.9 to +39.3 |
+| removed | answers | 154 | 41 | 91 | 63 | 13 | +32.5 | +22.2 to +42.9 |
+| removed | count | 59 | 3 | 20 | 18 | 1 | +28.8 | +16.4 to +42.3 |
+| removed | equivalent | 54 | 7 | 20 | 17 | 4 | +24.1 | +10.5 to +38.8 |
+| removed | groups | 15 | 0 | 1 | 1 | 0 | +6.7 | +0.0 to +20.0 |
 | alternate | all answers | 224 | 130 | 129 | 12 | 13 | -0.4 | -4.5 to +3.6 |
 | alternate | answers | 154 | 91 | 91 | 8 | 8 | +0.0 | -4.5 to +4.5 |
 | alternate | count | 59 | 19 | 20 | 4 | 3 | +1.7 | -6.3 to +9.8 |
@@ -45412,6 +45438,12 @@ The next table uses the answer key to measure what was reachable. Both, common o
 | count | 59 | 10 | 16 | 9 | 35 | 39 | 20 |
 | equivalent | 54 | 11 | 13 | 7 | 31 | 37 | 17 |
 | groups | 15 | 0 | 4 | 0 | 4 | 7 | 8 |
+
+### Does the answer follow the new question or the previous calculation?
+
+This [calculation replay](ACTIVATIONS.md#can-the-model-revise-a-decision-after-it-finishes-calculating) changes the prompt while fixing the earlier work tokens. All cached activations are rebuilt. Common uses Self with one forced opening. The other files choose their own openings. This intervention gives no credit toward autonomous performance.
+
+The replay measurements are pending.
 
 ### Does the rotated direction transfer to five clues?
 
@@ -45481,11 +45513,59 @@ Students use 24 tokens per action on the two archived catalogs. A changed sequen
 | removed | 768 | search pairs | 52 | 93 | 50 | 43 | 1 | 0 |
 | removed | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 |
 
+The donor is edited Self. Donor only counts teacher successes it retained and Dual missed. Recovered counts how many of those the edited parent also retains. Gains and losses use Dual as the reference. Shuffling must preserve question paths and game actions. A disagreement excludes the whole pair or game.
+
+| File | Task | Solved | Teacher | Kept | Missing | Gained | Lost | Donor only | Recovered |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| rotated | balance | 15 | 16 | 15 | 1 | 0 | 0 | 0 | 0 |
+| rotated | order | 14 | 16 | 14 | 2 | 3 | 2 | 0 | 0 |
+| rotated | grid | 16 | 16 | 16 | 0 | 1 | 0 | 0 | 0 |
+| rotated | evidence | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| rotated | logic | 0 | 15 | 0 | 15 | 0 | 1 | 7 | 0 |
+| rotated | riddle | 3 | 14 | 3 | 11 | 1 | 2 | 0 | 0 |
+| rotated | rule | 5 | 3 | 2 | 1 | 0 | 0 | 0 | 0 |
+| rotated | unaided | 53 | 80 | 50 | 30 | 5 | 5 | 7 | 0 |
+| rotated | games | 14 | 24 | 14 | 10 | 3 | 6 | 0 | 0 |
+
+| File | Order | Changed pairs | Changed games | Bytes | Buffers MiB | Seconds | Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|
+| rotated | first | 0 | 0 | 1,523,447,040 | 3,585.38 | 260.63 | 185899 |
+| rotated | mixed | 0 | 0 | 1,523,447,040 | 3,585.38 | 271.39 | 185899 |
+
 ### Can the learned direction survive a cut of 2,560 channels per layer?
 
 The [transfer protocol](ACTIVATIONS.md#can-the-same-direction-work-after-physical-narrowing) compares two 2.63B files with their own starting points. Slice copies the input weights on surviving channels. Paired fits the remaining response from matched histories. Shifted changes the correspondence within each role and matches the length of the correction. Empty silences the weakest direction. Every active version copies the same output vector from the wider edit.
 
-The compact exports are pending.
+The energy share refers to the removed direction on the 672 protected histories. The correction lengths are measured after storing the factors in half precision. The size includes the adapter.
+
+| File | Share removed | Paired length | Shifted length | Parameters | Weight bytes |
+|---|---:|---:|---:|---:|---:|
+| local | 0.04297% | 0.178988 | 0.178988 | 2,632,173,568 | 1,259,613,440 |
+
+Error is the mean squared difference from the wide direction's scalar response on the same histories, divided by its mean square on the 96 calibration openings. The first three counts use the reconstructed compact model. The final four use the native exported files. Before and after count the selected token. Changes count any different next choice. Lost counts previously selected openings lost in the native decoder.
+
+| File | Histories | Method | Cases | Error | Before | After | Changes | Native before | Native after | Native changes | Native lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| local | deductions | paired | 128 | 0.000115311 | 0 | 128 | 128 | – | – | – | – |
+| local | deductions | slice | 128 | 0.0631743 | 0 | 128 | 128 | – | – | – | – |
+| local | deductions | shifted | 128 | 0.00510305 | 0 | 128 | 128 | – | – | – | – |
+| local | deductions | empty | 128 | 1.01316 | 0 | 0 | 0 | – | – | – | – |
+| local | rules | paired | 224 | 0.000716922 | 0 | 224 | 224 | – | – | – | – |
+| local | rules | slice | 224 | 0.0653647 | 0 | 224 | 224 | – | – | – | – |
+| local | rules | shifted | 224 | 0.00838426 | 0 | 224 | 224 | – | – | – | – |
+| local | rules | empty | 224 | 1.03182 | 0 | 0 | 0 | – | – | – | – |
+| local | middle | paired | 64 | 0.00328278 | 0 | 0 | 0 | – | – | – | – |
+| local | middle | slice | 64 | 0.00817558 | 0 | 0 | 0 | – | – | – | – |
+| local | middle | shifted | 64 | 0.00794166 | 0 | 0 | 1 | – | – | – | – |
+| local | middle | empty | 64 | 0.00364895 | 0 | 0 | 0 | – | – | – | – |
+| local | end | paired | 64 | 0.000347992 | 0 | 0 | 0 | – | – | – | – |
+| local | end | slice | 64 | 0.00547737 | 0 | 0 | 0 | – | – | – | – |
+| local | end | shifted | 64 | 0.000509608 | 0 | 0 | 0 | – | – | – | – |
+| local | end | empty | 64 | 0.00270428 | 0 | 0 | 0 | – | – | – | – |
+| local | tools | paired | 64 | 0.000424039 | 0 | 0 | 0 | – | – | – | – |
+| local | tools | slice | 64 | 0.00366238 | 0 | 0 | 0 | – | – | – | – |
+| local | tools | shifted | 64 | 0.00116373 | 0 | 0 | 0 | – | – | – | – |
+| local | tools | empty | 64 | 0.00105531 | 0 | 0 | 0 | – | – | – | – |
 
 ### Can we choose compact attention weights from their effect on the final prediction?
 

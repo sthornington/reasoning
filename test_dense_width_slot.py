@@ -7,6 +7,32 @@ e, t = r.e, r.t
 
 
 class WidthSlot(unittest.TestCase):
+    def test_original_mixed_ranks_use_alpha_over_rank(self):
+        import torch
+
+        rng = torch.Generator().manual_seed(2026)
+
+        def raw(n):
+            return (
+                torch.randn(n, 23, generator=rng).half(),
+                torch.randn(11, n, generator=rng).half(),
+            )
+
+        pairs = [raw(n) for n in (4, 8, 4)]
+        prior = deepcopy(pairs)
+        features = torch.randn(7, 23, generator=rng)
+        for a, b in pairs:
+            for dtype in (torch.float32, torch.bfloat16, torch.float16):
+                x = features.to(dtype)
+                desired = (x @ a.to(dtype).T) @ b.to(dtype).T * (8 / len(a))
+                torch.testing.assert_close(
+                    e.apply_pair(x, (a, b)), desired, rtol=0, atol=0
+                )
+        for old, current in zip(prior, pairs, strict=True):
+            self.assertTrue(
+                all(torch.equal(x, y) for x, y in zip(old, current, strict=True))
+            )
+
     def test_correction_recovers_missing_coordinate(self):
         import torch
 

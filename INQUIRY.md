@@ -8,7 +8,9 @@ We [sorted the adapter](#did-sorting-the-weights-let-us-reuse-a-direction) by ac
 
 On the [broader test](#where-did-the-seven-new-pairs-come-from) the edit added seven logic pairs missed by both students and kept all nine unaided teacher successes of the starting file. It recovered none of the 41 lost from the stronger student. The edit preserved all [240 catalog action sequences](#did-the-weight-edit-change-the-students-searches) including the errors.
 
-We [copied the learned vectors into the stronger student](#could-the-exact-same-weights-change-duals-opening) without any further training. Its use of the intended opening rose from 10 to 352 of 352 prompts. It gained three offline searches, but [the control gained exactly the same three](#did-the-transferred-direction-improve-search). The next test measures complete answers and games.
+**The transfer to the stronger student failed its main test.** We [copied the learned vectors into Dual](#could-the-exact-same-weights-change-duals-opening) without further training. The intended opening rose from 10 to 352 of 352 on two logic sets. On a separate broader set the same edit [recovered none of seven missing logic pairs](#did-dual-gain-the-seven-missing-logic-pairs). It gained three offline searches, but [the control gained exactly the same three](#did-the-transferred-direction-improve-search).
+
+On the 2.63B Local student, [matching the wider model's activations](#could-we-transfer-the-response-after-a-physical-cut) cut the squared error in a single internal response by a factor of 91 on the four-clue problems. Simply copying the surviving weights gave the same opening choices. Full answers are a separate test.
 
 **The most common opening failed to repair either [physically smaller student](#what-survived-in-the-two-narrower-files).** Each 2.63B file saved 17.3% of the weight bytes. One recovered six of 48 lost reasoning pairs and the other recovered two of 41. That is too little to justify scaling up this approach.
 
@@ -10942,7 +10944,7 @@ Silencing the weakest direction also reproduced every recorded action. The contr
 
 The [224 question paths and 24 game records](reports/cognition.md#did-the-rotated-direction-preserve-complete-actions-and-games) repeated after shuffling. Each order used 53,739 tokens for the edit, 34,263 for Self and 189,024 for Dual. First-order times were 109, 93 and 267 seconds respectively. These cases have been used before. The supplied evidence pairs here involve a different task and controller from the two search catalogs above.
 
-The seven successes complement Dual's one logic success. We registered a [direct transfer to Dual](reports/cognition.md#does-the-frozen-direction-also-work-in-dual). It copies the two learned vectors into Dual's least active slot without additional training or a scale change. We will count which of the seven it recovers and which of Dual's earlier successes it loses. The current result does not show that the two behaviors can coexist in one file.
+The seven successes complement Dual's one logic success. We registered a [direct transfer to Dual](reports/cognition.md#does-the-frozen-direction-also-work-in-dual). It copies the two learned vectors into Dual's least active slot without additional training or a scale change. The [complete test](#did-dual-gain-the-seven-missing-logic-pairs) then counted which of the seven it recovered and which earlier successes it lost.
 
 ### Could the exact same weights change Dual's opening?
 
@@ -10972,6 +10974,40 @@ This repeats the opening effect after changing the rest of the adapter. Both stu
 
 The projected file changed three additional action sequences without changing which tasks it solved. It had chosen the targeted opening on none of the 352 logic prompts. The removal control recovered a different search. Reopening Dual reproduced every action sequence. This evidence does not attribute the search gain to the learned opening direction. Even the highest counts leave 65 searches and 43 complete search pairs missing from the deliberating teacher's successes.
 
+### Did Dual gain the seven missing logic pairs?
+
+**No. The copied direction failed the prediction.** None of the seven teacher pairs that edited Self alone had solved transferred to Dual. Dual also lost the one logic pair it had previously solved. These are broader prompts than the 352 used to measure the target opening.
+
+| Teacher successes | Dual | Edited Dual | Gained | Lost |
+|---|---:|---:|---:|---:|
+| Unaided pairs /80 | 50 | 50 | 5 | 5 |
+| Logic within unaided /15 | 1 | 0 | 0 | 1 |
+| Other unaided /65 | 49 | 50 | 5 | 4 |
+| Supplied evidence /16 | 16 | 16 | 0 | 0 |
+| Games /24 | 17 | 14 | 3 | 6 |
+
+The [full comparison](reports/cognition.md#does-the-frozen-direction-also-work-in-dual) repeated every recorded answer path and game action after shuffling. The edit gained three ordering pairs, one grid pair and one riddle pair. It lost two ordering pairs, two riddle pairs and one logic pair. It used 185,899 generated tokens per order, down from 189,024. First-order time was 261 seconds versus 267 seconds for Dual. Both files have the same 1,523,447,040 weight bytes and 3,585.38 MiB of reported buffers.
+
+The edit preserved the total on unaided reasoning, yet lost five individual teacher successes. It also left ten games missing. The other two edited controls still need to run on this panel.
+
+### Could we transfer the response after a physical cut?
+
+**Yes, for the specific response we measured.** The Local student has 5,888 feed-forward channels per layer in place of 8,448. Its 2,632,173,568 parameters occupy 1,259,613,440 weight bytes. The earlier cut saved 17.3% of the wider deployment's weight bytes. The four new variants fit inside the same smaller file budget.
+
+We used the same output vector and changed how the remaining channels activate it. Slice copies the surviving input weights. Paired fits a correction on 768 matched histories. Shifted scrambles which example needs which correction within each kind of history, with the same correction length. Empty leaves the weakest term silent. The [response measurements](reports/cognition.md#can-the-learned-direction-survive-a-cut-of-2560-channels-per-layer) use separate histories, normalized by the mean squared response on the 96 calibration openings.
+
+| Error in the reconstructed model | Slice | Paired | Shifted |
+|---|---:|---:|---:|
+| Deductions | 0.063174 | 0.000115 | 0.005103 |
+| Four-clue rules | 0.065365 | 0.000717 | 0.008384 |
+| Mid-calculation | 0.008176 | 0.003283 | 0.007942 |
+| End of calculation | 0.005477 | 0.000348 | 0.000510 |
+| Tool histories | 0.003662 | 0.000424 | 0.001164 |
+
+The paired correction had the smallest error in each comparison with the two active controls. All three active files chose the intended opening on 352 of 352 prompts. Empty chose it on none. Paired and Slice preserved every one of the 192 other next choices. Shifted changed one. Applying the paired term only at the last position reproduced the complete edit's next choice and target log odds. Restricting it to preceding positions reproduced removal.
+
+The first attempt stopped on a rank check before generating results. The compact models have rank eight at block 20 and rank four at the other adapter sites. We corrected the loader, checked both files' stored factors and verified the scale at all 16 sites in three numerical precisions. These measurements use the corrected reconstruction. Complete reasoning and tool retention still need to be evaluated in the exported models.
+
 ### How often did the teacher finish the new rule problems?
 
 The 120B teacher answered **154 of 224** new questions correctly. It ran out of tokens on 65 and finished five more without returning one of the allowed names. Every time it returned an allowed name, that name was correct. A missing answer still counts as a failure.
@@ -10988,6 +11024,8 @@ The teacher generated 158,188 tokens in 1,384 seconds. Both students and teacher
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Self | 61 | 42 | 3 | 9 | 0 | 10,713 | 38.69 |
 | Dual | 95 | 70 | 5 | 3 | 0 | 165,524 | 204.71 |
+| Self with the weakest direction removed | 60 | 41 | 3 | 7 | 0 | 9,935 | 29.30 |
+| Self with the projected direction | 64 | 46 | 5 | 8 | 0 | 12,157 | 38.60 |
 | Self with the rotated direction | 129 | 91 | 20 | 20 | 1 | 151,072 | 205.41 |
 
 Compared with Self, the edited file gained 63 teacher successes and lost 14. It used 14.1 times as many tokens. The controller had to end work on 165 prompts, up from two. Compared with Dual, the edit gained 49 teacher successes and lost 28. It used 8.7% fewer tokens at nearly identical elapsed time. First-order times cover the entire batch. A model can spend more tokens on a few requests that determine batch duration.
@@ -10995,6 +11033,8 @@ Compared with Self, the edited file gained 63 teacher successes and lost 14. It 
 The [paired comparison](reports/cognition.md#how-reliable-is-the-change-across-rule-groups) estimates a gain of 15.2 percentage points over Dual on all answers. Resampling whole groups gave a 95% interval from 6.7 to 23.7 points. Rotation also reduced the gap between the two requested counts, with 62 correct answers asking for one and 67 asking for three. The questions were withheld from fitting, but earlier measurements informed the choice of experiment. The teacher's 65 unfinished replies and the students' reserved answer time complicate the comparison.
 
 The edited model solved six complete groups. Only one overlapped with the teacher's 15. It also lost one changing-rule pair and five equivalent pairs previously shared by Self and the teacher. That fails the requirement to preserve every success.
+
+The rotation beat the control restricted to the previous output space by 29.0 percentage points on all answers, with a paired 95% interval of +20.5 to +37.5 points. It gained 58 teacher successes and lost 13 relative to that control. Both controls usually ended work early. The direction of the edit matters for this behavior. The next comparison checks how far a decoding change can reproduce it.
 
 ### How much could a one-token override explain?
 
@@ -11027,7 +11067,7 @@ We used a [retrospective comparison](reports/cognition.md#how-much-reasoning-cou
 
 The retry rule gained ten teacher successes and lost four. It required 148 extra attempts and 62% more tokens. The difference on all answers was +2.7 percentage points with a 95% interval from −1.3 to +6.7. The token costs sum the recorded attempts. We have not measured the latency of a combined controller.
 
-Even selecting by the answer key separately for every question would leave eight complete teacher groups out of reach. If all four members have to use the same opening, only four of 15 groups are reachable. Improving how the calculation proceeds after the first token is a priority.
+Even selecting by the answer key separately for every question would leave eight complete teacher groups out of reach. If all four members have to use the same opening, only four of 15 groups are reachable. The [calculation replay](reports/cognition.md#does-the-answer-follow-the-new-question-or-the-previous-calculation) tests whether the final answer follows a changed instruction when the earlier work is held fixed.
 
 ### Can the two students follow a change of rule?
 

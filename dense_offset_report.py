@@ -24,6 +24,7 @@ import dense_opening_choice as choice
 import dense_opening_length as length_control
 import dense_opening_report as opening
 import dense_opening_rule as opening_rule
+import dense_opening_scope as opening_scope
 import dense_opening_small as smaller_start
 import dense_parallel_report as parallel
 import dense_parent_slot_report as parent_slot
@@ -47,6 +48,7 @@ import dense_turn_pairs as turn_pairs
 import dense_turn_report as turn
 import dense_value_report as value
 import dense_width_slot_report as width_slot
+import dense_work_replay as work_replay
 from followups import row
 from width_study import read
 
@@ -674,8 +676,10 @@ def report(teachers):
         *turn_broad.report(teachers),
         *turn_pairs.report(),
         *choice.report(),
+        *work_replay.report(),
         *five.report(),
         *parent_slot.report(teachers),
+        *opening_scope.report(),
         *width_slot.report(teachers),
         *factor.report(),
     ]

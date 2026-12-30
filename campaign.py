@@ -521,6 +521,7 @@ def sequence_jobs():
                             import dense_opening_broad
                             import dense_opening_length
                             import dense_opening_rule
+                            import dense_opening_scope
                             import dense_opening_small
                             import dense_opening_trial
                             import dense_option_replay
@@ -618,6 +619,7 @@ def sequence_jobs():
                             import dense_verdict
                             import dense_whole
                             import dense_width_slot_trial
+                            import dense_work_replay
                             import season_trial
 
                             yield Work("intact-codes-inputs", dense_repack.FIT, ("./torch-run", "dense_repack.py", "prepare"), (dense_repack.SOURCE,))
@@ -944,8 +946,12 @@ def sequence_jobs():
                                     # Freeze the compact correction and check its first
                                     # choices before running the longer answer controls.
                                     width_slots = list(dense_width_slot_trial.jobs())
-                                    yield from width_slots[:2]
+                                    yield width_slots[0]
+                                    yield dense_opening_scope.job()
+                                    yield width_slots[1]
                                     yield from (w for w in turns[1:4] if w not in rotated)
+                                    work_replay = list(dense_work_replay.jobs())
+                                    yield from work_replay[:2]
                                     yield dense_rule_deadline.job()
                                     yield from width_slots[4:6]
                                     yield width_slots[8]
@@ -953,6 +959,7 @@ def sequence_jobs():
                                     yield from dense_opening_length.jobs()
                                     yield from confirmation[1:]
                                     yield from width_slots[6:8]
+                                    yield from work_replay[2:]
                                     yield from width_slots[11:20]
                                     yield from parent_slots[7:]
                                     yield from width_slots[2:4]
