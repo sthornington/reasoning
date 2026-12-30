@@ -3,6 +3,8 @@
 from statistics import mean
 
 import dense_contrast_trial as t
+import dense_shared_audit as audit
+from dense_route_audit import stages
 from followups import row
 from width_study import read
 
@@ -106,12 +108,15 @@ def deployment(mode, teachers, study=t.contrast):
         ("search", "reading") if tools else ("unaided", *h.UNAIDED, "evidence", "games")
     )
     starts = {}
+    actions = {}
     for k, arm, dest in available(mode, study):
         if k not in starts:
             starts[k] = u.checked(u.key(k, f.LIVE), mode, inputs=panel)
         name = study.key(k, arm)
         out = study.checked(name, mode, inputs=panel)
         outcomes[k, arm] = len(out[skills[0]])
+        if tools and study.shared:
+            actions[k, arm] = stages(dest, out)
         for skill in skills:
             ids = out[skill]
             start = starts[k][skill]
@@ -171,6 +176,7 @@ def deployment(mode, teachers, study=t.contrast):
                     "",
                 ]
             )
+            lines.extend(audit.report(actions, f.LAYOUTS, study.ORDER))
             return lines
         result = "passed" if wins(outcomes) else "failed"
         lines.extend(

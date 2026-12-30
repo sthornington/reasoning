@@ -10103,6 +10103,12 @@ On the 224 reasoning prompts the protected edit increased final error on paired 
 
 The Local cut chose the wrong tool first 92 times. The Conditional cut chose the wrong tool first 27 times and tried to answer immediately 52 times. The control trained to damp earlier output completed 18 and 30 searches. The prompt-wide reconstruction did not beat it on either layout.
 
+### How much of the reasoning loss happens before pruning?
+
+**The search adapter cost the wider student 48 of its 55 correct unaided pairs.** The [matched comparison](reports/cognition.md#what-did-keeping-the-search-adapter-active-cost) held the wider base, controller, runtime, prompts and budget fixed. Enabling the adapter gained no new unaided pairs. On 16 supplied-evidence pairs the score fell from 13 to zero. On 24 games the adapted model gained one win and lost eight.
+
+The 120B teacher solved 80 of 96 unaided pairs, all 16 evidence pairs and all 24 games. Every model had up to 768 tokens per turn. The tool scores below use an active adapter. Combining the unadapted reasoning score with the adapted tool score would overstate what one configuration achieved. The [follow-up](ACTIVATIONS.md#does-the-active-search-adapter-account-for-the-reasoning-loss) reopens the original and separates the layer 20 correction from the existing search adapter.
+
 ### How many complete searches did the compact repairs restore?
 
 **On the first cut, the best of three repairs raised completed searches from 11 to 41 out of 192.** The [1.273 GB files](reports/cognition.md#did-the-compact-inputs-help-preserve-paired-differences) all include the same space for 28 repair directions. The wider 1.523 GB student completed 136 searches with the same action budget. The 120B teacher completed 188 with a larger budget.
@@ -10113,7 +10119,7 @@ The ordering repeated on the second cut. Levels reached 31 of 192 searches, up f
 
 ### Can the smaller file reuse the original search adapter?
 
-The [rank-four comparison](reports/cognition.md#did-the-four-search-directions-survive-pruning) removes unused repair slots and leaves the search projection active at 16 layers. The resulting file and adapter together occupy 1,259,541,760 bytes. Recalibrating the four input rows on the compact model’s own activations lowered paired error from 0.948 to 0.761 and from 0.917 to 0.746. Error on the 64 tool histories fell from 0.145 to 0.0075 and from 0.165 to 0.0072. These measurements hold the activations at each layer fixed. We are testing how the smaller deployment handles complete searches.
+The [rank-four comparison](reports/cognition.md#did-the-four-search-directions-survive-pruning) removes unused repair slots and leaves the search projection active at 16 layers. The resulting file and adapter together occupy 1,259,541,760 bytes. Recalibrating the four input rows on the compact model’s own activations lowered paired error from 0.948 to 0.761 and from 0.917 to 0.746. Error on the 64 tool histories fell from 0.145 to 0.0075 and from 0.165 to 0.0072. These measurements hold the activations at each layer fixed. In the [independent search comparison](reports/cognition.md#did-recalibration-restore-independent-tool-use), this raised search counts from 12 to 16 and from seven to 33. Readings moved from 20 to 13 and from four to six.
 
 **The correction helps the first decision in both cuts, but most of the gap remains.** The wider student chose the correct first token on 55 of 64 histories. After pruning, the two files scored 26 and 24. Recalibration brought them to 32 and 31. Each still missed 31 decisions the wider student got right. New successes partly offset those losses.
 
@@ -10141,6 +10147,23 @@ Each direction came from the two labeled examples themselves. The result tells u
 | Conditional | Riddle /12 | 9 | 9 | 9 | 9 | 12 |
 
 The tool improvement included 33 gains and six losses on Local, 25 gains and one loss on Conditional. Neither cut gained a logic or riddle answer. Each intervention requires the wider student at runtime. We exported independent repairs that try to predict those four values from surviving inputs. They add 71,680 bytes per file. Complete searches and reasoning remain the deciding tests.
+
+### How did the four directions perform without a donor?
+
+**The saved edit improved completed searches and readings in both layouts.** After learning four directions from training interventions, we fitted four input rows to estimate the missing coordinates at layer 20. The [reloaded files](reports/cognition.md#did-the-shared-subspace-recover-complete-searches) need no other model. All edited files have 2,632,173,568 parameters in 1,259,613,440 bytes.
+
+| Cut | Starting searches | Shared | Largest errors | Reverse | Output words | Starting readings | Shared readings |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Local | 16 | 41 | 36 | 7 | 15 | 13 | 21 |
+| Conditional | 33 | 68 | 37 | 19 | 33 | 6 | 20 |
+
+The shared edit recovered 33 searches and lost eight on Local. On Conditional it recovered 44 and lost nine. The wider student solved 136 searches and 41 readings. The best compact edit missed 75 of those searches and supplied seven new successes. Reopening the starting file reproduced all actions in each layout.
+
+**Most recovered searches already had a correct opening.** We checked the first action against both the required tool and its argument. On Local, correct openings rose from 66 to 100. Of the 33 recovered searches, 12 had previously opened incorrectly and 21 had already opened correctly. On Conditional, correct openings rose from 118 to 155. Of the 44 recoveries, 15 had previously opened incorrectly and 29 had already opened correctly.
+
+The two catalogs also differ. On Local the shared edit beat the largest-error correction by 23 to 12 on the first catalog and trailed by 18 to 24 on the second. On Conditional it led 24 to 13 and 44 to 24. A pooled advantage does not imply a win on every catalog.
+
+The 120B teacher solved 188 of 192 searches and all 48 readings using up to 768 tokens per action. The students had 24 tokens per action. The [separate-year comparison](ACTIVATIONS.md#can-the-four-direction-repair-repeat-across-records-and-wording) gives all models 24. Generalization across catalogs and retention of unaided reasoning remain open.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

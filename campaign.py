@@ -501,9 +501,11 @@ def sequence_jobs():
                             import dense_recover_pack
                             import dense_recover_trial
                             import dense_repack
+                            import dense_repair_year
                             import dense_reply_audit
                             import dense_resident_capture
                             import dense_resident_trial
+                            import dense_rollback
                             import dense_route_fit
                             import dense_route_native
                             import dense_route_trial
@@ -655,11 +657,20 @@ def sequence_jobs():
                             yield dense_shared.job()
                             shared_searches = tuple(dense_contrast_trial.transfer.jobs("tools"))
                             yield shared_searches[0]
+                            second_cut = len(dense_contrast_trial.transfer.ORDER)
+                            yield shared_searches[second_cut]
                             yield from recalibrated[first_layout:]
-                            yield from shared_searches[1:]
+                            for pair in zip(shared_searches[1:second_cut], shared_searches[second_cut+1:], strict=True):
+                                yield from pair
                             reasoning = tuple(dense_recover_trial.jobs("reason"))
                             yield reasoning[0]
+                            year_trials = tuple(trial for trial in first_trials if trial.command[-1] == "year")
+                            parent_end = dense_trial.ORDER.index(dense_repair_year.PARENT) + 1
+                            yield from year_trials[:parent_end]
+                            yield dense_rollback.job()
+                            yield from dense_repair_year.jobs(shared=True)
                             yield from dense_contrast_trial.jobs("tools")
+                            yield from dense_repair_year.jobs()
                             yield from dense_additive_transfer.jobs()
                             yield from reasoning[1:]
                             yield from dense_position_trial.jobs("reason")
@@ -678,7 +689,7 @@ def sequence_jobs():
                             yield from dense_count_tools.jobs("reserve")
                             yield from dense_flow.trials(("tools", "reserve"))
                             yield from dense_output_trial.jobs("reserve")
-                            yield from (trial for trial in first_trials if trial.command[-1] == "year")
+                            yield from year_trials[parent_end:]
                             yield from dense_blind.jobs(long=True)
                             yield from dense_flow.trials(("year", "direct", "resident"))
                             yield from dense_stage.later()

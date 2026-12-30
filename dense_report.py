@@ -35,10 +35,12 @@ import dense_position_report as positions
 import dense_predict_report as predict
 import dense_preference_report as preference
 import dense_recover_report as recover
+import dense_repair_year as repair_year
 import dense_reply_report as reply_audit
 import dense_resident_report as resident
 import dense_retention as retention
 import dense_retry_report as extended
+import dense_rollback as rollback
 import dense_route_audit as route_audit
 import dense_route_report as routing
 import dense_shared_report as shared
@@ -459,4 +461,6 @@ def report():
         *route_audit.report(teacher),
         *contrast.report(teacher),
         *shared.report(teacher),
+        *repair_year.report(),
+        *rollback.report(),
     ]

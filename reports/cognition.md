@@ -34859,6 +34859,22 @@ We count one outcome per task at the first failure. Decoy means answering immedi
 | teacher | search | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 64 | 16 |
 | teacher | reading | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 64 | 16 |
 
+### Do the corrections transfer to a different year and wording?
+
+Each model sees the same records in the second year and has 24 tokens per action. The students use the same tool adapter. Both requires success with each wording. The panel contains 120 searches, 24 readings and 60 pairs of searches with opposite questions. Gains and losses compare with the organized source under both wordings. Missed counts teacher successes absent from each file. Seconds and MiB cover the entire run for that file.
+
+| File | Task | Familiar | Reworded | Both | Gained | Lost | Teacher | Missed | Seconds | MiB |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| organized | Search | 93 | 92 | 89 | 0 | 0 | 45 | 9 | 26.5 | 3,691.20 |
+| organized | Read | 24 | 23 | 23 | 0 | 0 | 18 | 0 | 26.5 | 3,691.20 |
+| organized | Paired search | 45 | 43 | 41 | 0 | 0 | 14 | 2 | 26.5 | 3,691.20 |
+| uniform | Search | 91 | 85 | 80 | 4 | 13 | 45 | 12 | 25.2 | 3,370.27 |
+| uniform | Read | 24 | 24 | 24 | 1 | 0 | 18 | 0 | 25.2 | 3,370.27 |
+| uniform | Paired search | 43 | 37 | 36 | 2 | 7 | 14 | 3 | 25.2 | 3,370.27 |
+| restored-ffn | Search | 95 | 85 | 84 | 4 | 9 | 45 | 9 | 25.9 | 3,370.27 |
+| restored-ffn | Read | 24 | 24 | 24 | 1 | 0 | 18 | 0 | 25.9 | 3,370.27 |
+| restored-ffn | Paired search | 47 | 38 | 38 | 3 | 6 | 14 | 3 | 25.9 | 3,370.27 |
+
 ### Can the organized student retain its unaided reasoning after compression?
 
 This development panel uses different problems from the earlier 1.38 GB screen. Every model receives up to 768 tokens per response. The teacher ends its own work. Students may use 741 tokens before a three-token transition and a 24-token answer allowance. Prior reserve is the archived baseline from the same organized file. Unaided counts the six reasoning families and excludes supplied evidence. Games require two legal tests and a correct final mapping. Seconds cover generation and MiB totals reported buffers.
@@ -38508,6 +38524,12 @@ The wider student completed 136 searches and 41 readings. The 120B teacher compl
 | local/live | 16 | 2 | 122 | 172 | 0 | 13 | 2 | 30 | 35 | 0 |
 | local/reverse | 5 | 0 | 131 | 183 | 0 | 27 | 3 | 17 | 21 | 0 |
 | local/restore | 12 | 1 | 125 | 176 | 0 | 20 | 3 | 24 | 28 | 0 |
+| conditional/restricted | 7 | 1 | 130 | 181 | 0 | 4 | 1 | 38 | 44 | 0 |
+| conditional/off | 0 | 0 | 136 | 188 | 0 | 1 | 1 | 41 | 47 | 0 |
+| conditional/wide | 29 | 3 | 110 | 160 | 1 | 8 | 0 | 33 | 40 | 0 |
+| conditional/live | 33 | 5 | 108 | 156 | 1 | 6 | 0 | 35 | 42 | 0 |
+| conditional/reverse | 0 | 0 | 136 | 188 | 0 | 2 | 2 | 41 | 46 | 0 |
+| conditional/restore | 7 | 1 | 130 | 181 | 0 | 4 | 1 | 38 | 44 | 0 |
 
 Buffers are allocations. Seconds sum generation calls over both local catalogs once.
 
@@ -38519,6 +38541,14 @@ Buffers are allocations. Seconds sum generation calls over both local catalogs o
 | local/live | 3,108.50 | 16.93 |
 | local/reverse | 3,108.50 | 15.28 |
 | local/restore | 3,108.50 | 17.78 |
+| conditional/restricted | 3,108.50 | 21.54 |
+| conditional/off | 3,108.50 | 19.98 |
+| conditional/wide | 3,108.50 | 15.69 |
+| conditional/live | 3,108.50 | 16.16 |
+| conditional/reverse | 3,108.50 | 22.38 |
+| conditional/restore | 3,108.50 | 21.28 |
+
+The joint screen on paired coordinate errors and independent searches passed. Reopening both restricted adapters reproduced every recorded action.
 
 ### At which action did the compact model lose the search?
 
@@ -38558,6 +38588,11 @@ All 192 searches are included below. Rows ending in donor disable the block 2 re
 | rank4/local/wide | 80 | 20 | 21 | 28 | 15 | 0 | 1 | 4 | 11 | 12 |
 | rank4/local/live | 61 | 25 | 13 | 27 | 29 | 0 | 0 | 4 | 17 | 16 |
 | rank4/local/reverse | 79 | 27 | 71 | 3 | 0 | 1 | 0 | 0 | 6 | 5 |
+| rank4/conditional/restricted | 76 | 15 | 14 | 9 | 18 | 47 | 0 | 0 | 6 | 7 |
+| rank4/conditional/off | 61 | 6 | 4 | 98 | 0 | 2 | 21 | 0 | 0 | 0 |
+| rank4/conditional/wide | 48 | 2 | 18 | 22 | 33 | 9 | 1 | 3 | 27 | 29 |
+| rank4/conditional/live | 39 | 2 | 12 | 21 | 41 | 10 | 1 | 3 | 30 | 33 |
+| rank4/conditional/reverse | 121 | 32 | 18 | 0 | 1 | 20 | 0 | 0 | 0 | 0 |
 
 The following rows cover only the 188 searches solved by the 120B teacher. Each failure in this table loses a teacher success. The models may reach different histories. These counts alone cannot establish what would happen if an earlier action were corrected.
 
@@ -38593,6 +38628,11 @@ The following rows cover only the 188 searches solved by the 120B teacher. Each 
 | rank4/local/wide | 78 | 20 | 19 | 28 | 15 | 0 | 1 | 4 | 11 | 12 |
 | rank4/local/live | 60 | 25 | 11 | 27 | 29 | 0 | 0 | 4 | 16 | 16 |
 | rank4/local/reverse | 78 | 27 | 68 | 3 | 0 | 1 | 0 | 0 | 6 | 5 |
+| rank4/conditional/restricted | 76 | 15 | 12 | 9 | 18 | 46 | 0 | 0 | 5 | 7 |
+| rank4/conditional/off | 61 | 6 | 4 | 94 | 0 | 2 | 21 | 0 | 0 | 0 |
+| rank4/conditional/wide | 48 | 2 | 16 | 22 | 33 | 9 | 1 | 3 | 26 | 28 |
+| rank4/conditional/live | 39 | 2 | 11 | 21 | 40 | 10 | 1 | 3 | 29 | 32 |
+| rank4/conditional/reverse | 119 | 32 | 18 | 0 | 1 | 18 | 0 | 0 | 0 | 0 |
 
 ### Can exchanging a single residual coordinate move the decision?
 
@@ -38683,6 +38723,87 @@ Correct counts the expected next token on 72 tool, 12 logic and 12 riddle prefix
 Each compact export has 2,632,173,568 parameters in 1,259,613,440 bytes. Four extra columns at layer 20 add 35,840 parameters in 71,680 bytes. We checked that rescaling preserved the original four columns and that all saved factors reloaded exactly.
 
 The input rows predict the difference between the wider and compact responses from the 512 training prefix occurrences. Shared writes the four gradient directions. Drift writes the four largest directions of the missing response. Negative subtracts the shared correction. Token writes the space of the four output rows. These files operate independently.
+
+### Did the shared subspace recover complete searches?
+
+The students have 24 tokens per action and the teacher has 768. All use the same local catalogs for 192 searches and 48 reading controls.
+
+Start is the recalibrated compact file. Live reopens that file after the edits and must reproduce every original action. Gained and Lost compare with Start. Wider is the uncut student. Missed and Extra compare with the 120B teacher.
+
+| File | Skill | Solved | Start | Gained | Lost | Wider | Teacher | Missed | Extra |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| local/shared | search | 41 | 16 | 33 | 8 | 136 | 188 | 148 | 1 |
+| local/shared | reading | 21 | 13 | 11 | 3 | 41 | 48 | 27 | 0 |
+| local/drift | search | 36 | 16 | 30 | 10 | 136 | 188 | 153 | 1 |
+| local/drift | reading | 17 | 13 | 7 | 3 | 41 | 48 | 31 | 0 |
+| local/negative | search | 7 | 16 | 0 | 9 | 136 | 188 | 181 | 0 |
+| local/negative | reading | 10 | 13 | 1 | 4 | 41 | 48 | 38 | 0 |
+| local/token | search | 15 | 16 | 0 | 1 | 136 | 188 | 173 | 0 |
+| local/token | reading | 13 | 13 | 0 | 0 | 41 | 48 | 35 | 0 |
+| local/live | search | 16 | 16 | 0 | 0 | 136 | 188 | 172 | 0 |
+| local/live | reading | 13 | 13 | 0 | 0 | 41 | 48 | 35 | 0 |
+| conditional/shared | search | 68 | 33 | 44 | 9 | 136 | 188 | 122 | 2 |
+| conditional/shared | reading | 20 | 6 | 14 | 0 | 41 | 48 | 28 | 0 |
+| conditional/drift | search | 37 | 33 | 22 | 18 | 136 | 188 | 151 | 0 |
+| conditional/drift | reading | 0 | 6 | 0 | 6 | 41 | 48 | 48 | 0 |
+| conditional/negative | search | 19 | 33 | 3 | 17 | 136 | 188 | 169 | 0 |
+| conditional/negative | reading | 0 | 6 | 0 | 6 | 41 | 48 | 48 | 0 |
+| conditional/token | search | 33 | 33 | 1 | 1 | 136 | 188 | 156 | 1 |
+| conditional/token | reading | 11 | 6 | 5 | 0 | 41 | 48 | 37 | 0 |
+| conditional/live | search | 33 | 33 | 0 | 0 | 136 | 188 | 156 | 1 |
+| conditional/live | reading | 6 | 6 | 0 | 0 | 41 | 48 | 42 | 0 |
+
+Buffers are allocations. Seconds sum generation calls over one run.
+
+| File | Buffers MiB | Seconds |
+|---|---:|---:|
+| local/shared | 3,108.57 | 17.48 |
+| local/drift | 3,108.57 | 15.81 |
+| local/negative | 3,108.57 | 15.26 |
+| local/token | 3,108.57 | 16.67 |
+| local/live | 3,108.50 | 16.80 |
+| conditional/shared | 3,108.57 | 19.31 |
+| conditional/drift | 3,108.57 | 20.56 |
+| conditional/negative | 3,108.57 | 16.44 |
+| conditional/token | 3,108.57 | 15.91 |
+| conditional/live | 3,108.50 | 16.20 |
+
+The search comparison with drift, negative and the original in both layouts passed. The output-token comparison is additional.
+
+### Which searches needed a different first call?
+
+Each row reconciles the first failed action with all 192 independent scores. A correct opening needs both the tool and the argument. Opening gains and losses compare with the exact replay of the starting adapter, Live. Recovered searches divide into those with an incorrect opening in Live and those where Live first failed later. The final two columns split successes by catalog. These comparisons cannot assign a specific cause to later failures.
+
+| Cut | Edit | Correct opening | Opening gains | Opening losses | Recovered after bad opening | Recovered after good opening | Searches lost | A | B |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| local | shared | 100 | 40 | 6 | 12 | 21 | 8 | 23 | 18 |
+| local | drift | 138 | 73 | 1 | 15 | 15 | 10 | 12 | 24 |
+| local | negative | 30 | 1 | 37 | 0 | 0 | 9 | 1 | 6 |
+| local | token | 64 | 0 | 2 | 0 | 0 | 1 | 6 | 9 |
+| local | live | 66 | 0 | 0 | 0 | 0 | 0 | 6 | 10 |
+| conditional | shared | 155 | 37 | 0 | 15 | 29 | 9 | 24 | 44 |
+| conditional | drift | 148 | 30 | 0 | 5 | 17 | 18 | 13 | 24 |
+| conditional | negative | 64 | 0 | 54 | 0 | 3 | 17 | 4 | 15 |
+| conditional | token | 117 | 0 | 1 | 0 | 1 | 1 | 14 | 19 |
+| conditional | live | 118 | 0 | 0 | 0 | 0 | 0 | 15 | 18 |
+
+### What did keeping the search adapter active cost?
+
+The [same wider file](ACTIVATIONS.md#does-the-active-search-adapter-account-for-the-reasoning-loss) runs the same two draws with and without its search adapter. The base checksum, controller, prompt identifiers, batch and runtime agree. The 120B teacher and students have 768 tokens per turn. Unaided covers 96 pairs. Each skill has 16 pairs. Both answers must be correct. There are 24 interactive games.
+
+Gained and Lost track changes from Off to On. Missed counts teacher successes lost by each version. The replay after disabling the adapter is pending.
+
+| Task | Teacher | Off | On | Gained | Lost | Missed off | Missed on |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| unaided | 80 | 55 | 7 | 0 | 48 | 29 | 75 |
+| balance | 16 | 16 | 0 | 0 | 16 | 0 | 16 |
+| order | 15 | 14 | 1 | 0 | 13 | 2 | 14 |
+| grid | 16 | 16 | 2 | 0 | 14 | 0 | 14 |
+| logic | 16 | 0 | 0 | 0 | 0 | 16 | 16 |
+| riddle | 13 | 4 | 0 | 0 | 4 | 10 | 13 |
+| rule | 4 | 5 | 4 | 0 | 1 | 1 | 2 |
+| evidence | 16 | 13 | 0 | 0 | 13 | 3 | 16 |
+| games | 24 | 11 | 4 | 1 | 8 | 13 | 20 |
 
 ### Did the tied rows improve independent decisions?
 
