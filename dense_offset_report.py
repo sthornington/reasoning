@@ -45,6 +45,7 @@ import dense_turn_broad_report as turn_broad
 import dense_turn_pairs as turn_pairs
 import dense_turn_report as turn
 import dense_value_report as value
+import dense_width_slot_report as width_slot
 from followups import row
 from width_study import read
 
@@ -673,5 +674,6 @@ def report(teachers):
         *turn_pairs.report(),
         *five.report(),
         *parent_slot.report(teachers),
+        *width_slot.report(teachers),
         *factor.report(),
     ]

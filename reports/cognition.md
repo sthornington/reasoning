@@ -45011,7 +45011,36 @@ Gains and losses refer only to decisions the teacher solved. Each row compares i
 
 The [independent check](ACTIVATIONS.md#will-the-fixed-opening-help-when-the-rule-itself-changes) uses the same two opening tokens chosen on the earlier fitting prompts. Each is applied to Self for one step. No other weights are loaded. The primary comparison counts teacher successes on pairs where the required truth count changes. Each pair requires both answers.
 
-The transfer test is pending.
+Count and equivalent are pairs. Groups require all four answers. One and three are individual decisions. Each change is relative to Self without an override. Reset requires a repeat of both original final response logs.
+
+| Opening | Target | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| self | count | 5 | 59 | 3 | 56 | 0 | 0 |
+| self | equivalent | 15 | 54 | 9 | 45 | 0 | 0 |
+| self | groups | 1 | 15 | 0 | 15 | 0 | 0 |
+| self | one | 27 | 75 | 18 | 57 | 0 | 0 |
+| self | three | 34 | 79 | 24 | 55 | 0 | 0 |
+| common | count | 42 | 59 | 26 | 33 | 25 | 2 |
+| common | equivalent | 47 | 54 | 24 | 30 | 17 | 2 |
+| common | groups | 8 | 15 | 4 | 11 | 4 | 0 |
+| common | one | 59 | 75 | 40 | 35 | 25 | 3 |
+| common | three | 83 | 79 | 58 | 21 | 40 | 6 |
+| alternate | count | 34 | 59 | 19 | 40 | 18 | 2 |
+| alternate | equivalent | 38 | 54 | 18 | 36 | 15 | 6 |
+| alternate | groups | 6 | 15 | 0 | 15 | 0 | 0 |
+| alternate | one | 57 | 75 | 39 | 36 | 28 | 7 |
+| alternate | three | 73 | 79 | 52 | 27 | 36 | 8 |
+
+Each file uses the same 3,245,718,528 parameters. Path changes compare the two request orders.
+
+| Opening | Order | Path changes | Bytes | Buffers MiB | Seconds | Tokens |
+|---|---|---:|---:|---:|---:|---:|
+| self | first | 0 | 1,523,447,040 | 3,585.38 | 38.69 | 10713 |
+| self | mixed | 0 | 1,523,447,040 | 3,585.38 | 39.50 | 10713 |
+| common | first | 0 | 1,523,447,040 | 3,585.38 | 204.81 | 154230 |
+| common | mixed | 0 | 1,523,447,040 | 3,585.38 | 205.42 | 154230 |
+| alternate | first | 0 | 1,523,447,040 | 3,585.38 | 203.79 | 144894 |
+| alternate | mixed | 0 | 1,523,447,040 | 3,585.38 | 205.10 | 144894 |
 
 ### Can a same-size edit change just the start of work?
 
@@ -45116,6 +45145,11 @@ The native engine independently took the highest scoring token for each prompt i
 | self | groups | 1 | 15 | 0 | 15 | 0 | 0 |
 | self | one | 27 | 75 | 18 | 57 | 0 | 0 |
 | self | three | 34 | 79 | 24 | 55 | 0 | 0 |
+| alternate | count | 34 | 59 | 19 | 40 | 18 | 2 |
+| alternate | equivalent | 38 | 54 | 18 | 36 | 15 | 6 |
+| alternate | groups | 6 | 15 | 0 | 15 | 0 | 0 |
+| alternate | one | 57 | 75 | 39 | 36 | 28 | 7 |
+| alternate | three | 73 | 79 | 52 | 27 | 36 | 8 |
 | rotated | count | 37 | 59 | 20 | 39 | 18 | 1 |
 | rotated | equivalent | 40 | 54 | 20 | 34 | 16 | 5 |
 | rotated | groups | 6 | 15 | 1 | 14 | 1 | 0 |
@@ -45128,6 +45162,8 @@ Each file has 3,245,718,528 parameters. Each row covers one complete request ord
 |---|---|---:|---:|---:|---:|---:|
 | self | first | 0 | 1,523,447,040 | 3,585.38 | 38.69 | 10713 |
 | self | mixed | 0 | 1,523,447,040 | 3,585.38 | 39.50 | 10713 |
+| alternate | first | 0 | 1,523,447,040 | 3,585.38 | 203.79 | 144894 |
+| alternate | mixed | 0 | 1,523,447,040 | 3,585.38 | 205.10 | 144894 |
 | rotated | first | 0 | 1,523,447,040 | 3,585.38 | 205.41 | 151072 |
 | rotated | mixed | 0 | 1,523,447,040 | 3,585.38 | 206.27 | 151072 |
 
@@ -45181,6 +45217,10 @@ Each row starts from 112 original questions asking for the indicated number. Bef
 | local | 3 | 47 | 3 | 1 | 45 | 79 | 31 | 3 | 1 | 29 |
 | self | 1 | 27 | 34 | 19 | 12 | 75 | 18 | 25 | 14 | 7 |
 | self | 3 | 34 | 27 | 12 | 19 | 79 | 24 | 22 | 10 | 12 |
+| common | 1 | 59 | 83 | 36 | 12 | 75 | 40 | 59 | 28 | 9 |
+| common | 3 | 83 | 59 | 12 | 36 | 79 | 58 | 44 | 9 | 23 |
+| alternate | 1 | 57 | 73 | 35 | 19 | 75 | 39 | 50 | 27 | 16 |
+| alternate | 3 | 73 | 57 | 19 | 35 | 79 | 52 | 40 | 12 | 24 |
 | rotated | 1 | 62 | 67 | 27 | 22 | 75 | 42 | 46 | 22 | 18 |
 | rotated | 3 | 67 | 62 | 22 | 27 | 79 | 49 | 43 | 12 | 18 |
 
@@ -45192,6 +45232,8 @@ Each of 56 groups contains two decisions asking for one and two asking for three
 | dual | 0 | 27 | 27 | 0 | 0 |
 | local | 0 | 9 | 9 | 0 | 0 |
 | self | 2 | 4 | 3 | 1 | 1 |
+| common | 15 | 30 | 22 | 7 | 8 |
+| alternate | 16 | 27 | 21 | 10 | 6 |
 | rotated | 17 | 21 | 15 | 11 | 6 |
 
 ### Did the rotated direction preserve complete actions and games?
@@ -45292,7 +45334,7 @@ The broader test has 224 questions in pairs and 24 interactive games. Reordering
 
 ### How reliable is the change across rule groups?
 
-These retrospective comparisons use the same 224 questions. The top table gives all correct answers, correct answers shared with the ordinary teacher, compulsory closures, path changes on shuffling, and first-order costs. Alternate is a controller override when available. The other rows use the unchanged decoder. Every student has the same 3,245,718,528 parameters and weight bytes.
+These retrospective comparisons use the same 224 questions. The top table gives all correct answers, correct answers shared with the ordinary teacher, compulsory closures, path changes on shuffling, and first-order costs. Common and alternate are controller overrides on Self. The other rows use the unchanged decoder. Every student has the same 3,245,718,528 parameters and weight bytes.
 
 | File | Correct | Shared | At work cap | Path changes | Buffers MiB | Seconds | Tokens |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -45300,6 +45342,7 @@ These retrospective comparisons use the same 224 questions. The top table gives 
 | dual | 95 | 70 | 207 | 0 | 3,585.38 | 204.71 | 165524 |
 | rotated | 129 | 91 | 165 | 0 | 3,585.38 | 205.41 | 151072 |
 | alternate | 130 | 91 | 153 | 0 | 3,585.38 | 203.79 | 144894 |
+| common | 142 | 98 | 148 | 0 | 3,585.38 | 204.81 | 154230 |
 
 The rotated file is compared with each baseline. All answers includes every prompt. Other rows include only teacher successes. Gains and losses count the specific successes that differ between the two files. Net and the 95% interval are percentage points. We resampled whole four-question groups 2,000 times, keeping 28 groups from each structural class per draw. This describes variability across the observed structures. It cannot correct for earlier exploration, repeated names or selection of this task family.
 
@@ -45320,6 +45363,11 @@ The rotated file is compared with each baseline. All answers includes every prom
 | alternate | count | 59 | 19 | 20 | 4 | 3 | +1.7 | -6.3 to +9.8 |
 | alternate | equivalent | 54 | 18 | 20 | 4 | 2 | +3.7 | -3.3 to +10.4 |
 | alternate | groups | 15 | 0 | 1 | 1 | 0 | +6.7 | +0.0 to +20.0 |
+| common | all answers | 224 | 142 | 129 | 35 | 48 | -5.8 | -13.4 to +2.2 |
+| common | answers | 154 | 98 | 91 | 27 | 34 | -4.5 | -15.2 to +6.1 |
+| common | count | 59 | 26 | 20 | 9 | 15 | -10.2 | -27.3 to +7.7 |
+| common | equivalent | 54 | 24 | 20 | 7 | 11 | -7.4 | -22.4 to +9.4 |
+| common | groups | 15 | 4 | 1 | 0 | 3 | -20.0 | -43.8 to +0.0 |
 
 ### Does the rotated direction transfer to five clues?
 
@@ -45352,6 +45400,48 @@ The native decoder reopens Dual after all three exports and must repeat its choi
 | tools | rotated | 64 | 0 | 0 | 0 |
 | tools | projected | 64 | 0 | 0 | 0 |
 | tools | removed | 64 | 0 | 0 | 0 |
+
+Students use 24 tokens per action on the two archived catalogs. A changed sequence includes any change in a call or verdict relative to Dual. The reset must match every original action. Gains and losses count the teacher's successful tasks relative to Dual.
+
+| File | Changed sequences /240 | Buffers MiB | Seconds |
+|---|---:|---:|---:|
+| rotated | 3 | 3,370.27 | 22.27 |
+| projected | 6 | 3,370.27 | 22.25 |
+| removed | 1 | 3,370.27 | 22.02 |
+| reset | 0 | 3,370.27 | 21.88 |
+
+| File | Teacher budget | Task | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| rotated | 24 | search | 127 | 47 | 37 | 10 | 0 | 0 |
+| rotated | 24 | reading | 40 | 33 | 30 | 3 | 0 | 0 |
+| rotated | 24 | search pairs | 52 | 14 | 9 | 5 | 0 | 0 |
+| rotated | 24 | reading pairs | 17 | 11 | 9 | 2 | 0 | 0 |
+| rotated | 768 | search | 127 | 188 | 123 | 65 | 3 | 0 |
+| rotated | 768 | reading | 40 | 48 | 40 | 8 | 0 | 0 |
+| rotated | 768 | search pairs | 52 | 93 | 50 | 43 | 1 | 0 |
+| rotated | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 |
+| projected | 24 | search | 127 | 47 | 37 | 10 | 0 | 0 |
+| projected | 24 | reading | 40 | 33 | 30 | 3 | 0 | 0 |
+| projected | 24 | search pairs | 52 | 14 | 9 | 5 | 0 | 0 |
+| projected | 24 | reading pairs | 17 | 11 | 9 | 2 | 0 | 0 |
+| projected | 768 | search | 127 | 188 | 123 | 65 | 3 | 0 |
+| projected | 768 | reading | 40 | 48 | 40 | 8 | 0 | 0 |
+| projected | 768 | search pairs | 52 | 93 | 50 | 43 | 1 | 0 |
+| projected | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 |
+| removed | 24 | search | 125 | 47 | 37 | 10 | 0 | 0 |
+| removed | 24 | reading | 40 | 33 | 30 | 3 | 0 | 0 |
+| removed | 24 | search pairs | 52 | 14 | 9 | 5 | 0 | 0 |
+| removed | 24 | reading pairs | 17 | 11 | 9 | 2 | 0 | 0 |
+| removed | 768 | search | 125 | 188 | 121 | 67 | 1 | 0 |
+| removed | 768 | reading | 40 | 48 | 40 | 8 | 0 | 0 |
+| removed | 768 | search pairs | 52 | 93 | 50 | 43 | 1 | 0 |
+| removed | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 |
+
+### Can the learned direction survive a cut of 2,560 channels per layer?
+
+The [transfer protocol](ACTIVATIONS.md#can-the-same-direction-work-after-physical-narrowing) compares two 2.63B files with their own starting points. Slice copies the input weights on surviving channels. Paired fits the remaining response from matched histories. Shifted changes the correspondence within each role and matches the length of the correction. Empty silences the weakest direction. Every active version copies the same output vector from the wider edit.
+
+The compact exports are pending.
 
 ### Can we choose compact attention weights from their effect on the final prediction?
 

@@ -617,6 +617,7 @@ def sequence_jobs():
                             import dense_value_score
                             import dense_verdict
                             import dense_whole
+                            import dense_width_slot_trial
                             import season_trial
 
                             yield Work("intact-codes-inputs", dense_repack.FIT, ("./torch-run", "dense_repack.py", "prepare"), (dense_repack.SOURCE,))
@@ -940,12 +941,23 @@ def sequence_jobs():
                                     # Compare complete actions and games soon after the
                                     # opening transfers. Keep both matched controls queued.
                                     yield from parent_slots[2:7]
+                                    # Freeze the compact correction and check its first
+                                    # choices before running the longer answer controls.
+                                    width_slots = list(dense_width_slot_trial.jobs())
+                                    yield from width_slots[:2]
                                     yield from (w for w in turns[1:4] if w not in rotated)
                                     yield dense_rule_deadline.job()
+                                    yield from width_slots[4:6]
+                                    yield width_slots[8]
                                     yield from rule_openings[2:]
                                     yield from dense_opening_length.jobs()
                                     yield from confirmation[1:]
+                                    yield from width_slots[6:8]
+                                    yield from width_slots[11:20]
                                     yield from parent_slots[7:]
+                                    yield from width_slots[2:4]
+                                    yield from width_slots[20:]
+                                    yield from width_slots[9:11]
                                     yield from starts
                                     yield from full_actions[5:]
                                     yield from (w for w in turns[4:] if w not in rotated)

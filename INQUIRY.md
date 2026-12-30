@@ -2,13 +2,13 @@
 
 **Reusing one direction in a 3.25B student's final adapter raised its score from 61 to 129 of 224 logic questions.** The [exported weight edit](#did-the-rotated-file-improve-whole-answers) kept 91 of the 120B teacher's 154 successes. The slower baseline kept 70 and the fast baseline kept 42. The edited file ran in about the same time as the slower baseline. It preserved just one of the teacher's 15 complete groups of four. The file size is unchanged.
 
-**[Forcing the same opening](#how-much-could-a-one-token-override-explain) scored 130 of 224.** It also kept 91 teacher successes. We can write the opening preference into the file, but this comparison provides no clear advantage over a single decoder instruction. Both used about fourteen times the original student's tokens.
+**[Forcing the same opening](#how-much-could-a-one-token-override-explain) scored 130 of 224. A different opening scored 142.** The two controllers kept 91 and 98 teacher successes respectively. We can write the opening preference into the file, but this comparison provides no clear advantage over a single decoder instruction. All three changes used about fourteen times the original student's tokens.
 
 We [sorted the adapter](#did-sorting-the-weights-let-us-reuse-a-direction) by activity and reused the weakest of four directions. The new weights select the intended opening without changing the decoder. On the earlier deductions, the [same edit](#did-the-edit-outperform-forcing-the-same-opening) kept 89 of 126 teacher successes. Forcing the chosen token kept 77 and the original file kept 37. We sealed [224 new questions](reports/cognition.md#does-the-rotated-direction-transfer-to-five-clues) for confirmation.
 
 On the [broader test](#where-did-the-seven-new-pairs-come-from) the edit added seven logic pairs missed by both students and kept all nine unaided teacher successes of the starting file. It recovered none of the 41 lost from the stronger student. The edit preserved all [240 catalog action sequences](#did-the-weight-edit-change-the-students-searches) including the errors.
 
-We [copied the learned vectors into the stronger student](#could-the-exact-same-weights-change-duals-opening) without any further training. Its use of the intended opening rose from 10 to 352 of 352 prompts. The next test measures complete answers, games and tool actions.
+We [copied the learned vectors into the stronger student](#could-the-exact-same-weights-change-duals-opening) without any further training. Its use of the intended opening rose from 10 to 352 of 352 prompts. It gained three offline searches, but [the control gained exactly the same three](#did-the-transferred-direction-improve-search). The next test measures complete answers and games.
 
 **The most common opening failed to repair either [physically smaller student](#what-survived-in-the-two-narrower-files).** Each 2.63B file saved 17.3% of the weight bytes. One recovered six of 48 lost reasoning pairs and the other recovered two of 41. That is too little to justify scaling up this approach.
 
@@ -10957,7 +10957,20 @@ The seven successes complement Dual's one logic success. We registered a [direct
 
 The [native decoder](reports/cognition.md#does-the-frozen-direction-also-work-in-dual) made 342 new target choices. The 192 other cases cover 64 mid-calculation histories, 64 endings and 64 tool histories. Reopening the original file reproduced all 544 previous choices. Each export still requires 1,523,447,040 weight bytes.
 
-This repeats the opening effect after changing the rest of the adapter. Both students share a quantized base model, and the target was chosen using earlier work on these questions. The result is limited to one decision at a time. We still need complete searches, unaided reasoning, supplied evidence and games from the changed Dual.
+This repeats the opening effect after changing the rest of the adapter. Both students share a quantized base model, and the target was chosen using earlier work on these questions. The result is limited to one decision at a time. To test a real size reduction, the [next two layouts](reports/cognition.md#can-the-learned-direction-survive-a-cut-of-2560-channels-per-layer) remove 2,560 channels from every feed-forward layer. We will compare copying the surviving weights with correcting the lost response on matched activations.
+
+### Did the transferred direction improve search?
+
+**The edited Dual gained three searches. The projected control gained the same three.** Both kept every search and supplied reading that Dual originally solved. The [two offline catalogs](reports/cognition.md#does-the-frozen-direction-also-work-in-dual) give the student 24 tokens per action. The counts shared with the 120B teacher below use its longer 768-token allowance per action.
+
+| Dual variant | Changed sequences /240 | Correct searches /192 | Shared searches /188 | Shared pairs /93 | Shared readings /48 |
+|---|---:|---:|---:|---:|---:|
+| Original | 0 | 124 | 120 | 49 | 40 |
+| Weakest term removed | 1 | 125 | 121 | 50 | 40 |
+| Projected term copied | 6 | 127 | 123 | 50 | 40 |
+| Rotated term copied | 3 | 127 | 123 | 50 | 40 |
+
+The projected file changed three additional action sequences without changing which tasks it solved. It had chosen the targeted opening on none of the 352 logic prompts. The removal control recovered a different search. Reopening Dual reproduced every action sequence. This evidence does not attribute the search gain to the learned opening direction. Even the highest counts leave 65 searches and 43 complete search pairs missing from the deliberating teacher's successes.
 
 ### How often did the teacher finish the new rule problems?
 
@@ -10985,15 +10998,18 @@ The edited model solved six complete groups. Only one overlapped with the teache
 
 ### How much could a one-token override explain?
 
-**Nearly the entire increase in total answers on these problems.** We kept Self's original weights and forced the same first work token that the weight edit targets. Every later token came from Self under its original work and answer rules. The 224 paths repeated after shuffling in each condition. The two conditions gave different final outputs on 36 questions.
+**A single forced opening was enough to match the increase in total answers on these problems.** We kept Self's original weights. One controller forces the first work token targeted by the weight edit. The other forces the most common opening identified in earlier work. Every later token came from Self under its original work and answer rules. The 224 paths repeated after shuffling in each condition. The weight edit and the matching override gave different final outputs on 36 questions.
 
 | Method | Correct /224 | Shared with teacher /154 | Changed rule /59 | Equivalent /54 | Complete /15 | Tokens | Seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Original Self | 61 | 42 | 3 | 9 | 0 | 10,713 | 38.69 |
-| Self with one token forced | 130 | 91 | 19 | 18 | 0 | 144,894 | 203.79 |
+| Self with the target opening forced | 130 | 91 | 19 | 18 | 0 | 144,894 | 203.79 |
+| Self with the common opening forced | 142 | 98 | 26 | 24 | 4 | 154,230 | 204.81 |
 | Self with the rotated direction | 129 | 91 | 20 | 20 | 1 | 151,072 | 205.41 |
 
-Relative to forcing the opening, the edit gained 12 correct answers and lost 13. Among teacher successes it gained eight and lost eight. The [paired 95% interval](reports/cognition.md#how-reliable-is-the-change-across-rule-groups) for the overall difference ran from −4.5 to +3.6 percentage points. The edit needed the work limit to end 165 replies and the override needed it on 153. This comparison leaves room for modest differences in either direction. It also leaves open how much of the increase over Self came from spending longer on each problem.
+Relative to forcing the target opening, the edit gained 12 correct answers and lost 13. Among teacher successes it gained eight and lost eight. The [paired 95% interval](reports/cognition.md#how-reliable-is-the-change-across-rule-groups) for the overall difference ran from −4.5 to +3.6 percentage points. The edit needed the work limit to end 165 replies and this override needed it on 153.
+
+The common opening led the edit by 13 answers. They traded 83 correct answers, with 48 unique to the common opening and 35 unique to the edit. The edit gained 27 and lost 34 of the teacher's successes relative to that controller. Its overall difference was −5.8 percentage points, with a 95% interval from −13.4 to +2.2 after resampling the 56 groups. These intervals include zero. This leaves open both the ranking on fresh cases and how much of the increase over Self came from spending longer on each problem. The earlier five-clue confirmation retains its original design.
 
 The edit had a larger advantage on the [earlier deductions](#did-the-edit-outperform-forcing-the-same-opening), which informed the opening choice. So far the evidence supports a reproducible way to change when the student starts a longer calculation. It does not establish that the student learned new reasoning from the teacher.
 

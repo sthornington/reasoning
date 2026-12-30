@@ -89,8 +89,9 @@ def report():
     for arm in (m.OLD, m.DROP):
         if d.marker(d.RULES, arm, m).exists():
             runs[arm] = current(arm)
-    if d.rules.marker(d.w.m.OTHER).exists():
-        runs[d.w.m.OTHER] = d.rules.checked(d.w.m.OTHER, panel)
+    for arm in (d.w.m.OTHER, d.w.m.FULL):
+        if d.rules.marker(arm).exists():
+            runs[arm] = d.rules.checked(arm, panel)
     scores, cost = [], []
     target = cases(panel, runs[m.NEW][1])
     for name, (_, answers, records) in runs.items():
@@ -127,7 +128,7 @@ def report():
     return [
         TITLE,
         "",
-        "These retrospective comparisons use the same 224 questions. The top table gives all correct answers, correct answers shared with the ordinary teacher, compulsory closures, path changes on shuffling, and first-order costs. Alternate is a controller override when available. The other rows use the unchanged decoder. Every student has the same 3,245,718,528 parameters and weight bytes.",
+        "These retrospective comparisons use the same 224 questions. The top table gives all correct answers, correct answers shared with the ordinary teacher, compulsory closures, path changes on shuffling, and first-order costs. Common and alternate are controller overrides on Self. The other rows use the unchanged decoder. Every student has the same 3,245,718,528 parameters and weight bytes.",
         "",
         "| File | Correct | Shared | At work cap | Path changes | Buffers MiB | Seconds | Tokens |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
