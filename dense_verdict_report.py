@@ -6,6 +6,7 @@ from statistics import mean
 
 import dense_blind as b
 import dense_map_report as prior
+import dense_stage_report as stage
 from followups import row
 from width_study import read
 
@@ -196,7 +197,7 @@ def broken():
     cat = read(g.h.x.h.SNAPSHOT)
     base = {}
     rows = []
-    for k in (*t.ORDER, *v.s.ORDER, *f.ORDER):
+    for k in (*t.ORDER, *v.s.ORDER, *f.ORDER, *d.STAGE_ORDER):
         if not t.marker(k, "tools").is_file():
             continue
         doc = read(t.marker(k, "tools"))["data"]
@@ -225,7 +226,7 @@ def broken():
         if sum(counts[:3]) != sum(stage == "answer" for stage in state.values()):
             raise ValueError("Unclassified final error")
         base[k] = correct
-        if k not in (t.LAST, d.BACK, d.RETURN):
+        if k not in (t.LAST, d.BACK, d.RETURN, d.STAGE_RESET):
             rows.append(row(k, *counts))
     return [
         "### Did the verdict or the citation fail?",
@@ -241,7 +242,7 @@ def broken():
 
 def blind():
     lines = []
-    for mode, order in ((b.SHORT, b.ORDER), (b.LONG, b.BOTH)):
+    for mode, order in ((b.SHORT, (*b.ORDER, *d.STAGE_ORDER)), (b.LONG, b.BOTH)):
         if not b.marker(b.TEACHER, mode).is_file():
             continue
         done = [k for k in (b.TEACHER, *order) if b.marker(k, mode).is_file()]
@@ -276,6 +277,14 @@ def blind():
                     )
                 )
         lines.append("")
+        lines.extend(stage.failure_rows(scores, mode))
+        if d.STAGE[0] in scores:
+            lines.extend(
+                [
+                    "The stage edits are follow-up evaluations added after the original comparison was sealed. They use the same tasks and scorer.",
+                    "",
+                ]
+            )
     return lines
 
 
@@ -373,13 +382,13 @@ def calibration():
     base = t.checked(d.PACKED, "tools")
     lines.extend(
         [
-            "For autonomous generation we apply the same offset at every token of every request and answer, even before retrieval. We verify the server setting on each response. The zero control reloads the same file and must repeat the original actions exactly. Gains and losses compare against uniform compression with the same adapter. Missed counts successes of the 120B teacher at the indicated budget. Both student runs allow 24 tokens per action.",
+            "For autonomous generation we apply the same offset at every token of every request and answer, even before retrieval. We verify the server setting on each response. The zero control reloads the same file and must repeat the original actions exactly. Gains and losses compare against uniform compression with the same adapter. Missed counts successes of the 120B teacher at the indicated budget. All student runs allow 24 tokens per action. Offset adds the learned value to NO. Lower-yes subtracts the same amount from YES. Both change the YES minus NO margin equally on identical inputs. Lower-yes keeps NO unchanged relative to tool tokens. Each reset tests the preceding token at zero offset.",
             "",
-            "| File | Search /192 | Gained | Lost | Missed 24 | Missed 768 | Read /48 | Lost readings | Failed first | Wrong answer or citation | Seconds | MiB |",
-            "|---|" + "---:|" * 11,
+            "| File | Search /192 | Gained | Lost | Missed 24 | Missed 768 | Read /48 | Lost readings | Failed first | Failed later | Extra calls | Invalid | Wrong answer or citation | Seconds | MiB |",
+            "|---|" + "---:|" * 14,
         ]
     )
-    for k in (d.PACKED, *bias.ORDER):
+    for k in (d.PACKED, *bias.ORDER, *bias.LOWER):
         if k == d.PACKED:
             doc = read(t.marker(k, "tools"))
             values = base
@@ -391,6 +400,8 @@ def calibration():
         solved = values["search"]
         data = doc["data"]
         errors = list(r.diagnostic(data, solved).values())
+        if len(solved) + sum(errors.count(category) for category in r.FAIL) != 192:
+            raise ValueError("Missing search errors")
         lines.append(
             row(
                 k,
@@ -401,6 +412,9 @@ def calibration():
                 len(values["reading"]),
                 len(base["reading"] - values["reading"]),
                 errors.count("first"),
+                errors.count("later"),
+                errors.count("extra"),
+                errors.count("invalid"),
                 errors.count("answer"),
                 f"{sum(data[q]['seconds'] for q in ('first', 'second')):.1f}",
                 f"{sum(data['buffers'].values()):,.2f}",

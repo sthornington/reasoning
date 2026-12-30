@@ -442,6 +442,7 @@ def sequence_jobs():
                             import dense_repack
                             import dense_select
                             import dense_signal
+                            import dense_stage
                             import dense_trial
                             import dense_verdict
 
@@ -457,9 +458,13 @@ def sequence_jobs():
                             yield from dense_decision_files.early()
                             yield from dense_verdict.jobs()
                             yield from dense_bias.jobs()
+                            yield from dense_stage.initial()
+                            yield from dense_bias.compare()
                             yield from dense_blind.jobs()
+                            yield from dense_stage.follow()
                             yield from dense_trial.early()
                             yield from dense_blind.jobs(long=True)
+                            yield from dense_stage.later()
                             yield from dense_decision_files.later()
                             yield from dense_select.later()
                             yield from rule_vote_allowance.jobs()

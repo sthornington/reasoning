@@ -13,6 +13,7 @@ from width_study import read
 t, d = v.t, v.d
 ROOT = v.ROOT / "bias"
 ORDER = ("offset", "offset-reset")
+LOWER = ("lower-yes", "lower-reset")
 NO = v.data.NO
 YES = v.data.YES
 
@@ -54,9 +55,10 @@ def learned():
 class Offset:
     """Add the same scalar on every generation, including decisions to request a tool."""
 
-    def __init__(self, client, bias):
+    def __init__(self, client, bias, token=NO):
         self.client = client
         self.bias = bias
+        self.token = token
         self.verified = 0
 
     def __getattr__(self, name):
@@ -67,12 +69,13 @@ class Offset:
             return self.client.request(path, body, timeout=timeout)
         if "logit_bias" in body:
             raise ValueError("Unexpected existing bias")
-        settings = {**body, "logit_bias": [[NO, self.bias]]}
+        settings = {**body, "logit_bias": [[self.token, self.bias]]}
         raw = self.client.request(path, settings, timeout=timeout)
         for entry in raw if isinstance(raw, list) else [raw]:
             recorded = entry["generation_settings"]["logit_bias"]
             if not any(
-                x["token"] == NO and math.isclose(x["bias"], self.bias, abs_tol=1e-5)
+                x["token"] == self.token
+                and math.isclose(x["bias"], self.bias, abs_tol=1e-5)
                 for x in recorded
             ):
                 raise ValueError("Server did not apply requested offset")
@@ -81,7 +84,7 @@ class Offset:
 
 
 def marker(arm):
-    if arm not in ORDER:
+    if arm not in (*ORDER, *LOWER):
         raise ValueError("Unknown offset")
     return ROOT / (arm + ".json")
 
@@ -91,8 +94,12 @@ def config(arm):
     return {
         "reference": t.config(d.PACKED, "tools"),
         "training": read(v.marker("fit"))["digest"],
-        "bias": learned() if arm == ORDER[0] else 0.0,
-        "token": NO,
+        "bias": learned()
+        if arm == ORDER[0]
+        else -learned()
+        if arm == LOWER[0]
+        else 0.0,
+        "token": YES if arm in LOWER else NO,
         "role": arm,
     }
 
@@ -107,7 +114,7 @@ def checked(arm, file=None):
     calls = sum(len(r["actions"]) for k in ("first", "second") for r in data[k]["rows"])
     if calls != doc["verified"]:
         raise ValueError("Not all responses recorded the offset")
-    if arm == ORDER[-1]:
+    if arm in (ORDER[-1], LOWER[-1]):
         t.checked(d.PACKED, "tools")
         if t.replay(doc, "direct") != t.replay(
             read(t.marker(d.PACKED, "tools")), "direct"
@@ -128,7 +135,7 @@ def run(arm):
     proxies = []
 
     def student(client, mode, slots):
-        proxy = Offset(client, cfg["bias"])
+        proxy = Offset(client, cfg["bias"], cfg["token"])
         proxies.append(proxy)
         return t.search.c.g.e.Student(proxy, mode, slots)
 
@@ -170,6 +177,18 @@ def jobs():
             marker(k),
             (*d.job().command[:-2], "dense_bias.py", k),
             tuple(deps),
+        )
+
+
+def compare():
+    from campaign import Work
+
+    for previous, k in zip((ORDER[-1], LOWER[0]), LOWER, strict=True):
+        yield Work(
+            "decision-control-" + k,
+            marker(k),
+            (*d.job().command[:-2], "dense_bias.py", k),
+            (marker(previous), v.CHOICE, t.trained.DONE, t.marker(d.PACKED, "tools")),
         )
 
 

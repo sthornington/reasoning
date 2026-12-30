@@ -34343,7 +34343,7 @@ The second row compares the initial compression against the source. All later ro
 
 ### What happens with the trained tool adapter?
 
-Each file has up to 24 tokens per action and must make precisely the required requests and cite its answer. Reading provides the evidence at the start. The same trained adapter is active on all search and reading steps. It adds 737,280 parameters and 1,476,960 bytes to every file. The map rows use the [eight-layer selections](reports/cognition.md#which-corrections-helped-at-both-ends-of-the-layer-sweep). The reset repeats uniform compression. The decision rows use the [competing measurement test](reports/cognition.md#can-the-model-distinguish-the-requested-reading-from-a-distractor). Gains and losses compare with the first row. Missed counts cases solved by the 120B teacher alone in that comparison. The teacher solved 47 searches and 33 readings at 24 tokens, then 188 and 48 at 768. MiB totals reported server buffers. Seconds cover batch generation.
+Each file has up to 24 tokens per action and must make precisely the required requests and cite its answer. Reading provides the evidence at the start. The same trained adapter is active on all search and reading steps. It adds 737,280 parameters and 1,476,960 bytes to every file. The map rows use the [eight-layer selections](reports/cognition.md#which-corrections-helped-at-both-ends-of-the-layer-sweep). The reset repeats uniform compression. The decision rows use the [competing measurement test](reports/cognition.md#can-the-model-distinguish-the-requested-reading-from-a-distractor). The stage rows use the [single-row intervention](reports/cognition.md#can-one-tied-row-change-verdicts-while-preserving-lookups). Gains and losses compare with the first row. Missed counts cases solved by the 120B teacher alone in that comparison. The teacher solved 47 searches and 33 readings at 24 tokens, then 188 and 48 at 768. MiB totals reported server buffers. Seconds cover batch generation.
 
 | File | Search /192 | Gained | Lost | Missed 24 | Missed 768 | Read /48 | Lost read | Missed read 24 | Missed read 768 | Seconds | MiB |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -34365,6 +34365,9 @@ Each file has up to 24 tokens per action and must make precisely the required re
 | decision-random | 144 | 6 | 9 | 14 | 48 | 43 | 0 | 2 | 5 | 20.8 | 3,370.27 |
 | decision-matched | 137 | 6 | 16 | 18 | 55 | 41 | 2 | 4 | 7 | 20.6 | 3,370.27 |
 | decision-reset | 139 | 5 | 13 | 17 | 53 | 42 | 1 | 3 | 6 | 20.7 | 3,370.27 |
+| stage-guided | 138 | 2 | 11 | 13 | 53 | 41 | 0 | 2 | 7 | 20.8 | 3,370.27 |
+| stage-flat | 133 | 2 | 16 | 14 | 58 | 41 | 0 | 2 | 7 | 20.2 | 3,370.27 |
+| stage-matched | 140 | 5 | 12 | 17 | 52 | 42 | 1 | 3 | 6 | 20.9 | 3,370.27 |
 
 The second row compares the initial compression against the source. All later rows compare with the second row. The first five causes divide the lost searches. The last five divide all failed searches. First and Later include wrong or missing requests. Extra means a further request after retrieving the required records. Answer covers a wrong verdict or citation after the correct calls. Invalid means no valid final action after the right requests.
 
@@ -34388,6 +34391,9 @@ The second row compares the initial compression against the source. All later ro
 | decision-random | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1 | 3 | 20 | 0 |
 | decision-matched | 2 | 4 | 0 | 0 | 0 | 4 | 0 | 24 | 2 | 2 | 27 | 0 |
 | decision-reset | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 4 | 2 | 23 | 0 |
+| stage-guided | 8 | 9 | 0 | 2 | 0 | 7 | 0 | 24 | 7 | 0 | 23 | 0 |
+| stage-flat | 8 | 14 | 0 | 5 | 0 | 9 | 0 | 24 | 11 | 0 | 24 | 0 |
+| stage-matched | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 4 | 1 | 23 | 0 |
 
 ### Did the verdict or the citation fail?
 
@@ -34410,6 +34416,9 @@ These are autonomous searches with the trained adapter on the two original catal
 | decision-bottom | 29 | 0 | 0 | 7 | 0 |
 | decision-random | 20 | 0 | 0 | 0 | 0 |
 | decision-matched | 27 | 0 | 0 | 4 | 0 |
+| stage-guided | 23 | 0 | 0 | 7 | 0 |
+| stage-flat | 24 | 0 | 0 | 9 | 0 |
+| stage-matched | 23 | 0 | 0 | 0 | 0 |
 
 ### Would a single change to the verdict threshold suffice?
 
@@ -34430,13 +34439,184 @@ After seeing the second set we checked a simpler explanation for the gains. On t
 | Held decision-matched | 0.0000 | 56 | 40 | 8 | 26 |
 | Held uniform | 3.3154 | 42 | 50 | 18 | 29 |
 
-For autonomous generation we apply the same offset at every token of every request and answer, even before retrieval. We verify the server setting on each response. The zero control reloads the same file and must repeat the original actions exactly. Gains and losses compare against uniform compression with the same adapter. Missed counts successes of the 120B teacher at the indicated budget. Both student runs allow 24 tokens per action.
+For autonomous generation we apply the same offset at every token of every request and answer, even before retrieval. We verify the server setting on each response. The zero control reloads the same file and must repeat the original actions exactly. Gains and losses compare against uniform compression with the same adapter. Missed counts successes of the 120B teacher at the indicated budget. All student runs allow 24 tokens per action. Offset adds the learned value to NO. Lower-yes subtracts the same amount from YES. Both change the YES minus NO margin equally on identical inputs. Lower-yes keeps NO unchanged relative to tool tokens. Each reset tests the preceding token at zero offset.
 
-| File | Search /192 | Gained | Lost | Missed 24 | Missed 768 | Read /48 | Lost readings | Failed first | Wrong answer or citation | Seconds | MiB |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| uniform | 139 | 0 | 0 | 17 | 53 | 42 | 0 | 24 | 23 | 21.0 | 3,370.27 |
-| offset | 112 | 9 | 36 | 17 | 78 | 38 | 5 | 24 | 31 | 19.3 | 3,370.27 |
-| offset-reset | 139 | 0 | 0 | 17 | 53 | 42 | 0 | 24 | 23 | 20.6 | 3,370.27 |
+| File | Search /192 | Gained | Lost | Missed 24 | Missed 768 | Read /48 | Lost readings | Failed first | Failed later | Extra calls | Invalid | Wrong answer or citation | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| uniform | 139 | 0 | 0 | 17 | 53 | 42 | 0 | 24 | 4 | 2 | 0 | 23 | 21.0 | 3,370.27 |
+| offset | 112 | 9 | 36 | 17 | 78 | 38 | 5 | 24 | 25 | 0 | 0 | 31 | 19.3 | 3,370.27 |
+| offset-reset | 139 | 0 | 0 | 17 | 53 | 42 | 0 | 24 | 4 | 2 | 0 | 23 | 20.6 | 3,370.27 |
+| lower-yes | 127 | 11 | 23 | 10 | 65 | 38 | 5 | 24 | 3 | 8 | 0 | 30 | 21.3 | 3,370.27 |
+| lower-reset | 139 | 0 | 0 | 17 | 53 | 42 | 0 | 24 | 4 | 2 | 0 | 23 | 21.1 | 3,370.27 |
+
+### Can one tied row change verdicts while preserving lookups?
+
+We [captured the last normalized state](ACTIVATIONS.md#can-the-no-row-distinguish-when-to-answer) at the start of each request and verdict and just before the first card digit. The adapter stays on. Lookup scores require the correct kind of tool. Citation scores require only the first card digit after a supplied correct verdict. Only the independent tests evaluate complete generated requests and answers.
+
+Guided targets the verdict only. Flat targets all stages. Matched moves the same signed amounts at other coordinates with identical scales. Reverse negates the guided edit. All four change only the row for NO. Deployment costs below exclude the common adapter of 1,476,960 bytes and 737,280 parameters.
+
+| File | Codes changed | Change in row, L2 norm | Bytes | Parameters |
+|---|---:|---:|---:|---:|
+| stage-guided | 64 | 0.038294 | 1,521,970,080 | 3,244,981,248 |
+| stage-flat | 64 | 0.035255 | 1,521,970,080 | 3,244,981,248 |
+| stage-matched | 64 | 0.038294 | 1,521,970,080 | 3,244,981,248 |
+| stage-reverse | 64 | 0.038294 | 1,521,970,080 | 3,244,981,248 |
+
+Gains and losses compare with uniform compression. Predicted counts agreement between forecasting the winning token from the unedited activation and running the complete file. Forecast and Observed are mean changes to the NO logit. Absolute is the mean absolute observed shift. Error is the mean absolute discrepancy between the two shifts. Pairs require correct verdicts for both requested values at a fixed distractor value.
+
+| File | Split | Stage | Trials | Correct | Gained | Lost | Predicted | Forecast | Observed | Absolute | Error | Pairs /32 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stage-base | Fit | verdict | 64 | 50 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 18 |
+| stage-base | Fit | lookup | 48 | 27 | 0 | 0 | 48 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
+| stage-base | Fit | citation | 64 | 64 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
+| stage-base | Check | verdict | 64 | 41 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 9 |
+| stage-base | Check | lookup | 48 | 28 | 0 | 0 | 48 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
+| stage-base | Check | citation | 64 | 64 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
+| stage-guided | Fit | verdict | 64 | 51 | 4 | 3 | 64 | 1.8349 | 1.8560 | 1.8560 | 0.0661 | 19 |
+| stage-guided | Fit | lookup | 48 | 24 | 0 | 3 | 48 | 0.9785 | 1.0137 | 1.0137 | 0.0997 | — |
+| stage-guided | Fit | citation | 64 | 64 | 0 | 0 | 64 | 0.2097 | 0.2307 | 0.2307 | 0.0626 | — |
+| stage-guided | Check | verdict | 64 | 43 | 3 | 1 | 64 | 1.8822 | 1.9002 | 1.9002 | 0.0888 | 11 |
+| stage-guided | Check | lookup | 48 | 26 | 0 | 2 | 48 | 0.9065 | 0.9335 | 0.9335 | 0.1113 | — |
+| stage-guided | Check | citation | 64 | 64 | 0 | 0 | 64 | 0.1698 | 0.1771 | 0.1880 | 0.0558 | — |
+| stage-flat | Fit | verdict | 64 | 51 | 4 | 3 | 64 | 1.9110 | 1.9008 | 1.9008 | 0.0718 | 19 |
+| stage-flat | Fit | lookup | 48 | 22 | 0 | 5 | 46 | 1.9084 | 1.9678 | 1.9678 | 0.1198 | — |
+| stage-flat | Fit | citation | 64 | 64 | 0 | 0 | 64 | 1.3116 | 1.3323 | 1.3323 | 0.0611 | — |
+| stage-flat | Check | verdict | 64 | 43 | 3 | 1 | 64 | 1.8779 | 1.8454 | 1.8454 | 0.1009 | 11 |
+| stage-flat | Check | lookup | 48 | 26 | 0 | 2 | 48 | 1.8679 | 1.8867 | 1.8867 | 0.1015 | — |
+| stage-flat | Check | citation | 64 | 64 | 0 | 0 | 64 | 1.1932 | 1.2315 | 1.2315 | 0.0680 | — |
+| stage-matched | Fit | verdict | 64 | 50 | 0 | 0 | 64 | 0.0313 | 0.0435 | 0.0797 | 0.0578 | 18 |
+| stage-matched | Fit | lookup | 48 | 27 | 0 | 0 | 48 | 0.0953 | 0.1563 | 0.1719 | 0.1155 | — |
+| stage-matched | Fit | citation | 64 | 64 | 0 | 0 | 64 | 0.1409 | 0.2601 | 0.2601 | 0.1209 | — |
+| stage-matched | Check | verdict | 64 | 41 | 0 | 0 | 64 | 0.0096 | 0.0359 | 0.0883 | 0.0811 | 9 |
+| stage-matched | Check | lookup | 48 | 28 | 0 | 0 | 47 | 0.1169 | 0.1681 | 0.1869 | 0.1116 | — |
+| stage-matched | Check | citation | 64 | 64 | 0 | 0 | 64 | 0.0568 | 0.1315 | 0.1429 | 0.0881 | — |
+| stage-reverse | Fit | verdict | 64 | 45 | 0 | 5 | 63 | -1.8349 | -1.8922 | 1.8922 | 0.0918 | 13 |
+| stage-reverse | Fit | lookup | 48 | 27 | 0 | 0 | 48 | -0.9785 | -1.0134 | 1.0134 | 0.0939 | — |
+| stage-reverse | Fit | citation | 64 | 64 | 0 | 0 | 64 | -0.2097 | -0.1627 | 0.1661 | 0.0707 | — |
+| stage-reverse | Check | verdict | 64 | 37 | 0 | 4 | 64 | -1.8822 | -1.9214 | 1.9214 | 0.0979 | 5 |
+| stage-reverse | Check | lookup | 48 | 28 | 0 | 0 | 48 | -0.9065 | -0.9706 | 0.9706 | 0.1035 | — |
+| stage-reverse | Check | citation | 64 | 64 | 0 | 0 | 64 | -0.1698 | -0.1609 | 0.1609 | 0.0619 | — |
+| stage-reset | Fit | verdict | 64 | 50 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 18 |
+| stage-reset | Fit | lookup | 48 | 27 | 0 | 0 | 48 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
+| stage-reset | Fit | citation | 64 | 64 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
+| stage-reset | Check | verdict | 64 | 41 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 9 |
+| stage-reset | Check | lookup | 48 | 28 | 0 | 0 | 48 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
+| stage-reset | Check | citation | 64 | 64 | 0 | 0 | 64 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | — |
+
+The NO row also encodes a token in every instruction. State change is the Euclidean distance between final normalized activations divided by the original length and averaged over histories. YES shift measures absolute logit movement for an untouched output row. Interaction measures how much evaluating the same weight change on the new activation alters the predicted logit shift, in absolute value. It excludes runtime rounding. Rival change counts how often a different token led among all other options after setting YES and NO aside.
+
+| File | Split | Stage | State change | YES shift | Interaction | Rival change |
+|---|---|---|---:|---:|---:|---:|
+| stage-guided | Fit | verdict | 2.142% | 0.0574 | 0.0043 | 4.69% |
+| stage-guided | Fit | lookup | 2.429% | 0.1106 | 0.0110 | 0.00% |
+| stage-guided | Fit | citation | 2.348% | 0.0735 | 0.0033 | 0.00% |
+| stage-guided | Check | verdict | 2.090% | 0.0443 | 0.0041 | 3.12% |
+| stage-guided | Check | lookup | 2.413% | 0.1044 | 0.0083 | 2.08% |
+| stage-guided | Check | citation | 2.301% | 0.0558 | 0.0030 | 0.00% |
+| stage-flat | Fit | verdict | 2.180% | 0.0511 | 0.0033 | 1.56% |
+| stage-flat | Fit | lookup | 2.597% | 0.1378 | 0.0031 | 0.00% |
+| stage-flat | Fit | citation | 2.481% | 0.0721 | 0.0036 | 0.00% |
+| stage-flat | Check | verdict | 2.140% | 0.0414 | 0.0030 | 0.00% |
+| stage-flat | Check | lookup | 2.448% | 0.1048 | 0.0035 | 2.08% |
+| stage-flat | Check | citation | 2.485% | 0.0738 | 0.0037 | 0.00% |
+| stage-matched | Fit | verdict | 2.087% | 0.0528 | 0.0023 | 3.12% |
+| stage-matched | Fit | lookup | 2.549% | 0.1303 | 0.0029 | 0.00% |
+| stage-matched | Fit | citation | 2.544% | 0.1570 | 0.0028 | 0.00% |
+| stage-matched | Check | verdict | 2.001% | 0.0385 | 0.0018 | 4.69% |
+| stage-matched | Check | lookup | 2.362% | 0.1088 | 0.0021 | 2.08% |
+| stage-matched | Check | citation | 2.415% | 0.0966 | 0.0027 | 0.00% |
+| stage-reverse | Fit | verdict | 2.159% | 0.0546 | 0.0042 | 0.00% |
+| stage-reverse | Fit | lookup | 2.454% | 0.1166 | 0.0105 | 0.00% |
+| stage-reverse | Fit | citation | 2.489% | 0.0981 | 0.0059 | 0.00% |
+| stage-reverse | Check | verdict | 2.083% | 0.0473 | 0.0039 | 1.56% |
+| stage-reverse | Check | lookup | 2.445% | 0.1101 | 0.0078 | 2.08% |
+| stage-reverse | Check | citation | 2.556% | 0.0690 | 0.0044 | 0.00% |
+
+Reloading uniform compression after all edits reproduced every captured vector and score exactly.
+
+### Can each model find a changed measurement at 24 tokens per action?
+
+The separate private simulation uses new exhibit names, cards and observations. Each model must select its own sources. Each of the 64 searches has a matched reading with the evidence present from the start. Correct searches need both calls, in order, the right verdict and both citations. A pair requires two correct outcomes for opposite readings. Missed counts the teacher’s successes absent from that student at the same budget. Lost compares with the organized parent. Elapsed seconds cover batched generation and local tool execution. MiB totals reported student server buffers.
+
+| File | Task | Correct | Teacher missed by student | Lost vs parent | Seconds | MiB |
+|---|---|---:|---:|---:|---:|---:|
+| teacher | search | 1 | 0 | — | 47.4 | — |
+| teacher | reading | 25 | 0 | — | 47.4 | — |
+| teacher | search pairs | 0 | 0 | — | 47.4 | — |
+| teacher | reading pairs | 4 | 0 | — | 47.4 | — |
+| organized | search | 54 | 1 | 0 | 11.6 | 3,691.20 |
+| organized | reading | 56 | 2 | 0 | 11.6 | 3,691.20 |
+| organized | search pairs | 26 | 0 | 0 | 11.6 | 3,691.20 |
+| organized | reading pairs | 24 | 0 | 0 | 11.6 | 3,691.20 |
+| uniform | search | 49 | 0 | 7 | 10.9 | 3,370.27 |
+| uniform | reading | 58 | 2 | 1 | 10.9 | 3,370.27 |
+| uniform | search pairs | 21 | 0 | 6 | 10.9 | 3,370.27 |
+| uniform | reading pairs | 26 | 0 | 0 | 10.9 | 3,370.27 |
+| restored-ffn | search | 47 | 1 | 7 | 10.3 | 3,370.27 |
+| restored-ffn | reading | 58 | 2 | 1 | 10.3 | 3,370.27 |
+| restored-ffn | search pairs | 21 | 0 | 5 | 10.3 | 3,370.27 |
+| restored-ffn | reading pairs | 26 | 0 | 0 | 10.3 | 3,370.27 |
+| decision-top | search | 47 | 1 | 7 | 10.8 | 3,370.27 |
+| decision-top | reading | 61 | 0 | 0 | 10.8 | 3,370.27 |
+| decision-top | search pairs | 20 | 0 | 6 | 10.8 | 3,370.27 |
+| decision-top | reading pairs | 29 | 0 | 0 | 10.8 | 3,370.27 |
+| decision-bottom | search | 49 | 0 | 7 | 10.8 | 3,370.27 |
+| decision-bottom | reading | 57 | 2 | 1 | 10.8 | 3,370.27 |
+| decision-bottom | search pairs | 21 | 0 | 6 | 10.8 | 3,370.27 |
+| decision-bottom | reading pairs | 26 | 0 | 0 | 10.8 | 3,370.27 |
+| decision-random | search | 49 | 0 | 7 | 11.2 | 3,370.27 |
+| decision-random | reading | 54 | 3 | 3 | 11.2 | 3,370.27 |
+| decision-random | search pairs | 21 | 0 | 6 | 11.2 | 3,370.27 |
+| decision-random | reading pairs | 23 | 0 | 2 | 11.2 | 3,370.27 |
+| decision-matched | search | 49 | 0 | 7 | 10.9 | 3,370.27 |
+| decision-matched | reading | 56 | 1 | 2 | 10.9 | 3,370.27 |
+| decision-matched | search pairs | 21 | 0 | 6 | 10.9 | 3,370.27 |
+| decision-matched | reading pairs | 25 | 0 | 1 | 10.9 | 3,370.27 |
+| decision-reset | search | 49 | 0 | 7 | 10.9 | 3,370.27 |
+| decision-reset | reading | 58 | 2 | 1 | 10.9 | 3,370.27 |
+| decision-reset | search pairs | 21 | 0 | 6 | 10.9 | 3,370.27 |
+| decision-reset | reading pairs | 26 | 0 | 0 | 10.9 | 3,370.27 |
+
+We count one outcome per task at the first failure. Decoy means answering immediately with the unrelated card and measurement. Other first covers all remaining incorrect initial requests. Later means the second request failed. Extra includes requesting a record on a reading. Invalid means the final action after the correct calls was missing or malformed. Citation includes all wrong numeric fields. Verdict means the numbers were right and the decision was wrong. All four requires correct responses under both values of both records for a fixed exhibit and question direction.
+
+| File | Task | Decoy | Other first | Later | Extra | Invalid | Citation | Verdict | Correct /64 | All four /16 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | search | 61 | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| teacher | reading | 0 | 0 | 0 | 33 | 0 | 0 | 6 | 25 | 1 |
+| organized | search | 8 | 0 | 0 | 0 | 0 | 0 | 2 | 54 | 12 |
+| organized | reading | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 56 | 11 |
+| uniform | search | 8 | 0 | 0 | 0 | 0 | 0 | 7 | 49 | 7 |
+| uniform | reading | 0 | 0 | 0 | 4 | 0 | 0 | 2 | 58 | 12 |
+| restored-ffn | search | 12 | 0 | 0 | 0 | 0 | 0 | 5 | 47 | 9 |
+| restored-ffn | reading | 0 | 0 | 0 | 3 | 0 | 0 | 3 | 58 | 11 |
+| decision-top | search | 10 | 0 | 0 | 0 | 0 | 0 | 7 | 47 | 8 |
+| decision-top | reading | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 61 | 14 |
+| decision-bottom | search | 8 | 0 | 0 | 0 | 0 | 0 | 7 | 49 | 7 |
+| decision-bottom | reading | 0 | 0 | 0 | 5 | 0 | 0 | 2 | 57 | 12 |
+| decision-random | search | 8 | 0 | 0 | 0 | 0 | 0 | 7 | 49 | 7 |
+| decision-random | reading | 0 | 0 | 0 | 9 | 0 | 0 | 1 | 54 | 10 |
+| decision-matched | search | 8 | 0 | 0 | 0 | 0 | 0 | 7 | 49 | 7 |
+| decision-matched | reading | 0 | 0 | 0 | 5 | 0 | 0 | 3 | 56 | 11 |
+| decision-reset | search | 8 | 0 | 0 | 0 | 0 | 0 | 7 | 49 | 7 |
+| decision-reset | reading | 0 | 0 | 0 | 4 | 0 | 0 | 2 | 58 | 12 |
+
+### Can each model find a changed measurement at 768 tokens per action?
+
+The separate private simulation uses new exhibit names, cards and observations. Each model must select its own sources. Each of the 64 searches has a matched reading with the evidence present from the start. Correct searches need both calls, in order, the right verdict and both citations. A pair requires two correct outcomes for opposite readings. Missed counts the teacher’s successes absent from that student at the same budget. Lost compares with the organized parent. Elapsed seconds cover batched generation and local tool execution. MiB totals reported student server buffers.
+
+| File | Task | Correct | Teacher missed by student | Lost vs parent | Seconds | MiB |
+|---|---|---:|---:|---:|---:|---:|
+| teacher | search | 64 | 0 | — | 508.9 | — |
+| teacher | reading | 64 | 0 | — | 508.9 | — |
+| teacher | search pairs | 32 | 0 | — | 508.9 | — |
+| teacher | reading pairs | 32 | 0 | — | 508.9 | — |
+
+We count one outcome per task at the first failure. Decoy means answering immediately with the unrelated card and measurement. Other first covers all remaining incorrect initial requests. Later means the second request failed. Extra includes requesting a record on a reading. Invalid means the final action after the correct calls was missing or malformed. Citation includes all wrong numeric fields. Verdict means the numbers were right and the decision was wrong. All four requires correct responses under both values of both records for a fixed exhibit and question direction.
+
+| File | Task | Decoy | Other first | Later | Extra | Invalid | Citation | Verdict | Correct /64 | All four /16 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | search | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 64 | 16 |
+| teacher | reading | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 64 | 16 |
 
 ### Can the organized student retain its unaided reasoning after compression?
 

@@ -50,7 +50,7 @@ YES, NO = 57445, 14089
 CELLS = tuple(itertools.product((0, 1), repeat=3))
 
 
-def example(family, above, relevant, distractor):
+def example(family, above, relevant, distractor, *, pending=False):
     """The target crosses its threshold while the other observation varies independently."""
     split, j = divmod(family, 8)
     if split not in (0, 1) or (above, relevant, distractor) not in CELLS:
@@ -94,6 +94,15 @@ def example(family, above, relevant, distractor):
         "others": [other] if both else ([name, other] if j < 4 else [other, name]),
     }
     calls = [(k, g.e.keys(q)[k]) for k in g.e.NEEDS[q["need"]]]
+    if pending:
+        requests = []
+        for i, (kind, key) in enumerate(calls):
+            system, user = g.h.x.render(q, calls[:i], cat, book)
+            command = ("FACT " if kind == "facts" else "WEB ") + key
+            if g.e.parse(command, True, book) != [kind, key]:
+                raise ValueError("Invalid pending command")
+            requests.append({"system": system, "user": user, "gold": command})
+        return requests
     system, user = g.h.x.render(q, calls, cat, book)
     answer = g.e.target(q, cat)
     if (answer == "YES") != (above == relevant):

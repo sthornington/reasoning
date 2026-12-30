@@ -4726,3 +4726,25 @@ We introduced this diagnostic after inspecting the second set. All first choices
 Report both the thresholded choices and the number of pairs on which the margin is higher for the observation requiring YES. The ordering measurement is invariant to a constant shift. It asks whether the model already separates two histories even if both elicit the same response. This is a post hoc control. It needs independent validation.
 
 For the separate autonomous run, add the frozen scalar to the NO token at every generation step on the uniform file, including requests for evidence. Keep the trained adapter active, use 24 tokens per action and check the generation settings logged by the server for every response. Repeat at zero offset and require all 240 action sequences to match the original run. Count lost searches as well as gains and include readings for which the evidence was present from the start. No tensor changes are needed for this control.
+
+### Can the NO row distinguish when to answer?
+
+**Fit one native row to the stage of the decision.** The constant NO offset improved choices after the right calls, yet it sometimes made the student answer before looking up the measurement. Test whether final activations can carry a correction only when a verdict is due. Use the 1.52 GB uniformly compressed model with its existing tool adapter. The target is the same positive shift learned from the first set of simulated comparisons. We do not give the running model any new instruction about when to answer.
+
+Capture the normalized vector at the final input position, the YES and NO logits and the strongest other token and score. Use three points in each set of eight exhibits.
+
+| Decision point | Distinct histories | Prediction to check | Requested change to NO |
+|---|---:|---|---:|
+| Before the required call | 48 | FACT or WEB | 0 |
+| After the required calls | 64 | YES or NO | +3.3154 |
+| After a correct verdict and a space | 64 | First digit of the card number | 0 |
+
+The two values of a hidden measurement must give identical requests before retrieval. Count each distinct request once. The two sets have different prompts, months and names. Repeat every nineteenth activation after all 352 histories and require exact equality of vectors and scores. Only the first set of 176 activations enters the fit. The second set already informed the hypothesis and is a development check.
+
+Each coordinate in the NO row stores a three-bit code. Keep its scale fixed. The predicted change to the logit from one integer step is the step size times that coordinate of the captured vector. At each iteration choose the single step that most reduces the sum of the three within-stage mean squared errors. Move each coordinate at most once. Stop at 64 changes or when none improves the objective. Exclude steps that do not have an exact opposite around the original code. Within each group of sixteen reserve at least as many unused eligible coordinates as selected ones.
+
+Compare with fitting the same positive shift on all three stages. For the matched control, transfer the selected signed moves to other coordinates sharing the exact same scale, with seed 317173. For the reverse control, negate every selected step. Verify that decoding gives the requested values, that undoing the edit restores every byte of the row and that each exported file differs from the parent only inside the intended row. Keep the adapter identical for all four edits. This experiment changes no deployment size.
+
+**Measure both uses of the row.** NO appears in the prompt itself. Changing the tied input and output row can change the model's hidden state and every output score, including the untouched YES row. Compare the forecast from each fixed original state with a complete forward pass after loading each saved model. Report movement of the normalized state, movement of YES, changes among other candidate tokens and the difference between applying the weight update to the two states. Repeat the unedited deployment after all four files and require exact restoration. Check complete searches and citations separately from these supplied histories. Compare with the earlier private catalog as a follow-up, keeping the original comparison distinct.
+
+**Separate the margin from tool competition.** On the unchanged model, lower the YES score by the amount previously added to NO. For identical inputs these two changes give the same YES minus NO margin. Lowering YES leaves the score of NO relative to each tool unchanged. An existing greedy tool winner should remain ahead when only YES is lowered. A previously winning YES could still give way to a tool or a malformed response. Apply the change at every generation step. Restore the offset to zero and require exact replay of all 240 action sequences.

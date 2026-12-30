@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+The 120B teacher completed one of 64 searches with a short reply allowance. With deliberation it completed all 64 and all 64 readings. On the same simulated tasks the compressed student completed 49 searches and 58 readings with short replies. The eight layers selected for verdict accuracy improved readings to 61 but reduced searches to 47.
+
 The 1.52 GB student lost seven reasoning pairs after compression. It also lost eight official game wins, all because it inserted spaces between the correct letters. On the search tasks, the student sometimes cited the right measurement and still gave the wrong verdict.
 
 [Ranking layers by the hardest verdicts](INQUIRY.md#which-layers-help-when-the-student-cites-the-right-number-but-decides-incorrectly) brought the 1.52 GB file from 139 to 144 searches. An equally large random selection tied it. The 1.86 GB parent completed 147 with the same tool adapter. A [constant shift in the verdict threshold](INQUIRY.md#did-the-selected-layer-edits-improve-discrimination) helped when the right evidence was supplied but cost 27 searches when the model had to act independently.
@@ -9390,6 +9392,63 @@ On [independent searches](reports/cognition.md#what-happens-with-the-trained-too
 After seeing this pattern we tried a [simpler control](ACTIVATIONS.md#could-one-logit-offset-explain-the-observed-improvement). We fitted one constant on the first set, adding 3.3154 to the score of the NO token. On the second set the unchanged uniform file would then [answer 50 of 64 verdicts and 18 of 32 pairs correctly](reports/cognition.md#would-a-single-change-to-the-verdict-threshold-suffice). The constant cannot change how the model orders the observations. This analysis suggests that adjusting the decision threshold can account for the size of the improvement. It leaves open whether a fixed offset would help on new tasks.
 
 **The same offset interfered with independent tool use.** Applying it at every generation step cut successful searches from 139 to 112 and readings from 42 to 38. The model gained nine searches and lost 36. It answered NO before the necessary second lookup in seventeen lost cases. In the other nineteen it retrieved the correct records and copied the right numbers but incorrectly answered NO. Setting the offset back to zero reproduced all 240 action sequences. Improving a verdict with a supplied history can still make the model less likely to obtain that history on its own.
+
+**Lowering YES by the same amount preserved more searches, but still lost ground.** On a fixed history this produces exactly the same YES versus NO margin as raising NO. The scores of tools relative to NO stay unchanged. The model completed 127 of 192 searches, gaining eleven and losing 23 compared with the original 139. All 23 losses came after the required lookups. Four led to extra calls and nineteen to failed answers. Readings fell from 42 to 38 of 48. Restoring the original setting reproduced all 240 action sequences.
+
+This distinction matters for weight edits. A two-token test would give the two shifts identical marks and miss a difference of fifteen completed searches. We are [testing whether activations can guide a change to the NO row](ACTIVATIONS.md#can-the-no-row-distinguish-when-to-answer) that leaves requests and citations intact.
+
+### Did the teacher check which record it was reading?
+
+**On the new simulation the short-budget teacher copied an unrelated observation in 61 of 64 searches.** Each search starts with a record and card for a different exhibit. The requested exhibit has a different name and month. We checked all 61 immediate answers against the private catalog. Each used the distractor's exact card number and numeric measurement. Two other initial replies were invalid. Only one search succeeded with both required requests and a correct answer.
+
+The [24-token result](reports/cognition.md#can-each-model-find-a-changed-measurement-at-24-tokens-per-action) also shows the reverse error. When the requested evidence was already present, the teacher made an unnecessary request on 33 of 64 readings. It answered 25 correctly under the strict protocol and gave the wrong verdict with correct numbers on the other six.
+
+**With deliberation, the same teacher completed every task.** It got both sides of every reversal right and stayed correct when only the unrelated observation changed. The [longer run](reports/cognition.md#can-each-model-find-a-changed-measurement-at-768-tokens-per-action) changed both thinking mode and the token allowance. The comparison cannot isolate the effect of either change.
+
+| Teacher condition | Search /64 | Read /64 | Search pairs /32 | Reading pairs /32 | Generated tokens | Elapsed seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Direct, 24 tokens per action | 1 | 25 | 0 | 4 | 1,651 | 47.4 |
+| Deliberating, 768 tokens per action | 64 | 64 | 32 | 32 | 42,158 | 508.9 |
+
+The longer run includes the time to generate the additional calls the teacher skipped in the short run. Times cover the batched tasks and exclude model loading. The teacher's first score makes it particularly easy to outperform that setting while still losing decisions the teacher can make with more time. We track success against both budgets and keep every lost teacher case visible in the counts.
+
+The [sealed comparison](ACTIVATIONS.md#which-layers-protect-a-verdict-when-two-records-compete) uses eight exhibits. Each question direction has four combinations of the requested reading and the distractor. We vary the two observations independently. The initial question and available evidence are identical within a search pair, so retrieving the relevant record is necessary to get both members right. All models have the same two local tools. The reading control includes the relevant evidence from the outset. The records are simulations and the test covers a specific retrieval task. The 64 searches share eight exhibits and cannot be treated as 64 independent replications.
+
+**On these same cases, compression cost the student five searches overall.** At 24 tokens per action the 1.86 GB parent solved 54 searches and 56 readings. Uniform compression to 1.52 GB gained two searches and lost seven. Of the seven losses, two came from copying the distractor and five came from wrong verdicts with correct citations. The two gains fixed previous distractor errors. Counting only the total of eight distractor errors per file would hide that exchange.
+
+The compressed file gained three readings and lost one. It got both observations right in 21 of 32 search pairs, down from 26, and 26 of 32 reading pairs, up from 24. Holding the requested exhibit and comparison fixed, it answered all four combinations of relevant and unrelated measurements correctly in seven of sixteen search groups. The parent passed twelve.
+
+The student files have the same 3,244,981,248 stored parameters and share the same 1,476,960-byte tool adapter. Lower precision saved 18.11% of the main file. Reported server buffers fell from 3,691 to 3,370 MiB. Batched execution of all 128 tasks took 11.58 and 10.92 seconds respectively in one run each. This measures a file reduction within the student family. The 120B teacher with deliberation still solved fifteen searches and six readings that the short-budget compressed student missed.
+
+**The improvement in independent search on the original catalogs failed to repeat.** The [eight layers chosen for verdict accuracy](INQUIRY.md#which-layers-help-when-the-student-cites-the-right-number-but-decides-incorrectly) had improved searches by five on the original 192 cases. On the new 64 they fixed one wrong verdict, introduced one other wrong verdict and caused two more searches to end with a copied distractor. When the evidence was supplied, the same edit corrected two verdicts and prevented an unnecessary lookup without losing a single reading.
+
+| Student at 24 tokens per action | Searches /64 | Readings /64 | Search pairs /32 | Reading pairs /32 |
+|---|---:|---:|---:|---:|
+| Organized parent | 54 | 56 | 26 | 24 |
+| Uniform compression | 49 | 58 | 21 | 26 |
+| All 26 feed-forward layers corrected | 47 | 58 | 21 | 26 |
+| Highest eight | 47 | 61 | 20 | 29 |
+| Lowest eight | 49 | 57 | 21 | 26 |
+| Random eight | 49 | 54 | 21 | 23 |
+| Matched changes in highest eight | 49 | 56 | 21 | 25 |
+
+The lowest eight, random eight and matched edits retained exactly the same successful searches as uniform compression. Correcting all 26 layers fixed two verdicts but caused four new distractor errors. We need to measure the request and the decision separately whenever we change a weight.
+
+### Can we predict which choices a weight edit will change?
+
+**We predicted all eight token changes on the second set of 176 histories.** A forecast that nothing would change would have been right 168 times. We used the [original activations and a proposed change to 64 three-bit values](ACTIVATIONS.md#can-the-no-row-distinguish-when-to-answer) in the row for NO. We then reloaded the full file and measured its actual choices. Four verdicts and four lookup choices moved to NO. All 168 other choices stayed fixed. This set helped motivate the experiment, so it is a development check. Only the first set supplied activations to fit the edit.
+
+The edit corrected three verdicts and broke one. It also cost two correct requests. The two remaining changes replaced one wrong choice with another. All 64 first digits stayed correct after a supplied verdict. These tests evaluate the first token at each decision point. Completing a search still requires generating every request, interpreting the responses and finishing the answer.
+
+**We reduced interference in the scores without saving any decisions.** We compared two [reloaded files](reports/cognition.md#can-one-tied-row-change-verdicts-while-preserving-lookups). One fit targeted an increase in the score for NO only at the verdict. The other targeted the same increase everywhere. Across the 48 pending lookups the average increase fell from 1.89 to 0.93. At the verdict it stayed close to 1.9. Yet the two files chose the same token in all 176 cases. Even the smaller shift was enough to displace two correct requests.
+
+Moving the same signed steps to different coordinates with matching scales kept verdicts at 41 of 64. It changed one incorrect lookup to another incorrect choice, a change our forecast missed. Reversing the guided edit dropped verdicts to 37 of 64 and complete pairs from nine to five. Restoring the original file reproduced all 352 vectors and scores and the nineteen repeats exactly.
+
+**On the original 192 independent searches the guided edit gained eight successes and lost nine.** Two losses came at the second request and seven at the final response. Readings fell from 42 to 41 of 48, with one gain and two losses. The model completed 138 searches, compared with 139 for uniform compression and 112 for the constant NO offset. The two interventions also differed in the size of the score change at the verdict. This comparison alone cannot tell us how much of the recovery came from targeting a particular stage.
+
+The edit targeting all three stages equally completed 133 searches and 41 readings. It gained eight searches and lost fourteen. The matched control completed 140 searches, gaining one without losing any, and retained all 42 readings. The guided choice of coordinates has yet to demonstrate an advantage over this control.
+
+The next question is whether the model can change the verdict while keeping every correct request ahead of its closest competitor. The average movement in a score misses the individual cases where a small movement changes the action.
 
 ### Did the compact files retain broader reasoning?
 

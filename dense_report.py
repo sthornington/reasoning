@@ -4,6 +4,7 @@ from collections import Counter
 
 import dense_map_report as mapping
 import dense_signal as signal
+import dense_stage_report as stage
 import dense_trial as t
 import dense_verdict_report as verdict
 import rule_anchor_report as a
@@ -79,7 +80,11 @@ def searches(earlier, mode="direct"):
         raise ValueError("Unknown earlier condition")
     if not earlier and not t.marker(d.ORIGINAL, mode).is_file():
         return []
-    lineup = EARLIER if earlier else (*t.ORDER, *mapping.s.ORDER, *verdict.f.ORDER)
+    lineup = (
+        EARLIER
+        if earlier
+        else (*t.ORDER, *mapping.s.ORDER, *verdict.f.ORDER, *d.STAGE_ORDER)
+    )
     path = a.trial.marker if earlier else t.marker
     refs = teacher()
     output = {}
@@ -141,6 +146,8 @@ def searches(earlier, mode="direct"):
         note += " The map rows use the [eight-layer selections](reports/cognition.md#which-corrections-helped-at-both-ends-of-the-layer-sweep). The reset repeats uniform compression."
     if set(d.DECISIONS).intersection(output):
         note += " The decision rows use the [competing measurement test](reports/cognition.md#can-the-model-distinguish-the-requested-reading-from-a-distractor)."
+    if set(d.STAGE).intersection(output):
+        note += " The stage rows use the [single-row intervention](reports/cognition.md#can-one-tied-row-change-verdicts-while-preserving-lookups)."
     return [
         "### Which tool decisions changed after correcting the smaller model?"
         if earlier
@@ -227,7 +234,7 @@ def held():
 def reasoning(mode):
     if mode not in ("ordinary", "reserve", "resident"):
         raise ValueError("Invalid test")
-    order = (*t.PANELS[mode], *mapping.s.ORDER, *verdict.f.ORDER)
+    order = (*t.PANELS[mode], *mapping.s.ORDER, *verdict.f.ORDER, *d.STAGE_ORDER)
     done = [k for k in order if t.marker(k, mode).is_file()]
     if not done:
         return []
@@ -327,6 +334,7 @@ def report():
         *searches(False, "tools"),
         *verdict.broken(),
         *verdict.calibration(),
+        *stage.report(),
         *verdict.blind(),
         *mapping.year(),
         *(line for m in ("reserve", "ordinary", "resident") for line in reasoning(m)),
