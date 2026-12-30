@@ -34945,6 +34945,7 @@ The [registered comparison](ACTIVATIONS.md#does-the-reasoning-gain-repeat-on-new
 | uniform | 51 | 16 | 13 | 16 | 0 | 3 | 3 | 15 | 12 | 330.8 | 3,368.86 |
 | restored-ffn | 55 | 16 | 14 | 16 | 0 | 4 | 5 | 13 | 11 | 332.6 | 3,368.86 |
 | matched-ffn | 50 | 15 | 12 | 16 | 0 | 3 | 4 | 13 | 12 | 313.0 | 3,368.86 |
+| uniform-repeat | 51 | 16 | 13 | 16 | 0 | 3 | 3 | 15 | 12 | 320.0 | 3,368.86 |
 
 Elapsed time covers batched generation. Buffers are the student's reported server allocations. Draws A and B each have half the cases. Missed counts teacher successes absent from the student. Lost shared counts losses among the original parent's teacher successes. Gains and losses compare against uniform compression. Recovered counts original parent successes lost during compression and restored by the edit.
 
@@ -34995,6 +34996,15 @@ Elapsed time covers batched generation. Buffers are the student's reported serve
 | matched-ffn | rule | 2 | 2 | 2 | 1 | 1 | 0 | 0 |
 | matched-ffn | evidence | 7 | 6 | 3 | 3 | 0 | 2 | 0 |
 | matched-ffn | games | 3 | 9 | 12 | 10 | 4 | 4 | 3 |
+| uniform-repeat | unaided | 26 | 25 | 33 | 4 | 0 | 0 | 0 |
+| uniform-repeat | balance | 8 | 8 | 0 | 0 | 0 | 0 | 0 |
+| uniform-repeat | order | 8 | 5 | 3 | 2 | 0 | 0 | 0 |
+| uniform-repeat | grid | 8 | 8 | 0 | 0 | 0 | 0 | 0 |
+| uniform-repeat | logic | 0 | 0 | 16 | 0 | 0 | 0 | 0 |
+| uniform-repeat | riddle | 1 | 2 | 11 | 1 | 0 | 0 | 0 |
+| uniform-repeat | rule | 1 | 2 | 3 | 1 | 0 | 0 | 0 |
+| uniform-repeat | evidence | 8 | 7 | 1 | 1 | 0 | 0 | 0 |
+| uniform-repeat | games | 6 | 6 | 12 | 9 | 0 | 0 | 0 |
 
 We count complete unaided pairs. Each row compares the second file with the first. Teacher gains and losses restrict those changes to pairs the teacher solved. Strongest is the skill with the largest net gain. Remainder removes one such skill. The 95% range resamples pairs within each skill and draw, retaining both versions of each question together. We compute the empirical bootstrap distribution exactly. It measures variation across these examples and cannot establish equivalence or transfer to new task families.
 
@@ -35018,6 +35028,8 @@ We count complete unaided pairs. Each row compares the second file with the firs
 
 The correction beat uniform compression and the matched edit on each draw. This meets the registered test for a repeated advantage in unaided pairs.
 
+Reopening the uniform file reproduced all responses, test actions, token counts and termination states exactly.
+
 ### Did the game formatting problem repeat on the fresh draws?
 
 Spaces uses the existing diagnostic that accepts spaces between three otherwise correct letters. It still requires both legal moves and a completed reply. The official measure is Strict. Both loss columns compare with the 1.86 GB parent under the indicated scoring rule.
@@ -35029,6 +35041,7 @@ Spaces uses the existing diagnostic that accepts spaces between three otherwise 
 | uniform | 24 | 12 | 23 | 9 | 1 |
 | restored-ffn | 23 | 11 | 21 | 10 | 2 |
 | matched-ffn | 24 | 12 | 23 | 10 | 1 |
+| uniform-repeat | 24 | 12 | 23 | 9 | 1 |
 
 ### How much error reaches later layers on the CPU?
 
@@ -35360,6 +35373,96 @@ Each of the first three columns below counts distinct prompts where the unconstr
 | shuffle | 969/969 | 16/16 | 73/98 | 13/16 | 1083 | 55972 | 21.56 |
 | explicit | 969/969 | 16/16 | 172/197 | 13/16 | 1182 | 61318 | 22.88 |
 | reopen | 969/969 | 16/16 | 143/177 | 13/16 | 1162 | 60238 | 22.02 |
+
+### Which layer responds to the order of the same answers?
+
+The [intervention](ACTIVATIONS.md#does-the-order-of-the-answers-interfere-with-counting) replaced the last prompt position before a single down projection. Order averages 18 directed swaps between correctly and incorrectly counted arrangements of two YES answers. Its sign follows the original successful orders under both phrasings. Number averages 24 directed swaps that add or remove one YES. Both measure the signed change in the score for two minus one. Identity swaps and full rollback had to reproduce the original logits.
+
+| Wording | Layer | Order | Number |
+|---|---:|---:|---:|
+| original | 0 | +0.0118 | +0.0103 |
+| original | 1 | -0.0012 | +0.0081 |
+| original | 2 | -0.0053 | +0.0078 |
+| original | 3 | +0.0162 | +0.0096 |
+| original | 4 | +0.0027 | +0.0102 |
+| original | 5 | -0.0064 | +0.0078 |
+| original | 6 | -0.0093 | +0.0164 |
+| original | 7 | -0.0113 | -0.0193 |
+| original | 8 | +0.0108 | +0.0084 |
+| original | 9 | +0.0128 | -0.0142 |
+| original | 10 | +0.0003 | +0.0084 |
+| original | 11 | +0.0201 | +0.0028 |
+| original | 12 | -0.0382 | -0.0007 |
+| original | 13 | +0.0827 | -0.0415 |
+| original | 14 | +0.0708 | -0.0110 |
+| original | 15 | +0.0347 | -0.0868 |
+| original | 16 | +0.2495 | -0.1851 |
+| original | 17 | +0.0447 | +0.1634 |
+| original | 18 | +0.2427 | +0.2208 |
+| original | 19 | +0.1963 | +0.4584 |
+| original | 20 | +0.3338 | +1.0548 |
+| original | 21 | +0.3886 | +1.1688 |
+| original | 22 | +0.8826 | +1.6420 |
+| original | 23 | +0.5198 | +1.7580 |
+| original | 24 | +0.0134 | +1.5373 |
+| original | 25 | -0.7016 | -0.3927 |
+| changed | 22 | +0.3336 | +2.4825 |
+
+Layer 22 had the largest order effect on the original wording. The swap file adds a rank-one change to its down projection using the mean difference in hidden activations between the two sets of orders. The input factor targets the three missed sequences, with zero targets for all others and 512 earlier histories. After rounding the largest absolute coefficient on those histories was 0.000087. Earlier histories use reconstructed activations. The whole model is evaluated separately.
+
+Outcome is the earlier teacher-guided truth edit. Swap includes both edits in 46,560 bytes. Inverse negates the new direction. Permute shuffles its output coordinates. Bonus uses outcome with a +1.341 shift on the score for two during count decisions only. We used the midpoint of the range that solved all original orders. Reopen requires all recorded logits to match outcome after removing the new edit.
+
+### Does removing the order effect improve counting?
+
+Repeat uses the 16 original orders. The next 144 prompts use a new phrasing, count NO, count blue cards, or use lists of three, five or six items. Counts range from zero to four. Longer lists with larger counts were excluded. The second phrasing was used to check the locked site. It did not enter the fit. All rows use the same teacher-trained truth adapter. Gains and losses refer to the 144 transfer prompts relative to outcome.
+
+| File | Repeat /16 | Phrasing /16 | NO /16 | Blue /16 | Length /96 | Transfer /144 | Gained | Lost | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| outcome | 13 | 11 | 9 | 13 | 81 | 114 | 0 | 0 | 3.70 |
+| swap | 15 | 11 | 12 | 13 | 81 | 117 | 4 | 1 | 3.61 |
+| bonus | 16 | 14 | 11 | 14 | 89 | 128 | 16 | 2 | 3.66 |
+| inverse | 13 | 11 | 9 | 13 | 82 | 115 | 1 | 0 | 3.67 |
+| permute | 13 | 11 | 9 | 13 | 82 | 115 | 1 | 0 | 3.75 |
+| reopen | 13 | 11 | 9 | 13 | 81 | 114 | 0 | 0 | 3.63 |
+
+### Can the count edit repair a complete chain of decisions?
+
+These are the same puzzles as the first truth study. All 16 distinct count inputs were used for fitting. We reran the full student at every stage. Counts use the student’s own YES and NO decisions as the reference. A verified group requires every judgment, count and choice to be correct. Kept and missed use final answers on groups the teacher solved. Gains and losses compare final-answer groups with outcome.
+
+| File | Panel | Truth calls | Counts | Answers | Groups | Verified | Gained | Lost | Kept | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| outcome | Letter | 1528/1536 | 334/384 | 71/96 | 11/24 | 9 | 0 | 0 | 5/13 | 8 |
+| outcome | Other | 1760/1920 | 380/480 | 74/120 | 8/30 | 6 | 0 | 0 | — | — |
+| outcome | Names | 462/512 | 111/128 | 20/32 | 8/16 | 3 | 0 | 0 | 8/16 | 8 |
+| swap | Letter | 1528/1536 | 368/384 | 88/96 | 19/24 | 17 | 8 | 0 | 10/13 | 3 |
+| swap | Other | 1764/1920 | 452/480 | 87/120 | 12/30 | 11 | 5 | 1 | — | — |
+| swap | Names | 462/512 | 124/128 | 20/32 | 8/16 | 5 | 1 | 1 | 8/16 | 8 |
+| bonus | Letter | 1528/1536 | 384/384 | 92/96 | 22/24 | 22 | 11 | 0 | 11/13 | 2 |
+| bonus | Other | 1760/1920 | 480/480 | 88/120 | 13/30 | 12 | 7 | 2 | — | — |
+| bonus | Names | 462/512 | 128/128 | 22/32 | 9/16 | 6 | 2 | 1 | 9/16 | 7 |
+| inverse | Letter | 1528/1536 | 334/384 | 71/96 | 11/24 | 9 | 0 | 0 | 5/13 | 8 |
+| inverse | Other | 1760/1920 | 380/480 | 74/120 | 8/30 | 6 | 0 | 0 | — | — |
+| inverse | Names | 462/512 | 111/128 | 20/32 | 8/16 | 3 | 0 | 0 | 8/16 | 8 |
+| permute | Letter | 1528/1536 | 334/384 | 71/96 | 11/24 | 9 | 0 | 0 | 5/13 | 8 |
+| permute | Other | 1764/1920 | 380/480 | 76/120 | 9/30 | 7 | 1 | 0 | — | — |
+| permute | Names | 462/512 | 111/128 | 20/32 | 8/16 | 3 | 0 | 0 | 8/16 | 8 |
+| reopen | Letter | 1528/1536 | 334/384 | 71/96 | 11/24 | 9 | 0 | 0 | 5/13 | 8 |
+| reopen | Other | 1760/1920 | 380/480 | 74/120 | 8/30 | 6 | 0 | 0 | — | — |
+| reopen | Names | 462/512 | 111/128 | 20/32 | 8/16 | 3 | 0 | 0 | 8/16 | 8 |
+
+### Can the logic edits coexist with a search adapter?
+
+Search uses the frozen rank-four task adapter with 24 tokens per action. Zero, outcome and swap store the same rank-eight layout of 1,474,560 parameters and 2,951,520 bytes. Zero adds only empty columns. Changes compare with zero. Missed counts successes of the deliberating teacher. The reading control supplies the evidence.
+
+The zero control changed some original actions.
+
+| File | Search /192 | Gained | Lost | Missed teacher | Read /48 | Gained | Lost | Missed teacher | Seconds | Buffers MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 139 | 1 | 4 | 53 | 42 | 0 | 0 | 6 | 21.0 | 3,370.27 |
+| zero | 142 | 0 | 0 | 50 | 42 | 0 | 0 | 6 | 20.5 | 3,371.67 |
+| outcome | 140 | 2 | 4 | 52 | 43 | 1 | 0 | 5 | 20.4 | 3,371.67 |
+| swap | 140 | 2 | 4 | 52 | 43 | 1 | 0 | 5 | 20.4 | 3,371.67 |
+| reopen | 139 | 1 | 4 | 53 | 42 | 0 | 0 | 6 | 20.3 | 3,370.27 |
 
 ### Did the tied rows improve independent decisions?
 

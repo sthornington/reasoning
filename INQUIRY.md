@@ -1,8 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-On two fresh draws the 1.52 GB student with corrected weights kept 51 of the teacher’s 80 unaided wins. Uniform compression and its 1.86 GB parent each preserved 47 of the teacher’s wins. The correction beat two controls on each draw, but lost ground on evidence and games. A separate 23 KB edit helped on letter puzzles and tied a simple threshold on named puzzles.
+On two fresh draws the 1.52 GB student with corrected weights kept 51 of the teacher’s 80 unaided wins. Uniform compression and its 1.86 GB parent each preserved 47 of the teacher’s wins. The correction beat two controls on each draw, but lost ground on evidence and games. In a separate 21-step puzzle test the student solved 22 of 24 letter groups after a 23 KB edit and a counting adjustment. It still missed two groups the teacher solved.
 
-[What did the student learn from final answers?](INQUIRY.md#what-did-the-student-learn-from-final-answers) · [How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
+[What happens when we repair the count?](INQUIRY.md#what-happens-when-we-repair-the-count) · [What did the student learn from final answers?](INQUIRY.md#what-did-the-student-learn-from-final-answers) · [How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
 
 The 120B teacher completed one of 64 searches with a short reply allowance. With deliberation it completed all 64 and all 64 readings. On the same simulated tasks the compressed student completed 49 searches and 58 readings with short replies. The eight layers selected for verdict accuracy improved readings to 61 but reduced searches to 47.
 
@@ -9423,7 +9423,29 @@ Each letter group requires four correct answers. The final-answer edit kept ever
 
 The 120B teacher solved all 16 named pairs. The edited student traded one pair for another against the threshold. Both got every step right on the same three pairs. [The independent step scores and timings](reports/cognition.md#can-the-student-solve-a-puzzle-one-statement-at-a-time) expose a second problem. All six runs counted only one YES for the same three of six possible arrangements containing two. The unedited replay reproduced every recorded output after the adapters were removed.
 
-These scores cannot be added to the unaided results above. A next test is to swap activations between equal-count permutations and between different counts, then see whether an edit can remove the ordering error without disrupting the truth judgments.
+These scores cannot be added to the unaided results above. Reloading the uniform file for that broader benchmark reproduced the original answers, game actions, lengths and termination states.
+
+### What happens when we repair the count?
+
+**A fixed score adjustment solved more puzzles than the second weight edit.** With the earlier truth adapter and a fixed adjustment to its counting scores it solved all four versions of 22 letter groups. It got every intermediate judgment and count right in each of those 22. Only 11 of the 13 groups the 120B teacher solved are among them. The teacher answered each complete puzzle directly. The student needed a controller and 21 restricted decisions.
+
+[Swapping one activation at a time](reports/cognition.md#which-layer-responds-to-the-order-of-the-same-answers) identified layer 22, counting from zero. Reordering two YES and two NO answers should leave the count unchanged. The model frequently moved from two to one instead. Moving an activation between a successful order and a failed one shifted the score difference by 0.883 on average. With different wording the effect fell to 0.334. A change in the actual number of YES answers moved the scores even more, by 1.642 and 2.482 respectively.
+
+We used the mean activation difference between successful and failed orders for a rank-one change to the layer’s down projection. The comparison adds 1.341 to the score for two on count decisions only. We fitted both interventions on all 16 possible input lists. Every row retains the original teacher-trained truth edit.
+
+| Further change | Original counts /16 | New counts /144 | Letter groups /24 | Teacher wins kept /13 | Other groups /30 | Named pairs /16 |
+|---|---:|---:|---:|---:|---:|---:|
+| None | 13 | 114 | 11 | 5 | 8 | 8 |
+| Layer 22 | 15 | 117 | 19 | 10 | 12 | 8 |
+| Constant count adjustment | 16 | 128 | 22 | 11 | 13 | 9 |
+| Reversed weight edit | 13 | 115 | 11 | 5 | 8 | 8 |
+| Shuffled weight edit | 13 | 115 | 11 | 5 | 9 | 8 |
+
+The weight edit kept all 11 earlier successes and added eight on the letter panel. It gained one named pair and lost another. [Step-by-step scores](reports/cognition.md#can-the-count-edit-repair-a-complete-chain-of-decisions) show that just six of the nine named wins with the constant adjustment passed every intermediate check. The puzzle runs reuse the calibration lists many times, so they measure the consequences of a repair. They cannot establish transfer to new counting problems.
+
+On [144 different counting prompts](reports/cognition.md#does-removing-the-order-effect-improve-counting) the entire net gain of three for the weight edit came from counting NO. The fixed adjustment gained 16 and lost two. That comparison rules out a claim that this particular weight edit was necessary to get the improvement.
+
+**The two logic edits together still lost searches.** [Repacking the tool adapter](reports/cognition.md#can-the-logic-edits-coexist-with-a-search-adapter) with zero-filled columns changed its score from 139 to 142 of 192. Against this matched layout, adding the truth edit gained two searches and lost four. Readings improved from 42 to 43 of 48. Adding the layer-22 change left the same cases solved in both categories. Reloading the original tool adapter reproduced the earlier actions exactly. The count bonus is a controller adjustment with no effect outside count prompts.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

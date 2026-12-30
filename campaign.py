@@ -435,10 +435,16 @@ def sequence_jobs():
                             yield rule_vote_blind.teacher_job()
                             yield from rule_vote_scope.jobs()
                             yield from rule_vote_blind.diagnostic_jobs()
+                            import dense_alias_direct
+                            import dense_alias_trial
                             import dense_atoms
                             import dense_atoms_trial
                             import dense_bias
                             import dense_blind
+                            import dense_count
+                            import dense_count_fit
+                            import dense_count_tools
+                            import dense_count_trial
                             import dense_decision_files
                             import dense_deduction
                             import dense_flow
@@ -489,8 +495,16 @@ def sequence_jobs():
                             yield from holdout_jobs[5:6]
                             yield from dense_atoms_trial.jobs()
                             yield from holdout_jobs[6:]
+                            yield from dense_count.jobs()
+                            yield dense_count_fit.job()
+                            yield from dense_count_trial.jobs("counts")
+                            yield from dense_count_trial.jobs("puzzles")
+                            yield from dense_count_tools.jobs("tools")
+                            yield from dense_alias_direct.jobs()
+                            yield from dense_alias_trial.jobs()
                             yield from dense_flow.follow()
                             yield from dense_path_metrics.jobs()
+                            yield from dense_count_tools.jobs("reserve")
                             yield from dense_flow.trials(("tools", "reserve"))
                             yield from dense_output_trial.jobs("reserve")
                             yield from (trial for trial in first_trials if trial.command[-1] == "year")
