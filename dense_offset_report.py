@@ -31,6 +31,7 @@ import dense_path_vote as path_vote
 import dense_quiet_report as quiet
 import dense_request_order_report as request_order
 import dense_rule_deadline_report as deadline
+import dense_rule_reversal as reversal
 import dense_scale_pairs as pairs
 import dense_shield13_report as shield
 import dense_start_report as start_write
@@ -663,5 +664,6 @@ def report(teachers):
         *start_write.report(),
         *deadline.report(),
         *turn.report(),
+        *reversal.report(),
         *factor.report(),
     ]

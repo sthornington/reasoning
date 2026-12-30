@@ -44955,6 +44955,8 @@ The teacher controlled its own stopping within 768 tokens. It used 158,188 token
 | Model | Groups /56 | Count pairs /112 | Equivalent pairs /112 | One /112 | Three /112 | Three highest /28 | Four possible /28 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 120B | 15 | 59 | 54 | 75 | 79 | 19 | 21 |
+| dual | 0 | 12 | 10 | 15 | 80 | 24 | 15 |
+| self | 1 | 5 | 15 | 27 | 34 | 8 | 8 |
 
 For each class of 112 questions, Missing includes noncandidate, unfinished and unstable responses. Same gives the number of times the same name was chosen on both questions among pairs of legal answers. High gives the fraction of legal choices that maximize the truth count among problems where the target differs from that maximum. The equivalent pairs have the same correct name. The count pairs require a change of name.
 
@@ -44962,6 +44964,36 @@ For each class of 112 questions, Missing includes noncandidate, unfinished and u
 |---|---|---:|---:|---:|---:|
 | 120B | middle-tie | 37 | 0/27 | 26/26 | 0/36 |
 | 120B | four-distinct | 33 | 0/32 | 28/28 | 0/60 |
+| dual | middle-tie | 18 | 15/38 | 9/38 | 15/39 |
+| dual | four-distinct | 19 | 13/37 | 6/37 | 28/65 |
+| self | middle-tie | 0 | 18/56 | 27/56 | 16/56 |
+| self | four-distinct | 1 | 25/55 | 17/55 | 30/83 |
+
+Gains and losses refer only to decisions the teacher solved. Each row compares identical cases with the indicated baseline.
+
+| Model | Baseline | Metric | Teacher | Kept | Missing | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|
+| dual | – | groups | 15 | 0 | 15 | – | – |
+| dual | – | count | 59 | 5 | 54 | – | – |
+| dual | – | equivalent | 54 | 3 | 51 | – | – |
+| dual | – | one | 75 | 12 | 63 | – | – |
+| dual | – | three | 79 | 58 | 21 | – | – |
+| dual | – | three-highest | 19 | 18 | 1 | – | – |
+| dual | – | four-possible | 21 | 10 | 11 | – | – |
+| self | dual | groups | 15 | 0 | 15 | 0 | 0 |
+| self | dual | count | 59 | 3 | 56 | 3 | 5 |
+| self | dual | equivalent | 54 | 9 | 45 | 8 | 2 |
+| self | dual | one | 75 | 18 | 57 | 13 | 7 |
+| self | dual | three | 79 | 24 | 55 | 8 | 42 |
+| self | dual | three-highest | 19 | 6 | 13 | 1 | 13 |
+| self | dual | four-possible | 21 | 6 | 15 | 4 | 8 |
+
+| File | Order | Changed paths | Bytes | Buffers MiB | Seconds | Tokens |
+|---|---|---:|---:|---:|---:|---:|
+| dual | first | 0 | 1,523,447,040 | 3,585.38 | 204.71 | 165524 |
+| dual | mixed | 0 | 1,523,447,040 | 3,585.38 | 206.33 | 165524 |
+| self | first | 0 | 1,523,447,040 | 3,585.38 | 38.69 | 10713 |
+| self | mixed | 0 | 1,523,447,040 | 3,585.38 | 39.50 | 10713 |
 
 ### Does a constant opening transfer to new rules?
 
@@ -45016,6 +45048,29 @@ The matched teacher comparison is pending.
 The [sorting experiment](ACTIVATIONS.md#can-we-reuse-a-weak-adapter-direction-to-initiate-work) identifies the weakest of four directions by activity on 672 fitting histories. Removed silences it. Rotated writes in the mean target gradient direction. Projected uses the component within the old output space, rescaled to the same length. All three have four slots, the original file size and no controller override. The questions have appeared in earlier measurements.
 
 The slot comparison is pending.
+
+### Can reversing all four clues rescue an exact count?
+
+The [wording test](ACTIVATIONS.md#is-the-same-deduction-easier-after-reversing-the-wording) reuses independently generated answers. Negate each of four clues and change the requested number from one to three or three to one. The correct name stays the same. Every transformed question matched its recorded partner. The same rule applies to all questions in each row without seeing any names chosen by a model.
+
+Each row starts from 112 original questions asking for the indicated number. Before and after count correct decisions. Teacher counts successes of the ordinary teacher on the original wording. Both kept columns and the last two columns restrict the comparison to those teacher successes. Opposite rows reuse the same decisions in reverse.
+
+| File | Asked | Before | After | Gained | Lost | Teacher | Kept before | Kept after | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 1 | 75 | 79 | 25 | 21 | 75 | 75 | 54 | 0 | 21 |
+| 120B | 3 | 79 | 75 | 21 | 25 | 79 | 79 | 54 | 0 | 25 |
+| dual | 1 | 15 | 80 | 70 | 5 | 75 | 12 | 55 | 47 | 4 |
+| dual | 3 | 80 | 15 | 5 | 70 | 79 | 58 | 7 | 2 | 53 |
+| self | 1 | 27 | 34 | 19 | 12 | 75 | 18 | 25 | 14 | 7 |
+| self | 3 | 34 | 27 | 12 | 19 | 79 | 24 | 22 | 10 | 12 |
+
+Each of 56 groups contains two decisions asking for one and two asking for three. The two decisions at a given count have opposite clues and different correct names. Both must be correct for that count to pass. Only the last column requires all four original responses to be correct.
+
+| File | Pass one | Pass three | Three only | One only | All four |
+|---|---:|---:|---:|---:|---:|
+| 120B | 23 | 29 | 14 | 8 | 15 |
+| dual | 0 | 27 | 27 | 0 | 0 |
+| self | 2 | 4 | 3 | 1 | 1 |
 
 ### Can we choose compact attention weights from their effect on the final prediction?
 

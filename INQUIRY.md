@@ -10888,6 +10888,29 @@ Each group asks four questions. Changing the requested number of true statements
 
 The teacher generated 158,188 tokens in 1,384 seconds. Both students and teacher have a limit of 768 per question. The students reserve space for an answer. We kept the [original comparison](reports/cognition.md#does-changing-one-rule-token-change-the-answer) and added a [separate teacher run](reports/cognition.md#what-if-the-teacher-also-reserves-time-for-its-answer) using the same timing rule as the students.
 
+### Can the two students follow a change of rule?
+
+Both 3.25B students repeated their entire paths in shuffled order. Each cell under a capability counts teacher successes the student retained. The times include generation for 224 questions in the first order.
+
+| Student | Change /59 | Equivalent /54 | Complete /15 | One /75 | Three /79 | Tokens | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Dual | 5 | 3 | 0 | 12 | 58 | 165,524 | 204.71 |
+| Self | 3 | 9 | 0 | 18 | 24 | 10,713 | 38.69 |
+
+Training for short deductions made Self much faster. It lost all five changing-rule pairs that Dual had shared with the teacher and gained three others. It gained eight equivalent pairs and lost two. Self solved one complete group the teacher had missed. Neither student retained any of the teacher's 15 complete groups.
+
+### Why does the wording of an equivalent decision matter?
+
+Consider a puzzle with four statements. If exactly one is true, exactly three of their negations are true. Negating every statement and asking for three leaves the correct name unchanged. We [checked every transformed question](reports/cognition.md#can-reversing-all-four-clues-rescue-an-exact-count) against the corresponding recorded prompt. This comparison uses the answer already generated for that wording, with no selection by score.
+
+| Model | Correct asking for one /112 | Correct after reversal /112 | Gained | Lost | Kept from the original 75 teacher successes |
+|---|---:|---:|---:|---:|---:|
+| 120B | 75 | 79 | 25 | 21 | 75 → 54 |
+| Dual | 15 | 80 | 70 | 5 | 12 → 55 |
+| Self | 27 | 34 | 19 | 12 | 18 → 25 |
+
+The large effect was specific to Dual. For the two different names in each group it got both right on 27 of 56 groups when asking for three and on none when asking for one. Self got both on four groups asking for three and two asking for one. These questions were already used to identify the asymmetry. Rewriting this exact form of a puzzle is a diagnostic. It requires no weight change and gives no evidence of improvement on unfamiliar reasoning tasks.
+
 ### Did the same opening restore other skills?
 
 **Partly.** We used the identical first token on every problem and at every game turn. The [broader comparison](reports/cognition.md#what-did-the-short-deduction-training-change-outside-the-lesson) used the same Self weights and the same two draws as before. All generated paths, answers and game records repeated after shuffling.

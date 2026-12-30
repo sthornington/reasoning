@@ -918,6 +918,8 @@ def sequence_jobs():
                                     rule_first = {"count-rule-dual", "count-rule-self"}
                                     yield from (w for w in rule_trials if w.key in rule_first)
                                     yield dense_turn.job()
+                                    compact_rule = "count-rule-" + dense_count_rule_trial.LOCAL
+                                    yield next(w for w in rule_trials if w.key == compact_rule)
                                     turns = list(dense_start_trial.jobs(dense_turn))
                                     starts = list(dense_start_trial.jobs())
                                     yield starts[0]
@@ -935,7 +937,7 @@ def sequence_jobs():
                                     yield from broad[1:]
                                     yield from factors[1:]
                                     yield from prefixes[:2]
-                                    yield from (w for w in rule_trials if w.key not in rule_first)
+                                    yield from (w for w in rule_trials if w.key not in rule_first | {compact_rule})
                                     yield from attention_trials[3:]
                                     yield from prefixes[2:]
                                 yield from shield_tools[4 + layout_index::3]
