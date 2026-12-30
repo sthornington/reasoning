@@ -467,6 +467,10 @@ def sequence_jobs():
                             import dense_decision_fit
                             import dense_deduction
                             import dense_family_trial
+                            import dense_finish_edit
+                            import dense_finish_probe
+                            import dense_finish_trial
+                            import dense_finish_year
                             import dense_five
                             import dense_five_fit
                             import dense_five_report
@@ -785,16 +789,29 @@ def sequence_jobs():
                             yield from dense_quiet_trial.study.jobs("tools")
                             quiet_reason = tuple(dense_quiet_trial.study.jobs("reason"))
                             yield from quiet_reason[:1]
+                            yield from dense_finish_probe.jobs()
+                            yield from dense_finish_edit.jobs()
+                            finish_tools = tuple(dense_finish_trial.study.jobs("tools"))
+                            finish_reason = tuple(dense_finish_trial.study.jobs("reason"))
+                            yield from finish_tools[:3]
+                            yield from quiet_reason[3:4]
+                            finish_year = tuple(dense_finish_year.jobs())
+                            yield from finish_year[:3]
                             yield from tile_reason[:1]
+                            yield from finish_tools[3:9]
                             matched_reasoning, later_reasoning = dense_reason_order.sequence()
                             yield from matched_reasoning
-                            yield from quiet_reason[1:4]
+                            yield from finish_tools[9:]
+                            yield from quiet_reason[1:3]
+                            yield from finish_year[3:]
+                            yield from finish_reason[:3]
                             yield from cue_reason[:2]
                             threshold_long = threshold.pop("threshold-teacher-work")
                             yield from threshold.values()
                             yield from mixed_reason[1:2]
                             yield from tile_reason[1:2]
                             yield from quiet_reason[4:9]
+                            yield from finish_reason[3:9]
                             yield from year_swaps[4:]
                             history_reason = tuple(dense_history_trial.jobs("reason"))
                             yield from history_reason[:2]
@@ -802,6 +819,7 @@ def sequence_jobs():
                             yield from mixed_reason[2:]
                             yield threshold_long
                             yield from quiet_reason[9:]
+                            yield from finish_reason[9:]
                             yield from offset_tools[6:]
                             yield from cue_reason[2:]
                             yield from scale_reason[4:]

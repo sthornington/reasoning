@@ -675,6 +675,7 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="inquiry.html#how-much-reasoning-did-the-same-file-recover">Reasoning and search in a single file →</a> &nbsp;
 <a href="inquiry.html#can-one-adapter-protect-reasoning-and-tool-use">Separating reasoning and search in one file →</a> &nbsp;
 <a href="inquiry.html#could-we-compensate-for-errors-already-in-the-input">Choosing weights to compensate for earlier errors →</a> &nbsp;
 <a href="inquiry.html#does-a-good-weight-choice-depend-on-the-incoming-state">Swapping the inputs to each layer →</a> &nbsp;

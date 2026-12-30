@@ -41006,14 +41006,23 @@ Original uses the starting adapter. Restore requires exact replay after testing 
 | parent | original | 136 | 58 | 41 | 18 | 3,370.27 | 20.59 |
 | parent | dual | 124 | 51 | 40 | 17 | 3,370.27 | 22.29 |
 | parent | active | 130 | 51 | 40 | 17 | 3,370.27 | 22.41 |
+| parent | permuted | 56 | 18 | 36 | 14 | 3,370.27 | 21.75 |
+| parent | matched | 86 | 31 | 39 | 16 | 3,370.27 | 22.24 |
+| parent | restore | 136 | 58 | 41 | 18 | 3,370.27 | 20.69 |
 | conditional | bare | 0 | 0 | 1 | 0 | 3,107.41 | 19.31 |
 | conditional | original | 68 | 19 | 20 | 6 | 3,108.57 | 19.31 |
 | conditional | dual | 36 | 5 | 27 | 8 | 3,108.57 | 20.38 |
 | conditional | active | 42 | 7 | 26 | 8 | 3,108.57 | 19.98 |
+| conditional | permuted | 2 | 0 | 14 | 0 | 3,108.57 | 14.78 |
+| conditional | matched | 19 | 2 | 17 | 0 | 3,108.57 | 20.18 |
+| conditional | restore | 68 | 19 | 20 | 6 | 3,108.57 | 19.55 |
 | local | bare | 2 | 0 | 29 | 8 | 3,107.41 | 11.06 |
 | local | original | 41 | 12 | 21 | 5 | 3,108.57 | 17.48 |
 | local | dual | 51 | 13 | 34 | 13 | 3,108.57 | 17.39 |
 | local | active | 53 | 14 | 34 | 13 | 3,108.57 | 17.32 |
+| local | permuted | 10 | 3 | 28 | 11 | 3,108.57 | 17.40 |
+| local | matched | 21 | 5 | 33 | 12 | 3,108.57 | 18.73 |
+| local | restore | 41 | 12 | 21 | 5 | 3,108.57 | 17.64 |
 
 | Layout | File | Correct /192 | Wrong tool | Wrong key | Answer | Invalid or cut | Paired starts /96 | Extra calls /48 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -41021,14 +41030,23 @@ Original uses the starting adapter. Restore requires exact replay after testing 
 | parent | original | 167 | 24 | 0 | 1 | 0 | 83 | 0 |
 | parent | dual | 166 | 26 | 0 | 0 | 0 | 83 | 2 |
 | parent | active | 167 | 25 | 0 | 0 | 0 | 83 | 2 |
+| parent | permuted | 125 | 57 | 0 | 10 | 0 | 61 | 3 |
+| parent | matched | 146 | 44 | 0 | 2 | 0 | 71 | 2 |
+| parent | restore | 167 | 24 | 0 | 1 | 0 | 83 | 0 |
 | conditional | bare | 23 | 61 | 6 | 4 | 98 | 10 | 1 |
 | conditional | original | 155 | 11 | 2 | 3 | 21 | 76 | 10 |
 | conditional | dual | 123 | 49 | 5 | 7 | 8 | 57 | 8 |
 | conditional | active | 131 | 42 | 2 | 6 | 11 | 60 | 7 |
+| conditional | permuted | 20 | 49 | 12 | 105 | 6 | 9 | 14 |
+| conditional | matched | 90 | 66 | 17 | 13 | 6 | 43 | 12 |
+| conditional | restore | 155 | 11 | 2 | 3 | 21 | 76 | 10 |
 | local | bare | 9 | 16 | 2 | 145 | 20 | 2 | 0 |
 | local | original | 100 | 23 | 18 | 10 | 41 | 45 | 4 |
 | local | dual | 103 | 46 | 23 | 11 | 9 | 49 | 6 |
 | local | active | 108 | 40 | 18 | 10 | 16 | 49 | 6 |
+| local | permuted | 26 | 100 | 25 | 39 | 2 | 11 | 11 |
+| local | matched | 46 | 95 | 34 | 11 | 6 | 19 | 8 |
+| local | restore | 100 | 23 | 18 | 10 | 41 | 45 | 4 |
 
 Among complete searches solved by both the starting adapter and the deliberating teacher, where did an edit first fail? Opening includes all first-call errors. Later means an incorrect required follow-up. Extra means another call after obtaining all evidence. Citation includes the record and the reported value.
 
@@ -41036,10 +41054,19 @@ Among complete searches solved by both the starting adapter and the deliberating
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | parent | dual | 19 | 2 | 0 | 12 | 0 | 0 | 5 |
 | parent | active | 14 | 1 | 0 | 9 | 0 | 0 | 4 |
+| parent | permuted | 90 | 48 | 0 | 37 | 0 | 0 | 5 |
+| parent | matched | 56 | 19 | 0 | 31 | 0 | 0 | 6 |
+| parent | restore | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | conditional | dual | 32 | 16 | 5 | 7 | 0 | 0 | 4 |
 | conditional | active | 27 | 13 | 5 | 5 | 0 | 0 | 4 |
+| conditional | permuted | 64 | 53 | 0 | 0 | 9 | 1 | 1 |
+| conditional | matched | 48 | 32 | 4 | 10 | 0 | 0 | 2 |
+| conditional | restore | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | local | dual | 11 | 3 | 2 | 0 | 0 | 3 | 3 |
 | local | active | 8 | 3 | 2 | 0 | 0 | 0 | 3 |
+| local | permuted | 31 | 29 | 1 | 0 | 0 | 0 | 1 |
+| local | matched | 26 | 23 | 1 | 1 | 0 | 1 | 0 |
+| local | restore | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Kept and Missed partition the teacher's successes. Extra counts successes beyond them. Gained and Lost compare teacher successes with those retained by the original adapted file. Lost from bare uses the unadapted file as the reference instead. Counts overlap across tasks and budgets.
 
@@ -41077,6 +41104,30 @@ Kept and Missed partition the teacher's successes. Extra counts successes beyond
 | parent | active | 768 | reading | 40 | 48 | 40 | 8 | 0 | 1 | 2 | 1 |
 | parent | active | 768 | search pairs | 51 | 93 | 49 | 44 | 2 | 5 | 11 | 1 |
 | parent | active | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 | 1 | 0 |
+| parent | permuted | 24 | search | 56 | 47 | 22 | 25 | 34 | 4 | 14 | 0 |
+| parent | permuted | 24 | reading | 36 | 33 | 24 | 9 | 12 | 0 | 6 | 1 |
+| parent | permuted | 24 | search pairs | 18 | 14 | 3 | 11 | 15 | 0 | 4 | 0 |
+| parent | permuted | 24 | reading pairs | 14 | 11 | 4 | 7 | 10 | 0 | 5 | 1 |
+| parent | permuted | 768 | search | 56 | 188 | 54 | 134 | 2 | 12 | 90 | 5 |
+| parent | permuted | 768 | reading | 36 | 48 | 36 | 12 | 0 | 2 | 7 | 2 |
+| parent | permuted | 768 | search pairs | 18 | 93 | 16 | 77 | 2 | 2 | 41 | 0 |
+| parent | permuted | 768 | reading pairs | 14 | 24 | 14 | 10 | 0 | 2 | 6 | 1 |
+| parent | matched | 24 | search | 86 | 47 | 36 | 11 | 50 | 5 | 1 | 1 |
+| parent | matched | 24 | reading | 39 | 33 | 27 | 6 | 12 | 0 | 3 | 0 |
+| parent | matched | 24 | search pairs | 31 | 14 | 7 | 7 | 24 | 1 | 1 | 0 |
+| parent | matched | 24 | reading pairs | 16 | 11 | 7 | 4 | 9 | 0 | 2 | 0 |
+| parent | matched | 768 | search | 86 | 188 | 83 | 105 | 3 | 7 | 56 | 12 |
+| parent | matched | 768 | reading | 39 | 48 | 39 | 9 | 0 | 2 | 4 | 1 |
+| parent | matched | 768 | search pairs | 31 | 93 | 30 | 63 | 1 | 3 | 28 | 1 |
+| parent | matched | 768 | reading pairs | 16 | 24 | 16 | 8 | 0 | 1 | 3 | 0 |
+| parent | restore | 24 | search | 136 | 47 | 32 | 15 | 104 | 0 | 0 | 2 |
+| parent | restore | 24 | reading | 41 | 33 | 30 | 3 | 11 | 0 | 0 | 0 |
+| parent | restore | 24 | search pairs | 58 | 14 | 7 | 7 | 51 | 0 | 0 | 0 |
+| parent | restore | 24 | reading pairs | 18 | 11 | 9 | 2 | 9 | 0 | 0 | 0 |
+| parent | restore | 768 | search | 136 | 188 | 132 | 56 | 4 | 0 | 0 | 14 |
+| parent | restore | 768 | reading | 41 | 48 | 41 | 7 | 0 | 0 | 0 | 0 |
+| parent | restore | 768 | search pairs | 58 | 93 | 55 | 38 | 3 | 0 | 0 | 1 |
+| parent | restore | 768 | reading pairs | 18 | 24 | 18 | 6 | 0 | 0 | 0 | 0 |
 | conditional | bare | 24 | search | 0 | 47 | 0 | 47 | 0 | 0 | 20 | 0 |
 | conditional | bare | 24 | reading | 1 | 33 | 0 | 33 | 1 | 0 | 15 | 0 |
 | conditional | bare | 24 | search pairs | 0 | 14 | 0 | 14 | 0 | 0 | 3 | 0 |
@@ -41109,6 +41160,30 @@ Kept and Missed partition the teacher's successes. Extra counts successes beyond
 | conditional | active | 768 | reading | 26 | 48 | 26 | 22 | 0 | 6 | 0 | 0 |
 | conditional | active | 768 | search pairs | 7 | 93 | 7 | 86 | 0 | 0 | 12 | 0 |
 | conditional | active | 768 | reading pairs | 8 | 24 | 8 | 16 | 0 | 2 | 0 | 0 |
+| conditional | permuted | 24 | search | 2 | 47 | 0 | 47 | 2 | 0 | 20 | 0 |
+| conditional | permuted | 24 | reading | 14 | 33 | 6 | 27 | 8 | 0 | 9 | 0 |
+| conditional | permuted | 24 | search pairs | 0 | 14 | 0 | 14 | 0 | 0 | 3 | 0 |
+| conditional | permuted | 24 | reading pairs | 0 | 11 | 0 | 11 | 0 | 0 | 4 | 0 |
+| conditional | permuted | 768 | search | 2 | 188 | 2 | 186 | 0 | 0 | 64 | 0 |
+| conditional | permuted | 768 | reading | 14 | 48 | 14 | 34 | 0 | 5 | 11 | 0 |
+| conditional | permuted | 768 | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 19 | 0 |
+| conditional | permuted | 768 | reading pairs | 0 | 24 | 0 | 24 | 0 | 0 | 6 | 0 |
+| conditional | matched | 24 | search | 19 | 47 | 10 | 37 | 9 | 0 | 10 | 0 |
+| conditional | matched | 24 | reading | 17 | 33 | 8 | 25 | 9 | 0 | 7 | 0 |
+| conditional | matched | 24 | search pairs | 2 | 14 | 2 | 12 | 0 | 0 | 1 | 0 |
+| conditional | matched | 24 | reading pairs | 0 | 11 | 0 | 11 | 0 | 0 | 4 | 0 |
+| conditional | matched | 768 | search | 19 | 188 | 19 | 169 | 0 | 1 | 48 | 0 |
+| conditional | matched | 768 | reading | 17 | 48 | 17 | 31 | 0 | 4 | 7 | 0 |
+| conditional | matched | 768 | search pairs | 2 | 93 | 2 | 91 | 0 | 0 | 17 | 0 |
+| conditional | matched | 768 | reading pairs | 0 | 24 | 0 | 24 | 0 | 0 | 6 | 0 |
+| conditional | restore | 24 | search | 68 | 47 | 20 | 27 | 48 | 0 | 0 | 0 |
+| conditional | restore | 24 | reading | 20 | 33 | 15 | 18 | 5 | 0 | 0 | 0 |
+| conditional | restore | 24 | search pairs | 19 | 14 | 3 | 11 | 16 | 0 | 0 | 0 |
+| conditional | restore | 24 | reading pairs | 6 | 11 | 4 | 7 | 2 | 0 | 0 | 0 |
+| conditional | restore | 768 | search | 68 | 188 | 66 | 122 | 2 | 0 | 0 | 0 |
+| conditional | restore | 768 | reading | 20 | 48 | 20 | 28 | 0 | 0 | 0 | 1 |
+| conditional | restore | 768 | search pairs | 19 | 93 | 19 | 74 | 0 | 0 | 0 | 0 |
+| conditional | restore | 768 | reading pairs | 6 | 24 | 6 | 18 | 0 | 0 | 0 | 0 |
 | local | bare | 24 | search | 2 | 47 | 2 | 45 | 0 | 1 | 14 | 0 |
 | local | bare | 24 | reading | 29 | 33 | 27 | 6 | 2 | 12 | 1 | 0 |
 | local | bare | 24 | search pairs | 0 | 14 | 0 | 14 | 0 | 0 | 5 | 0 |
@@ -41141,6 +41216,83 @@ Kept and Missed partition the teacher's successes. Extra counts successes beyond
 | local | active | 768 | reading | 34 | 48 | 34 | 14 | 0 | 14 | 1 | 4 |
 | local | active | 768 | search pairs | 14 | 93 | 14 | 79 | 0 | 6 | 4 | 0 |
 | local | active | 768 | reading pairs | 13 | 24 | 13 | 11 | 0 | 9 | 1 | 2 |
+| local | permuted | 24 | search | 10 | 47 | 6 | 41 | 4 | 0 | 9 | 2 |
+| local | permuted | 24 | reading | 28 | 33 | 23 | 10 | 5 | 8 | 1 | 6 |
+| local | permuted | 24 | search pairs | 3 | 14 | 3 | 11 | 0 | 0 | 2 | 0 |
+| local | permuted | 24 | reading pairs | 11 | 11 | 8 | 3 | 3 | 5 | 0 | 1 |
+| local | permuted | 768 | search | 10 | 188 | 10 | 178 | 0 | 1 | 31 | 2 |
+| local | permuted | 768 | reading | 28 | 48 | 28 | 20 | 0 | 10 | 3 | 7 |
+| local | permuted | 768 | search pairs | 3 | 93 | 3 | 90 | 0 | 0 | 9 | 0 |
+| local | permuted | 768 | reading pairs | 11 | 24 | 11 | 13 | 0 | 6 | 0 | 1 |
+| local | matched | 24 | search | 21 | 47 | 10 | 37 | 11 | 2 | 7 | 1 |
+| local | matched | 24 | reading | 33 | 33 | 28 | 5 | 5 | 12 | 0 | 2 |
+| local | matched | 24 | search pairs | 5 | 14 | 3 | 11 | 2 | 0 | 2 | 0 |
+| local | matched | 24 | reading pairs | 12 | 11 | 9 | 2 | 3 | 6 | 0 | 1 |
+| local | matched | 768 | search | 21 | 188 | 20 | 168 | 1 | 6 | 26 | 1 |
+| local | matched | 768 | reading | 33 | 48 | 33 | 15 | 0 | 14 | 2 | 3 |
+| local | matched | 768 | search pairs | 5 | 93 | 5 | 88 | 0 | 1 | 8 | 0 |
+| local | matched | 768 | reading pairs | 12 | 24 | 12 | 12 | 0 | 8 | 1 | 1 |
+| local | restore | 24 | search | 41 | 47 | 15 | 32 | 26 | 0 | 0 | 1 |
+| local | restore | 24 | reading | 21 | 33 | 16 | 17 | 5 | 0 | 0 | 12 |
+| local | restore | 24 | search pairs | 12 | 14 | 5 | 9 | 7 | 0 | 0 | 0 |
+| local | restore | 24 | reading pairs | 5 | 11 | 3 | 8 | 2 | 0 | 0 | 5 |
+| local | restore | 768 | search | 41 | 188 | 40 | 148 | 1 | 0 | 0 | 1 |
+| local | restore | 768 | reading | 21 | 48 | 21 | 27 | 0 | 0 | 0 | 14 |
+| local | restore | 768 | search pairs | 12 | 93 | 12 | 81 | 0 | 0 | 0 | 0 |
+| local | restore | 768 | reading pairs | 5 | 24 | 5 | 19 | 0 | 0 | 0 | 5 |
+
+For each test, split the deliberating teacher’s successes by which starting files solved them. Each fraction gives how many the edited file solved in that group. Both means both starting files. Neither shows successes gained beyond the two. A dash marks an empty group. The same edits stay active across tasks.
+
+| Layout | File | Test | Both | Bare only | Original adapter only | Neither |
+|---|---|---|---:|---:|---:|---:|
+| parent | dual | search | 13/13 | 0/14 | 100/119 | 7/42 |
+| parent | dual | search pairs | 4/4 | 0/1 | 39/51 | 6/37 |
+| parent | dual | reading | 27/28 | – | 12/13 | 1/7 |
+| parent | dual | reading pairs | 5/5 | – | 12/13 | 0/6 |
+| parent | active | search | 13/13 | 1/14 | 105/119 | 7/42 |
+| parent | active | search pairs | 4/4 | 0/1 | 40/51 | 5/37 |
+| parent | active | reading | 27/28 | – | 12/13 | 1/7 |
+| parent | active | reading pairs | 5/5 | – | 12/13 | 0/6 |
+| parent | permuted | search | 13/13 | 9/14 | 29/119 | 3/42 |
+| parent | permuted | search pairs | 4/4 | 1/1 | 10/51 | 1/37 |
+| parent | permuted | reading | 26/28 | – | 8/13 | 2/7 |
+| parent | permuted | reading pairs | 4/5 | – | 8/13 | 2/6 |
+| parent | matched | search | 13/13 | 2/14 | 63/119 | 5/42 |
+| parent | matched | search pairs | 4/4 | 0/1 | 23/51 | 3/37 |
+| parent | matched | reading | 27/28 | – | 10/13 | 2/7 |
+| parent | matched | reading pairs | 5/5 | – | 10/13 | 1/6 |
+| conditional | dual | search | – | – | 34/66 | 1/122 |
+| conditional | dual | search pairs | – | – | 5/19 | 0/74 |
+| conditional | dual | reading | – | 1/1 | 19/20 | 7/27 |
+| conditional | dual | reading pairs | – | – | 5/6 | 3/18 |
+| conditional | active | search | – | – | 39/66 | 1/122 |
+| conditional | active | search pairs | – | – | 7/19 | 0/74 |
+| conditional | active | reading | – | 1/1 | 20/20 | 5/27 |
+| conditional | active | reading pairs | – | – | 6/6 | 2/18 |
+| conditional | permuted | search | – | – | 2/66 | 0/122 |
+| conditional | permuted | search pairs | – | – | 0/19 | 0/74 |
+| conditional | permuted | reading | – | 1/1 | 9/20 | 4/27 |
+| conditional | permuted | reading pairs | – | – | 0/6 | 0/18 |
+| conditional | matched | search | – | – | 18/66 | 1/122 |
+| conditional | matched | search pairs | – | – | 2/19 | 0/74 |
+| conditional | matched | reading | – | 1/1 | 13/20 | 3/27 |
+| conditional | matched | reading pairs | – | – | 0/6 | 0/18 |
+| local | dual | search | 1/1 | 1/1 | 28/39 | 20/147 |
+| local | dual | search pairs | – | – | 7/12 | 6/81 |
+| local | dual | reading | 15/15 | 11/14 | 5/6 | 3/13 |
+| local | dual | reading pairs | 3/3 | 4/5 | 1/2 | 5/14 |
+| local | active | search | 1/1 | 1/1 | 31/39 | 19/147 |
+| local | active | search pairs | – | – | 8/12 | 6/81 |
+| local | active | reading | 15/15 | 10/14 | 5/6 | 4/13 |
+| local | active | reading pairs | 3/3 | 3/5 | 1/2 | 6/14 |
+| local | permuted | search | 0/1 | 0/1 | 9/39 | 1/147 |
+| local | permuted | search pairs | – | – | 3/12 | 0/81 |
+| local | permuted | reading | 14/15 | 8/14 | 4/6 | 2/13 |
+| local | permuted | reading pairs | 3/3 | 4/5 | 2/2 | 2/14 |
+| local | matched | search | 1/1 | 0/1 | 13/39 | 6/147 |
+| local | matched | search pairs | – | – | 4/12 | 1/81 |
+| local | matched | reading | 15/15 | 11/14 | 4/6 | 3/13 |
+| local | matched | reading pairs | 3/3 | 4/5 | 1/2 | 4/14 |
 
 ### Did the fixed edits recover unaided reasoning?
 
@@ -41152,6 +41304,7 @@ Original uses the starting adapter. Restore requires exact replay after testing 
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | parent | bare | 55 | 27 | 28 | 13 | 11 | 3,368.86 | 332.63 |
 | parent | original | 7 | 3 | 4 | 0 | 4 | 3,370.27 | 138.64 |
+| parent | dual | 50 | 24 | 26 | 14 | 13 | 3,370.27 | 351.70 |
 
 Kept and Missed partition the teacher's successes. Extra counts successes beyond them. Gained and Lost compare teacher successes with those retained by the original adapted file. Lost from bare uses the unadapted file as the reference instead. Counts overlap across tasks and budgets.
 
@@ -41179,6 +41332,27 @@ Kept and Missed partition the teacher's successes. Extra counts successes beyond
 | parent | original | 768 | games | 4 | 24 | 4 | 20 | 0 | 0 | 0 | 8 |
 | parent | original | 768 | draw 1 | 3 | 40 | 2 | 38 | 1 | 0 | 0 | 23 |
 | parent | original | 768 | draw 2 | 4 | 40 | 3 | 37 | 1 | 0 | 0 | 23 |
+| parent | dual | 768 | balance | 16 | 16 | 16 | 0 | 0 | 16 | 0 | 0 |
+| parent | dual | 768 | order | 11 | 15 | 10 | 5 | 1 | 9 | 0 | 3 |
+| parent | dual | 768 | grid | 16 | 16 | 16 | 0 | 0 | 14 | 0 | 0 |
+| parent | dual | 768 | evidence | 14 | 16 | 14 | 2 | 0 | 14 | 0 | 2 |
+| parent | dual | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| parent | dual | 768 | riddle | 4 | 13 | 3 | 10 | 1 | 3 | 0 | 3 |
+| parent | dual | 768 | rule | 3 | 4 | 1 | 3 | 2 | 0 | 1 | 2 |
+| parent | dual | 768 | unaided | 50 | 80 | 46 | 34 | 4 | 42 | 1 | 8 |
+| parent | dual | 768 | games | 13 | 24 | 13 | 11 | 0 | 9 | 0 | 2 |
+| parent | dual | 768 | draw 1 | 24 | 40 | 22 | 18 | 2 | 21 | 1 | 5 |
+| parent | dual | 768 | draw 2 | 26 | 40 | 24 | 16 | 2 | 21 | 0 | 3 |
+
+For each test, split the deliberating teacher’s successes by which starting files solved them. Each fraction gives how many the edited file solved in that group. Both means both starting files. Neither shows successes gained beyond the two. A dash marks an empty group. The same edits stay active across tasks.
+
+| Layout | File | Test | Both | Bare only | Original adapter only | Neither |
+|---|---|---|---:|---:|---:|---:|
+| parent | dual | unaided | 4/5 | 39/46 | – | 3/29 |
+| parent | dual | draw 1 | 1/2 | 19/23 | – | 2/15 |
+| parent | dual | draw 2 | 3/3 | 20/23 | – | 1/14 |
+| parent | dual | evidence | – | 11/13 | – | 3/3 |
+| parent | dual | games | 3/3 | 6/8 | 1/1 | 3/12 |
 
 ### Did the tied rows improve independent decisions?
 

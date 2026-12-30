@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+One fixed 3.25B student now solves 50 of 96 unaided pairs and 124 of 192 searches. Before the edit, enabling its search adapter took reasoning from 55 pairs down to seven while raising searches from 27 to 136. The edit recovered much of the reasoning on both draws and kept most search successes. The 120B teacher still solved 34 unaided pairs the student missed.
+
 We can now suppress most of the search adapter’s activity on saved reasoning examples while keeping its response to tool inputs close to the original. The same edit had opposite effects on two 1.258 GB models. Local completed 51 searches instead of 41. Conditional fell from 68 to 36. Both still lost searches the teacher solved.
 
 Choosing weights to correct incoming errors reduced the difference between model activations at the start of a problem. By the final step the advantage had disappeared. The new 1.258 GB file answered all 192 searches without asking for evidence. Two earlier students with static scale changes alone solved 56 and 46 of 192 individual searches, but neither solved both sides of a single pair. The deliberating teacher solved 93 of 96 pairs.
@@ -10392,6 +10394,27 @@ The two compact files had nearly identical average errors on fixed states. Their
 The closest control used adapted inputs for both types of history. It completed 130 searches on the wider model, 42 on Conditional and 53 on Local. All three counts exceeded the corresponding two-trajectory fit, reversing the ordering on the internal measurement. The difference on Local was only two individual questions. We cannot attribute its improvement over the original adapter to the use of bare reasoning states.
 
 This gives us two different decisions to test causally. One is choosing the required source. The other is recognizing when to stop looking. A low average error across both situations proved insufficient to decide which changes were safe to keep. None of the three edits preserved the original search successes.
+
+### How much reasoning did the same file recover?
+
+**A substantial fraction on this development panel.** The wider student ran with one fixed set of weights across all tasks. No external switch selected a reasoning model or search model. We kept the base file and the output side of its adapter unchanged. Only the input factors at 16 layers changed.
+
+| Task | Bare | Original search adapter | Dual | Teacher | Teacher wins kept by Dual | Missed by Dual |
+|---|---:|---:|---:|---:|---:|---:|
+| Unaided pairs /96 | 55 | 7 | 50 | 80 | 46 | 34 |
+| Evidence pairs /16 | 13 | 0 | 14 | 16 | 14 | 2 |
+| Games /24 | 11 | 4 | 13 | 24 | 13 | 11 |
+| Searches /192 | 27 | 136 | 124 | 188 | 120 | 68 |
+| Opposite search pairs /96 | 5 | 58 | 51 | 93 | 49 | 44 |
+| Supplied readings /48 | 28 | 41 | 40 | 48 | 40 | 8 |
+
+The [reasoning results](reports/cognition.md#did-the-fixed-edits-recover-unaided-reasoning) give each participant up to 768 tokens per turn. On the two unaided draws Dual solved 24 and 26 pairs, up from three and four with the original search adapter. The bare student solved 27 and 28. The [search results](reports/cognition.md#did-the-fixed-edits-preserve-independent-tool-decisions) use 24 tokens per student action. The teacher column gives its deliberating results with up to 768. The detailed tables also show the teacher with the same 24-token limit. Searches and pairs overlap.
+
+**What was actually conserved?** Among successes shared by the teacher and the bare student, 46 unaided pairs had been lost by enabling the search adapter. Dual recovered 39 of them. Among the teacher's searches, 119 had been solved by the adapter but missed by the bare student. Dual retained 100. This is a direct comparison of the same cases. New successes can obscure losses even on games, where the score rose from 11 to 13 but two previous wins disappeared.
+
+The remaining gap is concentrated. Dual kept all 16 teacher wins each in balance and grid transformations. It kept ten of 15 in ordering, three of 13 in riddles, one of four in rule induction and **zero of 16 in logic**. The bare model also solved zero logic pairs. There is no demonstrated recovery of that skill here.
+
+The exported base has 3,244,981,248 parameters and occupies 1,521,970,080 bytes. Both original and edited adapters have 737,280 parameters and occupy 1,476,960 bytes. Server buffers totaled 3,370.27 MiB on the reasoning run. Generation took 351.70 seconds for reasoning and games, and 22.29 seconds for the tool panel. The edit saved no bytes and used no new teacher outputs. Its value is recovering capabilities that had interfered with one another. The two smaller layouts still need to show the same joint behavior, and these development questions have been used many times.
 
 ### Did the last layer still distinguish opposite questions?
 

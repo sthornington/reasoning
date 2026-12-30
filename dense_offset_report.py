@@ -3,6 +3,8 @@
 import math
 from itertools import pairwise, permutations
 
+import dense_finish_report as finish
+import dense_finish_year as annual
 import dense_history_report as history
 import dense_history_year as history_year
 import dense_offset_trial as t
@@ -606,4 +608,6 @@ def report(teachers):
         *thresholds.report(),
         *tiles.report(teachers),
         *quiet.report(teachers),
+        *finish.report(teachers),
+        *annual.report(),
     ]

@@ -86,7 +86,21 @@ def lost_steps(start, current, gold, stages):
     return [len(lost), sum(first[:4]), *first[4:-1]]
 
 
-def comparisons(layouts, mode, teachers):
+def conservation(gold, bare, adapted, edited):
+    groups = (
+        gold & bare & adapted,
+        (gold & bare) - adapted,
+        (gold & adapted) - bare,
+        gold - (bare | adapted),
+    )
+    if sum(map(len, groups)) != len(gold) or set.union(*groups) != gold:
+        raise ValueError("Incomplete baseline partition")
+    return [f"{len(g & edited)}/{len(g)}" if g else "–" for g in groups]
+
+
+def comparisons(layouts, mode, teachers, *, exchange=None):
+    source = exchange or t
+    study = source.study
     tool = mode == v.TOOLS
     if tool:
         panel = None
@@ -120,6 +134,7 @@ def comparisons(layouts, mode, teachers):
 
         refs = [(768, groups(h.checked(h.TEACHER, panel)))]
     summary, detailed, calls, failures = [], [], [], []
+    conservation_rows = []
     for k in layouts:
         if not t.st.reference(k, mode).exists():
             continue
@@ -127,19 +142,25 @@ def comparisons(layouts, mode, teachers):
             BARE: bare(k, mode, panel),
             START: (t.st.reference(k, mode), t.st.original(k, mode, panel)),
         }
-        for arm in t.ORDER:
-            path = s.marker(k, arm, mode)
+        if exchange:
+            files["dual"] = (
+                s.marker(k, "dual", mode),
+                s.checked(s.key(k, "dual"), mode, inputs=panel),
+            )
+        for arm in source.ORDER:
+            path = study.marker(k, arm, mode)
             if path.exists():
-                files[arm] = path, s.checked(s.key(k, arm), mode, inputs=panel)
+                files[arm] = path, study.checked(study.key(k, arm), mode, inputs=panel)
         base = groups(files[BARE][1])
-        start = groups(files[START][1])
+        adapted = groups(files[START][1])
+        start = groups(files["dual" if exchange else START][1])
         for arm, (path, hits) in files.items():
             now = groups(hits)
             doc = read(path)
             if tool:
                 _, stats = tiles.lookups.openings(path, hits, panels)
                 calls.append(row(k, arm, *stats))
-                if arm in t.ORDER:
+                if arm in source.ORDER:
                     steps = pairs.audit.stages(path, hits)
                     failures.append(
                         row(
@@ -169,6 +190,12 @@ def comparisons(layouts, mode, teachers):
                     f"{seconds:.2f}",
                 )
             )
+            if arm in source.ORDER and arm != t.st.RESET:
+                for name in names:
+                    counts = conservation(
+                        refs[-1][1][name], base[name], adapted[name], now[name]
+                    )
+                    conservation_rows.append(row(k, arm, name, *counts))
             for budget, ref in refs:
                 for name, gold in ref.items():
                     detailed.append(
@@ -183,7 +210,7 @@ def comparisons(layouts, mode, teachers):
                     )
     if not summary:
         return []
-    return [
+    lines = [
         "### Did the fixed edits preserve independent tool decisions?"
         if tool
         else "### Did the fixed edits recover unaided reasoning?",
@@ -229,6 +256,37 @@ def comparisons(layouts, mode, teachers):
         *detailed,
         "",
     ]
+
+    if conservation_rows:
+        lines.extend(
+            [
+                "For each test, split the deliberating teacher’s successes by which starting files solved them. Each fraction gives how many the edited file solved in that group. Both means both starting files. Neither shows successes gained beyond the two. A dash marks an empty group. The same edits stay active across tasks.",
+                "",
+                "| Layout | File | Test | Both | Bare only | Original adapter only | Neither |",
+                "|---|---|---|---:|---:|---:|---:|",
+                *conservation_rows,
+                "",
+            ]
+        )
+    if exchange:
+        lines[0] = (
+            "### Did one layer recover complete searches?"
+            if tool
+            else "### Did one layer protect unaided reasoning?"
+        )
+        lines.insert(
+            2,
+            "High, Weak and Low exchange a single site in Dual. Reverse imports the high site into Original. All changes and the loss breakdown use Dual as the baseline, including for Reverse. Restore reopens Original.",
+        )
+        lines.insert(3, "")
+        lines = [
+            z.replace(
+                "the starting adapter and the deliberating teacher",
+                "Dual and the deliberating teacher",
+            ).replace("retained by the original adapted file", "retained by Dual")
+            for z in lines
+        ]
+    return lines
 
 
 def report(teachers):
