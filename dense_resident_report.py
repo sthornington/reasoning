@@ -89,7 +89,7 @@ def decisions(results):
     return lines, pairs, details, batches
 
 
-def report(teacher):
+def report(teacher, diagnostic):
     if not f.DONE.exists():
         return []
     lines = fit()
@@ -170,6 +170,36 @@ def report(teacher):
             row(k, *cols, f"{elapsed:.2f}", f"{sum(doc['buffers'].values()):.1f}")
         )
     lines.append("")
+    if f.OLD in tools:
+        base = tools[f.PAD]["search"]
+        earlier = tools[f.OLD]["search"]
+        lines.extend(
+            [
+                "The previous fit lost "
+                + str(len(base - earlier))
+                + " original search successes. Recovered counts those now correct. Newly lost counts failures on searches solved by both Pad and Original-fit. The last five columns locate all losses relative to Pad. Reached answer counts the searches with all expected calls followed by a final answer, including incorrect decisions and citations.",
+                "",
+                "| File | Retained | Recovered | Newly lost | Reached answer /192 | First lookup | Later lookup | Extra call | Answer or citation | Invalid |",
+                "|---|" + "---:|" * 9,
+            ]
+        )
+        for k, scores in tools.items():
+            current = scores["search"]
+            stages = diagnostic(read(t.marker(k, True))["data"], current)
+            failures = h.c.fit.tools.reasons(base - current, stages)
+            if sum(failures) != len(base - current):
+                raise ValueError("Missing source of search loss")
+            lines.append(
+                row(
+                    k,
+                    len(base & current),
+                    len((base - earlier) & current),
+                    len((base & earlier) - current),
+                    sum(z in ("right", "answer") for z in stages.values()),
+                    *failures,
+                )
+            )
+        lines.append("")
     if f.RESET in tools:
         winners = [k for k in (f.EFFECT, f.BOUND) if passes(k, pairs, tools)]
         result = (

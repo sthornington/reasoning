@@ -433,7 +433,7 @@ def report():
         *thought_transfer.report(teacher, diagnostic),
         *thought_free.report(),
         *reply_audit.report(),
-        *resident.report(teacher),
+        *resident.report(teacher, diagnostic),
         *boundary.report(),
         *family.report(),
     ]

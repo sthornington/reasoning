@@ -70,6 +70,6 @@ class FamilyInterventions(unittest.TestCase):
         jobs = list(v.jobs())
         self.assertEqual(len(jobs), 11)
         self.assertEqual(jobs[-1].marker, v.marker(v.TEACHER))
-        self.assertIn(v.SEAL, jobs[-1].requires)
-        for left, right in itertools.pairwise(jobs):
+        self.assertEqual(jobs[-1].requires, (v.SEAL,))
+        for left, right in itertools.pairwise(jobs[:-1]):
             self.assertIn(left.marker, right.requires)

@@ -37847,6 +37847,29 @@ Both catalogs allow 24 tokens per action. The teacher has a longer allowance. Th
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | pad | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 | 14.12 | 3226.9 |
 | original-fit | 33 | 9 | 13 | 155 | 3 | 2 | 0 | 45 | 14.36 | 3226.9 |
+| zero | 39 | 3 | 1 | 150 | 1 | 0 | 0 | 47 | 14.15 | 3226.9 |
+| effect | 40 | 13 | 10 | 149 | 3 | 2 | 0 | 45 | 14.47 | 3226.9 |
+| answer | 37 | 11 | 11 | 152 | 3 | 2 | 0 | 45 | 14.06 | 3226.9 |
+| hinge-effect | 38 | 12 | 11 | 151 | 4 | 3 | 0 | 44 | 14.53 | 3226.9 |
+| hinge-answer | 36 | 9 | 10 | 153 | 3 | 2 | 0 | 45 | 14.39 | 3226.9 |
+| hinge-shuffle | 33 | 11 | 15 | 156 | 6 | 6 | 1 | 42 | 14.79 | 3226.9 |
+| reopen | 37 | 0 | 0 | 152 | 1 | 0 | 0 | 47 | 14.06 | 3226.9 |
+
+The previous fit lost 13 original search successes. Recovered counts those now correct. Newly lost counts failures on searches solved by both Pad and Original-fit. The last five columns locate all losses relative to Pad. Reached answer counts the searches with all expected calls followed by a final answer, including incorrect decisions and citations.
+
+| File | Retained | Recovered | Newly lost | Reached answer /192 | First lookup | Later lookup | Extra call | Answer or citation | Invalid |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| pad | 37 | 13 | 0 | 75 | 0 | 0 | 0 | 0 | 0 |
+| original-fit | 24 | 0 | 0 | 70 | 1 | 2 | 0 | 10 | 0 |
+| zero | 36 | 13 | 1 | 76 | 0 | 0 | 0 | 1 | 0 |
+| effect | 27 | 6 | 3 | 71 | 0 | 3 | 0 | 7 | 0 |
+| answer | 26 | 5 | 3 | 70 | 1 | 3 | 0 | 7 | 0 |
+| hinge-effect | 26 | 7 | 5 | 70 | 0 | 3 | 0 | 8 | 0 |
+| hinge-answer | 27 | 7 | 4 | 69 | 0 | 4 | 0 | 6 | 0 |
+| hinge-shuffle | 22 | 4 | 6 | 72 | 1 | 0 | 0 | 14 | 0 |
+| reopen | 37 | 13 | 0 | 75 | 0 | 0 | 0 | 0 | 0 |
+
+All original tool actions replayed after removal. Neither causal edit passed the combined screen.
 
 ### Did template instructions or a reserved answer period help?
 
@@ -37885,6 +37908,27 @@ These subsets are defined after generation. They separate changes among comparab
 | compact | template | second | ordinary | 0 | 0 | 0 | 0 |
 | compact | template | second | reserved | 15 | 21 | 17 | 9 |
 | compact | template | second | immediate | 16 | 26 | 21 | 16 |
+
+### Did logic supervision cause the lookup reversal?
+
+In this [training intervention](ACTIVATIONS.md#do-logic-examples-change-how-the-model-decides-it-needs-a-source) each family name indicates the contribution removed from Effect. The inputs and penalty stay fixed. Zero replaces all four targets with ties. Pad is the original adapter. The first table covers the earlier 256 decisions. Time includes loading and scoring all 832 inputs.
+
+| File | Arithmetic /64 | Logic /64 | Evidence /64 | Lookup /64 | Seconds |
+|---|---:|---:|---:|---:|---:|
+| pad | 32 | 42 | 42 | 36 | 13.63 |
+
+The 256 fresh questions reuse eight name pairs, two document types and two statement orders. Each pair of questions asks opposite things about the same facts. Order changes count different outputs after swapping the facts. A full set requires all sixteen decisions about one pair and document type. The teacher has up to 768 tokens. Students choose immediately. Missed is blank until the teacher finishes.
+
+| File | Right /256 | Invalid | Order changes /128 | Full sets /16 | Teacher wins missed |
+|---|---:|---:|---:|---:|---:|
+| pad | 183 | 0 | 35 | 0 | — |
+
+Need first places the requirement before the available evidence. Have first reverses that order. Reversed counts different valid answers to opposite questions. Both right counts correct reversals. A group needs all four reversals correct. The signed margin is for the question asking whether another source is needed.
+
+| File | Order | Need another /64 | Have enough /64 | Reversed /64 | Both right /64 | Groups /16 | Signed margin |
+|---|---|---:|---:|---:|---:|---:|---:|
+| pad | Need first | 57 | 40 | 37 | 35 | 1 | +0.834 |
+| pad | Have first | 45 | 41 | 46 | 34 | 0 | +0.715 |
 
 ### Did the tied rows improve independent decisions?
 

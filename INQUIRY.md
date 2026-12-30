@@ -9888,6 +9888,21 @@ The [refit on intervention effects](reports/cognition.md#which-decisions-survive
 
 The gain over training on final answers was two choices, both on the second wording. Increasing the overall score while losing 36 original successes violates our preservation requirement. These are development results, and the two sets of wordings differ in the underlying examples as well as phrasing.
 
+### Did the same file preserve searches?
+
+**The refit solved 40 of 192 searches. It kept 27 of the original 37.** The earlier fit kept 24. Refitting recovered six of its 13 losses but broke three more searches that both earlier files solved. Three of the refit's ten losses occurred at later lookups and seven at the decision or citation after the expected calls.
+
+| Search weights active throughout | Recent choices /256 | Earlier choices /256 | Searches /192 | Original searches kept /37 | Reading /48 |
+|---|---:|---:|---:|---:|---:|
+| Original with empty columns | 133 | 152 | 37 | 37 | 1 |
+| Earlier fit | 142 | 146 | 33 | 24 | 3 |
+| Control aiming for a tie | 132 | 144 | 39 | 36 | 1 |
+| Refit on intervention effects | 152 | 140 | 40 | 27 | 3 |
+| Refit on answers | 150 | 139 | 37 | 26 | 3 |
+| Penalize only shortfalls from the intervention target | 149 | 138 | 38 | 26 | 4 |
+
+The [file checks and action traces](reports/cognition.md#did-the-same-file-preserve-the-tool-actions) use the identical compact model and adapter on both tasks. The control that aimed for a tie retained nine more original search successes than the intervention refit but made one fewer correct immediate decision than the original on recent questions. A similar search total can hide a substantial change in which searches the system solves. The student used 24 tokens per action on two offline catalogs. The teacher had more time.
+
 ### Did the student finish its own answers?
 
 **Neither unedited student produced a valid final YES or NO with the shared system message.** Both models opened a reasoning field and had the teacher's 768-token allowance. The 1.38 GB model stopped 206 times and ran out of tokens 50 times. The 1.52 GB model stopped 252 times and ran out of tokens four times. The [strict comparison](reports/cognition.md#how-close-did-the-students-get-with-the-same-token-allowance) measures compliance as well as reasoning.
