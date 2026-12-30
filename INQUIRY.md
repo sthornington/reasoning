@@ -10880,6 +10880,22 @@ We changed the input rows of the existing rank-four adapters at 16 blocks. Both 
 
 There was a measurable difference in side effects on 192 separate histories. Protection changed the leading token once, on a tool history. The matched control changed six tool choices and six choices midway through work. It also produced a larger shift toward the target at the opening, so this comparison does not establish the cost at equal effectiveness. The [intervention results](reports/cognition.md#can-a-same-size-edit-change-just-the-start-of-work) separate these next-token measurements from independent generation.
 
+### Did sorting the weights let us reuse a direction?
+
+**Yes, for one decision in the reconstructed student.** The same student chose our target opening on all 352 logic prompts outside the fit after we changed one direction in its last adapter. It made the same next-token choices as before on 192 separate histories. That includes 64 tool histories. The measurements cover one position per example. Complete reasoning paths and tool calls can still change.
+
+We organized the four directions of the adapter in block 25 by how much they contributed on 672 examples of work, answer boundaries and tools. Their shares of squared response length were 98.498%, 1.459%, 0.037% and 0.006%. We retained the first three. In the last slot we fitted a response to the opening position and aimed its output along the direction that would raise the target token's log odds. The target was already known to help on the earlier development questions. No answer labels entered the weight fit.
+
+| Last slot | Target on fit /96 | Other deductions /128 | Rule changes /224 | Changed later choices /192 |
+|---|---:|---:|---:|---:|
+| Removed | 0 | 0 | 0 | 0 |
+| Aimed within the previous output space | 0 | 0 | 0 | 0 |
+| Aimed along the full gradient | 96 | 128 | 224 | 0 |
+
+The two additions had the same input row and nearly identical weight norms. The original four directions captured 23.45% of the gradient's length. Restricting the new direction to them raised target log odds on the 224 questions by 2.82 on average. The full direction raised them by 11.54. The [position tests and controls](reports/cognition.md#does-changing-the-last-output-direction-help) reproduced the original measurements after removal of the interventions.
+
+The files use the same number of parameters and bytes. This gives us a way to change where the student begins work without forcing a token at runtime. These prompts have been used before. The independent decoder and complete answers determine whether the change is useful.
+
 ### How often did the teacher finish the new rule problems?
 
 The 120B teacher answered **154 of 224** new questions correctly. It ran out of tokens on 65 and finished five more without returning one of the allowed names. Every time it returned an allowed name, that name was correct. A missing answer still counts as a failure.

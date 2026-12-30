@@ -45047,7 +45047,35 @@ The matched teacher comparison is pending.
 
 The [sorting experiment](ACTIVATIONS.md#can-we-reuse-a-weak-adapter-direction-to-initiate-work) identifies the weakest of four directions by activity on 672 fitting histories. Removed silences it. Rotated writes in the mean target gradient direction. Projected uses the component within the old output space, rescaled to the same length. All three have four slots, the original file size and no controller override. The questions have appeared in earlier measurements.
 
-The slot comparison is pending.
+The response energy fractions, strongest first, were 98.498%, 1.459%, 0.037%, 0.006%. Projecting the mean target gradient into the original four directions retained 23.452% of its length. The rotated file won on 0, 96, 96, 96 of 96 fitting prompts at half, one, two and four times the estimated update. The frozen multiplier was 1.
+
+| File | Target /96 | Change from Self | New slot norm |
+|---|---:|---:|---:|
+| rotated | 96 | 0.25262 | 0.23706 |
+| projected | 0 | 0.25262 | 0.23706 |
+| removed | 0 | 0.08729 | 0.00000 |
+
+The reconstructed model reproduced every recorded leading choice and target log odds after rollback. For each new direction, adding it only at the final position reproduced the full intervention on the two logic panels. Adding it only at earlier positions reproduced removal. Both checks follow from the layer position. Changes count differences from Self. Versus removal compares each leading token with the removal control. Shift is the mean change in target log odds from Self.
+
+| Panel | File | Cases | Target before | Target after | Changes | Versus removal | Shift |
+|---|---|---:|---:|---:|---:|---:|---:|
+| deductions | rotated | 128 | 0 | 128 | 128 | 128 | +11.551 |
+| deductions | projected | 128 | 0 | 0 | 23 | 23 | +2.751 |
+| deductions | removed | 128 | 0 | 0 | 0 | 0 | -0.005 |
+| rules | rotated | 224 | 0 | 224 | 224 | 224 | +11.537 |
+| rules | projected | 224 | 0 | 0 | 48 | 48 | +2.822 |
+| rules | removed | 224 | 0 | 0 | 1 | 0 | -0.005 |
+| middle | rotated | 64 | 0 | 0 | 0 | 0 | +0.088 |
+| middle | projected | 64 | 0 | 0 | 0 | 0 | +0.024 |
+| middle | removed | 64 | 0 | 0 | 0 | 0 | -0.001 |
+| end | rotated | 64 | 0 | 0 | 0 | 0 | +0.020 |
+| end | projected | 64 | 0 | 0 | 0 | 0 | -0.000 |
+| end | removed | 64 | 0 | 0 | 0 | 0 | -0.004 |
+| tools | rotated | 64 | 0 | 0 | 0 | 0 | -0.008 |
+| tools | projected | 64 | 0 | 0 | 0 | 0 | -0.000 |
+| tools | removed | 64 | 0 | 0 | 0 | 0 | +0.001 |
+
+The native measurements are pending.
 
 ### Can reversing all four clues rescue an exact count?
 

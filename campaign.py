@@ -922,17 +922,19 @@ def sequence_jobs():
                                     yield next(w for w in rule_trials if w.key == compact_rule)
                                     turns = list(dense_start_trial.jobs(dense_turn))
                                     starts = list(dense_start_trial.jobs())
-                                    yield starts[0]
                                     yield turns[0]
                                     rule_openings = list(dense_opening_rule.jobs())
-                                    yield from rule_openings[:2]
-                                    yield from turns[1:4]
+                                    rotated = [w for w in turns[1:] if w.key.endswith("-rotated")]
+                                    yield from rotated
+                                    yield from reversed(rule_openings[:2])
+                                    yield from (w for w in turns[1:4] if w not in rotated)
+                                    yield starts[0]
                                     yield from starts[1:3]
                                     yield dense_rule_deadline.job()
                                     yield from rule_openings[2:]
                                     yield from dense_opening_length.jobs()
                                     yield from starts[3:]
-                                    yield from turns[4:]
+                                    yield from (w for w in turns[4:] if w not in rotated)
                                     yield from small_starts[2:]
                                     yield from broad[1:]
                                     yield from factors[1:]
