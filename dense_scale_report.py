@@ -3,6 +3,7 @@
 from collections import Counter
 from statistics import mean
 
+import dense_cue_report as cue
 import dense_decision_report as decisions
 import dense_reversal_trial as reversal
 import dense_scale_pairs as paired_tools
@@ -343,4 +344,5 @@ def report(teachers):
         *verdicts(),
         *deployment(v.TOOLS, teachers),
         *deployment(v.THINK, teachers),
+        *cue.report(teachers),
     ]

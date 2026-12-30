@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-The latest 1.258 GB models recovered some search behavior but failed the decision test. After changing existing scale fields, the two models solved 56 and 46 of 192 individual searches. Neither solved both sides of a single opposite-question pair. The teacher solved 93 of 96 pairs. Independent reasoning also remains far below the teacher.
+The stronger of two 1.258 GB scale edits recovered eleven unaided reasoning pairs, reaching 17 of 96. The 120B teacher solved 80. The two models solved 56 and 46 of 192 individual searches but no complete opposite-question pairs. A further change to the last layer recovered four pairs on one model and none on the other. A simpler bias correction tied that result. The teacher solved 93 of 96 pairs.
 
 Removing 613 million stored base weights shrank the deployment from 1.523 to 1.273 GB. In both versions of the smaller model, switching off one harmful repair raised successful searches from zero to 22 and 27 out of 192. The wider student solved 136 and the 120B teacher solved 188. We can reproduce part of the failure and reverse it, but most of the gap remains.
 
@@ -10178,13 +10178,68 @@ Conditional with its own scale edit solved [eight of 96 unaided pairs](reports/c
 
 The edited file won four games out of 24. The unedited file won none. Only one of the four wins came from the eleven games the teacher and wider student had both won. On the 224 individual questions, correct replies increased from 34 to 36. The number that hit the work limit fell from 196 to 124. Shorter work by itself provides little evidence of recovery.
 
+**Local improved from six to 17 unaided pairs, retaining all six previous successes.** On the 51 problems the teacher and wider student both solved, it went from three to seven of 25 on the first draw and from three to eight of 26 on the second. It solved eleven grid pairs, two balances, two ordering problems, one riddle and one rule problem. It solved no logic pairs. Of the teacher's 80 unaided wins, Local preserved 16 and missed 64. It also solved one pair the teacher missed.
+
+| Same 768-token limit | Unaided /96 | Evidence /16 | Games /24 |
+|---|---:|---:|---:|
+| 120B teacher | 80 | 16 | 24 |
+| Wider base | 55 | 13 | 11 |
+| Conditional before | 4 | 0 | 0 |
+| Conditional after | 8 | 0 | 4 |
+| Local before | 6 | 3 | 0 |
+| Local after | 17 | 4 | 0 |
+
+The gains were uneven across capabilities. On evidence, Local gained two pairs and lost one. In games it still won none. On the separate reading control it lost all eight earlier complete pairs. This edit fails the conservation objective.
+
 ### Did the last layer still distinguish opposite questions?
 
 On six separate batches with the correct earlier steps supplied, the first edited model showed a small distinction between the two answers. It gave the expected verdict a higher relative score on the appropriate side in 14 of 18 pairs, but both correct tokens ranked first in just two pairs.
 
 We measured how the last feed-forward activations contributed to the difference between the two verdict scores. We then [changed 64,220 existing scales](reports/cognition.md#can-a-final-layer-edit-recover-the-change-of-verdict) in that projection alone. The exported file kept both original successes and gained two more across four batches in total. A control targeting only the average preference solved one pair. Reassigning the directed changes to other groups solved two. All versions kept the first action token on all 18 stable command pairs.
 
-This is weak evidence. The directed edit decreased the number with the right relative ordering from 14 to 13. The check uses related examples within each batch, and independent searches with these new weights still need testing.
+The directed edit decreased the number with the right relative ordering from 14 to 13. Within a batch the three comparisons can share evidence. The same procedure on Local solved zero of the 18 checks.
+
+**The final-layer change failed its independent search test.** On Conditional, Directed and Center each solved four of 96 search pairs. Both solved two of the same pairs, while each gained two the other missed. Moving the same Directed changes to other groups solved three pairs. On Local, none of the three changes produced a complete search pair. All four earlier reading and search panels replayed exactly on reopening the starting files.
+
+| Conditional | Search pairs /96 | Reading pairs /24 |
+|---|---:|---:|
+| Original scale edit | 0 | 1 |
+| Directed | 4 | 8 |
+| Center | 4 | 4 |
+| Rotated | 3 | 1 |
+| Previous compact adapter | 19 | 6 |
+| 120B teacher | 93 | 24 |
+
+Directed retained the original reading pair and gained seven on Conditional. It still repeated its answer in 51 of the 55 search pairs with correct retrieval and citations on both sides. The reading gain did not repeat on Local. The [matched comparison](reports/cognition.md#did-the-final-projection-recover-different-teacher-successes) counts every lost teacher pair separately.
+
+### Does the gate combine the two clues at the predicted layer?
+
+**The layer prediction failed.** We ran a [controlled intervention](reports/cognition.md#where-did-the-gate-combine-the-two-clues) in the 3.25B student before removing channels. On 32 groups of four questions we varied two clues independently. One input to each feed-forward product passed through the SiLU gate. The other was the value multiplied by that gate. We isolated the part of the product coming from separate responses to the two clues, then predicted the cost of removing it in each of 26 layers.
+
+The model was most sensitive by this estimate in layer 25. On 32 further groups with changed wording, removing that part of the product in layer 25 reduced the correct verdict's advantage by 0.0029 logits. At the predicted weak layer, layer 0, the drop was larger at 0.0156. The leading token changed on only one of the 128 questions at layer 25. Every intervention preserved exactly the same seven groups where the correct verdict had the higher score on all four questions.
+
+Across layers, removing the same component from 49 selected channel groups reduced the average margin by 0.0088 logits. Removing it from the opposite 49 raised it by 0.0029. This small difference met the directional prediction. [Physical files](ACTIVATIONS.md#does-the-feed-forward-gate-combine-two-clues-or-carry-an-earlier-comparison) test whether selecting whole groups that way helps the smaller student. We verified that the assembly procedure reproduced both original layouts byte for byte before trying new selections.
+
+**Rounding changed the sign of the layer effect.** The smallest nonzero shift in any one comparison was 0.125 logits in the original BF16 run. We [repeated the intervention](reports/cognition.md#how-sensitive-are-the-layer-effects-to-arithmetic-precision) with fixed selections. Computing only the final two logits in FP32 changed the layer 25 margin drop from +0.00293 to −0.00206. Using FP32 throughout gave −0.00261. The apparent large effect at the weak layer fell from +0.01563 to −0.000002. This rules out interpreting those small BF16 differences as reliable evidence of where the comparison occurs.
+
+Two other results kept their direction. Removing the part that already depended on both clues reduced the margin by 0.0413 in full FP32. Removing the selected groups' mixed contributions reduced it by 0.0020 while the opposite subset increased it by 0.0034. Every precision and intervention still yielded seven complete groups. These remeasurements used the same questions.
+
+### Does keeping the selected groups help the exported model?
+
+**One complete group out of 48 survived.** The [new selections](reports/cognition.md#can-the-selected-groups-keep-four-answers-together) differ only in 49 of 598 retained groups. Every compact model in this comparison uses the same scale changes learned on Conditional, applied only to the 549 common groups. We changed no quantization codes inside retained groups. Each compact file occupies 1,258,392,480 bytes.
+
+| Layout | Correct binary comparisons /192 | All four correct /48 |
+|---|---:|---:|
+| Wider student | 124 | 20 |
+| Conditional | 98 | 0 |
+| Local with transferred scales | 99 | 0 |
+| Highest Mixed scores | 107 | 1 |
+| Lowest Mixed scores | 98 | 0 |
+| Highest Carried scores | 101 | 0 |
+
+The sole complete group on Mixed was a logic problem the wider student solved. Of the wider student's 20 successes, eleven involved logic and nine involved choosing between two measurements. It solved no complete arithmetic or missing-record groups under this immediate binary test. A higher average margin did not reliably indicate better accuracy. The opposite selection had a larger margin than Mixed.
+
+On [independent actions](reports/cognition.md#how-did-the-new-group-selections-handle-opposite-searches), Mixed solved 51 individual searches and two complete pairs. Only one was among the teacher's 93 successful pairs. It lost every complete reading pair that either reference retained. The physical selection therefore fails the requirement to preserve all teacher reading successes held by the references. All three compact files used 3,107.41 MiB of runtime buffers. Mixed took 19.90 seconds across these searches and readings, compared with 20.33 and 20.14 seconds on the two reference files. Each time comes from one execution.
 
 ### Can we keep both skills in one running model?
 

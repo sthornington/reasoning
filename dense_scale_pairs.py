@@ -95,6 +95,44 @@ def reconcile(file, catalog, panels, scores):
     return result
 
 
+def changes(panels, gold, deployments):
+    rows = []
+    for layout, versions in deployments.items():
+        cases = {name: results for name, _, results in versions}
+        if "directed" not in cases:
+            continue
+        for task, panel in panels.items():
+            ref = paired(panel, gold[task])
+            current = paired(panel, cases["directed"][task]) & ref
+            for control in ("own", "center", "rotate"):
+                if control not in cases:
+                    continue
+                other = paired(panel, cases[control][task]) & ref
+                rows.append(
+                    row(
+                        layout,
+                        task,
+                        control,
+                        len(current & other),
+                        len(current - other),
+                        len(other - current),
+                        len(ref - (current | other)),
+                    )
+                )
+    if not rows:
+        return []
+    return [
+        "### Did the final projection recover different teacher successes?",
+        "",
+        "For the 93 search pairs and 24 reading pairs that the teacher solved, compare the Directed change with the original scale edit, the correction to the shared bias and the shuffled placement. A success requires correct decisions on both questions. A test of the directed change requires strictly more complete teacher search pairs than every control on both layouts, while preserving all teacher reading pairs the original scale edit kept.",
+        "",
+        "| Cut | Task | Control | Both files | Directed only | Control only | Neither |",
+        "|---|---|---|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def report(gold, wide, deployments):
     cat = read(g.h.x.h.SNAPSHOT)
     panels = {task: keys(task, cat) for task in TESTS}
@@ -150,4 +188,5 @@ def report(gold, wide, deployments):
         "|---|---|---|" + "---:|" * 6,
         *details,
         "",
+        *changes(panels, gold, deployments),
     ]

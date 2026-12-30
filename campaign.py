@@ -459,6 +459,10 @@ def sequence_jobs():
                             import dense_cross_order
                             import dense_cross_tools
                             import dense_cross_trial
+                            import dense_cue_cut
+                            import dense_cue_map
+                            import dense_cue_precision
+                            import dense_cue_trial
                             import dense_decision_files
                             import dense_decision_fit
                             import dense_deduction
@@ -701,8 +705,18 @@ def sequence_jobs():
                             for first, layout in zip(scale_reason[:2], dense_scale_train.CUTS, strict=True):
                                 yield first
                                 yield dense_reversal_scale.job(layout)
-                            yield from dense_reversal_trial.study.jobs("tools")
-                            yield from scale_reason[2:]
+                            reversal_tools = tuple(dense_reversal_trial.study.jobs("tools"))
+                            yield from reversal_tools[:2]
+                            yield dense_cue_map.job()
+                            yield from reversal_tools[2:]
+                            yield dense_cue_cut.job()
+                            cue_tools = tuple(dense_cue_trial.study.jobs("tools"))
+                            yield cue_tools[0]
+                            yield dense_cue_precision.job()
+                            yield from cue_tools[1:]
+                            yield from scale_reason[2:4]
+                            yield from dense_cue_trial.study.jobs("reason")
+                            yield from scale_reason[4:]
                             for layout in dense_scale_train.CUTS:
                                 yield dense_decision_fit.job(layout)
                                 yield from dense_scale_trial.followup(layout, "tools")
