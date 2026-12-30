@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**Changing the first generated token raised retention from 37 to 72 of 126 teacher successes on deductions.** The edited student took about eleven times as many tokens. It still lost eight answers it previously shared with the 120B teacher. The [first-token test](#can-one-choice-change-the-rest-of-the-solution) gives us a specific behavior to investigate. It has yet to transfer to independent problems or a smaller file.
+**One fixed opening token took a single 3.25B student from 37 to 71 of the 120B teacher's 126 successes on deductions.** The [single-model test](#can-self-reproduce-the-gain-on-its-own) recovered 44 answers and lost 10. It required about eleven times as many generated tokens. No new weights were needed. This result is on familiar questions and has yet to transfer to independent problems or a smaller file.
 
 On [offline search](#what-else-changed-when-the-student-learned-to-answer-quickly), transferring a matched clue state during training raised retention from 120 to 128 of 188 teacher successes. Transferring the wrong state reached 127. Those two training runs changed the adapter weights in [almost the same direction](#how-similar-were-the-weights-learned-with-the-wrong-donor). We cannot credit the matched clues for that gain.
 
@@ -10807,6 +10807,19 @@ The biggest gain came on new structures, where Self won 24 answers it had missed
 The reverse exchange took Dual from 29 to 33 teacher successes with 22 gains and 18 losses. On the 54 questions where the teacher and exactly one student were initially correct, both exchanges together preserved the original winner 25 times and reversed it seven times. Eight times both students were right and 14 times both were wrong. On the 66 questions both students originally missed, Self alone recovered 26 and both recovered eight more. Those recoveries help explain why the total rose even though few original winners reversed.
 
 Both original trajectories replayed exactly after the interventions. The [constant opening comparison](reports/cognition.md#can-self-start-the-same-way-without-a-second-model) tests whether Self can reproduce the effect without loading Dual. We chose the most common first token on the 96 fitting prompts without consulting any answers. It won 94 times and matched Dual's first choice on 122 of 128 withheld prompts. Dual used only two different openings across these questions. This remains a diagnostic on familiar questions.
+
+### Can Self reproduce the gain on its own?
+
+**Yes, on this set.** Self with a fixed first token recovered 34 of the 35 net additional successes seen with a second model choosing the opening. It reproduced the other experiment's final text, length and stopping record on 123 of 128 questions. Reopening Self with the override disabled reproduced the original answers, lengths and stopping records. Every generation path repeated in the shuffled run for both conditions.
+
+| One student | New endings /46 | New structures /48 | Negations /32 | Kept /126 | Gained | Lost | Tokens on all 128 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| No override | 17 | 11 | 9 | 37 | 0 | 0 | 8,323 |
+| Fixed first token | 25 | 32 | 14 | 71 | 44 | 10 | 93,381 |
+
+The controller supplied one fixed token regardless of the question, charged it to the 768-token allowance and let Self generate the rest. The 3,245,718,528 parameters, 1,523,447,040 bytes of weights and 3,585.38 MiB of reported buffers were identical. The two full runs, including 96 fitting prompts, took 47 and 77 seconds without the override and 203 seconds each with it. These are batch totals on the GB10.
+
+The starting choice let this student reach more correct answers, but 55 teacher successes remained out of reach in this run. The controller had to end work on 113 of 128 questions. Self solved three of 16 negation pairs and none of the 16 six-question groups. This exceeds the registered threshold of 64 retained successes. The alternative opening still has to be evaluated. The [equal-length test](reports/cognition.md#does-the-first-choice-help-with-equally-long-work) and [independent rule test](reports/cognition.md#does-a-constant-opening-transfer-to-new-rules) separate the cost of extra work from transfer to unfamiliar decisions.
 
 The [block exchange](reports/cognition.md#which-blocks-affect-when-the-student-closes-its-work) holds the work itself fixed and asks whether a particular block of weights makes the student close its work early. We compare the effect on unfinished and completed solutions, then test whether it comes from processing the earlier history or just the current position.
 

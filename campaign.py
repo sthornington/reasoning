@@ -517,6 +517,8 @@ def sequence_jobs():
                             import dense_offset_trial
                             import dense_offset_year
                             import dense_opening
+                            import dense_opening_length
+                            import dense_opening_rule
                             import dense_opening_trial
                             import dense_option_replay
                             import dense_output_path
@@ -899,11 +901,16 @@ def sequence_jobs():
                                     yield from dense_fork.jobs()
                                     yield from openings[3:]
                                     yield dense_finish_site.job()
+                                    yield from dense_count_rule.jobs()
+                                    rule_trials = list(dense_count_rule_trial.jobs())
+                                    rule_first = {"count-rule-dual", "count-rule-self"}
+                                    yield from (w for w in rule_trials if w.key in rule_first)
+                                    yield from dense_opening_rule.jobs()
                                     yield from factors[1:]
+                                    yield from dense_opening_length.jobs()
                                     yield from dense_finish_site_trial.jobs()
                                     yield from prefixes[:2]
-                                    yield from dense_count_rule.jobs()
-                                    yield from dense_count_rule_trial.jobs()
+                                    yield from (w for w in rule_trials if w.key not in rule_first)
                                     yield from attention_trials[3:]
                                     yield from prefixes[2:]
                                 yield from shield_tools[4 + layout_index::3]

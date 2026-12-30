@@ -44107,6 +44107,8 @@ Below, six means complete six-question groups and pairs means complete negation 
 | self original | 0 | 0 | 5 | 8,323 | 2 |
 | self exchange | 0 | 3 | 109 | 91,217 | 128 |
 | self third | 0 | 2 | 48 | 43,646 | 22 |
+| reset | 0 | 0 | 5 | 8,323 | 2 |
+| common | 0 | 3 | 113 | 93,381 | 123 |
 
 Gains and losses count teacher successes compared with the receiving student's original answers. Reset, common and alternate use Self as their reference. These questions have already been studied.
 
@@ -44136,6 +44138,29 @@ Gains and losses count teacher successes compared with the receiving student's o
 | self third | endings | 14 | 46 | 14 | 32 | 7 | 10 |
 | self third | structures | 19 | 48 | 19 | 29 | 12 | 4 |
 | self third | negation | 10 | 32 | 10 | 22 | 7 | 6 |
+| reset | all | 37 | 126 | 37 | 89 | 0 | 0 |
+| reset | endings | 17 | 46 | 17 | 29 | 0 | 0 |
+| reset | structures | 11 | 48 | 11 | 37 | 0 | 0 |
+| reset | negation | 9 | 32 | 9 | 23 | 0 | 0 |
+| common | all | 71 | 126 | 71 | 55 | 44 | 10 |
+| common | endings | 25 | 46 | 25 | 21 | 13 | 5 |
+| common | structures | 32 | 48 | 32 | 16 | 25 | 4 |
+| common | negation | 14 | 32 | 14 | 18 | 6 | 1 |
+
+Both orders include the 96 fitting prompts in resource measurements and path checks. The 3,245,718,528 parameters include Self's adapter. The controller also requires one token index. Reset uses no override.
+
+| Run | Order | Changed paths | Bytes | Buffers MiB | Seconds | Tokens |
+|---|---|---:|---:|---:|---:|---:|
+| reset | first | 0 | 1,523,447,040 | 3,585.38 | 47.24 | 14393 |
+| reset | mixed | 0 | 1,523,447,040 | 3,585.38 | 76.72 | 14393 |
+| common | first | 0 | 1,523,447,040 | 3,585.38 | 202.69 | 164548 |
+| common | mixed | 0 | 1,523,447,040 | 3,585.38 | 203.22 | 164548 |
+
+### Does the first choice help with equally long work?
+
+In this [length control](ACTIVATIONS.md#does-the-opening-matter-at-the-same-work-length) Self generates exactly 741 work tokens before a compulsory boundary and up to 24 final answer tokens. It cannot stop work early. This changes the generation policy. A forced continuation may be unproductive.
+
+The length comparison is pending.
 
 ### Which blocks affect when the student closes its work?
 
@@ -44638,6 +44663,12 @@ A group has four problems. With the same clues, ask which of four people would m
 Half the groups have truth counts of one, two, two and three. The remaining groups have four distinct counts. In those groups compare asking for three when three is the highest possible count with asking for three after reversing all clues when someone else makes four statements true. The names and clues also differ between those conditions, which limits causal interpretation. Each position supplies the correct answer equally often.
 
 The independent 120B test is pending.
+
+### Does a constant opening transfer to new rules?
+
+The [independent check](ACTIVATIONS.md#will-the-fixed-opening-help-when-the-rule-itself-changes) uses the same two opening tokens chosen on the earlier fitting prompts. Each is applied to Self for one step. No other weights are loaded. The primary comparison counts teacher successes on pairs where the required truth count changes. Each pair requires both answers.
+
+The transfer test is pending.
 
 ### Can we choose compact attention weights from their effect on the final prediction?
 

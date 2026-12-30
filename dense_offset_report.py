@@ -19,7 +19,9 @@ import dense_history_year as history_year
 import dense_logic_time_report as logic_time
 import dense_offset_trial as t
 import dense_offset_year as season
+import dense_opening_length as length_control
 import dense_opening_report as opening
+import dense_opening_rule as opening_rule
 import dense_parallel_report as parallel
 import dense_partial_geometry as geometry
 import dense_partial_report as partial
@@ -645,11 +647,13 @@ def report(teachers):
         *breadth.report(teachers),
         *fork.report(),
         *opening.report(),
+        *length_control.report(),
         *finish_site.report(),
         *value.report(),
         *heads.report(),
         *token_choice.report(),
         *first_head.report(),
         *rule_target.report(),
+        *opening_rule.report(),
         *factor.report(),
     ]
