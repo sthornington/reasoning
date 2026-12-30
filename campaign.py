@@ -382,19 +382,20 @@ def sequence_jobs():
                             yield from rule_vote_swap.jobs()
                             yield rule_vote_keys.job()
                             yield rule_vote_rank.job()
-                            yield from rule_vote_finish.attention_jobs()
-                            for panel in ("direct","year"):
-                                for arm in (*rule_vote_rank.ARMS, rule_vote_rank.reset):
-                                    yield rule_anchor_trial.job(arm,panel)
-                            yield from rule_vote_unseen.jobs()
                             complete_answers = tuple(rule_vote_finish.jobs())
                             yield from (j for j in complete_answers if j.key.endswith("-direct"))
+                            yield from (j for j in complete_answers if j.key == "vote-finish-teacher")
+                            yield from rule_vote_finish.attention_jobs()
+                            yield from (j for j in complete_answers if j.key == "vote-finish-parent-deliberating")
+                            for panel in ("direct", "year"):
+                                for arm in (*rule_vote_rank.ARMS, rule_vote_rank.reset):
+                                    yield rule_anchor_trial.job(arm, panel)
+                            yield from rule_vote_unseen.jobs()
                             # Check the registered arithmetic edits under new evidence
                             # and on unaided problems before moving to more refits.
                             for study in replication:
                                 for arm in (*study.ARMS, study.reset):
                                     yield rule_anchor_trial.job(arm, "year")
-                            yield from (j for j in complete_answers if j.key == "vote-finish-teacher")
                             yield from (
                                 trial for trial in panel_jobs
                                 if trial.marker in transfer_panels
@@ -418,7 +419,7 @@ def sequence_jobs():
                                 trial for trial in panel_jobs
                                 if trial.marker in priority_panels - transfer_panels
                             )
-                            yield from (j for j in complete_answers if j.key.endswith("-deliberating"))
+                            yield from (j for j in complete_answers if j.key.endswith("-deliberating") and j.key != "vote-finish-parent-deliberating")
                             yield from rule_slot_rules.jobs()
                     for arm in (*sites.ARMS, sites.reset):
                         yield rule_anchor_trial.job(arm, "year")

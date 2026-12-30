@@ -4,6 +4,8 @@ Protecting the directions used for tool calls preserved 127 of 128 successful se
 
 [On a different year of evidence](INQUIRY.md#did-protection-carry-over-to-a-different-year), the protected 1.62 GB student retained all 68 searches it had previously solved under both wordings. The shuffled edit kept 61. At 1.38 GB the corresponding counts were 13 and eight out of 15. Both sizes still missed decisions the teacher made.
 
+[We traced an equality error](INQUIRY.md#where-does-the-equality-error-arise) to a large score difference in layers 22 and 23. The 120B teacher got 362 of 432 answers right at 24 tokens and all 432 at 768. The student got 375 at 24 tokens.
+
 [Changing two rows of weights](INQUIRY.md#what-did-the-two-row-edit-learn) raised correct comparisons from zero to eight of twelve new records. Changing the subject exposed a failure at equality. With the same earthquake data, the original model solved 19 of 24 records using “less than” and none using “below”.
 
 [At 1.38 GB](INQUIRY.md#did-protection-repeat-at-138-gb), the same procedure kept 33 of 37 previous search successes. Both controls kept 28. The protected edit finished fewer searches overall than either control and got both decisions right on zero of 30 pairs with correct evidence.
@@ -8798,9 +8800,21 @@ The historical pairs come from earlier searches where Low obtained and cited the
 
 When the fictional earthquake magnitude equaled the threshold, the original model incorrectly said YES to “below” 24 times and to “less than” four times. The fitted edit repeated both counts. For waves the edit gained six complete records with “below” but broke four. Answering “at least” correctly does not guarantee the model will derive the opposite answer.
 
-**The error persisted when we required a [complete answer with citations](reports/cognition.md#does-the-comparison-survive-a-complete-answer).** At 24 tokens, the original gave 375 correct replies out of 432. It gave the wrong verdict 52 times and missed five citations. The edit reduced citation errors to two but increased wrong verdicts to 58. Both files failed the same 24 earthquake questions about being below a value exactly equal to the observation. The fully generated answers confirm this particular error. This intervention used verified comparison labels. It establishes no transfer of the 120B teacher’s reasoning, and the teacher comparison on these new records is pending.
+**The error persisted when we required a [complete answer with citations](reports/cognition.md#does-the-comparison-survive-a-complete-answer).** At 24 tokens, the original gave 375 correct replies out of 432. It gave the wrong verdict 52 times and missed five citations. The edit reduced citation errors to two but increased wrong verdicts to 58. Both files failed the same 24 earthquake questions about being below a value exactly equal to the observation. The fully generated answers confirm this particular error. This intervention used verified comparison labels. With 24 tokens the 120B teacher got 362 right. Only 317 successes were shared. The student missed 45 of the teacher’s successes and corrected 58 of its errors. Its higher total conceals those lost decisions.
+
+**Allowing the teacher to deliberate changed the comparison.** With 768 tokens available, the teacher got all 432 decisions, identifiers and measurements right. All 70 of its short-answer errors occurred one tenth below the threshold on a negative question. It therefore supplies a checkable target for this exercise. The student’s 24-token result misses 57 of those targets. These are different budgets. The 432 answers come from 24 fictional station pairs with the evidence already supplied. The task does not measure how the model finds that evidence.
 
 On [independent searches](reports/cognition.md#did-the-tied-rows-improve-independent-decisions), the original and fitted files both solved 133 of 192. The edit traded five prior successes for five new ones. The 120B teacher with 768 tokens solved all five lost cases. The reverse edit solved 135 and raised fully correct opposite pairs from 52 to 58, losing nine individual searches the teacher solved. The parent and all three edits kept 43 readings out of 48. The students had 24 tokens per action. None of the edits passed conservation.
+
+On a different year of searches the unedited file solved 75 cases under both phrasings. The fitted edit lost seven and added three, leaving 71. Reversing the edit yielded 77. The average direction also yielded 77 but lost one prior search instead of three. Different edits with the same total can fail on different questions.
+
+### Where does the equality error arise?
+
+The 1.62 GB student favors YES when the question asks whether an earthquake magnitude is “below” exactly its measured value. [We traced this error](reports/cognition.md#which-layers-favor-the-wrong-answer-at-equality) by changing only the question wording to “less than”. We subtracted the same difference at neighboring values and the result of repeating the test for wave height. A positive value measures an extra bias at equality specific to the earthquake question.
+
+Layers 22 and 23 contributed 86% of that excess on the first twelve records and 85% on the last twelve. Before subtracting the controls, their shares of the earthquake wording difference were 68% and 69%. These are shares of a score difference, not proportions of reasoning or removable weights. We chose the two-layer span after seeing the data. Both halves had already contributed to the overall result.
+
+The [intervention plan](ACTIVATIONS.md#can-an-attention-edit-distill-a-successful-way-of-reading-the-same-evidence) uses the teacher only to identify cases where it answered both questions correctly. The proposed edit comes from the student’s own attention outputs. A separate test adds wind speed, new measurements and a fourth question wording.
 
 ### Did protection repeat at 1.38 GB?
 

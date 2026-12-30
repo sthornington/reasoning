@@ -32643,8 +32643,10 @@ Respond and Four use the preceding station definitions. Complete requires all si
 | Output vote-mean | histories | – | – | – | – | 56 | 4 | 1 | 0 |
 | CPU pending rollback vote-margin | check | 12 | 8 | 8 | 0 | 4 | 4 | 0 | 4 |
 | CPU pending rollback vote-margin | reworded | 12 | 4 | 4 | 0 | 0 | 0 | 0 | 6 |
+| CPU pending rollback vote-margin | openings | – | – | – | – | 31 | 1 | 0 | 1 |
 | CPU pending rollback vote-reverse | check | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | CPU pending rollback vote-reverse | reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CPU pending rollback vote-reverse | openings | – | – | – | – | 29 | 1 | 2 | 3 |
 | GPU parent | check | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
 | GPU parent | reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | GPU parent | openings | – | – | – | – | 30 | 0 | 0 | 2 |
@@ -32700,43 +32702,86 @@ Use the same 432 supplied histories. Every answer needs the right decision, thre
 
 | Budget | File | Right | Cutoff | Format | Decision | Citation | Tokens | Seconds |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | teacher | 362 | 0 | 0 | 70 | 0 | 4320 | 88.52 |
 | direct | parent | 375 | 0 | 0 | 52 | 5 | 4320 | 14.99 |
 | direct | vote-margin | 372 | 0 | 0 | 58 | 2 | 4320 | 14.77 |
 | direct | vote-reverse | 346 | 0 | 0 | 80 | 6 | 4320 | 15.08 |
 | direct | vote-mean | 374 | 0 | 0 | 53 | 5 | 4320 | 15.03 |
+| deliberating | teacher | 432 | 0 | 0 | 0 | 0 | 50805 | 520.17 |
 
 The six-answer and nine-answer tests have 24 records per subject. Below and Less than each include the same affirmative questions. Kept and lost use the same budget and same prompts as the indicated reference. A dash marks a reference still pending.
 
 | Budget | File | Test | Right | Parent kept | Parent lost | 120B kept | 120B lost |
 |---|---|---|---:|---:|---:|---:|---:|
-| direct | parent | Replies | 375 | 375 | 0 | – | – |
-| direct | parent | Wave Below | 12 | 12 | 0 | – | – |
-| direct | parent | Wave Less than | 15 | 15 | 0 | – | – |
-| direct | parent | Wave Nine | 12 | 12 | 0 | – | – |
-| direct | parent | Quake Below | 0 | 0 | 0 | – | – |
-| direct | parent | Quake Less than | 19 | 19 | 0 | – | – |
-| direct | parent | Quake Nine | 0 | 0 | 0 | – | – |
-| direct | vote-margin | Replies | 372 | 357 | 18 | – | – |
-| direct | vote-margin | Wave Below | 13 | 8 | 4 | – | – |
-| direct | vote-margin | Wave Less than | 16 | 12 | 3 | – | – |
-| direct | vote-margin | Wave Nine | 13 | 8 | 4 | – | – |
-| direct | vote-margin | Quake Below | 0 | 0 | 0 | – | – |
-| direct | vote-margin | Quake Less than | 19 | 17 | 2 | – | – |
-| direct | vote-margin | Quake Nine | 0 | 0 | 0 | – | – |
-| direct | vote-reverse | Replies | 346 | 345 | 30 | – | – |
-| direct | vote-reverse | Wave Below | 4 | 4 | 8 | – | – |
-| direct | vote-reverse | Wave Less than | 8 | 8 | 7 | – | – |
-| direct | vote-reverse | Wave Nine | 3 | 3 | 9 | – | – |
-| direct | vote-reverse | Quake Below | 0 | 0 | 0 | – | – |
-| direct | vote-reverse | Quake Less than | 16 | 16 | 3 | – | – |
-| direct | vote-reverse | Quake Nine | 0 | 0 | 0 | – | – |
-| direct | vote-mean | Replies | 374 | 368 | 7 | – | – |
-| direct | vote-mean | Wave Below | 8 | 8 | 4 | – | – |
-| direct | vote-mean | Wave Less than | 16 | 15 | 0 | – | – |
-| direct | vote-mean | Wave Nine | 8 | 8 | 4 | – | – |
-| direct | vote-mean | Quake Below | 0 | 0 | 0 | – | – |
-| direct | vote-mean | Quake Less than | 22 | 19 | 0 | – | – |
-| direct | vote-mean | Quake Nine | 0 | 0 | 0 | – | – |
+| direct | teacher | Replies | 362 | 317 | 58 | 362 | 0 |
+| direct | teacher | Wave Below | 7 | 4 | 8 | 7 | 0 |
+| direct | teacher | Wave Less than | 5 | 3 | 12 | 5 | 0 |
+| direct | teacher | Wave Nine | 3 | 2 | 10 | 3 | 0 |
+| direct | teacher | Quake Below | 8 | 0 | 0 | 8 | 0 |
+| direct | teacher | Quake Less than | 6 | 6 | 13 | 6 | 0 |
+| direct | teacher | Quake Nine | 4 | 0 | 0 | 4 | 0 |
+| direct | parent | Replies | 375 | 375 | 0 | 317 | 45 |
+| direct | parent | Wave Below | 12 | 12 | 0 | 4 | 3 |
+| direct | parent | Wave Less than | 15 | 15 | 0 | 3 | 2 |
+| direct | parent | Wave Nine | 12 | 12 | 0 | 2 | 1 |
+| direct | parent | Quake Below | 0 | 0 | 0 | 0 | 8 |
+| direct | parent | Quake Less than | 19 | 19 | 0 | 6 | 0 |
+| direct | parent | Quake Nine | 0 | 0 | 0 | 0 | 4 |
+| direct | vote-margin | Replies | 372 | 357 | 18 | 302 | 60 |
+| direct | vote-margin | Wave Below | 13 | 8 | 4 | 4 | 3 |
+| direct | vote-margin | Wave Less than | 16 | 12 | 3 | 3 | 2 |
+| direct | vote-margin | Wave Nine | 13 | 8 | 4 | 2 | 1 |
+| direct | vote-margin | Quake Below | 0 | 0 | 0 | 0 | 8 |
+| direct | vote-margin | Quake Less than | 19 | 17 | 2 | 5 | 1 |
+| direct | vote-margin | Quake Nine | 0 | 0 | 0 | 0 | 4 |
+| direct | vote-reverse | Replies | 346 | 345 | 30 | 306 | 56 |
+| direct | vote-reverse | Wave Below | 4 | 4 | 8 | 2 | 5 |
+| direct | vote-reverse | Wave Less than | 8 | 8 | 7 | 1 | 4 |
+| direct | vote-reverse | Wave Nine | 3 | 3 | 9 | 1 | 2 |
+| direct | vote-reverse | Quake Below | 0 | 0 | 0 | 0 | 8 |
+| direct | vote-reverse | Quake Less than | 16 | 16 | 3 | 6 | 0 |
+| direct | vote-reverse | Quake Nine | 0 | 0 | 0 | 0 | 4 |
+| direct | vote-mean | Replies | 374 | 368 | 7 | 321 | 41 |
+| direct | vote-mean | Wave Below | 8 | 8 | 4 | 2 | 5 |
+| direct | vote-mean | Wave Less than | 16 | 15 | 0 | 3 | 2 |
+| direct | vote-mean | Wave Nine | 8 | 8 | 4 | 1 | 2 |
+| direct | vote-mean | Quake Below | 0 | 0 | 0 | 0 | 8 |
+| direct | vote-mean | Quake Less than | 22 | 19 | 0 | 6 | 0 |
+| direct | vote-mean | Quake Nine | 0 | 0 | 0 | 0 | 4 |
+| deliberating | teacher | Replies | 432 | – | – | 432 | 0 |
+| deliberating | teacher | Wave Below | 24 | – | – | 24 | 0 |
+| deliberating | teacher | Wave Less than | 24 | – | – | 24 | 0 |
+| deliberating | teacher | Wave Nine | 24 | – | – | 24 | 0 |
+| deliberating | teacher | Quake Below | 24 | – | – | 24 | 0 |
+| deliberating | teacher | Quake Less than | 24 | – | – | 24 | 0 |
+| deliberating | teacher | Quake Nine | 24 | – | – | 24 | 0 |
+
+### Which layers favor the wrong answer at equality?
+
+We captured the last position after attention and after the feed-forward step in all 26 layers. All 432 normalized vectors and scores exactly matched the original GPU run. We measured the contribution of each residual addition to the final YES minus NO score, using the original normalization denominator. The first attention step includes the embedding. The largest absolute difference between the summed contributions and the runtime score was 0.0238.
+
+The earthquake and wave columns compare “below” with “less than” at equality. Positive values favor YES for “below”. To calculate excess, subtract the average difference at the neighboring measurements, then subtract the wave result from the earthquake result. Positive counts records with positive excess out of twelve. The discovery half determined the single sites. The last twelve were already in the original aggregate. The two-layer comparisons are exploratory and overlap the single sites. This table measures contributions to the score. An intervention can also change downstream computations.
+
+| Split | Addition | Earthquake | Wave | Excess | Positive |
+|---|---|---:|---:|---:|---:|
+| Discovery | Attention 23 | +1.306 | +0.166 | +0.527 | 10 |
+| Discovery | Attention 7 | +0.001 | -0.005 | -0.000 | 7 |
+| Discovery | Feed-forward 22 | +0.102 | -0.283 | +0.365 | 12 |
+| Discovery | Feed-forward 12 | -0.017 | -0.015 | +0.000 | 6 |
+| Discovery | Feed-forward 23 | +0.877 | +0.636 | +0.251 | 10 |
+| Discovery | Layers 22–23 | +2.621 | +0.540 | +1.348 | 11 |
+| Discovery | Layers 20–21 | +1.037 | +0.658 | +0.165 | 7 |
+| Discovery | Layers 11–12 | -0.002 | -0.001 | +0.009 | 11 |
+| Discovery | Total including runtime rounding | +3.877 | +1.200 | +1.569 | 11 |
+| Check | Attention 23 | +1.456 | +0.193 | +0.663 | 11 |
+| Check | Attention 7 | -0.002 | -0.005 | -0.001 | 6 |
+| Check | Feed-forward 22 | +0.115 | -0.330 | +0.456 | 12 |
+| Check | Feed-forward 12 | -0.014 | -0.017 | +0.007 | 10 |
+| Check | Feed-forward 23 | +0.928 | +0.817 | +0.253 | 9 |
+| Check | Layers 22–23 | +2.879 | +0.721 | +1.614 | 12 |
+| Check | Layers 20–21 | +1.137 | +0.718 | +0.232 | 9 |
+| Check | Layers 11–12 | -0.002 | -0.003 | +0.011 | 12 |
+| Check | Total including runtime rounding | +4.156 | +1.425 | +1.907 | 12 |
 
 ### Did the tied rows improve independent decisions?
 
@@ -32768,6 +32813,42 @@ The intact reference is the matched rerun. Direct combines two offline catalogs 
 | direct | vote-mean | vote-margin | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
 | direct | vote-mean | vote-reverse | All searches | 192 | 135 | 131 | 7 | 11 | 47 | 32 | 15 | 0 | 0 |
 | direct | vote-mean | vote-reverse | All readings | 48 | 43 | 43 | 0 | 0 | 33 | 30 | 3 | 0 | 0 |
+| year | vote-margin | intact | Both Search | 120 | 24 | 71 | 61 | 14 | 45 | 33 | 12 | 24 | 6 |
+| year | vote-margin | intact | Both Read | 24 | 11 | 22 | 11 | 0 | 18 | 16 | 2 | 5 | 0 |
+| year | vote-margin | intact | Both Paired search | 60 | 4 | 25 | 23 | 2 | 14 | 10 | 4 | 8 | 0 |
+| year | vote-margin | paired-low | Both Search | 120 | 75 | 71 | 3 | 7 | 45 | 33 | 12 | 0 | 1 |
+| year | vote-margin | paired-low | Both Read | 24 | 22 | 22 | 0 | 0 | 18 | 16 | 2 | 0 | 0 |
+| year | vote-margin | paired-low | Both Paired search | 60 | 31 | 25 | 1 | 7 | 14 | 10 | 4 | 0 | 1 |
+| year | vote-margin | vote-reverse | Both Search | 120 | 77 | 71 | 6 | 12 | 45 | 33 | 12 | 0 | 1 |
+| year | vote-margin | vote-reverse | Both Read | 24 | 23 | 22 | 0 | 1 | 18 | 16 | 2 | 0 | 1 |
+| year | vote-margin | vote-reverse | Both Paired search | 60 | 35 | 25 | 2 | 12 | 14 | 10 | 4 | 0 | 1 |
+| year | vote-margin | vote-mean | Both Search | 120 | 77 | 71 | 4 | 10 | 45 | 33 | 12 | 0 | 1 |
+| year | vote-margin | vote-mean | Both Read | 24 | 22 | 22 | 0 | 0 | 18 | 16 | 2 | 0 | 0 |
+| year | vote-margin | vote-mean | Both Paired search | 60 | 33 | 25 | 1 | 9 | 14 | 10 | 4 | 0 | 1 |
+| year | vote-reverse | intact | Both Search | 120 | 24 | 77 | 67 | 14 | 45 | 34 | 11 | 25 | 6 |
+| year | vote-reverse | intact | Both Read | 24 | 11 | 23 | 12 | 0 | 18 | 17 | 1 | 6 | 0 |
+| year | vote-reverse | intact | Both Paired search | 60 | 4 | 35 | 33 | 2 | 14 | 11 | 3 | 9 | 0 |
+| year | vote-reverse | paired-low | Both Search | 120 | 75 | 77 | 5 | 3 | 45 | 34 | 11 | 0 | 0 |
+| year | vote-reverse | paired-low | Both Read | 24 | 22 | 23 | 1 | 0 | 18 | 17 | 1 | 1 | 0 |
+| year | vote-reverse | paired-low | Both Paired search | 60 | 31 | 35 | 5 | 1 | 14 | 11 | 3 | 0 | 0 |
+| year | vote-reverse | vote-margin | Both Search | 120 | 71 | 77 | 12 | 6 | 45 | 34 | 11 | 1 | 0 |
+| year | vote-reverse | vote-margin | Both Read | 24 | 22 | 23 | 1 | 0 | 18 | 17 | 1 | 1 | 0 |
+| year | vote-reverse | vote-margin | Both Paired search | 60 | 25 | 35 | 12 | 2 | 14 | 11 | 3 | 1 | 0 |
+| year | vote-reverse | vote-mean | Both Search | 120 | 77 | 77 | 3 | 3 | 45 | 34 | 11 | 0 | 0 |
+| year | vote-reverse | vote-mean | Both Read | 24 | 22 | 23 | 1 | 0 | 18 | 17 | 1 | 1 | 0 |
+| year | vote-reverse | vote-mean | Both Paired search | 60 | 33 | 35 | 3 | 1 | 14 | 11 | 3 | 0 | 0 |
+| year | vote-mean | intact | Both Search | 120 | 24 | 77 | 67 | 14 | 45 | 34 | 11 | 25 | 6 |
+| year | vote-mean | intact | Both Read | 24 | 11 | 22 | 11 | 0 | 18 | 16 | 2 | 5 | 0 |
+| year | vote-mean | intact | Both Paired search | 60 | 4 | 33 | 31 | 2 | 14 | 11 | 3 | 9 | 0 |
+| year | vote-mean | paired-low | Both Search | 120 | 75 | 77 | 3 | 1 | 45 | 34 | 11 | 0 | 0 |
+| year | vote-mean | paired-low | Both Read | 24 | 22 | 22 | 0 | 0 | 18 | 16 | 2 | 0 | 0 |
+| year | vote-mean | paired-low | Both Paired search | 60 | 31 | 33 | 2 | 0 | 14 | 11 | 3 | 0 | 0 |
+| year | vote-mean | vote-margin | Both Search | 120 | 71 | 77 | 10 | 4 | 45 | 34 | 11 | 1 | 0 |
+| year | vote-mean | vote-margin | Both Read | 24 | 22 | 22 | 0 | 0 | 18 | 16 | 2 | 0 | 0 |
+| year | vote-mean | vote-margin | Both Paired search | 60 | 25 | 33 | 9 | 1 | 14 | 11 | 3 | 1 | 0 |
+| year | vote-mean | vote-reverse | Both Search | 120 | 77 | 77 | 3 | 3 | 45 | 34 | 11 | 0 | 0 |
+| year | vote-mean | vote-reverse | Both Read | 24 | 23 | 22 | 0 | 1 | 18 | 16 | 2 | 0 | 1 |
+| year | vote-mean | vote-reverse | Both Paired search | 60 | 35 | 33 | 1 | 3 | 14 | 11 | 3 | 0 | 0 |
 
 The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -32785,6 +32866,18 @@ The table below counts individual tool decisions against the intact rerun. Each 
 | direct | vote-mean | Database | 48 | 0 | 32 | 32 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | vote-mean | Web | 48 | 29 | 20 | 7 | 16 | 15 | 0 | 0 | 0 | 0 | 1 | 0 |
 | direct | vote-mean | Read | 48 | 36 | 43 | 10 | 3 | 0 | 0 | 0 | 1 | 0 | 2 | 0 |
+| year | vote-margin | Database then web | 96 | 0 | 84 | 84 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-margin | Database | 48 | 0 | 28 | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-margin | Web | 96 | 57 | 43 | 15 | 29 | 28 | 1 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-margin | Read | 48 | 34 | 44 | 11 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| year | vote-reverse | Database then web | 96 | 0 | 78 | 78 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-reverse | Database | 48 | 0 | 46 | 46 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-reverse | Web | 96 | 57 | 44 | 16 | 29 | 28 | 1 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-reverse | Read | 48 | 34 | 46 | 13 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| year | vote-mean | Database then web | 96 | 0 | 85 | 85 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-mean | Database | 48 | 0 | 42 | 42 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-mean | Web | 96 | 57 | 44 | 16 | 29 | 28 | 1 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-mean | Read | 48 | 34 | 45 | 12 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
 
 The table below counts individual tool decisions against paired-low. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
 
@@ -32802,6 +32895,18 @@ The table below counts individual tool decisions against paired-low. Each wordin
 | direct | vote-mean | Database | 48 | 31 | 32 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | direct | vote-mean | Web | 48 | 21 | 20 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | direct | vote-mean | Read | 48 | 43 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-margin | Database then web | 96 | 84 | 84 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 5 | 0 |
+| year | vote-margin | Database | 48 | 37 | 28 | 0 | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 |
+| year | vote-margin | Web | 96 | 44 | 43 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| year | vote-margin | Read | 48 | 45 | 44 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| year | vote-reverse | Database then web | 96 | 84 | 78 | 0 | 6 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-reverse | Database | 48 | 37 | 46 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-reverse | Web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-reverse | Read | 48 | 45 | 46 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-mean | Database then web | 96 | 84 | 85 | 2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-mean | Database | 48 | 37 | 42 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-mean | Web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| year | vote-mean | Read | 48 | 45 | 45 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
 
@@ -32855,6 +32960,54 @@ Each topic includes several related decisions. Better, Worse and Tied compare th
 | direct | vote-mean | vote-reverse | All searches | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
 | direct | vote-mean | vote-reverse | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
 | direct | vote-mean | vote-reverse | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| year | vote-margin | intact | Both Search | All | 61 | 14 | 12 | 0 | 0 | 0.000488281 |
+| year | vote-margin | intact | Both Search | Teacher | 24 | 6 | 8 | 0 | 4 | 0.0078125 |
+| year | vote-margin | intact | Both Read | All | 11 | 0 | 11 | 0 | 1 | 0.000976562 |
+| year | vote-margin | intact | Both Read | Teacher | 5 | 0 | 5 | 0 | 7 | 0.0625 |
+| year | vote-margin | paired-low | Both Search | All | 3 | 7 | 1 | 4 | 7 | 0.3125 |
+| year | vote-margin | paired-low | Both Search | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | vote-margin | paired-low | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | vote-margin | paired-low | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | vote-margin | vote-reverse | Both Search | All | 6 | 12 | 1 | 5 | 6 | 0.1875 |
+| year | vote-margin | vote-reverse | Both Search | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | vote-margin | vote-reverse | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | vote-margin | vote-reverse | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | vote-margin | vote-mean | Both Search | All | 4 | 10 | 1 | 6 | 5 | 0.109375 |
+| year | vote-margin | vote-mean | Both Search | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | vote-margin | vote-mean | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | vote-margin | vote-mean | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | vote-reverse | intact | Both Search | All | 67 | 14 | 12 | 0 | 0 | 0.000488281 |
+| year | vote-reverse | intact | Both Search | Teacher | 25 | 6 | 8 | 0 | 4 | 0.0078125 |
+| year | vote-reverse | intact | Both Read | All | 12 | 0 | 12 | 0 | 0 | 0.000488281 |
+| year | vote-reverse | intact | Both Read | Teacher | 6 | 0 | 6 | 0 | 6 | 0.03125 |
+| year | vote-reverse | paired-low | Both Search | All | 5 | 3 | 4 | 2 | 6 | 0.6875 |
+| year | vote-reverse | paired-low | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | vote-reverse | paired-low | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | vote-reverse | paired-low | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | vote-reverse | vote-margin | Both Search | All | 12 | 6 | 5 | 1 | 6 | 0.1875 |
+| year | vote-reverse | vote-margin | Both Search | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | vote-reverse | vote-margin | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | vote-reverse | vote-margin | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | vote-reverse | vote-mean | Both Search | All | 3 | 3 | 3 | 3 | 6 | 1 |
+| year | vote-reverse | vote-mean | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | vote-reverse | vote-mean | Both Read | All | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | vote-reverse | vote-mean | Both Read | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | vote-mean | intact | Both Search | All | 67 | 14 | 12 | 0 | 0 | 0.000488281 |
+| year | vote-mean | intact | Both Search | Teacher | 25 | 6 | 8 | 0 | 4 | 0.0078125 |
+| year | vote-mean | intact | Both Read | All | 11 | 0 | 11 | 0 | 1 | 0.000976562 |
+| year | vote-mean | intact | Both Read | Teacher | 5 | 0 | 5 | 0 | 7 | 0.0625 |
+| year | vote-mean | paired-low | Both Search | All | 3 | 1 | 2 | 0 | 10 | 0.5 |
+| year | vote-mean | paired-low | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | vote-mean | paired-low | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | vote-mean | paired-low | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | vote-mean | vote-margin | Both Search | All | 10 | 4 | 6 | 1 | 5 | 0.109375 |
+| year | vote-mean | vote-margin | Both Search | Teacher | 1 | 0 | 1 | 0 | 11 | 1 |
+| year | vote-mean | vote-margin | Both Read | All | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | vote-mean | vote-margin | Both Read | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | vote-mean | vote-reverse | Both Search | All | 3 | 3 | 3 | 3 | 6 | 1 |
+| year | vote-mean | vote-reverse | Both Search | Teacher | 0 | 0 | 0 | 0 | 12 | 1 |
+| year | vote-mean | vote-reverse | Both Read | All | 0 | 1 | 0 | 1 | 11 | 1 |
+| year | vote-mean | vote-reverse | Both Read | Teacher | 0 | 1 | 0 | 1 | 11 | 1 |
 
 Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
 
@@ -32863,6 +33016,9 @@ Inference seconds sum the time spent in generation calls. Buffers include the ad
 | direct | vote-margin | 20.03 | 3,460.58 |
 | direct | vote-reverse | 20.72 | 3,460.58 |
 | direct | vote-mean | 21.01 | 3,460.58 |
+| year | vote-margin | 27.06 | 3,460.58 |
+| year | vote-reverse | 26.08 | 3,460.58 |
+| year | vote-mean | 25.94 | 3,460.58 |
 
 These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is paired-low. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
 
@@ -32874,6 +33030,12 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | direct | vote-reverse | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
 | direct | vote-mean | facts | 144 | 143 | 142 | 1 | 2 | 1 | 2 | 60 | 60 | 0 |
 | direct | vote-mean | web | 48 | 22 | 22 | 0 | 0 | 0 | 0 | 23 | 16 | 7 |
+| year | vote-margin | facts | 144 | 137 | 142 | 5 | 0 | 5 | 0 | 114 | 112 | 2 |
+| year | vote-margin | web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 65 | 40 | 25 |
+| year | vote-reverse | facts | 144 | 137 | 130 | 0 | 7 | 0 | 6 | 114 | 107 | 7 |
+| year | vote-reverse | web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 65 | 40 | 25 |
+| year | vote-mean | facts | 144 | 137 | 137 | 1 | 1 | 1 | 1 | 114 | 109 | 5 |
+| year | vote-mean | web | 96 | 44 | 44 | 0 | 0 | 0 | 0 | 65 | 40 | 25 |
 
 ### Can a protected arithmetic update survive export?
 

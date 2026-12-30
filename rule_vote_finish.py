@@ -278,7 +278,42 @@ def student(cfg, dest, samples):
     return data
 
 
+def retention(groups):
+    if ("teacher", "deliberating") not in groups or ("parent", "direct") not in groups:
+        return []
+    goal = groups["teacher", "deliberating"][0][0]["Replies"]
+    prior = groups["parent", "direct"][0][0]["Replies"]
+    target = set(range(13, 432, 18))
+    rows = []
+    for (arm, mode), ((sets, labels), data) in groups.items():
+        hits = sets["Replies"]
+        rows.append(
+            row(
+                mode,
+                arm,
+                len(hits & goal),
+                len(goal - hits),
+                len(hits - prior),
+                len(prior - hits),
+                len(hits & target & set(range(216))),
+                len(hits & target & set(range(216, 432))),
+                len((prior - hits) - target),
+            )
+        )
+    return [
+        "### What did the short replies miss?",
+        "",
+        "The reference for kept and lost is the 120B teacher with 768 tokens. Gains and losses use the unedited 24-token student. The first twelve earthquake records supplied the training candidates. The last twelve were already included in the aggregate. The two target columns count complete answers for “below” at equality, where the student initially missed all 24. Other lost counts previously correct answers lost outside those 24. The student and teacher use their own deliberation formats. All models saw the same evidence.",
+        "",
+        "| Budget | File | Teacher kept | Teacher lost | Student gained | Student lost | First /12 | Last /12 | Other lost |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def report():
+    all_groups = {}
     rows = []
     profiles = []
     for mode in MODES:
@@ -286,6 +321,7 @@ def report():
         if not ready:
             continue
         groups = {a: checked(a, mode) for a in ready}
+        all_groups.update({(key, mode): value for key, value in groups.items()})
         for arm, ((sets, labels), data) in groups.items():
             profiles.append(
                 row(
@@ -327,6 +363,7 @@ def report():
         "|---|---|---|---:|---:|---:|---:|---:|",
         *rows,
         "",
+        *retention(all_groups),
     ]
 
 
