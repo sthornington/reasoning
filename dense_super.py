@@ -1,6 +1,7 @@
 """Measure causal interactions in the 120B teacher with reversible single-token edits."""
 
 import math
+import os
 from pathlib import Path
 from statistics import mean
 from time import monotonic
@@ -52,6 +53,7 @@ def config(panels):
         "system": p.c.SYSTEM,
         "thinking": False,
         "context": 512,
+        "in_process": True,
     }
 
 
@@ -154,17 +156,50 @@ def measure(engine, prompts, mode, pair, values):
 
 
 def confirm(scores, split, n):
-    if (
-        set(scores) != set(conditions(split))
-        or any(
-            len(z) != n or not all(math.isfinite(x) for x in z) for z in scores.values()
+    if set(scores) != set(conditions(split)):
+        raise ValueError("Missing intervention arm")
+    for k, v in scores.items():
+        if len(v) != n:
+            raise ValueError(f"{k} returned {len(v)} scores for {n} prompts")
+        if not all(math.isfinite(z) for z in v):
+            raise ValueError(f"Nonfinite {k} score")
+    drift = [x - y for x, y in zip(scores[OPEN], scores[REPLAY], strict=True)]
+    changes = sum(
+        (x >= 0) != (y >= 0) for x, y in zip(scores[OPEN], scores[REPLAY], strict=True)
+    )
+    if changes:
+        raise ValueError(
+            f"Unmodified replay flipped {changes}/{n} decisions with maximum drift {max(map(abs, drift)):.6f}"
         )
-        or any(
-            (x >= 0) != (y >= 0)
-            for x, y in zip(scores[OPEN], scores[REPLAY], strict=True)
-        )
-    ):
-        raise ValueError("Incomplete or unstable teacher comparison")
+
+
+def collect(engine, group, split, pair):
+    values = None
+    out = {}
+    for k in conditions(split):
+        result, values = measure(engine, group, k, pair, values)
+        out[k] = result
+    try:
+        confirm(out, split, len(group))
+    except ValueError:
+        # Repeat both baselines for diagnosis only. Never accept a failed batch.
+        control, _ = measure(engine, group, REPLAY, pair, None)
+        observed, _ = measure(engine, group, OPEN, pair, None)
+        for name, a, b in (
+            ("no hooks", out[REPLAY], control),
+            ("read only", out[OPEN], observed),
+            ("read vs plain", observed, control),
+        ):
+            print(
+                name,
+                "decision changes",
+                sum((x >= 0) != (y >= 0) for x, y in zip(a, b, strict=True)),
+                "max drift",
+                max(abs(x - y) for x, y in zip(a, b, strict=True)),
+                flush=True,
+            )
+        raise
+    return out, values
 
 
 def checked(cfg, panels, split, file=None):
@@ -205,11 +240,9 @@ def inspect_split(engine, cfg, panels, split):
             group = inputs[j : j + BATCH]
             if len(group) != BATCH:
                 raise ValueError("Incomplete teacher batch")
-            values = None
+            batch, values = collect(engine, group, split, pair)
             for k, bucket in scores.items():
-                result, values = measure(engine, group, k, pair, values)
-                bucket.extend(result)
-            confirm(scores, split, j + BATCH)
+                bucket.extend(batch[k])
             if not np.isfinite(values).all():
                 raise ValueError("Bad teacher features")
             values.tofile(output)
@@ -242,6 +275,9 @@ def run():
     if DONE.is_file():
         complete()
         return
+    # Enqueue each whole prefill locally before the scheduler may execute.
+    # In a separate engine process requests can arrive mid-batch.
+    os.environ["VLLM_ENABLE_V1_MULTIPROCESSING"] = "0"
     from teach_large import LargeTeacher
 
     ROOT.mkdir(parents=True, exist_ok=True)

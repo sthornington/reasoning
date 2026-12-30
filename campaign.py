@@ -475,6 +475,8 @@ def sequence_jobs():
                             import dense_signal
                             import dense_stage
                             import dense_super
+                            import dense_super_fit
+                            import dense_super_tools
                             import dense_trial
                             import dense_verdict
                             import dense_whole
@@ -538,6 +540,8 @@ def sequence_jobs():
                             yield from dense_preference.jobs()
                             yield from dense_cross_tools.jobs()
                             yield dense_super.job()
+                            yield from dense_super_fit.jobs()
+                            yield from dense_super_tools.jobs()
                             yield from whole_jobs[1:4]
                             yield from whole_jobs[6:]
                             yield from dense_cross_direct.jobs()

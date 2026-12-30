@@ -260,11 +260,11 @@ def free():
             )
         params = size = runtime = "—"
         if k != direct.TEACHER:
-            extra = fit.checked()["files"].get(k, {"bytes": 0, "params": 0})
+            extra = direct.extra(k)
             params = (
                 f"{(3244981248 if k == trial.WIDE else net.n.SIZE) + extra['params']:,}"
             )
-            size = f"{net.model(trial.width(k)).stat().st_size + extra['bytes']:,}"
+            size = f"{net.model(direct.width(k)).stat().st_size + extra['bytes']:,}"
             runtime = f"{sum(data['buffers'].values()):,.2f}"
         resources.append(
             row(
@@ -280,6 +280,8 @@ def free():
         "### Did the saved interaction preserve the teacher’s free answers?",
         "",
         "The local 120B teacher and dense students receive all 192 test questions independently with a 768-token allowance. The students reserve time for the answer. Only a finished YES or NO counts after trimming surrounding whitespace. Invalid counts other finished replies. Kept and missed refer to teacher successes. Group wins require all four answers. Gains and losses compare individual responses against compact.",
+        "",
+        "The four additional files [distilled from the 120B teacher](ACTIVATIONS.md#can-a-measured-change-inside-the-teacher-teach-a-smaller-model) are Causal, Full, Contrast and Shuffle. Restore repeats the compact model after these files. The teacher sees the same questions independently and is unavailable to the students.",
         "",
         "| File | Domain | N | Right | Unfinished | Invalid | Kept | Missed | Groups | Kept groups | Missed groups | Gained | Lost |",
         "|---|---|" + "---:|" * 11,

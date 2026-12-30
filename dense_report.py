@@ -25,6 +25,8 @@ import dense_retention as retention
 import dense_retry_report as extended
 import dense_signal as signal
 import dense_stage_report as stage
+import dense_super_report as super_report
+import dense_super_tools as super_tools
 import dense_trial as t
 import dense_truth_order as rank_check
 import dense_verdict_report as verdict
@@ -407,4 +409,6 @@ def report():
         *order_check.report(),
         *preference.report(),
         *cross_tools.report(teacher, diagnostic),
+        *super_report.report(),
+        *super_tools.report(teacher, diagnostic),
     ]

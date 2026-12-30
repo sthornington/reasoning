@@ -18,7 +18,31 @@ c = trial.cases
 ROOT = c.ROOT / "free"
 TOKENS = ROOT / "inputs.json"
 TEACHER = "teacher"
-ORDER = (TEACHER, *trial.ORDER)
+DISTILLED = ("causal", "full", "contrast", "shuffle")
+FINAL = "restore"
+ORDER = (TEACHER, *trial.ORDER, *DISTILLED, FINAL)
+
+
+def width(k):
+    if k in DISTILLED or k == FINAL:
+        return trial.SMALL
+    return trial.width(k)
+
+
+def adapter(k):
+    if k in DISTILLED:
+        import dense_super_fit as super_fit
+
+        return super_fit.path(k)
+    return trial.adapter(k) if k != FINAL else None
+
+
+def extra(k):
+    if k in DISTILLED:
+        import dense_super_fit as super_fit
+
+        return super_fit.checked()[k]
+    return trial.fit.checked()["files"].get(k, {"bytes": 0, "params": 0})
 
 
 def marker(k):
@@ -77,7 +101,7 @@ def config(k):
     }
     if k == TEACHER:
         return dict(base, role=k, batch=24, mode="ordinary", model=live.model_id(k))
-    cfg = trial.config(k)
+    cfg = trial.config(trial.SMALL if k in DISTILLED or k == FINAL else k)
     runtime = common.search.c.m.runtime.checked()
     base.update(
         role="cross-" + k,
@@ -88,8 +112,8 @@ def config(k):
         inputs=read(TOKENS)["digest"],
         controller=[live.reserve.CAP, live.reserve.END, live.reserve.LIMIT],
     )
-    if trial.adapter(k):
-        base.update(adapter=cfg["adapter"])
+    if adapter(k):
+        base.update(adapter=extra(k)["sha256"])
     return base
 
 
@@ -126,12 +150,12 @@ def checked(k, file=None):
         budgets(
             marker(k).with_suffix(".log").read_text(errors="replace"),
             k,
-            adapter=bool(trial.adapter(k)),
+            adapter=bool(adapter(k)),
         )
         != result["buffers"]
     ):
         raise ValueError("Unexpected buffers")
-    if k == trial.RESET:
+    if k in (trial.RESET, FINAL):
         old = checked(trial.SMALL)
         if any(
             a[:-1] != b[:-1] for a, b in zip(result["rows"], old["rows"], strict=True)
@@ -158,9 +182,9 @@ def run(k):
         else {
             "prompt_ids": ids(),
             "run_log": log,
-            "adapter": trial.adapter(k),
+            "adapter": adapter(k),
             "executable": common.search.c.m.runtime.SERVER,
-            "model_path": trial.net.model(trial.width(k)),
+            "model_path": trial.net.model(width(k)),
         }
     )
     if len(rows) < len(ps):
@@ -190,7 +214,7 @@ def run(k):
                 print("Independent replies", k, len(rows), flush=True)
     if k != TEACHER:
         data["buffers"] = budgets(
-            log.read_text(errors="replace"), k, adapter=bool(trial.adapter(k))
+            log.read_text(errors="replace"), k, adapter=bool(adapter(k))
         )
     trial.study.save(dest, cfg, data, lambda f: checked(k, f))
     temp.unlink(missing_ok=True)
@@ -205,6 +229,10 @@ def jobs():
         ("./torch-run", "dense_cross_direct.py", "encode"),
         (c.SEAL,),
     )
+    import dense_super_fit as super_fit
+
+    if set(super_fit.ARMS) != set(DISTILLED):
+        raise ValueError("Missing 120B transfer comparison")
     prev = trial.marker(trial.RESET)
     for k in ORDER:
         base = (
@@ -216,7 +244,8 @@ def jobs():
             "cross-free-" + k,
             marker(k),
             (*base, "dense_cross_direct.py", k),
-            (prev, TOKENS, trial.fit.DONE),
+            (prev, TOKENS, trial.fit.DONE)
+            + ((super_fit.marker(trial.RESET),) if k in DISTILLED else ()),
         )
         prev = marker(k)
 

@@ -1,0 +1,159 @@
+"""Aggregate immediate 120B causal interventions and their independent student transfer."""
+
+import dense_cross_report as r
+import dense_super_fit as f
+from followups import row
+
+s, p = f.teacher, f.p
+
+
+def maps(panels, cfg):
+    splits = {}
+    lines = []
+    for split, items in panels.items():
+        if not s.marker(split).exists():
+            break
+        data = s.checked(cfg, panels, split)
+        splits[split] = data["scores"]
+        scores = data["scores"]
+        leader, weak = data["pair"]
+        if split == p.FIT:
+            lines.extend(
+                [
+                    "### Which teacher depths matter when two clues change?",
+                    "",
+                    f"The [intervention](ACTIVATIONS.md#which-parts-of-the-120b-teacher-carry-the-joint-decision) uses the local 120B Nemotron teacher. It selects block {leader + 1} for removal and block {weak + 1} as the weak comparison on calibration. Blocks are numbered from one. A number denotes removal of the joint part of the last prompt state after that block. Remove and Weak repeat the two selected interventions. Add doubles the joint contribution at the selected depth. Scramble subtracts a fixed permutation of its coordinates. Replay repeats the ordinary prompt after removing all hooks.",
+                    "",
+                    "The score is the log probability of YES minus that of NO. This is a forced choice without deliberation. Positive drop means that the intervention hurt the correct signed score on average. Gains and losses compare to intact. Ordered requires both true cases above both false ones within the same quartet. Groups counts quartets with every decision correct. The maximum replay difference covers all scores in the panel.",
+                    "",
+                ]
+            )
+        base = scores[s.OPEN]
+        distance = max(abs(a - b) for a, b in zip(base, scores[s.REPLAY], strict=True))
+        lines.extend(
+            [
+                f"**{split.capitalize()}** took {data['seconds']:.2f} seconds after model startup. Maximum replay difference was {distance:.6g}.",
+                "",
+                "| Intervention | Domain | N | Signed margin | Drop | Right | Gained | Lost | Ordered | Groups |",
+                "|---|---|" + "---:|" * 8,
+            ]
+        )
+        for k in s.conditions(split):
+            for name, ix in r.panels(items):
+                if name != r.ALL and k not in (s.OPEN, "remove", str(leader + 1)):
+                    continue
+                ref, pre, _, _ = r.stats(items, base, ix)
+                margin, hit, full, ordered = r.stats(items, scores[k], ix)
+                lines.append(
+                    row(
+                        k,
+                        name,
+                        len(ix),
+                        f"{margin:.4f}",
+                        f"{ref - margin:.4f}",
+                        len(hit),
+                        len(hit - pre),
+                        len(pre - hit),
+                        ordered,
+                        len(full),
+                    )
+                )
+        lines.append("")
+    return splits, lines
+
+
+def compare(items, scores, base, teacher, ix):
+    _, original, prior, _ = r.stats(items, base, ix)
+    _, ref, ref_full, _ = r.stats(items, teacher, ix)
+    _, got, groups, ordered = r.stats(items, scores, ix)
+    return [
+        len(got),
+        len(got - original),
+        len(original - got),
+        ordered,
+        len(groups),
+        len(groups - prior),
+        len(prior - groups),
+        len(ref & got),
+        len(ref - got),
+        len(ref_full & groups),
+        len(ref_full - groups),
+    ]
+
+
+def transfer(panels, reference):
+    if not f.marker(f.RAW).exists():
+        return []
+    baseline = p.verified(p.PLAIN)
+    meta = f.checked()
+    results = {p.PLAIN: baseline}
+    files = []
+    for k in f.ORDER:
+        if not f.marker(k).exists():
+            break
+        data = f.verified(k)
+        results[k] = data
+        files.append(
+            row(
+                k,
+                meta.get(k, {}).get("params", 0),
+                meta.get(k, {}).get("bytes", 0),
+                f"{data['seconds']:.2f}",
+            )
+        )
+    if set(reference) != set(p.SPLITS):
+        raise ValueError("No paired teacher")
+    lines = [
+        "### Can a saved student use the teacher's response to an intervention?",
+        "",
+        "The [matched fits](ACTIVATIONS.md#can-a-measured-change-inside-the-teacher-teach-a-smaller-model) use the original compact model. Full learns the teacher's ordinary score, Contrast the part of that score depending on both cues, and Causal the corresponding part of the effect of removing their joint signal in the teacher. Shuffle moves causal targets among training groups with random signs. Reopen removes all changes and requires exact replay. Times include model loading and 512 single-question decisions. Reported sizes are additions to the 2,324,855,808 parameter compact base.",
+        "",
+        "| Edit | Added parameters | Added bytes | Seconds |",
+        "|---|---:|---:|---:|",
+        *files,
+        "",
+        "Gains and losses compare to the original compact model. Kept and missed count immediate teacher successes, separately for individual decisions and complete groups. Each panel contains 128 questions with 32 per domain. These development comparisons allow no work tokens or tools.",
+        "",
+    ]
+    for j, (split, items) in enumerate(panels.items()):
+        lines.extend(
+            [
+                "| "
+                + split.capitalize()
+                + " | Domain | Right | Gained | Lost | Ordered | Groups | Gained groups | Lost groups | Kept | Missed | Kept groups | Missed groups |",
+                "|---|---|" + "---:|" * 11,
+            ]
+        )
+        scores = {
+            k: [z[0] - z[1] for _, _, z in val["rows"][j * p.N : (j + 1) * p.N]]
+            for k, val in results.items()
+        }
+        for k, row_scores in scores.items():
+            for name, ix in r.panels(items):
+                if name != r.ALL and (
+                    split in (p.FIT, p.SAME) or k not in (p.PLAIN, f.CAUSE)
+                ):
+                    continue
+                lines.append(
+                    row(
+                        k,
+                        name,
+                        *compare(
+                            items,
+                            row_scores,
+                            scores[p.PLAIN],
+                            reference[split][s.OPEN],
+                            ix,
+                        ),
+                    )
+                )
+        lines.append("")
+    return lines
+
+
+def report():
+    if not s.marker(p.FIT).is_file():
+        return []
+    panels = p.items()
+    snapshots, lines = maps(panels, s.config(panels))
+    return [*lines, *transfer(panels, snapshots)]

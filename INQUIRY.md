@@ -9539,6 +9539,7 @@ The five letter groups solved with both corrections were all new wins against th
 |---|---:|---:|---:|---:|---:|---:|
 | 1.52 GB | 33 | 103 | 0 | 24 | 0 | 0 |
 | 1.52 GB with earlier truth edit | 34 | 102 | 0 | 25 | 0 | 0 |
+| 1.52 GB with shuffled winners | 32 | 104 | 0 | 23 | 0 | 0 |
 | 1.38 GB | 8 | 21 | 107 | 7 | 0 | 0 |
 | 1.38 GB with earlier truth edit | 8 | 25 | 103 | 7 | 0 | 0 |
 
@@ -9608,6 +9609,8 @@ On the calibration sets the final correction reduced the average size of the sha
 [Restoring the original tool adapter](reports/cognition.md#did-the-interaction-edit-preserve-independent-searches) reproduced every action and its original 37 searches. Even adding empty columns changed eight first requests. This is why we compare the edit with controls in the same layout. These search results cover the layer 20 edit without the final preference correction.
 
 The next [intervention on the 120B teacher](ACTIVATIONS.md#which-parts-of-the-120b-teacher-carry-the-joint-decision) measures what happens when the joint response to the clues is removed at four depths. It uses immediate choices. The separate free answer test allows time for deliberation.
+
+For the [120B transfer](ACTIVATIONS.md#can-a-measured-change-inside-the-teacher-teach-a-smaller-model), we compare what the teacher scores with how its scores respond to a change in its internal state. Each candidate edits the same final projection in the 2.325B student. The first run failed its batch validation before saving any usable teacher results. The revised procedure checks the replay and the batching separately. The [search test](ACTIVATIONS.md#does-the-teachers-joint-response-preserve-the-students-searches) will also measure any effect on choosing a source and reading the evidence.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

@@ -14,4 +14,7 @@ class Reader(ReleaseCacheEarly):
     def finish_residual_measurement(self):
         tape = self._residual_tape
         self._residual_tape = None
-        return tape.close()
+        raw = tape.close()
+        if [idx for idx, _ in tape.indices] != list(range(len(tape.prompts))):
+            raise ValueError("Teacher model split or reordered the batch")
+        return raw

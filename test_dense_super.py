@@ -75,3 +75,105 @@ class TeacherIntervention(unittest.TestCase):
         scores[s.REPLAY] = [-0.1, -1]
         with self.assertRaises(ValueError):
             s.confirm(scores, s.p.FIT, 2)
+
+
+class TransferTests(unittest.TestCase):
+    def test_interaction_only(self):
+        import numpy as np
+
+        import dense_super_fit as f
+
+        base = np.array([1.0, 3.0, 5.0, 7.0] * 4)
+        change = np.outer([1, -2, 4, 5], [1, -1, -1, 1]).ravel()
+        np.testing.assert_array_equal(f.interaction(base), np.zeros((4, 4)))
+        y = f.targets(base + change, base)
+        self.assertEqual(set(y), set(f.ARMS))
+        np.testing.assert_allclose(y[f.CAUSE], y[f.CROSS])
+        self.assertFalse(np.allclose(y[f.CAUSE], y[f.RAW]))
+        np.testing.assert_allclose(np.sort(abs(y[f.CAUSE])), np.sort(abs(y[f.RANDOM])))
+        for v in y.values():
+            self.assertAlmostEqual(np.sqrt(np.mean(v * v)), f.SCALE)
+        with self.assertRaises(ValueError):
+            f.targets(base + change, base + change)
+        with self.assertRaises(ValueError):
+            f.interaction(base[:-1])
+
+    def test_protection(self):
+        import numpy as np
+
+        import dense_super_fit as f
+
+        rng = np.random.default_rng(347)
+        x = rng.normal(size=(32, 108))
+        g = rng.normal(size=(18, 108))
+        y = f.targets(rng.normal(size=len(x)), rng.normal(size=len(x)))
+        base = rng.normal(size=len(x))
+        results = f.solve(x, g, base, y)
+        self.assertEqual(len({v.tobytes() for v, _ in results.values()}), 4)
+        for k, (v, info) in results.items():
+            self.assertEqual(v.dtype, np.float16)
+            self.assertLess(info["guard"], 0.01)
+            self.assertLess(info["estimate_rmse"], 0.25)
+            self.assertAlmostEqual(
+                info["estimate_rmse"], np.sqrt(np.mean((base + x @ v - y[k]) ** 2))
+            )
+        with self.assertRaises(ValueError):
+            f.solve(x, g, base[:-1], y)
+
+    def test_teacher_retention(self):
+        import dense_super_report as r
+
+        group = [SimpleNamespace(yes=v > 0) for v in [1, -1, -1, 1] * 2]
+        ref = [1, -1, -1, 1, 1, -1, 1, 1]
+        orig = [1, 1, -1, 1, 1, -1, -1, 1]
+        student = [1, -1, -1, 1, 1, 1, -1, 1]
+        self.assertEqual(
+            r.compare(group, student, orig, ref, list(range(8))),
+            [7, 1, 1, 1, 1, 1, 1, 6, 1, 1, 0],
+        )
+
+    def test_fresh_generation_queue(self):
+        import dense_cross_direct as d
+        import dense_super_fit as f
+
+        q = list(d.jobs())
+        self.assertEqual([v.marker for v in q[1:]], [d.marker(k) for k in d.ORDER])
+        self.assertEqual(set(f.ARMS), set(d.DISTILLED))
+        for k, v in zip(d.ORDER, q[1:], strict=True):
+            if k in d.DISTILLED:
+                self.assertIn(f.marker(d.trial.RESET), v.requires)
+                self.assertEqual(d.adapter(k), f.path(k))
+                self.assertEqual(d.width(k), d.trial.SMALL)
+            else:
+                self.assertNotIn(f.marker(d.trial.RESET), v.requires)
+        self.assertIn(d.marker(d.DISTILLED[-1]), q[-1].requires)
+        self.assertIsNone(d.adapter(d.FINAL))
+
+    def test_tool_stack(self):
+        import numpy as np
+
+        import dense_super_tools as m
+
+        rng = np.random.default_rng(57)
+
+        def sample(n):
+            return {
+                m.A: rng.normal(size=(n, m.p.D)).astype("<f2"),
+                m.B: rng.normal(size=(m.p.D, n)).astype("<f2"),
+            }
+
+        old = sample(4)
+        z = rng.normal(size=m.p.D)
+
+        def apply(h):
+            if not h:
+                return np.zeros_like(z)
+            return h[m.B].astype("d") @ (h[m.A].astype("d") @ z) * (8 / len(h[m.A]))
+
+        for change in (sample(1), {}):
+            merged = m.merge(old, change)
+            np.testing.assert_allclose(
+                apply(merged), apply(old) + apply(change), rtol=1e-10, atol=1e-10
+            )
+        with self.assertRaises(ValueError):
+            m.merge(old, sample(2))
