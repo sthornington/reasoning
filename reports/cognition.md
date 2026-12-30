@@ -39576,6 +39576,12 @@ Teacher, Kept, Missed and Extra compare complete successes with the 120B teacher
 | local | reading | 30 | 8 | 24 | 8 | 16 | 0 | 8 | 0 |
 | mixed | search | 51 | 2 | 93 | 1 | 92 | 1 | 0 | 0 |
 | mixed | reading | 14 | 0 | 24 | 0 | 24 | 0 | 0 | 0 |
+| opposite | search | 54 | 6 | 93 | 6 | 87 | 0 | 6 | 1 |
+| opposite | reading | 27 | 3 | 24 | 3 | 21 | 0 | 3 | 0 |
+| carried | search | 56 | 3 | 93 | 2 | 91 | 1 | 2 | 1 |
+| carried | reading | 24 | 0 | 24 | 0 | 24 | 0 | 0 | 0 |
+| restore-before-sort | search | 56 | 0 | 93 | 0 | 93 | 0 | 0 | 1 |
+| restore-before-sort | reading | 22 | 1 | 24 | 1 | 23 | 0 | 1 | 0 |
 
 Runtime buffers and total generation time on this panel are measured separately from model file size.
 
@@ -39584,6 +39590,9 @@ Runtime buffers and total generation time on this panel are measured separately 
 | conditional | 3,107.41 | 20.33 |
 | local | 3,107.41 | 20.14 |
 | mixed | 3,107.41 | 19.90 |
+| opposite | 3,107.41 | 18.88 |
+| carried | 3,107.41 | 17.88 |
+| restore-before-sort | 3,107.41 | 20.28 |
 
 ### Did the tied rows improve independent decisions?
 

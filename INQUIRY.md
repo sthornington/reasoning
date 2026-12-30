@@ -10239,7 +10239,17 @@ Two other results kept their direction. Removing the part that already depended 
 
 The sole complete group on Mixed was a logic problem the wider student solved. Of the wider student's 20 successes, eleven involved logic and nine involved choosing between two measurements. It solved no complete arithmetic or missing-record groups under this immediate binary test. A higher average margin did not reliably indicate better accuracy. The opposite selection had a larger margin than Mixed.
 
-On [independent actions](reports/cognition.md#how-did-the-new-group-selections-handle-opposite-searches), Mixed solved 51 individual searches and two complete pairs. Only one was among the teacher's 93 successful pairs. It lost every complete reading pair that either reference retained. The physical selection therefore fails the requirement to preserve all teacher reading successes held by the references. All three compact files used 3,107.41 MiB of runtime buffers. Mixed took 19.90 seconds across these searches and readings, compared with 20.33 and 20.14 seconds on the two reference files. Each time comes from one execution.
+On [independent actions](reports/cognition.md#how-did-the-new-group-selections-handle-opposite-searches), Mixed solved 51 individual searches and two complete pairs. Only one was among the teacher's 93 successful pairs. It lost every complete reading pair that either reference retained. The physical selection therefore fails the requirement to preserve all teacher reading successes held by the references.
+
+| Compact file | Search pairs /96 | Teacher pairs kept /93 | Reading pairs /24 | Generation seconds |
+|---|---:|---:|---:|---:|
+| Conditional | 0 | 0 | 1 | 20.33 |
+| Local with transferred scales | 0 | 0 | 8 | 20.14 |
+| Highest Mixed scores | 2 | 1 | 0 | 19.90 |
+| Lowest Mixed scores | 6 | 6 | 3 | 18.88 |
+| Highest Carried scores | 3 | 2 | 0 | 17.88 |
+
+The opposite selection kept six of the teacher's search pairs. None was the one Mixed kept. Selecting the largest effects on one kind of comparison failed to protect actual tool decisions consistently. Each file used 3,107.41 MiB of runtime buffers. Times are totals for one run across searches and readings.
 
 ### Can we keep both skills in one running model?
 
