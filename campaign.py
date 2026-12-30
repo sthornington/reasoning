@@ -578,6 +578,8 @@ def sequence_jobs():
                             import dense_shield13_trial
                             import dense_signal
                             import dense_stage
+                            import dense_start_trial
+                            import dense_start_write
                             import dense_static_reason
                             import dense_super
                             import dense_super_fit
@@ -909,14 +911,21 @@ def sequence_jobs():
                                     yield from small_starts[:2]
                                     yield from dense_finish_site_trial.jobs()
                                     yield from dense_count_rule.jobs()
+                                    yield dense_start_write.job()
                                     rule_trials = list(dense_count_rule_trial.jobs())
                                     rule_first = {"count-rule-dual", "count-rule-self"}
                                     yield from (w for w in rule_trials if w.key in rule_first)
-                                    yield from dense_opening_rule.jobs()
+                                    starts = list(dense_start_trial.jobs())
+                                    yield starts[0]
+                                    rule_openings = list(dense_opening_rule.jobs())
+                                    yield from rule_openings[:2]
+                                    yield from starts[1:3]
+                                    yield from rule_openings[2:]
+                                    yield from dense_opening_length.jobs()
+                                    yield from starts[3:]
                                     yield from small_starts[2:]
                                     yield from broad[1:]
                                     yield from factors[1:]
-                                    yield from dense_opening_length.jobs()
                                     yield from prefixes[:2]
                                     yield from (w for w in rule_trials if w.key not in rule_first)
                                     yield from attention_trials[3:]

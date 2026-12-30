@@ -44958,6 +44958,12 @@ The [independent check](ACTIVATIONS.md#will-the-fixed-opening-help-when-the-rule
 
 The transfer test is pending.
 
+### Can a same-size edit change just the start of work?
+
+The [weight intervention](ACTIVATIONS.md#can-the-existing-weights-learn-when-to-begin-longer-work) targets the better of two fixed starts on earlier deductions. The original deductions are development data. Both edits use just the existing rank-four adapters. Protected avoids activation directions seen at other positions and in tool use. Plain omits that protection. Both leave the output factors unchanged.
+
+The scale comparison is pending.
+
 ### Can we choose compact attention weights from their effect on the final prediction?
 
 Two equally small files differ only in which queries survived and the corresponding fitted output weights. Merge uses the best local fit. Random fits the output weights after randomly choosing survivors. In [64 combinations](ACTIVATIONS.md#can-the-final-predictions-guide-the-organization-of-attention-heads) each of 26 blocks takes each version 32 times. All other weights stay fixed. We measure the final output on 256 fitting histories without using answer labels.
