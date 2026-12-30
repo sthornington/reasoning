@@ -32207,6 +32207,11 @@ Supported requires that both sides of an opposite-question pair have the exact r
 | math-throughout | All searches | 128 | 30 | 23 | 5 | 74 | 49 | 21 | 4 | 0 |
 | compact-high | All searches | 37 | 42 | 7 | 28 | 31 | 0 | 4 | 27 | 0 |
 | compact-answers | All searches | 22 | 24 | 2 | 21 | 18 | 1 | 0 | 17 | 0 |
+| compact-joint | All searches | 19 | 17 | 0 | 16 | 14 | 0 | 0 | 14 | 0 |
+| compact-read | All searches | 37 | 45 | 4 | 35 | 36 | 1 | 2 | 31 | 2 |
+| compact-after | All searches | 35 | 43 | 8 | 29 | 30 | 0 | 4 | 26 | 0 |
+| compact-permuted | All searches | 41 | 36 | 5 | 28 | 33 | 3 | 4 | 26 | 0 |
+| compact-throughout | All searches | 38 | 40 | 7 | 28 | 31 | 1 | 3 | 26 | 1 |
 | 120B long | All readings | 48 | 0 | 0 | 0 | 24 | 24 | 0 | 0 | 0 |
 | 120B short | All readings | 33 | 13 | 0 | 13 | 22 | 11 | 0 | 11 | 0 |
 | during | All readings | 37 | 9 | 5 | 3 | 22 | 14 | 5 | 3 | 0 |
@@ -32227,6 +32232,11 @@ Supported requires that both sides of an opposite-question pair have the exact r
 | math-throughout | All readings | 43 | 4 | 3 | 0 | 23 | 20 | 3 | 0 | 0 |
 | compact-high | All readings | 1 | 20 | 2 | 0 | 1 | 0 | 1 | 0 | 0 |
 | compact-answers | All readings | 2 | 17 | 2 | 0 | 1 | 0 | 1 | 0 | 0 |
+| compact-joint | All readings | 1 | 8 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| compact-read | All readings | 0 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| compact-after | All readings | 2 | 18 | 2 | 0 | 1 | 0 | 1 | 0 | 0 |
+| compact-permuted | All readings | 0 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| compact-throughout | All readings | 1 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 The first table compares different subsets. Below, keep exactly the pairs supported by all five files in the table. This isolates verdicts on overlapping successes in routing and citation. It does not estimate performance on all questions.
 
@@ -32710,8 +32720,41 @@ Restrict both files to the same parent's successful searches. All includes every
 | direct | paired-high | Long | math-after | math-permuted | 125 | 124 | 112 | 12 | 0 | 10 | 0 | 14 | 0.0019531 |
 | direct | paired-high | Long | math-throughout | math-read | 125 | 124 | 112 | 12 | 0 | 10 | 0 | 14 | 0.0019531 |
 | direct | paired-high | Long | math-throughout | math-permuted | 125 | 124 | 112 | 12 | 0 | 10 | 0 | 14 | 0.0019531 |
+| direct | compact-high | All | compact-after | compact-read | 37 | 33 | 28 | 5 | 0 | 4 | 0 | 20 | 0.125 |
+| direct | compact-high | All | compact-after | compact-permuted | 37 | 33 | 28 | 6 | 1 | 4 | 0 | 20 | 0.125 |
+| direct | compact-high | All | compact-throughout | compact-read | 37 | 34 | 28 | 6 | 0 | 4 | 0 | 20 | 0.125 |
+| direct | compact-high | All | compact-throughout | compact-permuted | 37 | 34 | 28 | 8 | 2 | 5 | 1 | 18 | 0.15625 |
+| direct | compact-high | Long | compact-after | compact-read | 36 | 32 | 28 | 4 | 0 | 4 | 0 | 20 | 0.125 |
+| direct | compact-high | Long | compact-after | compact-permuted | 36 | 32 | 28 | 5 | 1 | 3 | 0 | 21 | 0.25 |
+| direct | compact-high | Long | compact-throughout | compact-read | 36 | 33 | 28 | 5 | 0 | 4 | 0 | 20 | 0.125 |
+| direct | compact-high | Long | compact-throughout | compact-permuted | 36 | 33 | 28 | 7 | 2 | 4 | 1 | 19 | 0.25 |
 
 The exploratory two-sided permutation test swaps file labels within entire topics, assuming exchangeability. There are 24 topics on Direct and twelve on Year. These related comparisons have no multiplicity adjustment. Even perfect overlap on one sample cannot establish equivalence.
+
+### Which search failures did protecting activations prevent?
+
+Restrict each row to searches the parent solved. Left only counts searches the left file kept and the right file lost. Right only counts the reverse. The remaining columns describe the right file's failures on the left-only set. Rows comparing a parent with its edit show every original success the edit lost.
+
+| Parent | Left | Right | Parent wins | Left only | Right only | Detour | Stopped | Source | Key | Later | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| paired-high | math-after | math-joint | 128 | 27 | 0 | 0 | 11 | 0 | 0 | 15 | 0 | 1 | 0 |
+| paired-high | math-after | math-read | 128 | 13 | 0 | 0 | 7 | 0 | 0 | 5 | 0 | 1 | 0 |
+| paired-high | math-after | math-permuted | 128 | 13 | 0 | 0 | 6 | 0 | 0 | 7 | 0 | 0 | 0 |
+| paired-high | paired-high | math-after | 128 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| paired-high | math-throughout | math-joint | 128 | 27 | 0 | 0 | 11 | 0 | 0 | 15 | 0 | 1 | 0 |
+| paired-high | math-throughout | math-read | 128 | 13 | 0 | 0 | 7 | 0 | 0 | 5 | 0 | 1 | 0 |
+| paired-high | math-throughout | math-permuted | 128 | 13 | 0 | 0 | 6 | 0 | 0 | 7 | 0 | 0 | 0 |
+| paired-high | paired-high | math-throughout | 128 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| compact-high | compact-after | compact-joint | 37 | 21 | 1 | 1 | 14 | 2 | 2 | 0 | 1 | 1 | 0 |
+| compact-high | compact-after | compact-read | 37 | 5 | 0 | 1 | 2 | 0 | 0 | 0 | 0 | 2 | 0 |
+| compact-high | compact-after | compact-permuted | 37 | 6 | 1 | 1 | 2 | 2 | 0 | 0 | 0 | 0 | 1 |
+| compact-high | compact-high | compact-after | 37 | 4 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 2 | 1 |
+| compact-high | compact-throughout | compact-joint | 37 | 22 | 1 | 1 | 15 | 2 | 3 | 0 | 1 | 0 | 0 |
+| compact-high | compact-throughout | compact-read | 37 | 6 | 0 | 1 | 2 | 0 | 0 | 0 | 0 | 2 | 1 |
+| compact-high | compact-throughout | compact-permuted | 37 | 8 | 2 | 1 | 2 | 2 | 0 | 0 | 0 | 1 | 2 |
+| compact-high | compact-high | compact-throughout | 37 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 2 | 0 |
+
+A detour ends with the right answer after extra calls. Four columns count missing evidence. Stopped ended before a usable first call. Source picked the wrong tool, Key supplied a wrong argument and Later missed evidence after a correct first call. With evidence available, Unfinished lacks a valid final answer, Judgment has the wrong decision, and Citation has the right decision with a wrong record or value. Counts describe outcomes on matched questions. The same question can occur in several contrasts.
 
 ### Could a smaller adapter recover paired decisions at 1.38 GB?
 
@@ -32730,6 +32773,17 @@ Same and Change group tool requests by whether the required action changes. Firs
 | compact-answers | logic | 6 | 2 | 0 | 0.393 | 0.385 |
 | compact-answers | riddle | 6 | 2 | 0 | 0.496 | 0.588 |
 
+Tool directions are estimated anew on 24 prompts. Inside measures the mean fraction of the change in that span by layer. Product counts require both three-digit answers with earlier digits supplied. Tool counts compare correct next tokens on 72 other prompts.
+
+| File | Inside | Direct /32 | Expression /32 | Prior tokens | Correct | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| compact-high | – | 3 | 3 | 566 | 566 | 0 | 0 |
+| compact-joint | 68.586% | 16 | 18 | 566 | 551 | 3 | 18 |
+| compact-read | 72.094% | 9 | 7 | 566 | 568 | 5 | 3 |
+| compact-after | 0.027% | 6 | 5 | 566 | 566 | 0 | 0 |
+| compact-permuted | 68.858% | 7 | 7 | 566 | 572 | 10 | 4 |
+| compact-throughout | 0.030% | 6 | 8 | 566 | 566 | 0 | 0 |
+
 ### Which abilities survived in the exported 1.38 GB files?
 
 Every student gets 24 tokens per action. Group Small Paired is the starting 1.38 GB layout. Paired High is the 1.62 GB reference. Compact High uses its training procedure at the smaller width. Compact Answers learns from verified answers only. Products require both questions right under two wordings. Memory and seconds cover the two evidence catalogs, including readings. They measure server buffers and generation time for the full action histories. More calls or longer answers can increase time.
@@ -32740,6 +32794,11 @@ Every student gets 24 tokens per action. Group Small Paired is the starting 1.38
 | paired-high | 10 | 128 | 43 | 3,460.58 | 19.79 |
 | compact-high | 0 | 37 | 1 | 3,226.91 | 14.01 |
 | compact-answers | 0 | 22 | 2 | 3,226.91 | 13.14 |
+| compact-joint | 1 | 19 | 1 | 3,226.91 | 13.59 |
+| compact-read | 4 | 37 | 0 | 3,226.91 | 14.38 |
+| compact-after | 1 | 35 | 2 | 3,226.91 | 14.41 |
+| compact-permuted | 3 | 41 | 0 | 3,226.91 | 15.42 |
+| compact-throughout | 2 | 38 | 1 | 3,226.91 | 13.89 |
 
 Use Compact High as the starting point for every row below. Gained and lost count the exact same questions. Teacher losses count the subset of lost successes that the 120B teacher solved at 768 tokens. Kept and missed compare with all of that teacher's successes. All tests here use independent generation.
 
@@ -32754,6 +32813,21 @@ Use Compact High as the starting point for every row below. Gained and lost coun
 | compact-answers | Products | 0 | 0 | 0 | 0 | 0 | 32 |
 | compact-answers | All searches | 22 | 1 | 16 | 16 | 21 | 167 |
 | compact-answers | All readings | 2 | 1 | 0 | 0 | 2 | 46 |
+| compact-joint | Products | 1 | 1 | 0 | 0 | 1 | 31 |
+| compact-joint | All searches | 19 | 6 | 24 | 23 | 19 | 169 |
+| compact-joint | All readings | 1 | 1 | 1 | 1 | 1 | 47 |
+| compact-read | Products | 4 | 4 | 0 | 0 | 4 | 28 |
+| compact-read | All searches | 37 | 9 | 9 | 8 | 37 | 151 |
+| compact-read | All readings | 0 | 0 | 1 | 1 | 0 | 48 |
+| compact-after | Products | 1 | 1 | 0 | 0 | 1 | 31 |
+| compact-after | All searches | 35 | 2 | 4 | 4 | 34 | 154 |
+| compact-after | All readings | 2 | 1 | 0 | 0 | 2 | 46 |
+| compact-permuted | Products | 3 | 3 | 0 | 0 | 3 | 29 |
+| compact-permuted | All searches | 41 | 13 | 9 | 8 | 41 | 147 |
+| compact-permuted | All readings | 0 | 0 | 1 | 1 | 0 | 48 |
+| compact-throughout | Products | 2 | 2 | 0 | 0 | 2 | 30 |
+| compact-throughout | All searches | 38 | 4 | 3 | 3 | 37 | 151 |
+| compact-throughout | All readings | 1 | 0 | 0 | 0 | 1 | 47 |
 
 ### Did refitting at 1.38 GB restore searches?
 
@@ -32868,6 +32942,333 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | direct | compact-high | web | 48 | 0 | 7 | 7 | 0 | 4 | 0 | 23 | 7 | 16 |
 | direct | compact-answers | facts | 144 | 0 | 112 | 112 | 0 | 19 | 0 | 60 | 41 | 19 |
 | direct | compact-answers | web | 48 | 0 | 5 | 5 | 0 | 3 | 0 | 23 | 5 | 18 |
+
+### Did arithmetic protection transfer to the narrower student?
+
+The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
+
+| Panel | Method | Reference | Skill | Cases | Prior | Solved | Gained | Lost | Teacher | Kept | Missed | Teacher gains | Teacher losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | compact-joint | intact | All searches | 192 | 29 | 19 | 16 | 26 | 47 | 9 | 38 | 7 | 8 |
+| direct | compact-joint | intact | All readings | 48 | 36 | 1 | 0 | 35 | 33 | 1 | 32 | 0 | 27 |
+| direct | compact-joint | compact-high | All searches | 192 | 37 | 19 | 6 | 24 | 47 | 9 | 38 | 4 | 2 |
+| direct | compact-joint | compact-high | All readings | 48 | 1 | 1 | 1 | 1 | 33 | 1 | 32 | 1 | 1 |
+| direct | compact-joint | during | All searches | 192 | 105 | 19 | 4 | 90 | 47 | 9 | 38 | 1 | 29 |
+| direct | compact-joint | during | All readings | 48 | 37 | 1 | 0 | 36 | 33 | 1 | 32 | 0 | 26 |
+| direct | compact-joint | math-joint | All searches | 192 | 114 | 19 | 3 | 98 | 47 | 9 | 38 | 1 | 20 |
+| direct | compact-joint | math-joint | All readings | 48 | 44 | 1 | 0 | 43 | 33 | 1 | 32 | 0 | 29 |
+| direct | compact-joint | compact-read | All searches | 192 | 37 | 19 | 5 | 23 | 47 | 9 | 38 | 3 | 2 |
+| direct | compact-joint | compact-read | All readings | 48 | 0 | 1 | 1 | 0 | 33 | 1 | 32 | 1 | 0 |
+| direct | compact-joint | compact-after | All searches | 192 | 35 | 19 | 7 | 23 | 47 | 9 | 38 | 5 | 2 |
+| direct | compact-joint | compact-after | All readings | 48 | 2 | 1 | 1 | 2 | 33 | 1 | 32 | 1 | 1 |
+| direct | compact-joint | compact-permuted | All searches | 192 | 41 | 19 | 2 | 24 | 47 | 9 | 38 | 1 | 6 |
+| direct | compact-joint | compact-permuted | All readings | 48 | 0 | 1 | 1 | 0 | 33 | 1 | 32 | 1 | 0 |
+| direct | compact-joint | compact-throughout | All searches | 192 | 38 | 19 | 6 | 25 | 47 | 9 | 38 | 4 | 2 |
+| direct | compact-joint | compact-throughout | All readings | 48 | 1 | 1 | 1 | 1 | 33 | 1 | 32 | 1 | 1 |
+| direct | compact-read | intact | All searches | 192 | 29 | 37 | 35 | 27 | 47 | 8 | 39 | 6 | 8 |
+| direct | compact-read | intact | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| direct | compact-read | compact-high | All searches | 192 | 37 | 37 | 9 | 9 | 47 | 8 | 39 | 4 | 3 |
+| direct | compact-read | compact-high | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+| direct | compact-read | during | All searches | 192 | 105 | 37 | 17 | 85 | 47 | 8 | 39 | 2 | 31 |
+| direct | compact-read | during | All readings | 48 | 37 | 0 | 0 | 37 | 33 | 0 | 33 | 0 | 27 |
+| direct | compact-read | math-read | All searches | 192 | 123 | 37 | 10 | 96 | 47 | 8 | 39 | 1 | 22 |
+| direct | compact-read | math-read | All readings | 48 | 44 | 0 | 0 | 44 | 33 | 0 | 33 | 0 | 30 |
+| direct | compact-read | compact-joint | All searches | 192 | 19 | 37 | 23 | 5 | 47 | 8 | 39 | 2 | 3 |
+| direct | compact-read | compact-joint | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+| direct | compact-read | compact-after | All searches | 192 | 35 | 37 | 8 | 6 | 47 | 8 | 39 | 4 | 2 |
+| direct | compact-read | compact-after | All readings | 48 | 2 | 0 | 0 | 2 | 33 | 0 | 33 | 0 | 1 |
+| direct | compact-read | compact-permuted | All searches | 192 | 41 | 37 | 7 | 11 | 47 | 8 | 39 | 1 | 7 |
+| direct | compact-read | compact-permuted | All readings | 48 | 0 | 0 | 0 | 0 | 33 | 0 | 33 | 0 | 0 |
+| direct | compact-read | compact-throughout | All searches | 192 | 38 | 37 | 7 | 8 | 47 | 8 | 39 | 3 | 2 |
+| direct | compact-read | compact-throughout | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+| direct | compact-after | intact | All searches | 192 | 29 | 35 | 35 | 29 | 47 | 6 | 41 | 6 | 10 |
+| direct | compact-after | intact | All readings | 48 | 36 | 2 | 1 | 35 | 33 | 1 | 32 | 0 | 27 |
+| direct | compact-after | compact-high | All searches | 192 | 37 | 35 | 2 | 4 | 47 | 6 | 41 | 1 | 2 |
+| direct | compact-after | compact-high | All readings | 48 | 1 | 2 | 1 | 0 | 33 | 1 | 32 | 0 | 0 |
+| direct | compact-after | during | All searches | 192 | 105 | 35 | 14 | 84 | 47 | 6 | 41 | 1 | 32 |
+| direct | compact-after | during | All readings | 48 | 37 | 2 | 1 | 36 | 33 | 1 | 32 | 0 | 26 |
+| direct | compact-after | math-after | All searches | 192 | 128 | 35 | 13 | 106 | 47 | 6 | 41 | 0 | 23 |
+| direct | compact-after | math-after | All readings | 48 | 43 | 2 | 0 | 41 | 33 | 1 | 32 | 0 | 29 |
+| direct | compact-after | compact-joint | All searches | 192 | 19 | 35 | 23 | 7 | 47 | 6 | 41 | 2 | 5 |
+| direct | compact-after | compact-joint | All readings | 48 | 1 | 2 | 2 | 1 | 33 | 1 | 32 | 1 | 1 |
+| direct | compact-after | compact-read | All searches | 192 | 37 | 35 | 6 | 8 | 47 | 6 | 41 | 2 | 4 |
+| direct | compact-after | compact-read | All readings | 48 | 0 | 2 | 2 | 0 | 33 | 1 | 32 | 1 | 0 |
+| direct | compact-after | compact-permuted | All searches | 192 | 41 | 35 | 6 | 12 | 47 | 6 | 41 | 0 | 8 |
+| direct | compact-after | compact-permuted | All readings | 48 | 0 | 2 | 2 | 0 | 33 | 1 | 32 | 1 | 0 |
+| direct | compact-after | compact-throughout | All searches | 192 | 38 | 35 | 1 | 4 | 47 | 6 | 41 | 0 | 1 |
+| direct | compact-after | compact-throughout | All readings | 48 | 1 | 2 | 1 | 0 | 33 | 1 | 32 | 0 | 0 |
+| direct | compact-permuted | intact | All searches | 192 | 29 | 41 | 34 | 22 | 47 | 14 | 33 | 9 | 5 |
+| direct | compact-permuted | intact | All readings | 48 | 36 | 0 | 0 | 36 | 33 | 0 | 33 | 0 | 28 |
+| direct | compact-permuted | compact-high | All searches | 192 | 37 | 41 | 13 | 9 | 47 | 14 | 33 | 8 | 1 |
+| direct | compact-permuted | compact-high | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+| direct | compact-permuted | during | All searches | 192 | 105 | 41 | 11 | 75 | 47 | 14 | 33 | 1 | 24 |
+| direct | compact-permuted | during | All readings | 48 | 37 | 0 | 0 | 37 | 33 | 0 | 33 | 0 | 27 |
+| direct | compact-permuted | math-permuted | All searches | 192 | 124 | 41 | 6 | 89 | 47 | 14 | 33 | 0 | 15 |
+| direct | compact-permuted | math-permuted | All readings | 48 | 44 | 0 | 0 | 44 | 33 | 0 | 33 | 0 | 30 |
+| direct | compact-permuted | compact-joint | All searches | 192 | 19 | 41 | 24 | 2 | 47 | 14 | 33 | 6 | 1 |
+| direct | compact-permuted | compact-joint | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+| direct | compact-permuted | compact-read | All searches | 192 | 37 | 41 | 11 | 7 | 47 | 14 | 33 | 7 | 1 |
+| direct | compact-permuted | compact-read | All readings | 48 | 0 | 0 | 0 | 0 | 33 | 0 | 33 | 0 | 0 |
+| direct | compact-permuted | compact-after | All searches | 192 | 35 | 41 | 12 | 6 | 47 | 14 | 33 | 8 | 0 |
+| direct | compact-permuted | compact-after | All readings | 48 | 2 | 0 | 0 | 2 | 33 | 0 | 33 | 0 | 1 |
+| direct | compact-permuted | compact-throughout | All searches | 192 | 38 | 41 | 11 | 8 | 47 | 14 | 33 | 7 | 0 |
+| direct | compact-permuted | compact-throughout | All readings | 48 | 1 | 0 | 0 | 1 | 33 | 0 | 33 | 0 | 1 |
+| direct | compact-throughout | intact | All searches | 192 | 29 | 38 | 36 | 27 | 47 | 7 | 40 | 6 | 9 |
+| direct | compact-throughout | intact | All readings | 48 | 36 | 1 | 0 | 35 | 33 | 1 | 32 | 0 | 27 |
+| direct | compact-throughout | compact-high | All searches | 192 | 37 | 38 | 4 | 3 | 47 | 7 | 40 | 2 | 2 |
+| direct | compact-throughout | compact-high | All readings | 48 | 1 | 1 | 0 | 0 | 33 | 1 | 32 | 0 | 0 |
+| direct | compact-throughout | during | All searches | 192 | 105 | 38 | 15 | 82 | 47 | 7 | 40 | 1 | 31 |
+| direct | compact-throughout | during | All readings | 48 | 37 | 1 | 0 | 36 | 33 | 1 | 32 | 0 | 26 |
+| direct | compact-throughout | math-throughout | All searches | 192 | 128 | 38 | 15 | 105 | 47 | 7 | 40 | 0 | 23 |
+| direct | compact-throughout | math-throughout | All readings | 48 | 43 | 1 | 0 | 42 | 33 | 1 | 32 | 0 | 29 |
+| direct | compact-throughout | compact-joint | All searches | 192 | 19 | 38 | 25 | 6 | 47 | 7 | 40 | 2 | 4 |
+| direct | compact-throughout | compact-joint | All readings | 48 | 1 | 1 | 1 | 1 | 33 | 1 | 32 | 1 | 1 |
+| direct | compact-throughout | compact-read | All searches | 192 | 37 | 38 | 8 | 7 | 47 | 7 | 40 | 2 | 3 |
+| direct | compact-throughout | compact-read | All readings | 48 | 0 | 1 | 1 | 0 | 33 | 1 | 32 | 1 | 0 |
+| direct | compact-throughout | compact-after | All searches | 192 | 35 | 38 | 4 | 1 | 47 | 7 | 40 | 1 | 0 |
+| direct | compact-throughout | compact-after | All readings | 48 | 2 | 1 | 0 | 1 | 33 | 1 | 32 | 0 | 0 |
+| direct | compact-throughout | compact-permuted | All searches | 192 | 41 | 38 | 8 | 11 | 47 | 7 | 40 | 0 | 7 |
+| direct | compact-throughout | compact-permuted | All readings | 48 | 0 | 1 | 1 | 0 | 33 | 1 | 32 | 1 | 0 |
+
+The table below counts individual tool decisions against the intact rerun. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | Intact | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | compact-joint | Database then web | 96 | 0 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-joint | Database | 48 | 0 | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-joint | Web | 48 | 29 | 8 | 5 | 26 | 7 | 15 | 0 | 0 | 0 | 4 | 0 |
+| direct | compact-joint | Read | 48 | 36 | 1 | 0 | 35 | 0 | 0 | 0 | 14 | 20 | 1 | 0 |
+| direct | compact-read | Database then web | 96 | 0 | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-read | Database | 48 | 0 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-read | Web | 48 | 29 | 5 | 3 | 27 | 15 | 9 | 0 | 0 | 0 | 3 | 0 |
+| direct | compact-read | Read | 48 | 36 | 0 | 0 | 36 | 0 | 0 | 0 | 25 | 11 | 0 | 0 |
+| direct | compact-after | Database then web | 96 | 0 | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-after | Database | 48 | 0 | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-after | Web | 48 | 29 | 2 | 2 | 29 | 19 | 7 | 0 | 0 | 0 | 3 | 0 |
+| direct | compact-after | Read | 48 | 36 | 2 | 1 | 35 | 0 | 0 | 0 | 24 | 10 | 1 | 0 |
+| direct | compact-permuted | Database then web | 96 | 0 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-permuted | Database | 48 | 0 | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-permuted | Web | 48 | 29 | 13 | 6 | 22 | 10 | 5 | 0 | 0 | 0 | 7 | 0 |
+| direct | compact-permuted | Read | 48 | 36 | 0 | 0 | 36 | 0 | 0 | 0 | 24 | 12 | 0 | 0 |
+| direct | compact-throughout | Database then web | 96 | 0 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-throughout | Database | 48 | 0 | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-throughout | Web | 48 | 29 | 5 | 3 | 27 | 18 | 7 | 0 | 0 | 0 | 2 | 0 |
+| direct | compact-throughout | Read | 48 | 36 | 1 | 0 | 35 | 0 | 0 | 0 | 26 | 9 | 0 | 0 |
+
+The table below counts individual tool decisions against compact-high. Each wording in Year counts separately, for 288 attempts. Each loss appears once under its earliest failure. Redundant means asking for the target database card when only a web lookup was needed. First and Later count other failures to make a required call with the right argument. Extra means a lookup after all requirements were met. Unfinished includes invalid replies. Judgment and Citation distinguish a wrong verdict from an incorrect supporting value or record after the right verdict.
+
+| Panel | File | Required | Cases | compact-high | Solved | Gains | Losses | Redundant | First | Later | Extra | Unfinished | Judgment | Citation |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | compact-joint | Database then web | 96 | 15 | 4 | 0 | 11 | 0 | 9 | 0 | 0 | 1 | 1 | 0 |
+| direct | compact-joint | Database | 48 | 18 | 7 | 0 | 11 | 0 | 10 | 0 | 1 | 0 | 0 | 0 |
+| direct | compact-joint | Web | 48 | 4 | 8 | 6 | 2 | 0 | 1 | 0 | 0 | 0 | 1 | 0 |
+| direct | compact-joint | Read | 48 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| direct | compact-read | Database then web | 96 | 15 | 17 | 5 | 3 | 0 | 0 | 0 | 0 | 0 | 3 | 0 |
+| direct | compact-read | Database | 48 | 18 | 15 | 0 | 3 | 0 | 2 | 0 | 0 | 0 | 0 | 1 |
+| direct | compact-read | Web | 48 | 4 | 5 | 4 | 3 | 1 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | compact-read | Read | 48 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| direct | compact-after | Database then web | 96 | 15 | 16 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | compact-after | Database | 48 | 18 | 17 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| direct | compact-after | Web | 48 | 4 | 2 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | compact-after | Read | 48 | 1 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-permuted | Database then web | 96 | 15 | 14 | 3 | 4 | 0 | 2 | 0 | 0 | 0 | 1 | 1 |
+| direct | compact-permuted | Database | 48 | 18 | 14 | 0 | 4 | 0 | 2 | 0 | 1 | 0 | 0 | 1 |
+| direct | compact-permuted | Web | 48 | 4 | 13 | 10 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| direct | compact-permuted | Read | 48 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| direct | compact-throughout | Database then web | 96 | 15 | 15 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| direct | compact-throughout | Database | 48 | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-throughout | Web | 48 | 4 | 5 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | compact-throughout | Read | 48 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Each topic includes several related decisions. Better, Worse and Tied compare the total successes within each of 24 catalog topics on Direct or twelve topics on Year. Teacher restricts both scores to cases the teacher solved. The exploratory two-sided permutation test exchanges the two files within whole topics, assuming exchangeability under the null. Values have no correction for multiple comparisons.
+
+| Panel | Method | Reference | Skill | Subset | Gained | Lost | Better | Worse | Tied | Grouped p |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | compact-joint | intact | All searches | All | 16 | 26 | 5 | 9 | 10 | 0.299805 |
+| direct | compact-joint | intact | All searches | Teacher | 7 | 8 | 5 | 4 | 15 | 1 |
+| direct | compact-joint | intact | All readings | All | 0 | 35 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | compact-joint | intact | All readings | Teacher | 0 | 27 | 0 | 19 | 5 | 3.8147e-06 |
+| direct | compact-joint | compact-high | All searches | All | 6 | 24 | 2 | 13 | 9 | 0.00268555 |
+| direct | compact-joint | compact-high | All searches | Teacher | 4 | 2 | 3 | 1 | 20 | 0.625 |
+| direct | compact-joint | compact-high | All readings | All | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | compact-joint | compact-high | All readings | Teacher | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | compact-joint | during | All searches | All | 4 | 90 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | compact-joint | during | All searches | Teacher | 1 | 29 | 0 | 14 | 10 | 0.00012207 |
+| direct | compact-joint | during | All readings | All | 0 | 36 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | compact-joint | during | All readings | Teacher | 0 | 26 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | compact-joint | math-joint | All searches | All | 3 | 98 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | compact-joint | math-joint | All searches | Teacher | 1 | 20 | 0 | 12 | 12 | 0.000488281 |
+| direct | compact-joint | math-joint | All readings | All | 0 | 43 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | compact-joint | math-joint | All readings | Teacher | 0 | 29 | 0 | 21 | 3 | 9.53674e-07 |
+| direct | compact-joint | compact-read | All searches | All | 5 | 23 | 2 | 14 | 8 | 0.00189209 |
+| direct | compact-joint | compact-read | All searches | Teacher | 3 | 2 | 3 | 2 | 19 | 1 |
+| direct | compact-joint | compact-read | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | compact-joint | compact-read | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | compact-joint | compact-after | All searches | All | 7 | 23 | 1 | 12 | 11 | 0.00219727 |
+| direct | compact-joint | compact-after | All searches | Teacher | 5 | 2 | 4 | 1 | 19 | 0.375 |
+| direct | compact-joint | compact-after | All readings | All | 1 | 2 | 1 | 2 | 21 | 1 |
+| direct | compact-joint | compact-after | All readings | Teacher | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | compact-joint | compact-permuted | All searches | All | 2 | 24 | 1 | 14 | 9 | 0.000549316 |
+| direct | compact-joint | compact-permuted | All searches | Teacher | 1 | 6 | 0 | 5 | 19 | 0.0625 |
+| direct | compact-joint | compact-permuted | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | compact-joint | compact-permuted | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | compact-joint | compact-throughout | All searches | All | 6 | 25 | 2 | 13 | 9 | 0.00262451 |
+| direct | compact-joint | compact-throughout | All searches | Teacher | 4 | 2 | 3 | 1 | 20 | 0.625 |
+| direct | compact-joint | compact-throughout | All readings | All | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | compact-joint | compact-throughout | All readings | Teacher | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | compact-read | intact | All searches | All | 35 | 27 | 12 | 7 | 5 | 0.424812 |
+| direct | compact-read | intact | All searches | Teacher | 6 | 8 | 5 | 5 | 14 | 0.808594 |
+| direct | compact-read | intact | All readings | All | 0 | 36 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | compact-read | intact | All readings | Teacher | 0 | 28 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | compact-read | compact-high | All searches | All | 9 | 9 | 4 | 4 | 16 | 1 |
+| direct | compact-read | compact-high | All searches | Teacher | 4 | 3 | 3 | 2 | 19 | 1 |
+| direct | compact-read | compact-high | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-read | compact-high | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-read | during | All searches | All | 17 | 85 | 2 | 21 | 1 | 5.00679e-06 |
+| direct | compact-read | during | All searches | Teacher | 2 | 31 | 1 | 15 | 8 | 0.000244141 |
+| direct | compact-read | during | All readings | All | 0 | 37 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | compact-read | during | All readings | Teacher | 0 | 27 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | compact-read | math-read | All searches | All | 10 | 96 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | compact-read | math-read | All searches | Teacher | 1 | 22 | 1 | 13 | 10 | 0.000976562 |
+| direct | compact-read | math-read | All readings | All | 0 | 44 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | compact-read | math-read | All readings | Teacher | 0 | 30 | 0 | 21 | 3 | 9.53674e-07 |
+| direct | compact-read | compact-joint | All searches | All | 23 | 5 | 14 | 2 | 8 | 0.00189209 |
+| direct | compact-read | compact-joint | All searches | Teacher | 2 | 3 | 2 | 3 | 19 | 1 |
+| direct | compact-read | compact-joint | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-read | compact-joint | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-read | compact-after | All searches | All | 8 | 6 | 6 | 3 | 15 | 0.78125 |
+| direct | compact-read | compact-after | All searches | Teacher | 4 | 2 | 4 | 2 | 18 | 0.6875 |
+| direct | compact-read | compact-after | All readings | All | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | compact-read | compact-after | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-read | compact-permuted | All searches | All | 7 | 11 | 4 | 7 | 13 | 0.431641 |
+| direct | compact-read | compact-permuted | All searches | Teacher | 1 | 7 | 1 | 7 | 16 | 0.0703125 |
+| direct | compact-read | compact-permuted | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | compact-read | compact-permuted | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | compact-read | compact-throughout | All searches | All | 7 | 8 | 4 | 5 | 15 | 1 |
+| direct | compact-read | compact-throughout | All searches | Teacher | 3 | 2 | 3 | 2 | 19 | 1 |
+| direct | compact-read | compact-throughout | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-read | compact-throughout | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-after | intact | All searches | All | 35 | 29 | 11 | 7 | 6 | 0.569221 |
+| direct | compact-after | intact | All searches | Teacher | 6 | 10 | 6 | 6 | 12 | 0.549316 |
+| direct | compact-after | intact | All readings | All | 1 | 35 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | compact-after | intact | All readings | Teacher | 0 | 27 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | compact-after | compact-high | All searches | All | 2 | 4 | 1 | 3 | 20 | 0.625 |
+| direct | compact-after | compact-high | All searches | Teacher | 1 | 2 | 0 | 1 | 23 | 1 |
+| direct | compact-after | compact-high | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | compact-after | compact-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | compact-after | during | All searches | All | 14 | 84 | 0 | 21 | 3 | 9.53674e-07 |
+| direct | compact-after | during | All searches | Teacher | 1 | 32 | 0 | 15 | 9 | 6.10352e-05 |
+| direct | compact-after | during | All readings | All | 1 | 36 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | compact-after | during | All readings | Teacher | 0 | 26 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | compact-after | math-after | All searches | All | 13 | 106 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | compact-after | math-after | All searches | Teacher | 0 | 23 | 0 | 13 | 11 | 0.000244141 |
+| direct | compact-after | math-after | All readings | All | 0 | 41 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | compact-after | math-after | All readings | Teacher | 0 | 29 | 0 | 21 | 3 | 9.53674e-07 |
+| direct | compact-after | compact-joint | All searches | All | 23 | 7 | 12 | 1 | 11 | 0.00219727 |
+| direct | compact-after | compact-joint | All searches | Teacher | 2 | 5 | 1 | 4 | 19 | 0.375 |
+| direct | compact-after | compact-joint | All readings | All | 2 | 1 | 2 | 1 | 21 | 1 |
+| direct | compact-after | compact-joint | All readings | Teacher | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | compact-after | compact-read | All searches | All | 6 | 8 | 3 | 6 | 15 | 0.78125 |
+| direct | compact-after | compact-read | All searches | Teacher | 2 | 4 | 2 | 4 | 18 | 0.6875 |
+| direct | compact-after | compact-read | All readings | All | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | compact-after | compact-read | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | compact-after | compact-permuted | All searches | All | 6 | 12 | 3 | 8 | 13 | 0.270508 |
+| direct | compact-after | compact-permuted | All searches | Teacher | 0 | 8 | 0 | 7 | 17 | 0.015625 |
+| direct | compact-after | compact-permuted | All readings | All | 2 | 0 | 2 | 0 | 22 | 0.5 |
+| direct | compact-after | compact-permuted | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | compact-after | compact-throughout | All searches | All | 1 | 4 | 1 | 3 | 20 | 0.5 |
+| direct | compact-after | compact-throughout | All searches | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-after | compact-throughout | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | compact-after | compact-throughout | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | compact-permuted | intact | All searches | All | 34 | 22 | 12 | 5 | 7 | 0.180222 |
+| direct | compact-permuted | intact | All searches | Teacher | 9 | 5 | 7 | 3 | 14 | 0.34375 |
+| direct | compact-permuted | intact | All readings | All | 0 | 36 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | compact-permuted | intact | All readings | Teacher | 0 | 28 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | compact-permuted | compact-high | All searches | All | 13 | 9 | 6 | 3 | 15 | 0.574219 |
+| direct | compact-permuted | compact-high | All searches | Teacher | 8 | 1 | 7 | 0 | 17 | 0.015625 |
+| direct | compact-permuted | compact-high | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-permuted | compact-high | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-permuted | during | All searches | All | 11 | 75 | 0 | 22 | 2 | 4.76837e-07 |
+| direct | compact-permuted | during | All searches | Teacher | 1 | 24 | 0 | 12 | 12 | 0.000488281 |
+| direct | compact-permuted | during | All readings | All | 0 | 37 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | compact-permuted | during | All readings | Teacher | 0 | 27 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | compact-permuted | math-permuted | All searches | All | 6 | 89 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | compact-permuted | math-permuted | All searches | Teacher | 0 | 15 | 0 | 9 | 15 | 0.00390625 |
+| direct | compact-permuted | math-permuted | All readings | All | 0 | 44 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | compact-permuted | math-permuted | All readings | Teacher | 0 | 30 | 0 | 21 | 3 | 9.53674e-07 |
+| direct | compact-permuted | compact-joint | All searches | All | 24 | 2 | 14 | 1 | 9 | 0.000549316 |
+| direct | compact-permuted | compact-joint | All searches | Teacher | 6 | 1 | 5 | 0 | 19 | 0.0625 |
+| direct | compact-permuted | compact-joint | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-permuted | compact-joint | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-permuted | compact-read | All searches | All | 11 | 7 | 7 | 4 | 13 | 0.431641 |
+| direct | compact-permuted | compact-read | All searches | Teacher | 7 | 1 | 7 | 1 | 16 | 0.0703125 |
+| direct | compact-permuted | compact-read | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | compact-permuted | compact-read | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | compact-permuted | compact-after | All searches | All | 12 | 6 | 8 | 3 | 13 | 0.270508 |
+| direct | compact-permuted | compact-after | All searches | Teacher | 8 | 0 | 7 | 0 | 17 | 0.015625 |
+| direct | compact-permuted | compact-after | All readings | All | 0 | 2 | 0 | 2 | 22 | 0.5 |
+| direct | compact-permuted | compact-after | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-permuted | compact-throughout | All searches | All | 11 | 8 | 7 | 4 | 13 | 0.68457 |
+| direct | compact-permuted | compact-throughout | All searches | Teacher | 7 | 0 | 6 | 0 | 18 | 0.03125 |
+| direct | compact-permuted | compact-throughout | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-permuted | compact-throughout | All readings | Teacher | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-throughout | intact | All searches | All | 36 | 27 | 11 | 6 | 7 | 0.364014 |
+| direct | compact-throughout | intact | All searches | Teacher | 6 | 9 | 6 | 5 | 13 | 0.68457 |
+| direct | compact-throughout | intact | All readings | All | 0 | 35 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | compact-throughout | intact | All readings | Teacher | 0 | 27 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | compact-throughout | compact-high | All searches | All | 4 | 3 | 2 | 2 | 20 | 1 |
+| direct | compact-throughout | compact-high | All searches | Teacher | 2 | 2 | 1 | 1 | 22 | 1 |
+| direct | compact-throughout | compact-high | All readings | All | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | compact-throughout | compact-high | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | compact-throughout | during | All searches | All | 15 | 82 | 1 | 21 | 2 | 1.43051e-06 |
+| direct | compact-throughout | during | All searches | Teacher | 1 | 31 | 0 | 14 | 10 | 0.00012207 |
+| direct | compact-throughout | during | All readings | All | 0 | 36 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | compact-throughout | during | All readings | Teacher | 0 | 26 | 0 | 20 | 4 | 1.90735e-06 |
+| direct | compact-throughout | math-throughout | All searches | All | 15 | 105 | 0 | 24 | 0 | 1.19209e-07 |
+| direct | compact-throughout | math-throughout | All searches | Teacher | 0 | 23 | 0 | 12 | 12 | 0.000488281 |
+| direct | compact-throughout | math-throughout | All readings | All | 0 | 42 | 0 | 23 | 1 | 2.38419e-07 |
+| direct | compact-throughout | math-throughout | All readings | Teacher | 0 | 29 | 0 | 21 | 3 | 9.53674e-07 |
+| direct | compact-throughout | compact-joint | All searches | All | 25 | 6 | 13 | 2 | 9 | 0.00262451 |
+| direct | compact-throughout | compact-joint | All searches | Teacher | 2 | 4 | 1 | 3 | 20 | 0.625 |
+| direct | compact-throughout | compact-joint | All readings | All | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | compact-throughout | compact-joint | All readings | Teacher | 1 | 1 | 1 | 1 | 22 | 1 |
+| direct | compact-throughout | compact-read | All searches | All | 8 | 7 | 5 | 4 | 15 | 1 |
+| direct | compact-throughout | compact-read | All searches | Teacher | 2 | 3 | 2 | 3 | 19 | 1 |
+| direct | compact-throughout | compact-read | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | compact-throughout | compact-read | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | compact-throughout | compact-after | All searches | All | 4 | 1 | 3 | 1 | 20 | 0.5 |
+| direct | compact-throughout | compact-after | All searches | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | compact-throughout | compact-after | All readings | All | 0 | 1 | 0 | 1 | 23 | 1 |
+| direct | compact-throughout | compact-after | All readings | Teacher | 0 | 0 | 0 | 0 | 24 | 1 |
+| direct | compact-throughout | compact-permuted | All searches | All | 8 | 11 | 4 | 7 | 13 | 0.68457 |
+| direct | compact-throughout | compact-permuted | All searches | Teacher | 0 | 7 | 0 | 6 | 18 | 0.03125 |
+| direct | compact-throughout | compact-permuted | All readings | All | 1 | 0 | 1 | 0 | 23 | 1 |
+| direct | compact-throughout | compact-permuted | All readings | Teacher | 1 | 0 | 1 | 0 | 23 | 1 |
+
+Inference seconds sum the time spent in generation calls. Buffers include the adapter and the server's model, compute and KV allocations. The procedure requires neither teacher nor projection matrices at runtime.
+
+| Panel | Method | Seconds | MiB |
+|---|---|---:|---:|
+| direct | compact-joint | 13.59 | 3,226.91 |
+| direct | compact-read | 14.38 | 3,226.91 |
+| direct | compact-after | 14.41 | 3,226.91 |
+| direct | compact-permuted | 15.42 | 3,226.91 |
+| direct | compact-throughout | 13.89 | 3,226.91 |
+
+These paired opening counts require the correct tool and argument. Each Year wording counts separately. Prior is compact-high. Converted counts newly correct first requests that also finished the search successfully. Broken counts lost first requests that had previously led to a successful search. The final three columns compare opening calls to the 120B teacher at 24 tokens per action.
+
+| Panel | Edit | Tool | Cases | Prior | Now | Gained | Lost | Converted | Broken | Teacher | Kept | Missed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | compact-joint | facts | 144 | 113 | 40 | 0 | 73 | 0 | 19 | 60 | 19 | 41 |
+| direct | compact-joint | web | 48 | 7 | 14 | 8 | 1 | 3 | 1 | 23 | 9 | 14 |
+| direct | compact-read | facts | 144 | 113 | 107 | 0 | 6 | 0 | 2 | 60 | 42 | 18 |
+| direct | compact-read | web | 48 | 7 | 10 | 5 | 2 | 2 | 1 | 23 | 8 | 15 |
+| direct | compact-after | facts | 144 | 113 | 113 | 0 | 0 | 0 | 0 | 60 | 42 | 18 |
+| direct | compact-after | web | 48 | 7 | 7 | 1 | 1 | 0 | 1 | 23 | 7 | 16 |
+| direct | compact-permuted | facts | 144 | 113 | 99 | 0 | 14 | 0 | 4 | 60 | 41 | 19 |
+| direct | compact-permuted | web | 48 | 7 | 22 | 15 | 0 | 7 | 0 | 23 | 16 | 7 |
+| direct | compact-throughout | facts | 144 | 113 | 113 | 0 | 0 | 0 | 0 | 60 | 42 | 18 |
+| direct | compact-throughout | web | 48 | 7 | 8 | 3 | 2 | 2 | 1 | 23 | 7 | 16 |
 
 ### Which width combinations did the individual interventions predict?
 

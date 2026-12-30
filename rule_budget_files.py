@@ -6,6 +6,7 @@ import sys
 import rule_budget_map as b
 from binding_portable import checksum
 from inquiry import write
+from report_config import configuration
 from skills_probe import digest
 from width_study import read
 
@@ -66,6 +67,7 @@ class Study:
             (narrow.DONE, b.t.DONE, anchor.DONE),
         )
 
+    @configuration
     def config(self):
         return {
             "version": 1,

@@ -11,6 +11,7 @@ from string import ascii_uppercase
 import code_fit as codes
 import portable_reasoning as pr
 import relay_study as r
+import report_config
 import selective_deploy as d
 import trained_order as trained
 from binding_portable import BINS, checksum
@@ -152,7 +153,7 @@ def report_identifiers():
     ids = {}
     token = _report_ids.set(ids)
     try:
-        with trained.source_snapshot():
+        with trained.source_snapshot(), report_config.snapshot():
             yield
             for k, value in ids.items():
                 if _fingerprint(k) != value:

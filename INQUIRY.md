@@ -2,6 +2,8 @@
 
 Protecting the directions used for tool calls preserved 127 of 128 successful searches while the 1.62 GB student improved from 10 to 15 of 32 multiplication pairs. Shuffling the protected directions preserved 114 searches. The protected edit still lost one search and two multiplication pairs the 120B teacher solved.
 
+[At 1.38 GB](INQUIRY.md#did-protection-repeat-at-138-gb), the same procedure kept 33 of 37 previous search successes. Both controls kept 28. The protected edit finished fewer searches overall than either control and got both decisions right on zero of 30 pairs with correct evidence.
+
 [Refitting the 1.38 GB student](INQUIRY.md#what-did-the-138-gb-refit-recover) raised correct searches from zero to 37 of 192. Answers alone recovered 22. The activation-guided file cited the right evidence on both sides of 31 opposite-question pairs but repeated the same verdict on every one.
 
 [See the independent comparison](INQUIRY.md#did-protecting-the-right-directions-preserve-more-searches) and the [test of changing when to deliberate](INQUIRY.md#what-changed-when-the-student-thought-only-after-both-searches).
@@ -8739,6 +8741,27 @@ Switching the last token's contribution from the input restriction back to High 
 
 Relative to High, the input restriction lost 68 database searches and gained four. The output restriction lost 38 and gained three. The latter also lost 19 of 21 archive searches and 16 readings without gaining any. This is evidence that the two parts contribute differently in this adapter. Flip also damaged reading and multiplication, so the new input directions have no demonstrated exclusive role in search. All four edits leave deployment size unchanged. The next check is whether these effects repeat on different records and under deliberation.
 
+### Did protection repeat at 1.38 GB?
+
+**The smaller model kept more of its previous successes with protection. It still lost four searches that both it and the 120B teacher originally solved.** We repeated the [planned test](ACTIVATIONS.md#does-the-same-protection-survive-at-138-gb) in a second physical layout of the same pretrained student. We used the same training examples and measured the directions used by tools again in the narrower layers.
+
+| Arithmetic update | Kept /37 | New | Searches /192 | Teacher successes lost | Readings /48 | Product pairs /32 | Opposite decisions right with evidence |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Compact High before training | 37 | 0 | 37 | 0 | 1 | 0 | 0/31 |
+| Both adapter factors | 13 | 6 | 19 | 23 | 1 | 1 | 0/14 |
+| Input factor only | 28 | 9 | 37 | 8 | 0 | 4 | 1/36 |
+| Project after training | 33 | 2 | 35 | 4 | 2 | 1 | 0/30 |
+| Shuffled projection | 28 | 13 | 41 | 8 | 0 | 3 | 3/33 |
+| Project at every step | 34 | 4 | 38 | 3 | 1 | 2 | 1/31 |
+
+Kept counts the same 37 questions Compact High originally solved. Teacher successes lost counts losses from the 36 the deliberating teacher also solved. The last column requires the right calls and citations on both sides, so the denominator differs across files. All student scores use [independent generation](reports/cognition.md#which-abilities-survived-in-the-exported-138-gb-files) with 24 tokens per action. At that limit the 120B teacher solved 47 searches, 33 readings and 32 product pairs. With 768 tokens it solved 188 searches, 48 readings and 32 product pairs. The protected edit kept only 34 of those 188 search successes.
+
+**Retention and total performance diverged.** Projecting after training preserved six searches the shuffled control lost, and lost one the control kept. Against the unprotected input update the corresponding counts were five and zero. Both comparisons favored projection on four topics and tied on twenty. Each gave an exploratory [two-sided test by topic](reports/cognition.md#how-broadly-did-measured-directions-protect-the-same-searches) of p = 0.125. This meets the directional prediction with weak evidence. The shuffled control found thirteen new successes against two for projection, so it finished six more searches overall. The same protected procedure has yet to show an advantage on another model family.
+
+Of [the four losses after projection](reports/cognition.md#which-search-failures-did-protecting-activations-prevent), one began with the wrong source, two gave the wrong decision and one missed a citation. With both records correctly cited, the model [repeated a verdict](reports/cognition.md#when-the-evidence-is-right-does-the-verdict-change) on all 30 opposite-question pairs. It said NO twice on 26 and YES twice on four.
+
+**Every update failed the combined test.** Both protection schedules kept all 566 previously correct next-token predictions when supplied with correct prefixes on reserved tool prompts. Neither preserved all the successful independent searches. Training both adapter factors solved eleven multiplication pairs under one wording, only one under both. Training the input factor alone did best across wordings at four. Compact High began with zero, so this trial could only test arithmetic gains. All files occupy the same 1,382,638,976 bytes.
+
 ### What did the 1.38 GB refit recover?
 
 **The activation targets helped the smaller student finish individual searches. It still failed every pair that required opposite decisions.** We repeated the same 32 training steps on Group Small Paired, a narrower copy of the same pretrained family. High matched changes in the wider student's residual stream at four fixed layers. Answers learned the same verified replies without that target.
@@ -8774,6 +8797,8 @@ On [internal checks](reports/cognition.md#could-a-smaller-adapter-recover-paired
 Each multiplication pair requires both answers under both wordings, with no earlier digits supplied. The students have 24 tokens per action. The teacher row uses 768. All gains and losses compare the same questions with High. The second loss column counts searches and the next column counts how many of those the teacher solved.
 
 The [comparison by topic](reports/cognition.md#how-broadly-did-measured-directions-protect-the-same-searches) keeps only the 128 searches High originally solved. Against the shuffled control, the protected edit retained 13 extra successes across 11 of 24 topics, with no losses. Thirteen topics tied. Restricting the set further to High's 125 successes shared with the deliberating teacher, the protected edit retained 124 and the shuffled control 112. The advantage spanned ten topics. The two controls use the same arithmetic fit and the two protection schedules start from the same model. They are related comparisons.
+
+The [action histories](reports/cognition.md#which-search-failures-did-protecting-activations-prevent) show what the protection preserved. On all 13 searches that the protected student kept and the shuffled control lost, the shuffled control failed to gather the evidence. Six searches ended before a usable first call. Seven began correctly but failed to obtain the remaining evidence. The one search the protected student lost had a different failure. It obtained the evidence and made the wrong decision.
 
 The [1.38 GB replication](ACTIVATIONS.md#does-the-same-protection-survive-at-138-gb) keeps the training examples, layer choices and projection rule fixed. It estimates a new basis at each narrowed layer and measures independent action histories.
 

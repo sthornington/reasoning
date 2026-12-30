@@ -66,3 +66,26 @@ class Replicate(TestCase):
         self.assertRaises(ValueError, m.model, c.ARMS[0])
         for arm in (*c.ARMS, *m.ARMS):
             self.assertNotIn(arm, work.COMPARE[arm])
+
+
+class Outcomes(TestCase):
+    def test_classification(self):
+        import rule_protection_fate as f
+
+        for case in ("invalid", "answer", "cutoff"):
+            self.assertEqual(f.classify("missing", case), "stopped")
+        self.assertEqual(f.classify("missing", "later"), "later")
+        self.assertEqual(f.classify("judgment", "later"), "judgment")
+        self.assertEqual(f.classify("detour", "source"), "detour")
+        self.assertRaises(ValueError, f.classify, "minimal", "later")
+
+    def test_original_successes_only(self):
+        import rule_protection_fate as f
+
+        prior = {0: "minimal", 1: "minimal", 2: "minimal", 3: "source"}
+        edit = {0: "minimal", 1: "stopped", 2: "minimal", 3: "minimal"}
+        control = {0: "source", 1: "minimal", 2: "judgment", 3: "source"}
+        self.assertEqual(
+            f.breakdown(prior, edit, control), [3, 2, 1, 0, 0, 1, 0, 0, 0, 1, 0]
+        )
+        self.assertRaises(ValueError, f.breakdown, prior, edit, {})
