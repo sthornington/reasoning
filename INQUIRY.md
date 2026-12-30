@@ -10766,7 +10766,25 @@ On new structures, there are eight pairs where the answer should change after on
 | Mismatched transfer | 29 | 29 | 25 | 25 | 11,393 |
 | Matched transfer with all solver labels | 33 | 32 | 25 | 22 | 6,128 |
 
-All five files reproduced their work and answers in both orders. All four trained files missed every complete six-question group and every complete negation pair. The baseline retained two negation pairs. The four solver-only additions were training answers on which the teacher timed out, so that comparison also changes the amount of supervision. These findings apply to the deduction test. We have no evidence that the shorter responses preserve tool use or broader reasoning.
+All five files reproduced their work and answers in both orders. All four trained files missed every complete six-question group and every complete negation pair. The baseline retained two negation pairs. The four solver-only additions were training answers on which the teacher timed out, so that comparison also changes the amount of supervision.
+
+### What else changed when the student learned to answer quickly?
+
+**A mismatched donor reproduced nearly all of the apparent search gain.** The [search and reasoning tests](reports/cognition.md#what-did-the-short-deduction-training-change-outside-the-lesson) use frozen files and existing comparisons. On 192 archived searches the 120B teacher solved 188 with 768 tokens per action. It also solved all 48 readings where the evidence was supplied. Every student had 24 tokens per action. An opposing pair counts only if both answers are right.
+
+| Student | Searches kept /188 | Gained | Lost | Search pairs kept /93 | Readings kept /48 |
+|---|---:|---:|---:|---:|---:|
+| Dual | 120 | 0 | 0 | 49 | 40 |
+| Own prefix (Self) | 118 | 18 | 20 | 46 | 44 |
+| Matched transfer (Swap) | 128 | 20 | 12 | 54 | 42 |
+| Mismatched transfer | 127 | 19 | 12 | 53 | 41 |
+| Matched with extra labels | 124 | 18 | 14 | 52 | 41 |
+
+We added the last two controls after seeing the first three results. Among teacher successes, 126 searches worked with either donor, two with the matched donor alone and one with the mismatched donor alone. That leaves little evidence for a benefit specific to matching the donor. Swap lost 12 searches that Dual had solved. It chose the wrong later action in six and reached the wrong verdict in six. An intervention limited to the opening action would miss all 12 failures. Self lost 20, including 13 at a later call. These are archived catalogs. We have yet to establish live research performance.
+
+The [first disagreement experiment](reports/cognition.md#which-decisions-follow-the-first-different-token) asks a different question. When Dual and Self start from the same prompt, can a single choice explain why one succeeds where the other fails? We exchange only the first token on which they disagree, let each finish independently and compare against a third token of similar probability. A decision that follows the exchanged token would give us a specific point to investigate inside the model.
+
+The [block exchange](reports/cognition.md#which-blocks-affect-when-the-student-closes-its-work) holds the work itself fixed and asks whether a particular block of weights makes the student close its work early. We compare the effect on unfinished and completed solutions, then test whether it comes from processing the earlier history or just the current position.
 
 ### Did any execution find the missing answer?
 
@@ -10833,7 +10851,17 @@ The original runner loaded all three files. Reported buffers fell from 3,585.38 
 
 Of those 80 reasoning pairs, 16 had an unfinished or empty answer. In the other 64, at least one completed response fell outside both reference answers. The controller had to close the work field on at least one question in all 80 pairs. On 32 individual logic questions the original supplied legal names every time. The merge supplied a legal name on only nine. This damage extends to producing an answer of the requested type.
 
-Generation on the development requests took 234 and 238 seconds for the merge versus 256 and 267 seconds for the original. The merge generated more tokens, 196,976 against 182,409 per order. Saving bytes and running faster came at an unacceptable cost in decisions. We have scheduled the two equal-size controls ahead of the 64 combinations to check how widely the failure occurs.
+Generation on the development requests took 234 and 238 seconds for the merge versus 256 and 267 seconds for the original. The merge generated more tokens, 196,976 against 182,409 per order. Saving bytes and running faster came at an unacceptable cost in decisions.
+
+**Both equal-size controls also lost every teacher success.** The [three compact models](reports/cognition.md#can-merging-attention-outputs-preserve-the-effect-of-four-queries-using-two) differ in which queries survive and what happens to the removed output columns. Each retained 16 of 32 queries throughout the model. All results repeated after shuffling.
+
+| Method | Reasoning kept /80 | Evidence kept /16 | Games kept /24 | Reasoning pairs with a missing answer /80 | Legal names /32 |
+|---|---:|---:|---:|---:|---:|
+| Selected queries with compensation | 0 | 0 | 0 | 16 | 9 |
+| Same queries with deletion | 0 | 0 | 0 | 80 | 0 |
+| Random queries with compensation | 0 | 0 | 0 | 12 | 13 |
+
+Redistributing the removed outputs helped the model finish answers. Our selection rule gave no advantage over random choice on the decisions we care about. This rules out all three files for deployment. It leaves open whether some blocks can tolerate the same change in isolation.
 
 ### Is the first token where the smaller attention stack goes wrong?
 

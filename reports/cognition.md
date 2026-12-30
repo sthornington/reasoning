@@ -43915,6 +43915,101 @@ Gains and losses compare with the unchanged recipient on the same target. Recove
 | swap | structures | equivalent | window | 11 | 1 | 2 | 1/2 |
 | swap | structures | equivalent | window random | 11 | 0 | 1 | 0/2 |
 
+### What did the short deduction training change outside the lesson?
+
+The [broader checks](ACTIVATIONS.md#do-the-shorter-deduction-adapters-preserve-search-and-broader-reasoning) use the saved adapters without any edits. Self trained with its own opening and swap used the matched two-clue intervention. Both began at Dual. The catalogs are offline. Live research remains untested here.
+
+The archived catalogs have 192 search tasks and 48 readings with evidence supplied. A pair requires both opposing decisions. Students have 24 tokens per action. The reference rows use the 120B teacher at the indicated allowance per action. Gains and losses compare teacher successes on identical tasks against Dual.
+
+| File | Teacher budget | Task | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| dual | 24 | search | 124 | 47 | 37 | 10 | 0 | 0 |
+| dual | 24 | reading | 40 | 33 | 30 | 3 | 0 | 0 |
+| dual | 24 | search pairs | 51 | 14 | 9 | 5 | 0 | 0 |
+| dual | 24 | reading pairs | 17 | 11 | 9 | 2 | 0 | 0 |
+| dual | 768 | search | 124 | 188 | 120 | 68 | 0 | 0 |
+| dual | 768 | reading | 40 | 48 | 40 | 8 | 0 | 0 |
+| dual | 768 | search pairs | 51 | 93 | 49 | 44 | 0 | 0 |
+| dual | 768 | reading pairs | 17 | 24 | 17 | 7 | 0 | 0 |
+| self | 24 | search | 121 | 47 | 32 | 15 | 1 | 6 |
+| self | 24 | reading | 44 | 33 | 31 | 2 | 1 | 0 |
+| self | 24 | search pairs | 48 | 14 | 8 | 6 | 0 | 1 |
+| self | 24 | reading pairs | 21 | 11 | 10 | 1 | 1 | 0 |
+| self | 768 | search | 121 | 188 | 118 | 70 | 18 | 20 |
+| self | 768 | reading | 44 | 48 | 44 | 4 | 5 | 1 |
+| self | 768 | search pairs | 48 | 93 | 46 | 47 | 9 | 12 |
+| self | 768 | reading pairs | 21 | 24 | 21 | 3 | 4 | 0 |
+| swap | 24 | search | 131 | 47 | 32 | 15 | 1 | 6 |
+| swap | 24 | reading | 42 | 33 | 31 | 2 | 1 | 0 |
+| swap | 24 | search pairs | 56 | 14 | 9 | 5 | 1 | 1 |
+| swap | 24 | reading pairs | 19 | 11 | 10 | 1 | 1 | 0 |
+| swap | 768 | search | 131 | 188 | 128 | 60 | 20 | 12 |
+| swap | 768 | reading | 42 | 48 | 42 | 6 | 3 | 1 |
+| swap | 768 | search pairs | 56 | 93 | 54 | 39 | 12 | 7 |
+| swap | 768 | reading pairs | 19 | 24 | 19 | 5 | 2 | 0 |
+| mismatch | 24 | search | 130 | 47 | 32 | 15 | 1 | 6 |
+| mismatch | 24 | reading | 41 | 33 | 30 | 3 | 0 | 0 |
+| mismatch | 24 | search pairs | 55 | 14 | 9 | 5 | 1 | 1 |
+| mismatch | 24 | reading pairs | 18 | 11 | 9 | 2 | 0 | 0 |
+| mismatch | 768 | search | 130 | 188 | 127 | 61 | 19 | 12 |
+| mismatch | 768 | reading | 41 | 48 | 41 | 7 | 2 | 1 |
+| mismatch | 768 | search pairs | 55 | 93 | 53 | 40 | 11 | 7 |
+| mismatch | 768 | reading pairs | 18 | 24 | 18 | 6 | 1 | 0 |
+| solver | 24 | search | 127 | 47 | 32 | 15 | 1 | 6 |
+| solver | 24 | reading | 41 | 33 | 30 | 3 | 0 | 0 |
+| solver | 24 | search pairs | 54 | 14 | 8 | 6 | 0 | 1 |
+| solver | 24 | reading pairs | 18 | 11 | 9 | 2 | 0 | 0 |
+| solver | 768 | search | 127 | 188 | 124 | 64 | 18 | 14 |
+| solver | 768 | reading | 41 | 48 | 41 | 7 | 2 | 1 |
+| solver | 768 | search pairs | 54 | 93 | 52 | 41 | 10 | 7 |
+| solver | 768 | reading pairs | 18 | 24 | 18 | 6 | 1 | 0 |
+
+Where did the student first lose a search completed by Dual and the deliberating teacher? Opening includes tool, key, premature answer and format errors on the first turn.
+
+| File | Lost | Opening | Later call | Extra call | Invalid | Citation | Verdict |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| self | 20 | 2 | 13 | 0 | 0 | 0 | 5 |
+| swap | 12 | 0 | 6 | 0 | 0 | 0 | 6 |
+| mismatch | 12 | 0 | 7 | 0 | 0 | 0 | 5 |
+| solver | 14 | 0 | 10 | 0 | 0 | 0 | 4 |
+
+We added the [remaining controls](ACTIVATIONS.md#does-the-transfer-need-a-matched-donor-to-help-search) after seeing the original search counts. Mismatch changes the donor while keeping labels fixed. Solver also changes which labels are included. The table compares the two donor conditions on teacher successes.
+
+| Teacher budget | Task | Both | Swap only | Mismatch only | Neither |
+|---|---|---:|---:|---:|---:|
+| 24 | search | 31 | 1 | 1 | 14 |
+| 24 | reading | 30 | 1 | 0 | 2 |
+| 24 | search pairs | 8 | 1 | 1 | 4 |
+| 24 | reading pairs | 9 | 1 | 0 | 1 |
+| 768 | search | 126 | 2 | 1 | 59 |
+| 768 | reading | 41 | 1 | 0 | 6 |
+| 768 | search pairs | 52 | 2 | 1 | 38 |
+| 768 | reading pairs | 18 | 1 | 0 | 5 |
+
+Reset and reopen each require an exact replay of both Dual action logs. Seconds sum inference calls across the two catalogs. Memory sums reported GPU buffers.
+
+| File | Buffers MiB | Seconds |
+|---|---:|---:|
+| dual | 3,370.27 | 22.29 |
+| self | 3,370.27 | 19.93 |
+| swap | 3,370.27 | 20.49 |
+| reset | 3,370.27 | 22.09 |
+| mismatch | 3,370.27 | 20.11 |
+| solver | 3,370.27 | 19.87 |
+| reopen | 3,370.27 | 22.12 |
+
+### Which decisions follow the first different token?
+
+In this [first-choice intervention](ACTIVATIONS.md#does-the-first-different-token-decide-the-result) Dual and Self each answer independently. Exchange forces the other student's first differing choice for one position. Third forces a different token with the closest logit to that choice. The recipient then finishes with its own weights. Only the 128 questions withheld from deduction training enter this test. Questions within a family share clues. This is a diagnostic on a known comparison.
+
+The reciprocal interventions are pending.
+
+### Which blocks affect when the student closes its work?
+
+The [block exchange](ACTIVATIONS.md#which-weights-change-the-decision-to-finish) measures the effect of replacing one adapter block in Dual with the corresponding weights from Self, and the reverse. We average the increase in closure log odds from adding that block and the decrease from taking it away. Both models receive the same work up to the measured point. This tests the reconstructed models. Complete native decisions need a separate test.
+
+The block comparison is pending.
+
 ### Does an edit learned on other instructions transfer to reasoning?
 
 Block 15 had the largest relative discrepancy in attention values in both narrower models. For each, fit a rank-eight map from its own values to the difference from the wider student on the tool and game instructions. Exclude the first two shared tokens. Compose the map with the value projection and retain the original feed-forward adapter. Forward adds this correction to every token. Reverse subtracts it at identical cost. Training error is the fraction of squared discrepancy remaining before conversion to the deployment format.
@@ -44135,6 +44230,28 @@ Autonomous generation uses the earlier development draws. Each student has the s
 | merge | rule | 3 | 0 | 4 | 0 | 4 | 0 | 1 |
 | merge | evidence | 14 | 0 | 16 | 0 | 16 | 0 | 14 |
 | merge | games | 13 | 0 | 24 | 0 | 24 | 0 | 13 |
+| drop | unaided | 52 | 0 | 80 | 0 | 80 | 0 | 48 |
+| drop | draw 1 | 27 | 0 | 40 | 0 | 40 | 0 | 25 |
+| drop | draw 2 | 25 | 0 | 40 | 0 | 40 | 0 | 23 |
+| drop | balance | 15 | 0 | 16 | 0 | 16 | 0 | 15 |
+| drop | order | 13 | 0 | 15 | 0 | 15 | 0 | 12 |
+| drop | grid | 16 | 0 | 16 | 0 | 16 | 0 | 16 |
+| drop | logic | 1 | 0 | 16 | 0 | 16 | 0 | 1 |
+| drop | riddle | 4 | 0 | 13 | 0 | 13 | 0 | 3 |
+| drop | rule | 3 | 0 | 4 | 0 | 4 | 0 | 1 |
+| drop | evidence | 14 | 0 | 16 | 0 | 16 | 0 | 14 |
+| drop | games | 13 | 0 | 24 | 0 | 24 | 0 | 13 |
+| random | unaided | 52 | 0 | 80 | 0 | 80 | 0 | 48 |
+| random | draw 1 | 27 | 0 | 40 | 0 | 40 | 0 | 25 |
+| random | draw 2 | 25 | 0 | 40 | 0 | 40 | 0 | 23 |
+| random | balance | 15 | 0 | 16 | 0 | 16 | 0 | 15 |
+| random | order | 13 | 0 | 15 | 0 | 15 | 0 | 12 |
+| random | grid | 16 | 0 | 16 | 0 | 16 | 0 | 16 |
+| random | logic | 1 | 0 | 16 | 0 | 16 | 0 | 1 |
+| random | riddle | 4 | 0 | 13 | 0 | 13 | 0 | 3 |
+| random | rule | 3 | 0 | 4 | 0 | 4 | 0 | 1 |
+| random | evidence | 14 | 0 | 16 | 0 | 16 | 0 | 14 |
+| random | games | 13 | 0 | 24 | 0 | 24 | 0 | 13 |
 
 Among teacher successes, count each pair once. Changed means at least one normalized answer or completion status differed between orders. Among the rest, Missing means at least one unfinished or empty answer. Outside means a completed answer differed from both reference answers. Repeated and Reversed use only the two reference answers. Forced overlaps these categories and counts pairs for which at least one answer required the controller to close the work field in either order. The stopping state is observed after generation. It cannot establish what would happen under a different controller. Logic and riddle are subsets of unaided.
 
@@ -44148,6 +44265,14 @@ Among teacher successes, count each pair once. Changed means at least one normal
 | merge | logic | 16 | 0 | 0 | 0 | 9 | 7 | 0 | 16 |
 | merge | riddle | 13 | 0 | 0 | 0 | 13 | 0 | 0 | 13 |
 | merge | evidence | 16 | 0 | 4 | 0 | 12 | 0 | 0 | 16 |
+| drop | unaided | 80 | 0 | 0 | 0 | 0 | 80 | 0 | 80 |
+| drop | logic | 16 | 0 | 0 | 0 | 0 | 16 | 0 | 16 |
+| drop | riddle | 13 | 0 | 0 | 0 | 0 | 13 | 0 | 13 |
+| drop | evidence | 16 | 0 | 0 | 0 | 0 | 16 | 0 | 16 |
+| random | unaided | 80 | 0 | 5 | 0 | 63 | 12 | 0 | 80 |
+| random | logic | 16 | 0 | 0 | 0 | 15 | 1 | 0 | 16 |
+| random | riddle | 13 | 0 | 0 | 0 | 11 | 2 | 0 | 13 |
+| random | evidence | 16 | 0 | 6 | 0 | 10 | 0 | 0 | 16 |
 
 As an exploratory check, enumerate the four people's truth counts on each individual question from a teacher-solved logic pair. The answer must make exactly one clue true. Highest counts wrong legal names that maximize the number true, including ties. Uniform is the expected count if an incorrect legal name were drawn uniformly from the three wrong names on each of those same questions. The other columns distinguish missing or unrecognized answers from changes between orders. This describes choices and cannot establish the rule used internally.
 
@@ -44155,6 +44280,8 @@ As an exploratory check, enumerate the four people's truth counts on each indivi
 |---|---:|---:|---:|---:|---:|---:|---:|
 | parent | 32 | 7 | 25 | 14 | 13.67 | 0 | 0 |
 | merge | 32 | 5 | 4 | 2 | 2.00 | 23 | 0 |
+| drop | 32 | 0 | 0 | 0 | 0.00 | 32 | 0 |
+| random | 32 | 2 | 11 | 9 | 5.67 | 19 | 0 |
 
 Differences between orders include token paths on all 224 questions, first divergence positions, answers, full answer records and 24 games.
 
@@ -44162,6 +44289,8 @@ Differences between orders include token paths on all 224 questions, first diver
 |---|---:|---:|---:|---:|---:|---:|
 | parent | 0 | – | – | 0 | 0 | 0 |
 | merge | 0 | – | – | 0 | 0 | 0 |
+| drop | 0 | – | – | 0 | 0 | 0 |
+| random | 0 | – | – | 0 | 0 | 0 |
 
 Times sum generation calls including games and exclude loading.
 
@@ -44171,6 +44300,10 @@ Times sum generation calls including games and exclude loading.
 | parent | mixed | 3,585.38 | 267.27 | 182409 |
 | merge | first | 3,403.90 | 234.28 | 196976 |
 | merge | mixed | 3,403.90 | 238.03 | 196976 |
+| drop | first | 3,403.90 | 212.82 | 190464 |
+| drop | mixed | 3,403.90 | 214.67 | 190464 |
+| random | first | 3,403.90 | 221.04 | 188002 |
+| random | mixed | 3,403.90 | 225.04 | 188002 |
 
 ### Do paired changes favor the right answer token?
 

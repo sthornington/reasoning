@@ -4,9 +4,12 @@ import math
 from itertools import pairwise, permutations
 
 import dense_batch_path_report as batch_path
+import dense_breadth_report as breadth
 import dense_count_rule_report as rule_target
 import dense_finish_report as finish
+import dense_finish_site_report as finish_site
 import dense_finish_year as annual
+import dense_fork_report as fork
 import dense_fresh_report as fresh
 import dense_head_factor_report as factor
 import dense_head_first_report as first_head
@@ -636,6 +639,9 @@ def report(teachers):
         *system_state.report(),
         *partial.report(),
         *span.report(),
+        *breadth.report(teachers),
+        *fork.report(),
+        *finish_site.report(),
         *value.report(),
         *heads.report(),
         *token_choice.report(),

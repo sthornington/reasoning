@@ -446,6 +446,8 @@ def sequence_jobs():
                             import dense_batch_path
                             import dense_bias
                             import dense_blind
+                            import dense_breadth
+                            import dense_breadth_control
                             import dense_bridge
                             import dense_bridge_trial
                             import dense_component
@@ -472,6 +474,8 @@ def sequence_jobs():
                             import dense_family_trial
                             import dense_finish_edit
                             import dense_finish_probe
+                            import dense_finish_site
+                            import dense_finish_site_trial
                             import dense_finish_trial
                             import dense_finish_year
                             import dense_five
@@ -479,6 +483,7 @@ def sequence_jobs():
                             import dense_five_report
                             import dense_five_trial
                             import dense_flow
+                            import dense_fork
                             import dense_fresh
                             import dense_fresh_trial
                             import dense_head_capture
@@ -880,7 +885,14 @@ def sequence_jobs():
                                     yield from computations[2:]
                                     attention_trials = list(dense_head_trial.jobs())
                                     yield from attention_trials[:3]
+                                    breadth = list(dense_breadth.jobs())
+                                    yield from breadth[:3]
+                                    yield from dense_breadth_control.jobs()
+                                    yield from breadth[3:]
+                                    yield from dense_fork.jobs()
+                                    yield dense_finish_site.job()
                                     yield from factors[1:]
+                                    yield from dense_finish_site_trial.jobs()
                                     yield from prefixes[:2]
                                     yield from dense_count_rule.jobs()
                                     yield from dense_count_rule_trial.jobs()
