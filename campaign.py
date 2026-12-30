@@ -546,6 +546,11 @@ def sequence_jobs():
                             import dense_thought_target
                             import dense_thought_trial
                             import dense_threshold
+                            import dense_tile_check
+                            import dense_tile_pack
+                            import dense_tile_tail
+                            import dense_tile_trace
+                            import dense_tile_trial
                             import dense_trial
                             import dense_verdict
                             import dense_whole
@@ -743,14 +748,23 @@ def sequence_jobs():
                             threshold = {job.key: job for job in dense_threshold.jobs()}
                             yield threshold.pop("threshold-prepare")
                             yield season_trial.job("teacher-work")
+                            yield dense_tile_pack.job()
+                            yield dense_tile_check.job()
+                            yield from dense_tile_trace.jobs()
+                            yield from dense_tile_trial.jobs("tools")
+                            yield from dense_tile_tail.jobs()
                             for name in ("teacher", "wider", "conditional-start", "local-start", "conditional-remove", "local-remove"):
                                 yield threshold.pop("threshold-" + name)
+                            tile_reason = tuple(dense_tile_trial.jobs("reason"))
+                            yield from tile_reason[:1]
                             yield from cue_reason[:2]
                             threshold_long = threshold.pop("threshold-teacher-work")
                             yield from threshold.values()
+                            yield from tile_reason[1:2]
                             yield from year_swaps[4:]
                             history_reason = tuple(dense_history_trial.jobs("reason"))
                             yield from history_reason[:2]
+                            yield from tile_reason[2:]
                             yield threshold_long
                             yield from offset_tools[6:]
                             yield from cue_reason[2:]

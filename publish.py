@@ -675,6 +675,7 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="inquiry.html#does-sorting-weights-by-changes-in-the-input-help">Which channels should we keep? →</a> &nbsp;
 <a href="inquiry.html#can-the-model-use-both-sides-of-a-threshold">Two records at the same threshold →</a> &nbsp;
 <a href="inquiry.html#can-the-student-adjust-for-how-it-got-the-evidence">The rank two correction →</a> &nbsp;
 <a href="inquiry.html#did-the-edited-model-complete-searches-independently">Searches with opposite questions →</a> &nbsp;

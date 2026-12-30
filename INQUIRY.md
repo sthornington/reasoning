@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-Two 1.258 GB students solved 56 and 46 of 192 individual searches with their own scales, but neither solved both sides of a single pair. The deliberating teacher solved 93 of 96 pairs. A rank two edit recovered 12 pairs on one layout and seven on the other. On a different year, the wider student solved 16 of 30 matched comparisons. Both compact layouts and the teacher scored zero at the same 24-token deadline.
+Sorting weights by how they react to a changed premise reduced error by 21.5% in isolated projections. In the full model, error at the last layer rose 15.6%. The three new 1.258 GB files without adapters solved zero searches. Two earlier students with static scale changes alone solved 56 and 46 of 192 individual searches, but neither solved both sides of a single pair. The deliberating teacher solved 93 of 96 pairs.
 
 The Local selection of weights kept 14 or 16 of the teacher's 80 reasoning wins, depending on which scales we applied. Conditional kept eight with either set. A [layer 25 change](INQUIRY.md#did-the-change-help-when-the-model-had-to-search) recovered ten search pairs on Conditional and eight on Local. The [rank two correction](INQUIRY.md#can-the-student-adjust-for-how-it-got-the-evidence) recovered more on Conditional and fewer on Local. Both experiments started with Conditional scales on both layouts. The [matched comparisons](INQUIRY.md#can-the-model-use-both-sides-of-a-threshold) held the threshold fixed and changed which record the model needed to check.
 
@@ -10300,7 +10300,31 @@ The immediate teacher solved [14 of the 30 pairs at or above the threshold and z
 
 We therefore [matched two records at the same threshold](reports/cognition.md#could-the-model-reverse-its-decision-across-two-records-at-one-threshold), one above or at it and the other below. A full success requires eight correct replies with the required actions and citations. The wider student with its search adapter got both records right in 16 of 30 cases. The teacher and all compact variants got zero at this deadline. This comparison reuses six pairs of records in five evidence conditions each. It describes a failure on this panel and does not establish a general ranking of the models.
 
+**The teacher recovered 27 of 30 matched comparisons when allowed to deliberate.** It solved 57 of 60 search pairs in both wordings, retaining all 14 earlier wins and adding 43. It passed all 30 below the threshold. Each of the three remaining failures involved a missing required action or citation in at least one response. It also passed all 12 reading pairs, up from six. This comparison changes both thinking mode and the budget from 24 to 768 tokens per action. It cannot isolate the contribution of either change. We use the longer run to measure the capability we want to conserve.
+
 The [new test](ACTIVATIONS.md#can-the-verdict-change-when-only-the-threshold-moves) holds each record fixed and changes just the numeric threshold. Every correct verdict reverses. We score searches with no competing measurement separately from searches with a different month's measurement visible and from supplied readings.
+
+### Does sorting weights by changes in the input help?
+
+**At fixed size, choosing channels by how they react to a changed premise preserved more of the resulting change in each layer.** We [exchanged groups of 16 channels](reports/cognition.md#can-we-replace-sixteen-channels-without-changing-their-neighbors) in the 2.63B Local model. Each of three rankings replaced 34,816 channels across 26 layers. All files stayed at 1.258 GB. The wider source occupies 1.522 GB. Reversing the edits restored the original projection bytes.
+
+We ranked channels using 512 inputs and [tested the exported weights on 256 other inputs](reports/cognition.md#did-the-smaller-groups-preserve-changes-to-the-computation). Each layer received the same activations in every condition. Ranking by matched changes cut the average squared error in those changes by **21.5%** against Local, **7.6%** against ranking by activation strength and **4.2%** against mismatched pairs. It beat all three on 25 of 26 layers. Activation strength gave the lowest error for individual outputs. Which signal we preserve depends on what we optimize.
+
+**The prediction failed when the layers ran together.** The source activations came from the wider model with its search adapter enabled. The [full network test](reports/cognition.md#did-the-selection-preserve-changes-through-the-full-model) removed that adapter and let each model compute its own activations. Relative to the unadapted wider model, the error in matched changes after layer 25 rose from 1.349 for Local to 1.560 for Pair, a 15.6% increase. Level reached 1.318. After final normalization all three files were worse than Local. The two tests differ in both how activations propagate and whether the source used its adapter.
+
+We [traced 83.5% of Pair's additional error](reports/cognition.md#where-did-the-additional-error-appear) to changes in the computation of layers 24 and 25. Tool prompts accounted for the largest share. The control using mismatched prompts showed a similar pattern. These layers can amplify a mistake that started earlier. The [next experiment](ACTIVATIONS.md#did-the-last-two-feed-forward-edits-cause-the-extra-error) exchanges the last two sets of feed-forward weights in both directions to test this explanation.
+
+On [independent searches](reports/cognition.md#could-sixteen-channel-moves-preserve-tool-decisions), all three files lost both of Local's successes and solved **0 of 192**. Even when the evidence was supplied, Pair dropped from 29 to 19 correct out of 48. It lost 12 of the starting file's correct answers and added two. Reloading Local reproduced its recorded states and actions exactly. Each deployment used 3,107 MiB of reported server buffers. The edited files finished the panel faster and made almost no follow-up calls. These times cannot establish a speedup for equivalent work.
+
+**The first failure was deciding to look for evidence.** Each of the 192 searches required at least one lookup. The table counts the first action only. A lookup can still request the wrong source.
+
+| File | Lookup | Immediate answer | Invalid action | Cut off |
+|---|---:|---:|---:|---:|
+| Local | 27 | 145 | 6 | 14 |
+| Pair | 1 | 139 | 52 | 0 |
+| Level | 0 | 178 | 14 | 0 |
+| Shift | 0 | 183 | 9 | 0 |
+| Local reopened | 27 | 145 | 6 | 14 |
 
 ### Did the last layer still distinguish opposite questions?
 

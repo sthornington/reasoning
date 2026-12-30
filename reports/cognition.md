@@ -40263,6 +40263,7 @@ Teacher uses 24 tokens per action like the students. Teacher-work is a separate 
 | File | At least /30 | Below /30 | Short shared | Records | Reading /12 |
 |---|---:|---:|---:|---:|---:|
 | teacher | 14 | 0 | 14 | 6 | 6 |
+| teacher-work | 27 | 30 | 14 | 12 | 12 |
 | wider | 17 | 21 | 11 | 12 | 12 |
 | conditional-start | 0 | 0 | 0 | 0 | 0 |
 | local-start | 0 | 0 | 0 | 0 | 1 |
@@ -40284,6 +40285,7 @@ This follow-up pairs the two records assigned to each original threshold in the 
 | File | Complete /30 | Incomplete |
 |---|---:|---:|
 | teacher | 0 | 30 |
+| teacher-work | 27 | 3 |
 | wider | 16 | 14 |
 | conditional-start | 0 | 30 |
 | local-start | 0 | 30 |
@@ -40304,6 +40306,8 @@ The breakdown counts 30 single-record search pairs per side. Missing means at le
 |---|---|---:|---:|---:|---:|---:|---:|
 | teacher | At least | 16 | 14 | 0 | 0 | 0 | 0 |
 | teacher | Below | 20 | 0 | 0 | 10 | 0 | 0 |
+| teacher-work | At least | 3 | 27 | 0 | 0 | 0 | 0 |
+| teacher-work | Below | 0 | 30 | 0 | 0 | 0 | 0 |
 | wider | At least | 11 | 17 | 0 | 0 | 0 | 2 |
 | wider | Below | 9 | 21 | 0 | 0 | 0 | 0 |
 | conditional-start | At least | 15 | 0 | 0 | 11 | 0 | 4 |
@@ -40330,6 +40334,133 @@ The breakdown counts 30 single-record search pairs per side. Missing means at le
 | conditional-reopen | Below | 15 | 0 | 0 | 12 | 1 | 2 |
 | local-reopen | At least | 26 | 0 | 0 | 4 | 0 | 0 |
 | local-reopen | Below | 22 | 0 | 0 | 8 | 0 | 0 |
+
+### Can we replace sixteen channels without changing their neighbors?
+
+The [smaller exchange experiment](ACTIVATIONS.md#can-we-move-sixteen-channels-at-a-time-without-disturbing-their-neighbors) starts with Local. It kept 23 blocks of 256 per feed-forward layer. We ranked units of 16 channels from the wider model. Pair uses the change in activation under matched changes in the input. Level uses activation strength. Shift pairs each left side with an unrelated right side. Each score includes squared output column norm. The 512 inputs used for ranking were recorded with the wider model's search adapter active. We use its unadapted projection weights and export standalone files.
+
+The three methods move the same number of units in each layer. Shared counts newly retained units also selected by Pair. We copy the incoming rows and the original three-bit integers for outgoing weights. Each output row keeps its outer scale. Clipped counts moved steps outside the representable range after rounding, including nonzero steps with a zero host scale. The denominator is the number of moved units times 3,072 rows.
+
+| Method | Units moved | Channels moved | Shared | Clipped | Fraction |
+|---|---:|---:|---:|---:|---:|
+| pair | 2,176 | 34,816 | 2,176 | 432,978 | 6.48% |
+| level | 2,176 | 34,816 | 1,648 | 416,962 | 6.24% |
+| shift | 2,176 | 34,816 | 1,775 | 429,394 | 6.42% |
+
+Every compact file has 2,631,564,288 parameters and 1,258,392,480 bytes. The wider file has 3,244,981,248 parameters and 1,521,970,080 bytes. The experiment changes which channels survive at fixed cost. Reversing all exchanges restored the original projection bytes. The full headers, unchanged tensors and decoded moved weights were checked after reloading.
+
+### Did the smaller groups preserve changes to the computation?
+
+Each layer receives the same 256 activation vectors outside the fit. We apply the wider down matrix, the exact retained columns before rounding, and the independently decoded export. The error is squared output distance divided by squared reference norm. We average the four views equally and then average across layers. Level measures individual outputs. Change measures the difference within a matched pair. Packing compares the export with the same selection before rounding. Its error can interact with the error from selection.
+
+| Method | Level before | Change before | Level saved | Change saved | Level packing | Change packing | Pair lower /26 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| local | 0.1696516 | 0.2018664 | 0.1696516 | 0.2018664 | 0.0000000 | 0.0000000 | 26 |
+| pair | 0.1461713 | 0.1580174 | 0.1465837 | 0.1584302 | 0.0002630 | 0.0003232 | — |
+| level | 0.1248096 | 0.1710707 | 0.1252073 | 0.1714623 | 0.0002664 | 0.0002971 | 26 |
+| shift | 0.1405643 | 0.1649285 | 0.1409677 | 0.1653358 | 0.0002614 | 0.0003111 | 25 |
+
+The prediction passed. Pair must have a smaller saved change error on average and in at least 14 layers against each comparison. This test holds inputs fixed. Independent generation includes the effects of earlier edits on later layers.
+
+| Layer | Local change | Pair change | Level change | Shift change |
+|---:|---:|---:|---:|---:|
+| 0 | 0.1404704 | 0.1142101 | 0.1209648 | 0.1229990 |
+| 1 | 0.1505731 | 0.1115303 | 0.1233198 | 0.1159847 |
+| 2 | 0.1782149 | 0.1282291 | 0.1338960 | 0.1348538 |
+| 3 | 0.1770746 | 0.1549692 | 0.1677685 | 0.1667532 |
+| 4 | 0.2125481 | 0.1519085 | 0.1607073 | 0.1588266 |
+| 5 | 0.2133719 | 0.1705537 | 0.1858031 | 0.1791154 |
+| 6 | 0.1846427 | 0.1615608 | 0.1750379 | 0.1685084 |
+| 7 | 0.2209429 | 0.1812736 | 0.2045504 | 0.1896637 |
+| 8 | 0.2029350 | 0.1725680 | 0.1889797 | 0.1780487 |
+| 9 | 0.2186417 | 0.1831817 | 0.1986031 | 0.1923071 |
+| 10 | 0.1950625 | 0.1710589 | 0.1885770 | 0.1767209 |
+| 11 | 0.2120297 | 0.1789721 | 0.1977500 | 0.1850261 |
+| 12 | 0.1901740 | 0.1651500 | 0.1749454 | 0.1685444 |
+| 13 | 0.2157043 | 0.1763881 | 0.1937033 | 0.1851096 |
+| 14 | 0.2236380 | 0.1800798 | 0.2024036 | 0.1888513 |
+| 15 | 0.2179712 | 0.1672064 | 0.1863535 | 0.1789852 |
+| 16 | 0.2356659 | 0.1823194 | 0.1957052 | 0.1815210 |
+| 17 | 0.2451989 | 0.1781513 | 0.1946169 | 0.1899700 |
+| 18 | 0.2445550 | 0.1947287 | 0.2067912 | 0.2034734 |
+| 19 | 0.2222001 | 0.1719558 | 0.1774545 | 0.1733016 |
+| 20 | 0.2186952 | 0.1563798 | 0.1644035 | 0.1615534 |
+| 21 | 0.2360458 | 0.1793863 | 0.1933401 | 0.1845350 |
+| 22 | 0.2280475 | 0.1682642 | 0.1833048 | 0.1788812 |
+| 23 | 0.1933268 | 0.1323529 | 0.1387773 | 0.1406952 |
+| 24 | 0.1833911 | 0.1219142 | 0.1305936 | 0.1259550 |
+| 25 | 0.0874055 | 0.0648916 | 0.0696695 | 0.0685468 |
+
+### Did the selection preserve changes through the full model?
+
+In the [full network check](ACTIVATIONS.md#does-the-better-projection-survive-the-rest-of-the-network) each model starts from the same 256 token sequences and computes all its own activations. There are no adapters. Each launch includes four exact repeats. State and Change are normalized squared errors against the unadapted wider model at the last prompt position. The primary comparison is Change after layer 25 before normalization. Norm is the state after final normalization.
+
+| Method | State 2 | Change 2 | State 9 | Change 9 | State 17 | Change 17 | State 25 | Change 25 | State norm | Change norm |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| local | 0.066645 | 0.523470 | 0.274753 | 0.944639 | 0.372068 | 1.157539 | 0.381650 | 1.348910 | 0.430274 | 1.484966 |
+| pair | 0.073263 | 0.545759 | 0.272228 | 0.997018 | 0.369501 | 1.154738 | 0.431480 | 1.559951 | 0.499597 | 1.852563 |
+| level | 0.048294 | 0.520207 | 0.221043 | 0.947276 | 0.341172 | 1.001498 | 0.387555 | 1.318162 | 0.448848 | 1.599113 |
+| shift | 0.070262 | 0.542009 | 0.253837 | 0.977882 | 0.345405 | 1.154705 | 0.393796 | 1.545999 | 0.456789 | 1.898433 |
+| reopen | 0.066645 | 0.523470 | 0.274753 | 0.944639 | 0.372068 | 1.157539 | 0.381650 | 1.348910 | 0.430274 | 1.484966 |
+
+The layer 25 prediction failed. Reloading Local after all three edited files reproduced every recorded state and output statistic.
+
+### Where did the additional error appear?
+
+The [decomposition and weight exchanges](ACTIVATIONS.md#did-the-last-two-feed-forward-edits-cause-the-extra-error) compare each selection to Local. Negative numbers mean improvement. The first four columns are changes in the layer 25 error for each type of prompt. Their mean is the total. The next three columns split that same total across layers. This accounts for where discrepancies appear in the computation. Earlier edits can cause discrepancies downstream.
+
+| Method | Start | Halfway | Final work | Tools | Layers 0–23 | Layer 24 | Layer 25 | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| pair | +0.042329 | +0.126963 | +0.010934 | +0.663938 | +0.034819 | +0.058491 | +0.117731 | +0.211041 |
+| level | -0.091316 | -0.093487 | -0.037517 | +0.099326 | -0.019015 | +0.002261 | -0.013995 | -0.030748 |
+| shift | +0.000899 | +0.043826 | +0.078131 | +0.665501 | +0.052395 | +0.035528 | +0.109166 | +0.197089 |
+
+### Could sixteen-channel moves preserve tool decisions?
+
+All small files use 24 tokens per action and the 120B teacher has up to 768. There are 192 independent searches and 48 readings. A pair needs both opposite verdicts with correct actions and citations. The wider model is measured with and without its separate search adapter.
+
+Kept, Missed and Extra compare with the teacher. Gained and Lost count changes among teacher successes relative to the original Local file. Reopen requires all original outputs to match.
+
+| Method | Test | Solved | Teacher | Kept | Missed | Extra | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Wider | search | 27 | 188 | 27 | 161 | 0 | 25 | 0 |
+| Wider | search pairs | 5 | 93 | 5 | 88 | 0 | 5 | 0 |
+| Wider | reading | 28 | 48 | 28 | 20 | 0 | 10 | 11 |
+| Wider | reading pairs | 5 | 24 | 5 | 19 | 0 | 5 | 8 |
+| Wider with adapter | search | 136 | 188 | 132 | 56 | 4 | 130 | 0 |
+| Wider with adapter | search pairs | 58 | 93 | 55 | 38 | 3 | 55 | 0 |
+| Wider with adapter | reading | 41 | 48 | 41 | 7 | 0 | 14 | 2 |
+| Wider with adapter | reading pairs | 18 | 24 | 18 | 6 | 0 | 12 | 2 |
+| local | search | 2 | 188 | 2 | 186 | 0 | 0 | 0 |
+| local | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 |
+| local | reading | 29 | 48 | 29 | 19 | 0 | 0 | 0 |
+| local | reading pairs | 8 | 24 | 8 | 16 | 0 | 0 | 0 |
+| pair | search | 0 | 188 | 0 | 188 | 0 | 0 | 2 |
+| pair | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 |
+| pair | reading | 19 | 48 | 19 | 29 | 0 | 2 | 12 |
+| pair | reading pairs | 6 | 24 | 6 | 18 | 0 | 1 | 3 |
+| level | search | 0 | 188 | 0 | 188 | 0 | 0 | 2 |
+| level | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 |
+| level | reading | 20 | 48 | 20 | 28 | 0 | 9 | 18 |
+| level | reading pairs | 3 | 24 | 3 | 21 | 0 | 1 | 6 |
+| shift | search | 0 | 188 | 0 | 188 | 0 | 0 | 2 |
+| shift | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 |
+| shift | reading | 28 | 48 | 28 | 20 | 0 | 13 | 14 |
+| shift | reading pairs | 6 | 24 | 6 | 18 | 0 | 5 | 7 |
+| reopen | search | 2 | 188 | 2 | 186 | 0 | 0 | 0 |
+| reopen | search pairs | 0 | 93 | 0 | 93 | 0 | 0 | 0 |
+| reopen | reading | 29 | 48 | 29 | 19 | 0 | 0 | 0 |
+| reopen | reading pairs | 8 | 24 | 8 | 16 | 0 | 0 | 0 |
+
+These are reported server buffers and total generation time on this panel.
+
+| Method | MiB | Seconds |
+|---|---:|---:|
+| local | 3,107.41 | 11.06 |
+| pair | 3,107.41 | 9.30 |
+| level | 3,107.41 | 7.39 |
+| shift | 3,107.41 | 7.21 |
+| reopen | 3,107.41 | 11.22 |
 
 ### Did the tied rows improve independent decisions?
 

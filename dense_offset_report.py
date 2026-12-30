@@ -9,6 +9,7 @@ import dense_offset_trial as t
 import dense_offset_year as season
 import dense_scale_pairs as pairs
 import dense_threshold_report as thresholds
+import dense_tile_report as tiles
 from followups import row
 from width_study import read
 
@@ -602,4 +603,5 @@ def report(teachers):
         *year_report(),
         *year_report(history_year),
         *thresholds.report(),
+        *tiles.report(teachers),
     ]
