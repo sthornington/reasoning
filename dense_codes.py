@@ -168,7 +168,7 @@ def deploy(gg, k, tables, mats, *, subset=None):
     import numpy as np
 
     edits = {}
-    if (k in d.SUBSETS) != (subset is not None):
+    if (k in (*d.SUBSETS, *d.DECISIONS)) != (subset is not None):
         raise ValueError("Wrong correction plan")
     chosen = selection(k) if subset is None else subset
     for key, index in chosen.items():

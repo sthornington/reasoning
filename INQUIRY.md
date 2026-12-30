@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-Six of the eight highest-ranked layers repeated on a second set of examples. Correcting just those eight layers improved the probability of the right next token. The 1.52 GB student still completed 139 of 192 searches, exactly as many as uniform compression. Its 1.86 GB parent completed 147 with the same tool adapter.
+The 1.52 GB student lost seven reasoning pairs after compression. It also lost eight official game wins, all because it inserted spaces between the correct letters. On the search tasks, the student sometimes cited the right measurement and still gave the wrong verdict.
+
+[Ranking layers by the hardest verdicts](INQUIRY.md#which-layers-help-when-the-student-cites-the-right-number-but-decides-incorrectly) brought the 1.52 GB file from 139 to 144 searches. An equally large random selection tied it. The 1.86 GB parent completed 147 with the same tool adapter. A [constant shift in the verdict threshold](INQUIRY.md#did-the-selected-layer-edits-improve-discrimination) helped when the right evidence was supplied but cost 27 searches when the model had to act independently.
 
 The corrected 1.38 GB student improved from 716 to 746 answers with the evidence provided, but completed six fewer searches. Seven of the nine newly broken searches failed at the first request. On a second student, the same correction improved searches and hurt reading. Neither student preserved all of its parent’s successes.
 
@@ -9335,6 +9337,59 @@ Reloading the uniform model reproduced all 240 action sequences. The ranking rep
 **On a separate development panel the parent solved 49 of 96 unaided pairs and missed 32 of the 79 the teacher solved.** Logic and riddles accounted for 27 of those 32 misses. The student solved all sixteen arithmetic pairs, fourteen ordering pairs, fifteen grids, no logic pairs, one riddle pair and three rule pairs. The 120B teacher solved sixteen, sixteen, sixteen, fourteen, fourteen and three respectively. They shared just one successful rule pair. With evidence supplied, the student solved 12 of 16 pairs and won 20 of 24 interactive games. The teacher solved all sixteen evidence pairs and won all 24 games.
 
 This [768-token test](reports/cognition.md#can-the-organized-student-retain-its-unaided-reasoning-after-compression) reserved an answer window for the student and let the teacher decide when to answer. The parent ran without the tool adapter. Its 224 replies repeated the earlier run. The earlier [loss of reasoning with the adapter active](INQUIRY.md#what-did-the-tool-update-displace) makes it unsafe to combine this reasoning score with the adapted search score and claim a single system achieved both. The following study used different questions.
+
+### What did compression actually break?
+
+**Unaided reasoning fell from 49 to 42 pairs. All seven losses were problems that both the 120B teacher and the parent solved.** On this 768-token development panel uniform compression gained no unaided pairs. Across the seven lost pairs the student returned ten wrong individual answers. All ten were complete. Removing spaces and normalizing leading zeroes recovered none.
+
+| Capability | 120B teacher | Organized parent | Uniform compression | Teacher successes missed by uniform |
+|---|---:|---:|---:|---:|
+| Arithmetic /16 | 16 | 16 | 15 | 1 |
+| Ordering /16 | 16 | 14 | 10 | 6 |
+| Grids /16 | 16 | 15 | 13 | 3 |
+| Logic /16 | 14 | 0 | 0 | 14 |
+| Riddles /16 | 14 | 1 | 1 | 13 |
+| Rule induction /16 | 3 | 3 | 3 | 2 |
+| Unaided /96 | 79 | 49 | 42 | 39 |
+| Supplied evidence /16 | 16 | 12 | 14 | 2 |
+| Interactive games /24 | 24 | 20 | 12 | 12 |
+
+**The game losses had a different cause.** Every session still included two valid tests. Allowing just spaces between the three letters [recovered all 24 correct orders](reports/cognition.md#which-failures-were-just-spaces-in-the-final-answer) for both students. The official score retains the interface failure. The separate evidence score gained three pairs and lost one. No tool adapter was active during these tests.
+
+The new file took 318.4 seconds for the full batch against 376.8 for its parent, despite using 202,793 tokens against 196,161. Reported buffers fell from 3,689.79 to 3,368.86 MiB. The two files have the same number of stored parameters. One run per file gives a preliminary timing comparison.
+
+### Which layers help when the student cites the right number but decides incorrectly?
+
+**All nine final-answer losses from uniform compression had correct citations.** In the [adapted search runs](reports/cognition.md#did-the-verdict-or-the-citation-fail), the parent made eighteen wrong verdicts after retrieving exactly the required evidence. The compressed student made 23. Both supplied the correct card and measurement in every one of these errors. The four newly lost searches from the earlier top-eight correction had the same pattern.
+
+We designed a [controlled comparison](ACTIVATIONS.md#which-layers-protect-a-verdict-when-two-records-compete) where a single changed digit reverses the correct answer. A second digit changes an irrelevant observation. We varied the two independently and tested both directions of the comparison. The new ranking favors corrections that reduce the worst verdict loss among these four measurement combinations.
+
+**Six of eight layers repeated on a second set of exhibits.** We froze layers 6, 7, 12, 13, 15, 16, 18 and 19 from the first set, counting from zero. Layers 7, 12, 13, 16, 18 and 19 ranked in the top eight again on 64 histories with different names, months, card numbers and wording. Rank correlation was +0.621. Only three layers overlapped the earlier mixed-domain selection.
+
+| File | Given the right calls, verdict /64 | Reversal pairs /32 | Independent search /192 | Reading /48 | Searches gained vs uniform | Searches lost vs uniform |
+|---|---:|---:|---:|---:|---:|---:|
+| Organized parent | 42 | 10 | 147 | 41 | 13 | 5 |
+| Uniform | 41 | 9 | 139 | 42 | 0 | 0 |
+| All 26 layers | 41 | 9 | 136 | 41 | 5 | 8 |
+| Previous highest eight | 39 | 7 | 139 | 43 | 4 | 4 |
+| New highest eight | 44 | 12 | 144 | 42 | 6 | 1 |
+| Lowest eight | 39 | 7 | 135 | 41 | 3 | 7 |
+| Random eight | 41 | 9 | 144 | 43 | 5 | 0 |
+| Matched changes in highest eight | 40 | 8 | 137 | 41 | 2 | 4 |
+
+The first two columns use the second simulated set with the correct evidence history supplied. The others use the two original development catalogs with independent generation. Every file used the same tool adapter. The [export check](reports/cognition.md#can-the-model-distinguish-the-requested-reading-from-a-distractor) reproduced all five overlapping interventions exactly. All nine files copied the measurement digit correctly on every history when given the correct answer prefix.
+
+The selected edit gained three complete reversal pairs against uniform compression without losing any. The three gains came from three exhibits. Five exhibits tied, giving a two-sided sign test of 0.25. Against the organized parent the edit gained three pairs and lost one. Its sensitivity to the requested measurement increased, but so did its sensitivity to the distractor.
+
+On [independent searches](reports/cognition.md#what-happens-with-the-trained-tool-adapter), the selected and random edits each completed 144 tasks, sharing 143 successes. Both missed 48 of the 188 cases solved by the deliberating teacher. The selected edit missed nine searches the parent solved, including all nine among the teacher’s successes. The small gains on supplied histories do not establish that the ranking preserved intelligence.
+
+### Did the selected layer edits improve discrimination?
+
+**The uniform file already ranked 29 of 32 reversal pairs in the right order. It answered only nine pairs correctly.** On those 29 pairs the YES score relative to NO was higher on the member needing YES. The same model still chose YES on 55 of 64 balanced questions. The selected edit moved that to 52 and kept the same 29 correctly ordered pairs. All three extra correct verdicts required NO.
+
+After seeing this pattern we tried a [simpler control](ACTIVATIONS.md#could-one-logit-offset-explain-the-observed-improvement). We fitted one constant on the first set, adding 3.3154 to the score of the NO token. On the second set the unchanged uniform file would then [answer 50 of 64 verdicts and 18 of 32 pairs correctly](reports/cognition.md#would-a-single-change-to-the-verdict-threshold-suffice). The constant cannot change how the model orders the observations. This analysis suggests that adjusting the decision threshold can account for the size of the improvement. It leaves open whether a fixed offset would help on new tasks.
+
+**The same offset interfered with independent tool use.** Applying it at every generation step cut successful searches from 139 to 112 and readings from 42 to 38. The model gained nine searches and lost 36. It answered NO before the necessary second lookup in seventeen lost cases. In the other nineteen it retrieved the correct records and copied the right numbers but incorrectly answered NO. Setting the offset back to zero reproduced all 240 action sequences. Improving a verdict with a supplied history can still make the model less likely to obtain that history on its own.
 
 ### Did the compact files retain broader reasoning?
 

@@ -135,7 +135,8 @@ def report():
 
 
 def year():
-    done = [k for k in (*t.ORDER, *s.ORDER) if t.marker(k, "year").is_file()]
+    order = (*t.ORDER, *s.ORDER, *d.DECISIONS, d.RETURN)
+    done = [k for k in order if t.marker(k, "year").is_file()]
     if not done:
         return []
     season = t.search.season

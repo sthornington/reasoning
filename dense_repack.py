@@ -23,6 +23,8 @@ ARMS = (
 )
 SUBSETS = ("map-top", "map-bottom", "map-random", "map-matched")
 BACK = "map-reset"
+DECISIONS = ("decision-top", "decision-bottom", "decision-random", "decision-matched")
+RETURN = "decision-reset"
 KEYS = (bits.VOCAB, *(k for i in range(26) for k in bits.inputs(i)))
 DONE = ROOT / "packed.json"
 WEIGHTS = "2fc63a803423e11e0682e336dcbe8303111a01a599ed9a9d4e5845568617b358"
@@ -35,7 +37,7 @@ FIT = ROOT / "inputs.json"
 def model(k):
     if k == ORIGINAL:
         return SOURCE
-    if k not in (*ARMS, *SUBSETS, PACKED):
+    if k not in (*ARMS, *SUBSETS, *DECISIONS, PACKED):
         raise ValueError("Unknown weight variant")
     return ROOT / (k + ".gguf")
 

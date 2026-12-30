@@ -19,7 +19,7 @@ READER = m.ROOT / "physical"
 SOURCE = READER.with_suffix(".cpp")
 
 
-def plans(chosen):
+def plans(chosen, keys=d.SUBSETS):
     if any(
         len(chosen[s]) != 8
         or len(set(chosen[s])) != 8
@@ -30,8 +30,8 @@ def plans(chosen):
     if set(chosen["top"]) & set(chosen["bottom"]):
         raise ValueError("Top overlaps bottom")
     return {
-        k: {key: int(k == d.SUBSETS[3]) for i in chosen[s] for key in d.bits.inputs(i)}
-        for k, s in zip(d.SUBSETS, SELECTIONS, strict=True)
+        k: {key: int(k == keys[3]) for i in chosen[s] for key in d.bits.inputs(i)}
+        for k, s in zip(keys, SELECTIONS, strict=True)
     }
 
 
@@ -53,12 +53,16 @@ def config():
 
 
 def records(file=DONE):
+    return deployment(file, config())
+
+
+def deployment(file, expected):
     doc = read(file)
     data = doc["data"]
     if (
-        doc["config"] != config()
+        doc["config"] != expected
         or doc["digest"] != digest(data)
-        or set(data["files"]) != set(d.SUBSETS)
+        or set(data["files"]) != set(expected["plan"])
     ):
         raise ValueError("Changed selected deployment")
     base = read(d.DONE)["data"]
@@ -78,32 +82,33 @@ def records(file=DONE):
 
 
 def export():
-    import bit_tensors
-
     if DONE.is_file():
         records()
         return
-    gg = bit_tensors.library()
     choice = m.chosen()
+    save_files(DONE, config, plans(choice))
+
+
+def save_files(dest, config, plan):
+    import bit_tensors
+
+    gg = bit_tensors.library()
     cfg = config()
     study = t.edits.records()
-    if (
-        plans(choice) != cfg["plan"]
-        or checksum(d.model(d.PACKED)) != d.packed()["model"]
-    ):
+    if plan != cfg["plan"] or checksum(d.model(d.PACKED)) != d.packed()["model"]:
         raise ValueError("Different recorded selection")
     original = {z.name: z for z in gg.GGUFReader(str(d.model(d.PACKED))).tensors}
     files = {
         k: t.edits.deploy(gg, k, original, study["matrices"], subset=cfg["plan"][k])
-        for k in d.SUBSETS
+        for k in plan
     }
     if config() != cfg or checksum(d.model(d.PACKED)) != d.packed()["model"]:
         raise ValueError("Source changed")
     data = {"files": files}
-    tmp = DONE.with_suffix(".pending")
+    tmp = dest.with_suffix(".pending")
     write(tmp, {"config": cfg, "data": data, "digest": digest(data)})
-    records(tmp)
-    tmp.replace(DONE)
+    deployment(tmp, cfg)
+    tmp.replace(dest)
 
 
 def reader_source():

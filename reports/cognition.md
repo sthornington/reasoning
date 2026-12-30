@@ -34234,6 +34234,85 @@ Each split has 64 training histories with two scored decisions per history. Corr
 
 A separate reader loaded the exported files with no in-memory swaps. For uniform, all, high, low and random, every predicted token and target loss matched the in-memory intervention. We measured the matched control on disk under the same conditions.
 
+### Can the model distinguish the requested reading from a distractor?
+
+The [paired measurement test](ACTIVATIONS.md#which-layers-protect-a-verdict-when-two-records-compete) changes one digit at a time. Both records are present after a fixed sequence of correct calls. The trained adapter stays active. Each set contains eight exhibits, two comparison directions, two requested values and two distractor values. Reading the final digit uses a correct answer prefix. The verdict has no answer prefix.
+
+The selection for the new test shares 3 of eight layers with the mixed-domain ranking. The layer index starts at zero. The control changes the same number of codes in the same layers as the highest eight, at other coordinates.
+
+| File | Layers | Codes changed | Bytes without adapter |
+|---|---|---:|---:|
+| decision-top | 6, 7, 12, 13, 15, 16, 18, 19 | 2,852,670 | 1,521,970,080 |
+| decision-bottom | 1, 2, 3, 4, 5, 10, 14, 25 | 2,849,890 | 1,521,970,080 |
+| decision-random | 5, 9, 15, 16, 17, 18, 21, 23 | 2,833,896 | 1,521,970,080 |
+| decision-matched | 6, 7, 12, 13, 15, 16, 18, 19 | 2,852,670 | 1,521,970,080 |
+
+On different names, months, card numbers and wording, 6 of the highest eight layers repeated. Spearman rank correlation was +0.621. All exports use the original selection.
+
+A second reader loaded nine files without changing any matrices and repeated each measurement. For all five overlapping configurations, every token choice, loss and verdict margin agreed with the in-memory intervention.
+
+Pairs require the correct verdict on both sides of the threshold with the distractor fixed. Target is the average signed change in the YES minus NO logit difference when the requested measurement increases, oriented to the question. Other is the absolute shift when only the distractor changes. Larger Target and smaller Other indicate better discrimination.
+
+Loss is the mean negative log probability of the correct verdict in nats. Worst takes the largest loss among the four measurement combinations for each exhibit and question direction, then averages those maxima. Gain is the reduction in Worst versus uniform compression on the same set. The 95% interval uses 1,000 bootstrap samples of whole exhibits. The small panels and many comparisons make the intervals exploratory.
+
+| Condition | Verdict /64 | Pairs /32 | Digit /64 | Target | Other | Loss | Worst | Gain | 95% interval |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fit uniform | 50 | 18 | 64 | 5.497 | 1.788 | 0.701 | 1.954 | +0.000 | +0.000 to +0.000 |
+| Fit all | 55 | 23 | 64 | 6.053 | 2.081 | 0.491 | 1.555 | +0.400 | +0.016 to +0.916 |
+| Held uniform | 41 | 9 | 64 | 3.318 | 1.177 | 1.422 | 3.361 | +0.000 | +0.000 to +0.000 |
+| Held all | 41 | 9 | 64 | 3.924 | 1.399 | 1.106 | 2.813 | +0.548 | +0.246 to +0.819 |
+| Held high | 44 | 12 | 64 | 3.871 | 1.537 | 1.009 | 2.655 | +0.706 | +0.440 to +0.995 |
+| Held low | 39 | 7 | 64 | 3.240 | 1.102 | 1.612 | 3.722 | -0.361 | -0.546 to -0.165 |
+| Held random | 41 | 9 | 64 | 3.272 | 1.253 | 1.273 | 3.043 | +0.318 | +0.126 to +0.518 |
+| Held organized | 42 | 10 | 64 | 4.577 | 2.012 | 1.065 | 2.946 | +0.415 | -0.223 to +1.116 |
+| Held matched-ffn | 39 | 7 | 64 | 3.203 | 1.078 | 1.515 | 3.593 | -0.232 | -0.382 to -0.070 |
+| Held map-top | 39 | 7 | 64 | 3.335 | 1.257 | 1.500 | 3.607 | -0.246 | -0.415 to -0.088 |
+| Held decision-matched | 40 | 8 | 64 | 3.150 | 1.158 | 1.513 | 3.585 | -0.224 | -0.392 to -0.082 |
+
+Add is the change in Worst from correcting one layer alone. Keep is the cost of withholding it when all others are corrected. Both are positive when the correction helps. Ranking combines the order of these two effects within each of the eight exhibits.
+
+| Layer | Rank | Add | Keep | Held rank | Held add | Held keep |
+|---:|---:|---:|---:|---:|---:|---:|
+| 7 | 1 | +0.1564 | +0.2085 | 3 | +0.0696 | +0.2292 |
+| 13 | 2 | +0.1768 | +0.1464 | 1 | +0.2895 | +0.2168 |
+| 19 | 3 | +0.0657 | +0.0700 | 7 | +0.0768 | +0.0767 |
+| 6 | 4 | +0.0663 | +0.1601 | 17 | -0.1135 | +0.0539 |
+| 16 | 5 | +0.0753 | +0.0987 | 8 | +0.0657 | +0.0614 |
+| 12 | 6 | +0.0885 | +0.0772 | 6 | +0.1027 | +0.0627 |
+| 18 | 7 | +0.1074 | +0.1124 | 2 | +0.1467 | +0.1375 |
+| 15 | 8 | +0.0291 | +0.0084 | 19 | +0.0175 | -0.0056 |
+| 11 | 9 | -0.0064 | +0.0397 | 18 | -0.0197 | -0.0035 |
+| 8 | 10 | +0.1285 | +0.0920 | 5 | +0.1395 | +0.1288 |
+| 20 | 11 | +0.0173 | +0.0528 | 9 | +0.0357 | +0.0746 |
+| 17 | 12 | -0.0119 | +0.0421 | 14 | +0.0108 | +0.0283 |
+| 0 | 13 | +0.0181 | +0.1116 | 16 | -0.0820 | -0.0307 |
+| 9 | 14 | +0.1191 | +0.0251 | 4 | +0.1722 | +0.1517 |
+| 23 | 15 | -0.0087 | -0.0043 | 15 | +0.0119 | +0.0070 |
+| 21 | 16 | -0.0256 | -0.0108 | 22 | -0.0461 | -0.0151 |
+| 24 | 17 | -0.0280 | -0.0216 | 24 | -0.0424 | -0.0496 |
+| 22 | 18 | -0.0278 | -0.0285 | 21 | -0.0241 | -0.0449 |
+| 2 | 19 | -0.0499 | +0.0134 | 10 | +0.0375 | +0.0705 |
+| 10 | 20 | -0.0112 | -0.0226 | 13 | -0.0116 | +0.0037 |
+| 14 | 21 | -0.0019 | +0.0178 | 11 | +0.0324 | +0.0275 |
+| 4 | 22 | +0.0109 | +0.0227 | 25 | -0.1534 | -0.1637 |
+| 1 | 23 | -0.1145 | -0.0489 | 23 | -0.1574 | -0.0636 |
+| 25 | 24 | -0.0950 | -0.0664 | 26 | -0.1492 | -0.1423 |
+| 5 | 25 | -0.0860 | -0.0583 | 12 | -0.0059 | +0.0538 |
+| 3 | 26 | -0.1664 | -0.1012 | 20 | -0.0981 | -0.0232 |
+
+The next table compares the selected eight with each other file on the second set. A gain requires a whole reversal pair the comparison file missed. Up and Down count exhibits with a net change in pairs. The two-sided sign test uses those exhibits only. Treat these comparisons as exploratory.
+
+| Compared with | Pairs gained | Pairs lost | Up | Down | Tied | Sign test p |
+|---|---:|---:|---:|---:|---:|---:|
+| organized | 3 | 1 | 3 | 1 | 4 | 0.625 |
+| uniform | 3 | 0 | 3 | 0 | 5 | 0.250 |
+| restored-ffn | 3 | 0 | 3 | 0 | 5 | 0.250 |
+| matched-ffn | 5 | 0 | 4 | 0 | 4 | 0.125 |
+| map-top | 5 | 0 | 5 | 0 | 3 | 0.062 |
+| decision-bottom | 5 | 0 | 5 | 0 | 3 | 0.062 |
+| decision-random | 3 | 0 | 3 | 0 | 5 | 0.250 |
+| decision-matched | 4 | 0 | 4 | 0 | 4 | 0.125 |
+
 ### Does the same correction preserve the organized student’s searches?
 
 Each file has up to 24 tokens per action and must make precisely the required requests and cite its answer. Reading provides the evidence at the start. Gains and losses compare with the first row. Missed counts cases solved by the 120B teacher alone in that comparison. The teacher solved 47 searches and 33 readings at 24 tokens, then 188 and 48 at 768. MiB totals reported server buffers. Seconds cover batch generation.
@@ -34264,7 +34343,7 @@ The second row compares the initial compression against the source. All later ro
 
 ### What happens with the trained tool adapter?
 
-Each file has up to 24 tokens per action and must make precisely the required requests and cite its answer. Reading provides the evidence at the start. The same trained adapter is active on all search and reading steps. It adds 737,280 parameters and 1,476,960 bytes to every file. The map rows use the [eight-layer selections](reports/cognition.md#which-corrections-helped-at-both-ends-of-the-layer-sweep). The reset repeats uniform compression. Gains and losses compare with the first row. Missed counts cases solved by the 120B teacher alone in that comparison. The teacher solved 47 searches and 33 readings at 24 tokens, then 188 and 48 at 768. MiB totals reported server buffers. Seconds cover batch generation.
+Each file has up to 24 tokens per action and must make precisely the required requests and cite its answer. Reading provides the evidence at the start. The same trained adapter is active on all search and reading steps. It adds 737,280 parameters and 1,476,960 bytes to every file. The map rows use the [eight-layer selections](reports/cognition.md#which-corrections-helped-at-both-ends-of-the-layer-sweep). The reset repeats uniform compression. The decision rows use the [competing measurement test](reports/cognition.md#can-the-model-distinguish-the-requested-reading-from-a-distractor). Gains and losses compare with the first row. Missed counts cases solved by the 120B teacher alone in that comparison. The teacher solved 47 searches and 33 readings at 24 tokens, then 188 and 48 at 768. MiB totals reported server buffers. Seconds cover batch generation.
 
 | File | Search /192 | Gained | Lost | Missed 24 | Missed 768 | Read /48 | Lost read | Missed read 24 | Missed read 768 | Seconds | MiB |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -34281,6 +34360,11 @@ Each file has up to 24 tokens per action and must make precisely the required re
 | map-random | 135 | 6 | 18 | 19 | 57 | 41 | 2 | 4 | 7 | 20.6 | 3,370.27 |
 | map-matched | 139 | 6 | 14 | 19 | 53 | 42 | 1 | 3 | 6 | 20.6 | 3,370.27 |
 | map-reset | 139 | 5 | 13 | 17 | 53 | 42 | 1 | 3 | 6 | 20.6 | 3,370.27 |
+| decision-top | 144 | 6 | 9 | 14 | 48 | 42 | 0 | 2 | 6 | 20.7 | 3,370.27 |
+| decision-bottom | 135 | 5 | 17 | 19 | 57 | 41 | 2 | 4 | 7 | 20.6 | 3,370.27 |
+| decision-random | 144 | 6 | 9 | 14 | 48 | 43 | 0 | 2 | 5 | 20.8 | 3,370.27 |
+| decision-matched | 137 | 6 | 16 | 18 | 55 | 41 | 2 | 4 | 7 | 20.6 | 3,370.27 |
+| decision-reset | 139 | 5 | 13 | 17 | 53 | 42 | 1 | 3 | 6 | 20.7 | 3,370.27 |
 
 The second row compares the initial compression against the source. All later rows compare with the second row. The first five causes divide the lost searches. The last five divide all failed searches. First and Later include wrong or missing requests. Extra means a further request after retrieving the required records. Answer covers a wrong verdict or citation after the correct calls. Invalid means no valid final action after the right requests.
 
@@ -34299,6 +34383,60 @@ The second row compares the initial compression against the source. All later ro
 | map-random | 1 | 5 | 0 | 0 | 0 | 5 | 0 | 24 | 4 | 2 | 27 | 0 |
 | map-matched | 3 | 3 | 0 | 1 | 0 | 2 | 0 | 24 | 6 | 0 | 23 | 0 |
 | map-reset | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 4 | 2 | 23 | 0 |
+| decision-top | 6 | 1 | 0 | 0 | 0 | 1 | 0 | 24 | 1 | 1 | 22 | 0 |
+| decision-bottom | 3 | 7 | 0 | 0 | 0 | 7 | 0 | 24 | 3 | 1 | 29 | 0 |
+| decision-random | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 1 | 3 | 20 | 0 |
+| decision-matched | 2 | 4 | 0 | 0 | 0 | 4 | 0 | 24 | 2 | 2 | 27 | 0 |
+| decision-reset | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 4 | 2 | 23 | 0 |
+
+### Did the verdict or the citation fail?
+
+These are autonomous searches with the trained adapter on the two original catalogs. After the right calls in the right order, we check the verdict, card number and numeric measurement separately. Citation covers either numeric field. The last two columns count newly lost searches at that step, grouping all citation errors together. Uniform compares with the organized parent. The other edits compare with uniform.
+
+| File | Verdict only | Citation only | Both | New verdict only | New with citation error |
+|---|---:|---:|---:|---:|---:|
+| organized | 18 | 0 | 0 | 0 | 0 |
+| uniform | 23 | 0 | 0 | 9 | 0 |
+| restored-ffn | 28 | 1 | 0 | 6 | 1 |
+| matched-ffn | 17 | 1 | 0 | 2 | 1 |
+| restored-both | 24 | 0 | 0 | 5 | 0 |
+| restored-table | 23 | 0 | 0 | 1 | 0 |
+| matched-table | 24 | 0 | 0 | 1 | 0 |
+| map-top | 27 | 0 | 0 | 4 | 0 |
+| map-bottom | 23 | 0 | 0 | 3 | 0 |
+| map-random | 26 | 1 | 0 | 4 | 1 |
+| map-matched | 22 | 1 | 0 | 1 | 1 |
+| decision-top | 22 | 0 | 0 | 1 | 0 |
+| decision-bottom | 29 | 0 | 0 | 7 | 0 |
+| decision-random | 20 | 0 | 0 | 0 | 0 |
+| decision-matched | 27 | 0 | 0 | 4 | 0 |
+
+### Would a single change to the verdict threshold suffice?
+
+After seeing the second set we checked a simpler explanation for the gains. On the first set only, choose a nonnegative addition to the NO logit for the uniformly compressed model. Maximize reversal pairs, breaking ties by individual accuracy and then the smallest offset. The selected value is 3.3154. In these diagnostics every unmodified first choice was either YES or NO. Ordered counts pairs where the YES minus NO margin is higher in the case requiring YES. A constant offset cannot change that ordering.
+
+| Set and file | NO offset | YES choices /64 | Correct /64 | Reversal pairs /32 | Ordered /32 |
+|---|---:|---:|---:|---:|---:|
+| Fit uniform | 0.0000 | 46 | 50 | 18 | 32 |
+| Fit uniform | 3.3154 | 33 | 55 | 23 | 32 |
+| Held organized | 0.0000 | 54 | 42 | 10 | 31 |
+| Held uniform | 0.0000 | 55 | 41 | 9 | 29 |
+| Held restored-ffn | 0.0000 | 55 | 41 | 9 | 30 |
+| Held matched-ffn | 0.0000 | 57 | 39 | 7 | 26 |
+| Held map-top | 0.0000 | 57 | 39 | 7 | 28 |
+| Held decision-top | 0.0000 | 52 | 44 | 12 | 29 |
+| Held decision-bottom | 0.0000 | 57 | 39 | 7 | 29 |
+| Held decision-random | 0.0000 | 55 | 41 | 9 | 30 |
+| Held decision-matched | 0.0000 | 56 | 40 | 8 | 26 |
+| Held uniform | 3.3154 | 42 | 50 | 18 | 29 |
+
+For autonomous generation we apply the same offset at every token of every request and answer, even before retrieval. We verify the server setting on each response. The zero control reloads the same file and must repeat the original actions exactly. Gains and losses compare against uniform compression with the same adapter. Missed counts successes of the 120B teacher at the indicated budget. Both student runs allow 24 tokens per action.
+
+| File | Search /192 | Gained | Lost | Missed 24 | Missed 768 | Read /48 | Lost readings | Failed first | Wrong answer or citation | Seconds | MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| uniform | 139 | 0 | 0 | 17 | 53 | 42 | 0 | 24 | 23 | 21.0 | 3,370.27 |
+| offset | 112 | 9 | 36 | 17 | 78 | 38 | 5 | 24 | 31 | 19.3 | 3,370.27 |
+| offset-reset | 139 | 0 | 0 | 17 | 53 | 42 | 0 | 24 | 23 | 20.6 | 3,370.27 |
 
 ### Can the organized student retain its unaided reasoning after compression?
 
@@ -34309,6 +34447,7 @@ This development panel uses different problems from the earlier 1.38 GB screen. 
 | 120B | 79 | 16 | 16 | 16 | 14 | 14 | 3 | 16 | 24 | 26 | 1044.0 | — |
 | Prior reserve | 49 | 16 | 14 | 15 | 0 | 1 | 3 | 12 | 20 | 1 | 365.8 | 3,689.79 |
 | organized | 49 | 16 | 14 | 15 | 0 | 1 | 3 | 12 | 20 | 1 | 376.8 | 3,689.79 |
+| uniform | 42 | 15 | 10 | 13 | 0 | 1 | 3 | 14 | 12 | 1 | 318.4 | 3,368.86 |
 
 Changes compare with the newly loaded organized model under this same response policy. Shared losses are earlier successes shared by the teacher and that model.
 
@@ -34323,6 +34462,24 @@ Changes compare with the newly loaded organized model under this same response p
 | organized | rule | 0 | 0 | 2 | 0 |
 | organized | evidence | 0 | 0 | 4 | 0 |
 | organized | games | 0 | 0 | 4 | 0 |
+| uniform | unaided | 0 | 7 | 39 | 7 |
+| uniform | balance | 0 | 1 | 1 | 1 |
+| uniform | order | 0 | 4 | 6 | 4 |
+| uniform | grid | 0 | 2 | 3 | 2 |
+| uniform | logic | 0 | 0 | 14 | 0 |
+| uniform | riddle | 0 | 0 | 13 | 0 |
+| uniform | rule | 0 | 0 | 2 | 0 |
+| uniform | evidence | 3 | 1 | 2 | 1 |
+| uniform | games | 0 | 8 | 12 | 8 |
+
+### Which failures were just spaces in the final answer?
+
+These comparisons use the student answer window without the tool adapter. The strict game score requires two valid tests and exactly three letters in order. Spaces allows ordinary spaces between those same letters. Saved counts lost game wins explained by spaces. The pair columns refer only to unaided pairs the organized student solved. Wrong counts individual failed replies in lost pairs. Normalized counts replies recoverable by removing spaces and ignoring leading zeroes in unsigned integers. Limit means the answer window opened when the work allowance ran out. Tokens include all questions and game turns. The official scores stay unchanged.
+
+| File | Strict /24 | Spaces /24 | Games lost | Saved | Pairs lost | Wrong | Finished | Normalized | Limit | Tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| organized | 20 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 196161 |
+| uniform | 12 | 24 | 8 | 8 | 7 | 10 | 10 | 0 | 5 | 202793 |
 
 ### Did the tied rows improve independent decisions?
 

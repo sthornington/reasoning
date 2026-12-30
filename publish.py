@@ -675,6 +675,8 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<a href="inquiry.html#what-did-compression-actually-break">Reasoning errors and game formatting →</a> &nbsp;
+<a href="inquiry.html#which-layers-help-when-the-student-cites-the-right-number-but-decides-incorrectly">Testing the verdict with two competing records →</a> &nbsp;
 <a href="inquiry.html#did-the-layer-ranking-repeat">Testing the same layers twice →</a> &nbsp;
 <a href="inquiry.html#can-the-trained-adapter-preserve-independent-tool-use">Searches after compression →</a> &nbsp;
 <a href="inquiry.html#how-much-reasoning-did-the-organized-parent-retain">Where the student trails the teacher →</a> &nbsp;

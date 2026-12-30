@@ -38,25 +38,29 @@ TEACHER = L.path("teacher", "ordinary")
 
 
 def marker(k, mode):
-    if k not in PANELS[mode] and k not in (*d.SUBSETS, d.BACK):
+    if k not in PANELS[mode] and k not in (*d.SUBSETS, d.BACK, *d.DECISIONS, d.RETURN):
         raise ValueError("Unknown comparison")
     return d.ROOT / mode / (k + ".json")
 
 
 def model(k):
-    if k == d.BACK:
+    if k in (d.BACK, d.RETURN):
         return d.model(d.PACKED)
     return d.model(d.ORIGINAL if k == LAST else k)
 
 
 def info(k):
+    if k in d.DECISIONS:
+        import dense_decision_files
+
+        return dense_decision_files.records()["files"][k]
     if k in d.SUBSETS:
         import dense_select
 
         return dense_select.records()["files"][k]
     if k in (LAST, d.ORIGINAL):
         return d.source()
-    if k in (d.PACKED, d.BACK):
+    if k in (d.PACKED, d.BACK, d.RETURN):
         return d.packed()
     return edits.records()["files"][k]
 
@@ -131,8 +135,8 @@ def checked(k, mode, file=None):
     cfg = config(k, mode)
     doc = read(file or marker(k, mode))
     scores = groups(doc, cfg)
-    if k in (LAST, d.BACK):
-        parent = d.PACKED if k == d.BACK else d.ORIGINAL
+    if k in (LAST, d.BACK, d.RETURN):
+        parent = d.ORIGINAL if k == LAST else d.PACKED
         checked(parent, mode)
         if replay(doc, cfg["mode"]) != replay(read(marker(parent, mode)), cfg["mode"]):
             raise ValueError("Changed original replies")

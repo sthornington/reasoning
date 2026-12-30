@@ -435,11 +435,15 @@ def sequence_jobs():
                             yield rule_vote_blind.teacher_job()
                             yield from rule_vote_scope.jobs()
                             yield from rule_vote_blind.diagnostic_jobs()
+                            import dense_bias
+                            import dense_blind
+                            import dense_decision_files
                             import dense_map
                             import dense_repack
                             import dense_select
                             import dense_signal
                             import dense_trial
+                            import dense_verdict
 
                             yield Work("intact-codes-inputs", dense_repack.FIT, ("./torch-run", "dense_repack.py", "prepare"), (dense_repack.SOURCE,))
                             yield Work("intact-codes-pack", dense_repack.DONE, ("./torch-run", "dense_repack.py", "pack"), (dense_repack.SOURCE,))
@@ -450,7 +454,13 @@ def sequence_jobs():
                             yield dense_map.job("fit")
                             yield dense_map.job("check")
                             yield from dense_select.early()
+                            yield from dense_decision_files.early()
+                            yield from dense_verdict.jobs()
+                            yield from dense_bias.jobs()
+                            yield from dense_blind.jobs()
                             yield from dense_trial.early()
+                            yield from dense_blind.jobs(long=True)
+                            yield from dense_decision_files.later()
                             yield from dense_select.later()
                             yield from rule_vote_allowance.jobs()
                             protected = rule_vote_conditional.WIDE
