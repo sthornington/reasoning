@@ -18,29 +18,35 @@ RULES, REPEAT = TASKS = ("rules", "deductions")
 PARENTS = (z.SELF, *w.ARMS)
 
 
-def deployment(arm):
-    if arm not in PARENTS:
+def first_file(study):
+    return study.ROOT / "first.json"
+
+
+def deployment(arm, study=w):
+    if arm not in (z.SELF, *study.ARMS):
         raise ValueError("Unregistered model")
     base, spec = s.files(s.WIDE)
     if arm == z.SELF:
         adapter = z.adapter(z.SELF)
         expected = z.fitted()["files"][z.SELF]["adapter"]
     else:
-        adapter = w.path(arm)
-        expected = w.planned()["files"][arm]["adapter"]
+        adapter = study.path(arm)
+        expected = study.planned()["files"][arm]["adapter"]
     if checksum(adapter) != expected or checksum(base[0]) != spec["model"]:
         raise ValueError("Deployment changed")
     return (base[0], adapter), (spec["model"], expected)
 
 
-def protocol():
+def protocol(study=w):
     return {
         "driver": checksum(Path(__file__)),
-        "study": read(w.DONE)["digest"],
+        "study": read(study.DONE)["digest"],
         "measure": s.built(),
         "apps": [checksum(Path(x.__file__)) for x in (n.shared, old, ref, s)],
         "inputs": digest(w.held(w.m.checked()["tokens"][1])),
-        "models": {arm: list(deployment(arm)[1]) for arm in PARENTS},
+        "models": {
+            arm: list(deployment(arm, study)[1]) for arm in (z.SELF, *study.ARMS)
+        },
     }
 
 
@@ -81,13 +87,13 @@ def native_choices(paths, items, directory):
     return groups
 
 
-def metrics(choices, token):
+def metrics(choices, token, study=w):
     out = {}
-    if set(choices) != set(PARENTS):
+    if set(choices) != {z.SELF, *study.ARMS}:
         raise ValueError("Missing native arm")
     for k in w.SPLITS:
         out[k] = {}
-        for arm in w.ARMS:
+        for arm in study.ARMS:
             pairs = list(zip(choices[z.SELF][k], choices[arm][k], strict=True))
             out[k][arm] = [
                 sum(x == token for x, _ in pairs),
@@ -97,13 +103,13 @@ def metrics(choices, token):
     return out
 
 
-def first_checked(file=FIRST):
-    w.checked()
-    data = t.c.load(file, protocol())
+def first_checked(file=None, study=w):
+    study.checked()
+    data = t.c.load(file or first_file(study), protocol(study))
     if set(data) != set(w.SPLITS):
         raise ValueError("Missing history")
     for k, count in w.SPLITS.items():
-        if set(data[k]) != set(w.ARMS):
+        if set(data[k]) != set(study.ARMS):
             raise ValueError("Missing file")
         before = set()
         for a, b, c in data[k].values():
@@ -117,28 +123,33 @@ def first_checked(file=FIRST):
     return data
 
 
-def prefill():
-    if FIRST.exists():
-        return first_checked()
-    w.checked()
-    cfg = protocol()
+def prefill(study=w):
+    if first_file(study).exists():
+        return first_checked(study=study)
+    study.checked()
+    cfg = protocol(study)
     token = w.m.checked()["tokens"][1]
     items = w.held(token)
-    with tempfile.TemporaryDirectory(dir=w.ROOT) as temp:
+    with tempfile.TemporaryDirectory(dir=study.ROOT) as temp:
         choices = {}
-        for arm in (*PARENTS, z.SELF):
-            choice = native_choices(deployment(arm)[0], items, Path(temp))
+        for arm in (z.SELF, *study.ARMS, z.SELF):
+            choice = native_choices(deployment(arm, study)[0], items, Path(temp))
             if arm in choices:
                 w.f.replay(choices[arm], choice)
             choices[arm] = choice
             print("Inspected native choices", arm, flush=True)
-    t.c.save(FIRST, cfg, metrics(choices, token), first_checked)
+    t.c.save(
+        first_file(study),
+        cfg,
+        metrics(choices, token, study),
+        lambda path: first_checked(path, study),
+    )
 
 
-def marker(task, arm):
-    if task not in TASKS or arm not in w.ARMS:
+def marker(task, arm, study=w):
+    if task not in TASKS or arm not in study.ARMS:
         raise ValueError("Wrong arm or panel")
-    return w.ROOT / f"native-{task}-{arm}.json"
+    return study.ROOT / f"native-{task}-{arm}.json"
 
 
 def driver(task):
@@ -147,10 +158,10 @@ def driver(task):
     return ref if task == RULES else old
 
 
-def layout(task, arm, panel):
-    marker(task, arm)
+def layout(task, arm, panel, study=w):
+    marker(task, arm, study)
     prior = driver(task)
-    base, digest_pair = deployment(arm)
+    base, digest_pair = deployment(arm, study)
     cfg, views, ids, source = prior.setup(z.SELF, panel)
     if (
         base[0] != source[0]
@@ -161,8 +172,8 @@ def layout(task, arm, panel):
         raise ValueError("Wrong intervention")
     cfg.update(
         new_driver=checksum(Path(__file__)),
-        first=read(FIRST)["digest"],
-        edit=read(w.DONE)["digest"],
+        first=read(first_file(study))["digest"],
+        edit=read(study.DONE)["digest"],
         reference=read(prior.marker(z.SELF))["digest"],
         collector=checksum(Path(n.shared.__file__)),
         arm=arm,
@@ -189,24 +200,24 @@ def outcomes(task, records, views):
     ]
 
 
-def checked(task, arm, panel):
-    first_checked()
-    setup = layout(task, arm, panel)
+def checked(task, arm, panel, study=w):
+    first_checked(study=study)
+    setup = layout(task, arm, panel, study)
     driver(task).verify(setup)
     cfg, views, *_ = setup
-    data = t.c.load(marker(task, arm), cfg)
+    data = t.c.load(marker(task, arm, study), cfg)
     return cfg, outcomes(task, data, views), data
 
 
-def run(task, arm):
-    dest = marker(task, arm)
+def run(task, arm, study=w):
+    dest = marker(task, arm, study)
     panel = (g if task == RULES else t).study()
     if dest.exists():
-        return checked(task, arm, panel)
-    first_checked()
+        return checked(task, arm, panel, study)
+    first_checked(study=study)
     prior = driver(task)
     prior.checked(z.SELF, panel)
-    setup = layout(task, arm, panel)
+    setup = layout(task, arm, panel, study)
     prior.verify(setup)
     cfg, views, ids, paths = setup
     log = dest.with_suffix(".log")
@@ -246,19 +257,24 @@ def run(task, arm):
     )
 
 
-def jobs():
+def jobs(study=w):
     from campaign import Work
 
     cmd = (*g.c.d.job().command[:-2], "dense_start_trial.py")
-    yield Work("start-prefill", FIRST, (*cmd, "prefill"), (w.DONE, s.READY))
+    prefix = "start" if study is w else "turn"
+    if study is not w:
+        cmd = (*cmd, "turn")
+    yield Work(
+        prefix + "-prefill", first_file(study), (*cmd, "prefill"), (study.DONE, s.READY)
+    )
     for task in TASKS:
-        for arm in w.ARMS:
+        for arm in study.ARMS:
             yield Work(
-                f"start-{task}-{arm}",
-                marker(task, arm),
+                f"{prefix}-{task}-{arm}",
+                marker(task, arm, study),
                 (*cmd, task, arm),
                 (
-                    FIRST,
+                    first_file(study),
                     p.READY,
                     driver(task).marker(z.SELF),
                     (g if task == RULES else t).TEACHER,
@@ -270,7 +286,13 @@ if __name__ == "__main__":
     from route_revision import report_identifiers
 
     with report_identifiers():
-        if sys.argv[1] == "prefill":
-            prefill()
+        study = w
+        args = sys.argv[1:]
+        if args[0] == "turn":
+            import dense_turn as study
+
+            args = args[1:]
+        if args == ["prefill"]:
+            prefill(study)
         else:
-            run(*sys.argv[1:])
+            run(*args, study=study)

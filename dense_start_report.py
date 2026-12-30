@@ -51,13 +51,17 @@ def tables(data):
     ]
 
 
-def first(data):
+def first(data, study=w):
     return [
         "The native engine independently took the highest scoring token for each prompt in isolation. Every count prompt was repeated. Reloading the unmodified student reproduced its choices. Free generation uses batches and is scored separately.",
         "",
         "| Panel | Edit | Cases | Target before | Target after | Changes |",
         "|---|---|---:|---:|---:|---:|",
-        *(row(k, arm, n, *data[k][arm]) for k, n in w.SPLITS.items() for arm in w.ARMS),
+        *(
+            row(k, arm, n, *data[k][arm])
+            for k, n in w.SPLITS.items()
+            for arm in study.ARMS
+        ),
         "",
     ]
 
@@ -88,8 +92,8 @@ def stable(task, answers, records):
     ]
 
 
-def decisions(task):
-    available = [a for a in w.ARMS if d.marker(task, a).exists()]
+def decisions(task, study=w):
+    available = [a for a in study.ARMS if d.marker(task, a, study).exists()]
     if not available:
         return []
     rule = task == d.RULES
@@ -107,7 +111,7 @@ def decisions(task):
                 continue
             cfg, answers, records = fixed.checked(arm, panel)
         else:
-            cfg, answers, records = d.checked(task, arm, panel)
+            cfg, answers, records = d.checked(task, arm, panel, study)
         values = measure(task, panel, stable(task, answers, records))
         if base is None:
             base = values
@@ -130,7 +134,7 @@ def decisions(task):
         else "The original deductions exclude fitting questions from accuracy. Six counts complete six-question groups and pairs counts complete negation pairs. Costs include all 96 fitting prompts as well."
     )
     return [
-        f"**Independent generation on {task}.** {desc} Gains and losses refer to teacher successes relative to unmodified Self. Alternate is the earlier controller intervention. Both edited files choose their own openings. Any disagreement in a generated path between request orders voids that answer.",
+        f"**Independent generation on {task}.** {desc} Gains and losses refer to teacher successes relative to unmodified Self. Alternate is the earlier controller intervention. The edited files choose their own openings. Any disagreement in a generated path between request orders voids that answer.",
         "",
         "| File | Test | Solved | Teacher | Kept | Missing | Gained | Lost |",
         "|---|---|---:|---:|---:|---:|---:|---:|",

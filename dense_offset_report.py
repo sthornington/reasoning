@@ -38,6 +38,7 @@ import dense_system_report as system_state
 import dense_threshold_report as thresholds
 import dense_tile_report as tiles
 import dense_token_choice as token_choice
+import dense_turn_report as turn
 import dense_value_report as value
 from followups import row
 from width_study import read
@@ -661,5 +662,6 @@ def report(teachers):
         *opening_rule.report(),
         *start_write.report(),
         *deadline.report(),
+        *turn.report(),
         *factor.report(),
     ]

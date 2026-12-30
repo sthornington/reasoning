@@ -2,6 +2,7 @@
 
 import dense_rule_deadline as m
 import dense_start_report as start
+import dense_turn
 from followups import row
 from width_study import read
 
@@ -31,9 +32,10 @@ def children(panel):
     for arm in (d.w.m.FULL, d.w.m.OTHER):
         if d.rules.marker(arm).exists():
             yield arm, d.rules.checked(arm, panel)[1]
-    for arm in d.w.ARMS:
-        if d.marker(d.RULES, arm).exists():
-            yield arm, d.checked(d.RULES, arm, panel)[1]
+    for study in (d.w, dense_turn):
+        for arm in study.ARMS:
+            if d.marker(d.RULES, arm, study).exists():
+                yield arm, d.checked(d.RULES, arm, panel, study)[1]
 
 
 def matched(panel, primary, secondary):

@@ -45011,6 +45011,12 @@ On 224 questions the teacher had 154 correct names, 0 incorrect names from the o
 
 The matched teacher comparison is pending.
 
+### Does changing the last output direction help?
+
+The [sorting experiment](ACTIVATIONS.md#can-we-reuse-a-weak-adapter-direction-to-initiate-work) identifies the weakest of four directions by activity on 672 fitting histories. Removed silences it. Rotated writes in the mean target gradient direction. Projected uses the component within the old output space, rescaled to the same length. All three have four slots, the original file size and no controller override. The questions have appeared in earlier measurements.
+
+The slot comparison is pending.
+
 ### Can we choose compact attention weights from their effect on the final prediction?
 
 Two equally small files differ only in which queries survived and the corresponding fitted output weights. Merge uses the best local fit. Random fits the output weights after randomly choosing survivors. In [64 combinations](ACTIVATIONS.md#can-the-final-predictions-guide-the-organization-of-attention-heads) each of 26 blocks takes each version 32 times. All other weights stay fixed. We measure the final output on 256 fitting histories without using answer labels.
