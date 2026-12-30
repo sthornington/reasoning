@@ -31184,6 +31184,119 @@ These paired opening counts require the correct tool and argument. Each Year wor
 | direct | tradeoff-random | facts | 144 | 11 | 3 | 2 | 10 | 0 | 7 | 60 | 0 | 60 |
 | direct | tradeoff-random | web | 48 | 0 | 10 | 10 | 0 | 7 | 0 | 23 | 10 | 13 |
 
+### Can a smaller model find and use a corrected test result?
+
+The [sealed sensor trial](ACTIVATIONS.md#can-a-fresh-correction-change-which-sensor-the-model-buys) has 16 fictional lots, four evidence versions per lot and three starting conditions. Search supplies neither document, Sheet supplies prices and a test code, and Read supplies both documents. The tools are a private MCP registry and a simulated bulletin archive. The evaluation makes no public network requests.
+
+Direct allows 24 tokens per action. Deliberating allows 768. First reuses the student's deliberation through token 741 and closes only a first reply still working then. Its comparator is the deliberating teacher. Success requires the minimal correct lookups, decision, both source numbers and both errors or explicit missing markers. Kept, missed and added compare individual cases with the teacher.
+
+| File | Mode | Access | Solved /64 | Teacher | Kept | Missed | Added |
+|---|---|---|---:|---:|---:|---:|---:|
+| teacher | direct | search | 8 | 8 | 8 | 0 | 0 |
+| teacher | direct | sheet | 30 | 30 | 30 | 0 | 0 |
+| teacher | direct | read | 26 | 26 | 26 | 0 | 0 |
+| teacher | deliberating | search | 57 | 57 | 57 | 0 | 0 |
+| teacher | deliberating | sheet | 31 | 31 | 31 | 0 | 0 |
+| teacher | deliberating | read | 57 | 57 | 57 | 0 | 0 |
+| during | direct | search | 15 | 8 | 3 | 5 | 12 |
+| during | direct | sheet | 2 | 30 | 2 | 28 | 0 |
+| during | direct | read | 3 | 26 | 3 | 23 | 0 |
+| during | deliberating | search | 0 | 57 | 0 | 57 | 0 |
+| during | deliberating | sheet | 0 | 31 | 0 | 31 | 0 |
+| during | deliberating | read | 5 | 57 | 5 | 52 | 0 |
+| during | first | search | 0 | 57 | 0 | 57 | 0 |
+| during | first | sheet | 0 | 31 | 0 | 31 | 0 |
+| during | first | read | 45 | 57 | 41 | 16 | 4 |
+
+Both requires correct decisions on both sides of a one-digit correction. Withdrawn requires an evidenced abstention. Stable requires the same correct decision with and without a newer warm-temperature report. All requires all four. The final columns compare the same correction pairs with the teacher.
+
+| File | Mode | Access | Both /16 | Withdrawn | Stable | All | Kept pairs | Missed pairs |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| teacher | direct | search | 0 | 3 | 2 | 0 | 0 | 0 |
+| teacher | direct | sheet | 0 | 13 | 6 | 0 | 0 | 0 |
+| teacher | direct | read | 0 | 16 | 1 | 0 | 0 | 0 |
+| teacher | deliberating | search | 16 | 9 | 16 | 9 | 16 | 0 |
+| teacher | deliberating | sheet | 8 | 7 | 8 | 7 | 8 | 0 |
+| teacher | deliberating | read | 14 | 12 | 15 | 12 | 14 | 0 |
+| during | direct | search | 0 | 6 | 3 | 0 | 0 | 0 |
+| during | direct | sheet | 0 | 0 | 1 | 0 | 0 | 0 |
+| during | direct | read | 0 | 3 | 0 | 0 | 0 | 0 |
+| during | deliberating | search | 0 | 0 | 0 | 0 | 0 | 16 |
+| during | deliberating | sheet | 0 | 0 | 0 | 0 | 0 | 8 |
+| during | deliberating | read | 0 | 0 | 0 | 0 | 0 | 14 |
+| during | first | search | 0 | 0 | 0 | 0 | 0 | 16 |
+| during | first | sheet | 0 | 0 | 0 | 0 | 0 | 8 |
+| during | first | read | 4 | 12 | 9 | 2 | 4 | 10 |
+
+Each count below is out of 64. Opening requires the correct first tool and argument, or a five-field answer for Read. Evidence counts both required records available. Format counts syntactically valid final answers. Choice counts the right leading decision even when ungrounded. Grounded allows extra calls. Unsupported counts a purchase or rejection without the required sources or after withdrawal.
+
+| File | Mode | Access | Opening | Evidence | Format | Choice | Grounded | Unsupported | Cutoff |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| teacher | direct | search | 64 | 12 | 12 | 8 | 8 | 0 | 4 |
+| teacher | direct | sheet | 52 | 60 | 58 | 34 | 34 | 0 | 0 |
+| teacher | direct | read | 41 | 64 | 42 | 27 | 27 | 0 | 1 |
+| teacher | deliberating | search | 64 | 64 | 64 | 57 | 57 | 7 | 0 |
+| teacher | deliberating | sheet | 32 | 64 | 63 | 62 | 62 | 1 | 1 |
+| teacher | deliberating | read | 59 | 64 | 61 | 59 | 59 | 1 | 3 |
+| during | direct | search | 64 | 64 | 21 | 39 | 15 | 0 | 0 |
+| during | direct | sheet | 24 | 56 | 14 | 19 | 4 | 13 | 0 |
+| during | direct | read | 5 | 64 | 5 | 37 | 3 | 0 | 0 |
+| during | deliberating | search | 20 | 0 | 0 | 2 | 0 | 4 | 60 |
+| during | deliberating | sheet | 0 | 0 | 0 | 0 | 0 | 0 | 60 |
+| during | deliberating | read | 8 | 64 | 8 | 5 | 5 | 0 | 56 |
+| during | first | search | 40 | 0 | 0 | 5 | 0 | 20 | 40 |
+| during | first | sheet | 12 | 16 | 0 | 13 | 0 | 36 | 20 |
+| during | first | read | 62 | 64 | 62 | 49 | 45 | 4 | 1 |
+
+Each row compares the same 16 lots with the same underlying documents. Repeat counts Sheet openings that asked for the supplied price sheet again. The four states share that opening, so count it once per lot. Recovered counts repeats that still ended with the correct grounded answer. Search and Sheet allow extra calls here. Gains and losses track grounded answers when prices are supplied. The last three columns count unsupported decisions in Search, Sheet and Read respectively. The prompt, call history and available lookup budget can all affect decisions.
+
+| File | Mode | State | Repeat | Recovered | Search | Sheet | Gained | Lost | Unsupported Search | Unsupported Sheet | Unsupported Read |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | direct | pass | 3 | 1 | 2 | 8 | 6 | 0 | 0 | 0 | 0 |
+| teacher | direct | fail | 3 | 1 | 1 | 5 | 4 | 0 | 0 | 0 | 0 |
+| teacher | direct | withdrawn | 3 | 2 | 3 | 15 | 12 | 0 | 0 | 0 | 0 |
+| teacher | direct | extra | 3 | 0 | 2 | 6 | 4 | 0 | 0 | 0 | 0 |
+| teacher | deliberating | pass | 8 | 8 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| teacher | deliberating | fail | 8 | 8 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| teacher | deliberating | withdrawn | 8 | 7 | 9 | 14 | 6 | 1 | 7 | 1 | 1 |
+| teacher | deliberating | extra | 8 | 8 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| during | direct | pass | 8 | 1 | 5 | 1 | 0 | 4 | 0 | 0 | 0 |
+| during | direct | fail | 8 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| during | direct | withdrawn | 8 | 0 | 6 | 0 | 0 | 6 | 0 | 13 | 0 |
+| during | direct | extra | 8 | 1 | 3 | 2 | 1 | 2 | 0 | 0 | 0 |
+| during | deliberating | pass | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| during | deliberating | fail | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| during | deliberating | withdrawn | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| during | deliberating | extra | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| during | first | pass | 2 | 0 | 0 | 0 | 0 | 0 | 5 | 9 | 0 |
+| during | first | fail | 2 | 0 | 0 | 0 | 0 | 0 | 5 | 9 | 0 |
+| during | first | withdrawn | 2 | 0 | 0 | 0 | 0 | 0 | 5 | 9 | 4 |
+| during | first | extra | 2 | 0 | 0 | 0 | 0 | 0 | 5 | 9 | 0 |
+
+Differences in percentage points favor the left file when positive. Each 95% interval resamples the 16 whole lots 2,000 times. A sample with no differences cannot establish population equivalence.
+
+| Left | Mode | Right | Mode | Access | Test | Gained | Lost | Difference | Lower | Upper |
+|---|---|---|---|---|---|---:|---:|---:|---:|---:|
+| during | first | during | deliberating | search | both | 0 | 0 | +0.0 | +0.0 | +0.0 |
+| during | first | during | deliberating | search | withdrawn | 0 | 0 | +0.0 | +0.0 | +0.0 |
+| during | first | during | deliberating | search | all | 0 | 0 | +0.0 | +0.0 | +0.0 |
+| during | first | during | deliberating | sheet | both | 0 | 0 | +0.0 | +0.0 | +0.0 |
+| during | first | during | deliberating | sheet | withdrawn | 0 | 0 | +0.0 | +0.0 | +0.0 |
+| during | first | during | deliberating | sheet | all | 0 | 0 | +0.0 | +0.0 | +0.0 |
+| during | first | during | deliberating | read | both | 4 | 0 | +25.0 | +6.2 | +50.0 |
+| during | first | during | deliberating | read | withdrawn | 12 | 0 | +75.0 | +50.0 | +93.8 |
+| during | first | during | deliberating | read | all | 2 | 0 | +12.5 | +0.0 | +31.2 |
+
+Tokens count the work attributable to all 192 cases, including identical shared requests. Elapsed generation seconds reflect reuse of identical prompts, exclude MCP lookups and cannot be compared with a separate deployment on the First branch. Memory reports the student server buffers.
+
+| File | Mode | Charged tokens | Generation seconds | MiB |
+|---|---|---:|---:|---:|
+| teacher | direct | 4373 | 72.65 | – |
+| teacher | deliberating | 125866 | 921.15 | – |
+| during | direct | 4360 | 15.58 | 3,691.20 |
+| during | deliberating | 149233 | 157.49 | 3,691.20 |
+| during | first | 176600 | shared | 3,691.20 |
+
 ### Did learning paired changes preserve decisions inside Path?
 
 The [paired training protocol](ACTIVATIONS.md#can-the-smaller-file-learn-which-internal-change-goes-with-a-new-answer) leaves Path's 2,785,542,144 parameters, 1,621,321,088 deployment bytes and 1,249,632 adapter bytes unchanged. High targets layers 5, 10, 18, 20. Low targets 3, 12, 13, 23. Reverse flips the High target. Answers uses only the shared action and reasoning losses. All four started from the same compressed file and passed reload and rollback tests.
@@ -31944,6 +32057,56 @@ The paired files are retrospective controls. The [arithmetic prediction](ACTIVAT
 | paired-low | Products | 11 | 1 | 0 | 0 | 0 | 21 |
 | paired-low | All searches | 133 | 10 | 5 | 0 | 4 | 57 |
 | paired-low | All readings | 43 | 0 | 0 | 0 | 0 | 5 |
+
+### When the evidence is right, does the verdict change?
+
+These are independent decisions on the same two catalogs. Long allows 768 tokens per reply. Short and all students have 24. Solved counts individual successes. Wrong counts incorrect verdicts with the required evidence available, including those with citation or route mistakes. False YES and False NO require correct citations and exactly the required calls. The [activation study](ACTIVATIONS.md#does-the-model-distinguish-opposite-questions-behind-a-repeated-verdict) follows this retrospective analysis.
+
+Supported requires that both sides of an opposite-question pair have the exact required calls and correct cited values. Right means two correct decisions. YES and NO mean a repeated verdict. Reversed means two wrong decisions. There are 96 search pairs and 24 reading pairs, with multiple conditions per topic.
+
+| File | Test | Solved | Wrong | False YES | False NO | Supported | Right | YES | NO | Reversed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B long | All searches | 188 | 0 | 0 | 0 | 93 | 93 | 0 | 0 | 0 |
+| 120B short | All searches | 47 | 22 | 0 | 16 | 28 | 14 | 0 | 14 | 0 |
+| during | All searches | 105 | 31 | 6 | 18 | 58 | 39 | 4 | 14 | 1 |
+| half-high | All searches | 62 | 30 | 5 | 17 | 33 | 15 | 5 | 13 | 0 |
+| slope-path | All searches | 7 | 4 | 0 | 1 | 3 | 3 | 0 | 0 | 0 |
+| paired-high | All searches | 128 | 31 | 24 | 4 | 74 | 49 | 22 | 3 | 0 |
+| paired-answers | All searches | 129 | 30 | 20 | 7 | 77 | 51 | 20 | 6 | 0 |
+| paired-reverse | All searches | 44 | 62 | 40 | 1 | 40 | 1 | 38 | 1 | 0 |
+| paired-low | All searches | 133 | 26 | 24 | 1 | 76 | 52 | 23 | 0 | 1 |
+| span-input | All searches | 57 | 26 | 8 | 12 | 31 | 17 | 6 | 8 | 0 |
+| span-output | All searches | 74 | 54 | 32 | 10 | 54 | 13 | 31 | 10 | 0 |
+| span-both | All searches | 9 | 5 | 1 | 2 | 6 | 4 | 0 | 1 | 1 |
+| span-flip | All searches | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 120B long | All readings | 48 | 0 | 0 | 0 | 24 | 24 | 0 | 0 | 0 |
+| 120B short | All readings | 33 | 13 | 0 | 13 | 22 | 11 | 0 | 11 | 0 |
+| during | All readings | 37 | 9 | 5 | 3 | 22 | 14 | 5 | 3 | 0 |
+| half-high | All readings | 38 | 10 | 4 | 5 | 23 | 15 | 3 | 5 | 0 |
+| slope-path | All readings | 26 | 18 | 9 | 8 | 20 | 3 | 9 | 8 | 0 |
+| paired-high | All readings | 43 | 4 | 3 | 0 | 23 | 20 | 3 | 0 | 0 |
+| paired-answers | All readings | 44 | 4 | 4 | 0 | 24 | 20 | 4 | 0 | 0 |
+| paired-reverse | All readings | 12 | 24 | 12 | 0 | 12 | 0 | 12 | 0 | 0 |
+| paired-low | All readings | 43 | 4 | 3 | 0 | 23 | 20 | 3 | 0 | 0 |
+| span-input | All readings | 38 | 10 | 9 | 0 | 23 | 14 | 9 | 0 | 0 |
+| span-output | All readings | 27 | 11 | 7 | 0 | 14 | 7 | 7 | 0 | 0 |
+| span-both | All readings | 27 | 17 | 9 | 7 | 20 | 4 | 9 | 7 | 0 |
+| span-flip | All readings | 29 | 15 | 0 | 15 | 20 | 7 | 0 | 13 | 0 |
+
+The first table compares different subsets. Below, keep exactly the pairs supported by all five files in the table. This isolates verdicts on overlapping successes in routing and citation. It does not estimate performance on all questions.
+
+| File | Test | Supported | Right | YES | NO | Reversed |
+|---|---|---:|---:|---:|---:|---:|
+| 120B long | All searches | 42 | 42 | 0 | 0 | 0 |
+| during | All searches | 42 | 25 | 4 | 12 | 1 |
+| paired-high | All searches | 42 | 31 | 8 | 3 | 0 |
+| paired-answers | All searches | 42 | 30 | 8 | 4 | 0 |
+| paired-low | All searches | 42 | 31 | 11 | 0 | 0 |
+| 120B long | All readings | 22 | 22 | 0 | 0 | 0 |
+| during | All readings | 22 | 14 | 5 | 3 | 0 |
+| paired-high | All readings | 22 | 19 | 3 | 0 | 0 |
+| paired-answers | All readings | 22 | 19 | 3 | 0 | 0 |
+| paired-low | All readings | 22 | 19 | 3 | 0 | 0 |
 
 ### Which width combinations did the individual interventions predict?
 

@@ -1,6 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
+On a new sensor test, the wider student found both documents on 64 of 64 short searches. It completed just 15 correctly and missed every correction pair. With the records supplied and time reserved to finish its reply it solved 45 of 64. The teacher solved 57 of 64 in each setting.
+
 [Saving room for a tool call](INQUIRY.md#what-did-reserving-time-for-a-tool-call-change) raised the wider student's completed searches from 52 to 120 of 192 at the same limit per action. It kept 118 of the teacher's 188 successful searches. Asking for an immediate decision still won more pairs requiring opposite decisions on the same evidence.
+
+[Even with correct citations](INQUIRY.md#did-the-refits-make-better-decisions-on-the-same-evidence), the wider student got both decisions right on 25 of 42 shared search pairs. Two smaller refits got 31. The deliberating teacher got all 42. The smaller files still tended to say YES when reversing the question should have changed the answer.
 
 [Retraining the 1.62 GB student's adapter](INQUIRY.md#did-training-on-internal-changes-help-beyond-learning-the-same-answers) raised completed searches from 7 to 129 of 192 using verified answers alone. The activation targets chosen in advance scored 128. The best of four fits scored 133. Adding an irrelevant measurement dropped its correct archive requests from 22 of 24 to zero. It solved 11 of 32 multiplication pairs. The teacher solved all 32.
 
@@ -8726,6 +8730,40 @@ Switching the last token's contribution from the input restriction back to High 
 | Flip, new inputs reversed | 0 | 0 | 0 | 0 | 29 | 8 |
 
 Relative to High, the input restriction lost 68 database searches and gained four. The output restriction lost 38 and gained three. The latter also lost 19 of 21 archive searches and 16 readings without gaining any. This is evidence that the two parts contribute differently in this adapter. Flip also damaged reading and multiplication, so the new input directions have no demonstrated exclusive role in search. All four edits leave deployment size unchanged. The next check is whether these effects repeat on different records and under deliberation.
+
+### Could the wider student use a corrected sensor test?
+
+**The 3.25B student can find the two documents. It still struggles to act on a one-digit change.** Sixteen fictional lots each have four versions of a test bulletin. Two versions differ by one digit that changes which sensor to buy. One withdraws the result. The last adds a newer test at the wrong temperature. A successful search requires the right choice, both sources and the two errors or missing markers, using the minimum calls.
+
+| Model and reply policy | Search /64 | Both sides /16 | Sheet supplied /64 | Both records supplied /64 | Both sides with records /16 |
+|---|---:|---:|---:|---:|---:|
+| 120B, 24 tokens | 8 | 0 | 30 | 26 | 0 |
+| 120B, up to 768 | 57 | 16 | 31 | 57 | 14 |
+| 3.25B, 24 tokens | 15 | 0 | 2 | 3 | 0 |
+| 3.25B, up to 768 | 0 | 0 | 0 | 5 | 0 |
+| 3.25B, reserve on first reply | 0 | 0 | 0 | 45 | 4 |
+
+In the 64 short searches the student made both correct calls every time. It returned the required five fields 21 times. Of those, 15 were correct. Under deliberation it ran out of tokens before even requesting the first record in 40 searches. Reserving space to finish its first reply raised correct openings from 20 to 40. All 40 then timed out on the second request.
+
+With both documents supplied, the first reply is usually the verdict. Reserving the end of that reply raised successes from five to 45, retaining 41 of the teacher's 57. Only four correction pairs survived out of 14 the teacher solved. These are [16 correlated families](reports/cognition.md#can-a-smaller-model-find-and-use-a-corrected-test-result) evaluated through local tools. Twelve correct abstentions on withdrawals cannot establish sensitivity to corrections.
+
+The teacher's seven long-search errors were all unsupported decisions after withdrawal. Giving it the price sheet reduced unsupported decisions to one and raised grounded answers from 57 to 62. It unnecessarily fetched the sheet again on eight of 16 lots, costing 31 otherwise correct answers under the shortest-route rule. Supplying the sheet also changes the call history, so we cannot attribute this change to a single cause.
+
+### Did the refits make better decisions on the same evidence?
+
+**The two strongest refits in this comparison got six more pairs right than the wider student.** The test asks opposite questions about the same evidence. We kept the 42 of 96 search pairs on which all five models made exactly the required calls and cited the correct values both times. This selection favors the cases the models already handle well. It isolates the verdict on those cases and cannot measure general search success.
+
+| File | Tokens per reply | Both right /42 | YES twice | NO twice | Both wrong |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 768 | 42 | 0 | 0 | 0 |
+| Wider student | 24 | 25 | 4 | 12 | 1 |
+| High | 24 | 31 | 8 | 3 | 0 |
+| Answers | 24 | 30 | 8 | 4 | 0 |
+| Low | 24 | 31 | 11 | 0 | 0 |
+
+Across [all 192 searches](reports/cognition.md#when-the-evidence-is-right-does-the-verdict-change), Low got 133 right. Of the 26 wrong decisions with the evidence available, 25 also had the right calls and citations. In 24 of those 25, Low said YES when it should have said NO. Among Low's 76 pairs with correct calls and citations on both sides, it got both answers right on 52, said YES twice on 23 and reversed both once.
+
+The [final layer experiment](ACTIVATIONS.md#does-the-model-distinguish-opposite-questions-behind-a-repeated-verdict) asks whether the score already moves the right way when the question changes. If both answers sit on one side of the decision boundary, a small weight change might recover the distinction. If the ordering is backwards, shifting both scores equally cannot fix it.
 
 ### Which losses did the short teacher miss?
 

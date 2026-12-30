@@ -748,6 +748,7 @@ def intact():
     import rule_stride_report
     import rule_switch_gap
     import rule_tool_center_report
+    import rule_verdict_audit
     import rule_width_mix_report
     import rule_width_repeat
 
@@ -847,6 +848,7 @@ def intact():
         + behavior(trial.spaces, trial.spaces.reset)
         + rule_card_contrast_report.deployment(trial.spaces)
         + rule_math_guard_report.retention()
+        + rule_verdict_audit.report()
         + rule_math_guard_report.report()
         + behavior(trial.math_guard, trial.math_guard.reset)
         + rule_card_contrast_report.deployment(trial.math_guard)

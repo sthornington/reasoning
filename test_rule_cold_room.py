@@ -77,6 +77,21 @@ class Cold(TestCase):
         self.assertEqual(sizes, [96, 80, 64])
         return data
 
+    def test_shared_opening_and_matched_changes(self):
+        data = self.ideal_run()
+        scores = c.score(self.book, data, 24)
+        first, second = list(self.book)[:2]
+        scores[d.Case(first, "withdrawn", "search")].update(
+            grounded=False, unsupported=True
+        )
+        scores[d.Case(second, "withdrawn", "sheet")]["grounded"] = False
+        for case, item in zip(d.cases(self.book), data["rows"], strict=True):
+            if case.lot == first and case.access == "sheet":
+                item["actions"].insert(0, ["FACT", first, 3])
+        changes = report.transitions(scores, self.book, data)
+        self.assertIn(("withdrawn", 1, 1, 15, 15, 1, 1, 1, 0, 0), changes)
+        self.assertIn(("pass", 1, 1, 16, 16, 0, 0, 0, 0, 0), changes)
+
     def test_oracle_scores_and_replay(self):
         data = self.ideal_run()
         scores = c.score(self.book, data, 24)

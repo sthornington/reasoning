@@ -43,6 +43,37 @@ def paired(left, right, keys):
     ]
 
 
+def transitions(records, book, run):
+    """Compare the same lot and evidence state with one record supplied."""
+    openings = {}
+    for case, item in zip(d.cases(book), run["rows"], strict=True):
+        if case.access == "sheet":
+            opening = tuple(item["actions"][0][:2])
+            if openings.setdefault(case.lot, opening) != opening:
+                raise ValueError("Sheet opening changed before bulletin")
+    repeats = {lot for lot, action in openings.items() if action == ("FACT", lot)}
+    result = []
+    for state in d.STATES:
+
+        def have(access, field, state=state):
+            return {lot for lot in book if records[d.Case(lot, state, access)][field]}
+
+        old, new = [have(k, "grounded") for k in d.ACCESS[:2]]
+        result.append(
+            (
+                state,
+                len(repeats),
+                len(repeats & new),
+                len(old),
+                len(new),
+                len(new - old),
+                len(old - new),
+                *(len(have(k, "unsupported")) for k in d.ACCESS),
+            )
+        )
+    return result
+
+
 def report():
     if not c.marker(c.TEACHER).exists():
         return []
@@ -51,6 +82,7 @@ def report():
     totals = []
     families = []
     actions = []
+    changes = []
     costs = []
     tests = []
     for name in c.ROLES:
@@ -113,6 +145,7 @@ def report():
                     )
                 )
             run = doc["runs"][mode]
+            changes.extend(row(name, mode, *r) for r in transitions(records, book, run))
             seconds = "shared" if mode == "first" else f"{run['seconds']:.2f}"
             costs.append(
                 row(
@@ -174,6 +207,12 @@ def report():
         "| File | Mode | Access | Opening | Evidence | Format | Choice | Grounded | Unsupported | Cutoff |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
         *actions,
+        "",
+        "Each row compares the same 16 lots with the same underlying documents. Repeat counts Sheet openings that asked for the supplied price sheet again. The four states share that opening, so count it once per lot. Recovered counts repeats that still ended with the correct grounded answer. Search and Sheet allow extra calls here. Gains and losses track grounded answers when prices are supplied. The last three columns count unsupported decisions in Search, Sheet and Read respectively. The prompt, call history and available lookup budget can all affect decisions.",
+        "",
+        "| File | Mode | State | Repeat | Recovered | Search | Sheet | Gained | Lost | Unsupported Search | Unsupported Sheet | Unsupported Read |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *changes,
         "",
         *(
             [
