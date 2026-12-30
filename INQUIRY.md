@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-Changing four input rows at layer 13 recovered five of six targeted searches on the wider model. It kept all 120 searches the starting edit and deliberating teacher both solved. One compact model gained three searches and the other broke even. The edit saved no bytes.
+Changing four input rows at layer 13 recovered five of six targeted searches on the wider model. The same file improved from 50 to 52 unaided pairs and from 124 to 129 searches. It fell from 14 to 13 evidence pairs and from 13 to 11 games. Logic stayed at zero. The edit saved no bytes.
 
 One fixed 3.25B student now solves 50 of 96 unaided pairs and 124 of 192 searches. Before the edit, enabling its search adapter took reasoning from 55 pairs down to seven while raising searches from 27 to 136. The edit recovered much of the reasoning on both draws and kept most search successes. The 120B teacher still solved 34 unaided pairs the student missed. Restoring one layer recovered six searches but reduced reasoning to 47 pairs and games from 13 wins to eight.
 
@@ -10505,6 +10505,26 @@ Four of the five gains on the wider model corrected an unnecessary lookup after 
 Two controls on the wider model each completed 127 searches and 52 opposite pairs. One omitted games from training and the other simply scaled down the full change. The tools-only fit tied the selective edit at 129 searches, including four of the six targeted recoveries and one different teacher success. It solved 52 opposite pairs. A one-pair lead on reused questions gives little evidence that the protected fit is better at search.
 
 In a separate [compact adapter comparison](reports/cognition.md#which-reasoning-skills-survived-the-rank-four-edit), Conditional with the earlier Live correction solved zero of 96 unaided pairs, one of 16 evidence pairs and zero of 24 games. It had completed 33 searches. That model uses a different correction from the four-row edit.
+
+### What did the selective edit preserve?
+
+The [same four rows stayed active](reports/cognition.md#did-the-selective-edits-preserve-reasoning-and-play) for unaided reasoning, supplied evidence and games. The selective edit beat the full layer exchange on unaided reasoning and games, while retaining five of the six targeted search successes. Relative to Dual, the starting file, it still lost three teacher successes in unaided reasoning, one in supplied evidence and three in games. The original prediction required zero losses.
+
+| Test | Dual | Full exchange | Selective | Teacher | Teacher wins kept | Gained vs Dual | Lost vs Dual |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Unaided pairs /96 | 50 | 47 | 52 | 80 | 48 | 5 | 3 |
+| Evidence pairs /16 | 14 | 13 | 13 | 16 | 13 | 0 | 1 |
+| Games /24 | 13 | 8 | 11 | 24 | 11 | 1 | 3 |
+| Searches /192 | 124 | 130 | 129 | 188 | 125 | 5 | 0 |
+| Opposite search pairs /96 | 51 | 53 | 53 | 93 | 51 | 2 | 0 |
+
+The last three columns count only cases the deliberating teacher solved. Search pairs overlap with searches. All models had up to 768 tokens per turn on the first three tests. The student had 24 tokens per search action and the teacher up to 768.
+
+**The gain did not repeat on both draws.** The first rose from 24 to 27 pairs and the second fell from 26 to 25. The selective edit gained four of the teacher's ordering successes and one rule induction success. It lost one each in ordering, rule induction and riddles. The student still missed 32 of 80 teacher successes, including all 16 logic pairs. Four successes outside the teacher's set bring its total to 52.
+
+The edit preserved five of the six teacher reasoning successes and four of the six game wins lost by the full layer swap. It also lost some cases that both earlier files solved. A small average disturbance on saved inputs did not guarantee that a model generating its own moves would stay on course. These development panels cannot establish generalization to a fresh draw or another model.
+
+The base and adapter together still occupy 1,523,447,040 bytes. Reported buffers were 3,370.27 MiB. Generation took 319.02 seconds for reasoning and games and 21.68 seconds for tools. The runs can produce different numbers of tokens, so the timing difference alone cannot establish a speedup.
 
 ### Did the ordering transfer to a different year?
 

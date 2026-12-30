@@ -42263,6 +42263,88 @@ Which successes of the deliberating teacher did the selective edit retain? High 
 | local | joint | search | 3/5 | – | 0 | 0 | 135 |
 | local | joint | reading | 0/1 | – | 0 | 0 | 14 |
 
+### Did the selective edits preserve reasoning and play?
+
+All changes and loss counts compare with Dual. Joint, No-play, Tools and Scaled change only the four input rows of the layer 13 adapter. Restore reopens Original. These are reused development tasks.
+
+All files had up to 768 tokens per turn. Each unaided pair requires both answers. The two draws have 48 pairs each. Evidence and interactive games are separate.
+
+Original uses the starting adapter. Restore requires exact replay after testing all edits. Rows appear after verification. Reported buffers and total generation time cover the whole panel. Early termination changes the work done.
+
+| Layout | File | Unaided /96 | First /48 | Second /48 | Evidence /16 | Games /24 | MiB | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | bare | 55 | 27 | 28 | 13 | 11 | 3,368.86 | 332.63 |
+| parent | original | 7 | 3 | 4 | 0 | 4 | 3,370.27 | 138.64 |
+| parent | dual | 50 | 24 | 26 | 14 | 13 | 3,370.27 | 351.70 |
+| parent | joint | 52 | 27 | 25 | 13 | 11 | 3,370.27 | 319.02 |
+
+Kept and Missed partition the teacher's successes. Extra counts successes beyond them. Gained and Lost compare teacher successes with those retained by Dual. Lost from bare uses the unadapted file as the reference instead. Counts overlap across tasks and budgets.
+
+| Layout | File | Budget | Test | Solved | Teacher | Kept | Missed | Extra | Gained | Lost | Lost from bare |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | bare | 768 | balance | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | bare | 768 | order | 14 | 15 | 13 | 2 | 1 | 3 | 0 | 0 |
+| parent | bare | 768 | grid | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | bare | 768 | evidence | 13 | 16 | 13 | 3 | 0 | 2 | 3 | 0 |
+| parent | bare | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| parent | bare | 768 | riddle | 4 | 13 | 3 | 10 | 1 | 3 | 3 | 0 |
+| parent | bare | 768 | rule | 5 | 4 | 3 | 1 | 2 | 2 | 0 | 0 |
+| parent | bare | 768 | unaided | 55 | 80 | 51 | 29 | 4 | 8 | 3 | 0 |
+| parent | bare | 768 | games | 11 | 24 | 11 | 13 | 0 | 2 | 4 | 0 |
+| parent | bare | 768 | draw 1 | 27 | 40 | 25 | 15 | 2 | 5 | 2 | 0 |
+| parent | bare | 768 | draw 2 | 28 | 40 | 26 | 14 | 2 | 3 | 1 | 0 |
+| parent | original | 768 | balance | 0 | 16 | 0 | 16 | 0 | 0 | 16 | 16 |
+| parent | original | 768 | order | 1 | 15 | 1 | 14 | 0 | 0 | 9 | 12 |
+| parent | original | 768 | grid | 2 | 16 | 2 | 14 | 0 | 0 | 14 | 14 |
+| parent | original | 768 | evidence | 0 | 16 | 0 | 16 | 0 | 0 | 14 | 13 |
+| parent | original | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| parent | original | 768 | riddle | 0 | 13 | 0 | 13 | 0 | 0 | 3 | 3 |
+| parent | original | 768 | rule | 4 | 4 | 2 | 2 | 2 | 1 | 0 | 1 |
+| parent | original | 768 | unaided | 7 | 80 | 5 | 75 | 2 | 1 | 42 | 46 |
+| parent | original | 768 | games | 4 | 24 | 4 | 20 | 0 | 0 | 9 | 8 |
+| parent | original | 768 | draw 1 | 3 | 40 | 2 | 38 | 1 | 1 | 21 | 23 |
+| parent | original | 768 | draw 2 | 4 | 40 | 3 | 37 | 1 | 0 | 21 | 23 |
+| parent | dual | 768 | balance | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | dual | 768 | order | 11 | 15 | 10 | 5 | 1 | 0 | 0 | 3 |
+| parent | dual | 768 | grid | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | dual | 768 | evidence | 14 | 16 | 14 | 2 | 0 | 0 | 0 | 2 |
+| parent | dual | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| parent | dual | 768 | riddle | 4 | 13 | 3 | 10 | 1 | 0 | 0 | 3 |
+| parent | dual | 768 | rule | 3 | 4 | 1 | 3 | 2 | 0 | 0 | 2 |
+| parent | dual | 768 | unaided | 50 | 80 | 46 | 34 | 4 | 0 | 0 | 8 |
+| parent | dual | 768 | games | 13 | 24 | 13 | 11 | 0 | 0 | 0 | 2 |
+| parent | dual | 768 | draw 1 | 24 | 40 | 22 | 18 | 2 | 0 | 0 | 5 |
+| parent | dual | 768 | draw 2 | 26 | 40 | 24 | 16 | 2 | 0 | 0 | 3 |
+| parent | joint | 768 | balance | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | joint | 768 | order | 14 | 15 | 13 | 2 | 1 | 4 | 1 | 2 |
+| parent | joint | 768 | grid | 16 | 16 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | joint | 768 | evidence | 13 | 16 | 13 | 3 | 0 | 0 | 1 | 3 |
+| parent | joint | 768 | logic | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| parent | joint | 768 | riddle | 3 | 13 | 2 | 11 | 1 | 0 | 1 | 3 |
+| parent | joint | 768 | rule | 3 | 4 | 1 | 3 | 2 | 1 | 1 | 2 |
+| parent | joint | 768 | unaided | 52 | 80 | 48 | 32 | 4 | 5 | 3 | 7 |
+| parent | joint | 768 | games | 11 | 24 | 11 | 13 | 0 | 1 | 3 | 4 |
+| parent | joint | 768 | draw 1 | 27 | 40 | 25 | 15 | 2 | 5 | 2 | 3 |
+| parent | joint | 768 | draw 2 | 25 | 40 | 23 | 17 | 2 | 0 | 1 | 4 |
+
+For each test, split the deliberating teacher’s successes by which starting files solved them. Each fraction gives how many the edited file solved in that group. Both means both starting files. Neither shows successes gained beyond the two. A dash marks an empty group. The same edits stay active across tasks.
+
+| Layout | File | Test | Both | Bare only | Original adapter only | Neither |
+|---|---|---|---:|---:|---:|---:|
+| parent | joint | unaided | 4/5 | 40/46 | – | 4/29 |
+| parent | joint | draw 1 | 2/2 | 20/23 | – | 3/15 |
+| parent | joint | draw 2 | 2/3 | 20/23 | – | 1/14 |
+| parent | joint | evidence | – | 10/13 | – | 3/3 |
+| parent | joint | games | 3/3 | 4/8 | 1/1 | 3/12 |
+
+Which successes of the deliberating teacher did the selective edit retain? High only and Dual only show the fraction retained among cases solved by one of those two files alone. A dash means no such cases. Lost counts every teacher success lost relative to Dual. New counts teacher successes that neither earlier file solved. Missed counts all remaining teacher successes.
+
+| Layout | File | Test | High only | Dual only | Lost | New | Missed |
+|---|---|---|---:|---:|---:|---:|---:|
+| parent | joint | unaided | 3/4 | 5/6 | 3 | 2 | 32 |
+| parent | joint | evidence | 0/1 | 2/2 | 1 | 0 | 3 |
+| parent | joint | games | 0/1 | 4/6 | 3 | 1 | 13 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.
