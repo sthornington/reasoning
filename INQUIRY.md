@@ -1,8 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-On two fresh draws the 1.52 GB student with corrected weights kept 51 of the teacher’s 80 unaided wins. Uniform compression and its 1.86 GB parent each preserved 47 of the teacher’s wins. The correction beat two controls on each draw, but lost ground on evidence and games. In a new test, a 98,624-byte edit improved how the 1.38 GB student ranked related answers. It still chose incorrectly on 91 of 192 fresh questions, two more errors than before. The change also reinforced its tendency to give the same answer regardless of the evidence.
+On two fresh draws the 1.52 GB student with corrected weights kept 51 of the teacher’s 80 unaided wins. Uniform compression and its 1.86 GB parent each preserved 47 of the teacher’s wins. The correction beat two controls on each draw, but lost ground on evidence and games. A 98,624-byte edit improved how the 1.38 GB student ranked related answers. Adding a second edit to repair its tendency to give the same answer gained three decisions on one new wording and none on another. The layer 20 edit tied the shuffled control on searches.
 
-[A second teacher attempt](INQUIRY.md#what-did-a-second-teacher-attempt-recover) · [Two changing clues](INQUIRY.md#can-a-layer-recover-the-effect-of-combining-two-clues) · [Sentence order](INQUIRY.md#can-sentence-order-alone-break-an-edited-model) · [Combining the two edits](INQUIRY.md#did-the-two-weight-edits-work-together) · [Unaided answers](INQUIRY.md#how-much-did-the-answer-format-matter) · [What survived in the smaller student?](INQUIRY.md#what-survived-in-the-smaller-student) · [Do names change the result?](INQUIRY.md#can-the-same-puzzle-change-when-we-rename-the-options) · [What happens when we repair the count?](INQUIRY.md#what-happens-when-we-repair-the-count) · [What did the student learn from final answers?](INQUIRY.md#what-did-the-student-learn-from-final-answers) · [How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
+[A second teacher attempt](INQUIRY.md#what-did-a-second-teacher-attempt-recover) · [Two changing clues](INQUIRY.md#can-a-layer-recover-the-effect-of-combining-two-clues) · [Sentence order](INQUIRY.md#can-sentence-order-alone-break-an-edited-model) · [Second edit](INQUIRY.md#did-the-second-edit-make-the-ranking-useful) · [Combining the two edits](INQUIRY.md#did-the-two-weight-edits-work-together) · [Unaided answers](INQUIRY.md#how-much-did-the-answer-format-matter) · [What survived in the smaller student?](INQUIRY.md#what-survived-in-the-smaller-student) · [Do names change the result?](INQUIRY.md#can-the-same-puzzle-change-when-we-rename-the-options) · [What happens when we repair the count?](INQUIRY.md#what-happens-when-we-repair-the-count) · [What did the student learn from final answers?](INQUIRY.md#what-did-the-student-learn-from-final-answers) · [How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
 
 The 120B teacher completed one of 64 searches with a short reply allowance. With deliberation it completed all 64 and all 64 readings. On the same simulated tasks the compressed student completed 49 searches and 58 readings with short replies. The eight layers selected for verdict accuracy improved readings to 61 but reduced searches to 47.
 
@@ -9587,7 +9587,27 @@ The [paired comparison](reports/cognition.md#why-did-the-donor-fail-to-request-a
 
 The wider donor was itself sensitive to how we described the task. Across 256 comparisons, changing the archive sentences to the report sentences gained 13 correct decisions and lost 120. Stating the available evidence first cost 47 answers and gained none. Each change hurt all 16 name pairs in aggregate. These are repeated observations on related cases. No tools were called.
 
-The [next weight experiment](ACTIVATIONS.md#can-a-single-question-reveal-the-models-shared-preference) tests whether a single question supplies enough information to correct the model's preference for one answer. We will compare the two corrections together and separately on two new wordings.
+### Did the second edit make the ranking useful?
+
+**The second edit fixed the shared preference on the training questions. Most of the preference remained when the wording changed.** The 1.38 GB student learned from its own scores on 32 balanced sets of four. At evaluation it received only a single question. We compared [five versions](reports/cognition.md#can-the-model-correct-a-common-preference-on-its-own) on two new styles, each with 128 questions in 32 sets. Ordered means the model scored the two true statements above the two false ones. Complete requires four correct decisions.
+
+| Weights | First correct | First ordered | First complete | Second correct | Second ordered | Second complete |
+|---|---:|---:|---:|---:|---:|---:|
+| Compact | 80 | 19 | 2 | 76 | 13 | 3 |
+| Layer 20 interaction | 82 | 24 | 5 | 75 | 19 | 3 |
+| Final layer preference | 74 | 19 | 1 | 78 | 13 | 3 |
+| Both | 83 | 24 | 5 | 76 | 18 | 3 |
+| Interaction with shuffled preferences | 80 | 24 | 4 | 74 | 22 | 4 |
+
+Compared with the original compact file, both edits together gained 18 and lost 15 answers on the first wording. On the second they gained four and lost four. They failed the [predeclared test](ACTIVATIONS.md#can-a-single-question-reveal-the-models-shared-preference) because the preference correction alone answered two more correctly on the second wording. The combined adapter took 111,072 bytes. Removing it and the controls restored every original score.
+
+On the calibration sets the final correction reduced the average size of the shared preference from 1.501 to 0.077. On the second wording the same values were 2.371 and 2.312. The edited student ordered all eight lookup groups correctly in both new styles and completed none of them. The transfer from the wider student still left a gap between distinguishing related cases and answering independently.
+
+**The layer 20 correction alone did not show a reliable search advantage.** With its earlier tool adapter and 24 tokens per reply, the compact student completed 38 of 192 searches on two offline catalogs when we added empty columns to match the new file layout. The layer 20 edit gained six searches and lost four. The shuffled control tied its 40 searches and the reversed edit completed 41. The edited file kept 39 of the deliberating teacher’s 188 successful searches and one of its 48 readings. The teacher had a larger reply allowance.
+
+[Restoring the original tool adapter](reports/cognition.md#did-the-interaction-edit-preserve-independent-searches) reproduced every action and its original 37 searches. Even adding empty columns changed eight first requests. This is why we compare the edit with controls in the same layout. These search results cover the layer 20 edit without the final preference correction.
+
+The next [intervention on the 120B teacher](ACTIVATIONS.md#which-parts-of-the-120b-teacher-carry-the-joint-decision) measures what happens when the joint response to the clues is removed at four depths. It uses immediate choices. The separate free answer test allows time for deliberation.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

@@ -474,6 +474,7 @@ def sequence_jobs():
                             import dense_select
                             import dense_signal
                             import dense_stage
+                            import dense_super
                             import dense_trial
                             import dense_verdict
                             import dense_whole
@@ -536,6 +537,7 @@ def sequence_jobs():
                             yield from dense_option_replay.jobs()
                             yield from dense_preference.jobs()
                             yield from dense_cross_tools.jobs()
+                            yield dense_super.job()
                             yield from whole_jobs[1:4]
                             yield from whole_jobs[6:]
                             yield from dense_cross_direct.jobs()

@@ -36106,6 +36106,120 @@ Switch one factor and leave the other two unchanged. Gains and losses are paired
 | reopen | Need to Have | 0 | 1 | 0 | 1 | 15 |
 | reopen | Lookup to Search | 0 | 1 | 0 | 1 | 15 |
 
+### Can the model correct a common preference on its own?
+
+The [self-distillation experiment](ACTIVATIONS.md#can-a-single-question-reveal-the-models-shared-preference) learns from groups of four balanced questions. At evaluation each case is answered alone. Compact is the unedited 1.38 GB student. Transfer uses only the earlier layer 20 edit. Solo learns the compact model's average preference. Both learns the preference after adding the interaction edit. Shuffle reassigns these targets across groups. Reopen removes all edits. Times include loading the file and running 512 immediate decisions. Parameters and bytes here are additions to the compact base.
+
+| File | Added parameters | Added bytes | Seconds |
+|---|---:|---:|---:|
+| compact | 0 | 0 | 8.07 |
+| transfer | 49152 | 98624 | 8.26 |
+| solo | 6144 | 12608 | 8.26 |
+| both | 55296 | 111072 | 8.29 |
+| shuffle | 55296 | 111072 | 8.26 |
+| reopen | 0 | 0 | 8.19 |
+
+Each panel has 128 decisions, with 32 per domain. Calibration was used for fitting. Familiar uses different cases in the same styles. First and Second are separate new wordings. Gains and losses compare with the original compact model. Ordered means both true cases score higher than both false ones. Groups requires all four decisions correct. Offset averages the absolute value of each group's mean YES minus NO score. It is measured after inference.
+
+| Calibration | Domain | Right | Gained | Lost | Ordered | Groups | Gained groups | Lost groups | Offset |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 70 | 0 | 0 | 5 | 2 | 0 | 0 | 1.046 |
+| transfer | all | 82 | 15 | 3 | 10 | 8 | 6 | 0 | 1.501 |
+| solo | all | 68 | 14 | 16 | 5 | 4 | 2 | 0 | 0.046 |
+| both | all | 74 | 19 | 15 | 10 | 8 | 6 | 0 | 0.077 |
+| shuffle | all | 81 | 17 | 6 | 10 | 7 | 5 | 0 | 1.972 |
+| reopen | all | 70 | 0 | 0 | 5 | 2 | 0 | 0 | 1.046 |
+
+| Familiar | Domain | Right | Gained | Lost | Ordered | Groups | Gained groups | Lost groups | Offset |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 72 | 0 | 0 | 5 | 4 | 0 | 0 | 1.059 |
+| transfer | all | 82 | 12 | 2 | 8 | 8 | 4 | 0 | 1.619 |
+| solo | all | 64 | 15 | 23 | 5 | 4 | 0 | 0 | 0.383 |
+| both | all | 79 | 21 | 14 | 8 | 8 | 4 | 0 | 0.478 |
+| shuffle | all | 79 | 11 | 4 | 8 | 6 | 2 | 0 | 1.780 |
+| reopen | all | 72 | 0 | 0 | 5 | 4 | 0 | 0 | 1.059 |
+
+| First | Domain | Right | Gained | Lost | Ordered | Groups | Gained groups | Lost groups | Offset |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 80 | 0 | 0 | 19 | 2 | 0 | 0 | 1.782 |
+| compact | balance | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0.473 |
+| compact | logic | 24 | 0 | 0 | 6 | 2 | 0 | 0 | 0.993 |
+| compact | evidence | 23 | 0 | 0 | 5 | 0 | 0 | 0 | 1.963 |
+| compact | lookup | 16 | 0 | 0 | 8 | 0 | 0 | 0 | 3.698 |
+| transfer | all | 82 | 18 | 16 | 24 | 5 | 3 | 0 | 2.695 |
+| transfer | balance | 16 | 14 | 15 | 0 | 0 | 0 | 0 | 1.911 |
+| transfer | logic | 28 | 4 | 0 | 8 | 5 | 3 | 0 | 1.024 |
+| transfer | evidence | 22 | 0 | 1 | 8 | 0 | 0 | 0 | 3.692 |
+| transfer | lookup | 16 | 0 | 0 | 8 | 0 | 0 | 0 | 4.155 |
+| solo | all | 74 | 12 | 18 | 19 | 1 | 0 | 1 | 1.596 |
+| solo | balance | 14 | 12 | 15 | 0 | 0 | 0 | 0 | 0.642 |
+| solo | logic | 21 | 0 | 3 | 6 | 1 | 0 | 1 | 1.049 |
+| solo | evidence | 23 | 0 | 0 | 5 | 0 | 0 | 0 | 1.567 |
+| solo | lookup | 16 | 0 | 0 | 8 | 0 | 0 | 0 | 3.128 |
+| both | all | 83 | 18 | 15 | 24 | 5 | 3 | 0 | 2.174 |
+| both | balance | 16 | 14 | 15 | 0 | 0 | 0 | 0 | 2.586 |
+| both | logic | 28 | 4 | 0 | 8 | 5 | 3 | 0 | 0.915 |
+| both | evidence | 23 | 0 | 0 | 8 | 0 | 0 | 0 | 1.696 |
+| both | lookup | 16 | 0 | 0 | 8 | 0 | 0 | 0 | 3.498 |
+| shuffle | all | 80 | 21 | 21 | 24 | 4 | 3 | 1 | 3.548 |
+| shuffle | balance | 16 | 14 | 15 | 0 | 0 | 0 | 0 | 3.814 |
+| shuffle | logic | 26 | 7 | 5 | 8 | 4 | 3 | 1 | 1.746 |
+| shuffle | evidence | 22 | 0 | 1 | 8 | 0 | 0 | 0 | 3.670 |
+| shuffle | lookup | 16 | 0 | 0 | 8 | 0 | 0 | 0 | 4.959 |
+| reopen | all | 80 | 0 | 0 | 19 | 2 | 0 | 0 | 1.782 |
+| reopen | balance | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0.473 |
+| reopen | logic | 24 | 0 | 0 | 6 | 2 | 0 | 0 | 0.993 |
+| reopen | evidence | 23 | 0 | 0 | 5 | 0 | 0 | 0 | 1.963 |
+| reopen | lookup | 16 | 0 | 0 | 8 | 0 | 0 | 0 | 3.698 |
+
+| Second | Domain | Right | Gained | Lost | Ordered | Groups | Gained groups | Lost groups | Offset |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| compact | all | 76 | 0 | 0 | 13 | 3 | 0 | 0 | 1.239 |
+| compact | balance | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0.519 |
+| compact | logic | 27 | 0 | 0 | 7 | 3 | 0 | 0 | 0.866 |
+| compact | evidence | 17 | 0 | 0 | 2 | 0 | 0 | 0 | 1.766 |
+| compact | lookup | 16 | 0 | 0 | 4 | 0 | 0 | 0 | 1.805 |
+| transfer | all | 75 | 2 | 3 | 19 | 3 | 1 | 1 | 2.371 |
+| transfer | balance | 16 | 1 | 1 | 0 | 0 | 0 | 0 | 1.054 |
+| transfer | logic | 27 | 1 | 1 | 7 | 3 | 1 | 1 | 2.451 |
+| transfer | evidence | 16 | 0 | 1 | 4 | 0 | 0 | 0 | 2.553 |
+| transfer | lookup | 16 | 0 | 0 | 8 | 0 | 0 | 0 | 3.425 |
+| solo | all | 78 | 4 | 2 | 13 | 3 | 0 | 0 | 1.199 |
+| solo | balance | 16 | 1 | 1 | 0 | 0 | 0 | 0 | 1.421 |
+| solo | logic | 27 | 0 | 0 | 7 | 3 | 0 | 0 | 0.681 |
+| solo | evidence | 17 | 0 | 0 | 3 | 0 | 0 | 0 | 1.877 |
+| solo | lookup | 18 | 3 | 1 | 3 | 0 | 0 | 0 | 0.816 |
+| both | all | 76 | 4 | 4 | 18 | 3 | 1 | 1 | 2.312 |
+| both | balance | 16 | 1 | 1 | 0 | 0 | 0 | 0 | 2.635 |
+| both | logic | 26 | 1 | 2 | 7 | 3 | 1 | 1 | 2.203 |
+| both | evidence | 16 | 0 | 1 | 3 | 0 | 0 | 0 | 2.674 |
+| both | lookup | 18 | 2 | 0 | 8 | 0 | 0 | 0 | 1.735 |
+| shuffle | all | 74 | 2 | 4 | 22 | 4 | 1 | 0 | 3.491 |
+| shuffle | balance | 16 | 1 | 1 | 2 | 0 | 0 | 0 | 1.245 |
+| shuffle | logic | 26 | 1 | 2 | 7 | 4 | 1 | 0 | 2.871 |
+| shuffle | evidence | 16 | 0 | 1 | 5 | 0 | 0 | 0 | 3.284 |
+| shuffle | lookup | 16 | 0 | 0 | 8 | 0 | 0 | 0 | 6.565 |
+| reopen | all | 76 | 0 | 0 | 13 | 3 | 0 | 0 | 1.239 |
+| reopen | balance | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0.519 |
+| reopen | logic | 27 | 0 | 0 | 7 | 3 | 0 | 0 | 0.866 |
+| reopen | evidence | 17 | 0 | 0 | 2 | 0 | 0 | 0 | 1.766 |
+| reopen | lookup | 16 | 0 | 0 | 4 | 0 | 0 | 0 | 1.805 |
+
+### Did the interaction edit preserve independent searches?
+
+The compact model uses its earlier task adapter on two offline catalogs. Pad adds empty columns to give every edited file the same layout of 1,966,080 parameters in 3,934,560 bytes. The 512 histories protected in the fit constrain activations. This check measures generated actions with 24 tokens per reply. Original uses the earlier file. Reopen requires exact restoration of its action sequences.
+
+Gained and lost compare with Pad. Missed counts wins of the deliberating 120B teacher absent from the student. First changed counts differing initial actions across the 192 search questions, even when the response ultimately succeeded. The reading control supplies the records.
+
+| File | Searches /192 | Gained | Lost | Missed | Readings /48 | Gained | Lost | Missed | First changed | Seconds | Buffers MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 37 | 1 | 2 | 152 | 1 | 0 | 0 | 47 | 8 | 14.01 | 3226.91 |
+| pad | 38 | 0 | 0 | 151 | 1 | 0 | 0 | 47 | 0 | 14.12 | 3229.72 |
+| transfer | 40 | 6 | 4 | 149 | 1 | 0 | 0 | 47 | 5 | 14.31 | 3229.72 |
+| inverse | 41 | 8 | 5 | 148 | 2 | 1 | 0 | 46 | 10 | 14.11 | 3229.72 |
+| permute | 40 | 5 | 3 | 149 | 0 | 0 | 1 | 48 | 16 | 14.29 | 3229.72 |
+| reopen | 37 | 1 | 2 | 152 | 1 | 0 | 0 | 47 | 8 | 13.96 | 3226.91 |
+
 ### Did the tied rows improve independent decisions?
 
 The intact reference is the matched rerun. Direct combines two offline catalogs with 24 tokens per action. Year requires correct decisions on the same cases under two phrasings. Fresh denotes the reused reasoning panel. Locked denotes the separate draw. Each reasoning pair requires both answers. Each game requires two tests and the exact order. The last five columns track successes of the 120B teacher.

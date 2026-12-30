@@ -1,0 +1,77 @@
+import unittest
+from types import SimpleNamespace
+
+import dense_super as s
+import dense_super_tap as t
+
+
+class TeacherIntervention(unittest.TestCase):
+    def test_schedule(self):
+        req = [[7, 2, 3], [8, 3], [4, 5, 6, 1]]
+        self.assertEqual(t.positions(req, req[2] + req[0] + [0, 0]), [(2, 3), (0, 6)])
+        self.assertEqual(t.positions(req, req[1]), [(1, 1)])
+        for seq in ([7, 2], req[1] + req[1], [8, 3, 4], []):
+            with self.assertRaises(ValueError):
+                t.positions(req, seq)
+
+    def test_hook(self):
+        import numpy as np
+        import torch
+
+        class Block(torch.nn.Module):
+            def forward(self, h):
+                return h + 1, h + 2
+
+        model = SimpleNamespace(
+            layers=[Block() for _ in range(88)], embed_tokens=torch.nn.Identity()
+        )
+        requests = [[11, 12], [13, 14, 15], [16, 17], [18, 19, 20]]
+        flat = torch.tensor(requests[1] + requests[0] + requests[3] + requests[2])
+        x = torch.arange(10).float().reshape(-1, 1).expand(-1, t.D)
+
+        def collect():
+            model.embed_tokens(flat)
+            return [model.layers[i](x) for i in t.LAYERS]
+
+        record = t.Tape(model, requests, -1, b"")
+        before = collect()
+        values = np.frombuffer(record.close(), dtype="<f4").reshape(4, 4, t.D)
+        np.testing.assert_array_equal(values[:, 0, 0], [11, 7, 21, 17])
+        vals = np.random.default_rng(376).normal(size=values.shape).astype("<f4")
+        _, delta = s.patch(vals, "remove", (43, 21))
+        _, inv = s.patch(vals, "add", (43, 21))
+        _, control = s.patch(vals, "scramble", (43, 21))
+        a, b, c = [
+            np.frombuffer(u, dtype="<f4").reshape(4, -1) for u in (delta, inv, control)
+        ]
+        np.testing.assert_array_equal(a, -b)
+        np.testing.assert_allclose(np.linalg.norm(a), np.linalg.norm(c), rtol=1e-5)
+        applied = vals[:, 1] + a
+        np.testing.assert_allclose(
+            applied[0] + applied[3], applied[1] + applied[2], atol=1e-6
+        )
+        rec = t.Tape(model, requests, 43, delta)
+        during = collect()
+        self.assertEqual(rec.close(), b"")
+        replay = collect()
+        for i, (old, new) in enumerate(zip(before, replay, strict=True)):
+            torch.testing.assert_close(old, new, rtol=0, atol=0)
+            torch.testing.assert_close(old[1], during[i][1], rtol=0, atol=0)
+        changed = during[1][0] - before[1][0]
+        np.testing.assert_allclose(changed[[4, 2, 9, 7]].numpy(), a, atol=1e-6)
+        self.assertEqual(changed[[0, 1, 3, 5, 6, 8]].abs().sum().item(), 0)
+
+    def test_select(self):
+        scores = {k: [1.0, -1.0] for k in s.conditions(s.p.FIT)}
+        scores["44"] = [0.1, 0]
+        scores["88"] = [1.9, -2]
+        s.confirm(scores, s.p.FIT, 2)
+        self.assertEqual(
+            s.selection(
+                scores, [SimpleNamespace(yes=True), SimpleNamespace(yes=False)]
+            ),
+            [43, 21],
+        )
+        scores[s.REPLAY] = [-0.1, -1]
+        with self.assertRaises(ValueError):
+            s.confirm(scores, s.p.FIT, 2)
