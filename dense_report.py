@@ -44,6 +44,7 @@ import dense_retry_report as extended
 import dense_rollback as rollback
 import dense_route_audit as route_audit
 import dense_route_report as routing
+import dense_scale_report as scale_transfer
 import dense_sensitivity_report as sensitivity
 import dense_session_report as sessions
 import dense_shared_report as shared
@@ -469,4 +470,5 @@ def report():
         *isolated.report(teacher),
         *sessions.report(teacher),
         *sensitivity.report(teacher),
+        *scale_transfer.report(teacher),
     ]

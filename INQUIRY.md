@@ -10111,6 +10111,27 @@ The 120B teacher solved 80 of 96 unaided pairs, all 16 evidence pairs and all 24
 
 Of the 121 individual answers lost with the adapter active, 29 used all 741 tokens available before the controller closed the work field. Premature closure alone cannot account for every loss. The [paired comparison](reports/cognition.md#which-answers-changed-after-switching) includes changes in both directions.
 
+### What did compression alone cost?
+
+**Removing the search adapter left the Conditional cut with only four correct unaided pairs out of 96.** The [same test without any adapter](reports/cognition.md#can-the-isolated-correction-preserve-unaided-reasoning) gave the wider student 55 pairs. Both used a 768-token limit. The 120B teacher solved 80. The compact file has 2,631,564,288 parameters and occupies 1,258,392,480 bytes.
+
+The teacher and wider student both solved 51 pairs. Conditional kept three of them, one of 25 on the first draw and two of 26 on the second. On the [48 lost pairs](reports/cognition.md#which-reasoning-pairs-survive-the-physical-cut) it gave the same answer twice on ten, changed its answer with one correct on twelve and changed its answer with neither correct on 26. Every lost pair had two finished replies. It also lost all 13 shared evidence pairs and all eleven shared games. On five of those games it failed the second test and on six it failed the final order.
+
+Across 224 individual questions the compact file answered 34 correctly and used all 741 available work tokens on 196 questions. The wider file answered 155 correctly. The loss extends to questions where the model has time to work.
+
+### Can the surviving scales carry both skills?
+
+The [first scale fit](reports/cognition.md#can-two-cuts-use-the-same-scale-changes) used the wider student's predictions on the training prompts and the verified target tokens. The wider student used its search adapter for tools and puzzles. It used its original weights alone for arithmetic and ordering. The compact file has no adapter. We verified a physical export that changed 1,675,880 existing scale fields in Conditional without changing any other bytes or adding parameters.
+
+| Held-out tokens with preceding steps supplied | Bare correct | Edited correct | Positions |
+|---|---:|---:|---:|
+| Tool actions | 465 | 577 | 600 |
+| Logic and riddles | 166 | 304 | 345 |
+| Arithmetic | 167 | 182 | 192 |
+| Ordering | 51 | 54 | 64 |
+
+These are predictions with supplied context, measured during the weight intervention. The separate numerical check contains only six arithmetic pairs and two ordering pairs. The [full test](ACTIVATIONS.md#can-a-scale-edit-transfer-between-two-physical-cuts) compares autonomous deployment, transfer to different surviving weights and a control with deliberately misplaced changes. Earlier improvements with supplied steps failed to preserve independent searches.
+
 ### Can we keep both skills in one running model?
 
 **The 3.25B student recovered most of its own reasoning score when the application switched the adapter off between searches.** We kept the wider student and its search adapter loaded in [one server](reports/cognition.md#can-the-same-running-model-preserve-both-modes). The application enabled the adapter for sessions with both tools and disabled it for sessions without tools. It never inspected the question to choose a setting.
@@ -10143,7 +10164,7 @@ On a separate small check with correct earlier tokens supplied, the balanced los
 
 The [first incorrect actions](reports/cognition.md#where-did-the-rank-two-files-lose-searches) differed. Of 37 lost wider searches, 17 made an extra call after getting the required evidence and 15 opened the wrong source. On Conditional 28 of 34 losses were on the first action. On Local eight of 22 losses reached the right records and cited the right values before giving the wrong verdict.
 
-The signed sort failed the requirement to retain every previously shared teacher search. All students had 24 tokens per action. The 120B teacher had up to 768. The [independent deployment results](reports/cognition.md#can-the-signed-projection-complete-searches) track the remaining controls as they finish.
+The signed sort failed the requirement to retain every previously shared teacher search. The matched control solved 103 searches on the wider file, 26 on Local and 46 on Conditional. All students had 24 tokens per action. The 120B teacher had up to 768. The [independent deployment results](reports/cognition.md#can-the-signed-projection-complete-searches) track the remaining controls as they finish.
 
 ### How many complete searches did the compact repairs restore?
 

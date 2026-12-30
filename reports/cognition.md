@@ -38950,6 +38950,30 @@ File costs include all deployed factors. Buffers are allocations. Seconds sum ge
 | conditional | live | 2,632,137,728 | 1,259,541,760 | 3,108.50 | 16.16 |
 | conditional | shared | 2,632,173,568 | 1,259,613,440 | 3,108.57 | 19.31 |
 
+### Can the isolated correction preserve unaided reasoning?
+
+Bare has no adapter. Only uses the four additional layer 20 directions. Live uses the recalibrated search adapter. Shared combines them. Reopen reloads the bare model after Only and must match all its actions. Gained and Lost compare with Bare. Missed counts each reference’s successes absent from the file. Extra compares with the teacher.
+
+The wider reference has its search adapter disabled. Each model gets 768 tokens per turn. The 96 unaided pairs and 16 supplied evidence pairs require both answers. There are 24 interactive games.
+
+| Cut | Fit | Task | Correct | Gained | Lost | Wider | Missed wider | Teacher | Missed teacher | Extra |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| conditional | bare | unaided | 4 | 0 | 0 | 55 | 51 | 80 | 77 | 1 |
+| conditional | bare | balance | 0 | 0 | 0 | 16 | 16 | 16 | 16 | 0 |
+| conditional | bare | order | 1 | 0 | 0 | 14 | 13 | 15 | 14 | 0 |
+| conditional | bare | grid | 2 | 0 | 0 | 16 | 14 | 16 | 14 | 0 |
+| conditional | bare | logic | 0 | 0 | 0 | 0 | 0 | 16 | 16 | 0 |
+| conditional | bare | riddle | 0 | 0 | 0 | 4 | 4 | 13 | 13 | 0 |
+| conditional | bare | rule | 1 | 0 | 0 | 5 | 4 | 4 | 4 | 1 |
+| conditional | bare | evidence | 0 | 0 | 0 | 13 | 13 | 16 | 16 | 0 |
+| conditional | bare | games | 0 | 0 | 0 | 11 | 11 | 24 | 24 | 0 |
+
+File costs include all deployed factors. Buffers are allocations. Seconds sum generation calls over one evaluation.
+
+| Cut | Fit | Parameters | Bytes | Buffers MiB | Seconds |
+|---|---|---:|---:|---:|---:|
+| conditional | bare | 2,631,564,288 | 1,258,392,480 | 3,107.41 | 321.35 |
+
 ### Can the same running model preserve both modes?
 
 The [session test](ACTIVATIONS.md#can-one-loaded-deployment-reproduce-the-separate-modes) keeps one model and adapter loaded. The application requests the adapter for clients with both tools, including reading controls. It requests scale zero for clients without tools. The server confirms the scale on each generation. This requires separate tool-enabled and tool-free sessions.
@@ -39044,18 +39068,27 @@ Off removes all adapter weights. Full uses the starting adapter for this layout,
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | parent | signed | search | 104 | 27 | 13 | 136 | 5 | 37 | 188 | 88 | 4 | 37 |
 | parent | signed | reading | 40 | 28 | 1 | 41 | 2 | 3 | 48 | 8 | 0 | 3 |
+| parent | matched | search | 103 | 27 | 14 | 136 | 2 | 35 | 188 | 88 | 3 | 34 |
+| parent | matched | reading | 40 | 28 | 0 | 41 | 2 | 3 | 48 | 8 | 0 | 3 |
 | conditional | signed | search | 38 | 0 | 0 | 68 | 4 | 34 | 188 | 151 | 1 | 33 |
 | conditional | signed | reading | 20 | 1 | 1 | 20 | 4 | 4 | 48 | 28 | 0 | 4 |
+| conditional | matched | search | 46 | 0 | 0 | 68 | 6 | 28 | 188 | 143 | 1 | 27 |
+| conditional | matched | reading | 19 | 1 | 0 | 20 | 4 | 5 | 48 | 29 | 0 | 5 |
 | local | signed | search | 28 | 2 | 2 | 41 | 9 | 22 | 188 | 161 | 1 | 21 |
 | local | signed | reading | 25 | 29 | 13 | 21 | 6 | 2 | 48 | 23 | 0 | 2 |
+| local | matched | search | 26 | 2 | 1 | 41 | 3 | 18 | 188 | 162 | 0 | 17 |
+| local | matched | reading | 20 | 29 | 16 | 21 | 1 | 2 | 48 | 28 | 0 | 2 |
 
 Buffers are runtime allocations. Time sums generation calls for this panel.
 
 | File | Sort | MiB | Seconds |
 |---|---|---:|---:|
 | parent | signed | 3,369.56 | 21.97 |
+| parent | matched | 3,369.56 | 22.30 |
 | conditional | signed | 3,108.03 | 17.66 |
+| conditional | matched | 3,108.03 | 17.52 |
 | local | signed | 3,108.03 | 19.18 |
+| local | matched | 3,108.03 | 18.87 |
 
 ### Where did the rank-two files lose searches?
 
@@ -39065,10 +39098,60 @@ Count each loss at the first incorrect action. Full covers originally solved sea
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | parent | signed | Full | 37 | 15 | 0 | 2 | 0 | 0 | 17 | 0 | 0 | 3 |
 | parent | signed | Shared | 37 | 15 | 0 | 2 | 0 | 0 | 17 | 0 | 0 | 3 |
+| parent | matched | Full | 35 | 2 | 0 | 1 | 0 | 0 | 27 | 0 | 0 | 5 |
+| parent | matched | Shared | 34 | 2 | 0 | 1 | 0 | 0 | 26 | 0 | 0 | 5 |
 | conditional | signed | Full | 34 | 18 | 1 | 8 | 1 | 1 | 0 | 0 | 0 | 5 |
 | conditional | signed | Shared | 33 | 18 | 1 | 7 | 1 | 1 | 0 | 0 | 0 | 5 |
+| conditional | matched | Full | 28 | 12 | 0 | 3 | 6 | 0 | 5 | 0 | 0 | 2 |
+| conditional | matched | Shared | 27 | 12 | 0 | 2 | 6 | 0 | 5 | 0 | 0 | 2 |
 | local | signed | Full | 22 | 3 | 0 | 2 | 1 | 0 | 6 | 1 | 1 | 8 |
 | local | signed | Shared | 21 | 3 | 0 | 2 | 1 | 0 | 6 | 1 | 1 | 7 |
+| local | matched | Full | 18 | 4 | 0 | 2 | 5 | 0 | 5 | 0 | 0 | 2 |
+| local | matched | Shared | 17 | 4 | 0 | 2 | 4 | 0 | 5 | 0 | 0 | 2 |
+
+### Which reasoning pairs survive the physical cut?
+
+Start with pairs solved by both the 120B teacher and the wider student without its search adapter. Every pair requires different answers after a premise changes. Kept means both answers were correct. Each lost pair is counted once. Check first for an unfinished response, then for identical final answers ignoring case and surrounding spaces. For differing answers, count whether one or neither was correct. The last columns show kept pairs out of the shared successes on each draw. Unaided combines six skills.
+
+| Cut | File | Test | Shared | Kept | Unfinished | Same answer | Changed, one right | Changed, both wrong | First draw | Second draw |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| conditional | bare | unaided | 51 | 3 | 0 | 10 | 12 | 26 | 1/25 | 2/26 |
+| conditional | bare | balance | 16 | 0 | 0 | 3 | 0 | 13 | 0/8 | 0/8 |
+| conditional | bare | order | 13 | 1 | 0 | 3 | 4 | 5 | 0/6 | 1/7 |
+| conditional | bare | grid | 16 | 2 | 0 | 2 | 8 | 4 | 1/8 | 1/8 |
+| conditional | bare | logic | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| conditional | bare | riddle | 3 | 0 | 0 | 1 | 0 | 2 | 0/1 | 0/2 |
+| conditional | bare | rule | 3 | 0 | 0 | 1 | 0 | 2 | 0/2 | 0/1 |
+| conditional | bare | evidence | 13 | 0 | 0 | 7 | 5 | 1 | 0/5 | 0/8 |
+
+Bare uses the compact base alone. All files here run independently with a limit of 768 tokens. The 224 individual questions include supplied evidence. Closed counts responses that ended their own work, Early counts a stop before the end marker and Limit counts responses where the controller closed work at 741 tokens.
+
+| Cut | File | Correct | Closed | Early | Limit | Correct at limit |
+|---|---|---:|---:|---:|---:|---:|
+| conditional | bare | 34 | 24 | 4 | 196 | 25 |
+
+On games won by both references, classify the first failure by how many valid tests the model completed before losing. The final order uses the observations of both tests.
+
+| Cut | File | Shared | Kept | First test failed | Second test failed | Final order failed |
+|---|---|---:|---:|---:|---:|---:|
+| conditional | bare | 11 | 0 | 0 | 5 | 6 |
+
+### Can two cuts use the same scale changes?
+
+The [scale experiment](ACTIVATIONS.md#can-a-scale-edit-transfer-between-two-physical-cuts) changes only the common groups in the 26 down projections. Bare has no edits. Own learns from the same cut. Moved uses changes from the other layout by original group number. Cycled shifts the same values among groups in each layer and output row. The student has no adapter in any of these conditions.
+
+Scores use withheld training examples with preceding tokens supplied. KL measures divergence from the wider student, with its adapter active for tool calls and puzzles only. Loss uses verified tokens. Lower is better for both. Match counts agreement with the wider student's leading token. Correct counts agreement with the verified token. The sample includes six arithmetic pairs and two ordering pairs. This does not measure independent calculation.
+
+| Cut | File | Skill | Positions | KL | Loss | Match | Correct |
+|---|---|---|---:|---:|---:|---:|---:|
+| conditional | bare | tools | 600 | 0.82753 | 0.84328 | 465 | 465 |
+| conditional | bare | puzzles | 345 | 3.61467 | 3.70897 | 160 | 166 |
+| conditional | bare | arithmetic | 192 | 0.20943 | 0.31857 | 166 | 167 |
+| conditional | bare | ordering | 64 | 0.34230 | 0.73110 | 51 | 51 |
+| conditional | own | tools | 600 | 0.06352 | 0.08385 | 579 | 577 |
+| conditional | own | puzzles | 345 | 0.15771 | 0.25301 | 313 | 304 |
+| conditional | own | arithmetic | 192 | 0.07096 | 0.13279 | 183 | 182 |
+| conditional | own | ordering | 64 | 0.19128 | 0.53196 | 54 | 54 |
 
 ### Did the tied rows improve independent decisions?
 

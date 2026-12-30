@@ -511,6 +511,9 @@ def sequence_jobs():
                             import dense_route_fit
                             import dense_route_native
                             import dense_route_trial
+                            import dense_scale_export
+                            import dense_scale_train
+                            import dense_scale_trial
                             import dense_select
                             import dense_sensitivity
                             import dense_sensitivity_trial
@@ -683,8 +686,18 @@ def sequence_jobs():
                             yield from signed[:3]
                             yield baseline[0]
                             yield from signed[3:6]
+                            yield dense_scale_train.job(dense_scale_train.p.CONDITIONAL)
                             yield baseline[1]
+                            yield dense_scale_train.job(dense_scale_train.p.LOCAL)
+                            scale_tools = tuple(dense_scale_trial.jobs("tools"))
+                            for layout, first in zip(dense_scale_train.CUTS, scale_tools[:2], strict=True):
+                                yield dense_scale_export.job(layout)
+                                yield first
+                            yield from scale_tools[2:]
+                            scale_reason = tuple(dense_scale_trial.jobs("reason"))
+                            yield from scale_reason[:2]
                             yield from signed[6:]
+                            yield from scale_reason[2:]
                             yield from baseline[2:]
                             for layout in dense_session_switch.ORDER[1:]:
                                 yield dense_session_switch.job(layout)
