@@ -3,6 +3,7 @@
 import dense_breadth as m
 import dense_breadth_control as c
 import dense_fresh_report as r
+import dense_opening_broad as broad
 import dense_quiet_report as tools
 from followups import row
 from width_study import read
@@ -118,15 +119,30 @@ def tools_table(teachers):
     ]
 
 
+def rescue(teacher, dual, prior, new):
+    lost = teacher & (dual - prior)
+    return [
+        len(lost),
+        len(lost & new),
+        len((teacher & prior) - new),
+        len((teacher & new) - (dual | prior)),
+    ]
+
+
 def panel_table():
     study = m.f.dataset()
     qs = study[0][0]
     draws = [{q.uid.rsplit("-", 1)[0] for q in qs[i : i + 112]} for i in (0, 112)]
     gold = r.earlier.split(m.f.teacher(study), draws)
     scores, rows, cost, orders = {}, [], [], []
-    for name in (m.START, *m.ARMS):
+    recovery = []
+    for name in (m.START, *m.ARMS, *broad.ARMS):
         if name == m.START:
             cfg, runs, docs = m.ref.checked(m.b.K, m.b.DUAL, study)
+        elif name in broad.ARMS:
+            if not broad.marker(name).exists():
+                continue
+            cfg, runs, docs = broad.checked(name, study)
         elif m.dest(name, m.PANEL).exists():
             cfg, runs, docs = m.checked(name, study)
         else:
@@ -148,8 +164,23 @@ def panel_table():
             rows.append(
                 row(name, k, *overlap(gold[k], scores[m.START][k], scores[name][k]))
             )
+            if name in broad.ARMS:
+                recovery.append(
+                    row(
+                        name,
+                        k,
+                        *rescue(
+                            gold[k],
+                            scores[m.START][k],
+                            scores[m.z.SELF][k],
+                            scores[name][k],
+                        ),
+                    )
+                )
     return [
         "This is the earlier six-file panel, now a development comparison. Each model has 768 tokens per turn. Only repeated successes count. Unaided covers two draws of 48 pairs. There are also 16 pairs of supplied readings and 24 games. Each file must preserve all teacher successes previously solved by Dual, with matching paths and outcomes after shuffling.",
+        "",
+        "For the [opening follow-up](ACTIVATIONS.md#can-a-fixed-start-reverse-the-loss-of-broader-skills), common and alternate force one fixed token at the start of every work field, including each game turn. Self-reset disables this override. All gains and losses below are relative to Dual.",
         "",
         "| File | Skill | Solved | Teacher | Kept | Missing | Gained | Lost |",
         "|---|---|---:|---:|---:|---:|---:|---:|",
@@ -165,6 +196,18 @@ def panel_table():
         "|---|---|---:|---:|---:|---:|---:|",
         *cost,
         "",
+        *(
+            [
+                "Among teacher successes, prior loss counts decisions Dual solved and Self lost. Recovered counts that subset solved again. Lost from Self counts newly lost successes relative to Self. New counts successes missed by both originals.",
+                "",
+                "| File | Skill | Prior loss | Recovered | Lost from Self | New |",
+                "|---|---|---:|---:|---:|---:|",
+                *recovery,
+                "",
+            ]
+            if recovery
+            else []
+        ),
     ]
 
 
@@ -174,7 +217,7 @@ def report(teachers):
     lines = [
         TITLE,
         "",
-        "The [broader checks](ACTIVATIONS.md#do-the-shorter-deduction-adapters-preserve-search-and-broader-reasoning) use the saved adapters without any edits. Self trained with its own opening and swap used the matched two-clue intervention. Both began at Dual. The catalogs are offline. Live research remains untested here.",
+        "The [broader checks](ACTIVATIONS.md#do-the-shorter-deduction-adapters-preserve-search-and-broader-reasoning) use the saved adapters without any weight edits. Self trained with its own opening and swap used the matched two-clue intervention. Both began at Dual. The catalogs are offline. Live research remains untested here.",
         "",
     ]
     if m.dest(m.ARMS[0], m.TOOLS).exists():

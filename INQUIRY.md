@@ -2,6 +2,8 @@
 
 **One fixed opening token took a single 3.25B student from 37 to 71 of the 120B teacher's 126 successes on deductions.** The [single-model test](#can-self-reproduce-the-gain-on-its-own) recovered 44 answers and lost 10. It required about eleven times as many generated tokens. No new weights were needed. This result is on familiar questions and has yet to transfer to independent problems or a smaller file.
 
+The same opening recovered 32 of 41 lost reasoning pairs on a [broader comparison](#did-the-same-opening-restore-other-skills). The adjusted student and its original parent both kept 50 of 80 teacher successes, but they disagreed on which 50. The adjusted student lost ground on supplied evidence and games.
+
 On [offline search](#what-else-changed-when-the-student-learned-to-answer-quickly), transferring a matched clue state during training raised retention from 120 to 128 of 188 teacher successes. Transferring the wrong state reached 127. Those two training runs changed the adapter weights in [almost the same direction](#how-similar-were-the-weights-learned-with-the-wrong-donor). We cannot credit the matched clues for that gain.
 
 We found a way to reproduce the wider student's attention values almost exactly at the first token. Applying it at every position made the compact models much worse on later decisions. In both files, the first-token measurement gave a misleading prediction about the effect of the weight edit.
@@ -10792,6 +10794,20 @@ The two donor conditions gave the same completed answer on 104 of 128 deductions
 
 We added the last two controls after seeing the first three results. Among teacher successes, 126 searches worked with either donor, two with the matched donor alone and one with the mismatched donor alone. That leaves little evidence for a benefit specific to matching the donor. Swap lost 12 searches that Dual had solved. It chose the wrong later action in six and reached the wrong verdict in six. An intervention limited to the opening action would miss all 12 failures. Self lost 20, including 13 at a later call. These are archived catalogs. We have yet to establish live research performance.
 
+### What happened to reasoning beyond the lesson?
+
+**Both deduction fits damaged nearly every other skill tested.** On the [broader panel](reports/cognition.md#what-did-the-short-deduction-training-change-outside-the-lesson) without any opening override, the two trained files lost 41 and 46 of the 50 unaided teacher successes previously solved by Dual. Neither gained a single new unaided teacher success. Both lost all 15 grid successes. Each kept just one of 16 supplied-evidence pairs and lost all 17 games Dual had won.
+
+| Student | Unaided /80 | First draw /39 | Second draw /41 | Evidence /16 | Games /24 | Tokens per order |
+|---|---:|---:|---:|---:|---:|---:|
+| Dual | 50 | 25 | 25 | 16 | 17 | 189,024 |
+| Self | 9 | 5 | 4 | 1 | 0 | 34,263 |
+| Swap | 4 | 3 | 1 | 1 | 0 | 30,913 |
+
+These are teacher successes retained on the same two draws. Each pair requires both answers. All work paths, answers and game records repeated after shuffling. The 768-token evidence test here is separate from the earlier 24-token catalog controller. Good catalog results did not protect the student on these evidence questions.
+
+The first attempts stopped before collecting predictions because the runner passed a game-order index into the generation function. We corrected the call, checked the interface and repeated all six catalog runs. The complete action logs matched their original versions. The counts above come from the corrected runs.
+
 ### Can one choice change the rest of the solution?
 
 **One choice at the start of work nearly doubled the number of teacher successes retained by Self.** In the [first disagreement experiment](reports/cognition.md#which-decisions-follow-the-first-different-token), Dual and Self diverged on the first token on every one of the 128 questions withheld from training. Each started again with the other student's first token, then finished using only its own weights. The third-token control used the closest available alternative in logit value to the donor choice under the receiving student.
@@ -10822,6 +10838,22 @@ The controller supplied one fixed token regardless of the question, charged it t
 The starting choice let this student reach more correct answers, but 55 teacher successes remained out of reach in this run. The controller had to end work on 113 of 128 questions. Self solved three of 16 negation pairs and none of the 16 six-question groups. This exceeds the registered threshold of 64 retained successes. The alternative opening still has to be evaluated. The [equal-length test](reports/cognition.md#does-the-first-choice-help-with-equally-long-work) and [independent rule test](reports/cognition.md#does-a-constant-opening-transfer-to-new-rules) separate the cost of extra work from transfer to unfamiliar decisions.
 
 The [block exchange](reports/cognition.md#which-blocks-affect-when-the-student-closes-its-work) holds the work itself fixed and asks whether a particular block of weights makes the student close its work early. We compare the effect on unfinished and completed solutions, then test whether it comes from processing the earlier history or just the current position.
+
+### Did the same opening restore other skills?
+
+**Partly.** We used the identical first token on every problem and at every game turn. The [broader comparison](reports/cognition.md#what-did-the-short-deduction-training-change-outside-the-lesson) used the same Self weights and the same two draws as before. All generated paths, answers and game records repeated after shuffling.
+
+| Teacher successes retained | Dual | Self | Self with fixed opening | Recovered from Dual's lost successes | Lost vs Self | New to both |
+|---|---:|---:|---:|---:|---:|---:|
+| Unaided /80 | 50 | 9 | 50 | 32 | 2 | 11 |
+| First draw /39 | 25 | 5 | 25 | 17 | 2 | 5 |
+| Second draw /41 | 25 | 4 | 25 | 15 | 0 | 6 |
+| Supplied evidence /16 | 16 | 1 | 13 | 12 | 0 | 0 |
+| Games /24 | 17 | 0 | 10 | 7 | 0 | 3 |
+
+We required at least 21 recoveries and zero losses from Self on the unaided pairs. The intervention recovered 32 but lost two. Compared directly with Dual, it gained 11 and lost 11. On logic, the fixed opening gained six pairs and lost Dual's one correct pair. On games it gained three but lost ten. Matching a total alone would hide these losses.
+
+The fixed start used 135,045 generated tokens per order, compared with 34,263 for Self and 189,024 for Dual. Inference took 238 and 270 seconds versus Dual's 267 and 277 seconds. Storage and buffers stayed the same. This is a way to recover some decisions at additional inference cost relative to Self. We have yet to show the same recovery after physically removing weights. The separate catalog runs used their original search controller throughout.
 
 ### Did any execution find the missing answer?
 

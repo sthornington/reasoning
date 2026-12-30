@@ -24,6 +24,29 @@ class TestTransfer(unittest.TestCase):
         self.assertEqual(r.overlap(set(range(4)), base, edit), [3, 4, 2, 2, 1, 1])
         self.assertEqual(r.overlap(set(), base, edit), [3, 0, 0, 0, 0, 0])
 
+    def test_recovery_requires_the_same_success(self):
+        self.assertEqual(
+            r.rescue({1, 2, 3, 4, 5}, {1, 2, 3}, {1, 4}, {2, 4, 5, 6}),
+            [2, 1, 1, 1],
+        )
+
+    def test_game_replay(self):
+        b = r.broad
+        original = {
+            k: {"rows": [], "games": [[1]], "calls": [[1, [[2, "closed"]]]]}
+            for k in b.p.ORDERS
+        }
+        revised = {k: {**doc, "games": [[2]]} for k, doc in original.items()}
+        with (
+            patch.object(b, "read", return_value={"data": original}),
+            patch.object(b.p, "checked", return_value=({}, revised)),
+            self.assertRaisesRegex(ValueError, "replay failed"),
+        ):
+            b.compare(b.REPLAY, None, None)
+        jobs = list(b.jobs())
+        self.assertEqual(len({j.marker for j in jobs}), 4)
+        self.assertTrue(all(j.marker in jobs[-1].requires for j in jobs[:-1]))
+
     def test_jobs(self):
         jobs = list(t.jobs())
         self.assertEqual(len(jobs), 5)

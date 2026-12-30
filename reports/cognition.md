@@ -43932,7 +43932,7 @@ Same counts identical completed answers on the 128 withheld deduction questions,
 
 ### What did the short deduction training change outside the lesson?
 
-The [broader checks](ACTIVATIONS.md#do-the-shorter-deduction-adapters-preserve-search-and-broader-reasoning) use the saved adapters without any edits. Self trained with its own opening and swap used the matched two-clue intervention. Both began at Dual. The catalogs are offline. Live research remains untested here.
+The [broader checks](ACTIVATIONS.md#do-the-shorter-deduction-adapters-preserve-search-and-broader-reasoning) use the saved adapters without any weight edits. Self trained with its own opening and swap used the matched two-clue intervention. Both began at Dual. The catalogs are offline. Live research remains untested here.
 
 The archived catalogs have 192 search tasks and 48 readings with evidence supplied. A pair requires both opposing decisions. Students have 24 tokens per action. The reference rows use the 120B teacher at the indicated allowance per action. Gains and losses compare teacher successes on identical tasks against Dual.
 
@@ -44012,6 +44012,93 @@ Reset and reopen each require an exact replay of both Dual action logs. Seconds 
 | mismatch | 3,370.27 | 20.11 |
 | solver | 3,370.27 | 19.93 |
 | reopen | 3,370.27 | 22.21 |
+
+This is the earlier six-file panel, now a development comparison. Each model has 768 tokens per turn. Only repeated successes count. Unaided covers two draws of 48 pairs. There are also 16 pairs of supplied readings and 24 games. Each file must preserve all teacher successes previously solved by Dual, with matching paths and outcomes after shuffling.
+
+For the [opening follow-up](ACTIVATIONS.md#can-a-fixed-start-reverse-the-loss-of-broader-skills), common and alternate force one fixed token at the start of every work field, including each game turn. Self-reset disables this override. All gains and losses below are relative to Dual.
+
+| File | Skill | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| dual | unaided | 52 | 80 | 50 | 30 | 0 | 0 |
+| dual | draw 1 | 26 | 39 | 25 | 14 | 0 | 0 |
+| dual | draw 2 | 26 | 41 | 25 | 16 | 0 | 0 |
+| dual | balance | 15 | 16 | 15 | 1 | 0 | 0 |
+| dual | order | 13 | 16 | 13 | 3 | 0 | 0 |
+| dual | grid | 15 | 16 | 15 | 1 | 0 | 0 |
+| dual | logic | 1 | 15 | 1 | 14 | 0 | 0 |
+| dual | riddle | 5 | 14 | 4 | 10 | 0 | 0 |
+| dual | rule | 3 | 3 | 2 | 1 | 0 | 0 |
+| dual | evidence | 16 | 16 | 16 | 0 | 0 | 0 |
+| dual | games | 17 | 24 | 17 | 7 | 0 | 0 |
+| self | unaided | 10 | 80 | 9 | 71 | 0 | 41 |
+| self | draw 1 | 6 | 39 | 5 | 34 | 0 | 20 |
+| self | draw 2 | 4 | 41 | 4 | 37 | 0 | 21 |
+| self | balance | 4 | 16 | 4 | 12 | 0 | 11 |
+| self | order | 2 | 16 | 2 | 14 | 0 | 11 |
+| self | grid | 0 | 16 | 0 | 16 | 0 | 15 |
+| self | logic | 0 | 15 | 0 | 15 | 0 | 1 |
+| self | riddle | 1 | 14 | 1 | 13 | 0 | 3 |
+| self | rule | 3 | 3 | 2 | 1 | 0 | 0 |
+| self | evidence | 1 | 16 | 1 | 15 | 0 | 15 |
+| self | games | 0 | 24 | 0 | 24 | 0 | 17 |
+| swap | unaided | 5 | 80 | 4 | 76 | 0 | 46 |
+| swap | draw 1 | 4 | 39 | 3 | 36 | 0 | 22 |
+| swap | draw 2 | 1 | 41 | 1 | 40 | 0 | 24 |
+| swap | balance | 2 | 16 | 2 | 14 | 0 | 13 |
+| swap | order | 0 | 16 | 0 | 16 | 0 | 13 |
+| swap | grid | 0 | 16 | 0 | 16 | 0 | 15 |
+| swap | logic | 0 | 15 | 0 | 15 | 0 | 1 |
+| swap | riddle | 1 | 14 | 1 | 13 | 0 | 3 |
+| swap | rule | 2 | 3 | 1 | 2 | 0 | 1 |
+| swap | evidence | 1 | 16 | 1 | 15 | 0 | 15 |
+| swap | games | 0 | 24 | 0 | 24 | 0 | 17 |
+| self-common | unaided | 54 | 80 | 50 | 30 | 11 | 11 |
+| self-common | draw 1 | 28 | 39 | 25 | 14 | 5 | 5 |
+| self-common | draw 2 | 26 | 41 | 25 | 16 | 6 | 6 |
+| self-common | balance | 14 | 16 | 14 | 2 | 0 | 1 |
+| self-common | order | 11 | 16 | 11 | 5 | 3 | 5 |
+| self-common | grid | 15 | 16 | 15 | 1 | 1 | 1 |
+| self-common | logic | 7 | 15 | 6 | 9 | 6 | 1 |
+| self-common | riddle | 1 | 14 | 1 | 13 | 0 | 3 |
+| self-common | rule | 6 | 3 | 3 | 0 | 1 | 0 |
+| self-common | evidence | 13 | 16 | 13 | 3 | 0 | 3 |
+| self-common | games | 10 | 24 | 10 | 14 | 3 | 10 |
+
+| File | Changed paths | Changed answers | Changed records | Changed games |
+|---|---:|---:|---:|---:|
+| dual | 0 | 0 | 0 | 0 |
+| self | 0 | 0 | 0 | 0 |
+| swap | 0 | 0 | 0 | 0 |
+| self-common | 0 | 0 | 0 | 0 |
+
+Forced counts questions where the work field reached its limit. Seconds and generated tokens include games. All use 3,245,718,528 parameters including the adapter.
+
+| File | Order | Forced /224 | Bytes | Buffers MiB | Seconds | Tokens |
+|---|---|---:|---:|---:|---:|---:|
+| dual | first | 118 | 1,523,447,040 | 3,585.38 | 266.75 | 189024 |
+| dual | mixed | 118 | 1,523,447,040 | 3,585.38 | 276.57 | 189024 |
+| self | first | 32 | 1,523,447,040 | 3,585.38 | 92.74 | 34263 |
+| self | mixed | 32 | 1,523,447,040 | 3,585.38 | 177.65 | 34263 |
+| swap | first | 28 | 1,523,447,040 | 3,585.38 | 91.95 | 30913 |
+| swap | mixed | 28 | 1,523,447,040 | 3,585.38 | 193.74 | 30913 |
+| self-common | first | 99 | 1,523,447,040 | 3,585.38 | 237.57 | 135045 |
+| self-common | mixed | 99 | 1,523,447,040 | 3,585.38 | 270.12 | 135045 |
+
+Among teacher successes, prior loss counts decisions Dual solved and Self lost. Recovered counts that subset solved again. Lost from Self counts newly lost successes relative to Self. New counts successes missed by both originals.
+
+| File | Skill | Prior loss | Recovered | Lost from Self | New |
+|---|---|---:|---:|---:|---:|
+| self-common | unaided | 41 | 32 | 2 | 11 |
+| self-common | draw 1 | 20 | 17 | 2 | 5 |
+| self-common | draw 2 | 21 | 15 | 0 | 6 |
+| self-common | balance | 11 | 10 | 0 | 0 |
+| self-common | order | 11 | 7 | 1 | 3 |
+| self-common | grid | 15 | 14 | 0 | 1 |
+| self-common | logic | 1 | 0 | 0 | 6 |
+| self-common | riddle | 3 | 1 | 1 | 0 |
+| self-common | rule | 0 | 0 | 0 | 1 |
+| self-common | evidence | 15 | 12 | 0 | 0 |
+| self-common | games | 17 | 7 | 0 | 3 |
 
 ### Which decisions follow the first different token?
 
