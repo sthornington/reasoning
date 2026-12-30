@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-The stronger of two 1.258 GB scale edits recovered eleven unaided reasoning pairs, reaching 17 of 96. The 120B teacher solved 80. The two models solved 56 and 46 of 192 individual searches but no complete opposite-question pairs. A further change to the last layer recovered four pairs on one model and none on the other. A simpler bias correction tied that result. The teacher solved 93 of 96 pairs.
+At 1.258 GB, the Local selection of weights kept 14 or 16 of the teacher's 80 reasoning wins, depending on which scales we applied. Conditional kept eight with either set. With their own scales, Conditional and Local solved 56 and 46 of 192 individual searches but no complete opposite-question pairs. The teacher solved 93 of 96 pairs.
 
 Removing 613 million stored base weights shrank the deployment from 1.523 to 1.273 GB. In both versions of the smaller model, switching off one harmful repair raised successful searches from zero to 22 and 27 out of 192. The wider student solved 136 and the 120B teacher solved 188. We can reproduce part of the failure and reverse it, but most of the gap remains.
 
@@ -10190,6 +10190,31 @@ The edited file won four games out of 24. The unedited file won none. Only one o
 | Local after | 17 | 4 | 0 |
 
 The gains were uneven across capabilities. On evidence, Local gained two pairs and lost one. In games it still won none. On the separate reading control it lost all eight earlier complete pairs. This edit fails the conservation objective.
+
+### Was the reasoning advantage in the groups or the scales?
+
+**Which groups survived mattered on both draws.** The two 2.63B layouts differ in 49 of 598 groups. We [crossed the two selections with both sets of scale changes](reports/cognition.md#which-reasoning-successes-depended-on-the-source-of-the-scale-changes) at the same file size. Local minimized the immediate change in each layer's output. Conditional discounted changes that surviving channels could reproduce. The scale changes came from training against the wider student and verified answers. We used the 120B teacher as the independent reference.
+
+| Retained groups | Source of scales | Unaided /96 | Teacher wins kept /80 | Evidence /16 | Games /24 |
+|---|---|---:|---:|---:|---:|
+| Conditional | Conditional | 8 | 8 | 0 | 4 |
+| Conditional | Local | 9 | 8 | 1 | 0 |
+| Local | Conditional | 14 | 14 | 3 | 0 |
+| Local | Local | 17 | 16 | 4 | 0 |
+
+With Conditional scales, replacing the groups gained ten teacher successes and lost four. With Local scales it gained eleven and lost three. The net changes were positive on both draws in both comparisons. Using scales trained on the same layout gave four more teacher successes across the two files on the first draw and two fewer on the second.
+
+Only two teacher successes survived all four variants, one ordering pair and one grid pair. Even taking every success from any variant would cover just 22 of the 80. No variant solved a logic pair. The apparent advantage of Local on unaided reasoning also came with zero games won. These tests reuse two draws on one model family. Both the size of the loss and the lack of an independent replication matter.
+
+### Did changing the scales change how the model used evidence?
+
+**A gain of one search hid 85 changed outcomes.** We held the Local model's surviving channels fixed and changed only the scales on 549 shared groups. Among the 188 individual searches the teacher solved, the student went from 44 with scales learned on Conditional to 45 with scales learned on Local. It [gained 43 and lost 42](reports/cognition.md#which-tool-successes-depended-on-the-source-of-the-scale-changes). Only two successes survived the swap.
+
+For 17 pairs, both files found and cited the required evidence on both questions. On eight of eight such pairs in the first draw and eight of nine in the second, the model went from saying no twice to saying yes twice. The two questions required opposite answers. Every one of these switches changed which question the model got right. None fixed the comparison.
+
+Changing the groups while keeping the scales fixed produced fewer such reversals among the pairs with correct retrieval. The [eligible cases](reports/cognition.md#which-change-flipped-the-verdict-after-correct-retrieval) differed between comparisons. Just four pairs qualified in all four files, all from the second draw. On those four the repeated verdict followed the source of the scales every time. This small subset suggests a way to study answer bias. It cannot establish which weights support reasoning in general.
+
+When the evidence was supplied directly in the reading control, Local with Conditional scales solved eight complete pairs out of 24. Switching to its own scales lost all eight. Across all four combinations, none solved a complete pair on the autonomous search test. The students had 24 tokens per tool action and the teacher had up to 768. A [planned layer test](ACTIVATIONS.md#where-does-the-transferred-preference-for-one-answer-enter-the-calculation) supplies the correct history on every case.
 
 ### Did the last layer still distinguish opposite questions?
 

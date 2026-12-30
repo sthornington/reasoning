@@ -5,6 +5,7 @@ from statistics import mean
 import dense_cue_precision as arithmetic
 import dense_cue_trial as t
 import dense_scale_pairs as paired
+from dense_static_reason import sorts
 from followups import row
 from width_study import read
 
@@ -156,7 +157,7 @@ def scores(mode):
             yield (
                 arm,
                 dest,
-                t.study.checked(t.study.key(t.REF, arm), mode, inputs=inputs),
+                sorts.checked(sorts.key(t.REF, arm), mode, inputs=inputs),
             )
 
 

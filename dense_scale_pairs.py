@@ -91,8 +91,81 @@ def reconcile(file, catalog, panels, scores):
             pairs, scores[task]
         ):
             raise ValueError("Opposite decisions did not replay")
-        result[task] = Counter(outcomes.values())
+        result[task] = outcomes
     return result
+
+
+def preferences(before, after):
+    if before.keys() != after.keys():
+        raise ValueError("Changed comparison panel")
+    cited = {"yes", "no", "both", "reversed"}
+    if (set(before.values()) | set(after.values())) - set(OUTCOMES):
+        raise ValueError("Unknown verdict")
+    counts = Counter(
+        (x, after[k]) for k, x in before.items() if x in cited and after[k] in cited
+    )
+    repeated = sum(counts[x, x] for x in ("yes", "no"))
+    switched = counts["yes", "no"] + counts["no", "yes"]
+    n = sum(counts.values())
+    return (
+        n,
+        counts["no", "yes"],
+        counts["yes", "no"],
+        repeated,
+        n - repeated - switched,
+    )
+
+
+def common_preferences(cc, cl, lc, ll):
+    """Count uniform preferences determined by one factor on identical cases."""
+    if not cc.keys() == cl.keys() == lc.keys() == ll.keys():
+        raise ValueError("Changed comparison panel")
+    by_draw = []
+    for label in ("Search A", "Search B"):
+        n = scale = groups = 0
+        for k in cc:
+            a, b, c, d = values = cc[k], cl[k], lc[k], ll[k]
+            if k[0] != label or "one" in values or "neither" in values:
+                continue
+            n += 1
+            if set(values) == {"yes", "no"}:
+                scale += a == c and b == d
+                groups += a == b and c == d
+        by_draw.append((n, scale, groups))
+    return by_draw
+
+
+def switches(traces):
+    cc, cl = ("conditional", "own"), ("conditional", "moved")
+    lc, ll = ("local", "moved"), ("local", "own")
+    if not {cc, cl, lc, ll} <= traces.keys():
+        return []
+    rows = []
+    for swap, fixed, left, right in (
+        ("scales", "Conditional groups", cc, cl),
+        ("scales", "Local groups", lc, ll),
+        ("groups", "Conditional scales", cc, lc),
+        ("groups", "Local scales", cl, ll),
+    ):
+        for label in ("Search A", "Search B"):
+            panels = [
+                {k: v for k, v in traces[arm]["search"].items() if k[0] == label}
+                for arm in (left, right)
+            ]
+            rows.append(row(swap, fixed, label, *preferences(*panels)))
+    a, b = common_preferences(*(traces[key]["search"] for key in (cc, cl, lc, ll)))
+    return [
+        "### Which change flipped the verdict after correct retrieval?",
+        "",
+        "For each swap from Conditional to Local, include only search pairs with correct retrieval and citation on both questions in both files. The eligible pairs can differ between rows. No to yes counts cases where the first file said no twice and the second said yes twice. Same counts unchanged repeated verdicts. Other counts cases where at least one file used two different verdicts. Only the last category can include a successful pair.",
+        "",
+        "| Changed | Fixed | Draw | Eligible | No to yes | Yes to no | Same | Other |",
+        "|---|---|---|" + "---:|" * 5,
+        *rows,
+        "",
+        f"Requiring both citations in all four files leaves {a[0]} pairs on Search A and {b[0]} on Search B. Across these pairs, the repeated verdict changed only with the source of the scales in {a[1] + b[1]} cases and only with group selection in {a[2] + b[2]}. This filter selects on retrieval success and does not measure the effect on the full task.",
+        "",
+    ]
 
 
 def changes(panels, gold, deployments):
@@ -137,9 +210,12 @@ def report(gold, wide, deployments):
     cat = read(g.h.x.h.SNAPSHOT)
     panels = {task: keys(task, cat) for task in TESTS}
     rows, details = [], []
+    traces = {}
 
     def add(layout, arm, results, path=None):
         trace = reconcile(path, cat, panels, results) if path else None
+        if trace:
+            traces[layout, arm] = trace
         for task, pairs in panels.items():
             hits = results[task]
             yes = paired(pairs, hits)
@@ -160,7 +236,7 @@ def report(gold, wide, deployments):
                 )
             )
             if trace:
-                stats = trace[task]
+                stats = Counter(trace[task].values())
                 if sum(stats.values()) != len(pairs) or set(stats) - set(OUTCOMES):
                     raise ValueError("Unclassified pairs")
                 details.append(
@@ -188,5 +264,6 @@ def report(gold, wide, deployments):
         "|---|---|---|" + "---:|" * 6,
         *details,
         "",
+        *switches(traces),
         *changes(panels, gold, deployments),
     ]

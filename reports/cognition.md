@@ -39141,6 +39141,14 @@ Start with pairs solved by both the 120B teacher and the wider student without i
 | conditional | own | riddle | 3 | 0 | 0 | 0 | 0 | 3 | 0/1 | 0/2 |
 | conditional | own | rule | 3 | 2 | 0 | 1 | 0 | 0 | 1/2 | 1/1 |
 | conditional | own | evidence | 13 | 0 | 0 | 4 | 4 | 5 | 0/5 | 0/8 |
+| conditional | moved | unaided | 51 | 8 | 0 | 8 | 7 | 28 | 3/25 | 5/26 |
+| conditional | moved | balance | 16 | 0 | 0 | 2 | 0 | 14 | 0/8 | 0/8 |
+| conditional | moved | order | 13 | 1 | 0 | 3 | 3 | 6 | 0/6 | 1/7 |
+| conditional | moved | grid | 16 | 6 | 0 | 1 | 4 | 5 | 3/8 | 3/8 |
+| conditional | moved | logic | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| conditional | moved | riddle | 3 | 0 | 0 | 0 | 0 | 3 | 0/1 | 0/2 |
+| conditional | moved | rule | 3 | 1 | 0 | 2 | 0 | 0 | 0/2 | 1/1 |
+| conditional | moved | evidence | 13 | 1 | 0 | 4 | 2 | 6 | 1/5 | 0/8 |
 | local | bare | unaided | 51 | 6 | 0 | 10 | 7 | 28 | 3/25 | 3/26 |
 | local | bare | balance | 16 | 0 | 0 | 0 | 1 | 15 | 0/8 | 0/8 |
 | local | bare | order | 13 | 0 | 0 | 8 | 2 | 3 | 0/6 | 0/7 |
@@ -39157,6 +39165,14 @@ Start with pairs solved by both the 120B teacher and the wider student without i
 | local | own | riddle | 3 | 0 | 0 | 0 | 0 | 3 | 0/1 | 0/2 |
 | local | own | rule | 3 | 0 | 0 | 0 | 1 | 2 | 0/2 | 0/1 |
 | local | own | evidence | 13 | 4 | 0 | 6 | 1 | 2 | 2/5 | 2/8 |
+| local | moved | unaided | 51 | 14 | 1 | 2 | 9 | 25 | 6/25 | 8/26 |
+| local | moved | balance | 16 | 3 | 1 | 1 | 1 | 10 | 1/8 | 2/8 |
+| local | moved | order | 13 | 2 | 0 | 1 | 3 | 7 | 1/6 | 1/7 |
+| local | moved | grid | 16 | 9 | 0 | 0 | 5 | 2 | 4/8 | 5/8 |
+| local | moved | logic | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| local | moved | riddle | 3 | 0 | 0 | 0 | 0 | 3 | 0/1 | 0/2 |
+| local | moved | rule | 3 | 0 | 0 | 0 | 0 | 3 | 0/2 | 0/1 |
+| local | moved | evidence | 13 | 3 | 0 | 4 | 2 | 4 | 1/5 | 2/8 |
 
 Bare uses the compact base alone. All files here run independently with a limit of 768 tokens. The 224 individual questions include supplied evidence. Closed counts responses that ended their own work, Early counts a stop before the end marker and Limit counts responses where the controller closed work at 741 tokens.
 
@@ -39164,8 +39180,10 @@ Bare uses the compact base alone. All files here run independently with a limit 
 |---|---|---:|---:|---:|---:|---:|
 | conditional | bare | 34 | 24 | 4 | 196 | 25 |
 | conditional | own | 36 | 100 | 0 | 124 | 11 |
+| conditional | moved | 37 | 83 | 6 | 135 | 21 |
 | local | bare | 40 | 43 | 4 | 177 | 26 |
 | local | own | 60 | 100 | 0 | 124 | 30 |
+| local | moved | 55 | 114 | 0 | 110 | 21 |
 
 On games won by both references, classify the first failure by how many valid tests the model completed before losing. The final order uses the observations of both tests.
 
@@ -39173,8 +39191,10 @@ On games won by both references, classify the first failure by how many valid te
 |---|---|---:|---:|---:|---:|---:|
 | conditional | bare | 11 | 0 | 0 | 5 | 6 |
 | conditional | own | 11 | 1 | 0 | 3 | 7 |
+| conditional | moved | 11 | 0 | 0 | 1 | 10 |
 | local | bare | 11 | 0 | 0 | 11 | 0 |
 | local | own | 11 | 0 | 0 | 8 | 3 |
+| local | moved | 11 | 0 | 6 | 3 | 2 |
 
 ### Can two cuts use the same scale changes?
 
@@ -39426,6 +39446,23 @@ We replayed each action against the required sources, lookup keys, card and meas
 | local | reload-own | search | 0 | 43 | 0 | 0 | 3 | 50 |
 | local | reload-own | reading | 0 | 3 | 0 | 0 | 0 | 21 |
 
+### Which change flipped the verdict after correct retrieval?
+
+For each swap from Conditional to Local, include only search pairs with correct retrieval and citation on both questions in both files. The eligible pairs can differ between rows. No to yes counts cases where the first file said no twice and the second said yes twice. Same counts unchanged repeated verdicts. Other counts cases where at least one file used two different verdicts. Only the last category can include a successful pair.
+
+| Changed | Fixed | Draw | Eligible | No to yes | Yes to no | Same | Other |
+|---|---|---|---:|---:|---:|---:|---:|
+| scales | Conditional groups | Search A | 2 | 0 | 0 | 2 | 0 |
+| scales | Conditional groups | Search B | 4 | 4 | 0 | 0 | 0 |
+| scales | Local groups | Search A | 8 | 8 | 0 | 0 | 0 |
+| scales | Local groups | Search B | 9 | 8 | 0 | 1 | 0 |
+| groups | Conditional scales | Search A | 19 | 0 | 1 | 18 | 0 |
+| groups | Conditional scales | Search B | 21 | 1 | 1 | 19 | 0 |
+| groups | Local scales | Search A | 11 | 0 | 0 | 11 | 0 |
+| groups | Local scales | Search B | 16 | 0 | 0 | 16 | 0 |
+
+Requiring both citations in all four files leaves 0 pairs on Search A and 4 on Search B. Across these pairs, the repeated verdict changed only with the source of the scales in 4 cases and only with group selection in 0. This filter selects on retrieval success and does not measure the effect on the full task.
+
 ### Did the final projection recover different teacher successes?
 
 For the 93 search pairs and 24 reading pairs that the teacher solved, compare the Directed change with the original scale edit, the correction to the shared bias and the shuffled placement. A success requires correct decisions on both questions. A test of the directed change requires strictly more complete teacher search pairs than every control on both layouts, while preserving all teacher reading pairs the original scale edit kept.
@@ -39444,6 +39481,19 @@ For the 93 search pairs and 24 reading pairs that the teacher solved, compare th
 | local | reading | own | 0 | 0 | 0 | 24 |
 | local | reading | center | 0 | 0 | 0 | 24 |
 | local | reading | rotate | 0 | 0 | 0 | 24 |
+
+### Which tool successes depended on the source of the scale changes?
+
+Each row covers only cases the 120B teacher solved. All counts cases solved by all four files. Any counts those solved by at least one. We changed one factor at a time from Conditional (C) to Local (L). Each cell shows successes gained and lost on the same cases. The first two changes replace 49 retained groups while fixing the scale changes on 549 common groups. The next two replace the scale changes while fixing the groups.
+
+Own and Moved count cases where more of the two files using their own or the other cut’s scales succeeded, respectively. Ties count in neither. Net is total successes with own scales minus total successes with transferred scales. One case can contribute twice. These are descriptive comparisons on reused development tests.
+
+| Test | Teacher | All | Any | Swap groups, C scales | Swap groups, L scales | Swap scales, C groups | Swap scales, L groups | Own | Moved | Net |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| search singles | 188 | 0 | 100 | +6 / −17 | +17 / −0 | +26 / −53 | +43 / −42 | 30 | 4 | 28 |
+| search pairs | 93 | 0 | 0 | +0 / −0 | +0 / −0 | +0 / −0 | +0 / −0 | 0 | 0 | 0 |
+| reading singles | 48 | 0 | 36 | +14 / −6 | +2 / −0 | +0 / −21 | +2 / −29 | 7 | 14 | -6 |
+| reading pairs | 24 | 0 | 8 | +7 / −0 | +0 / −0 | +0 / −1 | +0 / −8 | 0 | 7 | -7 |
 
 ### Can the scale changes restore independent calculation?
 
@@ -39471,6 +39521,15 @@ Each model has 768 tokens per turn. Unaided covers 96 pairs over six skills. Evi
 | conditional | own | rule | 2 | 2 | 1 | 4 | 2 | 2 | 0 | 0 | 5 | 3 |
 | conditional | own | evidence | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 13 | 13 |
 | conditional | own | games | 4 | 4 | 0 | 24 | 4 | 20 | 0 | 0 | 11 | 10 |
+| conditional | moved | unaided | 9 | 7 | 2 | 80 | 8 | 72 | 2 | 1 | 55 | 46 |
+| conditional | moved | balance | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 16 | 16 |
+| conditional | moved | order | 1 | 0 | 0 | 15 | 1 | 14 | 0 | 0 | 14 | 13 |
+| conditional | moved | grid | 6 | 6 | 2 | 16 | 6 | 10 | 2 | 0 | 16 | 10 |
+| conditional | moved | logic | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| conditional | moved | riddle | 0 | 0 | 0 | 13 | 0 | 13 | 0 | 0 | 4 | 4 |
+| conditional | moved | rule | 2 | 1 | 0 | 4 | 1 | 3 | 0 | 1 | 5 | 3 |
+| conditional | moved | evidence | 1 | 1 | 0 | 16 | 1 | 15 | 0 | 0 | 13 | 12 |
+| conditional | moved | games | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 | 11 | 11 |
 | local | bare | unaided | 6 | 0 | 0 | 80 | 6 | 74 | 0 | 0 | 55 | 49 |
 | local | bare | balance | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 16 | 16 |
 | local | bare | order | 0 | 0 | 0 | 15 | 0 | 15 | 0 | 0 | 14 | 14 |
@@ -39489,6 +39548,15 @@ Each model has 768 tokens per turn. Unaided covers 96 pairs over six skills. Evi
 | local | own | rule | 1 | 1 | 0 | 4 | 0 | 4 | 0 | 1 | 5 | 4 |
 | local | own | evidence | 4 | 2 | 1 | 16 | 4 | 12 | 1 | 0 | 13 | 9 |
 | local | own | games | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 | 11 | 11 |
+| local | moved | unaided | 14 | 10 | 2 | 80 | 14 | 66 | 2 | 0 | 55 | 41 |
+| local | moved | balance | 3 | 3 | 0 | 16 | 3 | 13 | 0 | 0 | 16 | 13 |
+| local | moved | order | 2 | 2 | 0 | 15 | 2 | 13 | 0 | 0 | 14 | 12 |
+| local | moved | grid | 9 | 5 | 2 | 16 | 9 | 7 | 2 | 0 | 16 | 7 |
+| local | moved | logic | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 0 | 0 |
+| local | moved | riddle | 0 | 0 | 0 | 13 | 0 | 13 | 0 | 0 | 4 | 4 |
+| local | moved | rule | 0 | 0 | 0 | 4 | 0 | 4 | 0 | 0 | 5 | 5 |
+| local | moved | evidence | 3 | 1 | 1 | 16 | 3 | 13 | 1 | 0 | 13 | 10 |
+| local | moved | games | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 | 11 | 11 |
 
 Buffers are runtime allocations. Time sums generation calls on this panel.
 
@@ -39496,8 +39564,30 @@ Buffers are runtime allocations. Time sums generation calls on this panel.
 |---|---|---:|---:|
 | conditional | bare | 3,107.41 | 321.35 |
 | conditional | own | 3,107.41 | 272.36 |
+| conditional | moved | 3,107.41 | 293.63 |
 | local | bare | 3,107.41 | 324.39 |
 | local | own | 3,107.41 | 245.62 |
+| local | moved | 3,107.41 | 241.35 |
+
+### Which reasoning successes depended on the source of the scale changes?
+
+Each row covers only cases the 120B teacher solved. All counts cases solved by all four files. Any counts those solved by at least one. We changed one factor at a time from Conditional (C) to Local (L). Each cell shows successes gained and lost on the same cases. The first two changes replace 49 retained groups while fixing the scale changes on 549 common groups. The next two replace the scale changes while fixing the groups.
+
+Own and Moved count cases where more of the two files using their own or the other cut’s scales succeeded, respectively. Ties count in neither. Net is total successes with own scales minus total successes with transferred scales. One case can contribute twice. These are descriptive comparisons on reused development tests.
+
+| Test | Teacher | All | Any | Swap groups, C scales | Swap groups, L scales | Swap scales, C groups | Swap scales, L groups | Own | Moved | Net |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| unaided | 80 | 2 | 22 | +10 / −4 | +11 / −3 | +4 / −4 | +4 / −2 | 6 | 5 | 2 |
+| unaided draw 1 | 40 | 0 | 11 | +4 / −3 | +6 / −1 | +2 / −4 | +3 / −1 | 5 | 2 | 4 |
+| unaided draw 2 | 40 | 2 | 11 | +6 / −1 | +5 / −2 | +2 / −0 | +1 / −1 | 1 | 3 | -2 |
+| balance | 16 | 0 | 3 | +3 / −0 | +2 / −0 | +0 / −0 | +0 / −1 | 0 | 1 | -1 |
+| order | 15 | 1 | 2 | +1 / −0 | +1 / −0 | +0 / −0 | +0 / −0 | 0 | 0 | 0 |
+| grid | 16 | 1 | 14 | +6 / −2 | +7 / −2 | +4 / −3 | +3 / −1 | 4 | 4 | 1 |
+| logic | 16 | 0 | 0 | +0 / −0 | +0 / −0 | +0 / −0 | +0 / −0 | 0 | 0 | 0 |
+| riddle | 13 | 0 | 1 | +0 / −0 | +1 / −0 | +0 / −0 | +1 / −0 | 1 | 0 | 1 |
+| rule | 4 | 0 | 2 | +0 / −2 | +0 / −1 | +0 / −1 | +0 / −0 | 1 | 0 | 1 |
+| evidence | 16 | 0 | 5 | +3 / −0 | +4 / −1 | +1 / −0 | +1 / −0 | 1 | 1 | 0 |
+| games | 24 | 0 | 4 | +0 / −4 | +0 / −0 | +0 / −4 | +0 / −0 | 4 | 0 | 4 |
 
 ### Where did the gate combine the two clues?
 

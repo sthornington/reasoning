@@ -528,6 +528,7 @@ def sequence_jobs():
                             import dense_shared
                             import dense_signal
                             import dense_stage
+                            import dense_static_reason
                             import dense_super
                             import dense_super_fit
                             import dense_super_tools
@@ -715,13 +716,13 @@ def sequence_jobs():
                             yield dense_cue_precision.job()
                             yield from cue_tools[1:]
                             yield from scale_reason[2:4]
-                            yield from dense_cue_trial.study.jobs("reason")
+                            yield from dense_static_reason.sorts.jobs("reason")
                             yield from scale_reason[4:]
                             for layout in dense_scale_train.CUTS:
                                 yield dense_decision_fit.job(layout)
                                 yield from dense_scale_trial.followup(layout, "tools")
                             yield from signed[6:]
-                            yield from dense_reversal_trial.study.jobs("reason")
+                            yield from dense_static_reason.verdicts.jobs("reason")
                             for layout in dense_scale_train.CUTS:
                                 yield from dense_scale_trial.followup(layout, "reason")
                             yield from baseline[2:]

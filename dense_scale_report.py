@@ -8,6 +8,7 @@ import dense_decision_report as decisions
 import dense_reversal_trial as reversal
 import dense_scale_pairs as paired_tools
 import dense_scale_trial as t
+from dense_static_reason import verdicts as verdict_trials
 from followups import row
 from width_study import read
 
@@ -53,7 +54,7 @@ def versions(k, mode, panel):
         dest = t.marker(k, arm, mode)
         if dest.exists():
             yield arm, dest, t.checked(t.key(k, arm), mode, inputs=panel)
-    trial = reversal.study
+    trial = verdict_trials
     for arm in trial.ORDER:
         dest = trial.marker(k, arm, mode)
         if dest.exists():
@@ -221,6 +222,85 @@ def diagnostics():
     return out
 
 
+def crossed_counts(reference, cc, cl, lc, ll):
+    """First letter selects the cut, second the origin of the scale changes."""
+    a, b, c, d = (reference & hits for hits in (cc, cl, lc, ll))
+
+    def change(old, new):
+        return f"+{len(new - old)} / −{len(old - new)}"
+
+    interaction = Counter(
+        int(uid in a) - int(uid in b) - int(uid in c) + int(uid in d)
+        for uid in reference
+    )
+    return (
+        len(reference),
+        len(a & b & c & d),
+        len(a | b | c | d),
+        change(a, c),
+        change(b, d),
+        change(a, b),
+        change(c, d),
+        interaction[1] + interaction[2],
+        interaction[-1] + interaction[-2],
+        len(a) + len(d) - len(b) - len(c),
+    )
+
+
+def crossed_report(gold, trials, panel):
+    versions = {
+        (cut, arm): results for cut, runs in trials.items() for arm, _, results in runs
+    }
+    order = (
+        (t.p.CONDITIONAL, e.OWN),
+        (t.p.CONDITIONAL, e.MOVED),
+        (t.p.LOCAL, e.MOVED),
+        (t.p.LOCAL, e.OWN),
+    )
+    if not set(order) <= versions.keys():
+        return []
+    cases = [gold, *(versions[key] for key in order)]
+    rows = []
+    if panel is None:
+        catalog = read(paired_tools.g.h.x.h.SNAPSHOT)
+        for task in paired_tools.TESTS:
+            pairs = paired_tools.keys(task, catalog)
+            hits = [case[task] for case in cases]
+            rows.append(row(task + " singles", *crossed_counts(*hits)))
+            complete = [paired_tools.paired(pairs, x) for x in hits]
+            rows.append(row(task + " pairs", *crossed_counts(*complete)))
+        title = "Which tool successes depended on the source of the scale changes?"
+    else:
+        questions = panel[0][0]
+        draws = [
+            {q.uid.rsplit("-", 1)[0] for q in questions[j : j + 112]} for j in (0, 112)
+        ]
+        if any(len(x) != 56 for x in draws) or draws[0] & draws[1]:
+            raise ValueError("Incomplete or overlapping reasoning draws")
+        for task in ("unaided", *h.UNAIDED, "evidence", "games"):
+            hits = [case[task] for case in cases]
+            rows.append(row(task, *crossed_counts(*hits)))
+            if task == "unaided":
+                if not set.union(*hits) <= set.union(*draws):
+                    raise ValueError("Unrecognized reasoning pair")
+                for j, draw in enumerate(draws, 1):
+                    counts = crossed_counts(*(draw & x for x in hits))
+                    rows.append(row("unaided draw " + str(j), *counts))
+        title = "Which reasoning successes depended on the source of the scale changes?"
+    return [
+        "### " + title,
+        "",
+        "Each row covers only cases the 120B teacher solved. All counts cases solved by all four files. Any counts those solved by at least one. We changed one factor at a time from Conditional (C) to Local (L). Each cell shows successes gained and lost on the same cases. The first two changes replace 49 retained groups while fixing the scale changes on 549 common groups. The next two replace the scale changes while fixing the groups.",
+        "",
+        "Own and Moved count cases where more of the two files using their own or the other cut’s scales succeeded, respectively. Ties count in neither. Net is total successes with own scales minus total successes with transferred scales. One case can contribute twice. These are descriptive comparisons on reused development tests.",
+        "",
+        "| Test | Teacher | All | Any | Swap groups, C scales | Swap groups, L scales | Swap scales, C groups | Swap scales, L groups | Own | Moved | Net |",
+        "|---|" + "---:|" * 10,
+        *rows,
+        "",
+    ]
+
+
 def deployment(mode, teachers):
     if not any(t.marker(k, e.OWN, mode).exists() for k in f.CUTS):
         return []
@@ -292,6 +372,7 @@ def deployment(mode, teachers):
         *costs,
         "",
         *(paired_tools.report(gold, wide, trials) if tools else []),
+        *crossed_report(gold, trials, panel),
     ]
 
 
