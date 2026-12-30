@@ -22,6 +22,7 @@ import dense_shield13_report as shield
 import dense_system_report as system_state
 import dense_threshold_report as thresholds
 import dense_tile_report as tiles
+import dense_value_report as value
 from followups import row
 from width_study import read
 
@@ -628,4 +629,5 @@ def report(teachers):
         *fresh.report(),
         *system_state.report(),
         *partial.report(),
+        *value.report(),
     ]

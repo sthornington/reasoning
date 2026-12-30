@@ -10669,6 +10669,8 @@ The six student files were frozen before the teacher ran. No student gets the te
 
 The [fresh comparison](reports/cognition.md#what-transfers-to-two-fresh-draws-with-fixed-inference) also counts successes the teacher missed. Including them, Dual solved 52 of 96 unaided pairs and the edit solved 49. Neither edit nor request order changed the 1,523,447,040-byte deployment size. These games test execution after two legal observations. Both observations suffice to deduce the mapping, so winning gives little evidence about choosing the most informative experiment. Supplied evidence tests reading. It leaves independent search untested here.
 
+**The first 2.63B result failed the conservation test.** Conditional Dual occupies 1,259,613,440 bytes. It held on to two of the 50 teacher reasoning successes that the wider Dual solved. It dropped 24 on each draw and gained none. Both surviving pairs involved ordering. It kept one of 16 evidence pairs and zero of 17 games won by the wider student. Both request orders gave identical answers and game records. Saving 263,833,600 bytes at that cost rules out this specific cut for deployment.
+
 Logic and riddles account for 24 of the 30 teacher pairs Dual missed. Dual retained one of 15 logic pairs and four of 14 riddles. The edited file kept zero and three. To test whether the student can reuse part of a deduction, we have [separated familiar openings from new structures](reports/cognition.md#can-the-student-reuse-a-partial-deduction). Changing only the ending leaves the same correct answer in 39 of 48 questions. We will score new structures separately and require the saved student to answer without any intervention.
 
 ### Did any execution find the missing answer?

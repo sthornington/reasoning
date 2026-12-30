@@ -479,6 +479,8 @@ def sequence_jobs():
                             import dense_flow
                             import dense_fresh
                             import dense_fresh_trial
+                            import dense_head_capture
+                            import dense_head_pack
                             import dense_history_fit
                             import dense_history_trial
                             import dense_history_year
@@ -582,6 +584,8 @@ def sequence_jobs():
                             import dense_tile_trace
                             import dense_tile_trial
                             import dense_trial
+                            import dense_value_probe
+                            import dense_value_score
                             import dense_verdict
                             import dense_whole
                             import season_trial
@@ -844,6 +848,10 @@ def sequence_jobs():
                                     yield dense_system_check.job()
                                     validate_partial, fit_partial = dense_partial_fit.jobs()
                                     yield validate_partial
+                                    yield from dense_value_probe.jobs()
+                                    yield dense_value_score.job()
+                                    yield dense_head_capture.job()
+                                    yield dense_head_pack.job()
                                     yield from dense_fresh_trial.jobs()
                                     yield from dense_partial.jobs()
                                     yield fit_partial

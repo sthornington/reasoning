@@ -43109,6 +43109,7 @@ Each student ran in the original and shuffled orders. Changes count different qu
 |---|---|---:|---:|---:|---:|
 | parent | dual | 0 | 0 | 0 | 0 |
 | parent | joint | 0 | 0 | 0 | 0 |
+| conditional | dual | 0 | 0 | 0 | 0 |
 
 Count a student success once and only if it repeated in both orders. Kept and Missed partition the teacher successes. Extra counts student successes the teacher missed.
 
@@ -43136,6 +43137,17 @@ Count a student success once and only if it repeated in both orders. Kept and Mi
 | parent | joint | rule | 3 | 3 | 2 | 1 | 1 |
 | parent | joint | evidence | 14 | 16 | 14 | 2 | 0 |
 | parent | joint | games | 14 | 24 | 14 | 10 | 0 |
+| conditional | dual | unaided | 2 | 80 | 2 | 78 | 0 |
+| conditional | dual | draw 1 | 1 | 39 | 1 | 38 | 0 |
+| conditional | dual | draw 2 | 1 | 41 | 1 | 40 | 0 |
+| conditional | dual | balance | 0 | 16 | 0 | 16 | 0 |
+| conditional | dual | order | 2 | 16 | 2 | 14 | 0 |
+| conditional | dual | grid | 0 | 16 | 0 | 16 | 0 |
+| conditional | dual | logic | 0 | 15 | 0 | 15 | 0 |
+| conditional | dual | riddle | 0 | 14 | 0 | 14 | 0 |
+| conditional | dual | rule | 0 | 3 | 0 | 3 | 0 |
+| conditional | dual | evidence | 1 | 16 | 1 | 15 | 0 |
+| conditional | dual | games | 0 | 24 | 0 | 24 | 0 |
 
 Individual questions give a separate view. Partition student answers correct in both orders by whether the teacher answered correctly, stopped unfinished or gave a wrong answer. Answering an unfinished question says little about outreasoning a teacher that ran out of time.
 
@@ -43157,12 +43169,21 @@ Individual questions give a separate view. Partition student answers correct in 
 | parent | joint | riddle | 32 | 17 | 16 | 0 | 1 |
 | parent | joint | rule | 32 | 6 | 5 | 1 | 0 |
 | parent | joint | evidence | 32 | 30 | 30 | 0 | 0 |
+| conditional | dual | all | 224 | 18 | 18 | 0 | 0 |
+| conditional | dual | balance | 32 | 0 | 0 | 0 | 0 |
+| conditional | dual | order | 32 | 5 | 5 | 0 | 0 |
+| conditional | dual | grid | 32 | 4 | 4 | 0 | 0 |
+| conditional | dual | logic | 32 | 1 | 1 | 0 | 0 |
+| conditional | dual | riddle | 32 | 0 | 0 | 0 | 0 |
+| conditional | dual | rule | 32 | 1 | 1 | 0 | 0 |
+| conditional | dual | evidence | 32 | 7 | 7 | 0 | 0 |
 
 Edit compares Joint against Dual on the same layout. Cut compares a narrower layout against Parent with the same editing method. Only teacher successes enter these comparisons. Passing an edit requires a strict increase on both unaided draws. Both tests require stability and zero losses on any protected skill, evidence or games. A pass would establish retention relative to the starting student on this panel only.
 
 | Test | Layout | File | Stable | No losses | Both draws improved | Result |
 |---|---|---|---|---|---|---|
 | Edit | parent | joint | yes | no | no | fail |
+| Cut | conditional | dual | yes | no | – | fail |
 
 | Test | Layout | File | Skill | Before | After | Gained | Lost |
 |---|---|---|---|---:|---:|---:|---:|
@@ -43177,6 +43198,17 @@ Edit compares Joint against Dual on the same layout. Cut compares a narrower lay
 | Edit | parent | joint | rule | 2 | 2 | 0 | 0 |
 | Edit | parent | joint | evidence | 16 | 14 | 0 | 2 |
 | Edit | parent | joint | games | 17 | 14 | 5 | 8 |
+| Cut | conditional | dual | unaided | 50 | 2 | 0 | 48 |
+| Cut | conditional | dual | draw 1 | 25 | 1 | 0 | 24 |
+| Cut | conditional | dual | draw 2 | 25 | 1 | 0 | 24 |
+| Cut | conditional | dual | balance | 15 | 0 | 0 | 15 |
+| Cut | conditional | dual | order | 13 | 2 | 0 | 11 |
+| Cut | conditional | dual | grid | 15 | 0 | 0 | 15 |
+| Cut | conditional | dual | logic | 1 | 0 | 0 | 1 |
+| Cut | conditional | dual | riddle | 4 | 0 | 0 | 4 |
+| Cut | conditional | dual | rule | 2 | 0 | 0 | 2 |
+| Cut | conditional | dual | evidence | 16 | 1 | 0 | 15 |
+| Cut | conditional | dual | games | 17 | 0 | 0 | 17 |
 
 Parameters and bytes include the adapter. Buffers are reported GPU allocations for weights, adapter, compute and cache. They exclude host allocations. Seconds measure generation calls including games and exclude model loading. Tokens exclude ignored padding.
 
@@ -43186,6 +43218,8 @@ Parameters and bytes include the adapter. Buffers are reported GPU allocations f
 | parent | dual | mixed | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 276.57 | 189024 |
 | parent | joint | first | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 265.44 | 186851 |
 | parent | joint | mixed | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 277.36 | 186851 |
+| conditional | dual | first | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 225.14 | 178682 |
+| conditional | dual | mixed | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 229.41 | 178682 |
 
 ### Does a saved system message protect the smaller model?
 
@@ -43283,6 +43317,19 @@ Only 96 fitting questions are eligible for training. On the 48 familiar prefixes
 One preliminary update on fitting examples verified gradients, export, reload and restoration. This check used enumerated labels and did not evaluate transfer.
 
 The independent 120B comparison is pending.
+
+### Does an edit learned on other instructions transfer to reasoning?
+
+Block 15 had the largest relative discrepancy in attention values in both narrower models. For each, fit a rank-eight map from its own values to the difference from the wider student on the tool and game instructions. Exclude the first two shared tokens. Compose the map with the value projection and retain the original feed-forward adapter. Forward adds this correction to every token. Reverse subtracts it at identical cost. Training error is the fraction of squared discrepancy remaining before conversion to the deployment format.
+
+| File | Training error | Extra parameters | Extra bytes | Parameters | Bytes |
+|---|---:|---:|---:|---:|---:|
+| conditional | 0.7852 | 32,768 | 65,664 | 2,632,206,336 | 1,259,679,104 |
+| local | 0.7995 | 32,768 | 65,664 | 2,632,206,336 | 1,259,679,104 |
+
+We locked two new draws of 56 pairs each and 16 further negation pairs. The inputs exclude the six-file comparison and the partial-deduction study. Close the work field immediately and compare the distribution for the first answer token with the wider 3.25B Dual student. A change in this measure alone cannot establish a gain in completed reasoning or retention of 120B behavior.
+
+Held-out predictions are pending.
 
 ### Did the tied rows improve independent decisions?
 
