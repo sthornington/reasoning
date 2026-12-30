@@ -77,6 +77,33 @@ def comparisons(results, gold, stable):
     ]
 
 
+def answers(layout, arm, rows, teacher_rows):
+    by_id = {r["uid"]: r for r in teacher_rows}
+    if by_id.keys() != rows.keys():
+        raise ValueError("Unmatched questions")
+    result = []
+    for domain in ("all", *f.h.UNAIDED, "evidence"):
+        group = [
+            i for i, key in by_id.items() if domain == "all" or key["domain"] == domain
+        ]
+        attempted = [by_id[i] for i in group if rows.get(i)]
+        hits = sum(r["correct"] for r in attempted)
+        unfinished = sum(not r["done"] for r in attempted)
+        result.append(
+            row(
+                layout,
+                arm,
+                domain,
+                len(group),
+                len(attempted),
+                hits,
+                unfinished,
+                len(attempted) - hits - unfinished,
+            )
+        )
+    return result
+
+
 def report():
     if not f.INPUTS.is_file():
         return []
@@ -106,13 +133,46 @@ def report():
             "",
         ]
     )
-    checks, resources, performance = [], [], []
+    teacher = f.read(f.TEACHER)
+    rows = teacher["rows"]
+    missed = [r for r in rows if not r["correct"]]
+    time = sum(seconds for seconds, _ in teacher["calls"])
+    tokens = sum(n for _, calls in teacher["calls"] for n, _ in calls)
+    lines.extend(
+        [
+            f"On individual questions the teacher answered {len(rows) - len(missed)} of {len(rows)} correctly. Of the {len(missed)} misses, {sum(not r['done'] and r['length'] == 768 for r in missed)} reached the token limit without an answer, {sum(not r['done'] and r['length'] < 768 for r in missed)} stopped unfinished earlier and {sum(r['done'] for r in missed)} finished with an incorrect answer. Question and game generation took {time:,.2f} seconds for {tokens:,} tokens.",
+            "",
+            "| Skill | Incorrect completed answers | Unfinished answers |",
+            "|---|---:|---:|",
+            *(
+                row(
+                    kind,
+                    sum(r["domain"] == kind and r["done"] for r in missed),
+                    sum(r["domain"] == kind and not r["done"] for r in missed),
+                )
+                for kind in (*f.h.UNAIDED, "evidence")
+            ),
+            "",
+        ]
+    )
+    checks, resources, performance, singles = [], [], [], []
     results, stable = {}, {}
     for k, arm in f.FILES:
         if not t.marker(k, arm).is_file():
             continue
         cfg, runs, records = t.checked(k, arm, study)
         first, mixed = p.ORDERS
+        singles.extend(
+            answers(
+                k,
+                arm,
+                {
+                    uid: all(runs[m][1][uid][0]["correct"] for m in p.ORDERS)
+                    for uid in runs[first][1]
+                },
+                rows,
+            )
+        )
         gaps = parallel.compare(runs[first], runs[mixed], records[mixed]["divergence"])
         checks.append(row(k, arm, gaps[0], *gaps[3:]))
         stable[k, arm] = not any((gaps[0], *gaps[3:]))
@@ -153,6 +213,12 @@ def report():
         "| Layout | File | Skill | Solved | Teacher | Kept | Missed | Extra |",
         "|---|---|---|---:|---:|---:|---:|---:|",
         *performance,
+        "",
+        "Individual questions give a separate view. Partition student answers correct in both orders by whether the teacher answered correctly, stopped unfinished or gave a wrong answer. Answering an unfinished question says little about outreasoning a teacher that ran out of time.",
+        "",
+        "| Layout | File | Skill | Questions | Student correct | Both correct | Teacher unfinished | Teacher wrong |",
+        "|---|---|---|---:|---:|---:|---:|---:|",
+        *singles,
         "",
         *comparisons(results, gold, stable),
         "Parameters and bytes include the adapter. Buffers are reported GPU allocations for weights, adapter, compute and cache. They exclude host allocations. Seconds measure generation calls including games and exclude model loading. Tokens exclude ignored padding.",

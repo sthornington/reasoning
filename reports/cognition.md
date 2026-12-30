@@ -43048,15 +43048,72 @@ How many of the edit's gains and losses in the original server still occur on th
 | mixed | evidence | 1 | 0 | 0 | 0 | 0 | 0 |
 | mixed | games | 3 | 2 | 1 | 2 | 0 | 0 |
 
+### Can selecting among three executions close the reasoning gap?
+
+This retrospective check uses the same development questions with each file separately. Three greedy runs saw each question. They used the original server order, the shuffled server order and the separate-prompt runner. Only one of the identical native replays counts. Each attempt had 768 tokens. The three attempts are correlated and using all three would increase inference cost.
+
+Vote chooses the most frequent normalized answer including its completion status and breaks ties with the native answer. It has no access to the key. Gained and Lost compare Vote to Native on teacher successes. Same counts pairs that at least one execution solved in full. Any counts pairs where at least one execution answered each question correctly, allowing different executions on the two sides. These two columns use the key and give upper bounds restricted to the three observed executions. Missing counts teacher successes beyond even the Any bound.
+
+| File | Skill | Teacher | Native | Vote | Gained | Lost | Same | Any | Missing |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| dual | unaided | 80 | 48 | 47 | 1 | 2 | 51 | 52 | 28 |
+| dual | balance | 16 | 15 | 16 | 1 | 0 | 16 | 16 | 0 |
+| dual | order | 15 | 12 | 11 | 0 | 1 | 13 | 13 | 2 |
+| dual | grid | 16 | 16 | 16 | 0 | 0 | 16 | 16 | 0 |
+| dual | logic | 16 | 1 | 0 | 0 | 1 | 1 | 1 | 15 |
+| dual | riddle | 13 | 3 | 3 | 0 | 0 | 3 | 3 | 10 |
+| dual | rule | 4 | 1 | 1 | 0 | 0 | 2 | 3 | 1 |
+| dual | evidence | 16 | 14 | 13 | 0 | 1 | 15 | 15 | 1 |
+| joint | unaided | 80 | 48 | 47 | 1 | 2 | 54 | 55 | 25 |
+| joint | balance | 16 | 16 | 16 | 0 | 0 | 16 | 16 | 0 |
+| joint | order | 15 | 11 | 12 | 1 | 0 | 14 | 14 | 1 |
+| joint | grid | 16 | 16 | 16 | 0 | 0 | 16 | 16 | 0 |
+| joint | logic | 16 | 1 | 0 | 0 | 1 | 2 | 3 | 13 |
+| joint | riddle | 13 | 3 | 2 | 0 | 1 | 3 | 3 | 10 |
+| joint | rule | 4 | 1 | 1 | 0 | 0 | 3 | 3 | 1 |
+| joint | evidence | 16 | 15 | 13 | 0 | 2 | 15 | 15 | 1 |
+
 ### What transfers to two fresh draws with fixed inference?
 
 We [registered the comparison](ACTIVATIONS.md#does-the-stable-comparison-generalize-to-fresh-questions) before scoring. Each draw has 48 unaided pairs, eight supplied evidence pairs and 12 games. Neither half of a pair earns credit alone. We excluded earlier questions and used new game controls. The task families remain familiar. All six students have fixed weights, a 768-token allowance per turn and a reserved final answer. The 120B teacher controls its own stopping within 768 tokens. No teacher answers go to students. This panel does not test independent search.
 
-All 224 questions and 24 games are locked. The teacher comparison is pending.
+| Skill | Trials | Teacher solved |
+|---|---:|---:|
+| unaided | 96 | 80 |
+| draw 1 | 48 | 39 |
+| draw 2 | 48 | 41 |
+| balance | 16 | 16 |
+| order | 16 | 16 |
+| grid | 16 | 16 |
+| logic | 16 | 15 |
+| riddle | 16 | 14 |
+| rule | 16 | 3 |
+| evidence | 16 | 16 |
+| games | 24 | 24 |
+
+On individual questions the teacher answered 199 of 224 correctly. Of the 25 misses, 23 reached the token limit without an answer, 0 stopped unfinished earlier and 2 finished with an incorrect answer. Question and game generation took 1,065.00 seconds for 96,348 tokens.
+
+| Skill | Incorrect completed answers | Unfinished answers |
+|---|---:|---:|
+| balance | 0 | 0 |
+| order | 0 | 0 |
+| grid | 0 | 0 |
+| logic | 0 | 1 |
+| riddle | 2 | 0 |
+| rule | 0 | 22 |
+| evidence | 0 | 0 |
 
 ### Does a saved system message protect the smaller model?
 
 We [registered a test](ACTIVATIONS.md#does-compression-damage-the-shared-instructions-before-the-question-arrives) of how much damage happened before the model saw any question. The wider Dual file supplies only the keys and values for the shared instructions up to the opening user delimiter. They span 139 reasoning tokens, 134 tool tokens and 165 game tokens. No question, evidence, work or answer is part of the stored prefix. The narrower model processes the rest with its own weights. This only applies when the system message matches exactly.
+
+Each cache passed an exact write and reload check. The parameter count includes the adapter. The prefix bytes include system token IDs, state metadata and the three sets of keys and values. Using the donor requires only one set of prefixes on the recipient. The wider weights are unnecessary at inference.
+
+| Layout | Parameters | Weights and adapter bytes | Prefix bytes | Total bytes |
+|---|---:|---:|---:|---:|
+| parent | 3,245,718,528 | 1,523,447,040 | 46,654,380 | 1,570,101,420 |
+| conditional | 2,632,173,568 | 1,259,613,440 | 46,654,380 | 1,306,267,820 |
+| local | 2,632,173,568 | 1,259,613,440 | 46,654,380 | 1,306,267,820 |
 
 ### Did the tied rows improve independent decisions?
 

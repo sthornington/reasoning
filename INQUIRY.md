@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+The 120B teacher solved 80 of 96 unaided pairs on two fresh draws. On earlier questions, even an answer key choosing among three runs of the edited student could retain only 55 of 80 teacher successes. Voting retained 47. Most of the remaining gap involves logic and riddles.
+
 Both 3.25B files now repeat every generated answer after shuffling the questions. Each kept 48 of the 120B teacher’s 80 unaided successes. Editing four rows recovered four teacher successes and lost four others. It gained one evidence pair and dropped from 13 to 11 games. The edit saved no bytes.
 
 Reading prompts individually and then decoding in parallel eliminated the measured order differences in a short, controlled test. Across two files and two draws, shuffling changed 14 of 9,216 next-token choices with grouped prompts and zero with separate prompts. This first test supplied identical histories.
@@ -10640,6 +10642,25 @@ We reused development questions to investigate order sensitivity. The [fresh com
 The [comparison by skill](reports/cognition.md#does-the-separate-prompt-runner-stabilize-autonomous-reasoning) follows the same cases across runtimes. Only one of the five original gains remained a gain. That one also involved ordering. The results give us a reason to check the direction of an edit on each example in its intended runtime. These are different executions of the same development questions, so the rows cannot be counted as separate draws.
 
 The next [attention experiment](reports/cognition.md#does-a-saved-system-message-protect-the-smaller-model) holds the runner fixed. We will exchange the state of the system instructions between widths before the model sees any user text. This tests whether we can reuse a small part of the wider computation across questions.
+
+### What could the teacher solve on the new questions?
+
+**The 120B teacher solved 39 and 41 unaided pairs on the two fresh draws.** It also solved all 16 supplied-evidence pairs and won all 24 games. The total unaided score of 80 out of 96 matches the earlier development score. On the [new questions](reports/cognition.md#what-transfers-to-two-fresh-draws-with-fixed-inference) the teacher got 15 of 16 logic pairs and 14 of 16 riddles. It solved three of 16 rule pairs.
+
+The teacher finished 201 of 224 individual answers and got 199 right. Twenty-two rule questions and one logic question used all 768 tokens without a finished answer. Two finished riddle answers were wrong. A student can pick up a rule pair by finishing on time. We will count that success separately when asking whether the student preserved the teacher's correct decisions.
+
+The six student files were frozen before the teacher ran. No student gets the teacher's answers. Each will use the same 768-token limit, with space reserved for its final answer. The teacher chose when to stop working on its own. Both draws use familiar task families. Independent research with tools remains a separate test.
+
+### Did any execution find the missing answer?
+
+**Most of the teacher's missing successes were out of reach even with the answer key.** The [selection check](reports/cognition.md#can-selecting-among-three-executions-close-the-reasoning-gap) reuses three development runs per file. The teacher solved 80 unaided pairs. For each student, Vote takes the most frequent answer to each question and uses the separate-prompt runner in a tie. The last two columns allow an impossible advantage at deployment because they consult the correct answer.
+
+| File | Separate prompts | Vote | Pick a run per pair with key | Pick a run per question with key |
+|---|---:|---:|---:|---:|
+| Dual | 48 | 47 | 51 | 52 |
+| Four-row edit | 48 | 47 | 54 | 55 |
+
+Each entry counts the teacher's successes that the file retained. With both files, voting gained one teacher pair and lost two. Even choosing each answer independently by its correctness left 28 teacher pairs missing for Dual and 25 for the edited file. Of those 25, thirteen were logic pairs and ten were riddles. The three executions differ in request handling, use greedy decoding and share weights within each row. This result limits what selection among those executions could recover. A deliberately different reasoning strategy remains untested by this comparison.
 
 ### Did the four-row edit transfer to Conditional?
 
