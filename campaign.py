@@ -435,7 +435,17 @@ def sequence_jobs():
                             yield rule_vote_blind.teacher_job()
                             yield from rule_vote_scope.jobs()
                             yield from rule_vote_blind.diagnostic_jobs()
+                            import dense_repack
+                            import dense_signal
+                            import dense_trial
+
+                            yield Work("intact-codes-inputs", dense_repack.FIT, ("./torch-run", "dense_repack.py", "prepare"), (dense_repack.SOURCE,))
+                            yield Work("intact-codes-pack", dense_repack.DONE, ("./torch-run", "dense_repack.py", "pack"), (dense_repack.SOURCE,))
+                            yield dense_repack.job()
+                            yield Work("intact-codes-fit", dense_trial.edits.DONE, ("./torch-run", "dense_codes.py"), (dense_repack.TRACED, dense_repack.DONE))
+                            yield Work("intact-codes-held", dense_signal.DONE, ("./torch-run", "dense_signal.py"), (dense_trial.edits.DONE,))
                             yield from rule_vote_bits_trial.early_jobs()
+                            yield from dense_trial.early()
                             yield from rule_vote_allowance.jobs()
                             protected = rule_vote_conditional.WIDE
                             for k in (*protected.ARMS, protected.reset):
@@ -452,6 +462,7 @@ def sequence_jobs():
                             yield rule_vote_head.teacher_job()
                             yield from rule_vote_bits_trial.extra_jobs()
                             yield from rule_vote_allowance.extra_jobs()
+                            yield from dense_trial.later()
                             yield from rule_vote_conditional.extra_jobs()
                             yield from rule_vote_product_trial.extra_jobs()
                             yield from rule_vote_project_eval.further_jobs()

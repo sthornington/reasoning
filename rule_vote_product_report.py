@@ -196,6 +196,7 @@ def tool_retention(studies):
 
 
 def conditional():
+    import dense_report
     import rule_vote_allowance as allowance
     import rule_vote_bits_replay as bits_replay
     import rule_vote_bits_trial as bits_trial
@@ -235,6 +236,7 @@ def conditional():
         *scope.report(),
         *scope.report(allowance.MODE),
         *allowance.report(),
+        *dense_report.report(),
     ]
 
 

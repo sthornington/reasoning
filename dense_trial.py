@@ -1,0 +1,201 @@
+"""Independent tool trajectories and 768-token reasoning for the same dense files."""
+
+import sys
+
+import dense_codes as edits
+import rule_anchor as trained
+import rule_card_live as search
+import rule_joint_report as joint
+from binding_portable import checksum
+from inquiry import write
+from skills_probe import digest
+from width_study import read
+
+d = edits.d
+L = d.prior.live
+LAST = "organized-repeat"
+ORDER = (
+    d.ORIGINAL,
+    d.PACKED,
+    d.ARMS[0],
+    d.ARMS[1],
+    d.ARMS[4],
+    d.ARMS[2],
+    d.ARMS[3],
+    LAST,
+)
+ADAPTED = ("tools", "resident")
+MODES = ("direct", "reserve", "ordinary", *ADAPTED)
+PANELS = {
+    "direct": ORDER,
+    "reserve": ORDER,
+    "ordinary": (d.ORIGINAL, d.PACKED, d.ARMS[0], d.ARMS[4], LAST),
+    "tools": ORDER,
+    "resident": (d.ORIGINAL, d.PACKED, d.ARMS[0], d.ARMS[4], LAST),
+}
+TEACHER = L.path("teacher", "ordinary")
+
+
+def marker(k, mode):
+    if k not in PANELS[mode]:
+        raise ValueError("Unknown comparison")
+    return d.ROOT / mode / (k + ".json")
+
+
+def model(k):
+    return d.model(d.ORIGINAL if k == LAST else k)
+
+
+def info(k):
+    if k in (LAST, d.ORIGINAL):
+        return d.source()
+    if k == d.PACKED:
+        return d.packed()
+    return edits.records()["files"][k]
+
+
+def config(k, mode):
+    marker(k, mode)
+    policy = {"tools": "direct", "resident": "reserve"}.get(mode, mode)
+    if policy == "direct":
+        cfg = search.config("intact-restored", policy)
+        if (
+            cfg["model"] != d.WEIGHTS
+            or cfg["adapter"] is not None
+            or cfg["widths"] != [edits.N] * 26
+        ):
+            raise ValueError("Incompatible source")
+    else:
+        cfg = L.spec(d.prior.t.INTACT, "reserve")
+        if cfg["model"] != d.WEIGHTS:
+            raise ValueError("Different reference")
+        cfg.update(
+            runtime=search.c.m.runtime.checked(), teacher=read(TEACHER)["checksum"]
+        )
+    if mode in ADAPTED:
+        if trained.config()["model"] != d.WEIGHTS:
+            raise ValueError("Different adapter parent")
+        cfg["adapter"] = trained.checked()["plain"]["sha256"]
+    return {
+        **cfg,
+        "mode": policy,
+        "role": "dense-" + k,
+        "model": info(k)["model"],
+        "method": "native-codes-plain" if mode in ADAPTED else "native-codes",
+    }
+
+
+def groups(doc, cfg):
+    if cfg["mode"] == "direct":
+        data = doc["data"]
+        if doc["config"] != cfg or digest(data) != doc["digest"]:
+            raise ValueError("Changed search")
+        result = (
+            search.results("direct", data, cfg)
+            if cfg["adapter"]
+            else search.c.score(data, cfg)
+        )
+        scores = joint.categories("direct", result)
+        return {
+            "search": scores["All searches"][1],
+            "reading": scores["All readings"][1],
+        }
+    _, pairs, domains = L.check(doc, cfg)
+    h = {key: {q for q in rows if pairs[q]} for key, rows in domains.items()}
+    h["unaided"] = set.union(*(vals for k, vals in h.items() if k != "evidence"))
+    h["games"] = {g["uid"] for g in doc["games"] if g["correct"]}
+    return h
+
+
+def replay(doc, mode):
+    if mode == "direct":
+        return [doc["data"][key]["rows"] for key in ("first", "second")]
+    return [doc["rows"], doc["games"], [v for _, calls in doc["calls"] for v in calls]]
+
+
+def checked(k, mode, file=None):
+    cfg = config(k, mode)
+    doc = read(file or marker(k, mode))
+    scores = groups(doc, cfg)
+    if k == LAST:
+        checked(d.ORIGINAL, mode)
+        if replay(doc, cfg["mode"]) != replay(
+            read(marker(d.ORIGINAL, mode)), cfg["mode"]
+        ):
+            raise ValueError("Changed original replies")
+    return scores
+
+
+def run(k, mode):
+    cfg = config(k, mode)
+    path = model(k)
+    dest = marker(k, mode)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(".pending.json")
+    if checksum(path) != cfg["model"]:
+        raise ValueError("Changed GGUF")
+    adapter = trained.path("plain") if mode in ADAPTED else None
+    if cfg["mode"] == "direct":
+        data = search.collect(
+            cfg["role"], cfg["mode"], path, cfg, adapter, dest.with_suffix(".log")
+        )
+        write(tmp, {"config": cfg, "data": data, "digest": digest(data)})
+    else:
+        L.run_plan(
+            tmp,
+            cfg,
+            model_path=path,
+            executable=search.c.m.runtime.SERVER,
+            adapter=adapter,
+        )
+    if checksum(path) != cfg["model"] or cfg != config(k, mode):
+        raise ValueError("Changed deployment")
+    scores = checked(k, mode, tmp)
+    tmp.replace(dest)
+    print("Verified", k, mode, {key: len(v) for key, v in scores.items()}, flush=True)
+
+
+def job(k, mode):
+    import campaign
+
+    order = PANELS[mode]
+    deps = [d.DONE, d.TRACED]
+    if k not in (d.PACKED, d.ORIGINAL):
+        deps.append(edits.DONE)
+    if k != d.ORIGINAL:
+        deps.append(marker(order[order.index(k) - 1], mode))
+    if mode in ADAPTED:
+        deps.extend([trained.DONE, marker(k, "direct")])
+    if mode == "resident":
+        deps.extend([marker(k, "tools"), marker(k, "reserve")])
+    if mode in ("reserve", "ordinary"):
+        deps.extend([TEACHER, L.INPUTS, marker(k, "direct")])
+    return campaign.Work(
+        "intact-codes-" + mode + "-" + k,
+        marker(k, mode),
+        (*d.job().command[:-2], "dense_trial.py", k, mode),
+        tuple(deps),
+    )
+
+
+def early():
+    for k in ORDER:
+        yield job(k, "direct")
+    yield job(d.ORIGINAL, "reserve")
+    for k in ORDER:
+        yield job(k, "tools")
+    for k in ORDER[1:4]:
+        yield job(k, "reserve")
+
+
+def later():
+    for k in ORDER[4:]:
+        yield job(k, "reserve")
+    for k in PANELS["ordinary"]:
+        yield job(k, "ordinary")
+    for k in PANELS["resident"]:
+        yield job(k, "resident")
+
+
+if __name__ == "__main__":
+    run(*sys.argv[1:])

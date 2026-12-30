@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-The corrected 1.38 GB student improved from 716 to 746 complete answers out of 864 at the same file size. Matched changes to nearby weights reached 732. The 1.62 GB parent scored 770 and still solved 35 questions the corrected student missed. The best compact result on broader reasoning was six of 96 unaided pairs and zero wins in 24 games.
+The corrected 1.38 GB student improved from 716 to 746 answers with the evidence provided, but completed six fewer searches. Seven of the nine newly broken searches failed at the first request. On a second student, the same correction improved searches and hurt reading. Neither student preserved all of its parent’s successes.
+
+[The stronger reasoning student](INQUIRY.md#does-code-correction-transfer-to-the-stronger-student) shrank from 1.86 GB to 1.52 GB with all channels intact. Its corrected file completed 27 of 192 searches and 28 of 48 reading tasks. Its parent completed 29 and 36. The 120B teacher completed 188 and 48 with time to deliberate.
 
 [Correcting the feed-forward layers](INQUIRY.md#can-changing-selected-codes-recover-complete-answers) improved scores at 20 of 24 stations and tied at four. Adding the vocabulary correction brought the score to 745. On [broader reasoning](INQUIRY.md#did-the-compact-files-retain-broader-reasoning) the teacher solved 17 pairs with the same 24-token deadline. With longer deliberation it solved 80 pairs and won all 24 games.
 
@@ -9242,6 +9244,42 @@ We [applied the same correction to the feed-forward layers](ACTIVATIONS.md#can-t
 The layer correction beat guided precision at 20 station pairs and tied at four, counting 36 questions per station pair. Compared directly with the matched change it won at twelve, tied at nine and lost at three. The corrected file gained 23 answers and lost nine against that control. The matched change itself improved on guided precision by 16 answers, so the full improvement of 30 cannot be attributed to the choice of coordinates.
 
 The separate corrections shared 14 fixes. Adding the vocabulary correction to the corrected layers gained four answers and lost five. The layer correction alone still missed 118 answers the deliberating teacher got right, including 108 wrong decisions and ten citation errors. These are reused comparisons with evidence already supplied. They do not measure finding evidence independently.
+
+### Where did autonomous searches break?
+
+**The edit with the most correct supplied answers lost six searches on net.** At 1.38 GB, the layer correction recovered three searches and lost nine against guided precision. Seven losses involved a wrong or missing first request. In the other two the student made the right calls and gave an incorrect answer or citation. All 48 reading outcomes were unchanged. The [full search comparison](reports/cognition.md#which-tool-decisions-changed-after-correcting-the-smaller-model) records failures at each stage and both teacher budgets.
+
+| File | Answers with evidence /864 | Searches /192 | Read /48 | Searches lost vs 1.62 GB | Searches missed vs teacher at 768 |
+|---|---:|---:|---:|---:|---:|
+| 1.62 GB parent | 770 | 136 | 43 | 0 | 55 |
+| Guided precision | 716 | 121 | 43 | 18 | 70 |
+| Shuffled precision | 722 | 115 | 43 | 23 | 75 |
+| Corrected vocabulary | 730 | 121 | 43 | 16 | 70 |
+| Corrected layers | 746 | 115 | 43 | 23 | 76 |
+| Matched layer changes | 732 | 122 | 43 | 17 | 69 |
+| Both corrections | 745 | 120 | 43 | 18 | 71 |
+
+The teacher solved 47 searches with 24 tokens per action and 188 with 768. The layer correction still missed 16 of the teacher’s 47 short successes. The unchanged reading results here refer to the two catalogs. The 864 supplied comparisons use a separate set of records and questions.
+
+### Does code correction transfer to the stronger student?
+
+**We saved 336,519,168 bytes on the stronger reasoning student and kept its full channel layout.** This [organized 3.22B student](reports/cognition.md#can-the-correction-transfer-to-a-stronger-reasoning-student) stores 3,244,981,248 parameters including padding. The original file occupies 1,858,489,248 bytes. Each new file occupies 1,521,970,080 bytes, a reduction of 18.11%. Reported search buffers fell from 3,689.79 to 3,368.86 MiB. There is no separate adapter in this comparison.
+
+The [new activation map](ACTIVATIONS.md#can-code-correction-protect-the-stronger-student) includes the middle of calculations and pending requests. On 256 held states, the average normalized squared error of the 26 feed-forward outputs [fell from 0.02327 to 0.00901](reports/cognition.md#how-much-error-remained-on-other-calculations-and-requests), a 61.3% reduction. Moving the same distance at nearby coordinates increased the error to 0.02529. The correction used 9,225,565 existing three-bit values in 52 matrices. The separate vocabulary correction preserved 253 of 256 initial choices, one more than the uncorrected table.
+
+| Student at 24 tokens per action | Search /192 | Read /48 | Searches lost vs source | Readings lost vs source | Missed searches vs teacher at 768 |
+|---|---:|---:|---:|---:|---:|
+| Organized 1.86 GB | 29 | 36 | 0 | 0 | 159 |
+| Uniform 1.52 GB | 21 | 36 | 9 | 4 | 167 |
+| Corrected layers | 27 | 28 | 5 | 9 | 161 |
+| Matched layer changes | 21 | 36 | 10 | 5 | 167 |
+| Corrected vocabulary | 22 | 36 | 8 | 4 | 166 |
+| Matched vocabulary changes | 23 | 31 | 7 | 7 | 165 |
+| Both corrections | 26 | 30 | 6 | 7 | 162 |
+
+Against uniform compression the layer correction [gained seven searches and lost one](reports/cognition.md#does-the-same-correction-preserve-the-organized-students-searches). It also got eight fewer reading tasks right. The largest obstacle already existed in the source. It made a wrong or missing first request in 154 of the 192 searches. Reloading it after all six variants reproduced every original action.
+
+The reduction in isolated layer error repeated across both students. The change in autonomous search performance reversed direction. Both students belong to the same model family, and the calibration tasks changed. These results cannot establish transfer to a different architecture or teacher.
 
 ### Did the compact files retain broader reasoning?
 
