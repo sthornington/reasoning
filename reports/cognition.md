@@ -45299,6 +45299,7 @@ These retrospective comparisons use the same 224 questions. The top table gives 
 | self | 61 | 42 | 2 | 0 | 3,585.38 | 38.69 | 10713 |
 | dual | 95 | 70 | 207 | 0 | 3,585.38 | 204.71 | 165524 |
 | rotated | 129 | 91 | 165 | 0 | 3,585.38 | 205.41 | 151072 |
+| alternate | 130 | 91 | 153 | 0 | 3,585.38 | 203.79 | 144894 |
 
 The rotated file is compared with each baseline. All answers includes every prompt. Other rows include only teacher successes. Gains and losses count the specific successes that differ between the two files. Net and the 95% interval are percentage points. We resampled whole four-question groups 2,000 times, keeping 28 groups from each structural class per draw. This describes variability across the observed structures. It cannot correct for earlier exploration, repeated names or selection of this task family.
 
@@ -45314,6 +45315,11 @@ The rotated file is compared with each baseline. All answers includes every prom
 | dual | count | 59 | 5 | 20 | 18 | 3 | +25.4 | +12.1 to +39.3 |
 | dual | equivalent | 54 | 3 | 20 | 19 | 2 | +31.5 | +18.0 to +44.6 |
 | dual | groups | 15 | 0 | 1 | 1 | 0 | +6.7 | +0.0 to +20.0 |
+| alternate | all answers | 224 | 130 | 129 | 12 | 13 | -0.4 | -4.5 to +3.6 |
+| alternate | answers | 154 | 91 | 91 | 8 | 8 | +0.0 | -4.5 to +4.5 |
+| alternate | count | 59 | 19 | 20 | 4 | 3 | +1.7 | -6.3 to +9.8 |
+| alternate | equivalent | 54 | 18 | 20 | 4 | 2 | +3.7 | -3.3 to +10.4 |
+| alternate | groups | 15 | 0 | 1 | 1 | 0 | +6.7 | +0.0 to +20.0 |
 
 ### Does the rotated direction transfer to five clues?
 
@@ -45325,7 +45331,27 @@ The independent teacher decisions are pending.
 
 The [transfer test](ACTIVATIONS.md#can-a-single-direction-add-the-missing-logic-to-dual) copies two frozen vectors from the final adapter of edited Self to the least active slot in Dual. The projected control copies the vectors from the earlier projection into Self's output space. Removed leaves the slot silent. All comparisons use the existing development cases. The two students share a base model.
 
-The three exports are pending.
+Dual's last direction accounted for 0.06719% of the squared adapter response on the 672 calibration histories. All three exports preserve Dual's 3,245,718,528 parameters and file size.
+
+The native decoder reopens Dual after all three exports and must repeat its choices. The target is a work opening. On the remaining histories any change in the next token counts as a disturbance.
+
+| Histories | File | Cases | Target in Dual | Target after | Changed choices |
+|---|---|---:|---:|---:|---:|
+| deductions | rotated | 128 | 6 | 128 | 122 |
+| deductions | projected | 128 | 6 | 0 | 6 |
+| deductions | removed | 128 | 6 | 7 | 1 |
+| rules | rotated | 224 | 4 | 224 | 220 |
+| rules | projected | 224 | 4 | 0 | 4 |
+| rules | removed | 224 | 4 | 4 | 0 |
+| middle | rotated | 64 | 0 | 0 | 0 |
+| middle | projected | 64 | 0 | 0 | 0 |
+| middle | removed | 64 | 0 | 0 | 0 |
+| end | rotated | 64 | 0 | 0 | 0 |
+| end | projected | 64 | 0 | 0 | 0 |
+| end | removed | 64 | 0 | 0 | 0 |
+| tools | rotated | 64 | 0 | 0 | 0 |
+| tools | projected | 64 | 0 | 0 | 0 |
+| tools | removed | 64 | 0 | 0 | 0 |
 
 ### Can we choose compact attention weights from their effect on the final prediction?
 

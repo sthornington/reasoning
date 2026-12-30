@@ -937,13 +937,15 @@ def sequence_jobs():
                                     parent_slots = list(dense_parent_slot.jobs())
                                     yield from parent_slots[:2]
                                     yield from reversed(rule_openings[:2])
+                                    # Compare complete actions and games soon after the
+                                    # opening transfers. Keep both matched controls queued.
+                                    yield from parent_slots[2:7]
                                     yield from (w for w in turns[1:4] if w not in rotated)
                                     yield dense_rule_deadline.job()
-                                    yield from parent_slots[2:6]
                                     yield from rule_openings[2:]
                                     yield from dense_opening_length.jobs()
                                     yield from confirmation[1:]
-                                    yield from parent_slots[6:]
+                                    yield from parent_slots[7:]
                                     yield from starts
                                     yield from full_actions[5:]
                                     yield from (w for w in turns[4:] if w not in rotated)
