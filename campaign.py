@@ -508,6 +508,7 @@ def sequence_jobs():
                             import dense_route_native
                             import dense_route_trial
                             import dense_select
+                            import dense_shared
                             import dense_signal
                             import dense_stage
                             import dense_super
@@ -648,14 +649,24 @@ def sequence_jobs():
                             yield from dense_survivor_trial.jobs("residual")
                             yield dense_contrast.job()
                             yield from dense_survivor_trial.jobs("tools")
-                            yield from dense_route_trial.jobs("tools")
+                            recalibrated = tuple(dense_route_trial.jobs("tools"))
+                            first_layout = len(dense_route_trial.ORDER)
+                            yield from recalibrated[:first_layout]
+                            yield dense_shared.job()
+                            shared_searches = tuple(dense_contrast_trial.transfer.jobs("tools"))
+                            yield shared_searches[0]
+                            yield from recalibrated[first_layout:]
+                            yield from shared_searches[1:]
+                            reasoning = tuple(dense_recover_trial.jobs("reason"))
+                            yield reasoning[0]
                             yield from dense_contrast_trial.jobs("tools")
                             yield from dense_additive_transfer.jobs()
-                            yield from dense_recover_trial.jobs("reason")
+                            yield from reasoning[1:]
                             yield from dense_position_trial.jobs("reason")
                             yield from dense_position_trial.jobs("reason", first=True)
                             yield from dense_survivor_trial.jobs("reason")
                             yield from dense_route_trial.jobs("reason")
+                            yield from dense_contrast_trial.transfer.jobs("reason")
                             yield from dense_contrast_trial.jobs("reason")
                             yield dense_reply_audit.job(dense_thought_free.WIDE)
                             yield from answer_conditions[2:]

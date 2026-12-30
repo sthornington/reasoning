@@ -10109,6 +10109,8 @@ The Local cut chose the wrong tool first 92 times. The Conditional cut chose the
 
 Fitting only the levels of the missing contribution recovered 33 successes and lost three relative to the uncorrected file. It missed 101 successes of the wider student. Including paired changes in the fit yielded 26 successes using compact inputs and 39 using wider inputs. Reopening the original reproduced every action. This comparison uses the same local catalogs as earlier experiments. The two-search difference between 41 and 39 is too small to establish a reliable winner.
 
+The ordering repeated on the second cut. Levels reached 31 of 192 searches, up from nine. It recovered 25 successes and lost three. Including paired changes yielded 15 successes with compact inputs and 24 with wider inputs. Levels still missed 109 successes of the wider student. Both files reopened with every original action intact. Both layouts used the same catalogs, so this repeats the comparison across weight selections only.
+
 ### Can the smaller file reuse the original search adapter?
 
 The [rank-four comparison](reports/cognition.md#did-the-four-search-directions-survive-pruning) removes unused repair slots and leaves the search projection active at 16 layers. The resulting file and adapter together occupy 1,259,541,760 bytes. Recalibrating the four input rows on the compact model’s own activations lowered paired error from 0.948 to 0.761 and from 0.917 to 0.746. Error on the 64 tool histories fell from 0.145 to 0.0075 and from 0.165 to 0.0072. These measurements hold the activations at each layer fixed. We are testing how the smaller deployment handles complete searches.
@@ -10122,6 +10124,23 @@ The [rank-four comparison](reports/cognition.md#did-the-four-search-directions-s
 On a [separate set of 48 pairs](reports/cognition.md#can-exchanging-a-single-residual-coordinate-move-the-decision), exchanging one coordinate at layer 20 in the wider student passed the intervention test on 45. All 36 tool pairs and six logic pairs passed. Three of six riddle pairs passed. The average drop in the margin difference was 17.44 logits, compared with an absolute movement of 0.08 for an orthogonal change of the same length.
 
 Each direction came from the two labeled examples themselves. The result tells us where we can influence a particular comparison. We still need to learn whether those influences can be stored in a compact file that receives only the question. The [weight experiment](ACTIVATIONS.md#which-residual-changes-actually-move-a-decision) uses the 246 passing pairs from 256 training comparisons. The 48 check pairs make no contribution to the weights.
+
+### Can the same four directions help different problems?
+
+**Four directions carried much of the tool decision at layer 20.** We [fixed them on training pairs](reports/cognition.md#do-the-same-four-directions-recur-in-new-decisions) and used the same four for every new prefix. Exchanging those coordinates between examples met the intervention threshold on 45 of 48 check pairs. The mean contrast fell by 17.15 logits. An orthogonal perturbation of equal length moved it by 0.17 in absolute value. A separate control using the four output words produced a mean drop of 0.72.
+
+[Borrowing the wider student's four values](reports/cognition.md#what-does-transferring-the-shared-coordinates-repair) on the same prefix gave the following counts of correct next tokens. The checks supply any preceding work.
+
+| Cut | Task | Compact | Borrow four | Equal distance control | Borrow full residual | Wider |
+|---|---|---:|---:|---:|---:|---:|
+| Local | Tool /72 | 34 | 61 | 35 | 67 | 70 |
+| Conditional | Tool /72 | 36 | 60 | 36 | 60 | 70 |
+| Local | Logic /12 | 10 | 10 | 10 | 12 | 12 |
+| Conditional | Logic /12 | 12 | 12 | 12 | 12 | 12 |
+| Local | Riddle /12 | 7 | 6 | 7 | 10 | 12 |
+| Conditional | Riddle /12 | 9 | 9 | 9 | 9 | 12 |
+
+The tool improvement included 33 gains and six losses on Local, 25 gains and one loss on Conditional. Neither cut gained a logic or riddle answer. Each intervention requires the wider student at runtime. We exported independent repairs that try to predict those four values from surviving inputs. They add 71,680 bytes per file. Complete searches and reasoning remain the deciding tests.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

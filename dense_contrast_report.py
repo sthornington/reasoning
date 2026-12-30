@@ -70,12 +70,20 @@ def diagnostic(k, data):
     return out
 
 
-def available(mode):
+def available(mode, study=t.contrast):
     for k in f.LAYOUTS:
-        for arm in t.ORDER:
-            dest = t.marker(k, arm, mode)
+        for arm in study.ORDER:
+            dest = study.marker(k, arm, mode)
             if dest.exists():
                 yield k, arm, dest
+
+
+def shared_wins(scores):
+    s = t.shared
+    return all(
+        scores[k, s.SHARED] > max(scores[k, m] for m in (f.LIVE, s.DRIFT, s.NEGATIVE))
+        for k in f.LAYOUTS
+    )
 
 
 def wins(scores):
@@ -85,7 +93,7 @@ def wins(scores):
     )
 
 
-def deployment(mode, teachers):
+def deployment(mode, teachers, study=t.contrast):
     tools = mode == v.TOOLS
     h = v.h
     panel = None if tools else h.dataset()
@@ -98,11 +106,11 @@ def deployment(mode, teachers):
         ("search", "reading") if tools else ("unaided", *h.UNAIDED, "evidence", "games")
     )
     starts = {}
-    for k, arm, dest in available(mode):
+    for k, arm, dest in available(mode, study):
         if k not in starts:
             starts[k] = u.checked(u.key(k, f.LIVE), mode, inputs=panel)
-        name = t.key(k, arm)
-        out = t.checked(name, mode, inputs=panel)
+        name = study.key(k, arm)
+        out = study.checked(name, mode, inputs=panel)
         outcomes[k, arm] = len(out[skills[0]])
         for skill in skills:
             ids = out[skill]
@@ -131,10 +139,11 @@ def deployment(mode, teachers):
         costs.append(
             row(name, f"{sum(data['buffers'].values()):,.2f}", f"{seconds:.2f}")
         )
+    label = "shared subspace" if study.shared else "swap-guided edit"
     lines = [
-        "### Did the swap-guided edit recover complete searches?"
+        f"### Did the {label} recover complete searches?"
         if tools
-        else "### Did the swap-guided edit preserve reasoning and games?",
+        else f"### Did the {label} preserve reasoning and games?",
         "",
         "The students have 24 tokens per action and the teacher has 768. All use the same local catalogs for 192 searches and 48 reading controls."
         if tools
@@ -153,7 +162,16 @@ def deployment(mode, teachers):
         *costs,
         "",
     ]
-    if tools and len(outcomes) == len(t.ORDER) * len(f.LAYOUTS):
+    if tools and len(outcomes) == len(study.ORDER) * len(f.LAYOUTS):
+        if study.shared:
+            result = "passed" if shared_wins(outcomes) else "failed"
+            lines.extend(
+                [
+                    f"The search comparison with drift, negative and the original in both layouts {result}. The output-token comparison is additional.",
+                    "",
+                ]
+            )
+            return lines
         result = "passed" if wins(outcomes) else "failed"
         lines.extend(
             [

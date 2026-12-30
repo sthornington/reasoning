@@ -41,6 +41,7 @@ import dense_retention as retention
 import dense_retry_report as extended
 import dense_route_audit as route_audit
 import dense_route_report as routing
+import dense_shared_report as shared
 import dense_signal as signal
 import dense_stage_report as stage
 import dense_super_report as super_report
@@ -457,4 +458,5 @@ def report():
         *routing.report(teacher),
         *route_audit.report(teacher),
         *contrast.report(teacher),
+        *shared.report(teacher),
     ]

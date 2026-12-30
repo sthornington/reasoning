@@ -38425,6 +38425,11 @@ The wider student solved 136 searches and 41 readings. The 120B teacher solved 1
 | local/live | 26 | 2 | 112 | 163 | 1 | 34 | 1 | 8 | 14 | 0 |
 | local/levels | 41 | 6 | 101 | 148 | 1 | 35 | 3 | 9 | 13 | 0 |
 | local/reopen | 11 | 1 | 126 | 177 | 0 | 20 | 3 | 24 | 28 | 0 |
+| conditional/unrepaired | 9 | 2 | 129 | 179 | 0 | 4 | 1 | 38 | 44 | 0 |
+| conditional/wide | 24 | 2 | 114 | 165 | 1 | 31 | 3 | 13 | 17 | 0 |
+| conditional/live | 15 | 0 | 121 | 174 | 1 | 34 | 3 | 10 | 14 | 0 |
+| conditional/levels | 31 | 4 | 109 | 158 | 1 | 32 | 3 | 12 | 16 | 0 |
+| conditional/reopen | 9 | 2 | 129 | 179 | 0 | 4 | 1 | 38 | 44 | 0 |
 
 Costs include the adapter. Allocated buffers and generation time cover one run over the two local catalogs.
 
@@ -38435,6 +38440,13 @@ Costs include the adapter. Allocated buffers and generation time cover one run o
 | local/live | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 15.01 |
 | local/levels | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 14.40 |
 | local/reopen | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 18.51 |
+| conditional/unrepaired | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 22.62 |
+| conditional/wide | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 13.72 |
+| conditional/live | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 10.71 |
+| conditional/levels | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 12.79 |
+| conditional/reopen | 2,639,019,008 | 1,273,305,696 | 3,121.63 | 22.42 |
+
+The test requiring Live to beat both controls on final paired changes and searches across both layouts failed. The reopened files reproduced all original actions.
 
 ### Did the four search directions survive pruning?
 
@@ -38484,6 +38496,30 @@ Recovery measures the reduction in squared distance to the wider final residual 
 | conditional | reverse | 17 | 8 | 46 | -8.02% | 0.48672 | 1.11822 | -14.76% | 0.62192 | 1.91815 |
 | conditional | restore | 24 | 8 | 39 | 0.00% | 0.44867 | 1.16887 | 0.00% | 0.54326 | 2.06661 |
 
+### Did recalibration restore independent tool use?
+
+The wider student completed 136 searches and 41 readings. The 120B teacher completed 188 and 48. Students have 24 tokens per action. The teacher has up to 768. Gained and lost compare with the wider student. Missed and extra compare with the teacher.
+
+| File | Search /192 | Gained | Lost | Missed | Extra | Read /48 | Gained | Lost | Missed | Extra |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| local/restricted | 12 | 1 | 125 | 176 | 0 | 20 | 3 | 24 | 28 | 0 |
+| local/off | 2 | 0 | 134 | 186 | 0 | 29 | 2 | 14 | 19 | 0 |
+| local/wide | 12 | 3 | 127 | 176 | 0 | 18 | 3 | 26 | 30 | 0 |
+| local/live | 16 | 2 | 122 | 172 | 0 | 13 | 2 | 30 | 35 | 0 |
+| local/reverse | 5 | 0 | 131 | 183 | 0 | 27 | 3 | 17 | 21 | 0 |
+| local/restore | 12 | 1 | 125 | 176 | 0 | 20 | 3 | 24 | 28 | 0 |
+
+Buffers are allocations. Seconds sum generation calls over both local catalogs once.
+
+| File | Buffers MiB | Seconds |
+|---|---:|---:|
+| local/restricted | 3,108.50 | 17.90 |
+| local/off | 3,108.50 | 11.51 |
+| local/wide | 3,108.50 | 16.49 |
+| local/live | 3,108.50 | 16.93 |
+| local/reverse | 3,108.50 | 15.28 |
+| local/restore | 3,108.50 | 17.78 |
+
 ### At which action did the compact model lose the search?
 
 Each search contributes to one column at the first departure from the required actions. The first four columns refer to the opening. Source means choosing the wrong tool, Key means the right tool with the wrong argument and Early answer means answering before a required lookup. Bad opening and Bad finish include malformed or unfinished replies. Later request covers any failure at the second required lookup. Extra is a lookup after obtaining the required evidence. Verdict requires correct citations. Every success was reconciled with the original independent score.
@@ -38514,6 +38550,14 @@ All 192 searches are included below. Rows ending in donor disable the block 2 re
 | local/wide | 55 | 22 | 26 | 0 | 19 | 4 | 0 | 4 | 23 | 39 |
 | local/live | 66 | 27 | 28 | 1 | 24 | 0 | 0 | 3 | 17 | 26 |
 | local/levels | 44 | 17 | 38 | 13 | 17 | 0 | 1 | 2 | 19 | 41 |
+| conditional/wide | 52 | 13 | 62 | 0 | 20 | 0 | 0 | 2 | 19 | 24 |
+| conditional/live | 37 | 5 | 125 | 0 | 6 | 0 | 0 | 0 | 4 | 15 |
+| conditional/levels | 48 | 10 | 69 | 0 | 20 | 0 | 0 | 1 | 13 | 31 |
+| rank4/local/restricted | 103 | 27 | 26 | 6 | 5 | 0 | 0 | 2 | 11 | 12 |
+| rank4/local/off | 16 | 2 | 145 | 20 | 0 | 4 | 2 | 0 | 1 | 2 |
+| rank4/local/wide | 80 | 20 | 21 | 28 | 15 | 0 | 1 | 4 | 11 | 12 |
+| rank4/local/live | 61 | 25 | 13 | 27 | 29 | 0 | 0 | 4 | 17 | 16 |
+| rank4/local/reverse | 79 | 27 | 71 | 3 | 0 | 1 | 0 | 0 | 6 | 5 |
 
 The following rows cover only the 188 searches solved by the 120B teacher. Each failure in this table loses a teacher success. The models may reach different histories. These counts alone cannot establish what would happen if an earlier action were corrected.
 
@@ -38541,6 +38585,14 @@ The following rows cover only the 188 searches solved by the 120B teacher. Each 
 | local/wide | 55 | 22 | 24 | 0 | 19 | 4 | 0 | 4 | 22 | 38 |
 | local/live | 65 | 27 | 27 | 1 | 24 | 0 | 0 | 3 | 16 | 25 |
 | local/levels | 44 | 17 | 36 | 13 | 17 | 0 | 1 | 2 | 18 | 40 |
+| conditional/wide | 52 | 13 | 60 | 0 | 20 | 0 | 0 | 2 | 18 | 23 |
+| conditional/live | 37 | 5 | 123 | 0 | 6 | 0 | 0 | 0 | 3 | 14 |
+| conditional/levels | 48 | 10 | 67 | 0 | 20 | 0 | 0 | 1 | 12 | 30 |
+| rank4/local/restricted | 101 | 27 | 24 | 6 | 5 | 0 | 0 | 2 | 11 | 12 |
+| rank4/local/off | 16 | 2 | 143 | 18 | 0 | 4 | 2 | 0 | 1 | 2 |
+| rank4/local/wide | 78 | 20 | 19 | 28 | 15 | 0 | 1 | 4 | 11 | 12 |
+| rank4/local/live | 60 | 25 | 11 | 27 | 29 | 0 | 0 | 4 | 16 | 16 |
+| rank4/local/reverse | 78 | 27 | 68 | 3 | 0 | 1 | 0 | 0 | 6 | 5 |
 
 ### Can exchanging a single residual coordinate move the decision?
 
@@ -38564,6 +38616,73 @@ Positive means the original margin difference favored the expected ordering. Swa
 | Check | all | 48 | 48 | 45 | 17.439 | 0.082 |
 
 Only Fit contributes to training. Check repeats the procedure on separate prompts, using their labels to find new directions. Passing establishes sensitivity to a targeted edit. It cannot establish that an independently deployed student can recover that signal or solve the problem.
+
+### Do the same four directions recur in new decisions?
+
+We [fixed one four-dimensional space](ACTIVATIONS.md#do-four-shared-directions-carry-decisions-to-new-prompts) using only the 246 passing training contrasts at layer 20. Each row shows the average fraction of squared gradient length within the indicated space, including pairs that failed the earlier swap. A large fraction means that a small move along these directions can change the score. It does not measure solution accuracy.
+
+Shared uses the leading four uncentered singular directions. Random uses a seeded orthogonal space. Token uses only the final output rows of the four first-action tokens and the normalization weights. We added Token after inspecting the other two fractions.
+
+| Task | Fit shared | Fit random | Fit token | Check shared | Check random | Check token |
+|---|---:|---:|---:|---:|---:|---:|
+| source | 90.17% | 0.02% | 1.56% | 88.31% | 0.02% | 1.69% |
+| stop | 90.98% | 0.01% | 7.28% | 89.46% | 0.01% | 7.76% |
+| verdict | 92.70% | 0.01% | 4.51% | 91.54% | 0.01% | 4.28% |
+| logic | 18.72% | 0.09% | 0.19% | 19.48% | 0.15% | 0.22% |
+| riddle | 3.68% | 0.10% | 0.14% | 1.02% | 0.14% | 0.23% |
+| all | 71.26% | 0.03% | 3.38% | 69.89% | 0.05% | 3.49% |
+
+### Can a fixed swap move decisions across prompts?
+
+The same projection exchanges the last-position coordinates for each held pair in the wider student. Passed requires an initially positive contrast, a drop above 0.25 logits and a drop larger than the absolute orthogonal effect. Shared and Token give mean signed drops. Random gives the mean absolute effect of moving the shared coordinates in the orthogonal directions instead. The Token exchange uses its own coordinates and can have a different length.
+
+| Task | Pairs | Passed | Shared | Random | Token |
+|---|---:|---:|---:|---:|---:|
+| source | 12 | 12 | 19.396 | 0.151 | -0.057 |
+| stop | 12 | 12 | 24.885 | 0.099 | 1.938 |
+| verdict | 12 | 12 | 17.161 | 0.083 | 1.031 |
+| logic | 6 | 6 | 14.361 | 0.479 | 0.019 |
+| riddle | 6 | 3 | -0.052 | 0.219 | -0.115 |
+| all | 48 | 45 | 17.149 | 0.170 | 0.716 |
+
+### What does transferring the shared coordinates repair?
+
+For each prefix the compact student takes the wider student’s four coordinates at layer 20. Orthogonal moves the same distance in unrelated directions. Full transfers the entire residual at that last position. The zero edit and unmodified replay must restore the original margins and first-token scores. Each transfer needs the wider model.
+
+Correct counts the expected next token on 72 tool, 12 logic and 12 riddle prefixes. The working before the first unequal token is supplied. Gained and Lost compare with the compact baseline. Wider counts correct tokens in the wider student. Missed and Extra compare with Wider. Error is the mean absolute discrepancy in paired logit contrasts from Wider.
+
+| Cut | Transfer | Task | Correct | Gained | Lost | Wider | Missed | Extra | Error |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| local | base | tools | 34 | 0 | 0 | 70 | 38 | 2 | 11.881 |
+| local | base | logic | 10 | 0 | 0 | 12 | 2 | 0 | 19.532 |
+| local | base | riddle | 7 | 0 | 0 | 12 | 5 | 0 | 8.646 |
+| local | shared | tools | 61 | 33 | 6 | 70 | 9 | 0 | 5.866 |
+| local | shared | logic | 10 | 0 | 0 | 12 | 2 | 0 | 16.739 |
+| local | shared | riddle | 6 | 0 | 1 | 12 | 6 | 0 | 8.562 |
+| local | orthogonal | tools | 35 | 1 | 0 | 70 | 37 | 2 | 11.898 |
+| local | orthogonal | logic | 10 | 0 | 0 | 12 | 2 | 0 | 19.495 |
+| local | orthogonal | riddle | 7 | 0 | 0 | 12 | 5 | 0 | 8.750 |
+| local | full | tools | 67 | 38 | 5 | 70 | 3 | 0 | 2.394 |
+| local | full | logic | 12 | 2 | 0 | 12 | 0 | 0 | 2.360 |
+| local | full | riddle | 10 | 3 | 0 | 12 | 2 | 0 | 4.974 |
+| conditional | base | tools | 36 | 0 | 0 | 70 | 35 | 1 | 11.950 |
+| conditional | base | logic | 12 | 0 | 0 | 12 | 0 | 0 | 14.971 |
+| conditional | base | riddle | 9 | 0 | 0 | 12 | 3 | 0 | 9.510 |
+| conditional | shared | tools | 60 | 25 | 1 | 70 | 11 | 1 | 6.403 |
+| conditional | shared | logic | 12 | 0 | 0 | 12 | 0 | 0 | 12.325 |
+| conditional | shared | riddle | 9 | 0 | 0 | 12 | 3 | 0 | 9.823 |
+| conditional | orthogonal | tools | 36 | 0 | 0 | 70 | 35 | 1 | 11.906 |
+| conditional | orthogonal | logic | 12 | 0 | 0 | 12 | 0 | 0 | 15.143 |
+| conditional | orthogonal | riddle | 9 | 0 | 0 | 12 | 3 | 0 | 9.510 |
+| conditional | full | tools | 60 | 25 | 1 | 70 | 11 | 1 | 3.660 |
+| conditional | full | logic | 12 | 0 | 0 | 12 | 0 | 0 | 1.541 |
+| conditional | full | riddle | 9 | 0 | 0 | 12 | 3 | 0 | 3.823 |
+
+### How much does the single-layer edit add?
+
+Each compact export has 2,632,173,568 parameters in 1,259,613,440 bytes. Four extra columns at layer 20 add 35,840 parameters in 71,680 bytes. We checked that rescaling preserved the original four columns and that all saved factors reloaded exactly.
+
+The input rows predict the difference between the wider and compact responses from the 512 training prefix occurrences. Shared writes the four gradient directions. Drift writes the four largest directions of the missing response. Negative subtracts the shared correction. Token writes the space of the four output rows. These files operate independently.
 
 ### Did the tied rows improve independent decisions?
 
