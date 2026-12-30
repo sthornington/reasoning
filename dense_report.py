@@ -7,6 +7,8 @@ import dense_alias_retry as retry
 import dense_atoms_report as atoms
 import dense_bridge_report as bridge
 import dense_count_report as count
+import dense_cross_report as cross
+import dense_cross_tools as cross_tools
 import dense_deduction_report as deduction
 import dense_five_report as five
 import dense_flow_fit as flow_fit
@@ -18,6 +20,7 @@ import dense_output_report as output
 import dense_path_exchange as exchange
 import dense_path_metrics as paths
 import dense_retention as retention
+import dense_retry_report as extended
 import dense_signal as signal
 import dense_stage_report as stage
 import dense_trial as t
@@ -391,10 +394,13 @@ def report():
         *alias.report(),
         *alias.narrow(),
         *retry.report(),
+        *extended.report(),
         *whole.report(),
         *five.calibration(),
         *rank_check.report(),
         *five.report(),
         *bridge.report(),
         *whole.options(),
+        *cross.report(),
+        *cross_tools.report(teacher, diagnostic),
     ]

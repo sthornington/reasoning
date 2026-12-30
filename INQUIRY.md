@@ -1,8 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-On two fresh draws the 1.52 GB student with corrected weights kept 51 of the teacher’s 80 unaided wins. Uniform compression and its 1.86 GB parent each preserved 47 of the teacher’s wins. The correction beat two controls on each draw, but lost ground on evidence and games. Two edits together gave the 1.38 GB student five fully verified letter groups with a controller. It kept none of the six groups the teacher solved in both letters and names when required to pass both forms.
+On two fresh draws the 1.52 GB student with corrected weights kept 51 of the teacher’s 80 unaided wins. Uniform compression and its 1.86 GB parent each preserved 47 of the teacher’s wins. The correction beat two controls on each draw, but lost ground on evidence and games. On the separate puzzles the 120B teacher recovered 15 of 37 unfinished replies on a second attempt. Only two correct retries exceeded the original token allowance. The compact student still missed every group the teacher solved in both letters and names.
 
-[Combining the two edits](INQUIRY.md#did-the-two-weight-edits-work-together) · [Unaided answers](INQUIRY.md#how-much-did-the-answer-format-matter) · [What survived in the smaller student?](INQUIRY.md#what-survived-in-the-smaller-student) · [Do names change the result?](INQUIRY.md#can-the-same-puzzle-change-when-we-rename-the-options) · [What happens when we repair the count?](INQUIRY.md#what-happens-when-we-repair-the-count) · [What did the student learn from final answers?](INQUIRY.md#what-did-the-student-learn-from-final-answers) · [How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
+[A second teacher attempt](INQUIRY.md#what-did-a-second-teacher-attempt-recover) · [Two changing clues](INQUIRY.md#can-a-layer-recover-the-effect-of-combining-two-clues) · [Combining the two edits](INQUIRY.md#did-the-two-weight-edits-work-together) · [Unaided answers](INQUIRY.md#how-much-did-the-answer-format-matter) · [What survived in the smaller student?](INQUIRY.md#what-survived-in-the-smaller-student) · [Do names change the result?](INQUIRY.md#can-the-same-puzzle-change-when-we-rename-the-options) · [What happens when we repair the count?](INQUIRY.md#what-happens-when-we-repair-the-count) · [What did the student learn from final answers?](INQUIRY.md#what-did-the-student-learn-from-final-answers) · [How did compression change the new results?](INQUIRY.md#did-the-seven-pair-loss-repeat-on-new-questions) · [Which logic errors were within reach?](INQUIRY.md#could-the-teacher-guided-logic-edit-move-the-answers-far-enough) · [What happened to searches?](INQUIRY.md#did-correcting-the-full-layer-output-help-the-deployed-model)
 
 The 120B teacher completed one of 64 searches with a short reply allowance. With deliberation it completed all 64 and all 64 readings. On the same simulated tasks the compressed student completed 49 searches and 58 readings with short replies. The eight layers selected for verdict accuracy improved readings to 61 but reduced searches to 47.
 
@@ -9462,7 +9462,20 @@ The teacher finished 38 questions in both forms. It finished another 18 with nam
 
 [The direct comparison](reports/cognition.md#do-the-edited-weights-help-on-whole-puzzles) allows 768 tokens per reply. The teacher chooses when to end its reasoning. The unedited student reached the 741-token work limit on all 136 prompts. Its answer policy then closed that section with three tokens and allowed up to 24 for the final answer. Every answer was a legal choice. Its 33 correct answers are close to the 34 expected from uniform guessing across four options. When a changed clue required a different answer, the student kept the same choice on eight of 17 letter pairs and twelve of 17 named pairs.
 
-The [presentation comparison](reports/cognition.md#what-changes-when-letters-become-names) tracks which groups each model kept, including two teacher wins unique to each presentation. A separate [longer-budget check](ACTIVATIONS.md#can-additional-time-resolve-the-teachers-unfinished-replies) will retry the 37 unfinished prompts without changing these results.
+The [presentation comparison](reports/cognition.md#what-changes-when-letters-become-names) tracks which groups each model kept, including two teacher wins unique to each presentation. The [longer-budget check](ACTIVATIONS.md#can-additional-time-resolve-the-teachers-unfinished-replies) retried all 37 unfinished prompts without changing these results.
+
+### What did a second teacher attempt recover?
+
+**The 120B teacher got 15 more answers right. Thirteen of those replies finished within the original 768 tokens.** We reran each unfinished prompt from the start with a limit of 2,048 tokens. Changing the limit, the batch and the inference context together makes it impossible to assign the improvement to extra thinking time alone. The [second attempts](reports/cognition.md#did-the-teacher-need-more-time-on-unfinished-puzzles) used 52,989 additional output tokens.
+
+| Form | Retried | Right by 768 | Right later | Finished wrong | Still unfinished |
+|---|---:|---:|---:|---:|---:|
+| Letters | 25 | 6 | 1 | 4 | 14 |
+| Names | 12 | 7 | 1 | 2 | 2 |
+
+Keeping every original finished answer and using only these retries for the other questions gave the teacher 114 of 136 answers. Its complete letter groups rose from eight to ten. The name groups rose from eight to fourteen. It solved nine groups in both forms, up from six. This policy gave the teacher a second attempt and more compute. The original score of 99 remains the equal-budget reference for unassisted replies.
+
+[Comparing the same groups](reports/cognition.md#what-if-the-teacher-retries-only-when-time-runs-out) changes the picture more than comparing totals. The 1.52 GB student with the 21-decision controller solved ten groups in both forms, but shared only five of the teacher’s nine wins. Every one of the five extra student wins involved a teacher timeout even after the retry. The 1.38 GB student with both corrections solved one group in both forms and missed all nine the teacher solved.
 
 ### What survived in the smaller student?
 
@@ -9527,8 +9540,17 @@ The five letter groups solved with both corrections were all new wins against th
 | 1.52 GB | 33 | 103 | 0 | 24 | 0 | 0 |
 | 1.52 GB with earlier truth edit | 34 | 102 | 0 | 25 | 0 | 0 |
 | 1.38 GB | 8 | 21 | 107 | 7 | 0 | 0 |
+| 1.38 GB with earlier truth edit | 8 | 25 | 103 | 7 | 0 | 0 |
 
-The wider student’s edit fixed four replies and spoiled three. The compact model gave 26 listed options with letters and three with names. [The separate scores](reports/cognition.md#do-the-edited-weights-help-on-whole-puzzles) count invalid replies against the original performance objective. A [controlled test](ACTIVATIONS.md#did-answer-formatting-hide-successful-reasoning) will restrict the final reply to the four listed options and compare the model’s choice with and without its earlier work.
+The wider student’s edit fixed four replies and spoiled three. The compact model originally gave 26 listed options with letters and three with names. Its edit increased those counts to 29 and four, fixing two answers and losing two. Both compact files missed 92 of the teacher’s 99 correct answers. [The separate scores](reports/cognition.md#do-the-edited-weights-help-on-whole-puzzles) count invalid replies against the original performance objective. A [controlled test](ACTIVATIONS.md#did-answer-formatting-hide-successful-reasoning) will restrict the final reply to the four listed options and compare the model’s choice with and without its earlier work.
+
+### Can a layer recover the effect of combining two clues?
+
+**We are testing which parts of the smaller model still respond to the rule that connects two details.** Suppose a report gives two readings, one above a cutoff and the other below it. Changing the requested site should reverse the answer. Swapping the readings should also reverse it. Doing both should restore the original answer. A model that always prefers one site or one answer will miss some versions.
+
+We registered 112 such groups covering balances, logical relations, evidence and whether a record is missing. Each group requires four answers. We use 32 groups to select a layer, 32 with new wording to check it and 48 for independent evaluation. All 448 prompts are distinct even after removing case identifiers.
+
+The [intervention protocol](ACTIVATIONS.md#which-layer-loses-the-interaction-between-two-instructions) measures how each of 26 layers responds to the cues together in the 1.52 GB and 1.38 GB students. The intervention can borrow activations from a second model. The weight edit must work on one question at a time without that help. The independent comparison allows the 120B teacher and the students up to 768 tokens. We also check actual tool use on two earlier offline catalogs because recognizing a need for evidence alone cannot establish that a student can find and use it.
 
 ### Could the teacher-guided logic edit move the answers far enough?
 

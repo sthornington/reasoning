@@ -35558,6 +35558,30 @@ The compact YES adjustment is +3.518. The count adjustment is +0.016. Its feasib
 | reopen | Names | 15 | 0 | 0 | 0 | 8 | 0 | 3 | 13.80 |
 | reopen | Fixed | 15 | 0 | 0 | 0 | 6 | 0 | 0 | 13.80 |
 
+### Did the teacher need more time on unfinished puzzles?
+
+The [additional run](ACTIVATIONS.md#can-additional-time-resolve-the-teachers-unfinished-replies) starts every unfinished prompt again with a 2,048-token allowance. The comparison above keeps the original 768-token scores. A fresh run can change its output even within the first 768 tokens. We count those early successes separately. This selected subset cannot estimate accuracy on all questions.
+
+| Form | Retried | Right by 768 | Right later | Finished wrong | Unfinished |
+|---|---:|---:|---:|---:|---:|
+| Letters | 25 | 6 | 1 | 4 | 14 |
+| Names | 12 | 7 | 1 | 2 | 2 |
+
+### What if the teacher retries only when time runs out?
+
+Retain every original finished answer, including errors. For each unfinished answer use the independent retry, even if wrong. This uses 52,989 additional generated tokens on top of 88,705 in the original run. The extra generation took 627.1 seconds excluding model startup. The results below use more compute and do not replace the 768-token comparison.
+
+Wide uses the 1.52 GB truth edit with the count adjustment. Compact uses the two corrections at 1.38 GB. Both students use the original 21 decisions without any retries. Kept and missed refer to teacher group wins after retry. Extra finished and unfinished split student-only group wins according to whether the teacher returned every answer. Both forms requires all eight answers in a group.
+
+| Form | Right | Finished | Teacher groups before | After | Student | Student groups | Kept | Missed | Extra finished | Extra unfinished |
+|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|
+| Letters | 50 | 54 | 8 | 10 | Wide | 13 | 9 | 1 | 0 | 4 |
+| Letters | 50 | 54 | 8 | 10 | Compact | 5 | 3 | 7 | 0 | 2 |
+| Names | 64 | 66 | 8 | 14 | Wide | 13 | 10 | 4 | 2 | 1 |
+| Names | 64 | 66 | 8 | 14 | Compact | 2 | 2 | 12 | 0 | 0 |
+| Both forms | — | — | 6 | 9 | Wide | 10 | 5 | 4 | 0 | 5 |
+| Both forms | — | — | 6 | 9 | Compact | 1 | 0 | 9 | 0 | 1 |
+
 ### Do the edited weights help on whole puzzles?
 
 In this [independent test](ACTIVATIONS.md#can-the-edited-student-solve-the-whole-puzzle-without-the-controller) each model generates one reply per original prompt. The limit is 768 tokens. The students reserve answer space. No controller splits the input or supplies proposed answers. Plain is the unedited file. Outcome uses the fitted truth weights. Shuffle uses the same objective with permuted winners. Swap adds the layer-22 change. Reopen checks every response, length and termination state against plain.
@@ -35574,6 +35598,8 @@ Wrong counts finished incorrect answers, including formatting errors. Flip and s
 | wide outcome | Names | 18 | 50 | 0 | 1 | 5 | 0 | 0 | 8 | 0 | 0 | 13 | 50743 |
 | compact plain | Letters | 7 | 61 | 0 | 0 | 1 | 0 | 0 | 8 | 0 | 0 | 0 | 7811 |
 | compact plain | Names | 1 | 67 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 | 9350 |
+| compact outcome | Letters | 6 | 62 | 0 | 0 | 1 | 0 | 0 | 8 | 0 | 0 | 5 | 8369 |
+| compact outcome | Names | 2 | 66 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 16 | 7805 |
 
 A listed answer is one of the four options after trimming outside whitespace. Invalid includes any other finished reply, including an empty string. The first four outcome categories after Listed partition all 68 questions. Here gains and losses count individual answers against the unedited model at the same width. Teacher kept and missed count individual teacher successes.
 
@@ -35587,6 +35613,8 @@ A listed answer is one of the four options after trimming outside whitespace. In
 | wide outcome | Names | 68 | 18 | 50 | 0 | 0 | 2 | 1 | 15 | 41 |
 | compact plain | Letters | 26 | 7 | 19 | 42 | 0 | 0 | 0 | 7 | 36 |
 | compact plain | Names | 3 | 1 | 2 | 65 | 0 | 0 | 0 | 0 | 56 |
+| compact outcome | Letters | 29 | 6 | 23 | 39 | 0 | 0 | 1 | 6 | 37 |
+| compact outcome | Names | 4 | 2 | 2 | 64 | 0 | 2 | 1 | 1 | 55 |
 
 Parameters and bytes include the active adapter. The server reports the sum of model, compute, cache and adapter buffers. Elapsed time covers batched generation across both presentations. These figures exclude startup and do not estimate single-request latency.
 
@@ -35595,6 +35623,7 @@ Parameters and bytes include the active adapter. The server reports the sum of m
 | wide plain | 3,244,981,248 | 1,521,970,080 | 3,368.86 | 141.01 | 746.1 |
 | wide outcome | 3,244,992,768 | 1,521,993,440 | 3,368.88 | 141.49 | 746.1 |
 | compact plain | 2,324,855,808 | 1,381,653,536 | 3,225.97 | 125.26 | 126.2 |
+| compact outcome | 2,324,861,952 | 1,381,666,144 | 3,225.98 | 108.36 | 118.9 |
 
 ### Does a closer fit to the controller teach the student to count?
 

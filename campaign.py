@@ -448,6 +448,10 @@ def sequence_jobs():
                             import dense_count_fit
                             import dense_count_tools
                             import dense_count_trial
+                            import dense_cross_direct
+                            import dense_cross_map
+                            import dense_cross_tools
+                            import dense_cross_trial
                             import dense_decision_files
                             import dense_deduction
                             import dense_five
@@ -524,9 +528,13 @@ def sequence_jobs():
                             yield from dense_bridge_trial.jobs()
                             yield from whole_jobs[5:6]
                             yield dense_alias_retry.job()
+                            yield from dense_cross_map.jobs()
+                            yield from dense_cross_trial.jobs()
                             yield from dense_option_replay.jobs()
+                            yield from dense_cross_tools.jobs()
                             yield from whole_jobs[1:4]
                             yield from whole_jobs[6:]
+                            yield from dense_cross_direct.jobs()
                             yield from dense_flow.follow()
                             yield from dense_path_metrics.jobs()
                             yield from dense_count_tools.jobs("reserve")
