@@ -485,6 +485,7 @@ def sequence_jobs():
                             import dense_five_trial
                             import dense_flow
                             import dense_fork
+                            import dense_fork_trial
                             import dense_fresh
                             import dense_fresh_trial
                             import dense_head_capture
@@ -962,9 +963,12 @@ def sequence_jobs():
                                     yield from width_slots[4:6]
                                     yield width_slots[8]
                                     yield rule_forks[4]
+                                    fork_widths = list(dense_fork_trial.jobs())
+                                    yield from fork_widths[:9]
                                     yield from rule_openings[2:]
                                     yield from dense_opening_length.jobs()
                                     yield from confirmation[1:]
+                                    yield from fork_widths[9:]
                                     yield from width_slots[6:8]
                                     yield from work_replay[2:]
                                     yield from rule_forks[5:]

@@ -11120,6 +11120,20 @@ On the unchanged prompts, reprocessing completed work changed two of 224 generat
 
 The earlier work could already contain the chosen name. This [experiment](ACTIVATIONS.md#can-the-model-revise-a-decision-after-it-finishes-calculating) shows how strongly that work constrains the final answer. It leaves open when the decision forms, whether the model could revise it with more work and which weights sustain it. These forced histories earn no credit toward teacher retention.
 
+### Can we use the changed premise to choose what to keep?
+
+The [first difference test](reports/cognition.md#which-layers-carry-one-changed-word-into-the-calculation) finds the first place where two calculations differ after changing one word in the question. Up to that point the student's own work is identical. We can exchange a layer's response at that position and see whether the student's next choice follows the other question.
+
+For [choosing layers](reports/cognition.md#does-protecting-the-layers-that-carry-a-changed-instruction-help-after-a-physical-cut) we prepared 224 separate six-statement questions. The first half chooses six feed-forward layers to keep wide. The other 20 lose 2,560 channels each. We compare four ways of choosing the six layers at the same size. The [protocol](ACTIVATIONS.md#which-feed-forward-layers-should-stay-wide) fixes the cut before measuring search, reading, games and reasoning.
+
+| Export check | Parameters with adapter | Weight bytes |
+|---|---:|---:|
+| Original Dual | 3,245,718,528 | 1,523,447,040 |
+| Six wide layers and 20 narrow | 2,773,736,448 | 1,320,449,408 |
+| All layers narrow, original adapter sliced | 2,632,137,728 | 1,259,541,760 |
+
+The two smaller files were temporary test exports. The six-layer test used the first available layer in each group to verify the file format. The fully narrowed base matched Local byte for byte. The adapter in both tests came directly from Dual. The separately trained Local adapter uses eight directions at layer 20, which explains why the last row differs slightly from the earlier Local deployment. These checks establish size and weight placement only.
+
 ### Can the two students follow a change of rule?
 
 All three students repeated their entire paths in shuffled order. Each cell under a capability counts teacher successes the student retained. The times include generation for 224 questions in the first order.

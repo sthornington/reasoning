@@ -45457,6 +45457,12 @@ The [first difference test](ACTIVATIONS.md#at-what-point-does-a-single-changed-w
 
 The layer measurements are pending.
 
+### Does protecting the layers that carry a changed instruction help after a physical cut?
+
+The [layer comparison](ACTIVATIONS.md#which-feed-forward-layers-should-stay-wide) uses 224 separate six-statement prompts. Only the first half determines where to retain width. Every placement keeps six layers wide and narrows the other 20. Selection uses activations from Dual’s own work. No answer labels enter the ranking.
+
+The six-statement calibration prompts are verified. The layer measurements are pending.
+
 ### Does the rotated direction transfer to five clues?
 
 The [confirmation set](ACTIVATIONS.md#will-the-same-edit-transfer-to-five-clues) has 56 groups with five clues. Asking for one or four true statements must give different names. Reversing the clues and the requested count together must preserve the answer. The files and both controller choices were fixed before any answers were generated. The teacher and students have the same 768-token allowance with a final answer reserve.

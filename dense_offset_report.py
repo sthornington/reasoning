@@ -11,6 +11,7 @@ import dense_finish_site_report as finish_site
 import dense_finish_year as annual
 import dense_five_rule_report as five
 import dense_fork_report as fork
+import dense_fork_sort_report as fork_sort
 import dense_fresh_report as fresh
 import dense_head_factor_report as factor
 import dense_head_first_report as first_head
@@ -680,6 +681,7 @@ def report(teachers):
         *choice.report(),
         *work_replay.report(),
         *rule_fork.report(),
+        *fork_sort.report(teachers),
         *five.report(),
         *parent_slot.report(teachers),
         *opening_scope.report(),
