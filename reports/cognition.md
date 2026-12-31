@@ -60549,6 +60549,168 @@ Compare each file with Eight. Input counts changed layer 23 inputs. Native count
 | guarded | 2975422208 | 1397511680 | 1.1514 | 4.7171e-14 | 2.7534e-14 | 0.00039751 | 7.1966e-08 |
 | guard-quarter | 2975422208 | 1397511680 | 1.1514 | 4.7171e-14 | 2.7534e-14 | 0.00039751 | 7.1966e-08 |
 
+Unrestricted direct answers. Initial includes sums, order and switches. Repeat uses the new comparison draw. Letters requires both letter assignments, Both adds word responses, and Complete requires every reply in a group. Each panel restored the original replies.
+
+| File | Panel | Family | Asked | Valid | Right | Word | AB | BA | Letters | Both | Complete |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| eight | initial | load | 96 | 96 | 75 | 4 | 15 | 8 | 8 | 0 | 0 |
+| eight | initial | total | 96 | 96 | 49 | 0 | 3 | 2 | 0 | 0 | 0 |
+| eight | initial | line | 96 | 96 | 42 | 0 | 0 | 0 | 0 | 0 | 0 |
+| eight | initial | switch | 96 | 96 | 47 | 6 | 5 | 6 | 3 | 2 | 0 |
+| eight | initial | all | 384 | 384 | 213 | 10 | 23 | 16 | 11 | 2 | 0 |
+| muted | initial | load | 96 | 96 | 75 | 4 | 15 | 8 | 8 | 0 | 0 |
+| muted | initial | total | 96 | 96 | 49 | 0 | 3 | 2 | 0 | 0 | 0 |
+| muted | initial | line | 96 | 96 | 41 | 0 | 0 | 0 | 0 | 0 | 0 |
+| muted | initial | switch | 96 | 96 | 47 | 6 | 5 | 6 | 3 | 2 | 0 |
+| muted | initial | all | 384 | 384 | 212 | 10 | 23 | 16 | 11 | 2 | 0 |
+| full | initial | load | 96 | 96 | 96 | 16 | 16 | 16 | 16 | 16 | 8 |
+| full | initial | total | 96 | 96 | 53 | 3 | 5 | 4 | 2 | 2 | 0 |
+| full | initial | line | 96 | 96 | 57 | 8 | 4 | 0 | 0 | 0 | 0 |
+| full | initial | switch | 96 | 96 | 45 | 1 | 1 | 4 | 0 | 0 | 0 |
+| full | initial | all | 384 | 384 | 251 | 28 | 26 | 24 | 18 | 18 | 8 |
+| quarter | initial | load | 96 | 96 | 87 | 15 | 16 | 8 | 8 | 8 | 0 |
+| quarter | initial | total | 96 | 96 | 49 | 0 | 4 | 2 | 0 | 0 | 0 |
+| quarter | initial | line | 96 | 96 | 43 | 1 | 0 | 0 | 0 | 0 | 0 |
+| quarter | initial | switch | 96 | 96 | 48 | 5 | 5 | 4 | 2 | 2 | 0 |
+| quarter | initial | all | 384 | 384 | 227 | 21 | 25 | 14 | 10 | 10 | 0 |
+| guarded | initial | load | 96 | 96 | 96 | 16 | 16 | 16 | 16 | 16 | 8 |
+| guarded | initial | total | 96 | 96 | 53 | 2 | 6 | 5 | 3 | 1 | 0 |
+| guarded | initial | line | 96 | 96 | 54 | 7 | 2 | 0 | 0 | 0 | 0 |
+| guarded | initial | switch | 96 | 96 | 48 | 5 | 1 | 4 | 0 | 0 | 0 |
+| guarded | initial | all | 384 | 384 | 251 | 30 | 25 | 25 | 19 | 17 | 8 |
+| guard-quarter | initial | load | 96 | 96 | 86 | 14 | 16 | 8 | 8 | 7 | 0 |
+| guard-quarter | initial | total | 96 | 96 | 49 | 0 | 4 | 2 | 0 | 0 | 0 |
+| guard-quarter | initial | line | 96 | 96 | 43 | 1 | 0 | 0 | 0 | 0 | 0 |
+| guard-quarter | initial | switch | 96 | 96 | 47 | 5 | 5 | 4 | 2 | 2 | 0 |
+| guard-quarter | initial | all | 384 | 384 | 225 | 20 | 25 | 14 | 10 | 9 | 0 |
+| eight | repeat | repeat | 96 | 96 | 74 | 6 | 12 | 8 | 7 | 2 | 0 |
+| eight | repeat | hundreds | 96 | 96 | 60 | 5 | 8 | 4 | 4 | 1 | 0 |
+| eight | repeat | equal | 96 | 96 | 70 | 4 | 12 | 7 | 6 | 1 | 0 |
+| eight | repeat | reword | 96 | 96 | 54 | 1 | 3 | 6 | 3 | 0 | 0 |
+| eight | repeat | all | 384 | 384 | 258 | 16 | 35 | 25 | 20 | 4 | 0 |
+| muted | repeat | repeat | 96 | 96 | 73 | 6 | 11 | 8 | 6 | 2 | 0 |
+| muted | repeat | hundreds | 96 | 96 | 60 | 5 | 8 | 4 | 4 | 1 | 0 |
+| muted | repeat | equal | 96 | 96 | 70 | 4 | 12 | 7 | 6 | 1 | 0 |
+| muted | repeat | reword | 96 | 96 | 54 | 1 | 3 | 6 | 3 | 0 | 0 |
+| muted | repeat | all | 384 | 384 | 257 | 16 | 34 | 25 | 19 | 4 | 0 |
+| full | repeat | repeat | 96 | 96 | 90 | 15 | 15 | 12 | 11 | 11 | 3 |
+| full | repeat | hundreds | 96 | 96 | 76 | 12 | 11 | 5 | 4 | 4 | 0 |
+| full | repeat | equal | 96 | 96 | 65 | 7 | 4 | 11 | 4 | 4 | 0 |
+| full | repeat | reword | 96 | 96 | 51 | 1 | 3 | 4 | 1 | 0 | 0 |
+| full | repeat | all | 384 | 384 | 282 | 35 | 33 | 32 | 20 | 19 | 3 |
+| quarter | repeat | repeat | 96 | 96 | 83 | 12 | 15 | 8 | 8 | 6 | 0 |
+| quarter | repeat | hundreds | 96 | 96 | 67 | 9 | 8 | 4 | 4 | 3 | 0 |
+| quarter | repeat | equal | 96 | 96 | 65 | 5 | 5 | 7 | 0 | 0 | 0 |
+| quarter | repeat | reword | 96 | 96 | 52 | 1 | 4 | 4 | 2 | 0 | 0 |
+| quarter | repeat | all | 384 | 384 | 267 | 27 | 32 | 23 | 14 | 9 | 0 |
+| guarded | repeat | repeat | 96 | 96 | 90 | 15 | 15 | 12 | 11 | 11 | 3 |
+| guarded | repeat | hundreds | 96 | 96 | 73 | 12 | 10 | 3 | 3 | 3 | 0 |
+| guarded | repeat | equal | 96 | 96 | 63 | 7 | 5 | 7 | 4 | 4 | 0 |
+| guarded | repeat | reword | 96 | 96 | 51 | 1 | 2 | 4 | 1 | 0 | 0 |
+| guarded | repeat | all | 384 | 384 | 277 | 35 | 32 | 26 | 19 | 18 | 3 |
+| guard-quarter | repeat | repeat | 96 | 96 | 85 | 13 | 16 | 8 | 8 | 6 | 0 |
+| guard-quarter | repeat | hundreds | 96 | 96 | 67 | 9 | 8 | 3 | 3 | 2 | 0 |
+| guard-quarter | repeat | equal | 96 | 96 | 64 | 4 | 5 | 7 | 0 | 0 | 0 |
+| guard-quarter | repeat | reword | 96 | 96 | 51 | 1 | 3 | 4 | 2 | 0 | 0 |
+| guard-quarter | repeat | all | 384 | 384 | 267 | 27 | 32 | 22 | 13 | 8 | 0 |
+
+Changes relative to Eight by individual reply.
+
+| File | Panel | Family | Preserved | Gained | Lost |
+|---|---|---|---:|---:|---:|
+| eight | initial | load | 75 | 0 | 0 |
+| eight | initial | total | 49 | 0 | 0 |
+| eight | initial | line | 42 | 0 | 0 |
+| eight | initial | switch | 47 | 0 | 0 |
+| eight | initial | all | 213 | 0 | 0 |
+| muted | initial | load | 75 | 0 | 0 |
+| muted | initial | total | 49 | 0 | 0 |
+| muted | initial | line | 41 | 0 | 1 |
+| muted | initial | switch | 47 | 0 | 0 |
+| muted | initial | all | 212 | 0 | 1 |
+| full | initial | load | 75 | 21 | 0 |
+| full | initial | total | 42 | 11 | 7 |
+| full | initial | line | 39 | 18 | 3 |
+| full | initial | switch | 35 | 10 | 12 |
+| full | initial | all | 191 | 60 | 22 |
+| quarter | initial | load | 75 | 12 | 0 |
+| quarter | initial | total | 47 | 2 | 2 |
+| quarter | initial | line | 40 | 3 | 2 |
+| quarter | initial | switch | 44 | 4 | 3 |
+| quarter | initial | all | 206 | 21 | 7 |
+| guarded | initial | load | 75 | 21 | 0 |
+| guarded | initial | total | 41 | 12 | 8 |
+| guarded | initial | line | 39 | 15 | 3 |
+| guarded | initial | switch | 40 | 8 | 7 |
+| guarded | initial | all | 195 | 56 | 18 |
+| guard-quarter | initial | load | 75 | 11 | 0 |
+| guard-quarter | initial | total | 48 | 1 | 1 |
+| guard-quarter | initial | line | 40 | 3 | 2 |
+| guard-quarter | initial | switch | 44 | 3 | 3 |
+| guard-quarter | initial | all | 207 | 18 | 6 |
+| eight | repeat | repeat | 74 | 0 | 0 |
+| eight | repeat | hundreds | 60 | 0 | 0 |
+| eight | repeat | equal | 70 | 0 | 0 |
+| eight | repeat | reword | 54 | 0 | 0 |
+| eight | repeat | all | 258 | 0 | 0 |
+| muted | repeat | repeat | 73 | 0 | 1 |
+| muted | repeat | hundreds | 60 | 0 | 0 |
+| muted | repeat | equal | 70 | 0 | 0 |
+| muted | repeat | reword | 54 | 0 | 0 |
+| muted | repeat | all | 257 | 0 | 1 |
+| full | repeat | repeat | 73 | 17 | 1 |
+| full | repeat | hundreds | 58 | 18 | 2 |
+| full | repeat | equal | 53 | 12 | 17 |
+| full | repeat | reword | 48 | 3 | 6 |
+| full | repeat | all | 232 | 50 | 26 |
+| quarter | repeat | repeat | 74 | 9 | 0 |
+| quarter | repeat | hundreds | 60 | 7 | 0 |
+| quarter | repeat | equal | 61 | 4 | 9 |
+| quarter | repeat | reword | 51 | 1 | 3 |
+| quarter | repeat | all | 246 | 21 | 12 |
+| guarded | repeat | repeat | 73 | 17 | 1 |
+| guarded | repeat | hundreds | 58 | 15 | 2 |
+| guarded | repeat | equal | 52 | 11 | 18 |
+| guarded | repeat | reword | 48 | 3 | 6 |
+| guarded | repeat | all | 231 | 46 | 27 |
+| guard-quarter | repeat | repeat | 74 | 11 | 0 |
+| guard-quarter | repeat | hundreds | 59 | 8 | 1 |
+| guard-quarter | repeat | equal | 61 | 3 | 9 |
+| guard-quarter | repeat | reword | 51 | 0 | 3 |
+| guard-quarter | repeat | all | 245 | 22 | 13 |
+
+Generation costs without startup.
+
+| File | Panel | Tokens | MiB | Seconds |
+|---|---|---:|---:|---:|
+| eight | initial | 768 | 3248.51 | 5.53 |
+| muted | initial | 768 | 3265.31 | 5.79 |
+| full | initial | 768 | 3265.31 | 5.72 |
+| quarter | initial | 768 | 3265.31 | 5.80 |
+| guarded | initial | 768 | 3265.31 | 5.81 |
+| guard-quarter | initial | 768 | 3265.31 | 5.76 |
+| eight | repeat | 768 | 3248.51 | 5.57 |
+| muted | repeat | 768 | 3265.31 | 5.65 |
+| full | repeat | 768 | 3265.31 | 5.64 |
+| quarter | repeat | 768 | 3265.31 | 5.69 |
+| guarded | repeat | 768 | 3265.31 | 5.63 |
+| guard-quarter | repeat | 768 | 3265.31 | 5.72 |
+
+Teacher retention relative to Eight with the same evidence access. Solved counts all successful cases. Timings cover both tests. Rollback reproduced all original trajectories.
+
+| File | Task | Teacher | Solved | Before | After | Both | Gained | Lost | Neither | MiB | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| muted | search | 188 | 90 | 88 | 88 | 88 | 0 | 0 | 100 | 3265.31 | 19.81 |
+| muted | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 | 3265.31 | 19.81 |
+| full | search | 188 | 35 | 88 | 35 | 33 | 2 | 55 | 98 | 3265.31 | 19.61 |
+| full | reading | 48 | 29 | 41 | 29 | 28 | 1 | 13 | 6 | 3265.31 | 19.61 |
+| quarter | search | 188 | 97 | 88 | 95 | 86 | 9 | 2 | 91 | 3265.31 | 19.80 |
+| quarter | reading | 48 | 37 | 41 | 37 | 37 | 0 | 4 | 7 | 3265.31 | 19.80 |
+| guarded | search | 188 | 46 | 88 | 45 | 40 | 5 | 48 | 95 | 3265.31 | 23.14 |
+| guarded | reading | 48 | 36 | 41 | 36 | 35 | 1 | 6 | 6 | 3265.31 | 23.14 |
+| guard-quarter | search | 188 | 91 | 88 | 89 | 88 | 1 | 0 | 99 | 3265.31 | 20.21 |
+| guard-quarter | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 | 3265.31 | 20.21 |
+
 First deviations on the 88 searches that Eight and the 120B teacher both solved. Source through Format concern the first request. Later covers a wrong or missing subsequent request. Extra through Verdict concern replies after the required requests. Each row includes all 88 cases.
 
 | File | Source | Key | Answer | Format | Later | Extra | Invalid | Citation | Verdict | Success |
@@ -60557,12 +60719,89 @@ First deviations on the 88 searches that Eight and the 120B teacher both solved.
 | muted | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 88 |
 | positive | 0 | 0 | 0 | 8 | 33 | 0 | 10 | 0 | 4 | 33 |
 | negative | 1 | 0 | 0 | 6 | 24 | 0 | 12 | 0 | 22 | 23 |
+| quarter | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 86 |
+| guarded | 0 | 0 | 0 | 6 | 19 | 0 | 21 | 0 | 2 | 40 |
+| guard-quarter | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 88 |
+
+**Does protection depend on the stage of a search?** [Study](ACTIVATIONS.md#does-the-choice-of-tool-step-matter-for-protection). Added counts extra constraints in addition to the original 160. Length compares projection norms with the original. Change and Constraint measure maximum training deviations before FP16. Error measures relative product error on development inputs. Guard and Selected measure maximum absolute product on all protected states and on the new constraints respectively after conversion. Before and After measure root mean square product on 12 other names before and after a lookup.
+
+| File | Added | Parameters | Bytes | Length | Change | Constraint | Error | Guard | Selected | Before | After |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| early | 192 | 2975422208 | 1397511680 | 1.2665 | 6.6974e-14 | 8.0269e-14 | 0.0010132 | 1.4011e-07 | 1.4011e-07 | 0.018659 | 0.096592 |
+| late | 192 | 2975422208 | 1397511680 | 1.262 | 1.9346e-14 | 1.605e-14 | 0.00045917 | 9.9947e-08 | 9.9947e-08 | 0.036705 | 0.010501 |
+| both | 384 | 2975422208 | 1397511680 | 1.3853 | 5.2371e-14 | 7.5162e-14 | 0.00084265 | 1.7818e-07 | 1.77e-07 | 0.015549 | 0.0091975 |
+
+Both letter assignments are required for Letters. Both adds word responses and Complete requires all twelve answers in the group. Gains and losses count individual replies relative to Eight. Rollback restored the original replies.
+
+| File | Panel | Family | Asked | Valid | Right | Letters | Both | Complete | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| early | initial | load | 96 | 96 | 96 | 16 | 16 | 8 | 21 | 0 |
+| early | initial | total | 96 | 96 | 53 | 3 | 2 | 0 | 12 | 8 |
+| early | initial | line | 96 | 96 | 55 | 0 | 0 | 0 | 16 | 3 |
+| early | initial | switch | 96 | 96 | 46 | 0 | 0 | 0 | 7 | 8 |
+| early | initial | all | 384 | 384 | 250 | 19 | 18 | 8 | 56 | 19 |
+| late | initial | load | 96 | 96 | 96 | 16 | 16 | 8 | 21 | 0 |
+| late | initial | total | 96 | 96 | 56 | 4 | 3 | 0 | 16 | 9 |
+| late | initial | line | 96 | 96 | 57 | 0 | 0 | 0 | 18 | 3 |
+| late | initial | switch | 96 | 96 | 46 | 0 | 0 | 0 | 10 | 11 |
+| late | initial | all | 384 | 384 | 255 | 20 | 19 | 8 | 65 | 23 |
+| both | initial | load | 96 | 96 | 95 | 15 | 15 | 7 | 20 | 0 |
+| both | initial | total | 96 | 96 | 53 | 2 | 2 | 0 | 12 | 8 |
+| both | initial | line | 96 | 96 | 56 | 0 | 0 | 0 | 17 | 3 |
+| both | initial | switch | 96 | 96 | 49 | 0 | 0 | 0 | 10 | 8 |
+| both | initial | all | 384 | 384 | 253 | 17 | 17 | 7 | 59 | 19 |
+| early | repeat | repeat | 96 | 96 | 90 | 11 | 11 | 3 | 17 | 1 |
+| early | repeat | hundreds | 96 | 96 | 76 | 4 | 4 | 0 | 18 | 2 |
+| early | repeat | equal | 96 | 96 | 65 | 5 | 5 | 0 | 12 | 17 |
+| early | repeat | reword | 96 | 96 | 47 | 1 | 0 | 0 | 1 | 8 |
+| early | repeat | all | 384 | 384 | 278 | 21 | 20 | 3 | 48 | 28 |
+| late | repeat | repeat | 96 | 96 | 90 | 11 | 11 | 3 | 17 | 1 |
+| late | repeat | hundreds | 96 | 96 | 74 | 3 | 3 | 0 | 16 | 2 |
+| late | repeat | equal | 96 | 96 | 65 | 4 | 4 | 0 | 11 | 16 |
+| late | repeat | reword | 96 | 96 | 47 | 1 | 0 | 0 | 1 | 8 |
+| late | repeat | all | 384 | 384 | 276 | 19 | 18 | 3 | 45 | 27 |
+| both | repeat | repeat | 96 | 96 | 91 | 12 | 12 | 4 | 17 | 0 |
+| both | repeat | hundreds | 96 | 96 | 75 | 4 | 4 | 0 | 17 | 2 |
+| both | repeat | equal | 96 | 96 | 66 | 4 | 4 | 0 | 11 | 15 |
+| both | repeat | reword | 96 | 96 | 48 | 0 | 0 | 0 | 1 | 7 |
+| both | repeat | all | 384 | 384 | 280 | 20 | 20 | 4 | 46 | 24 |
+
+Free generation costs without startup.
+
+| File | Panel | Tokens | MiB | Seconds |
+|---|---|---:|---:|---:|
+| early | initial | 768 | 3265.31 | 5.80 |
+| late | initial | 768 | 3265.31 | 5.73 |
+| both | initial | 768 | 3265.31 | 5.84 |
+| early | repeat | 768 | 3265.31 | 5.66 |
+| late | repeat | 768 | 3265.31 | 5.67 |
+| both | repeat | 768 | 3265.31 | 5.64 |
+
+Compare teacher successes retained with Eight and locate the first failed step on its 88 matching searches. Costs cover both tests. Rollback restored every trajectory.
+
+| File | Task | Teacher | Solved | Before | After | Both | Gained | Lost | Neither | MiB | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| early | search | 188 | 24 | 88 | 23 | 22 | 1 | 66 | 99 | 3265.31 | 20.79 |
+| early | reading | 48 | 33 | 41 | 33 | 32 | 1 | 9 | 6 | 3265.31 | 20.79 |
+| late | search | 188 | 55 | 88 | 54 | 48 | 6 | 40 | 94 | 3265.31 | 20.68 |
+| late | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 | 3265.31 | 20.68 |
+| both | search | 188 | 13 | 88 | 13 | 12 | 1 | 76 | 99 | 3265.31 | 19.35 |
+| both | reading | 48 | 32 | 41 | 32 | 31 | 1 | 10 | 6 | 3265.31 | 19.35 |
+
+| File | Source | Key | Answer | Format | Later | Extra | Invalid | Citation | Verdict | Success |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| early | 1 | 0 | 0 | 20 | 22 | 0 | 23 | 0 | 0 | 22 |
+| late | 0 | 0 | 0 | 13 | 17 | 0 | 9 | 0 | 1 | 48 |
+| both | 0 | 0 | 0 | 22 | 38 | 0 | 16 | 0 | 0 | 12 |
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 
 | File | Combinations | Passed | Word | AB | BA | Seconds |
 |---|---:|---:|---:|---:|---:|---:|
 | parent | 12 | 6 | 2 | 2 | 2 | 174.80 |
+| eight | 12 | 5 | 1 | 2 | 2 | 167.64 |
+
+The same 5 of 12 combinations passed at both unedited widths.
 
 Error measures squared distance to the donor’s score difference relative to the original distance, summed over the 32 directed exchanges. All correctness counts use the answer to the donor problem, including the unchanged recipient in Before. The winner can be any token in the vocabulary. Gains and losses compare each partial exchange with Before. Donor measures performance on the actual changed prompt.
 
@@ -60712,6 +60951,150 @@ Error measures squared distance to the donor’s score difference relative to th
 | parent | total | word | 20 | suffix | 0.00344 | 16 | 16 | 0 | 0 | 16 |
 | parent | total | word | 24 | prefix | 1.00176 | 16 | 16 | 0 | 0 | 16 |
 | parent | total | word | 24 | suffix | 0.00011 | 16 | 16 | 0 | 0 | 16 |
+| eight | line | ab | 0 | prefix | 0.00284 | 21 | 12 | 2 | 11 | 11 |
+| eight | line | ab | 0 | suffix | 1.00620 | 21 | 20 | 0 | 1 | 11 |
+| eight | line | ab | 2 | prefix | 0.01599 | 21 | 13 | 2 | 10 | 11 |
+| eight | line | ab | 2 | suffix | 0.98770 | 21 | 19 | 0 | 2 | 11 |
+| eight | line | ab | 8 | prefix | 0.78733 | 21 | 22 | 3 | 2 | 11 |
+| eight | line | ab | 8 | suffix | 0.17116 | 21 | 10 | 2 | 13 | 11 |
+| eight | line | ab | 14 | prefix | 0.94783 | 21 | 21 | 1 | 1 | 11 |
+| eight | line | ab | 14 | suffix | 0.01766 | 21 | 11 | 2 | 12 | 11 |
+| eight | line | ab | 20 | prefix | 0.99971 | 21 | 21 | 0 | 0 | 11 |
+| eight | line | ab | 20 | suffix | 0.00013 | 21 | 11 | 2 | 12 | 11 |
+| eight | line | ab | 24 | prefix | 1.00214 | 21 | 21 | 0 | 0 | 11 |
+| eight | line | ab | 24 | suffix | 0.00004 | 21 | 11 | 2 | 12 | 11 |
+| eight | line | ba | 0 | prefix | 0.00146 | 17 | 15 | 0 | 2 | 15 |
+| eight | line | ba | 0 | suffix | 1.00357 | 17 | 17 | 0 | 0 | 15 |
+| eight | line | ba | 2 | prefix | 0.01676 | 17 | 15 | 0 | 2 | 15 |
+| eight | line | ba | 2 | suffix | 0.97289 | 17 | 17 | 0 | 0 | 15 |
+| eight | line | ba | 8 | prefix | 0.88537 | 17 | 17 | 0 | 0 | 15 |
+| eight | line | ba | 8 | suffix | 0.16755 | 17 | 15 | 0 | 2 | 15 |
+| eight | line | ba | 14 | prefix | 0.97258 | 17 | 17 | 0 | 0 | 15 |
+| eight | line | ba | 14 | suffix | 0.01833 | 17 | 15 | 0 | 2 | 15 |
+| eight | line | ba | 20 | prefix | 1.00420 | 17 | 17 | 0 | 0 | 15 |
+| eight | line | ba | 20 | suffix | 0.00030 | 17 | 15 | 0 | 2 | 15 |
+| eight | line | ba | 24 | prefix | 1.00203 | 17 | 17 | 0 | 0 | 15 |
+| eight | line | ba | 24 | suffix | 0.00015 | 17 | 15 | 0 | 2 | 15 |
+| eight | line | word | 0 | prefix | 0.00168 | 18 | 14 | 0 | 4 | 14 |
+| eight | line | word | 0 | suffix | 1.01570 | 18 | 18 | 0 | 0 | 14 |
+| eight | line | word | 2 | prefix | 0.02699 | 18 | 14 | 0 | 4 | 14 |
+| eight | line | word | 2 | suffix | 0.97215 | 18 | 18 | 0 | 0 | 14 |
+| eight | line | word | 8 | prefix | 0.80657 | 18 | 16 | 0 | 2 | 14 |
+| eight | line | word | 8 | suffix | 0.18763 | 18 | 16 | 0 | 2 | 14 |
+| eight | line | word | 14 | prefix | 0.95981 | 18 | 18 | 0 | 0 | 14 |
+| eight | line | word | 14 | suffix | 0.01385 | 18 | 14 | 0 | 4 | 14 |
+| eight | line | word | 20 | prefix | 1.02113 | 18 | 19 | 1 | 0 | 14 |
+| eight | line | word | 20 | suffix | 0.00120 | 18 | 13 | 0 | 5 | 14 |
+| eight | line | word | 24 | prefix | 1.00746 | 18 | 18 | 0 | 0 | 14 |
+| eight | line | word | 24 | suffix | 0.00015 | 18 | 14 | 0 | 4 | 14 |
+| eight | load | ab | 0 | prefix | 0.00066 | 0 | 32 | 32 | 0 | 32 |
+| eight | load | ab | 0 | suffix | 0.98811 | 0 | 0 | 0 | 0 | 32 |
+| eight | load | ab | 2 | prefix | 0.07558 | 0 | 28 | 28 | 0 | 32 |
+| eight | load | ab | 2 | suffix | 0.81551 | 0 | 4 | 4 | 0 | 32 |
+| eight | load | ab | 8 | prefix | 0.91839 | 0 | 0 | 0 | 0 | 32 |
+| eight | load | ab | 8 | suffix | 0.01003 | 0 | 32 | 32 | 0 | 32 |
+| eight | load | ab | 14 | prefix | 1.00513 | 0 | 0 | 0 | 0 | 32 |
+| eight | load | ab | 14 | suffix | 0.00075 | 0 | 32 | 32 | 0 | 32 |
+| eight | load | ab | 20 | prefix | 0.99922 | 0 | 0 | 0 | 0 | 32 |
+| eight | load | ab | 20 | suffix | 0.00004 | 0 | 32 | 32 | 0 | 32 |
+| eight | load | ab | 24 | prefix | 0.99996 | 0 | 0 | 0 | 0 | 32 |
+| eight | load | ab | 24 | suffix | 0.00001 | 0 | 32 | 32 | 0 | 32 |
+| eight | load | ba | 0 | prefix | 0.00164 | 8 | 24 | 16 | 0 | 24 |
+| eight | load | ba | 0 | suffix | 1.01527 | 8 | 8 | 0 | 0 | 24 |
+| eight | load | ba | 2 | prefix | 0.09150 | 8 | 21 | 13 | 0 | 24 |
+| eight | load | ba | 2 | suffix | 0.81109 | 8 | 11 | 3 | 0 | 24 |
+| eight | load | ba | 8 | prefix | 0.93582 | 8 | 9 | 1 | 0 | 24 |
+| eight | load | ba | 8 | suffix | 0.00915 | 8 | 23 | 15 | 0 | 24 |
+| eight | load | ba | 14 | prefix | 1.00373 | 8 | 8 | 0 | 0 | 24 |
+| eight | load | ba | 14 | suffix | 0.00097 | 8 | 24 | 16 | 0 | 24 |
+| eight | load | ba | 20 | prefix | 1.00575 | 8 | 8 | 0 | 0 | 24 |
+| eight | load | ba | 20 | suffix | 0.00011 | 8 | 24 | 16 | 0 | 24 |
+| eight | load | ba | 24 | prefix | 1.00317 | 8 | 8 | 0 | 0 | 24 |
+| eight | load | ba | 24 | suffix | 0.00002 | 8 | 24 | 16 | 0 | 24 |
+| eight | load | word | 0 | prefix | 0.00091 | 12 | 20 | 8 | 0 | 20 |
+| eight | load | word | 0 | suffix | 1.00182 | 12 | 12 | 0 | 0 | 20 |
+| eight | load | word | 2 | prefix | 0.07670 | 12 | 22 | 10 | 0 | 20 |
+| eight | load | word | 2 | suffix | 0.78486 | 12 | 10 | 0 | 2 | 20 |
+| eight | load | word | 8 | prefix | 0.87659 | 12 | 11 | 1 | 2 | 20 |
+| eight | load | word | 8 | suffix | 0.02171 | 12 | 21 | 9 | 0 | 20 |
+| eight | load | word | 14 | prefix | 0.99716 | 12 | 11 | 0 | 1 | 20 |
+| eight | load | word | 14 | suffix | 0.00145 | 12 | 21 | 9 | 0 | 20 |
+| eight | load | word | 20 | prefix | 0.99954 | 12 | 12 | 0 | 0 | 20 |
+| eight | load | word | 20 | suffix | 0.00038 | 12 | 20 | 8 | 0 | 20 |
+| eight | load | word | 24 | prefix | 1.00161 | 12 | 12 | 0 | 0 | 20 |
+| eight | load | word | 24 | suffix | 0.00002 | 12 | 20 | 8 | 0 | 20 |
+| eight | switch | ab | 0 | prefix | 0.00429 | 17 | 16 | 10 | 11 | 15 |
+| eight | switch | ab | 0 | suffix | 0.97978 | 17 | 16 | 0 | 1 | 15 |
+| eight | switch | ab | 2 | prefix | 0.06567 | 17 | 16 | 9 | 10 | 15 |
+| eight | switch | ab | 2 | suffix | 1.02552 | 17 | 16 | 1 | 2 | 15 |
+| eight | switch | ab | 8 | prefix | 0.23773 | 17 | 16 | 9 | 10 | 15 |
+| eight | switch | ab | 8 | suffix | 0.63725 | 17 | 16 | 4 | 5 | 15 |
+| eight | switch | ab | 14 | prefix | 0.91048 | 17 | 15 | 0 | 2 | 15 |
+| eight | switch | ab | 14 | suffix | 0.03919 | 17 | 17 | 10 | 10 | 15 |
+| eight | switch | ab | 20 | prefix | 1.00140 | 17 | 17 | 0 | 0 | 15 |
+| eight | switch | ab | 20 | suffix | 0.00015 | 17 | 15 | 10 | 12 | 15 |
+| eight | switch | ab | 24 | prefix | 1.00293 | 17 | 17 | 0 | 0 | 15 |
+| eight | switch | ab | 24 | suffix | 0.00004 | 17 | 15 | 10 | 12 | 15 |
+| eight | switch | ba | 0 | prefix | 0.00397 | 17 | 15 | 0 | 2 | 15 |
+| eight | switch | ba | 0 | suffix | 1.03567 | 17 | 17 | 0 | 0 | 15 |
+| eight | switch | ba | 2 | prefix | 0.03006 | 17 | 17 | 2 | 2 | 15 |
+| eight | switch | ba | 2 | suffix | 1.03930 | 17 | 15 | 0 | 2 | 15 |
+| eight | switch | ba | 8 | prefix | 0.39045 | 17 | 16 | 4 | 5 | 15 |
+| eight | switch | ba | 8 | suffix | 0.68860 | 17 | 16 | 4 | 5 | 15 |
+| eight | switch | ba | 14 | prefix | 1.03413 | 17 | 17 | 1 | 1 | 15 |
+| eight | switch | ba | 14 | suffix | 0.04222 | 17 | 15 | 1 | 3 | 15 |
+| eight | switch | ba | 20 | prefix | 1.00837 | 17 | 17 | 0 | 0 | 15 |
+| eight | switch | ba | 20 | suffix | 0.00025 | 17 | 15 | 0 | 2 | 15 |
+| eight | switch | ba | 24 | prefix | 1.00312 | 17 | 17 | 0 | 0 | 15 |
+| eight | switch | ba | 24 | suffix | 0.00008 | 17 | 15 | 0 | 2 | 15 |
+| eight | switch | word | 0 | prefix | 0.00121 | 17 | 16 | 12 | 13 | 15 |
+| eight | switch | word | 0 | suffix | 1.01194 | 17 | 16 | 0 | 1 | 15 |
+| eight | switch | word | 2 | prefix | 0.01860 | 17 | 18 | 11 | 10 | 15 |
+| eight | switch | word | 2 | suffix | 0.87880 | 17 | 14 | 1 | 4 | 15 |
+| eight | switch | word | 8 | prefix | 0.17732 | 17 | 16 | 7 | 8 | 15 |
+| eight | switch | word | 8 | suffix | 0.39210 | 17 | 16 | 5 | 6 | 15 |
+| eight | switch | word | 14 | prefix | 0.95183 | 17 | 16 | 0 | 1 | 15 |
+| eight | switch | word | 14 | suffix | 0.01322 | 17 | 16 | 12 | 13 | 15 |
+| eight | switch | word | 20 | prefix | 1.00922 | 17 | 16 | 0 | 1 | 15 |
+| eight | switch | word | 20 | suffix | 0.00026 | 17 | 16 | 12 | 13 | 15 |
+| eight | switch | word | 24 | prefix | 0.99952 | 17 | 17 | 0 | 0 | 15 |
+| eight | switch | word | 24 | suffix | 0.00004 | 17 | 15 | 12 | 14 | 15 |
+| eight | total | ab | 0 | prefix | 0.01231 | 15 | 17 | 4 | 2 | 17 |
+| eight | total | ab | 0 | suffix | 0.95583 | 15 | 15 | 0 | 0 | 17 |
+| eight | total | ab | 2 | prefix | 0.03748 | 15 | 17 | 4 | 2 | 17 |
+| eight | total | ab | 2 | suffix | 0.91447 | 15 | 15 | 0 | 0 | 17 |
+| eight | total | ab | 8 | prefix | 0.25339 | 15 | 17 | 4 | 2 | 17 |
+| eight | total | ab | 8 | suffix | 0.79715 | 15 | 15 | 0 | 0 | 17 |
+| eight | total | ab | 14 | prefix | 0.93945 | 15 | 16 | 1 | 0 | 17 |
+| eight | total | ab | 14 | suffix | 0.03111 | 15 | 16 | 3 | 2 | 17 |
+| eight | total | ab | 20 | prefix | 1.01704 | 15 | 15 | 0 | 0 | 17 |
+| eight | total | ab | 20 | suffix | 0.00078 | 15 | 17 | 4 | 2 | 17 |
+| eight | total | ab | 24 | prefix | 1.00301 | 15 | 15 | 0 | 0 | 17 |
+| eight | total | ab | 24 | suffix | 0.00016 | 15 | 17 | 4 | 2 | 17 |
+| eight | total | ba | 0 | prefix | 0.02677 | 15 | 17 | 2 | 0 | 17 |
+| eight | total | ba | 0 | suffix | 1.03577 | 15 | 15 | 0 | 0 | 17 |
+| eight | total | ba | 2 | prefix | 0.03772 | 15 | 17 | 2 | 0 | 17 |
+| eight | total | ba | 2 | suffix | 1.01370 | 15 | 15 | 0 | 0 | 17 |
+| eight | total | ba | 8 | prefix | 0.23071 | 15 | 16 | 2 | 1 | 17 |
+| eight | total | ba | 8 | suffix | 0.78913 | 15 | 16 | 1 | 0 | 17 |
+| eight | total | ba | 14 | prefix | 0.85579 | 15 | 16 | 1 | 0 | 17 |
+| eight | total | ba | 14 | suffix | 0.08073 | 15 | 16 | 1 | 0 | 17 |
+| eight | total | ba | 20 | prefix | 1.01102 | 15 | 15 | 0 | 0 | 17 |
+| eight | total | ba | 20 | suffix | 0.00170 | 15 | 17 | 2 | 0 | 17 |
+| eight | total | ba | 24 | prefix | 0.99816 | 15 | 15 | 0 | 0 | 17 |
+| eight | total | ba | 24 | suffix | 0.00063 | 15 | 17 | 2 | 0 | 17 |
+| eight | total | word | 0 | prefix | 0.00885 | 17 | 15 | 0 | 2 | 15 |
+| eight | total | word | 0 | suffix | 0.95586 | 17 | 17 | 0 | 0 | 15 |
+| eight | total | word | 2 | prefix | 0.03952 | 17 | 15 | 0 | 2 | 15 |
+| eight | total | word | 2 | suffix | 0.89776 | 17 | 17 | 0 | 0 | 15 |
+| eight | total | word | 8 | prefix | 0.48526 | 17 | 17 | 0 | 0 | 15 |
+| eight | total | word | 8 | suffix | 0.33142 | 17 | 15 | 0 | 2 | 15 |
+| eight | total | word | 14 | prefix | 1.00829 | 17 | 17 | 0 | 0 | 15 |
+| eight | total | word | 14 | suffix | 0.01630 | 17 | 15 | 0 | 2 | 15 |
+| eight | total | word | 20 | prefix | 1.02899 | 17 | 17 | 0 | 0 | 15 |
+| eight | total | word | 20 | suffix | 0.00411 | 17 | 15 | 0 | 2 | 15 |
+| eight | total | word | 24 | prefix | 0.99470 | 17 | 17 | 0 | 0 | 15 |
+| eight | total | word | 24 | suffix | 0.00012 | 17 | 15 | 0 | 2 | 15 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

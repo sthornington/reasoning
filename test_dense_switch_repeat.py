@@ -121,3 +121,53 @@ class TestRepeat(unittest.TestCase):
         self.assertEqual(z.reader().SIZE, 384)
         self.assertEqual(t.r.reader().SIZE, 672)
         self.assertNotEqual(t.r.marker(t.c.BASE), z.marker(t.c.BASE))
+
+    def test_step_partition(self):
+        import dense_switch_steps as d
+
+        a, b, all_ids = map(d.ids, d.MODES)
+        self.assertEqual((len(a), len(b)), (192, 192))
+        self.assertEqual(sorted(a + b), all_ids)
+        self.assertEqual(max(all_ids), 383)
+        self.assertTrue(all(i + 4 in b for i in a))
+        self.assertTrue(all(i % 8 < 4 for i in a))
+        self.assertEqual(d.capture().reader().SIZE, 768)
+        self.assertEqual(d.r.reader().SIZE, 672)
+        with self.assertRaises(ValueError):
+            d.ids("test")
+
+    def test_step_isolation(self):
+        import dense_switch_steps_trial as t
+
+        z = t.experiment()
+        for k in t.MODES:
+            b = z.panel(k)
+            self.assertNotEqual(b.ROOT, t.prior.panel(k).ROOT)
+            self.assertEqual(b.stage().t.deployment, t.d.deployment)
+            self.assertEqual(b.stage().s.SEAL, t.prior.panel(k).stage().s.SEAL)
+            jobs = list(t.jobs(k))
+            self.assertEqual(len(jobs), 4)
+            self.assertTrue(
+                all(
+                    t.d.READY in job.requires and job.command[-3] == t.SCRIPT.name
+                    for job in jobs
+                )
+            )
+            self.assertTrue(all(a.marker in jobs[-1].requires for a in jobs[:-1]))
+
+    def test_quarter_reasoning_guards(self):
+        import dense_switch_reason as r
+
+        jobs = list(r.jobs())
+        self.assertEqual(len(jobs), 2)
+        self.assertEqual(r.ORDER, ("guard-quarter", "quarter"))
+        self.assertEqual(len({u.marker for u in jobs}), 2)
+        for job, m in zip(jobs, r.ORDER, strict=True):
+            self.assertIn(r.stage().tool_marker(r.c.W, m), job.requires)
+            self.assertIn(r.stage().tool_marker(r.c.W, r.previous.RELOAD), job.requires)
+            for width in r.j.WIDTHS:
+                self.assertIn(
+                    r.compact.stage().marker(width, r.t.t.u.PACK), job.requires
+                )
+        with self.assertRaises(ValueError):
+            r.key(r.j.WIDE, "quarter")

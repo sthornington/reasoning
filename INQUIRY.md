@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[Protecting unrelated inputs and reducing the write to a quarter](#could-we-keep-the-puzzle-gain-and-protect-tool-use) preserved all 88 searches and 41 readings shared by the teacher and unedited student.** It gained one search. That still leaves 99 teacher searches and seven readings unsolved. It raised the number of correct replies on two comparison panels but lost 19 individual replies across them. This is a candidate for independent checks.
+
 **[The two-channel gain repeated on new comparisons, but the edit failed the tool-use test](#did-the-parcel-gain-repeat)**. It improved fresh parcel answers from 74 to 90 of 96. It also [lost 55 of the original student’s 88 successful teacher searches](#what-did-the-two-channel-edit-cost-on-tools) and gained two. We kept the unedited student as the reference.
 
 **[Two changed channels took the 2.98B student from 75 to 96 correct parcel comparisons out of 96](#can-two-channels-change-real-answers)** across opposite questions, changed premises and reversed letter assignments. The same adapter gained 60 answers and lost 22 across four families. It lost ground on switches. The 120B teacher solved all 384. This is an exploratory result on eight parcel groups, with a shorter student allowance. A [restricted reader](#can-the-student-separate-the-premise-from-the-instruction) had already exposed the parcel result before we chose to try the edit.
@@ -1603,6 +1605,36 @@ The 3.25B model already chose every token of the fixed opening independently on 
 
 The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 MiB of named buffers. Unmodified play took 97,943 tokens and 129.89 seconds of request time. The 2.98B deployment saved 126,220,288 bytes, about 8.3%, and 5.68 seconds on this run. All three players operated independently. This is one family of three-button games. [Full results](reports/cognition.md) include the reset checks.
 
+### Could we keep the puzzle gain and protect tool use?
+
+**On the existing tool panels, reducing the strength and protecting unrelated states worked together.** We changed the two projections to give zero on 160 separate histories while holding their outputs fixed on the original 288 training inputs. We compared regular and [protected projections](ACTIVATIONS.md#can-the-two-products-be-silenced-on-unrelated-inputs) at full and quarter strength. The 2.98B deployments with the edit all cost the same 1,397,511,680 bytes.
+
+| Layer 23 write | First panel of 384 | Fresh draw of 384 | Teacher searches of 188 | Search gains / losses | Teacher readings of 48 | Reading gains / losses |
+|---|---:|---:|---:|---:|---:|---:|
+| Unedited | 213 | 258 | 88 | 0 / 0 | 41 | 0 / 0 |
+| Full | 251 | 282 | 35 | 2 / 55 | 29 | 1 / 13 |
+| Protected full | 251 | 277 | 45 | 5 / 48 | 36 | 1 / 6 |
+| Quarter | 227 | 267 | 95 | 9 / 2 | 37 | 0 / 4 |
+| Protected quarter | 225 | 267 | 89 | 1 / 0 | 41 | 0 / 0 |
+
+The prediction that full-strength protection would preserve more searches than simply reducing the signal failed. On the protected inputs the maximum absolute product fell from 2.27 to less than 0.0000001 after FP16 storage. At full strength, the protected edit still lost 48 of the original 88 teacher searches. Testing the actual tool sequence is essential.
+
+**The protected quarter has the fewest losses on tools.** On the first puzzle panel it gained 18 replies and lost six. On the second it gained 22 and lost 13, including nine losses on the equality panel and three on the reworded questions. It solved none of the 32 complete groups on either panel. The apparent improvement in individual answers is too narrow for adoption. We used failures on these panels to design the protection, so neither panel independently validates the new edit.
+
+The [broader test](ACTIVATIONS.md#can-the-quarter-strength-edit-preserve-the-other-skills) compares the two quarter-strength edits on unaided problems, evidence and games. The [full results](reports/cognition.md) include first failures, control runs, reply changes and deployment costs.
+
+### Does protecting later search steps work better?
+
+**It did in a matched comparison at full strength.** We [added 192 protected states](ACTIVATIONS.md#does-the-choice-of-tool-step-matter-for-protection) from synthetic histories before any lookup or 192 after a lookup. A third fit protected both sets. We measured the size of the signal after a lookup on twelve other names and checked independent searches against the same teacher. All files kept the two channels, the original write strength and the same deployment size.
+
+| Added protection | Signal after lookup, RMS | Searches retained of 188 | Gained / lost | Later request errors | Readings retained of 48 | Fresh puzzle replies of 384 |
+|---|---:|---:|---:|---:|---:|---:|
+| Before a lookup | 0.0966 | 23 | 1 / 66 | 22 | 33 | 278 |
+| After a lookup | 0.0105 | 54 | 6 / 40 | 17 | 41 | 276 |
+| Both sets | 0.0092 | 13 | 1 / 76 | 38 | 32 | 280 |
+
+Gains, losses and the first failure at a later request refer to the 88 teacher searches the original student solved. The two equal-sized fits behaved as predicted. Protecting later steps reduced later request failures from 22 to 17 and preserved all 41 original reading successes. Yet **protecting both sets produced the smallest signal on the synthetic check and the worst autonomous search performance**. The local measurement alone would have selected the weakest file. Even the best full-strength version still lost 40 previous teacher searches.
+
 ### Did the parcel gain repeat?
 
 **The same files got more answers right under the original wording, including larger numbers. The gain disappeared at equality and after rewording.** We froze the files before [drawing new names and quantities](ACTIVATIONS.md#does-the-two-channel-comparison-survive-a-fresh-draw). The same 24-token generation settings applied to every student. Eight independent groups per condition give 96 answers. We scored a group only if all twelve answers were correct.
@@ -1619,6 +1651,19 @@ The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 M
 Only the prediction for fresh parcels passed on the prespecified measure of complete groups. Positive solved three of eight, and the controls solved none. For three-digit comparisons it got more replies right in every group and still finished none perfectly. Across all conditions it gained 50 replies and lost 26. The unchanged 3.25B student still had 29 more correct replies overall.
 
 Splitting the equality panel after the fact exposed the failure. **When the number was strictly below the threshold, Positive improved from 31 to 41 correct out of 48. At exact equality, it fell from 39 to 24.** The training set had never included an exact tie. Rewording also changed which quantity came first and the unit of measure, so this test cannot single out a cause. Padding alone changed one answer. Reloading the original restored all replies.
+
+### Does the same block carry every comparison?
+
+**The predicted shift between layers 8 and 14 repeated at both widths for five of twelve question and code combinations.** On an earlier lookup test the changed information had moved from the positions containing evidence into the rest of the prompt in that interval. We [tested the same prediction](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks) by swapping matched hidden states between prompts whose correct answers reverse. At each layer we exchanged either the prefix through the last changed token or everything after it.
+
+| Family | 3.25B codes passing out of 3 | 2.98B codes passing out of 3 | Passing at both widths |
+|---|---:|---:|---:|
+| Parcel comparison | 0 | 0 | 0 |
+| Sum | 3 | 2 | 2 |
+| Race order | 0 | 0 | 0 |
+| Switches | 3 | 3 | 3 |
+
+The parcel effect had already moved by layer 8 on YES and NO questions. At 2.98B, swapping only the suffix left 2.2% of the original squared distance to the donor's score difference. Swapping the earlier positions left 87.7%. On switch questions the earlier positions still mattered more at layer 8. The same two errors were 39.2% for the suffix and 17.7% for the prefix. Full replacement reproduced the donor, and self replacement and rollback reproduced the recipient. The [per-layer results](reports/cognition.md) measure influence on the decision, even when the donor itself was wrong.
 
 ### Why did the edit fail on exact matches?
 

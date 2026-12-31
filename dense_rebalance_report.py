@@ -93,8 +93,10 @@ import dense_switch_origin as original_change
 import dense_switch_pair_report as pair_deployment
 import dense_switch_product_report as product_reader
 import dense_switch_quiet_report as quiet_product
+import dense_switch_reason as guarded_reason
 import dense_switch_repeat_report as repeat_reader
 import dense_switch_report as answer_forms
+import dense_switch_steps_report as step_guards
 import dense_value_binding as value_binding
 import dense_value_draw_report as value_draw
 import dense_value_lesson as value_lesson
@@ -349,5 +351,7 @@ def report():
         *repeat_reader.report(),
         *boundary_errors.report(),
         *quiet_product.report(),
+        *step_guards.report(),
+        *guarded_reason.report(),
         *premise_exchange.report(),
     ]

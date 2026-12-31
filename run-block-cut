@@ -147,6 +147,10 @@ elif [[ "${1:-}" == "--count-cross" ]]; then
 elif [[ "${1:-}" == "--count-rows" ]]; then
     script=dense_count_rows.py
     shift
+elif [[ "${1:-}" == "--forms-steps" ]]; then
+    script=dense_switch_steps.py
+    ram=5g
+    shift
 elif [[ "${1:-}" == "--forms-quiet" ]]; then
     script=dense_switch_quiet.py
     ram=5g

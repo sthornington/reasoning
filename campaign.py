@@ -772,9 +772,12 @@ def sequence_jobs():
                             import dense_switch_product
                             import dense_switch_quiet
                             import dense_switch_quiet_trial
+                            import dense_switch_reason
                             import dense_switch_repeat
                             import dense_switch_repeat_trace
                             import dense_switch_replay
+                            import dense_switch_steps
+                            import dense_switch_steps_trial
                             import dense_switch_teacher
                             import dense_switch_trace
                             import dense_switch_trial
@@ -1623,10 +1626,14 @@ def sequence_jobs():
                                     yield dense_switch_quiet.job()
                                     for study in dense_switch_quiet_trial.MODES:
                                         yield from dense_switch_quiet_trial.jobs(study)
+                                    yield from dense_switch_steps.jobs()
+                                    for study in dense_switch_steps_trial.MODES:
+                                        yield from dense_switch_steps_trial.jobs(study)
                                     yield from dense_switch_exchange.jobs()
+                                    yield from compact[6:]
+                                    yield from dense_switch_reason.jobs()
                                     yield from dense_switch_repeat.jobs("teacher")
                                     yield from dense_switch_repeat.jobs(dense_switch_replay.LONG)
-                                    yield from compact[6:]
                                     yield from dense_compare_lead.jobs()
                                     yield from dense_switch_trial.jobs(dense_switch_trial.LONG)
                                     yield from dense_switch_replay.jobs(dense_switch_replay.LONG)
