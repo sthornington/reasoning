@@ -523,6 +523,7 @@ def sequence_jobs():
                             import dense_logic_time
                             import dense_map
                             import dense_margin
+                            import dense_month_map
                             import dense_narrow_trial
                             import dense_number_actions
                             import dense_number_history
@@ -531,6 +532,7 @@ def sequence_jobs():
                             import dense_offset_map
                             import dense_offset_trial
                             import dense_offset_year
+                            import dense_one_probe
                             import dense_opening
                             import dense_opening_broad
                             import dense_opening_cross
@@ -1018,7 +1020,12 @@ def sequence_jobs():
                                     yield boundary[1]  # Teacher, both budgets in one load.
                                     axis_runs = list(dense_axis_trial.jobs())
                                     yield from axis_runs[:4]
-                                    yield from axes[2:]
+                                    yield axes[2]
+                                    game_pilot = list(dense_one_probe.jobs())
+                                    yield from game_pilot[:2]
+                                    yield axes[3]
+                                    yield game_pilot[2]
+                                    yield from dense_month_map.jobs()
                                     yield from dense_axis_guard.jobs()
                                     yield from dense_axis_files.jobs()
                                     yield from axis_runs[4:]

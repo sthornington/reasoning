@@ -47159,6 +47159,71 @@ Subtract the threshold-only response from the value-only response within each ch
 | contrast | +0.6252 | +0.4260 to +0.8612 |
 | union | +0.5613 | +0.3615 to +0.7640 |
 
+Fitting scores average the independent crossings with the extra measurement centered on the relevant value. The threshold-only setting had no role in the ranking. Each exchange drops one wide layer and restores another. Every candidate uses the same number of parameters.
+
+| Narrowed | Restored | Robust | Worst loss | Selection |
+|---:|---:|---:|---:|---|
+| 0 | 2 | -0.1635 | +2.8784 | – |
+| 0 | 3 | +0.0471 | +2.0710 | – |
+| 0 | 7 | -0.0568 | +2.3147 | – |
+| 0 | 10 | +0.0485 | +2.9702 | – |
+| 0 | 12 | -0.0014 | +1.8789 | – |
+| 0 | 13 | +0.1500 | +1.3786 | invariant, maximum-loss |
+| 0 | 15 | -0.0017 | +2.9340 | – |
+| 0 | 18 | +0.0437 | +1.9002 | – |
+| 0 | 20 | +0.0347 | +2.5450 | – |
+| 0 | 23 | +0.0213 | +2.0281 | – |
+| 5 | 2 | -0.3724 | +3.8541 | – |
+| 5 | 3 | -0.3141 | +3.1318 | – |
+| 5 | 7 | -0.1827 | +3.2509 | – |
+| 5 | 10 | -0.2335 | +3.6342 | – |
+| 5 | 12 | -0.3053 | +3.1216 | – |
+| 5 | 13 | -0.2048 | +2.7500 | – |
+| 5 | 15 | -0.1636 | +4.0522 | – |
+| 5 | 18 | -0.2636 | +2.8888 | – |
+| 5 | 20 | -0.2629 | +3.5972 | – |
+| 5 | 23 | -0.2981 | +3.1969 | – |
+| 8 | 2 | -0.3770 | +4.0532 | – |
+| 8 | 3 | -0.2622 | +3.0632 | – |
+| 8 | 7 | -0.2392 | +3.0553 | – |
+| 8 | 10 | -0.2410 | +3.8747 | – |
+| 8 | 12 | -0.3735 | +3.2105 | – |
+| 8 | 13 | -0.2773 | +2.7885 | – |
+| 8 | 15 | -0.2296 | +3.9457 | – |
+| 8 | 18 | -0.2607 | +3.1315 | – |
+| 8 | 20 | -0.2723 | +3.4127 | – |
+| 8 | 23 | -0.3314 | +3.1603 | – |
+| 17 | 2 | -0.3064 | +2.9735 | – |
+| 17 | 3 | -0.1479 | +1.9367 | – |
+| 17 | 7 | -0.1469 | +2.1062 | – |
+| 17 | 10 | -0.1504 | +2.9963 | – |
+| 17 | 12 | -0.3852 | +2.5362 | weak |
+| 17 | 13 | -0.1460 | +1.8744 | – |
+| 17 | 15 | -0.1490 | +2.9511 | – |
+| 17 | 18 | -0.1985 | +2.3581 | – |
+| 17 | 20 | -0.1919 | +2.6100 | – |
+| 17 | 23 | -0.2424 | +2.2895 | – |
+| 22 | 2 | -0.2225 | +3.2164 | – |
+| 22 | 3 | -0.1301 | +2.2582 | – |
+| 22 | 7 | -0.0750 | +2.5788 | – |
+| 22 | 10 | -0.1013 | +3.2136 | – |
+| 22 | 12 | -0.3165 | +2.7779 | – |
+| 22 | 13 | -0.0988 | +1.9120 | – |
+| 22 | 15 | -0.1094 | +3.1279 | – |
+| 22 | 18 | -0.1216 | +2.1781 | – |
+| 22 | 20 | -0.1460 | +2.8221 | – |
+| 22 | 23 | -0.1751 | +2.2729 | – |
+| 25 | 2 | -0.2758 | +3.0936 | – |
+| 25 | 3 | -0.1716 | +2.0666 | – |
+| 25 | 7 | -0.1023 | +2.4497 | – |
+| 25 | 10 | -0.1202 | +3.1418 | – |
+| 25 | 12 | -0.3763 | +2.6719 | – |
+| 25 | 13 | -0.1126 | +1.8264 | – |
+| 25 | 15 | -0.1320 | +2.9758 | – |
+| 25 | 18 | -0.1529 | +2.1174 | – |
+| 25 | 20 | -0.1771 | +2.5761 | – |
+| 25 | 23 | -0.2078 | +2.2574 | – |
+
 **Record order at equal distance.** The [matched test](ACTIVATIONS.md#does-the-comparison-depend-on-record-order-at-the-same-distance) fixes the gap at two tenths. All 384 distinct requests run twice. Reversing the request queue must reproduce every action and token count. An eight-answer group requires every combination of record order, question direction and unrelated value to be correct with both citations. Seconds cover batched generation including prompt processing. Buffers exclude peak overhead.
 
 | File | Owner | Queue | Correct /384 | Groups /64 | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
@@ -47232,6 +47297,28 @@ Require correct citations for both sides of both edits before comparing flips. C
 | contrast | 1 | last | 28 | 14 | 2 | 8 | +0.4583 | +0.1562 to +0.7188 |
 | contrast | 2 | first | 9 | 0 | 1 | 4 | -0.1250 | -0.3750 to +0.0000 |
 | contrast | 2 | last | 26 | 12 | 2 | 8 | +0.3333 | +0.0938 to +0.5625 |
+
+**Choosing what to observe.** The [one-probe pilot](ACTIVATIONS.md#can-the-student-learn-which-observation-will-settle-a-question) asks for one action and then separately for all four outcomes under each possible action. In each of four fitting boards only the goal changes between two questions. Verified ranks by correct determinate answers. Blind ranks by how many answers the model considers determinate, without consulting the solution. Qualifying requires both rankings to select the uniquely informative action and all four of its outcomes to be correct. The training threshold is six qualifying goals. A fixed guess shows why verified ranking alone is insufficient.
+
+Bits and unknowns count correct determinate and ambiguous echoes. Tables require all twelve symbols for a goal. Solved requires the right opening and its four answers. Both requires solving both goals. No live follow-up echo or training occurs in this pilot.
+
+| File | Opening /8 | Verified /8 | Blind /8 | Qualifying /8 | Bits /48 | Unknowns /48 | Tables /8 | Solved /8 | Both /4 | Invalid /32 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fixed A and zeros | 1 | 8 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| Exact solver | 8 | 8 | 8 | 8 | 48 | 48 | 8 | 8 | 4 | 0 |
+| dual | 4 | 3 | 0 | 0 | 6 | 20 | 0 | 0 | 0 | 3 |
+| union | 2 | 2 | 0 | 0 | 2 | 5 | 0 | 0 | 0 | 15 |
+
+Batched generation excludes startup. Teacher and student runtimes and token budgets differ. Student answers must repeat in reverse order.
+
+| File | Queue | Limit | Tokens | Seconds | Buffers MiB |
+|---|---|---:|---:|---:|---:|
+| dual | first | 24 | 162 | 1.48 | 3,585.38 |
+| dual | reverse | 24 | 162 | 1.37 | 3,585.38 |
+| union | first | 24 | 174 | 1.35 | 3,411.16 |
+| union | reverse | 24 | 174 | 1.23 | 3,411.16 |
+
+**Which month was requested?** The [month test](ACTIVATIONS.md#which-adapter-activations-carry-the-choice-of-month) verified 1,152 prompts in three sets. The month intervention changes one token in the card. The comparison between records changes only their order and preserves the correct answer. The third set is for physical edits.
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

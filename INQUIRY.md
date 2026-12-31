@@ -11731,6 +11731,16 @@ To count flips, require the right card and measurement on both sides of both edi
 
 Wide Dual completed 42 of 64 sets of eight decisions. Union completed five and Contrast one. These are supplied development histories. The relevant event had a predictable suffix, so we still need to test whether changing the month on the card actually selects the other record. The evidence order matters enough that a change tested with only one order could look helpful and fail in the other.
 
+### Can the student tell which question to ask?
+
+**Neither student completed even one of eight goals in a one-probe game.** Each of three probes gives one of four equally likely echoes. Only one probe makes the requested bit certain for every echo. Change the goal and a different probe becomes useful, even though the table of possible outcomes stays exactly the same.
+
+Wide Dual chose the right probe four times in eight attempts and Union twice. Each model also predicted what would happen after each possible probe. Wide Dual answered six of 48 determinate outcomes correctly and Union answered two. Neither model identified the best probe even once by its own pattern of certainty across valid replies. Dual gave three invalid replies in 32 attempts and Union gave 15. Formatting and uncertainty remain possible explanations for part of the failure.
+
+**The scoring rule could supply the apparent intelligence.** An agent that always predicts four zeros ranks the best probe first on all eight goals when the evaluator gives credit only for correct answers on determinate outcomes. It always gets two outcomes right on the informative probe, one on the partial probe and none on the third. We caught this before running either student and [added a second ranking](ACTIVATIONS.md#can-the-student-learn-which-observation-will-settle-a-question) based solely on the model's own predictions of certainty. The constant agent fails that check on every goal.
+
+The [pilot table](reports/cognition.md#which-digit-acts-as-the-other-operand) distinguishes choosing the probe, predicting its outcomes and marking ambiguous echoes. Each of four boards appears twice with different goals. This is a small fitting sample for testing a possible teaching signal.
+
 ### Can the two students follow a change of rule?
 
 All three students repeated their entire paths in shuffled order. Each cell under a capability counts teacher successes the student retained. The times include generation for 224 questions in the first order.

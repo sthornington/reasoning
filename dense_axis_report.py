@@ -321,12 +321,122 @@ def outcomes(results):
     ]
 
 
+def one_probe():
+    import dense_one_probe as pilot
+
+    def counts(arm, stats):
+        keys = (
+            "opening",
+            "ranked",
+            "blind",
+            "qualified",
+            "determinate",
+            "ambiguous",
+            "tables",
+            "solved",
+            "both",
+            "invalid",
+        )
+        return row(arm, *(stats[k] for k in keys))
+
+    qs = list(pilot.tasks())
+    zero = [["A" if key[2] == "open" else "0000", 4, True] for key, _, _ in qs]
+    gold = [[v, 4, True] for _, _, v in qs]
+    trials = [
+        counts(label, pilot.score(qs, outputs)[0])
+        for label, outputs in (("Fixed A and zeros", zero), ("Exact solver", gold))
+    ]
+    times = []
+    for arm in pilot.ARMS:
+        if pilot.marker(arm).exists():
+            cfg, data, (stats, _, _) = pilot.checked(arm)
+            trials.append(counts(arm, stats))
+            for order, record in data["trials"].items():
+                times.append(
+                    row(
+                        arm,
+                        order,
+                        cfg["budget"],
+                        record["tokens"],
+                        f"{record['seconds']:.2f}",
+                        f"{sum(data['buffers'].values()):,.2f}"
+                        if "buffers" in data
+                        else "–",
+                    )
+                )
+    return [
+        "**Choosing what to observe.** The [one-probe pilot](ACTIVATIONS.md#can-the-student-learn-which-observation-will-settle-a-question) asks for one action and then separately for all four outcomes under each possible action. In each of four fitting boards only the goal changes between two questions. Verified ranks by correct determinate answers. Blind ranks by how many answers the model considers determinate, without consulting the solution. Qualifying requires both rankings to select the uniquely informative action and all four of its outcomes to be correct. The training threshold is six qualifying goals. A fixed guess shows why verified ranking alone is insufficient.",
+        "",
+        "Bits and unknowns count correct determinate and ambiguous echoes. Tables require all twelve symbols for a goal. Solved requires the right opening and its four answers. Both requires solving both goals. No live follow-up echo or training occurs in this pilot.",
+        "",
+        "| File | Opening /8 | Verified /8 | Blind /8 | Qualifying /8 | Bits /48 | Unknowns /48 | Tables /8 | Solved /8 | Both /4 | Invalid /32 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *trials,
+        "",
+        *(
+            [
+                "Batched generation excludes startup. Teacher and student runtimes and token budgets differ. Student answers must repeat in reverse order.",
+                "",
+                "| File | Queue | Limit | Tokens | Seconds | Buffers MiB |",
+                "|---|---|---:|---:|---:|---:|",
+                *times,
+                "",
+            ]
+            if times
+            else []
+        ),
+    ]
+
+
+def months():
+    import dense_month_map as mapping
+
+    if not mapping.m.READY.exists():
+        return []
+    mapping.m.checked()
+    lines = [
+        "**Which month was requested?** The [month test](ACTIVATIONS.md#which-adapter-activations-carry-the-choice-of-month) verified 1,152 prompts in three sets. The month intervention changes one token in the card. The comparison between records changes only their order and preserves the correct answer. The third set is for physical edits.",
+        "",
+    ]
+    if not mapping.FIT.exists():
+        return lines
+    rows = []
+    for check in (False, True):
+        if check and not mapping.TEST.exists():
+            continue
+        choices, measures = mapping.checked(check)
+        for k in measures[0][mapping.m.MONTH]:
+            entries = [
+                card.r.interval([v[kind][k] for v in measures])
+                for kind in mapping.m.KINDS
+            ]
+            rows.append(
+                row(
+                    "Check" if check else "Fit",
+                    k,
+                    *(item for cells in entries for item in cells),
+                    ", ".join(key for key, v in choices.items() if v == k) or "–",
+                )
+            )
+    return [
+        *lines,
+        "Swap one layer's four adapter coordinates from the other history and let later layers recompute. Month measures how far the next verdict moves toward the newly requested observation at the midpoint, after subtracting the two stable controls. Order measures the advantage of placing the relevant record first. Both use half the change in signed verdict log odds. The intervals resample eight entire names per set 2,000 times. These are interventions on wide Dual. Each weight edit needs a separate test.",
+        "",
+        "| Set | Layer | Month | 95% interval | Order | 95% interval | Selection |",
+        "|---|---:|---:|---|---:|---|---|",
+        *rows,
+        "",
+    ]
+
+
 def report():
     import dense_number_report as previous
 
     results = {k: t.checked(k) for k in t.ORDER if t.marker(k).exists()}
     return [
         *orders(results),
+        *one_probe(),
+        *months(),
         *guard(),
         *outcomes(results),
         *previous.broad(card.panel.AXIS),
