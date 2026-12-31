@@ -454,6 +454,7 @@ def sequence_jobs():
                             import dense_axis_trial
                             import dense_basis_trial
                             import dense_batch_path
+                            import dense_battery_trial
                             import dense_bias
                             import dense_blind
                             import dense_boundary_trial
@@ -668,6 +669,8 @@ def sequence_jobs():
                             import dense_start_trial
                             import dense_start_write
                             import dense_static_reason
+                            import dense_station_forecast
+                            import dense_station_trial
                             import dense_super
                             import dense_super_fit
                             import dense_super_tools
@@ -1288,22 +1291,38 @@ def sequence_jobs():
                                     yield from selectors[:8]
                                     yield from inheritance[8:11]
                                     yield selectors[8]
+                                    station_runs = list(dense_station_trial.sequence())
+                                    yield selectors[9]
+                                    yield from station_runs[:4]
+                                    yield from dense_station_forecast.jobs()
+                                    yield selectors[10]
+                                    yield from station_runs[4:6]
+                                    yield from station_runs[6:10]
                                     yield regional[3]
+                                    battery_runs = list(dense_battery_trial.jobs())
+                                    yield from battery_runs[:8]
                                     yield from inheritance[11:14]
                                     yield from regional[1:3]
-                                    yield from selectors[9:11]
                                     yield from answer_response[4:6]
                                     yield from paired_response[4:6]
+                                    yield from station_runs[10:14]
                                     yield from inheritance[14:26]
+                                    yield from station_runs[14:22]
+                                    yield from battery_runs[8:14]
                                     yield from parcels[5:9]
                                     response_tools = list(response.jobs(verdict.TRANSFER))
                                     yield from response_tools[:2]
+                                    yield from station_runs[22:24]
+                                    yield from station_runs[32:34]
                                     yield from inheritance[26:28]
                                     cl_play = list(dense_clutter_control.jobs(dense_clutter_control.PLAY))
                                     yield cl_play[0]
                                     yield extra_contexts[13]
                                     yield parcels[16]
                                     yield selectors[11]
+                                    yield battery_runs[14]
+                                    yield from station_runs[24:32]
+                                    yield from station_runs[34:42]
                                     yield from inheritance[28:30]
                                     yield from answer_response[6:]
                                     yield from paired_response[6:]
@@ -1380,6 +1399,7 @@ def sequence_jobs():
                                     yield from guarded.jobs(guarded.PLAY)
                                     yield from response.jobs(response.PLAY)
                                     yield from inheritance[34:]
+                                    yield from station_runs[42:]
                                     yield from dense_split_broad.jobs()
                                     yield from sorted_transfer[4:]
                                     for j, work in enumerate(budget_transfer):

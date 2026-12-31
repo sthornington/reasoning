@@ -14,6 +14,7 @@ import dense_rebalance_trial as deploy
 import dense_region_report as regions
 import dense_response_report as response
 import dense_selector_report as selector
+import dense_station_report as station
 from followups import row
 
 exports, t = deploy.exports, deploy.t
@@ -158,4 +159,5 @@ def report():
         *inherit.report(),
         *regions.report(),
         *selector.report(),
+        *station.report(),
     ]
