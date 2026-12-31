@@ -51448,6 +51448,7 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | peak-23 | joint | comparisons | 72 | 15 | 0 | 0 | 0 | 0 |
 | peak-23 | verdict | comparisons | 40 | 0 | 1 | 33 | 0 | 15 |
+| peak-23 | inherited | comparisons | 40 | 0 | 1 | 33 | 0 | 15 |
 
 Teacher successes missed by each deployment at each teacher token budget.
 
@@ -51457,6 +51458,8 @@ Teacher successes missed by each deployment at each teacher token budget.
 | peak-23 | joint | comparisons | 768 | 80 | 8 | 20 | 5 |
 | peak-23 | verdict | comparisons | 24 | 59 | 40 | 7 | 7 |
 | peak-23 | verdict | comparisons | 768 | 80 | 40 | 20 | 20 |
+| peak-23 | inherited | comparisons | 24 | 59 | 40 | 7 | 7 |
+| peak-23 | inherited | comparisons | 768 | 80 | 40 | 20 | 20 |
 
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
@@ -51466,6 +51469,8 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | peak-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.11 |
 | comparisons | peak-23 | verdict | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.92 |
 | comparisons | peak-23 | verdict | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.78 |
+| comparisons | peak-23 | inherited | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.88 |
+| comparisons | peak-23 | inherited | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.68 |
 
 **Physical adapter comparison on exhibits.** Require the correct verdict and both citations on each side of a relevant measurement change. Kept and Missed refer to successes of Wide Joint. Gained and Lost compare with Joint on that file. Valid counts unrelated changes with two valid replies. Flips counts verdict changes among them.
 
@@ -51489,6 +51494,9 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | guided-23-inherited | original | 48 | 96 | 0 | 0 | 30 | 0 | 9 | 48 | 0 |
 | guided-23-inherited | cards | 45 | 90 | 0 | 0 | 31 | 0 | 6 | 48 | 0 |
 | guided-23-inherited | shipping | 48 | 96 | 0 | 0 | 31 | 0 | 12 | 48 | 0 |
+| peak-23-inherited | original | 49 | 96 | 5 | 2 | 28 | 1 | 9 | 48 | 13 |
+| peak-23-inherited | cards | 44 | 88 | 0 | 0 | 31 | 0 | 5 | 48 | 0 |
+| peak-23-inherited | shipping | 50 | 96 | 2 | 2 | 29 | 2 | 8 | 48 | 4 |
 
 | File | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
 |---|---|---:|---:|---:|---:|---:|
@@ -51504,6 +51512,8 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | peak-23-verdict | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.77 |
 | guided-23-inherited | first | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.91 |
 | guided-23-inherited | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.77 |
+| peak-23-inherited | first | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.63 |
+| peak-23-inherited | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.56 |
 
 On questions with extra cards, compare the mask's winning verdict token with the first word of the generated answer. Only YES and NO count as agreements.
 
@@ -51511,6 +51521,7 @@ On questions with extra cards, compare the mask's winning verdict token with the
 |---|---:|---:|---:|---:|
 | wide-joint | 96 | 96 | 96 | 96 |
 | guided-23-inherited | 96 | 96 | 96 | 96 |
+| peak-23-inherited | 96 | 96 | 96 | 96 |
 
 **Physical adapter comparison on parcels.** Require the correct verdict and both citations on each side of a relevant measurement change. Kept and Missed refer to successes of Wide Joint. Gained and Lost compare with Joint on that file. Valid counts unrelated changes with two valid replies. Flips counts verdict changes among them.
 
@@ -51534,6 +51545,9 @@ On questions with extra cards, compare the mask's winning verdict token with the
 | guided-23-inherited | original | 48 | 96 | 0 | 0 | 21 | 0 | 8 | 48 | 0 |
 | guided-23-inherited | cards | 48 | 96 | 0 | 0 | 23 | 0 | 0 | 48 | 0 |
 | guided-23-inherited | shipping | 48 | 96 | 0 | 0 | 22 | 0 | 4 | 48 | 0 |
+| peak-23-inherited | original | 48 | 95 | 0 | 0 | 21 | 0 | 1 | 48 | 0 |
+| peak-23-inherited | cards | 48 | 96 | 0 | 0 | 23 | 0 | 0 | 48 | 0 |
+| peak-23-inherited | shipping | 45 | 89 | 0 | 0 | 22 | 0 | 5 | 44 | 0 |
 
 | File | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
 |---|---|---:|---:|---:|---:|---:|
@@ -51549,6 +51563,8 @@ On questions with extra cards, compare the mask's winning verdict token with the
 | peak-23-verdict | reverse | 2632359936 | 1259986304 | 3334.12 | 2872 | 13.50 |
 | guided-23-inherited | first | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.73 |
 | guided-23-inherited | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.62 |
+| peak-23-inherited | first | 2632359936 | 1259986304 | 3334.12 | 2873 | 13.56 |
+| peak-23-inherited | reverse | 2632359936 | 1259986304 | 3334.12 | 2873 | 13.42 |
 
 On questions with extra cards, compare the mask's winning verdict token with the first word of the generated answer. Only YES and NO count as agreements.
 
@@ -51556,6 +51572,7 @@ On questions with extra cards, compare the mask's winning verdict token with the
 |---|---:|---:|---:|---:|
 | wide-joint | 96 | 96 | 96 | 96 |
 | guided-23-inherited | 96 | 96 | 96 | 96 |
+| peak-23-inherited | 96 | 96 | 96 | 96 |
 
 **Do the same layers matter once other layers have been narrowed?** [Switch five equal regions and layer 25](ACTIVATIONS.md#which-groups-of-layers-matter-when-other-groups-have-already-been-cut) in every combination. A cut keeps 23 groups in each affected layer. Compare with the uncut Wide Joint student. Comparison measures absolute error in the change in YES minus NO scores within 32 pairs. Reasoning and Tools measure average next-token divergence in nats on 24 histories each.
 
@@ -51665,6 +51682,37 @@ Select using the lowest of the three rank advantages. Show the actual number of 
 | 5–9, 10–14, 15–19, 20–24, 25 | 32 | 0 | 0 | 0 | 4.77625 | 0.30975 | 0.84465 |
 | 0–4, 5–9, 10–14, 15–19, 20–24, 25 | 32 | 0 | 0 | 0 | 4.66001 | 0.57079 | 1.80119 |
 
+Count both first verdicts correct on a relevant change. Kept and Missed refer to pairs solved by Wide. Gained and Lost compare with Uniform. Flips counts changes of verdict on irrelevant values. Other counts openings besides YES and NO. Score averages the worse signed margin under each change of unrelated value.
+
+| Panel | Mean | Rule | Right /96 | Pairs /48 | Kept | Missed | Gained | Lost | Flips /48 | Other | Score | KL |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| exhibits | wide | uncut | 79 | 31 | 31 | 0 | 0 | 0 | 13 | 0 | 1.2445 | 0.0000 |
+| exhibits | 23 | uniform | 48 | 0 | 0 | 31 | 0 | 0 | 0 | 0 | -0.1061 | 1.8610 |
+| exhibits | 23 | joint | 48 | 0 | 0 | 31 | 0 | 0 | 0 | 0 | -0.1204 | 3.3457 |
+| exhibits | 23 | reverse | 30 | 0 | 0 | 31 | 0 | 0 | 0 | 35 | -0.0620 | 2.9526 |
+| exhibits | 23 | isolated | 48 | 0 | 0 | 31 | 0 | 0 | 0 | 0 | -0.2550 | 5.3110 |
+| exhibits | 23 | wide-last | 48 | 0 | 0 | 31 | 0 | 0 | 0 | 0 | -0.1204 | 3.3457 |
+| exhibits | 23 | random | 49 | 2 | 2 | 29 | 2 | 0 | 9 | 0 | -0.1466 | 0.5204 |
+| exhibits | 16 | uniform | 0 | 0 | 0 | 31 | 0 | 0 | 0 | 96 | -0.1832 | 6.4215 |
+| exhibits | 16 | joint | 2 | 0 | 0 | 31 | 0 | 0 | 0 | 89 | -0.1146 | 2.8921 |
+| exhibits | 16 | reverse | 0 | 0 | 0 | 31 | 0 | 0 | 0 | 96 | -0.0842 | 6.1722 |
+| exhibits | 16 | isolated | 22 | 0 | 0 | 31 | 0 | 0 | 0 | 51 | -0.0929 | 2.2057 |
+| exhibits | 16 | wide-last | 2 | 0 | 0 | 31 | 0 | 0 | 0 | 89 | -0.1146 | 2.8921 |
+| exhibits | 16 | random | 41 | 0 | 0 | 31 | 0 | 0 | 0 | 11 | -0.1869 | 2.0352 |
+| parcels | wide | uncut | 67 | 23 | 23 | 0 | 0 | 0 | 21 | 0 | -0.0907 | 0.0000 |
+| parcels | 23 | uniform | 48 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | -0.1603 | 2.0689 |
+| parcels | 23 | joint | 48 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | -0.1711 | 2.6812 |
+| parcels | 23 | reverse | 38 | 0 | 0 | 23 | 0 | 0 | 0 | 19 | -0.0876 | 2.4048 |
+| parcels | 23 | isolated | 48 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | -0.1550 | 5.1571 |
+| parcels | 23 | wide-last | 48 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | -0.1711 | 2.6812 |
+| parcels | 23 | random | 46 | 0 | 0 | 23 | 0 | 0 | 2 | 0 | -0.2604 | 0.8573 |
+| parcels | 16 | uniform | 0 | 0 | 0 | 23 | 0 | 0 | 0 | 96 | -0.2091 | 5.1470 |
+| parcels | 16 | joint | 11 | 0 | 0 | 23 | 0 | 0 | 0 | 72 | -0.1654 | 2.2807 |
+| parcels | 16 | reverse | 0 | 0 | 0 | 23 | 0 | 0 | 0 | 96 | -0.0681 | 6.5036 |
+| parcels | 16 | isolated | 22 | 0 | 0 | 23 | 0 | 0 | 0 | 53 | -0.1478 | 2.2591 |
+| parcels | 16 | wide-last | 11 | 0 | 0 | 23 | 0 | 0 | 0 | 72 | -0.1654 | 2.2807 |
+| parcels | 16 | random | 0 | 0 | 0 | 23 | 0 | 0 | 0 | 96 | -0.1190 | 3.2896 |
+
 Compare the winning token with Wide on 48 reasoning and 48 tool histories. The three reasoning stages each have 16 histories. Report mean divergence separately for each stage and for tools.
 
 | Mean | Rule | Reasoning same | Tool same | Entry KL | Middle KL | End KL | Tool KL |
@@ -51687,6 +51735,8 @@ Each timing includes three repeated masks and the final restoration. All interve
 | Panel | Histories | Passes | Seconds |
 |---|---:|---:|---:|
 | training | 112 | 68 | 396.60 |
+| exhibits | 96 | 17 | 97.25 |
+| parcels | 96 | 17 | 96.47 |
 | reasoning-tools | 96 | 17 | 73.83 |
 
 **Which parts of the comparison can we read out?** On the earlier fitting exhibits, omit all variants of one exhibit at a time from the probe fit. Down is the input to the last down projection. Residual is the final state before normalization. Read the relevant side of the cutoff, direction of the question, verdict and unrelated side separately. Product combines the first two predicted signs. Each count is out of 192. Near and far differ by 0.1 and 1.0 from the cutoff. The unrelated offset is 0.2 throughout. The student itself previously trained on these exhibits.
@@ -51916,6 +51966,10 @@ Count the twelve evaluation stations separately. Each comparison uses all 32 rel
 | wide-joint | 384 | 232 | 378 | 378 | 229 | 14 | 38 | 78 | 40 | 0 |
 | guided-23-joint | 384 | 192 | 372 | 372 | 185 | 0 | 48 | 89 | 0 | 0 |
 | peak-23-joint | 384 | 194 | 339 | 339 | 156 | 0 | 48 | 58 | 2 | 0 |
+| guided-23-direct | 384 | 252 | 363 | 363 | 245 | 23 | 59 | 103 | 61 | 0 |
+| peak-23-direct | 384 | 193 | 328 | 328 | 183 | 0 | 48 | 86 | 1 | 0 |
+| guided-23-distill | 384 | 240 | 370 | 370 | 233 | 30 | 54 | 98 | 46 | 0 |
+| peak-23-distill | 384 | 236 | 340 | 340 | 199 | 11 | 54 | 71 | 42 | 0 |
 
 | File | Order or budget | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
 |---|---|---:|---:|---:|---:|---:|
@@ -51925,11 +51979,23 @@ Count the twelve evaluation stations separately. Each comparison uses all 32 rel
 | guided-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 3840 | 12.94 |
 | peak-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 3840 | 12.79 |
 | peak-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 3840 | 12.69 |
+| guided-23-direct | first | 2632359936 | 1259986304 | 3334.12 | 3840 | 13.06 |
+| guided-23-direct | reverse | 2632359936 | 1259986304 | 3334.12 | 3840 | 12.89 |
+| peak-23-direct | first | 2632359936 | 1259986304 | 3334.12 | 3840 | 12.73 |
+| peak-23-direct | reverse | 2632359936 | 1259986304 | 3334.12 | 3840 | 12.63 |
+| guided-23-distill | first | 2632359936 | 1259986304 | 3334.12 | 3840 | 13.06 |
+| guided-23-distill | reverse | 2632359936 | 1259986304 | 3334.12 | 3840 | 12.87 |
+| peak-23-distill | first | 2632359936 | 1259986304 | 3334.12 | 3840 | 12.83 |
+| peak-23-distill | reverse | 2632359936 | 1259986304 | 3334.12 | 3840 | 12.65 |
 
 | File | Reference | Correct | Missed | Conflict | Missed | Stable | Missed |
 |---|---|---:|---:|---:|---:|---:|---:|
 | guided-23-joint | wide-joint | 229 | 158 | 14 | 14 | 78 | 66 |
 | peak-23-joint | wide-joint | 229 | 165 | 14 | 14 | 78 | 74 |
+| guided-23-direct | wide-joint | 229 | 91 | 14 | 9 | 78 | 39 |
+| peak-23-direct | wide-joint | 229 | 80 | 14 | 14 | 78 | 19 |
+| guided-23-distill | wide-joint | 229 | 111 | 14 | 9 | 78 | 58 |
+| peak-23-distill | wide-joint | 229 | 127 | 14 | 11 | 78 | 58 |
 
 **What broke on the voltage task?** The first seven counts partition the 384 replies. Bare means only YES or NO. Other covers remaining invalid actions. For a valid reply, count the first error in the order voltage, card, verdict. The final two columns consider only the first word, even for a failed action. Those partial results receive no credit in the main measurements.
 
@@ -51945,6 +52011,10 @@ Count the twelve evaluation stations separately. Each comparison uses all 32 rel
 | cue | wide-joint | 0 | 0 | 0 | 6 | 0 | 149 | 229 | 232 | 14 |
 | cue | guided-23-joint | 0 | 0 | 0 | 12 | 0 | 187 | 185 | 192 | 0 |
 | cue | peak-23-joint | 0 | 0 | 0 | 45 | 0 | 183 | 156 | 194 | 1 |
+| cue | guided-23-direct | 0 | 0 | 0 | 21 | 0 | 118 | 245 | 252 | 25 |
+| cue | peak-23-direct | 0 | 0 | 0 | 56 | 0 | 145 | 183 | 193 | 2 |
+| cue | guided-23-distill | 0 | 0 | 0 | 14 | 0 | 137 | 233 | 240 | 33 |
+| cue | peak-23-distill | 0 | 0 | 0 | 44 | 0 | 141 | 199 | 236 | 21 |
 
 Changes compare the revised submission instruction with the original on each file. Compare exact first words even for invalid replies.
 
@@ -51953,6 +52023,10 @@ Changes compare the revised submission instruction with the original on each fil
 | wide-joint | 256 | 305 | 0 | 207 | 13 | 14 | 0 |
 | guided-23-joint | 8 | 384 | 0 | 185 | 0 | 0 | 0 |
 | peak-23-joint | 12 | 276 | 0 | 115 | 0 | 0 | 0 |
+| guided-23-direct | 124 | 384 | 0 | 245 | 0 | 23 | 0 |
+| peak-23-direct | 19 | 371 | 0 | 183 | 6 | 0 | 0 |
+| guided-23-distill | 74 | 384 | 0 | 233 | 0 | 30 | 0 |
+| peak-23-distill | 167 | 322 | 0 | 168 | 0 | 11 | 0 |
 
 **Completed decisions after installing the station edit.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
 
@@ -52013,6 +52087,36 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | peak-23 | direct | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.79 |
 | comparisons | peak-23 | distill | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.79 |
 | comparisons | peak-23 | distill | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.67 |
+
+**Can protecting earlier verdicts prevent interference?** [Protect 480 initial decisions](ACTIVATIONS.md#can-we-teach-a-comparison-without-moving-earlier-decisions) on eight earlier training exhibits. Keep fits verified answers. Keep-wide fits Wide's scores. Reflect and Reflect-wide use the same targets with sign-reflected protection directions. Direct and Distill had no extra protection. Flips counts sign changes in the YES minus NO margin from the serialized rank terms. Maximum and RMS report the absolute maximum and root mean square change. These are training histories.
+
+| Layout | Rule | Flips /480 | Maximum | RMS |
+|---|---|---:|---:|---:|
+| guided-23 | direct | 178 | 9.438019 | 3.443297 |
+| guided-23 | distill | 96 | 6.569404 | 2.045466 |
+| guided-23 | keep | 0 | 0.005798 | 0.004602 |
+| guided-23 | keep-wide | 0 | 0.000694 | 0.000275 |
+| guided-23 | reflect | 90 | 6.414048 | 2.170127 |
+| guided-23 | reflect-wide | 107 | 6.714777 | 3.207976 |
+| peak-23 | direct | 134 | 9.682081 | 3.342463 |
+| peak-23 | distill | 32 | 4.942665 | 1.735551 |
+| peak-23 | keep | 0 | 0.004596 | 0.003745 |
+| peak-23 | keep-wide | 0 | 0.003174 | 0.002471 |
+| peak-23 | reflect | 97 | 8.823402 | 2.630270 |
+| peak-23 | reflect-wide | 36 | 4.274335 | 1.874301 |
+
+The first accuracy column uses the twelve fitting stations. Guard measures the original 3,296 protected histories. The final columns predict first verdicts on twelve different stations using the exported factors. These predictions exclude generation of citations.
+
+| Layout | Rule | Parameters | Bytes | Fit /384 | Guard | YES | Right /384 | Conflict /96 | Equal /96 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | keep | 2632359936 | 1259986304 | 384 | 0.004583 | 200 | 308 | 65 | 62 |
+| guided-23 | keep-wide | 2632359936 | 1259986304 | 326 | 0.003243 | 216 | 292 | 62 | 57 |
+| guided-23 | reflect | 2632359936 | 1259986304 | 384 | 0.004176 | 224 | 328 | 72 | 72 |
+| guided-23 | reflect-wide | 2632359936 | 1259986304 | 323 | 0.004390 | 220 | 302 | 66 | 56 |
+| peak-23 | keep | 2632359936 | 1259986304 | 384 | 0.004312 | 200 | 320 | 66 | 73 |
+| peak-23 | keep-wide | 2632359936 | 1259986304 | 324 | 0.003664 | 202 | 266 | 42 | 57 |
+| peak-23 | reflect | 2632359936 | 1259986304 | 384 | 0.003205 | 203 | 303 | 57 | 71 |
+| peak-23 | reflect-wide | 2632359936 | 1259986304 | 321 | 0.003326 | 179 | 259 | 37 | 56 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

@@ -607,6 +607,7 @@ def sequence_jobs():
                             import dense_predict_trial
                             import dense_preference
                             import dense_prefix
+                            import dense_preserve_trial
                             import dense_probe_expand
                             import dense_probe_switch
                             import dense_quiet_capture
@@ -1307,9 +1308,16 @@ def sequence_jobs():
                                     yield from inheritance[11:14]
                                     yield from regional[1:3]
                                     yield from output_cues[4:8]
+                                    preservation = list(dense_preserve_trial.sequence())
+                                    yield from preservation[:4]
+                                    yield from station_runs[34:36]
+                                    yield from preservation[4:12]
                                     yield from answer_response[4:6]
                                     yield from paired_response[4:6]
                                     yield from station_runs[10:14]
+                                    yield from preservation[12:24]
+                                    yield station_runs[44]
+                                    yield from preservation[24:28]
                                     yield from inheritance[14:26]
                                     yield from station_runs[14:22]
                                     yield from battery_runs[8:14]
@@ -1327,8 +1335,9 @@ def sequence_jobs():
                                     yield selectors[11]
                                     yield battery_runs[14]
                                     yield output_cues[10]
+                                    yield from preservation[28:38]
                                     yield from station_runs[24:32]
-                                    yield from station_runs[34:42]
+                                    yield from station_runs[36:42]
                                     yield from inheritance[28:30]
                                     yield from answer_response[6:]
                                     yield from paired_response[6:]
@@ -1405,7 +1414,9 @@ def sequence_jobs():
                                     yield from guarded.jobs(guarded.PLAY)
                                     yield from response.jobs(response.PLAY)
                                     yield from inheritance[34:]
-                                    yield from station_runs[42:]
+                                    yield from preservation[38:]
+                                    yield from station_runs[42:44]
+                                    yield from station_runs[45:]
                                     yield from dense_split_broad.jobs()
                                     yield from sorted_transfer[4:]
                                     for j, work in enumerate(budget_transfer):

@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**The station result failed to transfer to a new measurement.** [With the weights frozen, neither training method improved complete replies on the voltage test](#did-the-gain-transfer-to-battery-reports). The correct opening word became more frequent on both score-distilled files. Too many replies stopped there.
+**The frozen station edit helped on voltage questions with one submission instruction and failed with another.** [Copying Wide's scores improved both narrower files under the revised instruction](#can-the-frozen-edit-help-on-voltage-after-the-instruction-change). They still missed nine and eleven of Wide’s 14 successful conflict pairs. [The original voltage test](#did-the-gain-transfer-to-battery-reports) remains a negative result.
 
 **Distilling the wider student’s scores improved both physical files on the station test.** [Guided rose from 163 to 284 correct replies and Peak from 112 to 208](#did-the-score-transfer-work-on-both-layouts). Both lost earlier comparisons. The donor is 3.25B and both recipients are 2.63B. We have evidence of task transfer, with a substantial gap to the conservation goal.
 
@@ -12449,7 +12449,7 @@ The proposed trades raised agreement with Wide on 48 reasoning histories from 32
 | Guided | 65 | 40 | 11 | 36 | 80 | 0 |
 | Peak | 72 | 40 | 1 | 33 | 79 | 0 |
 
-The 120B teacher with a 768-token budget answered all 80 correctly. On the reworded exhibits with extra cards, Guided and Peak lost all six and five pairs they had solved respectively. Both chose YES throughout. Guided also dropped from 96 correct citations to 86. The component trained for a verdict can affect a later citation even though the citation weights stay untouched. On parcels with extra cards both files solved zero pairs before and after the swap. Both generation orders gave identical replies. The other two weight combinations, broader checks and independent rollback are separate tests.
+The 120B teacher with a 768-token budget answered all 80 correctly. On the reworded exhibits with extra cards, Guided and Peak lost all six and five pairs they had solved respectively. Both chose YES throughout. Guided also dropped from 96 correct citations to 86. The component trained for a verdict can affect a later citation even though the citation weights stay untouched. On parcels with extra cards both files solved zero pairs before and after the swap. Both generation orders gave identical replies. Copying both components together also yielded 40 out of 80 on each layout and zero pairs on both panels with extra cards. That rules out a simple mismatch between the inherited verdict weights and the locally fitted citation weights as a sufficient explanation.
 
 ### Can we read the comparison from activations?
 
@@ -12480,7 +12480,7 @@ The [station experiment](ACTIVATIONS.md#can-a-model-switch-records-when-only-the
 
 The [full experiment](ACTIVATIONS.md#which-groups-of-layers-matter-when-other-groups-have-already-been-cut) tested all 64 combinations including a separate switch for layer 25. In 32 comparisons with the other switches fixed, narrowing layers 5–9 reduced the number of Wide’s pairs retained 23 times, improved it twice and tied seven times. These are related interventions on the same examples. They do not establish that the same region matters on fresh questions.
 
-**The resulting recommendation changed.** With each region tested in isolation, the selection rule favored layers 0–4 and 10–14. Averaging the effects across different orders of cuts favored 0–9, both with the last layer intact and with it narrowed. The rule also considers the effect on 24 reasoning and 24 tool histories. We are testing both recommendations at two total channel counts, with opposite, random and uniform controls. The temporary masks do not save any deployment bytes.
+**The resulting recommendation changed.** With each region tested in isolation, the selection rule favored layers 0–4 and 10–14. Averaging the effects across different orders of cuts favored 0–9, both with the last layer intact and with it narrowed. The rule also considers the effect on 24 reasoning and 24 tool histories. We tested both recommendations at two total channel counts, with opposite, random and uniform controls. The temporary masks do not save any deployment bytes.
 
 ### Did the smaller files still represent the right answer?
 
@@ -12555,6 +12555,8 @@ The verified-answer edit solved more complete questions overall on both layouts.
 
 The selected allocation also increased mean tool divergence from 2.17 to 4.78 nats at 23 groups. The requirement to preserve every skill failed. This is a separate, temporary intervention in Wide. The two physical station adapters did not use this allocation.
 
+**Neither recommendation kept a single complete pair on two more panels.** Wide solved 31 of 48 exhibit pairs and 23 of 48 parcel pairs at the first verdict. Both recommended allocations kept zero on each panel at both budgets. The random allocation kept two exhibit pairs at the larger budget. Matching more tokens on the reasoning histories gave no assurance that the model would still react to a changed measurement.
+
 ### Did the gain transfer to battery reports?
 
 **No.** We [froze each file before creating the battery questions](ACTIVATIONS.md#does-the-fixed-edit-work-on-a-different-measurement). The devices, year, card numbers, measurements and wording were new. The scoring rule was the same. Each reply needed the right decision, card and voltage. The rows below cover the same 384 questions and include all failures.
@@ -12584,6 +12586,26 @@ Wide ended 291 replies after the verdict and issued 14 other invalid replies. Of
 | Peak | 108 | 384 | 41 | 156 | 339 | 0 |
 
 The instruction changed generation as well as formatting. Wide had both opening verdicts right on 18 conflicting pairs before the change and 14 after. With valid submissions on every question, 149 of its replies still gave the wrong verdict alongside the correct evidence. Guided made that error 187 times and Peak 183 times. Both compact models missed all 14 conflicting pairs that Wide solved under the revised instruction. The original and revised tests stay separate.
+
+### Can the frozen edit help on voltage after the instruction change?
+
+**Yes, within limits.** Both narrow files improved when trained to reproduce the wider student's station scores and tested with the revised voltage instruction. All seven files submitted 384 valid answers. The new instruction was chosen after inspecting the failure on the original test. These are the same twelve devices again.
+
+| File | Correct /384 | Gained | Lost | Cited /384 | Conflict pairs /96 | Kept of Wide’s 14 |
+|---|---:|---:|---:|---:|---:|---:|
+| Wide | 229 | — | — | 378 | 14 | 14 |
+| Guided before | 185 | — | — | 372 | 0 | 0 |
+| Guided with labels | 245 | 96 | 36 | 363 | 23 | 5 |
+| Guided with Wide scores | 233 | 53 | 5 | 370 | 30 | 5 |
+| Peak before | 156 | — | — | 339 | 0 | 0 |
+| Peak with labels | 183 | 180 | 153 | 328 | 0 | 0 |
+| Peak with Wide scores | 199 | 57 | 14 | 340 | 11 | 3 |
+
+Gains and losses compare complete answers with the original file of the same width. The score edit improved eight devices and tied four on Guided, improved nine and tied three on Peak. Neither solved every variation on any device. Guided exceeded Wide's total by four while missing 111 of Wide’s correct replies. Matching a total can hide extensive losses. On Peak, training on labels improved the total without solving a single conflicting pair. Even with the more successful instruction, neither method met the joint requirement of better conflict retention and no citation loss on both layouts.
+
+### Did protecting earlier decisions work inside the file?
+
+[We constrained the edit on 480 initial states](ACTIVATIONS.md#can-we-teach-a-comparison-without-moving-earlier-decisions) from the earlier training exhibits. The exported weights changed the preferred verdict on zero of those states with either target on either layout. Reflecting the same states along randomly selected axes before fitting changed 36 to 107 verdicts. The unconstrained versions changed 32 to 178. All versions use 1,259,986,304 bytes each. This is a check on the fit. The test of preservation uses separate earlier exhibits and counts complete answers.
 
 ### Does getting a valid answer back mean the reasoning survived?
 
