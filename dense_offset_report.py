@@ -5,6 +5,7 @@ from itertools import pairwise, permutations
 
 import dense_batch_path_report as batch_path
 import dense_breadth_report as breadth
+import dense_card_layers_report as card_layers
 import dense_count_rule_report as rule_target
 import dense_finish_report as finish
 import dense_finish_site_report as finish_site
@@ -44,6 +45,7 @@ import dense_rule_reversal as reversal
 import dense_rule_window_report as rule_window
 import dense_scale_pairs as pairs
 import dense_shield13_report as shield
+import dense_source_cross_report as source_cross
 import dense_source_report as source_swap
 import dense_start_report as start_write
 import dense_system_report as system_state
@@ -687,6 +689,8 @@ def report(teachers):
         *rule_fork.report(),
         *fork_sort.report(teachers),
         *source_swap.report(teachers),
+        *source_cross.report(teachers),
+        *card_layers.report(),
         *five.report(),
         *parent_slot.report(teachers),
         *opening_scope.report(),

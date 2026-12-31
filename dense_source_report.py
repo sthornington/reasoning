@@ -129,6 +129,52 @@ def probes(inputs, results):
     ]
 
 
+def preference(inputs, records, supplied):
+    """Return the FACT log odds on wrong and right cards for each exhibit."""
+    if not inputs or len(inputs) % 8 or len(records) != len(inputs):
+        raise ValueError("Incomplete card groups")
+    output = []
+    for i in range(4 if supplied else 0, len(inputs), 8):
+        alt = m.cases.TOKENS.index(inputs[i + 3][1])
+        if alt not in ((2, 3) if supplied else (1,)):
+            raise ValueError("Wrong alternative")
+        scores = [loss[alt] - loss[0] for _, loss in records[i + 1 : i + 4]]
+        wrong, right = fmean(scores[:2]), scores[-1]
+        output.append((wrong, right, wrong - right, (wrong + right) / 2))
+    return output
+
+
+def sensitivity(inputs, results):
+    rows = []
+    for supplied in (False, True):
+        ref = preference(inputs[N:], results["physical"][pack.BASE][N:], supplied)
+        for arm, records in [("Dual", results["parent"]), *results["physical"].items()]:
+            values = preference(inputs[N:], records[N:], supplied)
+            shifts = [
+                interval([a[k] - b[k] for a, b in zip(values, ref, strict=True)])
+                for k in (2, 3)
+            ]
+            rows.append(
+                row(
+                    arm,
+                    "Supplied" if supplied else "Absent",
+                    *(f"{fmean(col):+.4f}" for col in zip(*values, strict=True)),
+                    *shifts[0],
+                    *shifts[1],
+                )
+            )
+    return [
+        "A retrospective test separates a general preference for the fact database from sensitivity to the card name. On the 12 check exhibits subtract the log probability of the correct alternative from that of FACT, using the first token of each. The alternative is WEB without an observation and the correct verdict with it. A positive value favors FACT. Average the two wrong cards within each exhibit. Exclude prompts with no card.",
+        "",
+        "Sensitivity is the wrong-card preference minus the right-card preference. The midpoint is their mean. Adding the same bias to both preferences moves the midpoint and leaves sensitivity unchanged. Changes compare each physical file with Contrast. Intervals resample paired exhibits 2,000 times.",
+        "",
+        "| File | Observation | Wrong card | Right card | Sensitivity | Midpoint | Sensitivity change | 95% interval | Midpoint change | 95% interval |",
+        "|---|---|---:|---:|---:|---:|---:|---|---:|---|",
+        *rows,
+        "",
+    ]
+
+
 def recovery(wide, before, teacher, labels, after):
     lost = (wide & teacher) - before
     web = {k for k in lost if labels[k] == "web before facts"}
@@ -281,11 +327,13 @@ def report(teachers):
     ]
     if pack.TEST.exists():
         info = pack.exported()[pack.BASE]
+        audit = pack.audited()
         lines.extend(
             [
                 f"All four compact deployments contain {info['parameters']:,} parameters and occupy {info['bytes']:,} bytes each including the adapter.",
                 "",
-                *probes(inputs, pack.audited()),
+                *probes(inputs, audit),
+                *sensitivity(inputs, audit),
             ]
         )
     return [*lines, *tools(teachers), *panel()]

@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**Two different sets of weights helped at different stages of a search.** In an [experiment exchanging the opening action](#does-the-order-of-the-two-files-matter), one compact file chose the first call and the other completed the search. That order solved 51 of 192 searches. Reversing it solved 16. The files on their own solved 31 and 33. This tells us where to look for damage. We needed two files, and even the better order fell well short of wider Dual's 124.
+
 **Changing where we kept capacity improved the first lookup and hurt follow-through.** At the same file size, [two layer exchanges](#can-changing-which-layers-stay-wide-repair-a-search) raised correct starts from 57 to 110 on the 188 searches the longer-budget teacher solved. [Complete successes fell from 33 to 29](#where-did-the-repaired-searches-fail). On a separate panel the [original Contrast cut](#which-skills-survived-the-contrast-cut) retained 21 of 80 teacher successes in unaided reasoning, down from 50 for wider Dual. These files fall far short of conserving intelligence.
 
 **The same six layers stood out on two separate sets of problems.** We [ranked Dual's feed-forward layers](#can-we-use-the-changed-premise-to-choose-what-to-keep) by how strongly they passed a changed instruction into the next step of the calculation. Five choices stayed in first place when we omitted individual check groups. Four equally sized files each save 13.3% of the original bytes. [All four lost most of Dual's successful searches](#what-did-the-physical-cuts-do-to-tool-use).
@@ -11309,6 +11311,8 @@ The mixed files used 5.7% less reported buffer memory than Dual on this workload
 
 Both request orders gave identical paths. On the first order, buffers fell from 3,585.38 to 3,391.78 MiB and elapsed time from 266.75 to 227.88 seconds. The files generated 189,024 and 181,364 tokens respectively. Some time savings came with shorter answers. The [per-order measurements](reports/cognition.md#does-protecting-the-layers-that-carry-a-changed-instruction-help-after-a-physical-cut) include the games.
 
+**The same-size Quiet control kept 23 of the teacher's 80 unaided pairs.** Keeping the least responsive layers wide preserved eight ordering pairs versus two for Contrast, and one balance pair versus four. Both kept 14 grid pairs. Quiet preserved no teacher successes on logic, riddles or rule induction and won two games. It used 3,391.78 MiB and generated 178,806 tokens in 225.87 seconds in the first order. Its paths repeated in the other order. Contrast's advantage on complete searches did not extend to a higher total on unaided reasoning.
+
 ### Can changing which layers stay wide repair a search?
 
 We [tested 20 exchanges](ACTIVATIONS.md#can-moving-a-single-wide-layer-restore-the-decision-to-look-up-a-missing-card) at exactly the same 1,320,449,408 bytes per deployment. Each exchange narrows one layer and restores full width to another in the same group. We fit on 12 artificial exhibit names, froze the choices and checked them on 12 new names. Catalogs, templates and observations are familiar. A one-token difference in the card changes which action the model should take.
@@ -11344,6 +11348,64 @@ The first three columns trace the same 188 teacher successes. The final two coun
 **What happened to the 67 cases where Contrast went to the web too soon?** With two exchanges, 42 started with the correct fact lookup. Fourteen of those failed to gather the remaining evidence. Seventeen gathered enough evidence but failed the final scoring requirements. Eleven completed the whole search. Among the 33 cases Contrast previously solved, 32 still started correctly, 21 then gathered all the evidence and 13 finished successfully.
 
 Both budgets matter. With 24 tokens per action for teacher and student, the teacher solved 47 searches. Contrast kept 13, the best single exchange six, the control 11 and the double exchange four. The extra openings measured against the 768-token teacher give no reason to relax the equal-budget test. These are offline development tasks. The [aggregate tables](reports/cognition.md#can-moving-width-between-two-layers-recover-tool-decisions) cover both budgets.
+
+### Did the student become more sensitive to the card name?
+
+**The clearest change was a greater preference for the fact database even when the right card was present.** We checked this after seeing the search outcomes. Hold everything constant except the card name. Measure how strongly the first token favors asking for a card over the right alternative, in log odds. Without the observation the alternative is WEB. With it the alternative is the correct verdict. A wrong name should favor asking for a card. A matching name should favor the alternative.
+
+| Observation | File | Wrong name | Matching name | Difference |
+|---|---|---:|---:|---:|
+| Absent | Dual | +5.56 | −6.03 | 11.58 |
+| Absent | Contrast | −0.10 | −1.64 | 1.54 |
+| Absent | Two exchanges | +0.72 | −0.95 | 1.67 |
+| Supplied | Dual | +6.99 | −5.96 | 12.95 |
+| Supplied | Contrast | −3.62 | −4.77 | 1.14 |
+| Supplied | Two exchanges | −1.84 | −3.09 | 1.25 |
+
+With the observation supplied, two exchanges moved the preference toward the fact database by 1.78 on wrong names and 1.67 on matching names. Sensitivity to the name rose by only 0.11, with a paired 95% interval from −0.07 to +0.29. Without the observation the estimated change was 0.13, with an interval from −0.27 to +0.49. Each comparison uses the same 12 check exhibits and excludes the no-card prompts. The [full measurements](reports/cognition.md#can-moving-width-between-two-layers-recover-tool-decisions) include the matched control. A useful next edit would widen the difference while protecting both correct decisions.
+
+### How much could a perfect follow-up recover?
+
+We traced the searches that **both Dual and the teacher solved**. Under the scoring rule, a wrong opening source or key already costs the search. The reachable column is the most a perfect finisher could preserve from this set after the compact model chooses the first action. Later losses and wrong starts are disjoint.
+
+| Teacher tokens per action | Opener | Shared target | Wrong start | Reachable | Later losses | Actually kept |
+|---|---|---:|---:|---:|---:|---:|
+| 24 | Contrast | 37 | 18 | 19 | 6 | 13 |
+| 24 | Two exchanges | 37 | 7 | 30 | 26 | 4 |
+| 768 | Contrast | 120 | 81 | 39 | 13 | 26 |
+| 768 | Two exchanges | 120 | 40 | 80 | 59 | 21 |
+
+The [crossover experiment](ACTIVATIONS.md#does-changing-only-the-first-tool-action-rescue-the-rest-of-a-search) takes the opening decision from one file, runs that lookup against the offline tools and lets another file continue from the resulting evidence. We require each model to reproduce its own actions first. The [nine pairings](reports/cognition.md#what-happens-when-one-file-chooses-the-opening-and-another-finishes) test which part of a search needs repair. A system requiring two files has no claim to the single file's deployment size.
+
+### Does the order of the two files matter?
+
+**Yes, on both development catalogs.** With the two-exchange file choosing the first action and Contrast finishing, the students solved 24 searches in catalog A and 27 in B. Reversing the order solved seven and nine. On their own, Contrast solved 17 and 16, and the two-exchange file solved 13 and 18.
+
+| First decision | Remaining decisions | Searches /192 | Kept at 24 /47 | Kept at 768 /188 | Readings /48 |
+|---|---|---:|---:|---:|---:|
+| Contrast | Contrast | 33 | 13 | 33 | 16 |
+| Two exchanges | Two exchanges | 31 | 4 | 29 | 23 |
+| Two exchanges | Contrast | 51 | 17 | 50 | 23 |
+| Contrast | Two exchanges | 16 | 3 | 16 | 16 |
+| Two exchanges | Dual | 82 | 30 | 79 | 23 |
+| Contrast | Dual | 41 | 19 | 40 | 16 |
+| Dual | Two exchanges | 48 | 5 | 46 | 40 |
+| Dual | Contrast | 75 | 19 | 74 | 40 |
+| Dual | Dual | 124 | 37 | 120 | 40 |
+
+Each student had 24 tokens per action. The two teacher columns count individual successes the student retained at each teacher budget. A model can answer a supplied reading immediately. The finishing model acts only if the first decision requested a tool.
+
+The compact pairing uses two distinct model files and their adapters, totaling 2,640,898,816 bytes as stored. Dual uses 1,523,447,040 bytes. The experiment replayed the initial decision and measured the continuation separately. It provides no evidence of a reduction in end-to-end memory or latency.
+
+Holding Dual's opening fixed, the two-exchange file finished 48 searches, Contrast 75 and Dual 124. Holding Dual's continuation fixed, the two-exchange opening yielded 82 searches versus 41 for the Contrast opening. Both stages contribute to the gap. Which compact file works better depends on which stage it handles.
+
+**Most of the difference between the two compact finishers appeared while gathering evidence.** With the same 110 correct starts on the longer-budget teacher's successes, the two-exchange file gathered all the evidence in 70 cases and solved 29. Contrast gathered it in 102 and solved 50. Dual gathered it in all 110 and solved 79. The better compact pairing preserved 32 of Contrast's 33 teacher successes, gained 18 and lost one. It kept only 39 of the 120 successes shared by Dual and that teacher.
+
+**A control caught interference between catalogs.** Each file reproduced all 240 paths when paired with itself. During the first two mixed attempts, changing the first catalog disrupted verification of the next catalog's opening. We discarded both attempts. We now use a fresh process for the second catalog and verify a complete unmodified first catalog before switching the opening action in the second.
+
+Even after that correction, two of 110 identical first calls in the better compact pairing had different continuations from Contrast's original run. Removing all credit for changed continuations leaves 50 searches, including 49 shared with the longer-budget teacher. We cannot rule out effects of batching on newly reached histories. The [full comparison](reports/cognition.md#what-happens-when-one-file-chooses-the-opening-and-another-finishes) gives these checks for each pairing.
+
+The next [layer experiment](ACTIVATIONS.md#does-the-same-layer-matter-before-and-after-other-layers-have-been-narrowed) changes one layer at a time on 24 new exhibit names. For each layer we measure how much sensitivity to the name disappears when we narrow it in Dual. Where the layer is narrow in Contrast we also measure how much returns when we restore it. The second half tests whether the first half identified reliable places to intervene.
 
 ### Can the two students follow a change of rule?
 

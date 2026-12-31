@@ -92,6 +92,25 @@ class SourceSwap(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.cost(inputs[:-1], records[:-1])
 
+    def test_separate_name_sensitivity_from_bias(self):
+        inputs = make_cases()[:8]
+        rows = [[y, [4.0, 4.0, 4.0, 4.0]] for _, y in inputs]
+        rows[0][1][1] = 90.0
+        rows[1][1][1] = 6.0
+        rows[2][1][1] = 8.0
+        rows[3][1][1] = 3.0
+        rows[7][1][2] = 2.0
+        self.assertEqual(
+            report.preference(inputs, rows, False), [(3.0, -1.0, 4.0, 1.0)]
+        )
+        self.assertEqual(
+            report.preference(inputs, rows, True), [(0.0, -2.0, 2.0, -1.0)]
+        )
+        for _, cost in rows:
+            cost[0] -= 1
+        self.assertEqual(report.preference(inputs, rows, False), [(4.0, 0.0, 4.0, 2.0)])
+        self.assertEqual(report.preference(inputs, rows, True), [(1.0, -1.0, 2.0, 0.0)])
+
     def test_recovery_only_on_original_teacher_hits(self):
         labels = {1: "web before facts", 2: "other first"}
         rec = report.recovery({1, 2, 3, 4}, {3, 6}, {1, 2, 3, 5}, labels, {1, 4, 5})

@@ -450,6 +450,7 @@ def sequence_jobs():
                             import dense_breadth_control
                             import dense_bridge
                             import dense_bridge_trial
+                            import dense_card_layers
                             import dense_component
                             import dense_contrast
                             import dense_contrast_trial
@@ -587,6 +588,7 @@ def sequence_jobs():
                             import dense_shield13_fit
                             import dense_shield13_trial
                             import dense_signal
+                            import dense_source_isolated
                             import dense_source_pack
                             import dense_source_swap
                             import dense_source_trial
@@ -980,7 +982,10 @@ def sequence_jobs():
                                     yield from dense_source_pack.jobs()
                                     source_trials = list(dense_source_trial.jobs())
                                     yield from source_trials[:4]
-                                    yield from fork_widths[10:]
+                                    yield fork_widths[10]
+                                    yield from dense_source_isolated.jobs()
+                                    yield from dense_card_layers.jobs()
+                                    yield from fork_widths[11:]
                                     yield from source_trials[4:]
                                     rule_alignments = list(dense_rule_align.jobs())
                                     yield from rule_alignments[:2]

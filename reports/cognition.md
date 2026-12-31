@@ -45772,6 +45772,15 @@ On the separate 224 questions and 24 games the two orders must agree. Pairs with
 | contrast | rule | 0 | 3 | 0 | 3 | 0 | 2 |
 | contrast | unaided | 21 | 80 | 21 | 59 | 3 | 32 |
 | contrast | games | 5 | 24 | 5 | 19 | 1 | 13 |
+| quiet | balance | 1 | 16 | 1 | 15 | 0 | 14 |
+| quiet | order | 8 | 16 | 8 | 8 | 2 | 7 |
+| quiet | grid | 14 | 16 | 14 | 2 | 1 | 2 |
+| quiet | evidence | 3 | 16 | 3 | 13 | 0 | 13 |
+| quiet | logic | 0 | 15 | 0 | 15 | 0 | 1 |
+| quiet | riddle | 0 | 14 | 0 | 14 | 0 | 4 |
+| quiet | rule | 0 | 3 | 0 | 3 | 0 | 2 |
+| quiet | unaided | 23 | 80 | 23 | 57 | 3 | 30 |
+| quiet | games | 2 | 24 | 2 | 22 | 0 | 15 |
 
 | File | Order | Unstable pairs | Unstable games | Buffers MiB | Seconds | Tokens |
 |---|---|---:|---:|---:|---:|---:|
@@ -45779,6 +45788,8 @@ On the separate 224 questions and 24 games the two orders must agree. Pairs with
 | parent | mixed | 0 | 0 | 3,585.38 | 276.57 | 189024 |
 | contrast | first | 0 | 0 | 3,391.78 | 227.88 | 181364 |
 | contrast | mixed | 0 | 0 | 3,391.78 | 241.77 | 181364 |
+| quiet | first | 0 | 0 | 3,391.78 | 225.87 | 178806 |
+| quiet | mixed | 0 | 0 | 3,391.78 | 234.64 | 178806 |
 
 ### Can moving width between two layers recover tool decisions?
 
@@ -45838,6 +45849,23 @@ Each of four contexts has equal weight. These are check costs by context from ph
 | control | 1.4714 | 1.8395 | 2.2489 | 0.8755 | 43 | 0 |
 | two | 0.9676 | 1.6505 | 0.7935 | 0.6024 | 62 | 5 |
 
+A retrospective test separates a general preference for the fact database from sensitivity to the card name. On the 12 check exhibits subtract the log probability of the correct alternative from that of FACT, using the first token of each. The alternative is WEB without an observation and the correct verdict with it. A positive value favors FACT. Average the two wrong cards within each exhibit. Exclude prompts with no card.
+
+Sensitivity is the wrong-card preference minus the right-card preference. The midpoint is their mean. Adding the same bias to both preferences moves the midpoint and leaves sensitivity unchanged. Changes compare each physical file with Contrast. Intervals resample paired exhibits 2,000 times.
+
+| File | Observation | Wrong card | Right card | Sensitivity | Midpoint | Sensitivity change | 95% interval | Midpoint change | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---|---:|---|
+| Dual | Absent | +5.5553 | -6.0282 | +11.5835 | -0.2365 | +10.0416 | +9.3702 to +10.6994 | +0.6332 | +0.1609 to +1.0469 |
+| contrast | Absent | -0.0987 | -1.6407 | +1.5420 | -0.8697 | +0.0000 | +0.0000 to +0.0000 | +0.0000 | +0.0000 to +0.0000 |
+| best | Absent | -0.1082 | -1.7103 | +1.6021 | -0.9093 | +0.0602 | -0.3487 to +0.4345 | -0.0396 | -0.2853 to +0.1991 |
+| control | Absent | +1.4021 | +1.8207 | -0.4185 | +1.6114 | -1.9605 | -2.4030 to -1.5752 | +2.4811 | +2.1982 to +2.7762 |
+| two | Absent | +0.7170 | -0.9505 | +1.6676 | -0.1167 | +0.1256 | -0.2703 to +0.4923 | +0.7530 | +0.5576 to +0.9557 |
+| Dual | Supplied | +6.9885 | -5.9570 | +12.9455 | +0.5158 | +11.8030 | +10.4458 to +13.1335 | +4.7106 | +3.2581 to +6.2208 |
+| contrast | Supplied | -3.6236 | -4.7661 | +1.1425 | -4.1948 | +0.0000 | +0.0000 to +0.0000 | +0.0000 | +0.0000 to +0.0000 |
+| best | Supplied | -2.5279 | -3.7161 | +1.1882 | -3.1220 | +0.0458 | -0.1479 to +0.2400 | +1.0728 | +0.6261 to +1.5272 |
+| control | Supplied | -2.2011 | -3.5221 | +1.3209 | -2.8616 | +0.1785 | -0.0682 to +0.4502 | +1.3333 | +0.9140 to +1.7822 |
+| two | Supplied | -1.8439 | -3.0915 | +1.2476 | -2.4677 | +0.1051 | -0.0665 to +0.2885 | +1.7271 | +1.2919 to +2.1569 |
+
 Full searches require the right calls, keys and grounded verdicts in two fixed offline catalogs. Recoveries count specific successes shared by Dual and the 768-token teacher that Contrast lost. The web-first subset incorrectly started with the web tool instead of the fact database. New losses count teacher successes held by Contrast. Changed counts any altered path among 240 searches and supplied readings. Time covers both catalogs. Reset reopens Contrast.
 
 | File | Prior losses | Recovered | Web first | Recovered web first | New losses | Changed | Buffers MiB | Seconds |
@@ -45894,6 +45922,135 @@ Every student has 24 tokens per action. The task suffix gives the teacher budget
 | reset | reading · 768 | 16 | 48 | 16 | 32 | 0 | 0 |
 
 The independent reasoning and game trials are pending.
+
+### What happens when one file chooses the opening and another finishes?
+
+Start with the searches solved by both wide Dual and the teacher. The first call needs the correct source and key for a minimal solution. A wrong opening puts the case beyond any subsequent repair under this scoring rule. Among reachable cases we count later failures and successes. Additional successes are teacher searches missed by Dual. These rows use unmodified paths from each file, with no exchange.
+
+| File | Teacher budget | Shared target | Wrong start | Reachable | Later loss | Kept | Additional |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| contrast | 24 | 37 | 18 | 19 | 6 | 13 | 0 |
+| contrast | 768 | 120 | 81 | 39 | 13 | 26 | 7 |
+| two | 24 | 37 | 7 | 30 | 26 | 4 | 0 |
+| two | 768 | 120 | 40 | 80 | 59 | 21 | 8 |
+| dual | 24 | 37 | 0 | 37 | 0 | 37 | 0 |
+| dual | 768 | 120 | 0 | 120 | 0 | 120 | 0 |
+
+The [first action exchange](ACTIVATIONS.md#does-changing-only-the-first-tool-action-rescue-the-rest-of-a-search) takes the first parsed decision from one saved run and executes its tool call again. If it requests a lookup, the second model continues from the resulting history. Invalid or terminal choices stand. Every step has 24 tokens. The controls with the same opener and finisher must repeat all original actions. These comparisons use two existing files for diagnosis and earn no deployment credit.
+
+Across all 240 episodes, continued counts the openings that requested a tool. Matched counts calls with the same source and key as the finishing file would choose for itself. Changed counts any disagreement in the subsequent path on those matched calls. The two-exchange file is called two.
+
+| Opener | Finisher | Continued | Matched calls | Changed after match |
+|---|---|---:|---:|---:|
+| contrast | contrast | 200 | 200 | 0 |
+| two | two | 187 | 187 | 0 |
+| two | contrast | 187 | 110 | 2 |
+| contrast | two | 200 | 110 | 4 |
+| dual | dual | 194 | 194 | 0 |
+| two | dual | 187 | 128 | 3 |
+| contrast | dual | 200 | 64 | 2 |
+| dual | two | 194 | 128 | 4 |
+| dual | contrast | 194 | 64 | 2 |
+
+As a sensitivity check, remove credit whenever a matched call led to a different continuation, including a token count difference. We cannot measure that instability on novel histories from this comparison. Changed batching remains a possible source of variation.
+
+| Opener | Finisher | Searches /192 | Kept at 24 | Kept at 768 | Readings /48 |
+|---|---|---:|---:|---:|---:|
+| contrast | contrast | 33 | 13 | 33 | 16 |
+| two | two | 31 | 4 | 29 | 23 |
+| two | contrast | 50 | 17 | 49 | 23 |
+| contrast | two | 16 | 3 | 16 | 16 |
+| dual | dual | 124 | 37 | 120 | 40 |
+| two | dual | 82 | 30 | 79 | 23 |
+| contrast | dual | 40 | 19 | 39 | 16 |
+| dual | two | 48 | 5 | 46 | 40 |
+| dual | contrast | 74 | 19 | 73 | 40 |
+
+Separate the two offline catalogs. The last two columns repeat the check that withholds credit after a changed continuation on a matched call.
+
+| Opener | Finisher | A | B | A after check | B after check |
+|---|---|---:|---:|---:|---:|
+| contrast | contrast | 17 | 16 | 17 | 16 |
+| two | two | 13 | 18 | 13 | 18 |
+| two | contrast | 24 | 27 | 24 | 26 |
+| contrast | two | 7 | 9 | 7 | 9 |
+| dual | dual | 45 | 79 | 45 | 79 |
+| two | dual | 38 | 44 | 38 | 44 |
+| contrast | dual | 21 | 20 | 20 | 20 |
+| dual | two | 16 | 32 | 16 | 32 |
+| dual | contrast | 27 | 48 | 27 | 47 |
+
+Follow the teacher's successful searches through correct opening, all necessary evidence and a minimal correct decision. The last two columns include all student successes among 192 searches and 48 supplied readings. They are independent of the teacher budget.
+
+| Opener | Finisher | Teacher budget | Teacher searches | Right opening | Sufficient evidence | Solved | All searches | All readings |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| contrast | contrast | 24 | 47 | 22 | 20 | 13 | 33 | 16 |
+| contrast | contrast | 768 | 188 | 57 | 54 | 33 | 33 | 16 |
+| two | two | 24 | 47 | 35 | 12 | 4 | 31 | 23 |
+| two | two | 768 | 188 | 110 | 70 | 29 | 31 | 23 |
+| two | contrast | 24 | 47 | 35 | 30 | 17 | 51 | 23 |
+| two | contrast | 768 | 188 | 110 | 102 | 50 | 51 | 23 |
+| contrast | two | 24 | 47 | 22 | 9 | 3 | 16 | 16 |
+| contrast | two | 768 | 188 | 57 | 35 | 16 | 16 | 16 |
+| dual | dual | 24 | 47 | 42 | 42 | 37 | 124 | 40 |
+| dual | dual | 768 | 188 | 162 | 162 | 120 | 124 | 40 |
+| two | dual | 24 | 47 | 35 | 35 | 30 | 82 | 23 |
+| two | dual | 768 | 188 | 110 | 110 | 79 | 82 | 23 |
+| contrast | dual | 24 | 47 | 22 | 22 | 19 | 41 | 16 |
+| contrast | dual | 768 | 188 | 57 | 57 | 40 | 41 | 16 |
+| dual | two | 24 | 47 | 42 | 17 | 5 | 48 | 40 |
+| dual | two | 768 | 188 | 162 | 105 | 46 | 48 | 40 |
+| dual | contrast | 24 | 47 | 42 | 37 | 19 | 75 | 40 |
+| dual | contrast | 768 | 188 | 162 | 154 | 74 | 75 | 40 |
+
+Count changes relative to letting the opening file finish its own work. The suffix gives the teacher budget.
+
+| Opener | Finisher | Task | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| contrast | contrast | search · 24 | 33 | 47 | 13 | 34 | 0 | 0 |
+| contrast | contrast | reading · 24 | 16 | 33 | 12 | 21 | 0 | 0 |
+| contrast | contrast | search · 768 | 33 | 188 | 33 | 155 | 0 | 0 |
+| contrast | contrast | reading · 768 | 16 | 48 | 16 | 32 | 0 | 0 |
+| two | two | search · 24 | 31 | 47 | 4 | 43 | 0 | 0 |
+| two | two | reading · 24 | 23 | 33 | 12 | 21 | 0 | 0 |
+| two | two | search · 768 | 31 | 188 | 29 | 159 | 0 | 0 |
+| two | two | reading · 768 | 23 | 48 | 23 | 25 | 0 | 0 |
+| two | contrast | search · 24 | 51 | 47 | 17 | 30 | 13 | 0 |
+| two | contrast | reading · 24 | 23 | 33 | 12 | 21 | 0 | 0 |
+| two | contrast | search · 768 | 51 | 188 | 50 | 138 | 26 | 5 |
+| two | contrast | reading · 768 | 23 | 48 | 23 | 25 | 0 | 0 |
+| contrast | two | search · 24 | 16 | 47 | 3 | 44 | 0 | 10 |
+| contrast | two | reading · 24 | 16 | 33 | 12 | 21 | 0 | 0 |
+| contrast | two | search · 768 | 16 | 188 | 16 | 172 | 2 | 19 |
+| contrast | two | reading · 768 | 16 | 48 | 16 | 32 | 0 | 0 |
+| dual | dual | search · 24 | 124 | 47 | 37 | 10 | 0 | 0 |
+| dual | dual | reading · 24 | 40 | 33 | 30 | 3 | 0 | 0 |
+| dual | dual | search · 768 | 124 | 188 | 120 | 68 | 0 | 0 |
+| dual | dual | reading · 768 | 40 | 48 | 40 | 8 | 0 | 0 |
+| two | dual | search · 24 | 82 | 47 | 30 | 17 | 26 | 0 |
+| two | dual | reading · 24 | 23 | 33 | 12 | 21 | 0 | 0 |
+| two | dual | search · 768 | 82 | 188 | 79 | 109 | 59 | 9 |
+| two | dual | reading · 768 | 23 | 48 | 23 | 25 | 0 | 0 |
+| contrast | dual | search · 24 | 41 | 47 | 19 | 28 | 6 | 0 |
+| contrast | dual | reading · 24 | 16 | 33 | 12 | 21 | 0 | 0 |
+| contrast | dual | search · 768 | 41 | 188 | 40 | 148 | 13 | 6 |
+| contrast | dual | reading · 768 | 16 | 48 | 16 | 32 | 0 | 0 |
+| dual | two | search · 24 | 48 | 47 | 5 | 42 | 0 | 32 |
+| dual | two | reading · 24 | 40 | 33 | 30 | 3 | 0 | 0 |
+| dual | two | search · 768 | 48 | 188 | 46 | 142 | 12 | 86 |
+| dual | two | reading · 768 | 40 | 48 | 40 | 8 | 0 | 0 |
+| dual | contrast | search · 24 | 75 | 47 | 19 | 28 | 0 | 18 |
+| dual | contrast | reading · 24 | 40 | 33 | 30 | 3 | 0 | 0 |
+| dual | contrast | search · 768 | 75 | 188 | 74 | 114 | 14 | 60 |
+| dual | contrast | reading · 768 | 40 | 48 | 40 | 8 | 0 | 0 |
+
+### Which layers preserve the effect of a one-word change in the evidence?
+
+The [layer experiment](ACTIVATIONS.md#does-the-same-layer-matter-before-and-after-other-layers-have-been-narrowed) uses 24 new names and 192 histories. It measures how strongly a wrong name shifts the odds toward requesting a new card. The observations and prompt format recur. Harm subtracts a one-layer cut from wide Dual. Repair subtracts Contrast from the model after restoring one layer. Each table uses these same subtraction orders for the preference midpoint and first-token loss. A negative cost change favors the model with more channels.
+
+All edits here are reversible gate interventions. Each layer change affects ten blocks of 256 channels. A restoration adds capacity and earns no deployment credit. Six layers already at full width have no repair entry.
+
+The paired prompts are verified. Layer measurements are pending.
 
 ### Does the rotated direction transfer to five clues?
 
