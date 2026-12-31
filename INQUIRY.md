@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[Reducing the worst activation error by 24% still cost correct premise changes](#did-protecting-the-most-disturbed-layer-preserve-reasoning).** At 2.28B, the new file kept four and nine more individual teacher answers on two draws. It lost four and five correct reversals. [Giving the same answer twice](#why-did-individual-answers-improve-while-reversals-got-worse) accounted for the apparent improvement. At 2.63B the new allocation kept 30 of the teacher’s 188 searches, up from 18.
+
 **[The same weight edit helped or hurt depending on the other edits](#did-the-effect-of-one-exchange-depend-on-the-other-five).** On two sets of questions, changing one group in layer 4 lost seven and four teacher premise reversals on its own. With the other five groups already changed, it gained five and four. None of the six exchanges met the full consistency test.
 
 **[The short-answer gains disappeared on broader tasks](#did-the-short-answer-gains-survive-on-broader-tasks).** The same 2.28B file retained **zero of 79** unaided problem pairs the 120B teacher solved, zero of 16 evidence pairs and zero of 24 games. It completed all 158 unaided replies. Only six were correct, and every game began with an invalid move.
@@ -2095,6 +2097,21 @@ The uncut student retained 88 searches and 41 readings on these controlled tasks
 
 The matched edit gained 36 teacher answers and lost 45. It got ten new teacher reversals but lost both reversals that the previous cut got right. It also increased pairs with both answers wrong from five to 19. The [prefix improvement](#did-the-later-state-edit-get-past-the-second-token) did not produce a reliable way to use extra work. Times exclude model loading.
 
+### Did the separate correction for premise changes help at 768 tokens?
+
+**It lost 21 teacher answers against the original compact file.** On the 384 transfer questions the paired correction recovered 26 answers and lost 47. It kept six teacher reversals, but neither of the two that the compact file already solved. All files had the same allowance for work and a final answer.
+
+| 2.28B file | Teacher answers /377 | Teacher reversals /185 | Both wrong /192 | Valid /384 | Generated tokens | Seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Original compact | 187 | 2 | 5 | 384 | 2,304 | 6.06 |
+| Zero correction | 187 | 2 | 5 | 384 | 2,304 | 5.92 |
+| Average only | 176 | 11 | 9 | 359 | 14,958 | 57.88 |
+| Paired | 166 | 6 | 13 | 359 | 18,229 | 83.15 |
+| Negated difference | 169 | 8 | 14 | 364 | 24,359 | 127.02 |
+| Earlier matched fit | 178 | 10 | 19 | 376 | 36,453 | 222.55 |
+
+We [assigned nine directions to changes between premises](ACTIVATIONS.md#can-separating-common-and-premise-dependent-changes-help-at-fixed-rank). Adding them to the average correction gained 12 teacher answers and lost 22. Reversing their sign also beat the intended direction on both answers and reversals. Along with the [search failures](#did-the-work-edits-restore-tool-use), these results give little support for another fit of the same kind at layer 22.
+
 ### Did sorting improve the choice or help the model stop?
 
 **The first choice was legal on every question for every file in a separate replay.** The six new layouts chose correctly 186 to 194 times out of 384. A balanced two-choice task gives an expected 192 correct by guessing. Even the high end solved both sides of just five premise changes. Limiting the diagnostic to the two allowed answers never changed a first choice.
@@ -2244,6 +2261,69 @@ When added last, layer 4 gained 19 teacher answers and lost six on the first dra
 Adding up the six isolated changes predicted 27 fewer retained answers on the first draw. Applying all six gave four more. On the repeat the sum predicted 13 more and the actual gain was 14. The small gap on the repeat hides opposing changes at individual sites.
 
 These results show that the background matters for decisions. They do not establish a direct connection between any two layers. A threshold on the final choice could also produce this pattern. The [test of all 64 combinations](ACTIVATIONS.md#which-other-layers-change-the-effect-of-one-exchange) will measure effects with individual partners. The [broader losses](#did-the-short-answer-gains-survive-on-broader-tasks) still rule out either short-answer score as evidence of general reasoning preservation.
+
+### Did protecting the most disturbed layer preserve reasoning?
+
+**Neither size passed.** At 2.63B, the new files recovered some independent searches. At 2.28B the new allocation kept a few more individual answers. Both sizes lost correct premise reversals on both transfer draws.
+
+We [kept the ranking of channels within each layer fixed](ACTIVATIONS.md#can-we-protect-the-most-disturbed-layer-at-the-same-physical-size). Instead of removing the same number of groups at every layer, we chose how much to remove by measuring the damage caused by deleting them together. The new 2.63B allocation cut four groups from layer 7 and twelve from layer 22. Each group contains 256 channels. Each allocation had to match the uniform file in both parameter count and bytes.
+
+| Allocation | Worst local error | Answers on two draws | Reversals on two draws | Search | Reading |
+|---|---:|---:|---:|---:|---:|
+| Teacher successes | — | 377, 381 | 185, 189 | 188 | 48 |
+| Padded 2.98B | — | 249, 241 | 57, 50 | 88 | 41 |
+| Uniform 2.63B | 0.0866 | 219, 226 | 37, 43 | 18 | 20 |
+| Joint 2.63B | 0.0605 | 214, 219 | 33, 38 | 30 | 18 |
+| Sum 2.63B | 0.0642 | 212, 218 | 35, 43 | 30 | 18 |
+| Rotated 2.63B | 0.1312 | 218, 224 | 36, 47 | 9 | 23 |
+| Uniform 2.28B | 0.1880 | 206, 196 | 27, 26 | 0 | 9 |
+| Joint 2.28B | 0.1432 | 210, 205 | 23, 21 | 0 | 3 |
+| Sum 2.28B | 0.1432 | 205, 204 | 18, 20 | 0 | 3 |
+| Rotated 2.28B | 0.2380 | 196, 193 | 22, 22 | 0 | 8 |
+
+Scores count successes shared with the 120B teacher. The transfer questions allow 24 tokens for the direct student and 768 for the deliberating teacher. Search requires acting in a simulated collection. Reading supplies the evidence. These are previously studied panels. The [numerical tables](reports/cognition.md) give gains and losses, grouped uncertainty, costs and both earlier question sets.
+
+The worst local error measures how much the input to the next attention layer changed, holding the preceding computation fixed. We took the largest relative squared error across 23 layers and four views of held questions and evidence. Joint lowered it by 30% and 24% at the two sizes. Adding up the effects of single deletions came close. Rotating the chosen counts among layers raised the peak at both sizes, yet preserved more reversals than Joint on three of four comparisons. The peak alone is a poor guide to which file to deploy.
+
+At 2.63B, Joint gained 17 searches and lost five against Uniform. The simpler Sum selection also kept 30. Both fell well short of the 88 searches retained before cutting. All 2.63B files here have 2,627,129,088 parameters and occupy 1,247,697,024 bytes. The 2.28B files have 2,278,835,968 parameters and occupy 1,097,882,240 bytes.
+
+### Why did individual answers improve while reversals got worse?
+
+**The model was wrong twice less often.** Each pair has opposite correct answers. A model that gives the same valid reply twice gets exactly one of them right. On teacher-solved pairs, the new 2.28B file gave an unchanged answer across 12 more pairs on the first draw and 19 more on the second.
+
+| From uniform to joint at 2.28B | First draw | Second draw |
+|---|---:|---:|
+| Both right to same answer | 16 | 15 |
+| Same answer to both right | 12 | 10 |
+| Both wrong to same answer | 10 | 17 |
+| Same answer to both wrong | 2 | 3 |
+| Net change in both right | −4 | −5 |
+| Net change in both wrong | −8 | −14 |
+| Net change in individual answers | +4 | +9 |
+
+Every reply in this comparison was valid. No pair moved directly between both right and both wrong. On the first draw, avoiding eight double mistakes gained eight answers while losing four correct reversals cost four answers. The same arithmetic accounts for the entire gain on the second draw.
+
+Crossing the two premises with opposite instructions makes four questions with the same answer code. **Neither 2.28B file got all four right in any of the 96 groups on either draw.** The teacher solved 89 and 93. Uniform gave the same reply to all four questions in 34 groups on each draw. Joint did so in 44 and 46. This prompted a [separate examination of the internal signals](ACTIVATIONS.md#does-the-joint-signal-survive-compression-when-the-final-choice-is-constant).
+
+### Where could the student still combine premise and instruction?
+
+**At 2.63B, changing just one part of the two answer scores substantially improved a diagnostic on both draws. At 2.28B, the same intervention helped much less.** These are calculations with access to related questions and an uncut student. The compressed model cannot do this on its own.
+
+For each set of four prompts, we measured how much the model favored the symbol for yes over the one for no. The answer should flip when we change either the premise or the instruction, then flip back when we change both. We [separated that interaction](ACTIVATIONS.md#does-the-joint-signal-survive-compression-when-the-final-choice-is-constant) from the average preference and the effects of each input on its own.
+
+| Groups out of 96 per draw | Interaction points the right way | All four signs right | After removing the average | After replacing only the interaction |
+|---|---:|---:|---:|---:|
+| Padded 2.98B | 94, 96 | 8, 8 | 16, 18 | 8, 8 |
+| Uniform 2.63B | 92, 93 | 0, 3 | 10, 7 | 16, 18 |
+| Joint 2.63B | 91, 93 | 3, 3 | 6, 8 | 18, 14 |
+| Uniform 2.28B | 79, 67 | 0, 0 | 0, 0 | 6, 10 |
+| Joint 2.28B | 79, 74 | 0, 0 | 0, 0 | 1, 1 |
+
+The interaction can have the right sign and still be too small to overcome another preference. Replacing it with the value from the padded student gives the two 2.63B files 14 to 18 complete groups. Replacing the average or either individual effect gave at most two. The replay compares only two logits. For example, Joint at 2.63B got three groups on the first draw here and two in independent generation. Neither the replay nor any replacement changes the score credited to a deployed model.
+
+We also measured the last prompt position just after layer 22, before the three blocks whose weights were left unchanged. In Joint at 2.63B, the interaction vector retained 64% and 67% of the original norm on the two draws. Its cosine similarity to the original was 0.39 and 0.53, compared with 0.92 on both draws for the mean. Joint at 2.28B retained about 40% of the interaction norm, with similarities of 0.25 and 0.16.
+
+The [full depth measurements](reports/cognition.md) cover 53 sites in each file. The next test is to intervene inside the network at layer 22 and let the remaining blocks run. The result could differ from changing the two output scores, since the later attention layers still read the model's earlier history.
 
 ### Was the route failure a wrong choice or a failure to stop?
 

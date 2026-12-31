@@ -736,6 +736,8 @@ def sequence_jobs():
                             import dense_scale_entry_trial
                             import dense_scale_exchange_trial as six_swaps
                             import dense_scale_export
+                            import dense_scale_factor_analysis as factor_analysis
+                            import dense_scale_factor_trace as factor_states
                             import dense_scale_factorial as factorial_six
                             import dense_scale_fit
                             import dense_scale_game_feedback as feedback_play
@@ -743,6 +745,7 @@ def sequence_jobs():
                             import dense_scale_memory_broad as memory_broad
                             import dense_scale_memory_confirm as memory_repeat
                             import dense_scale_memory_trial as next_memory
+                            import dense_scale_minimax_trial as minimax
                             import dense_scale_offset_fit
                             import dense_scale_offset_held
                             import dense_scale_offset_trace
@@ -1769,6 +1772,11 @@ def sequence_jobs():
                                     yield from combinations_six[:2]
                                     yield feedback_tests[1]
                                     yield from split_reader.jobs(dense_scale_transfer.LONG)
+                                    yield from minimax.d.prepare()
+                                    for suite in minimax.MODES:
+                                        yield from minimax.jobs(suite)
+                                    yield from factor_states.jobs()
+                                    yield factor_analysis.job()
                                     yield from feedback_tests[2:]
                                     yield from path_boundary.jobs()
                                     yield from combinations_six[2:]

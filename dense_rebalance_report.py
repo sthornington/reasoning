@@ -79,10 +79,12 @@ import dense_scale_curve as scale_curve
 import dense_scale_cut_report as scale_cut
 import dense_scale_entry_report as entry_report
 import dense_scale_exchange_report as exchange_report
+import dense_scale_factor_report as factor_report
 import dense_scale_factorial_report as factorial_report
 import dense_scale_feedback_report as feedback_report
 import dense_scale_location_report as scale_position
 import dense_scale_memory_report as memory_report
+import dense_scale_minimax_report as minimax_report
 import dense_scale_offset_held as offset_held
 import dense_scale_offset_report as offset_report
 import dense_scale_path_balance_report as path_balance_report
@@ -413,5 +415,7 @@ def report():
         *exchange_report.report(),
         *feedback_report.report(),
         *factorial_report.report(),
+        *minimax_report.report(),
+        *factor_report.report(),
         *premise_exchange.report(),
     ]

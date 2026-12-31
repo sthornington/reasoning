@@ -65657,6 +65657,41 @@ Independent decisions with 24 tokens for direct answers and 768 for reserve. Pad
 | direct | route | paired | 96 | 96 | 48 | 2 | 2 | 0 | 0 | 48 | 2 |
 | direct | route | negative | 96 | 96 | 49 | 2 | 1 | 0 | 0 | 48 | 2 |
 | direct | route | matched | 96 | 96 | 49 | 2 | 1 | 0 | 0 | 49 | 2 |
+| reserve | all | padded | 384 | 384 | 277 | 92 | 7 | 31 | 4 | 270 | 91 |
+| reserve | all | eight | 384 | 384 | 189 | 2 | 5 | 0 | 0 | 187 | 2 |
+| reserve | all | zero | 384 | 384 | 189 | 2 | 5 | 0 | 0 | 187 | 2 |
+| reserve | all | average | 384 | 359 | 181 | 11 | 9 | 0 | 0 | 176 | 11 |
+| reserve | all | paired | 384 | 359 | 171 | 7 | 13 | 0 | 0 | 166 | 6 |
+| reserve | all | negative | 384 | 364 | 174 | 8 | 14 | 0 | 0 | 169 | 8 |
+| reserve | all | matched | 384 | 376 | 181 | 11 | 19 | 1 | 0 | 178 | 10 |
+| reserve | parcel | padded | 96 | 96 | 86 | 38 | 0 | 14 | 0 | 86 | 38 |
+| reserve | parcel | eight | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| reserve | parcel | zero | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| reserve | parcel | average | 96 | 96 | 48 | 1 | 1 | 0 | 0 | 48 | 1 |
+| reserve | parcel | paired | 96 | 96 | 45 | 0 | 3 | 0 | 0 | 45 | 0 |
+| reserve | parcel | negative | 96 | 96 | 49 | 2 | 1 | 0 | 0 | 49 | 2 |
+| reserve | parcel | matched | 96 | 96 | 49 | 3 | 2 | 1 | 0 | 49 | 3 |
+| reserve | inventory | padded | 96 | 96 | 78 | 30 | 0 | 12 | 4 | 78 | 30 |
+| reserve | inventory | eight | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| reserve | inventory | zero | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| reserve | inventory | average | 96 | 96 | 53 | 7 | 2 | 0 | 0 | 53 | 7 |
+| reserve | inventory | paired | 96 | 96 | 48 | 4 | 4 | 0 | 0 | 48 | 4 |
+| reserve | inventory | negative | 96 | 96 | 47 | 4 | 5 | 0 | 0 | 47 | 4 |
+| reserve | inventory | matched | 96 | 96 | 48 | 3 | 3 | 0 | 0 | 48 | 3 |
+| reserve | order | padded | 96 | 96 | 64 | 23 | 7 | 5 | 0 | 64 | 23 |
+| reserve | order | eight | 96 | 96 | 49 | 1 | 0 | 0 | 0 | 49 | 1 |
+| reserve | order | zero | 96 | 96 | 49 | 1 | 0 | 0 | 0 | 49 | 1 |
+| reserve | order | average | 96 | 71 | 33 | 2 | 4 | 0 | 0 | 33 | 2 |
+| reserve | order | paired | 96 | 71 | 29 | 0 | 4 | 0 | 0 | 29 | 0 |
+| reserve | order | negative | 96 | 76 | 34 | 2 | 4 | 0 | 0 | 34 | 2 |
+| reserve | order | matched | 96 | 88 | 41 | 3 | 7 | 0 | 0 | 41 | 3 |
+| reserve | route | padded | 96 | 96 | 49 | 1 | 0 | 0 | 0 | 42 | 0 |
+| reserve | route | eight | 96 | 96 | 44 | 1 | 5 | 0 | 0 | 42 | 1 |
+| reserve | route | zero | 96 | 96 | 44 | 1 | 5 | 0 | 0 | 42 | 1 |
+| reserve | route | average | 96 | 96 | 47 | 1 | 2 | 0 | 0 | 42 | 1 |
+| reserve | route | paired | 96 | 96 | 49 | 3 | 2 | 0 | 0 | 44 | 2 |
+| reserve | route | negative | 96 | 96 | 44 | 0 | 4 | 0 | 0 | 39 | 0 |
+| reserve | route | matched | 96 | 96 | 43 | 2 | 7 | 0 | 0 | 40 | 1 |
 
 Changes to Paired on the teacher’s successes.
 
@@ -65722,6 +65757,66 @@ Changes to Paired on the teacher’s successes.
 | direct | route | negative | reversal | 41 | 2 | 2 | 2 | 0 | 0 | 39 |
 | direct | route | matched | answer | 89 | 49 | 48 | 48 | 0 | 1 | 40 |
 | direct | route | matched | reversal | 41 | 2 | 2 | 2 | 0 | 0 | 39 |
+| reserve | all | padded | answer | 377 | 270 | 166 | 133 | 33 | 137 | 74 |
+| reserve | all | padded | reversal | 185 | 91 | 6 | 3 | 3 | 88 | 91 |
+| reserve | all | eight | answer | 377 | 187 | 166 | 140 | 26 | 47 | 164 |
+| reserve | all | eight | reversal | 185 | 2 | 6 | 0 | 6 | 2 | 177 |
+| reserve | all | zero | answer | 377 | 187 | 166 | 140 | 26 | 47 | 164 |
+| reserve | all | zero | reversal | 185 | 2 | 6 | 0 | 6 | 2 | 177 |
+| reserve | all | average | answer | 377 | 176 | 166 | 154 | 12 | 22 | 189 |
+| reserve | all | average | reversal | 185 | 11 | 6 | 5 | 1 | 6 | 173 |
+| reserve | all | negative | answer | 377 | 169 | 166 | 137 | 29 | 32 | 179 |
+| reserve | all | negative | reversal | 185 | 8 | 6 | 0 | 6 | 8 | 171 |
+| reserve | all | matched | answer | 377 | 178 | 166 | 138 | 28 | 40 | 171 |
+| reserve | all | matched | reversal | 185 | 10 | 6 | 1 | 5 | 9 | 170 |
+| reserve | parcel | padded | answer | 96 | 86 | 45 | 43 | 2 | 43 | 8 |
+| reserve | parcel | padded | reversal | 48 | 38 | 0 | 0 | 0 | 38 | 10 |
+| reserve | parcel | eight | answer | 96 | 48 | 45 | 42 | 3 | 6 | 45 |
+| reserve | parcel | eight | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| reserve | parcel | zero | answer | 96 | 48 | 45 | 42 | 3 | 6 | 45 |
+| reserve | parcel | zero | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| reserve | parcel | average | answer | 96 | 48 | 45 | 45 | 0 | 3 | 48 |
+| reserve | parcel | average | reversal | 48 | 1 | 0 | 0 | 0 | 1 | 47 |
+| reserve | parcel | negative | answer | 96 | 49 | 45 | 43 | 2 | 6 | 45 |
+| reserve | parcel | negative | reversal | 48 | 2 | 0 | 0 | 0 | 2 | 46 |
+| reserve | parcel | matched | answer | 96 | 49 | 45 | 43 | 2 | 6 | 45 |
+| reserve | parcel | matched | reversal | 48 | 3 | 0 | 0 | 0 | 3 | 45 |
+| reserve | inventory | padded | answer | 96 | 78 | 48 | 34 | 14 | 44 | 4 |
+| reserve | inventory | padded | reversal | 48 | 30 | 4 | 3 | 1 | 27 | 17 |
+| reserve | inventory | eight | answer | 96 | 48 | 48 | 37 | 11 | 11 | 37 |
+| reserve | inventory | eight | reversal | 48 | 0 | 4 | 0 | 4 | 0 | 44 |
+| reserve | inventory | zero | answer | 96 | 48 | 48 | 37 | 11 | 11 | 37 |
+| reserve | inventory | zero | reversal | 48 | 0 | 4 | 0 | 4 | 0 | 44 |
+| reserve | inventory | average | answer | 96 | 53 | 48 | 46 | 2 | 7 | 41 |
+| reserve | inventory | average | reversal | 48 | 7 | 4 | 4 | 0 | 3 | 41 |
+| reserve | inventory | negative | answer | 96 | 47 | 48 | 37 | 11 | 10 | 38 |
+| reserve | inventory | negative | reversal | 48 | 4 | 4 | 0 | 4 | 4 | 40 |
+| reserve | inventory | matched | answer | 96 | 48 | 48 | 37 | 11 | 11 | 37 |
+| reserve | inventory | matched | reversal | 48 | 3 | 4 | 1 | 3 | 2 | 42 |
+| reserve | order | padded | answer | 96 | 64 | 29 | 18 | 11 | 46 | 21 |
+| reserve | order | padded | reversal | 48 | 23 | 0 | 0 | 0 | 23 | 25 |
+| reserve | order | eight | answer | 96 | 49 | 29 | 25 | 4 | 24 | 43 |
+| reserve | order | eight | reversal | 48 | 1 | 0 | 0 | 0 | 1 | 47 |
+| reserve | order | zero | answer | 96 | 49 | 29 | 25 | 4 | 24 | 43 |
+| reserve | order | zero | reversal | 48 | 1 | 0 | 0 | 0 | 1 | 47 |
+| reserve | order | average | answer | 96 | 33 | 29 | 23 | 6 | 10 | 57 |
+| reserve | order | average | reversal | 48 | 2 | 0 | 0 | 0 | 2 | 46 |
+| reserve | order | negative | answer | 96 | 34 | 29 | 20 | 9 | 14 | 53 |
+| reserve | order | negative | reversal | 48 | 2 | 0 | 0 | 0 | 2 | 46 |
+| reserve | order | matched | answer | 96 | 41 | 29 | 23 | 6 | 18 | 49 |
+| reserve | order | matched | reversal | 48 | 3 | 0 | 0 | 0 | 3 | 45 |
+| reserve | route | padded | answer | 89 | 42 | 44 | 38 | 6 | 4 | 41 |
+| reserve | route | padded | reversal | 41 | 0 | 2 | 0 | 2 | 0 | 39 |
+| reserve | route | eight | answer | 89 | 42 | 44 | 36 | 8 | 6 | 39 |
+| reserve | route | eight | reversal | 41 | 1 | 2 | 0 | 2 | 1 | 38 |
+| reserve | route | zero | answer | 89 | 42 | 44 | 36 | 8 | 6 | 39 |
+| reserve | route | zero | reversal | 41 | 1 | 2 | 0 | 2 | 1 | 38 |
+| reserve | route | average | answer | 89 | 42 | 44 | 40 | 4 | 2 | 43 |
+| reserve | route | average | reversal | 41 | 1 | 2 | 1 | 1 | 0 | 39 |
+| reserve | route | negative | answer | 89 | 39 | 44 | 37 | 7 | 2 | 43 |
+| reserve | route | negative | reversal | 41 | 0 | 2 | 0 | 2 | 0 | 39 |
+| reserve | route | matched | answer | 89 | 40 | 44 | 35 | 9 | 5 | 40 |
+| reserve | route | matched | reversal | 41 | 1 | 2 | 0 | 2 | 1 | 38 |
 
 Generation cost excluding load. MiB counts reported inference buffers.
 
@@ -65734,6 +65829,13 @@ Generation cost excluding load. MiB counts reported inference buffers.
 | direct | paired | 768 | 0 | 2979.97 | 5.22 |
 | direct | negative | 768 | 0 | 2979.97 | 5.21 |
 | direct | matched | 768 | 0 | 2979.97 | 5.16 |
+| reserve | padded | 27441 | 0 | 3265.31 | 96.95 |
+| reserve | eight | 2304 | 0 | 2979.56 | 6.06 |
+| reserve | zero | 2304 | 0 | 2979.97 | 5.92 |
+| reserve | average | 14958 | 0 | 2979.97 | 57.88 |
+| reserve | paired | 18229 | 0 | 2979.97 | 83.15 |
+| reserve | negative | 24359 | 0 | 2979.97 | 127.02 |
+| reserve | matched | 36453 | 0 | 2979.97 | 222.55 |
 
 Autonomous searches without supplied commands, followed by the reading control. Right request requires the correct source and key.
 
@@ -68112,6 +68214,1566 @@ Decoding costs exclude loading. MiB counts reported buffers.
 | scrambled14 | 768 | 0 | 2979.56 | 5.11 |
 
 No layer passed all four comparisons under the prespecified rule.
+
+**Does protecting the most disturbed layer conserve the decisions?** [Protocol](ACTIVATIONS.md#can-we-protect-the-most-disturbed-layer-at-the-same-physical-size). Residual uses the same cut count at every layer. Joint chooses counts to reduce the worst measured error from removing groups together. Sum estimates that error by adding individual effects. Rotate moves the Joint widths halfway around each layer class. All use the same group ordering. Moved counts groups transferred between layers.
+
+| File | Parameters | Bytes | Min removed | Max removed | Moved |
+|---|---:|---:|---:|---:|---:|
+| residual7 | 2627129088 | 1247697024 | 7 | 7 | 0 |
+| joint7 | 2627129088 | 1247697024 | 4 | 12 | 14 |
+| sum7 | 2627129088 | 1247697024 | 4 | 12 | 13 |
+| rotate7 | 2627129088 | 1247697024 | 4 | 12 | 14 |
+| residual14 | 2278835968 | 1097882240 | 14 | 14 | 0 |
+| joint14 | 2278835968 | 1097882240 | 9 | 20 | 27 |
+| sum14 | 2278835968 | 1097882240 | 9 | 20 | 25 |
+| rotate14 | 2278835968 | 1097882240 | 9 | 20 | 27 |
+
+Relative squared movement of the next attention input on unmodified upstream states. Q and E measure the individual outputs for questions and evidence. Change measures matched differences. Peak is the maximum over all layers and four views. Reversing deletions recovered the normalized input with maximum relative discrepancy 1.98e-07.
+
+| File | Panel | Peak view | Layer | Peak | Mean | Q | Q change | E | E change |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| residual7 | fit | question change | 7 | 0.087154 | 0.034685 | 0.017414 | 0.054133 | 0.017417 | 0.049777 |
+| residual7 | held | question change | 7 | 0.086626 | 0.035655 | 0.017751 | 0.056660 | 0.017468 | 0.050742 |
+| joint7 | fit | question change | 21 | 0.056334 | 0.032625 | 0.016373 | 0.050747 | 0.016576 | 0.046803 |
+| joint7 | held | question change | 15 | 0.060489 | 0.033456 | 0.016729 | 0.052970 | 0.016552 | 0.047574 |
+| sum7 | fit | question change | 9 | 0.056416 | 0.032775 | 0.016468 | 0.050994 | 0.016664 | 0.046976 |
+| sum7 | held | question change | 9 | 0.064179 | 0.033621 | 0.016848 | 0.053232 | 0.016642 | 0.047763 |
+| rotate7 | fit | question change | 10 | 0.119081 | 0.036215 | 0.018459 | 0.056458 | 0.018402 | 0.051540 |
+| rotate7 | held | question change | 10 | 0.131249 | 0.037246 | 0.018759 | 0.059068 | 0.018502 | 0.052655 |
+| residual14 | fit | question change | 7 | 0.193934 | 0.078661 | 0.040497 | 0.121035 | 0.041020 | 0.112093 |
+| residual14 | held | question change | 7 | 0.188018 | 0.080544 | 0.041223 | 0.125840 | 0.041249 | 0.113863 |
+| joint14 | fit | evidence change | 15 | 0.123125 | 0.074429 | 0.038178 | 0.114854 | 0.039089 | 0.105594 |
+| joint14 | held | question change | 2 | 0.143206 | 0.076245 | 0.038974 | 0.119420 | 0.039202 | 0.107384 |
+| sum14 | fit | evidence change | 13 | 0.124731 | 0.074653 | 0.038234 | 0.115083 | 0.039245 | 0.106049 |
+| sum14 | held | question change | 2 | 0.143206 | 0.076478 | 0.039044 | 0.119721 | 0.039355 | 0.107793 |
+| rotate14 | fit | question change | 7 | 0.242221 | 0.082551 | 0.043183 | 0.125926 | 0.043824 | 0.117269 |
+| rotate14 | held | question change | 7 | 0.237978 | 0.084485 | 0.043864 | 0.131175 | 0.044040 | 0.118861 |
+
+Held measurements and number of removed groups per layer.
+
+| File | Layer | Removed | Q | Q change | E | E change |
+|---|---:|---:|---:|---:|---:|---:|
+| residual7 | 0 | 7 | 0.005863 | 0.072984 | 0.006276 | 0.073815 |
+| residual7 | 1 | 7 | 0.004136 | 0.043226 | 0.005102 | 0.045358 |
+| residual7 | 2 | 7 | 0.009041 | 0.046898 | 0.015447 | 0.042138 |
+| residual7 | 3 | 7 | 0.009510 | 0.051966 | 0.011023 | 0.046946 |
+| residual7 | 4 | 7 | 0.018404 | 0.071009 | 0.017913 | 0.059389 |
+| residual7 | 5 | 7 | 0.019766 | 0.062747 | 0.016072 | 0.053291 |
+| residual7 | 6 | 7 | 0.020350 | 0.063723 | 0.019618 | 0.055010 |
+| residual7 | 7 | 7 | 0.030955 | 0.086626 | 0.031518 | 0.080993 |
+| residual7 | 8 | 7 | 0.024813 | 0.071007 | 0.023093 | 0.060833 |
+| residual7 | 9 | 7 | 0.032352 | 0.079499 | 0.023588 | 0.057862 |
+| residual7 | 10 | 7 | 0.027470 | 0.071455 | 0.023090 | 0.054014 |
+| residual7 | 11 | 7 | 0.023818 | 0.061090 | 0.020977 | 0.051010 |
+| residual7 | 12 | 7 | 0.019514 | 0.055599 | 0.022608 | 0.052509 |
+| residual7 | 13 | 7 | 0.019102 | 0.055203 | 0.021697 | 0.055882 |
+| residual7 | 14 | 7 | 0.017561 | 0.051434 | 0.017234 | 0.048903 |
+| residual7 | 15 | 7 | 0.018296 | 0.051274 | 0.019342 | 0.048559 |
+| residual7 | 16 | 7 | 0.020404 | 0.051532 | 0.021172 | 0.050978 |
+| residual7 | 17 | 7 | 0.017581 | 0.053501 | 0.020565 | 0.053107 |
+| residual7 | 18 | 7 | 0.017051 | 0.049558 | 0.017227 | 0.041050 |
+| residual7 | 19 | 7 | 0.016230 | 0.049174 | 0.016224 | 0.044755 |
+| residual7 | 20 | 7 | 0.015592 | 0.042743 | 0.014666 | 0.040742 |
+| residual7 | 21 | 7 | 0.010458 | 0.034223 | 0.009477 | 0.028706 |
+| residual7 | 22 | 7 | 0.010016 | 0.026712 | 0.007834 | 0.021227 |
+| joint7 | 0 | 5 | 0.004186 | 0.049613 | 0.004542 | 0.048867 |
+| joint7 | 1 | 8 | 0.004812 | 0.050069 | 0.005814 | 0.053269 |
+| joint7 | 2 | 8 | 0.010696 | 0.054339 | 0.017790 | 0.048413 |
+| joint7 | 3 | 7 | 0.009510 | 0.051966 | 0.011023 | 0.046946 |
+| joint7 | 4 | 6 | 0.015214 | 0.059619 | 0.014642 | 0.049025 |
+| joint7 | 5 | 6 | 0.016973 | 0.053744 | 0.013494 | 0.045503 |
+| joint7 | 6 | 6 | 0.016740 | 0.052783 | 0.016503 | 0.046036 |
+| joint7 | 7 | 4 | 0.016260 | 0.045308 | 0.016500 | 0.042950 |
+| joint7 | 8 | 5 | 0.016870 | 0.048738 | 0.015595 | 0.040705 |
+| joint7 | 9 | 5 | 0.020856 | 0.052399 | 0.015987 | 0.039943 |
+| joint7 | 10 | 6 | 0.022902 | 0.059879 | 0.019105 | 0.045412 |
+| joint7 | 11 | 6 | 0.020069 | 0.049943 | 0.017616 | 0.041855 |
+| joint7 | 12 | 7 | 0.019514 | 0.055599 | 0.022608 | 0.052509 |
+| joint7 | 13 | 7 | 0.019102 | 0.055203 | 0.021697 | 0.055882 |
+| joint7 | 14 | 7 | 0.017561 | 0.051434 | 0.017234 | 0.048903 |
+| joint7 | 15 | 8 | 0.021803 | 0.060489 | 0.023094 | 0.055514 |
+| joint7 | 16 | 7 | 0.020404 | 0.051532 | 0.021172 | 0.050978 |
+| joint7 | 17 | 7 | 0.017581 | 0.053501 | 0.020565 | 0.053107 |
+| joint7 | 18 | 8 | 0.019979 | 0.056415 | 0.020581 | 0.048110 |
+| joint7 | 19 | 8 | 0.018806 | 0.055966 | 0.019010 | 0.052118 |
+| joint7 | 20 | 8 | 0.018363 | 0.049706 | 0.016843 | 0.046816 |
+| joint7 | 21 | 10 | 0.017035 | 0.051547 | 0.014265 | 0.041848 |
+| joint7 | 22 | 12 | 0.019522 | 0.048517 | 0.015017 | 0.039496 |
+| sum7 | 0 | 5 | 0.004186 | 0.049613 | 0.004542 | 0.048867 |
+| sum7 | 1 | 8 | 0.004812 | 0.050069 | 0.005814 | 0.053269 |
+| sum7 | 2 | 8 | 0.010696 | 0.054339 | 0.017790 | 0.048413 |
+| sum7 | 3 | 7 | 0.009510 | 0.051966 | 0.011023 | 0.046946 |
+| sum7 | 4 | 6 | 0.015214 | 0.059619 | 0.014642 | 0.049025 |
+| sum7 | 5 | 6 | 0.016973 | 0.053744 | 0.013494 | 0.045503 |
+| sum7 | 6 | 6 | 0.016740 | 0.052783 | 0.016503 | 0.046036 |
+| sum7 | 7 | 4 | 0.016260 | 0.045308 | 0.016500 | 0.042950 |
+| sum7 | 8 | 5 | 0.016870 | 0.048738 | 0.015595 | 0.040705 |
+| sum7 | 9 | 6 | 0.026422 | 0.064179 | 0.019764 | 0.049104 |
+| sum7 | 10 | 6 | 0.022902 | 0.059879 | 0.019105 | 0.045412 |
+| sum7 | 11 | 6 | 0.020069 | 0.049943 | 0.017616 | 0.041855 |
+| sum7 | 12 | 7 | 0.019514 | 0.055599 | 0.022608 | 0.052509 |
+| sum7 | 13 | 7 | 0.019102 | 0.055203 | 0.021697 | 0.055882 |
+| sum7 | 14 | 7 | 0.017561 | 0.051434 | 0.017234 | 0.048903 |
+| sum7 | 15 | 8 | 0.021803 | 0.060489 | 0.023094 | 0.055514 |
+| sum7 | 16 | 7 | 0.020404 | 0.051532 | 0.021172 | 0.050978 |
+| sum7 | 17 | 7 | 0.017581 | 0.053501 | 0.020565 | 0.053107 |
+| sum7 | 18 | 8 | 0.019979 | 0.056415 | 0.020581 | 0.048110 |
+| sum7 | 19 | 8 | 0.018806 | 0.055966 | 0.019010 | 0.052118 |
+| sum7 | 20 | 8 | 0.018363 | 0.049706 | 0.016843 | 0.046816 |
+| sum7 | 21 | 9 | 0.014204 | 0.045797 | 0.012557 | 0.037032 |
+| sum7 | 22 | 12 | 0.019522 | 0.048517 | 0.015017 | 0.039496 |
+| rotate7 | 0 | 7 | 0.005863 | 0.072984 | 0.006276 | 0.073815 |
+| rotate7 | 1 | 6 | 0.003515 | 0.036808 | 0.004280 | 0.038396 |
+| rotate7 | 2 | 7 | 0.009041 | 0.046898 | 0.015447 | 0.042138 |
+| rotate7 | 3 | 8 | 0.011207 | 0.060708 | 0.013458 | 0.054557 |
+| rotate7 | 4 | 7 | 0.018404 | 0.071009 | 0.017913 | 0.059389 |
+| rotate7 | 5 | 7 | 0.019766 | 0.062747 | 0.016072 | 0.053291 |
+| rotate7 | 6 | 7 | 0.020350 | 0.063723 | 0.019618 | 0.055010 |
+| rotate7 | 7 | 8 | 0.035455 | 0.100476 | 0.035966 | 0.094832 |
+| rotate7 | 8 | 8 | 0.028851 | 0.082956 | 0.027053 | 0.071164 |
+| rotate7 | 9 | 8 | 0.037047 | 0.091692 | 0.028815 | 0.067979 |
+| rotate7 | 10 | 12 | 0.051686 | 0.131249 | 0.047148 | 0.103466 |
+| rotate7 | 11 | 10 | 0.036599 | 0.090947 | 0.034592 | 0.079534 |
+| rotate7 | 12 | 5 | 0.013020 | 0.038082 | 0.015882 | 0.035859 |
+| rotate7 | 13 | 8 | 0.022380 | 0.064471 | 0.025536 | 0.063665 |
+| rotate7 | 14 | 8 | 0.020295 | 0.058922 | 0.020281 | 0.056982 |
+| rotate7 | 15 | 7 | 0.018296 | 0.051274 | 0.019342 | 0.048559 |
+| rotate7 | 16 | 6 | 0.017224 | 0.042370 | 0.017043 | 0.042279 |
+| rotate7 | 17 | 6 | 0.014977 | 0.045945 | 0.017285 | 0.044033 |
+| rotate7 | 18 | 4 | 0.008050 | 0.026328 | 0.008329 | 0.022255 |
+| rotate7 | 19 | 6 | 0.013385 | 0.042817 | 0.012806 | 0.037770 |
+| rotate7 | 20 | 5 | 0.010793 | 0.030194 | 0.009527 | 0.028357 |
+| rotate7 | 21 | 5 | 0.007056 | 0.023854 | 0.006098 | 0.019304 |
+| rotate7 | 22 | 6 | 0.008193 | 0.022109 | 0.006779 | 0.018430 |
+| residual14 | 0 | 14 | 0.014491 | 0.163690 | 0.017642 | 0.174983 |
+| residual14 | 1 | 14 | 0.010300 | 0.098678 | 0.011787 | 0.097640 |
+| residual14 | 2 | 14 | 0.021352 | 0.115384 | 0.034137 | 0.094428 |
+| residual14 | 3 | 14 | 0.022753 | 0.117937 | 0.027385 | 0.109791 |
+| residual14 | 4 | 14 | 0.045351 | 0.155987 | 0.043697 | 0.135897 |
+| residual14 | 5 | 14 | 0.042649 | 0.136243 | 0.039009 | 0.117945 |
+| residual14 | 6 | 14 | 0.049109 | 0.145080 | 0.048549 | 0.130508 |
+| residual14 | 7 | 14 | 0.071665 | 0.188018 | 0.069524 | 0.182083 |
+| residual14 | 8 | 14 | 0.057983 | 0.160300 | 0.053737 | 0.140344 |
+| residual14 | 9 | 14 | 0.072491 | 0.173017 | 0.062507 | 0.135156 |
+| residual14 | 10 | 14 | 0.063587 | 0.156412 | 0.058015 | 0.124944 |
+| residual14 | 11 | 14 | 0.055767 | 0.136245 | 0.053305 | 0.116202 |
+| residual14 | 12 | 14 | 0.044719 | 0.117155 | 0.048756 | 0.116177 |
+| residual14 | 13 | 14 | 0.045968 | 0.123011 | 0.051925 | 0.123765 |
+| residual14 | 14 | 14 | 0.039316 | 0.115013 | 0.039335 | 0.105704 |
+| residual14 | 15 | 14 | 0.043602 | 0.111527 | 0.046478 | 0.105307 |
+| residual14 | 16 | 14 | 0.047517 | 0.118538 | 0.047637 | 0.112379 |
+| residual14 | 17 | 14 | 0.041172 | 0.127324 | 0.046191 | 0.111178 |
+| residual14 | 18 | 14 | 0.038530 | 0.103352 | 0.039716 | 0.089621 |
+| residual14 | 19 | 14 | 0.035790 | 0.100500 | 0.037828 | 0.098921 |
+| residual14 | 20 | 14 | 0.035436 | 0.095512 | 0.031718 | 0.086848 |
+| residual14 | 21 | 14 | 0.025272 | 0.077783 | 0.021812 | 0.062347 |
+| residual14 | 22 | 14 | 0.023318 | 0.057608 | 0.018034 | 0.046690 |
+| joint14 | 0 | 10 | 0.009419 | 0.110042 | 0.011741 | 0.118918 |
+| joint14 | 1 | 17 | 0.013143 | 0.123221 | 0.015322 | 0.121193 |
+| joint14 | 2 | 17 | 0.028563 | 0.143206 | 0.042020 | 0.115373 |
+| joint14 | 3 | 15 | 0.025814 | 0.129823 | 0.029876 | 0.118714 |
+| joint14 | 4 | 11 | 0.030636 | 0.115725 | 0.030709 | 0.099321 |
+| joint14 | 5 | 12 | 0.036432 | 0.115152 | 0.031604 | 0.098085 |
+| joint14 | 6 | 11 | 0.035185 | 0.108799 | 0.035551 | 0.096973 |
+| joint14 | 7 | 9 | 0.041043 | 0.113665 | 0.041134 | 0.110474 |
+| joint14 | 8 | 11 | 0.042535 | 0.120031 | 0.039695 | 0.104567 |
+| joint14 | 9 | 11 | 0.054217 | 0.130823 | 0.045531 | 0.099407 |
+| joint14 | 10 | 12 | 0.051686 | 0.131249 | 0.047148 | 0.103466 |
+| joint14 | 11 | 13 | 0.050853 | 0.122971 | 0.048948 | 0.106479 |
+| joint14 | 12 | 14 | 0.044719 | 0.117155 | 0.048756 | 0.116177 |
+| joint14 | 13 | 13 | 0.042264 | 0.113533 | 0.047428 | 0.111524 |
+| joint14 | 14 | 14 | 0.039316 | 0.115013 | 0.039335 | 0.105704 |
+| joint14 | 15 | 16 | 0.051639 | 0.129079 | 0.055240 | 0.124550 |
+| joint14 | 16 | 15 | 0.051106 | 0.127629 | 0.052718 | 0.120737 |
+| joint14 | 17 | 14 | 0.041172 | 0.127324 | 0.046191 | 0.111178 |
+| joint14 | 18 | 17 | 0.048940 | 0.127342 | 0.049538 | 0.112806 |
+| joint14 | 19 | 16 | 0.042636 | 0.115445 | 0.044623 | 0.114925 |
+| joint14 | 20 | 16 | 0.042164 | 0.111081 | 0.038971 | 0.101767 |
+| joint14 | 21 | 18 | 0.034667 | 0.106817 | 0.028370 | 0.081936 |
+| joint14 | 22 | 20 | 0.038246 | 0.091543 | 0.031187 | 0.075552 |
+| sum14 | 0 | 10 | 0.009419 | 0.110042 | 0.011741 | 0.118918 |
+| sum14 | 1 | 17 | 0.013143 | 0.123221 | 0.015322 | 0.121193 |
+| sum14 | 2 | 17 | 0.028563 | 0.143206 | 0.042020 | 0.115373 |
+| sum14 | 3 | 15 | 0.025814 | 0.129823 | 0.029876 | 0.118714 |
+| sum14 | 4 | 11 | 0.030636 | 0.115725 | 0.030709 | 0.099321 |
+| sum14 | 5 | 12 | 0.036432 | 0.115152 | 0.031604 | 0.098085 |
+| sum14 | 6 | 12 | 0.039200 | 0.120821 | 0.040143 | 0.108158 |
+| sum14 | 7 | 9 | 0.041043 | 0.113665 | 0.041134 | 0.110474 |
+| sum14 | 8 | 11 | 0.042535 | 0.120031 | 0.039695 | 0.104567 |
+| sum14 | 9 | 11 | 0.054217 | 0.130823 | 0.045531 | 0.099407 |
+| sum14 | 10 | 12 | 0.051686 | 0.131249 | 0.047148 | 0.103466 |
+| sum14 | 11 | 13 | 0.050853 | 0.122971 | 0.048948 | 0.106479 |
+| sum14 | 12 | 14 | 0.044719 | 0.117155 | 0.048756 | 0.116177 |
+| sum14 | 13 | 14 | 0.045968 | 0.123011 | 0.051925 | 0.123765 |
+| sum14 | 14 | 14 | 0.039316 | 0.115013 | 0.039335 | 0.105704 |
+| sum14 | 15 | 16 | 0.051639 | 0.129079 | 0.055240 | 0.124550 |
+| sum14 | 16 | 15 | 0.051106 | 0.127629 | 0.052718 | 0.120737 |
+| sum14 | 17 | 14 | 0.041172 | 0.127324 | 0.046191 | 0.111178 |
+| sum14 | 18 | 16 | 0.045241 | 0.119113 | 0.046468 | 0.105352 |
+| sum14 | 19 | 16 | 0.042636 | 0.115445 | 0.044623 | 0.114925 |
+| sum14 | 20 | 16 | 0.042164 | 0.111081 | 0.038971 | 0.101767 |
+| sum14 | 21 | 17 | 0.032266 | 0.100466 | 0.025889 | 0.075370 |
+| sum14 | 22 | 20 | 0.038246 | 0.091543 | 0.031187 | 0.075552 |
+| rotate14 | 0 | 14 | 0.014491 | 0.163690 | 0.017642 | 0.174983 |
+| rotate14 | 1 | 13 | 0.009408 | 0.091052 | 0.010639 | 0.090013 |
+| rotate14 | 2 | 13 | 0.019549 | 0.104435 | 0.032148 | 0.086964 |
+| rotate14 | 3 | 16 | 0.028602 | 0.140931 | 0.032870 | 0.128226 |
+| rotate14 | 4 | 14 | 0.045351 | 0.155987 | 0.043697 | 0.135897 |
+| rotate14 | 5 | 14 | 0.042649 | 0.136243 | 0.039009 | 0.117945 |
+| rotate14 | 6 | 15 | 0.053874 | 0.158100 | 0.052913 | 0.142625 |
+| rotate14 | 7 | 17 | 0.092099 | 0.237978 | 0.089585 | 0.231569 |
+| rotate14 | 8 | 16 | 0.068462 | 0.188441 | 0.064432 | 0.166095 |
+| rotate14 | 9 | 16 | 0.086215 | 0.202282 | 0.073745 | 0.159994 |
+| rotate14 | 10 | 20 | 0.100279 | 0.237261 | 0.097843 | 0.197351 |
+| rotate14 | 11 | 18 | 0.080466 | 0.185028 | 0.076904 | 0.162892 |
+| rotate14 | 12 | 10 | 0.029201 | 0.079219 | 0.032663 | 0.078184 |
+| rotate14 | 13 | 17 | 0.057859 | 0.155127 | 0.067137 | 0.151830 |
+| rotate14 | 14 | 17 | 0.049636 | 0.142412 | 0.051885 | 0.132285 |
+| rotate14 | 15 | 15 | 0.046921 | 0.120585 | 0.050038 | 0.115498 |
+| rotate14 | 16 | 11 | 0.034835 | 0.090472 | 0.035610 | 0.087371 |
+| rotate14 | 17 | 12 | 0.034019 | 0.109513 | 0.037694 | 0.093386 |
+| rotate14 | 18 | 9 | 0.022397 | 0.063212 | 0.023743 | 0.054567 |
+| rotate14 | 19 | 11 | 0.026883 | 0.077571 | 0.027719 | 0.073185 |
+| rotate14 | 20 | 11 | 0.027273 | 0.071892 | 0.023525 | 0.066827 |
+| rotate14 | 21 | 11 | 0.018880 | 0.057068 | 0.016457 | 0.046629 |
+| rotate14 | 22 | 12 | 0.019522 | 0.048517 | 0.015017 | 0.039496 |
+
+**Transfer answers after reloading.** Direct allows 24 tokens. Right and Wrong count pairs with both choices right or both wrong. Both requires both instructions and Complete all twelve replies. Kept and Pairs count the teacher’s successes retained.
+
+| File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 384 | 384 | 249 | 57 | 0 | 8 | 0 | 249 | 57 |
+| fit | 384 | 384 | 191 | 2 | 3 | 0 | 0 | 188 | 1 |
+| residual7 | 384 | 384 | 219 | 37 | 10 | 0 | 0 | 219 | 37 |
+| residual14 | 384 | 384 | 206 | 27 | 13 | 0 | 0 | 206 | 27 |
+| joint7 | 384 | 384 | 214 | 33 | 11 | 2 | 0 | 214 | 33 |
+| sum7 | 384 | 384 | 212 | 35 | 15 | 1 | 0 | 212 | 35 |
+| rotate7 | 384 | 384 | 218 | 36 | 10 | 1 | 0 | 218 | 36 |
+| joint14 | 384 | 384 | 210 | 23 | 5 | 0 | 0 | 210 | 23 |
+| sum14 | 384 | 384 | 205 | 18 | 5 | 0 | 0 | 205 | 18 |
+| rotate14 | 384 | 384 | 196 | 22 | 18 | 0 | 0 | 196 | 22 |
+
+Changes on the same teacher successes.
+
+| From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| padded | joint7 | answer | 377 | 249 | 214 | 180 | 34 | 69 | 94 |
+| padded | joint7 | reversal | 185 | 57 | 33 | 23 | 10 | 34 | 118 |
+| residual7 | joint7 | answer | 377 | 219 | 214 | 173 | 41 | 46 | 117 |
+| residual7 | joint7 | reversal | 185 | 37 | 33 | 23 | 10 | 14 | 138 |
+| residual7 | sum7 | answer | 377 | 219 | 212 | 186 | 26 | 33 | 132 |
+| residual7 | sum7 | reversal | 185 | 37 | 35 | 22 | 13 | 15 | 135 |
+| residual7 | rotate7 | answer | 377 | 219 | 218 | 193 | 25 | 26 | 133 |
+| residual7 | rotate7 | reversal | 185 | 37 | 36 | 28 | 8 | 9 | 140 |
+| sum7 | joint7 | answer | 377 | 212 | 214 | 191 | 23 | 21 | 142 |
+| sum7 | joint7 | reversal | 185 | 35 | 33 | 25 | 8 | 10 | 142 |
+| rotate7 | joint7 | answer | 377 | 218 | 214 | 167 | 47 | 51 | 112 |
+| rotate7 | joint7 | reversal | 185 | 36 | 33 | 21 | 12 | 15 | 137 |
+| padded | joint14 | answer | 377 | 249 | 210 | 134 | 76 | 115 | 52 |
+| padded | joint14 | reversal | 185 | 57 | 23 | 7 | 16 | 50 | 112 |
+| residual14 | joint14 | answer | 377 | 206 | 210 | 176 | 34 | 30 | 137 |
+| residual14 | joint14 | reversal | 185 | 27 | 23 | 11 | 12 | 16 | 146 |
+| residual14 | sum14 | answer | 377 | 206 | 205 | 179 | 26 | 27 | 145 |
+| residual14 | sum14 | reversal | 185 | 27 | 18 | 14 | 4 | 13 | 154 |
+| residual14 | rotate14 | answer | 377 | 206 | 196 | 153 | 43 | 53 | 128 |
+| residual14 | rotate14 | reversal | 185 | 27 | 22 | 8 | 14 | 19 | 144 |
+| sum14 | joint14 | answer | 377 | 205 | 210 | 197 | 13 | 8 | 159 |
+| sum14 | joint14 | reversal | 185 | 18 | 23 | 14 | 9 | 4 | 158 |
+| rotate14 | joint14 | answer | 377 | 196 | 210 | 149 | 61 | 47 | 120 |
+| rotate14 | joint14 | reversal | 185 | 22 | 23 | 5 | 18 | 17 | 145 |
+
+Exploratory response patterns across 96 sets of four prompts. Each crosses two premises with opposite instructions at a fixed answer code. Constant gives the same answer throughout. Premise and Rule vary only with that factor, in either direction. Right and Wrong require all four choices to have the stated outcome. One and Three count sets with exactly that many correct replies. Invalid includes any malformed reply.
+
+| File | Constant | Premise | Rule | Right | Wrong | One | Three | Invalid |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | 0 | 0 | 0 | 89 | 0 | 0 | 7 | 0 |
+| padded | 41 | 0 | 6 | 8 | 0 | 0 | 41 | 0 |
+| fit | 86 | 0 | 5 | 0 | 0 | 3 | 2 | 0 |
+| residual7 | 54 | 9 | 4 | 0 | 0 | 1 | 28 | 0 |
+| residual14 | 34 | 12 | 34 | 0 | 0 | 1 | 15 | 0 |
+| joint7 | 58 | 9 | 5 | 2 | 0 | 2 | 20 | 0 |
+| sum7 | 58 | 13 | 2 | 1 | 0 | 2 | 20 | 0 |
+| rotate7 | 55 | 9 | 5 | 1 | 0 | 1 | 25 | 0 |
+| joint14 | 44 | 3 | 27 | 0 | 0 | 2 | 20 | 0 |
+| sum14 | 41 | 3 | 35 | 0 | 0 | 2 | 15 | 0 |
+| rotate14 | 27 | 10 | 39 | 0 | 0 | 8 | 12 | 0 |
+
+Net changes on pairs the teacher solved. Same means the reply stayed fixed across a premise change. Paired counts the net teacher answers gained on those pairs. Other counts the remaining individual teacher successes. When every reply is valid, Paired equals the change in Right minus the change in Wrong.
+
+| From | To | Teacher pairs | Right | Same | Wrong | Invalid | Paired | Other | Total |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | joint7 | 185 | -24 | 13 | 11 | 0 | -35 | 0 | -35 |
+| residual7 | joint7 | 185 | -4 | 3 | 1 | 0 | -5 | 0 | -5 |
+| residual7 | sum7 | 185 | -2 | -3 | 5 | 0 | -7 | 0 | -7 |
+| residual7 | rotate7 | 185 | -1 | 1 | 0 | 0 | -1 | 0 | -1 |
+| sum7 | joint7 | 185 | -2 | 6 | -4 | 0 | 2 | 0 | 2 |
+| rotate7 | joint7 | 185 | -3 | 2 | 1 | 0 | -4 | 0 | -4 |
+| padded | joint14 | 185 | -34 | 29 | 5 | 0 | -39 | 0 | -39 |
+| residual14 | joint14 | 185 | -4 | 12 | -8 | 0 | 4 | 0 | 4 |
+| residual14 | sum14 | 185 | -9 | 17 | -8 | 0 | -1 | 0 | -1 |
+| residual14 | rotate14 | 185 | -5 | 0 | 5 | 0 | -10 | 0 | -10 |
+| sum14 | joint14 | 185 | 5 | -5 | 0 | 0 | 5 | 0 | 5 |
+| rotate14 | joint14 | 185 | 1 | 12 | -13 | 0 | 14 | 0 | 14 |
+
+Transitions among those teacher pairs. Each row starts in the named state before the change. Columns show its state afterward.
+
+| From | To | Before | Right | Same | Wrong | Invalid |
+|---|---|---|---:|---:|---:|---:|
+| padded | joint7 | right | 23 | 31 | 3 | 0 |
+| padded | joint7 | same | 10 | 110 | 8 | 0 |
+| padded | joint7 | wrong | 0 | 0 | 0 | 0 |
+| padded | joint7 | invalid | 0 | 0 | 0 | 0 |
+| residual7 | joint7 | right | 23 | 14 | 0 | 0 |
+| residual7 | joint7 | same | 10 | 123 | 5 | 0 |
+| residual7 | joint7 | wrong | 0 | 4 | 6 | 0 |
+| residual7 | joint7 | invalid | 0 | 0 | 0 | 0 |
+| residual7 | sum7 | right | 22 | 15 | 0 | 0 |
+| residual7 | sum7 | same | 13 | 116 | 9 | 0 |
+| residual7 | sum7 | wrong | 0 | 4 | 6 | 0 |
+| residual7 | sum7 | invalid | 0 | 0 | 0 | 0 |
+| residual7 | rotate7 | right | 28 | 9 | 0 | 0 |
+| residual7 | rotate7 | same | 7 | 124 | 7 | 0 |
+| residual7 | rotate7 | wrong | 1 | 6 | 3 | 0 |
+| residual7 | rotate7 | invalid | 0 | 0 | 0 | 0 |
+| sum7 | joint7 | right | 25 | 10 | 0 | 0 |
+| sum7 | joint7 | same | 8 | 123 | 4 | 0 |
+| sum7 | joint7 | wrong | 0 | 8 | 7 | 0 |
+| sum7 | joint7 | invalid | 0 | 0 | 0 | 0 |
+| rotate7 | joint7 | right | 21 | 15 | 0 | 0 |
+| rotate7 | joint7 | same | 11 | 120 | 8 | 0 |
+| rotate7 | joint7 | wrong | 1 | 6 | 3 | 0 |
+| rotate7 | joint7 | invalid | 0 | 0 | 0 | 0 |
+| padded | joint14 | right | 7 | 50 | 0 | 0 |
+| padded | joint14 | same | 16 | 107 | 5 | 0 |
+| padded | joint14 | wrong | 0 | 0 | 0 | 0 |
+| padded | joint14 | invalid | 0 | 0 | 0 | 0 |
+| residual14 | joint14 | right | 11 | 16 | 0 | 0 |
+| residual14 | joint14 | same | 12 | 131 | 2 | 0 |
+| residual14 | joint14 | wrong | 0 | 10 | 3 | 0 |
+| residual14 | joint14 | invalid | 0 | 0 | 0 | 0 |
+| residual14 | sum14 | right | 14 | 13 | 0 | 0 |
+| residual14 | sum14 | same | 4 | 139 | 2 | 0 |
+| residual14 | sum14 | wrong | 0 | 10 | 3 | 0 |
+| residual14 | sum14 | invalid | 0 | 0 | 0 | 0 |
+| residual14 | rotate14 | right | 8 | 19 | 0 | 0 |
+| residual14 | rotate14 | same | 14 | 119 | 12 | 0 |
+| residual14 | rotate14 | wrong | 0 | 7 | 6 | 0 |
+| residual14 | rotate14 | invalid | 0 | 0 | 0 | 0 |
+| sum14 | joint14 | right | 14 | 4 | 0 | 0 |
+| sum14 | joint14 | same | 9 | 152 | 1 | 0 |
+| sum14 | joint14 | wrong | 0 | 1 | 4 | 0 |
+| sum14 | joint14 | invalid | 0 | 0 | 0 | 0 |
+| rotate14 | joint14 | right | 5 | 17 | 0 | 0 |
+| rotate14 | joint14 | same | 18 | 125 | 2 | 0 |
+| rotate14 | joint14 | wrong | 0 | 15 | 3 | 0 |
+| rotate14 | joint14 | invalid | 0 | 0 | 0 | 0 |
+
+Teacher successes by task.
+
+| Task | File | Answers | Kept | Reversals | Kept |
+|---|---|---:|---:|---:|---:|
+| inventory | padded | 96 | 53 | 48 | 5 |
+| inventory | fit | 96 | 48 | 48 | 0 |
+| inventory | residual7 | 96 | 50 | 48 | 2 |
+| inventory | residual14 | 96 | 53 | 48 | 6 |
+| inventory | joint7 | 96 | 53 | 48 | 5 |
+| inventory | sum7 | 96 | 51 | 48 | 6 |
+| inventory | rotate7 | 96 | 50 | 48 | 3 |
+| inventory | joint14 | 96 | 50 | 48 | 3 |
+| inventory | sum14 | 96 | 51 | 48 | 3 |
+| inventory | rotate14 | 96 | 48 | 48 | 2 |
+| order | padded | 96 | 52 | 48 | 4 |
+| order | fit | 96 | 49 | 48 | 1 |
+| order | residual7 | 96 | 58 | 48 | 10 |
+| order | residual14 | 96 | 52 | 48 | 16 |
+| order | joint7 | 96 | 50 | 48 | 5 |
+| order | sum7 | 96 | 49 | 48 | 5 |
+| order | rotate7 | 96 | 53 | 48 | 8 |
+| order | joint14 | 96 | 55 | 48 | 10 |
+| order | sum14 | 96 | 55 | 48 | 10 |
+| order | rotate14 | 96 | 50 | 48 | 12 |
+| parcel | padded | 96 | 77 | 48 | 29 |
+| parcel | fit | 96 | 48 | 48 | 0 |
+| parcel | residual7 | 96 | 59 | 48 | 19 |
+| parcel | residual14 | 96 | 48 | 48 | 0 |
+| parcel | joint7 | 96 | 60 | 48 | 19 |
+| parcel | sum7 | 96 | 56 | 48 | 16 |
+| parcel | rotate7 | 96 | 63 | 48 | 21 |
+| parcel | joint14 | 96 | 54 | 48 | 7 |
+| parcel | sum14 | 96 | 47 | 48 | 1 |
+| parcel | rotate14 | 96 | 45 | 48 | 2 |
+| route | padded | 89 | 67 | 41 | 19 |
+| route | fit | 89 | 43 | 41 | 0 |
+| route | residual7 | 89 | 52 | 41 | 6 |
+| route | residual14 | 89 | 53 | 41 | 5 |
+| route | joint7 | 89 | 51 | 41 | 4 |
+| route | sum7 | 89 | 56 | 41 | 8 |
+| route | rotate7 | 89 | 52 | 41 | 4 |
+| route | joint14 | 89 | 51 | 41 | 3 |
+| route | sum14 | 89 | 52 | 41 | 4 |
+| route | rotate14 | 89 | 53 | 41 | 6 |
+
+Central 95% ranges for the net change by resampling whole problem groups within each task.
+
+| From | To | Unit | Groups | Up | Tie | Down | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| padded | joint7 | answer | 32 | 5 | 8 | 19 | -35 | -49 | -21 |
+| padded | joint7 | reversal | 32 | 5 | 12 | 15 | -24 | -36 | -12 |
+| residual7 | joint7 | answer | 32 | 9 | 9 | 14 | -5 | -15 | 5 |
+| residual7 | joint7 | reversal | 32 | 6 | 15 | 11 | -4 | -13 | 5 |
+| residual7 | sum7 | answer | 32 | 8 | 11 | 13 | -7 | -16 | 2 |
+| residual7 | sum7 | reversal | 32 | 9 | 13 | 10 | -2 | -10 | 6 |
+| residual7 | rotate7 | answer | 32 | 7 | 17 | 8 | -1 | -10 | 9 |
+| residual7 | rotate7 | reversal | 32 | 6 | 18 | 8 | -1 | -8 | 7 |
+| sum7 | joint7 | answer | 32 | 10 | 13 | 9 | 2 | -6 | 10 |
+| sum7 | joint7 | reversal | 32 | 5 | 20 | 7 | -2 | -8 | 4 |
+| rotate7 | joint7 | answer | 32 | 7 | 14 | 11 | -4 | -14 | 6 |
+| rotate7 | joint7 | reversal | 32 | 5 | 17 | 10 | -3 | -11 | 6 |
+| padded | joint14 | answer | 32 | 6 | 6 | 20 | -39 | -50 | -27 |
+| padded | joint14 | reversal | 32 | 7 | 6 | 19 | -34 | -44 | -23 |
+| residual14 | joint14 | answer | 32 | 11 | 14 | 7 | 4 | -4 | 12 |
+| residual14 | joint14 | reversal | 32 | 8 | 13 | 11 | -4 | -12 | 4 |
+| residual14 | sum14 | answer | 32 | 6 | 17 | 9 | -1 | -9 | 8 |
+| residual14 | sum14 | reversal | 32 | 2 | 19 | 11 | -9 | -16 | -2 |
+| residual14 | rotate14 | answer | 32 | 5 | 14 | 13 | -10 | -20 | 0 |
+| residual14 | rotate14 | reversal | 32 | 7 | 15 | 10 | -5 | -15 | 5 |
+| sum14 | joint14 | answer | 32 | 8 | 20 | 4 | 5 | -1 | 11 |
+| sum14 | joint14 | reversal | 32 | 8 | 21 | 3 | 5 | 0 | 10 |
+| rotate14 | joint14 | answer | 32 | 16 | 10 | 6 | 14 | 5 | 23 |
+| rotate14 | joint14 | reversal | 32 | 12 | 11 | 9 | 1 | -8 | 10 |
+
+Generation costs excluding loading and reported buffers.
+
+| File | Tokens | Unfinished | MiB | Seconds |
+|---|---:|---:|---:|---:|
+| padded | 768 | 0 | 3265.31 | 5.99 |
+| fit | 768 | 0 | 2979.56 | 5.22 |
+| residual7 | 768 | 0 | 3122.43 | 5.60 |
+| residual14 | 768 | 0 | 2979.56 | 5.17 |
+| joint7 | 768 | 0 | 3122.43 | 5.50 |
+| sum7 | 768 | 0 | 3122.43 | 5.56 |
+| rotate7 | 768 | 0 | 3122.43 | 5.52 |
+| joint14 | 768 | 0 | 2979.56 | 5.13 |
+| sum14 | 768 | 0 | 2979.56 | 5.06 |
+| rotate14 | 768 | 0 | 2979.56 | 5.07 |
+
+**Second answers after reloading.** Direct allows 24 tokens. Right and Wrong count pairs with both choices right or both wrong. Both requires both instructions and Complete all twelve replies. Kept and Pairs count the teacher’s successes retained.
+
+| File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 384 | 384 | 241 | 50 | 1 | 8 | 0 | 241 | 50 |
+| fit | 384 | 384 | 191 | 6 | 7 | 0 | 0 | 191 | 6 |
+| residual7 | 384 | 384 | 226 | 43 | 9 | 3 | 0 | 226 | 43 |
+| residual14 | 384 | 384 | 196 | 26 | 22 | 0 | 0 | 196 | 26 |
+| joint7 | 384 | 384 | 219 | 38 | 11 | 3 | 0 | 219 | 38 |
+| sum7 | 384 | 384 | 218 | 43 | 17 | 1 | 0 | 218 | 43 |
+| rotate7 | 384 | 384 | 224 | 47 | 15 | 2 | 0 | 224 | 47 |
+| joint14 | 384 | 384 | 205 | 21 | 8 | 0 | 0 | 205 | 21 |
+| sum14 | 384 | 384 | 204 | 20 | 8 | 1 | 0 | 204 | 20 |
+| rotate14 | 384 | 384 | 193 | 22 | 21 | 0 | 0 | 193 | 22 |
+
+Changes on the same teacher successes.
+
+| From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| padded | joint7 | answer | 381 | 241 | 219 | 185 | 34 | 56 | 106 |
+| padded | joint7 | reversal | 189 | 50 | 38 | 27 | 11 | 23 | 128 |
+| residual7 | joint7 | answer | 381 | 226 | 219 | 176 | 43 | 50 | 112 |
+| residual7 | joint7 | reversal | 189 | 43 | 38 | 27 | 11 | 16 | 135 |
+| residual7 | sum7 | answer | 381 | 226 | 218 | 187 | 31 | 39 | 124 |
+| residual7 | sum7 | reversal | 189 | 43 | 43 | 29 | 14 | 14 | 132 |
+| residual7 | rotate7 | answer | 381 | 226 | 224 | 200 | 24 | 26 | 131 |
+| residual7 | rotate7 | reversal | 189 | 43 | 47 | 35 | 12 | 8 | 134 |
+| sum7 | joint7 | answer | 381 | 218 | 219 | 202 | 17 | 16 | 146 |
+| sum7 | joint7 | reversal | 189 | 43 | 38 | 33 | 5 | 10 | 141 |
+| rotate7 | joint7 | answer | 381 | 224 | 219 | 180 | 39 | 44 | 118 |
+| rotate7 | joint7 | reversal | 189 | 47 | 38 | 28 | 10 | 19 | 132 |
+| padded | joint14 | answer | 381 | 241 | 205 | 128 | 77 | 113 | 63 |
+| padded | joint14 | reversal | 189 | 50 | 21 | 4 | 17 | 46 | 122 |
+| residual14 | joint14 | answer | 381 | 196 | 205 | 169 | 36 | 27 | 149 |
+| residual14 | joint14 | reversal | 189 | 26 | 21 | 11 | 10 | 15 | 153 |
+| residual14 | sum14 | answer | 381 | 196 | 204 | 174 | 30 | 22 | 155 |
+| residual14 | sum14 | reversal | 189 | 26 | 20 | 13 | 7 | 13 | 156 |
+| residual14 | rotate14 | answer | 381 | 196 | 193 | 141 | 52 | 55 | 133 |
+| residual14 | rotate14 | reversal | 189 | 26 | 22 | 13 | 9 | 13 | 154 |
+| sum14 | joint14 | answer | 381 | 204 | 205 | 190 | 15 | 14 | 162 |
+| sum14 | joint14 | reversal | 189 | 20 | 21 | 14 | 7 | 6 | 162 |
+| rotate14 | joint14 | answer | 381 | 193 | 205 | 142 | 63 | 51 | 125 |
+| rotate14 | joint14 | reversal | 189 | 22 | 21 | 6 | 15 | 16 | 152 |
+
+Exploratory response patterns across 96 sets of four prompts. Each crosses two premises with opposite instructions at a fixed answer code. Constant gives the same answer throughout. Premise and Rule vary only with that factor, in either direction. Right and Wrong require all four choices to have the stated outcome. One and Three count sets with exactly that many correct replies. Invalid includes any malformed reply.
+
+| File | Constant | Premise | Rule | Right | Wrong | One | Three | Invalid |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | 0 | 0 | 0 | 93 | 0 | 0 | 3 | 0 |
+| padded | 48 | 0 | 5 | 8 | 0 | 1 | 34 | 0 |
+| fit | 80 | 3 | 6 | 0 | 0 | 4 | 3 | 0 |
+| residual7 | 50 | 7 | 4 | 3 | 0 | 2 | 30 | 0 |
+| residual14 | 34 | 17 | 31 | 0 | 0 | 5 | 9 | 0 |
+| joint7 | 53 | 7 | 4 | 3 | 0 | 4 | 25 | 0 |
+| sum7 | 45 | 11 | 3 | 1 | 0 | 6 | 30 | 0 |
+| rotate7 | 44 | 13 | 5 | 2 | 0 | 2 | 30 | 0 |
+| joint14 | 46 | 4 | 25 | 0 | 0 | 4 | 17 | 0 |
+| sum14 | 41 | 4 | 32 | 1 | 0 | 4 | 14 | 0 |
+| rotate14 | 26 | 11 | 38 | 0 | 0 | 10 | 11 | 0 |
+
+Net changes on pairs the teacher solved. Same means the reply stayed fixed across a premise change. Paired counts the net teacher answers gained on those pairs. Other counts the remaining individual teacher successes. When every reply is valid, Paired equals the change in Right minus the change in Wrong.
+
+| From | To | Teacher pairs | Right | Same | Wrong | Invalid | Paired | Other | Total |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | joint7 | 189 | -12 | 2 | 10 | 0 | -22 | 0 | -22 |
+| residual7 | joint7 | 189 | -5 | 3 | 2 | 0 | -7 | 0 | -7 |
+| residual7 | sum7 | 189 | 0 | -8 | 8 | 0 | -8 | 0 | -8 |
+| residual7 | rotate7 | 189 | 4 | -10 | 6 | 0 | -2 | 0 | -2 |
+| sum7 | joint7 | 189 | -5 | 11 | -6 | 0 | 1 | 0 | 1 |
+| rotate7 | joint7 | 189 | -9 | 13 | -4 | 0 | -5 | 0 | -5 |
+| padded | joint14 | 189 | -29 | 22 | 7 | 0 | -36 | 0 | -36 |
+| residual14 | joint14 | 189 | -5 | 19 | -14 | 0 | 9 | 0 | 9 |
+| residual14 | sum14 | 189 | -6 | 20 | -14 | 0 | 8 | 0 | 8 |
+| residual14 | rotate14 | 189 | -4 | 5 | -1 | 0 | -3 | 0 | -3 |
+| sum14 | joint14 | 189 | 1 | -1 | 0 | 0 | 1 | 0 | 1 |
+| rotate14 | joint14 | 189 | -1 | 14 | -13 | 0 | 12 | 0 | 12 |
+
+Transitions among those teacher pairs. Each row starts in the named state before the change. Columns show its state afterward.
+
+| From | To | Before | Right | Same | Wrong | Invalid |
+|---|---|---|---:|---:|---:|---:|
+| padded | joint7 | right | 27 | 20 | 3 | 0 |
+| padded | joint7 | same | 11 | 119 | 8 | 0 |
+| padded | joint7 | wrong | 0 | 1 | 0 | 0 |
+| padded | joint7 | invalid | 0 | 0 | 0 | 0 |
+| residual7 | joint7 | right | 27 | 16 | 0 | 0 |
+| residual7 | joint7 | same | 11 | 120 | 6 | 0 |
+| residual7 | joint7 | wrong | 0 | 4 | 5 | 0 |
+| residual7 | joint7 | invalid | 0 | 0 | 0 | 0 |
+| residual7 | sum7 | right | 29 | 14 | 0 | 0 |
+| residual7 | sum7 | same | 14 | 113 | 10 | 0 |
+| residual7 | sum7 | wrong | 0 | 2 | 7 | 0 |
+| residual7 | sum7 | invalid | 0 | 0 | 0 | 0 |
+| residual7 | rotate7 | right | 35 | 8 | 0 | 0 |
+| residual7 | rotate7 | same | 12 | 118 | 7 | 0 |
+| residual7 | rotate7 | wrong | 0 | 1 | 8 | 0 |
+| residual7 | rotate7 | invalid | 0 | 0 | 0 | 0 |
+| sum7 | joint7 | right | 33 | 10 | 0 | 0 |
+| sum7 | joint7 | same | 5 | 122 | 2 | 0 |
+| sum7 | joint7 | wrong | 0 | 8 | 9 | 0 |
+| sum7 | joint7 | invalid | 0 | 0 | 0 | 0 |
+| rotate7 | joint7 | right | 28 | 19 | 0 | 0 |
+| rotate7 | joint7 | same | 9 | 112 | 6 | 0 |
+| rotate7 | joint7 | wrong | 1 | 9 | 5 | 0 |
+| rotate7 | joint7 | invalid | 0 | 0 | 0 | 0 |
+| padded | joint14 | right | 4 | 46 | 0 | 0 |
+| padded | joint14 | same | 17 | 113 | 8 | 0 |
+| padded | joint14 | wrong | 0 | 1 | 0 | 0 |
+| padded | joint14 | invalid | 0 | 0 | 0 | 0 |
+| residual14 | joint14 | right | 11 | 15 | 0 | 0 |
+| residual14 | joint14 | same | 10 | 128 | 3 | 0 |
+| residual14 | joint14 | wrong | 0 | 17 | 5 | 0 |
+| residual14 | joint14 | invalid | 0 | 0 | 0 | 0 |
+| residual14 | sum14 | right | 13 | 13 | 0 | 0 |
+| residual14 | sum14 | same | 6 | 132 | 3 | 0 |
+| residual14 | sum14 | wrong | 1 | 16 | 5 | 0 |
+| residual14 | sum14 | invalid | 0 | 0 | 0 | 0 |
+| residual14 | rotate14 | right | 13 | 13 | 0 | 0 |
+| residual14 | rotate14 | same | 9 | 118 | 14 | 0 |
+| residual14 | rotate14 | wrong | 0 | 15 | 7 | 0 |
+| residual14 | rotate14 | invalid | 0 | 0 | 0 | 0 |
+| sum14 | joint14 | right | 14 | 6 | 0 | 0 |
+| sum14 | joint14 | same | 7 | 150 | 4 | 0 |
+| sum14 | joint14 | wrong | 0 | 4 | 4 | 0 |
+| sum14 | joint14 | invalid | 0 | 0 | 0 | 0 |
+| rotate14 | joint14 | right | 6 | 16 | 0 | 0 |
+| rotate14 | joint14 | same | 14 | 128 | 4 | 0 |
+| rotate14 | joint14 | wrong | 1 | 16 | 4 | 0 |
+| rotate14 | joint14 | invalid | 0 | 0 | 0 | 0 |
+
+Teacher successes by task.
+
+| Task | File | Answers | Kept | Reversals | Kept |
+|---|---|---:|---:|---:|---:|
+| inventory | padded | 96 | 49 | 48 | 2 |
+| inventory | fit | 96 | 46 | 48 | 1 |
+| inventory | residual7 | 96 | 50 | 48 | 2 |
+| inventory | residual14 | 96 | 48 | 48 | 1 |
+| inventory | joint7 | 96 | 50 | 48 | 3 |
+| inventory | sum7 | 96 | 54 | 48 | 8 |
+| inventory | rotate7 | 96 | 52 | 48 | 7 |
+| inventory | joint14 | 96 | 50 | 48 | 4 |
+| inventory | sum14 | 96 | 50 | 48 | 2 |
+| inventory | rotate14 | 96 | 48 | 48 | 2 |
+| order | padded | 96 | 49 | 48 | 1 |
+| order | fit | 96 | 47 | 48 | 2 |
+| order | residual7 | 96 | 54 | 48 | 11 |
+| order | residual14 | 96 | 52 | 48 | 21 |
+| order | joint7 | 96 | 53 | 48 | 8 |
+| order | sum7 | 96 | 50 | 48 | 7 |
+| order | rotate7 | 96 | 56 | 48 | 12 |
+| order | joint14 | 96 | 55 | 48 | 11 |
+| order | sum14 | 96 | 56 | 48 | 13 |
+| order | rotate14 | 96 | 53 | 48 | 15 |
+| parcel | padded | 96 | 78 | 48 | 30 |
+| parcel | fit | 96 | 48 | 48 | 0 |
+| parcel | residual7 | 96 | 65 | 48 | 21 |
+| parcel | residual14 | 96 | 47 | 48 | 0 |
+| parcel | joint7 | 96 | 64 | 48 | 21 |
+| parcel | sum7 | 96 | 62 | 48 | 22 |
+| parcel | rotate7 | 96 | 62 | 48 | 22 |
+| parcel | joint14 | 96 | 51 | 48 | 4 |
+| parcel | sum14 | 96 | 45 | 48 | 0 |
+| parcel | rotate14 | 96 | 41 | 48 | 0 |
+| route | padded | 93 | 65 | 45 | 17 |
+| route | fit | 93 | 50 | 45 | 3 |
+| route | residual7 | 93 | 57 | 45 | 9 |
+| route | residual14 | 93 | 49 | 45 | 4 |
+| route | joint7 | 93 | 52 | 45 | 6 |
+| route | sum7 | 93 | 52 | 45 | 6 |
+| route | rotate7 | 93 | 54 | 45 | 6 |
+| route | joint14 | 93 | 49 | 45 | 2 |
+| route | sum14 | 93 | 53 | 45 | 5 |
+| route | rotate14 | 93 | 51 | 45 | 5 |
+
+Central 95% ranges for the net change by resampling whole problem groups within each task.
+
+| From | To | Unit | Groups | Up | Tie | Down | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| padded | joint7 | answer | 32 | 8 | 9 | 15 | -22 | -35 | -10 |
+| padded | joint7 | reversal | 32 | 9 | 11 | 12 | -12 | -24 | -1 |
+| residual7 | joint7 | answer | 32 | 4 | 16 | 12 | -7 | -17 | 4 |
+| residual7 | joint7 | reversal | 32 | 5 | 16 | 11 | -5 | -15 | 6 |
+| residual7 | sum7 | answer | 32 | 6 | 12 | 14 | -8 | -18 | 3 |
+| residual7 | sum7 | reversal | 32 | 8 | 14 | 10 | 0 | -9 | 9 |
+| residual7 | rotate7 | answer | 32 | 7 | 14 | 11 | -2 | -11 | 7 |
+| residual7 | rotate7 | reversal | 32 | 7 | 18 | 7 | 4 | -5 | 13 |
+| sum7 | joint7 | answer | 32 | 9 | 15 | 8 | 1 | -7 | 10 |
+| sum7 | joint7 | reversal | 32 | 2 | 23 | 7 | -5 | -12 | 2 |
+| rotate7 | joint7 | answer | 32 | 8 | 13 | 11 | -5 | -16 | 6 |
+| rotate7 | joint7 | reversal | 32 | 7 | 13 | 12 | -9 | -20 | 1 |
+| padded | joint14 | answer | 32 | 9 | 4 | 19 | -36 | -47 | -25 |
+| padded | joint14 | reversal | 32 | 9 | 7 | 16 | -29 | -39 | -19 |
+| residual14 | joint14 | answer | 32 | 14 | 13 | 5 | 9 | 0 | 18 |
+| residual14 | joint14 | reversal | 32 | 8 | 16 | 8 | -5 | -13 | 3 |
+| residual14 | sum14 | answer | 32 | 8 | 18 | 6 | 8 | -2 | 19 |
+| residual14 | sum14 | reversal | 32 | 3 | 23 | 6 | -6 | -14 | 2 |
+| residual14 | rotate14 | answer | 32 | 7 | 15 | 10 | -3 | -14 | 8 |
+| residual14 | rotate14 | reversal | 32 | 2 | 25 | 5 | -4 | -10 | 3 |
+| sum14 | joint14 | answer | 32 | 10 | 14 | 8 | 1 | -8 | 10 |
+| sum14 | joint14 | reversal | 32 | 7 | 20 | 5 | 1 | -6 | 7 |
+| rotate14 | joint14 | answer | 32 | 14 | 11 | 7 | 12 | 2 | 22 |
+| rotate14 | joint14 | reversal | 32 | 8 | 17 | 7 | -1 | -10 | 8 |
+
+Generation costs excluding loading and reported buffers.
+
+| File | Tokens | Unfinished | MiB | Seconds |
+|---|---:|---:|---:|---:|
+| padded | 768 | 0 | 3265.31 | 5.79 |
+| fit | 768 | 0 | 2979.56 | 5.09 |
+| residual7 | 768 | 0 | 3122.43 | 5.55 |
+| residual14 | 768 | 0 | 2979.56 | 5.10 |
+| joint7 | 768 | 0 | 3122.43 | 5.50 |
+| sum7 | 768 | 0 | 3122.43 | 5.51 |
+| rotate7 | 768 | 0 | 3122.43 | 5.50 |
+| joint14 | 768 | 0 | 2979.56 | 5.07 |
+| sum14 | 768 | 0 | 2979.56 | 5.05 |
+| rotate14 | 768 | 0 | 2979.56 | 5.03 |
+
+**Initial answers after reloading.** Direct allows 24 tokens. Right and Wrong count pairs with both choices right or both wrong. Both requires both instructions and Complete all twelve replies. Kept and Pairs count the teacher’s successes retained.
+
+| File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 384 | 384 | 213 | 42 | 21 | 11 | 0 | 213 | 42 |
+| fit | 384 | 384 | 195 | 11 | 8 | 2 | 0 | 195 | 11 |
+| residual7 | 384 | 384 | 203 | 37 | 26 | 0 | 0 | 203 | 37 |
+| residual14 | 384 | 384 | 190 | 16 | 18 | 0 | 0 | 190 | 16 |
+| joint7 | 384 | 384 | 203 | 35 | 24 | 3 | 0 | 203 | 35 |
+| sum7 | 384 | 384 | 205 | 37 | 24 | 1 | 0 | 205 | 37 |
+| rotate7 | 384 | 384 | 207 | 43 | 28 | 1 | 0 | 207 | 43 |
+| joint14 | 384 | 384 | 194 | 24 | 22 | 0 | 0 | 194 | 24 |
+| sum14 | 384 | 384 | 189 | 21 | 24 | 0 | 0 | 189 | 21 |
+| rotate14 | 384 | 384 | 194 | 15 | 13 | 0 | 0 | 194 | 15 |
+
+Changes on the same teacher successes.
+
+| From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| padded | joint7 | answer | 384 | 213 | 203 | 169 | 34 | 44 | 137 |
+| padded | joint7 | reversal | 192 | 42 | 35 | 24 | 11 | 18 | 139 |
+| residual7 | joint7 | answer | 384 | 203 | 203 | 163 | 40 | 40 | 141 |
+| residual7 | joint7 | reversal | 192 | 37 | 35 | 19 | 16 | 18 | 139 |
+| residual7 | sum7 | answer | 384 | 203 | 205 | 167 | 38 | 36 | 143 |
+| residual7 | sum7 | reversal | 192 | 37 | 37 | 20 | 17 | 17 | 138 |
+| residual7 | rotate7 | answer | 384 | 203 | 207 | 183 | 24 | 20 | 157 |
+| residual7 | rotate7 | reversal | 192 | 37 | 43 | 33 | 10 | 4 | 145 |
+| sum7 | joint7 | answer | 384 | 205 | 203 | 198 | 5 | 7 | 174 |
+| sum7 | joint7 | reversal | 192 | 37 | 35 | 33 | 2 | 4 | 153 |
+| rotate7 | joint7 | answer | 384 | 207 | 203 | 162 | 41 | 45 | 136 |
+| rotate7 | joint7 | reversal | 192 | 43 | 35 | 25 | 10 | 18 | 139 |
+| padded | joint14 | answer | 384 | 213 | 194 | 112 | 82 | 101 | 89 |
+| padded | joint14 | reversal | 192 | 42 | 24 | 5 | 19 | 37 | 131 |
+| residual14 | joint14 | answer | 384 | 190 | 194 | 172 | 22 | 18 | 172 |
+| residual14 | joint14 | reversal | 192 | 16 | 24 | 12 | 12 | 4 | 164 |
+| residual14 | sum14 | answer | 384 | 190 | 189 | 169 | 20 | 21 | 174 |
+| residual14 | sum14 | reversal | 192 | 16 | 21 | 13 | 8 | 3 | 168 |
+| residual14 | rotate14 | answer | 384 | 190 | 194 | 160 | 34 | 30 | 160 |
+| residual14 | rotate14 | reversal | 192 | 16 | 15 | 7 | 8 | 9 | 168 |
+| sum14 | joint14 | answer | 384 | 189 | 194 | 182 | 12 | 7 | 183 |
+| sum14 | joint14 | reversal | 192 | 21 | 24 | 17 | 7 | 4 | 164 |
+| rotate14 | joint14 | answer | 384 | 194 | 194 | 167 | 27 | 27 | 163 |
+| rotate14 | joint14 | reversal | 192 | 15 | 24 | 12 | 12 | 3 | 165 |
+
+Generation costs excluding loading and reported buffers.
+
+| File | Tokens | Unfinished | MiB | Seconds |
+|---|---:|---:|---:|---:|
+| padded | 768 | 0 | 3265.31 | 5.72 |
+| fit | 768 | 0 | 2979.56 | 4.88 |
+| residual7 | 768 | 0 | 3122.43 | 5.31 |
+| residual14 | 768 | 0 | 2979.56 | 4.83 |
+| joint7 | 768 | 0 | 3122.43 | 5.29 |
+| sum7 | 768 | 0 | 3122.43 | 5.29 |
+| rotate7 | 768 | 0 | 3122.43 | 5.25 |
+| joint14 | 768 | 0 | 2979.56 | 4.93 |
+| sum14 | 768 | 0 | 2979.56 | 4.89 |
+| rotate14 | 768 | 0 | 2979.56 | 4.83 |
+
+**Repeat answers after reloading.** Direct allows 24 tokens. Right and Wrong count pairs with both choices right or both wrong. Both requires both instructions and Complete all twelve replies. Kept and Pairs count the teacher’s successes retained.
+
+| File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 384 | 384 | 257 | 65 | 0 | 10 | 0 | 257 | 65 |
+| fit | 384 | 384 | 191 | 1 | 2 | 0 | 0 | 191 | 1 |
+| residual7 | 384 | 384 | 219 | 45 | 18 | 7 | 0 | 219 | 45 |
+| residual14 | 384 | 380 | 179 | 2 | 13 | 0 | 0 | 179 | 2 |
+| joint7 | 384 | 384 | 212 | 46 | 26 | 3 | 0 | 212 | 46 |
+| sum7 | 384 | 384 | 198 | 37 | 31 | 1 | 0 | 198 | 37 |
+| rotate7 | 384 | 384 | 236 | 52 | 8 | 7 | 0 | 236 | 52 |
+| joint14 | 384 | 384 | 197 | 13 | 8 | 0 | 0 | 197 | 13 |
+| sum14 | 384 | 384 | 181 | 3 | 14 | 0 | 0 | 181 | 3 |
+| rotate14 | 384 | 384 | 194 | 7 | 5 | 0 | 0 | 194 | 7 |
+
+Changes on the same teacher successes.
+
+| From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| padded | joint7 | answer | 384 | 257 | 212 | 190 | 22 | 67 | 105 |
+| padded | joint7 | reversal | 192 | 65 | 46 | 35 | 11 | 30 | 116 |
+| residual7 | joint7 | answer | 384 | 219 | 212 | 195 | 17 | 24 | 148 |
+| residual7 | joint7 | reversal | 192 | 45 | 46 | 32 | 14 | 13 | 133 |
+| residual7 | sum7 | answer | 384 | 219 | 198 | 185 | 13 | 34 | 152 |
+| residual7 | sum7 | reversal | 192 | 45 | 37 | 27 | 10 | 18 | 137 |
+| residual7 | rotate7 | answer | 384 | 219 | 236 | 208 | 28 | 11 | 137 |
+| residual7 | rotate7 | reversal | 192 | 45 | 52 | 38 | 14 | 7 | 133 |
+| sum7 | joint7 | answer | 384 | 198 | 212 | 197 | 15 | 1 | 171 |
+| sum7 | joint7 | reversal | 192 | 37 | 46 | 37 | 9 | 0 | 146 |
+| rotate7 | joint7 | answer | 384 | 236 | 212 | 195 | 17 | 41 | 131 |
+| rotate7 | joint7 | reversal | 192 | 52 | 46 | 33 | 13 | 19 | 127 |
+| padded | joint14 | answer | 384 | 257 | 197 | 149 | 48 | 108 | 79 |
+| padded | joint14 | reversal | 192 | 65 | 13 | 5 | 8 | 60 | 119 |
+| residual14 | joint14 | answer | 384 | 179 | 197 | 160 | 37 | 19 | 168 |
+| residual14 | joint14 | reversal | 192 | 2 | 13 | 0 | 13 | 2 | 177 |
+| residual14 | sum14 | answer | 384 | 179 | 181 | 164 | 17 | 15 | 188 |
+| residual14 | sum14 | reversal | 192 | 2 | 3 | 0 | 3 | 2 | 187 |
+| residual14 | rotate14 | answer | 384 | 179 | 194 | 154 | 40 | 25 | 165 |
+| residual14 | rotate14 | reversal | 192 | 2 | 7 | 0 | 7 | 2 | 183 |
+| sum14 | joint14 | answer | 384 | 181 | 197 | 170 | 27 | 11 | 176 |
+| sum14 | joint14 | reversal | 192 | 3 | 13 | 1 | 12 | 2 | 177 |
+| rotate14 | joint14 | answer | 384 | 194 | 197 | 147 | 50 | 47 | 140 |
+| rotate14 | joint14 | reversal | 192 | 7 | 13 | 0 | 13 | 7 | 172 |
+
+Generation costs excluding loading and reported buffers.
+
+| File | Tokens | Unfinished | MiB | Seconds |
+|---|---:|---:|---:|---:|
+| padded | 768 | 0 | 3265.31 | 5.68 |
+| fit | 768 | 0 | 2979.56 | 4.76 |
+| residual7 | 768 | 0 | 3122.43 | 5.17 |
+| residual14 | 768 | 0 | 2979.56 | 4.84 |
+| joint7 | 768 | 0 | 3122.43 | 5.22 |
+| sum7 | 768 | 0 | 3122.43 | 5.17 |
+| rotate7 | 768 | 0 | 3122.43 | 5.19 |
+| joint14 | 768 | 0 | 2979.56 | 4.75 |
+| sum14 | 768 | 0 | 2979.56 | 4.82 |
+| rotate14 | 768 | 0 | 2979.56 | 4.81 |
+
+Independent research with simulated sources. Right request requires the correct source and key. Read counts correct decisions with citations when evidence was supplied.
+
+| File | Wrong source | Wrong key | Early | Bad format | Right request | Search | Invalid | Timeout | Extra | Answered | Read |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 35 | 0 | 14 | 0 | 139 | 88 | 1 | 0 | 0 | 47 | 41 |
+| fit | 0 | 0 | 75 | 113 | 0 | 0 | 31 | 0 | 0 | 17 | 6 |
+| residual7 | 34 | 17 | 22 | 32 | 83 | 18 | 2 | 0 | 8 | 38 | 20 |
+| residual14 | 4 | 1 | 145 | 38 | 0 | 0 | 8 | 3 | 0 | 37 | 9 |
+| joint7 | 62 | 22 | 6 | 0 | 98 | 30 | 0 | 0 | 17 | 31 | 18 |
+| sum7 | 50 | 19 | 4 | 1 | 114 | 30 | 0 | 0 | 17 | 31 | 18 |
+| rotate7 | 47 | 10 | 80 | 19 | 32 | 9 | 2 | 0 | 5 | 41 | 23 |
+| joint14 | 74 | 14 | 79 | 9 | 12 | 0 | 2 | 2 | 18 | 26 | 3 |
+| sum14 | 69 | 13 | 78 | 15 | 13 | 0 | 1 | 3 | 15 | 29 | 3 |
+| rotate14 | 0 | 0 | 94 | 94 | 0 | 0 | 20 | 2 | 0 | 26 | 8 |
+
+Changes on the teacher’s searches and readings.
+
+| From | To | Task | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| padded | joint7 | search | 188 | 88 | 30 | 18 | 12 | 70 | 88 |
+| padded | joint7 | reading | 48 | 41 | 18 | 18 | 0 | 23 | 7 |
+| residual7 | joint7 | search | 188 | 18 | 30 | 13 | 17 | 5 | 153 |
+| residual7 | joint7 | reading | 48 | 20 | 18 | 16 | 2 | 4 | 26 |
+| residual7 | sum7 | search | 188 | 18 | 30 | 14 | 16 | 4 | 154 |
+| residual7 | sum7 | reading | 48 | 20 | 18 | 17 | 1 | 3 | 27 |
+| residual7 | rotate7 | search | 188 | 18 | 9 | 6 | 3 | 12 | 167 |
+| residual7 | rotate7 | reading | 48 | 20 | 23 | 20 | 3 | 0 | 25 |
+| sum7 | joint7 | search | 188 | 30 | 30 | 21 | 9 | 9 | 149 |
+| sum7 | joint7 | reading | 48 | 18 | 18 | 17 | 1 | 1 | 29 |
+| rotate7 | joint7 | search | 188 | 9 | 30 | 4 | 26 | 5 | 153 |
+| rotate7 | joint7 | reading | 48 | 23 | 18 | 16 | 2 | 7 | 23 |
+| padded | joint14 | search | 188 | 88 | 0 | 0 | 0 | 88 | 100 |
+| padded | joint14 | reading | 48 | 41 | 3 | 2 | 1 | 39 | 6 |
+| residual14 | joint14 | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| residual14 | joint14 | reading | 48 | 9 | 3 | 2 | 1 | 7 | 38 |
+| residual14 | sum14 | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| residual14 | sum14 | reading | 48 | 9 | 3 | 2 | 1 | 7 | 38 |
+| residual14 | rotate14 | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| residual14 | rotate14 | reading | 48 | 9 | 8 | 5 | 3 | 4 | 36 |
+| sum14 | joint14 | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| sum14 | joint14 | reading | 48 | 3 | 3 | 3 | 0 | 0 | 45 |
+| rotate14 | joint14 | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| rotate14 | joint14 | reading | 48 | 8 | 3 | 3 | 0 | 5 | 40 |
+
+Reported buffers and total generation time across both tasks.
+
+| File | MiB | Seconds |
+|---|---:|---:|
+| padded | 3265.31 | 19.91 |
+| fit | 2979.56 | 10.15 |
+| residual7 | 3122.43 | 15.97 |
+| residual14 | 2979.56 | 9.15 |
+| joint7 | 3122.43 | 17.45 |
+| sum7 | 3122.43 | 17.88 |
+| rotate7 | 3122.43 | 11.84 |
+| joint14 | 2979.56 | 15.93 |
+| sum14 | 2979.56 | 14.57 |
+| rotate14 | 2979.56 | 9.64 |
+
+joint7 failed the prespecified comparison against residual7. These panels are exploratory.
+
+joint14 failed the prespecified comparison against residual14. These panels are exploratory.
+
+**Can the two scores still distinguish a simultaneous change of premise and instruction?**
+
+Each set crosses two premises with two instructions at one answer code. The training panel has three codes per problem. The two transfer panels have already informed this diagnostic. Each capture used 1,440 histories including 384 evidence histories excluded from these tables. Thirty repeats per capture and a full reload of the padded file had to match exactly.
+
+Use only the two offered symbols and express their score difference in the direction of yes. Split the four differences into their average, the two separate effects and their interaction. Positive counts sets with the correct sign of the interaction. Exact requires all four signs to be right, with ties counted as misses. Center removes the average. Each following column replaces just the named component with its value from the 2.98B padded student. All restores all four. Each manipulation uses related questions and earns no credit for independent generation.
+
+| Panel | File | Sets | Positive | Exact | Center | Mean | Premise | Instruction | Product | All |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| train | padded | 72 | 33 | 3 | 5 | 3 | 3 | 3 | 3 | 3 |
+| train | residual7 | 72 | 31 | 0 | 1 | 1 | 0 | 0 | 8 | 3 |
+| train | joint7 | 72 | 28 | 2 | 3 | 2 | 0 | 0 | 8 | 3 |
+| train | residual14 | 72 | 39 | 0 | 0 | 0 | 0 | 0 | 3 | 3 |
+| train | joint14 | 72 | 38 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| transfer | padded | 96 | 94 | 8 | 16 | 8 | 8 | 8 | 8 | 8 |
+| transfer | residual7 | 96 | 92 | 0 | 10 | 1 | 0 | 0 | 16 | 8 |
+| transfer | joint7 | 96 | 91 | 3 | 6 | 1 | 1 | 0 | 18 | 8 |
+| transfer | residual14 | 96 | 79 | 0 | 0 | 0 | 0 | 0 | 6 | 8 |
+| transfer | joint14 | 96 | 79 | 0 | 0 | 0 | 1 | 1 | 1 | 8 |
+| second | padded | 96 | 96 | 8 | 18 | 8 | 8 | 8 | 8 | 8 |
+| second | residual7 | 96 | 93 | 3 | 7 | 2 | 0 | 2 | 18 | 8 |
+| second | joint7 | 96 | 93 | 3 | 8 | 0 | 0 | 0 | 14 | 8 |
+| second | residual14 | 96 | 67 | 0 | 0 | 0 | 0 | 0 | 10 | 8 |
+| second | joint14 | 96 | 74 | 0 | 0 | 0 | 1 | 0 | 1 | 8 |
+
+After the feed-forward branch at layer 22, the last layer with a width change. Error is squared distance divided by the reference squared norm. Cosine measures alignment and Scale is the ratio of norms. Each comparison pools all sets and channels for one component of the last prompt position. A shared final three layers still have access to different histories.
+
+| Panel | File | Component | Error | Cosine | Scale |
+|---|---|---|---:|---:|---:|
+| train | residual7 | mean | 0.151557 | 0.922405 | 0.971273 |
+| train | residual7 | premise | 1.173943 | 0.568787 | 1.274096 |
+| train | residual7 | instruction | 0.993315 | 0.569604 | 1.133310 |
+| train | residual7 | product | 0.653806 | 0.588460 | 0.598022 |
+| train | joint7 | mean | 0.149578 | 0.922652 | 0.952059 |
+| train | joint7 | premise | 0.953739 | 0.607317 | 1.175271 |
+| train | joint7 | instruction | 0.753226 | 0.604399 | 0.948672 |
+| train | joint7 | product | 0.616204 | 0.620032 | 0.594677 |
+| train | residual14 | mean | 0.327296 | 0.824371 | 0.907331 |
+| train | residual14 | premise | 1.698616 | 0.244828 | 1.115780 |
+| train | residual14 | instruction | 1.223245 | 0.359878 | 0.953811 |
+| train | residual14 | product | 1.221466 | -0.165550 | 0.333322 |
+| train | joint14 | mean | 0.382665 | 0.788943 | 0.860324 |
+| train | joint14 | premise | 1.834821 | 0.262061 | 1.212586 |
+| train | joint14 | instruction | 1.356039 | 0.330532 | 1.012655 |
+| train | joint14 | product | 1.128408 | -0.052549 | 0.309624 |
+| transfer | residual7 | mean | 0.163312 | 0.918001 | 0.995710 |
+| transfer | residual7 | premise | 1.059508 | 0.447402 | 0.956986 |
+| transfer | residual7 | instruction | 0.985861 | 0.368369 | 0.717019 |
+| transfer | residual7 | product | 0.839868 | 0.451779 | 0.661475 |
+| transfer | joint7 | mean | 0.160168 | 0.918155 | 0.974507 |
+| transfer | joint7 | premise | 1.067031 | 0.440658 | 0.951745 |
+| transfer | joint7 | instruction | 0.953526 | 0.404556 | 0.746888 |
+| transfer | joint7 | product | 0.912889 | 0.387830 | 0.639428 |
+| transfer | residual14 | mean | 0.334879 | 0.819077 | 0.895013 |
+| transfer | residual14 | premise | 1.427194 | 0.155937 | 0.827883 |
+| transfer | residual14 | instruction | 1.140821 | 0.339710 | 0.845896 |
+| transfer | residual14 | product | 0.979768 | 0.191887 | 0.320684 |
+| transfer | joint14 | mean | 0.374754 | 0.793860 | 0.864345 |
+| transfer | joint14 | premise | 1.267147 | 0.182720 | 0.730930 |
+| transfer | joint14 | instruction | 1.139642 | 0.369595 | 0.895184 |
+| transfer | joint14 | product | 0.962766 | 0.246006 | 0.398601 |
+| second | residual7 | mean | 0.160744 | 0.919172 | 0.994144 |
+| second | residual7 | premise | 0.894991 | 0.516866 | 0.919535 |
+| second | residual7 | instruction | 0.977539 | 0.416062 | 0.804194 |
+| second | residual7 | product | 0.694979 | 0.564137 | 0.679160 |
+| second | joint7 | mean | 0.157656 | 0.919324 | 0.972363 |
+| second | joint7 | premise | 0.887511 | 0.529944 | 0.940251 |
+| second | joint7 | instruction | 0.919397 | 0.468393 | 0.840937 |
+| second | joint7 | product | 0.742350 | 0.526286 | 0.665306 |
+| second | residual14 | mean | 0.335930 | 0.818318 | 0.892974 |
+| second | residual14 | premise | 1.464796 | 0.149046 | 0.846907 |
+| second | residual14 | instruction | 1.202063 | 0.357796 | 0.932323 |
+| second | residual14 | product | 1.062403 | 0.074742 | 0.335491 |
+| second | joint14 | mean | 0.374796 | 0.793857 | 0.864601 |
+| second | joint14 | premise | 1.269391 | 0.169143 | 0.715037 |
+| second | joint14 | instruction | 1.205588 | 0.387900 | 0.984602 |
+| second | joint14 | product | 1.030344 | 0.164288 | 0.403734 |
+
+Every recorded position in depth order. Each triplet gives the same three measurements for the indicated component. These summaries describe changes in the residual stream. Causal effects require interventions.
+
+| Panel | File | Site | Mean error | Mean cosine | Mean scale | Premise error | Premise cosine | Premise scale | Instruction error | Instruction cosine | Instruction scale | Product error | Product cosine | Product scale |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| train | residual7 | 0 attention | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 |
+| train | residual7 | 0 feed-forward | 0.005558 | 0.997448 | 0.976000 | 0.115785 | 0.940336 | 0.936379 | 0.087631 | 0.955233 | 0.945185 | 0.124825 | 0.935510 | 0.933748 |
+| train | residual7 | 1 attention | 0.010061 | 0.995732 | 0.956441 | 0.733838 | 0.620022 | 0.963918 | 0.401322 | 0.786114 | 0.925024 | 1.206260 | 0.345923 | 0.916819 |
+| train | residual7 | 1 feed-forward | 0.017476 | 0.992792 | 0.937014 | 1.016202 | 0.465428 | 0.947947 | 0.560893 | 0.698250 | 0.918357 | 1.418564 | 0.221576 | 0.905433 |
+| train | residual7 | 2 attention | 0.022854 | 0.990228 | 0.931864 | 1.070443 | 0.434171 | 0.943041 | 0.620098 | 0.657916 | 0.888028 | 1.538032 | 0.164917 | 0.916735 |
+| train | residual7 | 2 feed-forward | 0.035872 | 0.982330 | 0.953264 | 1.281932 | 0.321361 | 0.942010 | 0.830808 | 0.539166 | 0.887745 | 1.640523 | 0.106353 | 0.913715 |
+| train | residual7 | 3 attention | 0.035755 | 0.982122 | 0.964292 | 1.144898 | 0.411949 | 0.972842 | 0.708281 | 0.617405 | 0.916520 | 1.690831 | 0.097796 | 0.934692 |
+| train | residual7 | 3 feed-forward | 0.057802 | 0.970781 | 0.956050 | 1.271505 | 0.335790 | 0.955677 | 0.816963 | 0.554197 | 0.906471 | 1.711089 | 0.072439 | 0.918806 |
+| train | residual7 | 4 attention | 0.052091 | 0.973620 | 0.978717 | 1.205574 | 0.387461 | 0.983867 | 0.797728 | 0.572781 | 0.927472 | 1.752493 | 0.069089 | 0.939300 |
+| train | residual7 | 4 feed-forward | 0.082340 | 0.958147 | 0.977812 | 1.353769 | 0.306182 | 0.975149 | 0.949908 | 0.503498 | 0.954516 | 1.770336 | 0.054511 | 0.933890 |
+| train | residual7 | 5 attention | 0.075812 | 0.961425 | 0.973625 | 1.310513 | 0.334206 | 0.983980 | 0.923981 | 0.523311 | 0.968098 | 1.809827 | 0.051353 | 0.952721 |
+| train | residual7 | 5 feed-forward | 0.101389 | 0.948431 | 0.978609 | 1.420424 | 0.274168 | 0.978150 | 1.031361 | 0.465301 | 0.963163 | 1.830782 | 0.038707 | 0.951001 |
+| train | residual7 | 6 attention | 0.095598 | 0.951425 | 0.979837 | 1.350073 | 0.319722 | 0.992251 | 0.951530 | 0.517816 | 0.986499 | 1.840199 | 0.036129 | 0.953464 |
+| train | residual7 | 6 feed-forward | 0.113598 | 0.942484 | 0.985766 | 1.452329 | 0.261164 | 0.982645 | 1.119896 | 0.442811 | 1.004930 | 1.862341 | 0.032369 | 0.961556 |
+| train | residual7 | 7 attention | 0.103492 | 0.947391 | 0.979661 | 0.907091 | 0.487917 | 0.868907 | 0.581567 | 0.668437 | 0.836885 | 1.788444 | 0.060332 | 0.950323 |
+| train | residual7 | 7 feed-forward | 0.126782 | 0.935230 | 0.973142 | 1.029654 | 0.424714 | 0.883011 | 0.714690 | 0.600789 | 0.875814 | 1.829682 | 0.046012 | 0.958042 |
+| train | residual7 | 8 attention | 0.128738 | 0.933847 | 0.962288 | 0.929815 | 0.474910 | 0.869061 | 0.608988 | 0.645996 | 0.808162 | 1.779484 | 0.059101 | 0.943960 |
+| train | residual7 | 8 feed-forward | 0.148298 | 0.924453 | 0.978412 | 1.073463 | 0.410305 | 0.902050 | 0.689341 | 0.603233 | 0.833952 | 1.839022 | 0.048610 | 0.965880 |
+| train | residual7 | 9 attention | 0.128543 | 0.933718 | 0.953000 | 1.016155 | 0.460493 | 0.938205 | 0.708076 | 0.604866 | 0.876782 | 1.858198 | 0.044867 | 0.972343 |
+| train | residual7 | 9 feed-forward | 0.141801 | 0.927190 | 0.965690 | 1.164653 | 0.396234 | 0.963380 | 0.804560 | 0.558339 | 0.899369 | 1.897795 | 0.032114 | 0.980179 |
+| train | residual7 | 10 attention | 0.137340 | 0.929699 | 0.970693 | 1.081008 | 0.538402 | 1.147406 | 0.770098 | 0.677589 | 1.156364 | 1.748987 | 0.122663 | 0.996753 |
+| train | residual7 | 10 feed-forward | 0.171214 | 0.913799 | 0.992808 | 1.218003 | 0.502495 | 1.188428 | 0.922002 | 0.635163 | 1.205632 | 1.851115 | 0.101230 | 1.029326 |
+| train | residual7 | 11 attention | 0.170872 | 0.912976 | 0.979279 | 0.891814 | 0.634591 | 1.177289 | 0.947379 | 0.625316 | 1.207037 | 1.664832 | 0.184726 | 1.020762 |
+| train | residual7 | 11 feed-forward | 0.196573 | 0.899098 | 0.969446 | 0.968168 | 0.607108 | 1.187407 | 1.075266 | 0.584527 | 1.230234 | 1.706779 | 0.168512 | 1.025935 |
+| train | residual7 | 12 attention | 0.188213 | 0.903298 | 0.967796 | 1.119598 | 0.610275 | 1.311726 | 1.041941 | 0.613021 | 1.259345 | 1.609011 | 0.253264 | 1.073724 |
+| train | residual7 | 12 feed-forward | 0.203623 | 0.893499 | 0.937802 | 1.193608 | 0.580979 | 1.309776 | 1.133489 | 0.564066 | 1.236121 | 1.672394 | 0.212290 | 1.059321 |
+| train | residual7 | 13 attention | 0.206825 | 0.891361 | 0.928085 | 1.419668 | 0.539804 | 1.383046 | 1.056321 | 0.573551 | 1.194262 | 1.667286 | 0.234746 | 1.084682 |
+| train | residual7 | 13 feed-forward | 0.216295 | 0.885381 | 0.899325 | 1.493096 | 0.502307 | 1.365678 | 1.106496 | 0.539246 | 1.169549 | 1.690034 | 0.206586 | 1.062572 |
+| train | residual7 | 14 attention | 0.219864 | 0.884599 | 0.933371 | 1.152873 | 0.576746 | 1.273531 | 0.713281 | 0.753477 | 1.283581 | 1.339658 | 0.361568 | 1.047418 |
+| train | residual7 | 14 feed-forward | 0.218600 | 0.885210 | 0.932080 | 1.187706 | 0.549221 | 1.248755 | 0.874323 | 0.700994 | 1.305738 | 1.419251 | 0.322773 | 1.046260 |
+| train | residual7 | 15 attention | 0.208086 | 0.894010 | 0.979680 | 0.934594 | 0.611747 | 1.167471 | 0.807933 | 0.684876 | 1.211173 | 0.771604 | 0.514385 | 0.704636 |
+| train | residual7 | 15 feed-forward | 0.213575 | 0.891165 | 0.979204 | 0.934504 | 0.596407 | 1.135113 | 0.721972 | 0.718790 | 1.207287 | 0.827279 | 0.478218 | 0.714801 |
+| train | residual7 | 16 attention | 0.226153 | 0.886241 | 0.993834 | 0.916448 | 0.582537 | 1.088301 | 0.668870 | 0.692640 | 1.078154 | 0.727257 | 0.528524 | 0.609730 |
+| train | residual7 | 16 feed-forward | 0.233334 | 0.885370 | 1.016575 | 0.939626 | 0.574891 | 1.094628 | 0.752488 | 0.677491 | 1.137363 | 0.712046 | 0.540624 | 0.606357 |
+| train | residual7 | 17 attention | 0.245875 | 0.880231 | 1.024041 | 0.844257 | 0.594897 | 1.040048 | 0.709209 | 0.684670 | 1.106551 | 0.748528 | 0.513074 | 0.621578 |
+| train | residual7 | 17 feed-forward | 0.245011 | 0.882816 | 1.038942 | 0.858170 | 0.591246 | 1.047035 | 0.750523 | 0.669599 | 1.115565 | 0.775468 | 0.493828 | 0.632876 |
+| train | residual7 | 18 attention | 0.240262 | 0.882476 | 1.020409 | 0.894198 | 0.586635 | 1.074835 | 0.749008 | 0.670303 | 1.115628 | 0.766627 | 0.500773 | 0.632685 |
+| train | residual7 | 18 feed-forward | 0.257455 | 0.876567 | 1.037270 | 0.968580 | 0.566156 | 1.103847 | 0.825920 | 0.636312 | 1.116741 | 0.757444 | 0.511599 | 0.650080 |
+| train | residual7 | 19 attention | 0.235087 | 0.883640 | 1.009758 | 1.006641 | 0.574919 | 1.155585 | 0.839874 | 0.634542 | 1.127002 | 0.722808 | 0.541923 | 0.670328 |
+| train | residual7 | 19 feed-forward | 0.234377 | 0.885814 | 1.023817 | 1.079718 | 0.564422 | 1.195524 | 0.901995 | 0.600279 | 1.112461 | 0.698468 | 0.562939 | 0.686909 |
+| train | residual7 | 20 attention | 0.222061 | 0.889493 | 1.004644 | 1.086378 | 0.565609 | 1.203018 | 0.856002 | 0.617491 | 1.104621 | 0.696304 | 0.562568 | 0.675646 |
+| train | residual7 | 20 feed-forward | 0.212345 | 0.894437 | 1.005622 | 1.172573 | 0.567622 | 1.271020 | 0.948030 | 0.598049 | 1.150944 | 0.633101 | 0.607072 | 0.647529 |
+| train | residual7 | 21 attention | 0.188158 | 0.905241 | 0.992532 | 1.064436 | 0.596916 | 1.245564 | 0.978727 | 0.578429 | 1.138167 | 0.613491 | 0.621833 | 0.608933 |
+| train | residual7 | 21 feed-forward | 0.165951 | 0.915620 | 0.981269 | 1.111528 | 0.580146 | 1.249547 | 0.950512 | 0.583145 | 1.122190 | 0.650508 | 0.591326 | 0.604512 |
+| train | residual7 | 22 attention | 0.177122 | 0.910872 | 0.993396 | 1.103988 | 0.590082 | 1.262529 | 0.942621 | 0.591022 | 1.131325 | 0.636888 | 0.602588 | 0.602041 |
+| train | residual7 | 22 feed-forward | 0.151557 | 0.922405 | 0.971273 | 1.173943 | 0.568787 | 1.274096 | 0.993315 | 0.569604 | 1.133310 | 0.653806 | 0.588460 | 0.598022 |
+| train | residual7 | 23 attention | 0.150222 | 0.923792 | 0.983910 | 1.187255 | 0.583453 | 1.309863 | 1.006753 | 0.575978 | 1.157790 | 0.627502 | 0.610361 | 0.603844 |
+| train | residual7 | 23 feed-forward | 0.126467 | 0.936835 | 1.001082 | 1.228684 | 0.621166 | 1.405086 | 1.025051 | 0.596046 | 1.212748 | 0.570469 | 0.656920 | 0.612052 |
+| train | residual7 | 24 attention | 0.117714 | 0.939959 | 0.975120 | 1.256611 | 0.619808 | 1.420290 | 1.043946 | 0.596305 | 1.228385 | 0.571395 | 0.656027 | 0.614001 |
+| train | residual7 | 24 feed-forward | 0.100560 | 0.948920 | 0.980710 | 1.262747 | 0.621978 | 1.427958 | 1.056505 | 0.595928 | 1.237515 | 0.574996 | 0.652762 | 0.619686 |
+| train | residual7 | 25 attention | 0.082058 | 0.958152 | 0.968800 | 1.308080 | 0.621002 | 1.453902 | 1.069878 | 0.601292 | 1.258126 | 0.575168 | 0.652252 | 0.627727 |
+| train | residual7 | 25 feed-forward | 0.101766 | 0.948276 | 0.979808 | 1.396994 | 0.590130 | 1.453407 | 1.195540 | 0.565747 | 1.283807 | 0.619155 | 0.618737 | 0.663354 |
+| train | residual7 | final norm | 0.129837 | 0.936281 | 1.016648 | 1.395221 | 0.607921 | 1.482442 | 1.157733 | 0.595843 | 1.311916 | 0.591873 | 0.638963 | 0.651098 |
+| train | joint7 | 0 attention | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 |
+| train | joint7 | 0 feed-forward | 0.003710 | 0.998273 | 0.982157 | 0.077521 | 0.960461 | 0.958095 | 0.054229 | 0.972526 | 0.966609 | 0.084091 | 0.957032 | 0.956327 |
+| train | joint7 | 1 attention | 0.006541 | 0.997222 | 0.965710 | 0.737690 | 0.620502 | 0.970807 | 0.377418 | 0.801534 | 0.942514 | 1.250404 | 0.345103 | 0.952967 |
+| train | joint7 | 1 feed-forward | 0.015151 | 0.993702 | 0.942761 | 1.011796 | 0.466712 | 0.945894 | 0.551498 | 0.704267 | 0.922187 | 1.437527 | 0.227384 | 0.926833 |
+| train | joint7 | 2 attention | 0.020566 | 0.991310 | 0.934204 | 1.047441 | 0.447565 | 0.945315 | 0.583658 | 0.678157 | 0.886853 | 1.536324 | 0.158495 | 0.907791 |
+| train | joint7 | 2 feed-forward | 0.035960 | 0.982376 | 0.950402 | 1.258607 | 0.331853 | 0.939087 | 0.773030 | 0.567059 | 0.874609 | 1.635844 | 0.098788 | 0.902282 |
+| train | joint7 | 3 attention | 0.035061 | 0.982558 | 0.960631 | 1.127048 | 0.416387 | 0.964499 | 0.677178 | 0.630020 | 0.902239 | 1.682253 | 0.089824 | 0.920680 |
+| train | joint7 | 3 feed-forward | 0.056545 | 0.971424 | 0.956935 | 1.251918 | 0.339382 | 0.945268 | 0.780989 | 0.567751 | 0.889200 | 1.700948 | 0.067628 | 0.907581 |
+| train | joint7 | 4 attention | 0.051741 | 0.973805 | 0.979865 | 1.204148 | 0.381173 | 0.972309 | 0.772437 | 0.584978 | 0.923559 | 1.755903 | 0.058078 | 0.929442 |
+| train | joint7 | 4 feed-forward | 0.076051 | 0.961423 | 0.981045 | 1.351975 | 0.304417 | 0.971234 | 0.925936 | 0.517199 | 0.957007 | 1.808931 | 0.040197 | 0.940500 |
+| train | joint7 | 5 attention | 0.069632 | 0.964693 | 0.980991 | 1.328570 | 0.326334 | 0.985928 | 0.925203 | 0.533678 | 0.991952 | 1.831702 | 0.041419 | 0.954335 |
+| train | joint7 | 5 feed-forward | 0.089504 | 0.954938 | 0.992491 | 1.442237 | 0.270088 | 0.987852 | 1.019114 | 0.483048 | 0.985491 | 1.861883 | 0.030820 | 0.959708 |
+| train | joint7 | 6 attention | 0.084452 | 0.957429 | 0.990947 | 1.353706 | 0.324888 | 1.002574 | 0.947338 | 0.531323 | 1.010532 | 1.859019 | 0.032540 | 0.959944 |
+| train | joint7 | 6 feed-forward | 0.095216 | 0.952314 | 0.998322 | 1.457925 | 0.263154 | 0.989221 | 1.084490 | 0.471604 | 1.025591 | 1.885638 | 0.025020 | 0.966436 |
+| train | joint7 | 7 attention | 0.088840 | 0.955350 | 0.994505 | 0.880375 | 0.532454 | 0.937276 | 0.569667 | 0.706419 | 0.968516 | 1.803738 | 0.063724 | 0.962501 |
+| train | joint7 | 7 feed-forward | 0.094274 | 0.952212 | 0.983558 | 0.992459 | 0.474793 | 0.941578 | 0.699534 | 0.654467 | 1.012043 | 1.845876 | 0.049220 | 0.970251 |
+| train | joint7 | 8 attention | 0.095176 | 0.951572 | 0.977343 | 0.885482 | 0.526012 | 0.928716 | 0.592012 | 0.681536 | 0.919239 | 1.797058 | 0.065458 | 0.960636 |
+| train | joint7 | 8 feed-forward | 0.112848 | 0.942693 | 0.981660 | 1.018932 | 0.467702 | 0.955224 | 0.681650 | 0.636755 | 0.931892 | 1.848671 | 0.052390 | 0.975111 |
+| train | joint7 | 9 attention | 0.096310 | 0.950657 | 0.958307 | 0.923180 | 0.533057 | 0.988392 | 0.721600 | 0.629731 | 0.973478 | 1.844541 | 0.061497 | 0.982541 |
+| train | joint7 | 9 feed-forward | 0.102317 | 0.947730 | 0.970296 | 1.084933 | 0.467272 | 1.017978 | 0.791657 | 0.599758 | 0.988819 | 1.888508 | 0.049945 | 0.993874 |
+| train | joint7 | 10 attention | 0.098309 | 0.950038 | 0.979718 | 1.052967 | 0.589330 | 1.222005 | 0.803943 | 0.714047 | 1.274230 | 1.797329 | 0.179250 | 1.089997 |
+| train | joint7 | 10 feed-forward | 0.125399 | 0.937224 | 0.998775 | 1.176064 | 0.557182 | 1.254689 | 1.001704 | 0.669827 | 1.340924 | 1.893349 | 0.150379 | 1.107438 |
+| train | joint7 | 11 attention | 0.122914 | 0.938141 | 0.993116 | 0.734612 | 0.690172 | 1.149465 | 0.950281 | 0.661792 | 1.284889 | 1.682327 | 0.240099 | 1.100317 |
+| train | joint7 | 11 feed-forward | 0.144982 | 0.926351 | 0.982105 | 0.803111 | 0.662678 | 1.154870 | 1.081897 | 0.624080 | 1.310646 | 1.750457 | 0.220446 | 1.114345 |
+| train | joint7 | 12 attention | 0.136614 | 0.930498 | 0.979894 | 0.856260 | 0.675616 | 1.234827 | 0.945533 | 0.654943 | 1.266893 | 1.641101 | 0.306967 | 1.164480 |
+| train | joint7 | 12 feed-forward | 0.153050 | 0.921208 | 0.962128 | 0.939067 | 0.644648 | 1.240163 | 1.043690 | 0.611577 | 1.257886 | 1.724271 | 0.264736 | 1.156002 |
+| train | joint7 | 13 attention | 0.148168 | 0.924009 | 0.968296 | 1.047109 | 0.642756 | 1.321168 | 1.008035 | 0.616725 | 1.239931 | 1.684123 | 0.298004 | 1.177168 |
+| train | joint7 | 13 feed-forward | 0.157395 | 0.918664 | 0.955239 | 1.117613 | 0.612259 | 1.314024 | 1.046885 | 0.589375 | 1.217267 | 1.730257 | 0.270336 | 1.166628 |
+| train | joint7 | 14 attention | 0.162392 | 0.917071 | 0.975475 | 0.909670 | 0.653211 | 1.233172 | 0.684204 | 0.774706 | 1.307973 | 1.273477 | 0.440983 | 1.125047 |
+| train | joint7 | 14 feed-forward | 0.165938 | 0.915310 | 0.976389 | 0.956379 | 0.626029 | 1.216192 | 0.798264 | 0.731051 | 1.307852 | 1.360748 | 0.400695 | 1.122710 |
+| train | joint7 | 15 attention | 0.159626 | 0.920446 | 1.003186 | 0.779459 | 0.653792 | 1.108659 | 0.713527 | 0.712809 | 1.183579 | 0.705844 | 0.565496 | 0.725586 |
+| train | joint7 | 15 feed-forward | 0.173744 | 0.913311 | 1.002087 | 0.795556 | 0.631337 | 1.071952 | 0.652882 | 0.736633 | 1.178798 | 0.774930 | 0.519206 | 0.730167 |
+| train | joint7 | 16 attention | 0.193052 | 0.905441 | 1.018909 | 0.815864 | 0.625172 | 1.079819 | 0.611582 | 0.708859 | 1.046593 | 0.676138 | 0.573332 | 0.642958 |
+| train | joint7 | 16 feed-forward | 0.207938 | 0.900943 | 1.041072 | 0.848380 | 0.614872 | 1.090738 | 0.680003 | 0.691236 | 1.088491 | 0.664237 | 0.581819 | 0.634269 |
+| train | joint7 | 17 attention | 0.217100 | 0.897253 | 1.046123 | 0.765708 | 0.634351 | 1.044361 | 0.621659 | 0.699076 | 1.031291 | 0.695713 | 0.558819 | 0.648217 |
+| train | joint7 | 17 feed-forward | 0.221519 | 0.897415 | 1.061347 | 0.800122 | 0.621843 | 1.054058 | 0.670401 | 0.677403 | 1.036953 | 0.733808 | 0.530784 | 0.655444 |
+| train | joint7 | 18 attention | 0.214308 | 0.897024 | 1.034717 | 0.832324 | 0.617727 | 1.080230 | 0.671688 | 0.677288 | 1.038406 | 0.720323 | 0.540477 | 0.652004 |
+| train | joint7 | 18 feed-forward | 0.235987 | 0.889104 | 1.051874 | 0.905181 | 0.596128 | 1.106568 | 0.711327 | 0.654403 | 1.027993 | 0.711949 | 0.549962 | 0.669994 |
+| train | joint7 | 19 attention | 0.218268 | 0.892503 | 1.014278 | 0.923896 | 0.607566 | 1.148890 | 0.706145 | 0.656772 | 1.027575 | 0.672319 | 0.580861 | 0.679442 |
+| train | joint7 | 19 feed-forward | 0.219563 | 0.893518 | 1.027451 | 0.989766 | 0.595401 | 1.182146 | 0.743346 | 0.631076 | 1.007378 | 0.654446 | 0.594624 | 0.684199 |
+| train | joint7 | 20 attention | 0.207979 | 0.896588 | 1.005447 | 0.994012 | 0.598108 | 1.191190 | 0.707238 | 0.649445 | 1.008636 | 0.648504 | 0.599175 | 0.685859 |
+| train | joint7 | 20 feed-forward | 0.202006 | 0.899806 | 1.007774 | 1.014971 | 0.607945 | 1.228081 | 0.738262 | 0.638037 | 1.019289 | 0.602908 | 0.630693 | 0.656816 |
+| train | joint7 | 21 attention | 0.171460 | 0.913367 | 0.988864 | 0.883476 | 0.639252 | 1.179733 | 0.743605 | 0.625733 | 0.993357 | 0.563583 | 0.662821 | 0.608827 |
+| train | joint7 | 21 feed-forward | 0.167775 | 0.913593 | 0.962864 | 0.936421 | 0.620023 | 1.186459 | 0.730237 | 0.630127 | 0.986915 | 0.613673 | 0.621841 | 0.602866 |
+| train | joint7 | 22 attention | 0.171534 | 0.912908 | 0.983157 | 0.922294 | 0.631766 | 1.198707 | 0.719973 | 0.634692 | 0.985130 | 0.596634 | 0.635736 | 0.607552 |
+| train | joint7 | 22 feed-forward | 0.149578 | 0.922652 | 0.952059 | 0.953739 | 0.607317 | 1.175271 | 0.753226 | 0.604399 | 0.948672 | 0.616204 | 0.620032 | 0.594677 |
+| train | joint7 | 23 attention | 0.147064 | 0.924043 | 0.954379 | 0.921936 | 0.624174 | 1.182322 | 0.741461 | 0.608313 | 0.942237 | 0.593242 | 0.639453 | 0.593177 |
+| train | joint7 | 23 feed-forward | 0.124144 | 0.936457 | 0.969577 | 0.936336 | 0.655612 | 1.260726 | 0.702993 | 0.635671 | 0.962888 | 0.535572 | 0.686313 | 0.605092 |
+| train | joint7 | 24 attention | 0.115146 | 0.940683 | 0.946283 | 0.958655 | 0.655379 | 1.278416 | 0.699118 | 0.640227 | 0.970392 | 0.534355 | 0.686629 | 0.610381 |
+| train | joint7 | 24 feed-forward | 0.097101 | 0.950268 | 0.960761 | 0.966157 | 0.657038 | 1.287796 | 0.703345 | 0.642048 | 0.982005 | 0.539386 | 0.681628 | 0.618356 |
+| train | joint7 | 25 attention | 0.078034 | 0.960210 | 0.954210 | 0.984730 | 0.657485 | 1.303252 | 0.701701 | 0.645127 | 0.988476 | 0.540147 | 0.680269 | 0.626308 |
+| train | joint7 | 25 feed-forward | 0.101598 | 0.947858 | 0.953556 | 1.011632 | 0.639859 | 1.288743 | 0.728890 | 0.635310 | 0.999328 | 0.584791 | 0.645012 | 0.673855 |
+| train | joint7 | final norm | 0.131783 | 0.935608 | 1.020144 | 1.086246 | 0.646419 | 1.356421 | 0.790991 | 0.633886 | 1.072979 | 0.565965 | 0.658834 | 0.664040 |
+| train | residual14 | 0 attention | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 |
+| train | residual14 | 0 feed-forward | 0.012113 | 0.995128 | 0.946205 | 0.227708 | 0.878814 | 0.874087 | 0.177750 | 0.906780 | 0.906634 | 0.246415 | 0.868103 | 0.863763 |
+| train | residual14 | 1 attention | 0.024532 | 0.990106 | 0.920515 | 0.776612 | 0.591398 | 0.946874 | 0.507845 | 0.725721 | 0.911505 | 1.272665 | 0.301417 | 0.904340 |
+| train | residual14 | 1 feed-forward | 0.043508 | 0.981947 | 0.894037 | 1.030418 | 0.437485 | 0.908453 | 0.664210 | 0.633141 | 0.888245 | 1.402541 | 0.195814 | 0.859806 |
+| train | residual14 | 2 attention | 0.054262 | 0.975288 | 0.901465 | 1.120611 | 0.405679 | 0.939706 | 0.745451 | 0.584154 | 0.878582 | 1.569472 | 0.130316 | 0.896119 |
+| train | residual14 | 2 feed-forward | 0.083127 | 0.958107 | 0.925017 | 1.323324 | 0.284633 | 0.920510 | 0.949233 | 0.465100 | 0.871979 | 1.606645 | 0.088676 | 0.872582 |
+| train | residual14 | 3 attention | 0.083588 | 0.957651 | 0.931531 | 1.232538 | 0.357498 | 0.957784 | 0.850498 | 0.534617 | 0.903824 | 1.644644 | 0.080998 | 0.887971 |
+| train | residual14 | 3 feed-forward | 0.129623 | 0.933001 | 0.922351 | 1.342950 | 0.273784 | 0.920242 | 0.973342 | 0.451473 | 0.872390 | 1.638945 | 0.058055 | 0.859501 |
+| train | residual14 | 4 attention | 0.130991 | 0.932289 | 0.944673 | 1.300658 | 0.315482 | 0.948086 | 0.974937 | 0.468591 | 0.909630 | 1.680288 | 0.051228 | 0.877613 |
+| train | residual14 | 4 feed-forward | 0.188946 | 0.900585 | 0.900468 | 1.383339 | 0.243940 | 0.909406 | 1.111128 | 0.397650 | 0.916546 | 1.638065 | 0.043315 | 0.843278 |
+| train | residual14 | 5 attention | 0.188938 | 0.901047 | 0.929757 | 1.431108 | 0.260141 | 0.966386 | 1.152601 | 0.406564 | 0.970386 | 1.732588 | 0.039672 | 0.896504 |
+| train | residual14 | 5 feed-forward | 0.236639 | 0.874864 | 0.919874 | 1.514732 | 0.203026 | 0.948647 | 1.285001 | 0.338973 | 0.971352 | 1.718085 | 0.032470 | 0.880491 |
+| train | residual14 | 6 attention | 0.222275 | 0.882340 | 0.910600 | 1.472753 | 0.241937 | 0.970831 | 1.256902 | 0.366117 | 0.991373 | 1.741688 | 0.026316 | 0.887931 |
+| train | residual14 | 6 feed-forward | 0.248200 | 0.867415 | 0.892100 | 1.533056 | 0.193238 | 0.948485 | 1.414347 | 0.295149 | 1.003288 | 1.733705 | 0.022183 | 0.879037 |
+| train | residual14 | 7 attention | 0.230327 | 0.878258 | 0.919042 | 1.174129 | 0.314732 | 0.837403 | 0.924319 | 0.439662 | 0.782621 | 1.708588 | 0.045017 | 0.887996 |
+| train | residual14 | 7 feed-forward | 0.286871 | 0.850529 | 0.951878 | 1.336208 | 0.250300 | 0.881852 | 1.145261 | 0.356356 | 0.878132 | 1.793379 | 0.032810 | 0.924132 |
+| train | residual14 | 8 attention | 0.299213 | 0.847391 | 0.978865 | 1.312907 | 0.304863 | 0.941924 | 1.123674 | 0.404327 | 0.940195 | 1.832134 | 0.034279 | 0.947137 |
+| train | residual14 | 8 feed-forward | 0.371839 | 0.816743 | 1.013997 | 1.516148 | 0.243451 | 1.002012 | 1.306830 | 0.357842 | 1.017297 | 1.929346 | 0.025551 | 0.989915 |
+| train | residual14 | 9 attention | 0.323318 | 0.832295 | 0.958918 | 1.468409 | 0.246886 | 0.974458 | 1.315107 | 0.366860 | 1.037451 | 1.932238 | 0.022909 | 0.988706 |
+| train | residual14 | 9 feed-forward | 0.352520 | 0.817056 | 0.958835 | 1.615862 | 0.192801 | 1.000906 | 1.448958 | 0.309740 | 1.047911 | 1.936563 | 0.015761 | 0.983651 |
+| train | residual14 | 10 attention | 0.355367 | 0.815729 | 0.959886 | 1.433445 | 0.264068 | 0.973417 | 1.164954 | 0.430209 | 1.021845 | 1.812802 | 0.039586 | 0.942010 |
+| train | residual14 | 10 feed-forward | 0.431654 | 0.780626 | 0.983188 | 1.576420 | 0.229093 | 1.022128 | 1.322966 | 0.393819 | 1.085238 | 1.899549 | 0.032635 | 0.981642 |
+| train | residual14 | 11 attention | 0.404963 | 0.787808 | 0.947819 | 1.198705 | 0.354545 | 0.924113 | 1.303249 | 0.392712 | 1.069078 | 1.816718 | 0.067159 | 0.973376 |
+| train | residual14 | 11 feed-forward | 0.472776 | 0.760329 | 0.985888 | 1.296906 | 0.323677 | 0.957453 | 1.509728 | 0.347740 | 1.141875 | 1.921540 | 0.056940 | 1.018596 |
+| train | residual14 | 12 attention | 0.440390 | 0.772449 | 0.964978 | 1.214406 | 0.354188 | 0.937160 | 1.375958 | 0.360137 | 1.071232 | 1.789070 | 0.076251 | 0.967814 |
+| train | residual14 | 12 feed-forward | 0.487086 | 0.748833 | 0.967547 | 1.336576 | 0.308498 | 0.965572 | 1.517087 | 0.300050 | 1.079227 | 1.872785 | 0.061809 | 0.998081 |
+| train | residual14 | 13 attention | 0.465350 | 0.750947 | 0.922038 | 1.454341 | 0.282825 | 1.013804 | 1.370722 | 0.280149 | 0.950377 | 1.770779 | 0.062990 | 0.943186 |
+| train | residual14 | 13 feed-forward | 0.489671 | 0.730372 | 0.882403 | 1.498910 | 0.267669 | 1.023022 | 1.399174 | 0.244253 | 0.921625 | 1.790892 | 0.045981 | 0.936490 |
+| train | residual14 | 14 attention | 0.488310 | 0.734815 | 0.902927 | 1.225915 | 0.321329 | 0.895060 | 0.809303 | 0.533084 | 0.838832 | 1.685557 | 0.064742 | 0.895253 |
+| train | residual14 | 14 feed-forward | 0.475386 | 0.733954 | 0.852588 | 1.239014 | 0.293627 | 0.863917 | 0.917251 | 0.477855 | 0.859426 | 1.674361 | 0.056898 | 0.880062 |
+| train | residual14 | 15 attention | 0.477461 | 0.738432 | 0.889238 | 1.066141 | 0.329129 | 0.746821 | 0.947445 | 0.416009 | 0.763152 | 1.180840 | 0.033774 | 0.460366 |
+| train | residual14 | 15 feed-forward | 0.475400 | 0.736419 | 0.869512 | 1.079404 | 0.308787 | 0.726822 | 0.890621 | 0.432150 | 0.710312 | 1.175137 | 0.030154 | 0.449733 |
+| train | residual14 | 16 attention | 0.517285 | 0.720151 | 0.909629 | 1.141917 | 0.285179 | 0.757667 | 0.893221 | 0.395806 | 0.619152 | 1.132158 | -0.010289 | 0.353392 |
+| train | residual14 | 16 feed-forward | 0.542281 | 0.705599 | 0.905974 | 1.152685 | 0.276644 | 0.755410 | 0.920419 | 0.371842 | 0.614091 | 1.102277 | -0.000743 | 0.319065 |
+| train | residual14 | 17 attention | 0.556327 | 0.705804 | 0.939226 | 1.190667 | 0.282553 | 0.802652 | 0.926349 | 0.395327 | 0.682786 | 1.163476 | 0.015802 | 0.420432 |
+| train | residual14 | 17 feed-forward | 0.531399 | 0.722153 | 0.952161 | 1.271749 | 0.268764 | 0.855265 | 0.951763 | 0.380048 | 0.690208 | 1.173151 | 0.001478 | 0.417595 |
+| train | residual14 | 18 attention | 0.491230 | 0.738435 | 0.929527 | 1.302137 | 0.258331 | 0.865679 | 0.952749 | 0.385405 | 0.703659 | 1.159811 | -0.002605 | 0.397167 |
+| train | residual14 | 18 feed-forward | 0.539960 | 0.723073 | 0.973663 | 1.368395 | 0.251269 | 0.908179 | 0.985048 | 0.375320 | 0.730163 | 1.150865 | 0.003879 | 0.392312 |
+| train | residual14 | 19 attention | 0.489977 | 0.749614 | 0.977428 | 1.441717 | 0.254765 | 0.966538 | 1.067320 | 0.373145 | 0.827630 | 1.182238 | -0.010188 | 0.416827 |
+| train | residual14 | 19 feed-forward | 0.495645 | 0.752041 | 0.999447 | 1.546257 | 0.240608 | 1.017879 | 1.134790 | 0.349267 | 0.855999 | 1.210092 | -0.047058 | 0.413710 |
+| train | residual14 | 20 attention | 0.462383 | 0.767013 | 0.992161 | 1.625504 | 0.228399 | 1.051607 | 1.061475 | 0.382970 | 0.839195 | 1.218705 | -0.052805 | 0.417825 |
+| train | residual14 | 20 feed-forward | 0.449761 | 0.765829 | 0.956236 | 1.738053 | 0.223289 | 1.110933 | 1.102391 | 0.385330 | 0.886199 | 1.200033 | -0.078517 | 0.375573 |
+| train | residual14 | 21 attention | 0.388603 | 0.798256 | 0.958932 | 1.648180 | 0.256629 | 1.101638 | 1.277088 | 0.356123 | 0.991664 | 1.212211 | -0.141336 | 0.340522 |
+| train | residual14 | 21 feed-forward | 0.368843 | 0.801164 | 0.904640 | 1.666544 | 0.232026 | 1.080778 | 1.205683 | 0.369465 | 0.954433 | 1.210365 | -0.142433 | 0.337830 |
+| train | residual14 | 22 attention | 0.392644 | 0.790990 | 0.926303 | 1.690136 | 0.239895 | 1.104583 | 1.201943 | 0.377363 | 0.964172 | 1.218275 | -0.158641 | 0.334757 |
+| train | residual14 | 22 feed-forward | 0.327296 | 0.824371 | 0.907331 | 1.698616 | 0.244828 | 1.115780 | 1.223245 | 0.359878 | 0.953811 | 1.221466 | -0.165550 | 0.333322 |
+| train | residual14 | 23 attention | 0.333175 | 0.824605 | 0.939276 | 1.958364 | 0.263769 | 1.277642 | 1.274149 | 0.377413 | 1.022850 | 1.230561 | -0.180180 | 0.332681 |
+| train | residual14 | 23 feed-forward | 0.308805 | 0.838330 | 0.946040 | 1.958671 | 0.318236 | 1.347773 | 1.266062 | 0.413700 | 1.074918 | 1.238709 | -0.218718 | 0.316583 |
+| train | residual14 | 24 attention | 0.282867 | 0.849717 | 0.919616 | 1.946559 | 0.317574 | 1.341005 | 1.259128 | 0.410375 | 1.064237 | 1.233268 | -0.213792 | 0.314389 |
+| train | residual14 | 24 feed-forward | 0.259772 | 0.861664 | 0.908964 | 1.977377 | 0.314529 | 1.351980 | 1.306770 | 0.401845 | 1.086133 | 1.241789 | -0.216294 | 0.320895 |
+| train | residual14 | 25 attention | 0.219912 | 0.883473 | 0.904377 | 2.015492 | 0.316842 | 1.373195 | 1.309188 | 0.404441 | 1.092017 | 1.243153 | -0.211372 | 0.325127 |
+| train | residual14 | 25 feed-forward | 0.284399 | 0.853239 | 0.964666 | 2.242646 | 0.267609 | 1.414021 | 1.404009 | 0.368819 | 1.103690 | 1.278750 | -0.195133 | 0.367740 |
+| train | residual14 | final norm | 0.368285 | 0.821861 | 1.031004 | 2.410460 | 0.286805 | 1.508573 | 1.451657 | 0.373904 | 1.142970 | 1.280579 | -0.204903 | 0.363044 |
+| train | joint14 | 0 attention | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 |
+| train | joint14 | 0 feed-forward | 0.008027 | 0.996571 | 0.962205 | 0.164105 | 0.914284 | 0.909783 | 0.123273 | 0.936358 | 0.930068 | 0.177985 | 0.906655 | 0.903641 |
+| train | joint14 | 1 attention | 0.014551 | 0.993849 | 0.946029 | 0.761066 | 0.602053 | 0.953528 | 0.430895 | 0.769069 | 0.918606 | 1.252749 | 0.319861 | 0.915730 |
+| train | joint14 | 1 feed-forward | 0.039817 | 0.982976 | 0.905136 | 1.005654 | 0.444770 | 0.895850 | 0.620561 | 0.654750 | 0.876694 | 1.358309 | 0.206106 | 0.839185 |
+| train | joint14 | 2 attention | 0.054401 | 0.976384 | 0.888483 | 1.080133 | 0.410728 | 0.909556 | 0.686901 | 0.609867 | 0.852433 | 1.493168 | 0.146594 | 0.863991 |
+| train | joint14 | 2 feed-forward | 0.090142 | 0.955213 | 0.904477 | 1.253071 | 0.292906 | 0.875028 | 0.883141 | 0.478915 | 0.814326 | 1.519460 | 0.099025 | 0.826532 |
+| train | joint14 | 3 attention | 0.091828 | 0.954393 | 0.902493 | 1.173547 | 0.363649 | 0.916629 | 0.808174 | 0.536692 | 0.846872 | 1.572150 | 0.095111 | 0.857473 |
+| train | joint14 | 3 feed-forward | 0.139882 | 0.928169 | 0.891031 | 1.279606 | 0.282734 | 0.882354 | 0.927365 | 0.453988 | 0.819324 | 1.578695 | 0.061783 | 0.825008 |
+| train | joint14 | 4 attention | 0.137774 | 0.928609 | 0.919182 | 1.251888 | 0.320355 | 0.915768 | 0.945246 | 0.467774 | 0.872816 | 1.596471 | 0.065374 | 0.840451 |
+| train | joint14 | 4 feed-forward | 0.179744 | 0.905681 | 0.904147 | 1.377571 | 0.245946 | 0.907807 | 1.084953 | 0.408189 | 0.909759 | 1.623652 | 0.048079 | 0.839258 |
+| train | joint14 | 5 attention | 0.172688 | 0.909953 | 0.936458 | 1.431212 | 0.259241 | 0.965229 | 1.135983 | 0.425584 | 0.988704 | 1.710912 | 0.049904 | 0.894535 |
+| train | joint14 | 5 feed-forward | 0.214879 | 0.887016 | 0.927959 | 1.509547 | 0.210128 | 0.954239 | 1.259242 | 0.362923 | 0.988187 | 1.719328 | 0.033318 | 0.882104 |
+| train | joint14 | 6 attention | 0.200127 | 0.894637 | 0.917064 | 1.470008 | 0.247002 | 0.975712 | 1.219404 | 0.393600 | 1.005420 | 1.747493 | 0.029313 | 0.894387 |
+| train | joint14 | 6 feed-forward | 0.210803 | 0.888671 | 0.911900 | 1.554269 | 0.198037 | 0.968419 | 1.421305 | 0.312565 | 1.032983 | 1.773830 | 0.014443 | 0.894238 |
+| train | joint14 | 7 attention | 0.195968 | 0.896986 | 0.920494 | 1.114555 | 0.346236 | 0.830420 | 0.920890 | 0.470924 | 0.848626 | 1.727522 | 0.036617 | 0.890352 |
+| train | joint14 | 7 feed-forward | 0.219186 | 0.885600 | 0.944538 | 1.245257 | 0.298236 | 0.876338 | 1.117782 | 0.403220 | 0.932718 | 1.817143 | 0.025722 | 0.930048 |
+| train | joint14 | 8 attention | 0.221136 | 0.884008 | 0.935049 | 1.190309 | 0.331212 | 0.878945 | 0.983303 | 0.496930 | 0.976766 | 1.778311 | 0.036930 | 0.919922 |
+| train | joint14 | 8 feed-forward | 0.263675 | 0.862546 | 0.950073 | 1.360369 | 0.269689 | 0.927792 | 1.159746 | 0.442636 | 1.039018 | 1.844192 | 0.031168 | 0.950495 |
+| train | joint14 | 9 attention | 0.246954 | 0.869078 | 0.916513 | 1.341804 | 0.306427 | 0.966504 | 1.224912 | 0.448467 | 1.101180 | 1.852737 | 0.026817 | 0.950644 |
+| train | joint14 | 9 feed-forward | 0.260353 | 0.863206 | 0.937222 | 1.512500 | 0.255848 | 1.016083 | 1.424906 | 0.385251 | 1.142433 | 1.894080 | 0.022935 | 0.968771 |
+| train | joint14 | 10 attention | 0.261782 | 0.863425 | 0.948773 | 1.433217 | 0.351191 | 1.097216 | 1.266062 | 0.523792 | 1.258925 | 1.785008 | 0.073699 | 0.962766 |
+| train | joint14 | 10 feed-forward | 0.314587 | 0.839983 | 0.981962 | 1.613731 | 0.314394 | 1.158535 | 1.516783 | 0.486910 | 1.355164 | 1.899271 | 0.058860 | 1.008984 |
+| train | joint14 | 11 attention | 0.303203 | 0.843416 | 0.964055 | 1.243228 | 0.419956 | 1.067715 | 1.372792 | 0.474042 | 1.247029 | 1.801040 | 0.105267 | 1.006445 |
+| train | joint14 | 11 feed-forward | 0.362421 | 0.815858 | 0.983327 | 1.339772 | 0.382190 | 1.079213 | 1.606655 | 0.420585 | 1.305767 | 1.875726 | 0.088772 | 1.028775 |
+| train | joint14 | 12 attention | 0.343797 | 0.825820 | 0.986369 | 1.335582 | 0.413282 | 1.124889 | 1.464373 | 0.424208 | 1.226907 | 1.745024 | 0.126357 | 0.998704 |
+| train | joint14 | 12 feed-forward | 0.392604 | 0.799792 | 0.979435 | 1.473006 | 0.361155 | 1.137969 | 1.627449 | 0.361122 | 1.231672 | 1.824196 | 0.096739 | 1.009730 |
+| train | joint14 | 13 attention | 0.395699 | 0.793547 | 0.952972 | 1.678113 | 0.325025 | 1.210324 | 1.343064 | 0.348887 | 1.030640 | 1.746003 | 0.092221 | 0.960845 |
+| train | joint14 | 13 feed-forward | 0.422370 | 0.771376 | 0.903254 | 1.733542 | 0.295219 | 1.201142 | 1.390537 | 0.299641 | 0.992694 | 1.733924 | 0.083818 | 0.944602 |
+| train | joint14 | 14 attention | 0.427176 | 0.772152 | 0.925107 | 1.402151 | 0.384260 | 1.125750 | 0.798172 | 0.560820 | 0.896516 | 1.471480 | 0.167553 | 0.874344 |
+| train | joint14 | 14 feed-forward | 0.414980 | 0.770932 | 0.867448 | 1.427554 | 0.343943 | 1.082761 | 0.906537 | 0.508043 | 0.913806 | 1.482509 | 0.144358 | 0.853829 |
+| train | joint14 | 15 attention | 0.417838 | 0.774689 | 0.908781 | 1.111360 | 0.386587 | 0.897282 | 0.930953 | 0.449565 | 0.814342 | 1.056333 | 0.164331 | 0.453015 |
+| train | joint14 | 15 feed-forward | 0.438538 | 0.762794 | 0.905600 | 1.131748 | 0.358235 | 0.868216 | 0.906800 | 0.440433 | 0.757894 | 1.063965 | 0.151035 | 0.445614 |
+| train | joint14 | 16 attention | 0.467150 | 0.750760 | 0.926231 | 1.120034 | 0.351526 | 0.845089 | 0.863725 | 0.432585 | 0.658095 | 1.010420 | 0.156037 | 0.342497 |
+| train | joint14 | 16 feed-forward | 0.483725 | 0.742170 | 0.928021 | 1.133904 | 0.342925 | 0.844424 | 0.904800 | 0.401557 | 0.658556 | 1.001530 | 0.153077 | 0.311072 |
+| train | joint14 | 17 attention | 0.503192 | 0.735587 | 0.946015 | 1.176527 | 0.325235 | 0.856560 | 0.934800 | 0.415507 | 0.743296 | 1.036131 | 0.140246 | 0.376467 |
+| train | joint14 | 17 feed-forward | 0.481006 | 0.750251 | 0.959734 | 1.255539 | 0.303957 | 0.893813 | 0.966970 | 0.397002 | 0.749961 | 1.052150 | 0.116094 | 0.372273 |
+| train | joint14 | 18 attention | 0.442740 | 0.765728 | 0.936256 | 1.282091 | 0.302492 | 0.913715 | 0.975037 | 0.397687 | 0.762642 | 1.051497 | 0.108952 | 0.360682 |
+| train | joint14 | 18 feed-forward | 0.506965 | 0.739697 | 0.972326 | 1.357583 | 0.292347 | 0.957967 | 1.036671 | 0.368529 | 0.783841 | 1.046190 | 0.115891 | 0.360065 |
+| train | joint14 | 19 attention | 0.461413 | 0.764337 | 0.977936 | 1.476844 | 0.290186 | 1.039221 | 1.204708 | 0.351505 | 0.924448 | 1.065312 | 0.107637 | 0.384940 |
+| train | joint14 | 19 feed-forward | 0.484155 | 0.759724 | 1.007387 | 1.585637 | 0.280180 | 1.095126 | 1.308279 | 0.311316 | 0.947867 | 1.085464 | 0.078201 | 0.380822 |
+| train | joint14 | 20 attention | 0.447429 | 0.773970 | 0.989514 | 1.626746 | 0.281841 | 1.122186 | 1.194763 | 0.352872 | 0.917921 | 1.090675 | 0.070695 | 0.380006 |
+| train | joint14 | 20 feed-forward | 0.448980 | 0.768774 | 0.968757 | 1.800124 | 0.271956 | 1.206881 | 1.288620 | 0.335917 | 0.969526 | 1.083422 | 0.048489 | 0.341360 |
+| train | joint14 | 21 attention | 0.391476 | 0.794725 | 0.946589 | 1.732698 | 0.299844 | 1.206820 | 1.422758 | 0.315379 | 1.038028 | 1.115916 | -0.024795 | 0.316572 |
+| train | joint14 | 21 feed-forward | 0.401563 | 0.780557 | 0.884633 | 1.735037 | 0.269678 | 1.168435 | 1.328805 | 0.331168 | 0.993344 | 1.117540 | -0.032828 | 0.311582 |
+| train | joint14 | 22 attention | 0.433481 | 0.765780 | 0.906846 | 1.755570 | 0.276096 | 1.188127 | 1.324204 | 0.340715 | 1.004258 | 1.126422 | -0.047095 | 0.311569 |
+| train | joint14 | 22 feed-forward | 0.382665 | 0.788943 | 0.860324 | 1.834821 | 0.262061 | 1.212586 | 1.356039 | 0.330532 | 1.012655 | 1.128408 | -0.052549 | 0.309624 |
+| train | joint14 | 23 attention | 0.391523 | 0.788473 | 0.903425 | 2.095908 | 0.297775 | 1.386158 | 1.484753 | 0.341073 | 1.116369 | 1.141501 | -0.058507 | 0.322182 |
+| train | joint14 | 23 feed-forward | 0.366592 | 0.804116 | 0.918984 | 2.170117 | 0.349402 | 1.486152 | 1.523676 | 0.376857 | 1.192759 | 1.147001 | -0.080743 | 0.311074 |
+| train | joint14 | 24 attention | 0.352221 | 0.808170 | 0.881375 | 2.158976 | 0.348825 | 1.480486 | 1.538253 | 0.370693 | 1.192683 | 1.143983 | -0.075819 | 0.311133 |
+| train | joint14 | 24 feed-forward | 0.337208 | 0.815860 | 0.869111 | 2.295369 | 0.348414 | 1.538692 | 1.665059 | 0.360638 | 1.252333 | 1.158202 | -0.084701 | 0.321963 |
+| train | joint14 | 25 attention | 0.288145 | 0.843750 | 0.851427 | 2.291627 | 0.354701 | 1.545264 | 1.673343 | 0.357348 | 1.252357 | 1.158079 | -0.079889 | 0.325649 |
+| train | joint14 | 25 feed-forward | 0.386335 | 0.788910 | 0.882264 | 2.459868 | 0.321969 | 1.572381 | 2.039330 | 0.309733 | 1.375221 | 1.179426 | -0.066505 | 0.362271 |
+| train | joint14 | final norm | 0.505738 | 0.764626 | 1.065279 | 3.076797 | 0.326142 | 1.803696 | 2.160990 | 0.328554 | 1.455026 | 1.193874 | -0.054309 | 0.389339 |
+| transfer | residual7 | 0 attention | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 |
+| transfer | residual7 | 0 feed-forward | 0.005406 | 0.997515 | 0.976477 | 0.115719 | 0.940375 | 0.935504 | 0.087987 | 0.955032 | 0.946484 | 0.120355 | 0.937910 | 0.932462 |
+| transfer | residual7 | 1 attention | 0.009962 | 0.995766 | 0.956891 | 0.881319 | 0.540232 | 0.956369 | 0.398317 | 0.788992 | 0.933304 | 1.219991 | 0.343461 | 0.924802 |
+| transfer | residual7 | 1 feed-forward | 0.017445 | 0.992785 | 0.937405 | 1.150218 | 0.387153 | 0.934971 | 0.552230 | 0.704241 | 0.923752 | 1.415570 | 0.221655 | 0.903345 |
+| transfer | residual7 | 2 attention | 0.023065 | 0.990149 | 0.931329 | 1.162831 | 0.383351 | 0.939938 | 0.610706 | 0.666511 | 0.900910 | 1.571816 | 0.149681 | 0.920538 |
+| transfer | residual7 | 2 feed-forward | 0.035753 | 0.982378 | 0.953749 | 1.378885 | 0.265064 | 0.935247 | 0.809310 | 0.558535 | 0.906775 | 1.680535 | 0.101251 | 0.932386 |
+| transfer | residual7 | 3 attention | 0.035544 | 0.982212 | 0.965364 | 1.286114 | 0.326445 | 0.953087 | 0.648044 | 0.657320 | 0.940363 | 1.711385 | 0.092973 | 0.941518 |
+| transfer | residual7 | 3 feed-forward | 0.057230 | 0.971060 | 0.957345 | 1.393849 | 0.258902 | 0.937783 | 0.738885 | 0.607608 | 0.936353 | 1.729361 | 0.072658 | 0.929769 |
+| transfer | residual7 | 4 attention | 0.051874 | 0.973725 | 0.977398 | 1.386038 | 0.284046 | 0.967215 | 0.704920 | 0.633044 | 0.958107 | 1.782111 | 0.065884 | 0.952705 |
+| transfer | residual7 | 4 feed-forward | 0.082093 | 0.958256 | 0.976925 | 1.512333 | 0.216919 | 0.964841 | 0.827532 | 0.580561 | 0.986249 | 1.820667 | 0.044257 | 0.951244 |
+| transfer | residual7 | 5 attention | 0.075652 | 0.961526 | 0.975089 | 1.470314 | 0.247802 | 0.976993 | 0.823039 | 0.587020 | 0.996448 | 1.849194 | 0.043989 | 0.966555 |
+| transfer | residual7 | 5 feed-forward | 0.100720 | 0.948802 | 0.979532 | 1.564700 | 0.202130 | 0.980305 | 0.958397 | 0.516261 | 0.990521 | 1.852313 | 0.040056 | 0.964133 |
+| transfer | residual7 | 6 attention | 0.095407 | 0.951578 | 0.981706 | 1.444893 | 0.273450 | 0.994329 | 0.906431 | 0.544477 | 0.994905 | 1.848713 | 0.040864 | 0.963026 |
+| transfer | residual7 | 6 feed-forward | 0.112389 | 0.943011 | 0.983746 | 1.559891 | 0.218404 | 0.997886 | 1.033505 | 0.479803 | 0.993335 | 1.876736 | 0.028529 | 0.965305 |
+| transfer | residual7 | 7 attention | 0.102853 | 0.947712 | 0.979513 | 1.071373 | 0.418426 | 0.914867 | 0.644051 | 0.623226 | 0.803397 | 1.879599 | 0.035859 | 0.974413 |
+| transfer | residual7 | 7 feed-forward | 0.126255 | 0.935546 | 0.974284 | 1.184417 | 0.363287 | 0.925776 | 0.752982 | 0.558920 | 0.814602 | 1.894942 | 0.027469 | 0.973881 |
+| transfer | residual7 | 8 attention | 0.128239 | 0.934071 | 0.961042 | 1.013864 | 0.441295 | 0.898028 | 0.633688 | 0.621304 | 0.761686 | 1.861169 | 0.034832 | 0.963478 |
+| transfer | residual7 | 8 feed-forward | 0.147145 | 0.925063 | 0.978787 | 1.142497 | 0.387834 | 0.929048 | 0.711872 | 0.575413 | 0.782708 | 1.921864 | 0.023881 | 0.984316 |
+| transfer | residual7 | 9 attention | 0.127116 | 0.934449 | 0.952078 | 1.008940 | 0.478643 | 0.966534 | 0.698826 | 0.594776 | 0.824088 | 1.884687 | 0.030390 | 0.971459 |
+| transfer | residual7 | 9 feed-forward | 0.140601 | 0.927701 | 0.962772 | 1.135564 | 0.423868 | 0.985320 | 0.799350 | 0.540412 | 0.842728 | 1.896184 | 0.028290 | 0.975382 |
+| transfer | residual7 | 10 attention | 0.136396 | 0.930131 | 0.969359 | 1.068894 | 0.548002 | 1.155620 | 0.813821 | 0.621922 | 1.069816 | 1.767048 | 0.111270 | 0.994123 |
+| transfer | residual7 | 10 feed-forward | 0.170538 | 0.913885 | 0.989544 | 1.239909 | 0.504391 | 1.207470 | 0.941009 | 0.597420 | 1.143241 | 1.858966 | 0.092833 | 1.024275 |
+| transfer | residual7 | 11 attention | 0.169788 | 0.913118 | 0.972890 | 1.072973 | 0.602539 | 1.262862 | 0.790225 | 0.634369 | 1.073287 | 1.640842 | 0.194300 | 1.018068 |
+| transfer | residual7 | 11 feed-forward | 0.195545 | 0.899854 | 0.972531 | 1.244034 | 0.548676 | 1.286971 | 0.876284 | 0.600624 | 1.087484 | 1.697518 | 0.169225 | 1.021372 |
+| transfer | residual7 | 12 attention | 0.183798 | 0.905879 | 0.972322 | 1.353367 | 0.583932 | 1.417204 | 0.847162 | 0.627552 | 1.118452 | 1.543030 | 0.273773 | 1.059891 |
+| transfer | residual7 | 12 feed-forward | 0.200250 | 0.895349 | 0.938929 | 1.453362 | 0.548585 | 1.417093 | 0.930331 | 0.583138 | 1.103120 | 1.609789 | 0.236362 | 1.052239 |
+| transfer | residual7 | 13 attention | 0.203647 | 0.893231 | 0.932068 | 1.508344 | 0.520096 | 1.402618 | 0.918814 | 0.602368 | 1.133085 | 1.513905 | 0.293644 | 1.068325 |
+| transfer | residual7 | 13 feed-forward | 0.211139 | 0.888339 | 0.905239 | 1.564413 | 0.485512 | 1.380014 | 0.943413 | 0.588231 | 1.126216 | 1.548040 | 0.262813 | 1.048378 |
+| transfer | residual7 | 14 attention | 0.217661 | 0.885973 | 0.937058 | 1.182619 | 0.552482 | 1.250949 | 0.746287 | 0.701882 | 1.190682 | 1.299093 | 0.460571 | 1.175567 |
+| transfer | residual7 | 14 feed-forward | 0.218236 | 0.885361 | 0.931193 | 1.216245 | 0.525146 | 1.226590 | 0.835176 | 0.657064 | 1.173697 | 1.318475 | 0.440642 | 1.156631 |
+| transfer | residual7 | 15 attention | 0.211701 | 0.892007 | 0.977900 | 0.887449 | 0.565840 | 1.021498 | 0.770227 | 0.655566 | 1.102772 | 0.762462 | 0.548884 | 0.801345 |
+| transfer | residual7 | 15 feed-forward | 0.216543 | 0.889501 | 0.977568 | 0.897137 | 0.551910 | 1.001067 | 0.745675 | 0.658149 | 1.081039 | 0.806077 | 0.526376 | 0.814731 |
+| transfer | residual7 | 16 attention | 0.226442 | 0.885599 | 0.989174 | 0.807923 | 0.556602 | 0.899718 | 0.641628 | 0.651737 | 0.909398 | 0.742529 | 0.533313 | 0.697484 |
+| transfer | residual7 | 16 feed-forward | 0.239412 | 0.882212 | 1.015287 | 0.868089 | 0.531512 | 0.919577 | 0.698670 | 0.620764 | 0.910623 | 0.787311 | 0.518894 | 0.756721 |
+| transfer | residual7 | 17 attention | 0.254927 | 0.876408 | 1.028121 | 0.832708 | 0.537114 | 0.885250 | 0.666210 | 0.619279 | 0.842251 | 0.825783 | 0.487273 | 0.738705 |
+| transfer | residual7 | 17 feed-forward | 0.258775 | 0.877276 | 1.045765 | 0.871591 | 0.515251 | 0.885488 | 0.756182 | 0.565859 | 0.842226 | 0.859055 | 0.467198 | 0.745279 |
+| transfer | residual7 | 18 attention | 0.252672 | 0.877218 | 1.026156 | 0.917305 | 0.504847 | 0.919788 | 0.745657 | 0.564478 | 0.818037 | 0.866096 | 0.466763 | 0.756527 |
+| transfer | residual7 | 18 feed-forward | 0.274594 | 0.870891 | 1.052672 | 0.992918 | 0.471210 | 0.934844 | 0.788903 | 0.530508 | 0.795730 | 0.978848 | 0.406805 | 0.786723 |
+| transfer | residual7 | 19 attention | 0.249388 | 0.879417 | 1.030288 | 0.995760 | 0.483112 | 0.961816 | 0.788314 | 0.532323 | 0.800059 | 0.917499 | 0.441217 | 0.776136 |
+| transfer | residual7 | 19 feed-forward | 0.251780 | 0.881131 | 1.048977 | 1.034457 | 0.464884 | 0.965457 | 0.860317 | 0.490469 | 0.808079 | 0.878870 | 0.455717 | 0.749909 |
+| transfer | residual7 | 20 attention | 0.233356 | 0.886822 | 1.027571 | 1.050027 | 0.461495 | 0.974336 | 0.823140 | 0.502798 | 0.778382 | 0.881393 | 0.450275 | 0.740344 |
+| transfer | residual7 | 20 feed-forward | 0.225158 | 0.890313 | 1.023787 | 1.076240 | 0.451947 | 0.981565 | 0.853600 | 0.471897 | 0.748097 | 0.807956 | 0.486417 | 0.697504 |
+| transfer | residual7 | 21 attention | 0.199481 | 0.901412 | 1.011069 | 0.995444 | 0.478047 | 0.951304 | 0.917613 | 0.417607 | 0.720936 | 0.727351 | 0.534479 | 0.648581 |
+| transfer | residual7 | 21 feed-forward | 0.176938 | 0.911720 | 1.002119 | 1.030156 | 0.462535 | 0.956594 | 0.951935 | 0.398847 | 0.732036 | 0.778550 | 0.496704 | 0.655654 |
+| transfer | residual7 | 22 attention | 0.187606 | 0.907997 | 1.017838 | 1.012859 | 0.470626 | 0.954721 | 0.961313 | 0.392247 | 0.731616 | 0.761220 | 0.507875 | 0.646286 |
+| transfer | residual7 | 22 feed-forward | 0.163312 | 0.918001 | 0.995710 | 1.059508 | 0.447402 | 0.956986 | 0.985861 | 0.368369 | 0.717019 | 0.839868 | 0.451779 | 0.661475 |
+| transfer | residual7 | 23 attention | 0.162356 | 0.919800 | 1.011391 | 1.044063 | 0.461358 | 0.968226 | 1.002758 | 0.348309 | 0.700556 | 0.814996 | 0.469116 | 0.656375 |
+| transfer | residual7 | 23 feed-forward | 0.141655 | 0.931326 | 1.026313 | 1.004929 | 0.485145 | 0.975344 | 1.042610 | 0.306918 | 0.676794 | 0.730417 | 0.531442 | 0.644790 |
+| transfer | residual7 | 24 attention | 0.132652 | 0.933456 | 0.996646 | 1.027008 | 0.482705 | 0.992619 | 1.034330 | 0.317940 | 0.685929 | 0.734767 | 0.529332 | 0.651643 |
+| transfer | residual7 | 24 feed-forward | 0.113033 | 0.943508 | 1.000437 | 1.020051 | 0.484536 | 0.989340 | 1.038830 | 0.307190 | 0.672150 | 0.736283 | 0.528882 | 0.655371 |
+| transfer | residual7 | 25 attention | 0.091566 | 0.953569 | 0.982885 | 1.043507 | 0.486340 | 1.015522 | 1.039926 | 0.307880 | 0.674917 | 0.739124 | 0.529953 | 0.671281 |
+| transfer | residual7 | 25 feed-forward | 0.112856 | 0.944487 | 1.014568 | 1.149696 | 0.446175 | 1.036741 | 1.053037 | 0.308006 | 0.692590 | 0.854952 | 0.458065 | 0.712577 |
+| transfer | residual7 | final norm | 0.141906 | 0.930574 | 1.019303 | 1.050335 | 0.485779 | 1.020865 | 1.028010 | 0.313583 | 0.669032 | 0.758163 | 0.520160 | 0.689658 |
+| transfer | joint7 | 0 attention | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 |
+| transfer | joint7 | 0 feed-forward | 0.003628 | 0.998310 | 0.982465 | 0.078720 | 0.959840 | 0.956120 | 0.055802 | 0.971720 | 0.965178 | 0.081538 | 0.958371 | 0.954870 |
+| transfer | joint7 | 1 attention | 0.006577 | 0.997216 | 0.965317 | 0.886576 | 0.540275 | 0.962735 | 0.382325 | 0.798862 | 0.942058 | 1.251937 | 0.348656 | 0.959801 |
+| transfer | joint7 | 1 feed-forward | 0.015301 | 0.993632 | 0.942582 | 1.159820 | 0.385157 | 0.940284 | 0.553346 | 0.704366 | 0.926803 | 1.452998 | 0.221560 | 0.930141 |
+| transfer | joint7 | 2 attention | 0.021010 | 0.991130 | 0.933269 | 1.199357 | 0.374864 | 0.957856 | 0.621621 | 0.662537 | 0.908659 | 1.596076 | 0.163763 | 0.953000 |
+| transfer | joint7 | 2 feed-forward | 0.035946 | 0.982368 | 0.950858 | 1.397845 | 0.261860 | 0.944807 | 0.816341 | 0.556883 | 0.912495 | 1.698366 | 0.107778 | 0.950382 |
+| transfer | joint7 | 3 attention | 0.035086 | 0.982523 | 0.961618 | 1.291265 | 0.324153 | 0.953708 | 0.652263 | 0.655715 | 0.942466 | 1.727609 | 0.091049 | 0.948895 |
+| transfer | joint7 | 3 feed-forward | 0.056305 | 0.971534 | 0.958021 | 1.399576 | 0.257528 | 0.940094 | 0.743190 | 0.604907 | 0.935213 | 1.741884 | 0.067380 | 0.931338 |
+| transfer | joint7 | 4 attention | 0.051705 | 0.973816 | 0.978562 | 1.408704 | 0.274412 | 0.970117 | 0.716620 | 0.632261 | 0.973399 | 1.797672 | 0.063679 | 0.959072 |
+| transfer | joint7 | 4 feed-forward | 0.076235 | 0.961317 | 0.980445 | 1.547392 | 0.202534 | 0.969614 | 0.842960 | 0.578706 | 1.000441 | 1.830026 | 0.048731 | 0.961091 |
+| transfer | joint7 | 5 attention | 0.070070 | 0.964490 | 0.982117 | 1.502741 | 0.242244 | 0.991526 | 0.848730 | 0.585966 | 1.024243 | 1.863863 | 0.045002 | 0.975534 |
+| transfer | joint7 | 5 feed-forward | 0.089951 | 0.954760 | 0.993724 | 1.617211 | 0.191788 | 1.000486 | 0.980438 | 0.524071 | 1.029134 | 1.885805 | 0.035583 | 0.977428 |
+| transfer | joint7 | 6 attention | 0.085054 | 0.957184 | 0.992609 | 1.480498 | 0.271516 | 1.015975 | 0.921885 | 0.557849 | 1.040633 | 1.885184 | 0.031040 | 0.972394 |
+| transfer | joint7 | 6 feed-forward | 0.095168 | 0.952284 | 0.997146 | 1.581347 | 0.218705 | 1.011914 | 1.041037 | 0.501800 | 1.042947 | 1.909971 | 0.021084 | 0.975241 |
+| transfer | joint7 | 7 attention | 0.088915 | 0.955310 | 0.994451 | 1.075780 | 0.448605 | 0.974939 | 0.684549 | 0.643522 | 0.957640 | 1.889611 | 0.037710 | 0.981656 |
+| transfer | joint7 | 7 feed-forward | 0.094197 | 0.952274 | 0.984250 | 1.175109 | 0.400033 | 0.978941 | 0.774667 | 0.596924 | 0.958843 | 1.900016 | 0.031383 | 0.980594 |
+| transfer | joint7 | 8 attention | 0.095399 | 0.951416 | 0.975754 | 0.995281 | 0.481075 | 0.957221 | 0.627903 | 0.653758 | 0.888922 | 1.871711 | 0.042146 | 0.976751 |
+| transfer | joint7 | 8 feed-forward | 0.112056 | 0.943072 | 0.981023 | 1.107320 | 0.434035 | 0.977824 | 0.716199 | 0.606161 | 0.895350 | 1.903732 | 0.034777 | 0.986062 |
+| transfer | joint7 | 9 attention | 0.095764 | 0.950924 | 0.955375 | 0.942986 | 0.531108 | 1.005515 | 0.715698 | 0.620384 | 0.937520 | 1.855452 | 0.047474 | 0.973599 |
+| transfer | joint7 | 9 feed-forward | 0.101212 | 0.948213 | 0.966085 | 1.072796 | 0.476430 | 1.023953 | 0.793009 | 0.586169 | 0.955769 | 1.881359 | 0.042566 | 0.982338 |
+| transfer | joint7 | 10 attention | 0.097844 | 0.950197 | 0.977013 | 0.941742 | 0.605687 | 1.161204 | 0.892594 | 0.649794 | 1.210889 | 1.804641 | 0.150957 | 1.060589 |
+| transfer | joint7 | 10 feed-forward | 0.125450 | 0.936998 | 0.995429 | 1.081023 | 0.562795 | 1.193478 | 1.064285 | 0.617967 | 1.285925 | 1.892703 | 0.125178 | 1.078264 |
+| transfer | joint7 | 11 attention | 0.122719 | 0.937896 | 0.986553 | 0.842861 | 0.666925 | 1.203254 | 0.850356 | 0.656630 | 1.187213 | 1.661073 | 0.234372 | 1.080542 |
+| transfer | joint7 | 11 feed-forward | 0.145798 | 0.926033 | 0.983784 | 0.990511 | 0.618578 | 1.229439 | 0.952234 | 0.620925 | 1.202114 | 1.735504 | 0.207850 | 1.090293 |
+| transfer | joint7 | 12 attention | 0.135372 | 0.931313 | 0.983421 | 1.004757 | 0.657550 | 1.318708 | 0.854948 | 0.653309 | 1.184120 | 1.529820 | 0.323122 | 1.119507 |
+| transfer | joint7 | 12 feed-forward | 0.153233 | 0.921161 | 0.963251 | 1.104429 | 0.619514 | 1.318247 | 0.945089 | 0.609899 | 1.172986 | 1.607252 | 0.287043 | 1.117492 |
+| transfer | joint7 | 13 attention | 0.150813 | 0.922740 | 0.970308 | 1.128067 | 0.607006 | 1.311649 | 0.939946 | 0.629657 | 1.209669 | 1.506785 | 0.348302 | 1.140830 |
+| transfer | joint7 | 13 feed-forward | 0.159972 | 0.917389 | 0.957058 | 1.215579 | 0.571336 | 1.307545 | 0.959178 | 0.623161 | 1.212660 | 1.556261 | 0.321040 | 1.133029 |
+| transfer | joint7 | 14 attention | 0.165774 | 0.915370 | 0.975992 | 0.995189 | 0.620390 | 1.236891 | 0.710987 | 0.732260 | 1.229445 | 1.279069 | 0.484289 | 1.200951 |
+| transfer | joint7 | 14 feed-forward | 0.170674 | 0.912580 | 0.971539 | 1.025564 | 0.594764 | 1.210645 | 0.793351 | 0.692665 | 1.215289 | 1.292709 | 0.462555 | 1.174360 |
+| transfer | joint7 | 15 attention | 0.166258 | 0.916848 | 0.999723 | 0.771724 | 0.617846 | 1.009584 | 0.730278 | 0.684022 | 1.129178 | 0.766997 | 0.544708 | 0.797105 |
+| transfer | joint7 | 15 feed-forward | 0.179304 | 0.909976 | 0.995766 | 0.792057 | 0.599899 | 0.989689 | 0.719057 | 0.681611 | 1.110155 | 0.812841 | 0.518965 | 0.805612 |
+| transfer | joint7 | 16 attention | 0.197583 | 0.902346 | 1.011026 | 0.733747 | 0.605418 | 0.922086 | 0.595038 | 0.692467 | 0.965502 | 0.751391 | 0.529654 | 0.708327 |
+| transfer | joint7 | 16 feed-forward | 0.215098 | 0.896528 | 1.033861 | 0.795381 | 0.583024 | 0.950853 | 0.640706 | 0.669925 | 0.969099 | 0.776407 | 0.521250 | 0.740588 |
+| transfer | joint7 | 17 attention | 0.226876 | 0.892084 | 1.042716 | 0.764658 | 0.584535 | 0.910633 | 0.618500 | 0.661650 | 0.898884 | 0.806304 | 0.497768 | 0.730312 |
+| transfer | joint7 | 17 feed-forward | 0.233777 | 0.891207 | 1.058623 | 0.816829 | 0.557702 | 0.915277 | 0.701848 | 0.614211 | 0.895464 | 0.851634 | 0.470529 | 0.740774 |
+| transfer | joint7 | 18 attention | 0.226306 | 0.890778 | 1.031464 | 0.857033 | 0.551237 | 0.952354 | 0.691506 | 0.612569 | 0.870923 | 0.875128 | 0.462174 | 0.760055 |
+| transfer | joint7 | 18 feed-forward | 0.253359 | 0.881952 | 1.058581 | 0.957103 | 0.511025 | 0.978196 | 0.739936 | 0.579788 | 0.855630 | 1.019161 | 0.392905 | 0.809480 |
+| transfer | joint7 | 19 attention | 0.230063 | 0.888425 | 1.027575 | 0.961416 | 0.519332 | 1.000083 | 0.751985 | 0.571772 | 0.852680 | 0.959236 | 0.419363 | 0.786924 |
+| transfer | joint7 | 19 feed-forward | 0.234870 | 0.889187 | 1.048949 | 1.024677 | 0.490883 | 1.006290 | 0.839668 | 0.521862 | 0.856538 | 0.951873 | 0.414305 | 0.765761 |
+| transfer | joint7 | 20 attention | 0.216850 | 0.894288 | 1.023131 | 1.042855 | 0.486032 | 1.014315 | 0.800668 | 0.535632 | 0.831552 | 0.966745 | 0.400538 | 0.757155 |
+| transfer | joint7 | 20 feed-forward | 0.214769 | 0.895074 | 1.021275 | 1.078085 | 0.469054 | 1.015037 | 0.835065 | 0.503079 | 0.799986 | 0.905301 | 0.417818 | 0.700436 |
+| transfer | joint7 | 21 attention | 0.182654 | 0.909168 | 1.005300 | 0.998067 | 0.481864 | 0.961719 | 0.900497 | 0.448324 | 0.766902 | 0.811857 | 0.466832 | 0.639424 |
+| transfer | joint7 | 21 feed-forward | 0.174735 | 0.911380 | 0.984510 | 1.040962 | 0.463070 | 0.968437 | 0.925644 | 0.432389 | 0.767954 | 0.861546 | 0.428911 | 0.642245 |
+| transfer | joint7 | 22 attention | 0.180815 | 0.910187 | 1.006392 | 1.023715 | 0.473020 | 0.970477 | 0.941890 | 0.422651 | 0.769817 | 0.841771 | 0.443450 | 0.639459 |
+| transfer | joint7 | 22 feed-forward | 0.160168 | 0.918155 | 0.974507 | 1.067031 | 0.440658 | 0.951745 | 0.953526 | 0.404556 | 0.746888 | 0.912889 | 0.387830 | 0.639428 |
+| transfer | joint7 | 23 attention | 0.157284 | 0.920008 | 0.980819 | 1.046156 | 0.453277 | 0.954890 | 0.979880 | 0.376315 | 0.724874 | 0.889003 | 0.404002 | 0.632520 |
+| transfer | joint7 | 23 feed-forward | 0.138704 | 0.930245 | 0.993954 | 1.017143 | 0.470669 | 0.959210 | 1.015650 | 0.340226 | 0.702722 | 0.819460 | 0.455861 | 0.620997 |
+| transfer | joint7 | 24 attention | 0.129405 | 0.933567 | 0.964433 | 1.037112 | 0.470611 | 0.979125 | 1.005962 | 0.350029 | 0.708473 | 0.822014 | 0.456056 | 0.629265 |
+| transfer | joint7 | 24 feed-forward | 0.109060 | 0.944384 | 0.974747 | 1.034989 | 0.470652 | 0.977112 | 1.019398 | 0.335578 | 0.698910 | 0.827340 | 0.454096 | 0.637243 |
+| transfer | joint7 | 25 attention | 0.087111 | 0.955483 | 0.963211 | 1.057606 | 0.470926 | 0.999488 | 1.019171 | 0.336989 | 0.701314 | 0.836226 | 0.451856 | 0.652854 |
+| transfer | joint7 | 25 feed-forward | 0.110896 | 0.943410 | 0.973732 | 1.166811 | 0.428283 | 1.020092 | 1.015908 | 0.348871 | 0.719841 | 0.954842 | 0.381776 | 0.698943 |
+| transfer | joint7 | final norm | 0.146992 | 0.928476 | 1.023664 | 1.105455 | 0.471880 | 1.044702 | 1.022250 | 0.351334 | 0.733022 | 0.869049 | 0.444161 | 0.701702 |
+| transfer | residual14 | 0 attention | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 |
+| transfer | residual14 | 0 feed-forward | 0.011711 | 0.995272 | 0.947545 | 0.228037 | 0.878638 | 0.872213 | 0.176638 | 0.907394 | 0.906463 | 0.240519 | 0.871521 | 0.863306 |
+| transfer | residual14 | 1 attention | 0.024575 | 0.990084 | 0.920505 | 0.963044 | 0.497209 | 0.955751 | 0.478325 | 0.741542 | 0.909498 | 1.318704 | 0.291120 | 0.926302 |
+| transfer | residual14 | 1 feed-forward | 0.043832 | 0.981833 | 0.893361 | 1.195794 | 0.350459 | 0.914919 | 0.649685 | 0.641765 | 0.889853 | 1.459773 | 0.176675 | 0.877380 |
+| transfer | residual14 | 2 attention | 0.055553 | 0.974684 | 0.900106 | 1.265604 | 0.338810 | 0.955572 | 0.753048 | 0.591471 | 0.912229 | 1.655976 | 0.111432 | 0.928984 |
+| transfer | residual14 | 2 feed-forward | 0.084230 | 0.957474 | 0.926061 | 1.447500 | 0.227605 | 0.934219 | 0.974301 | 0.474097 | 0.920269 | 1.706419 | 0.065764 | 0.908820 |
+| transfer | residual14 | 3 attention | 0.084629 | 0.957064 | 0.932567 | 1.397157 | 0.275355 | 0.963088 | 0.834804 | 0.556201 | 0.935889 | 1.735986 | 0.059223 | 0.919161 |
+| transfer | residual14 | 3 feed-forward | 0.129823 | 0.932882 | 0.923345 | 1.465883 | 0.206643 | 0.919793 | 0.953463 | 0.479328 | 0.907367 | 1.708657 | 0.041369 | 0.884203 |
+| transfer | residual14 | 4 attention | 0.131284 | 0.932168 | 0.947025 | 1.484859 | 0.224689 | 0.956361 | 0.937669 | 0.511523 | 0.957982 | 1.748465 | 0.041032 | 0.907144 |
+| transfer | residual14 | 4 feed-forward | 0.188036 | 0.901091 | 0.902328 | 1.548443 | 0.157871 | 0.915081 | 1.056873 | 0.445327 | 0.950489 | 1.705166 | 0.030471 | 0.870765 |
+| transfer | residual14 | 5 attention | 0.188281 | 0.901607 | 0.935899 | 1.598895 | 0.178961 | 0.973267 | 1.134612 | 0.439603 | 1.012196 | 1.804672 | 0.028917 | 0.926418 |
+| transfer | residual14 | 5 feed-forward | 0.236917 | 0.875068 | 0.926646 | 1.661325 | 0.134161 | 0.958372 | 1.282344 | 0.370548 | 1.018352 | 1.773466 | 0.017442 | 0.897084 |
+| transfer | residual14 | 6 attention | 0.222266 | 0.882590 | 0.917673 | 1.575406 | 0.181508 | 0.961477 | 1.260616 | 0.384478 | 1.023570 | 1.789596 | 0.013001 | 0.901688 |
+| transfer | residual14 | 6 feed-forward | 0.249777 | 0.866586 | 0.893946 | 1.632557 | 0.136792 | 0.943804 | 1.410393 | 0.311302 | 1.023553 | 1.765523 | 0.009180 | 0.884170 |
+| transfer | residual14 | 7 attention | 0.233021 | 0.876917 | 0.921684 | 1.346987 | 0.233764 | 0.867509 | 0.914255 | 0.427327 | 0.738554 | 1.802354 | 0.013131 | 0.908969 |
+| transfer | residual14 | 7 feed-forward | 0.290821 | 0.848798 | 0.954999 | 1.483346 | 0.185660 | 0.905254 | 1.058122 | 0.362814 | 0.798424 | 1.853312 | 0.009859 | 0.933660 |
+| transfer | residual14 | 8 attention | 0.302522 | 0.845409 | 0.976701 | 1.406675 | 0.257499 | 0.945235 | 1.011850 | 0.393097 | 0.800989 | 1.885786 | 0.014333 | 0.955604 |
+| transfer | residual14 | 8 feed-forward | 0.370596 | 0.816583 | 1.009985 | 1.566407 | 0.212603 | 0.994656 | 1.137632 | 0.346554 | 0.854226 | 1.967986 | 0.013931 | 0.997893 |
+| transfer | residual14 | 9 attention | 0.321931 | 0.831693 | 0.948500 | 1.440484 | 0.234732 | 0.938708 | 1.123687 | 0.349701 | 0.845662 | 1.910341 | 0.021234 | 0.975588 |
+| transfer | residual14 | 9 feed-forward | 0.348168 | 0.817904 | 0.948806 | 1.547662 | 0.192344 | 0.956974 | 1.257862 | 0.288759 | 0.872920 | 1.893246 | 0.019550 | 0.964869 |
+| transfer | residual14 | 10 attention | 0.350688 | 0.817576 | 0.955845 | 1.404784 | 0.243426 | 0.924632 | 1.125315 | 0.385744 | 0.909303 | 1.793842 | 0.043340 | 0.935372 |
+| transfer | residual14 | 10 feed-forward | 0.430352 | 0.780429 | 0.978978 | 1.553586 | 0.204127 | 0.975653 | 1.254631 | 0.356211 | 0.973882 | 1.885668 | 0.032208 | 0.973859 |
+| transfer | residual14 | 11 attention | 0.402219 | 0.788181 | 0.941310 | 1.309616 | 0.320761 | 0.963025 | 1.108694 | 0.408256 | 0.933011 | 1.734583 | 0.066716 | 0.926387 |
+| transfer | residual14 | 11 feed-forward | 0.467485 | 0.763102 | 0.986285 | 1.488525 | 0.268470 | 1.017204 | 1.229547 | 0.375488 | 0.984207 | 1.829584 | 0.049282 | 0.961429 |
+| transfer | residual14 | 12 attention | 0.432678 | 0.776377 | 0.964630 | 1.407098 | 0.288579 | 0.988847 | 1.137020 | 0.378281 | 0.907541 | 1.622523 | 0.092072 | 0.886427 |
+| transfer | residual14 | 12 feed-forward | 0.474929 | 0.755821 | 0.970749 | 1.524527 | 0.259533 | 1.028873 | 1.271472 | 0.322899 | 0.935871 | 1.694015 | 0.079112 | 0.915936 |
+| transfer | residual14 | 13 attention | 0.462769 | 0.753468 | 0.928060 | 1.604753 | 0.224535 | 1.033961 | 1.208688 | 0.292749 | 0.835326 | 1.534473 | 0.087116 | 0.823364 |
+| transfer | residual14 | 13 feed-forward | 0.489460 | 0.731172 | 0.886326 | 1.648561 | 0.200156 | 1.029989 | 1.211000 | 0.276501 | 0.812648 | 1.546659 | 0.073360 | 0.816355 |
+| transfer | residual14 | 14 attention | 0.489006 | 0.736461 | 0.913610 | 1.499714 | 0.246347 | 0.994946 | 0.874383 | 0.487616 | 0.822508 | 1.299842 | 0.197732 | 0.779918 |
+| transfer | residual14 | 14 feed-forward | 0.472316 | 0.737269 | 0.863291 | 1.529289 | 0.205410 | 0.961374 | 0.982889 | 0.429460 | 0.838514 | 1.309240 | 0.168921 | 0.750104 |
+| transfer | residual14 | 15 attention | 0.476069 | 0.742264 | 0.906656 | 1.159792 | 0.235305 | 0.699159 | 0.953416 | 0.413869 | 0.767004 | 1.041467 | 0.163973 | 0.425420 |
+| transfer | residual14 | 15 feed-forward | 0.477337 | 0.736724 | 0.878493 | 1.147960 | 0.224807 | 0.670337 | 0.927638 | 0.417236 | 0.736176 | 1.032252 | 0.169486 | 0.416423 |
+| transfer | residual14 | 16 attention | 0.510493 | 0.724939 | 0.914755 | 1.070751 | 0.224767 | 0.573008 | 0.892416 | 0.393272 | 0.610249 | 0.985580 | 0.184744 | 0.325138 |
+| transfer | residual14 | 16 feed-forward | 0.540525 | 0.708612 | 0.915144 | 1.084422 | 0.214491 | 0.575640 | 0.877876 | 0.409076 | 0.621724 | 0.973098 | 0.200087 | 0.314687 |
+| transfer | residual14 | 17 attention | 0.555693 | 0.707704 | 0.945484 | 1.166756 | 0.210810 | 0.670372 | 0.878616 | 0.411213 | 0.629643 | 0.982436 | 0.213865 | 0.381716 |
+| transfer | residual14 | 17 feed-forward | 0.532528 | 0.720544 | 0.947947 | 1.197942 | 0.205222 | 0.695179 | 0.913941 | 0.384334 | 0.632634 | 0.971207 | 0.226086 | 0.375489 |
+| transfer | residual14 | 18 attention | 0.495459 | 0.735715 | 0.927381 | 1.217017 | 0.193058 | 0.697327 | 0.915505 | 0.384454 | 0.636070 | 0.971445 | 0.225562 | 0.374971 |
+| transfer | residual14 | 18 feed-forward | 0.541939 | 0.720691 | 0.968348 | 1.250451 | 0.180271 | 0.712201 | 0.979208 | 0.354554 | 0.678463 | 0.990903 | 0.204937 | 0.386327 |
+| transfer | residual14 | 19 attention | 0.493038 | 0.747598 | 0.975502 | 1.347973 | 0.178439 | 0.794729 | 1.051263 | 0.334006 | 0.737519 | 0.973621 | 0.236216 | 0.407734 |
+| transfer | residual14 | 19 feed-forward | 0.499878 | 0.748528 | 0.993827 | 1.388818 | 0.169628 | 0.815841 | 1.120850 | 0.303681 | 0.765279 | 0.957185 | 0.252825 | 0.398102 |
+| transfer | residual14 | 20 attention | 0.464013 | 0.765073 | 0.987221 | 1.448784 | 0.154875 | 0.842458 | 1.095846 | 0.315392 | 0.757340 | 0.997681 | 0.200327 | 0.394778 |
+| transfer | residual14 | 20 feed-forward | 0.452046 | 0.763735 | 0.951719 | 1.446667 | 0.161983 | 0.849664 | 1.102615 | 0.311351 | 0.758066 | 0.980518 | 0.200354 | 0.344089 |
+| transfer | residual14 | 21 attention | 0.387321 | 0.797948 | 0.953004 | 1.446747 | 0.161383 | 0.848981 | 1.152119 | 0.321737 | 0.827339 | 0.949753 | 0.239153 | 0.322502 |
+| transfer | residual14 | 21 feed-forward | 0.367975 | 0.801263 | 0.901246 | 1.434473 | 0.150878 | 0.827071 | 1.139793 | 0.323080 | 0.817220 | 0.967342 | 0.211098 | 0.320203 |
+| transfer | residual14 | 22 attention | 0.394032 | 0.790023 | 0.924811 | 1.445826 | 0.150975 | 0.835533 | 1.157776 | 0.335888 | 0.856077 | 0.964382 | 0.215159 | 0.318481 |
+| transfer | residual14 | 22 feed-forward | 0.334879 | 0.819077 | 0.895013 | 1.427194 | 0.155937 | 0.827883 | 1.140821 | 0.339710 | 0.845896 | 0.979768 | 0.191887 | 0.320684 |
+| transfer | residual14 | 23 attention | 0.337845 | 0.820018 | 0.921383 | 1.534306 | 0.163208 | 0.912169 | 1.174022 | 0.343976 | 0.884661 | 0.964296 | 0.219165 | 0.330202 |
+| transfer | residual14 | 23 feed-forward | 0.314500 | 0.834015 | 0.934416 | 1.481223 | 0.183552 | 0.901128 | 1.188714 | 0.351674 | 0.910591 | 0.934479 | 0.262105 | 0.318475 |
+| transfer | residual14 | 24 attention | 0.294799 | 0.842904 | 0.915611 | 1.509189 | 0.177477 | 0.912791 | 1.196672 | 0.352865 | 0.919598 | 0.940382 | 0.253061 | 0.319557 |
+| transfer | residual14 | 24 feed-forward | 0.275909 | 0.852414 | 0.902597 | 1.507324 | 0.178594 | 0.912910 | 1.198330 | 0.356886 | 0.927585 | 0.937444 | 0.258818 | 0.325382 |
+| transfer | residual14 | 25 attention | 0.234142 | 0.875429 | 0.898178 | 1.534801 | 0.178443 | 0.931200 | 1.212740 | 0.360193 | 0.945409 | 0.940247 | 0.255718 | 0.330809 |
+| transfer | residual14 | 25 feed-forward | 0.315225 | 0.835575 | 0.951383 | 1.673062 | 0.157032 | 0.992329 | 1.312105 | 0.352783 | 1.013510 | 0.992388 | 0.192119 | 0.363285 |
+| transfer | residual14 | final norm | 0.407573 | 0.805386 | 1.042490 | 1.712494 | 0.149487 | 1.006715 | 1.330753 | 0.341196 | 1.009902 | 0.967884 | 0.226389 | 0.364724 |
+| transfer | joint14 | 0 attention | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 |
+| transfer | joint14 | 0 feed-forward | 0.007816 | 0.996671 | 0.962488 | 0.165155 | 0.913713 | 0.908609 | 0.125573 | 0.935120 | 0.930321 | 0.171700 | 0.910141 | 0.902631 |
+| transfer | joint14 | 1 attention | 0.014700 | 0.993822 | 0.945013 | 0.912526 | 0.523156 | 0.954687 | 0.437149 | 0.768755 | 0.936485 | 1.269537 | 0.316279 | 0.924200 |
+| transfer | joint14 | 1 feed-forward | 0.040220 | 0.982834 | 0.904207 | 1.134513 | 0.367224 | 0.886228 | 0.625059 | 0.657652 | 0.897577 | 1.379992 | 0.198980 | 0.846734 |
+| transfer | joint14 | 2 attention | 0.055236 | 0.975946 | 0.888162 | 1.165974 | 0.373760 | 0.926635 | 0.704062 | 0.609323 | 0.883797 | 1.568674 | 0.129449 | 0.894584 |
+| transfer | joint14 | 2 feed-forward | 0.091006 | 0.954681 | 0.905475 | 1.340950 | 0.257021 | 0.894995 | 0.906114 | 0.483485 | 0.857480 | 1.594099 | 0.082885 | 0.858107 |
+| transfer | joint14 | 3 attention | 0.092503 | 0.953965 | 0.903434 | 1.304602 | 0.299758 | 0.927815 | 0.803857 | 0.559120 | 0.900400 | 1.639694 | 0.073416 | 0.876587 |
+| transfer | joint14 | 3 feed-forward | 0.139791 | 0.928197 | 0.891592 | 1.374849 | 0.232972 | 0.888048 | 0.911158 | 0.487388 | 0.873010 | 1.626199 | 0.051402 | 0.844398 |
+| transfer | joint14 | 4 attention | 0.137603 | 0.928688 | 0.920621 | 1.408502 | 0.242636 | 0.926284 | 0.946020 | 0.507630 | 0.958970 | 1.676583 | 0.042639 | 0.866290 |
+| transfer | joint14 | 4 feed-forward | 0.178977 | 0.906105 | 0.904047 | 1.519442 | 0.173620 | 0.914960 | 1.073679 | 0.452958 | 0.981021 | 1.683030 | 0.027392 | 0.854302 |
+| transfer | joint14 | 5 attention | 0.171910 | 0.910445 | 0.939080 | 1.563285 | 0.194351 | 0.969630 | 1.145482 | 0.445929 | 1.032730 | 1.780656 | 0.023878 | 0.907749 |
+| transfer | joint14 | 5 feed-forward | 0.214167 | 0.887529 | 0.930820 | 1.635806 | 0.146799 | 0.957574 | 1.280522 | 0.381647 | 1.034469 | 1.766074 | 0.013962 | 0.889331 |
+| transfer | joint14 | 6 attention | 0.199247 | 0.895242 | 0.921790 | 1.560787 | 0.185244 | 0.956673 | 1.249241 | 0.405913 | 1.049346 | 1.780220 | 0.018925 | 0.902428 |
+| transfer | joint14 | 6 feed-forward | 0.209748 | 0.889263 | 0.912415 | 1.633916 | 0.143826 | 0.952900 | 1.400858 | 0.341080 | 1.060242 | 1.788076 | 0.013834 | 0.901678 |
+| transfer | joint14 | 7 attention | 0.196611 | 0.896705 | 0.923006 | 1.271432 | 0.267562 | 0.853241 | 0.893993 | 0.461550 | 0.788691 | 1.803908 | 0.021748 | 0.918621 |
+| transfer | joint14 | 7 feed-forward | 0.220656 | 0.885032 | 0.947786 | 1.404475 | 0.219118 | 0.891790 | 1.022162 | 0.403877 | 0.834318 | 1.875141 | 0.016690 | 0.952329 |
+| transfer | joint14 | 8 attention | 0.222825 | 0.883092 | 0.934830 | 1.277487 | 0.288401 | 0.888953 | 0.951803 | 0.452741 | 0.848693 | 1.830836 | 0.031901 | 0.943961 |
+| transfer | joint14 | 8 feed-forward | 0.265339 | 0.861629 | 0.949624 | 1.407835 | 0.241675 | 0.924494 | 1.068188 | 0.407267 | 0.891058 | 1.894098 | 0.024940 | 0.970837 |
+| transfer | joint14 | 9 attention | 0.247468 | 0.868610 | 0.912781 | 1.338725 | 0.323738 | 0.989718 | 1.086603 | 0.417983 | 0.929170 | 1.841310 | 0.033119 | 0.950947 |
+| transfer | joint14 | 9 feed-forward | 0.261823 | 0.861826 | 0.929406 | 1.514576 | 0.266541 | 1.031800 | 1.253196 | 0.355057 | 0.970899 | 1.877513 | 0.031298 | 0.968577 |
+| transfer | joint14 | 10 attention | 0.262465 | 0.862748 | 0.945202 | 1.428045 | 0.342943 | 1.081627 | 1.356589 | 0.461630 | 1.216409 | 1.787276 | 0.075293 | 0.965767 |
+| transfer | joint14 | 10 feed-forward | 0.316842 | 0.837918 | 0.975571 | 1.630493 | 0.295133 | 1.142243 | 1.621231 | 0.429186 | 1.326645 | 1.908339 | 0.053703 | 1.008282 |
+| transfer | joint14 | 11 attention | 0.305336 | 0.841008 | 0.953390 | 1.357351 | 0.400879 | 1.120639 | 1.289371 | 0.465988 | 1.177687 | 1.740635 | 0.104858 | 0.971824 |
+| transfer | joint14 | 11 feed-forward | 0.361451 | 0.816190 | 0.982371 | 1.564664 | 0.342405 | 1.168180 | 1.472659 | 0.422389 | 1.229279 | 1.814186 | 0.085699 | 0.992082 |
+| transfer | joint14 | 12 attention | 0.336267 | 0.829673 | 0.986594 | 1.573557 | 0.369418 | 1.212049 | 1.303577 | 0.435687 | 1.138112 | 1.635311 | 0.140119 | 0.949405 |
+| transfer | joint14 | 12 feed-forward | 0.386350 | 0.804008 | 0.985057 | 1.716355 | 0.335971 | 1.246593 | 1.490245 | 0.374920 | 1.169156 | 1.713129 | 0.114241 | 0.966403 |
+| transfer | joint14 | 13 attention | 0.391016 | 0.797414 | 0.961384 | 1.838627 | 0.302780 | 1.267302 | 1.354428 | 0.357277 | 1.051594 | 1.605144 | 0.116457 | 0.903036 |
+| transfer | joint14 | 13 feed-forward | 0.415355 | 0.776727 | 0.913325 | 1.892800 | 0.268781 | 1.251147 | 1.374071 | 0.327334 | 1.021033 | 1.608139 | 0.101580 | 0.888001 |
+| transfer | joint14 | 14 attention | 0.422078 | 0.777531 | 0.940725 | 1.748727 | 0.310787 | 1.230197 | 0.958370 | 0.531513 | 1.022303 | 1.489598 | 0.280934 | 1.034938 |
+| transfer | joint14 | 14 feed-forward | 0.405280 | 0.778369 | 0.883904 | 1.729018 | 0.274808 | 1.171769 | 1.075750 | 0.470259 | 1.015138 | 1.477790 | 0.248351 | 0.982836 |
+| transfer | joint14 | 15 attention | 0.412216 | 0.781200 | 0.931162 | 1.213622 | 0.294608 | 0.842710 | 1.039245 | 0.441149 | 0.924737 | 1.041088 | 0.245278 | 0.563474 |
+| transfer | joint14 | 15 feed-forward | 0.432286 | 0.768761 | 0.921341 | 1.213228 | 0.277062 | 0.815570 | 1.034956 | 0.422058 | 0.883673 | 1.034699 | 0.244145 | 0.551237 |
+| transfer | joint14 | 16 attention | 0.452791 | 0.760407 | 0.936502 | 1.062117 | 0.296905 | 0.684551 | 0.940477 | 0.409424 | 0.738217 | 0.956399 | 0.263644 | 0.424601 |
+| transfer | joint14 | 16 feed-forward | 0.478093 | 0.747856 | 0.941200 | 1.092566 | 0.274498 | 0.684273 | 0.919053 | 0.419603 | 0.728018 | 0.938846 | 0.278908 | 0.407885 |
+| transfer | joint14 | 17 attention | 0.490913 | 0.743316 | 0.951717 | 1.120618 | 0.264862 | 0.701635 | 0.895191 | 0.436960 | 0.730430 | 0.965036 | 0.268033 | 0.460070 |
+| transfer | joint14 | 17 feed-forward | 0.473421 | 0.753577 | 0.956800 | 1.149077 | 0.254843 | 0.717468 | 0.926761 | 0.417820 | 0.736149 | 0.945626 | 0.287597 | 0.455936 |
+| transfer | joint14 | 18 attention | 0.442745 | 0.765082 | 0.932700 | 1.183925 | 0.237795 | 0.728174 | 0.919017 | 0.417940 | 0.724031 | 0.939436 | 0.295460 | 0.458960 |
+| transfer | joint14 | 18 feed-forward | 0.504459 | 0.740125 | 0.968695 | 1.223084 | 0.221864 | 0.743696 | 0.975987 | 0.395024 | 0.758384 | 0.952588 | 0.289332 | 0.479860 |
+| transfer | joint14 | 19 attention | 0.457173 | 0.765610 | 0.973773 | 1.293767 | 0.217288 | 0.801224 | 1.066196 | 0.381540 | 0.841724 | 0.933401 | 0.320819 | 0.511414 |
+| transfer | joint14 | 19 feed-forward | 0.477779 | 0.760500 | 0.997438 | 1.331170 | 0.205565 | 0.816652 | 1.135225 | 0.360448 | 0.875373 | 0.907330 | 0.345397 | 0.508582 |
+| transfer | joint14 | 20 attention | 0.441930 | 0.775085 | 0.981696 | 1.359872 | 0.197332 | 0.828847 | 1.097407 | 0.371214 | 0.856195 | 0.945182 | 0.303355 | 0.496244 |
+| transfer | joint14 | 20 feed-forward | 0.445940 | 0.769115 | 0.962705 | 1.324991 | 0.210174 | 0.817763 | 1.116307 | 0.361939 | 0.859238 | 0.914486 | 0.316890 | 0.438979 |
+| transfer | joint14 | 21 attention | 0.387354 | 0.796654 | 0.945021 | 1.274436 | 0.210126 | 0.774563 | 1.156917 | 0.376324 | 0.922709 | 0.905671 | 0.319957 | 0.409644 |
+| transfer | joint14 | 21 feed-forward | 0.388862 | 0.788339 | 0.890029 | 1.275933 | 0.189857 | 0.748407 | 1.152219 | 0.367936 | 0.904216 | 0.938606 | 0.278248 | 0.404851 |
+| transfer | joint14 | 22 attention | 0.422479 | 0.772878 | 0.913662 | 1.286422 | 0.187824 | 0.755010 | 1.136395 | 0.380325 | 0.910458 | 0.933933 | 0.282687 | 0.400351 |
+| transfer | joint14 | 22 feed-forward | 0.374754 | 0.793860 | 0.864345 | 1.267147 | 0.182720 | 0.730930 | 1.139642 | 0.369595 | 0.895184 | 0.962766 | 0.246006 | 0.398601 |
+| transfer | joint14 | 23 attention | 0.378686 | 0.795733 | 0.904713 | 1.331732 | 0.197215 | 0.806005 | 1.210823 | 0.378038 | 0.972795 | 0.941938 | 0.280171 | 0.423118 |
+| transfer | joint14 | 23 feed-forward | 0.356593 | 0.809905 | 0.921879 | 1.255693 | 0.230301 | 0.785937 | 1.256039 | 0.385690 | 1.021926 | 0.904457 | 0.323323 | 0.418161 |
+| transfer | joint14 | 24 attention | 0.347054 | 0.812051 | 0.892560 | 1.288948 | 0.221836 | 0.803351 | 1.263596 | 0.385521 | 1.027566 | 0.909845 | 0.317104 | 0.419085 |
+| transfer | joint14 | 24 feed-forward | 0.338987 | 0.815171 | 0.874246 | 1.311357 | 0.220601 | 0.820620 | 1.276613 | 0.394187 | 1.051451 | 0.913221 | 0.316357 | 0.431697 |
+| transfer | joint14 | 25 attention | 0.291825 | 0.841596 | 0.852014 | 1.336411 | 0.218085 | 0.837740 | 1.276745 | 0.394812 | 1.052551 | 0.916565 | 0.313815 | 0.436473 |
+| transfer | joint14 | 25 feed-forward | 0.404455 | 0.779164 | 0.886645 | 1.463932 | 0.182756 | 0.887974 | 1.431438 | 0.357269 | 1.104985 | 0.968691 | 0.265161 | 0.462649 |
+| transfer | joint14 | final norm | 0.517850 | 0.761860 | 1.075356 | 1.633807 | 0.176722 | 0.992221 | 1.500002 | 0.355302 | 1.146656 | 0.978403 | 0.274040 | 0.505342 |
+| second | residual7 | 0 attention | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 |
+| second | residual7 | 0 feed-forward | 0.005406 | 0.997515 | 0.976474 | 0.113771 | 0.941405 | 0.937584 | 0.087308 | 0.955388 | 0.946836 | 0.118675 | 0.938795 | 0.935424 |
+| second | residual7 | 1 attention | 0.009939 | 0.995775 | 0.956952 | 0.785262 | 0.594367 | 0.966568 | 0.394665 | 0.791119 | 0.934415 | 1.225096 | 0.336986 | 0.918927 |
+| second | residual7 | 1 feed-forward | 0.017394 | 0.992808 | 0.937466 | 1.055488 | 0.439150 | 0.937488 | 0.548948 | 0.706982 | 0.927824 | 1.423850 | 0.213767 | 0.899001 |
+| second | residual7 | 2 attention | 0.023042 | 0.990153 | 0.931459 | 1.105308 | 0.414516 | 0.940948 | 0.617031 | 0.662881 | 0.900456 | 1.572048 | 0.146832 | 0.917292 |
+| second | residual7 | 2 feed-forward | 0.035749 | 0.982381 | 0.953735 | 1.342536 | 0.292321 | 0.946528 | 0.807130 | 0.558111 | 0.902519 | 1.687849 | 0.093151 | 0.927732 |
+| second | residual7 | 3 attention | 0.035583 | 0.982189 | 0.965516 | 1.137737 | 0.412089 | 0.966666 | 0.651472 | 0.655099 | 0.939049 | 1.755139 | 0.074657 | 0.946846 |
+| second | residual7 | 3 feed-forward | 0.057252 | 0.971050 | 0.957287 | 1.249280 | 0.340680 | 0.945116 | 0.755208 | 0.599462 | 0.937932 | 1.769079 | 0.052959 | 0.931528 |
+| second | residual7 | 4 attention | 0.051851 | 0.973736 | 0.977351 | 1.236627 | 0.360874 | 0.966561 | 0.717854 | 0.626361 | 0.958299 | 1.795443 | 0.056699 | 0.950376 |
+| second | residual7 | 4 feed-forward | 0.082003 | 0.958304 | 0.976990 | 1.400916 | 0.282160 | 0.975363 | 0.849846 | 0.571483 | 0.991529 | 1.818509 | 0.041516 | 0.947183 |
+| second | residual7 | 5 attention | 0.075571 | 0.961569 | 0.975189 | 1.370234 | 0.307234 | 0.988869 | 0.845596 | 0.576969 | 0.999448 | 1.832531 | 0.041725 | 0.955110 |
+| second | residual7 | 5 feed-forward | 0.100642 | 0.948844 | 0.979597 | 1.482050 | 0.247898 | 0.985125 | 0.979468 | 0.509723 | 0.998890 | 1.837193 | 0.036138 | 0.951833 |
+| second | residual7 | 6 attention | 0.095270 | 0.951642 | 0.981528 | 1.386421 | 0.304346 | 0.996479 | 0.911495 | 0.544188 | 0.999858 | 1.841046 | 0.033903 | 0.951615 |
+| second | residual7 | 6 feed-forward | 0.112269 | 0.943068 | 0.983634 | 1.499690 | 0.240013 | 0.986535 | 1.038020 | 0.480977 | 0.999975 | 1.860201 | 0.026497 | 0.954345 |
+| second | residual7 | 7 attention | 0.102806 | 0.947731 | 0.979340 | 1.059246 | 0.446573 | 0.955172 | 0.642680 | 0.625940 | 0.811631 | 1.853820 | 0.035522 | 0.960228 |
+| second | residual7 | 7 feed-forward | 0.126196 | 0.935557 | 0.973802 | 1.183532 | 0.384241 | 0.959717 | 0.756172 | 0.560137 | 0.824570 | 1.880146 | 0.026112 | 0.964636 |
+| second | residual7 | 8 attention | 0.128157 | 0.934102 | 0.960636 | 1.015697 | 0.442796 | 0.902975 | 0.640076 | 0.619187 | 0.772385 | 1.841490 | 0.037677 | 0.955778 |
+| second | residual7 | 8 feed-forward | 0.147044 | 0.925089 | 0.978329 | 1.139555 | 0.391733 | 0.933037 | 0.722011 | 0.572161 | 0.794374 | 1.901496 | 0.026164 | 0.975996 |
+| second | residual7 | 9 attention | 0.127094 | 0.934456 | 0.951839 | 0.916677 | 0.525263 | 0.964101 | 0.706171 | 0.592965 | 0.833337 | 1.862562 | 0.031535 | 0.960813 |
+| second | residual7 | 9 feed-forward | 0.140506 | 0.927732 | 0.962281 | 1.061157 | 0.459261 | 0.980872 | 0.810601 | 0.536354 | 0.849845 | 1.875851 | 0.028004 | 0.964291 |
+| second | residual7 | 10 attention | 0.136368 | 0.930144 | 0.969325 | 1.024666 | 0.575154 | 1.171366 | 0.839118 | 0.619273 | 1.091096 | 1.778280 | 0.110305 | 0.999376 |
+| second | residual7 | 10 feed-forward | 0.170777 | 0.913736 | 0.989174 | 1.188434 | 0.533137 | 1.220647 | 0.975716 | 0.594047 | 1.167290 | 1.863874 | 0.092561 | 1.026607 |
+| second | residual7 | 11 attention | 0.169850 | 0.913096 | 0.973049 | 0.977457 | 0.633924 | 1.249810 | 0.822331 | 0.625985 | 1.088789 | 1.673018 | 0.178619 | 1.018215 |
+| second | residual7 | 11 feed-forward | 0.195383 | 0.899915 | 0.972239 | 1.107622 | 0.594944 | 1.274342 | 0.911671 | 0.594172 | 1.108674 | 1.715785 | 0.157130 | 1.017639 |
+| second | residual7 | 12 attention | 0.183624 | 0.905984 | 0.972558 | 1.260714 | 0.611350 | 1.407882 | 0.870504 | 0.622404 | 1.130233 | 1.566913 | 0.254633 | 1.049461 |
+| second | residual7 | 12 feed-forward | 0.199780 | 0.895604 | 0.939040 | 1.361921 | 0.576573 | 1.409854 | 0.952751 | 0.578722 | 1.115071 | 1.612611 | 0.220261 | 1.033357 |
+| second | residual7 | 13 attention | 0.202809 | 0.893699 | 0.932523 | 1.413528 | 0.560378 | 1.413344 | 0.934549 | 0.600296 | 1.143348 | 1.542691 | 0.296065 | 1.090009 |
+| second | residual7 | 13 feed-forward | 0.210359 | 0.888786 | 0.906102 | 1.474826 | 0.525220 | 1.391638 | 0.961393 | 0.585367 | 1.136771 | 1.569215 | 0.268886 | 1.069833 |
+| second | residual7 | 14 attention | 0.217334 | 0.886193 | 0.937888 | 1.151685 | 0.574136 | 1.267907 | 0.789360 | 0.701079 | 1.231054 | 1.143987 | 0.508909 | 1.143713 |
+| second | residual7 | 14 feed-forward | 0.217862 | 0.885514 | 0.930209 | 1.210045 | 0.542757 | 1.253130 | 0.879029 | 0.655483 | 1.211079 | 1.166694 | 0.487976 | 1.124227 |
+| second | residual7 | 15 attention | 0.211654 | 0.892006 | 0.977608 | 0.855946 | 0.602746 | 1.070985 | 0.798920 | 0.654939 | 1.132291 | 0.743169 | 0.565100 | 0.815116 |
+| second | residual7 | 15 feed-forward | 0.217196 | 0.889106 | 0.976885 | 0.857490 | 0.591511 | 1.046895 | 0.775223 | 0.655548 | 1.108279 | 0.776322 | 0.546666 | 0.820828 |
+| second | residual7 | 16 attention | 0.228447 | 0.884521 | 0.988563 | 0.748964 | 0.600642 | 0.931904 | 0.648482 | 0.656233 | 0.937523 | 0.694358 | 0.572963 | 0.723442 |
+| second | residual7 | 16 feed-forward | 0.239872 | 0.881861 | 1.014338 | 0.767934 | 0.584939 | 0.916734 | 0.710162 | 0.623497 | 0.937997 | 0.709733 | 0.571182 | 0.760869 |
+| second | residual7 | 17 attention | 0.255331 | 0.876202 | 1.028061 | 0.757376 | 0.584367 | 0.898789 | 0.668128 | 0.624533 | 0.865716 | 0.757528 | 0.539353 | 0.759421 |
+| second | residual7 | 17 feed-forward | 0.258285 | 0.877516 | 1.045799 | 0.785384 | 0.565789 | 0.890599 | 0.746966 | 0.580062 | 0.868919 | 0.770785 | 0.530916 | 0.760387 |
+| second | residual7 | 18 attention | 0.251355 | 0.877819 | 1.025877 | 0.800674 | 0.566107 | 0.914176 | 0.739677 | 0.577618 | 0.848394 | 0.760444 | 0.536787 | 0.757204 |
+| second | residual7 | 18 feed-forward | 0.272216 | 0.871938 | 1.052196 | 0.850129 | 0.542305 | 0.922073 | 0.779660 | 0.548951 | 0.833570 | 0.830225 | 0.498860 | 0.780081 |
+| second | residual7 | 19 attention | 0.248149 | 0.880002 | 1.030179 | 0.868455 | 0.547164 | 0.956851 | 0.776982 | 0.553817 | 0.843119 | 0.782287 | 0.528529 | 0.776783 |
+| second | residual7 | 19 feed-forward | 0.249644 | 0.882068 | 1.048464 | 0.912868 | 0.522204 | 0.952976 | 0.839665 | 0.522557 | 0.858311 | 0.762318 | 0.536348 | 0.759927 |
+| second | residual7 | 20 attention | 0.232173 | 0.887331 | 1.027082 | 0.918095 | 0.522579 | 0.959824 | 0.818781 | 0.525992 | 0.834939 | 0.753084 | 0.539792 | 0.750648 |
+| second | residual7 | 20 feed-forward | 0.223558 | 0.891054 | 1.023477 | 0.919837 | 0.521085 | 0.958539 | 0.839159 | 0.505703 | 0.813752 | 0.696840 | 0.572261 | 0.728217 |
+| second | residual7 | 21 attention | 0.197029 | 0.902233 | 1.007363 | 0.870229 | 0.537136 | 0.935563 | 0.896351 | 0.465049 | 0.800640 | 0.638897 | 0.604917 | 0.674359 |
+| second | residual7 | 21 feed-forward | 0.173976 | 0.912871 | 0.998366 | 0.896451 | 0.520911 | 0.930543 | 0.942442 | 0.442304 | 0.813890 | 0.679952 | 0.574511 | 0.674585 |
+| second | residual7 | 22 attention | 0.184603 | 0.909051 | 1.013824 | 0.883000 | 0.528754 | 0.931967 | 0.944610 | 0.443929 | 0.820338 | 0.662858 | 0.586673 | 0.670592 |
+| second | residual7 | 22 feed-forward | 0.160744 | 0.919172 | 0.994144 | 0.894991 | 0.516866 | 0.919535 | 0.977539 | 0.416062 | 0.804194 | 0.694979 | 0.564137 | 0.679160 |
+| second | residual7 | 23 attention | 0.159518 | 0.920975 | 1.008795 | 0.884725 | 0.527987 | 0.932332 | 0.984911 | 0.407103 | 0.795232 | 0.676205 | 0.577912 | 0.678840 |
+| second | residual7 | 23 feed-forward | 0.138289 | 0.932714 | 1.023508 | 0.837489 | 0.557168 | 0.941778 | 1.026015 | 0.379749 | 0.792333 | 0.615991 | 0.622904 | 0.686153 |
+| second | residual7 | 24 attention | 0.129787 | 0.934752 | 0.994321 | 0.855775 | 0.554287 | 0.958030 | 1.018957 | 0.388941 | 0.801533 | 0.619832 | 0.620843 | 0.693491 |
+| second | residual7 | 24 feed-forward | 0.110868 | 0.944503 | 0.998865 | 0.849746 | 0.555509 | 0.953423 | 1.032336 | 0.376080 | 0.792941 | 0.623571 | 0.618037 | 0.692470 |
+| second | residual7 | 25 attention | 0.090019 | 0.954330 | 0.981996 | 0.868490 | 0.556008 | 0.977476 | 1.037348 | 0.376078 | 0.798905 | 0.626219 | 0.618179 | 0.709637 |
+| second | residual7 | 25 feed-forward | 0.111687 | 0.944980 | 1.013342 | 0.902558 | 0.541684 | 0.984381 | 1.073278 | 0.362734 | 0.815342 | 0.690862 | 0.579133 | 0.741170 |
+| second | residual7 | final norm | 0.140410 | 0.931203 | 1.018085 | 0.866564 | 0.555644 | 0.974339 | 1.022966 | 0.385114 | 0.798972 | 0.645712 | 0.606907 | 0.725433 |
+| second | joint7 | 0 attention | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 |
+| second | joint7 | 0 feed-forward | 0.003630 | 0.998309 | 0.982453 | 0.077511 | 0.960468 | 0.957529 | 0.055772 | 0.971734 | 0.965547 | 0.080605 | 0.958855 | 0.956274 |
+| second | joint7 | 1 attention | 0.006566 | 0.997222 | 0.965333 | 0.805842 | 0.586796 | 0.974315 | 0.370444 | 0.804436 | 0.936956 | 1.242438 | 0.337484 | 0.934421 |
+| second | joint7 | 1 feed-forward | 0.015254 | 0.993651 | 0.942689 | 1.084358 | 0.428384 | 0.945946 | 0.543673 | 0.708610 | 0.922623 | 1.452961 | 0.208162 | 0.912642 |
+| second | joint7 | 2 attention | 0.020989 | 0.991126 | 0.933513 | 1.120648 | 0.411026 | 0.949162 | 0.616782 | 0.666269 | 0.912634 | 1.589602 | 0.154119 | 0.937288 |
+| second | joint7 | 2 feed-forward | 0.035963 | 0.982361 | 0.950804 | 1.327524 | 0.299934 | 0.946065 | 0.816780 | 0.555193 | 0.908773 | 1.681187 | 0.103477 | 0.935279 |
+| second | joint7 | 3 attention | 0.035130 | 0.982498 | 0.961700 | 1.128138 | 0.409064 | 0.952637 | 0.660330 | 0.650706 | 0.940097 | 1.737182 | 0.086074 | 0.948971 |
+| second | joint7 | 3 feed-forward | 0.056304 | 0.971536 | 0.957886 | 1.258817 | 0.330422 | 0.937049 | 0.753330 | 0.599597 | 0.935522 | 1.748289 | 0.064990 | 0.932465 |
+| second | joint7 | 4 attention | 0.051676 | 0.973831 | 0.978668 | 1.242805 | 0.353648 | 0.960173 | 0.723689 | 0.628569 | 0.973225 | 1.809171 | 0.054398 | 0.955581 |
+| second | joint7 | 4 feed-forward | 0.076152 | 0.961362 | 0.980572 | 1.407092 | 0.278630 | 0.974854 | 0.854504 | 0.573372 | 1.001460 | 1.847806 | 0.036431 | 0.957916 |
+| second | joint7 | 5 attention | 0.069965 | 0.964545 | 0.982232 | 1.381500 | 0.305368 | 0.994389 | 0.846988 | 0.585452 | 1.021047 | 1.869184 | 0.035614 | 0.968595 |
+| second | joint7 | 5 feed-forward | 0.089864 | 0.954805 | 0.993741 | 1.508376 | 0.244613 | 0.998412 | 0.979340 | 0.522856 | 1.025568 | 1.903745 | 0.024245 | 0.975209 |
+| second | joint7 | 6 attention | 0.084937 | 0.957238 | 0.992478 | 1.401624 | 0.307999 | 1.012617 | 0.913143 | 0.560579 | 1.037435 | 1.891299 | 0.027744 | 0.972238 |
+| second | joint7 | 6 feed-forward | 0.095105 | 0.952317 | 0.997184 | 1.505879 | 0.253072 | 1.008005 | 1.030090 | 0.503384 | 1.035818 | 1.902683 | 0.021248 | 0.971582 |
+| second | joint7 | 7 attention | 0.088870 | 0.955329 | 0.994355 | 1.057177 | 0.479888 | 1.016050 | 0.687077 | 0.644362 | 0.964174 | 1.895978 | 0.037363 | 0.984662 |
+| second | joint7 | 7 feed-forward | 0.094164 | 0.952287 | 0.984134 | 1.162981 | 0.425163 | 1.011460 | 0.782302 | 0.596439 | 0.967980 | 1.927388 | 0.027050 | 0.990439 |
+| second | joint7 | 8 attention | 0.095367 | 0.951432 | 0.975731 | 0.980408 | 0.491482 | 0.962611 | 0.638946 | 0.649982 | 0.897820 | 1.887407 | 0.040649 | 0.983548 |
+| second | joint7 | 8 feed-forward | 0.112088 | 0.943052 | 0.980938 | 1.094674 | 0.441629 | 0.979875 | 0.725641 | 0.603894 | 0.904441 | 1.929254 | 0.032551 | 0.997078 |
+| second | joint7 | 9 attention | 0.095888 | 0.950858 | 0.955134 | 0.848392 | 0.576048 | 1.000575 | 0.726949 | 0.616847 | 0.944643 | 1.887151 | 0.044152 | 0.987073 |
+| second | joint7 | 9 feed-forward | 0.101258 | 0.948183 | 0.965777 | 0.984145 | 0.520616 | 1.025776 | 0.803205 | 0.581585 | 0.957679 | 1.910069 | 0.039417 | 0.994207 |
+| second | joint7 | 10 attention | 0.098009 | 0.950115 | 0.977108 | 0.919900 | 0.628145 | 1.188919 | 0.927401 | 0.645589 | 1.232263 | 1.862806 | 0.155739 | 1.097578 |
+| second | joint7 | 10 feed-forward | 0.125799 | 0.936812 | 0.995266 | 1.052075 | 0.589462 | 1.221554 | 1.111638 | 0.613055 | 1.311249 | 1.937899 | 0.128180 | 1.105077 |
+| second | joint7 | 11 attention | 0.123087 | 0.937704 | 0.986441 | 0.767449 | 0.693114 | 1.190966 | 0.883607 | 0.650297 | 1.203916 | 1.720012 | 0.221964 | 1.099050 |
+| second | joint7 | 11 feed-forward | 0.146003 | 0.925919 | 0.983621 | 0.876532 | 0.658113 | 1.214569 | 0.990355 | 0.616865 | 1.225861 | 1.775900 | 0.201987 | 1.105701 |
+| second | joint7 | 12 attention | 0.135701 | 0.931166 | 0.983820 | 0.942368 | 0.684452 | 1.325422 | 0.877743 | 0.649937 | 1.197806 | 1.582225 | 0.305307 | 1.127156 |
+| second | joint7 | 12 feed-forward | 0.153468 | 0.921061 | 0.963738 | 1.049755 | 0.651010 | 1.339174 | 0.968019 | 0.608246 | 1.189608 | 1.628920 | 0.275005 | 1.114379 |
+| second | joint7 | 13 attention | 0.150921 | 0.922728 | 0.971190 | 1.105807 | 0.638800 | 1.355648 | 0.971565 | 0.625732 | 1.228315 | 1.555198 | 0.351349 | 1.175147 |
+| second | joint7 | 13 feed-forward | 0.160204 | 0.917311 | 0.958092 | 1.180045 | 0.604135 | 1.342392 | 0.997682 | 0.617018 | 1.232155 | 1.599270 | 0.324950 | 1.164511 |
+| second | joint7 | 14 attention | 0.166320 | 0.915141 | 0.976809 | 1.004272 | 0.646737 | 1.296769 | 0.757732 | 0.728500 | 1.265570 | 1.127150 | 0.537865 | 1.183194 |
+| second | joint7 | 14 feed-forward | 0.171189 | 0.912289 | 0.971116 | 1.066308 | 0.617070 | 1.285713 | 0.840424 | 0.687912 | 1.247954 | 1.145315 | 0.514734 | 1.155254 |
+| second | joint7 | 15 attention | 0.166661 | 0.916623 | 0.999436 | 0.767637 | 0.653963 | 1.095897 | 0.760856 | 0.683939 | 1.162091 | 0.752050 | 0.566844 | 0.837697 |
+| second | joint7 | 15 feed-forward | 0.180155 | 0.909484 | 0.995016 | 0.779181 | 0.639030 | 1.072089 | 0.751117 | 0.679912 | 1.141863 | 0.786005 | 0.544597 | 0.831984 |
+| second | joint7 | 16 attention | 0.197833 | 0.902067 | 1.009579 | 0.689824 | 0.649283 | 0.983039 | 0.596480 | 0.700194 | 0.994729 | 0.686540 | 0.582027 | 0.741072 |
+| second | joint7 | 16 feed-forward | 0.214248 | 0.896755 | 1.032463 | 0.715447 | 0.634675 | 0.978562 | 0.637047 | 0.681480 | 1.000009 | 0.674252 | 0.591701 | 0.747782 |
+| second | joint7 | 17 attention | 0.225487 | 0.892656 | 1.042063 | 0.700979 | 0.631798 | 0.948261 | 0.605317 | 0.676576 | 0.927719 | 0.703985 | 0.571864 | 0.747969 |
+| second | joint7 | 17 feed-forward | 0.231774 | 0.892004 | 1.057666 | 0.737133 | 0.610455 | 0.941798 | 0.678048 | 0.637528 | 0.928200 | 0.727467 | 0.556718 | 0.750113 |
+| second | joint7 | 18 attention | 0.223512 | 0.891986 | 1.030369 | 0.751777 | 0.611350 | 0.965648 | 0.667598 | 0.636161 | 0.905046 | 0.732398 | 0.556501 | 0.761663 |
+| second | joint7 | 18 feed-forward | 0.249162 | 0.883655 | 1.056882 | 0.827233 | 0.580392 | 0.985470 | 0.709044 | 0.611008 | 0.898016 | 0.814883 | 0.515396 | 0.799150 |
+| second | joint7 | 19 attention | 0.227278 | 0.889605 | 1.026264 | 0.847354 | 0.582318 | 1.014116 | 0.719743 | 0.606517 | 0.902501 | 0.782889 | 0.531847 | 0.788264 |
+| second | joint7 | 19 feed-forward | 0.231582 | 0.890552 | 1.047600 | 0.916716 | 0.550206 | 1.018653 | 0.799300 | 0.567159 | 0.914967 | 0.797146 | 0.520879 | 0.782530 |
+| second | joint7 | 20 attention | 0.214790 | 0.895147 | 1.021944 | 0.914608 | 0.551831 | 1.019938 | 0.779328 | 0.571114 | 0.895920 | 0.794140 | 0.518635 | 0.769875 |
+| second | joint7 | 20 feed-forward | 0.212152 | 0.896241 | 1.020335 | 0.919839 | 0.545578 | 1.011940 | 0.803759 | 0.548547 | 0.872064 | 0.756065 | 0.533156 | 0.733955 |
+| second | joint7 | 21 attention | 0.179997 | 0.910176 | 1.001917 | 0.850146 | 0.561243 | 0.967617 | 0.863347 | 0.507512 | 0.855240 | 0.691079 | 0.565531 | 0.669955 |
+| second | joint7 | 21 feed-forward | 0.172352 | 0.912327 | 0.980822 | 0.883303 | 0.542539 | 0.964025 | 0.900299 | 0.487351 | 0.858578 | 0.733296 | 0.533009 | 0.664899 |
+| second | joint7 | 22 attention | 0.177874 | 0.911291 | 1.002535 | 0.871655 | 0.551686 | 0.971223 | 0.911221 | 0.485160 | 0.868045 | 0.715821 | 0.547313 | 0.671298 |
+| second | joint7 | 22 feed-forward | 0.157656 | 0.919324 | 0.972363 | 0.887511 | 0.529944 | 0.940251 | 0.919397 | 0.468393 | 0.840937 | 0.742350 | 0.526286 | 0.665306 |
+| second | joint7 | 23 attention | 0.154580 | 0.921181 | 0.977342 | 0.871069 | 0.540715 | 0.944994 | 0.935728 | 0.451561 | 0.825239 | 0.726688 | 0.538102 | 0.665547 |
+| second | joint7 | 23 feed-forward | 0.135610 | 0.931616 | 0.990933 | 0.833546 | 0.566400 | 0.959280 | 0.975010 | 0.430676 | 0.831291 | 0.681680 | 0.573265 | 0.674817 |
+| second | joint7 | 24 attention | 0.126848 | 0.934826 | 0.962161 | 0.847668 | 0.566486 | 0.977065 | 0.967229 | 0.438119 | 0.837089 | 0.683554 | 0.573371 | 0.684313 |
+| second | joint7 | 24 feed-forward | 0.106911 | 0.945442 | 0.973221 | 0.847623 | 0.566498 | 0.977038 | 0.989439 | 0.423178 | 0.833687 | 0.689338 | 0.569711 | 0.687642 |
+| second | joint7 | 25 attention | 0.085522 | 0.956303 | 0.962465 | 0.866156 | 0.565847 | 0.997518 | 0.992880 | 0.422522 | 0.836532 | 0.696054 | 0.567680 | 0.703010 |
+| second | joint7 | 25 feed-forward | 0.109234 | 0.944229 | 0.972565 | 0.908674 | 0.550604 | 1.010863 | 0.997477 | 0.426424 | 0.849879 | 0.757890 | 0.533324 | 0.739053 |
+| second | joint7 | final norm | 0.144357 | 0.929587 | 1.021728 | 0.909088 | 0.563378 | 1.039279 | 0.996855 | 0.442881 | 0.882196 | 0.728298 | 0.557947 | 0.756953 |
+| second | residual14 | 0 attention | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 |
+| second | residual14 | 0 feed-forward | 0.011709 | 0.995274 | 0.947535 | 0.224975 | 0.880370 | 0.875271 | 0.175158 | 0.908208 | 0.908013 | 0.234131 | 0.875176 | 0.867130 |
+| second | residual14 | 1 attention | 0.024564 | 0.990087 | 0.920551 | 0.874183 | 0.550530 | 0.971560 | 0.477962 | 0.743054 | 0.916521 | 1.307221 | 0.290780 | 0.916698 |
+| second | residual14 | 1 feed-forward | 0.043776 | 0.981867 | 0.893328 | 1.127080 | 0.391339 | 0.920703 | 0.654173 | 0.642147 | 0.900072 | 1.437434 | 0.183824 | 0.870282 |
+| second | residual14 | 2 attention | 0.055556 | 0.974683 | 0.900094 | 1.178797 | 0.378318 | 0.945699 | 0.748748 | 0.595526 | 0.917083 | 1.614632 | 0.129377 | 0.923965 |
+| second | residual14 | 2 feed-forward | 0.084208 | 0.957488 | 0.926001 | 1.359738 | 0.266950 | 0.923457 | 0.960321 | 0.479871 | 0.916446 | 1.675805 | 0.083341 | 0.909629 |
+| second | residual14 | 3 attention | 0.084657 | 0.957044 | 0.932746 | 1.270219 | 0.356869 | 0.987404 | 0.824370 | 0.560901 | 0.933701 | 1.735868 | 0.070900 | 0.931653 |
+| second | residual14 | 3 feed-forward | 0.129816 | 0.932888 | 0.923156 | 1.358927 | 0.280492 | 0.942008 | 0.940957 | 0.485519 | 0.905858 | 1.715034 | 0.048641 | 0.895636 |
+| second | residual14 | 4 attention | 0.131275 | 0.932165 | 0.946553 | 1.353257 | 0.300341 | 0.966271 | 0.929851 | 0.514547 | 0.955692 | 1.754523 | 0.047249 | 0.917166 |
+| second | residual14 | 4 feed-forward | 0.187882 | 0.901177 | 0.902063 | 1.446596 | 0.231295 | 0.938467 | 1.053627 | 0.448437 | 0.953138 | 1.717514 | 0.031567 | 0.879218 |
+| second | residual14 | 5 attention | 0.188116 | 0.901690 | 0.935768 | 1.488181 | 0.248922 | 0.990638 | 1.139617 | 0.439293 | 1.016004 | 1.803517 | 0.030779 | 0.927699 |
+| second | residual14 | 5 feed-forward | 0.236723 | 0.875164 | 0.926488 | 1.580274 | 0.186788 | 0.971112 | 1.296338 | 0.369199 | 1.026958 | 1.765185 | 0.026143 | 0.901282 |
+| second | residual14 | 6 attention | 0.222180 | 0.882626 | 0.917376 | 1.531943 | 0.226601 | 0.990336 | 1.265053 | 0.385893 | 1.029296 | 1.785077 | 0.020706 | 0.906994 |
+| second | residual14 | 6 feed-forward | 0.249741 | 0.866602 | 0.893810 | 1.592081 | 0.175703 | 0.964976 | 1.412610 | 0.314455 | 1.029641 | 1.771051 | 0.014522 | 0.892737 |
+| second | residual14 | 7 attention | 0.232999 | 0.876910 | 0.921282 | 1.301612 | 0.291717 | 0.913578 | 0.917004 | 0.427633 | 0.743662 | 1.794392 | 0.021085 | 0.912621 |
+| second | residual14 | 7 feed-forward | 0.290490 | 0.848898 | 0.954344 | 1.460393 | 0.230833 | 0.947545 | 1.059374 | 0.366202 | 0.806063 | 1.863122 | 0.011424 | 0.940538 |
+| second | residual14 | 8 attention | 0.301977 | 0.845621 | 0.976206 | 1.393290 | 0.277029 | 0.962620 | 1.024187 | 0.392751 | 0.815173 | 1.883564 | 0.019864 | 0.960054 |
+| second | residual14 | 8 feed-forward | 0.369707 | 0.816916 | 1.009424 | 1.564750 | 0.232731 | 1.019442 | 1.160750 | 0.342525 | 0.869851 | 1.976302 | 0.017045 | 1.005272 |
+| second | residual14 | 9 attention | 0.321287 | 0.832025 | 0.948439 | 1.323488 | 0.265608 | 0.893330 | 1.142810 | 0.345468 | 0.857481 | 1.911820 | 0.019214 | 0.974300 |
+| second | residual14 | 9 feed-forward | 0.347372 | 0.818348 | 0.948983 | 1.427365 | 0.221873 | 0.912230 | 1.280182 | 0.282482 | 0.882464 | 1.892260 | 0.016852 | 0.961597 |
+| second | residual14 | 10 attention | 0.349982 | 0.818048 | 0.956554 | 1.276004 | 0.281762 | 0.877911 | 1.144020 | 0.386079 | 0.927446 | 1.802340 | 0.039010 | 0.935594 |
+| second | residual14 | 10 feed-forward | 0.429969 | 0.780676 | 0.979233 | 1.409901 | 0.243758 | 0.928826 | 1.281506 | 0.354879 | 0.993192 | 1.880797 | 0.030897 | 0.969913 |
+| second | residual14 | 11 attention | 0.401644 | 0.788582 | 0.941897 | 1.188453 | 0.355894 | 0.917243 | 1.129871 | 0.406492 | 0.949730 | 1.730724 | 0.065037 | 0.922331 |
+| second | residual14 | 11 feed-forward | 0.466751 | 0.763387 | 0.985899 | 1.329212 | 0.303452 | 0.952524 | 1.253455 | 0.375190 | 1.003061 | 1.820565 | 0.047663 | 0.954766 |
+| second | residual14 | 12 attention | 0.432816 | 0.776306 | 0.964631 | 1.264019 | 0.323469 | 0.930635 | 1.152377 | 0.377548 | 0.920612 | 1.627944 | 0.089857 | 0.887365 |
+| second | residual14 | 12 feed-forward | 0.475091 | 0.755697 | 0.970568 | 1.370892 | 0.284725 | 0.957004 | 1.286654 | 0.323613 | 0.949216 | 1.699525 | 0.070508 | 0.909851 |
+| second | residual14 | 13 attention | 0.463837 | 0.752870 | 0.927943 | 1.463597 | 0.258502 | 0.986801 | 1.228699 | 0.289777 | 0.848945 | 1.585202 | 0.085787 | 0.855567 |
+| second | residual14 | 13 feed-forward | 0.490136 | 0.730628 | 0.885398 | 1.504997 | 0.229708 | 0.976543 | 1.236729 | 0.272282 | 0.829836 | 1.583125 | 0.072514 | 0.839576 |
+| second | residual14 | 14 attention | 0.489521 | 0.735992 | 0.912640 | 1.430949 | 0.249105 | 0.951246 | 0.896650 | 0.483671 | 0.845040 | 1.191113 | 0.263621 | 0.774120 |
+| second | residual14 | 14 feed-forward | 0.472166 | 0.737187 | 0.862132 | 1.454719 | 0.220659 | 0.930172 | 1.007312 | 0.425269 | 0.859049 | 1.213698 | 0.227306 | 0.742443 |
+| second | residual14 | 15 attention | 0.475300 | 0.742811 | 0.907336 | 1.097876 | 0.282738 | 0.704421 | 0.965274 | 0.414631 | 0.785028 | 1.016492 | 0.207605 | 0.451721 |
+| second | residual14 | 15 feed-forward | 0.477275 | 0.736884 | 0.879270 | 1.083997 | 0.269261 | 0.664859 | 0.941716 | 0.416197 | 0.755219 | 1.015291 | 0.199146 | 0.433561 |
+| second | residual14 | 16 attention | 0.509200 | 0.725646 | 0.914756 | 1.042023 | 0.256840 | 0.585459 | 0.891631 | 0.398557 | 0.623232 | 0.961570 | 0.223688 | 0.331421 |
+| second | residual14 | 16 feed-forward | 0.538053 | 0.709984 | 0.915241 | 1.055195 | 0.240189 | 0.576173 | 0.877045 | 0.412611 | 0.630081 | 0.956594 | 0.223698 | 0.305156 |
+| second | residual14 | 17 attention | 0.552768 | 0.709109 | 0.944912 | 1.172694 | 0.221250 | 0.692043 | 0.874523 | 0.420660 | 0.647549 | 0.973672 | 0.222019 | 0.373560 |
+| second | residual14 | 17 feed-forward | 0.529156 | 0.721918 | 0.946245 | 1.222584 | 0.199606 | 0.711882 | 0.911060 | 0.393507 | 0.650232 | 0.982305 | 0.205681 | 0.362554 |
+| second | residual14 | 18 attention | 0.491775 | 0.737370 | 0.925754 | 1.243311 | 0.182254 | 0.708113 | 0.911206 | 0.395831 | 0.656384 | 0.983564 | 0.201013 | 0.355835 |
+| second | residual14 | 18 feed-forward | 0.537879 | 0.722101 | 0.965636 | 1.282787 | 0.165748 | 0.722757 | 0.978299 | 0.368308 | 0.705874 | 1.007981 | 0.168263 | 0.358772 |
+| second | residual14 | 19 attention | 0.491373 | 0.747887 | 0.973070 | 1.412142 | 0.143741 | 0.801620 | 1.074772 | 0.340978 | 0.778057 | 1.025330 | 0.162141 | 0.389340 |
+| second | residual14 | 19 feed-forward | 0.498921 | 0.748360 | 0.991186 | 1.469463 | 0.132679 | 0.830581 | 1.143881 | 0.317240 | 0.811732 | 1.038049 | 0.141754 | 0.382882 |
+| second | residual14 | 20 attention | 0.463586 | 0.764684 | 0.984521 | 1.498963 | 0.133862 | 0.852807 | 1.120938 | 0.327896 | 0.805863 | 1.046780 | 0.130196 | 0.382647 |
+| second | residual14 | 20 feed-forward | 0.451381 | 0.763773 | 0.950136 | 1.481859 | 0.143874 | 0.852788 | 1.130397 | 0.328813 | 0.817193 | 1.038493 | 0.117002 | 0.345438 |
+| second | residual14 | 21 attention | 0.386369 | 0.797975 | 0.950073 | 1.500664 | 0.143358 | 0.865310 | 1.217896 | 0.334803 | 0.909250 | 1.036393 | 0.108757 | 0.328351 |
+| second | residual14 | 21 feed-forward | 0.368029 | 0.800862 | 0.897862 | 1.481414 | 0.137759 | 0.845142 | 1.197515 | 0.336759 | 0.894363 | 1.047305 | 0.092355 | 0.328649 |
+| second | residual14 | 22 attention | 0.394559 | 0.789253 | 0.921461 | 1.493279 | 0.138865 | 0.854800 | 1.221813 | 0.352889 | 0.941399 | 1.047583 | 0.089484 | 0.325260 |
+| second | residual14 | 22 feed-forward | 0.335930 | 0.818318 | 0.892974 | 1.464796 | 0.149046 | 0.846907 | 1.202063 | 0.357796 | 0.932323 | 1.062403 | 0.074742 | 0.335491 |
+| second | residual14 | 23 attention | 0.338950 | 0.819094 | 0.918418 | 1.611628 | 0.150014 | 0.946338 | 1.248212 | 0.367126 | 0.985991 | 1.063641 | 0.079679 | 0.344234 |
+| second | residual14 | 23 feed-forward | 0.315875 | 0.832898 | 0.930846 | 1.556782 | 0.164279 | 0.928327 | 1.280947 | 0.380134 | 1.032399 | 1.057745 | 0.083600 | 0.338029 |
+| second | residual14 | 24 attention | 0.296533 | 0.841767 | 0.913208 | 1.584768 | 0.160649 | 0.942042 | 1.285377 | 0.381842 | 1.038485 | 1.057473 | 0.083459 | 0.337308 |
+| second | residual14 | 24 feed-forward | 0.278651 | 0.850760 | 0.900189 | 1.602400 | 0.156913 | 0.948759 | 1.309397 | 0.381040 | 1.055272 | 1.062414 | 0.081173 | 0.343857 |
+| second | residual14 | 25 attention | 0.236656 | 0.873978 | 0.896172 | 1.636066 | 0.156872 | 0.969692 | 1.332544 | 0.383045 | 1.075336 | 1.064321 | 0.081595 | 0.348013 |
+| second | residual14 | 25 feed-forward | 0.319748 | 0.833063 | 0.950292 | 1.783904 | 0.137948 | 1.034013 | 1.439378 | 0.376455 | 1.138752 | 1.096833 | 0.063973 | 0.381661 |
+| second | residual14 | final norm | 0.412877 | 0.802681 | 1.041793 | 1.822372 | 0.131810 | 1.048186 | 1.474046 | 0.362336 | 1.140367 | 1.087160 | 0.074581 | 0.379084 |
+| second | joint14 | 0 attention | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.000000 | 1.000000 |
+| second | joint14 | 0 feed-forward | 0.007815 | 0.996671 | 0.962494 | 0.162364 | 0.915235 | 0.910888 | 0.125369 | 0.935230 | 0.930407 | 0.168813 | 0.911712 | 0.906073 |
+| second | joint14 | 1 attention | 0.014710 | 0.993825 | 0.944851 | 0.819132 | 0.574235 | 0.960082 | 0.439450 | 0.766540 | 0.930959 | 1.256928 | 0.319506 | 0.918682 |
+| second | joint14 | 1 feed-forward | 0.040151 | 0.982877 | 0.904147 | 1.049827 | 0.412711 | 0.881920 | 0.627391 | 0.655094 | 0.892874 | 1.367893 | 0.201528 | 0.840673 |
+| second | joint14 | 2 attention | 0.055242 | 0.975944 | 0.888149 | 1.121471 | 0.393045 | 0.918360 | 0.705997 | 0.607920 | 0.882810 | 1.537592 | 0.132918 | 0.878075 |
+| second | joint14 | 2 feed-forward | 0.090981 | 0.954700 | 0.905374 | 1.284554 | 0.280068 | 0.882556 | 0.894903 | 0.487498 | 0.851581 | 1.572501 | 0.083019 | 0.844198 |
+| second | joint14 | 3 attention | 0.092523 | 0.953950 | 0.903512 | 1.225813 | 0.362207 | 0.959708 | 0.807998 | 0.554976 | 0.895557 | 1.644780 | 0.072122 | 0.878336 |
+| second | joint14 | 3 feed-forward | 0.139778 | 0.928210 | 0.891441 | 1.316477 | 0.285078 | 0.915750 | 0.911433 | 0.483620 | 0.864831 | 1.635638 | 0.044445 | 0.842952 |
+| second | joint14 | 4 attention | 0.137558 | 0.928716 | 0.920206 | 1.328226 | 0.309255 | 0.960304 | 0.951963 | 0.501761 | 0.953122 | 1.686998 | 0.038549 | 0.868299 |
+| second | joint14 | 4 feed-forward | 0.178762 | 0.906226 | 0.903641 | 1.454782 | 0.242784 | 0.959532 | 1.080497 | 0.447877 | 0.978057 | 1.698502 | 0.022491 | 0.858558 |
+| second | joint14 | 5 attention | 0.171724 | 0.910533 | 0.938717 | 1.506554 | 0.254140 | 1.009879 | 1.147262 | 0.440800 | 1.025237 | 1.784139 | 0.025868 | 0.911761 |
+| second | joint14 | 5 feed-forward | 0.213893 | 0.887672 | 0.930749 | 1.591734 | 0.195335 | 0.988991 | 1.278575 | 0.379454 | 1.029500 | 1.763340 | 0.018974 | 0.892873 |
+| second | joint14 | 6 attention | 0.199039 | 0.895350 | 0.921640 | 1.522295 | 0.238232 | 0.999185 | 1.241734 | 0.405957 | 1.043558 | 1.768389 | 0.022788 | 0.899662 |
+| second | joint14 | 6 feed-forward | 0.209584 | 0.889356 | 0.912529 | 1.608151 | 0.180770 | 0.981287 | 1.393884 | 0.340307 | 1.054235 | 1.780163 | 0.017241 | 0.900678 |
+| second | joint14 | 7 attention | 0.196495 | 0.896768 | 0.922982 | 1.251863 | 0.313278 | 0.904891 | 0.891557 | 0.464863 | 0.792972 | 1.803725 | 0.019961 | 0.916690 |
+| second | joint14 | 7 feed-forward | 0.220423 | 0.885114 | 0.947165 | 1.397241 | 0.259041 | 0.940468 | 1.021748 | 0.407166 | 0.840215 | 1.879394 | 0.017751 | 0.955680 |
+| second | joint14 | 8 attention | 0.222537 | 0.883216 | 0.934274 | 1.270377 | 0.318187 | 0.927794 | 0.964695 | 0.450763 | 0.860498 | 1.845253 | 0.026748 | 0.946513 |
+| second | joint14 | 8 feed-forward | 0.264934 | 0.861787 | 0.949023 | 1.415570 | 0.271880 | 0.971516 | 1.082280 | 0.405523 | 0.902241 | 1.919198 | 0.016445 | 0.975334 |
+| second | joint14 | 9 attention | 0.247095 | 0.868806 | 0.912614 | 1.213679 | 0.370346 | 0.962659 | 1.100397 | 0.414479 | 0.936198 | 1.862679 | 0.025019 | 0.954161 |
+| second | joint14 | 9 feed-forward | 0.261495 | 0.862003 | 0.929413 | 1.374519 | 0.314504 | 1.002568 | 1.263522 | 0.351443 | 0.973564 | 1.904753 | 0.017075 | 0.968413 |
+| second | joint14 | 10 attention | 0.262281 | 0.862897 | 0.945802 | 1.296467 | 0.387086 | 1.055145 | 1.371834 | 0.461377 | 1.226036 | 1.822283 | 0.063135 | 0.972128 |
+| second | joint14 | 10 feed-forward | 0.316986 | 0.837874 | 0.975781 | 1.482212 | 0.340562 | 1.113992 | 1.644976 | 0.427826 | 1.337777 | 1.928678 | 0.046908 | 1.011728 |
+| second | joint14 | 11 attention | 0.305128 | 0.841195 | 0.954050 | 1.239274 | 0.437335 | 1.093488 | 1.305062 | 0.465040 | 1.187068 | 1.764564 | 0.093930 | 0.973354 |
+| second | joint14 | 11 feed-forward | 0.361389 | 0.816208 | 0.982294 | 1.389760 | 0.387790 | 1.122733 | 1.496293 | 0.422812 | 1.244433 | 1.832395 | 0.074297 | 0.989674 |
+| second | joint14 | 12 attention | 0.336219 | 0.829711 | 0.986678 | 1.421651 | 0.400920 | 1.164064 | 1.317554 | 0.435583 | 1.147824 | 1.667155 | 0.119951 | 0.945508 |
+| second | joint14 | 12 feed-forward | 0.386413 | 0.803850 | 0.984372 | 1.565376 | 0.352958 | 1.183594 | 1.506811 | 0.373927 | 1.178062 | 1.733435 | 0.096365 | 0.958178 |
+| second | joint14 | 13 attention | 0.391153 | 0.797259 | 0.960890 | 1.664119 | 0.337782 | 1.219947 | 1.365415 | 0.358885 | 1.061888 | 1.615401 | 0.122496 | 0.916478 |
+| second | joint14 | 13 feed-forward | 0.415249 | 0.776612 | 0.912168 | 1.709258 | 0.298289 | 1.191729 | 1.388644 | 0.329313 | 1.034359 | 1.613348 | 0.106188 | 0.896519 |
+| second | joint14 | 14 attention | 0.421456 | 0.777618 | 0.939315 | 1.596187 | 0.319314 | 1.154867 | 0.965973 | 0.534190 | 1.035519 | 1.273368 | 0.332666 | 0.952372 |
+| second | joint14 | 14 feed-forward | 0.404712 | 0.778463 | 0.881986 | 1.607093 | 0.282087 | 1.110740 | 1.077311 | 0.473518 | 1.022635 | 1.288123 | 0.289181 | 0.898894 |
+| second | joint14 | 15 attention | 0.411757 | 0.781474 | 0.931335 | 1.126651 | 0.343620 | 0.838317 | 1.032489 | 0.449076 | 0.932975 | 1.008914 | 0.271809 | 0.559550 |
+| second | joint14 | 15 feed-forward | 0.433147 | 0.768475 | 0.922425 | 1.121320 | 0.323958 | 0.799635 | 1.031400 | 0.428871 | 0.892909 | 1.017380 | 0.254617 | 0.541340 |
+| second | joint14 | 16 attention | 0.453002 | 0.760387 | 0.936993 | 1.030077 | 0.320920 | 0.685703 | 0.930114 | 0.419704 | 0.745688 | 0.935493 | 0.286458 | 0.418941 |
+| second | joint14 | 16 feed-forward | 0.477916 | 0.748150 | 0.942172 | 1.048946 | 0.300335 | 0.673360 | 0.909191 | 0.427760 | 0.731355 | 0.916172 | 0.304328 | 0.398069 |
+| second | joint14 | 17 attention | 0.490783 | 0.743402 | 0.951800 | 1.101439 | 0.280390 | 0.704722 | 0.888098 | 0.447687 | 0.745213 | 0.939315 | 0.292073 | 0.448987 |
+| second | joint14 | 17 feed-forward | 0.473287 | 0.753541 | 0.956299 | 1.143462 | 0.256862 | 0.714508 | 0.917603 | 0.429857 | 0.749827 | 0.924416 | 0.306230 | 0.441110 |
+| second | joint14 | 18 attention | 0.441914 | 0.765436 | 0.932185 | 1.185943 | 0.231402 | 0.720780 | 0.910136 | 0.430725 | 0.740013 | 0.913112 | 0.318776 | 0.440147 |
+| second | joint14 | 18 feed-forward | 0.503313 | 0.740345 | 0.967114 | 1.210879 | 0.219574 | 0.728585 | 0.974328 | 0.409555 | 0.786468 | 0.929513 | 0.303677 | 0.451095 |
+| second | joint14 | 19 attention | 0.457782 | 0.765284 | 0.973712 | 1.305878 | 0.196589 | 0.783552 | 1.096016 | 0.389599 | 0.887397 | 0.942300 | 0.303014 | 0.487724 |
+| second | joint14 | 19 feed-forward | 0.478588 | 0.760027 | 0.997155 | 1.352376 | 0.181431 | 0.802150 | 1.173907 | 0.369700 | 0.927002 | 0.952263 | 0.294769 | 0.492636 |
+| second | joint14 | 20 attention | 0.443335 | 0.774295 | 0.981339 | 1.358989 | 0.182587 | 0.808947 | 1.134511 | 0.380422 | 0.908845 | 0.985489 | 0.255755 | 0.481365 |
+| second | joint14 | 20 feed-forward | 0.446264 | 0.769009 | 0.963019 | 1.317426 | 0.192582 | 0.787992 | 1.165397 | 0.371369 | 0.922106 | 0.976371 | 0.247522 | 0.441528 |
+| second | joint14 | 21 attention | 0.387599 | 0.796295 | 0.943550 | 1.287594 | 0.194639 | 0.765146 | 1.248083 | 0.380488 | 1.007270 | 0.985465 | 0.225004 | 0.414982 |
+| second | joint14 | 21 feed-forward | 0.389343 | 0.787850 | 0.888101 | 1.290022 | 0.175150 | 0.741454 | 1.229524 | 0.374667 | 0.982860 | 1.007212 | 0.195870 | 0.409357 |
+| second | joint14 | 22 attention | 0.423138 | 0.772276 | 0.912090 | 1.296745 | 0.176021 | 0.748497 | 1.213228 | 0.391169 | 0.996348 | 1.005397 | 0.195988 | 0.405293 |
+| second | joint14 | 22 feed-forward | 0.374796 | 0.793857 | 0.864601 | 1.269391 | 0.169143 | 0.715037 | 1.205588 | 0.387900 | 0.984602 | 1.030344 | 0.164288 | 0.403734 |
+| second | joint14 | 23 attention | 0.377019 | 0.796559 | 0.903912 | 1.332983 | 0.181033 | 0.785811 | 1.292524 | 0.404842 | 1.080431 | 1.027254 | 0.180603 | 0.425289 |
+| second | joint14 | 23 feed-forward | 0.354907 | 0.810578 | 0.919865 | 1.275665 | 0.206470 | 0.770646 | 1.350180 | 0.422479 | 1.149574 | 1.013457 | 0.197078 | 0.425762 |
+| second | joint14 | 24 attention | 0.346160 | 0.812495 | 0.891924 | 1.306079 | 0.201435 | 0.790210 | 1.354670 | 0.422343 | 1.152442 | 1.014197 | 0.196893 | 0.427032 |
+| second | joint14 | 24 feed-forward | 0.338567 | 0.815376 | 0.873723 | 1.329998 | 0.199179 | 0.807185 | 1.398863 | 0.426693 | 1.188880 | 1.019482 | 0.197282 | 0.438948 |
+| second | joint14 | 25 attention | 0.292060 | 0.841461 | 0.852248 | 1.349307 | 0.200549 | 0.824669 | 1.402555 | 0.426598 | 1.191151 | 1.021144 | 0.197904 | 0.443485 |
+| second | joint14 | 25 feed-forward | 0.405043 | 0.779084 | 0.888692 | 1.448511 | 0.176341 | 0.868878 | 1.574690 | 0.394485 | 1.249066 | 1.052556 | 0.176987 | 0.466607 |
+| second | joint14 | final norm | 0.517853 | 0.761343 | 1.073586 | 1.597287 | 0.168573 | 0.959587 | 1.688643 | 0.385428 | 1.300414 | 1.064822 | 0.186068 | 0.501415 |
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 
