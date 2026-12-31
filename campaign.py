@@ -1012,10 +1012,10 @@ def sequence_jobs():
                                     yield from dense_number_history.jobs()
                                     axes = list(dense_operand_axis.jobs())
                                     yield from axes[:2]
-                                    yield from alternate_year[1:]
-                                    yield from numeric_actions[3:]
                                     yield boundary[1]  # Teacher, both budgets in one load.
                                     yield from axes[2:]
+                                    yield from alternate_year[1:]
+                                    yield from numeric_actions[3:]
                                     yield from fork_widths[12:]
                                     yield from source_trials[4:]
                                     yield from dense_card_panel.jobs()

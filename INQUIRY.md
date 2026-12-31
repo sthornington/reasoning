@@ -11677,6 +11677,22 @@ Across all 60 groups, Worst loss gained one over Union and lost six. Resampling 
 
 Stability alone would give a misleading ranking. With the citations correct twice, Dual repeated a wrong verdict on just one pair of questions that differed only in the extra observation. Union did so on 19 pairs. The [directional breakdown](reports/cognition.md#does-the-student-use-the-relevant-record-at-and-around-a-tie) separates repeated errors from verdicts that flipped. These are new supplied cases. They differ in more ways than adding a second observation to the original numerical histories. The causal comparison is within each pair on this new panel.
 
+### What happens if the extra value crosses only one number?
+
+**Wide Dual changed 20 of 32 verdicts when the extra number crossed the relevant measurement alone. It changed none when the extra number crossed only the threshold.** In each case we edited one digit in a record from another month. The question, the target observation, the card and all other text stayed fixed. The original comparison was always true or always false across this change.
+
+| File | Across both | Across value only | Across threshold only | Difference in signed response | Paired 95% interval |
+|---|---:|---:|---:|---:|---|
+| Wide Dual | 16 | 20 | 0 | +1.778 | +1.586 to +1.988 |
+| Contrast | 11 | 13 | 3 | +0.625 | +0.426 to +0.861 |
+| Union | 10 | 9 | 3 | +0.561 | +0.362 to +0.764 |
+
+The first three columns count changed verdicts out of 32 pairs on eight check names. A positive signed response means that raising the extra measurement pushes the answer opposite to what one would expect from raising the target measurement. We measured half the change in YES versus NO log odds, reversing the sign for “less than”. The last two columns compare that response across the two single crossings. All eight check names and all eight earlier names showed a larger response to crossing the relevant value for each file. The [full table](reports/cognition.md#which-digit-acts-as-the-other-operand) includes correct starts and complete groups.
+
+For example, suppose the real value is 7.4 and the threshold is 7.1. Moving an unrelated measurement from 7.3 to 7.5 crosses 7.4 while staying above 7.1. A rule that simply reverses the unrelated measurement's answer to the original question would give the same verdict both times. The observed flips weaken that explanation. They fit a model comparing the target measurement to the extra measurement in place of the threshold, although other mechanisms could give similar results.
+
+The distance to the threshold differed by one tenth between conditions. This was also a first-token probe on supplied histories. The [next control](ACTIVATIONS.md#does-the-comparison-depend-on-record-order-at-the-same-distance) matches the distance, exchanges the roles of the numbers, reverses record order and requires the complete citation.
+
 ### Can the two students follow a change of rule?
 
 All three students repeated their entire paths in shuffled order. Each cell under a capability counts teacher successes the student retained. The times include generation for 224 questions in the first order.

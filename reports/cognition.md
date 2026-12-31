@@ -47012,6 +47012,30 @@ First-order batched generation time includes prompt processing and excludes load
 
 The [independent crossings](ACTIVATIONS.md#does-the-other-observation-replace-the-threshold) use 384 verified prompts. Only one digit of the unrelated observation changes within a comparison. In one setting the change crosses the relevant value alone, in another the threshold alone, and in a third both. The two single crossings change the extra value by two tenths. They differ in the distance between the target and the threshold. These are supplied first-token tests.
 
+Original physical files before choosing any exchanges
+
+Check names only. Positive response means the verdict shifts against the additional measurement. Signed is the correct binary log odds. Robust takes the lesser correct log odds over both distractors before averaging. Worst is the maximum correct-token loss in each group of eight, then averaged. Flips count changed verdicts among pairs with two valid verdict tokens. Wins and complete groups require beating the whole vocabulary.
+
+| File | Crossed | Response | Signed | Robust | Worst | Wins /64 | Groups /8 | Flips | Valid pairs /32 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| dual | both | +2.2297 | +2.1778 | -0.0519 | +4.1847 | 48 | 0 | 16 | 32 |
+| dual | value | +2.1663 | +1.8542 | -0.3122 | +3.2102 | 44 | 0 | 20 | 32 |
+| dual | threshold | +0.3885 | +4.6322 | +4.2229 | +0.0864 | 64 | 8 | 0 | 32 |
+| contrast | both | +0.4705 | +0.6529 | +0.1576 | +1.5287 | 47 | 0 | 11 | 32 |
+| contrast | value | +0.6306 | +0.5591 | -0.0988 | +1.9424 | 47 | 0 | 13 | 32 |
+| contrast | threshold | +0.0054 | +1.1358 | +0.8671 | +0.7928 | 55 | 3 | 3 | 32 |
+| union | both | +0.7294 | +0.6576 | -0.0794 | +2.4918 | 42 | 0 | 10 | 32 |
+| union | value | +0.7135 | +0.4021 | -0.3720 | +2.8073 | 39 | 0 | 9 | 32 |
+| union | threshold | +0.1522 | +1.2770 | +1.0199 | +0.9002 | 51 | 4 | 3 | 32 |
+
+Subtract the threshold-only response from the value-only response within each check name. The intervals use 2,000 resamples of eight names.
+
+| File | Difference | 95% interval |
+|---|---:|---|
+| dual | +1.7779 | +1.5864 to +1.9882 |
+| contrast | +0.6252 | +0.4260 to +0.8612 |
+| union | +0.5613 | +0.3615 to +0.7640 |
+
 ### Can a short intervention sweep predict the best unmeasured pair?
 
 The [short sweep](ACTIVATIONS.md#how-much-of-a-pair-search-could-we-skip) simulates predicting one unmeasured intervention using combinations with two reference layers. Use fitting names only. Higher is better in both columns of scores because the loss is negated. The first search is exploratory. The rule for the 60 exchanges was specified before testing those exchanges.
