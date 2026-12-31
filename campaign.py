@@ -686,6 +686,7 @@ def sequence_jobs():
                             import dense_rollback
                             import dense_rotation_cases
                             import dense_rotation_trial
+                            import dense_route_attention
                             import dense_route_autonomy
                             import dense_route_boundary
                             import dense_route_duplicate
@@ -1570,6 +1571,7 @@ def sequence_jobs():
                                     yield from exchanges[:3]
                                     yield from autonomous[4:]
                                     yield from exchanges[3:]
+                                    yield from dense_route_attention.jobs()
                                     yield from physical[7:8]
                                     yield from bridges[11:13]
                                     yield from physical[8:]

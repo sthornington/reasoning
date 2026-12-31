@@ -54,6 +54,7 @@ import dense_region_report as regions
 import dense_response_report as response
 import dense_role_readout as role_readout
 import dense_rotation_report as rotation
+import dense_route_attention_report as route_attention
 import dense_route_autonomy_report as route_autonomy
 import dense_route_boundary_report as route_boundary
 import dense_route_duplicate_report as route_duplicate
@@ -321,4 +322,5 @@ def report():
         *route_identity.report(),
         *repeat_audit.report(),
         *route_exchange.report(),
+        *route_attention.report(),
     ]

@@ -58539,6 +58539,10 @@ Follow-up after observing uneven dispatch counts. We disabled CUDA graphs for te
 | drift | joint | reading | 48 | 41 | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
 | drift | eight | search | 188 | 90 | 92 | 88 | 90 | 86 | 4 | 2 | 96 |
 | drift | eight | reading | 48 | 41 | 41 | 41 | 41 | 40 | 1 | 1 | 6 |
+| parent | joint | search | 188 | 129 | 131 | 125 | 127 | 125 | 2 | 0 | 61 |
+| parent | joint | reading | 48 | 41 | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
+| parent | eight | search | 188 | 132 | 130 | 128 | 126 | 125 | 1 | 3 | 59 |
+| parent | eight | reading | 48 | 41 | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
 
 MiB sums reported server buffers. Seconds sum recorded batch times. Min and max count logged private dispatches per matrix. Changed compares all trajectories to the same file under default computation.
 
@@ -58548,12 +58552,17 @@ MiB sums reported server buffers. Seconds sum recorded batch times. Min and max 
 | drift | joint | selected | 2975602432 | 1397871872 | 3249.03 | 41.20 | 667 | 947 | 12 |
 | drift | eight | default | 2975332096 | 1397331200 | 3248.51 | 19.59 | 0 | 0 | 0 |
 | drift | eight | selected | 2975332096 | 1397331200 | 3248.51 | 40.13 | 661 | 922 | 15 |
+| parent | joint | default | 3246041088 | 1524092160 | 3370.88 | 22.20 | 0 | 0 | 0 |
+| parent | joint | selected | 3246041088 | 1524092160 | 3370.88 | 45.92 | 695 | 982 | 6 |
+| parent | eight | default | 3245764608 | 1523539200 | 3370.35 | 22.05 | 0 | 0 | 0 |
+| parent | eight | selected | 3245764608 | 1523539200 | 3370.35 | 46.95 | 697 | 981 | 6 |
 
 Number of trajectories differing between Joint and Eight out of 240 under each calculation.
 
 | Width | Default | Selected |
 |---|---:|---:|
 | drift | 18 | 11 |
+| parent | 7 | 1 |
 
 **Does protecting the residual stream help at the same file budget?** [Design](ACTIVATIONS.md#can-we-spare-more-by-protecting-the-residual-stream). Parent and Drift use Joint. The other files keep the residual width and the entire final block. Local error measures paired activation changes under a different adapter on the same base. It did not select the layouts.
 
@@ -58737,6 +58746,8 @@ Logged buffers and elapsed batch times across all seven passes. These supplied o
 |---|---|---:|---:|---:|---:|
 | drift | target | 48 | 0 | 0 | 52.33 |
 | drift | other | 48 | 0 | 0 | 52.33 |
+| parent | target | 48 | 0 | 0 | 57.07 |
+| parent | other | 46 | 2 | 0 | 57.07 |
 
 Each row changes the recipient history with the irrelevant repeat. Prefix ends at the last differing token. Suffix covers all following positions. Error is squared error in the yes versus no margin relative to the unmodified difference. Changed counts all leading token differences from Other. Different counts differences from Target. Gained and Lost compare with Other. The last three columns count pairs or all four choices per name. These are immediate choices only.
 
@@ -58756,6 +58767,20 @@ Each row changes the recipient history with the irrelevant repeat. Prefix ends a
 | drift | 20-suffix | 0.0116847 | 8 | 0 | 34 | 8 | 0 | 10 | 10 | 4 |
 | drift | 24-prefix | 1.01406 | 0 | 8 | 26 | 0 | 0 | 2 | 2 | 0 |
 | drift | 24-suffix | 0.0012324 | 8 | 0 | 34 | 8 | 0 | 10 | 10 | 4 |
+| parent | other | 1 | 0 | 6 | 42 | 0 | 0 | 19 | 18 | 7 |
+| parent | target | 0 | 6 | 0 | 42 | 3 | 3 | 18 | 18 | 6 |
+| parent | 0-prefix | 0.0171273 | 6 | 0 | 42 | 3 | 3 | 18 | 18 | 6 |
+| parent | 0-suffix | 1.03681 | 3 | 5 | 43 | 2 | 1 | 20 | 19 | 8 |
+| parent | 2-prefix | 0.0230727 | 6 | 0 | 42 | 3 | 3 | 18 | 18 | 6 |
+| parent | 2-suffix | 1.00398 | 2 | 4 | 42 | 1 | 1 | 19 | 18 | 7 |
+| parent | 8-prefix | 0.364457 | 3 | 3 | 45 | 3 | 0 | 21 | 21 | 9 |
+| parent | 8-suffix | 0.785155 | 5 | 1 | 43 | 3 | 2 | 19 | 19 | 7 |
+| parent | 14-prefix | 0.702444 | 5 | 5 | 41 | 2 | 3 | 18 | 17 | 8 |
+| parent | 14-suffix | 0.383042 | 5 | 1 | 43 | 3 | 2 | 19 | 19 | 7 |
+| parent | 20-prefix | 0.923482 | 2 | 6 | 44 | 2 | 0 | 21 | 20 | 9 |
+| parent | 20-suffix | 0.00702597 | 6 | 0 | 42 | 3 | 3 | 18 | 18 | 6 |
+| parent | 24-prefix | 0.987458 | 0 | 6 | 42 | 0 | 0 | 19 | 18 | 7 |
+| parent | 24-suffix | 0.000595877 | 6 | 0 | 42 | 3 | 3 | 18 | 18 | 6 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

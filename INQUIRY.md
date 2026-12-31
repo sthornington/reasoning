@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 2.98B student used repeated evidence between layers 8 and 14](#where-does-the-repeated-information-move)** on the new synthetic panel. Exchanging earlier positions at layer 8 recovered eight correct verdicts. By layer 20 the same benefit came from exchanging only the later positions. The [matched card check](#does-repeating-the-relevant-card-help-the-verdict) separated decisions from citations.
+**[Both student widths transferred information from a repeated card to the later text between layers 8 and 14](#where-does-the-repeated-information-move)** on a synthetic panel. The relevant repeat improved eight verdicts without a loss at 2.98B. It improved three and hurt three at 3.25B. The [matched card check](#does-repeating-the-relevant-card-help-the-verdict) separated decisions from citations.
 
 **[Keeping the full residual stream cost 16 net teacher search successes at matched bytes](#which-weights-should-go-at-the-same-file-size)** with uniform trimming. Allocating channels by a ranking from an earlier adapter did worse. [Changing precision](#does-the-precision-change-recover-teacher-searches) made the two 2.98B files agree more often without reliably improving accuracy.
 
@@ -1595,6 +1595,16 @@ The two original histories led to 26 and 34 correct immediate verdicts out of 48
 
 For each history we measured the difference between the yes and no scores. Error divides the sum of squared deviations from the relevant-card history by the corresponding sum for the other-card history. Copying the entire state reproduced that history exactly. Self exchange and rollback reproduced the recipient. The [experiment](ACTIVATIONS.md#where-does-the-repeated-card-enter-the-decision) narrows the search for a mechanism to six blocks. It has yet to identify a specific attention head, demonstrate a successful weight edit or reduce a deployment.
 
+**The transition repeated at 3.25B. The gain did not.** On the wider student the earlier positions again transferred the score difference better after layer 8, and the later positions transferred it better after layer 14. With the entire relevant history, three verdicts improved and three worsened. Both histories scored 42 of 48 in the native test. The server agreed with all 48 target verdicts and 46 of 48 other-card verdicts.
+
+| 3.25B after layer | Correct with earlier states copied | Correct with later states copied | Earlier error | Later error |
+|---|---:|---:|---:|---:|
+| 8 | 45 | 43 | 0.364 | 0.785 |
+| 14 | 41 | 43 | 0.702 | 0.383 |
+| 20 | 44 | 42 | 0.923 | 0.007 |
+
+The 45 correct verdicts at layer 8 came from a hybrid of two supplied histories on a panel already used to study this behavior. A follow-up will [exchange the attention outputs of individual layers](ACTIVATIONS.md#which-attention-outputs-carry-the-change), comparing blocks 9 through 14 with both adjacent groups.
+
 ### Does repeating the relevant card help the verdict?
 
 **On Drift, yes.** We gave each file 48 new synthetic questions about 12 names. Each name had two assignments of the measurements to dates and two opposite questions under each assignment. We supplied the correct web result after a misleading one. The [test](ACTIVATIONS.md#does-the-identity-of-the-repeated-card-matter) crossed three histories with two displayed lookup counts. The two repeated cards had matching token lengths.
@@ -1632,6 +1642,8 @@ We supplied the correct web record and asked for the next action. We crossed whe
 **At 2.98B both files kept 90 of the 120B teacher's 188 search successes under the new calculation.** Joint had kept 91 and Eight had kept 88. Compared with each file's ordinary calculation, Joint gained one teacher success and lost two. Eight gained four and lost two. Each kept 41 of 48 readings, with one gain and one loss on Eight.
 
 The two files disagreed on 11 of 240 trajectories, down from 18. Joint took 41.20 seconds versus 19.51 seconds and Eight took 40.13 versus 19.59. Logged buffer totals stayed fixed. Restoring the ordinary library reproduced all 240 trajectories for each file. Higher agreement between files and a better local activation measurement both failed to predict reliable gains on these [complete tasks](ACTIVATIONS.md#does-the-six-layer-calculation-help-autonomous-search).
+
+At 3.25B, Joint retained 127 teacher searches versus 125 before, gaining two and losing none. Eight retained 126 versus 128, gaining one and losing three. Both retained the same 41 teacher readings. Disagreements between files dropped from seven trajectories to one. Timed batches rose from 22.20 to 45.92 seconds on Joint and from 22.05 to 46.95 on Eight. Both rollbacks reproduced all original trajectories. None of these results supports using the slower calculation as a general repair.
 
 ### Which weights should go at the same file size?
 
