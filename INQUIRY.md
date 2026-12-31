@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
+**The full-width student reached 79/80 with the same training.** [Matching the teacher examples](#how-much-does-narrowing-cost-after-the-same-teaching) exposed a cost to the cut. The two 2.63B files each missed eight answers the trained 3.25B file got right. Peak recovered one the larger student missed. The 120B teacher solved all 80 with deliberation. We are checking for shortcuts on new problems.
+
 **The gain repeated on a second 2.63B layout.** After the same teacher training, it rose from 53 to 71 correct decisions on the same 80 check questions. [Both layouts gained 18 net answers](#does-the-gain-survive-a-different-allocation-of-weights). Only six of the newly correct answers were common to both. We still need independent tasks to measure how far this carries.
 
-**The 2.63B student improved from 54 to 72 correct cited decisions out of 80.** [Teaching the whole response](#can-the-smaller-model-learn-both-the-decision-and-the-citation) produced 15 fully correct groups out of 20. The wider student solved 10, and the deliberating 120B teacher solved all 20. The edited file was 17.3% smaller than the wider student's file. It still lost five answers the wider model had right. These are development results from four exhibits.
+**The 2.63B student improved from 54 to 72 correct cited decisions out of 80.** [Teaching the whole response](#can-the-smaller-model-learn-both-the-decision-and-the-citation) produced 15 fully correct groups out of 20. Before this teaching the wider student solved 10. The edited file was 17.3% smaller than the wider student's file. These are development results from four exhibits.
 
 **One number at the first token restored all 240 replies from a damaged student.** Zeroing a single gate row in Wide Dual dropped correct cited decisions from 205 to zero. [Writing back one activation](#can-one-number-restore-a-complete-decision) at the start restored the same 205 successes and the same 35 mistakes. Moving the write one position later gave zero. The deliberating teacher solved all 240. This is a repair of the wide student on a development task. The file is unchanged in size.
 
@@ -11934,7 +11936,22 @@ The cost includes the adapter. The layer 25 expansion added 444,416 bytes. The r
 
 Adding citation training to verdict training left every individual verdict unchanged on both layouts. It recovered six complete answers on Peak and four on Even without losing any. It also recovered four and three whole groups respectively. On each file, removing any one exhibit left at least one additional group. Full training solved more groups than the original on three of four exhibits for Peak and all four for Even.
 
-The two trained files agreed on 66 successes, including six new successes shared by both. They shared seven newly solved groups. Even gained five answers and lost four against the unedited wider model. The wider student did not receive this same round of teaching. The results cannot establish an advantage from reducing width. Even's edited file contains 2,632,388,608 parameters and occupies 1,260,043,520 bytes. The runner allocated 3,334.17 MiB and took 10.94 and 10.90 seconds for 240 replies.
+The two trained files agreed on 66 successes, including six new successes shared by both. They shared seven newly solved groups. Even gained five answers and lost four against the unedited wider model. Even's edited file contains 2,632,388,608 parameters and occupies 1,260,043,520 bytes. The runner allocated 3,334.17 MiB and took 10.94 and 10.90 seconds for 240 replies.
+
+### How much does narrowing cost after the same teaching?
+
+**Both 2.63B layouts missed eight of the trained 3.25B student's 79 successes.** We [ran the same training code](ACTIVATIONS.md#what-does-the-same-teacher-add-before-compression) on the wider model and verified the histories and targets at all 3,296 positions. Each student learned from eight exhibits and generated complete replies on four others. Each group requires a correct verdict and citation with both wordings and both distractors.
+
+| Student | Before /80 | After /80 | Complete groups after /20 | Gained vs trained wide | Lost vs trained wide | Lost vs deliberating teacher |
+|---|---:|---:|---:|---:|---:|---:|
+| Wide 3.25B | 70 | 79 | 19 | 0 | 0 | 1 |
+| Peak 2.63B | 54 | 72 | 15 | 1 | 8 | 8 |
+| Even 2.63B | 53 | 71 | 14 | 0 | 8 | 9 |
+| Mean 2.20B | 0 | 16 | 0 | 0 | 63 | 64 |
+
+Wide gained nine answers without losing any. Peak lost five whole groups relative to trained Wide and gained one. Even lost five and gained none. Six of Peak's eight misses against Wide came from one exhibit. Even's losses were spread across all four. The 120B teacher solved 59 questions and seven groups at the students' 24-token limit, then 80 questions and all 20 groups with up to 768 tokens. Its deliberating verdicts matched the answer key, so this comparison cannot separate the benefit of a large teacher from that of correct labels.
+
+The trained Wide file contains 3,246,041,088 parameters in 1,524,092,160 bytes. The runner reported 3,585.99 MiB of buffers and took 13.30 and 13.18 seconds after loading for 240 responses. Trained Peak used 17.3% fewer file bytes and 7.0% less buffer memory. These are measurements of related students on reused development exhibits. The trained Wide file is a useful control for the cost of narrowing. Its score alone says little about independent reasoning or tool use.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

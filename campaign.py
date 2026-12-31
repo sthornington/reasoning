@@ -438,6 +438,7 @@ def sequence_jobs():
                             import dense_action_broad
                             import dense_action_capture
                             import dense_action_fit
+                            import dense_action_parent
                             import dense_action_split
                             import dense_action_trial
                             import dense_additive_transfer
@@ -1146,8 +1147,12 @@ def sequence_jobs():
                                     yield action_runs[2]
                                     yield action_runs[7]
                                     yield budget_transfer[0]
+                                    parent_actions = list(dense_action_parent.jobs())
+                                    yield from parent_actions[:3]
                                     yield budget_transfer[5]
                                     yield action_transfer[0]
+                                    yield from parent_actions[3:8]
+                                    yield parent_actions[8]
                                     yield from action_traces[3:]
                                     yield from action_fit[3:]
                                     yield from split_fit[2:]
@@ -1175,12 +1180,14 @@ def sequence_jobs():
                                     yield from verdict_reasoning[:4]
                                     yield from dense_budget_broad.jobs()
                                     yield from dense_action_broad.jobs()
+                                    yield from parent_actions[14:]
                                     yield from dense_split_broad.jobs()
                                     yield from sorted_transfer[4:]
                                     for j, work in enumerate(budget_transfer):
                                         if j not in (0, 5, 2):
                                             yield work
                                     yield from action_transfer[2:]
+                                    yield from parent_actions[9:14]
                                     yield from dense_split_trial.jobs(verdict.TRANSFER)
                                     yield from gate_decisions[10:]
                                     yield from scalar[9:]

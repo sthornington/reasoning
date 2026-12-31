@@ -49035,6 +49035,11 @@ Joint uses the deliberating teacher at the opening and teaches every subsequent 
 | even-23 | direct | 0.0297 | 0.07147 | 0.00069 | 0.00069 | 2632388608 | 1260043520 |
 | even-23 | shuffle | 0.0297 | 0.16658 | 0.00168 | 0.00104 | 2632388608 | 1260043520 |
 | even-23 | pad | 0.0297 | 0.00000 | 0.00000 | 0.00000 | 2632388608 | 1260043520 |
+| wide | joint | 0.0305 | 0.08246 | 0.00124 | 0.00085 | 3246041088 | 1524092160 |
+| wide | opening | 0.0305 | 0.08236 | 0.00124 | 0.00085 | 3246041088 | 1524092160 |
+| wide | direct | 0.0305 | 0.08608 | 0.00226 | 0.00141 | 3246041088 | 1524092160 |
+| wide | shuffle | 0.0305 | 0.23559 | 0.00189 | 0.00189 | 3246041088 | 1524092160 |
+| wide | pad | 0.0305 | 0.00000 | 0.00000 | 0.00000 | 3246041088 | 1524092160 |
 
 **Can a verdict win against the lookup actions?** [Separate the common shift from the difference](ACTIVATIONS.md#does-separating-the-decision-to-answer-from-the-polarity-improve-the-small-export) at the first token. Split fits both. Level fits only the common shift and Sign only the difference. Random holds the common shift fixed and permutes the signs. Reopen reloads the original file. All citation directions are unchanged from Joint.
 
@@ -49053,7 +49058,18 @@ Approximation on the 160 fitting prompts using the stored weights and the first 
 | mean-16 | sign | 126 | 0 | 0 | 0.00099 |
 | mean-16 | random | 83 | 160 | 83 | 0.00080 |
 
-**Can the file generate a complete decision unaided?** The first eight exhibits contain 160 fitting questions and 40 groups. The last four contain 80 development questions and 20 groups. Each group requires both wordings and both distractors. All columns after the fitting scores use only those last four exhibits. Invalid means no parseable final decision. Verdict and Cited count each component separately. Correct requires both. Gains, losses and changed replies compare with the original compact file, with 24 tokens per action.
+**Given the same training, what does narrowing cost?** Both the [uncut control](ACTIVATIONS.md#what-does-the-same-teacher-add-before-compression) and each compact file get Joint training from the same teacher responses. Comparisons use the last four exhibits. Changes count gains and losses from the trained wide student.
+
+| File | Task | Unit | Wide | Compact | Shared | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|
+| peak-23 | comparisons | Items | 79 | 72 | 71 | 1 | 8 |
+| peak-23 | comparisons | Groups | 19 | 15 | 14 | 1 | 5 |
+| mean-16 | comparisons | Items | 79 | 16 | 16 | 0 | 63 |
+| mean-16 | comparisons | Groups | 19 | 0 | 0 | 0 | 19 |
+| even-23 | comparisons | Items | 79 | 71 | 71 | 0 | 8 |
+| even-23 | comparisons | Groups | 19 | 14 | 14 | 0 | 5 |
+
+**Can the file generate a complete decision unaided?** The first eight exhibits contain 160 fitting questions and 40 groups. The last four contain 80 development questions and 20 groups. Each group requires both wordings and both distractors. All columns after the fitting scores use only those last four exhibits. Invalid means no parseable final decision. Verdict and Cited count each component separately. Correct requires both. Gains, losses and changed replies compare with the original file of that width, with 24 tokens per action.
 
 | File | Rule | Fit /160 | Fit groups /40 | Invalid | Verdict | Cited | Correct | Groups | Gained | Lost | Groups gained | Groups lost | Changed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -49080,6 +49096,8 @@ Approximation on the 160 fitting prompts using the stored weights and the first 
 | even-23 | original | 101 | 5 | 0 | 58 | 75 | 53 | 4 | 0 | 0 | 0 | 0 | 0 |
 | even-23 | joint | 151 | 35 | 0 | 72 | 79 | 71 | 14 | 19 | 1 | 11 | 1 | 20 |
 | even-23 | opening | 138 | 26 | 0 | 72 | 75 | 67 | 11 | 15 | 1 | 8 | 1 | 16 |
+| wide | original | 135 | 19 | 0 | 70 | 80 | 70 | 10 | 0 | 0 | 0 | 0 | 0 |
+| wide | joint | 157 | 37 | 0 | 79 | 80 | 79 | 19 | 9 | 0 | 9 | 0 | 9 |
 
 Changes in complete check groups for Joint against each control. The four columns give the net change by exhibit, in held-out order. Minimum gives the smallest net gain remaining when one entire exhibit is excluded. Zero or negative fails the consistency check.
 
@@ -49105,6 +49123,7 @@ Changes in complete check groups for Joint against each control. The four column
 | mean-16 | reopen | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | even-23 | original | 11 | 1 | 3 | 3 | 2 | 2 | 7 |
 | even-23 | opening | 3 | 0 | 2 | 0 | 1 | 0 | 1 |
+| wide | original | 9 | 0 | 2 | 3 | 2 | 2 | 6 |
 
 **What changed on the same questions?** Each comparison uses the same 80 check cases. Switched counts changes between YES, NO and no valid submission. For newly solved items, classify what was wrong in the control. For losses, classify what is wrong in the proposed edit. V means only the verdict was wrong, C means only the citation was wrong and Both requires a valid reply with two errors. Invalid is separate.
 
@@ -49129,6 +49148,7 @@ Changes in complete check groups for Joint against each control. The four column
 | mean-16 | split | random | 48 | 0 | 22 | 0 | 1 | 0 | 22 | 0 | 1 |
 | even-23 | joint | original | 16 | 0 | 15 | 4 | 0 | 0 | 1 | 0 | 0 |
 | even-23 | joint | opening | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| wide | joint | original | 9 | 0 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Lost counts questions or complete groups that the teacher solved and this student missed. Teacher cap is the response token budget.
 
@@ -49180,6 +49200,10 @@ Lost counts questions or complete groups that the teacher solved and this studen
 | even-23 | joint | comparisons | 768 | 80 | 9 | 20 | 6 |
 | even-23 | opening | comparisons | 24 | 59 | 11 | 7 | 3 |
 | even-23 | opening | comparisons | 768 | 80 | 13 | 20 | 9 |
+| wide | original | comparisons | 24 | 59 | 10 | 7 | 3 |
+| wide | original | comparisons | 768 | 80 | 10 | 20 | 10 |
+| wide | joint | comparisons | 24 | 59 | 1 | 7 | 0 |
+| wide | joint | comparisons | 768 | 80 | 1 | 20 | 1 |
 
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
@@ -49231,6 +49255,69 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | even-23 | joint | reverse | 2632388608 | 1260043520 | 3334.17 | 2400 | 10.90 |
 | comparisons | even-23 | opening | first | 2632388608 | 1260043520 | 3334.17 | 2400 | 10.98 |
 | comparisons | even-23 | opening | reverse | 2632388608 | 1260043520 | 3334.17 | 2400 | 10.86 |
+| comparisons | wide | original | first | 3245718528 | 1523447040 | 3585.38 | 2400 | 13.00 |
+| comparisons | wide | original | reverse | 3245718528 | 1523447040 | 3585.38 | 2400 | 12.91 |
+| comparisons | wide | joint | first | 3246041088 | 1524092160 | 3585.99 | 2400 | 13.30 |
+| comparisons | wide | joint | reverse | 3246041088 | 1524092160 | 3585.99 | 2400 | 13.18 |
+
+**Complete answers after physical narrowing.** All compact runs use 24 tokens per action, with exact replay under reversed request order. Comparisons and temperature require a cited verdict across four variations. Month requires eight correct responses per group. Searches and readings use opposite questions in pairs. Changes compare with the uncut wide student.
+
+| File | Task | Items | Correct | Cited | Complete groups | Items gained | Items lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| wide | search | 192 | 127 | – | 52 | 0 | 0 |
+| wide | reading | 48 | 40 | – | 17 | 0 | 0 |
+| wide | cold | 240 | 195 | 228 | 27 | 0 | 0 |
+| wide | month | 384 | 353 | 384 | 17 | 0 | 0 |
+| peak-23 | search | 192 | 17 | – | 1 | 8 | 118 |
+| peak-23 | reading | 48 | 15 | – | 1 | 3 | 28 |
+| peak-23 | cold | 240 | 116 | 229 | 0 | 20 | 99 |
+| peak-23 | month | 384 | 175 | 245 | 0 | 5 | 183 |
+
+Kept and missed split the teacher's solved items or groups. Gains and losses count changes on the same subset relative to wide Dual.
+
+| File | Task | Unit | Teacher cap | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| wide | search | Items | 24 | 47 | 38 | 9 | 0 | 0 |
+| wide | search | Groups | 24 | 14 | 10 | 4 | 0 | 0 |
+| wide | search | Items | 768 | 188 | 123 | 65 | 0 | 0 |
+| wide | search | Groups | 768 | 93 | 50 | 43 | 0 | 0 |
+| wide | reading | Items | 24 | 33 | 30 | 3 | 0 | 0 |
+| wide | reading | Groups | 24 | 11 | 9 | 2 | 0 | 0 |
+| wide | reading | Items | 768 | 48 | 40 | 8 | 0 | 0 |
+| wide | reading | Groups | 768 | 24 | 17 | 7 | 0 | 0 |
+| wide | cold | Items | 24 | 161 | 136 | 25 | 0 | 0 |
+| wide | cold | Groups | 24 | 10 | 8 | 2 | 0 | 0 |
+| wide | cold | Items | 768 | 240 | 195 | 45 | 0 | 0 |
+| wide | cold | Groups | 768 | 60 | 27 | 33 | 0 | 0 |
+| wide | month | Items | 24 | 288 | 258 | 30 | 0 | 0 |
+| wide | month | Groups | 24 | 16 | 0 | 16 | 0 | 0 |
+| wide | month | Items | 768 | 384 | 353 | 31 | 0 | 0 |
+| wide | month | Groups | 768 | 48 | 17 | 31 | 0 | 0 |
+| peak-23 | search | Items | 24 | 47 | 7 | 40 | 1 | 32 |
+| peak-23 | search | Groups | 24 | 14 | 0 | 14 | 0 | 10 |
+| peak-23 | search | Items | 768 | 188 | 17 | 171 | 8 | 114 |
+| peak-23 | search | Groups | 768 | 93 | 1 | 92 | 0 | 49 |
+| peak-23 | reading | Items | 24 | 33 | 10 | 23 | 0 | 20 |
+| peak-23 | reading | Groups | 24 | 11 | 0 | 11 | 0 | 9 |
+| peak-23 | reading | Items | 768 | 48 | 15 | 33 | 3 | 28 |
+| peak-23 | reading | Groups | 768 | 24 | 1 | 23 | 1 | 17 |
+| peak-23 | cold | Items | 24 | 161 | 41 | 120 | 3 | 98 |
+| peak-23 | cold | Groups | 24 | 10 | 0 | 10 | 0 | 8 |
+| peak-23 | cold | Items | 768 | 240 | 116 | 124 | 20 | 99 |
+| peak-23 | cold | Groups | 768 | 60 | 0 | 60 | 0 | 27 |
+| peak-23 | month | Items | 24 | 288 | 160 | 128 | 5 | 103 |
+| peak-23 | month | Groups | 24 | 16 | 0 | 16 | 0 | 0 |
+| peak-23 | month | Items | 768 | 384 | 175 | 209 | 5 | 183 |
+| peak-23 | month | Groups | 768 | 48 | 0 | 48 | 0 | 17 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| transfer | wide | unchanged | first | 3245718528 | 1523447040 | 3585.38 | 11223 | 63.10 |
+| transfer | wide | unchanged | reverse | 3245718528 | 1523447040 | 3585.38 | 11223 | 62.75 |
+| transfer | peak-23 | peak-23 | first | 2632137728 | 1259541888 | 3333.69 | 10953 | 48.62 |
+| transfer | peak-23 | peak-23 | reverse | 2632137728 | 1259541888 | 3333.69 | 10953 | 48.74 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

@@ -1,6 +1,7 @@
 """Teacher comparisons and scale costs for the complete response experiment."""
 
 import dense_action_broad as broad
+import dense_action_parent as parent
 import dense_action_trial as tr
 import dense_copy_report as contrast
 import dense_split_broad as second
@@ -69,10 +70,11 @@ def switches(before, after):
 
 def fit():
     lines = []
-    for k in f.ac.FILES:
-        if not f.marker(k).is_file():
+    for k in (*f.ac.FILES, parent.KEY):
+        method = parent.stages()[1] if k == parent.KEY else f
+        if not method.marker(k).is_file():
             continue
-        data = f.checked(k)
+        data = method.checked(k)
         for name in (*f.RULES, f.PAD):
             rec = data["edits"][name]
             lines.append(
@@ -106,17 +108,18 @@ def runs(panel):
     active = {
         k: [
             arm
-            for runner in (tr, split)
+            for runner in ((parent.stages()[2],) if k == parent.KEY else (tr, split))
             for arm in runner.f.ARMS
             if runner.marker(k, arm, panel).is_file()
         ]
-        for k in f.ac.FILES
+        for k in (*f.ac.FILES, parent.KEY)
     }
     if not any(active.values()):
         return []
     teachers = contrast.teachers(panel)
     rows, transfer, miss, costs, paired = [], [], [], [], []
     breakdown = []
+    matched = {}
     for k, arms in active.items():
         if not arms:
             continue
@@ -124,12 +127,19 @@ def runs(panel):
         results = {}
         replies_by_arm = {}
         for arm in ("original", *arms):
+            runner = (
+                parent.stages()[2]
+                if k == parent.KEY
+                else (tr if arm in f.ARMS else split)
+            )
             cfg, data, res = (
                 tr.prior.checked(k, panel)
                 if arm == "original"
-                else (tr if arm in f.ARMS else split).checked(k, arm, panel)
+                else runner.checked(k, arm, panel)
             )
             scores = contrast.scores(panel, res)
+            if arm == f.JOINT:
+                matched[k] = scores
             if before is None:
                 before = scores
             costs.extend(ref.expense(k, arm, cfg, data, panel))
@@ -233,10 +243,12 @@ def runs(panel):
                         )
                     )
     sections = []
+    if parent.KEY in matched:
+        sections.extend(control_table(matched, panel))
     if rows:
         sections.extend(
             [
-                "**Can the file generate a complete decision unaided?** The first eight exhibits contain 160 fitting questions and 40 groups. The last four contain 80 development questions and 20 groups. Each group requires both wordings and both distractors. All columns after the fitting scores use only those last four exhibits. Invalid means no parseable final decision. Verdict and Cited count each component separately. Correct requires both. Gains, losses and changed replies compare with the original compact file, with 24 tokens per action.",
+                "**Can the file generate a complete decision unaided?** The first eight exhibits contain 160 fitting questions and 40 groups. The last four contain 80 development questions and 20 groups. Each group requires both wordings and both distractors. All columns after the fitting scores use only those last four exhibits. Invalid means no parseable final decision. Verdict and Cited count each component separately. Correct requires both. Gains, losses and changed replies compare with the original file of that width, with 24 tokens per action.",
                 "",
                 "| File | Rule | Fit /160 | Fit groups /40 | Invalid | Verdict | Cited | Correct | Groups | Gained | Lost | Groups gained | Groups lost | Changed |",
                 "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -269,7 +281,7 @@ def runs(panel):
     if transfer:
         sections.extend(
             [
-                "**Transfer without further fitting.** Search requires choosing and completing requests. Reading gives the evidence directly. Cold changes the measurements. Month tests which of two observations the student uses. Gains and losses are relative to the original compact file.",
+                "**Transfer without further fitting.** Search requires choosing and completing requests. Reading gives the evidence directly. Cold changes the measurements. Month tests which of two observations the student uses. Gains and losses are relative to the original file of that width.",
                 "",
                 "| File | Rule | Task | Correct | Groups | Gained | Lost |",
                 "|---|---|---|---:|---:|---:|---:|",
@@ -289,10 +301,45 @@ def runs(panel):
     ]
 
 
+def control_table(matched, panel):
+    comparison = []
+    for k, results in matched.items():
+        if k == parent.KEY:
+            continue
+        for task, scores in results.items():
+            for label, w, s in zip(
+                ("Items", "Groups"), matched[parent.KEY][task], scores, strict=True
+            ):
+                if panel == t.BOUND:
+                    w, s = part(w, True), part(s, True)
+                comparison.append(
+                    row(
+                        k,
+                        task,
+                        label,
+                        len(w),
+                        len(s),
+                        len(s & w),
+                        len(s - w),
+                        len(w - s),
+                    )
+                )
+    if not comparison:
+        return []
+    return [
+        "**Given the same training, what does narrowing cost?** Both the [uncut control](ACTIVATIONS.md#what-does-the-same-teacher-add-before-compression) and each compact file get Joint training from the same teacher responses. Comparisons use the last four exhibits. Changes count gains and losses from the trained wide student.",
+        "",
+        "| File | Task | Unit | Wide | Compact | Shared | Gained | Lost |",
+        "|---|---|---|---:|---:|---:|---:|---:|",
+        *comparison,
+        "",
+    ]
+
+
 def unrelated(broad=broad):
     active = [
         (k, arm)
-        for k in f.ac.FILES
+        for k in broad.f.ac.FILES
         for arm in broad.ARMS
         if broad.marker(k, arm).is_file()
     ]
@@ -330,7 +377,7 @@ def unrelated(broad=broad):
                 )
             )
     return [
-        "**Independent reasoning and play after learning citations.** Count stable results on 112 pairs and 24 games. Changes refer to the teacher's solved subset relative to the original compact file.",
+        "**Independent reasoning and play after learning citations.** Count stable results on 112 pairs and 24 games. Changes refer to the teacher's solved subset relative to the original file of that width.",
         "",
         "| File | Rule | Task | Solved | Teacher | Kept | Missed | Gained | Lost |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|",
@@ -376,4 +423,5 @@ def report():
         *runs(t.TRANSFER),
         *unrelated(),
         *unrelated(second),
+        *unrelated(parent.stages()[3]),
     ]

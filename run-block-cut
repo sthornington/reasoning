@@ -52,6 +52,10 @@ elif [[ "${1:-}" == "--paired-verdict" ]]; then
 elif [[ "${1:-}" == "--split-action" ]]; then
     script=dense_action_split.py
     shift
+elif [[ "${1:-}" == "--action-parent" ]]; then
+    script=dense_action_parent.py
+    shift
+    set -- fit "$@"
 elif [[ "${1:-}" == "--action-fit" ]]; then
     script=dense_action_fit.py
     shift
