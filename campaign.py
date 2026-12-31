@@ -533,6 +533,7 @@ def sequence_jobs():
                             import dense_interior_fit
                             import dense_interior_tools
                             import dense_isolated_trial
+                            import dense_layer_two
                             import dense_live_guard
                             import dense_live_trial
                             import dense_logic_time
@@ -559,8 +560,11 @@ def sequence_jobs():
                             import dense_opening_trial
                             import dense_operand_axis
                             import dense_option_replay
+                            import dense_origin
                             import dense_output_path
                             import dense_output_trial
+                            import dense_paired_trial
+                            import dense_paired_verdict
                             import dense_parallel
                             import dense_parent_slot
                             import dense_partial
@@ -626,6 +630,7 @@ def sequence_jobs():
                             import dense_source_swap
                             import dense_source_trial
                             import dense_stage
+                            import dense_start
                             import dense_start_trial
                             import dense_start_write
                             import dense_static_reason
@@ -1075,8 +1080,21 @@ def sequence_jobs():
                                     yield from opening_trials[:5]
                                     yield from dense_budget_intervene.jobs()
                                     yield dense_budget_outlier.job()
+                                    yield from dense_paired_verdict.jobs()
+                                    paired_tests = list(dense_paired_trial.jobs(verdict.BOUND))
+                                    yield from paired_tests[:2]
                                     switch_trials = list(dense_probe_switch.jobs())
                                     yield from switch_trials[:2]
+                                    yield from paired_tests[2:4]
+                                    position_trials = list(dense_layer_two.jobs())
+                                    yield from position_trials[:5]
+                                    yield from paired_tests[4:8]
+                                    yield from position_trials[5:]
+                                    yield from paired_tests[8:]
+                                    start_runs = list(dense_start.jobs())
+                                    yield from start_runs[:5]
+                                    yield from dense_origin.jobs()
+                                    yield from start_runs[5:]
                                     yield from transfer[:2]
                                     yield from transfer[8:12]
                                     yield dense_probe_expand.job()
@@ -1085,6 +1103,7 @@ def sequence_jobs():
                                     yield switch_trials[2]
                                     sorted_transfer = list(dense_basis_trial.jobs(verdict.TRANSFER))
                                     yield from sorted_transfer[:4]
+                                    yield from dense_paired_trial.jobs(verdict.TRANSFER)
                                     card_panels = list(dense_card_panel.jobs())
                                     yield card_panels[0]
                                     verdict_reasoning = list(dense_verdict_broad.jobs())

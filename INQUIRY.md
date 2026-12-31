@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**A control group led us to the first token.** We [switched off the same 256 channels](#what-did-the-control-group-reveal-about-the-first-token) at different positions in the wider model. At the first token alone, the number of correct continuations fell from 466 to 282 out of 576. At every other position together, the count was 473. That gives us a specific computation to protect and a separate test of what we might remove.
+
+**One compact student learned part of the comparison in a single pass.** On 80 development questions Union rose from 59 to 70 correct at the original file size. It also lost four of its original successes. [The same teaching rule](#can-a-compact-file-use-the-paired-signal-on-its-own) fell behind a simpler rule on Local.
+
 **Wide Dual kept all 29 previously complete comparison groups and solved 22 more when given both wordings.** It still [lost six individual answers](#what-if-we-reverse-the-question) in other groups. The test used two inputs and forced the opening word. A simpler rewrite also solved 51 of 60 groups.
 
 **The 120B teacher got 864 of 864 comparisons right with deliberation and 624 in direct mode.** In direct mode it answered NO to every one of 432 “less than” questions. Inverting its verdict on the equivalent “at least” question [recovered 192 answers and lost 48](#what-if-we-reverse-the-question). Wide Dual and Union also gained on the original panel with this rewrite. They lost some of their correct answers too. These results isolate a failure tied to wording on three sets of simulated records.
@@ -11714,6 +11718,22 @@ The direct teacher and students had a limit of 24 generated tokens. The teacher'
 
 **The deliberating teacher corrected all 79 temperature errors and all 96 month errors.** At 768 tokens it answered all 240 temperature questions and all 384 month questions correctly. It retained every earlier success. On temperature, generated tokens rose from 2,400 to 33,660 and time after startup rose from 59 to 338 seconds. On month, tokens rose from 3,840 to 44,985 and time rose from 89 to 418 seconds. The two runs used the same evidence. The students have yet to show that they can recover these decisions in a short reply.
 
+### Can a compact file use the paired signal on its own?
+
+We used the difference between Wide Dual's preferences on opposite questions to estimate confidence during fitting. We then used the deliberating 120B teacher's verdict to set the desired sign. The two compact students learned from the first eight exhibits. We measured them on four others that had already appeared in earlier development work. Each student had one prompt, an unrestricted choice of first word and 24 tokens to answer. Each measurement required the same replies in reverse order. We kept four adapter slots, 1,340,765,568 bytes for Union and 1,259,613,440 for Local.
+
+| Signal during fitting | Union /80 | Union groups /20 | Local /80 | Local groups /20 |
+|---|---:|---:|---:|---:|
+| Unedited | 59 | 7 | 34 | 0 |
+| Fixed teacher confidence | 64 | 8 | 50 | 5 |
+| Paired confidence and teacher verdict | 70 | 10 | 50 | 4 |
+| “At least” confidence and teacher verdict | 67 | 10 | 51 | 5 |
+| Mismatched measurement and teacher verdict | 59 | 4 | 44 | 1 |
+| Paired scores without teacher correction | 67 | 8 | 51 | 6 |
+| Deliberating teacher | 80 | 20 | 80 | 20 |
+
+Union gained 15 answers and lost four against the unedited student. All seven original complete groups survived. Against the fixed teacher edit it gained nine answers and lost three. On Local the paired edit gained 22 and lost six against the unedited file. It lost a complete group relative to the fixed teacher edit. The [comparison of rules](ACTIVATIONS.md#can-a-single-pass-learn-the-confidence-of-a-paired-comparison) gives no consistent advantage to paired confidence over just using “at least”. The teacher's verdicts also agree with the exact answers. We cannot credit the teacher with an advantage over those labels.
+
 ### What if we reverse the question?
 
 Every question about a threshold came with its exact opposite on the same evidence. A measurement below the threshold fails to reach it. We can therefore take the model's existing reply to “at least”, reverse YES and NO, and keep the cited card and value. We used this [diagnostic](ACTIVATIONS.md#does-one-wording-carry-a-comparison-that-the-other-loses) after seeing the replies. We left answers to “at least” untouched. The totals below include both question directions.
@@ -11803,6 +11823,8 @@ The [pilot table](reports/cognition.md#which-digit-acts-as-the-other-operand) di
 
 The [next diagnostic](ACTIVATIONS.md#does-the-best-observation-change-after-swapping-two-bits) keeps all three probe columns fixed and swaps just two bits in the table. The correct opening should change when we ask about one goal and stay the same when we ask about the other. Reversing all the bits should leave both choices unchanged. We keep these boards out of training.
 
+Wide Dual and Union both chose the correct opening 16 times in 48 attempts. Each solved four of the twelve pairs that required the same choice and none of the twelve that required a change. Neither solved a complete family. A constant guess gets the same totals.
+
 ### How much does the adapter change the requested month?
 
 **An effect can repeat and still be too small to use.** In a simulated evidence task, changing one digit of a card can change the month that matters. Two observations remain visible. At a cutoff between them the right verdict changes. Outside that interval the verdict stays the same. We also reversed the observations without changing their values.
@@ -11890,6 +11912,23 @@ On the even allocation every continuation after the correct verdict finished but
 **Protecting the most damaged activation worked only at the larger budget on this diagnostic.** With 598 groups, corresponding to 2.63B parameters, the worst relative squared output error on separate histories was 0.252 when explicitly protected, 0.566 when minimizing average error and 0.266 with even allocation. With 416 groups the corresponding errors were 0.719, 0.719 and 0.707. These [local measurements](ACTIVATIONS.md#does-protecting-the-most-damaged-computation-help-a-substantially-narrower-file) keep the input to each layer unchanged. Whole-model generation recomputes every layer.
 
 At layer 2, dropping channel group 14 when moving from 21 to 20 groups raised the error on changes halfway through the calculations from 0.163 to 0.551. The error increased on 31 of 32 pairs, but one pair contributed 91.8% of the increase. Omitting one pair at a time put the increase between 0.088 and 0.426. We found the site by examining these cases. We do not yet know if this group explains any failure to answer. The [independent replication](ACTIVATIONS.md#does-group-14-at-layer-2-change-the-next-calculation-step) tests the effect on actual next-token choices.
+
+### What did the control group reveal about the first token?
+
+**The prediction about group 14 failed in all three new draws.** In layer 2 we compared it with group 0, the closest surviving group by one measure of activation change on earlier calculations. Removing group 14 from the wider file lost one of 230 complete pairs and gained two. Removing group 0 lost 117 and gained eight. Reloading the original recovered all measured activations and tokens.
+
+We supplied half the verified working steps on 288 pairs of calculations. A success here means predicting the next token, which can be punctuation. A pair requires both predictions correct. The [intervention at different positions](ACTIVATIONS.md#which-positions-make-layer-2-group-0-indispensable) used the same cases to investigate the surprising effect.
+
+| Where group 0 was suppressed | Tokens /576 | Pairs /288 | Pairs gained | Pairs lost |
+|---|---:|---:|---:|---:|
+| Nowhere | 466 | 230 | 0 | 0 |
+| Every position | 260 | 121 | 8 | 117 |
+| First token only | 282 | 134 | 11 | 107 |
+| All except the first | 473 | 233 | 6 | 3 |
+
+Suppressing the activation everywhere reproduced every prediction from zeroing the gate weights. The first token alone caused more lost pairs than all other positions together in every draw. This token is always the same start marker. A ranking that relies on changes between prompts can miss a contribution that stays constant.
+
+One channel supplied 99.6% of group 0's squared activation at that position. We [registered a new test](ACTIVATIONS.md#can-one-weight-row-account-for-the-first-token-effect) of channel 0, its copy at channel 8352 and the other 255 channels on 576 fresh histories. All three 2.20B cuts already kept group 0 at this layer. Its removal cannot explain their failures. The question is whether the computation tied to the first position can be stored separately.
 
 ### Can the two students follow a change of rule?
 

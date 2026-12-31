@@ -48270,6 +48270,69 @@ Supply the correct initial verdict and let the model finish on its own. Each of 
 | mean-16 | 0 | 134 | 0 | 24 | 0 | 82 |
 | even-16 | 0 | 240 | 0 | 0 | 0 | 0 |
 
+**A layer 2 intervention.** The [replication](ACTIVATIONS.md#does-group-14-at-layer-2-change-the-next-calculation-step) tests continuation after half the verified work, 96 pairs per seed. Single and alternate remove one group from wide Dual. Partial removes twelve. Last and other then suppress one more group at the final position. All and matched remove the same extra group at every position. Restore checks the original responses.
+
+The selected group is 14. The comparison group is 0. Use the selected group for single, last and all. Use its control for alternate, other and matched. Gains and losses use exact pairs versus the named reference.
+
+| Condition | Seed | Next token /192 | Pairs /96 | Gained vs wide | Lost vs wide | Gained vs partial | Lost vs partial |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| wide | 1912201 | 160 | 79 | 0 | 0 | – | – |
+| wide | 1912229 | 154 | 75 | 0 | 0 | – | – |
+| wide | 1912241 | 152 | 76 | 0 | 0 | – | – |
+| single | 1912201 | 158 | 78 | 0 | 1 | – | – |
+| single | 1912229 | 155 | 77 | 2 | 0 | – | – |
+| single | 1912241 | 152 | 76 | 0 | 0 | – | – |
+| alternate | 1912201 | 92 | 44 | 3 | 38 | – | – |
+| alternate | 1912229 | 94 | 43 | 3 | 35 | – | – |
+| alternate | 1912241 | 74 | 34 | 2 | 44 | – | – |
+| partial | 1912201 | 159 | 78 | 1 | 2 | 0 | 0 |
+| partial | 1912229 | 151 | 73 | 2 | 4 | 0 | 0 |
+| partial | 1912241 | 151 | 74 | 1 | 3 | 0 | 0 |
+| last | 1912201 | 158 | 77 | 0 | 2 | 0 | 1 |
+| last | 1912229 | 151 | 74 | 3 | 4 | 1 | 0 |
+| last | 1912241 | 151 | 74 | 1 | 3 | 0 | 0 |
+| other | 1912201 | 158 | 77 | 0 | 2 | 0 | 1 |
+| other | 1912229 | 150 | 73 | 2 | 4 | 0 | 0 |
+| other | 1912241 | 151 | 74 | 1 | 3 | 0 | 0 |
+| all | 1912201 | 156 | 76 | 0 | 3 | 0 | 2 |
+| all | 1912229 | 147 | 72 | 1 | 4 | 1 | 2 |
+| all | 1912241 | 149 | 73 | 1 | 4 | 0 | 1 |
+| matched | 1912201 | 92 | 44 | 3 | 38 | 3 | 37 |
+| matched | 1912229 | 84 | 42 | 2 | 35 | 3 | 34 |
+| matched | 1912241 | 67 | 33 | 2 | 45 | 1 | 42 |
+| restore | 1912201 | 160 | 79 | 0 | 0 | – | – |
+| restore | 1912229 | 154 | 75 | 0 | 0 | – | – |
+| restore | 1912241 | 152 | 76 | 0 | 0 | – | – |
+
+The [local error decomposition](ACTIVATIONS.md#does-one-group-explain-the-failure-of-the-activation-ranking-to-transfer) fixes all earlier computations. Self and cross sum to the error increase. Effective count is the reciprocal of the sum of squared shares of reference energy. Minimum and maximum omit one pair at a time. Largest share is the maximum contribution to a positive net increase. Fit and check identified the site.
+
+| Cohort | Pairs | Harmed | Before | After | Self | Cross | Effective | Minimum | Maximum | Largest share |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fit | 64 | 64 | 0.18484 | 0.26202 | 0.04510 | 0.03208 | 5.65722 | 0.06534 | 0.08001 | 0.4600 |
+| check | 32 | 31 | 0.16336 | 0.55086 | 0.30647 | 0.08103 | 2.33990 | 0.08847 | 0.42597 | 0.9182 |
+| 1912201-all | 96 | 95 | 0.25219 | 0.27235 | 0.01459 | 0.00557 | 1.09614 | 0.01939 | 0.07888 | 0.8243 |
+| 1912201-matched | 96 | 96 | 0.25219 | 0.27837 | 0.02369 | 0.00250 | 1.09614 | 0.02587 | 0.07044 | 0.8792 |
+| 1912229-all | 96 | 96 | 0.19748 | 0.22624 | 0.02419 | 0.00456 | 1.15365 | 0.02757 | 0.06782 | 0.8361 |
+| 1912229-matched | 96 | 96 | 0.19748 | 0.22741 | 0.02729 | 0.00263 | 1.15365 | 0.02980 | 0.05304 | 0.8768 |
+| 1912241-all | 96 | 95 | 0.23516 | 0.28599 | 0.03531 | 0.01553 | 9.93569 | 0.03706 | 0.06316 | 0.2974 |
+| 1912241-matched | 96 | 96 | 0.23516 | 0.30802 | 0.06815 | 0.00472 | 9.93569 | 0.07018 | 0.07508 | 0.2931 |
+
+**Swapping two bits.** The [opening test](ACTIVATIONS.md#does-the-best-observation-change-after-swapping-two-bits) holds the probe columns fixed. A move is a pair of valid, different actions. The changed goal requires a move and the other goal requires staying. Each pair score requires both choices correct. A set requires both pairs. A family requires both sets before and after complementing the bits.
+
+| File | Correct /48 | Wrong | Invalid | Timeout | Moves on change /12 | Moves on stay /12 | Change pairs /12 | Stay pairs /12 | Sets /12 | Families /6 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| dual | 16 | 32 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| union | 16 | 32 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+
+Student replies must repeat in reverse order. Seconds exclude loading. Each student has 24 tokens. Teacher labels include the limit. Hits count individual requests, both counts sets and complete counts families.
+
+| File | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---:|---:|---:|---:|---:|
+| dual | first | 3245718528 | 1523447040 | 3585.38 | 96 | 1.66 |
+| dual | reverse | 3245718528 | 1523447040 | 3585.38 | 96 | 1.52 |
+| union | first | 2820942848 | 1340765568 | 3411.16 | 96 | 1.48 |
+| union | reverse | 2820942848 | 1340765568 | 3411.16 | 96 | 1.36 |
+
 **Reversing the question.** The [operator check](ACTIVATIONS.md#does-one-wording-carry-a-comparison-that-the-other-loses) reuses replies on the same evidence. YES and NO count parsed verdicts on the original wording. Correct includes the citation. For the rewrite, take the other wording's answer, invert its verdict and keep its citation. Kept, gained and lost compare with the original on the indicated wording. The rewrite is a diagnostic and the panels were already examined.
 
 | Task | Model | Cap | Wording | Cases | YES | NO | Correct | Kept | Gained | Lost | Rewritten |
@@ -48290,6 +48353,217 @@ Supply the correct initial verdict and let the model finish on its own. Each of 
 | month | 120B | 24 | at least | 192 | 96 | 96 | 192 | 96 | 0 | 96 | 96 |
 | month | 120B | 768 | less than | 192 | 96 | 96 | 192 | 192 | 0 | 0 | 192 |
 | month | 120B | 768 | at least | 192 | 96 | 96 | 192 | 192 | 0 | 0 | 192 |
+
+**Learning from two wordings.** The [paired fit](ACTIVATIONS.md#can-a-single-pass-learn-the-confidence-of-a-paired-comparison) uses two Wide Dual responses in training and one normal student prompt in testing. Pair uses both signed margins, affirm only the “at least” margin, reflect a mismatched partner. All three use the deliberating teacher's sign. Unassisted uses the paired margins alone. Fixed uses only the teacher's sign with a constant magnitude. Base uses the unmodified student.
+
+Disagreements count opposite signs and ties before correction. Estimated hits use one fixed normalization scale on fitting data. Error is the root mean square difference from the fixed teacher margin. Guard is the largest absolute estimated margin change on 96 protected tool histories. Write is the root mean square change to the normalized layer output.
+
+| File | Rule | Disagreements /160 | Estimated hits /160 | Error | Guard | Write |
+|---|---|---:|---:|---:|---:|---:|
+| union | pair | 12 | 151 | 1.5298 | 0.00374 | 0.02931 |
+| union | affirm | 14 | 148 | 1.2293 | 0.00373 | 0.02922 |
+| union | reflect | 64 | 152 | 1.8689 | 0.00088 | 0.03182 |
+| union | unassisted | 12 | 145 | 1.7365 | 0.00196 | 0.02922 |
+| local | pair | 12 | 143 | 1.6360 | 0.00434 | 0.07898 |
+| local | affirm | 14 | 149 | 1.3468 | 0.00225 | 0.07982 |
+| local | reflect | 64 | 155 | 1.9960 | 0.00154 | 0.07738 |
+| local | unassisted | 12 | 138 | 1.8288 | 0.00260 | 0.07870 |
+
+After reloading, require the same complete replies in reverse order. Fit uses 160 cases in 40 groups. Check uses 80 cases in 20 groups. The 768-token teacher solved every case. The four check exhibits have appeared in earlier development studies.
+
+| File | Rule | Split | Correct | Cited | Complete groups |
+|---|---|---|---:|---:|---:|
+| union | base | fit | 121 | 160 | 12 |
+| union | base | check | 59 | 80 | 7 |
+| union | fixed | fit | 159 | 160 | 39 |
+| union | fixed | check | 64 | 80 | 8 |
+| union | pair | fit | 151 | 160 | 34 |
+| union | pair | check | 70 | 80 | 10 |
+| union | affirm | fit | 148 | 160 | 32 |
+| union | affirm | check | 67 | 80 | 10 |
+| union | reflect | fit | 151 | 158 | 33 |
+| union | reflect | check | 59 | 80 | 4 |
+| union | unassisted | fit | 145 | 160 | 31 |
+| union | unassisted | check | 67 | 80 | 8 |
+| union | restore | fit | 121 | 160 | 12 |
+| union | restore | check | 59 | 80 | 7 |
+| local | base | fit | 70 | 121 | 0 |
+| local | base | check | 34 | 58 | 0 |
+| local | fixed | fit | 125 | 125 | 23 |
+| local | fixed | check | 50 | 59 | 5 |
+| local | pair | fit | 108 | 125 | 10 |
+| local | pair | check | 50 | 60 | 4 |
+| local | affirm | fit | 114 | 125 | 18 |
+| local | affirm | check | 51 | 60 | 5 |
+| local | reflect | fit | 123 | 128 | 21 |
+| local | reflect | check | 44 | 59 | 1 |
+| local | unassisted | fit | 102 | 125 | 7 |
+| local | unassisted | check | 51 | 61 | 6 |
+| local | restore | fit | 70 | 121 | 0 |
+| local | restore | check | 34 | 58 | 0 |
+
+Overlap on the check exhibits counts the 768-token teacher's successful responses or groups. Gains and losses compare the named rule with its control.
+
+| File | Rule | Control | Unit | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| union | fixed | base | solved | 80 | 64 | 16 | 14 | 9 |
+| union | fixed | base | groups | 20 | 8 | 12 | 3 | 2 |
+| union | pair | base | solved | 80 | 70 | 10 | 15 | 4 |
+| union | pair | base | groups | 20 | 10 | 10 | 3 | 0 |
+| union | pair | fixed | solved | 80 | 70 | 10 | 9 | 3 |
+| union | pair | fixed | groups | 20 | 10 | 10 | 4 | 2 |
+| union | affirm | base | solved | 80 | 67 | 13 | 14 | 6 |
+| union | affirm | base | groups | 20 | 10 | 10 | 4 | 1 |
+| union | affirm | fixed | solved | 80 | 67 | 13 | 6 | 3 |
+| union | affirm | fixed | groups | 20 | 10 | 10 | 4 | 2 |
+| union | affirm | pair | solved | 80 | 67 | 13 | 3 | 6 |
+| union | affirm | pair | groups | 20 | 10 | 10 | 3 | 3 |
+| union | reflect | base | solved | 80 | 59 | 21 | 13 | 13 |
+| union | reflect | base | groups | 20 | 4 | 16 | 2 | 5 |
+| union | reflect | fixed | solved | 80 | 59 | 21 | 3 | 8 |
+| union | reflect | fixed | groups | 20 | 4 | 16 | 0 | 4 |
+| union | reflect | pair | solved | 80 | 59 | 21 | 1 | 12 |
+| union | reflect | pair | groups | 20 | 4 | 16 | 1 | 7 |
+| union | unassisted | base | solved | 80 | 67 | 13 | 15 | 7 |
+| union | unassisted | base | groups | 20 | 8 | 12 | 1 | 0 |
+| union | unassisted | fixed | solved | 80 | 67 | 13 | 10 | 7 |
+| union | unassisted | fixed | groups | 20 | 8 | 12 | 3 | 3 |
+| union | unassisted | pair | solved | 80 | 67 | 13 | 1 | 4 |
+| union | unassisted | pair | groups | 20 | 8 | 12 | 0 | 2 |
+| union | restore | base | solved | 80 | 59 | 21 | 0 | 0 |
+| union | restore | base | groups | 20 | 7 | 13 | 0 | 0 |
+| union | restore | fixed | solved | 80 | 59 | 21 | 9 | 14 |
+| union | restore | fixed | groups | 20 | 7 | 13 | 2 | 3 |
+| union | restore | pair | solved | 80 | 59 | 21 | 4 | 15 |
+| union | restore | pair | groups | 20 | 7 | 13 | 0 | 3 |
+| local | fixed | base | solved | 80 | 50 | 30 | 20 | 4 |
+| local | fixed | base | groups | 20 | 5 | 15 | 5 | 0 |
+| local | pair | base | solved | 80 | 50 | 30 | 22 | 6 |
+| local | pair | base | groups | 20 | 4 | 16 | 4 | 0 |
+| local | pair | fixed | solved | 80 | 50 | 30 | 3 | 3 |
+| local | pair | fixed | groups | 20 | 4 | 16 | 0 | 1 |
+| local | affirm | base | solved | 80 | 51 | 29 | 22 | 5 |
+| local | affirm | base | groups | 20 | 5 | 15 | 5 | 0 |
+| local | affirm | fixed | solved | 80 | 51 | 29 | 3 | 2 |
+| local | affirm | fixed | groups | 20 | 5 | 15 | 0 | 0 |
+| local | affirm | pair | solved | 80 | 51 | 29 | 2 | 1 |
+| local | affirm | pair | groups | 20 | 5 | 15 | 1 | 0 |
+| local | reflect | base | solved | 80 | 44 | 36 | 20 | 10 |
+| local | reflect | base | groups | 20 | 1 | 19 | 1 | 0 |
+| local | reflect | fixed | solved | 80 | 44 | 36 | 1 | 7 |
+| local | reflect | fixed | groups | 20 | 1 | 19 | 0 | 4 |
+| local | reflect | pair | solved | 80 | 44 | 36 | 2 | 8 |
+| local | reflect | pair | groups | 20 | 1 | 19 | 0 | 3 |
+| local | unassisted | base | solved | 80 | 51 | 29 | 24 | 7 |
+| local | unassisted | base | groups | 20 | 6 | 14 | 6 | 0 |
+| local | unassisted | fixed | solved | 80 | 51 | 29 | 5 | 4 |
+| local | unassisted | fixed | groups | 20 | 6 | 14 | 2 | 1 |
+| local | unassisted | pair | solved | 80 | 51 | 29 | 2 | 1 |
+| local | unassisted | pair | groups | 20 | 6 | 14 | 2 | 0 |
+| local | restore | base | solved | 80 | 34 | 46 | 0 | 0 |
+| local | restore | base | groups | 20 | 0 | 20 | 0 | 0 |
+| local | restore | fixed | solved | 80 | 34 | 46 | 4 | 20 |
+| local | restore | fixed | groups | 20 | 0 | 20 | 0 | 5 |
+| local | restore | pair | solved | 80 | 34 | 46 | 6 | 22 |
+| local | restore | pair | groups | 20 | 0 | 20 | 0 | 4 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| comparisons | union | base | first | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.62 |
+| comparisons | union | base | reverse | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.52 |
+| comparisons | union | fixed | first | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.46 |
+| comparisons | union | fixed | reverse | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.38 |
+| comparisons | union | pair | first | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.58 |
+| comparisons | union | pair | reverse | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.51 |
+| comparisons | union | affirm | first | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.64 |
+| comparisons | union | affirm | reverse | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.55 |
+| comparisons | union | reflect | first | 2820942848 | 1340765568 | 3411.16 | 2402 | 11.58 |
+| comparisons | union | reflect | reverse | 2820942848 | 1340765568 | 3411.16 | 2402 | 11.47 |
+| comparisons | union | unassisted | first | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.71 |
+| comparisons | union | unassisted | reverse | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.55 |
+| comparisons | union | restore | first | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.69 |
+| comparisons | union | restore | reverse | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.53 |
+| comparisons | local | base | first | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.84 |
+| comparisons | local | base | reverse | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.75 |
+| comparisons | local | fixed | first | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.91 |
+| comparisons | local | fixed | reverse | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.81 |
+| comparisons | local | pair | first | 2632137728 | 1259613440 | 3333.76 | 2400 | 11.08 |
+| comparisons | local | pair | reverse | 2632137728 | 1259613440 | 3333.76 | 2400 | 11.00 |
+| comparisons | local | affirm | first | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.94 |
+| comparisons | local | affirm | reverse | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.83 |
+| comparisons | local | reflect | first | 2632137728 | 1259613440 | 3333.76 | 2400 | 11.07 |
+| comparisons | local | reflect | reverse | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.95 |
+| comparisons | local | unassisted | first | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.91 |
+| comparisons | local | unassisted | reverse | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.88 |
+| comparisons | local | restore | first | 2632137728 | 1259613440 | 3333.76 | 2400 | 11.08 |
+| comparisons | local | restore | reverse | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.95 |
+
+**Where does the loss start?** The [position test](ACTIVATIONS.md#which-positions-make-layer-2-group-0-indispensable) masks the activation entering the layer 2 down projection. The main group is 0 and the control group is 14. After leaves the first token untouched. Tail preserves the first two. All masks apply only to the indicated positions. Intact and restore use the original weights without masks. All positions must match the corresponding gate edit.
+
+| Condition | Seed | Next token /192 | Pairs /96 | Gained vs intact | Lost vs intact | Gained vs all | Lost vs all |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| intact | 1912201 | 160 | 79 | – | – | – | – |
+| intact | 1912229 | 154 | 75 | – | – | – | – |
+| intact | 1912241 | 152 | 76 | – | – | – | – |
+| all | 1912201 | 92 | 44 | 3 | 38 | 0 | 0 |
+| all | 1912229 | 94 | 43 | 3 | 35 | 0 | 0 |
+| all | 1912241 | 74 | 34 | 2 | 44 | 0 | 0 |
+| first | 1912201 | 108 | 51 | 5 | 33 | 10 | 3 |
+| first | 1912229 | 93 | 44 | 5 | 36 | 5 | 4 |
+| first | 1912241 | 81 | 39 | 1 | 38 | 10 | 5 |
+| after | 1912201 | 162 | 80 | 2 | 1 | 39 | 3 |
+| after | 1912229 | 158 | 77 | 4 | 2 | 36 | 2 |
+| after | 1912241 | 153 | 76 | 0 | 0 | 44 | 2 |
+| second | 1912201 | 161 | 79 | 0 | 0 | 38 | 3 |
+| second | 1912229 | 157 | 77 | 2 | 0 | 37 | 3 |
+| second | 1912241 | 152 | 76 | 0 | 0 | 44 | 2 |
+| tail | 1912201 | 163 | 81 | 3 | 1 | 39 | 2 |
+| tail | 1912229 | 159 | 77 | 4 | 2 | 36 | 2 |
+| tail | 1912241 | 152 | 76 | 0 | 0 | 44 | 2 |
+| last | 1912201 | 159 | 79 | 0 | 0 | 38 | 3 |
+| last | 1912229 | 155 | 76 | 1 | 0 | 36 | 3 |
+| last | 1912241 | 152 | 76 | 0 | 0 | 44 | 2 |
+| control-all | 1912201 | 158 | 78 | 0 | 1 | 0 | 0 |
+| control-all | 1912229 | 155 | 77 | 2 | 0 | 0 | 0 |
+| control-all | 1912241 | 152 | 76 | 0 | 0 | 0 | 0 |
+| control-first | 1912201 | 161 | 80 | 1 | 0 | 2 | 0 |
+| control-first | 1912229 | 157 | 77 | 2 | 0 | 1 | 1 |
+| control-first | 1912241 | 154 | 77 | 1 | 0 | 1 | 0 |
+| control-after | 1912201 | 161 | 79 | 1 | 1 | 1 | 0 |
+| control-after | 1912229 | 156 | 77 | 2 | 0 | 0 | 0 |
+| control-after | 1912241 | 152 | 75 | 1 | 2 | 1 | 2 |
+| restore | 1912201 | 160 | 79 | – | – | – | – |
+| restore | 1912229 | 154 | 75 | – | – | – | – |
+| restore | 1912241 | 152 | 76 | – | – | – | – |
+
+Energy sums squared input activations before intervention. Interior excludes the first two and final tokens. Block share compares the group to the entire feed-forward input at those positions. Channel share compares the most energetic channel to its group. Indexing starts at zero.
+
+| Position | Tokens | Group | Energy per token | Block share | Channel | Channel share |
+|---|---:|---:|---:|---:|---:|---:|
+| First | 576 | 0 | 2.3582e+06 | 0.500000 | 0 | 0.996178 |
+| First | 576 | 14 | 0.017483 | 0.000000 | 3801 | 0.094255 |
+| Second | 576 | 0 | 1.9127 | 0.013659 | 8 | 0.522660 |
+| Second | 576 | 14 | 0.14874 | 0.001062 | 3821 | 0.072036 |
+| Interior | 124268 | 0 | 1.0547 | 0.083139 | 1 | 0.097052 |
+| Interior | 124268 | 14 | 0.39571 | 0.031194 | 3772 | 0.100904 |
+| Last | 576 | 0 | 0.6593 | 0.083450 | 1 | 0.185806 |
+| Last | 576 | 14 | 0.16891 | 0.021380 | 3703 | 0.083683 |
+
+**Individual channels.** The [new calculations](ACTIVATIONS.md#can-one-weight-row-account-for-the-first-token-effect) use separate seeds from the position test. Row removes channel 0, twin removes 8352, together removes both and near removes 2. Rest removes 1 through 255. Whole removes the full group. Activation, first and after suppress channel 0 everywhere, at the start only and everywhere else, respectively. The all-position result must reproduce row removal. Gains and losses are complete pairs against intact wide Dual.
+
+| Condition | Seed | Next token /192 | Pairs /96 | Gained | Lost |
+|---|---:|---:|---:|---:|---:|
+| wide | 1912317 | 155 | 76 | 0 | 0 |
+| wide | 1912343 | 154 | 77 | 0 | 0 |
+| wide | 1912377 | 158 | 78 | 0 | 0 |
+| row | 1912317 | 14 | 7 | 1 | 70 |
+| row | 1912343 | 18 | 9 | 2 | 70 |
+| row | 1912377 | 18 | 9 | 3 | 72 |
+| twin | 1912317 | 154 | 76 | 1 | 1 |
+| twin | 1912343 | 152 | 75 | 0 | 2 |
+| twin | 1912377 | 153 | 74 | 2 | 6 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

@@ -26,8 +26,12 @@ elif [[ "${1:-}" == "--source-swap" ]]; then
 elif [[ "${1:-}" == "--budget-energy" ]]; then
     script=dense_budget_outlier.py
     shift
-elif [[ "${1:-}" == "--budget-cases" ]]; then
-    script=dense_budget_cases.py
+elif [[ "${1:-}" == "--budget-cases" || "${1:-}" == "--origin-inputs" ]]; then
+    if [[ "$1" == "--origin-inputs" ]]; then
+        script=dense_origin.py
+    else
+        script=dense_budget_cases.py
+    fi
     mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
     ram=2g
     shift
@@ -41,6 +45,9 @@ elif [[ "${1:-}" == "--budget-gram" ]]; then
     shift
 elif [[ "${1:-}" == "--verdict-basis" ]]; then
     script=dense_verdict_basis.py
+    shift
+elif [[ "${1:-}" == "--paired-verdict" ]]; then
+    script=dense_paired_verdict.py
     shift
 elif [[ "${1:-}" == "--deliberation-fit" ]]; then
     script=dense_deliberation_fit.py

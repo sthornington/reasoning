@@ -94,6 +94,7 @@ def basis():
 
 def trials(k, panel):
     import dense_basis_trial as a
+    import dense_paired_trial as paired
 
     for impl, arms, prefix in (
         (t, (f.BASE, *f.FIXED, f.PAD, f.FREE, f.RESET), ""),
@@ -102,10 +103,18 @@ def trials(k, panel):
         for arm in arms:
             if impl.marker(k, arm, panel).is_file():
                 yield prefix + arm, impl.checked(k, arm, panel)
+    if panel == t.TRANSFER:
+        for arm in (*paired.v.RULES, paired.v.RESTORE):
+            if paired.marker(k, arm, panel).exists():
+                yield "one pass " + arm, paired.checked(k, arm, panel)
 
 
 def controls(arm, available):
     yield f.BASE
+    if arm.startswith("one pass "):
+        for key in ("sorted long", "one pass pair"):
+            if key in available and key != arm:
+                yield key
     if arm == f.FREE and f.PAD in available:
         yield f.PAD
     if arm.startswith("sorted ") and f.FREE in available:

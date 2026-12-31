@@ -486,6 +486,7 @@ def switches():
 
 
 def report():
+    import dense_paired_report as one_pass
     import dense_verdict_complement as complement
 
     return [
@@ -496,6 +497,10 @@ def report():
         *expansion(),
         *switches(),
         *complement.report(),
+        *one_pass.decisions(),
+        *one_pass.positions(),
+        *one_pass.origin(),
+        *one_pass.starts(),
         *measures(t.TRANSFER),
         *unrelated(),
     ]
