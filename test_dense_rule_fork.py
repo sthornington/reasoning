@@ -139,6 +139,15 @@ class ForkTest(unittest.TestCase):
             data[j][3][4] = [2, 1]
         self.assertEqual(report.effect(data, [2, 4, 6], 0), ([0.0, 10.0], 4, 4))
 
+    def test_outcomes_use_only_eligible_check_pairs(self):
+        data = f.decode(f.SITE, stream(f.SITE))
+        qs = [NS(answer=str(i)) for i in range(224)]
+        data[4][0][2] = False
+        picks = [("attention", "largest", 4, 1.0)]
+        rows = list(report.by_result(qs, data, [2, 4, 6], {0, 4, 6}, picks))
+        self.assertEqual([v[4] for v in rows], [2, 1, 1, 1])
+        self.assertEqual([v[6] for v in rows], [4, 2, 2, 2])
+
 
 if __name__ == "__main__":
     unittest.main()

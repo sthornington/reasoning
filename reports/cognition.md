@@ -45082,7 +45082,114 @@ The native measurements are pending.
 
 On 224 questions the teacher had 154 correct names, 0 incorrect names from the offered list, 5 other completed replies and 65 unfinished replies. The [timing control](ACTIVATIONS.md#how-much-does-reserving-a-final-answer-change-the-teacher-comparison) gives the same teacher the student rule of 741 work positions, a three-token boundary and 24 final positions when it has yet to finish work. The original comparison remains in force.
 
-The matched teacher comparison is pending.
+The rerun recovered 42 unfinished questions and lost 16 original successes. It used 157,011 generated or supplied positions in 1,404.49 seconds. Each run had its own decoding path.
+
+| Original outcome | Total | Now correct | Wrong name | Other | Unfinished |
+|---|---:|---:|---:|---:|---:|
+| correct | 154 | 138 | 0 | 15 | 1 |
+| wrong name | 0 | 0 | 0 | 0 | 0 |
+| other | 5 | 4 | 0 | 1 | 0 |
+| unfinished | 65 | 42 | 1 | 20 | 2 |
+
+Changes below use the entire panel. Intervals in percentage points resample 56 complete groups within structural class 2,000 times. They describe question variation across these two runs. They do not measure decoding variability on repeated runs.
+
+| Unit | Total | Original | Reserved | Gained | Lost | Change | 95% interval |
+|---|---:|---:|---:|---:|---:|---:|---|
+| answers | 224 | 154 | 184 | 46 | 16 | +13.4 | +7.6 to +19.2 |
+| count | 112 | 59 | 79 | 27 | 7 | +17.9 | +8.9 to +26.8 |
+| equivalent | 112 | 54 | 76 | 33 | 11 | +19.6 | +9.8 to +29.5 |
+| groups | 56 | 15 | 30 | 18 | 3 | +26.8 | +12.5 to +41.1 |
+
+For completed responses outside the required name format, count distinct candidate names appearing as whole words. A mention cannot earn credit. Closed means voluntary closure, limit means forced closure at the work cap, and early means stopping before closing the work.
+
+| Stop | Questions | Outside format | Correct only | Wrong only | Several | None |
+|---|---:|---:|---:|---:|---:|---:|
+| closed | 147 | 2 | 2 | 0 | 0 | 0 |
+| limit | 77 | 34 | 34 | 0 | 0 | 0 |
+| early | 0 | 0 | 0 | 0 | 0 | 0 |
+
+The first four columns of counts below use only successes repeated under both teacher deadlines. The last two use all successes under the reserved deadline. Retry is the previously defined rule on recorded attempts. The answer key row is an upper bound that picks the correct attempt independently on every question.
+
+| File | Repeated answers | Repeated changes | Repeated equivalent pairs | Repeated groups | Reserved answers | Reserved groups |
+|---|---:|---:|---:|---:|---:|---:|
+| teacher across both | 138 | 52 | 43 | 12 | 138 | 12 |
+| dual | 64 | 5 | 0 | 0 | 82 | 0 |
+| local | 31 | 1 | 1 | 0 | 42 | 0 |
+| self | 37 | 2 | 7 | 0 | 49 | 0 |
+| common | 87 | 23 | 17 | 3 | 115 | 6 |
+| alternate | 80 | 16 | 12 | 0 | 103 | 4 |
+| rotated | 79 | 17 | 15 | 0 | 103 | 4 |
+| projected | 42 | 4 | 5 | 0 | 55 | 0 |
+| removed | 36 | 2 | 5 | 0 | 48 | 0 |
+| retry | 92 | 28 | 18 | 4 | 121 | 9 |
+| answer key per question | 111 | 35 | 29 | 6 | 143 | 14 |
+| teacher reserved | 138 | 52 | 43 | 12 | 184 | 30 |
+
+The format check below was designed after inspecting the teacher's outputs. Apply the same rule to every model. Accept a bare candidate, one candidate inside a math box, or exactly the same name on both sides of a closing work marker with an optional period before the marker. Allow no other words. The rule never consults the correct answer. Boxed and repeated count accepted forms whether correct or wrong. The final four columns count overlaps with the reserved teacher under this rule. All other tables retain strict scoring.
+
+| File | Boxed | Repeated | Correct | Shared answers | Shared changes | Shared equivalent | Shared groups |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| teacher reserved | 2 | 34 | 220 | 220 | 108 | 108 | 52 |
+| teacher original | 5 | 0 | 159 | 158 | 62 | 56 | 17 |
+| dual | 0 | 0 | 95 | 94 | 12 | 10 | 0 |
+| local | 0 | 0 | 50 | 49 | 1 | 2 | 0 |
+| self | 0 | 0 | 61 | 61 | 5 | 15 | 1 |
+| common | 0 | 0 | 142 | 138 | 39 | 43 | 7 |
+| alternate | 0 | 0 | 130 | 127 | 31 | 35 | 5 |
+| rotated | 0 | 0 | 129 | 127 | 35 | 38 | 5 |
+| projected | 0 | 0 | 64 | 64 | 6 | 15 | 1 |
+| removed | 0 | 0 | 60 | 60 | 6 | 13 | 1 |
+| retry | 0 | 0 | 148 | 144 | 47 | 49 | 12 |
+
+Original and reserved give the two teacher denominators. The next column in each case gives the number also solved by the row model. New only and old only count overlap with teacher successes unique to the indicated deadline. Count and equivalent measure pairs. Groups require all four decisions.
+
+| Model | Test | Solved | Original | Kept | Reserved | Kept | New only | Old only |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B reserved | count | 79 | 59 | 52 | 79 | 79 | 27 | 0 |
+| 120B reserved | equivalent | 76 | 54 | 43 | 76 | 76 | 33 | 0 |
+| 120B reserved | groups | 30 | 15 | 12 | 30 | 30 | 18 | 0 |
+| 120B reserved | one | 90 | 75 | 66 | 90 | 90 | 24 | 0 |
+| 120B reserved | three | 94 | 79 | 72 | 94 | 94 | 22 | 0 |
+| dual | count | 12 | 59 | 5 | 79 | 10 | 5 | 0 |
+| dual | equivalent | 10 | 54 | 3 | 76 | 5 | 5 | 3 |
+| dual | groups | 0 | 15 | 0 | 30 | 0 | 0 | 0 |
+| dual | one | 15 | 75 | 12 | 90 | 14 | 3 | 1 |
+| dual | three | 80 | 79 | 58 | 94 | 68 | 15 | 5 |
+| local | count | 1 | 59 | 1 | 79 | 1 | 0 | 0 |
+| local | equivalent | 2 | 54 | 1 | 76 | 2 | 1 | 0 |
+| local | groups | 0 | 15 | 0 | 30 | 0 | 0 | 0 |
+| local | one | 3 | 75 | 2 | 90 | 3 | 1 | 0 |
+| local | three | 47 | 79 | 31 | 94 | 39 | 10 | 2 |
+| self | count | 5 | 59 | 3 | 79 | 2 | 0 | 1 |
+| self | equivalent | 15 | 54 | 9 | 76 | 11 | 4 | 2 |
+| self | groups | 1 | 15 | 0 | 30 | 0 | 0 | 0 |
+| self | one | 27 | 75 | 18 | 90 | 24 | 7 | 1 |
+| self | three | 34 | 79 | 24 | 94 | 25 | 5 | 4 |
+| common | count | 42 | 59 | 26 | 79 | 31 | 8 | 3 |
+| common | equivalent | 47 | 54 | 24 | 76 | 28 | 11 | 7 |
+| common | groups | 8 | 15 | 4 | 30 | 6 | 3 | 1 |
+| common | one | 59 | 75 | 40 | 90 | 47 | 12 | 5 |
+| common | three | 83 | 79 | 58 | 94 | 68 | 16 | 6 |
+| alternate | count | 34 | 59 | 19 | 79 | 25 | 9 | 3 |
+| alternate | equivalent | 38 | 54 | 18 | 76 | 23 | 11 | 6 |
+| alternate | groups | 6 | 15 | 0 | 30 | 4 | 4 | 0 |
+| alternate | one | 57 | 75 | 39 | 90 | 42 | 9 | 6 |
+| alternate | three | 73 | 79 | 52 | 94 | 61 | 14 | 5 |
+| rotated | count | 37 | 59 | 20 | 79 | 26 | 9 | 3 |
+| rotated | equivalent | 40 | 54 | 20 | 76 | 26 | 11 | 5 |
+| rotated | groups | 6 | 15 | 1 | 30 | 4 | 4 | 1 |
+| rotated | one | 62 | 75 | 42 | 90 | 47 | 12 | 7 |
+| rotated | three | 67 | 79 | 49 | 94 | 56 | 12 | 5 |
+| projected | count | 6 | 59 | 5 | 79 | 4 | 0 | 1 |
+| projected | equivalent | 15 | 54 | 8 | 76 | 10 | 5 | 3 |
+| projected | groups | 1 | 15 | 0 | 30 | 0 | 0 | 0 |
+| projected | one | 25 | 75 | 17 | 90 | 23 | 7 | 1 |
+| projected | three | 39 | 79 | 29 | 94 | 32 | 6 | 3 |
+| removed | count | 6 | 59 | 3 | 79 | 3 | 1 | 1 |
+| removed | equivalent | 13 | 54 | 7 | 76 | 9 | 4 | 2 |
+| removed | groups | 1 | 15 | 0 | 30 | 0 | 0 | 0 |
+| removed | one | 26 | 75 | 17 | 90 | 23 | 7 | 1 |
+| removed | three | 34 | 79 | 24 | 94 | 25 | 5 | 4 |
 
 ### Does changing the last output direction help?
 
@@ -45455,7 +45562,48 @@ Replay changes count questions with any changed path after prefilling their own 
 
 The [first difference test](ACTIVATIONS.md#at-what-point-does-a-single-changed-word-affect-the-calculation) compares two independent calculations up to their first different work token. Each prompt pair differs only in the required number of true statements. Common uses Self with a fixed start. Local and Dual choose their own start. Each row uses whole groups of four questions from the development draw.
 
-The layer measurements are pending.
+Forks count pairs that diverge before either closes its work. Prior is the median number of matching work tokens. Replay requires both native choices to recur when recomputing that position. Eligible also requires exchanging all attention outputs to reproduce both opposite choices. All FF counts eligible pairs that reverse under exchange of all feed-forward activations alone.
+
+| File | Split | Pairs | Forks | Prior | Replay | Eligible | All FF |
+|---|---|---:|---:|---:|---:|---:|---:|
+| common | discovery | 56 | 56 | 8.0 | 50 | 50 | 22 |
+| common | check | 56 | 56 | 8.0 | 51 | 51 | 24 |
+
+Each selected layer and discovery estimate comes from Common alone. The effect is the increase in the other token’s logit advantage after a single exchange. Estimates weight groups equally. Intervals resample the check groups. Swapped counts individual next choices that move to the other token. Silenced counts any change after independently zeroing that branch at this position. Neither intervention modifies stored weights.
+
+| File | Branch | Selection | Layer | Discovery | Check groups | Check | 95% interval | Choices | Swapped | Silenced |
+|---|---|---|---:|---:|---:|---:|---|---:|---:|---:|
+| common | attention | largest | 16 | +0.2675 | 28 | +0.3002 | +0.1928 to +0.4099 | 102 | 22 | 29 |
+| common | attention | quiet | 12 | +0.0013 | 28 | -0.0113 | -0.0226 to -0.0010 | 102 | 1 | 9 |
+| common | feed-forward | largest | 21 | +0.4018 | 28 | +0.4121 | +0.3226 to +0.5104 | 102 | 36 | 42 |
+| common | feed-forward | quiet | 10 | -0.0001 | 28 | -0.0192 | -0.0559 to +0.0052 | 102 | 1 | 7 |
+
+This retrospective breakdown uses the original student answers on eligible check pairs. Solved requires both answers. Missed includes every other pair. The second subset requires the teacher to solve both questions under both deadlines. Swapped counts individual next choices that switched to the opposite token. The two outcome groups may differ in other ways.
+
+| File | Subset | Original pair | Branch | Layer | Pairs | Choices | Swapped | Mean shift |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| common | all | solved | attention | 16 | 27 | 54 | 12 | +0.3710 |
+| common | all | solved | attention | 12 | 27 | 54 | 0 | -0.0172 |
+| common | all | solved | feed-forward | 21 | 27 | 54 | 16 | +0.4198 |
+| common | all | solved | feed-forward | 10 | 27 | 54 | 1 | -0.0117 |
+| common | all | missed | attention | 16 | 24 | 48 | 10 | +0.2733 |
+| common | all | missed | attention | 12 | 24 | 48 | 1 | +0.0000 |
+| common | all | missed | feed-forward | 21 | 24 | 48 | 20 | +0.4803 |
+| common | all | missed | feed-forward | 10 | 24 | 48 | 0 | -0.0114 |
+| common | both teacher runs | solved | attention | 16 | 13 | 26 | 5 | +0.2841 |
+| common | both teacher runs | solved | attention | 12 | 13 | 26 | 0 | -0.0091 |
+| common | both teacher runs | solved | feed-forward | 21 | 13 | 26 | 8 | +0.3697 |
+| common | both teacher runs | solved | feed-forward | 10 | 13 | 26 | 1 | +0.0026 |
+| common | both teacher runs | missed | attention | 16 | 11 | 22 | 3 | +0.1187 |
+| common | both teacher runs | missed | attention | 12 | 11 | 22 | 1 | -0.0014 |
+| common | both teacher runs | missed | feed-forward | 21 | 11 | 22 | 10 | +0.2934 |
+| common | both teacher runs | missed | feed-forward | 10 | 11 | 22 | 0 | -0.0151 |
+
+### When does the earlier calculation start to control the answer?
+
+Using only pairs solved both ways by the teacher and the student, substitute part of the other calculation from the first divergence. Each eligible pair tests two directions. First and control insert one token. Sixteen uses up to 16. Half uses half the remaining length available in both calculations, rounded up. Median counts forced tokens. Intact and reversed require both directions. This diagnostic does not count toward autonomous retention.
+
+The continuation results are pending.
 
 ### Does protecting the layers that carry a changed instruction help after a physical cut?
 
@@ -45466,6 +45614,8 @@ The six-statement calibration prompts are verified. The layer measurements are p
 ### Does the rotated direction transfer to five clues?
 
 The [confirmation set](ACTIVATIONS.md#will-the-same-edit-transfer-to-five-clues) has 56 groups with five clues. Asking for one or four true statements must give different names. Reversing the clues and the requested count together must preserve the answer. The files and both controller choices were fixed before any answers were generated. The teacher and students have the same 768-token allowance with a final answer reserve.
+
+Before the first teacher run we added a [secondary format check](ACTIVATIONS.md#can-output-format-account-for-the-teacher-gap) for agreeing names across a closing marker or a single boxed name. The primary comparison still requires the exact name.
 
 The independent teacher decisions are pending.
 

@@ -89,3 +89,47 @@ class Deadline(unittest.TestCase):
             values, {"correct": {1}, "wrong name": {0}, "other": {2}, "unfinished": {3}}
         )
         self.assertIn(m.g.TEACHER, m.job().requires)
+
+    def test_mentions_are_distinct_whole_names(self):
+        q = NS(names=("May", "Ann", "Rex", "Kai"), answer="Ann")
+        self.assertEqual(r.mentions(q, "Anna"), "none")
+        self.assertEqual(r.mentions(q, "Ann. ANN!"), "correct only")
+        self.assertEqual(r.mentions(q, "Rex!"), "wrong only")
+        self.assertEqual(r.mentions(q, "Ann, Kai"), "several")
+
+    def test_format_check_accepts_only_agreeing_wrappers(self):
+        names = ("Ann", "May")
+        self.assertEqual(r.unwrapped(names, " MAY "), ("may", "plain"))
+        self.assertEqual(r.unwrapped(names, r"\boxed{Ann}"), ("ann", "boxed"))
+        for marker in ("</think>", "[/THINK]"):
+            self.assertEqual(
+                r.unwrapped(names, "Ann.\n" + marker + "ANN"), ("ann", "repeated")
+            )
+        for text in (
+            "",
+            "Ann!",
+            "Ann </think> May",
+            r"\boxed{no}",
+            "not Ann",
+            "Ann May",
+        ):
+            self.assertEqual(r.unwrapped(names, text), ("", "other"))
+
+
+class FiveFormatting(unittest.TestCase):
+    def test_same_rule_and_teacher_denominator(self):
+        import dense_five_rule_report as five
+
+        qs = five.f.generate(87110)
+        gold = [q.answer for q in qs]
+        kid = gold.copy()
+        gold[-3] = gold[-3] + ". </think> " + gold[-3]
+        kid[-3] = kid[-3] + " [/THINK] " + kid[-3]
+        gold[-2] = kid[-2] = "\\boxed{" + gold[-2] + "}"
+        gold[-1] = qs[-2].answer
+        kid[-4] += " [/THINK] " + qs[-3].answer
+        lines = five.format_check(qs, [("120B", gold), ("kid", kid)])
+        self.assertIn("| 120B | 1 | 1 | 223 | 223 | 111 | 111 | 55 |", lines)
+        self.assertIn("| kid | 1 | 1 | 223 | 222 | 110 | 111 | 55 |", lines)
+        with self.assertRaises(ValueError):
+            five.format_check(qs, [("kid", kid)])

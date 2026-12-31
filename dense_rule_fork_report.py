@@ -4,6 +4,7 @@ import random
 from collections import defaultdict
 from statistics import fmean, median
 
+import dense_rule_deadline as deadline
 import dense_rule_fork as f
 from followups import row
 
@@ -81,6 +82,36 @@ def interval(changes):
     return point, f"{scores[49]:+.4f} to {scores[1949]:+.4f}"
 
 
+def by_result(qs, data, eligible, repeated, picks):
+    # Freeze the layer selection before inspecting final decisions.
+    solved = {
+        i
+        for i in eligible
+        if all(
+            data[j][0][2]
+            and data[j][0][0].strip().casefold() == qs[j].answer.casefold()
+            for j in (i, i + 1)
+        )
+    }
+    for group, include in (("all", set(eligible)), ("both teacher runs", repeated)):
+        if include is None:
+            continue
+        for label, keep in (("solved", True), ("missed", False)):
+            pairs = [i for i in eligible if i in include and (i in solved) == keep]
+            for branch, _, k, _ in picks:
+                changes, swapped, _ = effect(data, pairs, k)
+                yield [
+                    group,
+                    label,
+                    branch,
+                    k // 2,
+                    len(pairs),
+                    2 * len(pairs),
+                    swapped,
+                    f"{fmean(changes):+.4f}" if changes else "–",
+                ]
+
+
 def span_results(qs, teacher, data):
     def name(j):
         return qs[j].answer.casefold()
@@ -139,7 +170,19 @@ def report():
         return lines + ["The layer measurements are pending.", ""]
     panel = f.g.study()
     split_sets = split(panel[0])
-    cover, table, spans, notes = [], [], [], []
+    cover, table, outcomes, spans, notes = [], [], [], [], []
+    repeated = None
+    if deadline.DONE.exists():
+        first = f.g.teacher(panel)
+        second = deadline.checked(panel)[0]
+        repeated = {
+            i
+            for i in range(0, len(first), 2)
+            if all(
+                first[j] == second[j] == panel[0][j].answer.casefold()
+                for j in (i, i + 1)
+            )
+        }
     picks = []
     for arm in ARMS:
         if not f.marker(f.SITE, arm).exists():
@@ -164,6 +207,10 @@ def report():
                 if arm == r.COMMON:
                     picks = select(data, eligible)
                 continue
+            outcomes.extend(
+                row(arm, *values)
+                for values in by_result(panel[0], data, eligible, repeated, picks)
+            )
             for branch, rank, k, score in picks:
                 changes, hits, silenced = effect(data, eligible, k)
                 table.append(
@@ -206,6 +253,12 @@ def report():
             "| File | Branch | Selection | Layer | Discovery | Check groups | Check | 95% interval | Choices | Swapped | Silenced |",
             "|---|---|---|---:|---:|---:|---:|---|---:|---:|---:|",
             *table,
+            "",
+            "This retrospective breakdown uses the original student answers on eligible check pairs. Solved requires both answers. Missed includes every other pair. The second subset requires the teacher to solve both questions under both deadlines. Swapped counts individual next choices that switched to the opposite token. The two outcome groups may differ in other ways.",
+            "",
+            "| File | Subset | Original pair | Branch | Layer | Pairs | Choices | Swapped | Mean shift |",
+            "|---|---|---|---|---:|---:|---:|---:|---:|",
+            *outcomes,
             "",
             SPAN_TITLE,
             "",

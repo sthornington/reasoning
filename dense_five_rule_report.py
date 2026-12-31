@@ -2,6 +2,7 @@
 
 import dense_five_rule as f
 import dense_parallel_report as budget
+import dense_rule_deadline_report as deadline
 import dense_turn_pairs as boot
 from followups import row
 
@@ -28,6 +29,40 @@ def measure(questions, answers):
     }
 
 
+def format_check(qs, rows):
+    table = []
+    for arm, values in rows:
+        names, kinds = zip(
+            *(deadline.unwrapped(q.names, v) for q, v in zip(qs, values, strict=True)),
+            strict=True,
+        )
+        score = measure(qs, names)
+        if not table:
+            if arm != "120B":
+                raise ValueError("Teacher reference required first")
+            target = score
+        table.append(
+            row(
+                arm,
+                kinds.count("boxed"),
+                kinds.count("repeated"),
+                len(score["answers"]),
+                *(
+                    len(score[key] & target[key])
+                    for key in ("answers", "count", "equivalent", "groups")
+                ),
+            )
+        )
+    return [
+        "The secondary format check uses the same two exceptions for every model. Shared counts use the teacher under the same rule. Primary scores above remain strict.",
+        "",
+        "| File | Boxed | Repeated | Correct | Shared answers | Shared changes | Shared equivalent | Shared groups |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        *table,
+        "",
+    ]
+
+
 def report():
     if not f.INPUTS.exists():
         return []
@@ -38,11 +73,14 @@ def report():
         "",
         "The [confirmation set](ACTIVATIONS.md#will-the-same-edit-transfer-to-five-clues) has 56 groups with five clues. Asking for one or four true statements must give different names. Reversing the clues and the requested count together must preserve the answer. The files and both controller choices were fixed before any answers were generated. The teacher and students have the same 768-token allowance with a final answer reserve.",
         "",
+        "Before the first teacher run we added a [secondary format check](ACTIVATIONS.md#can-output-format-account-for-the-teacher-gap) for agreeing names across a closing marker or a single boxed name. The primary comparison still requires the exact name.",
+        "",
     ]
     if not f.TEACHER.exists():
         return parts + ["The independent teacher decisions are pending.", ""]
     answers, doc = f.teacher(panel)
     gold = measure(qs, answers)
+    responses = [("120B", answers)]
     totals = [row("120B", *(len(gold[key]) for key in KEYS))]
     retained, costs = [], []
     scores = {}
@@ -50,6 +88,7 @@ def report():
         if not f.marker(arm).exists():
             continue
         cfg, answers, runs = f.checked(arm, panel)
+        responses.append((arm, answers))
         hits = measure(qs, answers)
         scores[arm] = hits
         totals.append(row(arm, *(len(hits[key]) for key in KEYS)))
@@ -113,4 +152,4 @@ def report():
                 "",
             ]
         )
-    return parts
+    return parts + format_check(qs, responses)

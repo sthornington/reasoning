@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**The teacher gap widened when we gave both models the same answer deadline.** The 120B teacher solved [184 of 224 questions and 30 of 56 complete groups](#what-changed-under-the-same-answer-deadline). The 3.25B weight edit kept 103 of those answers and four groups. A [separate format check](#did-the-teacher-know-the-name-when-the-format-was-wrong) raised the teacher to 220 correct and left every student score unchanged.
+
+**Two layers consistently carried the changed instruction into the calculation.** On separate problem groups, [exchanging the feed-forward activation at layer 21](#which-layers-changed-the-students-next-choice) moved 36 of 102 next choices to the other question's token. A comparison layer moved one. This test measures a single decision during work. Its effect on the final answer is still under study.
+
 **Reusing one direction in a 3.25B student's final adapter raised its score from 61 to 129 of 224 logic questions.** The [exported weight edit](#did-the-rotated-file-improve-whole-answers) kept 91 of the 120B teacher's 154 successes. The slower baseline kept 70 and the fast baseline kept 42. The edited file ran in about the same time as the slower baseline. It preserved just one of the teacher's 15 complete groups of four. The file size is unchanged.
 
 **[Forcing the same opening](#how-much-could-a-one-token-override-explain) scored 130 of 224. A different opening scored 142.** The two controllers kept 91 and 98 teacher successes respectively. We can write the opening preference into the file, but this comparison provides no clear advantage over a single decoder instruction. All three changes used about fourteen times the original student's tokens.
@@ -11053,6 +11057,30 @@ Each group asks four questions. Changing the requested number of true statements
 
 The teacher generated 158,188 tokens in 1,384 seconds. Both students and teacher have a limit of 768 per question. The students reserve space for an answer. We kept the [original comparison](reports/cognition.md#does-changing-one-rule-token-change-the-answer) and added a [separate teacher run](reports/cognition.md#what-if-the-teacher-also-reserves-time-for-its-answer) using the same timing rule as the students.
 
+### What changed under the same answer deadline?
+
+**The teacher solved 184 questions and 30 complete groups.** We gave it the students' 741 work positions, a three-token closing sequence and 24 final positions when it reached the work limit. The teacher gained 46 correct answers and lost 16, a net gain of 13.4 percentage points. The 95% interval across problem groups was +7.6 to +19.2 points. This is one new generation per question. We cannot separate the effect of changing the deadline from variation between runs.
+
+The teacher recovered 42 of its 65 unfinished replies. Its two runs agreed on 138 correct answers, 52 required changes and 12 complete groups. The [comparison](reports/cognition.md#what-if-the-teacher-also-reserves-time-for-its-answer) below keeps the earlier student answers fixed. Repeated counts successes in both teacher runs. Reserved counts successes in the matched run.
+
+| Student | Repeated answers /138 | Repeated groups /12 | Reserved answers /184 | Reserved groups /30 |
+|---|---:|---:|---:|---:|
+| Dual | 64 | 0 | 82 | 0 |
+| Local, 2.63B | 31 | 0 | 42 | 0 |
+| Self | 37 | 0 | 49 | 0 |
+| Self with the rotated weights | 79 | 0 | 103 | 4 |
+| Self with the common opening | 87 | 3 | 115 | 6 |
+| Retry when the common opening hits the limit | 92 | 4 | 121 | 9 |
+| Choose a correct attempt with the answer key | 111 | 6 | 143 | 14 |
+
+Even an answer key selecting separately between the two recorded openings would miss 41 teacher answers and 16 complete groups under the matched deadline. The four groups the edited weights shared with the reserved teacher were all absent from the teacher's original successes.
+
+### Did the teacher know the name when the format was wrong?
+
+**Every one of the 36 off-format completed teacher replies contained the correct name.** In 34 the same name appeared twice, separated by a closing work marker. Two used a math box. Under a [secondary scoring rule](ACTIVATIONS.md#can-output-format-account-for-the-teacher-gap) that accepts exactly these forms for everyone, the teacher scored 220 of 224 and completed 52 of 56 groups. It chose one incorrect name and left three answers unfinished.
+
+No student gained a correct answer under this check. The rotated file shared 127 of the teacher's 220 answers and five of its 52 groups. The common opening shared 138 answers and seven groups. We defined the rule after seeing these replies. The original scores above still require the exact name. The secondary rule was fixed before any five-clue answers were generated.
+
 ### Did the rotated file improve whole answers?
 
 **Yes, on this set.** The native decoder let each student generate its own work without an opening override. All 224 paths repeated in shuffled order. The students have identical deployment costs of 1,523,447,040 weight bytes and 3,585.38 MiB of reported buffers. Shared answers, pairs and complete groups below count only successes that the ordinary teacher also achieved.
@@ -11119,6 +11147,23 @@ Even selecting by the answer key separately for every question would leave eight
 On the unchanged prompts, reprocessing completed work changed two of 224 generation paths. Neither discrepancy affected an eligible pair. After testing all three changes, restoring the original prompt reproduced the initial replay in every case.
 
 The earlier work could already contain the chosen name. This [experiment](ACTIVATIONS.md#can-the-model-revise-a-decision-after-it-finishes-calculating) shows how strongly that work constrains the final answer. It leaves open when the decision forms, whether the model could revise it with more work and which weights sustain it. These forced histories earn no credit toward teacher retention.
+
+### Which layers changed the student's next choice?
+
+**The first change usually arrived early.** On the 112 pairs where one word changed the required count, Self with the common opening took different paths before the end of both calculations in every pair. The median matching prefix was eight work tokens in each half of the study. Recomputing the last identical position reproduced both original choices on 101 pairs. The other 11 were excluded from the activation comparison. All 101 pairs reversed both choices when we swapped every attention output at that position. Exchanging every feed-forward activation reversed 46 pairs.
+
+We chose layers on 28 problem groups, keeping both polarities of each problem together. On the 28 other groups, 51 eligible pairs gave 102 individual choices. The shift in the [recomputed model](reports/cognition.md#which-layers-carry-one-changed-word-into-the-calculation) measures how much the opposite token gained relative to the original. The intervals resample groups. Silencing counts any change after zeroing the branch at that one position.
+
+| Selected branch | Mean shift | 95% interval | Switched to opposite token /102 | Changed on silencing /102 |
+|---|---:|---:|---:|---:|
+| Attention 16 | +0.300 | +0.193 to +0.410 | 22 | 29 |
+| Attention 12, comparison | −0.011 | −0.023 to −0.001 | 1 | 9 |
+| Feed-forward 21 | +0.412 | +0.323 to +0.510 | 36 | 42 |
+| Feed-forward 10, comparison | −0.019 | −0.056 to +0.005 | 1 | 7 |
+
+**A strong response also occurred on unsuccessful calculations.** We separated the original results after selecting layers. The layer 21 swap moved 16 of 54 choices on pairs Self solved and 20 of 48 where it missed at least one answer. On the subset the teacher solved under both deadlines those counts were eight of 26 and ten of 22. The small groups could differ in difficulty. These data give us no reason to treat a strong response by itself as a sign that the student reached the right conclusion.
+
+The first changed token could simply restate the instruction. We are testing [how much the final answer follows that token](reports/cognition.md#when-does-the-earlier-calculation-start-to-control-the-answer). We have yet to show that keeping these branches intact during compression preserves correct reasoning.
 
 ### Can we use the changed premise to choose what to keep?
 
