@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**We can now locate a specific interaction in 32 channels and reproduce it at new stations.** [Holding the 32 largest effects fixed](#how-concentrated-is-the-nonlinear-response) reduced same-direction changes from 91 to six on the new panel. A matched random set left 89. Neither made the answers reliably better.
+
+**We built five 2.20B files to test whether the discovery helps compression.** [Each saves 184,848,384 bytes compared with Peak Joint](#can-the-response-guide-a-physical-cut). Answer quality, runtime memory and speed require separate tests.
+
 **The base model accounts for most of the reversal we found in Peak.** [Separating the two contributions](#did-the-adapter-cause-the-reversal) let us predict 484 of 512 score changes on new examples when the base contribution stayed fixed. Holding the adapter alone fixed gave 409.
 
 **The two-row edit lost earlier successes.** [Guided fell from 344 to 335 and Peak from 262 to 260 on the earlier station task](#did-the-order-edit-preserve-the-original-decisions). The longer-budget 120B teacher solved all 384.
@@ -12874,6 +12878,8 @@ On the original stations, Guided missed 49 of the 376 cases that the teacher sol
 
 Guided retained exactly its previous successes on 192 autonomous searches and 48 reading controls. It solved 32 searches and four reading controls. The longer-budget teacher solved another 156 searches and 44 reading controls. The earlier search deficit remains.
 
+Peak also kept its previous search and reading successes, with 13 of 192 searches and 15 of 48 reading controls. It missed 175 searches and 33 reading controls that the longer-budget teacher solved. On a separate set of 240 temperature judgments it fell from 134 to 133, losing one previous success.
+
 ### What happened to the first lookup?
 
 **The five-channel edit failed its first independent search test.** The [extra channels](ACTIVATIONS.md#can-a-second-edit-change-when-to-search-while-keeping-the-comparison) were added to the 120B paired product in a separate file. The two-row order edit was absent. The fitting estimate selected the right type of action on 378 of 384 Guided training histories among four opening tokens. The real test required the model to generate the whole request, receive the answer and act again.
@@ -13013,6 +13019,32 @@ The greedy method adds the channel that best reconstructs the remaining differen
 | New, changed wording | 2.19% | 2.24% | 99.88% | 0.06% |
 
 These percentages refer to one nonlinear response to changing one head. They give no estimate of how many channels can be removed. The separate causal test holds those channels at the values from the original forward pass and measures what the model actually predicts.
+
+**Both 32-channel selections passed the causal test on all four sets.** We held the chosen inputs to the down projection at their unmodified values while separately silencing or doubling head 25/24. All other channels could respond. Matches counts correctly predicted directions out of 512 and Same counts changes in the same direction out of 256. The full intervention holds all 4,864 channels fixed. A random selection provides the equal-size control.
+
+| Held fixed | Original matches | Original same | New matches | New same |
+|---|---:|---:|---:|---:|
+| None | 316 | 88 | 327 | 91 |
+| All | 504 | 2 | 504 | 2 |
+| Greedy 32 | 485 | 5 | 490 | 6 |
+| Largest 32 | 486 | 4 | 492 | 6 |
+| Random 32 | 314 | 86 | 329 | 89 |
+
+The more complex greedy procedure never beat the individual ranking under the paired criterion. On the new stations, silencing the head while holding the 32 largest effects fixed gained eight correct digits and lost thirteen, leaving 170 of 256 correct. Doubling the head gave 171. The original file got 175. This is evidence for a method of locating a mechanism, with no improvement in answer accuracy.
+
+### Can the response guide a physical cut?
+
+**The 32 channels with the largest individual effects occupy 16 of the last layer's 19 storage blocks.** The earlier 2.20B layout keeps eleven blocks there, retaining 22 of these 32 channels. We [searched all 75,582 eleven-block choices](ACTIVATIONS.md#does-protecting-the-nonlinear-response-improve-an-actual-220b-file). We kept the existing smaller layout for all earlier layers. Each selected block includes the matching gate rows, up rows, down columns and adapter columns. We copied the surviving codes exactly and reloaded the five files. No training was added.
+
+| Last-layer choice | Ordinary error | Nonlinear error | Largest-effect channels kept /32 |
+|---|---:|---:|---:|
+| Existing layout | 22.62% | 45.95% | 22 |
+| Random | 53.83% | 19.72% | 19 |
+| Ordinary response | 5.38% | 10.94% | 23 |
+| Nonlinear response | 12.05% | 5.30% | 25 |
+| Equal weight on both | 6.91% | 6.33% | 25 |
+
+The two columns give relative squared errors for the centered digit scores contributed by this projection. They use the larger model's inputs on 128 fitting histories. Each smaller file including its adapter contains 2,202,796,032 parameters and 1,075,137,920 bytes. Peak Joint contains 2,632,359,936 parameters and 1,259,986,304 bytes. This cuts parameter count by 16.3% and storage by 14.7%. The decisive test requires complete answers from the smaller files using only their own computation. The [measurement tables](reports/cognition.md) report the results as runs finish.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

@@ -48,6 +48,10 @@ elif [[ "${1:-}" == "--evidence-states" ]]; then
     script=dense_evidence_states.py
     ram=1750m
     shift
+elif [[ "${1:-}" == "--curve-pack" ]]; then
+    script=dense_curve_pack.py
+    ram=6g
+    shift
 elif [[ "${1:-}" == "--curve-rank" ]]; then
     script=dense_curve_rank.py
     shift

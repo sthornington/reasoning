@@ -53712,6 +53712,10 @@ Earlier successes compared to the 120B paired product. The additional control ta
 | peak-23 | word | comparisons | 72 | 72 | 0 | 0 |
 | peak-23 | round | comparisons | 72 | 72 | 0 | 0 |
 | peak-23 | restore | comparisons | 72 | 72 | 0 | 0 |
+| peak-23 | align | search | 13 | 13 | 0 | 0 |
+| peak-23 | align | reading | 15 | 15 | 0 | 0 |
+| peak-23 | align | cold | 134 | 133 | 0 | 1 |
+| peak-23 | align | month | 132 | 132 | 0 | 0 |
 
 **Completed decisions after changing two gate rows.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
 
@@ -53849,6 +53853,63 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | peak-23 | round | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.74 |
 | comparisons | peak-23 | restore | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.74 |
 | comparisons | peak-23 | restore | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.84 |
+
+**Completed decisions after changing two gate rows.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
+
+| File | Rule | Task | Correct | Groups | Gained | Lost | Groups gained | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| peak-23 | joint | search | 13 | 1 | 0 | 0 | 0 | 0 |
+| peak-23 | joint | reading | 15 | 0 | 0 | 0 | 0 | 0 |
+| peak-23 | joint | cold | 134 | 1 | 0 | 0 | 0 | 0 |
+| peak-23 | joint | month | 132 | 0 | 0 | 0 | 0 | 0 |
+| peak-23 | align | search | 13 | 1 | 0 | 0 | 0 | 0 |
+| peak-23 | align | reading | 15 | 0 | 0 | 0 | 0 | 0 |
+| peak-23 | align | cold | 133 | 1 | 0 | 1 | 0 | 0 |
+| peak-23 | align | month | 132 | 0 | 0 | 0 | 0 | 0 |
+
+First calls require the correct tool and argument. Unneeded counts reading questions with an unnecessary initial call.
+
+| File | Rule | FACT /144 | WEB /48 | Unneeded /48 |
+|---|---|---:|---:|---:|
+| peak-23 | joint | 3 | 22 | 22 |
+| peak-23 | align | 3 | 22 | 22 |
+
+On the 96 two-call searches, count correct first card requests. Classify the next move on those same starts. Both requires the correct month in the web request. Repeat means another card request. Other includes invalid actions and early answers.
+
+| File | Rule | Card /96 | Both | Repeat | Wrong month | Other |
+|---|---|---:|---:|---:|---:|---:|
+| peak-23 | joint | 2 | 2 | 0 | 0 | 0 |
+| peak-23 | align | 2 | 2 | 0 | 0 | 0 |
+
+Teacher successes missed by each deployment at each teacher token budget.
+
+| File | Rule | Task | Budget | Teacher | Missed | Teacher groups | Missed groups |
+|---|---|---|---:|---:|---:|---:|---:|
+| peak-23 | joint | search | 24 | 47 | 42 | 14 | 14 |
+| peak-23 | joint | search | 768 | 188 | 175 | 93 | 92 |
+| peak-23 | joint | reading | 24 | 33 | 21 | 11 | 11 |
+| peak-23 | joint | reading | 768 | 48 | 33 | 24 | 24 |
+| peak-23 | joint | cold | 24 | 161 | 95 | 10 | 10 |
+| peak-23 | joint | cold | 768 | 240 | 106 | 60 | 59 |
+| peak-23 | joint | month | 24 | 288 | 156 | 16 | 16 |
+| peak-23 | joint | month | 768 | 384 | 252 | 48 | 48 |
+| peak-23 | align | search | 24 | 47 | 42 | 14 | 14 |
+| peak-23 | align | search | 768 | 188 | 175 | 93 | 92 |
+| peak-23 | align | reading | 24 | 33 | 21 | 11 | 11 |
+| peak-23 | align | reading | 768 | 48 | 33 | 24 | 24 |
+| peak-23 | align | cold | 24 | 161 | 96 | 10 | 10 |
+| peak-23 | align | cold | 768 | 240 | 107 | 60 | 59 |
+| peak-23 | align | month | 24 | 288 | 156 | 16 | 16 |
+| peak-23 | align | month | 768 | 384 | 252 | 48 | 48 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| transfer | peak-23 | joint | first | 2632359936 | 1259986304 | 3334.12 | 10205 | 44.21 |
+| transfer | peak-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 10205 | 44.23 |
+| transfer | peak-23 | align | first | 2632359936 | 1259986304 | 3334.12 | 10205 | 43.85 |
+| transfer | peak-23 | align | reverse | 2632359936 | 1259986304 | 3334.12 | 10205 | 43.78 |
 
 **Can a single query recover the reading selected by the card?** [Test each query and mixed head output separately](ACTIVATIONS.md#can-changing-one-query-recover-the-missing-reading). The model receives a fixed prefix up to the last digit with both possible verdicts. Same uses two distinct readings on the same side of both cutoffs. Conflict and Equal use earlier prompts. Half of each panel is for discovery. The other half checks different stations. The scores are local to this digit.
 
@@ -54480,6 +54541,106 @@ Original counts correct digits on unchanged histories. Gains and losses compare 
 | original | 2 | 2.916% | 2.991% | 100.000% | 0.081% |
 | new | 1 | 1.788% | 1.815% | 99.949% | 0.083% |
 | new | 2 | 2.190% | 2.245% | 99.883% | 0.060% |
+
+The live test holds just the selected channels at their original values. Zero and Double count correct sign predictions out of 128. Same counts histories where both perturbations moved the margin in the same direction. Pass requires reducing the excess over All by at least half, improving total sign predictions and beating Random on both measures. Greedy passed in 4 of four sets. Size passed in 4. Greedy beat Size under the joint criterion in 0 sets.
+
+| Panel | Set | Held | Zero | Double | Same | Total | Pass |
+|---|---|---|---:|---:|---:|---:|---|
+| original | 1 | normal | 100 | 61 | 41 | 161 | — |
+| original | 1 | all | 126 | 125 | 1 | 251 | — |
+| original | 1 | greedy | 121 | 122 | 1 | 243 | yes |
+| original | 1 | size | 121 | 122 | 1 | 243 | yes |
+| original | 1 | random | 99 | 60 | 41 | 159 | — |
+| original | 2 | normal | 100 | 55 | 47 | 155 | — |
+| original | 2 | all | 127 | 126 | 1 | 253 | — |
+| original | 2 | greedy | 123 | 119 | 4 | 242 | yes |
+| original | 2 | size | 123 | 120 | 3 | 243 | yes |
+| original | 2 | random | 99 | 56 | 45 | 155 | — |
+| new | 1 | normal | 100 | 66 | 42 | 166 | — |
+| new | 1 | all | 127 | 127 | 0 | 254 | — |
+| new | 1 | greedy | 121 | 122 | 5 | 243 | yes |
+| new | 1 | size | 122 | 123 | 5 | 245 | yes |
+| new | 1 | random | 100 | 66 | 42 | 166 | — |
+| new | 2 | normal | 103 | 58 | 49 | 161 | — |
+| new | 2 | all | 126 | 124 | 2 | 250 | — |
+| new | 2 | greedy | 124 | 123 | 1 | 247 | yes |
+| new | 2 | size | 124 | 123 | 1 | 247 | yes |
+| new | 2 | random | 104 | 59 | 47 | 163 | — |
+
+Original counts correct digits with the supplied answer prefix. Gains and losses compare each intervention with that original result.
+
+| Panel | Set | Kind | Held | N | Original | Zero | Gains | Losses | Double | Gains | Losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 1 | same | normal | 128 | 76 | 74 | 1 | 3 | 74 | 1 | 3 |
+| original | 1 | same | all | 128 | 76 | 71 | 4 | 9 | 74 | 1 | 3 |
+| original | 1 | same | greedy | 128 | 76 | 71 | 4 | 9 | 74 | 1 | 3 |
+| original | 1 | same | size | 128 | 76 | 71 | 4 | 9 | 74 | 1 | 3 |
+| original | 1 | same | random | 128 | 76 | 74 | 1 | 3 | 74 | 1 | 3 |
+| original | 1 | conflict | normal | 32 | 26 | 25 | 0 | 1 | 25 | 0 | 1 |
+| original | 1 | conflict | all | 32 | 26 | 26 | 0 | 0 | 25 | 0 | 1 |
+| original | 1 | conflict | greedy | 32 | 26 | 25 | 0 | 1 | 25 | 0 | 1 |
+| original | 1 | conflict | size | 32 | 26 | 25 | 0 | 1 | 25 | 0 | 1 |
+| original | 1 | conflict | random | 32 | 26 | 25 | 0 | 1 | 25 | 0 | 1 |
+| original | 1 | equal | normal | 32 | 27 | 27 | 0 | 0 | 24 | 0 | 3 |
+| original | 1 | equal | all | 32 | 27 | 27 | 0 | 0 | 27 | 0 | 0 |
+| original | 1 | equal | greedy | 32 | 27 | 27 | 0 | 0 | 27 | 0 | 0 |
+| original | 1 | equal | size | 32 | 27 | 27 | 0 | 0 | 27 | 0 | 0 |
+| original | 1 | equal | random | 32 | 27 | 27 | 0 | 0 | 24 | 0 | 3 |
+| original | 2 | same | normal | 128 | 77 | 75 | 2 | 4 | 74 | 2 | 5 |
+| original | 2 | same | all | 128 | 77 | 75 | 4 | 6 | 75 | 1 | 3 |
+| original | 2 | same | greedy | 128 | 77 | 76 | 6 | 7 | 75 | 1 | 3 |
+| original | 2 | same | size | 128 | 77 | 76 | 5 | 6 | 75 | 1 | 3 |
+| original | 2 | same | random | 128 | 77 | 75 | 2 | 4 | 74 | 2 | 5 |
+| original | 2 | conflict | normal | 32 | 23 | 23 | 1 | 1 | 20 | 0 | 3 |
+| original | 2 | conflict | all | 32 | 23 | 21 | 0 | 2 | 24 | 1 | 0 |
+| original | 2 | conflict | greedy | 32 | 23 | 21 | 0 | 2 | 23 | 0 | 0 |
+| original | 2 | conflict | size | 32 | 23 | 22 | 1 | 2 | 23 | 0 | 0 |
+| original | 2 | conflict | random | 32 | 23 | 23 | 1 | 1 | 20 | 0 | 3 |
+| original | 2 | equal | normal | 32 | 23 | 23 | 1 | 1 | 22 | 0 | 1 |
+| original | 2 | equal | all | 32 | 23 | 23 | 1 | 1 | 21 | 0 | 2 |
+| original | 2 | equal | greedy | 32 | 23 | 24 | 1 | 0 | 21 | 0 | 2 |
+| original | 2 | equal | size | 32 | 23 | 24 | 1 | 0 | 21 | 0 | 2 |
+| original | 2 | equal | random | 32 | 23 | 23 | 1 | 1 | 22 | 0 | 1 |
+| new | 1 | same | normal | 128 | 80 | 80 | 3 | 3 | 74 | 0 | 6 |
+| new | 1 | same | all | 128 | 80 | 80 | 5 | 5 | 77 | 0 | 3 |
+| new | 1 | same | greedy | 128 | 80 | 78 | 5 | 7 | 76 | 0 | 4 |
+| new | 1 | same | size | 128 | 80 | 78 | 5 | 7 | 76 | 0 | 4 |
+| new | 1 | same | random | 128 | 80 | 80 | 3 | 3 | 74 | 0 | 6 |
+| new | 1 | conflict | normal | 32 | 20 | 21 | 1 | 0 | 22 | 2 | 0 |
+| new | 1 | conflict | all | 32 | 20 | 21 | 1 | 0 | 22 | 2 | 0 |
+| new | 1 | conflict | greedy | 32 | 20 | 21 | 1 | 0 | 23 | 3 | 0 |
+| new | 1 | conflict | size | 32 | 20 | 21 | 1 | 0 | 23 | 3 | 0 |
+| new | 1 | conflict | random | 32 | 20 | 21 | 1 | 0 | 22 | 2 | 0 |
+| new | 1 | equal | normal | 32 | 25 | 25 | 0 | 0 | 25 | 0 | 0 |
+| new | 1 | equal | all | 32 | 25 | 25 | 0 | 0 | 25 | 0 | 0 |
+| new | 1 | equal | greedy | 32 | 25 | 25 | 0 | 0 | 25 | 0 | 0 |
+| new | 1 | equal | size | 32 | 25 | 25 | 0 | 0 | 25 | 0 | 0 |
+| new | 1 | equal | random | 32 | 25 | 25 | 0 | 0 | 25 | 0 | 0 |
+| new | 2 | same | normal | 128 | 95 | 95 | 2 | 2 | 95 | 1 | 1 |
+| new | 2 | same | all | 128 | 95 | 94 | 3 | 4 | 95 | 2 | 2 |
+| new | 2 | same | greedy | 128 | 95 | 92 | 3 | 6 | 95 | 2 | 2 |
+| new | 2 | same | size | 128 | 95 | 92 | 3 | 6 | 95 | 2 | 2 |
+| new | 2 | same | random | 128 | 95 | 95 | 2 | 2 | 95 | 1 | 1 |
+| new | 2 | conflict | normal | 32 | 28 | 28 | 0 | 0 | 27 | 0 | 1 |
+| new | 2 | conflict | all | 32 | 28 | 28 | 0 | 0 | 28 | 0 | 0 |
+| new | 2 | conflict | greedy | 32 | 28 | 28 | 0 | 0 | 27 | 0 | 1 |
+| new | 2 | conflict | size | 32 | 28 | 28 | 0 | 0 | 27 | 0 | 1 |
+| new | 2 | conflict | random | 32 | 28 | 28 | 0 | 0 | 27 | 0 | 1 |
+| new | 2 | equal | normal | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| new | 2 | equal | all | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| new | 2 | equal | greedy | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| new | 2 | equal | size | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| new | 2 | equal | random | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+
+**Can the nonlinear response guide the choice of a physical 2.20B file?** [Test all 75,582 last-layer block choices](ACTIVATIONS.md#does-protecting-the-nonlinear-response-improve-an-actual-220b-file). Ordinary minimizes relative squared reconstruction error at the normal response. Curve minimizes it at the second difference. Joint minimizes the mean and is the primary test. Standard keeps the original narrow blocks. All five smaller files use the same earlier layers and the same weight format. The estimates below use only the 128 fitting histories. They measure reconstruction on the larger file’s inputs.
+
+| Selection | Parameters | Bytes | Ordinary error | Curve error | Identical to |
+|---|---:|---:|---:|---:|---|
+| standard | 2202796032 | 1075137920 | 0.22621 | 0.45952 | — |
+| joint | 2202796032 | 1075137920 | 0.06914 | 0.06330 | — |
+| ordinary | 2202796032 | 1075137920 | 0.05376 | 0.10939 | — |
+| curve | 2202796032 | 1075137920 | 0.12052 | 0.05305 | — |
+| random | 2202796032 | 1075137920 | 0.53827 | 0.19716 | — |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

@@ -6,6 +6,7 @@ import dense_branch_report as branch_parts
 import dense_citation_capture as citation
 import dense_clutter_report as clutter
 import dense_crossing_report as crossing
+import dense_curve_pack_report as curve_physical
 import dense_curve_report as curve
 import dense_cutoff_clamp_report as fixed_branch
 import dense_cutoff_direction as direction
@@ -196,4 +197,5 @@ def report():
         *fixed_branch.report(),
         *branch_parts.report(),
         *curve.report(),
+        *curve_physical.report(),
     ]

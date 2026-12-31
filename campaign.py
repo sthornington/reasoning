@@ -507,6 +507,7 @@ def sequence_jobs():
                             import dense_cue_trial
                             import dense_curve_hold
                             import dense_curve_rank
+                            import dense_curve_trial
                             import dense_cutoff_clamp
                             import dense_cutoff_direction
                             import dense_cutoff_fresh
@@ -1394,6 +1395,7 @@ def sequence_jobs():
                                     yield rotation[38]
                                     yield dense_curve_hold.job("new")
                                     yield rotation[20]
+                                    yield from dense_curve_trial.jobs()
                                     yield from policy[6:10]
                                     yield from policy[28:30]
                                     yield from clamps[2:]
