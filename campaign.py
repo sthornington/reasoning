@@ -740,6 +740,7 @@ def sequence_jobs():
                             import dense_scale_reader_trace
                             import dense_scale_recipient
                             import dense_scale_recipient_trial
+                            import dense_scale_start
                             import dense_scale_stop
                             import dense_scale_tail
                             import dense_scale_train
@@ -1699,6 +1700,7 @@ def sequence_jobs():
                                     yield from dense_scale_offset_trace.jobs()
                                     yield dense_scale_offset_fit.job()
                                     yield from dense_scale_transfer.jobs(dense_scale_transfer.LONG)
+                                    yield from dense_scale_start.jobs()
                                     for suite in dense_scale_offset_trial.MODES:
                                         yield from dense_scale_offset_trial.jobs(suite)
                                     yield dense_scale_offset_held.job()

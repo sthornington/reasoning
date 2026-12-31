@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[With the same 768-token allowance, the uncut student kept 270 of the teacher’s 377 correct answers. The compact model kept 187.](#did-matching-the-teachers-token-allowance-recover-the-lost-reasoning)** The 2.28B model spent six tokens on every reply. The 2.98B model improved on inventory and ordering but lost all 19 route pairs it had solved with the shorter allowance.
+
 **[A gate edit suppressed the same two channels on all 384 reserved evidence histories at both sizes](#can-the-model-itself-tell-when-to-suppress-a-weight-edit).** The effect also weakened some comparison signals. Independent tool use is the next test.
 
 **[The 120B teacher solved 377 of 384 new questions](#how-much-of-the-teachers-reasoning-survived-on-the-new-questions).** The uncut student retained 249 successes. The strongest 2.28B file by individual score kept 197. All five compact versions missed the same 102 teacher answers. The teacher had a longer allowance.
@@ -1698,6 +1700,32 @@ The edited model ran out of tokens on 89 of 96 route questions. The unchanged cu
 On the 288 non-parcel questions, the teacher got 281 right and followed both instructions correctly in 65 of 72 cases. Neither the uncut student nor any of the five compact files recovered a single one of those 65 at the direct allowance. The higher number of individual correct answers in the alternative-format refit also concealed fewer correct premise reversals than in the requested-format refit.
 
 **Would switching files help?** The [perfect selector test](#could-a-perfect-selector-recover-the-teachers-reasoning) found that 102 of the 377 teacher answers were missing from all five compact files. The teacher solved all twelve versions of 25 problems. Even switching files with the answer key for each individual reply could recover zero of those 25. All figures refer to the five versions from the stopping experiment. The twelve variations are related and cannot be counted as independent tests.
+
+### Did matching the teacher’s token allowance recover the lost reasoning?
+
+**Giving every model up to 768 tokens helped the 2.98B student. The 2.28B student spent only six tokens on every question.** The [earlier comparison](#how-much-of-the-teachers-reasoning-survived-on-the-new-questions) allowed the students only 24 tokens with the work field already closed. Here we opened it and left room at the end to answer. The 120B teacher solved 377 of 384 questions. Each of the 32 problems has twelve related variations.
+
+| Model | Total correct /384 | Kept /377 | Gained over direct | Lost from direct | Kept reversals /185 | Tokens used |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 377 | 377 | — | — | 185 | 46,016 |
+| Uncut 2.98B | 277 | 270 | 107 | 86 | 91 | 27,441 |
+| Unchanged 2.28B | 189 | 187 | 2 | 3 | 2 | 2,304 |
+| Muted channels at 2.28B | 189 | 187 | 2 | 3 | 2 | 2,304 |
+| Two-channel edit at 2.28B | 129 | 129 | 4 | 27 | 15 | 46,154 |
+| Reversed edit at 2.28B | 152 | 148 | 7 | 15 | 10 | 13,995 |
+
+Gained and lost count changes on the teacher’s correct answers for each student separately. The uncut model also got all seven questions the teacher missed. The edited compact model used slightly more tokens than the teacher and produced only 241 valid replies. The original compact file reproduced all 384 replies after a clean reload.
+
+**Where did the extra computation help?** A reversal requires answering both ways correctly when a premise changes. Always picking the same option fails that check. We count only pairs the teacher solved.
+
+| Problem | Teacher pairs | Uncut at 24 | Uncut at 768 | Compact at 24 | Compact at 768 |
+|---|---:|---:|---:|---:|---:|
+| Parcel weights | 48 | 29 | 38 | 0 | 0 |
+| Remaining inventory | 48 | 5 | 30 | 0 | 0 |
+| Arrival order | 48 | 4 | 23 | 1 | 1 |
+| One-way routes | 41 | 19 | 0 | 0 | 1 |
+
+The uncut model gained 21 teacher answers overall despite losing all 19 previously solved route pairs. A separate replay of the compact model confirmed that it generated zero work tokens on every question. The end token, formatting and answer accounted for all six tokens. This measures what the model generated. It cannot tell us how much computation happened as the model read the question. The [timing test](ACTIVATIONS.md#is-the-smaller-model-ending-its-work-before-it-starts) tests whether delaying the first possible stop helps on the same weights. The [measurement tables](reports/cognition.md) include the reversed edit and generation costs.
 
 ### Was the route failure a wrong choice or a failure to stop?
 

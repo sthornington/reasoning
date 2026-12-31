@@ -84,6 +84,7 @@ import dense_scale_reader as scale_reader
 import dense_scale_reader_sites as scale_reader_sites
 import dense_scale_recipient_trial as scale_recipient
 import dense_scale_selection as selection
+import dense_scale_start_report as work_start
 import dense_scale_stop as scale_stop
 import dense_scale_teacher_retention as teacher_retention
 import dense_scale_transfer_report as scale_transfer
@@ -389,5 +390,6 @@ def report():
         *command_report.report(),
         *teacher_retention.report(),
         *selection.report(),
+        *work_start.report(),
         *premise_exchange.report(),
     ]

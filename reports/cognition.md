@@ -62661,6 +62661,36 @@ Unfinished replies at the 24-token limit by response format. Other counts comple
 | silent | direct | all | 384 | 384 | 191 | 2 | 3 | 0 | 0 |
 | own | direct | all | 384 | 289 | 152 | 15 | 11 | 0 | 0 |
 | inverse | direct | all | 384 | 343 | 160 | 9 | 15 | 0 | 0 |
+| uncut | reserve | parcel | 96 | 96 | 86 | 38 | 0 | 14 | 0 |
+| fit | reserve | parcel | 96 | 96 | 48 | 0 | 0 | 0 | 0 |
+| silent | reserve | parcel | 96 | 96 | 48 | 0 | 0 | 0 | 0 |
+| own | reserve | parcel | 96 | 93 | 60 | 12 | 0 | 0 | 0 |
+| inverse | reserve | parcel | 96 | 94 | 40 | 0 | 6 | 0 | 0 |
+| uncut | reserve | inventory | 96 | 96 | 78 | 30 | 0 | 12 | 4 |
+| fit | reserve | inventory | 96 | 96 | 48 | 0 | 0 | 0 | 0 |
+| silent | reserve | inventory | 96 | 96 | 48 | 0 | 0 | 0 | 0 |
+| own | reserve | inventory | 96 | 47 | 23 | 0 | 0 | 0 | 0 |
+| inverse | reserve | inventory | 96 | 77 | 39 | 0 | 0 | 0 | 0 |
+| uncut | reserve | order | 96 | 96 | 64 | 23 | 7 | 5 | 0 |
+| fit | reserve | order | 96 | 96 | 49 | 1 | 0 | 0 | 0 |
+| silent | reserve | order | 96 | 96 | 49 | 1 | 0 | 0 | 0 |
+| own | reserve | order | 96 | 94 | 41 | 3 | 9 | 0 | 0 |
+| inverse | reserve | order | 96 | 85 | 42 | 9 | 8 | 0 | 0 |
+| uncut | reserve | route | 96 | 96 | 49 | 1 | 0 | 0 | 0 |
+| fit | reserve | route | 96 | 96 | 44 | 1 | 5 | 0 | 0 |
+| silent | reserve | route | 96 | 96 | 44 | 1 | 5 | 0 | 0 |
+| own | reserve | route | 96 | 7 | 5 | 0 | 0 | 0 | 0 |
+| inverse | reserve | route | 96 | 67 | 31 | 1 | 2 | 0 | 0 |
+| uncut | reserve | changed | 288 | 288 | 191 | 54 | 7 | 17 | 4 |
+| fit | reserve | changed | 288 | 288 | 141 | 2 | 5 | 0 | 0 |
+| silent | reserve | changed | 288 | 288 | 141 | 2 | 5 | 0 | 0 |
+| own | reserve | changed | 288 | 148 | 69 | 3 | 9 | 0 | 0 |
+| inverse | reserve | changed | 288 | 229 | 112 | 10 | 10 | 0 | 0 |
+| uncut | reserve | all | 384 | 384 | 277 | 92 | 7 | 31 | 4 |
+| fit | reserve | all | 384 | 384 | 189 | 2 | 5 | 0 | 0 |
+| silent | reserve | all | 384 | 384 | 189 | 2 | 5 | 0 | 0 |
+| own | reserve | all | 384 | 241 | 129 | 15 | 9 | 0 | 0 |
+| inverse | reserve | all | 384 | 323 | 152 | 10 | 16 | 0 | 0 |
 
 The protected unit edit compared with each reference using the same allowance.
 
@@ -62762,6 +62792,102 @@ The protected unit edit compared with each reference using the same allowance.
 | inverse | direct | all | reversal | 9 | 15 | 0 | 15 | 9 |
 | inverse | direct | all | both | 0 | 0 | 0 | 0 | 0 |
 | inverse | direct | all | complete | 0 | 0 | 0 | 0 | 0 |
+| uncut | reserve | parcel | answer | 86 | 60 | 53 | 7 | 33 |
+| uncut | reserve | parcel | reversal | 38 | 12 | 11 | 1 | 27 |
+| uncut | reserve | parcel | both | 14 | 0 | 0 | 0 | 14 |
+| uncut | reserve | parcel | complete | 0 | 0 | 0 | 0 | 0 |
+| fit | reserve | parcel | answer | 48 | 60 | 46 | 14 | 2 |
+| fit | reserve | parcel | reversal | 0 | 12 | 0 | 12 | 0 |
+| fit | reserve | parcel | both | 0 | 0 | 0 | 0 | 0 |
+| fit | reserve | parcel | complete | 0 | 0 | 0 | 0 | 0 |
+| silent | reserve | parcel | answer | 48 | 60 | 46 | 14 | 2 |
+| silent | reserve | parcel | reversal | 0 | 12 | 0 | 12 | 0 |
+| silent | reserve | parcel | both | 0 | 0 | 0 | 0 | 0 |
+| silent | reserve | parcel | complete | 0 | 0 | 0 | 0 | 0 |
+| inverse | reserve | parcel | answer | 40 | 60 | 36 | 24 | 4 |
+| inverse | reserve | parcel | reversal | 0 | 12 | 0 | 12 | 0 |
+| inverse | reserve | parcel | both | 0 | 0 | 0 | 0 | 0 |
+| inverse | reserve | parcel | complete | 0 | 0 | 0 | 0 | 0 |
+| uncut | reserve | inventory | answer | 78 | 23 | 16 | 7 | 62 |
+| uncut | reserve | inventory | reversal | 30 | 0 | 0 | 0 | 30 |
+| uncut | reserve | inventory | both | 12 | 0 | 0 | 0 | 12 |
+| uncut | reserve | inventory | complete | 4 | 0 | 0 | 0 | 4 |
+| fit | reserve | inventory | answer | 48 | 23 | 14 | 9 | 34 |
+| fit | reserve | inventory | reversal | 0 | 0 | 0 | 0 | 0 |
+| fit | reserve | inventory | both | 0 | 0 | 0 | 0 | 0 |
+| fit | reserve | inventory | complete | 0 | 0 | 0 | 0 | 0 |
+| silent | reserve | inventory | answer | 48 | 23 | 14 | 9 | 34 |
+| silent | reserve | inventory | reversal | 0 | 0 | 0 | 0 | 0 |
+| silent | reserve | inventory | both | 0 | 0 | 0 | 0 | 0 |
+| silent | reserve | inventory | complete | 0 | 0 | 0 | 0 | 0 |
+| inverse | reserve | inventory | answer | 39 | 23 | 13 | 10 | 26 |
+| inverse | reserve | inventory | reversal | 0 | 0 | 0 | 0 | 0 |
+| inverse | reserve | inventory | both | 0 | 0 | 0 | 0 | 0 |
+| inverse | reserve | inventory | complete | 0 | 0 | 0 | 0 | 0 |
+| uncut | reserve | order | answer | 64 | 41 | 24 | 17 | 40 |
+| uncut | reserve | order | reversal | 23 | 3 | 0 | 3 | 23 |
+| uncut | reserve | order | both | 5 | 0 | 0 | 0 | 5 |
+| uncut | reserve | order | complete | 0 | 0 | 0 | 0 | 0 |
+| fit | reserve | order | answer | 49 | 41 | 38 | 3 | 11 |
+| fit | reserve | order | reversal | 1 | 3 | 0 | 3 | 1 |
+| fit | reserve | order | both | 0 | 0 | 0 | 0 | 0 |
+| fit | reserve | order | complete | 0 | 0 | 0 | 0 | 0 |
+| silent | reserve | order | answer | 49 | 41 | 38 | 3 | 11 |
+| silent | reserve | order | reversal | 1 | 3 | 0 | 3 | 1 |
+| silent | reserve | order | both | 0 | 0 | 0 | 0 | 0 |
+| silent | reserve | order | complete | 0 | 0 | 0 | 0 | 0 |
+| inverse | reserve | order | answer | 42 | 41 | 23 | 18 | 19 |
+| inverse | reserve | order | reversal | 9 | 3 | 0 | 3 | 9 |
+| inverse | reserve | order | both | 0 | 0 | 0 | 0 | 0 |
+| inverse | reserve | order | complete | 0 | 0 | 0 | 0 | 0 |
+| uncut | reserve | route | answer | 49 | 5 | 5 | 0 | 44 |
+| uncut | reserve | route | reversal | 1 | 0 | 0 | 0 | 1 |
+| uncut | reserve | route | both | 0 | 0 | 0 | 0 | 0 |
+| uncut | reserve | route | complete | 0 | 0 | 0 | 0 | 0 |
+| fit | reserve | route | answer | 44 | 5 | 5 | 0 | 39 |
+| fit | reserve | route | reversal | 1 | 0 | 0 | 0 | 1 |
+| fit | reserve | route | both | 0 | 0 | 0 | 0 | 0 |
+| fit | reserve | route | complete | 0 | 0 | 0 | 0 | 0 |
+| silent | reserve | route | answer | 44 | 5 | 5 | 0 | 39 |
+| silent | reserve | route | reversal | 1 | 0 | 0 | 0 | 1 |
+| silent | reserve | route | both | 0 | 0 | 0 | 0 | 0 |
+| silent | reserve | route | complete | 0 | 0 | 0 | 0 | 0 |
+| inverse | reserve | route | answer | 31 | 5 | 4 | 1 | 27 |
+| inverse | reserve | route | reversal | 1 | 0 | 0 | 0 | 1 |
+| inverse | reserve | route | both | 0 | 0 | 0 | 0 | 0 |
+| inverse | reserve | route | complete | 0 | 0 | 0 | 0 | 0 |
+| uncut | reserve | changed | answer | 191 | 69 | 45 | 24 | 146 |
+| uncut | reserve | changed | reversal | 54 | 3 | 0 | 3 | 54 |
+| uncut | reserve | changed | both | 17 | 0 | 0 | 0 | 17 |
+| uncut | reserve | changed | complete | 4 | 0 | 0 | 0 | 4 |
+| fit | reserve | changed | answer | 141 | 69 | 57 | 12 | 84 |
+| fit | reserve | changed | reversal | 2 | 3 | 0 | 3 | 2 |
+| fit | reserve | changed | both | 0 | 0 | 0 | 0 | 0 |
+| fit | reserve | changed | complete | 0 | 0 | 0 | 0 | 0 |
+| silent | reserve | changed | answer | 141 | 69 | 57 | 12 | 84 |
+| silent | reserve | changed | reversal | 2 | 3 | 0 | 3 | 2 |
+| silent | reserve | changed | both | 0 | 0 | 0 | 0 | 0 |
+| silent | reserve | changed | complete | 0 | 0 | 0 | 0 | 0 |
+| inverse | reserve | changed | answer | 112 | 69 | 40 | 29 | 72 |
+| inverse | reserve | changed | reversal | 10 | 3 | 0 | 3 | 10 |
+| inverse | reserve | changed | both | 0 | 0 | 0 | 0 | 0 |
+| inverse | reserve | changed | complete | 0 | 0 | 0 | 0 | 0 |
+| uncut | reserve | all | answer | 277 | 129 | 98 | 31 | 179 |
+| uncut | reserve | all | reversal | 92 | 15 | 11 | 4 | 81 |
+| uncut | reserve | all | both | 31 | 0 | 0 | 0 | 31 |
+| uncut | reserve | all | complete | 4 | 0 | 0 | 0 | 4 |
+| fit | reserve | all | answer | 189 | 129 | 103 | 26 | 86 |
+| fit | reserve | all | reversal | 2 | 15 | 0 | 15 | 2 |
+| fit | reserve | all | both | 0 | 0 | 0 | 0 | 0 |
+| fit | reserve | all | complete | 0 | 0 | 0 | 0 | 0 |
+| silent | reserve | all | answer | 189 | 129 | 103 | 26 | 86 |
+| silent | reserve | all | reversal | 2 | 15 | 0 | 15 | 2 |
+| silent | reserve | all | both | 0 | 0 | 0 | 0 | 0 |
+| silent | reserve | all | complete | 0 | 0 | 0 | 0 | 0 |
+| inverse | reserve | all | answer | 152 | 129 | 76 | 53 | 76 |
+| inverse | reserve | all | reversal | 10 | 15 | 0 | 15 | 10 |
+| inverse | reserve | all | both | 0 | 0 | 0 | 0 | 0 |
+| inverse | reserve | all | complete | 0 | 0 | 0 | 0 | 0 |
 
 Generation costs exclude model load. Memory counts reported buffers.
 
@@ -62773,6 +62899,11 @@ Generation costs exclude model load. Memory counts reported buffers.
 | silent | direct | 768 | 2979.56 | 5.22 |
 | own | direct | 2858 | 2979.56 | 18.06 |
 | inverse | direct | 1649 | 2979.56 | 11.12 |
+| uncut | reserve | 27441 | 3265.31 | 96.95 |
+| fit | reserve | 2304 | 2979.56 | 6.06 |
+| silent | reserve | 2304 | 2979.56 | 6.08 |
+| own | reserve | 46154 | 2979.56 | 293.02 |
+| inverse | reserve | 13995 | 2979.56 | 97.69 |
 
 Matches on the teacher's own successes. Before means the uncut 2.98B student. Neither counts teacher successes missed by both.
 
@@ -62898,6 +63029,126 @@ Matches on the teacher's own successes. Before means the uncut 2.98B student. Ne
 | inverse | direct | all | reversal | 185 | 57 | 9 | 1 | 8 | 56 | 120 |
 | inverse | direct | all | both | 89 | 8 | 0 | 0 | 0 | 8 | 81 |
 | inverse | direct | all | complete | 25 | 0 | 0 | 0 | 0 | 0 | 25 |
+| uncut | reserve | parcel | answer | 96 | 86 | 86 | 86 | 0 | 0 | 10 |
+| uncut | reserve | parcel | reversal | 48 | 38 | 38 | 38 | 0 | 0 | 10 |
+| uncut | reserve | parcel | both | 24 | 14 | 14 | 14 | 0 | 0 | 10 |
+| uncut | reserve | parcel | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| fit | reserve | parcel | answer | 96 | 86 | 48 | 40 | 8 | 46 | 2 |
+| fit | reserve | parcel | reversal | 48 | 38 | 0 | 0 | 0 | 38 | 10 |
+| fit | reserve | parcel | both | 24 | 14 | 0 | 0 | 0 | 14 | 10 |
+| fit | reserve | parcel | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| silent | reserve | parcel | answer | 96 | 86 | 48 | 40 | 8 | 46 | 2 |
+| silent | reserve | parcel | reversal | 48 | 38 | 0 | 0 | 0 | 38 | 10 |
+| silent | reserve | parcel | both | 24 | 14 | 0 | 0 | 0 | 14 | 10 |
+| silent | reserve | parcel | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| own | reserve | parcel | answer | 96 | 86 | 60 | 53 | 7 | 33 | 3 |
+| own | reserve | parcel | reversal | 48 | 38 | 12 | 11 | 1 | 27 | 9 |
+| own | reserve | parcel | both | 24 | 14 | 0 | 0 | 0 | 14 | 10 |
+| own | reserve | parcel | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| inverse | reserve | parcel | answer | 96 | 86 | 40 | 33 | 7 | 53 | 3 |
+| inverse | reserve | parcel | reversal | 48 | 38 | 0 | 0 | 0 | 38 | 10 |
+| inverse | reserve | parcel | both | 24 | 14 | 0 | 0 | 0 | 14 | 10 |
+| inverse | reserve | parcel | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| uncut | reserve | inventory | answer | 96 | 78 | 78 | 78 | 0 | 0 | 18 |
+| uncut | reserve | inventory | reversal | 48 | 30 | 30 | 30 | 0 | 0 | 18 |
+| uncut | reserve | inventory | both | 24 | 12 | 12 | 12 | 0 | 0 | 12 |
+| uncut | reserve | inventory | complete | 8 | 4 | 4 | 4 | 0 | 0 | 4 |
+| fit | reserve | inventory | answer | 96 | 78 | 48 | 37 | 11 | 41 | 7 |
+| fit | reserve | inventory | reversal | 48 | 30 | 0 | 0 | 0 | 30 | 18 |
+| fit | reserve | inventory | both | 24 | 12 | 0 | 0 | 0 | 12 | 12 |
+| fit | reserve | inventory | complete | 8 | 4 | 0 | 0 | 0 | 4 | 4 |
+| silent | reserve | inventory | answer | 96 | 78 | 48 | 37 | 11 | 41 | 7 |
+| silent | reserve | inventory | reversal | 48 | 30 | 0 | 0 | 0 | 30 | 18 |
+| silent | reserve | inventory | both | 24 | 12 | 0 | 0 | 0 | 12 | 12 |
+| silent | reserve | inventory | complete | 8 | 4 | 0 | 0 | 0 | 4 | 4 |
+| own | reserve | inventory | answer | 96 | 78 | 23 | 16 | 7 | 62 | 11 |
+| own | reserve | inventory | reversal | 48 | 30 | 0 | 0 | 0 | 30 | 18 |
+| own | reserve | inventory | both | 24 | 12 | 0 | 0 | 0 | 12 | 12 |
+| own | reserve | inventory | complete | 8 | 4 | 0 | 0 | 0 | 4 | 4 |
+| inverse | reserve | inventory | answer | 96 | 78 | 39 | 34 | 5 | 44 | 13 |
+| inverse | reserve | inventory | reversal | 48 | 30 | 0 | 0 | 0 | 30 | 18 |
+| inverse | reserve | inventory | both | 24 | 12 | 0 | 0 | 0 | 12 | 12 |
+| inverse | reserve | inventory | complete | 8 | 4 | 0 | 0 | 0 | 4 | 4 |
+| uncut | reserve | order | answer | 96 | 64 | 64 | 64 | 0 | 0 | 32 |
+| uncut | reserve | order | reversal | 48 | 23 | 23 | 23 | 0 | 0 | 25 |
+| uncut | reserve | order | both | 24 | 5 | 5 | 5 | 0 | 0 | 19 |
+| uncut | reserve | order | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| fit | reserve | order | answer | 96 | 64 | 49 | 28 | 21 | 36 | 11 |
+| fit | reserve | order | reversal | 48 | 23 | 1 | 0 | 1 | 23 | 24 |
+| fit | reserve | order | both | 24 | 5 | 0 | 0 | 0 | 5 | 19 |
+| fit | reserve | order | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| silent | reserve | order | answer | 96 | 64 | 49 | 28 | 21 | 36 | 11 |
+| silent | reserve | order | reversal | 48 | 23 | 1 | 0 | 1 | 23 | 24 |
+| silent | reserve | order | both | 24 | 5 | 0 | 0 | 0 | 5 | 19 |
+| silent | reserve | order | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| own | reserve | order | answer | 96 | 64 | 41 | 24 | 17 | 40 | 15 |
+| own | reserve | order | reversal | 48 | 23 | 3 | 0 | 3 | 23 | 22 |
+| own | reserve | order | both | 24 | 5 | 0 | 0 | 0 | 5 | 19 |
+| own | reserve | order | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| inverse | reserve | order | answer | 96 | 64 | 42 | 26 | 16 | 38 | 16 |
+| inverse | reserve | order | reversal | 48 | 23 | 9 | 4 | 5 | 19 | 20 |
+| inverse | reserve | order | both | 24 | 5 | 0 | 0 | 0 | 5 | 19 |
+| inverse | reserve | order | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| uncut | reserve | route | answer | 89 | 42 | 42 | 42 | 0 | 0 | 47 |
+| uncut | reserve | route | reversal | 41 | 0 | 0 | 0 | 0 | 0 | 41 |
+| uncut | reserve | route | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| uncut | reserve | route | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| fit | reserve | route | answer | 89 | 42 | 42 | 38 | 4 | 4 | 43 |
+| fit | reserve | route | reversal | 41 | 0 | 1 | 0 | 1 | 0 | 40 |
+| fit | reserve | route | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| fit | reserve | route | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| silent | reserve | route | answer | 89 | 42 | 42 | 38 | 4 | 4 | 43 |
+| silent | reserve | route | reversal | 41 | 0 | 1 | 0 | 1 | 0 | 40 |
+| silent | reserve | route | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| silent | reserve | route | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| own | reserve | route | answer | 89 | 42 | 5 | 5 | 0 | 37 | 47 |
+| own | reserve | route | reversal | 41 | 0 | 0 | 0 | 0 | 0 | 41 |
+| own | reserve | route | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| own | reserve | route | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| inverse | reserve | route | answer | 89 | 42 | 27 | 19 | 8 | 23 | 39 |
+| inverse | reserve | route | reversal | 41 | 0 | 1 | 0 | 1 | 0 | 40 |
+| inverse | reserve | route | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| inverse | reserve | route | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| uncut | reserve | changed | answer | 281 | 184 | 184 | 184 | 0 | 0 | 97 |
+| uncut | reserve | changed | reversal | 137 | 53 | 53 | 53 | 0 | 0 | 84 |
+| uncut | reserve | changed | both | 65 | 17 | 17 | 17 | 0 | 0 | 48 |
+| uncut | reserve | changed | complete | 17 | 4 | 4 | 4 | 0 | 0 | 13 |
+| fit | reserve | changed | answer | 281 | 184 | 139 | 103 | 36 | 81 | 61 |
+| fit | reserve | changed | reversal | 137 | 53 | 2 | 0 | 2 | 53 | 82 |
+| fit | reserve | changed | both | 65 | 17 | 0 | 0 | 0 | 17 | 48 |
+| fit | reserve | changed | complete | 17 | 4 | 0 | 0 | 0 | 4 | 13 |
+| silent | reserve | changed | answer | 281 | 184 | 139 | 103 | 36 | 81 | 61 |
+| silent | reserve | changed | reversal | 137 | 53 | 2 | 0 | 2 | 53 | 82 |
+| silent | reserve | changed | both | 65 | 17 | 0 | 0 | 0 | 17 | 48 |
+| silent | reserve | changed | complete | 17 | 4 | 0 | 0 | 0 | 4 | 13 |
+| own | reserve | changed | answer | 281 | 184 | 69 | 45 | 24 | 139 | 73 |
+| own | reserve | changed | reversal | 137 | 53 | 3 | 0 | 3 | 53 | 81 |
+| own | reserve | changed | both | 65 | 17 | 0 | 0 | 0 | 17 | 48 |
+| own | reserve | changed | complete | 17 | 4 | 0 | 0 | 0 | 4 | 13 |
+| inverse | reserve | changed | answer | 281 | 184 | 108 | 79 | 29 | 105 | 68 |
+| inverse | reserve | changed | reversal | 137 | 53 | 10 | 4 | 6 | 49 | 78 |
+| inverse | reserve | changed | both | 65 | 17 | 0 | 0 | 0 | 17 | 48 |
+| inverse | reserve | changed | complete | 17 | 4 | 0 | 0 | 0 | 4 | 13 |
+| uncut | reserve | all | answer | 377 | 270 | 270 | 270 | 0 | 0 | 107 |
+| uncut | reserve | all | reversal | 185 | 91 | 91 | 91 | 0 | 0 | 94 |
+| uncut | reserve | all | both | 89 | 31 | 31 | 31 | 0 | 0 | 58 |
+| uncut | reserve | all | complete | 25 | 4 | 4 | 4 | 0 | 0 | 21 |
+| fit | reserve | all | answer | 377 | 270 | 187 | 143 | 44 | 127 | 63 |
+| fit | reserve | all | reversal | 185 | 91 | 2 | 0 | 2 | 91 | 92 |
+| fit | reserve | all | both | 89 | 31 | 0 | 0 | 0 | 31 | 58 |
+| fit | reserve | all | complete | 25 | 4 | 0 | 0 | 0 | 4 | 21 |
+| silent | reserve | all | answer | 377 | 270 | 187 | 143 | 44 | 127 | 63 |
+| silent | reserve | all | reversal | 185 | 91 | 2 | 0 | 2 | 91 | 92 |
+| silent | reserve | all | both | 89 | 31 | 0 | 0 | 0 | 31 | 58 |
+| silent | reserve | all | complete | 25 | 4 | 0 | 0 | 0 | 4 | 21 |
+| own | reserve | all | answer | 377 | 270 | 129 | 98 | 31 | 172 | 76 |
+| own | reserve | all | reversal | 185 | 91 | 15 | 11 | 4 | 80 | 90 |
+| own | reserve | all | both | 89 | 31 | 0 | 0 | 0 | 31 | 58 |
+| own | reserve | all | complete | 25 | 4 | 0 | 0 | 0 | 4 | 21 |
+| inverse | reserve | all | answer | 377 | 270 | 148 | 112 | 36 | 158 | 71 |
+| inverse | reserve | all | reversal | 185 | 91 | 10 | 4 | 6 | 87 | 88 |
+| inverse | reserve | all | both | 89 | 31 | 0 | 0 | 0 | 31 | 58 |
+| inverse | reserve | all | complete | 25 | 4 | 0 | 0 | 0 | 4 | 21 |
 
 **Did the model choose a valid answer before it ran out of tokens?** [Native replay](ACTIVATIONS.md#did-the-repair-disrupt-the-first-choice-or-stopping). Legal and Correct count unrestricted first tokens. Stop requires an immediate end token on a separate run including the chosen legal answer. Yes, No and Both check the two supplied options independently. Finished and Agree count server completions and matches with the native opening. The final three columns describe native predictions on server timeouts only.
 
@@ -63396,6 +63647,141 @@ Solved includes successes outside the teacher’s set. Shared, gained and lost r
 | transfer | changed | reversal | 137 | 0 | 10 | 3 | 13 | 56 | 81 |
 | transfer | changed | both | 65 | 0 | 0 | 0 | 0 | 17 | 48 |
 | transfer | changed | complete | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+
+**Does the compact model start deliberating when given the opportunity?** [Test](ACTIVATIONS.md#is-the-smaller-model-ending-its-work-before-it-starts). The allowance is 768 tokens. Immediate counts early end tokens with exactly six charged positions and a nonempty completed answer. One end token, three scheduled formatting tokens, at least one answer token and its terminator exhaust all six, leaving no work before the early stop.
+
+| File | Asked | Immediate | Min | Max | Tokens |
+|---|---:|---:|---:|---:|---:|
+| uncut | 384 | 0 | 25 | 186 | 27441 |
+| fit | 384 | 384 | 6 | 6 | 2304 |
+| silent | 384 | 384 | 6 | 6 | 2304 |
+| own | 384 | 231 | 6 | 768 | 46154 |
+| inverse | 384 | 317 | 6 | 768 | 13995 |
+
+Direct closes the work field immediately. Long allows up to 741 work positions. Each row counts only cases the teacher solved. Both requires a correct reversal under each of two opposite instructions. Complete requires all twelve versions. Shared counts identical successes. Changed excludes the parcel control.
+
+| File | Family | Unit | Teacher | Direct | Long | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| uncut | all | answer | 377 | 249 | 270 | 163 | 107 | 86 | 21 |
+| uncut | all | reversal | 185 | 57 | 91 | 32 | 59 | 25 | 69 |
+| uncut | all | both | 89 | 8 | 31 | 6 | 25 | 2 | 56 |
+| uncut | all | complete | 25 | 0 | 4 | 0 | 4 | 0 | 21 |
+| uncut | changed | answer | 281 | 172 | 184 | 96 | 88 | 76 | 21 |
+| uncut | changed | reversal | 137 | 28 | 53 | 5 | 48 | 23 | 61 |
+| uncut | changed | both | 65 | 0 | 17 | 0 | 17 | 0 | 48 |
+| uncut | changed | complete | 17 | 0 | 4 | 0 | 4 | 0 | 13 |
+| uncut | parcel | answer | 96 | 77 | 86 | 67 | 19 | 10 | 0 |
+| uncut | parcel | reversal | 48 | 29 | 38 | 27 | 11 | 2 | 8 |
+| uncut | parcel | both | 24 | 8 | 14 | 6 | 8 | 2 | 8 |
+| uncut | parcel | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| uncut | inventory | answer | 96 | 53 | 78 | 40 | 38 | 13 | 5 |
+| uncut | inventory | reversal | 48 | 5 | 30 | 4 | 26 | 1 | 17 |
+| uncut | inventory | both | 24 | 0 | 12 | 0 | 12 | 0 | 12 |
+| uncut | inventory | complete | 8 | 0 | 4 | 0 | 4 | 0 | 4 |
+| uncut | order | answer | 96 | 52 | 64 | 33 | 31 | 19 | 13 |
+| uncut | order | reversal | 48 | 4 | 23 | 1 | 22 | 3 | 22 |
+| uncut | order | both | 24 | 0 | 5 | 0 | 5 | 0 | 19 |
+| uncut | order | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| uncut | route | answer | 89 | 67 | 42 | 23 | 19 | 44 | 3 |
+| uncut | route | reversal | 41 | 19 | 0 | 0 | 0 | 19 | 22 |
+| uncut | route | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| uncut | route | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| fit | all | answer | 377 | 188 | 187 | 185 | 2 | 3 | 187 |
+| fit | all | reversal | 185 | 1 | 2 | 1 | 1 | 0 | 183 |
+| fit | all | both | 89 | 0 | 0 | 0 | 0 | 0 | 89 |
+| fit | all | complete | 25 | 0 | 0 | 0 | 0 | 0 | 25 |
+| fit | changed | answer | 281 | 140 | 139 | 137 | 2 | 3 | 139 |
+| fit | changed | reversal | 137 | 1 | 2 | 1 | 1 | 0 | 135 |
+| fit | changed | both | 65 | 0 | 0 | 0 | 0 | 0 | 65 |
+| fit | changed | complete | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| fit | parcel | answer | 96 | 48 | 48 | 48 | 0 | 0 | 48 |
+| fit | parcel | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| fit | parcel | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| fit | parcel | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| fit | inventory | answer | 96 | 48 | 48 | 47 | 1 | 1 | 47 |
+| fit | inventory | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| fit | inventory | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| fit | inventory | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| fit | order | answer | 96 | 49 | 49 | 49 | 0 | 0 | 47 |
+| fit | order | reversal | 48 | 1 | 1 | 1 | 0 | 0 | 47 |
+| fit | order | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| fit | order | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| fit | route | answer | 89 | 43 | 42 | 41 | 1 | 2 | 45 |
+| fit | route | reversal | 41 | 0 | 1 | 0 | 1 | 0 | 40 |
+| fit | route | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| fit | route | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| silent | all | answer | 377 | 188 | 187 | 185 | 2 | 3 | 187 |
+| silent | all | reversal | 185 | 1 | 2 | 1 | 1 | 0 | 183 |
+| silent | all | both | 89 | 0 | 0 | 0 | 0 | 0 | 89 |
+| silent | all | complete | 25 | 0 | 0 | 0 | 0 | 0 | 25 |
+| silent | changed | answer | 281 | 140 | 139 | 137 | 2 | 3 | 139 |
+| silent | changed | reversal | 137 | 1 | 2 | 1 | 1 | 0 | 135 |
+| silent | changed | both | 65 | 0 | 0 | 0 | 0 | 0 | 65 |
+| silent | changed | complete | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| silent | parcel | answer | 96 | 48 | 48 | 48 | 0 | 0 | 48 |
+| silent | parcel | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| silent | parcel | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| silent | parcel | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| silent | inventory | answer | 96 | 48 | 48 | 47 | 1 | 1 | 47 |
+| silent | inventory | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| silent | inventory | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| silent | inventory | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| silent | order | answer | 96 | 49 | 49 | 49 | 0 | 0 | 47 |
+| silent | order | reversal | 48 | 1 | 1 | 1 | 0 | 0 | 47 |
+| silent | order | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| silent | order | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| silent | route | answer | 89 | 43 | 42 | 41 | 1 | 2 | 45 |
+| silent | route | reversal | 41 | 0 | 1 | 0 | 1 | 0 | 40 |
+| silent | route | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| silent | route | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| own | all | answer | 377 | 152 | 129 | 125 | 4 | 27 | 221 |
+| own | all | reversal | 185 | 15 | 15 | 15 | 0 | 0 | 170 |
+| own | all | both | 89 | 0 | 0 | 0 | 0 | 0 | 89 |
+| own | all | complete | 25 | 0 | 0 | 0 | 0 | 0 | 25 |
+| own | changed | answer | 281 | 92 | 69 | 65 | 4 | 27 | 185 |
+| own | changed | reversal | 137 | 3 | 3 | 3 | 0 | 0 | 134 |
+| own | changed | both | 65 | 0 | 0 | 0 | 0 | 0 | 65 |
+| own | changed | complete | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| own | parcel | answer | 96 | 60 | 60 | 60 | 0 | 0 | 36 |
+| own | parcel | reversal | 48 | 12 | 12 | 12 | 0 | 0 | 36 |
+| own | parcel | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| own | parcel | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| own | inventory | answer | 96 | 47 | 23 | 21 | 2 | 26 | 47 |
+| own | inventory | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| own | inventory | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| own | inventory | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| own | order | answer | 96 | 40 | 41 | 39 | 2 | 1 | 54 |
+| own | order | reversal | 48 | 3 | 3 | 3 | 0 | 0 | 45 |
+| own | order | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| own | order | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| own | route | answer | 89 | 5 | 5 | 5 | 0 | 0 | 84 |
+| own | route | reversal | 41 | 0 | 0 | 0 | 0 | 0 | 41 |
+| own | route | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| own | route | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| inverse | all | answer | 377 | 156 | 148 | 141 | 7 | 15 | 214 |
+| inverse | all | reversal | 185 | 9 | 10 | 8 | 2 | 1 | 174 |
+| inverse | all | both | 89 | 0 | 0 | 0 | 0 | 0 | 89 |
+| inverse | all | complete | 25 | 0 | 0 | 0 | 0 | 0 | 25 |
+| inverse | changed | answer | 281 | 114 | 108 | 101 | 7 | 13 | 160 |
+| inverse | changed | reversal | 137 | 9 | 10 | 8 | 2 | 1 | 126 |
+| inverse | changed | both | 65 | 0 | 0 | 0 | 0 | 0 | 65 |
+| inverse | changed | complete | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| inverse | parcel | answer | 96 | 42 | 40 | 40 | 0 | 2 | 54 |
+| inverse | parcel | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| inverse | parcel | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| inverse | parcel | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| inverse | inventory | answer | 96 | 48 | 39 | 36 | 3 | 12 | 45 |
+| inverse | inventory | reversal | 48 | 1 | 0 | 0 | 0 | 1 | 47 |
+| inverse | inventory | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| inverse | inventory | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| inverse | order | answer | 96 | 40 | 42 | 39 | 3 | 1 | 53 |
+| inverse | order | reversal | 48 | 8 | 9 | 8 | 1 | 0 | 39 |
+| inverse | order | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| inverse | order | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| inverse | route | answer | 89 | 26 | 27 | 26 | 1 | 0 | 62 |
+| inverse | route | reversal | 41 | 0 | 1 | 0 | 1 | 0 | 40 |
+| inverse | route | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| inverse | route | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 
