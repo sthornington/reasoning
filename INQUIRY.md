@@ -1,5 +1,11 @@
 # Can the student conserve reasoning and tool use?
 
+**[Removing zero padding changed search decisions](#does-removing-only-padding-preserve-behavior) despite exact agreement of the scaled adapter factors.** The wider deployment gained three successful searches. The smaller one gained two and lost five. This gives us a control for how much behavior can change during export alone.
+
+**[A weak layer 2 intervention grew rapidly](#how-quickly-does-a-small-change-spread) in both deployments.** A change one sixteenth the size of the fitted edit ended with 66–97% of its squared displacement at the final normalized state. The [six-layer precision test](ACTIVATIONS.md#does-changing-the-numerical-representation-change-the-propagation) keeps the decoded weights fixed.
+
+**[Changing only the final adapter](#how-much-does-the-final-adapter-contribute) cost four net teacher successes on unaided reasoning but gained three net games** on the 3.25B student. The first fifteen sites were identical.
+
 **[The four rows steered layer 2 on all 240 separate prompts at both widths](#does-the-separation-hold-on-different-questions).** The 3.25B model gained one correct logic answer and two correct first actions. The gains disappeared at 2.98B. [Restoring the starting state](#can-correcting-the-first-position-fix-the-layer-2-edit) did not rescue the smaller model's final representation.
 
 **[The layer 2 edit rescued three searches at each width](#did-the-same-four-rows-rescue-the-same-searches), but none of those gains were on the same question.** It also lost one previous success at 3.25B and four at 2.98B. On a separate set of 240 prompts the smaller model [again separated the two tasks locally](#does-the-separation-hold-on-different-questions) without increasing correct first choices.
@@ -1561,6 +1567,56 @@ The students chose identical tests in the same order in 20 games. The smaller fi
 The 3.25B model already chose every token of the fixed opening independently on these games. Substituting the smaller model's opening instead changed 86 choices. The larger student still got all 48 orders right when we removed spaces. It gained six exact wins and lost ten. Its exact pairs fell from ten to seven. The opening can change compliance with the reply format while leaving the order intact.
 
 The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 MiB of named buffers. Unmodified play took 97,943 tokens and 129.89 seconds of request time. The 2.98B deployment saved 126,220,288 bytes, about 8.3%, and 5.68 seconds on this run. All three players operated independently. This is one family of three-button games. [Full results](reports/cognition.md) include the reset checks.
+
+### How much does the final adapter contribute?
+
+**The first fifteen edits carried much of the unaided gain at 3.25B.** The original search adapter retained seven of 79 teacher successes. Swapping its first fifteen input factors to the reasoning version raised that to 38. Using the reasoning version at the final site as well raised it to 42. The two draws of unaided problems each went from 19 to 21 teacher successes with that final change. All comparisons here reuse a previously examined panel.
+
+| Teacher successes | Joint | Earlier edits only | Kept by both | Gained by removing final edit | Lost by removing final edit |
+|---|---:|---:|---:|---:|---:|
+| Unaided /79 | 42 | 38 | 34 | 4 | 8 |
+| Balance /15 | 15 | 10 | 10 | 0 | 5 |
+| Logic /16 | 0 | 1 | 0 | 1 | 0 |
+| Evidence /16 | 12 | 10 | 8 | 2 | 4 |
+| Games /24 | 12 | 15 | 9 | 6 | 3 |
+| Searches /188 | 125 | 120 | 112 | 8 | 13 |
+| Reading /48 | 41 | 40 | 39 | 1 | 2 |
+
+Balance and logic are subsets of unaided reasoning. The change to the final adapter replaced both learned factors and changed the stored rank from 32 to four. We cannot isolate the effect of rank from this comparison. The model with only the earlier edits used 129,374 tokens per order versus 186,934 for Joint, 30.8% fewer. Times went from 261.71 to 232.78 seconds in one order and from 269.54 to 272.14 in the other. Both models repeated their trajectories under reordering. See the [measurements](reports/cognition.md) for each skill.
+
+### Does removing only padding preserve behavior?
+
+**No. Only seven of the last adapter's 32 directions contain nonzero factors at both widths.** We retained all seven and one zero slot. We changed the shared scale and compensated at earlier sites with a power of two. This avoided rounding small values down. The compact files reloaded with exactly the same effective factors when compared at a common shape. The [procedure](ACTIVATIONS.md#can-we-remove-the-empty-directions-without-changing-behavior) saved about 0.04% of total file size.
+
+| Width | Stored parameters removed | Bytes saved | Tool trajectories changed /240 | Searches /192 before → after | Teacher searches gained / lost | Reading /48 before → after |
+|---|---:|---:|---:|---:|---|---:|
+| 3.25B | 276,480 | 552,960 | 7 | 129 → 132 | 3 / 0 | 41 → 41 |
+| 2.98B | 270,336 | 540,672 | 18 | 93 → 90 | 2 / 5 | 41 → 41 |
+
+The narrower file also gained one reading and lost one. The wider file retained the same readings. Named tool buffers fell from 3,370.88 to 3,370.35 MiB and from 3,249.03 to 3,248.51 MiB. Tool time went from 22.20 to 22.05 seconds and from 19.51 to 19.59 seconds respectively. These small differences in a single run leave the speed effect uncertain.
+
+Reloading the original files reproduced all 240 recorded tool trajectories at each width. The new rank and scale change the operations used to evaluate the adapter. Agreement in exact arithmetic did not guarantee the same generated decisions. Differences this small in other edits merit a control that also changes the stored representation while preserving the mathematical transformation.
+
+### How quickly does a small change spread?
+
+**On the smaller model the weak change started at 0.39% of the full edit's squared displacement and reached at least half by layer 9 in all four conditions.** We reran 96 logic prompts and 144 evidence prompts twice each. One ending allowed work and one asked for an immediate reply. After layer 2 we added one sixteenth of the fitted change to every position. At each later attention and feed-forward step we measured the final prompt position against the unedited model. The ratio divides the summed squared distance of this weak intervention by the corresponding distance of the full edit.
+
+| Width | Condition | First sustained half | After layer 8 | Final state | Output scores |
+|---|---|---|---:|---:|---:|
+| 2.98B | Logic, open | Attention 7 | 0.675 | 0.975 | 1.030 |
+| 2.98B | Logic, direct | Feed-forward 4 | 0.845 | 0.892 | 0.836 |
+| 2.98B | Evidence, open | Feed-forward 9 | 0.460 | 0.792 | 0.575 |
+| 2.98B | Evidence, direct | Attention 8 | 0.564 | 0.754 | 0.845 |
+| 3.25B | Logic, open | Attention 6 | 0.802 | 0.962 | 0.983 |
+| 3.25B | Logic, direct | Feed-forward 4 | 0.928 | 0.953 | 0.767 |
+| 3.25B | Evidence, open | Attention 10 | 0.436 | 0.828 | 0.925 |
+| 3.25B | Evidence, direct | Feed-forward 7 | 0.606 | 0.664 | 0.738 |
+
+The first sustained half requires three consecutive observations at or above 0.5. The [native trace](reports/cognition.md) reproduced the nine earlier conditions exactly on the recorded measurements. For logic, the shuffled control already had lower last-position error than the fitted rows at layer 2, despite higher error averaged over later positions in the prompt. For evidence the fitted rows never lost their advantage over both controls for three consecutive observations.
+
+Changing the direction also mattered. At 2.98B subtracting the entire fitted change instead of adding it raised final error relative to the intended evidence response from 0.673 to 1.810 with work open and from 0.755 to 1.850 on direct prompts. The original, fitted, weakened and reversed conditions all got 13 of 96 immediate logic choices and 96 of 144 immediate evidence actions right. The weak and reversed changes each gained two evidence actions and lost two.
+
+At 3.25B those four conditions got 21, 22, 22 and 21 logic choices right. For evidence actions they got 114, 116, 114 and 111 right. Only the full fitted change gained two evidence actions without losing any. Even a similar displacement can push the model in different directions. [Full protocol](ACTIVATIONS.md#where-does-the-fitted-change-stop-helping).
 
 ### Can correcting the first position fix the layer 2 edit?
 

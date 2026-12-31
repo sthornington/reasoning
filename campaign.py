@@ -581,6 +581,7 @@ def sequence_jobs():
                             import dense_interior_fit
                             import dense_interior_tools
                             import dense_isolated_trial
+                            import dense_joint_compact_trial
                             import dense_joint_deadline
                             import dense_joint_memory
                             import dense_joint_native
@@ -687,6 +688,8 @@ def sequence_jobs():
                             import dense_route_boundary
                             import dense_route_fit
                             import dense_route_native
+                            import dense_route_path
+                            import dense_route_precision
                             import dense_route_start_probe
                             import dense_route_trial
                             import dense_rule_align
@@ -1538,8 +1541,17 @@ def sequence_jobs():
                                     yield from start_probes[:2]
                                     yield from boundaries[4:]
                                     yield from start_probes[2:]
+                                    trace_paths = tuple(dense_route_path.jobs())
+                                    yield from trace_paths[:2]
+                                    compact = tuple(dense_joint_compact_trial.jobs())
+                                    yield from compact[:3]
+                                    yield from trace_paths[2:3]
+                                    yield from compact[3:5]
+                                    yield from dense_route_precision.jobs()
                                     yield from bridges[11:13]
                                     yield from single[2:8]
+                                    yield from trace_paths[3:]
+                                    yield from compact[5:]
                                     yield from sorted_trials[14:16]
                                     yield from single[8:10]
                                     yield from channel_trials[4:12]

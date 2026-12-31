@@ -97,6 +97,14 @@ elif [[ "${1:-}" == "--stream-table" ]]; then
 elif [[ "${1:-}" == "--joint-channels" ]]; then
     script=dense_joint_channels.py
     shift
+elif [[ "${1:-}" == "--joint-compact" ]]; then
+    script=dense_joint_compact.py
+    ram=2g
+    shift
+elif [[ "${1:-}" == "--route-expand" ]]; then
+    script=dense_route_expand.py
+    ram=4g
+    shift
 elif [[ "${1:-}" == "--route-donors" ]]; then
     script=dense_route_prepare.py
     ram=2g

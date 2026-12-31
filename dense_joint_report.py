@@ -22,6 +22,45 @@ def differences(observed, teacher, base, wide):
     ]
 
 
+def retained(before, after, teacher):
+    return [
+        len(before & teacher),
+        len(after & teacher),
+        len(before & after & teacher),
+        len((after - before) & teacher),
+        len((before - after) & teacher),
+        len(teacher - (after | before)),
+    ]
+
+
+def segment_rows(results, gold):
+    changes = []
+    for w in j.WIDTHS:
+        current = results.get((w, j.JOINT), {})
+        for m in (j.EARLY, j.LAST):
+            candidate = results.get((w, m), {})
+            for skill, teacher in gold.items():
+                if skill in current and skill in candidate:
+                    changes.append(
+                        row(
+                            w,
+                            m,
+                            skill,
+                            *retained(current[skill], candidate[skill], teacher),
+                        )
+                    )
+    if not changes:
+        return []
+    return [
+        "Changes relative to Joint on teacher successes only. Early replaces the final input and output factors with those from the search adapter, including the change from rank 32 to four. Last instead replaces the earlier input factors. Both counts cases retained with and without the replacement. Gained and lost refer to the replacement relative to Joint. Neither counts teacher successes missed in both.",
+        "",
+        "| Width | Replacement | Skill | Joint | After | Both | Gained | Lost | Neither |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|",
+        *changes,
+        "",
+    ]
+
+
 def passed(gold, before, after, stable):
     return (
         stable
@@ -125,6 +164,7 @@ def report():
             verdict.append(w + " " + m + (" passed." if ok else " failed."))
     return [
         *lines,
+        *segment_rows(results, gold),
         "Keep, Miss and Extra compare with the teacher. Original gains and losses use the search adapter on the same base. Wider gains and losses compare the same adapter combination at the two widths. Original results come from the earlier comparisons. The catalog and reasoning tasks have different budgets.",
         "",
         "| Width | Edit | Skill | Solved | Keep | Miss | Extra | Original gain | Original loss | Wider gain | Wider loss |",
