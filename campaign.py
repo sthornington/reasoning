@@ -687,9 +687,11 @@ def sequence_jobs():
                             import dense_rotation_trial
                             import dense_route_boundary
                             import dense_route_fit
+                            import dense_route_graph
                             import dense_route_native
                             import dense_route_path
                             import dense_route_precision
+                            import dense_route_runtime
                             import dense_route_start_probe
                             import dense_route_trial
                             import dense_rule_align
@@ -1548,6 +1550,11 @@ def sequence_jobs():
                                     yield from trace_paths[2:3]
                                     yield from compact[3:5]
                                     yield from dense_route_precision.jobs()
+                                    runtime_trials = tuple(dense_route_runtime.jobs())
+                                    yield from runtime_trials[:2]
+                                    yield dense_route_graph.job(dense_route_graph.v.a.NARROW)
+                                    yield from runtime_trials[2:]
+                                    yield dense_route_graph.job(dense_route_graph.v.a.WIDE)
                                     yield from bridges[11:13]
                                     yield from single[2:8]
                                     yield from trace_paths[3:]

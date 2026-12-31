@@ -48,12 +48,47 @@ def contrast(meta, old, new):
             yield (*a[:2], label, x[5], y[5], y[5] / x[5], x[0], y[0], x[10], y[10])
 
 
+def paired(meta, old, new):
+    """Count prompts that benefit under both endings, without pooling energy."""
+    for label in ("F8", "F9", "F14", "norm", "scores"):
+        index = t.FINAL.index(label)
+        groups = defaultdict(lambda: defaultdict(dict))
+        for (kind, i, mode, _), (a, _), (b, _) in zip(meta, old, new, strict=True):
+            old_full, new_full = a[index][v.FIT][0], b[index][v.FIT][0]
+            lhs = b[index][t.WEAK][0] * old_full
+            rhs = a[index][t.WEAK][0] * new_full
+            pair = groups[kind][i]
+            if min(old_full, new_full, rhs) <= 0 or mode in pair:
+                raise ValueError("Invalid prompt comparison")
+            pair[mode] = lhs / rhs
+        for kind, pairs in groups.items():
+            if any(set(z) != {"direct", "open"} for z in pairs.values()):
+                raise ValueError("Missing paired ending")
+            yield (
+                kind,
+                label,
+                len(pairs),
+                sum(max(z.values()) < 0.5 for z in pairs.values()),
+                sum(min(z.values()) < 0.5 for z in pairs.values()),
+                sum(max(z.values()) < 1 for z in pairs.values()),
+            )
+
+
+def paired_table(items):
+    return [
+        "Exploratory paired check. Form the weak ratio within one history before comparing with the original. Both half counts prompts below half their previous ratio under both endings. Either half counts prompts below half under at least one ending. Both lower requires only a decrease under both endings.",
+        "",
+        *table("Width/Task/Point/N/Both half/Either half/Both lower", items, 3),
+    ]
+
+
 def report():
-    files, curves, choices = [], [], []
+    files, curves, choices, pairs = [], [], [], []
     for w in (v.a.NARROW, v.a.WIDE):
         if not s.marker(w).is_file():
             continue
         labels, original, new, seconds = s.checked(w)
+        pairs.extend(row(w, *z) for z in paired(labels, original, new))
         passed = 0
         for task, mode, site, *numbers in contrast(labels, original, new):
             if site == "F8" and numbers[2] < 0.5:
@@ -84,6 +119,7 @@ def report():
             files,
             1,
         ),
+        *paired_table(pairs),
         "Compare each intervention against the same intervention on the original file. Changed counts differences in the first token. Before and after count correct first choices on direct prompts only. Differences in the unedited Joint indicate that changing representation can move decisions on its own.",
         "",
         *table("Width/Task/Ending/Edit/N/Changed/Before/After/Gained/Lost", choices, 4),

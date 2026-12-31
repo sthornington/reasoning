@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[Changing the computation in six layers changed how an edit spread](#does-the-numerical-path-explain-the-rapid-growth) on every one of 240 prompts at both widths.** At layer 8, all 240 showed at least a twofold reduction in sensitivity under both endings. By layer 14, none did. We saw no gain in immediate answer accuracy.
+
 **[Removing zero padding changed search decisions](#does-removing-only-padding-preserve-behavior) despite exact agreement of the scaled adapter factors.** The wider deployment gained three successful searches. The smaller one gained two and lost five. This gives us a control for how much behavior can change during export alone.
 
 **[A weak layer 2 intervention grew rapidly](#how-quickly-does-a-small-change-spread) in both deployments.** A change one sixteenth the size of the fitted edit ended with 66–97% of its squared displacement at the final normalized state. The [six-layer precision test](ACTIVATIONS.md#does-changing-the-numerical-representation-change-the-propagation) keeps the decoded weights fixed.
@@ -1567,6 +1569,29 @@ The students chose identical tests in the same order in 20 games. The smaller fi
 The 3.25B model already chose every token of the fixed opening independently on these games. Substituting the smaller model's opening instead changed 86 choices. The larger student still got all 48 orders right when we removed spaces. It gained six exact wins and lost ten. Its exact pairs fell from ten to seven. The opening can change compliance with the reply format while leaving the order intact.
 
 The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 MiB of named buffers. Unmodified play took 97,943 tokens and 129.89 seconds of request time. The 2.98B deployment saved 126,220,288 bytes, about 8.3%, and 5.68 seconds on this run. All three players operated independently. This is one family of three-button games. [Full results](reports/cognition.md) include the reset checks.
+
+### Does the numerical path explain the rapid growth?
+
+**The change reduced our sensitivity measure by 91–98% at layer 8 across eight comparisons.** We kept the decoded weight values and stored 42 matrices in layers 3 through 8 as float32. All nine original layer 2 conditions matched before the first changed operation. The weak change begins at one sixteenth of the fitted change in amplitude. Each entry below is its squared displacement from Joint divided by the full edit's squared displacement from Joint, using the corresponding model in each run.
+
+| Width | Condition | Original at layer 8 | Expanded at layer 8 | Expanded at layer 9 | Original final state | Expanded final state |
+|---|---|---:|---:|---:|---:|---:|
+| 2.98B | Logic, open | 0.675 | 0.013 | 0.353 | 0.974 | 0.927 |
+| 2.98B | Logic, direct | 0.845 | 0.034 | 0.557 | 0.892 | 0.924 |
+| 2.98B | Evidence, open | 0.460 | 0.007 | 0.177 | 0.792 | 0.621 |
+| 2.98B | Evidence, direct | 0.564 | 0.010 | 0.281 | 0.754 | 0.589 |
+| 3.25B | Logic, open | 0.802 | 0.017 | 0.432 | 0.962 | 0.965 |
+| 3.25B | Logic, direct | 0.928 | 0.083 | 0.680 | 0.952 | 0.988 |
+| 3.25B | Evidence, open | 0.436 | 0.007 | 0.172 | 0.828 | 0.660 |
+| 3.25B | Evidence, direct | 0.606 | 0.012 | 0.310 | 0.664 | 0.632 |
+
+The ratio fell below half its original value in every condition at layer 8. The next layer used the ordinary computation again and the ratio rose sharply. By the final state no condition retained a twofold reduction. The sharp return of the effect when the arithmetic changed argues against treating the observed growth as a measure of intrinsic reasoning.
+
+We also checked individual prompts under both endings. At layer 8, all 96 logic and all 144 evidence prompts at each width retained at least a twofold reduction under both endings. At layer 9 only one logic prompt per width still met that standard, compared with 126 evidence prompts at 2.98B and 117 at 3.25B. By layer 14 no prompt met it. This paired analysis was exploratory.
+
+At 2.98B Joint and the fitted edit each got 13 of 96 immediate logic choices and 96 of 144 immediate evidence actions right under both representations. With Joint alone, five evidence choices changed, including two gains and two losses. At 3.25B Joint stayed at 21 and 114. The fitted file stayed at 22 on logic and fell from 116 to 115 on evidence. We reused the 480 histories from the [original trace](#how-quickly-does-a-small-change-spread) and selected the region after seeing the 2.98B trace.
+
+The expanded 2.98B diagnostic took 3,519,975,680 bytes with its adapter versus 1,397,871,872 for the original. The 480-history run with ten repeats took 225.63 seconds versus 169.93 seconds. At 3.25B, storage grew from 1,524,092,160 to 3,839,114,496 bytes and time from 177.16 to 242.61 seconds. All times include instrumentation. This comparison changes storage and multiplication together. A [separate CUDA experiment](ACTIVATIONS.md#can-we-test-the-multiplication-path-without-increasing-model-size) keeps the original files. See the [full measurement tables](reports/cognition.md) for the full edit's displacement and its error relative to the target.
 
 ### How much does the final adapter contribute?
 
