@@ -30,6 +30,16 @@ class LiveMemory(unittest.TestCase):
             pair.effects(tokens, [yes, no, yes, no, yes, yes]), ({0}, {2}, {0, 1})
         )
 
+    def test_distinct_orders(self):
+        yes, no = pair.cases.n.YES, pair.cases.n.NO
+        first = [yes, 2, 1, no, 1, 4] * 7
+        second = [no, -2, 0, no, 2, 4] * 7
+        data = pair.orientations([first + second + [1e-8]], 1)
+        self.assertEqual(data[0]["both"], [(yes, 1), (no, -3)])
+        self.assertEqual(data[1]["both"], [(no, -2), (no, -2)])
+        with self.assertRaises(ValueError):
+            pair.orientations([first + [1e-8]], 1)
+
     def test_pass(self):
         pairs = set(range(1, 192, 16))
         scores = {k: (set(), {0}, set()) for k in pair.RULES}

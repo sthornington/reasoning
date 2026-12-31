@@ -54745,6 +54745,40 @@ Switch counts correct orderings on 64 pairs where the goal changed certainty. Bo
 | peak-23 | reversed | 28 | 1 | 0.7719 | 0.6014 | 4 | 5 | — |
 | peak-23 | exhibits | 32 | 2 | 0.0671 | 0.0757 | 12 | 12 | — |
 
+**Which part of the answer needs a new fit on the smaller network?** [Refit matched factors at 2.20B](ACTIVATIONS.md#should-the-smaller-model-relearn-the-verdict-the-citation-or-both). Standard inherits all factors. Full refits the output directions on the smaller model’s own histories. Verdict and Rest replace only the indicated directions. Shuffle changes the teacher verdict targets. Separate targets submission and sign independently. All students answer directly. Count 384 replies, 96 conflict pairs and 12 stations. Verdict failed to beat Rest on valid submissions. The validity interaction was 0 replies (Full minus Verdict minus Rest plus Standard). Full failed the decision test. Full lost parent successes. Standard replayed exactly.
+
+| File | Valid | Correct | Cited | Solved | Conflict | Stations | Missed parent | Missed 24 | Missed 768 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| peak-23-joint | 383 | 192 | 256 | 112 | 0 | 0 | 0 | 264 | 272 |
+| standard | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+| full | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+| verdict | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+| rest | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+| shuffle | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+| separate | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+| replay | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+
+Time and token totals cover all 768 prompts per order. Buffers sum model, adapter, cache and compute allocations in MiB.
+
+| File | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---:|---:|---:|---:|---:|
+| peak-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.40 |
+| peak-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.29 |
+| standard | first | 2202796032 | 1075137920 | 3157.84 | 3635 | 20.48 |
+| standard | reverse | 2202796032 | 1075137920 | 3157.84 | 3635 | 20.60 |
+| full | first | 2202796032 | 1075137920 | 3157.84 | 2466 | 19.47 |
+| full | reverse | 2202796032 | 1075137920 | 3157.84 | 2466 | 19.37 |
+| verdict | first | 2202796032 | 1075137920 | 3157.84 | 3461 | 20.29 |
+| verdict | reverse | 2202796032 | 1075137920 | 3157.84 | 3461 | 20.35 |
+| rest | first | 2202796032 | 1075137920 | 3157.84 | 2589 | 19.54 |
+| rest | reverse | 2202796032 | 1075137920 | 3157.84 | 2589 | 19.40 |
+| shuffle | first | 2202796032 | 1075137920 | 3157.84 | 2557 | 19.64 |
+| shuffle | reverse | 2202796032 | 1075137920 | 3157.84 | 2557 | 19.41 |
+| separate | first | 2202796032 | 1075137920 | 3157.84 | 2587 | 19.71 |
+| separate | reverse | 2202796032 | 1075137920 | 3157.84 | 2587 | 19.42 |
+| replay | first | 2202796032 | 1075137920 | 3157.84 | 3635 | 20.68 |
+| replay | reverse | 2202796032 | 1075137920 | 3157.84 | 3635 | 20.52 |
+
 ### Can a short intervention sweep predict the best unmeasured pair?
 
 The [short sweep](ACTIVATIONS.md#how-much-of-a-pair-search-could-we-skip) simulates predicting one unmeasured intervention using combinations with two reference layers. Use fitting names only. Higher is better in both columns of scores because the loss is negated. The first search is exploratory. The rule for the 60 exchanges was specified before testing those exchanges.

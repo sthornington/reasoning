@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**Refitting the output adapter on the 2.20B student's own activations failed to rescue it.** [The full refit started 40 replies with a verdict. Shuffling the verdict targets produced 52 such openings](#did-the-student-need-to-relearn-the-output-adapter). Neither completed a single valid answer on this panel.
+
 **The game test found a possible link to search on one student.** [Guided ranked complete evidence above either partial record for nine of twelve exhibits](#can-a-game-teach-when-to-stop-searching). Peak did so for one. Both fell short on new games.
 
 **All five cuts to 2.20B broke the answer format.** [Each scored zero valid submissions in 384 attempts](#did-the-smaller-files-still-answer). Storage fell 14.7% and runtime buffers fell 5.3%. We reject all five cuts for deployment.
@@ -13101,6 +13103,21 @@ The first pass of Peak Joint took 25.40 seconds for 7,676 generated tokens. The 
 
 This rules out the tested selection procedure as a sufficient repair. Earlier layers were also narrower in all five files. We [hold the Standard base fixed and refit the verdict factors and the remaining response factors independently](ACTIVATIONS.md#should-the-smaller-model-relearn-the-verdict-the-citation-or-both) to test the effect of inheriting the larger file’s adapter.
 
+### Did the student need to relearn the output adapter?
+
+We tested whether copying a sliced adapter from the 2.63B file explained the failure. We kept the Standard 2.20B base fixed and [repeated the same fitting procedure](ACTIVATIONS.md#should-the-smaller-model-relearn-the-verdict-the-citation-or-both) using its own activations. The training material was 160 earlier decisions from the 120B teacher. The new fit used no station answers. Recombining the two complementary edits reproduced every factor of the full refit exactly. All files occupied 1,075,137,920 bytes each.
+
+| Verdict factors | Remaining factors | Started with YES /384 | Started with NO /384 | Valid answers /384 |
+|---|---|---:|---:|---:|
+| Inherited | Inherited | 0 | 0 | 0 |
+| Refit | Inherited | 0 | 34 | 0 |
+| Inherited | Refit | 0 | 0 | 0 |
+| Refit | Refit | 0 | 40 | 0 |
+| Shuffled verdicts | Refit | 45 | 7 | 0 |
+| Separate readiness and sign | Refit | 0 | 0 | 0 |
+
+The first two counts check only the opening word. Valid requires a verdict followed by a three-digit card number and a numerical reading. No variant reached that standard. Every one missed all 112 of Peak Joint's correct replies and all 384 of the longer-budget teacher's successes. Training the opening separately changed how often the student began with a verdict. The shuffled control exposes how little that statistic alone tells us about a learned comparison. Reloading the inherited adapter reproduced every original response in both evaluation orders.
+
 ### Can a game teach when to stop searching?
 
 In the game a probe tells us which two rows of a table remain possible. Sometimes those rows agree on the property we need. Sometimes we need more information. The 120B teacher's 24 four-part replies classified all 48 certain and 48 ambiguous outcomes correctly. An exact solver supplied an independent check.
@@ -13125,6 +13142,8 @@ These are scores from a separate readout. We have no evidence that teaching this
 On the same 96 pairs of conflicting reports, Wide Joint at 3.25B got both replies right 83 times. Peak Joint at 2.63B did so zero times. We will [test a transfer from Wide Joint to the smaller 2.20B file](ACTIVATIONS.md#can-the-change-in-attention-memory-survive-a-cut-across-the-network).
 
 Changing one digit on the station card changes which report to use. We can measure how this changes the information each position offers to later tokens through its attention keys and values. We keep the smaller model's average response to the two cards, then replace the difference between them with the difference measured in Wide Joint. Both prompts are required for this intervention. We first test whether that restores the opening verdict. An independently useful model would still need to answer one question on its own.
+
+During the pilot, exchanging the two questions' batch positions shifted the unmodified model's scores. With separate caches, the largest shift among the YES and NO scores on the first pair was 0.205 logits. Neither opening token changed. We therefore repeat each intervention with both position assignments. Each order has its own baseline. We require exact scores on self-replay and rollback within each order. Changing only the other question's month must leave the first question's original scores unchanged.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

@@ -31,10 +31,16 @@ static bool hook(ggml_tensor *t,bool ask,void *raw){
     int layer=-1;
     int k=std::sscanf(t->name,"Kcur-%d",&layer)==1 ? 0 :
         std::sscanf(t->name,"Vcur-%d",&layer)==1 ? 1 : -1;
-    if(ask) return k>=0 && t->ne[0]==D;
-    check(k>=0 && layer>=0 && layer<L && t->op==GGML_OP_MUL_MAT &&
+    // The runtime also visits aliases named e.g. "Kcur-0 (view)".
+    if(ask) return k>=0 && t->ne[0]==D && t->op==GGML_OP_MUL_MAT;
+    if(!(k>=0 && layer>=0 && layer<L && t->op==GGML_OP_MUL_MAT &&
           t->ne[0]==D && t->ne[1]==2*s.n && ggml_nelements(t)==2*s.n*D &&
-          ggml_is_contiguous(t) && t->type==GGML_TYPE_F32,"Wrong key or value projection");
+          ggml_is_contiguous(t) && t->type==GGML_TYPE_F32)){
+        throw std::runtime_error(std::string("Wrong projection ")+t->name+" "+ggml_op_name(t->op)+
+             " "+ggml_type_name(t->type)+" "+std::to_string(t->ne[0])+" x "+std::to_string(t->ne[1])+
+             " x "+std::to_string(t->ne[2])+" x "+std::to_string(t->ne[3])+
+             " contiguous "+std::to_string(ggml_is_contiguous(t))+" expected tokens "+std::to_string(2*s.n));
+    }
     int id=2*layer+k;
     check(!s.seen[id],"Repeated pre-rotation node");
     s.seen[id]=true;
@@ -94,7 +100,8 @@ struct Model {
         cp.n_ctx=1024;
         cp.n_batch=cp.n_ubatch=512;
         cp.n_seq_max=2;
-        cp.kv_unified=true;
+        // Separate KV streams keep both sequences at the same cache offset.
+        cp.kv_unified=false;
         cp.n_threads=cp.n_threads_batch=4;
         cp.cb_eval=hook;
         cp.cb_eval_user_data=&s;
@@ -151,6 +158,7 @@ int main(int argc,char **argv) try {
         Model wide(argv[1],argv[2],donor), small(argv[3],argv[4],receiver);
         std::cout<<std::setprecision(10);
         for(int i=0;i<n;i++){
+            small.s.error=0; // Report the bound for this pair across both batch orders.
             int size,pos;
             check(bool(std::cin>>size>>pos) && size>8 && size<=256,"Length");
             Pair p,q;
@@ -158,28 +166,33 @@ int main(int argc,char **argv) try {
                 seq.resize(size);
                 for(auto &tok:seq) check(bool(std::cin>>tok),"Short sequence");
             }
-            Bank w,b,wrong;
-            auto truth=wide.run(p,pos,&w);
-            wide.run(q,pos,&wrong);
-            auto base=small.run(p,pos,&b);
-            // Prior to the first width cut the aligned projections must agree.
-            check(w[0]==b[0] && w[1]==b[1],"First layer projections do not agree");
-            wrong[0]=b[0]; wrong[1]=b[1]; // Layer zero is never modified.
-            check(base==small.run(p,pos,nullptr,&b,3),"Self patch changed scores");
-            show(truth); show(base);
-            for(int mode:{1,2,3}) show(small.run(p,pos,nullptr,&w,mode));
-            show(small.run(p,pos,nullptr,&w,3,-1));
-            show(small.run(p,pos,nullptr,&wrong,3));
-            auto recovered=small.run(p,pos);
-            auto foil=p;
-            int &token=foil[1][pos];
-            check(token>=1048 && token<1058,"Missing month digit");
-            do { token=1048+(token-1048+1)%10; } while(token==foil[0][pos]);
-            check(base[0]==small.run(foil,pos)[0],"Second sequence leaked into first");
-            check(base==recovered,"Failed recovery");
-            std::swap(p[0],p[1]);
-            auto reversed=small.run(p,pos);
-            check(base[0]==reversed[1] && base[1]==reversed[0],"Order changed outputs");
+            for(int swapped=0;swapped<2;swapped++){
+                Bank w,b,wrong;
+                auto truth=wide.run(p,pos,&w);
+                wide.run(q,pos,&wrong);
+                auto base=small.run(p,pos,&b);
+                auto write_scores=[&](Scores x){
+                    if(swapped) std::swap(x[0],x[1]);
+                    show(x);
+                };
+                // Prior to the first width cut the aligned projections must agree.
+                check(w[0]==b[0] && w[1]==b[1],"First layer projections do not agree");
+                wrong[0]=b[0]; wrong[1]=b[1]; // Layer zero is never modified.
+                check(base==small.run(p,pos,nullptr,&b,3),"Self patch changed scores");
+                write_scores(truth); write_scores(base);
+                for(int mode:{1,2,3}) write_scores(small.run(p,pos,nullptr,&w,mode));
+                write_scores(small.run(p,pos,nullptr,&w,3,-1));
+                write_scores(small.run(p,pos,nullptr,&wrong,3));
+                auto recovered=small.run(p,pos);
+                auto foil=p;
+                int &token=foil[1][pos];
+                check(token>=1048 && token<1058,"Missing month digit");
+                do { token=1048+(token-1048+1)%10; } while(token==foil[0][pos]);
+                check(base[0]==small.run(foil,pos)[0],"Second sequence leaked into first");
+                check(base==recovered,"Failed recovery");
+                std::swap(p[0],p[1]);
+                std::swap(q[0],q[1]);
+            }
             std::cout<<small.s.error<<std::endl;
         }
         std::string remaining;

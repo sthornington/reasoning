@@ -103,13 +103,19 @@ def parse(rows, n):
     return data
 
 
+def orientations(rows, n):
+    if len(rows) != n or any(len(row) != 85 for row in rows):
+        raise ValueError("Missing second sequence order")
+    return [parse([v[i : i + 42] + [v[-1]] for v in rows], n) for i in (0, 42)]
+
+
 def checked(label, path=None):
     record = c.load(path or marker(label), setup(label)[0])
     if label == "first":
         sample = c.load(marker("smoke"), setup("smoke")[0])
         if sample != [record[0], record[2]]:
             raise ValueError("Smoke pairs did not reproduce")
-    return parse(record, len(selected(label)))
+    return orientations(record, len(selected(label)))
 
 
 def run(label):
@@ -146,7 +152,7 @@ def run(label):
             )
     if logfile.read_text(errors="replace").count("offloaded 27/27 layers to GPU") != 2:
         raise ValueError("Expected two GPU deployments")
-    parse(rows, len(pairs))
+    orientations(rows, len(pairs))
     c.save(marker(label), cfg, rows, lambda path: checked(label, path))
     print(
         "Verified sequence isolation, self replay, order and rollback",
@@ -211,18 +217,36 @@ def report():
         targets = [gold[j] for i in selected(label) for j in (i, i + 1)]
         if sum(x != y for x, y in zip(targets[::2], targets[1::2], strict=True)) != 96:
             raise ValueError("Unbalanced changes")
-        scores = {k: effects(v, targets) for k, v in vals.items()}
+        paired = [{k: effects(v, targets) for k, v in batch.items()} for batch in vals]
+
+        def common(k, i, paired=paired):
+            return paired[0][k][i] & paired[1][k][i]
+
+        robust = {k: tuple(common(k, i) for i in range(3)) for k in RULES}
+        qualify = all(passed(v) for v in [*paired, robust])
         for k in RULES:
-            status = ("yes" if passed(scores) else "no") if k == "both" else "—"
-            rows.append(row(label, k, *compare(scores, k), status))
+            status = ("yes" if qualify else "no") if k == "both" else "—"
+            inconsistent = sum(
+                x[0] != y[0] for x, y in zip(vals[0][k], vals[1][k], strict=True)
+            )
+            rows.append(
+                row(
+                    label,
+                    k,
+                    *compare(robust, k),
+                    *(len(z[k][0]) for z in paired),
+                    inconsistent,
+                    status,
+                )
+            )
     if not rows:
         return []
     return [
         START
-        + " [Replace paired differences only](ACTIVATIONS.md#can-the-change-in-attention-memory-survive-a-cut-across-the-network). Compare the 3.25B Wide Joint donor and 2.20B Standard. Order measures the direction of movement of the YES versus NO margin over 96 conflict pairs. Conflict and Equal require both actual opening tokens to be correct. Each has 96 pairs. Gains and losses compare to Standard. Up counts stations with a net gain in conflicting pairs. This test needs the donor and both questions together.",
+        + " [Replace paired differences only](ACTIVATIONS.md#can-the-change-in-attention-memory-survive-a-cut-across-the-network). Compare the 3.25B Wide Joint donor and 2.20B Standard. Order measures the direction of movement of the YES versus NO margin over 96 conflict pairs. Conflict and Equal require both actual opening tokens to be correct. Each has 96 pairs. Gains and losses compare to Standard. Up counts stations with a net gain in conflicting pairs. Count successes common to both batch positions. A and B show conflict counts in each separate order. Changed counts opening tokens that differed when the sequences traded positions. Pass requires the original criterion in each order and on their intersection. This test needs the donor and both questions together.",
         "",
-        "| Set | Source | Order | Conflict | Gained | Lost | Up | Equal | Gained | Lost | Pass |",
-        "|---|---|" + "---:|" * 8 + "---|",
+        "| Set | Source | Order | Conflict | Gained | Lost | Up | Equal | Gained | Lost | A | B | Changed | Pass |",
+        "|---|---|" + "---:|" * 11 + "---|",
         *rows,
         "",
     ]
