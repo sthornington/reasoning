@@ -6,6 +6,7 @@ from pathlib import Path
 
 import dense_card_engine as engine
 import dense_finish_site_trial as controller
+import dense_number_actions as numeric
 from binding_portable import checksum
 from skills_probe import digest
 from width_study import read
@@ -14,9 +15,13 @@ u, t = engine.u, engine.t
 h, b, p, s = t.h, t.b, t.p, t.s
 ROOT = u.ROOT / "panel"
 ORDER = (*u.ARMS, t.RESET)
+REOPEN = "numbers-reset"
+NUMERIC = (*numeric.n.METHODS, REOPEN)
 
 
 def marker(arm):
+    if arm in NUMERIC:
+        return numeric.pack.ROOT / "panel" / (arm + ".json")
     if arm not in ORDER:
         raise ValueError("Unknown panel")
     return ROOT / (arm + ".json")
@@ -26,9 +31,20 @@ def original():
     return h.ref.marker(s.WIDE, b.DUAL)
 
 
+def catalog(arm):
+    if arm in numeric.n.METHODS:
+        return numeric, arm
+    return engine, u.D if arm in (t.RESET, REOPEN) else arm
+
+
 def layout(arm, study):
-    name = u.D if arm == t.RESET else arm
-    info = u.verify(name)
+    runner, name = catalog(arm)
+    if arm in NUMERIC:
+        info, files = numeric.pack.verify(name)
+        exports = numeric.pack.FILES
+    else:
+        info, files = u.verify(name), u.paths(name)
+        exports = u.DONE
     cfg, orders, ids, *_ = h.ref.layout(s.WIDE, b.DUAL, study)
     for mode, (plan, _, _) in orders.items():
         plan.update(
@@ -39,23 +55,27 @@ def layout(arm, study):
     cfg.update(
         trial=checksum(Path(__file__)),
         evaluator=checksum(Path(controller.__file__)),
-        exports=read(u.DONE)["digest"],
-        catalog=read(engine.marker(name))["digest"],
+        exports=read(exports)["digest"],
+        catalog=read(runner.marker(name))["digest"],
         reference=read(original())["digest"],
         parameters=info["parameters"],
         bytes=info["bytes"],
     )
     if cfg["plans"] != {mode: values[0] for mode, values in orders.items()}:
         raise ValueError("Inconsistent plans")
-    setup = cfg, orders, ids, *u.paths(name)
+    setup = cfg, orders, ids, *files
     h.ref.verify(setup)
     return setup
 
 
 def score(arm, setup, file):
     hits, data = p.checked(b.DUAL, file, setup)
-    if arm == t.RESET:
+    if arm in (t.RESET, REOPEN):
         t.replay_equal(data, read(original())["data"])
+    if arm in numeric.n.METHODS:
+        owner = numeric.pack.checked()[arm]["owner"]
+        if owner != arm:
+            t.replay_equal(data, read(marker(owner))["data"])
     return setup[0], hits, data
 
 
@@ -68,9 +88,10 @@ def run(arm):
     dst = marker(arm)
     if dst.exists():
         return checked(arm, study)
-    ROOT.mkdir(parents=True, exist_ok=True)
+    dst.parent.mkdir(parents=True, exist_ok=True)
     h.ref.checked(s.WIDE, b.DUAL, study)
-    engine.checked(u.D if arm == t.RESET else arm)
+    runner, name = catalog(arm)
+    runner.checked(name)
     setup = layout(arm, study)
     cfg, orders, ids, model, adapter = setup
     log = dst.with_suffix(".log")
@@ -118,6 +139,21 @@ def jobs():
         if arm == t.RESET:
             needs.extend(marker(other) for other in u.ARMS)
         yield Work("card-panel-" + arm, marker(arm), (*cmd, arm), tuple(needs))
+
+
+def number_jobs():
+    from campaign import Work
+
+    cmd = (*u.m.rank.g.c.d.job().command[:-2], "dense_card_panel.py")
+    for j, arm in enumerate(NUMERIC):
+        runner, name = catalog(arm)
+        needs = (
+            original(),
+            numeric.pack.FILES,
+            runner.marker(name),
+            *(marker(k) for k in (*u.ARMS, *NUMERIC[:j])),
+        )
+        yield Work("numbers-panel-" + arm, marker(arm), (*cmd, arm), needs)
 
 
 if __name__ == "__main__":

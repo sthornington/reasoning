@@ -520,6 +520,8 @@ def sequence_jobs():
                             import dense_map
                             import dense_margin
                             import dense_narrow_trial
+                            import dense_number_actions
+                            import dense_number_pack
                             import dense_offset_cut
                             import dense_offset_map
                             import dense_offset_trial
@@ -996,9 +998,12 @@ def sequence_jobs():
                                     yield fork_widths[11]
                                     yield from dense_card_engine.transfers()
                                     yield from dense_card_numbers.jobs()
+                                    yield from dense_number_pack.jobs()
+                                    yield from dense_number_actions.jobs()
                                     yield from fork_widths[12:]
                                     yield from source_trials[4:]
                                     yield from dense_card_panel.jobs()
+                                    yield from dense_card_panel.number_jobs()
                                     rule_alignments = list(dense_rule_align.jobs())
                                     yield from rule_alignments[:2]
                                     rule_windows = list(dense_rule_window.jobs())

@@ -45781,6 +45781,15 @@ On the separate 224 questions and 24 games the two orders must agree. Pairs with
 | quiet | rule | 0 | 3 | 0 | 3 | 0 | 2 |
 | quiet | unaided | 23 | 80 | 23 | 57 | 3 | 30 |
 | quiet | games | 2 | 24 | 2 | 22 | 0 | 15 |
+| silence | balance | 1 | 16 | 1 | 15 | 0 | 14 |
+| silence | order | 8 | 16 | 8 | 8 | 2 | 7 |
+| silence | grid | 14 | 16 | 14 | 2 | 1 | 2 |
+| silence | evidence | 1 | 16 | 1 | 15 | 0 | 15 |
+| silence | logic | 0 | 15 | 0 | 15 | 0 | 1 |
+| silence | riddle | 0 | 14 | 0 | 14 | 0 | 4 |
+| silence | rule | 1 | 3 | 1 | 2 | 1 | 2 |
+| silence | unaided | 24 | 80 | 24 | 56 | 4 | 30 |
+| silence | games | 0 | 24 | 0 | 24 | 0 | 17 |
 
 | File | Order | Unstable pairs | Unstable games | Buffers MiB | Seconds | Tokens |
 |---|---|---:|---:|---:|---:|---:|
@@ -45790,6 +45799,8 @@ On the separate 224 questions and 24 games the two orders must agree. Pairs with
 | contrast | mixed | 0 | 0 | 3,391.78 | 241.77 | 181364 |
 | quiet | first | 0 | 0 | 3,391.78 | 225.87 | 178806 |
 | quiet | mixed | 0 | 0 | 3,391.78 | 234.64 | 178806 |
+| silence | first | 0 | 0 | 3,391.78 | 226.91 | 147313 |
+| silence | mixed | 0 | 0 | 3,391.78 | 243.81 | 147313 |
 
 ### Can moving width between two layers recover tool decisions?
 
@@ -46397,6 +46408,21 @@ The midpoint measures the preference for FACT averaged over matching and wrong n
 The [numerical test](ACTIVATIONS.md#which-restored-layers-make-the-verdict-respond-to-a-changed-number) supplies the full evidence history. Each set of four changes one number and reverses the requested relation. Correct verdicts are balanced. The signed log odds average the YES preference on true statements and its negative on false statements. A constant preference for one answer cancels. Only first tokens are evaluated here.
 
 The 192 numerical histories are verified. The 66 layer pairs await testing.
+
+### Does a stronger numerical comparison survive export and autonomous lookup?
+
+The [physical comparison](ACTIVATIONS.md#does-a-rule-learned-from-numerical-comparisons-preserve-autonomous-judgment) freezes the selected layers before autonomous generation. The diagnostic below uses familiar development panels.
+
+This exploratory split keeps pairs with both exact call sequences and both correct citations. Above and below compare tenths with the same integer. Whole means that the integer parts differ. The denominator is specific to each model. Months and names repeat across conditions. Every tie here is at 7.2. These fractions cannot isolate an effect of equality by themselves.
+
+| Physical file | Above | Below | Whole | Tie | YES twice on ties |
+|---|---:|---:|---:|---:|---:|
+| dual | 18/23 | 13/22 | 10/13 | 11/13 | 2 |
+| contrast | 3/7 | 3/5 | 2/3 | 0/2 | 2 |
+| union | 4/16 | 4/12 | 3/7 | 0/6 | 6 |
+| restore | 3/10 | 2/12 | 2/5 | 0/2 | 2 |
+| damage | 2/11 | 3/12 | 2/2 | 0/5 | 5 |
+| low | 4/15 | 4/14 | 3/5 | 0/5 | 5 |
 
 ### Does the rotated direction transfer to five clues?
 

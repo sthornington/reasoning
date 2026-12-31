@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**Protecting the layers that changed the most next-token decisions when silenced still lost all 17 games won by the wider student.** That file kept 24 of the teacher's 80 unaided pairs and only one of 16 pairs with evidence supplied. [Three equal-size files](#which-skills-survived-the-contrast-cut) each preserved 14 grid pairs, yet differed sharply on ordering and games.
+
 **The clearest remaining failure is a wrong verdict even with the right evidence.** On 39 [matched pairs](#what-if-both-files-found-and-cited-the-same-evidence), both the compact Union and wide Dual made the right calls and cited the right records. The longer-budget teacher solved all 39 pairs. Dual solved 26 and Union 11. Union answered YES to both opposite questions in 28 pairs. These results are from two offline development catalogs.
 
 **One shared compact model solved 63 searches out of 192 with all its retained channels active.** Using the same file to [change the active channels after the first lookup](#did-switching-channels-help-the-shared-model) solved 49 in the predicted order and 16 in reverse. Each original compact file on its own solved 31 on this runner. The shared file costs 20.3 MB more than either one. It still missed 127 of the 188 searches the longer-budget teacher solved.
@@ -11319,6 +11321,17 @@ Both request orders gave identical paths. On the first order, buffers fell from 
 
 **The same-size Quiet control kept 23 of the teacher's 80 unaided pairs.** Keeping the least responsive layers wide preserved eight ordering pairs versus two for Contrast, and one balance pair versus four. Both kept 14 grid pairs. Quiet preserved no teacher successes on logic, riddles or rule induction and won two games. It used 3,391.78 MiB and generated 178,806 tokens in 225.87 seconds in the first order. Its paths repeated in the other order. Contrast's advantage on complete searches did not extend to a higher total on unaided reasoning.
 
+**The same-size Silence file lost all 17 games won by wide Dual and gained none.** It kept the six layers whose temporary removal most often changed the next choice. Of the teacher's 80 unaided successes it kept 24, gaining four and losing 30 relative to Dual. Of those 24, 14 were grid transformations, eight ordering, one balance and one rule induction. It preserved no logic or riddle successes. It kept one of 16 supplied-evidence pairs. The first order took 226.91 seconds to generate 147,313 tokens with 3,391.78 MiB of buffers. The second order repeated every path.
+
+| File | Unaided kept /80 | Grid kept /16 | Evidence kept /16 | Games kept /24 |
+|---|---:|---:|---:|---:|
+| Wider Dual | 50 | 15 | 16 | 17 |
+| Contrast | 21 | 14 | 5 | 5 |
+| Quiet | 23 | 14 | 3 | 2 |
+| Silence | 24 | 14 | 1 | 0 |
+
+Grid pairs count toward unaided reasoning. Ranking these three cuts by the unaided total gives exactly the reverse order from ranking by games. These are three placements on one development panel. They do not establish a general tradeoff.
+
 ### Can changing which layers stay wide repair a search?
 
 We [tested 20 exchanges](ACTIVATIONS.md#can-moving-a-single-wide-layer-restore-the-decision-to-look-up-a-missing-card) at exactly the same 1,320,449,408 bytes per deployment. Each exchange narrows one layer and restores full width to another in the same group. We fit on 12 artificial exhibit names, froze the choices and checked them on 12 new names. Catalogs, templates and observations are familiar. A one-token difference in the card changes which action the model should take.
@@ -11526,6 +11539,12 @@ We then required the calls and citations to be right on **both** versions, and t
 Across all 96 pairs the forward switch solved 12 and the static union 11. More successful individual searches did not imply better performance on opposite questions. Wide Dual itself solved 52 pairs. The 768-token teacher solved 93 and the 24-token teacher solved 14. These gaps leave no evidence of broad conservation.
 
 The [numerical test](ACTIVATIONS.md#which-restored-layers-make-the-verdict-respond-to-a-changed-number) supplies an identical two-call history for each question, varies either the measurement or the threshold and reverses the requested relation. We will [compare all 66 eligible layer pairs](reports/cognition.md#which-layer-pairs-restore-sensitivity-to-numerical-comparisons) on new examples. A constant preference for YES cancels from the signed comparison score. A separate measure checks the weakest answer among each set of four.
+
+### What happens when the measurement equals the threshold?
+
+All six ties where Union made the required calls and cited the correct evidence on both versions received YES twice. The right answers are YES to “at least” and NO to “less than”. Wide Dual answered 11 of its 13 eligible tie pairs correctly. Every compressed file in this [exploratory breakdown](reports/cognition.md#does-a-stronger-numerical-comparison-survive-export-and-autonomous-lookup) repeated YES on every eligible tie. Eligibility varies across files. All ties use the same threshold, and several questions reuse each exhibit.
+
+The [matched comparison](ACTIVATIONS.md#can-an-exported-student-handle-equality-and-ignore-an-unrelated-record) gives all files the correct evidence and changes the relevant measurement independently of a second record. The new cases include ties, tenths and whole-unit changes. We will test complete decisions on all four combinations of question direction and distractor value.
 
 ### Can the two students follow a change of rule?
 
