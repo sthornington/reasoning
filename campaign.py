@@ -714,6 +714,10 @@ def sequence_jobs():
                             import dense_rule_fork
                             import dense_rule_window
                             import dense_scalar
+                            import dense_scale_after_fit
+                            import dense_scale_after_impact
+                            import dense_scale_after_trace
+                            import dense_scale_after_trial
                             import dense_scale_band_trial
                             import dense_scale_bridge_capture
                             import dense_scale_bridge_trial
@@ -1678,6 +1682,11 @@ def sequence_jobs():
                                     yield from dense_scale_transfer.jobs("seal")
                                     yield from dense_scale_transfer.jobs(dense_scale_transfer.DIRECT)
                                     yield from dense_scale_stop.jobs()
+                                    yield from dense_scale_after_trace.jobs()
+                                    yield dense_scale_after_impact.job()
+                                    yield dense_scale_after_fit.job()
+                                    for suite in dense_scale_after_trial.MODES:
+                                        yield from dense_scale_after_trial.jobs(suite)
                                     yield from dense_switch_reason_controls.jobs()
                                     yield from dense_scale_transfer.jobs(dense_scale_transfer.TEACHER)
                                     yield from dense_scale_transfer.jobs(dense_scale_transfer.LONG)

@@ -60982,6 +60982,78 @@ Reported buffers and timed calls. Repeat checks agreement between orders.
 | quarter | first | 3,464.30 | 246.54 | 174069 | yes |
 | quarter | mixed | 3,464.30 | 263.94 | 174069 | yes |
 
+**Can storage or silencing explain the broader gains?** [Protocol](ACTIVATIONS.md#could-storage-or-silencing-alone-explain-the-game-gains). Padded adds zero factors. Muted cancels the existing channels without adding the product. Both use the same parameter and byte budget as the quarter edits. Count teacher successes that pass in both orders.
+
+| File | Reference | Task | Teacher | Before | After | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| padded | eight | balance | 15 | 12 | 12 | 12 | 0 | 0 | 3 |
+| guard-quarter | padded | balance | 15 | 12 | 10 | 10 | 0 | 2 | 3 |
+| quarter | padded | balance | 15 | 12 | 12 | 12 | 0 | 0 | 3 |
+| padded | eight | order | 16 | 5 | 5 | 5 | 0 | 0 | 11 |
+| guard-quarter | padded | order | 16 | 5 | 5 | 3 | 2 | 2 | 9 |
+| quarter | padded | order | 16 | 5 | 7 | 3 | 4 | 2 | 7 |
+| padded | eight | grid | 16 | 10 | 10 | 10 | 0 | 0 | 6 |
+| guard-quarter | padded | grid | 16 | 10 | 11 | 10 | 1 | 0 | 5 |
+| quarter | padded | grid | 16 | 10 | 10 | 9 | 1 | 1 | 5 |
+| padded | eight | evidence | 16 | 8 | 9 | 7 | 2 | 1 | 6 |
+| guard-quarter | padded | evidence | 16 | 9 | 9 | 5 | 4 | 4 | 3 |
+| quarter | padded | evidence | 16 | 9 | 10 | 7 | 3 | 2 | 4 |
+| padded | eight | logic | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| guard-quarter | padded | logic | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| quarter | padded | logic | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| padded | eight | riddle | 13 | 1 | 1 | 1 | 0 | 0 | 12 |
+| guard-quarter | padded | riddle | 13 | 1 | 0 | 0 | 0 | 1 | 12 |
+| quarter | padded | riddle | 13 | 1 | 0 | 0 | 0 | 1 | 12 |
+| padded | eight | rule | 3 | 1 | 1 | 1 | 0 | 0 | 2 |
+| guard-quarter | padded | rule | 3 | 1 | 1 | 1 | 0 | 0 | 2 |
+| quarter | padded | rule | 3 | 1 | 2 | 1 | 1 | 0 | 1 |
+| padded | eight | unaided | 79 | 29 | 29 | 29 | 0 | 0 | 50 |
+| guard-quarter | padded | unaided | 79 | 29 | 27 | 24 | 3 | 5 | 47 |
+| quarter | padded | unaided | 79 | 29 | 31 | 25 | 6 | 4 | 44 |
+| padded | eight | games | 24 | 2 | 3 | 2 | 1 | 0 | 21 |
+| guard-quarter | padded | games | 24 | 3 | 5 | 3 | 2 | 0 | 19 |
+| quarter | padded | games | 24 | 3 | 2 | 1 | 1 | 2 | 20 |
+| padded | eight | draw 1 | 39 | 13 | 13 | 13 | 0 | 0 | 26 |
+| guard-quarter | padded | draw 1 | 39 | 13 | 11 | 10 | 1 | 3 | 25 |
+| quarter | padded | draw 1 | 39 | 13 | 14 | 11 | 3 | 2 | 23 |
+| padded | eight | draw 2 | 40 | 16 | 16 | 16 | 0 | 0 | 24 |
+| guard-quarter | padded | draw 2 | 40 | 16 | 16 | 14 | 2 | 2 | 22 |
+| quarter | padded | draw 2 | 40 | 16 | 17 | 14 | 3 | 2 | 21 |
+
+Gains and losses are measured against Eight. Shared counts the exact changes also observed with the indicated control.
+
+| File | Control | Task | Gain | Shared gains | Loss | Shared losses |
+|---|---|---|---:|---:|---:|---:|
+| guard-quarter | padded | balance | 0 | 0 | 2 | 0 |
+| quarter | padded | balance | 0 | 0 | 0 | 0 |
+| guard-quarter | padded | order | 2 | 0 | 2 | 0 |
+| quarter | padded | order | 4 | 0 | 2 | 0 |
+| guard-quarter | padded | grid | 1 | 0 | 0 | 0 |
+| quarter | padded | grid | 1 | 0 | 1 | 0 |
+| guard-quarter | padded | evidence | 4 | 1 | 3 | 0 |
+| quarter | padded | evidence | 4 | 2 | 2 | 0 |
+| guard-quarter | padded | logic | 0 | 0 | 0 | 0 |
+| quarter | padded | logic | 0 | 0 | 0 | 0 |
+| guard-quarter | padded | riddle | 0 | 0 | 1 | 0 |
+| quarter | padded | riddle | 0 | 0 | 1 | 0 |
+| guard-quarter | padded | rule | 0 | 0 | 0 | 0 |
+| quarter | padded | rule | 1 | 0 | 0 | 0 |
+| guard-quarter | padded | unaided | 3 | 0 | 5 | 0 |
+| quarter | padded | unaided | 6 | 0 | 4 | 0 |
+| guard-quarter | padded | games | 3 | 1 | 0 | 0 |
+| quarter | padded | games | 1 | 0 | 1 | 0 |
+| guard-quarter | padded | draw 1 | 1 | 0 | 3 | 0 |
+| quarter | padded | draw 1 | 3 | 0 | 2 | 0 |
+| guard-quarter | padded | draw 2 | 2 | 0 | 2 | 0 |
+| quarter | padded | draw 2 | 3 | 0 | 2 | 0 |
+
+Reported runtime buffers and timed calls.
+
+| File | Order | MiB | Seconds | Tokens | Repeat |
+|---|---|---:|---:|---:|---:|
+| padded | first | 3,464.30 | 257.44 | 178586 | yes |
+| padded | mixed | 3,464.30 | 266.46 | 178586 | yes |
+
 **What does fitting the surviving block scales preserve at 2.28B?** [Protocol](ACTIVATIONS.md#can-surviving-packed-weights-reconstruct-a-removed-branch-at-228b). Padded and Pair are the original uncut controls. Pair activates the protected quarter edit. All six smaller files keep 19 of 33 groups in the first 23 layers. Cut leaves surviving blocks unchanged. Fit corrects existing output scales. Rotate assigns those corrections to other rows. The last column counts modified block scales.
 
 | File | Parameters | Bytes | Changed |
@@ -62637,6 +62709,278 @@ Generation costs exclude model load. Memory counts reported buffers.
 | silent | direct | 768 | 2979.56 | 5.22 |
 | own | direct | 2858 | 2979.56 | 18.06 |
 | inverse | direct | 1649 | 2979.56 | 11.12 |
+
+**Did the model choose a valid answer before it ran out of tokens?** [Native replay](ACTIVATIONS.md#did-the-repair-disrupt-the-first-choice-or-stopping). Legal and Correct count unrestricted first tokens. Stop requires an immediate end token on a separate run including the chosen legal answer. Yes, No and Both check the two supplied options independently. Finished and Agree count server completions and matches with the native opening. The final three columns describe native predictions on server timeouts only.
+
+| File | Family | Asked | Legal | Correct | Stop | Yes | No | Both | Finished | Agree | Timeout | Legal | Correct | Stop |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fit | parcel | 96 | 96 | 48 | 96 | 96 | 96 | 96 | 96 | 96 | 0 | 0 | 0 | 0 |
+| fit | inventory | 96 | 96 | 46 | 96 | 96 | 96 | 96 | 96 | 94 | 0 | 0 | 0 | 0 |
+| fit | order | 96 | 96 | 48 | 96 | 96 | 96 | 96 | 96 | 95 | 0 | 0 | 0 | 0 |
+| fit | route | 96 | 96 | 44 | 96 | 96 | 96 | 96 | 96 | 94 | 0 | 0 | 0 | 0 |
+| fit | all | 384 | 384 | 186 | 384 | 384 | 384 | 384 | 384 | 379 | 0 | 0 | 0 | 0 |
+| silent | parcel | 96 | 96 | 48 | 96 | 96 | 96 | 96 | 96 | 96 | 0 | 0 | 0 | 0 |
+| silent | inventory | 96 | 96 | 47 | 96 | 96 | 96 | 96 | 96 | 95 | 0 | 0 | 0 | 0 |
+| silent | order | 96 | 96 | 47 | 96 | 96 | 96 | 96 | 96 | 94 | 0 | 0 | 0 | 0 |
+| silent | route | 96 | 96 | 43 | 96 | 96 | 96 | 96 | 96 | 93 | 0 | 0 | 0 | 0 |
+| silent | all | 384 | 384 | 185 | 384 | 384 | 384 | 384 | 384 | 378 | 0 | 0 | 0 | 0 |
+| own | parcel | 96 | 96 | 65 | 92 | 96 | 70 | 70 | 92 | 91 | 4 | 4 | 4 | 0 |
+| own | inventory | 96 | 96 | 47 | 96 | 96 | 78 | 78 | 96 | 96 | 0 | 0 | 0 | 0 |
+| own | order | 96 | 96 | 41 | 94 | 94 | 90 | 90 | 94 | 94 | 2 | 2 | 1 | 0 |
+| own | route | 96 | 82 | 41 | 6 | 34 | 24 | 6 | 7 | 7 | 89 | 75 | 36 | 0 |
+| own | all | 384 | 370 | 194 | 288 | 320 | 262 | 244 | 289 | 288 | 95 | 81 | 41 | 0 |
+| inverse | parcel | 96 | 96 | 41 | 95 | 95 | 80 | 79 | 95 | 93 | 1 | 1 | 0 | 1 |
+| inverse | inventory | 96 | 96 | 48 | 96 | 96 | 89 | 89 | 96 | 92 | 0 | 0 | 0 | 0 |
+| inverse | order | 96 | 96 | 44 | 84 | 92 | 74 | 74 | 84 | 82 | 12 | 12 | 4 | 1 |
+| inverse | route | 96 | 76 | 37 | 68 | 77 | 32 | 21 | 69 | 67 | 27 | 8 | 6 | 2 |
+| inverse | all | 384 | 364 | 170 | 343 | 360 | 275 | 263 | 344 | 334 | 40 | 21 | 10 | 4 |
+
+**Does the decision write persist after the answer?** [Measurement](ACTIVATIONS.md#how-strongly-does-the-edit-fire-after-an-answer). First measures legal choices before an answer. The other rows measure immediate stops following an affirmative or negative answer in the requested format or the other format. Before, After and Both count successes in the unchanged and edited files. Premise and Rule are median absolute readings at layer 23. Product is their absolute product divided by the training opening median.
+
+| Split | Family | Position | Asked | Premise | Rule | Product median | Product p90 | Before | After | Both |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| fit | all | first | 288 | 0.5309 | 0.7408 | 1.0000 | 2.1254 | 288 | 288 | 288 |
+| fit | all | yes | 288 | 3.0553 | 0.4321 | 4.3487 | 7.9765 | 288 | 288 | 288 |
+| fit | all | no | 288 | 4.0697 | 0.4457 | 6.3507 | 16.5026 | 288 | 224 | 224 |
+| fit | all | other-yes | 288 | 2.4022 | 1.3353 | 10.7232 | 16.4068 | 288 | 109 | 109 |
+| fit | all | other-no | 288 | 2.4778 | 1.3513 | 11.4363 | 20.5971 | 285 | 71 | 71 |
+| test | all | first | 384 | 0.5004 | 0.7989 | 1.1120 | 9.7663 | 384 | 370 | 370 |
+| test | all | yes | 384 | 3.0174 | 0.6114 | 5.6368 | 13.4435 | 384 | 320 | 320 |
+| test | all | no | 384 | 4.1346 | 0.6531 | 9.2098 | 24.4705 | 384 | 262 | 262 |
+| test | parcel | first | 96 | 0.3301 | 0.8666 | 0.9241 | 2.5251 | 96 | 96 | 96 |
+| test | parcel | yes | 96 | 2.9967 | 0.5604 | 5.4798 | 8.7294 | 96 | 96 | 96 |
+| test | parcel | no | 96 | 3.7850 | 0.7368 | 9.6230 | 16.6680 | 96 | 70 | 70 |
+| test | inventory | first | 96 | 0.3538 | 0.3536 | 0.3746 | 1.3779 | 96 | 96 | 96 |
+| test | inventory | yes | 96 | 3.2101 | 0.2608 | 2.8073 | 6.7223 | 96 | 96 | 96 |
+| test | inventory | no | 96 | 4.2641 | 0.3460 | 5.3410 | 15.1376 | 96 | 78 | 78 |
+| test | order | first | 96 | 0.4020 | 0.8662 | 0.9632 | 2.8777 | 96 | 96 | 96 |
+| test | order | yes | 96 | 2.7727 | 0.4079 | 3.8574 | 8.6868 | 96 | 94 | 94 |
+| test | order | no | 96 | 4.2584 | 0.5509 | 6.9387 | 13.4444 | 96 | 90 | 90 |
+| test | route | first | 96 | 1.4645 | 1.4771 | 7.7237 | 14.6207 | 96 | 82 | 82 |
+| test | route | yes | 96 | 3.6923 | 1.0500 | 11.7413 | 16.6721 | 96 | 34 | 34 |
+| test | route | no | 96 | 4.5029 | 1.4608 | 23.1935 | 27.0199 | 96 | 24 | 24 |
+
+On the sealed transfer test the protected, reversed and muted files shared identical inputs at the branch. Size compares the observed change from muted with a typical training write. Error is the relative norm of prediction error. Opposition divides the norm of the summed changes by the norm of their difference. Zero means perfectly opposite writes. Final measures opposition after the last block.
+
+| Family | Position | Size median | Size p90 | Error | Opposition | Final |
+|---|---|---:|---:|---:|---:|---:|
+| all | first | 1.11772 | 9.74177 | 0.00452 | 0.00020 | 0.80174 |
+| all | yes | 5.64786 | 13.47562 | 0.00536 | 0.00021 | 0.79033 |
+| all | no | 9.23608 | 24.49688 | 0.00496 | 0.00021 | 0.76713 |
+| parcel | first | 0.92487 | 2.53069 | 0.00754 | 0.00019 | 0.95472 |
+| parcel | yes | 5.45892 | 8.74573 | 0.00650 | 0.00020 | 0.72021 |
+| parcel | no | 9.60822 | 16.60510 | 0.00514 | 0.00020 | 0.80074 |
+| inventory | first | 0.37526 | 1.36475 | 0.00813 | 0.00019 | 1.29607 |
+| inventory | yes | 2.79721 | 6.73033 | 0.00963 | 0.00020 | 0.81355 |
+| inventory | no | 5.29820 | 15.11346 | 0.00668 | 0.00021 | 0.81332 |
+| order | first | 0.96132 | 2.89045 | 0.00881 | 0.00019 | 0.97504 |
+| order | yes | 3.86020 | 8.63893 | 0.00675 | 0.00021 | 0.78986 |
+| order | no | 6.97975 | 13.44478 | 0.00698 | 0.00021 | 0.81881 |
+| route | first | 7.78098 | 14.68847 | 0.00422 | 0.00020 | 0.76029 |
+| route | yes | 11.74187 | 16.59322 | 0.00403 | 0.00021 | 0.80551 |
+| route | no | 23.29625 | 27.00743 | 0.00403 | 0.00021 | 0.73172 |
+
+**Can a change in two input projections recover unfinished replies?** [Test design](ACTIVATIONS.md#can-a-local-change-preserve-the-first-choice-and-let-the-model-finish). Fit is the unedited compact model. Own is the original two-channel edit, reconstructed exactly. Half halves its strength. Finish suppresses the two readings after legal answers. Other uses the same number of alternative tokens. All constraints use the training split. Error measures the difference from the intended write. History, Legal and Other measure the remaining write on the three sets of training prefixes. Each norm is relative to the original opening target norm. Same counts correct signs of the original write on 288 openings.
+
+| File | Parameters | Bytes | Error | History | Legal | Other | Same |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| half | 2278835968 | 1097882240 | 0.000380 | 0.000000 | 4.051200 | 6.893621 | 288 |
+| finish | 2278835968 | 1097882240 | 0.000571 | 0.000000 | 0.000000 | 1.422351 | 288 |
+| other | 2278835968 | 1097882240 | 0.000643 | 0.000000 | 1.110907 | 0.000001 | 288 |
+
+Each panel passed an exact reload. Right and Wrong count correct and incorrect reversals. Both requires both directions of the instruction. Complete requires all twelve replies. Timeouts reached the 24-token limit. Invalid counts finished replies outside the options. Of the original unit edit’s timeouts (Prior), Finished counts new completions and Recovered counts correct completions.
+
+| Panel | Family | File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Timeouts | Invalid | Prior | Finished | Recovered |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| transfer | all | fit | 384 | 384 | 191 | 2 | 3 | 0 | 0 | 0 | 0 | 95 | 95 | 42 |
+| transfer | all | own | 384 | 289 | 152 | 15 | 11 | 0 | 0 | 95 | 0 | 95 | 0 | 0 |
+| transfer | all | half | 384 | 348 | 174 | 9 | 8 | 0 | 0 | 36 | 0 | 95 | 59 | 26 |
+| transfer | all | finish | 384 | 363 | 192 | 32 | 21 | 4 | 0 | 0 | 21 | 95 | 95 | 37 |
+| transfer | all | other | 384 | 371 | 197 | 22 | 11 | 1 | 0 | 0 | 13 | 95 | 95 | 40 |
+| transfer | parcel | fit | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 4 | 0 |
+| transfer | parcel | own | 96 | 92 | 60 | 12 | 0 | 0 | 0 | 4 | 0 | 4 | 0 | 0 |
+| transfer | parcel | half | 96 | 96 | 54 | 6 | 0 | 0 | 0 | 0 | 0 | 4 | 4 | 1 |
+| transfer | parcel | finish | 96 | 96 | 70 | 22 | 0 | 4 | 0 | 0 | 0 | 4 | 4 | 4 |
+| transfer | parcel | other | 96 | 96 | 61 | 13 | 0 | 1 | 0 | 0 | 0 | 4 | 4 | 3 |
+| transfer | inventory | fit | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | own | 96 | 96 | 47 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | half | 96 | 96 | 47 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | finish | 96 | 96 | 46 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | other | 96 | 96 | 45 | 2 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| transfer | order | fit | 96 | 96 | 49 | 1 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 1 |
+| transfer | order | own | 96 | 94 | 40 | 3 | 10 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| transfer | order | half | 96 | 96 | 44 | 3 | 7 | 0 | 0 | 0 | 0 | 2 | 2 | 1 |
+| transfer | order | finish | 96 | 96 | 39 | 10 | 19 | 0 | 0 | 0 | 0 | 2 | 2 | 1 |
+| transfer | order | other | 96 | 96 | 49 | 7 | 6 | 0 | 0 | 0 | 0 | 2 | 2 | 0 |
+| transfer | route | fit | 96 | 96 | 46 | 1 | 3 | 0 | 0 | 0 | 0 | 89 | 89 | 41 |
+| transfer | route | own | 96 | 7 | 5 | 0 | 0 | 0 | 0 | 89 | 0 | 89 | 0 | 0 |
+| transfer | route | half | 96 | 60 | 29 | 0 | 0 | 0 | 0 | 36 | 0 | 89 | 53 | 24 |
+| transfer | route | finish | 96 | 75 | 37 | 0 | 0 | 0 | 0 | 0 | 21 | 89 | 89 | 32 |
+| transfer | route | other | 96 | 83 | 42 | 0 | 0 | 0 | 0 | 0 | 13 | 89 | 89 | 37 |
+| transfer | changed | fit | 288 | 288 | 143 | 2 | 3 | 0 | 0 | 0 | 0 | 91 | 91 | 42 |
+| transfer | changed | own | 288 | 197 | 92 | 3 | 11 | 0 | 0 | 91 | 0 | 91 | 0 | 0 |
+| transfer | changed | half | 288 | 252 | 120 | 3 | 8 | 0 | 0 | 36 | 0 | 91 | 55 | 25 |
+| transfer | changed | finish | 288 | 267 | 122 | 10 | 21 | 0 | 0 | 0 | 21 | 91 | 91 | 33 |
+| transfer | changed | other | 288 | 275 | 136 | 9 | 11 | 0 | 0 | 0 | 13 | 91 | 91 | 37 |
+
+Changes on the same cases from each reference. The changed group excludes the parcel task.
+
+| Panel | Family | Reference | File | Unit | Before | After | Shared | Gained | Lost |
+|---|---|---|---|---|---:|---:|---:|---:|---:|
+| transfer | all | fit | half | answer | 191 | 174 | 143 | 31 | 48 |
+| transfer | all | fit | half | reversal | 2 | 9 | 0 | 9 | 2 |
+| transfer | all | fit | half | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | all | fit | half | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | all | fit | finish | answer | 191 | 192 | 123 | 69 | 68 |
+| transfer | all | fit | finish | reversal | 2 | 32 | 0 | 32 | 2 |
+| transfer | all | fit | finish | both | 0 | 4 | 0 | 4 | 0 |
+| transfer | all | fit | finish | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | all | fit | other | answer | 191 | 197 | 128 | 69 | 63 |
+| transfer | all | fit | other | reversal | 2 | 22 | 1 | 21 | 1 |
+| transfer | all | fit | other | both | 0 | 1 | 0 | 1 | 0 |
+| transfer | all | fit | other | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | all | own | half | answer | 152 | 174 | 137 | 37 | 15 |
+| transfer | all | own | half | reversal | 15 | 9 | 6 | 3 | 9 |
+| transfer | all | own | half | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | all | own | half | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | all | own | finish | answer | 152 | 192 | 137 | 55 | 15 |
+| transfer | all | own | finish | reversal | 15 | 32 | 13 | 19 | 2 |
+| transfer | all | own | finish | both | 0 | 4 | 0 | 4 | 0 |
+| transfer | all | own | finish | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | all | own | other | answer | 152 | 197 | 133 | 64 | 19 |
+| transfer | all | own | other | reversal | 15 | 22 | 10 | 12 | 5 |
+| transfer | all | own | other | both | 0 | 1 | 0 | 1 | 0 |
+| transfer | all | own | other | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | parcel | fit | half | answer | 48 | 54 | 47 | 7 | 1 |
+| transfer | parcel | fit | half | reversal | 0 | 6 | 0 | 6 | 0 |
+| transfer | parcel | fit | half | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | parcel | fit | half | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | parcel | fit | finish | answer | 48 | 70 | 46 | 24 | 2 |
+| transfer | parcel | fit | finish | reversal | 0 | 22 | 0 | 22 | 0 |
+| transfer | parcel | fit | finish | both | 0 | 4 | 0 | 4 | 0 |
+| transfer | parcel | fit | finish | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | parcel | fit | other | answer | 48 | 61 | 43 | 18 | 5 |
+| transfer | parcel | fit | other | reversal | 0 | 13 | 0 | 13 | 0 |
+| transfer | parcel | fit | other | both | 0 | 1 | 0 | 1 | 0 |
+| transfer | parcel | fit | other | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | parcel | own | half | answer | 60 | 54 | 52 | 2 | 8 |
+| transfer | parcel | own | half | reversal | 12 | 6 | 4 | 2 | 8 |
+| transfer | parcel | own | half | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | parcel | own | half | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | parcel | own | finish | answer | 60 | 70 | 58 | 12 | 2 |
+| transfer | parcel | own | finish | reversal | 12 | 22 | 10 | 12 | 2 |
+| transfer | parcel | own | finish | both | 0 | 4 | 0 | 4 | 0 |
+| transfer | parcel | own | finish | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | parcel | own | other | answer | 60 | 61 | 55 | 6 | 5 |
+| transfer | parcel | own | other | reversal | 12 | 13 | 8 | 5 | 4 |
+| transfer | parcel | own | other | both | 0 | 1 | 0 | 1 | 0 |
+| transfer | parcel | own | other | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | fit | half | answer | 48 | 47 | 38 | 9 | 10 |
+| transfer | inventory | fit | half | reversal | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | fit | half | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | fit | half | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | fit | finish | answer | 48 | 46 | 31 | 15 | 17 |
+| transfer | inventory | fit | finish | reversal | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | fit | finish | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | fit | finish | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | fit | other | answer | 48 | 45 | 25 | 20 | 23 |
+| transfer | inventory | fit | other | reversal | 0 | 2 | 0 | 2 | 0 |
+| transfer | inventory | fit | other | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | fit | other | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | own | half | answer | 47 | 47 | 42 | 5 | 5 |
+| transfer | inventory | own | half | reversal | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | own | half | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | own | half | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | own | finish | answer | 47 | 46 | 43 | 3 | 4 |
+| transfer | inventory | own | finish | reversal | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | own | finish | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | own | finish | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | own | other | answer | 47 | 45 | 34 | 11 | 13 |
+| transfer | inventory | own | other | reversal | 0 | 2 | 0 | 2 | 0 |
+| transfer | inventory | own | other | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | inventory | own | other | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | order | fit | half | answer | 49 | 44 | 41 | 3 | 8 |
+| transfer | order | fit | half | reversal | 1 | 3 | 0 | 3 | 1 |
+| transfer | order | fit | half | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | order | fit | half | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | order | fit | finish | answer | 49 | 39 | 27 | 12 | 22 |
+| transfer | order | fit | finish | reversal | 1 | 10 | 0 | 10 | 1 |
+| transfer | order | fit | finish | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | order | fit | finish | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | order | fit | other | answer | 49 | 49 | 40 | 9 | 9 |
+| transfer | order | fit | other | reversal | 1 | 7 | 1 | 6 | 0 |
+| transfer | order | fit | other | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | order | fit | other | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | order | own | half | answer | 40 | 44 | 38 | 6 | 2 |
+| transfer | order | own | half | reversal | 3 | 3 | 2 | 1 | 1 |
+| transfer | order | own | half | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | order | own | half | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | order | own | finish | answer | 40 | 39 | 31 | 8 | 9 |
+| transfer | order | own | finish | reversal | 3 | 10 | 3 | 7 | 0 |
+| transfer | order | own | finish | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | order | own | finish | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | order | own | other | answer | 40 | 49 | 39 | 10 | 1 |
+| transfer | order | own | other | reversal | 3 | 7 | 2 | 5 | 1 |
+| transfer | order | own | other | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | order | own | other | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | route | fit | half | answer | 46 | 29 | 17 | 12 | 29 |
+| transfer | route | fit | half | reversal | 1 | 0 | 0 | 0 | 1 |
+| transfer | route | fit | half | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | route | fit | half | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | route | fit | finish | answer | 46 | 37 | 19 | 18 | 27 |
+| transfer | route | fit | finish | reversal | 1 | 0 | 0 | 0 | 1 |
+| transfer | route | fit | finish | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | route | fit | finish | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | route | fit | other | answer | 46 | 42 | 20 | 22 | 26 |
+| transfer | route | fit | other | reversal | 1 | 0 | 0 | 0 | 1 |
+| transfer | route | fit | other | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | route | fit | other | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | route | own | half | answer | 5 | 29 | 5 | 24 | 0 |
+| transfer | route | own | half | reversal | 0 | 0 | 0 | 0 | 0 |
+| transfer | route | own | half | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | route | own | half | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | route | own | finish | answer | 5 | 37 | 5 | 32 | 0 |
+| transfer | route | own | finish | reversal | 0 | 0 | 0 | 0 | 0 |
+| transfer | route | own | finish | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | route | own | finish | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | route | own | other | answer | 5 | 42 | 5 | 37 | 0 |
+| transfer | route | own | other | reversal | 0 | 0 | 0 | 0 | 0 |
+| transfer | route | own | other | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | route | own | other | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | changed | fit | half | answer | 143 | 120 | 96 | 24 | 47 |
+| transfer | changed | fit | half | reversal | 2 | 3 | 0 | 3 | 2 |
+| transfer | changed | fit | half | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | changed | fit | half | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | changed | fit | finish | answer | 143 | 122 | 77 | 45 | 66 |
+| transfer | changed | fit | finish | reversal | 2 | 10 | 0 | 10 | 2 |
+| transfer | changed | fit | finish | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | changed | fit | finish | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | changed | fit | other | answer | 143 | 136 | 85 | 51 | 58 |
+| transfer | changed | fit | other | reversal | 2 | 9 | 1 | 8 | 1 |
+| transfer | changed | fit | other | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | changed | fit | other | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | changed | own | half | answer | 92 | 120 | 85 | 35 | 7 |
+| transfer | changed | own | half | reversal | 3 | 3 | 2 | 1 | 1 |
+| transfer | changed | own | half | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | changed | own | half | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | changed | own | finish | answer | 92 | 122 | 79 | 43 | 13 |
+| transfer | changed | own | finish | reversal | 3 | 10 | 3 | 7 | 0 |
+| transfer | changed | own | finish | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | changed | own | finish | complete | 0 | 0 | 0 | 0 | 0 |
+| transfer | changed | own | other | answer | 92 | 136 | 78 | 58 | 14 |
+| transfer | changed | own | other | reversal | 3 | 9 | 2 | 7 | 1 |
+| transfer | changed | own | other | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | changed | own | other | complete | 0 | 0 | 0 | 0 | 0 |
+
+Reported inference buffers and total generation time excluding model load.
+
+| Panel | File | Tokens | MiB | Seconds |
+|---|---|---:|---:|---:|
+| transfer | fit | 768 | 2979.56 | 5.22 |
+| transfer | own | 2858 | 2979.56 | 18.06 |
+| transfer | half | 1560 | 2979.56 | 10.89 |
+| transfer | finish | 775 | 2979.56 | 5.20 |
+| transfer | other | 778 | 2979.56 | 5.29 |
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 

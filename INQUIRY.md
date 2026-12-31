@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[Two weight edits eliminated all 95 timeouts](#did-suppressing-the-edit-after-answers-work).** The better control still lost 63 answers the 2.28B model had solved. It scored 136 of 288 on the three changed tasks, below the unchanged model’s 143. [The original edit](#how-much-did-two-channels-change-the-result-inside-the-model) was already unusually strong before the first route answer.
+
 **[The gain failed on fresh tasks](#did-the-repair-transfer-to-new-problems).** The edited 2.28B file answered 60 of 96 parcel questions correctly, up from 48. Across three different tasks it fell from 143 to 92 of 288. Most of the loss came from failing to finish route answers.
 
 **[Two refitted channels raised correct reversals at 2.28B from 1 to 35 out of 192](#did-the-new-reader-work-in-the-weights).** Reversing the edit yielded zero. A [reader fitted to the compact model itself](#can-the-compact-model-still-tell-which-premise-changed) could identify 97. The edited file still failed every teacher search.
@@ -1632,6 +1634,18 @@ The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 M
 
 The prediction that protection would cost fewer unaided pairs failed. The unprotected quarter lost 4 of the original 29, compared with five for the protected quarter. Gains and losses compare each edit with the 2.98B reference on the same cases. These familiar panels cannot validate generalization to unseen tasks. The [matched controls](ACTIVATIONS.md#could-storage-or-silencing-alone-explain-the-game-gains) test how many gains came from changing the stored representation or silencing the old channels. We have already seen a change of adapter storage move the game score even when the update was mathematically equivalent.
 
+### How many extra games survived the storage control?
+
+**Two of the three extra wins remained.** We [added inactive adapter slots](ACTIVATIONS.md#could-storage-or-silencing-alone-explain-the-game-gains) to the 2.98B model at the same cost as the edit. This added one game win and gained two evidence successes while losing one even though the extra factors were zero. The protected edit retained all three control wins and added two. We cannot yet attribute those two to the new decision rule. Silencing the original channels is a separate control.
+
+| Teacher successes in both request orders | Original | Inactive slots | Protected edit | Gained vs inactive | Lost vs inactive |
+|---|---:|---:|---:|---:|---:|
+| Unaided reasoning out of 79 | 29 | 29 | 27 | 3 | 5 |
+| Supplied evidence out of 16 | 8 | 9 | 9 | 4 | 4 |
+| Interactive games out of 24 | 2 | 3 | 5 | 2 | 0 |
+
+The equal evidence totals conceal four cases lost and four gained. We therefore compare individual successes at the same physical cost before crediting an improvement.
+
 ### Did the repair transfer to new problems?
 
 **It failed the transfer test.** We froze the two-channel edit and [drew 384 new questions](ACTIVATIONS.md#will-the-recipient-edit-transfer-to-new-problems). We changed the numbers in a familiar parcel comparison and added three other tasks. Each family has eight independent problems with twelve related variations. No fitting used these questions. Each file had the same direct 24-token allowance.
@@ -1646,7 +1660,47 @@ The prediction that protection would cost fewer unaided pairs failed. The unprot
 
 Each model column counts correct answers. The last column also accepts incorrect replies in the requested format. On the three changed tasks the edit gained 18 individual replies and lost 69 versus the unchanged cut. It got three premise reversals right and eleven wrong. It did not solve any of the 72 cases that required both instruction directions under one code. All controls, including the uncut model, also scored zero on this stricter measure. The panel cannot separate them at that level.
 
-The edited model ran out of tokens on 89 of 96 route questions. The unchanged cut gave 96 valid replies. We need to separate the first token from the decision to stop. The 120B result and equal-budget student comparisons for these fresh tasks remain pending. The teacher's perfect result below is on the previous shifted panel.
+The edited model ran out of tokens on 89 of 96 route questions. The unchanged cut gave 96 valid replies. The [first token test](#was-the-route-failure-a-wrong-choice-or-a-failure-to-stop) separates the two errors. The 120B result and equal-budget student comparisons for these fresh tasks remain pending. The teacher's perfect result below is on the previous shifted panel.
+
+### Was the route failure a wrong choice or a failure to stop?
+
+**Both happened.** We [replayed each question](ACTIVATIONS.md#did-the-repair-disrupt-the-first-choice-or-stopping) and looked at the most likely token across the entire vocabulary. We then supplied each possible answer separately and checked whether the next token ended the reply. This is an independent measurement. The replay agreed with 94 of 96 completed answers from the unchanged model and all seven completed answers from the edited model. We cannot see the original first tokens of discarded replies.
+
+| One-way routes out of 96 | Allowed first token | Correct first token | Immediate stop after chosen option | Finished on server | Correct on server |
+|---|---:|---:|---:|---:|---:|
+| Unchanged compact file | 96 | 44 | 96 | 96 | 46 |
+| Muted channels | 96 | 43 | 96 | 96 | 46 |
+| Protected edit | 82 | 41 | 6 | 7 | 5 |
+| Reversed edit | 76 | 37 | 68 | 69 | 30 |
+
+Of the 89 edited replies that hit the server's token limit, the replay chose a correct option on 36, a wrong option on 39 and an invalid opening on 14. None of those 75 valid choices led to an immediate stop. Forcing the model to stop would leave substantial decision errors. We [specified three weight changes](ACTIVATIONS.md#can-a-local-change-preserve-the-first-choice-and-let-the-model-finish) to test whether the failure comes from the strength or timing of the edit. This panel is now diagnostic.
+
+### How much did two channels change the result inside the model?
+
+**The same weights produced a much larger change on routes than on parcel questions.** We [measured the change at layer 23](ACTIVATIONS.md#how-strongly-does-the-edit-fire-after-an-answer) relative to a file with the two channels silenced. The unit below is the typical intended change at the end of a training question. Each cell is the median across 96 questions.
+
+| Family | Before the answer | After a supplied affirmative answer | After a supplied negative answer |
+|---|---:|---:|---:|
+| Parcel | 0.92× | 5.46× | 9.61× |
+| Route | 7.78× | 11.74× | 23.30× |
+
+On route questions the two measured signals predicted the actual change at that layer within 0.5% relative error at all three positions. Flipping the sign produced an almost opposite change locally. The symmetry largely disappeared by the network output. The size of the change is already unusual before the first answer, so fixing termination alone may leave the underlying decision impaired.
+
+### Did suppressing the edit after answers work?
+
+**Two refits eliminated all 95 timeouts. The control recovered more correct route answers than the targeted refit.** Both refits kept the model at 2,278,835,968 parameters and 1,097,882,240 bytes. They changed how two channels at layer 23 read their inputs. The original edit was reconstructed exactly, and reloading the unchanged compact file reproduced all 384 replies.
+
+We [fit the same 288 training openings](ACTIVATIONS.md#can-a-local-change-preserve-the-first-choice-and-let-the-model-finish) and suppressed the edit at 576 positions following possible replies. One version used replies in the requested format, the other used the alternative format. A third version simply halved the original edit. No fit used the route questions. We had already observed the original failure here, so this is a diagnostic retest.
+
+| Compact file | Timeouts | Finished outside format | Correct among 89 route timeouts | Parcel /96 | Three other tasks /288 | Total /384 | Generation seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Unchanged | 0 | 0 | 41 | 48 | 143 | 191 | 5.22 |
+| Original edit | 95 | 0 | 0 | 60 | 92 | 152 | 18.06 |
+| Half strength | 36 | 0 | 24 | 54 | 120 | 174 | 10.89 |
+| Requested format | 0 | 21 | 32 | 70 | 122 | 192 | 5.20 |
+| Alternative format | 0 | 13 | 37 | 61 | 136 | 197 | 5.29 |
+
+The [planned test](ACTIVATIONS.md#can-a-local-change-preserve-the-first-choice-and-let-the-model-finish) required the requested format to beat both controls on the 89 timed-out routes. It failed. The alternative format gained 69 individual answers over the unchanged file and lost 63. On the three changed tasks it gained 51 and lost 58. No edit solved even one of the 72 changed cases requiring correct premise reversals under both instructions. The speed recovery comes from generating fewer tokens. Reported inference buffers stayed at 2,979.56 MiB and times exclude loading.
 
 ### Can the compact model still tell which premise changed?
 

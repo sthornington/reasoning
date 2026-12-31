@@ -155,6 +155,14 @@ elif [[ "${1:-}" == "--reader-sites" ]]; then
     script=dense_scale_reader_sites.py
     ram=4g
     shift
+elif [[ "${1:-}" == "--after-fit" ]]; then
+    script=dense_scale_after_fit.py
+    ram=4g
+    shift
+elif [[ "${1:-}" == "--after-impact" ]]; then
+    script=dense_scale_after_impact.py
+    ram=3g
+    shift
 elif [[ "${1:-}" == "--scale-reader" ]]; then
     script=dense_scale_reader.py
     ram=1400m

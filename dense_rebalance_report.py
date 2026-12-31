@@ -70,6 +70,8 @@ import dense_route_precision_report as route_precision
 import dense_route_repeat_audit as repeat_audit
 import dense_route_runtime_report as route_runtime
 import dense_route_start_report as route_start
+import dense_scale_after_impact as after_impact
+import dense_scale_after_report as after_report
 import dense_scale_band_trial as scale_band
 import dense_scale_bridge_report as scale_bridge
 import dense_scale_curve as scale_curve
@@ -375,5 +377,7 @@ def report():
         *scale_recipient.report(),
         *scale_transfer.report(),
         *scale_stop.report(),
+        *after_impact.report(),
+        *after_report.report(),
         *premise_exchange.report(),
     ]
