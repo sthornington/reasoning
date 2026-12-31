@@ -65371,6 +65371,43 @@ Generation cost excluding load. MiB counts reported inference buffers.
 | direct | matched | 768 | 0 | 2979.97 | 5.16 |
 | direct | swap | 768 | 0 | 2979.97 | 5.11 |
 
+Autonomous searches without supplied commands, followed by the reading control. Right request requires the correct source and key.
+
+| File | Wrong source | Wrong key | Early | Bad format | Right request | Search | Invalid | Timeout | Extra | Answered | Read |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 35 | 0 | 14 | 0 | 139 | 88 | 1 | 0 | 0 | 47 | 41 |
+| fit | 0 | 0 | 75 | 113 | 0 | 0 | 31 | 0 | 0 | 17 | 6 |
+| zero | 0 | 0 | 74 | 114 | 0 | 0 | 31 | 0 | 0 | 17 | 6 |
+| start | 1 | 0 | 24 | 163 | 0 | 0 | 43 | 1 | 0 | 4 | 1 |
+| common | 1 | 0 | 42 | 145 | 0 | 0 | 41 | 1 | 0 | 6 | 2 |
+| matched | 0 | 0 | 42 | 146 | 0 | 0 | 39 | 1 | 0 | 8 | 3 |
+| swap | 1 | 0 | 40 | 147 | 0 | 0 | 39 | 1 | 0 | 8 | 3 |
+
+Changes on the teacher’s successes. Times include both tasks.
+
+| From | File | Task | Teacher | Before | After | Shared | Gained | Lost | Neither | MiB | Seconds |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fit | zero | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.97 | 10.22 |
+| fit | zero | reading | 48 | 6 | 6 | 6 | 0 | 0 | 42 | 2979.97 | 10.22 |
+| fit | start | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.97 | 12.00 |
+| fit | start | reading | 48 | 6 | 1 | 1 | 0 | 5 | 42 | 2979.97 | 12.00 |
+| fit | common | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.97 | 11.34 |
+| fit | common | reading | 48 | 6 | 2 | 2 | 0 | 4 | 42 | 2979.97 | 11.34 |
+| common | matched | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.97 | 11.75 |
+| common | matched | reading | 48 | 2 | 3 | 2 | 1 | 0 | 45 | 2979.97 | 11.75 |
+| fit | matched | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.97 | 11.75 |
+| fit | matched | reading | 48 | 6 | 3 | 3 | 0 | 3 | 42 | 2979.97 | 11.75 |
+| padded | matched | search | 188 | 88 | 0 | 0 | 0 | 88 | 100 | 2979.97 | 11.75 |
+| padded | matched | reading | 48 | 41 | 3 | 2 | 1 | 39 | 6 | 2979.97 | 11.75 |
+| start | matched | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.97 | 11.75 |
+| start | matched | reading | 48 | 1 | 3 | 1 | 2 | 0 | 45 | 2979.97 | 11.75 |
+| swap | matched | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.97 | 11.75 |
+| swap | matched | reading | 48 | 3 | 3 | 3 | 0 | 0 | 45 | 2979.97 | 11.75 |
+| zero | matched | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.97 | 11.75 |
+| zero | matched | reading | 48 | 6 | 3 | 3 | 0 | 3 | 42 | 2979.97 | 11.75 |
+| fit | swap | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.97 | 12.26 |
+| fit | swap | reading | 48 | 6 | 3 | 3 | 0 | 3 | 42 | 2979.97 | 12.26 |
+
 **Do separate readers restore the effect of changing one premise?** [Design](ACTIVATIONS.md#can-separating-common-and-premise-dependent-changes-help-at-fixed-rank). Average retains only the opening and eighteen shared directions. Paired adds nine directions for differences between premises. Negative reverses that correction. Leak measures extra signal on the protected training inputs relative to the average squared difference between widths.
 
 | File | Parameters | Bytes | Leak |
@@ -65586,6 +65623,614 @@ Generation cost excluding load. MiB counts reported inference buffers.
 | direct | paired | 768 | 0 | 2979.97 | 5.22 |
 | direct | negative | 768 | 0 | 2979.97 | 5.21 |
 | direct | matched | 768 | 0 | 2979.97 | 5.16 |
+
+Autonomous searches without supplied commands, followed by the reading control. Right request requires the correct source and key.
+
+| File | Wrong source | Wrong key | Early | Bad format | Right request | Search | Invalid | Timeout | Extra | Answered | Read |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 35 | 0 | 14 | 0 | 139 | 88 | 1 | 0 | 0 | 47 | 41 |
+| fit | 0 | 0 | 75 | 113 | 0 | 0 | 31 | 0 | 0 | 17 | 6 |
+| zero | 0 | 0 | 74 | 114 | 0 | 0 | 31 | 0 | 0 | 17 | 6 |
+| average | 0 | 0 | 56 | 132 | 0 | 0 | 37 | 0 | 0 | 11 | 4 |
+| paired | 0 | 0 | 42 | 145 | 1 | 0 | 39 | 0 | 0 | 9 | 4 |
+| negative | 0 | 0 | 64 | 124 | 0 | 0 | 37 | 0 | 0 | 11 | 5 |
+
+Changes on the teacher’s successes. Times include both tasks.
+
+| From | File | Task | Teacher | Before | After | Shared | Gained | Lost | Neither | MiB | Seconds |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fit | zero | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.97 | 10.25 |
+| fit | zero | reading | 48 | 6 | 6 | 6 | 0 | 0 | 42 | 2979.97 | 10.25 |
+| fit | average | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.97 | 11.33 |
+| fit | average | reading | 48 | 6 | 4 | 4 | 0 | 2 | 42 | 2979.97 | 11.33 |
+| average | paired | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.97 | 11.95 |
+| average | paired | reading | 48 | 4 | 4 | 3 | 1 | 1 | 43 | 2979.97 | 11.95 |
+| fit | paired | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.97 | 11.95 |
+| fit | paired | reading | 48 | 6 | 4 | 4 | 0 | 2 | 42 | 2979.97 | 11.95 |
+| negative | paired | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.97 | 11.95 |
+| negative | paired | reading | 48 | 5 | 4 | 3 | 1 | 2 | 42 | 2979.97 | 11.95 |
+| padded | paired | search | 188 | 88 | 0 | 0 | 0 | 88 | 100 | 2979.97 | 11.95 |
+| padded | paired | reading | 48 | 41 | 4 | 3 | 1 | 38 | 6 | 2979.97 | 11.95 |
+| zero | paired | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.97 | 11.95 |
+| zero | paired | reading | 48 | 6 | 4 | 4 | 0 | 2 | 42 | 2979.97 | 11.95 |
+| fit | negative | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.97 | 10.88 |
+| fit | negative | reading | 48 | 6 | 5 | 4 | 1 | 2 | 41 | 2979.97 | 10.88 |
+
+**How did the later-state fits perform on the earlier comparison families?** Fit is the unchanged compact file. Direct decoding uses 24 tokens. Kept and Pairs count shared teacher successes. Generation times exclude loading.
+
+| Fit | Draw | File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs | Tokens | MiB | Seconds |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| path | initial | fit | 384 | 384 | 195 | 11 | 8 | 2 | 0 | 195 | 11 | 768 | 2979.56 | 4.88 |
+| path | initial | zero | 384 | 384 | 195 | 11 | 8 | 2 | 0 | 195 | 11 | 768 | 2979.97 | 5.06 |
+| path | initial | start | 384 | 384 | 195 | 12 | 9 | 2 | 0 | 195 | 12 | 768 | 2979.97 | 5.04 |
+| path | initial | common | 384 | 384 | 192 | 13 | 13 | 2 | 0 | 192 | 13 | 768 | 2979.97 | 5.06 |
+| path | initial | matched | 384 | 384 | 194 | 14 | 12 | 2 | 0 | 194 | 14 | 768 | 2979.97 | 4.98 |
+| path | initial | swap | 384 | 384 | 192 | 14 | 14 | 2 | 0 | 192 | 14 | 768 | 2979.97 | 5.06 |
+| path | repeat | fit | 384 | 384 | 191 | 1 | 2 | 0 | 0 | 191 | 1 | 768 | 2979.56 | 4.76 |
+| path | repeat | zero | 384 | 384 | 191 | 1 | 2 | 0 | 0 | 191 | 1 | 768 | 2979.97 | 4.96 |
+| path | repeat | start | 384 | 384 | 190 | 0 | 2 | 0 | 0 | 190 | 0 | 768 | 2979.97 | 4.92 |
+| path | repeat | common | 384 | 384 | 190 | 0 | 2 | 0 | 0 | 190 | 0 | 768 | 2979.97 | 4.98 |
+| path | repeat | matched | 384 | 384 | 191 | 1 | 2 | 0 | 0 | 191 | 1 | 768 | 2979.97 | 5.04 |
+| path | repeat | swap | 384 | 384 | 191 | 1 | 2 | 0 | 0 | 191 | 1 | 768 | 2979.97 | 4.93 |
+| split-reader | initial | fit | 384 | 384 | 195 | 11 | 8 | 2 | 0 | 195 | 11 | 768 | 2979.56 | 4.88 |
+| split-reader | initial | zero | 384 | 384 | 195 | 11 | 8 | 2 | 0 | 195 | 11 | 768 | 2979.97 | 5.02 |
+| split-reader | initial | average | 384 | 384 | 194 | 15 | 13 | 2 | 0 | 194 | 15 | 768 | 2979.97 | 5.05 |
+| split-reader | initial | paired | 384 | 384 | 192 | 13 | 13 | 2 | 0 | 192 | 13 | 768 | 2979.97 | 5.02 |
+| split-reader | initial | negative | 384 | 384 | 195 | 13 | 10 | 2 | 0 | 195 | 13 | 768 | 2979.97 | 4.96 |
+| split-reader | repeat | fit | 384 | 384 | 191 | 1 | 2 | 0 | 0 | 191 | 1 | 768 | 2979.56 | 4.76 |
+| split-reader | repeat | zero | 384 | 384 | 191 | 1 | 2 | 0 | 0 | 191 | 1 | 768 | 2979.97 | 4.98 |
+| split-reader | repeat | average | 384 | 384 | 191 | 1 | 2 | 0 | 0 | 191 | 1 | 768 | 2979.97 | 4.99 |
+| split-reader | repeat | paired | 384 | 384 | 191 | 1 | 2 | 0 | 0 | 191 | 1 | 768 | 2979.97 | 4.94 |
+| split-reader | repeat | negative | 384 | 384 | 191 | 1 | 2 | 0 | 0 | 191 | 1 | 768 | 2979.97 | 4.97 |
+
+Paired movements on the 120B teacher’s successes.
+
+| Fit | Draw | From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| path | initial | fit | matched | answer | 384 | 195 | 194 | 186 | 8 | 9 | 181 |
+| path | initial | fit | matched | reversal | 192 | 11 | 14 | 9 | 5 | 2 | 176 |
+| path | initial | zero | matched | answer | 384 | 195 | 194 | 186 | 8 | 9 | 181 |
+| path | initial | zero | matched | reversal | 192 | 11 | 14 | 9 | 5 | 2 | 176 |
+| path | initial | start | matched | answer | 384 | 195 | 194 | 188 | 6 | 7 | 183 |
+| path | initial | start | matched | reversal | 192 | 12 | 14 | 10 | 4 | 2 | 176 |
+| path | initial | common | matched | answer | 384 | 192 | 194 | 189 | 5 | 3 | 187 |
+| path | initial | common | matched | reversal | 192 | 13 | 14 | 11 | 3 | 2 | 176 |
+| path | initial | swap | matched | answer | 384 | 192 | 194 | 192 | 2 | 0 | 190 |
+| path | initial | swap | matched | reversal | 192 | 14 | 14 | 14 | 0 | 0 | 178 |
+| path | repeat | fit | matched | answer | 384 | 191 | 191 | 191 | 0 | 0 | 193 |
+| path | repeat | fit | matched | reversal | 192 | 1 | 1 | 1 | 0 | 0 | 191 |
+| path | repeat | zero | matched | answer | 384 | 191 | 191 | 191 | 0 | 0 | 193 |
+| path | repeat | zero | matched | reversal | 192 | 1 | 1 | 1 | 0 | 0 | 191 |
+| path | repeat | start | matched | answer | 384 | 190 | 191 | 190 | 1 | 0 | 193 |
+| path | repeat | start | matched | reversal | 192 | 0 | 1 | 0 | 1 | 0 | 191 |
+| path | repeat | common | matched | answer | 384 | 190 | 191 | 190 | 1 | 0 | 193 |
+| path | repeat | common | matched | reversal | 192 | 0 | 1 | 0 | 1 | 0 | 191 |
+| path | repeat | swap | matched | answer | 384 | 191 | 191 | 191 | 0 | 0 | 193 |
+| path | repeat | swap | matched | reversal | 192 | 1 | 1 | 1 | 0 | 0 | 191 |
+| split-reader | initial | fit | paired | answer | 384 | 195 | 192 | 188 | 4 | 7 | 185 |
+| split-reader | initial | fit | paired | reversal | 192 | 11 | 13 | 11 | 2 | 0 | 179 |
+| split-reader | initial | zero | paired | answer | 384 | 195 | 192 | 188 | 4 | 7 | 185 |
+| split-reader | initial | zero | paired | reversal | 192 | 11 | 13 | 11 | 2 | 0 | 179 |
+| split-reader | initial | average | paired | answer | 384 | 194 | 192 | 190 | 2 | 4 | 188 |
+| split-reader | initial | average | paired | reversal | 192 | 15 | 13 | 13 | 0 | 2 | 177 |
+| split-reader | initial | negative | paired | answer | 384 | 195 | 192 | 188 | 4 | 7 | 185 |
+| split-reader | initial | negative | paired | reversal | 192 | 13 | 13 | 11 | 2 | 2 | 177 |
+| split-reader | repeat | fit | paired | answer | 384 | 191 | 191 | 191 | 0 | 0 | 193 |
+| split-reader | repeat | fit | paired | reversal | 192 | 1 | 1 | 1 | 0 | 0 | 191 |
+| split-reader | repeat | zero | paired | answer | 384 | 191 | 191 | 191 | 0 | 0 | 193 |
+| split-reader | repeat | zero | paired | reversal | 192 | 1 | 1 | 1 | 0 | 0 | 191 |
+| split-reader | repeat | average | paired | answer | 384 | 191 | 191 | 191 | 0 | 0 | 193 |
+| split-reader | repeat | average | paired | reversal | 192 | 1 | 1 | 1 | 0 | 0 | 191 |
+| split-reader | repeat | negative | paired | answer | 384 | 191 | 191 | 191 | 0 | 0 | 193 |
+| split-reader | repeat | negative | paired | reversal | 192 | 1 | 1 | 1 | 0 | 0 | 191 |
+
+**Do smaller channel groups protect reasoning at the same physical size?** [Selection protocol](ACTIVATIONS.md#can-sorting-sixteen-channel-groups-protect-more-reasoning-at-the-same-physical-size) and [extra order controls](ACTIVATIONS.md#does-packing-order-matter-when-we-keep-the-individually-strongest-groups). Each layer keeps 304 groups of sixteen. Individual ranks groups by their own contributions. Joint estimates which contributions can cancel. Rank packs the chosen groups by descending individual contribution. The layout changes which groups share a rounded multiplier. Adjusted counts multipliers changed by the final fit.
+
+| File | Selection | Order | Parameters | Bytes | Adjusted |
+|---|---|---|---:|---:|---:|
+| diagonal | individual | rank | 2278835968 | 1097882240 | 1229479 |
+| source | joint | source | 2278835968 | 1097882240 | 1229595 |
+| sorted | joint | rank | 2278835968 | 1097882240 | 1229598 |
+| shuffle | joint | shuffle | 2278835968 | 1097882240 | 1229563 |
+| active-source | individual | source | 2278835968 | 1097882240 | 1229471 |
+| active-shuffle | individual | shuffle | 2278835968 | 1097882240 | 1229480 |
+
+Mean training error before and after refitting shared multipliers. The selection used a projection onto 64 random signs. All errors use the full output coordinates.
+
+| File | Before | After |
+|---|---:|---:|
+| diagonal | 0.188595 | 0.071611 |
+| source | 0.220556 | 0.083054 |
+| sorted | 0.220624 | 0.085030 |
+| shuffle | 0.220613 | 0.082757 |
+| active-source | 0.188541 | 0.070251 |
+| active-shuffle | 0.188609 | 0.070318 |
+
+Relative squared error on held inputs from the uncut 2.98B student. Q measures question responses and E evidence responses. Change measures the difference between paired inputs. Mean weights each view and each of 23 layers equally. The last four columns count layers with lower error than Fit, which kept groups of 256. These tests reuse the original input at each layer and exclude propagation of upstream errors.
+
+| File | Q | Q change | E | E change | Mean | Better Q | Better Q change | Better E | Better E change |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fit | 0.051480 | 0.281212 | 0.044479 | 0.118169 | 0.123835 | 0 | 0 | 0 | 0 |
+| diagonal | 0.031653 | 0.224095 | 0.025647 | 0.085624 | 0.091755 | 23 | 23 | 23 | 23 |
+| source | 0.040029 | 0.244557 | 0.033779 | 0.099682 | 0.104512 | 23 | 23 | 23 | 23 |
+| sorted | 0.041464 | 0.246200 | 0.035075 | 0.101654 | 0.106098 | 23 | 22 | 22 | 23 |
+| shuffle | 0.039824 | 0.244272 | 0.033544 | 0.099286 | 0.104232 | 23 | 23 | 23 | 23 |
+| active-source | 0.030870 | 0.222908 | 0.024840 | 0.083968 | 0.090647 | 23 | 23 | 23 | 23 |
+| active-shuffle | 0.031039 | 0.223121 | 0.024859 | 0.084040 | 0.090765 | 23 | 23 | 23 | 23 |
+
+Layers where To reduced held error relative to From, keeping either selection or order fixed.
+
+| From | To | Q | Q change | E | E change |
+|---|---|---:|---:|---:|---:|
+| sorted | diagonal | 23 | 22 | 23 | 23 |
+| source | active-source | 23 | 22 | 23 | 23 |
+| shuffle | active-shuffle | 23 | 22 | 23 | 23 |
+| source | sorted | 1 | 7 | 2 | 1 |
+| shuffle | sorted | 0 | 1 | 0 | 0 |
+| shuffle | source | 10 | 10 | 7 | 5 |
+| active-source | diagonal | 2 | 6 | 5 | 1 |
+| active-shuffle | diagonal | 6 | 9 | 4 | 2 |
+| active-shuffle | active-source | 14 | 13 | 10 | 13 |
+
+Held errors by layer.
+
+| File | Layer | Q | Q change | E | E change |
+|---|---:|---:|---:|---:|---:|
+| fit | 0 | 0.005169 | 0.171863 | 0.004662 | 0.073513 |
+| fit | 1 | 0.014980 | 0.315118 | 0.016134 | 0.103385 |
+| fit | 2 | 0.013692 | 0.306790 | 0.013230 | 0.087702 |
+| fit | 3 | 0.030974 | 0.346987 | 0.029011 | 0.130847 |
+| fit | 4 | 0.027397 | 0.319128 | 0.023791 | 0.104980 |
+| fit | 5 | 0.032186 | 0.346854 | 0.027184 | 0.111891 |
+| fit | 6 | 0.022272 | 0.317505 | 0.020499 | 0.102392 |
+| fit | 7 | 0.047582 | 0.270497 | 0.043816 | 0.111602 |
+| fit | 8 | 0.038868 | 0.277476 | 0.033805 | 0.105387 |
+| fit | 9 | 0.038407 | 0.286958 | 0.031467 | 0.081584 |
+| fit | 10 | 0.029884 | 0.277821 | 0.026135 | 0.093294 |
+| fit | 11 | 0.044457 | 0.270316 | 0.034937 | 0.115147 |
+| fit | 12 | 0.041883 | 0.237112 | 0.027255 | 0.094946 |
+| fit | 13 | 0.061110 | 0.273884 | 0.050474 | 0.129650 |
+| fit | 14 | 0.053538 | 0.313277 | 0.040853 | 0.125500 |
+| fit | 15 | 0.078695 | 0.286503 | 0.076578 | 0.159053 |
+| fit | 16 | 0.111211 | 0.297755 | 0.093227 | 0.162658 |
+| fit | 17 | 0.121312 | 0.321737 | 0.088860 | 0.170245 |
+| fit | 18 | 0.107429 | 0.309973 | 0.081240 | 0.160216 |
+| fit | 19 | 0.098971 | 0.310864 | 0.086140 | 0.131227 |
+| fit | 20 | 0.080555 | 0.227718 | 0.078954 | 0.142400 |
+| fit | 21 | 0.048893 | 0.218760 | 0.057505 | 0.115702 |
+| fit | 22 | 0.034584 | 0.162973 | 0.037263 | 0.104574 |
+| diagonal | 0 | 0.001610 | 0.101215 | 0.001700 | 0.041252 |
+| diagonal | 1 | 0.004931 | 0.229879 | 0.004485 | 0.064254 |
+| diagonal | 2 | 0.005715 | 0.244994 | 0.004884 | 0.065066 |
+| diagonal | 3 | 0.011827 | 0.273568 | 0.008925 | 0.086974 |
+| diagonal | 4 | 0.012397 | 0.259860 | 0.010642 | 0.079126 |
+| diagonal | 5 | 0.012541 | 0.275918 | 0.011393 | 0.081935 |
+| diagonal | 6 | 0.011610 | 0.269845 | 0.011060 | 0.080102 |
+| diagonal | 7 | 0.023758 | 0.230952 | 0.023049 | 0.084829 |
+| diagonal | 8 | 0.024966 | 0.246683 | 0.019093 | 0.086899 |
+| diagonal | 9 | 0.019815 | 0.226947 | 0.015169 | 0.057630 |
+| diagonal | 10 | 0.021072 | 0.242212 | 0.016108 | 0.076272 |
+| diagonal | 11 | 0.030649 | 0.244388 | 0.023092 | 0.092852 |
+| diagonal | 12 | 0.027299 | 0.203216 | 0.016919 | 0.073406 |
+| diagonal | 13 | 0.038963 | 0.226745 | 0.031535 | 0.097945 |
+| diagonal | 14 | 0.036644 | 0.240243 | 0.026485 | 0.090052 |
+| diagonal | 15 | 0.050116 | 0.215936 | 0.047107 | 0.114099 |
+| diagonal | 16 | 0.070639 | 0.232475 | 0.052459 | 0.116935 |
+| diagonal | 17 | 0.080697 | 0.241078 | 0.055737 | 0.123481 |
+| diagonal | 18 | 0.074582 | 0.273518 | 0.051725 | 0.118686 |
+| diagonal | 19 | 0.067445 | 0.226158 | 0.055302 | 0.093468 |
+| diagonal | 20 | 0.048046 | 0.164218 | 0.047112 | 0.098768 |
+| diagonal | 21 | 0.029465 | 0.165551 | 0.032812 | 0.079442 |
+| diagonal | 22 | 0.023243 | 0.118595 | 0.023089 | 0.065882 |
+| source | 0 | 0.001940 | 0.119249 | 0.001919 | 0.048131 |
+| source | 1 | 0.006219 | 0.248171 | 0.006110 | 0.073645 |
+| source | 2 | 0.007010 | 0.259150 | 0.006030 | 0.069445 |
+| source | 3 | 0.015979 | 0.299385 | 0.013322 | 0.099072 |
+| source | 4 | 0.015628 | 0.279457 | 0.013591 | 0.087776 |
+| source | 5 | 0.016782 | 0.295582 | 0.012241 | 0.087290 |
+| source | 6 | 0.015559 | 0.287799 | 0.014863 | 0.088735 |
+| source | 7 | 0.033059 | 0.246388 | 0.032453 | 0.102091 |
+| source | 8 | 0.036401 | 0.262505 | 0.029889 | 0.098845 |
+| source | 9 | 0.027850 | 0.248167 | 0.026568 | 0.070198 |
+| source | 10 | 0.028614 | 0.260387 | 0.022900 | 0.089547 |
+| source | 11 | 0.038788 | 0.268848 | 0.031905 | 0.110986 |
+| source | 12 | 0.040548 | 0.232618 | 0.026762 | 0.093183 |
+| source | 13 | 0.051913 | 0.262348 | 0.041531 | 0.115231 |
+| source | 14 | 0.050654 | 0.272192 | 0.036695 | 0.107521 |
+| source | 15 | 0.070518 | 0.242243 | 0.065475 | 0.145698 |
+| source | 16 | 0.083599 | 0.266647 | 0.070231 | 0.135665 |
+| source | 17 | 0.102429 | 0.279984 | 0.074764 | 0.149537 |
+| source | 18 | 0.084047 | 0.264449 | 0.063859 | 0.136955 |
+| source | 19 | 0.075590 | 0.244483 | 0.064942 | 0.103224 |
+| source | 20 | 0.058304 | 0.175336 | 0.057979 | 0.116717 |
+| source | 21 | 0.032510 | 0.174175 | 0.035960 | 0.083548 |
+| source | 22 | 0.026735 | 0.135258 | 0.026937 | 0.079637 |
+| sorted | 0 | 0.002361 | 0.118240 | 0.002484 | 0.051757 |
+| sorted | 1 | 0.006979 | 0.249980 | 0.006584 | 0.075567 |
+| sorted | 2 | 0.007742 | 0.260467 | 0.006767 | 0.071596 |
+| sorted | 3 | 0.017641 | 0.300403 | 0.015282 | 0.099399 |
+| sorted | 4 | 0.017157 | 0.280664 | 0.015586 | 0.089273 |
+| sorted | 5 | 0.018579 | 0.294997 | 0.014449 | 0.090770 |
+| sorted | 6 | 0.016955 | 0.287230 | 0.016208 | 0.090211 |
+| sorted | 7 | 0.033380 | 0.248357 | 0.031509 | 0.102698 |
+| sorted | 8 | 0.036319 | 0.260553 | 0.030506 | 0.098900 |
+| sorted | 9 | 0.029103 | 0.248487 | 0.028573 | 0.073257 |
+| sorted | 10 | 0.029754 | 0.261655 | 0.023842 | 0.089072 |
+| sorted | 11 | 0.040400 | 0.271027 | 0.033074 | 0.112081 |
+| sorted | 12 | 0.040869 | 0.233898 | 0.028048 | 0.093190 |
+| sorted | 13 | 0.052723 | 0.261753 | 0.042748 | 0.116960 |
+| sorted | 14 | 0.051310 | 0.270670 | 0.038002 | 0.110435 |
+| sorted | 15 | 0.072281 | 0.243552 | 0.065802 | 0.146582 |
+| sorted | 16 | 0.085672 | 0.270394 | 0.072099 | 0.137125 |
+| sorted | 17 | 0.104543 | 0.288941 | 0.074704 | 0.150889 |
+| sorted | 18 | 0.085277 | 0.268162 | 0.065004 | 0.138372 |
+| sorted | 19 | 0.077291 | 0.243964 | 0.066729 | 0.107987 |
+| sorted | 20 | 0.060937 | 0.178337 | 0.060143 | 0.121343 |
+| sorted | 21 | 0.036024 | 0.181102 | 0.038201 | 0.088343 |
+| sorted | 22 | 0.030386 | 0.139760 | 0.030381 | 0.082245 |
+| shuffle | 0 | 0.001798 | 0.116777 | 0.001883 | 0.048443 |
+| shuffle | 1 | 0.006234 | 0.248942 | 0.005579 | 0.072775 |
+| shuffle | 2 | 0.007005 | 0.259110 | 0.005890 | 0.069392 |
+| shuffle | 3 | 0.016721 | 0.298639 | 0.013942 | 0.097619 |
+| shuffle | 4 | 0.016439 | 0.279999 | 0.014680 | 0.087522 |
+| shuffle | 5 | 0.016997 | 0.294891 | 0.012571 | 0.087454 |
+| shuffle | 6 | 0.015094 | 0.286576 | 0.014411 | 0.088729 |
+| shuffle | 7 | 0.031041 | 0.246395 | 0.030707 | 0.101365 |
+| shuffle | 8 | 0.035048 | 0.257832 | 0.029233 | 0.098227 |
+| shuffle | 9 | 0.027202 | 0.247175 | 0.026532 | 0.071475 |
+| shuffle | 10 | 0.028648 | 0.260849 | 0.021704 | 0.088849 |
+| shuffle | 11 | 0.039019 | 0.268091 | 0.032230 | 0.109102 |
+| shuffle | 12 | 0.039979 | 0.233799 | 0.025996 | 0.092153 |
+| shuffle | 13 | 0.051713 | 0.261510 | 0.041488 | 0.114956 |
+| shuffle | 14 | 0.050425 | 0.271459 | 0.037627 | 0.107617 |
+| shuffle | 15 | 0.070670 | 0.241304 | 0.064869 | 0.144758 |
+| shuffle | 16 | 0.083752 | 0.267300 | 0.068981 | 0.134855 |
+| shuffle | 17 | 0.102994 | 0.281852 | 0.073881 | 0.149435 |
+| shuffle | 18 | 0.083275 | 0.267855 | 0.063585 | 0.135739 |
+| shuffle | 19 | 0.075017 | 0.242110 | 0.063900 | 0.102569 |
+| shuffle | 20 | 0.057796 | 0.175930 | 0.057676 | 0.116363 |
+| shuffle | 21 | 0.032265 | 0.175526 | 0.036301 | 0.084886 |
+| shuffle | 22 | 0.026817 | 0.134343 | 0.027849 | 0.079299 |
+| active-source | 0 | 0.001255 | 0.103957 | 0.001272 | 0.038927 |
+| active-source | 1 | 0.004509 | 0.228158 | 0.004146 | 0.062731 |
+| active-source | 2 | 0.004997 | 0.244642 | 0.004183 | 0.064049 |
+| active-source | 3 | 0.011326 | 0.273126 | 0.008218 | 0.086412 |
+| active-source | 4 | 0.011665 | 0.258224 | 0.009006 | 0.077574 |
+| active-source | 5 | 0.011673 | 0.274876 | 0.009809 | 0.079916 |
+| active-source | 6 | 0.011591 | 0.270355 | 0.010671 | 0.079730 |
+| active-source | 7 | 0.022838 | 0.229917 | 0.022487 | 0.083628 |
+| active-source | 8 | 0.025699 | 0.246132 | 0.020119 | 0.087436 |
+| active-source | 9 | 0.018543 | 0.226579 | 0.014857 | 0.056414 |
+| active-source | 10 | 0.019855 | 0.239173 | 0.015799 | 0.075600 |
+| active-source | 11 | 0.030699 | 0.244532 | 0.023334 | 0.091452 |
+| active-source | 12 | 0.026844 | 0.203450 | 0.016946 | 0.071465 |
+| active-source | 13 | 0.038767 | 0.225448 | 0.030917 | 0.095525 |
+| active-source | 14 | 0.036091 | 0.237549 | 0.025717 | 0.088600 |
+| active-source | 15 | 0.049834 | 0.211941 | 0.044452 | 0.112005 |
+| active-source | 16 | 0.069626 | 0.233467 | 0.051510 | 0.114020 |
+| active-source | 17 | 0.079271 | 0.237182 | 0.055863 | 0.122798 |
+| active-source | 18 | 0.074500 | 0.272140 | 0.052092 | 0.117544 |
+| active-source | 19 | 0.065845 | 0.229546 | 0.053399 | 0.089094 |
+| active-source | 20 | 0.046639 | 0.163234 | 0.044880 | 0.095482 |
+| active-source | 21 | 0.027009 | 0.160055 | 0.030640 | 0.075523 |
+| active-source | 22 | 0.020937 | 0.113212 | 0.021003 | 0.065331 |
+| active-shuffle | 0 | 0.001349 | 0.103762 | 0.001361 | 0.039428 |
+| active-shuffle | 1 | 0.004567 | 0.229190 | 0.004040 | 0.062862 |
+| active-shuffle | 2 | 0.005173 | 0.245500 | 0.004101 | 0.064351 |
+| active-shuffle | 3 | 0.011392 | 0.272133 | 0.008394 | 0.086363 |
+| active-shuffle | 4 | 0.011300 | 0.258809 | 0.009557 | 0.077277 |
+| active-shuffle | 5 | 0.011642 | 0.275935 | 0.009555 | 0.080238 |
+| active-shuffle | 6 | 0.011546 | 0.270197 | 0.010377 | 0.078939 |
+| active-shuffle | 7 | 0.024262 | 0.229896 | 0.023401 | 0.084780 |
+| active-shuffle | 8 | 0.026058 | 0.247807 | 0.020633 | 0.088473 |
+| active-shuffle | 9 | 0.018188 | 0.226639 | 0.014452 | 0.056043 |
+| active-shuffle | 10 | 0.020758 | 0.241731 | 0.016518 | 0.074668 |
+| active-shuffle | 11 | 0.031675 | 0.244651 | 0.022754 | 0.090433 |
+| active-shuffle | 12 | 0.027548 | 0.202726 | 0.017347 | 0.072075 |
+| active-shuffle | 13 | 0.039325 | 0.227223 | 0.031291 | 0.095969 |
+| active-shuffle | 14 | 0.035771 | 0.235481 | 0.025584 | 0.088614 |
+| active-shuffle | 15 | 0.050119 | 0.213584 | 0.046135 | 0.112147 |
+| active-shuffle | 16 | 0.069549 | 0.233123 | 0.051326 | 0.115362 |
+| active-shuffle | 17 | 0.079458 | 0.238460 | 0.055209 | 0.123885 |
+| active-shuffle | 18 | 0.073522 | 0.272155 | 0.051346 | 0.117854 |
+| active-shuffle | 19 | 0.065827 | 0.227997 | 0.052447 | 0.088555 |
+| active-shuffle | 20 | 0.046612 | 0.162480 | 0.044350 | 0.095385 |
+| active-shuffle | 21 | 0.027167 | 0.158945 | 0.030434 | 0.075183 |
+| active-shuffle | 22 | 0.021099 | 0.113372 | 0.021153 | 0.064039 |
+
+Independent generation with 24 tokens in Direct and 768 in Reserve. Padded is the uncut student. Fit is the previous compact model. Right and Wrong count premise reversals. Both requires both instructions and Complete requires all twelve answers in a group. Kept and Pairs count answers and reversals also solved by the 120B teacher.
+
+| Panel | Mode | Family | File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| transfer | direct | all | padded | 384 | 384 | 249 | 57 | 0 | 8 | 0 | 249 | 57 |
+| transfer | direct | all | fit | 384 | 384 | 191 | 2 | 3 | 0 | 0 | 188 | 1 |
+| transfer | direct | all | diagonal | 384 | 305 | 153 | 1 | 1 | 0 | 0 | 153 | 1 |
+| transfer | direct | all | source | 384 | 169 | 85 | 1 | 1 | 0 | 0 | 85 | 1 |
+| transfer | direct | all | sorted | 384 | 267 | 133 | 3 | 3 | 0 | 0 | 126 | 3 |
+| transfer | direct | all | shuffle | 384 | 128 | 63 | 0 | 0 | 0 | 0 | 63 | 0 |
+| transfer | direct | all | active-source | 384 | 314 | 154 | 2 | 3 | 0 | 0 | 154 | 2 |
+| transfer | direct | all | active-shuffle | 384 | 259 | 128 | 6 | 7 | 0 | 0 | 128 | 6 |
+| transfer | direct | parcel | padded | 96 | 96 | 77 | 29 | 0 | 8 | 0 | 77 | 29 |
+| transfer | direct | parcel | fit | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| transfer | direct | parcel | diagonal | 96 | 42 | 21 | 0 | 0 | 0 | 0 | 21 | 0 |
+| transfer | direct | parcel | source | 96 | 32 | 16 | 0 | 0 | 0 | 0 | 16 | 0 |
+| transfer | direct | parcel | sorted | 96 | 62 | 30 | 0 | 1 | 0 | 0 | 30 | 0 |
+| transfer | direct | parcel | shuffle | 96 | 33 | 17 | 0 | 0 | 0 | 0 | 17 | 0 |
+| transfer | direct | parcel | active-source | 96 | 50 | 25 | 2 | 1 | 0 | 0 | 25 | 2 |
+| transfer | direct | parcel | active-shuffle | 96 | 4 | 2 | 0 | 0 | 0 | 0 | 2 | 0 |
+| transfer | direct | inventory | padded | 96 | 96 | 53 | 5 | 0 | 0 | 0 | 53 | 5 |
+| transfer | direct | inventory | fit | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| transfer | direct | inventory | diagonal | 96 | 96 | 47 | 0 | 1 | 0 | 0 | 47 | 0 |
+| transfer | direct | inventory | source | 96 | 32 | 16 | 0 | 0 | 0 | 0 | 16 | 0 |
+| transfer | direct | inventory | sorted | 96 | 58 | 27 | 0 | 0 | 0 | 0 | 27 | 0 |
+| transfer | direct | inventory | shuffle | 96 | 23 | 11 | 0 | 0 | 0 | 0 | 11 | 0 |
+| transfer | direct | inventory | active-source | 96 | 89 | 43 | 0 | 1 | 0 | 0 | 43 | 0 |
+| transfer | direct | inventory | active-shuffle | 96 | 96 | 49 | 1 | 0 | 0 | 0 | 49 | 1 |
+| transfer | direct | order | padded | 96 | 96 | 52 | 4 | 0 | 0 | 0 | 52 | 4 |
+| transfer | direct | order | fit | 96 | 96 | 49 | 1 | 0 | 0 | 0 | 49 | 1 |
+| transfer | direct | order | diagonal | 96 | 71 | 36 | 0 | 0 | 0 | 0 | 36 | 0 |
+| transfer | direct | order | source | 96 | 73 | 37 | 1 | 1 | 0 | 0 | 37 | 1 |
+| transfer | direct | order | sorted | 96 | 63 | 34 | 3 | 2 | 0 | 0 | 34 | 3 |
+| transfer | direct | order | shuffle | 96 | 40 | 19 | 0 | 0 | 0 | 0 | 19 | 0 |
+| transfer | direct | order | active-source | 96 | 79 | 38 | 0 | 1 | 0 | 0 | 38 | 0 |
+| transfer | direct | order | active-shuffle | 96 | 71 | 34 | 2 | 2 | 0 | 0 | 34 | 2 |
+| transfer | direct | route | padded | 96 | 96 | 67 | 19 | 0 | 0 | 0 | 67 | 19 |
+| transfer | direct | route | fit | 96 | 96 | 46 | 1 | 3 | 0 | 0 | 43 | 0 |
+| transfer | direct | route | diagonal | 96 | 96 | 49 | 1 | 0 | 0 | 0 | 49 | 1 |
+| transfer | direct | route | source | 96 | 32 | 16 | 0 | 0 | 0 | 0 | 16 | 0 |
+| transfer | direct | route | sorted | 96 | 84 | 42 | 0 | 0 | 0 | 0 | 35 | 0 |
+| transfer | direct | route | shuffle | 96 | 32 | 16 | 0 | 0 | 0 | 0 | 16 | 0 |
+| transfer | direct | route | active-source | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| transfer | direct | route | active-shuffle | 96 | 88 | 43 | 3 | 5 | 0 | 0 | 43 | 3 |
+| initial | direct | all | padded | 384 | 384 | 213 | 42 | 21 | 11 | 0 | 213 | 42 |
+| initial | direct | all | fit | 384 | 384 | 195 | 11 | 8 | 2 | 0 | 195 | 11 |
+| initial | direct | all | diagonal | 384 | 299 | 151 | 4 | 6 | 0 | 0 | 151 | 4 |
+| initial | direct | all | source | 384 | 159 | 82 | 3 | 0 | 0 | 0 | 82 | 3 |
+| initial | direct | all | sorted | 384 | 251 | 123 | 2 | 2 | 0 | 0 | 123 | 2 |
+| initial | direct | all | shuffle | 384 | 154 | 78 | 2 | 0 | 0 | 0 | 78 | 2 |
+| initial | direct | all | active-source | 384 | 288 | 143 | 8 | 8 | 0 | 0 | 143 | 8 |
+| initial | direct | all | active-shuffle | 384 | 235 | 119 | 8 | 4 | 0 | 0 | 119 | 8 |
+
+Paired changes on the teacher’s successes. Gained and Lost count cases that differ between the two files.
+
+| Panel | Mode | Family | From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| transfer | direct | all | fit | diagonal | answer | 377 | 188 | 153 | 84 | 69 | 104 | 120 |
+| transfer | direct | all | fit | diagonal | reversal | 185 | 1 | 1 | 0 | 1 | 1 | 183 |
+| transfer | direct | all | fit | active-source | answer | 377 | 188 | 154 | 97 | 57 | 91 | 132 |
+| transfer | direct | all | fit | active-source | reversal | 185 | 1 | 2 | 0 | 2 | 1 | 182 |
+| transfer | direct | all | fit | active-shuffle | answer | 377 | 188 | 128 | 35 | 93 | 153 | 96 |
+| transfer | direct | all | fit | active-shuffle | reversal | 185 | 1 | 6 | 0 | 6 | 1 | 178 |
+| transfer | direct | all | fit | sorted | answer | 377 | 188 | 126 | 66 | 60 | 122 | 129 |
+| transfer | direct | all | fit | sorted | reversal | 185 | 1 | 3 | 0 | 3 | 1 | 181 |
+| transfer | direct | all | fit | source | answer | 377 | 188 | 85 | 23 | 62 | 165 | 127 |
+| transfer | direct | all | fit | source | reversal | 185 | 1 | 1 | 0 | 1 | 1 | 183 |
+| transfer | direct | all | fit | shuffle | answer | 377 | 188 | 63 | 4 | 59 | 184 | 130 |
+| transfer | direct | all | fit | shuffle | reversal | 185 | 1 | 0 | 0 | 0 | 1 | 184 |
+| transfer | direct | all | sorted | diagonal | answer | 377 | 126 | 153 | 88 | 65 | 38 | 186 |
+| transfer | direct | all | sorted | diagonal | reversal | 185 | 3 | 1 | 0 | 1 | 3 | 181 |
+| transfer | direct | all | source | active-source | answer | 377 | 85 | 154 | 48 | 106 | 37 | 186 |
+| transfer | direct | all | source | active-source | reversal | 185 | 1 | 2 | 0 | 2 | 1 | 182 |
+| transfer | direct | all | shuffle | active-shuffle | answer | 377 | 63 | 128 | 43 | 85 | 20 | 229 |
+| transfer | direct | all | shuffle | active-shuffle | reversal | 185 | 0 | 6 | 0 | 6 | 0 | 179 |
+| transfer | direct | all | source | sorted | answer | 377 | 85 | 126 | 47 | 79 | 38 | 213 |
+| transfer | direct | all | source | sorted | reversal | 185 | 1 | 3 | 0 | 3 | 1 | 181 |
+| transfer | direct | all | shuffle | sorted | answer | 377 | 63 | 126 | 37 | 89 | 26 | 225 |
+| transfer | direct | all | shuffle | sorted | reversal | 185 | 0 | 3 | 0 | 3 | 0 | 182 |
+| transfer | direct | all | shuffle | source | answer | 377 | 63 | 85 | 59 | 26 | 4 | 288 |
+| transfer | direct | all | shuffle | source | reversal | 185 | 0 | 1 | 0 | 1 | 0 | 184 |
+| transfer | direct | all | active-source | diagonal | answer | 377 | 154 | 153 | 108 | 45 | 46 | 178 |
+| transfer | direct | all | active-source | diagonal | reversal | 185 | 2 | 1 | 0 | 1 | 2 | 182 |
+| transfer | direct | all | active-shuffle | diagonal | answer | 377 | 128 | 153 | 86 | 67 | 42 | 182 |
+| transfer | direct | all | active-shuffle | diagonal | reversal | 185 | 6 | 1 | 0 | 1 | 6 | 178 |
+| transfer | direct | all | active-shuffle | active-source | answer | 377 | 128 | 154 | 79 | 75 | 49 | 174 |
+| transfer | direct | all | active-shuffle | active-source | reversal | 185 | 6 | 2 | 0 | 2 | 6 | 177 |
+| transfer | direct | parcel | fit | diagonal | answer | 96 | 48 | 21 | 14 | 7 | 34 | 41 |
+| transfer | direct | parcel | fit | diagonal | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | parcel | fit | active-source | answer | 96 | 48 | 25 | 19 | 6 | 29 | 42 |
+| transfer | direct | parcel | fit | active-source | reversal | 48 | 0 | 2 | 0 | 2 | 0 | 46 |
+| transfer | direct | parcel | fit | active-shuffle | answer | 96 | 48 | 2 | 0 | 2 | 48 | 46 |
+| transfer | direct | parcel | fit | active-shuffle | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | parcel | fit | sorted | answer | 96 | 48 | 30 | 0 | 30 | 48 | 18 |
+| transfer | direct | parcel | fit | sorted | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | parcel | fit | source | answer | 96 | 48 | 16 | 0 | 16 | 48 | 32 |
+| transfer | direct | parcel | fit | source | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | parcel | fit | shuffle | answer | 96 | 48 | 17 | 0 | 17 | 48 | 31 |
+| transfer | direct | parcel | fit | shuffle | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | parcel | sorted | diagonal | answer | 96 | 30 | 21 | 7 | 14 | 23 | 52 |
+| transfer | direct | parcel | sorted | diagonal | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | parcel | source | active-source | answer | 96 | 16 | 25 | 6 | 19 | 10 | 61 |
+| transfer | direct | parcel | source | active-source | reversal | 48 | 0 | 2 | 0 | 2 | 0 | 46 |
+| transfer | direct | parcel | shuffle | active-shuffle | answer | 96 | 17 | 2 | 2 | 0 | 15 | 79 |
+| transfer | direct | parcel | shuffle | active-shuffle | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | parcel | source | sorted | answer | 96 | 16 | 30 | 16 | 14 | 0 | 66 |
+| transfer | direct | parcel | source | sorted | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | parcel | shuffle | sorted | answer | 96 | 17 | 30 | 17 | 13 | 0 | 66 |
+| transfer | direct | parcel | shuffle | sorted | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | parcel | shuffle | source | answer | 96 | 17 | 16 | 16 | 0 | 1 | 79 |
+| transfer | direct | parcel | shuffle | source | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | parcel | active-source | diagonal | answer | 96 | 25 | 21 | 8 | 13 | 17 | 58 |
+| transfer | direct | parcel | active-source | diagonal | reversal | 48 | 2 | 0 | 0 | 0 | 2 | 46 |
+| transfer | direct | parcel | active-shuffle | diagonal | answer | 96 | 2 | 21 | 0 | 21 | 2 | 73 |
+| transfer | direct | parcel | active-shuffle | diagonal | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | parcel | active-shuffle | active-source | answer | 96 | 2 | 25 | 2 | 23 | 0 | 71 |
+| transfer | direct | parcel | active-shuffle | active-source | reversal | 48 | 0 | 2 | 0 | 2 | 0 | 46 |
+| transfer | direct | inventory | fit | diagonal | answer | 96 | 48 | 47 | 9 | 38 | 39 | 10 |
+| transfer | direct | inventory | fit | diagonal | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | inventory | fit | active-source | answer | 96 | 48 | 43 | 7 | 36 | 41 | 12 |
+| transfer | direct | inventory | fit | active-source | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | inventory | fit | active-shuffle | answer | 96 | 48 | 49 | 6 | 43 | 42 | 5 |
+| transfer | direct | inventory | fit | active-shuffle | reversal | 48 | 0 | 1 | 0 | 1 | 0 | 47 |
+| transfer | direct | inventory | fit | sorted | answer | 96 | 48 | 27 | 8 | 19 | 40 | 29 |
+| transfer | direct | inventory | fit | sorted | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | inventory | fit | source | answer | 96 | 48 | 16 | 0 | 16 | 48 | 32 |
+| transfer | direct | inventory | fit | source | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | inventory | fit | shuffle | answer | 96 | 48 | 11 | 0 | 11 | 48 | 37 |
+| transfer | direct | inventory | fit | shuffle | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | inventory | sorted | diagonal | answer | 96 | 27 | 47 | 23 | 24 | 4 | 45 |
+| transfer | direct | inventory | sorted | diagonal | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | inventory | source | active-source | answer | 96 | 16 | 43 | 16 | 27 | 0 | 53 |
+| transfer | direct | inventory | source | active-source | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | inventory | shuffle | active-shuffle | answer | 96 | 11 | 49 | 11 | 38 | 0 | 47 |
+| transfer | direct | inventory | shuffle | active-shuffle | reversal | 48 | 0 | 1 | 0 | 1 | 0 | 47 |
+| transfer | direct | inventory | source | sorted | answer | 96 | 16 | 27 | 16 | 11 | 0 | 69 |
+| transfer | direct | inventory | source | sorted | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | inventory | shuffle | sorted | answer | 96 | 11 | 27 | 11 | 16 | 0 | 69 |
+| transfer | direct | inventory | shuffle | sorted | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | inventory | shuffle | source | answer | 96 | 11 | 16 | 11 | 5 | 0 | 80 |
+| transfer | direct | inventory | shuffle | source | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | inventory | active-source | diagonal | answer | 96 | 43 | 47 | 40 | 7 | 3 | 46 |
+| transfer | direct | inventory | active-source | diagonal | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | inventory | active-shuffle | diagonal | answer | 96 | 49 | 47 | 39 | 8 | 10 | 39 |
+| transfer | direct | inventory | active-shuffle | diagonal | reversal | 48 | 1 | 0 | 0 | 0 | 1 | 47 |
+| transfer | direct | inventory | active-shuffle | active-source | answer | 96 | 49 | 43 | 37 | 6 | 12 | 41 |
+| transfer | direct | inventory | active-shuffle | active-source | reversal | 48 | 1 | 0 | 0 | 0 | 1 | 47 |
+| transfer | direct | order | fit | diagonal | answer | 96 | 49 | 36 | 20 | 16 | 29 | 31 |
+| transfer | direct | order | fit | diagonal | reversal | 48 | 1 | 0 | 0 | 0 | 1 | 47 |
+| transfer | direct | order | fit | active-source | answer | 96 | 49 | 38 | 38 | 0 | 11 | 47 |
+| transfer | direct | order | fit | active-source | reversal | 48 | 1 | 0 | 0 | 0 | 1 | 47 |
+| transfer | direct | order | fit | active-shuffle | answer | 96 | 49 | 34 | 10 | 24 | 39 | 23 |
+| transfer | direct | order | fit | active-shuffle | reversal | 48 | 1 | 2 | 0 | 2 | 1 | 45 |
+| transfer | direct | order | fit | sorted | answer | 96 | 49 | 34 | 25 | 9 | 24 | 38 |
+| transfer | direct | order | fit | sorted | reversal | 48 | 1 | 3 | 0 | 3 | 1 | 44 |
+| transfer | direct | order | fit | source | answer | 96 | 49 | 37 | 20 | 17 | 29 | 30 |
+| transfer | direct | order | fit | source | reversal | 48 | 1 | 1 | 0 | 1 | 1 | 46 |
+| transfer | direct | order | fit | shuffle | answer | 96 | 49 | 19 | 1 | 18 | 48 | 29 |
+| transfer | direct | order | fit | shuffle | reversal | 48 | 1 | 0 | 0 | 0 | 1 | 47 |
+| transfer | direct | order | sorted | diagonal | answer | 96 | 34 | 36 | 24 | 12 | 10 | 50 |
+| transfer | direct | order | sorted | diagonal | reversal | 48 | 3 | 0 | 0 | 0 | 3 | 45 |
+| transfer | direct | order | source | active-source | answer | 96 | 37 | 38 | 10 | 28 | 27 | 31 |
+| transfer | direct | order | source | active-source | reversal | 48 | 1 | 0 | 0 | 0 | 1 | 47 |
+| transfer | direct | order | shuffle | active-shuffle | answer | 96 | 19 | 34 | 14 | 20 | 5 | 57 |
+| transfer | direct | order | shuffle | active-shuffle | reversal | 48 | 0 | 2 | 0 | 2 | 0 | 46 |
+| transfer | direct | order | source | sorted | answer | 96 | 37 | 34 | 15 | 19 | 22 | 40 |
+| transfer | direct | order | source | sorted | reversal | 48 | 1 | 3 | 0 | 3 | 1 | 44 |
+| transfer | direct | order | shuffle | sorted | answer | 96 | 19 | 34 | 9 | 25 | 10 | 52 |
+| transfer | direct | order | shuffle | sorted | reversal | 48 | 0 | 3 | 0 | 3 | 0 | 45 |
+| transfer | direct | order | shuffle | source | answer | 96 | 19 | 37 | 16 | 21 | 3 | 56 |
+| transfer | direct | order | shuffle | source | reversal | 48 | 0 | 1 | 0 | 1 | 0 | 47 |
+| transfer | direct | order | active-source | diagonal | answer | 96 | 38 | 36 | 19 | 17 | 19 | 41 |
+| transfer | direct | order | active-source | diagonal | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | order | active-shuffle | diagonal | answer | 96 | 34 | 36 | 23 | 13 | 11 | 49 |
+| transfer | direct | order | active-shuffle | diagonal | reversal | 48 | 2 | 0 | 0 | 0 | 2 | 46 |
+| transfer | direct | order | active-shuffle | active-source | answer | 96 | 34 | 38 | 9 | 29 | 25 | 33 |
+| transfer | direct | order | active-shuffle | active-source | reversal | 48 | 2 | 0 | 0 | 0 | 2 | 46 |
+| transfer | direct | route | fit | diagonal | answer | 89 | 43 | 49 | 41 | 8 | 2 | 38 |
+| transfer | direct | route | fit | diagonal | reversal | 41 | 0 | 1 | 0 | 1 | 0 | 40 |
+| transfer | direct | route | fit | active-source | answer | 89 | 43 | 48 | 33 | 15 | 10 | 31 |
+| transfer | direct | route | fit | active-source | reversal | 41 | 0 | 0 | 0 | 0 | 0 | 41 |
+| transfer | direct | route | fit | active-shuffle | answer | 89 | 43 | 43 | 19 | 24 | 24 | 22 |
+| transfer | direct | route | fit | active-shuffle | reversal | 41 | 0 | 3 | 0 | 3 | 0 | 38 |
+| transfer | direct | route | fit | sorted | answer | 89 | 43 | 35 | 33 | 2 | 10 | 44 |
+| transfer | direct | route | fit | sorted | reversal | 41 | 0 | 0 | 0 | 0 | 0 | 41 |
+| transfer | direct | route | fit | source | answer | 89 | 43 | 16 | 3 | 13 | 40 | 33 |
+| transfer | direct | route | fit | source | reversal | 41 | 0 | 0 | 0 | 0 | 0 | 41 |
+| transfer | direct | route | fit | shuffle | answer | 89 | 43 | 16 | 3 | 13 | 40 | 33 |
+| transfer | direct | route | fit | shuffle | reversal | 41 | 0 | 0 | 0 | 0 | 0 | 41 |
+| transfer | direct | route | sorted | diagonal | answer | 89 | 35 | 49 | 34 | 15 | 1 | 39 |
+| transfer | direct | route | sorted | diagonal | reversal | 41 | 0 | 1 | 0 | 1 | 0 | 40 |
+| transfer | direct | route | source | active-source | answer | 89 | 16 | 48 | 16 | 32 | 0 | 41 |
+| transfer | direct | route | source | active-source | reversal | 41 | 0 | 0 | 0 | 0 | 0 | 41 |
+| transfer | direct | route | shuffle | active-shuffle | answer | 89 | 16 | 43 | 16 | 27 | 0 | 46 |
+| transfer | direct | route | shuffle | active-shuffle | reversal | 41 | 0 | 3 | 0 | 3 | 0 | 38 |
+| transfer | direct | route | source | sorted | answer | 89 | 16 | 35 | 0 | 35 | 16 | 38 |
+| transfer | direct | route | source | sorted | reversal | 41 | 0 | 0 | 0 | 0 | 0 | 41 |
+| transfer | direct | route | shuffle | sorted | answer | 89 | 16 | 35 | 0 | 35 | 16 | 38 |
+| transfer | direct | route | shuffle | sorted | reversal | 41 | 0 | 0 | 0 | 0 | 0 | 41 |
+| transfer | direct | route | shuffle | source | answer | 89 | 16 | 16 | 16 | 0 | 0 | 73 |
+| transfer | direct | route | shuffle | source | reversal | 41 | 0 | 0 | 0 | 0 | 0 | 41 |
+| transfer | direct | route | active-source | diagonal | answer | 89 | 48 | 49 | 41 | 8 | 7 | 33 |
+| transfer | direct | route | active-source | diagonal | reversal | 41 | 0 | 1 | 0 | 1 | 0 | 40 |
+| transfer | direct | route | active-shuffle | diagonal | answer | 89 | 43 | 49 | 24 | 25 | 19 | 21 |
+| transfer | direct | route | active-shuffle | diagonal | reversal | 41 | 3 | 1 | 0 | 1 | 3 | 37 |
+| transfer | direct | route | active-shuffle | active-source | answer | 89 | 43 | 48 | 31 | 17 | 12 | 29 |
+| transfer | direct | route | active-shuffle | active-source | reversal | 41 | 3 | 0 | 0 | 0 | 3 | 38 |
+| initial | direct | all | fit | diagonal | answer | 384 | 195 | 151 | 93 | 58 | 102 | 131 |
+| initial | direct | all | fit | diagonal | reversal | 192 | 11 | 4 | 0 | 4 | 11 | 177 |
+| initial | direct | all | fit | active-source | answer | 384 | 195 | 143 | 92 | 51 | 103 | 138 |
+| initial | direct | all | fit | active-source | reversal | 192 | 11 | 8 | 0 | 8 | 11 | 173 |
+| initial | direct | all | fit | active-shuffle | answer | 384 | 195 | 119 | 45 | 74 | 150 | 115 |
+| initial | direct | all | fit | active-shuffle | reversal | 192 | 11 | 8 | 0 | 8 | 11 | 173 |
+| initial | direct | all | fit | sorted | answer | 384 | 195 | 123 | 67 | 56 | 128 | 133 |
+| initial | direct | all | fit | sorted | reversal | 192 | 11 | 2 | 0 | 2 | 11 | 179 |
+| initial | direct | all | fit | source | answer | 384 | 195 | 82 | 12 | 70 | 183 | 119 |
+| initial | direct | all | fit | source | reversal | 192 | 11 | 3 | 1 | 2 | 10 | 179 |
+| initial | direct | all | fit | shuffle | answer | 384 | 195 | 78 | 6 | 72 | 189 | 117 |
+| initial | direct | all | fit | shuffle | reversal | 192 | 11 | 2 | 0 | 2 | 11 | 179 |
+| initial | direct | all | sorted | diagonal | answer | 384 | 123 | 151 | 51 | 100 | 72 | 161 |
+| initial | direct | all | sorted | diagonal | reversal | 192 | 2 | 4 | 0 | 4 | 2 | 186 |
+| initial | direct | all | source | active-source | answer | 384 | 82 | 143 | 42 | 101 | 40 | 201 |
+| initial | direct | all | source | active-source | reversal | 192 | 3 | 8 | 0 | 8 | 3 | 181 |
+| initial | direct | all | shuffle | active-shuffle | answer | 384 | 78 | 119 | 47 | 72 | 31 | 234 |
+| initial | direct | all | shuffle | active-shuffle | reversal | 192 | 2 | 8 | 0 | 8 | 2 | 182 |
+| initial | direct | all | source | sorted | answer | 384 | 82 | 123 | 46 | 77 | 36 | 225 |
+| initial | direct | all | source | sorted | reversal | 192 | 3 | 2 | 0 | 2 | 3 | 187 |
+| initial | direct | all | shuffle | sorted | answer | 384 | 78 | 123 | 43 | 80 | 35 | 226 |
+| initial | direct | all | shuffle | sorted | reversal | 192 | 2 | 2 | 0 | 2 | 2 | 188 |
+| initial | direct | all | shuffle | source | answer | 384 | 78 | 82 | 68 | 14 | 10 | 292 |
+| initial | direct | all | shuffle | source | reversal | 192 | 2 | 3 | 0 | 3 | 2 | 187 |
+| initial | direct | all | active-source | diagonal | answer | 384 | 143 | 151 | 85 | 66 | 58 | 175 |
+| initial | direct | all | active-source | diagonal | reversal | 192 | 8 | 4 | 0 | 4 | 8 | 180 |
+| initial | direct | all | active-shuffle | diagonal | answer | 384 | 119 | 151 | 83 | 68 | 36 | 197 |
+| initial | direct | all | active-shuffle | diagonal | reversal | 192 | 8 | 4 | 0 | 4 | 8 | 180 |
+| initial | direct | all | active-shuffle | active-source | answer | 384 | 119 | 143 | 80 | 63 | 39 | 202 |
+| initial | direct | all | active-shuffle | active-source | reversal | 192 | 8 | 8 | 4 | 4 | 4 | 180 |
+
+What happened to answers lost on questions solved by the teacher? Wrong counts valid but incorrect choices. Invalid counts completed replies outside the allowed options. Timeout means the reply failed to finish within budget.
+
+| Panel | Mode | From | To | Teacher | Before | After | Gained | Lost | Wrong | Invalid | Timeout |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| transfer | direct | fit | diagonal | 377 | 188 | 153 | 69 | 104 | 65 | 39 | 0 |
+| transfer | direct | fit | active-source | 377 | 188 | 154 | 57 | 91 | 55 | 36 | 0 |
+| transfer | direct | fit | active-shuffle | 377 | 188 | 128 | 93 | 153 | 92 | 61 | 0 |
+| transfer | direct | fit | sorted | 377 | 188 | 126 | 60 | 122 | 63 | 59 | 0 |
+| transfer | direct | fit | source | 377 | 188 | 85 | 62 | 165 | 60 | 105 | 0 |
+| transfer | direct | fit | shuffle | 377 | 188 | 63 | 59 | 184 | 57 | 127 | 0 |
+| transfer | direct | sorted | diagonal | 377 | 126 | 153 | 65 | 38 | 13 | 25 | 0 |
+| transfer | direct | source | active-source | 377 | 85 | 154 | 106 | 37 | 28 | 9 | 0 |
+| transfer | direct | shuffle | active-shuffle | 377 | 63 | 128 | 85 | 20 | 0 | 20 | 0 |
+| transfer | direct | source | sorted | 377 | 85 | 126 | 79 | 38 | 24 | 14 | 0 |
+| transfer | direct | shuffle | sorted | 377 | 63 | 126 | 89 | 26 | 23 | 3 | 0 |
+| transfer | direct | shuffle | source | 377 | 63 | 85 | 26 | 4 | 3 | 1 | 0 |
+| transfer | direct | active-source | diagonal | 377 | 154 | 153 | 45 | 46 | 24 | 22 | 0 |
+| transfer | direct | active-shuffle | diagonal | 377 | 128 | 153 | 67 | 42 | 36 | 6 | 0 |
+| transfer | direct | active-shuffle | active-source | 377 | 128 | 154 | 75 | 49 | 43 | 6 | 0 |
+| initial | direct | fit | diagonal | 384 | 195 | 151 | 58 | 102 | 59 | 43 | 0 |
+| initial | direct | fit | active-source | 384 | 195 | 143 | 51 | 103 | 53 | 50 | 0 |
+| initial | direct | fit | active-shuffle | 384 | 195 | 119 | 74 | 150 | 78 | 72 | 0 |
+| initial | direct | fit | sorted | 384 | 195 | 123 | 56 | 128 | 60 | 68 | 0 |
+| initial | direct | fit | source | 384 | 195 | 82 | 70 | 183 | 67 | 116 | 0 |
+| initial | direct | fit | shuffle | 384 | 195 | 78 | 72 | 189 | 71 | 118 | 0 |
+| initial | direct | sorted | diagonal | 384 | 123 | 151 | 100 | 72 | 45 | 27 | 0 |
+| initial | direct | source | active-source | 384 | 82 | 143 | 101 | 40 | 31 | 9 | 0 |
+| initial | direct | shuffle | active-shuffle | 384 | 78 | 119 | 72 | 31 | 4 | 27 | 0 |
+| initial | direct | source | sorted | 384 | 82 | 123 | 77 | 36 | 28 | 8 | 0 |
+| initial | direct | shuffle | sorted | 384 | 78 | 123 | 80 | 35 | 31 | 4 | 0 |
+| initial | direct | shuffle | source | 384 | 78 | 82 | 14 | 10 | 4 | 6 | 0 |
+| initial | direct | active-source | diagonal | 384 | 143 | 151 | 66 | 58 | 37 | 21 | 0 |
+| initial | direct | active-shuffle | diagonal | 384 | 119 | 151 | 68 | 36 | 29 | 7 | 0 |
+| initial | direct | active-shuffle | active-source | 384 | 119 | 143 | 63 | 39 | 30 | 9 | 0 |
+
+Measured inference buffers and decoding times excluding loading.
+
+| Panel | Mode | File | Tokens | Unfinished | MiB | Seconds |
+|---|---|---|---:|---:|---:|---:|
+| transfer | direct | padded | 768 | 0 | 3265.31 | 5.99 |
+| transfer | direct | fit | 768 | 0 | 2979.56 | 5.22 |
+| transfer | direct | diagonal | 1207 | 0 | 2979.56 | 7.87 |
+| transfer | direct | source | 1333 | 0 | 2979.56 | 7.66 |
+| transfer | direct | sorted | 1068 | 0 | 2979.56 | 7.12 |
+| transfer | direct | shuffle | 1342 | 0 | 2979.56 | 7.21 |
+| transfer | direct | active-source | 1012 | 0 | 2979.56 | 6.79 |
+| transfer | direct | active-shuffle | 1058 | 0 | 2979.56 | 6.70 |
+| initial | direct | padded | 768 | 0 | 3265.31 | 5.72 |
+| initial | direct | fit | 768 | 0 | 2979.56 | 4.88 |
+| initial | direct | diagonal | 1259 | 0 | 2979.56 | 8.14 |
+| initial | direct | source | 1342 | 0 | 2979.56 | 7.36 |
+| initial | direct | sorted | 1058 | 0 | 2979.56 | 6.56 |
+| initial | direct | shuffle | 1238 | 0 | 2979.56 | 6.64 |
+| initial | direct | active-source | 1149 | 0 | 2979.56 | 7.49 |
+| initial | direct | active-shuffle | 1070 | 0 | 2979.56 | 6.51 |
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 

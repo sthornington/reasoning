@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[Choosing smaller weight groups cut internal error by 27% but cost 34 teacher answers](#did-smaller-groups-preserve-more-reasoning).** At the same 2.28B size, the best of six new arrangements kept 154 of 377 teacher answers. The previous compact file kept 188 and the uncut student kept 249. [Two earlier work edits](#did-the-work-edits-restore-tool-use) still failed every independent search.
+
 **[The compact model now matched the first two work tokens on 15 of 64 questions](#did-the-later-state-edit-get-past-the-second-token)** after previously matching none. Fitting on the opposite premise matched 16. The improvement may reflect a shared pattern of continuation.
 
 **[The better internal signal did not yield better short answers](#did-a-better-reconstruction-help-independent-answers).** The new paired edit kept 191 of 377 teacher successes on the original transfer draw. The earlier fit kept 194. Reversing the new correction kept 192.
@@ -1991,6 +1993,44 @@ Separating the two signals gained two teacher answers and lost five relative to 
 The uncut model changed its prediction on 142 later positions when we held every preceding token fixed and changed the premise. The last column requires the compact model to agree with both predictions. Matching the specific premise during fitting gave no consistent edge on these positions. A common correction by position matched both sides most often, despite getting none of the two-token openings right on its own.
 
 We repeated both references after the interventions and reproduced their earlier counts. The ability to repeat a prefix can help locate a failure. Multiple continuations can solve the same question, so we score [independent answers](#did-a-better-reconstruction-help-independent-answers) separately.
+
+### Did the work edits restore tool use?
+
+**Neither edit completed a single search that the teacher solved.** The paired file made one correct first request. Of its other 187 attempts, 42 answered before searching and 145 produced a malformed request. The matched file made no correct first requests. Giving the models the evidence also exposed a loss. The matched file lost three of the compact baseline’s six readings and the paired file lost two.
+
+| Model | Earlier draw /384 | Changed rules /384 | First request /188 | Search /188 | Supplied reading /48 |
+|---|---:|---:|---:|---:|---:|
+| Original compact | 195 | 191 | 0 | 0 | 6 |
+| Matched | 194 | 191 | 0 | 0 | 3 |
+| Opposite premise | 192 | 191 | 1 | 0 | 3 |
+| Average only | 194 | 191 | 0 | 0 | 4 |
+| Paired | 192 | 191 | 1 | 0 | 4 |
+| Negated correction | 195 | 191 | 0 | 0 | 5 |
+
+The first two columns count correct direct answers on two development sets with 24 tokens. The right three count successes on the same simulated tool tasks the 120B teacher solved. The uncut student made 139 correct first requests, finished 88 searches and kept 41 readings. Fixing the opening of a reasoning trace left the tool problem unresolved.
+
+### Did smaller groups preserve more reasoning?
+
+**All six files reconstructed individual layers more accurately on average. All six kept fewer of the teacher’s answers.** We rebuilt a 2.98B student as a 2.28B model, matching the previous compact file exactly at 2,278,835,968 parameters and 1,097,882,240 bytes including the adapter. The 120B teacher supplied the reference scores. This experiment changed the smaller student’s existing weights.
+
+We kept 304 of 528 groups of sixteen channels in each of 23 feed-forward layers. The previous cut kept 19 of 33 groups of 256. We chose the smaller groups by their individual contributions or by estimating which omitted contributions would cancel. We packed each selection in three orders, moving the connected weights together. Packing affects which groups have to share a scale. We checked the original three-bit integer codes and fitted the scales on training activations. The source and shuffled orders for individual selection were added after the first local check.
+
+| Selection | Packing order | Mean error | Valid /384 | Kept /377 | Reversals /185 | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Uncut student | Original | — | 384 | 249 | 57 | — | — |
+| Previous cut | Original | 0.123835 | 384 | 188 | 1 | — | — |
+| Individual | Original | 0.090647 | 314 | 154 | 2 | 57 | 91 |
+| Individual | By strength | 0.091755 | 305 | 153 | 1 | 69 | 104 |
+| Individual | Shuffled | 0.090765 | 259 | 128 | 6 | 93 | 153 |
+| Joint | Original | 0.104512 | 169 | 85 | 1 | 62 | 165 |
+| Joint | By strength | 0.106098 | 267 | 126 | 3 | 60 | 122 |
+| Joint | Shuffled | 0.104232 | 128 | 63 | 0 | 59 | 184 |
+
+Mean error measures relative squared error on held questions, evidence histories and changes within each kind of pair. It gives each view and layer equal weight. At each packing order, individual selection beat joint selection in 91 of 92 measurements. The best average error fell 26.8% from the previous cut. This test feeds each layer its original inputs. When the whole model runs, errors in one layer can change the inputs to every later layer.
+
+The remaining columns use the original transfer set and independent 24-token replies. Kept counts the 120B teacher’s successes that the student also solved. Reversals require both sides of a premise change. Gained and Lost compare each file with the previous cut on the teacher’s successes. The best new file lost 91 answers, including 55 valid but wrong choices and 36 invalid replies. None ran out of tokens.
+
+**Order matters even when the selected weights are identical.** Packing the joint selection by strength instead of shuffling it raised the count of valid replies by 139 and retained 63 more teacher answers despite a worse internal error. The effect was smaller for the individual selection. Across both choices, no order reached the previous cut. We need to check whether the model still prefers the right option and whether it can express that choice. See the [selection and packing protocol](ACTIVATIONS.md#can-sorting-sixteen-channel-groups-protect-more-reasoning-at-the-same-physical-size) and [full measurements](reports/cognition.md).
 
 ### Was the route failure a wrong choice or a failure to stop?
 

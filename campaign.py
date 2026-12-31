@@ -751,6 +751,9 @@ def sequence_jobs():
                             import dense_scale_reader_trace
                             import dense_scale_recipient
                             import dense_scale_recipient_trial
+                            import dense_scale_sixteen_opening as opening_test
+                            import dense_scale_sixteen_order_trial as group_order
+                            import dense_scale_sixteen_trial as small_groups
                             import dense_scale_start
                             import dense_scale_stop
                             import dense_scale_tail
@@ -1734,9 +1737,19 @@ def sequence_jobs():
                                     yield from path_controls.jobs("split-reader")
                                     yield from split_reader.jobs(path_trial.TOOLS)
                                     yield from path_trial.jobs(path_trial.CHECK)
+                                    yield from small_groups.prepare()
+                                    yield from small_groups.jobs(small_groups.TAG)
+                                    yield from group_order.order.prepare()
+                                    yield from group_order.jobs(small_groups.TAG)
+                                    for suite in (small_groups.FIRST, small_groups.SECOND, small_groups.TOOLS):
+                                        yield from small_groups.jobs(suite)
+                                        yield from group_order.jobs(suite)
+                                    yield from opening_test.jobs()
                                     yield from path_trial.jobs(dense_scale_transfer.LONG)
                                     yield from split_reader.jobs(dense_scale_transfer.LONG)
                                     yield from path_boundary.jobs()
+                                    yield from small_groups.jobs(dense_scale_transfer.LONG)
+                                    yield from group_order.jobs(dense_scale_transfer.LONG)
                                     for suite in dense_scale_entry_trial.previous.MODES:
                                         yield from dense_scale_entry_trial.jobs(suite)
                                     yield from dense_scale_command_trace.jobs()
