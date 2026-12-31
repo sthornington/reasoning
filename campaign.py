@@ -522,6 +522,7 @@ def sequence_jobs():
                             import dense_margin
                             import dense_narrow_trial
                             import dense_number_actions
+                            import dense_number_history
                             import dense_number_pack
                             import dense_offset_cut
                             import dense_offset_map
@@ -535,6 +536,7 @@ def sequence_jobs():
                             import dense_opening_scope
                             import dense_opening_small
                             import dense_opening_trial
+                            import dense_operand_axis
                             import dense_option_replay
                             import dense_output_path
                             import dense_output_trial
@@ -1004,11 +1006,16 @@ def sequence_jobs():
                                     yield boundary[2]  # Pilot the wide reference.
                                     yield from dense_card_numbers.jobs()
                                     yield from dense_number_pack.jobs()
+                                    numeric_actions = list(dense_number_actions.jobs())
+                                    yield from numeric_actions[:3]
+                                    yield from boundary[3:]
+                                    yield from dense_number_history.jobs()
+                                    axes = list(dense_operand_axis.jobs())
+                                    yield from axes[:2]
                                     yield from alternate_year[1:]
-                                    yield from boundary[3:5]
-                                    yield from dense_number_actions.jobs()
-                                    yield from boundary[5:]
+                                    yield from numeric_actions[3:]
                                     yield boundary[1]  # Teacher, both budgets in one load.
+                                    yield from axes[2:]
                                     yield from fork_widths[12:]
                                     yield from source_trials[4:]
                                     yield from dense_card_panel.jobs()

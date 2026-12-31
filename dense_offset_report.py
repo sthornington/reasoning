@@ -34,6 +34,8 @@ import dense_opening_report as opening
 import dense_opening_rule as opening_rule
 import dense_opening_scope as opening_scope
 import dense_opening_small as smaller_start
+import dense_operand_axis_report as axes
+import dense_pair_budget as budget_pairs
 import dense_parallel_report as parallel
 import dense_parent_slot_report as parent_slot
 import dense_partial_geometry as geometry
@@ -701,6 +703,8 @@ def report(teachers):
         *card_numbers.report(),
         *physical_numbers.report(teachers),
         *boundaries.report(),
+        *axes.report(),
+        *budget_pairs.report(),
         *five.report(),
         *parent_slot.report(teachers),
         *opening_scope.report(),

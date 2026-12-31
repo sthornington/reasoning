@@ -46535,11 +46535,179 @@ The midpoint measures the preference for FACT averaged over matching and wrong n
 
 The [numerical test](ACTIVATIONS.md#which-restored-layers-make-the-verdict-respond-to-a-changed-number) supplies the full evidence history. Each set of four changes one number and reverses the requested relation. Correct verdicts are balanced. The signed log odds average the YES preference on true statements and its negative on false statements. A constant preference for one answer cancels. Only first tokens are evaluated here.
 
-The 192 numerical histories are verified. The 66 layer pairs await testing.
+All placements retain Contrast and restore two additional layers. The signed rule maximizes the mean signed contrast on fitting names. Worst minimizes the worst-token loss averaged over quartets. Minimum is the lowest contrast control.
+
+| First | Second | Fitting contrast | Worst loss | Quartets /24 | Chosen by |
+|---:|---:|---:|---:|---:|---|
+| 0 | 2 | +2.7234 | 1.0688 | 2 | – |
+| 0 | 3 | +2.6034 | 0.8205 | 8 | – |
+| 0 | 7 | +2.1878 | 1.6291 | 0 | – |
+| 0 | 10 | +2.7864 | 1.2243 | 6 | – |
+| 0 | 12 | +2.1400 | 2.7065 | 0 | – |
+| 0 | 13 | +2.8320 | 2.6718 | 0 | – |
+| 0 | 15 | +2.8707 | 1.4956 | 1 | – |
+| 0 | 18 | +2.4059 | 1.7085 | 0 | – |
+| 0 | 20 | +2.4600 | 1.4022 | 1 | – |
+| 0 | 23 | +2.7534 | 2.3382 | 0 | – |
+| 0 | 25 | +2.0349 | 1.2468 | 0 | – |
+| 2 | 3 | +2.7885 | 0.2284 | 24 | – |
+| 2 | 7 | +2.5856 | 0.6156 | 17 | – |
+| 2 | 10 | +3.3086 | 0.5151 | 17 | – |
+| 2 | 12 | +2.6231 | 1.4428 | 2 | – |
+| 2 | 13 | +3.1702 | 1.3173 | 1 | – |
+| 2 | 15 | +3.3913 | 0.4661 | 21 | – |
+| 2 | 18 | +2.6999 | 0.7704 | 8 | – |
+| 2 | 20 | +2.8682 | 0.4784 | 22 | – |
+| 2 | 23 | +3.1636 | 1.0799 | 3 | – |
+| 2 | 25 | +2.4271 | 0.5119 | 21 | – |
+| 3 | 7 | +2.5115 | 0.3293 | 24 | – |
+| 3 | 10 | +2.8168 | 0.3581 | 23 | – |
+| 3 | 12 | +2.4300 | 0.6660 | 13 | – |
+| 3 | 13 | +2.9692 | 0.5835 | 18 | – |
+| 3 | 15 | +3.2331 | 0.2099 | 24 | worst |
+| 3 | 18 | +2.3727 | 0.5165 | 21 | – |
+| 3 | 20 | +2.6620 | 0.2109 | 24 | – |
+| 3 | 23 | +2.9425 | 0.5063 | 20 | – |
+| 3 | 25 | +2.2658 | 0.2572 | 24 | – |
+| 7 | 10 | +2.6875 | 0.5770 | 17 | – |
+| 7 | 12 | +2.6436 | 0.7080 | 11 | – |
+| 7 | 13 | +2.6972 | 1.4433 | 0 | – |
+| 7 | 15 | +2.8154 | 0.6900 | 14 | – |
+| 7 | 18 | +2.3935 | 0.8623 | 7 | – |
+| 7 | 20 | +2.4708 | 0.6390 | 17 | – |
+| 7 | 23 | +2.7301 | 1.3275 | 1 | – |
+| 7 | 25 | +1.9795 | 0.7053 | 14 | – |
+| 10 | 12 | +2.5255 | 0.8115 | 11 | – |
+| 10 | 13 | +3.1586 | 1.1607 | 1 | – |
+| 10 | 15 | +3.3337 | 0.5372 | 18 | – |
+| 10 | 18 | +2.6824 | 0.8865 | 6 | – |
+| 10 | 20 | +2.7381 | 0.5995 | 17 | – |
+| 10 | 23 | +3.0238 | 1.0820 | 4 | – |
+| 10 | 25 | +2.4029 | 0.5206 | 21 | – |
+| 12 | 13 | +2.5784 | 1.2985 | 0 | – |
+| 12 | 15 | +2.7734 | 0.5914 | 15 | – |
+| 12 | 18 | +2.0864 | 1.5827 | 1 | – |
+| 12 | 20 | +2.2002 | 1.2338 | 3 | – |
+| 12 | 23 | +2.4081 | 2.0541 | 0 | – |
+| 12 | 25 | +1.8264 | 1.0176 | 3 | minimum |
+| 13 | 15 | +3.3300 | 0.5145 | 20 | – |
+| 13 | 18 | +2.7683 | 1.6705 | 0 | – |
+| 13 | 20 | +3.0404 | 1.0017 | 2 | – |
+| 13 | 23 | +3.2069 | 1.6086 | 0 | – |
+| 13 | 25 | +2.3785 | 0.8525 | 6 | – |
+| 15 | 18 | +3.0101 | 0.7335 | 12 | – |
+| 15 | 20 | +3.2813 | 0.3283 | 23 | – |
+| 15 | 23 | +3.5113 | 0.7198 | 13 | signed |
+| 15 | 25 | +2.6517 | 0.3375 | 24 | – |
+| 18 | 20 | +2.4509 | 0.7797 | 10 | – |
+| 18 | 23 | +2.7449 | 1.3665 | 0 | – |
+| 18 | 25 | +2.0633 | 0.6241 | 17 | – |
+| 20 | 23 | +3.0212 | 0.8255 | 8 | – |
+| 20 | 25 | +2.3582 | 0.3682 | 24 | – |
+| 23 | 25 | +2.4106 | 0.8171 | 8 | – |
+
+Exploratory stability check. Repeat the original selection on each subset of 11 or six of the 12 fitting names. Keep both numerical changes and all verdicts for a name together. Overlapping subsets reuse the same measurements and do not provide independent replications.
+
+| Rule | Names | Subsets | First | Second | Times selected |
+|---|---:|---:|---:|---:|---:|
+| worst | 11 | 12 | 3 | 15 | 8 |
+| worst | 11 | 12 | 3 | 20 | 4 |
+| worst | 6 | 924 | 3 | 15 | 407 |
+| worst | 6 | 924 | 3 | 20 | 390 |
+| worst | 6 | 924 | 2 | 3 | 127 |
+| signed | 11 | 12 | 15 | 23 | 12 |
+| signed | 6 | 924 | 15 | 23 | 924 |
+
+Of the 66 restorations, 7 solved all 24 fitting quartets. Compare each layer's 11 possible partners with the 55 pairs that omit the layer. These summaries average over other simultaneous restorations. They do not measure a layer in isolation.
+
+| Layer | Minimum with | Maximum with | Mean with | Mean without | Perfect with /11 |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 8 | 1.64 | 12.27 | 0 |
+| 2 | 1 | 24 | 12.55 | 10.09 | 1 |
+| 3 | 8 | 24 | 20.27 | 8.55 | 5 |
+| 7 | 0 | 24 | 11.09 | 10.38 | 1 |
+| 10 | 1 | 23 | 12.82 | 10.04 | 0 |
+| 12 | 0 | 15 | 5.36 | 11.53 | 0 |
+| 13 | 0 | 20 | 4.36 | 11.73 | 0 |
+| 15 | 1 | 24 | 16.82 | 9.24 | 2 |
+| 18 | 0 | 21 | 7.45 | 11.11 | 0 |
+| 20 | 1 | 24 | 13.73 | 9.85 | 2 |
+| 23 | 0 | 20 | 5.18 | 11.56 | 0 |
+| 25 | 0 | 24 | 14.73 | 9.65 | 3 |
+
+These are check exhibits only. Positive signed contrast favors the correct verdict on average. The bias column measures the average preference for YES. Worst loss averages the largest intended-token loss in each quartet. Changes subtract Union on each exhibit before resampling the 12 exhibits 2,000 times.
+
+| Placement | Changed quantity | Signed contrast | Worst loss | Bias | Correct /48 | Quartets /12 | Contrast change | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| dual | magnitude | +5.9025 | +0.0118 | -0.7529 | 48 | 12 | +3.8581 | +3.6637 to +4.0550 |
+| dual | threshold | +5.9364 | +0.0138 | -0.7389 | 48 | 12 | +3.9179 | +3.8118 to +4.0356 |
+| contrast | magnitude | +2.3097 | +0.7773 | -1.7142 | 39 | 4 | +0.2652 | +0.2192 to +0.3174 |
+| contrast | threshold | +2.2903 | +0.8547 | -1.7519 | 39 | 4 | +0.2719 | +0.2079 to +0.3362 |
+| union | magnitude | +2.0444 | +1.0659 | -1.4816 | 38 | 2 | +0.0000 | +0.0000 to +0.0000 |
+| union | threshold | +2.0185 | +1.1489 | -1.5095 | 37 | 1 | +0.0000 | +0.0000 to +0.0000 |
+| restore | magnitude | +2.1269 | +1.4873 | -1.7526 | 36 | 0 | +0.0824 | +0.0152 to +0.1506 |
+| restore | threshold | +2.0951 | +1.5957 | -1.7824 | 36 | 0 | +0.0767 | +0.0009 to +0.1502 |
+| damage | magnitude | +2.5195 | +0.8317 | -2.2135 | 41 | 7 | +0.4751 | +0.3418 to +0.5998 |
+| damage | threshold | +2.5456 | +0.8355 | -2.1939 | 38 | 6 | +0.5271 | +0.4063 to +0.6356 |
+| low | magnitude | +2.4597 | +0.7469 | -1.8076 | 44 | 8 | +0.4153 | +0.3229 to +0.5075 |
+| low | threshold | +2.5026 | +0.7113 | -1.8259 | 43 | 7 | +0.4841 | +0.3887 to +0.5719 |
+| signed | magnitude | +3.4285 | +0.6137 | -2.0316 | 44 | 8 | +1.3841 | +1.3091 to +1.4632 |
+| signed | threshold | +3.3962 | +0.7083 | -2.0698 | 44 | 8 | +1.3778 | +1.2815 to +1.4817 |
+| worst | magnitude | +3.1629 | +0.1946 | -0.6143 | 48 | 12 | +1.1184 | +0.9798 to +1.2491 |
+| worst | threshold | +3.1744 | +0.2125 | -0.6504 | 48 | 12 | +1.1559 | +1.0154 to +1.2822 |
+| minimum | magnitude | +1.8814 | +0.9858 | -1.7328 | 34 | 2 | -0.1630 | -0.2349 to -0.0860 |
+| minimum | threshold | +1.8831 | +0.9815 | -1.7246 | 35 | 2 | -0.1354 | -0.1901 to -0.0860 |
 
 ### Does a stronger numerical comparison survive export and autonomous lookup?
 
 The [physical comparison](ACTIVATIONS.md#does-a-rule-learned-from-numerical-comparisons-preserve-autonomous-judgment) freezes the selected layers before autonomous generation. The diagnostic below uses familiar development panels.
+
+The three rules use only the first half of the numerical histories. Owner identifies the physical placement. A repeated owner carries no independent evidence. Bytes include the adapter.
+
+| Rule | Owner | Wide layers | Parameters | Bytes |
+|---|---|---|---:|---:|
+| signed | signed | 4, 5, 8, 15, 17, 21, 22, 23 | 2,820,942,848 | 1,340,765,568 |
+| worst | worst | 3, 4, 5, 8, 15, 17, 21, 22 | 2,820,942,848 | 1,340,765,568 |
+| minimum | minimum | 4, 5, 8, 12, 17, 21, 22, 25 | 2,820,942,848 | 1,340,765,568 |
+
+Reopened physical files, with no gates or adaptive selection at inference
+
+These are check exhibits only. Positive signed contrast favors the correct verdict on average. The bias column measures the average preference for YES. Worst loss averages the largest intended-token loss in each quartet. Changes subtract Union on each exhibit before resampling the 12 exhibits 2,000 times.
+
+| Placement | Changed quantity | Signed contrast | Worst loss | Bias | Correct /48 | Quartets /12 | Contrast change | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| dual | magnitude | +5.9025 | +0.0118 | -0.7529 | 48 | 12 | +3.8674 | +3.6756 to +4.0515 |
+| dual | threshold | +5.9364 | +0.0138 | -0.7389 | 48 | 12 | +3.9246 | +3.8106 to +4.0488 |
+| contrast | magnitude | +2.2848 | +0.7250 | -1.6606 | 42 | 6 | +0.2497 | +0.1968 to +0.3034 |
+| contrast | threshold | +2.2578 | +0.8083 | -1.7106 | 39 | 5 | +0.2460 | +0.1875 to +0.3110 |
+| union | magnitude | +2.0351 | +1.0174 | -1.4228 | 38 | 2 | +0.0000 | +0.0000 to +0.0000 |
+| union | threshold | +2.0118 | +1.0804 | -1.4413 | 37 | 1 | +0.0000 | +0.0000 to +0.0000 |
+| signed | magnitude | +3.3917 | +0.5411 | -1.9211 | 48 | 12 | +1.3565 | +1.2767 to +1.4350 |
+| signed | threshold | +3.3529 | +0.6471 | -1.9765 | 44 | 8 | +1.3411 | +1.2448 to +1.4537 |
+| worst | magnitude | +3.1285 | +0.1954 | -0.5956 | 48 | 12 | +1.0933 | +0.9504 to +1.2279 |
+| worst | threshold | +3.1291 | +0.2188 | -0.6399 | 48 | 12 | +1.1173 | +0.9792 to +1.2425 |
+| minimum | magnitude | +1.8581 | +0.9697 | -1.7258 | 34 | 2 | -0.1771 | -0.2376 to -0.1135 |
+| minimum | threshold | +1.8733 | +0.9809 | -1.7260 | 34 | 1 | -0.1385 | -0.2239 to -0.0643 |
+
+Physical minus simulated measurements use both kinds of number change together. Changed counts any first-token disagreement across the entire vocabulary. Dual was reopened at both ends and must match the original wide execution exactly.
+
+| File | Changed /96 | Contrast change | Worst loss change | Bias change | Quartet change |
+|---|---:|---:|---:|---:|---:|
+| dual | 0 | +0.0000 | +0.0000 | +0.0000 | 0 |
+| contrast | 5 | -0.0287 | -0.0494 | +0.0475 | 3 |
+| union | 0 | -0.0080 | -0.0585 | +0.0635 | 0 |
+| signed | 4 | -0.0401 | -0.0669 | +0.1019 | 4 |
+| worst | 0 | -0.0398 | +0.0036 | +0.0146 | 0 |
+| minimum | 1 | -0.0166 | -0.0084 | +0.0028 | -1 |
+
+For each of 12 check exhibits average the two contrast changes, then resample exhibits 2,000 times. Turnover counts individual quartets.
+
+| First | Second | Contrast change | 95% interval | Quartets gained | Quartets lost |
+|---|---|---:|---|---:|---:|
+| signed | minimum | +1.5066 | +1.3969 to +1.6108 | 17 | 0 |
+| signed | union | +1.3488 | +1.2692 to +1.4407 | 17 | 0 |
+| worst | union | +1.1053 | +0.9711 to +1.2318 | 21 | 0 |
+| worst | minimum | +1.2631 | +1.0917 to +1.4210 | 21 | 0 |
 
 This exploratory split keeps pairs with both exact call sequences and both correct citations. Above and below compare tenths with the same integer. Whole means that the integer parts differ. The denominator is specific to each model. Months and names repeat across conditions. Every tie here is at 7.2. These fractions cannot isolate an effect of equality by themselves.
 
@@ -46551,6 +46719,126 @@ This exploratory split keeps pairs with both exact call sequences and both corre
 | restore | 3/10 | 2/12 | 2/5 | 0/2 | 2 |
 | damage | 2/11 | 3/12 | 2/2 | 0/5 | 5 |
 | low | 4/15 | 4/14 | 3/5 | 0/5 | 5 |
+| signed | 2/6 | 2/7 | 1/3 | 0/3 | 3 |
+| worst | 2/4 | 3/5 | 2/2 | 1/3 | 2 |
+| minimum | 4/11 | 5/12 | 3/7 | 0/6 | 6 |
+
+For each teacher budget keep opposite-question pairs solved by the teacher. Both student files must find their own evidence. Resample names within each catalog 2,000 times to estimate intervals for the net count.
+
+| First | Second | Budget | First kept | Second kept | Gained | Lost | Net | 95% interval |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| signed | union | 24 | 2 | 3 | 0 | 1 | -1 | -3 to +0 |
+| signed | union | 768 | 5 | 11 | 0 | 6 | -6 | -10 to -2 |
+| signed | minimum | 24 | 2 | 0 | 2 | 0 | 2 | +0 to +5 |
+| signed | minimum | 768 | 5 | 12 | 5 | 12 | -7 | -12 to -3 |
+| signed | dual | 24 | 2 | 10 | 0 | 8 | -8 | -13 to -3 |
+| signed | dual | 768 | 5 | 50 | 1 | 46 | -45 | -54 to -35 |
+| worst | union | 24 | 3 | 3 | 1 | 1 | 0 | -3 to +3 |
+| worst | union | 768 | 8 | 11 | 2 | 5 | -3 | -8 to +2 |
+| worst | minimum | 24 | 3 | 0 | 3 | 0 | 3 | +0 to +6 |
+| worst | minimum | 768 | 8 | 12 | 8 | 12 | -4 | -9 to +0 |
+| worst | dual | 24 | 3 | 10 | 0 | 7 | -7 | -12 to -3 |
+| worst | dual | 768 | 8 | 50 | 1 | 43 | -42 | -51 to -33 |
+| minimum | union | 24 | 0 | 3 | 0 | 3 | -3 | -6 to +0 |
+| minimum | union | 768 | 12 | 11 | 9 | 8 | 1 | -3 to +5 |
+| minimum | dual | 24 | 0 | 10 | 0 | 10 | -10 | -16 to -5 |
+| minimum | dual | 768 | 12 | 50 | 4 | 42 | -38 | -47 to -29 |
+
+We examined final actions after a correct opening and sufficient evidence on searches the longer-budget teacher solved. Extra means a grounded correct answer with unnecessary calls. Wrong verdict requires the right card and measurement. A citation error takes priority over a simultaneous verdict error. Unfinished covers additional lookups without a final answer, invalid output and truncation.
+
+| File and policy | Reached evidence | Solved | Extra | Wrong verdict | Bad citation | Unfinished |
+|---|---:|---:|---:|---:|---:|---:|
+| dual | 162 | 123 | 10 | 28 | 1 | 0 |
+| contrast | 53 | 31 | 3 | 18 | 0 | 1 |
+| union | 131 | 61 | 18 | 51 | 1 | 0 |
+| restore | 72 | 41 | 1 | 30 | 0 | 0 |
+| damage | 117 | 48 | 11 | 42 | 2 | 14 |
+| low | 111 | 61 | 4 | 42 | 3 | 1 |
+| signed | 60 | 33 | 2 | 22 | 0 | 3 |
+| worst | 52 | 29 | 0 | 16 | 0 | 7 |
+| minimum | 97 | 59 | 2 | 34 | 2 | 0 |
+
+As a separate reasoning check, pair all 192 searches by exhibit and evidence condition. Each pair asks complementary questions about the same measurement. Supported requires the exact calls and the correct citations in both versions. The next three columns count identical answers and two reversed but incorrect verdicts among supported pairs. Solved requires both decisions correct. The supported subset can differ across files.
+
+| File and policy | Supported | YES twice | NO twice | Both wrong | Solved /96 | Kept at 24 /14 | Kept at 768 /93 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| dual | 71 | 8 | 9 | 2 | 52 | 10 | 50 |
+| contrast | 17 | 9 | 0 | 0 | 8 | 3 | 8 |
+| union | 41 | 30 | 0 | 0 | 11 | 3 | 11 |
+| restore | 29 | 22 | 0 | 0 | 7 | 3 | 7 |
+| damage | 30 | 23 | 0 | 0 | 7 | 0 | 7 |
+| low | 39 | 26 | 2 | 0 | 11 | 2 | 11 |
+| signed | 19 | 14 | 0 | 0 | 5 | 2 | 5 |
+| worst | 14 | 6 | 0 | 0 | 8 | 3 | 8 |
+| minimum | 36 | 24 | 0 | 0 | 12 | 0 | 12 |
+
+Restrict each comparison to the same pairs where both files made the minimal calls and cited the correct card and measurement twice, and the 768-token teacher solved both questions. Gains and losses are relative to wide Dual. This selection isolates the remaining verdict gap on shared evidence. It excludes failures to reach that evidence.
+
+| File and policy | Shared pairs | Dual solved | File solved | Gained | Lost | File said YES twice |
+|---|---:|---:|---:|---:|---:|---:|
+| contrast | 17 | 11 | 8 | 2 | 5 | 9 |
+| union | 39 | 26 | 11 | 2 | 17 | 28 |
+| restore | 24 | 17 | 7 | 0 | 10 | 17 |
+| damage | 27 | 16 | 7 | 0 | 9 | 20 |
+| low | 32 | 22 | 11 | 2 | 13 | 19 |
+| signed | 18 | 11 | 5 | 1 | 7 | 13 |
+| worst | 14 | 9 | 8 | 1 | 2 | 6 |
+| minimum | 28 | 19 | 11 | 3 | 11 | 17 |
+
+The task suffix gives the teacher budget per action. Gained and lost compare individual teacher successes against the physical Contrast cut on this runner.
+
+| File and policy | Task | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| dual | search · 24 | 127 | 47 | 38 | 9 | 25 | 0 |
+| dual | reading · 24 | 40 | 33 | 30 | 3 | 19 | 0 |
+| dual | search · 768 | 127 | 188 | 123 | 65 | 97 | 5 |
+| dual | reading · 768 | 40 | 48 | 40 | 8 | 26 | 2 |
+| contrast | search · 24 | 31 | 47 | 13 | 34 | 0 | 0 |
+| contrast | reading · 24 | 16 | 33 | 11 | 22 | 0 | 0 |
+| contrast | search · 768 | 31 | 188 | 31 | 157 | 0 | 0 |
+| contrast | reading · 768 | 16 | 48 | 16 | 32 | 0 | 0 |
+| union | search · 24 | 63 | 47 | 20 | 27 | 7 | 0 |
+| union | reading · 24 | 24 | 33 | 13 | 20 | 4 | 2 |
+| union | search · 768 | 63 | 188 | 61 | 127 | 32 | 2 |
+| union | reading · 768 | 24 | 48 | 24 | 24 | 10 | 2 |
+| restore | search · 24 | 42 | 47 | 13 | 34 | 3 | 3 |
+| restore | reading · 24 | 29 | 33 | 16 | 17 | 7 | 2 |
+| restore | search · 768 | 42 | 188 | 41 | 147 | 23 | 13 |
+| restore | reading · 768 | 29 | 48 | 29 | 19 | 15 | 2 |
+| damage | search · 24 | 49 | 47 | 17 | 30 | 8 | 4 |
+| damage | reading · 24 | 22 | 33 | 14 | 19 | 5 | 2 |
+| damage | search · 768 | 49 | 188 | 48 | 140 | 24 | 7 |
+| damage | reading · 768 | 22 | 48 | 22 | 26 | 8 | 2 |
+| low | search · 24 | 62 | 47 | 15 | 32 | 4 | 2 |
+| low | reading · 24 | 18 | 33 | 12 | 21 | 2 | 1 |
+| low | search · 768 | 62 | 188 | 61 | 127 | 36 | 6 |
+| low | reading · 768 | 18 | 48 | 18 | 30 | 4 | 2 |
+| signed | search · 24 | 33 | 47 | 13 | 34 | 3 | 3 |
+| signed | reading · 24 | 20 | 33 | 12 | 21 | 3 | 2 |
+| signed | search · 768 | 33 | 188 | 33 | 155 | 11 | 9 |
+| signed | reading · 768 | 20 | 48 | 20 | 28 | 6 | 2 |
+| worst | search · 24 | 29 | 47 | 12 | 35 | 3 | 4 |
+| worst | reading · 24 | 11 | 33 | 4 | 29 | 0 | 7 |
+| worst | search · 768 | 29 | 188 | 29 | 159 | 11 | 13 |
+| worst | reading · 768 | 11 | 48 | 11 | 37 | 2 | 7 |
+| minimum | search · 24 | 59 | 47 | 8 | 39 | 4 | 9 |
+| minimum | reading · 24 | 29 | 33 | 20 | 13 | 9 | 0 |
+| minimum | search · 768 | 59 | 188 | 59 | 129 | 45 | 17 |
+| minimum | reading · 768 | 29 | 48 | 29 | 19 | 13 | 0 |
+
+First-order batched generation includes prompt processing and excludes tool latency, loading and scoring. These allocations do not measure peak memory.
+
+| File | Buffers MiB | Host gates MiB | Switches | Switch ms | Seconds | Tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| dual | 3,585.38 | 0.00 | 0 | 0.00 | 30.476 | 4971 |
+| contrast | 3,391.78 | 0.00 | 0 | 0.00 | 25.409 | 5366 |
+| union | 3,411.16 | 13.54 | 0 | 0.00 | 26.899 | 5100 |
+| restore | 3,411.16 | 0.00 | 0 | 0.00 | 20.583 | 4042 |
+| damage | 3,411.16 | 0.00 | 0 | 0.00 | 27.588 | 5008 |
+| low | 3,411.16 | 0.00 | 0 | 0.00 | 26.904 | 4859 |
+| signed | 3,411.16 | 0.00 | 0 | 0.00 | 26.571 | 5422 |
+| worst | 3,411.16 | 0.00 | 0 | 0.00 | 25.765 | 5268 |
+| minimum | 3,411.16 | 0.00 | 0 | 0.00 | 24.404 | 4388 |
 
 ### Does the student use the relevant record at and around a tie?
 
@@ -46564,6 +46852,51 @@ Cited requires the right card and value. Correct also requires the verdict. Answ
 | dual | Tenths | 96 | 96 | 73 | 48 | 21 | 24 | 5 |
 | dual | Whole | 96 | 96 | 96 | 48 | 0 | 24 | 24 |
 | dual | All | 240 | 240 | 205 | 120 | 33 | 60 | 29 |
+| contrast | Tie | 48 | 48 | 25 | 24 | 1 | 12 | 0 |
+| contrast | Tenths | 96 | 96 | 70 | 48 | 18 | 24 | 3 |
+| contrast | Whole | 96 | 96 | 86 | 48 | 4 | 24 | 17 |
+| contrast | All | 240 | 240 | 181 | 120 | 23 | 60 | 20 |
+| union | Tie | 48 | 48 | 24 | 24 | 0 | 12 | 0 |
+| union | Tenths | 96 | 96 | 67 | 48 | 19 | 24 | 0 |
+| union | Whole | 96 | 96 | 89 | 48 | 3 | 24 | 19 |
+| union | All | 240 | 240 | 180 | 120 | 22 | 60 | 19 |
+| signed | Tie | 48 | 48 | 25 | 24 | 1 | 12 | 0 |
+| signed | Tenths | 96 | 96 | 62 | 48 | 12 | 24 | 1 |
+| signed | Whole | 96 | 95 | 82 | 47 | 5 | 24 | 14 |
+| signed | All | 240 | 239 | 169 | 119 | 18 | 60 | 15 |
+| worst | Tie | 48 | 48 | 24 | 24 | 0 | 12 | 0 |
+| worst | Tenths | 96 | 94 | 62 | 46 | 14 | 24 | 0 |
+| worst | Whole | 96 | 91 | 82 | 44 | 5 | 24 | 14 |
+| worst | All | 240 | 233 | 168 | 114 | 19 | 60 | 14 |
+| minimum | Tie | 48 | 48 | 25 | 24 | 1 | 12 | 0 |
+| minimum | Tenths | 96 | 94 | 69 | 48 | 19 | 24 | 2 |
+| minimum | Whole | 96 | 96 | 88 | 48 | 4 | 24 | 18 |
+| minimum | All | 240 | 238 | 182 | 120 | 24 | 60 | 20 |
+| reopen | Tie | 48 | 48 | 36 | 24 | 12 | 12 | 0 |
+| reopen | Tenths | 96 | 96 | 73 | 48 | 21 | 24 | 5 |
+| reopen | Whole | 96 | 96 | 96 | 48 | 0 | 24 | 24 |
+| reopen | All | 240 | 240 | 205 | 120 | 33 | 60 | 29 |
+
+Gains and losses in complete groups for the first file versus the second, either on all groups or on a teacher's successes. The intervals resample 12 exhibit names 2,000 times with all changes to one name kept together.
+
+| First | Second | Change | Reference | Groups | Gained | Lost | Net | 95% interval |
+|---|---|---|---|---:|---:|---:|---:|---|
+| union | dual | Tie | All | 12 | 0 | 0 | 0 | +0 to +0 |
+| union | dual | Tenths | All | 24 | 0 | 5 | -5 | -8 to -2 |
+| union | dual | Whole | All | 24 | 0 | 5 | -5 | -8 to -2 |
+| union | dual | All | All | 60 | 0 | 10 | -10 | -14 to -6 |
+| worst | union | Tie | All | 12 | 0 | 0 | 0 | +0 to +0 |
+| worst | union | Tenths | All | 24 | 0 | 0 | 0 | +0 to +0 |
+| worst | union | Whole | All | 24 | 1 | 6 | -5 | -8 to -2 |
+| worst | union | All | All | 60 | 1 | 6 | -5 | -8 to -2 |
+| signed | union | Tie | All | 12 | 0 | 0 | 0 | +0 to +0 |
+| signed | union | Tenths | All | 24 | 1 | 0 | 1 | +0 to +3 |
+| signed | union | Whole | All | 24 | 1 | 6 | -5 | -8 to -2 |
+| signed | union | All | All | 60 | 2 | 6 | -4 | -8 to +0 |
+| worst | minimum | Tie | All | 12 | 0 | 0 | 0 | +0 to +0 |
+| worst | minimum | Tenths | All | 24 | 0 | 2 | -2 | -5 to +0 |
+| worst | minimum | Whole | All | 24 | 4 | 8 | -4 | -7 to -1 |
+| worst | minimum | All | All | 60 | 4 | 10 | -6 | -9 to -3 |
 
 Exploratory breakdown after observing the wide student. Hold the actual value and threshold fixed. Step is the actual value minus the threshold. Raise the unrelated value from two tenths below to two tenths above the threshold. Follows means the verdict changes as if the unrelated value were the target. Opposes means it changes in the opposite direction. Only pairs with correct citations twice are classified. Each row covers 12 names.
 
@@ -46579,12 +46912,95 @@ Exploratory breakdown after observing the wide student. Hold the actual value an
 | dual | +0.1 | less than | 2 | 0 | 0 | 10 | 0 |
 | dual | +1.0 | at least | 12 | 0 | 0 | 0 | 0 |
 | dual | +1.0 | less than | 12 | 0 | 0 | 0 | 0 |
+| contrast | -1.0 | at least | 11 | 1 | 0 | 0 | 0 |
+| contrast | -1.0 | less than | 9 | 1 | 0 | 2 | 0 |
+| contrast | -0.1 | at least | 1 | 4 | 0 | 7 | 0 |
+| contrast | -0.1 | less than | 10 | 0 | 1 | 1 | 0 |
+| contrast | +0.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| contrast | +0.0 | less than | 0 | 11 | 0 | 1 | 0 |
+| contrast | +0.1 | at least | 12 | 0 | 0 | 0 | 0 |
+| contrast | +0.1 | less than | 3 | 0 | 0 | 9 | 0 |
+| contrast | +1.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| contrast | +1.0 | less than | 9 | 1 | 0 | 2 | 0 |
+| union | -1.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| union | -1.0 | less than | 11 | 1 | 0 | 0 | 0 |
+| union | -0.1 | at least | 0 | 3 | 0 | 9 | 0 |
+| union | -0.1 | less than | 12 | 0 | 0 | 0 | 0 |
+| union | +0.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| union | +0.0 | less than | 0 | 12 | 0 | 0 | 0 |
+| union | +0.1 | at least | 12 | 0 | 0 | 0 | 0 |
+| union | +0.1 | less than | 0 | 2 | 0 | 10 | 0 |
+| union | +1.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| union | +1.0 | less than | 8 | 1 | 0 | 3 | 0 |
+| signed | -1.0 | at least | 10 | 1 | 1 | 0 | 0 |
+| signed | -1.0 | less than | 12 | 0 | 0 | 0 | 0 |
+| signed | -0.1 | at least | 1 | 8 | 0 | 3 | 0 |
+| signed | -0.1 | less than | 12 | 0 | 0 | 0 | 0 |
+| signed | +0.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| signed | +0.0 | less than | 0 | 11 | 0 | 1 | 0 |
+| signed | +0.1 | at least | 12 | 0 | 0 | 0 | 0 |
+| signed | +0.1 | less than | 0 | 3 | 0 | 9 | 0 |
+| signed | +1.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| signed | +1.0 | less than | 4 | 3 | 1 | 3 | 1 |
+| worst | -1.0 | at least | 10 | 1 | 1 | 0 | 0 |
+| worst | -1.0 | less than | 12 | 0 | 0 | 0 | 0 |
+| worst | -0.1 | at least | 0 | 8 | 0 | 4 | 0 |
+| worst | -0.1 | less than | 12 | 0 | 0 | 0 | 0 |
+| worst | +0.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| worst | +0.0 | less than | 0 | 12 | 0 | 0 | 0 |
+| worst | +0.1 | at least | 12 | 0 | 0 | 0 | 0 |
+| worst | +0.1 | less than | 0 | 0 | 0 | 10 | 2 |
+| worst | +1.0 | at least | 11 | 0 | 0 | 0 | 1 |
+| worst | +1.0 | less than | 4 | 1 | 0 | 4 | 3 |
+| minimum | -1.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| minimum | -1.0 | less than | 8 | 0 | 0 | 4 | 0 |
+| minimum | -0.1 | at least | 0 | 1 | 0 | 11 | 0 |
+| minimum | -0.1 | less than | 12 | 0 | 0 | 0 | 0 |
+| minimum | +0.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| minimum | +0.0 | less than | 0 | 11 | 0 | 1 | 0 |
+| minimum | +0.1 | at least | 12 | 0 | 0 | 0 | 0 |
+| minimum | +0.1 | less than | 2 | 2 | 0 | 6 | 2 |
+| minimum | +1.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| minimum | +1.0 | less than | 10 | 2 | 0 | 0 | 0 |
+| reopen | -1.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| reopen | -1.0 | less than | 12 | 0 | 0 | 0 | 0 |
+| reopen | -0.1 | at least | 3 | 1 | 0 | 8 | 0 |
+| reopen | -0.1 | less than | 9 | 0 | 0 | 3 | 0 |
+| reopen | +0.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| reopen | +0.0 | less than | 0 | 0 | 0 | 12 | 0 |
+| reopen | +0.1 | at least | 12 | 0 | 0 | 0 | 0 |
+| reopen | +0.1 | less than | 2 | 0 | 0 | 10 | 0 |
+| reopen | +1.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| reopen | +1.0 | less than | 12 | 0 | 0 | 0 | 0 |
 
 First-order batched generation time includes prompt processing and excludes loading. The teacher and students use different engines and batch sizes. Compare times within the same engine. Buffers are allocated amounts, not peak memory.
 
 | File | Physical owner | Buffers MiB | Seconds | Generated tokens |
 |---|---|---:|---:|---:|
 | dual | dual | 3,585.38 | 12.91 | 2400 |
+| contrast | contrast | 3,391.78 | 11.39 | 2400 |
+| union | union | 3,411.16 | 11.45 | 2400 |
+| signed | signed | 3,411.16 | 11.53 | 2395 |
+| worst | worst | 3,411.16 | 11.34 | 2381 |
+| minimum | minimum | 3,411.16 | 11.44 | 2400 |
+| reopen | dual | 3,585.38 | 12.86 | 2400 |
+
+### Which digit acts as the other operand?
+
+The [independent crossings](ACTIVATIONS.md#does-the-other-observation-replace-the-threshold) use 384 verified prompts. Only one digit of the unrelated observation changes within a comparison. In one setting the change crosses the relevant value alone, in another the threshold alone, and in a third both. The two single crossings change the extra value by two tenths. They differ in the distance between the target and the threshold. These are supplied first-token tests.
+
+### Can a short intervention sweep predict the best unmeasured pair?
+
+The [short sweep](ACTIVATIONS.md#how-much-of-a-pair-search-could-we-skip) simulates predicting one unmeasured intervention using combinations with two reference layers. Use fitting names only. Higher is better in both columns of scores because the loss is negated. The first search is exploratory. The rule for the 60 exchanges was specified before testing those exchanges.
+
+Cost counts the initial placements revealed for each choice of references. Trials counts overlapping choices of references. Advantage is the actual score of the predicted winner minus the mean withheld score. Regret is the gap to the best withheld score. Best counts exact wins including ties. Improved counts how often the proposed extra measurement beats the best revealed score. Extra gain averages the improvement when keeping the best of the revealed and proposed placements, including zeros.
+
+| Criterion | Cost | Trials | Withheld | Advantage | Regret | Best | Improved | Extra gain |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Signed comparison | 21 | 66 | 45 | +0.6627 | 0.1047 | 17 | 34 | 0.1189 |
+| Negative worst loss | 21 | 66 | 45 | +0.6818 | 0.0307 | 38 | 40 | 0.0689 |
+
+This analysis reuses an exhaustive sweep. It estimates potential search cost and does not independently replicate the selection rule. No scores on check names or tool tasks entered the predictions.
 
 ### Does the rotated direction transfer to five clues?
 

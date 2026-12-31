@@ -4,15 +4,19 @@ set -eu
 cd "$(dirname "$0")"
 last=""
 recovery=""
+numbers=""
 while true; do
     # The archive rebuild takes about 40 minutes on the GB10. While transfer
     # trials are active, only refresh their section with the same validators.
     recent=$(python3 recovery_refresh.py --recent)
-    if [[ -n "$recent" ]]; then
+    numeric=$(python3 numerical_refresh.py --recent)
+    if [[ -n "$numeric" && "$numeric" != "$numbers" ]]; then
+        if python3 numerical_refresh.py && python3 publish.py; then numbers="$numeric"; fi
+    elif [[ -n "$recent" ]]; then
         if [[ "$recent" != "$recovery" ]]; then
             if python3 recovery_refresh.py && python3 publish.py; then recovery="$recent"; fi
         fi
-    else
+    elif [[ -z "$numeric" ]]; then
         latest=$(find .local/results/inquiry -type f \( -name '*.json' -o -name validated \) -printf '%T@\n' | sort -n | tail -n 1)
         if [[ "$latest" != "$last" ]]; then
             if python3 inquiry_report.py && python3 publish.py; then last="$latest"; fi

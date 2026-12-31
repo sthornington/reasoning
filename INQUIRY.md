@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**A same-size placement recovered all 96 first decisions on simple numerical comparisons, then solved only 29 of 192 searches.** Layers 3 and 15 [retained all four answers together](#did-the-numerical-result-survive-physical-export) in each of 24 check groups. On autonomous tasks the file [lost many of the first calls](#did-preserving-the-weakest-verdict-help-complete-searches). The method recovered a narrow skill and left a large deficit in tool use.
+
 **Wide Dual cited the right number 240 times out of 240, yet changing an unrelated observation flipped 33 of its 120 matched decisions.** Every flip went in the direction expected if it used the extra number as the threshold. [The controlled reading test](#which-number-did-the-wider-student-compare-against) isolates a failure that predates the latest compression. More than one mechanism could explain this pattern.
 
 **Protecting the layers that changed the most next-token decisions when silenced still lost all 17 games won by the wider student.** That file kept 24 of the teacher's 80 unaided pairs and only one of 16 pairs with evidence supplied. [Three equal-size files](#which-skills-survived-the-contrast-cut) each preserved 14 grid pairs, yet differed sharply on ordering and games.
@@ -11559,7 +11561,63 @@ We then required the calls and citations to be right on **both** versions, and t
 
 Across all 96 pairs the forward switch solved 12 and the static union 11. More successful individual searches did not imply better performance on opposite questions. Wide Dual itself solved 52 pairs. The 768-token teacher solved 93 and the 24-token teacher solved 14. These gaps leave no evidence of broad conservation.
 
-The [numerical test](ACTIVATIONS.md#which-restored-layers-make-the-verdict-respond-to-a-changed-number) supplies an identical two-call history for each question, varies either the measurement or the threshold and reverses the requested relation. We will [compare all 66 eligible layer pairs](reports/cognition.md#which-layer-pairs-restore-sensitivity-to-numerical-comparisons) on new examples. A constant preference for YES cancels from the signed comparison score. A separate measure checks the weakest answer among each set of four.
+The [numerical test](ACTIVATIONS.md#which-restored-layers-make-the-verdict-respond-to-a-changed-number) supplies an identical two-call history for each question, varies either the measurement or the threshold and reverses the requested relation. We [compared all 66 eligible layer pairs](reports/cognition.md#which-layer-pairs-restore-sensitivity-to-numerical-comparisons) on new examples. A constant preference for YES cancels from the signed comparison score. A separate measure checks the weakest answer among each set of four.
+
+### Which pair of layers preserved all four numerical decisions?
+
+**Restoring layers 3 and 15 gave the correct first token on all 96 check histories in the reversible test.** We kept six layers from Contrast wide and tested every pair among the other 12 adapted layers. The fitting names chose the winners. Each check name supplied one group of four questions varying a measurement and another group varying a threshold. Both directions of comparison had to work on both sides of a change.
+
+| Selection | Added layers | Fitting groups /24 | Check groups /24 | Correct starts /96 |
+|---|---|---:|---:|---:|
+| Wide Dual | All | 24 | 24 | 96 |
+| Contrast | None | 3 | 8 | 78 |
+| Union | 0, 25 | 0 | 3 | 75 |
+| Largest signed comparison | 15, 23 | 13 | 16 | 88 |
+| Smallest worst loss | 3, 15 | 24 | 24 | 96 |
+| Smallest signed comparison | 12, 25 | 3 | 4 | 69 |
+
+The signed rule rewarded the average shift toward the right verdict, canceling a constant preference for one answer. The worst-loss rule protected the least likely correct answer within each group of four. The first produced a larger average shift, yet missed eight decisions on the check names. The second kept the entire group correct. On these simple histories the signed selection favored NO by 2.05 log-odds units on average. The worst-loss selection favored NO by 0.63. This is a different setup from autonomous searches where several files often repeated YES.
+
+**Layer 3 was more reproducible than its partner.** In an exploratory [selection stability analysis](reports/cognition.md#which-layer-pairs-restore-sensitivity-to-numerical-comparisons), all 924 subsets of six fitting names selected layer 3 under the worst-loss rule. Its partner was 15 on 407 subsets, 20 on 390 and 2 on 127. All subsets selected 15 and 23 under the signed rule. These overlapping subsets use the same data. Seven of the 66 pairs achieved perfect fitting accuracy. Layer 3 occurred in five of the seven.
+
+These measurements use simulated numerical histories with no irrelevant observation and no equality cases. They establish a result on first tokens. Independent export, autonomous calls and decisions with distracting information are separate tests.
+
+### Did the numerical result survive physical export?
+
+**Yes for the first verdict token on the same check histories.** The choice of 3 and 15 retained all 24 groups, versus three for Union at the same cost. It gained 21 complete groups and lost none. Every decision repeated in reverse order. The original wide file reproduced the simulated baseline, and the wide, Contrast and Union references repeated at the end.
+
+| Deployment | First tokens /96 | Measurement groups /12 | Threshold groups /12 | Changed from simulation /96 |
+|---|---:|---:|---:|---:|
+| Wide Dual | 96 | 12 | 12 | 0 |
+| Contrast | 81 | 6 | 5 | 5 |
+| Union | 75 | 2 | 1 | 0 |
+| Signed, 15 and 23 | 92 | 12 | 8 | 4 |
+| Worst loss, 3 and 15 | 96 | 12 | 12 | 0 |
+| Minimum, 12 and 25 | 68 | 2 | 1 | 1 |
+
+Each of the last three [physical exports](reports/cognition.md#does-a-stronger-numerical-comparison-survive-export-and-autonomous-lookup) has 2,820,942,848 parameters and 1,340,765,568 weight bytes including its adapter. That is 12% fewer weight bytes than wide Dual. Matching the wide file on these choices did not reproduce its confidence. With a changing threshold, the average loss on the hardest verdict in each group was 0.219 versus 0.014 for wide Dual.
+
+### Did preserving the weakest verdict help complete searches?
+
+**The predicted advantage failed to transfer.** The worst-loss selection preserved 24 of 24 simple groups and the minimum-contrast control just three. On searches, the worst-loss file solved eight complete pairs and the control solved 12. The two files shared none of the pairs they solved among the longer-budget teacher's successes. Union solved 11. The net loss of three to Union had a paired 95% interval from −8 to +2. This experiment gives no reliable evidence of improvement on autonomous decisions.
+
+| Physical file | Correct first /188 | Then enough evidence /188 | Then solved /188 | All searches /192 | Paired /96 | Readings /48 | Kept at 24 /47 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Wide Dual | 162 | 162 | 123 | 127 | 52 | 40 | 38 |
+| Union | 133 | 131 | 61 | 63 | 11 | 24 | 20 |
+| Signed | 61 | 60 | 33 | 33 | 5 | 20 | 13 |
+| Worst loss | 61 | 52 | 29 | 29 | 8 | 11 | 12 |
+| Minimum | 128 | 97 | 59 | 59 | 12 | 29 | 8 |
+
+The first three columns follow the 188 searches solved by the 120B teacher with 768 tokens per action. The last column compares the same 24-token budget on each side. All three new files allocated 3,411.16 MiB of buffers. Batched generation took 26.57, 25.77 and 24.40 seconds respectively for Signed, Worst loss and Minimum. These timings exclude model loading, scoring and tool latency. The files generated different numbers of tokens.
+
+Of the 93 pairs solved by the longer-budget teacher, there were only eight where both Union and the worst-loss placement twice made all required calls and cited both records correctly. They solved the same six. The [supplied-call replay](ACTIVATIONS.md#when-the-lookups-are-supplied-can-the-file-finish-the-same-searches) removes this selection by giving every model the correct call sequence on all 192 searches. Only the unaided run counts toward tool performance.
+
+### Could we test fewer combinations?
+
+An [exploratory calculation](reports/cognition.md#can-a-short-intervention-sweep-predict-the-best-unmeasured-pair) hid 45 of 66 scores and predicted their ranking from the other 21. Using the worst loss, the predicted winner was the best hidden pair in 38 of 66 choices of reference layers. Measuring that extra pair improved on the best visible score in 40 trials. Using the signed shift those counts fell to 17 and 34. The trials reuse the same measurements. We spent the full cost on this sweep.
+
+The [next study](ACTIVATIONS.md#does-the-other-observation-replace-the-threshold) uses a different objective. We move one of Union's six wide adapted layers to one of ten narrower positions. For each possible choice of reference layers, we will use only one row and column of the resulting table to predict which of the other 45 combinations to test next. The complete sweep will score those predictions.
 
 ### What happens when the measurement equals the threshold?
 
@@ -11583,6 +11641,23 @@ All 240 inputs matched the original tokenizer in the deployed model and all resp
 **Every one of the 33 flips opposed the change in the irrelevant record.** When that record's magnitude rose, a changed “at least” answer went from YES to NO, and a changed “less than” answer went from NO to YES. In the 12 tie cases, “at least” always gave the correct YES. “Less than” switched on every name. This directional breakdown was exploratory.
 
 One explanation is that the model compared the correct observation with the other observation in place of the threshold. Another is that it learned to take the opposite side from the distractor. In this test the extra record always crossed the threshold and, on the close cases, the relevant measurement as well. Separating those changes is the next test.
+
+### Did the same-size alternatives handle the extra observation?
+
+**The perfect result on simple numerical histories did not carry over.** On the 24 groups where the relevant observation differed by one tenth from the threshold, the worst-loss file completed none. Its predicted advantage over Union failed. Both files passed zero tie groups as well. In contrast, the minimum-contrast control completed two of the close groups.
+
+| Deployment | Correct citations /240 | Complete answers /240 | Tie groups /12 | Tenths groups /24 | Whole groups /24 | All groups /60 |
+|---|---:|---:|---:|---:|---:|---:|
+| Wide Dual | 240 | 205 | 0 | 5 | 24 | 29 |
+| Contrast | 240 | 181 | 0 | 3 | 17 | 20 |
+| Union | 240 | 180 | 0 | 0 | 19 | 19 |
+| Signed | 239 | 169 | 0 | 1 | 14 | 15 |
+| Worst loss | 233 | 168 | 0 | 0 | 14 | 14 |
+| Minimum | 238 | 182 | 0 | 2 | 18 | 20 |
+
+Across all 60 groups, Worst loss gained one over Union and lost six. Resampling all conditions for each of the 12 names together gave a 95% interval of −8 to −2 for the net change. Wide Dual gained ten over Union and lost none. Zero complete tie groups across every file leaves no room to distinguish them by that measure.
+
+Stability alone would give a misleading ranking. With the citations correct twice, Dual repeated a wrong verdict on just one pair of questions that differed only in the extra observation. Union did so on 19 pairs. The [directional breakdown](reports/cognition.md#does-the-student-use-the-relevant-record-at-and-around-a-tie) separates repeated errors from verdicts that flipped. These are new supplied cases. They differ in more ways than adding a second observation to the original numerical histories. The causal comparison is within each pair on this new panel.
 
 ### Can the two students follow a change of rule?
 

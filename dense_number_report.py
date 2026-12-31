@@ -5,6 +5,7 @@ from statistics import fmean
 
 import dense_card_numbers_report as probe
 import dense_card_report as card
+import dense_number_history_report as history
 from followups import row
 
 panel, e, u = card.panel, card.n, card.u
@@ -293,4 +294,5 @@ def report(teachers):
         *tools(teachers, False),
         *tools(teachers, True),
         *broad(),
+        *history.report(),
     ]
