@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
+**[The adapter gain repeated at 2.98B](#does-the-reasoning-gain-survive-a-real-width-cut).** Switching to Joint raised teacher successes retained from four to 33 of 79 unaided pairs. Narrowing Joint from 3.25B cost 12 teacher successes and gained three. It [lost eleven games](#why-did-the-smaller-model-lose-eleven-games), five to extra spaces and six to incorrect choices.
+
 **[Changing adapters on the same 3.25B base](#how-much-reasoning-comes-back-when-we-switch-adapters) raised the teacher successes retained from seven to 42 of 79 unaided pairs.** Joint kept 12 of 16 evidence pairs and 12 of 24 games. It lost 20 previously solved searches and solved no logic pairs. [Much of the gain arrived late](#could-joint-answer-sooner). At 256 tokens Joint had finished zero pairs.
 
-**[A 2.20B model reproduced the first-token intervention](#should-we-restore-the-missing-first-token-signal-after-pruning) with 3.27% relative squared error.** Restoring the wider model's response on recorded inputs raised the live error to 88.31%. This is a finding about how to transfer a weight change. All versions missed all 64 diagnostic first tool choices.
+**[The 2.20B files reproduced the first-token intervention](#should-we-restore-the-missing-first-token-signal-after-pruning) with 3.27% and 3.29% relative squared error.** Restoring the wider model's response on recorded inputs raised the live errors to 88.31% and 93.57%. The original weight change added no correct first tool choices on either layout.
 
 **[A weight change reproduced the first-token intervention](#can-a-static-weight-change-reproduce-the-first-token-intervention) closely at both widths.** Keeping the original layer 2 while exchanging fourteen other sites [raised completed searches](#did-protecting-the-first-token-save-complete-searches) from 124 to 137 on the wider file and from 100 to 104 on Drift. Relative to the original search adapter the two edits still lost one and six earlier successes. Full reasoning tests of these edits are pending.
 
@@ -1317,6 +1319,35 @@ The last two columns count all changed successes, including cases the teacher mi
 
 Joint costs 645,120 more bytes. On the first pass through all the new questions and games, named buffers rose from 3,585.38 to 3,585.99 MiB and generation took 261.71 seconds instead of 91.70. On the reordered pass those times were 269.54 and 144.47 seconds. Generated tokens per pass rose from 23,950 to 186,934. These figures include the 16 supplied-evidence pairs and game moves. The [separate catalog test](#can-we-separate-the-adapters-effect-from-the-width-cut) gives each tool action a shorter allowance.
 
+### Does the reasoning gain survive a real width cut?
+
+**Part of it does.** On Drift, the 2.98B student, changing the adapter from Search to Joint raised teacher successes retained from four to 33 on the same 79 unaided problems. The effect appears in both draws. Swapping adapters gained 30 teacher successes while losing one. The projected file still missed 46 teacher successes. It solved two further problems the teacher missed. It again solved no logic pairs.
+
+Holding Joint fixed gives a different comparison. The following table counts only cases solved by the teacher. Losses and gains follow individual cases through the width cut.
+
+| Teacher successes | 3.25B Joint kept | 2.98B Joint kept | Lost after narrowing | Gained after narrowing |
+|---|---:|---:|---:|---:|
+| Draw 1 of 39 | 21 | 14 | 7 | 0 |
+| Draw 2 of 40 | 21 | 19 | 5 | 3 |
+| Unaided total of 79 | 42 | 33 | 12 | 3 |
+| Supplied evidence of 16 | 12 | 9 | 5 | 2 |
+| Interactive games of 24 | 12 | 1 | 11 | 0 |
+
+The 2.98B file saved 126,220,288 bytes, about 8.3%. For the full reasoning and game run its named buffers fell from 3,585.99 to 3,464.65 MiB. First-pass inference took 251.02 seconds instead of 261.71, and the reordered pass took 260.57 instead of 269.54. Both runs produced 173,106 tokens each at the narrower width. The two orders agreed exactly. The narrower model retained 91 of 188 teacher searches against 125 at full width. The [search comparison](#can-we-separate-the-adapters-effect-from-the-width-cut) and the reasoning test have different budgets.
+
+### Why did the smaller model lose eleven games?
+
+Both Joint files completed two valid exploratory moves in every game. Nine of the eleven losses even used the same two tests in the same order as the wider model. The problem appeared in the final three-letter reply.
+
+| First-pass result over 24 games | 3.25B Joint | 2.98B Joint |
+|---|---:|---:|
+| Exact answer | 12 | 1 |
+| Correct only after removing spaces | 9 | 11 |
+| Wrong buttons after removing spaces | 0 | 12 |
+| Other invalid reply | 3 | 0 |
+
+The instructions required three letters together. We kept that rule. In a separate diagnostic after inspecting the failures, we removed ordinary spaces only. Of the eleven games lost after narrowing, five then had the correct answer and six still had incorrect choices. With spaces removed for both models, the gap is 21 versus 12. A format correction alone would leave a substantial loss of performance. The [complete tables](reports/cognition.md) also count early failures to make a legal test and disagreements between orders.
+
 ### Could Joint answer sooner?
 
 Each model received up to 768 tokens per reply. We first [replayed shorter deadlines](reports/cognition.md) without changing any output. Both answers in a pair must finish by the deadline in both orders. Kept always refers to the teacher's 79 full-budget successes. Only the 192 unaided prompts contribute to these token counts.
@@ -1331,6 +1362,19 @@ Each model received up to 768 tokens per reply. We first [replayed shorter deadl
 | 768 | 7 | 95 | 42 | 115,475 |
 
 The search adapter spent 20,493 tokens at full allowance. Joint spent 115,475. The teacher spent 74,358 under its own tokenizer and stopping policy. On 102 of 192 unaided prompts Joint reached the controller's signal to give a final answer. This included all 32 logic prompts. Of the 42 retained teacher successes, 28 finished both responses voluntarily, six needed a signal on one response and eight needed it on both. Truncating a response discards work. The [follow-up](ACTIVATIONS.md#how-much-time-does-joint-need-before-it-can-give-a-useful-answer) gives the model its answer window earlier.
+
+### Does signaling an earlier answer recover those decisions?
+
+**At 128 tokens, Joint finished 94 of 96 pairs but kept only two of the 79 teacher successes.** The earlier signal gave the model a chance to answer after 101 tokens of work. We reserved three transition tokens and 24 for the answer. We kept the model, prompts and decoding method fixed and ran both orders again.
+
+| 3.25B adapter | Limit | Unaided tokens | Pairs finished | Pairs solved | Teacher wins kept | Evidence kept | Games kept |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Search | 768 | 20,493 | 96 | 10 | 7 | 0 | 2 |
+| Search | 128 | 10,252 | 95 | 10 | 7 | 0 | 2 |
+| Joint | 768 | 115,475 | 95 | 44 | 42 | 12 | 12 |
+| Joint | 128 | 20,932 | 94 | 3 | 2 | 2 | 0 |
+
+The short Joint run lost 41 of its 42 previous teacher successes and added one. It spent about as many unaided tokens as Search at the full allowance. At the same 128-token limit Search kept all its original successes while using about half as many unaided tokens. Both files agreed across request orders. The [per-skill results](reports/cognition.md) include complete measurements for questions and games. We still need the intermediate limits and a full-budget reload. A shorter final-answer deadline saves generation time here without reducing the file or its runtime buffers.
 
 ### Should we restore the missing first-token signal after pruning?
 
@@ -1357,7 +1401,9 @@ Each layout keeps channel 0 and removes [its duplicate at 8352](#what-happens-if
 
 The weights that best matched the wider response on recorded inputs overshot the smaller model's own intervention. Across the 256 histories, the uncorrected change had 0.97 times the length of the intervention and a cosine similarity of 0.984. After correction, the length ratio rose to 1.82 and the cosine fell to 0.941. Most of the error came from the size of the change.
 
-We reproduced the reference scores on an independent load and verified the self-swap, rollback and eight repeated histories. All these conditions scored zero on the 64 diagnostic first tool choices. These reused histories tell us about a mechanism. The [complete search and reading tests](reports/cognition.md) use independent generation.
+**The same prediction held on 2.20B Guided.** The sliced edit had 3.29% relative squared error, a length ratio of 0.99 and a cosine of 0.983. Restoring the missing response gave 93.57% error and a length ratio of 1.88. Both layouts kept the same copy of the duplicated channel. They also used the same 256 diagnostic histories. This tests transfer across layouts within one family.
+
+We reproduced the reference scores on an independent load and verified the self-swap, rollback and eight repeated histories in both files. On 64 first tool choices, Peak scored zero throughout. Guided retained its original eleven correct choices with the sliced edit. The correction lost four and added none. The [complete search and reading tests](reports/cognition.md) use independent generation.
 
 ## What can we repeat across students and teachers?
 

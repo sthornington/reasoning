@@ -56365,6 +56365,17 @@ Keep, Miss and Extra compare with the teacher. Original gains and losses use the
 | drift | original | draw 2 | 2 | 1 | 39 | 1 | 0 | 0 | 1 | 2 |
 | drift | joint | search | 93 | 91 | 97 | 2 | 5 | 18 | 14 | 50 |
 | drift | joint | reading | 41 | 41 | 7 | 0 | 1 | 3 | 3 | 3 |
+| drift | joint | balance | 13 | 13 | 2 | 0 | 13 | 0 | 0 | 2 |
+| drift | joint | order | 7 | 7 | 9 | 0 | 6 | 1 | 3 | 6 |
+| drift | joint | grid | 11 | 11 | 5 | 0 | 9 | 0 | 0 | 3 |
+| drift | joint | evidence | 9 | 9 | 7 | 0 | 9 | 0 | 2 | 5 |
+| drift | joint | logic | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| drift | joint | riddle | 1 | 1 | 12 | 0 | 1 | 1 | 0 | 1 |
+| drift | joint | rule | 3 | 1 | 2 | 2 | 1 | 0 | 0 | 0 |
+| drift | joint | unaided | 35 | 33 | 46 | 2 | 30 | 2 | 3 | 12 |
+| drift | joint | games | 1 | 1 | 23 | 0 | 1 | 0 | 0 | 11 |
+| drift | joint | draw 1 | 15 | 14 | 25 | 1 | 12 | 2 | 0 | 7 |
+| drift | joint | draw 2 | 20 | 19 | 21 | 1 | 18 | 0 | 3 | 5 |
 | drift | early | search | 100 | 98 | 90 | 2 | 5 | 11 | 17 | 41 |
 | drift | early | reading | 43 | 43 | 5 | 0 | 0 | 0 | 3 | 0 |
 | drift | last | search | 96 | 96 | 92 | 0 | 8 | 18 | 9 | 46 |
@@ -56390,8 +56401,10 @@ Tools records both catalogs. First and Mixed use the two orders of the 224 quest
 | parent | joint | mixed | 3,585.99 | 269.54 | 186934 | yes |
 | drift | original | first | 3,464.05 | 116.38 | 40296 | yes |
 | drift | original | mixed | 3,464.05 | 189.16 | 40296 | yes |
+| drift | joint | first | 3,464.65 | 251.02 | 173106 | yes |
+| drift | joint | mixed | 3,464.65 | 260.57 | 173106 | yes |
 
-The exploratory test requires gains in teacher successes on both unaided draws, no original loss in any skill, order stability and exact search replay. parent joint failed.
+The exploratory test requires gains in teacher successes on both unaided draws, no original loss in any skill, order stability and exact search replay. parent joint failed. drift joint failed.
 
 **Does sorting the shared directions separate reasoning from tool actions?** [Change the four input rows while preserving the output directions](ACTIVATIONS.md#can-we-sort-the-changes-within-the-same-four-directions). Every variant at a given width uses these same costs. The initial fifteen edits are learned at full width only. Drift receives byte-identical input rows.
 
@@ -56578,6 +56591,57 @@ A pass requires extra teacher successes on each unaided draw, no original losses
 | drift | original | 512 | 70 | 7 | 4 | 3 | 1 | 28141 |
 | drift | original | 640 | 70 | 7 | 4 | 3 | 1 | 33517 |
 | drift | original | 768 | 93 | 7 | 4 | 3 | 1 | 38094 |
+| drift | joint | 64 | 0 | 0 | 0 | 0 | 0 | 12288 |
+| drift | joint | 128 | 0 | 0 | 0 | 0 | 0 | 24542 |
+| drift | joint | 256 | 6 | 3 | 3 | 2 | 1 | 46733 |
+| drift | joint | 384 | 27 | 18 | 18 | 9 | 9 | 64729 |
+| drift | joint | 512 | 29 | 19 | 19 | 9 | 10 | 80339 |
+| drift | joint | 640 | 29 | 19 | 19 | 9 | 10 | 95275 |
+| drift | joint | 768 | 95 | 35 | 33 | 14 | 19 | 107945 |
+
+On the first pass count individual prompts by how work ended. Closed is voluntary. Limit means the controller supplied the transition. Early means the model tried to end its reply before the transition. The last three columns split paired teacher successes retained in both orders by the number of limit transitions on the first pass. These groups are defined after generation.
+
+| Width | File | Skill | Closed | Limit | Early | Kept | Neither | One | Both |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | original | unaided | 176 | 16 | 0 | 7 | 7 | 0 | 0 |
+| parent | original | balance | 21 | 11 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | order | 32 | 0 | 0 | 3 | 3 | 0 | 0 |
+| parent | original | logic | 32 | 0 | 0 | 2 | 2 | 0 | 0 |
+| parent | original | riddle | 32 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | rule | 32 | 0 | 0 | 2 | 2 | 0 | 0 |
+| parent | original | grid | 27 | 5 | 0 | 0 | 0 | 0 | 0 |
+| parent | joint | unaided | 90 | 102 | 0 | 42 | 28 | 6 | 8 |
+| parent | joint | balance | 31 | 1 | 0 | 15 | 14 | 1 | 0 |
+| parent | joint | order | 4 | 28 | 0 | 10 | 1 | 2 | 7 |
+| parent | joint | logic | 0 | 32 | 0 | 0 | 0 | 0 | 0 |
+| parent | joint | riddle | 21 | 11 | 0 | 2 | 0 | 1 | 1 |
+| parent | joint | rule | 3 | 29 | 0 | 1 | 0 | 1 | 0 |
+| parent | joint | grid | 31 | 1 | 0 | 14 | 13 | 1 | 0 |
+| drift | original | unaided | 148 | 41 | 3 | 4 | 4 | 0 | 0 |
+| drift | original | balance | 11 | 21 | 0 | 0 | 0 | 0 | 0 |
+| drift | original | order | 29 | 1 | 2 | 2 | 2 | 0 | 0 |
+| drift | original | logic | 19 | 12 | 1 | 0 | 0 | 0 | 0 |
+| drift | original | riddle | 32 | 0 | 0 | 0 | 0 | 0 | 0 |
+| drift | original | rule | 32 | 0 | 0 | 0 | 0 | 0 | 0 |
+| drift | original | grid | 25 | 7 | 0 | 2 | 2 | 0 | 0 |
+| drift | joint | unaided | 78 | 114 | 0 | 33 | 19 | 9 | 5 |
+| drift | joint | balance | 26 | 6 | 0 | 13 | 9 | 3 | 1 |
+| drift | joint | order | 6 | 26 | 0 | 7 | 1 | 2 | 4 |
+| drift | joint | logic | 2 | 30 | 0 | 0 | 0 | 0 | 0 |
+| drift | joint | riddle | 12 | 20 | 0 | 1 | 0 | 1 | 0 |
+| drift | joint | rule | 2 | 30 | 0 | 1 | 0 | 1 | 0 |
+| drift | joint | grid | 30 | 2 | 0 | 11 | 9 | 2 | 0 |
+
+Game audit after inspecting the replies. Official scoring requires the exact three letters. Zero and one count legal exploratory moves before a failed test. Unfinished means the final response timed out. Spaces counts extra matches when removing only ordinary spaces. Wrong means a legal sequence of buttons in the wrong order or with wrong choices after removing spaces. Other includes invalid strings. Disagree means the two orders fall into different categories. The second line for a narrower file restricts the audit to strict wins lost from its wider counterpart.
+
+| Width | File | Subset | Games | Zero | One | Unfinished | Exact | Spaces | Wrong | Other | Disagree |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | original | all | 24 | 0 | 6 | 0 | 2 | 0 | 14 | 2 | 0 |
+| parent | joint | all | 24 | 0 | 0 | 0 | 12 | 9 | 0 | 3 | 0 |
+| drift | original | all | 24 | 12 | 4 | 0 | 0 | 0 | 1 | 7 | 0 |
+| drift | original | lost from parent | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| drift | joint | all | 24 | 0 | 0 | 0 | 1 | 11 | 12 | 0 | 0 |
+| drift | joint | lost from parent | 11 | 0 | 0 | 0 | 0 | 5 | 6 | 0 | 0 |
 
 **Can a first-token change transfer across removal of feed-forward channels?** [Exploratory transfer](ACTIVATIONS.md#does-the-first-token-edit-survive-removal-of-feed-forward-channels) keeps the output factors and the 3,072 residual channels. Each row describes a set of rank-four files with equal costs including the adapter. Width is the size inside the layer 2 feed-forward network.
 
@@ -56587,6 +56651,8 @@ A pass requires extra teacher successes on each unaided draw, no original losses
 | guided-16 | 5120 | 2202631168 | 1074808192 |
 | peak-23 | 5632 | 2632137728 | 1259541888 |
 | guided-23 | 4864 | 2632137728 | 1259541888 |
+
+Channels 0 and 8352 agreed on all 256 recorded first positions. Together they carried 99.6167% of the squared input to the layer 2 down projection. Every layout preserved the first and removed the second.
 
 First measure the adapter on the wider model's held-out inputs after masking deleted channels. Start slices the original direction. Plus supplies the missing mean response. Minus applies the reverse correction. The first two columns divide squared response and squared error by the wider first-token change. Spill compares the mean squared later response to that same reference and to the wider later change. Output factors are included.
 
@@ -56611,6 +56677,21 @@ Next run each compact model on 256 diagnostic histories. Replace the layer 2 out
 |---|---|---:|---:|---:|---:|---:|
 | peak-16 | first | 0.0327257 | 0.899856 | 0.883062 | 1.00023 | 96.43 |
 | peak-16 | later | 21.914 | 0.722404 | 79.518 | 0.998352 | 96.43 |
+| guided-16 | first | 0.0328697 | 0.925499 | 0.935682 | 0.995054 | 95.23 |
+| guided-16 | later | 23.4845 | 0.81171 | 86.2714 | 1.02123 | 95.23 |
+
+The next comparison separates size from direction. Treat the 256 final-state changes from Hold as a single vector. Compare its length and cosine with the first-token transplant. A perfect match has length ratio and cosine both equal to one.
+
+| Allocation | Edit | Length ratio | Cosine |
+|---|---|---:|---:|
+| peak-16 | start | 0.970271 | 0.983591 |
+| peak-16 | body | 0.209405 | 0.343818 |
+| peak-16 | plus | 1.81666 | 0.940513 |
+| peak-16 | minus | 0.0293365 | 0.0106985 |
+| guided-16 | start | 0.985724 | 0.983431 |
+| guided-16 | body | 0.20523 | 0.284122 |
+| guided-16 | plus | 1.87775 | 0.956 |
+| guided-16 | minus | 0.096729 | 0.0739324 |
 
 Movement and flips use Hold as reference. The next four columns count changed next tokens against the sliced search adapter, labeled restore, in groups of 64 histories. Right, lost and gained refer to the first tool choice. These are single tokens without a complete search.
 
@@ -56629,6 +56710,69 @@ Movement and flips use Hold as reference. The next four columns count changed ne
 | peak-16 | minus | 208.4406 | 0 | 55 | 10 | 10 | 9 | 0 | 0 | 0 |
 | peak-16 | half | 205723.3 | 60 | 32 | 8 | 6 | 10 | 0 | 0 | 0 |
 | peak-16 | restore | 699524.2 | 84 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| guided-16 | early | 195320.2 | 40 | 38 | 15 | 18 | 2 | 11 | 0 | 0 |
+| guided-16 | hold | 0 | 0 | 23 | 12 | 19 | 3 | 11 | 0 | 0 |
+| guided-16 | first | 184157.6 | 33 | 35 | 16 | 17 | 1 | 11 | 0 | 0 |
+| guided-16 | later | 7438.135 | 5 | 24 | 13 | 19 | 4 | 11 | 0 | 0 |
+| guided-16 | all | 195320.2 | 40 | 38 | 15 | 18 | 2 | 11 | 0 | 0 |
+| guided-16 | self | 0 | 0 | 23 | 12 | 19 | 3 | 11 | 0 | 0 |
+| guided-16 | back | 0 | 0 | 23 | 12 | 19 | 3 | 11 | 0 | 0 |
+| guided-16 | start | 178937.1 | 33 | 31 | 15 | 17 | 2 | 11 | 0 | 0 |
+| guided-16 | body | 7756.635 | 4 | 21 | 11 | 19 | 4 | 11 | 0 | 0 |
+| guided-16 | plus | 649327 | 77 | 53 | 19 | 20 | 11 | 7 | 4 | 0 |
+| guided-16 | minus | 1723.072 | 3 | 23 | 10 | 19 | 4 | 11 | 0 | 0 |
+| guided-16 | half | 197189 | 44 | 8 | 6 | 14 | 1 | 11 | 0 | 0 |
+| guided-16 | restore | 689703.2 | 57 | 0 | 0 | 0 | 0 | 11 | 0 | 0 |
+
+**Can an earlier answer window recover decisions before the deadline?** [Controller comparison](ACTIVATIONS.md#how-much-time-does-joint-need-before-it-can-give-a-useful-answer) reserves the final 24 tokens and the same three-token transition. Keep and clip count the full teacher's unaided successes retained by the new controller or by truncating the original replies. Gains and losses compare with truncation on all 96 pairs. Tokens cover unaided questions per order.
+
+| Width | Edit | Limit | Finished | Solved | Keep | Clip | Gained | Lost | Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | joint | 128 | 94 | 3 | 2 | 0 | 3 | 0 | 20932 |
+| parent | restore | 128 | 95 | 10 | 7 | 7 | 0 | 0 | 10252 |
+
+Compare each shortened file with itself at 768 tokens. Keep, miss and extra use the full-budget teacher. T+ and T− restrict the gains and losses to teacher successes. A 768 row requires an exact response replay.
+
+| Width | Edit | Limit | Skill | Solved | Keep | Miss | Extra | Gain | Lost | T+ | T− |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | joint | 128 | balance | 0 | 0 | 15 | 0 | 0 | 15 | 0 | 15 |
+| parent | joint | 128 | order | 0 | 0 | 16 | 0 | 0 | 10 | 0 | 10 |
+| parent | joint | 128 | grid | 1 | 1 | 15 | 0 | 0 | 13 | 0 | 13 |
+| parent | joint | 128 | evidence | 2 | 2 | 14 | 0 | 0 | 10 | 0 | 10 |
+| parent | joint | 128 | logic | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | joint | 128 | riddle | 0 | 0 | 13 | 0 | 0 | 2 | 0 | 2 |
+| parent | joint | 128 | rule | 2 | 1 | 2 | 1 | 1 | 2 | 1 | 1 |
+| parent | joint | 128 | unaided | 3 | 2 | 77 | 1 | 1 | 42 | 1 | 41 |
+| parent | joint | 128 | games | 0 | 0 | 24 | 0 | 0 | 12 | 0 | 12 |
+| parent | joint | 128 | draw 1 | 1 | 1 | 38 | 0 | 1 | 22 | 1 | 21 |
+| parent | joint | 128 | draw 2 | 2 | 1 | 39 | 1 | 0 | 20 | 0 | 20 |
+| parent | restore | 128 | balance | 0 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
+| parent | restore | 128 | order | 3 | 3 | 13 | 0 | 0 | 0 | 0 | 0 |
+| parent | restore | 128 | grid | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | restore | 128 | evidence | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | restore | 128 | logic | 2 | 2 | 14 | 0 | 0 | 0 | 0 | 0 |
+| parent | restore | 128 | riddle | 1 | 0 | 13 | 1 | 0 | 0 | 0 | 0 |
+| parent | restore | 128 | rule | 4 | 2 | 1 | 2 | 0 | 0 | 0 | 0 |
+| parent | restore | 128 | unaided | 10 | 7 | 72 | 3 | 0 | 0 | 0 | 0 |
+| parent | restore | 128 | games | 2 | 2 | 22 | 0 | 0 | 0 | 0 | 0 |
+| parent | restore | 128 | draw 1 | 7 | 5 | 34 | 2 | 0 | 0 | 0 | 0 |
+| parent | restore | 128 | draw 2 | 3 | 2 | 38 | 1 | 0 | 0 | 0 | 0 |
+
+Both orders include all prompts and games. Repeat checks agreement across orders. Buffer sums are reported by the runtime.
+
+| Width | Edit | Limit | Order | Repeat | MiB | Seconds | Tokens |
+|---|---|---|---|---|---:|---:|---:|
+| parent | joint | 128 | first | yes | 3,585.99 | 42.77 | 31982 |
+| parent | joint | 128 | mixed | yes | 3,585.99 | 45.43 | 31982 |
+| parent | restore | 128 | first | yes | 3,585.38 | 29.26 | 12429 |
+| parent | restore | 128 | mixed | yes | 3,585.38 | 37.53 | 12429 |
+
+Game audit after inspecting the replies. Official scoring requires the exact three letters. Zero and one count legal exploratory moves before a failed test. Unfinished means the final response timed out. Spaces counts extra matches when removing only ordinary spaces. Wrong means a legal sequence of buttons in the wrong order or with wrong choices after removing spaces. Other includes invalid strings. Disagree means the two orders fall into different categories. The second line for a narrower file restricts the audit to strict wins lost from its wider counterpart.
+
+| Width | File | Subset | Games | Zero | One | Unfinished | Exact | Spaces | Wrong | Other | Disagree |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | joint 128 | all | 24 | 0 | 0 | 0 | 0 | 5 | 7 | 12 | 0 |
+| parent | restore 128 | all | 24 | 0 | 6 | 0 | 2 | 0 | 14 | 2 | 0 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

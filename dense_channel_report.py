@@ -200,6 +200,8 @@ def deadlines():
         return []
     study, inputs, draws, gold = survey()
     lines, changes, costs = [], [], []
+    stages = []
+    parents = {}
     for w in stop.j.WIDTHS:
         for m in stop.FILES:
             available = [k for k in stop.BUDGETS if stop.marker(k, w, m).exists()]
@@ -214,6 +216,11 @@ def deadlines():
             for k in available:
                 _, runs, short = stop.runner(k).checked(w, m, inputs)
                 scores, same, _ = bridge.old.audit.result(runs, short, draws)
+                stages.extend(
+                    replay.games(w, f"{m} {k}", inputs[0][1], runs, parents.get((m, k)))
+                )
+                if w == stop.j.WIDE:
+                    parents[m, k] = runs
                 done, new, total = replay.budget(replay.paired(short.values()), k)
                 _, clipped, _ = replay.budget(pairs, k)
                 if scores["unaided"] != new:
@@ -261,6 +268,7 @@ def deadlines():
         "Both orders include all prompts and games. Repeat checks agreement across orders. Buffer sums are reported by the runtime.",
         "",
         *table("Width/Edit/Limit/Order/Repeat/MiB/Seconds/Tokens", costs, 5),
+        *replay.game_table(stages),
     ]
 
 

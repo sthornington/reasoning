@@ -129,6 +129,73 @@ def endings(w, m, docs, gold, solved):
     return lines
 
 
+def game_stage(game, case):
+    buttons, mapping, target = case
+    if len(game["moves"]) < 2:
+        return "zero" if not game["moves"] else "one"
+    if not game["done"]:
+        return "unfinished"
+    expected = "".join(buttons[mapping.index(c)] for c in target)
+    if (game["final"] == expected) != game["correct"]:
+        raise ValueError("Wrong game order")
+    if game["correct"]:
+        return "exact"
+    compact = game["final"].replace(" ", "")
+    if compact == expected:
+        return "spaces"
+    if len(compact) == len(expected) and set(compact) <= set(buttons):
+        return "wrong"
+    return "other"
+
+
+def games(w, m, cases, runs, previous=None):
+    def classify(records):
+        values = []
+        for i, case in enumerate(cases):
+            x, z = [game_stage(doc[2][str(i)], case) for doc in records.values()]
+            values.append(x if x == z else "disagree")
+        return values
+
+    values = classify(runs)
+    groups = [("all", values)]
+    if previous is not None:
+        old = classify(previous)
+        groups.append(
+            (
+                "lost from parent",
+                [
+                    x
+                    for x, y in zip(values, old, strict=True)
+                    if x != "exact" and y == "exact"
+                ],
+            )
+        )
+    columns = (
+        "zero",
+        "one",
+        "unfinished",
+        "exact",
+        "spaces",
+        "wrong",
+        "other",
+        "disagree",
+    )
+    return [
+        row(w, m, label, len(v), *(v.count(c) for c in columns)) for label, v in groups
+    ]
+
+
+def game_table(rows):
+    return [
+        "Game audit after inspecting the replies. Official scoring requires the exact three letters. Zero and one count legal exploratory moves before a failed test. Unfinished means the final response timed out. Spaces counts extra matches when removing only ordinary spaces. Wrong means a legal sequence of buttons in the wrong order or with wrong choices after removing spaces. Other includes invalid strings. Disagree means the two orders fall into different categories. The second line for a narrower file restricts the audit to strict wins lost from its wider counterpart.",
+        "",
+        "| Width | File | Subset | Games | Zero | One | Unfinished | Exact | Spaces | Wrong | Other | Disagree |",
+        "|---|---|---|" + "---:|" * 9,
+        *rows,
+        "",
+    ]
+
+
 def report():
     if not t.marker(j.WIDE, j.JOINT).exists():
         return []
@@ -140,6 +207,8 @@ def report():
     gold = bridge.old.prior.earlier.split(bench.teacher(inputs), draws)
     rows = table("120B", "teacher", [read(d.TEACHER)], gold, gold)
     ending = []
+    parents = {}
+    stages = []
     for w in j.WIDTHS:
         for m in ("original", *j.ARMS[:-1]):
             if m == "original":
@@ -149,6 +218,9 @@ def report():
             else:
                 continue
             scores, _, _ = bridge.old.audit.result(runs, docs, draws)
+            stages.extend(games(w, m, inputs[0][1], runs, parents.get(m)))
+            if w == j.WIDE:
+                parents[m] = runs
             rows.extend(table(w, m, list(docs.values()), gold, scores))
             ending.extend(endings(w, m, docs, gold, scores["unaided"]))
     return [
@@ -165,4 +237,5 @@ def report():
         "|---|---|---|" + "---:|" * 7,
         *ending,
         "",
+        *game_table(stages),
     ]

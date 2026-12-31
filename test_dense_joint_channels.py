@@ -148,6 +148,24 @@ class Transfer(unittest.TestCase):
 
 
 class Deadlines(unittest.TestCase):
+    def test_game_decomposition(self):
+        case = ("ABC", "213", "132")
+        base = {"done": True, "moves": "AC", "correct": False}
+        for reply, score in (
+            ("B C A", "spaces"),
+            ("A B C", "wrong"),
+            ("B,C,A", "other"),
+            ("bca", "other"),
+            ("BCA", "exact"),
+        ):
+            v = {**base, "final": reply, "correct": score == "exact"}
+            self.assertEqual(replay.game_stage(v, case), score)
+        self.assertEqual(replay.game_stage({**base, "moves": "A"}, case), "one")
+        self.assertEqual(replay.game_stage({**base, "moves": ""}, case), "zero")
+        self.assertEqual(replay.game_stage({**base, "done": False}, case), "unfinished")
+        with self.assertRaises(ValueError):
+            replay.game_stage({**base, "final": "BCA"}, case)
+
     def test_ending_counts(self):
         entries = []
         calls = []
