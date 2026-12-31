@@ -4,11 +4,15 @@
 
 **[Forcing the same opening](#how-much-could-a-one-token-override-explain) scored 130 of 224. A different opening scored 142.** The two controllers kept 91 and 98 teacher successes respectively. We can write the opening preference into the file, but this comparison provides no clear advantage over a single decoder instruction. All three changes used about fourteen times the original student's tokens.
 
+**Once the calculation was fixed, the student usually repeated its old answer.** On questions it could solve both ways, [changing a rule or reversing the clues](#could-self-revise-a-decision-after-finishing-its-work) produced the new correct answer in only two of 100 trials. This narrows the next experiment to what happens during the calculation.
+
 We [sorted the adapter](#did-sorting-the-weights-let-us-reuse-a-direction) by activity and reused the weakest of four directions. The new weights select the intended opening without changing the decoder. On the earlier deductions, the [same edit](#did-the-edit-outperform-forcing-the-same-opening) kept 89 of 126 teacher successes. Forcing the chosen token kept 77 and the original file kept 37. We sealed [224 new questions](reports/cognition.md#does-the-rotated-direction-transfer-to-five-clues) for confirmation.
 
 On the [broader test](#where-did-the-seven-new-pairs-come-from) the edit added seven logic pairs missed by both students and kept all nine unaided teacher successes of the starting file. It recovered none of the 41 lost from the stronger student. The edit preserved all [240 catalog action sequences](#did-the-weight-edit-change-the-students-searches) including the errors.
 
 **The transfer to the stronger student failed its main test.** We [copied the learned vectors into Dual](#could-the-exact-same-weights-change-duals-opening) without further training. The intended opening rose from 10 to 352 of 352 on two logic sets. On a separate broader set the same edit [recovered none of seven missing logic pairs](#did-dual-gain-the-seven-missing-logic-pairs). It gained three offline searches, but [the control gained exactly the same three](#did-the-transferred-direction-improve-search).
+
+The [same weights had very different effects](#was-duals-logic-loss-due-to-a-missing-opening) on the broader prompts. Edited Self selected the opening only for logic. Edited Dual selected it on all seven skills. [Swapping one activation](#which-part-of-the-student-made-the-edit-selective) showed that Dual would do that even with a constant signal. Self needed the stronger signal it produced on logic prompts.
 
 On the 2.63B Local student, [matching the wider model's activations](#could-we-transfer-the-response-after-a-physical-cut) cut the squared error in a single internal response by a factor of 91 on the four-clue problems. Simply copying the surviving weights gave the same opening choices. Full answers are a separate test.
 
@@ -10990,6 +10994,37 @@ The [full comparison](reports/cognition.md#does-the-frozen-direction-also-work-i
 
 The edit preserved the total on unaided reasoning, yet lost five individual teacher successes. It also left ten games missing. The other two edited controls still need to run on this panel.
 
+### Was Dual's logic loss due to a missing opening?
+
+**The opening was present on every logic prompt in the individual tests.** We checked the first choice on the [actual 224 broader questions](reports/cognition.md#did-the-opening-actually-change-on-the-broader-logic-prompts) after learning the final scores. The same two vectors had different effects depending on the student that received them.
+
+| Native file | Target on logic /32 | Target on other tasks /192 | Any changed first choice on other tasks /192 |
+|---|---:|---:|---:|
+| Self | 0 | 0 | 0 |
+| Edited Self | 32 | 0 | 3 |
+| Dual | 0 | 0 | 0 |
+| Edited Dual | 32 | 192 | 192 |
+| Dual with projected term | 0 | 0 | 0 |
+| Dual with weakest term removed | 0 | 0 | 0 |
+
+Both edited models selected the same first token on both sides of every logic pair. Only edited Self kept any of the teacher's logic pairs. Three other choices changed in Self, one on supplied evidence and two on rule induction. None changed to the target. Reopening each original repeated all native choices. This check uses separate prompts. It cannot certify the subsequent calculation in batched generation.
+
+### Which part of the student made the edit selective?
+
+**The signal and the receiving model both mattered.** The copied row produces a single number at the end of the prompt. In the [activation comparison](ACTIVATIONS.md#does-selectivity-come-from-the-signal-or-the-receiving-model) we exchanged that number between the two reconstructed students on the same question. Everything else in each student stayed fixed. We also tried one constant per student, a permutation across tasks and silence.
+
+| Signal to the copied output vector | Self logic /32 | Self other /192 | Dual logic /32 | Dual other /192 |
+|---|---:|---:|---:|---:|
+| Own signal | 32 | 0 | 32 | 192 |
+| Other student's signal | 0 | 0 | 32 | 192 |
+| Own average across all questions | 0 | 9 | 32 | 192 |
+| Signal from a different task | 0 | 32 | 32 | 192 |
+| Zero | 0 | 0 | 0 | 0 |
+
+With the direction silent, the desired opening trailed the strongest alternative on logic by an average of 9.00 logit units in Self and just 0.39 in Dual. Dual's average signal was enough to make that opening win everywhere. In Self the signal on logic averaged 9.29, more than twice Dual's 4.45. Swapping in Dual's signal moved Self from a lead of 2.88 to a deficit of 3.23.
+
+These [per-task measurements](reports/cognition.md#what-determines-which-prompts-trigger-the-new-opening) explain why calibrating the copied row alone can fail. How close the receiving model already is to choosing that opening matters. The original counts matched the native probes for every skill. This diagnosis reuses the same questions and tests only the first choice.
+
 ### Could we transfer the response after a physical cut?
 
 **Yes, for the specific response we measured.** The Local student has 5,888 feed-forward channels per layer in place of 8,448. Its 2,632,173,568 parameters occupy 1,259,613,440 weight bytes. The earlier cut saved 17.3% of the wider deployment's weight bytes. The four new variants fit inside the same smaller file budget.
@@ -11007,6 +11042,8 @@ We used the same output vector and changed how the remaining channels activate i
 The paired correction had the smallest error in each comparison with the two active controls. All three active files chose the intended opening on 352 of 352 prompts. Empty chose it on none. Paired and Slice preserved every one of the 192 other next choices. Shifted changed one. Applying the paired term only at the last position reproduced the complete edit's next choice and target log odds. Restricting it to preceding positions reproduced removal.
 
 The first attempt stopped on a rank check before generating results. The compact models have rank eight at block 20 and rank four at the other adapter sites. We corrected the loader, checked both files' stored factors and verified the scale at all 16 sites in three numerical precisions. These measurements use the corrected reconstruction. Complete reasoning and tool retention still need to be evaluated in the exported models.
+
+**The exported Local files confirmed the opening effect.** Paired, Slice and Shifted each selected the opening 352 times. Empty selected it zero times. Even though Paired reduced squared error relative to Slice by factors of 548 on deductions and 91 on four-clue rules, these choices could not distinguish the methods. No variant changed a choice on the 64 middle or 64 ending histories. Every variant, including Empty, changed two of 64 tool choices relative to the original file. The aggregate counts cannot tell us whether the same two changed each time. Reopening the unedited file reproduced all 544 choices.
 
 ### How often did the teacher finish the new rule problems?
 
@@ -11068,6 +11105,20 @@ We used a [retrospective comparison](reports/cognition.md#how-much-reasoning-cou
 The retry rule gained ten teacher successes and lost four. It required 148 extra attempts and 62% more tokens. The difference on all answers was +2.7 percentage points with a 95% interval from −1.3 to +6.7. The token costs sum the recorded attempts. We have not measured the latency of a combined controller.
 
 Even selecting by the answer key separately for every question would leave eight complete teacher groups out of reach. If all four members have to use the same opening, only four of 15 groups are reachable. The [calculation replay](reports/cognition.md#does-the-answer-follow-the-new-question-or-the-previous-calculation) tests whether the final answer follows a changed instruction when the earlier work is held fixed.
+
+### Could Self revise a decision after finishing its work?
+
+**Self gave the previous answer in 96 of 100 trials requiring a change.** We used the common opening and selected pairs where Self and the teacher had each solved both questions separately. We kept the student's calculation tokens, changed the question, rebuilt the entire cache and let it generate a fresh final answer. Repeating this in the other direction gave two trials per pair. Some questions contribute to more than one comparison.
+
+| Change to the question | Pairs | Newly required answer | Old answer | Other | Correct in both directions |
+|---|---:|---:|---:|---:|---:|
+| Change the count of true statements | 26 | 1/52 | 50/52 | 1/52 | 0/26 |
+| Negate all four statements | 24 | 1/48 | 46/48 | 1/48 | 0/24 |
+| Do both, keeping the answer unchanged | 24 | 46/48 | Same | 2/48 | 22/24 |
+
+On the unchanged prompts, reprocessing completed work changed two of 224 generation paths. Neither discrepancy affected an eligible pair. After testing all three changes, restoring the original prompt reproduced the initial replay in every case.
+
+The earlier work could already contain the chosen name. This [experiment](ACTIVATIONS.md#can-the-model-revise-a-decision-after-it-finishes-calculating) shows how strongly that work constrains the final answer. It leaves open when the decision forms, whether the model could revise it with more work and which weights sustain it. These forced histories earn no credit toward teacher retention.
 
 ### Can the two students follow a change of rule?
 

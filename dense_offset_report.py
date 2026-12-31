@@ -21,6 +21,7 @@ import dense_logic_time_report as logic_time
 import dense_offset_trial as t
 import dense_offset_year as season
 import dense_opening_choice as choice
+import dense_opening_cross as opening_cross
 import dense_opening_length as length_control
 import dense_opening_report as opening
 import dense_opening_rule as opening_rule
@@ -680,6 +681,7 @@ def report(teachers):
         *five.report(),
         *parent_slot.report(teachers),
         *opening_scope.report(),
+        *opening_cross.report(),
         *width_slot.report(teachers),
         *factor.report(),
     ]

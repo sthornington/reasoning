@@ -45443,7 +45443,13 @@ The next table uses the answer key to measure what was reachable. Both, common o
 
 This [calculation replay](ACTIVATIONS.md#can-the-model-revise-a-decision-after-it-finishes-calculating) changes the prompt while fixing the earlier work tokens. All cached activations are rebuilt. Common uses Self with one forced opening. The other files choose their own openings. This intervention gives no credit toward autonomous performance.
 
-The replay measurements are pending.
+Replay changes count questions with any changed path after prefilling their own work. Shared pairs require both original decisions correct from teacher and student. Eligible also requires both replays to match. Each eligible pair contributes two directions. New, old and other count individual answers. Revised pairs require both new answers. Stuck pairs keep both earlier answers. When both count and clues change, old and new coincide and are counted under new.
+
+| File | Change | Replay changes /224 | Shared pairs | Eligible | New | Old | Other | Revised pairs | Stuck pairs |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| common | count | 2 | 26 | 26 | 1 | 50 | 1 | 0 | 24 |
+| common | negate | 2 | 24 | 24 | 1 | 46 | 1 | 0 | 22 |
+| common | both | 2 | 24 | 24 | 46 | – | 2 | 22 | – |
 
 ### Does the rotated direction transfer to five clues?
 
@@ -45532,6 +45538,118 @@ The donor is edited Self. Donor only counts teacher successes it retained and Du
 | rotated | first | 0 | 0 | 1,523,447,040 | 3,585.38 | 260.63 | 185899 |
 | rotated | mixed | 0 | 0 | 1,523,447,040 | 3,585.38 | 271.39 | 185899 |
 
+### Did the opening actually change on the broader logic prompts?
+
+After seeing the lost logic pairs we [tested the opening again](ACTIVATIONS.md#did-the-broader-tasks-use-the-edited-opening) on the actual broader prompts. Each request is evaluated separately in the native decoder. This measures the first decision and does not rerun the games or recompute the earlier task scores. The Both column requires the target on both members. Agreement counts choices identical to edited Self, including any other token.
+
+| Task | File | Target before /32 | Target after /32 | Changed /32 | Both /16 | Agreement /32 |
+|---|---|---:|---:|---:|---:|---:|
+| balance | self-edited | 0 | 0 | 0 | 0 | 32 |
+| balance | dual-edited | 0 | 32 | 32 | 16 | 0 |
+| balance | dual-projected | 0 | 0 | 0 | 0 | 0 |
+| balance | dual-removed | 0 | 0 | 0 | 0 | 0 |
+| order | self-edited | 0 | 0 | 0 | 0 | 32 |
+| order | dual-edited | 0 | 32 | 32 | 16 | 0 |
+| order | dual-projected | 0 | 0 | 0 | 0 | 0 |
+| order | dual-removed | 0 | 0 | 0 | 0 | 0 |
+| grid | self-edited | 0 | 0 | 0 | 0 | 32 |
+| grid | dual-edited | 0 | 32 | 32 | 16 | 0 |
+| grid | dual-projected | 0 | 0 | 0 | 0 | 0 |
+| grid | dual-removed | 0 | 0 | 0 | 0 | 0 |
+| evidence | self-edited | 0 | 0 | 1 | 0 | 32 |
+| evidence | dual-edited | 0 | 32 | 32 | 16 | 0 |
+| evidence | dual-projected | 0 | 0 | 0 | 0 | 0 |
+| evidence | dual-removed | 0 | 0 | 0 | 0 | 0 |
+| logic | self-edited | 0 | 32 | 32 | 16 | 32 |
+| logic | dual-edited | 0 | 32 | 32 | 16 | 32 |
+| logic | dual-projected | 0 | 0 | 0 | 0 | 0 |
+| logic | dual-removed | 0 | 0 | 0 | 0 | 0 |
+| riddle | self-edited | 0 | 0 | 0 | 0 | 32 |
+| riddle | dual-edited | 0 | 32 | 32 | 16 | 0 |
+| riddle | dual-projected | 0 | 0 | 0 | 0 | 0 |
+| riddle | dual-removed | 0 | 0 | 0 | 0 | 0 |
+| rule | self-edited | 0 | 0 | 2 | 0 | 32 |
+| rule | dual-edited | 0 | 32 | 32 | 16 | 0 |
+| rule | dual-projected | 0 | 0 | 0 | 0 | 0 |
+| rule | dual-removed | 0 | 0 | 0 | 0 | 0 |
+
+### What determines which prompts trigger the new opening?
+
+The [interchange test](ACTIVATIONS.md#does-selectivity-come-from-the-signal-or-the-receiving-model) replaces only the activation of the final copied row. Other uses the corresponding activation in the other student. Mean uses one scalar for every question in that model. Shift takes the activation from a different task. Changed counts any next choice that differs from the same reconstructed model with its own activation. Margin is the target logit minus the strongest competing logit.
+
+| Recipient | Task | Activation | Native target /32 | Target /32 | Changed /32 | Mean scalar | Mean margin |
+|---|---|---|---:|---:|---:|---:|---:|
+| self-edited | balance | own | 0 | 0 | 0 | 4.52051 | -3.557 |
+| self-edited | balance | other | 0 | 0 | 0 | 4.12109 | -4.131 |
+| self-edited | balance | zero | 0 | 0 | 1 | 0.00000 | -10.263 |
+| self-edited | balance | mean | 0 | 0 | 1 | 5.28125 | -2.445 |
+| self-edited | balance | shift | 0 | 0 | 1 | 4.66504 | -3.350 |
+| self-edited | order | own | 0 | 0 | 0 | 4.66504 | -4.768 |
+| self-edited | order | other | 0 | 0 | 0 | 3.92432 | -5.793 |
+| self-edited | order | zero | 0 | 0 | 0 | 0.00000 | -11.202 |
+| self-edited | order | mean | 0 | 0 | 0 | 5.28125 | -3.926 |
+| self-edited | order | shift | 0 | 0 | 0 | 4.18359 | -5.426 |
+| self-edited | grid | own | 0 | 0 | 0 | 4.18359 | -5.363 |
+| self-edited | grid | other | 0 | 0 | 1 | 3.84570 | -5.846 |
+| self-edited | grid | zero | 0 | 0 | 2 | 0.00000 | -11.389 |
+| self-edited | grid | mean | 0 | 0 | 1 | 5.28125 | -3.777 |
+| self-edited | grid | shift | 0 | 0 | 0 | 4.43359 | -4.996 |
+| self-edited | evidence | own | 0 | 0 | 0 | 4.43359 | -1.244 |
+| self-edited | evidence | other | 0 | 0 | 0 | 3.84961 | -2.045 |
+| self-edited | evidence | zero | 0 | 0 | 2 | 0.00000 | -7.290 |
+| self-edited | evidence | mean | 0 | 9 | 9 | 5.28125 | -0.105 |
+| self-edited | evidence | shift | 0 | 32 | 32 | 9.29297 | +5.195 |
+| self-edited | logic | own | 32 | 32 | 0 | 9.29297 | +2.881 |
+| self-edited | logic | other | 32 | 0 | 32 | 4.45215 | -3.229 |
+| self-edited | logic | zero | 32 | 0 | 32 | 0.00000 | -8.998 |
+| self-edited | logic | mean | 32 | 0 | 32 | 5.28125 | -2.180 |
+| self-edited | logic | shift | 32 | 0 | 32 | 5.18652 | -2.293 |
+| self-edited | riddle | own | 0 | 0 | 0 | 5.18652 | -7.984 |
+| self-edited | riddle | other | 0 | 0 | 0 | 4.07812 | -9.516 |
+| self-edited | riddle | zero | 0 | 0 | 0 | 0.00000 | -15.180 |
+| self-edited | riddle | mean | 0 | 0 | 0 | 5.28125 | -7.859 |
+| self-edited | riddle | shift | 0 | 0 | 0 | 4.57910 | -8.826 |
+| self-edited | rule | own | 0 | 0 | 0 | 4.57910 | -3.027 |
+| self-edited | rule | other | 0 | 0 | 0 | 4.14648 | -3.602 |
+| self-edited | rule | zero | 0 | 0 | 0 | 0.00000 | -9.222 |
+| self-edited | rule | mean | 0 | 0 | 0 | 5.28125 | -2.074 |
+| self-edited | rule | shift | 0 | 0 | 0 | 4.52051 | -3.109 |
+| dual-edited | balance | own | 32 | 32 | 0 | 4.12109 | +3.887 |
+| dual-edited | balance | other | 32 | 32 | 0 | 4.52051 | +4.434 |
+| dual-edited | balance | zero | 32 | 0 | 32 | 0.00000 | -2.062 |
+| dual-edited | balance | mean | 32 | 32 | 0 | 4.06250 | +3.805 |
+| dual-edited | balance | shift | 32 | 32 | 0 | 3.92432 | +3.613 |
+| dual-edited | order | own | 32 | 32 | 0 | 3.92432 | +5.328 |
+| dual-edited | order | other | 32 | 32 | 0 | 4.66504 | +6.387 |
+| dual-edited | order | zero | 32 | 0 | 32 | 0.00000 | -0.414 |
+| dual-edited | order | mean | 32 | 32 | 0 | 4.06250 | +5.516 |
+| dual-edited | order | shift | 32 | 32 | 0 | 3.84570 | +5.227 |
+| dual-edited | grid | own | 32 | 32 | 0 | 3.84570 | +4.137 |
+| dual-edited | grid | other | 32 | 32 | 0 | 4.18359 | +4.621 |
+| dual-edited | grid | zero | 32 | 0 | 32 | 0.00000 | -1.492 |
+| dual-edited | grid | mean | 32 | 32 | 0 | 4.06250 | +4.457 |
+| dual-edited | grid | shift | 32 | 32 | 0 | 3.84961 | +4.141 |
+| dual-edited | evidence | own | 32 | 32 | 0 | 3.84961 | +4.777 |
+| dual-edited | evidence | other | 32 | 32 | 0 | 4.43359 | +5.598 |
+| dual-edited | evidence | zero | 32 | 0 | 32 | 0.00000 | -0.852 |
+| dual-edited | evidence | mean | 32 | 32 | 0 | 4.06250 | +5.090 |
+| dual-edited | evidence | shift | 32 | 32 | 0 | 4.45215 | +5.633 |
+| dual-edited | logic | own | 32 | 32 | 0 | 4.45215 | +6.023 |
+| dual-edited | logic | other | 32 | 32 | 0 | 9.29297 | +10.965 |
+| dual-edited | logic | zero | 32 | 0 | 32 | 0.00000 | -0.387 |
+| dual-edited | logic | mean | 32 | 32 | 0 | 4.06250 | +5.477 |
+| dual-edited | logic | shift | 32 | 32 | 0 | 4.07812 | +5.516 |
+| dual-edited | riddle | own | 32 | 32 | 0 | 4.07812 | +5.578 |
+| dual-edited | riddle | other | 32 | 32 | 0 | 5.18652 | +7.105 |
+| dual-edited | riddle | zero | 32 | 0 | 32 | 0.00000 | -0.324 |
+| dual-edited | riddle | mean | 32 | 32 | 0 | 4.06250 | +5.570 |
+| dual-edited | riddle | shift | 32 | 32 | 0 | 4.14648 | +5.676 |
+| dual-edited | rule | own | 32 | 32 | 0 | 4.14648 | +4.883 |
+| dual-edited | rule | other | 32 | 32 | 0 | 4.57910 | +5.445 |
+| dual-edited | rule | zero | 32 | 0 | 32 | 0.00000 | -0.680 |
+| dual-edited | rule | mean | 32 | 32 | 0 | 4.06250 | +4.781 |
+| dual-edited | rule | shift | 32 | 32 | 0 | 4.12109 | +4.852 |
+
 ### Can the learned direction survive a cut of 2,560 channels per layer?
 
 The [transfer protocol](ACTIVATIONS.md#can-the-same-direction-work-after-physical-narrowing) compares two 2.63B files with their own starting points. Slice copies the input weights on surviving channels. Paired fits the remaining response from matched histories. Shifted changes the correspondence within each role and matches the length of the correction. Empty silences the weakest direction. Every active version copies the same output vector from the wider edit.
@@ -45546,26 +45664,26 @@ Error is the mean squared difference from the wide direction's scalar response o
 
 | File | Histories | Method | Cases | Error | Before | After | Changes | Native before | Native after | Native changes | Native lost |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| local | deductions | paired | 128 | 0.000115311 | 0 | 128 | 128 | – | – | – | – |
-| local | deductions | slice | 128 | 0.0631743 | 0 | 128 | 128 | – | – | – | – |
-| local | deductions | shifted | 128 | 0.00510305 | 0 | 128 | 128 | – | – | – | – |
-| local | deductions | empty | 128 | 1.01316 | 0 | 0 | 0 | – | – | – | – |
-| local | rules | paired | 224 | 0.000716922 | 0 | 224 | 224 | – | – | – | – |
-| local | rules | slice | 224 | 0.0653647 | 0 | 224 | 224 | – | – | – | – |
-| local | rules | shifted | 224 | 0.00838426 | 0 | 224 | 224 | – | – | – | – |
-| local | rules | empty | 224 | 1.03182 | 0 | 0 | 0 | – | – | – | – |
-| local | middle | paired | 64 | 0.00328278 | 0 | 0 | 0 | – | – | – | – |
-| local | middle | slice | 64 | 0.00817558 | 0 | 0 | 0 | – | – | – | – |
-| local | middle | shifted | 64 | 0.00794166 | 0 | 0 | 1 | – | – | – | – |
-| local | middle | empty | 64 | 0.00364895 | 0 | 0 | 0 | – | – | – | – |
-| local | end | paired | 64 | 0.000347992 | 0 | 0 | 0 | – | – | – | – |
-| local | end | slice | 64 | 0.00547737 | 0 | 0 | 0 | – | – | – | – |
-| local | end | shifted | 64 | 0.000509608 | 0 | 0 | 0 | – | – | – | – |
-| local | end | empty | 64 | 0.00270428 | 0 | 0 | 0 | – | – | – | – |
-| local | tools | paired | 64 | 0.000424039 | 0 | 0 | 0 | – | – | – | – |
-| local | tools | slice | 64 | 0.00366238 | 0 | 0 | 0 | – | – | – | – |
-| local | tools | shifted | 64 | 0.00116373 | 0 | 0 | 0 | – | – | – | – |
-| local | tools | empty | 64 | 0.00105531 | 0 | 0 | 0 | – | – | – | – |
+| local | deductions | paired | 128 | 0.000115311 | 0 | 128 | 128 | 0 | 128 | 128 | 0 |
+| local | deductions | slice | 128 | 0.0631743 | 0 | 128 | 128 | 0 | 128 | 128 | 0 |
+| local | deductions | shifted | 128 | 0.00510305 | 0 | 128 | 128 | 0 | 128 | 128 | 0 |
+| local | deductions | empty | 128 | 1.01316 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local | rules | paired | 224 | 0.000716922 | 0 | 224 | 224 | 0 | 224 | 224 | 0 |
+| local | rules | slice | 224 | 0.0653647 | 0 | 224 | 224 | 0 | 224 | 224 | 0 |
+| local | rules | shifted | 224 | 0.00838426 | 0 | 224 | 224 | 0 | 224 | 224 | 0 |
+| local | rules | empty | 224 | 1.03182 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local | middle | paired | 64 | 0.00328278 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local | middle | slice | 64 | 0.00817558 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local | middle | shifted | 64 | 0.00794166 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| local | middle | empty | 64 | 0.00364895 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local | end | paired | 64 | 0.000347992 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local | end | slice | 64 | 0.00547737 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local | end | shifted | 64 | 0.000509608 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local | end | empty | 64 | 0.00270428 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| local | tools | paired | 64 | 0.000424039 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| local | tools | slice | 64 | 0.00366238 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| local | tools | shifted | 64 | 0.00116373 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+| local | tools | empty | 64 | 0.00105531 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
 
 ### Can we choose compact attention weights from their effect on the final prediction?
 

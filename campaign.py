@@ -519,6 +519,7 @@ def sequence_jobs():
                             import dense_offset_year
                             import dense_opening
                             import dense_opening_broad
+                            import dense_opening_cross
                             import dense_opening_length
                             import dense_opening_rule
                             import dense_opening_scope
@@ -949,6 +950,7 @@ def sequence_jobs():
                                     yield width_slots[0]
                                     yield dense_opening_scope.job()
                                     yield width_slots[1]
+                                    yield dense_opening_cross.job()
                                     yield from (w for w in turns[1:4] if w not in rotated)
                                     work_replay = list(dense_work_replay.jobs())
                                     yield from work_replay[:2]
