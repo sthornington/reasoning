@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**The 120B teacher got 864 of 864 comparisons right with deliberation and 624 in direct mode.** In direct mode it answered NO to every one of 432 “less than” questions. Inverting its verdict on the equivalent “at least” question [recovered 192 answers and lost 48](#what-if-we-reverse-the-question). Wide Dual and Union also gained on the original panel with this rewrite. They lost some of their correct answers too. These results isolate a failure tied to wording on three sets of simulated records.
+
 **The 120B teacher solved all eight goals in a [game about choosing what to ask](#can-the-student-tell-which-question-to-ask). Neither student solved one.** With time to work, the teacher recognized exactly when an observation would resolve uncertainty. On four fitting boards its estimates gave the same training targets as the exact solver. We have yet to transfer that skill to a student.
 
 **Three 2.20B files saved 29.4% of the wider student's bytes. All three lost every one of its 205 correct judgments.** With both records supplied and no lookups left, [the narrower files tried to search again](#what-did-the-220b-files-lose). These files tested a new allocation of channels on the original wider student. They did not use the verdict correction below.
@@ -11708,7 +11710,23 @@ The direct teacher and students had a limit of 24 generated tokens. The teacher'
 
 **The short-answer teacher made 175 errors on two new tests despite citing the correct observation every time.** With a 24-token limit it solved 161 of 240 temperature comparisons and 288 of 384 questions about a specified month. It kept all answers correct in ten of 60 temperature groups and 16 of 48 month groups. The [new tests](ACTIVATIONS.md#does-teacher-supervision-survive-a-new-measurement-and-a-changed-question) change the measurement or the wording and still supply the evidence. They test what happens after retrieval.
 
-**The deliberating teacher corrected all 79 temperature errors.** At 768 tokens it answered all 240 questions correctly, including all four versions of every comparison. Generated tokens rose from 2,400 to 33,660 and time after startup rose from 59 to 338 seconds. The two runs used the same evidence. The students have yet to show that they can recover these decisions in a short reply.
+**The deliberating teacher corrected all 79 temperature errors and all 96 month errors.** At 768 tokens it answered all 240 temperature questions and all 384 month questions correctly. It retained every earlier success. On temperature, generated tokens rose from 2,400 to 33,660 and time after startup rose from 59 to 338 seconds. On month, tokens rose from 3,840 to 44,985 and time rose from 89 to 418 seconds. The two runs used the same evidence. The students have yet to show that they can recover these decisions in a short reply.
+
+### What if we reverse the question?
+
+Every question about a threshold came with its exact opposite on the same evidence. A measurement below the threshold fails to reach it. We can therefore take the model's existing reply to “at least”, reverse YES and NO, and keep the cited card and value. We used this [diagnostic](ACTIVATIONS.md#does-one-wording-carry-a-comparison-that-the-other-loses) after seeing the replies. We left answers to “at least” untouched. The totals below include both question directions.
+
+| Model at 24 tokens | Task | Original | Rewritten | Recovered | Lost |
+|---|---|---:|---:|---:|---:|
+| 120B | Original | 175 / 240 | 206 / 240 | 48 | 17 |
+| 120B | Temperature | 161 / 240 | 178 / 240 | 48 | 31 |
+| 120B | Month | 288 / 384 | 384 / 384 | 96 | 0 |
+| Wide Dual | Original | 205 / 240 | 220 / 240 | 22 | 7 |
+| Union | Original | 180 / 240 | 210 / 240 | 45 | 15 |
+
+The direct teacher always cited the correct evidence. On the month panel it handled every “at least” question correctly. Reusing those decisions fixed every error on “less than”. On temperature it still missed 31 of 120 “at least” questions, so reversing those answers introduced 31 errors. Across all three panels the teacher went from 624 to 768 correct out of 864. The same rewrite helped both students on the original panel despite their very different starting behavior. Union said YES on 89 of its 120 “less than” questions.
+
+This is a calculation on recorded replies. It demonstrates a difference between two ways of expressing the same comparison. It leaves open whether a change to the weights can recover those decisions without breaking any of the original successes.
 
 ### What happens if the extra value crosses only one number?
 
@@ -11774,6 +11792,8 @@ Wide Dual chose the right probe four times in eight attempts and Union twice. Ea
 The teacher's predicted certainty, its verified answers and an exact calculation produced identical probe scores on all eight goals. That makes it impossible to assign a later gain on those targets uniquely to the teacher. The [expanded test](ACTIVATIONS.md#how-do-we-expand-the-successful-teacher-pilot) adds twelve boards and checks for duplicate targets before student training. At least 24 of 32 goals must qualify across the full set. None of these fitting results establishes transfer.
 
 The [pilot table](reports/cognition.md#which-digit-acts-as-the-other-operand) distinguishes choosing the probe, predicting its outcomes and marking ambiguous echoes. Each of four boards appears twice with different goals. This is a small fitting sample for testing a possible teaching signal.
+
+The [next diagnostic](ACTIVATIONS.md#does-the-best-observation-change-after-swapping-two-bits) keeps all three probe columns fixed and swaps just two bits in the table. The correct opening should change when we ask about one goal and stay the same when we ask about the other. Reversing all the bits should leave both choices unchanged. We keep these boards out of training.
 
 ### How much does the adapter change the requested month?
 

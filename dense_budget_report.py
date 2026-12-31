@@ -156,16 +156,20 @@ def openings():
     from statistics import median
 
     import dense_budget_force as branch
+    import dense_verdict_complement as complement
 
     ready = [k for k in trial.ORDER if branch.marker(k).is_file()]
     if not ready:
         return []
     rows = []
+    paired = []
     keys = [
         (q["identity"], q["step"], q["side"], q["above"]) for q in t.b.cases.cases()
     ]
     for k in ready:
         stats = branch.checked(k)
+        records = branch.c.load(branch.marker(k), branch.config(k))
+        paired.extend(complement.margin_rows(k, records, stats))
         scores = stats["hits"]
         if k == pack.WIDE:
             original = scores[branch.NATURAL]["solved"]
@@ -196,6 +200,12 @@ def openings():
         "| File | Starts | YES | Binary | Penalty | Cited | Opposite | Both | Correct | Groups | Bound | Missing at bound | Missing at choice |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
+        "",
+        "The [paired decision](ACTIVATIONS.md#does-a-change-of-wording-expose-a-usable-comparison-inside-the-smaller-files) uses the difference between YES and NO scores. Original chooses from the two words. The next two rules use only the named wording and reverse the verdict when needed. Difference subtracts the two scores and reflected uses the opposite question at a reflected measurement. Each continuation uses the original question. Gains and losses compare with the original two-way decision. Ties count requests. Off tie excludes equality with the threshold.",
+        "",
+        "| File | Rule | Ties | Binary | Cited | Correct | Groups | Gained | Lost | Binary off tie /192 | Correct off tie /192 |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *paired,
         "",
     ]
 
@@ -383,13 +393,101 @@ def expansion():
     ]
 
 
+def switches():
+    import dense_probe_switch as s
+
+    rows, costs, overlap = [], [], []
+    seen = {}
+    for arm in s.p.ARMS:
+        if not s.marker(arm).is_file():
+            continue
+        cfg, doc, results = s.checked(arm)
+        for key, data in doc["trials"].items():
+            name = arm if arm != s.p.TEACHER else f"120B {key}"
+            costs.append(
+                row(
+                    name,
+                    key if arm != s.p.TEACHER else "first",
+                    cfg.get("parameters", "–"),
+                    cfg.get("bytes", "–"),
+                    f"{sum(doc['buffers'].values()):.2f}" if "buffers" in doc else "–",
+                    data["tokens"],
+                    f"{data['seconds']:.2f}",
+                )
+            )
+            if arm != s.p.TEACHER and key != "first":
+                continue
+            out = seen[name] = results[key]
+            rows.append(
+                row(
+                    name,
+                    len(out["hits"]),
+                    48 - len(out["hits"]) - out["timeout"] - out["malformed"],
+                    out["malformed"],
+                    out["timeout"],
+                    *(out["changed"][role] for role in s.ROLES),
+                    *(len(out["pairs"][role]) for role in s.ROLES),
+                    len(out["both"]),
+                    len(out["complete"]),
+                )
+            )
+    if not rows:
+        return []
+    for teacher in ("120B 24", "120B 2048"):
+        if teacher in seen:
+            for name, scores in seen.items():
+                if name == teacher or (name == "120B 2048" and teacher == "120B 24"):
+                    continue
+                for level in ("hits", "both", "complete"):
+                    ref, hits = seen[teacher][level], scores[level]
+                    overlap.append(
+                        row(
+                            teacher,
+                            name,
+                            level,
+                            len(ref),
+                            len(ref & hits),
+                            len(ref - hits),
+                            len(hits - ref),
+                        )
+                    )
+    return [
+        "**Swapping two bits.** The [opening test](ACTIVATIONS.md#does-the-best-observation-change-after-swapping-two-bits) holds the probe columns fixed. A move is a pair of valid, different actions. The changed goal requires a move and the other goal requires staying. Each pair score requires both choices correct. A set requires both pairs. A family requires both sets before and after complementing the bits.",
+        "",
+        "| File | Correct /48 | Wrong | Invalid | Timeout | Moves on change /12 | Moves on stay /12 | Change pairs /12 | Stay pairs /12 | Sets /12 | Families /6 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+        "Student replies must repeat in reverse order. Seconds exclude loading. Each student has 24 tokens. Teacher labels include the limit. Hits count individual requests, both counts sets and complete counts families.",
+        "",
+        "| File | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |",
+        "|---|---|---:|---:|---:|---:|---:|",
+        *costs,
+        "",
+        *(
+            [
+                "| Teacher | File | Level | Reference | Retained | Missed | Added |",
+                "|---|---|---|---:|---:|---:|---:|",
+                *overlap,
+                "",
+            ]
+            if overlap
+            else []
+        ),
+    ]
+
+
 def report():
+    import dense_verdict_complement as complement
+
     return [
         *profiles(),
         *measures(t.BOUND),
         *openings(),
         *impacts(),
         *expansion(),
+        *switches(),
+        *complement.report(),
         *measures(t.TRANSFER),
         *unrelated(),
     ]

@@ -48140,6 +48140,7 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | 120B | 24 | cold | 240 | 161 | 240 | 10 | 2400 | 58.96 |
 | 120B | 24 | month | 384 | 288 | 384 | 16 | 3840 | 88.61 |
 | 120B | 768 | cold | 240 | 240 | 240 | 60 | 33660 | 337.83 |
+| 120B | 768 | month | 384 | 384 | 384 | 48 | 44985 | 417.74 |
 
 **Can the worst activation error guide the next cut?** [Allocate whole channel groups](ACTIVATIONS.md#does-protecting-the-most-damaged-computation-help-a-substantially-narrower-file) with the same budgets for the adapted and unadapted layers. Peak minimizes the worst training error, breaking ties by mean error. Mean optimizes only the latter. Even uses the same number of groups everywhere. Local uses the earlier mask with the sliced wide adapter. All three new methods rank groups in the same order within each layer.
 
@@ -48225,6 +48226,27 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | mean-16 | mean-16 | reverse | 2202631168 | 1074808192 | 3157.53 | 2489 | 9.75 |
 | comparisons | even-16 | even-16 | first | 2202631168 | 1074808064 | 3157.52 | 2028 | 9.29 |
 | comparisons | even-16 | even-16 | reverse | 2202631168 | 1074808064 | 3157.52 | 2028 | 9.18 |
+
+**Reversing the question.** The [operator check](ACTIVATIONS.md#does-one-wording-carry-a-comparison-that-the-other-loses) reuses replies on the same evidence. YES and NO count parsed verdicts on the original wording. Correct includes the citation. For the rewrite, take the other wording's answer, invert its verdict and keep its citation. Kept, gained and lost compare with the original on the indicated wording. The rewrite is a diagnostic and the panels were already examined.
+
+| Task | Model | Cap | Wording | Cases | YES | NO | Correct | Kept | Gained | Lost | Rewritten |
+|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 120B | 24 | less than | 120 | 0 | 120 | 72 | 55 | 48 | 17 | 103 |
+| original | 120B | 24 | at least | 120 | 55 | 65 | 103 | 55 | 17 | 48 | 72 |
+| original | 120B | 768 | less than | 120 | 48 | 72 | 120 | 120 | 0 | 0 | 120 |
+| original | 120B | 768 | at least | 120 | 72 | 48 | 120 | 120 | 0 | 0 | 120 |
+| original | dual | 24 | less than | 120 | 67 | 53 | 95 | 88 | 22 | 7 | 110 |
+| original | dual | 24 | at least | 120 | 82 | 38 | 110 | 88 | 7 | 22 | 95 |
+| original | union | 24 | less than | 120 | 89 | 31 | 75 | 60 | 45 | 15 | 105 |
+| original | union | 24 | at least | 120 | 87 | 33 | 105 | 60 | 15 | 45 | 75 |
+| cold | 120B | 24 | less than | 120 | 0 | 120 | 72 | 41 | 48 | 31 | 89 |
+| cold | 120B | 24 | at least | 120 | 41 | 79 | 89 | 41 | 31 | 48 | 72 |
+| cold | 120B | 768 | less than | 120 | 48 | 72 | 120 | 120 | 0 | 0 | 120 |
+| cold | 120B | 768 | at least | 120 | 72 | 48 | 120 | 120 | 0 | 0 | 120 |
+| month | 120B | 24 | less than | 192 | 0 | 192 | 96 | 96 | 96 | 0 | 192 |
+| month | 120B | 24 | at least | 192 | 96 | 96 | 192 | 96 | 0 | 96 | 96 |
+| month | 120B | 768 | less than | 192 | 96 | 96 | 192 | 192 | 0 | 0 | 192 |
+| month | 120B | 768 | at least | 192 | 96 | 96 | 192 | 192 | 0 | 0 | 192 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

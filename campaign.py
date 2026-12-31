@@ -582,6 +582,7 @@ def sequence_jobs():
                             import dense_preference
                             import dense_prefix
                             import dense_probe_expand
+                            import dense_probe_switch
                             import dense_quiet_capture
                             import dense_quiet_fit
                             import dense_quiet_trial
@@ -1074,11 +1075,14 @@ def sequence_jobs():
                                     yield from opening_trials[:5]
                                     yield from dense_budget_intervene.jobs()
                                     yield dense_budget_outlier.job()
+                                    switch_trials = list(dense_probe_switch.jobs())
+                                    yield from switch_trials[:2]
                                     yield from transfer[:2]
                                     yield from transfer[8:12]
                                     yield dense_probe_expand.job()
                                     yield from cost_trials[4:]
                                     yield from opening_trials[5:]
+                                    yield switch_trials[2]
                                     sorted_transfer = list(dense_basis_trial.jobs(verdict.TRANSFER))
                                     yield from sorted_transfer[:4]
                                     card_panels = list(dense_card_panel.jobs())
