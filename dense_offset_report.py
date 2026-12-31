@@ -36,6 +36,7 @@ import dense_path_vote as path_vote
 import dense_quiet_report as quiet
 import dense_request_order_report as request_order
 import dense_rule_deadline_report as deadline
+import dense_rule_fork_report as rule_fork
 import dense_rule_reversal as reversal
 import dense_scale_pairs as pairs
 import dense_shield13_report as shield
@@ -678,6 +679,7 @@ def report(teachers):
         *turn_pairs.report(),
         *choice.report(),
         *work_replay.report(),
+        *rule_fork.report(),
         *five.report(),
         *parent_slot.report(teachers),
         *opening_scope.report(),

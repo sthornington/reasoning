@@ -570,6 +570,7 @@ def sequence_jobs():
                             import dense_route_native
                             import dense_route_trial
                             import dense_rule_deadline
+                            import dense_rule_fork
                             import dense_scale_export
                             import dense_scale_train
                             import dense_scale_trial
@@ -955,13 +956,18 @@ def sequence_jobs():
                                     work_replay = list(dense_work_replay.jobs())
                                     yield from work_replay[:2]
                                     yield dense_rule_deadline.job()
+                                    # Locate and perturb the first count-sensitive choice.
+                                    rule_forks = list(dense_rule_fork.jobs())
+                                    yield from rule_forks[:4]
                                     yield from width_slots[4:6]
                                     yield width_slots[8]
+                                    yield rule_forks[4]
                                     yield from rule_openings[2:]
                                     yield from dense_opening_length.jobs()
                                     yield from confirmation[1:]
                                     yield from width_slots[6:8]
                                     yield from work_replay[2:]
+                                    yield from rule_forks[5:]
                                     yield from width_slots[11:20]
                                     yield from parent_slots[7:]
                                     yield from width_slots[2:4]

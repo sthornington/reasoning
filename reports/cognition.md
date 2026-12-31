@@ -45451,6 +45451,12 @@ Replay changes count questions with any changed path after prefilling their own 
 | common | negate | 2 | 24 | 24 | 1 | 46 | 1 | 0 | 22 |
 | common | both | 2 | 24 | 24 | 46 | – | 2 | 22 | – |
 
+### Which layers carry one changed word into the calculation?
+
+The [first difference test](ACTIVATIONS.md#at-what-point-does-a-single-changed-word-affect-the-calculation) compares two independent calculations up to their first different work token. Each prompt pair differs only in the required number of true statements. Common uses Self with a fixed start. Local and Dual choose their own start. Each row uses whole groups of four questions from the development draw.
+
+The layer measurements are pending.
+
 ### Does the rotated direction transfer to five clues?
 
 The [confirmation set](ACTIVATIONS.md#will-the-same-edit-transfer-to-five-clues) has 56 groups with five clues. Asking for one or four true statements must give different names. Reversing the clues and the requested count together must preserve the answer. The files and both controller choices were fixed before any answers were generated. The teacher and students have the same 768-token allowance with a final answer reserve.
