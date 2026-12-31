@@ -30,10 +30,29 @@ def endpoints(before, after):
     ]
 
 
+def histories(data):
+    groups = data["runs"][t.e.STATIC]
+    if set(groups) != {"first", "reverse"}:
+        raise ValueError("Missing generation order")
+
+    def indexed(order):
+        source = groups[order]["data"]
+        return {
+            (tag, record["uid"]): record["actions"]
+            for tag in ("first", "second")
+            for record in source[tag]["rows"]
+        }
+
+    before = indexed("first")
+    if len(before) != 240 or before != indexed("reverse"):
+        raise ValueError("Unstable request histories")
+    return before
+
+
 def searches(runners=None):
     if runners is None:
         runners = (trial.original, trial.driver())
-    rows = []
+    rows, exact = [], []
     for k in fit.FILES:
         base = None
         for runner in runners:
@@ -58,13 +77,19 @@ def searches(runners=None):
                 )
                 if both != len(reached) or right != len(solved):
                     raise ValueError("Unmatched searches")
+                trace = histories(data)
                 if arm == study.joint:
                     base = reached, solved
+                    original = trace
+                if trace.keys() != original.keys():
+                    raise ValueError("Different search or reading questions")
                 label = (
                     "protected reload"
                     if arm == fit.RESET and runner.fit is fit
                     else arm
                 )
+                same = sum(trace[q] == steps for q, steps in original.items())
+                exact.append(row(k, label, same, len(trace) - same))
                 rows.append(
                     row(
                         k,
@@ -86,6 +111,12 @@ def searches(runners=None):
         "| File | Rule | Card | Both | Submitted | YES | Cited | Right | Shared | New | Missing | Gained | Lost | Right on new | Right on missing |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
+        "",
+        "Same counts identical action sequences across all 192 searches and 48 reading controls, checked in both orders.",
+        "",
+        "| File | Rule | Same /240 | Changed |",
+        "|---|---|---:|---:|",
+        *exact,
         "",
     ]
 

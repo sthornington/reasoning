@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-**Seven feed-forward channels improved every evaluation station on both compact files.** [Guided rose from 163 to 344 correct replies and Peak from 112 to 262](#can-the-student-turn-a-comparison-on-and-off). Both reproduced the same 80 earlier replies. This used verified training signs. The task is narrow and we still need to measure what happens during searches.
+**The two narrow files learned a comparison from the wider student's paired answers.** [Guided improved from 163 to 295 correct replies and Peak from 112 to 258](#can-we-learn-the-comparison-from-the-donors-answers-alone). Both reproduced all 80 earlier comparison replies. The edit used the known question reversal and donor responses, with no correct labels supplied for the new task. The donor was 3.25B. The comparison with the larger teacher is separate.
+
+**Seven feed-forward channels improved every evaluation station on both compact files.** [Guided rose from 163 to 344 correct replies and Peak from 112 to 262](#can-the-student-turn-a-comparison-on-and-off). Both reproduced the same 80 earlier replies. This used verified training signs. [Guided also kept its action sequences on all 240 search and reading questions](#did-the-switch-change-which-evidence-the-model-requested). Its existing search performance is poor.
 
 **The earlier score transfer made autonomous searches worse.** [Guided went from 32 to 19 correct searches and Peak from 13 to 11](#how-did-station-training-change-autonomous-search). The 120B teacher completed 188 of 192.
 
@@ -12652,6 +12654,42 @@ Guided gained 186 complete answers and lost five. Peak gained 156 and lost six. 
 **The internal calculation made a testable prediction.** We reconstructed the input to the last feed-forward layer by subtracting its original output, including the adapter. Replaying the original channels had about 0.7% relative error on sampled training histories. With the new weights installed, the predicted preference between YES and NO agreed with the actual first word 383 and 382 times out of 384. That does not predict whether the model will also cite the right evidence.
 
 **This is supervised weight programming.** We supplied the signs for the twelve fitting stations. All evaluation stations use the same format. The gated direct verdict, unconditional product, sign reversal, silent channels and rollback test which part of the intervention matters. Broader use requires checking the same models during search and on different tasks. Wide is a 3.25B student and this result cannot establish equivalence to the 120B teacher.
+
+### Did the switch change which evidence the model requested?
+
+**On Guided, every action sequence matched on all 240 questions.** We reloaded the new weights and checked each request, argument and submission on 192 searches and 48 reading controls in both generation orders. The two orders repeat the same questions. The original station score transfer was a separate edit without the switch. It matched 82 of those sequences.
+
+| Guided | Same actions /240 | Search /192 | Reached both /96 | Completed both /96 | Reading /48 | Earlier comparisons /80 | Stations /384 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original | 240 | 32 | 49 | 22 | 4 | 65 | 163 |
+| Station scores only | 82 | 19 | 27 | 13 | 3 | 52 | 284 |
+| Supervised switch | 240 | 32 | 49 | 22 | 4 | 65 | 344 |
+
+On the searches that needed two correct calls, the switch still led to 47 YES submissions and no NO submissions after reaching the evidence. It preserved a genuine error. On the monthly comparison test, all files in this table scored 237 out of 384, with no complete group. The switch kept exactly the same successes. The score transfer exchanged 35 correct answers for 35 new ones. The 120B teacher with deliberation solved all 48 monthly groups and 188 of the 192 searches.
+
+### What improved when we protected earlier decisions during score transfer?
+
+With the same protection as the verified-answer experiment, fitting the wider student's scores lost five earlier answers on Guided and six on Peak. Without it, the same targets lost 24 and 15 respectively. Correct station replies went from 284 to 267 and from 208 to 205. Protection kept 104 of the original 121 additional correct answers on Guided and 93 of 96 on Peak, measured as net changes. We still need to compare with the sign-reflected controls.
+
+### Can we learn the comparison from the donor’s answers alone?
+
+**Both narrower students learned from a donor that made mistakes.** We supplied a structural hint. In each pair, one question asks whether the reading is over a threshold. The other asks whether it is below. Only the relation word changes. If the donor submits opposite verdicts, multiplying each verdict sign by its question direction gives the same sign on both sides. We use that inferred sign to train the [seven channels](#can-the-student-turn-a-comparison-on-and-off). We never check a measurement or verdict against the answer key to decide which examples to train on.
+
+**What the donor supplied.** The 3.25B Wide student gave 134 pairs of valid opposite verdicts on 192 fitting pairs. We used those 268 replies. An [audit after fitting](ACTIVATIONS.md#what-can-a-larger-donor-add-to-the-paired-replies) found all 268 verdicts correct. The filter excluded all 58 mistakes and 58 correct answers. This worked because Wide made no errors where it consistently reversed both sides of a pair. The selection rule alone cannot exclude such errors.
+
+| Student | Original /384 | From Wide /384 | From verified signs /384 | From Wide gained | From Wide lost | Earlier correct before and after /80 |
+|---|---:|---:|---:|---:|---:|---:|
+| Guided | 163 | 295 | 344 | 159 | 27 | 65 |
+| Peak | 112 | 258 | 262 | 152 | 6 | 72 |
+
+The two new files each gained complete replies on all twelve evaluation stations. Each preserved every earlier station citation that was correct in the original file, and repeated all 80 responses on the separate earlier exhibit panel. These results use a new set of stations under familiar instructions. Neither is a test of general reasoning.
+
+| File | Complete replies | Wide successes kept /341 | Wide successes lost | Conflict pairs /96 | Wide pairs kept /83 | All variants right /12 |
+|---|---:|---:|---:|---:|---:|---:|
+| Guided from Wide | 295 | 267 | 74 | 48 | 42 | 0 |
+| Peak from Wide | 258 | 235 | 106 | 42 | 32 | 0 |
+
+The two files have the same size and architecture as the supervised switch. The full student had already learned from the 120B teacher on earlier tasks. Only the source of training signs for this comparison changed. A better donor can supply more useful pairs or more reliable verdicts on the same pairs. We [fixed the rule before the 120B comparison](ACTIVATIONS.md#can-we-infer-the-two-signs-from-paired-teacher-replies). Independent tool use, transfer to another measurement and the matched direct verdict are separate checks.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

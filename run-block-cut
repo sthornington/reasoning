@@ -41,6 +41,9 @@ elif [[ "${1:-}" == "--station-forecast" ]]; then
 elif [[ "${1:-}" == "--ready-audit" ]]; then
     script=dense_ready_audit.py
     shift
+elif [[ "${1:-}" == "--polar-fit" ]]; then
+    script=dense_polar_fit.py
+    shift
 elif [[ "${1:-}" == "--ready-fit" ]]; then
     script=dense_ready_fit.py
     shift

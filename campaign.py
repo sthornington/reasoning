@@ -596,6 +596,7 @@ def sequence_jobs():
                             import dense_partial_trial
                             import dense_path_metrics
                             import dense_place_trial
+                            import dense_polar_trial
                             import dense_polarity_trial
                             import dense_position_capture
                             import dense_position_fit
@@ -1320,16 +1321,25 @@ def sequence_jobs():
                                     yield from ready_runs[2:6]
                                     yield ready_runs[26]
                                     yield from preservation[8:12]
+                                    donors = dense_polar_trial.training
+                                    small_donor = list(dense_polar_trial.jobs(donors.SMALL))
+                                    large_donor = list(dense_polar_trial.jobs(donors.LARGE))
+                                    yield from small_donor[:6]
                                     yield from answer_response[4:6]
                                     yield from paired_response[4:6]
                                     yield from ready_runs[6:10]
+                                    yield selectors[11]
+                                    yield from large_donor[:6]
                                     yield from station_runs[10:14]
                                     yield from preservation[12:24]
                                     yield from ready_runs[10:14]
                                     yield ready_runs[30]
-                                    yield selectors[11]
+                                    yield from small_donor[6:10]
+                                    yield from large_donor[6:10]
                                     yield station_runs[44]
                                     yield from preservation[24:28]
+                                    yield small_donor[26]
+                                    yield large_donor[26]
                                     yield from inheritance[14:26]
                                     yield from station_runs[14:22]
                                     yield from ready_runs[14:26]
@@ -1351,11 +1361,16 @@ def sequence_jobs():
                                     yield output_cues[10]
                                     yield from ready_runs[27:30]
                                     yield from ready_runs[31:38]
+                                    for donor_batch in (small_donor, large_donor):
+                                        yield from donor_batch[10:26]
+                                        yield from donor_batch[27:30]
                                     yield from preservation[28:38]
                                     yield from station_runs[24:32]
                                     yield from station_runs[36:42]
                                     yield from ready_runs[42:50]
                                     yield from ready_runs[54:74]
+                                    for donor_batch in (small_donor, large_donor):
+                                        yield from donor_batch[30:74]
                                     yield from inheritance[28:30]
                                     yield from answer_response[6:]
                                     yield from paired_response[6:]
@@ -1432,6 +1447,8 @@ def sequence_jobs():
                                     yield from guarded.jobs(guarded.PLAY)
                                     yield from response.jobs(response.PLAY)
                                     yield from inheritance[34:]
+                                    yield from small_donor[74:]
+                                    yield from large_donor[74:]
                                     yield from ready_runs[74:]
                                     yield from preservation[38:]
                                     yield from station_runs[42:44]
