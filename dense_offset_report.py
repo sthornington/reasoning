@@ -44,6 +44,7 @@ import dense_rule_reversal as reversal
 import dense_rule_window_report as rule_window
 import dense_scale_pairs as pairs
 import dense_shield13_report as shield
+import dense_source_report as source_swap
 import dense_start_report as start_write
 import dense_system_report as system_state
 import dense_threshold_report as thresholds
@@ -685,6 +686,7 @@ def report(teachers):
         *work_replay.report(),
         *rule_fork.report(),
         *fork_sort.report(teachers),
+        *source_swap.report(teachers),
         *five.report(),
         *parent_slot.report(teachers),
         *opening_scope.report(),

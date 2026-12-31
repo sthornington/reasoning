@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**Changing where we kept capacity improved the first lookup and hurt follow-through.** At the same file size, [two layer exchanges](#can-changing-which-layers-stay-wide-repair-a-search) raised correct starts from 57 to 110 on the 188 searches the longer-budget teacher solved. [Complete successes fell from 33 to 29](#where-did-the-repaired-searches-fail). On a separate panel the [original Contrast cut](#which-skills-survived-the-contrast-cut) retained 21 of 80 teacher successes in unaided reasoning, down from 50 for wider Dual. These files fall far short of conserving intelligence.
+
 **The same six layers stood out on two separate sets of problems.** We [ranked Dual's feed-forward layers](#can-we-use-the-changed-premise-to-choose-what-to-keep) by how strongly they passed a changed instruction into the next step of the calculation. Five choices stayed in first place when we omitted individual check groups. Four equally sized files each save 13.3% of the original bytes. [All four lost most of Dual's successful searches](#what-did-the-physical-cuts-do-to-tool-use).
 
 **One weight edit improved two wide students on four-clue logic.** [Transferring it to Dual](#did-the-same-edit-help-both-wide-students) raised correct answers from 95 to 121 of 224 with 0.6% more tokens. [Forcing just the first token in Dual](#could-one-token-also-explain-the-gain-in-dual) scored 119 and kept just as many of the teacher's correct answers. On Self the edit raised the score from 61 to 129, using 14 times as many tokens. The smaller 2.63B Local file [showed no gain](#did-the-compact-activation-repair-help-whole-answers).
@@ -11287,7 +11289,61 @@ Every student had 24 tokens per action. The teacher with 768 solved 188 searches
 
 **The first lookup accounted for most failures.** Contrast lost 94 searches that Dual and the longer-budget teacher had both solved, while recovering seven that Dual missed. In 67 of the losses, Contrast requested the web source first when the fact database should have come first. In 10 more, the first action was wrong for another reason. Two missed a subsequent lookup and 11 failed the final decision despite having the evidence. Four reached a grounded correct answer with extra or reordered calls. The web and fact calls here replay local records. These numbers say nothing about live web access.
 
-The mixed files used 5.7% less reported buffer memory than Dual on this workload. The times cover both catalogs. An early error can end a search, so a shorter time can reflect fewer completed actions. We still need the separate unaided reasoning and game results. They cannot cancel the tool losses.
+The mixed files used 5.7% less reported buffer memory than Dual on this workload. The times cover both catalogs. An early error can end a search, so a shorter time can reflect fewer completed actions.
+
+### Which skills survived the Contrast cut?
+
+**Grid transformations held up best.** Contrast retained 14 of the teacher's 16 solved grid pairs. It kept only four of 16 balance problems and two of 16 ordering problems. The one logic pair it got right differed from Dual's. Across the six unaided tasks, Dual solved 52 of 96 pairs and Contrast solved 21. The table counts only the pairs the teacher also solved. Gains and losses refer to individual teacher successes relative to Dual.
+
+| Skill | Teacher | Dual kept | Contrast kept | Gained | Lost |
+|---|---:|---:|---:|---:|---:|
+| Balance | 16 | 15 | 4 | 0 | 11 |
+| Ordering | 16 | 13 | 2 | 1 | 12 |
+| Grid | 16 | 15 | 14 | 1 | 2 |
+| Logic | 15 | 1 | 1 | 1 | 1 |
+| Riddles | 14 | 4 | 0 | 0 | 4 |
+| Rule induction | 3 | 2 | 0 | 0 | 2 |
+| All unaided pairs | 80 | 50 | 21 | 3 | 32 |
+| Supplied evidence | 16 | 16 | 5 | 0 | 11 |
+| Interactive games | 24 | 17 | 5 | 1 | 13 |
+
+Both request orders gave identical paths. On the first order, buffers fell from 3,585.38 to 3,391.78 MiB and elapsed time from 266.75 to 227.88 seconds. The files generated 189,024 and 181,364 tokens respectively. Some time savings came with shorter answers. The [per-order measurements](reports/cognition.md#does-protecting-the-layers-that-carry-a-changed-instruction-help-after-a-physical-cut) include the games.
+
+### Can changing which layers stay wide repair a search?
+
+We [tested 20 exchanges](ACTIVATIONS.md#can-moving-a-single-wide-layer-restore-the-decision-to-look-up-a-missing-card) at exactly the same 1,320,449,408 bytes per deployment. Each exchange narrows one layer and restores full width to another in the same group. We fit on 12 artificial exhibit names, froze the choices and checked them on 12 new names. Catalogs, templates and observations are familiar. A one-token difference in the card changes which action the model should take.
+
+| Placement | Layers narrowed → restored | Check loss | Correct first tokens /96 | Complete sets of four /24 |
+|---|---|---:|---:|---:|
+| Wider Dual | None | 0.0379 | 95 | 23 |
+| Contrast | Starting point | 1.3348 | 37 | 1 |
+| Best single | 5 → 0 | 1.0851 | 41 | 2 |
+| Matched control | 5 → 3 | 1.6088 | 43 | 0 |
+| Two exchanges | 5 → 0 and 22 → 25 | 1.0035 | 62 | 5 |
+
+**A better average hid a tradeoff.** The two exchanges lowered the check loss relative to Contrast by 0.3314, with a paired 95% interval of 0.2341 to 0.4396 for the reduction. They increased the probability of requesting a missing card. When the right card was present they made the web lookup and final verdict less probable. Only five sets got all four starts right. A set requires the right first token with no card, two different wrong cards and the right card. Each set either always includes the observation or always omits it. The four kinds of decision have equal weight in the loss.
+
+Looking back across all 20 exchanges on fitting prompts, five reduced the loss for both missing cards and wrong cards. All five made the required web lookup less probable on average. Only one improved the verdict loss. This tradeoff concerns first tokens on one family of prompts. We have yet to establish whether it holds across tasks or students.
+
+The combined fitting loss with reversible gate edits was 0.9805. Adding the individual improvements would have predicted 0.8994. The actual files disagreed with the simulated edits on seven to 11 first tokens out of 192, depending on placement. [The full measurements](reports/cognition.md#can-moving-width-between-two-layers-recover-tool-decisions) separate those checks from complete actions. FACT and WEB each need two tokens just to spell the command.
+
+### Where did the repaired searches fail?
+
+**The best single exchange failed the prediction on complete decisions.** It retained 24 of the 188 searches solved by the longer-budget teacher, below Contrast's 33 and the matched control's 26. The two exchanges together improved both the number of correct opening calls and the number of searches that then gathered the required evidence. They still lost 20 of Contrast's 33 successes and gained 16 others.
+
+| Placement | Right source and key /188 | Then all evidence | Then solved | All searches /192 | Supplied readings /48 |
+|---|---:|---:|---:|---:|---:|
+| Contrast | 57 | 54 | 33 | 33 | 16 |
+| Best single | 82 | 56 | 24 | 24 | 19 |
+| Matched control | 58 | 42 | 26 | 26 | 13 |
+| Two exchanges | 110 | 70 | 29 | 31 | 23 |
+| Contrast reopened | 57 | 54 | 33 | 33 | 16 |
+
+The first three columns trace the same 188 teacher successes. The final two count every student success in each catalog task. All four files used 3,176.67 MiB of reported buffers. Opening Contrast again reproduced all 240 paths.
+
+**What happened to the 67 cases where Contrast went to the web too soon?** With two exchanges, 42 started with the correct fact lookup. Fourteen of those failed to gather the remaining evidence. Seventeen gathered enough evidence but failed the final scoring requirements. Eleven completed the whole search. Among the 33 cases Contrast previously solved, 32 still started correctly, 21 then gathered all the evidence and 13 finished successfully.
+
+Both budgets matter. With 24 tokens per action for teacher and student, the teacher solved 47 searches. Contrast kept 13, the best single exchange six, the control 11 and the double exchange four. The extra openings measured against the 768-token teacher give no reason to relax the equal-budget test. These are offline development tasks. The [aggregate tables](reports/cognition.md#can-moving-width-between-two-layers-recover-tool-decisions) cover both budgets.
 
 ### Can the two students follow a change of rule?
 

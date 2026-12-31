@@ -111,11 +111,12 @@ def first_failure(facts, need, first):
     return "final" if facts["sufficient"] else "incomplete"
 
 
-def losses(doc, scores, baseline, teacher):
+def decision_audit(doc, scores):
     # Reconstruct public scoring keys separately in the two offline catalogs.
     g = trial.v.t.search.c.g
     catalog = read(g.h.x.h.SNAPSHOT)
     labels = {}
+    decisions = {}
     for suffix, mod, records in zip(
         ("A", "B"), (g.t.task, g), trial.v.t.replay(doc, "direct"), strict=True
     ):
@@ -126,11 +127,17 @@ def losses(doc, scores, baseline, teacher):
                 raise ValueError("Mixed catalog cases")
             actions = rec["actions"]
             facts = g.e.score(q, actions, catalog, 24, mod.book)
+            decisions[key] = facts
             labels[key] = first_failure(facts, g.e.NEEDS[q["need"]], actions[0][0])
     if len(labels) != 240 or {k for k, v in labels.items() if v == "solved"} != (
         scores["search"] | scores["reading"]
     ):
         raise ValueError("Loss audit disagrees with measured successes")
+    return labels, decisions
+
+
+def losses(doc, scores, baseline, teacher):
+    labels, _ = decision_audit(doc, scores)
     for task in ("search", "reading"):
         lost = (baseline[task] & teacher[task]) - scores[task]
         kinds = Counter(labels[k] for k in lost)

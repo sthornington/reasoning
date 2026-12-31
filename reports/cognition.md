@@ -45750,6 +45750,151 @@ For each success shared by Dual and the 768-token teacher that a cut lost, class
 | reset | search | 0 | 0 | 0 | 0 | 0 | 0 |
 | reset | reading | 0 | 0 | 0 | 0 | 0 | 0 |
 
+On the separate 224 questions and 24 games the two orders must agree. Pairs with a changed path and games with changed actions receive no credit. The time and token counts cover the whole panel.
+
+| File | Task | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| parent | balance | 15 | 16 | 15 | 1 | 0 | 0 |
+| parent | order | 13 | 16 | 13 | 3 | 0 | 0 |
+| parent | grid | 15 | 16 | 15 | 1 | 0 | 0 |
+| parent | evidence | 16 | 16 | 16 | 0 | 0 | 0 |
+| parent | logic | 1 | 15 | 1 | 14 | 0 | 0 |
+| parent | riddle | 5 | 14 | 4 | 10 | 0 | 0 |
+| parent | rule | 3 | 3 | 2 | 1 | 0 | 0 |
+| parent | unaided | 52 | 80 | 50 | 30 | 0 | 0 |
+| parent | games | 17 | 24 | 17 | 7 | 0 | 0 |
+| contrast | balance | 4 | 16 | 4 | 12 | 0 | 11 |
+| contrast | order | 2 | 16 | 2 | 14 | 1 | 12 |
+| contrast | grid | 14 | 16 | 14 | 2 | 1 | 2 |
+| contrast | evidence | 5 | 16 | 5 | 11 | 0 | 11 |
+| contrast | logic | 1 | 15 | 1 | 14 | 1 | 1 |
+| contrast | riddle | 0 | 14 | 0 | 14 | 0 | 4 |
+| contrast | rule | 0 | 3 | 0 | 3 | 0 | 2 |
+| contrast | unaided | 21 | 80 | 21 | 59 | 3 | 32 |
+| contrast | games | 5 | 24 | 5 | 19 | 1 | 13 |
+
+| File | Order | Unstable pairs | Unstable games | Buffers MiB | Seconds | Tokens |
+|---|---|---:|---:|---:|---:|---:|
+| parent | first | 0 | 0 | 3,585.38 | 266.75 | 189024 |
+| parent | mixed | 0 | 0 | 3,585.38 | 276.57 | 189024 |
+| contrast | first | 0 | 0 | 3,391.78 | 227.88 | 181364 |
+| contrast | mixed | 0 | 0 | 3,391.78 | 241.77 | 181364 |
+
+### Can moving width between two layers recover tool decisions?
+
+The [exchange protocol](ACTIVATIONS.md#can-moving-a-single-wide-layer-restore-the-decision-to-look-up-a-missing-card) tests 20 choices on new artificial cards. Best minimizes the fitting cost. Control maximizes it among exchanges that narrow the same layer. Two combines the two best changes that narrow different layers. Each placement retains six wide layers. The names differ from those in the scored catalogs, while the template and underlying observations recur.
+
+The original Contrast fit cost was 1.3242. Each row narrows one layer and restores full width to another within the same group. Negative changes improve the mean negative log probability of the intended first token. The two individual changes predict a combined cost of 0.8994 if they add.
+
+In a retrospective check of the fitting prompts, 5 exchanges lowered loss for both missing and irrelevant cards. Of these, 0 also avoided any increase in either the web or verdict context. The last four numerical columns give changes by context. All scores here use simulated gates and the first token only.
+
+| Narrow | Restore | Fit cost | Change | Missing | Irrelevant | Web | Verdict | Selected for |
+|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 5 | 0 | 1.0819 | -0.2423 | -1.0012 | -0.1212 | +0.0680 | +0.0852 | best, two |
+| 5 | 2 | 1.1784 | -0.1457 | -0.9751 | -0.5442 | +0.7501 | +0.1863 | – |
+| 5 | 3 | 1.4752 | +0.1510 | -0.7260 | -0.4257 | +1.3302 | +0.4257 | control |
+| 8 | 7 | 1.5884 | +0.2643 | +0.3196 | +0.4918 | +0.1170 | +0.1287 | – |
+| 8 | 10 | 1.6665 | +0.3424 | +0.3312 | +0.3393 | +0.6242 | +0.0747 | – |
+| 8 | 12 | 1.9068 | +0.5826 | +0.3242 | +0.2109 | +1.6617 | +0.1336 | – |
+| 17 | 13 | 1.4019 | +0.0778 | +0.1103 | +0.2843 | -0.0301 | -0.0534 | – |
+| 17 | 15 | 1.6044 | +0.2802 | +0.3520 | +0.6790 | +0.1803 | -0.0905 | – |
+| 17 | 18 | 1.7535 | +0.4293 | +0.4518 | +0.8134 | +0.5221 | -0.0702 | – |
+| 22 | 20 | 1.3987 | +0.0746 | +0.1992 | +0.1197 | +0.0347 | -0.0553 | – |
+| 22 | 23 | 1.3423 | +0.0182 | +0.0198 | +0.0607 | -0.0146 | +0.0068 | – |
+| 22 | 25 | 1.1417 | -0.1824 | -0.4780 | -0.5091 | +0.2607 | -0.0034 | two |
+| 4 | 1 | 1.7295 | +0.4054 | +0.4929 | +0.5462 | +0.3151 | +0.2673 | – |
+| 4 | 6 | 1.7400 | +0.4158 | +0.7907 | +0.4007 | +0.1681 | +0.3038 | – |
+| 4 | 9 | 1.8735 | +0.5493 | +0.6198 | +0.9943 | +0.4670 | +0.1161 | – |
+| 4 | 11 | 1.5793 | +0.2551 | +0.5284 | +0.0801 | +0.2311 | +0.1809 | – |
+| 21 | 14 | 1.5427 | +0.2185 | +0.2658 | +0.3313 | +0.2079 | +0.0692 | – |
+| 21 | 16 | 1.7956 | +0.4715 | +0.8010 | +1.1494 | -0.0406 | -0.0238 | – |
+| 21 | 19 | 1.3255 | +0.0013 | -0.0577 | +0.0153 | +0.0212 | +0.0265 | – |
+| 21 | 24 | 1.2509 | -0.0732 | -0.2075 | -0.1887 | +0.0435 | +0.0599 | – |
+
+All four compact deployments contain 2,773,736,448 parameters and occupy 1,320,449,408 bytes each including the adapter.
+
+The fit and check partitions have 12 disjoint exhibit names each. A quartet contains no card, two wrong cards and a matching card, with the observation either supplied throughout or absent throughout. One token changes between the three cards. Count a quartet only if all four first tokens are correct. FACT and WEB each need a second token to finish the word.
+
+Compare each check cost with Contrast in the same implementation. Intervals resample the 12 paired check exhibits 2,000 times. The last column counts where the reloaded file chose a different first token than the corresponding gate intervention across both splits. The baseline repeated after reversal and after reopening the file.
+
+| Implementation | File | Fit cost | Check cost | Change | 95% interval | Correct /96 | Quartets /24 | Differences /192 |
+|---|---|---:|---:|---:|---|---:|---:|---:|
+| gated | contrast | 1.3242 | 1.3310 | +0.0000 | +0.0000 to +0.0000 | 37 | 2 | – |
+| gated | best | 1.0819 | 1.0858 | -0.2452 | -0.3520 to -0.1406 | 38 | 2 | – |
+| gated | control | 1.4752 | 1.5706 | +0.2396 | +0.0924 to +0.3595 | 43 | 0 | – |
+| gated | two | 0.9805 | 1.0026 | -0.3284 | -0.4362 to -0.2287 | 63 | 5 | – |
+| physical | contrast | 1.3402 | 1.3348 | +0.0000 | +0.0000 to +0.0000 | 37 | 1 | 10 |
+| physical | best | 1.0917 | 1.0851 | -0.2498 | -0.3565 to -0.1463 | 41 | 2 | 8 |
+| physical | control | 1.5106 | 1.6088 | +0.2740 | +0.1395 to +0.3809 | 43 | 0 | 11 |
+| physical | two | 0.9926 | 1.0035 | -0.3314 | -0.4396 to -0.2341 | 62 | 5 | 7 |
+
+Each of four contexts has equal weight. These are check costs by context from physical files, including the wide reference.
+
+| File | Missing card | Irrelevant card | Need web | Can answer | Correct /96 | Quartets /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Dual | 0.1276 | 0.0103 | 0.0036 | 0.0101 | 95 | 23 |
+| contrast | 2.1247 | 2.4988 | 0.3740 | 0.3418 | 37 | 1 |
+| best | 1.1886 | 2.1044 | 0.5309 | 0.5164 | 41 | 2 |
+| control | 1.4714 | 1.8395 | 2.2489 | 0.8755 | 43 | 0 |
+| two | 0.9676 | 1.6505 | 0.7935 | 0.6024 | 62 | 5 |
+
+Full searches require the right calls, keys and grounded verdicts in two fixed offline catalogs. Recoveries count specific successes shared by Dual and the 768-token teacher that Contrast lost. The web-first subset incorrectly started with the web tool instead of the fact database. New losses count teacher successes held by Contrast. Changed counts any altered path among 240 searches and supplied readings. Time covers both catalogs. Reset reopens Contrast.
+
+| File | Prior losses | Recovered | Web first | Recovered web first | New losses | Changed | Buffers MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| contrast | 94 | 0 | 67 | 0 | 0 | 0 | 3,176.67 | 20.44 |
+| best | 94 | 6 | 67 | 5 | 17 | 136 | 3,176.67 | 20.49 |
+| control | 94 | 6 | 67 | 5 | 13 | 134 | 3,176.67 | 22.88 |
+| two | 94 | 12 | 67 | 11 | 20 | 171 | 3,176.67 | 19.87 |
+| reset | 94 | 0 | 67 | 0 | 0 | 0 | 3,176.67 | 19.89 |
+
+As a follow-up, trace the same searches through three nested stages. The first action needs the right source and key. Sufficient evidence requires all necessary calls after a correct start. Solved also requires a grounded correct verdict with a minimal sequence. The groups overlap.
+
+| File | Original group | Cases | Correct start | Sufficient evidence | Solved |
+|---|---|---:|---:|---:|---:|
+| contrast | Web first | 67 | 0 | 0 | 0 |
+| contrast | Contrast successes | 33 | 33 | 33 | 33 |
+| contrast | All teacher searches | 188 | 57 | 54 | 33 |
+| best | Web first | 67 | 23 | 15 | 5 |
+| best | Contrast successes | 33 | 31 | 23 | 16 |
+| best | All teacher searches | 188 | 82 | 56 | 24 |
+| control | Web first | 67 | 14 | 9 | 5 |
+| control | Contrast successes | 33 | 27 | 23 | 20 |
+| control | All teacher searches | 188 | 58 | 42 | 26 |
+| two | Web first | 67 | 42 | 28 | 11 |
+| two | Contrast successes | 33 | 32 | 21 | 13 |
+| two | All teacher searches | 188 | 110 | 70 | 29 |
+| reset | Web first | 67 | 0 | 0 | 0 |
+| reset | Contrast successes | 33 | 33 | 33 | 33 |
+| reset | All teacher searches | 188 | 57 | 54 | 33 |
+
+Every student has 24 tokens per action. The task suffix gives the teacher budget. Compare gained and lost teacher successes against Contrast.
+
+| File | Task | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| contrast | search · 24 | 33 | 47 | 13 | 34 | 0 | 0 |
+| contrast | reading · 24 | 16 | 33 | 12 | 21 | 0 | 0 |
+| contrast | search · 768 | 33 | 188 | 33 | 155 | 0 | 0 |
+| contrast | reading · 768 | 16 | 48 | 16 | 32 | 0 | 0 |
+| best | search · 24 | 24 | 47 | 6 | 41 | 1 | 8 |
+| best | reading · 24 | 19 | 33 | 10 | 23 | 2 | 4 |
+| best | search · 768 | 24 | 188 | 24 | 164 | 8 | 17 |
+| best | reading · 768 | 19 | 48 | 19 | 29 | 7 | 4 |
+| control | search · 24 | 26 | 47 | 11 | 36 | 1 | 3 |
+| control | reading · 24 | 13 | 33 | 7 | 26 | 1 | 6 |
+| control | search · 768 | 26 | 188 | 26 | 162 | 6 | 13 |
+| control | reading · 768 | 13 | 48 | 13 | 35 | 4 | 7 |
+| two | search · 24 | 31 | 47 | 4 | 43 | 1 | 10 |
+| two | reading · 24 | 23 | 33 | 12 | 21 | 4 | 4 |
+| two | search · 768 | 31 | 188 | 29 | 159 | 16 | 20 |
+| two | reading · 768 | 23 | 48 | 23 | 25 | 11 | 4 |
+| reset | search · 24 | 33 | 47 | 13 | 34 | 0 | 0 |
+| reset | reading · 24 | 16 | 33 | 12 | 21 | 0 | 0 |
+| reset | search · 768 | 33 | 188 | 33 | 155 | 0 | 0 |
+| reset | reading · 768 | 16 | 48 | 16 | 32 | 0 | 0 |
+
+The independent reasoning and game trials are pending.
+
 ### Does the rotated direction transfer to five clues?
 
 The [confirmation set](ACTIVATIONS.md#will-the-same-edit-transfer-to-five-clues) has 56 groups with five clues. Asking for one or four true statements must give different names. Reversing the clues and the requested count together must preserve the answer. The files and both controller choices were fixed before any answers were generated. The teacher and students have the same 768-token allowance with a final answer reserve.

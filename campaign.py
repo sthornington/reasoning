@@ -587,6 +587,9 @@ def sequence_jobs():
                             import dense_shield13_fit
                             import dense_shield13_trial
                             import dense_signal
+                            import dense_source_pack
+                            import dense_source_swap
+                            import dense_source_trial
                             import dense_stage
                             import dense_start_trial
                             import dense_start_write
@@ -972,7 +975,13 @@ def sequence_jobs():
                                     # first token alone, then test all physical cuts.
                                     rule_controls = list(dense_rule_control.jobs())
                                     yield rule_controls[0]
-                                    yield from fork_widths[9:]
+                                    yield fork_widths[9]
+                                    yield from dense_source_swap.jobs()
+                                    yield from dense_source_pack.jobs()
+                                    source_trials = list(dense_source_trial.jobs())
+                                    yield from source_trials[:4]
+                                    yield from fork_widths[10:]
+                                    yield from source_trials[4:]
                                     rule_alignments = list(dense_rule_align.jobs())
                                     yield from rule_alignments[:2]
                                     rule_windows = list(dense_rule_window.jobs())
