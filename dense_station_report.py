@@ -47,6 +47,45 @@ def by_station(before, after):
     return sum(v > 0 for v in changes), changes.count(0), sum(v < 0 for v in changes)
 
 
+def overlap(reference, direct, distilled):
+    # These disjoint cells preserve the distinction between total successes
+    # and successes on the same cases as the donor.
+    cells = [
+        len(direct & distilled & reference),
+        len((direct - distilled) & reference),
+        len((distilled - direct) & reference),
+        len(reference - (direct | distilled)),
+    ]
+    if sum(cells) != len(reference):
+        raise ValueError("Missing reference successes")
+    return [len(reference), *cells, len(direct - reference), len(distilled - reference)]
+
+
+def joint_results(test):
+    rows = []
+    ex = test.experiment()
+    if not test.marker(run.reference.NAME).is_file():
+        return []
+    donor = ex.checked(run.reference.NAME)[2][t.FIRST]
+    for k in fit.FILES:
+        names = [f"{k}-{a}" for a in (fit.DIRECT, fit.DONOR)]
+        if not all(test.marker(v).is_file() for v in names):
+            continue
+        labels, transfer = [ex.checked(v)[2][t.FIRST] for v in names]
+        for key in ("solved", "conflict", "stable"):
+            rows.append(row(k, key, *overlap(donor[key], labels[key], transfer[key])))
+    if not rows:
+        return []
+    return [
+        "**Which of Wide’s successes survived each way of learning?** Divide Wide's correct responses or pairs into four groups. Both, Direct only, Distill only and Neither are disjoint. Extra counts all successes outside Wide's set for each edit separately.",
+        "",
+        "| Layout | Measure | Wide | Both | Direct only | Distill only | Neither | Direct extra | Distill extra |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
 def actual():
     test = combined(True)
     compare, stations = [], []
@@ -93,6 +132,7 @@ def actual():
         *stations,
         "",
         *report.generated(),
+        *joint_results(test),
     ]
 
 

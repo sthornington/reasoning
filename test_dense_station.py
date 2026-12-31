@@ -52,6 +52,10 @@ class InstalledWeights(unittest.TestCase):
             self.assertNotEqual(q["gold"], xs[i ^ 2]["gold"])
             self.assertEqual(q["gold"] == xs[i ^ 1]["gold"], q["left"] == q["right"])
 
+    def test_matched_donor_partition(self):
+        comparison = report.overlap({1, 2, 3, 4, 5}, {1, 2, 4, 6}, {1, 3, 6, 7})
+        self.assertEqual(comparison, [5, 1, 2, 1, 1, 1, 2])
+
     def test_paired_stations(self):
         self.assertEqual(
             report.by_station({384, 385, 416}, {385, 417, 418}), (1, 10, 1)

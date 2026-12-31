@@ -51784,6 +51784,8 @@ Direct fits the verdict. Product combines predictions for the relevant value and
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | guided-23-direct | 161 | 17 | 53 | 0 | 26 | 0 | 75 | 7 | 384 |
 | peak-23-direct | 151 | 14 | 34 | 0 | 40 | 1 | 71 | 6 | 383 |
+| guided-23-distill | 162 | 41 | 46 | 0 | 25 | 0 | 68 | 23 | 384 |
+| peak-23-distill | 122 | 26 | 22 | 0 | 33 | 1 | 52 | 13 | 384 |
 
 Count the twelve evaluation stations separately. Each comparison uses all 32 related questions or the eight conflicting pairs within a station. Better and Worse compare totals for the edited file with Joint on that station.
 
@@ -51795,6 +51797,12 @@ Count the twelve evaluation stations separately. Each comparison uses all 32 rel
 | peak-23-direct | solved | 11 | 1 | 0 |
 | peak-23-direct | conflict | 10 | 2 | 0 |
 | peak-23-direct | cited | 9 | 3 | 0 |
+| guided-23-distill | solved | 12 | 0 | 0 |
+| guided-23-distill | conflict | 11 | 1 | 0 |
+| guided-23-distill | cited | 9 | 3 | 0 |
+| peak-23-distill | solved | 11 | 1 | 0 |
+| peak-23-distill | conflict | 8 | 4 | 0 |
+| peak-23-distill | cited | 9 | 3 | 0 |
 
 **Complete independent submissions for the water depth test.** Each model receives both reports. The last 384 prompts count. A pair needs the correct verdict, station card and measurement on both prompts. Conflict and Equal switch the card month. Stable changes the unrelated reading alone. Question reverses the relation. Stations require all 32. Costs include the first twelve stations and show both generation orders on the students.
 
@@ -51805,6 +51813,8 @@ Count the twelve evaluation stations separately. Each comparison uses all 32 rel
 | peak-23-joint | 383 | 192 | 256 | 256 | 112 | 0 | 19 | 43 | 0 | 0 |
 | guided-23-direct | 383 | 327 | 357 | 357 | 307 | 53 | 73 | 137 | 120 | 0 |
 | peak-23-direct | 384 | 312 | 295 | 295 | 249 | 34 | 51 | 108 | 76 | 0 |
+| guided-23-distill | 379 | 304 | 356 | 356 | 284 | 46 | 57 | 114 | 94 | 0 |
+| peak-23-distill | 384 | 275 | 288 | 288 | 208 | 22 | 32 | 82 | 46 | 0 |
 
 | File | Order or budget | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
 |---|---|---:|---:|---:|---:|---:|
@@ -51818,6 +51828,10 @@ Count the twelve evaluation stations separately. Each comparison uses all 32 rel
 | guided-23-direct | reverse | 2632359936 | 1259986304 | 3334.12 | 7680 | 25.92 |
 | peak-23-direct | first | 2632359936 | 1259986304 | 3334.12 | 7680 | 25.03 |
 | peak-23-direct | reverse | 2632359936 | 1259986304 | 3334.12 | 7680 | 25.00 |
+| guided-23-distill | first | 2632359936 | 1259986304 | 3334.12 | 7670 | 26.15 |
+| guided-23-distill | reverse | 2632359936 | 1259986304 | 3334.12 | 7670 | 26.13 |
+| peak-23-distill | first | 2632359936 | 1259986304 | 3334.12 | 7680 | 25.26 |
+| peak-23-distill | reverse | 2632359936 | 1259986304 | 3334.12 | 7680 | 25.21 |
 
 | File | Reference | Correct | Missed | Conflict | Missed | Stable | Missed |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -51825,6 +51839,19 @@ Count the twelve evaluation stations separately. Each comparison uses all 32 rel
 | peak-23-joint | wide-joint | 341 | 246 | 83 | 83 | 151 | 120 |
 | guided-23-direct | wide-joint | 341 | 66 | 83 | 42 | 151 | 42 |
 | peak-23-direct | wide-joint | 341 | 123 | 83 | 59 | 151 | 68 |
+| guided-23-distill | wide-joint | 341 | 78 | 83 | 40 | 151 | 55 |
+| peak-23-distill | wide-joint | 341 | 156 | 83 | 65 | 151 | 86 |
+
+**Which of Wide’s successes survived each way of learning?** Divide Wide's correct responses or pairs into four groups. Both, Direct only, Distill only and Neither are disjoint. Extra counts all successes outside Wide's set for each edit separately.
+
+| Layout | Measure | Wide | Both | Direct only | Distill only | Neither | Direct extra | Distill extra |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | solved | 341 | 244 | 31 | 19 | 47 | 32 | 21 |
+| guided-23 | conflict | 83 | 35 | 6 | 8 | 34 | 12 | 3 |
+| guided-23 | stable | 151 | 90 | 19 | 6 | 36 | 28 | 18 |
+| peak-23 | solved | 341 | 171 | 47 | 14 | 109 | 31 | 23 |
+| peak-23 | conflict | 83 | 15 | 9 | 3 | 56 | 10 | 4 |
+| peak-23 | stable | 151 | 60 | 23 | 5 | 63 | 25 | 17 |
 
 **Completed decisions after installing the station edit.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
 
@@ -51832,6 +51859,7 @@ Count the twelve evaluation stations separately. Each comparison uses all 32 rel
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | guided-23 | joint | comparisons | 65 | 11 | 0 | 0 | 0 | 0 |
 | guided-23 | direct | comparisons | 60 | 7 | 3 | 8 | 0 | 4 |
+| guided-23 | distill | comparisons | 52 | 2 | 11 | 24 | 1 | 10 |
 
 Teacher successes missed by each deployment at each teacher token budget.
 
@@ -51841,6 +51869,8 @@ Teacher successes missed by each deployment at each teacher token budget.
 | guided-23 | joint | comparisons | 768 | 80 | 15 | 20 | 9 |
 | guided-23 | direct | comparisons | 24 | 59 | 6 | 7 | 2 |
 | guided-23 | direct | comparisons | 768 | 80 | 20 | 20 | 13 |
+| guided-23 | distill | comparisons | 24 | 59 | 28 | 7 | 7 |
+| guided-23 | distill | comparisons | 768 | 80 | 28 | 20 | 18 |
 
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
@@ -51850,6 +51880,8 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | guided-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.95 |
 | comparisons | guided-23 | direct | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.90 |
 | comparisons | guided-23 | direct | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.80 |
+| comparisons | guided-23 | distill | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.90 |
+| comparisons | guided-23 | distill | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.78 |
 
 **Completed decisions after installing the station edit.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
 
@@ -51857,6 +51889,7 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | peak-23 | joint | comparisons | 72 | 15 | 0 | 0 | 0 | 0 |
 | peak-23 | direct | comparisons | 59 | 6 | 7 | 20 | 1 | 10 |
+| peak-23 | distill | comparisons | 60 | 3 | 3 | 15 | 0 | 12 |
 
 Teacher successes missed by each deployment at each teacher token budget.
 
@@ -51866,6 +51899,8 @@ Teacher successes missed by each deployment at each teacher token budget.
 | peak-23 | joint | comparisons | 768 | 80 | 8 | 20 | 5 |
 | peak-23 | direct | comparisons | 24 | 59 | 1 | 7 | 1 |
 | peak-23 | direct | comparisons | 768 | 80 | 21 | 20 | 14 |
+| peak-23 | distill | comparisons | 24 | 59 | 20 | 7 | 7 |
+| peak-23 | distill | comparisons | 768 | 80 | 20 | 20 | 17 |
 
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
@@ -51875,6 +51910,8 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | peak-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.11 |
 | comparisons | peak-23 | direct | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.93 |
 | comparisons | peak-23 | direct | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.79 |
+| comparisons | peak-23 | distill | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.79 |
+| comparisons | peak-23 | distill | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.67 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 
