@@ -8,6 +8,25 @@ m, pack, t = rep.m, rep.pack, rep.trial
 
 
 class ForkSort(unittest.TestCase):
+    def test_loss_categories(self):
+        facts = {
+            "minimal": False,
+            "correct": False,
+            "first": False,
+            "sufficient": False,
+        }
+        need = ("facts", "web")
+        self.assertEqual(rep.first_failure(facts, need, "web"), "web before facts")
+        self.assertEqual(rep.first_failure(facts, (), "web"), "other first")
+        facts["first"] = True
+        self.assertEqual(rep.first_failure(facts, need, "facts"), "incomplete")
+        facts["sufficient"] = True
+        self.assertEqual(rep.first_failure(facts, need, "facts"), "final")
+        facts.update(first=False, correct=True)
+        self.assertEqual(rep.first_failure(facts, need, "web"), "nonminimal")
+        facts["minimal"] = True
+        self.assertEqual(rep.first_failure(facts, need, "facts"), "solved")
+
     def test_new_calibration(self):
         qs = m.questions()
         self.assertEqual(len(qs), 224)
@@ -74,7 +93,26 @@ class ForkSort(unittest.TestCase):
         for i in range(5):
             self.assertIn(jobs[i + 3].marker, jobs[8].requires)
             self.assertIn(jobs[i + 9].marker, jobs[-1].requires)
+
         self.assertEqual(len({z.marker for z in jobs}), 15)
+
+    def test_held_ranking_stability(self):
+        data = m.f.decode(m.f.SITE, stream(m.f.SITE))
+        # Distinct scores in every bucket with the same winner in both halves.
+        for item in data[2:]:
+            for j in range(26):
+                item[3][3 + 2 * (2 * j + 1)] = [1, float(j)]
+        info = m.measure(data)
+        rows = rep.selection_check(info, data)
+        self.assertIn("6 of the same six", rows[0])
+        for bucket in m.buckets():
+            top, second = sorted(bucket, reverse=True)[:2]
+            self.assertIn(
+                f"| {top} | {top} | {second} | {top - second:.5f} | 28 |", rows
+            )
+        data[116][3][5][1] += 50
+        with self.assertRaises(ValueError):
+            rep.selection_check(info, data)
 
     def test_must_repeat_game_and_path(self):
         def records():

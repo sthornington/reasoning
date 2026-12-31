@@ -1,5 +1,6 @@
 """Aggregate physical cuts chosen from independent paired work histories."""
 
+from collections import Counter
 from statistics import fmean
 
 import dense_fork_trial as trial
@@ -35,6 +36,115 @@ def selection(info):
     ]
 
 
+def selection_check(info, data):
+    """Rescore the frozen sets by group. Rank check groups only for diagnosis."""
+    report = m.report
+    groups = report.population(data, range(28, 56))[-1]
+    shifts = [report.effect(data, groups, 2 * j + 1)[0] for j in range(26)]
+    check = info["halves"][1]
+    if (
+        len(groups) != check["eligible"]
+        or len(shifts[0]) != check["groups"]
+        or [fmean(x) for x in shifts] != check["scores"]
+    ):
+        raise ValueError("Inconsistent check groups")
+    plans = info["plans"]
+    held = m.choose(check["scores"], check["zero"])
+    grouped = list(zip(*shifts, strict=True))
+    summaries = {
+        arm: [fmean(x[k] for k in plans[arm]) for x in grouped] for arm in m.MIXED
+    }
+    differences = []
+    for arm in m.MIXED[1:]:
+        paired = [
+            a - b for a, b in zip(summaries[m.STRONG], summaries[arm], strict=True)
+        ]
+        differences.append(row(arm, len(paired), *report.interval(paired)))
+    stability = []
+    for bucket in m.buckets():
+        chosen = next(j for j in bucket if j in plans[m.STRONG])
+        ranked = sorted(bucket, key=lambda j: -check["scores"][j])
+        gap = check["scores"][ranked[0]] - check["scores"][ranked[1]]
+        wins = 0
+        if len(grouped) > 1:
+            for i in range(len(grouped)):
+                scores = {k: fmean(shifts[k][:i] + shifts[k][i + 1 :]) for k in bucket}
+                wins += max(bucket, key=scores.get) == chosen
+        stability.append(
+            row(
+                chosen,
+                ranked[0],
+                ranked[1],
+                f"{gap:.5f}",
+                wins if len(grouped) > 1 else "–",
+            )
+        )
+    return [
+        "The first half alone chose the files. As a diagnostic, applying the same ranking independently to the check half selected "
+        + str(len(set(plans[m.STRONG]) & set(held[m.STRONG])))
+        + " of the same six layers. The margin compares the top two check scores in each group of layers. The last column counts how often the original selection still led when leaving one of "
+        + str(len(grouped))
+        + " represented check problem groups out. These omissions overlap.",
+        "",
+        "| Original selection | Check leader | Next layer | Check margin | Still leads after omission |",
+        "|---:|---:|---:|---:|---:|",
+        *stability,
+        "",
+        "Subtract the control's mean shift from Contrast within each check problem group. The 95% intervals resample whole groups 2,000 times. The comparisons use one fixed random selection, and the shifts are in logit units at a single token. They measure neither answer quality nor bytes saved.",
+        "",
+        "| Comparison | Groups | Contrast minus comparison | 95% interval |",
+        "|---|---:|---:|---:|",
+        *differences,
+        "",
+    ]
+
+
+def first_failure(facts, need, first):
+    if facts["minimal"]:
+        return "solved"
+    if facts["correct"]:
+        return "nonminimal"
+    if not facts["first"]:
+        if need and need[0] == "facts" and first == "web":
+            return "web before facts"
+        return "other first"
+    return "final" if facts["sufficient"] else "incomplete"
+
+
+def losses(doc, scores, baseline, teacher):
+    # Reconstruct public scoring keys separately in the two offline catalogs.
+    g = trial.v.t.search.c.g
+    catalog = read(g.h.x.h.SNAPSHOT)
+    labels = {}
+    for suffix, mod, records in zip(
+        ("A", "B"), (g.t.task, g), trial.v.t.replay(doc, "direct"), strict=True
+    ):
+        for q, rec in zip(mod.panel(), records, strict=True):
+            task = "Read " if q["need"] == "read" else "Search "
+            key = (task + suffix, (q["name"], q["condition"], q["above"]))
+            if q["uid"] != rec["uid"] or key in labels:
+                raise ValueError("Mixed catalog cases")
+            actions = rec["actions"]
+            facts = g.e.score(q, actions, catalog, 24, mod.book)
+            labels[key] = first_failure(facts, g.e.NEEDS[q["need"]], actions[0][0])
+    if len(labels) != 240 or {k for k, v in labels.items() if v == "solved"} != (
+        scores["search"] | scores["reading"]
+    ):
+        raise ValueError("Loss audit disagrees with measured successes")
+    for task in ("search", "reading"):
+        lost = (baseline[task] & teacher[task]) - scores[task]
+        kinds = Counter(labels[k] for k in lost)
+        yield [
+            task,
+            len(lost),
+            kinds["web before facts"],
+            kinds["other first"],
+            kinds["incomplete"],
+            kinds["final"],
+            kinds["nonminimal"],
+        ]
+
+
 def outputs(teachers):
     lines = []
     header = [
@@ -47,10 +157,12 @@ def outputs(teachers):
     base = h.BASE.checked(h.BASE.key(s.WIDE, trial.b.DUAL), trial.TOOLS)
     original = trial.v.t.replay(read(trial.baseline()), "direct")
     golds = teachers()
+    errors = []
     rows, costs = [], []
     for arm in available:
         hits = trial.tools(arm)
         doc = read(trial.marker(arm, trial.TOOLS))
+        errors.extend(row(arm, *rec) for rec in losses(doc, hits, base, golds[1]))
         changed = broad.different(original, trial.v.t.replay(doc, "direct"))
         costs.append(
             row(
@@ -79,6 +191,12 @@ def outputs(teachers):
             "",
             *header,
             *rows,
+            "",
+            "For each success shared by Dual and the 768-token teacher that a cut lost, classify the recorded actions retrospectively. A grounded correct decision with extra or reordered calls counts as nonminimal. Otherwise check the first action, including the required key. Web first means the initial call should have requested the fact database. Incomplete means a later required lookup was missing. Final means the evidence was available but the ending failed. Both tools use fixed offline records.",
+            "",
+            "| File | Task | Lost | Web first | Other first error | Incomplete | Final | Nonminimal |",
+            "|---|---|---:|---:|---:|---:|---:|---:|",
+            *errors,
             "",
         ]
     )
@@ -141,7 +259,9 @@ def report(teachers):
             "The six-statement calibration prompts are verified. The layer measurements are pending.",
             "",
         ]
-    lines += selection(m.checked())
+    info = m.checked()
+    lines += selection(info)
+    lines += selection_check(info, read(m.RESULT)["data"]["rows"])
     if not pack.DONE.exists():
         return lines + ["The physical files are pending.", ""]
     data = pack.checked()

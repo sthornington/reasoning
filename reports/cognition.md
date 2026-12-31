@@ -45656,7 +45656,99 @@ How close was the third token to the copied one? Gap is the mean logit deficit r
 
 The [layer comparison](ACTIVATIONS.md#which-feed-forward-layers-should-stay-wide) uses 224 separate six-statement prompts. Only the first half determines where to retain width. Every placement keeps six layers wide and narrows the other 20. Selection uses activations from Dual’s own work. No answer labels enter the ranking.
 
-The six-statement calibration prompts are verified. The layer measurements are pending.
+The first 28 groups yielded 54 of 56 usable pairs. The other 28 yielded 56. Shift measures the increase in the opposite token’s logit advantage, averaging groups and then layers equally. Changed counts altered choices after independently silencing each of six feed-forward branches at this position.
+
+| Selection | Kept wide | Fitting shift | Check shift | Fitting changed | Check changed |
+|---|---|---:|---:|---:|---:|
+| contrast | 4, 5, 8, 17, 21, 22 | +0.4781 | +0.4518 | 114 | 109 |
+| quiet | 1, 2, 10, 13, 16, 25 | -0.0110 | +0.0077 | 81 | 78 |
+| silence | 0, 7, 11, 17, 19, 22 | +0.3981 | +0.3865 | 221 | 223 |
+| random | 3, 6, 10, 15, 21, 22 | +0.3705 | +0.3366 | 70 | 79 |
+
+The first half alone chose the files. As a diagnostic, applying the same ranking independently to the check half selected 6 of the same six layers. The margin compares the top two check scores in each group of layers. The last column counts how often the original selection still led when leaving one of 28 represented check problem groups out. These omissions overlap.
+
+| Original selection | Check leader | Next layer | Check margin | Still leads after omission |
+|---:|---:|---:|---:|---:|
+| 5 | 5 | 3 | 0.04635 | 28 |
+| 8 | 8 | 7 | 0.04146 | 28 |
+| 17 | 17 | 18 | 0.43217 | 28 |
+| 22 | 22 | 23 | 0.19678 | 28 |
+| 4 | 4 | 9 | 0.00094 | 22 |
+| 21 | 21 | 24 | 0.19889 | 28 |
+
+Subtract the control's mean shift from Contrast within each check problem group. The 95% intervals resample whole groups 2,000 times. The comparisons use one fixed random selection, and the shifts are in logit units at a single token. They measure neither answer quality nor bytes saved.
+
+| Comparison | Groups | Contrast minus comparison | 95% interval |
+|---|---:|---:|---:|
+| quiet | 28 | +0.4442 | +0.3812 to +0.5099 |
+| silence | 28 | +0.0653 | +0.0426 to +0.0869 |
+| random | 28 | +0.1152 | +0.0927 to +0.1368 |
+
+The adapter is sliced directly from the wide file. Sliced narrows all 26 layers. The other files match one another in both parameter count and stored bytes.
+
+| File | Parameters | Bytes |
+|---|---:|---:|
+| parent | 3,245,718,528 | 1,523,447,040 |
+| contrast | 2,773,736,448 | 1,320,449,408 |
+| quiet | 2,773,736,448 | 1,320,449,408 |
+| silence | 2,773,736,448 | 1,320,449,408 |
+| random | 2,773,736,448 | 1,320,449,408 |
+| sliced | 2,632,137,728 | 1,259,541,760 |
+
+Each student has 24 tokens per action in two offline catalogs. Task suffixes indicate the teacher budget. Gains and losses are relative to the wider Dual student within the teacher’s successes. Changed counts any difference in actions across all 240 episodes. Buffers report allocated model, adapter, compute and cache memory.
+
+| File | Changed | Buffers MiB | Seconds |
+|---|---:|---:|---:|
+| contrast | 189 | 3,176.67 | 20.44 |
+| quiet | 194 | 3,176.67 | 12.13 |
+| silence | 184 | 3,176.67 | 16.39 |
+| random | 202 | 3,176.67 | 16.59 |
+| sliced | 214 | 3,108.50 | 17.82 |
+| reset | 0 | 3,370.27 | 21.76 |
+
+| File | Task | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| contrast | search · 24 | 33 | 47 | 13 | 34 | 0 | 24 |
+| contrast | reading · 24 | 16 | 33 | 12 | 21 | 0 | 18 |
+| contrast | search · 768 | 33 | 188 | 33 | 155 | 7 | 94 |
+| contrast | reading · 768 | 16 | 48 | 16 | 32 | 1 | 25 |
+| quiet | search · 24 | 9 | 47 | 4 | 43 | 0 | 33 |
+| quiet | reading · 24 | 35 | 33 | 27 | 6 | 0 | 3 |
+| quiet | search · 768 | 9 | 188 | 9 | 179 | 1 | 112 |
+| quiet | reading · 768 | 35 | 48 | 35 | 13 | 1 | 6 |
+| silence | search · 24 | 32 | 47 | 7 | 40 | 0 | 30 |
+| silence | reading · 24 | 31 | 33 | 19 | 14 | 0 | 11 |
+| silence | search · 768 | 32 | 188 | 31 | 157 | 9 | 98 |
+| silence | reading · 768 | 31 | 48 | 31 | 17 | 3 | 12 |
+| random | search · 24 | 14 | 47 | 7 | 40 | 0 | 30 |
+| random | reading · 24 | 24 | 33 | 17 | 16 | 1 | 14 |
+| random | search · 768 | 14 | 188 | 14 | 174 | 1 | 107 |
+| random | reading · 768 | 24 | 48 | 24 | 24 | 3 | 19 |
+| sliced | search · 24 | 7 | 47 | 3 | 44 | 0 | 34 |
+| sliced | reading · 24 | 19 | 33 | 11 | 22 | 0 | 19 |
+| sliced | search · 768 | 7 | 188 | 7 | 181 | 0 | 113 |
+| sliced | reading · 768 | 19 | 48 | 19 | 29 | 3 | 24 |
+| reset | search · 24 | 124 | 47 | 37 | 10 | 0 | 0 |
+| reset | reading · 24 | 40 | 33 | 30 | 3 | 0 | 0 |
+| reset | search · 768 | 124 | 188 | 120 | 68 | 0 | 0 |
+| reset | reading · 768 | 40 | 48 | 40 | 8 | 0 | 0 |
+
+For each success shared by Dual and the 768-token teacher that a cut lost, classify the recorded actions retrospectively. A grounded correct decision with extra or reordered calls counts as nonminimal. Otherwise check the first action, including the required key. Web first means the initial call should have requested the fact database. Incomplete means a later required lookup was missing. Final means the evidence was available but the ending failed. Both tools use fixed offline records.
+
+| File | Task | Lost | Web first | Other first error | Incomplete | Final | Nonminimal |
+|---|---|---:|---:|---:|---:|---:|---:|
+| contrast | search | 94 | 67 | 10 | 2 | 11 | 4 |
+| contrast | reading | 25 | 0 | 13 | 0 | 8 | 4 |
+| quiet | search | 112 | 16 | 94 | 0 | 2 | 0 |
+| quiet | reading | 6 | 0 | 0 | 0 | 6 | 0 |
+| silence | search | 98 | 26 | 32 | 11 | 26 | 3 |
+| silence | reading | 12 | 0 | 0 | 0 | 12 | 0 |
+| random | search | 107 | 74 | 30 | 0 | 3 | 0 |
+| random | reading | 19 | 0 | 8 | 0 | 10 | 1 |
+| sliced | search | 113 | 71 | 28 | 2 | 11 | 1 |
+| sliced | reading | 24 | 0 | 11 | 0 | 13 | 0 |
+| reset | search | 0 | 0 | 0 | 0 | 0 | 0 |
+| reset | reading | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Does the rotated direction transfer to five clues?
 

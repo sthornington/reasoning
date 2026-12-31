@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**The same six layers stood out on two separate sets of problems.** We [ranked Dual's feed-forward layers](#can-we-use-the-changed-premise-to-choose-what-to-keep) by how strongly they passed a changed instruction into the next step of the calculation. Five choices stayed in first place when we omitted individual check groups. Four equally sized files each save 13.3% of the original bytes. [All four lost most of Dual's successful searches](#what-did-the-physical-cuts-do-to-tool-use).
+
 **One weight edit improved two wide students on four-clue logic.** [Transferring it to Dual](#did-the-same-edit-help-both-wide-students) raised correct answers from 95 to 121 of 224 with 0.6% more tokens. On Self it raised the score from 61 to 129, using 14 times as many tokens. The two edited students solved different groups. The smaller 2.63B Local file [showed no gain](#did-the-compact-activation-repair-help-whole-answers).
 
 **The teacher gap widened when we gave both models the same answer deadline.** The 120B teacher solved [184 of 224 questions and 30 of 56 complete groups](#what-changed-under-the-same-answer-deadline). Edited Self solved six groups and shared four with the teacher. Edited Dual solved five and shared two. A [separate format check](#did-the-teacher-know-the-name-when-the-format-was-wrong) raised the teacher to 220 correct and left every student score unchanged.
@@ -11233,7 +11235,20 @@ The [fixed release test](reports/cognition.md#does-moving-the-same-short-edit-ch
 
 The [first difference test](reports/cognition.md#which-layers-carry-one-changed-word-into-the-calculation) finds the first place where two calculations differ after changing one word in the question. Up to that point the student's own work is identical. We can exchange a layer's response at that position and see whether the student's next choice follows the other question.
 
-For [choosing layers](reports/cognition.md#does-protecting-the-layers-that-carry-a-changed-instruction-help-after-a-physical-cut) we prepared 224 separate six-statement questions. The first half chooses six feed-forward layers to keep wide. The other 20 lose 2,560 channels each. We compare four ways of choosing the six layers at the same size. The [protocol](ACTIVATIONS.md#which-feed-forward-layers-should-stay-wide) fixes the cut before measuring search, reading, games and reasoning.
+For [choosing layers](reports/cognition.md#does-protecting-the-layers-that-carry-a-changed-instruction-help-after-a-physical-cut) we prepared 224 separate six-statement questions. The first half chose six feed-forward layers to keep wide. The other 20 lose 2,560 channels each. We compare four ways of choosing the six layers at the same size. The [protocol](ACTIVATIONS.md#which-feed-forward-layers-should-stay-wide) fixes the cut before measuring search, reading, games and reasoning.
+
+**The two halves selected the same six layers.** We split the 26 layers into six sets by depth and adapter placement. Within each set, Contrast chooses the layer whose activation most strongly shifts the next choice toward the other question's token. Neither the teacher's answers nor the correct solutions enter the ranking. We used only the first half to choose the files. The second half contained 28 other problem structures.
+
+| How we chose the six layers | Layers kept wide | Mean shift on first half | Mean shift on second half |
+|---|---|---:|---:|
+| Largest response to the changed rule | 4, 5, 8, 17, 21, 22 | +0.4781 | +0.4518 |
+| Smallest absolute response among remaining layers | 1, 2, 10, 13, 16, 25 | −0.0110 | +0.0077 |
+| Most next choices changed when silenced | 0, 7, 11, 17, 19, 22 | +0.3981 | +0.3865 |
+| One random selection | 3, 6, 10, 15, 21, 22 | +0.3705 | +0.3366 |
+
+The numbers measure the change in the other token's advantage in logit units. On check problems, Contrast exceeded the silencing selection by 0.0653, with a paired 95% interval of +0.0426 to +0.0869. It exceeded the random selection by 0.1152, with an interval of +0.0927 to +0.1368. Both selections shared two layers with Contrast. These comparisons describe the specific files tested.
+
+Layer 4 led layer 9 by just 0.00094 on the second half. Omitting one check group at a time left layer 4 in first place on 22 of 28 omissions. Each of the other five choices stayed first on all 28. We kept the original selection. This result shows how to locate a reproducible response at a particular step. It leaves open whether that response predicts which weights will preserve independent reasoning.
 
 | Export check | Parameters with adapter | Weight bytes |
 |---|---:|---:|
@@ -11241,7 +11256,26 @@ For [choosing layers](reports/cognition.md#does-protecting-the-layers-that-carry
 | Six wide layers and 20 narrow | 2,773,736,448 | 1,320,449,408 |
 | All layers narrow, original adapter sliced | 2,632,137,728 | 1,259,541,760 |
 
-The two smaller files were temporary test exports. The six-layer test used the first available layer in each group to verify the file format. The fully narrowed base matched Local byte for byte. The adapter in both tests came directly from Dual. The separately trained Local adapter uses eight directions at layer 20, which explains why the last row differs slightly from the earlier Local deployment. These checks establish size and weight placement only.
+All four mixed-width files matched the middle row exactly. The last row represents a fifth deployment in which all layers were narrowed. Its base matched Local byte for byte. Each file uses the surviving parts of Dual's own adapter. The separately trained Local adapter uses eight directions at layer 20, which explains why the last row differs slightly from that earlier deployment. The mixed files save 13.3% of Dual's weight bytes. The fully narrow one saves 17.3%. Buffers, generation times and decisions require separate measurements.
+
+### What did the physical cuts do to tool use?
+
+**Every cut failed the conservation test.** On two fixed offline catalogs, Dual solved 124 of 192 searches. The strongest response to a changed rule identified a file that solved 33. Protecting the layers where silencing changed the most choices produced 32 correct searches and nearly twice as many correct readings. The quiet layers did best among these cuts when the relevant evidence was supplied.
+
+| File | Searches /192 | Teacher searches kept /188 | Readings /48 | Buffers MiB | Seconds |
+|---|---:|---:|---:|---:|---:|
+| Dual reopened | 124 | 120 | 40 | 3,370.27 | 21.76 |
+| Contrast | 33 | 33 | 16 | 3,176.67 | 20.44 |
+| Quiet | 9 | 9 | 35 | 3,176.67 | 12.13 |
+| Silence | 32 | 31 | 31 | 3,176.67 | 16.39 |
+| Random | 14 | 14 | 24 | 3,176.67 | 16.59 |
+| All layers narrowed | 7 | 7 | 19 | 3,108.50 | 17.82 |
+
+Every student had 24 tokens per action. The teacher with 768 solved 188 searches and all 48 readings. The [full comparison](reports/cognition.md#does-protecting-the-layers-that-carry-a-changed-instruction-help-after-a-physical-cut) also scores the 24-token teacher, which solved 47 searches and 33 readings. Contrast lost 24 of the 37 searches that Dual shared with that teacher and gained none. Reopening Dual reproduced all 240 original action sequences.
+
+**The first lookup accounted for most failures.** Contrast lost 94 searches that Dual and the longer-budget teacher had both solved, while recovering seven that Dual missed. In 67 of the losses, Contrast requested the web source first when the fact database should have come first. In 10 more, the first action was wrong for another reason. Two missed a subsequent lookup and 11 failed the final decision despite having the evidence. Four reached a grounded correct answer with extra or reordered calls. The web and fact calls here replay local records. These numbers say nothing about live web access.
+
+The mixed files used 5.7% less reported buffer memory than Dual on this workload. The times cover both catalogs. An early error can end a search, so a shorter time can reflect fewer completed actions. We still need the separate unaided reasoning and game results. They cannot cancel the tool losses.
 
 ### Can the two students follow a change of rule?
 
