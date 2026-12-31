@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-**On the [new comparison](#how-strong-is-the-teacher-on-the-residual-width-comparison), the 120B solved 79 of 96 unaided pairs, all 16 evidence pairs and all 24 games.** The same two draws will test the 3.25B parent and four 2.98B students. The teacher solved every logic pair but only three of sixteen rule-induction pairs. We track both.
+**The [3.25B parent with its search adapter](#how-strong-is-the-teacher-on-the-residual-width-comparison) kept just seven of the 120B teacher’s 79 successes on the new unaided questions.** It kept none of the 16 evidence successes and two of 24 games. This is the reference before narrowing. The earlier, stronger 3.25B Joint file has an identical base and a different adapter. We are [crossing the two adapters](#can-we-separate-the-adapters-effect-from-the-width-cut) at both widths.
+
+**The [count edit repeated its gains and its failure](#did-the-count-result-repeat-on-drift) on a second student.** Both students beat direct prediction on pairs. Neither solved any complete group after we changed the relationships. [On a further six unseen structures](#what-do-the-students-choose-when-exactly-one-statement-must-be-true), the unedited models often picked the letter making the most statements true.
 
 **We [predicted every first token](#did-the-stored-gain-edit-obey-the-activation-prediction) on 256 histories across three gain edits.** The unprotected edit lost 46 correct choices on a separate set of card displays. Protecting earlier decisions reduced those losses to one but recovered no new choices.
 
@@ -1098,6 +1100,20 @@ The teacher solved 39 unaided pairs in the first draw and 40 in the second. It g
 
 This is a [separate comparison](ACTIVATIONS.md#does-the-shared-projection-transfer-to-new-reasoning-and-play) from the two 2.63B files tested on draws where the teacher earned 81 unaided successes. The [full tables](reports/cognition.md) separate teacher successes lost by each student from problems it solved that the teacher missed.
 
+The 3.25B starting point for residual compression solved ten unaided pairs. Seven were shared with the teacher. It kept five of 39 in the first draw and two of 40 in the second. The same 23,950 generated tokens repeated in both request orders. The shortfall thus predates this width reduction.
+
+| Skill | Teacher solved | Parent solved | Shared | Teacher successes lost |
+|---|---:|---:|---:|---:|
+| Balance | 15 | 0 | 0 | 15 |
+| Ordering | 16 | 3 | 3 | 13 |
+| Grids | 16 | 0 | 0 | 16 |
+| Logic | 16 | 2 | 2 | 14 |
+| Riddles | 13 | 1 | 0 | 13 |
+| Rule induction | 3 | 4 | 2 | 1 |
+| Unaided total | 79 | 10 | 7 | 72 |
+| Supplied evidence | 16 | 0 | 0 | 16 |
+| Games | 24 | 2 | 2 | 22 |
+
 ### Did the stored gain edit obey the activation prediction?
 
 **Yes, across all three variants.** For each edit, the independently loaded file chose the predicted first token on all 256 development histories. The raw update changed six reasoning winners, the protected update changed none and the permuted control changed one. Each scored 53 of 64 tool openings with eight of sixteen complete contrasts. Reloading the starting file restored every recorded activation and score.
@@ -1157,6 +1173,50 @@ The adapter added 675,840 parameters and 1,351,680 bytes to the 1,412,466,560-by
 | Changed relations | 77/78 | 82/84 | 273 | 244 |
 
 The first two columns count both directions of swaps between previously correct choices. Conditioning on successes hides a problem. Across all changed-relation questions, a distractor moved the winner almost as often as a genuine change to the solution. The intervention localizes where the student uses the information, while leaving open how to make that information reliable. Recording alone changed no winner. Replaying the same values and removing the intervention both passed the identity checks.
+
+### Did the count result repeat on Drift?
+
+**Both the improvement on pairs and the failure on complete groups repeated.** The two files are related students from one base. This replication tests two ways to compress that base. We have yet to establish transfer to a different family.
+
+| Drift | Recombined pairs /192 | Groups /48 | Changed relations pairs /192 | Groups /48 | Other reasoning changes /192 |
+|---|---:|---:|---:|---:|---:|
+| Original | 0 | 0 | 0 | 0 | 0 |
+| Count | 130 | 16 | 46 | 0 | 5 |
+| Direct answer | 120 | 10 | 31 | 1 | 0 |
+| Rotated count | 1 | 0 | 4 | 0 | 4 |
+| Silenced channels | 0 | 0 | 0 | 0 | 0 |
+| Reloaded original | 0 | 0 | 0 | 0 | 0 |
+
+On Drift the count edit added 405,504 parameters and 811,264 bytes. The 64 tool choices stayed fixed, with 53 correct. Reload restored all recorded scores and activations. With recombined clues, swapping the eight products made 258 of 260 eligible choices follow the reversed answer. With changed relations, 91 of 92 followed. On that second set a reversed meaning changed 266 of 384 winners, while an irrelevant change alone moved 212. Silencing the channels changed none of the unrelated choices on Drift. We have separated part of the mechanism, but the count information the edit acts on remains unreliable.
+
+### What do the students choose when exactly one statement must be true?
+
+We enumerated [18 possible early clue structures](ACTIVATIONS.md#can-we-protect-other-tasks-and-generalize-to-unseen-logical-structures) under the conditions for the reversal test. Neither swapping letters nor moving a clue creates a new structure. We excluded the three structures already used, held one in reserve, chose eight to fit new edits and used six for testing. Every correct letter appears 96 times in each panel.
+
+| Before the edit | Right /384 | Both in a pair /192 | Chose a letter making the most statements true /384 | Correctly copied when asked /192 |
+|---|---:|---:|---:|---:|
+| Ordinary repair | 27 | 0 | 242 | 117 |
+| Drift | 21 | 1 | 253 | 68 |
+| Uniform expectation | 96 | 12 | 112 | 48 |
+
+After seeing how far both scores fell below uniform guessing, we counted how often the chosen candidate made as many statements true as possible. This includes ties. The ordinary repair chose a letter making three or four statements true 260 times. Drift did so 269 times. This pattern could arise from other cues that correlate with the count. It gives us a specific error to track under changes to the relations. It does not show that either file explicitly computes the maximum.
+
+We also changed only the last request to ask for the first letter of the last list. The [new comparison](reports/cognition.md) counts each lost correct copy separately. We want the count calculation to stay out of the way when the task changes. Six of twelve channels in the ordinary repair and eight in Drift survived the change from selecting by average contribution to selecting by worst contribution.
+
+### Can we separate the adapter’s effect from the width cut?
+
+We verified the base weights of the two 3.25B files byte for byte and [split the adapters into two parts](ACTIVATIONS.md#is-the-search-adapter-already-costing-reasoning-before-narrowing). At the first fifteen sites, changing the input factors of the search adapter costs no extra storage. At the last site, Joint has rank 32 where the search adapter has rank four. That change costs 645,120 bytes at the original width and 630,784 bytes on Drift. We projected the output factors through Drift’s existing basis. The same operation reproduced its search adapter exactly. The full-width Joint export matches the earlier file byte for byte.
+
+This is an exploratory replay after seeing the parent's result. We kept the existing teacher, questions, games, budgets and two request orders. Compare the same adapter before and after the cut and compare both parts of the adapter separately on the same base. The [tables](reports/cognition.md) count every success lost, even if another case improves.
+
+**Joint has already failed the search conservation test at both widths.** These 192 searches and 48 readings use the existing two catalogs. The separate fresh reasoning comparison uses a longer response allowance. Gains and losses below compare Joint with the original search adapter on the same base.
+
+| Width | Original searches | Joint searches | Gained | Lost | Teacher searches retained /188 | Original readings | Joint readings | Readings gained | Readings lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3.25B parent | 136 | 129 | 13 | 20 | 125 | 41 | 41 | 1 | 1 |
+| 2.98B Drift | 106 | 93 | 5 | 18 | 91 | 43 | 41 | 1 | 3 |
+
+Holding Joint fixed, narrowing lost 50 searches the wider file solved and gained 14 it missed. The two Joint files each read 41 cases correctly, but each lost three that the other could read. The projected file saved 126,220,288 bytes. Named buffers on the catalog test fell from 3,370.88 to 3,249.03 MiB and measured calls took 22.20 and 19.51 seconds respectively. These single-run measurements do not establish a speedup.
 
 ## What can we repeat across students and teachers?
 

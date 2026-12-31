@@ -94,6 +94,15 @@ elif [[ "${1:-}" == "--month-effect" ]]; then
 elif [[ "${1:-}" == "--stream-table" ]]; then
     script=dense_stream_table.py
     shift
+elif [[ "${1:-}" == "--joint-bridge" ]]; then
+    script=dense_joint_bridge.py
+    shift
+elif [[ "${1:-}" == "--count-structures" ]]; then
+    script=dense_count_structures.py
+    shift
+elif [[ "${1:-}" == "--count-selectivity" ]]; then
+    script=dense_count_selectivity.py
+    shift
 elif [[ "${1:-}" == "--count-cross" ]]; then
     script=dense_count_cross.py
     shift

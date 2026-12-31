@@ -55995,6 +55995,44 @@ The teacher generated 96,787 tokens in 1259.05 seconds.
 | evidence | 16 | 16 |
 | games | 24 | 24 |
 
+Keep, Miss and Extra compare with teacher successes. Gain and Loss count all changes relative to the indicated smaller reference.
+
+| File | Skill | Solved | Keep | Miss | Extra | Parent gain | Parent loss | Repair gain | Repair loss |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | unaided | 10 | 7 | 72 | 3 | — | — | — | — |
+| parent | draw 1 | 7 | 5 | 34 | 2 | — | — | — | — |
+| parent | draw 2 | 3 | 2 | 38 | 1 | — | — | — | — |
+| parent | balance | 0 | 0 | 15 | 0 | — | — | — | — |
+| parent | order | 3 | 3 | 13 | 0 | — | — | — | — |
+| parent | grid | 0 | 0 | 16 | 0 | — | — | — | — |
+| parent | logic | 2 | 2 | 14 | 0 | — | — | — | — |
+| parent | riddle | 1 | 0 | 13 | 1 | — | — | — | — |
+| parent | rule | 4 | 2 | 1 | 2 | — | — | — | — |
+| parent | evidence | 0 | 0 | 16 | 0 | — | — | — | — |
+| parent | games | 2 | 2 | 22 | 0 | — | — | — | — |
+
+Pass requires stable trajectories in both orders, no losses against the ordinary repair, and a strict increase in teacher successes retained on each draw. This is a comparison with the repair. Full conservation still requires zero teacher losses.
+
+| File | Order | Parameters | Bytes | MiB | Seconds | Tokens | Stable | Pass |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| parent | first | 3245718528 | 1523447040 | 3,585.38 | 91.70 | 23950 | yes | — |
+| parent | mixed | 3245718528 | 1523447040 | 3,585.38 | 144.47 | 23950 | yes | — |
+
+Among teacher successes, count each pair once. Changed means at least one normalized answer or completion status differed between orders. Among the rest, Missing means at least one unfinished or empty answer. Outside means a completed answer differed from both reference answers. Repeated and Reversed use only the two reference answers. Forced overlaps these categories and counts pairs for which at least one answer required the controller to close the work field in either order. The stopping state is observed after generation. It cannot establish what would happen under a different controller. Logic and riddle are subsets of unaided.
+
+| File | Skill | Teacher | Correct | Repeated | Reversed | Outside | Missing | Changed | Forced |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | unaided | 79 | 7 | 5 | 0 | 67 | 0 | 0 | 9 |
+| parent | logic | 16 | 2 | 4 | 0 | 10 | 0 | 0 | 0 |
+| parent | riddle | 13 | 0 | 0 | 0 | 13 | 0 | 0 | 0 |
+| parent | evidence | 16 | 0 | 2 | 0 | 14 | 0 | 0 | 1 |
+
+As an exploratory check, enumerate the four people's truth counts on each individual question from a teacher-solved logic pair. The answer must make exactly one clue true. Highest counts wrong legal names that maximize the number true, including ties. Uniform is the expected count if an incorrect legal name were drawn uniformly from the three wrong names on each of those same questions. The other columns distinguish missing or unrecognized answers from changes between orders. This describes choices and cannot establish the rule used internally.
+
+| File | Questions | Correct | Wrong legal | Highest | Uniform | Unrecognized | Changed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | 32 | 10 | 22 | 11 | 12.00 | 0 | 0 |
+
 **Where did the incorrect first arguments come from?** [Reverse two unrelated cards](ACTIVATIONS.md#does-the-student-copy-the-first-unrelated-card). Openings out of 192. Gained and lost compare with the rank-eight ordinary repair. Lost web and Lost answer identify losses on the second catalog needing both sources. Bad key counts the correct tool with a wrong argument anywhere. The last six columns locate the requested month or submitted card number among the two unrelated cards on the 48 second-catalog questions needing both sources.
 
 | File | Open | Gained | Lost | Lost web | Lost answer | Other lost | Bad key | Web first | Web second | Web neither | Answer first | Answer second | Answer neither |
@@ -56165,6 +56203,12 @@ Native first tokens over the whole vocabulary. Fit reports the first 192 fitting
 | repair | cycle | 0 | 384 | 13 | 0 | 0 | 384 | 61 | 9 | 0 |
 | repair | cut | 8 | 384 | 35 | 1 | 0 | 384 | 19 | 0 | 0 |
 | repair | restore | 8 | 384 | 35 | 1 | 0 | 384 | 19 | 0 | 0 |
+| drift | base | 6 | 384 | 36 | 0 | 0 | 384 | 33 | 0 | 0 |
+| drift | count | 192 | 384 | 317 | 130 | 16 | 384 | 195 | 46 | 0 |
+| drift | answer | 192 | 384 | 302 | 120 | 10 | 384 | 157 | 31 | 1 |
+| drift | cycle | 0 | 384 | 18 | 1 | 0 | 384 | 56 | 4 | 0 |
+| drift | cut | 6 | 384 | 36 | 0 | 0 | 384 | 33 | 0 | 0 |
+| drift | restore | 6 | 384 | 36 | 0 | 0 | 384 | 33 | 0 | 0 |
 
 Changes compare the same 256 earlier prefixes with the unmodified file. Tool actions are first tokens. Time includes model loading, 1,216 independent first-token probes and 13 replay checks, with full residual recording. These timings are diagnostic. Storage counts every adapter entry including padding. MiB sums named model, cache, adapter, compute and output buffers once per location at context 512. It does not measure peak resident memory.
 
@@ -56176,8 +56220,14 @@ Changes compare the same 256 earlier prefixes with the unmodified file. Tool act
 | repair | cycle | 0 | 0 | 43 | 0 | 0 | 2983567104 | 1413818240 | 1,839.61 | 38.30 |
 | repair | cut | 1 | 0 | 43 | 0 | 0 | 2983567104 | 1413818240 | 1,839.61 | 38.21 |
 | repair | restore | 0 | 0 | 43 | 0 | 0 | 2982891264 | 1412466560 | 1,838.32 | 38.45 |
+| drift | base | 0 | 0 | 53 | 0 | 0 | 2975287040 | 1397241088 | 1,823.82 | 31.12 |
+| drift | count | 5 | 0 | 53 | 0 | 0 | 2975692544 | 1398052352 | 1,824.59 | 31.65 |
+| drift | answer | 0 | 0 | 53 | 0 | 0 | 2975692544 | 1398052352 | 1,824.59 | 31.92 |
+| drift | cycle | 4 | 0 | 53 | 0 | 0 | 2975692544 | 1398052352 | 1,824.59 | 31.36 |
+| drift | cut | 0 | 0 | 53 | 0 | 0 | 2975692544 | 1398052352 | 1,824.59 | 31.18 |
+| drift | restore | 0 | 0 | 53 | 0 | 0 | 2975287040 | 1397241088 | 1,823.82 | 31.31 |
 
-Pass requires more correct pairs and groups than every control on both new panels, no lost correct tool actions, no changed reasoning winners and exact rollback. repair failed.
+Pass requires more correct pairs and groups than every control on both new panels, no lost correct tool actions, no changed reasoning winners and exact rollback. repair failed. drift failed.
 
 Only the eight count products move. Baseline differences count changed winners when recording the products. Opposite changes the inclusion word, Distractor exchanges only a distractor. Eligible requires a correct choice on both donor and recipient before the swap. Follow counts matching the donor's correct answer among eligible cases. Changed and Target count all 384 choices, including cases that started wrong. Identity and removal replays must agree.
 
@@ -56185,6 +56235,70 @@ Only the eight count products move. Baseline differences count changed winners w
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | repair | cross | 0 | 274 | 274 | 300 | 330 | 296 | 296 | 70 | 330 |
 | repair | new | 0 | 78 | 77 | 273 | 175 | 84 | 82 | 244 | 175 |
+| drift | cross | 0 | 260 | 258 | 295 | 319 | 272 | 272 | 97 | 317 |
+| drift | new | 0 | 92 | 91 | 266 | 198 | 114 | 112 | 212 | 194 |
+
+**Can the count edit transfer to unseen clue structures without changing other decisions?** [Fixed interventions and reading checks](ACTIVATIONS.md#can-we-protect-other-tasks-and-generalize-to-unseen-logical-structures). Six held-out structures have no overlap with the eight new fitting structures or the three used in the earlier study, even after reordering the clues or renaming the candidates. The first 384 prompts are fitting examples only for Diverse and Direct. A group of eight crosses a polarity change, an irrelevant candidate and two ways to express the same three early statements.
+
+Base and Restore load the original. Count and Cut reuse the first count and silence edits. Damped reduces the count term in the gates fourfold and multiplies its paired input by four. Peak selects channels by worst contribution instead of mean. Peak-cut silences them. Both combines Peak and Damped. Diverse refits Both using the new structures. Direct predicts answers from the same examples and uses the same channels.
+
+Letters counts unrestricted choices of A through D. Pairs require both sides of a polarity change. Distractor and Description count two correct answers when each irrelevant factor changes. Switches count all prediction differences under the corresponding change, including wrong answers.
+
+| File | Edit | Calibration /384 | Letters | Right /384 | Pairs /192 | Groups /48 | Distractor /192 | Switches /192 | Description /192 | Switches /192 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| repair | base | 32 | 384 | 27 | 0 | 0 | 7 | 110 | 2 | 73 |
+| drift | base | 32 | 384 | 21 | 1 | 0 | 2 | 120 | 2 | 90 |
+
+Exploratory check after observing low baseline accuracy. How many statements does the chosen letter make true? Exactly one is correct. Highest includes ties for the largest count. Uniform is the expected number of such choices under a uniform draw over letters.
+
+| File | Edit | Zero | One | Two | Three | Four | Other token | Highest | Uniform |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| repair | base | 0 | 27 | 97 | 176 | 84 | 0 | 242 | 112.0 |
+| drift | base | 0 | 21 | 94 | 182 | 87 | 0 | 253 | 112.0 |
+
+Copy asks for the first letter of the last list in place of the puzzle solution. Original reasoning and tool prefixes are reused development checks. Other costs follow the preceding count table and include full tracing. Lost and Gained use the corresponding original file.
+
+| File | Edit | Copy /192 | Lost | Gained | Reasoning changes /192 | Tool changes /64 | Tool right | Lost | Gained | Parameters | Bytes | MiB | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| repair | base | 117 | 0 | 0 | 0 | 0 | 43 | 0 | 0 | 2982891264 | 1412466560 | 1,838.32 | 39.50 |
+| drift | base | 68 | 0 | 0 | 0 | 0 | 53 | 0 | 0 | 2975287040 | 1397241088 | 1,823.82 | 32.07 |
+
+Diverse must beat all other variants on pairs and groups, reduce both irrelevant switch counts against Count, keep all correct copies and tool starts, preserve unrelated reasoning choices and pass rollback. Pending complete comparison.
+
+**Does the earlier reasoning adapter transfer through a narrower residual stream?** [Follow-up after observing the original parent](ACTIVATIONS.md#is-the-search-adapter-already-costing-reasoning-before-narrowing). Parent and Drift use their frozen base weights. Early exchanges the input factors at the first fifteen sites. Last exchanges the final site, raising its rank from four to 32. Joint includes both. Restore reloads the original search adapter. The original wider Joint file and the projected original search adapter were both reproduced exactly.
+
+| Width | Edit | Parameters | Bytes |
+|---|---|---:|---:|
+| parent | joint | 3246041088 | 1524092160 |
+| parent | early | 3245718528 | 1523447040 |
+| parent | last | 3246041088 | 1524092160 |
+| parent | restore | 3245718528 | 1523447040 |
+| drift | joint | 2975602432 | 1397871872 |
+| drift | early | 2975287040 | 1397241088 |
+| drift | last | 2975602432 | 1397871872 |
+| drift | restore | 2975287040 | 1397241088 |
+
+Keep, Miss and Extra compare with the teacher. Original gains and losses use the search adapter on the same base. Wider gains and losses compare the same adapter combination at the two widths. Original results come from the earlier comparisons. The catalog and reasoning tasks have different budgets.
+
+| Width | Edit | Skill | Solved | Keep | Miss | Extra | Original gain | Original loss | Wider gain | Wider loss |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | original | search | 136 | 132 | 56 | 4 | 0 | 0 | 0 | 0 |
+| parent | original | reading | 41 | 41 | 7 | 0 | 0 | 0 | 0 | 0 |
+| parent | joint | search | 129 | 125 | 63 | 4 | 13 | 20 | 0 | 0 |
+| parent | joint | reading | 41 | 41 | 7 | 0 | 1 | 1 | 0 | 0 |
+| drift | original | search | 106 | 104 | 84 | 2 | 0 | 0 | 14 | 44 |
+| drift | original | reading | 43 | 43 | 5 | 0 | 0 | 0 | 3 | 1 |
+| drift | joint | search | 93 | 91 | 97 | 2 | 5 | 18 | 14 | 50 |
+| drift | joint | reading | 41 | 41 | 7 | 0 | 1 | 3 | 3 | 3 |
+
+Tools records both catalogs. First and Mixed use the two orders of the 224 questions and 24 games. Buffer sums describe logged allocations. Time covers measured calls. Repeat requires the same results in both orders.
+
+| Width | Edit | Run | MiB | Seconds | Tokens | Repeat |
+|---|---|---|---:|---:|---:|---|
+| parent | joint | tools | 3370.88 | 22.20 | — | — |
+| drift | joint | tools | 3249.03 | 19.51 | — | — |
+
+The exploratory test requires gains in teacher successes on both unaided draws, no original loss in any skill, order stability and exact search replay. Pending reasoning and rollback checks.
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

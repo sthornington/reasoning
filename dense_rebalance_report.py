@@ -10,6 +10,7 @@ import dense_clutter_report as clutter
 import dense_common_gain_report as common_gain
 import dense_context_report as context_cross
 import dense_count_cross_report as count_cross
+import dense_count_selectivity_report as count_selectivity
 import dense_crossing_report as crossing
 import dense_curve_pack_report as curve_physical
 import dense_curve_refit as curve_refit
@@ -26,6 +27,7 @@ import dense_evidence_interaction as effect_date
 import dense_finish_context_report as endpoint
 import dense_game_signed as signed_game
 import dense_inherit_report as inherit
+import dense_joint_report as joint_bridge
 import dense_memory_layout as memory_layout
 import dense_memory_margin as memory_margin
 import dense_memory_pair as memory_pair
@@ -279,4 +281,6 @@ def report():
         *context_cross.report(),
         *rescaled.report(),
         *count_cross.report(),
+        *count_selectivity.report(),
+        *joint_bridge.report(),
     ]

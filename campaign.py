@@ -500,6 +500,7 @@ def sequence_jobs():
                             import dense_count_fit
                             import dense_count_rule
                             import dense_count_rule_trial
+                            import dense_count_selectivity
                             import dense_count_tools
                             import dense_count_trial
                             import dense_cross_direct
@@ -573,6 +574,7 @@ def sequence_jobs():
                             import dense_interior_fit
                             import dense_interior_tools
                             import dense_isolated_trial
+                            import dense_joint_trial
                             import dense_layer_two
                             import dense_live_guard
                             import dense_live_trial
@@ -1477,9 +1479,20 @@ def sequence_jobs():
                                     yield from new_comparison[4:5]
                                     yield from dense_count_cross_trial.jobs(dense_blend_draw.b.DRIFT)
                                     yield from dense_count_exchange.jobs(dense_blend_draw.b.DRIFT)
+                                    structure_repair = tuple(dense_count_selectivity.jobs(dense_blend_draw.REPAIR))
+                                    structure_drift = tuple(dense_count_selectivity.jobs(dense_blend_draw.b.DRIFT))
+                                    yield from structure_repair[:3]
+                                    yield from structure_drift[:2]
+                                    bridges = tuple(dense_joint_trial.jobs())
+                                    yield from bridges[:3]
                                     yield from new_comparison[5:7]
+                                    yield from bridges[3:9]
                                     yield from fresh_files[7:9]
                                     yield from new_comparison[7:]
+                                    yield from bridges[9:11]
+                                    yield from structure_repair[3:]
+                                    yield from structure_drift[2:]
+                                    yield from bridges[11:]
                                     yield from fresh_files[9:]
                                     yield from dense_value_sites.jobs()
                                     yield from (v for v in stream if v.command[-1] == "reason")
