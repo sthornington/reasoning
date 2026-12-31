@@ -2,7 +2,7 @@
 
 **The teacher gap widened when we gave both models the same answer deadline.** The 120B teacher solved [184 of 224 questions and 30 of 56 complete groups](#what-changed-under-the-same-answer-deadline). The 3.25B weight edit kept 103 of those answers and four groups. A [separate format check](#did-the-teacher-know-the-name-when-the-format-was-wrong) raised the teacher to 220 correct and left every student score unchanged.
 
-**Two layers consistently carried the changed instruction into the calculation.** On separate problem groups, [exchanging the feed-forward activation at layer 21](#which-layers-changed-the-students-next-choice) moved 36 of 102 next choices to the other question's token. A comparison layer moved one. This test measures a single decision during work. Its effect on the final answer is still under study.
+**Two layers consistently carried the changed instruction into the calculation.** On separate problem groups, [exchanging the feed-forward activation at layer 21](#which-layers-changed-the-students-next-choice) moved 36 of 102 next choices to the other question's token. A comparison layer moved one. In a [separate experiment](#how-much-of-a-calculation-did-it-take-to-change-the-final-answer), copying only the first different token switched three of 52 final answers. Copying half the remaining work switched 27.
 
 **Reusing one direction in a 3.25B student's final adapter raised its score from 61 to 129 of 224 logic questions.** The [exported weight edit](#did-the-rotated-file-improve-whole-answers) kept 91 of the 120B teacher's 154 successes. The slower baseline kept 70 and the fast baseline kept 42. The edited file ran in about the same time as the slower baseline. It preserved just one of the teacher's 15 complete groups of four. The file size is unchanged.
 
@@ -18,7 +18,7 @@ On the [broader test](#where-did-the-seven-new-pairs-come-from) the edit added s
 
 The [same weights had very different effects](#was-duals-logic-loss-due-to-a-missing-opening) on the broader prompts. Edited Self selected the opening only for logic. Edited Dual selected it on all seven skills. [Swapping one activation](#which-part-of-the-student-made-the-edit-selective) showed that Dual would do that even with a constant signal. Self needed the stronger signal it produced on logic prompts.
 
-On the 2.63B Local student, [matching the wider model's activations](#could-we-transfer-the-response-after-a-physical-cut) cut the squared error in a single internal response by a factor of 91 on the four-clue problems. Simply copying the surviving weights gave the same opening choices. Full answers are a separate test.
+On the 2.63B Local student, [matching the wider model's activations](#could-we-transfer-the-response-after-a-physical-cut) cut the squared error in a single internal response by a factor of 91 relative to copying the surviving weights. [On complete four-clue answers](#did-the-compact-activation-repair-help-whole-answers), the fitted model scored 48 of 224, the copy scored 47 and the original scored 50.
 
 **The most common opening failed to repair either [physically smaller student](#what-survived-in-the-two-narrower-files).** Each 2.63B file saved 17.3% of the weight bytes. One recovered six of 48 lost reasoning pairs and the other recovered two of 41. That is too little to justify scaling up this approach.
 
@@ -11045,9 +11045,23 @@ We used the same output vector and changed how the remaining channels activate i
 
 The paired correction had the smallest error in each comparison with the two active controls. All three active files chose the intended opening on 352 of 352 prompts. Empty chose it on none. Paired and Slice preserved every one of the 192 other next choices. Shifted changed one. Applying the paired term only at the last position reproduced the complete edit's next choice and target log odds. Restricting it to preceding positions reproduced removal.
 
-The first attempt stopped on a rank check before generating results. The compact models have rank eight at block 20 and rank four at the other adapter sites. We corrected the loader, checked both files' stored factors and verified the scale at all 16 sites in three numerical precisions. These measurements use the corrected reconstruction. Complete reasoning and tool retention still need to be evaluated in the exported models.
+The first attempt stopped on a rank check before generating results. The compact models have rank eight at block 20 and rank four at the other adapter sites. We corrected the loader, checked both files' stored factors and verified the scale at all 16 sites in three numerical precisions. These measurements use the corrected reconstruction.
 
 **The exported Local files confirmed the opening effect.** Paired, Slice and Shifted each selected the opening 352 times. Empty selected it zero times. Even though Paired reduced squared error relative to Slice by factors of 548 on deductions and 91 on four-clue rules, these choices could not distinguish the methods. No variant changed a choice on the 64 middle or 64 ending histories. Every variant, including Empty, changed two of 64 tool choices relative to the original file. The aggregate counts cannot tell us whether the same two changed each time. Reopening the unedited file reproduced all 544 choices.
+
+### Did the compact activation repair help whole answers?
+
+**Neither repair improved the compact student's score.** We let each exported file solve the four-clue questions independently. We counted which of the 120B teacher's successes it kept [under the same answer deadline](#what-changed-under-the-same-answer-deadline). A change requires solving both versions when one word changes the answer. Each group requires all four answers, including the two versions with reversed clues.
+
+| 2.63B Local file | Correct /224 | Teacher answers kept /184 | Gained vs original | Lost vs original | Teacher changes kept /79 | Teacher groups kept /30 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 50 | 42 | 0 | 0 | 1 | 0 |
+| Paired fit | 48 | 40 | 15 | 17 | 2 | 0 |
+| Slice copy | 47 | 38 | 13 | 17 | 1 | 0 |
+
+Both repairs solved 44 questions in common. Among the teacher's successes, four answers were unique to Paired and two to Slice. Paired recovered two teacher changes and lost the only one the original kept. The 91-fold improvement in fit tells us how precisely we can reproduce one internal response. It gave us little guidance on which weights to keep for the rest of the calculation.
+
+All three files had 2,632,173,568 parameters and occupied 1,259,613,440 bytes each. The [runtime reported 3,333.76 MiB of buffers](reports/cognition.md#can-the-learned-direction-survive-a-cut-of-2560-channels-per-layer) for each file. This excludes other process memory. In the first order, the original generated 119,772 tokens in 182.27 seconds, Paired generated 124,357 in 180.10 seconds and Slice generated 127,032 in 175.96 seconds across the panel. Each file reproduced every token after we shuffled the problems. Neither edit saved additional space.
 
 ### How often did the teacher finish the new rule problems?
 
@@ -11163,7 +11177,24 @@ We chose layers on 28 problem groups, keeping both polarities of each problem to
 
 **A strong response also occurred on unsuccessful calculations.** We separated the original results after selecting layers. The layer 21 swap moved 16 of 54 choices on pairs Self solved and 20 of 48 where it missed at least one answer. On the subset the teacher solved under both deadlines those counts were eight of 26 and ten of 22. The small groups could differ in difficulty. These data give us no reason to treat a strong response by itself as a sign that the student reached the right conclusion.
 
-The first changed token could simply restate the instruction. We are testing [how much the final answer follows that token](reports/cognition.md#when-does-the-earlier-calculation-start-to-control-the-answer). We have yet to show that keeping these branches intact during compression preserves correct reasoning.
+The first changed token could simply restate the instruction. We have yet to show that keeping these branches intact during compression preserves correct reasoning.
+
+### How much of a calculation did it take to change the final answer?
+
+**A long stretch of copied work often changed the answer. The first different token alone rarely did.** We used Self with the common opening on the 26 pairs where the original teacher and student solved both problems. Each problem changes one word of the rule. Starting at the first difference, we copied some of the other calculation into the student's work and let the student finish on its own. The question stayed fixed. Each pair gave two trials.
+
+| Copied work | Original answer /52 | Opposite answer /52 | Other /52 | Pairs staying correct /26 | Pairs reversing both ways /26 |
+|---|---:|---:|---:|---:|---:|
+| First different token | 33 | 3 | 16 | 10 | 0 |
+| Third token control | 36 | 3 | 13 | 13 | 0 |
+| First 16 tokens from that point | 29 | 4 | 19 | 7 | 1 |
+| Half the remaining length common to both attempts | 15 | 27 | 10 | 2 | 6 |
+
+The half condition copied 198 to 366 tokens, with a median of 276. It increased switches to the opposite name by 46.2 percentage points over the first token alone. The 95% interval across 22 problem groups ran from +32.7 to +60.0 points. The [matched teacher comparison](reports/cognition.md#when-does-the-earlier-calculation-start-to-control-the-answer) used 31 qualifying pairs. Switches rose from four to 30 of 62, a difference of +41.9 points. The two comparisons share problems and student runs.
+
+**The third-token control was a poor match.** The copied token trailed the model's preferred token by 0.438 logit units on average. The closest allowed third token trailed by 2.510. Only three trials matched within 0.25 units. The identical switch totals for these two interventions leave their relative effects uncertain.
+
+The original paths repeated exactly on rollback. The longer copied work may already include a conclusion and leaves less time for revision within the 768-token allowance. We cannot infer the exact step where the model commits or credit any forced history toward independent reasoning. The result motivates testing short sections at different positions while holding their length and remaining time fixed.
 
 ### Can we use the changed premise to choose what to keep?
 

@@ -148,6 +148,27 @@ class ForkTest(unittest.TestCase):
         self.assertEqual([v[4] for v in rows], [2, 1, 1, 1])
         self.assertEqual([v[6] for v in rows], [4, 2, 2, 2])
 
+    def test_span_differences_preserve_related_pairs(self):
+        data = f.decode(f.SPAN, stream(f.SPAN))
+        teacher = list(map(str, range(224)))
+        qs = [NS(answer=k) for k in teacher]
+        rows = list(report.span_comparisons(qs, teacher, data))
+        self.assertEqual(
+            report.control_quality(qs, teacher, data),
+            [222, "1.000", "1.100", "0.100", 222, 222, 5, 5],
+        )
+        self.assertEqual(
+            rows[0],
+            ["first", "control", 56, 222, 222, 0, 222, 0, "+100.0", "+100.0 to +100.0"],
+        )
+        self.assertEqual(rows[1][4:8], [222, 222, 0, 0])
+        self.assertEqual(
+            report.paired_change({0, 1}, {1, 2}, {0, 1, 2, 3}),
+            [1, 4, 2, 2, 1, 1, "+0.0", "–"],
+        )
+        with self.assertRaises(ValueError):
+            report.paired_change({1}, {2}, {0, 1})
+
 
 if __name__ == "__main__":
     unittest.main()

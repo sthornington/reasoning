@@ -1,5 +1,6 @@
 """Compare physical width changes with retention in the same exported files."""
 
+import dense_rule_deadline_report as deadline
 import dense_turn_broad_report as broad
 import dense_turn_pairs as pairs
 import dense_width_slot_trial as t
@@ -95,7 +96,11 @@ def costs(rows):
 
 def rules():
     panel = t.ref.g.study()
-    gold = pairs.cases(panel, t.ref.g.teacher(panel))
+    teacher = t.ref.g.teacher(panel)
+    gold = pairs.cases(panel, teacher)
+    reserved = deadline.m.checked(panel)[0] if deadline.m.DONE.exists() else None
+    matched = pairs.cases(panel, reserved) if reserved else None
+    decisions, extra = [], []
     rows, times = [], []
     for k, original in t.STUDENTS.items():
         base = None
@@ -110,7 +115,19 @@ def rules():
             hits = pairs.cases(panel, answers)
             if base is None:
                 base = hits
+            decisions.append((k + " " + arm, answers))
             for task in pairs.KEYS:
+                if matched:
+                    extra.append(
+                        row(
+                            k,
+                            arm,
+                            task,
+                            *broad.earlier.overlap(
+                                matched[task], base[task], hits[task]
+                            ),
+                        )
+                    )
                 rows.append(
                     row(
                         k,
@@ -120,7 +137,7 @@ def rules():
                     )
                 )
             times.extend(timing(k, arm, cfg, records))
-    return [
+    lines = [
         "The four-clue comparison reuses 224 development questions. Gains and losses compare with the unedited student at each width, restricted to the ordinary teacher's successes. Count requires two answers to change together. Equivalent requires two logically identical problems to be solved. Groups require all four answers. Reordering must reproduce the entire answer path.",
         "",
         "| File | Method | Task | Solved | Teacher | Kept | Missing | Gained | Lost |",
@@ -129,6 +146,19 @@ def rules():
         "",
         *costs(times),
     ]
+    if matched:
+        lines.extend(
+            [
+                "The same fixed student responses against the teacher with the matched answer deadline follow. Each comparison is relative to the unedited student at the same width.",
+                "",
+                "| File | Method | Task | Solved | Reserved teacher | Kept | Missing | Gained | Lost |",
+                "|---|---|---|---:|---:|---:|---:|---:|---:|",
+                *extra,
+                "",
+                *deadline.envelopes(panel, teacher, reserved, decisions),
+            ]
+        )
+    return lines
 
 
 def tools(k, teachers):

@@ -112,16 +112,90 @@ def by_result(qs, data, eligible, repeated, picks):
                 ]
 
 
+def solved_pairs(qs, teacher, data):
+    def correct(j):
+        pred = data[j][0]
+        return (
+            pred[2]
+            and pred[0].strip().casefold() == qs[j].answer.casefold() == teacher[j]
+        )
+
+    shared = [i for i in range(0, len(qs), 2) if correct(i) and correct(i + 1)]
+    return shared, [i for i in shared if data[i][1] >= 0]
+
+
+def paired_change(a, b, ids):
+    """Compare two arms on identical directions, resampling whole quartets."""
+    if not (a | b) <= ids or not ids:
+        raise ValueError("No matched choices")
+    groups = defaultdict(list)
+    for j in sorted(ids):
+        groups[j // 4].append(int(j in a) - int(j in b))
+    blocks = [(sum(x), len(x)) for x in groups.values()]
+    net = 100 * (len(a) - len(b)) / len(ids)
+    ci = "–"
+    if len(blocks) > 1:
+        rng = random.Random(SEED + 2)
+        samples = []
+        for _ in range(2000):
+            totals, sizes = zip(*rng.choices(blocks, k=len(blocks)), strict=True)
+            samples.append(100 * sum(totals) / sum(sizes))
+        samples.sort()
+        ci = f"{samples[49]:+.1f} to {samples[1949]:+.1f}"
+    return [
+        len(groups),
+        len(ids),
+        len(a),
+        len(b),
+        len(a - b),
+        len(b - a),
+        f"{net:+.1f}",
+        ci,
+    ]
+
+
+def control_quality(qs, teacher, data):
+    _, pairs = solved_pairs(qs, teacher, data)
+    ids = [j for i in pairs for j in (i, i + 1)]
+    if not ids:
+        return None
+    left, right = zip(*(data[j][3] for j in ids), strict=True)
+    mismatch = [abs(a - b) for a, b in zip(left, right, strict=True)]
+    halves = [(data[j][2] + 1) // 2 for j in pairs]
+    return [
+        len(ids),
+        f"{fmean(left):.3f}",
+        f"{fmean(right):.3f}",
+        f"{median(mismatch):.3f}",
+        sum(x <= 0.25 for x in mismatch),
+        sum(x <= 0.5 for x in mismatch),
+        min(halves),
+        max(halves),
+    ]
+
+
+def span_comparisons(qs, teacher, data):
+    _, pairs = solved_pairs(qs, teacher, data)
+    ids = {j for i in pairs for j in (i, i + 1)}
+    if not ids:
+        return
+    scores = {}
+    for k, mode in enumerate(f.MODES):
+        scores[mode] = {
+            j
+            for j in ids
+            if data[j][4 + k][2]
+            and data[j][4 + k][0].strip().casefold() == qs[j ^ 1].answer.casefold()
+        }
+    for a, b in (("first", "control"), ("sixteen", "first"), ("half", "first")):
+        yield [a, b, *paired_change(scores[a], scores[b], ids)]
+
+
 def span_results(qs, teacher, data):
     def name(j):
         return qs[j].answer.casefold()
 
-    def correct(j):
-        pred = data[j][0]
-        return pred[2] and pred[0].strip().casefold() == name(j) == teacher[j]
-
-    shared = [i for i in range(0, len(qs), 2) if correct(i) and correct(i + 1)]
-    pairs = [i for i in shared if data[i][1] >= 0]
+    shared, pairs = solved_pairs(qs, teacher, data)
     if not pairs:
         return len(shared), [], None
     match = fmean(abs(data[j][3][0] - data[j][3][1]) for i in pairs for j in (i, i + 1))
@@ -170,7 +244,8 @@ def report():
         return lines + ["The layer measurements are pending.", ""]
     panel = f.g.study()
     split_sets = split(panel[0])
-    cover, table, outcomes, spans, notes = [], [], [], [], []
+    cover, table, outcomes, spans, notes, comparisons = [], [], [], [], [], []
+    quality = []
     repeated = None
     if deadline.DONE.exists():
         first = f.g.teacher(panel)
@@ -228,9 +303,20 @@ def report():
                     )
                 )
         if f.marker(f.SPAN, arm).exists():
-            shared, rows, error = span_results(
-                panel[0], f.g.teacher(panel), f.checked(f.SPAN, arm, panel)
-            )
+            data = f.checked(f.SPAN, arm, panel)
+            primary = f.g.teacher(panel)
+            shared, rows, error = span_results(panel[0], primary, data)
+            refs = {"original": primary}
+            if repeated is not None:
+                refs["reserved"] = second
+            for label, ref in refs.items():
+                control = control_quality(panel[0], ref, data)
+                if control:
+                    quality.append(row(arm, label, *control))
+                comparisons.extend(
+                    row(arm, label, *values)
+                    for values in span_comparisons(panel[0], ref, data)
+                )
             notes.append(
                 f"{arm} had {shared} pairs solved by both models"
                 + (
@@ -275,6 +361,18 @@ def report():
                 "| File | Change | Pairs | Median | Original | Opposite | Other | Intact | Reversed |",
                 "|---|---|---:|---:|---:|---:|---:|---:|---:|",
                 *spans,
+                "",
+                "The following comparisons count switches to the opposite name on identical directions. A positive difference means A induced more switches than B. The teacher deadline determines which originally solved pairs qualify. Intervals for differences in percentage points resample the represented problem groups 2,000 times. Small samples and tied outcomes can give narrow intervals.",
+                "",
+                "| File | Teacher | A | B | Groups | Directions | A total | B total | A only | B only | Difference | 95% interval |",
+                "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
+                *comparisons,
+                "",
+                "How close was the third token to the copied one? Gap is the mean logit deficit relative to the original choice. Mismatch is the median absolute difference in gaps. The next two columns count trials within each tolerance. Half min and max give the range of copied lengths for the half condition.",
+                "",
+                "| File | Teacher | Directions | Copied gap | Control gap | Mismatch | Within 0.25 | Within 0.50 | Half min | Half max |",
+                "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+                *quality,
                 "",
             ]
         )

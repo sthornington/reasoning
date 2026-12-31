@@ -45603,7 +45603,32 @@ This retrospective breakdown uses the original student answers on eligible check
 
 Using only pairs solved both ways by the teacher and the student, substitute part of the other calculation from the first divergence. Each eligible pair tests two directions. First and control insert one token. Sixteen uses up to 16. Half uses half the remaining length available in both calculations, rounded up. Median counts forced tokens. Intact and reversed require both directions. This diagnostic does not count toward autonomous retention.
 
-The continuation results are pending.
+common had 26 pairs solved by both models and a mean absolute control mismatch of 2.1940 logit units.
+
+| File | Change | Pairs | Median | Original | Opposite | Other | Intact | Reversed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| common | first | 26 | 1.0 | 33 | 3 | 16 | 10 | 0 |
+| common | control | 26 | 1.0 | 36 | 3 | 13 | 13 | 0 |
+| common | sixteen | 26 | 16.0 | 29 | 4 | 19 | 7 | 1 |
+| common | half | 26 | 276.0 | 15 | 27 | 10 | 2 | 6 |
+
+The following comparisons count switches to the opposite name on identical directions. A positive difference means A induced more switches than B. The teacher deadline determines which originally solved pairs qualify. Intervals for differences in percentage points resample the represented problem groups 2,000 times. Small samples and tied outcomes can give narrow intervals.
+
+| File | Teacher | A | B | Groups | Directions | A total | B total | A only | B only | Difference | 95% interval |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| common | original | first | control | 22 | 52 | 3 | 3 | 3 | 3 | +0.0 | -10.0 to +8.9 |
+| common | original | sixteen | first | 22 | 52 | 4 | 3 | 3 | 2 | +1.9 | -6.5 to +9.6 |
+| common | original | half | first | 22 | 52 | 27 | 3 | 25 | 1 | +46.2 | +32.7 to +60.0 |
+| common | reserved | first | control | 25 | 62 | 4 | 4 | 3 | 3 | +0.0 | -7.8 to +7.1 |
+| common | reserved | sixteen | first | 25 | 62 | 6 | 4 | 4 | 2 | +3.2 | -5.0 to +10.7 |
+| common | reserved | half | first | 25 | 62 | 30 | 4 | 28 | 2 | +41.9 | +27.8 to +54.8 |
+
+How close was the third token to the copied one? Gap is the mean logit deficit relative to the original choice. Mismatch is the median absolute difference in gaps. The next two columns count trials within each tolerance. Half min and max give the range of copied lengths for the half condition.
+
+| File | Teacher | Directions | Copied gap | Control gap | Mismatch | Within 0.25 | Within 0.50 | Half min | Half max |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| common | original | 52 | 0.438 | 2.510 | 2.700 | 3 | 11 | 198 | 366 |
+| common | reserved | 62 | 0.484 | 2.209 | 2.368 | 3 | 17 | 198 | 367 |
 
 ### Does protecting the layers that carry a changed instruction help after a physical cut?
 
@@ -45846,6 +45871,70 @@ Error is the mean squared difference from the wide direction's scalar response o
 | local | tools | slice | 64 | 0.00366238 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
 | local | tools | shifted | 64 | 0.00116373 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
 | local | tools | empty | 64 | 0.00105531 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
+
+The four-clue comparison reuses 224 development questions. Gains and losses compare with the unedited student at each width, restricted to the ordinary teacher's successes. Count requires two answers to change together. Equivalent requires two logically identical problems to be solved. Groups require all four answers. Reordering must reproduce the entire answer path.
+
+| File | Method | Task | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| local | original | answers | 50 | 154 | 33 | 121 | 0 | 0 |
+| local | original | count | 1 | 59 | 1 | 58 | 0 | 0 |
+| local | original | equivalent | 2 | 54 | 1 | 53 | 0 | 0 |
+| local | original | groups | 0 | 15 | 0 | 15 | 0 | 0 |
+| local | paired | answers | 48 | 154 | 31 | 123 | 12 | 14 |
+| local | paired | count | 2 | 59 | 2 | 57 | 2 | 1 |
+| local | paired | equivalent | 2 | 54 | 1 | 53 | 1 | 1 |
+| local | paired | groups | 0 | 15 | 0 | 15 | 0 | 0 |
+| local | slice | answers | 47 | 154 | 30 | 124 | 11 | 14 |
+| local | slice | count | 1 | 59 | 1 | 58 | 1 | 1 |
+| local | slice | equivalent | 1 | 54 | 0 | 54 | 0 | 1 |
+| local | slice | groups | 0 | 15 | 0 | 15 | 0 | 0 |
+| parent | original | answers | 95 | 154 | 70 | 84 | 0 | 0 |
+| parent | original | count | 12 | 59 | 5 | 54 | 0 | 0 |
+| parent | original | equivalent | 10 | 54 | 3 | 51 | 0 | 0 |
+| parent | original | groups | 0 | 15 | 0 | 15 | 0 | 0 |
+
+| File | Method | Order | Path changes | Parameters | Bytes | Buffers MiB | Seconds | Tokens |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| local | original | first | 0 | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 182.27 | 119772 |
+| local | original | mixed | 0 | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 180.14 | 119772 |
+| local | paired | first | 0 | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 180.10 | 124357 |
+| local | paired | mixed | 0 | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 180.99 | 124357 |
+| local | slice | first | 0 | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 175.96 | 127032 |
+| local | slice | mixed | 0 | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 175.26 | 127032 |
+| parent | original | first | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 204.71 | 165524 |
+| parent | original | mixed | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 206.33 | 165524 |
+
+The same fixed student responses against the teacher with the matched answer deadline follow. Each comparison is relative to the unedited student at the same width.
+
+| File | Method | Task | Solved | Reserved teacher | Kept | Missing | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| local | original | answers | 50 | 184 | 42 | 142 | 0 | 0 |
+| local | original | count | 1 | 79 | 1 | 78 | 0 | 0 |
+| local | original | equivalent | 2 | 76 | 2 | 74 | 0 | 0 |
+| local | original | groups | 0 | 30 | 0 | 30 | 0 | 0 |
+| local | paired | answers | 48 | 184 | 40 | 144 | 15 | 17 |
+| local | paired | count | 2 | 79 | 2 | 77 | 2 | 1 |
+| local | paired | equivalent | 2 | 76 | 2 | 74 | 2 | 2 |
+| local | paired | groups | 0 | 30 | 0 | 30 | 0 | 0 |
+| local | slice | answers | 47 | 184 | 38 | 146 | 13 | 17 |
+| local | slice | count | 1 | 79 | 1 | 78 | 1 | 1 |
+| local | slice | equivalent | 1 | 76 | 1 | 75 | 1 | 2 |
+| local | slice | groups | 0 | 30 | 0 | 30 | 0 | 0 |
+| parent | original | answers | 95 | 184 | 82 | 102 | 0 | 0 |
+| parent | original | count | 12 | 79 | 10 | 69 | 0 | 0 |
+| parent | original | equivalent | 10 | 76 | 5 | 71 | 0 | 0 |
+| parent | original | groups | 0 | 30 | 0 | 30 | 0 | 0 |
+
+The format check below was designed after inspecting the teacher's outputs. Apply the same rule to every model. Accept a bare candidate, one candidate inside a math box, or exactly the same name on both sides of a closing work marker with an optional period before the marker. Allow no other words. The rule never consults the correct answer. Boxed and repeated count accepted forms whether correct or wrong. The final four columns count overlaps with the reserved teacher under this rule. All other tables retain strict scoring.
+
+| File | Boxed | Repeated | Correct | Shared answers | Shared changes | Shared equivalent | Shared groups |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| teacher reserved | 2 | 34 | 220 | 220 | 108 | 108 | 52 |
+| teacher original | 5 | 0 | 159 | 158 | 62 | 56 | 17 |
+| local original | 0 | 0 | 50 | 49 | 1 | 2 | 0 |
+| local paired | 0 | 0 | 48 | 47 | 2 | 2 | 0 |
+| local slice | 0 | 0 | 47 | 46 | 1 | 1 | 0 |
+| parent original | 0 | 0 | 95 | 94 | 12 | 10 | 0 |
 
 ### Can we choose compact attention weights from their effect on the final prediction?
 
