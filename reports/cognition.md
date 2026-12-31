@@ -49098,6 +49098,9 @@ Approximation on the 160 fitting prompts using the stored weights and the first 
 | even-23 | opening | 138 | 26 | 0 | 72 | 75 | 67 | 11 | 15 | 1 | 8 | 1 | 16 |
 | wide | original | 135 | 19 | 0 | 70 | 80 | 70 | 10 | 0 | 0 | 0 | 0 | 0 |
 | wide | joint | 157 | 37 | 0 | 79 | 80 | 79 | 19 | 9 | 0 | 9 | 0 | 9 |
+| wide | opening | 157 | 37 | 0 | 79 | 80 | 79 | 19 | 9 | 0 | 9 | 0 | 9 |
+| wide | direct | 121 | 17 | 0 | 60 | 80 | 60 | 8 | 10 | 20 | 4 | 6 | 30 |
+| wide | shuffle | 112 | 14 | 0 | 55 | 80 | 55 | 5 | 6 | 21 | 2 | 7 | 27 |
 
 Changes in complete check groups for Joint against each control. The four columns give the net change by exhibit, in held-out order. Minimum gives the smallest net gain remaining when one entire exhibit is excluded. Zero or negative fails the consistency check.
 
@@ -49124,6 +49127,9 @@ Changes in complete check groups for Joint against each control. The four column
 | even-23 | original | 11 | 1 | 3 | 3 | 2 | 2 | 7 |
 | even-23 | opening | 3 | 0 | 2 | 0 | 1 | 0 | 1 |
 | wide | original | 9 | 0 | 2 | 3 | 2 | 2 | 6 |
+| wide | opening | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| wide | direct | 11 | 0 | 1 | 3 | 4 | 3 | 7 |
+| wide | shuffle | 14 | 0 | 4 | 3 | 3 | 4 | 10 |
 
 **What changed on the same questions?** Each comparison uses the same 80 check cases. Switched counts changes between YES, NO and no valid submission. For newly solved items, classify what was wrong in the control. For losses, classify what is wrong in the proposed edit. V means only the verdict was wrong, C means only the citation was wrong and Both requires a valid reply with two errors. Invalid is separate.
 
@@ -49149,6 +49155,9 @@ Changes in complete check groups for Joint against each control. The four column
 | even-23 | joint | original | 16 | 0 | 15 | 4 | 0 | 0 | 1 | 0 | 0 |
 | even-23 | joint | opening | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | wide | joint | original | 9 | 0 | 9 | 0 | 0 | 0 | 0 | 0 | 0 |
+| wide | joint | opening | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| wide | joint | direct | 21 | 0 | 20 | 0 | 0 | 0 | 1 | 0 | 0 |
+| wide | joint | shuffle | 24 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Lost counts questions or complete groups that the teacher solved and this student missed. Teacher cap is the response token budget.
 
@@ -49204,6 +49213,12 @@ Lost counts questions or complete groups that the teacher solved and this studen
 | wide | original | comparisons | 768 | 80 | 10 | 20 | 10 |
 | wide | joint | comparisons | 24 | 59 | 1 | 7 | 0 |
 | wide | joint | comparisons | 768 | 80 | 1 | 20 | 1 |
+| wide | opening | comparisons | 24 | 59 | 1 | 7 | 0 |
+| wide | opening | comparisons | 768 | 80 | 1 | 20 | 1 |
+| wide | direct | comparisons | 24 | 59 | 1 | 7 | 1 |
+| wide | direct | comparisons | 768 | 80 | 20 | 20 | 12 |
+| wide | shuffle | comparisons | 24 | 59 | 17 | 7 | 5 |
+| wide | shuffle | comparisons | 768 | 80 | 25 | 20 | 15 |
 
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
@@ -49259,6 +49274,235 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | wide | original | reverse | 3245718528 | 1523447040 | 3585.38 | 2400 | 12.91 |
 | comparisons | wide | joint | first | 3246041088 | 1524092160 | 3585.99 | 2400 | 13.30 |
 | comparisons | wide | joint | reverse | 3246041088 | 1524092160 | 3585.99 | 2400 | 13.18 |
+| comparisons | wide | opening | first | 3246041088 | 1524092160 | 3585.99 | 2400 | 13.28 |
+| comparisons | wide | opening | reverse | 3246041088 | 1524092160 | 3585.99 | 2400 | 13.21 |
+| comparisons | wide | direct | first | 3246041088 | 1524092160 | 3585.99 | 2400 | 13.27 |
+| comparisons | wide | direct | reverse | 3246041088 | 1524092160 | 3585.99 | 2400 | 13.13 |
+| comparisons | wide | shuffle | first | 3246041088 | 1524092160 | 3585.99 | 2400 | 13.27 |
+| comparisons | wide | shuffle | reverse | 3246041088 | 1524092160 | 3585.99 | 2400 | 13.14 |
+
+**Transfer without further fitting.** Search requires choosing and completing requests. Reading gives the evidence directly. Cold changes the measurements. Month tests which of two observations the student uses. Gains and losses are relative to the original file of that width.
+
+| File | Rule | Task | Correct | Groups | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|
+| peak-23 | original | search | 17 | 1 | 0 | 0 |
+| peak-23 | original | reading | 15 | 1 | 0 | 0 |
+| peak-23 | original | cold | 116 | 0 | 0 | 0 |
+| peak-23 | original | month | 175 | 0 | 0 | 0 |
+| peak-23 | joint | search | 13 | 1 | 2 | 6 |
+| peak-23 | joint | reading | 15 | 0 | 4 | 4 |
+| peak-23 | joint | cold | 134 | 1 | 29 | 11 |
+| peak-23 | joint | month | 132 | 0 | 14 | 57 |
+
+Lost counts questions or complete groups that the teacher solved and this student missed. Teacher cap is the response token budget.
+
+| File | Rule | Task | Teacher cap | Teacher | Lost | Teacher groups | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|
+| peak-23 | original | search | 24 | 47 | 40 | 14 | 14 |
+| peak-23 | original | search | 768 | 188 | 171 | 93 | 92 |
+| peak-23 | original | reading | 24 | 33 | 23 | 11 | 11 |
+| peak-23 | original | reading | 768 | 48 | 33 | 24 | 23 |
+| peak-23 | original | cold | 24 | 161 | 120 | 10 | 10 |
+| peak-23 | original | cold | 768 | 240 | 124 | 60 | 60 |
+| peak-23 | original | month | 24 | 288 | 128 | 16 | 16 |
+| peak-23 | original | month | 768 | 384 | 209 | 48 | 48 |
+| peak-23 | joint | search | 24 | 47 | 42 | 14 | 14 |
+| peak-23 | joint | search | 768 | 188 | 175 | 93 | 92 |
+| peak-23 | joint | reading | 24 | 33 | 21 | 11 | 11 |
+| peak-23 | joint | reading | 768 | 48 | 33 | 24 | 24 |
+| peak-23 | joint | cold | 24 | 161 | 95 | 10 | 10 |
+| peak-23 | joint | cold | 768 | 240 | 106 | 60 | 59 |
+| peak-23 | joint | month | 24 | 288 | 156 | 16 | 16 |
+| peak-23 | joint | month | 768 | 384 | 252 | 48 | 48 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| transfer | peak-23 | original | first | 2632137728 | 1259541888 | 3333.69 | 10953 | 48.62 |
+| transfer | peak-23 | original | reverse | 2632137728 | 1259541888 | 3333.69 | 10953 | 48.74 |
+| transfer | peak-23 | joint | first | 2632359936 | 1259986304 | 3334.12 | 10205 | 44.21 |
+| transfer | peak-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 10205 | 44.23 |
+
+**Can the model compare numbers when the digits disagree?** [Place value](ACTIVATIONS.md#does-the-edited-student-respect-place-value) uses 144 fresh prompts on six exhibits. No additional fitting. A group requires both phrasings and both distractors for one value. A sweep requires correct cited decisions at all six values for a fixed exhibit, distractor and phrasing. Teacher labels give token budgets. Students have 24 tokens.
+
+| File | Invalid | Verdict | Citation | Both /144 | Groups /36 | Sweeps /24 |
+|---|---:|---:|---:|---:|---:|---:|
+| wide-original | 0 | 131 | 144 | 131 | 25 | 11 |
+| peak-23-original | 0 | 119 | 120 | 102 | 9 | 3 |
+| even-23-original | 0 | 107 | 140 | 103 | 11 | 4 |
+| wide-joint | 0 | 137 | 144 | 137 | 31 | 17 |
+| peak-23-joint | 0 | 128 | 142 | 128 | 25 | 9 |
+| even-23-joint | 0 | 135 | 142 | 134 | 28 | 15 |
+
+Each set has 48 questions. Conflict and Aligned differ in whether the tenths point in the same direction as the whole digits. In Tenths the whole digits match.
+
+| File | Set | Invalid | Verdict | Citation | Both |
+|---|---|---:|---:|---:|---:|
+| wide-original | Conflict | 0 | 48 | 48 | 48 |
+| wide-original | Aligned | 0 | 48 | 48 | 48 |
+| wide-original | Tenths | 0 | 35 | 48 | 35 |
+| peak-23-original | Conflict | 0 | 45 | 38 | 37 |
+| peak-23-original | Aligned | 0 | 43 | 38 | 36 |
+| peak-23-original | Tenths | 0 | 31 | 44 | 29 |
+| even-23-original | Conflict | 0 | 40 | 46 | 38 |
+| even-23-original | Aligned | 0 | 39 | 46 | 37 |
+| even-23-original | Tenths | 0 | 28 | 48 | 28 |
+| wide-joint | Conflict | 0 | 48 | 48 | 48 |
+| wide-joint | Aligned | 0 | 48 | 48 | 48 |
+| wide-joint | Tenths | 0 | 41 | 48 | 41 |
+| peak-23-joint | Conflict | 0 | 48 | 48 | 48 |
+| peak-23-joint | Aligned | 0 | 47 | 48 | 47 |
+| peak-23-joint | Tenths | 0 | 33 | 46 | 33 |
+| even-23-joint | Conflict | 0 | 48 | 48 | 48 |
+| even-23-joint | Aligned | 0 | 48 | 47 | 47 |
+| even-23-joint | Tenths | 0 | 39 | 47 | 39 |
+
+Changes refer to each original file.
+
+| File | Unit | Correct | Gained | Lost |
+|---|---|---:|---:|---:|
+| wide-original | Conflict | 48 | 0 | 0 |
+| wide-original | Aligned | 48 | 0 | 0 |
+| wide-original | Tenths | 35 | 0 | 0 |
+| wide-original | All | 131 | 0 | 0 |
+| wide-original | Groups | 25 | 0 | 0 |
+| wide-original | Sweeps | 11 | 0 | 0 |
+| peak-23-original | Conflict | 37 | 0 | 0 |
+| peak-23-original | Aligned | 36 | 0 | 0 |
+| peak-23-original | Tenths | 29 | 0 | 0 |
+| peak-23-original | All | 102 | 0 | 0 |
+| peak-23-original | Groups | 9 | 0 | 0 |
+| peak-23-original | Sweeps | 3 | 0 | 0 |
+| even-23-original | Conflict | 38 | 0 | 0 |
+| even-23-original | Aligned | 37 | 0 | 0 |
+| even-23-original | Tenths | 28 | 0 | 0 |
+| even-23-original | All | 103 | 0 | 0 |
+| even-23-original | Groups | 11 | 0 | 0 |
+| even-23-original | Sweeps | 4 | 0 | 0 |
+| wide-joint | Conflict | 48 | 0 | 0 |
+| wide-joint | Aligned | 48 | 0 | 0 |
+| wide-joint | Tenths | 41 | 6 | 0 |
+| wide-joint | All | 137 | 6 | 0 |
+| wide-joint | Groups | 31 | 6 | 0 |
+| wide-joint | Sweeps | 17 | 6 | 0 |
+| peak-23-joint | Conflict | 48 | 11 | 0 |
+| peak-23-joint | Aligned | 47 | 12 | 1 |
+| peak-23-joint | Tenths | 33 | 7 | 3 |
+| peak-23-joint | All | 128 | 30 | 4 |
+| peak-23-joint | Groups | 25 | 17 | 1 |
+| peak-23-joint | Sweeps | 9 | 7 | 1 |
+| even-23-joint | Conflict | 48 | 10 | 0 |
+| even-23-joint | Aligned | 47 | 10 | 0 |
+| even-23-joint | Tenths | 39 | 12 | 1 |
+| even-23-joint | All | 134 | 32 | 1 |
+| even-23-joint | Groups | 28 | 17 | 0 |
+| even-23-joint | Sweeps | 15 | 12 | 1 |
+
+The same student weights run twice with opposite request orders. Times exclude loading.
+
+| File | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---:|---:|---:|---:|---:|
+| wide-original | first | 3245718528 | 1523447040 | 3585.38 | 1440 | 7.80 |
+| wide-original | reverse | 3245718528 | 1523447040 | 3585.38 | 1440 | 7.73 |
+| peak-23-original | first | 2632137728 | 1259541888 | 3333.69 | 1440 | 6.57 |
+| peak-23-original | reverse | 2632137728 | 1259541888 | 3333.69 | 1440 | 6.46 |
+| even-23-original | first | 2632137728 | 1259541760 | 3333.69 | 1440 | 6.65 |
+| even-23-original | reverse | 2632137728 | 1259541760 | 3333.69 | 1440 | 6.56 |
+| wide-joint | first | 3246041088 | 1524092160 | 3585.99 | 1440 | 7.86 |
+| wide-joint | reverse | 3246041088 | 1524092160 | 3585.99 | 1440 | 7.76 |
+| peak-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 1440 | 6.62 |
+| peak-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 1440 | 6.54 |
+| even-23-joint | first | 2632388608 | 1260043520 | 3334.17 | 1440 | 6.68 |
+| even-23-joint | reverse | 2632388608 | 1260043520 | 3334.17 | 1440 | 6.52 |
+
+**Can we recover missing lookups?** [Train two spare directions](ACTIVATIONS.md#what-happens-if-we-protect-the-wrong-actions) on the tool actions the compact student missed and the uncut student got right. Request uses the required verbs, Fact always teaches FACT and Permute shuffles the verbs. Revert reopens Joint. These are training measurements. F and W count FACT and WEB first tokens, out of 72 and 12. Selected shows training counts. Estimate compares reconstructed scores to the unedited strongest rival and the other tool.
+
+Fit is the root mean square error on selected calls. Guard, Answer, Rounding and Teaching are maximum absolute changes. They measure the new write on protected prompts, drift of the fifteen answer readouts, rounding of the new tool directions and tool changes on the original 3,200 teaching positions. All use the original final normalization scale.
+
+| File | Rule | Old F | Old W | Wide F | Wide W | Selected F | Selected W | Estimate F | Estimate W | Fit | Guard | Answer | Rounding | Teaching |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| peak-23 | request | 3 | 0 | 69 | 11 | 66 | 11 | 66 | 11 | 0.850731 | 0.001227 | 0.000044 | 0.001375 | 0.342564 |
+| peak-23 | fact | 3 | 0 | 69 | 11 | 66 | 11 | 67 | 0 | 0.869384 | 0.000627 | 0.000053 | 0.001144 | 0.542379 |
+| peak-23 | permute | 3 | 0 | 69 | 11 | 66 | 11 | 59 | 1 | 1.419884 | 0.000765 | 0.000029 | 0.001323 | 0.427953 |
+| even-23 | request | 1 | 2 | 69 | 11 | 68 | 9 | 68 | 11 | 0.830837 | 0.000852 | 0.000045 | 0.001318 | 0.408740 |
+| even-23 | fact | 1 | 2 | 69 | 11 | 68 | 9 | 68 | 2 | 0.952410 | 0.001701 | 0.000062 | 0.001942 | 0.532728 |
+| even-23 | permute | 1 | 2 | 69 | 11 | 68 | 9 | 62 | 3 | 1.325410 | 0.001024 | 0.000042 | 0.001262 | 0.445826 |
+
+**Completed decisions after the tool correction.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
+
+| File | Rule | Task | Correct | Groups | Gained | Lost | Groups gained | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| peak-23 | joint | comparisons | 72 | 15 | 0 | 0 | 0 | 0 |
+| peak-23 | request | comparisons | 72 | 15 | 0 | 0 | 0 | 0 |
+
+Teacher successes missed by each deployment at each teacher token budget.
+
+| File | Rule | Task | Budget | Teacher | Missed | Teacher groups | Missed groups |
+|---|---|---|---:|---:|---:|---:|---:|
+| peak-23 | joint | comparisons | 24 | 59 | 7 | 7 | 1 |
+| peak-23 | joint | comparisons | 768 | 80 | 8 | 20 | 5 |
+| peak-23 | request | comparisons | 24 | 59 | 7 | 7 | 1 |
+| peak-23 | request | comparisons | 768 | 80 | 8 | 20 | 5 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| comparisons | peak-23 | joint | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.19 |
+| comparisons | peak-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.11 |
+| comparisons | peak-23 | request | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.98 |
+| comparisons | peak-23 | request | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.88 |
+
+**Completed decisions after the tool correction.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
+
+| File | Rule | Task | Correct | Groups | Gained | Lost | Groups gained | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| peak-23 | joint | search | 13 | 1 | 0 | 0 | 0 | 0 |
+| peak-23 | joint | reading | 15 | 0 | 0 | 0 | 0 | 0 |
+| peak-23 | joint | cold | 134 | 1 | 0 | 0 | 0 | 0 |
+| peak-23 | joint | month | 132 | 0 | 0 | 0 | 0 | 0 |
+| peak-23 | request | search | 5 | 0 | 5 | 13 | 0 | 1 |
+| peak-23 | request | reading | 9 | 0 | 0 | 6 | 0 | 0 |
+| peak-23 | request | cold | 134 | 1 | 0 | 0 | 0 | 0 |
+| peak-23 | request | month | 101 | 0 | 0 | 31 | 0 | 0 |
+
+First calls require the correct tool and argument. Unneeded counts reading questions with an unnecessary initial call.
+
+| File | Rule | FACT /144 | WEB /48 | Unneeded /48 |
+|---|---|---:|---:|---:|
+| peak-23 | joint | 3 | 22 | 22 |
+| peak-23 | request | 104 | 0 | 30 |
+
+Teacher successes missed by each deployment at each teacher token budget.
+
+| File | Rule | Task | Budget | Teacher | Missed | Teacher groups | Missed groups |
+|---|---|---|---:|---:|---:|---:|---:|
+| peak-23 | joint | search | 24 | 47 | 42 | 14 | 14 |
+| peak-23 | joint | search | 768 | 188 | 175 | 93 | 92 |
+| peak-23 | joint | reading | 24 | 33 | 21 | 11 | 11 |
+| peak-23 | joint | reading | 768 | 48 | 33 | 24 | 24 |
+| peak-23 | joint | cold | 24 | 161 | 95 | 10 | 10 |
+| peak-23 | joint | cold | 768 | 240 | 106 | 60 | 59 |
+| peak-23 | joint | month | 24 | 288 | 156 | 16 | 16 |
+| peak-23 | joint | month | 768 | 384 | 252 | 48 | 48 |
+| peak-23 | request | search | 24 | 47 | 45 | 14 | 14 |
+| peak-23 | request | search | 768 | 188 | 183 | 93 | 93 |
+| peak-23 | request | reading | 24 | 33 | 27 | 11 | 11 |
+| peak-23 | request | reading | 768 | 48 | 39 | 24 | 24 |
+| peak-23 | request | cold | 24 | 161 | 95 | 10 | 10 |
+| peak-23 | request | cold | 768 | 240 | 106 | 60 | 59 |
+| peak-23 | request | month | 24 | 288 | 187 | 16 | 16 |
+| peak-23 | request | month | 768 | 384 | 283 | 48 | 48 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| transfer | peak-23 | joint | first | 2632359936 | 1259986304 | 3334.12 | 10205 | 44.21 |
+| transfer | peak-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 10205 | 44.23 |
+| transfer | peak-23 | request | first | 2632359936 | 1259986304 | 3334.12 | 9333 | 51.95 |
+| transfer | peak-23 | request | reverse | 2632359936 | 1259986304 | 3334.12 | 9333 | 51.66 |
 
 **Complete answers after physical narrowing.** All compact runs use 24 tokens per action, with exact replay under reversed request order. Comparisons and temperature require a cited verdict across four variations. Month requires eight correct responses per group. Searches and readings use opposite questions in pairs. Changes compare with the uncut wide student.
 

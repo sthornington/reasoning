@@ -4,6 +4,8 @@ import dense_action_broad as broad
 import dense_action_parent as parent
 import dense_action_trial as tr
 import dense_copy_report as contrast
+import dense_place_report as place
+import dense_request_report as request
 import dense_split_broad as second
 import dense_split_trial as split
 from followups import row
@@ -336,10 +338,10 @@ def control_table(matched, panel):
     ]
 
 
-def unrelated(broad=broad):
+def unrelated(broad=broad, correction=False):
     active = [
         (k, arm)
-        for k in broad.f.ac.FILES
+        for k in (request.f.FILES if correction else broad.f.ac.FILES)
         for arm in broad.ARMS
         if broad.marker(k, arm).is_file()
     ]
@@ -349,7 +351,10 @@ def unrelated(broad=broad):
     teacher = broad.h.f.teacher(ds)
     rows, costs = [], []
     for k, arm in active:
-        _, baseline, original = broad.base.checked(k, ds)
+        if correction:
+            _, baseline, original = request.trial.broad.checked(k, f.JOINT, ds)
+        else:
+            _, baseline, original = broad.base.checked(k, ds)
         old = ref.card.r.broad.stable(baseline, original, ds[0][0])[0]
         cfg, trial, data = broad.checked(k, arm, ds)
         hits, unstable, games = ref.card.r.broad.stable(trial, data, ds[0][0])
@@ -377,7 +382,9 @@ def unrelated(broad=broad):
                 )
             )
     return [
-        "**Independent reasoning and play after learning citations.** Count stable results on 112 pairs and 24 games. Changes refer to the teacher's solved subset relative to the original file of that width.",
+        "**Reasoning and play after correcting tool choices.** Compare retention of teacher successes on 112 pairs and 24 games with Joint at the same width."
+        if correction
+        else "**Independent reasoning and play after learning citations.** Count stable results on 112 pairs and 24 games. Changes refer to the teacher's solved subset relative to the original file of that width.",
         "",
         "| File | Rule | Task | Solved | Teacher | Kept | Missed | Gained | Lost |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|",
@@ -424,4 +431,7 @@ def report():
         *unrelated(),
         *unrelated(second),
         *unrelated(parent.stages()[3]),
+        *place.report(),
+        *request.report(),
+        *unrelated(request.trial.stages()[1], correction=True),
     ]

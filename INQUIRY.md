@@ -1,6 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**The full-width student reached 79/80 with the same training.** [Matching the teacher examples](#how-much-does-narrowing-cost-after-the-same-teaching) exposed a cost to the cut. The two 2.63B files each missed eight answers the trained 3.25B file got right. Peak recovered one the larger student missed. The 120B teacher solved all 80 with deliberation. We are checking for shortcuts on new problems.
+**Teaching the first call helped the first call and hurt finished searches.** On Peak the number of correct first card requests rose from 3 to 104 of 144. But [the model often requested the card again](#where-did-the-second-lookup-go-wrong), and completed searches fell from 13 to five of 192. We rejected this edit as a deployment improvement.
+
+**On 144 fresh comparisons, the two smaller files gained 26 and 31 correct cited decisions.** [Changing the digits independently](#what-if-the-whole-and-fractional-digits-disagree) ruled out a simple shortcut. The better layout scored 134, three short of the equally trained wider student. Each small file still lost some answers that it previously got right. In separate tests, teaching Peak complete answers also hurt search and selecting the right month.
+
+**The full-width student reached 79/80 with the same training.** [Matching the teacher examples](#how-much-does-narrowing-cost-after-the-same-teaching) exposed a cost to the cut. The two 2.63B files each missed eight answers the trained 3.25B file got right. Peak recovered one the larger student missed. The 120B teacher solved all 80 with deliberation.
 
 **The gain repeated on a second 2.63B layout.** After the same teacher training, it rose from 53 to 71 correct decisions on the same 80 check questions. [Both layouts gained 18 net answers](#does-the-gain-survive-a-different-allocation-of-weights). Only six of the newly correct answers were common to both. We still need independent tasks to measure how far this carries.
 
@@ -11952,6 +11956,44 @@ The two trained files agreed on 66 successes, including six new successes shared
 Wide gained nine answers without losing any. Peak lost five whole groups relative to trained Wide and gained one. Even lost five and gained none. Six of Peak's eight misses against Wide came from one exhibit. Even's losses were spread across all four. The 120B teacher solved 59 questions and seven groups at the students' 24-token limit, then 80 questions and all 20 groups with up to 768 tokens. Its deliberating verdicts matched the answer key, so this comparison cannot separate the benefit of a large teacher from that of correct labels.
 
 The trained Wide file contains 3,246,041,088 parameters in 1,524,092,160 bytes. The runner reported 3,585.99 MiB of buffers and took 13.30 and 13.18 seconds after loading for 240 responses. Trained Peak used 17.3% fewer file bytes and 7.0% less buffer memory. These are measurements of related students on reused development exhibits. The trained Wide file is a useful control for the cost of narrowing. Its score alone says little about independent reasoning or tool use.
+
+### What if the whole and fractional digits disagree?
+
+**Both trained 2.63B layouts got all 48 conflicting cases right, including citations.** On the earlier supplied comparisons, adding the digits of each number could produce the same ordering as comparing the numbers themselves. We [built a new check](ACTIVATIONS.md#does-the-edited-student-respect-place-value) where that shortcut fails on a third of the questions. We varied one digit at a time across six new exhibits without further training. We also varied the phrasing and the unrelated observation. All models had to produce the full answer.
+
+| File | Right verdict /144 | Right citation /144 | Both /144 | Conflict /48 | Aligned /48 | Tenths decide /48 | All six /24 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Wide | 131 | 144 | 131 | 48 | 48 | 35 | 11 |
+| Wide trained | 137 | 144 | 137 | 48 | 48 | 41 | 17 |
+| Peak | 119 | 120 | 102 | 37 | 36 | 29 | 3 |
+| Peak trained | 128 | 142 | 128 | 48 | 47 | 33 | 9 |
+| Even | 107 | 140 | 103 | 38 | 37 | 28 | 4 |
+| Even trained | 135 | 142 | 134 | 48 | 47 | 39 | 15 |
+
+Conflict, Aligned and Tenths count complete cited decisions. All six requires a correct verdict and citation at every value for a fixed exhibit, phrasing and distractor. Even's gain came mainly from getting the comparison right. Its count of correct verdicts increased by 30 and its correct citations increased by two. Peak gained nine correct verdicts and 22 citations. The earlier training improved complete answers on all six exhibits in both compact layouts.
+
+| Trained student | Gained vs original | Lost vs original | Gained vs trained Wide | Lost vs trained Wide |
+|---|---:|---:|---:|---:|
+| Wide | 6 | 0 | 0 | 0 |
+| Peak | 30 | 4 | 1 | 10 |
+| Even | 32 | 1 | 3 | 6 |
+
+All three unedited models already got most conflicting verdicts right. The check rules out relying exclusively on digit sums. It does not identify the algorithm used. Each row represents six related exhibits in the same response format. The [automatic tables](reports/cognition.md) include individual gains, losses and execution costs as the shuffled controls, restores and independent teacher checks finish.
+
+### Where did the second lookup go wrong?
+
+**The first call can improve while an entire search fails.** We tested the trained 2.63B Peak student on two offline catalogs. Its original weight edit protected 96 histories. Of the 84 requiring a tool, the original compact model chose the correct verb on three. The uncut student got 80. We [retrained two unused adapter directions](ACTIVATIONS.md#what-happens-if-we-protect-the-wrong-actions) on the 77 missed calls where the uncut model was correct. The file stayed at 1,259,986,304 bytes.
+
+| Peak version | Complete search /192 | Reading /48 | Changed measurements /240 | Choose month /384 | Comparison check /80 |
+|---|---:|---:|---:|---:|---:|
+| Before teaching | 17 | 15 | 116 | 175 | 54 |
+| Joint | 13 | 15 | 134 | 132 | 72 |
+| Joint plus lookup correction | 5 | 9 | 134 | 101 | 72 |
+| 120B with deliberation | 188 | 48 | 240 | 384 | 80 |
+
+The correction preserved all 80 Joint replies on the comparison check. On search it solved five new items and lost all 13 Joint successes. It missed 183 of the teacher's 188 successful searches. Unnecessary initial tool calls on the 48 readings rose from 22 to 30. The 48 questions that required a web request first saw correct starts fall from 22 to zero.
+
+Among the 96 searches that require both tools, correct initial card requests rose from two to 69. After those 69 requests the model made another card request 59 times, made an invalid move four times and requested the wrong month twice. Only four selected the correct next web request. The uncut student before the new teaching began 94 of these searches with the correct card and selected the right second request all 94 times. The next change needs to teach how a returned result changes the required action.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

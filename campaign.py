@@ -583,6 +583,7 @@ def sequence_jobs():
                             import dense_partial_span
                             import dense_partial_trial
                             import dense_path_metrics
+                            import dense_place_trial
                             import dense_polarity_trial
                             import dense_position_capture
                             import dense_position_fit
@@ -608,7 +609,9 @@ def sequence_jobs():
                             import dense_repack
                             import dense_repair_year
                             import dense_reply_audit
+                            import dense_request_fit
                             import dense_request_order
+                            import dense_request_trial
                             import dense_resident_capture
                             import dense_resident_trial
                             import dense_reversal_scale
@@ -1151,8 +1154,26 @@ def sequence_jobs():
                                     yield from parent_actions[:3]
                                     yield budget_transfer[5]
                                     yield action_transfer[0]
+                                    place = list(dense_place_trial.jobs())
+                                    yield from place[:1]
+                                    yield from dense_request_fit.jobs()
+                                    yield from place[1:7]
+                                    req_checks = list(dense_request_trial.jobs(verdict.BOUND))
+                                    req_tools = list(dense_request_trial.jobs(verdict.TRANSFER))
+                                    yield req_checks[0]
+                                    yield req_tools[0]
                                     yield from parent_actions[3:8]
+                                    yield place[7]
+                                    yield place[8]
                                     yield parent_actions[8]
+                                    yield from req_checks[1:]
+                                    yield budget_transfer[7]
+                                    yield action_transfer[2]
+                                    yield req_tools[1]
+                                    for i in (12, 17, 22, 27):
+                                        yield action_runs[i]
+                                    yield from place[9:]
+                                    yield from req_tools[2:]
                                     yield from action_traces[3:]
                                     yield from action_fit[3:]
                                     yield from split_fit[2:]
@@ -1165,7 +1186,7 @@ def sequence_jobs():
                                     yield action_transfer[1]
                                     yield from transfer[:2]
                                     for i in range(0, len(action_runs), 5):
-                                        yield from action_runs[i + (3 if i < 10 else 2):i+5]
+                                        yield from action_runs[i+3:i+5]
                                     yield from copy_evals[6:]
                                     yield from transfer[8:12]
                                     yield dense_probe_expand.job()
@@ -1181,12 +1202,13 @@ def sequence_jobs():
                                     yield from dense_budget_broad.jobs()
                                     yield from dense_action_broad.jobs()
                                     yield from parent_actions[14:]
+                                    yield from dense_request_trial.jobs(dense_request_trial.PLAY)
                                     yield from dense_split_broad.jobs()
                                     yield from sorted_transfer[4:]
                                     for j, work in enumerate(budget_transfer):
-                                        if j not in (0, 5, 2):
+                                        if j not in (0, 5, 2, 7):
                                             yield work
-                                    yield from action_transfer[2:]
+                                    yield from action_transfer[3:]
                                     yield from parent_actions[9:14]
                                     yield from dense_split_trial.jobs(verdict.TRANSFER)
                                     yield from gate_decisions[10:]
