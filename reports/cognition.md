@@ -55267,12 +55267,24 @@ Joint at 2.63B is compared with Wide at 3.25B. Product is compared with Joint at
 | wide/joint | — | rule | — | 5 | — | — | 4 | 2 | 2 | 3 | — | — |
 | wide/joint | — | evidence | — | 15 | — | — | 16 | 15 | 1 | 0 | — | — |
 | wide/joint | — | games | — | 12 | — | — | 24 | 12 | 12 | 0 | — | — |
+| guided-23/joint | wide/joint | unaided | 52 | 5 | 1 | 48 | 81 | 5 | 76 | 0 | 1 | 45 |
+| guided-23/joint | wide/joint | draw 1 | 25 | 3 | 1 | 23 | 42 | 3 | 39 | 0 | 1 | 22 |
+| guided-23/joint | wide/joint | draw 2 | 27 | 2 | 0 | 25 | 39 | 2 | 37 | 0 | 0 | 23 |
+| guided-23/joint | wide/joint | balance | 16 | 0 | 0 | 16 | 16 | 0 | 16 | 0 | 0 | 16 |
+| guided-23/joint | wide/joint | order | 11 | 4 | 1 | 8 | 16 | 4 | 12 | 0 | 1 | 8 |
+| guided-23/joint | wide/joint | grid | 14 | 1 | 0 | 13 | 16 | 1 | 15 | 0 | 0 | 13 |
+| guided-23/joint | wide/joint | logic | 1 | 0 | 0 | 1 | 16 | 0 | 16 | 0 | 0 | 1 |
+| guided-23/joint | wide/joint | riddle | 5 | 0 | 0 | 5 | 13 | 0 | 13 | 0 | 0 | 5 |
+| guided-23/joint | wide/joint | rule | 5 | 0 | 0 | 5 | 4 | 0 | 4 | 0 | 0 | 2 |
+| guided-23/joint | wide/joint | evidence | 15 | 0 | 0 | 15 | 16 | 0 | 16 | 0 | 0 | 15 |
+| guided-23/joint | wide/joint | games | 12 | 0 | 0 | 12 | 24 | 0 | 24 | 0 | 0 | 12 |
 
 Order checks compare token sequences, normalized answers, full question records and games. A positive test requires stable files, zero losses against the parent in every skill, and more teacher successes on each unaided draw.
 
 | File | Token changes | Answer changes | Questions changed | Games changed | Stable | Positive |
 |---|---:|---:|---:|---:|---|---|
 | wide/joint | 0 | 0 | 0 | 0 | yes | — |
+| guided-23/joint | 0 | 0 | 0 | 0 | yes | no |
 
 Buffers combine reported model, adapter, KV and compute allocations. Seconds and tokens cover both draws and all game turns in each order.
 
@@ -55280,6 +55292,8 @@ Buffers combine reported model, adapter, KV and compute allocations. Seconds and
 |---|---|---:|---:|---:|---:|---:|
 | wide/joint | first | 3246041088 | 1524092160 | 3,585.99 | 260.86 | 188469 |
 | wide/joint | mixed | 3246041088 | 1524092160 | 3,585.99 | 274.80 | 188469 |
+| guided-23/joint | first | 2632359936 | 1259986304 | 3,334.12 | 243.90 | 187868 |
+| guided-23/joint | mixed | 2632359936 | 1259986304 | 3,334.12 | 249.81 | 187868 |
 
 Among teacher successes, count each pair once. Changed means at least one normalized answer or completion status differed between orders. Among the rest, Missing means at least one unfinished or empty answer. Outside means a completed answer differed from both reference answers. Repeated and Reversed use only the two reference answers. Forced overlaps these categories and counts pairs for which at least one answer required the controller to close the work field in either order. The stopping state is observed after generation. It cannot establish what would happen under a different controller. Logic and riddle are subsets of unaided.
 
@@ -55289,12 +55303,17 @@ Among teacher successes, count each pair once. Changed means at least one normal
 | wide/joint | logic | 16 | 1 | 1 | 0 | 14 | 0 | 0 | 16 |
 | wide/joint | riddle | 13 | 5 | 0 | 0 | 8 | 0 | 0 | 5 |
 | wide/joint | evidence | 16 | 15 | 1 | 0 | 0 | 0 | 0 | 15 |
+| guided-23/joint | unaided | 81 | 5 | 3 | 0 | 72 | 1 | 0 | 71 |
+| guided-23/joint | logic | 16 | 0 | 1 | 0 | 15 | 0 | 0 | 16 |
+| guided-23/joint | riddle | 13 | 0 | 0 | 0 | 13 | 0 | 0 | 13 |
+| guided-23/joint | evidence | 16 | 0 | 1 | 0 | 15 | 0 | 0 | 16 |
 
 As an exploratory check, enumerate the four people's truth counts on each individual question from a teacher-solved logic pair. The answer must make exactly one clue true. Highest counts wrong legal names that maximize the number true, including ties. Uniform is the expected count if an incorrect legal name were drawn uniformly from the three wrong names on each of those same questions. The other columns distinguish missing or unrecognized answers from changes between orders. This describes choices and cannot establish the rule used internally.
 
 | File | Questions | Correct | Wrong legal | Highest | Uniform | Unrecognized | Changed |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | wide/joint | 32 | 7 | 25 | 16 | 11.00 | 0 | 0 |
+| guided-23/joint | 32 | 3 | 29 | 24 | 13.00 | 0 | 0 |
 
 **Could a change in residual scale replace part of block 11?**
 
@@ -55844,6 +55863,57 @@ Interaction measures how much more the matching month increases the verdict scor
 | peak-23 | restore | substituted | 66 | 0 | 0 | 0 | 10 | 16 | 0 | 0 | 0.289 |
 
 Each deployment retains 2,632,359,936 parameters and 1,259,986,304 bytes. guided-23 failed. peak-23 failed.
+
+**Can a shared projection keep useful parts of both residual groups?** [Combine groups 4 and 11 into a single group](ACTIVATIONS.md#can-one-shared-basis-keep-useful-directions-from-two-residual-groups). The six reloaded deployments each use 2,975,287,040 parameters and 1,397,241,088 bytes including the adapter. All passed a CPU vocabulary check. Keep4 and Keep11 retain just the indicated group through the same quantization process.
+
+Independent tasks. Gained and Lost compare with the group 4 ordinary rank-eight repair. Teacher losses count missing 120B successes. Pass requires more than 103 successful searches and retaining every reading solved by the repair. Restore replays the unmodified group 4 cut. Memory is allocated buffers and time sums generation across both catalogs.
+
+| Basis | Search | Read | Gained | Lost | Read lost | Teacher search lost | Teacher read lost | MiB | Seconds | Pass |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| drift | 106 | 43 | 24 | 21 | 0 | 84 | 5 | 3248.43 | 18.83 | yes |
+| paired | 107 | 43 | 30 | 26 | 0 | 83 | 5 | 3248.43 | 20.09 | yes |
+| shuffle | 108 | 43 | 25 | 20 | 0 | 83 | 5 | 3248.43 | 20.49 | yes |
+| states | 95 | 41 | 22 | 30 | 2 | 97 | 7 | 3248.43 | 21.06 | no |
+| keep4 | 33 | 29 | 4 | 74 | 14 | 156 | 19 | 3248.43 | 14.45 | no |
+| keep11 | 75 | 37 | 8 | 36 | 6 | 116 | 11 | 3248.43 | 21.15 | no |
+| restore | 75 | 37 | 10 | 38 | 6 | 115 | 11 | 3248.43 | 21.35 | no |
+
+A and B give net changes against the ordinary repair in each catalog. Openings gained and lost compare the correct first requests. Shared counts cases where both files made exactly the required requests and attempted an answer. Old and New count correct answers among those cases. The last columns count 3.25B parent successes missed.
+
+| Basis | A | B | Open | Open gained | Open lost | Shared | Old | New | Parent search lost | Parent read lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| drift | 11 | -8 | 142 | 2 | 17 | 114 | 85 | 98 | 44 | 1 |
+| paired | 15 | -11 | 147 | 4 | 14 | 111 | 80 | 97 | 42 | 1 |
+| shuffle | 14 | -9 | 150 | 3 | 10 | 119 | 85 | 99 | 41 | 1 |
+| states | 4 | -12 | 148 | 6 | 15 | 105 | 75 | 84 | 49 | 3 |
+| keep4 | -27 | -43 | 82 | 2 | 77 | 58 | 46 | 30 | 108 | 15 |
+| keep11 | -6 | -22 | 144 | 6 | 19 | 103 | 72 | 68 | 67 | 6 |
+| restore | -5 | -23 | 146 | 6 | 17 | 102 | 69 | 67 | 67 | 6 |
+
+Final normalized changes on the 2,560 shared coordinates. Each ratio compares squared error in the change with squared change in the parent. Smaller is better. Match counts parent token agreements over 256 fixed histories.
+
+| Basis | Match | Prompt | Half | End | Tool | Worst |
+|---|---:|---:|---:|---:|---:|---:|
+| Remove 11 | 191 | 1.3063 | 0.5038 | 0.4936 | 0.6548 | 1.3063 |
+| Remove 4 | 206 | 1.2028 | 0.5711 | 0.6189 | 0.6215 | 1.2028 |
+| drift | 221 | 1.1241 | 0.4113 | 0.3765 | 0.4269 | 1.1241 |
+| paired | 218 | 1.1869 | 0.3808 | 0.3761 | 0.4616 | 1.1869 |
+| shuffle | 219 | 1.1645 | 0.3781 | 0.3736 | 0.4056 | 1.1645 |
+| states | 232 | 1.0916 | 0.3762 | 0.4074 | 0.4707 | 1.0916 |
+| keep4 | 190 | 1.3077 | 0.5147 | 0.4941 | 0.6509 | 1.3077 |
+| keep11 | 209 | 1.2094 | 0.5721 | 0.6207 | 0.6287 | 1.2094 |
+| restore | 206 | 1.2028 | 0.5711 | 0.6189 | 0.6215 | 1.2028 |
+
+Common decisions of the three fits using paired changes, including both weighting variants. Shared and Any count successes across the three. Gained requires all three to solve a case the ordinary repair missed. Lost requires all three to miss a case the repair solved.
+
+| Skill | Shared | Any | Gained | Lost |
+|---|---:|---:|---:|---:|
+| search | 91 | 122 | 19 | 15 |
+| reading | 43 | 43 | 1 | 0 |
+
+Weighting by drift passed the comparison with paired and shuffled fits. Both original action and residual replays passed.
+
+**Do the shared projections preserve fresh reasoning and play?** [Freeze the files that passed the search and reading comparison](ACTIVATIONS.md#does-the-shared-projection-transfer-to-new-reasoning-and-play). The registered group includes parent, repair, drift, paired, shuffle. The parent and repair serve as references. Both student request orders must succeed. The 120B teacher has its own stopping rule within the same 768-token ceiling.
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

@@ -1,12 +1,16 @@
 # Can the student conserve reasoning and tool use?
 
+**[Three 2.98B projections](#can-we-combine-two-residual-groups-before-shrinking-the-model) completed 106 to 108 of 192 searches and kept all 42 readings solved by our previous repair.** Each saved 15.2 MB more than that repair. The best search count came from shuffling the emphasis given to high-error examples. All three regressed on the second catalog and missed at least 83 of the 120B teacher's 188 search successes. The smaller files used 24 tokens per turn and the teacher had 768.
+
+**The 2.63B Guided student kept only [5 of the teacher’s 81 unaided successes](#how-much-did-the-263b-guided-file-retain-on-the-same-draws).** It lost every supplied-evidence pair and every game the teacher solved. This is a separate family of edits. We are testing the 2.98B projections on their own [new comparison](ACTIVATIONS.md#does-the-shared-projection-transfer-to-new-reasoning-and-play).
+
 **The 3.25B student kept 49 of the 120B teacher’s 81 unaided successes and 12 of its 24 game wins.** [Logic alone accounted for 15 of the 32 lost pairs](#where-does-the-wider-student-lose-the-teachers-reasoning). The student also solved three rule-induction pairs the teacher missed. The two models had the same token ceiling but different stopping rules. On an older student we [tested whether the scores track a changed clue](#which-candidates-gain-or-lose-a-true-statement).
 
 **[Changing one digit](#can-one-date-digit-change-whether-the-model-searches) revealed a repeatable effect in three models.** We [transferred that effect into two smaller files](#did-the-intervention-transfer-to-the-smaller-students) at no increase in weight size. When the observation covered the wrong month, correct web requests fell from 13 to one out of 24 in Guided and from ten to zero in Peak.
 
-**Repairs improved both smaller models, but the best still missed 87 of the teacher’s 188 successful searches.** In the [independent comparison](#which-repairs-helped-independent-searches), the strongest 2.98B file improved from 75 to 103 searches out of 192. Its intact 3.25B parent solved 136. The repair saved 111 MB against the parent and lost 40 of its successes. We have no evidence of full conservation.
+**Our earlier rank-eight repairs improved both smaller models, but the best still missed 87 of the teacher’s 188 successful searches.** In the [independent comparison](#which-repairs-helped-independent-searches), the strongest 2.98B file improved from 75 to 103 searches out of 192. Its intact 3.25B parent solved 136. The repair saved 111 MB against the parent and lost 40 of its successes. We have no evidence of full conservation.
 
-**The best local fit did not predict the best search results.** We are [testing a shared projection across all layers](#can-we-combine-two-residual-groups-before-shrinking-the-model). Paired training [won all eight comparisons of changes at isolated projections](#what-survived-in-the-stored-projections). Ordinary training completed more searches on both cuts. With the weights frozen, [two of four related checkpoints](#did-one-correction-work-across-four-more-checkpoints) repeated the direction of all eight local results. None preserved half the effect on every measure.
+**The best local fit did not predict the best search results.** We [tested a shared projection across all layers](#can-we-combine-two-residual-groups-before-shrinking-the-model). Paired training [won all eight comparisons of changes at isolated projections](#what-survived-in-the-stored-projections). Ordinary training completed more searches on both cuts. With the weights frozen, [two of four related checkpoints](#did-one-correction-work-across-four-more-checkpoints) repeated the direction of all eight local results. None preserved half the effect on every measure.
 
 We are [comparing seven fixed files on the same problems](#how-strong-was-the-teacher-on-the-two-new-draws). A separate [attempt to predict when evidence is sufficient from the value of a hidden bit](#can-predicting-the-hidden-value-tell-a-student-when-to-stop) failed on both students.
 
@@ -812,11 +816,44 @@ The middle columns show how much squared error the repair removed from the *diff
 
 ### Can we combine two residual groups before shrinking the model?
 
-**We are testing whether useful directions from two groups can share the space of one.** The [shared projection](ACTIVATIONS.md#can-one-shared-basis-keep-useful-directions-from-two-residual-groups) combines groups 4 and 11. It leaves the stored codes of the other ten groups intact. We fit one 512-to-256 projection across all layers. The model uses the same token table for input and output.
+**Combining the groups preserved more successful searches than dropping either group.** The [shared projection](ACTIVATIONS.md#can-one-shared-basis-keep-useful-directions-from-two-residual-groups) combines groups 4 and 11. It leaves the stored codes of the other ten groups intact. We fit one 512-to-256 projection across all layers. The model uses the same token table for input and output.
 
 We fitted four projections from 512 histories, with two additional controls that each keep one original group through the same writer. Repeating all six fits produced byte-identical matrices. The drift-weighted fit emphasizes cases in which previous cuts corrupted the other 2,560 coordinates. We compare it with ordinary states, paired changes and a shuffle of those weights.
 
-On the 256 check histories, we first measured how far the earlier direct cuts moved those 2,560 coordinates when the prompt changed. We divided the squared error in the change by the squared change in the parent. Removing group 11 gave 1.306 and removing group 4 gave 1.203. Both errors exceed the signal we wanted to keep. Halfway through reasoning the ratios were 0.504 and 0.571. This gives us a reference for the new files. Each candidate also faces independent searches and a reading control.
+On the 256 check histories, we first measured how far the earlier direct cuts moved those 2,560 coordinates when the prompt changed. We divided the squared error in the change by the squared change in the parent. Removing group 11 gave 1.306 and removing group 4 gave 1.203. Both errors exceed the signal we wanted to keep. Halfway through reasoning the ratios were 0.504 and 0.571. This gives us a reference for the new files. We also checked independent searches and reading.
+
+**The three fits using paired changes improved search totals over the earlier repair. Each hurt one catalog.** We compared independently reloaded models, including two controls in which the same writer retained just one original group. All six use 2,975,287,040 parameters and 1,397,241,088 bytes with the adapter. The previous ordinary repair used 2,982,891,264 parameters and 1,412,466,560 bytes. The new files saved 126,205,952 bytes relative to the intact 3.25B search model.
+
+We used the [same simulated catalogs](#which-repairs-helped-independent-searches) as before. A and B show the net change from the earlier 103-search repair on each catalog. Gained and Lost count exact changes in search successes. Reading is scored separately. All students had 24 tokens per turn. The 120B teacher completed 188 searches with a larger allowance of 768 tokens per turn.
+
+| Fit | Searches /192 | Gained | Lost | A | B | Read /48 | Teacher searches missed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Earlier repair | 103 | — | — | — | — | 42 | 87 |
+| Keep group 4 | 33 | 4 | 74 | −27 | −43 | 29 | 156 |
+| Keep group 11 | 75 | 8 | 36 | −6 | −22 | 37 | 116 |
+| States only | 95 | 22 | 30 | +4 | −12 | 41 | 97 |
+| Paired changes | 107 | 30 | 26 | +15 | −11 | 43 | 83 |
+| Emphasize large errors | 106 | 24 | 21 | +11 | −8 | 43 | 84 |
+| Shuffle that emphasis | 108 | 25 | 20 | +14 | −9 | 43 | 83 |
+
+**What improved?** All three paired fits kept the earlier repair's 42 reading successes and added the same one. Each still missed one reading that the intact parent solved. Each got fewer opening requests right. When both models gathered the correct evidence and attempted an answer, the paired fit gave 97 correct answers on 111 shared cases, up from 80 for the previous repair. For the weighted fit that comparison was 98 against 85 on 114 cases. For the shuffle it was 99 against 85 on 119 cases. These subsets depend on both models' decisions. They cannot isolate the effect of the weights on reading.
+
+The three paired fits solved 91 searches in common and 122 between them. Nineteen successes were new in all three. Fifteen previous successes disappeared in all three, and each fit lost additional cases. The file with the highest search count still missed 41 successes of the intact 3.25B parent. A lead of one or two searches on these familiar catalogs gives us little reason to prefer a specific weighting.
+
+**Which activation measurements predicted this result?** Emphasizing the most corrupted examples beat the unweighted and shuffled comparisons on both registered internal measures. This advantage did not carry over to search. The states-only fit matched the parent most often and had the smallest worst error of the four learned projections, yet completed the fewest searches of those four.
+
+| Fit | Parent token matches /256 | Prompt | Halfway | End | Tool |
+|---|---:|---:|---:|---:|---:|
+| States only | 232 | 1.092 | 0.376 | 0.407 | 0.471 |
+| Paired changes | 218 | 1.187 | 0.381 | 0.376 | 0.462 |
+| Emphasize large errors | 221 | 1.124 | 0.411 | 0.377 | 0.427 |
+| Shuffle that emphasis | 219 | 1.165 | 0.378 | 0.374 | 0.406 |
+
+The last four columns give the ratios of squared errors to squared parent changes at final normalization. Smaller is better. A ratio above one means the error is larger than the change. The [full tables](reports/cognition.md) include both direct cuts, both controls and the rollback.
+
+The models reported 3,248.43 MiB in buffers. Across the paired fits, generation on both catalogs took 18.83 to 20.49 seconds, compared with 23.67 seconds for the earlier repair. The amount of work varied by run. These single measurements cannot establish lower latency. Restoring the unmodified group 4 cut reproduced every recorded action and activation. The two controls reproduced the search totals of their corresponding direct cuts. Their individual decisions could still differ.
+
+**Can the improvement survive a reasoning test?** After freezing the three qualifying fits, the intact 3.25B search parent and the earlier repair, we [registered two fresh draws](ACTIVATIONS.md#does-the-shared-projection-transfer-to-new-reasoning-and-play). All 224 questions are distinct from the 1,952 earlier prompts checked. The 24 games use four unused control sets. We verified the files and both request orders against the registration. The 120B teacher and five smaller files have yet to be scored on these draws.
 
 ### How much did the final token table matter?
 
@@ -899,6 +936,20 @@ The unaided scores were 25 and 27 out of 48 across the two draws. The student ke
 **Logic accounts for nearly half of the gap.** All 32 logic answers were valid names. Only seven were correct. The puzzles required exactly one true statement. Among the 25 wrong choices, sixteen names made the most statements true, including ties. Uniform sampling over the three wrong options for each question would give eleven such choices in expectation. This observation alone cannot establish a strategy. On all sixteen pairs the controller closed the work field at least once. The teacher controlled its own stopping. Both had a 768-token ceiling.
 
 Wide Joint uses 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 MiB in reported buffers. Each order generated 188,469 tokens including game turns. Generation took 260.86 and 274.80 seconds. The [aggregate results](reports/cognition.md) separate paired outcomes, individual logic errors and changes between request orders.
+
+### How much did the 2.63B Guided file retain on the same draws?
+
+**Guided kept only 5 of 81 unaided teacher successes, with no additional successes.** It solved three pairs on the first draw and two on the second. Four were ordering questions and one was a grid. The wider Joint file had solved 52 pairs. Guided gained one and lost 48 relative to it. These same two files also differ in their edits. This comparison alone cannot tell us how much of the damage came from width.
+
+| Outcome | 120B | 3.25B Joint | 2.63B Guided Joint |
+|---|---:|---:|---:|
+| Unaided pairs /96 | 81 | 52 | 5 |
+| Supplied evidence pairs /16 | 16 | 15 | 0 |
+| Games /24 | 24 | 12 | 0 |
+
+**The losses persisted in both request orders.** Of the 76 teacher successes Guided missed, 72 included a completed answer outside both reference answers, three repeated the same reference answer and one had a missing or unfinished response. All 32 logic answers were valid names. Three were correct. In 24 of the 29 wrong answers, the chosen name maximized the number of true statements, including ties. Uniform sampling among the wrong names would give 13 such choices in expectation. The task required exactly one true statement. A preference for a name that makes many statements true could be tested by varying the requested count while holding the clues fixed.
+
+Guided uses 2,632,359,936 parameters and 1,259,986,304 bytes. It reported 3,334.12 MiB in buffers and generated 187,868 tokens in each order, taking 243.90 and 249.81 seconds. The [full tables](reports/cognition.md) also record the work limit. The controller closed the work field on at least one response in 71 of the 81 teacher-successful pairs. These outcomes cover the Joint file. The other preselected exports receive separate scores.
 
 ### Which candidates gain or lose a true statement?
 

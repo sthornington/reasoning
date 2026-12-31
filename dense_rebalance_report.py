@@ -2,6 +2,7 @@
 
 from statistics import fmean
 
+import dense_blend_draw_report as blend_draw
 import dense_branch_report as branch_parts
 import dense_citation_capture as citation
 import dense_clutter_report as clutter
@@ -267,4 +268,5 @@ def report():
         *effect_date.report(),
         *policy_date.report(),
         *blend.report(),
+        *blend_draw.report(),
     ]

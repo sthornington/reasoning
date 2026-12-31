@@ -457,6 +457,7 @@ def sequence_jobs():
                             import dense_battery_cue
                             import dense_battery_trial
                             import dense_bias
+                            import dense_blend_draw
                             import dense_blind
                             import dense_boundary_trial
                             import dense_branch_audit
@@ -1457,7 +1458,13 @@ def sequence_jobs():
                                     yield from dense_stream_readout.jobs()
                                     yield from dense_date_policy.jobs()
                                     yield from dense_stream_blend_trial.joblist()
-                                    yield from fresh_files[5:]
+                                    new_comparison = tuple(dense_blend_draw.jobs())
+                                    yield from new_comparison[:3]
+                                    yield from fresh_files[5:7]
+                                    yield from new_comparison[3:7]
+                                    yield from fresh_files[7:9]
+                                    yield from new_comparison[7:]
+                                    yield from fresh_files[9:]
                                     yield from dense_value_sites.jobs()
                                     yield from (v for v in stream if v.command[-1] == "reason")
                                     yield from (v for v in folds if v.command[-1] == "reason")

@@ -76,6 +76,12 @@ def passes(hits, control):
     return len(hits["search"]) > 103 and not control["reading"] - hits["reading"]
 
 
+def overlap(scores, reference):
+    results = [scores[a] for a in (b.PAIR, b.DRIFT, b.PERM)]
+    shared, union = set.intersection(*results), set.union(*results)
+    return len(shared), len(union), len(shared - reference), len(reference - union)
+
+
 def report():
     if not trial.LOAD.is_file():
         return []
@@ -88,10 +94,14 @@ def report():
     if not trial.marker(b.DRIFT, T).exists():
         return lines
     import dense_report
+    import dense_stream_stages as steps
 
     ref = dense_report.teacher()[1]
     old = trial.path.trials.stage(trial.CONTROL).checked(b.audit.r.STATE, T)
-    actions, table = [], []
+    actions, table, catalogs = [], [], []
+    parent = trial.s.stage().checked(p.BASE, T)
+    previous = steps.profile(trial.CONTROL, b.STATE)
+    outcomes = {}
     c.checked()
     gold = vectors(c.BINARY, p.FULL, c.trace.STRIDE, (4, 11))
     data = {}
@@ -116,6 +126,24 @@ def report():
             break
         hits = trial.stage().checked(a, T)
         doc = read(dest)["data"]
+        outcomes[a] = hits
+        panels = steps.panels(dense_report.diagnostic(doc, hits["search"]))
+        differences = []
+        for label in ("A", "B"):
+            delta = steps.compare(previous[label], panels[label])[0]
+            differences.append(delta[5] - delta[6])
+        totals = steps.compare(previous["Both"], panels["Both"])[0]
+        if sum(differences) != len(hits["search"]) - len(old["search"]):
+            raise ValueError("Catalog balance failed")
+        catalogs.append(
+            row(
+                a,
+                *differences,
+                *totals[1:4],
+                *totals[7:10],
+                *(len(parent[q] - hits[q]) for q in ("search", "reading")),
+            )
+        )
         time = sum(doc[x]["seconds"] for x in ("first", "second"))
         values = [len(hits[q]) for q in ("search", "reading")]
         actions.append(
@@ -149,6 +177,12 @@ def report():
             "|---|" + "---:|" * 9 + "---|",
             *actions,
             "",
+            "A and B give net changes against the ordinary repair in each catalog. Openings gained and lost compare the correct first requests. Shared counts cases where both files made exactly the required requests and attempted an answer. Old and New count correct answers among those cases. The last columns count 3.25B parent successes missed.",
+            "",
+            "| Basis | A | B | Open | Open gained | Open lost | Shared | Old | New | Parent search lost | Parent read lost |",
+            "|---|" + "---:|" * 10,
+            *catalogs,
+            "",
             "Final normalized changes on the 2,560 shared coordinates. Each ratio compares squared error in the change with squared change in the parent. Smaller is better. Match counts parent token agreements over 256 fixed histories.",
             "",
             "| Basis | Match | Prompt | Half | End | Tool | Worst |",
@@ -160,6 +194,15 @@ def report():
     if trial.RESTORE in data:
         lines.extend(
             [
+                "Common decisions of the three fits using paired changes, including both weighting variants. Shared and Any count successes across the three. Gained requires all three to solve a case the ordinary repair missed. Lost requires all three to miss a case the repair solved.",
+                "",
+                "| Skill | Shared | Any | Gained | Lost |",
+                "|---|---:|---:|---:|---:|",
+                *(
+                    row(q, *overlap({a: h[q] for a, h in outcomes.items()}, old[q]))
+                    for q in ("search", "reading")
+                ),
+                "",
                 "Weighting by drift "
                 + ("passed" if test_weighting(data) else "failed")
                 + " the comparison with paired and shuffled fits. Both original action and residual replays passed.",
