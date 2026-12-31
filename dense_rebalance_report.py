@@ -36,6 +36,7 @@ import dense_memory_layout as memory_layout
 import dense_memory_margin as memory_margin
 import dense_memory_pair as memory_pair
 import dense_native_source as native_source
+import dense_opening_play_report as opening_play
 import dense_operand_report as operands
 import dense_pair_report as pair_scan
 import dense_polar_report as polar
@@ -291,4 +292,5 @@ def report():
         *channels.report(),
         *memory_exchange.report(),
         *prefix_exchange.report(),
+        *opening_play.report(),
     ]

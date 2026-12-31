@@ -605,7 +605,9 @@ def sequence_jobs():
                             import dense_opening
                             import dense_opening_broad
                             import dense_opening_cross
+                            import dense_opening_games
                             import dense_opening_length
+                            import dense_opening_play
                             import dense_opening_rule
                             import dense_opening_scope
                             import dense_opening_small
@@ -1515,6 +1517,8 @@ def sequence_jobs():
                                     yield from prefix_tests[:2]
                                     yield from memory_tests[2:3]
                                     yield from prefix_tests[2:]
+                                    yield from dense_opening_games.jobs()
+                                    yield from dense_opening_play.jobs()
                                     yield from bridges[11:13]
                                     yield from sorted_trials[14:16]
                                     yield from channel_trials[4:12]

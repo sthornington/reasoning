@@ -56988,6 +56988,7 @@ Elapsed time includes both model loads, work generation, re-encoding, exchanges 
 | Panel | Common | Whole gains | One passed | Four passed | Seconds |
 |---|---:|---:|---:|---:|---:|
 | wide | 10 | 11 | no | no | 263.30 |
+| repeat | 10 | 10 | no | no | 264.16 |
 
 Other uses the next game with the same button names in panel order. Numbers refer to the allowed count of different token choices. First128 uses the whole available prefix up to 128 positions. Gain and loss compare with the unassisted smaller model. Recovered counts the whole-work gains kept by this intervention. Cases counts how many replies were directly steered. First and last are the minimum and maximum positions of the first changed choice, starting from zero. Output tokens include the choices supplied by the donor.
 
@@ -57004,6 +57005,17 @@ Other uses the next game with the same button names in panel order. Numbers refe
 | wide | other16 | 0 | 5 | 0 | 1 | 0 | 24 | 374 | 2 | 7 | 15801 |
 | wide | other128 | 0 | 4 | 0 | 1 | 0 | 24 | 490 | 2 | 7 | 16238 |
 | wide | reset | 1 | 10 | 0 | 0 | 0 | 0 | 0 | — | — | 17364 |
+| repeat | base | 1 | 16 | 0 | 0 | 0 | 0 | 0 | — | — | 16255 |
+| repeat | common | 2 | 20 | 1 | 0 | 1 | 24 | 38 | 2 | 7 | 16444 |
+| repeat | one | 2 | 18 | 1 | 0 | 1 | 24 | 24 | 2 | 7 | 16019 |
+| repeat | four | 1 | 19 | 0 | 0 | 0 | 24 | 96 | 2 | 7 | 15477 |
+| repeat | sixteen | 3 | 20 | 2 | 0 | 2 | 24 | 362 | 2 | 7 | 15361 |
+| repeat | first128 | 3 | 21 | 2 | 0 | 2 | 24 | 394 | 2 | 7 | 15201 |
+| repeat | other1 | 2 | 18 | 1 | 0 | 1 | 24 | 24 | 2 | 7 | 16019 |
+| repeat | other4 | 0 | 16 | 0 | 1 | 0 | 24 | 96 | 2 | 7 | 16428 |
+| repeat | other16 | 0 | 4 | 0 | 1 | 0 | 24 | 373 | 2 | 7 | 16588 |
+| repeat | other128 | 0 | 3 | 0 | 1 | 0 | 24 | 488 | 2 | 7 | 15763 |
+| repeat | reset | 1 | 16 | 0 | 0 | 0 | 0 | 0 | — | — | 16255 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

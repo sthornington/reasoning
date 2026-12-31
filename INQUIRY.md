@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[The same ten starting tokens on all 24 games](#can-the-smaller-writer-recover-with-a-few-early-choices) raised correct move orders from ten to 21 when we ignored spaces.** Only two answers met the actual game rules. Correcting four early choices separately for each game yielded three exact answers, far short of the twelve obtained with the wider model's complete work.
+**[A ten-token opening shared within each panel](#can-the-smaller-writer-recover-with-a-few-early-choices) raised correct move orders from ten to 21 on one panel and from 16 to 20 on another when we ignored spaces.** Only two of 24 answers met the exact game rules on each panel. The [next test](ACTIVATIONS.md#can-one-frozen-opening-help-a-model-play-on-its-own) freezes one opening in advance and requires independent play on new games.
 
 **[Giving the smaller model the wider model's work](#does-the-smaller-model-lose-the-game-while-working-or-while-answering) raised exact final answers from one to twelve in 24 games and [from one to ten on a second panel](#did-the-work-transfer-repeat-on-different-games).** Changing the attention memory or final answer reader alone left it at one on each panel. The work itself may contain the solution. The [sorted weights](#does-sorting-the-adapter-directions-preserve-searches) improved net search scores at both widths under one method but still lost earlier successes.
 
@@ -1503,7 +1503,18 @@ The wider model also used fewer work tokens on these games. The first panel took
 
 The first difference came at position two in fourteen games and position seven in ten, counting from zero. Both fall within the ten tokens shared by all 24 wider openings. That explains why a single change had the same effect with either donor. Using the entire shared opening fixed twelve move orders and broke one when we ignored spaces. Nineteen of its 21 correct orders still failed the exact test because of spaces. Restoring the original model restored its original replies.
 
-We identified the common opening using these same 24 games. A useful follow-up is to freeze it in advance, play new games from the start without a donor and measure exact answers separately from an explicit space-removal rule. Neither conditional scores nor a formatting repair alone establish that the weights retained the reasoning. See the [intervention protocol](ACTIVATIONS.md#can-a-few-early-decisions-replace-the-wider-models-complete-work) and [aggregate controls](reports/cognition.md).
+On a different 24 games we repeated the same rule. Both panels had ten shared opening tokens, identified separately within each panel. The first disagreement was again at position two or seven. Four corrections recovered none of the ten additional exact answers obtained from the wider work on this panel. Neither short correction passed the [registered test](ACTIVATIONS.md#can-a-few-early-decisions-replace-the-wider-models-complete-work) on either panel.
+
+| Work supplied on second panel | Exact /24 | Exact gained / lost | Correct ignoring spaces /24 | Other game exact / ignoring spaces |
+|---|---:|---:|---:|---:|
+| None | 1 | 0 / 0 | 16 | — |
+| Shared opening | 2 | 1 / 0 | 20 | — |
+| First disagreement | 2 | 1 / 0 | 18 | 2 / 18 |
+| First four | 1 | 0 / 0 | 19 | 0 / 16 |
+| Up to sixteen | 3 | 2 / 0 | 20 | 0 / 4 |
+| All within 128 positions | 3 | 2 / 0 | 21 | 0 / 3 |
+
+The shared opening fixed four move orders and broke none on the second panel when we ignored spaces. Across the two panels, 40 of 48 replies with that opening reached the work limit. The other eight all gave correct orders with extra spaces. Changing the deadline alone cannot explain the observed misses. These are still conditional replies. The [autonomous test](ACTIVATIONS.md#can-one-frozen-opening-help-a-model-play-on-its-own) uses only the first panel to fit the policy. See the [aggregate controls](reports/cognition.md).
 
 ### Does sorting the adapter directions preserve searches?
 
