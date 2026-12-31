@@ -8,6 +8,7 @@ import dense_place_report as place
 import dense_request_report as request
 import dense_split_broad as second
 import dense_split_trial as split
+import dense_turn_trial as turns
 from followups import row
 
 ref, t, f = contrast.ref, tr.t, tr.f
@@ -434,4 +435,6 @@ def report():
         *place.report(),
         *request.report(),
         *unrelated(request.trial.stages()[1], correction=True),
+        *request.report(turns.trial()),
+        *unrelated(turns.trial().stages()[1], correction=True),
     ]

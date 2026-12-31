@@ -8,7 +8,7 @@ from followups import row
 f, t, ref = trial.f, trial.t, contrast.ref
 
 
-def fits():
+def fits(f=f, *, transitions=False):
     rows = []
     for k in f.FILES:
         if not f.marker(k).is_file():
@@ -38,7 +38,9 @@ def fits():
     if not rows:
         return []
     return [
-        "**Can we recover missing lookups?** [Train two spare directions](ACTIVATIONS.md#what-happens-if-we-protect-the-wrong-actions) on the tool actions the compact student missed and the uncut student got right. Request uses the required verbs, Fact always teaches FACT and Permute shuffles the verbs. Revert reopens Joint. These are training measurements. F and W count FACT and WEB first tokens, out of 72 and 12. Selected shows training counts. Estimate compares reconstructed scores to the unedited strongest rival and the other tool.",
+        "**Does the next action change after a lookup?** [Train on returned evidence](ACTIVATIONS.md#can-a-returned-result-change-the-next-tool-choice) using the same two slots. Switch learns all required calls, Initial gives zero change targets after requests, Swap exchanges the labels for a lone returned card and a lone returned measurement. Rollback restores Joint. The 36 FACT and 36 WEB training positions include both original and returned histories. Selected counts eligible positions. Estimates use the original competitor scores."
+        if transitions
+        else "**Can we recover missing lookups?** [Train two spare directions](ACTIVATIONS.md#what-happens-if-we-protect-the-wrong-actions) on the tool actions the compact student missed and the uncut student got right. Request uses the required verbs, Fact always teaches FACT and Permute shuffles the verbs. Revert reopens Joint. These are training measurements. F and W count FACT and WEB first tokens, out of 72 and 12. Selected shows training counts. Estimate compares reconstructed scores to the unedited strongest rival and the other tool.",
         "",
         "Fit is the root mean square error on selected calls. Guard, Answer, Rounding and Teaching are maximum absolute changes. They measure the new write on protected prompts, drift of the fifteen answer readouts, rounding of the new tool directions and tool changes on the original 3,200 teaching positions. All use the original final normalization scale.",
         "",
@@ -66,6 +68,35 @@ def calls(catalog):
     return facts, web, extra
 
 
+def sequence(catalog):
+    data = catalog["runs"][t.e.STATIC][t.FIRST]["data"]
+    outcomes = [0] * 4
+    total = 0
+    for name, questions in (("first", t.e.g.t.task.panel()), ("second", t.e.g.panel())):
+        for q, response in zip(questions, data[name]["rows"], strict=True):
+            if q["uid"] != response["uid"]:
+                raise ValueError("Unmatched search")
+            if q["need"] != "both":
+                continue
+            total += 1
+            first, *later = response["actions"]
+            if tuple(first[:2]) != ("facts", q["name"]):
+                continue
+            kind, key = later[0][:2] if later else ("", "")
+            if (kind, key) == ("web", q["month"]):
+                i = 0
+            elif kind == "facts":
+                i = 1
+            elif kind == "web":
+                i = 2
+            else:
+                i = 3
+            outcomes[i] += 1
+    if total != 96:
+        raise ValueError("Different two-tool panel")
+    return sum(outcomes), *outcomes
+
+
 def scores(panel, res):
     matched = contrast.scores(panel, res)
     if panel == t.BOUND:
@@ -76,13 +107,14 @@ def scores(panel, res):
     return matched
 
 
-def runs(panel):
+def runs(panel, trial=trial):
+    f = trial.f
     arms = {
         k: [a for a in f.ARMS if trial.marker(k, a, panel).is_file()] for k in f.FILES
     }
     if not any(arms.values()):
         return []
-    rows, effects, mistakes, costs = [], [], [], []
+    rows, effects, pairs, mistakes, costs = [], [], [], [], []
     teachers = contrast.teachers(panel)
     for k, tests in arms.items():
         if not tests:
@@ -95,6 +127,7 @@ def runs(panel):
                 old = current
             if panel == t.TRANSFER:
                 effects.append(row(k, arm, *calls(data["catalog"])))
+                pairs.append(row(k, arm, *sequence(data["catalog"])))
             costs.extend(ref.expense(k, arm, cfg, data, panel))
             for task, (items, groups) in current.items():
                 before, complete = old[task]
@@ -146,6 +179,12 @@ def runs(panel):
                 "|---|---|---:|---:|---:|",
                 *effects,
                 "",
+                "On the 96 two-call searches, count correct first card requests. Classify the next move on those same starts. Both requires the correct month in the web request. Repeat means another card request. Other includes invalid actions and early answers.",
+                "",
+                "| File | Rule | Card /96 | Both | Repeat | Wrong month | Other |",
+                "|---|---|---:|---:|---:|---:|---:|",
+                *pairs,
+                "",
             ]
         )
     return [
@@ -160,5 +199,9 @@ def runs(panel):
     ]
 
 
-def report():
-    return [*fits(), *runs(t.BOUND), *runs(t.TRANSFER)]
+def report(trial=trial):
+    return [
+        *fits(trial.f, transitions=trial.f is not f),
+        *runs(t.BOUND, trial),
+        *runs(t.TRANSFER, trial),
+    ]

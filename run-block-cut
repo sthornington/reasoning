@@ -52,6 +52,9 @@ elif [[ "${1:-}" == "--paired-verdict" ]]; then
 elif [[ "${1:-}" == "--split-action" ]]; then
     script=dense_action_split.py
     shift
+elif [[ "${1:-}" == "--turn-fit" ]]; then
+    script=dense_turn_fit.py
+    shift
 elif [[ "${1:-}" == "--request-fit" ]]; then
     script=dense_request_fit.py
     shift

@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**The next edit recovered part of the search loss.** [Teaching what to do after a result arrives](#did-teaching-what-to-do-after-the-first-lookup-help) brought Peak from five completed searches to 11. The same model before either lookup correction completed 13. [Wide completed 132](#did-the-same-training-help-the-wider-model-search) with the same answer training. The deliberating teacher completed 188.
+
 **Teaching the first call helped the first call and hurt finished searches.** On Peak the number of correct first card requests rose from 3 to 104 of 144. But [the model often requested the card again](#where-did-the-second-lookup-go-wrong), and completed searches fell from 13 to five of 192. We rejected this edit as a deployment improvement.
 
 **On 144 fresh comparisons, the two smaller files gained 26 and 31 correct cited decisions.** [Changing the digits independently](#what-if-the-whole-and-fractional-digits-disagree) ruled out a simple shortcut. The better layout scored 134, three short of the equally trained wider student. Each small file still lost some answers that it previously got right. In separate tests, teaching Peak complete answers also hurt search and selecting the right month.
@@ -11980,6 +11982,21 @@ Conflict, Aligned and Tenths count complete cited decisions. All six requires a 
 
 All three unedited models already got most conflicting verdicts right. The check rules out relying exclusively on digit sums. It does not identify the algorithm used. Each row represents six related exhibits in the same response format. The [automatic tables](reports/cognition.md) include individual gains, losses and execution costs as the shuffled controls, restores and independent teacher checks finish.
 
+**The correct verdict labels mattered.** With the same citation training and shuffled verdict labels, Peak solved 68 of 144 and completed one of 24 sweeps. With the correct labels it solved 128 and completed nine. On the 48 conflicts the corresponding scores were 21 and 48. Wide went from 89 with shuffled labels to 137 with correct labels. Requiring all 24 variations of an exhibit leaves two complete exhibits of six on trained Wide and none on either trained compact file.
+
+### Did the same training help the wider model search?
+
+**The wider student improved on all four totals.** Teaching the same responses to Peak improved changed measurements but cost it four searches and 43 month selections. Each model made its own calls using the same two offline catalogs. Each submitted a verdict and citation. The 120B teacher had up to 768 tokens per action, and both students had 24.
+
+| Task | Wide before | Wide trained | Peak before | Peak trained | Peak gained vs trained Wide | Peak lost vs trained Wide | Teacher |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Search /192 | 127 | 132 | 17 | 13 | 5 | 124 | 188 |
+| Reading /48 | 40 | 41 | 15 | 15 | 0 | 26 | 48 |
+| Changed measurements /240 | 195 | 214 | 116 | 134 | 12 | 92 | 240 |
+| Select month /384 | 353 | 365 | 175 | 132 | 2 | 235 | 384 |
+
+The change was not uniformly beneficial even on Wide. It gained 13 searches and lost eight, gained two readings and lost one, gained 22 changed measurements and lost three, and gained 19 month selections and lost seven. It made the same number of correct first calls for each tool before and after training. On the 96 problems requiring two lookups, it made both in the right order with the right arguments on 94 before and after. The sharp difference in search ability was already present before the latest teaching.
+
 ### Where did the second lookup go wrong?
 
 **The first call can improve while an entire search fails.** We tested the trained 2.63B Peak student on two offline catalogs. Its original weight edit protected 96 histories. Of the 84 requiring a tool, the original compact model chose the correct verb on three. The uncut student got 80. We [retrained two unused adapter directions](ACTIVATIONS.md#what-happens-if-we-protect-the-wrong-actions) on the 77 missed calls where the uncut model was correct. The file stayed at 1,259,986,304 bytes.
@@ -11994,6 +12011,20 @@ All three unedited models already got most conflicting verdicts right. The check
 The correction preserved all 80 Joint replies on the comparison check. On search it solved five new items and lost all 13 Joint successes. It missed 183 of the teacher's 188 successful searches. Unnecessary initial tool calls on the 48 readings rose from 22 to 30. The 48 questions that required a web request first saw correct starts fall from 22 to zero.
 
 Among the 96 searches that require both tools, correct initial card requests rose from two to 69. After those 69 requests the model made another card request 59 times, made an invalid move four times and requested the wrong month twice. Only four selected the correct next web request. The uncut student before the new teaching began 94 of these searches with the correct card and selected the right second request all 94 times. The next change needs to teach how a returned result changes the required action.
+
+### Did teaching what to do after the first lookup help?
+
+**Partly.** The first tool correction frequently asked for a second card. We [included returned results](ACTIVATIONS.md#can-a-returned-result-change-the-next-tool-choice) from twelve training exhibits and balanced the two verbs. We verified that all 3,200 earlier teaching positions had identical stored activations on each of the three files before changing the tool directions. We kept the same file size. Peak's new edit, Switch, reproduced all 240 of its Joint replies on supplied comparisons in both orders, including the errors.
+
+| Peak version | Right first card /96 | Right card then right web request /96 | Repeated card after correct first call | Complete searches /192 | Reading /48 |
+|---|---:|---:|---:|---:|---:|
+| Joint | 2 | 2 | 0 | 13 | 15 |
+| First correction | 69 | 4 | 59 | 5 | 9 |
+| Switch | 30 | 8 | 15 | 11 | 18 |
+
+The first three columns cover the same 96 two-call problems. The search total also includes 96 single-call problems. Of the 30 correct starts with Switch, 15 requested another card, seven queried the wrong month and eight made the right web request. On all eight the model then submitted an answer. On the 48 problems that needed a web request first, Switch made 11 correct starts, compared with zero under the first correction and 22 with Joint.
+
+Switch gained ten searches and lost four against the first correction. Against Joint it gained four and lost six. It missed 177 of the 120B teacher's 188 successes. On month selection it scored 125 of 384 against Joint's 132. It also lost one of Joint's 134 changed measurements. The first correction and Switch differ in training examples and in the balance of actions. The Initial and Swap controls isolate the role of the labels following a successful request. We still need those controls and the second layout to interpret the partial recovery.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

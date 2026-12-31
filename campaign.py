@@ -680,6 +680,9 @@ def sequence_jobs():
                             import dense_trial
                             import dense_turn
                             import dense_turn_broad
+                            import dense_turn_capture
+                            import dense_turn_fit
+                            import dense_turn_trial
                             import dense_value_probe
                             import dense_value_score
                             import dense_verdict
@@ -1166,14 +1169,26 @@ def sequence_jobs():
                                     yield place[7]
                                     yield place[8]
                                     yield parent_actions[8]
+                                    yield from dense_turn_capture.jobs()
+                                    yield from dense_turn_fit.jobs()
+                                    turn_checks = list(dense_turn_trial.jobs(verdict.BOUND))
+                                    moves = list(dense_turn_trial.jobs(verdict.TRANSFER))
+                                    yield turn_checks[0]
+                                    yield moves[0]
+                                    yield from turn_checks[1:]
                                     yield from req_checks[1:]
                                     yield budget_transfer[7]
                                     yield action_transfer[2]
                                     yield req_tools[1]
+                                    yield moves[1]
+                                    yield moves[2]
+                                    yield moves[4]
                                     for i in (12, 17, 22, 27):
                                         yield action_runs[i]
                                     yield from place[9:]
                                     yield from req_tools[2:]
+                                    for i in (3, 5, 6, 7):
+                                        yield moves[i]
                                     yield from action_traces[3:]
                                     yield from action_fit[3:]
                                     yield from split_fit[2:]
@@ -1203,6 +1218,7 @@ def sequence_jobs():
                                     yield from dense_action_broad.jobs()
                                     yield from parent_actions[14:]
                                     yield from dense_request_trial.jobs(dense_request_trial.PLAY)
+                                    yield from dense_turn_trial.jobs(dense_turn_trial.PLAY)
                                     yield from dense_split_broad.jobs()
                                     yield from sorted_transfer[4:]
                                     for j, work in enumerate(budget_transfer):
