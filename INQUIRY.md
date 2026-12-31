@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[Changing the prompt ending did not reverse the layer 2 result](#does-the-layer-2-effect-follow-the-task-or-the-prompt-ending) on any of 128 prompts at either width.** By the final layer, only 84 of 128 at 2.98B and 89 at 3.25B stayed closer to the intended response under both endings. Neither file passed every control.
+
+**[The 3.25B student produced the right order in all 48 new games](#how-much-of-the-game-loss-was-formatting).** Nineteen replies contained extra spaces and lost under the exact rules. The 2.98B file made eleven errors even after removing spaces. Six of those errors occurred with the same observations in the same order as the 3.25B model.
+
 **[The opening failed on new interactive games](#does-a-fixed-opening-help-in-independent-play).** The 120B teacher won all 24 pairs. The 2.98B student won zero exact pairs under all three conditions. Even when we ignored spaces, importing a fixed opening from the wider student fixed eight move orders and broke twelve.
 
 **[Layer 2 alone passed the activation checks in all three fits](#which-layer-can-handle-reasoning-and-tools-with-the-same-four-rows).** Across the full set of fifteen layers the same procedure favored one task at the expense of the other. We exported a single-layer edit and two controls at both 3.25B and 2.98B. The files have the same size as their respective Joint baselines. The activation results do not establish a gain in completed decisions.
@@ -1537,6 +1541,39 @@ We drew four unfamiliar sets of buttons and tested each of the six possible wiri
 The four exact wins with the wider opening came on different pairs. Even after removing spaces it missed fifteen orders. The apparent one-pair gain on that diagnostic hid six gains and five losses. The wider opening changed 79 token choices across 48 games. The original paths returned exactly after we removed it.
 
 The student has 2,975,602,432 parameters including its adapter and occupies 1,397,871,872 bytes before the optional opening. Its named GPU buffers totaled 3,464.65 MiB. Both players had 768 tokens per request. Request times exclude loading and use different inference engines. These results reject this fixed opening as a repair. They also show why a formatting fix alone would fall short. See the [frozen procedure](ACTIVATIONS.md#can-one-frozen-opening-help-a-model-play-on-its-own) and [aggregate measurements](reports/cognition.md).
+
+### How much of the game loss was formatting?
+
+**Every 3.25B error on this panel was a spacing error.** With no opening imposed, the larger student got both move orders right in all 24 pairs when we ignored spaces. It met the exact rule on ten pairs. The 120B teacher met the exact rule on every pair. Only the strict scores count toward conservation.
+
+| Unmodified player | Exact games /48 | Spacing errors | Wrong orders | Exact pairs /24 | Pairs ignoring spaces /24 |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 48 | 0 | 0 | 24 | 24 |
+| 3.25B Joint | 29 | 19 | 0 | 10 | 24 |
+| 2.98B Joint | 0 | 37 | 11 | 0 | 13 |
+
+The students chose identical tests in the same order in 20 games. The smaller file made six of its eleven ordering errors on those games. In each of eleven pairs it got one order right and one wrong after removal of spaces. The other thirteen pairs were correct under that diagnostic. Different choices of evidence cannot account for all the losses.
+
+The 3.25B model already chose every token of the fixed opening independently on these games. Substituting the smaller model's opening instead changed 86 choices. The larger student still got all 48 orders right when we removed spaces. It gained six exact wins and lost ten. Its exact pairs fell from ten to seven. The opening can change compliance with the reply format while leaving the order intact.
+
+The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 MiB of named buffers. Unmodified play took 97,943 tokens and 129.89 seconds of request time. The 2.98B deployment saved 126,220,288 bytes, about 8.3%, and 5.68 seconds on this run. All three players operated independently. This is one family of three-button games. [Full results](reports/cognition.md) include the reset checks.
+
+### Does the layer 2 effect follow the task or the prompt ending?
+
+**The last three control tokens alone cannot explain the separation on this archive.** For each prompt we allowed the model to begin working or made it answer immediately. We compared the same fitted rows to two responses. For reasoning we wanted the original Joint response. For tools we wanted the response produced by changing four rows to their search equivalents after the shared starting token. All other layers kept the Joint weights.
+
+| Student | Prompt family | Closer to target under both endings at layer 2 /64 | At final state /64 | At output scores /64 |
+|---|---|---:|---:|---:|
+| 3.25B | Reasoning | 64 | 44 | 34 |
+| 3.25B | Tools | 64 | 45 | 30 |
+| 2.98B | Reasoning | 64 | 40 | 27 |
+| 2.98B | Tools | 64 | 44 | 27 |
+
+At layer 2 we measured every position after the shared start. We also got the same 64 of 64 in each row when measuring only the last position. The counts tell us which response the edit approached. They do not measure correct answers or completed searches.
+
+Each width beat both controls on three of four combinations of prompt family and ending when we required lower error both locally and at the final state. For immediate reasoning answers at 3.25B, final relative squared error was 0.737 versus 0.734 for the central fit. For open tool prompts at 2.98B it was 0.819 versus 0.776 for shuffled labels. The edit therefore missed the [predeclared criterion](ACTIVATIONS.md#does-layer-2-distinguish-the-task-or-its-ending).
+
+We reused the archive that helped select this layer. Differences in instructions, vocabulary or question structure could still explain the separation. At each width, all 384 histories passed exact checks on exchanging the full layer output and restoring the original weights. [Full measurements](reports/cognition.md) include partial and complete work histories.
 
 ### Which layer can handle reasoning and tools with the same four rows?
 

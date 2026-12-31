@@ -684,6 +684,7 @@ def sequence_jobs():
                             import dense_rollback
                             import dense_rotation_cases
                             import dense_rotation_trial
+                            import dense_route_boundary
                             import dense_route_fit
                             import dense_route_native
                             import dense_route_trial
@@ -1529,7 +1530,10 @@ def sequence_jobs():
                                     yield dense_input_family.job()
                                     yield dense_input_site.job()
                                     single = tuple(dense_input_trial.jobs())
+                                    boundaries = tuple(dense_route_boundary.jobs())
+                                    yield from boundaries[:4]
                                     yield from single[:2]
+                                    yield from boundaries[4:]
                                     yield from bridges[11:13]
                                     yield from single[2:8]
                                     yield from sorted_trials[14:16]

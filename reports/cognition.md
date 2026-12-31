@@ -57030,6 +57030,10 @@ Exact requires three button letters together. Pairs require both exact replies. 
 | 2.98B | fixed | 48 | 4 | 0 | 33 | 14 | 85067 | 124.70 | 79 |
 | 2.98B | modal | 48 | 2 | 0 | 35 | 13 | 82652 | 123.84 | 64 |
 | 2.98B | reset | 48 | 0 | 0 | 37 | 13 | 82918 | 124.25 | 0 |
+| 3.25B | free | 48 | 29 | 10 | 48 | 24 | 97943 | 129.89 | 0 |
+| 3.25B | fixed | 48 | 29 | 10 | 48 | 24 | 97943 | 129.67 | 0 |
+| 3.25B | modal | 48 | 25 | 7 | 48 | 24 | 95024 | 129.82 | 86 |
+| 3.25B | reset | 48 | 29 | 10 | 48 | 24 | 97943 | 129.92 | 0 |
 
 Kept and missed use the teacher's exact wins. Gains and losses use the same model's free play. The teacher row supplies the reference for both units.
 
@@ -57040,12 +57044,17 @@ Kept and missed use the teacher's exact wins. Gains and losses use the same mode
 | 2.98B | fixed | 4 | 44 | 4 | 0 | 0 | 24 | 0 | 0 |
 | 2.98B | modal | 2 | 46 | 2 | 0 | 0 | 24 | 0 | 0 |
 | 2.98B | reset | 0 | 48 | 0 | 0 | 0 | 24 | 0 | 0 |
+| 3.25B | free | 29 | 19 | 0 | 0 | 10 | 14 | 0 | 0 |
+| 3.25B | fixed | 29 | 19 | 0 | 0 | 10 | 14 | 0 | 0 |
+| 3.25B | modal | 25 | 23 | 6 | 10 | 7 | 17 | 3 | 6 |
+| 3.25B | reset | 29 | 19 | 0 | 0 | 10 | 14 | 0 | 0 |
 
 Model bytes and parameters include the adapter. Each fixed or modal run uses one additional ten-entry policy of signed 32-bit token identifiers. Free and reset require none. Memory columns are named CUDA allocations in MiB. Elapsed time covers model load, four runs and rollback. To pass, fixed must retain every previous individual and paired win, add a teacher pair and exceed both controls in exact pairs.
 
 | Model | Parameters | Bytes | Policy bytes | Weights | Adapter | KV | Compute | Seconds | Pass |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2.98B | 2975602432 | 1397871872 | 40 | 1323.64 | 1.98 | 1872.0 | 267.03 | 498.04 | no |
+| 3.25B | 3246041088 | 1524092160 | 40 | 1443.94 | 2.02 | 1872.0 | 268.03 | 520.50 | no |
 
 **Can the full adapter inputs separate reasoning and tool use?** [Input fit](ACTIVATIONS.md#can-the-inputs-to-four-adapter-directions-separate-work-from-tool-use) and [calibration](ACTIVATIONS.md#can-separate-calibration-prevent-a-one-sided-fit). The 512 development histories contain three work stages for 128 prompts and 128 tool histories. Full fits all of them. Fourth and Families fit 384 and use 128 to calibrate the strength of the change. Fourth takes every fourth prompt. Families holds out complete families and topics. All checks reuse the same separate 192 work and 64 tool histories at the wider width.
 
@@ -57165,6 +57174,91 @@ Strength is in thirty-seconds of the fitted change from a search anchor that pre
 | drift | shuffle | 2975602432 | 1397871872 | 33792 |
 | drift | center | 2975602432 | 1397871872 | 33792 |
 | drift | restore | 2975602432 | 1397871872 | 0 |
+
+**Does changing the work boundary reverse the layer 2 result?** [Paired intervention](ACTIVATIONS.md#does-layer-2-distinguish-the-task-or-its-ending). Parent uses 3.25B and Drift 2.98B. Both start from Joint. Only the layer 2 input rows differ in the donor, which uses the corresponding search rows. Restoring all layer outputs at that site reproduced the donor's final state and every logit. Restoring Joint after the weight edits reproduced the original. Seconds include duplicates but exclude the separate pilot. Start is squared displacement of the fitted start relative to the donor change. Passed counts task and ending combinations beating both controls on all later positions and on the final normalized state.
+
+| Panel | Width | Histories | Repeated | Seconds | Start | Passed | Tested |
+|---|---|---:|---:|---:|---:|---:|---:|
+| archive | drift | 384 | 8 | 134.13 | 5.9602e-05 | 3 | 4 |
+| archive | parent | 384 | 8 | 141.34 | 3.2283e-06 | 3 | 4 |
+
+The two prompts in a pair differ by three closing tokens. Count which state was closer to the fit with work open, then with work closed. J means the unmodified Joint. S means inserting the donor after the start. J to S follows the ending. J to J or S to S stays on one side. Ties include equality in either prompt.
+
+| Width | Task | Measurement | J to J | J to S | S to J | S to S | Ties |
+|---|---|---|---:|---:|---:|---:|---:|
+| drift | work | Last | 64 | 0 | 0 | 0 | 0 |
+| drift | work | Sample | 64 | 0 | 0 | 0 | 0 |
+| drift | work | All later | 64 | 0 | 0 | 0 | 0 |
+| drift | work | Final state | 40 | 13 | 6 | 5 | 0 |
+| drift | work | Logits | 27 | 13 | 16 | 8 | 0 |
+| drift | tool | Last | 0 | 0 | 0 | 64 | 0 |
+| drift | tool | Sample | 0 | 0 | 0 | 64 | 0 |
+| drift | tool | All later | 0 | 0 | 0 | 64 | 0 |
+| drift | tool | Final state | 2 | 12 | 6 | 44 | 0 |
+| drift | tool | Logits | 12 | 15 | 10 | 27 | 0 |
+| parent | work | Last | 64 | 0 | 0 | 0 | 0 |
+| parent | work | Sample | 64 | 0 | 0 | 0 | 0 |
+| parent | work | All later | 64 | 0 | 0 | 0 | 0 |
+| parent | work | Final state | 44 | 19 | 1 | 0 | 0 |
+| parent | work | Logits | 34 | 16 | 9 | 5 | 0 |
+| parent | tool | Last | 0 | 0 | 0 | 64 | 0 |
+| parent | tool | Sample | 0 | 0 | 0 | 64 | 0 |
+| parent | tool | All later | 0 | 0 | 0 | 64 | 0 |
+| parent | tool | Final state | 3 | 5 | 11 | 45 | 0 |
+| parent | tool | Logits | 6 | 6 | 22 | 30 | 0 |
+
+Work, logic, partial and complete target Joint. Tool and cards target the search rows after the shared start. Use squared distances divided by the distance between the two states, summing before division. Sample uses half the last position and one eighth for each of four earlier non-start positions. All later weights every non-start position equally within a history. Final state and logits measure downstream error. Last replaces the final position only. Changed counts unrestricted first choices different from Joint.
+
+| Panel | Width | Task | Ending | Edit | N | Last | Sample | All later | Final state | Logits | Changed | Pass |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| archive | drift | work | open | input | 64 | 0.00303536 | 0.012731 | 0.0308338 | 0.83323 | 0.916796 | 0 | yes |
+| archive | drift | work | open | shuffle | 64 | 0.0713856 | 0.129367 | 0.232009 | 0.898382 | 0.973807 | 0 | — |
+| archive | drift | work | open | center | 64 | 0.253417 | 0.242801 | 0.229368 | 0.915672 | 1.03206 | 0 | — |
+| archive | drift | work | open | last | 64 | 1 | 0.598752 | 0.0092223 | 0.671537 | 0.725819 | 0 | — |
+| archive | drift | partial | open | input | 64 | 0.00700446 | 0.0156115 | 0.0302213 | 0.78304 | 0.81264 | 1 | yes |
+| archive | drift | partial | open | shuffle | 64 | 0.214278 | 0.205938 | 0.230079 | 0.852995 | 0.760105 | 2 | — |
+| archive | drift | partial | open | center | 64 | 0.229157 | 0.229141 | 0.229318 | 0.830202 | 0.775727 | 0 | — |
+| archive | drift | partial | open | last | 64 | 1 | 0.523995 | 0.00519056 | 0.380157 | 0.411856 | 0 | — |
+| archive | drift | complete | open | input | 64 | 0.00756113 | 0.0146987 | 0.0293525 | 0.741799 | 0.684564 | 0 | yes |
+| archive | drift | complete | open | shuffle | 64 | 0.287477 | 0.236625 | 0.229595 | 0.815754 | 0.737694 | 0 | — |
+| archive | drift | complete | open | center | 64 | 0.218969 | 0.223428 | 0.229165 | 0.80444 | 0.718198 | 0 | — |
+| archive | drift | complete | open | last | 64 | 1 | 0.432508 | 0.00343643 | 0.434353 | 0.444723 | 0 | — |
+| archive | drift | tool | direct | input | 64 | 0.0296562 | 0.0533052 | 0.0576578 | 0.808743 | 0.79452 | 1 | yes |
+| archive | drift | tool | direct | shuffle | 64 | 0.213877 | 0.454751 | 0.632312 | 0.993931 | 0.930505 | 1 | — |
+| archive | drift | tool | direct | center | 64 | 0.291252 | 0.281364 | 0.277708 | 0.993235 | 0.864733 | 1 | — |
+| archive | drift | tool | direct | last | 64 | 0 | 0.724633 | 0.99893 | 0.993109 | 0.958783 | 0 | — |
+| archive | drift | work | direct | input | 64 | 0.137339 | 0.0671066 | 0.0310276 | 0.785033 | 0.866566 | 0 | yes |
+| archive | drift | work | direct | shuffle | 64 | 0.0220704 | 0.159669 | 0.22921 | 0.860935 | 0.897474 | 1 | — |
+| archive | drift | work | direct | center | 64 | 0.223319 | 0.227389 | 0.229453 | 0.814047 | 0.858627 | 0 | — |
+| archive | drift | work | direct | last | 64 | 1 | 0.333164 | 0.00211819 | 0.41644 | 0.497964 | 1 | — |
+| archive | drift | tool | open | input | 64 | 0.0636102 | 0.183427 | 0.0562209 | 0.819166 | 0.832804 | 0 | no |
+| archive | drift | tool | open | shuffle | 64 | 0.227792 | 0.613329 | 0.632097 | 0.996571 | 0.938314 | 0 | — |
+| archive | drift | tool | open | center | 64 | 0.213235 | 0.263002 | 0.277787 | 0.776042 | 0.770973 | 0 | — |
+| archive | drift | tool | open | last | 64 | 0 | 0.768282 | 0.998524 | 0.946627 | 0.927083 | 0 | — |
+| archive | parent | work | open | input | 64 | 0.00163596 | 0.00229551 | 0.00465238 | 0.773092 | 0.83521 | 1 | yes |
+| archive | parent | work | open | shuffle | 64 | 0.277014 | 0.258472 | 0.241493 | 0.844071 | 0.806094 | 1 | — |
+| archive | parent | work | open | center | 64 | 0.247995 | 0.243276 | 0.232158 | 0.843014 | 0.957932 | 3 | — |
+| archive | parent | work | open | last | 64 | 1 | 0.752381 | 0.0173481 | 0.745188 | 0.798687 | 2 | — |
+| archive | parent | partial | open | input | 64 | 0.00504336 | 0.0052072 | 0.00502892 | 0.763188 | 0.834983 | 0 | yes |
+| archive | parent | partial | open | shuffle | 64 | 0.195723 | 0.202989 | 0.242174 | 0.840204 | 0.87109 | 0 | — |
+| archive | parent | partial | open | center | 64 | 0.232381 | 0.232142 | 0.232112 | 0.827717 | 0.872817 | 0 | — |
+| archive | parent | partial | open | last | 64 | 1 | 0.55662 | 0.00590333 | 0.33657 | 0.399905 | 0 | — |
+| archive | parent | complete | open | input | 64 | 0.00434561 | 0.00394702 | 0.0052475 | 0.768438 | 0.728151 | 0 | yes |
+| archive | parent | complete | open | shuffle | 64 | 0.274472 | 0.2542 | 0.245399 | 0.842353 | 0.840446 | 0 | — |
+| archive | parent | complete | open | center | 64 | 0.221096 | 0.226145 | 0.231952 | 0.876038 | 0.830716 | 0 | — |
+| archive | parent | complete | open | last | 64 | 1 | 0.418262 | 0.00330047 | 0.427627 | 0.475259 | 0 | — |
+| archive | parent | tool | direct | input | 64 | 0.000418079 | 0.0232005 | 0.0220792 | 0.75397 | 0.75258 | 0 | yes |
+| archive | parent | tool | direct | shuffle | 64 | 0.23522 | 0.534003 | 0.648707 | 0.946604 | 0.876248 | 1 | — |
+| archive | parent | tool | direct | center | 64 | 0.299357 | 0.277677 | 0.274219 | 0.843131 | 0.790429 | 0 | — |
+| archive | parent | tool | direct | last | 64 | 0 | 0.849049 | 0.999457 | 0.994643 | 0.93687 | 0 | — |
+| archive | parent | work | direct | input | 64 | 0.0878526 | 0.0317168 | 0.00505419 | 0.736588 | 0.788928 | 1 | no |
+| archive | parent | work | direct | shuffle | 64 | 0.0347088 | 0.17666 | 0.23984 | 0.733699 | 0.832562 | 0 | — |
+| archive | parent | work | direct | center | 64 | 0.219079 | 0.228792 | 0.232175 | 0.756791 | 0.806823 | 0 | — |
+| archive | parent | work | direct | last | 64 | 1 | 0.252227 | 0.00153301 | 0.39106 | 0.453316 | 0 | — |
+| archive | parent | tool | open | input | 64 | 0.0198405 | 0.0823558 | 0.0216764 | 0.746277 | 0.864317 | 4 | yes |
+| archive | parent | tool | open | shuffle | 64 | 0.0623027 | 0.396347 | 0.651489 | 0.860272 | 1.06793 | 5 | — |
+| archive | parent | tool | open | center | 64 | 0.240051 | 0.256795 | 0.274235 | 0.839034 | 0.916298 | 3 | — |
+| archive | parent | tool | open | last | 64 | 0 | 0.468628 | 0.995037 | 0.938547 | 0.856336 | 3 | — |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

@@ -97,6 +97,11 @@ elif [[ "${1:-}" == "--stream-table" ]]; then
 elif [[ "${1:-}" == "--joint-channels" ]]; then
     script=dense_joint_channels.py
     shift
+elif [[ "${1:-}" == "--route-donors" ]]; then
+    script=dense_route_prepare.py
+    ram=2g
+    shift
+    set -- export "$@"
 elif [[ "${1:-}" == "--input-site" ]]; then
     script=dense_input_site.py
     ram=2g
