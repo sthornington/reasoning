@@ -28,6 +28,7 @@ import dense_finish_context_report as endpoint
 import dense_game_signed as signed_game
 import dense_inherit_report as inherit
 import dense_joint_report as joint_bridge
+import dense_joint_sorted_report as joint_sorted
 import dense_memory_layout as memory_layout
 import dense_memory_margin as memory_margin
 import dense_memory_pair as memory_pair
@@ -283,4 +284,5 @@ def report():
         *count_cross.report(),
         *count_selectivity.report(),
         *joint_bridge.report(),
+        *joint_sorted.report(),
     ]

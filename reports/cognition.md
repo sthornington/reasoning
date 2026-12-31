@@ -56010,6 +56010,28 @@ Keep, Miss and Extra compare with teacher successes. Gain and Loss count all cha
 | parent | rule | 4 | 2 | 1 | 2 | — | — | — | — |
 | parent | evidence | 0 | 0 | 16 | 0 | — | — | — | — |
 | parent | games | 2 | 2 | 22 | 0 | — | — | — | — |
+| repair | unaided | 3 | 2 | 77 | 1 | 0 | 7 | — | — |
+| repair | draw 1 | 2 | 1 | 38 | 1 | 0 | 5 | — | — |
+| repair | draw 2 | 1 | 1 | 39 | 0 | 0 | 2 | — | — |
+| repair | balance | 0 | 0 | 15 | 0 | 0 | 0 | — | — |
+| repair | order | 2 | 2 | 14 | 0 | 0 | 1 | — | — |
+| repair | grid | 0 | 0 | 16 | 0 | 0 | 0 | — | — |
+| repair | logic | 0 | 0 | 16 | 0 | 0 | 2 | — | — |
+| repair | riddle | 0 | 0 | 13 | 0 | 0 | 1 | — | — |
+| repair | rule | 1 | 0 | 3 | 1 | 0 | 3 | — | — |
+| repair | evidence | 0 | 0 | 16 | 0 | 0 | 0 | — | — |
+| repair | games | 2 | 2 | 22 | 0 | 1 | 1 | — | — |
+| drift | unaided | 7 | 4 | 75 | 3 | 2 | 5 | 5 | 1 |
+| drift | draw 1 | 5 | 3 | 36 | 2 | 1 | 3 | 3 | 0 |
+| drift | draw 2 | 2 | 1 | 39 | 1 | 1 | 2 | 2 | 1 |
+| drift | balance | 0 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
+| drift | order | 2 | 2 | 14 | 0 | 0 | 1 | 1 | 1 |
+| drift | grid | 2 | 2 | 14 | 0 | 2 | 0 | 2 | 0 |
+| drift | logic | 0 | 0 | 16 | 0 | 0 | 2 | 0 | 0 |
+| drift | riddle | 1 | 0 | 13 | 1 | 0 | 0 | 1 | 0 |
+| drift | rule | 2 | 0 | 3 | 2 | 0 | 2 | 1 | 0 |
+| drift | evidence | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| drift | games | 0 | 0 | 24 | 0 | 0 | 2 | 0 | 2 |
 
 Pass requires stable trajectories in both orders, no losses against the ordinary repair, and a strict increase in teacher successes retained on each draw. This is a comparison with the repair. Full conservation still requires zero teacher losses.
 
@@ -56017,6 +56039,10 @@ Pass requires stable trajectories in both orders, no losses against the ordinary
 |---|---|---:|---:|---:|---:|---:|---|---|
 | parent | first | 3245718528 | 1523447040 | 3,585.38 | 91.70 | 23950 | yes | — |
 | parent | mixed | 3245718528 | 1523447040 | 3,585.38 | 144.47 | 23950 | yes | — |
+| repair | first | 2982891264 | 1412466560 | 3,478.55 | 112.87 | 28191 | yes | — |
+| repair | mixed | 2982891264 | 1412466560 | 3,478.55 | 226.12 | 28191 | yes | — |
+| drift | first | 2975287040 | 1397241088 | 3,464.05 | 116.38 | 40296 | yes | no |
+| drift | mixed | 2975287040 | 1397241088 | 3,464.05 | 189.16 | 40296 | yes | no |
 
 Among teacher successes, count each pair once. Changed means at least one normalized answer or completion status differed between orders. Among the rest, Missing means at least one unfinished or empty answer. Outside means a completed answer differed from both reference answers. Repeated and Reversed use only the two reference answers. Forced overlaps these categories and counts pairs for which at least one answer required the controller to close the work field in either order. The stopping state is observed after generation. It cannot establish what would happen under a different controller. Logic and riddle are subsets of unaided.
 
@@ -56026,12 +56052,22 @@ Among teacher successes, count each pair once. Changed means at least one normal
 | parent | logic | 16 | 2 | 4 | 0 | 10 | 0 | 0 | 0 |
 | parent | riddle | 13 | 0 | 0 | 0 | 13 | 0 | 0 | 0 |
 | parent | evidence | 16 | 0 | 2 | 0 | 14 | 0 | 0 | 1 |
+| repair | unaided | 79 | 2 | 4 | 0 | 73 | 0 | 0 | 14 |
+| repair | logic | 16 | 0 | 1 | 0 | 15 | 0 | 0 | 12 |
+| repair | riddle | 13 | 0 | 0 | 0 | 13 | 0 | 0 | 0 |
+| repair | evidence | 16 | 0 | 1 | 0 | 15 | 0 | 0 | 0 |
+| drift | unaided | 79 | 4 | 3 | 1 | 68 | 3 | 0 | 26 |
+| drift | logic | 16 | 0 | 3 | 1 | 12 | 0 | 0 | 8 |
+| drift | riddle | 13 | 0 | 0 | 0 | 13 | 0 | 0 | 0 |
+| drift | evidence | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 0 |
 
 As an exploratory check, enumerate the four people's truth counts on each individual question from a teacher-solved logic pair. The answer must make exactly one clue true. Highest counts wrong legal names that maximize the number true, including ties. Uniform is the expected count if an incorrect legal name were drawn uniformly from the three wrong names on each of those same questions. The other columns distinguish missing or unrecognized answers from changes between orders. This describes choices and cannot establish the rule used internally.
 
 | File | Questions | Correct | Wrong legal | Highest | Uniform | Unrecognized | Changed |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | parent | 32 | 10 | 22 | 11 | 12.00 | 0 | 0 |
+| repair | 32 | 3 | 29 | 23 | 14.67 | 0 | 0 |
+| drift | 32 | 4 | 28 | 14 | 14.33 | 0 | 0 |
 
 **Where did the incorrect first arguments come from?** [Reverse two unrelated cards](ACTIVATIONS.md#does-the-student-copy-the-first-unrelated-card). Openings out of 192. Gained and lost compare with the rank-eight ordinary repair. Lost web and Lost answer identify losses on the second catalog needing both sources. Bad key counts the correct tool with a wrong argument anywhere. The last six columns locate the requested month or submitted card number among the two unrelated cards on the 48 second-catalog questions needing both sources.
 
@@ -56286,19 +56322,190 @@ Keep, Miss and Extra compare with the teacher. Original gains and losses use the
 | parent | original | reading | 41 | 41 | 7 | 0 | 0 | 0 | 0 | 0 |
 | parent | joint | search | 129 | 125 | 63 | 4 | 13 | 20 | 0 | 0 |
 | parent | joint | reading | 41 | 41 | 7 | 0 | 1 | 1 | 0 | 0 |
+| parent | early | search | 124 | 120 | 68 | 4 | 7 | 19 | 0 | 0 |
+| parent | early | reading | 40 | 40 | 8 | 0 | 1 | 2 | 0 | 0 |
+| parent | last | search | 133 | 130 | 58 | 3 | 12 | 15 | 0 | 0 |
+| parent | last | reading | 42 | 42 | 6 | 0 | 2 | 1 | 0 | 0 |
+| parent | restore | search | 136 | 132 | 56 | 4 | 0 | 0 | 0 | 0 |
+| parent | restore | reading | 41 | 41 | 7 | 0 | 0 | 0 | 0 | 0 |
 | drift | original | search | 106 | 104 | 84 | 2 | 0 | 0 | 14 | 44 |
 | drift | original | reading | 43 | 43 | 5 | 0 | 0 | 0 | 3 | 1 |
 | drift | joint | search | 93 | 91 | 97 | 2 | 5 | 18 | 14 | 50 |
 | drift | joint | reading | 41 | 41 | 7 | 0 | 1 | 3 | 3 | 3 |
+| drift | early | search | 100 | 98 | 90 | 2 | 5 | 11 | 17 | 41 |
+| drift | early | reading | 43 | 43 | 5 | 0 | 0 | 0 | 3 | 0 |
+| drift | last | search | 96 | 96 | 92 | 0 | 8 | 18 | 9 | 46 |
+| drift | last | reading | 41 | 41 | 7 | 0 | 1 | 3 | 3 | 4 |
+| drift | restore | search | 106 | 104 | 84 | 2 | 0 | 0 | 14 | 44 |
+| drift | restore | reading | 43 | 43 | 5 | 0 | 0 | 0 | 3 | 1 |
 
 Tools records both catalogs. First and Mixed use the two orders of the 224 questions and 24 games. Buffer sums describe logged allocations. Time covers measured calls. Repeat requires the same results in both orders.
 
 | Width | Edit | Run | MiB | Seconds | Tokens | Repeat |
 |---|---|---|---:|---:|---:|---|
 | parent | joint | tools | 3370.88 | 22.20 | — | — |
+| parent | early | tools | 3370.27 | 21.87 | — | — |
+| parent | last | tools | 3370.88 | 20.00 | — | — |
+| parent | restore | tools | 3370.27 | 20.33 | — | — |
 | drift | joint | tools | 3249.03 | 19.51 | — | — |
+| drift | early | tools | 3248.43 | 19.79 | — | — |
+| drift | last | tools | 3249.03 | 17.51 | — | — |
+| drift | restore | tools | 3248.43 | 18.61 | — | — |
 
 The exploratory test requires gains in teacher successes on both unaided draws, no original loss in any skill, order stability and exact search replay. Pending reasoning and rollback checks.
+
+**Does sorting the shared directions separate reasoning from tool actions?** [Change the four input rows while preserving the output directions](ACTIVATIONS.md#can-we-sort-the-changes-within-the-same-four-directions). Every variant at a given width uses these same costs. The initial fifteen edits are learned at full width only. Drift receives byte-identical input rows.
+
+| Width | Parameters | Bytes |
+|---|---:|---:|
+| parent | 3245718528 | 1523447040 |
+| drift | 2975287040 | 1397241088 |
+
+Work measures squared error from Early on reasoning histories. Tools measures error from the search adapter. Divide each by the original squared difference and average all fifteen sites. Lower is better. These results hold the archived inputs fixed. Checks were visible in the initial screen. Soft uses a continuous linear map, Hard keeps two directions and Half averages the two inputs.
+
+| Edit | Fit work | Fit tools | Check work | Check tools |
+|---|---:|---:|---:|---:|
+| soft | 0.15136 | 0.17931 | 0.15045 | 0.28641 |
+| hard | 0.25921 | 0.43148 | 0.25918 | 0.49643 |
+| half | 0.24999 | 0.24985 | 0.24999 | 0.25000 |
+
+Separation is the sum of the leading two eigenvalues of the normalized difference on the fitting set. The other columns use the 256 check histories.
+
+| Layer | Separation | Soft work | Soft tools | Hard work | Hard tools | Half work | Half tools |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0.54325 | 0.05689 | 0.08284 | 0.23756 | 0.23080 | 0.24999 | 0.25005 |
+| 2 | 0.00000 | 0.25006 | 0.24993 | 0.51293 | 0.48734 | 0.24984 | 0.25016 |
+| 3 | 0.15592 | 0.22225 | 0.24972 | 0.24110 | 0.59156 | 0.25002 | 0.24992 |
+| 5 | 0.23756 | 0.20685 | 0.18366 | 0.16599 | 0.47549 | 0.25000 | 0.24995 |
+| 7 | 0.44949 | 0.12204 | 0.43136 | 0.02521 | 0.89890 | 0.25000 | 0.25000 |
+| 8 | 0.45912 | 0.14058 | 0.17643 | 0.16074 | 0.31107 | 0.25000 | 0.24998 |
+| 10 | 0.62148 | 0.05409 | 0.27389 | 0.09242 | 0.51400 | 0.25001 | 0.24986 |
+| 12 | 0.69877 | 0.02492 | 0.41626 | 0.20544 | 0.35732 | 0.25001 | 0.24994 |
+| 13 | 0.11297 | 0.17510 | 0.50666 | 0.11356 | 0.84252 | 0.25000 | 0.25002 |
+| 15 | 0.15121 | 0.17181 | 0.26059 | 0.47818 | 0.22415 | 0.25002 | 0.24999 |
+| 17 | 0.39766 | 0.10217 | 0.42231 | 0.33379 | 0.44620 | 0.25000 | 0.25000 |
+| 18 | 0.41630 | 0.14146 | 0.26680 | 0.12701 | 0.51952 | 0.25000 | 0.25004 |
+| 20 | 0.10298 | 0.16248 | 0.32899 | 0.30655 | 0.67050 | 0.24999 | 0.25005 |
+| 22 | 0.22871 | 0.21319 | 0.22724 | 0.46405 | 0.34205 | 0.25001 | 0.24999 |
+| 23 | 0.06708 | 0.21279 | 0.21941 | 0.42322 | 0.53509 | 0.25000 | 0.25004 |
+
+[Separate the component aligned with the common first token](ACTIVATIONS.md#does-the-shared-first-token-cause-the-layer-2-effect). Layer 2 mean squared output changes from Hold at six sampled positions on the same checks, before multiplying by the common adapter scale of two. This is a single-layer calculation with fixed inputs.
+
+| Component | Last | First | Interior 1 | Interior 2 | Interior 3 | Penultimate |
+|---|---:|---:|---:|---:|---:|---:|
+| Full change | 0.0006442282 | 74.07623 | 0.0003018988 | 0.0004549175 | 0.0005861038 | 0.0005148561 |
+| start | 7.066702e-07 | 74.06278 | 5.728953e-07 | 7.591425e-07 | 1.246009e-06 | 1.260864e-06 |
+| body | 0.0006173316 | 3.235515e-06 | 0.0002802965 | 0.0004221136 | 0.0005368944 | 0.0004666493 |
+
+Layer 2 swaps on the same 256 archived histories. Early is the donor. Hold is the recipient with only layer 2 reverted. First, Later and All replace the indicated parts of its residual after this layer. Self writes the recipient's own values. Back removes the hook. Start and Body use stored weight changes alone. Restore reloads the original search adapter. Every All and Self output and every replay must exactly reproduce the expected scores and normalized states.
+
+Movement sums squared distances of the last normalized vectors from Hold. From Hold counts changed winners. The three reasoning change counts and tool changes compare with Restore. Tool results are opening tokens. Lost and Gained are relative to Restore.
+
+| Width | Edit | Movement | From Hold /256 | Prompt /64 | Partial /64 | End /64 | Tool changes /64 | Correct /64 | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | early | 249587 | 5 | 60 | 0 | 15 | 2 | 53 | 2 | 0 |
+| parent | hold | 0 | 0 | 60 | 2 | 14 | 0 | 55 | 0 | 0 |
+| parent | first | 241648 | 7 | 60 | 0 | 15 | 4 | 53 | 3 | 1 |
+| parent | later | 5651.98 | 0 | 60 | 2 | 14 | 0 | 55 | 0 | 0 |
+| parent | all | 249587 | 5 | 60 | 0 | 15 | 2 | 53 | 2 | 0 |
+| parent | self | 0 | 0 | 60 | 2 | 14 | 0 | 55 | 0 | 0 |
+| parent | back | 0 | 0 | 60 | 2 | 14 | 0 | 55 | 0 | 0 |
+| parent | start | 239260 | 5 | 60 | 0 | 15 | 2 | 53 | 2 | 0 |
+| parent | body | 5526.73 | 0 | 60 | 2 | 14 | 0 | 55 | 0 | 0 |
+| parent | soft | 313703 | 42 | 61 | 0 | 14 | 1 | 54 | 1 | 0 |
+| parent | hard | 194678 | 3 | 60 | 0 | 14 | 1 | 54 | 1 | 0 |
+| parent | half | 1.03933e+06 | 18 | 50 | 0 | 11 | 1 | 54 | 1 | 0 |
+| parent | restore | 2.16755e+06 | 76 | 0 | 0 | 0 | 0 | 55 | 0 | 0 |
+| drift | early | 171423 | 5 | 62 | 1 | 16 | 5 | 52 | 1 | 0 |
+| drift | hold | 0 | 0 | 62 | 3 | 16 | 2 | 53 | 0 | 0 |
+| drift | first | 164778 | 2 | 62 | 3 | 16 | 4 | 53 | 0 | 0 |
+| drift | later | 3649.28 | 4 | 62 | 2 | 16 | 3 | 52 | 1 | 0 |
+| drift | all | 171423 | 5 | 62 | 1 | 16 | 5 | 52 | 1 | 0 |
+| drift | self | 0 | 0 | 62 | 3 | 16 | 2 | 53 | 0 | 0 |
+| drift | back | 0 | 0 | 62 | 3 | 16 | 2 | 53 | 0 | 0 |
+| drift | start | 159851 | 2 | 62 | 3 | 16 | 4 | 53 | 0 | 0 |
+| drift | body | 3813.21 | 4 | 62 | 2 | 16 | 3 | 52 | 1 | 0 |
+| drift | soft | 175530 | 23 | 52 | 0 | 9 | 3 | 53 | 0 | 0 |
+| drift | hard | 142096 | 7 | 62 | 0 | 16 | 6 | 52 | 1 | 0 |
+| drift | half | 548092 | 74 | 14 | 0 | 2 | 3 | 53 | 0 | 0 |
+| drift | restore | 1.2278e+06 | 83 | 0 | 0 | 0 | 0 | 53 | 0 | 0 |
+
+For each activation patch, divide the sum of squared errors of each weight edit by the patch movement. Match requires smaller error for the corresponding edit on both patches. Times include tracing thirteen variants and eight duplicate histories in a shared process. This measures the intervention protocol, not deployed generation speed.
+
+| Width | First with Start | First with Body | Later with Start | Later with Body | Match | Seconds |
+|---|---:|---:|---:|---:|---|---:|
+| parent | 0.0164522 | 0.958451 | 40.173 | 0.718215 | yes | 133.64 |
+| drift | 0.0169448 | 0.917406 | 41.576 | 0.752812 | yes | 124.56 |
+
+For each set of 64 histories, Full sums squared normalized-state changes from Hold to Early. First and Later divide the corresponding isolated movements by Full. Patch residual is the squared error after adding those two activation changes, divided by Full. File residual uses Start and Body instead. The file calculation includes the effects of rounding and imperfect separation of input features.
+
+| Width | View | Full | First | Later | Patch residual | File residual |
+|---|---|---:|---:|---:|---:|---:|
+| parent | prompt | 127591 | 0.98363 | 0.01338 | 0.019562 | 0.019066 |
+| parent | partial | 36393.4 | 0.96564 | 0.031613 | 0.058048 | 0.057194 |
+| parent | end | 38976.5 | 0.95677 | 0.026157 | 0.043114 | 0.044885 |
+| parent | tools | 46625.7 | 0.93749 | 0.038063 | 0.060136 | 0.066562 |
+| drift | prompt | 89488.3 | 0.96949 | 0.01301 | 0.020838 | 0.021958 |
+| drift | partial | 27047.5 | 0.96606 | 0.02757 | 0.046093 | 0.047295 |
+| drift | end | 30625.5 | 0.94834 | 0.02385 | 0.038082 | 0.039119 |
+| drift | tools | 24261.7 | 0.94172 | 0.041585 | 0.067446 | 0.071414 |
+
+Exploratory comparison of the two starting adapters' first tokens. On disagreements, the intended reference is Early for work and the original for tools. Third counts a new choice matching neither adapter. Broken counts changes where both originally agreed. These rows measure imitation. Either starting adapter can be wrong.
+
+| Width | Edit | Work disagreements | Early | Original | Third | Broken | Tool disagreements | Original | Early | Third | Broken |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | hold | 75 | 74 | 1 | 0 | 2 | 2 | 2 | 0 | 0 | 0 |
+| parent | start | 75 | 75 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 0 |
+| parent | body | 75 | 74 | 1 | 0 | 2 | 2 | 2 | 0 | 0 | 0 |
+| parent | soft | 75 | 36 | 1 | 38 | 1 | 2 | 1 | 1 | 0 | 0 |
+| parent | hard | 75 | 74 | 1 | 0 | 0 | 2 | 1 | 1 | 0 | 0 |
+| parent | half | 75 | 59 | 14 | 2 | 0 | 2 | 1 | 1 | 0 | 0 |
+| drift | hold | 79 | 79 | 0 | 0 | 2 | 5 | 3 | 2 | 0 | 0 |
+| drift | start | 79 | 79 | 0 | 0 | 2 | 5 | 1 | 4 | 0 | 0 |
+| drift | body | 79 | 78 | 1 | 0 | 2 | 5 | 2 | 3 | 0 | 0 |
+| drift | soft | 79 | 59 | 18 | 2 | 0 | 5 | 2 | 3 | 0 | 0 |
+| drift | hard | 79 | 78 | 1 | 0 | 0 | 5 | 0 | 5 | 0 | 1 |
+| drift | half | 79 | 8 | 63 | 8 | 0 | 5 | 2 | 3 | 0 | 0 |
+
+Completed tasks use the same teacher and budgets as the adapter comparison. Tool catalogs score full commands and readings. Keep, Miss and Extra compare with teacher successes. Gain and loss compare each success set with the original search adapter at that width, the corresponding wide file and Early at that width.
+
+| Width | Edit | Skill | Solved | Keep | Miss | Extra | Original gain | Original loss | Wide gain | Wide loss | Early gain | Early loss |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | original | search | 136 | 132 | 56 | 4 | 0 | 0 | 0 | 0 | 19 | 7 |
+| parent | original | reading | 41 | 41 | 7 | 0 | 0 | 0 | 0 | 0 | 2 | 1 |
+| parent | early | search | 124 | 120 | 68 | 4 | 7 | 19 | 0 | 0 | 0 | 0 |
+| parent | early | reading | 40 | 40 | 8 | 0 | 1 | 2 | 0 | 0 | 0 | 0 |
+| parent | hold | search | 137 | 133 | 55 | 4 | 2 | 1 | 0 | 0 | 19 | 6 |
+| parent | hold | reading | 42 | 42 | 6 | 0 | 1 | 0 | 0 | 0 | 2 | 0 |
+| parent | start | search | 133 | 129 | 59 | 4 | 8 | 11 | 0 | 0 | 9 | 0 |
+| parent | start | reading | 40 | 40 | 8 | 0 | 1 | 2 | 0 | 0 | 0 | 0 |
+| parent | body | search | 136 | 132 | 56 | 4 | 3 | 3 | 0 | 0 | 19 | 7 |
+| parent | body | reading | 41 | 41 | 7 | 0 | 1 | 1 | 0 | 0 | 2 | 1 |
+| drift | original | search | 106 | 104 | 84 | 2 | 0 | 0 | 14 | 44 | 11 | 5 |
+| drift | original | reading | 43 | 43 | 5 | 0 | 0 | 0 | 3 | 1 | 0 | 0 |
+| drift | early | search | 100 | 98 | 90 | 2 | 5 | 11 | 17 | 41 | 0 | 0 |
+| drift | early | reading | 43 | 43 | 5 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
+| drift | hold | search | 104 | 102 | 86 | 2 | 4 | 6 | 16 | 49 | 7 | 3 |
+| drift | hold | reading | 43 | 43 | 5 | 0 | 0 | 0 | 2 | 1 | 0 | 0 |
+| drift | start | search | 101 | 99 | 89 | 2 | 6 | 11 | 15 | 47 | 3 | 2 |
+| drift | start | reading | 43 | 43 | 5 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
+| drift | body | search | 103 | 101 | 87 | 2 | 4 | 7 | 16 | 49 | 7 | 4 |
+| drift | body | reading | 43 | 43 | 5 | 0 | 0 | 0 | 3 | 1 | 0 | 0 |
+
+Buffer sums and measured call times use the same conventions as the adapter table. Both reasoning orders must agree.
+
+| Width | Edit | Run | MiB | Seconds | Tokens | Repeat |
+|---|---|---|---:|---:|---:|---|
+| parent | early | tools | 3370.27 | 21.87 | — | — |
+| parent | hold | tools | 3370.27 | 20.60 | — | — |
+| parent | start | tools | 3370.27 | 22.10 | — | — |
+| parent | body | tools | 3370.27 | 20.56 | — | — |
+| drift | early | tools | 3248.43 | 19.79 | — | — |
+| drift | hold | tools | 3248.43 | 19.55 | — | — |
+| drift | start | tools | 3248.43 | 19.79 | — | — |
+| drift | body | tools | 3248.43 | 19.65 | — | — |
+
+A pass requires extra teacher successes on each unaided draw, no original losses on any skill and exact rollback. Reasoning checks pending.
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

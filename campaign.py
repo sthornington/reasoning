@@ -574,6 +574,8 @@ def sequence_jobs():
                             import dense_interior_fit
                             import dense_interior_tools
                             import dense_isolated_trial
+                            import dense_joint_native
+                            import dense_joint_sorted_trial
                             import dense_joint_trial
                             import dense_layer_two
                             import dense_live_guard
@@ -1486,13 +1488,21 @@ def sequence_jobs():
                                     bridges = tuple(dense_joint_trial.jobs())
                                     yield from bridges[:3]
                                     yield from new_comparison[5:7]
+                                    yield from dense_joint_native.jobs()
                                     yield from bridges[3:9]
-                                    yield from fresh_files[7:9]
-                                    yield from new_comparison[7:]
+                                    sorted_trials = tuple(dense_joint_sorted_trial.jobs())
+                                    yield from sorted_trials[:6]
                                     yield from bridges[9:11]
+                                    yield from sorted_trials[6:14]
+                                    yield from bridges[11:13]
+                                    yield from sorted_trials[14:16]
+                                    yield from new_comparison[7:]
                                     yield from structure_repair[3:]
                                     yield from structure_drift[2:]
-                                    yield from bridges[11:]
+                                    yield from bridges[13:]
+                                    yield from sorted_trials[16:20]
+                                    yield from fresh_files[7:9]
+                                    yield from sorted_trials[20:]
                                     yield from fresh_files[9:]
                                     yield from dense_value_sites.jobs()
                                     yield from (v for v in stream if v.command[-1] == "reason")

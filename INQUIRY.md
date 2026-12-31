@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[A weight change reproduced the first-token intervention](#can-a-static-weight-change-reproduce-the-first-token-intervention) closely at both widths.** Keeping the original layer 2 while exchanging fourteen other sites [raised completed searches](#did-protecting-the-first-token-save-complete-searches) from 124 to 137 on the wider file and from 100 to 104 on Drift. Relative to the original search adapter the two edits still lost one and six earlier successes. Full reasoning tests of these edits are pending.
+
+**[Drift retained four of 79 teacher successes](#how-much-of-the-teachers-reasoning-survived-the-width-cut) on the new unaided test. The ordinary repair retained two.** Neither solved any of the 16 supplied-evidence pairs. Drift lost both games the repair won. [Sorting the adapter changes](#does-sorting-the-four-directions-protect-both-tasks) reduced reasoning activation error on the recorded histories while increasing tool error relative to an equal mixture.
+
 **The [3.25B parent with its search adapter](#how-strong-is-the-teacher-on-the-residual-width-comparison) kept just seven of the 120B teacher’s 79 successes on the new unaided questions.** It kept none of the 16 evidence successes and two of 24 games. This is the reference before narrowing. The earlier, stronger 3.25B Joint file has an identical base and a different adapter. We are [crossing the two adapters](#can-we-separate-the-adapters-effect-from-the-width-cut) at both widths.
 
 **The [count edit repeated its gains and its failure](#did-the-count-result-repeat-on-drift) on a second student.** Both students beat direct prediction on pairs. Neither solved any complete group after we changed the relationships. [On a further six unseen structures](#what-do-the-students-choose-when-exactly-one-statement-must-be-true), the unedited models often picked the letter making the most statements true.
@@ -1114,6 +1118,18 @@ The 3.25B starting point for residual compression solved ten unaided pairs. Seve
 | Supplied evidence | 16 | 0 | 0 | 16 |
 | Games | 24 | 2 | 2 | 22 |
 
+### How much of the teacher’s reasoning survived the width cut?
+
+| File | Unaided solved /96 | Shared with teacher /79 | First draw /39 | Second draw /40 | Evidence /16 | Games /24 | Deployment bytes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Parent with search adapter | 10 | 7 | 5 | 2 | 0 | 2 | 1,523,447,040 |
+| Ordinary repair | 3 | 2 | 1 | 1 | 0 | 2 | 1,412,466,560 |
+| Drift | 7 | 4 | 3 | 1 | 0 | 0 | 1,397,241,088 |
+
+The ordinary repair kept two teacher-solved ordering pairs. Drift kept two ordering pairs and two grids. Relative to the repair it gained five unaided pairs and lost one. The only skill with any teacher successes in common between the narrower files was ordering. Drift lost both games the repair won, so it failed the [registered comparison](ACTIVATIONS.md#does-the-shared-projection-transfer-to-new-reasoning-and-play). Its extra 15,225,472 bytes of savings came with capability losses. The two smaller files generated 28,191 and 40,296 tokens respectively in each order, including game turns. They repeated their own answers across the two orders. [Timing and per-skill losses](reports/cognition.md) include both runs.
+
+On the 32 individual logic questions, the parent got ten right, the repair three and Drift four. None of the narrower files solved a complete pair. Of 29 wrong names the repair chose, 23 maximized the number of true statements, compared with 14.67 expected when sampling uniformly among the wrong names. For Drift those figures were 14 and 14.33. The [strong preference on the short puzzles](#what-do-the-students-choose-when-exactly-one-statement-must-be-true) did not consistently predict full-answer errors on the separate teacher comparison.
+
 ### Did the stored gain edit obey the activation prediction?
 
 **Yes, across all three variants.** For each edit, the independently loaded file chose the predicted first token on all 256 development histories. The raw update changed six reasoning winners, the protected update changed none and the permuted control changed one. Each scored 53 of 64 tool openings with eight of sixteen complete contrasts. Reloading the starting file restored every recorded activation and score.
@@ -1217,6 +1233,67 @@ This is an exploratory replay after seeing the parent's result. We kept the exis
 | 2.98B Drift | 106 | 93 | 5 | 18 | 91 | 43 | 41 | 1 | 3 |
 
 Holding Joint fixed, narrowing lost 50 searches the wider file solved and gained 14 it missed. The two Joint files each read 41 cases correctly, but each lost three that the other could read. The projected file saved 126,220,288 bytes. Named buffers on the catalog test fell from 3,370.88 to 3,249.03 MiB and measured calls took 22.20 and 19.51 seconds respectively. These single-run measurements do not establish a speedup.
+
+### Does sorting the four directions protect both tasks?
+
+The first fifteen adapter sites use the same output columns in the original search file and the Early exchange. At each site we [sorted the changes within those four directions](ACTIVATIONS.md#can-we-sort-the-changes-within-the-same-four-directions). The aim was to follow Early on reasoning inputs and keep the original response on tools. We applied the same input rows at both widths. None of these edits added bytes or changed the base weights.
+
+The table measures error on fixed, recorded inputs from the 3.25B model. At each site a score of one means an error as large as the whole difference between the two starting adapters. Lower is better. Each site counts equally. We used the 512 fitting histories to estimate the weight changes. We had already seen the 256 check histories during exploration.
+
+| How we combine the two inputs | Fit reasoning | Fit tools | Check reasoning | Check tools | Sites beating the midpoint on both checks /15 |
+|---|---:|---:|---:|---:|---:|
+| Equal mixture | 0.250 | 0.250 | 0.250 | 0.250 | — |
+| Keep the top two directions | 0.259 | 0.431 | 0.259 | 0.496 | 1 |
+| Fit a continuous mixture | 0.151 | 0.179 | 0.150 | 0.286 | 6 |
+
+The continuous mixture reduced reasoning error at fourteen sites and tool error at seven. Its average tool error rose above the midpoint on the check histories. Layer 13 was the largest miss there at 0.507. A change that's small relative to the original update can still overturn a nearly tied choice. These figures alone cannot establish whether the edit preserves reasoning or search.
+
+### How much of the change at layer 2 comes from the first token?
+
+**One shared start token accounted for 99.993% of the weighted squared change at this site on the check histories.** We measured six positions per history with half the weight on the last position and a tenth on each of five earlier positions. The percentage describes this sample and this adapter difference. It says nothing about the fraction of the model's intelligence carried by that token.
+
+We split the weight change along the mean start-token activation and perpendicular to it. The aligned component retained 99.98% of the squared response at the first position and just 0.15% on the other five positions combined. The perpendicular component retained 94.36% on those five positions. The squared responses can interact and need not sum to 100%.
+
+### Can a static weight change reproduce the first-token intervention?
+
+**Yes, closely on both students. The complementary edit was much less precise.** Early exchanges the input rows at all fifteen sites. Hold keeps layer 2 original and makes the same fourteen other changes. On each question we kept Hold running and [copied only the layer 2 residual](ACTIVATIONS.md#does-the-shared-first-token-cause-the-layer-2-effect) from Early at the first position, at every later position or everywhere. The Start and Body files approximate the first two interventions using fixed weights alone. We used exactly the same new input rows at both widths.
+
+| File | First position with Start | First position with Body | Later positions with Start | Later positions with Body |
+|---|---:|---:|---:|---:|
+| 3.25B parent | 0.0165 | 0.9585 | 40.17 | 0.7182 |
+| 2.98B Drift | 0.0169 | 0.9174 | 41.58 | 0.7528 |
+
+Each number divides the squared error in the final normalized state by the squared movement of the corresponding activation intervention. Zero would be an exact match. The predicted ordering held on both students. Start tracked the first-position change within 1.7% on this squared-error measure. Body left over 70% error relative to the much smaller effect of later positions. The input to the intervention was identical and the all-position patch recovered every donor score and final normalized state. Self replacement and removal reproduced the original recipient on both widths.
+
+| Changes from Hold across 256 histories | First position | Later positions | All positions | Start file | Body file |
+|---|---:|---:|---:|---:|---:|
+| Parent | 7 | 0 | 5 | 5 | 0 |
+| Drift | 2 | 4 | 5 | 2 | 4 |
+
+The Start file matched all 256 Early choices on the parent. Even so, it solved nine additional full searches. A short list of next-token checks cannot establish that a saved edit preserves the same behavior through a whole task. On Drift, Start matched all 256 first-position patch choices but differed from Early on three.
+
+The direction sorting experiment also surprised us. On the parent, the original search adapter and Early disagreed on 75 of 192 reasoning histories. Hard chose Early's token on 74. Soft, despite the smaller average local error, matched Early on 36, the original on one and neither on 38. On Drift, Hard matched Early on 78 of 79 disagreements and Soft on 59. These are measures of imitation on archived inputs. Either starting token can be wrong.
+
+### Did protecting the first token save complete searches?
+
+Keeping the original layer 2 recovered searches at both widths compared with exchanging all fifteen sites. **The parent kept 135 of the original 136 successful searches, gained two and kept all 41 correct readings.** Drift kept 100 of 106 successful searches and gained four. Neither preserved all earlier successes.
+
+| File | Edit | Searches /192 | Gained | Lost | Readings /48 | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Parent | Original | 136 | — | — | 41 | — | — |
+| Parent | Early | 124 | 7 | 19 | 40 | 1 | 2 |
+| Parent | Hold | 137 | 2 | 1 | 42 | 1 | 0 |
+| Parent | Start | 133 | 8 | 11 | 40 | 1 | 2 |
+| Parent | Body | 136 | 3 | 3 | 41 | 1 | 1 |
+| Drift | Original | 106 | — | — | 43 | — | — |
+| Drift | Early | 100 | 5 | 11 | 43 | 0 | 0 |
+| Drift | Hold | 104 | 4 | 6 | 43 | 0 | 0 |
+| Drift | Start | 101 | 6 | 11 | 43 | 0 | 0 |
+| Drift | Body | 103 | 4 | 7 | 43 | 0 | 0 |
+
+Gains and losses here compare with the original search adapter at each width. Compared directly with Early, Hold recovered 19 searches and lost six on the parent, recovered seven and lost three on Drift. Body, which adds back only the change perpendicular to the start-token direction, finished one search behind Hold on each file. Start finished four and three behind Hold respectively. These outcomes implicate the shared first-position response in the loss. The weight changes also affect other positions, and the remaining difference between Early and Start warrants caution.
+
+Changing the final site alone also failed. The rank-32 replacement gained twelve searches and lost fifteen on the parent. It gained eight and lost eighteen on Drift. Reloading the original after the adapter exchanges exactly reproduced both catalog runs on each file. See the [teacher overlap and memory measurements](reports/cognition.md) for the two comparisons.
 
 ## What can we repeat across students and teachers?
 
