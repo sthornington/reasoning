@@ -4,6 +4,10 @@ from statistics import mean
 
 import dense_report
 import dense_scale_entry_audit as audit
+import dense_scale_entry_broad as broad
+import dense_scale_entry_confirm as confirm
+import dense_scale_entry_groups as groups
+import dense_scale_entry_next as following
 import dense_scale_entry_trial as trial
 import dense_scale_offset_report as tools
 import dense_scale_teacher_retention as ledger
@@ -221,5 +225,70 @@ def report():
         ),
         *comparisons(),
         *audit.report(),
+        *lost_report(),
+        *groups.report(),
+        *confirm.report(),
+        *following.report(),
+        *broad.report(),
         *autonomous(),
+    ]
+
+
+def losses(questions, gold, original, revised):
+    def mark(q, item):
+        key, text, _, done, _ = item
+        if q.uid != key:
+            raise ValueError("Changed question order")
+        if not done:
+            return 3
+        symbol = r.response(q, text)
+        return (0 if symbol == r.response(q, q.answer) else 1) if symbol else 2
+
+    out = [0] * 8
+    for q, ref, before, after in zip(questions, gold, original, revised, strict=True):
+        y, x, z = (mark(q, v) for v in (ref, before, after))
+        if y:
+            continue
+        out[0] += 1
+        out[1] += x == 0
+        out[2] += z == 0
+        out[3] += x != 0 and z == 0
+        if x == 0 and z:
+            out[4] += 1
+            out[4 + z] += 1
+    if out[4] != sum(out[5:]) or out[1] + out[3] - out[4] != out[2]:
+        raise ValueError("Inconsistent attribution")
+    return out
+
+
+def lost_report():
+    import dense_scale_start as timing
+
+    v = trial.sealed()
+    if not v.marker(c.RESET, t.LONG).is_file():
+        return []
+    v.checked(c.RESET, t.LONG)
+    study = t.panel().study()[t.s.TEST]
+    teacher = t.teacher().checked(t.s.TEST)["rows"]
+    docs = {
+        "fit": v.checked(c.BASE, t.LONG)["rows"],
+        **{m: v.checked(m, t.LONG)["rows"] for m in d.ARMS},
+    }
+    if timing.marker(timing.BACK).is_file():
+        timing.checked(timing.BACK)
+        docs.update({m: timing.checked(m)["rows"] for m in (timing.ONE, timing.LONG)})
+    results = []
+    for ref in ("fit", d.ZERO, d.ANSWER, d.REVERSE):
+        for key, outputs in docs.items():
+            if ref == key or (ref != "fit" and key != d.MEAN):
+                continue
+            results.append(row(ref, key, *losses(study, teacher, docs[ref], outputs)))
+    return [
+        "What happened to the lost teacher answers at 768 tokens? Wrong is a valid but incorrect option. Invalid includes every other completed reply. Timeout counts unfinished replies. One and Sixteen use the unchanged file with the timing intervention.",
+        "",
+        *table(
+            "From/File/Teacher/Before/After/Gained/Lost/Wrong/Invalid/Timeout",
+            results,
+            2,
+        ),
     ]

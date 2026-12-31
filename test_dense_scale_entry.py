@@ -144,3 +144,110 @@ class Entry(TestCase):
         with patch.object(audit, "prompts", return_value=[[34]] * count):
             self.assertEqual(audit.parse(payload), [[2, 1.0]] * (3 * e.TEST))
             self.assertRaises(ValueError, audit.parse, payload[:-1])
+
+    def test_exact_loss_partition(self):
+        import dense_scale_entry_report as report
+
+        qs = [SimpleNamespace(uid=k, answer="A", code="ab") for k in range(6)]
+
+        def data(symbols):
+            return [[k, v, 2, bool(v), "early"] for k, v in enumerate(symbols)]
+
+        gold = data(["A"] * 5 + ["B"])
+        before = data(["A"] * 4 + ["B", "A"])
+        after = data(["B", "invalid", "", "A", "A", "B"])
+        self.assertEqual(
+            report.losses(qs, gold, before, after), [5, 4, 2, 1, 3, 1, 1, 1]
+        )
+        self.assertRaises(ValueError, report.losses, qs, gold, before, after[::-1])
+
+    def test_broad_uses_exact_files(self):
+        import dense_scale_entry_broad as b
+
+        order = list(b.jobs())
+        self.assertEqual(len(order), 5)
+        for arm, task in zip(b.ORDER, order, strict=True):
+            self.assertEqual(task.command[-1], arm)
+            self.assertEqual(task.marker, b.source(arm).stage().marker(e.c.W, arm))
+            self.assertIn(trial.sealed().marker(e.c.RESET, e.t.LONG), task.requires)
+        self.assertTrue(all(j.marker in order[-1].requires for j in order[:-1]))
+
+    def test_first_mismatch_and_fixed_prefix(self):
+        import dense_scale_entry_next as z
+
+        source = [(4, 7, 35, 55, 2), (5, 2)]
+        student = [(9, 7, 35), (2,)]
+        predictions = [(4, 5), (7, 7), (5, 5)]
+        other = [(4, 5), (2, 5), (5, 5)]
+        self.assertEqual(z.steps(source), [(0, 0), (0, 1), (1, 0)])
+        actual = z.metrics(source, predictions, student, other)
+        self.assertEqual(actual[0], [2, 0, 1, 2, 2, 0, 0, 1, 1, 0, 1, 0])
+        self.assertEqual(actual[1], [1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0])
+        self.assertEqual(actual[2], [0] * 12)
+        self.assertRaises(ValueError, z.steps, source[:1])
+        self.assertRaises(
+            ValueError, z.metrics, source, predictions, student, other[:-1]
+        )
+
+    def test_matched_prefix_inputs(self):
+        import dense_scale_entry_next as z
+
+        calls = []
+
+        def capture(engine, seq, limit):
+            calls.extend(seq)
+            return [(2,)] * len(seq)
+
+        with patch.object(z, "complete", side_effect=capture):
+            z.next_tokens(None, [[1, 10], [1, 11]], [(5, 6, 2), (4, 35, 7)])
+        self.assertEqual(
+            calls, [[1, 10], [1, 11], [1, 10, 5], [1, 11, 5], [1, 11], [1, 10]]
+        )
+        self.assertIn(trial.sealed().marker(e.c.RESET, e.t.LONG), z.job().requires)
+
+    def test_exact_resampling(self):
+        from collections import Counter
+        from itertools import product
+
+        import dense_scale_entry_groups as z
+
+        values = [[-2, 1, 1], [0, 2]]
+        counts = Counter(
+            sum(y)
+            for y in product(values[0], values[0], values[0], values[1], values[1])
+        )
+        self.assertEqual(z.distribution(values), counts)
+        self.assertEqual(z.describe([[1] * 8, [0] * 8]), [16, 8, 8, 0, 8, 8, 8])
+        self.assertRaises(ValueError, z.distribution, [[]])
+        pairs = {("a", 1), ("a", 2), ("b", 1)}
+        self.assertEqual(
+            z.change([["a", "b"]], pairs, {("b", 1), ("b", 2)}, pairs), [[-2, 0]]
+        )
+        self.assertRaises(ValueError, z.change, [["a", "a"]], pairs, set(), pairs)
+
+    def test_confirm_withholds_teacher_and_matches_cost(self):
+        import dense_scale_entry_confirm as a
+
+        refs = {m: {"answer": {1, 2}, "reversal": {1}} for m in a.ARMS}
+        refs[f.ANSWER]["answer"].add(3)
+        target = {"answer": {1, 2, 3}, "reversal": {1}}
+        valid = dict.fromkeys(a.ARMS, 2)
+        cost = dict.fromkeys(a.ARMS, 6)
+        args = (target, refs, valid, cost, (e.c.BASE, f.ZERO))
+        self.assertTrue(a.decision(*args))
+        cost[f.ANSWER] = 7
+        self.assertFalse(a.decision(*args))
+        cost[f.ANSWER] = 6
+        refs[f.ANSWER]["reversal"].clear()
+        self.assertFalse(a.decision(*args))
+        cases = a.generate(109)[a.t.s.TEST]
+        self.assertEqual(len({v.uid for v in cases}), 384)
+        self.assertTrue(all(v.uid.startswith("confirm-") for v in cases))
+        jobs = list(a.jobs())
+        self.assertEqual(len(jobs), 2 * len(a.ARMS) + 2)
+        self.assertEqual(len(jobs), len({item.marker for item in jobs}))
+        teacher = jobs[len(a.ARMS) + 1]
+        self.assertEqual(teacher.command[-1], a.t.TEACHER)
+        self.assertTrue(
+            all(teacher.marker in item.requires for item in jobs[-len(a.ARMS) :])
+        )

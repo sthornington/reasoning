@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[The edited model started work on 64 new questions but diverged by the second token on every one](#how-soon-do-the-two-models-diverge-once-work-begins).** The uncut model’s preceding tokens let the unchanged compact file match 739 of 1,024 later choices. The work edit matched 728. The [new replication](#how-stable-were-the-small-gains) will test separate gains on final answers.
+
+**[The corrected work starts cost 21 teacher answers overall](#did-the-repaired-work-starts-lead-to-better-answers).** The file gained 35 and lost 56. Of the losses, 26 were invalid replies and 30 were wrong choices. A [separate gate edit](#did-suppressing-the-comparison-edit-help-outside-the-parcel-task) gained on parcels and slipped elsewhere.
+
 **[A weight edit changed all 64 premature stops into work starts and preserved all 64 correct stops](#can-a-weight-edit-make-the-compact-model-start-work).** Three matched controls produced no starts. The edited file still missed every one of the 32 paired direct decisions in that check.
 
 **[Forcing sixteen work tokens cost 42.7 times as many tokens overall and lost ground](#can-forcing-the-compact-model-to-start-work-restore-its-reasoning).** The 2.28B model kept 171 of the teacher’s 377 correct answers, down from 187. It reached the work limit on 116 questions.
@@ -1776,6 +1780,90 @@ With padding to keep the controls equal, the edit costs 30,720 parameters and 61
 | Direct-answer shift | 0 | 32 | 64 |
 
 The controls differ only in the vector written by the same detector. Repeating the original model restored the original first-token measurements. In full direct generation on 384 questions, Work retained 191 of 377 teacher answers. The unchanged model retained 188. Work gained nine and lost six. The direct-answer control also retained 191. The benefit so far is specific to distinguishing two moments in a response. We still need independent evidence for useful deliberation.
+
+### Did the repaired work starts lead to better answers?
+
+**The edited model lost 21 teacher answers overall when allowed to deliberate.** The first-token measurement showed a clean change in timing, but the model still had to use the rest of the response productively. Its 768-token budget was unchanged. The zero update reproduced all 384 answers and lengths. The final reload of the unedited file also reproduced all 384.
+
+| 2.28B model | Valid /384 | Correct /384 | Kept /377 | Kept reversals /185 | Gained | Lost | Tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Unchanged | 384 | 189 | 187 | 2 | — | — | 2,304 |
+| Zero | 384 | 189 | 187 | 2 | 0 | 0 | 2,304 |
+| Work | 334 | 166 | 166 | 6 | 35 | 56 | 9,064 |
+| Reversed | 384 | 187 | 184 | 2 | 1 | 4 | 2,304 |
+| Direct-answer shift | 384 | 193 | 192 | 4 | 6 | 1 | 2,304 |
+
+The work edit finished every reply, but 50 replies fell outside the answer options. Of the 56 lost teacher successes, 26 became invalid replies and 30 became valid but wrong choices. This rules out timeouts as the cause. Even if the four extra reversals reflected better decisions, the edited model failed all 89 teacher cases requiring both opposite instructions to work.
+
+The direct-answer shift gained six teacher answers and lost one. It also preserved the two original reversals and gained two. It used the same number of tokens as the unchanged file. This small change on an exploratory panel needs replication. The [broader check](ACTIVATIONS.md#does-the-work-opening-intervention-improve-other-skills) evaluates both shifts on independent tasks in both request orders.
+
+### Did suppressing the comparison edit help outside the parcel task?
+
+**The context-sensitive edit removed all 95 timeouts at 2.28B. Its overall gain came from one task.** The earlier [gate test](#can-the-model-itself-tell-when-to-suppress-a-weight-edit) measured a change inside the model. Here the reloaded files generated answers independently. The students had 24 tokens for a direct answer. The 120B teacher had 768.
+
+| File | Correct /384 | Parcels /96 | Other three tasks /288 | Kept teacher answers /377 | Kept reversals /185 |
+|---|---:|---:|---:|---:|---:|
+| 2.28B unchanged | 191 | 48 | 143 | 188 | 1 |
+| 2.28B original two-channel edit | 152 | 60 | 92 | 152 | 15 |
+| 2.28B suppress after replies only | 196 | 61 | 135 | 196 | 19 |
+| 2.28B suppress in broader contexts | 199 | 64 | 135 | 199 | 20 |
+| 2.98B unchanged | 249 | 77 | 172 | 249 | 57 |
+| 2.98B suppress in broader contexts | 252 | 83 | 169 | 252 | 60 |
+
+The 2.28B context-sensitive file gained 57 teacher answers and lost 46 relative to the unchanged compact model. On the three non-parcel tasks it gained 37 and lost 42. Five replies were invalid. It recovered four of 137 teacher reversals on those tasks, including none on remaining inventory. All 16 other recovered reversals came from parcels.
+
+The 2.98B context-sensitive file gained 17 teacher answers and lost 14. Reversing the gate direction at that width retained 253 teacher answers, one more than the intended edit. At 2.28B the reversed direction retained just 110. The stronger internal suppression across both widths has yet to yield a consistent improvement across tasks.
+
+### Did the gate improvement repeat on the earlier comparisons?
+
+**At 2.28B both ways of suppressing the edit improved the score on both earlier panels.** The broader context gate gained 61 and lost 15 teacher answers on the first panel. On the repeat it gained 66 and lost 31. All four gated runs produced 384 valid replies at 24 tokens. The 120B teacher solved all 384 questions on each panel at 768 tokens.
+
+| File | First correct /384 | First reversals /192 | Repeat correct /384 | Repeat reversals /192 |
+|---|---:|---:|---:|---:|
+| 2.28B unchanged | 195 | 11 | 191 | 1 |
+| Original two-channel edit | 228 | 47 | 213 | 35 |
+| Suppress only after an answer | 236 | 53 | 232 | 48 |
+| Broader context gate | 241 | 58 | 226 | 46 |
+| Reverse the context gate | 152 | 19 | 126 | 11 |
+| 2.98B unchanged | 213 | 42 | 257 | 65 |
+| 2.98B broader context gate | 225 | 54 | 265 | 76 |
+
+The broader gate was the stronger compact edit on the first panel, while suppressing only after an answer did better on the repeat. Neither compact edit got both instructions right on any of the 96 repeat cases. The unchanged 2.98B model got ten. These are reused development panels. The [test with different task types](#did-suppressing-the-comparison-edit-help-outside-the-parcel-task) shows where the gain failed to carry over.
+
+### How stable were the small gains?
+
+**The work shift hurt on eleven problems and helped on two.** The direct-answer control gained on six and lost on one. We counted net changes on teacher successes in each of the 32 problems. All twelve variations of a problem stayed together. Ties can include offsetting gains and losses.
+
+| File and allowance | Improved | Tied | Declined | Net teacher answers | Middle 95% of resampled changes |
+|---|---:|---:|---:|---:|---:|
+| Work at 768 | 2 | 19 | 11 | −21 | −34 to −9 |
+| Direct-answer shift at 768 | 6 | 25 | 1 | +5 | +1 to +9 |
+| Block the first end at 768 | 3 | 15 | 14 | −19 | −31 to −7 |
+| Require sixteen at 768 | 6 | 9 | 17 | −16 | −25 to −6 |
+| Compact context gate at 24 | 12 | 12 | 8 | +11 | 0 to +22 |
+| Uncut context gate at 24 | 6 | 22 | 4 | +3 | −3 to +9 |
+
+The [resampling check](ACTIVATIONS.md#how-much-do-a-few-underlying-problems-affect-these-changes) keeps the same number of problems from each task. For complete teacher reversals the compact context gate gained 19, with a middle range of +11 to +27. Excluding parcels reduced the gain to three, with a range of −2 to +8.
+
+These ranges describe this panel. Trying many edits on only eight problems per family can make a small gain look unusually consistent. We [froze the files and drew 384 further questions](ACTIVATIONS.md#do-the-modest-gains-repeat-on-a-second-set-of-384-questions) to check both signals.
+
+### How soon do the two models diverge once work begins?
+
+**By the second token all 64 independent continuations had diverged.** We used 32 new pairs of questions and followed the [first seventeen choices](ACTIVATIONS.md#does-the-edit-recover-the-next-choice-or-only-suppress-stopping) of the uncut 2.98B model. The same 2.28B work edit started on all 64 questions and stayed active through the first four steps on every one. It chose the same first token as the uncut model on 31. None of those 31 matched the next step. The unedited model and the three matched controls stopped immediately on all 64 questions.
+
+**What if the models see exactly the same preceding work?** We supplied the uncut model’s earlier tokens and compared one fresh prediction from each file. From the second through seventeenth positions, the unchanged compact file agreed with 739 of the uncut model’s 1,024 next choices. The work edit agreed with 728. This conditional test gives the smaller file an advantage that it does not have when deployed.
+
+| Model | Step 2 /64 | Steps 3–4 /128 | Steps 5–8 /256 | Steps 9–17 /576 |
+|---|---:|---:|---:|---:|
+| Unchanged compact | 21 | 93 | 174 | 451 |
+| Zero | 21 | 93 | 174 | 452 |
+| Work | 21 | 93 | 174 | 440 |
+| Reversed | 21 | 93 | 173 | 454 |
+| Direct-answer shift | 21 | 93 | 174 | 452 |
+
+Changing the premise while holding the uncut prefix fixed changed the uncut next prediction on 142 of those 1,024 positions. The compact model matched the predictions on **both** premises at 54 positions and the work edit at 55. The extra agreement is too small to support a reasoning claim.
+
+For each model we compared next choices under the same replay procedure. The uncut replay itself differed from free generation at six of 1,088 positions including the opening. Repeating each reference under identical conditions reproduced every choice. Different sequences can solve the same problem. The [independent answer test](#did-the-repaired-work-starts-lead-to-better-answers) remains the measure of reasoning.
 
 ### Was the route failure a wrong choice or a failure to stop?
 
