@@ -3,6 +3,7 @@ set -eu
 cd "$(dirname "$0")"
 script=block_cut.py
 ram=4g
+mounts=()
 if [[ "${1:-}" == "--compare" ]]; then
     script=block_pair.py
     shift
@@ -21,6 +22,22 @@ elif [[ "${1:-}" == "--fork-sort" ]]; then
     shift
 elif [[ "${1:-}" == "--source-swap" ]]; then
     script=dense_source_pack.py
+    shift
+elif [[ "${1:-}" == "--budget-energy" ]]; then
+    script=dense_budget_outlier.py
+    shift
+elif [[ "${1:-}" == "--budget-cases" ]]; then
+    script=dense_budget_cases.py
+    mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
+    ram=2g
+    shift
+elif [[ "${1:-}" == "--budget-export" ]]; then
+    script=dense_budget_pack.py
+    ram=6g
+    shift
+elif [[ "${1:-}" == "--budget-gram" ]]; then
+    script=dense_budget_gram.py
+    ram=6g
     shift
 elif [[ "${1:-}" == "--verdict-basis" ]]; then
     script=dense_verdict_basis.py
@@ -46,4 +63,4 @@ exec docker run --rm --network=none --memory="$ram" --memory-swap="$ram" --cpus=
     -e PYTHONPATH=/work/.local/extra:/work/.local/llama.cpp/gguf-py:/work/.local/gguf-deps \
     -e HF_HUB_OFFLINE=1 -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 \
     -e MALLOC_ARENA_MAX=2 -e OMP_NUM_THREADS=2 -e OPENBLAS_NUM_THREADS=2 \
-    -v "$PWD:/work" -w /work --entrypoint python3 "${TORCH_IMAGE:-galaxy:26.11}" -u "$script" "$@"
+    "${mounts[@]}" -v "$PWD:/work" -w /work --entrypoint python3 "${TORCH_IMAGE:-galaxy:26.11}" -u "$script" "$@"

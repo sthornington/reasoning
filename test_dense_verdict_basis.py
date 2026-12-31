@@ -52,7 +52,7 @@ class Deployment(unittest.TestCase):
         for panel in trial.t.PANELS:
             jobs.extend(trial.jobs(panel))
         jobs.extend(unrelated.jobs())
-        self.assertEqual(len(jobs), 36)
+        self.assertEqual(len(jobs), 38)
         remaining = {w.marker for w in jobs}
         keys = {w.key for w in jobs}
         self.assertEqual(len(remaining), len(jobs))

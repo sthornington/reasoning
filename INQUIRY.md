@@ -1,6 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**Sorting made room for the learned correction inside both original files.** Across 480 comparisons the [four-slot version](#can-we-keep-the-gains-at-the-original-size) repeated every response from the larger adapter. The unedited students still got some questions right that the edited versions missed. We have a way to make this particular change at no size cost. We have yet to show broad reasoning transfer or further compression.
+**The 120B teacher solved all eight goals in a [game about choosing what to ask](#can-the-student-tell-which-question-to-ask). Neither student solved one.** With time to work, the teacher recognized exactly when an observation would resolve uncertainty. On four fitting boards its estimates gave the same training targets as the exact solver. We have yet to transfer that skill to a student.
+
+**Three 2.20B files saved 29.4% of the wider student's bytes. All three lost every one of its 205 correct judgments.** With both records supplied and no lookups left, [the narrower files tried to search again](#what-did-the-220b-files-lose). These files tested a new allocation of channels on the original wider student. They did not use the verdict correction below.
+
+**The learned verdict direction still fits inside both original files.** Across 480 comparisons the [four-slot version](#can-we-keep-the-gains-at-the-original-size) repeated every response from the larger adapter. The unedited students still got some questions right that the edited versions missed. Dropping the strongest perpendicular direction instead gave essentially the same scores. The result supports reserving a direction for the verdict. It gives little evidence for choosing the weakest direction to remove. We have yet to show broad reasoning transfer or further compression.
 
 **A small change in where the student writes a verdict helped on four development exhibits.** On 80 questions, [Union rose from 59 to 64 correct and Local from 34 to 50](#can-a-smaller-student-learn-a-verdict-and-still-cite-its-evidence). Both students also lost previously correct answers. The deliberating teacher solved all 80. The first version of this edit cost under 93 kB per file.
 
@@ -11702,6 +11706,10 @@ Each group requires four correct answers and citations across two opposite quest
 
 The direct teacher and students had a limit of 24 generated tokens. The teacher's second run enabled thinking and raised the limit to 768. It used 27,539 generated tokens across the panel, up from 2,400. Both mode and budget changed, so the experiment cannot identify the effect of extra tokens alone. These are simulated records on 12 development names. Neither retrieval skill nor transfer to new domains follows from the perfect run. The [paired results](reports/cognition.md#does-the-student-use-the-relevant-record-at-and-around-a-tie) show overlap at each distance and changes in verdict as the extra record moves.
 
+**The short-answer teacher made 175 errors on two new tests despite citing the correct observation every time.** With a 24-token limit it solved 161 of 240 temperature comparisons and 288 of 384 questions about a specified month. It kept all answers correct in ten of 60 temperature groups and 16 of 48 month groups. The [new tests](ACTIVATIONS.md#does-teacher-supervision-survive-a-new-measurement-and-a-changed-question) change the measurement or the wording and still supply the evidence. They test what happens after retrieval.
+
+**The deliberating teacher corrected all 79 temperature errors.** At 768 tokens it answered all 240 questions correctly, including all four versions of every comparison. Generated tokens rose from 2,400 to 33,660 and time after startup rose from 59 to 338 seconds. The two runs used the same evidence. The students have yet to show that they can recover these decisions in a short reply.
+
 ### What happens if the extra value crosses only one number?
 
 **Wide Dual changed 20 of 32 verdicts when the extra number crossed the relevant measurement alone. It changed none when the extra number crossed only the threshold.** In each case we edited one digit in a record from another month. The question, the target observation, the card and all other text stayed fixed. The original comparison was always true or always false across this change.
@@ -11759,9 +11767,11 @@ Wide Dual chose the right probe four times in eight attempts and Union twice. Ea
 
 **The scoring rule could supply the apparent intelligence.** An agent that always predicts four zeros ranks the best probe first on all eight goals when the evaluator gives credit only for correct answers on determinate outcomes. It always gets two outcomes right on the informative probe, one on the partial probe and none on the third. We caught this before running either student and [added a second ranking](ACTIVATIONS.md#can-the-student-learn-which-observation-will-settle-a-question) based solely on the model's own predictions of certainty. The constant agent fails that check on every goal.
 
-**The 120B teacher answered all 13 requests it completed correctly. Nineteen of 32 timed out.** It completed one of eight opening requests and 12 of 24 forced probes. It never completed the right opening and its four answers for the same goal. Just one goal qualified for the proposed teaching signal, below the six required. We are withholding training on these scores.
+**At 768 tokens the 120B teacher answered all 13 requests it completed correctly. Nineteen of 32 timed out.** It completed one of eight opening requests and 12 of 24 forced probes. It never completed the right opening and its four answers for the same goal. Just one goal qualified for the proposed teaching signal, below the six required. We excluded these scores from training.
 
-The [follow-up](ACTIVATIONS.md#is-the-120b-teacher-running-out-of-time-on-the-one-probe-game) repeats every question at 2,048 tokens with deliberation, and at 24 tokens in direct mode. We will check whether the longer run preserves all 13 successes and meets the same qualification criterion. Each budget stands on its own.
+**At 2,048 tokens the teacher got all 32 requests right.** It retained all 13 earlier successes. It chose the right opening on all eight goals, gave the correct bit in all 48 cases where the echo settled the question and recognized all 48 cases where it did not. Both rankings chose correctly on every goal. This [follow-up](ACTIVATIONS.md#is-the-120b-teacher-running-out-of-time-on-the-one-probe-game) used 27,645 generated tokens and took 351 seconds after startup. The context limit also increased. In direct mode with a limit of 24 tokens it got three openings and zero complete probe replies right. The students also had 24 tokens per reply.
+
+The teacher's predicted certainty, its verified answers and an exact calculation produced identical probe scores on all eight goals. That makes it impossible to assign a later gain on those targets uniquely to the teacher. The [expanded test](ACTIVATIONS.md#how-do-we-expand-the-successful-teacher-pilot) adds twelve boards and checks for duplicate targets before student training. At least 24 of 32 goals must qualify across the full set. None of these fitting results establishes transfer.
 
 The [pilot table](reports/cognition.md#which-digit-acts-as-the-other-operand) distinguishes choosing the probe, predicting its outcomes and marking ambiguous echoes. Each of four boards appears twice with different goals. This is a small fitting sample for testing a possible teaching signal.
 
@@ -11807,6 +11817,38 @@ Runtime buffers include the model, adapter, KV cache and computation. The [gener
 **Why the earlier fit failed.** On Union the original four output directions gave the correct first token for 146 of 160 fitting prompts after the edit. At one later position per prompt, after supplying the correct beginning, the same file predicted only 74 of 160 continuation tokens. The independent write predicted all 160. On Local the constrained fit won every binary comparison on those prompts but gave a valid verdict as the top token only 94 times. This [token test](ACTIVATIONS.md#where-does-the-short-answer-break) separates the first decision from completing the answer.
 
 Both independent writes kept the original first-token successes on 96 protected tool histories. On a separate 96 training histories, Union lost four successes and gained none. Local gained eight and lost six. These are single-token probes. The [broader checks](ACTIVATIONS.md#do-verdict-edits-spare-unrelated-reasoning-and-play) test whether both writes preserve unrelated reasoning, evidence use and games. Both students come from the same parent. A different model family would give a stronger test of the method.
+
+### Do the teacher and the sorting order both matter?
+
+Give the same learning rule different teacher answers. Use the original size for every file. The 120B teacher made 44 different choices across 160 training questions when allowed to deliberate. On these examples the deliberating teacher matched the exact labels. The results cannot distinguish that teacher from an exact solver.
+
+| Training signal or control | Union correct of 80 | Union groups of 20 | Local correct of 80 | Local groups of 20 |
+|---|---:|---:|---:|---:|
+| Original | 59 | 7 | 34 | 0 |
+| Reorganize and remove only | 59 | 7 | 34 | 0 |
+| Direct teacher | 59 | 7 | 38 | 1 |
+| Shuffled deliberating teacher | 17 | 0 | 30 | 1 |
+| Deliberating teacher | 64 | 8 | 50 | 5 |
+| Same teacher, drop the strongest perpendicular direction | 65 | 8 | 50 | 5 |
+
+The deliberating teacher produced the best complete-group counts on this comparison. **The test gave no advantage to removing the weakest direction.** Dropping the strongest instead changed only one recorded response on Union and none on Local, across all 240 items per file. Even the strongest perpendicular output can be largely irrelevant to this task. [Other reasoning and games](ACTIVATIONS.md#could-the-largest-adapter-output-be-dispensable-for-the-comparison-alone) test what else might have changed. Reloading the original file recovered every response on both layouts.
+
+### What did the 2.20B files lose?
+
+**All three files lost the decision to submit a judgment.** Each saw the same 240 simulated comparisons. Both measurements were visible and the message explicitly said no lookups remained. The 120B teacher solved 240 with deliberation and 175 directly. The table gives results for the wider student and three smaller exports. The first-word counts include malformed requests. A timeout has no recorded first word.
+
+| File | Parameters | Bytes | Allocated buffers in MiB | Correct | Complete groups of 60 | Starts with WEB | Starts with FACT |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Wide Dual | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 205 | 29 | 0 | 0 |
+| Protect worst error | 2,202,631,168 | 1,074,808,192 | 3,157.53 | 0 | 0 | 210 | 0 |
+| Minimize mean error | 2,202,631,168 | 1,074,808,192 | 3,157.53 | 0 | 0 | 239 | 0 |
+| Even allocation | 2,202,631,168 | 1,074,808,064 | 3,157.52 | 0 | 0 | 0 | 240 |
+
+Each compact export has 416 groups of 256 channels across 26 feed-forward layers. We changed where to spend the groups while holding the total parameter count, precision and adapter rank constant. A variable-width file uses 128 more bytes for its header. We verified all retained quantized blocks and matching adapter slices against the wider file. The [measurements](reports/cognition.md#which-digit-acts-as-the-other-operand) separate elapsed time, output length and allocated buffers. The model that always attempted FACT generated fewer tokens than Dual. Its shorter elapsed time cannot be interpreted as faster successful reasoning.
+
+**Protecting the most damaged activation worked only at the larger budget on this diagnostic.** With 598 groups, corresponding to 2.63B parameters, the worst relative squared output error on separate histories was 0.252 when explicitly protected, 0.566 when minimizing average error and 0.266 with even allocation. With 416 groups the corresponding errors were 0.719, 0.719 and 0.707. These [local measurements](ACTIVATIONS.md#does-protecting-the-most-damaged-computation-help-a-substantially-narrower-file) keep the input to each layer unchanged. Whole-model generation recomputes every layer.
+
+At layer 2, dropping channel group 14 when moving from 21 to 20 groups raised the error on changes halfway through the calculations from 0.163 to 0.551. The error increased on 31 of 32 pairs, but one pair contributed 91.8% of the increase. Omitting one pair at a time put the increase between 0.088 and 0.426. We found the site by examining these cases. We do not yet know if this group explains any failure to answer. The [independent replication](ACTIVATIONS.md#does-group-14-at-layer-2-change-the-next-calculation-step) tests the effect on actual next-token choices. A [separate intervention](ACTIVATIONS.md#did-the-smaller-files-lose-the-comparison-or-the-decision-to-stop-searching) tests whether the 2.20B files can finish the citation if the initial verdict is supplied.
 
 ### Can the two students follow a change of rule?
 

@@ -614,6 +614,7 @@ def edit_results():
 
 
 def report():
+    import dense_budget_report as budget
     import dense_deliberation_report as distilled
     import dense_number_report as previous
 
@@ -624,6 +625,7 @@ def report():
         *months(),
         *edit_results(),
         *distilled.report(),
+        *budget.report(),
         *guard(),
         *outcomes(results),
         *previous.broad(card.panel.AXIS),

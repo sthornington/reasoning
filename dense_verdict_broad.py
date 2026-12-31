@@ -12,7 +12,14 @@ from width_study import read
 
 t, v, d = a.t, a.v, a.d
 p, b, h, s = panel.p, panel.b, panel.h, panel.s
-FREE, PAD, LONG, DROP, REOPEN = ARMS = (v.f.FREE, v.f.PAD, v.LONG, v.DROP, v.RESET)
+FREE, PAD, LONG, DROP, WRONG, REOPEN = ARMS = (
+    v.f.FREE,
+    v.f.PAD,
+    v.LONG,
+    v.DROP,
+    v.WRONG,
+    v.RESET,
+)
 
 
 def marker(k, arm):
@@ -123,7 +130,7 @@ def run(k, arm):
 def jobs():
     from campaign import Work
 
-    for arm in (LONG, FREE, DROP, PAD, REOPEN):
+    for arm in (LONG, FREE, WRONG, DROP, PAD, REOPEN):
         for k in d.FILES:
             needs = [prior(k), runner(arm).marker(k, arm, t.BOUND)]
             if arm == REOPEN:

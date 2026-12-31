@@ -455,6 +455,15 @@ def sequence_jobs():
                             import dense_breadth_control
                             import dense_bridge
                             import dense_bridge_trial
+                            import dense_budget_broad
+                            import dense_budget_force
+                            import dense_budget_gram
+                            import dense_budget_intervene
+                            import dense_budget_outlier
+                            import dense_budget_pack
+                            import dense_budget_plan
+                            import dense_budget_trace
+                            import dense_budget_trial
                             import dense_card_engine
                             import dense_card_joint
                             import dense_card_layers
@@ -572,6 +581,7 @@ def sequence_jobs():
                             import dense_predict_trial
                             import dense_preference
                             import dense_prefix
+                            import dense_probe_expand
                             import dense_quiet_capture
                             import dense_quiet_fit
                             import dense_quiet_trial
@@ -1051,18 +1061,33 @@ def sequence_jobs():
                                     basis_runs = list(dense_basis_trial.jobs(verdict.BOUND))
                                     yield from basis_runs[:4]
                                     yield from month_trials[5:]
+                                    yield dense_budget_trace.job()
                                     yield from basis_runs[4:]
+                                    yield dense_budget_gram.job()
+                                    yield dense_budget_plan.job()
+                                    yield dense_budget_pack.job()
+                                    cost_trials = list(dense_budget_trial.jobs(verdict.BOUND))
+                                    yield from cost_trials[:4]
                                     yield dense_deliberation_teacher.job()
                                     transfer = list(verdict.jobs(verdict.TRANSFER))
+                                    opening_trials = list(dense_budget_force.jobs())
+                                    yield from opening_trials[:5]
+                                    yield from dense_budget_intervene.jobs()
+                                    yield dense_budget_outlier.job()
                                     yield from transfer[:2]
                                     yield from transfer[8:12]
+                                    yield dense_probe_expand.job()
+                                    yield from cost_trials[4:]
+                                    yield from opening_trials[5:]
                                     sorted_transfer = list(dense_basis_trial.jobs(verdict.TRANSFER))
                                     yield from sorted_transfer[:4]
                                     card_panels = list(dense_card_panel.jobs())
                                     yield card_panels[0]
                                     verdict_reasoning = list(dense_verdict_broad.jobs())
                                     yield from verdict_reasoning[:4]
+                                    yield from dense_budget_broad.jobs()
                                     yield from sorted_transfer[4:]
+                                    yield from dense_budget_trial.jobs(verdict.TRANSFER)
                                     yield from transfer[2:8]
                                     yield from transfer[12:]
                                     yield from verdict_reasoning[4:]

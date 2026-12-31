@@ -112,6 +112,8 @@ def controls(arm, available):
         yield f.FREE
         if arm == "sorted long" and "sorted remove" in available:
             yield "sorted remove"
+        if arm == "sorted wrong" and "sorted long" in available:
+            yield "sorted long"
 
 
 def broad():
@@ -126,7 +128,7 @@ def broad():
         if not any(r.marker(k, arm).is_file() for arm in r.ARMS):
             continue
         scores = {}
-        for arm in (f.BASE, r.PAD, r.FREE, r.DROP, r.LONG, r.REOPEN):
+        for arm in (f.BASE, r.PAD, r.FREE, r.DROP, r.LONG, r.WRONG, r.REOPEN):
             if arm != f.BASE and not r.marker(k, arm).is_file():
                 continue
             cfg, runs, records = (
@@ -136,7 +138,13 @@ def broad():
             scores[arm] = hits
             for ref in (
                 f.BASE,
-                r.PAD if arm == r.FREE else r.DROP if arm == r.LONG else None,
+                r.PAD
+                if arm == r.FREE
+                else r.DROP
+                if arm == r.LONG
+                else r.LONG
+                if arm == r.WRONG
+                else None,
             ):
                 if ref not in scores:
                     continue
@@ -164,7 +172,7 @@ def broad():
                     )
                 )
     return [
-        "**Other reasoning and play.** The [existing panel](ACTIVATIONS.md#do-verdict-edits-spare-unrelated-reasoning-and-play) includes 112 pairs of problems and 24 games. The two orderings must agree. Long here uses the sorted four-slot write. Free uses the independent write with extra space. Gained and lost refer to the teacher's successes relative to the named control.",
+        "**Other reasoning and play.** The [existing panel](ACTIVATIONS.md#do-verdict-edits-spare-unrelated-reasoning-and-play) includes 112 pairs of problems and 24 games. The two orderings must agree. Long here uses the sorted four-slot write. Free uses the independent write with extra space. Wrong drops the strongest perpendicular direction. Gained and lost refer to the teacher's successes relative to the named control.",
         "",
         "| File | Rule | Control | Skill | Solved | Teacher | Kept | Missed | Gained | Lost |",
         "|---|---|---|---|---:|---:|---:|---:|---:|---:|",
