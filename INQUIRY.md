@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**Supplying the shared attention values changed actual decisions on just one student.** [Guided solved 82 of 96 conflicts with its opening verdicts. Peak solved one](#what-happens-if-we-change-the-part-both-questions-share). This intervention still required a 3.25B donor and two versions of the question.
+**One independent edit recovered 31 of 96 decisions that had to reverse when the evidence changed.** [Training only on the average correction improved Guided from zero pairs to 31. Peak stayed at zero](#did-the-saved-attention-edit-work-alone). The earlier [120B-trained comparison method](#what-did-the-120b-teacher-add) still leads with 68 and 40. Neither meets our conservation target.
 
-**Both 2.63B students can start a reply, yet neither changed its decision reliably after the transfer.** [The first panel shows how a strong preference for NO overwhelms the comparison](#why-does-the-model-keep-answering-no). We are testing whether a small edit to the attention weights can restore complete answers on a single question.
+**Supplying the shared attention values during inference helped one student much more.** [Guided solved 82 of 96 conflicts with its opening verdicts. Peak solved one](#what-happens-if-we-change-the-part-both-questions-share). This intervention still required a 3.25B donor and two versions of the question.
+
+**Both 2.63B students can start a reply, yet transferring only the difference between the two questions failed.** [The first panel shows how a strong preference for NO overwhelms the comparison](#why-does-the-model-keep-answering-no).
 
 **We transferred a change in the comparison score on 192 of 192 conflicting pairs.** [The 2.20B student still chose neither YES nor NO](#what-can-a-change-of-month-tell-us-about-attention). This required a 3.25B donor and both versions of the question. The independent student remains far from the target.
 
@@ -13207,6 +13209,33 @@ In Guided the preference for NO dropped from 96.79% of squared verdict scores to
 The shared part includes the question wording and the evidence. It can contain information about how the two versions of the question are related. This experiment cannot tell us how well a fixed correction would work. It also counts only opening tokens, so a wrong measurement later in the answer is still possible.
 
 We use activations from the first twelve stations to fit changes to 25 value projections, adding 409,600 parameters. At evaluation the saved student sees one question at a time. It must include the right card number and measurement. We also [test changed wording and reversed comparisons](ACTIVATIONS.md#can-the-independent-value-edit-handle-reversed-questions). The 120B teacher solved all four variants in 48 of 96 groups at the short budget and 78 at the longer budget.
+
+### Did the saved attention edit work alone?
+
+**The full edit failed on both students. A control helped Guided.** We asked each exported model for a complete answer on 384 questions from the twelve stations excluded from fitting. The donor was absent. The model had to give the right verdict, card and measurement. Half the questions belonged to pairs where switching the month had to reverse the verdict. The 120B teacher with the longer budget solved all 384, including all 96 conflict pairs. The shorter budget solved 376 questions.
+
+| Student and fit | Valid | Right citation | Complete | Conflict pairs | Gained | Lost | Missed teacher at 24 tokens | Missed teacher at 768 tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Guided original | 373 | 331 | 163 | 0 | — | — | 213 | 221 |
+| Guided full | 384 | 365 | 180 | 0 | 18 | 1 | 196 | 204 |
+| Guided difference only | 384 | 360 | 177 | 0 | 16 | 2 | 199 | 207 |
+| Guided average only | 384 | 377 | 221 | 31 | 59 | 1 | 155 | 163 |
+| Peak original | 383 | 256 | 112 | 0 | — | — | 264 | 272 |
+| Peak full | 187 | 165 | 76 | 0 | 34 | 70 | 300 | 308 |
+| Peak difference only | 384 | 322 | 148 | 0 | 42 | 6 | 228 | 236 |
+| Peak average only | 381 | 369 | 180 | 0 | 75 | 7 | 196 | 204 |
+
+The average-only control used the same inputs as the full fit. It learned only the average correction to the two value vectors at each training position. The new fit used no verdict labels. Both students already had an earlier adapter learned from teacher demonstrations. Guided improved on conflicts at eleven of twelve stations but lost one previously solved same-answer pair. Peak improved its citations by 113 and still failed to switch correctly on any conflict. The training data and both layouts share a template. This result needs a new task before we can judge its reach.
+
+When we assigned the full corrections to unrelated stations in random order, neither layout produced a valid submission on the 384 questions. This control shows that the fit is sensitive to how the examples are matched. Losing the entire answer format makes it a weak test of reasoning. The original and zero-update files provide stronger comparisons here.
+
+The full Guided fit answered NO 384 times. The difference-only fit on Peak also answered NO 384 times, even as it gained 66 correct citations. The decision failure was already visible on the stations used to fit Guided. Its full edit answered NO on all 384 of those as well. Changing stations cannot explain the entire gap between the live intervention and the saved file.
+
+Both zero-update controls and both final reloads of the original reproduced every original response in both orders. Each exported edit increased the student from 2,632,359,936 to 2,632,769,536 stored parameters and added 822,528 bytes, bringing the files to 1,260,808,832 bytes. Reported model, adapter, cache and compute buffers rose from 3,334.12 to 3,334.90 MiB. The full Guided fit took 27.14 and 27.44 seconds for two runs of 768 prompts each, compared with 26.06 and 25.93 for the original. These are [batch timings on the GB10](reports/cognition.md).
+
+The donor supplied values only from the changed digit onward. The saved update acts everywhere. We are [testing the effect of changing earlier positions separately](ACTIVATIONS.md#did-the-learned-edit-change-too-much-of-the-prompt).
+
+**Can we use the stronger verdicts with the stronger citations?** The earlier 120B-trained comparison method got 367 verdicts right on Guided and 346 on Peak. Across the same questions, those correct verdicts overlap the new average-only fit's correct citations on 360 Guided questions and 333 Peak questions. These counts combine two sets of stored answers after inspection. They only motivate a [test of both edits inside one model](ACTIVATIONS.md#can-the-earlier-verdict-and-the-newer-citations-coexist-in-one-file). Changing the attention values may also change the verdict.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

@@ -55,6 +55,9 @@ elif [[ "${1:-}" == "--game-certainty" ]]; then
     script=dense_sufficiency.py
     ram=1750m
     shift
+elif [[ "${1:-}" == "--value-product" ]]; then
+    script=dense_value_product.py
+    shift
 elif [[ "${1:-}" == "--value-write" ]]; then
     script=dense_value_write.py
     shift

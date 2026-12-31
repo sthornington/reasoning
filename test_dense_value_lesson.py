@@ -125,3 +125,49 @@ class Trace(unittest.TestCase):
             )
         )
         self.assertEqual(len({w.marker for w in order.jobs()}), 10)
+
+    def test_scope_comparisons_and_recovery(self):
+        import dense_value_scope as scope
+
+        yes, no = capture.base.cases.n.YES, capture.base.cases.n.NO
+        row = [yes, 3, 1, no, 0, 1]
+        x = [row * 14] * 192
+        reference = [row * 14 + [0.0]] * 192
+        earlier = [row * 12] * 192
+        scores = scope.decode(x, reference, earlier)
+        self.assertEqual(scores[1]["donor"][0], (yes, 2))
+        earlier[-1] = earlier[-1].copy()
+        earlier[-1][61] = 1.25
+        with self.assertRaises(ValueError):
+            scope.decode(x, reference, earlier)
+        gold = [yes, no, yes, yes] * 96
+        neutral = [(yes, 1)] * 384
+        correct = [(i, 1 if i == yes else -1) for i in gold]
+        a = {k: neutral for k in scope.MODES}
+        a.update(suffix=correct, donor=correct)
+        self.assertEqual(scope.summary([a, a], gold)["suffix"][-1], "yes")
+        self.assertEqual(
+            scope.summary([a, {**a, "mixed": correct}], gold)["donor"][-1], "no"
+        )
+
+    def test_composition_keeps_product_and_reverses_once(self):
+        import numpy as np
+
+        import dense_value_product as prod
+
+        original = {"blk.25.ffn_down.weight.lora_a": np.zeros((4, 8), np.float16)}
+        product = {k: v + 1 for k, v in original.items()}
+        edit = original.copy()
+        for j in range(1, 26):
+            edit[f"blk.{j}.attn_v.weight.lora_a"] = np.ones((4, 3072), np.float16)
+            edit[f"blk.{j}.attn_v.weight.lora_b"] = np.ones((1024, 4), np.float16)
+        for reverse in [True, False]:
+            combined = prod.combine(product, original, edit, reverse)
+            for k, v in combined.items():
+                self.assertTrue(
+                    (v == (-1 if reverse and k.endswith("_b") else 1)).all()
+                )
+        edit.update(product)
+        with self.assertRaises(ValueError):
+            prod.combine(product, original, edit)
+        self.assertEqual(len({w.marker for w in prod.jobs()}), 10)

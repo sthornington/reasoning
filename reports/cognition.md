@@ -54867,6 +54867,58 @@ Time and token totals cover all 768 prompts per order. Buffers sum model, adapte
 | peak-23 | full | 96 | 4 | 4 | 0 | 2 | 48 | 0 | 0 | 4 | 4 | no |
 | peak-23 | swapped | 0 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
 
+**Can one saved student use the attention change on its own?** [One exported adapter per file](ACTIVATIONS.md#can-a-single-student-learn-the-change-and-the-shared-context). Fitting uses only the first twelve stations. Counts cover 384 replies on the other twelve stations. Conflict and Equal require two complete answers out of 96 pairs each. Up counts stations with more conflict pairs solved. Gains and losses compare individual answers with the original. Missed 24 and 768 count lost teacher successes. Zero and restore must reproduce every original answer in both orders.
+
+| Layout | File | Valid | Correct | Cited | Solved | Conflict | Equal | Up | Gained | Lost | Missed 24 | Missed 768 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | guided-23-joint | 373 | 186 | 331 | 163 | 0 | 46 | 0 | 0 | 0 | 213 | 221 |
+| guided-23 | zero | 373 | 186 | 331 | 163 | 0 | 46 | 0 | 0 | 0 | 213 | 221 |
+| guided-23 | full | 384 | 192 | 365 | 180 | 0 | 48 | 0 | 18 | 1 | 196 | 204 |
+| guided-23 | contrast | 384 | 193 | 360 | 177 | 0 | 48 | 0 | 16 | 2 | 199 | 207 |
+| guided-23 | center | 384 | 226 | 377 | 221 | 31 | 47 | 11 | 59 | 1 | 155 | 163 |
+| guided-23 | mismatch | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 163 | 376 | 384 |
+| guided-23 | restore | 373 | 186 | 331 | 163 | 0 | 46 | 0 | 0 | 0 | 213 | 221 |
+| peak-23 | peak-23-joint | 383 | 192 | 256 | 112 | 0 | 19 | 0 | 0 | 0 | 264 | 272 |
+| peak-23 | zero | 383 | 192 | 256 | 112 | 0 | 19 | 0 | 0 | 0 | 264 | 272 |
+| peak-23 | full | 187 | 96 | 165 | 76 | 0 | 17 | 0 | 34 | 70 | 300 | 308 |
+| peak-23 | contrast | 384 | 192 | 322 | 148 | 0 | 39 | 0 | 42 | 6 | 228 | 236 |
+| peak-23 | center | 381 | 191 | 369 | 180 | 0 | 48 | 0 | 75 | 7 | 196 | 204 |
+| peak-23 | mismatch | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+| peak-23 | restore | 383 | 192 | 256 | 112 | 0 | 19 | 0 | 0 | 0 | 264 | 272 |
+
+Each timing covers all 768 prompts in one order. Buffers include model, adapter, cache and compute allocations. guided-23 failed the full transfer test. peak-23 failed the full transfer test.
+
+| File | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---:|---:|---:|---:|---:|
+| guided-23/guided-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 7665 | 26.06 |
+| guided-23/guided-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 7665 | 25.93 |
+| guided-23/zero | first | 2632769536 | 1260808832 | 3334.90 | 7665 | 27.23 |
+| guided-23/zero | reverse | 2632769536 | 1260808832 | 3334.90 | 7665 | 27.36 |
+| guided-23/full | first | 2632769536 | 1260808832 | 3334.90 | 7680 | 27.14 |
+| guided-23/full | reverse | 2632769536 | 1260808832 | 3334.90 | 7680 | 27.44 |
+| guided-23/contrast | first | 2632769536 | 1260808832 | 3334.90 | 7688 | 27.87 |
+| guided-23/contrast | reverse | 2632769536 | 1260808832 | 3334.90 | 7688 | 27.85 |
+| guided-23/center | first | 2632769536 | 1260808832 | 3334.90 | 7678 | 27.73 |
+| guided-23/center | reverse | 2632769536 | 1260808832 | 3334.90 | 7678 | 27.79 |
+| guided-23/mismatch | first | 2632769536 | 1260808832 | 3334.90 | 18432 | 36.67 |
+| guided-23/mismatch | reverse | 2632769536 | 1260808832 | 3334.90 | 18432 | 36.69 |
+| guided-23/restore | first | 2632359936 | 1259986304 | 3334.12 | 7665 | 26.46 |
+| guided-23/restore | reverse | 2632359936 | 1259986304 | 3334.12 | 7665 | 26.38 |
+| peak-23/peak-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.40 |
+| peak-23/peak-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.29 |
+| peak-23/zero | first | 2632769536 | 1260808832 | 3334.90 | 7676 | 26.83 |
+| peak-23/zero | reverse | 2632769536 | 1260808832 | 3334.90 | 7676 | 26.79 |
+| peak-23/full | first | 2632769536 | 1260808832 | 3334.90 | 5960 | 26.20 |
+| peak-23/full | reverse | 2632769536 | 1260808832 | 3334.90 | 5960 | 26.08 |
+| peak-23/contrast | first | 2632769536 | 1260808832 | 3334.90 | 7680 | 27.01 |
+| peak-23/contrast | reverse | 2632769536 | 1260808832 | 3334.90 | 7680 | 27.03 |
+| peak-23/center | first | 2632769536 | 1260808832 | 3334.90 | 7565 | 27.21 |
+| peak-23/center | reverse | 2632769536 | 1260808832 | 3334.90 | 7565 | 26.93 |
+| peak-23/mismatch | first | 2632769536 | 1260808832 | 3334.90 | 14124 | 34.86 |
+| peak-23/mismatch | reverse | 2632769536 | 1260808832 | 3334.90 | 14124 | 35.32 |
+| peak-23/restore | first | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.57 |
+| peak-23/restore | reverse | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.58 |
+
 **How much of the verdict score follows each rule?** [Split the score into independent components](ACTIVATIONS.md#which-part-of-the-comparison-reaches-the-score) per station and order. Bias is the mean YES minus NO score. Equal and Conflict give the mean signed score where the readings agree or disagree. Percentages divide the total squared scores across these three components and the residual. Positive counts stations with a positive conflict coefficient in both orders. These are score measurements only.
 
 | Set | File | Change | Bias | Equal | Conflict | Bias % | Equal % | Conflict % | Residual % | Positive /12 |

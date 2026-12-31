@@ -43,6 +43,8 @@ import dense_sufficiency_fit as sufficiency
 import dense_value_lesson as value_lesson
 import dense_value_modes as value_modes
 import dense_value_order as value_order
+import dense_value_product as value_product
+import dense_value_scope as value_scope
 import dense_value_trial as value_trial
 from followups import row
 
@@ -215,7 +217,9 @@ def report():
         *curve_refit.report(),
         *memory_layout.report(),
         *value_lesson.report(),
-        *value_trial.report(),
+        *(line.rstrip() for line in value_trial.report()),
         *value_modes.report(),
-        *value_order.report(),
+        *(line.rstrip() for line in value_order.report()),
+        *value_scope.report(),
+        *value_product.report(),
     ]

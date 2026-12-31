@@ -737,6 +737,8 @@ def sequence_jobs():
                             import dense_value_lesson
                             import dense_value_order
                             import dense_value_probe
+                            import dense_value_product
+                            import dense_value_scope
                             import dense_value_score
                             import dense_value_trial
                             import dense_value_write
@@ -1417,6 +1419,8 @@ def sequence_jobs():
                                     yield from dense_value_write.jobs()
                                     yield from dense_value_trial.jobs()
                                     yield from dense_value_order.jobs()
+                                    yield from dense_value_scope.jobs()
+                                    yield from dense_value_product.jobs()
                                     yield from policy[6:10]
                                     yield from policy[28:30]
                                     yield from clamps[2:]
