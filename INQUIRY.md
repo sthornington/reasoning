@@ -1,8 +1,12 @@
 # Can the student conserve reasoning and tool use?
 
-**[Restoring the final token recovered nine to eleven of twelve verdict pairs](#which-token-carries-the-recoverable-part-of-the-decision)** where five compact files each solved zero. This test requires an uncut donor at inference. We have exported four weight edits that run independently to test how much of the effect can be learned.
+**[A weight-only repair took the 2.28B file from zero to five successful searches](#could-the-smaller-model-learn-the-final-correction)** out of 188 solved by the teacher. The wrong-donor control solved three of those same five. The uncut 2.98B file solved 88.
 
-**[The protected 2.98B edit gained three games and lost five unaided pairs](#does-the-comparison-edit-generalize-to-reasoning-and-games).** The [next four cuts](#do-the-weights-look-different-when-we-sample-earlier-tokens) test whether the information at the changed premise can guide compression. Each file has 2,278,835,968 parameters and costs 1,097,882,240 bytes with its adapter.
+**[Selecting the 2.28B weights again](#did-choosing-different-weights-restore-correct-decisions) produced 19 correct and 18 incorrect reversals on the shifted panel.** The uncut student got 65 right and zero wrong. All four [new fits](#do-the-weights-look-different-when-we-sample-earlier-tokens) failed all 188 searches solved by the teacher.
+
+**[Restoring the final token recovered nine to eleven of twelve verdict pairs](#which-token-carries-the-recoverable-part-of-the-decision)** where five compact files each solved zero. This requires an uncut donor at inference.
+
+**[The protected 2.98B edit gained three games and lost five unaided pairs](#does-the-comparison-edit-generalize-to-reasoning-and-games).** Those results come from a broader test that includes unaided reasoning, interactive games and evidence use.
 
 **[The 2.28B model lost the ability to follow many changes of premise](#what-survived-the-cut-to-228b).** We cut file size by 21.4%. Fitting the scales of surviving weights roughly halved the average error inside individual layers. On the first panel it answered both sides of only eleven of 192 premise changes correctly, down from 42. It also lost all 88 teacher searches that the uncut control solved. The [broader uncut comparison](#does-removing-only-padding-preserve-behavior) also showed a large gap between the 2.98B and 3.25B students on games.
 
@@ -1624,6 +1628,60 @@ The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 M
 
 The prediction that protection would cost fewer unaided pairs failed. The unprotected quarter lost 4 of the original 29, compared with five for the protected quarter. Gains and losses compare each edit with the 2.98B reference on the same cases. These familiar panels cannot validate generalization to unseen tasks. The [matched controls](ACTIVATIONS.md#could-storage-or-silencing-alone-explain-the-game-gains) test how many gains came from changing the stored representation or silencing the old channels. We have already seen a change of adapter storage move the game score even when the update was mathematically equivalent.
 
+### Could the smaller model learn the final correction?
+
+**The learned change solved five searches the original 2.28B file missed. It lost all six of that file's successful readings.** We [fit a low-rank correction](ACTIVATIONS.md#can-a-down-projection-write-the-missing-final-state) to predict the missing state of the final prompt token at layer 22. The 2.98B donor was absent during testing. We used four versions with the same extra 430,080 bytes, including a zero correction to control for the adapter layout.
+
+| File | First right /192 | Shifted right /192 | Shifted wrong /192 | Teacher searches /188 | Teacher readings /48 |
+|---|---:|---:|---:|---:|---:|
+| Uncut 2.98B | 42 | 65 | 0 | 88 | 41 |
+| Zero correction | 11 | 1 | 2 | 0 | 6 |
+| Predict the final state | 7 | 21 | 8 | 5 | 4 |
+| Also protect earlier tokens | 9 | 20 | 9 | 4 | 6 |
+| Protected, opposite donor | 2 | 4 | 5 | 3 | 2 |
+
+Right requires both answers as the premise changes. Wrong means the model reversed its answer in the wrong direction. The unrestricted fit got 19 of its 21 correct shifted reversals with yes or no and only two with letters. The protected fit got 17 of its 20 with yes or no. Neither fit solved a shifted case under both question directions with the same answer format. The uncut student did that ten times out of 96. On the first panel both fits lost ground to the zero correction.
+
+The unrestricted fit solved all three searches solved by the opposite donor control and two more. It lost 83 searches the teacher and uncut student both solved. On 122 teacher searches it failed to give a valid opening request. Its four successful readings were all different from the six solved with zero correction. Protecting earlier tokens preserved just one of the original six and gained five others. Aggregate scores alone hide this turnover.
+
+The [donor intervention](#which-token-carries-the-recoverable-part-of-the-decision) gave a stronger result on a much narrower test. The physical update reconstructed over 95% of the target residual energy on fitting examples. Neither finding established independent reasoning or reliable tool use.
+
+### Did choosing different weights restore correct decisions?
+
+**Choosing different groups made the smaller file change its mind more often. Almost half of the new reversals went the wrong way.** We held the question and answer format fixed and changed one premise. A correct reversal requires both answers to be right. A wrong reversal gets both wrong. There are 192 opportunities per panel.
+
+| Deployment | First correct | First wrong | Shifted correct | Shifted wrong | Teacher searches /188 | Teacher readings /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| Uncut 2.98B with padding | 42 | 21 | 65 | 0 | 88 | 41 |
+| Original 2.28B fit | 11 | 8 | 1 | 2 | 0 | 6 |
+| Final position on 48 training pairs | 10 | 5 | 1 | 3 | 0 | 0 |
+| Six positions, matched changes | 11 | 7 | 1 | 1 | 0 | 4 |
+| Six positions, shuffled changes | 13 | 12 | 3 | 1 | 0 | 6 |
+| Six positions, groups selected again | 33 | 25 | 19 | 18 | 0 | 8 |
+
+On the shifted panel the last file kept the same answer 155 times. It answered 193 of 384 questions correctly, compared with 257 for the uncut file. It gained 47 individual replies and lost 111. On searches it answered too early 169 times, chose the wrong source nine times, used the wrong key three times and failed to produce a valid opening six times. Only one reached a later verdict error. It lost 34 readings the uncut model shared with the teacher and gained one.
+
+All five compact files occupy 1,097,882,240 bytes including the adapter. On the combined tool and reading workload, reported buffers fell from 3,265 to 2,980 MiB. This is a smaller change than the 21.4% file saving. See the [individual counts, timings and buffer measurements](reports/cognition.md).
+
+### Where did the premise signal change?
+
+A [two-channel edit](ACTIVATIONS.md#does-the-smaller-network-still-supply-the-two-decision-signals) still moved the answer margin in the predicted direction on 366 of 384 shifted prompts in the original fitted cut. But the two signals it read, the premise and the rule, were both correct on only 92 prompts. Rotating the scale corrections to unrelated rows gave 96. Controlling which way an answer moves has limited value when the model is acting on the wrong inputs.
+
+We compared the final token across all 52 boundaries before and after the feed-forward branches. On the shifted panel, the response to changing a premise still had 94% of the original length after layer 1. Its component along the original response had already fallen to 25%. After layer 22 those figures were 40% and 1.3%. This shows a change of direction in the original coordinates. The model could also encode useful information in another direction.
+
+The [equal-cost test](ACTIVATIONS.md#can-the-first-two-feed-forward-layers-earn-their-space) restores two complete feed-forward branches and pays for them with the same 28 extra cuts elsewhere. We compare layers 0 and 1 with 10 and 11 and with 21 and 22. These panels helped us choose the experiment. Any apparent gain still needs a fresh test.
+
+**Each restoration cost the same 28 groups elsewhere.** All three files kept 437 groups across the first 23 feed-forward layers and occupied 1,097,882,240 bytes each with their adapters. The uniform fitted file had the same budget.
+
+| Where we kept full width | First right /192 | First wrong /192 | Shifted right /192 | Shifted wrong /192 | Teacher searches /188 | Teacher readings /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| Uniform fit | 11 | 8 | 1 | 2 | 0 | 6 |
+| Early, layers 0 and 1 | 12 | 11 | 1 | 2 | 0 | 0 |
+| Middle, layers 10 and 11 | 0 | 0 | 0 | 1 | 0 | 3 |
+| Late, layers 21 and 22 | 2 | 5 | 0 | 1 | 0 | 3 |
+
+**The early layers failed the prediction.** Their extra width tied the uniform fit on shifted reversals and searches. On all 188 teacher searches the early file failed to produce a valid opening request. The middle allocation answered yes on every first-panel question, reaching 192 of 384 by always agreeing. On the shifted panel, all three allocations scored 191 of 384. Yet the early file lost 85 answers that the uncut reference got right, the middle one lost 113 and the late one lost 111. Even a large change in activation direction near the input is a poor reason on its own to give those layers more space.
+
 ### Which token carries the recoverable part of the decision?
 
 **Across five different 2.28B files, restoring only the last prompt token after layer 22 recovered nine to eleven of twelve verdict pairs.** The smaller models solved none on their own. These are paired first-token checks on supplied evidence. They require the correct verdict twice as we reverse the instruction. They do not measure complete searches.
@@ -1657,7 +1715,7 @@ We measured relative squared error of the branch output at the first changed tok
 | Six positions, shuffled | 0.3641 | 0.3026 |
 | Six positions, selected again | 0.3234 | 0.2508 |
 
-Using the correct pairs beat using unrelated pairs on this measure. The simple cut still had the smallest comparison error. The matched fit hurt absolute reconstruction at the final prompt token, increasing error from 0.0604 to 0.0930 on questions and from 0.0441 to 0.0760 on histories relative to the 48-pair final-position fit. The [next weight edit](ACTIVATIONS.md#can-a-down-projection-write-the-missing-final-state) trains the small model to predict the missing final state without a donor at inference.
+Using the correct pairs beat using unrelated pairs on this measure. The simple cut still had the smallest comparison error. The matched fit hurt absolute reconstruction at the final prompt token, increasing error from 0.0604 to 0.0930 on questions and from 0.0441 to 0.0760 on histories relative to the 48-pair final-position fit. The [down-projection edit](ACTIVATIONS.md#can-a-down-projection-write-the-missing-final-state) trains the small model to predict the missing final state without a donor at inference.
 
 The new adapter adds 215,040 parameters and 430,080 bytes. Each of its four versions totals 2,279,051,008 parameters and 1,098,312,320 bytes. On 480 fitting inputs the unrestricted update left 4.57% of the target residual energy unexplained. Penalizing the three earlier positions left 4.62%. At the penultimate token the energy added by the correction fell from 44.48% to 0.027% of the desired final change. The control trained with the opposite donor left only 9.85% unexplained. The ease of reconstructing the shared part of the signal makes the independent free answers essential.
 

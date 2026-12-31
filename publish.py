@@ -670,11 +670,17 @@ def overview():
         )
         charts.append(f'<div class="plot"><h3>{label}</h3>{bars}</div>')
     lead = Path("INQUIRY.md").read_text().split("\n\n")[1]
+    lead_html = markdown.markdown(lead.replace("](#", "](inquiry.html#"))
     return f"""
 <h1>Can we conserve intelligence?</h1>
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
-<section class="latest"><small>Current study</small><p>{html.escape(lead)}</p>
+<section class="latest"><small>Current study</small>{lead_html}
+<a href="inquiry.html#could-the-smaller-model-learn-the-final-correction">Independent weight repair →</a> &nbsp;
+<a href="inquiry.html#did-choosing-different-weights-restore-correct-decisions">Selecting weights by activation →</a> &nbsp;
+<a href="inquiry.html#where-did-the-premise-signal-change">Equal-size layer tests →</a> &nbsp;
+<a href="inquiry.html#does-the-comparison-edit-generalize-to-reasoning-and-games">Unaided reasoning and games →</a>
+<details><summary>Earlier studies</summary><p>
 <a href="inquiry.html#is-the-first-token-where-the-smaller-attention-stack-goes-wrong">What happens when we repair just the first token? →</a> &nbsp;
 <a href="inquiry.html#can-two-attention-heads-take-over-the-work-of-four">What survived halving the query heads? →</a> &nbsp;
 <a href="inquiry.html#what-happened-after-we-turned-the-attention-measurement-into-a-weight-edit">From attention values to an independent weight edit →</a> &nbsp;
@@ -822,6 +828,7 @@ def overview():
 <a href="inquiry.html#what-happened-in-the-smaller-arithmetic-model">Arithmetic study →</a> &nbsp;
 <a href="inquiry.html#what-changed-in-the-live-test">Live results →</a> &nbsp;
 <a href="cognition.html#how-much-of-the-reasoning-gap-is-unfinished-work">Unfinished work →</a>
+</p></details>
 <details><summary>More experiments</summary><div><a href="cognition.html#does-the-edit-preserve-unaided-thinking">Unaided comparison →</a>
 <a href="inquiry.html#did-targeting-the-full-command-recover-usable-searches">Earlier search recovery and reasoning losses →</a>
 <a href="cognition.html#does-revisiting-six-layers-help-complete-the-route">Repeating layers →</a>

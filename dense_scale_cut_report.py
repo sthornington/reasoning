@@ -1,5 +1,7 @@
 """Group removal, scale correction and independent generation at 2.28B."""
 
+from collections import Counter
+from itertools import combinations
 from statistics import mean
 
 import dense_scale_cut_trace as native
@@ -7,6 +9,7 @@ import dense_scale_cut_trial as trial
 import dense_switch_repeat_report as y
 from dense_channel_report import table
 from dense_joint_report import retained
+from dense_switch_fit import response
 from followups import row
 
 d, q = trial.d, trial.prior
@@ -18,21 +21,26 @@ def reference(m):
     return "pair" if m.endswith("-pair") else "padded"
 
 
-def premise_pairs(qs, answers):
+def premise_results(qs, answers):
     """Count complete changes on identical instructions with opposite premises."""
     partners = f.pairs.partners(qs)
     votes = []
     for q, (uid, text, _, done, _) in zip(qs, answers, strict=True):
         if uid != q.uid:
             raise ValueError("Mismatched premise")
-        votes.append(d.a.f.response(q, text) if done else 0)
+        votes.append(response(q, text) if done else 0)
     changes = []
+    directions = Counter()
+    by_code = Counter()
     for i, q in enumerate(qs):
         if q.side:
             continue
         j = partners[i]
         x, y = votes[i], votes[j]
-        correct = d.a.f.response(q, q.answer)
+        correct = response(q, q.answer)
+        if x == correct and y == -correct:
+            directions[q.group, q.code] += 1
+            by_code[q.code] += 1
         changes.append(
             (
                 not x or not y,
@@ -44,13 +52,25 @@ def premise_pairs(qs, answers):
     counts = list(map(sum, zip(*changes, strict=True)))
     if 2 * sum(counts) != len(qs):
         raise ValueError("Incomplete premise accounting")
-    return counts
+    detail = [by_code[code] for code in ("word", "ab", "ba")]
+    if sum(detail) != counts[2] or any(n > 2 for n in directions.values()):
+        raise ValueError("Unmatched premise groups")
+    return counts, [
+        *detail,
+        len({group for group, _ in directions}),
+        sum(n == 2 for n in directions.values()),
+    ]
+
+
+def premise_pairs(qs, answers):
+    return premise_results(qs, answers)[0]
 
 
 def comparisons():
     results = []
     costs = []
     contrasts = []
+    directions = []
     for panel in (q.FIRST, q.SECOND):
         b = trial.experiment().panel(panel)
         if not b.marker(c.RESET).is_file():
@@ -69,7 +89,9 @@ def comparisons():
             ref = reference(m) if m in d.ARMS else m
             answers = item["rows"]
             stats = score(qs, answers)
-            contrasts.append(row(m, panel, *premise_pairs(qs, answers)))
+            counts, detail = premise_results(qs, answers)
+            contrasts.append(row(m, panel, *counts))
+            directions.append(row(m, panel, *detail))
             costs.append(
                 row(
                     m,
@@ -118,6 +140,9 @@ def comparisons():
         "For each of 192 matched changes of premise, the required answer reverses. Invalid counts pairs with at least one missing or malformed answer. Same counts unchanged valid answers. Right and Wrong count flips in the correct and opposite directions.",
         "",
         *table("File/Panel/Invalid/Same/Right/Wrong", contrasts, 2),
+        "Correct reversals by answer format, each out of 64. Groups counts distinct problems with any correct reversal out of 32. Both directions requires all four answers under a fixed format when we reverse both the premise and the question, out of 96 problem and format combinations.",
+        "",
+        *table("File/Panel/Word/AB/BA/Groups/Both directions", directions, 2),
         "Free generation costs include reported buffers and elapsed time without startup.",
         "",
         *table("File/Panel/Tokens/MiB/Seconds", costs, 2),
@@ -170,6 +195,17 @@ def tools():
             "File/Task/Teacher/Solved/Before/After/Both/Gained/Lost/Neither/MiB/Seconds",
             tests,
             2,
+        ),
+        "Direct comparison of compact files on the same teacher successes. Gained and Lost are changes from the first file to the second. Both counts the same cases solved by both files.",
+        "",
+        *table(
+            "First/Second/Task/Before/After/Both/Gained/Lost/Neither",
+            [
+                row(a, b, k, *retained(files[a][0][k], files[b][0][k], gold[k]))
+                for a, b in combinations(d.ARMS, 2)
+                for k in ("search", "reading")
+            ],
+            3,
         ),
         "First failure on each of the 188 teacher searches. The first four columns cover the opening request. Early means answering before a required lookup. Format includes malformed and unfinished openings.",
         "",

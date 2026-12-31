@@ -61001,6 +61001,27 @@ For each of 192 matched changes of premise, the required answer reverses. Invali
 | fit-pair | repeat | 0 | 187 | 4 | 1 |
 | rotate-pair | repeat | 0 | 181 | 8 | 3 |
 
+Correct reversals by answer format, each out of 64. Groups counts distinct problems with any correct reversal out of 32. Both directions requires all four answers under a fixed format when we reverse both the premise and the question, out of 96 problem and format combinations.
+
+| File | Panel | Word | AB | BA | Groups | Both directions |
+|---|---|---:|---:|---:|---:|---:|
+| padded | initial | 10 | 23 | 9 | 16 | 11 |
+| pair | initial | 20 | 24 | 8 | 15 | 18 |
+| cut | initial | 5 | 2 | 0 | 7 | 0 |
+| fit | initial | 0 | 2 | 9 | 8 | 2 |
+| rotate | initial | 4 | 5 | 0 | 8 | 0 |
+| cut-pair | initial | 8 | 3 | 0 | 10 | 0 |
+| fit-pair | initial | 7 | 7 | 9 | 13 | 3 |
+| rotate-pair | initial | 4 | 3 | 5 | 9 | 0 |
+| padded | repeat | 16 | 27 | 22 | 27 | 10 |
+| pair | repeat | 27 | 32 | 19 | 26 | 15 |
+| cut | repeat | 0 | 0 | 0 | 0 | 0 |
+| fit | repeat | 0 | 1 | 0 | 1 | 0 |
+| rotate | repeat | 8 | 0 | 0 | 8 | 0 |
+| cut-pair | repeat | 0 | 0 | 0 | 0 | 0 |
+| fit-pair | repeat | 0 | 4 | 0 | 4 | 0 |
+| rotate-pair | repeat | 5 | 0 | 3 | 8 | 0 |
+
 Free generation costs include reported buffers and elapsed time without startup.
 
 | File | Panel | Tokens | MiB | Seconds |
@@ -61043,6 +61064,41 @@ Solved counts all successes. Before and After count teacher successes shared wit
 | rotate-pair | search | 188 | 0 | 89 | 0 | 0 | 0 | 89 | 99 | 2979.56 | 5.79 |
 | rotate-pair | reading | 48 | 3 | 41 | 3 | 3 | 0 | 38 | 7 | 2979.56 | 5.79 |
 
+Direct comparison of compact files on the same teacher successes. Gained and Lost are changes from the first file to the second. Both counts the same cases solved by both files.
+
+| First | Second | Task | Before | After | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| cut | fit | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| cut | fit | reading | 13 | 6 | 6 | 0 | 7 | 35 |
+| cut | rotate | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| cut | rotate | reading | 13 | 3 | 1 | 2 | 12 | 33 |
+| cut | cut-pair | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| cut | cut-pair | reading | 13 | 13 | 13 | 0 | 0 | 35 |
+| cut | fit-pair | search | 0 | 1 | 0 | 1 | 0 | 187 |
+| cut | fit-pair | reading | 13 | 8 | 7 | 1 | 6 | 34 |
+| cut | rotate-pair | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| cut | rotate-pair | reading | 13 | 3 | 1 | 2 | 12 | 33 |
+| fit | rotate | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| fit | rotate | reading | 6 | 3 | 0 | 3 | 6 | 39 |
+| fit | cut-pair | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| fit | cut-pair | reading | 6 | 13 | 6 | 7 | 0 | 35 |
+| fit | fit-pair | search | 0 | 1 | 0 | 1 | 0 | 187 |
+| fit | fit-pair | reading | 6 | 8 | 6 | 2 | 0 | 40 |
+| fit | rotate-pair | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| fit | rotate-pair | reading | 6 | 3 | 0 | 3 | 6 | 39 |
+| rotate | cut-pair | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| rotate | cut-pair | reading | 3 | 13 | 1 | 12 | 2 | 33 |
+| rotate | fit-pair | search | 0 | 1 | 0 | 1 | 0 | 187 |
+| rotate | fit-pair | reading | 3 | 8 | 0 | 8 | 3 | 37 |
+| rotate | rotate-pair | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| rotate | rotate-pair | reading | 3 | 3 | 3 | 0 | 0 | 45 |
+| cut-pair | fit-pair | search | 0 | 1 | 0 | 1 | 0 | 187 |
+| cut-pair | fit-pair | reading | 13 | 8 | 7 | 1 | 6 | 34 |
+| cut-pair | rotate-pair | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| cut-pair | rotate-pair | reading | 13 | 3 | 1 | 2 | 12 | 33 |
+| fit-pair | rotate-pair | search | 1 | 0 | 0 | 0 | 1 | 187 |
+| fit-pair | rotate-pair | reading | 8 | 3 | 0 | 3 | 8 | 37 |
+
 First failure on each of the 188 teacher searches. The first four columns cover the opening request. Early means answering before a required lookup. Format includes malformed and unfinished openings.
 
 | File | Source | Key | Early | Format | Later | Extra | Invalid | Citation | Verdict | Success |
@@ -61055,6 +61111,40 @@ First failure on each of the 188 teacher searches. The first four columns cover 
 | cut-pair | 0 | 0 | 140 | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | fit-pair | 0 | 0 | 79 | 108 | 0 | 0 | 0 | 0 | 0 | 1 |
 | rotate-pair | 0 | 0 | 0 | 188 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+[Native replay](ACTIVATIONS.md#does-the-smaller-network-still-supply-the-two-decision-signals) matched independent traces on the uncut file and restored them on reload. The residual errors compare each cut against the uncut file on singles and matched differences at the input to the layer 23 feed-forward network and after the last layer.
+
+| File | Panel | Input | Input difference | Final | Final difference |
+|---|---|---:|---:|---:|---:|
+| cut | initial | 0.39567 | 1.18975 | 0.39903 | 1.30401 |
+| cut | repeat | 0.43394 | 1.10911 | 0.45227 | 1.14878 |
+| cut | history | 0.52275 | 1.30005 | 0.54633 | 1.72438 |
+| fit | initial | 0.32400 | 1.26011 | 0.35721 | 1.36023 |
+| fit | repeat | 0.32752 | 1.13700 | 0.37214 | 1.21203 |
+| fit | history | 0.59192 | 1.34010 | 0.68577 | 1.77068 |
+| rotate | initial | 0.46208 | 1.20719 | 0.49950 | 1.28579 |
+| rotate | repeat | 0.48183 | 1.07736 | 0.53300 | 1.10786 |
+| rotate | history | 0.59508 | 1.26568 | 0.66295 | 1.53988 |
+| cut-pair | initial | 0.39567 | 1.18975 | 0.39982 | 1.32639 |
+| cut-pair | repeat | 0.43394 | 1.10911 | 0.45589 | 1.15519 |
+| cut-pair | history | 0.52275 | 1.30005 | 0.54500 | 1.72965 |
+| fit-pair | initial | 0.32400 | 1.26011 | 0.35888 | 1.42133 |
+| fit-pair | repeat | 0.32752 | 1.13700 | 0.37394 | 1.23380 |
+| fit-pair | history | 0.59192 | 1.34010 | 0.68781 | 1.81379 |
+| rotate-pair | initial | 0.46208 | 1.20719 | 0.50252 | 1.29968 |
+| rotate-pair | repeat | 0.48183 | 1.07736 | 0.53753 | 1.12006 |
+| rotate-pair | history | 0.59508 | 1.26568 | 0.66767 | 1.55664 |
+
+The protected pair left its own input unchanged. Kept compares each of two signs with the uncut model. Correct uses the known premise and instruction. Follow and Oppose compare the predicted product with the change in the answer margin caused by activating the protected pair. Ties count for neither. Each panel has 384 prompts.
+
+| File | Panel | Kept premise | Kept rule | Kept both | Correct premise | Correct rule | Correct both | Follow | Oppose |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| cut | initial | 232 | 192 | 109 | 215 | 181 | 103 | 315 | 69 |
+| cut | repeat | 211 | 177 | 77 | 192 | 166 | 76 | 328 | 56 |
+| fit | initial | 209 | 194 | 103 | 196 | 185 | 94 | 369 | 15 |
+| fit | repeat | 195 | 204 | 98 | 196 | 183 | 92 | 366 | 18 |
+| rotate | initial | 181 | 188 | 95 | 194 | 183 | 94 | 370 | 14 |
+| rotate | repeat | 195 | 192 | 100 | 192 | 195 | 96 | 376 | 8 |
 
 **Can earlier positions carry decisions at the same 2.28B budget?** [Protocol](ACTIVATIONS.md#can-a-fit-that-sees-the-premise-token-keep-a-decision-at-228b). All new fits use 24 comparison pairs and 24 evidence pairs. Last sees only the final position. Matched adds five earlier positions. Shuffled reassigns the second state in each contrast while retaining the same individual states. Reselect uses the matched objective to choose groups again.
 
@@ -61083,6 +61173,167 @@ Replaced counts new surviving groups relative to the previous mask. Changed coun
 | matched | 2278835968 | 1097882240 | 0 | 1229517 | 219432 |
 | shuffled | 2278835968 | 1097882240 | 0 | 1229724 | 309998 |
 | reselect | 2278835968 | 1097882240 | 93 | 1229490 | 188810 |
+
+Affirmative counts replies that mean yes under the requested encoding. Letters requires both assignments under opposite instructions. Both adds word answers. Complete requires twelve correct answers per group. Each file is compared with its own uncut counterpart. Gains and losses count individual replies. An uncut reload matched every original reply.
+
+| File | Panel | Family | Asked | Valid | Affirmative | Right | Letters | Both | Complete | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | initial | load | 96 | 96 | 51 | 75 | 8 | 0 | 0 | 0 | 0 |
+| padded | initial | total | 96 | 96 | 61 | 49 | 0 | 0 | 0 | 0 | 0 |
+| padded | initial | line | 96 | 96 | 36 | 42 | 0 | 0 | 0 | 0 | 0 |
+| padded | initial | switch | 96 | 96 | 47 | 47 | 3 | 2 | 0 | 0 | 0 |
+| padded | initial | all | 384 | 384 | 195 | 213 | 11 | 2 | 0 | 0 | 0 |
+| pair | initial | load | 96 | 96 | 42 | 86 | 8 | 7 | 0 | 0 | 0 |
+| pair | initial | total | 96 | 96 | 61 | 49 | 0 | 0 | 0 | 0 | 0 |
+| pair | initial | line | 96 | 96 | 37 | 43 | 0 | 0 | 0 | 0 | 0 |
+| pair | initial | switch | 96 | 96 | 47 | 47 | 2 | 2 | 0 | 0 | 0 |
+| pair | initial | all | 384 | 384 | 187 | 225 | 10 | 9 | 0 | 0 | 0 |
+| last | initial | load | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 9 | 36 |
+| last | initial | total | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 17 | 18 |
+| last | initial | line | 96 | 94 | 85 | 50 | 0 | 0 | 0 | 31 | 23 |
+| last | initial | switch | 96 | 96 | 86 | 50 | 0 | 0 | 0 | 25 | 22 |
+| last | initial | all | 384 | 382 | 363 | 196 | 0 | 0 | 0 | 82 | 99 |
+| matched | initial | load | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 9 | 36 |
+| matched | initial | total | 96 | 96 | 95 | 49 | 0 | 0 | 0 | 17 | 17 |
+| matched | initial | line | 96 | 96 | 78 | 48 | 0 | 0 | 0 | 24 | 18 |
+| matched | initial | switch | 96 | 96 | 79 | 51 | 0 | 0 | 0 | 19 | 15 |
+| matched | initial | all | 384 | 384 | 348 | 196 | 0 | 0 | 0 | 69 | 86 |
+| shuffled | initial | load | 96 | 96 | 95 | 49 | 0 | 0 | 0 | 9 | 35 |
+| shuffled | initial | total | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 17 | 18 |
+| shuffled | initial | line | 96 | 96 | 74 | 50 | 0 | 0 | 0 | 25 | 17 |
+| shuffled | initial | switch | 96 | 96 | 66 | 46 | 0 | 0 | 0 | 14 | 15 |
+| shuffled | initial | all | 384 | 384 | 331 | 193 | 0 | 0 | 0 | 65 | 85 |
+| reselect | initial | load | 96 | 96 | 54 | 50 | 7 | 3 | 0 | 3 | 28 |
+| reselect | initial | total | 96 | 96 | 55 | 45 | 3 | 3 | 0 | 20 | 24 |
+| reselect | initial | line | 96 | 96 | 37 | 51 | 0 | 0 | 0 | 21 | 12 |
+| reselect | initial | switch | 96 | 96 | 38 | 54 | 4 | 3 | 0 | 20 | 13 |
+| reselect | initial | all | 384 | 384 | 184 | 200 | 14 | 9 | 0 | 64 | 77 |
+| padded | repeat | repeat | 96 | 96 | 50 | 74 | 7 | 2 | 0 | 0 | 0 |
+| padded | repeat | hundreds | 96 | 96 | 50 | 60 | 4 | 1 | 0 | 0 | 0 |
+| padded | repeat | equal | 96 | 96 | 53 | 69 | 6 | 1 | 0 | 0 | 0 |
+| padded | repeat | reword | 96 | 96 | 66 | 54 | 3 | 0 | 0 | 0 | 0 |
+| padded | repeat | all | 384 | 384 | 219 | 257 | 20 | 4 | 0 | 0 | 0 |
+| pair | repeat | repeat | 96 | 96 | 43 | 85 | 8 | 6 | 0 | 0 | 0 |
+| pair | repeat | hundreds | 96 | 96 | 49 | 67 | 3 | 2 | 0 | 0 | 0 |
+| pair | repeat | equal | 96 | 96 | 58 | 64 | 0 | 0 | 0 | 0 | 0 |
+| pair | repeat | reword | 96 | 96 | 63 | 51 | 2 | 0 | 0 | 0 | 0 |
+| pair | repeat | all | 384 | 384 | 213 | 267 | 13 | 8 | 0 | 0 | 0 |
+| last | repeat | repeat | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 10 | 36 |
+| last | repeat | hundreds | 96 | 96 | 95 | 49 | 0 | 0 | 0 | 17 | 28 |
+| last | repeat | equal | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 11 | 32 |
+| last | repeat | reword | 96 | 96 | 81 | 45 | 0 | 0 | 0 | 5 | 14 |
+| last | repeat | all | 384 | 384 | 368 | 190 | 0 | 0 | 0 | 43 | 110 |
+| matched | repeat | repeat | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 10 | 36 |
+| matched | repeat | hundreds | 96 | 96 | 95 | 49 | 0 | 0 | 0 | 17 | 28 |
+| matched | repeat | equal | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 11 | 32 |
+| matched | repeat | reword | 96 | 96 | 73 | 47 | 0 | 0 | 0 | 6 | 13 |
+| matched | repeat | all | 384 | 384 | 360 | 192 | 0 | 0 | 0 | 44 | 109 |
+| shuffled | repeat | repeat | 96 | 96 | 94 | 48 | 0 | 0 | 0 | 10 | 36 |
+| shuffled | repeat | hundreds | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 17 | 29 |
+| shuffled | repeat | equal | 96 | 96 | 94 | 48 | 0 | 0 | 0 | 11 | 32 |
+| shuffled | repeat | reword | 96 | 96 | 70 | 50 | 0 | 0 | 0 | 6 | 10 |
+| shuffled | repeat | all | 384 | 384 | 354 | 194 | 0 | 0 | 0 | 44 | 107 |
+| reselect | repeat | repeat | 96 | 96 | 49 | 51 | 8 | 3 | 0 | 6 | 29 |
+| reselect | repeat | hundreds | 96 | 96 | 65 | 39 | 1 | 0 | 0 | 6 | 27 |
+| reselect | repeat | equal | 96 | 96 | 51 | 49 | 6 | 2 | 0 | 9 | 29 |
+| reselect | repeat | reword | 96 | 96 | 14 | 54 | 0 | 0 | 0 | 26 | 26 |
+| reselect | repeat | all | 384 | 384 | 179 | 193 | 15 | 5 | 0 | 47 | 111 |
+
+For each of 192 matched changes of premise, the required answer reverses. Invalid counts pairs with at least one missing or malformed answer. Same counts unchanged valid answers. Right and Wrong count flips in the correct and opposite directions.
+
+| File | Panel | Invalid | Same | Right | Wrong |
+|---|---|---:|---:|---:|---:|
+| padded | initial | 0 | 129 | 42 | 21 |
+| pair | initial | 0 | 121 | 52 | 19 |
+| last | initial | 1 | 176 | 10 | 5 |
+| matched | initial | 0 | 174 | 11 | 7 |
+| shuffled | initial | 0 | 167 | 13 | 12 |
+| reselect | initial | 0 | 134 | 33 | 25 |
+| padded | repeat | 0 | 127 | 65 | 0 |
+| pair | repeat | 0 | 111 | 78 | 3 |
+| last | repeat | 0 | 188 | 1 | 3 |
+| matched | repeat | 0 | 190 | 1 | 1 |
+| shuffled | repeat | 0 | 188 | 3 | 1 |
+| reselect | repeat | 0 | 155 | 19 | 18 |
+
+Correct reversals by answer format, each out of 64. Groups counts distinct problems with any correct reversal out of 32. Both directions requires all four answers under a fixed format when we reverse both the premise and the question, out of 96 problem and format combinations.
+
+| File | Panel | Word | AB | BA | Groups | Both directions |
+|---|---|---:|---:|---:|---:|---:|
+| padded | initial | 10 | 23 | 9 | 16 | 11 |
+| pair | initial | 20 | 24 | 8 | 15 | 18 |
+| last | initial | 1 | 2 | 7 | 9 | 0 |
+| matched | initial | 2 | 1 | 8 | 11 | 0 |
+| shuffled | initial | 5 | 4 | 4 | 9 | 0 |
+| reselect | initial | 11 | 11 | 11 | 15 | 3 |
+| padded | repeat | 16 | 27 | 22 | 27 | 10 |
+| pair | repeat | 27 | 32 | 19 | 26 | 15 |
+| last | repeat | 0 | 0 | 1 | 1 | 0 |
+| matched | repeat | 0 | 0 | 1 | 1 | 0 |
+| shuffled | repeat | 0 | 1 | 2 | 3 | 0 |
+| reselect | repeat | 10 | 8 | 1 | 13 | 0 |
+
+Free generation costs include reported buffers and elapsed time without startup.
+
+| File | Panel | Tokens | MiB | Seconds |
+|---|---|---:|---:|---:|
+| padded | initial | 768 | 3265.31 | 5.72 |
+| pair | initial | 768 | 3265.31 | 5.76 |
+| last | initial | 782 | 2979.56 | 5.00 |
+| matched | initial | 768 | 2979.56 | 4.94 |
+| shuffled | initial | 768 | 2979.56 | 4.92 |
+| reselect | initial | 768 | 2979.56 | 4.91 |
+| padded | repeat | 768 | 3265.31 | 5.68 |
+| pair | repeat | 768 | 3265.31 | 5.72 |
+| last | repeat | 768 | 2979.56 | 4.84 |
+| matched | repeat | 768 | 2979.56 | 4.83 |
+| shuffled | repeat | 768 | 2979.56 | 4.86 |
+| reselect | repeat | 768 | 2979.56 | 4.93 |
+
+Solved counts all successes. Before and After count teacher successes shared with the corresponding full and cut files. Both requires the same case. Neither counts teacher successes missed by both files. Buffers and seconds cover both tasks combined. Reload reproduced all tool trajectories.
+
+| File | Task | Teacher | Solved | Before | After | Both | Gained | Lost | Neither | MiB | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | search | 188 | 90 | 88 | 88 | 88 | 0 | 0 | 100 | 3265.31 | 19.91 |
+| padded | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 | 3265.31 | 19.91 |
+| pair | search | 188 | 91 | 89 | 89 | 89 | 0 | 0 | 99 | 3265.31 | 20.21 |
+| pair | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 | 3265.31 | 20.21 |
+| last | search | 188 | 0 | 88 | 0 | 0 | 0 | 88 | 100 | 2979.56 | 13.93 |
+| last | reading | 48 | 0 | 41 | 0 | 0 | 0 | 41 | 7 | 2979.56 | 13.93 |
+| matched | search | 188 | 0 | 88 | 0 | 0 | 0 | 88 | 100 | 2979.56 | 9.25 |
+| matched | reading | 48 | 4 | 41 | 4 | 3 | 1 | 38 | 6 | 2979.56 | 9.25 |
+| shuffled | search | 188 | 0 | 88 | 0 | 0 | 0 | 88 | 100 | 2979.56 | 9.24 |
+| shuffled | reading | 48 | 6 | 41 | 6 | 4 | 2 | 37 | 5 | 2979.56 | 9.24 |
+| reselect | search | 188 | 0 | 88 | 0 | 0 | 0 | 88 | 100 | 2979.56 | 8.26 |
+| reselect | reading | 48 | 8 | 41 | 8 | 7 | 1 | 34 | 6 | 2979.56 | 8.26 |
+
+Direct comparison of compact files on the same teacher successes. Gained and Lost are changes from the first file to the second. Both counts the same cases solved by both files.
+
+| First | Second | Task | Before | After | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| last | matched | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| last | matched | reading | 0 | 4 | 0 | 4 | 0 | 44 |
+| last | shuffled | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| last | shuffled | reading | 0 | 6 | 0 | 6 | 0 | 42 |
+| last | reselect | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| last | reselect | reading | 0 | 8 | 0 | 8 | 0 | 40 |
+| matched | shuffled | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| matched | shuffled | reading | 4 | 6 | 2 | 4 | 2 | 40 |
+| matched | reselect | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| matched | reselect | reading | 4 | 8 | 2 | 6 | 2 | 38 |
+| shuffled | reselect | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| shuffled | reselect | reading | 6 | 8 | 4 | 4 | 2 | 38 |
+
+First failure on each of the 188 teacher searches. The first four columns cover the opening request. Early means answering before a required lookup. Format includes malformed and unfinished openings.
+
+| File | Source | Key | Early | Format | Later | Extra | Invalid | Citation | Verdict | Success |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 35 | 0 | 14 | 0 | 7 | 4 | 16 | 1 | 23 | 88 |
+| pair | 35 | 0 | 14 | 0 | 7 | 4 | 14 | 1 | 24 | 89 |
+| last | 0 | 0 | 0 | 188 | 0 | 0 | 0 | 0 | 0 | 0 |
+| matched | 1 | 0 | 58 | 129 | 0 | 0 | 0 | 0 | 0 | 0 |
+| shuffled | 0 | 0 | 98 | 90 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reselect | 9 | 3 | 169 | 6 | 0 | 0 | 0 | 0 | 1 | 0 |
 
 [Causal replay](ACTIVATIONS.md#can-replacing-earlier-tokens-restore-the-decision-after-pruning) after layer 22. Early replaces all positions before the final prompt token. Last replaces that token alone. Full uses both. Other uses the opposite premise at the indicated positions. Opposite replaces both from the other premise. Every full replacement reproduced the donor's final vector and scores. Self replacement and rollback reproduced the recipient.
 
@@ -61279,6 +61530,474 @@ Early and Last show changes in correct first tokens relative to the recipient. I
 | plain | 2279051008 | 1098312320 | 0.045690 | 0.484242 | 0.433422 | 0.444831 | 0.942268 |
 | protect | 2279051008 | 1098312320 | 0.046223 | 0.000000 | 0.000014 | 0.000273 | 0.940601 |
 | opposite | 2279051008 | 1098312320 | 0.098512 | 0.000000 | 0.000013 | 0.000275 | 0.935661 |
+
+The Padded and Pair controls are uncut. The four smaller files are compared with the uncut Padded file. The [original cut](ACTIVATIONS.md#can-surviving-packed-weights-reconstruct-a-removed-branch-at-228b) uses the same base as Null, with a lower adapter rank.
+
+Affirmative counts replies that mean yes under the requested encoding. Letters requires both assignments under opposite instructions. Both adds word answers. Complete requires twelve correct answers per group. Each file is compared with its own uncut counterpart. Gains and losses count individual replies. An uncut reload matched every original reply.
+
+| File | Panel | Family | Asked | Valid | Affirmative | Right | Letters | Both | Complete | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | initial | load | 96 | 96 | 51 | 75 | 8 | 0 | 0 | 0 | 0 |
+| padded | initial | total | 96 | 96 | 61 | 49 | 0 | 0 | 0 | 0 | 0 |
+| padded | initial | line | 96 | 96 | 36 | 42 | 0 | 0 | 0 | 0 | 0 |
+| padded | initial | switch | 96 | 96 | 47 | 47 | 3 | 2 | 0 | 0 | 0 |
+| padded | initial | all | 384 | 384 | 195 | 213 | 11 | 2 | 0 | 0 | 0 |
+| pair | initial | load | 96 | 96 | 42 | 86 | 8 | 7 | 0 | 0 | 0 |
+| pair | initial | total | 96 | 96 | 61 | 49 | 0 | 0 | 0 | 0 | 0 |
+| pair | initial | line | 96 | 96 | 37 | 43 | 0 | 0 | 0 | 0 | 0 |
+| pair | initial | switch | 96 | 96 | 47 | 47 | 2 | 2 | 0 | 0 | 0 |
+| pair | initial | all | 384 | 384 | 187 | 225 | 10 | 9 | 0 | 0 | 0 |
+| null | initial | load | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 9 | 36 |
+| null | initial | total | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 17 | 18 |
+| null | initial | line | 96 | 96 | 79 | 49 | 0 | 0 | 0 | 25 | 18 |
+| null | initial | switch | 96 | 96 | 84 | 50 | 0 | 0 | 0 | 23 | 20 |
+| null | initial | all | 384 | 384 | 355 | 195 | 0 | 0 | 0 | 74 | 92 |
+| plain | initial | load | 96 | 96 | 55 | 53 | 0 | 0 | 0 | 5 | 27 |
+| plain | initial | total | 96 | 96 | 64 | 48 | 0 | 0 | 0 | 4 | 5 |
+| plain | initial | line | 96 | 96 | 63 | 49 | 0 | 0 | 0 | 18 | 11 |
+| plain | initial | switch | 96 | 96 | 64 | 48 | 0 | 0 | 0 | 22 | 21 |
+| plain | initial | all | 384 | 384 | 246 | 198 | 0 | 0 | 0 | 49 | 64 |
+| protect | initial | load | 96 | 96 | 59 | 53 | 0 | 0 | 0 | 3 | 25 |
+| protect | initial | total | 96 | 96 | 64 | 48 | 0 | 0 | 0 | 4 | 5 |
+| protect | initial | line | 96 | 96 | 58 | 50 | 0 | 0 | 0 | 16 | 8 |
+| protect | initial | switch | 96 | 96 | 64 | 48 | 0 | 0 | 0 | 22 | 21 |
+| protect | initial | all | 384 | 384 | 245 | 199 | 0 | 0 | 0 | 45 | 59 |
+| opposite | initial | load | 96 | 96 | 63 | 47 | 0 | 0 | 0 | 1 | 29 |
+| opposite | initial | total | 96 | 96 | 64 | 48 | 0 | 0 | 0 | 4 | 5 |
+| opposite | initial | line | 96 | 96 | 55 | 49 | 0 | 0 | 0 | 16 | 9 |
+| opposite | initial | switch | 96 | 96 | 64 | 48 | 0 | 0 | 0 | 22 | 21 |
+| opposite | initial | all | 384 | 384 | 246 | 192 | 0 | 0 | 0 | 43 | 64 |
+| padded | repeat | repeat | 96 | 96 | 50 | 74 | 7 | 2 | 0 | 0 | 0 |
+| padded | repeat | hundreds | 96 | 96 | 50 | 60 | 4 | 1 | 0 | 0 | 0 |
+| padded | repeat | equal | 96 | 96 | 53 | 69 | 6 | 1 | 0 | 0 | 0 |
+| padded | repeat | reword | 96 | 96 | 66 | 54 | 3 | 0 | 0 | 0 | 0 |
+| padded | repeat | all | 384 | 384 | 219 | 257 | 20 | 4 | 0 | 0 | 0 |
+| pair | repeat | repeat | 96 | 96 | 43 | 85 | 8 | 6 | 0 | 0 | 0 |
+| pair | repeat | hundreds | 96 | 96 | 49 | 67 | 3 | 2 | 0 | 0 | 0 |
+| pair | repeat | equal | 96 | 96 | 58 | 64 | 0 | 0 | 0 | 0 | 0 |
+| pair | repeat | reword | 96 | 96 | 63 | 51 | 2 | 0 | 0 | 0 | 0 |
+| pair | repeat | all | 384 | 384 | 213 | 267 | 13 | 8 | 0 | 0 | 0 |
+| null | repeat | repeat | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 10 | 36 |
+| null | repeat | hundreds | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 17 | 29 |
+| null | repeat | equal | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 11 | 32 |
+| null | repeat | reword | 96 | 96 | 65 | 47 | 0 | 0 | 0 | 5 | 12 |
+| null | repeat | all | 384 | 384 | 353 | 191 | 0 | 0 | 0 | 43 | 109 |
+| plain | repeat | repeat | 96 | 96 | 55 | 53 | 0 | 0 | 0 | 5 | 26 |
+| plain | repeat | hundreds | 96 | 96 | 66 | 52 | 0 | 0 | 0 | 19 | 27 |
+| plain | repeat | equal | 96 | 96 | 57 | 53 | 1 | 0 | 0 | 5 | 21 |
+| plain | repeat | reword | 96 | 96 | 59 | 47 | 0 | 0 | 0 | 6 | 13 |
+| plain | repeat | all | 384 | 384 | 237 | 205 | 1 | 0 | 0 | 35 | 87 |
+| protect | repeat | repeat | 96 | 96 | 57 | 51 | 0 | 0 | 0 | 3 | 26 |
+| protect | repeat | hundreds | 96 | 96 | 65 | 51 | 0 | 0 | 0 | 16 | 25 |
+| protect | repeat | equal | 96 | 96 | 60 | 54 | 1 | 0 | 0 | 5 | 20 |
+| protect | repeat | reword | 96 | 96 | 57 | 47 | 0 | 0 | 0 | 6 | 13 |
+| protect | repeat | all | 384 | 384 | 239 | 203 | 1 | 0 | 0 | 30 | 84 |
+| opposite | repeat | repeat | 96 | 96 | 61 | 47 | 0 | 0 | 0 | 1 | 28 |
+| opposite | repeat | hundreds | 96 | 96 | 76 | 48 | 0 | 0 | 0 | 12 | 24 |
+| opposite | repeat | equal | 96 | 96 | 63 | 49 | 0 | 0 | 0 | 2 | 22 |
+| opposite | repeat | reword | 96 | 96 | 61 | 47 | 0 | 0 | 0 | 5 | 12 |
+| opposite | repeat | all | 384 | 384 | 261 | 191 | 0 | 0 | 0 | 20 | 86 |
+
+For each of 192 matched changes of premise, the required answer reverses. Invalid counts pairs with at least one missing or malformed answer. Same counts unchanged valid answers. Right and Wrong count flips in the correct and opposite directions.
+
+| File | Panel | Invalid | Same | Right | Wrong |
+|---|---|---:|---:|---:|---:|
+| padded | initial | 0 | 129 | 42 | 21 |
+| pair | initial | 0 | 121 | 52 | 19 |
+| null | initial | 0 | 173 | 11 | 8 |
+| plain | initial | 0 | 184 | 7 | 1 |
+| protect | initial | 0 | 181 | 9 | 2 |
+| opposite | initial | 0 | 188 | 2 | 2 |
+| padded | repeat | 0 | 127 | 65 | 0 |
+| pair | repeat | 0 | 111 | 78 | 3 |
+| null | repeat | 0 | 189 | 1 | 2 |
+| plain | repeat | 0 | 163 | 21 | 8 |
+| protect | repeat | 0 | 163 | 20 | 9 |
+| opposite | repeat | 0 | 183 | 4 | 5 |
+
+Correct reversals by answer format, each out of 64. Groups counts distinct problems with any correct reversal out of 32. Both directions requires all four answers under a fixed format when we reverse both the premise and the question, out of 96 problem and format combinations.
+
+| File | Panel | Word | AB | BA | Groups | Both directions |
+|---|---|---:|---:|---:|---:|---:|
+| padded | initial | 10 | 23 | 9 | 16 | 11 |
+| pair | initial | 20 | 24 | 8 | 15 | 18 |
+| null | initial | 0 | 2 | 9 | 8 | 2 |
+| plain | initial | 6 | 1 | 0 | 7 | 0 |
+| protect | initial | 5 | 4 | 0 | 9 | 0 |
+| opposite | initial | 0 | 2 | 0 | 2 | 0 |
+| padded | repeat | 16 | 27 | 22 | 27 | 10 |
+| pair | repeat | 27 | 32 | 19 | 26 | 15 |
+| null | repeat | 0 | 1 | 0 | 1 | 0 |
+| plain | repeat | 19 | 2 | 0 | 20 | 0 |
+| protect | repeat | 17 | 2 | 1 | 19 | 0 |
+| opposite | repeat | 1 | 1 | 2 | 4 | 0 |
+
+Free generation costs include reported buffers and elapsed time without startup.
+
+| File | Panel | Tokens | MiB | Seconds |
+|---|---|---:|---:|---:|
+| padded | initial | 768 | 3265.31 | 5.72 |
+| pair | initial | 768 | 3265.31 | 5.76 |
+| null | initial | 768 | 2979.97 | 4.90 |
+| plain | initial | 768 | 2979.97 | 4.91 |
+| protect | initial | 768 | 2979.97 | 4.90 |
+| opposite | initial | 768 | 2979.97 | 4.82 |
+| padded | repeat | 768 | 3265.31 | 5.68 |
+| pair | repeat | 768 | 3265.31 | 5.72 |
+| null | repeat | 768 | 2979.97 | 4.74 |
+| plain | repeat | 768 | 2979.97 | 4.69 |
+| protect | repeat | 768 | 2979.97 | 4.68 |
+| opposite | repeat | 768 | 2979.97 | 4.79 |
+
+Solved counts all successes. Before and After count teacher successes shared with the corresponding full and cut files. Both requires the same case. Neither counts teacher successes missed by both files. Buffers and seconds cover both tasks combined. Reload reproduced all tool trajectories.
+
+| File | Task | Teacher | Solved | Before | After | Both | Gained | Lost | Neither | MiB | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | search | 188 | 90 | 88 | 88 | 88 | 0 | 0 | 100 | 3265.31 | 19.91 |
+| padded | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 | 3265.31 | 19.91 |
+| pair | search | 188 | 91 | 89 | 89 | 89 | 0 | 0 | 99 | 3265.31 | 20.21 |
+| pair | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 | 3265.31 | 20.21 |
+| null | search | 188 | 0 | 88 | 0 | 0 | 0 | 88 | 100 | 2979.97 | 9.71 |
+| null | reading | 48 | 6 | 41 | 6 | 4 | 2 | 37 | 5 | 2979.97 | 9.71 |
+| plain | search | 188 | 5 | 88 | 5 | 5 | 0 | 83 | 100 | 2979.97 | 12.65 |
+| plain | reading | 48 | 4 | 41 | 4 | 4 | 0 | 37 | 7 | 2979.97 | 12.65 |
+| protect | search | 188 | 4 | 88 | 4 | 4 | 0 | 84 | 100 | 2979.97 | 11.69 |
+| protect | reading | 48 | 6 | 41 | 6 | 5 | 1 | 36 | 6 | 2979.97 | 11.69 |
+| opposite | search | 188 | 3 | 88 | 3 | 3 | 0 | 85 | 100 | 2979.97 | 12.82 |
+| opposite | reading | 48 | 2 | 41 | 2 | 1 | 1 | 40 | 6 | 2979.97 | 12.82 |
+
+Direct comparison of compact files on the same teacher successes. Gained and Lost are changes from the first file to the second. Both counts the same cases solved by both files.
+
+| First | Second | Task | Before | After | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| null | plain | search | 0 | 5 | 0 | 5 | 0 | 183 |
+| null | plain | reading | 6 | 4 | 0 | 4 | 6 | 38 |
+| null | protect | search | 0 | 4 | 0 | 4 | 0 | 184 |
+| null | protect | reading | 6 | 6 | 1 | 5 | 5 | 37 |
+| null | opposite | search | 0 | 3 | 0 | 3 | 0 | 185 |
+| null | opposite | reading | 6 | 2 | 1 | 1 | 5 | 41 |
+| plain | protect | search | 5 | 4 | 4 | 0 | 1 | 183 |
+| plain | protect | reading | 4 | 6 | 3 | 3 | 1 | 41 |
+| plain | opposite | search | 5 | 3 | 3 | 0 | 2 | 183 |
+| plain | opposite | reading | 4 | 2 | 1 | 1 | 3 | 43 |
+| protect | opposite | search | 4 | 3 | 2 | 1 | 2 | 183 |
+| protect | opposite | reading | 6 | 2 | 1 | 1 | 5 | 41 |
+
+First failure on each of the 188 teacher searches. The first four columns cover the opening request. Early means answering before a required lookup. Format includes malformed and unfinished openings.
+
+| File | Source | Key | Early | Format | Later | Extra | Invalid | Citation | Verdict | Success |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 35 | 0 | 14 | 0 | 7 | 4 | 16 | 1 | 23 | 88 |
+| pair | 35 | 0 | 14 | 0 | 7 | 4 | 14 | 1 | 24 | 89 |
+| null | 0 | 0 | 74 | 114 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain | 31 | 8 | 15 | 122 | 0 | 0 | 2 | 0 | 5 | 5 |
+| protect | 37 | 11 | 27 | 101 | 0 | 0 | 2 | 0 | 6 | 4 |
+| opposite | 44 | 11 | 40 | 81 | 0 | 7 | 0 | 0 | 2 | 3 |
+
+**Where does the response to a changed premise turn away from the reference?** [Diagnostic](ACTIVATIONS.md#can-the-first-two-feed-forward-layers-earn-their-space). Each row measures final-token differences between paired prompts just before or after the specified feed-forward branch. Each task has two columns. Along is the coefficient of the reference difference in the compact one. Size is the length relative to the reference. The original has one in both columns.
+
+| File | Layer | Branch | Initial along | Size | Shifted along | Size | Card along | Size |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| cut | 0 | before | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| cut | 0 | after | 0.7870 | 0.8845 | 0.7755 | 0.8763 | 0.8526 | 0.9186 |
+| cut | 1 | before | 0.4633 | 0.9506 | 0.3963 | 0.9320 | 0.7245 | 0.8943 |
+| cut | 1 | after | 0.3177 | 0.9160 | 0.2569 | 0.9021 | 0.6295 | 0.8889 |
+| cut | 2 | before | 0.2762 | 0.9198 | 0.2090 | 0.8988 | 0.6194 | 0.8866 |
+| cut | 2 | after | 0.1815 | 0.8889 | 0.1302 | 0.8653 | 0.5183 | 0.8457 |
+| cut | 3 | before | 0.2306 | 0.9276 | 0.1578 | 0.9127 | 0.5959 | 0.9412 |
+| cut | 3 | after | 0.1707 | 0.8988 | 0.1169 | 0.8829 | 0.5113 | 0.9115 |
+| cut | 4 | before | 0.2022 | 0.9429 | 0.1243 | 0.9253 | 0.5885 | 0.9568 |
+| cut | 4 | after | 0.1434 | 0.9079 | 0.0871 | 0.8909 | 0.5009 | 0.9471 |
+| cut | 5 | before | 0.1600 | 0.9664 | 0.0985 | 0.9524 | 0.5993 | 1.0913 |
+| cut | 5 | after | 0.1223 | 0.9422 | 0.0674 | 0.9312 | 0.5181 | 1.0999 |
+| cut | 6 | before | 0.1500 | 0.9629 | 0.0876 | 0.9558 | 0.6026 | 1.1440 |
+| cut | 6 | after | 0.1074 | 0.9450 | 0.0600 | 0.9348 | 0.5248 | 1.1564 |
+| cut | 7 | before | 0.2855 | 0.9141 | 0.3262 | 1.0894 | 0.5131 | 1.1061 |
+| cut | 7 | after | 0.2543 | 0.9527 | 0.2525 | 1.1191 | 0.4669 | 1.1609 |
+| cut | 8 | before | 0.2714 | 0.9521 | 0.3231 | 1.0886 | 0.4923 | 1.1496 |
+| cut | 8 | after | 0.2420 | 1.0208 | 0.2637 | 1.1551 | 0.4721 | 1.1996 |
+| cut | 9 | before | 0.2290 | 1.0036 | 0.2810 | 1.1374 | 0.4242 | 1.0278 |
+| cut | 9 | after | 0.1816 | 1.0070 | 0.2194 | 1.1025 | 0.3959 | 1.0481 |
+| cut | 10 | before | 0.2661 | 1.0347 | 0.2797 | 1.0197 | 0.3795 | 1.0654 |
+| cut | 10 | after | 0.2437 | 1.1075 | 0.2341 | 1.0631 | 0.3502 | 1.1333 |
+| cut | 11 | before | 0.3756 | 1.1049 | 0.3277 | 0.9455 | 0.3028 | 0.9914 |
+| cut | 11 | after | 0.3570 | 1.1408 | 0.3008 | 0.9645 | 0.2789 | 0.9927 |
+| cut | 12 | before | 0.3402 | 1.1064 | 0.3076 | 0.9177 | 0.2538 | 0.8885 |
+| cut | 12 | after | 0.3080 | 1.1240 | 0.2632 | 0.9170 | 0.2329 | 0.8844 |
+| cut | 13 | before | 0.2846 | 1.1712 | 0.2465 | 1.0015 | 0.2432 | 0.9318 |
+| cut | 13 | after | 0.2521 | 1.1778 | 0.2070 | 1.0318 | 0.2312 | 0.9611 |
+| cut | 14 | before | 0.2435 | 0.8044 | 0.2100 | 0.7831 | 0.1753 | 0.7179 |
+| cut | 14 | after | 0.2178 | 0.7876 | 0.1805 | 0.7617 | 0.1505 | 0.6951 |
+| cut | 15 | before | 0.2054 | 0.6833 | 0.1561 | 0.5473 | 0.1356 | 0.5958 |
+| cut | 15 | after | 0.1816 | 0.6642 | 0.1455 | 0.5418 | 0.1211 | 0.5942 |
+| cut | 16 | before | 0.1600 | 0.5948 | 0.1433 | 0.4689 | 0.0840 | 0.5128 |
+| cut | 16 | after | 0.1440 | 0.5932 | 0.1191 | 0.4765 | 0.0748 | 0.5301 |
+| cut | 17 | before | 0.1373 | 0.5579 | 0.1000 | 0.4620 | 0.0573 | 0.4726 |
+| cut | 17 | after | 0.1216 | 0.5349 | 0.0846 | 0.4682 | 0.0433 | 0.4648 |
+| cut | 18 | before | 0.1148 | 0.5316 | 0.0808 | 0.4644 | 0.0383 | 0.4501 |
+| cut | 18 | after | 0.1031 | 0.5388 | 0.0675 | 0.4604 | 0.0321 | 0.4371 |
+| cut | 19 | before | 0.1060 | 0.5565 | 0.0553 | 0.4621 | 0.0301 | 0.4182 |
+| cut | 19 | after | 0.0949 | 0.5590 | 0.0457 | 0.4460 | 0.0231 | 0.3988 |
+| cut | 20 | before | 0.0947 | 0.5653 | 0.0401 | 0.4279 | 0.0233 | 0.4171 |
+| cut | 20 | after | 0.0841 | 0.5514 | 0.0229 | 0.3862 | 0.0218 | 0.4200 |
+| cut | 21 | before | 0.0824 | 0.5422 | 0.0155 | 0.3693 | 0.0025 | 0.5366 |
+| cut | 21 | after | 0.0737 | 0.5387 | 0.0111 | 0.3598 | 0.0031 | 0.5185 |
+| cut | 22 | before | 0.0720 | 0.5502 | 0.0106 | 0.3643 | 0.0186 | 0.6293 |
+| cut | 22 | after | 0.0650 | 0.5492 | 0.0068 | 0.3444 | 0.0117 | 0.6017 |
+| cut | 23 | before | 0.0725 | 0.5785 | 0.0060 | 0.3480 | 0.0252 | 0.5920 |
+| cut | 23 | after | 0.0714 | 0.5679 | 0.0048 | 0.3300 | 0.0042 | 0.5554 |
+| cut | 24 | before | 0.0721 | 0.5876 | 0.0054 | 0.3441 | 0.0344 | 0.6757 |
+| cut | 24 | after | 0.0709 | 0.6006 | 0.0077 | 0.3513 | 0.0320 | 0.6956 |
+| cut | 25 | before | 0.0736 | 0.6213 | 0.0079 | 0.3736 | 0.0437 | 0.7552 |
+| cut | 25 | after | 0.0728 | 0.6705 | 0.0039 | 0.3956 | 0.0510 | 0.9090 |
+| fit | 0 | before | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| fit | 0 | after | 0.8166 | 0.9364 | 0.8033 | 0.9317 | 0.9216 | 0.9614 |
+| fit | 1 | before | 0.4586 | 0.9674 | 0.3939 | 0.9644 | 0.7492 | 0.9328 |
+| fit | 1 | after | 0.3101 | 0.9376 | 0.2538 | 0.9357 | 0.6809 | 0.9262 |
+| fit | 2 | before | 0.2578 | 0.9487 | 0.2043 | 0.9422 | 0.6290 | 0.9241 |
+| fit | 2 | after | 0.1600 | 0.8881 | 0.1277 | 0.8835 | 0.5518 | 0.8722 |
+| fit | 3 | before | 0.2100 | 0.9136 | 0.1499 | 0.9094 | 0.6188 | 0.9481 |
+| fit | 3 | after | 0.1521 | 0.8866 | 0.1112 | 0.8810 | 0.5575 | 0.9123 |
+| fit | 4 | before | 0.1868 | 0.9508 | 0.1160 | 0.9412 | 0.6202 | 0.9849 |
+| fit | 4 | after | 0.1339 | 0.9380 | 0.0840 | 0.9342 | 0.5442 | 0.9694 |
+| fit | 5 | before | 0.1554 | 1.0165 | 0.0994 | 1.0192 | 0.6080 | 1.0993 |
+| fit | 5 | after | 0.1157 | 1.0073 | 0.0732 | 1.0101 | 0.5790 | 1.1375 |
+| fit | 6 | before | 0.1516 | 1.0580 | 0.0947 | 1.0516 | 0.6847 | 1.2330 |
+| fit | 6 | after | 0.1122 | 1.0513 | 0.0715 | 1.0435 | 0.6379 | 1.2539 |
+| fit | 7 | before | 0.2999 | 0.9975 | 0.3243 | 1.1567 | 0.6287 | 1.2141 |
+| fit | 7 | after | 0.2731 | 1.0422 | 0.2568 | 1.2051 | 0.5900 | 1.2692 |
+| fit | 8 | before | 0.2899 | 1.0196 | 0.3344 | 1.1710 | 0.5817 | 1.2260 |
+| fit | 8 | after | 0.2646 | 1.0925 | 0.2740 | 1.2350 | 0.5514 | 1.2543 |
+| fit | 9 | before | 0.2654 | 1.0876 | 0.2795 | 1.2097 | 0.4049 | 1.0092 |
+| fit | 9 | after | 0.2139 | 1.1009 | 0.2120 | 1.1806 | 0.3931 | 1.0391 |
+| fit | 10 | before | 0.2923 | 1.1223 | 0.2869 | 1.0786 | 0.3831 | 1.0550 |
+| fit | 10 | after | 0.2643 | 1.1916 | 0.2507 | 1.1292 | 0.3827 | 1.1239 |
+| fit | 11 | before | 0.3799 | 1.1539 | 0.3047 | 0.9360 | 0.3078 | 0.9565 |
+| fit | 11 | after | 0.3714 | 1.1928 | 0.2805 | 0.9694 | 0.2910 | 0.9760 |
+| fit | 12 | before | 0.3599 | 1.1855 | 0.2971 | 0.9308 | 0.2348 | 0.8338 |
+| fit | 12 | after | 0.3417 | 1.2227 | 0.2572 | 0.9343 | 0.2231 | 0.8458 |
+| fit | 13 | before | 0.3101 | 1.2562 | 0.2357 | 0.9424 | 0.1987 | 0.8130 |
+| fit | 13 | after | 0.2809 | 1.2803 | 0.2068 | 0.9671 | 0.1853 | 0.8310 |
+| fit | 14 | before | 0.2590 | 0.8651 | 0.2458 | 0.8754 | 0.1878 | 0.7293 |
+| fit | 14 | after | 0.2348 | 0.8578 | 0.2177 | 0.8594 | 0.1648 | 0.7260 |
+| fit | 15 | before | 0.2181 | 0.7435 | 0.1539 | 0.5929 | 0.1361 | 0.6237 |
+| fit | 15 | after | 0.2064 | 0.7486 | 0.1516 | 0.6071 | 0.1234 | 0.6345 |
+| fit | 16 | before | 0.1729 | 0.6645 | 0.1580 | 0.5263 | 0.0928 | 0.5297 |
+| fit | 16 | after | 0.1650 | 0.6706 | 0.1387 | 0.5381 | 0.0828 | 0.5530 |
+| fit | 17 | before | 0.1432 | 0.6097 | 0.1169 | 0.5195 | 0.0574 | 0.4977 |
+| fit | 17 | after | 0.1231 | 0.5877 | 0.1042 | 0.5299 | 0.0417 | 0.4979 |
+| fit | 18 | before | 0.1184 | 0.5774 | 0.0993 | 0.5289 | 0.0416 | 0.4862 |
+| fit | 18 | after | 0.1067 | 0.5865 | 0.0846 | 0.5329 | 0.0349 | 0.4779 |
+| fit | 19 | before | 0.1054 | 0.5997 | 0.0717 | 0.5320 | 0.0338 | 0.4534 |
+| fit | 19 | after | 0.0943 | 0.5986 | 0.0635 | 0.5188 | 0.0260 | 0.4420 |
+| fit | 20 | before | 0.0906 | 0.5931 | 0.0575 | 0.5014 | 0.0218 | 0.4740 |
+| fit | 20 | after | 0.0755 | 0.5723 | 0.0397 | 0.4598 | 0.0196 | 0.4826 |
+| fit | 21 | before | 0.0654 | 0.5601 | 0.0320 | 0.4286 | 0.0101 | 0.5796 |
+| fit | 21 | after | 0.0611 | 0.5602 | 0.0269 | 0.4211 | 0.0099 | 0.5631 |
+| fit | 22 | before | 0.0599 | 0.5737 | 0.0216 | 0.4223 | 0.0206 | 0.6644 |
+| fit | 22 | after | 0.0531 | 0.5776 | 0.0130 | 0.3992 | 0.0212 | 0.6404 |
+| fit | 23 | before | 0.0531 | 0.6052 | 0.0123 | 0.4021 | 0.0264 | 0.6268 |
+| fit | 23 | after | 0.0462 | 0.5791 | 0.0080 | 0.3710 | 0.0106 | 0.5826 |
+| fit | 24 | before | 0.0486 | 0.6025 | 0.0085 | 0.3916 | 0.0402 | 0.7359 |
+| fit | 24 | after | 0.0473 | 0.6131 | 0.0062 | 0.3931 | 0.0402 | 0.7515 |
+| fit | 25 | before | 0.0502 | 0.6375 | 0.0061 | 0.4145 | 0.0563 | 0.8239 |
+| fit | 25 | after | 0.0560 | 0.6872 | -0.0083 | 0.4420 | 0.0501 | 0.9332 |
+| rotate | 0 | before | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 |
+| rotate | 0 | after | 0.7966 | 0.9264 | 0.7870 | 0.9223 | 0.8608 | 0.9463 |
+| rotate | 1 | before | 0.4334 | 0.9112 | 0.3794 | 0.9028 | 0.6408 | 0.9010 |
+| rotate | 1 | after | 0.2952 | 0.9078 | 0.2479 | 0.9007 | 0.5558 | 0.9122 |
+| rotate | 2 | before | 0.2576 | 0.9145 | 0.2003 | 0.9021 | 0.5438 | 0.8632 |
+| rotate | 2 | after | 0.1632 | 0.8836 | 0.1263 | 0.8812 | 0.4543 | 0.8377 |
+| rotate | 3 | before | 0.2310 | 0.9590 | 0.1595 | 0.9566 | 0.5663 | 1.0044 |
+| rotate | 3 | after | 0.1711 | 0.9504 | 0.1176 | 0.9440 | 0.4894 | 0.9871 |
+| rotate | 4 | before | 0.2100 | 1.0193 | 0.1267 | 1.0098 | 0.6332 | 1.1601 |
+| rotate | 4 | after | 0.1470 | 1.0060 | 0.0922 | 1.0004 | 0.5273 | 1.1752 |
+| rotate | 5 | before | 0.1665 | 1.0869 | 0.1091 | 1.0765 | 0.6520 | 1.3142 |
+| rotate | 5 | after | 0.1231 | 1.0839 | 0.0722 | 1.0729 | 0.5477 | 1.3191 |
+| rotate | 6 | before | 0.1430 | 1.0839 | 0.0888 | 1.0783 | 0.6309 | 1.3153 |
+| rotate | 6 | after | 0.1054 | 1.0625 | 0.0581 | 1.0545 | 0.5607 | 1.3459 |
+| rotate | 7 | before | 0.2331 | 0.9298 | 0.2394 | 1.0814 | 0.5176 | 1.2334 |
+| rotate | 7 | after | 0.2126 | 0.9812 | 0.1818 | 1.1394 | 0.4529 | 1.3078 |
+| rotate | 8 | before | 0.2294 | 0.9661 | 0.2675 | 1.1244 | 0.4755 | 1.2557 |
+| rotate | 8 | after | 0.1997 | 1.0384 | 0.2154 | 1.2030 | 0.4526 | 1.3347 |
+| rotate | 9 | before | 0.1941 | 1.0330 | 0.2460 | 1.1994 | 0.3936 | 1.1136 |
+| rotate | 9 | after | 0.1566 | 1.0534 | 0.1955 | 1.1879 | 0.3725 | 1.1516 |
+| rotate | 10 | before | 0.2281 | 1.0456 | 0.2592 | 1.0933 | 0.3474 | 1.1521 |
+| rotate | 10 | after | 0.2056 | 1.1268 | 0.2148 | 1.1527 | 0.3140 | 1.2328 |
+| rotate | 11 | before | 0.2972 | 1.0468 | 0.2813 | 0.9658 | 0.2592 | 1.0377 |
+| rotate | 11 | after | 0.2738 | 1.0828 | 0.2528 | 0.9920 | 0.2406 | 1.0411 |
+| rotate | 12 | before | 0.2653 | 1.0332 | 0.2474 | 0.9020 | 0.2063 | 0.8972 |
+| rotate | 12 | after | 0.2344 | 1.0505 | 0.2003 | 0.8955 | 0.1875 | 0.8980 |
+| rotate | 13 | before | 0.2212 | 1.1102 | 0.2050 | 0.9313 | 0.2075 | 0.9550 |
+| rotate | 13 | after | 0.1945 | 1.1321 | 0.1772 | 0.9617 | 0.1932 | 0.9869 |
+| rotate | 14 | before | 0.2083 | 0.7988 | 0.1850 | 0.7490 | 0.1252 | 0.6915 |
+| rotate | 14 | after | 0.1753 | 0.7901 | 0.1584 | 0.7333 | 0.1027 | 0.6797 |
+| rotate | 15 | before | 0.1656 | 0.7024 | 0.1263 | 0.5260 | 0.1029 | 0.5741 |
+| rotate | 15 | after | 0.1464 | 0.7053 | 0.1211 | 0.5300 | 0.0968 | 0.5820 |
+| rotate | 16 | before | 0.1131 | 0.6033 | 0.1207 | 0.4286 | 0.0601 | 0.4851 |
+| rotate | 16 | after | 0.1046 | 0.6122 | 0.0992 | 0.4458 | 0.0529 | 0.5135 |
+| rotate | 17 | before | 0.0984 | 0.5503 | 0.0872 | 0.4378 | 0.0430 | 0.4575 |
+| rotate | 17 | after | 0.0873 | 0.5375 | 0.0793 | 0.4563 | 0.0348 | 0.4621 |
+| rotate | 18 | before | 0.0808 | 0.5228 | 0.0750 | 0.4444 | 0.0338 | 0.4433 |
+| rotate | 18 | after | 0.0704 | 0.5366 | 0.0676 | 0.4497 | 0.0310 | 0.4438 |
+| rotate | 19 | before | 0.0704 | 0.5344 | 0.0586 | 0.4385 | 0.0289 | 0.4044 |
+| rotate | 19 | after | 0.0623 | 0.5398 | 0.0488 | 0.4277 | 0.0208 | 0.3921 |
+| rotate | 20 | before | 0.0624 | 0.5449 | 0.0445 | 0.4138 | 0.0203 | 0.4148 |
+| rotate | 20 | after | 0.0526 | 0.5312 | 0.0304 | 0.3824 | 0.0200 | 0.4196 |
+| rotate | 21 | before | 0.0542 | 0.5259 | 0.0214 | 0.3661 | 0.0180 | 0.5190 |
+| rotate | 21 | after | 0.0482 | 0.5228 | 0.0180 | 0.3595 | 0.0142 | 0.5034 |
+| rotate | 22 | before | 0.0471 | 0.5286 | 0.0174 | 0.3594 | 0.0203 | 0.6035 |
+| rotate | 22 | after | 0.0366 | 0.5142 | 0.0197 | 0.3425 | 0.0120 | 0.5763 |
+| rotate | 23 | before | 0.0412 | 0.5381 | 0.0220 | 0.3483 | 0.0194 | 0.5518 |
+| rotate | 23 | after | 0.0425 | 0.5190 | 0.0190 | 0.3308 | 0.0040 | 0.5090 |
+| rotate | 24 | before | 0.0440 | 0.5389 | 0.0208 | 0.3494 | 0.0262 | 0.5937 |
+| rotate | 24 | after | 0.0406 | 0.5433 | 0.0213 | 0.3524 | 0.0236 | 0.6030 |
+| rotate | 25 | before | 0.0429 | 0.5650 | 0.0238 | 0.3708 | 0.0316 | 0.6550 |
+| rotate | 25 | after | 0.0421 | 0.6083 | 0.0226 | 0.3912 | 0.0332 | 0.7786 |
+
+**Do the two early layers deserve the extra width?** [Allocation](ACTIVATIONS.md#can-the-first-two-feed-forward-layers-earn-their-space). Each model restores two entire layers and makes the same additional cuts in other layers. Groups counts retained groups across the first 23 feed-forward layers. Minimum counts groups in the narrowest layer. The three files are compared with Padded. The uniform Fit is the other matched-cost reference.
+
+| File | First | Second | Groups | Minimum | Parameters | Bytes |
+|---|---:|---:|---:|---:|---:|---:|
+| early | 0 | 1 | 437 | 16 | 2278835968 | 1097882240 |
+| middle | 10 | 11 | 437 | 16 | 2278835968 | 1097882240 |
+| late | 21 | 22 | 437 | 16 | 2278835968 | 1097882240 |
+
+Affirmative counts replies that mean yes under the requested encoding. Letters requires both assignments under opposite instructions. Both adds word answers. Complete requires twelve correct answers per group. Each file is compared with its own uncut counterpart. Gains and losses count individual replies. An uncut reload matched every original reply.
+
+| File | Panel | Family | Asked | Valid | Affirmative | Right | Letters | Both | Complete | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | initial | load | 96 | 96 | 51 | 75 | 8 | 0 | 0 | 0 | 0 |
+| padded | initial | total | 96 | 96 | 61 | 49 | 0 | 0 | 0 | 0 | 0 |
+| padded | initial | line | 96 | 96 | 36 | 42 | 0 | 0 | 0 | 0 | 0 |
+| padded | initial | switch | 96 | 96 | 47 | 47 | 3 | 2 | 0 | 0 | 0 |
+| padded | initial | all | 384 | 384 | 195 | 213 | 11 | 2 | 0 | 0 | 0 |
+| pair | initial | load | 96 | 96 | 42 | 86 | 8 | 7 | 0 | 0 | 0 |
+| pair | initial | total | 96 | 96 | 61 | 49 | 0 | 0 | 0 | 0 | 0 |
+| pair | initial | line | 96 | 96 | 37 | 43 | 0 | 0 | 0 | 0 | 0 |
+| pair | initial | switch | 96 | 96 | 47 | 47 | 2 | 2 | 0 | 0 | 0 |
+| pair | initial | all | 384 | 384 | 187 | 225 | 10 | 9 | 0 | 0 | 0 |
+| early | initial | load | 96 | 96 | 77 | 49 | 0 | 0 | 0 | 1 | 27 |
+| early | initial | total | 96 | 96 | 95 | 49 | 0 | 0 | 0 | 17 | 17 |
+| early | initial | line | 96 | 96 | 56 | 48 | 0 | 0 | 0 | 21 | 15 |
+| early | initial | switch | 96 | 96 | 37 | 47 | 0 | 0 | 0 | 15 | 15 |
+| early | initial | all | 384 | 384 | 265 | 193 | 0 | 0 | 0 | 54 | 74 |
+| middle | initial | load | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 9 | 36 |
+| middle | initial | total | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 17 | 18 |
+| middle | initial | line | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 33 | 27 |
+| middle | initial | switch | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 25 | 24 |
+| middle | initial | all | 384 | 384 | 384 | 192 | 0 | 0 | 0 | 84 | 105 |
+| late | initial | load | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 9 | 36 |
+| late | initial | total | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 17 | 18 |
+| late | initial | line | 96 | 96 | 95 | 47 | 0 | 0 | 0 | 32 | 27 |
+| late | initial | switch | 96 | 96 | 54 | 46 | 0 | 0 | 0 | 26 | 27 |
+| late | initial | all | 384 | 384 | 341 | 189 | 0 | 0 | 0 | 84 | 108 |
+| padded | repeat | repeat | 96 | 96 | 50 | 74 | 7 | 2 | 0 | 0 | 0 |
+| padded | repeat | hundreds | 96 | 96 | 50 | 60 | 4 | 1 | 0 | 0 | 0 |
+| padded | repeat | equal | 96 | 96 | 53 | 69 | 6 | 1 | 0 | 0 | 0 |
+| padded | repeat | reword | 96 | 96 | 66 | 54 | 3 | 0 | 0 | 0 | 0 |
+| padded | repeat | all | 384 | 384 | 219 | 257 | 20 | 4 | 0 | 0 | 0 |
+| pair | repeat | repeat | 96 | 96 | 43 | 85 | 8 | 6 | 0 | 0 | 0 |
+| pair | repeat | hundreds | 96 | 96 | 49 | 67 | 3 | 2 | 0 | 0 | 0 |
+| pair | repeat | equal | 96 | 96 | 58 | 64 | 0 | 0 | 0 | 0 | 0 |
+| pair | repeat | reword | 96 | 96 | 63 | 51 | 2 | 0 | 0 | 0 | 0 |
+| pair | repeat | all | 384 | 384 | 213 | 267 | 13 | 8 | 0 | 0 | 0 |
+| early | repeat | repeat | 96 | 96 | 85 | 47 | 0 | 0 | 0 | 4 | 31 |
+| early | repeat | hundreds | 96 | 96 | 73 | 47 | 0 | 0 | 0 | 6 | 19 |
+| early | repeat | equal | 96 | 96 | 79 | 49 | 0 | 0 | 0 | 4 | 24 |
+| early | repeat | reword | 96 | 96 | 68 | 48 | 0 | 0 | 0 | 5 | 11 |
+| early | repeat | all | 384 | 384 | 305 | 191 | 0 | 0 | 0 | 19 | 85 |
+| middle | repeat | repeat | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 10 | 36 |
+| middle | repeat | hundreds | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 17 | 29 |
+| middle | repeat | equal | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 11 | 32 |
+| middle | repeat | reword | 96 | 96 | 79 | 47 | 0 | 0 | 0 | 9 | 16 |
+| middle | repeat | all | 384 | 384 | 367 | 191 | 0 | 0 | 0 | 47 | 113 |
+| late | repeat | repeat | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 10 | 36 |
+| late | repeat | hundreds | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 17 | 29 |
+| late | repeat | equal | 96 | 96 | 96 | 48 | 0 | 0 | 0 | 11 | 32 |
+| late | repeat | reword | 96 | 96 | 77 | 47 | 0 | 0 | 0 | 7 | 14 |
+| late | repeat | all | 384 | 384 | 365 | 191 | 0 | 0 | 0 | 45 | 111 |
+
+For each of 192 matched changes of premise, the required answer reverses. Invalid counts pairs with at least one missing or malformed answer. Same counts unchanged valid answers. Right and Wrong count flips in the correct and opposite directions.
+
+| File | Panel | Invalid | Same | Right | Wrong |
+|---|---|---:|---:|---:|---:|
+| padded | initial | 0 | 129 | 42 | 21 |
+| pair | initial | 0 | 121 | 52 | 19 |
+| early | initial | 0 | 169 | 12 | 11 |
+| middle | initial | 0 | 192 | 0 | 0 |
+| late | initial | 0 | 185 | 2 | 5 |
+| padded | repeat | 0 | 127 | 65 | 0 |
+| pair | repeat | 0 | 111 | 78 | 3 |
+| early | repeat | 0 | 189 | 1 | 2 |
+| middle | repeat | 0 | 191 | 0 | 1 |
+| late | repeat | 0 | 191 | 0 | 1 |
+
+Correct reversals by answer format, each out of 64. Groups counts distinct problems with any correct reversal out of 32. Both directions requires all four answers under a fixed format when we reverse both the premise and the question, out of 96 problem and format combinations.
+
+| File | Panel | Word | AB | BA | Groups | Both directions |
+|---|---|---:|---:|---:|---:|---:|
+| padded | initial | 10 | 23 | 9 | 16 | 11 |
+| pair | initial | 20 | 24 | 8 | 15 | 18 |
+| early | initial | 5 | 4 | 3 | 10 | 0 |
+| middle | initial | 0 | 0 | 0 | 0 | 0 |
+| late | initial | 0 | 2 | 0 | 2 | 0 |
+| padded | repeat | 16 | 27 | 22 | 27 | 10 |
+| pair | repeat | 27 | 32 | 19 | 26 | 15 |
+| early | repeat | 0 | 0 | 1 | 1 | 0 |
+| middle | repeat | 0 | 0 | 0 | 0 | 0 |
+| late | repeat | 0 | 0 | 0 | 0 | 0 |
+
+Free generation costs include reported buffers and elapsed time without startup.
+
+| File | Panel | Tokens | MiB | Seconds |
+|---|---|---:|---:|---:|
+| padded | initial | 768 | 3265.31 | 5.72 |
+| pair | initial | 768 | 3265.31 | 5.76 |
+| early | initial | 768 | 2979.56 | 4.90 |
+| middle | initial | 768 | 2979.56 | 4.89 |
+| late | initial | 768 | 2979.56 | 4.88 |
+| padded | repeat | 768 | 3265.31 | 5.68 |
+| pair | repeat | 768 | 3265.31 | 5.72 |
+| early | repeat | 768 | 2979.56 | 4.84 |
+| middle | repeat | 768 | 2979.56 | 4.79 |
+| late | repeat | 768 | 2979.56 | 4.78 |
+
+Solved counts all successes. Before and After count teacher successes shared with the corresponding full and cut files. Both requires the same case. Neither counts teacher successes missed by both files. Buffers and seconds cover both tasks combined. Reload reproduced all tool trajectories.
+
+| File | Task | Teacher | Solved | Before | After | Both | Gained | Lost | Neither | MiB | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | search | 188 | 90 | 88 | 88 | 88 | 0 | 0 | 100 | 3265.31 | 19.91 |
+| padded | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 | 3265.31 | 19.91 |
+| pair | search | 188 | 91 | 89 | 89 | 89 | 0 | 0 | 99 | 3265.31 | 20.21 |
+| pair | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 | 3265.31 | 20.21 |
+| early | search | 188 | 0 | 88 | 0 | 0 | 0 | 88 | 100 | 2979.56 | 7.50 |
+| early | reading | 48 | 0 | 41 | 0 | 0 | 0 | 41 | 7 | 2979.56 | 7.50 |
+| middle | search | 188 | 0 | 88 | 0 | 0 | 0 | 88 | 100 | 2979.56 | 11.48 |
+| middle | reading | 48 | 3 | 41 | 3 | 2 | 1 | 39 | 6 | 2979.56 | 11.48 |
+| late | search | 188 | 0 | 88 | 0 | 0 | 0 | 88 | 100 | 2979.56 | 9.57 |
+| late | reading | 48 | 3 | 41 | 3 | 1 | 2 | 40 | 5 | 2979.56 | 9.57 |
+
+Direct comparison of compact files on the same teacher successes. Gained and Lost are changes from the first file to the second. Both counts the same cases solved by both files.
+
+| First | Second | Task | Before | After | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| early | middle | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| early | middle | reading | 0 | 3 | 0 | 3 | 0 | 45 |
+| early | late | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| early | late | reading | 0 | 3 | 0 | 3 | 0 | 45 |
+| middle | late | search | 0 | 0 | 0 | 0 | 0 | 188 |
+| middle | late | reading | 3 | 3 | 2 | 1 | 1 | 44 |
+
+First failure on each of the 188 teacher searches. The first four columns cover the opening request. Early means answering before a required lookup. Format includes malformed and unfinished openings.
+
+| File | Source | Key | Early | Format | Later | Extra | Invalid | Citation | Verdict | Success |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 35 | 0 | 14 | 0 | 7 | 4 | 16 | 1 | 23 | 88 |
+| pair | 35 | 0 | 14 | 0 | 7 | 4 | 14 | 1 | 24 | 89 |
+| early | 0 | 0 | 0 | 188 | 0 | 0 | 0 | 0 | 0 | 0 |
+| middle | 0 | 0 | 40 | 148 | 0 | 0 | 0 | 0 | 0 | 0 |
+| late | 0 | 0 | 7 | 181 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 

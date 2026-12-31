@@ -147,6 +147,14 @@ elif [[ "${1:-}" == "--count-cross" ]]; then
 elif [[ "${1:-}" == "--count-rows" ]]; then
     script=dense_count_rows.py
     shift
+elif [[ "${1:-}" == "--scale-curve" ]]; then
+    script=dense_scale_curve.py
+    ram=5g
+    shift
+elif [[ "${1:-}" == "--scale-band" ]]; then
+    script=dense_scale_band.py
+    ram=7g
+    shift
 elif [[ "${1:-}" == "--scale-bridge" ]]; then
     script=dense_scale_bridge.py
     ram=5g
