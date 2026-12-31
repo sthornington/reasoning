@@ -46077,6 +46077,14 @@ These are four-clue development results. The same rank-one term was applied to S
 | dual | original | rotated | equivalent | 10 | 25 | 76 | 5 | 14 | 13 | 4 | +11.8 | +1.3 to +22.8 |
 | dual | original | rotated | groups | 0 | 5 | 30 | 0 | 2 | 2 | 0 | +6.7 | +0.0 to +16.7 |
 | dual | original | rotated | all answers | 95 | 121 | 224 | 95 | 121 | 47 | 21 | +11.6 | +4.5 to +19.2 |
+| dual | original | alternate | answers | 95 | 119 | 184 | 82 | 99 | 38 | 21 | +9.2 | +2.1 to +16.3 |
+| dual | original | alternate | count | 12 | 24 | 79 | 10 | 18 | 14 | 6 | +10.1 | +1.1 to +19.7 |
+| dual | original | alternate | equivalent | 10 | 23 | 76 | 5 | 14 | 13 | 4 | +11.8 | +1.3 to +21.7 |
+| dual | original | alternate | groups | 0 | 2 | 30 | 0 | 1 | 1 | 0 | +3.3 | +0.0 to +11.1 |
+| dual | alternate | rotated | answers | 119 | 121 | 184 | 99 | 99 | 9 | 9 | +0.0 | -4.0 to +3.8 |
+| dual | alternate | rotated | count | 24 | 26 | 79 | 18 | 18 | 3 | 3 | +0.0 | -6.2 to +6.0 |
+| dual | alternate | rotated | equivalent | 23 | 25 | 76 | 14 | 14 | 3 | 3 | +0.0 | -5.4 to +5.0 |
+| dual | alternate | rotated | groups | 2 | 5 | 30 | 1 | 2 | 1 | 0 | +3.3 | +0.0 to +10.8 |
 | local | original | paired | answers | 50 | 48 | 184 | 42 | 40 | 15 | 17 | -1.1 | -7.4 to +5.1 |
 | local | original | paired | count | 1 | 2 | 79 | 1 | 2 | 2 | 1 | +1.3 | -2.9 to +5.8 |
 | local | original | paired | equivalent | 2 | 2 | 76 | 2 | 2 | 2 | 2 | +0.0 | -5.3 to +5.2 |
@@ -46101,7 +46109,14 @@ As a retrospective reference, multiply the two observed recovery rates within ea
 
 The [one-token control](ACTIVATIONS.md#can-one-token-explain-the-transfer-to-dual) forces the targeted opening in the original file. Reset disables the override and requires the original replies, lengths and stopping states in both orders.
 
-The one-token comparisons for Dual and Local are pending.
+| Student | Target before /224 | Target after edit /224 | Edited vs forced answers differing /224 |
+|---|---:|---:|---:|
+| dual | 4 | 224 | 36 |
+
+| File | Method | Order | Path changes | Parameters | Bytes | Buffers MiB | Seconds | Tokens |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| parent | alternate | first | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 198.62 | 166504 |
+| parent | alternate | mixed | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 198.66 | 166504 |
 
 ### Do the same layers respond when we hold the entire prefix fixed?
 

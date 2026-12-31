@@ -2,7 +2,7 @@
 
 **The same six layers stood out on two separate sets of problems.** We [ranked Dual's feed-forward layers](#can-we-use-the-changed-premise-to-choose-what-to-keep) by how strongly they passed a changed instruction into the next step of the calculation. Five choices stayed in first place when we omitted individual check groups. Four equally sized files each save 13.3% of the original bytes. [All four lost most of Dual's successful searches](#what-did-the-physical-cuts-do-to-tool-use).
 
-**One weight edit improved two wide students on four-clue logic.** [Transferring it to Dual](#did-the-same-edit-help-both-wide-students) raised correct answers from 95 to 121 of 224 with 0.6% more tokens. On Self it raised the score from 61 to 129, using 14 times as many tokens. The two edited students solved different groups. The smaller 2.63B Local file [showed no gain](#did-the-compact-activation-repair-help-whole-answers).
+**One weight edit improved two wide students on four-clue logic.** [Transferring it to Dual](#did-the-same-edit-help-both-wide-students) raised correct answers from 95 to 121 of 224 with 0.6% more tokens. [Forcing just the first token in Dual](#could-one-token-also-explain-the-gain-in-dual) scored 119 and kept just as many of the teacher's correct answers. On Self the edit raised the score from 61 to 129, using 14 times as many tokens. The smaller 2.63B Local file [showed no gain](#did-the-compact-activation-repair-help-whole-answers).
 
 **The teacher gap widened when we gave both models the same answer deadline.** The 120B teacher solved [184 of 224 questions and 30 of 56 complete groups](#what-changed-under-the-same-answer-deadline). Edited Self solved six groups and shared four with the teacher. Edited Dual solved five and shared two. A [separate format check](#did-the-teacher-know-the-name-when-the-format-was-wrong) raised the teacher to 220 correct and left every student score unchanged.
 
@@ -11072,7 +11072,19 @@ The [overlap analysis](reports/cognition.md#do-the-same-weights-rescue-the-same-
 
 How surprising were the 13 common recoveries? Multiplying the observed recovery rates within each problem type and requested count gives an expectation of 12.37 if the recoveries are independent within those categories. The observed rate exceeded that reference by 0.8 percentage points, with a 95% interval of −3.9 to +5.6. On complete count changes the edits recovered seven in common against an expectation of 5.20. These retrospective checks give little evidence that the edits fix the same errors systematically. They cannot tell whether the underlying mechanisms differ.
 
-Dual used 165,524 tokens before and 166,501 after the edit across all 224 questions. The first runs took 204.71 and 198.36 seconds respectively. Both files occupied 1,523,447,040 bytes and reported 3,585.38 MiB of buffers. Every path repeated after shuffling. These figures establish no size reduction. The [one-token comparison](ACTIVATIONS.md#can-one-token-explain-the-transfer-to-dual) tests how much of the gain survives without the weight edit. On separate broader tasks, the [same transfer missed all seven targeted logic pairs](#did-dual-gain-the-seven-missing-logic-pairs).
+Dual used 165,524 tokens before and 166,501 after the edit across all 224 questions. The first runs took 204.71 and 198.36 seconds respectively. Both files occupied 1,523,447,040 bytes and reported 3,585.38 MiB of buffers. Every path repeated after shuffling. These figures establish no size reduction. On separate broader tasks, the [same transfer missed all seven targeted logic pairs](#did-dual-gain-the-seven-missing-logic-pairs).
+
+### Could one token also explain the gain in Dual?
+
+**The first token alone reproduced almost all of the score increase.** The unedited model chose the targeted opening on four questions, the edited model on all 224. We [forced that token once](ACTIVATIONS.md#can-one-token-explain-the-transfer-to-dual) in unedited Dual and let it complete the rest of each calculation freely. We counted the opening against the budget. Every path repeated in shuffled order.
+
+| Dual condition | Correct /224 | Teacher answers kept /184 | Teacher changes kept /79 | All groups solved /56 | Teacher groups kept /30 | Tokens | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original | 95 | 82 | 10 | 0 | 0 | 165,524 | 204.71 |
+| Original with one forced token | 119 | 99 | 18 | 2 | 1 | 166,504 | 198.62 |
+| Rotated weights | 121 | 99 | 18 | 5 | 2 | 166,501 | 198.36 |
+
+Times cover the first order. The two interventions differed on 36 final responses. Relative to the override, the weight edit gained nine teacher answers and lost nine. It gained three complete teacher changes and lost three. The [paired interval](reports/cognition.md#do-the-same-weights-rescue-the-same-decisions-in-two-students) for the difference in change retention ran from −6.2 to +6.0 percentage points. The edit preserved one additional teacher group. The primary comparison gives no clear advantage to keeping the weight change active throughout the calculation. These runs leave both equality and generalization unproven.
 
 ### Did the compact activation repair help whole answers?
 
