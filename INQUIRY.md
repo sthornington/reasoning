@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[At 2.98B, changing the final normalization weights raised complete comparison pairs from 2 to 38 out of 48](#can-the-smaller-model-use-a-comparison-it-already-makes)** with correct citations on new names. [Rephrasing the questions](#what-survived-full-answers-and-new-names) gave a gain from 3 to 29. Using the student’s own scores gave 36 and 27. The wider source added two pairs on each wording. The best comparison edit lost fourteen teacher searches and regained thirteen. It left deployment size unchanged.
+
+**[At 2.63B the same procedure cost 25 correct answers out of 96](#what-happened-when-we-tried-the-same-edit-at-263b)** on the original wording. The edit improved the relative scores of the two verdicts, but the model often chose a third option and asked for more evidence.
+
 **[A small weight edit recovered two more comparison pairs at each width](#can-one-attention-edit-replace-a-second-lookup)** on new synthetic questions. It beat a control trained on the wrong card by one pair. The 2.98B model still solved only three of 48 pairs and the 3.25B model lost ground on autonomous search. There is no case for adopting the edit yet.
 
 **[The best group of attention layers came later than we predicted](#which-attention-layers-carry-the-effect)** at both widths. Copying the later outputs reproduced most of a change in model confidence. At 2.98B this helped seven decisions. At 3.25B it cost one net decision. We chose layer 15 for a test of whether a weight edit can replace a second lookup.
@@ -1276,6 +1280,17 @@ This is an exploratory replay after seeing the parent's result. We kept the exis
 
 Holding Joint fixed, narrowing lost 50 searches the wider file solved and gained 14 it missed. The two Joint files each read 41 cases correctly, but each lost three that the other could read. The projected file saved 126,220,288 bytes. Named buffers on the catalog test fell from 3,370.88 to 3,249.03 MiB and measured calls took 22.20 and 19.51 seconds respectively. These single-run measurements do not establish a speedup.
 
+**Replacing the last adapter block improved one measure of intelligence at the cost of another.** Early keeps Joint’s first fifteen input factors and uses the original search adapter in the last block. Here every count is restricted to successes of the 120B teacher. The two request orders agreed on all reasoning and game records for the smaller Early file.
+
+| File | Unaided pairs of 79 | Evidence pairs of 16 | Games of 24 |
+|---|---:|---:|---:|
+| 3.25B Joint | 42 | 12 | 12 |
+| 3.25B Early | 38 | 10 | 15 |
+| 2.98B Joint | 33 | 9 | 1 |
+| 2.98B Early | 25 | 3 | 2 |
+
+At 2.98B, Early retained 98 of 188 searches compared with 91 for Joint. It regained fourteen and lost seven. On unaided pairs it gained four and lost twelve, including seven losses in balance problems. The two games it gained did not include Joint’s single win. At both widths the tradeoff went in the same direction for games, unaided reasoning and evidence pairs.
+
 ### Does sorting the four directions protect both tasks?
 
 The first fifteen adapter sites use the same output columns in the original search file and the Early exchange. At each site we [sorted the changes within those four directions](ACTIVATIONS.md#can-we-sort-the-changes-within-the-same-four-directions). The aim was to follow Early on reasoning inputs and keep the original response on tools. We applied the same input rows at both widths. None of these edits added bytes or changed the base weights.
@@ -1581,6 +1596,64 @@ The students chose identical tests in the same order in 20 games. The smaller fi
 The 3.25B model already chose every token of the fixed opening independently on these games. Substituting the smaller model's opening instead changed 86 choices. The larger student still got all 48 orders right when we removed spaces. It gained six exact wins and lost ten. Its exact pairs fell from ten to seven. The opening can change compliance with the reply format while leaving the order intact.
 
 The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 MiB of named buffers. Unmodified play took 97,943 tokens and 129.89 seconds of request time. The 2.98B deployment saved 126,220,288 bytes, about 8.3%, and 5.68 seconds on this run. All three players operated independently. This is one family of three-button games. [Full results](reports/cognition.md) include the reset checks.
+
+### Can the smaller model use a comparison it already makes?
+
+**The 2.98B student chose YES on 94 of 96 earlier questions even though its scores varied systematically with the evidence.** Each name had four questions. We reversed the comparison and exchanged the high and low readings. That let us separate a constant preference for YES, a response to each input in isolation and the part that depends on both together.
+
+The preference for YES averaged 3.468 on training names and 3.468 on held names, measured as a difference of logits. Subtracting the training average from saved scores raised the smaller model's complete opposite pairs from 2 to 26 of 48. Doing the same to the wider model lowered its score from 33 to 30. This diagnostic changes no weights.
+
+We [fit four real edits](ACTIVATIONS.md#can-the-student-already-combine-the-two-clues) to the last normalization layer of the smaller model. Center tries to remove the average preference. Direct copies the wider model’s margin between YES and NO. Self and Transfer retain only the interaction of the two inputs, estimated from the smaller and wider models respectively. We supplied the structure of the four questions. The model supplied the sign of the interaction, including any mistakes.
+
+| File | Mean margin | Joint effect | First tokens correct of 96 | Opposite pairs of 48 | All four of 24 |
+|---|---:|---:|---:|---:|---:|
+| 3.25B source | 2.019 | 3.392 | 81 | 33 | 12 |
+| 2.98B unchanged | 3.468 | 1.284 | 50 | 2 | 0 |
+| Center | 0.006 | 1.266 | 73 | 25 | 3 |
+| Direct | 1.950 | 2.809 | 80 | 32 | 10 |
+| Self | 0.038 | 0.925 | 90 | 42 | 19 |
+| Transfer | 0.042 | 2.177 | 91 | 43 | 19 |
+
+These figures use native single-sequence replay on the earlier held names. The joint effect is the average margin signed by the two crossed inputs. Self improved accuracy even though this effect shrank. It suppressed misleading shifts more strongly. Each edited file still has 2,975,332,096 parameters and 1,397,331,200 bytes including the adapter. The four edits changed only the 2,816 normalization gains. A byte check covered the rest of each model. Reload reproduced the original trace.
+
+### What survived full answers and new names?
+
+**The comparison gain repeated on both wordings. Most of it was available from the smaller model’s own scores.** On 24 new names we changed the thresholds and the distance between the readings and the threshold. Both wordings used the same evidence. Each pair requires correct verdicts in both directions with both citations. All files cited correctly on all 192 questions.
+
+| File | Original pairs of 48 | Reworded pairs of 48 | Teacher searches of 188 | Teacher readings of 48 |
+|---|---:|---:|---:|---:|
+| 3.25B source | 25 | 22 | 128 | 41 |
+| 2.98B unchanged | 2 | 3 | 88 | 41 |
+| Center | 20 | 23 | 79 | 42 |
+| Direct | 29 | 25 | 89 | 42 |
+| Self | 36 | 27 | 80 | 42 |
+| Transfer | 38 | 29 | 87 | 40 |
+
+Transfer beat both controls on both wordings as predicted. Against Self, it gained six pairs and lost four on the original wording, then gained five and lost three on the paraphrase. These small differences on the same names do not establish a reliable advantage from the wider model. Only six names passed all eight variations with Transfer, three with Self, three with the wider source and none with the unmodified smaller file.
+
+**The same weights failed to preserve independent search.** On the established tools panel Transfer kept 74 searches the unmodified smaller file and the 120B teacher both solved. It gained 13 and lost 14. On readings it gained three and lost four. Even Direct, with a small net gain, lost thirteen teacher searches. The original replies and tool histories repeated after reloading. On the new comparison panel, reported buffers were 3,248.51 MiB for all smaller files. The timed calls took 7.62 seconds for Transfer and 7.68 for the unmodified file. The [full tables](reports/cognition.md) include losses, score prediction errors and timing.
+
+Of the 14 lost searches, eight failed at the verdict after the required lookups, three had invalid responses, two failed a later required request and one chose the wrong source at the start. Of the 13 gains, ten corrected a verdict. These are the first failed steps in the respective files. The [full breakdown](reports/cognition.md) also counts premature answers and unnecessary calls.
+
+This is a narrow result about exposing a comparison in a compressed student. No new compression came from the gain fit. The source was 3.25B, and the 120B model served as the reference for autonomous search and reading. The student still needs to choose its own evidence, solve independent problems and play games successfully.
+
+### What happened when we tried the same edit at 2.63B?
+
+**The verdicts became less competitive with the option to ask for another lookup.** We [repeated the procedure](ACTIVATIONS.md#does-the-same-comparison-edit-survive-a-different-physical-cut) on Guided with an average of 23 feed-forward groups per layer. Its residual stream is wider than Drift's. It has a different adapter. The whole file costs 1,259,541,888 bytes, about 138 MB below the 2.98B file. This comparison cannot isolate the effect of size.
+
+On 96 earlier held histories, the unmodified file picked a verdict 78 times. Transfer picked a verdict 13 times, a catalog request 67 times and a web request 16 times. If we restrict the decision to YES and NO after the fact, correct choices rise from 48 to 64. In actual inference, the better verdict went from 0.92 logit units above its strongest rival on average to 1.23 below. The rival here is the best token outside YES and NO.
+
+| File | Extra requests | Correct with citations | Complete opposite pairs | Reworded extra requests | Reworded correct | Reworded pairs |
+|---|---:|---:|---:|---:|---:|---:|
+| Unchanged | 25 | 38 | 0 | 38 | 35 | 0 |
+| Center | 78 | 12 | 3 | 80 | 11 | 1 |
+| Self | 78 | 13 | 4 | 81 | 11 | 1 |
+| Direct | 68 | 18 | 2 | 67 | 21 | 3 |
+| Transfer | 77 | 13 | 3 | 78 | 14 | 3 |
+
+The table uses the same 24 evaluation names as the 2.98B test. A few pairs improved while many correct single decisions disappeared. No edit here merits adoption. We [specified a further intervention](ACTIVATIONS.md#can-the-student-protect-the-decision-to-answer) to change the advantage of answering over requesting more information separately from the difference between verdicts.
+
+On autonomous searches, the unmodified file retained 30 of 188 teacher successes. Transfer retained 27, including 13 of those original 30. Self retained 26 and lost every one of the original 30. Direct retained 31, with seven gained and six lost. Each correction lost both of the 48 teacher readings the original file solved. Reload reproduced the original replies and search histories. Logged tool buffers were 3,112.54 MiB throughout. The tool runs took 24.62 seconds for the original file and 27.15 for Transfer.
 
 ### Can one attention edit replace a second lookup?
 

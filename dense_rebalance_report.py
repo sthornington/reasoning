@@ -9,6 +9,9 @@ import dense_channel_report as channels
 import dense_citation_capture as citation
 import dense_clutter_report as clutter
 import dense_common_gain_report as common_gain
+import dense_compare_cuts_report as other_comparisons
+import dense_compare_lead_report as comparison_lead
+import dense_compare_report as comparison
 import dense_context_report as context_cross
 import dense_count_cross_report as count_cross
 import dense_count_selectivity_report as count_selectivity
@@ -325,4 +328,8 @@ def report():
         *route_exchange.report(),
         *route_attention.report(),
         *distilled_lookup.report(),
+        *comparison.report(),
+        *comparison_lead.failures(),
+        *other_comparisons.report(),
+        *comparison_lead.report(),
     ]

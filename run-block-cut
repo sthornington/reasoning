@@ -147,6 +147,15 @@ elif [[ "${1:-}" == "--count-cross" ]]; then
 elif [[ "${1:-}" == "--count-rows" ]]; then
     script=dense_count_rows.py
     shift
+elif [[ "${1:-}" == "--compare-lead" ]]; then
+    script=dense_compare_lead.py
+    shift
+elif [[ "${1:-}" == "--compare-cuts" ]]; then
+    script=dense_compare_cuts.py
+    shift
+elif [[ "${1:-}" == "--compare-gain" ]]; then
+    script=dense_compare_fit.py
+    shift
 elif [[ "${1:-}" == "--short-fit" ]]; then
     script=dense_recall_fit.py
     ram=5g

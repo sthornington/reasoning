@@ -56335,6 +56335,17 @@ Changes relative to Joint on teacher successes only. Early replaces the final in
 | parent | last | reading | 41 | 42 | 41 | 1 | 0 | 6 |
 | drift | early | search | 91 | 98 | 84 | 14 | 7 | 83 |
 | drift | early | reading | 41 | 43 | 40 | 3 | 1 | 4 |
+| drift | early | balance | 13 | 7 | 6 | 1 | 7 | 1 |
+| drift | early | order | 7 | 6 | 4 | 2 | 3 | 7 |
+| drift | early | grid | 11 | 11 | 10 | 1 | 1 | 4 |
+| drift | early | evidence | 9 | 3 | 2 | 1 | 7 | 6 |
+| drift | early | logic | 0 | 0 | 0 | 0 | 0 | 16 |
+| drift | early | riddle | 1 | 0 | 0 | 0 | 1 | 12 |
+| drift | early | rule | 1 | 1 | 1 | 0 | 0 | 2 |
+| drift | early | unaided | 33 | 25 | 21 | 4 | 12 | 42 |
+| drift | early | games | 1 | 2 | 0 | 2 | 1 | 21 |
+| drift | early | draw 1 | 14 | 12 | 9 | 3 | 5 | 22 |
+| drift | early | draw 2 | 19 | 13 | 12 | 1 | 7 | 20 |
 | drift | last | search | 91 | 96 | 82 | 14 | 9 | 83 |
 | drift | last | reading | 41 | 41 | 41 | 0 | 0 | 7 |
 
@@ -56413,6 +56424,17 @@ Keep, Miss and Extra compare with the teacher. Original gains and losses use the
 | drift | joint | draw 2 | 20 | 19 | 21 | 1 | 18 | 0 | 3 | 5 |
 | drift | early | search | 100 | 98 | 90 | 2 | 5 | 11 | 17 | 41 |
 | drift | early | reading | 43 | 43 | 5 | 0 | 0 | 0 | 3 | 0 |
+| drift | early | balance | 7 | 7 | 8 | 0 | 7 | 0 | 1 | 4 |
+| drift | early | order | 6 | 6 | 10 | 0 | 4 | 0 | 0 | 6 |
+| drift | early | grid | 11 | 11 | 5 | 0 | 9 | 0 | 0 | 2 |
+| drift | early | evidence | 3 | 3 | 13 | 0 | 3 | 0 | 2 | 9 |
+| drift | early | logic | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 1 |
+| drift | early | riddle | 0 | 0 | 13 | 0 | 0 | 1 | 0 | 1 |
+| drift | early | rule | 2 | 1 | 2 | 1 | 1 | 1 | 0 | 1 |
+| drift | early | unaided | 26 | 25 | 54 | 1 | 21 | 2 | 1 | 15 |
+| drift | early | games | 2 | 2 | 22 | 0 | 2 | 0 | 0 | 13 |
+| drift | early | draw 1 | 12 | 12 | 27 | 0 | 9 | 2 | 0 | 8 |
+| drift | early | draw 2 | 14 | 13 | 27 | 1 | 12 | 0 | 1 | 7 |
 | drift | last | search | 96 | 96 | 92 | 0 | 8 | 18 | 9 | 46 |
 | drift | last | reading | 41 | 41 | 7 | 0 | 1 | 3 | 3 | 4 |
 | drift | restore | search | 106 | 104 | 84 | 2 | 0 | 0 | 14 | 44 |
@@ -56440,8 +56462,10 @@ Tools records both catalogs. First and Mixed use the two orders of the 224 quest
 | drift | original | mixed | 3,464.05 | 189.16 | 40296 | yes |
 | drift | joint | first | 3,464.65 | 251.02 | 173106 | yes |
 | drift | joint | mixed | 3,464.65 | 260.57 | 173106 | yes |
+| drift | early | first | 3,464.05 | 180.06 | 82426 | yes |
+| drift | early | mixed | 3,464.05 | 242.12 | 82426 | yes |
 
-The exploratory test requires gains in teacher successes on both unaided draws, no original loss in any skill, order stability and exact search replay. parent joint failed. parent early failed. drift joint failed.
+The exploratory test requires gains in teacher successes on both unaided draws, no original loss in any skill, order stability and exact search replay. parent joint failed. parent early failed. drift joint failed. drift early failed.
 
 **Does sorting the shared directions separate reasoning from tool actions?** [Change the four input rows while preserving the output directions](ACTIVATIONS.md#can-we-sort-the-changes-within-the-same-four-directions). Every variant at a given width uses these same costs. The initial fifteen edits are learned at full width only. Drift receives byte-identical input rows.
 
@@ -58998,6 +59022,265 @@ Reported server buffers and timed calls.
 | parent | zero | tools | 3370.41 | 21.61 |
 | parent | self | tools | 3370.41 | 21.54 |
 | parent | irrelevant | tools | 3370.41 | 21.54 |
+
+**Can the final gains expose a comparison already present in the student?** [Method](ACTIVATIONS.md#can-the-student-already-combine-the-two-clues). Parent is the 3.25B source. Eight is the unmodified 2.98B student. Center removes the mean training margin. Self and Transfer keep the interaction estimated separately for each name from Eight or Parent respectively. Direct copies the Parent margin. We fit each edit to training cases only. Reload matched the original binary trace.
+
+Offline diagnostic on the earlier 96 held questions. Subtract the mean training margin from the difference between YES and NO, keeping their sum fixed. All other logits stay fixed. This calculation cannot predict changes in citations.
+
+| File | Bias | Right | Opposite | Swapped | All | New right | New opposite | New swapped | New all |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| drift | 3.46788 | 50 | 2 | 2 | 0 | 74 | 26 | 28 | 4 |
+| parent | 2.00224 | 81 | 33 | 33 | 12 | 78 | 30 | 30 | 8 |
+
+The new and old probes differed on 0 of 256 leading tokens. Mean, Measurement, Wording and Joint are the four average signed components of the YES minus NO margin. Joint is positive when the two inputs combine in the right direction on average. Each split contains 96 questions, 48 pairs of each kind and 24 groups of four. This table concerns the first token only.
+
+| File | Split | Mean | Measurement | Wording | Joint | YES | NO | Right | Opposite | Swapped | All |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | fit | 2.0022 | 1.3751 | 0.4041 | 3.3103 | 63 | 33 | 81 | 33 | 33 | 14 |
+| parent | check | 2.0185 | 1.5229 | 0.4470 | 3.3916 | 63 | 33 | 81 | 33 | 33 | 12 |
+| eight | fit | 3.4679 | 0.9306 | 0.4773 | 1.1842 | 96 | 0 | 48 | 0 | 0 | 0 |
+| eight | check | 3.4681 | 1.0262 | 0.3511 | 1.2836 | 94 | 2 | 50 | 2 | 2 | 0 |
+| center | fit | 0.0071 | 0.9343 | 0.4827 | 1.1734 | 41 | 55 | 71 | 23 | 24 | 2 |
+| center | check | 0.0057 | 1.0318 | 0.3554 | 1.2659 | 41 | 55 | 73 | 25 | 27 | 3 |
+| self | fit | 0.0284 | 0.3661 | 0.1127 | 0.8828 | 48 | 48 | 88 | 40 | 40 | 17 |
+| self | check | 0.0381 | 0.4232 | 0.0653 | 0.9254 | 48 | 48 | 90 | 42 | 42 | 19 |
+| direct | fit | 2.0420 | 1.4191 | 0.5097 | 2.6440 | 64 | 32 | 80 | 32 | 32 | 12 |
+| direct | check | 1.9500 | 1.5895 | 0.2994 | 2.8087 | 64 | 32 | 80 | 32 | 32 | 10 |
+| transfer | fit | 0.0983 | 0.9385 | 0.3071 | 2.0792 | 48 | 48 | 86 | 38 | 38 | 15 |
+| transfer | check | 0.0419 | 1.0660 | 0.2056 | 2.1771 | 49 | 47 | 91 | 43 | 43 | 19 |
+
+Changes to the final normalization gains. The first two norms measure the relative edit. Fit RMSE measures the training margin against its target. Guard is the largest absolute predicted score shift over the four actions on unrelated prompts. Residual measures the projected gradient at the solution.
+
+| Edit | Parameters | Bytes | L2 | Maximum | Fit RMSE | Guard | Residual |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| center | 2975332096 | 1397331200 | 6.76012 | 0.5 | 0.0400872 | 0.0854468 | 1.06548e-07 |
+| self | 2975332096 | 1397331200 | 20.7293 | 0.5 | 0.658424 | 0.432231 | 4.58127e-07 |
+| direct | 2975332096 | 1397331200 | 22.73 | 0.5 | 2.20447 | 0.59881 | 8.51828e-07 |
+| transfer | 2975332096 | 1397331200 | 23.7519 | 0.5 | 2.10221 | 0.652704 | 1.0641e-06 |
+
+Changes of leading token and absolute errors of the four predicted logit changes compared with actual native inference.
+
+| Edit | Split | Prompts | Changed | Mean error | Max error |
+|---|---|---:|---:|---:|---:|
+| center | fit | 96 | 55 | 0.0074784 | 0.034141 |
+| center | check | 96 | 53 | 0.0081016 | 0.0317 |
+| center | guard | 64 | 4 | 0.0077265 | 0.025006 |
+| self | fit | 96 | 48 | 0.0082524 | 0.038082 |
+| self | check | 96 | 46 | 0.0078805 | 0.037204 |
+| self | guard | 64 | 7 | 0.0071958 | 0.031315 |
+| direct | fit | 96 | 32 | 0.0075296 | 0.031892 |
+| direct | check | 96 | 30 | 0.0083831 | 0.030606 |
+| direct | guard | 64 | 5 | 0.0075517 | 0.033564 |
+| transfer | fit | 96 | 48 | 0.0077991 | 0.034078 |
+| transfer | check | 96 | 45 | 0.0077625 | 0.026399 |
+| transfer | guard | 64 | 7 | 0.0071213 | 0.029124 |
+
+Generated decisions on 24 new names. The two wordings use identical records. Each row covers 96 questions with both citations required for a correct answer. Opposite and Swapped count pairs out of 48. All counts complete groups out of 24. Reload restored all original decisions.
+
+| File | Form | Extra | Answers | Citations | Verdict | Correct | Opposite | Swapped | All |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | original | 0 | 96 | 96 | 73 | 73 | 25 | 25 | 8 |
+| parent | reworded | 0 | 96 | 96 | 70 | 70 | 22 | 22 | 5 |
+| eight | original | 0 | 96 | 96 | 50 | 50 | 2 | 2 | 0 |
+| eight | reworded | 0 | 96 | 96 | 51 | 51 | 3 | 3 | 0 |
+| center | original | 0 | 96 | 96 | 68 | 68 | 20 | 24 | 2 |
+| center | reworded | 0 | 96 | 96 | 71 | 71 | 23 | 25 | 4 |
+| self | original | 0 | 96 | 96 | 84 | 84 | 36 | 36 | 14 |
+| self | reworded | 0 | 96 | 96 | 74 | 74 | 27 | 26 | 7 |
+| direct | original | 0 | 96 | 96 | 77 | 77 | 29 | 29 | 8 |
+| direct | reworded | 0 | 96 | 96 | 73 | 73 | 25 | 25 | 3 |
+| transfer | original | 0 | 96 | 96 | 86 | 86 | 38 | 38 | 14 |
+| transfer | reworded | 0 | 96 | 96 | 77 | 77 | 29 | 29 | 8 |
+
+Gains and losses on opposite pairs when moving from the first file to the second.
+
+| Form | From | To | Before | After | Both | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|
+| original | parent | eight | 25 | 2 | 2 | 0 | 23 |
+| original | parent | transfer | 25 | 38 | 20 | 18 | 5 |
+| original | eight | transfer | 2 | 38 | 0 | 38 | 2 |
+| original | center | eight | 20 | 2 | 0 | 2 | 20 |
+| original | center | transfer | 20 | 38 | 19 | 19 | 1 |
+| original | self | eight | 36 | 2 | 0 | 2 | 36 |
+| original | self | transfer | 36 | 38 | 32 | 6 | 4 |
+| original | direct | eight | 29 | 2 | 1 | 1 | 28 |
+| original | direct | transfer | 29 | 38 | 24 | 14 | 5 |
+| original | transfer | eight | 38 | 2 | 0 | 2 | 38 |
+| reworded | parent | eight | 22 | 3 | 3 | 0 | 19 |
+| reworded | parent | transfer | 22 | 29 | 15 | 14 | 7 |
+| reworded | eight | transfer | 3 | 29 | 1 | 28 | 2 |
+| reworded | center | eight | 23 | 3 | 0 | 3 | 23 |
+| reworded | center | transfer | 23 | 29 | 23 | 6 | 0 |
+| reworded | self | eight | 27 | 3 | 1 | 2 | 26 |
+| reworded | self | transfer | 27 | 29 | 24 | 5 | 3 |
+| reworded | direct | eight | 25 | 3 | 3 | 0 | 22 |
+| reworded | direct | transfer | 25 | 29 | 18 | 11 | 7 |
+| reworded | transfer | eight | 29 | 3 | 1 | 2 | 28 |
+
+A stricter check counts each name once and requires all eight correct responses across both wordings. Gains and losses are relative to the indicated reference.
+
+| File | Reference | Before | After | Both | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| parent | eight | 0 | 3 | 0 | 3 | 0 |
+| eight | parent | 3 | 0 | 0 | 0 | 3 |
+| center | eight | 0 | 1 | 0 | 1 | 0 |
+| center | parent | 3 | 1 | 0 | 1 | 3 |
+| self | eight | 0 | 3 | 0 | 3 | 0 |
+| self | parent | 3 | 3 | 1 | 2 | 2 |
+| direct | eight | 0 | 2 | 0 | 2 | 0 |
+| direct | parent | 3 | 2 | 0 | 2 | 3 |
+| transfer | eight | 0 | 6 | 0 | 6 | 0 |
+| transfer | parent | 3 | 6 | 1 | 5 | 2 |
+
+Autonomous searches and supplied readings. Solved includes all successes. The final six columns compare teacher successes retained by Eight and by the indicated file. The original search histories repeated in full on reload.
+
+| File | Panel | Teacher | Solved | Before | After | Both | Gained | Lost | Neither |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | search | 188 | 132 | 88 | 128 | 80 | 48 | 8 | 52 |
+| parent | reading | 48 | 41 | 41 | 41 | 39 | 2 | 2 | 5 |
+| eight | search | 188 | 90 | 88 | 88 | 88 | 0 | 0 | 100 |
+| eight | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
+| center | search | 188 | 81 | 88 | 79 | 65 | 14 | 23 | 86 |
+| center | reading | 48 | 42 | 41 | 42 | 40 | 2 | 1 | 5 |
+| self | search | 188 | 82 | 88 | 80 | 65 | 15 | 23 | 85 |
+| self | reading | 48 | 42 | 41 | 42 | 39 | 3 | 2 | 4 |
+| direct | search | 188 | 91 | 88 | 89 | 75 | 14 | 13 | 86 |
+| direct | reading | 48 | 42 | 41 | 42 | 40 | 2 | 1 | 5 |
+| transfer | search | 188 | 89 | 88 | 87 | 74 | 13 | 14 | 87 |
+| transfer | reading | 48 | 40 | 41 | 40 | 37 | 3 | 4 | 4 |
+
+Reported server buffers and elapsed evaluation calls.
+
+| File | Panel | MiB | Seconds |
+|---|---|---:|---:|
+| parent | fresh | 3370.35 | 7.87 |
+| eight | fresh | 3248.51 | 7.68 |
+| center | fresh | 3248.51 | 7.62 |
+| self | fresh | 3248.51 | 7.72 |
+| direct | fresh | 3248.51 | 7.59 |
+| transfer | fresh | 3248.51 | 7.62 |
+| parent | tools | 3370.35 | 22.05 |
+| eight | tools | 3248.51 | 19.59 |
+| center | tools | 3248.51 | 18.49 |
+| self | tools | 3248.51 | 18.88 |
+| direct | tools | 3248.51 | 18.45 |
+| transfer | tools | 3248.51 | 18.56 |
+
+**Where did the search gains and losses come from?** The first table counts teacher successes retained out of 188. On all 192 searches a premature answer precedes a required lookup. Extra calls are requests that do not supply a missing required record, including duplicates. A wrong-order request can supply a missing record and still break the strict rule.
+
+| File | Edit | Retained | Premature | Extra calls | Searches with extras |
+|---|---|---:|---:|---:|---:|
+| drift | eight | 88 | 33 | 43 | 41 |
+| drift | center | 79 | 46 | 41 | 39 |
+| drift | self | 80 | 39 | 41 | 39 |
+| drift | direct | 89 | 48 | 39 | 38 |
+| drift | transfer | 87 | 42 | 41 | 39 |
+| guided-23 | base | 30 | 36 | 271 | 127 |
+| guided-23 | center | 24 | 15 | 338 | 144 |
+| guided-23 | self | 26 | 10 | 334 | 141 |
+| guided-23 | direct | 31 | 11 | 312 | 130 |
+| guided-23 | transfer | 27 | 7 | 344 | 145 |
+
+Each row counts the first failure in the losing file. Lost refers to failures after the edit and Gained to failures of its original file. Source, Key, Answer and Format refer to the first action. Later covers a failed subsequent required request. The remaining columns apply after the required lookups.
+
+| File | Edit | Change | Total | Source | Key | Answer | Format | Later | Extra | Invalid | Citation | Verdict |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| drift | center | lost | 23 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 21 |
+| drift | center | gained | 14 | 0 | 0 | 1 | 0 | 0 | 1 | 1 | 0 | 11 |
+| drift | self | lost | 23 | 1 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 19 |
+| drift | self | gained | 15 | 0 | 0 | 1 | 0 | 0 | 1 | 1 | 0 | 12 |
+| drift | direct | lost | 13 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 11 |
+| drift | direct | gained | 14 | 0 | 0 | 1 | 0 | 0 | 1 | 1 | 0 | 11 |
+| drift | transfer | lost | 14 | 1 | 0 | 0 | 0 | 2 | 0 | 3 | 0 | 8 |
+| drift | transfer | gained | 13 | 0 | 0 | 1 | 0 | 0 | 1 | 1 | 0 | 10 |
+| guided-23 | center | lost | 22 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 10 |
+| guided-23 | center | gained | 16 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 15 |
+| guided-23 | self | lost | 30 | 1 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | 18 |
+| guided-23 | self | gained | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 |
+| guided-23 | direct | lost | 6 | 1 | 0 | 0 | 0 | 0 | 3 | 1 | 0 | 1 |
+| guided-23 | direct | gained | 7 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| guided-23 | transfer | lost | 17 | 1 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 4 |
+| guided-23 | transfer | gained | 14 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 12 |
+
+**Does comparison calibration survive feed-forward cuts?** [Same procedure at three budgets](ACTIVATIONS.md#does-the-same-comparison-edit-survive-a-different-physical-cut). Each condition refits only the final gains. These are related models. The names and labels were used earlier. Native results on 96 check histories require an exact trace replay on rollback. Error is the maximum absolute prediction error over four action scores on all 256 initial histories.
+
+| File | Edit | Parameters | Bytes | Error | Mean | Measurement | Wording | Joint | YES | NO | Right | Opposite | Swapped | All |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | base | 2632137728 | 1259541888 | 0 | 4.8517 | 0.3016 | -0.0300 | 0.1243 | 78 | 0 | 40 | 0 | 0 | 0 |
+| guided-23 | center | 2632137728 | 1259541888 | 0.03139 | 0.0776 | 0.3055 | -0.0303 | 0.1163 | 7 | 6 | 8 | 1 | 1 | 0 |
+| guided-23 | self | 2632137728 | 1259541888 | 0.033452 | 0.0769 | 0.0770 | -0.0022 | 0.0651 | 3 | 7 | 6 | 1 | 1 | 0 |
+| guided-23 | direct | 2632137728 | 1259541888 | 0.035976 | 2.1219 | 0.6385 | 0.0508 | 0.2544 | 25 | 3 | 19 | 1 | 2 | 0 |
+| guided-23 | transfer | 2632137728 | 1259541888 | 0.034725 | 0.1553 | 0.3673 | -0.0366 | 0.2999 | 9 | 4 | 9 | 2 | 2 | 0 |
+
+Exploratory check after observing extra requests on Guided. Lead measures the better verdict score minus the strongest other token, averaged over the 96 questions. Restricted counts correct verdicts from comparing YES to NO alone, with ties counted wrong. The student is free to choose any token in the actual trials.
+
+| File | Edit | YES | NO | FACT | WEB | Other | Lead | Restricted |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | base | 78 | 0 | 18 | 0 | 0 | 0.9203 | 48 |
+| guided-23 | center | 7 | 6 | 67 | 16 | 0 | -1.3023 | 58 |
+| guided-23 | self | 3 | 7 | 68 | 18 | 0 | -1.4266 | 58 |
+| guided-23 | direct | 25 | 3 | 59 | 9 | 0 | -0.4534 | 53 |
+| guided-23 | transfer | 9 | 4 | 67 | 16 | 0 | -1.2323 | 64 |
+
+Decisions with both citations on 96 questions in each wording. The two pair counts are out of 48 and All is out of 24. Each file reproduced the original 192 replies on reload.
+
+| File | Edit | Form | Extra | Answers | Citations | Verdict | Correct | Opposite | Swapped | All |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | base | original | 25 | 71 | 71 | 38 | 38 | 0 | 0 | 0 |
+| guided-23 | base | reworded | 38 | 58 | 58 | 35 | 35 | 0 | 0 | 0 |
+| guided-23 | center | original | 78 | 18 | 18 | 12 | 12 | 3 | 3 | 0 |
+| guided-23 | center | reworded | 80 | 16 | 16 | 11 | 11 | 1 | 4 | 0 |
+| guided-23 | self | original | 78 | 18 | 18 | 13 | 13 | 4 | 4 | 1 |
+| guided-23 | self | reworded | 81 | 15 | 15 | 11 | 11 | 1 | 3 | 0 |
+| guided-23 | direct | original | 68 | 28 | 28 | 18 | 18 | 2 | 3 | 0 |
+| guided-23 | direct | reworded | 67 | 29 | 29 | 21 | 21 | 3 | 4 | 0 |
+| guided-23 | transfer | original | 77 | 19 | 19 | 13 | 13 | 3 | 5 | 0 |
+| guided-23 | transfer | reworded | 78 | 18 | 18 | 14 | 14 | 3 | 5 | 0 |
+
+Changes on complete pairs with opposite questions.
+
+| File | Edit | Reference | Form | Before | After | Both | Gained | Lost |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| guided-23 | center | base | original | 0 | 3 | 0 | 3 | 0 |
+| guided-23 | center | base | reworded | 0 | 1 | 0 | 1 | 0 |
+| guided-23 | self | base | original | 0 | 4 | 0 | 4 | 0 |
+| guided-23 | self | base | reworded | 0 | 1 | 0 | 1 | 0 |
+| guided-23 | direct | base | original | 0 | 2 | 0 | 2 | 0 |
+| guided-23 | direct | base | reworded | 0 | 3 | 0 | 3 | 0 |
+| guided-23 | transfer | base | original | 0 | 3 | 0 | 3 | 0 |
+| guided-23 | transfer | base | reworded | 0 | 3 | 0 | 3 | 0 |
+| guided-23 | transfer | self | original | 4 | 3 | 3 | 0 | 1 |
+| guided-23 | transfer | self | reworded | 1 | 3 | 1 | 2 | 0 |
+
+Autonomous decisions and supplied readings. Solved counts all successes. The last six columns compare teacher successes against each file's own unmodified version. Tool reload reproduced the original histories.
+
+| File | Edit | Task | Teacher | Solved | Before | After | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | base | search | 188 | 30 | 30 | 30 | 30 | 0 | 0 | 158 |
+| guided-23 | base | reading | 48 | 2 | 2 | 2 | 2 | 0 | 0 | 46 |
+| guided-23 | center | search | 188 | 25 | 30 | 24 | 8 | 16 | 22 | 142 |
+| guided-23 | center | reading | 48 | 0 | 2 | 0 | 0 | 0 | 2 | 46 |
+| guided-23 | self | search | 188 | 27 | 30 | 26 | 0 | 26 | 30 | 132 |
+| guided-23 | self | reading | 48 | 0 | 2 | 0 | 0 | 0 | 2 | 46 |
+| guided-23 | direct | search | 188 | 31 | 30 | 31 | 24 | 7 | 6 | 151 |
+| guided-23 | direct | reading | 48 | 0 | 2 | 0 | 0 | 0 | 2 | 46 |
+| guided-23 | transfer | search | 188 | 27 | 30 | 27 | 13 | 14 | 17 | 144 |
+| guided-23 | transfer | reading | 48 | 0 | 2 | 0 | 0 | 0 | 2 | 46 |
+
+Server buffers and timed calls.
+
+| File | Edit | Task | MiB | Seconds |
+|---|---|---|---:|---:|
+| guided-23 | base | fresh | 3112.54 | 7.68 |
+| guided-23 | center | fresh | 3112.54 | 7.35 |
+| guided-23 | self | fresh | 3112.54 | 7.32 |
+| guided-23 | direct | fresh | 3112.54 | 7.49 |
+| guided-23 | transfer | fresh | 3112.54 | 7.38 |
+| guided-23 | base | tools | 3112.54 | 24.62 |
+| guided-23 | center | tools | 3112.54 | 26.57 |
+| guided-23 | self | tools | 3112.54 | 26.76 |
+| guided-23 | direct | tools | 3112.54 | 27.07 |
+| guided-23 | transfer | tools | 3112.54 | 27.15 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

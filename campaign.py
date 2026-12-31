@@ -490,6 +490,12 @@ def sequence_jobs():
                             import dense_clutter_control
                             import dense_clutter_fit
                             import dense_common_gain
+                            import dense_compare_cuts
+                            import dense_compare_fit
+                            import dense_compare_lead
+                            import dense_compare_reason
+                            import dense_compare_trace
+                            import dense_compare_trial
                             import dense_component
                             import dense_context_trial
                             import dense_contrast
@@ -1576,12 +1582,20 @@ def sequence_jobs():
                                     yield from dense_route_attention.jobs()
                                     yield from dense_recall_trace.jobs()
                                     yield from dense_recall_trial.jobs()
+                                    yield from dense_compare_trace.jobs()
+                                    yield dense_compare_fit.job()
+                                    yield from dense_compare_trial.jobs()
                                     yield from physical[7:8]
                                     yield from bridges[11:13]
+                                    compare_cuts = tuple(dense_compare_cuts.jobs())
+                                    yield from compare_cuts[:19]
+                                    yield from compact[5:]
+                                    yield from dense_compare_lead.jobs()
+                                    yield from compare_cuts[19:]
+                                    yield from dense_compare_reason.jobs()
                                     yield from physical[8:]
                                     yield from single[2:8]
                                     yield from trace_paths[3:]
-                                    yield from compact[5:]
                                     yield from sorted_trials[14:16]
                                     yield from single[8:10]
                                     yield from channel_trials[4:12]

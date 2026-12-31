@@ -7032,3 +7032,39 @@ Learn a rank-four correction from the short history's attention inputs to the di
 Use new short histories alone at evaluation. Require correct verdicts with both citations, count pairs under opposite comparisons and swapped measurements, and report losses. The principal test is more complete opposite-question pairs than unmodified Eight, the zero correction and the irrelevant-card fit, separately at both widths. Compare the projected wider correction with the smaller self-fit independently. Also measure what each exported file does on full autonomous searches and supplied readings without extra calls or hints. Retention of the 120B teacher's successes on these tasks is a separate requirement. An activation fit or a better decision after supplied evidence is insufficient for adoption. Count the entire adapter and model even if only one weight matrix changes.
 
 Fit nine shared positions at offsets 1, 2, 3, 4, 7, 12, 19, 26 and 33 from the end. Add zero-change constraints at the start and middle of the short histories and on all eleven sampled positions from 64 unrelated histories. Normalize each regression row and its target by the input norm, with fixed ridge penalty 0.1. Project the ridge solution onto the four leading output directions of its fitted cross product. Use float16 factors with global gain two divided by rank four. Do not tune strength on held-out outcomes. Compare to an identical export with the output factor set to zero. Report the squared-error ratio on previously unseen names with the original inputs held fixed, separately from actual inference with the edited weights active at every position.
+
+## Can the student already combine the two clues?
+
+The smaller Eight file chose YES on 94 of 96 short histories in a single-sequence native replay. Its mean YES minus NO margin was 3.47 on the 96 training histories and 3.47 on the 96 held histories. The wider file chose YES on 63 of 96 in each split. Both models' scores moved with the joint change of the comparison and the measurement. This prompted a different experiment. Can we preserve that joint effect while removing predictable shifts in the answer that depend on either input alone?
+
+Use the 96 short training histories from the lookup experiment. For each name arrange four verdict margins as a two-by-two table, crossing question direction and measurement assignment. Subtract the row and column means and restore the overall mean once. This operation retains the interaction even if it has the wrong sign. Supply no correct answer. Compare four targets for the smaller model.
+
+* Center subtracts one global average from its own margins.
+* Self keeps only its own interaction for each name.
+* Direct copies the wider short-history margin without centering.
+* Transfer keeps only the wider short-history interaction.
+
+Fit one vector of relative changes to the final normalization gains in the 2.98B Eight export. Use the derivative of the two scores from the measured final state and the tied vocabulary rows. Give YES and NO equal and opposite target changes. Also ask for zero changes to FACT and WEB and to all four scores on 64 unrelated action and logic histories. Use ridge regression with penalty 0.01 times the average squared norm of a design row. Constrain each relative gain change to the interval from −0.5 through 0.5 by solving bounded least squares. Freeze the edits before testing. Each file must pass a byte comparison outside the gain vector. Check predicted changes against the native calculation on held prefixes. Report errors and changes in the most likely token. A fixed prefix cannot test a generated citation.
+
+Use 24 new exhibits, with new names, dates and cards. Change the thresholds and distance to the observations. Ask both the original question form and a paraphrase on those same exhibits, reporting them separately. Require final decisions with both citations on opposite comparisons, on exchanged measurements and on all four questions per name. Compare against Eight at both widths. Predict that Transfer will beat both Center and Direct on complete opposite pairs in both wordings. To claim a benefit from the wider model require an advantage over Self as well. Measure losses on the same autonomous searches and readings as before. Recheck the unchanged smaller file after all edits. This test concerns the size of the loss caused by the final decision rule. Any adoption also requires separate tests of unaided reasoning and games.
+
+Run the sealed two-order reasoning and game panel on both compact baselines and all four exported corrections. Keep all four results regardless of how their comparison scores turn out. Use the same 120B teacher successes and report each lost and recovered skill separately. These are repeated evaluations on existing tasks.
+
+## Does the same comparison edit survive a different physical cut?
+
+Apply the same four final-gain fits to the 2.95B Even student and both earlier Guided cuts with budgets of 23 and 16 groups per layer on average, about 2.63B and 2.20B parameters. They keep the full 3,072 residual coordinates. The smaller two also have a different adapter. This is a test of the procedure across related models. It cannot isolate the effect of changing size alone.
+
+Use the same 3.25B source, 96 fitting histories, 64 guards, ridge penalty, coordinate bounds and verification. Refit only the gain vector of each recipient. Repeat short-history predictions, both wordings on the 24 evaluation names and autonomous searches with a fresh unchanged baseline and a final reload for every recipient. Retain the original definition of a complete comparison pair, including both citations. We have seen these questions on the previous files. Treat them as transfer checks. Predict that Self and Transfer both beat the unchanged recipient at each size on each wording. Require Transfer to beat Self independently on both wordings for an advantage from the wider source. Include losses on other tasks even if comparisons improve.
+
+## Can the student protect the decision to answer?
+
+On Guided at 2.63B the Transfer edit increased the number of correct forced comparisons while driving the best verdict below a tool request on 83 of 96 earlier held histories. Center also increased extra calls on the second panel. Test the competition between a verdict and a request as a distinct cause of failure. This is a follow-up on the same data.
+
+Use the 96 fitting histories alone. On each, calculate the larger of YES and NO minus the larger of FACT and WEB, before the edit and after applying the predicted logit changes of Transfer. Take the average decrease across histories as a single offset. Keep it fixed across four bounded final-gain fits. In each fit, shift both verdict scores upward by that amount, keeping the same penalty on both tool scores and on the 64 other histories. Vary only the desired separation of the verdict scores.
+
+* Lift retains the student's original separation.
+* Local uses the student's interaction as in Self.
+* Donor uses the wider interaction as in Transfer.
+* Reverse negates the same wider interaction.
+
+Compare each export with the original file and the previous Transfer file. Predict that Donor will produce more actual answers than Transfer, recover more correct paired answers than Lift and Reverse on both wordings and retain this advantage with citations. Count every premature answer and extra call on the independent search panel separately. More frequent answers by themselves earn no credit. Check the four actual score changes on native replay and require exact restoration of the base model on every panel.
