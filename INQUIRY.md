@@ -1,5 +1,11 @@
 # Can the student conserve reasoning and tool use?
 
+**[At 2.28B one control kept more teacher answers on all three short-answer sets](#did-protecting-keys-and-values-improve-the-decisions).** On the transfer set it kept 210 of 377 answers and 26 of 185 premise reversals, up from 188 and one. The uncut student kept 249 answers and 57 reversals. The [actual attention projections](#can-we-protect-what-the-next-attention-layer-reads) did better on local reconstruction and worse on that test.
+
+**[The short-answer gain repeated on a second draw](#did-the-heavier-cuts-gains-repeat).** The same 2.28B file kept 210 of 381 teacher answers, compared with 191 for Fit and 194 for Fit’s selection without scale changes. It completed [zero of 188 searches](#where-did-the-two-sizes-lose-the-search). The best 2.63B file on search kept 18.
+
+**[Sorting helped the model stop after its answer](#did-sorting-improve-the-choice-or-help-the-model-stop).** On the same joint selection, immediate stops rose from 127 to 272 in a separate replay. Correct first choices fell by two. [The earlier work edit at 768 tokens](#did-restoring-later-work-states-help-with-a-longer-budget) also cost nine teacher answers.
+
 **[Choosing smaller weight groups cut internal error by 27% but cost 34 teacher answers](#did-smaller-groups-preserve-more-reasoning).** At the same 2.28B size, the best of six new arrangements kept 154 of 377 teacher answers. The previous compact file kept 188 and the uncut student kept 249. [All six files failed every independent search](#did-the-new-layouts-keep-the-teachers-tool-skills) and [lost ground on the two earlier draws](#did-the-new-layouts-fare-better-on-the-earlier-questions).
 
 **[The compact model now matched the first two work tokens on 15 of 64 questions](#did-the-later-state-edit-get-past-the-second-token)** after previously matching none. Fitting on the opposite premise matched 16. The improvement may reflect a shared pattern of continuation.
@@ -2068,6 +2074,119 @@ The individual selection did better than the joint selection at every order on t
 | Joint | Shuffled | 0 | 188 | 0 | 0 | 0 | 0 |
 
 The uncut student retained 88 searches and 41 readings on these controlled tasks. The [two earlier draws](#did-the-new-layouts-fare-better-on-the-earlier-questions) and the [transfer tasks](#did-smaller-groups-preserve-more-reasoning) also showed a decline. The prespecified rule required better premise reversals and more completed searches with no loss of retained readings. Every new layout failed that rule.
+
+### Did restoring later work states help with a longer budget?
+
+**The matched edit kept nine fewer teacher successes while using 15.8 times as many tokens as the original compact file.** On the original 384 transfer tasks the students and teacher each had up to 768 tokens. We scored the complete response. Each student controlled how much of the allowance to spend on work before answering.
+
+| File | Teacher answers /377 | Teacher reversals /185 | Both wrong /192 | Generated tokens | Decoding seconds |
+|---|---:|---:|---:|---:|---:|
+| Uncut student | 270 | 91 | 7 | 27,441 | 96.95 |
+| Original compact | 187 | 2 | 5 | 2,304 | 6.06 |
+| Zero | 187 | 2 | 5 | 2,304 | 6.14 |
+| Opening only | 162 | 5 | 8 | 9,009 | 36.41 |
+| Common correction | 172 | 8 | 5 | 11,042 | 45.99 |
+| Matched | 178 | 10 | 19 | 36,453 | 222.55 |
+| Opposite premise | 173 | 7 | 16 | 32,238 | 197.10 |
+
+The matched edit gained 36 teacher answers and lost 45. It got ten new teacher reversals but lost both reversals that the previous cut got right. It also increased pairs with both answers wrong from five to 19. The [prefix improvement](#did-the-later-state-edit-get-past-the-second-token) did not produce a reliable way to use extra work. Times exclude model loading.
+
+### Did sorting improve the choice or help the model stop?
+
+**The first choice was legal on every question for every file in a separate replay.** The six new layouts chose correctly 186 to 194 times out of 384. A balanced two-choice task gives an expected 192 correct by guessing. Even the high end solved both sides of just five premise changes. Limiting the diagnostic to the two allowed answers never changed a first choice.
+
+| Selection | Packing order | First right /384 | Both right /192 | Both wrong /192 | Stops /384 | Valid replies /384 | Final right /384 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Previous cut | Original | 186 | 1 | 7 | 384 | 384 | 191 |
+| Individual | Original | 187 | 1 | 6 | 310 | 314 | 154 |
+| Individual | By strength | 194 | 5 | 3 | 306 | 305 | 153 |
+| Individual | Shuffled | 186 | 9 | 15 | 262 | 259 | 128 |
+| Joint | Original | 193 | 8 | 7 | 169 | 169 | 85 |
+| Joint | By strength | 190 | 2 | 4 | 272 | 267 | 133 |
+| Joint | Shuffled | 192 | 4 | 4 | 127 | 128 | 63 |
+
+We replayed each prompt alone and with each allowed answer appended. Stops counts cases where the next token after the model’s chosen answer would end the reply. The last two columns score independent server generations. We reproduced the earlier compact activation capture and restored it exactly after the six files. The two inference paths can disagree. For instance, the previous cut’s native first choice matched 379 of 384 completed server replies.
+
+For the joint selection, switching from shuffled to sorted raised immediate stops by 145 in replay and valid server replies by 139. Correct first choices fell by two. This explains why the [gain over a fixed shuffle](#did-the-new-layouts-fare-better-on-the-earlier-questions) is weak evidence for improved reasoning. We still need a file that makes both decisions correctly when a premise changes. The [diagnostic](ACTIVATIONS.md#does-a-model-with-lower-local-error-still-prefer-the-right-answer) earns no additional credit on the autonomous tests.
+
+### Can we protect what the next attention layer reads?
+
+**Ranking possible cuts by the change they caused in keys and values lowered both errors on held positions at both sizes.** Keys influence which earlier positions a later token attends to. Values carry information from those positions. We measured the effect of removing each of 33 groups of 256 channels in turn. At each of the first 23 feed-forward branches we then removed seven groups, or fourteen, without changing the order or scales of the survivors.
+
+| Removed per layer | Ranking | Normalized input error | Key error | Value error |
+|---|---|---:|---:|---:|
+| 7 | Actual projections | 0.03594 | 0.02236 | 0.04296 |
+| 7 | Normalized input | 0.03566 | 0.02290 | 0.04397 |
+| 7 | Scrambled projections | 0.03564 | 0.02289 | 0.04393 |
+| 14 | Actual projections | 0.08136 | 0.05194 | 0.09844 |
+| 14 | Normalized input | 0.08054 | 0.05329 | 0.10118 |
+| 14 | Scrambled projections | 0.08047 | 0.05323 | 0.10101 |
+
+The lighter model uses 2,627,129,088 parameters and 1,247,697,024 bytes including the adapter. The more aggressive cut uses 2,278,835,968 parameters and 1,097,882,240 bytes. All three methods have identical costs at each size. We verified the retained tensor values after serialization.
+
+The [protocol](ACTIVATIONS.md#does-preserving-the-next-attention-layers-memory-protect-autonomous-reasoning) uses two matched comparisons at each size. One ranks changes in the normalized residual before projection. The other shuffles which input channels feed the attention projections. At the lighter cut, using the true projections exchanged 31 selected groups relative to the residual control. It exchanged 39 at the heavier cut. Each layer received the original inputs. The numbers are relative squared errors in a local calculation, so they cannot show whether a later token used the information.
+
+### Did protecting keys and values improve the decisions?
+
+**The method that protected keys and values best did worse than both controls on the original transfer set.** The scrambled control at 2.28B retained more teacher answers and premise reversals than the previous cut on all three question sets. The size of the gains depended on the task. Every row uses the same 24-token limit for the students.
+
+| File | Earlier /384 | Reversals /192 | Changed rules /384 | Reversals /192 | Transfer /377 | Reversals /185 |
+|---|---:|---:|---:|---:|---:|---:|
+| Uncut 2.98B | 213 | 42 | 257 | 65 | 249 | 57 |
+| Previous 2.28B Fit | 195 | 11 | 191 | 1 | 188 | 1 |
+| 2.63B actual projections | 205 | 41 | 234 | 54 | 204 | 17 |
+| 2.63B normalized input | 203 | 37 | 219 | 45 | 219 | 37 |
+| 2.63B scrambled | 206 | 34 | 223 | 39 | 229 | 40 |
+| 2.28B actual projections | 166 | 11 | 168 | 7 | 157 | 17 |
+| 2.28B normalized input | 190 | 16 | 179 | 2 | 206 | 27 |
+| 2.28B scrambled | 203 | 25 | 208 | 18 | 210 | 26 |
+
+We used the [same underlying weights](#can-we-protect-what-the-next-attention-layer-reads) to construct the six files. The scrambling affected the calculation used to choose channels. The deployed attention projections were untouched. At 2.28B the two simpler controls differed by only six of the 437 retained groups. The 2.63B controls differed by five of 598. At the lighter cut, the actual projections led on changed rules and trailed on the transfer draw.
+
+The heavier scrambled cut gained 128 teacher answers over Fit on the transfer set and lost 106. All 106 losses were wrong choices, even though all replies were valid. The net gain was spread over 16 of the 32 problem groups. One group lost answers and 15 tied. This cut kept just 137 of the 249 teacher successes the uncut student retained. It lost 112 and recovered 73 that the uncut student missed.
+
+The gain was concentrated in one task family. Of the 26 transfer reversals the heavier scrambled cut retained, 17 were ordering problems. The other nine split across parcels, inventory and routes. We need [a separate draw and the earlier selection without scale fitting](ACTIVATIONS.md#does-the-advantage-of-the-simpler-rankings-repeat-on-different-questions) to check how much of this gain repeats.
+
+### Where did the two sizes lose the search?
+
+**The 2.63B files kept 9 to 18 of 188 teacher searches. The 2.28B files made no correct first request.** The same rankings produced both sizes. In the three heavier cuts, the most common failure was answering before looking anything up. Each row uses independent simulated search followed by a separate supplied-reading control. Both panels use the same tool interface across files.
+
+| File | Answered early | Correct first call | Search /188 | Shared with uncut /88 | Reading /48 |
+|---|---:|---:|---:|---:|---:|
+| Uncut 2.98B | 14 | 139 | 88 | 88 | 41 |
+| Previous 2.28B Fit | 75 | 0 | 0 | 0 | 6 |
+| 2.63B actual projections | 127 | 39 | 9 | 7 | 26 |
+| 2.63B normalized input | 22 | 83 | 18 | 14 | 20 |
+| 2.63B scrambled | 12 | 81 | 16 | 11 | 16 |
+| 2.28B actual projections | 183 | 0 | 0 | 0 | 14 |
+| 2.28B normalized input | 145 | 0 | 0 | 0 | 9 |
+| 2.28B scrambled | 160 | 0 | 0 | 0 | 7 |
+
+The normalized-input file at 2.63B started correctly 83 times. It then failed at 37 second requests, made five unnecessary calls, produced two malformed final replies, gave five wrong citations and made 16 wrong decisions with the right citations. That leaves 18 completed searches. Four of those recovered teacher cases the uncut student missed. This file also lost 74 of the uncut student's 88 searches.
+
+The 2.28B scrambled file answered seven supplied readings correctly but shared just four with Fit. At neither size did selecting by attention memory pass the [prespecified test](ACTIVATIONS.md#does-preserving-the-next-attention-layers-memory-protect-autonomous-reasoning). The [comparison gains](#did-protecting-keys-and-values-improve-the-decisions) leave a large tool-use gap.
+
+### Did the heavier cut’s gains repeat?
+
+**Yes for short answers on the same task families.** On the second transfer draw, the 2.28B scrambled file gained 19 teacher answers over Fit and 16 over the same earlier selection with its original scales. Teacher reversals rose from six to 30. The [prespecified rule](ACTIVATIONS.md#does-the-advantage-of-the-simpler-rankings-repeat-on-different-questions) also required the normalized-input control to improve on both earlier files. It did, though its answer margin over the original-scale file was only two.
+
+| File | Answers /381 | Reversals /189 | Both wrong /192 | Without parcels /285 | Reversals without parcels /141 |
+|---|---:|---:|---:|---:|---:|
+| Uncut 2.98B | 241 | 50 | 1 | 163 | 20 |
+| Previous 2.28B Fit | 191 | 6 | 7 | 143 | 6 |
+| Previous selection, original scales | 194 | 6 | 3 | 146 | 6 |
+| 2.63B actual projections | 215 | 26 | 3 | 149 | 7 |
+| 2.63B normalized input | 226 | 43 | 9 | 161 | 22 |
+| 2.63B scrambled | 227 | 42 | 7 | 160 | 21 |
+| 2.28B actual projections | 168 | 21 | 9 | 126 | 21 |
+| 2.28B normalized input | 196 | 26 | 22 | 149 | 26 |
+| 2.28B scrambled | 210 | 30 | 12 | 157 | 25 |
+
+The 120B teacher had 768 tokens. The students had 24. Both wrong counts premise pairs with both decisions wrong across all 192 pairs. The other columns count successes shared with the teacher. The questions came from the previous replication and were excluded from channel selection. They vary the examples within four known task families.
+
+We resampled whole problem groups within each task. The central 95% range for the scrambled file’s gain over Fit was 10 to 27 answers and 16 to 31 reversals. Against the earlier original-scale file the ranges were 9 to 23 and 19 to 29. The normalized-input file's answer gain over that control ranged from a loss of seven to a gain of ten. These ranges describe this sample. Only one random permutation per layer was tested.
+
+The 2.28B scrambled file still missed 171 of the teacher's 381 answers. Compared with the uncut student it gained 66 and lost 97. It kept only five of the uncut student’s 50 teacher reversals. The two 2.28B controls differed by just six channel groups, yet the scrambled file gained 36 answers over the normalized-input file and lost 22. This gives a small set of physical changes to test individually. [Independent search still failed at 2.28B](#where-did-the-two-sizes-lose-the-search).
 
 ### Was the route failure a wrong choice or a failure to stop?
 

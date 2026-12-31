@@ -133,7 +133,7 @@ def grouped(groups, before, after, teacher):
     )
 
 
-def decisions():
+def decisions(drivers=(base, extra), compare=contrasts):
     scores, moves, costs, losses = [], [], [], []
     groups = []
     for name, mode in (
@@ -143,7 +143,7 @@ def decisions():
         (base.SECOND, t.DIRECT),
     ):
         edits = {}
-        for driver in (base, extra):
+        for driver in drivers:
             stage = (
                 driver.sealed()
                 if name == base.TAG
@@ -173,7 +173,7 @@ def decisions():
             }
         if len({doc["tokens"] for doc in docs.values()}) != 1:
             raise ValueError("Changed input tokenization")
-        for a, b in contrasts(docs):
+        for a, b in compare(docs):
             changes = entry.losses(qs, gold, docs[a]["rows"], docs[b]["rows"])
             losses.append(row(name, mode, a, b, *changes))
         for m, doc in docs.items():
@@ -205,7 +205,7 @@ def decisions():
                         *(len(sets[k] & goal[1][k]) for k in ("answer", "reversal")),
                     )
                 )
-            for a, b in contrasts(rec):
+            for a, b in compare(rec):
                 if label == "all":
                     for measure in ("answer", "reversal"):
                         counts = grouped(
@@ -251,10 +251,10 @@ def decisions():
     ]
 
 
-def autonomous():
+def autonomous(drivers=(base, extra), compare=contrasts):
     tools = entry.tools
     edits = {}
-    for driver in (base, extra):
+    for driver in drivers:
         panel = driver.experiment().panel(base.TOOLS)
         if tools.available(panel):
             edits.update(tools.tools_for(panel, driver.d.ARMS))
@@ -264,7 +264,7 @@ def autonomous():
     docs = {"padded": prior["padded"], "fit": prior["fit"], **edits}
     goal = entry.dense_report.teacher()[1]
     moves, costs = [], []
-    for a, b in contrasts(docs):
+    for a, b in compare(docs):
         for task in ("search", "reading"):
             moves.append(
                 row(

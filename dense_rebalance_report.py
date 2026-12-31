@@ -79,6 +79,7 @@ import dense_scale_curve as scale_curve
 import dense_scale_cut_report as scale_cut
 import dense_scale_entry_report as entry_report
 import dense_scale_location_report as scale_position
+import dense_scale_memory_report as memory_report
 import dense_scale_offset_held as offset_held
 import dense_scale_offset_report as offset_report
 import dense_scale_path_balance_report as path_balance_report
@@ -403,5 +404,6 @@ def report():
         *path_boundary.report(),
         *path_controls.report(),
         *sixteen_report.report(),
+        *memory_report.report(),
         *premise_exchange.report(),
     ]

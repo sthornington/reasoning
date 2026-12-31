@@ -65293,6 +65293,41 @@ Independent decisions with 24 tokens for direct answers and 768 for reserve. Pad
 | direct | route | common | 96 | 96 | 47 | 2 | 3 | 0 | 0 | 47 | 2 |
 | direct | route | matched | 96 | 96 | 49 | 2 | 1 | 0 | 0 | 49 | 2 |
 | direct | route | swap | 96 | 96 | 49 | 2 | 1 | 0 | 0 | 49 | 2 |
+| reserve | all | padded | 384 | 384 | 277 | 92 | 7 | 31 | 4 | 270 | 91 |
+| reserve | all | eight | 384 | 384 | 189 | 2 | 5 | 0 | 0 | 187 | 2 |
+| reserve | all | zero | 384 | 384 | 189 | 2 | 5 | 0 | 0 | 187 | 2 |
+| reserve | all | start | 384 | 333 | 162 | 5 | 8 | 0 | 0 | 162 | 5 |
+| reserve | all | common | 384 | 342 | 174 | 8 | 5 | 0 | 0 | 172 | 8 |
+| reserve | all | matched | 384 | 376 | 181 | 11 | 19 | 1 | 0 | 178 | 10 |
+| reserve | all | swap | 384 | 373 | 177 | 7 | 16 | 1 | 0 | 173 | 7 |
+| reserve | parcel | padded | 96 | 96 | 86 | 38 | 0 | 14 | 0 | 86 | 38 |
+| reserve | parcel | eight | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| reserve | parcel | zero | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| reserve | parcel | start | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| reserve | parcel | common | 96 | 94 | 46 | 1 | 1 | 0 | 0 | 46 | 1 |
+| reserve | parcel | matched | 96 | 96 | 49 | 3 | 2 | 1 | 0 | 49 | 3 |
+| reserve | parcel | swap | 96 | 96 | 49 | 4 | 3 | 1 | 0 | 49 | 4 |
+| reserve | inventory | padded | 96 | 96 | 78 | 30 | 0 | 12 | 4 | 78 | 30 |
+| reserve | inventory | eight | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| reserve | inventory | zero | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| reserve | inventory | start | 96 | 94 | 44 | 1 | 4 | 0 | 0 | 44 | 1 |
+| reserve | inventory | common | 96 | 96 | 50 | 4 | 2 | 0 | 0 | 50 | 4 |
+| reserve | inventory | matched | 96 | 96 | 48 | 3 | 3 | 0 | 0 | 48 | 3 |
+| reserve | inventory | swap | 96 | 96 | 47 | 1 | 2 | 0 | 0 | 47 | 1 |
+| reserve | order | padded | 96 | 96 | 64 | 23 | 7 | 5 | 0 | 64 | 23 |
+| reserve | order | eight | 96 | 96 | 49 | 1 | 0 | 0 | 0 | 49 | 1 |
+| reserve | order | zero | 96 | 96 | 49 | 1 | 0 | 0 | 0 | 49 | 1 |
+| reserve | order | start | 96 | 63 | 32 | 4 | 4 | 0 | 0 | 32 | 4 |
+| reserve | order | common | 96 | 57 | 31 | 2 | 0 | 0 | 0 | 31 | 2 |
+| reserve | order | matched | 96 | 88 | 41 | 3 | 7 | 0 | 0 | 41 | 3 |
+| reserve | order | swap | 96 | 85 | 38 | 2 | 6 | 0 | 0 | 38 | 2 |
+| reserve | route | padded | 96 | 96 | 49 | 1 | 0 | 0 | 0 | 42 | 0 |
+| reserve | route | eight | 96 | 96 | 44 | 1 | 5 | 0 | 0 | 42 | 1 |
+| reserve | route | zero | 96 | 96 | 44 | 1 | 5 | 0 | 0 | 42 | 1 |
+| reserve | route | start | 96 | 80 | 38 | 0 | 0 | 0 | 0 | 38 | 0 |
+| reserve | route | common | 96 | 95 | 47 | 1 | 2 | 0 | 0 | 45 | 1 |
+| reserve | route | matched | 96 | 96 | 43 | 2 | 7 | 0 | 0 | 40 | 1 |
+| reserve | route | swap | 96 | 96 | 43 | 0 | 5 | 0 | 0 | 39 | 0 |
 
 Changes to Matched on the teacher’s successes.
 
@@ -65358,6 +65393,66 @@ Changes to Matched on the teacher’s successes.
 | direct | route | common | reversal | 41 | 2 | 2 | 2 | 0 | 0 | 39 |
 | direct | route | swap | answer | 89 | 49 | 49 | 49 | 0 | 0 | 40 |
 | direct | route | swap | reversal | 41 | 2 | 2 | 2 | 0 | 0 | 39 |
+| reserve | all | padded | answer | 377 | 270 | 178 | 148 | 30 | 122 | 77 |
+| reserve | all | padded | reversal | 185 | 91 | 10 | 6 | 4 | 85 | 90 |
+| reserve | all | eight | answer | 377 | 187 | 178 | 142 | 36 | 45 | 154 |
+| reserve | all | eight | reversal | 185 | 2 | 10 | 0 | 10 | 2 | 173 |
+| reserve | all | zero | answer | 377 | 187 | 178 | 142 | 36 | 45 | 154 |
+| reserve | all | zero | reversal | 185 | 2 | 10 | 0 | 10 | 2 | 173 |
+| reserve | all | start | answer | 377 | 162 | 178 | 121 | 57 | 41 | 158 |
+| reserve | all | start | reversal | 185 | 5 | 10 | 0 | 10 | 5 | 170 |
+| reserve | all | common | answer | 377 | 172 | 178 | 127 | 51 | 45 | 154 |
+| reserve | all | common | reversal | 185 | 8 | 10 | 2 | 8 | 6 | 169 |
+| reserve | all | swap | answer | 377 | 173 | 178 | 158 | 20 | 15 | 184 |
+| reserve | all | swap | reversal | 185 | 7 | 10 | 4 | 6 | 3 | 172 |
+| reserve | parcel | padded | answer | 96 | 86 | 49 | 45 | 4 | 41 | 6 |
+| reserve | parcel | padded | reversal | 48 | 38 | 3 | 1 | 2 | 37 | 8 |
+| reserve | parcel | eight | answer | 96 | 48 | 49 | 43 | 6 | 5 | 42 |
+| reserve | parcel | eight | reversal | 48 | 0 | 3 | 0 | 3 | 0 | 45 |
+| reserve | parcel | zero | answer | 96 | 48 | 49 | 43 | 6 | 5 | 42 |
+| reserve | parcel | zero | reversal | 48 | 0 | 3 | 0 | 3 | 0 | 45 |
+| reserve | parcel | start | answer | 96 | 48 | 49 | 43 | 6 | 5 | 42 |
+| reserve | parcel | start | reversal | 48 | 0 | 3 | 0 | 3 | 0 | 45 |
+| reserve | parcel | common | answer | 96 | 46 | 49 | 30 | 19 | 16 | 31 |
+| reserve | parcel | common | reversal | 48 | 1 | 3 | 0 | 3 | 1 | 44 |
+| reserve | parcel | swap | answer | 96 | 49 | 49 | 47 | 2 | 2 | 45 |
+| reserve | parcel | swap | reversal | 48 | 4 | 3 | 3 | 0 | 1 | 44 |
+| reserve | inventory | padded | answer | 96 | 78 | 48 | 36 | 12 | 42 | 6 |
+| reserve | inventory | padded | reversal | 48 | 30 | 3 | 3 | 0 | 27 | 18 |
+| reserve | inventory | eight | answer | 96 | 48 | 48 | 34 | 14 | 14 | 34 |
+| reserve | inventory | eight | reversal | 48 | 0 | 3 | 0 | 3 | 0 | 45 |
+| reserve | inventory | zero | answer | 96 | 48 | 48 | 34 | 14 | 14 | 34 |
+| reserve | inventory | zero | reversal | 48 | 0 | 3 | 0 | 3 | 0 | 45 |
+| reserve | inventory | start | answer | 96 | 44 | 48 | 27 | 21 | 17 | 31 |
+| reserve | inventory | start | reversal | 48 | 1 | 3 | 0 | 3 | 1 | 44 |
+| reserve | inventory | common | answer | 96 | 50 | 48 | 38 | 10 | 12 | 36 |
+| reserve | inventory | common | reversal | 48 | 4 | 3 | 1 | 2 | 3 | 42 |
+| reserve | inventory | swap | answer | 96 | 47 | 48 | 42 | 6 | 5 | 43 |
+| reserve | inventory | swap | reversal | 48 | 1 | 3 | 1 | 2 | 0 | 45 |
+| reserve | order | padded | answer | 96 | 64 | 41 | 30 | 11 | 34 | 21 |
+| reserve | order | padded | reversal | 48 | 23 | 3 | 2 | 1 | 21 | 24 |
+| reserve | order | eight | answer | 96 | 49 | 41 | 28 | 13 | 21 | 34 |
+| reserve | order | eight | reversal | 48 | 1 | 3 | 0 | 3 | 1 | 44 |
+| reserve | order | zero | answer | 96 | 49 | 41 | 28 | 13 | 21 | 34 |
+| reserve | order | zero | reversal | 48 | 1 | 3 | 0 | 3 | 1 | 44 |
+| reserve | order | start | answer | 96 | 32 | 41 | 21 | 20 | 11 | 44 |
+| reserve | order | start | reversal | 48 | 4 | 3 | 0 | 3 | 4 | 41 |
+| reserve | order | common | answer | 96 | 31 | 41 | 23 | 18 | 8 | 47 |
+| reserve | order | common | reversal | 48 | 2 | 3 | 1 | 2 | 1 | 44 |
+| reserve | order | swap | answer | 96 | 38 | 41 | 32 | 9 | 6 | 49 |
+| reserve | order | swap | reversal | 48 | 2 | 3 | 0 | 3 | 2 | 43 |
+| reserve | route | padded | answer | 89 | 42 | 40 | 37 | 3 | 5 | 44 |
+| reserve | route | padded | reversal | 41 | 0 | 1 | 0 | 1 | 0 | 40 |
+| reserve | route | eight | answer | 89 | 42 | 40 | 37 | 3 | 5 | 44 |
+| reserve | route | eight | reversal | 41 | 1 | 1 | 0 | 1 | 1 | 39 |
+| reserve | route | zero | answer | 89 | 42 | 40 | 37 | 3 | 5 | 44 |
+| reserve | route | zero | reversal | 41 | 1 | 1 | 0 | 1 | 1 | 39 |
+| reserve | route | start | answer | 89 | 38 | 40 | 30 | 10 | 8 | 41 |
+| reserve | route | start | reversal | 41 | 0 | 1 | 0 | 1 | 0 | 40 |
+| reserve | route | common | answer | 89 | 45 | 40 | 36 | 4 | 9 | 40 |
+| reserve | route | common | reversal | 41 | 1 | 1 | 0 | 1 | 1 | 39 |
+| reserve | route | swap | answer | 89 | 39 | 40 | 37 | 3 | 2 | 47 |
+| reserve | route | swap | reversal | 41 | 0 | 1 | 0 | 1 | 0 | 40 |
 
 Generation cost excluding load. MiB counts reported inference buffers.
 
@@ -65370,6 +65465,13 @@ Generation cost excluding load. MiB counts reported inference buffers.
 | direct | common | 768 | 0 | 2979.97 | 5.24 |
 | direct | matched | 768 | 0 | 2979.97 | 5.16 |
 | direct | swap | 768 | 0 | 2979.97 | 5.11 |
+| reserve | padded | 27441 | 0 | 3265.31 | 96.95 |
+| reserve | eight | 2304 | 0 | 2979.56 | 6.06 |
+| reserve | zero | 2304 | 0 | 2979.97 | 6.14 |
+| reserve | start | 9009 | 0 | 2979.97 | 36.41 |
+| reserve | common | 11042 | 0 | 2979.97 | 45.99 |
+| reserve | matched | 36453 | 0 | 2979.97 | 222.55 |
+| reserve | swap | 32238 | 0 | 2979.97 | 197.10 |
 
 Autonomous searches without supplied commands, followed by the reading control. Right request requires the correct source and key.
 
@@ -66448,6 +66550,1198 @@ Inference buffers and combined decoding times.
 | shuffle | 2979.56 | 5.65 |
 | active-source | 2979.56 | 9.14 |
 | active-shuffle | 2979.56 | 9.18 |
+
+**Does the correct option survive behind malformed answers?** [Protocol](ACTIVATIONS.md#does-a-model-with-lower-local-error-still-prefer-the-right-answer). Server scores independent replies. First scores the native unrestricted first token. Options inspects the two legal logits, counting ties as invalid. Only Server contributes to autonomous performance. Right and Wrong count premise pairs with both choices right or both wrong. Kept and Pairs count successes in common with the teacher.
+
+| File | Method | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fit | server | 384 | 384 | 191 | 2 | 3 | 0 | 0 | 188 | 1 |
+| fit | first | 384 | 384 | 186 | 1 | 7 | 0 | 0 | 184 | 1 |
+| fit | options | 384 | 384 | 186 | 1 | 7 | 0 | 0 | 184 | 1 |
+| diagonal | server | 384 | 305 | 153 | 1 | 1 | 0 | 0 | 153 | 1 |
+| diagonal | first | 384 | 384 | 194 | 5 | 3 | 0 | 0 | 194 | 5 |
+| diagonal | options | 384 | 384 | 194 | 5 | 3 | 0 | 0 | 194 | 5 |
+| source | server | 384 | 169 | 85 | 1 | 1 | 0 | 0 | 85 | 1 |
+| source | first | 384 | 384 | 193 | 8 | 7 | 0 | 0 | 193 | 8 |
+| source | options | 384 | 384 | 193 | 8 | 7 | 0 | 0 | 193 | 8 |
+| sorted | server | 384 | 267 | 133 | 3 | 3 | 0 | 0 | 126 | 3 |
+| sorted | first | 384 | 384 | 190 | 2 | 4 | 0 | 0 | 183 | 2 |
+| sorted | options | 384 | 384 | 190 | 2 | 4 | 0 | 0 | 183 | 2 |
+| shuffle | server | 384 | 128 | 63 | 0 | 0 | 0 | 0 | 63 | 0 |
+| shuffle | first | 384 | 384 | 192 | 4 | 4 | 0 | 0 | 192 | 4 |
+| shuffle | options | 384 | 384 | 192 | 4 | 4 | 0 | 0 | 192 | 4 |
+| active-source | server | 384 | 314 | 154 | 2 | 3 | 0 | 0 | 154 | 2 |
+| active-source | first | 384 | 384 | 187 | 1 | 6 | 0 | 0 | 187 | 1 |
+| active-source | options | 384 | 384 | 187 | 1 | 6 | 0 | 0 | 187 | 1 |
+| active-shuffle | server | 384 | 259 | 128 | 6 | 7 | 0 | 0 | 128 | 6 |
+| active-shuffle | first | 384 | 384 | 186 | 9 | 15 | 0 | 0 | 186 | 9 |
+| active-shuffle | options | 384 | 384 | 186 | 9 | 15 | 0 | 0 | 186 | 9 |
+
+Changes in overlap with the teacher on the same prompts.
+
+| File | From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| fit | server | first | answer | 377 | 188 | 184 | 184 | 0 | 4 | 189 |
+| fit | server | first | reversal | 185 | 1 | 1 | 1 | 0 | 0 | 184 |
+| fit | first | options | answer | 377 | 184 | 184 | 184 | 0 | 0 | 193 |
+| fit | first | options | reversal | 185 | 1 | 1 | 1 | 0 | 0 | 184 |
+| fit | server | options | answer | 377 | 188 | 184 | 184 | 0 | 4 | 189 |
+| fit | server | options | reversal | 185 | 1 | 1 | 1 | 0 | 0 | 184 |
+| diagonal | server | first | answer | 377 | 153 | 194 | 151 | 43 | 2 | 181 |
+| diagonal | server | first | reversal | 185 | 1 | 5 | 1 | 4 | 0 | 180 |
+| diagonal | first | options | answer | 377 | 194 | 194 | 194 | 0 | 0 | 183 |
+| diagonal | first | options | reversal | 185 | 5 | 5 | 5 | 0 | 0 | 180 |
+| diagonal | server | options | answer | 377 | 153 | 194 | 151 | 43 | 2 | 181 |
+| diagonal | server | options | reversal | 185 | 1 | 5 | 1 | 4 | 0 | 180 |
+| source | server | first | answer | 377 | 85 | 193 | 84 | 109 | 1 | 183 |
+| source | server | first | reversal | 185 | 1 | 8 | 1 | 7 | 0 | 177 |
+| source | first | options | answer | 377 | 193 | 193 | 193 | 0 | 0 | 184 |
+| source | first | options | reversal | 185 | 8 | 8 | 8 | 0 | 0 | 177 |
+| source | server | options | answer | 377 | 85 | 193 | 84 | 109 | 1 | 183 |
+| source | server | options | reversal | 185 | 1 | 8 | 1 | 7 | 0 | 177 |
+| sorted | server | first | answer | 377 | 126 | 183 | 124 | 59 | 2 | 192 |
+| sorted | server | first | reversal | 185 | 3 | 2 | 1 | 1 | 2 | 181 |
+| sorted | first | options | answer | 377 | 183 | 183 | 183 | 0 | 0 | 194 |
+| sorted | first | options | reversal | 185 | 2 | 2 | 2 | 0 | 0 | 183 |
+| sorted | server | options | answer | 377 | 126 | 183 | 124 | 59 | 2 | 192 |
+| sorted | server | options | reversal | 185 | 3 | 2 | 1 | 1 | 2 | 181 |
+| shuffle | server | first | answer | 377 | 63 | 192 | 63 | 129 | 0 | 185 |
+| shuffle | server | first | reversal | 185 | 0 | 4 | 0 | 4 | 0 | 181 |
+| shuffle | first | options | answer | 377 | 192 | 192 | 192 | 0 | 0 | 185 |
+| shuffle | first | options | reversal | 185 | 4 | 4 | 4 | 0 | 0 | 181 |
+| shuffle | server | options | answer | 377 | 63 | 192 | 63 | 129 | 0 | 185 |
+| shuffle | server | options | reversal | 185 | 0 | 4 | 0 | 4 | 0 | 181 |
+| active-source | server | first | answer | 377 | 154 | 187 | 151 | 36 | 3 | 187 |
+| active-source | server | first | reversal | 185 | 2 | 1 | 1 | 0 | 1 | 183 |
+| active-source | first | options | answer | 377 | 187 | 187 | 187 | 0 | 0 | 190 |
+| active-source | first | options | reversal | 185 | 1 | 1 | 1 | 0 | 0 | 184 |
+| active-source | server | options | answer | 377 | 154 | 187 | 151 | 36 | 3 | 187 |
+| active-source | server | options | reversal | 185 | 2 | 1 | 1 | 0 | 1 | 183 |
+| active-shuffle | server | first | answer | 377 | 128 | 186 | 124 | 62 | 4 | 187 |
+| active-shuffle | server | first | reversal | 185 | 6 | 9 | 6 | 3 | 0 | 176 |
+| active-shuffle | first | options | answer | 377 | 186 | 186 | 186 | 0 | 0 | 191 |
+| active-shuffle | first | options | reversal | 185 | 9 | 9 | 9 | 0 | 0 | 176 |
+| active-shuffle | server | options | answer | 377 | 128 | 186 | 124 | 62 | 4 | 187 |
+| active-shuffle | server | options | reversal | 185 | 6 | 9 | 6 | 3 | 0 | 176 |
+
+Stop counts immediate endings after the model’s first legal choice. Yes and No supply each option independently. Both requires stopping after either. Finished counts completed server replies. Agree requires a finished reply matching the native first choice. Seconds include native replay of all three conditions.
+
+| File | Asked | Legal | Correct | Stop | Yes | No | Both | Finished | Agree | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fit | 384 | 384 | 186 | 384 | 384 | 384 | 384 | 384 | 379 | 21.63 |
+| diagonal | 384 | 384 | 194 | 306 | 257 | 384 | 257 | 384 | 299 | 21.73 |
+| source | 384 | 384 | 193 | 169 | 176 | 148 | 146 | 384 | 168 | 21.43 |
+| sorted | 384 | 384 | 190 | 272 | 220 | 341 | 216 | 384 | 264 | 21.40 |
+| shuffle | 384 | 384 | 192 | 127 | 68 | 127 | 67 | 384 | 128 | 21.65 |
+| active-source | 384 | 384 | 187 | 310 | 288 | 384 | 288 | 384 | 310 | 21.56 |
+| active-shuffle | 384 | 384 | 186 | 262 | 147 | 356 | 147 | 384 | 254 | 21.58 |
+
+**Which channel removals change the next attention layer’s memory?** [Design](ACTIVATIONS.md#does-preserving-the-next-attention-layers-memory-protect-autonomous-reasoning). For each group of 256 channels we subtracted its contribution from the residual at the six sampled positions and recomputed the next attention input. Memory ranks by change in keys and values. Residual uses the normalized vector before those projections. Scrambled permutes the input columns of both projections. Rankings use the same training sample.
+
+The suffix counts removed groups per layer in each of the first 23 feed-forward branches. Width counts surviving channels per branch. The remaining three layers are intact. Retained groups keep their original order and all their scale bytes. The costs include the sliced adapter.
+
+| File | Signal | Removed | Width | Parameters | Bytes |
+|---|---|---:|---:|---:|---:|
+| memory7 | memory | 7 | 6656 | 2627129088 | 1247697024 |
+| residual7 | residual | 7 | 6656 | 2627129088 | 1247697024 |
+| scrambled7 | scrambled | 7 | 6656 | 2627129088 | 1247697024 |
+| memory14 | memory | 14 | 4864 | 2278835968 | 1097882240 |
+| residual14 | residual | 14 | 4864 | 2278835968 | 1097882240 |
+| scrambled14 | scrambled | 14 | 4864 | 2278835968 | 1097882240 |
+
+Adding each contribution back gave a maximum normalized residual discrepancy of 1.97e-07 relative to the largest row norm in its layer. The following held errors apply all selected removals together within a layer. They use the original input to each layer, decoded weights and the actual key and value projections before rotation. Each task contributes equally. Within each task, responses and differences each receive half the weight. Lower relative squared error is better.
+
+| File | Residual | Key | Value |
+|---|---:|---:|---:|
+| memory7 | 0.0359374 | 0.0223605 | 0.0429627 |
+| residual7 | 0.0356555 | 0.0228975 | 0.0439667 |
+| scrambled7 | 0.0356389 | 0.0228922 | 0.0439312 |
+| memory14 | 0.0813591 | 0.0519430 | 0.0984351 |
+| residual14 | 0.0805438 | 0.0532877 | 0.1011836 |
+| scrambled14 | 0.0804653 | 0.0532325 | 0.1010139 |
+
+Swaps counts changed choices across layers. Layers counts branches whose choices differ. The final three columns count layers where To has lower error than From. A tie adds no win.
+
+| From | To | Swaps | Layers | Residual | Key | Value |
+|---|---|---:|---:|---:|---:|---:|
+| residual7 | memory7 | 31 | 20 | 9 | 17 | 15 |
+| scrambled7 | memory7 | 31 | 20 | 8 | 16 | 15 |
+| residual7 | scrambled7 | 5 | 5 | 4 | 3 | 3 |
+| residual14 | memory14 | 39 | 19 | 6 | 16 | 17 |
+| scrambled14 | memory14 | 40 | 20 | 7 | 16 | 17 |
+| residual14 | scrambled14 | 6 | 6 | 4 | 3 | 4 |
+
+Held local errors per layer.
+
+| File | Layer | Residual | Key | Value |
+|---|---:|---:|---:|---:|
+| memory7 | 0 | 0.0398689 | 0.0342669 | 0.0511275 |
+| memory7 | 1 | 0.0247895 | 0.0225223 | 0.0381484 |
+| memory7 | 2 | 0.0281102 | 0.0113358 | 0.0335821 |
+| memory7 | 3 | 0.0300068 | 0.0211338 | 0.0379762 |
+| memory7 | 4 | 0.0409996 | 0.0318555 | 0.0593342 |
+| memory7 | 5 | 0.0377155 | 0.0261407 | 0.0561267 |
+| memory7 | 6 | 0.0396753 | 0.0273973 | 0.0504926 |
+| memory7 | 7 | 0.0611402 | 0.0364095 | 0.0621737 |
+| memory7 | 8 | 0.0452583 | 0.0261533 | 0.0620102 |
+| memory7 | 9 | 0.0476608 | 0.0308021 | 0.0596803 |
+| memory7 | 10 | 0.0440073 | 0.0337551 | 0.0623075 |
+| memory7 | 11 | 0.0398266 | 0.0246362 | 0.0458895 |
+| memory7 | 12 | 0.0375349 | 0.0208701 | 0.0519585 |
+| memory7 | 13 | 0.0382162 | 0.0237296 | 0.0475211 |
+| memory7 | 14 | 0.0347096 | 0.0245608 | 0.0387882 |
+| memory7 | 15 | 0.0344361 | 0.0156196 | 0.0357300 |
+| memory7 | 16 | 0.0358996 | 0.0163114 | 0.0327350 |
+| memory7 | 17 | 0.0378562 | 0.0207863 | 0.0392062 |
+| memory7 | 18 | 0.0309066 | 0.0150912 | 0.0311157 |
+| memory7 | 19 | 0.0326089 | 0.0200869 | 0.0353697 |
+| memory7 | 20 | 0.0284356 | 0.0131800 | 0.0234212 |
+| memory7 | 21 | 0.0204909 | 0.0106539 | 0.0176953 |
+| memory7 | 22 | 0.0164066 | 0.0069930 | 0.0157522 |
+| residual7 | 0 | 0.0397344 | 0.0354056 | 0.0533551 |
+| residual7 | 1 | 0.0244554 | 0.0226381 | 0.0375922 |
+| residual7 | 2 | 0.0283812 | 0.0114398 | 0.0348519 |
+| residual7 | 3 | 0.0298613 | 0.0213647 | 0.0381899 |
+| residual7 | 4 | 0.0416786 | 0.0330447 | 0.0606628 |
+| residual7 | 5 | 0.0379687 | 0.0254905 | 0.0570254 |
+| residual7 | 6 | 0.0396753 | 0.0273973 | 0.0504926 |
+| residual7 | 7 | 0.0575230 | 0.0372897 | 0.0661428 |
+| residual7 | 8 | 0.0449365 | 0.0259265 | 0.0616302 |
+| residual7 | 9 | 0.0483253 | 0.0337098 | 0.0631326 |
+| residual7 | 10 | 0.0440073 | 0.0337551 | 0.0623075 |
+| residual7 | 11 | 0.0392238 | 0.0253384 | 0.0478131 |
+| residual7 | 12 | 0.0375574 | 0.0210687 | 0.0526661 |
+| residual7 | 13 | 0.0379712 | 0.0252406 | 0.0501305 |
+| residual7 | 14 | 0.0337830 | 0.0266293 | 0.0414232 |
+| residual7 | 15 | 0.0343679 | 0.0158703 | 0.0370681 |
+| residual7 | 16 | 0.0360214 | 0.0173097 | 0.0339834 |
+| residual7 | 17 | 0.0361884 | 0.0208268 | 0.0390584 |
+| residual7 | 18 | 0.0312214 | 0.0156844 | 0.0321350 |
+| residual7 | 19 | 0.0315957 | 0.0200428 | 0.0346395 |
+| residual7 | 20 | 0.0284356 | 0.0131800 | 0.0234212 |
+| residual7 | 21 | 0.0207163 | 0.0108493 | 0.0179473 |
+| residual7 | 22 | 0.0164471 | 0.0071398 | 0.0155653 |
+| scrambled7 | 0 | 0.0397344 | 0.0354056 | 0.0533551 |
+| scrambled7 | 1 | 0.0244554 | 0.0226381 | 0.0375922 |
+| scrambled7 | 2 | 0.0283812 | 0.0114398 | 0.0348519 |
+| scrambled7 | 3 | 0.0298613 | 0.0213647 | 0.0381899 |
+| scrambled7 | 4 | 0.0416786 | 0.0330447 | 0.0606628 |
+| scrambled7 | 5 | 0.0379687 | 0.0254905 | 0.0570254 |
+| scrambled7 | 6 | 0.0396753 | 0.0273973 | 0.0504926 |
+| scrambled7 | 7 | 0.0575230 | 0.0372897 | 0.0661428 |
+| scrambled7 | 8 | 0.0449365 | 0.0259265 | 0.0616302 |
+| scrambled7 | 9 | 0.0483253 | 0.0337098 | 0.0631326 |
+| scrambled7 | 10 | 0.0438864 | 0.0339552 | 0.0614207 |
+| scrambled7 | 11 | 0.0392238 | 0.0253384 | 0.0478131 |
+| scrambled7 | 12 | 0.0375574 | 0.0210687 | 0.0526661 |
+| scrambled7 | 13 | 0.0378058 | 0.0254085 | 0.0508162 |
+| scrambled7 | 14 | 0.0334202 | 0.0265929 | 0.0412113 |
+| scrambled7 | 15 | 0.0343679 | 0.0158703 | 0.0370681 |
+| scrambled7 | 16 | 0.0360214 | 0.0173097 | 0.0339834 |
+| scrambled7 | 17 | 0.0364964 | 0.0205207 | 0.0384684 |
+| scrambled7 | 18 | 0.0312214 | 0.0156844 | 0.0321350 |
+| scrambled7 | 19 | 0.0315957 | 0.0200428 | 0.0346395 |
+| scrambled7 | 20 | 0.0284356 | 0.0131800 | 0.0234212 |
+| scrambled7 | 21 | 0.0207163 | 0.0108493 | 0.0179473 |
+| scrambled7 | 22 | 0.0164066 | 0.0069930 | 0.0157522 |
+| memory14 | 0 | 0.0931359 | 0.0863512 | 0.1230210 |
+| memory14 | 1 | 0.0546141 | 0.0505223 | 0.0854020 |
+| memory14 | 2 | 0.0646221 | 0.0291337 | 0.0851470 |
+| memory14 | 3 | 0.0694665 | 0.0536612 | 0.0967150 |
+| memory14 | 4 | 0.0972130 | 0.0792982 | 0.1433893 |
+| memory14 | 5 | 0.0837379 | 0.0586779 | 0.1278404 |
+| memory14 | 6 | 0.0933115 | 0.0647423 | 0.1216534 |
+| memory14 | 7 | 0.1371599 | 0.0843791 | 0.1428294 |
+| memory14 | 8 | 0.1030910 | 0.0612397 | 0.1439788 |
+| memory14 | 9 | 0.1111786 | 0.0759475 | 0.1440705 |
+| memory14 | 10 | 0.1046550 | 0.0735692 | 0.1339111 |
+| memory14 | 11 | 0.0907041 | 0.0556226 | 0.1051023 |
+| memory14 | 12 | 0.0843099 | 0.0467852 | 0.1122397 |
+| memory14 | 13 | 0.0850644 | 0.0522918 | 0.1052582 |
+| memory14 | 14 | 0.0757780 | 0.0588154 | 0.0869785 |
+| memory14 | 15 | 0.0783352 | 0.0351787 | 0.0792537 |
+| memory14 | 16 | 0.0823495 | 0.0389933 | 0.0749887 |
+| memory14 | 17 | 0.0813290 | 0.0440110 | 0.0827945 |
+| memory14 | 18 | 0.0674238 | 0.0321691 | 0.0670344 |
+| memory14 | 19 | 0.0684910 | 0.0435970 | 0.0738088 |
+| memory14 | 20 | 0.0630569 | 0.0293860 | 0.0536682 |
+| memory14 | 21 | 0.0458184 | 0.0244821 | 0.0403991 |
+| memory14 | 22 | 0.0364126 | 0.0158354 | 0.0345223 |
+| residual14 | 0 | 0.0927015 | 0.0878655 | 0.1243975 |
+| residual14 | 1 | 0.0546012 | 0.0510640 | 0.0859128 |
+| residual14 | 2 | 0.0663251 | 0.0305743 | 0.0924803 |
+| residual14 | 3 | 0.0694665 | 0.0536612 | 0.0967150 |
+| residual14 | 4 | 0.0952331 | 0.0802194 | 0.1443413 |
+| residual14 | 5 | 0.0839615 | 0.0596941 | 0.1275264 |
+| residual14 | 6 | 0.0933115 | 0.0647423 | 0.1216534 |
+| residual14 | 7 | 0.1278225 | 0.0873538 | 0.1529025 |
+| residual14 | 8 | 0.1030910 | 0.0612397 | 0.1439788 |
+| residual14 | 9 | 0.1107929 | 0.0793531 | 0.1474682 |
+| residual14 | 10 | 0.1007397 | 0.0759308 | 0.1399823 |
+| residual14 | 11 | 0.0903797 | 0.0567169 | 0.1057486 |
+| residual14 | 12 | 0.0817018 | 0.0464291 | 0.1156804 |
+| residual14 | 13 | 0.0861672 | 0.0574564 | 0.1168735 |
+| residual14 | 14 | 0.0748416 | 0.0633692 | 0.0945555 |
+| residual14 | 15 | 0.0767285 | 0.0360898 | 0.0820431 |
+| residual14 | 16 | 0.0815175 | 0.0389359 | 0.0753738 |
+| residual14 | 17 | 0.0814663 | 0.0463731 | 0.0850245 |
+| residual14 | 18 | 0.0678046 | 0.0334201 | 0.0696613 |
+| residual14 | 19 | 0.0682600 | 0.0435465 | 0.0743403 |
+| residual14 | 20 | 0.0623783 | 0.0301243 | 0.0534268 |
+| residual14 | 21 | 0.0468035 | 0.0256220 | 0.0426151 |
+| residual14 | 22 | 0.0364126 | 0.0158354 | 0.0345223 |
+| scrambled14 | 0 | 0.0927015 | 0.0878655 | 0.1243975 |
+| scrambled14 | 1 | 0.0544604 | 0.0511427 | 0.0856166 |
+| scrambled14 | 2 | 0.0663251 | 0.0305743 | 0.0924803 |
+| scrambled14 | 3 | 0.0694665 | 0.0536612 | 0.0967150 |
+| scrambled14 | 4 | 0.0937113 | 0.0784609 | 0.1403871 |
+| scrambled14 | 5 | 0.0839099 | 0.0595755 | 0.1287273 |
+| scrambled14 | 6 | 0.0933115 | 0.0647423 | 0.1216534 |
+| scrambled14 | 7 | 0.1278225 | 0.0873538 | 0.1529025 |
+| scrambled14 | 8 | 0.1033556 | 0.0621444 | 0.1438248 |
+| scrambled14 | 9 | 0.1107929 | 0.0793531 | 0.1474682 |
+| scrambled14 | 10 | 0.1007397 | 0.0759308 | 0.1399823 |
+| scrambled14 | 11 | 0.0903797 | 0.0567169 | 0.1057486 |
+| scrambled14 | 12 | 0.0817018 | 0.0464291 | 0.1156804 |
+| scrambled14 | 13 | 0.0854587 | 0.0559083 | 0.1135062 |
+| scrambled14 | 14 | 0.0748416 | 0.0633692 | 0.0945555 |
+| scrambled14 | 15 | 0.0770813 | 0.0372614 | 0.0847100 |
+| scrambled14 | 16 | 0.0815175 | 0.0389359 | 0.0753738 |
+| scrambled14 | 17 | 0.0814663 | 0.0463731 | 0.0850245 |
+| scrambled14 | 18 | 0.0678046 | 0.0334201 | 0.0696613 |
+| scrambled14 | 19 | 0.0682600 | 0.0435465 | 0.0743403 |
+| scrambled14 | 20 | 0.0623783 | 0.0301243 | 0.0534268 |
+| scrambled14 | 21 | 0.0468035 | 0.0256220 | 0.0426151 |
+| scrambled14 | 22 | 0.0364126 | 0.0158354 | 0.0345223 |
+
+Independent generation with 24 tokens in Direct and 768 in Reserve. Padded is the uncut student. Fit is the previous compact model. Right and Wrong count premise reversals. Both requires both instructions and Complete requires all twelve answers in a group. Kept and Pairs count answers and reversals also solved by the 120B teacher.
+
+| Panel | Mode | Family | File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| transfer | direct | all | padded | 384 | 384 | 249 | 57 | 0 | 8 | 0 | 249 | 57 |
+| transfer | direct | all | fit | 384 | 384 | 191 | 2 | 3 | 0 | 0 | 188 | 1 |
+| transfer | direct | all | memory7 | 384 | 384 | 204 | 17 | 5 | 0 | 0 | 204 | 17 |
+| transfer | direct | all | residual7 | 384 | 384 | 219 | 37 | 10 | 0 | 0 | 219 | 37 |
+| transfer | direct | all | scrambled7 | 384 | 384 | 229 | 40 | 3 | 0 | 0 | 229 | 40 |
+| transfer | direct | all | memory14 | 384 | 312 | 157 | 17 | 13 | 0 | 0 | 157 | 17 |
+| transfer | direct | all | residual14 | 384 | 384 | 206 | 27 | 13 | 0 | 0 | 206 | 27 |
+| transfer | direct | all | scrambled14 | 384 | 384 | 210 | 26 | 8 | 0 | 0 | 210 | 26 |
+| transfer | direct | parcel | padded | 96 | 96 | 77 | 29 | 0 | 8 | 0 | 77 | 29 |
+| transfer | direct | parcel | fit | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| transfer | direct | parcel | memory7 | 96 | 96 | 59 | 14 | 3 | 0 | 0 | 59 | 14 |
+| transfer | direct | parcel | residual7 | 96 | 96 | 59 | 19 | 8 | 0 | 0 | 59 | 19 |
+| transfer | direct | parcel | scrambled7 | 96 | 96 | 65 | 20 | 3 | 0 | 0 | 65 | 20 |
+| transfer | direct | parcel | memory14 | 96 | 94 | 42 | 1 | 5 | 0 | 0 | 42 | 1 |
+| transfer | direct | parcel | residual14 | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| transfer | direct | parcel | scrambled14 | 96 | 96 | 52 | 4 | 0 | 0 | 0 | 52 | 4 |
+| transfer | direct | inventory | padded | 96 | 96 | 53 | 5 | 0 | 0 | 0 | 53 | 5 |
+| transfer | direct | inventory | fit | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| transfer | direct | inventory | memory7 | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| transfer | direct | inventory | residual7 | 96 | 96 | 50 | 2 | 0 | 0 | 0 | 50 | 2 |
+| transfer | direct | inventory | scrambled7 | 96 | 96 | 49 | 1 | 0 | 0 | 0 | 49 | 1 |
+| transfer | direct | inventory | memory14 | 96 | 89 | 45 | 3 | 2 | 0 | 0 | 45 | 3 |
+| transfer | direct | inventory | residual14 | 96 | 96 | 53 | 6 | 1 | 0 | 0 | 53 | 6 |
+| transfer | direct | inventory | scrambled14 | 96 | 96 | 50 | 2 | 0 | 0 | 0 | 50 | 2 |
+| transfer | direct | order | padded | 96 | 96 | 52 | 4 | 0 | 0 | 0 | 52 | 4 |
+| transfer | direct | order | fit | 96 | 96 | 49 | 1 | 0 | 0 | 0 | 49 | 1 |
+| transfer | direct | order | memory7 | 96 | 96 | 49 | 3 | 2 | 0 | 0 | 49 | 3 |
+| transfer | direct | order | residual7 | 96 | 96 | 58 | 10 | 0 | 0 | 0 | 58 | 10 |
+| transfer | direct | order | scrambled7 | 96 | 96 | 56 | 8 | 0 | 0 | 0 | 56 | 8 |
+| transfer | direct | order | memory14 | 96 | 91 | 52 | 13 | 6 | 0 | 0 | 52 | 13 |
+| transfer | direct | order | residual14 | 96 | 96 | 52 | 16 | 12 | 0 | 0 | 52 | 16 |
+| transfer | direct | order | scrambled14 | 96 | 96 | 57 | 17 | 8 | 0 | 0 | 57 | 17 |
+| transfer | direct | route | padded | 96 | 96 | 67 | 19 | 0 | 0 | 0 | 67 | 19 |
+| transfer | direct | route | fit | 96 | 96 | 46 | 1 | 3 | 0 | 0 | 43 | 0 |
+| transfer | direct | route | memory7 | 96 | 96 | 48 | 0 | 0 | 0 | 0 | 48 | 0 |
+| transfer | direct | route | residual7 | 96 | 96 | 52 | 6 | 2 | 0 | 0 | 52 | 6 |
+| transfer | direct | route | scrambled7 | 96 | 96 | 59 | 11 | 0 | 0 | 0 | 59 | 11 |
+| transfer | direct | route | memory14 | 96 | 38 | 18 | 0 | 0 | 0 | 0 | 18 | 0 |
+| transfer | direct | route | residual14 | 96 | 96 | 53 | 5 | 0 | 0 | 0 | 53 | 5 |
+| transfer | direct | route | scrambled14 | 96 | 96 | 51 | 3 | 0 | 0 | 0 | 51 | 3 |
+| initial | direct | all | padded | 384 | 384 | 213 | 42 | 21 | 11 | 0 | 213 | 42 |
+| initial | direct | all | fit | 384 | 384 | 195 | 11 | 8 | 2 | 0 | 195 | 11 |
+| initial | direct | all | memory7 | 384 | 384 | 205 | 41 | 28 | 2 | 0 | 205 | 41 |
+| initial | direct | all | residual7 | 384 | 384 | 203 | 37 | 26 | 0 | 0 | 203 | 37 |
+| initial | direct | all | scrambled7 | 384 | 384 | 206 | 34 | 20 | 0 | 0 | 206 | 34 |
+| initial | direct | all | memory14 | 384 | 343 | 166 | 11 | 16 | 0 | 0 | 166 | 11 |
+| initial | direct | all | residual14 | 384 | 384 | 190 | 16 | 18 | 0 | 0 | 190 | 16 |
+| initial | direct | all | scrambled14 | 384 | 384 | 203 | 25 | 14 | 0 | 0 | 203 | 25 |
+| repeat | direct | all | padded | 384 | 384 | 257 | 65 | 0 | 10 | 0 | 257 | 65 |
+| repeat | direct | all | fit | 384 | 384 | 191 | 1 | 2 | 0 | 0 | 191 | 1 |
+| repeat | direct | all | memory7 | 384 | 384 | 234 | 54 | 12 | 5 | 0 | 234 | 54 |
+| repeat | direct | all | residual7 | 384 | 384 | 219 | 45 | 18 | 7 | 0 | 219 | 45 |
+| repeat | direct | all | scrambled7 | 384 | 384 | 223 | 39 | 8 | 2 | 0 | 223 | 39 |
+| repeat | direct | all | memory14 | 384 | 350 | 168 | 7 | 13 | 0 | 0 | 168 | 7 |
+| repeat | direct | all | residual14 | 384 | 380 | 179 | 2 | 13 | 0 | 0 | 179 | 2 |
+| repeat | direct | all | scrambled14 | 384 | 384 | 208 | 18 | 2 | 0 | 0 | 208 | 18 |
+
+Paired changes on the teacher’s successes. Gained and Lost count cases that differ between the two files.
+
+| Panel | Mode | Family | From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| transfer | direct | all | padded | memory7 | answer | 377 | 249 | 204 | 189 | 15 | 60 | 113 |
+| transfer | direct | all | padded | memory7 | reversal | 185 | 57 | 17 | 13 | 4 | 44 | 124 |
+| transfer | direct | all | fit | memory7 | answer | 377 | 188 | 204 | 69 | 135 | 119 | 54 |
+| transfer | direct | all | fit | memory7 | reversal | 185 | 1 | 17 | 0 | 17 | 1 | 167 |
+| transfer | direct | all | padded | residual7 | answer | 377 | 249 | 219 | 190 | 29 | 59 | 99 |
+| transfer | direct | all | padded | residual7 | reversal | 185 | 57 | 37 | 22 | 15 | 35 | 113 |
+| transfer | direct | all | fit | residual7 | answer | 377 | 188 | 219 | 100 | 119 | 88 | 70 |
+| transfer | direct | all | fit | residual7 | reversal | 185 | 1 | 37 | 0 | 37 | 1 | 147 |
+| transfer | direct | all | padded | scrambled7 | answer | 377 | 249 | 229 | 198 | 31 | 51 | 97 |
+| transfer | direct | all | padded | scrambled7 | reversal | 185 | 57 | 40 | 27 | 13 | 30 | 115 |
+| transfer | direct | all | fit | scrambled7 | answer | 377 | 188 | 229 | 117 | 112 | 71 | 77 |
+| transfer | direct | all | fit | scrambled7 | reversal | 185 | 1 | 40 | 0 | 40 | 1 | 144 |
+| transfer | direct | all | padded | memory14 | answer | 377 | 249 | 157 | 100 | 57 | 149 | 71 |
+| transfer | direct | all | padded | memory14 | reversal | 185 | 57 | 17 | 1 | 16 | 56 | 112 |
+| transfer | direct | all | fit | memory14 | answer | 377 | 188 | 157 | 59 | 98 | 129 | 91 |
+| transfer | direct | all | fit | memory14 | reversal | 185 | 1 | 17 | 1 | 16 | 0 | 168 |
+| transfer | direct | all | padded | residual14 | answer | 377 | 249 | 206 | 149 | 57 | 100 | 71 |
+| transfer | direct | all | padded | residual14 | reversal | 185 | 57 | 27 | 6 | 21 | 51 | 107 |
+| transfer | direct | all | fit | residual14 | answer | 377 | 188 | 206 | 101 | 105 | 87 | 84 |
+| transfer | direct | all | fit | residual14 | reversal | 185 | 1 | 27 | 1 | 26 | 0 | 158 |
+| transfer | direct | all | padded | scrambled14 | answer | 377 | 249 | 210 | 137 | 73 | 112 | 55 |
+| transfer | direct | all | padded | scrambled14 | reversal | 185 | 57 | 26 | 7 | 19 | 50 | 109 |
+| transfer | direct | all | fit | scrambled14 | answer | 377 | 188 | 210 | 82 | 128 | 106 | 61 |
+| transfer | direct | all | fit | scrambled14 | reversal | 185 | 1 | 26 | 1 | 25 | 0 | 159 |
+| transfer | direct | all | residual7 | memory7 | answer | 377 | 219 | 204 | 168 | 36 | 51 | 122 |
+| transfer | direct | all | residual7 | memory7 | reversal | 185 | 37 | 17 | 15 | 2 | 22 | 146 |
+| transfer | direct | all | scrambled7 | memory7 | answer | 377 | 229 | 204 | 166 | 38 | 63 | 110 |
+| transfer | direct | all | scrambled7 | memory7 | reversal | 185 | 40 | 17 | 13 | 4 | 27 | 141 |
+| transfer | direct | all | residual7 | scrambled7 | answer | 377 | 219 | 229 | 210 | 19 | 9 | 139 |
+| transfer | direct | all | residual7 | scrambled7 | reversal | 185 | 37 | 40 | 32 | 8 | 5 | 140 |
+| transfer | direct | all | residual14 | memory14 | answer | 377 | 206 | 157 | 126 | 31 | 80 | 140 |
+| transfer | direct | all | residual14 | memory14 | reversal | 185 | 27 | 17 | 13 | 4 | 14 | 154 |
+| transfer | direct | all | scrambled14 | memory14 | answer | 377 | 210 | 157 | 131 | 26 | 79 | 141 |
+| transfer | direct | all | scrambled14 | memory14 | reversal | 185 | 26 | 17 | 12 | 5 | 14 | 154 |
+| transfer | direct | all | residual14 | scrambled14 | answer | 377 | 206 | 210 | 177 | 33 | 29 | 138 |
+| transfer | direct | all | residual14 | scrambled14 | reversal | 185 | 27 | 26 | 15 | 11 | 12 | 147 |
+| transfer | direct | all | memory7 | memory14 | answer | 377 | 204 | 157 | 96 | 61 | 108 | 112 |
+| transfer | direct | all | memory7 | memory14 | reversal | 185 | 17 | 17 | 3 | 14 | 14 | 154 |
+| transfer | direct | all | residual7 | residual14 | answer | 377 | 219 | 206 | 132 | 74 | 87 | 84 |
+| transfer | direct | all | residual7 | residual14 | reversal | 185 | 37 | 27 | 8 | 19 | 29 | 129 |
+| transfer | direct | all | scrambled7 | scrambled14 | answer | 377 | 229 | 210 | 135 | 75 | 94 | 73 |
+| transfer | direct | all | scrambled7 | scrambled14 | reversal | 185 | 40 | 26 | 11 | 15 | 29 | 130 |
+| transfer | direct | parcel | padded | memory7 | answer | 96 | 77 | 59 | 58 | 1 | 19 | 18 |
+| transfer | direct | parcel | padded | memory7 | reversal | 48 | 29 | 14 | 13 | 1 | 16 | 18 |
+| transfer | direct | parcel | fit | memory7 | answer | 96 | 48 | 59 | 24 | 35 | 24 | 13 |
+| transfer | direct | parcel | fit | memory7 | reversal | 48 | 0 | 14 | 0 | 14 | 0 | 34 |
+| transfer | direct | parcel | padded | residual7 | answer | 96 | 77 | 59 | 58 | 1 | 19 | 18 |
+| transfer | direct | parcel | padded | residual7 | reversal | 48 | 29 | 19 | 18 | 1 | 11 | 18 |
+| transfer | direct | parcel | fit | residual7 | answer | 96 | 48 | 59 | 26 | 33 | 22 | 15 |
+| transfer | direct | parcel | fit | residual7 | reversal | 48 | 0 | 19 | 0 | 19 | 0 | 29 |
+| transfer | direct | parcel | padded | scrambled7 | answer | 96 | 77 | 65 | 63 | 2 | 14 | 17 |
+| transfer | direct | parcel | padded | scrambled7 | reversal | 48 | 29 | 20 | 19 | 1 | 10 | 18 |
+| transfer | direct | parcel | fit | scrambled7 | answer | 96 | 48 | 65 | 36 | 29 | 12 | 19 |
+| transfer | direct | parcel | fit | scrambled7 | reversal | 48 | 0 | 20 | 0 | 20 | 0 | 28 |
+| transfer | direct | parcel | padded | memory14 | answer | 96 | 77 | 42 | 38 | 4 | 39 | 15 |
+| transfer | direct | parcel | padded | memory14 | reversal | 48 | 29 | 1 | 1 | 0 | 28 | 19 |
+| transfer | direct | parcel | fit | memory14 | answer | 96 | 48 | 42 | 29 | 13 | 19 | 35 |
+| transfer | direct | parcel | fit | memory14 | reversal | 48 | 0 | 1 | 0 | 1 | 0 | 47 |
+| transfer | direct | parcel | padded | residual14 | answer | 96 | 77 | 48 | 38 | 10 | 39 | 9 |
+| transfer | direct | parcel | padded | residual14 | reversal | 48 | 29 | 0 | 0 | 0 | 29 | 19 |
+| transfer | direct | parcel | fit | residual14 | answer | 96 | 48 | 48 | 32 | 16 | 16 | 32 |
+| transfer | direct | parcel | fit | residual14 | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | parcel | padded | scrambled14 | answer | 96 | 77 | 52 | 41 | 11 | 36 | 8 |
+| transfer | direct | parcel | padded | scrambled14 | reversal | 48 | 29 | 4 | 3 | 1 | 26 | 18 |
+| transfer | direct | parcel | fit | scrambled14 | answer | 96 | 48 | 52 | 29 | 23 | 19 | 25 |
+| transfer | direct | parcel | fit | scrambled14 | reversal | 48 | 0 | 4 | 0 | 4 | 0 | 44 |
+| transfer | direct | parcel | residual7 | memory7 | answer | 96 | 59 | 59 | 50 | 9 | 9 | 28 |
+| transfer | direct | parcel | residual7 | memory7 | reversal | 48 | 19 | 14 | 12 | 2 | 7 | 27 |
+| transfer | direct | parcel | scrambled7 | memory7 | answer | 96 | 65 | 59 | 51 | 8 | 14 | 23 |
+| transfer | direct | parcel | scrambled7 | memory7 | reversal | 48 | 20 | 14 | 12 | 2 | 8 | 26 |
+| transfer | direct | parcel | residual7 | scrambled7 | answer | 96 | 59 | 65 | 55 | 10 | 4 | 27 |
+| transfer | direct | parcel | residual7 | scrambled7 | reversal | 48 | 19 | 20 | 18 | 2 | 1 | 27 |
+| transfer | direct | parcel | residual14 | memory14 | answer | 96 | 48 | 42 | 38 | 4 | 10 | 44 |
+| transfer | direct | parcel | residual14 | memory14 | reversal | 48 | 0 | 1 | 0 | 1 | 0 | 47 |
+| transfer | direct | parcel | scrambled14 | memory14 | answer | 96 | 52 | 42 | 35 | 7 | 17 | 37 |
+| transfer | direct | parcel | scrambled14 | memory14 | reversal | 48 | 4 | 1 | 0 | 1 | 4 | 43 |
+| transfer | direct | parcel | residual14 | scrambled14 | answer | 96 | 48 | 52 | 45 | 7 | 3 | 41 |
+| transfer | direct | parcel | residual14 | scrambled14 | reversal | 48 | 0 | 4 | 0 | 4 | 0 | 44 |
+| transfer | direct | parcel | memory7 | memory14 | answer | 96 | 59 | 42 | 27 | 15 | 32 | 22 |
+| transfer | direct | parcel | memory7 | memory14 | reversal | 48 | 14 | 1 | 0 | 1 | 14 | 33 |
+| transfer | direct | parcel | residual7 | residual14 | answer | 96 | 59 | 48 | 32 | 16 | 27 | 21 |
+| transfer | direct | parcel | residual7 | residual14 | reversal | 48 | 19 | 0 | 0 | 0 | 19 | 29 |
+| transfer | direct | parcel | scrambled7 | scrambled14 | answer | 96 | 65 | 52 | 40 | 12 | 25 | 19 |
+| transfer | direct | parcel | scrambled7 | scrambled14 | reversal | 48 | 20 | 4 | 3 | 1 | 17 | 27 |
+| transfer | direct | inventory | padded | memory7 | answer | 96 | 53 | 48 | 40 | 8 | 13 | 35 |
+| transfer | direct | inventory | padded | memory7 | reversal | 48 | 5 | 0 | 0 | 0 | 5 | 43 |
+| transfer | direct | inventory | fit | memory7 | answer | 96 | 48 | 48 | 21 | 27 | 27 | 21 |
+| transfer | direct | inventory | fit | memory7 | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | inventory | padded | residual7 | answer | 96 | 53 | 50 | 46 | 4 | 7 | 39 |
+| transfer | direct | inventory | padded | residual7 | reversal | 48 | 5 | 2 | 1 | 1 | 4 | 42 |
+| transfer | direct | inventory | fit | residual7 | answer | 96 | 48 | 50 | 27 | 23 | 21 | 25 |
+| transfer | direct | inventory | fit | residual7 | reversal | 48 | 0 | 2 | 0 | 2 | 0 | 46 |
+| transfer | direct | inventory | padded | scrambled7 | answer | 96 | 53 | 49 | 45 | 4 | 8 | 39 |
+| transfer | direct | inventory | padded | scrambled7 | reversal | 48 | 5 | 1 | 0 | 1 | 5 | 42 |
+| transfer | direct | inventory | fit | scrambled7 | answer | 96 | 48 | 49 | 27 | 22 | 21 | 26 |
+| transfer | direct | inventory | fit | scrambled7 | reversal | 48 | 0 | 1 | 0 | 1 | 0 | 47 |
+| transfer | direct | inventory | padded | memory14 | answer | 96 | 53 | 45 | 17 | 28 | 36 | 15 |
+| transfer | direct | inventory | padded | memory14 | reversal | 48 | 5 | 3 | 0 | 3 | 5 | 40 |
+| transfer | direct | inventory | fit | memory14 | answer | 96 | 48 | 45 | 11 | 34 | 37 | 14 |
+| transfer | direct | inventory | fit | memory14 | reversal | 48 | 0 | 3 | 0 | 3 | 0 | 45 |
+| transfer | direct | inventory | padded | residual14 | answer | 96 | 53 | 53 | 30 | 23 | 23 | 20 |
+| transfer | direct | inventory | padded | residual14 | reversal | 48 | 5 | 6 | 0 | 6 | 5 | 37 |
+| transfer | direct | inventory | fit | residual14 | answer | 96 | 48 | 53 | 16 | 37 | 32 | 11 |
+| transfer | direct | inventory | fit | residual14 | reversal | 48 | 0 | 6 | 0 | 6 | 0 | 42 |
+| transfer | direct | inventory | padded | scrambled14 | answer | 96 | 53 | 50 | 25 | 25 | 28 | 18 |
+| transfer | direct | inventory | padded | scrambled14 | reversal | 48 | 5 | 2 | 0 | 2 | 5 | 41 |
+| transfer | direct | inventory | fit | scrambled14 | answer | 96 | 48 | 50 | 16 | 34 | 32 | 14 |
+| transfer | direct | inventory | fit | scrambled14 | reversal | 48 | 0 | 2 | 0 | 2 | 0 | 46 |
+| transfer | direct | inventory | residual7 | memory7 | answer | 96 | 50 | 48 | 35 | 13 | 15 | 33 |
+| transfer | direct | inventory | residual7 | memory7 | reversal | 48 | 2 | 0 | 0 | 0 | 2 | 46 |
+| transfer | direct | inventory | scrambled7 | memory7 | answer | 96 | 49 | 48 | 33 | 15 | 16 | 32 |
+| transfer | direct | inventory | scrambled7 | memory7 | reversal | 48 | 1 | 0 | 0 | 0 | 1 | 47 |
+| transfer | direct | inventory | residual7 | scrambled7 | answer | 96 | 50 | 49 | 48 | 1 | 2 | 45 |
+| transfer | direct | inventory | residual7 | scrambled7 | reversal | 48 | 2 | 1 | 1 | 0 | 1 | 46 |
+| transfer | direct | inventory | residual14 | memory14 | answer | 96 | 53 | 45 | 38 | 7 | 15 | 36 |
+| transfer | direct | inventory | residual14 | memory14 | reversal | 48 | 6 | 3 | 3 | 0 | 3 | 42 |
+| transfer | direct | inventory | scrambled14 | memory14 | answer | 96 | 50 | 45 | 37 | 8 | 13 | 38 |
+| transfer | direct | inventory | scrambled14 | memory14 | reversal | 48 | 2 | 3 | 1 | 2 | 1 | 44 |
+| transfer | direct | inventory | residual14 | scrambled14 | answer | 96 | 53 | 50 | 47 | 3 | 6 | 40 |
+| transfer | direct | inventory | residual14 | scrambled14 | reversal | 48 | 6 | 2 | 1 | 1 | 5 | 41 |
+| transfer | direct | inventory | memory7 | memory14 | answer | 96 | 48 | 45 | 22 | 23 | 26 | 25 |
+| transfer | direct | inventory | memory7 | memory14 | reversal | 48 | 0 | 3 | 0 | 3 | 0 | 45 |
+| transfer | direct | inventory | residual7 | residual14 | answer | 96 | 50 | 53 | 25 | 28 | 25 | 18 |
+| transfer | direct | inventory | residual7 | residual14 | reversal | 48 | 2 | 6 | 0 | 6 | 2 | 40 |
+| transfer | direct | inventory | scrambled7 | scrambled14 | answer | 96 | 49 | 50 | 20 | 30 | 29 | 17 |
+| transfer | direct | inventory | scrambled7 | scrambled14 | reversal | 48 | 1 | 2 | 0 | 2 | 1 | 45 |
+| transfer | direct | order | padded | memory7 | answer | 96 | 52 | 49 | 46 | 3 | 6 | 41 |
+| transfer | direct | order | padded | memory7 | reversal | 48 | 4 | 3 | 0 | 3 | 4 | 41 |
+| transfer | direct | order | fit | memory7 | answer | 96 | 49 | 49 | 19 | 30 | 30 | 17 |
+| transfer | direct | order | fit | memory7 | reversal | 48 | 1 | 3 | 0 | 3 | 1 | 44 |
+| transfer | direct | order | padded | residual7 | answer | 96 | 52 | 58 | 43 | 15 | 9 | 29 |
+| transfer | direct | order | padded | residual7 | reversal | 48 | 4 | 10 | 0 | 10 | 4 | 34 |
+| transfer | direct | order | fit | residual7 | answer | 96 | 49 | 58 | 33 | 25 | 16 | 22 |
+| transfer | direct | order | fit | residual7 | reversal | 48 | 1 | 10 | 0 | 10 | 1 | 37 |
+| transfer | direct | order | padded | scrambled7 | answer | 96 | 52 | 56 | 40 | 16 | 12 | 28 |
+| transfer | direct | order | padded | scrambled7 | reversal | 48 | 4 | 8 | 0 | 8 | 4 | 36 |
+| transfer | direct | order | fit | scrambled7 | answer | 96 | 49 | 56 | 34 | 22 | 15 | 25 |
+| transfer | direct | order | fit | scrambled7 | reversal | 48 | 1 | 8 | 0 | 8 | 1 | 39 |
+| transfer | direct | order | padded | memory14 | answer | 96 | 52 | 52 | 27 | 25 | 25 | 19 |
+| transfer | direct | order | padded | memory14 | reversal | 48 | 4 | 13 | 0 | 13 | 4 | 31 |
+| transfer | direct | order | fit | memory14 | answer | 96 | 49 | 52 | 16 | 36 | 33 | 11 |
+| transfer | direct | order | fit | memory14 | reversal | 48 | 1 | 13 | 1 | 12 | 0 | 35 |
+| transfer | direct | order | padded | residual14 | answer | 96 | 52 | 52 | 28 | 24 | 24 | 20 |
+| transfer | direct | order | padded | residual14 | reversal | 48 | 4 | 16 | 1 | 15 | 3 | 29 |
+| transfer | direct | order | fit | residual14 | answer | 96 | 49 | 52 | 34 | 18 | 15 | 29 |
+| transfer | direct | order | fit | residual14 | reversal | 48 | 1 | 16 | 1 | 15 | 0 | 32 |
+| transfer | direct | order | padded | scrambled14 | answer | 96 | 52 | 57 | 22 | 35 | 30 | 9 |
+| transfer | direct | order | padded | scrambled14 | reversal | 48 | 4 | 17 | 1 | 16 | 3 | 28 |
+| transfer | direct | order | fit | scrambled14 | answer | 96 | 49 | 57 | 28 | 29 | 21 | 18 |
+| transfer | direct | order | fit | scrambled14 | reversal | 48 | 1 | 17 | 1 | 16 | 0 | 31 |
+| transfer | direct | order | residual7 | memory7 | answer | 96 | 58 | 49 | 43 | 6 | 15 | 32 |
+| transfer | direct | order | residual7 | memory7 | reversal | 48 | 10 | 3 | 3 | 0 | 7 | 38 |
+| transfer | direct | order | scrambled7 | memory7 | answer | 96 | 56 | 49 | 40 | 9 | 16 | 31 |
+| transfer | direct | order | scrambled7 | memory7 | reversal | 48 | 8 | 3 | 1 | 2 | 7 | 38 |
+| transfer | direct | order | residual7 | scrambled7 | answer | 96 | 58 | 56 | 55 | 1 | 3 | 37 |
+| transfer | direct | order | residual7 | scrambled7 | reversal | 48 | 10 | 8 | 7 | 1 | 3 | 37 |
+| transfer | direct | order | residual14 | memory14 | answer | 96 | 52 | 52 | 32 | 20 | 20 | 24 |
+| transfer | direct | order | residual14 | memory14 | reversal | 48 | 16 | 13 | 10 | 3 | 6 | 29 |
+| transfer | direct | order | scrambled14 | memory14 | answer | 96 | 57 | 52 | 41 | 11 | 16 | 28 |
+| transfer | direct | order | scrambled14 | memory14 | reversal | 48 | 17 | 13 | 11 | 2 | 6 | 29 |
+| transfer | direct | order | residual14 | scrambled14 | answer | 96 | 52 | 57 | 42 | 15 | 10 | 29 |
+| transfer | direct | order | residual14 | scrambled14 | reversal | 48 | 16 | 17 | 14 | 3 | 2 | 29 |
+| transfer | direct | order | memory7 | memory14 | answer | 96 | 49 | 52 | 29 | 23 | 20 | 24 |
+| transfer | direct | order | memory7 | memory14 | reversal | 48 | 3 | 13 | 3 | 10 | 0 | 35 |
+| transfer | direct | order | residual7 | residual14 | answer | 96 | 58 | 52 | 39 | 13 | 19 | 25 |
+| transfer | direct | order | residual7 | residual14 | reversal | 48 | 10 | 16 | 7 | 9 | 3 | 29 |
+| transfer | direct | order | scrambled7 | scrambled14 | answer | 96 | 56 | 57 | 32 | 25 | 24 | 15 |
+| transfer | direct | order | scrambled7 | scrambled14 | reversal | 48 | 8 | 17 | 7 | 10 | 1 | 30 |
+| transfer | direct | route | padded | memory7 | answer | 89 | 67 | 48 | 45 | 3 | 22 | 19 |
+| transfer | direct | route | padded | memory7 | reversal | 41 | 19 | 0 | 0 | 0 | 19 | 22 |
+| transfer | direct | route | fit | memory7 | answer | 89 | 43 | 48 | 5 | 43 | 38 | 3 |
+| transfer | direct | route | fit | memory7 | reversal | 41 | 0 | 0 | 0 | 0 | 0 | 41 |
+| transfer | direct | route | padded | residual7 | answer | 89 | 67 | 52 | 43 | 9 | 24 | 13 |
+| transfer | direct | route | padded | residual7 | reversal | 41 | 19 | 6 | 3 | 3 | 16 | 19 |
+| transfer | direct | route | fit | residual7 | answer | 89 | 43 | 52 | 14 | 38 | 29 | 8 |
+| transfer | direct | route | fit | residual7 | reversal | 41 | 0 | 6 | 0 | 6 | 0 | 35 |
+| transfer | direct | route | padded | scrambled7 | answer | 89 | 67 | 59 | 50 | 9 | 17 | 13 |
+| transfer | direct | route | padded | scrambled7 | reversal | 41 | 19 | 11 | 8 | 3 | 11 | 19 |
+| transfer | direct | route | fit | scrambled7 | answer | 89 | 43 | 59 | 20 | 39 | 23 | 7 |
+| transfer | direct | route | fit | scrambled7 | reversal | 41 | 0 | 11 | 0 | 11 | 0 | 30 |
+| transfer | direct | route | padded | memory14 | answer | 89 | 67 | 18 | 18 | 0 | 49 | 22 |
+| transfer | direct | route | padded | memory14 | reversal | 41 | 19 | 0 | 0 | 0 | 19 | 22 |
+| transfer | direct | route | fit | memory14 | answer | 89 | 43 | 18 | 3 | 15 | 40 | 31 |
+| transfer | direct | route | fit | memory14 | reversal | 41 | 0 | 0 | 0 | 0 | 0 | 41 |
+| transfer | direct | route | padded | residual14 | answer | 89 | 67 | 53 | 53 | 0 | 14 | 22 |
+| transfer | direct | route | padded | residual14 | reversal | 41 | 19 | 5 | 5 | 0 | 14 | 22 |
+| transfer | direct | route | fit | residual14 | answer | 89 | 43 | 53 | 19 | 34 | 24 | 12 |
+| transfer | direct | route | fit | residual14 | reversal | 41 | 0 | 5 | 0 | 5 | 0 | 36 |
+| transfer | direct | route | padded | scrambled14 | answer | 89 | 67 | 51 | 49 | 2 | 18 | 20 |
+| transfer | direct | route | padded | scrambled14 | reversal | 41 | 19 | 3 | 3 | 0 | 16 | 22 |
+| transfer | direct | route | fit | scrambled14 | answer | 89 | 43 | 51 | 9 | 42 | 34 | 4 |
+| transfer | direct | route | fit | scrambled14 | reversal | 41 | 0 | 3 | 0 | 3 | 0 | 38 |
+| transfer | direct | route | residual7 | memory7 | answer | 89 | 52 | 48 | 40 | 8 | 12 | 29 |
+| transfer | direct | route | residual7 | memory7 | reversal | 41 | 6 | 0 | 0 | 0 | 6 | 35 |
+| transfer | direct | route | scrambled7 | memory7 | answer | 89 | 59 | 48 | 42 | 6 | 17 | 24 |
+| transfer | direct | route | scrambled7 | memory7 | reversal | 41 | 11 | 0 | 0 | 0 | 11 | 30 |
+| transfer | direct | route | residual7 | scrambled7 | answer | 89 | 52 | 59 | 52 | 7 | 0 | 30 |
+| transfer | direct | route | residual7 | scrambled7 | reversal | 41 | 6 | 11 | 6 | 5 | 0 | 30 |
+| transfer | direct | route | residual14 | memory14 | answer | 89 | 53 | 18 | 18 | 0 | 35 | 36 |
+| transfer | direct | route | residual14 | memory14 | reversal | 41 | 5 | 0 | 0 | 0 | 5 | 36 |
+| transfer | direct | route | scrambled14 | memory14 | answer | 89 | 51 | 18 | 18 | 0 | 33 | 38 |
+| transfer | direct | route | scrambled14 | memory14 | reversal | 41 | 3 | 0 | 0 | 0 | 3 | 38 |
+| transfer | direct | route | residual14 | scrambled14 | answer | 89 | 53 | 51 | 43 | 8 | 10 | 28 |
+| transfer | direct | route | residual14 | scrambled14 | reversal | 41 | 5 | 3 | 0 | 3 | 5 | 33 |
+| transfer | direct | route | memory7 | memory14 | answer | 89 | 48 | 18 | 18 | 0 | 30 | 41 |
+| transfer | direct | route | memory7 | memory14 | reversal | 41 | 0 | 0 | 0 | 0 | 0 | 41 |
+| transfer | direct | route | residual7 | residual14 | answer | 89 | 52 | 53 | 36 | 17 | 16 | 20 |
+| transfer | direct | route | residual7 | residual14 | reversal | 41 | 6 | 5 | 1 | 4 | 5 | 31 |
+| transfer | direct | route | scrambled7 | scrambled14 | answer | 89 | 59 | 51 | 43 | 8 | 16 | 22 |
+| transfer | direct | route | scrambled7 | scrambled14 | reversal | 41 | 11 | 3 | 1 | 2 | 10 | 28 |
+| initial | direct | all | padded | memory7 | answer | 384 | 213 | 205 | 174 | 31 | 39 | 140 |
+| initial | direct | all | padded | memory7 | reversal | 192 | 42 | 41 | 24 | 17 | 18 | 133 |
+| initial | direct | all | fit | memory7 | answer | 384 | 195 | 205 | 131 | 74 | 64 | 115 |
+| initial | direct | all | fit | memory7 | reversal | 192 | 11 | 41 | 3 | 38 | 8 | 143 |
+| initial | direct | all | padded | residual7 | answer | 384 | 213 | 203 | 154 | 49 | 59 | 122 |
+| initial | direct | all | padded | residual7 | reversal | 192 | 42 | 37 | 21 | 16 | 21 | 134 |
+| initial | direct | all | fit | residual7 | answer | 384 | 195 | 203 | 127 | 76 | 68 | 113 |
+| initial | direct | all | fit | residual7 | reversal | 192 | 11 | 37 | 2 | 35 | 9 | 146 |
+| initial | direct | all | padded | scrambled7 | answer | 384 | 213 | 206 | 158 | 48 | 55 | 123 |
+| initial | direct | all | padded | scrambled7 | reversal | 192 | 42 | 34 | 21 | 13 | 21 | 137 |
+| initial | direct | all | fit | scrambled7 | answer | 384 | 195 | 206 | 140 | 66 | 55 | 123 |
+| initial | direct | all | fit | scrambled7 | reversal | 192 | 11 | 34 | 2 | 32 | 9 | 149 |
+| initial | direct | all | padded | memory14 | answer | 384 | 213 | 166 | 108 | 58 | 105 | 113 |
+| initial | direct | all | padded | memory14 | reversal | 192 | 42 | 11 | 5 | 6 | 37 | 144 |
+| initial | direct | all | fit | memory14 | answer | 384 | 195 | 166 | 112 | 54 | 83 | 135 |
+| initial | direct | all | fit | memory14 | reversal | 192 | 11 | 11 | 1 | 10 | 10 | 171 |
+| initial | direct | all | padded | residual14 | answer | 384 | 213 | 190 | 116 | 74 | 97 | 97 |
+| initial | direct | all | padded | residual14 | reversal | 192 | 42 | 16 | 4 | 12 | 38 | 138 |
+| initial | direct | all | fit | residual14 | answer | 384 | 195 | 190 | 132 | 58 | 63 | 131 |
+| initial | direct | all | fit | residual14 | reversal | 192 | 11 | 16 | 2 | 14 | 9 | 167 |
+| initial | direct | all | padded | scrambled14 | answer | 384 | 213 | 203 | 126 | 77 | 87 | 94 |
+| initial | direct | all | padded | scrambled14 | reversal | 192 | 42 | 25 | 6 | 19 | 36 | 131 |
+| initial | direct | all | fit | scrambled14 | answer | 384 | 195 | 203 | 123 | 80 | 72 | 109 |
+| initial | direct | all | fit | scrambled14 | reversal | 192 | 11 | 25 | 4 | 21 | 7 | 160 |
+| initial | direct | all | residual7 | memory7 | answer | 384 | 203 | 205 | 160 | 45 | 43 | 136 |
+| initial | direct | all | residual7 | memory7 | reversal | 192 | 37 | 41 | 20 | 21 | 17 | 134 |
+| initial | direct | all | scrambled7 | memory7 | answer | 384 | 206 | 205 | 169 | 36 | 37 | 142 |
+| initial | direct | all | scrambled7 | memory7 | reversal | 192 | 34 | 41 | 20 | 21 | 14 | 137 |
+| initial | direct | all | residual7 | scrambled7 | answer | 384 | 203 | 206 | 189 | 17 | 14 | 164 |
+| initial | direct | all | residual7 | scrambled7 | reversal | 192 | 37 | 34 | 30 | 4 | 7 | 151 |
+| initial | direct | all | residual14 | memory14 | answer | 384 | 190 | 166 | 130 | 36 | 60 | 158 |
+| initial | direct | all | residual14 | memory14 | reversal | 192 | 16 | 11 | 6 | 5 | 10 | 171 |
+| initial | direct | all | scrambled14 | memory14 | answer | 384 | 203 | 166 | 133 | 33 | 70 | 148 |
+| initial | direct | all | scrambled14 | memory14 | reversal | 192 | 25 | 11 | 8 | 3 | 17 | 164 |
+| initial | direct | all | residual14 | scrambled14 | answer | 384 | 190 | 203 | 174 | 29 | 16 | 165 |
+| initial | direct | all | residual14 | scrambled14 | reversal | 192 | 16 | 25 | 15 | 10 | 1 | 166 |
+| initial | direct | all | memory7 | memory14 | answer | 384 | 205 | 166 | 109 | 57 | 96 | 122 |
+| initial | direct | all | memory7 | memory14 | reversal | 192 | 41 | 11 | 2 | 9 | 39 | 142 |
+| initial | direct | all | residual7 | residual14 | answer | 384 | 203 | 190 | 145 | 45 | 58 | 136 |
+| initial | direct | all | residual7 | residual14 | reversal | 192 | 37 | 16 | 4 | 12 | 33 | 143 |
+| initial | direct | all | scrambled7 | scrambled14 | answer | 384 | 206 | 203 | 155 | 48 | 51 | 130 |
+| initial | direct | all | scrambled7 | scrambled14 | reversal | 192 | 34 | 25 | 8 | 17 | 26 | 141 |
+| repeat | direct | all | padded | memory7 | answer | 384 | 257 | 234 | 214 | 20 | 43 | 107 |
+| repeat | direct | all | padded | memory7 | reversal | 192 | 65 | 54 | 37 | 17 | 28 | 110 |
+| repeat | direct | all | fit | memory7 | answer | 384 | 191 | 234 | 140 | 94 | 51 | 99 |
+| repeat | direct | all | fit | memory7 | reversal | 192 | 1 | 54 | 0 | 54 | 1 | 137 |
+| repeat | direct | all | padded | residual7 | answer | 384 | 257 | 219 | 201 | 18 | 56 | 109 |
+| repeat | direct | all | padded | residual7 | reversal | 192 | 65 | 45 | 35 | 10 | 30 | 117 |
+| repeat | direct | all | fit | residual7 | answer | 384 | 191 | 219 | 135 | 84 | 56 | 109 |
+| repeat | direct | all | fit | residual7 | reversal | 192 | 1 | 45 | 0 | 45 | 1 | 146 |
+| repeat | direct | all | padded | scrambled7 | answer | 384 | 257 | 223 | 206 | 17 | 51 | 110 |
+| repeat | direct | all | padded | scrambled7 | reversal | 192 | 65 | 39 | 31 | 8 | 34 | 119 |
+| repeat | direct | all | fit | scrambled7 | answer | 384 | 191 | 223 | 155 | 68 | 36 | 125 |
+| repeat | direct | all | fit | scrambled7 | reversal | 192 | 1 | 39 | 0 | 39 | 1 | 152 |
+| repeat | direct | all | padded | memory14 | answer | 384 | 257 | 168 | 152 | 16 | 105 | 111 |
+| repeat | direct | all | padded | memory14 | reversal | 192 | 65 | 7 | 1 | 6 | 64 | 121 |
+| repeat | direct | all | fit | memory14 | answer | 384 | 191 | 168 | 121 | 47 | 70 | 146 |
+| repeat | direct | all | fit | memory14 | reversal | 192 | 1 | 7 | 0 | 7 | 1 | 184 |
+| repeat | direct | all | padded | residual14 | answer | 384 | 257 | 179 | 153 | 26 | 104 | 101 |
+| repeat | direct | all | padded | residual14 | reversal | 192 | 65 | 2 | 2 | 0 | 63 | 127 |
+| repeat | direct | all | fit | residual14 | answer | 384 | 191 | 179 | 137 | 42 | 54 | 151 |
+| repeat | direct | all | fit | residual14 | reversal | 192 | 1 | 2 | 0 | 2 | 1 | 189 |
+| repeat | direct | all | padded | scrambled14 | answer | 384 | 257 | 208 | 157 | 51 | 100 | 76 |
+| repeat | direct | all | padded | scrambled14 | reversal | 192 | 65 | 18 | 8 | 10 | 57 | 117 |
+| repeat | direct | all | fit | scrambled14 | answer | 384 | 191 | 208 | 126 | 82 | 65 | 111 |
+| repeat | direct | all | fit | scrambled14 | reversal | 192 | 1 | 18 | 0 | 18 | 1 | 173 |
+| repeat | direct | all | residual7 | memory7 | answer | 384 | 219 | 234 | 198 | 36 | 21 | 129 |
+| repeat | direct | all | residual7 | memory7 | reversal | 192 | 45 | 54 | 34 | 20 | 11 | 127 |
+| repeat | direct | all | scrambled7 | memory7 | answer | 384 | 223 | 234 | 201 | 33 | 22 | 128 |
+| repeat | direct | all | scrambled7 | memory7 | reversal | 192 | 39 | 54 | 34 | 20 | 5 | 133 |
+| repeat | direct | all | residual7 | scrambled7 | answer | 384 | 219 | 223 | 200 | 23 | 19 | 142 |
+| repeat | direct | all | residual7 | scrambled7 | reversal | 192 | 45 | 39 | 35 | 4 | 10 | 143 |
+| repeat | direct | all | residual14 | memory14 | answer | 384 | 179 | 168 | 132 | 36 | 47 | 169 |
+| repeat | direct | all | residual14 | memory14 | reversal | 192 | 2 | 7 | 0 | 7 | 2 | 183 |
+| repeat | direct | all | scrambled14 | memory14 | answer | 384 | 208 | 168 | 125 | 43 | 83 | 133 |
+| repeat | direct | all | scrambled14 | memory14 | reversal | 192 | 18 | 7 | 1 | 6 | 17 | 168 |
+| repeat | direct | all | residual14 | scrambled14 | answer | 384 | 179 | 208 | 166 | 42 | 13 | 163 |
+| repeat | direct | all | residual14 | scrambled14 | reversal | 192 | 2 | 18 | 1 | 17 | 1 | 173 |
+| repeat | direct | all | memory7 | memory14 | answer | 384 | 234 | 168 | 145 | 23 | 89 | 127 |
+| repeat | direct | all | memory7 | memory14 | reversal | 192 | 54 | 7 | 2 | 5 | 52 | 133 |
+| repeat | direct | all | residual7 | residual14 | answer | 384 | 219 | 179 | 155 | 24 | 64 | 141 |
+| repeat | direct | all | residual7 | residual14 | reversal | 192 | 45 | 2 | 1 | 1 | 44 | 146 |
+| repeat | direct | all | scrambled7 | scrambled14 | answer | 384 | 223 | 208 | 156 | 52 | 67 | 109 |
+| repeat | direct | all | scrambled7 | scrambled14 | reversal | 192 | 39 | 18 | 5 | 13 | 34 | 140 |
+
+Each group has twelve related variants. Up, Down and Tied compare the number of teacher successes kept in each group. Net counts the overall change. Low and High give the range of net changes when omitting one entire group at a time. These bounds describe sensitivity to one group and carry no confidence level.
+
+| Panel | Mode | From | To | Unit | Groups | Up | Down | Tied | Net | Low | High |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| transfer | direct | padded | memory7 | answer | 32 | 0 | 23 | 9 | -45 | -45 | -41 |
+| transfer | direct | padded | memory7 | reversal | 32 | 0 | 19 | 13 | -40 | -40 | -36 |
+| transfer | direct | fit | memory7 | answer | 32 | 12 | 1 | 19 | 16 | 13 | 17 |
+| transfer | direct | fit | memory7 | reversal | 32 | 9 | 1 | 22 | 16 | 13 | 17 |
+| transfer | direct | padded | residual7 | answer | 32 | 6 | 17 | 9 | -30 | -32 | -26 |
+| transfer | direct | padded | residual7 | reversal | 32 | 6 | 15 | 11 | -20 | -22 | -17 |
+| transfer | direct | fit | residual7 | answer | 32 | 22 | 1 | 9 | 31 | 28 | 32 |
+| transfer | direct | fit | residual7 | reversal | 32 | 22 | 1 | 9 | 36 | 33 | 37 |
+| transfer | direct | padded | scrambled7 | answer | 32 | 6 | 18 | 8 | -20 | -22 | -17 |
+| transfer | direct | padded | scrambled7 | reversal | 32 | 6 | 17 | 9 | -17 | -19 | -14 |
+| transfer | direct | fit | scrambled7 | answer | 32 | 21 | 0 | 11 | 41 | 38 | 41 |
+| transfer | direct | fit | scrambled7 | reversal | 32 | 20 | 0 | 12 | 39 | 36 | 39 |
+| transfer | direct | padded | memory14 | answer | 32 | 4 | 23 | 5 | -92 | -93 | -85 |
+| transfer | direct | padded | memory14 | reversal | 32 | 8 | 19 | 5 | -40 | -42 | -35 |
+| transfer | direct | fit | memory14 | answer | 32 | 6 | 17 | 9 | -31 | -33 | -27 |
+| transfer | direct | fit | memory14 | reversal | 32 | 11 | 0 | 21 | 16 | 13 | 16 |
+| transfer | direct | padded | residual14 | answer | 32 | 3 | 19 | 10 | -43 | -45 | -38 |
+| transfer | direct | padded | residual14 | reversal | 32 | 9 | 17 | 6 | -30 | -33 | -25 |
+| transfer | direct | fit | residual14 | answer | 32 | 16 | 2 | 14 | 18 | 15 | 19 |
+| transfer | direct | fit | residual14 | reversal | 32 | 18 | 0 | 14 | 26 | 23 | 26 |
+| transfer | direct | padded | scrambled14 | answer | 32 | 4 | 20 | 8 | -39 | -42 | -35 |
+| transfer | direct | padded | scrambled14 | reversal | 32 | 6 | 18 | 8 | -31 | -34 | -27 |
+| transfer | direct | fit | scrambled14 | answer | 32 | 16 | 1 | 15 | 22 | 19 | 23 |
+| transfer | direct | fit | scrambled14 | reversal | 32 | 15 | 0 | 17 | 25 | 22 | 25 |
+| transfer | direct | residual7 | memory7 | answer | 32 | 4 | 17 | 11 | -15 | -17 | -13 |
+| transfer | direct | residual7 | memory7 | reversal | 32 | 1 | 15 | 16 | -20 | -21 | -18 |
+| transfer | direct | scrambled7 | memory7 | answer | 32 | 1 | 18 | 13 | -25 | -27 | -23 |
+| transfer | direct | scrambled7 | memory7 | reversal | 32 | 3 | 17 | 12 | -23 | -25 | -21 |
+| transfer | direct | residual7 | scrambled7 | answer | 32 | 12 | 5 | 15 | 10 | 8 | 11 |
+| transfer | direct | residual7 | scrambled7 | reversal | 32 | 7 | 5 | 20 | 3 | 1 | 4 |
+| transfer | direct | residual14 | memory14 | answer | 32 | 5 | 21 | 6 | -49 | -50 | -44 |
+| transfer | direct | residual14 | memory14 | reversal | 32 | 3 | 12 | 17 | -10 | -11 | -8 |
+| transfer | direct | scrambled14 | memory14 | answer | 32 | 4 | 20 | 8 | -53 | -54 | -48 |
+| transfer | direct | scrambled14 | memory14 | reversal | 32 | 4 | 12 | 16 | -9 | -11 | -7 |
+| transfer | direct | residual14 | scrambled14 | answer | 32 | 11 | 8 | 13 | 4 | 2 | 6 |
+| transfer | direct | residual14 | scrambled14 | reversal | 32 | 7 | 9 | 16 | -1 | -3 | 1 |
+| transfer | direct | memory7 | memory14 | answer | 32 | 6 | 18 | 8 | -47 | -49 | -43 |
+| transfer | direct | memory7 | memory14 | reversal | 32 | 10 | 7 | 15 | 0 | -2 | 3 |
+| transfer | direct | residual7 | residual14 | answer | 32 | 6 | 15 | 11 | -13 | -16 | -10 |
+| transfer | direct | residual7 | residual14 | reversal | 32 | 11 | 12 | 9 | -10 | -13 | -7 |
+| transfer | direct | scrambled7 | scrambled14 | answer | 32 | 8 | 15 | 9 | -19 | -20 | -16 |
+| transfer | direct | scrambled7 | scrambled14 | reversal | 32 | 12 | 15 | 5 | -14 | -16 | -11 |
+| initial | direct | padded | memory7 | answer | 32 | 9 | 13 | 10 | -8 | -10 | -5 |
+| initial | direct | padded | memory7 | reversal | 32 | 9 | 11 | 12 | -1 | -3 | 2 |
+| initial | direct | fit | memory7 | answer | 32 | 12 | 8 | 12 | 10 | 4 | 16 |
+| initial | direct | fit | memory7 | reversal | 32 | 16 | 5 | 11 | 30 | 26 | 32 |
+| initial | direct | padded | residual7 | answer | 32 | 8 | 14 | 10 | -10 | -12 | -7 |
+| initial | direct | padded | residual7 | reversal | 32 | 7 | 10 | 15 | -5 | -7 | -3 |
+| initial | direct | fit | residual7 | answer | 32 | 14 | 8 | 10 | 8 | 4 | 13 |
+| initial | direct | fit | residual7 | reversal | 32 | 19 | 5 | 8 | 26 | 23 | 28 |
+| initial | direct | padded | scrambled7 | answer | 32 | 7 | 14 | 11 | -7 | -9 | -5 |
+| initial | direct | padded | scrambled7 | reversal | 32 | 6 | 13 | 13 | -8 | -10 | -6 |
+| initial | direct | fit | scrambled7 | answer | 32 | 13 | 9 | 10 | 11 | 7 | 17 |
+| initial | direct | fit | scrambled7 | reversal | 32 | 15 | 5 | 12 | 23 | 20 | 25 |
+| initial | direct | padded | memory14 | answer | 32 | 6 | 21 | 5 | -47 | -49 | -42 |
+| initial | direct | padded | memory14 | reversal | 32 | 4 | 15 | 13 | -31 | -33 | -27 |
+| initial | direct | fit | memory14 | answer | 32 | 6 | 18 | 8 | -29 | -32 | -26 |
+| initial | direct | fit | memory14 | reversal | 32 | 7 | 5 | 20 | 0 | -1 | 2 |
+| initial | direct | padded | residual14 | answer | 32 | 9 | 15 | 8 | -23 | -25 | -19 |
+| initial | direct | padded | residual14 | reversal | 32 | 5 | 16 | 11 | -26 | -28 | -22 |
+| initial | direct | fit | residual14 | answer | 32 | 6 | 9 | 17 | -5 | -9 | -1 |
+| initial | direct | fit | residual14 | reversal | 32 | 8 | 7 | 17 | 5 | 3 | 7 |
+| initial | direct | padded | scrambled14 | answer | 32 | 11 | 11 | 10 | -10 | -12 | -6 |
+| initial | direct | padded | scrambled14 | reversal | 32 | 8 | 13 | 11 | -17 | -19 | -13 |
+| initial | direct | fit | scrambled14 | answer | 32 | 10 | 4 | 18 | 8 | 3 | 12 |
+| initial | direct | fit | scrambled14 | reversal | 32 | 11 | 3 | 18 | 14 | 11 | 16 |
+| initial | direct | residual7 | memory7 | answer | 32 | 12 | 9 | 11 | 2 | -1 | 5 |
+| initial | direct | residual7 | memory7 | reversal | 32 | 9 | 7 | 16 | 4 | 2 | 6 |
+| initial | direct | scrambled7 | memory7 | answer | 32 | 11 | 9 | 12 | -1 | -3 | 2 |
+| initial | direct | scrambled7 | memory7 | reversal | 32 | 8 | 4 | 20 | 7 | 5 | 9 |
+| initial | direct | residual7 | scrambled7 | answer | 32 | 10 | 7 | 15 | 3 | 1 | 5 |
+| initial | direct | residual7 | scrambled7 | reversal | 32 | 2 | 5 | 25 | -3 | -4 | -2 |
+| initial | direct | residual14 | memory14 | answer | 32 | 8 | 17 | 7 | -24 | -26 | -20 |
+| initial | direct | residual14 | memory14 | reversal | 32 | 5 | 7 | 20 | -5 | -6 | -3 |
+| initial | direct | scrambled14 | memory14 | answer | 32 | 4 | 19 | 9 | -37 | -39 | -33 |
+| initial | direct | scrambled14 | memory14 | reversal | 32 | 3 | 13 | 16 | -14 | -15 | -12 |
+| initial | direct | residual14 | scrambled14 | answer | 32 | 11 | 0 | 21 | 13 | 11 | 13 |
+| initial | direct | residual14 | scrambled14 | reversal | 32 | 9 | 1 | 22 | 9 | 7 | 10 |
+| initial | direct | memory7 | memory14 | answer | 32 | 5 | 19 | 8 | -39 | -44 | -34 |
+| initial | direct | memory7 | memory14 | reversal | 32 | 3 | 15 | 14 | -30 | -31 | -27 |
+| initial | direct | residual7 | residual14 | answer | 32 | 5 | 13 | 14 | -13 | -16 | -10 |
+| initial | direct | residual7 | residual14 | reversal | 32 | 5 | 14 | 13 | -21 | -22 | -18 |
+| initial | direct | scrambled7 | scrambled14 | answer | 32 | 10 | 10 | 12 | -3 | -5 | 0 |
+| initial | direct | scrambled7 | scrambled14 | reversal | 32 | 9 | 11 | 12 | -9 | -11 | -6 |
+| repeat | direct | padded | memory7 | answer | 32 | 5 | 20 | 7 | -23 | -26 | -20 |
+| repeat | direct | padded | memory7 | reversal | 32 | 6 | 15 | 11 | -11 | -14 | -9 |
+| repeat | direct | fit | memory7 | answer | 32 | 20 | 6 | 6 | 43 | 39 | 44 |
+| repeat | direct | fit | memory7 | reversal | 32 | 21 | 0 | 11 | 53 | 49 | 53 |
+| repeat | direct | padded | residual7 | answer | 32 | 4 | 18 | 10 | -38 | -40 | -34 |
+| repeat | direct | padded | residual7 | reversal | 32 | 6 | 16 | 10 | -20 | -22 | -17 |
+| repeat | direct | fit | residual7 | answer | 32 | 16 | 9 | 7 | 28 | 23 | 30 |
+| repeat | direct | fit | residual7 | reversal | 32 | 20 | 1 | 11 | 44 | 39 | 45 |
+| repeat | direct | padded | scrambled7 | answer | 32 | 1 | 21 | 10 | -34 | -35 | -30 |
+| repeat | direct | padded | scrambled7 | reversal | 32 | 3 | 18 | 11 | -26 | -27 | -22 |
+| repeat | direct | fit | scrambled7 | answer | 32 | 16 | 3 | 13 | 32 | 28 | 34 |
+| repeat | direct | fit | scrambled7 | reversal | 32 | 18 | 1 | 13 | 38 | 34 | 39 |
+| repeat | direct | padded | memory14 | answer | 32 | 0 | 30 | 2 | -89 | -89 | -83 |
+| repeat | direct | padded | memory14 | reversal | 32 | 2 | 25 | 5 | -58 | -59 | -53 |
+| repeat | direct | fit | memory14 | answer | 32 | 3 | 18 | 11 | -23 | -25 | -20 |
+| repeat | direct | fit | memory14 | reversal | 32 | 7 | 1 | 24 | 6 | 5 | 7 |
+| repeat | direct | padded | residual14 | answer | 32 | 0 | 27 | 5 | -78 | -78 | -73 |
+| repeat | direct | padded | residual14 | reversal | 32 | 0 | 26 | 6 | -63 | -63 | -58 |
+| repeat | direct | fit | residual14 | answer | 32 | 1 | 11 | 20 | -12 | -13 | -10 |
+| repeat | direct | fit | residual14 | reversal | 32 | 1 | 0 | 31 | 1 | 0 | 1 |
+| repeat | direct | padded | scrambled14 | answer | 32 | 0 | 24 | 8 | -49 | -49 | -45 |
+| repeat | direct | padded | scrambled14 | reversal | 32 | 1 | 23 | 8 | -47 | -48 | -43 |
+| repeat | direct | fit | scrambled14 | answer | 32 | 14 | 0 | 18 | 17 | 15 | 17 |
+| repeat | direct | fit | scrambled14 | reversal | 32 | 15 | 0 | 17 | 17 | 15 | 17 |
+| repeat | direct | residual7 | memory7 | answer | 32 | 16 | 8 | 8 | 15 | 11 | 17 |
+| repeat | direct | residual7 | memory7 | reversal | 32 | 11 | 5 | 16 | 9 | 6 | 11 |
+| repeat | direct | scrambled7 | memory7 | answer | 32 | 14 | 9 | 9 | 11 | 8 | 12 |
+| repeat | direct | scrambled7 | memory7 | reversal | 32 | 12 | 3 | 17 | 15 | 12 | 16 |
+| repeat | direct | residual7 | scrambled7 | answer | 32 | 11 | 7 | 14 | 4 | 2 | 6 |
+| repeat | direct | residual7 | scrambled7 | reversal | 32 | 2 | 6 | 24 | -6 | -7 | -4 |
+| repeat | direct | residual14 | memory14 | answer | 32 | 4 | 14 | 14 | -11 | -13 | -9 |
+| repeat | direct | residual14 | memory14 | reversal | 32 | 7 | 2 | 23 | 5 | 4 | 6 |
+| repeat | direct | scrambled14 | memory14 | answer | 32 | 1 | 25 | 6 | -40 | -41 | -36 |
+| repeat | direct | scrambled14 | memory14 | reversal | 32 | 4 | 13 | 15 | -11 | -12 | -9 |
+| repeat | direct | residual14 | scrambled14 | answer | 32 | 23 | 1 | 8 | 29 | 27 | 30 |
+| repeat | direct | residual14 | scrambled14 | reversal | 32 | 15 | 1 | 16 | 16 | 14 | 17 |
+| repeat | direct | memory7 | memory14 | answer | 32 | 3 | 28 | 1 | -66 | -67 | -61 |
+| repeat | direct | memory7 | memory14 | reversal | 32 | 1 | 20 | 11 | -47 | -48 | -43 |
+| repeat | direct | residual7 | residual14 | answer | 32 | 3 | 17 | 12 | -40 | -42 | -35 |
+| repeat | direct | residual7 | residual14 | reversal | 32 | 1 | 19 | 12 | -43 | -44 | -38 |
+| repeat | direct | scrambled7 | scrambled14 | answer | 32 | 7 | 14 | 11 | -15 | -17 | -12 |
+| repeat | direct | scrambled7 | scrambled14 | reversal | 32 | 4 | 14 | 14 | -21 | -22 | -18 |
+
+What happened to answers lost on questions solved by the teacher? Wrong counts valid but incorrect choices. Invalid counts completed replies outside the allowed options. Timeout means the reply failed to finish within budget.
+
+| Panel | Mode | From | To | Teacher | Before | After | Gained | Lost | Wrong | Invalid | Timeout |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| transfer | direct | padded | memory7 | 377 | 249 | 204 | 15 | 60 | 60 | 0 | 0 |
+| transfer | direct | fit | memory7 | 377 | 188 | 204 | 135 | 119 | 119 | 0 | 0 |
+| transfer | direct | padded | residual7 | 377 | 249 | 219 | 29 | 59 | 59 | 0 | 0 |
+| transfer | direct | fit | residual7 | 377 | 188 | 219 | 119 | 88 | 88 | 0 | 0 |
+| transfer | direct | padded | scrambled7 | 377 | 249 | 229 | 31 | 51 | 51 | 0 | 0 |
+| transfer | direct | fit | scrambled7 | 377 | 188 | 229 | 112 | 71 | 71 | 0 | 0 |
+| transfer | direct | padded | memory14 | 377 | 249 | 157 | 57 | 149 | 97 | 52 | 0 |
+| transfer | direct | fit | memory14 | 377 | 188 | 157 | 98 | 129 | 94 | 35 | 0 |
+| transfer | direct | padded | residual14 | 377 | 249 | 206 | 57 | 100 | 100 | 0 | 0 |
+| transfer | direct | fit | residual14 | 377 | 188 | 206 | 105 | 87 | 87 | 0 | 0 |
+| transfer | direct | padded | scrambled14 | 377 | 249 | 210 | 73 | 112 | 112 | 0 | 0 |
+| transfer | direct | fit | scrambled14 | 377 | 188 | 210 | 128 | 106 | 106 | 0 | 0 |
+| transfer | direct | residual7 | memory7 | 377 | 219 | 204 | 36 | 51 | 51 | 0 | 0 |
+| transfer | direct | scrambled7 | memory7 | 377 | 229 | 204 | 38 | 63 | 63 | 0 | 0 |
+| transfer | direct | residual7 | scrambled7 | 377 | 219 | 229 | 19 | 9 | 9 | 0 | 0 |
+| transfer | direct | residual14 | memory14 | 377 | 206 | 157 | 31 | 80 | 38 | 42 | 0 |
+| transfer | direct | scrambled14 | memory14 | 377 | 210 | 157 | 26 | 79 | 37 | 42 | 0 |
+| transfer | direct | residual14 | scrambled14 | 377 | 206 | 210 | 33 | 29 | 29 | 0 | 0 |
+| transfer | direct | memory7 | memory14 | 377 | 204 | 157 | 61 | 108 | 71 | 37 | 0 |
+| transfer | direct | residual7 | residual14 | 377 | 219 | 206 | 74 | 87 | 87 | 0 | 0 |
+| transfer | direct | scrambled7 | scrambled14 | 377 | 229 | 210 | 75 | 94 | 94 | 0 | 0 |
+| initial | direct | padded | memory7 | 384 | 213 | 205 | 31 | 39 | 39 | 0 | 0 |
+| initial | direct | fit | memory7 | 384 | 195 | 205 | 74 | 64 | 64 | 0 | 0 |
+| initial | direct | padded | residual7 | 384 | 213 | 203 | 49 | 59 | 59 | 0 | 0 |
+| initial | direct | fit | residual7 | 384 | 195 | 203 | 76 | 68 | 68 | 0 | 0 |
+| initial | direct | padded | scrambled7 | 384 | 213 | 206 | 48 | 55 | 55 | 0 | 0 |
+| initial | direct | fit | scrambled7 | 384 | 195 | 206 | 66 | 55 | 55 | 0 | 0 |
+| initial | direct | padded | memory14 | 384 | 213 | 166 | 58 | 105 | 87 | 18 | 0 |
+| initial | direct | fit | memory14 | 384 | 195 | 166 | 54 | 83 | 63 | 20 | 0 |
+| initial | direct | padded | residual14 | 384 | 213 | 190 | 74 | 97 | 97 | 0 | 0 |
+| initial | direct | fit | residual14 | 384 | 195 | 190 | 58 | 63 | 63 | 0 | 0 |
+| initial | direct | padded | scrambled14 | 384 | 213 | 203 | 77 | 87 | 87 | 0 | 0 |
+| initial | direct | fit | scrambled14 | 384 | 195 | 203 | 80 | 72 | 72 | 0 | 0 |
+| initial | direct | residual7 | memory7 | 384 | 203 | 205 | 45 | 43 | 43 | 0 | 0 |
+| initial | direct | scrambled7 | memory7 | 384 | 206 | 205 | 36 | 37 | 37 | 0 | 0 |
+| initial | direct | residual7 | scrambled7 | 384 | 203 | 206 | 17 | 14 | 14 | 0 | 0 |
+| initial | direct | residual14 | memory14 | 384 | 190 | 166 | 36 | 60 | 41 | 19 | 0 |
+| initial | direct | scrambled14 | memory14 | 384 | 203 | 166 | 33 | 70 | 50 | 20 | 0 |
+| initial | direct | residual14 | scrambled14 | 384 | 190 | 203 | 29 | 16 | 16 | 0 | 0 |
+| initial | direct | memory7 | memory14 | 384 | 205 | 166 | 57 | 96 | 80 | 16 | 0 |
+| initial | direct | residual7 | residual14 | 384 | 203 | 190 | 45 | 58 | 58 | 0 | 0 |
+| initial | direct | scrambled7 | scrambled14 | 384 | 206 | 203 | 48 | 51 | 51 | 0 | 0 |
+| repeat | direct | padded | memory7 | 384 | 257 | 234 | 20 | 43 | 43 | 0 | 0 |
+| repeat | direct | fit | memory7 | 384 | 191 | 234 | 94 | 51 | 51 | 0 | 0 |
+| repeat | direct | padded | residual7 | 384 | 257 | 219 | 18 | 56 | 56 | 0 | 0 |
+| repeat | direct | fit | residual7 | 384 | 191 | 219 | 84 | 56 | 56 | 0 | 0 |
+| repeat | direct | padded | scrambled7 | 384 | 257 | 223 | 17 | 51 | 51 | 0 | 0 |
+| repeat | direct | fit | scrambled7 | 384 | 191 | 223 | 68 | 36 | 36 | 0 | 0 |
+| repeat | direct | padded | memory14 | 384 | 257 | 168 | 16 | 105 | 87 | 18 | 0 |
+| repeat | direct | fit | memory14 | 384 | 191 | 168 | 47 | 70 | 51 | 19 | 0 |
+| repeat | direct | padded | residual14 | 384 | 257 | 179 | 26 | 104 | 102 | 2 | 0 |
+| repeat | direct | fit | residual14 | 384 | 191 | 179 | 42 | 54 | 52 | 2 | 0 |
+| repeat | direct | padded | scrambled14 | 384 | 257 | 208 | 51 | 100 | 100 | 0 | 0 |
+| repeat | direct | fit | scrambled14 | 384 | 191 | 208 | 82 | 65 | 65 | 0 | 0 |
+| repeat | direct | residual7 | memory7 | 384 | 219 | 234 | 36 | 21 | 21 | 0 | 0 |
+| repeat | direct | scrambled7 | memory7 | 384 | 223 | 234 | 33 | 22 | 22 | 0 | 0 |
+| repeat | direct | residual7 | scrambled7 | 384 | 219 | 223 | 23 | 19 | 19 | 0 | 0 |
+| repeat | direct | residual14 | memory14 | 384 | 179 | 168 | 36 | 47 | 29 | 18 | 0 |
+| repeat | direct | scrambled14 | memory14 | 384 | 208 | 168 | 43 | 83 | 63 | 20 | 0 |
+| repeat | direct | residual14 | scrambled14 | 384 | 179 | 208 | 42 | 13 | 13 | 0 | 0 |
+| repeat | direct | memory7 | memory14 | 384 | 234 | 168 | 23 | 89 | 73 | 16 | 0 |
+| repeat | direct | residual7 | residual14 | 384 | 219 | 179 | 24 | 64 | 62 | 2 | 0 |
+| repeat | direct | scrambled7 | scrambled14 | 384 | 223 | 208 | 52 | 67 | 67 | 0 | 0 |
+
+Measured inference buffers and decoding times excluding loading.
+
+| Panel | Mode | File | Tokens | Unfinished | MiB | Seconds |
+|---|---|---|---:|---:|---:|---:|
+| transfer | direct | padded | 768 | 0 | 3265.31 | 5.99 |
+| transfer | direct | fit | 768 | 0 | 2979.56 | 5.22 |
+| transfer | direct | memory7 | 768 | 0 | 3122.43 | 5.59 |
+| transfer | direct | residual7 | 768 | 0 | 3122.43 | 5.60 |
+| transfer | direct | scrambled7 | 768 | 0 | 3122.43 | 5.57 |
+| transfer | direct | memory14 | 770 | 0 | 2979.56 | 5.15 |
+| transfer | direct | residual14 | 768 | 0 | 2979.56 | 5.17 |
+| transfer | direct | scrambled14 | 768 | 0 | 2979.56 | 5.11 |
+| initial | direct | padded | 768 | 0 | 3265.31 | 5.72 |
+| initial | direct | fit | 768 | 0 | 2979.56 | 4.88 |
+| initial | direct | memory7 | 768 | 0 | 3122.43 | 5.30 |
+| initial | direct | residual7 | 768 | 0 | 3122.43 | 5.31 |
+| initial | direct | scrambled7 | 768 | 0 | 3122.43 | 5.29 |
+| initial | direct | memory14 | 768 | 0 | 2979.56 | 4.81 |
+| initial | direct | residual14 | 768 | 0 | 2979.56 | 4.83 |
+| initial | direct | scrambled14 | 768 | 0 | 2979.56 | 4.89 |
+| repeat | direct | padded | 768 | 0 | 3265.31 | 5.68 |
+| repeat | direct | fit | 768 | 0 | 2979.56 | 4.76 |
+| repeat | direct | memory7 | 768 | 0 | 3122.43 | 5.21 |
+| repeat | direct | residual7 | 768 | 0 | 3122.43 | 5.17 |
+| repeat | direct | scrambled7 | 768 | 0 | 3122.43 | 5.18 |
+| repeat | direct | memory14 | 768 | 0 | 2979.56 | 4.74 |
+| repeat | direct | residual14 | 768 | 0 | 2979.56 | 4.84 |
+| repeat | direct | scrambled14 | 768 | 0 | 2979.56 | 4.82 |
+
+Right request counts correct first calls on the 188 searches solved by the teacher. Search requires finishing successfully. The final five columns cover 48 supplied readings.
+
+| File | Wrong source | Wrong key | Early | Bad format | Right request | Search | Invalid | Timeout | Extra | Answered | Read |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 35 | 0 | 14 | 0 | 139 | 88 | 1 | 0 | 0 | 47 | 41 |
+| fit | 0 | 0 | 75 | 113 | 0 | 0 | 31 | 0 | 0 | 17 | 6 |
+| memory7 | 6 | 9 | 127 | 7 | 39 | 9 | 0 | 0 | 0 | 48 | 26 |
+| residual7 | 34 | 17 | 22 | 32 | 83 | 18 | 2 | 0 | 8 | 38 | 20 |
+| scrambled7 | 52 | 21 | 12 | 22 | 81 | 16 | 0 | 0 | 19 | 29 | 16 |
+| memory14 | 3 | 0 | 183 | 2 | 0 | 0 | 0 | 2 | 0 | 46 | 14 |
+| residual14 | 4 | 1 | 145 | 38 | 0 | 0 | 8 | 3 | 0 | 37 | 9 |
+| scrambled14 | 1 | 0 | 160 | 27 | 0 | 0 | 2 | 1 | 0 | 45 | 7 |
+
+Paired changes on the teacher’s search and reading successes.
+
+| From | To | Task | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| padded | memory7 | search | 188 | 88 | 9 | 7 | 2 | 81 | 98 |
+| padded | memory7 | reading | 48 | 41 | 26 | 26 | 0 | 15 | 7 |
+| fit | memory7 | search | 188 | 0 | 9 | 0 | 9 | 0 | 179 |
+| fit | memory7 | reading | 48 | 6 | 26 | 2 | 24 | 4 | 18 |
+| padded | residual7 | search | 188 | 88 | 18 | 14 | 4 | 74 | 96 |
+| padded | residual7 | reading | 48 | 41 | 20 | 20 | 0 | 21 | 7 |
+| fit | residual7 | search | 188 | 0 | 18 | 0 | 18 | 0 | 170 |
+| fit | residual7 | reading | 48 | 6 | 20 | 1 | 19 | 5 | 23 |
+| padded | scrambled7 | search | 188 | 88 | 16 | 11 | 5 | 77 | 95 |
+| padded | scrambled7 | reading | 48 | 41 | 16 | 16 | 0 | 25 | 7 |
+| fit | scrambled7 | search | 188 | 0 | 16 | 0 | 16 | 0 | 172 |
+| fit | scrambled7 | reading | 48 | 6 | 16 | 2 | 14 | 4 | 28 |
+| padded | memory14 | search | 188 | 88 | 0 | 0 | 0 | 88 | 100 |
+| padded | memory14 | reading | 48 | 41 | 14 | 11 | 3 | 30 | 4 |
+| fit | memory14 | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| fit | memory14 | reading | 48 | 6 | 14 | 4 | 10 | 2 | 32 |
+| padded | residual14 | search | 188 | 88 | 0 | 0 | 0 | 88 | 100 |
+| padded | residual14 | reading | 48 | 41 | 9 | 7 | 2 | 34 | 5 |
+| fit | residual14 | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| fit | residual14 | reading | 48 | 6 | 9 | 4 | 5 | 2 | 37 |
+| padded | scrambled14 | search | 188 | 88 | 0 | 0 | 0 | 88 | 100 |
+| padded | scrambled14 | reading | 48 | 41 | 7 | 5 | 2 | 36 | 5 |
+| fit | scrambled14 | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| fit | scrambled14 | reading | 48 | 6 | 7 | 4 | 3 | 2 | 39 |
+| residual7 | memory7 | search | 188 | 18 | 9 | 2 | 7 | 16 | 163 |
+| residual7 | memory7 | reading | 48 | 20 | 26 | 20 | 6 | 0 | 22 |
+| scrambled7 | memory7 | search | 188 | 16 | 9 | 2 | 7 | 14 | 165 |
+| scrambled7 | memory7 | reading | 48 | 16 | 26 | 15 | 11 | 1 | 21 |
+| residual7 | scrambled7 | search | 188 | 18 | 16 | 10 | 6 | 8 | 164 |
+| residual7 | scrambled7 | reading | 48 | 20 | 16 | 15 | 1 | 5 | 27 |
+| residual14 | memory14 | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| residual14 | memory14 | reading | 48 | 9 | 14 | 8 | 6 | 1 | 33 |
+| scrambled14 | memory14 | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| scrambled14 | memory14 | reading | 48 | 7 | 14 | 7 | 7 | 0 | 34 |
+| residual14 | scrambled14 | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| residual14 | scrambled14 | reading | 48 | 9 | 7 | 6 | 1 | 3 | 38 |
+| memory7 | memory14 | search | 188 | 9 | 0 | 0 | 0 | 9 | 179 |
+| memory7 | memory14 | reading | 48 | 26 | 14 | 1 | 13 | 25 | 9 |
+| residual7 | residual14 | search | 188 | 18 | 0 | 0 | 0 | 18 | 170 |
+| residual7 | residual14 | reading | 48 | 20 | 9 | 0 | 9 | 20 | 19 |
+| scrambled7 | scrambled14 | search | 188 | 16 | 0 | 0 | 0 | 16 | 172 |
+| scrambled7 | scrambled14 | reading | 48 | 16 | 7 | 1 | 6 | 15 | 26 |
+
+Inference buffers and combined decoding times.
+
+| File | MiB | Seconds |
+|---|---:|---:|
+| padded | 3265.31 | 19.91 |
+| fit | 2979.56 | 10.15 |
+| memory7 | 3122.43 | 11.45 |
+| residual7 | 3122.43 | 15.97 |
+| scrambled7 | 3122.43 | 17.36 |
+| memory14 | 2979.56 | 7.90 |
+| residual14 | 2979.56 | 9.15 |
+| scrambled14 | 2979.56 | 8.20 |
+
+First failed step on independent searches. Teacher includes all cases solved by the teacher. Shared restricts to those also solved by the uncut student. Later means the second required lookup failed. Extra means another call after all requested evidence. Verdict means a wrong decision despite correct citations.
+
+| Set | File | Asked | Source | Key | Early | Bad opening | Later | Extra | Bad finish | Citation | Verdict | Solved |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | padded | 188 | 35 | 0 | 14 | 0 | 7 | 4 | 16 | 1 | 23 | 88 |
+| shared | padded | 88 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 88 |
+| teacher | fit | 188 | 0 | 0 | 75 | 113 | 0 | 0 | 0 | 0 | 0 | 0 |
+| shared | fit | 88 | 0 | 0 | 28 | 60 | 0 | 0 | 0 | 0 | 0 | 0 |
+| teacher | memory7 | 188 | 6 | 9 | 127 | 7 | 14 | 1 | 2 | 1 | 12 | 9 |
+| shared | memory7 | 88 | 4 | 7 | 53 | 2 | 7 | 0 | 2 | 0 | 6 | 7 |
+| teacher | residual7 | 188 | 34 | 17 | 22 | 32 | 37 | 5 | 2 | 5 | 16 | 18 |
+| shared | residual7 | 88 | 19 | 10 | 5 | 10 | 18 | 1 | 0 | 1 | 10 | 14 |
+| teacher | scrambled7 | 188 | 52 | 21 | 12 | 22 | 28 | 15 | 3 | 2 | 17 | 16 |
+| shared | scrambled7 | 88 | 22 | 11 | 3 | 10 | 14 | 7 | 0 | 0 | 10 | 11 |
+| teacher | memory14 | 188 | 3 | 0 | 183 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| shared | memory14 | 88 | 3 | 0 | 85 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| teacher | residual14 | 188 | 4 | 1 | 145 | 38 | 0 | 0 | 0 | 0 | 0 | 0 |
+| shared | residual14 | 88 | 2 | 0 | 63 | 23 | 0 | 0 | 0 | 0 | 0 | 0 |
+| teacher | scrambled14 | 188 | 1 | 0 | 160 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
+| shared | scrambled14 | 88 | 1 | 0 | 74 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Do the two controls also help on the second transfer draw?** [Replication rule](ACTIVATIONS.md#does-the-advantage-of-the-simpler-rankings-repeat-on-different-questions). The 120B teacher used 768 tokens on a previously generated set of questions from the same families. Direct allows 24 tokens. Reserve allows 768. Cut uses the same retained groups as Fit with the original scales. Changed excludes parcel questions. Kept and Pairs count teacher answers and premise reversals retained. Direct passed the prespecified comparison with both earlier compact files.
+
+| Mode | Panel | File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | all | padded | 384 | 384 | 241 | 50 | 1 | 8 | 0 | 241 | 50 |
+| direct | all | fit | 384 | 384 | 191 | 6 | 7 | 0 | 0 | 191 | 6 |
+| direct | all | cut | 384 | 382 | 194 | 6 | 3 | 0 | 0 | 194 | 6 |
+| direct | all | memory7 | 384 | 384 | 215 | 26 | 3 | 0 | 0 | 215 | 26 |
+| direct | all | residual7 | 384 | 384 | 226 | 43 | 9 | 3 | 0 | 226 | 43 |
+| direct | all | scrambled7 | 384 | 384 | 227 | 42 | 7 | 0 | 0 | 227 | 42 |
+| direct | all | memory14 | 384 | 316 | 168 | 21 | 9 | 0 | 0 | 168 | 21 |
+| direct | all | residual14 | 384 | 384 | 196 | 26 | 22 | 0 | 0 | 196 | 26 |
+| direct | all | scrambled14 | 384 | 384 | 210 | 30 | 12 | 0 | 0 | 210 | 30 |
+| direct | changed | padded | 288 | 288 | 163 | 20 | 1 | 0 | 0 | 163 | 20 |
+| direct | changed | fit | 288 | 288 | 143 | 6 | 7 | 0 | 0 | 143 | 6 |
+| direct | changed | cut | 288 | 286 | 146 | 6 | 3 | 0 | 0 | 146 | 6 |
+| direct | changed | memory7 | 288 | 288 | 149 | 7 | 2 | 0 | 0 | 149 | 7 |
+| direct | changed | residual7 | 288 | 288 | 161 | 22 | 5 | 1 | 0 | 161 | 22 |
+| direct | changed | scrambled7 | 288 | 288 | 160 | 21 | 5 | 0 | 0 | 160 | 21 |
+| direct | changed | memory14 | 288 | 220 | 126 | 21 | 3 | 0 | 0 | 126 | 21 |
+| direct | changed | residual14 | 288 | 288 | 149 | 26 | 21 | 0 | 0 | 149 | 26 |
+| direct | changed | scrambled14 | 288 | 288 | 157 | 25 | 12 | 0 | 0 | 157 | 25 |
+
+Movements on teacher successes.
+
+| Mode | Panel | From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | all | fit | cut | answer | 381 | 191 | 194 | 152 | 42 | 39 | 148 |
+| direct | all | fit | cut | reversal | 189 | 6 | 6 | 2 | 4 | 4 | 179 |
+| direct | all | padded | memory7 | answer | 381 | 241 | 215 | 202 | 13 | 39 | 127 |
+| direct | all | padded | memory7 | reversal | 189 | 50 | 26 | 22 | 4 | 28 | 135 |
+| direct | all | fit | memory7 | answer | 381 | 191 | 215 | 83 | 132 | 108 | 58 |
+| direct | all | fit | memory7 | reversal | 189 | 6 | 26 | 0 | 26 | 6 | 157 |
+| direct | all | cut | memory7 | answer | 381 | 194 | 215 | 46 | 169 | 148 | 18 |
+| direct | all | cut | memory7 | reversal | 189 | 6 | 26 | 1 | 25 | 5 | 158 |
+| direct | all | padded | residual7 | answer | 381 | 241 | 226 | 195 | 31 | 46 | 109 |
+| direct | all | padded | residual7 | reversal | 189 | 50 | 43 | 30 | 13 | 20 | 126 |
+| direct | all | fit | residual7 | answer | 381 | 191 | 226 | 108 | 118 | 83 | 72 |
+| direct | all | fit | residual7 | reversal | 189 | 6 | 43 | 2 | 41 | 4 | 142 |
+| direct | all | cut | residual7 | answer | 381 | 194 | 226 | 85 | 141 | 109 | 46 |
+| direct | all | cut | residual7 | reversal | 189 | 6 | 43 | 1 | 42 | 5 | 141 |
+| direct | all | padded | scrambled7 | answer | 381 | 241 | 227 | 195 | 32 | 46 | 108 |
+| direct | all | padded | scrambled7 | reversal | 189 | 50 | 42 | 29 | 13 | 21 | 126 |
+| direct | all | fit | scrambled7 | answer | 381 | 191 | 227 | 113 | 114 | 78 | 76 |
+| direct | all | fit | scrambled7 | reversal | 189 | 6 | 42 | 2 | 40 | 4 | 143 |
+| direct | all | cut | scrambled7 | answer | 381 | 194 | 227 | 93 | 134 | 101 | 53 |
+| direct | all | cut | scrambled7 | reversal | 189 | 6 | 42 | 1 | 41 | 5 | 142 |
+| direct | all | padded | memory14 | answer | 381 | 241 | 168 | 111 | 57 | 130 | 83 |
+| direct | all | padded | memory14 | reversal | 189 | 50 | 21 | 2 | 19 | 48 | 120 |
+| direct | all | fit | memory14 | answer | 381 | 191 | 168 | 73 | 95 | 118 | 95 |
+| direct | all | fit | memory14 | reversal | 189 | 6 | 21 | 2 | 19 | 4 | 164 |
+| direct | all | cut | memory14 | answer | 381 | 194 | 168 | 93 | 75 | 101 | 112 |
+| direct | all | cut | memory14 | reversal | 189 | 6 | 21 | 4 | 17 | 2 | 166 |
+| direct | all | padded | residual14 | answer | 381 | 241 | 196 | 142 | 54 | 99 | 86 |
+| direct | all | padded | residual14 | reversal | 189 | 50 | 26 | 4 | 22 | 46 | 117 |
+| direct | all | fit | residual14 | answer | 381 | 191 | 196 | 93 | 103 | 98 | 87 |
+| direct | all | fit | residual14 | reversal | 189 | 6 | 26 | 2 | 24 | 4 | 159 |
+| direct | all | cut | residual14 | answer | 381 | 194 | 196 | 103 | 93 | 91 | 94 |
+| direct | all | cut | residual14 | reversal | 189 | 6 | 26 | 2 | 24 | 4 | 159 |
+| direct | all | padded | scrambled14 | answer | 381 | 241 | 210 | 144 | 66 | 97 | 74 |
+| direct | all | padded | scrambled14 | reversal | 189 | 50 | 30 | 5 | 25 | 45 | 114 |
+| direct | all | fit | scrambled14 | answer | 381 | 191 | 210 | 78 | 132 | 113 | 58 |
+| direct | all | fit | scrambled14 | reversal | 189 | 6 | 30 | 1 | 29 | 5 | 154 |
+| direct | all | cut | scrambled14 | answer | 381 | 194 | 210 | 105 | 105 | 89 | 82 |
+| direct | all | cut | scrambled14 | reversal | 189 | 6 | 30 | 3 | 27 | 3 | 156 |
+| direct | all | residual7 | memory7 | answer | 381 | 226 | 215 | 179 | 36 | 47 | 119 |
+| direct | all | residual7 | memory7 | reversal | 189 | 43 | 26 | 23 | 3 | 20 | 143 |
+| direct | all | scrambled7 | memory7 | answer | 381 | 227 | 215 | 178 | 37 | 49 | 117 |
+| direct | all | scrambled7 | memory7 | reversal | 189 | 42 | 26 | 24 | 2 | 18 | 145 |
+| direct | all | residual7 | scrambled7 | answer | 381 | 226 | 227 | 210 | 17 | 16 | 138 |
+| direct | all | residual7 | scrambled7 | reversal | 189 | 43 | 42 | 34 | 8 | 9 | 138 |
+| direct | all | residual14 | memory14 | answer | 381 | 196 | 168 | 127 | 41 | 69 | 144 |
+| direct | all | residual14 | memory14 | reversal | 189 | 26 | 21 | 14 | 7 | 12 | 156 |
+| direct | all | scrambled14 | memory14 | answer | 381 | 210 | 168 | 137 | 31 | 73 | 140 |
+| direct | all | scrambled14 | memory14 | reversal | 189 | 30 | 21 | 17 | 4 | 13 | 155 |
+| direct | all | residual14 | scrambled14 | answer | 381 | 196 | 210 | 174 | 36 | 22 | 149 |
+| direct | all | residual14 | scrambled14 | reversal | 189 | 26 | 30 | 18 | 12 | 8 | 151 |
+| direct | changed | fit | cut | answer | 285 | 143 | 146 | 104 | 42 | 39 | 100 |
+| direct | changed | fit | cut | reversal | 141 | 6 | 6 | 2 | 4 | 4 | 131 |
+| direct | changed | padded | memory7 | answer | 285 | 163 | 149 | 138 | 11 | 25 | 111 |
+| direct | changed | padded | memory7 | reversal | 141 | 20 | 7 | 5 | 2 | 15 | 119 |
+| direct | changed | fit | memory7 | answer | 285 | 143 | 149 | 55 | 94 | 88 | 48 |
+| direct | changed | fit | memory7 | reversal | 141 | 6 | 7 | 0 | 7 | 6 | 128 |
+| direct | changed | cut | memory7 | answer | 285 | 146 | 149 | 18 | 131 | 128 | 8 |
+| direct | changed | cut | memory7 | reversal | 141 | 6 | 7 | 1 | 6 | 5 | 129 |
+| direct | changed | padded | residual7 | answer | 285 | 163 | 161 | 131 | 30 | 32 | 92 |
+| direct | changed | padded | residual7 | reversal | 141 | 20 | 22 | 10 | 12 | 10 | 109 |
+| direct | changed | fit | residual7 | answer | 285 | 143 | 161 | 79 | 82 | 64 | 60 |
+| direct | changed | fit | residual7 | reversal | 141 | 6 | 22 | 2 | 20 | 4 | 115 |
+| direct | changed | cut | residual7 | answer | 285 | 146 | 161 | 56 | 105 | 90 | 34 |
+| direct | changed | cut | residual7 | reversal | 141 | 6 | 22 | 1 | 21 | 5 | 114 |
+| direct | changed | padded | scrambled7 | answer | 285 | 163 | 160 | 132 | 28 | 31 | 94 |
+| direct | changed | padded | scrambled7 | reversal | 141 | 20 | 21 | 10 | 11 | 10 | 110 |
+| direct | changed | fit | scrambled7 | answer | 285 | 143 | 160 | 76 | 84 | 67 | 58 |
+| direct | changed | fit | scrambled7 | reversal | 141 | 6 | 21 | 2 | 19 | 4 | 116 |
+| direct | changed | cut | scrambled7 | answer | 285 | 146 | 160 | 56 | 104 | 90 | 35 |
+| direct | changed | cut | scrambled7 | reversal | 141 | 6 | 21 | 1 | 20 | 5 | 115 |
+| direct | changed | padded | memory14 | answer | 285 | 163 | 126 | 71 | 55 | 92 | 67 |
+| direct | changed | padded | memory14 | reversal | 141 | 20 | 21 | 2 | 19 | 18 | 102 |
+| direct | changed | fit | memory14 | answer | 285 | 143 | 126 | 45 | 81 | 98 | 61 |
+| direct | changed | fit | memory14 | reversal | 141 | 6 | 21 | 2 | 19 | 4 | 116 |
+| direct | changed | cut | memory14 | answer | 285 | 146 | 126 | 65 | 61 | 81 | 78 |
+| direct | changed | cut | memory14 | reversal | 141 | 6 | 21 | 4 | 17 | 2 | 118 |
+| direct | changed | padded | residual14 | answer | 285 | 163 | 149 | 104 | 45 | 59 | 77 |
+| direct | changed | padded | residual14 | reversal | 141 | 20 | 26 | 4 | 22 | 16 | 99 |
+| direct | changed | fit | residual14 | answer | 285 | 143 | 149 | 61 | 88 | 82 | 54 |
+| direct | changed | fit | residual14 | reversal | 141 | 6 | 26 | 2 | 24 | 4 | 111 |
+| direct | changed | cut | residual14 | answer | 285 | 146 | 149 | 71 | 78 | 75 | 61 |
+| direct | changed | cut | residual14 | reversal | 141 | 6 | 26 | 2 | 24 | 4 | 111 |
+| direct | changed | padded | scrambled14 | answer | 285 | 163 | 157 | 101 | 56 | 62 | 66 |
+| direct | changed | padded | scrambled14 | reversal | 141 | 20 | 25 | 1 | 24 | 19 | 97 |
+| direct | changed | fit | scrambled14 | answer | 285 | 143 | 157 | 47 | 110 | 96 | 32 |
+| direct | changed | fit | scrambled14 | reversal | 141 | 6 | 25 | 1 | 24 | 5 | 111 |
+| direct | changed | cut | scrambled14 | answer | 285 | 146 | 157 | 74 | 83 | 72 | 56 |
+| direct | changed | cut | scrambled14 | reversal | 141 | 6 | 25 | 3 | 22 | 3 | 113 |
+| direct | changed | residual7 | memory7 | answer | 285 | 161 | 149 | 122 | 27 | 39 | 97 |
+| direct | changed | residual7 | memory7 | reversal | 141 | 22 | 7 | 7 | 0 | 15 | 119 |
+| direct | changed | scrambled7 | memory7 | answer | 285 | 160 | 149 | 121 | 28 | 39 | 97 |
+| direct | changed | scrambled7 | memory7 | reversal | 141 | 21 | 7 | 7 | 0 | 14 | 120 |
+| direct | changed | residual7 | scrambled7 | answer | 285 | 161 | 160 | 154 | 6 | 7 | 118 |
+| direct | changed | residual7 | scrambled7 | reversal | 141 | 22 | 21 | 17 | 4 | 5 | 115 |
+| direct | changed | residual14 | memory14 | answer | 285 | 149 | 126 | 90 | 36 | 59 | 100 |
+| direct | changed | residual14 | memory14 | reversal | 141 | 26 | 21 | 14 | 7 | 12 | 108 |
+| direct | changed | scrambled14 | memory14 | answer | 285 | 157 | 126 | 101 | 25 | 56 | 103 |
+| direct | changed | scrambled14 | memory14 | reversal | 141 | 25 | 21 | 17 | 4 | 8 | 112 |
+| direct | changed | residual14 | scrambled14 | answer | 285 | 149 | 157 | 128 | 29 | 21 | 107 |
+| direct | changed | residual14 | scrambled14 | reversal | 141 | 26 | 25 | 18 | 7 | 8 | 108 |
+
+Descriptive central 95% ranges from resampling whole groups within each task family.
+
+| Mode | Panel | From | To | Unit | Groups | Up | Tie | Down | Net | Low | High |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | all | fit | cut | answer | 32 | 9 | 19 | 4 | 3 | -5 | 11 |
+| direct | all | fit | cut | reversal | 32 | 4 | 24 | 4 | 0 | -5 | 5 |
+| direct | all | padded | memory7 | answer | 32 | 2 | 15 | 15 | -26 | -37 | -16 |
+| direct | all | padded | memory7 | reversal | 32 | 1 | 17 | 14 | -24 | -33 | -15 |
+| direct | all | fit | memory7 | answer | 32 | 14 | 16 | 2 | 24 | 14 | 34 |
+| direct | all | fit | memory7 | reversal | 32 | 10 | 19 | 3 | 20 | 11 | 30 |
+| direct | all | cut | memory7 | answer | 32 | 13 | 15 | 4 | 21 | 13 | 29 |
+| direct | all | cut | memory7 | reversal | 32 | 11 | 17 | 4 | 20 | 12 | 28 |
+| direct | all | padded | residual7 | answer | 32 | 5 | 16 | 11 | -15 | -27 | -4 |
+| direct | all | padded | residual7 | reversal | 32 | 6 | 15 | 11 | -7 | -18 | 3 |
+| direct | all | fit | residual7 | answer | 32 | 19 | 11 | 2 | 35 | 22 | 47 |
+| direct | all | fit | residual7 | reversal | 32 | 19 | 10 | 3 | 37 | 25 | 49 |
+| direct | all | cut | residual7 | answer | 32 | 17 | 13 | 2 | 32 | 20 | 44 |
+| direct | all | cut | residual7 | reversal | 32 | 18 | 12 | 2 | 37 | 25 | 49 |
+| direct | all | padded | scrambled7 | answer | 32 | 6 | 14 | 12 | -14 | -24 | -4 |
+| direct | all | padded | scrambled7 | reversal | 32 | 8 | 12 | 12 | -8 | -16 | 0 |
+| direct | all | fit | scrambled7 | answer | 32 | 21 | 9 | 2 | 36 | 25 | 47 |
+| direct | all | fit | scrambled7 | reversal | 32 | 21 | 8 | 3 | 36 | 27 | 45 |
+| direct | all | cut | scrambled7 | answer | 32 | 19 | 12 | 1 | 33 | 24 | 41 |
+| direct | all | cut | scrambled7 | reversal | 32 | 18 | 14 | 0 | 36 | 28 | 45 |
+| direct | all | padded | memory14 | answer | 32 | 7 | 5 | 20 | -73 | -85 | -61 |
+| direct | all | padded | memory14 | reversal | 32 | 10 | 6 | 16 | -29 | -38 | -20 |
+| direct | all | fit | memory14 | answer | 32 | 8 | 8 | 16 | -23 | -34 | -12 |
+| direct | all | fit | memory14 | reversal | 32 | 12 | 17 | 3 | 15 | 8 | 22 |
+| direct | all | cut | memory14 | answer | 32 | 7 | 9 | 16 | -26 | -34 | -18 |
+| direct | all | cut | memory14 | reversal | 32 | 11 | 19 | 2 | 15 | 10 | 20 |
+| direct | all | padded | residual14 | answer | 32 | 6 | 10 | 16 | -45 | -56 | -33 |
+| direct | all | padded | residual14 | reversal | 32 | 10 | 7 | 15 | -24 | -33 | -14 |
+| direct | all | fit | residual14 | answer | 32 | 9 | 19 | 4 | 5 | -6 | 16 |
+| direct | all | fit | residual14 | reversal | 32 | 11 | 18 | 3 | 20 | 12 | 28 |
+| direct | all | cut | residual14 | answer | 32 | 8 | 18 | 6 | 2 | -7 | 10 |
+| direct | all | cut | residual14 | reversal | 32 | 11 | 19 | 2 | 20 | 14 | 27 |
+| direct | all | padded | scrambled14 | answer | 32 | 9 | 7 | 16 | -31 | -41 | -21 |
+| direct | all | padded | scrambled14 | reversal | 32 | 12 | 4 | 16 | -20 | -30 | -10 |
+| direct | all | fit | scrambled14 | answer | 32 | 17 | 13 | 2 | 19 | 10 | 27 |
+| direct | all | fit | scrambled14 | reversal | 32 | 18 | 11 | 3 | 24 | 16 | 31 |
+| direct | all | cut | scrambled14 | answer | 32 | 15 | 16 | 1 | 16 | 9 | 23 |
+| direct | all | cut | scrambled14 | reversal | 32 | 17 | 13 | 2 | 24 | 19 | 29 |
+| direct | all | residual7 | memory7 | answer | 32 | 3 | 18 | 11 | -11 | -22 | 0 |
+| direct | all | residual7 | memory7 | reversal | 32 | 1 | 18 | 13 | -17 | -27 | -7 |
+| direct | all | scrambled7 | memory7 | answer | 32 | 3 | 16 | 13 | -12 | -20 | -4 |
+| direct | all | scrambled7 | memory7 | reversal | 32 | 2 | 14 | 16 | -16 | -23 | -9 |
+| direct | all | residual7 | scrambled7 | answer | 32 | 7 | 18 | 7 | 1 | -8 | 11 |
+| direct | all | residual7 | scrambled7 | reversal | 32 | 6 | 19 | 7 | -1 | -9 | 7 |
+| direct | all | residual14 | memory14 | answer | 32 | 5 | 10 | 17 | -28 | -39 | -17 |
+| direct | all | residual14 | memory14 | reversal | 32 | 5 | 21 | 6 | -5 | -14 | 3 |
+| direct | all | scrambled14 | memory14 | answer | 32 | 6 | 4 | 22 | -42 | -49 | -35 |
+| direct | all | scrambled14 | memory14 | reversal | 32 | 1 | 21 | 10 | -9 | -14 | -4 |
+| direct | all | residual14 | scrambled14 | answer | 32 | 19 | 9 | 4 | 14 | 4 | 23 |
+| direct | all | residual14 | scrambled14 | reversal | 32 | 11 | 16 | 5 | 4 | -4 | 12 |
+| direct | changed | fit | cut | answer | 24 | 9 | 11 | 4 | 3 | -5 | 11 |
+| direct | changed | fit | cut | reversal | 24 | 4 | 16 | 4 | 0 | -5 | 5 |
+| direct | changed | padded | memory7 | answer | 24 | 2 | 14 | 8 | -14 | -23 | -6 |
+| direct | changed | padded | memory7 | reversal | 24 | 1 | 16 | 7 | -13 | -21 | -6 |
+| direct | changed | fit | memory7 | answer | 24 | 6 | 16 | 2 | 6 | -3 | 15 |
+| direct | changed | fit | memory7 | reversal | 24 | 2 | 19 | 3 | 1 | -7 | 10 |
+| direct | changed | cut | memory7 | answer | 24 | 5 | 15 | 4 | 3 | -4 | 10 |
+| direct | changed | cut | memory7 | reversal | 24 | 3 | 17 | 4 | 1 | -6 | 8 |
+| direct | changed | padded | residual7 | answer | 24 | 5 | 13 | 6 | -2 | -9 | 6 |
+| direct | changed | padded | residual7 | reversal | 24 | 6 | 12 | 6 | 2 | -6 | 10 |
+| direct | changed | fit | residual7 | answer | 24 | 13 | 9 | 2 | 18 | 8 | 28 |
+| direct | changed | fit | residual7 | reversal | 24 | 11 | 10 | 3 | 16 | 6 | 27 |
+| direct | changed | cut | residual7 | answer | 24 | 11 | 11 | 2 | 15 | 6 | 24 |
+| direct | changed | cut | residual7 | reversal | 24 | 10 | 12 | 2 | 16 | 6 | 27 |
+| direct | changed | padded | scrambled7 | answer | 24 | 6 | 12 | 6 | -3 | -11 | 5 |
+| direct | changed | padded | scrambled7 | reversal | 24 | 8 | 10 | 6 | 1 | -6 | 8 |
+| direct | changed | fit | scrambled7 | answer | 24 | 13 | 9 | 2 | 17 | 8 | 27 |
+| direct | changed | fit | scrambled7 | reversal | 24 | 13 | 8 | 3 | 15 | 6 | 24 |
+| direct | changed | cut | scrambled7 | answer | 24 | 11 | 12 | 1 | 14 | 7 | 21 |
+| direct | changed | cut | scrambled7 | reversal | 24 | 10 | 14 | 0 | 15 | 8 | 23 |
+| direct | changed | padded | memory14 | answer | 24 | 7 | 5 | 12 | -37 | -48 | -26 |
+| direct | changed | padded | memory14 | reversal | 24 | 10 | 6 | 8 | 1 | -7 | 10 |
+| direct | changed | fit | memory14 | answer | 24 | 8 | 5 | 11 | -17 | -28 | -7 |
+| direct | changed | fit | memory14 | reversal | 24 | 12 | 9 | 3 | 15 | 8 | 22 |
+| direct | changed | cut | memory14 | answer | 24 | 7 | 6 | 11 | -20 | -27 | -13 |
+| direct | changed | cut | memory14 | reversal | 24 | 11 | 11 | 2 | 15 | 10 | 20 |
+| direct | changed | padded | residual14 | answer | 24 | 6 | 10 | 8 | -14 | -25 | -3 |
+| direct | changed | padded | residual14 | reversal | 24 | 10 | 7 | 7 | 6 | -3 | 16 |
+| direct | changed | fit | residual14 | answer | 24 | 9 | 12 | 3 | 6 | -5 | 17 |
+| direct | changed | fit | residual14 | reversal | 24 | 11 | 10 | 3 | 20 | 12 | 28 |
+| direct | changed | cut | residual14 | answer | 24 | 8 | 11 | 5 | 3 | -6 | 11 |
+| direct | changed | cut | residual14 | reversal | 24 | 11 | 11 | 2 | 20 | 14 | 27 |
+| direct | changed | padded | scrambled14 | answer | 24 | 9 | 7 | 8 | -6 | -16 | 4 |
+| direct | changed | padded | scrambled14 | reversal | 24 | 12 | 4 | 8 | 5 | -4 | 14 |
+| direct | changed | fit | scrambled14 | answer | 24 | 12 | 10 | 2 | 14 | 6 | 22 |
+| direct | changed | fit | scrambled14 | reversal | 24 | 13 | 8 | 3 | 19 | 12 | 26 |
+| direct | changed | cut | scrambled14 | answer | 24 | 10 | 13 | 1 | 11 | 5 | 17 |
+| direct | changed | cut | scrambled14 | reversal | 24 | 12 | 10 | 2 | 19 | 15 | 23 |
+| direct | changed | residual7 | memory7 | answer | 24 | 0 | 15 | 9 | -12 | -19 | -6 |
+| direct | changed | residual7 | memory7 | reversal | 24 | 0 | 13 | 11 | -15 | -22 | -8 |
+| direct | changed | scrambled7 | memory7 | answer | 24 | 1 | 12 | 11 | -11 | -17 | -5 |
+| direct | changed | scrambled7 | memory7 | reversal | 24 | 0 | 11 | 13 | -14 | -18 | -10 |
+| direct | changed | residual7 | scrambled7 | answer | 24 | 5 | 14 | 5 | -1 | -8 | 6 |
+| direct | changed | residual7 | scrambled7 | reversal | 24 | 4 | 16 | 4 | -1 | -8 | 5 |
+| direct | changed | residual14 | memory14 | answer | 24 | 5 | 7 | 12 | -23 | -34 | -12 |
+| direct | changed | residual14 | memory14 | reversal | 24 | 5 | 13 | 6 | -5 | -14 | 3 |
+| direct | changed | scrambled14 | memory14 | answer | 24 | 6 | 2 | 16 | -31 | -37 | -26 |
+| direct | changed | scrambled14 | memory14 | reversal | 24 | 1 | 18 | 5 | -4 | -8 | 0 |
+| direct | changed | residual14 | scrambled14 | answer | 24 | 13 | 7 | 4 | 8 | -1 | 17 |
+| direct | changed | residual14 | scrambled14 | reversal | 24 | 6 | 13 | 5 | -1 | -9 | 6 |
+
+Inference buffers and decoding cost excluding loading.
+
+| Mode | File | Tokens | Unfinished | MiB | Seconds |
+|---|---|---:|---:|---:|---:|
+| direct | padded | 768 | 0 | 3265.31 | 5.79 |
+| direct | fit | 768 | 0 | 2979.56 | 5.09 |
+| direct | cut | 782 | 0 | 2979.56 | 5.22 |
+| direct | memory7 | 768 | 0 | 3122.43 | 5.48 |
+| direct | residual7 | 768 | 0 | 3122.43 | 5.55 |
+| direct | scrambled7 | 768 | 0 | 3122.43 | 5.48 |
+| direct | memory14 | 768 | 0 | 2979.56 | 5.08 |
+| direct | residual14 | 768 | 0 | 2979.56 | 5.10 |
+| direct | scrambled14 | 768 | 0 | 2979.56 | 5.02 |
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 

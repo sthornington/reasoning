@@ -737,6 +737,9 @@ def sequence_jobs():
                             import dense_scale_export
                             import dense_scale_fit
                             import dense_scale_location_trial
+                            import dense_scale_memory_broad as memory_broad
+                            import dense_scale_memory_confirm as memory_repeat
+                            import dense_scale_memory_trial as next_memory
                             import dense_scale_offset_fit
                             import dense_scale_offset_held
                             import dense_scale_offset_trace
@@ -1746,8 +1749,19 @@ def sequence_jobs():
                                         yield from group_order.jobs(suite)
                                     yield from opening_test.jobs()
                                     yield from path_trial.jobs(dense_scale_transfer.LONG)
+                                    yield from next_memory.prepare()
+                                    for suite in next_memory.MODES[:-1]:
+                                        yield from next_memory.jobs(suite)
+                                    yield from memory_repeat.jobs(dense_scale_transfer.DIRECT)
+                                    entry_comparisons = list(dense_scale_entry_broad.jobs())
+                                    yield entry_comparisons[0]
                                     yield from split_reader.jobs(dense_scale_transfer.LONG)
                                     yield from path_boundary.jobs()
+                                    memory_comparisons = list(memory_broad.jobs())
+                                    yield from memory_comparisons[:3]
+                                    yield from next_memory.jobs(dense_scale_transfer.LONG)
+                                    yield from memory_repeat.jobs(dense_scale_transfer.LONG)
+                                    yield from memory_comparisons[3:]
                                     yield from small_groups.jobs(dense_scale_transfer.LONG)
                                     yield from group_order.jobs(dense_scale_transfer.LONG)
                                     for suite in dense_scale_entry_trial.previous.MODES:
@@ -1756,7 +1770,7 @@ def sequence_jobs():
                                     yield dense_scale_command_fit.job()
                                     for suite in dense_scale_command_trial.MODES:
                                         yield from dense_scale_command_trial.jobs(suite)
-                                    yield from dense_scale_entry_broad.jobs()
+                                    yield from entry_comparisons[1:]
                                     yield from dense_switch_repeat.jobs(dense_switch_replay.LONG)
                                     yield from dense_compare_lead.jobs()
                                     yield from dense_switch_trial.jobs(dense_switch_trial.LONG)
