@@ -736,7 +736,9 @@ def sequence_jobs():
                             import dense_scale_entry_trial
                             import dense_scale_exchange_trial as six_swaps
                             import dense_scale_export
+                            import dense_scale_factorial as factorial_six
                             import dense_scale_fit
+                            import dense_scale_game_feedback as feedback_play
                             import dense_scale_location_trial
                             import dense_scale_memory_broad as memory_broad
                             import dense_scale_memory_confirm as memory_repeat
@@ -1761,8 +1763,15 @@ def sequence_jobs():
                                     yield six_swaps.d.export_job()
                                     yield from six_swaps.jobs(six_swaps.TAG)
                                     yield from six_swaps.jobs(six_swaps.OTHER)
+                                    feedback_tests = list(feedback_play.jobs())
+                                    yield feedback_tests[0]
+                                    combinations_six = list(factorial_six.jobs())
+                                    yield from combinations_six[:2]
+                                    yield feedback_tests[1]
                                     yield from split_reader.jobs(dense_scale_transfer.LONG)
+                                    yield from feedback_tests[2:]
                                     yield from path_boundary.jobs()
+                                    yield from combinations_six[2:]
                                     for suite in six_swaps.EARLY:
                                         yield from six_swaps.jobs(suite)
                                     yield from memory_comparisons[1:3]

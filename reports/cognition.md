@@ -67831,6 +67831,288 @@ Difference in the training score for removing one group at a time, incoming minu
 | 13 | yes | -0.00007923 | 0.00103480 | 0.00003076 |
 | 15 | yes | -0.00002796 | -0.00088498 | 0.00005408 |
 
+**Transfer decisions.** Right and Wrong count premise pairs with both decisions right or both wrong. Both requires both instructions. Complete requires all twelve replies. Kept and Pairs count teacher successes retained.
+
+| File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 384 | 384 | 249 | 57 | 0 | 8 | 0 | 249 | 57 |
+| fit | 384 | 384 | 191 | 2 | 3 | 0 | 0 | 188 | 1 |
+| residual14 | 384 | 384 | 206 | 27 | 13 | 0 | 0 | 206 | 27 |
+| add1 | 384 | 384 | 200 | 25 | 17 | 0 | 0 | 200 | 25 |
+| omit1 | 384 | 384 | 210 | 26 | 8 | 0 | 0 | 210 | 26 |
+| add4 | 384 | 384 | 200 | 20 | 12 | 0 | 0 | 200 | 20 |
+| omit4 | 384 | 384 | 197 | 21 | 16 | 0 | 0 | 197 | 21 |
+| add5 | 384 | 384 | 203 | 28 | 17 | 0 | 0 | 203 | 28 |
+| omit5 | 384 | 384 | 208 | 29 | 13 | 0 | 0 | 208 | 29 |
+| add8 | 384 | 384 | 197 | 24 | 19 | 1 | 0 | 197 | 24 |
+| omit8 | 384 | 384 | 208 | 25 | 9 | 0 | 0 | 208 | 25 |
+| add13 | 384 | 384 | 206 | 29 | 15 | 0 | 0 | 206 | 29 |
+| omit13 | 384 | 384 | 202 | 26 | 16 | 0 | 0 | 202 | 26 |
+| add15 | 384 | 384 | 203 | 29 | 18 | 0 | 0 | 203 | 29 |
+| omit15 | 384 | 384 | 210 | 28 | 10 | 0 | 0 | 210 | 28 |
+| scrambled14 | 384 | 384 | 210 | 26 | 8 | 0 | 0 | 210 | 26 |
+
+The first four changes add a single exchange to the residual selection. The next four add it to the other five. The last four subtract the first effect from the second. A positive Wrong change means more pairs with two errors.
+
+| Layer | Kept | Pairs | Valid | Wrong | Kept | Pairs | Valid | Wrong | Kept | Pairs | Valid | Wrong |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | -6 | -2 | 0 | 4 | 0 | 0 | 0 | 0 | 6 | 2 | 0 | -4 |
+| 4 | -6 | -7 | 0 | -1 | 13 | 5 | 0 | -8 | 19 | 12 | 0 | -7 |
+| 5 | -3 | 1 | 0 | 4 | 2 | -3 | 0 | -5 | 5 | -4 | 0 | -9 |
+| 8 | -9 | -3 | 0 | 6 | 2 | 1 | 0 | -1 | 11 | 4 | 0 | -7 |
+| 13 | 0 | 2 | 0 | 2 | 8 | 0 | 0 | -8 | 8 | -2 | 0 | -10 |
+| 15 | -3 | 2 | 0 | 5 | 0 | -2 | 0 | -2 | 3 | -4 | 0 | -7 |
+
+Observed compares the two endpoints. Sum adds six isolated effects. A gap measures departure from additivity on these outcomes.
+
+| Unit | Observed | Sum | Gap |
+|---|---:|---:|---:|
+| answer | 4 | -27 | 31 |
+| reversal | -1 | -7 | 6 |
+| valid | 0 | 0 | 0 |
+| both wrong | -5 | 20 | -25 |
+
+Changes on the teacher’s successes.
+
+| From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| padded | residual14 | answer | 377 | 249 | 206 | 149 | 57 | 100 | 71 |
+| padded | residual14 | reversal | 185 | 57 | 27 | 6 | 21 | 51 | 107 |
+| padded | scrambled14 | answer | 377 | 249 | 210 | 137 | 73 | 112 | 55 |
+| padded | scrambled14 | reversal | 185 | 57 | 26 | 7 | 19 | 50 | 109 |
+| fit | residual14 | answer | 377 | 188 | 206 | 101 | 105 | 87 | 84 |
+| fit | residual14 | reversal | 185 | 1 | 27 | 1 | 26 | 0 | 158 |
+| fit | scrambled14 | answer | 377 | 188 | 210 | 82 | 128 | 106 | 61 |
+| fit | scrambled14 | reversal | 185 | 1 | 26 | 1 | 25 | 0 | 159 |
+| residual14 | scrambled14 | answer | 377 | 206 | 210 | 177 | 33 | 29 | 138 |
+| residual14 | scrambled14 | reversal | 185 | 27 | 26 | 15 | 11 | 12 | 147 |
+| residual14 | add1 | answer | 377 | 206 | 200 | 194 | 6 | 12 | 165 |
+| residual14 | add1 | reversal | 185 | 27 | 25 | 20 | 5 | 7 | 153 |
+| omit1 | scrambled14 | answer | 377 | 210 | 210 | 206 | 4 | 4 | 163 |
+| omit1 | scrambled14 | reversal | 185 | 26 | 26 | 23 | 3 | 3 | 156 |
+| residual14 | add4 | answer | 377 | 206 | 200 | 191 | 9 | 15 | 162 |
+| residual14 | add4 | reversal | 185 | 27 | 20 | 16 | 4 | 11 | 154 |
+| omit4 | scrambled14 | answer | 377 | 197 | 210 | 191 | 19 | 6 | 161 |
+| omit4 | scrambled14 | reversal | 185 | 21 | 26 | 19 | 7 | 2 | 157 |
+| residual14 | add5 | answer | 377 | 206 | 203 | 190 | 13 | 16 | 158 |
+| residual14 | add5 | reversal | 185 | 27 | 28 | 20 | 8 | 7 | 150 |
+| omit5 | scrambled14 | answer | 377 | 208 | 210 | 192 | 18 | 16 | 151 |
+| omit5 | scrambled14 | reversal | 185 | 29 | 26 | 20 | 6 | 9 | 150 |
+| residual14 | add8 | answer | 377 | 206 | 197 | 185 | 12 | 21 | 159 |
+| residual14 | add8 | reversal | 185 | 27 | 24 | 16 | 8 | 11 | 150 |
+| omit8 | scrambled14 | answer | 377 | 208 | 210 | 190 | 20 | 18 | 149 |
+| omit8 | scrambled14 | reversal | 185 | 25 | 26 | 18 | 8 | 7 | 152 |
+| residual14 | add13 | answer | 377 | 206 | 206 | 196 | 10 | 10 | 161 |
+| residual14 | add13 | reversal | 185 | 27 | 29 | 22 | 7 | 5 | 151 |
+| omit13 | scrambled14 | answer | 377 | 202 | 210 | 195 | 15 | 7 | 160 |
+| omit13 | scrambled14 | reversal | 185 | 26 | 26 | 24 | 2 | 2 | 157 |
+| residual14 | add15 | answer | 377 | 206 | 203 | 191 | 12 | 15 | 159 |
+| residual14 | add15 | reversal | 185 | 27 | 29 | 22 | 7 | 5 | 151 |
+| omit15 | scrambled14 | answer | 377 | 210 | 210 | 195 | 15 | 15 | 152 |
+| omit15 | scrambled14 | reversal | 185 | 28 | 26 | 21 | 5 | 7 | 152 |
+
+Descriptive central 95% ranges for the net change, resampling whole problems within each family.
+
+| From | To | Unit | Groups | Up | Tie | Down | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| padded | residual14 | answer | 32 | 3 | 10 | 19 | -43 | -52 | -34 |
+| padded | residual14 | reversal | 32 | 9 | 6 | 17 | -30 | -39 | -21 |
+| padded | scrambled14 | answer | 32 | 4 | 8 | 20 | -39 | -50 | -28 |
+| padded | scrambled14 | reversal | 32 | 6 | 8 | 18 | -31 | -42 | -21 |
+| fit | residual14 | answer | 32 | 16 | 14 | 2 | 18 | 10 | 26 |
+| fit | residual14 | reversal | 32 | 18 | 14 | 0 | 26 | 20 | 32 |
+| fit | scrambled14 | answer | 32 | 16 | 15 | 1 | 22 | 13 | 32 |
+| fit | scrambled14 | reversal | 32 | 15 | 17 | 0 | 25 | 17 | 33 |
+| residual14 | scrambled14 | answer | 32 | 11 | 13 | 8 | 4 | -5 | 13 |
+| residual14 | scrambled14 | reversal | 32 | 7 | 16 | 9 | -1 | -10 | 8 |
+| residual14 | add1 | answer | 32 | 4 | 20 | 8 | -6 | -14 | 1 |
+| residual14 | add1 | reversal | 32 | 3 | 24 | 5 | -2 | -7 | 3 |
+| omit1 | scrambled14 | answer | 32 | 3 | 26 | 3 | 0 | -5 | 5 |
+| omit1 | scrambled14 | reversal | 32 | 2 | 28 | 2 | 0 | -4 | 4 |
+| residual14 | add4 | answer | 32 | 6 | 14 | 12 | -6 | -13 | 2 |
+| residual14 | add4 | reversal | 32 | 4 | 17 | 11 | -7 | -13 | 0 |
+| omit4 | scrambled14 | answer | 32 | 13 | 17 | 2 | 13 | 6 | 21 |
+| omit4 | scrambled14 | reversal | 32 | 7 | 23 | 2 | 5 | 0 | 11 |
+| residual14 | add5 | answer | 32 | 6 | 18 | 8 | -3 | -10 | 4 |
+| residual14 | add5 | reversal | 32 | 6 | 21 | 5 | 1 | -5 | 7 |
+| omit5 | scrambled14 | answer | 32 | 8 | 18 | 6 | 2 | -8 | 12 |
+| omit5 | scrambled14 | reversal | 32 | 3 | 24 | 5 | -3 | -11 | 5 |
+| residual14 | add8 | answer | 32 | 4 | 14 | 14 | -9 | -18 | 0 |
+| residual14 | add8 | reversal | 32 | 4 | 20 | 8 | -3 | -11 | 5 |
+| omit8 | scrambled14 | answer | 32 | 9 | 16 | 7 | 2 | -5 | 9 |
+| omit8 | scrambled14 | reversal | 32 | 8 | 17 | 7 | 1 | -6 | 8 |
+| residual14 | add13 | answer | 32 | 6 | 20 | 6 | 0 | -8 | 8 |
+| residual14 | add13 | reversal | 32 | 7 | 20 | 5 | 2 | -5 | 9 |
+| omit13 | scrambled14 | answer | 32 | 9 | 20 | 3 | 8 | 1 | 16 |
+| omit13 | scrambled14 | reversal | 32 | 2 | 28 | 2 | 0 | -4 | 4 |
+| residual14 | add15 | answer | 32 | 3 | 22 | 7 | -3 | -9 | 4 |
+| residual14 | add15 | reversal | 32 | 6 | 21 | 5 | 2 | -5 | 9 |
+| omit15 | scrambled14 | answer | 32 | 7 | 18 | 7 | 0 | -8 | 8 |
+| omit15 | scrambled14 | reversal | 32 | 4 | 22 | 6 | -2 | -8 | 4 |
+
+Decoding costs exclude loading. MiB counts reported buffers.
+
+| File | Tokens | Unfinished | MiB | Seconds |
+|---|---:|---:|---:|---:|
+| padded | 768 | 0 | 3265.31 | 5.99 |
+| fit | 768 | 0 | 2979.56 | 5.22 |
+| residual14 | 768 | 0 | 2979.56 | 5.07 |
+| add1 | 768 | 0 | 2979.56 | 5.02 |
+| omit1 | 768 | 0 | 2979.56 | 5.10 |
+| add4 | 768 | 0 | 2979.56 | 5.09 |
+| omit4 | 768 | 0 | 2979.56 | 5.12 |
+| add5 | 768 | 0 | 2979.56 | 5.21 |
+| omit5 | 768 | 0 | 2979.56 | 5.17 |
+| add8 | 768 | 0 | 2979.56 | 5.09 |
+| omit8 | 768 | 0 | 2979.56 | 5.15 |
+| add13 | 768 | 0 | 2979.56 | 5.14 |
+| omit13 | 768 | 0 | 2979.56 | 5.10 |
+| add15 | 768 | 0 | 2979.56 | 5.10 |
+| omit15 | 768 | 0 | 2979.56 | 5.11 |
+| scrambled14 | 768 | 0 | 2979.56 | 5.12 |
+
+**Second decisions.** Right and Wrong count premise pairs with both decisions right or both wrong. Both requires both instructions. Complete requires all twelve replies. Kept and Pairs count teacher successes retained.
+
+| File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 384 | 384 | 241 | 50 | 1 | 8 | 0 | 241 | 50 |
+| fit | 384 | 384 | 191 | 6 | 7 | 0 | 0 | 191 | 6 |
+| residual14 | 384 | 384 | 196 | 26 | 22 | 0 | 0 | 196 | 26 |
+| add1 | 384 | 384 | 195 | 27 | 24 | 0 | 0 | 195 | 27 |
+| omit1 | 384 | 384 | 209 | 32 | 15 | 0 | 0 | 209 | 32 |
+| add4 | 384 | 384 | 200 | 22 | 14 | 0 | 0 | 200 | 22 |
+| omit4 | 384 | 384 | 197 | 26 | 21 | 0 | 0 | 197 | 26 |
+| add5 | 384 | 384 | 204 | 31 | 19 | 0 | 0 | 204 | 31 |
+| omit5 | 384 | 384 | 203 | 29 | 18 | 0 | 0 | 203 | 29 |
+| add8 | 384 | 384 | 191 | 27 | 28 | 0 | 0 | 191 | 27 |
+| omit8 | 384 | 384 | 207 | 24 | 9 | 0 | 0 | 207 | 24 |
+| add13 | 384 | 384 | 200 | 26 | 18 | 0 | 0 | 200 | 26 |
+| omit13 | 384 | 384 | 203 | 31 | 20 | 1 | 0 | 203 | 31 |
+| add15 | 384 | 384 | 199 | 29 | 22 | 0 | 0 | 199 | 29 |
+| omit15 | 384 | 384 | 199 | 28 | 21 | 1 | 0 | 199 | 28 |
+| scrambled14 | 384 | 384 | 210 | 30 | 12 | 0 | 0 | 210 | 30 |
+
+The first four changes add a single exchange to the residual selection. The next four add it to the other five. The last four subtract the first effect from the second. A positive Wrong change means more pairs with two errors.
+
+| Layer | Kept | Pairs | Valid | Wrong | Kept | Pairs | Valid | Wrong | Kept | Pairs | Valid | Wrong |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | -1 | 1 | 0 | 2 | 1 | -2 | 0 | -3 | 2 | -3 | 0 | -5 |
+| 4 | 4 | -4 | 0 | -8 | 13 | 4 | 0 | -9 | 9 | 8 | 0 | -1 |
+| 5 | 8 | 5 | 0 | -3 | 7 | 1 | 0 | -6 | -1 | -4 | 0 | -3 |
+| 8 | -5 | 1 | 0 | 6 | 3 | 6 | 0 | 3 | 8 | 5 | 0 | -3 |
+| 13 | 4 | 0 | 0 | -4 | 7 | -1 | 0 | -8 | 3 | -1 | 0 | -4 |
+| 15 | 3 | 3 | 0 | 0 | 11 | 2 | 0 | -9 | 8 | -1 | 0 | -9 |
+
+Observed compares the two endpoints. Sum adds six isolated effects. A gap measures departure from additivity on these outcomes.
+
+| Unit | Observed | Sum | Gap |
+|---|---:|---:|---:|
+| answer | 14 | 13 | 1 |
+| reversal | 4 | 6 | -2 |
+| valid | 0 | 0 | 0 |
+| both wrong | -10 | -7 | -3 |
+
+Changes on the teacher’s successes.
+
+| From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| padded | residual14 | answer | 381 | 241 | 196 | 142 | 54 | 99 | 86 |
+| padded | residual14 | reversal | 189 | 50 | 26 | 4 | 22 | 46 | 117 |
+| padded | scrambled14 | answer | 381 | 241 | 210 | 144 | 66 | 97 | 74 |
+| padded | scrambled14 | reversal | 189 | 50 | 30 | 5 | 25 | 45 | 114 |
+| fit | residual14 | answer | 381 | 191 | 196 | 93 | 103 | 98 | 87 |
+| fit | residual14 | reversal | 189 | 6 | 26 | 2 | 24 | 4 | 159 |
+| fit | scrambled14 | answer | 381 | 191 | 210 | 78 | 132 | 113 | 58 |
+| fit | scrambled14 | reversal | 189 | 6 | 30 | 1 | 29 | 5 | 154 |
+| residual14 | scrambled14 | answer | 381 | 196 | 210 | 174 | 36 | 22 | 149 |
+| residual14 | scrambled14 | reversal | 189 | 26 | 30 | 18 | 12 | 8 | 151 |
+| residual14 | add1 | answer | 381 | 196 | 195 | 190 | 5 | 6 | 180 |
+| residual14 | add1 | reversal | 189 | 26 | 27 | 24 | 3 | 2 | 160 |
+| omit1 | scrambled14 | answer | 381 | 209 | 210 | 206 | 4 | 3 | 168 |
+| omit1 | scrambled14 | reversal | 189 | 32 | 30 | 29 | 1 | 3 | 156 |
+| residual14 | add4 | answer | 381 | 196 | 200 | 191 | 9 | 5 | 176 |
+| residual14 | add4 | reversal | 189 | 26 | 22 | 22 | 0 | 4 | 163 |
+| omit4 | scrambled14 | answer | 381 | 197 | 210 | 192 | 18 | 5 | 166 |
+| omit4 | scrambled14 | reversal | 189 | 26 | 30 | 24 | 6 | 2 | 157 |
+| residual14 | add5 | answer | 381 | 196 | 204 | 187 | 17 | 9 | 168 |
+| residual14 | add5 | reversal | 189 | 26 | 31 | 24 | 7 | 2 | 156 |
+| omit5 | scrambled14 | answer | 381 | 203 | 210 | 194 | 16 | 9 | 162 |
+| omit5 | scrambled14 | reversal | 189 | 29 | 30 | 22 | 8 | 7 | 152 |
+| residual14 | add8 | answer | 381 | 196 | 191 | 179 | 12 | 17 | 173 |
+| residual14 | add8 | reversal | 189 | 26 | 27 | 22 | 5 | 4 | 158 |
+| omit8 | scrambled14 | answer | 381 | 207 | 210 | 193 | 17 | 14 | 157 |
+| omit8 | scrambled14 | reversal | 189 | 24 | 30 | 20 | 10 | 4 | 155 |
+| residual14 | add13 | answer | 381 | 196 | 200 | 189 | 11 | 7 | 174 |
+| residual14 | add13 | reversal | 189 | 26 | 26 | 23 | 3 | 3 | 160 |
+| omit13 | scrambled14 | answer | 381 | 203 | 210 | 195 | 15 | 8 | 163 |
+| omit13 | scrambled14 | reversal | 189 | 31 | 30 | 25 | 5 | 6 | 153 |
+| residual14 | add15 | answer | 381 | 196 | 199 | 189 | 10 | 7 | 175 |
+| residual14 | add15 | reversal | 189 | 26 | 29 | 26 | 3 | 0 | 160 |
+| omit15 | scrambled14 | answer | 381 | 199 | 210 | 190 | 20 | 9 | 162 |
+| omit15 | scrambled14 | reversal | 189 | 28 | 30 | 22 | 8 | 6 | 153 |
+
+Descriptive central 95% ranges for the net change, resampling whole problems within each family.
+
+| From | To | Unit | Groups | Up | Tie | Down | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| padded | residual14 | answer | 32 | 6 | 10 | 16 | -45 | -56 | -33 |
+| padded | residual14 | reversal | 32 | 10 | 7 | 15 | -24 | -33 | -14 |
+| padded | scrambled14 | answer | 32 | 9 | 7 | 16 | -31 | -41 | -21 |
+| padded | scrambled14 | reversal | 32 | 12 | 4 | 16 | -20 | -30 | -10 |
+| fit | residual14 | answer | 32 | 9 | 19 | 4 | 5 | -6 | 16 |
+| fit | residual14 | reversal | 32 | 11 | 18 | 3 | 20 | 12 | 28 |
+| fit | scrambled14 | answer | 32 | 17 | 13 | 2 | 19 | 10 | 27 |
+| fit | scrambled14 | reversal | 32 | 18 | 11 | 3 | 24 | 16 | 31 |
+| residual14 | scrambled14 | answer | 32 | 19 | 9 | 4 | 14 | 4 | 23 |
+| residual14 | scrambled14 | reversal | 32 | 11 | 16 | 5 | 4 | -4 | 12 |
+| residual14 | add1 | answer | 32 | 3 | 24 | 5 | -1 | -7 | 6 |
+| residual14 | add1 | reversal | 32 | 3 | 27 | 2 | 1 | -3 | 5 |
+| omit1 | scrambled14 | answer | 32 | 3 | 27 | 2 | 1 | -3 | 5 |
+| omit1 | scrambled14 | reversal | 32 | 0 | 30 | 2 | -2 | -5 | 0 |
+| residual14 | add4 | answer | 32 | 5 | 26 | 1 | 4 | 0 | 8 |
+| residual14 | add4 | reversal | 32 | 0 | 29 | 3 | -4 | -9 | 0 |
+| omit4 | scrambled14 | answer | 32 | 13 | 18 | 1 | 13 | 7 | 19 |
+| omit4 | scrambled14 | reversal | 32 | 5 | 26 | 1 | 4 | 0 | 8 |
+| residual14 | add5 | answer | 32 | 8 | 22 | 2 | 8 | 1 | 15 |
+| residual14 | add5 | reversal | 32 | 7 | 23 | 2 | 5 | 0 | 10 |
+| omit5 | scrambled14 | answer | 32 | 10 | 17 | 5 | 7 | -1 | 15 |
+| omit5 | scrambled14 | reversal | 32 | 6 | 21 | 5 | 1 | -4 | 6 |
+| residual14 | add8 | answer | 32 | 6 | 15 | 11 | -5 | -13 | 3 |
+| residual14 | add8 | reversal | 32 | 5 | 23 | 4 | 1 | -4 | 6 |
+| omit8 | scrambled14 | answer | 32 | 11 | 13 | 8 | 3 | -5 | 11 |
+| omit8 | scrambled14 | reversal | 32 | 10 | 18 | 4 | 6 | 0 | 12 |
+| residual14 | add13 | answer | 32 | 8 | 18 | 6 | 4 | -4 | 13 |
+| residual14 | add13 | reversal | 32 | 2 | 27 | 3 | 0 | -5 | 5 |
+| omit13 | scrambled14 | answer | 32 | 12 | 15 | 5 | 7 | 1 | 13 |
+| omit13 | scrambled14 | reversal | 32 | 5 | 21 | 6 | -1 | -6 | 3 |
+| residual14 | add15 | answer | 32 | 7 | 20 | 5 | 3 | -4 | 10 |
+| residual14 | add15 | reversal | 32 | 3 | 29 | 0 | 3 | 0 | 6 |
+| omit15 | scrambled14 | answer | 32 | 12 | 17 | 3 | 11 | 4 | 18 |
+| omit15 | scrambled14 | reversal | 32 | 6 | 22 | 4 | 2 | -3 | 7 |
+
+Decoding costs exclude loading. MiB counts reported buffers.
+
+| File | Tokens | Unfinished | MiB | Seconds |
+|---|---:|---:|---:|---:|
+| padded | 768 | 0 | 3265.31 | 5.79 |
+| fit | 768 | 0 | 2979.56 | 5.09 |
+| residual14 | 768 | 0 | 2979.56 | 5.05 |
+| add1 | 768 | 0 | 2979.56 | 5.09 |
+| omit1 | 768 | 0 | 2979.56 | 5.09 |
+| add4 | 768 | 0 | 2979.56 | 5.09 |
+| omit4 | 768 | 0 | 2979.56 | 5.04 |
+| add5 | 768 | 0 | 2979.56 | 5.06 |
+| omit5 | 768 | 0 | 2979.56 | 5.06 |
+| add8 | 768 | 0 | 2979.56 | 5.14 |
+| omit8 | 768 | 0 | 2979.56 | 5.08 |
+| add13 | 768 | 0 | 2979.56 | 5.08 |
+| omit13 | 768 | 0 | 2979.56 | 5.08 |
+| add15 | 768 | 0 | 2979.56 | 5.10 |
+| omit15 | 768 | 0 | 2979.56 | 5.09 |
+| scrambled14 | 768 | 0 | 2979.56 | 5.11 |
+
+No layer passed all four comparisons under the prespecified rule.
+
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 
 | File | Combinations | Passed | Word | AB | BA | Seconds |

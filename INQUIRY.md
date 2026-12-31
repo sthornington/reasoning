@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[The same weight edit helped or hurt depending on the other edits](#did-the-effect-of-one-exchange-depend-on-the-other-five).** On two sets of questions, changing one group in layer 4 lost seven and four teacher premise reversals on its own. With the other five groups already changed, it gained five and four. None of the six exchanges met the full consistency test.
+
 **[The short-answer gains disappeared on broader tasks](#did-the-short-answer-gains-survive-on-broader-tasks).** The same 2.28B file retained **zero of 79** unaided problem pairs the 120B teacher solved, zero of 16 evidence pairs and zero of 24 games. It completed all 158 unaided replies. Only six were correct, and every game began with an invalid move.
 
 **[At 2.28B one control kept more teacher answers on all three short-answer sets](#did-protecting-keys-and-values-improve-the-decisions).** On the transfer set it kept 210 of 377 answers and 26 of 185 premise reversals, up from 188 and one. The uncut student kept 249 answers and 57 reversals. The [actual attention projections](#can-we-protect-what-the-next-attention-layer-reads) did better on local reconstruction and worse on that test.
@@ -2219,6 +2221,29 @@ Each problem pair requires both answers to be correct. The students had a 768-to
 | Scrambled | 2,278,835,968 | 1,097,882,240 | 3,178.55 | 127,352 | 164.42 and 175.32 |
 
 The physical reduction saved 21.4% of file bytes and 8.2% of reported buffers. Buffers exclude other process memory. Timings cover the recorded calls on the GB10. A failed first move removes later calls, so elapsed time here cannot establish a speedup at comparable capability. The [six single-group interventions](ACTIVATIONS.md#which-of-six-channel-exchanges-change-a-decision-at-228b) now serve as diagnostics for what changed the short answers.
+
+### Did the effect of one exchange depend on the other five?
+
+**Yes.** In layer 4, replacing the same 256 channels reduced the number of teacher premise reversals retained when we made that change alone. It improved that count when the other five changes were already present. This happened on both draws, even though the two starting selections agree on 431 of their 437 retained groups.
+
+We [tested all six differences](ACTIVATIONS.md#which-of-six-channel-exchanges-change-a-decision-at-228b) between the normalized-input and scrambled selections in both directions. Each edit kept the same 2,278,835,968 parameters and 1,097,882,240 bytes including the adapter. Both endpoints reproduced their earlier replies on each draw. We also restored the reference file and checked its replies. Each draw contains 384 prompts. The first number of each cell counts the net change on the first draw, the second on the repeat.
+
+| Layer, starting at zero | Teacher answers, alone | Teacher answers, added last | Teacher reversals, alone | Teacher reversals, added last |
+|---|---:|---:|---:|---:|
+| 1 | −6, −1 | 0, +1 | −2, +1 | 0, −2 |
+| 4 | −6, +4 | +13, +13 | −7, −4 | +5, +4 |
+| 5 | −3, +8 | +2, +7 | +1, +5 | −3, +1 |
+| 8 | −9, −5 | +2, +3 | −3, +1 | +1, +6 |
+| 13 | 0, +4 | +8, +7 | +2, 0 | 0, −1 |
+| 15 | −3, +3 | 0, +11 | +2, +3 | −2, +2 |
+
+**No exchange passed the full rule.** We required an increase in retained answers in both settings on both draws, no net loss of retained reversals or valid replies and no increase in pairs with two wrong answers. Layer 8 lost answers alone and gained them when added last on both draws. All these replies were valid. A change in which answer the model chose accounts for the differences.
+
+When added last, layer 4 gained 19 teacher answers and lost six on the first draw. It gained 18 and lost five on the second. Resampling whole problems within each family gave central 95% ranges of +6 to +21 and +7 to +19 answers. Those ranges describe the two sets that motivated the experiment. They provide no independent confirmation.
+
+Adding up the six isolated changes predicted 27 fewer retained answers on the first draw. Applying all six gave four more. On the repeat the sum predicted 13 more and the actual gain was 14. The small gap on the repeat hides opposing changes at individual sites.
+
+These results show that the background matters for decisions. They do not establish a direct connection between any two layers. A threshold on the final choice could also produce this pattern. The [test of all 64 combinations](ACTIVATIONS.md#which-other-layers-change-the-effect-of-one-exchange) will measure effects with individual partners. The [broader losses](#did-the-short-answer-gains-survive-on-broader-tasks) still rule out either short-answer score as evidence of general reasoning preservation.
 
 ### Was the route failure a wrong choice or a failure to stop?
 
