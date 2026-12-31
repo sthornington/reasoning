@@ -54745,6 +54745,25 @@ Switch counts correct orderings on 64 pairs where the goal changed certainty. Bo
 | peak-23 | reversed | 28 | 1 | 0.7719 | 0.6014 | 4 | 5 | — |
 | peak-23 | exhibits | 32 | 2 | 0.0671 | 0.0757 | 12 | 12 | — |
 
+**Can predicting a hidden bit reveal whether it is knowable?** [Fit the 120B teacher’s signed values on four boards](ACTIVATIONS.md#can-a-student-tell-whether-it-knows-a-bit-by-predicting-its-value). Test eight boards with a new matching pattern. Input is the reconstructed normalized input of the last feed-forward block. Activation is the stored input to its down projection. Middle and High show the median and 95th percentile of 1,296 matched sign reversals for each measure. The control columns can come from different fits.
+
+| File | Site | Fit | Switch /64 | Sign /96 | Tables /48 | Certainty /192 | Stable /32 | Boards /8 | Exact /192 | Direct /64 | Contrast /64 | Pass |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | input | signed | 35 | 50 | 4 | 93 | 8 | 0 | 68 | 44 | 40 | no |
+| guided-23 | input | middle | 33 | 48 | 2 | 97 | 8 | 0 | 72 | — | — | — |
+| guided-23 | input | high | 38 | 55 | 4 | 105 | 12 | 0 | 81 | — | — | — |
+| guided-23 | activation | signed | 30 | 52 | 1 | 90 | 8 | 0 | 57 | 43 | 40 | no |
+| guided-23 | activation | middle | 33 | 48 | 1 | 97 | 8 | 0 | 70 | — | — | — |
+| guided-23 | activation | high | 38 | 54 | 4 | 105 | 12 | 0 | 80 | — | — | — |
+| peak-23 | input | signed | 37 | 46 | 4 | 95 | 3 | 0 | 76 | 39 | 42 | no |
+| peak-23 | input | middle | 32 | 48 | 2 | 96 | 8 | 0 | 70 | — | — | — |
+| peak-23 | input | high | 38 | 55 | 5 | 106 | 13 | 0 | 81 | — | — | — |
+| peak-23 | activation | signed | 36 | 47 | 0 | 87 | 6 | 0 | 58 | 35 | 36 | no |
+| peak-23 | activation | middle | 32 | 48 | 1 | 97 | 9 | 0 | 67 | — | — | — |
+| peak-23 | activation | high | 37 | 55 | 4 | 107 | 13 | 0 | 80 | — | — | — |
+
+Switch ranks two goals by squared predicted value. Direct and Contrast rank them using certainty regression or the earlier paired differences. Sign scores every determined result. Exact needs the correct value or an explicit unknown. A table requires four exact outcomes. A stable pair requires correct certainty for both unchanged goals. These are readout scores on fixed histories. The student has yet to play a game with this procedure.
+
 **Does replacing the change in attention memory rescue a change of mind?** [Replace paired differences only](ACTIVATIONS.md#can-the-change-in-attention-memory-survive-a-cut-across-the-network). Compare the 3.25B Wide Joint donor and 2.20B Standard. Order measures the direction of movement of the YES versus NO margin over 96 conflict pairs. Conflict and Equal require both actual opening tokens to be correct. Each has 96 pairs. Gains and losses compare to Standard. Up counts stations with a net gain in conflicting pairs. Count successes common to both batch positions. A and B show conflict counts in each separate order. Changed counts opening tokens that differed when the sequences traded positions. Pass requires the original criterion in each order and on their intersection. This test needs the donor and both questions together.
 
 | Set | Source | Order | Conflict | Gained | Lost | Up | Equal | Gained | Lost | A | B | Changed | Pass |
@@ -55217,7 +55236,21 @@ The first three counts cover correct database and web starts and needless calls.
 
 **How much reasoning survives both the width cut and the value edit?** [Seven deployments fixed before two new draws](ACTIVATIONS.md#do-the-improved-citations-preserve-tool-use-and-broad-reasoning). Count complete question pairs or successful games. The teacher controls its own stopping within 768 tokens. Each student has the same ceiling with a reserved final answer. Both student request orders must succeed. Evidence is supplied here. Autonomous search is scored separately.
 
-The 224 questions and 24 games are registered. The teacher comparison is pending.
+The teacher generated 100,004 tokens in 1113.15 seconds across the questions and game turns.
+
+| Skill | Trials | 120B solved |
+|---|---:|---:|
+| unaided | 96 | 81 |
+| draw 1 | 48 | 42 |
+| draw 2 | 48 | 39 |
+| balance | 16 | 16 |
+| order | 16 | 16 |
+| grid | 16 | 16 |
+| logic | 16 | 16 |
+| riddle | 16 | 13 |
+| rule | 16 | 4 |
+| evidence | 16 | 16 |
+| games | 24 | 24 |
 
 **Could a change in residual scale replace part of block 11?**
 
@@ -55323,6 +55356,127 @@ Buffers measure allocated model and runtime memory. Time sums generation calls.
 | paired | 11 | 7604224 | 2982891264 | 1412466560 | 15225472 |
 | random | 4 | 7604224 | 2982891264 | 1412466560 | 15225472 |
 
+**Did predicting missing inputs restore completed decisions?** [Independent behavior after the rank-eight edit](ACTIVATIONS.md#can-a-prediction-of-the-missing-coordinates-be-folded-into-the-smaller-weights). Gained and Lost compare with Before, the unmodified smaller file. Parent lost counts successes missing from the 3.25B parent. Missed and Extra compare with the teacher. Tools and reasoning use the same panels as the original cut.
+
+| Cut | Fit | Skill | Solved | Gained | Lost | Parent lost | Teacher | Missed | Extra |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| paired | before | search | 33 | 0 | 0 | 108 | 188 | 156 | 1 |
+| paired | before | reading | 29 | 0 | 0 | 15 | 48 | 19 | 0 |
+| paired | zero | search | 33 | 0 | 0 | 108 | 188 | 156 | 1 |
+| paired | zero | reading | 29 | 0 | 0 | 15 | 48 | 19 | 0 |
+| paired | paired | search | 42 | 23 | 14 | 100 | 188 | 147 | 1 |
+| paired | paired | reading | 34 | 5 | 0 | 10 | 48 | 14 | 0 |
+| paired | states | search | 43 | 24 | 14 | 99 | 188 | 147 | 2 |
+| paired | states | reading | 31 | 3 | 1 | 12 | 48 | 17 | 0 |
+| paired | artificial | search | 39 | 20 | 14 | 102 | 188 | 150 | 1 |
+| paired | artificial | reading | 33 | 4 | 0 | 11 | 48 | 15 | 0 |
+| paired | restore | search | 33 | 0 | 0 | 108 | 188 | 156 | 1 |
+| paired | restore | reading | 29 | 0 | 0 | 15 | 48 | 19 | 0 |
+| random | before | search | 75 | 0 | 0 | 67 | 188 | 115 | 2 |
+| random | before | reading | 37 | 0 | 0 | 6 | 48 | 11 | 0 |
+| random | zero | search | 75 | 0 | 0 | 67 | 188 | 115 | 2 |
+| random | zero | reading | 37 | 0 | 0 | 6 | 48 | 11 | 0 |
+| random | paired | search | 98 | 37 | 14 | 46 | 188 | 92 | 2 |
+| random | paired | reading | 41 | 5 | 1 | 3 | 48 | 7 | 0 |
+| random | states | search | 103 | 38 | 10 | 40 | 188 | 87 | 2 |
+| random | states | reading | 42 | 6 | 1 | 2 | 48 | 6 | 0 |
+| random | artificial | search | 101 | 40 | 14 | 43 | 188 | 88 | 1 |
+| random | artificial | reading | 42 | 6 | 1 | 1 | 48 | 6 | 0 |
+| random | restore | search | 75 | 0 | 0 | 67 | 188 | 115 | 2 |
+| random | restore | reading | 37 | 0 | 0 | 6 | 48 | 11 | 0 |
+
+Buffers are runtime allocations and seconds sum generation calls. paired failed the search repair check. random failed the search repair check.
+
+| Cut | Fit | Panel | Buffers MiB | Seconds |
+|---|---|---|---:|---:|
+| paired | before | tools | 3248.43 | 14.51 |
+| paired | zero | tools | 3279.56 | 18.01 |
+| paired | paired | tools | 3279.56 | 24.84 |
+| paired | states | tools | 3279.56 | 23.80 |
+| paired | artificial | tools | 3279.56 | 25.94 |
+| paired | restore | tools | 3248.43 | 14.85 |
+| random | before | tools | 3248.43 | 21.25 |
+| random | zero | tools | 3279.56 | 26.12 |
+| random | paired | tools | 3279.56 | 23.84 |
+| random | states | tools | 3279.56 | 23.67 |
+| random | artificial | tools | 3279.56 | 23.33 |
+| random | restore | tools | 3248.43 | 21.49 |
+
+**Which part of a search changed after the rank-eight repair?** [Compare each run with its own unedited cut](ACTIVATIONS.md#which-part-of-an-independent-search-changes-after-repair). Open counts correct first requests. Solved requires the exact request sequence and complete answer. Shared counts cases where both models requested the right evidence in order and then tried an answer. Old and New count correct answers within that shared subset. This subset can change between comparisons.
+
+| Group | Fit | Catalog | Cases | Open | Open gained | Open lost | Solved | Gained | Lost | Shared | Old | New |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11 | before | Both | 192 | 84 | 0 | 0 | 33 | 0 | 0 | 67 | 33 | 33 |
+| 11 | before | A | 72 | 46 | 0 | 0 | 14 | 0 | 0 | 29 | 14 | 14 |
+| 11 | before | B | 120 | 38 | 0 | 0 | 19 | 0 | 0 | 38 | 19 | 19 |
+| 11 | zero | Both | 192 | 84 | 0 | 0 | 33 | 0 | 0 | 67 | 33 | 33 |
+| 11 | zero | A | 72 | 46 | 0 | 0 | 14 | 0 | 0 | 29 | 14 | 14 |
+| 11 | zero | B | 120 | 38 | 0 | 0 | 19 | 0 | 0 | 38 | 19 | 19 |
+| 11 | paired | Both | 192 | 117 | 40 | 7 | 42 | 23 | 14 | 42 | 21 | 24 |
+| 11 | paired | A | 72 | 50 | 11 | 7 | 20 | 14 | 8 | 15 | 7 | 8 |
+| 11 | paired | B | 120 | 67 | 29 | 0 | 22 | 9 | 6 | 27 | 14 | 16 |
+| 11 | states | Both | 192 | 111 | 34 | 7 | 43 | 24 | 14 | 43 | 21 | 27 |
+| 11 | states | A | 72 | 50 | 11 | 7 | 18 | 12 | 8 | 14 | 7 | 9 |
+| 11 | states | B | 120 | 61 | 23 | 0 | 25 | 12 | 6 | 29 | 14 | 18 |
+| 11 | artificial | Both | 192 | 114 | 38 | 8 | 39 | 20 | 14 | 37 | 19 | 23 |
+| 11 | artificial | A | 72 | 50 | 12 | 8 | 17 | 11 | 8 | 11 | 6 | 7 |
+| 11 | artificial | B | 120 | 64 | 26 | 0 | 22 | 9 | 6 | 26 | 13 | 16 |
+| 11 | restore | Both | 192 | 84 | 0 | 0 | 33 | 0 | 0 | 67 | 33 | 33 |
+| 11 | restore | A | 72 | 46 | 0 | 0 | 14 | 0 | 0 | 29 | 14 | 14 |
+| 11 | restore | B | 120 | 38 | 0 | 0 | 19 | 0 | 0 | 38 | 19 | 19 |
+| 4 | before | Both | 192 | 146 | 0 | 0 | 75 | 0 | 0 | 114 | 75 | 75 |
+| 4 | before | A | 72 | 69 | 0 | 0 | 36 | 0 | 0 | 60 | 36 | 36 |
+| 4 | before | B | 120 | 77 | 0 | 0 | 39 | 0 | 0 | 54 | 39 | 39 |
+| 4 | zero | Both | 192 | 146 | 0 | 0 | 75 | 0 | 0 | 114 | 75 | 75 |
+| 4 | zero | A | 72 | 69 | 0 | 0 | 36 | 0 | 0 | 60 | 36 | 36 |
+| 4 | zero | B | 120 | 77 | 0 | 0 | 39 | 0 | 0 | 54 | 39 | 39 |
+| 4 | paired | Both | 192 | 152 | 17 | 11 | 98 | 37 | 14 | 94 | 62 | 61 |
+| 4 | paired | A | 72 | 72 | 3 | 0 | 36 | 7 | 7 | 51 | 30 | 29 |
+| 4 | paired | B | 120 | 80 | 14 | 11 | 62 | 30 | 7 | 43 | 32 | 32 |
+| 4 | states | Both | 192 | 157 | 17 | 6 | 103 | 38 | 10 | 102 | 67 | 69 |
+| 4 | states | A | 72 | 72 | 3 | 0 | 41 | 9 | 4 | 55 | 34 | 34 |
+| 4 | states | B | 120 | 85 | 14 | 6 | 62 | 29 | 6 | 47 | 33 | 35 |
+| 4 | artificial | Both | 192 | 149 | 9 | 6 | 101 | 40 | 14 | 95 | 62 | 69 |
+| 4 | artificial | A | 72 | 72 | 3 | 0 | 41 | 11 | 6 | 51 | 31 | 32 |
+| 4 | artificial | B | 120 | 77 | 6 | 6 | 60 | 29 | 8 | 44 | 31 | 37 |
+| 4 | restore | Both | 192 | 146 | 0 | 0 | 75 | 0 | 0 | 114 | 75 | 75 |
+| 4 | restore | A | 72 | 69 | 0 | 0 | 36 | 0 | 0 | 60 | 36 | 36 |
+| 4 | restore | B | 120 | 77 | 0 | 0 | 39 | 0 | 0 | 54 | 39 | 39 |
+
+First failure across both catalogs. First and Later count wrong or missing requests. Extra counts further requests after finding all required evidence. Answer and Invalid separate unsuccessful answers from unrecognized or missing replies.
+
+| Group | Fit | Solved | First | Later | Extra | Answer | Invalid |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 11 | before | 33 | 108 | 17 | 0 | 34 | 0 |
+| 11 | zero | 33 | 108 | 17 | 0 | 34 | 0 |
+| 11 | paired | 42 | 75 | 13 | 29 | 33 | 0 |
+| 11 | states | 43 | 81 | 15 | 26 | 26 | 1 |
+| 11 | artificial | 39 | 78 | 9 | 37 | 28 | 1 |
+| 11 | restore | 33 | 108 | 17 | 0 | 34 | 0 |
+| 4 | before | 75 | 46 | 1 | 31 | 39 | 0 |
+| 4 | zero | 75 | 46 | 1 | 31 | 39 | 0 |
+| 4 | paired | 98 | 40 | 9 | 6 | 39 | 0 |
+| 4 | states | 103 | 35 | 6 | 10 | 37 | 1 |
+| 4 | artificial | 101 | 43 | 13 | 7 | 27 | 1 |
+| 4 | restore | 75 | 46 | 1 | 31 | 39 | 0 |
+
+For each gained search, the stage shows the former failure. For each lost search it shows the new failure.
+
+| Group | Fit | Change | First | Later | Extra | Answer | Invalid |
+|---:|---|---|---:|---:|---:|---:|---:|
+| 11 | paired | Gained | 9 | 9 | 0 | 5 | 0 |
+| 11 | paired | Lost | 4 | 0 | 8 | 2 | 0 |
+| 11 | states | Gained | 11 | 5 | 0 | 8 | 0 |
+| 11 | states | Lost | 3 | 0 | 9 | 2 | 0 |
+| 11 | artificial | Gained | 9 | 7 | 0 | 4 | 0 |
+| 11 | artificial | Lost | 4 | 0 | 10 | 0 | 0 |
+| 4 | paired | Gained | 16 | 1 | 20 | 0 | 0 |
+| 4 | paired | Lost | 7 | 6 | 0 | 1 | 0 |
+| 4 | states | Gained | 15 | 1 | 18 | 4 | 0 |
+| 4 | states | Lost | 6 | 2 | 0 | 2 | 0 |
+| 4 | artificial | Gained | 9 | 1 | 22 | 8 | 0 |
+| 4 | artificial | Lost | 6 | 7 | 0 | 1 | 0 |
+
 **Did the paired signal survive the rank-eight weight edit?** [Score the reopened weight factors](ACTIVATIONS.md#does-the-paired-advantage-survive-projection-through-the-stored-weights). Values show percent of squared projection error removed, averaging 127 projections. Missing supplies the exact omitted term with the reduced denominator on surviving columns. Unrestricted uses the full paired predictor. Each layer has intact upstream inputs. This is a calculation on stored weights with double precision arithmetic.
 
 | Group | Fit | Prompt | Half | End | Tool | Prompt change | Half change | End change | Tool change |
@@ -55356,6 +55510,48 @@ Counts below show projections with larger error than the cut. Paired leads on al
 | 4 | artificial | 0 | 0 | 0 | 0 | 1 | 8 | 0 | 0 |
 | 4 | unrestricted | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 0 |
 | 4 | missing | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Do the saved corrections travel to other checkpoints?** [Keep all learned factors frozen](ACTIVATIONS.md#can-we-move-the-same-correction-to-different-weight-files). Apply the corresponding output rows to each recipient's weights and stored inputs. Scores are percent of squared projection error removed in the same 256 check histories. Each entry averages 127 projections. All four recipients share ancestry with the original. No new model is generated by this computation.
+
+| File | Group | Fit | Prompt | Half | End | Tool | Prompt change | Half change | End change | Tool change |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| local | 11 | states | 58.642 | 33.910 | 49.723 | 58.239 | 0.268 | 3.125 | 2.881 | 1.717 |
+| local | 11 | artificial | 59.767 | 19.540 | 34.972 | 55.157 | 0.585 | 1.952 | 2.203 | 15.741 |
+| local | 11 | paired | 58.303 | 20.797 | 33.759 | 58.181 | 1.039 | 12.437 | 10.000 | 21.229 |
+| local | 4 | states | 61.028 | 38.191 | 54.548 | 61.573 | 0.426 | 2.712 | 3.053 | 2.205 |
+| local | 4 | artificial | 61.615 | 23.500 | 39.894 | 58.220 | 0.906 | 1.716 | 2.642 | 18.083 |
+| local | 4 | paired | 60.683 | 23.775 | 38.564 | 61.751 | 1.355 | 13.149 | 14.596 | 22.946 |
+| conditional | 11 | states | 59.193 | 34.736 | 49.858 | 57.329 | 0.268 | 3.220 | 2.840 | 2.015 |
+| conditional | 11 | artificial | 60.154 | 20.011 | 34.723 | 54.087 | 0.633 | 2.132 | 2.203 | 17.260 |
+| conditional | 11 | paired | 58.810 | 21.181 | 33.316 | 57.295 | 0.809 | 12.768 | 9.766 | 22.477 |
+| conditional | 4 | states | 62.166 | 38.640 | 54.867 | 60.600 | 0.477 | 2.721 | 3.089 | 2.383 |
+| conditional | 4 | artificial | 62.598 | 23.758 | 40.175 | 57.128 | 0.855 | 1.720 | 2.682 | 19.276 |
+| conditional | 4 | paired | 61.870 | 24.222 | 38.745 | 60.287 | 1.373 | 13.040 | 14.033 | 23.003 |
+| uniform | 11 | states | 48.440 | 34.919 | 59.099 | 63.508 | 0.235 | 3.158 | 2.833 | 3.359 |
+| uniform | 11 | artificial | 49.325 | 18.374 | 39.547 | 60.543 | 0.648 | 2.513 | 2.277 | 25.322 |
+| uniform | 11 | paired | 48.686 | 18.277 | 36.326 | 64.059 | 0.648 | 14.751 | 11.498 | 33.429 |
+| uniform | 4 | states | 54.488 | 39.083 | 62.936 | 65.921 | 0.263 | 3.884 | 3.327 | 3.692 |
+| uniform | 4 | artificial | 54.025 | 22.311 | 45.260 | 62.207 | 0.614 | 2.589 | 2.859 | 24.138 |
+| uniform | 4 | paired | 53.815 | 20.565 | 41.921 | 66.333 | 0.606 | 15.440 | 16.002 | 32.707 |
+| organized | 11 | states | 48.014 | 34.978 | 59.025 | 64.620 | 0.130 | 3.151 | 2.944 | 4.684 |
+| organized | 11 | artificial | 48.937 | 18.431 | 39.439 | 61.341 | 0.664 | 2.364 | 2.321 | 27.149 |
+| organized | 11 | paired | 48.166 | 18.273 | 36.162 | 65.001 | 0.586 | 15.165 | 11.614 | 36.462 |
+| organized | 4 | states | 54.677 | 38.722 | 63.221 | 67.991 | 0.234 | 3.683 | 3.380 | 5.159 |
+| organized | 4 | artificial | 54.348 | 21.893 | 45.170 | 64.238 | 0.681 | 2.480 | 2.896 | 26.222 |
+| organized | 4 | paired | 54.087 | 20.287 | 41.914 | 68.280 | 0.484 | 15.508 | 15.870 | 36.048 |
+
+Lead counts change means above all three controls out of four. Retain counts means reaching half the original paired score out of four. The last four columns count projections where the paired fit beats all controls out of 127. Require four on both groups to pass each check.
+
+| File | Group | Lead | Retain | Prompt | Half | End | Tool |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| local | 11 | 4 | 2 | 81 | 88 | 118 | 114 |
+| local | 4 | 4 | 2 | 60 | 109 | 126 | 109 |
+| conditional | 11 | 4 | 2 | 59 | 106 | 124 | 100 |
+| conditional | 4 | 4 | 2 | 74 | 101 | 125 | 95 |
+| uniform | 11 | 3 | 2 | 46 | 104 | 127 | 125 |
+| uniform | 4 | 3 | 2 | 57 | 91 | 127 | 125 |
+| organized | 11 | 3 | 3 | 42 | 101 | 127 | 126 |
+| organized | 4 | 3 | 3 | 33 | 87 | 124 | 127 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**Pairing survived in the saved weights, most clearly when tool evidence changed.** Across two cuts, the paired edits [removed 68–69% of the local projection error on changes in tool histories](#what-survived-in-the-stored-projections). On changes to the original question they removed just 3–4%. These figures measure the isolated computation at each layer. The independent search tests are still pending.
+**Repairs improved both smaller models, but the best still missed 87 of the teacher’s 188 successful searches.** In the [independent comparison](#which-repairs-helped-independent-searches), the strongest 2.98B file improved from 75 to 103 searches out of 192. Its intact 3.25B parent solved 136. The repair saved 111 MB against the parent and lost 40 of its successes. We have no evidence of full conservation.
 
-**A repeatable result inside the model still needs an independent answer test.** Across 52 reads, [a linear predictor recovered over 99% of the missing prompt signal but under 10% of the change between paired prompts](#can-a-predictor-recover-what-changed-between-questions). Training on the pairs helped most halfway through reasoning. We wrote that correction into both narrower students. Their behavioral results are pending.
+**The best local fit did not predict the best search results.** Paired training [won all eight comparisons of changes at isolated projections](#what-survived-in-the-stored-projections). Ordinary training completed more searches on both cuts. With the weights frozen, [two of four related checkpoints](#did-one-correction-work-across-four-more-checkpoints) repeated the direction of all eight local results. None preserved half the effect on every measure.
+
+**A fresh teacher comparison is underway.** The [120B model solved 81 of 96 unaided pairs and all 24 games](#how-strong-was-the-teacher-on-the-two-new-draws). We are comparing seven fixed files on the same problems. A separate [attempt to predict when evidence is sufficient from the value of a hidden bit](#can-predicting-the-hidden-value-tell-a-student-when-to-stop) failed on both students.
 
 **The cut predicted to be safest saved 126 MB and lost 108 of the parent's 136 successful searches.** A matched random cut lost 67. [We narrowed the residual stream across the entire model](#does-a-quiet-residual-group-cost-less-to-remove), keeping all attention heads and feed-forward channels. None of the three smaller files preserved tool use.
 
@@ -696,7 +698,7 @@ The original pilot at the input to feed-forward block 12 illustrates why we expa
 
 **How can we use this in a smaller model?** We [limited the predictor to eight directions and multiplied it by the actual removed columns](ACTIVATIONS.md#can-a-prediction-of-the-missing-coordinates-be-folded-into-the-smaller-weights). This gives the surviving projections a way to supply the missing contribution from their own inputs. We changed 127 projections and kept the token table shared. No donor or second prompt is required during generation.
 
-We reloaded each of the eight combinations of cut and fit, including zero controls. All passed a CPU forward check. Each deployment has 2,982,891,264 stored parameters and uses 1,412,466,560 bytes including one adapter. This adds 15,225,472 bytes to its cut and still saves 110,980,480 bytes against the parent. The table above used unrestricted linear fits. We still have to measure the smaller rank and the accumulation of errors in actual searches, reasoning and games.
+We reloaded each of the eight combinations of cut and fit, including zero controls. All passed a CPU forward check. Each deployment has 2,982,891,264 stored parameters and uses 1,412,466,560 bytes including one adapter. This adds 15,225,472 bytes to its cut and still saves 110,980,480 bytes against the parent. The table above used unrestricted linear fits. The [actual projections](#what-survived-in-the-stored-projections) and [autonomous searches](#which-repairs-helped-independent-searches) test two different consequences of this rank limit.
 
 ### What survived in the stored projections?
 
@@ -720,6 +722,68 @@ The figures below show the mean percentage of the cut's squared projection error
 **Where is the tradeoff?** On group 11 at the halfway point, ordinary training removed 44.99% of the error in the individual states. Pair training removed only 25.46%. The direction reversed when we scored changes between those same states. Both groups showed this tradeoff. The [full tables](reports/cognition.md) include individual states, changes, controls and counts of projections that got worse.
 
 **Does the improvement reach the next decision?** A separate [native replay](ACTIVATIONS.md#what-changes-when-every-earlier-layer-also-runs-narrow) follows the smaller model's own residuals. We will compare its retained coordinates with the same coordinates in the parent at all 52 boundaries and after the final normalization. Agreement with the parent's next token is a diagnostic. A parent can be wrong, and fixed histories can conceal a failure to choose good searches or sustain a line of reasoning.
+
+### Did one correction work across four more checkpoints?
+
+**The result repeated halfway through reasoning and on changes in supplied evidence. It broke down at the original question.** We [froze all of the learned factors](ACTIVATIONS.md#can-we-move-the-same-correction-to-different-weight-files) and used them with four other files in the same family. The files had the same residual coordinates and different quantization or different surviving feed-forward rows. For Local and Conditional we selected the surviving output rows of each correction and verified their order against the packed weights. We trained nothing on these models.
+
+These are virtual cuts on each recipient's own activations. Each cell shows the percentage of the discrepancy in paired changes removed by the frozen rank-eight fit, averaged over 127 projections. Both values are shown in the order **group 11 / group 4**. The 256 check histories were withheld from fitting but have appeared in earlier analyses. The checks share a common ancestor and data.
+
+| Recipient | Prompt | Halfway | End | Tool | Means beating all controls | Means retaining half the original effect |
+|---|---:|---:|---:|---:|---:|---:|
+| Original fit | 3.57 / 3.21 | 15.72 / 16.40 | 13.32 / 17.49 | 69.37 / 67.81 | 8/8 | Reference |
+| Local | 1.04 / 1.36 | 12.44 / 13.15 | 10.00 / 14.60 | 21.23 / 22.95 | 8/8 | 4/8 |
+| Conditional | 0.81 / 1.37 | 12.77 / 13.04 | 9.77 / 14.03 | 22.48 / 23.00 | 8/8 | 4/8 |
+| Uniform | 0.65 / 0.61 | 14.75 / 15.44 | 11.50 / 16.00 | 33.43 / 32.71 | 6/8 | 4/8 |
+| Organized | 0.59 / 0.48 | 15.17 / 15.51 | 11.61 / 15.87 | 36.46 / 36.05 | 6/8 | 6/8 |
+
+Local and Conditional passed the test for direction. Uniform and Organized lost to the artificial pairs on both prompt changes. The smallest loss, 0.00056 percentage points on Uniform, disappears with rounding. None passed the separate requirement to retain half the original effect in all eight comparisons. At the end of reasoning the paired fit beat all controls on 118 to 127 of 127 projections across the eight tests. The [full tables](reports/cognition.md) include the weaker individual-state results. We have yet to establish transfer across unrelated architectures or a new set of questions.
+
+### Which repairs helped independent searches?
+
+**Every learned repair increased completed searches on both narrower files. Ordinary training led on each.** This reverses the ranking from the isolated projections, where real pairs beat ordinary training on every average change. Neither paired repair met the [predeclared requirements](ACTIVATIONS.md#can-a-prediction-of-the-missing-coordinates-be-folded-into-the-smaller-weights). These are development tests using the two existing simulated catalogs. Each student chose its own actions with 24 tokens per turn. The 120B teacher had 768. None of these corrections received teacher labels or an intact model at inference.
+
+| Removed group | Fit | Searches /192 | Gained | Lost | Parent successes missed | Teacher successes missed | Reading /48 | Earlier readings lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| None | 3.25B parent | 136 | — | — | 0 | 56 | 41 | — |
+| 11 | Unmodified | 33 | — | — | 108 | 156 | 29 | — |
+| 11 | Real pairs | 42 | 23 | 14 | 100 | 147 | 34 | 0 |
+| 11 | Artificial pairs | 39 | 20 | 14 | 102 | 150 | 33 | 0 |
+| 11 | Ordinary states | 43 | 24 | 14 | 99 | 147 | 31 | 1 |
+| 4 | Unmodified | 75 | — | — | 67 | 115 | 37 | — |
+| 4 | Real pairs | 98 | 37 | 14 | 46 | 92 | 41 | 1 |
+| 4 | Artificial pairs | 101 | 40 | 14 | 43 | 88 | 42 | 1 |
+| 4 | Ordinary states | 103 | 38 | 10 | 40 | 87 | 42 | 1 |
+| — | 120B teacher | 188 | — | — | — | 0 | 48 | — |
+
+Gains and losses compare with the unmodified cut for that group. Counts of missing successes use the exact cases each reference solved. The best repair on group 4 kept 101 of 188 teacher search successes and solved two others. It gained five searches on the first catalog and 23 on the second. It also lost two readings the 3.25B parent got right, despite a higher total. Both zero edits and both rollbacks reproduced the corresponding unmodified actions.
+
+**The same training method can change different decisions.** With real pairs, group 11's correct openings rose from 84 to 117. Yet it made 29 unnecessary requests after gathering all the evidence, up from zero. On group 4 those requests fell from 31 to six. That accounted for 20 of the 37 new completions. On the 94 cases where both versions asked for exactly the right evidence and tried to answer, the number correct fell from 62 to 61. All 23 net gains came on the second catalog. The [stage counts](ACTIVATIONS.md#which-part-of-an-independent-search-changes-after-repair) separate failure to find the evidence from failure to stop.
+
+**What did we save?** The parent stores 3,245,718,528 parameters and 1,523,447,040 bytes. Each repaired student stores 2,982,891,264 parameters and 1,412,466,560 bytes including the adapter. With ordinary training on group 4 the reported runtime buffers fell from 3,370.27 to 3,279.56 MiB, while generation across both catalogs took 23.67 seconds against 20.48 for the parent. The number of actions varied. These are single measurements of total work, with no demonstrated latency gain. The [full comparisons](reports/cognition.md) report timing and paired losses for each fit. Reasoning and play on these files still need separate checks.
+
+**The first attention layer is a separate possibility.** All 127 weight edits start after the first attention calculation. By then, the smaller token embedding has already affected that calculation. A [new intervention](ACTIVATIONS.md#can-repairing-only-the-first-attention-layer-protect-the-rest-of-the-model) supplies the retained coordinates from the parent just after the first attention operation at every position. All later calculations use the smaller model. A control moves the same correction by one position within the sequence. We verified that the substitution reached the intended boundary on two short CPU inputs per cut, changed the later computations and reversed exactly. The 256-history comparison is pending.
+
+If the effect lasts, the missing input embedding columns, normalization gains and first query, key and value columns would take 15,371,264 bytes in their current formats. That estimate excludes file headers and the cost of runtime support. The current diagnostic requires the parent. It cannot be counted as a standalone deployment.
+
+### Can predicting the hidden value tell a student when to stop?
+
+**The signed prediction failed in both students.** The earlier game experiment used only whether the 120B teacher knew a bit after a probe. This time we [kept the teacher's value as well](ACTIVATIONS.md#can-a-student-tell-whether-it-knows-a-bit-by-predicting-its-value). We coded a definite zero as −1, an unknown bit as 0 and a definite one as +1. The two remaining rows are equally likely. If the student can predict the mean of the signed bit, squaring that prediction should reveal certainty. The teacher agreed with exact enumeration on all 96 fitting cases, so its labels offer no demonstrated advantage over a solver.
+
+We tested the input to the last feed-forward block on eight other boards with different connections between their rows. In 64 matched cases, changing the goal changes whether the available evidence is enough. Each reported switch requires assigning higher confidence to the right goal. The control flips the bit labels on half the relevant training boards, preserving the location of every unknown. We tried all 1,296 balanced sign reversals.
+
+| Student | Switches /64 | Control 95th percentile | Direct certainty | Paired certainty | Correct signs /96 | Exact four-echo tables /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| Guided | 35 | 38 | 44 | 40 | 50 | 4 |
+| Peak | 37 | 38 | 39 | 42 | 46 | 4 |
+
+Neither student reached 48 switches or solved an entire board. We also checked features after the activation function. The switch scores fell to 30 and 36. These are predictions from recorded activations. We stopped before writing this calculation to the student weights.
+
+### How strong was the teacher on the two new draws?
+
+**The 120B teacher solved 81 of 96 unaided question pairs, 16 of 16 supplied-evidence pairs and 24 of 24 games.** The two unaided draws scored 42 and 39 out of 48. Both members of each pair had to be correct. The teacher got all sixteen pairs in each of balance, order, grid and logic, thirteen riddles and four rule-induction pairs. Keeping every teacher success still leaves room to improve on rule induction.
+
+We [fixed seven student deployments before the new draws](ACTIVATIONS.md#do-the-improved-citations-preserve-tool-use-and-broad-reasoning). These include the 3.25B Joint model and three variants of each 2.63B student. The teacher could stop within 768 tokens and each student must succeed in both request orders under that ceiling, with space reserved for its final answer. Students receive no teacher answer. The teacher generated 100,004 tokens in 1,113.15 seconds of generation. The [running comparison](reports/cognition.md) separates teacher successes kept and missed from extra successes by the students.
 
 ## What can we repeat across students and teachers?
 

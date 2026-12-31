@@ -543,6 +543,7 @@ def sequence_jobs():
                             import dense_fork_trial
                             import dense_fresh
                             import dense_fresh_trial
+                            import dense_game_signed
                             import dense_gate_decision
                             import dense_head_capture
                             import dense_head_factor
@@ -702,10 +703,12 @@ def sequence_jobs():
                             import dense_static_reason
                             import dense_station_forecast
                             import dense_station_trial
+                            import dense_stream_entry
                             import dense_stream_fold_trial
                             import dense_stream_path_report
                             import dense_stream_projection
                             import dense_stream_reconstruct
+                            import dense_stream_transfer
                             import dense_stream_trial
                             import dense_sufficiency_fit
                             import dense_super
@@ -1420,6 +1423,7 @@ def sequence_jobs():
                                     yield from dense_curve_trial.jobs()
                                     yield dense_curve_transfer.job()
                                     yield from dense_sufficiency_fit.jobs()
+                                    yield from dense_game_signed.jobs()
                                     yield action_traces[3]
                                     yield action_fit[3]
                                     yield split_fit[3]
@@ -1442,9 +1446,11 @@ def sequence_jobs():
                                     yield from (v for v in folds if v.command[-1] != "reason")
                                     yield from dense_value_sixteen.jobs()
                                     yield from dense_stream_projection.jobs()
+                                    yield from dense_stream_transfer.jobs()
                                     fresh_files = tuple(dense_value_draw.jobs())
                                     yield from fresh_files[:5]
                                     yield from dense_stream_path_report.jobs()
+                                    yield from dense_stream_entry.jobs()
                                     yield from fresh_files[5:]
                                     yield from dense_value_sites.jobs()
                                     yield from (v for v in stream if v.command[-1] == "reason")

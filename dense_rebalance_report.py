@@ -17,6 +17,7 @@ import dense_digit_head_report as source_digits
 import dense_digit_report as digits
 import dense_evidence_capture as evidence_states
 import dense_finish_context_report as endpoint
+import dense_game_signed as signed_game
 import dense_inherit_report as inherit
 import dense_memory_layout as memory_layout
 import dense_memory_margin as memory_margin
@@ -40,10 +41,13 @@ import dense_search_check as policy_check
 import dense_search_report as search_policy
 import dense_selector_report as selector
 import dense_station_report as station
+import dense_stream_entry as initial_attention
 import dense_stream_fold_trial as stream_folds
 import dense_stream_path_report as path_audit
 import dense_stream_projection as projection_audit
 import dense_stream_reconstruct as reconstruction
+import dense_stream_stages as search_stages
+import dense_stream_transfer as frozen_transfer
 import dense_stream_trial as stream_trial
 import dense_sufficiency_fit as sufficiency
 import dense_value_binding as value_binding
@@ -224,6 +228,7 @@ def report():
         *curve_physical.report(),
         *curve_transfer.report(),
         *sufficiency.report(),
+        *signed_game.report(),
         *memory_pair.report(),
         *memory_margin.report(),
         *curve_refit.report(),
@@ -247,6 +252,9 @@ def report():
         *reconstruction.report(),
         *stream_folds.fold.report(),
         *stream_folds.report(),
+        *search_stages.report(),
         *projection_audit.report(),
+        *frozen_transfer.report(),
         *path_audit.report(),
+        *initial_attention.report(),
     ]

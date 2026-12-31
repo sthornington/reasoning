@@ -48,6 +48,10 @@ elif [[ "${1:-}" == "--evidence-states" ]]; then
     script=dense_evidence_states.py
     ram=1750m
     shift
+elif [[ "${1:-}" == "--game-signed" ]]; then
+    script=dense_game_signed.py
+    ram=4g
+    shift
 elif [[ "${1:-}" == "--game-transfer" ]]; then
     script=dense_sufficiency_fit.py
     shift
@@ -77,6 +81,13 @@ elif [[ "${1:-}" == "--stream-projections" ]]; then
     shift
 elif [[ "${1:-}" == "--stream-path-score" ]]; then
     script=dense_stream_path_report.py
+    shift
+elif [[ "${1:-}" == "--stream-entry-score" ]]; then
+    script=dense_stream_entry.py
+    shift
+elif [[ "${1:-}" == "--stream-transfer" ]]; then
+    script=dense_stream_transfer.py
+    ram=5g
     shift
 elif [[ "${1:-}" == "--stream-plan" ]]; then
     script=dense_stream_plan.py
