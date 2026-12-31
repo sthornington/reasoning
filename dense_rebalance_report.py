@@ -21,6 +21,7 @@ import dense_rebalance_trial as deploy
 import dense_region_report as regions
 import dense_response_report as response
 import dense_role_readout as role_readout
+import dense_rotation_report as rotation
 import dense_search_check as policy_check
 import dense_search_report as search_policy
 import dense_selector_report as selector
@@ -180,4 +181,5 @@ def report():
         *policy_check.report(),
         *operands.report(),
         *role_readout.report(),
+        *rotation.report(),
     ]

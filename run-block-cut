@@ -48,6 +48,13 @@ elif [[ "${1:-}" == "--evidence-states" ]]; then
     script=dense_evidence_states.py
     ram=1750m
     shift
+elif [[ "${1:-}" == "--rotation-fit" ]]; then
+    script=dense_rotation_fit.py
+    shift
+elif [[ "${1:-}" == "--rotation-inputs" ]]; then
+    script=dense_rotation_cases.py
+    ram=1750m
+    shift
 elif [[ "${1:-}" == "--role-margin" ]]; then
     script=dense_role_readout.py
     shift

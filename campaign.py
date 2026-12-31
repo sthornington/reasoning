@@ -643,6 +643,8 @@ def sequence_jobs():
                             import dense_reversal_trial
                             import dense_role_readout
                             import dense_rollback
+                            import dense_rotation_cases
+                            import dense_rotation_trial
                             import dense_route_fit
                             import dense_route_native
                             import dense_route_trial
@@ -1342,17 +1344,26 @@ def sequence_jobs():
                                     yield from evidence_runs[:3]
                                     yield from dense_role_readout.jobs()
                                     yield from evidence_runs[3:]
+                                    yield from dense_rotation_cases.jobs()
                                     yield from large_donor[26:28]
+                                    rotation = list(dense_rotation_trial.sequence())
+                                    yield from rotation[:4]
+                                    yield from rotation[10:14]
                                     policy = list(dense_search_trial.sequence())
                                     yield from policy[:3]
                                     yield policy[26]
                                     yield from policy[3:5]
                                     yield policy[27]
                                     yield policy[5]
+                                    yield from rotation[4:10]
+                                    yield from rotation[14:20]
                                     yield from dense_citation_capture.jobs()
                                     yield from policy[6:10]
                                     yield from policy[28:30]
                                     yield from dense_search_check.jobs()
+                                    yield from rotation[21:23]
+                                    yield from rotation[29:31]
+                                    yield from rotation[37:39]
                                     yield from station_runs[10:14]
                                     yield from preservation[12:24]
                                     yield from ready_runs[10:14]
@@ -1361,6 +1372,7 @@ def sequence_jobs():
                                     yield from large_donor[6:10]
                                     yield from operands[5:7]
                                     yield operands[13]
+                                    yield rotation[20]
                                     yield station_runs[44]
                                     yield from preservation[24:28]
                                     yield small_donor[26]
@@ -1369,6 +1381,9 @@ def sequence_jobs():
                                     yield from ready_runs[14:26]
                                     yield from policy[10:26]
                                     yield from policy[30:38]
+                                    yield from rotation[23:29]
+                                    yield from rotation[31:37]
+                                    yield from rotation[39:]
                                     yield from battery_runs[8:14]
                                     yield from output_cues[8:10]
                                     yield from parcels[5:9]
