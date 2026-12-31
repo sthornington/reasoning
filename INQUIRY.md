@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[The same ten starting tokens on all 24 games](#can-the-smaller-writer-recover-with-a-few-early-choices) raised correct move orders from ten to 21 when we ignored spaces.** Only two answers met the actual game rules. Correcting four early choices separately for each game yielded three exact answers, far short of the twelve obtained with the wider model's complete work.
+
 **[Giving the smaller model the wider model's work](#does-the-smaller-model-lose-the-game-while-working-or-while-answering) raised exact final answers from one to twelve in 24 games and [from one to ten on a second panel](#did-the-work-transfer-repeat-on-different-games).** Changing the attention memory or final answer reader alone left it at one on each panel. The work itself may contain the solution. The [sorted weights](#does-sorting-the-adapter-directions-preserve-searches) improved net search scores at both widths under one method but still lost earlier successes.
 
 **[Four smaller files reproduced a first-token edit](#does-the-first-token-result-repeat-at-263b) within 3.27% to 6.06% relative squared error.** The underlying files still lost most of the wider model's [independent searches](#what-did-removing-feed-forward-channels-cost-on-complete-searches). At 2.63B the two channel layouts gave very different results for finding and reading evidence.
@@ -1483,6 +1485,25 @@ We verified all 42 available original replies for matching prompts, re-created b
 On the second panel wider work added ten exact answers but lost the smaller model's one original success. When we switched the three stages in all six possible orders, changing the writer added nine to eleven exact answers. Changing the memory added zero to two, and changing the reader added zero or one. The direction of the writer effect survived removing spaces. Switching the last thirteen layers of attention memory helped the smaller reader by two exact answers on each panel when it already had the wider work. Without that work the same memory exchange added no exact answers.
 
 The wider model also used fewer work tokens on these games. The first panel took 12,008 tokens including transitions versus 17,268 in the smaller model. The second took 12,913 versus 16,156. These are two panels on one game family. The comparisons use privileged work and fixed observations. They identify a stage to investigate for compression, and do not establish that the smaller file can produce the useful work independently. See the [stage combinations and rollback checks](reports/cognition.md).
+
+**What if the student picked the observations?** We replayed the first 24 games using the smaller model's own history. Six histories changed. The smaller model still had one exact answer. Giving it the wider model's work raised that to fourteen, with thirteen gains and no losses. Ignoring spaces, correct orders rose from twelve to all 24. Supplying only wider memory or only the wider answer reader still left one exact answer. This checks sensitivity to observation choice on the same games. It adds no independent games to the sample.
+
+### Can the smaller writer recover with a few early choices?
+
+**Neither one nor four corrections recovered half the eleven new exact answers from the wider model's complete work.** We held the first panel's two observations fixed in each game. We let the 2.98B student generate its own work and replaced only the first few choices where it disagreed with the 3.25B writer. Replacements stopped by position 128 and counted against the original 768-token allowance. The student always wrote the final answer. For a control we used the next game with the same button names.
+
+| Work supplied | Changed tokens across 24 games | Exact /24 | Exact gained / lost | Of 11 new exact answers recovered | Correct ignoring spaces /24 | Other game exact / ignoring spaces |
+|---|---:|---:|---:|---:|---:|---:|
+| None | 0 | 1 | 0 / 0 | 0 | 10 | — |
+| Shared opening | 45 | 2 | 2 / 1 | 2 | 21 | — |
+| First disagreement | 24 | 1 | 1 / 1 | 1 | 16 | 1 / 16 |
+| First four | 96 | 3 | 2 / 0 | 1 | 20 | 1 / 18 |
+| Up to sixteen | 365 | 1 | 1 / 1 | 0 | 22 | 0 / 5 |
+| All within 128 positions | 428 | 1 | 1 / 1 | 1 | 21 | 0 / 4 |
+
+The first difference came at position two in fourteen games and position seven in ten, counting from zero. Both fall within the ten tokens shared by all 24 wider openings. That explains why a single change had the same effect with either donor. Using the entire shared opening fixed twelve move orders and broke one when we ignored spaces. Nineteen of its 21 correct orders still failed the exact test because of spaces. Restoring the original model restored its original replies.
+
+We identified the common opening using these same 24 games. A useful follow-up is to freeze it in advance, play new games from the start without a donor and measure exact answers separately from an explicit space-removal rule. Neither conditional scores nor a formatting repair alone establish that the weights retained the reasoning. See the [intervention protocol](ACTIVATIONS.md#can-a-few-early-decisions-replace-the-wider-models-complete-work) and [aggregate controls](reports/cognition.md).
 
 ### Does sorting the adapter directions preserve searches?
 

@@ -56897,6 +56897,7 @@ Use the smaller file throughout as the reference. Replace only the model writing
 | Panel | Skill | Teacher | Narrow kept | Work + | Work − | Memory + | Memory − | Answer + | Answer − |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | wide | games | 24 | 1 | 11 | 0 | 0 | 0 | 0 | 0 |
+| narrow | games | 24 | 1 | 13 | 0 | 0 | 0 | 0 | 0 |
 | repeat | games | 24 | 1 | 10 | 1 | 0 | 0 | 0 | 0 |
 
 Start with the narrow file and change the three stages to wide in each of six orders. Each stage shows its mean change in teacher successes and the smallest and largest change. The three unrounded means sum to the wide minus narrow gap. A change that depends on order signals interaction between stages. Spaces is diagnostic.
@@ -56905,6 +56906,8 @@ Start with the narrow file and change the three stages to wide in each of six or
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | wide | games | 11 | 11.33 | 11 | 13 | 0.33 | 0 | 2 | -0.67 | -2 | 0 |
 | wide | spaces | 11 | 11.50 | 9 | 13 | 1.00 | 0 | 4 | -1.50 | -2 | 1 |
+| narrow | games | 15 | 14.33 | 13 | 15 | 0.33 | 0 | 2 | 0.33 | 0 | 2 |
+| narrow | spaces | 12 | 12.17 | 11 | 14 | 0.67 | 0 | 2 | -0.83 | -2 | 0 |
 | repeat | games | 11 | 10.17 | 9 | 11 | 0.67 | 0 | 2 | 0.17 | 0 | 1 |
 | repeat | spaces | 8 | 8.67 | 8 | 9 | -0.33 | -1 | 0 | -0.33 | -1 | 0 |
 
@@ -56928,6 +56931,22 @@ Each row names the writer, the memory source and the answer reader. When the mem
 | wide | games | narrow | values | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 11 | 10 |
 | wide | games | narrow | first 13 | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 11 | 10 |
 | wide | games | narrow | last 13 | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 11 | 11 |
+| narrow | games | wide | wide | wide | 16 | 16 | 8 | 0 | 15 | 0 | 0 | 0 | 24 |
+| narrow | games | wide | wide | narrow | 16 | 16 | 8 | 0 | 15 | 0 | 0 | 0 | 24 |
+| narrow | games | wide | narrow | wide | 16 | 16 | 8 | 0 | 15 | 0 | 1 | 1 | 24 |
+| narrow | games | wide | narrow | narrow | 14 | 14 | 10 | 0 | 13 | 0 | 0 | 2 | 24 |
+| narrow | games | wide | keys | narrow | 15 | 15 | 9 | 0 | 14 | 0 | 0 | 1 | 24 |
+| narrow | games | wide | values | narrow | 15 | 15 | 9 | 0 | 14 | 0 | 0 | 1 | 24 |
+| narrow | games | wide | first 13 | narrow | 14 | 14 | 10 | 0 | 13 | 0 | 0 | 2 | 24 |
+| narrow | games | wide | last 13 | narrow | 16 | 16 | 8 | 0 | 15 | 0 | 0 | 0 | 24 |
+| narrow | games | narrow | wide | wide | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 15 | 12 |
+| narrow | games | narrow | wide | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 15 | 13 |
+| narrow | games | narrow | narrow | wide | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 15 | 10 |
+| narrow | games | narrow | narrow | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 15 | 12 |
+| narrow | games | narrow | keys | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 15 | 13 |
+| narrow | games | narrow | values | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 15 | 12 |
+| narrow | games | narrow | first 13 | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 15 | 12 |
+| narrow | games | narrow | last 13 | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 15 | 13 |
 | repeat | games | wide | wide | wide | 12 | 12 | 12 | 0 | 12 | 1 | 0 | 0 | 24 |
 | repeat | games | wide | wide | narrow | 12 | 12 | 12 | 0 | 12 | 1 | 1 | 1 | 24 |
 | repeat | games | wide | narrow | wide | 11 | 11 | 13 | 0 | 11 | 1 | 1 | 2 | 24 |
@@ -56951,6 +56970,8 @@ Prefix tokens include the transition to the answer. Limit and early count forced
 |---|---|---:|---:|---:|
 | wide | wide | 12008 | 8 | 0 |
 | wide | narrow | 17268 | 23 | 0 |
+| narrow | wide | 12017 | 7 | 0 |
+| narrow | narrow | 17268 | 23 | 0 |
 | repeat | wide | 12913 | 10 | 0 |
 | repeat | narrow | 16156 | 21 | 0 |
 
@@ -56959,7 +56980,30 @@ Elapsed time includes both model loads, work generation, re-encoding, exchanges 
 | Panel | Prompts | Seconds |
 |---|---:|---:|
 | wide | 24 | 141.79 |
+| narrow | 24 | 140.23 |
 | repeat | 24 | 142.12 |
+
+**How many early disagreements must the wider model correct?** [Prefix experiment](ACTIVATIONS.md#can-a-few-early-decisions-replace-the-wider-models-complete-work). The small model resumes independent generation at the override limit or after at most 128 work positions. These are fixed game histories. A prefix can contain clues or even an inferred answer. Common counts initial tokens shared by all 24 wider paths on that panel. Whole gains count new exact answers with the wider work and smaller reader. To pass a limit must reproduce at least half of those gains, beat the unrelated donor in exact responses and lose no correct replies. Runtime includes all interventions and both original loads.
+
+| Panel | Common | Whole gains | One passed | Four passed | Seconds |
+|---|---:|---:|---:|---:|---:|
+| wide | 10 | 11 | no | no | 263.30 |
+
+Other uses the next game with the same button names in panel order. Numbers refer to the allowed count of different token choices. First128 uses the whole available prefix up to 128 positions. Gain and loss compare with the unassisted smaller model. Recovered counts the whole-work gains kept by this intervention. Cases counts how many replies were directly steered. First and last are the minimum and maximum positions of the first changed choice, starting from zero. Output tokens include the choices supplied by the donor.
+
+| Panel | Arm | Exact | Spaces allowed | Gain | Lost | Recovered | Cases | Overrides | First | Last | Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide | base | 1 | 10 | 0 | 0 | 0 | 0 | 0 | — | — | 17364 |
+| wide | common | 2 | 21 | 2 | 1 | 2 | 24 | 45 | 2 | 7 | 15546 |
+| wide | one | 1 | 16 | 1 | 1 | 1 | 24 | 24 | 2 | 7 | 16965 |
+| wide | four | 3 | 20 | 2 | 0 | 1 | 24 | 96 | 2 | 7 | 14905 |
+| wide | sixteen | 1 | 22 | 1 | 1 | 0 | 24 | 365 | 2 | 7 | 14269 |
+| wide | first128 | 1 | 21 | 1 | 1 | 1 | 24 | 428 | 2 | 7 | 14776 |
+| wide | other1 | 1 | 16 | 1 | 1 | 1 | 24 | 24 | 2 | 7 | 16965 |
+| wide | other4 | 1 | 18 | 0 | 0 | 0 | 24 | 96 | 2 | 7 | 15529 |
+| wide | other16 | 0 | 5 | 0 | 1 | 0 | 24 | 374 | 2 | 7 | 15801 |
+| wide | other128 | 0 | 4 | 0 | 1 | 0 | 24 | 490 | 2 | 7 | 16238 |
+| wide | reset | 1 | 10 | 0 | 0 | 0 | 0 | 0 | — | — | 17364 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 
