@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**The clearest remaining failure is a wrong verdict even with the right evidence.** On 39 [matched pairs](#what-if-both-files-found-and-cited-the-same-evidence), both the compact Union and wide Dual made the right calls and cited the right records. The longer-budget teacher solved all 39 pairs. Dual solved 26 and Union 11. Union answered YES to both opposite questions in 28 pairs. These results are from two offline development catalogs.
+
+**One shared compact model solved 63 searches out of 192 with all its retained channels active.** Using the same file to [change the active channels after the first lookup](#did-switching-channels-help-the-shared-model) solved 49 in the predicted order and 16 in reverse. Each original compact file on its own solved 31 on this runner. The shared file costs 20.3 MB more than either one. It still missed 127 of the 188 searches the longer-budget teacher solved.
+
 **A layer can be important to the intact student and a poor place to restore capacity after compression.** In a [one-layer experiment](#does-reversing-the-most-damaging-cut-repair-the-model), narrowing layer 12 in wide Dual reduced sensitivity to a name change by 2.69 log-odds units. Restoring it in the compact model gave no clear improvement. Ranking layers directly in the compressed model picked the better repair in all six groups on the second set of names. This measures the first token of a decision.
 
 **Two different sets of weights helped at different stages of a search.** In an [experiment exchanging the opening action](#does-the-order-of-the-two-files-matter), one compact file chose the first call and the other completed the search. That order solved 51 of 192 searches. Reversing it solved 16. The files on their own solved 31 and 33. This tells us where to look for damage. We needed two files, and even the better order fell well short of wider Dual's 124.
@@ -11450,6 +11454,78 @@ We exported four [equally sized models](reports/cognition.md#can-a-single-compac
 The [switching test](ACTIVATIONS.md#can-one-shared-model-support-both-the-opening-and-the-follow-up) uses the same Union model and adapter throughout. A 130-byte list identifies the channel blocks that differ between the two placements. The runner changes only those gate weights after a lookup. It sees whether a tool has been called and receives no hint about which tool is correct. It stores the original gate blocks and two work buffers in 13.54 MiB of extra host memory. This extra memory is also reserved in the static Union control.
 
 We reran the separate physical files on the same inference engine, clearing prompt memory before each batch. Both scored 31 of 192 searches with identical actions in reverse request order. Contrast kept 31 of the longer-budget teacher's 188 successes and the two-exchange file kept 29. The latter gained 18 and lost 20 relative to Contrast. Changes in batching can affect individual decisions, so the original server run is a separate comparison.
+
+### Did switching channels help the shared model?
+
+**The predicted order beat both constant masks and the reverse order. Leaving all retained channels active worked better still.** All rows below use the same Union file. The Contrast mask switches off blocks in layers 0 and 25. The two-exchange mask switches off blocks in layers 5 and 22. Each intervention silences 2,560 channels per affected layer. All switching occurs between actions.
+
+| First action | Follow-up | Searches /192 | Teacher kept at 24 /47 | Teacher kept at 768 /188 | Readings /48 |
+|---|---|---:|---:|---:|---:|
+| All active | All active | 63 | 20 | 61 | 24 |
+| Contrast | Contrast | 33 | 14 | 33 | 15 |
+| Two exchanges | Two exchanges | 30 | 4 | 29 | 21 |
+| Two exchanges | Contrast | 49 | 16 | 48 | 21 |
+| Contrast | Two exchanges | 16 | 4 | 16 | 15 |
+| All active after rollback | All active | 63 | 20 | 61 | 24 |
+
+Among the longer-budget teacher's 188 successes, the forward switch got 110 openings right, gathered complete evidence in 104 and finished 48 correctly. Leaving everything active raised those counts to 133, 131 and 61. Even then 70 searches reached the evidence but missed the requirements for a minimal grounded decision.
+
+The forward switch gained 37 teacher successes over the reverse order and lost five. The net difference was 32 with a 95% interval of 20 to 44. Against all channels active, the forward switch gained six and lost 19, a net difference of −13 with an interval from −23 to −4. The [paired comparisons](reports/cognition.md#can-a-single-compact-model-use-different-channels-before-and-after-a-lookup) resample exhibit names within each catalog. Against the constant Contrast mask, the advantage was inconclusive at equal teacher and student budgets of 24 tokens per action.
+
+Both switching orders had 106 matched first lookups with the corresponding constant finishing mask. Every subsequent path matched. After restoring all affected weights, the static run repeated all 240 paths. Every policy repeated its actions in the other request order. Comparing the constant masks to the real six-wide files still revealed 18 changed paths for Contrast and 11 for the two-exchange placement.
+
+The runner allocated 3,411.16 MiB of buffers plus the host gate memory. On the first request order, all channels active took 26.90 seconds for 5,100 generated tokens. The forward switch took 27.09 seconds for 5,107 tokens. Its five weight changes, including reset and byte checks, took 10.16 milliseconds in total. Timings cover inference in batches and exclude model loading, external tool latency and scoring. Buffer sizes do not establish peak memory on a Mac.
+
+### Did the layer rankings predict complete searches?
+
+**The main prediction failed.** Restore and Low cost the same. The layers selected for high sensitivity repair produced 42 complete searches. The lowest-ranked choices produced 62. Restore did better on supplied readings. Union finished one more search than Low and shared the same number of successes with the longer-budget teacher.
+
+| File | All searches /192 | Kept at 24 /47 | Kept at 768 /188 | Readings /48 | Pairs /96 | Buffers MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Dual | 127 | 38 | 123 | 40 | 52 | 3,585.38 | 30.48 |
+| Contrast | 31 | 13 | 31 | 16 | 8 | 3,391.78 | 25.41 |
+| Two exchanges | 31 | 4 | 29 | 23 | 0 | 3,391.78 | 24.68 |
+| Union | 63 | 20 | 61 | 24 | 11 | 3,411.16 | 26.90 |
+| Restore | 42 | 13 | 41 | 29 | 7 | 3,411.16 | 20.58 |
+| Damage | 49 | 17 | 48 | 22 | 7 | 3,411.16 | 27.59 |
+| Low | 62 | 15 | 61 | 18 | 11 | 3,411.16 | 26.90 |
+
+Relative to Low, Restore gained 16 and lost 36 searches within the longer-budget teacher's successes. The net change was −20, with a 95% interval from −32 to −8. At equal budgets the change was −2, with an interval from −7 to +3. The loss appeared early. Restore made 76 correct first calls among the 188 teacher successes, compared with 120 for Low. Early exits can shorten inference. The [full results](reports/cognition.md#can-a-single-compact-model-use-different-channels-before-and-after-a-lookup) include tokens, both budgets and controls.
+
+### Why did a more sensitive file make worse decisions?
+
+**The weight edit moved the intended signal in the exported file. The model still chose the wrong side of the decision.** On the 12 check names, Restore separated wrong cards from matching cards by 1.97 more log-odds units than Low, with a paired 95% interval of 1.52 to 2.43. Yet Restore favored the alternative to requesting a fresh card even when the card had the wrong name. The signed separation alone misses this failure.
+
+| File | FACT preference on a wrong card | FACT preference on a matching card | Difference | Correct starts /96 | Complete quartets /24 |
+|---|---:|---:|---:|---:|---:|
+| Contrast | −1.76 | −2.98 | 1.22 | 34 | 0 |
+| Union | −0.95 | −3.06 | 2.12 | 54 | 5 |
+| Restore | −1.97 | −4.35 | 2.38 | 33 | 0 |
+| Damage | −0.35 | −1.91 | 1.57 | 65 | 11 |
+| Low | +0.11 | −0.30 | 0.41 | 54 | 0 |
+
+The first two columns compare FACT against the appropriate alternative and average the two observation conditions. Correct starts require winning against the whole vocabulary and include no-card prompts. Averages can conceal failure in one condition. Even Damage, which completed the most quartets here, solved fewer autonomous searches than Union or Low. The tasks share a format but use different exhibits.
+
+**Some layer effects changed sign when combined.** For Damage, adding the separate restoration effects predicted a change of −0.285 relative to Contrast. The simultaneous gate test measured +0.376 and the reloaded file gave +0.347. For Restore, adding the effects predicted +1.667, but the joint test gave +1.209 and the file +1.159. The [paired measurements](reports/cognition.md#do-the-joint-repairs-behave-like-the-individual-changes) distinguish interactions between the layers from the change caused by physical export. The next selection evaluates complete layer pairs and includes a rule that penalizes the worst decision in each quartet.
+
+### What if both files found and cited the same evidence?
+
+Each search pair asks two opposite questions about the same measurement. A correct comparison must change the verdict. Of Union's 131 searches with a correct opening and sufficient evidence among the longer-budget teacher's successes, 61 passed. Another 18 returned a correct answer with an unnecessary lookup. In 51, the card and value were correct but the verdict was wrong. One more gave the wrong measurement.
+
+We then required the calls and citations to be right on **both** versions, and the 768-token teacher to have solved both. Each row retains only pairs meeting these conditions in both Dual and the named file. The eligible cases differ across rows.
+
+| File | Shared pairs | Dual solved | File solved | Gained | Lost | Said YES twice |
+|---|---:|---:|---:|---:|---:|---:|
+| Contrast | 17 | 11 | 8 | 2 | 5 | 9 |
+| Two exchanges | 21 | 16 | 0 | 0 | 16 | 21 |
+| Union | 39 | 26 | 11 | 2 | 17 | 28 |
+| Restore | 24 | 17 | 7 | 0 | 10 | 17 |
+| Damage | 27 | 16 | 7 | 0 | 9 | 20 |
+| Low | 32 | 22 | 11 | 2 | 13 | 19 |
+
+Across all 96 pairs the forward switch solved 12 and the static union 11. More successful individual searches did not imply better performance on opposite questions. Wide Dual itself solved 52 pairs. The 768-token teacher solved 93 and the 24-token teacher solved 14. These gaps leave no evidence of broad conservation.
+
+The [numerical test](ACTIVATIONS.md#which-restored-layers-make-the-verdict-respond-to-a-changed-number) supplies an identical two-call history for each question, varies either the measurement or the threshold and reverses the requested relation. We will [compare all 66 eligible layer pairs](reports/cognition.md#which-layer-pairs-restore-sensitivity-to-numerical-comparisons) on new examples. A constant preference for YES cancels from the signed comparison score. A separate measure checks the weakest answer among each set of four.
 
 ### Can the two students follow a change of rule?
 

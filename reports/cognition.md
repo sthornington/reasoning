@@ -46192,6 +46192,99 @@ Each action receives 24 tokens. The runner uses 12 lanes, clears prompt memory b
 |---|---:|---:|---:|---:|---:|---:|
 | contrast | 188 | 56 | 53 | 31 | 31 | 16 |
 | two | 188 | 111 | 72 | 29 | 31 | 23 |
+| union | 188 | 133 | 131 | 61 | 63 | 24 |
+| union / always-c | 188 | 56 | 53 | 33 | 33 | 15 |
+| union / always-x | 188 | 110 | 70 | 29 | 30 | 21 |
+| union / forward | 188 | 110 | 104 | 48 | 49 | 21 |
+| union / reverse | 188 | 56 | 33 | 16 | 16 | 15 |
+| union / reset | 188 | 133 | 131 | 61 | 63 | 24 |
+| dual | 188 | 162 | 162 | 123 | 127 | 40 |
+| restore | 188 | 76 | 72 | 41 | 42 | 29 |
+| low | 188 | 120 | 111 | 61 | 62 | 18 |
+| damage | 188 | 118 | 117 | 48 | 49 | 22 |
+
+Compare the constant gate interventions with the corresponding smaller physical files. Changed counts any action or token-count difference on a complete path. Gains and losses count all successes relative to the physical file.
+
+| Physical file | Changed /240 | Search gains | Search losses | Reading gains | Reading losses |
+|---|---:|---:|---:|---:|---:|
+| contrast | 18 | 2 | 0 | 1 | 2 |
+| two | 11 | 0 | 1 | 0 | 2 |
+
+For each switching policy compare against using its finishing mask throughout. The opening call needs the same tool and key to count as matched. Matching calls must then yield identical continuations.
+
+| Policy | Opening lookups | Matched | Changed afterward |
+|---|---:|---:|---:|
+| forward | 186 | 106 | 0 |
+| reverse | 198 | 106 | 0 |
+
+Count the teacher's successful searches gained and lost by the first policy relative to the second. For the 95% intervals on the net count, resample 12 exhibit names with replacement in each catalog independently, keeping all questions from a name together. These 2,000 paired resamples describe variation across these development exhibits. They do not cover selection on similar data or transfer to another task.
+
+| First | Second | Teacher budget | Gained | Lost | Net | 95% interval |
+|---|---|---:|---:|---:|---:|---|
+| union / forward | union / reverse | 24 | 13 | 1 | 12 | +5 to +19 |
+| union / forward | union / reverse | 768 | 37 | 5 | 32 | +20 to +44 |
+| union / forward | union / always-c | 24 | 3 | 1 | 2 | -2 to +6 |
+| union / forward | union / always-c | 768 | 17 | 2 | 15 | +6 to +24 |
+| union / forward | union / always-x | 24 | 12 | 0 | 12 | +7 to +19 |
+| union / forward | union / always-x | 768 | 27 | 8 | 19 | +10 to +29 |
+| union / forward | union | 24 | 0 | 4 | -4 | -8 to -1 |
+| union / forward | union | 768 | 6 | 19 | -13 | -23 to -4 |
+| restore | low | 24 | 3 | 5 | -2 | -7 to +3 |
+| restore | low | 768 | 16 | 36 | -20 | -32 to -8 |
+| restore | damage | 24 | 3 | 7 | -4 | -11 to +2 |
+| restore | damage | 768 | 20 | 27 | -7 | -18 to +4 |
+| restore | union | 24 | 0 | 7 | -7 | -13 to -3 |
+| restore | union | 768 | 14 | 34 | -20 | -28 to -12 |
+
+We examined final actions after a correct opening and sufficient evidence on searches the longer-budget teacher solved. Extra means a grounded correct answer with unnecessary calls. Wrong verdict requires the right card and measurement. A citation error takes priority over a simultaneous verdict error. Unfinished covers additional lookups without a final answer, invalid output and truncation.
+
+| File and policy | Reached evidence | Solved | Extra | Wrong verdict | Bad citation | Unfinished |
+|---|---:|---:|---:|---:|---:|---:|
+| contrast | 53 | 31 | 3 | 18 | 0 | 1 |
+| two | 72 | 29 | 6 | 36 | 0 | 1 |
+| union | 131 | 61 | 18 | 51 | 1 | 0 |
+| union / always-c | 53 | 33 | 3 | 17 | 0 | 0 |
+| union / always-x | 70 | 29 | 6 | 34 | 0 | 1 |
+| union / forward | 104 | 48 | 13 | 40 | 0 | 3 |
+| union / reverse | 33 | 16 | 0 | 16 | 0 | 1 |
+| union / reset | 131 | 61 | 18 | 51 | 1 | 0 |
+| dual | 162 | 123 | 10 | 28 | 1 | 0 |
+| restore | 72 | 41 | 1 | 30 | 0 | 0 |
+| low | 111 | 61 | 4 | 42 | 3 | 1 |
+| damage | 117 | 48 | 11 | 42 | 2 | 14 |
+
+As a separate reasoning check, pair all 192 searches by exhibit and evidence condition. Each pair asks complementary questions about the same measurement. Supported requires the exact calls and the correct citations in both versions. The next three columns count identical answers and two reversed but incorrect verdicts among supported pairs. Solved requires both decisions correct. The supported subset can differ across files.
+
+| File and policy | Supported | YES twice | NO twice | Both wrong | Solved /96 | Kept at 24 /14 | Kept at 768 /93 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| contrast | 17 | 9 | 0 | 0 | 8 | 3 | 8 |
+| two | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
+| union | 41 | 30 | 0 | 0 | 11 | 3 | 11 |
+| union / always-c | 17 | 9 | 0 | 0 | 8 | 3 | 8 |
+| union / always-x | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
+| union / forward | 33 | 21 | 0 | 0 | 12 | 3 | 12 |
+| union / reverse | 10 | 10 | 0 | 0 | 0 | 0 | 0 |
+| union / reset | 41 | 30 | 0 | 0 | 11 | 3 | 11 |
+| dual | 71 | 8 | 9 | 2 | 52 | 10 | 50 |
+| restore | 29 | 22 | 0 | 0 | 7 | 3 | 7 |
+| low | 39 | 26 | 2 | 0 | 11 | 2 | 11 |
+| damage | 30 | 23 | 0 | 0 | 7 | 0 | 7 |
+
+Restrict each comparison to the same pairs where both files made the minimal calls and cited the correct card and measurement twice, and the 768-token teacher solved both questions. Gains and losses are relative to wide Dual. This selection isolates the remaining verdict gap on shared evidence. It excludes failures to reach that evidence.
+
+| File and policy | Shared pairs | Dual solved | File solved | Gained | Lost | File said YES twice |
+|---|---:|---:|---:|---:|---:|---:|
+| contrast | 17 | 11 | 8 | 2 | 5 | 9 |
+| two | 21 | 16 | 0 | 0 | 16 | 21 |
+| union | 39 | 26 | 11 | 2 | 17 | 28 |
+| union / always-c | 17 | 11 | 8 | 2 | 5 | 9 |
+| union / always-x | 21 | 16 | 0 | 0 | 16 | 21 |
+| union / forward | 31 | 20 | 12 | 2 | 10 | 19 |
+| union / reverse | 10 | 7 | 0 | 0 | 7 | 10 |
+| union / reset | 39 | 26 | 11 | 2 | 17 | 28 |
+| restore | 24 | 17 | 7 | 0 | 10 | 17 |
+| low | 32 | 22 | 11 | 2 | 13 | 19 |
+| damage | 27 | 16 | 7 | 0 | 9 | 20 |
 
 The task suffix gives the teacher budget per action. Gained and lost compare individual teacher successes against the physical Contrast cut on this runner.
 
@@ -46205,6 +46298,48 @@ The task suffix gives the teacher budget per action. Gained and lost compare ind
 | two | reading · 24 | 23 | 33 | 12 | 21 | 4 | 3 |
 | two | search · 768 | 31 | 188 | 29 | 159 | 18 | 20 |
 | two | reading · 768 | 23 | 48 | 23 | 25 | 10 | 3 |
+| union | search · 24 | 63 | 47 | 20 | 27 | 7 | 0 |
+| union | reading · 24 | 24 | 33 | 13 | 20 | 4 | 2 |
+| union | search · 768 | 63 | 188 | 61 | 127 | 32 | 2 |
+| union | reading · 768 | 24 | 48 | 24 | 24 | 10 | 2 |
+| union / always-c | search · 24 | 33 | 47 | 14 | 33 | 1 | 0 |
+| union / always-c | reading · 24 | 15 | 33 | 10 | 23 | 1 | 2 |
+| union / always-c | search · 768 | 33 | 188 | 33 | 155 | 2 | 0 |
+| union / always-c | reading · 768 | 15 | 48 | 15 | 33 | 1 | 2 |
+| union / always-x | search · 24 | 30 | 47 | 4 | 43 | 1 | 10 |
+| union / always-x | reading · 24 | 21 | 33 | 11 | 22 | 3 | 3 |
+| union / always-x | search · 768 | 30 | 188 | 29 | 159 | 18 | 20 |
+| union / always-x | reading · 768 | 21 | 48 | 21 | 27 | 8 | 3 |
+| union / forward | search · 24 | 49 | 47 | 16 | 31 | 3 | 0 |
+| union / forward | reading · 24 | 21 | 33 | 11 | 22 | 3 | 3 |
+| union / forward | search · 768 | 49 | 188 | 48 | 140 | 18 | 1 |
+| union / forward | reading · 768 | 21 | 48 | 21 | 27 | 8 | 3 |
+| union / reverse | search · 24 | 16 | 47 | 4 | 43 | 1 | 10 |
+| union / reverse | reading · 24 | 15 | 33 | 10 | 23 | 1 | 2 |
+| union / reverse | search · 768 | 16 | 188 | 16 | 172 | 4 | 19 |
+| union / reverse | reading · 768 | 15 | 48 | 15 | 33 | 1 | 2 |
+| union / reset | search · 24 | 63 | 47 | 20 | 27 | 7 | 0 |
+| union / reset | reading · 24 | 24 | 33 | 13 | 20 | 4 | 2 |
+| union / reset | search · 768 | 63 | 188 | 61 | 127 | 32 | 2 |
+| union / reset | reading · 768 | 24 | 48 | 24 | 24 | 10 | 2 |
+| dual | search · 24 | 127 | 47 | 38 | 9 | 25 | 0 |
+| dual | reading · 24 | 40 | 33 | 30 | 3 | 19 | 0 |
+| dual | search · 768 | 127 | 188 | 123 | 65 | 97 | 5 |
+| dual | reading · 768 | 40 | 48 | 40 | 8 | 26 | 2 |
+| restore | search · 24 | 42 | 47 | 13 | 34 | 3 | 3 |
+| restore | reading · 24 | 29 | 33 | 16 | 17 | 7 | 2 |
+| restore | search · 768 | 42 | 188 | 41 | 147 | 23 | 13 |
+| restore | reading · 768 | 29 | 48 | 29 | 19 | 15 | 2 |
+| low | search · 24 | 62 | 47 | 15 | 32 | 4 | 2 |
+| low | reading · 24 | 18 | 33 | 12 | 21 | 2 | 1 |
+| low | search · 768 | 62 | 188 | 61 | 127 | 36 | 6 |
+| low | reading · 768 | 18 | 48 | 18 | 30 | 4 | 2 |
+| damage | search · 24 | 49 | 47 | 17 | 30 | 8 | 4 |
+| damage | reading · 24 | 22 | 33 | 14 | 19 | 5 | 2 |
+| damage | search · 768 | 49 | 188 | 48 | 140 | 24 | 7 |
+| damage | reading · 768 | 22 | 48 | 22 | 26 | 8 | 2 |
+
+The gate specification occupies 130 bytes as text. The union runner also reserves storage for 40 original blocks, one scratch block and one zero block even in the static control. Its code and runtime libraries are separate from weight bytes.
 
 The first-order costs include prompt processing, generation and gate changes with byte verification, including restoration. They exclude file loading, external tool latency and scoring. Buffers are the reported model, adapter, KV and compute allocations. Gate memory is the extra host payload. Neither figure measures peak process memory.
 
@@ -46212,6 +46347,56 @@ The first-order costs include prompt processing, generation and gate changes wit
 |---|---:|---:|---:|---:|---:|---:|
 | contrast | 3,391.78 | 0.00 | 0 | 0.00 | 25.409 | 5366 |
 | two | 3,391.78 | 0.00 | 0 | 0.00 | 24.682 | 4686 |
+| union | 3,411.16 | 13.54 | 0 | 0.00 | 26.899 | 5100 |
+| union / always-c | 3,411.16 | 13.54 | 2 | 3.88 | 25.756 | 5302 |
+| union / always-x | 3,411.16 | 13.54 | 2 | 3.89 | 25.769 | 4750 |
+| union / forward | 3,411.16 | 13.54 | 5 | 10.16 | 27.089 | 5107 |
+| union / reverse | 3,411.16 | 13.54 | 5 | 10.20 | 26.169 | 5431 |
+| union / reset | 3,411.16 | 13.54 | 0 | 0.00 | 27.049 | 5100 |
+| dual | 3,585.38 | 0.00 | 0 | 0.00 | 30.476 | 4971 |
+| restore | 3,411.16 | 0.00 | 0 | 0.00 | 20.583 | 4042 |
+| low | 3,411.16 | 0.00 | 0 | 0.00 | 26.904 | 4859 |
+| damage | 3,411.16 | 0.00 | 0 | 0.00 | 27.588 | 5008 |
+
+### Do the joint repairs behave like the individual changes?
+
+Use the same 12 check exhibits throughout. Compare the [simultaneous restorations](ACTIVATIONS.md#do-two-individual-repairs-add-up-in-an-exported-file) against Contrast in the corresponding implementation. Add the two individual recoveries in name sensitivity to obtain the prediction. Interaction subtracts that prediction from the simultaneous gate result. Residual subtracts the gate improvement from the physical improvement. All intervals resample whole paired exhibits 2,000 times.
+
+| File | Predicted | Gate | Interaction | 95% interval | Physical | Residual | 95% interval |
+|---|---:|---:|---:|---|---:|---:|---|
+| union | +1.0165 | +1.0119 | -0.0046 | -0.0413 to +0.0313 | +0.8978 | -0.1141 | -0.1762 to -0.0630 |
+| restore | +1.6671 | +1.2093 | -0.4578 | -0.6713 to -0.2252 | +1.1586 | -0.0506 | -0.1176 to +0.0115 |
+| damage | -0.2850 | +0.3757 | +0.6607 | +0.5499 to +0.7929 | +0.3470 | -0.0288 | -0.0695 to +0.0138 |
+| low | -0.7023 | -0.7172 | -0.0149 | -0.1183 to +0.0794 | -0.8085 | -0.0913 | -0.1455 to -0.0409 |
+
+Physical Restore minus each other physical file. Positive sensitivity and negative loss differences favor Restore.
+
+| Comparison | Sensitivity difference | 95% interval | Loss difference | 95% interval |
+|---|---:|---|---:|---|
+| low | +1.9671 | +1.5243 to +2.4332 | -0.3202 | -0.4807 to -0.1568 |
+| damage | +0.8117 | +0.4357 to +1.1905 | +0.2027 | +0.1262 to +0.2792 |
+| union | +0.2609 | +0.0082 to +0.4902 | +0.1985 | +0.0902 to +0.3188 |
+
+The midpoint measures the preference for FACT averaged over matching and wrong names. Each quartet contains the missing card, two distractors and the matching card. A quartet counts only if all first tokens are correct. Changed compares first choices between each real file and its simulation.
+
+| File | Execution | Sensitivity | Midpoint | Loss | Correct /96 | Quartets /24 | Changed /96 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| contrast | gate | 1.1456 | -2.3046 | 1.2243 | 33 | 0 | – |
+| contrast | file | 1.2205 | -2.3674 | 1.2243 | 34 | 0 | 2 |
+| union | gate | 2.1575 | -2.0047 | 0.7557 | 55 | 5 | – |
+| union | file | 2.1183 | -2.0055 | 0.7609 | 54 | 5 | 1 |
+| restore | gate | 2.3548 | -3.1869 | 0.9671 | 32 | 0 | – |
+| restore | file | 2.3791 | -3.1566 | 0.9593 | 33 | 0 | 1 |
+| damage | gate | 1.5213 | -1.0905 | 0.7641 | 65 | 11 | – |
+| damage | file | 1.5675 | -1.1309 | 0.7566 | 65 | 11 | 1 |
+| low | gate | 0.4284 | -0.1491 | 1.2583 | 55 | 0 | – |
+| low | file | 0.4120 | -0.0956 | 1.2795 | 54 | 0 | 3 |
+
+### Which layer pairs restore sensitivity to numerical comparisons?
+
+The [numerical test](ACTIVATIONS.md#which-restored-layers-make-the-verdict-respond-to-a-changed-number) supplies the full evidence history. Each set of four changes one number and reverses the requested relation. Correct verdicts are balanced. The signed log odds average the YES preference on true statements and its negative on false statements. A constant preference for one answer cancels. Only first tokens are evaluated here.
+
+The 192 numerical histories are verified. The 66 layer pairs await testing.
 
 ### Does the rotated direction transfer to five clues?
 

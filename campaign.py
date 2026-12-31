@@ -451,7 +451,9 @@ def sequence_jobs():
                             import dense_bridge
                             import dense_bridge_trial
                             import dense_card_engine
+                            import dense_card_joint
                             import dense_card_layers
+                            import dense_card_numbers
                             import dense_card_panel
                             import dense_card_union
                             import dense_component
@@ -990,8 +992,10 @@ def sequence_jobs():
                                     yield from dense_card_layers.jobs()
                                     yield dense_card_union.job()
                                     yield from dense_card_engine.jobs()
+                                    yield dense_card_joint.job()
                                     yield fork_widths[11]
                                     yield from dense_card_engine.transfers()
+                                    yield from dense_card_numbers.jobs()
                                     yield from fork_widths[12:]
                                     yield from source_trials[4:]
                                     yield from dense_card_panel.jobs()

@@ -55,6 +55,33 @@ def record(role):
 
 
 class Union(unittest.TestCase):
+    def test_same_evidence(self):
+        a, b, c = [("Search A", key, "both") for key in ("a", "b", "c")]
+        answers = {
+            (tag, (who, condition, above)): "YES"
+            for tag, who, condition in (a, b, c)
+            for above in (True, False)
+        }
+        answers["Search A", ("b", "both", False)] = "NO"
+        self.assertEqual(report.pairs(answers), {a, b, c})
+        trials = {u.D: ({a, b, c}, {a}, {}), u.UNION: ({a, b, c}, {b}, answers)}
+        lines = report.common_pairs(trials, {a, b})
+        self.assertIn("| union | 2 | 1 | 1 | 1 | 1 | 1 |", lines)
+
+    def test_paired_catalogs(self):
+        groups = [{("Search A", "a")}, {("Search B", "b")}]
+        a = ("Search A", ("a", 1, True))
+        b = ("Search B", ("b", 3, False))
+        c = ("Search B", ("b", 5, False))
+        self.assertEqual(
+            report.paired_changes({a, b}, {c}, {a, b, c}, groups), (2, 1, 1, "+1 to +1")
+        )
+        self.assertEqual(
+            report.paired_changes({b}, {c}, {a, b, c}, groups), (1, 1, 0, "+0 to +0")
+        )
+        with self.assertRaises(ValueError):
+            report.paired_changes({b}, set(), {b}, groups[:1])
+
     def test_coverage(self):
         spec = u.shape(union)
         prior = u.p.shape(base)

@@ -1,5 +1,8 @@
 """Report verified single-model interventions with matched decisions and costs."""
 
+import random
+from collections import Counter
+
 import dense_card_panel as panel
 from followups import row
 
@@ -36,6 +39,204 @@ def deployment():
 
 def name(arm, role):
     return arm if role == n.STATIC else arm + " / " + role
+
+
+def paired_changes(after, before, target, groups):
+    added = (after - before) & target
+    lost = (before - after) & target
+    group = lambda k: (k[0], k[1][0])
+    net = Counter(map(group, added))
+    net.subtract(map(group, lost))
+    if not set(net) <= set().union(*groups):
+        raise ValueError("Unmatched exhibit")
+    rng = random.Random(9123101)
+    strata = [[net[k] for k in sorted(keys)] for keys in groups]
+    estimates = sorted(
+        sum(sum(rng.choices(v, k=len(v))) for v in strata) for _ in range(2000)
+    )
+    return (
+        len(added),
+        len(lost),
+        len(added) - len(lost),
+        f"{estimates[49]:+} to {estimates[1949]:+}",
+    )
+
+
+def comparisons(labels, golds):
+    groups = [
+        {("Search " + tag, q["name"]) for q in bench.panel()}
+        for tag, bench in (("A", n.g.t.task), ("B", n.g))
+    ]
+    if list(map(len, groups)) != [12, 12]:
+        raise ValueError("Changed catalogs")
+    plans = [
+        ((u.UNION, n.FORWARD), (u.UNION, k))
+        for k in (n.REVERSE, n.ALWAYS_C, n.ALWAYS_X, n.STATIC)
+    ]
+    plans.extend(
+        [((u.HEAL, n.STATIC), (k, n.STATIC)) for k in (u.LOW, u.DAMAGE, u.UNION)]
+    )
+    rows = []
+    for a, b in plans:
+        if not (a in labels and b in labels):
+            continue
+        for budget, teacher in zip((24, 768), golds, strict=True):
+            delta = paired_changes(
+                labels[a][0]["search"],
+                labels[b][0]["search"],
+                teacher["search"],
+                groups,
+            )
+            rows.append(row(name(*a), name(*b), budget, *delta))
+    if not rows:
+        return []
+    return [
+        "Count the teacher's successful searches gained and lost by the first policy relative to the second. For the 95% intervals on the net count, resample 12 exhibit names with replacement in each catalog independently, keeping all questions from a name together. These 2,000 paired resamples describe variation across these development exhibits. They do not cover selection on similar data or transfer to another task.",
+        "",
+        "| First | Second | Teacher budget | Gained | Lost | Net | 95% interval |",
+        "|---|---|---:|---:|---:|---:|---|",
+        *rows,
+        "",
+    ]
+
+
+def pairs(keys):
+    return {
+        (tag, who, what)
+        for tag, (who, what, above) in keys
+        if above and (tag, (who, what, False)) in keys
+    }
+
+
+def finish_kind(q, actions, catalog, book):
+    e = n.g.e
+    s = e.score(q, actions, catalog, 24, book)
+    if not s["first"] or not s["sufficient"]:
+        return "prior", None
+    kind, key, _ = actions[-1]
+    if kind != "answer":
+        return "unfinished", None
+    verdict, card, value = key.split()
+    if card != q["card"] or float(value) != catalog[q["month"]]["magnitude"]:
+        return "citation", None
+    if s["correct"] != (verdict == e.target(q, catalog)):
+        raise ValueError("Verdict inconsistency")
+    minimal_path = s["lookups"] == len(e.NEEDS[q["need"]])
+    if not s["correct"]:
+        return "verdict", verdict if minimal_path else None
+    if s["minimal"] != minimal_path:
+        raise ValueError("Minimality mismatch")
+    return ("solved", verdict) if s["minimal"] else ("extra", None)
+
+
+def common_pairs(trials, target):
+    if u.D not in trials:
+        return []
+    wide, benchmark, _ = trials[u.D]
+    rows = []
+    for title, (supported, solved, answers) in trials.items():
+        if title == u.D:
+            continue
+        shared = target & wide & supported
+        positive = sum(
+            answers[tag, (who, what, True)] == answers[tag, (who, what, False)] == "YES"
+            for tag, who, what in shared
+        )
+        rows.append(
+            row(
+                title,
+                len(shared),
+                len(shared & benchmark),
+                len(shared & solved),
+                len((shared & solved) - benchmark),
+                len((shared & benchmark) - solved),
+                positive,
+            )
+        )
+    return [
+        "Restrict each comparison to the same pairs where both files made the minimal calls and cited the correct card and measurement twice, and the 768-token teacher solved both questions. Gains and losses are relative to wide Dual. This selection isolates the remaining verdict gap on shared evidence. It excludes failures to reach that evidence.",
+        "",
+        "| File and policy | Shared pairs | Dual solved | File solved | Gained | Lost | File said YES twice |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+
+
+def finishing(labels, golds):
+    outcomes, paired = [], []
+    trials = {}
+    catalog = n.read(n.g.h.x.h.SNAPSHOT)
+    target = golds[1]["search"]
+    gold_pairs = [pairs(g["search"]) for g in golds]
+    for (arm, role), (hits, doc) in labels.items():
+        counts = Counter()
+        answers = {}
+        for suffix, bench, group in zip(
+            ("A", "B"), (n.g.t.task, n.g), n.v.replay(doc, "direct"), strict=True
+        ):
+            for q, rec in zip(bench.panel(), group, strict=True):
+                if rec["uid"] != q["uid"]:
+                    raise ValueError("Wrong question")
+                if q["need"] == "read":
+                    continue
+                key = ("Search " + suffix, (q["name"], q["condition"], q["above"]))
+                kind, answer = finish_kind(q, rec["actions"], catalog, bench.book)
+                if key in target:
+                    counts[kind] += 1
+                if answer is not None:
+                    answers[key] = answer
+        if counts.total() != len(target) or counts["solved"] != len(
+            target & hits["search"]
+        ):
+            raise ValueError("Incorrect failure classification")
+        title = name(arm, role)
+        outcomes.append(
+            row(
+                title,
+                len(target) - counts["prior"],
+                *[
+                    counts[k]
+                    for k in ("solved", "extra", "verdict", "citation", "unfinished")
+                ],
+            )
+        )
+        supported = pairs(answers)
+        ok = pairs(hits["search"])
+        repeated = Counter(
+            answers[tag, (who, what, True)]
+            for tag, who, what in supported
+            if answers[tag, (who, what, True)] == answers[tag, (who, what, False)]
+        )
+        if not ok <= supported or repeated.total() + len(ok) > len(supported):
+            raise ValueError("Inconsistent pairs")
+        trials[title] = supported, ok, answers
+        paired.append(
+            row(
+                title,
+                len(supported),
+                repeated["YES"],
+                repeated["NO"],
+                len(supported) - repeated.total() - len(ok),
+                len(ok),
+                *(len(ok & reference) for reference in gold_pairs),
+            )
+        )
+    return [
+        "We examined final actions after a correct opening and sufficient evidence on searches the longer-budget teacher solved. Extra means a grounded correct answer with unnecessary calls. Wrong verdict requires the right card and measurement. A citation error takes priority over a simultaneous verdict error. Unfinished covers additional lookups without a final answer, invalid output and truncation.",
+        "",
+        "| File and policy | Reached evidence | Solved | Extra | Wrong verdict | Bad citation | Unfinished |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *outcomes,
+        "",
+        "As a separate reasoning check, pair all 192 searches by exhibit and evidence condition. Each pair asks complementary questions about the same measurement. Supported requires the exact calls and the correct citations in both versions. The next three columns count identical answers and two reversed but incorrect verdicts among supported pairs. Solved requires both decisions correct. The supported subset can differ across files.",
+        "",
+        f"| File and policy | Supported | YES twice | NO twice | Both wrong | Solved /96 | Kept at 24 /{len(gold_pairs[0])} | Kept at 768 /{len(gold_pairs[1])} |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        *paired,
+        "",
+        *common_pairs(trials, gold_pairs[1]),
+    ]
 
 
 def cost(label, role, data):
@@ -175,6 +376,8 @@ def tool_results(teachers, year=False):
             *rows,
             "",
             *matched(labels),
+            *comparisons(labels, golds),
+            *finishing(labels, golds),
         ]
     lines.extend(schedules(labels, golds, year))
     spec = n.config(u.UNION)["switch"] if (u.UNION, n.STATIC) in labels else None
