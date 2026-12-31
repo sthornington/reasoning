@@ -11731,6 +11731,20 @@ To count flips, require the right card and measurement on both sides of both edi
 
 Wide Dual completed 42 of 64 sets of eight decisions. Union completed five and Contrast one. These are supplied development histories. The relevant event had a predictable suffix, so we still need to test whether changing the month on the card actually selects the other record. The evidence order matters enough that a change tested with only one order could look helpful and fail in the other.
 
+### Did a layer exchange make the comparisons reliable?
+
+**We found an exchange that improved the fitted measures on every check name. It still missed at least one decision in every targeted group.** On eight fitting names we tried 60 ways of narrowing one layer in Union and restoring another. Two rules picked the same placement, narrowing layer 0 and restoring layer 13. One rule rewarded the weaker of the two correct verdict margins. The other minimized the worst correct-token loss within groups of eight. These are two criteria on the same data and yield one observation.
+
+| Placement on separate names | Correct first tokens /128 | Complete groups /16 | Weaker margin | Mean worst loss | Threshold-only tokens /64 | Threshold-only groups /8 |
+|---|---:|---:|---:|---:|---:|---:|
+| Union | 84 | 0 | −0.226 | 2.604 | 51 | 3 |
+| Narrow 0, restore 13 | 97 | 0 | +0.134 | 1.385 | 54 | 0 |
+| Narrow 17, restore 12 | 85 | 0 | −0.409 | 2.551 | 60 | 5 |
+
+The two targeted conditions move the unrelated value across the relevant measurement, alone or together with the threshold. On these questions the chosen exchange gained 23 correct starts and lost 10 relative to Union. Mean worst loss fell by 1.219, with a descriptive 95% interval of 1.082 to 1.364 for the reduction from 2,000 paired resamples of the eight check names. Both that measure and the weaker margin improved on all eight.
+
+When the unrelated value crossed only the threshold, the same exchange gained ten starts and lost seven. It lost all three complete groups. Even the deliberately weak selection on the fitting margin won five of those groups. This is why the [full sweep](reports/cognition.md#which-digit-acts-as-the-other-operand) and the [tests on exported files](ACTIVATIONS.md#can-one-placement-protect-both-the-first-call-and-the-final-decision) count different outcomes. These measurements come from reversible activation gates. They provide no evidence of a smaller working deployment yet.
+
 ### Can the student tell which question to ask?
 
 **Neither student completed even one of eight goals in a one-probe game.** Each of three probes gives one of four equally likely echoes. Only one probe makes the requested bit certain for every echo. Change the goal and a different probe becomes useful, even though the table of possible outcomes stays exactly the same.

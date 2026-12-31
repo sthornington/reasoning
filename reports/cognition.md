@@ -47224,6 +47224,54 @@ Fitting scores average the independent crossings with the extra measurement cent
 | 25 | 20 | -0.1771 | +2.5761 | – |
 | 25 | 23 | -0.2078 | +2.2574 | – |
 
+Reversible gates on the wide model. These measurements require separate verification on physical files.
+
+Check names only. Positive response means the verdict shifts against the additional measurement. Signed is the correct binary log odds. Robust takes the lesser correct log odds over both distractors before averaging. Worst is the maximum correct-token loss in each group of eight, then averaged. Flips count changed verdicts among pairs with two valid verdict tokens. Wins and complete groups require beating the whole vocabulary.
+
+| File | Crossed | Response | Signed | Robust | Worst | Wins /64 | Groups /8 | Flips | Valid pairs /32 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| dual | both | +2.2297 | +2.1778 | -0.0519 | +4.1847 | 48 | 0 | 16 | 32 |
+| dual | value | +2.1663 | +1.8542 | -0.3122 | +3.2102 | 44 | 0 | 20 | 32 |
+| dual | threshold | +0.3885 | +4.6322 | +4.2229 | +0.0864 | 64 | 8 | 0 | 32 |
+| contrast | both | +0.4543 | +0.6498 | +0.1690 | +1.4545 | 49 | 0 | 9 | 32 |
+| contrast | value | +0.6166 | +0.5369 | -0.1106 | +1.8352 | 47 | 0 | 13 | 32 |
+| contrast | threshold | +0.0170 | +1.1168 | +0.8585 | +0.7652 | 56 | 4 | 2 | 32 |
+| union | both | +0.7174 | +0.6443 | -0.0804 | +2.4567 | 42 | 0 | 10 | 32 |
+| union | value | +0.7066 | +0.3904 | -0.3713 | +2.7517 | 42 | 0 | 12 | 32 |
+| union | threshold | +0.1588 | +1.2409 | +0.9819 | +0.9046 | 51 | 3 | 5 | 32 |
+| signed | both | +0.5306 | +0.6787 | +0.0941 | +2.5247 | 37 | 0 | 5 | 32 |
+| signed | value | +0.6951 | +0.6015 | -0.1734 | +2.9738 | 39 | 0 | 7 | 32 |
+| signed | threshold | -0.0324 | +1.2298 | +0.9203 | +1.3245 | 45 | 2 | 1 | 32 |
+| worst | both | +0.5346 | +0.6698 | +0.1088 | +2.2832 | 36 | 0 | 4 | 32 |
+| worst | value | +0.6806 | +0.5593 | -0.1747 | +2.5422 | 41 | 0 | 11 | 32 |
+| worst | threshold | +0.0341 | +1.3093 | +0.9270 | +1.1536 | 49 | 3 | 3 | 32 |
+| minimum | both | +0.6053 | +0.7424 | +0.1299 | +1.7239 | 50 | 1 | 10 | 32 |
+| minimum | value | +0.6222 | +0.4394 | -0.2403 | +2.0661 | 42 | 0 | 14 | 32 |
+| minimum | threshold | +0.1681 | +1.2083 | +0.9085 | +0.7418 | 56 | 4 | 6 | 32 |
+| invariant | both | +0.2762 | +0.6309 | +0.2281 | +1.2405 | 46 | 0 | 10 | 32 |
+| invariant | value | +0.6295 | +0.7094 | +0.0395 | +1.5301 | 51 | 0 | 11 | 32 |
+| invariant | threshold | -0.1435 | +1.0823 | +0.7499 | +0.8538 | 54 | 0 | 8 | 32 |
+| maximum-loss | both | +0.2762 | +0.6309 | +0.2281 | +1.2405 | 46 | 0 | 10 | 32 |
+| maximum-loss | value | +0.6295 | +0.7094 | +0.0395 | +1.5301 | 51 | 0 | 11 | 32 |
+| maximum-loss | threshold | -0.1435 | +1.0823 | +0.7499 | +0.8538 | 54 | 0 | 8 | 32 |
+| weak | both | +1.0442 | +0.9244 | -0.1243 | +2.3760 | 47 | 0 | 15 | 32 |
+| weak | value | +0.9531 | +0.3669 | -0.6940 | +2.7264 | 38 | 0 | 18 | 32 |
+| weak | threshold | +0.3580 | +1.7122 | +1.2766 | +0.7006 | 60 | 5 | 2 | 32 |
+
+Subtract the threshold-only response from the value-only response within each check name. The intervals use 2,000 resamples of eight names.
+
+| File | Difference | 95% interval |
+|---|---:|---|
+| dual | +1.7779 | +1.5864 to +1.9882 |
+| contrast | +0.5996 | +0.3980 to +0.8314 |
+| union | +0.5478 | +0.3441 to +0.7482 |
+| signed | +0.7274 | +0.4484 to +1.0271 |
+| worst | +0.6465 | +0.4180 to +0.8760 |
+| minimum | +0.4541 | +0.2277 to +0.6909 |
+| invariant | +0.7731 | +0.5978 to +0.9583 |
+| maximum-loss | +0.7731 | +0.5978 to +0.9583 |
+| weak | +0.5951 | +0.3060 to +0.8786 |
+
 **Record order at equal distance.** The [matched test](ACTIVATIONS.md#does-the-comparison-depend-on-record-order-at-the-same-distance) fixes the gap at two tenths. All 384 distinct requests run twice. Reversing the request queue must reproduce every action and token count. An eight-answer group requires every combination of record order, question direction and unrelated value to be correct with both citations. Seconds cover batched generation including prompt processing. Buffers exclude peak overhead.
 
 | File | Owner | Queue | Correct /384 | Groups /64 | Parameters | Bytes | Buffers MiB | Tokens | Seconds |

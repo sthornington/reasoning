@@ -429,6 +429,88 @@ def months():
     ]
 
 
+def edit_results():
+    import dense_month_trial as trial
+
+    m_edit = trial.edit
+    if not m_edit.INDEX.exists():
+        return []
+    manifest = m_edit.checked()
+    changes, results, costs = [], [], []
+    for k in m_edit.FILES:
+        for arm in m_edit.CHANGES:
+            _, count, norm = manifest[k]["edits"][arm]
+            changes.append(row(k, arm, count, f"{norm:.6f}"))
+    seen = {}
+    for arm in m_edit.ARMS:
+        for k in m_edit.FILES:
+            if not trial.marker(k, arm).exists():
+                continue
+            cfg, data, metrics = trial.checked(k, arm)
+            seen[k, arm] = metrics[-1]
+            for kind, mid in (("Midpoint", True), ("Stable", False)):
+
+                def take(values, mid=mid):
+                    return {q for q in values if (q[-1] == 0) == mid}
+
+                before = take(seen[k, m_edit.BASE])
+                solved = take(metrics[-1])
+                wide = seen.get((u.D, arm))
+                if wide is None:
+                    raise ValueError("Missing wide reference")
+                results.append(
+                    row(
+                        k,
+                        arm,
+                        kind,
+                        128 if mid else 256,
+                        *(len(take(z)) for z in metrics),
+                        len(solved - before),
+                        len(before - solved),
+                        len(take(wide) - solved),
+                    )
+                )
+            for order, run in data["runs"].items():
+                costs.append(
+                    row(
+                        k,
+                        arm,
+                        order,
+                        cfg["parameters"],
+                        cfg["bytes"],
+                        f"{sum(data['buffers'].values()):.2f}",
+                        run["tokens"],
+                        f"{run['seconds']:.2f}",
+                    )
+                )
+    return [
+        "**Physical transfer.** The [four-coordinate edit](ACTIVATIONS.md#will-a-four-coordinate-edit-transfer-to-a-smaller-file) modifies the same output weights in Dual and Union. The shuffled control matches the size of the change before rounding. Report differences from each original file after rounding.",
+        "",
+        "| File | Rule | Changed weights | Frobenius norm |",
+        "|---|---|---:|---:|",
+        *changes,
+        "",
+        *(
+            [
+                "Use only the third set of eight names. Pairs require correct answers for both months, with citations. Groups require eight correct answers including both orders and question directions. There are 16 midpoint and 32 stable groups. Gained and lost compare complete groups within the same file against its unedited version. Missing counts the groups solved by wide Dual under the same rule but lost by Union.",
+                "",
+                "| File | Rule | Threshold | Tasks | Correct | Cited | Pairs | Groups | Gained | Lost | Missing |",
+                "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+                *results,
+                "",
+                "Time covers generation and prompt processing. The reported buffer allocation excludes peak overhead. The final reopen must match the original model's complete responses.",
+                "",
+                "| File | Rule | Queue | Parameters | Bytes | Buffers MiB | Tokens | Seconds |",
+                "|---|---|---|---:|---:|---:|---:|---:|",
+                *costs,
+                "",
+            ]
+            if results
+            else []
+        ),
+    ]
+
+
 def report():
     import dense_number_report as previous
 
@@ -437,6 +519,7 @@ def report():
         *orders(results),
         *one_probe(),
         *months(),
+        *edit_results(),
         *guard(),
         *outcomes(results),
         *previous.broad(card.panel.AXIS),

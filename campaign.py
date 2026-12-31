@@ -524,6 +524,7 @@ def sequence_jobs():
                             import dense_map
                             import dense_margin
                             import dense_month_map
+                            import dense_month_trial
                             import dense_narrow_trial
                             import dense_number_actions
                             import dense_number_history
@@ -1026,6 +1027,7 @@ def sequence_jobs():
                                     yield axes[3]
                                     yield game_pilot[2]
                                     yield from dense_month_map.jobs()
+                                    yield from dense_month_trial.jobs()
                                     yield from dense_axis_guard.jobs()
                                     yield from dense_axis_files.jobs()
                                     yield from axis_runs[4:]
