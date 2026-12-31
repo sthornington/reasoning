@@ -11613,6 +11613,24 @@ The first three columns follow the 188 searches solved by the 120B teacher with 
 
 Of the 93 pairs solved by the longer-budget teacher, there were only eight where both Union and the worst-loss placement twice made all required calls and cited both records correctly. They solved the same six. The [supplied-call replay](ACTIVATIONS.md#when-the-lookups-are-supplied-can-the-file-finish-the-same-searches) removes this selection by giving every model the correct call sequence on all 192 searches. Only the unaided run counts toward tool performance.
 
+### Would perfect lookup fix the compressed file?
+
+**Giving the 3-and-15 file the exact calls raised its score from 29 to 91. Wide Dual still answered 151 of the same 192 questions correctly.** We supplied only the required calls, using the same prompts and records that each model could retrieve in the original task. The next action had to give the right verdict, card and value. Every next action repeated when the student reached the same history on its own. All 48 original reading controls repeated as well.
+
+| File | Reached exact history /192 | Autonomous /192 | With calls /192 | Opposite pairs with calls /96 | Cited correctly twice | YES twice among those |
+|---|---:|---:|---:|---:|---:|---:|
+| Wide Dual | 166 | 127 | 151 | 63 | 84 | 10 |
+| Union | 135 | 63 | 89 | 13 | 67 | 54 |
+| Signed | 61 | 33 | 86 | 14 | 66 | 51 |
+| Worst loss | 53 | 29 | 91 | 11 | 74 | 63 |
+| Minimum | 99 | 59 | 108 | 22 | 79 | 55 |
+
+With calls supplied, Worst loss gained 17 individual answers over Union and lost 15. The 95% interval for that net difference of two was −9 to +12. Relative to Dual it gained 14 and lost 74, a net difference of −60 with an interval of −74 to −45. We resampled whole names within the two catalogs 2,000 times. The small difference from Union does not demonstrate equivalence.
+
+**The minimum-contrast control did best among these compact files on supplied pairs.** It solved 22 of 96, gaining 13 over Union and losing four. The net gain of nine had an interval of +2 to +17. It still lost 44 of Dual's 63 complete pairs, recovering three that Dual missed. Its ten citation errors were also the most of any file in this [controlled replay](reports/cognition.md#does-a-stronger-numerical-comparison-survive-export-and-autonomous-lookup).
+
+Of the 48 pairs that require both lookups, Worst loss cited correctly on both questions in 42. On 40 of those 42 it answered YES twice. This isolates a remaining error even when the model has the evidence and the full lookup budget has been consumed. The supplied-history scores do not count toward independent tool use.
+
 ### Could we test fewer combinations?
 
 An [exploratory calculation](reports/cognition.md#can-a-short-intervention-sweep-predict-the-best-unmeasured-pair) hid 45 of 66 scores and predicted their ranking from the other 21. Using the worst loss, the predicted winner was the best hidden pair in 38 of 66 choices of reference layers. Measuring that extra pair improved on the best visible score in 40 trials. Using the signed shift those counts fell to 17 and 34. The trials reuse the same measurements. We spent the full cost on this sweep.

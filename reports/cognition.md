@@ -46840,6 +46840,29 @@ First-order batched generation includes prompt processing and excludes tool late
 | worst | 3,411.16 | 0.00 | 0 | 0.00 | 25.765 | 5268 |
 | minimum | 3,411.16 | 0.00 | 0 | 0.00 | 24.404 | 4388 |
 
+In the [supplied-call control](ACTIVATIONS.md#when-the-lookups-are-supplied-can-the-file-finish-the-same-searches) every file receives exactly the required tool history on all 192 searches. Reached counts the natural paths that got that far with the exact calls. Each next action on those paths and all 48 original readings must repeat. Supplied requires the correct full answer on the very next action. Wrong counts a wrong verdict with both citations correct. Citation includes any answer with an incorrect citation. Other covers another lookup or a missing or malformed answer. Supported pairs have both citations right twice.
+
+| File | Reached | Autonomous | Supplied | Wrong | Citation | Other | Original pairs | Supplied pairs | Supported pairs | YES twice |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| dual | 166 | 127 | 151 | 25 | 1 | 15 | 52 | 63 | 84 | 10 |
+| union | 135 | 63 | 89 | 55 | 2 | 46 | 11 | 13 | 67 | 54 |
+| worst | 53 | 29 | 91 | 67 | 1 | 33 | 8 | 11 | 74 | 63 |
+| signed | 61 | 33 | 86 | 59 | 1 | 46 | 5 | 14 | 66 | 51 |
+| minimum | 99 | 59 | 108 | 62 | 10 | 12 | 12 | 22 | 79 | 55 |
+
+Compare complete supplied pairs on the same 96 problems. These gains and losses concern the final decision only.
+
+| First | Second | Both solved | Gained | Lost |
+|---|---|---:|---:|---:|
+| dual | union | 11 | 52 | 2 |
+| union | dual | 11 | 2 | 52 |
+| worst | dual | 10 | 1 | 53 |
+| worst | union | 7 | 4 | 6 |
+| signed | dual | 11 | 3 | 52 |
+| signed | union | 9 | 5 | 4 |
+| minimum | dual | 19 | 3 | 44 |
+| minimum | union | 9 | 13 | 4 |
+
 ### Does the student use the relevant record at and around a tie?
 
 The [boundary study](ACTIVATIONS.md#can-an-exported-student-handle-equality-and-ignore-an-unrelated-record) uses 12 new names and 240 supplied histories. The original tokenizer confirmed that each relevant change from equality and each irrelevant change edits exactly one token. No lookup is needed. The file labeled reopen repeats Dual. A budget of 24 tokens applies to students. Each must reproduce every response and its length in reverse request order.
