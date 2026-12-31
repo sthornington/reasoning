@@ -563,6 +563,7 @@ def sequence_jobs():
                             import dense_month_map
                             import dense_month_trial
                             import dense_narrow_trial
+                            import dense_native_source
                             import dense_number_actions
                             import dense_number_history
                             import dense_number_pack
@@ -669,9 +670,12 @@ def sequence_jobs():
                             import dense_shield13_fit
                             import dense_shield13_trial
                             import dense_signal
+                            import dense_source_apply
                             import dense_source_isolated
                             import dense_source_pack
+                            import dense_source_pick
                             import dense_source_swap
+                            import dense_source_tap
                             import dense_source_trial
                             import dense_split_broad
                             import dense_split_trial
@@ -1356,7 +1360,13 @@ def sequence_jobs():
                                     yield policy[27]
                                     yield policy[5]
                                     yield from rotation[4:10]
+                                    yield from dense_source_tap.jobs()
+                                    yield dense_source_pick.job()
+                                    query_tests = list(dense_source_apply.jobs())
+                                    yield query_tests[0]
                                     yield from rotation[14:20]
+                                    yield query_tests[1]
+                                    yield from dense_native_source.jobs()
                                     yield from dense_citation_capture.jobs()
                                     yield from policy[6:10]
                                     yield from policy[28:30]

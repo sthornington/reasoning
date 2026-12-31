@@ -48,6 +48,13 @@ elif [[ "${1:-}" == "--evidence-states" ]]; then
     script=dense_evidence_states.py
     ram=1750m
     shift
+elif [[ "${1:-}" == "--source-heads" ]]; then
+    script=dense_source_pick.py
+    shift
+elif [[ "${1:-}" == "--source-digits" ]]; then
+    script=dense_source_digits.py
+    ram=1750m
+    shift
 elif [[ "${1:-}" == "--rotation-fit" ]]; then
     script=dense_rotation_fit.py
     shift

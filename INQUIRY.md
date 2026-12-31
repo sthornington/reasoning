@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**Neither borrowed attention query improved Peak's citation accuracy.** [The first hurt and the second left the number correct unchanged](#does-asking-the-wider-model-where-to-look-fix-the-citation). On 102 of its 103 original errors, Peak copied the cutoff.
+
 **A separate search edit made Guided worse.** [Completed searches fell from 32 to 11 of 192](#what-happened-to-the-first-lookup). On questions needing two calls, the student usually skipped the card that established which month to search.
 
 **Changing two rows improved consistency on new wording.** [Guided went from zero to 14 complete quartets out of 96](#can-the-file-learn-operand-order-from-its-own-internal-signals). Peak went from two to 16 correct verdict quartets but still completed zero with the right evidence. Both lost previously correct answers. File size stayed fixed.
@@ -12822,11 +12824,24 @@ We added a learned correction to one input row and subtracted it from the other.
 | Peak before | 259 | 115 | 2 | 0 |
 | Peak after | 274 | 118 | 16 | 0 |
 
+**The same-word and rounding controls separate the two layouts.** In the same-word control, the donor compares the quantities in the other order using the same word, so its question has the opposite meaning. Round changes no intended direction and simply requantizes the two rows. Both use the same budget, adapter and questions as the main edit.
+
+| Control | Fully correct replies /384 | Gained vs original | Lost vs original | Verdict quartets /96 | Complete quartets /96 |
+|---|---:|---:|---:|---:|---:|
+| Guided same word | 134 | 0 | 15 | 0 | 0 |
+| Guided round | 147 | 0 | 2 | 0 | 0 |
+| Peak same word | 117 | 8 | 6 | 9 | 2 |
+| Peak round | 115 | 0 | 0 | 2 | 0 |
+
+Guided’s equivalent-meaning edit produced fourteen more complete quartets than either control. Peak’s produced two fewer than the same-word control. Peak's verdict quartets increased even with that misleading control, so a change in that count alone does not establish that Peak learned the intended rule.
+
+After reloading the original files, both layouts reproduced all 384 original replies exactly.
+
 **Both improved verdict consistency, and only Guided improved complete quartets.** Guided gained 21 complete replies and lost nine. Eight stations improved, two tied and two declined. Its reading-first successes went from 95 to 86 while its cutoff-first successes went from 54 to 75. Peak gained six and lost three. Neither passed a group requiring both card months as well.
 
 **Why did Peak get no complete quartets?** Among its 16 groups with all verdicts correct, only 20 of the 64 replies included the correct reading. Forty gave the cutoff and four gave the other report’s reading. Guided got the evidence right on 59 of the 68 replies in its 17 successful verdict groups. Eight cited the other report and one gave the cutoff. These counts describe which numbers appeared. A [proposed attention intervention](ACTIVATIONS.md#can-a-query-transfer-restore-which-report-supplies-the-last-digit) would test where the numbers came from.
 
-**The strict retention test failed.** Both files repeated all 80 earlier comparison replies. Both lost successes on this new task. Even before the other controls, Peak's zero complete quartets rules out the [predeclared requirement to improve on both layouts](ACTIVATIONS.md#can-two-gate-rows-acquire-operand-order-from-equivalent-questions). Same-word and repeated-quantization controls, fresh teacher results, rollback and broader retention tests are queued. We have a reproducible way to target one signal, with limited evidence so far for a usable repair.
+**The strict retention test failed.** Both files repeated all 80 earlier comparison replies. Both lost successes on this new task. Even before the other controls, Peak's zero complete quartets rules out the [predeclared requirement to improve on both layouts](ACTIVATIONS.md#can-two-gate-rows-acquire-operand-order-from-equivalent-questions). The fresh teacher comparison and broader retention checks are separate tests. We have a reproducible way to target one signal, with limited evidence so far for a usable repair.
 
 First-pass times over the 384 questions on the GB10 were 13.41 seconds before and 13.49 after on Guided, and 12.91 before and 12.97 after on Peak. Runtime buffers stayed at 3,334.12 MiB. No speed improvement is claimed.
 
@@ -12846,6 +12861,39 @@ First-pass times over the 384 questions on the GB10 were 13.41 seconds before an
 | Reading controls /48 | 4 | 5 |
 
 Guided repeated all 384 held-out station replies exactly, yet changed 82 of 240 action histories. It gained one successful search and lost 22. All eleven successful searches were also solved by the 120B teacher at 768 tokens, which solved another 177. Of the two cases where the edit still requested the correct card first, it found the right measurement both times. The main loss occurred before the second request. We keep the unmodified comparison file as the reference. Direct action prediction, reversed outputs and tests on independent supplied histories can distinguish where this diverged from the training estimate.
+
+**Peak gained two searches overall and still finished one of 96 two-call cases.** The same search edit changed 42 of 240 histories. Peak gained three correct searches and lost one, rising from 13 to 15 of 192. Reading improved from 15 to 18 of 48. On the two-call subset it still got the card first only twice, reached both correct sources twice and answered correctly once. Peak repeated all 384 original station replies. The prediction of better search and full retention on both files failed.
+
+### Does asking the wider model where to look fix the citation?
+
+**The first intervention moved scores in the wrong direction.** We constructed sixteen new simulated stations. For each station the two readings were different but stayed on the same side of two distinct cutoffs. Changing the card month changes the correct citation while preserving the verdict. We crossed month, cutoff, report order and an imposed YES or NO opening. We supplied the entire response through the decimal point and measured which token the model picked next. This isolates one digit and gives no credit for answering independently.
+
+We [screened all 832 query heads](ACTIVATIONS.md#can-changing-one-query-recover-the-missing-reading) on the first eight stations. The score estimates attention among the three digit locations only. It cannot tell whether a head will promote the number it attends to. We selected layer 18 head 9 and layer 20 head 4, with both numbers counted from zero. The next eight stations supplied no ranking data.
+
+At the first site, Peak received a single Wide query or a single Wide head output at the last position. For the opposite-month controls only Wide received a different card month. We compared the saved Peak scores and states before and after removing every intervention. All restorations matched exactly.
+
+| Condition at layer 18 head 9 | First eight correct /128 | Next eight correct /128 | Cutoff /256 |
+|---|---:|---:|---:|
+| Wide, no patch | 128 | 128 | 0 |
+| Peak, no patch | 76 | 77 | 102 |
+| Matching query | 74 | 72 | 109 |
+| Opposite-month query | 80 | 77 | 97 |
+| Matching head output | 73 | 68 | 113 |
+| Opposite-month head output | 76 | 76 | 104 |
+
+**The matching query reduced the relevant reading’s lead over the other reading.** Compared with the opposite-month query, it lowered that margin on 117 of 128 discovery histories and 114 of 128 replication histories. The average effect was negative at all sixteen stations. The matching head output lowered the margin on 125 of 128 histories in each half. This rules out transferring that query under our predeclared rule. A [test of Peak’s own head](ACTIVATIONS.md#does-head-189-inhibit-the-reading-in-the-compact-model) checks whether it suppresses the number or whether mixing models caused the failure.
+
+**Layer 20 head 4 separated the two reports better but left accuracy unchanged.** Compared with the opposite-month query, the matching query improved the reading margin on 99 of 128 discovery histories and 98 of 128 replication histories. The average improved at fifteen of sixteen stations. Against the cutoff its average advantage over the opposite-month query was just 0.023 logit units. Of Peak's 103 initial mistakes, 102 picked the cutoff.
+
+| Condition at layer 20 head 4 | First eight correct /128 | Next eight correct /128 | Cutoff /256 |
+|---|---:|---:|---:|
+| Peak, no patch | 76 | 77 | 102 |
+| Matching query | 76 | 77 | 102 |
+| Opposite-month query | 76 | 78 | 100 |
+| Matching head output | 76 | 78 | 101 |
+| Opposite-month head output | 76 | 78 | 100 |
+
+Neither query met the accuracy requirement for a permanent weight edit. All restorations matched here too. Wide is the wider student. This comparison does not measure the 120B teacher's accuracy.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

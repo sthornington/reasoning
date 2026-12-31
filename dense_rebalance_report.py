@@ -5,10 +5,12 @@ from statistics import fmean
 import dense_citation_capture as citation
 import dense_clutter_report as clutter
 import dense_crossing_report as crossing
+import dense_digit_head_report as source_digits
 import dense_digit_report as digits
 import dense_evidence_capture as evidence_states
 import dense_finish_context_report as endpoint
 import dense_inherit_report as inherit
+import dense_native_source as native_source
 import dense_operand_report as operands
 import dense_pair_report as pair_scan
 import dense_polar_report as polar
@@ -182,4 +184,6 @@ def report():
         *operands.report(),
         *role_readout.report(),
         *rotation.report(),
+        *source_digits.report(),
+        *native_source.report(),
     ]

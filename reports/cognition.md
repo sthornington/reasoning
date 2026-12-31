@@ -53150,6 +53150,16 @@ Gained and Lost compare each file with the corresponding 120B paired product bef
 | guided-23 | states | depth solved | 344 | 344 | 0 | 0 | 384 | 40 | 0 |
 | guided-23 | states | depth conflict | 68 | 68 | 0 | 0 | 96 | 28 | 0 |
 | guided-23 | states | depth cited | 354 | 354 | 0 | 0 | 384 | 30 | 0 |
+| peak-23 | states | comparisons | 72 | 72 | 0 | 0 | 80 | 8 | 0 |
+| peak-23 | states | search | 13 | 15 | 3 | 1 | 188 | 173 | 0 |
+| peak-23 | states | reading | 15 | 18 | 3 | 0 | 48 | 30 | 0 |
+| peak-23 | states | cold | 134 | 134 | 0 | 0 | 240 | 106 | 0 |
+| peak-23 | states | month | 132 | 131 | 0 | 1 | 384 | 253 | 0 |
+| peak-23 | states | two calls | 2 | 2 | 1 | 1 | — | — | — |
+| peak-23 | states | two correct | 1 | 1 | 0 | 0 | — | — | — |
+| peak-23 | states | depth solved | 262 | 262 | 0 | 0 | 384 | 122 | 0 |
+| peak-23 | states | depth conflict | 40 | 40 | 0 | 0 | 96 | 56 | 0 |
+| peak-23 | states | depth cited | 289 | 289 | 0 | 0 | 384 | 95 | 0 |
 
 **Complete independent submissions for the water depth test.** Each model receives both reports. The last 384 prompts count. A pair needs the correct verdict, station card and measurement on both prompts. Conflict and Equal switch the card month. Stable changes the unrelated reading alone. Question reverses the relation. Stations require all 32. Costs include the first twelve stations and show both generation orders on the students.
 
@@ -53159,6 +53169,7 @@ Gained and Lost compare each file with the corresponding 120B paired product bef
 | guided-23-joint | 373 | 186 | 332 | 331 | 163 | 0 | 46 | 69 | 0 | 0 |
 | peak-23-joint | 383 | 192 | 256 | 256 | 112 | 0 | 19 | 43 | 0 | 0 |
 | guided-23-states | 378 | 367 | 355 | 354 | 344 | 68 | 86 | 157 | 153 | 0 |
+| peak-23-states | 384 | 346 | 289 | 289 | 262 | 40 | 50 | 114 | 89 | 0 |
 | 120B 24 | 384 | 376 | 384 | 384 | 376 | 95 | 90 | 185 | 184 | 7 |
 | 120B 768 | 384 | 384 | 384 | 384 | 384 | 96 | 96 | 192 | 192 | 12 |
 
@@ -53172,6 +53183,8 @@ Gained and Lost compare each file with the corresponding 120B paired product bef
 | peak-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.29 |
 | guided-23-states | first | 2632359936 | 1259986304 | 3334.12 | 7669 | 26.52 |
 | guided-23-states | reverse | 2632359936 | 1259986304 | 3334.12 | 7669 | 26.70 |
+| peak-23-states | first | 2632359936 | 1259986304 | 3334.12 | 7680 | 25.46 |
+| peak-23-states | reverse | 2632359936 | 1259986304 | 3334.12 | 7680 | 25.32 |
 | 120B | 24 | — | — | — | 7680 | 132.86 |
 | 120B | 768 | — | — | — | 102288 | 868.23 |
 
@@ -53188,6 +53201,9 @@ Gained and Lost compare each file with the corresponding 120B paired product bef
 | guided-23-states | wide-joint | 341 | 37 | 83 | 28 | 151 | 31 |
 | guided-23-states | 120B 24 | 376 | 40 | 95 | 28 | 185 | 35 |
 | guided-23-states | 120B 768 | 384 | 40 | 96 | 28 | 192 | 35 |
+| peak-23-states | wide-joint | 341 | 106 | 83 | 53 | 151 | 62 |
+| peak-23-states | 120B 24 | 376 | 121 | 95 | 55 | 185 | 77 |
+| peak-23-states | 120B 768 | 384 | 122 | 96 | 56 | 192 | 78 |
 
 **Did a changed answer follow the same two correct requests?** On the 96 searches requiring both calls, Both counts correct searches for a card and then its measurement. Shared compares with Joint. New and Missing count changed access to evidence. Gained and Lost count changes in complete decisions on shared histories only. The last two counts are correct decisions on new and missing histories respectively.
 
@@ -53195,6 +53211,8 @@ Gained and Lost compare each file with the corresponding 120B paired product bef
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | guided-23 | joint | 51 | 49 | 47 | 47 | 47 | 22 | 49 | 0 | 0 | 0 | 0 | 0 | 0 |
 | guided-23 | states | 2 | 2 | 2 | 2 | 2 | 1 | 2 | 0 | 47 | 0 | 0 | 0 | 21 |
+| peak-23 | joint | 2 | 2 | 2 | 2 | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| peak-23 | states | 2 | 2 | 2 | 2 | 2 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 
 Same counts identical action sequences across all 192 searches and 48 reading controls, checked in both orders.
 
@@ -53202,6 +53220,8 @@ Same counts identical action sequences across all 192 searches and 48 reading co
 |---|---|---:|---:|
 | guided-23 | joint | 240 | 0 |
 | guided-23 | states | 158 | 82 |
+| peak-23 | joint | 240 | 0 |
+| peak-23 | states | 198 | 42 |
 
 **Completed decisions after changing the search policy.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
 
@@ -53284,6 +53304,88 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | transfer | guided-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 12759 | 57.36 |
 | transfer | guided-23 | states | first | 2632359936 | 1259986304 | 3334.12 | 12604 | 56.81 |
 | transfer | guided-23 | states | reverse | 2632359936 | 1259986304 | 3334.12 | 12604 | 56.62 |
+
+**Completed decisions after changing the search policy.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
+
+| File | Rule | Task | Correct | Groups | Gained | Lost | Groups gained | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| peak-23 | joint | comparisons | 72 | 15 | 0 | 0 | 0 | 0 |
+| peak-23 | states | comparisons | 72 | 15 | 0 | 0 | 0 | 0 |
+
+Teacher successes missed by each deployment at each teacher token budget.
+
+| File | Rule | Task | Budget | Teacher | Missed | Teacher groups | Missed groups |
+|---|---|---|---:|---:|---:|---:|---:|
+| peak-23 | joint | comparisons | 24 | 59 | 7 | 7 | 1 |
+| peak-23 | joint | comparisons | 768 | 80 | 8 | 20 | 5 |
+| peak-23 | states | comparisons | 24 | 59 | 7 | 7 | 1 |
+| peak-23 | states | comparisons | 768 | 80 | 8 | 20 | 5 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| comparisons | peak-23 | joint | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.19 |
+| comparisons | peak-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.11 |
+| comparisons | peak-23 | states | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.89 |
+| comparisons | peak-23 | states | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.79 |
+
+**Completed decisions after changing the search policy.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
+
+| File | Rule | Task | Correct | Groups | Gained | Lost | Groups gained | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| peak-23 | joint | search | 13 | 1 | 0 | 0 | 0 | 0 |
+| peak-23 | joint | reading | 15 | 0 | 0 | 0 | 0 | 0 |
+| peak-23 | joint | cold | 134 | 1 | 0 | 0 | 0 | 0 |
+| peak-23 | joint | month | 132 | 0 | 0 | 0 | 0 | 0 |
+| peak-23 | states | search | 15 | 1 | 3 | 1 | 0 | 0 |
+| peak-23 | states | reading | 18 | 1 | 3 | 0 | 1 | 0 |
+| peak-23 | states | cold | 134 | 1 | 0 | 0 | 0 | 0 |
+| peak-23 | states | month | 131 | 0 | 0 | 1 | 0 | 0 |
+
+First calls require the correct tool and argument. Unneeded counts reading questions with an unnecessary initial call.
+
+| File | Rule | FACT /144 | WEB /48 | Unneeded /48 |
+|---|---|---:|---:|---:|
+| peak-23 | joint | 3 | 22 | 22 |
+| peak-23 | states | 2 | 25 | 17 |
+
+On the 96 two-call searches, count correct first card requests. Classify the next move on those same starts. Both requires the correct month in the web request. Repeat means another card request. Other includes invalid actions and early answers.
+
+| File | Rule | Card /96 | Both | Repeat | Wrong month | Other |
+|---|---|---:|---:|---:|---:|---:|
+| peak-23 | joint | 2 | 2 | 0 | 0 | 0 |
+| peak-23 | states | 2 | 2 | 0 | 0 | 0 |
+
+Teacher successes missed by each deployment at each teacher token budget.
+
+| File | Rule | Task | Budget | Teacher | Missed | Teacher groups | Missed groups |
+|---|---|---|---:|---:|---:|---:|---:|
+| peak-23 | joint | search | 24 | 47 | 42 | 14 | 14 |
+| peak-23 | joint | search | 768 | 188 | 175 | 93 | 92 |
+| peak-23 | joint | reading | 24 | 33 | 21 | 11 | 11 |
+| peak-23 | joint | reading | 768 | 48 | 33 | 24 | 24 |
+| peak-23 | joint | cold | 24 | 161 | 95 | 10 | 10 |
+| peak-23 | joint | cold | 768 | 240 | 106 | 60 | 59 |
+| peak-23 | joint | month | 24 | 288 | 156 | 16 | 16 |
+| peak-23 | joint | month | 768 | 384 | 252 | 48 | 48 |
+| peak-23 | states | search | 24 | 47 | 42 | 14 | 14 |
+| peak-23 | states | search | 768 | 188 | 173 | 93 | 92 |
+| peak-23 | states | reading | 24 | 33 | 19 | 11 | 10 |
+| peak-23 | states | reading | 768 | 48 | 30 | 24 | 23 |
+| peak-23 | states | cold | 24 | 161 | 95 | 10 | 10 |
+| peak-23 | states | cold | 768 | 240 | 106 | 60 | 59 |
+| peak-23 | states | month | 24 | 288 | 157 | 16 | 16 |
+| peak-23 | states | month | 768 | 384 | 253 | 48 | 48 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| transfer | peak-23 | joint | first | 2632359936 | 1259986304 | 3334.12 | 10205 | 44.21 |
+| transfer | peak-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 10205 | 44.23 |
+| transfer | peak-23 | states | first | 2632359936 | 1259986304 | 3334.12 | 10274 | 44.93 |
+| transfer | peak-23 | states | reverse | 2632359936 | 1259986304 | 3334.12 | 10274 | 44.68 |
 
 **Can the reading and the cutoff exchange roles?** [Reverse the operands and the comparison word](ACTIVATIONS.md#does-the-comparison-track-the-order-of-its-operands) on twelve new stations. All 384 prompts count. Normal and Reversed require a complete answer with the reading first or the threshold first in the question. Both, Lost and Gained compare the two orders of exactly the same words. Signs requires all four verdicts correct. Full requires both citations as well on every reply. Eight also changes the card month. Stations require all 32.
 
@@ -53377,6 +53479,42 @@ Replace only the contrast of the first two gate inputs on reversed questions. Me
 | peak-23-align | signs | 2 | 16 | 16 | 2 | — | — |
 | peak-23-align | quartets | 0 | 0 | 0 | 0 | — | — |
 | peak-23-align | both | 0 | 0 | 0 | 0 | — | — |
+| guided-23-word | solved | 149 | 134 | 0 | 15 | — | — |
+| guided-23-word | correct | 201 | 183 | 0 | 18 | — | — |
+| guided-23-word | cited | 261 | 261 | 3 | 3 | — | — |
+| guided-23-word | signs | 0 | 0 | 0 | 0 | — | — |
+| guided-23-word | quartets | 0 | 0 | 0 | 0 | — | — |
+| guided-23-word | both | 0 | 0 | 0 | 0 | — | — |
+| peak-23-word | solved | 115 | 117 | 8 | 6 | — | — |
+| peak-23-word | correct | 259 | 244 | 14 | 29 | — | — |
+| peak-23-word | cited | 141 | 150 | 10 | 1 | — | — |
+| peak-23-word | signs | 2 | 9 | 7 | 0 | — | — |
+| peak-23-word | quartets | 0 | 2 | 2 | 0 | — | — |
+| peak-23-word | both | 0 | 0 | 0 | 0 | — | — |
+| guided-23-round | solved | 149 | 147 | 0 | 2 | — | — |
+| guided-23-round | correct | 201 | 199 | 0 | 2 | — | — |
+| guided-23-round | cited | 261 | 260 | 0 | 1 | — | — |
+| guided-23-round | signs | 0 | 0 | 0 | 0 | — | — |
+| guided-23-round | quartets | 0 | 0 | 0 | 0 | — | — |
+| guided-23-round | both | 0 | 0 | 0 | 0 | — | — |
+| peak-23-round | solved | 115 | 115 | 0 | 0 | — | — |
+| peak-23-round | correct | 259 | 259 | 0 | 0 | — | — |
+| peak-23-round | cited | 141 | 141 | 0 | 0 | — | — |
+| peak-23-round | signs | 2 | 2 | 0 | 0 | — | — |
+| peak-23-round | quartets | 0 | 0 | 0 | 0 | — | — |
+| peak-23-round | both | 0 | 0 | 0 | 0 | — | — |
+| guided-23-restore | solved | 149 | 149 | 0 | 0 | — | — |
+| guided-23-restore | correct | 201 | 201 | 0 | 0 | — | — |
+| guided-23-restore | cited | 261 | 261 | 0 | 0 | — | — |
+| guided-23-restore | signs | 0 | 0 | 0 | 0 | — | — |
+| guided-23-restore | quartets | 0 | 0 | 0 | 0 | — | — |
+| guided-23-restore | both | 0 | 0 | 0 | 0 | — | — |
+| peak-23-restore | solved | 115 | 115 | 0 | 0 | — | — |
+| peak-23-restore | correct | 259 | 259 | 0 | 0 | — | — |
+| peak-23-restore | cited | 141 | 141 | 0 | 0 | — | — |
+| peak-23-restore | signs | 2 | 2 | 0 | 0 | — | — |
+| peak-23-restore | quartets | 0 | 0 | 0 | 0 | — | — |
+| peak-23-restore | both | 0 | 0 | 0 | 0 | — | — |
 
 | File | Reading first /192 | Cutoff first /192 | Both | Lost | Gained |
 |---|---:|---:|---:|---:|---:|
@@ -53384,6 +53522,12 @@ Replace only the contrast of the first two gate inputs on reversed questions. Me
 | peak-23-paired | 104 | 11 | 9 | 95 | 2 |
 | guided-23-align | 86 | 75 | 37 | 49 | 38 |
 | peak-23-align | 106 | 12 | 8 | 98 | 4 |
+| guided-23-word | 94 | 40 | 13 | 81 | 27 |
+| peak-23-word | 103 | 14 | 10 | 93 | 4 |
+| guided-23-round | 93 | 54 | 24 | 69 | 30 |
+| peak-23-round | 104 | 11 | 9 | 95 | 2 |
+| guided-23-restore | 95 | 54 | 25 | 70 | 29 |
+| peak-23-restore | 104 | 11 | 9 | 95 | 2 |
 
 On quartets with all verdicts correct, count the individual replies by citation. Check card errors first. Cutoff and Other report count the number given in place of the required reading.
 
@@ -53393,6 +53537,12 @@ On quartets with all verdicts correct, count the individual replies by citation.
 | peak-23-paired | 8 | 0 | 4 | 0 | 0 | 4 |
 | guided-23-align | 68 | 0 | 1 | 8 | 0 | 59 |
 | peak-23-align | 64 | 0 | 40 | 4 | 0 | 20 |
+| guided-23-word | 0 | 0 | 0 | 0 | 0 | 0 |
+| peak-23-word | 36 | 0 | 15 | 0 | 0 | 21 |
+| guided-23-round | 0 | 0 | 0 | 0 | 0 | 0 |
+| peak-23-round | 8 | 0 | 4 | 0 | 0 | 4 |
+| guided-23-restore | 0 | 0 | 0 | 0 | 0 | 0 |
+| peak-23-restore | 8 | 0 | 4 | 0 | 0 | 4 |
 
 Partition each gain by what was wrong in the paired file, and each loss by what became wrong in the edited file. V means the verdict alone, C the citation alone, VC both and Invalid a failed submission. The final columns count stations with a net gain or loss out of twelve. A station with different successes and unchanged totals counts as a tie.
 
@@ -53400,6 +53550,12 @@ Partition each gain by what was wrong in the paired file, and each loss by what 
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | guided-23-align | 15 | 0 | 2 | 4 | 7 | 0 | 1 | 1 | 8 | 2 | 8 | 0 |
 | peak-23-align | 3 | 0 | 3 | 0 | 0 | 0 | 3 | 0 | 3 | 2 | 0 | 0 |
+| guided-23-word | 0 | 0 | 0 | 0 | 12 | 0 | 2 | 1 | 0 | 7 | 0 | 0 |
+| peak-23-word | 4 | 0 | 4 | 0 | 5 | 0 | 1 | 0 | 4 | 3 | 1 | 0 |
+| guided-23-round | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 2 | 0 | 0 |
+| peak-23-round | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| guided-23-restore | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| peak-23-restore | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 | File | Order or budget | Buffers MiB | Tokens | Seconds |
 |---|---|---:|---:|---:|
@@ -53411,13 +53567,31 @@ Partition each gain by what was wrong in the paired file, and each loss by what 
 | guided-23-align | reverse | 3334.12 | 3867 | 13.26 |
 | peak-23-align | first | 3334.12 | 3832 | 12.97 |
 | peak-23-align | reverse | 3334.12 | 3832 | 12.86 |
+| guided-23-word | first | 3334.12 | 3872 | 13.46 |
+| guided-23-word | reverse | 3334.12 | 3872 | 13.34 |
+| peak-23-word | first | 3334.12 | 3836 | 12.99 |
+| peak-23-word | reverse | 3334.12 | 3836 | 12.85 |
+| guided-23-round | first | 3334.12 | 3872 | 13.35 |
+| guided-23-round | reverse | 3334.12 | 3872 | 13.20 |
+| peak-23-round | first | 3334.12 | 3832 | 12.76 |
+| peak-23-round | reverse | 3334.12 | 3832 | 12.67 |
+| guided-23-restore | first | 3334.12 | 3872 | 13.33 |
+| guided-23-restore | reverse | 3334.12 | 3872 | 13.24 |
+| peak-23-restore | first | 3334.12 | 3832 | 12.88 |
+| peak-23-restore | reverse | 3334.12 | 3832 | 12.79 |
 
 Earlier successes compared to the 120B paired product. The additional control tables compare with Joint.
 
 | File | Rule | Task | Before | After | Gained | Lost |
 |---|---|---|---:|---:|---:|---:|
 | guided-23 | align | comparisons | 65 | 65 | 0 | 0 |
+| guided-23 | word | comparisons | 65 | 65 | 0 | 0 |
+| guided-23 | round | comparisons | 65 | 65 | 0 | 0 |
+| guided-23 | restore | comparisons | 65 | 65 | 0 | 0 |
 | peak-23 | align | comparisons | 72 | 72 | 0 | 0 |
+| peak-23 | word | comparisons | 72 | 72 | 0 | 0 |
+| peak-23 | round | comparisons | 72 | 72 | 0 | 0 |
+| peak-23 | restore | comparisons | 72 | 72 | 0 | 0 |
 
 **Completed decisions after changing two gate rows.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
 
@@ -53425,6 +53599,9 @@ Earlier successes compared to the 120B paired product. The additional control ta
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | guided-23 | joint | comparisons | 65 | 11 | 0 | 0 | 0 | 0 |
 | guided-23 | align | comparisons | 65 | 11 | 0 | 0 | 0 | 0 |
+| guided-23 | word | comparisons | 65 | 11 | 0 | 0 | 0 | 0 |
+| guided-23 | round | comparisons | 65 | 11 | 0 | 0 | 0 | 0 |
+| guided-23 | restore | comparisons | 65 | 11 | 0 | 0 | 0 | 0 |
 
 Teacher successes missed by each deployment at each teacher token budget.
 
@@ -53434,6 +53611,12 @@ Teacher successes missed by each deployment at each teacher token budget.
 | guided-23 | joint | comparisons | 768 | 80 | 15 | 20 | 9 |
 | guided-23 | align | comparisons | 24 | 59 | 4 | 7 | 1 |
 | guided-23 | align | comparisons | 768 | 80 | 15 | 20 | 9 |
+| guided-23 | word | comparisons | 24 | 59 | 4 | 7 | 1 |
+| guided-23 | word | comparisons | 768 | 80 | 15 | 20 | 9 |
+| guided-23 | round | comparisons | 24 | 59 | 4 | 7 | 1 |
+| guided-23 | round | comparisons | 768 | 80 | 15 | 20 | 9 |
+| guided-23 | restore | comparisons | 24 | 59 | 4 | 7 | 1 |
+| guided-23 | restore | comparisons | 768 | 80 | 15 | 20 | 9 |
 
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
@@ -53443,6 +53626,12 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | guided-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.95 |
 | comparisons | guided-23 | align | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.09 |
 | comparisons | guided-23 | align | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.95 |
+| comparisons | guided-23 | word | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.06 |
+| comparisons | guided-23 | word | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.96 |
+| comparisons | guided-23 | round | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.11 |
+| comparisons | guided-23 | round | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.02 |
+| comparisons | guided-23 | restore | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.93 |
+| comparisons | guided-23 | restore | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.86 |
 
 **Completed decisions after changing two gate rows.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
 
@@ -53450,6 +53639,9 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | peak-23 | joint | comparisons | 72 | 15 | 0 | 0 | 0 | 0 |
 | peak-23 | align | comparisons | 72 | 15 | 0 | 0 | 0 | 0 |
+| peak-23 | word | comparisons | 72 | 15 | 0 | 0 | 0 | 0 |
+| peak-23 | round | comparisons | 72 | 15 | 0 | 0 | 0 | 0 |
+| peak-23 | restore | comparisons | 72 | 15 | 0 | 0 | 0 | 0 |
 
 Teacher successes missed by each deployment at each teacher token budget.
 
@@ -53459,6 +53651,12 @@ Teacher successes missed by each deployment at each teacher token budget.
 | peak-23 | joint | comparisons | 768 | 80 | 8 | 20 | 5 |
 | peak-23 | align | comparisons | 24 | 59 | 7 | 7 | 1 |
 | peak-23 | align | comparisons | 768 | 80 | 8 | 20 | 5 |
+| peak-23 | word | comparisons | 24 | 59 | 7 | 7 | 1 |
+| peak-23 | word | comparisons | 768 | 80 | 8 | 20 | 5 |
+| peak-23 | round | comparisons | 24 | 59 | 7 | 7 | 1 |
+| peak-23 | round | comparisons | 768 | 80 | 8 | 20 | 5 |
+| peak-23 | restore | comparisons | 24 | 59 | 7 | 7 | 1 |
+| peak-23 | restore | comparisons | 768 | 80 | 8 | 20 | 5 |
 
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
@@ -53468,6 +53666,164 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | peak-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.11 |
 | comparisons | peak-23 | align | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.91 |
 | comparisons | peak-23 | align | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.81 |
+| comparisons | peak-23 | word | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.83 |
+| comparisons | peak-23 | word | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.76 |
+| comparisons | peak-23 | round | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.83 |
+| comparisons | peak-23 | round | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.74 |
+| comparisons | peak-23 | restore | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.74 |
+| comparisons | peak-23 | restore | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.84 |
+
+**Can a single query recover the reading selected by the card?** [Test each query and mixed head output separately](ACTIVATIONS.md#can-changing-one-query-recover-the-missing-reading). The model receives a fixed prefix up to the last digit with both possible verdicts. Same uses two distinct readings on the same side of both cutoffs. Conflict and Equal use earlier prompts. Half of each panel is for discovery. The other half checks different stations. The scores are local to this digit.
+
+The site ranking uses just the three digit keys in Peak. Match uses Wide's query. Reversed uses Wide's query on the opposite card. The heuristic is separate from the subsequent intervention. Pass requires a query effect on both splits of the new questions. Layer and head indices start at zero.
+
+| Layer | Head | Ranking | Match | Peak | Reversed | Pass |
+|---:|---:|---:|---:|---:|---:|---|
+| 18 | 9 | 0.238028 | 0.804919 | 0.636088 | 0.497695 | no |
+| 20 | 4 | 0.195543 | 0.711621 | 0.530907 | 0.501250 | no |
+
+Correct and Cutoff count the winning digit across the full vocabulary. Both requires the correct digit for both card months. Reading and Cutoff gap are mean differences of the relevant logit from the other reading and the cutoff. For equal readings the first comparison uses the opposite offset from the cutoff.
+
+| File or intervention | Split | Panel | N | Correct | Cutoff | Both | Reading | Cutoff gap |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| peak-23 | discovery | same | 128 | 76 | 51 | 18 | 6.7633 | 0.2168 |
+| peak-23 | discovery | conflict | 32 | 26 | 6 | 10 | 7.4359 | 2.0361 |
+| peak-23 | discovery | equal | 32 | 27 | 5 | 11 | 11.8886 | 2.4392 |
+| peak-23 | replication | same | 128 | 77 | 51 | 24 | 6.7483 | 0.2112 |
+| peak-23 | replication | conflict | 32 | 23 | 7 | 7 | 7.0599 | 1.4726 |
+| peak-23 | replication | equal | 32 | 23 | 9 | 8 | 11.0813 | 1.7105 |
+| wide | discovery | same | 128 | 128 | 0 | 64 | 10.5271 | 5.6524 |
+| wide | discovery | conflict | 32 | 32 | 0 | 16 | 9.9178 | 6.3822 |
+| wide | discovery | equal | 32 | 31 | 1 | 15 | 10.2684 | 4.3955 |
+| wide | replication | same | 128 | 128 | 0 | 64 | 9.5359 | 5.4520 |
+| wide | replication | conflict | 32 | 32 | 0 | 16 | 9.8772 | 5.7206 |
+| wide | replication | equal | 32 | 32 | 0 | 16 | 10.2072 | 4.1963 |
+| 18/9 query | discovery | same | 128 | 74 | 53 | 17 | 6.5436 | -0.1569 |
+| 18/9 query | discovery | conflict | 32 | 24 | 8 | 8 | 7.1869 | 1.6094 |
+| 18/9 query | discovery | equal | 32 | 27 | 5 | 11 | 11.8053 | 2.2337 |
+| 18/9 query | replication | same | 128 | 72 | 56 | 21 | 6.5135 | -0.1796 |
+| 18/9 query | replication | conflict | 32 | 20 | 10 | 5 | 6.8219 | 1.0525 |
+| 18/9 query | replication | equal | 32 | 20 | 12 | 7 | 10.8828 | 1.4387 |
+| 18/9 wrong query | discovery | same | 128 | 80 | 47 | 21 | 6.9257 | 0.2773 |
+| 18/9 wrong query | discovery | conflict | 32 | 26 | 6 | 10 | 7.5735 | 2.0635 |
+| 18/9 wrong query | discovery | equal | 32 | 27 | 5 | 11 | 11.8313 | 2.2882 |
+| 18/9 wrong query | replication | same | 128 | 77 | 50 | 26 | 6.8750 | 0.2501 |
+| 18/9 wrong query | replication | conflict | 32 | 24 | 6 | 8 | 7.2624 | 1.5098 |
+| 18/9 wrong query | replication | equal | 32 | 19 | 13 | 7 | 10.9513 | 1.5223 |
+| 18/9 output | discovery | same | 128 | 73 | 53 | 16 | 6.2761 | -0.3481 |
+| 18/9 output | discovery | conflict | 32 | 24 | 8 | 8 | 6.7794 | 1.4416 |
+| 18/9 output | discovery | equal | 32 | 27 | 5 | 11 | 11.7711 | 2.2046 |
+| 18/9 output | replication | same | 128 | 68 | 60 | 19 | 6.3044 | -0.2923 |
+| 18/9 output | replication | conflict | 32 | 19 | 11 | 4 | 6.5653 | 0.8973 |
+| 18/9 output | replication | equal | 32 | 20 | 12 | 7 | 10.8452 | 1.3801 |
+| 18/9 wrong output | discovery | same | 128 | 76 | 52 | 20 | 7.2514 | 0.0805 |
+| 18/9 wrong output | discovery | conflict | 32 | 25 | 7 | 9 | 7.8101 | 1.8646 |
+| 18/9 wrong output | discovery | equal | 32 | 27 | 5 | 11 | 11.7983 | 2.2305 |
+| 18/9 wrong output | replication | same | 128 | 76 | 52 | 27 | 7.1675 | 0.0560 |
+| 18/9 wrong output | replication | conflict | 32 | 22 | 8 | 6 | 7.4780 | 1.3121 |
+| 18/9 wrong output | replication | equal | 32 | 19 | 13 | 7 | 10.9167 | 1.4349 |
+| 20/4 query | discovery | same | 128 | 76 | 51 | 18 | 6.7898 | 0.2495 |
+| 20/4 query | discovery | conflict | 32 | 26 | 6 | 10 | 7.4859 | 2.0867 |
+| 20/4 query | discovery | equal | 32 | 27 | 5 | 11 | 11.9004 | 2.4840 |
+| 20/4 query | replication | same | 128 | 77 | 51 | 25 | 6.7824 | 0.2317 |
+| 20/4 query | replication | conflict | 32 | 23 | 7 | 7 | 7.0868 | 1.5123 |
+| 20/4 query | replication | equal | 32 | 23 | 9 | 8 | 11.0957 | 1.7539 |
+| 20/4 wrong query | discovery | same | 128 | 76 | 50 | 18 | 6.7544 | 0.2251 |
+| 20/4 wrong query | discovery | conflict | 32 | 26 | 6 | 10 | 7.4186 | 2.0398 |
+| 20/4 wrong query | discovery | equal | 32 | 27 | 5 | 11 | 11.9051 | 2.4905 |
+| 20/4 wrong query | replication | same | 128 | 78 | 50 | 25 | 6.7452 | 0.2107 |
+| 20/4 wrong query | replication | conflict | 32 | 23 | 7 | 7 | 7.0323 | 1.4756 |
+| 20/4 wrong query | replication | equal | 32 | 23 | 9 | 8 | 11.1012 | 1.7568 |
+| 20/4 output | discovery | same | 128 | 76 | 51 | 18 | 6.8327 | 0.2505 |
+| 20/4 output | discovery | conflict | 32 | 26 | 6 | 10 | 7.5231 | 2.0937 |
+| 20/4 output | discovery | equal | 32 | 27 | 5 | 11 | 11.9059 | 2.4785 |
+| 20/4 output | replication | same | 128 | 78 | 50 | 25 | 6.8181 | 0.2342 |
+| 20/4 output | replication | conflict | 32 | 23 | 7 | 7 | 7.1262 | 1.5114 |
+| 20/4 output | replication | equal | 32 | 23 | 9 | 8 | 11.1018 | 1.7484 |
+| 20/4 wrong output | discovery | same | 128 | 76 | 50 | 18 | 6.7751 | 0.2140 |
+| 20/4 wrong output | discovery | conflict | 32 | 26 | 6 | 10 | 7.4329 | 2.0311 |
+| 20/4 wrong output | discovery | equal | 32 | 27 | 5 | 11 | 11.8967 | 2.4694 |
+| 20/4 wrong output | replication | same | 128 | 78 | 50 | 25 | 6.7638 | 0.1961 |
+| 20/4 wrong output | replication | conflict | 32 | 23 | 7 | 7 | 7.0502 | 1.4593 |
+| 20/4 wrong output | replication | equal | 32 | 23 | 9 | 8 | 11.1024 | 1.7446 |
+
+Pairs on the same-side panel require two correct digits when only the opening verdict, cutoff or report order changes. All requires an entire group of sixteen correct digits.
+
+| File or intervention | Split | Verdict /64 | Cutoff /64 | Order /64 | All /8 |
+|---|---|---:|---:|---:|---:|
+| peak-23 | discovery | 31 | 35 | 18 | 0 |
+| peak-23 | replication | 30 | 33 | 22 | 0 |
+| wide | discovery | 64 | 64 | 64 | 8 |
+| wide | replication | 64 | 64 | 64 | 8 |
+| 18/9 query | discovery | 29 | 34 | 18 | 0 |
+| 18/9 query | replication | 24 | 32 | 20 | 0 |
+| 18/9 wrong query | discovery | 31 | 37 | 22 | 0 |
+| 18/9 wrong query | replication | 28 | 33 | 24 | 0 |
+| 18/9 output | discovery | 29 | 34 | 17 | 0 |
+| 18/9 output | replication | 22 | 30 | 19 | 0 |
+| 18/9 wrong output | discovery | 29 | 33 | 21 | 0 |
+| 18/9 wrong output | replication | 29 | 31 | 26 | 0 |
+| 20/4 query | discovery | 31 | 35 | 18 | 0 |
+| 20/4 query | replication | 29 | 32 | 23 | 0 |
+| 20/4 wrong query | discovery | 31 | 35 | 18 | 0 |
+| 20/4 wrong query | replication | 30 | 33 | 23 | 0 |
+| 20/4 output | discovery | 31 | 35 | 18 | 0 |
+| 20/4 output | replication | 30 | 33 | 23 | 0 |
+| 20/4 wrong output | discovery | 31 | 35 | 18 | 0 |
+| 20/4 wrong output | replication | 30 | 33 | 23 | 0 |
+
+Gained and Lost compare correct predictions with the reference intervention on the same histories. For each margin, Up and Down count individual increases and decreases. Better and Worse count station means across eight stations. Ties contribute to neither. Wrong means the donor alone receives the opposite card month.
+
+| Site | Split | Panel | Patch | Reference | Gained | Lost | Reading up | Down | Better | Worse | Cutoff up | Down | Better | Worse |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 18/9 | discovery | same | query | unchanged | 1 | 3 | 29 | 99 | 0 | 8 | 21 | 107 | 0 | 8 |
+| 18/9 | discovery | same | query | wrong query | 0 | 6 | 11 | 117 | 0 | 8 | 13 | 115 | 0 | 8 |
+| 18/9 | discovery | conflict | query | unchanged | 0 | 2 | 12 | 20 | 1 | 7 | 3 | 29 | 0 | 8 |
+| 18/9 | discovery | conflict | query | wrong query | 0 | 2 | 7 | 25 | 1 | 7 | 0 | 32 | 0 | 8 |
+| 18/9 | discovery | equal | query | unchanged | 0 | 0 | 6 | 26 | 1 | 7 | 9 | 23 | 1 | 7 |
+| 18/9 | discovery | equal | query | wrong query | 0 | 0 | 12 | 20 | 0 | 8 | 14 | 18 | 1 | 7 |
+| 18/9 | discovery | same | output | unchanged | 1 | 4 | 10 | 118 | 0 | 8 | 8 | 120 | 0 | 8 |
+| 18/9 | discovery | same | output | wrong output | 2 | 5 | 3 | 125 | 0 | 8 | 49 | 79 | 0 | 8 |
+| 18/9 | discovery | conflict | output | unchanged | 0 | 2 | 4 | 28 | 0 | 8 | 2 | 30 | 0 | 8 |
+| 18/9 | discovery | conflict | output | wrong output | 0 | 1 | 2 | 30 | 0 | 8 | 11 | 21 | 1 | 7 |
+| 18/9 | discovery | equal | output | unchanged | 0 | 0 | 9 | 23 | 1 | 7 | 4 | 28 | 0 | 8 |
+| 18/9 | discovery | equal | output | wrong output | 0 | 0 | 14 | 18 | 1 | 7 | 16 | 16 | 1 | 7 |
+| 18/9 | replication | same | query | unchanged | 1 | 6 | 30 | 98 | 0 | 8 | 33 | 95 | 0 | 8 |
+| 18/9 | replication | same | query | wrong query | 0 | 5 | 14 | 114 | 0 | 8 | 24 | 104 | 0 | 8 |
+| 18/9 | replication | conflict | query | unchanged | 0 | 3 | 10 | 22 | 1 | 7 | 4 | 28 | 0 | 8 |
+| 18/9 | replication | conflict | query | wrong query | 0 | 4 | 5 | 27 | 0 | 8 | 1 | 31 | 0 | 8 |
+| 18/9 | replication | equal | query | unchanged | 0 | 3 | 11 | 21 | 0 | 8 | 10 | 22 | 0 | 8 |
+| 18/9 | replication | equal | query | wrong query | 1 | 0 | 11 | 21 | 1 | 7 | 14 | 18 | 0 | 8 |
+| 18/9 | replication | same | output | unchanged | 1 | 10 | 7 | 121 | 0 | 8 | 20 | 108 | 0 | 8 |
+| 18/9 | replication | same | output | wrong output | 0 | 8 | 3 | 125 | 0 | 8 | 46 | 82 | 0 | 8 |
+| 18/9 | replication | conflict | output | unchanged | 0 | 4 | 2 | 30 | 0 | 8 | 2 | 30 | 0 | 8 |
+| 18/9 | replication | conflict | output | wrong output | 1 | 4 | 1 | 31 | 0 | 8 | 10 | 22 | 0 | 8 |
+| 18/9 | replication | equal | output | unchanged | 0 | 3 | 7 | 25 | 0 | 8 | 8 | 24 | 0 | 8 |
+| 18/9 | replication | equal | output | wrong output | 1 | 0 | 15 | 17 | 1 | 7 | 15 | 17 | 1 | 7 |
+| 20/4 | discovery | same | query | unchanged | 0 | 0 | 80 | 48 | 8 | 0 | 89 | 39 | 8 | 0 |
+| 20/4 | discovery | same | query | wrong query | 0 | 0 | 99 | 29 | 8 | 0 | 92 | 36 | 8 | 0 |
+| 20/4 | discovery | conflict | query | unchanged | 0 | 0 | 27 | 5 | 8 | 0 | 25 | 7 | 8 | 0 |
+| 20/4 | discovery | conflict | query | wrong query | 0 | 0 | 28 | 4 | 8 | 0 | 27 | 5 | 8 | 0 |
+| 20/4 | discovery | equal | query | unchanged | 0 | 0 | 20 | 12 | 6 | 2 | 28 | 4 | 7 | 1 |
+| 20/4 | discovery | equal | query | wrong query | 0 | 0 | 14 | 18 | 3 | 5 | 14 | 18 | 3 | 5 |
+| 20/4 | discovery | same | output | unchanged | 0 | 0 | 99 | 29 | 8 | 0 | 83 | 45 | 7 | 1 |
+| 20/4 | discovery | same | output | wrong output | 0 | 0 | 101 | 27 | 8 | 0 | 82 | 46 | 8 | 0 |
+| 20/4 | discovery | conflict | output | unchanged | 0 | 0 | 28 | 4 | 8 | 0 | 25 | 7 | 8 | 0 |
+| 20/4 | discovery | conflict | output | wrong output | 0 | 0 | 29 | 3 | 8 | 0 | 23 | 9 | 8 | 0 |
+| 20/4 | discovery | equal | output | unchanged | 0 | 0 | 25 | 7 | 5 | 3 | 27 | 5 | 7 | 1 |
+| 20/4 | discovery | equal | output | wrong output | 0 | 0 | 17 | 15 | 6 | 2 | 19 | 13 | 6 | 2 |
+| 20/4 | replication | same | query | unchanged | 1 | 1 | 89 | 39 | 8 | 0 | 76 | 52 | 6 | 2 |
+| 20/4 | replication | same | query | wrong query | 0 | 1 | 98 | 30 | 7 | 1 | 83 | 45 | 8 | 0 |
+| 20/4 | replication | conflict | query | unchanged | 0 | 0 | 21 | 11 | 8 | 0 | 26 | 6 | 7 | 1 |
+| 20/4 | replication | conflict | query | wrong query | 0 | 0 | 25 | 7 | 8 | 0 | 27 | 5 | 8 | 0 |
+| 20/4 | replication | equal | query | unchanged | 0 | 0 | 20 | 12 | 6 | 2 | 24 | 8 | 8 | 0 |
+| 20/4 | replication | equal | query | wrong query | 0 | 0 | 14 | 18 | 3 | 5 | 14 | 18 | 3 | 5 |
+| 20/4 | replication | same | output | unchanged | 1 | 0 | 104 | 24 | 8 | 0 | 73 | 55 | 5 | 3 |
+| 20/4 | replication | same | output | wrong output | 0 | 0 | 96 | 32 | 8 | 0 | 86 | 42 | 8 | 0 |
+| 20/4 | replication | conflict | output | unchanged | 0 | 0 | 26 | 6 | 8 | 0 | 22 | 10 | 8 | 0 |
+| 20/4 | replication | conflict | output | wrong output | 0 | 0 | 28 | 4 | 8 | 0 | 22 | 10 | 8 | 0 |
+| 20/4 | replication | equal | output | unchanged | 0 | 0 | 24 | 8 | 6 | 2 | 22 | 10 | 8 | 0 |
+| 20/4 | replication | equal | output | wrong output | 0 | 0 | 16 | 16 | 4 | 4 | 19 | 13 | 6 | 2 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 
