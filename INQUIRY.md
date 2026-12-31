@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**Two 2.63B layouts repeated the same tradeoff on new questions.** [Self-distillation from the same model with fewer distractions](#did-the-weight-change-transfer-to-new-exhibits) gained six and five correct answers out of 96 with extra cards. Both files lost four answers overall on the shorter prompts. Both failed to solve a complete set of related comparisons.
+
+**The new weight edit helped some decisions and caused earlier mistakes.** [Self-distilling from shorter histories](#can-a-self-taught-weight-change-keep-the-evidence-in-view) raised Guided from 19 to 26 correct answers on the same 42 searches where both versions reached the evidence. The edit also lost seven two-call histories and 19 previously correct searches. It added no bytes. We would keep the prior deployment.
+
 **With the right evidence supplied, a change of context took the taught 2.63B model from 48 to 76 correct decisions out of 96.** [Removing two irrelevant cards and rephrasing the question](#what-changes-the-verdict-after-two-correct-lookups) together recovered 32 answers and lost four. Both halves went from 24 to 38. The untrained file got worse under the same change. In [autonomous search](#can-guided-find-the-evidence-on-its-own) the teaching edit still left the score at 32/192. The deliberating teacher scored 188.
 
 **The layer selection method worked at a second size.** [Fitting at 2.20B](#does-the-same-layer-rule-work-at-a-smaller-size) predicted the less disruptive cut in 26 of 32 omitted pairs. Applying the 2.63B coefficients unchanged got 19. At both sizes the proposed allocation matched the wider model's distribution best on separate prompts. The 2.20B Guided file still disagreed with the wider model’s top token on 70 of 96 histories and solved just two of 240 complete comparisons.
@@ -12136,6 +12140,59 @@ We rewrote just the question using the sentence pattern seen during teaching. Se
 Gains and losses compare each prompt with the taught model's original history. Success requires both the right decision and the exact evidence. A group requires both comparison directions with and without the unrelated measurement. On each of two 48-question panels the combination took the taught model from 24 to 38. On the changed prompts it also kept all 43 successes from before teaching. Without teaching the model never submitted NO on any of the 384 histories.
 
 This is a context dependence worth trying to remove from the weights. Removing cards also shortens the input and moves the remaining tokens. This test cannot separate those effects. The questions were reused, the relevant records were already present, and the evaluator knew which cards were irrelevant. The model still has to learn what to ignore for itself.
+
+### Do irrelevant cards cause more damage at the same length?
+
+**On the 160 training comparisons, replacing eight words changed the compact models' decisions.** We [added two extra records](ACTIVATIONS.md#can-the-student-learn-to-discount-extra-records-from-its-own-activations) to each history. In one version they describe catalog cards for other exhibits. In the other they give shipping codes. Between these versions the exhibit names, dates, digits, punctuation, token counts and positions remain fixed.
+
+The table counts the cases where the correct opening word had the highest score across the vocabulary. Here that count also matched comparing YES directly with NO. The last three columns compare cards with shipping, resampling eight training exhibits together with their related questions for the approximate 95% interval on net answers. The models all used Joint, the earlier teacher edit.
+
+| File | Original /160 | Shipping /160 | Cards /160 | Gained | Lost | Net interval |
+|---|---:|---:|---:|---:|---:|---|
+| Wide Dual | 157 | 145 | 148 | 5 | 2 | −3 to 9 |
+| Guided | 143 | 100 | 84 | 2 | 18 | −29 to −5 |
+| Peak | 148 | 100 | 83 | 5 | 22 | −34 to 1 |
+
+Both compact files responded to the extra cards by favoring YES on nearly every question. Guided preferred YES on 154 of 160, Peak on 155 and Wide on 84. Shipping records also hurt both compact files relative to the original histories. This implicates both the addition of more material and how the records are labeled. The interval for Peak still includes zero. These are related layouts of the same network, and all of these questions were used for training.
+
+### Can a self-taught weight change keep the evidence in view?
+
+**The edit improved the final decision on identical histories and made the model less likely to reach them.** We measured each trained file twice, once with and once without extra cards. We used the difference between its own YES and NO scores on the shorter history as a target on the longer one. Match is a linear correction in two unused slots in the final feed-forward projection. At deployment it sees a single ordinary prompt. It gets no hint about which source to ignore.
+
+We constrained the correction at 160 original questions, 640 continuations and 96 tool histories. In training the projected scores after rounding put the right answer ahead 141 times on Guided and 144 on Peak, out of 160. The largest estimated change on a protected score was below 0.004 for both. These are estimates at the old normalization scale. With ordinary generation one original training reply changed on Guided and none on Peak.
+
+| Guided on unmodified prompts | Joint | Match | Gained | Lost | Complete groups before | Complete groups after |
+|---|---:|---:|---:|---:|---:|---:|
+| Development decisions /80 | 65 | 67 | 3 | 1 | 11 | 11 |
+| Autonomous searches /192 | 32 | 36 | 23 | 19 | 1 | 4 |
+| Reading /48 | 4 | 9 | 5 | 0 | 0 | 0 |
+| Changed measurements /240 | 148 | 166 | 34 | 16 | 9 | 14 |
+| Select month /384 | 237 | 228 | 48 | 57 | 0 | 0 |
+
+Joint and Match each made the two correct calls on a common set of 42 out of 96 questions. On those same 42 histories, the number of correct decisions rose from 19 to 26. The edit recovered 16 and lost nine. Seven other histories reached by Joint disappeared. On problems requiring both calls the number of premature answers after the right first call rose from two to seven. Answering and choosing the next tool can interfere even with a correction aimed at only two answer scores.
+
+The independent 2.63B allocation gave a warning. Peak fell from 72 to 57 on the original 80 development decisions. It gained two, lost 17 and dropped from 15 complete groups to five. Neither layout met the preservation requirement. Both edited files stayed at 2,632,359,936 parameters and 1,259,986,304 bytes including the adapter.
+
+The 120B teacher at 768 tokens per action solved 188 searches, 48 readings, 240 changed measurements and 384 month selections. Guided with Match missed 152, 39, 74 and 156 of those successes respectively. The 24-token teacher solved 47 searches, of which Guided with Match missed 32. The smaller file had the same short budget.
+
+### Did the weight change transfer to new exhibits?
+
+**The small gains with extra cards repeated in direction. The losses on other prompts repeated too.** We [tested twelve new exhibits](ACTIVATIONS.md#does-the-response-repair-survive-new-exhibits) with an unfamiliar question, a different year and new measurements. For each exhibit we crossed two relevant readings, two unrelated readings and both directions of the comparison. All evidence was supplied. These are 96 questions in each context.
+
+| Layout | Context | Before | After | Gained | Lost | Approximate 95% interval for net answers |
+|---|---|---:|---:|---:|---:|---|
+| Guided | Two extra cards | 54 | 60 | 23 | 17 | −1 to 13 |
+| Guided | Same length, shipping records | 59 | 52 | 14 | 21 | −12 to −2 |
+| Guided | No extra records | 57 | 53 | 2 | 6 | −7 to −1 |
+| Peak | Two extra cards | 49 | 54 | 27 | 22 | −5 to 15 |
+| Peak | Same length, shipping records | 56 | 53 | 24 | 27 | −9 to 2 |
+| Peak | No extra records | 61 | 57 | 9 | 13 | −10 to 2 |
+
+Neither file completed a group of eight in any context before or after this correction. The intervals resample the twelve exhibits 1,000 times and allow a loss on both card tests. Changing just the one relevant digit in the extra-card condition should have reversed all 48 paired decisions. Guided reversed six before and twelve after. Changing an irrelevant digit instead reversed twelve before and fourteen after. Even after the edit the irrelevant digit changed more verdicts than the relevant one.
+
+The number of YES answers on the extra-card prompts went from 54 to 16 on Guided and 77 to 35 on Peak. The same shift toward NO also appeared on the shorter prompts. The files have learned some response to the added records but still struggle to distinguish what should change the answer. The fresh 120B comparison and other control edits are tracked in the [measurement tables](reports/cognition.md).
+
+The complete Guided runs over these 288 prompts used 3,334.1 MiB of runner buffers both times. Its two passes took 14.3 and 14.0 seconds before the edit and 14.1 and 13.9 seconds after. Peak took 13.8 and 13.7 seconds before and 13.9 and 13.7 after. The times exclude loading. These small differences do not establish a speed change.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

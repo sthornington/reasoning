@@ -2,6 +2,7 @@
 
 from statistics import fmean
 
+import dense_clutter_report as clutter
 import dense_finish_context_report as endpoint
 import dense_rebalance_margin as margins
 import dense_rebalance_scale as scale
@@ -144,4 +145,5 @@ def report():
         *(line for b in plan.BUDGETS for line in physical(b)),
         *margins.report(),
         *endpoint.report(),
+        *clutter.report(),
     ]

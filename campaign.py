@@ -476,6 +476,10 @@ def sequence_jobs():
                             import dense_card_numbers
                             import dense_card_panel
                             import dense_card_union
+                            import dense_clutter_capture
+                            import dense_clutter_check
+                            import dense_clutter_fit
+                            import dense_clutter_trial
                             import dense_component
                             import dense_contrast
                             import dense_contrast_trial
@@ -1211,7 +1215,31 @@ def sequence_jobs():
                                     yield final_context[4]
                                     yield from new_16[taught.CAPTURE]
                                     yield from new_16[taught.FIT]
+                                    clutter_caps = list(dense_clutter_capture.jobs())
+                                    clutter_fits = list(dense_clutter_fit.jobs())
+                                    yield from clutter_caps[:2]
+                                    yield clutter_fits[0]
+                                    yield clutter_caps[2]
+                                    yield clutter_fits[1]
+                                    cl_test = list(dense_clutter_trial.jobs(verdict.BOUND))
+                                    cl_use = list(dense_clutter_trial.jobs(verdict.TRANSFER))
+                                    yield cl_test[0]
+                                    yield cl_use[0]
+                                    extra_contexts = list(dense_clutter_check.jobs())
+                                    for j in (0, 1, 3):
+                                        yield extra_contexts[j]
+                                    yield clutter_caps[3]
+                                    yield cl_test[1]
+                                    yield extra_contexts[2]
+                                    yield extra_contexts[4]
+                                    yield cl_use[1]
+                                    yield cl_test[2]
+                                    yield cl_test[6]
+                                    yield extra_contexts[5]
+                                    yield extra_contexts[9]
                                     yield from new_16[verdict.BOUND][:3]
+                                    yield cl_use[2]
+                                    yield cl_use[6]
                                     yield mask_transfer[2]
                                     yield from new_23[taught.CAPTURE][1:]
                                     yield from new_23[taught.FIT][1:]
@@ -1230,6 +1258,10 @@ def sequence_jobs():
                                     for i in (12, 17, 22, 27):
                                         yield action_runs[i]
                                     yield from place[9:]
+                                    for j in (3, 4, 5, 7, 8, 9):
+                                        yield cl_test[j]
+                                    for j in (6, 7, 8, 10, 11, 12, 13):
+                                        yield extra_contexts[j]
                                     yield from final_context[5:]
                                     yield from new_16[verdict.BOUND][3:]
                                     yield mask_transfer[1]
@@ -1274,6 +1306,9 @@ def sequence_jobs():
                                     yield from new_16[taught.PLAY]
                                     yield from new_23[verdict.TRANSFER][1:]
                                     yield from new_16[verdict.TRANSFER]
+                                    for j in (3, 4, 5, 7, 8, 9):
+                                        yield cl_use[j]
+                                    yield from dense_clutter_trial.jobs(dense_clutter_trial.PLAY)
                                     yield from dense_split_broad.jobs()
                                     yield from sorted_transfer[4:]
                                     for j, work in enumerate(budget_transfer):
