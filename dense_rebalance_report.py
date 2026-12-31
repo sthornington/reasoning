@@ -19,6 +19,8 @@ import dense_rebalance_transfer as compare
 import dense_rebalance_trial as deploy
 import dense_region_report as regions
 import dense_response_report as response
+import dense_search_check as policy_check
+import dense_search_report as search_policy
 import dense_selector_report as selector
 import dense_station_report as station
 from followups import row
@@ -172,4 +174,6 @@ def report():
         *crossing.report(),
         *citation.report(),
         *evidence_states.report(),
+        *search_policy.report(),
+        *policy_check.report(),
     ]

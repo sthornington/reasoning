@@ -653,6 +653,8 @@ def sequence_jobs():
                             import dense_scale_export
                             import dense_scale_train
                             import dense_scale_trial
+                            import dense_search_check
+                            import dense_search_trial
                             import dense_select
                             import dense_selector_probe
                             import dense_sensitivity
@@ -1333,7 +1335,17 @@ def sequence_jobs():
                                     yield selectors[11]
                                     yield from large_donor[:6]
                                     yield from dense_evidence_capture.jobs()
+                                    yield from large_donor[26:28]
+                                    policy = list(dense_search_trial.sequence())
+                                    yield from policy[:3]
+                                    yield policy[26]
+                                    yield from policy[3:5]
+                                    yield policy[27]
+                                    yield policy[5]
                                     yield from dense_citation_capture.jobs()
+                                    yield from policy[6:10]
+                                    yield from policy[28:30]
+                                    yield from dense_search_check.jobs()
                                     yield from station_runs[10:14]
                                     yield from preservation[12:24]
                                     yield from ready_runs[10:14]
@@ -1343,10 +1355,11 @@ def sequence_jobs():
                                     yield station_runs[44]
                                     yield from preservation[24:28]
                                     yield small_donor[26]
-                                    yield large_donor[26]
                                     yield from inheritance[14:26]
                                     yield from station_runs[14:22]
                                     yield from ready_runs[14:26]
+                                    yield from policy[10:26]
+                                    yield from policy[30:38]
                                     yield from battery_runs[8:14]
                                     yield from output_cues[8:10]
                                     yield from parcels[5:9]
@@ -1367,12 +1380,13 @@ def sequence_jobs():
                                     yield from ready_runs[31:38]
                                     for donor_batch in (small_donor, large_donor):
                                         yield from donor_batch[10:26]
-                                        yield from donor_batch[27:30]
+                                        yield from donor_batch[28 if donor_batch is large_donor else 27:30]
                                     yield from preservation[28:38]
                                     yield from station_runs[24:32]
                                     yield from station_runs[36:42]
                                     yield from ready_runs[42:50]
                                     yield from ready_runs[54:74]
+                                    yield from policy[38:74]
                                     for donor_batch in (small_donor, large_donor):
                                         yield from donor_batch[30:74]
                                     yield from inheritance[28:30]
@@ -1453,6 +1467,7 @@ def sequence_jobs():
                                     yield from inheritance[34:]
                                     yield from small_donor[74:]
                                     yield from large_donor[74:]
+                                    yield from policy[74:]
                                     yield from ready_runs[74:]
                                     yield from preservation[38:]
                                     yield from station_runs[42:44]
