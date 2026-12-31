@@ -601,6 +601,8 @@ def sequence_jobs():
                             import dense_quiet_fit
                             import dense_quiet_trial
                             import dense_reason_order
+                            import dense_rebalance
+                            import dense_rebalance_trial
                             import dense_recover_capture
                             import dense_recover_early
                             import dense_recover_hidden
@@ -1176,7 +1178,25 @@ def sequence_jobs():
                                     yield turn_checks[0]
                                     yield moves[0]
                                     yield from turn_checks[1:]
+                                    reallocation = list(dense_rebalance.jobs())
+                                    yield from reallocation[:3]
+                                    rebalance_runs = dense_rebalance_trial
+                                    yield rebalance_runs.exports.job(23)
+                                    at_23 = list(rebalance_runs.jobs(23, verdict.BOUND))
+                                    yield at_23[0]
+                                    yield at_23[2]
+                                    yield at_23[1]
+                                    yield at_23[3]
+                                    mask_transfer = list(rebalance_runs.jobs(23, verdict.TRANSFER))
+                                    yield mask_transfer[0]
                                     yield from req_checks[1:]
+                                    yield from reallocation[3:]
+                                    yield rebalance_runs.exports.job(16)
+                                    yield from rebalance_runs.jobs(16, verdict.BOUND)
+                                    yield mask_transfer[2]
+                                    play_23 = list(rebalance_runs.jobs(23, rebalance_runs.PLAY))
+                                    play_16 = list(rebalance_runs.jobs(16, rebalance_runs.PLAY))
+                                    yield play_23[0]
                                     yield budget_transfer[7]
                                     yield action_transfer[2]
                                     yield req_tools[1]
@@ -1186,6 +1206,9 @@ def sequence_jobs():
                                     for i in (12, 17, 22, 27):
                                         yield action_runs[i]
                                     yield from place[9:]
+                                    yield mask_transfer[1]
+                                    yield mask_transfer[3]
+                                    yield from rebalance_runs.jobs(16, verdict.TRANSFER)
                                     yield from req_tools[2:]
                                     for i in (3, 5, 6, 7):
                                         yield moves[i]
@@ -1215,6 +1238,8 @@ def sequence_jobs():
                                     verdict_reasoning = list(dense_verdict_broad.jobs())
                                     yield from verdict_reasoning[:4]
                                     yield from dense_budget_broad.jobs()
+                                    yield from play_23[1:]
+                                    yield from play_16
                                     yield from dense_action_broad.jobs()
                                     yield from parent_actions[14:]
                                     yield from dense_request_trial.jobs(dense_request_trial.PLAY)

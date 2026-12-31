@@ -490,6 +490,7 @@ def report():
     import dense_copy_report
     import dense_gate_report
     import dense_paired_report as one_pass
+    import dense_rebalance_report
     import dense_verdict_complement as complement
 
     return [
@@ -510,4 +511,5 @@ def report():
         *dense_action_report.report(),
         *measures(t.TRANSFER),
         *unrelated(),
+        *dense_rebalance_report.report(),
     ]

@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**Layer placement is predictable, but preserving the overall prediction can hide a broken decision.** On the first 2.63B sweep, [a fitted rule](#can-we-predict-which-cut-will-change-the-model-less) picked the closer allocation in 29 of 32 omitted comparisons. On separate histories its proposed cut best matched the wider model's distribution on average. [The physical file](#what-did-the-new-layer-allocation-preserve) got all 240 citations right and answered YES every time.
+
 **The next edit recovered part of the search loss.** [Teaching what to do after a result arrives](#did-teaching-what-to-do-after-the-first-lookup-help) brought Peak from five completed searches to 11. The same model before either lookup correction completed 13. [Wide completed 132](#did-the-same-training-help-the-wider-model-search) with the same answer training. The deliberating teacher completed 188.
 
 **Teaching the first call helped the first call and hurt finished searches.** On Peak the number of correct first card requests rose from 3 to 104 of 144. But [the model often requested the card again](#where-did-the-second-lookup-go-wrong), and completed searches fell from 13 to five of 192. We rejected this edit as a deployment improvement.
@@ -12025,6 +12027,48 @@ Among the 96 searches that require both tools, correct initial card requests ros
 The first three columns cover the same 96 two-call problems. The search total also includes 96 single-call problems. Of the 30 correct starts with Switch, 15 requested another card, seven queried the wrong month and eight made the right web request. On all eight the model then submitted an answer. On the 48 problems that needed a web request first, Switch made 11 correct starts, compared with zero under the first correction and 22 with Joint.
 
 Switch gained ten searches and lost four against the first correction. Against Joint it gained four and lost six. It missed 177 of the 120B teacher's 188 successes. On month selection it scored 125 of 384 against Joint's 132. It also lost one of Joint's 134 changed measurements. The first correction and Switch differ in training examples and in the balance of actions. The Initial and Swap controls isolate the role of the labels following a successful request. We still need those controls and the second layout to interpret the partial recovery.
+
+### Can we predict which cut will change the model less?
+
+We [traded groups of channels between layers](ACTIVATIONS.md#can-the-whole-model-tell-us-which-layers-should-keep-more-channels) at fixed cost. Each of the 26 layers retained either 19 or 27 groups of 256 channels, for an average of 23. The opposite assignment exchanged the wide and narrow layers. We used 32 such pairs. The observed change was the KL divergence from the wide student's full next-token distribution. Zero would mean identical probabilities.
+
+**Using the effects on the entire model predicted the closer allocation more often than using local layer damage.** For each comparison we omitted both assignments and fitted the layer effects using only the other 31 pairs. A fit using just the reasoning histories also predicted the better allocation for tool histories 25 times. The reverse prediction worked 26 times. Each number is out of 32.
+
+| Information used to pick an allocation | Reasoning histories | Tool histories | Both |
+|---|---:|---:|---:|
+| Largest local error | 13 | 15 | 13 |
+| Mean local error | 10 | 12 | 10 |
+| Whole model on reasoning | 27 | 25 | 27 |
+| Whole model on tools | 26 | 28 | 28 |
+| Whole model on both | 27 | 27 | 29 |
+
+These comparisons reuse the same 48 histories. They are a diagnostic of which allocation does less damage to this student's predictions. They do not give 32 independent replications. We used all the pairs to choose a new allocation called Guided. For 21 of 26 layers the choice was unchanged whenever we omitted one pair. Layers 4, 0 and 5 had the greatest estimated benefit from widening.
+
+**On 96 separate histories Guided had the lowest average divergence.** It also had the highest divergence halfway through calculations. The first check on other prompts used eight different reasoning pairs at three stages and 48 tool histories on six other exhibits. The match columns count agreement with the highest scoring token of the wider student.
+
+| Choice | Mean divergence | Reasoning matches /48 | Tool matches /48 |
+|---|---:|---:|---:|
+| Guided | 0.708 | 33 | 26 |
+| Best individual training assignment | 0.731 | 29 | 26 |
+| Even | 0.931 | 25 | 20 |
+| Peak | 1.092 | 35 | 16 |
+| Random | 1.367 | 30 | 12 |
+| Reverse of Guided | 1.730 | 36 | 7 |
+
+### What did the new layer allocation preserve?
+
+**Guided kept every citation and stopped changing its verdict.** Each of the three exports contains 2,632,137,728 parameters and occupies 1,259,541,888 bytes. We verified every surviving weight block against Wide Dual. Guided used 3,333.7 MiB in runner buffers and took 11.0 and 10.9 seconds for 240 replies after loading. All three ran without an external teacher.
+
+| File | Correct verdict /240 | Correct citation /240 | Both /240 | Complete groups /60 | Lost vs Wide |
+|---|---:|---:|---:|---:|---:|
+| Wide Dual | 205 | 240 | 205 | 29 | 0 |
+| Peak | 177 | 211 | 159 | 9 | 48 |
+| Even | 172 | 221 | 154 | 9 | 64 |
+| Guided | 120 | 240 | 120 | 0 | 88 |
+| Best individual training assignment | 132 | 240 | 132 | 4 | 76 |
+| Reverse | 141 | 176 | 104 | 0 | 108 |
+
+These are the original 240 development comparisons, before any extra verdict teaching. The deliberating 120B teacher solved all 240. Guided answered YES on all questions. Best answered NO just twelve times and got all twelve right. Reverse answered NO 101 times and made two invalid submissions. This tradeoff motivates [testing whether the scores still order opposite verdicts correctly](ACTIVATIONS.md#does-constant-wording-hide-a-usable-choice-in-the-new-files).
 
 ### Does getting a valid answer back mean the reasoning survived?
 

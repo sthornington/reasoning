@@ -49743,6 +49743,144 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | transfer | peak-23 | peak-23 | first | 2632137728 | 1259541888 | 3333.69 | 10953 | 48.62 |
 | transfer | peak-23 | peak-23 | reverse | 2632137728 | 1259541888 | 3333.69 | 10953 | 48.74 |
 
+**Which layers should keep more of the file?** [Move groups between layers](ACTIVATIONS.md#can-the-whole-model-tell-us-which-layers-should-keep-more-channels) while holding model size fixed. One budget unit is 256 feed-forward channels per layer on average. Measure full-vocabulary KL divergence from Wide Dual in nats at each next prediction. Smaller is closer. Each training panel has 24 reasoning prefixes and 24 tool histories. The candidate and its opposite use the same input histories.
+
+Omit each pair of allocations in turn. Predict which of the two will be closer. Correct counts strict wins. Error is the mean absolute error when predicting half the divergence difference. Null always predicts zero. Even and Best are training divergences. Stable counts layers that kept their assigned width under all 32 omissions. Times include the complete sweep.
+
+| Budget | Correct /32 | Error | Null | Even | Best | Stable /26 | Seconds |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 23 | 29 | 0.10212 | 0.24670 | 0.97096 | 0.46227 | 21 | 147.7 |
+
+Can a [different skill](ACTIVATIONS.md#does-a-ranking-learned-on-one-skill-predict-damage-to-another) predict the preferred assignment? Peak and Mean use the earlier local error estimates. Reasoning, Tools and Combined each fit on the other 31 pairs. Excess is mean added KL compared with always picking the better assignment for the measured skill.
+
+| Budget | Scored | Predicted by | Correct /32 | Excess |
+|---:|---|---|---:|---:|
+| 23 | reasoning | peak | 13 | 0.18395 |
+| 23 | reasoning | mean | 10 | 0.27732 |
+| 23 | reasoning | reasoning | 27 | 0.01814 |
+| 23 | reasoning | tools | 26 | 0.07115 |
+| 23 | reasoning | combined | 27 | 0.04746 |
+| 23 | tools | peak | 15 | 0.53533 |
+| 23 | tools | mean | 12 | 0.43664 |
+| 23 | tools | reasoning | 25 | 0.17576 |
+| 23 | tools | tools | 28 | 0.04612 |
+| 23 | tools | combined | 27 | 0.04648 |
+| 23 | combined | peak | 13 | 0.33374 |
+| 23 | combined | mean | 10 | 0.33109 |
+| 23 | combined | reasoning | 27 | 0.07106 |
+| 23 | combined | tools | 28 | 0.03274 |
+| 23 | combined | combined | 29 | 0.02108 |
+
+Guided widens the layers with the greatest estimated benefit in each adapter class. Reverse swaps the wide and narrow assignments. Best uses the strongest individual training result. Random uses the first seeded draw. Even and Peak use the previous designs. Benefit is the fitted effect. Stable counts how often the layer kept its width when a pair was omitted. Final columns show retained groups.
+
+| Budget | Layer | Benefit | Stable /32 | Guided | Reverse | Best | Random | Even | Peak |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 23 | 0 | 0.07290 | 32 | 27 | 19 | 27 | 19 | 23 | 22 |
+| 23 | 1 | 0.01021 | 32 | 27 | 19 | 19 | 19 | 23 | 22 |
+| 23 | 2 | -0.00091 | 29 | 19 | 27 | 27 | 19 | 23 | 22 |
+| 23 | 3 | 0.00394 | 16 | 27 | 19 | 27 | 19 | 23 | 23 |
+| 23 | 4 | 0.09495 | 32 | 27 | 19 | 27 | 27 | 23 | 22 |
+| 23 | 5 | 0.04839 | 32 | 27 | 19 | 19 | 19 | 23 | 23 |
+| 23 | 6 | -0.05760 | 32 | 19 | 27 | 27 | 19 | 23 | 22 |
+| 23 | 7 | -0.04447 | 32 | 19 | 27 | 19 | 27 | 23 | 23 |
+| 23 | 8 | 0.00762 | 28 | 27 | 19 | 27 | 27 | 23 | 23 |
+| 23 | 9 | -0.02558 | 32 | 19 | 27 | 19 | 27 | 23 | 24 |
+| 23 | 10 | 0.01222 | 32 | 27 | 19 | 27 | 19 | 23 | 22 |
+| 23 | 11 | 0.01674 | 32 | 27 | 19 | 27 | 19 | 23 | 23 |
+| 23 | 12 | 0.00394 | 13 | 19 | 27 | 19 | 19 | 23 | 22 |
+| 23 | 13 | 0.00667 | 30 | 27 | 19 | 27 | 27 | 23 | 24 |
+| 23 | 14 | -0.01990 | 32 | 19 | 27 | 27 | 19 | 23 | 23 |
+| 23 | 15 | 0.01826 | 32 | 27 | 19 | 19 | 27 | 23 | 24 |
+| 23 | 16 | -0.04609 | 32 | 19 | 27 | 19 | 19 | 23 | 24 |
+| 23 | 17 | 0.02890 | 32 | 27 | 19 | 27 | 27 | 23 | 24 |
+| 23 | 18 | -0.02880 | 32 | 19 | 27 | 19 | 19 | 23 | 24 |
+| 23 | 19 | -0.00990 | 32 | 19 | 27 | 19 | 27 | 23 | 24 |
+| 23 | 20 | -0.04612 | 32 | 19 | 27 | 19 | 27 | 23 | 24 |
+| 23 | 21 | 0.01729 | 32 | 27 | 19 | 19 | 27 | 23 | 23 |
+| 23 | 22 | -0.05840 | 32 | 19 | 27 | 19 | 19 | 23 | 24 |
+| 23 | 23 | -0.01960 | 32 | 19 | 27 | 27 | 27 | 23 | 25 |
+| 23 | 24 | 0.01988 | 32 | 27 | 19 | 27 | 27 | 23 | 23 |
+| 23 | 25 | -0.00452 | 32 | 19 | 27 | 19 | 27 | 23 | 19 |
+
+On the other 96 histories, KL measures divergence at three stages of a calculation and on tool histories. The last two columns count matching the uncut model's highest scoring token. These are internal interventions. The uncut model can be wrong.
+
+| Budget | Rule | Entry KL | Midpoint KL | End KL | Tool KL | Total KL | Reasoning /48 | Tools /48 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 23 | guided | 0.36093 | 0.71441 | 0.30733 | 0.95508 | 0.70798 | 33 | 26 |
+| 23 | reverse | 1.03350 | 0.23578 | 0.78037 | 2.77637 | 1.72979 | 36 | 7 |
+| 23 | best | 0.47700 | 0.61157 | 0.93355 | 0.78850 | 0.73127 | 29 | 26 |
+| 23 | random | 1.51220 | 0.39600 | 0.85628 | 1.81164 | 1.36657 | 30 | 12 |
+| 23 | even | 1.06838 | 0.25350 | 0.40876 | 1.28481 | 0.93085 | 25 | 20 |
+| 23 | peak | 0.71842 | 0.22911 | 0.42373 | 1.72712 | 1.09210 | 35 | 16 |
+
+**Exported files at 23 groups per layer on average.** Retain stored weight codes and the corresponding columns of the rank-four adapter. Include the complete adapter in the deployment cost.
+
+| File | Parameters | Bytes | Narrowest layer | Widest layer |
+|---|---:|---:|---:|---:|
+| guided-23 | 2632137728 | 1259541888 | 4864 | 6912 |
+| reverse-23 | 2632137728 | 1259541888 | 4864 | 6912 |
+| best-23 | 2632137728 | 1259541888 | 4864 | 6912 |
+
+**Complete answers after physical narrowing.** All compact runs use 24 tokens per action, with exact replay under reversed request order. Comparisons and temperature require a cited verdict across four variations. Month requires eight correct responses per group. Searches and readings use opposite questions in pairs. Changes compare with the uncut wide student.
+
+| File | Task | Items | Correct | Cited | Complete groups | Items gained | Items lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| wide | comparisons | 240 | 205 | 240 | 29 | 0 | 0 |
+| guided-23 | comparisons | 240 | 120 | 240 | 0 | 3 | 88 |
+| reverse-23 | comparisons | 240 | 104 | 176 | 0 | 7 | 108 |
+| best-23 | comparisons | 240 | 132 | 240 | 4 | 3 | 76 |
+| restore | comparisons | 240 | 205 | 240 | 29 | 0 | 0 |
+
+Kept and missed split the teacher's solved items or groups. Gains and losses count changes on the same subset relative to wide Dual.
+
+| File | Task | Unit | Teacher cap | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| wide | comparisons | Items | 24 | 175 | 143 | 32 | 0 | 0 |
+| wide | comparisons | Groups | 24 | 19 | 12 | 7 | 0 | 0 |
+| wide | comparisons | Items | 768 | 240 | 205 | 35 | 0 | 0 |
+| wide | comparisons | Groups | 768 | 60 | 29 | 31 | 0 | 0 |
+| guided-23 | comparisons | Items | 24 | 175 | 55 | 120 | 0 | 88 |
+| guided-23 | comparisons | Groups | 24 | 19 | 0 | 19 | 0 | 12 |
+| guided-23 | comparisons | Items | 768 | 240 | 120 | 120 | 3 | 88 |
+| guided-23 | comparisons | Groups | 768 | 60 | 0 | 60 | 0 | 29 |
+| reverse-23 | comparisons | Items | 24 | 175 | 72 | 103 | 6 | 77 |
+| reverse-23 | comparisons | Groups | 24 | 19 | 0 | 19 | 0 | 12 |
+| reverse-23 | comparisons | Items | 768 | 240 | 104 | 136 | 7 | 108 |
+| reverse-23 | comparisons | Groups | 768 | 60 | 0 | 60 | 0 | 29 |
+| best-23 | comparisons | Items | 24 | 175 | 67 | 108 | 0 | 76 |
+| best-23 | comparisons | Groups | 24 | 19 | 0 | 19 | 0 | 12 |
+| best-23 | comparisons | Items | 768 | 240 | 132 | 108 | 3 | 76 |
+| best-23 | comparisons | Groups | 768 | 60 | 4 | 56 | 0 | 25 |
+| restore | comparisons | Items | 24 | 175 | 143 | 32 | 0 | 0 |
+| restore | comparisons | Groups | 24 | 19 | 12 | 7 | 0 | 0 |
+| restore | comparisons | Items | 768 | 240 | 205 | 35 | 0 | 0 |
+| restore | comparisons | Groups | 768 | 60 | 29 | 31 | 0 | 0 |
+
+First words describe attempted actions even when the remainder was invalid. No further lookup was available on these questions.
+
+| File | YES or NO | FACT | WEB | Limit | Other |
+|---|---:|---:|---:|---:|---:|
+| wide | 240 | 0 | 0 | 0 | 0 |
+| guided-23 | 240 | 0 | 0 | 0 | 0 |
+| reverse-23 | 238 | 0 | 0 | 0 | 2 |
+| best-23 | 240 | 0 | 0 | 0 | 0 |
+| restore | 240 | 0 | 0 | 0 | 0 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| comparisons | wide | unchanged | first | 3245718528 | 1523447040 | 3585.38 | 2400 | 13.00 |
+| comparisons | wide | unchanged | reverse | 3245718528 | 1523447040 | 3585.38 | 2400 | 12.91 |
+| comparisons | guided-23 | guided-23 | first | 2632137728 | 1259541888 | 3333.69 | 2400 | 10.97 |
+| comparisons | guided-23 | guided-23 | reverse | 2632137728 | 1259541888 | 3333.69 | 2400 | 10.89 |
+| comparisons | reverse-23 | reverse-23 | first | 2632137728 | 1259541888 | 3333.69 | 2398 | 10.83 |
+| comparisons | reverse-23 | reverse-23 | reverse | 2632137728 | 1259541888 | 3333.69 | 2398 | 10.71 |
+| comparisons | best-23 | best-23 | first | 2632137728 | 1259541888 | 3333.69 | 2400 | 10.89 |
+| comparisons | best-23 | best-23 | reverse | 2632137728 | 1259541888 | 3333.69 | 2400 | 10.79 |
+| comparisons | restore | restore | first | 3245718528 | 1523447040 | 3585.38 | 2400 | 12.88 |
+| comparisons | restore | restore | reverse | 3245718528 | 1523447040 | 3585.38 | 2400 | 12.95 |
+
 ### Can a short intervention sweep predict the best unmeasured pair?
 
 The [short sweep](ACTIVATIONS.md#how-much-of-a-pair-search-could-we-skip) simulates predicting one unmeasured intervention using combinations with two reference layers. Use fitting names only. Higher is better in both columns of scores because the loss is negated. The first search is exploratory. The rule for the 60 exchanges was specified before testing those exchanges.

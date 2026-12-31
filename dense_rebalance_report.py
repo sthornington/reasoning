@@ -1,0 +1,138 @@
+"""Aggregate the layer trades, fresh prompt checks and physical file measurements."""
+
+from statistics import fmean
+
+import dense_rebalance_transfer as compare
+import dense_rebalance_trial as deploy
+from followups import row
+
+exports, t = deploy.exports, deploy.t
+study, plan = exports.study, exports.plan
+START = "**Which layers should keep more of the file?**"
+
+
+def averages(seq):
+    size = len(seq) // 6
+    if len(seq) not in (48, 96):
+        raise ValueError("Unrecognized split")
+    parts = [seq[i * size : (i + 1) * size] for i in range(3)] + [seq[size * 3 :], seq]
+    return [f"{fmean(v for _, v in s):.5f}" for s in parts]
+
+
+def diagnostics():
+    choices, stability, rows, cross = [], [], [], []
+    for b in plan.BUDGETS:
+        if not study.marker(b, study.FIT).is_file():
+            continue
+        data = study.checked(b, study.FIT)
+        fit = data["plan"]
+        observations = data["observations"]
+        losses = study.summarize(observations)
+        wide = observations[0]
+        cross.extend(compare.comparisons(b, observations[1 : 1 + 2 * plan.N]))
+        if len(wide) != 48 or len(losses) != 68:
+            raise ValueError("Wrong training shape")
+        choices.append(
+            row(
+                b,
+                fit["correct"],
+                f"{fit['error']:.5f}",
+                f"{fit['null_error']:.5f}",
+                f"{losses[-2]['kl']:.5f}",
+                f"{losses[fit['winner']]['kl']:.5f}",
+                sum(i == 32 for i in fit["stable"]),
+                f"{data['seconds']:.1f}",
+            )
+        )
+        for i in range(26):
+            stability.append(
+                row(
+                    b,
+                    i,
+                    f"{fit['benefit'][i]:.5f}",
+                    fit["stable"][i],
+                    *(fit["widths"][rule][i] for rule in plan.ARMS),
+                )
+            )
+        if not study.marker(b, study.CHECK).is_file():
+            continue
+        doc = study.checked(b, study.CHECK)
+        seq = doc["observations"]
+        for j, arm in enumerate(plan.ARMS, 1):
+            vals = seq[j]
+            matches = [x[0] == y[0] for x, y in zip(seq[0], vals, strict=True)]
+            rows.append(
+                row(b, arm, *averages(vals), sum(matches[:48]), sum(matches[48:]))
+            )
+    if not choices:
+        return []
+    out = [
+        START
+        + " [Move groups between layers](ACTIVATIONS.md#can-the-whole-model-tell-us-which-layers-should-keep-more-channels) while holding model size fixed. One budget unit is 256 feed-forward channels per layer on average. Measure full-vocabulary KL divergence from Wide Dual in nats at each next prediction. Smaller is closer. Each training panel has 24 reasoning prefixes and 24 tool histories. The candidate and its opposite use the same input histories.",
+        "",
+        "Omit each pair of allocations in turn. Predict which of the two will be closer. Correct counts strict wins. Error is the mean absolute error when predicting half the divergence difference. Null always predicts zero. Even and Best are training divergences. Stable counts layers that kept their assigned width under all 32 omissions. Times include the complete sweep.",
+        "",
+        "| Budget | Correct /32 | Error | Null | Even | Best | Stable /26 | Seconds |",
+        "|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *choices,
+        "",
+        "Can a [different skill](ACTIVATIONS.md#does-a-ranking-learned-on-one-skill-predict-damage-to-another) predict the preferred assignment? Peak and Mean use the earlier local error estimates. Reasoning, Tools and Combined each fit on the other 31 pairs. Excess is mean added KL compared with always picking the better assignment for the measured skill.",
+        "",
+        "| Budget | Scored | Predicted by | Correct /32 | Excess |",
+        "|---:|---|---|---:|---:|",
+        *cross,
+        "",
+        "Guided widens the layers with the greatest estimated benefit in each adapter class. Reverse swaps the wide and narrow assignments. Best uses the strongest individual training result. Random uses the first seeded draw. Even and Peak use the previous designs. Benefit is the fitted effect. Stable counts how often the layer kept its width when a pair was omitted. Final columns show retained groups.",
+        "",
+        "| Budget | Layer | Benefit | Stable /32 | Guided | Reverse | Best | Random | Even | Peak |",
+        "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *stability,
+        "",
+    ]
+    if rows:
+        out.extend(
+            [
+                "On the other 96 histories, KL measures divergence at three stages of a calculation and on tool histories. The last two columns count matching the uncut model's highest scoring token. These are internal interventions. The uncut model can be wrong.",
+                "",
+                "| Budget | Rule | Entry KL | Midpoint KL | End KL | Tool KL | Total KL | Reasoning /48 | Tools /48 |",
+                "|---:|---|---:|---:|---:|---:|---:|---:|---:|",
+                *rows,
+                "",
+            ]
+        )
+    return out
+
+
+def physical(b):
+    import dense_budget_report as baseline
+
+    trial, play = deploy.stages(b)
+    p = trial.pack
+    if not p.DONE.is_file():
+        return []
+    files = p.checked()
+    rows = []
+    for k in p.KEYS:
+        d = files[k]
+        rows.append(
+            row(k, d["parameters"], d["bytes"], min(d["widths"]), max(d["widths"]))
+        )
+    report = deploy.parent.isolated(baseline)
+    report.trial, report.r, report.pack = trial, play, p
+    out = [
+        f"**Exported files at {b} groups per layer on average.** Retain stored weight codes and the corresponding columns of the rank-four adapter. Include the complete adapter in the deployment cost.",
+        "",
+        "| File | Parameters | Bytes | Narrowest layer | Widest layer |",
+        "|---|---:|---:|---:|---:|",
+        *rows,
+        "",
+    ]
+    for panel in t.PANELS:
+        if any(trial.marker(k, panel).is_file() for k in p.KEYS):
+            out.extend(report.measures(panel))
+    out.extend(report.unrelated())
+    return out
+
+
+def report():
+    return [*diagnostics(), *(line for b in plan.BUDGETS for line in physical(b))]
