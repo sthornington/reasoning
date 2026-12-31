@@ -62822,6 +62822,16 @@ Each panel passed an exact reload. Right and Wrong count correct and incorrect r
 | transfer | changed | half | 288 | 252 | 120 | 3 | 8 | 0 | 0 | 36 | 0 | 91 | 55 | 25 |
 | transfer | changed | finish | 288 | 267 | 122 | 10 | 21 | 0 | 0 | 0 | 21 | 91 | 91 | 33 |
 | transfer | changed | other | 288 | 275 | 136 | 9 | 11 | 0 | 0 | 0 | 13 | 91 | 91 | 37 |
+| initial | all | fit | 384 | 384 | 195 | 11 | 8 | 2 | 0 | 0 | 0 | 22 | 22 | 4 |
+| initial | all | own | 384 | 362 | 228 | 47 | 8 | 6 | 0 | 22 | 0 | 22 | 0 | 0 |
+| initial | all | half | 384 | 384 | 209 | 25 | 8 | 1 | 0 | 0 | 0 | 22 | 22 | 11 |
+| initial | all | finish | 384 | 384 | 241 | 56 | 7 | 13 | 0 | 0 | 0 | 22 | 22 | 14 |
+| initial | all | other | 384 | 384 | 248 | 64 | 8 | 18 | 1 | 0 | 0 | 22 | 22 | 17 |
+| repeat | all | fit | 384 | 384 | 191 | 1 | 2 | 0 | 0 | 0 | 0 | 39 | 39 | 11 |
+| repeat | all | own | 384 | 345 | 213 | 35 | 4 | 1 | 0 | 39 | 0 | 39 | 0 | 0 |
+| repeat | all | half | 384 | 384 | 205 | 19 | 6 | 0 | 0 | 0 | 0 | 39 | 39 | 16 |
+| repeat | all | finish | 384 | 384 | 236 | 52 | 8 | 6 | 0 | 0 | 0 | 39 | 39 | 20 |
+| repeat | all | other | 384 | 384 | 241 | 56 | 7 | 4 | 0 | 0 | 0 | 39 | 39 | 27 |
 
 Changes on the same cases from each reference. The changed group excludes the parcel task.
 
@@ -62971,6 +62981,54 @@ Changes on the same cases from each reference. The changed group excludes the pa
 | transfer | changed | own | other | reversal | 3 | 9 | 2 | 7 | 1 |
 | transfer | changed | own | other | both | 0 | 0 | 0 | 0 | 0 |
 | transfer | changed | own | other | complete | 0 | 0 | 0 | 0 | 0 |
+| initial | all | fit | half | answer | 195 | 209 | 177 | 32 | 18 |
+| initial | all | fit | half | reversal | 11 | 25 | 4 | 21 | 7 |
+| initial | all | fit | half | both | 2 | 1 | 0 | 1 | 2 |
+| initial | all | fit | half | complete | 0 | 0 | 0 | 0 | 0 |
+| initial | all | fit | finish | answer | 195 | 241 | 171 | 70 | 24 |
+| initial | all | fit | finish | reversal | 11 | 56 | 3 | 53 | 8 |
+| initial | all | fit | finish | both | 2 | 13 | 0 | 13 | 2 |
+| initial | all | fit | finish | complete | 0 | 0 | 0 | 0 | 0 |
+| initial | all | fit | other | answer | 195 | 248 | 175 | 73 | 20 |
+| initial | all | fit | other | reversal | 11 | 64 | 5 | 59 | 6 |
+| initial | all | fit | other | both | 2 | 18 | 0 | 18 | 2 |
+| initial | all | fit | other | complete | 0 | 1 | 0 | 1 | 0 |
+| initial | all | own | half | answer | 228 | 209 | 196 | 13 | 32 |
+| initial | all | own | half | reversal | 47 | 25 | 17 | 8 | 30 |
+| initial | all | own | half | both | 6 | 1 | 0 | 1 | 6 |
+| initial | all | own | half | complete | 0 | 0 | 0 | 0 | 0 |
+| initial | all | own | finish | answer | 228 | 241 | 217 | 24 | 11 |
+| initial | all | own | finish | reversal | 47 | 56 | 40 | 16 | 7 |
+| initial | all | own | finish | both | 6 | 13 | 6 | 7 | 0 |
+| initial | all | own | finish | complete | 0 | 0 | 0 | 0 | 0 |
+| initial | all | own | other | answer | 228 | 248 | 215 | 33 | 13 |
+| initial | all | own | other | reversal | 47 | 64 | 41 | 23 | 6 |
+| initial | all | own | other | both | 6 | 18 | 6 | 12 | 0 |
+| initial | all | own | other | complete | 0 | 1 | 0 | 1 | 0 |
+| repeat | all | fit | half | answer | 191 | 205 | 174 | 31 | 17 |
+| repeat | all | fit | half | reversal | 1 | 19 | 0 | 19 | 1 |
+| repeat | all | fit | half | both | 0 | 0 | 0 | 0 | 0 |
+| repeat | all | fit | half | complete | 0 | 0 | 0 | 0 | 0 |
+| repeat | all | fit | finish | answer | 191 | 236 | 147 | 89 | 44 |
+| repeat | all | fit | finish | reversal | 1 | 52 | 0 | 52 | 1 |
+| repeat | all | fit | finish | both | 0 | 6 | 0 | 6 | 0 |
+| repeat | all | fit | finish | complete | 0 | 0 | 0 | 0 | 0 |
+| repeat | all | fit | other | answer | 191 | 241 | 145 | 96 | 46 |
+| repeat | all | fit | other | reversal | 1 | 56 | 0 | 56 | 1 |
+| repeat | all | fit | other | both | 0 | 4 | 0 | 4 | 0 |
+| repeat | all | fit | other | complete | 0 | 0 | 0 | 0 | 0 |
+| repeat | all | own | half | answer | 213 | 205 | 180 | 25 | 33 |
+| repeat | all | own | half | reversal | 35 | 19 | 10 | 9 | 25 |
+| repeat | all | own | half | both | 1 | 0 | 0 | 0 | 1 |
+| repeat | all | own | half | complete | 0 | 0 | 0 | 0 | 0 |
+| repeat | all | own | finish | answer | 213 | 236 | 193 | 43 | 20 |
+| repeat | all | own | finish | reversal | 35 | 52 | 23 | 29 | 12 |
+| repeat | all | own | finish | both | 1 | 6 | 0 | 6 | 1 |
+| repeat | all | own | finish | complete | 0 | 0 | 0 | 0 | 0 |
+| repeat | all | own | other | answer | 213 | 241 | 181 | 60 | 32 |
+| repeat | all | own | other | reversal | 35 | 56 | 23 | 33 | 12 |
+| repeat | all | own | other | both | 1 | 4 | 1 | 3 | 0 |
+| repeat | all | own | other | complete | 0 | 0 | 0 | 0 | 0 |
 
 Reported inference buffers and total generation time excluding model load.
 
@@ -62981,6 +63039,33 @@ Reported inference buffers and total generation time excluding model load.
 | transfer | half | 1560 | 2979.56 | 10.89 |
 | transfer | finish | 775 | 2979.56 | 5.20 |
 | transfer | other | 778 | 2979.56 | 5.29 |
+| initial | fit | 768 | 2979.56 | 4.88 |
+| initial | own | 1252 | 2979.56 | 8.50 |
+| initial | half | 768 | 2979.56 | 4.98 |
+| initial | finish | 768 | 2979.56 | 4.92 |
+| initial | other | 768 | 2979.56 | 4.92 |
+| repeat | fit | 768 | 2979.56 | 4.76 |
+| repeat | own | 1626 | 2979.56 | 10.95 |
+| repeat | half | 768 | 2979.56 | 4.96 |
+| repeat | finish | 768 | 2979.56 | 4.82 |
+| repeat | other | 768 | 2979.56 | 5.00 |
+
+Solved includes successes outside the teacher’s set. Shared, gained and lost refer to individual teacher successes. Runtime covers both tasks combined. All reloads reproduced the recorded trajectories.
+
+| Reference | File | Task | Teacher | Solved | Before | After | Shared | Gained | Lost | Neither | MiB | Seconds |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fit | half | search | 188 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.56 | 9.71 |
+| fit | half | reading | 48 | 6 | 6 | 6 | 5 | 1 | 1 | 41 | 2979.56 | 9.71 |
+| own | half | search | 188 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.56 | 9.71 |
+| own | half | reading | 48 | 6 | 4 | 6 | 3 | 3 | 1 | 41 | 2979.56 | 9.71 |
+| fit | finish | search | 188 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.56 | 14.12 |
+| fit | finish | reading | 48 | 0 | 6 | 0 | 0 | 0 | 6 | 42 | 2979.56 | 14.12 |
+| own | finish | search | 188 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.56 | 14.12 |
+| own | finish | reading | 48 | 0 | 4 | 0 | 0 | 0 | 4 | 44 | 2979.56 | 14.12 |
+| fit | other | search | 188 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.56 | 14.36 |
+| fit | other | reading | 48 | 0 | 6 | 0 | 0 | 0 | 6 | 42 | 2979.56 | 14.36 |
+| own | other | search | 188 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.56 | 14.36 |
+| own | other | reading | 48 | 0 | 4 | 0 | 0 | 0 | 4 | 44 | 2979.56 | 14.36 |
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 

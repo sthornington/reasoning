@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[The comparison gain repeated and the reading test failed](#did-the-gains-survive-the-reading-and-search-checks).** At 2.28B the stronger refit solved both sides of 56 premise changes, up from one. The 120B teacher solved all 192 with a longer allowance. Both refits lost every supplied reading the compact model had solved. Neither solved any of the teacher’s 188 searches.
+
 **[Two weight edits eliminated all 95 timeouts](#did-suppressing-the-edit-after-answers-work).** The better control still lost 63 answers the 2.28B model had solved. It scored 136 of 288 on the three changed tasks, below the unchanged model’s 143. [The original edit](#how-much-did-two-channels-change-the-result-inside-the-model) was already unusually strong before the first route answer.
 
 **[The gain failed on fresh tasks](#did-the-repair-transfer-to-new-problems).** The edited 2.28B file answered 60 of 96 parcel questions correctly, up from 48. Across three different tasks it fell from 143 to 92 of 288. Most of the loss came from failing to finish route answers.
@@ -1701,6 +1703,31 @@ We [fit the same 288 training openings](ACTIVATIONS.md#can-a-local-change-preser
 | Alternative format | 0 | 13 | 37 | 61 | 136 | 197 | 5.29 |
 
 The [planned test](ACTIVATIONS.md#can-a-local-change-preserve-the-first-choice-and-let-the-model-finish) required the requested format to beat both controls on the 89 timed-out routes. It failed. The alternative format gained 69 individual answers over the unchanged file and lost 63. On the three changed tasks it gained 51 and lost 58. No edit solved even one of the 72 changed cases requiring correct premise reversals under both instructions. The speed recovery comes from generating fewer tokens. Reported inference buffers stayed at 2,979.56 MiB and times exclude loading.
+
+### Did the gains survive the reading and search checks?
+
+**Both refits improved familiar comparisons and lost every reading success.** The repeated comparison set had 192 paired changes of premise. The 120B teacher solved both sides of all 192 with up to 768 tokens. Each compact file had 24 tokens, so these results measure direct answers. The search and reading columns use the separate evidence evaluation and count shared successes with the 120B teacher.
+
+| Compact file | First pairs /192 | Repeat pairs /192 | Repeat answers /384 | Repeat answers gained / lost vs unchanged | Independent search /188 | Supplied reading /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| Unchanged | 11 | 1 | 191 | — | 0 | 6 |
+| Original edit | 47 | 35 | 213 | 57 / 35 | 0 | 4 |
+| Half strength | 25 | 19 | 205 | 31 / 17 | 0 | 6 |
+| Requested format | 56 | 52 | 236 | 89 / 44 | 0 | 0 |
+| Alternative format | 64 | 56 | 241 | 96 / 46 | 0 | 0 |
+
+The half-strength version kept five of the previous six reading successes and added one. The two refits lost all six. All comparison and tool checks passed their reload tests. Neither refit qualifies for deployment.
+
+**Why did the control also stop on time?** We reconstructed the contribution of the two channels using the stored weights and identical recorded inputs at layer 23. The values are median magnitudes relative to the original edit on training questions. These estimates exclude downstream processing. They differ slightly from the native measurements above, which use the intended training magnitude and the full change relative to silencing the channels.
+
+| File on route questions | Before | After affirmative | After negative |
+|---|---:|---:|---:|
+| Original edit | 7.725 | 11.743 | 23.196 |
+| Half strength | 3.863 | 5.871 | 11.598 |
+| Requested format | 8.635 | 0.574 | 1.589 |
+| Alternative format | 5.628 | 0.590 | 0.521 |
+
+Both refits suppressed the change after an answer even though they trained on different answer formats. They also changed the opening in opposite directions relative to the original edit. This leaves the contribution of timing alone unresolved. A cleaner test would hold the first decision fixed while changing the same channels only on subsequent tokens.
 
 ### Can the compact model still tell which premise changed?
 
