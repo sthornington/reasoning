@@ -6,6 +6,7 @@ from copy import deepcopy
 from unittest.mock import patch
 
 import dense_axis_report as r
+import dense_operand_axis_report as axes
 
 t, o, f, g, a = r.t, r.o, r.f, r.g, r.a
 WIDE = [0, 4, 5, 8, 17, 21, 22, 25]
@@ -129,6 +130,16 @@ class Axis(unittest.TestCase):
         del scores[x]
         with self.assertRaises(ValueError):
             g.choose(WIDE, scores)
+
+    def test_subset_stability(self):
+        exchanges = {3: (0, 13), 4: (17, 12)}
+        profiles = {3: [[0, 0]] * 8, 4: [[1, 1]] + [[-2, 1]] * 7}
+        values = axes.rank_subsets(profiles, exchanges, (3, 3))
+        self.assertEqual(sum(row[1] for row in values), 255)
+        self.assertEqual(values[0], (1, 8, 7, 8, 7))
+        self.assertEqual(values[3], (4, 70, 70, 70, 70))
+        with self.assertRaises(ValueError):
+            axes.rank_subsets(profiles, exchanges, (4, 3))
 
     def test_work(self):
         jobs = [*g.jobs(), *f.jobs(), *t.jobs(), *r.card.panel.axis_jobs()]

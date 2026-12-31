@@ -47224,6 +47224,19 @@ Fitting scores average the independent crossings with the extra measurement cent
 | 25 | 20 | -0.1771 | +2.5761 | – |
 | 25 | 23 | -0.2078 | +2.2574 | – |
 
+Exploratory selection stability. Recompute both rankings for every nonempty subset of the eight fitting names, without consulting any check names. Count how often each ranking repeats its own full-set exchange and how often the two rankings agree with each other. Subsets overlap and cannot count as independent replications.
+
+| Names | Subsets | Same robust choice | Same loss choice | Rules agree |
+|---:|---:|---:|---:|---:|
+| 1 | 8 | 5 | 6 | 5 |
+| 2 | 28 | 25 | 28 | 25 |
+| 3 | 56 | 53 | 56 | 53 |
+| 4 | 70 | 70 | 70 | 70 |
+| 5 | 56 | 56 | 56 | 56 |
+| 6 | 28 | 28 | 28 | 28 |
+| 7 | 8 | 8 | 8 | 8 |
+| 8 | 1 | 1 | 1 | 1 |
+
 Reversible gates on the wide model. These measurements require separate verification on physical files.
 
 Check names only. Positive response means the verdict shifts against the additional measurement. Signed is the correct binary log odds. Robust takes the lesser correct log odds over both distractors before averaging. Worst is the maximum correct-token loss in each group of eight, then averaged. Flips count changed verdicts among pairs with two valid verdict tokens. Wins and complete groups require beating the whole vocabulary.
@@ -47356,6 +47369,7 @@ Bits and unknowns count correct determinate and ambiguous echoes. Tables require
 | Exact solver | 8 | 8 | 8 | 8 | 48 | 48 | 8 | 8 | 4 | 0 |
 | dual | 4 | 3 | 0 | 0 | 6 | 20 | 0 | 0 | 0 | 3 |
 | union | 2 | 2 | 0 | 0 | 2 | 5 | 0 | 0 | 0 | 15 |
+| teacher | 1 | 2 | 1 | 1 | 16 | 32 | 1 | 0 | 0 | 19 |
 
 Batched generation excludes startup. Teacher and student runtimes and token budgets differ. Student answers must repeat in reverse order.
 
@@ -47365,6 +47379,27 @@ Batched generation excludes startup. Teacher and student runtimes and token budg
 | dual | reverse | 24 | 162 | 1.37 | 3,585.38 |
 | union | first | 24 | 174 | 1.35 | 3,411.16 |
 | union | reverse | 24 | 174 | 1.23 | 3,411.16 |
+| teacher | first | 768 | 23500 | 245.88 | – |
+
+[Budget check](ACTIVATIONS.md#is-the-120b-teacher-running-out-of-time-on-the-one-probe-game). The first teacher run uses 768 tokens. Branches require all four outcomes of one forced probe. Each file has eight openings and 24 branch requests. A timeout consumes the entire allowance.
+
+| File | Limit | Request | Exact | Wrong | Malformed | Timed out |
+|---|---:|---|---:|---:|---:|---:|
+| dual | 24 | opening | 4 | 4 | 0 | 0 |
+| dual | 24 | branches | 0 | 21 | 3 | 0 |
+| union | 24 | opening | 2 | 6 | 0 | 0 |
+| union | 24 | branches | 0 | 9 | 15 | 0 |
+| teacher | 768 | opening | 1 | 0 | 0 | 7 |
+| teacher | 768 | branches | 12 | 0 | 0 | 12 |
+
+Count overlap on exact requests. These are individual replies. The game requires the correct opening and its four outcomes together.
+
+| Reference | Compared | Request | Reference correct | Kept | Lost | Gained |
+|---|---|---|---:|---:|---:|---:|
+| teacher | dual | opening | 1 | 1 | 0 | 3 |
+| teacher | dual | branches | 12 | 0 | 12 | 0 |
+| teacher | union | opening | 1 | 1 | 0 | 1 |
+| teacher | union | branches | 12 | 0 | 12 | 0 |
 
 **Which month was requested?** The [month test](ACTIVATIONS.md#which-adapter-activations-carry-the-choice-of-month) verified 1,152 prompts in three sets. The month intervention changes one token in the card. The comparison between records changes only their order and preserves the correct answer. The third set is for physical edits.
 

@@ -1,5 +1,6 @@
 """Report signed effects when crossing the value or the threshold separately."""
 
+from itertools import combinations
 from statistics import fmean
 
 import dense_operand_axis as a
@@ -39,6 +40,53 @@ def measurements(xs, rows):
         "| File | Difference | 95% interval |",
         "|---|---:|---|",
         *gaps,
+        "",
+    ]
+
+
+def rank_subsets(profiles, exchanges, expected):
+    if set(profiles) != set(exchanges) or any(len(x) != 8 for x in profiles.values()):
+        raise ValueError("Incomplete fitting names")
+    counts = []
+    for size in range(1, 9):
+        total = robust = loss = same = 0
+        for names in combinations(range(8), size):
+            selected = []
+            for j, sign in ((0, -1), (1, 1)):
+
+                def score(k, j=j, sign=sign, names=names):
+                    return sign * fmean(profiles[k][i][j] for i in names), exchanges[k]
+
+                selected.append(min(exchanges, key=score))
+            total += 1
+            robust += selected[0] == expected[0]
+            loss += selected[1] == expected[1]
+            same += selected[0] == selected[1]
+        counts.append((size, total, robust, loss, same))
+    if counts[-1][2:4] != (1, 1):
+        raise ValueError("Selection changed on the full set")
+    return counts
+
+
+def stability(xs, records, exchanges, choices):
+    profiles = {}
+    for k in exchanges:
+        results = a.metrics(xs, records[k])
+        profiles[k] = [
+            [
+                fmean(results[setting][i][j] for setting in (a.BOTH, a.VALUE))
+                for j in (2, 3)
+            ]
+            for i in range(8)
+        ]
+    targets = [a.mask(choices[k]) for k in (a.BEST, a.WORST)]
+    counts = rank_subsets(profiles, exchanges, targets)
+    return [
+        "Exploratory selection stability. Recompute both rankings for every nonempty subset of the eight fitting names, without consulting any check names. Count how often each ranking repeats its own full-set exchange and how often the two rankings agree with each other. Subsets overlap and cannot count as independent replications.",
+        "",
+        "| Names | Subsets | Same robust choice | Same loss choice | Rules agree |",
+        "|---:|---:|---:|---:|---:|",
+        *(row(*values) for values in counts),
         "",
     ]
 
@@ -83,6 +131,7 @@ def report():
                 )
             )
         lines.append("")
+        lines.extend(stability(xs[: a.N], records, exchanges, selections))
     if a.TEST.exists():
         selections, records = a.checked(a.TEST)
         labels = {**a.references(), **{k: a.mask(v) for k, v in selections.items()}}

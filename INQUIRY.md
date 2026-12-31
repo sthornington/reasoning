@@ -11741,6 +11741,8 @@ Wide Dual completed 42 of 64 sets of eight decisions. Union completed five and C
 | Narrow 0, restore 13 | 97 | 0 | +0.134 | 1.385 | 54 | 0 |
 | Narrow 17, restore 12 | 85 | 0 | −0.409 | 2.551 | 60 | 5 |
 
+As an exploratory check, we repeated the selection on all 255 nonempty subsets of the eight fitting names. Both rules made the same choice as the full set on all 70 groups of four names and every larger subset. With just one name the margin rule chose that placement five times out of eight and the loss rule six times. These groups overlap. This measures sensitivity to the choice of fitting examples within one task and model.
+
 The two targeted conditions move the unrelated value across the relevant measurement, alone or together with the threshold. On these questions the chosen exchange gained 23 correct starts and lost 10 relative to Union. Mean worst loss fell by 1.219, with a descriptive 95% interval of 1.082 to 1.364 for the reduction from 2,000 paired resamples of the eight check names. Both that measure and the weaker margin improved on all eight.
 
 When the unrelated value crossed only the threshold, the same exchange gained ten starts and lost seven. It lost all three complete groups. Even the deliberately weak selection on the fitting margin won five of those groups. This is why the [full sweep](reports/cognition.md#which-digit-acts-as-the-other-operand) and the [tests on exported files](ACTIVATIONS.md#can-one-placement-protect-both-the-first-call-and-the-final-decision) count different outcomes. These measurements come from reversible activation gates. They provide no evidence of a smaller working deployment yet.
@@ -11752,6 +11754,10 @@ When the unrelated value crossed only the threshold, the same exchange gained te
 Wide Dual chose the right probe four times in eight attempts and Union twice. Each model also predicted what would happen after each possible probe. Wide Dual answered six of 48 determinate outcomes correctly and Union answered two. Neither model identified the best probe even once by its own pattern of certainty across valid replies. Dual gave three invalid replies in 32 attempts and Union gave 15. Formatting and uncertainty remain possible explanations for part of the failure.
 
 **The scoring rule could supply the apparent intelligence.** An agent that always predicts four zeros ranks the best probe first on all eight goals when the evaluator gives credit only for correct answers on determinate outcomes. It always gets two outcomes right on the informative probe, one on the partial probe and none on the third. We caught this before running either student and [added a second ranking](ACTIVATIONS.md#can-the-student-learn-which-observation-will-settle-a-question) based solely on the model's own predictions of certainty. The constant agent fails that check on every goal.
+
+**The 120B teacher answered all 13 requests it completed correctly. Nineteen of 32 timed out.** It completed one of eight opening requests and 12 of 24 forced probes. It never completed the right opening and its four answers for the same goal. Just one goal qualified for the proposed teaching signal, below the six required. We are withholding training on these scores.
+
+The [follow-up](ACTIVATIONS.md#is-the-120b-teacher-running-out-of-time-on-the-one-probe-game) repeats every question at 2,048 tokens with deliberation, and at 24 tokens in direct mode. We will check whether the longer run preserves all 13 successes and meets the same qualification criterion. Each budget stands on its own.
 
 The [pilot table](reports/cognition.md#which-digit-acts-as-the-other-operand) distinguishes choosing the probe, predicting its outcomes and marking ambiguous echoes. Each of four boards appears twice with different goals. This is a small fitting sample for testing a possible teaching signal.
 

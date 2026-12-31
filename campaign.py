@@ -566,6 +566,7 @@ def sequence_jobs():
                             import dense_predict_trial
                             import dense_preference
                             import dense_prefix
+                            import dense_probe_limit
                             import dense_quiet_capture
                             import dense_quiet_fit
                             import dense_quiet_trial
@@ -1028,6 +1029,7 @@ def sequence_jobs():
                                     yield game_pilot[2]
                                     yield from dense_month_map.jobs()
                                     yield from dense_month_trial.jobs()
+                                    yield dense_probe_limit.job()
                                     yield from dense_axis_guard.jobs()
                                     yield from dense_axis_files.jobs()
                                     yield from axis_runs[4:]

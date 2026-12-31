@@ -323,6 +323,7 @@ def outcomes(results):
 
 def one_probe():
     import dense_one_probe as pilot
+    import dense_probe_limit as limit
 
     def counts(arm, stats):
         keys = (
@@ -347,10 +348,33 @@ def one_probe():
         for label, outputs in (("Fixed A and zeros", zero), ("Exact solver", gold))
     ]
     times = []
+    breakdowns = []
+    exact = {}
+    teachers = []
+
+    def add(name, record, cap):
+        counts, solved = limit.breakdown(qs, record["rows"], cap)
+        exact[name] = solved
+        if name.startswith(pilot.TEACHER):
+            teachers.append(name)
+        for label in ("opening", "branches"):
+            breakdowns.append(
+                row(
+                    name,
+                    cap,
+                    label,
+                    *(
+                        counts[label, key]
+                        for key in ("correct", "wrong", "format", "timeout")
+                    ),
+                )
+            )
+
     for arm in pilot.ARMS:
         if pilot.marker(arm).exists():
             cfg, data, (stats, _, _) = pilot.checked(arm)
             trials.append(counts(arm, stats))
+            add(arm, data["trials"]["first"], cfg["budget"])
             for order, record in data["trials"].items():
                 times.append(
                     row(
@@ -362,6 +386,45 @@ def one_probe():
                         f"{sum(data['buffers'].values()):,.2f}"
                         if "buffers" in data
                         else "–",
+                    )
+                )
+    if limit.DONE.exists():
+        runs, extended = limit.checked()
+        for cap, (stats, _, _) in extended.items():
+            name = f"teacher {cap}"
+            record = runs[str(cap)]
+            add(name, record, cap)
+            trials.append(counts(name, stats))
+            times.append(
+                row(
+                    name,
+                    "first",
+                    cap,
+                    record["tokens"],
+                    f"{record['seconds']:.2f}",
+                    "–",
+                )
+            )
+    overlap = []
+    for ref in teachers:
+        for name, values in exact.items():
+            if name == ref or (name in teachers and ref != pilot.TEACHER):
+                continue
+            for role in ("opening", "branches"):
+
+                def restrict(hits, role=role):
+                    return {k for k in hits if (k[-1] == "open") == (role == "opening")}
+
+                old, new = restrict(exact[ref]), restrict(values)
+                overlap.append(
+                    row(
+                        ref,
+                        name,
+                        role,
+                        len(old),
+                        len(old & new),
+                        len(old - new),
+                        len(new - old),
                     )
                 )
     return [
@@ -383,6 +446,30 @@ def one_probe():
                 "",
             ]
             if times
+            else []
+        ),
+        *(
+            [
+                "[Budget check](ACTIVATIONS.md#is-the-120b-teacher-running-out-of-time-on-the-one-probe-game). The first teacher run uses 768 tokens. Branches require all four outcomes of one forced probe. Each file has eight openings and 24 branch requests. A timeout consumes the entire allowance.",
+                "",
+                "| File | Limit | Request | Exact | Wrong | Malformed | Timed out |",
+                "|---|---:|---|---:|---:|---:|---:|",
+                *breakdowns,
+                "",
+            ]
+            if breakdowns
+            else []
+        ),
+        *(
+            [
+                "Count overlap on exact requests. These are individual replies. The game requires the correct opening and its four outcomes together.",
+                "",
+                "| Reference | Compared | Request | Reference correct | Kept | Lost | Gained |",
+                "|---|---|---|---:|---:|---:|---:|",
+                *overlap,
+                "",
+            ]
+            if overlap
             else []
         ),
     ]
