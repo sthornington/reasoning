@@ -541,6 +541,7 @@ def sequence_jobs():
                             import dense_history_trial
                             import dense_history_year
                             import dense_holdout
+                            import dense_inherit_trial
                             import dense_initial_capture
                             import dense_initial_fit
                             import dense_initial_metrics
@@ -1277,18 +1278,24 @@ def sequence_jobs():
                                     yield parcels[15]
                                     yield new_23[taught.PLAY][0]
                                     yield from dense_pair_sweep.jobs()
+                                    inheritance = list(dense_inherit_trial.sequence())
+                                    yield from inheritance[:14]
                                     yield from answer_response[4:6]
                                     yield from paired_response[4:6]
+                                    yield from inheritance[14:26]
                                     yield from parcels[5:9]
                                     response_tools = list(response.jobs(verdict.TRANSFER))
                                     yield from response_tools[:2]
+                                    yield from inheritance[26:28]
                                     cl_play = list(dense_clutter_control.jobs(dense_clutter_control.PLAY))
                                     yield cl_play[0]
                                     yield extra_contexts[13]
                                     yield parcels[16]
+                                    yield from inheritance[28:30]
                                     yield from answer_response[6:]
                                     yield from paired_response[6:]
                                     yield from parcels[9:15]
+                                    yield from inheritance[30:34]
                                     yield from digit_new[2:]
                                     yield from guarded.jobs(verdict.TRANSFER)
                                     yield from response_tools[2:]
@@ -1359,6 +1366,7 @@ def sequence_jobs():
                                     yield from cl_play[1:]
                                     yield from guarded.jobs(guarded.PLAY)
                                     yield from response.jobs(response.PLAY)
+                                    yield from inheritance[34:]
                                     yield from dense_split_broad.jobs()
                                     yield from sorted_transfer[4:]
                                     for j, work in enumerate(budget_transfer):

@@ -5,6 +5,7 @@ from statistics import fmean
 import dense_clutter_report as clutter
 import dense_digit_report as digits
 import dense_finish_context_report as endpoint
+import dense_inherit_report as inherit
 import dense_pair_report as pair_scan
 import dense_rebalance_margin as margins
 import dense_rebalance_scale as scale
@@ -152,4 +153,5 @@ def report():
         *digits.report(),
         *response.report(),
         *pair_scan.report(),
+        *inherit.report(),
     ]

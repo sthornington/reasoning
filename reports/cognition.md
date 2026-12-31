@@ -51284,6 +51284,134 @@ Count the reference model’s successful pairs, those kept or missed by the comp
 | peak-23-interaction | cards | Wide Joint | 23 | 0 | 23 | 0 | 0 | 0 |
 | peak-23-interaction | shipping | Wide Joint | 22 | 1 | 21 | 0 | 0 | 1 |
 
+**Where does the comparison fail during narrowing?** [Change three groups at one layer](ACTIVATIONS.md#which-layers-preserve-a-comparison-when-the-wrong-month-changes) using the wide Joint adapter throughout. On 64 fitting prompts, the score is the mean of the lower correct signed verdict margin across the two unrelated readings. Rescue adds three groups at the Guided cut. Damage measures the loss from removing three. Local averages the two. Isolated removes the rescue groups from Wide alone. KL uses the local change in divergence from Wide. The last four columns show the group transfers. Layer numbering starts at zero.
+
+| Layer | Rescue | Damage | Local | Isolated | KL | Local groups | Isolated groups | KL groups | Random groups |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | -0.03808 | -0.09260 | -0.06534 | -0.03814 | 0.21244 | -3 | 0 | 0 | 0 |
+| 1 | 0.00112 | -0.00710 | -0.00299 | -0.03289 | -0.07554 | 0 | 0 | 0 | -3 |
+| 2 | 0.04107 | 0.00777 | 0.02442 | 0.04957 | -0.10579 | 3 | 0 | 0 | 0 |
+| 3 | 0.02518 | -0.07925 | -0.02704 | -0.01930 | 0.05866 | 0 | 0 | 0 | 0 |
+| 4 | -0.01535 | -0.15136 | -0.08335 | 0.05318 | -0.22966 | -3 | 0 | -3 | 0 |
+| 5 | -0.03771 | -0.02194 | -0.02983 | 0.08118 | 0.19121 | 0 | 0 | 0 | 0 |
+| 6 | 0.00129 | -0.03367 | -0.01619 | 0.06930 | -0.20668 | 0 | 3 | -3 | 3 |
+| 7 | 0.03407 | -0.09723 | -0.03158 | 0.09521 | -0.01023 | 0 | 0 | 0 | -3 |
+| 8 | 0.01714 | -0.12209 | -0.05248 | 0.36824 | -0.00034 | -3 | 3 | 0 | 0 |
+| 9 | -0.09033 | -0.01191 | -0.05112 | 0.12445 | -0.13662 | -3 | 3 | 0 | 0 |
+| 10 | 0.00020 | -0.02471 | -0.01225 | -0.02648 | -0.03585 | 0 | 0 | 0 | 0 |
+| 11 | 0.03571 | -0.11515 | -0.03972 | -0.00195 | -0.14100 | 0 | 0 | 0 | -3 |
+| 12 | -0.01691 | -0.02953 | -0.02322 | 0.14729 | 0.03158 | 0 | 0 | 0 | 0 |
+| 13 | 0.01400 | 0.01898 | 0.01649 | 0.25091 | -0.10709 | 0 | 3 | -3 | 0 |
+| 14 | 0.04087 | 0.04991 | 0.04539 | -0.03954 | 0.11106 | 3 | -3 | 3 | 0 |
+| 15 | 0.01268 | -0.02079 | -0.00405 | -0.03849 | -0.05431 | 0 | -3 | 0 | 0 |
+| 16 | -0.05464 | -0.02893 | -0.04179 | 0.04587 | -0.02613 | 0 | 0 | 0 | 3 |
+| 17 | -0.01955 | 0.03882 | 0.00964 | -0.04130 | -0.23375 | 0 | -3 | -3 | 0 |
+| 18 | 0.00682 | -0.02653 | -0.00985 | 0.00767 | 0.05957 | 0 | 0 | 0 | 0 |
+| 19 | 0.00170 | -0.01710 | -0.00770 | -0.02129 | 0.00100 | 0 | 0 | 0 | 0 |
+| 20 | 0.01716 | 0.02527 | 0.02121 | 0.00042 | 0.84007 | 3 | 0 | 3 | -3 |
+| 21 | 0.04053 | 0.00653 | 0.02353 | -0.09760 | 0.04634 | 3 | -3 | 0 | 0 |
+| 22 | 0.01205 | -0.01879 | -0.00337 | 0.00200 | 0.25449 | 0 | 0 | 3 | 3 |
+| 23 | 0.01142 | -0.01162 | -0.00010 | 0.00343 | 0.07133 | 0 | 0 | 0 | 3 |
+| 24 | 0.02944 | -0.02276 | 0.00334 | -0.01646 | 0.25725 | 0 | 0 | 3 | 0 |
+| 25 | -0.01037 | -0.03048 | -0.02043 | -0.00924 | 0.08233 | 0 | 0 | 0 | 0 |
+
+**Does the layer choice transfer?** Original is the corresponding mask on the donor. Reverse undoes the direction of the local trades. Require the right highest-scoring token on both sides of a change in the relevant number. Kept and missed refer to Wide’s successful pairs. Gained and lost compare with Original. Flips count YES to NO or NO to YES changes when only the unrelated value changed. Other counts prompts where neither verdict wins. These are opening scores from temporary masks. They do not measure complete responses or file savings.
+
+| Panel | Mask | Rule | Right /96 | Pairs /48 | Kept | Missed | Gained | Lost | Flips /48 | Other | Score | KL |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| exhibits | wide | uncut | 79 | 31 | 31 | 0 | 0 | 0 | 13 | 0 | 1.2445 | 0.0000 |
+| exhibits | guided | original | 48 | 0 | 0 | 31 | 0 | 0 | 0 | 0 | -0.1432 | 2.7643 |
+| exhibits | guided | local | 48 | 0 | 0 | 31 | 0 | 0 | 0 | 0 | -0.1040 | 2.3349 |
+| exhibits | guided | reverse | 48 | 0 | 0 | 31 | 0 | 0 | 0 | 0 | -0.2876 | 4.9596 |
+| exhibits | guided | isolated | 48 | 0 | 0 | 31 | 0 | 0 | 0 | 0 | -0.2209 | 2.3392 |
+| exhibits | guided | kl | 48 | 0 | 0 | 31 | 0 | 0 | 0 | 0 | -0.1108 | 1.9784 |
+| exhibits | guided | random | 48 | 0 | 0 | 31 | 0 | 0 | 0 | 0 | -0.3128 | 4.5482 |
+| exhibits | peak | original | 48 | 0 | 0 | 31 | 0 | 0 | 0 | 0 | -0.1766 | 0.7268 |
+| exhibits | peak | local | 48 | 0 | 0 | 31 | 0 | 0 | 0 | 0 | -0.1966 | 0.8250 |
+| exhibits | peak | reverse | 48 | 0 | 0 | 31 | 0 | 0 | 0 | 0 | -0.1387 | 1.1820 |
+| exhibits | peak | isolated | 48 | 0 | 0 | 31 | 0 | 0 | 0 | 0 | -0.1595 | 1.6702 |
+| exhibits | peak | kl | 48 | 0 | 0 | 31 | 0 | 0 | 0 | 0 | -0.0798 | 0.5012 |
+| exhibits | peak | random | 47 | 4 | 1 | 30 | 4 | 0 | 9 | 0 | -0.1328 | 0.5136 |
+| parcels | wide | uncut | 67 | 23 | 23 | 0 | 0 | 0 | 21 | 0 | -0.0907 | 0.0000 |
+| parcels | guided | original | 48 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | -0.3322 | 2.1430 |
+| parcels | guided | local | 48 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | -0.2327 | 1.9140 |
+| parcels | guided | reverse | 48 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | -0.5572 | 3.3372 |
+| parcels | guided | isolated | 48 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | -0.4065 | 2.6417 |
+| parcels | guided | kl | 48 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | -0.3779 | 1.2313 |
+| parcels | guided | random | 48 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | -0.3375 | 3.3698 |
+| parcels | peak | original | 48 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | -0.0849 | 1.5314 |
+| parcels | peak | local | 48 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | -0.2168 | 1.2287 |
+| parcels | peak | reverse | 48 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | -0.2296 | 1.0874 |
+| parcels | peak | isolated | 48 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | -0.2461 | 1.8708 |
+| parcels | peak | kl | 48 | 0 | 0 | 23 | 0 | 0 | 0 | 0 | -0.1101 | 1.0654 |
+| parcels | peak | random | 48 | 3 | 2 | 21 | 3 | 0 | 8 | 0 | -0.0797 | 0.4379 |
+
+**Do the trades disrupt unrelated computations?** Compare top tokens and full vocabulary divergence with the uncut Joint donor on 48 reasoning and 48 tool histories. Entry, middle and end each cover 16 reasoning histories. The results concern one next token per history.
+
+| Mask | Rule | Reasoning same | Tool same | Entry KL | Middle KL | End KL | Tools KL |
+|---|---|---:|---:|---:|---:|---:|---:|
+| guided | original | 32 | 18 | 0.36933 | 0.71535 | 0.30458 | 2.15148 |
+| guided | local | 37 | 17 | 0.34352 | 0.68638 | 0.20787 | 2.47009 |
+| guided | reverse | 37 | 14 | 0.31488 | 0.22584 | 0.55793 | 2.41264 |
+| guided | isolated | 30 | 17 | 0.54275 | 0.36816 | 0.40747 | 2.08927 |
+| guided | kl | 25 | 16 | 0.40660 | 0.44967 | 0.33922 | 2.03241 |
+| guided | random | 35 | 14 | 0.20072 | 0.36422 | 0.26564 | 3.08253 |
+| peak | original | 33 | 9 | 0.74912 | 0.23115 | 0.42324 | 2.99571 |
+| peak | local | 35 | 8 | 0.99774 | 0.17170 | 0.27517 | 3.69829 |
+| peak | reverse | 31 | 9 | 0.79371 | 0.32405 | 0.68679 | 3.09853 |
+| peak | isolated | 29 | 9 | 1.14387 | 0.21701 | 0.72495 | 2.69731 |
+| peak | kl | 27 | 12 | 1.26560 | 0.14660 | 0.40603 | 2.00030 |
+| peak | random | 29 | 13 | 0.83106 | 0.14340 | 0.67461 | 2.91783 |
+
+Each sweep repeats three interventions and verifies complete restoration of Wide. Timing includes repeated measurements and loading.
+
+| Panel | Prompts | Passes | Seconds |
+|---|---:|---:|---:|
+| training | 64 | 84 | 309.86 |
+| exhibits | 96 | 17 | 97.66 |
+| parcels | 96 | 17 | 95.88 |
+| reasoning-tools | 96 | 17 | 73.67 |
+
+**Could a single shift in YES preference recover the comparisons?** For each pair subtract the NO score from the YES score on each question. Gap is the mean change in this margin between the question requiring YES and the one requiring NO. Ordered counts positive changes, even if the same reply would win twice. Zero counts pairs straddling zero in the right direction. Best uses a single cutoff chosen with the answers for each row. It is a retrospective ceiling for a constant shift under a strict binary comparison. It ignores other tokens, citations and invalid replies.
+
+| Panel | Mask | Rule | Pairs | Mean margin | Gap | Ordered | Zero | Best |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| training | wide | uncut | 32 | 0.753 | 5.042 | 32 | 20 | 23 |
+| training | guided-23 | original | 32 | 8.375 | 0.124 | 22 | 0 | 4 |
+| exhibits | wide | uncut | 48 | 0.615 | 5.837 | 47 | 31 | 35 |
+| exhibits | guided-23 | original | 48 | 6.570 | 0.068 | 29 | 0 | 8 |
+| exhibits | guided-23 | local | 48 | 5.690 | 0.139 | 30 | 0 | 11 |
+| exhibits | guided-23 | reverse | 48 | 11.417 | 0.239 | 30 | 0 | 8 |
+| exhibits | guided-23 | isolated | 48 | 5.739 | 0.172 | 31 | 0 | 11 |
+| exhibits | guided-23 | kl | 48 | 4.860 | 0.053 | 23 | 0 | 9 |
+| exhibits | guided-23 | random | 48 | 10.502 | 0.167 | 31 | 0 | 7 |
+| exhibits | peak-23 | original | 48 | 1.873 | 0.058 | 28 | 0 | 7 |
+| exhibits | peak-23 | local | 48 | -1.730 | 0.028 | 27 | 0 | 9 |
+| exhibits | peak-23 | reverse | 48 | 3.043 | 0.044 | 27 | 0 | 6 |
+| exhibits | peak-23 | isolated | 48 | 4.263 | 0.070 | 31 | 0 | 5 |
+| exhibits | peak-23 | kl | 48 | 1.137 | 0.120 | 34 | 0 | 8 |
+| exhibits | peak-23 | random | 48 | 0.439 | 0.043 | 25 | 4 | 6 |
+| parcels | wide | uncut | 48 | -0.134 | 2.530 | 38 | 23 | 23 |
+| parcels | guided-23 | original | 48 | 5.121 | 0.008 | 24 | 0 | 6 |
+| parcels | guided-23 | local | 48 | 4.355 | -0.021 | 21 | 0 | 6 |
+| parcels | guided-23 | reverse | 48 | 7.544 | 0.016 | 24 | 0 | 7 |
+| parcels | guided-23 | isolated | 48 | 6.177 | 0.010 | 28 | 0 | 9 |
+| parcels | guided-23 | kl | 48 | 3.059 | 0.017 | 21 | 0 | 6 |
+| parcels | guided-23 | random | 48 | 7.478 | -0.007 | 24 | 0 | 6 |
+| parcels | peak-23 | original | 48 | 3.912 | 0.045 | 27 | 0 | 8 |
+| parcels | peak-23 | local | 48 | 2.779 | 0.020 | 25 | 0 | 4 |
+| parcels | peak-23 | reverse | 48 | 2.703 | 0.061 | 26 | 0 | 6 |
+| parcels | peak-23 | isolated | 48 | 4.501 | 0.072 | 33 | 0 | 7 |
+| parcels | peak-23 | kl | 48 | 2.840 | 0.075 | 31 | 0 | 6 |
+| parcels | peak-23 | random | 48 | 0.688 | 0.051 | 29 | 3 | 5 |
+
+**Does the wider student's answer training survive the cut?** [Cross the two sets of weights](ACTIVATIONS.md#is-the-lost-decision-in-the-inherited-weights-or-the-answer-training) at the same cost. Joint learned all fifteen components on the compact model. Verdict inherits only the two YES and NO components. Citation inherits the remaining thirteen. Inherited takes all fifteen from Wide. Revert restores Joint. Count the components that differ after matching the surviving channels. The remaining tensors in the two adapters agree exactly.
+
+| File | Parameters | Bytes | Different components /15 |
+|---|---:|---:|---:|
+| guided-23 | 2632359936 | 1259986304 | 8 |
+| peak-23 | 2632359936 | 1259986304 | 12 |
+
 ### Can a short intervention sweep predict the best unmeasured pair?
 
 The [short sweep](ACTIVATIONS.md#how-much-of-a-pair-search-could-we-skip) simulates predicting one unmeasured intervention using combinations with two reference layers. Use fitting names only. Higher is better in both columns of scores because the loss is negated. The first search is exploratory. The rule for the 60 exchanges was specified before testing those exchanges.

@@ -35,6 +35,9 @@ elif [[ "${1:-}" == "--budget-cases" || "${1:-}" == "--origin-inputs" ]]; then
     mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
     ram=2g
     shift
+elif [[ "${1:-}" == "--inherit-fit" ]]; then
+    script=dense_inherit_fit.py
+    shift
 elif [[ "${1:-}" == "--response-fit" ]]; then
     script=dense_response_fit.py
     shift

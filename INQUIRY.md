@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**The cut weakened the response to new evidence.** [On two panels](#would-a-different-yes-or-no-cutoff-save-the-comparison) the wider student solved 31 and 23 of 48 pairs. Each narrowed mask lost every pair. Even choosing the best YES or NO cutoff after seeing all the answers recovered at most eight pairs per panel on either original mask.
+
 **The original answer training recovered three unaided pairs on Guided.** [It rose from five to eight out of 96](#did-teaching-complete-answers-recover-unaided-reasoning). The teacher solved 80. The student still solved no supplied-evidence pair and won no game on that same panel.
 
 **Both edited students kept only three of the wider student's 31 successful pairs with extra cards.** [On a separate package test](#can-the-student-use-the-same-comparison-for-package-masses), the wider student solved 23 of 48 pairs. The edited students retained two and zero of those 23 despite citing the right measurements every time.
@@ -12406,6 +12408,25 @@ All four deployments cited the correct card and measurement on all 288 prompts, 
 **The donor also lost ground in the new domain.** Wide Joint completed 21, 23 and 22 relevant pairs out of 48 with no additional records, with added cards and with shipping records respectively. With added cards, Guided with Interaction kept two of Wide’s 23 pairs and solved one more. Peak kept none. Wide changed its own verdict 21 times when only the unrelated month changed. This leaves two separate problems. The donor’s comparison is sensitive to context, and the cut loses much of the comparison that does work.
 
 The matched 120B runs, other controls, autonomous tool checks and rollbacks for this study are in the local queue. The exhibit and parcel tests reuse the same two student layouts. There is no evidence yet of a general solution across different base models.
+
+### Would a different YES or NO cutoff save the comparison?
+
+**A constant preference for YES explains part of the error.** In a [controlled test of the trained Wide student](ACTIVATIONS.md#which-layers-preserve-a-comparison-when-the-wrong-month-changes), we kept its learned weights on surviving channels and temporarily silenced the rest. Both narrower masks favored YES on every question. Each pair needed one YES and one NO. We measured whether changing just the relevant number still moved the score in the right direction, and whether that movement was big enough to get both answers right.
+
+| Panel with extra cards | Mask | Correct direction /48 | Correct first verdict on both /48 | Best single cutoff /48 |
+|---|---|---:|---:|---:|
+| Exhibits | Wide | 47 | 31 | 35 |
+| Exhibits | Guided | 29 | 0 | 8 |
+| Exhibits | Peak | 28 | 0 | 7 |
+| Parcels | Wide | 38 | 23 | 23 |
+| Parcels | Guided | 24 | 0 | 6 |
+| Parcels | Peak | 27 | 0 | 8 |
+
+The last column gives each row a separate cutoff selected after seeing the answers. It is an optimistic limit for this one change. On the exhibits the average shift in the YES minus NO score fell from 5.84 to 0.07 and 0.06. On parcels it fell from 2.53 to 0.01 and 0.04. A different readout could still find other useful information inside the model.
+
+**The proposed layer trades failed on both layouts.** Moving groups toward layers that had most helped the fitting score recovered zero pairs. The reversed trades also recovered zero. A random change on Peak got four and three pairs, and flipped the verdict nine and eight times when only the irrelevant value changed. Neither panel is new to the overall project. The same underlying model supplied both masks.
+
+The proposed trades raised agreement with Wide on 48 reasoning histories from 32 to 37 on Guided and 33 to 35 on Peak. Tool agreement dropped from 18 to 17 and nine to eight. These checks compare just one token on each history. [The physical test](ACTIVATIONS.md#is-the-lost-decision-in-the-inherited-weights-or-the-answer-training) separates inheriting the wider model’s verdict weights from learning them again on the narrower model.
 
 ### Does getting a valid answer back mean the reasoning survived?
 
