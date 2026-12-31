@@ -47403,6 +47403,291 @@ Count overlap on exact requests. These are individual replies. The game requires
 
 **Which month was requested?** The [month test](ACTIVATIONS.md#which-adapter-activations-carry-the-choice-of-month) verified 1,152 prompts in three sets. The month intervention changes one token in the card. The comparison between records changes only their order and preserves the correct answer. The third set is for physical edits.
 
+Swap one layer's four adapter coordinates from the other history and let later layers recompute. Month measures how far the next verdict moves toward the newly requested observation at the midpoint, after subtracting the two stable controls. Order measures the advantage of placing the relevant record first. Both use half the change in signed verdict log odds. The intervals resample eight entire names per set 2,000 times. These are interventions on wide Dual. Each weight edit needs a separate test.
+
+The full prompt row uses the same contrasts with all activations recomputed from the changed text. It gives a scale for the effects. Layer effects need not add up to that reference.
+
+| Set | Layer | Month | 95% interval | Order | 95% interval | Selection |
+|---|---:|---:|---|---:|---|---|
+| Fit | Full prompt | +3.7409 | +3.5560 to +3.9364 | +0.7785 | +0.6567 to +0.9095 | Reference |
+| Fit | 0 | -0.0035 | -0.0132 to +0.0073 | -0.0003 | -0.0032 to +0.0030 | – |
+| Fit | 2 | -0.0015 | -0.0069 to +0.0045 | -0.0030 | -0.0069 to +0.0011 | – |
+| Fit | 3 | -0.0068 | -0.0142 to +0.0009 | -0.0022 | -0.0057 to +0.0013 | – |
+| Fit | 5 | +0.0020 | -0.0041 to +0.0084 | +0.0006 | -0.0041 to +0.0051 | – |
+| Fit | 7 | -0.0054 | -0.0146 to +0.0043 | +0.0032 | +0.0001 to +0.0061 | – |
+| Fit | 8 | +0.0041 | -0.0022 to +0.0107 | +0.0010 | -0.0037 to +0.0043 | – |
+| Fit | 10 | -0.0051 | -0.0131 to +0.0018 | +0.0031 | -0.0008 to +0.0072 | – |
+| Fit | 12 | -0.0025 | -0.0078 to +0.0032 | +0.0005 | -0.0021 to +0.0029 | – |
+| Fit | 13 | +0.0026 | -0.0037 to +0.0074 | -0.0028 | -0.0062 to +0.0010 | – |
+| Fit | 15 | +0.0010 | -0.0036 to +0.0060 | +0.0025 | +0.0001 to +0.0049 | – |
+| Fit | 17 | +0.0033 | -0.0003 to +0.0068 | +0.0055 | +0.0041 to +0.0071 | – |
+| Fit | 18 | +0.0041 | +0.0008 to +0.0077 | +0.0023 | +0.0012 to +0.0035 | month |
+| Fit | 20 | -0.0002 | -0.0025 to +0.0019 | -0.0002 | -0.0007 to +0.0006 | weak |
+| Fit | 22 | +0.0027 | +0.0017 to +0.0037 | +0.0003 | -0.0005 to +0.0012 | – |
+| Fit | 23 | -0.0018 | -0.0030 to -0.0007 | -0.0006 | -0.0014 to +0.0003 | – |
+| Fit | 25 | -0.0238 | -0.0288 to -0.0194 | +0.0068 | +0.0057 to +0.0080 | order |
+| Check | Full prompt | +3.6571 | +3.4836 to +3.8276 | +0.8480 | +0.7531 to +0.9511 | Reference |
+| Check | 18 | +0.0033 | +0.0004 to +0.0059 | +0.0010 | -0.0006 to +0.0025 | month |
+| Check | 20 | -0.0004 | -0.0019 to +0.0008 | +0.0004 | -0.0007 to +0.0015 | weak |
+| Check | 25 | -0.0224 | -0.0270 to -0.0180 | +0.0064 | +0.0051 to +0.0079 | order |
+
+**Physical transfer.** The [four-coordinate edit](ACTIVATIONS.md#will-a-four-coordinate-edit-transfer-to-a-smaller-file) modifies the same output weights in Dual and Union. The shuffled control matches the size of the change before rounding. Report differences from each original file after rounding.
+
+| File | Rule | Changed weights | Frobenius norm |
+|---|---|---:|---:|
+| dual | direct | 24542 | 0.058012 |
+| dual | reverse | 24542 | 0.058009 |
+| dual | shuffled | 24514 | 0.058012 |
+| union | direct | 24542 | 0.058012 |
+| union | reverse | 24542 | 0.058009 |
+| union | shuffled | 24514 | 0.058012 |
+
+Use only the third set of eight names. Pairs require correct answers for both months, with citations. Groups require eight correct answers including both orders and question directions. There are 16 midpoint and 32 stable groups. Gained and lost compare complete groups within the same file against its unedited version. Missing counts the groups solved by wide Dual under the same rule but lost by Union.
+
+| File | Rule | Threshold | Tasks | Correct | Cited | Pairs | Groups | Gained | Lost | Missing |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| dual | base | Midpoint | 128 | 126 | 128 | 62 | 14 | 0 | 0 | 0 |
+| dual | base | Stable | 256 | 227 | 256 | 99 | 3 | 0 | 0 | 0 |
+| union | base | Midpoint | 128 | 92 | 112 | 33 | 0 | 0 | 0 | 14 |
+| union | base | Stable | 256 | 151 | 209 | 38 | 0 | 0 | 0 | 3 |
+| dual | direct | Midpoint | 128 | 126 | 128 | 62 | 14 | 0 | 0 | 0 |
+| dual | direct | Stable | 256 | 227 | 256 | 99 | 3 | 0 | 0 | 0 |
+| union | direct | Midpoint | 128 | 92 | 113 | 33 | 0 | 0 | 0 | 14 |
+| union | direct | Stable | 256 | 152 | 210 | 39 | 0 | 0 | 0 | 3 |
+
+Time covers generation and prompt processing. The reported buffer allocation excludes peak overhead. The final reopen must match the original model's complete responses.
+
+| File | Rule | Queue | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---:|---:|---:|---:|---:|
+| dual | base | first | 3245718528 | 1523447040 | 3585.38 | 3840 | 19.15 |
+| dual | base | reverse | 3245718528 | 1523447040 | 3585.38 | 3840 | 18.97 |
+| union | base | first | 2820942848 | 1340765568 | 3411.16 | 3830 | 17.09 |
+| union | base | reverse | 2820942848 | 1340765568 | 3411.16 | 3830 | 17.01 |
+| dual | direct | first | 3245718528 | 1523447040 | 3585.38 | 3840 | 18.85 |
+| dual | direct | reverse | 3245718528 | 1523447040 | 3585.38 | 3840 | 18.68 |
+| union | direct | first | 2820942848 | 1340765568 | 3411.16 | 3824 | 17.18 |
+| union | direct | reverse | 2820942848 | 1340765568 | 3411.16 | 3824 | 17.09 |
+
+**Distilling the teacher's verdict.** The [fit](ACTIVATIONS.md#can-the-deliberating-teacher-change-a-compact-models-short-verdict-without-adding-parameters) uses 160 comparisons and protects 96 tool histories. Long and short use the same teacher at 768 and 24 tokens. Disagreements count different verdicts in the training set. The long teacher agrees with all exact labels. Shuffle permutes long labels within each exhibit and question direction. These three fits use the existing four output columns. Free writes in an independent direction. Pad is the same larger adapter with a zero write.
+
+These estimates hold the last normalization scale fixed and consider only YES and NO. Binary counts agreement with the long teacher on 160 fitting examples. Error is the root mean squared distance to the signed target margin of three. Guard is the maximum absolute change in margin on protected histories. Change measures the root mean squared residual perturbation in normalized units. The length ratio compares constrained and unrestricted writes for a unit margin change.
+
+| File | Rule | Disagreements | Binary | Error | Guard | Change | Length ratio | Parameters | Bytes |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| union | long | 44 | 159 | 0.9138 | 0.00218 | 0.37934 | 13.045 | 2820942848 | 1340765568 |
+| union | short | 44 | 116 | 3.0970 | 0.00249 | 0.54565 | 13.045 | 2820942848 | 1340765568 |
+| union | shuffle | 44 | 84 | 3.3067 | 0.00290 | 0.44423 | 13.045 | 2820942848 | 1340765568 |
+| union | free | 44 | 159 | 0.9139 | 0.00658 | 0.02914 | 13.045 | 2820988928 | 1340857728 |
+| union | pad | 44 | 121 | 2.7420 | 0.00000 | 0.00000 | 13.045 | 2820988928 | 1340857728 |
+| local | long | 44 | 160 | 1.0593 | 0.00329 | 1.05508 | 13.045 | 2632137728 | 1259613440 |
+| local | short | 44 | 116 | 3.1114 | 0.00150 | 0.82128 | 13.045 | 2632137728 | 1259613440 |
+| local | shuffle | 44 | 85 | 3.3358 | 0.00331 | 1.16081 | 13.045 | 2632137728 | 1259613440 |
+| local | free | 44 | 160 | 1.0593 | 0.00564 | 0.08094 | 13.045 | 2632173568 | 1259685120 |
+| local | pad | 44 | 96 | 6.6417 | 0.00000 | 0.00000 | 13.045 | 2632173568 | 1259685120 |
+
+**Complete responses after reload.** Count an answer only with the right verdict, card and value. A complete group requires both question directions and both unrelated readings. Fit covers eight names and 40 groups. Check covers four other names and 20 groups from this previously reported panel. Limit counts replies that exhausted the budget. Each student has 24 tokens. All replies must repeat with the request order reversed. Reset must reproduce the original.
+
+| File | Rule | Split | Questions | Limit | Correct | Cited | Groups |
+|---|---|---|---:|---:|---:|---:|---:|
+| 120B | 24 | Fit | 160 | 0 | 116 | 160 | 12 |
+| 120B | 24 | Check | 80 | 0 | 59 | 80 | 7 |
+| 120B | 768 | Fit | 160 | 0 | 160 | 160 | 40 |
+| 120B | 768 | Check | 80 | 0 | 80 | 80 | 20 |
+| union | base | Fit | 160 | 0 | 121 | 160 | 12 |
+| union | base | Check | 80 | 0 | 59 | 80 | 7 |
+| union | long | Fit | 160 | 158 | 0 | 0 | 0 |
+| union | long | Check | 80 | 79 | 0 | 0 | 0 |
+| union | short | Fit | 160 | 103 | 0 | 0 | 0 |
+| union | short | Check | 80 | 48 | 0 | 0 | 0 |
+| union | shuffle | Fit | 160 | 153 | 0 | 0 | 0 |
+| union | shuffle | Check | 80 | 77 | 0 | 0 | 0 |
+| union | pad | Fit | 160 | 0 | 121 | 160 | 12 |
+| union | pad | Check | 80 | 0 | 59 | 80 | 7 |
+| union | free | Fit | 160 | 0 | 159 | 160 | 39 |
+| union | free | Check | 80 | 0 | 64 | 80 | 8 |
+| union | reset | Fit | 160 | 0 | 121 | 160 | 12 |
+| union | reset | Check | 80 | 0 | 59 | 80 | 7 |
+| local | base | Fit | 160 | 0 | 70 | 121 | 0 |
+| local | base | Check | 80 | 0 | 34 | 58 | 0 |
+| local | long | Fit | 160 | 114 | 10 | 10 | 0 |
+| local | long | Check | 80 | 30 | 7 | 8 | 0 |
+| local | short | Fit | 160 | 81 | 0 | 0 | 0 |
+| local | short | Check | 80 | 31 | 0 | 0 | 0 |
+| local | shuffle | Fit | 160 | 64 | 0 | 0 | 0 |
+| local | shuffle | Check | 80 | 30 | 0 | 0 | 0 |
+| local | pad | Fit | 160 | 0 | 70 | 121 | 0 |
+| local | pad | Check | 80 | 0 | 34 | 58 | 0 |
+| local | free | Fit | 160 | 0 | 125 | 125 | 23 |
+| local | free | Check | 80 | 0 | 50 | 59 | 5 |
+| local | reset | Fit | 160 | 0 | 70 | 121 | 0 |
+| local | reset | Check | 80 | 0 | 34 | 58 | 0 |
+
+Kept and missed refer to the teacher's successes at the indicated budget. Gains and losses count changes on that same subset versus the stated control.
+
+| File | Rule | Split | Control | Unit | Teacher cap | Teacher solved | Kept | Missed | Gained | Lost |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| union | base | Fit | base | Groups | 24 | 12 | 5 | 7 | 0 | 0 |
+| union | base | Fit | base | Answers | 24 | 116 | 79 | 37 | 0 | 0 |
+| union | base | Fit | base | Groups | 768 | 40 | 12 | 28 | 0 | 0 |
+| union | base | Fit | base | Answers | 768 | 160 | 121 | 39 | 0 | 0 |
+| union | base | Check | base | Groups | 24 | 7 | 3 | 4 | 0 | 0 |
+| union | base | Check | base | Answers | 24 | 59 | 38 | 21 | 0 | 0 |
+| union | base | Check | base | Groups | 768 | 20 | 7 | 13 | 0 | 0 |
+| union | base | Check | base | Answers | 768 | 80 | 59 | 21 | 0 | 0 |
+| union | long | Fit | base | Groups | 24 | 12 | 0 | 12 | 0 | 5 |
+| union | long | Fit | base | Answers | 24 | 116 | 0 | 116 | 0 | 79 |
+| union | long | Fit | base | Groups | 768 | 40 | 0 | 40 | 0 | 12 |
+| union | long | Fit | base | Answers | 768 | 160 | 0 | 160 | 0 | 121 |
+| union | long | Check | base | Groups | 24 | 7 | 0 | 7 | 0 | 3 |
+| union | long | Check | base | Answers | 24 | 59 | 0 | 59 | 0 | 38 |
+| union | long | Check | base | Groups | 768 | 20 | 0 | 20 | 0 | 7 |
+| union | long | Check | base | Answers | 768 | 80 | 0 | 80 | 0 | 59 |
+| union | short | Fit | base | Groups | 24 | 12 | 0 | 12 | 0 | 5 |
+| union | short | Fit | base | Answers | 24 | 116 | 0 | 116 | 0 | 79 |
+| union | short | Fit | base | Groups | 768 | 40 | 0 | 40 | 0 | 12 |
+| union | short | Fit | base | Answers | 768 | 160 | 0 | 160 | 0 | 121 |
+| union | short | Check | base | Groups | 24 | 7 | 0 | 7 | 0 | 3 |
+| union | short | Check | base | Answers | 24 | 59 | 0 | 59 | 0 | 38 |
+| union | short | Check | base | Groups | 768 | 20 | 0 | 20 | 0 | 7 |
+| union | short | Check | base | Answers | 768 | 80 | 0 | 80 | 0 | 59 |
+| union | shuffle | Fit | base | Groups | 24 | 12 | 0 | 12 | 0 | 5 |
+| union | shuffle | Fit | base | Answers | 24 | 116 | 0 | 116 | 0 | 79 |
+| union | shuffle | Fit | base | Groups | 768 | 40 | 0 | 40 | 0 | 12 |
+| union | shuffle | Fit | base | Answers | 768 | 160 | 0 | 160 | 0 | 121 |
+| union | shuffle | Check | base | Groups | 24 | 7 | 0 | 7 | 0 | 3 |
+| union | shuffle | Check | base | Answers | 24 | 59 | 0 | 59 | 0 | 38 |
+| union | shuffle | Check | base | Groups | 768 | 20 | 0 | 20 | 0 | 7 |
+| union | shuffle | Check | base | Answers | 768 | 80 | 0 | 80 | 0 | 59 |
+| union | pad | Fit | base | Groups | 24 | 12 | 5 | 7 | 0 | 0 |
+| union | pad | Fit | base | Answers | 24 | 116 | 79 | 37 | 0 | 0 |
+| union | pad | Fit | base | Groups | 768 | 40 | 12 | 28 | 0 | 0 |
+| union | pad | Fit | base | Answers | 768 | 160 | 121 | 39 | 0 | 0 |
+| union | pad | Check | base | Groups | 24 | 7 | 3 | 4 | 0 | 0 |
+| union | pad | Check | base | Answers | 24 | 59 | 38 | 21 | 0 | 0 |
+| union | pad | Check | base | Groups | 768 | 20 | 7 | 13 | 0 | 0 |
+| union | pad | Check | base | Answers | 768 | 80 | 59 | 21 | 0 | 0 |
+| union | free | Fit | base | Groups | 24 | 12 | 12 | 0 | 7 | 0 |
+| union | free | Fit | base | Answers | 24 | 116 | 116 | 0 | 37 | 0 |
+| union | free | Fit | base | Groups | 768 | 40 | 39 | 1 | 27 | 0 |
+| union | free | Fit | base | Answers | 768 | 160 | 159 | 1 | 39 | 1 |
+| union | free | Fit | pad | Groups | 24 | 12 | 12 | 0 | 7 | 0 |
+| union | free | Fit | pad | Answers | 24 | 116 | 116 | 0 | 37 | 0 |
+| union | free | Fit | pad | Groups | 768 | 40 | 39 | 1 | 27 | 0 |
+| union | free | Fit | pad | Answers | 768 | 160 | 159 | 1 | 39 | 1 |
+| union | free | Check | base | Groups | 24 | 7 | 2 | 5 | 0 | 1 |
+| union | free | Check | base | Answers | 24 | 59 | 48 | 11 | 14 | 4 |
+| union | free | Check | base | Groups | 768 | 20 | 8 | 12 | 3 | 2 |
+| union | free | Check | base | Answers | 768 | 80 | 64 | 16 | 14 | 9 |
+| union | free | Check | pad | Groups | 24 | 7 | 2 | 5 | 0 | 1 |
+| union | free | Check | pad | Answers | 24 | 59 | 48 | 11 | 14 | 4 |
+| union | free | Check | pad | Groups | 768 | 20 | 8 | 12 | 3 | 2 |
+| union | free | Check | pad | Answers | 768 | 80 | 64 | 16 | 14 | 9 |
+| union | reset | Fit | base | Groups | 24 | 12 | 5 | 7 | 0 | 0 |
+| union | reset | Fit | base | Answers | 24 | 116 | 79 | 37 | 0 | 0 |
+| union | reset | Fit | base | Groups | 768 | 40 | 12 | 28 | 0 | 0 |
+| union | reset | Fit | base | Answers | 768 | 160 | 121 | 39 | 0 | 0 |
+| union | reset | Check | base | Groups | 24 | 7 | 3 | 4 | 0 | 0 |
+| union | reset | Check | base | Answers | 24 | 59 | 38 | 21 | 0 | 0 |
+| union | reset | Check | base | Groups | 768 | 20 | 7 | 13 | 0 | 0 |
+| union | reset | Check | base | Answers | 768 | 80 | 59 | 21 | 0 | 0 |
+| local | base | Fit | base | Groups | 24 | 12 | 0 | 12 | 0 | 0 |
+| local | base | Fit | base | Answers | 24 | 116 | 70 | 46 | 0 | 0 |
+| local | base | Fit | base | Groups | 768 | 40 | 0 | 40 | 0 | 0 |
+| local | base | Fit | base | Answers | 768 | 160 | 70 | 90 | 0 | 0 |
+| local | base | Check | base | Groups | 24 | 7 | 0 | 7 | 0 | 0 |
+| local | base | Check | base | Answers | 24 | 59 | 34 | 25 | 0 | 0 |
+| local | base | Check | base | Groups | 768 | 20 | 0 | 20 | 0 | 0 |
+| local | base | Check | base | Answers | 768 | 80 | 34 | 46 | 0 | 0 |
+| local | long | Fit | base | Groups | 24 | 12 | 0 | 12 | 0 | 0 |
+| local | long | Fit | base | Answers | 24 | 116 | 9 | 107 | 0 | 61 |
+| local | long | Fit | base | Groups | 768 | 40 | 0 | 40 | 0 | 0 |
+| local | long | Fit | base | Answers | 768 | 160 | 10 | 150 | 1 | 61 |
+| local | long | Check | base | Groups | 24 | 7 | 0 | 7 | 0 | 0 |
+| local | long | Check | base | Answers | 24 | 59 | 7 | 52 | 0 | 27 |
+| local | long | Check | base | Groups | 768 | 20 | 0 | 20 | 0 | 0 |
+| local | long | Check | base | Answers | 768 | 80 | 7 | 73 | 0 | 27 |
+| local | short | Fit | base | Groups | 24 | 12 | 0 | 12 | 0 | 0 |
+| local | short | Fit | base | Answers | 24 | 116 | 0 | 116 | 0 | 70 |
+| local | short | Fit | base | Groups | 768 | 40 | 0 | 40 | 0 | 0 |
+| local | short | Fit | base | Answers | 768 | 160 | 0 | 160 | 0 | 70 |
+| local | short | Check | base | Groups | 24 | 7 | 0 | 7 | 0 | 0 |
+| local | short | Check | base | Answers | 24 | 59 | 0 | 59 | 0 | 34 |
+| local | short | Check | base | Groups | 768 | 20 | 0 | 20 | 0 | 0 |
+| local | short | Check | base | Answers | 768 | 80 | 0 | 80 | 0 | 34 |
+| local | shuffle | Fit | base | Groups | 24 | 12 | 0 | 12 | 0 | 0 |
+| local | shuffle | Fit | base | Answers | 24 | 116 | 0 | 116 | 0 | 70 |
+| local | shuffle | Fit | base | Groups | 768 | 40 | 0 | 40 | 0 | 0 |
+| local | shuffle | Fit | base | Answers | 768 | 160 | 0 | 160 | 0 | 70 |
+| local | shuffle | Check | base | Groups | 24 | 7 | 0 | 7 | 0 | 0 |
+| local | shuffle | Check | base | Answers | 24 | 59 | 0 | 59 | 0 | 34 |
+| local | shuffle | Check | base | Groups | 768 | 20 | 0 | 20 | 0 | 0 |
+| local | shuffle | Check | base | Answers | 768 | 80 | 0 | 80 | 0 | 34 |
+| local | pad | Fit | base | Groups | 24 | 12 | 0 | 12 | 0 | 0 |
+| local | pad | Fit | base | Answers | 24 | 116 | 70 | 46 | 0 | 0 |
+| local | pad | Fit | base | Groups | 768 | 40 | 0 | 40 | 0 | 0 |
+| local | pad | Fit | base | Answers | 768 | 160 | 70 | 90 | 0 | 0 |
+| local | pad | Check | base | Groups | 24 | 7 | 0 | 7 | 0 | 0 |
+| local | pad | Check | base | Answers | 24 | 59 | 34 | 25 | 0 | 0 |
+| local | pad | Check | base | Groups | 768 | 20 | 0 | 20 | 0 | 0 |
+| local | pad | Check | base | Answers | 768 | 80 | 34 | 46 | 0 | 0 |
+| local | free | Fit | base | Groups | 24 | 12 | 5 | 7 | 5 | 0 |
+| local | free | Fit | base | Answers | 24 | 116 | 83 | 33 | 15 | 2 |
+| local | free | Fit | base | Groups | 768 | 40 | 23 | 17 | 23 | 0 |
+| local | free | Fit | base | Answers | 768 | 160 | 125 | 35 | 57 | 2 |
+| local | free | Fit | pad | Groups | 24 | 12 | 5 | 7 | 5 | 0 |
+| local | free | Fit | pad | Answers | 24 | 116 | 83 | 33 | 15 | 2 |
+| local | free | Fit | pad | Groups | 768 | 40 | 23 | 17 | 23 | 0 |
+| local | free | Fit | pad | Answers | 768 | 160 | 125 | 35 | 57 | 2 |
+| local | free | Check | base | Groups | 24 | 7 | 2 | 5 | 2 | 0 |
+| local | free | Check | base | Answers | 24 | 59 | 38 | 21 | 8 | 4 |
+| local | free | Check | base | Groups | 768 | 20 | 5 | 15 | 5 | 0 |
+| local | free | Check | base | Answers | 768 | 80 | 50 | 30 | 20 | 4 |
+| local | free | Check | pad | Groups | 24 | 7 | 2 | 5 | 2 | 0 |
+| local | free | Check | pad | Answers | 24 | 59 | 38 | 21 | 8 | 4 |
+| local | free | Check | pad | Groups | 768 | 20 | 5 | 15 | 5 | 0 |
+| local | free | Check | pad | Answers | 768 | 80 | 50 | 30 | 20 | 4 |
+| local | reset | Fit | base | Groups | 24 | 12 | 0 | 12 | 0 | 0 |
+| local | reset | Fit | base | Answers | 24 | 116 | 70 | 46 | 0 | 0 |
+| local | reset | Fit | base | Groups | 768 | 40 | 0 | 40 | 0 | 0 |
+| local | reset | Fit | base | Answers | 768 | 160 | 70 | 90 | 0 | 0 |
+| local | reset | Check | base | Groups | 24 | 7 | 0 | 7 | 0 | 0 |
+| local | reset | Check | base | Answers | 24 | 59 | 34 | 25 | 0 | 0 |
+| local | reset | Check | base | Groups | 768 | 20 | 0 | 20 | 0 | 0 |
+| local | reset | Check | base | Answers | 768 | 80 | 34 | 46 | 0 | 0 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| comparisons | union | base | first | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.62 |
+| comparisons | union | base | reverse | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.52 |
+| comparisons | union | long | first | 2820942848 | 1340765568 | 3411.16 | 5718 | 14.93 |
+| comparisons | union | long | reverse | 2820942848 | 1340765568 | 3411.16 | 5718 | 14.85 |
+| comparisons | union | short | first | 2820942848 | 1340765568 | 3411.16 | 4487 | 14.85 |
+| comparisons | union | short | reverse | 2820942848 | 1340765568 | 3411.16 | 4487 | 14.72 |
+| comparisons | union | shuffle | first | 2820942848 | 1340765568 | 3411.16 | 5600 | 15.10 |
+| comparisons | union | shuffle | reverse | 2820942848 | 1340765568 | 3411.16 | 5600 | 14.93 |
+| comparisons | union | pad | first | 2820988928 | 1340857728 | 3411.25 | 2400 | 11.69 |
+| comparisons | union | pad | reverse | 2820988928 | 1340857728 | 3411.25 | 2400 | 11.54 |
+| comparisons | union | free | first | 2820988928 | 1340857728 | 3411.25 | 2400 | 11.61 |
+| comparisons | union | free | reverse | 2820988928 | 1340857728 | 3411.25 | 2400 | 11.44 |
+| comparisons | union | reset | first | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.54 |
+| comparisons | union | reset | reverse | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.41 |
+| comparisons | local | base | first | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.84 |
+| comparisons | local | base | reverse | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.75 |
+| comparisons | local | long | first | 2632137728 | 1259613440 | 3333.76 | 4497 | 14.14 |
+| comparisons | local | long | reverse | 2632137728 | 1259613440 | 3333.76 | 4497 | 13.91 |
+| comparisons | local | short | first | 2632137728 | 1259613440 | 3333.76 | 4131 | 14.04 |
+| comparisons | local | short | reverse | 2632137728 | 1259613440 | 3333.76 | 4131 | 13.90 |
+| comparisons | local | shuffle | first | 2632137728 | 1259613440 | 3333.76 | 3606 | 14.02 |
+| comparisons | local | shuffle | reverse | 2632137728 | 1259613440 | 3333.76 | 3606 | 13.91 |
+| comparisons | local | pad | first | 2632173568 | 1259685120 | 3333.83 | 2400 | 10.90 |
+| comparisons | local | pad | reverse | 2632173568 | 1259685120 | 3333.83 | 2400 | 10.82 |
+| comparisons | local | free | first | 2632173568 | 1259685120 | 3333.83 | 2400 | 10.89 |
+| comparisons | local | free | reverse | 2632173568 | 1259685120 | 3333.83 | 2400 | 10.79 |
+| comparisons | local | reset | first | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.93 |
+| comparisons | local | reset | reverse | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.83 |
+
 ### Can a short intervention sweep predict the best unmeasured pair?
 
 The [short sweep](ACTIVATIONS.md#how-much-of-a-pair-search-could-we-skip) simulates predicting one unmeasured intervention using combinations with two reference layers. Use fitting names only. Higher is better in both columns of scores because the loss is negated. The first search is exploratory. The rule for the 60 exchanges was specified before testing those exchanges.
@@ -47413,6 +47698,8 @@ Cost counts the initial placements revealed for each choice of references. Trial
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Signed comparison | 21 | 66 | 45 | +0.6627 | 0.1047 | 17 | 34 | 0.1189 |
 | Negative worst loss | 21 | 66 | 45 | +0.6818 | 0.0307 | 38 | 40 | 0.0689 |
+| Robust comparison | 15 | 60 | 45 | +0.1677 | 0.1148 | 12 | 17 | 0.0379 |
+| Negative worst loss | 15 | 60 | 45 | +1.1689 | 0.1050 | 39 | 43 | 0.4253 |
 
 This analysis reuses an exhaustive sweep. It estimates potential search cost and does not independently replicate the selection rule. No scores on check names or tool tasks entered the predictions.
 

@@ -63,15 +63,17 @@ def checked(path=DONE):
     return data, validate(data)
 
 
-def run():
-    from teach_large import LargeTeacher
+def run(model=None):
 
     if DONE.exists():
         return checked()
     spec = cfg()
     p.checked(p.TEACHER)
     requests = [q[1] for q in p.tasks()]
-    model = LargeTeacher(context=spec["context"], memory_fraction=0.695)
+    if model is None:
+        from teach_large import LargeTeacher
+
+        model = LargeTeacher(context=spec["context"], memory_fraction=0.695)
     trials = {}
     for cap in LIMITS:
         model.thinking = cap > 24

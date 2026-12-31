@@ -492,6 +492,19 @@ def months():
         if check and not mapping.TEST.exists():
             continue
         choices, measures = mapping.checked(check)
+        path = mapping.TEST if check else mapping.FIT
+        records = mapping.c.load(path, mapping.config(check))["runs"]
+        start = 8 if check else 0
+        names = mapping.m.checked()[start : start + 8]
+        full = []
+        for kind in mapping.m.KINDS:
+            values = []
+            for (items, _), rec in zip(names, records, strict=True):
+                base = rec["base"]
+                swapped = [base[j] for j in mapping.m.mapping(items, kind)]
+                values.append(mapping.contrast(items, base, swapped, kind))
+            full.extend(card.r.interval(values))
+        rows.append(row("Check" if check else "Fit", "Full prompt", *full, "Reference"))
         for k in measures[0][mapping.m.MONTH]:
             entries = [
                 card.r.interval([v[kind][k] for v in measures])
@@ -508,6 +521,8 @@ def months():
     return [
         *lines,
         "Swap one layer's four adapter coordinates from the other history and let later layers recompute. Month measures how far the next verdict moves toward the newly requested observation at the midpoint, after subtracting the two stable controls. Order measures the advantage of placing the relevant record first. Both use half the change in signed verdict log odds. The intervals resample eight entire names per set 2,000 times. These are interventions on wide Dual. Each weight edit needs a separate test.",
+        "",
+        "The full prompt row uses the same contrasts with all activations recomputed from the changed text. It gives a scale for the effects. Layer effects need not add up to that reference.",
         "",
         "| Set | Layer | Month | 95% interval | Order | 95% interval | Selection |",
         "|---|---:|---:|---|---:|---|---|",
@@ -599,6 +614,7 @@ def edit_results():
 
 
 def report():
+    import dense_deliberation_report as distilled
     import dense_number_report as previous
 
     results = {k: t.checked(k) for k in t.ORDER if t.marker(k).exists()}
@@ -607,6 +623,7 @@ def report():
         *one_probe(),
         *months(),
         *edit_results(),
+        *distilled.report(),
         *guard(),
         *outcomes(results),
         *previous.broad(card.panel.AXIS),

@@ -481,6 +481,11 @@ def sequence_jobs():
                             import dense_decision_files
                             import dense_decision_fit
                             import dense_deduction
+                            import dense_deliberation_capture
+                            import dense_deliberation_fit
+                            import dense_deliberation_teacher
+                            import dense_deliberation_tokens
+                            import dense_deliberation_trial
                             import dense_family_trial
                             import dense_finish_edit
                             import dense_finish_probe
@@ -566,7 +571,6 @@ def sequence_jobs():
                             import dense_predict_trial
                             import dense_preference
                             import dense_prefix
-                            import dense_probe_limit
                             import dense_quiet_capture
                             import dense_quiet_fit
                             import dense_quiet_trial
@@ -1027,9 +1031,22 @@ def sequence_jobs():
                                     yield from game_pilot[:2]
                                     yield axes[3]
                                     yield game_pilot[2]
-                                    yield from dense_month_map.jobs()
-                                    yield from dense_month_trial.jobs()
-                                    yield dense_probe_limit.job()
+                                    months = list(dense_month_map.jobs())
+                                    yield from months[:2]
+                                    yield from dense_deliberation_capture.jobs()
+                                    yield from dense_deliberation_fit.jobs()
+                                    yield months[2]
+                                    verdict = dense_deliberation_trial
+                                    comparisons = list(verdict.jobs(verdict.BOUND))
+                                    month_trials = list(dense_month_trial.jobs())
+                                    yield month_trials[0]
+                                    yield from comparisons[:4]
+                                    yield from month_trials[1:5]
+                                    yield from comparisons[4:]
+                                    yield from dense_deliberation_tokens.jobs()
+                                    yield from month_trials[5:]
+                                    yield dense_deliberation_teacher.job()
+                                    yield from verdict.jobs(verdict.TRANSFER)
                                     yield from dense_axis_guard.jobs()
                                     yield from dense_axis_files.jobs()
                                     yield from axis_runs[4:]

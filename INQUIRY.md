@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**A small change in where the student writes a verdict helped on four development exhibits.** On 80 questions, [Union rose from 59 to 64 correct and Local from 34 to 50](#can-a-smaller-student-learn-a-verdict-and-still-cite-its-evidence). Both students also lost previously correct answers. The deliberating teacher solved all 80. The extra direction costs under 93 kB per file. We have yet to establish transfer or conservation.
+
 **The 120B teacher solved [all 240 supplied comparisons](#what-does-the-teacher-gain-from-deliberating) with deliberation.** At 24 tokens the same teacher solved 175 and Wide Dual solved 205. Even so, Wide Dual lost 32 of the direct teacher's successes and missed every complete group at equality.
 
 **A same-size placement recovered all 96 first decisions on simple numerical comparisons, then solved only 29 of 192 searches.** Layers 3 and 15 [retained all four answers together](#did-the-numerical-result-survive-physical-export) in each of 24 check groups. On autonomous tasks the file [lost many of the first calls](#did-preserving-the-weakest-verdict-help-complete-searches). The method recovered a narrow skill and left a large deficit in tool use.
@@ -11760,6 +11762,32 @@ Wide Dual chose the right probe four times in eight attempts and Union twice. Ea
 The [follow-up](ACTIVATIONS.md#is-the-120b-teacher-running-out-of-time-on-the-one-probe-game) repeats every question at 2,048 tokens with deliberation, and at 24 tokens in direct mode. We will check whether the longer run preserves all 13 successes and meets the same qualification criterion. Each budget stands on its own.
 
 The [pilot table](reports/cognition.md#which-digit-acts-as-the-other-operand) distinguishes choosing the probe, predicting its outcomes and marking ambiguous echoes. Each of four boards appears twice with different goals. This is a small fitting sample for testing a possible teaching signal.
+
+### How much does the adapter change the requested month?
+
+**An effect can repeat and still be too small to use.** In a simulated evidence task, changing one digit of a card can change the month that matters. Two observations remain visible. At a cutoff between them the right verdict changes. Outside that interval the verdict stays the same. We also reversed the observations without changing their values.
+
+On wide Dual we swapped the four adapter coordinates from the alternative history at one layer at a time. On eight new exhibits, the layer 18 swap shifted the verdict score by +0.0033 toward the newly requested reading. Recomputing the whole prompt after the month changed gave +3.6571 on the same scale. Layer 25 had a larger effect in the opposite direction at −0.0224 and a small preference for the first record. These effects repeated across the two sets. The [measurements and uncertainty intervals](reports/cognition.md#which-digit-acts-as-the-other-operand) compare each swap with a full change of input. They do not assign fractions of a decision to individual layers.
+
+In a third set of 384 questions we [changed the physical weights](ACTIVATIONS.md#will-a-four-coordinate-edit-transfer-to-a-smaller-file) at the two selected layers. Dual went from 353 to 353 correct and Union from 243 to 244. Each group of eight requires both card months, both orders and opposite questions. Dual still completed 17 of 48 groups and Union still completed zero.
+
+### Can a smaller student learn a verdict and still cite its evidence?
+
+**The direction used to change a verdict mattered.** We fit one correction for each student's final feed-forward layer using the deliberating teacher's actual answers on eight exhibits. Those answers agree with the exact labels throughout. This test cannot tell whether the teacher is a better source of supervision than an exact rule. The student must answer with a verdict, a card identifier and a value in 24 tokens.
+
+We tried writing the correction through the four existing output directions. To produce a unit change in the verdict margin, the shortest available change there was 13 times the length of a change allowed to point anywhere. Both methods predicted 159 of 160 fitting verdicts in Union and 160 in Local when scored as a two-way choice with the original normalization scale frozen.
+
+**That estimate hid a failure of generation.** With the four original directions Union gave zero correct cited answers out of 240 and exhausted its token allowance 237 times. Local answered only 17 correctly. Letting the learned correction use one independent output direction gave 159 correct fitting answers in Union and 125 in Local. The larger final adapter has four extra slots, one in use. It adds 92,160 bytes for Union and 71,680 for Local. Adding the same empty slots reproduced all 480 original responses across both students. All other layers and the base weights stayed unchanged.
+
+| File on the four other exhibits | Correct out of 80 | Answers gained | Answers lost | Complete groups out of 20 | Groups gained | Groups lost |
+|---|---:|---:|---:|---:|---:|---:|
+| Union original | 59 | – | – | 7 | – | – |
+| Union with independent direction | 64 | 14 | 9 | 8 | 3 | 2 |
+| Local original | 34 | – | – | 0 | – | – |
+| Local with independent direction | 50 | 20 | 4 | 5 | 5 | 0 |
+| 120B with deliberation | 80 | – | – | 20 | – | – |
+
+The [original criterion](ACTIVATIONS.md#can-the-deliberating-teacher-change-a-compact-models-short-verdict-without-adding-parameters) failed. The fixed-size fit collapsed and even the independent direction lost two previously complete groups on Union. A group requires the right answer and citation for both directions of the question under both unrelated readings. These 80 questions came from four names excluded from fitting in a previously measured panel. They offer only four independent exhibit identities. See the [replay and comparison tables](reports/cognition.md#which-digit-acts-as-the-other-operand) for the controls. The [new temperature questions](ACTIVATIONS.md#does-teacher-supervision-survive-a-new-measurement-and-a-changed-question) and autonomous searches test different ways this result might fail to transfer.
 
 ### Can the two students follow a change of rule?
 
