@@ -6359,3 +6359,15 @@ Predict that the donor-derived product will improve complete conflicting pairs o
 ### What can a larger donor add to the paired replies?
 
 Before the larger donor answers, split the 192 training pairs into the ones both donors keep, those only one donor keeps and those both discard. Count disagreements on the common pairs. If the two sets of retained targets agree wherever both are available, a difference between these fits comes from which additional training cases each donor supplies. Compare actual file digests with the supervised switch. Score the retained and discarded answers against the key only for this separate audit after fitting. Count correct signs alone, with no credit here for the rest of the answer. Do not use this audit to select pairs.
+
+### Does the comparison survive reversing both the question and report order?
+
+The initial station result prompted a stricter diagnostic. Keep one set of contradictory readings fixed. Require a complete correct reply for each choice of month, each question direction and both report orders. This gives eight related replies per set, two sets per station and 24 sets on twelve evaluation stations. Swapping report order must leave both dated readings unchanged. Also count sets passing on valid verdicts alone. Compare the product and direct verdict trained on the same examples using the same activation switch, physical file and training target. Keep the original complete conflicting pairs as the primary comparison. The additional eight-way check is exploratory.
+
+### Does the verdict change which number gets cited?
+
+On the station development panel, Peak often reported the cutoff from the question after giving the correct verdict. Guided more often reported the reading from the other month. A matching number cannot identify the mechanism. Test it on the twelve training stations separately.
+
+Measure the next token after a fixed prefix consisting of the verdict, correct card number, integer part of the measurement and decimal point. Every reading for a given station shares its integer part with the cutoff. Cross both opening verdicts with all 384 training questions. The forced prefix contains no answer to which tenth to report. Test the original Joint models because all seven changed channels are downstream of the last attention cache update. Changing earlier choices can still affect later activations through the emitted tokens. Replay exact inputs and compare states and logits.
+
+Predict more threshold completions for Peak than Guided under both fixed verdicts. Count changes in the winning token when the forced verdict alone changes. On the conflicting readings, hold the verdict fixed and switch the card month. Count correct changes of the last digit and unchanged wrong preferences. This is a diagnostic of teacher-forced prefix behavior. It is separate from the end-to-end score and is not evidence for a beneficial next weight edit.

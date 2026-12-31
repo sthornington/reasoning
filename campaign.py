@@ -478,6 +478,7 @@ def sequence_jobs():
                             import dense_card_numbers
                             import dense_card_panel
                             import dense_card_union
+                            import dense_citation_capture
                             import dense_clutter_capture
                             import dense_clutter_check
                             import dense_clutter_control
@@ -1330,6 +1331,7 @@ def sequence_jobs():
                                     yield from ready_runs[6:10]
                                     yield selectors[11]
                                     yield from large_donor[:6]
+                                    yield from dense_citation_capture.jobs()
                                     yield from station_runs[10:14]
                                     yield from preservation[12:24]
                                     yield from ready_runs[10:14]

@@ -2,7 +2,9 @@
 
 from statistics import fmean
 
+import dense_citation_capture as citation
 import dense_clutter_report as clutter
+import dense_crossing_report as crossing
 import dense_digit_report as digits
 import dense_finish_context_report as endpoint
 import dense_inherit_report as inherit
@@ -166,4 +168,6 @@ def report():
         *preserve.report(),
         *ready.report(),
         *polar.report(),
+        *crossing.report(),
+        *citation.report(),
     ]

@@ -52415,6 +52415,8 @@ Fit, the 99th percentile and maximum change in earlier margins, and the maximum 
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | guided-23-product | 186 | 5 | 68 | 0 | 23 | 0 | 90 | 2 | 383 |
 | peak-23-product | 156 | 6 | 40 | 0 | 33 | 0 | 73 | 2 | 382 |
+| guided-23-verdict | 164 | 17 | 52 | 0 | 20 | 0 | 77 | 10 | 382 |
+| peak-23-verdict | 163 | 10 | 41 | 0 | 39 | 0 | 77 | 5 | 383 |
 
 Count the twelve evaluation stations separately. Each comparison uses all 32 related questions or the eight conflicting pairs within a station. Better and Worse compare totals for the edited file with Joint on that station.
 
@@ -52426,6 +52428,12 @@ Count the twelve evaluation stations separately. Each comparison uses all 32 rel
 | peak-23-product | solved | 12 | 0 | 0 |
 | peak-23-product | conflict | 12 | 0 | 0 |
 | peak-23-product | cited | 11 | 1 | 0 |
+| guided-23-verdict | solved | 12 | 0 | 0 |
+| guided-23-verdict | conflict | 11 | 1 | 0 |
+| guided-23-verdict | cited | 8 | 4 | 0 |
+| peak-23-verdict | solved | 11 | 1 | 0 |
+| peak-23-verdict | conflict | 11 | 1 | 0 |
+| peak-23-verdict | cited | 10 | 2 | 0 |
 
 **Complete independent submissions for the water depth test.** Each model receives both reports. The last 384 prompts count. A pair needs the correct verdict, station card and measurement on both prompts. Conflict and Equal switch the card month. Stable changes the unrelated reading alone. Question reverses the relation. Stations require all 32. Costs include the first twelve stations and show both generation orders on the students.
 
@@ -52436,6 +52444,8 @@ Count the twelve evaluation stations separately. Each comparison uses all 32 rel
 | peak-23-joint | 383 | 192 | 256 | 256 | 112 | 0 | 19 | 43 | 0 | 0 |
 | guided-23-product | 378 | 367 | 355 | 354 | 344 | 68 | 86 | 157 | 153 | 0 |
 | peak-23-product | 384 | 346 | 289 | 289 | 262 | 40 | 50 | 114 | 89 | 0 |
+| guided-23-verdict | 380 | 332 | 352 | 351 | 310 | 52 | 74 | 136 | 123 | 0 |
+| peak-23-verdict | 384 | 343 | 295 | 295 | 265 | 41 | 53 | 115 | 89 | 0 |
 
 | File | Order or budget | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
 |---|---|---:|---:|---:|---:|---:|
@@ -52449,6 +52459,10 @@ Count the twelve evaluation stations separately. Each comparison uses all 32 rel
 | guided-23-product | reverse | 2632359936 | 1259986304 | 3334.12 | 7669 | 26.28 |
 | peak-23-product | first | 2632359936 | 1259986304 | 3334.12 | 7680 | 25.13 |
 | peak-23-product | reverse | 2632359936 | 1259986304 | 3334.12 | 7680 | 24.97 |
+| guided-23-verdict | first | 2632359936 | 1259986304 | 3334.12 | 7674 | 26.18 |
+| guided-23-verdict | reverse | 2632359936 | 1259986304 | 3334.12 | 7674 | 25.79 |
+| peak-23-verdict | first | 2632359936 | 1259986304 | 3334.12 | 7680 | 25.21 |
+| peak-23-verdict | reverse | 2632359936 | 1259986304 | 3334.12 | 7680 | 25.07 |
 
 | File | Reference | Correct | Missed | Conflict | Missed | Stable | Missed |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -52456,6 +52470,8 @@ Count the twelve evaluation stations separately. Each comparison uses all 32 rel
 | peak-23-joint | wide-joint | 341 | 246 | 83 | 83 | 151 | 120 |
 | guided-23-product | wide-joint | 341 | 37 | 83 | 28 | 151 | 31 |
 | peak-23-product | wide-joint | 341 | 106 | 83 | 53 | 151 | 62 |
+| guided-23-verdict | wide-joint | 341 | 62 | 83 | 42 | 151 | 43 |
+| peak-23-verdict | wide-joint | 341 | 105 | 83 | 52 | 151 | 61 |
 
 **Did a changed answer follow the same two correct requests?** On the 96 searches requiring both calls, Both counts correct searches for a card and then its measurement. Shared compares with Joint. New and Missing count changed access to evidence. Gained and Lost count changes in complete decisions on shared histories only. The last two counts are correct decisions on new and missing histories respectively.
 
@@ -52477,6 +52493,7 @@ Same counts identical action sequences across all 192 searches and 48 reading co
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | guided-23 | joint | comparisons | 65 | 11 | 0 | 0 | 0 | 0 |
 | guided-23 | product | comparisons | 65 | 11 | 0 | 0 | 0 | 0 |
+| guided-23 | verdict | comparisons | 65 | 11 | 0 | 0 | 0 | 0 |
 
 Teacher successes missed by each deployment at each teacher token budget.
 
@@ -52486,6 +52503,8 @@ Teacher successes missed by each deployment at each teacher token budget.
 | guided-23 | joint | comparisons | 768 | 80 | 15 | 20 | 9 |
 | guided-23 | product | comparisons | 24 | 59 | 4 | 7 | 1 |
 | guided-23 | product | comparisons | 768 | 80 | 15 | 20 | 9 |
+| guided-23 | verdict | comparisons | 24 | 59 | 4 | 7 | 1 |
+| guided-23 | verdict | comparisons | 768 | 80 | 15 | 20 | 9 |
 
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
@@ -52495,6 +52514,8 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | guided-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.95 |
 | comparisons | guided-23 | product | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.92 |
 | comparisons | guided-23 | product | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.78 |
+| comparisons | guided-23 | verdict | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.00 |
+| comparisons | guided-23 | verdict | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.89 |
 
 **Completed decisions after changing the comparison channels.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
 
@@ -52559,6 +52580,7 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | peak-23 | joint | comparisons | 72 | 15 | 0 | 0 | 0 | 0 |
 | peak-23 | product | comparisons | 72 | 15 | 0 | 0 | 0 | 0 |
+| peak-23 | verdict | comparisons | 72 | 15 | 0 | 0 | 0 | 0 |
 
 Teacher successes missed by each deployment at each teacher token budget.
 
@@ -52568,6 +52590,8 @@ Teacher successes missed by each deployment at each teacher token budget.
 | peak-23 | joint | comparisons | 768 | 80 | 8 | 20 | 5 |
 | peak-23 | product | comparisons | 24 | 59 | 7 | 7 | 1 |
 | peak-23 | product | comparisons | 768 | 80 | 8 | 20 | 5 |
+| peak-23 | verdict | comparisons | 24 | 59 | 7 | 7 | 1 |
+| peak-23 | verdict | comparisons | 768 | 80 | 8 | 20 | 5 |
 
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
@@ -52577,6 +52601,8 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | peak-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.11 |
 | comparisons | peak-23 | product | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.83 |
 | comparisons | peak-23 | product | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.78 |
+| comparisons | peak-23 | verdict | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.83 |
+| comparisons | peak-23 | verdict | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.78 |
 
 **Can a smaller file learn the signs from paired donor replies?** [Use the change in the question](ACTIVATIONS.md#can-we-infer-the-two-signs-from-paired-teacher-replies) and keep only pairs with opposite valid donor decisions. Neither correctness nor the reported measurement is used as a filter. A consistent donor can be wrong. The verifier still scores every independent evaluation reply against the actual evidence.
 
@@ -52691,6 +52717,47 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | peak-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.11 |
 | comparisons | peak-23 | product | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.98 |
 | comparisons | peak-23 | product | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.79 |
+
+**Can the comparison handle both orders and both directions?** [Keep the two dated readings fixed](ACTIVATIONS.md#does-the-comparison-survive-reversing-both-the-question-and-report-order). For each contradictory set require all eight combinations of question, card month and report order. Verdict sets require valid submissions with the correct opening decisions. Complete sets also require both citations. The label before each slash identifies the source of the fitting signs. The 120B rows with a token budget are the original teacher.
+
+| File | Correct /384 | Conflict /96 | Verdict sets /24 | Complete sets /24 |
+|---|---:|---:|---:|---:|
+| wide-joint | 341 | 83 | 12 | 12 |
+| guided-23-joint | 163 | 0 | 0 | 0 |
+| peak-23-joint | 112 | 0 | 0 | 0 |
+| Verified / guided-23-product | 344 | 68 | 20 | 6 |
+| Verified / guided-23-verdict | 310 | 52 | 11 | 4 |
+| Verified / peak-23-product | 262 | 40 | 15 | 0 |
+| Verified / peak-23-verdict | 265 | 41 | 18 | 1 |
+| Wide / guided-23-product | 295 | 48 | 6 | 1 |
+| Wide / peak-23-product | 258 | 42 | 13 | 0 |
+
+Assign each of the 384 responses to one column, from left to right. Count a citation error only after a valid, correct verdict. Threshold means the answer reported the cutoff from the question. Other report means the measurement belonged to the unselected month and differed from the requested reading. Matching a number cannot establish why it was chosen.
+
+| File | Invalid | Wrong verdict | Wrong card | Threshold | Other report | Other reading | Correct |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| wide-joint | 0 | 43 | 0 | 0 | 0 | 0 | 341 |
+| guided-23-joint | 11 | 187 | 1 | 0 | 22 | 0 | 163 |
+| peak-23-joint | 1 | 191 | 0 | 74 | 6 | 0 | 112 |
+| Verified / guided-23-product | 6 | 11 | 1 | 0 | 22 | 0 | 344 |
+| Verified / guided-23-verdict | 4 | 48 | 1 | 0 | 21 | 0 | 310 |
+| Verified / peak-23-product | 0 | 38 | 0 | 78 | 6 | 0 | 262 |
+| Verified / peak-23-verdict | 0 | 41 | 0 | 72 | 6 | 0 | 265 |
+| Wide / guided-23-product | 6 | 64 | 1 | 0 | 18 | 0 | 295 |
+| Wide / peak-23-product | 0 | 45 | 0 | 75 | 6 | 0 | 258 |
+
+**Does combining the two signs outperform the direct verdict?** Compare the two readouts with the same readiness training and the same physical base. Gained and Lost compare the exact items. Better, Tied and Worse count stations. Eight counts complete sets with the same dated readings.
+
+| Training | Layout | Measure | Direct | Product | Gained | Lost | Better | Tied | Worse |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Verified | guided-23 | solved | 310 | 344 | 40 | 6 | 7 | 3 | 2 |
+| Verified | guided-23 | conflict | 52 | 68 | 16 | 0 | 6 | 6 | 0 |
+| Verified | guided-23 | eight | 4 | 6 | 2 | 0 | 2 | 10 | 0 |
+| Verified | guided-23 | cited | 351 | 354 | 5 | 2 | 2 | 9 | 1 |
+| Verified | peak-23 | solved | 265 | 262 | 21 | 24 | 4 | 4 | 4 |
+| Verified | peak-23 | conflict | 41 | 40 | 6 | 7 | 2 | 6 | 4 |
+| Verified | peak-23 | eight | 1 | 0 | 0 | 1 | 0 | 11 | 1 |
+| Verified | peak-23 | cited | 295 | 289 | 2 | 8 | 1 | 7 | 4 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

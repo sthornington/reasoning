@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**Combining the signs helped on Guided and failed to beat the direct verdict on Peak.** [With the same switch, Guided solved 68 conflicting pairs versus 52 for the direct control](#does-the-product-beat-a-direct-verdict-with-the-same-switch). Peak solved 40 versus 41. We also [isolated a citation failure](#which-number-was-wrong-after-a-correct-verdict) that affected the two layouts differently.
+
 **The two narrow files learned a comparison from the wider student's paired answers.** [Guided improved from 163 to 295 correct replies and Peak from 112 to 258](#can-we-learn-the-comparison-from-the-donors-answers-alone). Both reproduced all 80 earlier comparison replies. The edit used the known question reversal and donor responses, with no correct labels supplied for the new task. The donor was 3.25B. The comparison with the larger teacher is separate.
 
 **Seven feed-forward channels improved every evaluation station on both compact files.** [Guided rose from 163 to 344 correct replies and Peak from 112 to 262](#can-the-student-turn-a-comparison-on-and-off). Both reproduced the same 80 earlier replies. This used verified training signs. [Guided also kept its action sequences on all 240 search and reading questions](#did-the-switch-change-which-evidence-the-model-requested). Its existing search performance is poor.
@@ -12690,6 +12692,42 @@ The two new files each gained complete replies on all twelve evaluation stations
 | Peak from Wide | 258 | 235 | 106 | 42 | 32 | 0 |
 
 The two files have the same size and architecture as the supervised switch. The full student had already learned from the 120B teacher on earlier tasks. Only the source of training signs for this comparison changed. A better donor can supply more useful pairs or more reliable verdicts on the same pairs. We [fixed the rule before the 120B comparison](ACTIVATIONS.md#can-we-infer-the-two-signs-from-paired-teacher-replies). Independent tool use, transfer to another measurement and the matched direct verdict are separate checks.
+
+### Does the product beat a direct verdict with the same switch?
+
+**The advantage depended on the layout.** We kept the physical model, training stations, verified answers and readiness switch fixed. The direct control predicts a verdict. The other method learns the direction of the question and the sign of the relevant reading separately, then multiplies them inside the layer. Each method fits its own two output coefficients.
+
+| Layout | Direct complete | Product complete | Direct conflict pairs | Product conflict pairs | Pairs gained | Pairs lost |
+|---|---:|---:|---:|---:|---:|---:|
+| Guided | 310 | 344 | 52 | 68 | 16 | 0 |
+| Peak | 265 | 262 | 41 | 40 | 6 | 7 |
+
+On Guided, the product improved complete answers at seven stations, tied at three and lost ground at two. Peak had four of each. The predeclared prediction required more successful conflicting pairs on both layouts. It failed. The product helped on one file. Both methods produced substantial gains relative to Joint. The separate unconditional product and silenced channels are needed to measure what the switch itself contributed.
+
+### Which number was wrong after a correct verdict?
+
+**Peak often gave the threshold from the question. Guided more often gave the other report’s reading.** The table counts the 384 evaluation replies once each. Give priority to invalid responses and wrong verdicts. Only then classify an incorrect citation. All remaining responses are complete successes.
+
+| File | Invalid | Wrong verdict | Wrong card | Threshold | Other report | Correct |
+|---|---:|---:|---:|---:|---:|---:|
+| Guided supervised product | 6 | 11 | 1 | 0 | 22 | 344 |
+| Guided from Wide | 6 | 64 | 1 | 0 | 18 | 295 |
+| Peak supervised product | 0 | 38 | 0 | 78 | 6 | 262 |
+| Peak from Wide | 0 | 45 | 0 | 75 | 6 | 258 |
+
+The same tendencies appeared before the edit. A matching number does not show how it was selected. The [next intervention](ACTIVATIONS.md#does-the-verdict-change-which-number-gets-cited) holds the response fixed through the decimal point and changes just the opening verdict or the card month. The next digit will distinguish the two reports from the threshold.
+
+**A stricter check shows the cost of citation errors.** We [held both dated readings fixed](ACTIVATIONS.md#does-the-comparison-survive-reversing-both-the-question-and-report-order) and required correct replies for both wordings, both card months and both report orders. There are 24 sets of eight conflicting cases. This exploratory check uses the same questions again.
+
+| File | All eight valid verdicts right /24 | All eight complete replies right /24 |
+|---|---:|---:|
+| Wide | 12 | 12 |
+| Guided supervised direct | 11 | 4 |
+| Guided supervised product | 20 | 6 |
+| Guided product from Wide | 6 | 1 |
+| Peak supervised direct | 18 | 1 |
+| Peak supervised product | 15 | 0 |
+| Peak product from Wide | 13 | 0 |
 
 ### Does getting a valid answer back mean the reasoning survived?
 
