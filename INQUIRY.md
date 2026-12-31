@@ -1,5 +1,11 @@
 # Can the student conserve reasoning and tool use?
 
+**Both edited students kept only three of the wider student's 31 successful pairs with extra cards.** [On a separate package test](#can-the-student-use-the-same-comparison-for-package-masses), the wider student solved 23 of 48 pairs. The edited students retained two and zero of those 23 despite citing the right measurements every time.
+
+**The 17.3% file saving cost most of the unaided reasoning.** [Before answer training](#how-much-reasoning-survived-the-guided-cut), the narrower Guided student solved five of 96 unaided pairs and won no games. Wide solved 52 pairs and won 17 games. The 120B teacher solved 80 pairs and won all 24 games.
+
+**A new weight edit gained three answers on each layout and failed the follow-up.** [Transferring the comparison from Wide](#can-the-student-learn-when-to-reverse-a-decision) brought Guided to 68 and Peak to 75 on 80 development questions. Each lost six correct answers overall on a separate set of 96 questions with different wording.
+
 **A prediction from activations led to a repeatable repair.** [Protecting two specific digits](#does-protecting-the-first-digit-repair-the-answer) restored valid answers on all 80 development questions in both damaged 2.63B layouts. An equally sized change at later digits restored fewer. The repaired files still got only 59 and 55 decisions right, down from 65 and 72 before the damage. [Our prediction about timeouts failed](#can-we-predict-when-a-verdict-will-interrupt-a-citation).
 
 **Two 2.63B layouts repeated the same tradeoff on new questions.** [Self-distillation from the same model with fewer distractions](#did-the-weight-change-transfer-to-new-exhibits) gained six and five correct answers out of 96 with extra cards. Both files lost four answers overall on the shorter prompts. Both failed to solve a complete set of related comparisons.
@@ -12271,6 +12277,111 @@ Guided answered NO on every shipping question and 94 of 96 extra-card questions.
 With shipping records Peak gained two answers overall while becoming more sensitive to a number it should ignore. Guided stopped responding to changes in either number. For a reliable comparison we want all 48 relevant pairs solved and zero flips on unrelated pairs.
 
 The useful finding is that a later failure can be located from older activations and repaired selectively in a physical file. The next test for a verdict edit is whether it preserves sensitivity to a change in the evidence. A perfectly formed response can ignore the observation entirely.
+
+### How much reasoning survived the Guided cut?
+
+**Guided preserved five of the teacher’s 80 unaided successes.** This measures the physical 2.63B Guided export before teaching it complete answers. The wider Dual model kept 50 of the teacher’s successes and solved two more the teacher missed. On the teacher’s solved subset Guided gained one ordering pair relative to Wide and lost 46 pairs. The allocation had the [best average match to Wide on 96 separate short histories](#does-the-same-layer-rule-work-at-a-smaller-size). That ranking gave little assurance about what the file could still do independently.
+
+| Skill | 120B teacher | Wide Dual | Guided | Teacher successes missed by Guided |
+|---|---:|---:|---:|---:|
+| Balance /16 | 16 | 15 | 0 | 16 |
+| Ordering /16 | 16 | 13 | 4 | 12 |
+| Grid /16 | 16 | 15 | 1 | 15 |
+| Logic /16 | 15 | 1 | 0 | 15 |
+| Riddle /16 | 14 | 5 | 0 | 14 |
+| Rule induction /16 | 3 | 3 | 0 | 3 |
+| Unaided pairs /96 | 80 | 52 | 5 | 75 |
+| Supplied evidence /16 | 16 | 16 | 0 | 16 |
+| Games /24 | 24 | 17 | 0 | 24 |
+
+All three had a 768-token allowance per turn. A reasoning pair requires both answers to be correct. We tested both student files in two orders. Neither had any unstable pair or game. Each finished 222 of the 224 individual prompts. On balance problems Wide got 30 of 32 individual answers right. Guided finished all 32 and got none right.
+
+**All 24 games reached two legal tests on both files.** Wide gave the correct final sequence 17 times and all 24 if we allowed spaces between the three letters. Guided gave zero exact answers. Allowing spaces left 12 permutations of the correct buttons, only seven in the requested order. We give no extra credit for this diagnostic.
+
+| File | Parameters | Bytes | Runner buffers MiB | First pass, seconds | Mixed order, seconds |
+|---|---:|---:|---:|---:|---:|
+| Wide Dual | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 266.75 | 276.57 |
+| Guided | 2,632,137,728 | 1,259,541,888 | 3,333.69 | 238.09 | 241.25 |
+
+The cut saved 17.3% of file bytes and 7.0% of the runner’s buffers. These are batch times on the GB10. Wide generated 189,024 tokens per pass and Guided generated 184,472. There is no case here for accepting this cut on the strength of a short-answer gain. We will measure the subsequent training separately.
+
+### Can the student learn when to reverse a decision?
+
+**Both edited students gained three answers on familiar wording and lost six on the reworded questions with no added records.** The new edit transfers a relationship measured in the equally trained 3.25B student. That student serves as an intermediate donor. The original 120B teacher supplied the earlier training answers.
+
+We [measured the score for YES minus the score for NO](ACTIVATIONS.md#can-we-transfer-how-a-decision-changes-with-the-evidence) on 480 fitting prompts per file. On the 160 questions with extra cards, Guided had a mean score of +3.06 in favor of YES, Peak +2.85 and Wide +1.12. Giving the score a positive sign when it favors the right answer instead gave +1.02, +0.67 and +4.19 respectively. Every set was balanced.
+
+To isolate the comparison, vary the relevant value, the unrelated value and which direction the question asks about. Average over the unrelated value. Remove the effect of the number alone and of the question alone. What remains measures how the effect of a number depends on which question was asked. The Interaction edit subtracts each exhibit’s mean preference and replaces that remaining component with the donor’s. Center subtracts just the mean preference. Neither edit requires the donor or any prompt manipulation at inference.
+
+We fit two directions in the last feed-forward projection, protecting 3,296 training histories from the change. The largest measured change in either verdict score on those protected positions for Interaction was 0.0033 or less. Both files occupy 1,259,986,304 bytes with 2,632,359,936 parameters. The runner allocated 3,334.1 MiB. The two passes over all 240 comparisons took 10.8 and 10.7 seconds on Guided and 10.7 and 10.6 seconds on Peak, excluding loading.
+
+| Layout | Edit | Correct /80 | Gained | Lost | Groups /20 | Teacher answers missed |
+|---|---|---:|---:|---:|---:|---:|
+| Guided | Joint | 65 | 0 | 0 | 11 | 15 |
+| Guided | Center | 65 | 2 | 2 | 12 | 15 |
+| Guided | Interaction | 68 | 4 | 1 | 12 | 12 |
+| Peak | Joint | 72 | 0 | 0 | 15 | 8 |
+| Peak | Center | 74 | 2 | 0 | 15 | 6 |
+| Peak | Interaction | 75 | 5 | 2 | 16 | 5 |
+
+These 80 questions use four development exhibits. The 120B teacher with deliberation solved all 80. Both Interaction files produced all 80 correct citations. The gains on these questions did not establish retention.
+
+**The prediction failed on the earlier panel of 12 other exhibits.** We predicted more pairs solved when a one-digit change in the right month reverses the answer, with no increase in verdict changes when the wrong month changes. Here are the results with two extra catalog cards. Each pair requires two correct decisions and citations. Gained and lost compare with the same layout before the edit.
+
+| Layout | Edit | Correct /96 | Relevant pairs /48 | Pairs gained | Pairs lost | Wrong-month flips /48 |
+|---|---|---:|---:|---:|---:|---:|
+| Guided | Joint | 54 | 6 | 0 | 0 | 12 |
+| Guided | Center | 53 | 5 | 5 | 6 | 3 |
+| Guided | Interaction | 51 | 3 | 3 | 6 | 1 |
+| Peak | Joint | 49 | 5 | 0 | 0 | 7 |
+| Peak | Center | 52 | 4 | 4 | 5 | 9 |
+| Peak | Interaction | 53 | 6 | 5 | 4 | 8 |
+
+On Guided, Interaction changed 47 of 96 verdicts relative to Joint but just six relative to Center. On Peak the corresponding counts were 55 and 17. The two corrections often acted alike. The approximate 95% intervals for the net change in solved pairs versus Joint were −10 to +4 on Guided and −6 to +7 on Peak. These intervals resample whole exhibits. Neither result supports a reliable improvement.
+
+Even with the extra records removed, the two students lost responsiveness. Guided’s correct pairs fell from nine to three and Peak’s from 13 to seven. The two new totals were 51 and 55 correct answers out of 96. Both had 96 correct citations. These prompts also change the wording, exhibits and year, so we cannot attribute the loss to one of those changes in isolation.
+
+**The donor could make many of these comparisons.** On the 96 reworded questions with extra cards, Wide Joint solved 79 and completed 31 of the 48 relevant pairs. The table separates matching those successes from solving other pairs.
+
+| Layout | Edit | Of Wide’s 31 kept | Of Wide’s 31 missed | Extra pairs solved |
+|---|---|---:|---:|---:|
+| Guided | Joint | 4 | 27 | 2 |
+| Guided | Center | 4 | 27 | 1 |
+| Guided | Interaction | 3 | 28 | 0 |
+| Peak | Joint | 2 | 29 | 3 |
+| Peak | Center | 2 | 29 | 2 |
+| Peak | Interaction | 3 | 28 | 3 |
+
+Both Interaction files retained just three of the 31 pairs. The donor itself changed 13 verdicts when the unrelated number changed. The donor demonstrates a real capability gap on this panel, with its own errors. It cannot stand in for the 120B teacher when assessing the overall goal.
+
+### Can the student use the same comparison for package masses?
+
+**The two baseline models made opposite choices on every question with added cards. Both cited every measurement correctly.** Guided always said YES and Peak always said NO. We froze the edits before testing these 12 new parcels. A scale record gives a mass between 3 and 5 kilograms. A separate card determines which month matters. We ask whether that mass was over a cutoff or at most the cutoff. The earlier fitting prompts used earthquake magnitudes, different thresholds, an earlier comparison wording and a different year.
+
+Each row covers 96 supplied histories. The relevant measurement moves from just below to just above the cutoff. An unrelated measurement for the wrong month varies independently. Each change replaces exactly one token. A correct pair requires both verdicts and both citations. The final column should be zero.
+
+| Layout | Edit | Added records | YES | Correct | Correct pairs /48 | Wrong-month flips /48 |
+|---|---|---|---:|---:|---:|---:|
+| Guided | Joint | None | 30 | 52 | 8 | 14 |
+| Guided | Interaction | None | 37 | 55 | 8 | 19 |
+| Guided | Joint | Cards | 96 | 48 | 0 | 0 |
+| Guided | Interaction | Cards | 36 | 48 | 3 | 12 |
+| Guided | Joint | Shipping | 90 | 52 | 4 | 4 |
+| Guided | Interaction | Shipping | 56 | 48 | 3 | 16 |
+| Peak | Joint | None | 1 | 49 | 1 | 1 |
+| Peak | Interaction | None | 0 | 48 | 0 | 0 |
+| Peak | Joint | Cards | 0 | 48 | 0 | 0 |
+| Peak | Interaction | Cards | 0 | 48 | 0 | 0 |
+| Peak | Joint | Shipping | 5 | 53 | 5 | 5 |
+| Peak | Interaction | Shipping | 1 | 49 | 1 | 1 |
+
+The Guided edit changed 60 of 96 decisions with added cards. Thirty became correct and 30 became wrong. It solved three relevant pairs but changed its verdict 12 times in response to an irrelevant number. The Peak edit did not change a single verdict with added cards. Neither file solved all eight variations for any parcel in any context.
+
+All four deployments cited the correct card and measurement on all 288 prompts, in both orders. Each used 3,334.1 MiB of runner buffers. After loading, a pass took between 13.46 and 13.90 seconds. This is a reading test. There are no live searches, and these are synthetic records.
+
+**The donor also lost ground in the new domain.** Wide Joint completed 21, 23 and 22 relevant pairs out of 48 with no additional records, with added cards and with shipping records respectively. With added cards, Guided with Interaction kept two of Wide’s 23 pairs and solved one more. Peak kept none. Wide changed its own verdict 21 times when only the unrelated month changed. This leaves two separate problems. The donor’s comparison is sensitive to context, and the cut loses much of the comparison that does work.
+
+The matched 120B runs, other controls, autonomous tool checks and rollbacks for this study are in the local queue. The exhibit and parcel tests reuse the same two student layouts. There is no evidence yet of a general solution across different base models.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

@@ -50024,6 +50024,36 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | transfer | best-23 | best-23 | first | 2632137728 | 1259541888 | 3333.69 | 11485 | 53.74 |
 | transfer | best-23 | best-23 | reverse | 2632137728 | 1259541888 | 3333.69 | 11485 | 53.42 |
 
+**Reasoning and interactive play after the cut.** Use the same 112 pairs and 24 games on wide Dual and each exported file. Give no credit to unstable paths. Compare with wide Dual on the 120B teacher's successes at 768 tokens.
+
+| File | Skill | Solved | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| wide | balance | 15 | 16 | 15 | 1 | 0 | 0 |
+| wide | order | 13 | 16 | 13 | 3 | 0 | 0 |
+| wide | grid | 15 | 16 | 15 | 1 | 0 | 0 |
+| wide | evidence | 16 | 16 | 16 | 0 | 0 | 0 |
+| wide | logic | 1 | 15 | 1 | 14 | 0 | 0 |
+| wide | riddle | 5 | 14 | 4 | 10 | 0 | 0 |
+| wide | rule | 3 | 3 | 2 | 1 | 0 | 0 |
+| wide | unaided | 52 | 80 | 50 | 30 | 0 | 0 |
+| wide | games | 17 | 24 | 17 | 7 | 0 | 0 |
+| guided-23 | balance | 0 | 16 | 0 | 16 | 0 | 15 |
+| guided-23 | order | 4 | 16 | 4 | 12 | 1 | 10 |
+| guided-23 | grid | 1 | 16 | 1 | 15 | 0 | 14 |
+| guided-23 | evidence | 0 | 16 | 0 | 16 | 0 | 16 |
+| guided-23 | logic | 0 | 15 | 0 | 15 | 0 | 1 |
+| guided-23 | riddle | 0 | 14 | 0 | 14 | 0 | 4 |
+| guided-23 | rule | 0 | 3 | 0 | 3 | 0 | 2 |
+| guided-23 | unaided | 5 | 80 | 5 | 75 | 1 | 46 |
+| guided-23 | games | 0 | 24 | 0 | 24 | 0 | 17 |
+
+| File | Order | Unstable pairs | Unstable games | Bytes | Buffers MiB | Seconds | Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|
+| wide | first | 0 | 0 | 1523447040 | 3,585.38 | 266.75 | 189024 |
+| wide | mixed | 0 | 0 | 1523447040 | 3,585.38 | 276.57 | 189024 |
+| guided-23 | first | 0 | 0 | 1259541888 | 3,333.69 | 238.09 | 184472 |
+| guided-23 | mixed | 0 | 0 | 1259541888 | 3,333.69 | 241.25 | 184472 |
+
 **Exported files at 16 groups per layer on average.** Retain stored weight codes and the corresponding columns of the rank-four adapter. Include the complete adapter in the deployment cost.
 
 | File | Parameters | Bytes | Narrowest layer | Widest layer |
@@ -50882,6 +50912,358 @@ Changes compare against Joint at the same width and in the same context. The app
 | guided-23-first-digits | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.90 |
 | peak-23-first-digits | first | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.81 |
 | peak-23-first-digits | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.62 |
+
+**Does the wider student's comparison transfer?** [Separate the change in verdict from a constant bias](ACTIVATIONS.md#can-we-transfer-how-a-decision-changes-with-the-evidence) on each of eight training exhibits. Count the correct score signs out of 160, the mean YES minus NO score and its mean after reversing the sign on negative targets. The wider donor also received the earlier teacher training.
+
+| File | Records | Right | Mean | Signed mean |
+|---|---|---:|---:|---:|
+| guided-23 | original | 143 | 0.651 | 2.127 |
+| guided-23 | cards | 84 | 3.063 | 1.023 |
+| guided-23 | shipping | 100 | 2.591 | 1.410 |
+| peak-23 | original | 148 | 0.019 | 2.000 |
+| peak-23 | cards | 83 | 2.854 | 0.674 |
+| peak-23 | shipping | 100 | 2.514 | 1.145 |
+| wide | original | 157 | 0.430 | 3.941 |
+| wide | cards | 148 | 1.118 | 4.190 |
+| wide | shipping | 145 | 1.617 | 4.468 |
+
+Interaction centers each exhibit and transfers the donor interaction. Center subtracts only the mean. Opposite reverses the interaction correction. Donor copies the full margin. Signed targets a margin of three for the 120B decision. The three score counts use training features and rounded adapter factors. Guard, drift and rounding are maximum absolute score changes or errors. RMSE is the error in the targeted margin.
+
+| File | Rule | Original | Cards | Shipping | Guard | Drift | Rounding | RMSE |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | interaction | 144 | 138 | 137 | 0.001516 | 0.000032 | 0.000841 | 1.730504 |
+| guided-23 | center | 143 | 131 | 140 | 0.000494 | 0.000026 | 0.000400 | 0.166664 |
+| guided-23 | opposite | 118 | 69 | 78 | 0.001353 | 0.000029 | 0.001347 | 1.691278 |
+| guided-23 | donor | 139 | 129 | 130 | 0.001478 | 0.000047 | 0.001225 | 1.842669 |
+| guided-23 | signed | 147 | 143 | 141 | 0.000924 | 0.000021 | 0.000568 | 1.810623 |
+| peak-23 | interaction | 149 | 140 | 140 | 0.003241 | 0.000078 | 0.001696 | 1.623376 |
+| peak-23 | center | 147 | 122 | 137 | 0.000759 | 0.000018 | 0.000566 | 0.161626 |
+| peak-23 | opposite | 110 | 26 | 38 | 0.002725 | 0.000032 | 0.002726 | 1.589297 |
+| peak-23 | donor | 146 | 135 | 130 | 0.004062 | 0.000046 | 0.004568 | 1.617971 |
+| peak-23 | signed | 157 | 145 | 144 | 0.001502 | 0.000027 | 0.001429 | 1.586789 |
+
+**Did the narrowed file finish its reasoning?** These runs precede the answer training. Count completions on all 224 prompts and games with two legal tests. Keep exact wins separate from wins allowing spaces between letters. The last column counts permutations of the right three buttons in any order after removing spaces.
+
+| Deployment | Order | Completed | Two tests /24 | Won | Allow spaces | Permutation |
+|---|---|---:|---:|---:|---:|---:|
+| wide | first | 222 | 24 | 17 | 24 | 24 |
+| wide | mixed | 222 | 24 | 17 | 24 | 24 |
+| guided-23 | first | 222 | 24 | 0 | 7 | 12 |
+| guided-23 | mixed | 222 | 24 | 0 | 7 | 12 |
+
+**Completed decisions after transferring the comparison.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
+
+| File | Rule | Task | Correct | Groups | Gained | Lost | Groups gained | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| guided-23 | joint | comparisons | 65 | 11 | 0 | 0 | 0 | 0 |
+| guided-23 | interaction | comparisons | 68 | 12 | 4 | 1 | 1 | 0 |
+| guided-23 | center | comparisons | 65 | 12 | 2 | 2 | 1 | 0 |
+
+Teacher successes missed by each deployment at each teacher token budget.
+
+| File | Rule | Task | Budget | Teacher | Missed | Teacher groups | Missed groups |
+|---|---|---|---:|---:|---:|---:|---:|
+| guided-23 | joint | comparisons | 24 | 59 | 4 | 7 | 1 |
+| guided-23 | joint | comparisons | 768 | 80 | 15 | 20 | 9 |
+| guided-23 | interaction | comparisons | 24 | 59 | 1 | 7 | 0 |
+| guided-23 | interaction | comparisons | 768 | 80 | 12 | 20 | 8 |
+| guided-23 | center | comparisons | 24 | 59 | 2 | 7 | 0 |
+| guided-23 | center | comparisons | 768 | 80 | 15 | 20 | 8 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| comparisons | guided-23 | joint | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.07 |
+| comparisons | guided-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.95 |
+| comparisons | guided-23 | interaction | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.82 |
+| comparisons | guided-23 | interaction | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.75 |
+| comparisons | guided-23 | center | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.96 |
+| comparisons | guided-23 | center | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.86 |
+
+**Completed decisions after transferring the comparison.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
+
+| File | Rule | Task | Correct | Groups | Gained | Lost | Groups gained | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| peak-23 | joint | comparisons | 72 | 15 | 0 | 0 | 0 | 0 |
+| peak-23 | interaction | comparisons | 75 | 16 | 5 | 2 | 2 | 1 |
+| peak-23 | center | comparisons | 74 | 15 | 2 | 0 | 0 | 0 |
+
+Teacher successes missed by each deployment at each teacher token budget.
+
+| File | Rule | Task | Budget | Teacher | Missed | Teacher groups | Missed groups |
+|---|---|---|---:|---:|---:|---:|---:|
+| peak-23 | joint | comparisons | 24 | 59 | 7 | 7 | 1 |
+| peak-23 | joint | comparisons | 768 | 80 | 8 | 20 | 5 |
+| peak-23 | interaction | comparisons | 24 | 59 | 2 | 7 | 0 |
+| peak-23 | interaction | comparisons | 768 | 80 | 5 | 20 | 4 |
+| peak-23 | center | comparisons | 24 | 59 | 5 | 7 | 1 |
+| peak-23 | center | comparisons | 768 | 80 | 6 | 20 | 5 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| comparisons | peak-23 | joint | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.19 |
+| comparisons | peak-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.11 |
+| comparisons | peak-23 | interaction | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.70 |
+| comparisons | peak-23 | interaction | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.61 |
+| comparisons | peak-23 | center | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.88 |
+| comparisons | peak-23 | center | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.76 |
+
+**Can the weight change handle new exhibits?** [Compare three contexts](ACTIVATIONS.md#does-the-response-repair-survive-new-exhibits) with 96 held-out questions each. A correct reply requires both the right verdict and the two citations. Each group requires all eight answers on one exhibit, varying the relevant value, irrelevant value and wording. The model receives both results.
+
+| Deployment | Records | Answered | YES | Right verdict | Cited | Correct | Groups /12 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| guided-23-joint | original | 96 | 15 | 57 | 96 | 57 | 0 |
+| guided-23-joint | cards | 96 | 54 | 54 | 96 | 54 | 0 |
+| guided-23-joint | shipping | 96 | 41 | 59 | 96 | 59 | 0 |
+| peak-23-joint | original | 96 | 45 | 61 | 96 | 61 | 0 |
+| peak-23-joint | cards | 96 | 77 | 51 | 91 | 49 | 0 |
+| peak-23-joint | shipping | 96 | 74 | 56 | 96 | 56 | 0 |
+| guided-23-interaction | original | 96 | 5 | 51 | 96 | 51 | 0 |
+| guided-23-interaction | cards | 96 | 7 | 51 | 96 | 51 | 0 |
+| guided-23-interaction | shipping | 96 | 7 | 53 | 96 | 53 | 0 |
+| peak-23-interaction | original | 96 | 29 | 55 | 96 | 55 | 0 |
+| peak-23-interaction | cards | 96 | 22 | 54 | 94 | 53 | 0 |
+| peak-23-interaction | shipping | 96 | 16 | 58 | 96 | 58 | 0 |
+| guided-23-center | original | 96 | 7 | 53 | 96 | 53 | 0 |
+| guided-23-center | cards | 96 | 5 | 53 | 96 | 53 | 0 |
+| guided-23-center | shipping | 96 | 9 | 53 | 96 | 53 | 0 |
+| peak-23-center | original | 96 | 33 | 59 | 96 | 59 | 0 |
+| peak-23-center | cards | 96 | 25 | 53 | 93 | 52 | 0 |
+| peak-23-center | shipping | 96 | 14 | 58 | 96 | 58 | 0 |
+| wide-joint | original | 96 | 46 | 78 | 96 | 78 | 0 |
+| wide-joint | cards | 96 | 51 | 79 | 96 | 79 | 1 |
+| wide-joint | shipping | 96 | 57 | 79 | 96 | 79 | 2 |
+
+**What changes the decision?** Each axis has 48 pairs of prompts. Compare two relevant measurements, two unrelated measurements or two opposite questions, changing only one at a time. Count pairs with two valid replies, pairs where the verdict changed and pairs with two fully correct answers. The verdict should change for the relevant measurement and opposite question, and stay fixed for the unrelated measurement.
+
+| Deployment | Records | Relevant valid | Changed | Correct | Unrelated valid | Changed | Correct | Opposite valid | Changed | Correct |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23-joint | original | 48 | 9 | 9 | 48 | 13 | 22 | 48 | 15 | 12 |
+| guided-23-joint | cards | 48 | 6 | 6 | 48 | 12 | 21 | 48 | 10 | 8 |
+| guided-23-joint | shipping | 48 | 13 | 12 | 48 | 21 | 19 | 48 | 19 | 15 |
+| peak-23-joint | original | 48 | 13 | 13 | 48 | 15 | 23 | 48 | 13 | 13 |
+| peak-23-joint | cards | 48 | 7 | 5 | 48 | 7 | 21 | 48 | 7 | 5 |
+| peak-23-joint | shipping | 48 | 8 | 8 | 48 | 12 | 22 | 48 | 10 | 9 |
+| guided-23-interaction | original | 48 | 3 | 3 | 48 | 5 | 23 | 48 | 5 | 4 |
+| guided-23-interaction | cards | 48 | 3 | 3 | 48 | 1 | 25 | 48 | 5 | 4 |
+| guided-23-interaction | shipping | 48 | 5 | 5 | 48 | 7 | 23 | 48 | 7 | 6 |
+| peak-23-interaction | original | 48 | 7 | 7 | 48 | 11 | 22 | 48 | 9 | 8 |
+| peak-23-interaction | cards | 48 | 8 | 6 | 48 | 8 | 23 | 48 | 8 | 7 |
+| peak-23-interaction | shipping | 48 | 12 | 11 | 48 | 14 | 22 | 48 | 14 | 12 |
+| guided-23-center | original | 48 | 5 | 5 | 48 | 7 | 23 | 48 | 7 | 6 |
+| guided-23-center | cards | 48 | 5 | 5 | 48 | 3 | 25 | 48 | 5 | 5 |
+| guided-23-center | shipping | 48 | 5 | 5 | 48 | 9 | 22 | 48 | 9 | 7 |
+| peak-23-center | original | 48 | 11 | 11 | 48 | 15 | 22 | 48 | 13 | 12 |
+| peak-23-center | cards | 48 | 5 | 4 | 48 | 9 | 22 | 48 | 9 | 7 |
+| peak-23-center | shipping | 48 | 10 | 10 | 48 | 10 | 24 | 48 | 10 | 10 |
+| wide-joint | original | 48 | 30 | 30 | 48 | 18 | 30 | 48 | 34 | 32 |
+| wide-joint | cards | 48 | 31 | 31 | 48 | 13 | 33 | 48 | 33 | 32 |
+| wide-joint | shipping | 48 | 31 | 31 | 48 | 11 | 34 | 48 | 33 | 32 |
+
+Changes compare against Joint at the same width and in the same context. The approximate 95% interval for net answers resamples the twelve exhibits together with all their variants 1,000 times.
+
+| Deployment | Records | Gained | Lost | Net interval | Groups gained | Groups lost |
+|---|---|---:|---:|---:|---:|---:|
+| guided-23-joint | original | 0 | 0 | 0 to 0 | 0 | 0 |
+| guided-23-joint | cards | 0 | 0 | 0 to 0 | 0 | 0 |
+| guided-23-joint | shipping | 0 | 0 | 0 to 0 | 0 | 0 |
+| peak-23-joint | original | 0 | 0 | 0 to 0 | 0 | 0 |
+| peak-23-joint | cards | 0 | 0 | 0 to 0 | 0 | 0 |
+| peak-23-joint | shipping | 0 | 0 | 0 to 0 | 0 | 0 |
+| guided-23-interaction | original | 2 | 8 | -11 to -2 | 0 | 0 |
+| guided-23-interaction | cards | 22 | 25 | -10 to 4 | 0 | 0 |
+| guided-23-interaction | shipping | 14 | 20 | -11 to -1 | 0 | 0 |
+| peak-23-interaction | original | 5 | 11 | -10 to -2 | 0 | 0 |
+| peak-23-interaction | cards | 29 | 25 | -5 to 14 | 0 | 0 |
+| peak-23-interaction | shipping | 30 | 28 | -6 to 10 | 0 | 0 |
+| guided-23-center | original | 2 | 6 | -7 to -1 | 0 | 0 |
+| guided-23-center | cards | 24 | 25 | -8 to 6 | 0 | 0 |
+| guided-23-center | shipping | 13 | 19 | -12 to -1 | 0 | 0 |
+| peak-23-center | original | 5 | 7 | -8 to 3 | 0 | 0 |
+| peak-23-center | cards | 27 | 24 | -6 to 10 | 0 | 0 |
+| peak-23-center | shipping | 31 | 29 | -6 to 10 | 0 | 0 |
+| wide-joint | original | 0 | 0 | 0 to 0 | 0 | 0 |
+| wide-joint | cards | 0 | 0 | 0 to 0 | 0 | 0 |
+| wide-joint | shipping | 0 | 0 | 0 to 0 | 0 | 0 |
+
+| Deployment | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---:|---:|---:|---:|---:|
+| guided-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 2880 | 14.28 |
+| guided-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.95 |
+| peak-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.77 |
+| peak-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.68 |
+| guided-23-interaction | first | 2632359936 | 1259986304 | 3334.12 | 2880 | 14.11 |
+| guided-23-interaction | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 14.00 |
+| peak-23-interaction | first | 2632359936 | 1259986304 | 3334.12 | 2880 | 14.01 |
+| peak-23-interaction | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.73 |
+| guided-23-center | first | 2632359936 | 1259986304 | 3334.12 | 2880 | 14.04 |
+| guided-23-center | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.92 |
+| peak-23-center | first | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.85 |
+| peak-23-center | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.73 |
+| wide-joint | first | 3246041088 | 1524092160 | 3585.99 | 2880 | 16.46 |
+| wide-joint | reverse | 3246041088 | 1524092160 | 3585.99 | 2880 | 16.42 |
+
+Require two fully correct answers when the measured value crosses the cutoff. Invalid answers fail the pair. Changes are relative to Joint on that layout. The 95% interval for net pairs resamples the 12 items with all their variants.
+
+| Deployment | Records | Correct pairs /48 | Gained | Lost | Net interval |
+|---|---|---:|---:|---:|---:|
+| guided-23-joint | original | 9 | 0 | 0 | 0 to 0 |
+| guided-23-joint | cards | 6 | 0 | 0 | 0 to 0 |
+| guided-23-joint | shipping | 12 | 0 | 0 | 0 to 0 |
+| peak-23-joint | original | 13 | 0 | 0 | 0 to 0 |
+| peak-23-joint | cards | 5 | 0 | 0 | 0 to 0 |
+| peak-23-joint | shipping | 8 | 0 | 0 | 0 to 0 |
+| guided-23-interaction | original | 3 | 0 | 6 | -11 to -2 |
+| guided-23-interaction | cards | 3 | 3 | 6 | -10 to 4 |
+| guided-23-interaction | shipping | 5 | 4 | 11 | -12 to -2 |
+| peak-23-interaction | original | 7 | 2 | 8 | -10 to -2 |
+| peak-23-interaction | cards | 6 | 5 | 4 | -6 to 7 |
+| peak-23-interaction | shipping | 11 | 10 | 7 | -4 to 11 |
+| guided-23-center | original | 5 | 2 | 6 | -7 to -1 |
+| guided-23-center | cards | 5 | 5 | 6 | -8 to 6 |
+| guided-23-center | shipping | 5 | 4 | 11 | -12 to -2 |
+| peak-23-center | original | 11 | 4 | 6 | -8 to 3 |
+| peak-23-center | cards | 4 | 4 | 5 | -9 to 5 |
+| peak-23-center | shipping | 10 | 10 | 8 | -6 to 10 |
+| wide-joint | original | 30 | 0 | 0 | 0 to 0 |
+| wide-joint | cards | 31 | 0 | 0 | 0 to 0 |
+| wide-joint | shipping | 31 | 0 | 0 | 0 to 0 |
+
+Count the reference model’s successful pairs, those kept or missed by the compact file and additional pairs only the compact file solved. Gained and Lost are changes relative to the compact Joint file on the reference model’s successes.
+
+| Deployment | Records | Reference | Pairs | Kept | Missed | Extra | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| guided-23-joint | original | Wide Joint | 30 | 6 | 24 | 3 | 0 | 0 |
+| guided-23-joint | cards | Wide Joint | 31 | 4 | 27 | 2 | 0 | 0 |
+| guided-23-joint | shipping | Wide Joint | 31 | 5 | 26 | 7 | 0 | 0 |
+| peak-23-joint | original | Wide Joint | 30 | 7 | 23 | 6 | 0 | 0 |
+| peak-23-joint | cards | Wide Joint | 31 | 2 | 29 | 3 | 0 | 0 |
+| peak-23-joint | shipping | Wide Joint | 31 | 6 | 25 | 2 | 0 | 0 |
+| guided-23-interaction | original | Wide Joint | 30 | 2 | 28 | 1 | 0 | 4 |
+| guided-23-interaction | cards | Wide Joint | 31 | 3 | 28 | 0 | 3 | 4 |
+| guided-23-interaction | shipping | Wide Joint | 31 | 4 | 27 | 1 | 3 | 4 |
+| peak-23-interaction | original | Wide Joint | 30 | 3 | 27 | 4 | 1 | 5 |
+| peak-23-interaction | cards | Wide Joint | 31 | 3 | 28 | 3 | 3 | 2 |
+| peak-23-interaction | shipping | Wide Joint | 31 | 6 | 25 | 5 | 6 | 6 |
+| guided-23-center | original | Wide Joint | 30 | 1 | 29 | 4 | 0 | 5 |
+| guided-23-center | cards | Wide Joint | 31 | 4 | 27 | 1 | 4 | 4 |
+| guided-23-center | shipping | Wide Joint | 31 | 4 | 27 | 1 | 3 | 4 |
+| peak-23-center | original | Wide Joint | 30 | 7 | 23 | 4 | 3 | 3 |
+| peak-23-center | cards | Wide Joint | 31 | 2 | 29 | 2 | 2 | 2 |
+| peak-23-center | shipping | Wide Joint | 31 | 5 | 26 | 5 | 5 | 6 |
+
+**Do the same files handle package masses?** [Compare three contexts](ACTIVATIONS.md#can-we-transfer-how-a-decision-changes-with-the-evidence) with 96 held-out questions each. A correct reply requires both the right verdict and the two citations. Each group requires all eight answers on one parcel, varying the relevant value, irrelevant value and wording. The model receives both results.
+
+| Deployment | Records | Answered | YES | Right verdict | Cited | Correct | Groups /12 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| guided-23-joint | original | 96 | 30 | 52 | 96 | 52 | 0 |
+| guided-23-joint | cards | 96 | 96 | 48 | 96 | 48 | 0 |
+| guided-23-joint | shipping | 96 | 90 | 52 | 96 | 52 | 0 |
+| peak-23-joint | original | 96 | 1 | 49 | 96 | 49 | 0 |
+| peak-23-joint | cards | 96 | 0 | 48 | 96 | 48 | 0 |
+| peak-23-joint | shipping | 96 | 5 | 53 | 96 | 53 | 0 |
+| guided-23-interaction | original | 96 | 37 | 55 | 96 | 55 | 0 |
+| guided-23-interaction | cards | 96 | 36 | 48 | 96 | 48 | 0 |
+| guided-23-interaction | shipping | 96 | 56 | 48 | 96 | 48 | 0 |
+| peak-23-interaction | original | 96 | 0 | 48 | 96 | 48 | 0 |
+| peak-23-interaction | cards | 96 | 0 | 48 | 96 | 48 | 0 |
+| peak-23-interaction | shipping | 96 | 1 | 49 | 96 | 49 | 0 |
+| wide-joint | original | 96 | 25 | 69 | 96 | 69 | 0 |
+| wide-joint | cards | 96 | 45 | 67 | 96 | 67 | 0 |
+| wide-joint | shipping | 96 | 46 | 68 | 96 | 68 | 0 |
+
+**What changes the decision?** Each axis has 48 pairs of prompts. Compare two relevant measurements, two unrelated measurements or two opposite questions, changing only one at a time. Count pairs with two valid replies, pairs where the verdict changed and pairs with two fully correct answers. The verdict should change for the relevant measurement and opposite question, and stay fixed for the unrelated measurement.
+
+| Deployment | Records | Relevant valid | Changed | Correct | Unrelated valid | Changed | Correct | Opposite valid | Changed | Correct |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23-joint | original | 48 | 12 | 8 | 48 | 14 | 19 | 48 | 8 | 6 |
+| guided-23-joint | cards | 48 | 0 | 0 | 48 | 0 | 24 | 48 | 0 | 0 |
+| guided-23-joint | shipping | 48 | 4 | 4 | 48 | 4 | 24 | 48 | 4 | 4 |
+| peak-23-joint | original | 48 | 1 | 1 | 48 | 1 | 24 | 48 | 1 | 1 |
+| peak-23-joint | cards | 48 | 0 | 0 | 48 | 0 | 24 | 48 | 0 | 0 |
+| peak-23-joint | shipping | 48 | 5 | 5 | 48 | 5 | 24 | 48 | 5 | 5 |
+| guided-23-interaction | original | 48 | 9 | 8 | 48 | 19 | 18 | 48 | 11 | 9 |
+| guided-23-interaction | cards | 48 | 6 | 3 | 48 | 12 | 18 | 48 | 20 | 10 |
+| guided-23-interaction | shipping | 48 | 6 | 3 | 48 | 16 | 16 | 48 | 16 | 8 |
+| peak-23-interaction | original | 48 | 0 | 0 | 48 | 0 | 24 | 48 | 0 | 0 |
+| peak-23-interaction | cards | 48 | 0 | 0 | 48 | 0 | 24 | 48 | 0 | 0 |
+| peak-23-interaction | shipping | 48 | 1 | 1 | 48 | 1 | 24 | 48 | 1 | 1 |
+| wide-joint | original | 48 | 21 | 21 | 48 | 17 | 26 | 48 | 23 | 22 |
+| wide-joint | cards | 48 | 27 | 23 | 48 | 21 | 23 | 48 | 19 | 19 |
+| wide-joint | shipping | 48 | 24 | 22 | 48 | 16 | 26 | 48 | 26 | 23 |
+
+Changes compare against Joint at the same width and in the same context. The approximate 95% interval for net answers resamples the twelve parcels together with all their variants 1,000 times.
+
+| Deployment | Records | Gained | Lost | Net interval | Groups gained | Groups lost |
+|---|---|---:|---:|---:|---:|---:|
+| guided-23-joint | original | 0 | 0 | 0 to 0 | 0 | 0 |
+| guided-23-joint | cards | 0 | 0 | 0 to 0 | 0 | 0 |
+| guided-23-joint | shipping | 0 | 0 | 0 to 0 | 0 | 0 |
+| peak-23-joint | original | 0 | 0 | 0 to 0 | 0 | 0 |
+| peak-23-joint | cards | 0 | 0 | 0 to 0 | 0 | 0 |
+| peak-23-joint | shipping | 0 | 0 | 0 to 0 | 0 | 0 |
+| guided-23-interaction | original | 7 | 4 | -3 to 10 | 0 | 0 |
+| guided-23-interaction | cards | 30 | 30 | -5 to 6 | 0 | 0 |
+| guided-23-interaction | shipping | 15 | 19 | -7 to -1 | 0 | 0 |
+| peak-23-interaction | original | 0 | 1 | -3 to 0 | 0 | 0 |
+| peak-23-interaction | cards | 0 | 0 | 0 to 0 | 0 | 0 |
+| peak-23-interaction | shipping | 0 | 4 | -9 to 0 | 0 | 0 |
+| wide-joint | original | 0 | 0 | 0 to 0 | 0 | 0 |
+| wide-joint | cards | 0 | 0 | 0 to 0 | 0 | 0 |
+| wide-joint | shipping | 0 | 0 | 0 to 0 | 0 | 0 |
+
+| Deployment | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---:|---:|---:|---:|---:|
+| guided-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.90 |
+| guided-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.81 |
+| peak-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.60 |
+| peak-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.46 |
+| guided-23-interaction | first | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.80 |
+| guided-23-interaction | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.72 |
+| peak-23-interaction | first | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.60 |
+| peak-23-interaction | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.52 |
+| wide-joint | first | 3246041088 | 1524092160 | 3585.99 | 2880 | 16.28 |
+| wide-joint | reverse | 3246041088 | 1524092160 | 3585.99 | 2880 | 16.15 |
+
+Require two fully correct answers when the measured value crosses the cutoff. Invalid answers fail the pair. Changes are relative to Joint on that layout. The 95% interval for net pairs resamples the 12 items with all their variants.
+
+| Deployment | Records | Correct pairs /48 | Gained | Lost | Net interval |
+|---|---|---:|---:|---:|---:|
+| guided-23-joint | original | 8 | 0 | 0 | 0 to 0 |
+| guided-23-joint | cards | 0 | 0 | 0 | 0 to 0 |
+| guided-23-joint | shipping | 4 | 0 | 0 | 0 to 0 |
+| peak-23-joint | original | 1 | 0 | 0 | 0 to 0 |
+| peak-23-joint | cards | 0 | 0 | 0 | 0 to 0 |
+| peak-23-joint | shipping | 5 | 0 | 0 | 0 to 0 |
+| guided-23-interaction | original | 8 | 2 | 2 | -4 to 5 |
+| guided-23-interaction | cards | 3 | 3 | 0 | 0 to 8 |
+| guided-23-interaction | shipping | 3 | 2 | 3 | -3 to 0 |
+| peak-23-interaction | original | 0 | 0 | 1 | -3 to 0 |
+| peak-23-interaction | cards | 0 | 0 | 0 | 0 to 0 |
+| peak-23-interaction | shipping | 1 | 0 | 4 | -9 to 0 |
+| wide-joint | original | 21 | 0 | 0 | 0 to 0 |
+| wide-joint | cards | 23 | 0 | 0 | 0 to 0 |
+| wide-joint | shipping | 22 | 0 | 0 | 0 to 0 |
+
+Count the reference model’s successful pairs, those kept or missed by the compact file and additional pairs only the compact file solved. Gained and Lost are changes relative to the compact Joint file on the reference model’s successes.
+
+| Deployment | Records | Reference | Pairs | Kept | Missed | Extra | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| guided-23-joint | original | Wide Joint | 21 | 1 | 20 | 7 | 0 | 0 |
+| guided-23-joint | cards | Wide Joint | 23 | 0 | 23 | 0 | 0 | 0 |
+| guided-23-joint | shipping | Wide Joint | 22 | 2 | 20 | 2 | 0 | 0 |
+| peak-23-joint | original | Wide Joint | 21 | 1 | 20 | 0 | 0 | 0 |
+| peak-23-joint | cards | Wide Joint | 23 | 0 | 23 | 0 | 0 | 0 |
+| peak-23-joint | shipping | Wide Joint | 22 | 2 | 20 | 3 | 0 | 0 |
+| guided-23-interaction | original | Wide Joint | 21 | 2 | 19 | 6 | 1 | 0 |
+| guided-23-interaction | cards | Wide Joint | 23 | 2 | 21 | 1 | 2 | 0 |
+| guided-23-interaction | shipping | Wide Joint | 22 | 1 | 21 | 2 | 1 | 2 |
+| peak-23-interaction | original | Wide Joint | 21 | 0 | 21 | 0 | 0 | 1 |
+| peak-23-interaction | cards | Wide Joint | 23 | 0 | 23 | 0 | 0 | 0 |
+| peak-23-interaction | shipping | Wide Joint | 22 | 1 | 21 | 0 | 0 | 1 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

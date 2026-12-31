@@ -9,6 +9,7 @@ import dense_rebalance_margin as margins
 import dense_rebalance_scale as scale
 import dense_rebalance_transfer as compare
 import dense_rebalance_trial as deploy
+import dense_response_report as response
 from followups import row
 
 exports, t = deploy.exports, deploy.t
@@ -148,4 +149,5 @@ def report():
         *endpoint.report(),
         *clutter.report(),
         *digits.report(),
+        *response.report(),
     ]
