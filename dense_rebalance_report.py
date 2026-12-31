@@ -8,6 +8,7 @@ import dense_clutter_report as clutter
 import dense_crossing_report as crossing
 import dense_curve_pack_report as curve_physical
 import dense_curve_report as curve
+import dense_curve_transfer as curve_transfer
 import dense_cutoff_clamp_report as fixed_branch
 import dense_cutoff_direction as direction
 import dense_cutoff_report as cutoff
@@ -16,6 +17,7 @@ import dense_digit_report as digits
 import dense_evidence_capture as evidence_states
 import dense_finish_context_report as endpoint
 import dense_inherit_report as inherit
+import dense_memory_pair as memory_pair
 import dense_native_source as native_source
 import dense_operand_report as operands
 import dense_pair_report as pair_scan
@@ -34,6 +36,7 @@ import dense_search_check as policy_check
 import dense_search_report as search_policy
 import dense_selector_report as selector
 import dense_station_report as station
+import dense_sufficiency_fit as sufficiency
 from followups import row
 
 exports, t = deploy.exports, deploy.t
@@ -198,4 +201,7 @@ def report():
         *branch_parts.report(),
         *curve.report(),
         *curve_physical.report(),
+        *curve_transfer.report(),
+        *sufficiency.report(),
+        *memory_pair.report(),
     ]

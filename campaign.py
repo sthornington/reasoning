@@ -507,6 +507,7 @@ def sequence_jobs():
                             import dense_cue_trial
                             import dense_curve_hold
                             import dense_curve_rank
+                            import dense_curve_transfer
                             import dense_curve_trial
                             import dense_cutoff_clamp
                             import dense_cutoff_direction
@@ -569,6 +570,7 @@ def sequence_jobs():
                             import dense_logic_time
                             import dense_map
                             import dense_margin
+                            import dense_memory_pair
                             import dense_month_map
                             import dense_month_trial
                             import dense_narrow_trial
@@ -697,6 +699,7 @@ def sequence_jobs():
                             import dense_static_reason
                             import dense_station_forecast
                             import dense_station_trial
+                            import dense_sufficiency_fit
                             import dense_super
                             import dense_super_fit
                             import dense_super_tools
@@ -1396,6 +1399,9 @@ def sequence_jobs():
                                     yield dense_curve_hold.job("new")
                                     yield rotation[20]
                                     yield from dense_curve_trial.jobs()
+                                    yield dense_curve_transfer.job()
+                                    yield from dense_sufficiency_fit.jobs()
+                                    yield from dense_memory_pair.jobs()
                                     yield from policy[6:10]
                                     yield from policy[28:30]
                                     yield from clamps[2:]

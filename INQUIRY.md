@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**Choosing blocks by their outputs worked better than a random cut on the same inputs.** [The extra nonlinear criterion beat ordinary fitting at 10 of 24 stations](#how-well-did-the-block-choices-travel). It failed the consistency test.
+
+**We are testing whether knowing when we have enough information transfers from a game to search.** [The teacher correctly distinguished every determined and ambiguous case](#can-a-game-teach-when-to-stop-searching). We use only that distinction for training.
+
 **We can now locate a specific interaction in 32 channels and reproduce it at new stations.** [Holding the 32 largest effects fixed](#how-concentrated-is-the-nonlinear-response) reduced same-direction changes from 91 to six on the new panel. A matched random set left 89. Neither made the answers reliably better.
 
 **We built five 2.20B files to test whether the discovery helps compression.** [Each saves 184,848,384 bytes compared with Peak Joint](#can-the-response-guide-a-physical-cut). Answer quality, runtime memory and speed require separate tests.
@@ -13045,6 +13049,30 @@ The more complex greedy procedure never beat the individual ranking under the pa
 | Equal weight on both | 6.91% | 6.33% | 25 |
 
 The two columns give relative squared errors for the centered digit scores contributed by this projection. They use the larger model's inputs on 128 fitting histories. Each smaller file including its adapter contains 2,202,796,032 parameters and 1,075,137,920 bytes. Peak Joint contains 2,632,359,936 parameters and 1,259,986,304 bytes. This cuts parameter count by 16.3% and storage by 14.7%. The decisive test requires complete answers from the smaller files using only their own computation. The [measurement tables](reports/cognition.md) report the results as runs finish.
+
+### How well did the block choices travel?
+
+We froze the five block choices before [checking them at 24 other stations](ACTIVATIONS.md#does-the-smaller-block-selection-generalize-on-unchanged-inputs). We supplied the last layer with exactly the inputs it had in Peak Joint. This isolates which blocks to keep from any changes made by narrowing earlier layers. Each set uses eight stations and 128 histories.
+
+| Station set | Standard | Random | Ordinary | Nonlinear | Joint | Joint wins over Ordinary /8 |
+|---|---:|---:|---:|---:|---:|---:|
+| Reserved stations | 38.13% | 37.43% | 7.38% | 9.41% | 7.34% | 4 |
+| New stations | 29.92% | 40.92% | 8.27% | 11.14% | 8.90% | 4 |
+| New stations and wording | 33.90% | 43.32% | 6.61% | 9.48% | 7.26% | 2 |
+
+Each percentage averages the two relative squared errors. Lower is better. Joint improved both measures over Standard at 21 of 24 stations and over Random at 19. It needed to beat Ordinary on the average at six of eight stations in each set. It missed that threshold in all three. Ordinary also had the lowest error on the unperturbed response in all three sets. The [full results](reports/cognition.md) include both errors and a reconstruction with all 19 blocks.
+
+### Can a game teach when to stop searching?
+
+In the game a probe tells us which two rows of a table remain possible. Sometimes those rows agree on the property we need. Sometimes we need more information. The 120B teacher's 24 four-part replies classified all 48 certain and 48 ambiguous outcomes correctly. An exact solver supplied an independent check.
+
+We [test a single direction in the student's final feed-forward layer](ACTIVATIONS.md#can-a-game-teach-when-to-stop-searching). The only training signal is the change in certainty when a question asks about a different column. The first check uses eight independent boards with a different arrangement of clues. The second asks whether that same direction distinguishes a complete search from one missing a record. A successful readout would motivate a causal test of whether the model actually uses the signal.
+
+### What can a change of month tell us about attention?
+
+On the same 96 pairs of conflicting reports, Wide Joint at 3.25B got both replies right 83 times. Peak Joint at 2.63B did so zero times. We will [test a transfer from Wide Joint to the smaller 2.20B file](ACTIVATIONS.md#can-the-change-in-attention-memory-survive-a-cut-across-the-network).
+
+Changing one digit on the station card changes which report to use. We can measure how this changes the information each position offers to later tokens through its attention keys and values. We keep the smaller model's average response to the two cards, then replace the difference between them with the difference measured in Wide Joint. Both prompts are required for this intervention. We first test whether that restores the opening verdict. An independently useful model would still need to answer one question on its own.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

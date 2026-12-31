@@ -54642,6 +54642,45 @@ Original counts correct digits with the supplied answer prefix. Gains and losses
 | curve | 2202796032 | 1075137920 | 0.12052 | 0.05305 | — |
 | random | 2202796032 | 1075137920 | 0.53827 | 0.19716 | — |
 
+**Do eleven blocks reconstruct the response at new stations?** [Evaluate the frozen layouts on Peak Joint’s original inputs](ACTIVATIONS.md#does-the-smaller-block-selection-generalize-on-unchanged-inputs). Each set contains eight stations. These are relative squared errors in the contribution to the ten centered digit scores. All reconstructs every block. The earlier layers still have their full Peak Joint widths in this calculation.
+
+| Set | Choice | Ordinary | Curve | Mean |
+|---|---|---:|---:|---:|
+| fit | standard | 0.226207 | 0.459516 | 0.342861 |
+| fit | joint | 0.069135 | 0.063300 | 0.066217 |
+| fit | ordinary | 0.053757 | 0.109390 | 0.081573 |
+| fit | curve | 0.120517 | 0.053046 | 0.086781 |
+| fit | random | 0.538271 | 0.197156 | 0.367714 |
+| fit | all | 0.000003 | 0.000819 | 0.000411 |
+| reserved | standard | 0.276417 | 0.486143 | 0.381280 |
+| reserved | joint | 0.058301 | 0.088550 | 0.073426 |
+| reserved | ordinary | 0.055159 | 0.092354 | 0.073756 |
+| reserved | curve | 0.112051 | 0.076095 | 0.094073 |
+| reserved | random | 0.558729 | 0.189787 | 0.374258 |
+| reserved | all | 0.000003 | 0.000814 | 0.000409 |
+| new | standard | 0.238916 | 0.359480 | 0.299198 |
+| new | joint | 0.071420 | 0.106582 | 0.089001 |
+| new | ordinary | 0.061571 | 0.103850 | 0.082711 |
+| new | curve | 0.135553 | 0.087273 | 0.111413 |
+| new | random | 0.505393 | 0.313031 | 0.409212 |
+| new | all | 0.000004 | 0.000830 | 0.000417 |
+| reworded | standard | 0.239031 | 0.438981 | 0.339006 |
+| reworded | joint | 0.068575 | 0.076697 | 0.072636 |
+| reworded | ordinary | 0.049645 | 0.082648 | 0.066147 |
+| reworded | curve | 0.120431 | 0.069255 | 0.094843 |
+| reworded | random | 0.585892 | 0.280506 | 0.433199 |
+| reworded | all | 0.000003 | 0.000597 | 0.000300 |
+
+Each count is the number of stations where Joint beats the named file. Against Standard and Random it must reduce both errors. Against Ordinary it must reduce their mean. Pass requires all three comparisons in the pooled set and at least six wins out of eight on each comparison.
+
+| Set | Standard | Random | Ordinary | Pass |
+|---|---:|---:|---:|---|
+| reserved | 7 | 6 | 4 | no |
+| new | 8 | 6 | 4 | no |
+| reworded | 6 | 7 | 2 | no |
+
+**Can the same signal indicate when to stop gathering information?** [Test the signal from a hidden-row game on the decision to search](ACTIVATIONS.md#can-a-game-teach-when-to-stop-searching). The 120B teacher’s 24 branch replies at 2,048 tokens agreed with enumeration on 48 certain and 48 ambiguous cases. We kept only certainty. Each file gets a separate linear readout fitted to 48 matched differences. The student sees a table and a single probe result. Its generated answer is never used in this test.
+
 ### Can a short intervention sweep predict the best unmeasured pair?
 
 The [short sweep](ACTIVATIONS.md#how-much-of-a-pair-search-could-we-skip) simulates predicting one unmeasured intervention using combinations with two reference layers. Use fitting names only. Higher is better in both columns of scores because the loss is negated. The first search is exploratory. The rule for the 60 exchanges was specified before testing those exchanges.

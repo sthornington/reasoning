@@ -48,6 +48,16 @@ elif [[ "${1:-}" == "--evidence-states" ]]; then
     script=dense_evidence_states.py
     ram=1750m
     shift
+elif [[ "${1:-}" == "--game-transfer" ]]; then
+    script=dense_sufficiency_fit.py
+    shift
+elif [[ "${1:-}" == "--game-certainty" ]]; then
+    script=dense_sufficiency.py
+    ram=1750m
+    shift
+elif [[ "${1:-}" == "--curve-transfer" ]]; then
+    script=dense_curve_transfer.py
+    shift
 elif [[ "${1:-}" == "--curve-pack" ]]; then
     script=dense_curve_pack.py
     ram=6g
