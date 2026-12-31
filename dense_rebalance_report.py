@@ -75,6 +75,11 @@ import dense_scale_bridge_report as scale_bridge
 import dense_scale_curve as scale_curve
 import dense_scale_cut_report as scale_cut
 import dense_scale_location_report as scale_position
+import dense_scale_reader as scale_reader
+import dense_scale_reader_sites as scale_reader_sites
+import dense_scale_recipient_trial as scale_recipient
+import dense_scale_stop as scale_stop
+import dense_scale_transfer_report as scale_transfer
 import dense_search_check as policy_check
 import dense_search_report as search_policy
 import dense_selector_report as selector
@@ -365,5 +370,10 @@ def report():
         *scale_bridge.report(),
         *scale_curve.report(),
         *scale_band.report(),
+        *scale_reader.report(),
+        *scale_reader_sites.report(),
+        *scale_recipient.report(),
+        *scale_transfer.report(),
+        *scale_stop.report(),
         *premise_exchange.report(),
     ]

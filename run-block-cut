@@ -147,6 +147,18 @@ elif [[ "${1:-}" == "--count-cross" ]]; then
 elif [[ "${1:-}" == "--count-rows" ]]; then
     script=dense_count_rows.py
     shift
+elif [[ "${1:-}" == "--scale-recipient" ]]; then
+    script=dense_scale_recipient.py
+    ram=3g
+    shift
+elif [[ "${1:-}" == "--reader-sites" ]]; then
+    script=dense_scale_reader_sites.py
+    ram=4g
+    shift
+elif [[ "${1:-}" == "--scale-reader" ]]; then
+    script=dense_scale_reader.py
+    ram=1400m
+    shift
 elif [[ "${1:-}" == "--scale-curve" ]]; then
     script=dense_scale_curve.py
     ram=5g

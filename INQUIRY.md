@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[The gain failed on fresh tasks](#did-the-repair-transfer-to-new-problems).** The edited 2.28B file answered 60 of 96 parcel questions correctly, up from 48. Across three different tasks it fell from 143 to 92 of 288. Most of the loss came from failing to finish route answers.
+
+**[Two refitted channels raised correct reversals at 2.28B from 1 to 35 out of 192](#did-the-new-reader-work-in-the-weights).** Reversing the edit yielded zero. A [reader fitted to the compact model itself](#can-the-compact-model-still-tell-which-premise-changed) could identify 97. The edited file still failed every teacher search.
+
 **[A weight-only repair took the 2.28B file from zero to five successful searches](#could-the-smaller-model-learn-the-final-correction)** out of 188 solved by the teacher. The wrong-donor control solved three of those same five. The uncut 2.98B file solved 88.
 
 **[Selecting the 2.28B weights again](#did-choosing-different-weights-restore-correct-decisions) produced 19 correct and 18 incorrect reversals on the shifted panel.** The uncut student got 65 right and zero wrong. All four [new fits](#do-the-weights-look-different-when-we-sample-earlier-tokens) failed all 188 searches solved by the teacher.
@@ -1627,6 +1631,72 @@ The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 M
 | Unprotected quarter | 31 | 6 / 4 | 10 | 4 / 2 | 2 | 1 / 1 |
 
 The prediction that protection would cost fewer unaided pairs failed. The unprotected quarter lost 4 of the original 29, compared with five for the protected quarter. Gains and losses compare each edit with the 2.98B reference on the same cases. These familiar panels cannot validate generalization to unseen tasks. The [matched controls](ACTIVATIONS.md#could-storage-or-silencing-alone-explain-the-game-gains) test how many gains came from changing the stored representation or silencing the old channels. We have already seen a change of adapter storage move the game score even when the update was mathematically equivalent.
+
+### Did the repair transfer to new problems?
+
+**It failed the transfer test.** We froze the two-channel edit and [drew 384 new questions](ACTIVATIONS.md#will-the-recipient-edit-transfer-to-new-problems). We changed the numbers in a familiar parcel comparison and added three other tasks. Each family has eight independent problems with twelve related variations. No fitting used these questions. Each file had the same direct 24-token allowance.
+
+| Task | Uncut 2.98B | Compact 2.28B | Muted | Edited | Sign reversed | Valid edited replies |
+|---|---:|---:|---:|---:|---:|---:|
+| Parcel weights | 77 | 48 | 48 | 60 | 42 | 92 |
+| Inventory after removal | 53 | 48 | 48 | 47 | 48 | 96 |
+| Arrival order | 52 | 49 | 49 | 40 | 40 | 94 |
+| One-way routes | 67 | 46 | 46 | 5 | 30 | 7 |
+| Total | 249 | 191 | 191 | 152 | 160 | 289 |
+
+Each model column counts correct answers. The last column also accepts incorrect replies in the requested format. On the three changed tasks the edit gained 18 individual replies and lost 69 versus the unchanged cut. It got three premise reversals right and eleven wrong. It did not solve any of the 72 cases that required both instruction directions under one code. All controls, including the uncut model, also scored zero on this stricter measure. The panel cannot separate them at that level.
+
+The edited model ran out of tokens on 89 of 96 route questions. The unchanged cut gave 96 valid replies. We need to separate the first token from the decision to stop. The 120B result and equal-budget student comparisons for these fresh tasks remain pending. The teacher's perfect result below is on the previous shifted panel.
+
+### Can the compact model still tell which premise changed?
+
+**The compact file still contains information we could recover with a new reader. Using that information to produce a reliable answer proved much harder.** The 120B teacher answered all 384 shifted comparison questions correctly. The 2.28B file answered only 191 and solved both sides of one premise change out of 192. The teacher could deliberate within 768 tokens. The student had 24 for a direct reply.
+
+We [trained two small linear readers](ACTIVATIONS.md#is-a-decision-still-readable-after-the-228b-cut) on the final prompt token after layer 22. One reads which side of a comparison is true. The other reads how the question and code turn that into the requested answer. Multiplying the two readings supplies a forced choice. Each model had exactly the same training questions. All 288 training answers from the 120B teacher agreed with the deterministic key, so these data cannot establish an advantage from teacher supervision.
+
+| Reader trained on | States from | First right /192 | Shifted right /192 | Shifted wrong /192 | Shifted both directions /96 |
+|---|---|---:|---:|---:|---:|
+| Uncut | Uncut | 91 | 94 | 14 | 37 |
+| Uncut | Compact | 15 | 6 | 12 | 0 |
+| Compact | Uncut | 14 | 24 | 14 | 3 |
+| Compact | Compact | 86 | 97 | 6 | 38 |
+
+Applying the original reader directly would have hidden most of this signal. A single direct answer reader trained on the compact model got only 42 shifted reversals. Even the stronger result of 97 leaves 95 unsolved. These are predictions from an external calculation with a known answer format. They do not show that the student independently retained the teacher's reasoning.
+
+The result was weaker on evidence. We changed just a name or month while keeping the length constant. The uncut reader, fitted and tested on the uncut file, got every action right for 23 of 24 sets. The compact file with its own reader got eight. Neither reader got a complete set when transferred across files.
+
+### Did the new reader work in the weights?
+
+**Refitting two channels inside the compact file raised correct premise reversals from 11 to 47 on one panel and from 1 to 35 on another.** The [layer 23 edit](ACTIVATIONS.md#can-the-cut-model-use-its-own-two-decision-signals) uses the model's gated feed-forward operation to multiply two readings. Each file still has 2,278,835,968 parameters and occupies 1,097,882,240 bytes with its adapter. The deployed files answered independently without an external reader.
+
+| File | First right /192 | First wrong | Shifted right /192 | Shifted wrong | Shifted replies /384 | Teacher readings /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| Uncut 2.98B | 42 | 21 | 65 | 0 | 257 | 41 |
+| Compact, unchanged | 11 | 8 | 1 | 2 | 191 | 6 |
+| Compact, channels muted | 11 | 7 | 1 | 2 | 191 | 6 |
+| Protected unit edit | 47 | 8 | 35 | 4 | 213 | 4 |
+| Reversed edit | 7 | 52 | 0 | 23 | 164 | 2 |
+| Three times the edit | 15 | 5 | 2 | 0 | 49 | 0 |
+| No protection | 26 | 6 | 20 | 4 | 175 | 0 |
+
+The reversed edit moved answers in the opposite direction. On shifted comparisons even the strongest compact result solved only one of 96 cases when we required both instructions under the same code. Across the two panels the unit edit gained 111 individual replies and lost 56 compared with the unchanged cut. All 61 invalid replies reached the 24-token limit. Tripling the edit left 542 unfinished replies.
+
+**It failed the tool-use requirement.** All five compact variants solved zero of the teacher's 188 searches. The unit edit kept only two of the six readings the unedited cut shared with the teacher, lost four and gained two. The uncut student kept 88 searches and 41 readings. The [complete tables](reports/cognition.md) include controls, runtime measurements, individual gains and losses, and scores under both instructions.
+
+### Can we find a useful layer from training groups alone?
+
+We [selected sites](ACTIVATIONS.md#where-can-the-recipient-use-its-own-signals) by withholding complete training problems or exhibit names in turn, then compared on the reserved panels. The rule chose the input to the layer 17 feed-forward branch for comparisons in both models. For evidence it chose layer 15 in the uncut file and 17 in the compact file. We had already explored some held results before specifying this selection rule.
+
+| Model and layer | Shifted right /192 | Shifted wrong | Both instructions /96 | Evidence sets /24 | Both evidence instructions /12 |
+|---|---:|---:|---:|---:|---:|
+| Uncut, 15 | 95 | 16 | 33 | 24 | 12 |
+| Uncut, 17 | 77 | 4 | 22 | 24 | 12 |
+| Uncut, 23 | 100 | 11 | 39 | 23 | 11 |
+| Compact, 17 | 104 | 14 | 43 | 14 | 4 |
+| Compact, 23 | 100 | 2 | 37 | 7 | 0 |
+| Compact, 25 | 75 | 11 | 24 | 5 | 0 |
+
+The choice reproduced across widths but missed a better comparison site in the uncut model. The compact model's evidence was more readable at layer 17 than near the end. Removing later layers could still damage language, stopping and tool calls. Testing the actual downstream effect is essential.
 
 ### Could the smaller model learn the final correction?
 

@@ -676,6 +676,8 @@ def overview():
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small>{lead_html}
+<a href="inquiry.html#can-the-compact-model-still-tell-which-premise-changed">Reading decisions after compression →</a> &nbsp;
+<a href="inquiry.html#did-the-new-reader-work-in-the-weights">Changing two channels →</a> &nbsp;
 <a href="inquiry.html#could-the-smaller-model-learn-the-final-correction">Independent weight repair →</a> &nbsp;
 <a href="inquiry.html#did-choosing-different-weights-restore-correct-decisions">Selecting weights by activation →</a> &nbsp;
 <a href="inquiry.html#where-did-the-premise-signal-change">Equal-size layer tests →</a> &nbsp;

@@ -724,8 +724,15 @@ def sequence_jobs():
                             import dense_scale_fit
                             import dense_scale_location_trial
                             import dense_scale_pack
+                            import dense_scale_reader
+                            import dense_scale_reader_sites
+                            import dense_scale_reader_trace
+                            import dense_scale_recipient
+                            import dense_scale_recipient_trial
+                            import dense_scale_stop
                             import dense_scale_tail
                             import dense_scale_train
+                            import dense_scale_transfer
                             import dense_scale_trial
                             import dense_search_check
                             import dense_search_trial
@@ -1662,7 +1669,18 @@ def sequence_jobs():
                                     for suite in dense_scale_band_trial.MODES:
                                         yield from dense_scale_band_trial.jobs(suite)
                                     yield from dense_switch_repeat.jobs("teacher")
+                                    yield dense_scale_reader.job()
+                                    yield from dense_scale_reader_trace.jobs()
+                                    yield dense_scale_reader_sites.job()
+                                    yield dense_scale_recipient.job()
+                                    for suite in dense_scale_recipient_trial.MODES:
+                                        yield from dense_scale_recipient_trial.jobs(suite)
+                                    yield from dense_scale_transfer.jobs("seal")
+                                    yield from dense_scale_transfer.jobs(dense_scale_transfer.DIRECT)
+                                    yield from dense_scale_stop.jobs()
                                     yield from dense_switch_reason_controls.jobs()
+                                    yield from dense_scale_transfer.jobs(dense_scale_transfer.TEACHER)
+                                    yield from dense_scale_transfer.jobs(dense_scale_transfer.LONG)
                                     yield from dense_switch_repeat.jobs(dense_switch_replay.LONG)
                                     yield from dense_compare_lead.jobs()
                                     yield from dense_switch_trial.jobs(dense_switch_trial.LONG)
