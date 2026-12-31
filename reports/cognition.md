@@ -51665,11 +51665,29 @@ Select using the lowest of the three rank advantages. Show the actual number of 
 | 5–9, 10–14, 15–19, 20–24, 25 | 32 | 0 | 0 | 0 | 4.77625 | 0.30975 | 0.84465 |
 | 0–4, 5–9, 10–14, 15–19, 20–24, 25 | 32 | 0 | 0 | 0 | 4.66001 | 0.57079 | 1.80119 |
 
+Compare the winning token with Wide on 48 reasoning and 48 tool histories. The three reasoning stages each have 16 histories. Report mean divergence separately for each stage and for tools.
+
+| Mean | Rule | Reasoning same | Tool same | Entry KL | Middle KL | End KL | Tool KL |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 23 | uniform | 25 | 10 | 1.07876 | 0.25484 | 0.40562 | 2.16877 |
+| 23 | joint | 39 | 9 | 0.57461 | 0.10185 | 0.56192 | 4.77513 |
+| 23 | reverse | 14 | 6 | 3.96773 | 1.23292 | 2.51969 | 2.07778 |
+| 23 | isolated | 24 | 18 | 1.72229 | 0.15579 | 0.73489 | 2.82159 |
+| 23 | wide-last | 39 | 9 | 0.57461 | 0.10185 | 0.56192 | 4.77513 |
+| 23 | random | 37 | 10 | 0.40220 | 0.20998 | 0.75762 | 3.59840 |
+| 16 | uniform | 16 | 6 | 3.15154 | 0.97715 | 2.57906 | 3.93543 |
+| 16 | joint | 14 | 7 | 3.01602 | 0.40219 | 2.15026 | 5.18169 |
+| 16 | reverse | 11 | 0 | 6.99915 | 1.47173 | 4.16401 | 7.22792 |
+| 16 | isolated | 19 | 9 | 1.43412 | 0.64756 | 2.09545 | 5.69088 |
+| 16 | wide-last | 14 | 7 | 3.01602 | 0.40219 | 2.15026 | 5.18169 |
+| 16 | random | 13 | 4 | 3.42349 | 0.75800 | 2.56407 | 3.64742 |
+
 Each timing includes three repeated masks and the final restoration. All interventions here are temporary. File costs and complete generation require physical tests.
 
 | Panel | Histories | Passes | Seconds |
 |---|---:|---:|---:|
 | training | 112 | 68 | 396.60 |
+| reasoning-tools | 96 | 17 | 73.83 |
 
 **Which parts of the comparison can we read out?** On the earlier fitting exhibits, omit all variants of one exhibit at a time from the probe fit. Down is the input to the last down projection. Residual is the final state before normalization. Read the relevant side of the cutoff, direction of the question, verdict and unrelated side separately. Product combines the first two predicted signs. Each count is out of 192. Near and far differ by 0.1 and 1.0 from the cutoff. The unrelated offset is 0.2 throughout. The student itself previously trained on these exhibits.
 
@@ -51852,6 +51870,89 @@ Count the twelve evaluation stations separately. Each comparison uses all 32 rel
 | peak-23 | solved | 341 | 171 | 47 | 14 | 109 | 31 | 23 |
 | peak-23 | conflict | 83 | 15 | 9 | 3 | 56 | 10 | 4 |
 | peak-23 | stable | 151 | 60 | 23 | 5 | 63 | 25 | 17 |
+
+**Does the frozen adapter transfer to voltage reports?** [Use twelve new devices](ACTIVATIONS.md#does-the-fixed-edit-work-on-a-different-measurement) and score all 384 prompts. Each device provides eight conflicting pairs, eight equal pairs and sixteen changes to the irrelevant value. Count complete replies with both citations in every pair. Charge both orders separately.
+
+| File | Valid | Verdict | Voltage | Both citations | Correct | Conflict /96 | Equal /96 | Stable /192 | Question /192 | Devices /12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide-joint | 79 | 38 | 63 | 63 | 35 | 0 | 4 | 6 | 4 | 0 |
+| guided-23-joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| peak-23-joint | 108 | 56 | 82 | 82 | 41 | 0 | 11 | 13 | 0 | 0 |
+| guided-23-direct | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| peak-23-direct | 13 | 7 | 11 | 11 | 6 | 0 | 2 | 0 | 0 | 0 |
+| guided-23-distill | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| peak-23-distill | 62 | 38 | 49 | 49 | 31 | 0 | 8 | 11 | 0 | 0 |
+
+| File | Order or budget | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---:|---:|---:|---:|---:|
+| wide-joint | first | 3246041088 | 1524092160 | 3585.99 | 1568 | 14.14 |
+| wide-joint | reverse | 3246041088 | 1524092160 | 3585.99 | 1568 | 14.16 |
+| guided-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 820 | 10.66 |
+| guided-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 820 | 10.68 |
+| peak-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 1632 | 11.25 |
+| peak-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 1632 | 11.25 |
+| guided-23-direct | first | 2632359936 | 1259986304 | 3334.12 | 820 | 10.70 |
+| guided-23-direct | reverse | 2632359936 | 1259986304 | 3334.12 | 820 | 10.49 |
+| peak-23-direct | first | 2632359936 | 1259986304 | 3334.12 | 904 | 10.42 |
+| peak-23-direct | reverse | 2632359936 | 1259986304 | 3334.12 | 904 | 10.35 |
+| guided-23-distill | first | 2632359936 | 1259986304 | 3334.12 | 824 | 10.62 |
+| guided-23-distill | reverse | 2632359936 | 1259986304 | 3334.12 | 824 | 10.57 |
+| peak-23-distill | first | 2632359936 | 1259986304 | 3334.12 | 1282 | 11.01 |
+| peak-23-distill | reverse | 2632359936 | 1259986304 | 3334.12 | 1282 | 10.88 |
+
+| File | Reference | Correct | Missed | Conflict | Missed | Stable | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| guided-23-joint | wide-joint | 35 | 35 | 0 | 0 | 6 | 6 |
+| peak-23-joint | wide-joint | 35 | 22 | 0 | 0 | 6 | 2 |
+| guided-23-direct | wide-joint | 35 | 35 | 0 | 0 | 6 | 6 |
+| peak-23-direct | wide-joint | 35 | 33 | 0 | 0 | 6 | 6 |
+| guided-23-distill | wide-joint | 35 | 35 | 0 | 0 | 6 | 6 |
+| peak-23-distill | wide-joint | 35 | 23 | 0 | 0 | 6 | 2 |
+
+**Can the output instruction change the result?** [Change only the submission instruction](ACTIVATIONS.md#can-the-output-instruction-explain-the-missing-citations-on-voltage-reports) and rerun the same devices, dates and values. Retain the original format requirements. This is a diagnostic following a failed transfer.
+
+| File | Valid | Verdict | Voltage | Both citations | Correct | Conflict /96 | Equal /96 | Stable /192 | Question /192 | Devices /12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide-joint | 384 | 232 | 378 | 378 | 229 | 14 | 38 | 78 | 40 | 0 |
+| guided-23-joint | 384 | 192 | 372 | 372 | 185 | 0 | 48 | 89 | 0 | 0 |
+| peak-23-joint | 384 | 194 | 339 | 339 | 156 | 0 | 48 | 58 | 2 | 0 |
+
+| File | Order or budget | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---:|---:|---:|---:|---:|
+| wide-joint | first | 3246041088 | 1524092160 | 3585.99 | 3840 | 14.97 |
+| wide-joint | reverse | 3246041088 | 1524092160 | 3585.99 | 3840 | 14.86 |
+| guided-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 3840 | 13.10 |
+| guided-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 3840 | 12.94 |
+| peak-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 3840 | 12.79 |
+| peak-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 3840 | 12.69 |
+
+| File | Reference | Correct | Missed | Conflict | Missed | Stable | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| guided-23-joint | wide-joint | 229 | 158 | 14 | 14 | 78 | 66 |
+| peak-23-joint | wide-joint | 229 | 165 | 14 | 14 | 78 | 74 |
+
+**What broke on the voltage task?** The first seven counts partition the 384 replies. Bare means only YES or NO. Other covers remaining invalid actions. For a valid reply, count the first error in the order voltage, card, verdict. The final two columns consider only the first word, even for a failed action. Those partial results receive no credit in the main measurements.
+
+| Instruction | File | Bare | Timeout | Other | Wrong voltage | Wrong card | Wrong verdict | Correct | First right | First conflict pairs /96 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | wide-joint | 291 | 0 | 14 | 16 | 0 | 28 | 35 | 210 | 18 |
+| original | guided-23-joint | 376 | 0 | 8 | 0 | 0 | 0 | 0 | 191 | 0 |
+| original | peak-23-joint | 276 | 0 | 0 | 26 | 0 | 41 | 41 | 192 | 4 |
+| original | guided-23-direct | 376 | 0 | 8 | 0 | 0 | 0 | 0 | 198 | 3 |
+| original | peak-23-direct | 365 | 0 | 6 | 2 | 0 | 5 | 6 | 194 | 3 |
+| original | guided-23-distill | 376 | 0 | 8 | 0 | 0 | 0 | 0 | 215 | 7 |
+| original | peak-23-distill | 320 | 0 | 2 | 13 | 0 | 18 | 31 | 215 | 10 |
+| cue | wide-joint | 0 | 0 | 0 | 6 | 0 | 149 | 229 | 232 | 14 |
+| cue | guided-23-joint | 0 | 0 | 0 | 12 | 0 | 187 | 185 | 192 | 0 |
+| cue | peak-23-joint | 0 | 0 | 0 | 45 | 0 | 183 | 156 | 194 | 1 |
+
+Changes compare the revised submission instruction with the original on each file. Compare exact first words even for invalid replies.
+
+| File | First word changed | Valid gained | Valid lost | Correct gained | Correct lost | Conflict gained | Conflict lost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| wide-joint | 256 | 305 | 0 | 207 | 13 | 14 | 0 |
+| guided-23-joint | 8 | 384 | 0 | 185 | 0 | 0 | 0 |
+| peak-23-joint | 12 | 276 | 0 | 115 | 0 | 0 | 0 |
 
 **Completed decisions after installing the station edit.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
 

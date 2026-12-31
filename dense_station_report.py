@@ -4,7 +4,7 @@ from functools import cache
 from types import SimpleNamespace
 
 import dense_action_report as actions
-import dense_battery_trial as battery
+import dense_battery_report as battery
 import dense_request_report as requests
 import dense_response_report as response
 import dense_selector_report as selectors
@@ -136,23 +136,6 @@ def actual():
     ]
 
 
-def battery_results():
-    if not any(battery.stage().marker(name).is_file() for name in battery.stage().ARMS):
-        return []
-    scorer = fit.cap.parent.isolated(selectors)
-    scorer.trial = battery
-    lines = scorer.generated()
-    if not lines[0].startswith(
-        "**Complete independent submissions for the water depth test."
-    ):
-        raise ValueError("Different generation summary")
-    lines[0] = (
-        "**Does the frozen adapter transfer to voltage reports?** [Use twelve new devices](ACTIVATIONS.md#does-the-fixed-edit-work-on-a-different-measurement) and score all 384 prompts. Each device provides eight conflicting pairs, eight equal pairs and sixteen changes to the irrelevant value. Count complete replies with both citations in every pair. Charge both orders separately."
-    )
-    lines[2] = lines[2].replace("Depth", "Voltage").replace("Stations", "Devices")
-    return lines
-
-
 def report():
     fits, estimates, controls = [], [], []
     for k in fit.FILES:
@@ -216,7 +199,7 @@ def report():
             ]
         )
     output.extend(actual())
-    output.extend(battery_results())
+    output.extend(battery.report())
     output.extend(controls)
     if any(w.marker.is_file() for w in run.paired_jobs(False)):
         output.extend(response.pair_table(combined(False)))

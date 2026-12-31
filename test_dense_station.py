@@ -33,7 +33,7 @@ class InstalledWeights(unittest.TestCase):
         )
 
     def test_battery_transfer_no_original_stations(self):
-        task = report.battery
+        task = report.battery.battery
         xs = list(task.cases())
         self.assertEqual(len({r["user"] for r in xs}), 384)
         self.assertTrue(
@@ -55,6 +55,19 @@ class InstalledWeights(unittest.TestCase):
     def test_matched_donor_partition(self):
         comparison = report.overlap({1, 2, 3, 4, 5}, {1, 2, 4, 6}, {1, 3, 6, 7})
         self.assertEqual(comparison, [5, 1, 2, 1, 1, 1, 2])
+
+    def test_cue_changes_only_instruction_and_bare_is_invalid(self):
+        cue = report.battery.cue
+        before, after = list(cue.base.cases()), list(cue.cases())
+        for a, b in zip(before, after, strict=True):
+            self.assertEqual(a, {**b, "system": a["system"]})
+            self.assertNotEqual(a["system"], b["system"])
+        data = [[q["gold"], 2, True] for q in after]
+        z = cue.assess(data, 24)
+        self.assertEqual(
+            report.battery.failures(data, z), [384, 0, 0, 0, 0, 0, 0, 384, 96]
+        )
+        self.assertEqual(len(list(cue.jobs())), 11)
 
     def test_paired_stations(self):
         self.assertEqual(

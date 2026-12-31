@@ -6323,3 +6323,9 @@ Predict more complete conflicting pairs from the direct fit than from Joint, wro
 Freeze both adapters and all controls from the station experiment before preparing any battery examples. Use twelve new devices, a different year, different card numbers and a different question. All 384 histories are evaluation only. Give both voltage reports and the device card to every model. Change the card month, which report comes first, both numbers and the direction of the question independently. Check one-digit changes after tokenization.
 
 Predict the directly taught file will retain more of Wide's successful conflicting pairs than the original compact file on both layouts without losing citations. Score the same comparison independently for the transfer from Wide. Check against switching the month in training, removing the average bias and reloading the original adapter. Count each full reply, with both citations, and record losses on Wide and the teacher. This is near transfer to a new task with a similar structure. It cannot establish broad reasoning.
+
+### Can the output instruction explain the missing citations on voltage reports?
+
+Wide stopped after a single verdict 291 times on the voltage task. Keep both reports, card, question, system description, model, budget and scoring fixed. Replace only the final output instruction with the structure of the instruction on the water task, adapted to voltage and device cards. Check every user prompt and label for equality. This is a follow-up on observed failures. Keep the first set of results.
+
+Predict more complete replies on Wide, Guided and Peak, counting changes in first-word choices and the original all-or-nothing scores separately. Compare frozen adapters on the same prompts. More valid submissions would identify a sensitivity to the instructions. They do not demonstrate numerical reasoning.

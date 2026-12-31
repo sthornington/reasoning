@@ -454,6 +454,7 @@ def sequence_jobs():
                             import dense_axis_trial
                             import dense_basis_trial
                             import dense_batch_path
+                            import dense_battery_cue
                             import dense_battery_trial
                             import dense_bias
                             import dense_blind
@@ -1301,14 +1302,18 @@ def sequence_jobs():
                                     yield regional[3]
                                     battery_runs = list(dense_battery_trial.jobs())
                                     yield from battery_runs[:8]
+                                    output_cues = list(dense_battery_cue.jobs())
+                                    yield from output_cues[:4]
                                     yield from inheritance[11:14]
                                     yield from regional[1:3]
+                                    yield from output_cues[4:8]
                                     yield from answer_response[4:6]
                                     yield from paired_response[4:6]
                                     yield from station_runs[10:14]
                                     yield from inheritance[14:26]
                                     yield from station_runs[14:22]
                                     yield from battery_runs[8:14]
+                                    yield from output_cues[8:10]
                                     yield from parcels[5:9]
                                     response_tools = list(response.jobs(verdict.TRANSFER))
                                     yield from response_tools[:2]
@@ -1321,6 +1326,7 @@ def sequence_jobs():
                                     yield parcels[16]
                                     yield selectors[11]
                                     yield battery_runs[14]
+                                    yield output_cues[10]
                                     yield from station_runs[24:32]
                                     yield from station_runs[34:42]
                                     yield from inheritance[28:30]

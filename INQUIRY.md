@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**The station result failed to transfer to a new measurement.** [With the weights frozen, neither training method improved complete replies on the voltage test](#did-the-gain-transfer-to-battery-reports). The correct opening word became more frequent on both score-distilled files. Too many replies stopped there.
+
 **Distilling the wider student’s scores improved both physical files on the station test.** [Guided rose from 163 to 284 correct replies and Peak from 112 to 208](#did-the-score-transfer-work-on-both-layouts). Both lost earlier comparisons. The donor is 3.25B and both recipients are 2.63B. We have evidence of task transfer, with a substantial gap to the conservation goal.
 
 **A physical weight edit turned the comparison signal into correct replies on both narrower files.** [Guided rose from 163 to 307 and Peak from 112 to 249 out of 384](#can-we-turn-the-activation-result-into-complete-answers). Both lost ground on earlier questions. This experiment used verified labels. Copying the wider model’s scores is a separate test.
@@ -12533,6 +12535,55 @@ The total number of correct submissions improved on all twelve evaluation statio
 | Peak | 15 | 9 | 3 | 56 |
 
 The verified-answer edit solved more complete questions overall on both layouts. Copying Wide’s scores kept two more of Wide's successful conflict pairs on Guided and six fewer on Peak. Neither approach consistently preserved the donor’s decisions. The scores alone recovered 46 and 22 conflict pairs in total, including three and four pairs that Wide missed. A successful comparison on the new voltage task and no regressions in independent reasoning and tool use would be much stronger evidence. We have no basis yet for extrapolating to a 1T teacher or paying for a larger run.
+
+### Did the regional ranking protect other skills?
+
+**Protecting the early layers helped one skill at one size.** On a separate set of 48 reasoning histories, the [assignment from all 64 combinations](#which-cut-erased-the-most-comparisons) matched Wide's top token 39 times, up from 25 at the same uniform budget. On 48 tool histories it went from ten matches to nine. Applying the assignment at the smaller budget lost the reasoning advantage.
+
+| Average groups | Allocation | Reasoning matches /48 | Tool matches /48 |
+|---|---|---:|---:|
+| 23 | Uniform | 25 | 10 |
+| 23 | Selected using all combinations | 39 | 9 |
+| 23 | Selected using single cuts | 24 | 18 |
+| 23 | Reversed | 14 | 6 |
+| 23 | Random | 37 | 10 |
+| 16 | Uniform | 16 | 6 |
+| 16 | Selected using all combinations | 14 | 7 |
+| 16 | Selected using single cuts | 19 | 9 |
+| 16 | Reversed | 11 | 0 |
+| 16 | Random | 13 | 4 |
+
+The selected allocation also increased mean tool divergence from 2.17 to 4.78 nats at 23 groups. The requirement to preserve every skill failed. This is a separate, temporary intervention in Wide. The two physical station adapters did not use this allocation.
+
+### Did the gain transfer to battery reports?
+
+**No.** We [froze each file before creating the battery questions](ACTIVATIONS.md#does-the-fixed-edit-work-on-a-different-measurement). The devices, year, card numbers, measurements and wording were new. The scoring rule was the same. Each reply needed the right decision, card and voltage. The rows below cover the same 384 questions and include all failures.
+
+| File | Right first word | Bare YES or NO | Valid reply | Correct citations | Fully correct |
+|---|---:|---:|---:|---:|---:|
+| Wide | 210 | 291 | 79 | 63 | 35 |
+| Guided before | 191 | 376 | 0 | 0 | 0 |
+| Guided with labels | 198 | 376 | 0 | 0 | 0 |
+| Guided with Wide scores | 215 | 376 | 0 | 0 | 0 |
+| Peak before | 192 | 276 | 108 | 82 | 41 |
+| Peak with labels | 194 | 365 | 13 | 11 | 6 |
+| Peak with Wide scores | 215 | 320 | 62 | 49 | 31 |
+
+On Peak the score transfer gained one answer and lost eleven. The verified-answer edit lost 35 and gained none. Every file scored zero on the 96 conflicting pairs. There were no successful pairs from Wide to conserve, so this panel cannot distinguish edits by that criterion. It still exposes a failure in following the complete instruction.
+
+Wide ended 291 replies after the verdict and issued 14 other invalid replies. Of its 79 valid submissions, 16 cited the wrong voltage and another 28 gave the wrong verdict with correct citations. Counting just the first word, Wide would have passed 18 conflicting pairs. A [follow-up on the submission instruction](ACTIVATIONS.md#can-the-output-instruction-explain-the-missing-citations-on-voltage-reports) keeps every user question fixed.
+
+### What changed when we asked for the same answer another way?
+
+**A different submission instruction restored valid replies on all three starting files.** We kept all 384 battery questions, their full evidence, the task description, budgets, parser and weights fixed. We changed only the last paragraph of the system instruction to follow the submission wording used on the station test. The two narrower files in this table use the original Joint adapter. The station edits are separate runs.
+
+| File | Valid before | Valid after | Fully correct before | Fully correct after | Correct citations after | Conflict pairs after /96 |
+|---|---:|---:|---:|---:|---:|---:|
+| Wide | 79 | 384 | 35 | 229 | 378 | 14 |
+| Guided | 0 | 384 | 0 | 185 | 372 | 0 |
+| Peak | 108 | 384 | 41 | 156 | 339 | 0 |
+
+The instruction changed generation as well as formatting. Wide had both opening verdicts right on 18 conflicting pairs before the change and 14 after. With valid submissions on every question, 149 of its replies still gave the wrong verdict alongside the correct evidence. Guided made that error 187 times and Peak 183 times. Both compact models missed all 14 conflicting pairs that Wide solved under the revised instruction. The original and revised tests stay separate.
 
 ### Does getting a valid answer back mean the reasoning survived?
 
