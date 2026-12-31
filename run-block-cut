@@ -38,6 +38,12 @@ elif [[ "${1:-}" == "--budget-cases" || "${1:-}" == "--origin-inputs" ]]; then
 elif [[ "${1:-}" == "--station-forecast" ]]; then
     script=dense_station_forecast.py
     shift
+elif [[ "${1:-}" == "--ready-audit" ]]; then
+    script=dense_ready_audit.py
+    shift
+elif [[ "${1:-}" == "--ready-fit" ]]; then
+    script=dense_ready_fit.py
+    shift
 elif [[ "${1:-}" == "--preserve-fit" ]]; then
     script=dense_preserve_fit.py
     shift

@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**Seven feed-forward channels improved every evaluation station on both compact files.** [Guided rose from 163 to 344 correct replies and Peak from 112 to 262](#can-the-student-turn-a-comparison-on-and-off). Both reproduced the same 80 earlier replies. This used verified training signs. The task is narrow and we still need to measure what happens during searches.
+
+**The earlier score transfer made autonomous searches worse.** [Guided went from 32 to 19 correct searches and Peak from 13 to 11](#how-did-station-training-change-autonomous-search). The 120B teacher completed 188 of 192.
+
 **The frozen station edit helped on voltage questions with one submission instruction and failed with another.** [Copying Wide's scores improved both narrower files under the revised instruction](#can-the-frozen-edit-help-on-voltage-after-the-instruction-change). They still missed nine and eleven of Wide’s 14 successful conflict pairs. [The original voltage test](#did-the-gain-transfer-to-battery-reports) remains a negative result.
 
 **Distilling the wider student’s scores improved both physical files on the station test.** [Guided rose from 163 to 284 correct replies and Peak from 112 to 208](#did-the-score-transfer-work-on-both-layouts). Both lost earlier comparisons. The donor is 3.25B and both recipients are 2.63B. We have evidence of task transfer, with a substantial gap to the conservation goal.
@@ -12606,6 +12610,48 @@ Gains and losses compare complete answers with the original file of the same wid
 ### Did protecting earlier decisions work inside the file?
 
 [We constrained the edit on 480 initial states](ACTIVATIONS.md#can-we-teach-a-comparison-without-moving-earlier-decisions) from the earlier training exhibits. The exported weights changed the preferred verdict on zero of those states with either target on either layout. Reflecting the same states along randomly selected axes before fitting changed 36 to 107 verdicts. The unconstrained versions changed 32 to 178. All versions use 1,259,986,304 bytes each. This is a check on the fit. The test of preservation uses separate earlier exhibits and counts complete answers.
+
+### How did station training change autonomous search?
+
+**The score-distilled files both lost searches.** This test uses the original station score edits. It supplies the same simulated search tools to each student and the 120B teacher. The teacher with a 768-token budget completed 188 of 192 searches. Each student missed well over half of those successes.
+
+| File | Search /192 | Teacher successes missed /188 | Both lookups right /96 | Both right and decision right /96 | Reading /48 | Complete month groups /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| Guided before | 32 | 156 | 49 | 22 | 4 | 0 |
+| Guided after | 19 | 169 | 27 | 13 | 3 | 0 |
+| Peak before | 13 | 175 | 2 | 1 | 15 | 0 |
+| Peak after | 11 | 177 | 0 | 0 | 18 | 0 |
+
+On 27 two-call searches both Guided files requested the right card and measurement. The edited file gained three correct final decisions and lost none on those same histories. It failed to reach the same evidence on 22 other searches, losing twelve previously correct decisions. A smaller conditional error rate can coexist with much worse overall performance. Peak lost both two-call histories where it had reached the right evidence. Its gain in the reading control did not carry over to search.
+
+### How well did the protected directions work on different exhibits?
+
+The first test used the verified training answers. We had already used the development panels to spot interference. The held-out questions came from different stations and exhibits than the ones that supplied the protected states.
+
+| File | Previously correct /80 | Lost with original edit | Lost with protection | New with protection | Station gain originally | Station gain with protection |
+|---|---:|---:|---:|---:|---:|---:|
+| Guided | 65 | 8 | 3 | 4 | 144 | 121 |
+| Peak | 72 | 20 | 9 | 6 | 137 | 141 |
+
+Both files lost fewer answers and kept at least three quarters of their station gains. Even with protection, Peak ended at 69 of 80. Guided gained more answers than it lost, ending at 66. The comparison with an equal number of reflected directions tests whether the particular states we protected matter.
+
+### Can the student turn a comparison on and off?
+
+**Both versions improved on each of twelve evaluation stations and gave identical replies to the original files on all 80 earlier exhibit questions.** We [rewrote seven channels of the last feed-forward layer](ACTIVATIONS.md#can-a-comparison-turn-itself-off-during-a-search). A learned switch recognizes when to combine the direction of the question with the sign of the selected measurement. The model can still generate any token. The switch and comparison run inside the ordinary forward pass. Neither deployment needs an extra model or a second call.
+
+| Model | Correct verdict | Correct citations | Complete /384 | Conflict pairs /96 | Kept of Wide’s 83 pairs | Lost earlier /80 |
+|---|---:|---:|---:|---:|---:|---:|
+| Wide | 341 | 384 | 341 | 83 | 83 | — |
+| Guided original | 186 | 331 | 163 | 0 | 0 | — |
+| Guided with switch | 367 | 354 | 344 | 68 | 55 | 0 |
+| Peak original | 192 | 256 | 112 | 0 | 0 | — |
+| Peak with switch | 346 | 289 | 262 | 40 | 30 | 0 |
+
+Guided gained 186 complete answers and lost five. Peak gained 156 and lost six. Each kept every previously correct citation on the station test. The edited files missed 37 and 106 of Wide’s 341 successes respectively. Neither solved all 32 variations for a single station. The two compact files each have 2,632,359,936 parameters, occupy 1,259,986,304 bytes and report 3,334.12 MiB of runtime buffers. We changed the computation at fixed size.
+
+**The internal calculation made a testable prediction.** We reconstructed the input to the last feed-forward layer by subtracting its original output, including the adapter. Replaying the original channels had about 0.7% relative error on sampled training histories. With the new weights installed, the predicted preference between YES and NO agreed with the actual first word 383 and 382 times out of 384. That does not predict whether the model will also cite the right evidence.
+
+**This is supervised weight programming.** We supplied the signs for the twelve fitting stations. All evaluation stations use the same format. The gated direct verdict, unconditional product, sign reversal, silent channels and rollback test which part of the intervention matters. Broader use requires checking the same models during search and on different tasks. Wide is a 3.25B student and this result cannot establish equivalence to the 120B teacher.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

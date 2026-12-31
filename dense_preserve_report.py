@@ -30,11 +30,13 @@ def endpoints(before, after):
     ]
 
 
-def searches():
+def searches(runners=None):
+    if runners is None:
+        runners = (trial.original, trial.driver())
     rows = []
     for k in fit.FILES:
         base = None
-        for runner in (trial.original, trial.driver()):
+        for runner in runners:
             study = runner.stage(k)
             if not any(
                 study.marker(k, a, t.TRANSFER).is_file() for a in runner.fit.ARMS

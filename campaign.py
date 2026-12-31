@@ -613,6 +613,8 @@ def sequence_jobs():
                             import dense_quiet_capture
                             import dense_quiet_fit
                             import dense_quiet_trial
+                            import dense_ready_audit
+                            import dense_ready_trial
                             import dense_reason_order
                             import dense_rebalance
                             import dense_rebalance_teach
@@ -1311,20 +1313,33 @@ def sequence_jobs():
                                     preservation = list(dense_preserve_trial.sequence())
                                     yield from preservation[:4]
                                     yield from station_runs[34:36]
-                                    yield from preservation[4:12]
+                                    yield from preservation[4:8]
+                                    ready_runs = list(dense_ready_trial.sequence())
+                                    yield from ready_runs[:2]
+                                    yield from dense_ready_audit.jobs()
+                                    yield from ready_runs[2:6]
+                                    yield ready_runs[26]
+                                    yield from preservation[8:12]
                                     yield from answer_response[4:6]
                                     yield from paired_response[4:6]
+                                    yield from ready_runs[6:10]
                                     yield from station_runs[10:14]
                                     yield from preservation[12:24]
+                                    yield from ready_runs[10:14]
+                                    yield ready_runs[30]
+                                    yield selectors[11]
                                     yield station_runs[44]
                                     yield from preservation[24:28]
                                     yield from inheritance[14:26]
                                     yield from station_runs[14:22]
+                                    yield from ready_runs[14:26]
                                     yield from battery_runs[8:14]
                                     yield from output_cues[8:10]
                                     yield from parcels[5:9]
                                     response_tools = list(response.jobs(verdict.TRANSFER))
                                     yield from response_tools[:2]
+                                    yield from ready_runs[38:42]
+                                    yield from ready_runs[50:54]
                                     yield from station_runs[22:24]
                                     yield from station_runs[32:34]
                                     yield from inheritance[26:28]
@@ -1332,12 +1347,15 @@ def sequence_jobs():
                                     yield cl_play[0]
                                     yield extra_contexts[13]
                                     yield parcels[16]
-                                    yield selectors[11]
                                     yield battery_runs[14]
                                     yield output_cues[10]
+                                    yield from ready_runs[27:30]
+                                    yield from ready_runs[31:38]
                                     yield from preservation[28:38]
                                     yield from station_runs[24:32]
                                     yield from station_runs[36:42]
+                                    yield from ready_runs[42:50]
+                                    yield from ready_runs[54:74]
                                     yield from inheritance[28:30]
                                     yield from answer_response[6:]
                                     yield from paired_response[6:]
@@ -1414,6 +1432,7 @@ def sequence_jobs():
                                     yield from guarded.jobs(guarded.PLAY)
                                     yield from response.jobs(response.PLAY)
                                     yield from inheritance[34:]
+                                    yield from ready_runs[74:]
                                     yield from preservation[38:]
                                     yield from station_runs[42:44]
                                     yield from station_runs[45:]

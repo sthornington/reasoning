@@ -8,6 +8,7 @@ import dense_finish_context_report as endpoint
 import dense_inherit_report as inherit
 import dense_pair_report as pair_scan
 import dense_preserve_report as preserve
+import dense_ready_report as ready
 import dense_rebalance_margin as margins
 import dense_rebalance_scale as scale
 import dense_rebalance_transfer as compare
@@ -162,4 +163,5 @@ def report():
         *selector.report(),
         *station.report(),
         *preserve.report(),
+        *ready.report(),
     ]
