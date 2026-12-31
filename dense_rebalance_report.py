@@ -13,9 +13,11 @@ import dense_curve_transfer as curve_transfer
 import dense_cutoff_clamp_report as fixed_branch
 import dense_cutoff_direction as direction
 import dense_cutoff_report as cutoff
+import dense_date_policy as policy_date
 import dense_digit_head_report as source_digits
 import dense_digit_report as digits
 import dense_evidence_capture as evidence_states
+import dense_evidence_interaction as effect_date
 import dense_finish_context_report as endpoint
 import dense_game_signed as signed_game
 import dense_inherit_report as inherit
@@ -41,12 +43,15 @@ import dense_search_check as policy_check
 import dense_search_report as search_policy
 import dense_selector_report as selector
 import dense_station_report as station
+import dense_stream_blend_report as blend
 import dense_stream_entry as initial_attention
 import dense_stream_fold_trial as stream_folds
 import dense_stream_path_report as path_audit
 import dense_stream_projection as projection_audit
+import dense_stream_readout as final_read
 import dense_stream_reconstruct as reconstruction
 import dense_stream_stages as search_stages
+import dense_stream_table as final_table
 import dense_stream_transfer as frozen_transfer
 import dense_stream_trial as stream_trial
 import dense_sufficiency_fit as sufficiency
@@ -257,4 +262,9 @@ def report():
         *frozen_transfer.report(),
         *path_audit.report(),
         *initial_attention.report(),
+        *final_table.report(),
+        *final_read.report(),
+        *effect_date.report(),
+        *policy_date.report(),
+        *blend.report(),
     ]

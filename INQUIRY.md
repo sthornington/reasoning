@@ -1,10 +1,14 @@
 # Can the student conserve reasoning and tool use?
 
+**The 3.25B student kept 49 of the 120B teacher’s 81 unaided successes and 12 of its 24 game wins.** [Logic alone accounted for 15 of the 32 lost pairs](#where-does-the-wider-student-lose-the-teachers-reasoning). The student also solved three rule-induction pairs the teacher missed. The two models had the same token ceiling but different stopping rules. On an older student we [tested whether the scores track a changed clue](#which-candidates-gain-or-lose-a-true-statement).
+
+**[Changing one digit](#can-one-date-digit-change-whether-the-model-searches) revealed a repeatable effect in three models.** We [transferred that effect into two smaller files](#did-the-intervention-transfer-to-the-smaller-students) at no increase in weight size. When the observation covered the wrong month, correct web requests fell from 13 to one out of 24 in Guided and from ten to zero in Peak.
+
 **Repairs improved both smaller models, but the best still missed 87 of the teacher’s 188 successful searches.** In the [independent comparison](#which-repairs-helped-independent-searches), the strongest 2.98B file improved from 75 to 103 searches out of 192. Its intact 3.25B parent solved 136. The repair saved 111 MB against the parent and lost 40 of its successes. We have no evidence of full conservation.
 
-**The best local fit did not predict the best search results.** Paired training [won all eight comparisons of changes at isolated projections](#what-survived-in-the-stored-projections). Ordinary training completed more searches on both cuts. With the weights frozen, [two of four related checkpoints](#did-one-correction-work-across-four-more-checkpoints) repeated the direction of all eight local results. None preserved half the effect on every measure.
+**The best local fit did not predict the best search results.** We are [testing a shared projection across all layers](#can-we-combine-two-residual-groups-before-shrinking-the-model). Paired training [won all eight comparisons of changes at isolated projections](#what-survived-in-the-stored-projections). Ordinary training completed more searches on both cuts. With the weights frozen, [two of four related checkpoints](#did-one-correction-work-across-four-more-checkpoints) repeated the direction of all eight local results. None preserved half the effect on every measure.
 
-**A fresh teacher comparison is underway.** The [120B model solved 81 of 96 unaided pairs and all 24 games](#how-strong-was-the-teacher-on-the-two-new-draws). We are comparing seven fixed files on the same problems. A separate [attempt to predict when evidence is sufficient from the value of a hidden bit](#can-predicting-the-hidden-value-tell-a-student-when-to-stop) failed on both students.
+We are [comparing seven fixed files on the same problems](#how-strong-was-the-teacher-on-the-two-new-draws). A separate [attempt to predict when evidence is sufficient from the value of a hidden bit](#can-predicting-the-hidden-value-tell-a-student-when-to-stop) failed on both students.
 
 **The cut predicted to be safest saved 126 MB and lost 108 of the parent's 136 successful searches.** A matched random cut lost 67. [We narrowed the residual stream across the entire model](#does-a-quiet-residual-group-cost-less-to-remove), keeping all attention heads and feed-forward channels. None of the three smaller files preserved tool use.
 
@@ -721,7 +725,7 @@ The figures below show the mean percentage of the cut's squared projection error
 
 **Where is the tradeoff?** On group 11 at the halfway point, ordinary training removed 44.99% of the error in the individual states. Pair training removed only 25.46%. The direction reversed when we scored changes between those same states. Both groups showed this tradeoff. The [full tables](reports/cognition.md) include individual states, changes, controls and counts of projections that got worse.
 
-**Does the improvement reach the next decision?** A separate [native replay](ACTIVATIONS.md#what-changes-when-every-earlier-layer-also-runs-narrow) follows the smaller model's own residuals. We will compare its retained coordinates with the same coordinates in the parent at all 52 boundaries and after the final normalization. Agreement with the parent's next token is a diagnostic. A parent can be wrong, and fixed histories can conceal a failure to choose good searches or sustain a line of reasoning.
+**Does the improvement reach the next decision?** A separate [native replay](ACTIVATIONS.md#what-changes-when-every-earlier-layer-also-runs-narrow) follows the smaller model's own residuals. We [compared its retained coordinates](#what-survived-when-every-layer-ran-narrow) with the same coordinates in the parent at all 52 boundaries and after the final normalization. Agreement with the parent's next token is a diagnostic. A parent can be wrong, and fixed histories can conceal a failure to choose good searches or sustain a line of reasoning.
 
 ### Did one correction work across four more checkpoints?
 
@@ -762,9 +766,9 @@ Gains and losses compare with the unmodified cut for that group. Counts of missi
 
 **What did we save?** The parent stores 3,245,718,528 parameters and 1,523,447,040 bytes. Each repaired student stores 2,982,891,264 parameters and 1,412,466,560 bytes including the adapter. With ordinary training on group 4 the reported runtime buffers fell from 3,370.27 to 3,279.56 MiB, while generation across both catalogs took 23.67 seconds against 20.48 for the parent. The number of actions varied. These are single measurements of total work, with no demonstrated latency gain. The [full comparisons](reports/cognition.md) report timing and paired losses for each fit. Reasoning and play on these files still need separate checks.
 
-**The first attention layer is a separate possibility.** All 127 weight edits start after the first attention calculation. By then, the smaller token embedding has already affected that calculation. A [new intervention](ACTIVATIONS.md#can-repairing-only-the-first-attention-layer-protect-the-rest-of-the-model) supplies the retained coordinates from the parent just after the first attention operation at every position. All later calculations use the smaller model. A control moves the same correction by one position within the sequence. We verified that the substitution reached the intended boundary on two short CPU inputs per cut, changed the later computations and reversed exactly. The 256-history comparison is pending.
+**The first attention layer is a separate possibility.** All 127 weight edits start after the first attention calculation. By then, the smaller token embedding has already affected that calculation. A [new intervention](ACTIVATIONS.md#can-repairing-only-the-first-attention-layer-protect-the-rest-of-the-model) supplies the retained coordinates from the parent just after the first attention operation at every position. All later calculations use the smaller model. A control moves the same correction by one position within the sequence. We verified that the substitution reached the intended boundary on two short CPU inputs per cut, changed the later computations and reversed exactly. [The 256-history comparison failed on both cuts](#what-survived-when-every-layer-ran-narrow).
 
-If the effect lasts, the missing input embedding columns, normalization gains and first query, key and value columns would take 15,371,264 bytes in their current formats. That estimate excludes file headers and the cost of runtime support. The current diagnostic requires the parent. It cannot be counted as a standalone deployment.
+Restoring the missing input embedding columns, normalization gains and first query, key and value columns would take 15,371,264 bytes in their current formats. That estimate excludes file headers and the cost of runtime support. The current diagnostic requires the parent. It cannot be counted as a standalone deployment.
 
 ### Can predicting the hidden value tell a student when to stop?
 
@@ -784,6 +788,158 @@ Neither student reached 48 switches or solved an entire board. We also checked f
 **The 120B teacher solved 81 of 96 unaided question pairs, 16 of 16 supplied-evidence pairs and 24 of 24 games.** The two unaided draws scored 42 and 39 out of 48. Both members of each pair had to be correct. The teacher got all sixteen pairs in each of balance, order, grid and logic, thirteen riddles and four rule-induction pairs. Keeping every teacher success still leaves room to improve on rule induction.
 
 We [fixed seven student deployments before the new draws](ACTIVATIONS.md#do-the-improved-citations-preserve-tool-use-and-broad-reasoning). These include the 3.25B Joint model and three variants of each 2.63B student. The teacher could stop within 768 tokens and each student must succeed in both request orders under that ceiling, with space reserved for its final answer. Students receive no teacher answer. The teacher generated 100,004 tokens in 1,113.15 seconds of generation. The [running comparison](reports/cognition.md) separates teacher successes kept and missed from extra successes by the students.
+
+### What survived when every layer ran narrow?
+
+**The local advantage of training on pairs disappeared.** Each narrow model processed the same 256 histories and carried its own intermediate states through 26 layers. The real pairs failed all three tests on both cuts. They missed the lead on average over 52 boundaries, after the final normalization and on agreement with the parent's next token. We checked each against the unmodified cut, ordinary training and artificial pairs.
+
+The middle columns show how much squared error the repair removed from the *difference* between paired histories on the retained dimensions at final normalization. Negative means the repair made the error larger. Halfway refers to a history midway through the calculation, separately from depth in the network.
+
+| Group removed | Fit | Halfway change | Tool change | Parent tokens matched /256 |
+|---|---|---:|---:|---:|
+| 11 | Unmodified | 0% | 0% | 191 |
+| 11 | Real pairs | 15.09% | 9.66% | 180 |
+| 11 | Ordinary states | 20.85% | 2.83% | 175 |
+| 11 | Artificial pairs | 12.26% | 13.30% | 184 |
+| 4 | Unmodified | 0% | 0% | 206 |
+| 4 | Real pairs | −9.30% | 9.35% | 221 |
+| 4 | Ordinary states | −5.87% | 3.67% | 220 |
+| 4 | Artificial pairs | −3.09% | 9.89% | 226 |
+
+**Can we localize a failure to a layer?** We checked this after seeing the results. On group 4, all three fits went from helping to hurting halfway changes between the outputs of blocks 12 and 13, counting from zero. Yet all three still improved at least 21 of 32 pairs at block 13. [Leaving one pair out at a time](ACTIVATIONS.md#how-sensitive-is-the-layer-comparison-to-a-single-pair) could reverse each sign. At the final read, real-pair training improved 18 of 32 pairs on each cut. On group 11 its aggregate recovery ranged from 5.24% to 15.96% across exclusions. On group 4 the range was −21.57% to 2.74%. We cannot pick a block for removal from that reversal.
+
+**Restoring the very first attention result failed on both cuts.** We supplied the exact surviving parent coordinates at every token position. Group 11 gained three next-token matches but lost eight, falling to 186. Group 4 gained one and lost five, falling to 202. Shifting the correction by one position gave 182 and 199 respectively. Self-substitution and rollback exactly reproduced both baselines. We stopped work on a separate first-layer repair. The [measurements](reports/cognition.md) cover fixed histories. [Independent searches](#which-repairs-helped-independent-searches) remain the better test of tool use.
+
+### Can we combine two residual groups before shrinking the model?
+
+**We are testing whether useful directions from two groups can share the space of one.** The [shared projection](ACTIVATIONS.md#can-one-shared-basis-keep-useful-directions-from-two-residual-groups) combines groups 4 and 11. It leaves the stored codes of the other ten groups intact. We fit one 512-to-256 projection across all layers. The model uses the same token table for input and output.
+
+We fitted four projections from 512 histories, with two additional controls that each keep one original group through the same writer. Repeating all six fits produced byte-identical matrices. The drift-weighted fit emphasizes cases in which previous cuts corrupted the other 2,560 coordinates. We compare it with ordinary states, paired changes and a shuffle of those weights.
+
+On the 256 check histories, we first measured how far the earlier direct cuts moved those 2,560 coordinates when the prompt changed. We divided the squared error in the change by the squared change in the parent. Removing group 11 gave 1.306 and removing group 4 gave 1.203. Both errors exceed the signal we wanted to keep. Halfway through reasoning the ratios were 0.504 and 0.571. This gives us a reference for the new files. Each candidate also faces independent searches and a reading control.
+
+### How much did the final token table matter?
+
+**Removing columns just before choosing the next token barely changed tool openings when the rest of the computation was intact.** The intact 3.25B search model's stored final vectors reproduced all 768 native token choices in a [separate calculation over 131,072 tokens](ACTIVATIONS.md#how-much-of-the-damage-happens-at-the-final-vocabulary-projection). With group 11 omitted at this last step, two of 64 check actions changed, both to correct actions. Removing group 4 changed none of the 64. The physical cuts changed the model earlier as well.
+
+We then ran the physically narrower files on the same histories and added back only the exact contribution the intact model would have made through those 256 missing coordinates. As a control we shifted that contribution by one example within each history type. The readout is computed from decoded weights in double precision, so its winners may differ from the native model. They differed on one of 256 histories for group 4 and zero for group 11.
+
+| Group | Readout | Parent matches /256 | Matches recovered | Matches lost | Correct actions /64 | Lost teacher actions recovered | Previously correct actions lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 11 | Cut | 191 | — | — | 35 | — | — |
+| 11 | Restored | 209 | 27 | 9 | 50 | 14 of 20 | 0 |
+| 11 | Shifted | 200 | 17 | 8 | 46 | 13 of 20 | 2 |
+| 4 | Cut | 207 | — | — | 44 | — | — |
+| 4 | Restored | 217 | 12 | 2 | 50 | 6 of 11 | 0 |
+| 4 | Shifted | 202 | 5 | 10 | 43 | 1 of 11 | 2 |
+
+The expected actions are taken from verified 120B search demonstrations and selected according to the evidence in each constructed history. The action deficits count cases where the parent chose correctly and the cut failed. The intact parent got 55 actions right. The experiment passed the action recovery check on both cuts. The narrow lead over the shifted control on group 11 weakens the evidence for a history-specific effect. Neither repair recovered half of the originally mismatched next tokens. The exact contribution requires the parent and gives no independent compression gain.
+
+**Where a card comes from mattered.** In the eight check histories where the correct card was present but the observation covered a different month, the intact parent never opened with the required web request. When the prompt showed the corresponding card returned by a lookup, the parent requested the measurement on all eight. Both unmodified cuts and all six repaired files also scored zero when the card was supplied. Every repair scored eight when the card had been retrieved. The histories differ in length and layout. We [tested the date separately](#can-one-date-digit-change-whether-the-model-searches).
+
+### Can one date digit change whether the model searches?
+
+**We can identify channels that move this decision in opposite directions in three related models.** A different evidence test let us change a name and a month separately, each with a one-token replacement. On an unrelated card the model should ask for the right card on either date. With the right card it should search for the correct month's observation if missing, or give the right verdict if present. The four cases test whether the model uses a date in the right context.
+
+We measured how much matching the month raised the average score for a verdict relative to a web request. We subtracted the same change on an unrelated card. A large positive value means the model responds more to the month when the card matters. It can still make the wrong decision.
+
+On twelve exhibits we [ranked the last feed-forward channels](ACTIVATIONS.md#is-a-change-of-month-treated-differently-when-the-card-is-relevant) by their contribution. We then held 32 channels at their average activation across the two dates on twelve other exhibits. Each exhibit has two question directions. The control uses 32 other channels matched to the positive group by contribution size.
+
+| Student | Original | Positive held fixed | Negative held fixed | Matched control | All four actions right before → after holding negative channels fixed /24 |
+|---|---:|---:|---:|---:|---:|
+| 3.25B Wide | 8.549 | 5.433 | 14.331 | 8.694 | 2 → 5 |
+| 2.63B Guided | 0.245 | −0.769 | 1.163 | 0.269 | 0 → 0 |
+| 2.63B Peak | 0.296 | 0.027 | 0.941 | 0.313 | 0 → 0 |
+
+Holding the positive channels fixed reduced the effect on all twelve check exhibits in every model. Holding the negative channels fixed increased it on all twelve. The matched control also increased it on twelve in Wide and eleven in Peak, though by much less on average. This is a repeatable effect on a score within a familiar task and related models. The channel identities were selected separately for each.
+
+The last column restricts the choice to four tokens in an offline reconstruction. Across 192 cases the reconstructed choice differed from the native winner on one case for Peak and none for the others. With the full vocabulary and unchanged weights, neither smaller student requested the right card on both dates for any of the 24 check questions. Wide did so on all 24. Simply zeroing the negative channels left Wide at two complete quartets and both smaller files at zero.
+
+### Did the intervention transfer to the smaller students?
+
+**The date signal transferred. Neither student solved a single complete four-case check when the wrong record was present.** We used [two empty directions in the existing adapters](ACTIVATIONS.md#can-an-intervention-in-wide-teach-two-smaller-files-how-to-choose-a-tool). We taught the relative scores for asking for a card or a web observation, excluding the choice between verdicts. Wide supplied the scores on the first twelve exhibits. The 120B model remains the reference for conservation.
+
+For the intervention, Wide's negative channels were held fixed across the dates. The other targets used unmodified Wide, a matched set of channels, or the intervention with dates exchanged. Each independently reloaded 2.63B file saw only its own prompt. All retained 2,632,359,936 parameters and 1,259,986,304 bytes. We checked the full vocabulary on the other twelve exhibits, 24 questions in each of two formats. Right counts correct first actions across eight histories per question. Lost counts actions the original student got right. Web counts the critical request when the card was right but the observation was from another month.
+
+| Student | Training target | Date effect | Right /192 | Lost | Web /24 | Right if omitted /192 | Lost if omitted |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Guided | Original | 0.240 | 74 | 0 | 13 | 100 | 0 |
+| Guided | Wide | 6.280 | 65 | 29 | 0 | 126 | 9 |
+| Guided | Intervention | 9.844 | 58 | 29 | 1 | 105 | 20 |
+| Guided | Matched | 6.354 | 64 | 29 | 0 | 126 | 9 |
+| Guided | Dates exchanged | −8.637 | 70 | 33 | 0 | 135 | 5 |
+| Peak | Original | 0.289 | 66 | 0 | 10 | 53 | 0 |
+| Peak | Wide | 5.609 | 84 | 10 | 0 | 128 | 2 |
+| Peak | Intervention | 9.043 | 84 | 11 | 0 | 127 | 3 |
+| Peak | Matched | 5.693 | 84 | 10 | 0 | 128 | 2 |
+| Peak | Dates exchanged | −8.379 | 74 | 19 | 0 | 111 | 2 |
+
+**The edit moved a relative score without preserving when to search.** Exchanging the dates reversed the effect in both files. The targeted intervention gave Peak 18 more correct actions overall with substituted records, yet it lost eleven earlier successes, including all ten correct critical web requests. Ordinary transfer also gained 18. With records omitted, ordinary transfer gave Peak 77 new correct decisions and lost two. The substitution and omission formats also differ in wording and length.
+
+Both rollbacks reproduced the original responses. Neither deployment passed the [transfer comparison](reports/cognition.md). A decision rule that changes in the right direction can still leave the right action below a competing token. These fixed histories do not measure completion of a search.
+
+### Where does the wider student lose the teacher's reasoning?
+
+**The 3.25B Joint student retained 49 of 81 teacher successes on two fresh unaided draws.** It solved three rule-induction pairs that the teacher missed. The same weights generated identical trajectories in both request orders. A pair requires two correct answers. Games are scored separately. This Joint model has a different adapter from the 3.25B parent used for residual slicing.
+
+| Capability | Trials | 120B teacher | 3.25B Joint | Kept of teacher | Missed of teacher | Additional |
+|---|---:|---:|---:|---:|---:|---:|
+| Balance | 16 | 16 | 16 | 16 | 0 | 0 |
+| Ordering | 16 | 16 | 11 | 11 | 5 | 0 |
+| Grid | 16 | 16 | 14 | 14 | 2 | 0 |
+| Logic | 16 | 16 | 1 | 1 | 15 | 0 |
+| Riddles | 16 | 13 | 5 | 5 | 8 | 0 |
+| Rule induction | 16 | 4 | 5 | 2 | 2 | 3 |
+| All unaided | 96 | 81 | 52 | 49 | 32 | 3 |
+| Supplied evidence | 16 | 16 | 15 | 15 | 1 | 0 |
+| Interactive games | 24 | 24 | 12 | 12 | 12 | 0 |
+
+The unaided scores were 25 and 27 out of 48 across the two draws. The student kept 24 and 25 of the teacher's successes respectively. In 31 of the 32 missed pairs the student gave at least one answer outside the two reference answers. On the remaining pair it repeated one answer. None of these losses was an empty or unfinished answer.
+
+**Logic accounts for nearly half of the gap.** All 32 logic answers were valid names. Only seven were correct. The puzzles required exactly one true statement. Among the 25 wrong choices, sixteen names made the most statements true, including ties. Uniform sampling over the three wrong options for each question would give eleven such choices in expectation. This observation alone cannot establish a strategy. On all sixteen pairs the controller closed the work field at least once. The teacher controlled its own stopping. Both had a 768-token ceiling.
+
+Wide Joint uses 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 MiB in reported buffers. Each order generated 188,469 tokens including game turns. Generation took 260.86 and 274.80 seconds. The [aggregate results](reports/cognition.md) separate paired outcomes, individual logic errors and changes between request orders.
+
+### Which candidates gain or lose a true statement?
+
+**Reading all five scores uncovered a signal that the top answer usually hid.** The expected count tracked both changes in 94 of 192 rotations. The top answer did so in five. A fitted direction did worse than the expected count on the six discovery folds, but on 17 other structures it kept all five consistent rankings across three naming schemes and added two. This tests a component of the calculation.
+
+This exploratory check reuses the earlier five-decision study. One candidate replaces another in one clue. One candidate gains a true statement, one loses one and two stay unchanged. The student receives each assumed candidate separately, without the requested total. Each row uses the five count scores alone.
+
+Rank requires the gaining and losing candidates to have the unique largest and smallest changes. Reverse counts the opposite ranking. Calibrated requires all four changes within half a count of their targets. Stable requires only the two unchanged candidates within that tolerance. All requires correct ranking on all four rotations of a group.
+
+| Discovery | Rank /192 | Reverse | Calibrated | Stable | All /48 |
+|---|---:|---:|---:|---:|---:|
+| Largest score | 5 | 1 | 4 | 171 | 0 |
+| Expected count | 94 | 34 | 8 | 192 | 8 |
+| Fitted direction | 72 | 39 | 2 | 192 | 4 |
+| Cycled targets | 38 | 65 | 0 | 192 | 2 |
+| Earlier controller | 192 | 0 | 192 | 192 | 48 |
+
+Expected count weights zero through four by their softmax probabilities. The fitted direction predicts changes in the earlier controller’s winning count from centered score changes, with ridge penalty 0.01 times the mean Gram diagonal. Each fold leaves out eight groups and all their rotations. The 48 groups use only nine distinct clue structures, each confined to one fold. The control cycles training targets by one candidate. The earlier controller had already seen discovery data.
+
+| Changed clue | Rank /48 | Reverse | Calibrated | Stable |
+|---|---:|---:|---:|---:|
+| 1 | 14 | 12 | 0 | 48 |
+| 2 | 18 | 8 | 0 | 48 |
+| 3 | 24 | 11 | 3 | 48 |
+| 4 | 38 | 3 | 5 | 48 |
+
+Expected counts rank both changes correctly on 71/128 positive clues and 23/64 negated clues. These groups differ in structure. Tracking an added or removed name and the sign of a single clue could give the right ranking without counting the other statements.
+
+The position rows use expected counts in the original student. Each position occurs once per group and the other clues rotate too. The final comparison fits once on all discovery groups and scores the same 17 other development structures under three sets of names. Each adapter uses expected counts. All three requires correct rankings on every presentation. Gained and lost compare those structures with the unedited expected count. The repeated instruction with another requested count gives identical count prompts and is counted once.
+
+| Check | Letters /17 | Names /17 | Fixed /17 | All three /17 | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| Largest score | 0 | 0 | 0 | 0 | 0 | 5 |
+| Expected count | 11 | 6 | 10 | 5 | 0 | 0 |
+| Fitted direction | 11 | 9 | 11 | 7 | 2 | 0 |
+| Cycled targets | 1 | 0 | 2 | 0 | 0 | 5 |
+| scores adapter | 12 | 10 | 11 | 5 | 4 | 4 |
+| paired adapter | 13 | 8 | 9 | 5 | 4 | 4 |
+| shuffled adapter | 1 | 0 | 1 | 0 | 0 | 5 |
+
+These are restricted score comparisons on the earlier 1.52 GB uniform student. Ranking alone does not recover absolute counts or establish an independent puzzle solution. The 120B reference and the later Joint deployments are outside this check.
 
 ## What can we repeat across students and teachers?
 

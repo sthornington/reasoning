@@ -55252,6 +55252,50 @@ The teacher generated 100,004 tokens in 1113.15 seconds across the questions and
 | evidence | 16 | 16 |
 | games | 24 | 24 |
 
+Joint at 2.63B is compared with Wide at 3.25B. Product is compared with Joint at its own width. Combined is compared with Product. Extra counts questions or games the teacher missed. The last two columns restrict gains and losses to teacher successes.
+
+| File | Parent | Skill | Old | New | Gain | Loss | Teacher | Kept | Missed | Extra | Gained of teacher | Lost of teacher |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide/joint | — | unaided | — | 52 | — | — | 81 | 49 | 32 | 3 | — | — |
+| wide/joint | — | draw 1 | — | 25 | — | — | 42 | 24 | 18 | 1 | — | — |
+| wide/joint | — | draw 2 | — | 27 | — | — | 39 | 25 | 14 | 2 | — | — |
+| wide/joint | — | balance | — | 16 | — | — | 16 | 16 | 0 | 0 | — | — |
+| wide/joint | — | order | — | 11 | — | — | 16 | 11 | 5 | 0 | — | — |
+| wide/joint | — | grid | — | 14 | — | — | 16 | 14 | 2 | 0 | — | — |
+| wide/joint | — | logic | — | 1 | — | — | 16 | 1 | 15 | 0 | — | — |
+| wide/joint | — | riddle | — | 5 | — | — | 13 | 5 | 8 | 0 | — | — |
+| wide/joint | — | rule | — | 5 | — | — | 4 | 2 | 2 | 3 | — | — |
+| wide/joint | — | evidence | — | 15 | — | — | 16 | 15 | 1 | 0 | — | — |
+| wide/joint | — | games | — | 12 | — | — | 24 | 12 | 12 | 0 | — | — |
+
+Order checks compare token sequences, normalized answers, full question records and games. A positive test requires stable files, zero losses against the parent in every skill, and more teacher successes on each unaided draw.
+
+| File | Token changes | Answer changes | Questions changed | Games changed | Stable | Positive |
+|---|---:|---:|---:|---:|---|---|
+| wide/joint | 0 | 0 | 0 | 0 | yes | — |
+
+Buffers combine reported model, adapter, KV and compute allocations. Seconds and tokens cover both draws and all game turns in each order.
+
+| File | Order | Parameters | Bytes | MiB | Seconds | Tokens |
+|---|---|---:|---:|---:|---:|---:|
+| wide/joint | first | 3246041088 | 1524092160 | 3,585.99 | 260.86 | 188469 |
+| wide/joint | mixed | 3246041088 | 1524092160 | 3,585.99 | 274.80 | 188469 |
+
+Among teacher successes, count each pair once. Changed means at least one normalized answer or completion status differed between orders. Among the rest, Missing means at least one unfinished or empty answer. Outside means a completed answer differed from both reference answers. Repeated and Reversed use only the two reference answers. Forced overlaps these categories and counts pairs for which at least one answer required the controller to close the work field in either order. The stopping state is observed after generation. It cannot establish what would happen under a different controller. Logic and riddle are subsets of unaided.
+
+| File | Skill | Teacher | Correct | Repeated | Reversed | Outside | Missing | Changed | Forced |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide/joint | unaided | 81 | 49 | 1 | 0 | 31 | 0 | 0 | 44 |
+| wide/joint | logic | 16 | 1 | 1 | 0 | 14 | 0 | 0 | 16 |
+| wide/joint | riddle | 13 | 5 | 0 | 0 | 8 | 0 | 0 | 5 |
+| wide/joint | evidence | 16 | 15 | 1 | 0 | 0 | 0 | 0 | 15 |
+
+As an exploratory check, enumerate the four people's truth counts on each individual question from a teacher-solved logic pair. The answer must make exactly one clue true. Highest counts wrong legal names that maximize the number true, including ties. Uniform is the expected count if an incorrect legal name were drawn uniformly from the three wrong names on each of those same questions. The other columns distinguish missing or unrecognized answers from changes between orders. This describes choices and cannot establish the rule used internally.
+
+| File | Questions | Correct | Wrong legal | Highest | Uniform | Unrecognized | Changed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| wide/joint | 32 | 7 | 25 | 16 | 11.00 | 0 | 0 |
+
 **Could a change in residual scale replace part of block 11?**
 
 This exploratory CPU replay reuses 1,023 sampled positions from 44 training prompts at each width. Fixed projects the change from block 5 to block 10 onto the block 10 state and subtracts one quarter of that projection. The coefficient was chosen after inspecting these traces. No model was exported and no decisions were measured.
@@ -55552,6 +55596,254 @@ Lead counts change means above all three controls out of four. Retain counts mea
 | uniform | 4 | 3 | 2 | 57 | 91 | 127 | 125 |
 | organized | 11 | 3 | 3 | 42 | 101 | 127 | 126 |
 | organized | 4 | 3 | 3 | 33 | 87 | 124 | 127 |
+
+**Does an isolated improvement survive the earlier layers?** [Native paths on 256 familiar histories](ACTIVATIONS.md#what-changes-when-every-earlier-layer-also-runs-narrow). Report percent of squared error removed relative to the unmodified cut on the coordinates retained from the parent. Mean averages 52 boundaries. Final uses the normalized read into the tied output table. Match counts identical vocabulary winners out of 256. The same count appears in both rows. The reference model can be wrong.
+
+| Group | Fit | Site | Match | Prompt | Half | End | Tool | Prompt change | Half change | End change | Tool change |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11 | before | mean | 191 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 11 | before | final | 191 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 11 | zero | mean | 191 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 11 | zero | final | 191 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 11 | paired | mean | 180 | 57.32 | 18.44 | 28.43 | 44.15 | 0.17 | 6.22 | 15.87 | 16.18 |
+| 11 | paired | final | 180 | 40.73 | 25.31 | 28.81 | 19.21 | 9.11 | 15.09 | 13.37 | 9.66 |
+| 11 | states | mean | 175 | 56.37 | 31.29 | 41.84 | 42.04 | 0.19 | 9.24 | 19.70 | 9.61 |
+| 11 | states | final | 175 | 33.83 | 33.40 | 36.36 | 18.70 | 6.96 | 20.85 | 17.92 | 2.83 |
+| 11 | artificial | mean | 184 | 57.24 | 20.58 | 31.95 | 43.80 | -0.15 | 4.56 | 14.12 | 15.12 |
+| 11 | artificial | final | 184 | 39.52 | 28.35 | 29.75 | 29.22 | 5.27 | 12.26 | 13.70 | 13.30 |
+| 11 | restore | mean | 191 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 11 | restore | final | 191 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 4 | before | mean | 206 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 4 | before | final | 206 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 4 | zero | mean | 206 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 4 | zero | final | 206 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 4 | paired | mean | 221 | 61.72 | 17.22 | 28.27 | 42.71 | 0.36 | -5.53 | 17.38 | 14.24 |
+| 4 | paired | final | 221 | 43.37 | 16.53 | 31.76 | 23.72 | 7.87 | -9.30 | 12.86 | 9.35 |
+| 4 | states | mean | 220 | 61.01 | 32.79 | 41.36 | 42.05 | 0.61 | -0.82 | 19.74 | 8.87 |
+| 4 | states | final | 220 | 43.26 | 28.98 | 39.71 | 22.82 | 6.03 | -5.87 | 13.84 | 3.67 |
+| 4 | artificial | mean | 226 | 61.78 | 22.35 | 31.83 | 41.74 | 1.04 | -3.62 | 15.82 | 13.39 |
+| 4 | artificial | final | 226 | 45.57 | 21.63 | 35.62 | 24.66 | 6.22 | -3.09 | 13.52 | 9.89 |
+| 4 | restore | mean | 206 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 4 | restore | final | 206 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+
+A pass requires the paired edit to beat the cut and both learned controls. Mean and final each require all four change groups.
+
+| Group | Mean | Final | Match |
+|---:|---|---|---|
+| 11 | no | no | no |
+| 4 | no | no | no |
+
+**How far does a reset after the first attention operation travel?** [Intervene at all token positions after the first attention operation](ACTIVATIONS.md#can-repairing-only-the-first-attention-layer-protect-the-rest-of-the-model). The error columns give percent of squared error removed at the final normalized read. Match counts agreements with the parent's next token out of 256. Gained and Lost refer to that agreement. This test uses a donor on fixed histories.
+
+| Group | Fit | Match | Gained | Lost | Prompt | Half | End | Tool | Prompt change | Half change | End change | Tool change | Pass |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 11 | self | 191 | 0 | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | — |
+| 11 | parent | 186 | 3 | 8 | 4.516 | -4.015 | -3.984 | -0.974 | 0.058 | -6.830 | -6.065 | -1.750 | no |
+| 11 | shift | 182 | 1 | 10 | 1.317 | -3.505 | -4.143 | -2.041 | -3.359 | -6.694 | -3.683 | -4.254 | — |
+| 11 | restore | 191 | 0 | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | — |
+| 4 | self | 206 | 0 | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | — |
+| 4 | parent | 202 | 1 | 5 | -0.197 | -3.774 | -2.282 | 2.584 | -0.661 | -4.090 | -2.820 | 0.972 | no |
+| 4 | shift | 199 | 0 | 7 | -2.774 | -1.965 | -3.347 | -1.607 | -0.539 | -3.494 | -3.680 | -3.234 | — |
+| 4 | restore | 206 | 0 | 0 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | — |
+
+**What if the only missing weights were at the final readout?** [Remove each group of 256 columns only from the last read](ACTIVATIONS.md#how-much-of-the-damage-happens-at-the-final-vocabulary-projection). The first four counts give changes of vocabulary winner from the intact double precision readout. Runtime uses the actual intact model. Each group has 128 fitting histories and 64 check histories. The final columns measure expected first actions on supplied histories. Lost and Gained compare with the intact readout. Eight requires all eight histories for a question. Both requires both correct actions on a matched change.
+
+| Split | Removed group | Prompt | Half | End | Tool | Correct | Lost | Gained | Eight | Both |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fit | full | 0 | 0 | 0 | 0 | 112 | 0 | 0 | 0 | 48 |
+| fit | runtime | 0 | 0 | 0 | 0 | 112 | 0 | 0 | 0 | 48 |
+| fit | 0 | 58 | 4 | 14 | 0 | 112 | 0 | 0 | 0 | 48 |
+| fit | 1 | 9 | 0 | 2 | 0 | 112 | 0 | 0 | 0 | 48 |
+| fit | 2 | 15 | 1 | 12 | 0 | 112 | 0 | 0 | 0 | 48 |
+| fit | 3 | 12 | 1 | 2 | 1 | 111 | 1 | 0 | 0 | 47 |
+| fit | 4 | 6 | 3 | 4 | 2 | 110 | 2 | 0 | 0 | 46 |
+| fit | 5 | 3 | 0 | 1 | 0 | 112 | 0 | 0 | 0 | 48 |
+| fit | 6 | 10 | 0 | 10 | 0 | 112 | 0 | 0 | 0 | 48 |
+| fit | 7 | 8 | 0 | 4 | 0 | 112 | 0 | 0 | 0 | 48 |
+| fit | 8 | 9 | 0 | 7 | 4 | 112 | 2 | 2 | 2 | 48 |
+| fit | 9 | 7 | 0 | 7 | 0 | 112 | 0 | 0 | 0 | 48 |
+| fit | 10 | 9 | 1 | 4 | 2 | 111 | 1 | 0 | 0 | 47 |
+| fit | 11 | 25 | 0 | 0 | 3 | 111 | 2 | 1 | 1 | 47 |
+| check | full | 0 | 0 | 0 | 0 | 55 | 0 | 0 | 0 | 23 |
+| check | runtime | 0 | 0 | 0 | 0 | 55 | 0 | 0 | 0 | 23 |
+| check | 0 | 25 | 0 | 8 | 0 | 55 | 0 | 0 | 0 | 23 |
+| check | 1 | 3 | 1 | 0 | 1 | 56 | 0 | 1 | 0 | 24 |
+| check | 2 | 3 | 0 | 8 | 1 | 56 | 0 | 1 | 0 | 24 |
+| check | 3 | 1 | 0 | 1 | 0 | 55 | 0 | 0 | 0 | 23 |
+| check | 4 | 1 | 0 | 2 | 0 | 55 | 0 | 0 | 0 | 23 |
+| check | 5 | 1 | 0 | 1 | 1 | 56 | 0 | 1 | 0 | 24 |
+| check | 6 | 1 | 0 | 4 | 0 | 55 | 0 | 0 | 0 | 23 |
+| check | 7 | 1 | 0 | 2 | 1 | 56 | 0 | 1 | 0 | 24 |
+| check | 8 | 0 | 0 | 3 | 2 | 57 | 0 | 2 | 2 | 25 |
+| check | 9 | 3 | 0 | 4 | 1 | 56 | 0 | 1 | 0 | 24 |
+| check | 10 | 1 | 0 | 1 | 1 | 56 | 0 | 1 | 1 | 24 |
+| check | 11 | 8 | 0 | 0 | 2 | 57 | 0 | 2 | 2 | 25 |
+
+**Did a supplied card work like a returned card?** [Compare evidence placement on the same questions](ACTIVATIONS.md#does-the-source-of-a-correct-card-change-the-next-request). Fit covers sixteen questions and Check covers eight. Full is the intact model. A group number alone omits only the final columns. Named fits use the actual native trajectory. Counts are correct first tokens except Repeat, where the model unnecessarily asked for the supplied card.
+
+| File | Split | Web supplied | Web returned | Both web | Repeat | Verdict supplied | Verdict returned | Both verdicts | Both missing-card | All six |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| full | fit | 0 | 16 | 0 | 16 | 16 | 16 | 16 | 16 | 0 |
+| full | check | 0 | 8 | 0 | 8 | 8 | 7 | 7 | 8 | 0 |
+| 11 | fit | 1 | 16 | 1 | 15 | 16 | 14 | 14 | 16 | 1 |
+| 11 | check | 2 | 8 | 2 | 6 | 8 | 7 | 7 | 8 | 2 |
+| 4 | fit | 0 | 16 | 0 | 16 | 16 | 14 | 14 | 16 | 0 |
+| 4 | check | 0 | 8 | 0 | 8 | 8 | 7 | 7 | 8 | 0 |
+| 11 / before | fit | 0 | 6 | 0 | 0 | 15 | 10 | 9 | 0 | 0 |
+| 11 / before | check | 0 | 5 | 0 | 0 | 8 | 4 | 4 | 1 | 0 |
+| 11 / paired | fit | 0 | 16 | 0 | 8 | 16 | 11 | 11 | 11 | 0 |
+| 11 / paired | check | 0 | 8 | 0 | 6 | 7 | 3 | 3 | 8 | 0 |
+| 11 / states | fit | 0 | 14 | 0 | 6 | 16 | 10 | 10 | 7 | 0 |
+| 11 / states | check | 0 | 8 | 0 | 4 | 8 | 3 | 3 | 6 | 0 |
+| 11 / artificial | fit | 0 | 16 | 0 | 7 | 16 | 8 | 8 | 10 | 0 |
+| 11 / artificial | check | 0 | 8 | 0 | 4 | 8 | 2 | 2 | 8 | 0 |
+| 4 / before | fit | 0 | 16 | 0 | 3 | 16 | 4 | 4 | 14 | 0 |
+| 4 / before | check | 0 | 8 | 0 | 4 | 8 | 0 | 0 | 7 | 0 |
+| 4 / paired | fit | 0 | 16 | 0 | 1 | 16 | 9 | 9 | 8 | 0 |
+| 4 / paired | check | 0 | 8 | 0 | 3 | 8 | 5 | 5 | 5 | 0 |
+| 4 / states | fit | 0 | 16 | 0 | 0 | 16 | 9 | 9 | 7 | 0 |
+| 4 / states | check | 0 | 8 | 0 | 2 | 8 | 3 | 3 | 3 | 0 |
+| 4 / artificial | fit | 0 | 16 | 0 | 0 | 16 | 10 | 10 | 9 | 0 |
+| 4 / artificial | check | 0 | 8 | 0 | 3 | 8 | 5 | 5 | 4 | 0 |
+
+**Can the missing output columns alone restore decisions?** [Cross the saved native state with the intact model's exact missing contribution](ACTIVATIONS.md#how-much-of-the-damage-happens-at-the-final-vocabulary-projection). Match compares all 256 vocabulary winners with the intact double precision readout. Action compares 64 supplied histories with expected first tokens. Recovered counts originally missing matches or originally lost correct actions, relative to Retained. Lost includes any previously correct action displaced. Changed compares every winner with Retained. Runtime is the real GPU output. Restored and Shifted use the donor.
+
+| Cut / fit | Readout | Match | Recovered | Lost | Action | Recovered | Lost | Changed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 11 / before | retained | 191 | 0 | 0 | 35 | 0 | 0 | 0 |
+| 11 / before | restored | 209 | 27 | 9 | 50 | 14 | 0 | 49 |
+| 11 / before | shifted | 200 | 17 | 8 | 46 | 13 | 2 | 45 |
+| 11 / before | runtime | 191 | 0 | 0 | 35 | 0 | 0 | 0 |
+| 11 / paired | retained | 180 | 0 | 0 | 47 | 0 | 0 | 0 |
+| 11 / paired | restored | 204 | 24 | 0 | 49 | 2 | 0 | 28 |
+| 11 / paired | shifted | 197 | 19 | 2 | 46 | 1 | 2 | 23 |
+| 11 / paired | runtime | 180 | 0 | 0 | 47 | 0 | 0 | 0 |
+| 11 / states | retained | 175 | 0 | 0 | 46 | 0 | 0 | 0 |
+| 11 / states | restored | 200 | 27 | 2 | 50 | 5 | 1 | 33 |
+| 11 / states | shifted | 192 | 20 | 3 | 45 | 2 | 3 | 25 |
+| 11 / states | runtime | 175 | 0 | 0 | 46 | 0 | 0 | 0 |
+| 11 / artificial | retained | 184 | 0 | 0 | 47 | 0 | 0 | 0 |
+| 11 / artificial | restored | 209 | 27 | 2 | 51 | 3 | 0 | 33 |
+| 11 / artificial | shifted | 204 | 22 | 2 | 45 | 0 | 2 | 27 |
+| 11 / artificial | runtime | 184 | 0 | 0 | 47 | 0 | 0 | 0 |
+| 4 / before | retained | 207 | 0 | 0 | 44 | 0 | 0 | 0 |
+| 4 / before | restored | 217 | 12 | 2 | 50 | 6 | 0 | 16 |
+| 4 / before | shifted | 202 | 5 | 10 | 43 | 1 | 2 | 16 |
+| 4 / before | runtime | 206 | 0 | 1 | 44 | 0 | 0 | 1 |
+| 4 / paired | retained | 220 | 0 | 0 | 47 | 0 | 0 | 0 |
+| 4 / paired | restored | 233 | 13 | 0 | 49 | 2 | 0 | 13 |
+| 4 / paired | shifted | 221 | 7 | 6 | 46 | 0 | 1 | 13 |
+| 4 / paired | runtime | 221 | 1 | 0 | 47 | 0 | 0 | 1 |
+| 4 / states | retained | 220 | 0 | 0 | 43 | 0 | 0 | 0 |
+| 4 / states | restored | 235 | 16 | 1 | 49 | 5 | 0 | 17 |
+| 4 / states | shifted | 220 | 6 | 6 | 41 | 1 | 3 | 13 |
+| 4 / states | runtime | 220 | 0 | 0 | 43 | 0 | 0 | 0 |
+| 4 / artificial | retained | 226 | 0 | 0 | 46 | 0 | 0 | 0 |
+| 4 / artificial | restored | 238 | 14 | 2 | 53 | 7 | 0 | 18 |
+| 4 / artificial | shifted | 225 | 5 | 6 | 46 | 1 | 1 | 14 |
+| 4 / artificial | runtime | 226 | 0 | 0 | 46 | 0 | 0 | 1 |
+
+Before is the primary test. The first two checks require recovering half the listed deficit and beating the shifted control. The third requires preserving every correct first action. A dash marks an empty deficit.
+
+| Cut / fit | Disagree | Missing actions | Match | Action | No losses |
+|---|---:|---:|---|---|---|
+| 11 / before | 65 | 20 | no | yes | yes |
+| 11 / paired | 76 | 9 | no | no | yes |
+| 11 / states | 81 | 10 | no | yes | no |
+| 11 / artificial | 72 | 8 | no | no | yes |
+| 4 / before | 49 | 11 | no | yes | yes |
+| 4 / paired | 36 | 8 | no | no | yes |
+| 4 / states | 36 | 12 | no | no | yes |
+| 4 / artificial | 30 | 9 | no | yes | yes |
+
+**Does one date digit affect the decision only when the card is relevant?** [Change one digit on a correct or unrelated card](ACTIVATIONS.md#is-a-change-of-month-treated-differently-when-the-card-is-relevant). Each split has 24 questions from twelve exhibits. In the first table, Web and Verdict count correct first tokens when the card is relevant. Both requires both choices. Ignore requires two correct card requests on the irrelevant card. All requires all four actions. Repeat is an unnecessary card request when a web request was needed. Scores are from the whole vocabulary. RMS error and four-way disagreements out of 192 compare the offline reconstruction with native logits over both splits.
+
+| File | Split | Web | Verdict | Both | Ignore | All | Repeat | RMS error | Disagree |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | fit | 17 | 16 | 10 | 0 | 0 | 0 | 0.0073 | 0 |
+| guided-23 | check | 13 | 13 | 5 | 0 | 0 | 0 | 0.0073 | 0 |
+| peak-23 | fit | 6 | 16 | 5 | 0 | 0 | 0 | 0.0069 | 1 |
+| peak-23 | check | 10 | 16 | 8 | 0 | 0 | 0 | 0.0069 | 1 |
+| wide | fit | 0 | 24 | 0 | 20 | 0 | 5 | 0.0072 | 0 |
+| wide | check | 2 | 23 | 2 | 24 | 2 | 9 | 0.0072 | 0 |
+
+Interaction measures how much more the matching month increases the verdict score over the web request when the card is relevant. Down and Up count changes from baseline for the twelve exhibits. Correct counts quartets with four correct decisions among the four candidate actions. Complete requires both question directions. Clamp replaces the selected features with their mean over both dates. Zero removes their final contribution. Both interventions use saved activations.
+
+| File | Split | Treatment | Interaction | Down | Up | Correct | Complete |
+|---|---|---|---:|---:|---:|---:|---:|
+| guided-23 | fit | unchanged | 0.2054 | 0 | 0 | 0 | 0 |
+| guided-23 | fit | clamp-positive | -1.0062 | 12 | 0 | 0 | 0 |
+| guided-23 | fit | clamp-negative | 1.3507 | 0 | 12 | 0 | 0 |
+| guided-23 | fit | clamp-matched | 0.1674 | 7 | 5 | 0 | 0 |
+| guided-23 | fit | zero-positive | -1.0177 | 12 | 0 | 0 | 0 |
+| guided-23 | fit | zero-negative | 1.3850 | 0 | 12 | 0 | 0 |
+| guided-23 | fit | zero-matched | 0.1825 | 8 | 4 | 0 | 0 |
+| guided-23 | check | unchanged | 0.2450 | 0 | 0 | 0 | 0 |
+| guided-23 | check | clamp-positive | -0.7689 | 12 | 0 | 0 | 0 |
+| guided-23 | check | clamp-negative | 1.1629 | 0 | 12 | 0 | 0 |
+| guided-23 | check | clamp-matched | 0.2687 | 6 | 6 | 0 | 0 |
+| guided-23 | check | zero-positive | -0.7803 | 12 | 0 | 0 | 0 |
+| guided-23 | check | zero-negative | 1.1901 | 0 | 12 | 0 | 0 |
+| guided-23 | check | zero-matched | 0.2915 | 5 | 7 | 0 | 0 |
+| peak-23 | fit | unchanged | 0.2383 | 0 | 0 | 0 | 0 |
+| peak-23 | fit | clamp-positive | -0.0981 | 12 | 0 | 0 | 0 |
+| peak-23 | fit | clamp-negative | 0.9354 | 0 | 12 | 0 | 0 |
+| peak-23 | fit | clamp-matched | 0.2556 | 2 | 10 | 0 | 0 |
+| peak-23 | fit | zero-positive | -0.0997 | 12 | 0 | 0 | 0 |
+| peak-23 | fit | zero-negative | 0.9209 | 0 | 12 | 0 | 0 |
+| peak-23 | fit | zero-matched | 0.2643 | 1 | 11 | 0 | 0 |
+| peak-23 | check | unchanged | 0.2960 | 0 | 0 | 0 | 0 |
+| peak-23 | check | clamp-positive | 0.0268 | 12 | 0 | 0 | 0 |
+| peak-23 | check | clamp-negative | 0.9411 | 0 | 12 | 0 | 0 |
+| peak-23 | check | clamp-matched | 0.3135 | 1 | 11 | 0 | 0 |
+| peak-23 | check | zero-positive | 0.0256 | 12 | 0 | 0 | 0 |
+| peak-23 | check | zero-negative | 0.9284 | 0 | 12 | 0 | 0 |
+| peak-23 | check | zero-matched | 0.3253 | 1 | 11 | 0 | 0 |
+| wide | fit | unchanged | 8.5515 | 0 | 0 | 0 | 0 |
+| wide | fit | clamp-positive | 5.5893 | 12 | 0 | 0 | 0 |
+| wide | fit | clamp-negative | 14.3401 | 0 | 12 | 1 | 0 |
+| wide | fit | clamp-matched | 8.7035 | 0 | 12 | 0 | 0 |
+| wide | fit | zero-positive | 5.7971 | 12 | 0 | 0 | 0 |
+| wide | fit | zero-negative | 14.0622 | 0 | 12 | 1 | 0 |
+| wide | fit | zero-matched | 8.9255 | 0 | 12 | 3 | 1 |
+| wide | check | unchanged | 8.5494 | 0 | 0 | 2 | 1 |
+| wide | check | clamp-positive | 5.4334 | 12 | 0 | 1 | 0 |
+| wide | check | clamp-negative | 14.3311 | 0 | 12 | 5 | 1 |
+| wide | check | clamp-matched | 8.6936 | 0 | 12 | 2 | 1 |
+| wide | check | zero-positive | 5.6281 | 12 | 0 | 0 | 0 |
+| wide | check | zero-negative | 14.0920 | 0 | 12 | 2 | 1 |
+| wide | check | zero-matched | 8.9303 | 0 | 12 | 2 | 1 |
+
+**Did the intervened teacher improve the narrower model’s own tool choices?** [Transfer two relative scores through two previously empty adapter directions](ACTIVATIONS.md#can-an-intervention-in-wide-teach-two-smaller-files-how-to-choose-a-tool). Use the reloaded model and all vocabulary tokens. Right counts exact first tokens including the correct verdict on 192 histories. Gained and Lost compare with Joint. Card requires both missing-card requests. Web, Verdict, Four and Eight require the indicated choices out of 24. The last column measures the signed interaction. The omitted histories also differ in length.
+
+| File | Transfer | Records | Right | Gained | Lost | Card | Web | Verdict | Four | Eight | Interaction |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | joint | omitted | 100 | 0 | 0 | 0 | 21 | 13 | 0 | 0 | 1.424 |
+| guided-23 | joint | substituted | 74 | 0 | 0 | 0 | 13 | 13 | 0 | 0 | 0.240 |
+| guided-23 | ordinary | omitted | 126 | 35 | 9 | 13 | 17 | 15 | 6 | 2 | 9.220 |
+| guided-23 | ordinary | substituted | 65 | 20 | 29 | 2 | 0 | 16 | 0 | 0 | 6.280 |
+| guided-23 | negative | omitted | 105 | 25 | 20 | 7 | 10 | 15 | 4 | 1 | 8.477 |
+| guided-23 | negative | substituted | 58 | 13 | 29 | 0 | 1 | 16 | 0 | 0 | 9.844 |
+| guided-23 | matched | omitted | 126 | 35 | 9 | 13 | 17 | 15 | 6 | 2 | 9.218 |
+| guided-23 | matched | substituted | 64 | 19 | 29 | 2 | 0 | 16 | 0 | 0 | 6.354 |
+| guided-23 | swapped | omitted | 135 | 40 | 5 | 13 | 24 | 15 | 6 | 1 | 12.344 |
+| guided-23 | swapped | substituted | 70 | 29 | 33 | 8 | 0 | 2 | 0 | 0 | -8.637 |
+| guided-23 | restore | omitted | 100 | 0 | 0 | 0 | 21 | 13 | 0 | 0 | 1.424 |
+| guided-23 | restore | substituted | 74 | 0 | 0 | 0 | 13 | 13 | 0 | 0 | 0.240 |
+| peak-23 | joint | omitted | 53 | 0 | 0 | 0 | 1 | 12 | 0 | 0 | 0.629 |
+| peak-23 | joint | substituted | 66 | 0 | 0 | 0 | 10 | 16 | 0 | 0 | 0.289 |
+| peak-23 | ordinary | omitted | 128 | 77 | 2 | 16 | 20 | 12 | 7 | 6 | 11.497 |
+| peak-23 | ordinary | substituted | 84 | 28 | 10 | 7 | 0 | 16 | 0 | 0 | 5.609 |
+| peak-23 | negative | omitted | 127 | 77 | 3 | 17 | 20 | 12 | 7 | 4 | 12.251 |
+| peak-23 | negative | substituted | 84 | 29 | 11 | 6 | 0 | 16 | 0 | 0 | 9.043 |
+| peak-23 | matched | omitted | 128 | 77 | 2 | 16 | 20 | 12 | 7 | 6 | 11.503 |
+| peak-23 | matched | substituted | 84 | 28 | 10 | 7 | 0 | 16 | 0 | 0 | 5.693 |
+| peak-23 | swapped | omitted | 111 | 60 | 2 | 13 | 12 | 12 | 3 | 2 | 8.534 |
+| peak-23 | swapped | substituted | 74 | 27 | 19 | 8 | 0 | 11 | 0 | 0 | -8.379 |
+| peak-23 | restore | omitted | 53 | 0 | 0 | 0 | 1 | 12 | 0 | 0 | 0.629 |
+| peak-23 | restore | substituted | 66 | 0 | 0 | 0 | 10 | 16 | 0 | 0 | 0.289 |
+
+Each deployment retains 2,632,359,936 parameters and 1,259,986,304 bytes. guided-23 failed. peak-23 failed.
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

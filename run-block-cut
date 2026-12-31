@@ -82,6 +82,24 @@ elif [[ "${1:-}" == "--stream-projections" ]]; then
 elif [[ "${1:-}" == "--stream-path-score" ]]; then
     script=dense_stream_path_report.py
     shift
+elif [[ "${1:-}" == "--stream-readout" ]]; then
+    script=dense_stream_readout.py
+    shift
+elif [[ "${1:-}" == "--month-transfer" ]]; then
+    script=dense_month_transfer.py
+    shift
+elif [[ "${1:-}" == "--month-effect" ]]; then
+    script=dense_evidence_interaction.py
+    shift
+elif [[ "${1:-}" == "--stream-table" ]]; then
+    script=dense_stream_table.py
+    shift
+elif [[ "${1:-}" == "--stream-blend" ]]; then
+    script=dense_stream_blend.py
+    shift
+elif [[ "${1:-}" == "--stream-blend-pack" ]]; then
+    script=dense_stream_blend_pack.py
+    shift
 elif [[ "${1:-}" == "--stream-entry-score" ]]; then
     script=dense_stream_entry.py
     shift

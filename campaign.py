@@ -514,6 +514,7 @@ def sequence_jobs():
                             import dense_cutoff_direction
                             import dense_cutoff_fresh
                             import dense_cutoff_trial
+                            import dense_date_policy
                             import dense_decision_files
                             import dense_decision_fit
                             import dense_deduction
@@ -703,10 +704,12 @@ def sequence_jobs():
                             import dense_static_reason
                             import dense_station_forecast
                             import dense_station_trial
+                            import dense_stream_blend_trial
                             import dense_stream_entry
                             import dense_stream_fold_trial
                             import dense_stream_path_report
                             import dense_stream_projection
+                            import dense_stream_readout
                             import dense_stream_reconstruct
                             import dense_stream_transfer
                             import dense_stream_trial
@@ -1451,6 +1454,9 @@ def sequence_jobs():
                                     yield from fresh_files[:5]
                                     yield from dense_stream_path_report.jobs()
                                     yield from dense_stream_entry.jobs()
+                                    yield from dense_stream_readout.jobs()
+                                    yield from dense_date_policy.jobs()
+                                    yield from dense_stream_blend_trial.joblist()
                                     yield from fresh_files[5:]
                                     yield from dense_value_sites.jobs()
                                     yield from (v for v in stream if v.command[-1] == "reason")

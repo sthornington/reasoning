@@ -90,6 +90,7 @@ def report():
             "",
         ]
     )
+    categories, logic = [], []
     scores = {}
     changes_table = []
     checks = []
@@ -104,6 +105,12 @@ def report():
         ancestor = parent(key)
         old = scores.get(ancestor)
         name = "/".join(key)
+        categories.extend(
+            prior.outcomes.entries(name, gold, runs, study[0][0], draw.earlier.p.ORDERS)
+        )
+        logic.append(
+            prior.outcomes.logic(name, gold, runs, study[0][0], draw.earlier.p.ORDERS)
+        )
         label = "/".join(ancestor) if ancestor else "—"
         verdict = "—"
         if old is not None:
@@ -148,4 +155,6 @@ def report():
         "|---|---|" + "---:|" * 5,
         *costs,
         "",
+        *prior.outcomes.table(categories),
+        *prior.outcomes.logic_table(logic),
     ]
