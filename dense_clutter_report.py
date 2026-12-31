@@ -115,8 +115,36 @@ def summaries():
     return lines
 
 
-def fresh():
-    stage = check.stage()
+def differences(record):
+    """Score one-axis interventions within a fixed question and exhibit."""
+    from itertools import product
+
+    universe = set(product(range(12), (-1, 1), (-2, 2), (True, False)))
+    valid, yes, solved = (record[k] for k in ("answered", "yes", "solved"))
+    if not (yes <= valid <= universe and solved <= valid):
+        raise ValueError("Inconsistent answer sets")
+    result = []
+    for axis in (1, 2, 3):
+        pairs = []
+        for item in valid:
+            other = list(item)
+            other[axis] = -item[axis] if axis != 3 else not item[axis]
+            mate = tuple(other)
+            if item < mate and mate in valid:
+                pairs.append((item, mate))
+        result.extend(
+            (
+                len(pairs),
+                sum((a in yes) != (b in yes) for a, b in pairs),
+                sum(a in solved and b in solved for a, b in pairs),
+            )
+        )
+    return result
+
+
+def fresh(stage=None):
+    changes = []
+    stage = check.stage() if stage is None else stage
     rows, cost, results, miss = [], [], [], []
     old, teachers = {}, {}
     for name in (check.TEACHER, *stage.ARMS):
@@ -129,6 +157,7 @@ def fresh():
                 for form in cap.cases.FORMS:
                     ref = entry[form]
                     rows.append(summary(f"120B {limit}", form, ref))
+                    changes.append(row(f"120B {limit}", form, *differences(ref)))
             continue
         k, rule = stage.ARMS[name]
         cur = hit[t.FIRST]
@@ -137,6 +166,7 @@ def fresh():
         for form in cap.cases.FORMS:
             ref = cur[form]
             rows.append(summary(name, form, ref))
+            changes.append(row(name, form, *differences(ref)))
             baseline = old[k][form]
             a, b = baseline["solved"], ref["solved"]
             s, u = baseline["groups"], ref["groups"]
@@ -184,6 +214,12 @@ def fresh():
         "| Deployment | Records | Answered | YES | Right verdict | Cited | Correct | Groups /12 |",
         "|---|---|---:|---:|---:|---:|---:|---:|",
         *rows,
+        "",
+        "**What changes the decision?** Each axis has 48 pairs of prompts. Compare two relevant measurements, two unrelated measurements or two opposite questions, changing only one at a time. Count pairs with two valid replies, pairs where the verdict changed and pairs with two fully correct answers. The verdict should change for the relevant measurement and opposite question, and stay fixed for the unrelated measurement.",
+        "",
+        "| Deployment | Records | Relevant valid | Changed | Correct | Unrelated valid | Changed | Correct | Opposite valid | Changed | Correct |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        *changes,
         "",
     ]
     if results:

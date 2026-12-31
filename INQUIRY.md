@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**A prediction from activations led to a repeatable repair.** [Protecting two specific digits](#does-protecting-the-first-digit-repair-the-answer) restored valid answers on all 80 development questions in both damaged 2.63B layouts. An equally sized change at later digits restored fewer. The repaired files still got only 59 and 55 decisions right, down from 65 and 72 before the damage. [Our prediction about timeouts failed](#can-we-predict-when-a-verdict-will-interrupt-a-citation).
+
 **Two 2.63B layouts repeated the same tradeoff on new questions.** [Self-distillation from the same model with fewer distractions](#did-the-weight-change-transfer-to-new-exhibits) gained six and five correct answers out of 96 with extra cards. Both files lost four answers overall on the shorter prompts. Both failed to solve a complete set of related comparisons.
 
 **The new weight edit helped some decisions and caused earlier mistakes.** [Self-distilling from shorter histories](#can-a-self-taught-weight-change-keep-the-evidence-in-view) raised Guided from 19 to 26 correct answers on the same 42 searches where both versions reached the evidence. The edit also lost seven two-call histories and 19 previously correct searches. It added no bytes. We would keep the prior deployment.
@@ -12094,6 +12096,8 @@ On 96 separate histories Guided again came closest to Wide Dual on average, with
 
 **The 2.20B Guided file failed the deployment test.** It gave a valid and correct response just twice in 240 comparisons. The other 238 began with both opposing verdicts. This was consistent across both run orders. In a separate diagnostic we removed the second word from those 238 replies and checked just the card and measurement. They were right 214 times. This earns no credit for a decision. It suggests that even this severe failure left some ability to copy the relevant evidence. The runner allocated 3,157.5 MiB and took 9.7 and 9.6 seconds after loading for the two passes.
 
+**Teaching complete answers restored citations at 2.20B.** On the 80 development questions Guided with Joint cited all 80 correctly and got 40 decisions right. It gained 40 and lost the two it previously solved. At the same budget Best, the best single measured allocation on the training sweep, cited 64 and solved 37. Reverse cited two and solved two. None completed even one group of four. The deliberating 120B teacher solved all 80 and all 20 groups. Guided with Joint contains 2,202,860,544 parameters and uses 1,075,266,944 bytes and 3,157.9 MiB of runner buffers.
+
 ### Can Guided find the evidence on its own?
 
 **After a correct first lookup Guided selected the right second request in 50 out of 50 attempts.** That leaves 46 of the 96 two-call problems where it failed to start correctly. In 48 of the 50 successful sequences it returned a valid answer. Every one cited the right evidence and said YES. Only 23 were correct. These searches use frozen sources. Both tools accept a specific argument.
@@ -12207,6 +12211,66 @@ The complete Guided runs over these 288 prompts used 3,334.1 MiB of runner buffe
 On the 48 two-call histories reached by both Joint and Mean, complete answers rose from 21 to 30. All nine newly correct answers were negative verdicts. No correct decision was lost on that subset. Mean still missed 148 of the 188 searches solved by the deliberating teacher. It also fell from 54 to 50 on the 96 fresh questions with extra cards. Peak with Match gained two searches and lost one, reaching 14 of 192. These results rule out attributing the improvement in search to the individual matching signal alone.
 
 A separate control directly targeted the 120B teacher's verdict with a fixed margin on the extra-card training prompts. It had a projected score of 160/160 there. Guided then reached its output limit on 127 of the original 160 shorter training questions. On the four development exhibits it completed 22 decisions correctly out of 80. This motivates [checking the rest of the generated answer](ACTIVATIONS.md#can-two-protected-digits-prevent-a-verdict-from-interrupting-a-citation).
+
+### Can we predict when a verdict will interrupt a citation?
+
+**We predicted which Peak replies would be invalid, but we were wrong about why they would fail.** Training a student to put a high score on the teacher’s verdict affected later tokens too. On Guided we replayed old activations at the nine positions after the initial verdict. We counted the first position where YES or NO was predicted to outrank the required token. Of 131 warnings, 108 were on the first digit of the card number and 23 on the first digit of the measurement.
+
+We [recorded a prediction for Peak](ACTIVATIONS.md#can-two-protected-digits-prevent-a-verdict-from-interrupting-a-citation) before running that file. We expected at least 75% of the warnings to correspond to timeouts and at least 75% of timeouts to be flagged. The table counts the original 160 fitting questions per layout. A timeout means the student exhausted the token allowance. Invalid also includes a completed reply that fails the answer format.
+
+| Layout | Warnings | Timeouts | Timeouts caught | False alarms for timeout | Missed timeouts | Invalid | Invalid caught |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Guided, used for diagnosis | 131 | 127 | 126 | 5 | 1 | 132 | 131 |
+| Peak, prediction frozen | 40 | 8 | 8 | 32 | 0 | 40 | 40 |
+
+Peak caught all eight timeouts but precision was only 20%. All 32 other warnings corresponded to malformed replies. **The match to invalid replies is exploratory.** We chose that broader outcome after seeing Peak. These are two layouts of one student and the same training histories. The opening features differed by about 2% in relative norm between captures. We used an approximate replay, then checked the prediction with generated replies from reloaded files.
+
+### Does protecting the first digit repair the answer?
+
+**It repaired citation generation on both layouts. The decision still deteriorated.** Starting with the faulty teacher-target edit, we used two unused adapter directions to cancel its effect on the verdict scores where the student needs the first digit of each field. We preserved the first 21 directions and protected the opening, separator and selected tool histories. An equal-cost control protected the second digit of each field. Both used 640 positions from the original training histories, split evenly between the two possible opening verdicts.
+
+On those 160 training questions the first-digit edit predicted zero warnings and produced zero invalid replies in both layouts. The later-digit control predicted 75 and 21 warnings. We measured 74 and 21 invalid replies respectively. On Peak neither position edit timed out on these training questions, so the predicted strict advantage on timeouts did not hold there.
+
+The next table covers 80 development questions from four other exhibits. Correct requires both a sound verdict and the right citation. Gained and lost compare each file with its own Joint baseline. Each group requires all four related answers. The deliberating 120B teacher got all 80 answers and all 20 groups right.
+
+| Layout | Edit | Timeout | Valid | Correct citation | Correct | Gained | Lost | Groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Guided | Joint baseline | 0 | 80 | 80 | 65 | 0 | 0 | 11 |
+| Guided | Teacher target | 54 | 25 | 25 | 22 | 1 | 44 | 2 |
+| Guided | Protect later digits | 24 | 56 | 56 | 45 | 2 | 22 | 7 |
+| Guided | Protect first digits | 0 | 80 | 80 | 59 | 8 | 14 | 7 |
+| Peak | Joint baseline | 0 | 80 | 79 | 72 | 0 | 0 | 15 |
+| Peak | Teacher target | 2 | 49 | 49 | 33 | 7 | 46 | 2 |
+| Peak | Protect later digits | 14 | 60 | 60 | 48 | 7 | 31 | 7 |
+| Peak | Protect first digits | 0 | 80 | 80 | 55 | 7 | 24 | 6 |
+
+**The repaired students reproduced every one of their 160 original Joint training replies exactly in both orders.** On the 80 development questions, however, 22 Guided answers and 31 Peak answers changed. The first-digit edit recovered 37 and 22 correct answers net relative to the damaged files. It still missed 21 and 25 answers the teacher solved. We would reject it for deployment. All edited files contain 2,632,359,936 parameters and occupy 1,259,986,304 bytes including the adapter. The edit adds no extra passes at inference. After restoring Joint, each layout reproduced all 240 original responses in both orders.
+
+**On 12 fresh exhibits, every reply was valid but some choices became almost constant.** Each column below covers the same 96 balanced decisions. The extra cards and shipping records are irrelevant. Parentheses give gains and losses relative to the baseline.
+
+| Layout | Edit | Original | Extra cards | Shipping |
+|---|---|---:|---:|---:|
+| Guided | Joint | 57 | 54 | 59 |
+| Guided | Protect first digits | 58 (+7, −6) | 48 (+23, −29) | 48 (+15, −26) |
+| Peak | Joint | 61 | 49 | 56 |
+| Peak | Protect first digits | 50 (+11, −22) | 49 (+29, −29) | 58 (+22, −20) |
+
+Guided answered NO on every shipping question and 94 of 96 extra-card questions. On Peak the unchanged score of 49 with extra cards concealed 58 changed outcomes. Neither repaired model solved all eight decisions for any exhibit under any wording. Both used 3,334.1 MiB in runner buffers. The two passes over 288 prompts took 14.0 and 13.9 seconds on Guided and 13.8 and 13.6 seconds on Peak after loading.
+
+**Which number changed the verdict?** We paired each prompt with the version in which just one digit changes. The relevant change crosses the decision threshold. An unrelated change affects only a reading for the wrong month. Both comparisons have 48 pairs per context per file, all with valid answers. Each pair reuses prompts from the preceding table.
+
+| Layout | Context | Verdict flips after relevant change, Joint → repaired | Both relevant cases solved, Joint → repaired | Verdict flips after unrelated change, Joint → repaired |
+|---|---|---:|---:|---:|
+| Guided | Original | 9 → 10 | 9 → 10 | 13 → 12 |
+| Guided | Extra cards | 6 → 0 | 6 → 0 | 12 → 2 |
+| Guided | Shipping | 13 → 0 | 12 → 0 | 21 → 0 |
+| Peak | Original | 13 → 2 | 13 → 2 | 15 → 6 |
+| Peak | Extra cards | 7 → 5 | 5 → 4 | 7 → 3 |
+| Peak | Shipping | 8 → 10 | 8 → 10 | 12 → 20 |
+
+With shipping records Peak gained two answers overall while becoming more sensitive to a number it should ignore. Guided stopped responding to changes in either number. For a reliable comparison we want all 48 relevant pairs solved and zero flips on unrelated pairs.
+
+The useful finding is that a later failure can be located from older activations and repaired selectively in a physical file. The next test for a verdict edit is whether it preserves sensitivity to a change in the evidence. A perfectly formed response can ignore the observation entirely.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

@@ -35,6 +35,9 @@ elif [[ "${1:-}" == "--budget-cases" || "${1:-}" == "--origin-inputs" ]]; then
     mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
     ram=2g
     shift
+elif [[ "${1:-}" == "--digit-fit" ]]; then
+    script=dense_digit_fit.py
+    shift
 elif [[ "${1:-}" == "--clutter-fit" ]]; then
     script=dense_clutter_fit.py
     shift

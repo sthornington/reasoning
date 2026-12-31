@@ -508,6 +508,8 @@ def sequence_jobs():
                             import dense_deliberation_teacher
                             import dense_deliberation_tokens
                             import dense_deliberation_trial
+                            import dense_digit_fit
+                            import dense_digit_trial
                             import dense_family_trial
                             import dense_finish_context
                             import dense_finish_edit
@@ -1242,6 +1244,14 @@ def sequence_jobs():
                                     yield cl_use[6]
                                     yield mask_transfer[2]
                                     yield cl_test[7]
+                                    yield from dense_digit_fit.jobs()
+                                    guarded = dense_digit_trial
+                                    digit_checks = list(guarded.jobs(verdict.BOUND))
+                                    digit_new = list(guarded.heldout())
+                                    yield from digit_checks[:4]
+                                    yield digit_new[0]
+                                    yield digit_new[1]
+                                    yield from digit_checks[4:]
                                     yield cl_test[4]
                                     yield cl_test[8]
                                     yield extra_contexts[7]
@@ -1253,6 +1263,8 @@ def sequence_jobs():
                                     cl_play = list(dense_clutter_control.jobs(dense_clutter_control.PLAY))
                                     yield cl_play[0]
                                     yield extra_contexts[13]
+                                    yield from digit_new[2:]
+                                    yield from guarded.jobs(verdict.TRANSFER)
                                     yield from new_23[taught.CAPTURE][1:]
                                     yield from new_23[taught.FIT][1:]
                                     for index, work in enumerate(new_23[verdict.BOUND]):
@@ -1318,6 +1330,7 @@ def sequence_jobs():
                                     for j in (3, 4, 5, 7, 8, 9):
                                         yield cl_use[j]
                                     yield from cl_play[1:]
+                                    yield from guarded.jobs(guarded.PLAY)
                                     yield from dense_split_broad.jobs()
                                     yield from sorted_transfer[4:]
                                     for j, work in enumerate(budget_transfer):
