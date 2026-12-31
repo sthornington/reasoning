@@ -579,6 +579,7 @@ def sequence_jobs():
                             import dense_origin
                             import dense_output_path
                             import dense_output_trial
+                            import dense_pair_sweep
                             import dense_paired_trial
                             import dense_paired_verdict
                             import dense_parallel
@@ -1275,6 +1276,7 @@ def sequence_jobs():
                                     yield dense_response_reference.job()
                                     yield parcels[15]
                                     yield new_23[taught.PLAY][0]
+                                    yield from dense_pair_sweep.jobs()
                                     yield from answer_response[4:6]
                                     yield from paired_response[4:6]
                                     yield from parcels[5:9]
