@@ -55008,6 +55008,79 @@ Timing covers all 384 attempts per order. Buffers are in MiB. guided-23 failed t
 | peak-23/zero | first | 2632769536 | 1260808832 | 3334.90 | 3828 | 13.54 |
 | peak-23/zero | reverse | 2632769536 | 1260808832 | 3334.90 | 3828 | 13.69 |
 
+**Does activating the edit on the instructions prevent the rescue?** [Switch the learned update independently on either side of the changed digit](ACTIVATIONS.md#did-the-learned-edit-change-too-much-of-the-prompt). Prefix and suffix use the learned edit in only one region. Whole uses it everywhere. Donor uses Wide values only from the digit onward. Mixed adds the prefix edit to Donor. Gain and Lost count the net conflict gain and individual same-answer losses on removing the prefix edit. A and B are the two orders.
+
+| Set | Layout | Change | Direction | Conflict | A | B | Equal | Gain | Lost | Pass |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| first | guided-23 | wide | 96 | 74 | 74 | 76 | 63 | — | — | — |
+| first | guided-23 | standard | 76 | 0 | 0 | 0 | 48 | — | — | — |
+| first | guided-23 | prefix | 74 | 0 | 0 | 0 | 48 | — | — | — |
+| first | guided-23 | suffix | 76 | 0 | 0 | 0 | 48 | 0 | 0 | no |
+| first | guided-23 | whole | 77 | 0 | 0 | 0 | 48 | — | — | — |
+| first | guided-23 | donor | 96 | 91 | 92 | 92 | 54 | -5 | 0 | no |
+| first | guided-23 | mixed | 96 | 96 | 96 | 96 | 48 | — | — | — |
+| first | peak-23 | wide | 96 | 74 | 74 | 76 | 63 | — | — | — |
+| first | peak-23 | standard | 40 | 0 | 0 | 0 | 48 | — | — | — |
+| first | peak-23 | prefix | 46 | 0 | 0 | 0 | 48 | — | — | — |
+| first | peak-23 | suffix | 39 | 0 | 0 | 0 | 48 | 0 | 0 | no |
+| first | peak-23 | whole | 31 | 0 | 0 | 0 | 48 | — | — | — |
+| first | peak-23 | donor | 96 | 4 | 4 | 4 | 48 | -2 | 2 | no |
+| first | peak-23 | mixed | 93 | 6 | 6 | 6 | 50 | — | — | — |
+| last | guided-23 | wide | 96 | 82 | 82 | 82 | 64 | — | — | — |
+| last | guided-23 | standard | 79 | 0 | 0 | 0 | 48 | — | — | — |
+| last | guided-23 | prefix | 77 | 0 | 0 | 0 | 48 | — | — | — |
+| last | guided-23 | suffix | 67 | 0 | 0 | 0 | 48 | 0 | 0 | no |
+| last | guided-23 | whole | 72 | 0 | 0 | 0 | 48 | — | — | — |
+| last | guided-23 | donor | 96 | 95 | 95 | 95 | 55 | -1 | 2 | no |
+| last | guided-23 | mixed | 96 | 96 | 96 | 96 | 53 | — | — | — |
+| last | peak-23 | wide | 96 | 82 | 82 | 82 | 64 | — | — | — |
+| last | peak-23 | standard | 36 | 0 | 0 | 0 | 48 | — | — | — |
+| last | peak-23 | prefix | 39 | 0 | 0 | 0 | 48 | — | — | — |
+| last | peak-23 | suffix | 33 | 0 | 1 | 0 | 48 | 0 | 0 | no |
+| last | peak-23 | whole | 30 | 0 | 0 | 0 | 48 | — | — | — |
+| last | peak-23 | donor | 94 | 2 | 2 | 2 | 48 | 2 | 0 | no |
+| last | peak-23 | mixed | 92 | 0 | 1 | 0 | 48 | — | — | — |
+
+**Can the citation and comparison improvements coexist in one student?** [Use one adapter for both computations](ACTIVATIONS.md#can-the-earlier-verdict-and-the-newer-citations-coexist-in-one-file). Each row covers 384 replies. Gained and Lost compare with the product trained from the 120B teacher. Missed counts teacher successes. Conflict and Equal require both complete replies.
+
+| Layout | File | Valid | Correct | Cited | Solved | Conflict | Equal | Gained | Lost | Missed 24 | Missed 768 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | guided-23-product | 378 | 367 | 354 | 344 | 68 | 86 | 0 | 0 | 40 | 40 |
+| guided-23 | zero | 378 | 367 | 354 | 344 | 68 | 86 | 0 | 0 | 40 | 40 |
+| guided-23 | center | 384 | 309 | 377 | 304 | 71 | 62 | 33 | 73 | 80 | 80 |
+| guided-23 | negative | 344 | 249 | 320 | 236 | 17 | 64 | 4 | 112 | 144 | 148 |
+| guided-23 | mismatch | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 344 | 376 | 384 |
+| peak-23 | peak-23-product | 384 | 346 | 289 | 262 | 40 | 50 | 0 | 0 | 121 | 122 |
+| peak-23 | zero | 384 | 346 | 289 | 262 | 40 | 50 | 0 | 0 | 121 | 122 |
+| peak-23 | center | 380 | 214 | 368 | 205 | 11 | 53 | 84 | 141 | 171 | 179 |
+| peak-23 | negative | 278 | 151 | 45 | 45 | 0 | 4 | 5 | 222 | 333 | 339 |
+| peak-23 | mismatch | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 262 | 376 | 384 |
+
+Each timing includes 768 prompts per order. guided-23 failed the single-file test. peak-23 failed the single-file test.
+
+| File | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---:|---:|---:|---:|---:|
+| guided-23/guided-23-product | first | 2632359936 | 1259986304 | 3334.12 | 7669 | 26.30 |
+| guided-23/guided-23-product | reverse | 2632359936 | 1259986304 | 3334.12 | 7669 | 26.25 |
+| guided-23/zero | first | 2632769536 | 1260808832 | 3334.90 | 7669 | 27.39 |
+| guided-23/zero | reverse | 2632769536 | 1260808832 | 3334.90 | 7669 | 27.55 |
+| guided-23/center | first | 2632769536 | 1260808832 | 3334.90 | 7678 | 27.85 |
+| guided-23/center | reverse | 2632769536 | 1260808832 | 3334.90 | 7678 | 27.64 |
+| guided-23/negative | first | 2632769536 | 1260808832 | 3334.90 | 7472 | 27.36 |
+| guided-23/negative | reverse | 2632769536 | 1260808832 | 3334.90 | 7472 | 27.23 |
+| guided-23/mismatch | first | 2632769536 | 1260808832 | 3334.90 | 18432 | 36.34 |
+| guided-23/mismatch | reverse | 2632769536 | 1260808832 | 3334.90 | 18432 | 36.29 |
+| peak-23/peak-23-product | first | 2632359936 | 1259986304 | 3334.12 | 7680 | 25.59 |
+| peak-23/peak-23-product | reverse | 2632359936 | 1259986304 | 3334.12 | 7680 | 25.48 |
+| peak-23/zero | first | 2632769536 | 1260808832 | 3334.90 | 7680 | 26.54 |
+| peak-23/zero | reverse | 2632769536 | 1260808832 | 3334.90 | 7680 | 26.31 |
+| peak-23/center | first | 2632769536 | 1260808832 | 3334.90 | 7584 | 27.07 |
+| peak-23/center | reverse | 2632769536 | 1260808832 | 3334.90 | 7584 | 26.45 |
+| peak-23/negative | first | 2632769536 | 1260808832 | 3334.90 | 7754 | 27.30 |
+| peak-23/negative | reverse | 2632769536 | 1260808832 | 3334.90 | 7754 | 27.43 |
+| peak-23/mismatch | first | 2632769536 | 1260808832 | 3334.90 | 14111 | 35.01 |
+| peak-23/mismatch | reverse | 2632769536 | 1260808832 | 3334.90 | 14111 | 35.04 |
+
 **Did switching months still reverse the answer in the new wording?** Exploratory breakdown. Change only the month digit, keeping the two reports and question identical. Both answers must change correctly. Each column covers 96 pairs. Normal presents the reading first and reversed presents the cutoff first.
 
 | File | Normal verdicts | Reversed verdicts | Normal complete | Reversed complete |
@@ -55024,6 +55097,21 @@ Timing covers all 384 attempts per order. Buffers are in MiB. guided-23 failed t
 | peak-23/center | 0 | 0 | 0 | 0 |
 | peak-23/mismatch | 0 | 0 | 0 | 0 |
 | peak-23/zero | 0 | 0 | 0 | 0 |
+
+**Is rank four at every layer the best use of 100 directions?** [Allocate after two reciprocal four-station fits](ACTIVATIONS.md#is-uniform-rank-a-bottleneck-in-transferring-attention-values). Error divides squared error by total target energy per layer on four other fitting stations. Difference, mean and guard sum to total. Final overlaps those contributions. Up counts stations improved over uniform. Selected requires five percent lower error, a win over rotation and gains at three stations. Sixteen must remove half the error gap to unrestricted ridge. These are activation errors on donor-assisted inputs.
+
+| File | Allocation | Rank sum | Layers | Error | Difference | Mean | Guard | Final | Up | Pass |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| guided-23 | selected | 100 | 25 | 0.30116 | 0.13693 | 0.16416 | 0.00006 | 0.01075 | 0 | no |
+| guided-23 | rotated | 100 | 25 | 0.30116 | 0.13693 | 0.16416 | 0.00006 | 0.01075 | — | — |
+| guided-23 | uniform | 100 | 25 | 0.30116 | 0.13693 | 0.16416 | 0.00006 | 0.01075 | — | — |
+| guided-23 | sixteen | 400 | 25 | 0.14596 | 0.06075 | 0.08499 | 0.00022 | 0.00980 | — | yes |
+| guided-23 | unrestricted | — | — | 0.10264 | 0.03961 | 0.06240 | 0.00063 | 0.00235 | — | — |
+| peak-23 | selected | 100 | 25 | 0.32972 | 0.13293 | 0.19672 | 0.00007 | 0.01041 | 0 | no |
+| peak-23 | rotated | 100 | 25 | 0.32972 | 0.13293 | 0.19672 | 0.00007 | 0.01041 | — | — |
+| peak-23 | uniform | 100 | 25 | 0.32972 | 0.13293 | 0.19672 | 0.00007 | 0.01041 | — | — |
+| peak-23 | sixteen | 400 | 25 | 0.17305 | 0.06609 | 0.10670 | 0.00026 | 0.00891 | — | yes |
+| peak-23 | unrestricted | — | — | 0.12644 | 0.04439 | 0.08133 | 0.00073 | 0.00246 | — | — |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

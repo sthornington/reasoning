@@ -58,6 +58,12 @@ elif [[ "${1:-}" == "--game-certainty" ]]; then
 elif [[ "${1:-}" == "--value-product" ]]; then
     script=dense_value_product.py
     shift
+elif [[ "${1:-}" == "--value-sixteen" ]]; then
+    script=dense_value_sixteen.py
+    shift
+elif [[ "${1:-}" == "--value-ranks" ]]; then
+    script=dense_value_ranks.py
+    shift
 elif [[ "${1:-}" == "--value-write" ]]; then
     script=dense_value_write.py
     shift

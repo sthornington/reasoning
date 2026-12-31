@@ -41,11 +41,15 @@ import dense_selector_report as selector
 import dense_station_report as station
 import dense_sufficiency_fit as sufficiency
 import dense_value_binding as value_binding
+import dense_value_draw_report as value_draw
 import dense_value_lesson as value_lesson
 import dense_value_modes as value_modes
 import dense_value_order as value_order
 import dense_value_product as value_product
+import dense_value_ranks as value_ranks
 import dense_value_scope as value_scope
+import dense_value_sixteen as value_sixteen
+import dense_value_tools as value_tools
 import dense_value_trial as value_trial
 from followups import row
 
@@ -224,4 +228,8 @@ def report():
         *value_scope.report(),
         *value_product.report(),
         *value_binding.report(),
+        *value_ranks.report(),
+        *value_sixteen.report(),
+        *value_tools.report(),
+        *value_draw.report(),
     ]

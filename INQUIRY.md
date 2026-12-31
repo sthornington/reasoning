@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**Better citations cost both students correct decisions.** Combining two edits in a single model [cut complete answers from 344 to 304 on Guided and from 262 to 205 on Peak](#can-we-keep-the-better-verdicts-and-the-better-citations). The 120B teacher solved all 384 at the longer budget. We froze seven deployments for [a separate comparison on fresh reasoning problems and games](ACTIVATIONS.md#do-the-improved-citations-preserve-tool-use-and-broad-reasoning).
+
+**One student could use the donor's attention values far better than the other.** When the month changed, [Guided opened with two correct verdicts on 95 of 96 conflicts and Peak on two](#did-the-fit-damage-the-instructions). Both fell to zero with the learned correction alone. These opening verdicts omit citations.
+
 **The gain disappeared on a second task.** Guided's independent value edit went from [31 of 96 month changes on the original wording](#did-the-saved-attention-edit-work-alone) to [zero of 96 on a different set with the same operand order](#did-the-month-change-still-work-on-different-questions). The earlier [120B-trained comparison method](#what-did-the-120b-teacher-add) still leads on the original task with 68 and 40 pairs. Neither meets our conservation target.
 
 **Supplying the shared attention values during inference helped one student much more.** [Guided solved 82 of 96 conflicts with its opening verdicts. Peak solved one](#what-happens-if-we-change-the-part-both-questions-share). This intervention still required a 3.25B donor and two versions of the question.
@@ -13257,6 +13261,38 @@ The [planned check](ACTIVATIONS.md#can-the-independent-value-edit-handle-reverse
 **What if we keep the original test of two answers?** After inspecting the quartets, we paired questions that differed by just the month digit. There were 96 pairs per operand order. On the original order alone, the average-only Guided file got both verdicts right once and both complete submissions right zero times. No student in the table solved even one complete pair in either order. The longer-budget teacher solved all 96 pairs with the reading first and 77 with the cutoff first. The [aggregate measurements](reports/cognition.md) separate these pairs from the four-question groups.
 
 Peak's average-only edit gained 81 correct replies and lost 11 here. The improvement in individual answers and citations still leaves the model unable to follow a change of evidence consistently. We reject this edit as a general repair.
+
+### Did the fit damage the instructions?
+
+**Protecting the instructions did not rescue either student.** The live intervention starts at the changed month digit. The exported weights act everywhere. We [switched the learned edit on or off independently](ACTIVATIONS.md#did-the-learned-edit-change-too-much-of-the-prompt) before that digit and from the digit onward. Only the live intervention needed Wide running alongside the student.
+
+Each cell counts pairs out of 96 conflicts. Both opening verdicts had to be right in both request orders. These are separate sets of twelve stations. Only the first set supplied training activations. Both sets had already informed the investigation.
+
+| Values from the changed digit onward | Earlier positions | Guided fit | Guided check | Peak fit | Peak check |
+|---|---|---:|---:|---:|---:|
+| Original | Original or learned | 0 | 0 | 0 | 0 |
+| Learned full correction | Original or learned | 0 | 0 | 0 | 0 |
+| Live Wide | Original | 91 | 95 | 4 | 2 |
+| Live Wide | Learned | 96 | 96 | 6 | 0 |
+
+Wide itself solved 74 and 82. On the check stations where the two answers should agree, Guided with the live donor and original instructions solved 55 of 96, compared with Wide's 64. A strong result on changes alone can conceal a tendency to change too often. No run here establishes that the student can cite the right evidence independently.
+
+**Could we spend the same adapter budget more effectively?** We [allocated 100 directions over 25 layers](ACTIVATIONS.md#is-uniform-rank-a-bottleneck-in-transferring-attention-values) using eight fitting stations. The best allocation in the tested grid was four per layer for both students. On the remaining four fitting stations, increasing every layer to sixteen reduced relative squared error from 0.301 to 0.146 on Guided and 0.330 to 0.173 on Peak. These measurements cover three selected positions per layer and a guard, with earlier layers receiving donor help. The [independent test](ACTIVATIONS.md#does-a-closer-fit-to-attention-values-restore-decisions) asks whether the improvement survives when every layer has to work with the student's own activations.
+
+### Can we keep the better verdicts and the better citations?
+
+**Both combinations failed.** On the original check stations, combining the two models' best outputs after generation looked promising. To test deployment we [stored both edits in one model](ACTIVATIONS.md#can-the-earlier-verdict-and-the-newer-citations-coexist-in-one-file). The student made one decision and supplied its own citation. It had no second model. The zero edit reproduced the starting replies exactly. The matched controls and timing are in the [measurement tables](reports/cognition.md).
+
+| Student and edit | Right verdict /384 | Right citation /384 | Complete /384 | Conflicts /96 | Same answer /96 | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Guided product | 367 | 354 | 344 | 68 | 86 | — | — |
+| Guided combined | 309 | 377 | 304 | 71 | 62 | 33 | 73 |
+| Peak product | 346 | 289 | 262 | 40 | 50 | — | — |
+| Peak combined | 214 | 368 | 205 | 11 | 53 | 84 | 141 |
+
+Gains and losses count individual complete answers against the corresponding product. A pair requires both answers and both citations. Guided solved three more conflicting pairs while losing 24 on pairs that should agree. The longer-budget teacher solved all 384, leaving 80 and 179 teacher successes missing from the combined students.
+
+Each combination added 409,600 stored parameters and 822,528 bytes, bringing its model and adapter to 1,260,808,832 bytes. The larger file and the losses rule out replacing the product with either combination on these results. We retained them as experimental controls for autonomous searches and broader reasoning.
 
 ### Does getting a valid answer back mean the reasoning survived?
 
