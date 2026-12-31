@@ -577,7 +577,9 @@ def sequence_jobs():
                             import dense_interior_tools
                             import dense_isolated_trial
                             import dense_joint_deadline
+                            import dense_joint_memory
                             import dense_joint_native
+                            import dense_joint_prefix
                             import dense_joint_sorted_trial
                             import dense_joint_trial
                             import dense_layer_two
@@ -1505,11 +1507,19 @@ def sequence_jobs():
                                     channel_trials = tuple(dense_channel_trial.jobs())
                                     yield from channel_trials[:4]
                                     yield from deadlines[3:5]
+                                    memory_tests = tuple(dense_joint_memory.jobs())
+                                    yield from memory_tests[:2]
                                     yield from sorted_trials[6:14]
+                                    yield from memory_tests[3:4]
+                                    prefix_tests = tuple(dense_joint_prefix.jobs())
+                                    yield from prefix_tests[:2]
+                                    yield from memory_tests[2:3]
+                                    yield from prefix_tests[2:]
                                     yield from bridges[11:13]
                                     yield from sorted_trials[14:16]
                                     yield from channel_trials[4:12]
                                     yield from deadlines[5:9]
+                                    yield from memory_tests[4:5]
                                     yield from new_comparison[7:]
                                     yield from structure_repair[3:]
                                     yield from structure_drift[2:]
@@ -1517,6 +1527,7 @@ def sequence_jobs():
                                     yield from sorted_trials[16:20]
                                     yield from channel_trials[12:32]
                                     yield from deadlines[9:13]
+                                    yield from memory_tests[5:]
                                     yield from fresh_files[7:9]
                                     yield from sorted_trials[20:]
                                     yield from channel_trials[32:]

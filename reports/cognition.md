@@ -56533,6 +56533,14 @@ Completed tasks use the same teacher and budgets as the adapter comparison. Tool
 | parent | start | reading | 40 | 40 | 8 | 0 | 1 | 2 | 0 | 0 | 0 | 0 |
 | parent | body | search | 136 | 132 | 56 | 4 | 3 | 3 | 0 | 0 | 19 | 7 |
 | parent | body | reading | 41 | 41 | 7 | 0 | 1 | 1 | 0 | 0 | 2 | 1 |
+| parent | soft | search | 140 | 136 | 52 | 4 | 6 | 2 | 0 | 0 | 17 | 1 |
+| parent | soft | reading | 42 | 42 | 6 | 0 | 1 | 0 | 0 | 0 | 2 | 0 |
+| parent | hard | search | 141 | 137 | 51 | 4 | 8 | 3 | 0 | 0 | 20 | 3 |
+| parent | hard | reading | 41 | 41 | 7 | 0 | 2 | 2 | 0 | 0 | 2 | 1 |
+| parent | half | search | 140 | 136 | 52 | 4 | 6 | 2 | 0 | 0 | 18 | 2 |
+| parent | half | reading | 42 | 42 | 6 | 0 | 1 | 0 | 0 | 0 | 2 | 0 |
+| parent | restore | search | 136 | 132 | 56 | 4 | 0 | 0 | 0 | 0 | 19 | 7 |
+| parent | restore | reading | 41 | 41 | 7 | 0 | 0 | 0 | 0 | 0 | 2 | 1 |
 | drift | original | search | 106 | 104 | 84 | 2 | 0 | 0 | 14 | 44 | 11 | 5 |
 | drift | original | reading | 43 | 43 | 5 | 0 | 0 | 0 | 3 | 1 | 0 | 0 |
 | drift | early | search | 100 | 98 | 90 | 2 | 5 | 11 | 17 | 41 | 0 | 0 |
@@ -56543,6 +56551,14 @@ Completed tasks use the same teacher and budgets as the adapter comparison. Tool
 | drift | start | reading | 43 | 43 | 5 | 0 | 0 | 0 | 3 | 0 | 0 | 0 |
 | drift | body | search | 103 | 101 | 87 | 2 | 4 | 7 | 16 | 49 | 7 | 4 |
 | drift | body | reading | 43 | 43 | 5 | 0 | 0 | 0 | 3 | 1 | 0 | 0 |
+| drift | soft | search | 104 | 102 | 86 | 2 | 3 | 5 | 11 | 47 | 6 | 2 |
+| drift | soft | reading | 43 | 43 | 5 | 0 | 0 | 0 | 2 | 1 | 0 | 0 |
+| drift | hard | search | 107 | 105 | 83 | 2 | 10 | 9 | 10 | 44 | 11 | 4 |
+| drift | hard | reading | 43 | 43 | 5 | 0 | 0 | 0 | 3 | 1 | 0 | 0 |
+| drift | half | search | 102 | 100 | 88 | 2 | 3 | 7 | 11 | 49 | 4 | 2 |
+| drift | half | reading | 43 | 43 | 5 | 0 | 0 | 0 | 2 | 1 | 0 | 0 |
+| drift | restore | search | 106 | 104 | 84 | 2 | 0 | 0 | 14 | 44 | 11 | 5 |
+| drift | restore | reading | 43 | 43 | 5 | 0 | 0 | 0 | 3 | 1 | 0 | 0 |
 
 Buffer sums and measured call times use the same conventions as the adapter table. Both reasoning orders must agree.
 
@@ -56552,10 +56568,18 @@ Buffer sums and measured call times use the same conventions as the adapter tabl
 | parent | hold | tools | 3370.27 | 20.60 | — | — |
 | parent | start | tools | 3370.27 | 22.10 | — | — |
 | parent | body | tools | 3370.27 | 20.56 | — | — |
+| parent | soft | tools | 3370.27 | 21.26 | — | — |
+| parent | hard | tools | 3370.27 | 21.42 | — | — |
+| parent | half | tools | 3370.27 | 21.33 | — | — |
+| parent | restore | tools | 3370.27 | 20.62 | — | — |
 | drift | early | tools | 3248.43 | 19.79 | — | — |
 | drift | hold | tools | 3248.43 | 19.55 | — | — |
 | drift | start | tools | 3248.43 | 19.79 | — | — |
 | drift | body | tools | 3248.43 | 19.65 | — | — |
+| drift | soft | tools | 3248.43 | 19.66 | — | — |
+| drift | hard | tools | 3248.43 | 20.12 | — | — |
+| drift | half | tools | 3248.43 | 19.90 | — | — |
+| drift | restore | tools | 3248.43 | 18.70 | — | — |
 
 A pass requires extra teacher successes on each unaided draw, no original losses on any skill and exact rollback. Reasoning checks pending.
 
@@ -56679,6 +56703,10 @@ Next run each compact model on 256 diagnostic histories. Replace the layer 2 out
 | peak-16 | later | 21.914 | 0.722404 | 79.518 | 0.998352 | 96.43 |
 | guided-16 | first | 0.0328697 | 0.925499 | 0.935682 | 0.995054 | 95.23 |
 | guided-16 | later | 23.4845 | 0.81171 | 86.2714 | 1.02123 | 95.23 |
+| peak-23 | first | 0.0415917 | 0.903976 | 0.851875 | 1.00001 | 109.14 |
+| peak-23 | later | 18.3429 | 0.778547 | 67.4644 | 1.00006 | 109.14 |
+| guided-23 | first | 0.060638 | 0.905053 | 0.834873 | 0.999705 | 111.63 |
+| guided-23 | later | 12.5053 | 0.832489 | 44.1748 | 0.999768 | 111.63 |
 
 The next comparison separates size from direction. Treat the 256 final-state changes from Hold as a single vector. Compare its length and cosine with the first-token transplant. A perfect match has length ratio and cosine both equal to one.
 
@@ -56692,6 +56720,14 @@ The next comparison separates size from direction. Treat the 256 final-state cha
 | guided-16 | body | 0.20523 | 0.284122 |
 | guided-16 | plus | 1.87775 | 0.956 |
 | guided-16 | minus | 0.096729 | 0.0739324 |
+| peak-23 | start | 0.969321 | 0.979031 |
+| peak-23 | body | 0.22205 | 0.327246 |
+| peak-23 | plus | 1.83072 | 0.955814 |
+| peak-23 | minus | 0.00718676 | 0.00317642 |
+| guided-23 | start | 0.978967 | 0.969256 |
+| guided-23 | body | 0.275703 | 0.310042 |
+| guided-23 | plus | 1.81211 | 0.951617 |
+| guided-23 | minus | 0.0117667 | 0.0183993 |
 
 Movement and flips use Hold as reference. The next four columns count changed next tokens against the sliced search adapter, labeled restore, in groups of 64 histories. Right, lost and gained refer to the first tool choice. These are single tokens without a complete search.
 
@@ -56723,6 +56759,54 @@ Movement and flips use Hold as reference. The next four columns count changed ne
 | guided-16 | minus | 1723.072 | 3 | 23 | 10 | 19 | 4 | 11 | 0 | 0 |
 | guided-16 | half | 197189 | 44 | 8 | 6 | 14 | 1 | 11 | 0 | 0 |
 | guided-16 | restore | 689703.2 | 57 | 0 | 0 | 0 | 0 | 11 | 0 | 0 |
+| peak-23 | early | 146581.1 | 30 | 56 | 6 | 7 | 18 | 25 | 6 | 6 |
+| peak-23 | hold | 0 | 0 | 56 | 6 | 7 | 6 | 25 | 2 | 2 |
+| peak-23 | first | 142712.1 | 29 | 56 | 7 | 7 | 16 | 26 | 5 | 6 |
+| peak-23 | later | 6858.451 | 1 | 56 | 6 | 7 | 5 | 25 | 2 | 2 |
+| peak-23 | all | 146581.1 | 30 | 56 | 6 | 7 | 18 | 25 | 6 | 6 |
+| peak-23 | self | 0 | 0 | 56 | 6 | 7 | 6 | 25 | 2 | 2 |
+| peak-23 | back | 0 | 0 | 56 | 6 | 7 | 6 | 25 | 2 | 2 |
+| peak-23 | start | 134089.9 | 31 | 56 | 7 | 7 | 20 | 23 | 8 | 6 |
+| peak-23 | body | 7036.615 | 3 | 56 | 7 | 7 | 8 | 26 | 2 | 3 |
+| peak-23 | plus | 478302.9 | 70 | 60 | 7 | 7 | 29 | 25 | 10 | 10 |
+| peak-23 | minus | 7.371005 | 0 | 56 | 6 | 7 | 6 | 25 | 2 | 2 |
+| peak-23 | half | 460066.5 | 50 | 15 | 3 | 6 | 7 | 28 | 1 | 4 |
+| peak-23 | restore | 1255758 | 75 | 0 | 0 | 0 | 0 | 25 | 0 | 0 |
+| guided-23 | early | 85600.77 | 12 | 64 | 12 | 15 | 13 | 23 | 8 | 0 |
+| guided-23 | hold | 0 | 0 | 64 | 10 | 13 | 7 | 28 | 3 | 0 |
+| guided-23 | first | 83085.05 | 11 | 64 | 12 | 14 | 11 | 24 | 7 | 0 |
+| guided-23 | later | 5975.109 | 4 | 64 | 10 | 13 | 9 | 26 | 5 | 0 |
+| guided-23 | all | 85600.77 | 12 | 64 | 12 | 15 | 13 | 23 | 8 | 0 |
+| guided-23 | self | 0 | 0 | 64 | 10 | 13 | 7 | 28 | 3 | 0 |
+| guided-23 | back | 0 | 0 | 64 | 10 | 13 | 7 | 28 | 3 | 0 |
+| guided-23 | start | 79626.7 | 11 | 64 | 12 | 14 | 11 | 24 | 7 | 0 |
+| guided-23 | body | 6315.464 | 2 | 64 | 11 | 13 | 8 | 27 | 4 | 0 |
+| guided-23 | plus | 272829.7 | 21 | 64 | 14 | 17 | 13 | 23 | 8 | 0 |
+| guided-23 | minus | 11.50348 | 0 | 64 | 10 | 13 | 7 | 28 | 3 | 0 |
+| guided-23 | half | 567702.3 | 60 | 46 | 0 | 8 | 8 | 27 | 4 | 0 |
+| guided-23 | restore | 1679255 | 94 | 0 | 0 | 0 | 0 | 31 | 0 | 0 |
+
+Complete decisions use the same compact file with the search adapter as reference. Keep, miss and extra use the 120B teacher. T+ and T− restrict student gains and losses to teacher successes. Reload requires the same search and reading trajectories. The two reasoning orders require both responses in each pair to be correct twice.
+
+| Allocation | Edit | Skill | Solved | Keep | Miss | Extra | Gain | Lost | T+ | T− |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| peak-16 | restore | search | 0 | 0 | 188 | 0 | 0 | 0 | 0 | 0 |
+| peak-16 | restore | reading | 0 | 0 | 48 | 0 | 0 | 0 | 0 | 0 |
+| guided-16 | restore | search | 0 | 0 | 188 | 0 | 0 | 0 | 0 | 0 |
+| guided-16 | restore | reading | 4 | 4 | 44 | 0 | 0 | 0 | 0 | 0 |
+| peak-23 | restore | search | 14 | 14 | 174 | 0 | 0 | 0 | 0 | 0 |
+| peak-23 | restore | reading | 24 | 24 | 24 | 0 | 0 | 0 | 0 | 0 |
+| guided-23 | restore | search | 36 | 36 | 152 | 0 | 0 | 0 | 0 | 0 |
+| guided-23 | restore | reading | 8 | 8 | 40 | 0 | 0 | 0 | 0 | 0 |
+
+Buffer sums and measured times by test and order. Repeat checks agreement across orders.
+
+| Allocation | Edit | Order | Repeat | MiB | Seconds | Tokens |
+|---|---|---|---|---:|---:|---:|
+| peak-16 | restore | tools | — | 2927.31 | 9.65 | — |
+| guided-16 | restore | tools | — | 2929.31 | 8.38 | — |
+| peak-23 | restore | tools | — | 3110.52 | 16.00 | — |
+| guided-23 | restore | tools | — | 3112.54 | 21.34 | — |
 
 **Can an earlier answer window recover decisions before the deadline?** [Controller comparison](ACTIVATIONS.md#how-much-time-does-joint-need-before-it-can-give-a-useful-answer) reserves the final 24 tokens and the same three-token transition. Keep and clip count the full teacher's unaided successes retained by the new controller or by truncating the original replies. Gains and losses compare with truncation on all 96 pairs. Tokens cover unaided questions per order.
 
@@ -56730,6 +56814,8 @@ Movement and flips use Hold as reference. The next four columns count changed ne
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | parent | joint | 128 | 94 | 3 | 2 | 0 | 3 | 0 | 20932 |
 | parent | restore | 128 | 95 | 10 | 7 | 7 | 0 | 0 | 10252 |
+| drift | joint | 128 | 95 | 3 | 3 | 0 | 3 | 0 | 20933 |
+| drift | restore | 128 | 91 | 6 | 3 | 4 | 0 | 1 | 11061 |
 
 Compare each shortened file with itself at 768 tokens. Keep, miss and extra use the full-budget teacher. T+ and T− restrict the gains and losses to teacher successes. A 768 row requires an exact response replay.
 
@@ -56757,6 +56843,28 @@ Compare each shortened file with itself at 768 tokens. Keep, miss and extra use 
 | parent | restore | 128 | games | 2 | 2 | 22 | 0 | 0 | 0 | 0 | 0 |
 | parent | restore | 128 | draw 1 | 7 | 5 | 34 | 2 | 0 | 0 | 0 | 0 |
 | parent | restore | 128 | draw 2 | 3 | 2 | 38 | 1 | 0 | 0 | 0 | 0 |
+| drift | joint | 128 | balance | 0 | 0 | 15 | 0 | 0 | 13 | 0 | 13 |
+| drift | joint | 128 | order | 0 | 0 | 16 | 0 | 0 | 7 | 0 | 7 |
+| drift | joint | 128 | grid | 0 | 0 | 16 | 0 | 0 | 11 | 0 | 11 |
+| drift | joint | 128 | evidence | 1 | 1 | 15 | 0 | 0 | 8 | 0 | 8 |
+| drift | joint | 128 | logic | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| drift | joint | 128 | riddle | 1 | 1 | 12 | 0 | 0 | 0 | 0 | 0 |
+| drift | joint | 128 | rule | 2 | 2 | 1 | 0 | 1 | 2 | 1 | 0 |
+| drift | joint | 128 | unaided | 3 | 3 | 76 | 0 | 1 | 33 | 1 | 31 |
+| drift | joint | 128 | games | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 0 |
+| drift | joint | 128 | draw 1 | 2 | 2 | 37 | 0 | 1 | 14 | 1 | 13 |
+| drift | joint | 128 | draw 2 | 1 | 1 | 39 | 0 | 0 | 19 | 0 | 18 |
+| drift | restore | 128 | balance | 0 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
+| drift | restore | 128 | order | 2 | 2 | 14 | 0 | 0 | 0 | 0 | 0 |
+| drift | restore | 128 | grid | 1 | 1 | 15 | 0 | 0 | 1 | 0 | 1 |
+| drift | restore | 128 | evidence | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| drift | restore | 128 | logic | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| drift | restore | 128 | riddle | 1 | 0 | 13 | 1 | 0 | 0 | 0 | 0 |
+| drift | restore | 128 | rule | 2 | 0 | 3 | 2 | 0 | 0 | 0 | 0 |
+| drift | restore | 128 | unaided | 6 | 3 | 76 | 3 | 0 | 1 | 0 | 1 |
+| drift | restore | 128 | games | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| drift | restore | 128 | draw 1 | 5 | 3 | 36 | 2 | 0 | 0 | 0 | 0 |
+| drift | restore | 128 | draw 2 | 1 | 0 | 40 | 1 | 0 | 1 | 0 | 1 |
 
 Both orders include all prompts and games. Repeat checks agreement across orders. Buffer sums are reported by the runtime.
 
@@ -56766,6 +56874,10 @@ Both orders include all prompts and games. Repeat checks agreement across orders
 | parent | joint | 128 | mixed | yes | 3,585.99 | 45.43 | 31982 |
 | parent | restore | 128 | first | yes | 3,585.38 | 29.26 | 12429 |
 | parent | restore | 128 | mixed | yes | 3,585.38 | 37.53 | 12429 |
+| drift | joint | 128 | first | yes | 3,464.65 | 40.95 | 31568 |
+| drift | joint | 128 | mixed | yes | 3,464.65 | 43.14 | 31568 |
+| drift | restore | 128 | first | yes | 3,464.05 | 29.80 | 13263 |
+| drift | restore | 128 | mixed | yes | 3,464.05 | 35.06 | 13263 |
 
 Game audit after inspecting the replies. Official scoring requires the exact three letters. Zero and one count legal exploratory moves before a failed test. Unfinished means the final response timed out. Spaces counts extra matches when removing only ordinary spaces. Wrong means a legal sequence of buttons in the wrong order or with wrong choices after removing spaces. Other includes invalid strings. Disagree means the two orders fall into different categories. The second line for a narrower file restricts the audit to strict wins lost from its wider counterpart.
 
@@ -56773,6 +56885,81 @@ Game audit after inspecting the replies. Official scoring requires the exact thr
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | parent | joint 128 | all | 24 | 0 | 0 | 0 | 0 | 5 | 7 | 12 | 0 |
 | parent | restore 128 | all | 24 | 0 | 6 | 0 | 2 | 0 | 14 | 2 | 0 |
+| drift | joint 128 | all | 24 | 0 | 0 | 0 | 1 | 8 | 7 | 8 | 0 |
+| drift | joint 128 | lost from parent | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| drift | restore 128 | all | 24 | 12 | 4 | 0 | 0 | 0 | 1 | 7 | 0 |
+| drift | restore 128 | lost from parent | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Can one width use the other width's work or its attention state?** [Exploratory crossover](ACTIVATIONS.md#does-narrowing-damage-the-work-its-attention-memory-or-the-final-answer). Wide is 3.25B Joint and narrow is 2.98B Joint. The first two game panels use the same cases with observations from either width. Eighteen histories coincide. Repeat uses the earlier 24 games with wide observations. Games here score the final answer conditional on the recorded observations. Each reasoning draw has 48 unaided pairs and eight evidence pairs. The teacher target stays fixed.
+
+Use the smaller file throughout as the reference. Replace only the model writing the work, only the model computing attention memory from the fixed work or only the model generating the answer. Gains and losses count teacher successes.
+
+| Panel | Skill | Teacher | Narrow kept | Work + | Work − | Memory + | Memory − | Answer + | Answer − |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide | games | 24 | 1 | 11 | 0 | 0 | 0 | 0 | 0 |
+| repeat | games | 24 | 1 | 10 | 1 | 0 | 0 | 0 | 0 |
+
+Start with the narrow file and change the three stages to wide in each of six orders. Each stage shows its mean change in teacher successes and the smallest and largest change. The three unrounded means sum to the wide minus narrow gap. A change that depends on order signals interaction between stages. Spaces is diagnostic.
+
+| Panel | Skill | Gap | Work mean | Min | Max | Memory mean | Min | Max | Answer mean | Min | Max |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide | games | 11 | 11.33 | 11 | 13 | 0.33 | 0 | 2 | -0.67 | -2 | 0 |
+| wide | spaces | 11 | 11.50 | 9 | 13 | 1.00 | 0 | 4 | -1.50 | -2 | 1 |
+| repeat | games | 11 | 10.17 | 9 | 11 | 0.67 | 0 | 2 | 0.17 | 0 | 1 |
+| repeat | spaces | 8 | 8.67 | 8 | 9 | -0.33 | -1 | 0 | -0.33 | -1 | 0 |
+
+Each row names the writer, the memory source and the answer reader. When the memory column names a subset, only that part comes from the wider encoder. All other memory stays narrow. Work ends before any answer token. Keep, miss and extra compare with the teacher. The last column allows removing ordinary spaces on games. Donor information would require a second model, so these rows measure interventions only.
+
+| Panel | Skill | Writer | Memory | Reader | Solved | Keep | Miss | Extra | Narrow + | Narrow − | Wide + | Wide − | Spaces allowed |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide | games | wide | wide | wide | 12 | 12 | 12 | 0 | 11 | 0 | 0 | 0 | 21 |
+| wide | games | wide | wide | narrow | 14 | 14 | 10 | 0 | 13 | 0 | 2 | 0 | 23 |
+| wide | games | wide | narrow | wide | 12 | 12 | 12 | 0 | 11 | 0 | 1 | 1 | 21 |
+| wide | games | wide | narrow | narrow | 12 | 12 | 12 | 0 | 11 | 0 | 2 | 2 | 23 |
+| wide | games | wide | keys | narrow | 13 | 13 | 11 | 0 | 12 | 0 | 2 | 1 | 23 |
+| wide | games | wide | values | narrow | 13 | 13 | 11 | 0 | 12 | 0 | 2 | 1 | 23 |
+| wide | games | wide | first 13 | narrow | 10 | 10 | 14 | 0 | 9 | 0 | 0 | 2 | 23 |
+| wide | games | wide | last 13 | narrow | 14 | 14 | 10 | 0 | 13 | 0 | 2 | 0 | 23 |
+| wide | games | narrow | wide | wide | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 11 | 12 |
+| wide | games | narrow | wide | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 11 | 11 |
+| wide | games | narrow | narrow | wide | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 11 | 8 |
+| wide | games | narrow | narrow | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 11 | 10 |
+| wide | games | narrow | keys | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 11 | 10 |
+| wide | games | narrow | values | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 11 | 10 |
+| wide | games | narrow | first 13 | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 11 | 10 |
+| wide | games | narrow | last 13 | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 11 | 11 |
+| repeat | games | wide | wide | wide | 12 | 12 | 12 | 0 | 12 | 1 | 0 | 0 | 24 |
+| repeat | games | wide | wide | narrow | 12 | 12 | 12 | 0 | 12 | 1 | 1 | 1 | 24 |
+| repeat | games | wide | narrow | wide | 11 | 11 | 13 | 0 | 11 | 1 | 1 | 2 | 24 |
+| repeat | games | wide | narrow | narrow | 10 | 10 | 14 | 0 | 10 | 1 | 1 | 3 | 24 |
+| repeat | games | wide | keys | narrow | 10 | 10 | 14 | 0 | 10 | 1 | 1 | 3 | 24 |
+| repeat | games | wide | values | narrow | 11 | 11 | 13 | 0 | 11 | 1 | 1 | 2 | 24 |
+| repeat | games | wide | first 13 | narrow | 10 | 10 | 14 | 0 | 10 | 1 | 1 | 3 | 24 |
+| repeat | games | wide | last 13 | narrow | 12 | 12 | 12 | 0 | 12 | 1 | 1 | 1 | 24 |
+| repeat | games | narrow | wide | wide | 1 | 1 | 23 | 0 | 0 | 0 | 1 | 12 | 15 |
+| repeat | games | narrow | wide | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 1 | 12 | 15 |
+| repeat | games | narrow | narrow | wide | 1 | 1 | 23 | 0 | 0 | 0 | 1 | 12 | 15 |
+| repeat | games | narrow | narrow | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 1 | 12 | 16 |
+| repeat | games | narrow | keys | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 1 | 12 | 16 |
+| repeat | games | narrow | values | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 1 | 12 | 15 |
+| repeat | games | narrow | first 13 | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 1 | 12 | 15 |
+| repeat | games | narrow | last 13 | narrow | 1 | 1 | 23 | 0 | 0 | 0 | 1 | 12 | 15 |
+
+Prefix tokens include the transition to the answer. Limit and early count forced closures at the work limit and after an early stop. Both unmodified endpoints reproduced their generated paths after replay. Each narrower cache was restored after the partial exchanges.
+
+| Panel | Writer | Prefix tokens | Limit | Early |
+|---|---|---:|---:|---:|
+| wide | wide | 12008 | 8 | 0 |
+| wide | narrow | 17268 | 23 | 0 |
+| repeat | wide | 12913 | 10 | 0 |
+| repeat | narrow | 16156 | 21 | 0 |
+
+Elapsed time includes both model loads, work generation, re-encoding, exchanges and rollback.
+
+| Panel | Prompts | Seconds |
+|---|---:|---:|
+| wide | 24 | 141.79 |
+| repeat | 24 | 142.12 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

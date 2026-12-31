@@ -1,10 +1,12 @@
 # Can the student conserve reasoning and tool use?
 
+**[Giving the smaller model the wider model's work](#does-the-smaller-model-lose-the-game-while-working-or-while-answering) raised exact final answers from one to twelve in 24 games and [from one to ten on a second panel](#did-the-work-transfer-repeat-on-different-games).** Changing the attention memory or final answer reader alone left it at one on each panel. The work itself may contain the solution. The [sorted weights](#does-sorting-the-adapter-directions-preserve-searches) improved net search scores at both widths under one method but still lost earlier successes.
+
+**[Four smaller files reproduced a first-token edit](#does-the-first-token-result-repeat-at-263b) within 3.27% to 6.06% relative squared error.** The underlying files still lost most of the wider model's [independent searches](#what-did-removing-feed-forward-channels-cost-on-complete-searches). At 2.63B the two channel layouts gave very different results for finding and reading evidence.
+
 **[The adapter gain repeated at 2.98B](#does-the-reasoning-gain-survive-a-real-width-cut).** Switching to Joint raised teacher successes retained from four to 33 of 79 unaided pairs. Narrowing Joint from 3.25B cost 12 teacher successes and gained three. It [lost eleven games](#why-did-the-smaller-model-lose-eleven-games), five to extra spaces and six to incorrect choices.
 
 **[Changing adapters on the same 3.25B base](#how-much-reasoning-comes-back-when-we-switch-adapters) raised the teacher successes retained from seven to 42 of 79 unaided pairs.** Joint kept 12 of 16 evidence pairs and 12 of 24 games. It lost 20 previously solved searches and solved no logic pairs. [Much of the gain arrived late](#could-joint-answer-sooner). At 256 tokens Joint had finished zero pairs.
-
-**[The 2.20B files reproduced the first-token intervention](#should-we-restore-the-missing-first-token-signal-after-pruning) with 3.27% and 3.29% relative squared error.** Restoring the wider model's response on recorded inputs raised the live errors to 88.31% and 93.57%. The original weight change added no correct first tool choices on either layout.
 
 **[A weight change reproduced the first-token intervention](#can-a-static-weight-change-reproduce-the-first-token-intervention) closely at both widths.** Keeping the original layer 2 while exchanging fourteen other sites [raised completed searches](#did-protecting-the-first-token-save-complete-searches) from 124 to 137 on the wider file and from 100 to 104 on Drift. Relative to the original search adapter the two edits still lost one and six earlier successes. Full reasoning tests of these edits are pending.
 
@@ -1376,6 +1378,15 @@ The search adapter spent 20,493 tokens at full allowance. Joint spent 115,475. T
 
 The short Joint run lost 41 of its 42 previous teacher successes and added one. It spent about as many unaided tokens as Search at the full allowance. At the same 128-token limit Search kept all its original successes while using about half as many unaided tokens. Both files agreed across request orders. The [per-skill results](reports/cognition.md) include complete measurements for questions and games. We still need the intermediate limits and a full-budget reload. A shorter final-answer deadline saves generation time here without reducing the file or its runtime buffers.
 
+**The short-budget result also shows up at 2.98B.** Joint retained only three teacher successes at 128 tokens, down from 33. It lost 31 and gained one. It retained one of 16 supplied-evidence pairs and one of 24 games. The search adapter retained three teacher successes, all on different problems. It kept no evidence pairs or games at either limit. Neither adapter improved retention on the logic problems.
+
+| 2.98B adapter | Limit | Unaided tokens | Pairs finished | Pairs solved | Teacher wins kept |
+|---|---:|---:|---:|---:|---:|
+| Search | 768 | 38,094 | 93 | 7 | 4 |
+| Search | 128 | 11,061 | 91 | 6 | 3 |
+| Joint | 768 | 107,945 | 95 | 35 | 33 |
+| Joint | 128 | 20,933 | 95 | 3 | 3 |
+
 ### Should we restore the missing first-token signal after pruning?
 
 Four physically smaller files keep the same 3,072 residual channels. Peak and Guided assign different numbers of feed-forward channels to each layer. We reproduced all the original adapter factors from the saved channel lists before transferring the new edits. The [test](ACTIVATIONS.md#does-the-first-token-edit-survive-removal-of-feed-forward-channels) changes no file sizes.
@@ -1404,6 +1415,91 @@ The weights that best matched the wider response on recorded inputs overshot the
 **The same prediction held on 2.20B Guided.** The sliced edit had 3.29% relative squared error, a length ratio of 0.99 and a cosine of 0.983. Restoring the missing response gave 93.57% error and a length ratio of 1.88. Both layouts kept the same copy of the duplicated channel. They also used the same 256 diagnostic histories. This tests transfer across layouts within one family.
 
 We reproduced the reference scores on an independent load and verified the self-swap, rollback and eight repeated histories in both files. On 64 first tool choices, Peak scored zero throughout. Guided retained its original eleven correct choices with the sliced edit. The correction lost four and added none. The [complete search and reading tests](reports/cognition.md) use independent generation.
+
+### Does the first-token result repeat at 2.63B?
+
+Yes for the activation effect. We reused the 256 histories and the same fitted direction. Slicing that direction to the surviving channels came closer to the first-position intervention than either restoring its original magnitude or keeping only the perpendicular component. This held in four files at two parameter counts. All four shared the same duplicated first-position signal in the original model. None of these comparisons tests another model family.
+
+| File | Sliced Start error | Restored magnitude error | Perpendicular error | Sliced length ratio | Restored length ratio |
+|---|---:|---:|---:|---:|---:|
+| Peak 2.20B | 3.27% | 88.31% | 89.99% | 0.97 | 1.82 |
+| Guided 2.20B | 3.29% | 93.57% | 92.55% | 0.99 | 1.88 |
+| Peak 2.63B | 4.16% | 85.19% | 90.40% | 0.97 | 1.83 |
+| Guided 2.63B | 6.06% | 83.49% | 90.51% | 0.98 | 1.81 |
+
+At 2.63B the sliced edit reduced correct first actions from 25 to 23 for Peak and from 31 to 24 for Guided. In comparison with the compact search adapters, this includes other adapter changes at fourteen sites. The [intervention table](reports/cognition.md) separates these effects by comparing Start with Hold. Reproducing a local intervention does not by itself show that we chose a useful intervention.
+
+### What did removing feed-forward channels cost on complete searches?
+
+These are the reloaded search adapters before the new edits. Each model performed all 192 searches and 48 supplied readings. Runs with fewer valid actions can end sooner. The reported seconds cover calls in both catalogs. Buffers are the sum of named runtime allocations.
+
+| File | Bytes with adapter | Buffers MiB | Seconds | Searches | Teacher wins kept /188 | Readings /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original 3.25B | 1,523,447,040 | 3,370.27 | 20.48 | 136 | 132 | 41 |
+| Drift 2.98B | 1,397,241,088 | 3,248.43 | 18.83 | 106 | 104 | 43 |
+| Peak 2.63B | 1,259,541,888 | 3,110.52 | 16.00 | 14 | 14 | 24 |
+| Guided 2.63B | 1,259,541,888 | 3,112.54 | 21.34 | 36 | 36 | 8 |
+| Peak 2.20B | 1,074,808,192 | 2,927.31 | 9.65 | 0 | 0 | 0 |
+| Guided 2.20B | 1,074,808,192 | 2,929.31 | 8.38 | 0 | 0 | 4 |
+
+At 2.63B, Peak lost 127 of the wider file's 136 searches and added five. Guided lost 105 and added five. Peak lost 19 of the wider file's 41 reading successes and added two. Guided lost 34 and added one. Allocating the same storage differently therefore changed which capabilities survived. Neither allocation met the preservation goal. At 2.20B neither file finished any search successfully.
+
+### Does the smaller model lose the game while working or while answering?
+
+**On the first panel, changing who did the work made the largest difference.** We fixed the two observations from each game played by the wider Joint model. We then generated the work leading up to the answer with either model. A second pass with either model read those same tokens and stored the attention keys and values. Either model could then use that memory to give its answer. The two models retain the same attention head dimensions despite different residual widths.
+
+We supplied no final answer tokens. The work can contain an inferred solution or a plan for formatting it. It also determines when to stop working. The [crossover](ACTIVATIONS.md#does-narrowing-damage-the-work-its-attention-memory-or-the-final-answer) tests where the difference appears. Any combination involving the wider donor still needs that model.
+
+| Work writer | Memory encoder | Answer reader | Exact /24 | Ignoring spaces /24 |
+|---|---|---|---:|---:|
+| Narrow | Narrow | Narrow | 1 | 10 |
+| Narrow | Wide | Narrow | 1 | 11 |
+| Narrow | Narrow | Wide | 1 | 8 |
+| Narrow | Wide | Wide | 1 | 12 |
+| Wide | Narrow | Narrow | 12 | 23 |
+| Wide | Wide | Narrow | 14 | 23 |
+| Wide | Narrow | Wide | 12 | 21 |
+| Wide | Wide | Wide | 12 | 21 |
+
+Switching only the writer from 2.98B to 3.25B added eleven exact answers and kept the one original success. Equal totals still hide different errors. The combination with wider work and smaller memory and reader shared ten exact successes with the entirely wider model. On narrow work, supplying the wider keys, values, first thirteen layers or last thirteen layers separately gave one exact answer in each condition.
+
+Across all six orders of switching the writer, memory encoder and reader from narrow to wide, the writer added 11 to 13 exact answers. Changing who encoded the tokens added zero to two. Changing the reader cost up to two and never improved the exact total. In the seven games where both writers hit the same work limit, the small model with its own work had zero exact answers and one correct sequence after removing spaces. With the wider work it gave three exact answers and all seven sequences correctly after removing spaces. These seven were selected by the models' stopping behavior.
+
+We verified all 42 available original replies for matching prompts, re-created both native token paths and checked rollback. These are final responses conditional on supplied observations. The original autonomous scores remain unchanged. The [next test](ACTIVATIONS.md#can-a-few-early-decisions-replace-the-wider-models-complete-work) limits the donor to a few early decisions and compares with a different game using the same buttons.
+
+### Did the work transfer repeat on different games?
+
+**Yes. Switching the work writer had the largest effect on both panels.** The second panel uses 24 different games from an earlier evaluation. Both use the 3.25B model's two observations in each game. Every row below uses the 2.98B student except at the named stages. The original 120B teacher won all the games on both panels.
+
+| Stages supplied by 3.25B Joint | First panel exact /24 | Second panel exact /24 | First ignoring spaces | Second ignoring spaces |
+|---|---:|---:|---:|---:|
+| None | 1 | 1 | 10 | 16 |
+| Memory only | 1 | 1 | 11 | 15 |
+| Answer only | 1 | 1 | 8 | 15 |
+| Work only | 12 | 10 | 23 | 24 |
+| Work and memory | 14 | 12 | 23 | 24 |
+| All three | 12 | 12 | 21 | 24 |
+
+On the second panel wider work added ten exact answers but lost the smaller model's one original success. When we switched the three stages in all six possible orders, changing the writer added nine to eleven exact answers. Changing the memory added zero to two, and changing the reader added zero or one. The direction of the writer effect survived removing spaces. Switching the last thirteen layers of attention memory helped the smaller reader by two exact answers on each panel when it already had the wider work. Without that work the same memory exchange added no exact answers.
+
+The wider model also used fewer work tokens on these games. The first panel took 12,008 tokens including transitions versus 17,268 in the smaller model. The second took 12,913 versus 16,156. These are two panels on one game family. The comparisons use privileged work and fixed observations. They identify a stage to investigate for compression, and do not establish that the smaller file can produce the useful work independently. See the [stage combinations and rollback checks](reports/cognition.md).
+
+### Does sorting the adapter directions preserve searches?
+
+The [four-direction experiment](#does-sorting-the-four-directions-protect-both-tasks) found a soft fit with lower activation error on work histories. Hard keeps two directions. Half takes the plain midpoint. The following comparisons use fully generated searches from the exported files, with the same number of stored parameters and bytes within each width.
+
+| Width | Edit | Searches /192 | Teacher wins kept /188 | Gained | Lost | Readings /48 | Readings gained | Readings lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 3.25B | Original | 136 | 132 | — | — | 41 | — | — |
+| 3.25B | Soft | 140 | 136 | 6 | 2 | 42 | 1 | 0 |
+| 3.25B | Hard | 141 | 137 | 8 | 3 | 41 | 2 | 2 |
+| 3.25B | Half | 140 | 136 | 6 | 2 | 42 | 1 | 0 |
+| 2.98B | Original | 106 | 104 | — | — | 43 | — | — |
+| 2.98B | Soft | 104 | 102 | 3 | 5 | 43 | 0 | 0 |
+| 2.98B | Hard | 107 | 105 | 10 | 9 | 43 | 0 | 0 |
+| 2.98B | Half | 102 | 100 | 3 | 7 | 43 | 0 | 0 |
+
+**Hard improved net search scores at both widths but lost three previous searches on one and nine on the other.** Both original models missed 42 of the same searches. Hard recovered two of those in each model, with no shared recovery. The comparison has too few gains in that subset to establish whether a common mechanism transfers. Reloading the original adapter reproduced both catalog runs at each width. The [measurements](reports/cognition.md) include timings and buffer use. The unaided reasoning checks remain pending.
 
 ## What can we repeat across students and teachers?
 
