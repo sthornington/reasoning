@@ -619,6 +619,7 @@ def sequence_jobs():
                             import dense_recover_hidden
                             import dense_recover_pack
                             import dense_recover_trial
+                            import dense_region_sweep
                             import dense_repack
                             import dense_repair_year
                             import dense_reply_audit
@@ -645,6 +646,7 @@ def sequence_jobs():
                             import dense_scale_train
                             import dense_scale_trial
                             import dense_select
+                            import dense_selector_probe
                             import dense_sensitivity
                             import dense_sensitivity_trial
                             import dense_session_switch
@@ -1279,7 +1281,17 @@ def sequence_jobs():
                                     yield new_23[taught.PLAY][0]
                                     yield from dense_pair_sweep.jobs()
                                     inheritance = list(dense_inherit_trial.sequence())
-                                    yield from inheritance[:14]
+                                    yield from inheritance[:8]
+                                    regional = list(dense_region_sweep.jobs())
+                                    yield regional[0]
+                                    selectors = list(dense_selector_probe.jobs())
+                                    yield from selectors[:8]
+                                    yield from inheritance[8:11]
+                                    yield selectors[8]
+                                    yield regional[3]
+                                    yield from inheritance[11:14]
+                                    yield from regional[1:3]
+                                    yield from selectors[9:11]
                                     yield from answer_response[4:6]
                                     yield from paired_response[4:6]
                                     yield from inheritance[14:26]
@@ -1291,6 +1303,7 @@ def sequence_jobs():
                                     yield cl_play[0]
                                     yield extra_contexts[13]
                                     yield parcels[16]
+                                    yield selectors[11]
                                     yield from inheritance[28:30]
                                     yield from answer_response[6:]
                                     yield from paired_response[6:]

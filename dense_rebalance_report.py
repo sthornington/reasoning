@@ -11,7 +11,9 @@ import dense_rebalance_margin as margins
 import dense_rebalance_scale as scale
 import dense_rebalance_transfer as compare
 import dense_rebalance_trial as deploy
+import dense_region_report as regions
 import dense_response_report as response
+import dense_selector_report as selector
 from followups import row
 
 exports, t = deploy.exports, deploy.t
@@ -154,4 +156,6 @@ def report():
         *response.report(),
         *pair_scan.report(),
         *inherit.report(),
+        *regions.report(),
+        *selector.report(),
     ]
