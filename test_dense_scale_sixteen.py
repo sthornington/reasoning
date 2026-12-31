@@ -171,3 +171,13 @@ class TestSixteen(TestCase):
             for i, option in enumerate((a, b), 1):
                 logits[op.c.trace.x.TARGETS.index(op.prior.TOKENS[option])] = i
                 self.assertEqual(op.decode(q, logits, False), option)
+
+    def test_grouped_changes(self):
+        import dense_scale_sixteen_report as report
+
+        goal = {(0, 1), (0, 2), (1, 1), (2, 1), (2, 2)}
+        before = {(0, 1), (0, 2), (2, 1)}
+        after = {(1, 1), (2, 2), (1, 3)}
+        self.assertEqual(
+            report.grouped(range(4), before, after, goal), (4, 1, 1, 2, -1, -2, 1)
+        )

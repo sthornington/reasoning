@@ -114,8 +114,28 @@ def local():
     ]
 
 
+def grouped(groups, before, after, teacher):
+    """Keep the correlated variants together when checking sensitivity to a single group."""
+    delta = dict.fromkeys(groups, 0)
+    for sign, keys in ((-1, before), (1, after)):
+        for key in keys & teacher:
+            delta[key[0]] += sign
+    values = list(delta.values())
+    net = sum(values)
+    return (
+        len(values),
+        sum(v > 0 for v in values),
+        sum(v < 0 for v in values),
+        values.count(0),
+        net,
+        net - max(values),
+        net - min(values),
+    )
+
+
 def decisions():
     scores, moves, costs, losses = [], [], [], []
+    groups = []
     for name, mode in (
         (base.TAG, t.DIRECT),
         (base.TAG, t.LONG),
@@ -186,6 +206,15 @@ def decisions():
                     )
                 )
             for a, b in contrasts(rec):
+                if label == "all":
+                    for measure in ("answer", "reversal"):
+                        counts = grouped(
+                            {q.group for q in qs},
+                            rec[a][1][measure],
+                            rec[b][1][measure],
+                            goal[1][measure],
+                        )
+                        groups.append(row(name, mode, a, b, measure, *counts))
                 for unit, stats in entry.r.movements(rec, a, b, goal):
                     if unit in ("answer", "reversal"):
                         moves.append(row(name, mode, label, a, b, unit, *stats))
@@ -206,6 +235,9 @@ def decisions():
             moves,
             6,
         ),
+        "Each group has twelve related variants. Up, Down and Tied compare the number of teacher successes kept in each group. Net counts the overall change. Low and High give the range of net changes when omitting one entire group at a time. These bounds describe sensitivity to one group and carry no confidence level.",
+        "",
+        *table("Panel/Mode/From/To/Unit/Groups/Up/Down/Tied/Net/Low/High", groups, 5),
         "What happened to answers lost on questions solved by the teacher? Wrong counts valid but incorrect choices. Invalid counts completed replies outside the allowed options. Timeout means the reply failed to finish within budget.",
         "",
         *table(

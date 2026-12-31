@@ -65990,6 +65990,14 @@ Independent generation with 24 tokens in Direct and 768 in Reserve. Padded is th
 | initial | direct | all | shuffle | 384 | 154 | 78 | 2 | 0 | 0 | 0 | 78 | 2 |
 | initial | direct | all | active-source | 384 | 288 | 143 | 8 | 8 | 0 | 0 | 143 | 8 |
 | initial | direct | all | active-shuffle | 384 | 235 | 119 | 8 | 4 | 0 | 0 | 119 | 8 |
+| repeat | direct | all | padded | 384 | 384 | 257 | 65 | 0 | 10 | 0 | 257 | 65 |
+| repeat | direct | all | fit | 384 | 384 | 191 | 1 | 2 | 0 | 0 | 191 | 1 |
+| repeat | direct | all | diagonal | 384 | 212 | 106 | 0 | 1 | 0 | 0 | 106 | 0 |
+| repeat | direct | all | source | 384 | 183 | 91 | 0 | 0 | 0 | 0 | 91 | 0 |
+| repeat | direct | all | sorted | 384 | 273 | 140 | 5 | 0 | 0 | 0 | 140 | 5 |
+| repeat | direct | all | shuffle | 384 | 195 | 98 | 0 | 0 | 0 | 0 | 98 | 0 |
+| repeat | direct | all | active-source | 384 | 239 | 123 | 6 | 2 | 0 | 0 | 123 | 6 |
+| repeat | direct | all | active-shuffle | 384 | 130 | 65 | 0 | 0 | 0 | 0 | 65 | 0 |
 
 Paired changes on the teacher’s successes. Gained and Lost count cases that differ between the two files.
 
@@ -66175,6 +66183,131 @@ Paired changes on the teacher’s successes. Gained and Lost count cases that di
 | initial | direct | all | active-shuffle | diagonal | reversal | 192 | 8 | 4 | 0 | 4 | 8 | 180 |
 | initial | direct | all | active-shuffle | active-source | answer | 384 | 119 | 143 | 80 | 63 | 39 | 202 |
 | initial | direct | all | active-shuffle | active-source | reversal | 192 | 8 | 8 | 4 | 4 | 4 | 180 |
+| repeat | direct | all | fit | diagonal | answer | 384 | 191 | 106 | 72 | 34 | 119 | 159 |
+| repeat | direct | all | fit | diagonal | reversal | 192 | 1 | 0 | 0 | 0 | 1 | 191 |
+| repeat | direct | all | fit | active-source | answer | 384 | 191 | 123 | 85 | 38 | 106 | 155 |
+| repeat | direct | all | fit | active-source | reversal | 192 | 1 | 6 | 0 | 6 | 1 | 185 |
+| repeat | direct | all | fit | active-shuffle | answer | 384 | 191 | 65 | 27 | 38 | 164 | 155 |
+| repeat | direct | all | fit | active-shuffle | reversal | 192 | 1 | 0 | 0 | 0 | 1 | 191 |
+| repeat | direct | all | fit | sorted | answer | 384 | 191 | 140 | 32 | 108 | 159 | 85 |
+| repeat | direct | all | fit | sorted | reversal | 192 | 1 | 5 | 0 | 5 | 1 | 186 |
+| repeat | direct | all | fit | source | answer | 384 | 191 | 91 | 19 | 72 | 172 | 121 |
+| repeat | direct | all | fit | source | reversal | 192 | 1 | 0 | 0 | 0 | 1 | 191 |
+| repeat | direct | all | fit | shuffle | answer | 384 | 191 | 98 | 14 | 84 | 177 | 109 |
+| repeat | direct | all | fit | shuffle | reversal | 192 | 1 | 0 | 0 | 0 | 1 | 191 |
+| repeat | direct | all | sorted | diagonal | answer | 384 | 140 | 106 | 56 | 50 | 84 | 194 |
+| repeat | direct | all | sorted | diagonal | reversal | 192 | 5 | 0 | 0 | 0 | 5 | 187 |
+| repeat | direct | all | source | active-source | answer | 384 | 91 | 123 | 41 | 82 | 50 | 211 |
+| repeat | direct | all | source | active-source | reversal | 192 | 0 | 6 | 0 | 6 | 0 | 186 |
+| repeat | direct | all | shuffle | active-shuffle | answer | 384 | 98 | 65 | 49 | 16 | 49 | 270 |
+| repeat | direct | all | shuffle | active-shuffle | reversal | 192 | 0 | 0 | 0 | 0 | 0 | 192 |
+| repeat | direct | all | source | sorted | answer | 384 | 91 | 140 | 82 | 58 | 9 | 235 |
+| repeat | direct | all | source | sorted | reversal | 192 | 0 | 5 | 0 | 5 | 0 | 187 |
+| repeat | direct | all | shuffle | sorted | answer | 384 | 98 | 140 | 92 | 48 | 6 | 238 |
+| repeat | direct | all | shuffle | sorted | reversal | 192 | 0 | 5 | 0 | 5 | 0 | 187 |
+| repeat | direct | all | shuffle | source | answer | 384 | 98 | 91 | 77 | 14 | 21 | 272 |
+| repeat | direct | all | shuffle | source | reversal | 192 | 0 | 0 | 0 | 0 | 0 | 192 |
+| repeat | direct | all | active-source | diagonal | answer | 384 | 123 | 106 | 52 | 54 | 71 | 207 |
+| repeat | direct | all | active-source | diagonal | reversal | 192 | 6 | 0 | 0 | 0 | 6 | 186 |
+| repeat | direct | all | active-shuffle | diagonal | answer | 384 | 65 | 106 | 38 | 68 | 27 | 251 |
+| repeat | direct | all | active-shuffle | diagonal | reversal | 192 | 0 | 0 | 0 | 0 | 0 | 192 |
+| repeat | direct | all | active-shuffle | active-source | answer | 384 | 65 | 123 | 37 | 86 | 28 | 233 |
+| repeat | direct | all | active-shuffle | active-source | reversal | 192 | 0 | 6 | 0 | 6 | 0 | 186 |
+
+Each group has twelve related variants. Up, Down and Tied compare the number of teacher successes kept in each group. Net counts the overall change. Low and High give the range of net changes when omitting one entire group at a time. These bounds describe sensitivity to one group and carry no confidence level.
+
+| Panel | Mode | From | To | Unit | Groups | Up | Down | Tied | Net | Low | High |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| transfer | direct | fit | diagonal | answer | 32 | 6 | 17 | 9 | -35 | -36 | -30 |
+| transfer | direct | fit | diagonal | reversal | 32 | 1 | 1 | 30 | 0 | -1 | 1 |
+| transfer | direct | fit | active-source | answer | 32 | 5 | 19 | 8 | -34 | -35 | -30 |
+| transfer | direct | fit | active-source | reversal | 32 | 2 | 1 | 29 | 1 | 0 | 2 |
+| transfer | direct | fit | active-shuffle | answer | 32 | 6 | 17 | 9 | -60 | -61 | -54 |
+| transfer | direct | fit | active-shuffle | reversal | 32 | 5 | 1 | 26 | 5 | 3 | 6 |
+| transfer | direct | fit | sorted | answer | 32 | 0 | 27 | 5 | -62 | -62 | -58 |
+| transfer | direct | fit | sorted | reversal | 32 | 2 | 0 | 30 | 2 | 1 | 2 |
+| transfer | direct | fit | source | answer | 32 | 0 | 31 | 1 | -103 | -103 | -99 |
+| transfer | direct | fit | source | reversal | 32 | 1 | 1 | 30 | 0 | -1 | 1 |
+| transfer | direct | fit | shuffle | answer | 32 | 0 | 32 | 0 | -125 | -122 | -120 |
+| transfer | direct | fit | shuffle | reversal | 32 | 0 | 1 | 31 | -1 | -1 | 0 |
+| transfer | direct | sorted | diagonal | answer | 32 | 17 | 9 | 6 | 27 | 23 | 30 |
+| transfer | direct | sorted | diagonal | reversal | 32 | 1 | 3 | 28 | -2 | -3 | -1 |
+| transfer | direct | source | active-source | answer | 32 | 26 | 2 | 4 | 69 | 65 | 70 |
+| transfer | direct | source | active-source | reversal | 32 | 2 | 1 | 29 | 1 | 0 | 2 |
+| transfer | direct | shuffle | active-shuffle | answer | 32 | 22 | 8 | 2 | 65 | 59 | 68 |
+| transfer | direct | shuffle | active-shuffle | reversal | 32 | 5 | 0 | 27 | 6 | 4 | 6 |
+| transfer | direct | source | sorted | answer | 32 | 22 | 4 | 6 | 41 | 37 | 43 |
+| transfer | direct | source | sorted | reversal | 32 | 3 | 1 | 28 | 2 | 1 | 3 |
+| transfer | direct | shuffle | sorted | answer | 32 | 30 | 0 | 2 | 63 | 58 | 63 |
+| transfer | direct | shuffle | sorted | reversal | 32 | 3 | 0 | 29 | 3 | 2 | 3 |
+| transfer | direct | shuffle | source | answer | 32 | 13 | 1 | 18 | 22 | 18 | 23 |
+| transfer | direct | shuffle | source | reversal | 32 | 1 | 0 | 31 | 1 | 0 | 1 |
+| transfer | direct | active-source | diagonal | answer | 32 | 6 | 7 | 19 | -1 | -2 | 0 |
+| transfer | direct | active-source | diagonal | reversal | 32 | 1 | 2 | 29 | -1 | -2 | 0 |
+| transfer | direct | active-shuffle | diagonal | answer | 32 | 15 | 4 | 13 | 25 | 22 | 27 |
+| transfer | direct | active-shuffle | diagonal | reversal | 32 | 0 | 4 | 28 | -5 | -5 | -3 |
+| transfer | direct | active-shuffle | active-source | answer | 32 | 15 | 8 | 9 | 26 | 23 | 29 |
+| transfer | direct | active-shuffle | active-source | reversal | 32 | 2 | 5 | 25 | -4 | -5 | -2 |
+| initial | direct | fit | diagonal | answer | 32 | 3 | 18 | 11 | -44 | -45 | -40 |
+| initial | direct | fit | diagonal | reversal | 32 | 1 | 5 | 26 | -7 | -8 | -5 |
+| initial | direct | fit | active-source | answer | 32 | 6 | 22 | 4 | -52 | -54 | -47 |
+| initial | direct | fit | active-source | reversal | 32 | 6 | 6 | 20 | -3 | -4 | -1 |
+| initial | direct | fit | active-shuffle | answer | 32 | 4 | 23 | 5 | -76 | -80 | -70 |
+| initial | direct | fit | active-shuffle | reversal | 32 | 5 | 8 | 19 | -3 | -5 | -1 |
+| initial | direct | fit | sorted | answer | 32 | 0 | 25 | 7 | -72 | -72 | -65 |
+| initial | direct | fit | sorted | reversal | 32 | 2 | 8 | 22 | -9 | -10 | -7 |
+| initial | direct | fit | source | answer | 32 | 0 | 31 | 1 | -113 | -113 | -107 |
+| initial | direct | fit | source | reversal | 32 | 1 | 7 | 24 | -8 | -9 | -6 |
+| initial | direct | fit | shuffle | answer | 32 | 0 | 32 | 0 | -117 | -115 | -111 |
+| initial | direct | fit | shuffle | reversal | 32 | 2 | 8 | 22 | -9 | -10 | -7 |
+| initial | direct | sorted | diagonal | answer | 32 | 13 | 7 | 12 | 28 | 23 | 29 |
+| initial | direct | sorted | diagonal | reversal | 32 | 3 | 1 | 28 | 2 | 1 | 3 |
+| initial | direct | source | active-source | answer | 32 | 24 | 3 | 5 | 61 | 56 | 63 |
+| initial | direct | source | active-source | reversal | 32 | 8 | 3 | 21 | 5 | 4 | 6 |
+| initial | direct | shuffle | active-shuffle | answer | 32 | 20 | 10 | 2 | 41 | 35 | 43 |
+| initial | direct | shuffle | active-shuffle | reversal | 32 | 5 | 2 | 25 | 6 | 4 | 7 |
+| initial | direct | source | sorted | answer | 32 | 23 | 4 | 5 | 41 | 37 | 43 |
+| initial | direct | source | sorted | reversal | 32 | 2 | 3 | 27 | -1 | -2 | 0 |
+| initial | direct | shuffle | sorted | answer | 32 | 23 | 1 | 8 | 45 | 41 | 46 |
+| initial | direct | shuffle | sorted | reversal | 32 | 2 | 2 | 28 | 0 | -1 | 1 |
+| initial | direct | shuffle | source | answer | 32 | 4 | 5 | 23 | 4 | 0 | 6 |
+| initial | direct | shuffle | source | reversal | 32 | 3 | 2 | 27 | 1 | 0 | 2 |
+| initial | direct | active-source | diagonal | answer | 32 | 11 | 9 | 12 | 8 | 4 | 10 |
+| initial | direct | active-source | diagonal | reversal | 32 | 2 | 6 | 24 | -4 | -5 | -3 |
+| initial | direct | active-shuffle | diagonal | answer | 32 | 19 | 7 | 6 | 32 | 28 | 35 |
+| initial | direct | active-shuffle | diagonal | reversal | 32 | 3 | 4 | 25 | -4 | -5 | -2 |
+| initial | direct | active-shuffle | active-source | answer | 32 | 15 | 7 | 10 | 24 | 20 | 26 |
+| initial | direct | active-shuffle | active-source | reversal | 32 | 4 | 4 | 24 | 0 | -1 | 1 |
+| repeat | direct | fit | diagonal | answer | 32 | 0 | 27 | 5 | -85 | -85 | -79 |
+| repeat | direct | fit | diagonal | reversal | 32 | 0 | 1 | 31 | -1 | -1 | 0 |
+| repeat | direct | fit | active-source | answer | 32 | 0 | 30 | 2 | -68 | -68 | -64 |
+| repeat | direct | fit | active-source | reversal | 32 | 6 | 1 | 25 | 5 | 4 | 6 |
+| repeat | direct | fit | active-shuffle | answer | 32 | 2 | 25 | 5 | -126 | -127 | -120 |
+| repeat | direct | fit | active-shuffle | reversal | 32 | 0 | 1 | 31 | -1 | -1 | 0 |
+| repeat | direct | fit | sorted | answer | 32 | 1 | 26 | 5 | -51 | -52 | -47 |
+| repeat | direct | fit | sorted | reversal | 32 | 5 | 1 | 26 | 4 | 3 | 5 |
+| repeat | direct | fit | source | answer | 32 | 0 | 28 | 4 | -100 | -100 | -96 |
+| repeat | direct | fit | source | reversal | 32 | 0 | 1 | 31 | -1 | -1 | 0 |
+| repeat | direct | fit | shuffle | answer | 32 | 0 | 32 | 0 | -93 | -92 | -89 |
+| repeat | direct | fit | shuffle | reversal | 32 | 0 | 1 | 31 | -1 | -1 | 0 |
+| repeat | direct | sorted | diagonal | answer | 32 | 4 | 23 | 5 | -34 | -35 | -31 |
+| repeat | direct | sorted | diagonal | reversal | 32 | 0 | 5 | 27 | -5 | -5 | -4 |
+| repeat | direct | source | active-source | answer | 32 | 21 | 4 | 7 | 32 | 29 | 35 |
+| repeat | direct | source | active-source | reversal | 32 | 6 | 0 | 26 | 6 | 5 | 6 |
+| repeat | direct | shuffle | active-shuffle | answer | 32 | 8 | 24 | 0 | -33 | -35 | -29 |
+| repeat | direct | shuffle | active-shuffle | reversal | 32 | 0 | 0 | 32 | 0 | 0 | 0 |
+| repeat | direct | source | sorted | answer | 32 | 25 | 3 | 4 | 49 | 45 | 50 |
+| repeat | direct | source | sorted | reversal | 32 | 5 | 0 | 27 | 5 | 4 | 5 |
+| repeat | direct | shuffle | sorted | answer | 32 | 27 | 2 | 3 | 42 | 39 | 43 |
+| repeat | direct | shuffle | sorted | reversal | 32 | 5 | 0 | 27 | 5 | 4 | 5 |
+| repeat | direct | shuffle | source | answer | 32 | 6 | 13 | 13 | -7 | -9 | -5 |
+| repeat | direct | shuffle | source | reversal | 32 | 0 | 0 | 32 | 0 | 0 | 0 |
+| repeat | direct | active-source | diagonal | answer | 32 | 7 | 18 | 7 | -17 | -20 | -14 |
+| repeat | direct | active-source | diagonal | reversal | 32 | 0 | 6 | 26 | -6 | -6 | -5 |
+| repeat | direct | active-shuffle | diagonal | answer | 32 | 22 | 5 | 5 | 41 | 38 | 42 |
+| repeat | direct | active-shuffle | diagonal | reversal | 32 | 0 | 0 | 32 | 0 | 0 | 0 |
+| repeat | direct | active-shuffle | active-source | answer | 32 | 24 | 7 | 1 | 58 | 54 | 61 |
+| repeat | direct | active-shuffle | active-source | reversal | 32 | 6 | 0 | 26 | 6 | 5 | 6 |
 
 What happened to answers lost on questions solved by the teacher? Wrong counts valid but incorrect choices. Invalid counts completed replies outside the allowed options. Timeout means the reply failed to finish within budget.
 
@@ -66210,6 +66343,21 @@ What happened to answers lost on questions solved by the teacher? Wrong counts v
 | initial | direct | active-source | diagonal | 384 | 143 | 151 | 66 | 58 | 37 | 21 | 0 |
 | initial | direct | active-shuffle | diagonal | 384 | 119 | 151 | 68 | 36 | 29 | 7 | 0 |
 | initial | direct | active-shuffle | active-source | 384 | 119 | 143 | 63 | 39 | 30 | 9 | 0 |
+| repeat | direct | fit | diagonal | 384 | 191 | 106 | 34 | 119 | 31 | 88 | 0 |
+| repeat | direct | fit | active-source | 384 | 191 | 123 | 38 | 106 | 33 | 73 | 0 |
+| repeat | direct | fit | active-shuffle | 384 | 191 | 65 | 38 | 164 | 37 | 127 | 0 |
+| repeat | direct | fit | sorted | 384 | 191 | 140 | 108 | 159 | 105 | 54 | 0 |
+| repeat | direct | fit | source | 384 | 191 | 91 | 72 | 172 | 72 | 100 | 0 |
+| repeat | direct | fit | shuffle | 384 | 191 | 98 | 84 | 177 | 83 | 94 | 0 |
+| repeat | direct | sorted | diagonal | 384 | 140 | 106 | 50 | 84 | 12 | 71 | 1 |
+| repeat | direct | source | active-source | 384 | 91 | 123 | 82 | 50 | 40 | 10 | 0 |
+| repeat | direct | shuffle | active-shuffle | 384 | 98 | 65 | 16 | 49 | 0 | 49 | 0 |
+| repeat | direct | source | sorted | 384 | 91 | 140 | 58 | 9 | 8 | 1 | 0 |
+| repeat | direct | shuffle | sorted | 384 | 98 | 140 | 48 | 6 | 4 | 2 | 0 |
+| repeat | direct | shuffle | source | 384 | 98 | 91 | 14 | 21 | 0 | 21 | 0 |
+| repeat | direct | active-source | diagonal | 384 | 123 | 106 | 54 | 71 | 13 | 57 | 1 |
+| repeat | direct | active-shuffle | diagonal | 384 | 65 | 106 | 68 | 27 | 11 | 15 | 1 |
+| repeat | direct | active-shuffle | active-source | 384 | 65 | 123 | 86 | 28 | 15 | 13 | 0 |
 
 Measured inference buffers and decoding times excluding loading.
 
@@ -66231,6 +66379,75 @@ Measured inference buffers and decoding times excluding loading.
 | initial | direct | shuffle | 1238 | 0 | 2979.56 | 6.64 |
 | initial | direct | active-source | 1149 | 0 | 2979.56 | 7.49 |
 | initial | direct | active-shuffle | 1070 | 0 | 2979.56 | 6.51 |
+| repeat | direct | padded | 768 | 0 | 3265.31 | 5.68 |
+| repeat | direct | fit | 768 | 0 | 2979.56 | 4.76 |
+| repeat | direct | diagonal | 1617 | 1 | 2979.56 | 9.28 |
+| repeat | direct | source | 1255 | 0 | 2979.56 | 7.14 |
+| repeat | direct | sorted | 990 | 0 | 2979.56 | 6.15 |
+| repeat | direct | shuffle | 1146 | 0 | 2979.56 | 6.68 |
+| repeat | direct | active-source | 1198 | 0 | 2979.56 | 7.25 |
+| repeat | direct | active-shuffle | 1276 | 0 | 2979.56 | 6.55 |
+
+Right request counts correct first calls on the 188 searches solved by the teacher. Search requires finishing successfully. The final five columns cover 48 supplied readings.
+
+| File | Wrong source | Wrong key | Early | Bad format | Right request | Search | Invalid | Timeout | Extra | Answered | Read |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 35 | 0 | 14 | 0 | 139 | 88 | 1 | 0 | 0 | 47 | 41 |
+| fit | 0 | 0 | 75 | 113 | 0 | 0 | 31 | 0 | 0 | 17 | 6 |
+| diagonal | 0 | 0 | 133 | 55 | 0 | 0 | 21 | 4 | 0 | 23 | 7 |
+| source | 0 | 0 | 0 | 188 | 0 | 0 | 46 | 2 | 0 | 0 | 0 |
+| sorted | 0 | 0 | 0 | 188 | 0 | 0 | 42 | 6 | 0 | 0 | 0 |
+| shuffle | 0 | 0 | 0 | 188 | 0 | 0 | 48 | 0 | 0 | 0 | 0 |
+| active-source | 0 | 0 | 127 | 61 | 0 | 0 | 23 | 3 | 0 | 22 | 7 |
+| active-shuffle | 0 | 0 | 127 | 61 | 0 | 0 | 17 | 2 | 0 | 29 | 9 |
+
+Paired changes on the teacher’s search and reading successes.
+
+| From | To | Task | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| fit | diagonal | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| fit | diagonal | reading | 48 | 6 | 7 | 0 | 7 | 6 | 35 |
+| fit | active-source | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| fit | active-source | reading | 48 | 6 | 7 | 0 | 7 | 6 | 35 |
+| fit | active-shuffle | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| fit | active-shuffle | reading | 48 | 6 | 9 | 0 | 9 | 6 | 33 |
+| fit | sorted | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| fit | sorted | reading | 48 | 6 | 0 | 0 | 0 | 6 | 42 |
+| fit | source | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| fit | source | reading | 48 | 6 | 0 | 0 | 0 | 6 | 42 |
+| fit | shuffle | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| fit | shuffle | reading | 48 | 6 | 0 | 0 | 0 | 6 | 42 |
+| sorted | diagonal | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| sorted | diagonal | reading | 48 | 0 | 7 | 0 | 7 | 0 | 41 |
+| source | active-source | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| source | active-source | reading | 48 | 0 | 7 | 0 | 7 | 0 | 41 |
+| shuffle | active-shuffle | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| shuffle | active-shuffle | reading | 48 | 0 | 9 | 0 | 9 | 0 | 39 |
+| source | sorted | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| source | sorted | reading | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| shuffle | sorted | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| shuffle | sorted | reading | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| shuffle | source | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| shuffle | source | reading | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| active-source | diagonal | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| active-source | diagonal | reading | 48 | 7 | 7 | 5 | 2 | 2 | 39 |
+| active-shuffle | diagonal | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| active-shuffle | diagonal | reading | 48 | 9 | 7 | 5 | 2 | 4 | 37 |
+| active-shuffle | active-source | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 |
+| active-shuffle | active-source | reading | 48 | 9 | 7 | 5 | 2 | 4 | 37 |
+
+Inference buffers and combined decoding times.
+
+| File | MiB | Seconds |
+|---|---:|---:|
+| padded | 3265.31 | 19.91 |
+| fit | 2979.56 | 10.15 |
+| diagonal | 2979.56 | 10.52 |
+| source | 2979.56 | 8.39 |
+| sorted | 2979.56 | 12.37 |
+| shuffle | 2979.56 | 5.65 |
+| active-source | 2979.56 | 9.14 |
+| active-shuffle | 2979.56 | 9.18 |
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 

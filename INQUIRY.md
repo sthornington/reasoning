@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[Choosing smaller weight groups cut internal error by 27% but cost 34 teacher answers](#did-smaller-groups-preserve-more-reasoning).** At the same 2.28B size, the best of six new arrangements kept 154 of 377 teacher answers. The previous compact file kept 188 and the uncut student kept 249. [Two earlier work edits](#did-the-work-edits-restore-tool-use) still failed every independent search.
+**[Choosing smaller weight groups cut internal error by 27% but cost 34 teacher answers](#did-smaller-groups-preserve-more-reasoning).** At the same 2.28B size, the best of six new arrangements kept 154 of 377 teacher answers. The previous compact file kept 188 and the uncut student kept 249. [All six files failed every independent search](#did-the-new-layouts-keep-the-teachers-tool-skills) and [lost ground on the two earlier draws](#did-the-new-layouts-fare-better-on-the-earlier-questions).
 
 **[The compact model now matched the first two work tokens on 15 of 64 questions](#did-the-later-state-edit-get-past-the-second-token)** after previously matching none. Fitting on the opposite premise matched 16. The improvement may reflect a shared pattern of continuation.
 
@@ -2031,6 +2031,43 @@ Mean error measures relative squared error on held questions, evidence histories
 The remaining columns use the original transfer set and independent 24-token replies. Kept counts the 120B teacher’s successes that the student also solved. Reversals require both sides of a premise change. Gained and Lost compare each file with the previous cut on the teacher’s successes. The best new file lost 91 answers, including 55 valid but wrong choices and 36 invalid replies. None ran out of tokens.
 
 **Order matters even when the selected weights are identical.** Packing the joint selection by strength instead of shuffling it raised the count of valid replies by 139 and retained 63 more teacher answers despite a worse internal error. The effect was smaller for the individual selection. Across both choices, no order reached the previous cut. We need to check whether the model still prefers the right option and whether it can express that choice. See the [selection and packing protocol](ACTIVATIONS.md#can-sorting-sixteen-channel-groups-protect-more-reasoning-at-the-same-physical-size) and [full measurements](reports/cognition.md).
+
+### Did the new layouts fare better on the earlier questions?
+
+**Every new file lost teacher answers on both earlier draws.** Each draw contains 32 groups of twelve related questions. A change to the premise can reverse the correct answer. The remaining variants change the question or how the model should label its reply. The table counts teacher successes retained with a 24-token allowance.
+
+| Selection | Packing order | Earlier /384 | Changed rules /384 | Transfer /377 |
+|---|---|---:|---:|---:|
+| Uncut student | Original | 213 | 257 | 249 |
+| Previous cut | Original | 195 | 191 | 188 |
+| Individual | Original | 143 | 123 | 154 |
+| Individual | By strength | 151 | 106 | 153 |
+| Individual | Shuffled | 119 | 65 | 128 |
+| Joint | Original | 82 | 91 | 85 |
+| Joint | By strength | 123 | 140 | 126 |
+| Joint | Shuffled | 78 | 98 | 63 |
+
+When we kept the individually strongest groups in their original order, the file did better than the previous cut on five transfer groups, worse on 19 and the same on eight. Omitting any single group left a deficit of 30 to 35 answers. Repeating that check across the six files on all three draws never reversed a loss. This checks sensitivity to one group. It cannot establish performance on unseen task families.
+
+**Sorting by contribution beat a fixed shuffle in all six comparisons.** On the joint selection it recovered 45, 42 and 63 teacher answers on net, in table order. The individual selection recovered 32, 41 and 25. The comparison with the original order is mixed. The joint selection gained 41, 49 and 41. Individual selection gained eight on the earlier draw but lost 17 on changed rules and one on transfer. These comparisons reuse one shuffle per selection and layer. Testing other shuffles would show how much the specific draw matters.
+
+The individual selection did better than the joint selection at every order on the original transfer draw, but two of those three comparisons reversed under changed rules. The reconstruction advantage of individual selection is more consistent than its behavioral advantage.
+
+### Did the new layouts keep the teacher’s tool skills?
+
+**Every new file failed at the first request on all 188 searches solved by the teacher.** With the evidence supplied, three of the six files answered more cases correctly than the previous cut. Across all six files, none preserved even one of the six readings that the previous cut had solved.
+
+| Selection | Packing order | Early answer | Malformed call | Correct first call | Search /188 | Reading /48 | Kept from previous /6 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Previous cut | Original | 75 | 113 | 0 | 0 | 6 | 6 |
+| Individual | Original | 127 | 61 | 0 | 0 | 7 | 0 |
+| Individual | By strength | 133 | 55 | 0 | 0 | 7 | 0 |
+| Individual | Shuffled | 127 | 61 | 0 | 0 | 9 | 0 |
+| Joint | Original | 0 | 188 | 0 | 0 | 0 | 0 |
+| Joint | By strength | 0 | 188 | 0 | 0 | 0 | 0 |
+| Joint | Shuffled | 0 | 188 | 0 | 0 | 0 | 0 |
+
+The uncut student retained 88 searches and 41 readings on these controlled tasks. The [two earlier draws](#did-the-new-layouts-fare-better-on-the-earlier-questions) and the [transfer tasks](#did-smaller-groups-preserve-more-reasoning) also showed a decline. The prespecified rule required better premise reversals and more completed searches with no loss of retained readings. Every new layout failed that rule.
 
 ### Was the route failure a wrong choice or a failure to stop?
 
