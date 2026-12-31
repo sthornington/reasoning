@@ -702,6 +702,8 @@ def sequence_jobs():
                             import dense_static_reason
                             import dense_station_forecast
                             import dense_station_trial
+                            import dense_stream_fold_trial
+                            import dense_stream_reconstruct
                             import dense_stream_trial
                             import dense_sufficiency_fit
                             import dense_super
@@ -1433,10 +1435,14 @@ def sequence_jobs():
                                     yield from dense_radial_audit.jobs()
                                     stream = tuple(dense_stream_trial.jobs())
                                     yield from (v for v in stream if v.command[-1] != "reason")
+                                    yield from dense_stream_reconstruct.jobs()
+                                    folds = tuple(dense_stream_fold_trial.jobs())
+                                    yield from (v for v in folds if v.command[-1] != "reason")
                                     yield from dense_value_sixteen.jobs()
                                     yield from dense_value_draw.jobs()
                                     yield from dense_value_sites.jobs()
                                     yield from (v for v in stream if v.command[-1] == "reason")
+                                    yield from (v for v in folds if v.command[-1] == "reason")
                                     yield from policy[6:10]
                                     yield from policy[28:30]
                                     yield from clamps[2:]

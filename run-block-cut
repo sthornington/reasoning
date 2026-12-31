@@ -65,6 +65,12 @@ elif [[ "${1:-}" == "--stream-export" ]]; then
     script=dense_stream_export.py
     ram=6g
     shift
+elif [[ "${1:-}" == "--stream-reconstruct" ]]; then
+    script=dense_stream_reconstruct.py
+    shift
+elif [[ "${1:-}" == "--stream-fold" ]]; then
+    script=dense_stream_fold.py
+    shift
 elif [[ "${1:-}" == "--stream-plan" ]]; then
     script=dense_stream_plan.py
     shift

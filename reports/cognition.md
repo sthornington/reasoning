@@ -55122,12 +55122,17 @@ Each timing includes 768 prompts per order. guided-23 failed the single-file tes
 | guided-23 | zero | 373 | 186 | 331 | 163 | 0 | 46 | 0 | 0 | 0 | 213 | 221 |
 | guided-23 | full | 76 | 38 | 44 | 22 | 0 | 5 | 0 | 0 | 141 | 354 | 362 |
 | guided-23 | center | 206 | 145 | 158 | 112 | 9 | 8 | 4 | 67 | 118 | 266 | 272 |
+| guided-23 | exchanged | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 163 | 376 | 384 |
+| guided-23 | restore | 373 | 186 | 331 | 163 | 0 | 46 | 0 | 0 | 0 | 213 | 221 |
 | peak-23 | peak-23-joint | 383 | 192 | 256 | 112 | 0 | 19 | — | 0 | 0 | 264 | 272 |
 | peak-23 | four | 187 | 96 | 165 | 76 | 0 | 17 | 0 | 34 | 70 | 300 | 308 |
 | peak-23 | zero | 383 | 192 | 256 | 112 | 0 | 19 | 0 | 0 | 0 | 264 | 272 |
 | peak-23 | full | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+| peak-23 | center | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+| peak-23 | exchanged | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+| peak-23 | restore | 383 | 192 | 256 | 112 | 0 | 19 | 0 | 0 | 0 | 264 | 272 |
 
-One timing includes 768 prompts.
+One timing includes 768 prompts. guided-23 failed the larger fit check. peak-23 failed the larger fit check.
 
 | File | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
 |---|---|---:|---:|---:|---:|---:|
@@ -55141,6 +55146,10 @@ One timing includes 768 prompts.
 | guided-23/full | reverse | 2633998336 | 1263266432 | 3337.24 | 5112 | 26.68 |
 | guided-23/center | first | 2633998336 | 1263266432 | 3337.24 | 6120 | 27.30 |
 | guided-23/center | reverse | 2633998336 | 1263266432 | 3337.24 | 6120 | 27.34 |
+| guided-23/exchanged | first | 2633998336 | 1263266432 | 3337.24 | 1899 | 23.12 |
+| guided-23/exchanged | reverse | 2633998336 | 1263266432 | 3337.24 | 1899 | 22.99 |
+| guided-23/restore | first | 2632359936 | 1259986304 | 3334.12 | 7665 | 26.40 |
+| guided-23/restore | reverse | 2632359936 | 1259986304 | 3334.12 | 7665 | 26.34 |
 | peak-23/peak-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.40 |
 | peak-23/peak-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.29 |
 | peak-23/four | first | 2632769536 | 1260808832 | 3334.90 | 5960 | 26.20 |
@@ -55149,6 +55158,12 @@ One timing includes 768 prompts.
 | peak-23/zero | reverse | 2633998336 | 1263266432 | 3337.24 | 7676 | 26.58 |
 | peak-23/full | first | 2633998336 | 1263266432 | 3337.24 | 1636 | 21.76 |
 | peak-23/full | reverse | 2633998336 | 1263266432 | 3337.24 | 1636 | 21.71 |
+| peak-23/center | first | 2633998336 | 1263266432 | 3337.24 | 1588 | 21.57 |
+| peak-23/center | reverse | 2633998336 | 1263266432 | 3337.24 | 1588 | 21.52 |
+| peak-23/exchanged | first | 2633998336 | 1263266432 | 3337.24 | 1558 | 21.41 |
+| peak-23/exchanged | reverse | 2633998336 | 1263266432 | 3337.24 | 1558 | 21.29 |
+| peak-23/restore | first | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.86 |
+| peak-23/restore | reverse | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.80 |
 
 **Did the value edit preserve independent searches and reading?** [Fixed simulated evidence environment](ACTIVATIONS.md#do-the-improved-citations-preserve-tool-use-and-broad-reasoning). Search scores 192 autonomous episodes, reading 48 supplied-record controls, cold 240 temperature judgments and month 384 date decisions. Gains and losses compare combined with product and the other files with Joint. Teacher, Missed, Extra and Missed groups use the longer budget. Short misses uses the 24-token teacher.
 
@@ -55283,6 +55298,30 @@ Buffers measure allocated model and runtime memory. Time sums generation calls.
 | random | tools | 3248.43 | 21.25 |
 | worst | tools | 3248.43 | 11.88 |
 | restore | tools | 3370.27 | 20.74 |
+
+**Can a good reconstruction miss the change in the question?** [Fit the lost coordinates from surviving inputs](ACTIVATIONS.md#does-reconstructing-a-missing-state-recover-a-change-of-premise). Each entry is 100 times one minus relative squared error on 256 check histories. Higher is better. The first four columns measure ordinary states and the next four measure changes. Mean weights 52 normalization sites equally. The pilot read is included in the mean. The paired fit passed its comparison against ordinary states and artificial pairs across all eight change tests.
+
+| Group | Read | Training | Prompt | Half | End | Tool | Prompt change | Half change | End change | Tool change |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11 | mean | states | 99.29 | 73.83 | 92.70 | 99.11 | 8.54 | 35.87 | 63.96 | 82.72 |
+| 11 | mean | paired | 99.29 | 73.09 | 92.59 | 99.12 | 15.97 | 42.36 | 64.13 | 89.02 |
+| 11 | mean | artificial | 99.34 | 73.38 | 92.63 | 99.15 | 14.60 | 36.93 | 63.88 | 88.94 |
+| 11 | FFN 12 | states | 99.66 | 77.05 | 93.95 | 99.71 | 5.75 | 24.08 | 62.00 | 86.17 |
+| 11 | FFN 12 | paired | 99.66 | 76.40 | 93.84 | 99.73 | 10.87 | 29.04 | 61.34 | 89.38 |
+| 11 | FFN 12 | artificial | 99.69 | 76.68 | 93.84 | 99.75 | 11.93 | 24.40 | 61.12 | 89.03 |
+| 4 | mean | states | 99.36 | 75.66 | 93.66 | 99.28 | 9.49 | 37.30 | 69.12 | 82.88 |
+| 4 | mean | paired | 99.36 | 75.31 | 93.60 | 99.29 | 16.67 | 42.45 | 69.34 | 89.35 |
+| 4 | mean | artificial | 99.40 | 75.41 | 93.61 | 99.32 | 15.66 | 38.22 | 69.00 | 89.33 |
+| 4 | FFN 12 | states | 99.67 | 79.67 | 94.60 | 99.75 | 4.01 | 25.77 | 65.84 | 86.76 |
+| 4 | FFN 12 | paired | 99.65 | 79.38 | 94.37 | 99.77 | 8.22 | 28.57 | 65.65 | 89.51 |
+| 4 | FFN 12 | artificial | 99.70 | 79.56 | 94.53 | 99.78 | 9.29 | 26.14 | 65.40 | 89.17 |
+
+**Can the smaller weights supply the missing contributions?** [Predict the lost inputs and fold them through the original columns](ACTIVATIONS.md#can-a-prediction-of-the-missing-coordinates-be-folded-into-the-smaller-weights). Each cut has four size-matched adapters. They add rank eight at 127 projections. The zeros, state fit, real pairs and artificial pairs have identical shapes. Storage counts the one adapter required to run a particular deployment.
+
+| Cut | Group | Added parameters | Total parameters | Bytes | Added bytes |
+|---|---:|---:|---:|---:|---:|
+| paired | 11 | 7604224 | 2982891264 | 1412466560 | 15225472 |
+| random | 4 | 7604224 | 2982891264 | 1412466560 | 15225472 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

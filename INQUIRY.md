@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**A repeatable result inside the model still needs an independent answer test.** Across 52 reads, [a linear predictor recovered over 99% of the missing prompt signal but under 10% of the change between paired prompts](#can-a-predictor-recover-what-changed-between-questions). Training on the pairs helped most halfway through reasoning. We wrote that correction into both narrower students. Their behavioral results are pending.
+
 **The cut predicted to be safest saved 126 MB and lost 108 of the parent's 136 successful searches.** A matched random cut lost 67. [We narrowed the residual stream across the entire model](#does-a-quiet-residual-group-cost-less-to-remove), keeping all attention heads and feed-forward channels. None of the three smaller files preserved tool use.
 
 **Reading improved on both students. Autonomous search went in opposite directions.** With the average attention correction, [Guided went from 32 to 52 successful searches, Peak from 13 to zero](#can-the-same-edit-help-reading-and-hurt-search). The longer-budget 120B teacher solved 188 of 192. Both edits lost earlier successes.
@@ -670,6 +672,29 @@ The recorded tool calls took 20.48 seconds for the parent, 14.51 for group 11, 2
 **What can we repeat?** Both scoring methods identified a group with little measured activity. Neither protected the behaviors that matter here. The high-error control was catastrophic. One random alternative beating our choice rules out the prediction for these files. It cannot tell us which of the nine untested groups would perform best. The next comparison needs to track what the downstream weights do with a change.
 
 **Can the model replace a whole block with a small correction?** A separate exploratory CPU test used existing traces from two models, 3.25B and 2.39B. We tried to predict the effect of block 11 by measuring how much the residual had moved in its current direction between blocks 5 and 10. The correction reduced some reconstruction errors. Shuffling the scales between prompts came within 0.182 percentage points on all 18 comparisons. That leaves little evidence that the correction used anything specific to the prompt. The [aggregate tables](reports/cognition.md) include the controls. This analysis did not remove a block from a running model.
+
+### Can a predictor recover what changed between questions?
+
+**Most of the state was predictable, yet most of the difference between prompts was missing.** We started with the group selected for removal and the random group. At each of 52 points in the parent, we used the surviving 2,816 coordinates to [predict the missing 256](ACTIVATIONS.md#does-reconstructing-a-missing-state-recover-a-change-of-premise). The predictor saw 512 fitting histories and was evaluated on 256 others. Each layer still received its inputs from the intact parent. The histories are familiar development examples. Two cuts of a single parent are a limited replication.
+
+Each percentage is one minus squared prediction error divided by target energy, averaged over the 52 points. Higher is better. The first column of scores uses the entire missing prompt state. The other columns measure just the change between paired histories. The artificial pairs rearrange histories within each type. They test whether any extra differences help.
+
+| Removed group | Fit | Prompt state | Prompt change | Halfway change | End change | Tool change |
+|---|---|---:|---:|---:|---:|---:|
+| 11 | States | 99.29% | 8.54% | 35.87% | 63.96% | 82.72% |
+| 11 | Artificial pairs | 99.34% | 14.60% | 36.93% | 63.88% | 88.94% |
+| 11 | Real pairs | 99.29% | 15.97% | 42.36% | 64.13% | 89.02% |
+| 4 | States | 99.36% | 9.49% | 37.30% | 69.12% | 82.88% |
+| 4 | Artificial pairs | 99.40% | 15.66% | 38.22% | 69.00% | 89.33% |
+| 4 | Real pairs | 99.36% | 16.67% | 42.45% | 69.34% | 89.35% |
+
+**The strongest evidence for pairing came halfway through the recorded reasoning.** Real pairs beat both controls there at 48 of 52 points for group 11 and 41 of 52 for group 4. They also led on the other six averages. Some leads were tiny. In tool histories the advantage over artificial pairs was below one tenth of a percentage point on both cuts. Real pairs beat both controls at only 23 of 52 points on group 4's tool histories. These points share the same model and histories, so the counts cannot be treated as independent trials.
+
+The original pilot at the input to feed-forward block 12 illustrates why we expanded the check. For group 11, ordinary fitting recovered 99.66% of the prompt state and 5.75% of its paired change. Real pairs raised the latter to 10.87%, below the artificial pairing's 11.93%. The [tables include the original site and the averages](reports/cognition.md).
+
+**How can we use this in a smaller model?** We [limited the predictor to eight directions and multiplied it by the actual removed columns](ACTIVATIONS.md#can-a-prediction-of-the-missing-coordinates-be-folded-into-the-smaller-weights). This gives the surviving projections a way to supply the missing contribution from their own inputs. We changed 127 projections and kept the token table shared. No donor or second prompt is required during generation.
+
+We reloaded each of the eight combinations of cut and fit, including zero controls. All passed a CPU forward check. Each deployment has 2,982,891,264 stored parameters and uses 1,412,466,560 bytes including one adapter. This adds 15,225,472 bytes to its cut and still saves 110,980,480 bytes against the parent. The table above used unrestricted linear fits. We still have to measure the smaller rank and the accumulation of errors in actual searches, reasoning and games.
 
 ## What can we repeat across students and teachers?
 
@@ -13316,7 +13341,7 @@ Wide itself solved 74 and 82. On the check stations where the two answers should
 
 **Could we spend the same adapter budget more effectively?** We [allocated 100 directions over 25 layers](ACTIVATIONS.md#is-uniform-rank-a-bottleneck-in-transferring-attention-values) using eight fitting stations. The best allocation in the tested grid was four per layer for both students. On the remaining four fitting stations, increasing every layer to sixteen reduced relative squared error from 0.301 to 0.146 on Guided and 0.330 to 0.173 on Peak. These measurements cover three selected positions per layer and a guard, with earlier layers receiving donor help. The [independent test](ACTIVATIONS.md#does-a-closer-fit-to-attention-values-restore-decisions) asks whether the improvement survives when every layer has to work with the student's own activations.
 
-**What happened in the independent test?** The more accurate full fit made the students less able to answer. Guided dropped from 384 valid submissions and 180 correct complete replies to 76 valid and 22 complete. Peak went from 187 valid and 76 complete to zero of either. Both ranks solved zero complete conflict pairs on both students. The zero adapters reproduced the original replies. We can reject the predicted twelve-pair improvement even before considering the other controls.
+**What happened in the independent test?** The more accurate full fit made the students less able to answer. Guided dropped from 384 valid submissions and 180 correct complete replies to 76 valid and 22 complete. Peak went from 187 valid and 76 complete to zero of either. Both ranks solved zero complete conflict pairs on both students. The average-only control solved nine conflicts on Guided and none on Peak. Exchanging the targets within each pair yielded zero valid submissions on either layout. Both zero adapters and both rollbacks reproduced the original replies. Neither full fit met the predicted twelve-pair improvement.
 
 The fit measured error on just three of the 62 positions that received donor help. We have [registered a direct test of those three positions](ACTIVATIONS.md#did-we-train-on-the-positions-that-matter) against restoring the other 59. The current results leave open whether the problem is position selection, accumulating errors when the donor is absent, or both.
 
@@ -13341,10 +13366,10 @@ Each combination added 409,600 stored parameters and 822,528 bytes, bringing its
 
 | File | Search /192 | Gained | Lost | Teacher searches missed | Reading /48 | Reading lost | Both requests right /96 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Guided original | 32 | — | — | 156 | 4 | — | — |
+| Guided original | 32 | — | — | 156 | 4 | — | 49 |
 | Guided average only | 52 | 49 | 29 | 137 | 20 | 0 | 66 |
 | Guided combined | 52 | 49 | 29 | 137 | 20 | 0 | 65 |
-| Peak original | 13 | — | — | 175 | 15 | — | — |
+| Peak original | 13 | — | — | 175 | 15 | — | 2 |
 | Peak average only | 0 | 0 | 13 | 188 | 23 | 3 | 0 |
 | Peak combined | 0 | 0 | 13 | 188 | 23 | 3 | 0 |
 | 120B at 768 tokens | 188 | — | — | 0 | 48 | — | — |
