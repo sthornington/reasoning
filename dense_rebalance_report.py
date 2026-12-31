@@ -7,6 +7,7 @@ import dense_citation_capture as citation
 import dense_clutter_report as clutter
 import dense_crossing_report as crossing
 import dense_curve_pack_report as curve_physical
+import dense_curve_refit as curve_refit
 import dense_curve_report as curve
 import dense_curve_transfer as curve_transfer
 import dense_cutoff_clamp_report as fixed_branch
@@ -204,4 +205,5 @@ def report():
         *curve_transfer.report(),
         *sufficiency.report(),
         *memory_pair.report(),
+        *curve_refit.report(),
     ]

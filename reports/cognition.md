@@ -53466,66 +53466,78 @@ Replace only the contrast of the first two gate inputs on reversed questions. Me
 
 | File | Measure | Before | After | Gained | Lost | Missed 24 | Missed 768 |
 |---|---|---:|---:|---:|---:|---:|---:|
-| guided-23-paired | solved | 149 | 149 | 0 | 0 | — | — |
-| guided-23-paired | correct | 201 | 201 | 0 | 0 | — | — |
-| guided-23-paired | cited | 261 | 261 | 0 | 0 | — | — |
-| guided-23-paired | signs | 0 | 0 | 0 | 0 | — | — |
-| guided-23-paired | quartets | 0 | 0 | 0 | 0 | — | — |
-| guided-23-paired | both | 0 | 0 | 0 | 0 | — | — |
-| peak-23-paired | solved | 115 | 115 | 0 | 0 | — | — |
-| peak-23-paired | correct | 259 | 259 | 0 | 0 | — | — |
-| peak-23-paired | cited | 141 | 141 | 0 | 0 | — | — |
-| peak-23-paired | signs | 2 | 2 | 0 | 0 | — | — |
-| peak-23-paired | quartets | 0 | 0 | 0 | 0 | — | — |
-| peak-23-paired | both | 0 | 0 | 0 | 0 | — | — |
-| guided-23-align | solved | 149 | 161 | 21 | 9 | — | — |
-| guided-23-align | correct | 201 | 217 | 25 | 9 | — | — |
-| guided-23-align | cited | 261 | 263 | 6 | 4 | — | — |
-| guided-23-align | signs | 0 | 17 | 17 | 0 | — | — |
-| guided-23-align | quartets | 0 | 14 | 14 | 0 | — | — |
-| guided-23-align | both | 0 | 0 | 0 | 0 | — | — |
-| peak-23-align | solved | 115 | 118 | 6 | 3 | — | — |
-| peak-23-align | correct | 259 | 274 | 29 | 14 | — | — |
-| peak-23-align | cited | 141 | 140 | 6 | 7 | — | — |
-| peak-23-align | signs | 2 | 16 | 16 | 2 | — | — |
-| peak-23-align | quartets | 0 | 0 | 0 | 0 | — | — |
-| peak-23-align | both | 0 | 0 | 0 | 0 | — | — |
-| guided-23-word | solved | 149 | 134 | 0 | 15 | — | — |
-| guided-23-word | correct | 201 | 183 | 0 | 18 | — | — |
-| guided-23-word | cited | 261 | 261 | 3 | 3 | — | — |
-| guided-23-word | signs | 0 | 0 | 0 | 0 | — | — |
-| guided-23-word | quartets | 0 | 0 | 0 | 0 | — | — |
-| guided-23-word | both | 0 | 0 | 0 | 0 | — | — |
-| peak-23-word | solved | 115 | 117 | 8 | 6 | — | — |
-| peak-23-word | correct | 259 | 244 | 14 | 29 | — | — |
-| peak-23-word | cited | 141 | 150 | 10 | 1 | — | — |
-| peak-23-word | signs | 2 | 9 | 7 | 0 | — | — |
-| peak-23-word | quartets | 0 | 2 | 2 | 0 | — | — |
-| peak-23-word | both | 0 | 0 | 0 | 0 | — | — |
-| guided-23-round | solved | 149 | 147 | 0 | 2 | — | — |
-| guided-23-round | correct | 201 | 199 | 0 | 2 | — | — |
-| guided-23-round | cited | 261 | 260 | 0 | 1 | — | — |
-| guided-23-round | signs | 0 | 0 | 0 | 0 | — | — |
-| guided-23-round | quartets | 0 | 0 | 0 | 0 | — | — |
-| guided-23-round | both | 0 | 0 | 0 | 0 | — | — |
-| peak-23-round | solved | 115 | 115 | 0 | 0 | — | — |
-| peak-23-round | correct | 259 | 259 | 0 | 0 | — | — |
-| peak-23-round | cited | 141 | 141 | 0 | 0 | — | — |
-| peak-23-round | signs | 2 | 2 | 0 | 0 | — | — |
-| peak-23-round | quartets | 0 | 0 | 0 | 0 | — | — |
-| peak-23-round | both | 0 | 0 | 0 | 0 | — | — |
-| guided-23-restore | solved | 149 | 149 | 0 | 0 | — | — |
-| guided-23-restore | correct | 201 | 201 | 0 | 0 | — | — |
-| guided-23-restore | cited | 261 | 261 | 0 | 0 | — | — |
-| guided-23-restore | signs | 0 | 0 | 0 | 0 | — | — |
-| guided-23-restore | quartets | 0 | 0 | 0 | 0 | — | — |
-| guided-23-restore | both | 0 | 0 | 0 | 0 | — | — |
-| peak-23-restore | solved | 115 | 115 | 0 | 0 | — | — |
-| peak-23-restore | correct | 259 | 259 | 0 | 0 | — | — |
-| peak-23-restore | cited | 141 | 141 | 0 | 0 | — | — |
-| peak-23-restore | signs | 2 | 2 | 0 | 0 | — | — |
-| peak-23-restore | quartets | 0 | 0 | 0 | 0 | — | — |
-| peak-23-restore | both | 0 | 0 | 0 | 0 | — | — |
+| guided-23-paired | solved | 149 | 149 | 0 | 0 | 175 | 216 |
+| guided-23-paired | correct | 201 | 201 | 0 | 0 | 123 | 183 |
+| guided-23-paired | cited | 261 | 261 | 0 | 0 | 123 | 118 |
+| guided-23-paired | signs | 0 | 0 | 0 | 0 | 48 | 96 |
+| guided-23-paired | quartets | 0 | 0 | 0 | 0 | 48 | 78 |
+| guided-23-paired | both | 0 | 0 | 0 | 0 | 0 | 32 |
+| peak-23-paired | solved | 115 | 115 | 0 | 0 | 219 | 251 |
+| peak-23-paired | correct | 259 | 259 | 0 | 0 | 80 | 125 |
+| peak-23-paired | cited | 141 | 141 | 0 | 0 | 243 | 226 |
+| peak-23-paired | signs | 2 | 2 | 0 | 0 | 46 | 94 |
+| peak-23-paired | quartets | 0 | 0 | 0 | 0 | 48 | 78 |
+| peak-23-paired | both | 0 | 0 | 0 | 0 | 0 | 32 |
+| guided-23-align | solved | 149 | 161 | 21 | 9 | 184 | 209 |
+| guided-23-align | correct | 201 | 217 | 25 | 9 | 131 | 167 |
+| guided-23-align | cited | 261 | 263 | 6 | 4 | 121 | 116 |
+| guided-23-align | signs | 0 | 17 | 17 | 0 | 48 | 79 |
+| guided-23-align | quartets | 0 | 14 | 14 | 0 | 48 | 67 |
+| guided-23-align | both | 0 | 0 | 0 | 0 | 0 | 32 |
+| peak-23-align | solved | 115 | 118 | 6 | 3 | 219 | 247 |
+| peak-23-align | correct | 259 | 274 | 29 | 14 | 80 | 110 |
+| peak-23-align | cited | 141 | 140 | 6 | 7 | 244 | 226 |
+| peak-23-align | signs | 2 | 16 | 16 | 2 | 45 | 80 |
+| peak-23-align | quartets | 0 | 0 | 0 | 0 | 48 | 78 |
+| peak-23-align | both | 0 | 0 | 0 | 0 | 0 | 32 |
+| guided-23-word | solved | 149 | 134 | 0 | 15 | 190 | 231 |
+| guided-23-word | correct | 201 | 183 | 0 | 18 | 141 | 201 |
+| guided-23-word | cited | 261 | 261 | 3 | 3 | 123 | 118 |
+| guided-23-word | signs | 0 | 0 | 0 | 0 | 48 | 96 |
+| guided-23-word | quartets | 0 | 0 | 0 | 0 | 48 | 78 |
+| guided-23-word | both | 0 | 0 | 0 | 0 | 0 | 32 |
+| peak-23-word | solved | 115 | 117 | 8 | 6 | 216 | 249 |
+| peak-23-word | correct | 259 | 244 | 14 | 29 | 92 | 140 |
+| peak-23-word | cited | 141 | 150 | 10 | 1 | 234 | 217 |
+| peak-23-word | signs | 2 | 9 | 7 | 0 | 40 | 87 |
+| peak-23-word | quartets | 0 | 2 | 2 | 0 | 46 | 76 |
+| peak-23-word | both | 0 | 0 | 0 | 0 | 0 | 32 |
+| guided-23-round | solved | 149 | 147 | 0 | 2 | 177 | 218 |
+| guided-23-round | correct | 201 | 199 | 0 | 2 | 125 | 185 |
+| guided-23-round | cited | 261 | 260 | 0 | 1 | 124 | 119 |
+| guided-23-round | signs | 0 | 0 | 0 | 0 | 48 | 96 |
+| guided-23-round | quartets | 0 | 0 | 0 | 0 | 48 | 78 |
+| guided-23-round | both | 0 | 0 | 0 | 0 | 0 | 32 |
+| peak-23-round | solved | 115 | 115 | 0 | 0 | 219 | 251 |
+| peak-23-round | correct | 259 | 259 | 0 | 0 | 80 | 125 |
+| peak-23-round | cited | 141 | 141 | 0 | 0 | 243 | 226 |
+| peak-23-round | signs | 2 | 2 | 0 | 0 | 46 | 94 |
+| peak-23-round | quartets | 0 | 0 | 0 | 0 | 48 | 78 |
+| peak-23-round | both | 0 | 0 | 0 | 0 | 0 | 32 |
+| guided-23-restore | solved | 149 | 149 | 0 | 0 | 175 | 216 |
+| guided-23-restore | correct | 201 | 201 | 0 | 0 | 123 | 183 |
+| guided-23-restore | cited | 261 | 261 | 0 | 0 | 123 | 118 |
+| guided-23-restore | signs | 0 | 0 | 0 | 0 | 48 | 96 |
+| guided-23-restore | quartets | 0 | 0 | 0 | 0 | 48 | 78 |
+| guided-23-restore | both | 0 | 0 | 0 | 0 | 0 | 32 |
+| peak-23-restore | solved | 115 | 115 | 0 | 0 | 219 | 251 |
+| peak-23-restore | correct | 259 | 259 | 0 | 0 | 80 | 125 |
+| peak-23-restore | cited | 141 | 141 | 0 | 0 | 243 | 226 |
+| peak-23-restore | signs | 2 | 2 | 0 | 0 | 46 | 94 |
+| peak-23-restore | quartets | 0 | 0 | 0 | 0 | 48 | 78 |
+| peak-23-restore | both | 0 | 0 | 0 | 0 | 0 | 32 |
+| 120B 24 | solved | 314 | 314 | 0 | 0 | — | — |
+| 120B 24 | correct | 314 | 314 | 0 | 0 | — | — |
+| 120B 24 | cited | 384 | 384 | 0 | 0 | — | — |
+| 120B 24 | signs | 48 | 48 | 0 | 0 | — | — |
+| 120B 24 | quartets | 48 | 48 | 0 | 0 | — | — |
+| 120B 24 | both | 0 | 0 | 0 | 0 | — | — |
+| 120B 768 | solved | 365 | 365 | 0 | 0 | — | — |
+| 120B 768 | correct | 384 | 384 | 0 | 0 | — | — |
+| 120B 768 | cited | 365 | 365 | 0 | 0 | — | — |
+| 120B 768 | signs | 96 | 96 | 0 | 0 | — | — |
+| 120B 768 | quartets | 78 | 78 | 0 | 0 | — | — |
+| 120B 768 | both | 32 | 32 | 0 | 0 | — | — |
 
 | File | Reading first /192 | Cutoff first /192 | Both | Lost | Gained |
 |---|---:|---:|---:|---:|---:|
@@ -53539,6 +53551,8 @@ Replace only the contrast of the first two gate inputs on reversed questions. Me
 | peak-23-round | 104 | 11 | 9 | 95 | 2 |
 | guided-23-restore | 95 | 54 | 25 | 70 | 29 |
 | peak-23-restore | 104 | 11 | 9 | 95 | 2 |
+| 120B 24 | 170 | 144 | 122 | 48 | 22 |
+| 120B 768 | 192 | 173 | 173 | 19 | 0 |
 
 On quartets with all verdicts correct, count the individual replies by citation. Check card errors first. Cutoff and Other report count the number given in place of the required reading.
 
@@ -53554,6 +53568,8 @@ On quartets with all verdicts correct, count the individual replies by citation.
 | peak-23-round | 8 | 0 | 4 | 0 | 0 | 4 |
 | guided-23-restore | 0 | 0 | 0 | 0 | 0 | 0 |
 | peak-23-restore | 8 | 0 | 4 | 0 | 0 | 4 |
+| 120B 24 | 192 | 0 | 0 | 0 | 0 | 192 |
+| 120B 768 | 384 | 0 | 19 | 0 | 0 | 365 |
 
 Partition each gain by what was wrong in the paired file, and each loss by what became wrong in the edited file. V means the verdict alone, C the citation alone, VC both and Invalid a failed submission. The final columns count stations with a net gain or loss out of twelve. A station with different successes and unchanged totals counts as a tie.
 
@@ -53590,6 +53606,8 @@ Partition each gain by what was wrong in the paired file, and each loss by what 
 | guided-23-restore | reverse | 3334.12 | 3872 | 13.24 |
 | peak-23-restore | first | 3334.12 | 3832 | 12.88 |
 | peak-23-restore | reverse | 3334.12 | 3832 | 12.79 |
+| teacher | 24 | — | 3840 | 70.65 |
+| teacher | 768 | — | 70226 | 921.27 |
 
 **Exploratory repeat on the discovery questions.** Compare each rule with the unchanged paired file. Missed counts teacher successes absent from the file at each budget. Correct counts correct verdicts in valid replies. Solved also requires both citations. Signs and Quartets require four correct verdicts and four complete replies respectively. Both requires success on both card months as well.
 
@@ -54642,6 +54660,39 @@ Original counts correct digits with the supplied answer prefix. Gains and losses
 | curve | 2202796032 | 1075137920 | 0.12052 | 0.05305 | — |
 | random | 2202796032 | 1075137920 | 0.53827 | 0.19716 | — |
 
+Free responses use 24 tokens for each student. The table scores 384 held-out questions. Correct requires the verdict, Cited requires both citations, and Solved requires both. Conflict requires both correct replies as the card switches on 96 conflicting pairs. Groups requires all 32 replies at one station. Gains and losses compare solved questions to Standard. The three missed counts are lost successes of the 2.63B parent and the teacher at 24 and 768 tokens. The original narrow selection replayed exactly. Joint failed the panel criterion.
+
+| File | Valid | Correct | Cited | Solved | Conflict | Groups | Gained | Lost | Missed parent | Missed 24 | Missed 768 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B 24 | 384 | 376 | 384 | 376 | 95 | 7 | 376 | 0 | 0 | 0 | 8 |
+| 120B 768 | 384 | 384 | 384 | 384 | 96 | 12 | 384 | 0 | 0 | 0 | 0 |
+| peak-23-joint | 383 | 192 | 256 | 112 | 0 | 0 | 112 | 0 | 0 | 264 | 272 |
+| standard | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+| joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+| ordinary | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+| curve | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+| random | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+| restore | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+
+Bytes include the adapter. Buffers sum reported model, adapter, cache and compute allocations. Time and token totals cover all 768 prompts per pass on the GB10.
+
+| File | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---:|---:|---:|---:|---:|
+| peak-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.40 |
+| peak-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.29 |
+| standard | first | 2202796032 | 1075137920 | 3157.84 | 3635 | 20.48 |
+| standard | reverse | 2202796032 | 1075137920 | 3157.84 | 3635 | 20.60 |
+| joint | first | 2202796032 | 1075137920 | 3157.84 | 3104 | 20.49 |
+| joint | reverse | 2202796032 | 1075137920 | 3157.84 | 3104 | 19.82 |
+| ordinary | first | 2202796032 | 1075137920 | 3157.84 | 3574 | 20.44 |
+| ordinary | reverse | 2202796032 | 1075137920 | 3157.84 | 3574 | 20.33 |
+| curve | first | 2202796032 | 1075137920 | 3157.84 | 2886 | 19.64 |
+| curve | reverse | 2202796032 | 1075137920 | 3157.84 | 2886 | 19.75 |
+| random | first | 2202796032 | 1075137920 | 3157.84 | 2553 | 19.49 |
+| random | reverse | 2202796032 | 1075137920 | 3157.84 | 2553 | 19.40 |
+| restore | first | 2202796032 | 1075137920 | 3157.84 | 3635 | 20.39 |
+| restore | reverse | 2202796032 | 1075137920 | 3157.84 | 3635 | 20.28 |
+
 **Do eleven blocks reconstruct the response at new stations?** [Evaluate the frozen layouts on Peak Joint’s original inputs](ACTIVATIONS.md#does-the-smaller-block-selection-generalize-on-unchanged-inputs). Each set contains eight stations. These are relative squared errors in the contribution to the ten centered digit scores. All reconstructs every block. The earlier layers still have their full Peak Joint widths in this calculation.
 
 | Set | Choice | Ordinary | Curve | Mean |
@@ -54680,6 +54731,19 @@ Each count is the number of stations where Joint beats the named file. Against S
 | reworded | 6 | 7 | 2 | no |
 
 **Can the same signal indicate when to stop gathering information?** [Test the signal from a hidden-row game on the decision to search](ACTIVATIONS.md#can-a-game-teach-when-to-stop-searching). The 120B teacher’s 24 branch replies at 2,048 tokens agreed with enumeration on 48 certain and 48 ambiguous cases. We kept only certainty. Each file gets a separate linear readout fitted to 48 matched differences. The student sees a table and a single probe result. Its generated answer is never used in this test.
+
+Switch counts correct orderings on 64 pairs where the goal changed certainty. Boards counts wins on more than four of eight such pairs. Stable and Change show mean absolute score shifts over 32 unchanged pairs and 64 switching pairs. Complete counts exhibits where both records outrank either singleton in both question directions. Interaction counts positive interactions in both directions. Exhibits fits only the first twelve exhibits as a separate control. Only Game can pass.
+
+| File | Fit | Switch /64 | Boards /8 | Stable | Change | Complete /12 | Interaction /12 | Pass |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| guided-23 | game | 40 | 3 | 0.7492 | 0.8791 | 9 | 5 | no |
+| guided-23 | shuffled | 27 | 2 | 0.6489 | 0.6524 | 0 | 1 | — |
+| guided-23 | reversed | 24 | 1 | 0.7492 | 0.8791 | 0 | 5 | — |
+| guided-23 | exhibits | 24 | 1 | 0.0608 | 0.0722 | 12 | 12 | — |
+| peak-23 | game | 36 | 3 | 0.7719 | 0.6014 | 1 | 2 | no |
+| peak-23 | shuffled | 30 | 0 | 1.0041 | 0.9280 | 0 | 2 | — |
+| peak-23 | reversed | 28 | 1 | 0.7719 | 0.6014 | 4 | 5 | — |
+| peak-23 | exhibits | 32 | 2 | 0.0671 | 0.0757 | 12 | 12 | — |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

@@ -1,12 +1,18 @@
 # Can the student conserve reasoning and tool use?
 
+**The game test found a possible link to search on one student.** [Guided ranked complete evidence above either partial record for nine of twelve exhibits](#can-a-game-teach-when-to-stop-searching). Peak did so for one. Both fell short on new games.
+
+**All five cuts to 2.20B broke the answer format.** [Each scored zero valid submissions in 384 attempts](#did-the-smaller-files-still-answer). Storage fell 14.7% and runtime buffers fell 5.3%. We reject all five cuts for deployment.
+
+**The longer-budget teacher got all 384 decisions right and still made 19 citation errors.** [On the new wording, the short-answer teacher got every citation right](#what-did-the-teacher-gain-and-lose-by-thinking-longer). Guided missed 209 of the longer-budget teacher's 365 complete successes. Peak missed 247.
+
 **Choosing blocks by their outputs worked better than a random cut on the same inputs.** [The extra nonlinear criterion beat ordinary fitting at 10 of 24 stations](#how-well-did-the-block-choices-travel). It failed the consistency test.
 
 **We are testing whether knowing when we have enough information transfers from a game to search.** [The teacher correctly distinguished every determined and ambiguous case](#can-a-game-teach-when-to-stop-searching). We use only that distinction for training.
 
 **We can now locate a specific interaction in 32 channels and reproduce it at new stations.** [Holding the 32 largest effects fixed](#how-concentrated-is-the-nonlinear-response) reduced same-direction changes from 91 to six on the new panel. A matched random set left 89. Neither made the answers reliably better.
 
-**We built five 2.20B files to test whether the discovery helps compression.** [Each saves 184,848,384 bytes compared with Peak Joint](#can-the-response-guide-a-physical-cut). Answer quality, runtime memory and speed require separate tests.
+**We built five 2.20B files to test whether the discovery helps compression.** [Each saves 184,848,384 bytes compared with Peak Joint](#can-the-response-guide-a-physical-cut).
 
 **The base model accounts for most of the reversal we found in Peak.** [Separating the two contributions](#did-the-adapter-cause-the-reversal) let us predict 484 of 512 score changes on new examples when the base contribution stayed fixed. Holding the adapter alone fixed gave 409.
 
@@ -12865,6 +12871,21 @@ First-pass times over the 384 questions on the GB10 were 13.41 seconds before an
 
 **The preceding 120B comparison preserved both files’ search behavior.** Before the two-row change, the paired comparison files repeated the original Joint action sequences on all 192 searches and 48 reading questions per layout. Guided completed 32 searches and Peak 13, against 188 for the longer-budget teacher. On 96 two-call cases, Guided reached both correct sources 49 times and finished 22 correctly. Peak reached both twice and finished one correctly. The search intervention is a separate experiment.
 
+### What did the teacher gain and lose by thinking longer?
+
+The 120B teacher saw the same 384 questions as both students, with the new wording and twelve new stations. Each question supplied the evidence. The short run allowed 24 tokens per reply. The second allowed up to 768 tokens with thinking enabled. All the teacher's replies parsed successfully.
+
+| File and budget | Verdict /384 | Citations /384 | Complete /384 | Complete quartets /96 | Teacher successes missed at 24 | Teacher successes missed at 768 |
+|---|---:|---:|---:|---:|---:|---:|
+| Teacher, 24 | 314 | 384 | 314 | 48 | 0 | 58 |
+| Teacher, 768 | 384 | 365 | 365 | 78 | 7 | 0 |
+| Guided after, 24 | 217 | 263 | 161 | 14 | 184 | 209 |
+| Peak after, 24 | 274 | 140 | 118 | 0 | 219 | 247 |
+
+The two teacher runs shared 307 complete successes. Thinking longer recovered 58 and lost seven. The 19 errors in the longer run all came when the cutoff appeared first. On each one the teacher gave the cutoff as the measured depth. Guided solved five of those 19. Peak solved none. Guided completed eleven of the teacher's 78 successful quartets and three more the teacher missed.
+
+**An exploratory check separates decision quality from copying evidence.** On these same questions, taking the long run's decision and the short run's citations would satisfy all 384 checks. The reverse combination would satisfy 307. We chose this combination after seeing the scores. It uses two teacher runs and a known output format. Neither individual run achieved that result. The two passes together generated 74,066 tokens and occupied the GB10 for 991.92 seconds of generation. The next test is whether separate supervision for the decision and the supporting evidence helps a student on a different task.
+
 ### Did the order edit preserve the original decisions?
 
 **Neither layout preserved the earlier station results.** We reloaded the [same two gate rows](#can-the-file-learn-operand-order-from-its-own-internal-signals) and asked for complete answers. Discovery reuses the examples that guided the edit. The unfamiliar wording and original stations are separate tests. All three panels have 384 questions each.
@@ -13062,11 +13083,42 @@ We froze the five block choices before [checking them at 24 other stations](ACTI
 
 Each percentage averages the two relative squared errors. Lower is better. Joint improved both measures over Standard at 21 of 24 stations and over Random at 19. It needed to beat Ordinary on the average at six of eight stations in each set. It missed that threshold in all three. Ordinary also had the lowest error on the unperturbed response in all three sets. The [full results](reports/cognition.md) include both errors and a reconstruction with all 19 blocks.
 
+### Did the smaller files still answer?
+
+**None of the five files produced a single valid reply on 384 held-out station questions.** This is the earlier station test with the measurement first. The parent here is Peak Joint, before the separate seven-channel comparison edit. It submitted 383 valid replies, solved 112 completely and solved zero of 96 conflicting pairs. At the same 24-token limit the 120B teacher solved 376 questions and 95 conflicting pairs. With a 768-token budget the teacher solved all 384 and all 96 pairs.
+
+The five smaller files all ended their replies before the limit. They gave only a number or a year and month. The required answer started with YES or NO followed by a card number and a depth. Changing which final blocks survived changed which fragments came out. Every file repeated its outputs exactly when we reversed the order of evaluation. Reloading Standard reproduced its original replies exactly.
+
+| Last-layer selection | One digit /384 | Three digits /384 | Decimal /384 | Year and month /384 | Tokens for all 768 prompts | Seconds for 768 prompts |
+|---|---:|---:|---:|---:|---:|---:|
+| Standard | 161 | 18 | 175 | 30 | 3,635 | 20.48 |
+| Joint | 211 | 4 | 168 | 1 | 3,104 | 20.49 |
+| Ordinary | 182 | 4 | 169 | 29 | 3,574 | 20.44 |
+| Nonlinear | 249 | 3 | 132 | 0 | 2,886 | 19.64 |
+| Random | 341 | 1 | 42 | 0 | 2,553 | 19.49 |
+
+The first pass of Peak Joint took 25.40 seconds for 7,676 generated tokens. The smaller files generated much less text, so the lower wall times do not establish faster inference for usable replies. Reported model, adapter, cache and compute buffers fell from 3,334.12 to 3,157.84 MiB. These allocations describe the GB10 runtime. We have no Mac latency measurement.
+
+This rules out the tested selection procedure as a sufficient repair. Earlier layers were also narrower in all five files. We [hold the Standard base fixed and refit the verdict factors and the remaining response factors independently](ACTIVATIONS.md#should-the-smaller-model-relearn-the-verdict-the-citation-or-both) to test the effect of inheriting the larger file’s adapter.
+
 ### Can a game teach when to stop searching?
 
 In the game a probe tells us which two rows of a table remain possible. Sometimes those rows agree on the property we need. Sometimes we need more information. The 120B teacher's 24 four-part replies classified all 48 certain and 48 ambiguous outcomes correctly. An exact solver supplied an independent check.
 
 We [test a single direction in the student's final feed-forward layer](ACTIVATIONS.md#can-a-game-teach-when-to-stop-searching). The only training signal is the change in certainty when a question asks about a different column. The first check uses eight independent boards with a different arrangement of clues. The second asks whether that same direction distinguishes a complete search from one missing a record. A successful readout would motivate a causal test of whether the model actually uses the signal.
+
+| Student and signal | Game changes /64 | Boards with a majority /8 | Complete evidence /12 | Positive interaction /12 |
+|---|---:|---:|---:|---:|
+| Guided, game | 40 | 3 | 9 | 5 |
+| Guided, shuffled | 27 | 2 | 0 | 1 |
+| Guided, trained on search | 24 | 1 | 12 | 12 |
+| Peak, game | 36 | 3 | 1 | 2 |
+| Peak, shuffled | 30 | 0 | 0 | 2 |
+| Peak, trained on search | 32 | 2 | 12 | 12 |
+
+We required at least 48 correct orderings on the 64 game pairs where certainty should change. Neither student reached that mark. Guided reached the search threshold of nine exhibits. Its score for having both records exceeded the sum of their separate effects in both question directions on only five exhibits. A direction learned on other search examples succeeded on all twelve exhibits for both students. That control shows that the same features can distinguish these states within the task.
+
+These are scores from a separate readout. We have no evidence that teaching this game improved autonomous searches. We stopped this proposed edit before writing any weights because it failed the game test.
 
 ### What can a change of month tell us about attention?
 

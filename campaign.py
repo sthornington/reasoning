@@ -507,6 +507,7 @@ def sequence_jobs():
                             import dense_cue_trial
                             import dense_curve_hold
                             import dense_curve_rank
+                            import dense_curve_refit
                             import dense_curve_transfer
                             import dense_curve_trial
                             import dense_cutoff_clamp
@@ -1401,7 +1402,11 @@ def sequence_jobs():
                                     yield from dense_curve_trial.jobs()
                                     yield dense_curve_transfer.job()
                                     yield from dense_sufficiency_fit.jobs()
+                                    yield action_traces[3]
+                                    yield action_fit[3]
+                                    yield split_fit[3]
                                     yield from dense_memory_pair.jobs()
+                                    yield from dense_curve_refit.jobs()
                                     yield from policy[6:10]
                                     yield from policy[28:30]
                                     yield from clamps[2:]
@@ -1489,9 +1494,10 @@ def sequence_jobs():
                                     yield from req_tools[2:]
                                     for i in (3, 5, 6, 7):
                                         yield moves[i]
-                                    yield from action_traces[3:]
-                                    yield from action_fit[3:]
-                                    yield from split_fit[2:]
+                                    yield from action_traces[4:]
+                                    yield from action_fit[4:]
+                                    yield split_fit[2]
+                                    yield from split_fit[4:]
                                     yield from copy_evals[3:6]
                                     yield from other_layers[7:17]
                                     for i, item in enumerate(split_runs):
