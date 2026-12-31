@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[The two-channel gain repeated on new comparisons, but the edit failed the tool-use test](#did-the-parcel-gain-repeat)**. It improved fresh parcel answers from 74 to 90 of 96. It also [lost 55 of the original student’s 88 successful teacher searches](#what-did-the-two-channel-edit-cost-on-tools) and gained two. We kept the unedited student as the reference.
+
 **[Two changed channels took the 2.98B student from 75 to 96 correct parcel comparisons out of 96](#can-two-channels-change-real-answers)** across opposite questions, changed premises and reversed letter assignments. The same adapter gained 60 answers and lost 22 across four families. It lost ground on switches. The 120B teacher solved all 384. This is an exploratory result on eight parcel groups, with a shorter student allowance. A [restricted reader](#can-the-student-separate-the-premise-from-the-instruction) had already exposed the parcel result before we chose to try the edit.
 
 **[The 2.98B comparison gain did not generalize to new puzzles](#does-the-comparison-gain-survive-changing-the-answer-code)**. On 384 decisions the same Transfer file fell from the unedited student's 213 correct answers to 191. It lost all eleven pairs that the original solved under both letter assignments. [Three constant shifts predicted 114 of 126 answer changes](#how-much-of-the-edit-behaves-like-a-constant-preference). This weakens the case that the earlier gain reflects better reasoning.
@@ -1601,6 +1603,51 @@ The 3.25B model already chose every token of the fixed opening independently on 
 
 The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 MiB of named buffers. Unmodified play took 97,943 tokens and 129.89 seconds of request time. The 2.98B deployment saved 126,220,288 bytes, about 8.3%, and 5.68 seconds on this run. All three players operated independently. This is one family of three-button games. [Full results](reports/cognition.md) include the reset checks.
 
+### Did the parcel gain repeat?
+
+**The same files got more answers right under the original wording, including larger numbers. The gain disappeared at equality and after rewording.** We froze the files before [drawing new names and quantities](ACTIVATIONS.md#does-the-two-channel-comparison-survive-a-fresh-draw). The same 24-token generation settings applied to every student. Eight independent groups per condition give 96 answers. We scored a group only if all twelve answers were correct.
+
+| File | Fresh parcels | Three digits | Equality panel | Reworded | Total | Groups out of 32 |
+|---|---:|---:|---:|---:|---:|---:|
+| 3.25B parent | 83 | 73 | 88 | 67 | 311 | 0 |
+| 2.98B original | 74 | 60 | 70 | 54 | 258 | 0 |
+| Extra capacity | 74 | 60 | 69 | 54 | 257 | 0 |
+| Muted | 73 | 60 | 70 | 54 | 257 | 0 |
+| Positive | 90 | 76 | 65 | 51 | 282 | 3 |
+| Negative | 29 | 30 | 58 | 42 | 159 | 0 |
+
+Only the prediction for fresh parcels passed on the prespecified measure of complete groups. Positive solved three of eight, and the controls solved none. For three-digit comparisons it got more replies right in every group and still finished none perfectly. Across all conditions it gained 50 replies and lost 26. The unchanged 3.25B student still had 29 more correct replies overall.
+
+Splitting the equality panel after the fact exposed the failure. **When the number was strictly below the threshold, Positive improved from 31 to 41 correct out of 48. At exact equality, it fell from 39 to 24.** The training set had never included an exact tie. Rewording also changed which quantity came first and the unit of measure, so this test cannot single out a cause. Padding alone changed one answer. Reloading the original restored all replies.
+
+### Why did the edit fail on exact matches?
+
+**The premise signal got only one of 48 ties right.** The instruction signal got 40. We [reconstructed the frozen projections](ACTIVATIONS.md#which-factor-fails-at-equality) at the input to layer 23. All 384 input vectors were identical across the original, Muted, Positive and Negative models. Each partial decision below is scored independently, even when two errors cancel out.
+
+| Quantity relative to the threshold | Premise sign correct | Instruction sign correct | Product correct | Score change follows product | Score change helps correct answer |
+|---|---:|---:|---:|---:|---:|
+| Below | 47 | 44 | 45 | 48 | 45 |
+| Equal | 1 | 40 | 7 | 47 | 8 |
+
+The table concerns the equality panel alone, with 48 replies per row from eight groups. We compared the change in the two requested token scores from Muted to Positive with the product's prediction. On ties the direction matched in 47 cases, but it favored the correct token in only eight. The change in score can be too small to change the final answer. The original student’s ability to handle ties was higher than this particular projection suggested.
+
+### What did the two-channel edit cost on tools?
+
+**It failed the deployment test.** The 120B teacher solved 188 autonomous searches and 48 supplied readings. These are separate from the unaided comparison questions. Columns below count only those teacher successes. Gains and losses compare each file with the same unedited student.
+
+| Edit | Searches kept | Gained | Lost | Readings kept | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 88 | 0 | 0 | 41 | 0 | 0 |
+| Extra capacity | 88 | 0 | 0 | 41 | 0 | 0 |
+| Muted | 88 | 0 | 0 | 41 | 0 | 0 |
+| Positive | 35 | 2 | 55 | 29 | 1 | 13 |
+| Negative | 31 | 8 | 65 | 23 | 5 | 23 |
+| Final gains from the same teacher | 68 | 9 | 29 | 39 | 0 | 2 |
+
+The harm occurred in both write directions. Adding capacity or muting the pair preserved all the original teacher successes. Reloading the unedited file restored the complete tool trajectories.
+
+We traced each of the 55 lost searches to its first failed step. **In 33 the first request was right and a later request failed.** Eight broke the required format at the start. Ten gave an invalid response after the required requests. Four reached the verdict and chose incorrectly. This makes the effect on intermediate steps a priority. The [next test](ACTIVATIONS.md#can-the-two-products-be-silenced-on-unrelated-inputs) keeps the two projections fixed on their original training prompts while cancelling their responses on separate lookup and guard inputs. See the [aggregate measurements](reports/cognition.md) for individual controls, sizes and timings.
+
 ### Can two channels change real answers?
 
 **The layer 23 edit reached 251 correct answers, up from 213 on the same 384 prompts.** The unmodified student could already distinguish two parts of the decision on the parcel questions. We [programmed two existing channels](ACTIVATIONS.md#can-the-two-signs-become-a-real-weight-edit) to multiply these signals and send that product toward both verdicts. The model had to generate each reply from the full vocabulary and stop. It received no label, paired prompt or external computation.
@@ -1638,6 +1685,19 @@ For example, a parcel can weigh less than the threshold. Stating that same fact 
 The first three columns count 96 replies per family. Each family contains just eight independent groups. On switches the reader got both signs wrong 21 times, producing a correct answer by cancellation.
 
 Across the first three families, the product solved **24 of 48 opposite pairs under both letter assignments**, versus seven for predicting the symbol directly and nine for the control. The product led at each of the three layers selected using development data. It retained the unedited student’s eight successes and added sixteen. The unrestricted model has to produce a valid answer and stop. The [next experiment](ACTIVATIONS.md#can-the-two-signs-become-a-real-weight-edit) puts the projections inside its feed-forward block to test that harder requirement.
+
+### Would fitting the same teacher at the last layer have worked?
+
+**The simpler fit scored 211 of 384. The original scored 213.** We gave a separate [final normalization fit](ACTIVATIONS.md#can-a-120b-teacher-teach-a-comparison-independently-of-the-answer-symbols) the same 288 training answers as the layer 23 experiment. All 288 were correct. Asking for agreement under changes to the premise, the wording and the code left the training targets unchanged. Raw and Shared produced byte-identical files and native traces. They count as one intervention.
+
+| Source for the final gains | Correct of 384 | Both letter codes on the three familiar families, out of 48 | Both letter codes on switches, out of 16 | All twelve, out of 32 |
+|---|---:|---:|---:|---:|
+| Unchanged | 213 | 8 | 3 | 0 |
+| 120B answers | 211 | 11 | 0 | 0 |
+| Student’s own preferences | 209 | 13 | 1 | 1 |
+| Half the teacher groups reversed | 206 | 13 | 2 | 1 |
+
+The teacher fit gained three pairs across the familiar families and lost three on switches. Both controls gained five on the familiar families, defeating the prediction that the teacher would help most. The teacher fit’s predicted score changes were close to the measured changes, with mean absolute error 0.0072 across four symbols on held prompts. That precision does not guarantee better answers. The two-channel experiment used additional instruction annotations and slightly more storage, so it cannot isolate the contribution of just changing layers.
 
 ### Does the comparison gain survive changing the answer code?
 
