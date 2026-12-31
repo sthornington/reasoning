@@ -49030,6 +49030,11 @@ Joint uses the deliberating teacher at the opening and teaches every subsequent 
 | mean-16 | direct | 0.0274 | 0.46038 | 0.00530 | 0.00263 | 2202796032 | 1075137920 |
 | mean-16 | shuffle | 0.0274 | 0.80007 | 0.00477 | 0.00477 | 2202796032 | 1075137920 |
 | mean-16 | pad | 0.0274 | 0.00000 | 0.00000 | 0.00000 | 2202796032 | 1075137920 |
+| even-23 | joint | 0.0297 | 0.10004 | 0.00118 | 0.00104 | 2632388608 | 1260043520 |
+| even-23 | opening | 0.0297 | 0.09057 | 0.00118 | 0.00104 | 2632388608 | 1260043520 |
+| even-23 | direct | 0.0297 | 0.07147 | 0.00069 | 0.00069 | 2632388608 | 1260043520 |
+| even-23 | shuffle | 0.0297 | 0.16658 | 0.00168 | 0.00104 | 2632388608 | 1260043520 |
+| even-23 | pad | 0.0297 | 0.00000 | 0.00000 | 0.00000 | 2632388608 | 1260043520 |
 
 **Can a verdict win against the lookup actions?** [Separate the common shift from the difference](ACTIVATIONS.md#does-separating-the-decision-to-answer-from-the-polarity-improve-the-small-export) at the first token. Split fits both. Level fits only the common shift and Sign only the difference. Random holds the common shift fixed and permutes the signs. Reopen reloads the original file. All citation directions are unchanged from Joint.
 
@@ -49058,6 +49063,7 @@ Approximation on the 160 fitting prompts using the stored weights and the first 
 | peak-23 | direct | 112 | 9 | 0 | 58 | 80 | 58 | 6 | 23 | 19 | 4 | 2 | 42 |
 | peak-23 | shuffle | 94 | 6 | 0 | 44 | 79 | 44 | 4 | 9 | 19 | 4 | 4 | 34 |
 | peak-23 | pad | 105 | 5 | 0 | 56 | 72 | 54 | 4 | 0 | 0 | 0 | 0 | 0 |
+| peak-23 | restore | 105 | 5 | 0 | 56 | 72 | 54 | 4 | 0 | 0 | 0 | 0 | 0 |
 | peak-23 | split | 148 | 33 | 0 | 71 | 79 | 71 | 14 | 21 | 4 | 11 | 1 | 25 |
 | mean-16 | original | 0 | 0 | 80 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | mean-16 | joint | 1 | 0 | 48 | 17 | 27 | 16 | 0 | 16 | 0 | 0 | 0 | 80 |
@@ -49065,7 +49071,15 @@ Approximation on the 160 fitting prompts using the stored weights and the first 
 | mean-16 | direct | 41 | 0 | 41 | 23 | 36 | 20 | 0 | 20 | 0 | 0 | 0 | 39 |
 | mean-16 | shuffle | 3 | 0 | 75 | 4 | 3 | 2 | 0 | 2 | 0 | 0 | 0 | 5 |
 | mean-16 | pad | 0 | 0 | 80 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mean-16 | restore | 0 | 0 | 80 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | mean-16 | split | 115 | 22 | 0 | 44 | 70 | 40 | 0 | 40 | 0 | 0 | 0 | 80 |
+| mean-16 | level | 80 | 0 | 0 | 40 | 70 | 38 | 0 | 38 | 0 | 0 | 0 | 80 |
+| mean-16 | sign | 0 | 0 | 80 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mean-16 | random | 80 | 10 | 0 | 44 | 71 | 40 | 0 | 40 | 0 | 0 | 0 | 80 |
+| mean-16 | reopen | 0 | 0 | 80 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| even-23 | original | 101 | 5 | 0 | 58 | 75 | 53 | 4 | 0 | 0 | 0 | 0 | 0 |
+| even-23 | joint | 151 | 35 | 0 | 72 | 79 | 71 | 14 | 19 | 1 | 11 | 1 | 20 |
+| even-23 | opening | 138 | 26 | 0 | 72 | 75 | 67 | 11 | 15 | 1 | 8 | 1 | 16 |
 
 Changes in complete check groups for Joint against each control. The four columns give the net change by exhibit, in held-out order. Minimum gives the smallest net gain remaining when one entire exhibit is excluded. Zero or negative fails the consistency check.
 
@@ -49076,13 +49090,45 @@ Changes in complete check groups for Joint against each control. The four column
 | peak-23 | direct | 10 | 1 | 4 | -1 | 4 | 2 | 5 |
 | peak-23 | shuffle | 13 | 2 | 3 | -1 | 5 | 4 | 6 |
 | peak-23 | pad | 12 | 1 | 5 | -1 | 3 | 4 | 6 |
+| peak-23 | restore | 12 | 1 | 5 | -1 | 3 | 4 | 6 |
 | peak-23 | split | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 | mean-16 | original | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | mean-16 | opening | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | mean-16 | direct | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | mean-16 | shuffle | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | mean-16 | pad | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mean-16 | restore | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | mean-16 | split | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mean-16 | level | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mean-16 | sign | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mean-16 | random | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mean-16 | reopen | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| even-23 | original | 11 | 1 | 3 | 3 | 2 | 2 | 7 |
+| even-23 | opening | 3 | 0 | 2 | 0 | 1 | 0 | 1 |
+
+**What changed on the same questions?** Each comparison uses the same 80 check cases. Switched counts changes between YES, NO and no valid submission. For newly solved items, classify what was wrong in the control. For losses, classify what is wrong in the proposed edit. V means only the verdict was wrong, C means only the citation was wrong and Both requires a valid reply with two errors. Invalid is separate.
+
+| File | Edit | Control | Switched | Gain invalid | Gain V | Gain C | Gain both | Loss invalid | Loss V | Loss C | Loss both |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| peak-23 | joint | original | 24 | 0 | 14 | 2 | 6 | 0 | 3 | 0 | 1 |
+| peak-23 | joint | opening | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 |
+| peak-23 | joint | direct | 28 | 0 | 21 | 0 | 0 | 0 | 6 | 0 | 1 |
+| peak-23 | joint | shuffle | 34 | 0 | 31 | 0 | 0 | 0 | 3 | 0 | 0 |
+| peak-23 | joint | pad | 24 | 0 | 14 | 2 | 6 | 0 | 3 | 0 | 1 |
+| peak-23 | split | original | 23 | 0 | 13 | 2 | 6 | 0 | 3 | 0 | 1 |
+| peak-23 | split | joint | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| mean-16 | joint | original | 32 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mean-16 | joint | opening | 3 | 3 | 0 | 4 | 0 | 0 | 0 | 1 | 0 |
+| mean-16 | joint | direct | 53 | 6 | 5 | 0 | 0 | 14 | 1 | 0 | 0 |
+| mean-16 | joint | shuffle | 35 | 15 | 1 | 0 | 0 | 1 | 1 | 0 | 0 |
+| mean-16 | joint | pad | 32 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mean-16 | split | original | 80 | 40 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mean-16 | split | joint | 48 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mean-16 | split | level | 36 | 0 | 18 | 0 | 0 | 0 | 16 | 0 | 0 |
+| mean-16 | split | sign | 80 | 40 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mean-16 | split | random | 48 | 0 | 22 | 0 | 1 | 0 | 22 | 0 | 1 |
+| even-23 | joint | original | 16 | 0 | 15 | 4 | 0 | 0 | 1 | 0 | 0 |
+| even-23 | joint | opening | 0 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 
 Lost counts questions or complete groups that the teacher solved and this student missed. Teacher cap is the response token budget.
 
@@ -49100,6 +49146,8 @@ Lost counts questions or complete groups that the teacher solved and this studen
 | peak-23 | shuffle | comparisons | 768 | 80 | 36 | 20 | 16 |
 | peak-23 | pad | comparisons | 24 | 59 | 23 | 7 | 5 |
 | peak-23 | pad | comparisons | 768 | 80 | 26 | 20 | 16 |
+| peak-23 | restore | comparisons | 24 | 59 | 23 | 7 | 5 |
+| peak-23 | restore | comparisons | 768 | 80 | 26 | 20 | 16 |
 | peak-23 | split | comparisons | 24 | 59 | 7 | 7 | 1 |
 | peak-23 | split | comparisons | 768 | 80 | 9 | 20 | 6 |
 | mean-16 | original | comparisons | 24 | 59 | 59 | 7 | 7 |
@@ -49114,8 +49162,24 @@ Lost counts questions or complete groups that the teacher solved and this studen
 | mean-16 | shuffle | comparisons | 768 | 80 | 78 | 20 | 20 |
 | mean-16 | pad | comparisons | 24 | 59 | 59 | 7 | 7 |
 | mean-16 | pad | comparisons | 768 | 80 | 80 | 20 | 20 |
+| mean-16 | restore | comparisons | 24 | 59 | 59 | 7 | 7 |
+| mean-16 | restore | comparisons | 768 | 80 | 80 | 20 | 20 |
 | mean-16 | split | comparisons | 24 | 59 | 28 | 7 | 7 |
 | mean-16 | split | comparisons | 768 | 80 | 40 | 20 | 20 |
+| mean-16 | level | comparisons | 24 | 59 | 41 | 7 | 7 |
+| mean-16 | level | comparisons | 768 | 80 | 42 | 20 | 20 |
+| mean-16 | sign | comparisons | 24 | 59 | 59 | 7 | 7 |
+| mean-16 | sign | comparisons | 768 | 80 | 80 | 20 | 20 |
+| mean-16 | random | comparisons | 24 | 59 | 26 | 7 | 7 |
+| mean-16 | random | comparisons | 768 | 80 | 40 | 20 | 20 |
+| mean-16 | reopen | comparisons | 24 | 59 | 59 | 7 | 7 |
+| mean-16 | reopen | comparisons | 768 | 80 | 80 | 20 | 20 |
+| even-23 | original | comparisons | 24 | 59 | 12 | 7 | 3 |
+| even-23 | original | comparisons | 768 | 80 | 27 | 20 | 16 |
+| even-23 | joint | comparisons | 24 | 59 | 7 | 7 | 2 |
+| even-23 | joint | comparisons | 768 | 80 | 9 | 20 | 6 |
+| even-23 | opening | comparisons | 24 | 59 | 11 | 7 | 3 |
+| even-23 | opening | comparisons | 768 | 80 | 13 | 20 | 9 |
 
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
@@ -49133,6 +49197,8 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | peak-23 | shuffle | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.86 |
 | comparisons | peak-23 | pad | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.04 |
 | comparisons | peak-23 | pad | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.97 |
+| comparisons | peak-23 | restore | first | 2632137728 | 1259541888 | 3333.69 | 2400 | 11.01 |
+| comparisons | peak-23 | restore | reverse | 2632137728 | 1259541888 | 3333.69 | 2400 | 10.89 |
 | comparisons | peak-23 | split | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.04 |
 | comparisons | peak-23 | split | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.94 |
 | comparisons | mean-16 | original | first | 2202631168 | 1074808192 | 3157.53 | 2489 | 9.87 |
@@ -49147,8 +49213,24 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | mean-16 | shuffle | reverse | 2202796032 | 1075137920 | 3157.84 | 2640 | 9.89 |
 | comparisons | mean-16 | pad | first | 2202796032 | 1075137920 | 3157.84 | 2489 | 9.78 |
 | comparisons | mean-16 | pad | reverse | 2202796032 | 1075137920 | 3157.84 | 2489 | 9.67 |
+| comparisons | mean-16 | restore | first | 2202631168 | 1074808192 | 3157.53 | 2489 | 10.00 |
+| comparisons | mean-16 | restore | reverse | 2202631168 | 1074808192 | 3157.53 | 2489 | 9.86 |
 | comparisons | mean-16 | split | first | 2202796032 | 1075137920 | 3157.84 | 2400 | 9.73 |
 | comparisons | mean-16 | split | reverse | 2202796032 | 1075137920 | 3157.84 | 2400 | 9.61 |
+| comparisons | mean-16 | level | first | 2202796032 | 1075137920 | 3157.84 | 2400 | 9.65 |
+| comparisons | mean-16 | level | reverse | 2202796032 | 1075137920 | 3157.84 | 2400 | 9.58 |
+| comparisons | mean-16 | sign | first | 2202796032 | 1075137920 | 3157.84 | 2640 | 10.00 |
+| comparisons | mean-16 | sign | reverse | 2202796032 | 1075137920 | 3157.84 | 2640 | 9.88 |
+| comparisons | mean-16 | random | first | 2202796032 | 1075137920 | 3157.84 | 2400 | 9.83 |
+| comparisons | mean-16 | random | reverse | 2202796032 | 1075137920 | 3157.84 | 2400 | 9.71 |
+| comparisons | mean-16 | reopen | first | 2202631168 | 1074808192 | 3157.53 | 2489 | 9.80 |
+| comparisons | mean-16 | reopen | reverse | 2202631168 | 1074808192 | 3157.53 | 2489 | 9.69 |
+| comparisons | even-23 | original | first | 2632137728 | 1259541760 | 3333.69 | 2400 | 10.92 |
+| comparisons | even-23 | original | reverse | 2632137728 | 1259541760 | 3333.69 | 2400 | 10.82 |
+| comparisons | even-23 | joint | first | 2632388608 | 1260043520 | 3334.17 | 2400 | 10.94 |
+| comparisons | even-23 | joint | reverse | 2632388608 | 1260043520 | 3334.17 | 2400 | 10.90 |
+| comparisons | even-23 | opening | first | 2632388608 | 1260043520 | 3334.17 | 2400 | 10.98 |
+| comparisons | even-23 | opening | reverse | 2632388608 | 1260043520 | 3334.17 | 2400 | 10.86 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

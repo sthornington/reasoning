@@ -12,6 +12,21 @@ z = report.split.f
 
 
 class Design(unittest.TestCase):
+    def test_disjoint_recovery_and_loss(self):
+        correct = ("YES", True, True)
+        wrong = [
+            (None, False, False),
+            ("NO", False, True),
+            ("YES", True, False),
+            ("NO", False, False),
+        ]
+        a = wrong + [correct] * 5
+        b = [correct] * 4 + wrong + [correct]
+        self.assertEqual(report.switches(a, b), (6, 1, 1, 1, 1, 1, 1, 1, 1))
+        self.assertEqual(report.switches(a[:4], b[:4]), (3, 1, 1, 1, 1, 0, 0, 0, 0))
+        with self.assertRaises(ValueError):
+            report.switches(a, b[:-1])
+
     def test_teacher_citation_separate(self):
         ids = [57445, 14089, 3, 4, *range(10, 20), 2]
         self.assertEqual(

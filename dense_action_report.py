@@ -35,6 +35,38 @@ def drop_one(new, old):
     )
 
 
+def components(rows):
+    result = []
+    for q, response in zip(t.b.cases.cases(), rows, strict=True):
+        if q["identity"] < 8:
+            continue
+        choice, cited, solved = t.b.cases.score(q, response, 24)
+        verdict = choice == q["gold"]
+        if solved != (cited and verdict):
+            raise ValueError("Inconsistent component scores")
+        result.append((choice, verdict, cited))
+    return result
+
+
+def switches(before, after):
+    """Assign each paired gain or loss to the failing component of the worse reply."""
+    counts = [[0] * 4 for _ in range(2)]
+    changed = 0
+    for old, new in zip(before, after, strict=True):
+        changed += old[0] != new[0]
+        a, b = all(old[1:]), all(new[1:])
+        if a == b:
+            continue
+        choice, right, cited = new if a else old
+        index = 0 if choice is None else 1 if cited else 2 if right else 3
+        counts[int(a)][index] += 1
+    if sum(counts[0]) - sum(counts[1]) != sum(all(v[1:]) for v in after) - sum(
+        all(v[1:]) for v in before
+    ):
+        raise ValueError("Incomplete paired changes")
+    return changed, *counts[0], *counts[1]
+
+
 def fit():
     lines = []
     for k in f.ac.FILES:
@@ -84,11 +116,13 @@ def runs(panel):
         return []
     teachers = contrast.teachers(panel)
     rows, transfer, miss, costs, paired = [], [], [], [], []
+    breakdown = []
     for k, arms in active.items():
         if not arms:
             continue
         before = None
         results = {}
+        replies_by_arm = {}
         for arm in ("original", *arms):
             cfg, data, res = (
                 tr.prior.checked(k, panel)
@@ -103,6 +137,7 @@ def runs(panel):
                 old = before[key][0]
                 if panel == t.BOUND:
                     replies = data["trials"][t.FIRST]["rows"]
+                    replies_by_arm[arm] = components(replies)
                     if arm == "original":
                         raw = replies
                     changed = sum(
@@ -160,6 +195,25 @@ def runs(panel):
                             len(complete - groups),
                         )
                     )
+        for proposal, controls in (
+            (f.JOINT, ("original", f.OPEN, f.DIRECT, f.SHUFFLE, f.PAD)),
+            (
+                split.f.SPLIT,
+                ("original", f.JOINT, split.f.LEVEL, split.f.SIGN, split.f.SHUFFLE),
+            ),
+        ):
+            for control in controls:
+                if {proposal, control} <= replies_by_arm.keys():
+                    breakdown.append(
+                        row(
+                            k,
+                            proposal,
+                            control,
+                            *switches(
+                                replies_by_arm[control], replies_by_arm[proposal]
+                            ),
+                        )
+                    )
         if f.JOINT in results:
             here = results[f.JOINT]
             for rule, there in results.items():
@@ -198,6 +252,17 @@ def runs(panel):
                 "| File | Control | Gained | Lost | A | B | C | D | Minimum |",
                 "|---|---|---:|---:|---:|---:|---:|---:|---:|",
                 *paired,
+                "",
+            ]
+        )
+    if breakdown:
+        sections.extend(
+            [
+                "**What changed on the same questions?** Each comparison uses the same 80 check cases. Switched counts changes between YES, NO and no valid submission. For newly solved items, classify what was wrong in the control. For losses, classify what is wrong in the proposed edit. V means only the verdict was wrong, C means only the citation was wrong and Both requires a valid reply with two errors. Invalid is separate.",
+                "",
+                "| File | Edit | Control | Switched | Gain invalid | Gain V | Gain C | Gain both | Loss invalid | Loss V | Loss C | Loss both |",
+                "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+                *breakdown,
                 "",
             ]
         )

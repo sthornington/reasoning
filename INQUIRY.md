@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**The gain repeated on a second 2.63B layout.** After the same teacher training, it rose from 53 to 71 correct decisions on the same 80 check questions. [Both layouts gained 18 net answers](#does-the-gain-survive-a-different-allocation-of-weights). Only six of the newly correct answers were common to both. We still need independent tasks to measure how far this carries.
+
 **The 2.63B student improved from 54 to 72 correct cited decisions out of 80.** [Teaching the whole response](#can-the-smaller-model-learn-both-the-decision-and-the-citation) produced 15 fully correct groups out of 20. The wider student solved 10, and the deliberating 120B teacher solved all 20. The edited file was 17.3% smaller than the wider student's file. It still lost five answers the wider model had right. These are development results from four exhibits.
 
 **One number at the first token restored all 240 replies from a damaged student.** Zeroing a single gate row in Wide Dual dropped correct cited decisions from 205 to zero. [Writing back one activation](#can-one-number-restore-a-complete-decision) at the start restored the same 205 successes and the same 35 mistakes. Moving the write one position later gave zero. The deliberating teacher solved all 240. This is a repair of the wide student on a development task. The file is unchanged in size.
@@ -11921,11 +11923,26 @@ Against the unedited 2.63B model the complete edit gained 22 answers and lost fo
 
 The cost includes the adapter. The layer 25 expansion added 444,416 bytes. The resulting deployment used 18.9% fewer parameters, 17.3% fewer bytes and 7.0% less measured buffer memory than Wide Dual. Times are individual GB10 runs after loading. The teacher is absent during execution.
 
+### Does the gain survive a different allocation of weights?
+
+**Yes, on the same four development exhibits.** The Peak layout moves groups of weights between layers to limit the worst estimated activation error. Even keeps the same number of groups at every layer. Both use the same total budget before training. We applied the same learning rule and first eight training exhibits to each, then scored all 80 remaining prompts.
+
+| Layout | Original | Verdict training | Full training | Complete groups before and after full training | Answers gained | Answers lost |
+|---|---:|---:|---:|---:|---:|---:|
+| Peak | 54 | 66 | 72 | 4 to 15 | 22 | 4 |
+| Even | 53 | 67 | 71 | 4 to 14 | 19 | 1 |
+
+Adding citation training to verdict training left every individual verdict unchanged on both layouts. It recovered six complete answers on Peak and four on Even without losing any. It also recovered four and three whole groups respectively. On each file, removing any one exhibit left at least one additional group. Full training solved more groups than the original on three of four exhibits for Peak and all four for Even.
+
+The two trained files agreed on 66 successes, including six new successes shared by both. They shared seven newly solved groups. Even gained five answers and lost four against the unedited wider model. The wider student did not receive this same round of teaching. The results cannot establish an advantage from reducing width. Even's edited file contains 2,632,388,608 parameters and occupies 1,260,043,520 bytes. The runner allocated 3,334.17 MiB and took 10.94 and 10.90 seconds for 240 replies.
+
 ### Does getting a valid answer back mean the reasoning survived?
 
 **No complete group survived in the 2.20B mean allocation on the four check exhibits.** The unedited model kept trying to search. Teaching full replies gave 16 correct answers, yet only 32 replies were valid submissions. On 160 fitting prompts the measured features predicted a preference for the right verdict over the opposite one 126 times. Only three times did either score reach the original winning score. That suggested [teaching when to stop separately from which verdict to choose](ACTIVATIONS.md#does-separating-the-decision-to-answer-from-the-polarity-improve-the-small-export).
 
 We changed only the two directions that write YES and NO. One part raises both scores. The other changes their difference. The citation weights stayed fixed. The resulting file gave 80 valid answers, 70 correct citations and 44 correct verdicts. Both components were correct 40 times. The model solved 22 of 40 complete groups on the fitting exhibits and zero of 20 on the check exhibits. The ability to submit an answer transferred much better than the comparison itself.
+
+The controls show why it matters to score individual decisions. A shared shift alone produced YES on all 80 questions, with 38 complete answers. Editing just the difference produced zero valid submissions. Permuting the teacher's signs while retaining the common shift gave 40 complete answers, the same total as the learned signs. These last two ways of setting the signs disagreed on 48 verdicts. Neither solved a group. The original replies returned after reloading the unedited student.
 
 ### What did the 2.20B files lose?
 
