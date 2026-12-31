@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**The base model accounts for most of the reversal we found in Peak.** [Separating the two contributions](#did-the-adapter-cause-the-reversal) let us predict 484 of 512 score changes on new examples when the base contribution stayed fixed. Holding the adapter alone fixed gave 409.
+
+**The two-row edit lost earlier successes.** [Guided fell from 344 to 335 and Peak from 262 to 260 on the earlier station task](#did-the-order-edit-preserve-the-original-decisions). The longer-budget 120B teacher solved all 384.
+
 **We found a repeatable interaction between one attention head and the final feed-forward block.** [When we held that block's response fixed](#can-we-predict-a-head-change-if-we-hold-the-last-feed-forward-response-fixed), we predicted the direction of 504 of 512 score changes on new examples. Accuracy still fell. The method needs the original model's activations and the correct answer to assess its prediction.
 
 **Peak and Guided make different citation errors.** [When forced to begin with NO on 384 earlier examples](#how-does-the-verdict-affect-the-citation), Peak copied the cutoff 103 times. Guided copied it zero times and selected the other report 35 times.
@@ -12853,6 +12857,23 @@ First-pass times over the 384 questions on the GB10 were 13.41 seconds before an
 
 **The preceding 120B comparison preserved both files’ search behavior.** Before the two-row change, the paired comparison files repeated the original Joint action sequences on all 192 searches and 48 reading questions per layout. Guided completed 32 searches and Peak 13, against 188 for the longer-budget teacher. On 96 two-call cases, Guided reached both correct sources 49 times and finished 22 correctly. Peak reached both twice and finished one correctly. The search intervention is a separate experiment.
 
+### Did the order edit preserve the original decisions?
+
+**Neither layout preserved the earlier station results.** We reloaded the [same two gate rows](#can-the-file-learn-operand-order-from-its-own-internal-signals) and asked for complete answers. Discovery reuses the examples that guided the edit. The unfamiliar wording and original stations are separate tests. All three panels have 384 questions each.
+
+| File | Panel | Before | After | Gained | Lost |
+|---|---|---:|---:|---:|---:|
+| Guided | Discovery | 157 | 235 | 79 | 1 |
+| Guided | Unfamiliar wording | 149 | 161 | 21 | 9 |
+| Guided | Original stations | 344 | 335 | 1 | 10 |
+| Peak | Discovery | 105 | 109 | 7 | 3 |
+| Peak | Unfamiliar wording | 115 | 118 | 6 | 3 |
+| Peak | Original stations | 262 | 260 | 3 | 5 |
+
+On the original stations, Guided missed 49 of the 376 cases that the teacher solved at 24 tokens. Peak missed 123. When the teacher had 768 tokens it solved all 384, including 49 that the edited Guided missed and 124 that the edited Peak missed. At 24 tokens per reply, the edited students had the same deployment size as before.
+
+Guided retained exactly its previous successes on 192 autonomous searches and 48 reading controls. It solved 32 searches and four reading controls. The longer-budget teacher solved another 156 searches and 44 reading controls. The earlier search deficit remains.
+
 ### What happened to the first lookup?
 
 **The five-channel edit failed its first independent search test.** The [extra channels](ACTIVATIONS.md#can-a-second-edit-change-when-to-search-while-keeping-the-comparison) were added to the 120B paired product in a separate file. The two-row order edit was absent. The fitting estimate selected the right type of action on 378 of 384 Guided training histories among four opening tokens. The real test required the model to generate the whole request, receive the answer and act again.
@@ -12962,6 +12983,36 @@ We supplied the answer through the decimal point. Each prediction concerns wheth
 **All four sets of eight stations passed the direction test for this head.** With the final feed-forward response fixed, each set exceeded the threshold of 96 correct predictions out of 128 for both changes. The test implicates the downstream response in the reversal. It leaves open how much comes from [the base model and how much from its adapter](ACTIVATIONS.md#is-the-downstream-change-concentrated-in-the-small-adapter). Other heads have separate tests.
 
 **The student still lost correct answers.** With the response fixed and the head silenced, correct digits fell from 153 to 146 on the original panel and from 175 to 174 on the new one. On the new panel it gained eight correct digits and lost nine. Doubling the head with that response fixed gave 149 and 172 correct respectively. This experiment added a reference pass, changed no stored weights and saved no deployment bytes.
+
+### Did the adapter cause the reversal?
+
+**The base model contributed more than the low-rank adapter in all four sets.** We [held each contribution fixed separately](ACTIVATIONS.md#is-the-downstream-change-concentrated-in-the-small-adapter) at the last feed-forward block. The other contribution could still respond to the change in the attention head. We computed the adapter output independently from its saved weights on the CPU. The relative error in the change compared to the GPU was at most 0.43% across the two head changes on the two panels. Holding both parts fixed reproduced the previous full intervention exactly on the recorded scores.
+
+Each panel has 256 histories. Matches counts how often the predicted direction of the score change agreed with the actual direction when silencing and doubling the head, out of 512. Same counts histories where the two changes moved the margin in the same direction, out of 256.
+
+| Contribution held fixed | Original matches | Original same | New matches | New same |
+|---|---:|---:|---:|---:|
+| Neither | 316 | 88 | 327 | 91 |
+| Base | 477 | 11 | 484 | 14 |
+| Adapter | 391 | 69 | 409 | 53 |
+| Both | 504 | 2 | 504 | 2 |
+
+The base contribution passed the three-quarter rule on both measures at each group of eight stations. This localizes the interaction for this head and task. It gives no evidence that we can discard the adapter. With the base contribution fixed, silencing the head gave 172 correct digits on the new panel. Seven new successes came with ten losses. The original model had 175 correct.
+
+### How concentrated is the nonlinear response?
+
+**Two ways of choosing 32 channels agreed on 31 of them.** We [ranked 4,864 channels without using answer labels](ACTIVATIONS.md#can-a-small-set-of-channels-explain-the-reversal). We asked how much the digit scores change when we take two equal steps from silencing to doubling the head. A linear response would give equal changes on the two steps. The target is the difference between those changes, measured at the down projection before the final normalization and centered across the ten digits.
+
+The greedy method adds the channel that best reconstructs the remaining difference. The simpler method ranks each channel by its individual effect. Only the first eight original stations informed either choice. The table shows squared reconstruction error as a percentage of the squared target. Lower is better.
+
+| Stations | Greedy 32 | Largest 32 | Random 32 | All 4,864 |
+|---|---:|---:|---:|---:|
+| Original, selection | 1.72% | 1.78% | 99.81% | 0.08% |
+| Original, held out | 2.92% | 2.99% | 100.00% | 0.08% |
+| New, original wording | 1.79% | 1.82% | 99.95% | 0.08% |
+| New, changed wording | 2.19% | 2.24% | 99.88% | 0.06% |
+
+These percentages refer to one nonlinear response to changing one head. They give no estimate of how many channels can be removed. The separate causal test holds those channels at the values from the original forward pass and measures what the model actually predicts.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

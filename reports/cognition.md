@@ -53591,6 +53591,111 @@ Partition each gain by what was wrong in the paired file, and each loss by what 
 | peak-23-restore | first | 3334.12 | 3832 | 12.88 |
 | peak-23-restore | reverse | 3334.12 | 3832 | 12.79 |
 
+**Exploratory repeat on the discovery questions.** Compare each rule with the unchanged paired file. Missed counts teacher successes absent from the file at each budget. Correct counts correct verdicts in valid replies. Solved also requires both citations. Signs and Quartets require four correct verdicts and four complete replies respectively. Both requires success on both card months as well.
+
+| File | Measure | Before | After | Gained | Lost | Missed 24 | Missed 768 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| guided-23-paired | solved | 157 | 157 | 0 | 0 | — | — |
+| guided-23-paired | correct | 225 | 225 | 0 | 0 | — | — |
+| guided-23-paired | cited | 259 | 259 | 0 | 0 | — | — |
+| guided-23-paired | signs | 0 | 0 | 0 | 0 | — | — |
+| guided-23-paired | quartets | 0 | 0 | 0 | 0 | — | — |
+| guided-23-paired | both | 0 | 0 | 0 | 0 | — | — |
+| peak-23-paired | solved | 105 | 105 | 0 | 0 | — | — |
+| peak-23-paired | correct | 247 | 247 | 0 | 0 | — | — |
+| peak-23-paired | cited | 123 | 123 | 0 | 0 | — | — |
+| peak-23-paired | signs | 3 | 3 | 0 | 0 | — | — |
+| peak-23-paired | quartets | 0 | 0 | 0 | 0 | — | — |
+| peak-23-paired | both | 0 | 0 | 0 | 0 | — | — |
+| guided-23-align | solved | 157 | 235 | 79 | 1 | — | — |
+| guided-23-align | correct | 225 | 343 | 122 | 4 | — | — |
+| guided-23-align | cited | 259 | 250 | 5 | 14 | — | — |
+| guided-23-align | signs | 0 | 64 | 64 | 0 | — | — |
+| guided-23-align | quartets | 0 | 34 | 34 | 0 | — | — |
+| guided-23-align | both | 0 | 4 | 4 | 0 | — | — |
+| peak-23-align | solved | 105 | 109 | 7 | 3 | — | — |
+| peak-23-align | correct | 247 | 268 | 60 | 39 | — | — |
+| peak-23-align | cited | 123 | 140 | 22 | 5 | — | — |
+| peak-23-align | signs | 3 | 37 | 37 | 3 | — | — |
+| peak-23-align | quartets | 0 | 2 | 2 | 0 | — | — |
+| peak-23-align | both | 0 | 0 | 0 | 0 | — | — |
+
+| File | Reading first /192 | Cutoff first /192 | Both | Lost | Gained |
+|---|---:|---:|---:|---:|---:|
+| guided-23-paired | 139 | 18 | 18 | 121 | 0 |
+| peak-23-paired | 102 | 3 | 2 | 100 | 1 |
+| guided-23-align | 139 | 96 | 91 | 48 | 5 |
+| peak-23-align | 102 | 7 | 7 | 95 | 0 |
+
+On quartets with all verdicts correct, count the individual replies by citation. Check card errors first. Cutoff and Other report count the number given in place of the required reading.
+
+| File | Replies | Wrong card | Cutoff | Other report | Other number | Complete |
+|---|---:|---:|---:|---:|---:|---:|
+| guided-23-paired | 0 | 0 | 0 | 0 | 0 | 0 |
+| peak-23-paired | 12 | 0 | 4 | 1 | 0 | 7 |
+| guided-23-align | 256 | 0 | 20 | 56 | 0 | 180 |
+| peak-23-align | 148 | 0 | 89 | 2 | 0 | 57 |
+
+Partition each gain by what was wrong in the paired file, and each loss by what became wrong in the edited file. V means the verdict alone, C the citation alone, VC both and Invalid a failed submission. The final columns count stations with a net gain or loss out of twelve. A station with different successes and unchanged totals counts as a tie.
+
+| File | Gained V | Gained C | Gained VC | Gained invalid | Lost V | Lost C | Lost VC | Lost invalid | Replies better | Replies worse | Quartets better | Quartets worse |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23-align | 74 | 0 | 2 | 3 | 1 | 0 | 0 | 0 | 12 | 0 | 12 | 0 |
+| peak-23-align | 1 | 0 | 6 | 0 | 1 | 0 | 2 | 0 | 4 | 2 | 1 | 0 |
+
+| File | Order or budget | Buffers MiB | Tokens | Seconds |
+|---|---|---:|---:|---:|
+| guided-23-paired | first | 3334.12 | 3823 | 13.27 |
+| guided-23-paired | reverse | 3334.12 | 3823 | 13.26 |
+| peak-23-paired | first | 3334.12 | 3840 | 12.99 |
+| peak-23-paired | reverse | 3334.12 | 3840 | 12.85 |
+| guided-23-align | first | 3334.12 | 3826 | 13.17 |
+| guided-23-align | reverse | 3334.12 | 3826 | 13.14 |
+| peak-23-align | first | 3334.12 | 3840 | 12.83 |
+| peak-23-align | reverse | 3334.12 | 3840 | 12.72 |
+
+**Original station retention.** Compare each rule with the unchanged paired file. Missed counts teacher successes absent from the file at each budget. Correct counts correct verdicts in valid replies. Solved also requires both citations. Signs and Quartets require four correct verdicts and four complete replies respectively. Both requires success on both card months as well.
+
+| File | Measure | Before | After | Gained | Lost | Missed 24 | Missed 768 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| guided-23-paired | solved | 344 | 344 | 0 | 0 | 40 | 40 |
+| guided-23-paired | correct | 367 | 367 | 0 | 0 | 17 | 17 |
+| guided-23-paired | cited | 354 | 354 | 0 | 0 | 30 | 30 |
+| guided-23-paired | conflict | 68 | 68 | 0 | 0 | 28 | 28 |
+| peak-23-paired | solved | 262 | 262 | 0 | 0 | 121 | 122 |
+| peak-23-paired | correct | 346 | 346 | 0 | 0 | 37 | 38 |
+| peak-23-paired | cited | 289 | 289 | 0 | 0 | 95 | 95 |
+| peak-23-paired | conflict | 40 | 40 | 0 | 0 | 55 | 56 |
+| guided-23-align | solved | 344 | 335 | 1 | 10 | 49 | 49 |
+| guided-23-align | correct | 367 | 358 | 1 | 10 | 26 | 26 |
+| guided-23-align | cited | 354 | 353 | 0 | 1 | 31 | 31 |
+| guided-23-align | conflict | 68 | 64 | 0 | 4 | 32 | 32 |
+| peak-23-align | solved | 262 | 260 | 3 | 5 | 123 | 124 |
+| peak-23-align | correct | 346 | 341 | 3 | 8 | 42 | 43 |
+| peak-23-align | cited | 289 | 289 | 1 | 1 | 95 | 95 |
+| peak-23-align | conflict | 40 | 38 | 1 | 3 | 57 | 58 |
+| 120B 24 | solved | 376 | 376 | 0 | 0 | — | — |
+| 120B 24 | correct | 376 | 376 | 0 | 0 | — | — |
+| 120B 24 | cited | 384 | 384 | 0 | 0 | — | — |
+| 120B 24 | conflict | 95 | 95 | 0 | 0 | — | — |
+| 120B 768 | solved | 384 | 384 | 0 | 0 | — | — |
+| 120B 768 | correct | 384 | 384 | 0 | 0 | — | — |
+| 120B 768 | cited | 384 | 384 | 0 | 0 | — | — |
+| 120B 768 | conflict | 96 | 96 | 0 | 0 | — | — |
+
+| File | Order or budget | Buffers MiB | Tokens | Seconds |
+|---|---|---:|---:|---:|
+| guided-23-paired | first | 3334.12 | 7669 | 26.30 |
+| guided-23-paired | reverse | 3334.12 | 7669 | 26.25 |
+| peak-23-paired | first | 3334.12 | 7680 | 25.59 |
+| peak-23-paired | reverse | 3334.12 | 7680 | 25.48 |
+| guided-23-align | first | 3334.12 | 7669 | 26.38 |
+| guided-23-align | reverse | 3334.12 | 7669 | 26.33 |
+| peak-23-align | first | 3334.12 | 7680 | 25.55 |
+| peak-23-align | reverse | 3334.12 | 7680 | 25.73 |
+| teacher | 24 | — | 7680 | 132.86 |
+| teacher | 768 | — | 102288 | 868.23 |
+
 Earlier successes compared to the 120B paired product. The additional control tables compare with Joint.
 
 | File | Rule | Task | Before | After | Gained | Lost |
@@ -53599,6 +53704,10 @@ Earlier successes compared to the 120B paired product. The additional control ta
 | guided-23 | word | comparisons | 65 | 65 | 0 | 0 |
 | guided-23 | round | comparisons | 65 | 65 | 0 | 0 |
 | guided-23 | restore | comparisons | 65 | 65 | 0 | 0 |
+| guided-23 | align | search | 32 | 32 | 0 | 0 |
+| guided-23 | align | reading | 4 | 4 | 0 | 0 |
+| guided-23 | align | cold | 148 | 148 | 0 | 0 |
+| guided-23 | align | month | 237 | 237 | 0 | 0 |
 | peak-23 | align | comparisons | 72 | 72 | 0 | 0 |
 | peak-23 | word | comparisons | 72 | 72 | 0 | 0 |
 | peak-23 | round | comparisons | 72 | 72 | 0 | 0 |
@@ -53643,6 +53752,63 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | guided-23 | round | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.02 |
 | comparisons | guided-23 | restore | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.93 |
 | comparisons | guided-23 | restore | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.86 |
+
+**Completed decisions after changing two gate rows.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
+
+| File | Rule | Task | Correct | Groups | Gained | Lost | Groups gained | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| guided-23 | joint | search | 32 | 1 | 0 | 0 | 0 | 0 |
+| guided-23 | joint | reading | 4 | 0 | 0 | 0 | 0 | 0 |
+| guided-23 | joint | cold | 148 | 9 | 0 | 0 | 0 | 0 |
+| guided-23 | joint | month | 237 | 0 | 0 | 0 | 0 | 0 |
+| guided-23 | align | search | 32 | 1 | 0 | 0 | 0 | 0 |
+| guided-23 | align | reading | 4 | 0 | 0 | 0 | 0 | 0 |
+| guided-23 | align | cold | 148 | 9 | 0 | 0 | 0 | 0 |
+| guided-23 | align | month | 237 | 0 | 0 | 0 | 0 | 0 |
+
+First calls require the correct tool and argument. Unneeded counts reading questions with an unnecessary initial call.
+
+| File | Rule | FACT /144 | WEB /48 | Unneeded /48 |
+|---|---|---:|---:|---:|
+| guided-23 | joint | 60 | 15 | 41 |
+| guided-23 | align | 60 | 15 | 41 |
+
+On the 96 two-call searches, count correct first card requests. Classify the next move on those same starts. Both requires the correct month in the web request. Repeat means another card request. Other includes invalid actions and early answers.
+
+| File | Rule | Card /96 | Both | Repeat | Wrong month | Other |
+|---|---|---:|---:|---:|---:|---:|
+| guided-23 | joint | 51 | 49 | 0 | 0 | 2 |
+| guided-23 | align | 51 | 49 | 0 | 0 | 2 |
+
+Teacher successes missed by each deployment at each teacher token budget.
+
+| File | Rule | Task | Budget | Teacher | Missed | Teacher groups | Missed groups |
+|---|---|---|---:|---:|---:|---:|---:|
+| guided-23 | joint | search | 24 | 47 | 39 | 14 | 13 |
+| guided-23 | joint | search | 768 | 188 | 156 | 93 | 92 |
+| guided-23 | joint | reading | 24 | 33 | 29 | 11 | 11 |
+| guided-23 | joint | reading | 768 | 48 | 44 | 24 | 24 |
+| guided-23 | joint | cold | 24 | 161 | 61 | 10 | 8 |
+| guided-23 | joint | cold | 768 | 240 | 92 | 60 | 51 |
+| guided-23 | joint | month | 24 | 288 | 115 | 16 | 16 |
+| guided-23 | joint | month | 768 | 384 | 147 | 48 | 48 |
+| guided-23 | align | search | 24 | 47 | 39 | 14 | 13 |
+| guided-23 | align | search | 768 | 188 | 156 | 93 | 92 |
+| guided-23 | align | reading | 24 | 33 | 29 | 11 | 11 |
+| guided-23 | align | reading | 768 | 48 | 44 | 24 | 24 |
+| guided-23 | align | cold | 24 | 161 | 61 | 10 | 8 |
+| guided-23 | align | cold | 768 | 240 | 92 | 60 | 51 |
+| guided-23 | align | month | 24 | 288 | 115 | 16 | 16 |
+| guided-23 | align | month | 768 | 384 | 147 | 48 | 48 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| transfer | guided-23 | joint | first | 2632359936 | 1259986304 | 3334.12 | 12759 | 57.42 |
+| transfer | guided-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 12759 | 57.36 |
+| transfer | guided-23 | align | first | 2632359936 | 1259986304 | 3334.12 | 12759 | 58.71 |
+| transfer | guided-23 | align | reverse | 2632359936 | 1259986304 | 3334.12 | 12759 | 58.82 |
 
 **Completed decisions after changing two gate rows.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
 
@@ -54218,6 +54384,102 @@ Base is the original correct count. Normal and Fixed score the same dose with an
 | new | 25/24 | 2 | conflict | 32 | double | 28 | 27 | 0 | 1 | 28 | 0 | 0 |
 | new | 25/24 | 2 | equal | 32 | zero | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
 | new | 25/24 | 2 | equal | 32 | double | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+
+**Does the base model or its adapter account for the reversal?** [Repeat the intervention on Peak layer 25 head 24](ACTIVATIONS.md#is-the-downstream-change-concentrated-in-the-small-adapter). Base holds the base model’s down projection at the original output. Adapter holds only the low-rank contribution fixed. Both holds both fixed. Normal lets both respond. Holding the base response fixed passed the attribution rule in all four sets.
+
+The CPU recomputes the adapter from its saved weights. Error measures relative Frobenius distance to GPU outputs over 384 histories. Sum is the largest scaled discrepancy in reconstructing the residual. The last three columns are Frobenius norms. Zero and Double refer to changes from the original state. A large norm alone cannot determine which component controls the direction.
+
+| Panel | State | Error | Sum | Adapter | Base | Combined |
+|---|---|---:|---:|---:|---:|---:|
+| original | original | 0.0904% | 6.3e-08 | 31.499 | 356.864 | 361.541 |
+| original | zero | 0.4252% | 5.84e-08 | 9.692 | 47.271 | 49.997 |
+| original | double | 0.3270% | 6.7e-08 | 12.065 | 54.488 | 59.420 |
+| new | original | 0.0924% | 5.96e-08 | 31.227 | 351.388 | 355.675 |
+| new | zero | 0.4113% | 6.41e-08 | 9.880 | 46.663 | 49.551 |
+| new | double | 0.3163% | 6.81e-08 | 12.294 | 54.437 | 59.519 |
+
+Zero and Double count correctly predicted directions out of 128 each. Same counts score changes with the same sign. A component must recover at least three quarters of the full improvement on both Total and Same and beat the other partial restoration on each. The result for each set is repeated across its four conditions.
+
+| Panel | Set | Held | Zero | Double | Same | Total | Result |
+|---|---|---|---:|---:|---:|---:|---|
+| original | 1 | normal | 100 | 61 | 41 | 161 | base |
+| original | 1 | base | 117 | 116 | 5 | 233 | base |
+| original | 1 | adapter | 110 | 87 | 29 | 197 | base |
+| original | 1 | both | 126 | 125 | 1 | 251 | base |
+| original | 2 | normal | 100 | 55 | 47 | 155 | base |
+| original | 2 | base | 125 | 119 | 6 | 244 | base |
+| original | 2 | adapter | 113 | 81 | 40 | 194 | base |
+| original | 2 | both | 127 | 126 | 1 | 253 | base |
+| new | 1 | normal | 100 | 66 | 42 | 166 | base |
+| new | 1 | base | 123 | 119 | 10 | 242 | base |
+| new | 1 | adapter | 109 | 84 | 31 | 193 | base |
+| new | 1 | both | 127 | 127 | 0 | 254 | base |
+| new | 2 | normal | 103 | 58 | 49 | 161 | base |
+| new | 2 | base | 123 | 119 | 4 | 242 | base |
+| new | 2 | adapter | 119 | 97 | 22 | 216 | base |
+| new | 2 | both | 126 | 124 | 2 | 250 | base |
+
+Original counts correct digits on unchanged histories. Gains and losses compare each change with that original result. Scores use forced prefixes and access to the student's own unedited response.
+
+| Panel | Set | Kind | Held | N | Original | Zero | Gains | Losses | Double | Gains | Losses |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 1 | same | normal | 128 | 76 | 74 | 1 | 3 | 74 | 1 | 3 |
+| original | 1 | same | base | 128 | 76 | 74 | 4 | 6 | 74 | 1 | 3 |
+| original | 1 | same | adapter | 128 | 76 | 73 | 1 | 4 | 76 | 1 | 1 |
+| original | 1 | same | both | 128 | 76 | 71 | 4 | 9 | 74 | 1 | 3 |
+| original | 1 | conflict | normal | 32 | 26 | 25 | 0 | 1 | 25 | 0 | 1 |
+| original | 1 | conflict | base | 32 | 26 | 25 | 0 | 1 | 25 | 0 | 1 |
+| original | 1 | conflict | adapter | 32 | 26 | 25 | 0 | 1 | 25 | 0 | 1 |
+| original | 1 | conflict | both | 32 | 26 | 26 | 0 | 0 | 25 | 0 | 1 |
+| original | 1 | equal | normal | 32 | 27 | 27 | 0 | 0 | 24 | 0 | 3 |
+| original | 1 | equal | base | 32 | 27 | 27 | 0 | 0 | 26 | 0 | 1 |
+| original | 1 | equal | adapter | 32 | 27 | 27 | 0 | 0 | 27 | 0 | 0 |
+| original | 1 | equal | both | 32 | 27 | 27 | 0 | 0 | 27 | 0 | 0 |
+| original | 2 | same | normal | 128 | 77 | 75 | 2 | 4 | 74 | 2 | 5 |
+| original | 2 | same | base | 128 | 77 | 77 | 4 | 4 | 76 | 2 | 3 |
+| original | 2 | same | adapter | 128 | 77 | 76 | 2 | 3 | 77 | 2 | 2 |
+| original | 2 | same | both | 128 | 77 | 75 | 4 | 6 | 75 | 1 | 3 |
+| original | 2 | conflict | normal | 32 | 23 | 23 | 1 | 1 | 20 | 0 | 3 |
+| original | 2 | conflict | base | 32 | 23 | 23 | 1 | 1 | 22 | 0 | 1 |
+| original | 2 | conflict | adapter | 32 | 23 | 21 | 0 | 2 | 22 | 0 | 1 |
+| original | 2 | conflict | both | 32 | 23 | 21 | 0 | 2 | 24 | 1 | 0 |
+| original | 2 | equal | normal | 32 | 23 | 23 | 1 | 1 | 22 | 0 | 1 |
+| original | 2 | equal | base | 32 | 23 | 24 | 1 | 0 | 21 | 0 | 2 |
+| original | 2 | equal | adapter | 32 | 23 | 24 | 1 | 0 | 22 | 0 | 1 |
+| original | 2 | equal | both | 32 | 23 | 23 | 1 | 1 | 21 | 0 | 2 |
+| new | 1 | same | normal | 128 | 80 | 80 | 3 | 3 | 74 | 0 | 6 |
+| new | 1 | same | base | 128 | 80 | 79 | 5 | 6 | 77 | 0 | 3 |
+| new | 1 | same | adapter | 128 | 80 | 80 | 3 | 3 | 76 | 0 | 4 |
+| new | 1 | same | both | 128 | 80 | 80 | 5 | 5 | 77 | 0 | 3 |
+| new | 1 | conflict | normal | 32 | 20 | 21 | 1 | 0 | 22 | 2 | 0 |
+| new | 1 | conflict | base | 32 | 20 | 21 | 1 | 0 | 23 | 3 | 0 |
+| new | 1 | conflict | adapter | 32 | 20 | 21 | 1 | 0 | 23 | 3 | 0 |
+| new | 1 | conflict | both | 32 | 20 | 21 | 1 | 0 | 22 | 2 | 0 |
+| new | 1 | equal | normal | 32 | 25 | 25 | 0 | 0 | 25 | 0 | 0 |
+| new | 1 | equal | base | 32 | 25 | 25 | 0 | 0 | 25 | 0 | 0 |
+| new | 1 | equal | adapter | 32 | 25 | 25 | 0 | 0 | 25 | 0 | 0 |
+| new | 1 | equal | both | 32 | 25 | 25 | 0 | 0 | 25 | 0 | 0 |
+| new | 2 | same | normal | 128 | 95 | 95 | 2 | 2 | 95 | 1 | 1 |
+| new | 2 | same | base | 128 | 95 | 93 | 2 | 4 | 93 | 0 | 2 |
+| new | 2 | same | adapter | 128 | 95 | 97 | 3 | 1 | 94 | 0 | 1 |
+| new | 2 | same | both | 128 | 95 | 94 | 3 | 4 | 95 | 2 | 2 |
+| new | 2 | conflict | normal | 32 | 28 | 28 | 0 | 0 | 27 | 0 | 1 |
+| new | 2 | conflict | base | 32 | 28 | 28 | 0 | 0 | 27 | 0 | 1 |
+| new | 2 | conflict | adapter | 32 | 28 | 28 | 0 | 0 | 28 | 0 | 0 |
+| new | 2 | conflict | both | 32 | 28 | 28 | 0 | 0 | 28 | 0 | 0 |
+| new | 2 | equal | normal | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| new | 2 | equal | base | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| new | 2 | equal | adapter | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| new | 2 | equal | both | 32 | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+
+**Can 32 channels account for the reversal?** [Sort 4,864 feed-forward channels by the second difference of their outputs](ACTIVATIONS.md#can-a-small-set-of-channels-explain-the-reversal). Only the first eight original stations determine the ranking. Greedy fits the observed change across all ten digit scores. Size takes the largest separate effects. They share 31 of 32 channels. Random uses a fixed seed. The table reports squared error divided by the squared size of the measured change. Lower is better. All includes every channel and shows residual error from the reconstruction.
+
+| Panel | Set | Greedy | Size | Random | All |
+|---|---:|---:|---:|---:|---:|
+| original | 1 | 1.722% | 1.782% | 99.808% | 0.082% |
+| original | 2 | 2.916% | 2.991% | 100.000% | 0.081% |
+| new | 1 | 1.788% | 1.815% | 99.949% | 0.083% |
+| new | 2 | 2.190% | 2.245% | 99.883% | 0.060% |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

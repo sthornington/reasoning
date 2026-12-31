@@ -459,6 +459,8 @@ def sequence_jobs():
                             import dense_bias
                             import dense_blind
                             import dense_boundary_trial
+                            import dense_branch_audit
+                            import dense_branch_parts
                             import dense_breadth
                             import dense_breadth_control
                             import dense_bridge
@@ -503,6 +505,8 @@ def sequence_jobs():
                             import dense_cue_map
                             import dense_cue_precision
                             import dense_cue_trial
+                            import dense_curve_hold
+                            import dense_curve_rank
                             import dense_cutoff_clamp
                             import dense_cutoff_direction
                             import dense_cutoff_fresh
@@ -1379,10 +1383,19 @@ def sequence_jobs():
                                     yield from clamps[:2]
                                     yield from rotation[21:23]
                                     yield from rotation[29:31]
-                                    yield from rotation[37:39]
+                                    yield dense_branch_parts.job("original")
+                                    yield dense_branch_audit.job("original")
+                                    yield dense_curve_rank.job("original")
+                                    yield rotation[37]
+                                    yield dense_branch_parts.job("new")
+                                    yield dense_branch_audit.job("new")
+                                    yield dense_curve_rank.job("new")
+                                    yield dense_curve_hold.job("original")
+                                    yield rotation[38]
+                                    yield dense_curve_hold.job("new")
+                                    yield rotation[20]
                                     yield from policy[6:10]
                                     yield from policy[28:30]
-                                    yield rotation[20]
                                     yield from clamps[2:]
                                     yield from dense_search_check.jobs()
                                     yield from station_runs[10:14]
