@@ -70,6 +70,7 @@ import dense_route_precision_report as route_precision
 import dense_route_repeat_audit as repeat_audit
 import dense_route_runtime_report as route_runtime
 import dense_route_start_report as route_start
+import dense_scale_cut_report as scale_cut
 import dense_search_check as policy_check
 import dense_search_report as search_policy
 import dense_selector_report as selector
@@ -353,5 +354,6 @@ def report():
         *quiet_product.report(),
         *step_guards.report(),
         *guarded_reason.report(),
+        *scale_cut.report(),
         *premise_exchange.report(),
     ]

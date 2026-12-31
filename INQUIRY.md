@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[The 2.28B model lost the ability to follow many changes of premise](#what-survived-the-cut-to-228b).** We cut file size by 21.4%. Fitting the scales of surviving weights roughly halved the average error inside individual layers. On the first panel it answered both sides of only eleven of 192 premise changes correctly, down from 42. It also lost all 88 teacher searches that the uncut control solved. The [broader uncut comparison](#does-removing-only-padding-preserve-behavior) also showed a large gap between the 2.98B and 3.25B students on games.
+
 **[Protecting unrelated inputs and reducing the write to a quarter](#could-we-keep-the-puzzle-gain-and-protect-tool-use) preserved all 88 searches and 41 readings shared by the teacher and unedited student.** It gained one search. That still leaves 99 teacher searches and seven readings unsolved. It raised the number of correct replies on two comparison panels but lost 19 individual replies across them. This is a candidate for independent checks.
 
 **[The two-channel gain repeated on new comparisons, but the edit failed the tool-use test](#did-the-parcel-gain-repeat)**. It improved fresh parcel answers from 74 to 90 of 96. It also [lost 55 of the original student’s 88 successful teacher searches](#what-did-the-two-channel-edit-cost-on-tools) and gained two. We kept the unedited student as the reference.
@@ -1605,6 +1607,53 @@ The 3.25B model already chose every token of the fixed opening independently on 
 
 The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 MiB of named buffers. Unmodified play took 97,943 tokens and 129.89 seconds of request time. The 2.98B deployment saved 126,220,288 bytes, about 8.3%, and 5.68 seconds on this run. All three players operated independently. This is one family of three-button games. [Full results](reports/cognition.md) include the reset checks.
 
+### What survived the cut to 2.28B?
+
+**The fitted scales recovered much of the original activation pattern, but the student began answering yes almost regardless of the question.** On the first panel of 384 balanced decisions, the uncut student gave 195 affirmative replies. After compression it gave 355. This happened both with and without the scale correction. The fitted version lost 92 previously correct replies and gained 74. It lost all eleven cases in which the original answered both ways of asking the question under both letter assignments.
+
+We [removed 322 groups of weights](ACTIVATIONS.md#can-surviving-packed-weights-reconstruct-a-removed-branch-at-228b) across 23 feed-forward layers. Each layer kept 4,864 of 8,448 channels. We kept the last three layers intact. Each base file plus its adapter went from 2,975,422,208 to 2,278,835,968 parameters and from 1,397,511,680 to 1,097,882,240 bytes. This cuts parameter count by 23.4% and file size by 21.4%. The fit changes only scales already stored in the surviving weights. All three cuts share the same retained groups.
+
+| Mean relative squared error on reserved inputs | Simple cut | Fitted scales | Reassigned scales |
+|---|---:|---:|---:|
+| Comparison question | 0.2220 | 0.0515 | 0.2800 |
+| Difference after changing a premise | 0.3088 | 0.2812 | 0.3669 |
+| Evidence history | 0.2163 | 0.0445 | 0.2707 |
+| Difference after changing a card | 0.2928 | 0.1182 | 0.3500 |
+
+The fit used 288 comparison prompts and 384 synthetic histories. Each layer saw the original inputs during fitting and testing. Relative error on the difference between premises fell only 9% against the simple cut. Averaging across all four rows gives a 52% drop and hides this weakness.
+
+| File | First correct /384 | First complete letter tests /64 | Second correct /384 | Second complete letter tests /64 |
+|---|---:|---:|---:|---:|
+| Uncut padded | 213 | 11 | 257 | 20 |
+| Uncut protected pair | 225 | 10 | 267 | 13 |
+| Simple cut | 193 | 0 | 190 | 0 |
+| Fitted scales | 195 | 0 | 191 | 0 |
+| Reassigned scales | 191 | 2 | 197 | 0 |
+| Simple cut with pair | 196 | 0 | 189 | 0 |
+| Fitted scales with pair | 190 | 3 | 195 | 2 |
+| Reassigned scales with pair | 189 | 0 | 197 | 0 |
+
+On the second panel the padded control answered both sides of 65 of 192 premise changes correctly. The fitted cut managed one. It answered 189 pairs identically and reversed the answer in the wrong direction on two. The protected pair raised the number correctly reversed to four. The aggregate tables include both panels, all controls and the generation costs.
+
+The controls use the same adapter capacity at both sizes. The uncut padded control differs from the earlier unpadded reference by one net answer on the second panel. Each complete letter test requires four answers on the same premise with reversed instructions and both letter assignments. These panels have already informed earlier edits. They can reveal failure without establishing generalization.
+
+**Tool use failed on the first action.** On the 188 searches solved by the teacher, the uncut padded control solved 88 and the protected pair solved 89. The fitted cut answered 75 before looking up required evidence and gave 113 malformed or unfinished openings. With the protected pair it solved one search. All other cuts solved none. The reading control shows that giving the model the evidence directly also failed to restore performance.
+
+| File | Teacher searches /188 | Teacher readings /48 |
+|---|---:|---:|
+| Uncut padded | 88 | 41 |
+| Uncut protected pair | 89 | 41 |
+| Simple cut | 0 | 13 |
+| Fitted scales | 0 | 6 |
+| Reassigned scales | 0 | 3 |
+| Simple cut with pair | 0 | 13 |
+| Fitted scales with pair | 1 | 8 |
+| Reassigned scales with pair | 0 | 3 |
+
+All three rollbacks reproduced the original replies and tool trajectories. The scale correction passed the isolated error test and failed the deployment test. We rejected all six cuts. Their shorter tool runs mostly reflect missing lookups.
+
+For the same 768 generated tokens on the first panel, named buffers fell from 3,265.31 to 2,979.56 MiB. Elapsed time fell from 5.72 to 4.88 seconds for the fitted scales without the pair, excluding startup. These are single measurements. Peak process memory and interactive latency need separate checks. The [next measurement](ACTIVATIONS.md#does-the-smaller-network-still-supply-the-two-decision-signals) traces the premise and instruction separately at layer 23 across the same files.
+
 ### Could we keep the puzzle gain and protect tool use?
 
 **On the existing tool panels, reducing the strength and protecting unrelated states worked together.** We changed the two projections to give zero on 160 separate histories while holding their outputs fixed on the original 288 training inputs. We compared regular and [protected projections](ACTIVATIONS.md#can-the-two-products-be-silenced-on-unrelated-inputs) at full and quarter strength. The 2.98B deployments with the edit all cost the same 1,397,511,680 bytes.
@@ -2053,6 +2102,8 @@ The narrower file also gained one reading and lost one. The wider file retained 
 Reloading the original files reproduced all 240 recorded tool trajectories at each width. The new rank and scale change the operations used to evaluate the adapter. Agreement in exact arithmetic did not guarantee the same generated decisions. Differences this small in other edits merit a control that also changes the stored representation while preserving the mathematical transformation.
 
 On the 3.25B model the smaller adapter retained 44 of 79 teacher pairs in unaided reasoning compared with 42 before removing the padding. Five pairs were gained and three lost. On games, six gains and two losses moved the count from twelve to sixteen of 24. On supplied evidence it retained 14 of 16 compared with twelve, with three gains and one loss. Both request orders agreed within the compact file. Compared with the padded file, 106 question records and nine game records changed in each order. These results show why a change in storage alone needs a behavioral control.
+
+The 2.98B result went the other way. The compact adapter retained 29 of 79 teacher pairs in unaided reasoning, losing four and gaining none. It solved two of 24 teacher games, losing the one previous success and gaining two others. It retained eight of 16 supplied evidence pairs, down from nine. Both request orders agreed. Against the earlier adapter, 87 question records and twelve game records changed per order. With the same adapter format, the 3.25B model retained fifteen more unaided pairs and fourteen more games than the 2.98B file. These two widths differ in the underlying weights as well as in size.
 
 ### How quickly does a small change spread?
 
