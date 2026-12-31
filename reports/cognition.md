@@ -58143,12 +58143,32 @@ Solved counts all correct cases. The remaining columns count only teacher succes
 | parent | eight | reading | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
 | parent | restore | search | 129 | 125 | 125 | 125 | 0 | 0 | 63 |
 | parent | restore | reading | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
+| parent | eight | balance | 14 | 15 | 14 | 14 | 0 | 1 | 0 |
+| parent | eight | order | 12 | 10 | 12 | 9 | 3 | 1 | 3 |
+| parent | eight | grid | 15 | 14 | 15 | 14 | 1 | 0 | 1 |
+| parent | eight | evidence | 14 | 12 | 14 | 11 | 3 | 1 | 1 |
+| parent | eight | logic | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| parent | eight | riddle | 2 | 2 | 2 | 1 | 1 | 1 | 10 |
+| parent | eight | rule | 4 | 1 | 1 | 1 | 0 | 0 | 2 |
+| parent | eight | unaided | 47 | 42 | 44 | 39 | 5 | 3 | 32 |
+| parent | eight | games | 16 | 12 | 16 | 10 | 6 | 2 | 6 |
+| parent | eight | draw 1 | 24 | 21 | 22 | 21 | 1 | 0 | 17 |
+| parent | eight | draw 2 | 23 | 21 | 22 | 18 | 4 | 3 | 15 |
 | drift | joint | search | 93 | 91 | 91 | 91 | 0 | 0 | 97 |
 | drift | joint | reading | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
 | drift | eight | search | 90 | 91 | 88 | 86 | 2 | 5 | 95 |
 | drift | eight | reading | 41 | 41 | 41 | 40 | 1 | 1 | 6 |
 | drift | restore | search | 93 | 91 | 91 | 91 | 0 | 0 | 97 |
 | drift | restore | reading | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
+
+The final three columns compare question records, game records and per-call outputs against Joint under the same request order. Repeat compares orders for that file. The two orders share examples.
+
+| Width | Edit | Order | MiB | Seconds | Tokens | Repeat | Questions changed | Games changed | Calls changed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | joint | first | 3,585.99 | 261.71 | 186934 | yes | 0 | 0 | 0 |
+| parent | eight | first | 3,585.46 | 259.99 | 188909 | yes | 106 | 9 | 86 |
+| parent | joint | mixed | 3,585.99 | 269.54 | 186934 | yes | 0 | 0 | 0 |
+| parent | eight | mixed | 3,585.46 | 267.83 | 188909 | yes | 106 | 9 | 86 |
 
 **Does the arithmetic path change how the weak edit propagates?** [Control](ACTIVATIONS.md#does-changing-the-numerical-representation-change-the-propagation). Store the same decoded values in float32 at layers 3 through 8. Both file sizes include the Joint adapter. The expanded files are diagnostic copies. Seconds include repeats and exclude the pilot. Passed counts the four conditions where the weak ratio after layer 8 fell below half of its original value.
 
@@ -59281,6 +59301,814 @@ Server buffers and timed calls.
 | guided-23 | self | tools | 3112.54 | 26.76 |
 | guided-23 | direct | tools | 3112.54 | 27.07 |
 | guided-23 | transfer | tools | 3112.54 | 27.15 |
+
+**Do the same decisions survive a new answer code?** [Protocol](ACTIVATIONS.md#does-a-comparison-survive-when-the-answer-codes-change). Each held family uses eight groups of twelve prompts. Pooled combines load, total and line. All adds the switches held out as a family. Valid answers follow the requested code. Yes counts affirmative answers in that code. Right counts correct answers. Word, AB and BA require both opposite questions, out of 16 pairs per family. Letters requires both letter mappings. Both requires all three formats. Complete requires all twelve outputs per group. Each completed student panel restored the baseline answers.
+
+| File | Mode | Family | Asked | Valid | Yes | Right | Word | AB | BA | Letters | Both | Complete |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | reserve | load | 96 | 96 | 48 | 96 | 16 | 16 | 16 | 16 | 16 | 8 |
+| 120B | reserve | total | 96 | 96 | 48 | 96 | 16 | 16 | 16 | 16 | 16 | 8 |
+| 120B | reserve | line | 96 | 96 | 48 | 96 | 16 | 16 | 16 | 16 | 16 | 8 |
+| 120B | reserve | switch | 96 | 96 | 48 | 96 | 16 | 16 | 16 | 16 | 16 | 8 |
+| 120B | reserve | pooled | 288 | 288 | 144 | 288 | 48 | 48 | 48 | 48 | 48 | 24 |
+| 120B | reserve | all | 384 | 384 | 192 | 384 | 64 | 64 | 64 | 64 | 64 | 32 |
+| parent | direct | load | 96 | 96 | 48 | 82 | 10 | 15 | 9 | 8 | 3 | 0 |
+| parent | direct | total | 96 | 96 | 66 | 50 | 1 | 4 | 5 | 0 | 0 | 0 |
+| parent | direct | line | 96 | 96 | 30 | 48 | 1 | 1 | 0 | 0 | 0 | 0 |
+| parent | direct | switch | 96 | 96 | 39 | 51 | 4 | 4 | 4 | 2 | 0 | 0 |
+| parent | direct | pooled | 288 | 288 | 144 | 180 | 12 | 20 | 14 | 8 | 3 | 0 |
+| parent | direct | all | 384 | 384 | 183 | 231 | 16 | 24 | 18 | 10 | 3 | 0 |
+| eight | direct | load | 96 | 96 | 51 | 75 | 4 | 15 | 8 | 8 | 0 | 0 |
+| eight | direct | total | 96 | 96 | 61 | 49 | 0 | 3 | 2 | 0 | 0 | 0 |
+| eight | direct | line | 96 | 96 | 36 | 42 | 0 | 0 | 0 | 0 | 0 | 0 |
+| eight | direct | switch | 96 | 96 | 47 | 47 | 6 | 5 | 6 | 3 | 2 | 0 |
+| eight | direct | pooled | 288 | 288 | 148 | 166 | 4 | 18 | 10 | 8 | 0 | 0 |
+| eight | direct | all | 384 | 384 | 195 | 213 | 10 | 23 | 16 | 11 | 2 | 0 |
+| center | direct | load | 96 | 96 | 36 | 84 | 13 | 15 | 8 | 8 | 8 | 0 |
+| center | direct | total | 96 | 96 | 42 | 52 | 7 | 3 | 2 | 0 | 0 | 0 |
+| center | direct | line | 96 | 96 | 17 | 35 | 1 | 0 | 0 | 0 | 0 | 0 |
+| center | direct | switch | 96 | 96 | 35 | 47 | 0 | 5 | 6 | 3 | 0 | 0 |
+| center | direct | pooled | 288 | 288 | 95 | 171 | 21 | 18 | 10 | 8 | 8 | 0 |
+| center | direct | all | 384 | 384 | 130 | 218 | 21 | 23 | 16 | 11 | 8 | 0 |
+| self | direct | load | 96 | 96 | 41 | 83 | 15 | 13 | 7 | 5 | 5 | 0 |
+| self | direct | total | 96 | 96 | 43 | 49 | 3 | 3 | 2 | 0 | 0 | 0 |
+| self | direct | line | 96 | 96 | 17 | 33 | 0 | 0 | 0 | 0 | 0 | 0 |
+| self | direct | switch | 96 | 96 | 33 | 47 | 0 | 5 | 4 | 2 | 0 | 0 |
+| self | direct | pooled | 288 | 288 | 101 | 165 | 18 | 16 | 9 | 5 | 5 | 0 |
+| self | direct | all | 384 | 384 | 134 | 212 | 18 | 21 | 13 | 7 | 5 | 0 |
+| direct | direct | load | 96 | 96 | 32 | 80 | 8 | 16 | 8 | 8 | 8 | 0 |
+| direct | direct | total | 96 | 96 | 36 | 50 | 3 | 3 | 1 | 0 | 0 | 0 |
+| direct | direct | line | 96 | 96 | 14 | 36 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | direct | switch | 96 | 96 | 32 | 48 | 0 | 5 | 4 | 2 | 0 | 0 |
+| direct | direct | pooled | 288 | 288 | 82 | 166 | 11 | 19 | 9 | 8 | 8 | 0 |
+| direct | direct | all | 384 | 384 | 114 | 214 | 11 | 24 | 13 | 10 | 8 | 0 |
+| transfer | direct | load | 96 | 96 | 37 | 63 | 8 | 5 | 2 | 0 | 0 | 0 |
+| transfer | direct | total | 96 | 96 | 34 | 48 | 2 | 2 | 0 | 0 | 0 | 0 |
+| transfer | direct | line | 96 | 96 | 21 | 33 | 0 | 0 | 0 | 0 | 0 | 0 |
+| transfer | direct | switch | 96 | 96 | 29 | 47 | 0 | 3 | 2 | 0 | 0 | 0 |
+| transfer | direct | pooled | 288 | 288 | 92 | 144 | 10 | 7 | 2 | 0 | 0 | 0 |
+| transfer | direct | all | 384 | 384 | 121 | 191 | 10 | 10 | 4 | 0 | 0 | 0 |
+
+Paired changes from the compact 2.98B Eight file under the same allowance.
+
+| File | Mode | Family | Code | Before | After | Both | Gained | Lost |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| parent | direct | load | word | 4 | 10 | 4 | 6 | 0 |
+| parent | direct | load | letters | 8 | 8 | 7 | 1 | 1 |
+| parent | direct | load | both | 0 | 3 | 0 | 3 | 0 |
+| parent | direct | total | word | 0 | 1 | 0 | 1 | 0 |
+| parent | direct | total | letters | 0 | 0 | 0 | 0 | 0 |
+| parent | direct | total | both | 0 | 0 | 0 | 0 | 0 |
+| parent | direct | line | word | 0 | 1 | 0 | 1 | 0 |
+| parent | direct | line | letters | 0 | 0 | 0 | 0 | 0 |
+| parent | direct | line | both | 0 | 0 | 0 | 0 | 0 |
+| parent | direct | switch | word | 6 | 4 | 3 | 1 | 3 |
+| parent | direct | switch | letters | 3 | 2 | 0 | 2 | 3 |
+| parent | direct | switch | both | 2 | 0 | 0 | 0 | 2 |
+| parent | direct | pooled | word | 4 | 12 | 4 | 8 | 0 |
+| parent | direct | pooled | letters | 8 | 8 | 7 | 1 | 1 |
+| parent | direct | pooled | both | 0 | 3 | 0 | 3 | 0 |
+| parent | direct | all | word | 10 | 16 | 7 | 9 | 3 |
+| parent | direct | all | letters | 11 | 10 | 7 | 3 | 4 |
+| parent | direct | all | both | 2 | 3 | 0 | 3 | 2 |
+| center | direct | load | word | 4 | 13 | 3 | 10 | 1 |
+| center | direct | load | letters | 8 | 8 | 8 | 0 | 0 |
+| center | direct | load | both | 0 | 8 | 0 | 8 | 0 |
+| center | direct | total | word | 0 | 7 | 0 | 7 | 0 |
+| center | direct | total | letters | 0 | 0 | 0 | 0 | 0 |
+| center | direct | total | both | 0 | 0 | 0 | 0 | 0 |
+| center | direct | line | word | 0 | 1 | 0 | 1 | 0 |
+| center | direct | line | letters | 0 | 0 | 0 | 0 | 0 |
+| center | direct | line | both | 0 | 0 | 0 | 0 | 0 |
+| center | direct | switch | word | 6 | 0 | 0 | 0 | 6 |
+| center | direct | switch | letters | 3 | 3 | 3 | 0 | 0 |
+| center | direct | switch | both | 2 | 0 | 0 | 0 | 2 |
+| center | direct | pooled | word | 4 | 21 | 3 | 18 | 1 |
+| center | direct | pooled | letters | 8 | 8 | 8 | 0 | 0 |
+| center | direct | pooled | both | 0 | 8 | 0 | 8 | 0 |
+| center | direct | all | word | 10 | 21 | 3 | 18 | 7 |
+| center | direct | all | letters | 11 | 11 | 11 | 0 | 0 |
+| center | direct | all | both | 2 | 8 | 0 | 8 | 2 |
+| self | direct | load | word | 4 | 15 | 4 | 11 | 0 |
+| self | direct | load | letters | 8 | 5 | 5 | 0 | 3 |
+| self | direct | load | both | 0 | 5 | 0 | 5 | 0 |
+| self | direct | total | word | 0 | 3 | 0 | 3 | 0 |
+| self | direct | total | letters | 0 | 0 | 0 | 0 | 0 |
+| self | direct | total | both | 0 | 0 | 0 | 0 | 0 |
+| self | direct | line | word | 0 | 0 | 0 | 0 | 0 |
+| self | direct | line | letters | 0 | 0 | 0 | 0 | 0 |
+| self | direct | line | both | 0 | 0 | 0 | 0 | 0 |
+| self | direct | switch | word | 6 | 0 | 0 | 0 | 6 |
+| self | direct | switch | letters | 3 | 2 | 2 | 0 | 1 |
+| self | direct | switch | both | 2 | 0 | 0 | 0 | 2 |
+| self | direct | pooled | word | 4 | 18 | 4 | 14 | 0 |
+| self | direct | pooled | letters | 8 | 5 | 5 | 0 | 3 |
+| self | direct | pooled | both | 0 | 5 | 0 | 5 | 0 |
+| self | direct | all | word | 10 | 18 | 4 | 14 | 6 |
+| self | direct | all | letters | 11 | 7 | 7 | 0 | 4 |
+| self | direct | all | both | 2 | 5 | 0 | 5 | 2 |
+| direct | direct | load | word | 4 | 8 | 0 | 8 | 4 |
+| direct | direct | load | letters | 8 | 8 | 8 | 0 | 0 |
+| direct | direct | load | both | 0 | 8 | 0 | 8 | 0 |
+| direct | direct | total | word | 0 | 3 | 0 | 3 | 0 |
+| direct | direct | total | letters | 0 | 0 | 0 | 0 | 0 |
+| direct | direct | total | both | 0 | 0 | 0 | 0 | 0 |
+| direct | direct | line | word | 0 | 0 | 0 | 0 | 0 |
+| direct | direct | line | letters | 0 | 0 | 0 | 0 | 0 |
+| direct | direct | line | both | 0 | 0 | 0 | 0 | 0 |
+| direct | direct | switch | word | 6 | 0 | 0 | 0 | 6 |
+| direct | direct | switch | letters | 3 | 2 | 2 | 0 | 1 |
+| direct | direct | switch | both | 2 | 0 | 0 | 0 | 2 |
+| direct | direct | pooled | word | 4 | 11 | 0 | 11 | 4 |
+| direct | direct | pooled | letters | 8 | 8 | 8 | 0 | 0 |
+| direct | direct | pooled | both | 0 | 8 | 0 | 8 | 0 |
+| direct | direct | all | word | 10 | 11 | 0 | 11 | 10 |
+| direct | direct | all | letters | 11 | 10 | 10 | 0 | 1 |
+| direct | direct | all | both | 2 | 8 | 0 | 8 | 2 |
+| transfer | direct | load | word | 4 | 8 | 0 | 8 | 4 |
+| transfer | direct | load | letters | 8 | 0 | 0 | 0 | 8 |
+| transfer | direct | load | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | direct | total | word | 0 | 2 | 0 | 2 | 0 |
+| transfer | direct | total | letters | 0 | 0 | 0 | 0 | 0 |
+| transfer | direct | total | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | direct | line | word | 0 | 0 | 0 | 0 | 0 |
+| transfer | direct | line | letters | 0 | 0 | 0 | 0 | 0 |
+| transfer | direct | line | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | direct | switch | word | 6 | 0 | 0 | 0 | 6 |
+| transfer | direct | switch | letters | 3 | 0 | 0 | 0 | 3 |
+| transfer | direct | switch | both | 2 | 0 | 0 | 0 | 2 |
+| transfer | direct | pooled | word | 4 | 10 | 0 | 10 | 4 |
+| transfer | direct | pooled | letters | 8 | 0 | 0 | 0 | 8 |
+| transfer | direct | pooled | both | 0 | 0 | 0 | 0 | 0 |
+| transfer | direct | all | word | 10 | 10 | 0 | 10 | 10 |
+| transfer | direct | all | letters | 11 | 0 | 0 | 0 | 11 |
+| transfer | direct | all | both | 2 | 0 | 0 | 0 | 2 |
+
+Teacher retention compared with Eight. Extra counts student pairs missed by the 120B reference. The direct student answers have a shorter budget than the reference. Reserve uses the same 768-token allowance. The paired columns count only teacher successes.
+
+| File | Mode | Family | Code | Teacher | Extra | Before | After | Both | Gained | Lost | Neither |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | direct | load | word | 16 | 0 | 4 | 10 | 4 | 6 | 0 | 6 |
+| parent | direct | load | ab | 16 | 0 | 15 | 15 | 14 | 1 | 1 | 0 |
+| parent | direct | load | ba | 16 | 0 | 8 | 9 | 8 | 1 | 0 | 7 |
+| parent | direct | load | letters | 16 | 0 | 8 | 8 | 7 | 1 | 1 | 7 |
+| parent | direct | load | both | 16 | 0 | 0 | 3 | 0 | 3 | 0 | 13 |
+| parent | direct | total | word | 16 | 0 | 0 | 1 | 0 | 1 | 0 | 15 |
+| parent | direct | total | ab | 16 | 0 | 3 | 4 | 2 | 2 | 1 | 11 |
+| parent | direct | total | ba | 16 | 0 | 2 | 5 | 2 | 3 | 0 | 11 |
+| parent | direct | total | letters | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| parent | direct | total | both | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| parent | direct | line | word | 16 | 0 | 0 | 1 | 0 | 1 | 0 | 15 |
+| parent | direct | line | ab | 16 | 0 | 0 | 1 | 0 | 1 | 0 | 15 |
+| parent | direct | line | ba | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| parent | direct | line | letters | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| parent | direct | line | both | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| parent | direct | switch | word | 16 | 0 | 6 | 4 | 3 | 1 | 3 | 9 |
+| parent | direct | switch | ab | 16 | 0 | 5 | 4 | 2 | 2 | 3 | 9 |
+| parent | direct | switch | ba | 16 | 0 | 6 | 4 | 3 | 1 | 3 | 9 |
+| parent | direct | switch | letters | 16 | 0 | 3 | 2 | 0 | 2 | 3 | 11 |
+| parent | direct | switch | both | 16 | 0 | 2 | 0 | 0 | 0 | 2 | 14 |
+| parent | direct | pooled | word | 48 | 0 | 4 | 12 | 4 | 8 | 0 | 36 |
+| parent | direct | pooled | ab | 48 | 0 | 18 | 20 | 16 | 4 | 2 | 26 |
+| parent | direct | pooled | ba | 48 | 0 | 10 | 14 | 10 | 4 | 0 | 34 |
+| parent | direct | pooled | letters | 48 | 0 | 8 | 8 | 7 | 1 | 1 | 39 |
+| parent | direct | pooled | both | 48 | 0 | 0 | 3 | 0 | 3 | 0 | 45 |
+| parent | direct | all | word | 64 | 0 | 10 | 16 | 7 | 9 | 3 | 45 |
+| parent | direct | all | ab | 64 | 0 | 23 | 24 | 18 | 6 | 5 | 35 |
+| parent | direct | all | ba | 64 | 0 | 16 | 18 | 13 | 5 | 3 | 43 |
+| parent | direct | all | letters | 64 | 0 | 11 | 10 | 7 | 3 | 4 | 50 |
+| parent | direct | all | both | 64 | 0 | 2 | 3 | 0 | 3 | 2 | 59 |
+| eight | direct | load | word | 16 | 0 | 4 | 4 | 4 | 0 | 0 | 12 |
+| eight | direct | load | ab | 16 | 0 | 15 | 15 | 15 | 0 | 0 | 1 |
+| eight | direct | load | ba | 16 | 0 | 8 | 8 | 8 | 0 | 0 | 8 |
+| eight | direct | load | letters | 16 | 0 | 8 | 8 | 8 | 0 | 0 | 8 |
+| eight | direct | load | both | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| eight | direct | total | word | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| eight | direct | total | ab | 16 | 0 | 3 | 3 | 3 | 0 | 0 | 13 |
+| eight | direct | total | ba | 16 | 0 | 2 | 2 | 2 | 0 | 0 | 14 |
+| eight | direct | total | letters | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| eight | direct | total | both | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| eight | direct | line | word | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| eight | direct | line | ab | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| eight | direct | line | ba | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| eight | direct | line | letters | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| eight | direct | line | both | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| eight | direct | switch | word | 16 | 0 | 6 | 6 | 6 | 0 | 0 | 10 |
+| eight | direct | switch | ab | 16 | 0 | 5 | 5 | 5 | 0 | 0 | 11 |
+| eight | direct | switch | ba | 16 | 0 | 6 | 6 | 6 | 0 | 0 | 10 |
+| eight | direct | switch | letters | 16 | 0 | 3 | 3 | 3 | 0 | 0 | 13 |
+| eight | direct | switch | both | 16 | 0 | 2 | 2 | 2 | 0 | 0 | 14 |
+| eight | direct | pooled | word | 48 | 0 | 4 | 4 | 4 | 0 | 0 | 44 |
+| eight | direct | pooled | ab | 48 | 0 | 18 | 18 | 18 | 0 | 0 | 30 |
+| eight | direct | pooled | ba | 48 | 0 | 10 | 10 | 10 | 0 | 0 | 38 |
+| eight | direct | pooled | letters | 48 | 0 | 8 | 8 | 8 | 0 | 0 | 40 |
+| eight | direct | pooled | both | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 48 |
+| eight | direct | all | word | 64 | 0 | 10 | 10 | 10 | 0 | 0 | 54 |
+| eight | direct | all | ab | 64 | 0 | 23 | 23 | 23 | 0 | 0 | 41 |
+| eight | direct | all | ba | 64 | 0 | 16 | 16 | 16 | 0 | 0 | 48 |
+| eight | direct | all | letters | 64 | 0 | 11 | 11 | 11 | 0 | 0 | 53 |
+| eight | direct | all | both | 64 | 0 | 2 | 2 | 2 | 0 | 0 | 62 |
+| center | direct | load | word | 16 | 0 | 4 | 13 | 3 | 10 | 1 | 2 |
+| center | direct | load | ab | 16 | 0 | 15 | 15 | 15 | 0 | 0 | 1 |
+| center | direct | load | ba | 16 | 0 | 8 | 8 | 8 | 0 | 0 | 8 |
+| center | direct | load | letters | 16 | 0 | 8 | 8 | 8 | 0 | 0 | 8 |
+| center | direct | load | both | 16 | 0 | 0 | 8 | 0 | 8 | 0 | 8 |
+| center | direct | total | word | 16 | 0 | 0 | 7 | 0 | 7 | 0 | 9 |
+| center | direct | total | ab | 16 | 0 | 3 | 3 | 3 | 0 | 0 | 13 |
+| center | direct | total | ba | 16 | 0 | 2 | 2 | 2 | 0 | 0 | 14 |
+| center | direct | total | letters | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| center | direct | total | both | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| center | direct | line | word | 16 | 0 | 0 | 1 | 0 | 1 | 0 | 15 |
+| center | direct | line | ab | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| center | direct | line | ba | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| center | direct | line | letters | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| center | direct | line | both | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| center | direct | switch | word | 16 | 0 | 6 | 0 | 0 | 0 | 6 | 10 |
+| center | direct | switch | ab | 16 | 0 | 5 | 5 | 5 | 0 | 0 | 11 |
+| center | direct | switch | ba | 16 | 0 | 6 | 6 | 6 | 0 | 0 | 10 |
+| center | direct | switch | letters | 16 | 0 | 3 | 3 | 3 | 0 | 0 | 13 |
+| center | direct | switch | both | 16 | 0 | 2 | 0 | 0 | 0 | 2 | 14 |
+| center | direct | pooled | word | 48 | 0 | 4 | 21 | 3 | 18 | 1 | 26 |
+| center | direct | pooled | ab | 48 | 0 | 18 | 18 | 18 | 0 | 0 | 30 |
+| center | direct | pooled | ba | 48 | 0 | 10 | 10 | 10 | 0 | 0 | 38 |
+| center | direct | pooled | letters | 48 | 0 | 8 | 8 | 8 | 0 | 0 | 40 |
+| center | direct | pooled | both | 48 | 0 | 0 | 8 | 0 | 8 | 0 | 40 |
+| center | direct | all | word | 64 | 0 | 10 | 21 | 3 | 18 | 7 | 36 |
+| center | direct | all | ab | 64 | 0 | 23 | 23 | 23 | 0 | 0 | 41 |
+| center | direct | all | ba | 64 | 0 | 16 | 16 | 16 | 0 | 0 | 48 |
+| center | direct | all | letters | 64 | 0 | 11 | 11 | 11 | 0 | 0 | 53 |
+| center | direct | all | both | 64 | 0 | 2 | 8 | 0 | 8 | 2 | 54 |
+| self | direct | load | word | 16 | 0 | 4 | 15 | 4 | 11 | 0 | 1 |
+| self | direct | load | ab | 16 | 0 | 15 | 13 | 12 | 1 | 3 | 0 |
+| self | direct | load | ba | 16 | 0 | 8 | 7 | 7 | 0 | 1 | 8 |
+| self | direct | load | letters | 16 | 0 | 8 | 5 | 5 | 0 | 3 | 8 |
+| self | direct | load | both | 16 | 0 | 0 | 5 | 0 | 5 | 0 | 11 |
+| self | direct | total | word | 16 | 0 | 0 | 3 | 0 | 3 | 0 | 13 |
+| self | direct | total | ab | 16 | 0 | 3 | 3 | 3 | 0 | 0 | 13 |
+| self | direct | total | ba | 16 | 0 | 2 | 2 | 2 | 0 | 0 | 14 |
+| self | direct | total | letters | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| self | direct | total | both | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| self | direct | line | word | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| self | direct | line | ab | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| self | direct | line | ba | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| self | direct | line | letters | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| self | direct | line | both | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| self | direct | switch | word | 16 | 0 | 6 | 0 | 0 | 0 | 6 | 10 |
+| self | direct | switch | ab | 16 | 0 | 5 | 5 | 5 | 0 | 0 | 11 |
+| self | direct | switch | ba | 16 | 0 | 6 | 4 | 4 | 0 | 2 | 10 |
+| self | direct | switch | letters | 16 | 0 | 3 | 2 | 2 | 0 | 1 | 13 |
+| self | direct | switch | both | 16 | 0 | 2 | 0 | 0 | 0 | 2 | 14 |
+| self | direct | pooled | word | 48 | 0 | 4 | 18 | 4 | 14 | 0 | 30 |
+| self | direct | pooled | ab | 48 | 0 | 18 | 16 | 15 | 1 | 3 | 29 |
+| self | direct | pooled | ba | 48 | 0 | 10 | 9 | 9 | 0 | 1 | 38 |
+| self | direct | pooled | letters | 48 | 0 | 8 | 5 | 5 | 0 | 3 | 40 |
+| self | direct | pooled | both | 48 | 0 | 0 | 5 | 0 | 5 | 0 | 43 |
+| self | direct | all | word | 64 | 0 | 10 | 18 | 4 | 14 | 6 | 40 |
+| self | direct | all | ab | 64 | 0 | 23 | 21 | 20 | 1 | 3 | 40 |
+| self | direct | all | ba | 64 | 0 | 16 | 13 | 13 | 0 | 3 | 48 |
+| self | direct | all | letters | 64 | 0 | 11 | 7 | 7 | 0 | 4 | 53 |
+| self | direct | all | both | 64 | 0 | 2 | 5 | 0 | 5 | 2 | 57 |
+| direct | direct | load | word | 16 | 0 | 4 | 8 | 0 | 8 | 4 | 4 |
+| direct | direct | load | ab | 16 | 0 | 15 | 16 | 15 | 1 | 0 | 0 |
+| direct | direct | load | ba | 16 | 0 | 8 | 8 | 8 | 0 | 0 | 8 |
+| direct | direct | load | letters | 16 | 0 | 8 | 8 | 8 | 0 | 0 | 8 |
+| direct | direct | load | both | 16 | 0 | 0 | 8 | 0 | 8 | 0 | 8 |
+| direct | direct | total | word | 16 | 0 | 0 | 3 | 0 | 3 | 0 | 13 |
+| direct | direct | total | ab | 16 | 0 | 3 | 3 | 3 | 0 | 0 | 13 |
+| direct | direct | total | ba | 16 | 0 | 2 | 1 | 1 | 0 | 1 | 14 |
+| direct | direct | total | letters | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| direct | direct | total | both | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| direct | direct | line | word | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| direct | direct | line | ab | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| direct | direct | line | ba | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| direct | direct | line | letters | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| direct | direct | line | both | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| direct | direct | switch | word | 16 | 0 | 6 | 0 | 0 | 0 | 6 | 10 |
+| direct | direct | switch | ab | 16 | 0 | 5 | 5 | 5 | 0 | 0 | 11 |
+| direct | direct | switch | ba | 16 | 0 | 6 | 4 | 4 | 0 | 2 | 10 |
+| direct | direct | switch | letters | 16 | 0 | 3 | 2 | 2 | 0 | 1 | 13 |
+| direct | direct | switch | both | 16 | 0 | 2 | 0 | 0 | 0 | 2 | 14 |
+| direct | direct | pooled | word | 48 | 0 | 4 | 11 | 0 | 11 | 4 | 33 |
+| direct | direct | pooled | ab | 48 | 0 | 18 | 19 | 18 | 1 | 0 | 29 |
+| direct | direct | pooled | ba | 48 | 0 | 10 | 9 | 9 | 0 | 1 | 38 |
+| direct | direct | pooled | letters | 48 | 0 | 8 | 8 | 8 | 0 | 0 | 40 |
+| direct | direct | pooled | both | 48 | 0 | 0 | 8 | 0 | 8 | 0 | 40 |
+| direct | direct | all | word | 64 | 0 | 10 | 11 | 0 | 11 | 10 | 43 |
+| direct | direct | all | ab | 64 | 0 | 23 | 24 | 23 | 1 | 0 | 40 |
+| direct | direct | all | ba | 64 | 0 | 16 | 13 | 13 | 0 | 3 | 48 |
+| direct | direct | all | letters | 64 | 0 | 11 | 10 | 10 | 0 | 1 | 53 |
+| direct | direct | all | both | 64 | 0 | 2 | 8 | 0 | 8 | 2 | 54 |
+| transfer | direct | load | word | 16 | 0 | 4 | 8 | 0 | 8 | 4 | 4 |
+| transfer | direct | load | ab | 16 | 0 | 15 | 5 | 5 | 0 | 10 | 1 |
+| transfer | direct | load | ba | 16 | 0 | 8 | 2 | 2 | 0 | 6 | 8 |
+| transfer | direct | load | letters | 16 | 0 | 8 | 0 | 0 | 0 | 8 | 8 |
+| transfer | direct | load | both | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| transfer | direct | total | word | 16 | 0 | 0 | 2 | 0 | 2 | 0 | 14 |
+| transfer | direct | total | ab | 16 | 0 | 3 | 2 | 2 | 0 | 1 | 13 |
+| transfer | direct | total | ba | 16 | 0 | 2 | 0 | 0 | 0 | 2 | 14 |
+| transfer | direct | total | letters | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| transfer | direct | total | both | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| transfer | direct | line | word | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| transfer | direct | line | ab | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| transfer | direct | line | ba | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| transfer | direct | line | letters | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| transfer | direct | line | both | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| transfer | direct | switch | word | 16 | 0 | 6 | 0 | 0 | 0 | 6 | 10 |
+| transfer | direct | switch | ab | 16 | 0 | 5 | 3 | 3 | 0 | 2 | 11 |
+| transfer | direct | switch | ba | 16 | 0 | 6 | 2 | 2 | 0 | 4 | 10 |
+| transfer | direct | switch | letters | 16 | 0 | 3 | 0 | 0 | 0 | 3 | 13 |
+| transfer | direct | switch | both | 16 | 0 | 2 | 0 | 0 | 0 | 2 | 14 |
+| transfer | direct | pooled | word | 48 | 0 | 4 | 10 | 0 | 10 | 4 | 34 |
+| transfer | direct | pooled | ab | 48 | 0 | 18 | 7 | 7 | 0 | 11 | 30 |
+| transfer | direct | pooled | ba | 48 | 0 | 10 | 2 | 2 | 0 | 8 | 38 |
+| transfer | direct | pooled | letters | 48 | 0 | 8 | 0 | 0 | 0 | 8 | 40 |
+| transfer | direct | pooled | both | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | all | word | 64 | 0 | 10 | 10 | 0 | 10 | 10 | 44 |
+| transfer | direct | all | ab | 64 | 0 | 23 | 10 | 10 | 0 | 13 | 41 |
+| transfer | direct | all | ba | 64 | 0 | 16 | 4 | 4 | 0 | 12 | 48 |
+| transfer | direct | all | letters | 64 | 0 | 11 | 0 | 0 | 0 | 11 | 53 |
+| transfer | direct | all | both | 64 | 0 | 2 | 0 | 0 | 0 | 2 | 62 |
+
+Direct uses at most 24 tokens. Reserve includes the work and any inserted boundary. Reported student buffers and timed calls exclude model load. Seconds cover held cases only.
+
+| File | Mode | Tokens | MiB | Seconds |
+|---|---|---:|---:|---:|
+| 120B | reserve | 45017 | — | 580.55 |
+| parent | direct | 768 | 3370.35 | 5.76 |
+| eight | direct | 768 | 3248.51 | 5.53 |
+| center | direct | 768 | 3248.51 | 5.57 |
+| self | direct | 768 | 3248.51 | 5.56 |
+| direct | direct | 768 | 3248.51 | 5.56 |
+| transfer | direct | 768 | 3248.51 | 5.53 |
+
+**Does a constant shift explain the changes on new letter codes?** [Diagnostic](ACTIVATIONS.md#is-the-answer-code-failure-a-constant-score-shift). The signs are YES minus NO and A minus B. BA uses B for an affirmative answer. Ratio divides held squared error from using the development mean by the squared size of the full predicted change.
+
+| File | Code | Development mean | Held mean | Ratio |
+|---|---|---:|---:|---:|
+| center | word | -2.333 | -2.2792 | 0.0043646 |
+| center | ab | -0.015161 | -0.010495 | 0.8899 |
+| center | ba | -0.048008 | -0.034254 | 0.54333 |
+| self | word | -2.4306 | -2.315 | 0.10815 |
+| self | ab | 0.15279 | 0.17823 | 0.39894 |
+| self | ba | 0.055841 | 0.10251 | 0.54958 |
+| direct | word | -3.1777 | -3.3923 | 0.079051 |
+| direct | ab | 0.069241 | 0.11919 | 0.59234 |
+| direct | ba | 0.10646 | 0.14771 | 0.41837 |
+| transfer | word | -3.2349 | -3.2796 | 0.012063 |
+| transfer | ab | 0.51998 | 0.55586 | 0.036943 |
+| transfer | ba | 0.4617 | 0.51256 | 0.064808 |
+
+Agreement compares the restricted prediction with the actual generated response after the edit. Actual and Predicted count changes from the respective unedited decisions. Matched requires a correct prediction of a changed response. False counts predicted changes on unchanged cases. Pairs require opposite decisions at a fixed code.
+
+| File | Shift | Code | Asked | Agreement | Actual | Predicted | Matched | False | Pairs |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| center | unchanged | word | 128 | 62 | 65 | 0 | 0 | 0 | 10 |
+| center | unchanged | ab | 128 | 124 | 0 | 0 | 0 | 0 | 24 |
+| center | unchanged | ba | 128 | 128 | 0 | 0 | 0 | 0 | 16 |
+| center | constant | word | 128 | 127 | 65 | 67 | 65 | 2 | 20 |
+| center | constant | ab | 128 | 124 | 0 | 0 | 0 | 0 | 24 |
+| center | constant | ba | 128 | 128 | 0 | 0 | 0 | 0 | 16 |
+| center | remainder | word | 128 | 62 | 65 | 0 | 0 | 0 | 10 |
+| center | remainder | ab | 128 | 124 | 0 | 0 | 0 | 0 | 24 |
+| center | remainder | ba | 128 | 128 | 0 | 0 | 0 | 0 | 16 |
+| center | full | word | 128 | 126 | 65 | 66 | 64 | 2 | 21 |
+| center | full | ab | 128 | 124 | 0 | 0 | 0 | 0 | 24 |
+| center | full | ba | 128 | 128 | 0 | 0 | 0 | 0 | 16 |
+| self | unchanged | word | 128 | 62 | 65 | 0 | 0 | 0 | 10 |
+| self | unchanged | ab | 128 | 122 | 8 | 0 | 0 | 0 | 24 |
+| self | unchanged | ba | 128 | 124 | 4 | 0 | 0 | 0 | 16 |
+| self | constant | word | 128 | 107 | 65 | 67 | 55 | 12 | 20 |
+| self | constant | ab | 128 | 124 | 8 | 2 | 1 | 1 | 24 |
+| self | constant | ba | 128 | 124 | 4 | 0 | 0 | 0 | 16 |
+| self | remainder | word | 128 | 60 | 65 | 2 | 0 | 2 | 11 |
+| self | remainder | ab | 128 | 123 | 8 | 1 | 0 | 1 | 24 |
+| self | remainder | ba | 128 | 127 | 4 | 3 | 3 | 0 | 14 |
+| self | full | word | 128 | 127 | 65 | 65 | 64 | 1 | 18 |
+| self | full | ab | 128 | 128 | 8 | 6 | 5 | 1 | 21 |
+| self | full | ba | 128 | 128 | 4 | 4 | 4 | 0 | 13 |
+| direct | unchanged | word | 128 | 48 | 79 | 0 | 0 | 0 | 10 |
+| direct | unchanged | ab | 128 | 123 | 3 | 0 | 0 | 0 | 24 |
+| direct | unchanged | ba | 128 | 123 | 5 | 0 | 0 | 0 | 16 |
+| direct | constant | word | 128 | 126 | 79 | 80 | 78 | 2 | 11 |
+| direct | constant | ab | 128 | 124 | 3 | 1 | 0 | 1 | 24 |
+| direct | constant | ba | 128 | 124 | 5 | 1 | 1 | 0 | 15 |
+| direct | remainder | word | 128 | 64 | 79 | 18 | 16 | 2 | 17 |
+| direct | remainder | ab | 128 | 125 | 3 | 4 | 1 | 2 | 23 |
+| direct | remainder | ba | 128 | 126 | 5 | 3 | 3 | 0 | 14 |
+| direct | full | word | 128 | 126 | 79 | 78 | 77 | 1 | 12 |
+| direct | full | ab | 128 | 125 | 3 | 2 | 1 | 1 | 24 |
+| direct | full | ba | 128 | 128 | 5 | 5 | 5 | 0 | 13 |
+| transfer | unchanged | word | 128 | 46 | 81 | 0 | 0 | 0 | 10 |
+| transfer | unchanged | ab | 128 | 104 | 26 | 0 | 0 | 0 | 24 |
+| transfer | unchanged | ba | 128 | 109 | 19 | 0 | 0 | 0 | 16 |
+| transfer | constant | word | 128 | 126 | 81 | 80 | 79 | 1 | 11 |
+| transfer | constant | ab | 128 | 124 | 26 | 22 | 20 | 2 | 13 |
+| transfer | constant | ba | 128 | 124 | 19 | 15 | 15 | 0 | 6 |
+| transfer | remainder | word | 128 | 49 | 81 | 3 | 3 | 0 | 11 |
+| transfer | remainder | ab | 128 | 103 | 26 | 1 | 0 | 0 | 24 |
+| transfer | remainder | ba | 128 | 114 | 19 | 5 | 5 | 0 | 12 |
+| transfer | full | word | 128 | 128 | 81 | 82 | 81 | 1 | 10 |
+| transfer | full | ab | 128 | 124 | 26 | 24 | 21 | 3 | 11 |
+| transfer | full | ba | 128 | 128 | 19 | 19 | 19 | 0 | 4 |
+
+**Did the earlier lookup result need more than a constant?** [Procedure](ACTIVATIONS.md#how-much-more-than-a-constant-did-the-lookup-gain-require). The first two columns after the name are mean changes on the fitting histories. Compare complete opposite pairs on 96 earlier check histories. Gains and losses compare the full edit with moving the two verdict scores by those constants alone.
+
+| Edit | YES | NO | Base | Constant | Actual | Both | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| center | -1.73120 | 1.72956 | 2 | 26 | 25 | 25 | 0 | 1 |
+| self | -1.71933 | 1.72011 | 2 | 27 | 42 | 26 | 16 | 1 |
+| direct | -0.71314 | 0.71278 | 2 | 15 | 32 | 15 | 17 | 0 |
+| transfer | -1.68376 | 1.68583 | 2 | 27 | 43 | 27 | 16 | 0 |
+
+Remove both subtracts the two means from the edited scores. Remove gap subtracts only their difference, preserving their sum. Agreement counts leading tokens matching the edited file. Matched counts actual changes that were reproduced. False counts changes when the edited file did not change the token. This diagnostic measures first tokens alone.
+
+| Edit | Condition | Right | Opposite | Swapped | All | Agreement | Matched | False |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| center | base | 50 | 2 | 2 | 0 | 43 | 0 | 0 |
+| center | constant | 74 | 26 | 28 | 4 | 95 | 52 | 0 |
+| center | remove both | 50 | 2 | 2 | 0 | 43 | 0 | 0 |
+| center | remove gap | 50 | 2 | 2 | 0 | 43 | 0 | 0 |
+| center | actual | 73 | 25 | 27 | 3 | 96 | 53 | 0 |
+| self | base | 50 | 2 | 2 | 0 | 50 | 0 | 0 |
+| self | constant | 75 | 27 | 28 | 4 | 79 | 40 | 11 |
+| self | remove both | 48 | 0 | 0 | 0 | 48 | 0 | 2 |
+| self | remove gap | 48 | 0 | 0 | 0 | 48 | 0 | 2 |
+| self | actual | 90 | 42 | 42 | 19 | 96 | 46 | 0 |
+| direct | base | 50 | 2 | 2 | 0 | 66 | 0 | 0 |
+| direct | constant | 63 | 15 | 15 | 2 | 79 | 13 | 0 |
+| direct | remove both | 69 | 21 | 21 | 6 | 85 | 19 | 0 |
+| direct | remove gap | 69 | 21 | 21 | 6 | 85 | 19 | 0 |
+| direct | actual | 80 | 32 | 32 | 10 | 96 | 30 | 0 |
+| transfer | base | 50 | 2 | 2 | 0 | 51 | 0 | 0 |
+| transfer | constant | 75 | 27 | 28 | 4 | 80 | 40 | 11 |
+| transfer | remove both | 56 | 8 | 8 | 0 | 57 | 6 | 0 |
+| transfer | remove gap | 56 | 8 | 8 | 0 | 57 | 6 | 0 |
+| transfer | actual | 91 | 43 | 43 | 19 | 96 | 45 | 0 |
+
+**Can two directions express the decision?** [Selection and controls](ACTIVATIONS.md#can-the-gated-feed-forward-branch-express-a-comparison-more-easily-as-a-product). These readers operate on one prompt at a time and choose between two tokens. Layers were selected on eight held-group folds within development. The first table shows those selection scores.
+
+| Reader | Layer | Complete | Letters | Right |
+|---|---:|---:|---:|---:|
+| direct | 24 | 0 | 5 | 197 |
+| product | 23 | 6 | 20 | 221 |
+| reversed | 25 | 0 | 9 | 156 |
+
+Held comparisons at all three selected layers. Only rows marked yes use that reader’s selected layer. Pooled excludes switches. Complete requires all twelve outputs, Letters requires opposite questions under both letter assignments, and Both also requires the written verdicts.
+
+| Reader | Layer | Selected | Family | Asked | Right | Word | AB | BA | Letters | Both | Complete |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | 23 | no | load | 96 | 84 | 16 | 16 | 4 | 4 | 4 | 0 |
+| direct | 23 | no | total | 96 | 51 | 4 | 5 | 4 | 1 | 1 | 0 |
+| direct | 23 | no | line | 96 | 73 | 12 | 11 | 3 | 2 | 2 | 0 |
+| direct | 23 | no | switch | 96 | 45 | 3 | 3 | 1 | 0 | 0 | 0 |
+| direct | 23 | no | pooled | 288 | 208 | 32 | 32 | 11 | 7 | 7 | 0 |
+| direct | 23 | no | all | 384 | 253 | 35 | 35 | 12 | 7 | 7 | 0 |
+| product | 23 | yes | load | 96 | 96 | 16 | 16 | 16 | 16 | 16 | 8 |
+| product | 23 | yes | total | 96 | 52 | 7 | 8 | 7 | 7 | 5 | 1 |
+| product | 23 | yes | line | 96 | 74 | 16 | 8 | 2 | 1 | 1 | 0 |
+| product | 23 | yes | switch | 96 | 45 | 4 | 0 | 0 | 0 | 0 | 0 |
+| product | 23 | yes | pooled | 288 | 222 | 39 | 32 | 25 | 24 | 22 | 9 |
+| product | 23 | yes | all | 384 | 267 | 43 | 32 | 25 | 24 | 22 | 9 |
+| reversed | 23 | no | load | 96 | 67 | 10 | 11 | 6 | 6 | 6 | 1 |
+| reversed | 23 | no | total | 96 | 49 | 4 | 5 | 3 | 1 | 1 | 0 |
+| reversed | 23 | no | line | 96 | 52 | 6 | 5 | 0 | 0 | 0 | 0 |
+| reversed | 23 | no | switch | 96 | 45 | 2 | 4 | 8 | 0 | 0 | 0 |
+| reversed | 23 | no | pooled | 288 | 168 | 20 | 21 | 9 | 7 | 7 | 1 |
+| reversed | 23 | no | all | 384 | 213 | 22 | 25 | 17 | 7 | 7 | 1 |
+| direct | 24 | yes | load | 96 | 83 | 15 | 16 | 4 | 4 | 4 | 0 |
+| direct | 24 | yes | total | 96 | 52 | 4 | 5 | 6 | 2 | 1 | 0 |
+| direct | 24 | yes | line | 96 | 68 | 12 | 8 | 2 | 1 | 1 | 0 |
+| direct | 24 | yes | switch | 96 | 49 | 1 | 2 | 1 | 1 | 0 | 0 |
+| direct | 24 | yes | pooled | 288 | 203 | 31 | 29 | 12 | 7 | 6 | 0 |
+| direct | 24 | yes | all | 384 | 252 | 32 | 31 | 13 | 8 | 6 | 0 |
+| product | 24 | no | load | 96 | 96 | 16 | 16 | 16 | 16 | 16 | 8 |
+| product | 24 | no | total | 96 | 50 | 7 | 7 | 6 | 6 | 5 | 1 |
+| product | 24 | no | line | 96 | 68 | 15 | 6 | 2 | 1 | 1 | 0 |
+| product | 24 | no | switch | 96 | 46 | 4 | 1 | 2 | 0 | 0 | 0 |
+| product | 24 | no | pooled | 288 | 214 | 38 | 29 | 24 | 23 | 22 | 9 |
+| product | 24 | no | all | 384 | 260 | 42 | 30 | 26 | 23 | 22 | 9 |
+| reversed | 24 | no | load | 96 | 63 | 11 | 9 | 5 | 5 | 5 | 1 |
+| reversed | 24 | no | total | 96 | 49 | 4 | 5 | 3 | 1 | 0 | 0 |
+| reversed | 24 | no | line | 96 | 49 | 4 | 3 | 2 | 0 | 0 | 0 |
+| reversed | 24 | no | switch | 96 | 46 | 2 | 1 | 5 | 0 | 0 | 0 |
+| reversed | 24 | no | pooled | 288 | 161 | 19 | 17 | 10 | 6 | 5 | 1 |
+| reversed | 24 | no | all | 384 | 207 | 21 | 18 | 15 | 6 | 5 | 1 |
+| direct | 25 | no | load | 96 | 84 | 15 | 16 | 5 | 5 | 4 | 0 |
+| direct | 25 | no | total | 96 | 51 | 5 | 4 | 5 | 1 | 1 | 0 |
+| direct | 25 | no | line | 96 | 64 | 10 | 6 | 2 | 0 | 0 | 0 |
+| direct | 25 | no | switch | 96 | 47 | 2 | 1 | 0 | 0 | 0 | 0 |
+| direct | 25 | no | pooled | 288 | 199 | 30 | 26 | 12 | 6 | 5 | 0 |
+| direct | 25 | no | all | 384 | 246 | 32 | 27 | 12 | 6 | 5 | 0 |
+| product | 25 | no | load | 96 | 96 | 16 | 16 | 16 | 16 | 16 | 8 |
+| product | 25 | no | total | 96 | 50 | 6 | 7 | 4 | 4 | 4 | 1 |
+| product | 25 | no | line | 96 | 69 | 14 | 10 | 0 | 0 | 0 | 0 |
+| product | 25 | no | switch | 96 | 49 | 0 | 0 | 3 | 0 | 0 | 0 |
+| product | 25 | no | pooled | 288 | 215 | 36 | 33 | 20 | 20 | 20 | 9 |
+| product | 25 | no | all | 384 | 264 | 36 | 33 | 23 | 20 | 20 | 9 |
+| reversed | 25 | yes | load | 96 | 67 | 10 | 10 | 6 | 6 | 6 | 1 |
+| reversed | 25 | yes | total | 96 | 40 | 1 | 4 | 1 | 1 | 0 | 0 |
+| reversed | 25 | yes | line | 96 | 55 | 5 | 6 | 4 | 2 | 2 | 0 |
+| reversed | 25 | yes | switch | 96 | 44 | 3 | 1 | 0 | 0 | 0 | 0 |
+| reversed | 25 | yes | pooled | 288 | 162 | 16 | 20 | 11 | 9 | 8 | 1 |
+| reversed | 25 | yes | all | 384 | 206 | 19 | 21 | 11 | 9 | 8 | 1 |
+
+Product at its chosen layer. First is the premise factor. Second combines question direction and letter assignment. When both signs are wrong their product can still be correct.
+
+| Family | Asked | First | Second | Both right | Both wrong |
+|---|---:|---:|---:|---:|---:|
+| load | 96 | 96 | 96 | 96 | 0 |
+| total | 96 | 52 | 96 | 52 | 0 |
+| line | 96 | 96 | 74 | 74 | 0 |
+| switch | 96 | 45 | 54 | 24 | 21 |
+
+Changes relative to the unrestricted unedited 2.98B student. The reader has the advantage of a two-token choice.
+
+| Reader | Family | Code | Before | After | Both | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|
+| product | load | letters | 8 | 16 | 8 | 8 | 0 |
+| product | load | both | 0 | 16 | 0 | 16 | 0 |
+| product | total | letters | 0 | 7 | 0 | 7 | 0 |
+| product | total | both | 0 | 5 | 0 | 5 | 0 |
+| product | line | letters | 0 | 1 | 0 | 1 | 0 |
+| product | line | both | 0 | 1 | 0 | 1 | 0 |
+| product | switch | letters | 3 | 0 | 0 | 0 | 3 |
+| product | switch | both | 2 | 0 | 0 | 0 | 2 |
+| product | pooled | letters | 8 | 24 | 8 | 16 | 0 |
+| product | pooled | both | 0 | 22 | 0 | 22 | 0 |
+| product | all | letters | 11 | 24 | 8 | 16 | 3 |
+| product | all | both | 2 | 22 | 0 | 22 | 2 |
+| direct | load | letters | 8 | 4 | 3 | 1 | 5 |
+| direct | load | both | 0 | 4 | 0 | 4 | 0 |
+| direct | total | letters | 0 | 2 | 0 | 2 | 0 |
+| direct | total | both | 0 | 1 | 0 | 1 | 0 |
+| direct | line | letters | 0 | 1 | 0 | 1 | 0 |
+| direct | line | both | 0 | 1 | 0 | 1 | 0 |
+| direct | switch | letters | 3 | 1 | 1 | 0 | 2 |
+| direct | switch | both | 2 | 0 | 0 | 0 | 2 |
+| direct | pooled | letters | 8 | 7 | 3 | 4 | 5 |
+| direct | pooled | both | 0 | 6 | 0 | 6 | 0 |
+| direct | all | letters | 11 | 8 | 4 | 4 | 7 |
+| direct | all | both | 2 | 6 | 0 | 6 | 2 |
+| reversed | load | letters | 8 | 6 | 5 | 1 | 3 |
+| reversed | load | both | 0 | 6 | 0 | 6 | 0 |
+| reversed | total | letters | 0 | 1 | 0 | 1 | 0 |
+| reversed | total | both | 0 | 0 | 0 | 0 | 0 |
+| reversed | line | letters | 0 | 2 | 0 | 2 | 0 |
+| reversed | line | both | 0 | 2 | 0 | 2 | 0 |
+| reversed | switch | letters | 3 | 0 | 0 | 0 | 3 |
+| reversed | switch | both | 2 | 0 | 0 | 0 | 2 |
+| reversed | pooled | letters | 8 | 9 | 5 | 4 | 3 |
+| reversed | pooled | both | 0 | 8 | 0 | 8 | 0 |
+| reversed | all | letters | 11 | 9 | 5 | 4 | 6 |
+| reversed | all | both | 2 | 8 | 0 | 8 | 2 |
+
+On complete pairs solved by the 120B teacher, compare the unedited student with each restricted reader. The teacher has a longer allowance.
+
+| Reader | Family | Code | Teacher | Before | After | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| product | load | letters | 16 | 8 | 16 | 8 | 8 | 0 | 0 |
+| product | load | both | 16 | 0 | 16 | 0 | 16 | 0 | 0 |
+| product | total | letters | 16 | 0 | 7 | 0 | 7 | 0 | 9 |
+| product | total | both | 16 | 0 | 5 | 0 | 5 | 0 | 11 |
+| product | line | letters | 16 | 0 | 1 | 0 | 1 | 0 | 15 |
+| product | line | both | 16 | 0 | 1 | 0 | 1 | 0 | 15 |
+| product | switch | letters | 16 | 3 | 0 | 0 | 0 | 3 | 13 |
+| product | switch | both | 16 | 2 | 0 | 0 | 0 | 2 | 14 |
+| product | pooled | letters | 48 | 8 | 24 | 8 | 16 | 0 | 24 |
+| product | pooled | both | 48 | 0 | 22 | 0 | 22 | 0 | 26 |
+| product | all | letters | 64 | 11 | 24 | 8 | 16 | 3 | 37 |
+| product | all | both | 64 | 2 | 22 | 0 | 22 | 2 | 40 |
+| direct | load | letters | 16 | 8 | 4 | 3 | 1 | 5 | 7 |
+| direct | load | both | 16 | 0 | 4 | 0 | 4 | 0 | 12 |
+| direct | total | letters | 16 | 0 | 2 | 0 | 2 | 0 | 14 |
+| direct | total | both | 16 | 0 | 1 | 0 | 1 | 0 | 15 |
+| direct | line | letters | 16 | 0 | 1 | 0 | 1 | 0 | 15 |
+| direct | line | both | 16 | 0 | 1 | 0 | 1 | 0 | 15 |
+| direct | switch | letters | 16 | 3 | 1 | 1 | 0 | 2 | 13 |
+| direct | switch | both | 16 | 2 | 0 | 0 | 0 | 2 | 14 |
+| direct | pooled | letters | 48 | 8 | 7 | 3 | 4 | 5 | 36 |
+| direct | pooled | both | 48 | 0 | 6 | 0 | 6 | 0 | 42 |
+| direct | all | letters | 64 | 11 | 8 | 4 | 4 | 7 | 49 |
+| direct | all | both | 64 | 2 | 6 | 0 | 6 | 2 | 56 |
+| reversed | load | letters | 16 | 8 | 6 | 5 | 1 | 3 | 7 |
+| reversed | load | both | 16 | 0 | 6 | 0 | 6 | 0 | 10 |
+| reversed | total | letters | 16 | 0 | 1 | 0 | 1 | 0 | 15 |
+| reversed | total | both | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| reversed | line | letters | 16 | 0 | 2 | 0 | 2 | 0 | 14 |
+| reversed | line | both | 16 | 0 | 2 | 0 | 2 | 0 | 14 |
+| reversed | switch | letters | 16 | 3 | 0 | 0 | 0 | 3 | 13 |
+| reversed | switch | both | 16 | 2 | 0 | 0 | 0 | 2 | 14 |
+| reversed | pooled | letters | 48 | 8 | 9 | 5 | 4 | 3 | 36 |
+| reversed | pooled | both | 48 | 0 | 8 | 0 | 8 | 0 | 40 |
+| reversed | all | letters | 64 | 11 | 9 | 5 | 4 | 6 | 49 |
+| reversed | all | both | 64 | 2 | 8 | 0 | 8 | 2 | 54 |
+
+**Did the signed channels work during generation?** [Two-channel deployment](ACTIVATIONS.md#can-the-two-signs-become-a-real-weight-edit). The pair uses the input to layer 23 in the 2.98B student. The nominal target applies to both answer margins. Padded adds zero updates. Muted suppresses the selected outputs. Positive and Negative write opposite versions of the same signal.
+
+Training estimates use frozen input states. Risk is the pair’s fraction of summed activation energy weighted by squared output column norm. Magnitude is the median absolute product. Error is the norm of the discrepancy after FP16 replacement divided by the positive target norm. This calculation omits later computation.
+
+| First | Second | Risk | Final RMS | Magnitude | Write norm | Muted error | Positive error | Negative error |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8378 | 8386 | 6.74261e-10 | 0.575123 | 0.263102 | 6.61817 | 8.5826e-08 | 0.000537377 | 0.000538219 |
+
+Full generation, after exact rollback. Pooled excludes switches. Letters requires both opposite questions under both assignments, Both also requires the word answers, and Complete requires both versions of the premise in all codes.
+
+| File | Mode | Family | Asked | Valid | Right | Word | AB | BA | Letters | Both | Complete |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| eight | direct | load | 96 | 96 | 75 | 4 | 15 | 8 | 8 | 0 | 0 |
+| eight | direct | total | 96 | 96 | 49 | 0 | 3 | 2 | 0 | 0 | 0 |
+| eight | direct | line | 96 | 96 | 42 | 0 | 0 | 0 | 0 | 0 | 0 |
+| eight | direct | switch | 96 | 96 | 47 | 6 | 5 | 6 | 3 | 2 | 0 |
+| eight | direct | pooled | 288 | 288 | 166 | 4 | 18 | 10 | 8 | 0 | 0 |
+| eight | direct | all | 384 | 384 | 213 | 10 | 23 | 16 | 11 | 2 | 0 |
+| padded | direct | load | 96 | 96 | 75 | 4 | 15 | 8 | 8 | 0 | 0 |
+| padded | direct | total | 96 | 96 | 49 | 0 | 3 | 2 | 0 | 0 | 0 |
+| padded | direct | line | 96 | 96 | 42 | 0 | 0 | 0 | 0 | 0 | 0 |
+| padded | direct | switch | 96 | 96 | 47 | 6 | 5 | 6 | 3 | 2 | 0 |
+| padded | direct | pooled | 288 | 288 | 166 | 4 | 18 | 10 | 8 | 0 | 0 |
+| padded | direct | all | 384 | 384 | 213 | 10 | 23 | 16 | 11 | 2 | 0 |
+| muted | direct | load | 96 | 96 | 75 | 4 | 15 | 8 | 8 | 0 | 0 |
+| muted | direct | total | 96 | 96 | 49 | 0 | 3 | 2 | 0 | 0 | 0 |
+| muted | direct | line | 96 | 96 | 41 | 0 | 0 | 0 | 0 | 0 | 0 |
+| muted | direct | switch | 96 | 96 | 47 | 6 | 5 | 6 | 3 | 2 | 0 |
+| muted | direct | pooled | 288 | 288 | 165 | 4 | 18 | 10 | 8 | 0 | 0 |
+| muted | direct | all | 384 | 384 | 212 | 10 | 23 | 16 | 11 | 2 | 0 |
+| positive | direct | load | 96 | 96 | 96 | 16 | 16 | 16 | 16 | 16 | 8 |
+| positive | direct | total | 96 | 96 | 53 | 3 | 5 | 4 | 2 | 2 | 0 |
+| positive | direct | line | 96 | 96 | 57 | 8 | 4 | 0 | 0 | 0 | 0 |
+| positive | direct | switch | 96 | 96 | 45 | 1 | 1 | 4 | 0 | 0 | 0 |
+| positive | direct | pooled | 288 | 288 | 206 | 27 | 25 | 20 | 18 | 18 | 8 |
+| positive | direct | all | 384 | 384 | 251 | 28 | 26 | 24 | 18 | 18 | 8 |
+| negative | direct | load | 96 | 96 | 18 | 0 | 0 | 0 | 0 | 0 | 0 |
+| negative | direct | total | 96 | 96 | 44 | 1 | 2 | 1 | 1 | 1 | 0 |
+| negative | direct | line | 96 | 96 | 29 | 0 | 0 | 0 | 0 | 0 | 0 |
+| negative | direct | switch | 96 | 96 | 50 | 8 | 5 | 0 | 0 | 0 | 0 |
+| negative | direct | pooled | 288 | 288 | 91 | 1 | 2 | 1 | 1 | 1 | 0 |
+| negative | direct | all | 384 | 384 | 141 | 9 | 7 | 1 | 1 | 1 | 0 |
+
+Costs include both files, reported buffers and generation time without startup. Changed counts final replies that differ from the original.
+
+| File | Mode | Parameters | Bytes | Tokens | MiB | Seconds | Changed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| eight | direct | 2975332096 | 1397331200 | 768 | 3248.51 | 5.532 | 0 |
+| padded | direct | 2975422208 | 1397511680 | 768 | 3265.31 | 5.719 | 0 |
+| muted | direct | 2975422208 | 1397511680 | 768 | 3265.31 | 5.791 | 1 |
+| positive | direct | 2975422208 | 1397511680 | 768 | 3265.31 | 5.724 | 82 |
+| negative | direct | 2975422208 | 1397511680 | 768 | 3265.31 | 5.792 | 122 |
+
+Change on the same pairs compared with Eight.
+
+| File | Mode | Family | Code | Before | After | Both | Gained | Lost |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| padded | direct | load | word | 4 | 4 | 4 | 0 | 0 |
+| padded | direct | load | letters | 8 | 8 | 8 | 0 | 0 |
+| padded | direct | load | both | 0 | 0 | 0 | 0 | 0 |
+| padded | direct | total | word | 0 | 0 | 0 | 0 | 0 |
+| padded | direct | total | letters | 0 | 0 | 0 | 0 | 0 |
+| padded | direct | total | both | 0 | 0 | 0 | 0 | 0 |
+| padded | direct | line | word | 0 | 0 | 0 | 0 | 0 |
+| padded | direct | line | letters | 0 | 0 | 0 | 0 | 0 |
+| padded | direct | line | both | 0 | 0 | 0 | 0 | 0 |
+| padded | direct | switch | word | 6 | 6 | 6 | 0 | 0 |
+| padded | direct | switch | letters | 3 | 3 | 3 | 0 | 0 |
+| padded | direct | switch | both | 2 | 2 | 2 | 0 | 0 |
+| padded | direct | pooled | word | 4 | 4 | 4 | 0 | 0 |
+| padded | direct | pooled | letters | 8 | 8 | 8 | 0 | 0 |
+| padded | direct | pooled | both | 0 | 0 | 0 | 0 | 0 |
+| padded | direct | all | word | 10 | 10 | 10 | 0 | 0 |
+| padded | direct | all | letters | 11 | 11 | 11 | 0 | 0 |
+| padded | direct | all | both | 2 | 2 | 2 | 0 | 0 |
+| muted | direct | load | word | 4 | 4 | 4 | 0 | 0 |
+| muted | direct | load | letters | 8 | 8 | 8 | 0 | 0 |
+| muted | direct | load | both | 0 | 0 | 0 | 0 | 0 |
+| muted | direct | total | word | 0 | 0 | 0 | 0 | 0 |
+| muted | direct | total | letters | 0 | 0 | 0 | 0 | 0 |
+| muted | direct | total | both | 0 | 0 | 0 | 0 | 0 |
+| muted | direct | line | word | 0 | 0 | 0 | 0 | 0 |
+| muted | direct | line | letters | 0 | 0 | 0 | 0 | 0 |
+| muted | direct | line | both | 0 | 0 | 0 | 0 | 0 |
+| muted | direct | switch | word | 6 | 6 | 6 | 0 | 0 |
+| muted | direct | switch | letters | 3 | 3 | 3 | 0 | 0 |
+| muted | direct | switch | both | 2 | 2 | 2 | 0 | 0 |
+| muted | direct | pooled | word | 4 | 4 | 4 | 0 | 0 |
+| muted | direct | pooled | letters | 8 | 8 | 8 | 0 | 0 |
+| muted | direct | pooled | both | 0 | 0 | 0 | 0 | 0 |
+| muted | direct | all | word | 10 | 10 | 10 | 0 | 0 |
+| muted | direct | all | letters | 11 | 11 | 11 | 0 | 0 |
+| muted | direct | all | both | 2 | 2 | 2 | 0 | 0 |
+| positive | direct | load | word | 4 | 16 | 4 | 12 | 0 |
+| positive | direct | load | letters | 8 | 16 | 8 | 8 | 0 |
+| positive | direct | load | both | 0 | 16 | 0 | 16 | 0 |
+| positive | direct | total | word | 0 | 3 | 0 | 3 | 0 |
+| positive | direct | total | letters | 0 | 2 | 0 | 2 | 0 |
+| positive | direct | total | both | 0 | 2 | 0 | 2 | 0 |
+| positive | direct | line | word | 0 | 8 | 0 | 8 | 0 |
+| positive | direct | line | letters | 0 | 0 | 0 | 0 | 0 |
+| positive | direct | line | both | 0 | 0 | 0 | 0 | 0 |
+| positive | direct | switch | word | 6 | 1 | 1 | 0 | 5 |
+| positive | direct | switch | letters | 3 | 0 | 0 | 0 | 3 |
+| positive | direct | switch | both | 2 | 0 | 0 | 0 | 2 |
+| positive | direct | pooled | word | 4 | 27 | 4 | 23 | 0 |
+| positive | direct | pooled | letters | 8 | 18 | 8 | 10 | 0 |
+| positive | direct | pooled | both | 0 | 18 | 0 | 18 | 0 |
+| positive | direct | all | word | 10 | 28 | 5 | 23 | 5 |
+| positive | direct | all | letters | 11 | 18 | 8 | 10 | 3 |
+| positive | direct | all | both | 2 | 18 | 0 | 18 | 2 |
+| negative | direct | load | word | 4 | 0 | 0 | 0 | 4 |
+| negative | direct | load | letters | 8 | 0 | 0 | 0 | 8 |
+| negative | direct | load | both | 0 | 0 | 0 | 0 | 0 |
+| negative | direct | total | word | 0 | 1 | 0 | 1 | 0 |
+| negative | direct | total | letters | 0 | 1 | 0 | 1 | 0 |
+| negative | direct | total | both | 0 | 1 | 0 | 1 | 0 |
+| negative | direct | line | word | 0 | 0 | 0 | 0 | 0 |
+| negative | direct | line | letters | 0 | 0 | 0 | 0 | 0 |
+| negative | direct | line | both | 0 | 0 | 0 | 0 | 0 |
+| negative | direct | switch | word | 6 | 8 | 6 | 2 | 0 |
+| negative | direct | switch | letters | 3 | 0 | 0 | 0 | 3 |
+| negative | direct | switch | both | 2 | 0 | 0 | 0 | 2 |
+| negative | direct | pooled | word | 4 | 1 | 0 | 1 | 4 |
+| negative | direct | pooled | letters | 8 | 1 | 0 | 1 | 8 |
+| negative | direct | pooled | both | 0 | 1 | 0 | 1 | 0 |
+| negative | direct | all | word | 10 | 9 | 6 | 3 | 4 |
+| negative | direct | all | letters | 11 | 1 | 0 | 1 | 11 |
+| negative | direct | all | both | 2 | 1 | 0 | 1 | 2 |
+
+Retention among 120B successes. Direct allows the student 24 tokens. Reserve matches the teacher’s 768-token allowance.
+
+| File | Mode | Family | Code | Teacher | Before | After | Both | Gained | Lost | Neither |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| padded | direct | load | word | 16 | 4 | 4 | 4 | 0 | 0 | 12 |
+| padded | direct | load | letters | 16 | 8 | 8 | 8 | 0 | 0 | 8 |
+| padded | direct | load | both | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| padded | direct | total | word | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| padded | direct | total | letters | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| padded | direct | total | both | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| padded | direct | line | word | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| padded | direct | line | letters | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| padded | direct | line | both | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| padded | direct | switch | word | 16 | 6 | 6 | 6 | 0 | 0 | 10 |
+| padded | direct | switch | letters | 16 | 3 | 3 | 3 | 0 | 0 | 13 |
+| padded | direct | switch | both | 16 | 2 | 2 | 2 | 0 | 0 | 14 |
+| padded | direct | pooled | word | 48 | 4 | 4 | 4 | 0 | 0 | 44 |
+| padded | direct | pooled | letters | 48 | 8 | 8 | 8 | 0 | 0 | 40 |
+| padded | direct | pooled | both | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| padded | direct | all | word | 64 | 10 | 10 | 10 | 0 | 0 | 54 |
+| padded | direct | all | letters | 64 | 11 | 11 | 11 | 0 | 0 | 53 |
+| padded | direct | all | both | 64 | 2 | 2 | 2 | 0 | 0 | 62 |
+| muted | direct | load | word | 16 | 4 | 4 | 4 | 0 | 0 | 12 |
+| muted | direct | load | letters | 16 | 8 | 8 | 8 | 0 | 0 | 8 |
+| muted | direct | load | both | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| muted | direct | total | word | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| muted | direct | total | letters | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| muted | direct | total | both | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| muted | direct | line | word | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| muted | direct | line | letters | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| muted | direct | line | both | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| muted | direct | switch | word | 16 | 6 | 6 | 6 | 0 | 0 | 10 |
+| muted | direct | switch | letters | 16 | 3 | 3 | 3 | 0 | 0 | 13 |
+| muted | direct | switch | both | 16 | 2 | 2 | 2 | 0 | 0 | 14 |
+| muted | direct | pooled | word | 48 | 4 | 4 | 4 | 0 | 0 | 44 |
+| muted | direct | pooled | letters | 48 | 8 | 8 | 8 | 0 | 0 | 40 |
+| muted | direct | pooled | both | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| muted | direct | all | word | 64 | 10 | 10 | 10 | 0 | 0 | 54 |
+| muted | direct | all | letters | 64 | 11 | 11 | 11 | 0 | 0 | 53 |
+| muted | direct | all | both | 64 | 2 | 2 | 2 | 0 | 0 | 62 |
+| positive | direct | load | word | 16 | 4 | 16 | 4 | 12 | 0 | 0 |
+| positive | direct | load | letters | 16 | 8 | 16 | 8 | 8 | 0 | 0 |
+| positive | direct | load | both | 16 | 0 | 16 | 0 | 16 | 0 | 0 |
+| positive | direct | total | word | 16 | 0 | 3 | 0 | 3 | 0 | 13 |
+| positive | direct | total | letters | 16 | 0 | 2 | 0 | 2 | 0 | 14 |
+| positive | direct | total | both | 16 | 0 | 2 | 0 | 2 | 0 | 14 |
+| positive | direct | line | word | 16 | 0 | 8 | 0 | 8 | 0 | 8 |
+| positive | direct | line | letters | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| positive | direct | line | both | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| positive | direct | switch | word | 16 | 6 | 1 | 1 | 0 | 5 | 10 |
+| positive | direct | switch | letters | 16 | 3 | 0 | 0 | 0 | 3 | 13 |
+| positive | direct | switch | both | 16 | 2 | 0 | 0 | 0 | 2 | 14 |
+| positive | direct | pooled | word | 48 | 4 | 27 | 4 | 23 | 0 | 21 |
+| positive | direct | pooled | letters | 48 | 8 | 18 | 8 | 10 | 0 | 30 |
+| positive | direct | pooled | both | 48 | 0 | 18 | 0 | 18 | 0 | 30 |
+| positive | direct | all | word | 64 | 10 | 28 | 5 | 23 | 5 | 31 |
+| positive | direct | all | letters | 64 | 11 | 18 | 8 | 10 | 3 | 43 |
+| positive | direct | all | both | 64 | 2 | 18 | 0 | 18 | 2 | 44 |
+| negative | direct | load | word | 16 | 4 | 0 | 0 | 0 | 4 | 12 |
+| negative | direct | load | letters | 16 | 8 | 0 | 0 | 0 | 8 | 8 |
+| negative | direct | load | both | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| negative | direct | total | word | 16 | 0 | 1 | 0 | 1 | 0 | 15 |
+| negative | direct | total | letters | 16 | 0 | 1 | 0 | 1 | 0 | 15 |
+| negative | direct | total | both | 16 | 0 | 1 | 0 | 1 | 0 | 15 |
+| negative | direct | line | word | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| negative | direct | line | letters | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| negative | direct | line | both | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| negative | direct | switch | word | 16 | 6 | 8 | 6 | 2 | 0 | 8 |
+| negative | direct | switch | letters | 16 | 3 | 0 | 0 | 0 | 3 | 13 |
+| negative | direct | switch | both | 16 | 2 | 0 | 0 | 0 | 2 | 14 |
+| negative | direct | pooled | word | 48 | 4 | 1 | 0 | 1 | 4 | 43 |
+| negative | direct | pooled | letters | 48 | 8 | 1 | 0 | 1 | 8 | 39 |
+| negative | direct | pooled | both | 48 | 0 | 1 | 0 | 1 | 0 | 47 |
+| negative | direct | all | word | 64 | 10 | 9 | 6 | 3 | 4 | 51 |
+| negative | direct | all | letters | 64 | 11 | 1 | 0 | 1 | 11 | 52 |
+| negative | direct | all | both | 64 | 2 | 1 | 0 | 1 | 2 | 61 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

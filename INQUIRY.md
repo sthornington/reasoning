@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[Two changed channels took the 2.98B student from 75 to 96 correct parcel comparisons out of 96](#can-two-channels-change-real-answers)** across opposite questions, changed premises and reversed letter assignments. The same adapter gained 60 answers and lost 22 across four families. It lost ground on switches. The 120B teacher solved all 384. This is an exploratory result on eight parcel groups, with a shorter student allowance. A [restricted reader](#can-the-student-separate-the-premise-from-the-instruction) had already exposed the parcel result before we chose to try the edit.
+
+**[The 2.98B comparison gain did not generalize to new puzzles](#does-the-comparison-gain-survive-changing-the-answer-code)**. On 384 decisions the same Transfer file fell from the unedited student's 213 correct answers to 191. It lost all eleven pairs that the original solved under both letter assignments. [Three constant shifts predicted 114 of 126 answer changes](#how-much-of-the-edit-behaves-like-a-constant-preference). This weakens the case that the earlier gain reflects better reasoning.
+
 **[At 2.98B, changing the final normalization weights raised complete comparison pairs from 2 to 38 out of 48](#can-the-smaller-model-use-a-comparison-it-already-makes)** with correct citations on new names. [Rephrasing the questions](#what-survived-full-answers-and-new-names) gave a gain from 3 to 29. Using the student’s own scores gave 36 and 27. The wider source added two pairs on each wording. The best comparison edit lost fourteen teacher searches and regained thirteen. It left deployment size unchanged.
 
 **[At 2.63B the same procedure cost 25 correct answers out of 96](#what-happened-when-we-tried-the-same-edit-at-263b)** on the original wording. The edit improved the relative scores of the two verdicts, but the model often chose a third option and asked for more evidence.
@@ -1597,6 +1601,87 @@ The 3.25B model already chose every token of the fixed opening independently on 
 
 The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 MiB of named buffers. Unmodified play took 97,943 tokens and 129.89 seconds of request time. The 2.98B deployment saved 126,220,288 bytes, about 8.3%, and 5.68 seconds on this run. All three players operated independently. This is one family of three-button games. [Full results](reports/cognition.md) include the reset checks.
 
+### Can two channels change real answers?
+
+**The layer 23 edit reached 251 correct answers, up from 213 on the same 384 prompts.** The unmodified student could already distinguish two parts of the decision on the parcel questions. We [programmed two existing channels](ACTIVATIONS.md#can-the-two-signs-become-a-real-weight-edit) to multiply these signals and send that product toward both verdicts. The model had to generate each reply from the full vocabulary and stop. It received no label, paired prompt or external computation.
+
+| File | Parcels | Sums | Race order | Switches | Total | All twelve out of 32 groups |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B reference, 768 tokens | 96 | 96 | 96 | 96 | 384 | 32 |
+| 2.98B original, 24 tokens | 75 | 49 | 42 | 47 | 213 | 0 |
+| Extra capacity alone | 75 | 49 | 42 | 47 | 213 | 0 |
+| Mute the two channels | 75 | 49 | 41 | 47 | 212 | 0 |
+| Write the learned product | 96 | 53 | 57 | 45 | 251 | 8 |
+| Reverse the write | 18 | 44 | 29 | 50 | 141 | 0 |
+
+Each student ran with the same 24-token allowance. All 384 replies used valid symbols in every condition. The teacher took 45,017 tokens including its work. We trained the two projections using its separate 288 development replies plus annotations of the question direction and answer code. All teacher training replies were correct, so this experiment cannot distinguish the value of the large model from that of correct labels.
+
+The positive edit fixed all 21 parcel mistakes and lost none. It gained 11 sums and lost seven, gained 18 race decisions and lost three, and gained ten switch decisions and lost twelve. All eight completed groups were parcels. On switches, the original student had three opposite pairs correct under both letter mappings. It lost all three. A correct guess on one wording can mask this failure. Overall the edited model still missed 133 of the teacher’s answers.
+
+Adding capacity alone changed no answers. Muting both channels cost one correct answer. All four new files contain 2,975,422,208 parameters and occupy 1,397,511,680 bytes including the adapter, up 90,112 parameters and 180,480 bytes. Reported buffers rose from 3,248.51 to 3,265.31 MiB. The positive file took 5.72 seconds for the 384 replies versus 5.53 for the original, measured once without model load. [Aggregate measurements](reports/cognition.md) include the remaining controls.
+
+We saw the restricted reader’s results on these questions before choosing to install it. The gain motivates replication with frozen weights on fresh inputs. It establishes neither general comparison ability nor a reduction in model size.
+
+### Can the student separate the premise from the instruction?
+
+**On parcel weights, yes. On sums and race order the two parts failed in different ways.** A [reader fitted on local 120B answers](ACTIVATIONS.md#can-the-gated-feed-forward-branch-express-a-comparison-more-easily-as-a-product) takes two weighted sums of the smaller model’s internal state and multiplies them. One estimates what the premise implies. The other determines how to express it given the question and answer code. At test time it receives a single vector from one prompt. The scorer restricts it to the requested pair of symbols. No model file changes in this test.
+
+For example, a parcel can weigh less than the threshold. Stating that same fact requires opposite answers to “less than” and “at least.” Reversing what A and B stand for reverses the answer again. The training procedure supplies the direction of the question and the meaning of the symbols. The control reverses both training signs together in half the groups, so their product is still the desired answer.
+
+| New examples | Premise right | Instruction right | Product right | Both letter codes out of 16 | All twelve out of 8 groups |
+|---|---:|---:|---:|---:|---:|
+| Parcel weights | 96 | 96 | 96 | 16 | 8 |
+| Sums | 52 | 96 | 52 | 7 | 1 |
+| Race order | 96 | 74 | 74 | 1 | 0 |
+| Switches, absent from training | 45 | 54 | 45 | 0 | 0 |
+
+The first three columns count 96 replies per family. Each family contains just eight independent groups. On switches the reader got both signs wrong 21 times, producing a correct answer by cancellation.
+
+Across the first three families, the product solved **24 of 48 opposite pairs under both letter assignments**, versus seven for predicting the symbol directly and nine for the control. The product led at each of the three layers selected using development data. It retained the unedited student’s eight successes and added sixteen. The unrestricted model has to produce a valid answer and stop. The [next experiment](ACTIVATIONS.md#can-the-two-signs-become-a-real-weight-edit) puts the projections inside its feed-forward block to test that harder requirement.
+
+### Does the comparison gain survive changing the answer code?
+
+**No. The best edit on the earlier lookup questions hurt the smaller model on a separate test without tools.** We [froze four physical files](ACTIVATIONS.md#does-a-comparison-survive-when-the-answer-codes-change) before drawing problems about parcel weights, sums, race order and switches. Each problem had two opposite questions. We asked both questions three ways, first using YES and NO, then using A for yes and B for no, then reversing those meanings. We also changed a decisive premise, producing twelve responses per group.
+
+| File | Correct of 384 | YES and NO pairs | A means yes | B means yes | Both letter codes | All three codes |
+|---|---:|---:|---:|---:|---:|---:|
+| 3.25B parent | 231 | 16 | 24 | 18 | 10 | 3 |
+| 2.98B unchanged | 213 | 10 | 23 | 16 | 11 | 2 |
+| Center | 218 | 21 | 23 | 16 | 11 | 8 |
+| Self | 212 | 18 | 21 | 13 | 7 | 5 |
+| Direct | 214 | 11 | 24 | 13 | 10 | 8 |
+| Transfer | 191 | 10 | 10 | 4 | 0 | 0 |
+
+Each pair column has a maximum of 64. Both letter codes requires all four answers for the same premise under the two letter assignments. All three codes also requires both written verdicts. All replies used valid symbols. No file solved all twelve variations of even one group. There were 32 underlying groups, so treating the 384 prompts as independent would overstate the evidence.
+
+The unchanged file and Transfer each solved ten complete YES and NO pairs. **They shared none of those ten.** Transfer gained eight on parcel weights and two on sums. It lost four on weights and six on switches. On parcels the claim that it would improve across all three encodings failed. Its score fell from 15 to five when A meant yes and from eight to two when B meant yes. The smaller baseline reproduced every original reply on reload.
+
+The students had 24 tokens for these direct answers. The [detailed results](reports/cognition.md) separate families, repeated responses, timing and losses. The [next fit](ACTIVATIONS.md#can-a-120b-teacher-teach-a-comparison-independently-of-the-answer-symbols) uses a separate set of 288 development prompts and a local 120B source. Switch problems stay out of that fit.
+
+### How much of the edit behaves like a constant preference?
+
+**On the new puzzles, a constant change per answer code predicted 114 of the 126 replies that changed under Transfer.** There were three false alarms. We measured how the actual normalization weights changed the difference between the two permitted token scores at fixed activations. We [estimated three means](ACTIVATIONS.md#is-the-answer-code-failure-a-constant-score-shift) on development prompts and tested them unchanged on the 384 evaluation prompts. No answer keys entered the estimate.
+
+| Score difference | Mean shift on development | Mean shift on evaluation | Actual changes | Correctly predicted changes | False alarms |
+|---|---:|---:|---:|---:|---:|
+| YES minus NO | −3.235 | −3.280 | 81 | 79 | 1 |
+| A minus B when A means yes | +0.520 | +0.556 | 26 | 20 | 2 |
+| A minus B when B means yes | +0.462 | +0.513 | 19 | 15 | 0 |
+
+Transfer favored A under both meanings. The constant effect accounted for 35 of 45 changed letter replies. Keeping only the portion of the predicted change that varied around the mean matched five. The full prediction matched 40. The calculation restricts the next token to the two symbols. The reported changes compare actual freely generated answers. The native single-prompt calculation and the batched server can disagree near a tie.
+
+### Was the original improvement entirely a change in preference?
+
+**No. The constant shift accounted for 25 of the 41 additional pairs on the earlier first-token test. The full edit added 16 more without losing a pair the constant solved.** We [replayed the original lookup scores](ACTIVATIONS.md#how-much-more-than-a-constant-did-the-lookup-gain-require), using separate mean changes for YES and NO from the 96 fitting histories. Other vocabulary scores stayed fixed in the constant approximation. A second check subtracted those two constants from the edited model's scores.
+
+| File | Unchanged | Constant only | Full edit | Full edit with the two means removed |
+|---|---:|---:|---:|---:|
+| Center | 2 | 26 | 25 | 2 |
+| Self | 2 | 27 | 42 | 0 |
+| Transfer | 2 | 27 | 43 | 8 |
+
+Each entry counts complete opposite pairs out of 48 for the first token, before generating citations. For Transfer, the means predicted 40 of 45 changed decisions and incorrectly predicted 11 additional changes. The two effects interact. Removing the constant leaves eight complete pairs, so the additional sixteen cannot be treated as a separate set of decisions that the variable component could solve alone. This helps explain how an edit can help one panel and damage another.
+
 ### Can the smaller model use a comparison it already makes?
 
 **The 2.98B student chose YES on 94 of 96 earlier questions even though its scores varied systematically with the evidence.** Each name had four questions. We reversed the comparison and exchanged the high and low readings. That let us separate a constant preference for YES, a response to each input in isolation and the part that depends on both together.
@@ -1861,6 +1946,8 @@ Balance and logic are subsets of unaided reasoning. The change to the final adap
 The narrower file also gained one reading and lost one. The wider file retained the same readings. Named tool buffers fell from 3,370.88 to 3,370.35 MiB and from 3,249.03 to 3,248.51 MiB. Tool time went from 22.20 to 22.05 seconds and from 19.51 to 19.59 seconds respectively. These small differences in a single run leave the speed effect uncertain.
 
 Reloading the original files reproduced all 240 recorded tool trajectories at each width. The new rank and scale change the operations used to evaluate the adapter. Agreement in exact arithmetic did not guarantee the same generated decisions. Differences this small in other edits merit a control that also changes the stored representation while preserving the mathematical transformation.
+
+On the 3.25B model the smaller adapter retained 44 of 79 teacher pairs in unaided reasoning compared with 42 before removing the padding. Five pairs were gained and three lost. On games, six gains and two losses moved the count from twelve to sixteen of 24. On supplied evidence it retained 14 of 16 compared with twelve, with three gains and one loss. Both request orders agreed within the compact file. Compared with the padded file, 106 question records and nine game records changed in each order. These results show why a change in storage alone needs a behavioral control.
 
 ### How quickly does a small change spread?
 

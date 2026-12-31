@@ -763,6 +763,17 @@ def sequence_jobs():
                             import dense_survivor_capture
                             import dense_survivor_fit
                             import dense_survivor_trial
+                            import dense_switch
+                            import dense_switch_drift
+                            import dense_switch_exchange
+                            import dense_switch_fit
+                            import dense_switch_pair
+                            import dense_switch_pair_trial
+                            import dense_switch_product
+                            import dense_switch_replay
+                            import dense_switch_teacher
+                            import dense_switch_trace
+                            import dense_switch_trial
                             import dense_system
                             import dense_system_check
                             import dense_system_probe
@@ -1589,8 +1600,25 @@ def sequence_jobs():
                                     yield from bridges[11:13]
                                     compare_cuts = tuple(dense_compare_cuts.jobs())
                                     yield from compare_cuts[:19]
-                                    yield from compact[5:]
+                                    yield from compact[5:6]
+                                    yield dense_switch.job()
+                                    yield from dense_switch_trial.jobs(dense_switch_trial.SHORT)
+                                    yield dense_switch_pair.job()
+                                    yield from dense_switch_pair_trial.jobs(dense_switch_trial.SHORT)
+                                    yield from dense_switch_trace.jobs()
+                                    yield dense_switch_drift.job()
+                                    yield dense_switch_teacher.job()
+                                    yield dense_switch_fit.job()
+                                    yield dense_switch_product.job()
+                                    yield from dense_switch_replay.jobs(dense_switch_replay.SHORT)
+                                    yield from dense_switch_pair_trial.jobs(dense_switch_replay.TOOLS)
+                                    yield from dense_switch_replay.jobs(dense_switch_replay.TOOLS)
+                                    yield from dense_switch_exchange.jobs()
+                                    yield from compact[6:]
                                     yield from dense_compare_lead.jobs()
+                                    yield from dense_switch_trial.jobs(dense_switch_trial.LONG)
+                                    yield from dense_switch_replay.jobs(dense_switch_replay.LONG)
+                                    yield from dense_switch_pair_trial.jobs(dense_switch_replay.LONG)
                                     yield from compare_cuts[19:]
                                     yield from dense_compare_reason.jobs()
                                     yield from physical[8:]

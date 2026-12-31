@@ -86,6 +86,12 @@ import dense_stream_table as final_table
 import dense_stream_transfer as frozen_transfer
 import dense_stream_trial as stream_trial
 import dense_sufficiency_fit as sufficiency
+import dense_switch_drift as form_changes
+import dense_switch_exchange_report as premise_exchange
+import dense_switch_origin as original_change
+import dense_switch_pair_report as pair_deployment
+import dense_switch_product_report as product_reader
+import dense_switch_report as answer_forms
 import dense_value_binding as value_binding
 import dense_value_draw_report as value_draw
 import dense_value_lesson as value_lesson
@@ -332,4 +338,10 @@ def report():
         *comparison_lead.failures(),
         *other_comparisons.report(),
         *comparison_lead.report(),
+        *answer_forms.report(),
+        *form_changes.report(),
+        *original_change.report(),
+        *product_reader.report(),
+        *pair_deployment.report(),
+        *premise_exchange.report(),
     ]

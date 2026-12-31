@@ -147,6 +147,20 @@ elif [[ "${1:-}" == "--count-cross" ]]; then
 elif [[ "${1:-}" == "--count-rows" ]]; then
     script=dense_count_rows.py
     shift
+elif [[ "${1:-}" == "--forms-pair" ]]; then
+    script=dense_switch_pair.py
+    ram=5g
+    shift
+elif [[ "${1:-}" == "--forms-product" ]]; then
+    script=dense_switch_product.py
+    shift
+elif [[ "${1:-}" == "--forms-shift" ]]; then
+    script=dense_switch_drift.py
+    shift
+elif [[ "${1:-}" == "--forms-fit" ]]; then
+    script=dense_switch_fit.py
+    ram=5g
+    shift
 elif [[ "${1:-}" == "--compare-lead" ]]; then
     script=dense_compare_lead.py
     shift
