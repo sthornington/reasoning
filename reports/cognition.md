@@ -58531,6 +58531,30 @@ Follow-up after observing uneven dispatch counts. We disabled CUDA graphs for te
 | drift | 121 | 121 | 121 | yes | 0 | 7.67 |
 | parent | 121 | 121 | 121 | yes | 0 | 8.77 |
 
+**Does changing the calculation help complete searches?** [Protocol](ACTIVATIONS.md#does-the-six-layer-calculation-help-autonomous-search). The default server reproduced all 240 trajectories per file on rollback. These are previously used questions. Before and After count correct outcomes, including teacher misses. The last six columns count only cases solved by the teacher.
+
+| Width | File | Skill | Teacher | Before | After | Kept before | Kept after | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| drift | joint | search | 188 | 93 | 92 | 91 | 90 | 89 | 1 | 2 | 96 |
+| drift | joint | reading | 48 | 41 | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
+| drift | eight | search | 188 | 90 | 92 | 88 | 90 | 86 | 4 | 2 | 96 |
+| drift | eight | reading | 48 | 41 | 41 | 41 | 41 | 40 | 1 | 1 | 6 |
+
+MiB sums reported server buffers. Seconds sum recorded batch times. Min and max count logged private dispatches per matrix. Changed compares all trajectories to the same file under default computation.
+
+| Width | File | Calculation | Parameters | Bytes | MiB | Seconds | Min | Max | Changed |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| drift | joint | default | 2975602432 | 1397871872 | 3249.03 | 19.51 | 0 | 0 | 0 |
+| drift | joint | selected | 2975602432 | 1397871872 | 3249.03 | 41.20 | 667 | 947 | 12 |
+| drift | eight | default | 2975332096 | 1397331200 | 3248.51 | 19.59 | 0 | 0 | 0 |
+| drift | eight | selected | 2975332096 | 1397331200 | 3248.51 | 40.13 | 661 | 922 | 15 |
+
+Number of trajectories differing between Joint and Eight out of 240 under each calculation.
+
+| Width | Default | Selected |
+|---|---:|---:|
+| drift | 18 | 11 |
+
 **Does protecting the residual stream help at the same file budget?** [Design](ACTIVATIONS.md#can-we-spare-more-by-protecting-the-residual-stream). Parent and Drift use Joint. The other files keep the residual width and the entire final block. Local error measures paired activation changes under a different adapter on the same base. It did not select the layouts.
 
 | Layout | Parameters | Bytes | Local error |
@@ -58540,6 +58564,198 @@ Follow-up after observing uneven dispatch counts. We disabled CUDA graphs for te
 | even | 2951052288 | 1397218688 | 0.091970 |
 | guided | 2951052288 | 1397218688 | 0.095917 |
 | reverse | 2951052288 | 1397218688 | 0.091671 |
+
+Only layouts with an exact tool reload are included. Solved covers all cases. The last six columns count teacher successes comparing a reference with the named layout. Reasoning requires success under both request orders.
+
+| Layout | Reference | Skill | Teacher | Solved | Before | After | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| even | parent | search | 188 | 76 | 125 | 75 | 66 | 9 | 59 | 54 |
+| even | parent | reading | 48 | 31 | 41 | 31 | 29 | 2 | 12 | 5 |
+| even | drift | search | 188 | 76 | 91 | 75 | 49 | 26 | 42 | 71 |
+| even | drift | reading | 48 | 31 | 41 | 31 | 30 | 1 | 11 | 6 |
+| guided | parent | search | 188 | 39 | 125 | 37 | 33 | 4 | 92 | 59 |
+| guided | parent | reading | 48 | 32 | 41 | 32 | 31 | 1 | 10 | 6 |
+| guided | drift | search | 188 | 39 | 91 | 37 | 28 | 9 | 63 | 88 |
+| guided | drift | reading | 48 | 32 | 41 | 32 | 31 | 1 | 10 | 6 |
+| guided | even | search | 188 | 39 | 75 | 37 | 18 | 19 | 57 | 94 |
+| guided | even | reading | 48 | 32 | 31 | 32 | 30 | 2 | 1 | 15 |
+| guided | reverse | search | 188 | 39 | 41 | 37 | 8 | 29 | 33 | 118 |
+| guided | reverse | reading | 48 | 32 | 33 | 32 | 23 | 9 | 10 | 6 |
+| reverse | parent | search | 188 | 42 | 125 | 41 | 30 | 11 | 95 | 52 |
+| reverse | parent | reading | 48 | 33 | 41 | 33 | 32 | 1 | 9 | 6 |
+| reverse | drift | search | 188 | 42 | 91 | 41 | 24 | 17 | 67 | 80 |
+| reverse | drift | reading | 48 | 33 | 41 | 33 | 31 | 2 | 10 | 5 |
+
+MiB counts logged buffers. Seconds sum timed calls. Repeat checks reloaded tool trajectories or agreement across reasoning orders.
+
+| Layout | Run | MiB | Seconds | Tokens | Repeat |
+|---|---|---:|---:|---:|---:|
+| parent | tools | 3370.88 | 22.20 | — | reference |
+| parent | first | 3,585.99 | 261.71 | 186934 | yes |
+| parent | mixed | 3,585.99 | 269.54 | 186934 | yes |
+| drift | tools | 3249.03 | 19.51 | — | reference |
+| drift | first | 3,464.65 | 251.02 | 173106 | yes |
+| drift | mixed | 3,464.65 | 260.57 | 173106 | yes |
+| even | tools | 3244.85 | 18.45 | — | yes |
+| guided | tools | 3247.88 | 19.50 | — | yes |
+| reverse | tools | 3247.88 | 15.64 | — | yes |
+
+**Does the student need to repeat the card lookup?** [Protocol](ACTIVATIONS.md#is-a-redundant-lookup-doing-useful-work). The 120B teacher made the right web request immediately in all 24 cases. Joint at both widths first repeated an available fact and scored zero under the minimal rule. Reached counts original two-call histories with both correct requests. Changed counts replies differing from the original on those histories. Cited counts correct original decisions allowing the redundant request. Each new two-call control reproduced every reply on repeat. Time and buffer totals include all diagnostic conditions.
+
+| Width | Reached | Changed | Cited | MiB | Seconds |
+|---|---:|---:|---:|---:|---:|
+| parent | 24 | 1 | 23 | 3370.88 | 4.36 |
+| drift | 19 | 1 | 13 | 3249.03 | 4.28 |
+
+All supplied histories end with the right web observation. Extra counts an additional lookup. Answers counts valid final replies. Citations requires both correct citations. Verdict measures the yes or no decision alone. Correct requires both. Pairs requires both comparisons for a name. Gains and losses compare with the original cited decisions. Supplied replies do not earn autonomous credit.
+
+| Width | Condition | Duplicate | Left | Extra | Answers | Citations | Verdict | Correct | Pairs | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | both | yes | 0 | 0 | 24 | 24 | 22 | 22 | 10 | 0 | 1 |
+| parent | web | no | 1 | 0 | 24 | 24 | 22 | 22 | 10 | 0 | 1 |
+| parent | zero | no | 0 | 0 | 24 | 24 | 20 | 20 | 8 | 0 | 3 |
+| parent | one | yes | 1 | 0 | 24 | 24 | 22 | 22 | 10 | 0 | 1 |
+| drift | both | yes | 0 | 0 | 24 | 24 | 18 | 18 | 7 | 5 | 0 |
+| drift | web | no | 1 | 0 | 24 | 24 | 12 | 12 | 0 | 4 | 5 |
+| drift | zero | no | 0 | 0 | 24 | 24 | 14 | 14 | 2 | 4 | 3 |
+| drift | one | yes | 1 | 0 | 24 | 24 | 16 | 16 | 5 | 5 | 2 |
+
+Each change compares fully correct replies on the same questions. The two natural histories are Both and Web. Zero and One change only the visible counter from Web and Both respectively.
+
+| Width | From | To | Both correct | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|
+| parent | both | web | 21 | 1 | 1 | 1 |
+| parent | both | zero | 19 | 1 | 3 | 1 |
+| parent | one | web | 22 | 0 | 0 | 2 |
+| parent | web | zero | 20 | 0 | 2 | 2 |
+| parent | one | both | 21 | 1 | 1 | 1 |
+| drift | both | web | 11 | 1 | 7 | 5 |
+| drift | both | zero | 13 | 1 | 5 | 5 |
+| drift | one | web | 11 | 1 | 5 | 7 |
+| drift | web | zero | 12 | 2 | 0 | 10 |
+| drift | one | both | 16 | 2 | 0 | 6 |
+
+**Which repeated lookup affects the final decision?** [Design](ACTIVATIONS.md#does-the-identity-of-the-repeated-card-matter). The 48 synthetic questions use 12 new names, two measurement assignments and two opposite comparisons. Every history ends with the right web record. Target repeats the relevant card, Other repeats an irrelevant one at equal token length, and Short omits that call. Left gives the displayed budget. Extra counts further requests. Answers counts valid replies. Citations requires both the identifier and measurement. Correct requires citations and verdict. Comparisons and Assignments count both answers right within each pair out of 24. Complete requires all four per name out of 12.
+
+| File | Repeat | Left | Extra | Answers | Citations | Verdict | Correct | Comparisons | Assignments | Complete |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | target | 0 | 0 | 48 | 48 | 42 | 42 | 18 | 18 | 6 |
+| parent | other | 0 | 0 | 48 | 40 | 44 | 38 | 16 | 16 | 7 |
+| parent | short | 0 | 0 | 48 | 48 | 38 | 38 | 14 | 14 | 4 |
+| parent | target | 1 | 0 | 48 | 48 | 41 | 41 | 17 | 17 | 6 |
+| parent | other | 1 | 0 | 48 | 38 | 39 | 34 | 14 | 14 | 6 |
+| parent | short | 1 | 0 | 48 | 48 | 36 | 36 | 12 | 12 | 3 |
+| drift | target | 0 | 0 | 48 | 48 | 34 | 34 | 10 | 10 | 4 |
+| drift | other | 0 | 0 | 48 | 45 | 26 | 24 | 1 | 1 | 0 |
+| drift | short | 0 | 0 | 48 | 48 | 25 | 25 | 1 | 1 | 0 |
+| drift | target | 1 | 0 | 48 | 48 | 31 | 31 | 7 | 7 | 2 |
+| drift | other | 1 | 0 | 48 | 45 | 25 | 23 | 0 | 0 | 0 |
+| drift | short | 1 | 0 | 48 | 48 | 24 | 24 | 0 | 0 | 0 |
+| even | target | 0 | 0 | 48 | 48 | 33 | 33 | 9 | 12 | 0 |
+| even | other | 0 | 0 | 48 | 35 | 39 | 28 | 8 | 8 | 2 |
+| even | short | 0 | 0 | 48 | 48 | 32 | 32 | 8 | 12 | 1 |
+| even | target | 1 | 0 | 48 | 48 | 35 | 35 | 11 | 12 | 0 |
+| even | other | 1 | 0 | 48 | 34 | 37 | 27 | 7 | 8 | 1 |
+| even | short | 1 | 0 | 48 | 48 | 30 | 30 | 7 | 7 | 1 |
+| guided | target | 0 | 0 | 48 | 48 | 34 | 34 | 10 | 12 | 1 |
+| guided | other | 0 | 0 | 48 | 17 | 33 | 13 | 2 | 4 | 0 |
+| guided | short | 0 | 0 | 48 | 41 | 29 | 26 | 5 | 5 | 0 |
+| guided | target | 1 | 0 | 48 | 48 | 34 | 34 | 10 | 12 | 1 |
+| guided | other | 1 | 0 | 48 | 14 | 34 | 10 | 1 | 4 | 0 |
+| guided | short | 1 | 2 | 46 | 39 | 28 | 24 | 4 | 4 | 0 |
+
+Exploratory separation of opposite-question pairs. Verdict ignores citation accuracy. Citations ignores the verdict. Both requires the two together on both questions.
+
+| File | Repeat | Left | Verdict | Citations | Both |
+|---|---|---:|---:|---:|---:|
+| parent | target | 0 | 18 | 24 | 18 |
+| parent | other | 0 | 21 | 17 | 16 |
+| parent | short | 0 | 14 | 24 | 14 |
+| parent | target | 1 | 17 | 24 | 17 |
+| parent | other | 1 | 15 | 18 | 14 |
+| parent | short | 1 | 12 | 24 | 12 |
+| drift | target | 0 | 10 | 24 | 10 |
+| drift | other | 0 | 2 | 22 | 1 |
+| drift | short | 0 | 1 | 24 | 1 |
+| drift | target | 1 | 7 | 24 | 7 |
+| drift | other | 1 | 1 | 22 | 0 |
+| drift | short | 1 | 0 | 24 | 0 |
+| even | target | 0 | 9 | 24 | 9 |
+| even | other | 0 | 15 | 15 | 8 |
+| even | short | 0 | 8 | 24 | 8 |
+| even | target | 1 | 11 | 24 | 11 |
+| even | other | 1 | 14 | 13 | 7 |
+| even | short | 1 | 7 | 24 | 7 |
+| guided | target | 0 | 10 | 24 | 10 |
+| guided | other | 0 | 9 | 6 | 2 |
+| guided | short | 0 | 5 | 20 | 5 |
+| guided | target | 1 | 10 | 24 | 10 |
+| guided | other | 1 | 10 | 4 | 1 |
+| guided | short | 1 | 4 | 19 | 4 |
+
+Paired changes from the reference history to Target on complete individual answers. The repeated Target condition with zero remaining calls reproduced all 48 replies.
+
+| File | Left | Reference | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|
+| parent | 0 | other | 34 | 8 | 4 | 2 |
+| parent | 0 | short | 38 | 4 | 0 | 6 |
+| parent | 1 | other | 33 | 8 | 1 | 6 |
+| parent | 1 | short | 36 | 5 | 0 | 7 |
+| drift | 0 | other | 24 | 10 | 0 | 14 |
+| drift | 0 | short | 25 | 9 | 0 | 14 |
+| drift | 1 | other | 23 | 8 | 0 | 17 |
+| drift | 1 | short | 24 | 7 | 0 | 17 |
+| even | 0 | other | 24 | 9 | 4 | 11 |
+| even | 0 | short | 25 | 8 | 7 | 8 |
+| even | 1 | other | 26 | 9 | 1 | 12 |
+| even | 1 | short | 21 | 14 | 9 | 4 |
+| guided | 0 | other | 12 | 22 | 1 | 13 |
+| guided | 0 | short | 21 | 13 | 5 | 9 |
+| guided | 1 | other | 10 | 24 | 0 | 14 |
+| guided | 1 | short | 19 | 15 | 5 | 9 |
+
+Logged buffers and elapsed batch times across all seven passes. These supplied observations do not test autonomous retrieval.
+
+| File | MiB | Seconds |
+|---|---:|---:|
+| parent | 3370.88 | 12.62 |
+| drift | 3249.03 | 12.40 |
+| even | 3244.85 | 12.08 |
+| guided | 3247.88 | 12.30 |
+
+**Reverse failed the repeated lookup check.** [Audit](ACTIVATIONS.md#does-the-repeated-reply-depend-on-the-server-cache). We excluded it from the comparison. Each run compared the first and last batches of 48 identical prompts. Changed counts any differing parsed reply or length. First and Last count correct answers with both citations. Different counts differences from the original across all 336 actions. Fresh starts a new server with the original settings. Uncached starts another and disables prompt caching on each request.
+
+| Run | Changed | First | Last | Gained | Lost | Different | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| original | 1 | 35 | 34 | 0 | 1 | 0 | 12.18 |
+| fresh | 1 | 35 | 34 | 0 | 1 | 0 | 12.21 |
+| uncached | 2 | 34 | 34 | 1 | 1 | 13 | 19.89 |
+
+**At which layer does the repeated card affect the suffix?** [Procedure](ACTIVATIONS.md#where-does-the-repeated-card-enter-the-decision). Each full transfer reproduced the target's final normalized state and scores. Self exchange, rollback and repeated cases reproduced their controls. Agreement compares the leading native token with valid server answers. Seconds cover the entire exchange experiment per file.
+
+| Width | History | Agree | Disagree | No answer | Seconds |
+|---|---|---:|---:|---:|---:|
+| drift | target | 48 | 0 | 0 | 52.33 |
+| drift | other | 48 | 0 | 0 | 52.33 |
+
+Each row changes the recipient history with the irrelevant repeat. Prefix ends at the last differing token. Suffix covers all following positions. Error is squared error in the yes versus no margin relative to the unmodified difference. Changed counts all leading token differences from Other. Different counts differences from Target. Gained and Lost compare with Other. The last three columns count pairs or all four choices per name. These are immediate choices only.
+
+| Width | Intervention | Error | Changed | Different | Solved | Gained | Lost | Comparisons | Assignments | Complete |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| drift | other | 1 | 0 | 8 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | target | 0 | 8 | 0 | 34 | 8 | 0 | 10 | 10 | 4 |
+| drift | 0-prefix | 0.0124453 | 8 | 0 | 34 | 8 | 0 | 10 | 10 | 4 |
+| drift | 0-suffix | 1.04914 | 0 | 8 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | 2-prefix | 0.0252099 | 8 | 0 | 34 | 8 | 0 | 10 | 10 | 4 |
+| drift | 2-suffix | 1.02436 | 0 | 8 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | 8-prefix | 0.322944 | 8 | 0 | 34 | 8 | 0 | 10 | 10 | 4 |
+| drift | 8-suffix | 0.875684 | 1 | 9 | 25 | 0 | 1 | 1 | 1 | 0 |
+| drift | 14-prefix | 0.807344 | 1 | 7 | 27 | 1 | 0 | 3 | 3 | 0 |
+| drift | 14-suffix | 0.135827 | 7 | 1 | 33 | 7 | 0 | 9 | 9 | 4 |
+| drift | 20-prefix | 1.08333 | 1 | 9 | 25 | 0 | 1 | 1 | 1 | 0 |
+| drift | 20-suffix | 0.0116847 | 8 | 0 | 34 | 8 | 0 | 10 | 10 | 4 |
+| drift | 24-prefix | 1.01406 | 0 | 8 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | 24-suffix | 0.0012324 | 8 | 0 | 34 | 8 | 0 | 10 | 10 | 4 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

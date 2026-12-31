@@ -56,9 +56,13 @@ import dense_role_readout as role_readout
 import dense_rotation_report as rotation
 import dense_route_autonomy_report as route_autonomy
 import dense_route_boundary_report as route_boundary
+import dense_route_duplicate_report as route_duplicate
+import dense_route_exchange_report as route_exchange
 import dense_route_graph as route_graph
+import dense_route_identity_report as route_identity
 import dense_route_path_report as route_path
 import dense_route_precision_report as route_precision
+import dense_route_repeat_audit as repeat_audit
 import dense_route_runtime_report as route_runtime
 import dense_route_start_report as route_start
 import dense_search_check as policy_check
@@ -313,4 +317,8 @@ def report():
         *route_graph.report(),
         *route_autonomy.report(),
         *budget_results.report(),
+        *route_duplicate.report(),
+        *route_identity.report(),
+        *repeat_audit.report(),
+        *route_exchange.report(),
     ]

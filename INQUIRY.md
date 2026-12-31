@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[The 2.98B student used repeated evidence between layers 8 and 14](#where-does-the-repeated-information-move)** on the new synthetic panel. Exchanging earlier positions at layer 8 recovered eight correct verdicts. By layer 20 the same benefit came from exchanging only the later positions. The [matched card check](#does-repeating-the-relevant-card-help-the-verdict) separated decisions from citations.
+
+**[Keeping the full residual stream cost 16 net teacher search successes at matched bytes](#which-weights-should-go-at-the-same-file-size)** with uniform trimming. Allocating channels by a ranking from an earlier adapter did worse. [Changing precision](#does-the-precision-change-recover-teacher-searches) made the two 2.98B files agree more often without reliably improving accuracy.
+
 **[The fitted edit steered 140 of 144 evidence prompts more accurately than both controls at layer 14](#where-does-the-benefit-disappear)** along the intended direction. Only one kept that advantage at the output. No correct first-choice gain repeated across both widths and arithmetic settings.
 
 **[Three new 2.95B files](#which-weights-should-go-at-the-same-file-size) match the 2.98B file size within 0.05%.** They preserve the residual stream and final layer. A [separate CUDA test](#can-the-compressed-files-reproduce-the-expanded-calculation) matched every recorded measurement from the expanded files and took longer.
@@ -1574,13 +1578,80 @@ The 3.25B model already chose every token of the fixed opening independently on 
 
 The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 MiB of named buffers. Unmodified play took 97,943 tokens and 129.89 seconds of request time. The 2.98B deployment saved 126,220,288 bytes, about 8.3%, and 5.68 seconds on this run. All three players operated independently. This is one family of three-button games. [Full results](reports/cognition.md) include the reset checks.
 
+### Where does the repeated information move?
+
+**On Drift, the effect switched from the earlier positions to the later ones between layers 8 and 14.** The two prompts differed only in which visible card the model had been shown again. Both ended with the correct web observation and zero remaining calls. After each selected block we copied the hidden states from the relevant-card history into the other-card history at the positions through the last changed token, or at the unchanged positions after that token. The next layers ran normally.
+
+The two original histories led to 26 and 34 correct immediate verdicts out of 48. Eight decisions changed, all for the better. The native verdicts agreed with all 96 corresponding server verdicts. We did not generate citations during these exchanges.
+
+| After layer | Correct with earlier states copied | Correct with later states copied | Earlier error | Later error |
+|---|---:|---:|---:|---:|
+| 0 | 34 | 26 | 0.012 | 1.049 |
+| 2 | 34 | 26 | 0.025 | 1.024 |
+| 8 | 34 | 25 | 0.323 | 0.876 |
+| 14 | 27 | 33 | 0.807 | 0.136 |
+| 20 | 25 | 34 | 1.083 | 0.012 |
+| 24 | 26 | 34 | 1.014 | 0.001 |
+
+For each history we measured the difference between the yes and no scores. Error divides the sum of squared deviations from the relevant-card history by the corresponding sum for the other-card history. Copying the entire state reproduced that history exactly. Self exchange and rollback reproduced the recipient. The [experiment](ACTIVATIONS.md#where-does-the-repeated-card-enter-the-decision) narrows the search for a mechanism to six blocks. It has yet to identify a specific attention head, demonstrate a successful weight edit or reduce a deployment.
+
+### Does repeating the relevant card help the verdict?
+
+**On Drift, yes.** We gave each file 48 new synthetic questions about 12 names. Each name had two assignments of the measurements to dates and two opposite questions under each assignment. We supplied the correct web result after a misleading one. The [test](ACTIVATIONS.md#does-the-identity-of-the-repeated-card-matter) crossed three histories with two displayed lookup counts. The two repeated cards had matching token lengths.
+
+Each entry counts pairs out of 24 with both verdicts and citations correct. Each pair asks the opposite questions on one assignment. The two numbers give zero and one displayed lookups remaining, respectively.
+
+| File | Repeat target | Repeat other card | No repeat |
+|---|---:|---:|---:|
+| Parent 3.25B | 18 / 17 | 16 / 14 | 14 / 12 |
+| Drift 2.98B | 10 / 7 | 1 / 0 | 1 / 0 |
+| Even 2.95B | 9 / 11 | 8 / 7 | 8 / 7 |
+| Guided 2.95B | 10 / 10 | 2 / 1 | 5 / 4 |
+
+On Drift, target and no-repeat histories produced every citation correctly. Counting verdicts alone, the other card scored 2 and 1 pairs, still well below 10 and 7. The advantage over repeating the other card did not transfer reliably to the other files for **verdicts alone**. For example, on Even the irrelevant card scored 15 and 14 verdict pairs versus 9 and 11 for the target. The irrelevant card hurt citations. Even also solved zero of 12 names across all four questions after the relevant repeat. This distinction matters when deciding what to preserve.
+
+We excluded Reverse because it changed one verdict on an identical repeat. A fresh server reproduced all 336 recorded replies, including the same failure. [Disabling prompt caching](ACTIVATIONS.md#does-the-repeated-reply-depend-on-the-server-cache) changed 13 replies and left two inconsistencies within the repeat. These synthetic controls isolate a decision after evidence is supplied. They cannot establish that the student knows when to seek or repeat evidence on its own.
+
+### What did the redundant card lookup buy?
+
+On the 24 second-panel searches with a measurement for the wrong month, the 120B teacher requested the right web record immediately and solved all 24. Both Joint students first requested a card already visible in the prompt, failing the minimum-call rule every time. Allowing that extra call, the 3.25B student reached the right web record 24 times and finished 23 correctly. The 2.98B student reached it 19 times and finished 13 correctly.
+
+We supplied the correct web record and asked for the next action. We crossed whether a card lookup preceded it with how many lookups the prompt said were left. All four conditions produced the correct citations in all 24 cases at each width. Wrong decisions were verdict errors. Each pair asks opposite questions about the same evidence.
+
+| Repeated card | Calls displayed | 3.25B correct | 3.25B pairs | 2.98B correct | 2.98B pairs |
+|---|---:|---:|---:|---:|---:|
+| Yes | 0 | 22 | 10 | 18 | 7 |
+| No | 1 | 22 | 10 | 12 | 0 |
+| No | 0 | 20 | 8 | 14 | 2 |
+| Yes | 1 | 22 | 10 | 16 | 5 |
+
+**Simply taking the shorter route cost seven previously correct decisions at 2.98B and gained one** compared with the supplied two-call history. Even at the same displayed count the duplicate improved the total by four at either count. The two-call history reproduced itself exactly within the new run. Compared with the original independent batches, one reply changed among the 24 matching histories at 3.25B and one among 19 at 2.98B. The [supplied histories](ACTIVATIONS.md#is-a-redundant-lookup-doing-useful-work) earn no independent search credit.
+
+### Does the precision change recover teacher searches?
+
+**At 2.98B both files kept 90 of the 120B teacher's 188 search successes under the new calculation.** Joint had kept 91 and Eight had kept 88. Compared with each file's ordinary calculation, Joint gained one teacher success and lost two. Eight gained four and lost two. Each kept 41 of 48 readings, with one gain and one loss on Eight.
+
+The two files disagreed on 11 of 240 trajectories, down from 18. Joint took 41.20 seconds versus 19.51 seconds and Eight took 40.13 versus 19.59. Logged buffer totals stayed fixed. Restoring the ordinary library reproduced all 240 trajectories for each file. Higher agreement between files and a better local activation measurement both failed to predict reliable gains on these [complete tasks](ACTIVATIONS.md#does-the-six-layer-calculation-help-autonomous-search).
+
 ### Which weights should go at the same file size?
 
 We exported three students that keep the full 3,072-wide residual stream and the entire final block, including its rank-32 adapter. All three have **2,951,052,288 parameters and 1,397,218,688 bytes**. This is 653,184 bytes below the 2.98B residual cut, a difference of 0.047%. Reloading confirmed every retained quantized group and adapter factor.
 
 Each file drops 125 feed-forward groups of 256 channels. Even keeps 28 groups per layer before the final block. Guided gives three additional groups to layers where an earlier paired intervention predicted more benefit and takes three from lower-ranked layers. Reverse swaps those choices. The [design](ACTIVATIONS.md#can-we-spare-more-by-protecting-the-residual-stream) keeps adapter costs equal too.
 
-The earlier local activation estimates favor Reverse slightly over Even, with Guided last. The earlier whole-model prediction favors Guided. Both estimates came from a different adapter on the same base. The relevant test is which method preserves the 120B teacher's successful decisions after export.
+The earlier local activation estimates favor Reverse slightly over Even, with Guided last. The earlier whole-model prediction favors Guided. Both estimates came from a different adapter on the same base. We tested which files preserve the 120B teacher's successful decisions after export.
+
+**Protecting the full residual stream failed to protect search.** On the same 188 searches the 120B teacher solved, Even retained 75 versus 91 after narrowing the residual stream. It recovered 26 that Drift missed and lost 42 that Drift solved. The two nonuniform cuts performed substantially worse. Neither the earlier whole-model ranking nor the local paired errors selected the best search layout.
+
+| Joint deployment | Retained searches of 188 | Retained readings of 48 | Gained searches vs Drift | Lost searches vs Drift | Server MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Parent 3.25B | 125 | 41 | — | — | — | — |
+| Drift 2.98B | 91 | 41 | — | — | 3,249.03 | 19.51 |
+| Even 2.95B | 75 | 31 | 26 | 42 | 3,244.85 | 18.45 |
+| Guided 2.95B | 37 | 32 | 9 | 63 | 3,247.88 | 19.50 |
+| Reverse 2.95B | 41 | 33 | 17 | 67 | 3,247.88 | 15.64 |
+
+All three files reproduced all 240 search and reading trajectories after reload. The initial evaluation driver rejected reload as an unknown layout before starting those checks. We fixed the mapping, repeated all three original runs, compared them with the earlier records and then performed separate reloads. The timing measures action batches. Shorter failed searches can take less time. Server MiB sums logged buffers. Reasoning and games require separate evaluation.
 
 ### Where does the benefit disappear?
 

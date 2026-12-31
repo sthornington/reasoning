@@ -15,6 +15,8 @@ TOOLS, RELOAD = previous.TOOLS, previous.RELOAD
 
 
 def identities(w, m):
+    if m == RELOAD:
+        m = b.BASE
     b.key(w, m)
     return {
         **b.c.load(b.DONE, b.config())["files"][w],

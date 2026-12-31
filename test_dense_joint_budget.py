@@ -43,6 +43,22 @@ class Budget(unittest.TestCase):
         with self.assertRaises(ValueError):
             b.restrict(data, keep)
 
+    def test_reload_uses_the_same_artifact(self):
+        from unittest.mock import patch
+
+        t = study.stage()
+        fake = {"files": {b.EVEN: {"adapter": "dummy"}}}
+        with (
+            patch.object(b.c, "load", return_value=fake),
+            patch.object(b, "config", return_value={}),
+            patch.object(study, "read", return_value={"digest": "old"}),
+        ):
+            self.assertEqual(
+                t.identities(b.EVEN, study.RELOAD), t.identities(b.EVEN, b.BASE)
+            )
+            with self.assertRaises(ValueError):
+                t.identities(b.EVEN, "bad")
+
     def test_isolation(self):
         t = study.stage()
         self.assertIsNot(t, study.previous)

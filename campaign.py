@@ -688,11 +688,14 @@ def sequence_jobs():
                             import dense_rotation_trial
                             import dense_route_autonomy
                             import dense_route_boundary
+                            import dense_route_duplicate
+                            import dense_route_exchange
                             import dense_route_fit
                             import dense_route_graph
                             import dense_route_native
                             import dense_route_path
                             import dense_route_precision
+                            import dense_route_repeat_audit
                             import dense_route_runtime
                             import dense_route_start_probe
                             import dense_route_trial
@@ -1560,8 +1563,13 @@ def sequence_jobs():
                                     autonomous = tuple(dense_route_autonomy.jobs())
                                     physical = tuple(dense_joint_budget_trial.jobs())
                                     yield from autonomous[:4]
+                                    yield from dense_route_duplicate.jobs()
                                     yield from physical[:7]
+                                    yield from dense_route_repeat_audit.jobs()
+                                    exchanges = tuple(dense_route_exchange.jobs())
+                                    yield from exchanges[:3]
                                     yield from autonomous[4:]
+                                    yield from exchanges[3:]
                                     yield from physical[7:8]
                                     yield from bridges[11:13]
                                     yield from physical[8:]
