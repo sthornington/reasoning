@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[A gate edit suppressed the same two channels on all 384 reserved evidence histories at both sizes](#can-the-model-itself-tell-when-to-suppress-a-weight-edit).** The effect also weakened some comparison signals. Independent tool use is the next test.
+
 **[The 120B teacher solved 377 of 384 new questions](#how-much-of-the-teachers-reasoning-survived-on-the-new-questions).** The uncut student retained 249 successes. The strongest 2.28B file by individual score kept 197. All five compact versions missed the same 102 teacher answers. The teacher had a longer allowance.
 
 **[Two game wins survived both controls](#did-silencing-the-channels-explain-the-extra-wins)** at 2.98B, with two fewer unaided successes overall. At 2.28B the first failure is often much earlier. The [unchanged cut](#where-did-the-first-independent-lookup-fail) made no correct opening request on 188 teacher searches.
@@ -1776,6 +1778,27 @@ Both refits suppressed the change after an answer even though they trained on di
 | Alternative format | 0 | 0 | 188 | 0 | 0 | 0 | 0 |
 
 The last two files eliminated timeouts on comparisons but timed out on 29 and 28 supplied readings. Both the original cut and the later refits need attention. We are testing whether [suppressing the two gates on unrelated contexts](ACTIVATIONS.md#can-the-existing-silu-gates-suppress-an-edit-outside-a-decision) can protect existing actions. A [separate test of complete command prefixes](ACTIVATIONS.md#does-matching-a-whole-tool-command-change-the-first-action) targets what the original cut lost.
+
+### Can the model itself tell when to suppress a weight edit?
+
+**At both model sizes, the contribution of the two edited channels fell below one tenth of its typical training magnitude on all 384 reserved evidence histories.** We [modified two gate rows](ACTIVATIONS.md#can-the-existing-silu-gates-suppress-an-edit-outside-a-decision) to subtract the same learned score before the SiLU activation. A high enough score makes both channels quiet. No external decision about the type of prompt is needed at inference. The model file size stayed the same at each width.
+
+The fit kept the new direction perpendicular to all 288 training question endings. It suppressed the original edit after a reply, on 192 training evidence histories and on 384 partial prompts. Maximum change at the 288 protected openings after rounding was 0.61% of the typical training signal at 2.28B and 0.54% at 2.98B. A control suppressed only the positions after a reply. Another reversed the learned direction.
+
+| Original edit and gate treatment | Evidence below 0.1 out of 384 | First comparisons below 0.1 out of 384 | Repeat comparisons below 0.1 out of 384 |
+|---|---:|---:|---:|
+| 2.28B original | 123 | 18 | 29 |
+| After replies only | 191 | 18 | 29 |
+| Broader contexts | 384 | 61 | 32 |
+| Reversed direction | 63 | 16 | 33 |
+| 2.98B original | 118 | 25 | 15 |
+| After replies only | 108 | 30 | 17 |
+| Broader contexts | 384 | 84 | 20 |
+| Reversed direction | 73 | 20 | 15 |
+
+**The direction transfers as a recipe across widths.** We estimated it separately in each model. The 2.28B result used the unit edit and the 2.98B result used the protected quarter edit. All 384 evidence histories used reserved names. They come from the same synthetic task, so they do not establish generalization to other tools.
+
+There is collateral change on unseen comparisons. At 2.98B the number of weak responses on the first panel rose from 25 to 84. These [local measurements](ACTIVATIONS.md#will-the-gate-stay-quiet-on-new-evidence-states) use the stored weights and fixed inputs to the layer. They tell us where the signal is small. We still need independent generation to determine whether the models retain the right answers and tool calls.
 
 ### Could a perfect selector recover the teacher’s reasoning?
 

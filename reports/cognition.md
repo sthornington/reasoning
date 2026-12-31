@@ -63267,6 +63267,46 @@ Solved includes successes outside the teacher’s set. Shared, gained and lost r
 | finish | 0 | 0 | 0 | 188 | 0 | 0 | 19 | 29 | 0 | 0 | 0 |
 | other | 0 | 0 | 0 | 188 | 0 | 0 | 20 | 28 | 0 | 0 | 0 |
 
+**Can a common gate offset protect the original tool actions?** [Protocol](ACTIVATIONS.md#can-the-existing-silu-gates-suppress-an-edit-outside-a-decision). Small starts from Own at 2.28B. Wide starts from the protected quarter edit at 2.98B. Post suppresses the gates after legal replies. Context also suppresses them on tool histories and interior positions. Opposite reverses that offset. Norm measures the offset direction. Drift is the largest opening change relative to the median original signal. The final three columns give the fractions with both gate inputs below −11 after rounding.
+
+| File | Parameters | Bytes | Norm | Drift | After | History | Interior |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| small-post | 2278835968 | 1097882240 | 29.163619 | 0.001974 | 1.000000 | 0.000000 | 0.000000 |
+| small-context | 2278835968 | 1097882240 | 67.840826 | 0.006096 | 1.000000 | 1.000000 | 1.000000 |
+| small-opposite | 2278835968 | 1097882240 | 67.840826 | 0.003230 | 0.000000 | 0.000000 | 0.000000 |
+| wide-post | 2975422208 | 1397511680 | 21.101644 | 0.002007 | 1.000000 | 0.000000 | 0.000000 |
+| wide-context | 2975422208 | 1397511680 | 74.369324 | 0.005414 | 1.000000 | 1.000000 | 1.000000 |
+| wide-opposite | 2975422208 | 1397511680 | 74.369324 | 0.001517 | 0.000000 | 0.000000 | 0.000000 |
+
+**Does suppressing the gates transfer to new evidence histories?** [Held inputs](ACTIVATIONS.md#will-the-gate-stay-quiet-on-new-evidence-states). Each row uses 384 identical branch inputs. Median and P90 describe output magnitude relative to the original training median at that size. Change is the median norm of the difference from Origin in those units. Tiny counts magnitudes below 0.1. Off requires both gate inputs below −11. These are local estimates before propagation.
+
+| Width | Panel | Offset | Median | P90 | Change | Tiny | Off |
+|---|---|---|---:|---:|---:|---:|---:|
+| small | initial | origin | 0.94101 | 2.52636 | 0.00000 | 18 | 0 |
+| small | initial | post | 0.92055 | 2.43986 | 0.03651 | 18 | 0 |
+| small | initial | context | 0.54837 | 2.02740 | 0.12466 | 61 | 0 |
+| small | initial | opposite | 1.03051 | 3.56419 | 0.12451 | 16 | 0 |
+| small | repeat | origin | 0.99923 | 3.07523 | 0.00000 | 29 | 0 |
+| small | repeat | post | 1.00295 | 3.07472 | 0.05786 | 29 | 0 |
+| small | repeat | context | 0.93474 | 2.80708 | 0.09426 | 32 | 0 |
+| small | repeat | opposite | 0.93392 | 3.52851 | 0.09511 | 33 | 0 |
+| small | history | origin | 0.20744 | 1.91918 | 0.00000 | 123 | 0 |
+| small | history | post | 0.10372 | 1.18927 | 0.08464 | 191 | 0 |
+| small | history | context | 0.00002 | 0.00056 | 0.20747 | 384 | 285 |
+| small | history | opposite | 0.43040 | 3.87531 | 0.22759 | 63 | 0 |
+| wide | initial | origin | 0.82539 | 2.53261 | 0.00000 | 25 | 0 |
+| wide | initial | post | 0.80625 | 2.48268 | 0.02299 | 30 | 0 |
+| wide | initial | context | 0.56447 | 2.39375 | 0.07484 | 84 | 0 |
+| wide | initial | opposite | 0.98550 | 3.11360 | 0.07491 | 20 | 0 |
+| wide | repeat | origin | 1.70475 | 4.75613 | 0.00000 | 15 | 0 |
+| wide | repeat | post | 1.63442 | 4.42069 | 0.03505 | 17 | 0 |
+| wide | repeat | context | 1.37190 | 3.41405 | 0.17625 | 20 | 0 |
+| wide | repeat | opposite | 1.91795 | 5.70846 | 0.17701 | 15 | 0 |
+| wide | history | origin | 0.27539 | 0.81940 | 0.00000 | 118 | 0 |
+| wide | history | post | 0.33177 | 1.02690 | 0.04377 | 108 | 0 |
+| wide | history | context | 0.00001 | 0.00005 | 0.27539 | 384 | 377 |
+| wide | history | opposite | 0.56073 | 1.64543 | 0.28458 | 73 | 0 |
+
 **Which teacher decisions are still correct after each edit?** The 120B teacher could use 768 tokens. Students here had 24 tokens for a direct reply. This measures an operating gap under different allowances. Kept and Missed split the teacher’s correct answers. Extra counts correct answers the teacher missed. Gains and losses are relative to the indicated student on the same teacher successes. The final six columns pair the teacher's count with the number also solved by the student. A reversal requires both sides of a premise change. Both requires opposite instructions at a fixed code. Full requires all twelve answers. Variations of a problem are correlated.
 
 | Panel | Family | File | Reference | Teacher | Kept | Missed | Extra | Gained | Lost | Reversals | Kept | Both | Kept | Full | Kept |
