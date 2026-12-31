@@ -159,6 +159,10 @@ elif [[ "${1:-}" == "--entry-fit" ]]; then
     script=dense_scale_entry_fit.py
     ram=3g
     shift
+elif [[ "${1:-}" == "--path-balance" ]]; then
+    script=dense_scale_path_balance.py
+    ram=4g
+    shift
 elif [[ "${1:-}" == "--path-fit" ]]; then
     script=dense_scale_path_fit.py
     ram=4g

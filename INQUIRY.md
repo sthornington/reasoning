@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[The better internal signal did not yield better short answers](#did-a-better-reconstruction-help-independent-answers).** The new paired edit kept 191 of 377 teacher successes on the original transfer draw. The earlier fit kept 194. Reversing the new correction kept 192.
+
+**[A direct-answer edit retained 190 of 381 teacher successes on a fresh draw](#did-the-small-gain-survive-an-equal-budget-on-the-fresh-draw)** with the same 768-token allowance. Zero retained 189. The [new paired fit](#does-matching-internal-states-preserve-a-change-of-premise) recovered more of the signal that changes with a premise, with mixed results across problems.
+
 **[The compact gate gained 16 parcel answers and lost five across the other tasks](#did-the-parcel-gain-repeat-on-new-questions)** on a fresh 384 questions. [All three compact gate edits failed the first request](#did-the-gates-protect-real-searches) on every one of the 188 searches the teacher solved. The uncut student kept 88.
 
 **[The edited model started work on 64 new questions but diverged by the second token on every one](#how-soon-do-the-two-models-diverge-once-work-begins).** The uncut model’s preceding tokens let the unchanged compact file match 739 of 1,024 later choices. The work edit matched 728. The [new replication](#how-stable-were-the-small-gains) will test separate gains on final answers.
@@ -1902,6 +1906,70 @@ The compact context gate added 16 parcel answers. On the other three tasks it mo
 Compared with the unchanged model, the context gate gained 63 correct answers and lost 52. Parcels accounted for 22 gains and six losses. Across the other tasks, five of the 24 underlying problem groups improved, nine tied and ten declined. [Resampling whole groups](ACTIVATIONS.md#how-much-do-a-few-underlying-problems-affect-these-changes) gave a middle 95% range of +10 to +22 on parcels and −13 to +4 elsewhere. The latter range includes zero. This panel provides no clear evidence of improvement outside parcels.
 
 The [next experiment](ACTIVATIONS.md#can-the-compact-model-maintain-a-line-of-reasoning-after-it-starts) holds the work opening fixed and changes how the model represents the next few steps. It includes a control that trains on the opposite premise with the exact same preceding tokens.
+
+### Did the small gain survive an equal budget on the fresh draw?
+
+**The direct-answer shift passed the [predeclared check](ACTIVATIONS.md#do-the-modest-gains-repeat-on-a-second-set-of-384-questions) by one answer over the zero control.** The 120B teacher solved 381 of 384 questions, including 189 pairs with a changed premise. Each model had 768 tokens available per question. Kept counts answers that both models got right. Pairs requires both sides of a teacher reversal. Groups requires all twelve variations of the same problem to be correct for both models.
+
+| Model | Correct /384 | Kept /381 | Pairs /189 | Groups /29 | Valid /384 | Tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 381 | 381 | 189 | 29 | 384 | 46,676 |
+| 2.98B uncut | 290 | 287 | 104 | 9 | 384 | 29,828 |
+| 2.28B unchanged | 188 | 188 | 4 | 0 | 384 | 2,304 |
+| Zero | 189 | 189 | 5 | 0 | 384 | 2,304 |
+| Work opening | 174 | 174 | 8 | 0 | 350 | 10,120 |
+| Reverse | 189 | 189 | 4 | 0 | 384 | 2,304 |
+| Direct-answer shift | 190 | 190 | 6 | 0 | 384 | 2,304 |
+| Suppress after replies | 199 | 199 | 24 | 0 | 368 | 2,304 |
+| Context gate | 201 | 201 | 20 | 0 | 382 | 2,304 |
+
+The direct-answer shift recovered two route answers. It kept every teacher success of the unmodified compact file. The storage-matched zero update independently gained one inventory answer, which the shift missed. Against zero the shift improved two groups, tied 29 and declined on one. The middle 95% of net changes from resampling groups was −2 to +4. That leaves considerable uncertainty about whether the effect will hold. Reloading the unchanged file reproduced its answers.
+
+The opening correction repeated the damage to final decisions. It gained 42 teacher answers and lost 56. The uncut student used the extra allowance more successfully, keeping 287 teacher answers compared with 241 at 24 tokens. It also solved all three questions the teacher missed. All three were routes.
+
+At 24 tokens the context gate [failed its separate test](#did-the-parcel-gain-repeat-on-new-questions). Outside parcels the teacher solved both sides on 141 pairs. The context gate retained five, the post-answer gate eight and the original compact file six. The context gate lost three reversals the post-answer gate had kept and added none.
+
+### Does matching internal states preserve a change of premise?
+
+**A very close reconstruction of the whole activation can miss the particular difference that matters.** We ran the uncut and compact students on both sides of the same comparison with identical preceding work tokens. On 144 training questions, all compact opening inputs to the layer 22 down projection exactly matched an earlier capture. The summed layer outputs reproduced the earlier sums at both widths. A compact reload matched all 1,440 sampled positions.
+
+The [first fit](ACTIVATIONS.md#can-the-compact-model-maintain-a-line-of-reasoning-after-it-starts) used 27 directions after setting aside one to start work. In the [separate fit](ACTIVATIONS.md#can-separating-common-and-premise-dependent-changes-help-at-fixed-rank) we reserved eighteen for shared behavior and nine for changes of premise. Each file contains 2,279,051,008 parameters and occupies 1,098,312,320 bytes. No second model is needed to run the exported edits. Measuring the missing signal here uses the 2.98B student as a reference.
+
+The table covers twelve other groups with six pairs each. Error is squared error remaining relative to the unchanged cut. Whole compares all activations at the measured position. Difference measures the error in how the activation changes when just the premise changes. Below 100% means an improvement. Trimmed drops the two groups with the most original difference error. We designed the separate fit after seeing the first results on these groups, so this is an exploratory check.
+
+| Tokens supplied | Edit | Whole | Difference | Groups improved /12 | Median difference | Trimmed |
+|---|---|---:|---:|---:|---:|---:|
+| 1 | Original matched fit | 3.1% | 102.2% | 2 | 101.2% | 101.9% |
+| 1 | Shared term only | 3.6% | 101.6% | 2 | 100.8% | 101.5% |
+| 1 | Separate paired fit | 3.6% | 90.2% | 7 | 97.4% | 97.5% |
+| 1 | Negated difference | 3.9% | 152.6% | 0 | 118.2% | 133.2% |
+| 8 | Original matched fit | 23.2% | 67.8% | 5 | 100.6% | 102.9% |
+| 8 | Shared term only | 36.1% | 100.8% | 2 | 100.8% | 101.6% |
+| 8 | Separate paired fit | 33.2% | 68.6% | 7 | 99.7% | 102.1% |
+| 8 | Negated difference | 45.7% | 194.3% | 1 | 122.4% | 112.5% |
+
+At the second choice, separating the two signals helped even after excluding the two largest groups. At eight supplied tokens these two groups contributed 58.4% of the original error, and excluding them reversed the overall improvement. The result supports measuring the change caused by the premise separately from the whole activation. Independent decisions and searches are the next check on whether these signals are useful.
+
+### Did a better reconstruction help independent answers?
+
+**The earlier matched fit kept 194 teacher successes, versus 191 for the new paired fit and 192 when that new correction was reversed.** We used the original 384 transfer questions and a 24-token answer limit. All responses were valid. No model received a work prefix, activation donor or teacher answer. The 120B teacher had 768 tokens.
+
+| File | Correct /384 | Kept /377 | Pairs /185 |
+|---|---:|---:|---:|
+| Uncut 2.98B | 249 | 249 | 57 |
+| Unchanged 2.28B | 191 | 188 | 1 |
+| Zero at the expanded rank | 190 | 187 | 1 |
+| Opening only | 191 | 190 | 5 |
+| Common correction by position | 190 | 190 | 6 |
+| Matched correction | 194 | 194 | 8 |
+| Opposite premise | 193 | 193 | 7 |
+| Separate readers, shared term only | 190 | 190 | 4 |
+| Separate readers, both terms | 191 | 191 | 5 |
+| Separate readers, negated difference | 193 | 192 | 7 |
+
+Compared with the unchanged compact file, the matched edit gained 17 teacher successes and lost eleven. Compared with its opposite-premise control, it gained three and lost two. One teacher reversal solved by that control was lost. This falls short of the [criterion for premise-specific transfer](ACTIVATIONS.md#can-the-compact-model-maintain-a-line-of-reasoning-after-it-starts).
+
+Separating the two signals gained two teacher answers and lost five relative to the matched edit. It lost three teacher reversals and gained none. The [internal measurement](#does-matching-internal-states-preserve-a-change-of-premise) used work histories, while this test asks directly for the answer. The independent 768-token generation and search tasks check different behaviors.
 
 ### Was the route failure a wrong choice or a failure to stop?
 

@@ -81,6 +81,9 @@ import dense_scale_entry_report as entry_report
 import dense_scale_location_report as scale_position
 import dense_scale_offset_held as offset_held
 import dense_scale_offset_report as offset_report
+import dense_scale_path_balance_report as path_balance_report
+import dense_scale_path_boundary as path_boundary
+import dense_scale_path_controls as path_controls
 import dense_scale_path_report as path_report
 import dense_scale_reader as scale_reader
 import dense_scale_reader_sites as scale_reader_sites
@@ -395,5 +398,8 @@ def report():
         *work_start.report(),
         *entry_report.report(),
         *path_report.report(),
+        *path_balance_report.report(),
+        *path_boundary.report(),
+        *path_controls.report(),
         *premise_exchange.report(),
     ]

@@ -24,12 +24,18 @@ probe.d = d
 probe.ORDER = (probe.e.PARENT, probe.e.FIT, *d.ARMS)
 probe.TITLE = "**How far do the later-state edits follow the original work?**"
 original = probe.config
+_verify_choices = probe.checked
 
 
 def config():
     return {**original(), "check": checksum(n.SCRIPT), "trial": checksum(base.SCRIPT)}
 
 
+def verify_choices(file=None):
+    return _verify_choices(file or probe.READY)
+
+
+probe.checked = verify_choices
 probe.config = config
 
 

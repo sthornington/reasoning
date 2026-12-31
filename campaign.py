@@ -742,6 +742,9 @@ def sequence_jobs():
                             import dense_scale_offset_trace
                             import dense_scale_offset_trial
                             import dense_scale_pack
+                            import dense_scale_path_balance_trial as split_reader
+                            import dense_scale_path_boundary as path_boundary
+                            import dense_scale_path_controls as path_controls
                             import dense_scale_path_trial as path_trial
                             import dense_scale_reader
                             import dense_scale_reader_sites
@@ -1724,7 +1727,16 @@ def sequence_jobs():
                                             yield path_trial.d.tr.job()
                                             yield path_trial.d.job()
                                     yield from path_trial.jobs(path_trial.TAG)
+                                    yield split_reader.balance.job()
+                                    yield from split_reader.jobs(path_trial.TAG)
+                                    yield from path_controls.jobs("path")
+                                    yield from path_trial.jobs(path_trial.TOOLS)
+                                    yield from path_controls.jobs("split-reader")
+                                    yield from split_reader.jobs(path_trial.TOOLS)
                                     yield from path_trial.jobs(path_trial.CHECK)
+                                    yield from path_trial.jobs(dense_scale_transfer.LONG)
+                                    yield from split_reader.jobs(dense_scale_transfer.LONG)
+                                    yield from path_boundary.jobs()
                                     for suite in dense_scale_entry_trial.previous.MODES:
                                         yield from dense_scale_entry_trial.jobs(suite)
                                     yield from dense_scale_command_trace.jobs()
@@ -1732,8 +1744,6 @@ def sequence_jobs():
                                     for suite in dense_scale_command_trial.MODES:
                                         yield from dense_scale_command_trial.jobs(suite)
                                     yield from dense_scale_entry_broad.jobs()
-                                    yield from path_trial.jobs(path_trial.TOOLS)
-                                    yield from path_trial.jobs(dense_scale_transfer.LONG)
                                     yield from dense_switch_repeat.jobs(dense_switch_replay.LONG)
                                     yield from dense_compare_lead.jobs()
                                     yield from dense_switch_trial.jobs(dense_switch_trial.LONG)
