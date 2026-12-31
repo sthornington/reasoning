@@ -5,6 +5,7 @@ from statistics import fmean
 import dense_blend_draw_report as blend_draw
 import dense_blend_origin_report as origin
 import dense_branch_report as branch_parts
+import dense_channel_report as channels
 import dense_citation_capture as citation
 import dense_clutter_report as clutter
 import dense_common_gain_report as common_gain
@@ -285,4 +286,5 @@ def report():
         *count_selectivity.report(),
         *joint_bridge.report(),
         *joint_sorted.report(),
+        *channels.report(),
     ]

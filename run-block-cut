@@ -94,6 +94,9 @@ elif [[ "${1:-}" == "--month-effect" ]]; then
 elif [[ "${1:-}" == "--stream-table" ]]; then
     script=dense_stream_table.py
     shift
+elif [[ "${1:-}" == "--joint-channels" ]]; then
+    script=dense_joint_channels.py
+    shift
 elif [[ "${1:-}" == "--sort-early" ]]; then
     script=dense_joint_sort.py
     shift

@@ -56320,8 +56320,30 @@ Keep, Miss and Extra compare with the teacher. Original gains and losses use the
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | parent | original | search | 136 | 132 | 56 | 4 | 0 | 0 | 0 | 0 |
 | parent | original | reading | 41 | 41 | 7 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | balance | 0 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | order | 3 | 3 | 13 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | grid | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | evidence | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | logic | 2 | 2 | 14 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | riddle | 1 | 0 | 13 | 1 | 0 | 0 | 0 | 0 |
+| parent | original | rule | 4 | 2 | 1 | 2 | 0 | 0 | 0 | 0 |
+| parent | original | unaided | 10 | 7 | 72 | 3 | 0 | 0 | 0 | 0 |
+| parent | original | games | 2 | 2 | 22 | 0 | 0 | 0 | 0 | 0 |
+| parent | original | draw 1 | 7 | 5 | 34 | 2 | 0 | 0 | 0 | 0 |
+| parent | original | draw 2 | 3 | 2 | 38 | 1 | 0 | 0 | 0 | 0 |
 | parent | joint | search | 129 | 125 | 63 | 4 | 13 | 20 | 0 | 0 |
 | parent | joint | reading | 41 | 41 | 7 | 0 | 1 | 1 | 0 | 0 |
+| parent | joint | balance | 15 | 15 | 0 | 0 | 15 | 0 | 0 | 0 |
+| parent | joint | order | 10 | 10 | 6 | 0 | 8 | 1 | 0 | 0 |
+| parent | joint | grid | 14 | 14 | 2 | 0 | 14 | 0 | 0 | 0 |
+| parent | joint | evidence | 12 | 12 | 4 | 0 | 12 | 0 | 0 | 0 |
+| parent | joint | logic | 0 | 0 | 16 | 0 | 0 | 2 | 0 | 0 |
+| parent | joint | riddle | 2 | 2 | 11 | 0 | 2 | 1 | 0 | 0 |
+| parent | joint | rule | 3 | 1 | 2 | 2 | 0 | 1 | 0 | 0 |
+| parent | joint | unaided | 44 | 42 | 37 | 2 | 39 | 5 | 0 | 0 |
+| parent | joint | games | 12 | 12 | 12 | 0 | 11 | 1 | 0 | 0 |
+| parent | joint | draw 1 | 22 | 21 | 18 | 1 | 19 | 4 | 0 | 0 |
+| parent | joint | draw 2 | 22 | 21 | 19 | 1 | 20 | 1 | 0 | 0 |
 | parent | early | search | 124 | 120 | 68 | 4 | 7 | 19 | 0 | 0 |
 | parent | early | reading | 40 | 40 | 8 | 0 | 1 | 2 | 0 | 0 |
 | parent | last | search | 133 | 130 | 58 | 3 | 12 | 15 | 0 | 0 |
@@ -56330,6 +56352,17 @@ Keep, Miss and Extra compare with the teacher. Original gains and losses use the
 | parent | restore | reading | 41 | 41 | 7 | 0 | 0 | 0 | 0 | 0 |
 | drift | original | search | 106 | 104 | 84 | 2 | 0 | 0 | 14 | 44 |
 | drift | original | reading | 43 | 43 | 5 | 0 | 0 | 0 | 3 | 1 |
+| drift | original | balance | 0 | 0 | 15 | 0 | 0 | 0 | 0 | 0 |
+| drift | original | order | 2 | 2 | 14 | 0 | 0 | 0 | 0 | 1 |
+| drift | original | grid | 2 | 2 | 14 | 0 | 0 | 0 | 2 | 0 |
+| drift | original | evidence | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| drift | original | logic | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 2 |
+| drift | original | riddle | 1 | 0 | 13 | 1 | 0 | 0 | 0 | 0 |
+| drift | original | rule | 2 | 0 | 3 | 2 | 0 | 0 | 0 | 2 |
+| drift | original | unaided | 7 | 4 | 75 | 3 | 0 | 0 | 2 | 5 |
+| drift | original | games | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 2 |
+| drift | original | draw 1 | 5 | 3 | 36 | 2 | 0 | 0 | 1 | 3 |
+| drift | original | draw 2 | 2 | 1 | 39 | 1 | 0 | 0 | 1 | 2 |
 | drift | joint | search | 93 | 91 | 97 | 2 | 5 | 18 | 14 | 50 |
 | drift | joint | reading | 41 | 41 | 7 | 0 | 1 | 3 | 3 | 3 |
 | drift | early | search | 100 | 98 | 90 | 2 | 5 | 11 | 17 | 41 |
@@ -56351,8 +56384,14 @@ Tools records both catalogs. First and Mixed use the two orders of the 224 quest
 | drift | early | tools | 3248.43 | 19.79 | — | — |
 | drift | last | tools | 3249.03 | 17.51 | — | — |
 | drift | restore | tools | 3248.43 | 18.61 | — | — |
+| parent | original | first | 3,585.38 | 91.70 | 23950 | yes |
+| parent | original | mixed | 3,585.38 | 144.47 | 23950 | yes |
+| parent | joint | first | 3,585.99 | 261.71 | 186934 | yes |
+| parent | joint | mixed | 3,585.99 | 269.54 | 186934 | yes |
+| drift | original | first | 3,464.05 | 116.38 | 40296 | yes |
+| drift | original | mixed | 3,464.05 | 189.16 | 40296 | yes |
 
-The exploratory test requires gains in teacher successes on both unaided draws, no original loss in any skill, order stability and exact search replay. Pending reasoning and rollback checks.
+The exploratory test requires gains in teacher successes on both unaided draws, no original loss in any skill, order stability and exact search replay. parent joint failed.
 
 **Does sorting the shared directions separate reasoning from tool actions?** [Change the four input rows while preserving the output directions](ACTIVATIONS.md#can-we-sort-the-changes-within-the-same-four-directions). Every variant at a given width uses these same costs. The initial fifteen edits are learned at full width only. Drift receives byte-identical input rows.
 
@@ -56506,6 +56545,90 @@ Buffer sums and measured call times use the same conventions as the adapter tabl
 | drift | body | tools | 3248.43 | 19.65 | — | — |
 
 A pass requires extra teacher successes on each unaided draw, no original losses on any skill and exact rollback. Reasoning checks pending.
+
+**When do the adapter gains arrive?** This exploratory replay counts 96 unaided pairs. A student must finish both answers before the per-answer limit in both orders. The teacher ran once. Keep, D1 and D2 count overlap with the 120B teacher at its original full allowance throughout. Tokens are the sum across the 192 prompts, clipped at the limit and averaged over orders. Truncation earns no credit. This cannot predict how the model would answer if explicitly told to be brief. Token counts across tokenizers are descriptive.
+
+| Width | File | Limit | Finished | Solved | Keep | D1 | D2 | Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B | teacher | 64 | 0 | 0 | 0 | 0 | 0 | 12288 |
+| 120B | teacher | 128 | 5 | 5 | 5 | 2 | 3 | 24305 |
+| 120B | teacher | 256 | 35 | 33 | 33 | 18 | 15 | 42724 |
+| 120B | teacher | 384 | 52 | 50 | 50 | 24 | 26 | 54283 |
+| 120B | teacher | 512 | 61 | 59 | 59 | 30 | 29 | 63544 |
+| 120B | teacher | 640 | 69 | 67 | 67 | 34 | 33 | 70448 |
+| 120B | teacher | 768 | 81 | 79 | 79 | 39 | 40 | 74358 |
+| parent | original | 64 | 69 | 7 | 5 | 4 | 1 | 8053 |
+| parent | original | 128 | 86 | 10 | 7 | 5 | 2 | 10557 |
+| parent | original | 256 | 86 | 10 | 7 | 5 | 2 | 12605 |
+| parent | original | 384 | 86 | 10 | 7 | 5 | 2 | 14653 |
+| parent | original | 512 | 86 | 10 | 7 | 5 | 2 | 16701 |
+| parent | original | 640 | 86 | 10 | 7 | 5 | 2 | 18749 |
+| parent | original | 768 | 96 | 10 | 7 | 5 | 2 | 20493 |
+| parent | joint | 64 | 0 | 0 | 0 | 0 | 0 | 12288 |
+| parent | joint | 128 | 0 | 0 | 0 | 0 | 0 | 24576 |
+| parent | joint | 256 | 0 | 0 | 0 | 0 | 0 | 49054 |
+| parent | joint | 384 | 9 | 5 | 5 | 3 | 2 | 71290 |
+| parent | joint | 512 | 25 | 17 | 17 | 8 | 9 | 89383 |
+| parent | joint | 640 | 35 | 25 | 25 | 11 | 14 | 104218 |
+| parent | joint | 768 | 95 | 44 | 42 | 21 | 21 | 115475 |
+| drift | original | 64 | 57 | 5 | 2 | 2 | 0 | 8259 |
+| drift | original | 128 | 69 | 7 | 4 | 3 | 1 | 11875 |
+| drift | original | 256 | 70 | 7 | 4 | 3 | 1 | 17389 |
+| drift | original | 384 | 70 | 7 | 4 | 3 | 1 | 22765 |
+| drift | original | 512 | 70 | 7 | 4 | 3 | 1 | 28141 |
+| drift | original | 640 | 70 | 7 | 4 | 3 | 1 | 33517 |
+| drift | original | 768 | 93 | 7 | 4 | 3 | 1 | 38094 |
+
+**Can a first-token change transfer across removal of feed-forward channels?** [Exploratory transfer](ACTIVATIONS.md#does-the-first-token-edit-survive-removal-of-feed-forward-channels) keeps the output factors and the 3,072 residual channels. Each row describes a set of rank-four files with equal costs including the adapter. Width is the size inside the layer 2 feed-forward network.
+
+| Allocation | Width | Parameters | Bytes |
+|---|---:|---:|---:|
+| peak-16 | 3840 | 2202631168 | 1074808192 |
+| guided-16 | 5120 | 2202631168 | 1074808192 |
+| peak-23 | 5632 | 2632137728 | 1259541888 |
+| guided-23 | 4864 | 2632137728 | 1259541888 |
+
+First measure the adapter on the wider model's held-out inputs after masking deleted channels. Start slices the original direction. Plus supplies the missing mean response. Minus applies the reverse correction. The first two columns divide squared response and squared error by the wider first-token change. Spill compares the mean squared later response to that same reference and to the wider later change. Output factors are included.
+
+| Allocation | Edit | First | Error | Spill vs first | Spill vs later |
+|---|---|---:|---:|---:|---:|
+| peak-16 | start | 0.2498912 | 0.2501088 | 3.06699e-09 | 0.0004540181 |
+| peak-16 | plus | 1.000015 | 7.846585e-09 | 1.227364e-08 | 0.001816913 |
+| peak-16 | minus | 3.474294e-17 | 1 | 4.306211e-20 | 6.374646e-15 |
+| guided-16 | start | 0.2498913 | 0.2501087 | 3.067054e-09 | 0.0004540276 |
+| guided-16 | plus | 1.000015 | 7.849006e-09 | 1.227389e-08 | 0.001816951 |
+| guided-16 | minus | 3.474294e-17 | 1 | 4.306211e-20 | 6.374646e-15 |
+| peak-23 | start | 0.2498913 | 0.2501087 | 3.067056e-09 | 0.0004540279 |
+| peak-23 | plus | 1.000015 | 7.849012e-09 | 1.22739e-08 | 0.001816952 |
+| peak-23 | minus | 3.474294e-17 | 1 | 4.306211e-20 | 6.374646e-15 |
+| guided-23 | start | 0.2498913 | 0.2501087 | 3.067055e-09 | 0.0004540278 |
+| guided-23 | plus | 1.000015 | 7.849003e-09 | 1.22739e-08 | 0.001816952 |
+| guided-23 | minus | 3.474294e-17 | 1 | 4.306211e-20 | 6.374646e-15 |
+
+Next run each compact model on 256 diagnostic histories. Replace the layer 2 output in Hold with Early at either the first or all later positions. Compare the final normalized state of each weight edit with that transplant. Divide squared error by the transplant's squared movement. A smaller number is closer. Time covers the entire probe once per file including eight repeats.
+
+| Allocation | Transplant | Start | Body | Plus | Minus | Seconds |
+|---|---|---:|---:|---:|---:|---:|
+| peak-16 | first | 0.0327257 | 0.899856 | 0.883062 | 1.00023 | 96.43 |
+| peak-16 | later | 21.914 | 0.722404 | 79.518 | 0.998352 | 96.43 |
+
+Movement and flips use Hold as reference. The next four columns count changed next tokens against the sliced search adapter, labeled restore, in groups of 64 histories. Right, lost and gained refer to the first tool choice. These are single tokens without a complete search.
+
+| Allocation | Condition | Movement | Flips | Prompt | Partial | End | Tool | Right | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| peak-16 | early | 259859.1 | 47 | 56 | 12 | 14 | 12 | 0 | 0 | 0 |
+| peak-16 | hold | 0 | 0 | 55 | 10 | 10 | 9 | 0 | 0 | 0 |
+| peak-16 | first | 242195.4 | 42 | 56 | 12 | 10 | 13 | 0 | 0 | 0 |
+| peak-16 | later | 9711.401 | 7 | 58 | 11 | 11 | 9 | 0 | 0 | 0 |
+| peak-16 | all | 259859.1 | 47 | 56 | 12 | 14 | 12 | 0 | 0 | 0 |
+| peak-16 | self | 0 | 0 | 55 | 10 | 10 | 9 | 0 | 0 | 0 |
+| peak-16 | back | 0 | 0 | 55 | 10 | 10 | 9 | 0 | 0 | 0 |
+| peak-16 | start | 228008.9 | 38 | 55 | 12 | 10 | 13 | 0 | 0 | 0 |
+| peak-16 | body | 10620.4 | 11 | 59 | 11 | 11 | 12 | 0 | 0 | 0 |
+| peak-16 | plus | 799302.5 | 86 | 60 | 18 | 19 | 9 | 0 | 0 | 0 |
+| peak-16 | minus | 208.4406 | 0 | 55 | 10 | 10 | 9 | 0 | 0 | 0 |
+| peak-16 | half | 205723.3 | 60 | 32 | 8 | 6 | 10 | 0 | 0 | 0 |
+| peak-16 | restore | 699524.2 | 84 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

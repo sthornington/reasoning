@@ -482,6 +482,8 @@ def sequence_jobs():
                             import dense_card_numbers
                             import dense_card_panel
                             import dense_card_union
+                            import dense_channel_native
+                            import dense_channel_trial
                             import dense_citation_capture
                             import dense_clutter_capture
                             import dense_clutter_check
@@ -574,6 +576,7 @@ def sequence_jobs():
                             import dense_interior_fit
                             import dense_interior_tools
                             import dense_isolated_trial
+                            import dense_joint_deadline
                             import dense_joint_native
                             import dense_joint_sorted_trial
                             import dense_joint_trial
@@ -1492,17 +1495,32 @@ def sequence_jobs():
                                     yield from bridges[3:9]
                                     sorted_trials = tuple(dense_joint_sorted_trial.jobs())
                                     yield from sorted_trials[:6]
-                                    yield from bridges[9:11]
+                                    channel_probes = tuple(dense_channel_native.jobs())
+                                    yield from bridges[9:10]
+                                    yield from channel_probes[:2]
+                                    yield from bridges[10:11]
+                                    deadlines = tuple(dense_joint_deadline.jobs())
+                                    yield from deadlines[:3]
+                                    yield from channel_probes[2:]
+                                    channel_trials = tuple(dense_channel_trial.jobs())
+                                    yield from channel_trials[:4]
+                                    yield from deadlines[3:5]
                                     yield from sorted_trials[6:14]
                                     yield from bridges[11:13]
                                     yield from sorted_trials[14:16]
+                                    yield from channel_trials[4:12]
+                                    yield from deadlines[5:9]
                                     yield from new_comparison[7:]
                                     yield from structure_repair[3:]
                                     yield from structure_drift[2:]
                                     yield from bridges[13:]
                                     yield from sorted_trials[16:20]
+                                    yield from channel_trials[12:32]
+                                    yield from deadlines[9:13]
                                     yield from fresh_files[7:9]
                                     yield from sorted_trials[20:]
+                                    yield from channel_trials[32:]
+                                    yield from deadlines[13:]
                                     yield from fresh_files[9:]
                                     yield from dense_value_sites.jobs()
                                     yield from (v for v in stream if v.command[-1] == "reason")
