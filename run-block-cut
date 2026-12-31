@@ -147,6 +147,10 @@ elif [[ "${1:-}" == "--count-cross" ]]; then
 elif [[ "${1:-}" == "--count-rows" ]]; then
     script=dense_count_rows.py
     shift
+elif [[ "${1:-}" == "--scale-bridge" ]]; then
+    script=dense_scale_bridge.py
+    ram=5g
+    shift
 elif [[ "${1:-}" == "--scale-location-fit" ]]; then
     script=dense_scale_location_fit.py
     ram=7g

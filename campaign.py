@@ -714,6 +714,8 @@ def sequence_jobs():
                             import dense_rule_fork
                             import dense_rule_window
                             import dense_scalar
+                            import dense_scale_bridge_capture
+                            import dense_scale_bridge_trial
                             import dense_scale_cut_trace
                             import dense_scale_cut_trial
                             import dense_scale_export
@@ -1645,10 +1647,14 @@ def sequence_jobs():
                                         yield from dense_scale_cut_trial.jobs(suite)
                                     yield from dense_switch_reason.jobs()
                                     yield from dense_scale_tail.jobs()
+                                    yield from dense_scale_bridge_capture.jobs()
+                                    yield dense_scale_bridge_trial.job()
                                     yield from dense_scale_cut_trace.jobs()
                                     yield from dense_scale_location_trial.prepare()
                                     for suite in dense_scale_location_trial.MODES:
                                         yield from dense_scale_location_trial.jobs(suite)
+                                    for suite in dense_scale_bridge_trial.MODES:
+                                        yield from dense_scale_bridge_trial.jobs(suite)
                                     yield from dense_switch_repeat.jobs("teacher")
                                     yield from dense_switch_reason_controls.jobs()
                                     yield from dense_switch_repeat.jobs(dense_switch_replay.LONG)

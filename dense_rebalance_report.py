@@ -70,6 +70,7 @@ import dense_route_precision_report as route_precision
 import dense_route_repeat_audit as repeat_audit
 import dense_route_runtime_report as route_runtime
 import dense_route_start_report as route_start
+import dense_scale_bridge_report as scale_bridge
 import dense_scale_cut_report as scale_cut
 import dense_scale_location_report as scale_position
 import dense_search_check as policy_check
@@ -359,5 +360,6 @@ def report():
         *guarded_controls.report(),
         *scale_cut.report(),
         *scale_position.report(),
+        *scale_bridge.report(),
         *premise_exchange.report(),
     ]

@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[Restoring the final token recovered nine to eleven of twelve verdict pairs](#which-token-carries-the-recoverable-part-of-the-decision)** where five compact files each solved zero. This test requires an uncut donor at inference. We have exported four weight edits that run independently to test how much of the effect can be learned.
+
 **[The protected 2.98B edit gained three games and lost five unaided pairs](#does-the-comparison-edit-generalize-to-reasoning-and-games).** The [next four cuts](#do-the-weights-look-different-when-we-sample-earlier-tokens) test whether the information at the changed premise can guide compression. Each file has 2,278,835,968 parameters and costs 1,097,882,240 bytes with its adapter.
 
 **[The 2.28B model lost the ability to follow many changes of premise](#what-survived-the-cut-to-228b).** We cut file size by 21.4%. Fitting the scales of surviving weights roughly halved the average error inside individual layers. On the first panel it answered both sides of only eleven of 192 premise changes correctly, down from 42. It also lost all 88 teacher searches that the uncut control solved. The [broader uncut comparison](#does-removing-only-padding-preserve-behavior) also showed a large gap between the 2.98B and 3.25B students on games.
@@ -1621,6 +1623,43 @@ The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 M
 | Unprotected quarter | 31 | 6 / 4 | 10 | 4 / 2 | 2 | 1 / 1 |
 
 The prediction that protection would cost fewer unaided pairs failed. The unprotected quarter lost 4 of the original 29, compared with five for the protected quarter. Gains and losses compare each edit with the 2.98B reference on the same cases. These familiar panels cannot validate generalization to unseen tasks. The [matched controls](ACTIVATIONS.md#could-storage-or-silencing-alone-explain-the-game-gains) test how many gains came from changing the stored representation or silencing the old channels. We have already seen a change of adapter storage move the game score even when the update was mathematically equivalent.
+
+### Which token carries the recoverable part of the decision?
+
+**Across five different 2.28B files, restoring only the last prompt token after layer 22 recovered nine to eleven of twelve verdict pairs.** The smaller models solved none on their own. These are paired first-token checks on supplied evidence. They require the correct verdict twice as we reverse the instruction. They do not measure complete searches.
+
+We [replaced selected states](ACTIVATIONS.md#can-replacing-earlier-tokens-restore-the-decision-after-pruning) with states from the uncut 2.98B file just before the three untouched layers. The matched donor saw exactly the same prompt. The opposite donor saw a different name on the evidence card, changing the correct next action. All rows use the same twelve exhibits. The five files are related, so their results cannot be counted as independent replications.
+
+| File | Unassisted | Earlier tokens | Final token | Final token from opposite premise | All tokens |
+|---|---:|---:|---:|---:|---:|
+| Original fitted cut | 0 | 0 | 11 | 5 | 8 |
+| Final position fit on 48 pairs | 0 | 0 | 11 | 5 | 8 |
+| Six positions with matched changes | 0 | 0 | 10 | 4 | 8 |
+| Six positions with shuffled changes | 0 | 0 | 9 | 4 | 8 |
+| Six positions with groups selected again | 0 | 1 | 11 | 7 | 8 |
+
+The opposite donor itself recovered four to seven pairs. It preserved the wording of the instruction and the numerical observation. Using the correct donor kept every pair solved with the opposite donor and added four to six. Mixing the donor’s last token with the recipient’s earlier tokens kept all eight pairs solved by the uncut donor and added one to three. The mechanism remains uncertain.
+
+**This does not explain the failures on tools.** The uncut donor itself chose the database correctly under both instructions on just one of 24 synthetic cases and the web on zero of twelve. It cannot demonstrate recovery of those abilities here. The independent free search and reading controls are still essential. On separate short comparison questions, replacing only the final token reproduced 44 to 46 of the donor's 48 first tokens. The mixed state answered both sides of four to five of the 24 premise pairs correctly. The donor solved only five.
+
+**A failed replay isolated an effect of adapter storage.** The first uncut donor omitted inactive factors. Restoring all positions failed exact equality on every run, with two different first tokens among 156 runs including repeats. With the [same adapter capacity](ACTIVATIONS.md#match-the-representation-at-the-intervention-boundary), the donor activations at the boundary were byte-identical to those from the unpadded file. So was the entire compact replay for the original fitted cut. The difference came after the boundary. We discarded the first comparison. In the matched experiment, restoring all positions reproduced both donors' normalized vectors and scores exactly in all five files. Self-replacement and rollback reproduced the compact states.
+
+### Did fitting earlier tokens preserve information about a changed premise?
+
+We measured relative squared error of the branch output at the first changed token on 24 held pairs per task. Lower is better. Each branch receives the uncut model's input.
+
+| Calibration | Comparison response to premise | History response to changed name |
+|---|---:|---:|
+| Simple cut | 0.3121 | 0.3169 |
+| Earlier fit on final positions | 0.3774 | 0.3774 |
+| Final position on 48 pairs | 0.3865 | 0.3859 |
+| Six positions, matched | 0.3457 | 0.2928 |
+| Six positions, shuffled | 0.3641 | 0.3026 |
+| Six positions, selected again | 0.3234 | 0.2508 |
+
+Using the correct pairs beat using unrelated pairs on this measure. The simple cut still had the smallest comparison error. The matched fit hurt absolute reconstruction at the final prompt token, increasing error from 0.0604 to 0.0930 on questions and from 0.0441 to 0.0760 on histories relative to the 48-pair final-position fit. The [next weight edit](ACTIVATIONS.md#can-a-down-projection-write-the-missing-final-state) trains the small model to predict the missing final state without a donor at inference.
+
+The new adapter adds 215,040 parameters and 430,080 bytes. Each of its four versions totals 2,279,051,008 parameters and 1,098,312,320 bytes. On 480 fitting inputs the unrestricted update left 4.57% of the target residual energy unexplained. Penalizing the three earlier positions left 4.62%. At the penultimate token the energy added by the correction fell from 44.48% to 0.027% of the desired final change. The control trained with the opposite donor left only 9.85% unexplained. The ease of reconstructing the shared part of the signal makes the independent free answers essential.
 
 ### Do the weights look different when we sample earlier tokens?
 

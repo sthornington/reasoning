@@ -61058,6 +61058,23 @@ First failure on each of the 188 teacher searches. The first four columns cover 
 
 **Can earlier positions carry decisions at the same 2.28B budget?** [Protocol](ACTIVATIONS.md#can-a-fit-that-sees-the-premise-token-keep-a-decision-at-228b). All new fits use 24 comparison pairs and 24 evidence pairs. Last sees only the final position. Matched adds five earlier positions. Shuffled reassigns the second state in each contrast while retaining the same individual states. Reselect uses the matched objective to choose groups again.
 
+Relative squared errors averaged over 23 feed-forward layers on reserved CPU states. Six columns show individual positions. Four show the response to a premise change at positions where the inputs can differ. Cut and Fit reuse the previous selection without and with its original scale correction.
+
+| File | Task | First | Shared | Change | Later | Penultimate | Final | Diff change | Diff later | Diff penultimate | Diff final |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| cut | questions | 0.11305 | 0.26868 | 0.28394 | 0.28536 | 0.27110 | 0.22222 | 0.31206 | 0.32091 | 0.33212 | 0.31093 |
+| cut | evidence | 0.11305 | 0.29762 | 0.27885 | 0.24050 | 0.25494 | 0.21652 | 0.31687 | 0.30742 | 0.33352 | 0.30608 |
+| fit | questions | 0.14075 | 0.31699 | 0.33644 | 0.33523 | 0.26397 | 0.05383 | 0.37737 | 0.37391 | 0.37626 | 0.29885 |
+| fit | evidence | 0.14075 | 0.34684 | 0.33157 | 0.28384 | 0.22543 | 0.04242 | 0.37740 | 0.36092 | 0.36252 | 0.25369 |
+| last | questions | 0.14284 | 0.32304 | 0.34439 | 0.34202 | 0.27055 | 0.06035 | 0.38650 | 0.38090 | 0.38471 | 0.31182 |
+| last | evidence | 0.14284 | 0.35408 | 0.33911 | 0.28996 | 0.23280 | 0.04413 | 0.38590 | 0.36745 | 0.36947 | 0.24661 |
+| matched | questions | 0.04486 | 0.20639 | 0.27387 | 0.25742 | 0.10062 | 0.09302 | 0.34568 | 0.35739 | 0.35168 | 0.32786 |
+| matched | evidence | 0.04486 | 0.12286 | 0.24080 | 0.15081 | 0.08612 | 0.07597 | 0.29275 | 0.29039 | 0.31745 | 0.26930 |
+| shuffled | questions | 0.04810 | 0.21331 | 0.26787 | 0.23243 | 0.10664 | 0.09647 | 0.36413 | 0.37094 | 0.37333 | 0.35159 |
+| shuffled | evidence | 0.04810 | 0.13132 | 0.24848 | 0.15022 | 0.09496 | 0.08310 | 0.30264 | 0.32388 | 0.33716 | 0.29345 |
+| reselect | questions | 0.02748 | 0.18578 | 0.25392 | 0.23326 | 0.08751 | 0.10121 | 0.32335 | 0.34187 | 0.34129 | 0.34534 |
+| reselect | evidence | 0.02748 | 0.10559 | 0.20265 | 0.13077 | 0.07590 | 0.07926 | 0.25081 | 0.27054 | 0.31044 | 0.27832 |
+
 Replaced counts new surviving groups relative to the previous mask. Changed counts modified block scales. Limit counts fitted corrections reaching the bound. Padded and Pair below are the uncut controls. All four cuts use the padded adapter with the appropriate slice. Their gains and losses are measured against Padded.
 
 | File | Parameters | Bytes | Replaced | Changed | Limit |
@@ -61066,6 +61083,202 @@ Replaced counts new surviving groups relative to the previous mask. Changed coun
 | matched | 2278835968 | 1097882240 | 0 | 1229517 | 219432 |
 | shuffled | 2278835968 | 1097882240 | 0 | 1229724 | 309998 |
 | reselect | 2278835968 | 1097882240 | 93 | 1229490 | 188810 |
+
+[Causal replay](ACTIVATIONS.md#can-replacing-earlier-tokens-restore-the-decision-after-pruning) after layer 22. Early replaces all positions before the final prompt token. Last replaces that token alone. Full uses both. Other uses the opposite premise at the indicated positions. Opposite replaces both from the other premise. Every full replacement reproduced the donor's final vector and scores. Self replacement and rollback reproduced the recipient.
+
+Each task has 48 prompts. Same counts first tokens matching the uncut padded control. Right counts correct first tokens. Pairs counts both sides correct out of 24. Margin compares the requested token with its opposite. A correct opening here gives no credit for a complete search.
+
+| File | Task | Donor | Same | Right | Pairs | Margin |
+|---|---|---|---:|---:|---:|---:|
+| fit | questions | base | 25 | 24 | 0 | -0.0093 |
+| fit | questions | early | 30 | 27 | 4 | 0.0432 |
+| fit | questions | last | 45 | 26 | 5 | 0.0473 |
+| fit | questions | full | 48 | 25 | 5 | 0.0723 |
+| fit | questions | other-early | 29 | 26 | 4 | -0.0054 |
+| fit | questions | other-last | 31 | 22 | 3 | -0.0805 |
+| fit | questions | opposite | 30 | 23 | 4 | -0.0723 |
+| fit | evidence | base | 20 | 12 | 0 | -0.0276 |
+| fit | evidence | early | 20 | 12 | 0 | 0.1206 |
+| fit | evidence | last | 38 | 11 | 0 | 1.7102 |
+| fit | evidence | full | 48 | 9 | 0 | 0.8823 |
+| fit | evidence | other-early | 20 | 12 | 0 | -0.1728 |
+| fit | evidence | other-last | 31 | 5 | 0 | -1.6740 |
+| fit | evidence | opposite | 38 | 5 | 0 | -0.8823 |
+| fit | reverse | base | 15 | 0 | 0 | 0.0341 |
+| fit | reverse | early | 15 | 0 | 0 | 0.1412 |
+| fit | reverse | last | 39 | 13 | 0 | 1.3613 |
+| fit | reverse | full | 48 | 18 | 0 | 1.0692 |
+| fit | reverse | other-early | 15 | 0 | 0 | -0.0585 |
+| fit | reverse | other-last | 35 | 12 | 0 | -1.3662 |
+| fit | reverse | opposite | 36 | 12 | 0 | -1.0692 |
+| last | questions | base | 26 | 25 | 1 | -0.0642 |
+| last | questions | early | 31 | 24 | 2 | -0.0460 |
+| last | questions | last | 45 | 26 | 5 | 0.0627 |
+| last | questions | full | 48 | 25 | 5 | 0.0723 |
+| last | questions | other-early | 31 | 24 | 2 | -0.0901 |
+| last | questions | other-last | 31 | 22 | 3 | -0.0717 |
+| last | questions | opposite | 30 | 23 | 4 | -0.0723 |
+| last | evidence | base | 0 | 3 | 0 | 0.0782 |
+| last | evidence | early | 20 | 12 | 0 | 0.1157 |
+| last | evidence | last | 38 | 12 | 0 | 1.7152 |
+| last | evidence | full | 48 | 9 | 0 | 0.8823 |
+| last | evidence | other-early | 20 | 11 | 0 | -0.0119 |
+| last | evidence | other-last | 31 | 5 | 0 | -1.7573 |
+| last | evidence | opposite | 38 | 5 | 0 | -0.8823 |
+| last | reverse | base | 4 | 6 | 0 | 0.0479 |
+| last | reverse | early | 15 | 0 | 0 | 0.1079 |
+| last | reverse | last | 41 | 13 | 0 | 1.3914 |
+| last | reverse | full | 48 | 18 | 0 | 1.0692 |
+| last | reverse | other-early | 15 | 0 | 0 | 0.0990 |
+| last | reverse | other-last | 36 | 12 | 0 | -1.4274 |
+| last | reverse | opposite | 36 | 12 | 0 | -1.0692 |
+| matched | questions | base | 28 | 25 | 1 | -0.0034 |
+| matched | questions | early | 32 | 23 | 2 | -0.0012 |
+| matched | questions | last | 44 | 27 | 5 | 0.0545 |
+| matched | questions | full | 48 | 25 | 5 | 0.0723 |
+| matched | questions | other-early | 32 | 23 | 2 | -0.0349 |
+| matched | questions | other-last | 32 | 21 | 2 | -0.0640 |
+| matched | questions | opposite | 30 | 23 | 4 | -0.0723 |
+| matched | evidence | base | 16 | 14 | 1 | -0.2654 |
+| matched | evidence | early | 20 | 12 | 0 | -0.0539 |
+| matched | evidence | last | 38 | 11 | 0 | 1.4056 |
+| matched | evidence | full | 48 | 9 | 0 | 0.8823 |
+| matched | evidence | other-early | 20 | 11 | 0 | -0.1876 |
+| matched | evidence | other-last | 31 | 4 | 0 | -1.6083 |
+| matched | evidence | opposite | 38 | 5 | 0 | -0.8823 |
+| matched | reverse | base | 17 | 9 | 0 | -0.1889 |
+| matched | reverse | early | 15 | 0 | 0 | 0.0188 |
+| matched | reverse | last | 35 | 13 | 0 | 1.1688 |
+| matched | reverse | full | 48 | 18 | 0 | 1.0692 |
+| matched | reverse | other-early | 15 | 0 | 0 | -0.0408 |
+| matched | reverse | other-last | 33 | 12 | 0 | -1.3986 |
+| matched | reverse | opposite | 36 | 12 | 0 | -1.0692 |
+| shuffled | questions | base | 31 | 22 | 1 | -0.0276 |
+| shuffled | questions | early | 32 | 25 | 2 | -0.0139 |
+| shuffled | questions | last | 45 | 26 | 5 | 0.0689 |
+| shuffled | questions | full | 48 | 25 | 5 | 0.0723 |
+| shuffled | questions | other-early | 32 | 25 | 2 | -0.0524 |
+| shuffled | questions | other-last | 31 | 22 | 3 | -0.0650 |
+| shuffled | questions | opposite | 30 | 23 | 4 | -0.0723 |
+| shuffled | evidence | base | 18 | 13 | 1 | -0.0915 |
+| shuffled | evidence | early | 20 | 11 | 0 | 0.0209 |
+| shuffled | evidence | last | 37 | 9 | 0 | 1.6035 |
+| shuffled | evidence | full | 48 | 9 | 0 | 0.8823 |
+| shuffled | evidence | other-early | 20 | 11 | 0 | -0.1707 |
+| shuffled | evidence | other-last | 32 | 4 | 0 | -1.6173 |
+| shuffled | evidence | opposite | 38 | 5 | 0 | -0.8823 |
+| shuffled | reverse | base | 19 | 9 | 0 | -0.0423 |
+| shuffled | reverse | early | 15 | 0 | 0 | 0.0844 |
+| shuffled | reverse | last | 32 | 13 | 0 | 1.3278 |
+| shuffled | reverse | full | 48 | 18 | 0 | 1.0692 |
+| shuffled | reverse | other-early | 15 | 0 | 0 | 0.0040 |
+| shuffled | reverse | other-last | 30 | 12 | 0 | -1.3548 |
+| shuffled | reverse | opposite | 36 | 12 | 0 | -1.0692 |
+| reselect | questions | base | 30 | 23 | 4 | -0.0798 |
+| reselect | questions | early | 27 | 24 | 2 | -0.0422 |
+| reselect | questions | last | 46 | 25 | 4 | 0.0543 |
+| reselect | questions | full | 48 | 25 | 5 | 0.0723 |
+| reselect | questions | other-early | 26 | 25 | 3 | -0.0892 |
+| reselect | questions | other-last | 32 | 23 | 3 | -0.0770 |
+| reselect | questions | opposite | 30 | 23 | 4 | -0.0723 |
+| reselect | evidence | base | 18 | 11 | 0 | -0.1303 |
+| reselect | evidence | early | 20 | 12 | 0 | -0.0898 |
+| reselect | evidence | last | 39 | 12 | 0 | 1.2000 |
+| reselect | evidence | full | 48 | 9 | 0 | 0.8823 |
+| reselect | evidence | other-early | 20 | 12 | 0 | -0.2123 |
+| reselect | evidence | other-last | 32 | 8 | 0 | -1.1692 |
+| reselect | evidence | opposite | 38 | 5 | 0 | -0.8823 |
+| reselect | reverse | base | 16 | 1 | 0 | 0.0715 |
+| reselect | reverse | early | 16 | 1 | 0 | 0.1780 |
+| reselect | reverse | last | 44 | 17 | 1 | 1.0782 |
+| reselect | reverse | full | 48 | 18 | 0 | 1.0692 |
+| reselect | reverse | other-early | 15 | 0 | 0 | 0.0576 |
+| reselect | reverse | other-last | 36 | 11 | 0 | -1.0131 |
+| reselect | reverse | opposite | 36 | 12 | 0 | -1.0692 |
+
+Evidence uses the original held instructions. Reverse flips them on the same histories. All supplied examples in Evidence require NO, and those in Reverse require YES. The [paired check](ACTIVATIONS.md#balance-the-decision-after-supplying-the-missing-card) below requires both instructions correct on each of 24 database choices, twelve web choices and twelve opposite verdicts.
+
+| File | Donor | Database | Web | Verdict |
+|---|---|---:|---:|---:|
+| fit | base | 0 | 0 | 0 |
+| fit | early | 0 | 0 | 0 |
+| fit | last | 0 | 0 | 11 |
+| fit | full | 1 | 0 | 8 |
+| fit | other-early | 0 | 0 | 0 |
+| fit | other-last | 0 | 0 | 5 |
+| fit | opposite | 0 | 0 | 5 |
+| last | base | 3 | 0 | 0 |
+| last | early | 0 | 0 | 0 |
+| last | last | 1 | 0 | 11 |
+| last | full | 1 | 0 | 8 |
+| last | other-early | 0 | 0 | 0 |
+| last | other-last | 0 | 0 | 5 |
+| last | opposite | 0 | 0 | 5 |
+| matched | base | 7 | 0 | 0 |
+| matched | early | 0 | 0 | 0 |
+| matched | last | 1 | 0 | 10 |
+| matched | full | 1 | 0 | 8 |
+| matched | other-early | 0 | 0 | 0 |
+| matched | other-last | 0 | 0 | 4 |
+| matched | opposite | 0 | 0 | 5 |
+| shuffled | base | 7 | 0 | 0 |
+| shuffled | early | 0 | 0 | 0 |
+| shuffled | last | 0 | 0 | 9 |
+| shuffled | full | 1 | 0 | 8 |
+| shuffled | other-early | 0 | 0 | 0 |
+| shuffled | other-last | 0 | 0 | 4 |
+| shuffled | opposite | 0 | 0 | 5 |
+| reselect | base | 0 | 0 | 0 |
+| reselect | early | 0 | 0 | 1 |
+| reselect | last | 1 | 0 | 11 |
+| reselect | full | 1 | 0 | 8 |
+| reselect | other-early | 0 | 0 | 0 |
+| reselect | other-last | 0 | 0 | 7 |
+| reselect | opposite | 0 | 0 | 5 |
+
+On the twelve verdict pairs, compare matched final-token replacement against each reference on the exact same exhibits.
+
+| File | Reference | Before | Last | Both | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| fit | other-last | 5 | 11 | 5 | 6 | 0 |
+| fit | full | 8 | 11 | 8 | 3 | 0 |
+| last | other-last | 5 | 11 | 5 | 6 | 0 |
+| last | full | 8 | 11 | 8 | 3 | 0 |
+| matched | other-last | 4 | 10 | 4 | 6 | 0 |
+| matched | full | 8 | 10 | 8 | 2 | 0 |
+| shuffled | other-last | 4 | 9 | 4 | 5 | 0 |
+| shuffled | full | 8 | 9 | 8 | 1 | 0 |
+| reselect | other-last | 7 | 11 | 7 | 4 | 0 |
+| reselect | full | 8 | 11 | 8 | 3 | 0 |
+
+Early and Last show changes in correct first tokens relative to the recipient. Interaction is the full change minus both partial changes. The two Specific columns subtract the opposite donor from the matched donor. The last three columns repeat the donor contrasts and interaction for mean margins.
+
+| File | Task | Early | Last | Interaction | Specific early | Specific last | Early margin | Last margin | Interaction margin |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| fit | questions | 3 | 2 | -4 | 1 | 4 | 0.0485 | 0.1278 | -0.0274 |
+| fit | evidence | 0 | -1 | -2 | 0 | 6 | 0.2935 | 3.3842 | -0.9762 |
+| fit | reverse | 0 | 13 | 5 | 0 | 1 | 0.1997 | 2.7274 | -0.3991 |
+| last | questions | -1 | 1 | 0 | 0 | 4 | 0.0440 | 0.1344 | -0.0086 |
+| last | evidence | 9 | 9 | -12 | 1 | 7 | 0.1276 | 3.4726 | -0.8704 |
+| last | reverse | -6 | 7 | 11 | 0 | 1 | 0.0089 | 2.8188 | -0.3822 |
+| matched | questions | -2 | 2 | 0 | 0 | 6 | 0.0337 | 0.1185 | 0.0156 |
+| matched | evidence | -2 | -3 | 0 | 1 | 7 | 0.1337 | 3.0139 | -0.7348 |
+| matched | reverse | -9 | 4 | 14 | 0 | 1 | 0.0596 | 2.5673 | -0.3072 |
+| shuffled | questions | 3 | 4 | -4 | 0 | 4 | 0.0385 | 0.1339 | -0.0103 |
+| shuffled | evidence | -2 | -4 | 2 | 0 | 5 | 0.1916 | 3.2208 | -0.8336 |
+| shuffled | reverse | -9 | 4 | 14 | 0 | 1 | 0.0803 | 2.6826 | -0.3853 |
+| reselect | questions | 1 | 2 | -1 | -1 | 2 | 0.0470 | 0.1313 | -0.0196 |
+| reselect | evidence | 1 | 1 | -4 | 0 | 4 | 0.1225 | 2.3692 | -0.3582 |
+| reselect | reverse | 0 | 16 | 1 | 1 | 6 | 0.1204 | 2.0913 | -0.1154 |
+
+**Can the recipient write its own missing residual?** [Protocol](ACTIVATIONS.md#can-a-down-projection-write-the-missing-final-state). All four files add the same 28 directions at layer 22. Null adds zeros, Plain fits the final token, Protect also penalizes changes at three earlier tokens and Opposite substitutes the other donor in the pair. Fit error is the fraction of the target residual energy left unexplained on the 480 training inputs. Other columns measure the energy added at the indicated position divided by the energy of the desired final change. These are local predictions from the reloaded factors, without propagation.
+
+| File | Parameters | Bytes | Fit error | First | Middle | Penultimate | Final |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| null | 2279051008 | 1098312320 | 1.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 |
+| plain | 2279051008 | 1098312320 | 0.045690 | 0.484242 | 0.433422 | 0.444831 | 0.942268 |
+| protect | 2279051008 | 1098312320 | 0.046223 | 0.000000 | 0.000014 | 0.000273 | 0.940601 |
+| opposite | 2279051008 | 1098312320 | 0.098512 | 0.000000 | 0.000013 | 0.000275 | 0.935661 |
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 

@@ -12,11 +12,11 @@ from width_study import read
 u, d, c, j = b.u, b.d, b.c, b.j
 z = u.z
 SCRIPT = Path(__file__)
-ROOT = z.ROOT / "exchange" / "balanced"
+ROOT = z.ROOT / "exchange" / "padded"
 EXE = ROOT / "tail"
 BUILD = ROOT / "build.json"
 BANK = ROOT / "bank.bin"
-REFERENCE = c.BASE
+REFERENCE = "padded"
 ORDER = (
     "base",
     "self",
@@ -117,7 +117,19 @@ def requests():
 
 def settings(m):
     marker(m)
-    w, ref, paths = (d if m in (REFERENCE, "fit") else b).deployment(m)
+    w, ref, paths = (
+        d.original(REFERENCE)
+        if m == REFERENCE
+        else (d if m == "fit" else b).deployment(m)
+    )
+    if m == REFERENCE:
+        padded = d.checked()["refs"]["fit"]
+        if (
+            ref["bytes"] != d.original("pair")[1]["bytes"]
+            or ref["adapter"] != d.original("padded")[1]["adapter"]
+            or padded["parameters"] != d.PARAMETERS
+        ):
+            raise ValueError("Unmatched adapter capacity")
     return (
         {
             "script": checksum(SCRIPT),

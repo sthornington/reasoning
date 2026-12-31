@@ -69,6 +69,22 @@ class Positions(TestCase):
         self.assertNotEqual(fixed[0][1], t.b.files(u.FREE)[1])
         self.assertRaises(ValueError, t.b.files, "unknown")
 
+    def test_donor_uses_padded_adapter(self):
+        def parent(m):
+            return t.c.W, {"bytes": 10, "adapter": m}, ("model", m)
+
+        refs = {"fit": {"parameters": t.d.PARAMETERS}}
+        with (
+            mock.patch.object(t, "requests", return_value=[[1]]),
+            mock.patch.object(t, "built", return_value={}),
+            mock.patch.object(t.d, "checked", return_value={"refs": refs}),
+            mock.patch.object(t.d, "original", side_effect=parent),
+            mock.patch.object(t.d, "deployment", side_effect=AssertionError),
+        ):
+            cfg, _, paths = t.settings(t.REFERENCE)
+            self.assertEqual(cfg["ref"]["adapter"], "padded")
+            self.assertEqual(paths, ("model", "padded"))
+
     def test_exact_controls(self):
         def block(i):
             return bytes([i]) * 4 + t.c.trace.REC.pack(0, 1, 0, 0, 1, 0, 0, 0, 1349, 2)

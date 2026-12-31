@@ -68,17 +68,39 @@ def reversals(data, targets, arm):
 
 
 def exchanges():
-    if not tail.marker(c.BASE).is_file():
+    if not tail.marker(tail.REFERENCE).is_file():
         return []
-    ref = tail.checked(c.BASE, verify=True)["rows"]
+    ref = tail.checked(tail.REFERENCE, verify=True)["rows"]
     targets = labels()
     stats = []
     effects = []
     balanced = []
+    overlaps = []
     for m in tail.FILES[1:]:
         if not tail.marker(m).is_file():
             continue
         data = tail.checked(m, verify=True)["rows"]
+        hits = {
+            a: {
+                i
+                for i in range(51, 96, 4)
+                if all(c.trace.winner(data[k][a]) == targets[k] for k in (i, i + 48))
+            }
+            for a in ("last", "other-last", "full")
+        }
+        for a in ("other-last", "full"):
+            old, new = hits[a], hits["last"]
+            overlaps.append(
+                row(
+                    m,
+                    a,
+                    len(old),
+                    len(new),
+                    len(old & new),
+                    len(new - old),
+                    len(old - new),
+                )
+            )
         for a in tail.ORDER:
             if a not in ("self", "reset"):
                 balanced.append(row(m, a, *reversals(data, targets, a)))
@@ -116,12 +138,15 @@ def exchanges():
     return [
         "[Causal replay](ACTIVATIONS.md#can-replacing-earlier-tokens-restore-the-decision-after-pruning) after layer 22. Early replaces all positions before the final prompt token. Last replaces that token alone. Full uses both. Other uses the opposite premise at the indicated positions. Opposite replaces both from the other premise. Every full replacement reproduced the donor's final vector and scores. Self replacement and rollback reproduced the recipient.",
         "",
-        "Each task has 48 prompts. Same counts first tokens matching Eight. Right counts correct first tokens. Pairs counts both sides correct out of 24. Margin compares the requested token with its opposite. A correct opening here gives no credit for a complete search.",
+        "Each task has 48 prompts. Same counts first tokens matching the uncut padded control. Right counts correct first tokens. Pairs counts both sides correct out of 24. Margin compares the requested token with its opposite. A correct opening here gives no credit for a complete search.",
         "",
         *table("File/Task/Donor/Same/Right/Pairs/Margin", stats, 3),
         "Evidence uses the original held instructions. Reverse flips them on the same histories. All supplied examples in Evidence require NO, and those in Reverse require YES. The [paired check](ACTIVATIONS.md#balance-the-decision-after-supplying-the-missing-card) below requires both instructions correct on each of 24 database choices, twelve web choices and twelve opposite verdicts.",
         "",
         *table("File/Donor/Database/Web/Verdict", balanced, 2),
+        "On the twelve verdict pairs, compare matched final-token replacement against each reference on the exact same exhibits.",
+        "",
+        *table("File/Reference/Before/Last/Both/Gained/Lost", overlaps, 2),
         "Early and Last show changes in correct first tokens relative to the recipient. Interaction is the full change minus both partial changes. The two Specific columns subtract the opposite donor from the matched donor. The last three columns repeat the donor contrasts and interaction for mean margins.",
         "",
         *table(
