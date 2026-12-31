@@ -616,6 +616,7 @@ def sequence_jobs():
                             import dense_rule_deadline
                             import dense_rule_fork
                             import dense_rule_window
+                            import dense_scalar
                             import dense_scale_export
                             import dense_scale_train
                             import dense_scale_trial
@@ -634,6 +635,8 @@ def sequence_jobs():
                             import dense_source_trial
                             import dense_stage
                             import dense_start
+                            import dense_start_repeat
+                            import dense_start_scan
                             import dense_start_trial
                             import dense_start_write
                             import dense_static_reason
@@ -1071,6 +1074,7 @@ def sequence_jobs():
                                     yield from basis_runs[:4]
                                     yield from month_trials[5:]
                                     yield dense_budget_trace.job()
+                                    yield dense_start_scan.job()
                                     yield from basis_runs[4:]
                                     yield dense_budget_gram.job()
                                     yield dense_budget_plan.job()
@@ -1104,10 +1108,16 @@ def sequence_jobs():
                                     yield from start_runs[14:17]
                                     gate_decisions = list(dense_gate_decision.jobs())
                                     yield from gate_decisions[:10]
+                                    scalar = list(dense_scalar.jobs())
+                                    yield from scalar[:5]
                                     yield from start_runs[17:]
+                                    yield from scalar[5:9]
                                     yield from cost_trials[4:]
+                                    other_layers = list(dense_start_repeat.jobs())
+                                    yield from other_layers[:7]
                                     yield from copy_evals[3:6]
                                     yield from transfer[:2]
+                                    yield from other_layers[7:17]
                                     yield from copy_evals[6:]
                                     yield from transfer[8:12]
                                     yield dense_probe_expand.job()
@@ -1124,6 +1134,8 @@ def sequence_jobs():
                                     yield from sorted_transfer[4:]
                                     yield from dense_budget_trial.jobs(verdict.TRANSFER)
                                     yield from gate_decisions[10:]
+                                    yield from scalar[9:]
+                                    yield from other_layers[17:]
                                     yield from dense_copy_trial.jobs(verdict.TRANSFER)
                                     yield from transfer[2:8]
                                     yield from transfer[12:]

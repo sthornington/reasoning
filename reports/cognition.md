@@ -48597,14 +48597,17 @@ Energy sums squared input activations before intervention. Interior excludes the
 | peak-16 | own | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 205 |
 | peak-16 | donor | 31 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 205 |
 | peak-16 | layer2 | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 205 |
+| peak-16 | restore | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 205 |
 | mean-16 | plain | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 205 |
 | mean-16 | own | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 205 |
 | mean-16 | donor | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 205 |
 | mean-16 | layer2 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 205 |
+| mean-16 | restore | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 205 |
 | even-16 | plain | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 205 |
 | even-16 | own | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 205 |
 | even-16 | donor | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 205 |
 | even-16 | layer2 | 34 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 205 |
+| even-16 | restore | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 205 |
 
 Bytes include the model and adapter. Stored counts the residual file separately. Buffers cover native model, adapter, KV and compute allocations. The observer also reserves 307,200 host bytes for states, including on controls. Time covers generation after loading and includes the intervention.
 
@@ -48618,6 +48621,8 @@ Bytes include the model and adapter. Stored counts the residual file separately.
 | peak-16 | donor | reverse | 2202631168 | 1074808192 | 307200 | 1075115392 | 3157.53 | 2849 | 10.28 |
 | peak-16 | layer2 | first | 2202631168 | 1074808192 | 307200 | 1075115392 | 3157.53 | 2692 | 10.05 |
 | peak-16 | layer2 | reverse | 2202631168 | 1074808192 | 307200 | 1075115392 | 3157.53 | 2692 | 9.98 |
+| peak-16 | restore | first | 2202631168 | 1074808192 | 0 | 1074808192 | 3157.53 | 2931 | 10.44 |
+| peak-16 | restore | reverse | 2202631168 | 1074808192 | 0 | 1074808192 | 3157.53 | 2931 | 10.27 |
 | mean-16 | plain | first | 2202631168 | 1074808192 | 0 | 1074808192 | 3157.53 | 2489 | 10.00 |
 | mean-16 | plain | reverse | 2202631168 | 1074808192 | 0 | 1074808192 | 3157.53 | 2489 | 9.86 |
 | mean-16 | own | first | 2202631168 | 1074808192 | 307200 | 1075115392 | 3157.53 | 2480 | 9.97 |
@@ -48626,6 +48631,8 @@ Bytes include the model and adapter. Stored counts the residual file separately.
 | mean-16 | donor | reverse | 2202631168 | 1074808192 | 307200 | 1075115392 | 3157.53 | 2480 | 9.76 |
 | mean-16 | layer2 | first | 2202631168 | 1074808192 | 307200 | 1075115392 | 3157.53 | 2429 | 9.90 |
 | mean-16 | layer2 | reverse | 2202631168 | 1074808192 | 307200 | 1075115392 | 3157.53 | 2429 | 9.84 |
+| mean-16 | restore | first | 2202631168 | 1074808192 | 0 | 1074808192 | 3157.53 | 2489 | 9.83 |
+| mean-16 | restore | reverse | 2202631168 | 1074808192 | 0 | 1074808192 | 3157.53 | 2489 | 9.76 |
 | even-16 | plain | first | 2202631168 | 1074808064 | 0 | 1074808064 | 3157.52 | 2028 | 9.56 |
 | even-16 | plain | reverse | 2202631168 | 1074808064 | 0 | 1074808064 | 3157.52 | 2028 | 9.37 |
 | even-16 | own | first | 2202631168 | 1074808064 | 307200 | 1075115264 | 3157.52 | 2016 | 9.44 |
@@ -48634,6 +48641,8 @@ Bytes include the model and adapter. Stored counts the residual file separately.
 | even-16 | donor | reverse | 2202631168 | 1074808064 | 307200 | 1075115264 | 3157.52 | 1995 | 9.30 |
 | even-16 | layer2 | first | 2202631168 | 1074808064 | 307200 | 1075115264 | 3157.52 | 2092 | 9.47 |
 | even-16 | layer2 | reverse | 2202631168 | 1074808064 | 307200 | 1075115264 | 3157.52 | 2092 | 9.34 |
+| even-16 | restore | first | 2202631168 | 1074808064 | 0 | 1074808064 | 3157.52 | 2028 | 9.40 |
+| even-16 | restore | reverse | 2202631168 | 1074808064 | 0 | 1074808064 | 3157.52 | 2028 | 9.28 |
 
 **What survives when duplicate channels are removed?** [Check both input projections](ACTIVATIONS.md#can-we-preserve-the-trained-contribution-of-duplicate-channels-during-export) in all 26 layers. Each of the 96 extra channels has an exact match and a zero base output. All 1,536 copies across 16 adapted layers have nonzero learned contributions. The edit adds an adapter column to the matching survivor when available. Unmatched counts copies whose originals were also cut. Error is the largest absolute change from rounding a sum to half precision. Neither file size nor parameter count changes.
 
@@ -48665,6 +48674,14 @@ Teacher losses count previously solved questions and complete groups at each tok
 | even-16 | fold | comparisons | 24 | 175 | 175 | 19 | 19 |
 | even-16 | fold | comparisons | 768 | 240 | 240 | 60 | 60 |
 
+Changed counts different replies against the ordinary compact model. Starts count the first word, even when later fields were wrong.
+
+| File | Edit | Changed /240 | YES or NO | WEB | FACT |
+|---|---|---:|---:|---:|---:|
+| peak-16 | fold | 26 | 0 | 221 | 0 |
+| mean-16 | fold | 12 | 0 | 236 | 0 |
+| even-16 | fold | 40 | 0 | 3 | 237 |
+
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
 | Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
@@ -48678,11 +48695,42 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 
 **Does the channel matter on complete decisions?** [Change the same physical gate rows](ACTIVATIONS.md#does-the-single-channel-result-carry-over-to-complete-decisions) in device memory before generation. Read back the entire gate matrix before and after generation and on reversal. Intact and restore must replay all responses from the ordinary runner. Each condition requires an exact second pass in reverse order.
 
-A complete answer must pass the original scoring rule. Gains and losses compare with intact wide Dual. Spare2 removes every channel of the first group except 2. Rest spares 0 instead. The model and adapter occupy their original bytes.
+Row, near and twin remove channel 0, 2 and 8352 respectively. Together removes 0 and 8352. Whole removes 0 through 255. Spare2 keeps channel 2 within that group. Rest keeps channel 0.
+
+A complete answer must pass the original scoring rule. Gains and losses compare with intact wide Dual. The model and adapter occupy their original bytes.
 
 | Task | Edit | Correct | Gained | Lost | Groups | Gained | Lost |
 |---|---|---:|---:|---:|---:|---:|---:|
 | comparisons | intact | 205 | 0 | 0 | 29 | 0 | 0 |
+| comparisons | row | 0 | 0 | 205 | 0 | 0 | 29 |
+| comparisons | near | 204 | 7 | 8 | 32 | 5 | 2 |
+| comparisons | rest | 207 | 10 | 8 | 34 | 7 | 2 |
+| comparisons | spare2 | 0 | 0 | 205 | 0 | 0 | 29 |
+| comparisons | whole | 0 | 0 | 205 | 0 | 0 | 29 |
+| comparisons | twin | 203 | 2 | 4 | 26 | 0 | 3 |
+| comparisons | together | 0 | 0 | 205 | 0 | 0 | 29 |
+| comparisons | restore | 205 | 0 | 0 | 29 | 0 | 0 |
+
+Changed counts differences from the intact responses including length. Limit counts unfinished responses at the 24-token cap. Two unfinished responses of equal length are indistinguishable in these records.
+
+| Edit | Changed /240 | Limit /240 | Cited /240 |
+|---|---:|---:|---:|
+| intact | 0 | 0 | 240 |
+| row | 240 | 240 | 0 |
+| near | 15 | 0 | 240 |
+| rest | 18 | 0 | 239 |
+| spare2 | 240 | 240 | 0 |
+| whole | 240 | 240 | 0 |
+| twin | 6 | 0 | 240 |
+| together | 240 | 240 | 0 |
+| restore | 0 | 0 | 240 |
+
+The signed changes below measure the effect of removing row 0. Difference subtracts the change when the neighbors are present from the change when they are absent.
+
+| Task | Unit | Neighbors present | Neighbors absent | Difference |
+|---|---|---:|---:|---:|
+| comparisons | Items | -205 | -207 | -2 |
+| comparisons | Groups | -29 | -34 | -5 |
 
 Teacher losses count previously solved items and groups at the indicated token budget.
 
@@ -48690,6 +48738,22 @@ Teacher losses count previously solved items and groups at the indicated token b
 |---|---|---:|---:|---:|---:|---:|
 | comparisons | intact | 24 | 175 | 32 | 19 | 7 |
 | comparisons | intact | 768 | 240 | 35 | 60 | 31 |
+| comparisons | row | 24 | 175 | 175 | 19 | 19 |
+| comparisons | row | 768 | 240 | 240 | 60 | 60 |
+| comparisons | near | 24 | 175 | 25 | 19 | 6 |
+| comparisons | near | 768 | 240 | 36 | 60 | 28 |
+| comparisons | rest | 24 | 175 | 23 | 19 | 6 |
+| comparisons | rest | 768 | 240 | 33 | 60 | 26 |
+| comparisons | spare2 | 24 | 175 | 175 | 19 | 19 |
+| comparisons | spare2 | 768 | 240 | 240 | 60 | 60 |
+| comparisons | whole | 24 | 175 | 175 | 19 | 19 |
+| comparisons | whole | 768 | 240 | 240 | 60 | 60 |
+| comparisons | twin | 24 | 175 | 36 | 19 | 7 |
+| comparisons | twin | 768 | 240 | 37 | 60 | 34 |
+| comparisons | together | 24 | 175 | 175 | 19 | 19 |
+| comparisons | together | 768 | 240 | 240 | 60 | 60 |
+| comparisons | restore | 24 | 175 | 32 | 19 | 7 |
+| comparisons | restore | 768 | 240 | 35 | 60 | 31 |
 
 The runner holds three temporary 11,151,360-byte host arrays to verify the edit and the restoration. The native buffer counts below exclude these diagnostic copies.
 
@@ -48699,6 +48763,132 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 |---|---|---|---|---:|---:|---:|---:|---:|
 | comparisons | wide | intact | first | 3245718528 | 1523447040 | 3585.38 | 2400 | 13.12 |
 | comparisons | wide | intact | reverse | 3245718528 | 1523447040 | 3585.38 | 2400 | 13.07 |
+| comparisons | wide | row | first | 3245718528 | 1523447040 | 3585.38 | 5760 | 16.76 |
+| comparisons | wide | row | reverse | 3245718528 | 1523447040 | 3585.38 | 5760 | 16.67 |
+| comparisons | wide | near | first | 3245718528 | 1523447040 | 3585.38 | 2400 | 12.99 |
+| comparisons | wide | near | reverse | 3245718528 | 1523447040 | 3585.38 | 2400 | 12.87 |
+| comparisons | wide | rest | first | 3245718528 | 1523447040 | 3585.38 | 2399 | 13.10 |
+| comparisons | wide | rest | reverse | 3245718528 | 1523447040 | 3585.38 | 2399 | 12.98 |
+| comparisons | wide | spare2 | first | 3245718528 | 1523447040 | 3585.38 | 5760 | 16.64 |
+| comparisons | wide | spare2 | reverse | 3245718528 | 1523447040 | 3585.38 | 5760 | 16.50 |
+| comparisons | wide | whole | first | 3245718528 | 1523447040 | 3585.38 | 5760 | 16.80 |
+| comparisons | wide | whole | reverse | 3245718528 | 1523447040 | 3585.38 | 5760 | 16.79 |
+| comparisons | wide | twin | first | 3245718528 | 1523447040 | 3585.38 | 2400 | 12.95 |
+| comparisons | wide | twin | reverse | 3245718528 | 1523447040 | 3585.38 | 2400 | 12.86 |
+| comparisons | wide | together | first | 3245718528 | 1523447040 | 3585.38 | 5760 | 16.74 |
+| comparisons | wide | together | reverse | 3245718528 | 1523447040 | 3585.38 | 5760 | 16.58 |
+| comparisons | wide | restore | first | 3245718528 | 1523447040 | 3585.38 | 2400 | 13.17 |
+| comparisons | wide | restore | reverse | 3245718528 | 1523447040 | 3585.38 | 2400 | 13.08 |
+
+**Can a single number repair the start?** [Compute one activation](ACTIVATIONS.md#can-one-number-at-the-start-restore-the-missing-computation) twice from the isolated start marker at load time. Store the matching value from channel 8352 in four host bytes. Row removes gate 0. First and second put the value back only at the specified position with that gate removed. Live takes the twin from the current prompt at the first position. Twice uses twice the stored value at the first position. Erase keeps the gate and suppresses the first activation alone. Intact, row and restore must match the earlier full-response measurements.
+
+A complete answer must pass the original scoring rule. Gains and losses compare with intact wide Dual. The model and adapter occupy their original bytes.
+
+| Task | Edit | Correct | Gained | Lost | Groups | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| comparisons | intact | 205 | 0 | 0 | 29 | 0 | 0 |
+| comparisons | row | 0 | 0 | 205 | 0 | 0 | 29 |
+| comparisons | first | 205 | 0 | 0 | 29 | 0 | 0 |
+| comparisons | second | 0 | 0 | 205 | 0 | 0 | 29 |
+| comparisons | erase | 0 | 0 | 205 | 0 | 0 | 29 |
+| comparisons | live | 204 | 0 | 1 | 29 | 0 | 0 |
+| comparisons | twice | 207 | 6 | 4 | 32 | 4 | 1 |
+| comparisons | restore | 205 | 0 | 0 | 29 | 0 | 0 |
+
+Changed counts differences from the intact responses including length. Limit counts unfinished responses at the 24-token cap. Two unfinished responses of equal length are indistinguishable in these records.
+
+| Edit | Changed /240 | Limit /240 | Cited /240 |
+|---|---:|---:|---:|
+| intact | 0 | 0 | 240 |
+| row | 240 | 240 | 0 |
+| first | 0 | 0 | 240 |
+| second | 240 | 240 | 0 |
+| erase | 240 | 240 | 0 |
+| live | 1 | 0 | 240 |
+| twice | 10 | 0 | 240 |
+| restore | 0 | 0 | 240 |
+
+Teacher losses count previously solved items and groups at the indicated token budget.
+
+| Task | Edit | Teacher cap | Teacher | Lost | Teacher groups | Groups lost |
+|---|---|---:|---:|---:|---:|---:|
+| comparisons | intact | 24 | 175 | 32 | 19 | 7 |
+| comparisons | intact | 768 | 240 | 35 | 60 | 31 |
+| comparisons | row | 24 | 175 | 175 | 19 | 19 |
+| comparisons | row | 768 | 240 | 240 | 60 | 60 |
+| comparisons | first | 24 | 175 | 32 | 19 | 7 |
+| comparisons | first | 768 | 240 | 35 | 60 | 31 |
+| comparisons | second | 24 | 175 | 175 | 19 | 19 |
+| comparisons | second | 768 | 240 | 240 | 60 | 60 |
+| comparisons | erase | 24 | 175 | 175 | 19 | 19 |
+| comparisons | erase | 768 | 240 | 240 | 60 | 60 |
+| comparisons | live | 24 | 175 | 32 | 19 | 7 |
+| comparisons | live | 768 | 240 | 36 | 60 | 31 |
+| comparisons | twice | 24 | 175 | 26 | 19 | 6 |
+| comparisons | twice | 768 | 240 | 33 | 60 | 28 |
+| comparisons | restore | 24 | 175 | 32 | 19 | 7 |
+| comparisons | restore | 768 | 240 | 35 | 60 | 31 |
+
+The runner holds three temporary 11,151,360-byte host arrays to verify the edit and the restoration. The native buffer counts below exclude these diagnostic copies.
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| comparisons | wide | intact | first | 3245718528 | 1523447040 | 3585.38 | 2400 | 13.17 |
+| comparisons | wide | intact | reverse | 3245718528 | 1523447040 | 3585.38 | 2400 | 12.93 |
+| comparisons | wide | row | first | 3245718528 | 1523447040 | 3585.38 | 5760 | 16.67 |
+| comparisons | wide | row | reverse | 3245718528 | 1523447040 | 3585.38 | 5760 | 16.62 |
+| comparisons | wide | first | first | 3245718528 | 1523447040 | 3585.38 | 2400 | 13.02 |
+| comparisons | wide | first | reverse | 3245718528 | 1523447040 | 3585.38 | 2400 | 13.05 |
+| comparisons | wide | second | first | 3245718528 | 1523447040 | 3585.38 | 5760 | 16.61 |
+| comparisons | wide | second | reverse | 3245718528 | 1523447040 | 3585.38 | 5760 | 16.57 |
+| comparisons | wide | erase | first | 3245718528 | 1523447040 | 3585.38 | 5760 | 16.77 |
+| comparisons | wide | erase | reverse | 3245718528 | 1523447040 | 3585.38 | 5760 | 16.74 |
+| comparisons | wide | live | first | 3245718528 | 1523447040 | 3585.38 | 2400 | 13.10 |
+| comparisons | wide | live | reverse | 3245718528 | 1523447040 | 3585.38 | 2400 | 13.06 |
+| comparisons | wide | twice | first | 3245718528 | 1523447040 | 3585.38 | 2400 | 13.22 |
+| comparisons | wide | twice | reverse | 3245718528 | 1523447040 | 3585.38 | 2400 | 13.21 |
+| comparisons | wide | restore | first | 3245718528 | 1523447040 | 3585.38 | 2400 | 13.10 |
+| comparisons | wide | restore | reverse | 3245718528 | 1523447040 | 3585.38 | 2400 | 13.09 |
+
+**Does the first position have one dominant channel?** [Rank the individual squared outputs](ACTIVATIONS.md#is-the-first-position-channel-exceptional-across-layers) in 25 layers. Train selects a channel on 512 histories. Check and Later give that channel's share on the start marker and five later positions on 256 separate histories. The check winner is ranked independently. Raw selects using activation alone. Ties counts equal raw maxima. The first position always sees the same token, so agreement checks numerical stability.
+
+| Layer | Selected | Check winner | Raw | Ties | Train % | Check % | Later % |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 | 2 | 29.27939 | 29.27939 | 0.03474 |
+| 1 | 263 | 263 | 263 | 1 | 24.92816 | 24.92874 | 0.01462 |
+| 2 | 0 | 0 | 0 | 2 | 99.45529 | 99.45530 | 0.19474 |
+| 3 | 198 | 198 | 198 | 1 | 25.12534 | 25.12522 | 0.02682 |
+| 4 | 117 | 117 | 17 | 2 | 4.23625 | 4.23636 | 0.03104 |
+| 5 | 432 | 432 | 432 | 1 | 15.56536 | 15.56550 | 0.00683 |
+| 6 | 1722 | 1722 | 1297 | 1 | 3.76426 | 3.76430 | 0.01365 |
+| 7 | 3466 | 3466 | 3466 | 1 | 12.05509 | 12.05521 | 0.01227 |
+| 8 | 14 | 14 | 14 | 2 | 19.44873 | 19.44890 | 0.12821 |
+| 9 | 774 | 774 | 774 | 1 | 9.11595 | 9.11585 | 0.02180 |
+| 10 | 3 | 3 | 3 | 2 | 65.06061 | 65.06064 | 0.03788 |
+| 11 | 5 | 5 | 5 | 2 | 33.99615 | 33.99655 | 0.01642 |
+| 12 | 26 | 26 | 26 | 2 | 11.09660 | 11.09635 | 0.08428 |
+| 13 | 5 | 5 | 0 | 2 | 10.38599 | 10.38601 | 0.08362 |
+| 14 | 4 | 4 | 4 | 2 | 9.78659 | 9.78650 | 0.14556 |
+| 15 | 30 | 30 | 30 | 2 | 6.69887 | 6.69889 | 0.02186 |
+| 16 | 1419 | 1419 | 1419 | 1 | 12.11249 | 12.11245 | 0.01827 |
+| 17 | 0 | 0 | 0 | 2 | 92.97787 | 92.97792 | 0.01735 |
+| 18 | 1320 | 1320 | 1320 | 1 | 16.84155 | 16.84167 | 0.01782 |
+| 19 | 0 | 0 | 117 | 1 | 9.57811 | 9.57799 | 1.40120 |
+| 20 | 312 | 312 | 312 | 1 | 10.25662 | 10.25653 | 0.04240 |
+| 21 | 12 | 12 | 12 | 2 | 6.12659 | 6.12656 | 0.21639 |
+| 22 | 121 | 121 | 121 | 1 | 1.34454 | 1.34451 | 0.05016 |
+| 23 | 220 | 220 | 220 | 1 | 6.16330 | 6.16379 | 0.06330 |
+| 24 | 115 | 115 | 115 | 2 | 2.79698 | 2.79766 | 0.02855 |
+
+Layer 2 controls show why outgoing weights matter. Each percentage is a share of the sum of individual squared contributions. It omits interactions between channels.
+
+| Channel | Raw start % | Projected start % | Projected later % |
+|---|---:|---:|---:|
+| 0 | 49.808886 | 99.455305 | 0.194742 |
+| 2 | 0.190673 | 0.360779 | 0.009768 |
+| 8352 | 49.808886 | 0.053458 | 0.000105 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

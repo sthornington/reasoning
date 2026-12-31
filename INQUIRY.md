@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**One number at the first token restored all 240 replies from a damaged student.** Zeroing a single gate row in Wide Dual dropped correct cited decisions from 205 to zero. [Writing back one activation](#can-one-number-restore-a-complete-decision) at the start restored the same 205 successes and the same 35 mistakes. Moving the write one position later gave zero. The deliberating teacher solved all 240. This is a repair of the wide student on a development task. The file is unchanged in size.
+
 **A single channel mattered more than the entire group containing it.** On 576 fresh calculations with half the working supplied, Wide Dual predicted 467 next tokens correctly. [Removing one gate row](#what-happens-if-we-remove-just-one-channel) cut that to 50. Removing its 255 neighbors instead gave 486. Removing all 256 gave 252. Scoring blocks as units can hide both a critical channel and a promising cut.
 
 **A control group led us to the first token.** We [switched off the same 256 channels](#what-did-the-control-group-reveal-about-the-first-token) at different positions in the wider model. At the first token alone, the number of correct continuations fell from 466 to 282 out of 576. At every other position together, the count was 473. That gives us a specific computation to protect and a separate test of what we might remove.
@@ -11955,6 +11957,44 @@ Suppressing the activation everywhere reproduced every prediction of the physica
 **Channels 0 and 8352 have identical input weights.** The base model has a zero output column for 8352, yet the trained adapter reads it. The two copies make very different contributions. The same pattern of duplicate inputs occurs in every layer, with 96 copies per layer. The adapter learned a nonzero output for each of the 1,536 copies in the 16 layers it changed.
 
 We [combined adapter columns whose inputs match](ACTIVATIONS.md#can-we-preserve-the-trained-contribution-of-duplicate-channels-during-export) in each of six physically narrower files. Between 1,370 and 1,477 of the copies still have a matching input in the smaller file. The rest lost both inputs. Combining columns leaves file size unchanged. A control sends each added column to the next surviving input instead.
+
+### Can one number restore a complete decision?
+
+We selected the channel using half-finished calculations and then tested it on complete answers. Wide Dual had to compare two measurements and cite the right evidence with no working or verdict supplied. Four variations form a group. The 120B teacher got 175 right in direct mode and 240 with deliberation.
+
+| Layer 2 intervention | Correct /240 | Groups /60 | Gained | Lost | Hit token limit |
+|---|---:|---:|---:|---:|---:|
+| Intact | 205 | 29 | 0 | 0 | 0 |
+| Remove row 0 | 0 | 0 | 0 | 205 | 240 |
+| Remove row 2 | 204 | 32 | 7 | 8 | 0 |
+| Remove row 8352 | 203 | 26 | 2 | 4 | 0 |
+| Remove 0 and 8352 | 0 | 0 | 0 | 205 | 240 |
+| Keep only 0 within the group of 256 | 207 | 34 | 10 | 8 | 0 |
+| Keep only 2 within that group | 0 | 0 | 0 | 205 | 240 |
+| Remove the group | 0 | 0 | 0 | 205 | 240 |
+| Reload intact | 205 | 29 | 0 | 0 | 0 |
+
+The [two equal-size edits](ACTIVATIONS.md#does-the-single-channel-result-carry-over-to-complete-decisions) differed only in the identity of the survivor. Sparing 0 lost eight earlier successes despite the higher total. Keeping 2 instead left every reply unfinished at 24 tokens. We cannot infer what a longer response would have contained. Removing the neighbors failed to rescue any decisions when 0 was missing. Their partial rescue on the continuation task did not extend to complete answers.
+
+We then [replaced one activation](ACTIVATIONS.md#can-one-number-at-the-start-restore-the-missing-computation). At loading time, run the fixed start marker alone twice. Take the identical value each time from channel 8352, which has the same input weights as channel 0. Keep that one four-byte number in memory. With gate row 0 still zeroed, write the number into channel 0 at just one position in each prompt. Leave every generated position untouched.
+
+| Write with row 0 removed | Correct /240 | Groups /60 | Replies changed from intact | Hit token limit |
+|---|---:|---:|---:|---:|
+| No write | 0 | 0 | 240 | 240 |
+| Saved value at the first position | 205 | 29 | 0 | 0 |
+| Saved value at the second position | 0 | 0 | 240 | 240 |
+| Live twin at the first position | 204 | 29 | 1 | 0 |
+| Twice the saved value at the first position | 207 | 32 | 10 | 0 |
+
+The reverse experiment also worked. With every weight intact, deleting just that one activation at the first position left all 240 replies unfinished. The later positions still had access to the original gate. This isolates a condition for completing the task within the action budget. It does not identify where the model compares the two measurements.
+
+Using the original saved value at the first position matched every intact text and token count, including in reverse request order. The value was fixed before seeing any question. Taking the twin directly during prompt processing lost one prior success. Doubling the saved value gained six and lost four, including the loss of one previously complete group. The test distinguishes finishing a response from getting the same decisions right.
+
+This shows that a constant at the right position can enable a computation the rest of this model already performs. The experiment left the duplicate channel, the output weights and the rest of the 3.25B model in place. It saved no parameters or bytes.
+
+**How could we find another such channel?** On [stored histories](ACTIVATIONS.md#is-the-first-position-channel-exceptional-across-layers), 0 and 8352 each accounted for 49.81% of squared activation at the first position of layer 2. After weighting by the squared lengths of their output columns, their shares were 99.46% and 0.0535%. This calculation ignores interactions. The difference identifies candidates for intervention.
+
+Only three of the 25 measured layers had one channel above half of this projected total. In addition to layer 2, [we selected layer 10 channel 3 and layer 17 channel 0](ACTIVATIONS.md#does-ranking-the-projected-start-contribution-predict-which-row-to-spare) at 65.06% and 92.98%. Both were below 0.04% at the five later sampled positions combined. Their selection is a prediction to test.
 
 ### Can the wide model repair the start of a smaller model?
 

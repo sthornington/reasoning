@@ -49,6 +49,10 @@ elif [[ "${1:-}" == "--verdict-basis" ]]; then
 elif [[ "${1:-}" == "--paired-verdict" ]]; then
     script=dense_paired_verdict.py
     shift
+elif [[ "${1:-}" == "--start-scan" ]]; then
+    script=dense_start_scan.py
+    ram=6g
+    shift
 elif [[ "${1:-}" == "--copy-fold" ]]; then
     script=dense_copy_adapter.py
     shift

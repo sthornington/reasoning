@@ -505,6 +505,7 @@ def report():
         *one_pass.starts(),
         *dense_copy_report.report(),
         *dense_gate_report.report(),
+        *dense_gate_report.screen(),
         *measures(t.TRANSFER),
         *unrelated(),
     ]
