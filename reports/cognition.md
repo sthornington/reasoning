@@ -54968,6 +54968,63 @@ Each timing covers all 768 prompts in one order. Buffers include model, adapter,
 | last | peak-23 | reverse | -8.089 | 0.681 | -1.270 | 96.28 | 0.35 | 1.18 | 2.20 | 0 |
 | last | peak-23 | wrong | -8.247 | 0.179 | -1.063 | 96.71 | 0.03 | 0.83 | 2.43 | 0 |
 
+**Do the reloaded value edits follow both operand orders?** [Apply the exact same weights to another panel](ACTIVATIONS.md#can-the-independent-value-edit-handle-reversed-questions). Score 384 complete answers. Normal and reversed have 192 cases each. Signs and Full require four correct verdicts or four fully correct replies per quartet. Eight requires both choices of month. Lost compares with Joint. Missed compares with the 120B teacher.
+
+| Layout | Adapter | Valid | Verdict | Cited | Solved | Normal | Reversed | Signs | Full | Eight | Lost | Missed 24 | Missed 768 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | joint | 336 | 166 | 248 | 113 | 59 | 54 | 0 | 0 | 0 | 0 | 201 | 252 |
+| guided-23 | full | 384 | 192 | 200 | 98 | 56 | 42 | 0 | 0 | 0 | 35 | 216 | 267 |
+| guided-23 | center | 384 | 193 | 210 | 105 | 67 | 38 | 0 | 0 | 0 | 37 | 209 | 260 |
+| guided-23 | mismatch | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 113 | 314 | 365 |
+| guided-23 | zero | 336 | 166 | 248 | 113 | 59 | 54 | 0 | 0 | 0 | 0 | 201 | 252 |
+| peak-23 | joint | 381 | 190 | 109 | 41 | 33 | 8 | 0 | 0 | 0 | 0 | 273 | 324 |
+| peak-23 | full | 345 | 172 | 189 | 80 | 37 | 43 | 0 | 0 | 0 | 8 | 234 | 285 |
+| peak-23 | center | 351 | 176 | 236 | 111 | 58 | 53 | 0 | 0 | 0 | 11 | 203 | 254 |
+| peak-23 | mismatch | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 41 | 314 | 365 |
+| peak-23 | zero | 381 | 190 | 109 | 41 | 33 | 8 | 0 | 0 | 0 | 0 | 273 | 324 |
+
+Timing covers all 384 attempts per order. Buffers are in MiB. guided-23 failed the operand test. peak-23 failed the operand test.
+
+| File | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---:|---:|---:|---:|---:|
+| guided-23/joint | first | 2632359936 | 1259986304 | 3334.12 | 3863 | 13.44 |
+| guided-23/joint | reverse | 2632359936 | 1259986304 | 3334.12 | 3863 | 13.31 |
+| guided-23/full | first | 2632769536 | 1260808832 | 3334.90 | 3840 | 13.92 |
+| guided-23/full | reverse | 2632769536 | 1260808832 | 3334.90 | 3840 | 13.82 |
+| guided-23/center | first | 2632769536 | 1260808832 | 3334.90 | 3840 | 13.88 |
+| guided-23/center | reverse | 2632769536 | 1260808832 | 3334.90 | 3840 | 13.60 |
+| guided-23/mismatch | first | 2632769536 | 1260808832 | 3334.90 | 9216 | 18.57 |
+| guided-23/mismatch | reverse | 2632769536 | 1260808832 | 3334.90 | 9216 | 18.37 |
+| guided-23/zero | first | 2632769536 | 1260808832 | 3334.90 | 3863 | 13.94 |
+| guided-23/zero | reverse | 2632769536 | 1260808832 | 3334.90 | 3863 | 13.79 |
+| peak-23/joint | first | 2632359936 | 1259986304 | 3334.12 | 3828 | 12.94 |
+| peak-23/joint | reverse | 2632359936 | 1259986304 | 3334.12 | 3828 | 12.88 |
+| peak-23/full | first | 2632769536 | 1260808832 | 3334.90 | 3682 | 13.41 |
+| peak-23/full | reverse | 2632769536 | 1260808832 | 3334.90 | 3682 | 13.34 |
+| peak-23/center | first | 2632769536 | 1260808832 | 3334.90 | 3643 | 13.34 |
+| peak-23/center | reverse | 2632769536 | 1260808832 | 3334.90 | 3643 | 13.27 |
+| peak-23/mismatch | first | 2632769536 | 1260808832 | 3334.90 | 7779 | 17.82 |
+| peak-23/mismatch | reverse | 2632769536 | 1260808832 | 3334.90 | 7779 | 17.79 |
+| peak-23/zero | first | 2632769536 | 1260808832 | 3334.90 | 3828 | 13.54 |
+| peak-23/zero | reverse | 2632769536 | 1260808832 | 3334.90 | 3828 | 13.69 |
+
+**Did switching months still reverse the answer in the new wording?** Exploratory breakdown. Change only the month digit, keeping the two reports and question identical. Both answers must change correctly. Each column covers 96 pairs. Normal presents the reading first and reversed presents the cutoff first.
+
+| File | Normal verdicts | Reversed verdicts | Normal complete | Reversed complete |
+|---|---:|---:|---:|---:|
+| 120B 24 | 74 | 48 | 74 | 48 |
+| 120B 768 | 96 | 96 | 96 | 77 |
+| guided-23/joint | 0 | 0 | 0 | 0 |
+| guided-23/full | 0 | 0 | 0 | 0 |
+| guided-23/center | 1 | 0 | 0 | 0 |
+| guided-23/mismatch | 0 | 0 | 0 | 0 |
+| guided-23/zero | 0 | 0 | 0 | 0 |
+| peak-23/joint | 0 | 0 | 0 | 0 |
+| peak-23/full | 0 | 0 | 0 | 0 |
+| peak-23/center | 0 | 0 | 0 | 0 |
+| peak-23/mismatch | 0 | 0 | 0 | 0 |
+| peak-23/zero | 0 | 0 | 0 | 0 |
+
 ### Can a short intervention sweep predict the best unmeasured pair?
 
 The [short sweep](ACTIVATIONS.md#how-much-of-a-pair-search-could-we-skip) simulates predicting one unmeasured intervention using combinations with two reference layers. Use fitting names only. Higher is better in both columns of scores because the loss is negated. The first search is exploratory. The rule for the 60 exchanges was specified before testing those exchanges.

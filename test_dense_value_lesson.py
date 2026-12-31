@@ -171,3 +171,11 @@ class Trace(unittest.TestCase):
         with self.assertRaises(ValueError):
             prod.combine(product, original, edit)
         self.assertEqual(len({w.marker for w in prod.jobs()}), 10)
+
+    def test_matched_month_in_both_orders(self):
+        import dense_value_binding as m
+
+        m.design()
+        self.assertEqual(m.pairs(set(range(8)), False), {0, 1})
+        self.assertEqual(m.pairs({1, 5, 2, 6, 3}, True), {2})
+        self.assertEqual(len(m.pairs(set(range(384)), True)), 96)

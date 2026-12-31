@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**One independent edit recovered 31 of 96 decisions that had to reverse when the evidence changed.** [Training only on the average correction improved Guided from zero pairs to 31. Peak stayed at zero](#did-the-saved-attention-edit-work-alone). The earlier [120B-trained comparison method](#what-did-the-120b-teacher-add) still leads with 68 and 40. Neither meets our conservation target.
+**The gain disappeared on a second task.** Guided's independent value edit went from [31 of 96 month changes on the original wording](#did-the-saved-attention-edit-work-alone) to [zero of 96 on a different set with the same operand order](#did-the-month-change-still-work-on-different-questions). The earlier [120B-trained comparison method](#what-did-the-120b-teacher-add) still leads on the original task with 68 and 40 pairs. Neither meets our conservation target.
 
 **Supplying the shared attention values during inference helped one student much more.** [Guided solved 82 of 96 conflicts with its opening verdicts. Peak solved one](#what-happens-if-we-change-the-part-both-questions-share). This intervention still required a 3.25B donor and two versions of the question.
 
@@ -13236,6 +13236,27 @@ Both zero-update controls and both final reloads of the original reproduced ever
 The donor supplied values only from the changed digit onward. The saved update acts everywhere. We are [testing the effect of changing earlier positions separately](ACTIVATIONS.md#did-the-learned-edit-change-too-much-of-the-prompt).
 
 **Can we use the stronger verdicts with the stronger citations?** The earlier 120B-trained comparison method got 367 verdicts right on Guided and 346 on Peak. Across the same questions, those correct verdicts overlap the new average-only fit's correct citations on 360 Guided questions and 333 Peak questions. These counts combine two sets of stored answers after inspection. They only motivate a [test of both edits inside one model](ACTIVATIONS.md#can-the-earlier-verdict-and-the-newer-citations-coexist-in-one-file). Changing the attention values may also change the verdict.
+
+### Did the month change still work on different questions?
+
+**No.** We kept the saved weights fixed and tested twelve different stations. This set changed the wording and distances from the threshold and used two conflicting reports throughout. We asked half the questions with the measurement first and half with the cutoff first. Both versions required the right decision, card and depth. Multiple features changed between panels. We cannot isolate which one caused the failure.
+
+The [planned check](ACTIVATIONS.md#can-the-independent-value-edit-handle-reversed-questions) requires four complete answers for each combination of question direction and operand order. No student below solved a quartet. Each student also scored zero when we counted only the four verdicts, allowing errors in the citations.
+
+| File | Right citation /384 | Complete /384 | All four /96 | Missed 24-token teacher | Missed 768-token teacher |
+|---|---:|---:|---:|---:|---:|
+| Guided original | 248 | 113 | 0 | 201 | 252 |
+| Guided full | 200 | 98 | 0 | 216 | 267 |
+| Guided average only | 210 | 105 | 0 | 209 | 260 |
+| Peak original | 109 | 41 | 0 | 273 | 324 |
+| Peak full | 189 | 80 | 0 | 234 | 285 |
+| Peak average only | 236 | 111 | 0 | 203 | 254 |
+| 120B at 24 tokens | 384 | 314 | 48 | — | — |
+| 120B at 768 tokens | 365 | 365 | 78 | — | — |
+
+**What if we keep the original test of two answers?** After inspecting the quartets, we paired questions that differed by just the month digit. There were 96 pairs per operand order. On the original order alone, the average-only Guided file got both verdicts right once and both complete submissions right zero times. No student in the table solved even one complete pair in either order. The longer-budget teacher solved all 96 pairs with the reading first and 77 with the cutoff first. The [aggregate measurements](reports/cognition.md) separate these pairs from the four-question groups.
+
+Peak's average-only edit gained 81 correct replies and lost 11 here. The improvement in individual answers and citations still leaves the model unable to follow a change of evidence consistently. We reject this edit as a general repair.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

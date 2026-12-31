@@ -40,6 +40,7 @@ import dense_search_report as search_policy
 import dense_selector_report as selector
 import dense_station_report as station
 import dense_sufficiency_fit as sufficiency
+import dense_value_binding as value_binding
 import dense_value_lesson as value_lesson
 import dense_value_modes as value_modes
 import dense_value_order as value_order
@@ -222,4 +223,5 @@ def report():
         *(line.rstrip() for line in value_order.report()),
         *value_scope.report(),
         *value_product.report(),
+        *value_binding.report(),
     ]
