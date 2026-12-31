@@ -631,6 +631,7 @@ def sequence_jobs():
                             import dense_quiet_capture
                             import dense_quiet_fit
                             import dense_quiet_trial
+                            import dense_radial_audit
                             import dense_ready_audit
                             import dense_ready_trial
                             import dense_reason_order
@@ -701,6 +702,7 @@ def sequence_jobs():
                             import dense_static_reason
                             import dense_station_forecast
                             import dense_station_trial
+                            import dense_stream_trial
                             import dense_sufficiency_fit
                             import dense_super
                             import dense_super_fit
@@ -742,6 +744,7 @@ def sequence_jobs():
                             import dense_value_ranks
                             import dense_value_scope
                             import dense_value_score
+                            import dense_value_sites
                             import dense_value_sixteen
                             import dense_value_tools
                             import dense_value_trial
@@ -1427,8 +1430,13 @@ def sequence_jobs():
                                     yield from dense_value_product.jobs()
                                     yield from dense_value_tools.jobs()
                                     yield from dense_value_ranks.jobs()
+                                    yield from dense_radial_audit.jobs()
+                                    stream = tuple(dense_stream_trial.jobs())
+                                    yield from (v for v in stream if v.command[-1] != "reason")
                                     yield from dense_value_sixteen.jobs()
                                     yield from dense_value_draw.jobs()
+                                    yield from dense_value_sites.jobs()
+                                    yield from (v for v in stream if v.command[-1] == "reason")
                                     yield from policy[6:10]
                                     yield from policy[28:30]
                                     yield from clamps[2:]

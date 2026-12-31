@@ -1,5 +1,11 @@
 # Can the student conserve reasoning and tool use?
 
+**The cut predicted to be safest saved 126 MB and lost 108 of the parent's 136 successful searches.** A matched random cut lost 67. [We narrowed the residual stream across the entire model](#does-a-quiet-residual-group-cost-less-to-remove), keeping all attention heads and feed-forward channels. None of the three smaller files preserved tool use.
+
+**Reading improved on both students. Autonomous search went in opposite directions.** With the average attention correction, [Guided went from 32 to 52 successful searches, Peak from 13 to zero](#can-the-same-edit-help-reading-and-hurt-search). The longer-budget 120B teacher solved 188 of 192. Both edits lost earlier successes.
+
+**More accurate activation fits produced worse answers.** Giving each layer sixteen directions instead of four [roughly halved the fitting panel's validation error](#did-the-fit-damage-the-instructions). Independent complete answers fell from 180 to 22 on Guided and from 76 to zero on Peak.
+
 **Better citations cost both students correct decisions.** Combining two edits in a single model [cut complete answers from 344 to 304 on Guided and from 262 to 205 on Peak](#can-we-keep-the-better-verdicts-and-the-better-citations). The 120B teacher solved all 384 at the longer budget. We froze seven deployments for [a separate comparison on fresh reasoning problems and games](ACTIVATIONS.md#do-the-improved-citations-preserve-tool-use-and-broad-reasoning).
 
 **One student could use the donor's attention values far better than the other.** When the month changed, [Guided opened with two correct verdicts on 95 of 96 conflicts and Peak on two](#did-the-fit-damage-the-instructions). Both fell to zero with the learned correction alone. These opening verdicts omit citations.
@@ -633,6 +639,37 @@ The [first-turn replay](INQUIRY.md#did-the-student-know-which-month-to-request) 
 We can [restore a lost tool action](INQUIRY.md#did-targeting-the-full-command-recover-usable-searches) by removing one direction at each of four adapter layers. Selecting the directions using complete commands recovered 13 searches on one catalog. Removing the same amount along different directions recovered none. The repair kept only 23 of 92 teacher successes on logic and letter problems, down from 33 before attaching the adapter. A [different, smaller adapter](INQUIRY.md#does-the-smaller-adapter-keep-more-of-the-teachers-reasoning) kept 36 but completed no searches. Neither result meets the goal.
 
 On the [first test](INQUIRY.md#can-we-choose-channels-before-the-first-damaging-cut) the individual ranking with refitting kept 21 of 31 teacher reasoning successes, compared with eight for the block cut and just one for the 2.08B individual fit. The [broader tests](INQUIRY.md#does-individual-ranking-help-on-the-broader-reasoning-test) show where the gains came from. On a separate tool test, [the fitted file stopped after the web command](INQUIRY.md#where-did-the-search-fail) before giving the required month. All of these results use development questions. We [froze a new test](ACTIVATIONS.md#will-the-channel-selection-advantage-repeat-on-new-questions) before running the teacher or students.
+
+## Does a quiet residual group cost less to remove?
+
+**No, in this comparison.** The residual stream is the vector that carries information from one layer to the next. We [ranked twelve groups of 256 coordinates](ACTIVATIONS.md#can-we-narrow-the-shared-residual-while-keeping-every-head-and-feed-forward-channel) using the corrected 3.25B parent with its search adapter. This is a different starting model from Wide Joint. The goal was to find a single group we could remove everywhere. We recalculated the normalization for the smaller width at 52 points using 512 fitting histories, then checked predictions on 256 other histories.
+
+The smallest average change to the state and the smallest worst error on paired changes both picked group 11. That coincidence prevents us from giving either criterion credit over the other. On the check histories the prediction still favored group 11 over the random group. In the actual smaller models the result reversed.
+
+| File | Worst change error | Searches /192 | Gained | Lost | Reading /48 | Teacher searches missed |
+|---|---:|---:|---:|---:|---:|---:|
+| Intact parent | — | 136 | — | — | 41 | 56 |
+| Remove 11, both criteria | 0.07837 | 33 | 5 | 108 | 29 | 156 |
+| Remove 4, random control | 0.08308 | 75 | 6 | 67 | 37 | 115 |
+| Remove 0, highest predicted error | 0.50759 | 0 | 0 | 136 | 0 | 188 |
+| 120B teacher | — | 188 | — | — | 48 | — |
+
+The error column takes the worst of four mean relative squared errors on changes in the normalized vector. Each isolated estimate uses the original model's input to that layer. In the deployed models every layer receives an already changed input. The search scores come from independent choices in the same two simulated catalogs. Reopening the parent reproduced every recorded search and reading action. The local models had 24 tokens per action and the teacher had 768. Gained and Lost compare individual searches with the intact local parent.
+
+We verified every surviving weight after reopening the files. Each smaller model keeps all 26 layers, the original 128 dimensions per head, and all 8,448 feed-forward channels per layer. We removed the same coordinates from the tied token table, the normalization gains, the projections that read and write the residual stream, and the output rows of the adapter.
+
+| Deployment measure | Parent | Each smaller file |
+|---|---:|---:|
+| Residual width | 3,072 | 2,816 |
+| Stored parameters with adapter | 3,245,718,528 | 2,975,287,040 |
+| File bytes with adapter | 1,523,447,040 | 1,397,241,088 |
+| Runtime buffers on GB10, MiB | 3,370.27 | 3,248.43 |
+
+The recorded tool calls took 20.48 seconds for the parent, 14.51 for group 11, 21.25 for group 4 and 11.88 for group 0. The models made different numbers of calls. Shorter runs with failed searches cannot establish faster inference. Buffers are runtime allocations and do not measure peak system memory.
+
+**What can we repeat?** Both scoring methods identified a group with little measured activity. Neither protected the behaviors that matter here. The high-error control was catastrophic. One random alternative beating our choice rules out the prediction for these files. It cannot tell us which of the nine untested groups would perform best. The next comparison needs to track what the downstream weights do with a change.
+
+**Can the model replace a whole block with a small correction?** A separate exploratory CPU test used existing traces from two models, 3.25B and 2.39B. We tried to predict the effect of block 11 by measuring how much the residual had moved in its current direction between blocks 5 and 10. The correction reduced some reconstruction errors. Shuffling the scales between prompts came within 0.182 percentage points on all 18 comparisons. That leaves little evidence that the correction used anything specific to the prompt. The [aggregate tables](reports/cognition.md) include the controls. This analysis did not remove a block from a running model.
 
 ## What can we repeat across students and teachers?
 
@@ -13279,6 +13316,10 @@ Wide itself solved 74 and 82. On the check stations where the two answers should
 
 **Could we spend the same adapter budget more effectively?** We [allocated 100 directions over 25 layers](ACTIVATIONS.md#is-uniform-rank-a-bottleneck-in-transferring-attention-values) using eight fitting stations. The best allocation in the tested grid was four per layer for both students. On the remaining four fitting stations, increasing every layer to sixteen reduced relative squared error from 0.301 to 0.146 on Guided and 0.330 to 0.173 on Peak. These measurements cover three selected positions per layer and a guard, with earlier layers receiving donor help. The [independent test](ACTIVATIONS.md#does-a-closer-fit-to-attention-values-restore-decisions) asks whether the improvement survives when every layer has to work with the student's own activations.
 
+**What happened in the independent test?** The more accurate full fit made the students less able to answer. Guided dropped from 384 valid submissions and 180 correct complete replies to 76 valid and 22 complete. Peak went from 187 valid and 76 complete to zero of either. Both ranks solved zero complete conflict pairs on both students. The zero adapters reproduced the original replies. We can reject the predicted twelve-pair improvement even before considering the other controls.
+
+The fit measured error on just three of the 62 positions that received donor help. We have [registered a direct test of those three positions](ACTIVATIONS.md#did-we-train-on-the-positions-that-matter) against restoring the other 59. The current results leave open whether the problem is position selection, accumulating errors when the donor is absent, or both.
+
 ### Can we keep the better verdicts and the better citations?
 
 **Both combinations failed.** On the original check stations, combining the two models' best outputs after generation looked promising. To test deployment we [stored both edits in one model](ACTIVATIONS.md#can-the-earlier-verdict-and-the-newer-citations-coexist-in-one-file). The student made one decision and supplied its own citation. It had no second model. The zero edit reproduced the starting replies exactly. The matched controls and timing are in the [measurement tables](reports/cognition.md).
@@ -13293,6 +13334,24 @@ Wide itself solved 74 and 82. On the check stations where the two answers should
 Gains and losses count individual complete answers against the corresponding product. A pair requires both answers and both citations. Guided solved three more conflicting pairs while losing 24 on pairs that should agree. The longer-budget teacher solved all 384, leaving 80 and 179 teacher successes missing from the combined students.
 
 Each combination added 409,600 stored parameters and 822,528 bytes, bringing its model and adapter to 1,260,808,832 bytes. The larger file and the losses rule out replacing the product with either combination on these results. We retained them as experimental controls for autonomous searches and broader reasoning.
+
+### Can the same edit help reading and hurt search?
+
+**Yes, on Peak.** We used [two local catalogs with fixed responses](ACTIVATIONS.md#do-the-improved-citations-preserve-tool-use-and-broad-reasoning). In the search test the model has to choose which evidence to request. In the reading control it receives records directly. No private problem went to a live search engine. The starting students and the product had identical totals for both tests.
+
+| File | Search /192 | Gained | Lost | Teacher searches missed | Reading /48 | Reading lost | Both requests right /96 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Guided original | 32 | — | — | 156 | 4 | — | — |
+| Guided average only | 52 | 49 | 29 | 137 | 20 | 0 | 66 |
+| Guided combined | 52 | 49 | 29 | 137 | 20 | 0 | 65 |
+| Peak original | 13 | — | — | 175 | 15 | — | — |
+| Peak average only | 0 | 0 | 13 | 188 | 23 | 3 | 0 |
+| Peak combined | 0 | 0 | 13 | 188 | 23 | 3 | 0 |
+| 120B at 768 tokens | 188 | — | — | 0 | 48 | — | — |
+
+The last column checks the correct database request followed by the correct web request. It does not require the final answer. The two Peak edits made zero correct first database requests in these 96 cases. Guided made both requests correctly at least 65 times and still finished only 52 searches across the entire set. Finding the records and using them are separate problems.
+
+Guided's net gain of 20 hides the loss of 29 previously successful searches. It also lost 68 earlier successes on the 240 temperature judgments while gaining 43. The [full measurements](reports/cognition.md) separate individual actions, complete episodes, groups, and teacher misses. Neither layout met the conservation requirement.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

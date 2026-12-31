@@ -61,6 +61,13 @@ elif [[ "${1:-}" == "--value-product" ]]; then
 elif [[ "${1:-}" == "--value-sixteen" ]]; then
     script=dense_value_sixteen.py
     shift
+elif [[ "${1:-}" == "--stream-export" ]]; then
+    script=dense_stream_export.py
+    ram=6g
+    shift
+elif [[ "${1:-}" == "--stream-plan" ]]; then
+    script=dense_stream_plan.py
+    shift
 elif [[ "${1:-}" == "--value-ranks" ]]; then
     script=dense_value_ranks.py
     shift

@@ -26,6 +26,7 @@ import dense_operand_report as operands
 import dense_pair_report as pair_scan
 import dense_polar_report as polar
 import dense_preserve_report as preserve
+import dense_radial_audit as radial_audit
 import dense_ready_report as ready
 import dense_rebalance_margin as margins
 import dense_rebalance_scale as scale
@@ -39,6 +40,7 @@ import dense_search_check as policy_check
 import dense_search_report as search_policy
 import dense_selector_report as selector
 import dense_station_report as station
+import dense_stream_trial as stream_trial
 import dense_sufficiency_fit as sufficiency
 import dense_value_binding as value_binding
 import dense_value_draw_report as value_draw
@@ -48,6 +50,7 @@ import dense_value_order as value_order
 import dense_value_product as value_product
 import dense_value_ranks as value_ranks
 import dense_value_scope as value_scope
+import dense_value_sites as value_sites
 import dense_value_sixteen as value_sixteen
 import dense_value_tools as value_tools
 import dense_value_trial as value_trial
@@ -232,4 +235,9 @@ def report():
         *value_sixteen.report(),
         *value_tools.report(),
         *value_draw.report(),
+        *value_sites.report(),
+        *radial_audit.report(),
+        *stream_trial.p.plan.report(),
+        *stream_trial.p.report(),
+        *stream_trial.report(),
     ]

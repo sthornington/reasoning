@@ -55113,6 +55113,177 @@ Each timing includes 768 prompts per order. guided-23 failed the single-file tes
 | peak-23 | sixteen | 400 | 25 | 0.17305 | 0.06609 | 0.10670 | 0.00026 | 0.00891 | — | yes |
 | peak-23 | unrestricted | — | — | 0.12644 | 0.04439 | 0.08133 | 0.00073 | 0.00246 | — | — |
 
+**Does a lower activation error help a student acting alone?** [Rank sixteen on 25 layers](ACTIVATIONS.md#does-a-closer-fit-to-attention-values-restore-decisions). Four uses the earlier rank. Exchanged reverses just the target differences. Up compares complete conflict pairs with four across twelve stations. Gains and losses compare all 384 replies with the original. The two teacher columns count misses.
+
+| Layout | File | Valid | Correct | Cited | Solved | Conflict | Equal | Up | Gained | Lost | Missed 24 | Missed 768 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | guided-23-joint | 373 | 186 | 331 | 163 | 0 | 46 | — | 0 | 0 | 213 | 221 |
+| guided-23 | four | 384 | 192 | 365 | 180 | 0 | 48 | 0 | 18 | 1 | 196 | 204 |
+| guided-23 | zero | 373 | 186 | 331 | 163 | 0 | 46 | 0 | 0 | 0 | 213 | 221 |
+| guided-23 | full | 76 | 38 | 44 | 22 | 0 | 5 | 0 | 0 | 141 | 354 | 362 |
+| guided-23 | center | 206 | 145 | 158 | 112 | 9 | 8 | 4 | 67 | 118 | 266 | 272 |
+| peak-23 | peak-23-joint | 383 | 192 | 256 | 112 | 0 | 19 | — | 0 | 0 | 264 | 272 |
+| peak-23 | four | 187 | 96 | 165 | 76 | 0 | 17 | 0 | 34 | 70 | 300 | 308 |
+| peak-23 | zero | 383 | 192 | 256 | 112 | 0 | 19 | 0 | 0 | 0 | 264 | 272 |
+| peak-23 | full | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 112 | 376 | 384 |
+
+One timing includes 768 prompts.
+
+| File | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---:|---:|---:|---:|---:|
+| guided-23/guided-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 7665 | 26.06 |
+| guided-23/guided-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 7665 | 25.93 |
+| guided-23/four | first | 2632769536 | 1260808832 | 3334.90 | 7680 | 27.14 |
+| guided-23/four | reverse | 2632769536 | 1260808832 | 3334.90 | 7680 | 27.44 |
+| guided-23/zero | first | 2633998336 | 1263266432 | 3337.24 | 7665 | 27.71 |
+| guided-23/zero | reverse | 2633998336 | 1263266432 | 3337.24 | 7665 | 27.66 |
+| guided-23/full | first | 2633998336 | 1263266432 | 3337.24 | 5112 | 26.68 |
+| guided-23/full | reverse | 2633998336 | 1263266432 | 3337.24 | 5112 | 26.68 |
+| guided-23/center | first | 2633998336 | 1263266432 | 3337.24 | 6120 | 27.30 |
+| guided-23/center | reverse | 2633998336 | 1263266432 | 3337.24 | 6120 | 27.34 |
+| peak-23/peak-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.40 |
+| peak-23/peak-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.29 |
+| peak-23/four | first | 2632769536 | 1260808832 | 3334.90 | 5960 | 26.20 |
+| peak-23/four | reverse | 2632769536 | 1260808832 | 3334.90 | 5960 | 26.08 |
+| peak-23/zero | first | 2633998336 | 1263266432 | 3337.24 | 7676 | 26.82 |
+| peak-23/zero | reverse | 2633998336 | 1263266432 | 3337.24 | 7676 | 26.58 |
+| peak-23/full | first | 2633998336 | 1263266432 | 3337.24 | 1636 | 21.76 |
+| peak-23/full | reverse | 2633998336 | 1263266432 | 3337.24 | 1636 | 21.71 |
+
+**Did the value edit preserve independent searches and reading?** [Fixed simulated evidence environment](ACTIVATIONS.md#do-the-improved-citations-preserve-tool-use-and-broad-reasoning). Search scores 192 autonomous episodes, reading 48 supplied-record controls, cold 240 temperature judgments and month 384 date decisions. Gains and losses compare combined with product and the other files with Joint. Teacher, Missed, Extra and Missed groups use the longer budget. Short misses uses the 24-token teacher.
+
+| Layout | Fit | Skill | Solved | Gained | Lost | Teacher | Missed | Extra | Short misses | Groups | Missed groups |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | joint | search | 32 | 0 | 0 | 188 | 156 | 0 | 39 | 1 | 92 |
+| guided-23 | joint | reading | 4 | 0 | 0 | 48 | 44 | 0 | 29 | 0 | 24 |
+| guided-23 | joint | cold | 148 | 0 | 0 | 240 | 92 | 0 | 61 | 9 | 51 |
+| guided-23 | joint | month | 237 | 0 | 0 | 384 | 147 | 0 | 115 | 0 | 48 |
+| guided-23 | product | search | 32 | 0 | 0 | 188 | 156 | 0 | 39 | 1 | 92 |
+| guided-23 | product | reading | 4 | 0 | 0 | 48 | 44 | 0 | 29 | 0 | 24 |
+| guided-23 | product | cold | 148 | 0 | 0 | 240 | 92 | 0 | 61 | 9 | 51 |
+| guided-23 | product | month | 237 | 0 | 0 | 384 | 147 | 0 | 115 | 0 | 48 |
+| guided-23 | center | search | 52 | 49 | 29 | 188 | 137 | 1 | 32 | 2 | 91 |
+| guided-23 | center | reading | 20 | 16 | 0 | 48 | 28 | 0 | 14 | 3 | 21 |
+| guided-23 | center | cold | 123 | 43 | 68 | 240 | 117 | 0 | 117 | 0 | 60 |
+| guided-23 | center | month | 221 | 55 | 71 | 384 | 163 | 0 | 75 | 0 | 48 |
+| guided-23 | combined | search | 52 | 49 | 29 | 188 | 137 | 1 | 32 | 2 | 91 |
+| guided-23 | combined | reading | 20 | 16 | 0 | 48 | 28 | 0 | 14 | 3 | 21 |
+| guided-23 | combined | cold | 123 | 43 | 68 | 240 | 117 | 0 | 117 | 0 | 60 |
+| guided-23 | combined | month | 220 | 55 | 72 | 384 | 164 | 0 | 76 | 0 | 48 |
+| peak-23 | joint | search | 13 | 0 | 0 | 188 | 175 | 0 | 42 | 1 | 92 |
+| peak-23 | joint | reading | 15 | 0 | 0 | 48 | 33 | 0 | 21 | 0 | 24 |
+| peak-23 | joint | cold | 134 | 0 | 0 | 240 | 106 | 0 | 95 | 1 | 59 |
+| peak-23 | joint | month | 132 | 0 | 0 | 384 | 252 | 0 | 156 | 0 | 48 |
+| peak-23 | product | search | 13 | 0 | 0 | 188 | 175 | 0 | 42 | 1 | 92 |
+| peak-23 | product | reading | 15 | 0 | 0 | 48 | 33 | 0 | 21 | 0 | 24 |
+| peak-23 | product | cold | 134 | 0 | 0 | 240 | 106 | 0 | 95 | 1 | 59 |
+| peak-23 | product | month | 132 | 0 | 0 | 384 | 252 | 0 | 156 | 0 | 48 |
+| peak-23 | center | search | 0 | 0 | 13 | 188 | 188 | 0 | 47 | 0 | 93 |
+| peak-23 | center | reading | 23 | 11 | 3 | 48 | 25 | 0 | 20 | 2 | 22 |
+| peak-23 | center | cold | 116 | 13 | 31 | 240 | 124 | 0 | 114 | 1 | 59 |
+| peak-23 | center | month | 174 | 130 | 88 | 384 | 210 | 0 | 178 | 0 | 48 |
+| peak-23 | combined | search | 0 | 0 | 13 | 188 | 188 | 0 | 47 | 0 | 93 |
+| peak-23 | combined | reading | 23 | 11 | 3 | 48 | 25 | 0 | 20 | 2 | 22 |
+| peak-23 | combined | cold | 116 | 13 | 31 | 240 | 124 | 0 | 114 | 1 | 59 |
+| peak-23 | combined | month | 174 | 130 | 88 | 384 | 210 | 0 | 178 | 0 | 48 |
+
+The first three counts cover correct database and web starts and needless calls. The remaining counts cover 96 cases needing both tools. After a correct database start the model can request the right month, repeat the database, request another month or stop. The last outcome also includes invalid actions. guided-23 failed. peak-23 failed.
+
+| Layout | Fit | Database | Web | Extra | Database first | Both | Repeat | Wrong month | Other |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | joint | 60 | 15 | 41 | 51 | 49 | 0 | 0 | 2 |
+| guided-23 | product | 60 | 15 | 41 | 51 | 49 | 0 | 0 | 2 |
+| guided-23 | center | 128 | 7 | 10 | 86 | 66 | 0 | 0 | 20 |
+| guided-23 | combined | 126 | 7 | 10 | 85 | 65 | 0 | 0 | 20 |
+| peak-23 | joint | 3 | 22 | 22 | 2 | 2 | 0 | 0 | 0 |
+| peak-23 | product | 3 | 22 | 22 | 2 | 2 | 0 | 0 | 0 |
+| peak-23 | center | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| peak-23 | combined | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**How much reasoning survives both the width cut and the value edit?** [Seven deployments fixed before two new draws](ACTIVATIONS.md#do-the-improved-citations-preserve-tool-use-and-broad-reasoning). Count complete question pairs or successful games. The teacher controls its own stopping within 768 tokens. Each student has the same ceiling with a reserved final answer. Both student request orders must succeed. Evidence is supplied here. Autonomous search is scored separately.
+
+The 224 questions and 24 games are registered. The teacher comparison is pending.
+
+**Could a change in residual scale replace part of block 11?**
+
+This exploratory CPU replay reuses 1,023 sampled positions from 44 training prompts at each width. Fixed projects the change from block 5 to block 10 onto the block 10 state and subtracts one quarter of that projection. The coefficient was chosen after inspecting these traces. No model was exported and no decisions were measured.
+
+Each entry is squared error relative to deleting block 11, in percent. Lower is better. Constant fits one scale on the opposite half of the prompts at each width. Shuffle rotates the fixed scales between prompts within each task, stage and half. Reverse changes the sign. Centered removes the mean paired change separately in each half. The two logic contrasts use the same twelve pairs.
+
+The largest absolute gap between Fixed and Shuffle is 0.182 percentage points. The last column ranks the five methods by unrounded error, lowest first, using their initials.
+
+| Source | Group | Count | Delete | Fixed | Constant | Shuffle | Reverse | Rank |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| 3.25B | general earlier | 168 | 100.00 | 94.94 | 99.97 | 95.12 | 116.63 | F S C D R |
+| 3.25B | general opening | 8 | 100.00 | 92.94 | 100.04 | 93.00 | 119.13 | F S D C R |
+| 3.25B | tools earlier | 216 | 100.00 | 95.01 | 99.97 | 95.10 | 117.23 | F S C D R |
+| 3.25B | tools opening | 12 | 100.00 | 88.55 | 100.05 | 88.55 | 122.63 | S F D C R |
+| 3.25B | tools later | 91 | 100.00 | 93.04 | 100.04 | 93.12 | 117.24 | F S D C R |
+| 3.25B | logic earlier | 504 | 100.00 | 94.26 | 99.98 | 94.41 | 117.65 | F S C D R |
+| 3.25B | logic opening | 24 | 100.00 | 90.16 | 100.04 | 90.16 | 121.41 | F S D C R |
+| 3.25B | logic pairs | 12 | 100.00 | 91.91 | 100.03 | 91.90 | 112.88 | S F D C R |
+| 3.25B | logic centered | 12 | 100.00 | 92.69 | 100.02 | 92.62 | 111.23 | S F D C R |
+| 2.39B | general earlier | 168 | 100.00 | 95.66 | 99.95 | 95.75 | 118.86 | F S C D R |
+| 2.39B | general opening | 8 | 100.00 | 92.96 | 100.05 | 92.98 | 121.51 | F S D C R |
+| 2.39B | tools earlier | 216 | 100.00 | 95.46 | 99.95 | 95.56 | 119.37 | F S C D R |
+| 2.39B | tools opening | 12 | 100.00 | 87.77 | 100.06 | 87.78 | 127.99 | F S D C R |
+| 2.39B | tools later | 91 | 100.00 | 92.28 | 100.05 | 92.33 | 120.80 | F S D C R |
+| 2.39B | logic earlier | 504 | 100.00 | 94.91 | 99.95 | 94.98 | 121.24 | F S C D R |
+| 2.39B | logic opening | 24 | 100.00 | 88.46 | 100.06 | 88.46 | 129.92 | F S D C R |
+| 2.39B | logic pairs | 12 | 100.00 | 92.19 | 100.04 | 92.19 | 115.70 | F S D C R |
+| 2.39B | logic centered | 12 | 100.00 | 91.31 | 100.04 | 91.33 | 116.44 | F S D C R |
+
+**Can the residual stream lose a block of 256 coordinates?** [Remove one of twelve aligned groups](ACTIVATIONS.md#can-we-narrow-the-shared-residual-while-keeping-every-head-and-feed-forward-channel). Numbering starts at zero. State averages normalized squared errors at 52 reads over four history types. Worst takes the highest of their four mean errors on paired changes. Prompt, Half, End and Tool are held-out change errors. These isolated reads still receive the intact model’s inputs. The paired choice failed the comparison with the quiet and random choices.
+
+| Group | Choice | Fit state | Fit worst | Check state | Prompt | Half | End | Tool | Check worst |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | worst | 0.44463 | 0.51006 | 0.44488 | 0.17967 | 0.35454 | 0.50759 | 0.28400 | 0.50759 |
+| 1 | — | 0.07939 | 0.10994 | 0.07936 | 0.08542 | 0.08789 | 0.11131 | 0.08533 | 0.11131 |
+| 2 | — | 0.06779 | 0.08975 | 0.06788 | 0.08392 | 0.08506 | 0.08445 | 0.08989 | 0.08989 |
+| 3 | — | 0.06274 | 0.08415 | 0.06259 | 0.08394 | 0.08171 | 0.07505 | 0.08340 | 0.08394 |
+| 4 | random | 0.05906 | 0.08446 | 0.05909 | 0.08308 | 0.08100 | 0.06747 | 0.08173 | 0.08308 |
+| 5 | — | 0.05840 | 0.08260 | 0.05846 | 0.08231 | 0.08085 | 0.06372 | 0.08118 | 0.08231 |
+| 6 | — | 0.05521 | 0.08219 | 0.05522 | 0.08207 | 0.08069 | 0.05949 | 0.08019 | 0.08207 |
+| 7 | — | 0.05515 | 0.08107 | 0.05517 | 0.08113 | 0.07851 | 0.05862 | 0.07953 | 0.08113 |
+| 8 | — | 0.05227 | 0.08068 | 0.05232 | 0.08081 | 0.07844 | 0.05521 | 0.07773 | 0.08081 |
+| 9 | — | 0.05329 | 0.08020 | 0.05318 | 0.08009 | 0.07576 | 0.05421 | 0.07561 | 0.08009 |
+| 10 | — | 0.05109 | 0.08001 | 0.05095 | 0.08005 | 0.07590 | 0.05351 | 0.07591 | 0.08005 |
+| 11 | paired, quiet | 0.04962 | 0.07875 | 0.04951 | 0.07837 | 0.07712 | 0.05227 | 0.07415 | 0.07837 |
+
+**Actual files after reducing the shared width.** Counts include the attached adapter. All surviving base codes and adapter entries were checked after reloading. Paired and quiet are the same file. Reducing the residual width leaves every attention head and feed-forward channel in place.
+
+| Choice | Group | Width | Parameters | Bytes | Saved bytes |
+|---|---:|---:|---:|---:|---:|
+| parent | — | 3072 | 3245718528 | 1523447040 | 0 |
+| paired | 11 | 2816 | 2975287040 | 1397241088 | 126205952 |
+| random | 4 | 2816 | 2975287040 | 1397241088 | 126205952 |
+| worst | 0 | 2816 | 2975287040 | 1397241088 | 126205952 |
+
+**What survived when we reduced the residual width?** [Autonomous trials with each saved configuration](ACTIVATIONS.md#can-we-narrow-the-shared-residual-while-keeping-every-head-and-feed-forward-channel). Search covers 192 episodes and reading 48 controls. Students get 24 tokens per action and the teacher 768. The familiar reasoning panel has sixteen pairs per skill and 24 games, with 768 tokens per turn. Unaided sums six skills. Gains and losses compare with the parent. Missed and extra compare with the teacher.
+
+| File | Skill | Solved | Gained | Lost | Teacher | Missed | Extra |
+|---|---|---:|---:|---:|---:|---:|---:|
+| parent | search | 136 | 0 | 0 | 188 | 56 | 4 |
+| parent | reading | 41 | 0 | 0 | 48 | 7 | 0 |
+| paired | search | 33 | 5 | 108 | 188 | 156 | 1 |
+| paired | reading | 29 | 3 | 15 | 48 | 19 | 0 |
+| random | search | 75 | 6 | 67 | 188 | 115 | 2 |
+| random | reading | 37 | 2 | 6 | 48 | 11 | 0 |
+| worst | search | 0 | 0 | 136 | 188 | 188 | 0 |
+| worst | reading | 0 | 0 | 41 | 48 | 48 | 0 |
+| restore | search | 136 | 0 | 0 | 188 | 56 | 4 |
+| restore | reading | 41 | 0 | 0 | 48 | 7 | 0 |
+
+Buffers measure allocated model and runtime memory. Time sums generation calls.
+
+| File | Panel | Buffers MiB | Seconds |
+|---|---|---:|---:|
+| parent | tools | 3370.27 | 20.48 |
+| paired | tools | 3248.43 | 14.51 |
+| random | tools | 3248.43 | 21.25 |
+| worst | tools | 3248.43 | 11.88 |
+| restore | tools | 3370.27 | 20.74 |
+
 ### Can a short intervention sweep predict the best unmeasured pair?
 
 The [short sweep](ACTIVATIONS.md#how-much-of-a-pair-search-could-we-skip) simulates predicting one unmeasured intervention using combinations with two reference layers. Use fitting names only. Higher is better in both columns of scores because the loss is negated. The first search is exploratory. The rule for the 60 exchanges was specified before testing those exchanges.
