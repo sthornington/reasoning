@@ -478,8 +478,8 @@ def sequence_jobs():
                             import dense_card_union
                             import dense_clutter_capture
                             import dense_clutter_check
+                            import dense_clutter_control
                             import dense_clutter_fit
-                            import dense_clutter_trial
                             import dense_component
                             import dense_contrast
                             import dense_contrast_trial
@@ -1221,8 +1221,8 @@ def sequence_jobs():
                                     yield clutter_fits[0]
                                     yield clutter_caps[2]
                                     yield clutter_fits[1]
-                                    cl_test = list(dense_clutter_trial.jobs(verdict.BOUND))
-                                    cl_use = list(dense_clutter_trial.jobs(verdict.TRANSFER))
+                                    cl_test = list(dense_clutter_control.jobs(verdict.BOUND))
+                                    cl_use = list(dense_clutter_control.jobs(verdict.TRANSFER))
                                     yield cl_test[0]
                                     yield cl_use[0]
                                     extra_contexts = list(dense_clutter_check.jobs())
@@ -1241,14 +1241,23 @@ def sequence_jobs():
                                     yield cl_use[2]
                                     yield cl_use[6]
                                     yield mask_transfer[2]
+                                    yield cl_test[7]
+                                    yield cl_test[4]
+                                    yield cl_test[8]
+                                    yield extra_contexts[7]
+                                    yield extra_contexts[11]
+                                    play_23 = list(rebalance_runs.jobs(23, rebalance_runs.PLAY))
+                                    play_16 = list(rebalance_runs.jobs(16, rebalance_runs.PLAY))
+                                    yield play_23[0]
+                                    yield new_23[taught.PLAY][0]
+                                    cl_play = list(dense_clutter_control.jobs(dense_clutter_control.PLAY))
+                                    yield cl_play[0]
+                                    yield extra_contexts[13]
                                     yield from new_23[taught.CAPTURE][1:]
                                     yield from new_23[taught.FIT][1:]
                                     for index, work in enumerate(new_23[verdict.BOUND]):
                                         if index not in (3, 0, 12):
                                             yield work
-                                    play_23 = list(rebalance_runs.jobs(23, rebalance_runs.PLAY))
-                                    play_16 = list(rebalance_runs.jobs(16, rebalance_runs.PLAY))
-                                    yield play_23[0]
                                     yield budget_transfer[7]
                                     yield action_transfer[2]
                                     yield req_tools[1]
@@ -1258,9 +1267,9 @@ def sequence_jobs():
                                     for i in (12, 17, 22, 27):
                                         yield action_runs[i]
                                     yield from place[9:]
-                                    for j in (3, 4, 5, 7, 8, 9):
+                                    for j in (3, 5, 9):
                                         yield cl_test[j]
-                                    for j in (6, 7, 8, 10, 11, 12, 13):
+                                    for j in (6, 8, 10, 12):
                                         yield extra_contexts[j]
                                     yield from final_context[5:]
                                     yield from new_16[verdict.BOUND][3:]
@@ -1302,13 +1311,13 @@ def sequence_jobs():
                                     yield from parent_actions[14:]
                                     yield from dense_request_trial.jobs(dense_request_trial.PLAY)
                                     yield from dense_turn_trial.jobs(dense_turn_trial.PLAY)
-                                    yield from new_23[taught.PLAY]
+                                    yield from new_23[taught.PLAY][1:]
                                     yield from new_16[taught.PLAY]
                                     yield from new_23[verdict.TRANSFER][1:]
                                     yield from new_16[verdict.TRANSFER]
                                     for j in (3, 4, 5, 7, 8, 9):
                                         yield cl_use[j]
-                                    yield from dense_clutter_trial.jobs(dense_clutter_trial.PLAY)
+                                    yield from cl_play[1:]
                                     yield from dense_split_broad.jobs()
                                     yield from sorted_transfer[4:]
                                     for j, work in enumerate(budget_transfer):

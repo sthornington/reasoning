@@ -6,6 +6,7 @@ from types import SimpleNamespace
 
 import dense_action_report as actions
 import dense_clutter_check as check
+import dense_clutter_control as controls
 import dense_rebalance_margin as margin
 import dense_request_report as decisions
 import evidence_choice as evidence
@@ -249,7 +250,7 @@ def report():
     lines = summaries()
     links, shared = [], []
     for k in fit.FILES:
-        stage = check.trial.stage(k)
+        stage = controls.stage(k)
         for panel in t.PANELS:
             lines.extend(
                 v.replace(

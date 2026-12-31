@@ -160,3 +160,49 @@ class TokenContractTest(unittest.TestCase):
         for q, (prefix, label), seq in zip(questions, tagged, data, strict=True):
             self.assertEqual(prefix, seq)
             self.assertEqual(label, check.n.m.cases.WORDS[q["gold"]][0])
+
+
+class ControlRoutingTests(unittest.TestCase):
+    def test_only_short_teacher_target_switches_validator(self):
+        import dense_clutter_control as control
+
+        for panel in (*check.t.PANELS, control.PLAY):
+            for a, b in zip(check.trial.jobs(panel), control.jobs(panel), strict=True):
+                self.assertEqual(
+                    (a.marker, a.key, a.requires), (b.marker, b.key, b.requires)
+                )
+                if panel == check.t.BOUND and a.command[-2] == f.TEACHER:
+                    self.assertEqual(b.command[-4], control.SCRIPT)
+                    self.assertEqual(a.command[-3:], b.command[-3:])
+                else:
+                    self.assertEqual(a.command, b.command)
+
+    def test_teacher_reference_is_separate(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+
+        import dense_clutter_control as control
+
+        k = f.FILES[0]
+        evaluator = SimpleNamespace()
+        probe = SimpleNamespace(
+            layout=lambda k, arm, panel: ({"rule": arm}, ("file",)),
+            stages=lambda: (evaluator, None),
+        )
+        isolated = Mock()
+        isolated.stage.return_value = probe
+        control.stage.cache_clear()
+        try:
+            with patch.object(control.source.parent, "isolated", return_value=isolated):
+                stage = control.stage(k)
+                self.assertIs(stage.layout, evaluator.layout)
+                for arm in f.ARMS:
+                    cfg, files = stage.layout(k, arm, control.t.BOUND)
+                    self.assertEqual(files, ("file",))
+                    self.assertNotEqual(cfg["rule"], control.t.b.TEACHER)
+                    self.assertEqual("control" in cfg, arm == f.TEACHER)
+                    self.assertEqual(
+                        stage.layout(k, arm, control.t.TRANSFER)[0], {"rule": arm}
+                    )
+        finally:
+            control.stage.cache_clear()

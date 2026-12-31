@@ -49955,6 +49955,10 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | guided-23 | reading | 48 | 2 | – | 0 | 0 | 38 |
 | guided-23 | cold | 240 | 132 | 223 | 5 | 18 | 81 |
 | guided-23 | month | 384 | 174 | 265 | 0 | 1 | 180 |
+| best-23 | search | 192 | 46 | – | 7 | 13 | 94 |
+| best-23 | reading | 48 | 2 | – | 0 | 0 | 38 |
+| best-23 | cold | 240 | 90 | 178 | 0 | 16 | 121 |
+| best-23 | month | 384 | 133 | 182 | 0 | 1 | 221 |
 
 Kept and missed split the teacher's solved items or groups. Gains and losses count changes on the same subset relative to wide Dual.
 
@@ -49992,6 +49996,22 @@ Kept and missed split the teacher's solved items or groups. Gains and losses cou
 | guided-23 | month | Groups | 24 | 16 | 0 | 16 | 0 | 0 |
 | guided-23 | month | Items | 768 | 384 | 174 | 210 | 1 | 180 |
 | guided-23 | month | Groups | 768 | 48 | 0 | 48 | 0 | 17 |
+| best-23 | search | Items | 24 | 47 | 16 | 31 | 1 | 23 |
+| best-23 | search | Groups | 24 | 14 | 0 | 14 | 0 | 10 |
+| best-23 | search | Items | 768 | 188 | 45 | 143 | 13 | 91 |
+| best-23 | search | Groups | 768 | 93 | 6 | 87 | 2 | 46 |
+| best-23 | reading | Items | 24 | 33 | 2 | 31 | 0 | 28 |
+| best-23 | reading | Groups | 24 | 11 | 0 | 11 | 0 | 9 |
+| best-23 | reading | Items | 768 | 48 | 2 | 46 | 0 | 38 |
+| best-23 | reading | Groups | 768 | 24 | 0 | 24 | 0 | 17 |
+| best-23 | cold | Items | 24 | 161 | 35 | 126 | 3 | 104 |
+| best-23 | cold | Groups | 24 | 10 | 0 | 10 | 0 | 8 |
+| best-23 | cold | Items | 768 | 240 | 90 | 150 | 16 | 121 |
+| best-23 | cold | Groups | 768 | 60 | 0 | 60 | 0 | 27 |
+| best-23 | month | Items | 24 | 288 | 96 | 192 | 1 | 163 |
+| best-23 | month | Groups | 24 | 16 | 0 | 16 | 0 | 0 |
+| best-23 | month | Items | 768 | 384 | 133 | 251 | 1 | 221 |
+| best-23 | month | Groups | 768 | 48 | 0 | 48 | 0 | 17 |
 
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
@@ -50001,6 +50021,8 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | transfer | wide | unchanged | reverse | 3245718528 | 1523447040 | 3585.38 | 11223 | 62.75 |
 | transfer | guided-23 | guided-23 | first | 2632137728 | 1259541888 | 3333.69 | 12949 | 58.85 |
 | transfer | guided-23 | guided-23 | reverse | 2632137728 | 1259541888 | 3333.69 | 12949 | 58.87 |
+| transfer | best-23 | best-23 | first | 2632137728 | 1259541888 | 3333.69 | 11485 | 53.74 |
+| transfer | best-23 | best-23 | reverse | 2632137728 | 1259541888 | 3333.69 | 11485 | 53.42 |
 
 **Exported files at 16 groups per layer on average.** Retain stored weight codes and the corresponding columns of the rank-four adapter. Include the complete adapter in the deployment cost.
 
@@ -50141,6 +50163,7 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | peak-23 | original | 7 | 4 | 1 | 1 | 1 | 4 | 4 | 4 | 3 |
 | guided-23 | cut | 50 | 50 | 0 | 0 | 0 | 48 | 48 | 48 | 23 |
 | guided-23 | joint | 51 | 49 | 0 | 0 | 2 | 47 | 47 | 47 | 22 |
+| best-23 | cut | 68 | 53 | 0 | 15 | 0 | 52 | 46 | 52 | 34 |
 
 Changes are against the same physical file before teaching. All replies are generated independently.
 
@@ -50154,6 +50177,10 @@ Changes are against the same physical file before teaching. All replies are gene
 | guided-23 | joint | reading | 4 | 0 | 2 | 0 | 0 | 0 |
 | guided-23 | joint | cold | 148 | 9 | 54 | 38 | 7 | 3 |
 | guided-23 | joint | month | 237 | 0 | 76 | 13 | 0 | 0 |
+| best-23 | cut | search | 46 | 7 | 0 | 0 | 0 | 0 |
+| best-23 | cut | reading | 2 | 0 | 0 | 0 | 0 | 0 |
+| best-23 | cut | cold | 90 | 0 | 0 | 0 | 0 | 0 |
+| best-23 | cut | month | 133 | 0 | 0 | 0 | 0 | 0 |
 
 Count teacher successes missed by the student at each teacher budget.
 
@@ -50175,6 +50202,14 @@ Count teacher successes missed by the student at each teacher budget.
 | guided-23 | joint | cold | 768 | 240 | 92 | 60 | 51 |
 | guided-23 | joint | month | 24 | 288 | 115 | 16 | 16 |
 | guided-23 | joint | month | 768 | 384 | 147 | 48 | 48 |
+| best-23 | cut | search | 24 | 47 | 31 | 14 | 14 |
+| best-23 | cut | search | 768 | 188 | 143 | 93 | 87 |
+| best-23 | cut | reading | 24 | 33 | 31 | 11 | 11 |
+| best-23 | cut | reading | 768 | 48 | 46 | 24 | 24 |
+| best-23 | cut | cold | 24 | 161 | 126 | 10 | 10 |
+| best-23 | cut | cold | 768 | 240 | 150 | 60 | 60 |
+| best-23 | cut | month | 24 | 288 | 192 | 16 | 16 |
+| best-23 | cut | month | 768 | 384 | 251 | 48 | 48 |
 
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
@@ -50190,7 +50225,9 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | guided-16 | cut | 78 | 2 | 2 | 2 | 0 |
 | guided-16 | joint | 0 | 40 | 80 | 40 | 0 |
 | reverse-16 | cut | 80 | 0 | 0 | 0 | 0 |
+| reverse-16 | joint | 78 | 2 | 2 | 2 | 0 |
 | best-16 | cut | 80 | 0 | 0 | 0 | 0 |
+| best-16 | joint | 16 | 37 | 64 | 37 | 0 |
 
 Changes are against the same physical file before teaching. All replies are generated independently.
 
@@ -50199,7 +50236,9 @@ Changes are against the same physical file before teaching. All replies are gene
 | guided-16 | cut | comparisons | 2 | 0 | 0 | 0 | 0 | 0 |
 | guided-16 | joint | comparisons | 40 | 0 | 40 | 2 | 0 | 0 |
 | reverse-16 | cut | comparisons | 0 | 0 | 0 | 0 | 0 | 0 |
+| reverse-16 | joint | comparisons | 2 | 0 | 2 | 0 | 0 | 0 |
 | best-16 | cut | comparisons | 0 | 0 | 0 | 0 | 0 | 0 |
+| best-16 | joint | comparisons | 37 | 0 | 37 | 0 | 0 | 0 |
 
 Count teacher successes missed by the student at each teacher budget.
 
@@ -50211,8 +50250,12 @@ Count teacher successes missed by the student at each teacher budget.
 | guided-16 | joint | comparisons | 768 | 80 | 40 | 20 | 20 |
 | reverse-16 | cut | comparisons | 24 | 59 | 59 | 7 | 7 |
 | reverse-16 | cut | comparisons | 768 | 80 | 80 | 20 | 20 |
+| reverse-16 | joint | comparisons | 24 | 59 | 57 | 7 | 7 |
+| reverse-16 | joint | comparisons | 768 | 80 | 78 | 20 | 20 |
 | best-16 | cut | comparisons | 24 | 59 | 59 | 7 | 7 |
 | best-16 | cut | comparisons | 768 | 80 | 80 | 20 | 20 |
+| best-16 | joint | comparisons | 24 | 59 | 32 | 7 | 7 |
+| best-16 | joint | comparisons | 768 | 80 | 43 | 20 | 20 |
 
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
@@ -50220,6 +50263,10 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 |---|---|---|---|---:|---:|---:|---:|---:|
 | comparisons | guided-16 | joint | first | 2202860544 | 1075266944 | 3157.95 | 2400 | 9.42 |
 | comparisons | guided-16 | joint | reverse | 2202860544 | 1075266944 | 3157.95 | 2400 | 9.34 |
+| comparisons | reverse-16 | joint | first | 2202803200 | 1075152256 | 3157.84 | 1643 | 10.03 |
+| comparisons | reverse-16 | joint | reverse | 2202803200 | 1075152256 | 3157.84 | 1643 | 9.91 |
+| comparisons | best-16 | joint | first | 2202803200 | 1075152256 | 3157.84 | 2513 | 9.67 |
+| comparisons | best-16 | joint | reverse | 2202803200 | 1075152256 | 3157.84 | 2513 | 9.56 |
 
 **What changes a decision after the right calls?** [Replay the last action](ACTIVATIONS.md#why-does-a-correct-search-still-end-with-yes) on 96 known questions after supplying both lookups. Sentence uses the question template seen during training. Cards removed drops the two irrelevant cards. Both combines these changes. Gained and Lost compare with the unchanged final history on the same file. A group requires all four decisions on an exhibit. This is a reading test.
 
@@ -50303,6 +50350,8 @@ Paired changes from Shipping to Cards. The approximate 95% intervals for net cha
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | guided-23 | joint | comparisons | 65 | 11 | 0 | 0 | 0 | 0 |
 | guided-23 | match | comparisons | 67 | 11 | 3 | 1 | 1 | 1 |
+| guided-23 | mean | comparisons | 64 | 10 | 0 | 1 | 0 | 1 |
+| guided-23 | teacher | comparisons | 22 | 2 | 1 | 44 | 0 | 9 |
 
 Teacher successes missed by each deployment at each teacher token budget.
 
@@ -50312,6 +50361,10 @@ Teacher successes missed by each deployment at each teacher token budget.
 | guided-23 | joint | comparisons | 768 | 80 | 15 | 20 | 9 |
 | guided-23 | match | comparisons | 24 | 59 | 2 | 7 | 0 |
 | guided-23 | match | comparisons | 768 | 80 | 13 | 20 | 9 |
+| guided-23 | mean | comparisons | 24 | 59 | 5 | 7 | 2 |
+| guided-23 | mean | comparisons | 768 | 80 | 16 | 20 | 10 |
+| guided-23 | teacher | comparisons | 24 | 59 | 42 | 7 | 6 |
+| guided-23 | teacher | comparisons | 768 | 80 | 58 | 20 | 18 |
 
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
@@ -50321,6 +50374,10 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | guided-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.95 |
 | comparisons | guided-23 | match | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.94 |
 | comparisons | guided-23 | match | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.88 |
+| comparisons | guided-23 | mean | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.05 |
+| comparisons | guided-23 | mean | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.96 |
+| comparisons | guided-23 | teacher | first | 2632359936 | 1259986304 | 3334.12 | 4938 | 13.99 |
+| comparisons | guided-23 | teacher | reverse | 2632359936 | 1259986304 | 3334.12 | 4938 | 14.18 |
 
 **Completed decisions after the paired context correction.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
 
@@ -50334,6 +50391,10 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | guided-23 | match | reading | 9 | 0 | 5 | 0 | 0 | 0 |
 | guided-23 | match | cold | 166 | 14 | 34 | 16 | 7 | 2 |
 | guided-23 | match | month | 228 | 0 | 48 | 57 | 0 | 0 |
+| guided-23 | mean | search | 40 | 6 | 10 | 2 | 6 | 1 |
+| guided-23 | mean | reading | 4 | 0 | 0 | 0 | 0 | 0 |
+| guided-23 | mean | cold | 154 | 11 | 7 | 1 | 2 | 0 |
+| guided-23 | mean | month | 236 | 0 | 4 | 5 | 0 | 0 |
 
 First calls require the correct tool and argument. Unneeded counts reading questions with an unnecessary initial call.
 
@@ -50341,6 +50402,7 @@ First calls require the correct tool and argument. Unneeded counts reading quest
 |---|---|---:|---:|---:|
 | guided-23 | joint | 60 | 15 | 41 |
 | guided-23 | match | 59 | 14 | 30 |
+| guided-23 | mean | 60 | 16 | 41 |
 
 On the 96 two-call searches, count correct first card requests. Classify the next move on those same starts. Both requires the correct month in the web request. Repeat means another card request. Other includes invalid actions and early answers.
 
@@ -50348,6 +50410,7 @@ On the 96 two-call searches, count correct first card requests. Classify the nex
 |---|---|---:|---:|---:|---:|---:|
 | guided-23 | joint | 51 | 49 | 0 | 0 | 2 |
 | guided-23 | match | 50 | 42 | 0 | 0 | 8 |
+| guided-23 | mean | 51 | 48 | 0 | 0 | 3 |
 
 Teacher successes missed by each deployment at each teacher token budget.
 
@@ -50369,6 +50432,14 @@ Teacher successes missed by each deployment at each teacher token budget.
 | guided-23 | match | cold | 768 | 240 | 74 | 60 | 46 |
 | guided-23 | match | month | 24 | 288 | 130 | 16 | 16 |
 | guided-23 | match | month | 768 | 384 | 156 | 48 | 48 |
+| guided-23 | mean | search | 24 | 47 | 38 | 14 | 14 |
+| guided-23 | mean | search | 768 | 188 | 148 | 93 | 87 |
+| guided-23 | mean | reading | 24 | 33 | 29 | 11 | 11 |
+| guided-23 | mean | reading | 768 | 48 | 44 | 24 | 24 |
+| guided-23 | mean | cold | 24 | 161 | 54 | 10 | 8 |
+| guided-23 | mean | cold | 768 | 240 | 86 | 60 | 49 |
+| guided-23 | mean | month | 24 | 288 | 111 | 16 | 16 |
+| guided-23 | mean | month | 768 | 384 | 148 | 48 | 48 |
 
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
@@ -50378,6 +50449,8 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | transfer | guided-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 12759 | 57.36 |
 | transfer | guided-23 | match | first | 2632359936 | 1259986304 | 3334.12 | 11984 | 54.90 |
 | transfer | guided-23 | match | reverse | 2632359936 | 1259986304 | 3334.12 | 11984 | 54.90 |
+| transfer | guided-23 | mean | first | 2632359936 | 1259986304 | 3334.12 | 12882 | 58.66 |
+| transfer | guided-23 | mean | reverse | 2632359936 | 1259986304 | 3334.12 | 12882 | 58.55 |
 
 **Completed decisions after the paired context correction.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
 
@@ -50404,12 +50477,72 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | peak-23 | match | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.98 |
 | comparisons | peak-23 | match | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.80 |
 
+**Completed decisions after the paired context correction.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
+
+| File | Rule | Task | Correct | Groups | Gained | Lost | Groups gained | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| peak-23 | joint | search | 13 | 1 | 0 | 0 | 0 | 0 |
+| peak-23 | joint | reading | 15 | 0 | 0 | 0 | 0 | 0 |
+| peak-23 | joint | cold | 134 | 1 | 0 | 0 | 0 | 0 |
+| peak-23 | joint | month | 132 | 0 | 0 | 0 | 0 | 0 |
+| peak-23 | match | search | 14 | 1 | 2 | 1 | 0 | 0 |
+| peak-23 | match | reading | 17 | 0 | 4 | 2 | 0 | 0 |
+| peak-23 | match | cold | 133 | 5 | 19 | 20 | 5 | 1 |
+| peak-23 | match | month | 151 | 0 | 38 | 19 | 0 | 0 |
+
+First calls require the correct tool and argument. Unneeded counts reading questions with an unnecessary initial call.
+
+| File | Rule | FACT /144 | WEB /48 | Unneeded /48 |
+|---|---|---:|---:|---:|
+| peak-23 | joint | 3 | 22 | 22 |
+| peak-23 | match | 4 | 24 | 15 |
+
+On the 96 two-call searches, count correct first card requests. Classify the next move on those same starts. Both requires the correct month in the web request. Repeat means another card request. Other includes invalid actions and early answers.
+
+| File | Rule | Card /96 | Both | Repeat | Wrong month | Other |
+|---|---|---:|---:|---:|---:|---:|
+| peak-23 | joint | 2 | 2 | 0 | 0 | 0 |
+| peak-23 | match | 3 | 2 | 0 | 0 | 1 |
+
+Teacher successes missed by each deployment at each teacher token budget.
+
+| File | Rule | Task | Budget | Teacher | Missed | Teacher groups | Missed groups |
+|---|---|---|---:|---:|---:|---:|---:|
+| peak-23 | joint | search | 24 | 47 | 42 | 14 | 14 |
+| peak-23 | joint | search | 768 | 188 | 175 | 93 | 92 |
+| peak-23 | joint | reading | 24 | 33 | 21 | 11 | 11 |
+| peak-23 | joint | reading | 768 | 48 | 33 | 24 | 24 |
+| peak-23 | joint | cold | 24 | 161 | 95 | 10 | 10 |
+| peak-23 | joint | cold | 768 | 240 | 106 | 60 | 59 |
+| peak-23 | joint | month | 24 | 288 | 156 | 16 | 16 |
+| peak-23 | joint | month | 768 | 384 | 252 | 48 | 48 |
+| peak-23 | match | search | 24 | 47 | 43 | 14 | 14 |
+| peak-23 | match | search | 768 | 188 | 174 | 93 | 92 |
+| peak-23 | match | reading | 24 | 33 | 21 | 11 | 11 |
+| peak-23 | match | reading | 768 | 48 | 31 | 24 | 24 |
+| peak-23 | match | cold | 24 | 161 | 103 | 10 | 9 |
+| peak-23 | match | cold | 768 | 240 | 107 | 60 | 55 |
+| peak-23 | match | month | 24 | 288 | 148 | 16 | 16 |
+| peak-23 | match | month | 768 | 384 | 233 | 48 | 48 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| transfer | peak-23 | joint | first | 2632359936 | 1259986304 | 3334.12 | 10205 | 44.21 |
+| transfer | peak-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 10205 | 44.23 |
+| transfer | peak-23 | match | first | 2632359936 | 1259986304 | 3334.12 | 9873 | 42.88 |
+| transfer | peak-23 | match | reverse | 2632359936 | 1259986304 | 3334.12 | 9873 | 42.76 |
+
 **What followed two correct requests?** Count starts and second actions on 96 two-call searches. The final four columns cover searches with both calls correct.
 
 | File | Rule | First | Both | Repeat | Wrong month | Other | Answer | YES | Cited | Correct |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | guided-23 | joint | 51 | 49 | 0 | 0 | 2 | 47 | 47 | 47 | 22 |
 | guided-23 | match | 50 | 42 | 0 | 0 | 8 | 41 | 16 | 41 | 26 |
+| guided-23 | mean | 51 | 48 | 0 | 0 | 3 | 46 | 37 | 46 | 30 |
+| peak-23 | joint | 2 | 2 | 0 | 0 | 0 | 2 | 2 | 2 | 1 |
+| peak-23 | match | 3 | 2 | 0 | 0 | 1 | 2 | 2 | 2 | 1 |
 
 Early counts answers after only the first correct call. Compare decisions on histories both files actually reached. The last two columns count changes in which histories were reached. Each comparison uses Joint as the reference.
 
@@ -50417,6 +50550,9 @@ Early counts answers after only the first correct call. Compare decisions on his
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | guided-23 | joint | 2 | 49 | 22 | 22 | 0 | 0 | 0 | 0 |
 | guided-23 | match | 7 | 42 | 19 | 26 | 16 | 9 | 0 | 7 |
+| guided-23 | mean | 3 | 48 | 21 | 30 | 9 | 0 | 0 | 1 |
+| peak-23 | joint | 0 | 2 | 1 | 1 | 0 | 0 | 0 | 0 |
+| peak-23 | match | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 1 |
 
 **Can the weight change handle new exhibits?** [Compare three contexts](ACTIVATIONS.md#does-the-response-repair-survive-new-exhibits) with 96 held-out questions each. A correct reply requires both the right verdict and the two citations. Each group requires all eight answers on one exhibit, varying the relevant value, irrelevant value and wording. The model receives both results.
 
@@ -50434,6 +50570,12 @@ Early counts answers after only the first correct call. Compare decisions on his
 | peak-23-match | original | 96 | 29 | 57 | 96 | 57 | 0 |
 | peak-23-match | cards | 96 | 35 | 55 | 95 | 54 | 0 |
 | peak-23-match | shipping | 96 | 27 | 53 | 96 | 53 | 0 |
+| guided-23-mean | original | 96 | 13 | 55 | 96 | 55 | 0 |
+| guided-23-mean | cards | 96 | 14 | 50 | 96 | 50 | 0 |
+| guided-23-mean | shipping | 96 | 10 | 54 | 96 | 54 | 0 |
+| guided-23-teacher | original | 1 | 1 | 1 | 1 | 1 | 0 |
+| guided-23-teacher | cards | 8 | 0 | 4 | 8 | 4 | 0 |
+| guided-23-teacher | shipping | 5 | 0 | 3 | 5 | 3 | 0 |
 
 Changes compare against Joint at the same width and in the same context. The approximate 95% interval for net answers resamples the twelve exhibits together with all their variants 1,000 times.
 
@@ -50451,6 +50593,12 @@ Changes compare against Joint at the same width and in the same context. The app
 | peak-23-match | original | 9 | 13 | -10 to 2 | 0 | 0 |
 | peak-23-match | cards | 27 | 22 | -5 to 15 | 0 | 0 |
 | peak-23-match | shipping | 24 | 27 | -9 to 2 | 0 | 0 |
+| guided-23-mean | original | 0 | 2 | -6 to 0 | 0 | 0 |
+| guided-23-mean | cards | 18 | 22 | -8 to 0 | 0 | 0 |
+| guided-23-mean | shipping | 13 | 18 | -11 to 0 | 0 | 0 |
+| guided-23-teacher | original | 1 | 57 | -61 to -50 | 0 | 0 |
+| guided-23-teacher | cards | 0 | 50 | -58 to -40 | 0 | 0 |
+| guided-23-teacher | shipping | 2 | 58 | -62 to -50 | 0 | 0 |
 
 | Deployment | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
 |---|---|---:|---:|---:|---:|---:|
@@ -50462,6 +50610,10 @@ Changes compare against Joint at the same width and in the same context. The app
 | guided-23-match | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.88 |
 | peak-23-match | first | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.86 |
 | peak-23-match | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 13.72 |
+| guided-23-mean | first | 2632359936 | 1259986304 | 3334.12 | 2880 | 14.17 |
+| guided-23-mean | reverse | 2632359936 | 1259986304 | 3334.12 | 2880 | 14.10 |
+| guided-23-teacher | first | 2632359936 | 1259986304 | 3334.12 | 6668 | 17.57 |
+| guided-23-teacher | reverse | 2632359936 | 1259986304 | 3334.12 | 6668 | 17.72 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

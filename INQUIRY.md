@@ -12194,6 +12194,20 @@ The number of YES answers on the extra-card prompts went from 54 to 16 on Guided
 
 The complete Guided runs over these 288 prompts used 3,334.1 MiB of runner buffers both times. Its two passes took 14.3 and 14.0 seconds before the edit and 14.1 and 13.9 seconds after. Peak took 13.8 and 13.7 seconds before and 13.9 and 13.7 after. The times exclude loading. These small differences do not establish a speed change.
 
+### Did the student need different corrections for each question?
+
+**An average shift recovered more complete searches.** We used the same prompts and constrained projection but gave every training case the average target shift. This still produces a learned weight update whose effect can vary by prompt. The numbers below compare Guided with its original Joint adapter.
+
+| Training target | Searches /192 | Gained | Lost | Reading /48 | Changed measurements /240 | Month /384 |
+|---|---:|---:|---:|---:|---:|---:|
+| Joint before correction | 32 | 0 | 0 | 4 | 148 | 237 |
+| Match each clean margin | 36 | 23 | 19 | 9 | 166 | 228 |
+| Mean shift | 40 | 10 | 2 | 4 | 154 | 236 |
+
+On the 48 two-call histories reached by both Joint and Mean, complete answers rose from 21 to 30. All nine newly correct answers were negative verdicts. No correct decision was lost on that subset. Mean still missed 148 of the 188 searches solved by the deliberating teacher. It also fell from 54 to 50 on the 96 fresh questions with extra cards. Peak with Match gained two searches and lost one, reaching 14 of 192. These results rule out attributing the improvement in search to the individual matching signal alone.
+
+A separate control directly targeted the 120B teacher's verdict with a fixed margin on the extra-card training prompts. It had a projected score of 160/160 there. Guided then reached its output limit on 127 of the original 160 shorter training questions. On the four development exhibits it completed 22 decisions correctly out of 80. This motivates [checking the rest of the generated answer](ACTIVATIONS.md#can-two-protected-digits-prevent-a-verdict-from-interrupting-a-citation).
+
 ### Does getting a valid answer back mean the reasoning survived?
 
 **No complete group survived in the 2.20B mean allocation on the four check exhibits.** The unedited model kept trying to search. Teaching full replies gave 16 correct answers, yet only 32 replies were valid submissions. On 160 fitting prompts the measured features predicted a preference for the right verdict over the opposite one 126 times. Only three times did either score reach the original winning score. That suggested [teaching when to stop separately from which verdict to choose](ACTIVATIONS.md#does-separating-the-decision-to-answer-from-the-polarity-improve-the-small-export).
