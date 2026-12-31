@@ -53141,6 +53141,67 @@ Gained and Lost compare each file with the corresponding 120B paired product bef
 | File | Rule | Measure | Before | After | Gained | Lost | Teacher | Missed | Extra |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | guided-23 | states | comparisons | 65 | 65 | 0 | 0 | 80 | 15 | 0 |
+| guided-23 | states | search | 32 | 11 | 1 | 22 | 188 | 177 | 0 |
+| guided-23 | states | reading | 4 | 5 | 3 | 2 | 48 | 43 | 0 |
+| guided-23 | states | cold | 148 | 148 | 0 | 0 | 240 | 92 | 0 |
+| guided-23 | states | month | 237 | 236 | 0 | 1 | 384 | 148 | 0 |
+| guided-23 | states | two calls | 49 | 2 | 0 | 47 | — | — | — |
+| guided-23 | states | two correct | 22 | 1 | 0 | 21 | — | — | — |
+| guided-23 | states | depth solved | 344 | 344 | 0 | 0 | 384 | 40 | 0 |
+| guided-23 | states | depth conflict | 68 | 68 | 0 | 0 | 96 | 28 | 0 |
+| guided-23 | states | depth cited | 354 | 354 | 0 | 0 | 384 | 30 | 0 |
+
+**Complete independent submissions for the water depth test.** Each model receives both reports. The last 384 prompts count. A pair needs the correct verdict, station card and measurement on both prompts. Conflict and Equal switch the card month. Stable changes the unrelated reading alone. Question reverses the relation. Stations require all 32. Costs include the first twelve stations and show both generation orders on the students.
+
+| File | Valid | Verdict | Depth | Both citations | Correct | Conflict /96 | Equal /96 | Stable /192 | Question /192 | Stations /12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide-joint | 384 | 341 | 384 | 384 | 341 | 83 | 68 | 151 | 149 | 1 |
+| guided-23-joint | 373 | 186 | 332 | 331 | 163 | 0 | 46 | 69 | 0 | 0 |
+| peak-23-joint | 383 | 192 | 256 | 256 | 112 | 0 | 19 | 43 | 0 | 0 |
+| guided-23-states | 378 | 367 | 355 | 354 | 344 | 68 | 86 | 157 | 153 | 0 |
+| 120B 24 | 384 | 376 | 384 | 384 | 376 | 95 | 90 | 185 | 184 | 7 |
+| 120B 768 | 384 | 384 | 384 | 384 | 384 | 96 | 96 | 192 | 192 | 12 |
+
+| File | Order or budget | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---:|---:|---:|---:|---:|
+| wide-joint | first | 3246041088 | 1524092160 | 3585.99 | 7680 | 29.66 |
+| wide-joint | reverse | 3246041088 | 1524092160 | 3585.99 | 7680 | 29.93 |
+| guided-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 7665 | 26.06 |
+| guided-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 7665 | 25.93 |
+| peak-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.40 |
+| peak-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 7676 | 25.29 |
+| guided-23-states | first | 2632359936 | 1259986304 | 3334.12 | 7669 | 26.52 |
+| guided-23-states | reverse | 2632359936 | 1259986304 | 3334.12 | 7669 | 26.70 |
+| 120B | 24 | — | — | — | 7680 | 132.86 |
+| 120B | 768 | — | — | — | 102288 | 868.23 |
+
+| File | Reference | Correct | Missed | Conflict | Missed | Stable | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|
+| wide-joint | 120B 24 | 376 | 40 | 95 | 12 | 185 | 38 |
+| wide-joint | 120B 768 | 384 | 43 | 96 | 13 | 192 | 41 |
+| guided-23-joint | wide-joint | 341 | 195 | 83 | 83 | 151 | 96 |
+| guided-23-joint | 120B 24 | 376 | 213 | 95 | 95 | 185 | 116 |
+| guided-23-joint | 120B 768 | 384 | 221 | 96 | 96 | 192 | 123 |
+| peak-23-joint | wide-joint | 341 | 246 | 83 | 83 | 151 | 120 |
+| peak-23-joint | 120B 24 | 376 | 264 | 95 | 95 | 185 | 142 |
+| peak-23-joint | 120B 768 | 384 | 272 | 96 | 96 | 192 | 149 |
+| guided-23-states | wide-joint | 341 | 37 | 83 | 28 | 151 | 31 |
+| guided-23-states | 120B 24 | 376 | 40 | 95 | 28 | 185 | 35 |
+| guided-23-states | 120B 768 | 384 | 40 | 96 | 28 | 192 | 35 |
+
+**Did a changed answer follow the same two correct requests?** On the 96 searches requiring both calls, Both counts correct searches for a card and then its measurement. Shared compares with Joint. New and Missing count changed access to evidence. Gained and Lost count changes in complete decisions on shared histories only. The last two counts are correct decisions on new and missing histories respectively.
+
+| File | Rule | Card | Both | Submitted | YES | Cited | Right | Shared | New | Missing | Gained | Lost | Right on new | Right on missing |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | joint | 51 | 49 | 47 | 47 | 47 | 22 | 49 | 0 | 0 | 0 | 0 | 0 | 0 |
+| guided-23 | states | 2 | 2 | 2 | 2 | 2 | 1 | 2 | 0 | 47 | 0 | 0 | 0 | 21 |
+
+Same counts identical action sequences across all 192 searches and 48 reading controls, checked in both orders.
+
+| File | Rule | Same /240 | Changed |
+|---|---|---:|---:|
+| guided-23 | joint | 240 | 0 |
+| guided-23 | states | 158 | 82 |
 
 **Completed decisions after changing the search policy.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
 
@@ -53166,6 +53227,63 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | guided-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.95 |
 | comparisons | guided-23 | states | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.16 |
 | comparisons | guided-23 | states | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.04 |
+
+**Completed decisions after changing the search policy.** Compare with Joint for the same file. Comparisons cover the last four exhibits. All panels require replay in both orders. Keep search and reading separate.
+
+| File | Rule | Task | Correct | Groups | Gained | Lost | Groups gained | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| guided-23 | joint | search | 32 | 1 | 0 | 0 | 0 | 0 |
+| guided-23 | joint | reading | 4 | 0 | 0 | 0 | 0 | 0 |
+| guided-23 | joint | cold | 148 | 9 | 0 | 0 | 0 | 0 |
+| guided-23 | joint | month | 237 | 0 | 0 | 0 | 0 | 0 |
+| guided-23 | states | search | 11 | 1 | 1 | 22 | 0 | 0 |
+| guided-23 | states | reading | 5 | 0 | 3 | 2 | 0 | 0 |
+| guided-23 | states | cold | 148 | 9 | 0 | 0 | 0 | 0 |
+| guided-23 | states | month | 236 | 0 | 0 | 1 | 0 | 0 |
+
+First calls require the correct tool and argument. Unneeded counts reading questions with an unnecessary initial call.
+
+| File | Rule | FACT /144 | WEB /48 | Unneeded /48 |
+|---|---|---:|---:|---:|
+| guided-23 | joint | 60 | 15 | 41 |
+| guided-23 | states | 3 | 17 | 38 |
+
+On the 96 two-call searches, count correct first card requests. Classify the next move on those same starts. Both requires the correct month in the web request. Repeat means another card request. Other includes invalid actions and early answers.
+
+| File | Rule | Card /96 | Both | Repeat | Wrong month | Other |
+|---|---|---:|---:|---:|---:|---:|
+| guided-23 | joint | 51 | 49 | 0 | 0 | 2 |
+| guided-23 | states | 2 | 2 | 0 | 0 | 0 |
+
+Teacher successes missed by each deployment at each teacher token budget.
+
+| File | Rule | Task | Budget | Teacher | Missed | Teacher groups | Missed groups |
+|---|---|---|---:|---:|---:|---:|---:|
+| guided-23 | joint | search | 24 | 47 | 39 | 14 | 13 |
+| guided-23 | joint | search | 768 | 188 | 156 | 93 | 92 |
+| guided-23 | joint | reading | 24 | 33 | 29 | 11 | 11 |
+| guided-23 | joint | reading | 768 | 48 | 44 | 24 | 24 |
+| guided-23 | joint | cold | 24 | 161 | 61 | 10 | 8 |
+| guided-23 | joint | cold | 768 | 240 | 92 | 60 | 51 |
+| guided-23 | joint | month | 24 | 288 | 115 | 16 | 16 |
+| guided-23 | joint | month | 768 | 384 | 147 | 48 | 48 |
+| guided-23 | states | search | 24 | 47 | 43 | 14 | 13 |
+| guided-23 | states | search | 768 | 188 | 177 | 93 | 92 |
+| guided-23 | states | reading | 24 | 33 | 29 | 11 | 11 |
+| guided-23 | states | reading | 768 | 48 | 43 | 24 | 24 |
+| guided-23 | states | cold | 24 | 161 | 61 | 10 | 8 |
+| guided-23 | states | cold | 768 | 240 | 92 | 60 | 51 |
+| guided-23 | states | month | 24 | 288 | 115 | 16 | 16 |
+| guided-23 | states | month | 768 | 384 | 148 | 48 | 48 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| transfer | guided-23 | joint | first | 2632359936 | 1259986304 | 3334.12 | 12759 | 57.42 |
+| transfer | guided-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 12759 | 57.36 |
+| transfer | guided-23 | states | first | 2632359936 | 1259986304 | 3334.12 | 12604 | 56.81 |
+| transfer | guided-23 | states | reverse | 2632359936 | 1259986304 | 3334.12 | 12604 | 56.62 |
 
 **Can the reading and the cutoff exchange roles?** [Reverse the operands and the comparison word](ACTIVATIONS.md#does-the-comparison-track-the-order-of-its-operands) on twelve new stations. All 384 prompts count. Normal and Reversed require a complete answer with the reading first or the threshold first in the question. Both, Lost and Gained compare the two orders of exactly the same words. Signs requires all four verdicts correct. Full requires both citations as well on every reply. Eight also changes the card month. Stations require all 32.
 

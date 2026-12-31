@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**A separate search edit made Guided worse.** [Completed searches fell from 32 to 11 of 192](#what-happened-to-the-first-lookup). On questions needing two calls, the student usually skipped the card that established which month to search.
+
 **Changing two rows improved consistency on new wording.** [Guided went from zero to 14 complete quartets out of 96](#can-the-file-learn-operand-order-from-its-own-internal-signals). Peak went from two to 16 correct verdict quartets but still completed zero with the right evidence. Both lost previously correct answers. File size stayed fixed.
 
 **Neither 120B-trained file passed a complete four-way comparison when the quantities traded places.** [Guided fell from 139 correct replies to 18, and Peak from 102 to three](#did-the-student-understand-which-quantity-was-larger). [Changing one internal direction recovered many predicted verdicts](#where-did-the-operand-reversal-fail) in a diagnostic that had access to a second question.
@@ -12822,13 +12824,28 @@ We added a learned correction to one input row and subtracted it from the other.
 
 **Both improved verdict consistency, and only Guided improved complete quartets.** Guided gained 21 complete replies and lost nine. Eight stations improved, two tied and two declined. Its reading-first successes went from 95 to 86 while its cutoff-first successes went from 54 to 75. Peak gained six and lost three. Neither passed a group requiring both card months as well.
 
-**Why did Peak get no complete quartets?** Among its 16 groups with all verdicts correct, only 20 of the 64 replies included the correct reading. Forty gave the cutoff and four gave the other report’s reading. Guided got the evidence right on 59 of the 68 replies in its 17 successful verdict groups. Eight cited the other report and one gave the cutoff. These counts describe which numbers appeared. An attention intervention would be needed to test where the numbers came from.
+**Why did Peak get no complete quartets?** Among its 16 groups with all verdicts correct, only 20 of the 64 replies included the correct reading. Forty gave the cutoff and four gave the other report’s reading. Guided got the evidence right on 59 of the 68 replies in its 17 successful verdict groups. Eight cited the other report and one gave the cutoff. These counts describe which numbers appeared. A [proposed attention intervention](ACTIVATIONS.md#can-a-query-transfer-restore-which-report-supplies-the-last-digit) would test where the numbers came from.
 
 **The strict retention test failed.** Both files repeated all 80 earlier comparison replies. Both lost successes on this new task. Even before the other controls, Peak's zero complete quartets rules out the [predeclared requirement to improve on both layouts](ACTIVATIONS.md#can-two-gate-rows-acquire-operand-order-from-equivalent-questions). Same-word and repeated-quantization controls, fresh teacher results, rollback and broader retention tests are queued. We have a reproducible way to target one signal, with limited evidence so far for a usable repair.
 
 First-pass times over the 384 questions on the GB10 were 13.41 seconds before and 13.49 after on Guided, and 12.91 before and 12.97 after on Peak. Runtime buffers stayed at 3,334.12 MiB. No speed improvement is claimed.
 
 **The preceding 120B comparison preserved both files’ search behavior.** Before the two-row change, the paired comparison files repeated the original Joint action sequences on all 192 searches and 48 reading questions per layout. Guided completed 32 searches and Peak 13, against 188 for the longer-budget teacher. On 96 two-call cases, Guided reached both correct sources 49 times and finished 22 correctly. Peak reached both twice and finished one correctly. The search intervention is a separate experiment.
+
+### What happened to the first lookup?
+
+**The five-channel edit failed its first independent search test.** The [extra channels](ACTIVATIONS.md#can-a-second-edit-change-when-to-search-while-keeping-the-comparison) were added to the 120B paired product in a separate file. The two-row order edit was absent. The fitting estimate selected the right type of action on 378 of 384 Guided training histories among four opening tokens. The real test required the model to generate the whole request, receive the answer and act again.
+
+| Guided | Before | After |
+|---|---:|---:|
+| Correct first card on two-call searches /96 | 51 | 2 |
+| Web first on those searches /96 | 43 | 92 |
+| Reached both correct sources /96 | 49 | 2 |
+| Correct submission after both calls /96 | 22 | 1 |
+| All successful searches /192 | 32 | 11 |
+| Reading controls /48 | 4 | 5 |
+
+Guided repeated all 384 held-out station replies exactly, yet changed 82 of 240 action histories. It gained one successful search and lost 22. All eleven successful searches were also solved by the 120B teacher at 768 tokens, which solved another 177. Of the two cases where the edit still requested the correct card first, it found the right measurement both times. The main loss occurred before the second request. We keep the unmodified comparison file as the reference. Direct action prediction, reversed outputs and tests on independent supplied histories can distinguish where this diverged from the training estimate.
 
 ### Does getting a valid answer back mean the reasoning survived?
 
