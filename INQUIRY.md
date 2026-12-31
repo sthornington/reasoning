@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**Wide Dual kept all 29 previously complete comparison groups and solved 22 more when given both wordings.** It still [lost six individual answers](#what-if-we-reverse-the-question) in other groups. The test used two inputs and forced the opening word. A simpler rewrite also solved 51 of 60 groups.
+
 **The 120B teacher got 864 of 864 comparisons right with deliberation and 624 in direct mode.** In direct mode it answered NO to every one of 432 “less than” questions. Inverting its verdict on the equivalent “at least” question [recovered 192 answers and lost 48](#what-if-we-reverse-the-question). Wide Dual and Union also gained on the original panel with this rewrite. They lost some of their correct answers too. These results isolate a failure tied to wording on three sets of simulated records.
 
 **The 120B teacher solved all eight goals in a [game about choosing what to ask](#can-the-student-tell-which-question-to-ask). Neither student solved one.** With time to work, the teacher recognized exactly when an observation would resolve uncertainty. On four fitting boards its estimates gave the same training targets as the exact solver. We have yet to transfer that skill to a student.
@@ -11728,6 +11730,12 @@ The direct teacher always cited the correct evidence. On the month panel it hand
 
 This is a calculation on recorded replies. It demonstrates a difference between two ways of expressing the same comparison. It leaves open whether a change to the weights can recover those decisions without breaking any of the original successes.
 
+**What if we let the model finish independently after choosing a verdict?** Wide Dual reproduced all 240 original answers. We then supplied YES and NO separately on each prompt and let the model finish. It cited the correct card and measurement after either word in all 240 cases. Supplying the right verdict would therefore recover every answer. Choosing that verdict remains the problem.
+
+For the [paired score](ACTIVATIONS.md#does-a-change-of-wording-expose-a-usable-comparison-inside-the-smaller-files), we measured the model's preference for YES over NO on each wording. The stronger preference gets YES and the other gets NO. On the original prompt we used the actual continuation from that opening word. Correct answers rose from 205 to 222, with 23 gains and six losses. Complete groups rose from 29 to 51 out of 60, with all 29 retained. This includes every equality case. Sixteen of the 18 remaining errors came when the measured value was one tenth below the threshold.
+
+Outside equality, using the matching evidence gave 174 correct out of 192. Substituting the opposite question with its measurement reflected about the threshold gave 96. This supports a role for the evidence in the paired score. The “at least” rule alone also solved 51 groups. Pairing gained one group and lost one against that rule. We have little evidence for paying for two inputs at inference. We can now look for the same signal inside a single pass.
+
 ### What happens if the extra value crosses only one number?
 
 **Wide Dual changed 20 of 32 verdicts when the extra number crossed the relevant measurement alone. It changed none when the extra number crossed only the threshold.** In each case we edited one digit in a record from another month. The question, the target observation, the card and all other text stayed fixed. The original comparison was always true or always false across this change.
@@ -11866,9 +11874,22 @@ The deliberating teacher produced the best complete-group counts on this compari
 
 Each compact export has 416 groups of 256 channels across 26 feed-forward layers. We changed where to spend the groups while holding the total parameter count, precision and adapter rank constant. A variable-width file uses 128 more bytes for its header. We verified all retained quantized blocks and matching adapter slices against the wider file. The [measurements](reports/cognition.md#which-digit-acts-as-the-other-operand) separate elapsed time, output length and allocated buffers. The model that always attempted FACT generated fewer tokens than Dual. Its shorter elapsed time cannot be interpreted as faster successful reasoning.
 
+**The first word accounts for only part of the damage.** In a [controlled replay](ACTIVATIONS.md#did-the-smaller-files-lose-the-comparison-or-the-decision-to-stop-searching) we first restricted the choice to YES or NO. Then we supplied each word in turn, leaving the model to produce a card and value from the original prompt. Every file had to repeat the original reply without intervention and give identical replies when we reversed the request order.
+
+| File | Chose YES /240 | Correct verdict | Correct with citation | Complete groups /60 | Correct with verdict supplied | Invalid after correct verdict |
+|---|---:|---:|---:|---:|---:|---:|
+| Wide Dual | 149 | 205 | 205 | 29 | 240 | 0 |
+| Protect worst error | 184 | 124 | 11 | 0 | 19 | 214 |
+| Minimize mean error | 240 | 120 | 75 | 0 | 82 | 134 |
+| Even allocation | 240 | 120 | 0 | 0 | 0 | 240 |
+
+Each panel has 120 correct YES answers and 120 correct NO answers. The mean-error file reached 75 correct answers with citations by choosing YES every time. When supplied with the correct verdict it still gave 134 malformed replies, plus 24 with the right card and the wrong measurement. Its higher score on isolated answers provides little evidence for preserved comparison skill. Supplying the correct first word measures a limit on repairing that decision alone. It gives the model part of the solution.
+
+On the even allocation every continuation after the correct verdict finished but failed the required response format. Across all three files, changing the first word alone could retain at most 15, 77 and zero of the wider model's 205 successes, in table order. This puts the next question inside the calculation and the generation of the evidence fields.
+
 **Protecting the most damaged activation worked only at the larger budget on this diagnostic.** With 598 groups, corresponding to 2.63B parameters, the worst relative squared output error on separate histories was 0.252 when explicitly protected, 0.566 when minimizing average error and 0.266 with even allocation. With 416 groups the corresponding errors were 0.719, 0.719 and 0.707. These [local measurements](ACTIVATIONS.md#does-protecting-the-most-damaged-computation-help-a-substantially-narrower-file) keep the input to each layer unchanged. Whole-model generation recomputes every layer.
 
-At layer 2, dropping channel group 14 when moving from 21 to 20 groups raised the error on changes halfway through the calculations from 0.163 to 0.551. The error increased on 31 of 32 pairs, but one pair contributed 91.8% of the increase. Omitting one pair at a time put the increase between 0.088 and 0.426. We found the site by examining these cases. We do not yet know if this group explains any failure to answer. The [independent replication](ACTIVATIONS.md#does-group-14-at-layer-2-change-the-next-calculation-step) tests the effect on actual next-token choices. A [separate intervention](ACTIVATIONS.md#did-the-smaller-files-lose-the-comparison-or-the-decision-to-stop-searching) tests whether the 2.20B files can finish the citation if the initial verdict is supplied.
+At layer 2, dropping channel group 14 when moving from 21 to 20 groups raised the error on changes halfway through the calculations from 0.163 to 0.551. The error increased on 31 of 32 pairs, but one pair contributed 91.8% of the increase. Omitting one pair at a time put the increase between 0.088 and 0.426. We found the site by examining these cases. We do not yet know if this group explains any failure to answer. The [independent replication](ACTIVATIONS.md#does-group-14-at-layer-2-change-the-next-calculation-step) tests the effect on actual next-token choices.
 
 ### Can the two students follow a change of rule?
 

@@ -167,3 +167,46 @@ def margin_rows(layout, records, stats):
         )
         for rule, v in results.items()
     ]
+
+
+def citation_row(layout, records, stats):
+    from collections import Counter
+    from decimal import Decimal
+
+    import dense_budget_force as f
+
+    branches = [records[m][f.e.ORDERS[0]] for m in (f.BEST, f.OTHER)]
+    counts = Counter()
+    hits = set()
+    for i, (q, first, second) in enumerate(
+        zip(baseline.cases.cases(), *branches, strict=True)
+    ):
+        want = f.YES if q["gold"] == "YES" else f.NO
+        meta, reply = first if first[0][-1] == want else second
+        if meta[-1] != want:
+            raise ValueError("Missing correct start")
+        text, _, done = reply
+        kind, fields = baseline.cases.n.d.e.task.action(text, done)
+        if not done:
+            counts["timeout"] += 1
+        elif kind != "answer":
+            counts["invalid"] += 1
+        else:
+            verdict, card, value = fields.split()
+            if verdict != q["gold"]:
+                raise ValueError("Verdict changed")
+            key = (card == q["card"], Decimal(value) == Decimal(q["value"]) / 10)
+            counts[key] += 1
+            if all(key):
+                hits.add(i)
+    if hits != stats["oracle"] or sum(counts.values()) != 240:
+        raise ValueError("Wrong bound")
+    return row(
+        layout,
+        counts["timeout"],
+        counts["invalid"],
+        counts[False, False],
+        counts[True, False],
+        counts[False, True],
+        counts[True, True],
+    )

@@ -163,6 +163,7 @@ def openings():
         return []
     rows = []
     paired = []
+    citations = []
     keys = [
         (q["identity"], q["step"], q["side"], q["above"]) for q in t.b.cases.cases()
     ]
@@ -170,6 +171,7 @@ def openings():
         stats = branch.checked(k)
         records = branch.c.load(branch.marker(k), branch.config(k))
         paired.extend(complement.margin_rows(k, records, stats))
+        citations.append(complement.citation_row(k, records, stats))
         scores = stats["hits"]
         if k == pack.WIDE:
             original = scores[branch.NATURAL]["solved"]
@@ -206,6 +208,12 @@ def openings():
         "| File | Rule | Ties | Binary | Cited | Correct | Groups | Gained | Lost | Binary off tie /192 | Correct off tie /192 |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *paired,
+        "",
+        "Supply the correct initial verdict and let the model finish on its own. Each of the 240 continuations falls in one column. Invalid counts completed replies that could not be read as an answer. The final four columns count the citation fields that matched the evidence.",
+        "",
+        "| File | Timeout | Invalid | Neither | Card only | Value only | Both |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *citations,
         "",
     ]
 

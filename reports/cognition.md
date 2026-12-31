@@ -48227,6 +48227,49 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | even-16 | even-16 | first | 2202631168 | 1074808064 | 3157.52 | 2028 | 9.29 |
 | comparisons | even-16 | even-16 | reverse | 2202631168 | 1074808064 | 3157.52 | 2028 | 9.18 |
 
+**If only the first token changed.** [Compare both branches](ACTIVATIONS.md#did-the-smaller-files-lose-the-comparison-or-the-decision-to-stop-searching) on 240 questions. Starts counts unconstrained YES or NO openings. YES and binary count positive and correct verdicts when restricted to those two words. Penalty is the median logit gap to the best vocabulary token. Check citations on the preferred verdict, the opposite and both. Correct and groups use the preferred branch. Bound supplies the right verdict on each problem. The last columns count successes of wide Dual still missing under the bound and the two-way choice. Both are intervention tests.
+
+| File | Starts | YES | Binary | Penalty | Cited | Opposite | Both | Correct | Groups | Bound | Missing at bound | Missing at choice |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide | 240 | 149 | 205 | 0.000 | 240 | 240 | 240 | 205 | 29 | 240 | 0 | 0 |
+| peak-16 | 0 | 184 | 124 | 8.560 | 19 | 17 | 0 | 11 | 0 | 19 | 190 | 196 |
+| mean-16 | 0 | 240 | 120 | 12.127 | 139 | 13 | 12 | 75 | 0 | 82 | 128 | 133 |
+| even-16 | 0 | 240 | 120 | 5.777 | 0 | 0 | 0 | 0 | 0 | 0 | 205 | 205 |
+
+The [paired decision](ACTIVATIONS.md#does-a-change-of-wording-expose-a-usable-comparison-inside-the-smaller-files) uses the difference between YES and NO scores. Original chooses from the two words. The next two rules use only the named wording and reverse the verdict when needed. Difference subtracts the two scores and reflected uses the opposite question at a reflected measurement. Each continuation uses the original question. Gains and losses compare with the original two-way decision. Ties count requests. Off tie excludes equality with the threshold.
+
+| File | Rule | Ties | Binary | Cited | Correct | Groups | Gained | Lost | Binary off tie /192 | Correct off tie /192 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide | original | 0 | 205 | 240 | 205 | 29 | 0 | 0 | 169 | 169 |
+| wide | at least | 0 | 220 | 240 | 220 | 51 | 22 | 7 | 172 | 172 |
+| wide | less than | 0 | 190 | 240 | 190 | 35 | 7 | 22 | 166 | 166 |
+| wide | difference | 0 | 222 | 240 | 222 | 51 | 23 | 6 | 174 | 174 |
+| wide | reflected | 0 | 144 | 240 | 144 | 13 | 13 | 74 | 96 | 96 |
+| peak-16 | original | 0 | 124 | 19 | 11 | 0 | 0 | 0 | 94 | 9 |
+| peak-16 | at least | 0 | 146 | 19 | 12 | 0 | 5 | 4 | 102 | 10 |
+| peak-16 | less than | 0 | 102 | 17 | 9 | 0 | 2 | 4 | 86 | 7 |
+| peak-16 | difference | 0 | 144 | 18 | 12 | 0 | 5 | 4 | 96 | 8 |
+| peak-16 | reflected | 0 | 144 | 17 | 11 | 0 | 5 | 5 | 96 | 7 |
+| mean-16 | original | 0 | 120 | 139 | 75 | 0 | 0 | 0 | 96 | 54 |
+| mean-16 | at least | 0 | 144 | 72 | 51 | 1 | 6 | 30 | 96 | 29 |
+| mean-16 | less than | 0 | 96 | 80 | 31 | 0 | 1 | 45 | 96 | 31 |
+| mean-16 | difference | 0 | 126 | 79 | 49 | 1 | 5 | 31 | 88 | 31 |
+| mean-16 | reflected | 0 | 134 | 82 | 49 | 0 | 5 | 31 | 96 | 31 |
+| even-16 | original | 0 | 120 | 0 | 0 | 0 | 0 | 0 | 96 | 0 |
+| even-16 | at least | 0 | 144 | 0 | 0 | 0 | 0 | 0 | 96 | 0 |
+| even-16 | less than | 0 | 96 | 0 | 0 | 0 | 0 | 0 | 96 | 0 |
+| even-16 | difference | 0 | 144 | 0 | 0 | 0 | 0 | 0 | 96 | 0 |
+| even-16 | reflected | 0 | 144 | 0 | 0 | 0 | 0 | 0 | 96 | 0 |
+
+Supply the correct initial verdict and let the model finish on its own. Each of the 240 continuations falls in one column. Invalid counts completed replies that could not be read as an answer. The final four columns count the citation fields that matched the evidence.
+
+| File | Timeout | Invalid | Neither | Card only | Value only | Both |
+|---|---:|---:|---:|---:|---:|---:|
+| wide | 0 | 0 | 0 | 0 | 0 | 240 |
+| peak-16 | 0 | 214 | 0 | 7 | 0 | 19 |
+| mean-16 | 0 | 134 | 0 | 24 | 0 | 82 |
+| even-16 | 0 | 240 | 0 | 0 | 0 | 0 |
+
 **Reversing the question.** The [operator check](ACTIVATIONS.md#does-one-wording-carry-a-comparison-that-the-other-loses) reuses replies on the same evidence. YES and NO count parsed verdicts on the original wording. Correct includes the citation. For the rewrite, take the other wording's answer, invert its verdict and keep its citation. Kept, gained and lost compare with the original on the indicated wording. The rewrite is a diagnostic and the panels were already examined.
 
 | Task | Model | Cap | Wording | Cases | YES | NO | Correct | Kept | Gained | Lost | Rewritten |

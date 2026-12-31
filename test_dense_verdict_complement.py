@@ -70,6 +70,14 @@ class Comparison(unittest.TestCase):
             },
         }
         self.assertEqual(len(c.margin_rows("test", records, stats)), 5)
+        self.assertEqual(
+            c.citation_row("test", records, {"oracle": set(range(240))}),
+            "| test | 0 | 0 | 0 | 0 | 0 | 240 |",
+        )
         # Supplying the opposite verdict must not import its partner's citation.
         records[f.OTHER][f.e.ORDERS[0]][0][1][0] = "NO 000 1.0"
         self.assertEqual(len(c.margins(records)["difference"]["solved"]), 239)
+        self.assertEqual(
+            c.citation_row("test", records, {"oracle": set(range(1, 240))}),
+            "| test | 0 | 0 | 1 | 0 | 0 | 239 |",
+        )
