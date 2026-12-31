@@ -727,6 +727,10 @@ def sequence_jobs():
                             import dense_scale_curve
                             import dense_scale_cut_trace
                             import dense_scale_cut_trial
+                            import dense_scale_entry
+                            import dense_scale_entry_audit
+                            import dense_scale_entry_fit
+                            import dense_scale_entry_trial
                             import dense_scale_export
                             import dense_scale_fit
                             import dense_scale_location_trial
@@ -1701,9 +1705,16 @@ def sequence_jobs():
                                     yield dense_scale_offset_fit.job()
                                     yield from dense_scale_transfer.jobs(dense_scale_transfer.LONG)
                                     yield from dense_scale_start.jobs()
+                                    yield from dense_scale_entry.jobs()
+                                    yield dense_scale_entry_fit.job()
+                                    yield from dense_scale_entry_trial.jobs(dense_scale_entry_trial.replay.TAG)
+                                    yield from dense_scale_entry_audit.jobs()
+                                    yield from dense_scale_entry_trial.jobs(dense_scale_transfer.LONG)
                                     for suite in dense_scale_offset_trial.MODES:
                                         yield from dense_scale_offset_trial.jobs(suite)
                                     yield dense_scale_offset_held.job()
+                                    for suite in dense_scale_entry_trial.previous.MODES:
+                                        yield from dense_scale_entry_trial.jobs(suite)
                                     yield from dense_scale_command_trace.jobs()
                                     yield dense_scale_command_fit.job()
                                     for suite in dense_scale_command_trial.MODES:

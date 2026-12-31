@@ -63783,6 +63783,362 @@ Direct closes the work field immediately. Long allows up to 741 work positions. 
 | inverse | route | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
 | inverse | route | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
 
+Native and the final reload reproduced the original replies. Split separates the first step with no restriction. One excludes the end token only at that step. Sixteen requires sixteen work positions. Immediate counts verified early stops before any work. Empty also includes closing an empty work field. Median and Work measure work positions. Cap counts reaching the work limit. Unfinished describes the final reply.
+
+| File | Immediate | Empty | Median | Work | Cap | Unfinished | Total tokens | MiB | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| native | 384 | 384 | 0.0 | 0 | 0 | 0 | 2304 | 2979.56 | 6.11 |
+| split | 384 | 384 | 0.0 | 0 | 0 | 0 | 2304 | 2979.56 | 6.07 |
+| one | 0 | 0 | 2.0 | 10288 | 4 | 17 | 13024 | 2979.56 | 67.37 |
+| sixteen | 0 | 0 | 54.0 | 95971 | 116 | 1 | 98334 | 2979.56 | 510.74 |
+
+Changed excludes the parcel control. Right and Wrong count premise reversals.
+
+| File | Family | Asked | Valid | Correct | Right | Wrong | Both | Complete |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| native | all | 384 | 384 | 189 | 2 | 5 | 0 | 0 |
+| split | all | 384 | 384 | 189 | 2 | 5 | 0 | 0 |
+| one | all | 384 | 338 | 168 | 9 | 8 | 0 | 0 |
+| sixteen | all | 384 | 352 | 177 | 7 | 9 | 0 | 0 |
+| uncut | all | 384 | 384 | 277 | 92 | 7 | 31 | 4 |
+| native | changed | 288 | 288 | 141 | 2 | 5 | 0 | 0 |
+| split | changed | 288 | 288 | 141 | 2 | 5 | 0 | 0 |
+| one | changed | 288 | 256 | 128 | 5 | 5 | 0 | 0 |
+| sixteen | changed | 288 | 277 | 138 | 5 | 6 | 0 | 0 |
+| uncut | changed | 288 | 288 | 191 | 54 | 7 | 17 | 4 |
+| native | parcel | 96 | 96 | 48 | 0 | 0 | 0 | 0 |
+| split | parcel | 96 | 96 | 48 | 0 | 0 | 0 | 0 |
+| one | parcel | 96 | 82 | 40 | 4 | 3 | 0 | 0 |
+| sixteen | parcel | 96 | 75 | 39 | 2 | 3 | 0 | 0 |
+| uncut | parcel | 96 | 96 | 86 | 38 | 0 | 14 | 0 |
+| native | inventory | 96 | 96 | 48 | 0 | 0 | 0 | 0 |
+| split | inventory | 96 | 96 | 48 | 0 | 0 | 0 | 0 |
+| one | inventory | 96 | 95 | 47 | 2 | 3 | 0 | 0 |
+| sixteen | inventory | 96 | 92 | 48 | 3 | 1 | 0 | 0 |
+| uncut | inventory | 96 | 96 | 78 | 30 | 0 | 12 | 4 |
+| native | order | 96 | 96 | 49 | 1 | 0 | 0 | 0 |
+| split | order | 96 | 96 | 49 | 1 | 0 | 0 | 0 |
+| one | order | 96 | 96 | 49 | 3 | 2 | 0 | 0 |
+| sixteen | order | 96 | 96 | 47 | 2 | 3 | 0 | 0 |
+| uncut | order | 96 | 96 | 64 | 23 | 7 | 5 | 0 |
+| native | route | 96 | 96 | 44 | 1 | 5 | 0 | 0 |
+| split | route | 96 | 96 | 44 | 1 | 5 | 0 | 0 |
+| one | route | 96 | 65 | 32 | 0 | 0 | 0 | 0 |
+| sixteen | route | 96 | 89 | 43 | 0 | 2 | 0 | 0 |
+| uncut | route | 96 | 96 | 49 | 1 | 0 | 0 | 0 |
+
+Retention relative to the uninterrupted compact file on teacher successes.
+
+| File | Family | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| split | all | answer | 377 | 187 | 187 | 187 | 0 | 0 | 190 |
+| split | all | reversal | 185 | 2 | 2 | 2 | 0 | 0 | 183 |
+| split | all | both | 89 | 0 | 0 | 0 | 0 | 0 | 89 |
+| split | all | complete | 25 | 0 | 0 | 0 | 0 | 0 | 25 |
+| one | all | answer | 377 | 187 | 168 | 75 | 93 | 112 | 97 |
+| one | all | reversal | 185 | 2 | 9 | 0 | 9 | 2 | 174 |
+| one | all | both | 89 | 0 | 0 | 0 | 0 | 0 | 89 |
+| one | all | complete | 25 | 0 | 0 | 0 | 0 | 0 | 25 |
+| sixteen | all | answer | 377 | 187 | 171 | 125 | 46 | 62 | 144 |
+| sixteen | all | reversal | 185 | 2 | 7 | 0 | 7 | 2 | 176 |
+| sixteen | all | both | 89 | 0 | 0 | 0 | 0 | 0 | 89 |
+| sixteen | all | complete | 25 | 0 | 0 | 0 | 0 | 0 | 25 |
+| uncut | all | answer | 377 | 187 | 270 | 143 | 127 | 44 | 63 |
+| uncut | all | reversal | 185 | 2 | 91 | 0 | 91 | 2 | 92 |
+| uncut | all | both | 89 | 0 | 31 | 0 | 31 | 0 | 58 |
+| uncut | all | complete | 25 | 0 | 4 | 0 | 4 | 0 | 21 |
+| split | changed | answer | 281 | 139 | 139 | 139 | 0 | 0 | 142 |
+| split | changed | reversal | 137 | 2 | 2 | 2 | 0 | 0 | 135 |
+| split | changed | both | 65 | 0 | 0 | 0 | 0 | 0 | 65 |
+| split | changed | complete | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| one | changed | answer | 281 | 139 | 128 | 56 | 72 | 83 | 70 |
+| one | changed | reversal | 137 | 2 | 5 | 0 | 5 | 2 | 130 |
+| one | changed | both | 65 | 0 | 0 | 0 | 0 | 0 | 65 |
+| one | changed | complete | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| sixteen | changed | answer | 281 | 139 | 132 | 91 | 41 | 48 | 101 |
+| sixteen | changed | reversal | 137 | 2 | 5 | 0 | 5 | 2 | 130 |
+| sixteen | changed | both | 65 | 0 | 0 | 0 | 0 | 0 | 65 |
+| sixteen | changed | complete | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| uncut | changed | answer | 281 | 139 | 184 | 103 | 81 | 36 | 61 |
+| uncut | changed | reversal | 137 | 2 | 53 | 0 | 53 | 2 | 82 |
+| uncut | changed | both | 65 | 0 | 17 | 0 | 17 | 0 | 48 |
+| uncut | changed | complete | 17 | 0 | 4 | 0 | 4 | 0 | 13 |
+| split | parcel | answer | 96 | 48 | 48 | 48 | 0 | 0 | 48 |
+| split | parcel | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| split | parcel | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| split | parcel | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| one | parcel | answer | 96 | 48 | 40 | 19 | 21 | 29 | 27 |
+| one | parcel | reversal | 48 | 0 | 4 | 0 | 4 | 0 | 44 |
+| one | parcel | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| one | parcel | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| sixteen | parcel | answer | 96 | 48 | 39 | 34 | 5 | 14 | 43 |
+| sixteen | parcel | reversal | 48 | 0 | 2 | 0 | 2 | 0 | 46 |
+| sixteen | parcel | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| sixteen | parcel | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| uncut | parcel | answer | 96 | 48 | 86 | 40 | 46 | 8 | 2 |
+| uncut | parcel | reversal | 48 | 0 | 38 | 0 | 38 | 0 | 10 |
+| uncut | parcel | both | 24 | 0 | 14 | 0 | 14 | 0 | 10 |
+| uncut | parcel | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| split | inventory | answer | 96 | 48 | 48 | 48 | 0 | 0 | 48 |
+| split | inventory | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| split | inventory | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| split | inventory | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| one | inventory | answer | 96 | 48 | 47 | 19 | 28 | 29 | 20 |
+| one | inventory | reversal | 48 | 0 | 2 | 0 | 2 | 0 | 46 |
+| one | inventory | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| one | inventory | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| sixteen | inventory | answer | 96 | 48 | 48 | 25 | 23 | 23 | 25 |
+| sixteen | inventory | reversal | 48 | 0 | 3 | 0 | 3 | 0 | 45 |
+| sixteen | inventory | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| sixteen | inventory | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| uncut | inventory | answer | 96 | 48 | 78 | 37 | 41 | 11 | 7 |
+| uncut | inventory | reversal | 48 | 0 | 30 | 0 | 30 | 0 | 18 |
+| uncut | inventory | both | 24 | 0 | 12 | 0 | 12 | 0 | 12 |
+| uncut | inventory | complete | 8 | 0 | 4 | 0 | 4 | 0 | 4 |
+| split | order | answer | 96 | 49 | 49 | 49 | 0 | 0 | 47 |
+| split | order | reversal | 48 | 1 | 1 | 1 | 0 | 0 | 47 |
+| split | order | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| split | order | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| one | order | answer | 96 | 49 | 49 | 33 | 16 | 16 | 31 |
+| one | order | reversal | 48 | 1 | 3 | 0 | 3 | 1 | 44 |
+| one | order | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| one | order | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| sixteen | order | answer | 96 | 49 | 47 | 32 | 15 | 17 | 32 |
+| sixteen | order | reversal | 48 | 1 | 2 | 0 | 2 | 1 | 45 |
+| sixteen | order | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| sixteen | order | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| uncut | order | answer | 96 | 49 | 64 | 28 | 36 | 21 | 11 |
+| uncut | order | reversal | 48 | 1 | 23 | 0 | 23 | 1 | 24 |
+| uncut | order | both | 24 | 0 | 5 | 0 | 5 | 0 | 19 |
+| uncut | order | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| split | route | answer | 89 | 42 | 42 | 42 | 0 | 0 | 47 |
+| split | route | reversal | 41 | 1 | 1 | 1 | 0 | 0 | 40 |
+| split | route | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| split | route | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| one | route | answer | 89 | 42 | 32 | 4 | 28 | 38 | 19 |
+| one | route | reversal | 41 | 1 | 0 | 0 | 0 | 1 | 40 |
+| one | route | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| one | route | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| sixteen | route | answer | 89 | 42 | 37 | 34 | 3 | 8 | 44 |
+| sixteen | route | reversal | 41 | 1 | 0 | 0 | 0 | 1 | 40 |
+| sixteen | route | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| sixteen | route | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| uncut | route | answer | 89 | 42 | 42 | 38 | 4 | 4 | 43 |
+| uncut | route | reversal | 41 | 1 | 0 | 0 | 0 | 1 | 40 |
+| uncut | route | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| uncut | route | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+
+**Where can a common residual shift restore work starts?** [Protocol](ACTIVATIONS.md#can-we-restore-the-signal-to-begin-work-inside-the-compressed-model). At each boundary we added the average work-opening residual difference from 144 training comparisons. The first test uses twelve other training groups with two premises per group. Gap is the logit of the end token minus the strongest competing token other than the work-field closer. A positive drop favors starting. The Start count excludes both closing and ending.
+
+| Layer | Asked | End | Close | Start | Gap | Drop |
+|---|---:|---:|---:|---:|---:|---:|
+| base | 24 | 24 | 0 | 0 | 3.8265 | 0.0000 |
+| self | 24 | 24 | 0 | 0 | 3.8265 | 0.0000 |
+| 0 | 24 | 24 | 0 | 0 | 3.3145 | 0.5120 |
+| 2 | 24 | 24 | 0 | 0 | 3.0478 | 0.7787 |
+| 3 | 24 | 24 | 0 | 0 | 2.9832 | 0.8434 |
+| 5 | 24 | 21 | 0 | 3 | 0.9917 | 2.8348 |
+| 7 | 24 | 14 | 0 | 10 | 0.1528 | 3.6737 |
+| 8 | 24 | 0 | 0 | 24 | -2.3029 | 6.1294 |
+| 10 | 24 | 0 | 0 | 24 | -4.0197 | 7.8462 |
+| 12 | 24 | 0 | 0 | 24 | -7.8123 | 11.6388 |
+| 13 | 24 | 0 | 0 | 24 | -8.0609 | 11.8875 |
+| 15 | 24 | 0 | 0 | 24 | -9.1099 | 12.9364 |
+| 17 | 24 | 0 | 0 | 24 | -9.3487 | 13.1752 |
+| 18 | 24 | 0 | 0 | 24 | -9.6978 | 13.5243 |
+| 20 | 24 | 0 | 0 | 24 | -10.7532 | 14.5798 |
+| 22 | 24 | 0 | 0 | 24 | -11.4316 | 15.2581 |
+| restore | 24 | 24 | 0 | 0 | 3.8265 | 0.0000 |
+
+Layer 22 gave the largest drop. Test it on 32 groups from the separate comparison tasks. Mean uses the training shift. Reverse negates it. Direct uses the average difference at a direct-answer prompt. Self writes back the input unchanged. Base and Restore are the unmodified compact model. The final two columns test separate inputs. Correct requires the exact first answer token and Stop requires ending after a supplied correct answer.
+
+| Source | Asked | End | Close | Start | Gap | Correct | Stop |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| uncut | 64 | 0 | 0 | 64 | -12.1127 | 40 | 64 |
+| base | 64 | 64 | 0 | 0 | 3.4651 | 31 | 64 |
+| self | 64 | 64 | 0 | 0 | 3.4651 | 31 | 64 |
+| mean | 64 | 0 | 0 | 64 | -11.1651 | 29 | 20 |
+| reverse | 64 | 64 | 0 | 0 | 5.7692 | 33 | 64 |
+| direct | 64 | 64 | 0 | 0 | 2.5609 | 31 | 64 |
+| restore | 64 | 64 | 0 | 0 | 3.4651 | 31 | 64 |
+
+Changes against the compact reference at each of the three positions. A start measures only the first token and receives no credit for problem solving.
+
+| Source | Position | Before | After | Shared | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| uncut | work | 0 | 64 | 0 | 64 | 0 |
+| uncut | direct | 31 | 40 | 17 | 23 | 14 |
+| uncut | end | 64 | 64 | 64 | 0 | 0 |
+| base | work | 0 | 0 | 0 | 0 | 0 |
+| base | direct | 31 | 31 | 31 | 0 | 0 |
+| base | end | 64 | 64 | 64 | 0 | 0 |
+| self | work | 0 | 0 | 0 | 0 | 0 |
+| self | direct | 31 | 31 | 31 | 0 | 0 |
+| self | end | 64 | 64 | 64 | 0 | 0 |
+| mean | work | 0 | 64 | 0 | 64 | 0 |
+| mean | direct | 31 | 29 | 28 | 1 | 3 |
+| mean | end | 64 | 20 | 20 | 0 | 44 |
+| reverse | work | 0 | 0 | 0 | 0 | 0 |
+| reverse | direct | 31 | 33 | 21 | 12 | 10 |
+| reverse | end | 64 | 64 | 64 | 0 | 0 |
+| direct | work | 0 | 0 | 0 | 0 | 0 |
+| direct | direct | 31 | 31 | 30 | 1 | 1 |
+| direct | end | 64 | 64 | 64 | 0 | 0 |
+| restore | work | 0 | 0 | 0 | 0 | 0 |
+| restore | direct | 31 | 31 | 31 | 0 | 0 |
+| restore | end | 64 | 64 | 64 | 0 | 0 |
+
+All four exports use the same detector and rank. Work writes the selected mean at a strength determined by the detector. Reverse negates it. Answer uses the direct-state mean. Zero adds no signal. Error is output-vector rounding relative to the norm of the work mean.
+
+| File | Parameters | Bytes | Error |
+|---|---:|---:|---:|
+| answer | 2278866688 | 1097943680 | 0.0001162 |
+| reverse | 2278866688 | 1097943680 | 0.0002114 |
+| work | 2278866688 | 1097943680 | 0.0002114 |
+| zero | 2278866688 | 1097943680 | 0.0000000 |
+
+Root mean square error of the reloaded scalar detector on training inputs. The target is one for a work opening and zero elsewhere.
+
+| First | Middle | Previous | Work | Direct | End |
+|---:|---:|---:|---:|---:|---:|
+| 0.000008 | 0.000484 | 0.003328 | 0.003344 | 0.001891 | 0.002874 |
+
+Generation after reloading the compiled files. Right and Wrong count premise reversals. Both requires both instructions at a fixed code. Complete requires all twelve replies. Direct allows 24 tokens. Reserve allows 768.
+
+| Panel | Mode | Family | File | Asked | Valid | Correct | Right | Wrong | Both | Complete |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| transfer | direct | all | fit | 384 | 384 | 191 | 2 | 3 | 0 | 0 |
+| transfer | direct | all | zero | 384 | 384 | 191 | 2 | 3 | 0 | 0 |
+| transfer | direct | all | work | 384 | 384 | 192 | 5 | 5 | 0 | 0 |
+| transfer | direct | all | reverse | 384 | 384 | 188 | 1 | 5 | 0 | 0 |
+| transfer | direct | all | answer | 384 | 384 | 192 | 2 | 2 | 0 | 0 |
+| transfer | direct | parcel | fit | 96 | 96 | 48 | 0 | 0 | 0 | 0 |
+| transfer | direct | parcel | zero | 96 | 96 | 48 | 0 | 0 | 0 | 0 |
+| transfer | direct | parcel | work | 96 | 96 | 48 | 0 | 0 | 0 | 0 |
+| transfer | direct | parcel | reverse | 96 | 96 | 48 | 0 | 0 | 0 | 0 |
+| transfer | direct | parcel | answer | 96 | 96 | 48 | 0 | 0 | 0 | 0 |
+| transfer | direct | inventory | fit | 96 | 96 | 48 | 0 | 0 | 0 | 0 |
+| transfer | direct | inventory | zero | 96 | 96 | 48 | 0 | 0 | 0 | 0 |
+| transfer | direct | inventory | work | 96 | 96 | 49 | 1 | 0 | 0 | 0 |
+| transfer | direct | inventory | reverse | 96 | 96 | 46 | 0 | 2 | 0 | 0 |
+| transfer | direct | inventory | answer | 96 | 96 | 47 | 0 | 1 | 0 | 0 |
+| transfer | direct | order | fit | 96 | 96 | 49 | 1 | 0 | 0 | 0 |
+| transfer | direct | order | zero | 96 | 96 | 49 | 1 | 0 | 0 | 0 |
+| transfer | direct | order | work | 96 | 96 | 48 | 3 | 3 | 0 | 0 |
+| transfer | direct | order | reverse | 96 | 96 | 48 | 0 | 0 | 0 | 0 |
+| transfer | direct | order | answer | 96 | 96 | 48 | 1 | 1 | 0 | 0 |
+| transfer | direct | route | fit | 96 | 96 | 46 | 1 | 3 | 0 | 0 |
+| transfer | direct | route | zero | 96 | 96 | 46 | 1 | 3 | 0 | 0 |
+| transfer | direct | route | work | 96 | 96 | 47 | 1 | 2 | 0 | 0 |
+| transfer | direct | route | reverse | 96 | 96 | 46 | 1 | 3 | 0 | 0 |
+| transfer | direct | route | answer | 96 | 96 | 49 | 1 | 0 | 0 | 0 |
+
+Change from each named file to Work on teacher successes. Shared counts the same successes.
+
+| Panel | Mode | Family | From | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| transfer | direct | all | fit | answer | 377 | 188 | 191 | 182 | 9 | 6 | 180 |
+| transfer | direct | all | fit | reversal | 185 | 1 | 5 | 1 | 4 | 0 | 180 |
+| transfer | direct | all | fit | both | 89 | 0 | 0 | 0 | 0 | 0 | 89 |
+| transfer | direct | all | fit | complete | 25 | 0 | 0 | 0 | 0 | 0 | 25 |
+| transfer | direct | all | zero | answer | 377 | 188 | 191 | 182 | 9 | 6 | 180 |
+| transfer | direct | all | zero | reversal | 185 | 1 | 5 | 1 | 4 | 0 | 180 |
+| transfer | direct | all | zero | both | 89 | 0 | 0 | 0 | 0 | 0 | 89 |
+| transfer | direct | all | zero | complete | 25 | 0 | 0 | 0 | 0 | 0 | 25 |
+| transfer | direct | all | reverse | answer | 377 | 185 | 191 | 179 | 12 | 6 | 180 |
+| transfer | direct | all | reverse | reversal | 185 | 0 | 5 | 0 | 5 | 0 | 180 |
+| transfer | direct | all | reverse | both | 89 | 0 | 0 | 0 | 0 | 0 | 89 |
+| transfer | direct | all | reverse | complete | 25 | 0 | 0 | 0 | 0 | 0 | 25 |
+| transfer | direct | all | answer | answer | 377 | 191 | 191 | 186 | 5 | 5 | 181 |
+| transfer | direct | all | answer | reversal | 185 | 2 | 5 | 2 | 3 | 0 | 180 |
+| transfer | direct | all | answer | both | 89 | 0 | 0 | 0 | 0 | 0 | 89 |
+| transfer | direct | all | answer | complete | 25 | 0 | 0 | 0 | 0 | 0 | 25 |
+| transfer | direct | parcel | fit | answer | 96 | 48 | 48 | 48 | 0 | 0 | 48 |
+| transfer | direct | parcel | fit | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | parcel | fit | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| transfer | direct | parcel | fit | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| transfer | direct | parcel | zero | answer | 96 | 48 | 48 | 48 | 0 | 0 | 48 |
+| transfer | direct | parcel | zero | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | parcel | zero | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| transfer | direct | parcel | zero | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| transfer | direct | parcel | reverse | answer | 96 | 48 | 48 | 48 | 0 | 0 | 48 |
+| transfer | direct | parcel | reverse | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | parcel | reverse | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| transfer | direct | parcel | reverse | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| transfer | direct | parcel | answer | answer | 96 | 48 | 48 | 48 | 0 | 0 | 48 |
+| transfer | direct | parcel | answer | reversal | 48 | 0 | 0 | 0 | 0 | 0 | 48 |
+| transfer | direct | parcel | answer | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| transfer | direct | parcel | answer | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| transfer | direct | inventory | fit | answer | 96 | 48 | 49 | 47 | 2 | 1 | 46 |
+| transfer | direct | inventory | fit | reversal | 48 | 0 | 1 | 0 | 1 | 0 | 47 |
+| transfer | direct | inventory | fit | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| transfer | direct | inventory | fit | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| transfer | direct | inventory | zero | answer | 96 | 48 | 49 | 47 | 2 | 1 | 46 |
+| transfer | direct | inventory | zero | reversal | 48 | 0 | 1 | 0 | 1 | 0 | 47 |
+| transfer | direct | inventory | zero | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| transfer | direct | inventory | zero | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| transfer | direct | inventory | reverse | answer | 96 | 46 | 49 | 45 | 4 | 1 | 46 |
+| transfer | direct | inventory | reverse | reversal | 48 | 0 | 1 | 0 | 1 | 0 | 47 |
+| transfer | direct | inventory | reverse | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| transfer | direct | inventory | reverse | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| transfer | direct | inventory | answer | answer | 96 | 47 | 49 | 46 | 3 | 1 | 46 |
+| transfer | direct | inventory | answer | reversal | 48 | 0 | 1 | 0 | 1 | 0 | 47 |
+| transfer | direct | inventory | answer | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| transfer | direct | inventory | answer | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| transfer | direct | order | fit | answer | 96 | 49 | 48 | 46 | 2 | 3 | 45 |
+| transfer | direct | order | fit | reversal | 48 | 1 | 3 | 1 | 2 | 0 | 45 |
+| transfer | direct | order | fit | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| transfer | direct | order | fit | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| transfer | direct | order | zero | answer | 96 | 49 | 48 | 46 | 2 | 3 | 45 |
+| transfer | direct | order | zero | reversal | 48 | 1 | 3 | 1 | 2 | 0 | 45 |
+| transfer | direct | order | zero | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| transfer | direct | order | zero | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| transfer | direct | order | reverse | answer | 96 | 48 | 48 | 45 | 3 | 3 | 45 |
+| transfer | direct | order | reverse | reversal | 48 | 0 | 3 | 0 | 3 | 0 | 45 |
+| transfer | direct | order | reverse | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| transfer | direct | order | reverse | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| transfer | direct | order | answer | answer | 96 | 48 | 48 | 46 | 2 | 2 | 46 |
+| transfer | direct | order | answer | reversal | 48 | 1 | 3 | 1 | 2 | 0 | 45 |
+| transfer | direct | order | answer | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| transfer | direct | order | answer | complete | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| transfer | direct | route | fit | answer | 89 | 43 | 46 | 41 | 5 | 2 | 41 |
+| transfer | direct | route | fit | reversal | 41 | 0 | 1 | 0 | 1 | 0 | 40 |
+| transfer | direct | route | fit | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| transfer | direct | route | fit | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| transfer | direct | route | zero | answer | 89 | 43 | 46 | 41 | 5 | 2 | 41 |
+| transfer | direct | route | zero | reversal | 41 | 0 | 1 | 0 | 1 | 0 | 40 |
+| transfer | direct | route | zero | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| transfer | direct | route | zero | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| transfer | direct | route | reverse | answer | 89 | 43 | 46 | 41 | 5 | 2 | 41 |
+| transfer | direct | route | reverse | reversal | 41 | 0 | 1 | 0 | 1 | 0 | 40 |
+| transfer | direct | route | reverse | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| transfer | direct | route | reverse | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| transfer | direct | route | answer | answer | 89 | 48 | 46 | 46 | 0 | 2 | 41 |
+| transfer | direct | route | answer | reversal | 41 | 1 | 1 | 1 | 0 | 0 | 40 |
+| transfer | direct | route | answer | both | 17 | 0 | 0 | 0 | 0 | 0 | 17 |
+| transfer | direct | route | answer | complete | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+
+Decoding costs exclude loading. MiB counts reported buffers.
+
+| Panel | Mode | File | Tokens | Unfinished | MiB | Seconds |
+|---|---|---|---:|---:|---:|---:|
+| transfer | direct | fit | 768 | 0 | 2979.56 | 5.22 |
+| transfer | direct | zero | 768 | 0 | 2979.62 | 5.28 |
+| transfer | direct | work | 768 | 0 | 2979.62 | 5.27 |
+| transfer | direct | reverse | 768 | 0 | 2979.62 | 5.14 |
+| transfer | direct | answer | 768 | 0 | 2979.62 | 5.14 |
+
+**Does the reloaded detector reproduce the activation change?** [Replay](ACTIVATIONS.md#does-the-reloaded-detector-reproduce-the-activation-change). Imposed adds the work mean at the last position even on controls. The four compiled files receive no such input. New counts work starts gained over Fit. Changed counts changed direct-answer categories, grouping invalid options outside the four answer tokens, end and close together. Pairs requires both direct answers correct. Lost counts stops lost on supplied correct answers. The last three columns are mean absolute errors in the end margin relative to Imposed at work openings and Fit on the other two forms.
+
+| File | Asked | Start | New | Gap | Changed | Correct | Pairs | Stops | Lost | Work | Direct | End |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fit | 64 | 0 | 0 | 3.4651 | 0 | 31 | 0 | 64 | 0 | 14.6301 | 0.0000 | 0.0000 |
+| imposed | 64 | 64 | 64 | -11.1651 | 8 | 29 | 0 | 20 | 44 | 0.0000 | 8.4624 | 3.5385 |
+| zero | 64 | 0 | 0 | 3.4604 | 0 | 31 | 0 | 64 | 0 | 14.6255 | 0.0149 | 0.0152 |
+| work | 64 | 64 | 64 | -10.1443 | 1 | 32 | 0 | 64 | 0 | 1.2774 | 1.8228 | 0.1709 |
+| reverse | 64 | 0 | 0 | 5.4305 | 1 | 30 | 0 | 64 | 0 | 16.5956 | 0.3458 | 0.0581 |
+| answer | 64 | 0 | 0 | 2.6897 | 1 | 32 | 0 | 64 | 0 | 13.8548 | 0.5332 | 0.2001 |
+
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 
 | File | Combinations | Passed | Word | AB | BA | Seconds |

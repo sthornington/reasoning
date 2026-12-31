@@ -77,6 +77,7 @@ import dense_scale_bridge_report as scale_bridge
 import dense_scale_command_report as command_report
 import dense_scale_curve as scale_curve
 import dense_scale_cut_report as scale_cut
+import dense_scale_entry_report as entry_report
 import dense_scale_location_report as scale_position
 import dense_scale_offset_held as offset_held
 import dense_scale_offset_report as offset_report
@@ -391,5 +392,6 @@ def report():
         *teacher_retention.report(),
         *selection.report(),
         *work_start.report(),
+        *entry_report.report(),
         *premise_exchange.report(),
     ]

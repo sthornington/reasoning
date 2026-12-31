@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[A weight edit changed all 64 premature stops into work starts and preserved all 64 correct stops](#can-a-weight-edit-make-the-compact-model-start-work).** Three matched controls produced no starts. The edited file still missed every one of the 32 paired direct decisions in that check.
+
+**[Forcing sixteen work tokens cost 42.7 times as many tokens overall and lost ground](#can-forcing-the-compact-model-to-start-work-restore-its-reasoning).** The 2.28B model kept 171 of the teacher’s 377 correct answers, down from 187. It reached the work limit on 116 questions.
+
 **[With the same 768-token allowance, the uncut student kept 270 of the teacher’s 377 correct answers. The compact model kept 187.](#did-matching-the-teachers-token-allowance-recover-the-lost-reasoning)** The 2.28B model spent six tokens on every reply. The 2.98B model improved on inventory and ordering but lost all 19 route pairs it had solved with the shorter allowance.
 
 **[A gate edit suppressed the same two channels on all 384 reserved evidence histories at both sizes](#can-the-model-itself-tell-when-to-suppress-a-weight-edit).** The effect also weakened some comparison signals. Independent tool use is the next test.
@@ -1726,6 +1730,52 @@ Gained and lost count changes on the teacher’s correct answers for each studen
 | One-way routes | 41 | 19 | 0 | 0 | 1 |
 
 The uncut model gained 21 teacher answers overall despite losing all 19 previously solved route pairs. A separate replay of the compact model confirmed that it generated zero work tokens on every question. The end token, formatting and answer accounted for all six tokens. This measures what the model generated. It cannot tell us how much computation happened as the model read the question. The [timing test](ACTIVATIONS.md#is-the-smaller-model-ending-its-work-before-it-starts) tests whether delaying the first possible stop helps on the same weights. The [measurement tables](reports/cognition.md) include the reversed edit and generation costs.
+
+### Can forcing the compact model to start work restore its reasoning?
+
+**Requiring at least sixteen work tokens made the 2.28B model spend 42.7 times as many tokens and retain sixteen fewer teacher answers.** We [changed when it could stop](ACTIVATIONS.md#is-the-smaller-model-ending-its-work-before-it-starts) with its weights and the 768-token allowance fixed. Blocking only the first end token still allowed a voluntary close. The longer intervention blocked both ways to exit the work field for sixteen steps. The uninterrupted replay, the split control and the final reload reproduced the original 384 replies exactly.
+
+| Decoding rule | Valid /384 | Correct /384 | Teacher answers kept /377 | Right reversals /192 | Wrong reversals /192 | Median work tokens | Total tokens | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Ordinary | 384 | 189 | 187 | 2 | 5 | 0 | 2,304 | 6.11 |
+| Separate first call | 384 | 189 | 187 | 2 | 5 | 0 | 2,304 | 6.07 |
+| Block first end | 338 | 168 | 168 | 9 | 8 | 2 | 13,024 | 67.37 |
+| Require sixteen | 352 | 177 | 171 | 7 | 9 | 54 | 98,334 | 510.74 |
+
+The one-step change recovered 93 answers and lost 112 on the teacher’s successes. Requiring sixteen recovered 46 and lost 62. It used the entire 741-token work allowance on 116 questions. The reserved answer step finished all but one of the 384 replies, yet 32 were invalid including that unfinished reply. Times exclude model loading.
+
+The extra correct reversals merit caution. Both interventions lost the two teacher reversals the unchanged compact model had already solved. Neither recovered a single one of the teacher's 89 cases with both instructions correct. The [next experiment](ACTIVATIONS.md#can-we-restore-the-signal-to-begin-work-inside-the-compressed-model) uses the uncut model to estimate a change to the internal state at a work opening. It tests that change separately from the ability to put it into the weights.
+
+### Can a weight edit make the compact model start work?
+
+**We can make the model begin work by changing its internal state.** We took 144 training comparisons and left the work field open. The 2.98B file began work on all 144. The 2.28B file ended immediately on all 144. At fourteen layers we computed the average difference between the two models’ last-token states. Each difference is a single vector, the same for every question.
+
+We [tested one layer at a time](ACTIVATIONS.md#can-we-restore-the-signal-to-begin-work-inside-the-compressed-model) on 24 more prompts. Adding the shift after layers 0, 2 or 3 produced zero starts. Layer 5 produced three and layer 7 produced ten. Layer 8 and every later site tested produced all 24. Layer 22 most strongly moved the scores away from ending. This identifies a place to intervene. It does not establish where the failure first arises.
+
+We then used the selected layer on a separate set of 64 prompts in 32 premise pairs. Each prompt had three forms. The first left the work field open, the second closed the work field for a direct reply, and the third supplied the correct reply so that the model should stop. We applied the same shift to the last position of each form.
+
+| Intervention | Work starts /64 | Correct direct first tokens /64 | Stops after supplied answers /64 |
+|---|---:|---:|---:|
+| Uncut 2.98B | 64 | 40 | 64 |
+| Unchanged 2.28B | 0 | 31 | 64 |
+| Add the work shift | 64 | 29 | 20 |
+| Reverse the work shift | 0 | 33 | 64 |
+| Add the direct-answer shift | 0 | 31 | 64 |
+
+**The same change that fixed all 64 starts broke 44 necessary stops.** We trained a scalar detector on the compact model’s own activations to recognize work openings. We added one output direction controlled by that detector to the down projection at layer 22. It runs at every token. It gets no information about the type of prompt from outside the model.
+
+With padding to keep the controls equal, the edit costs 30,720 parameters and 61,440 bytes. Each model and adapter together occupy 1,097,943,680 bytes. The [test on the reloaded files](ACTIVATIONS.md#does-the-reloaded-detector-reproduce-the-activation-change) checks all three positions. The [full results](reports/cognition.md) separate these local effects from generated decisions.
+
+**On reload the model started work on all 64 prompts and stopped after all 64 supplied answers.** The detector prevented all 44 stop failures we saw when we imposed the change indiscriminately. None of the three matched controls started work. The direct first token changed on just one prompt, a correction. The edited file still got zero of 32 direct premise pairs right.
+
+| Reloaded file | Work starts /64 | Direct first token correct /64 | Stops /64 |
+|---|---:|---:|---:|
+| Zero | 0 | 31 | 64 |
+| Work | 64 | 32 | 64 |
+| Reversed | 0 | 30 | 64 |
+| Direct-answer shift | 0 | 32 | 64 |
+
+The controls differ only in the vector written by the same detector. Repeating the original model restored the original first-token measurements. In full direct generation on 384 questions, Work retained 191 of 377 teacher answers. The unchanged model retained 188. Work gained nine and lost six. The direct-answer control also retained 191. The benefit so far is specific to distinguishing two moments in a response. We still need independent evidence for useful deliberation.
 
 ### Was the route failure a wrong choice or a failure to stop?
 
