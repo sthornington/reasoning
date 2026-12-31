@@ -571,6 +571,7 @@ def sequence_jobs():
                             import dense_logic_time
                             import dense_map
                             import dense_margin
+                            import dense_memory_layout
                             import dense_memory_pair
                             import dense_month_map
                             import dense_month_trial
@@ -1407,6 +1408,7 @@ def sequence_jobs():
                                     yield split_fit[3]
                                     yield from dense_memory_pair.jobs()
                                     yield from dense_curve_refit.jobs()
+                                    yield from dense_memory_layout.jobs()
                                     yield from policy[6:10]
                                     yield from policy[28:30]
                                     yield from clamps[2:]

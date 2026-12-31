@@ -18,6 +18,8 @@ import dense_digit_report as digits
 import dense_evidence_capture as evidence_states
 import dense_finish_context_report as endpoint
 import dense_inherit_report as inherit
+import dense_memory_layout as memory_layout
+import dense_memory_margin as memory_margin
 import dense_memory_pair as memory_pair
 import dense_native_source as native_source
 import dense_operand_report as operands
@@ -205,5 +207,7 @@ def report():
         *curve_transfer.report(),
         *sufficiency.report(),
         *memory_pair.report(),
+        *memory_margin.report(),
         *curve_refit.report(),
+        *memory_layout.report(),
     ]

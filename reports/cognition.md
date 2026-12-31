@@ -54745,6 +54745,44 @@ Switch counts correct orderings on 64 pairs where the goal changed certainty. Bo
 | peak-23 | reversed | 28 | 1 | 0.7719 | 0.6014 | 4 | 5 | — |
 | peak-23 | exhibits | 32 | 2 | 0.0671 | 0.0757 | 12 | 12 | — |
 
+**Does replacing the change in attention memory rescue a change of mind?** [Replace paired differences only](ACTIVATIONS.md#can-the-change-in-attention-memory-survive-a-cut-across-the-network). Compare the 3.25B Wide Joint donor and 2.20B Standard. Order measures the direction of movement of the YES versus NO margin over 96 conflict pairs. Conflict and Equal require both actual opening tokens to be correct. Each has 96 pairs. Gains and losses compare to Standard. Up counts stations with a net gain in conflicting pairs. Count successes common to both batch positions. A and B show conflict counts in each separate order. Changed counts opening tokens that differed when the sequences traded positions. Pass requires the original criterion in each order and on their intersection. This test needs the donor and both questions together.
+
+| Set | Source | Order | Conflict | Gained | Lost | Up | Equal | Gained | Lost | A | B | Changed | Pass |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| first | wide | 96 | 74 | 74 | 0 | 12 | 63 | 63 | 0 | 74 | 76 | 5 | — |
+| first | standard | 42 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
+| first | keys | 51 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
+| first | values | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
+| first | both | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | no |
+| first | reverse | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
+| first | wrong | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
+| last | wide | 96 | 82 | 82 | 0 | 12 | 64 | 64 | 0 | 82 | 82 | 3 | — |
+| last | standard | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
+| last | keys | 55 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
+| last | values | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
+| last | both | 94 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | no |
+| last | reverse | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
+| last | wrong | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
+
+**Did the transplanted difference reverse the verdict?** [Test how far the scores move](ACTIVATIONS.md#is-the-transferred-signal-strong-enough-to-reverse-a-verdict). Open counts replies starting with either verdict in both batch orders, regardless of correctness. For each conflict pair take the smaller of the two signed changes in YES minus NO, oriented toward the correct switch. Direction counts positive changes. Median and Minimum measure those changes in logits. Conflict and Equal require both correct signs in both orders at a threshold of zero. The offset is a separate median estimated from all first-panel margins for each method. Shifted columns use that frozen threshold, with losses among equal pairs. Only Values on the last panel is the prospective offset test.
+
+| Panel | Change | Open /384 | Direction /96 | Median | Minimum | Conflict /96 | Equal /96 | Offset | Shifted conflict | Shifted equal | Equal lost | Pass |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| first | wide | 384 | 96 | 5.0800 | 0.5831 | 74 | 63 | 0.1023 | 76 | 61 | 2 | — |
+| first | standard | 0 | 42 | -0.0651 | -1.1440 | 0 | 46 | 1.6700 | 7 | 38 | 21 | — |
+| first | keys | 0 | 51 | 0.1075 | -2.5399 | 4 | 43 | 2.2158 | 14 | 24 | 29 | — |
+| first | values | 0 | 96 | 3.5819 | 0.2238 | 37 | 48 | 1.9511 | 86 | 28 | 28 | — |
+| first | both | 0 | 96 | 3.8573 | 0.2188 | 30 | 46 | 2.4236 | 85 | 20 | 27 | — |
+| first | reverse | 0 | 0 | -4.0097 | -8.1088 | 0 | 46 | 2.2248 | 0 | 21 | 27 | — |
+| first | wrong | 0 | 0 | -3.8467 | -7.8201 | 0 | 40 | 2.4262 | 0 | 25 | 32 | — |
+| last | wide | 384 | 96 | 5.0661 | 0.6329 | 82 | 64 | 0.1023 | 82 | 61 | 3 | — |
+| last | standard | 0 | 43 | -0.0755 | -1.0355 | 6 | 42 | 1.6700 | 5 | 42 | 25 | — |
+| last | keys | 0 | 55 | 0.1607 | -3.0374 | 5 | 40 | 2.2158 | 11 | 21 | 28 | — |
+| last | values | 0 | 96 | 3.7551 | 0.0771 | 60 | 46 | 1.9511 | 66 | 31 | 31 | no |
+| last | both | 0 | 94 | 3.8956 | -0.2554 | 53 | 46 | 2.4236 | 68 | 22 | 33 | — |
+| last | reverse | 0 | 2 | -3.8087 | -7.7606 | 0 | 45 | 2.2248 | 0 | 26 | 30 | — |
+| last | wrong | 0 | 0 | -3.9897 | -7.3445 | 0 | 34 | 2.4262 | 0 | 33 | 30 | — |
+
 **Which part of the answer needs a new fit on the smaller network?** [Refit matched factors at 2.20B](ACTIVATIONS.md#should-the-smaller-model-relearn-the-verdict-the-citation-or-both). Standard inherits all factors. Full refits the output directions on the smaller model’s own histories. Verdict and Rest replace only the indicated directions. Shuffle changes the teacher verdict targets. Separate targets submission and sign independently. All students answer directly. Count 384 replies, 96 conflict pairs and 12 stations. Verdict failed to beat Rest on valid submissions. The validity interaction was 0 replies (Full minus Verdict minus Rest plus Standard). Full failed the decision test. Full lost parent successes. Standard replayed exactly.
 
 | File | Valid | Correct | Cited | Solved | Conflict | Stations | Missed parent | Missed 24 | Missed 768 |

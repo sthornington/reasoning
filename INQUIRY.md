@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**We transferred a change in the comparison score on 192 of 192 conflicting pairs.** [The 2.20B student still chose neither YES nor NO](#what-can-a-change-of-month-tell-us-about-attention). This required a 3.25B donor and both versions of the question. The independent student remains far from the target.
+
 **Refitting the output adapter on the 2.20B student's own activations failed to rescue it.** [The full refit started 40 replies with a verdict. Shuffling the verdict targets produced 52 such openings](#did-the-student-need-to-relearn-the-output-adapter). Neither completed a single valid answer on this panel.
 
 **The game test found a possible link to search on one student.** [Guided ranked complete evidence above either partial record for nine of twelve exhibits](#can-a-game-teach-when-to-stop-searching). Peak did so for one. Both fell short on new games.
@@ -13144,6 +13146,23 @@ On the same 96 pairs of conflicting reports, Wide Joint at 3.25B got both replie
 Changing one digit on the station card changes which report to use. We can measure how this changes the information each position offers to later tokens through its attention keys and values. We keep the smaller model's average response to the two cards, then replace the difference between them with the difference measured in Wide Joint. Both prompts are required for this intervention. We first test whether that restores the opening verdict. An independently useful model would still need to answer one question on its own.
 
 During the pilot, exchanging the two questions' batch positions shifted the unmodified model's scores. With separate caches, the largest shift among the YES and NO scores on the first pair was 0.205 logits. Neither opening token changed. We therefore repeat each intervention with both position assignments. Each order has its own baseline. We require exact scores on self-replay and rollback within each order. Changing only the other question's month must leave the first question's original scores unchanged.
+
+**The effect followed the attention values.** We tested 24 stations in two sets of twelve. In each conflict pair one month requires YES and the other NO. A correct direction means the score for YES relative to NO was higher for the month that required YES. We require this ordering in both batch positions. A pair can pass even if the model favors YES both times.
+
+| Change in the 2.20B student | First 96 pairs | Other 96 pairs | Total /192 |
+|---|---:|---:|---:|
+| None | 42 | 43 | 85 |
+| Donor keys | 51 | 55 | 106 |
+| Donor values | 96 | 96 | 192 |
+| Donor keys and values | 96 | 94 | 190 |
+| Opposite change in both | 0 | 2 | 2 |
+| Both from reports with the readings reversed | 0 | 0 | 0 |
+
+The donor's value difference made the comparison move in the expected direction even when the smaller model's own keys stayed in use. The median signed change was 3.58 logits in the first set and 3.76 in the second. The smallest was 0.22 and 0.08 respectively. These measures use the less favorable order for each pair. **No student condition produced a single YES or NO opening on either panel.** The donor had access to both readings and we supplied its activations throughout the network. We have isolated a way to carry a comparison signal across widths. We have yet to make the smaller file compute and use it alone.
+
+**Checking the decision threshold exposed a second problem.** With the transferred values, the score favored the right verdict on both sides of 37 of 96 conflicts in the first set. We [froze a threshold of 1.9511 logits](ACTIVATIONS.md#is-the-transferred-signal-strong-enough-to-reverse-a-verdict) from the first set's median score. Choosing only between YES and NO by this rule would separate 86 pairs there. On the second set the gain was smaller, from 60 to 66. On the same-answer controls it fell from 46 to 31, losing 31 former successes and gaining 16. The threshold failed its retention requirement. Neither score calculation changes the generated answer.
+
+The initial first-set run logged a running maximum numerical error across pairs. We reran it with an independent maximum for each pair. All 16,128 opening token identifiers and scores matched exactly, and the new maxima reproduced the earlier running bounds. The [full tables](reports/cognition.md) include separate batch-order counts. The [cross-layout replication](ACTIVATIONS.md#does-the-same-transfer-reach-a-model-that-can-start-a-reply) tests whether the same change affects actual opening tokens on students that can already follow the response format.
 
 ### Does getting a valid answer back mean the reasoning survived?
 
