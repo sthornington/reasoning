@@ -602,6 +602,7 @@ def sequence_jobs():
                             import dense_quiet_trial
                             import dense_reason_order
                             import dense_rebalance
+                            import dense_rebalance_teach
                             import dense_rebalance_trial
                             import dense_recover_capture
                             import dense_recover_early
@@ -1189,11 +1190,27 @@ def sequence_jobs():
                                     yield at_23[3]
                                     mask_transfer = list(rebalance_runs.jobs(23, verdict.TRANSFER))
                                     yield mask_transfer[0]
+                                    taught = dense_rebalance_teach
+                                    new_23 = {phase: list(taught.jobs(23, phase)) for phase in taught.METHODS}
+                                    new_16 = {phase: list(taught.jobs(16, phase)) for phase in taught.METHODS}
+                                    yield new_23[taught.CAPTURE][0]
+                                    yield new_23[taught.FIT][0]
+                                    for index in (3, 0, 12):
+                                        yield new_23[verdict.BOUND][index]
                                     yield from req_checks[1:]
+                                    yield new_23[verdict.TRANSFER][0]
                                     yield from reallocation[3:]
                                     yield rebalance_runs.exports.job(16)
                                     yield from rebalance_runs.jobs(16, verdict.BOUND)
+                                    yield from new_16[taught.CAPTURE]
+                                    yield from new_16[taught.FIT]
+                                    yield from new_16[verdict.BOUND][:3]
                                     yield mask_transfer[2]
+                                    yield from new_23[taught.CAPTURE][1:]
+                                    yield from new_23[taught.FIT][1:]
+                                    for index, work in enumerate(new_23[verdict.BOUND]):
+                                        if index not in (3, 0, 12):
+                                            yield work
                                     play_23 = list(rebalance_runs.jobs(23, rebalance_runs.PLAY))
                                     play_16 = list(rebalance_runs.jobs(16, rebalance_runs.PLAY))
                                     yield play_23[0]
@@ -1206,6 +1223,7 @@ def sequence_jobs():
                                     for i in (12, 17, 22, 27):
                                         yield action_runs[i]
                                     yield from place[9:]
+                                    yield from new_16[verdict.BOUND][3:]
                                     yield mask_transfer[1]
                                     yield mask_transfer[3]
                                     yield from rebalance_runs.jobs(16, verdict.TRANSFER)
@@ -1244,6 +1262,10 @@ def sequence_jobs():
                                     yield from parent_actions[14:]
                                     yield from dense_request_trial.jobs(dense_request_trial.PLAY)
                                     yield from dense_turn_trial.jobs(dense_turn_trial.PLAY)
+                                    yield from new_23[taught.PLAY]
+                                    yield from new_16[taught.PLAY]
+                                    yield from new_23[verdict.TRANSFER][1:]
+                                    yield from new_16[verdict.TRANSFER]
                                     yield from dense_split_broad.jobs()
                                     yield from sorted_transfer[4:]
                                     for j, work in enumerate(budget_transfer):

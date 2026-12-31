@@ -2,6 +2,8 @@
 
 from statistics import fmean
 
+import dense_rebalance_margin as margins
+import dense_rebalance_scale as scale
 import dense_rebalance_transfer as compare
 import dense_rebalance_trial as deploy
 from followups import row
@@ -135,4 +137,9 @@ def physical(b):
 
 
 def report():
-    return [*diagnostics(), *(line for b in plan.BUDGETS for line in physical(b))]
+    return [
+        *diagnostics(),
+        *scale.report(),
+        *(line for b in plan.BUDGETS for line in physical(b)),
+        *margins.report(),
+    ]
