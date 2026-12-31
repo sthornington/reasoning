@@ -513,6 +513,7 @@ def sequence_jobs():
                             import dense_deliberation_trial
                             import dense_digit_fit
                             import dense_digit_trial
+                            import dense_evidence_capture
                             import dense_family_trial
                             import dense_finish_context
                             import dense_finish_edit
@@ -1331,6 +1332,7 @@ def sequence_jobs():
                                     yield from ready_runs[6:10]
                                     yield selectors[11]
                                     yield from large_donor[:6]
+                                    yield from dense_evidence_capture.jobs()
                                     yield from dense_citation_capture.jobs()
                                     yield from station_runs[10:14]
                                     yield from preservation[12:24]
