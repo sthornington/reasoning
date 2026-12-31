@@ -1,0 +1,314 @@
+"""Teacher comparisons and scale costs for the complete response experiment."""
+
+import dense_action_broad as broad
+import dense_action_trial as tr
+import dense_copy_report as contrast
+import dense_split_broad as second
+import dense_split_trial as split
+from followups import row
+
+ref, t, f = contrast.ref, tr.t, tr.f
+
+
+def part(keys, test):
+    return {key for key in keys if (key[0] >= 8) == test}
+
+
+def counts(rows):
+    groups = [0, 0, 0, 0]
+    for q, answer in zip(t.b.cases.cases(), rows, strict=True):
+        if q["identity"] < 8:
+            continue
+        choice, cited, ok = t.b.cases.score(q, answer, 24)
+        if not choice:
+            groups[0] += 1
+        else:
+            groups[1] += choice == q["gold"]
+            groups[2] += cited
+            groups[3] += ok
+    return groups
+
+
+def drop_one(new, old):
+    return min(
+        sum(k[0] != i for k in new) - sum(k[0] != i for k in old) for i in range(8, 12)
+    )
+
+
+def fit():
+    lines = []
+    for k in f.ac.FILES:
+        if not f.marker(k).is_file():
+            continue
+        data = f.checked(k)
+        for name in (*f.RULES, f.PAD):
+            rec = data["edits"][name]
+            lines.append(
+                row(
+                    k,
+                    name,
+                    f"{data['logit_error']:.4f}",
+                    *(
+                        f"{rec[j]:.5f}"
+                        for j in ("fit_error", "rounding_error", "guard")
+                    ),
+                    rec["parameters"],
+                    rec["bytes"],
+                )
+            )
+    if not lines:
+        return []
+    return [
+        "**Learning all fields of an action.** [Fit a final projection](ACTIVATIONS.md#can-a-compact-student-learn-the-decision-and-the-citation-together) on eight training exhibits. The fifteen outputs cover the verdict words, ten digits, space, decimal point and end token. Both verdict prefixes lead to the same correct citation. Fit measures the root mean squared error of the requested changes. Reconstruction checks the original logits against the measured residual. Rounding and Guard give maximum absolute changes after half-precision storage versus the intended write and versus zero on protected histories. These local checks hold the final normalization scale fixed.",
+        "",
+        "Joint uses the deliberating teacher at the opening and teaches every subsequent token. Opening gives the subsequent positions zero targets. Direct and Shuffle keep the same citation training but use the direct or permuted openings. Pad adds capacity without learning. All five use rank 32 at layer 25. Original and Restore use rank four.",
+        "",
+        "| File | Rule | Reconstruction | Fit | Rounding | Guard | Parameters | Bytes |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+        *lines,
+        "",
+    ]
+
+
+def runs(panel):
+    active = {
+        k: [
+            arm
+            for runner in (tr, split)
+            for arm in runner.f.ARMS
+            if runner.marker(k, arm, panel).is_file()
+        ]
+        for k in f.ac.FILES
+    }
+    if not any(active.values()):
+        return []
+    teachers = contrast.teachers(panel)
+    rows, transfer, miss, costs, paired = [], [], [], [], []
+    for k, arms in active.items():
+        if not arms:
+            continue
+        before = None
+        results = {}
+        for arm in ("original", *arms):
+            cfg, data, res = (
+                tr.prior.checked(k, panel)
+                if arm == "original"
+                else (tr if arm in f.ARMS else split).checked(k, arm, panel)
+            )
+            scores = contrast.scores(panel, res)
+            if before is None:
+                before = scores
+            costs.extend(ref.expense(k, arm, cfg, data, panel))
+            for key, (items, groups) in scores.items():
+                old = before[key][0]
+                if panel == t.BOUND:
+                    replies = data["trials"][t.FIRST]["rows"]
+                    if arm == "original":
+                        raw = replies
+                    changed = sum(
+                        a != b for a, b in zip(replies[160:], raw[160:], strict=True)
+                    )
+                    old, prev = (part(x, True) for x in before[key])
+                    hits, got = part(items, True), part(groups, True)
+                    results[arm] = got
+                    failures = counts(replies)
+                    if failures[-1] != len(hits) or failures[2] != len(
+                        part(res["boundary"]["grounded"], True)
+                    ):
+                        raise ValueError("Different full-response counts")
+                    rows.append(
+                        row(
+                            k,
+                            arm,
+                            len(part(items, False)),
+                            len(part(groups, False)),
+                            *failures,
+                            len(got),
+                            len(hits - old),
+                            len(old - hits),
+                            len(got - prev),
+                            len(prev - got),
+                            changed,
+                        )
+                    )
+                    items, groups = hits, got
+                else:
+                    transfer.append(
+                        row(
+                            k,
+                            arm,
+                            key,
+                            len(items),
+                            len(groups),
+                            len(items - old),
+                            len(old - items),
+                        )
+                    )
+                for cap, sets in teachers.items():
+                    gold, complete = sets[key]
+                    if panel == t.BOUND:
+                        gold, complete = part(gold, True), part(complete, True)
+                    miss.append(
+                        row(
+                            k,
+                            arm,
+                            key,
+                            cap,
+                            len(gold),
+                            len(gold - items),
+                            len(complete),
+                            len(complete - groups),
+                        )
+                    )
+        if f.JOINT in results:
+            here = results[f.JOINT]
+            for rule, there in results.items():
+                if rule != f.JOINT:
+                    paired.append(
+                        row(
+                            k,
+                            rule,
+                            len(here - there),
+                            len(there - here),
+                            *(
+                                sum(k[0] == i for k in here)
+                                - sum(k[0] == i for k in there)
+                                for i in range(8, 12)
+                            ),
+                            drop_one(here, there),
+                        )
+                    )
+    sections = []
+    if rows:
+        sections.extend(
+            [
+                "**Can the file generate a complete decision unaided?** The first eight exhibits contain 160 fitting questions and 40 groups. The last four contain 80 development questions and 20 groups. Each group requires both wordings and both distractors. All columns after the fitting scores use only those last four exhibits. Invalid means no parseable final decision. Verdict and Cited count each component separately. Correct requires both. Gains, losses and changed replies compare with the original compact file, with 24 tokens per action.",
+                "",
+                "| File | Rule | Fit /160 | Fit groups /40 | Invalid | Verdict | Cited | Correct | Groups | Gained | Lost | Groups gained | Groups lost | Changed |",
+                "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+                *rows,
+                "",
+            ]
+        )
+    if paired:
+        sections.extend(
+            [
+                "Changes in complete check groups for Joint against each control. The four columns give the net change by exhibit, in held-out order. Minimum gives the smallest net gain remaining when one entire exhibit is excluded. Zero or negative fails the consistency check.",
+                "",
+                "| File | Control | Gained | Lost | A | B | C | D | Minimum |",
+                "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+                *paired,
+                "",
+            ]
+        )
+    if transfer:
+        sections.extend(
+            [
+                "**Transfer without further fitting.** Search requires choosing and completing requests. Reading gives the evidence directly. Cold changes the measurements. Month tests which of two observations the student uses. Gains and losses are relative to the original compact file.",
+                "",
+                "| File | Rule | Task | Correct | Groups | Gained | Lost |",
+                "|---|---|---|---:|---:|---:|---:|",
+                *transfer,
+                "",
+            ]
+        )
+    return [
+        *sections,
+        "Lost counts questions or complete groups that the teacher solved and this student missed. Teacher cap is the response token budget.",
+        "",
+        "| File | Rule | Task | Teacher cap | Teacher | Lost | Teacher groups | Groups lost |",
+        "|---|---|---|---:|---:|---:|---:|---:|",
+        *miss,
+        "",
+        *ref.cost_table(costs),
+    ]
+
+
+def unrelated(broad=broad):
+    active = [
+        (k, arm)
+        for k in f.ac.FILES
+        for arm in broad.ARMS
+        if broad.marker(k, arm).is_file()
+    ]
+    if not active:
+        return []
+    ds = broad.h.f.dataset()
+    teacher = broad.h.f.teacher(ds)
+    rows, costs = [], []
+    for k, arm in active:
+        _, baseline, original = broad.base.checked(k, ds)
+        old = ref.card.r.broad.stable(baseline, original, ds[0][0])[0]
+        cfg, trial, data = broad.checked(k, arm, ds)
+        hits, unstable, games = ref.card.r.broad.stable(trial, data, ds[0][0])
+        for task, gold in teacher.items():
+            rows.append(
+                row(
+                    k,
+                    arm,
+                    task,
+                    len(hits[task]),
+                    *ref.compare(gold, old[task], hits[task]),
+                )
+            )
+        for order in broad.p.ORDERS:
+            costs.append(
+                row(
+                    k,
+                    arm,
+                    order,
+                    unstable,
+                    games,
+                    cfg["parameters"],
+                    cfg["bytes"],
+                    *ref.card.r.broad.r.parallel.cost(data[order]),
+                )
+            )
+    return [
+        "**Independent reasoning and play after learning citations.** Count stable results on 112 pairs and 24 games. Changes refer to the teacher's solved subset relative to the original compact file.",
+        "",
+        "| File | Rule | Task | Solved | Teacher | Kept | Missed | Gained | Lost |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+        "| File | Rule | Order | Unstable pairs | Unstable games | Parameters | Bytes | Buffers MiB | Seconds | Tokens |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *costs,
+        "",
+    ]
+
+
+def diagnostic():
+    z = split.f
+    lines = []
+    for k in f.ac.FILES:
+        if not z.marker(k).is_file():
+            continue
+        doc = z.checked(k)
+        lines.append(row(k, f.JOINT, *doc["before"], "–"))
+        for arm in z.RULES:
+            data = doc["edits"][arm]
+            lines.append(row(k, arm, *data["approx"], f"{data['drift']:.5f}"))
+    if not lines:
+        return []
+    return [
+        "**Can a verdict win against the lookup actions?** [Separate the common shift from the difference](ACTIVATIONS.md#does-separating-the-decision-to-answer-from-the-polarity-improve-the-small-export) at the first token. Split fits both. Level fits only the common shift and Sign only the difference. Random holds the common shift fixed and permutes the signs. Reopen reloads the original file. All citation directions are unchanged from Joint.",
+        "",
+        "Approximation on the 160 fitting prompts using the stored weights and the first prefix per question. Polarity counts correct YES versus NO choices. Reached counts cases where the higher of these two edited scores reaches or exceeds the original top logit. Both counts the intersection. This holds all other scores and the final normalization scale fixed. Guard is the largest absolute estimated shift among the fifteen readouts on the 96 earlier histories. Compare with actual generation below.",
+        "",
+        "| File | Rule | Polarity | Reached | Both | Guard |",
+        "|---|---|---:|---:|---:|---:|",
+        *lines,
+        "",
+    ]
+
+
+def report():
+    return [
+        *fit(),
+        *diagnostic(),
+        *runs(t.BOUND),
+        *runs(t.TRANSFER),
+        *unrelated(),
+        *unrelated(second),
+    ]

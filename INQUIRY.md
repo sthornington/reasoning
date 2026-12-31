@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**The 2.63B student improved from 54 to 72 correct cited decisions out of 80.** [Teaching the whole response](#can-the-smaller-model-learn-both-the-decision-and-the-citation) produced 15 fully correct groups out of 20. The wider student solved 10, and the deliberating 120B teacher solved all 20. The edited file was 17.3% smaller than the wider student's file. It still lost five answers the wider model had right. These are development results from four exhibits.
+
 **One number at the first token restored all 240 replies from a damaged student.** Zeroing a single gate row in Wide Dual dropped correct cited decisions from 205 to zero. [Writing back one activation](#can-one-number-restore-a-complete-decision) at the start restored the same 205 successes and the same 35 mistakes. Moving the write one position later gave zero. The deliberating teacher solved all 240. This is a repair of the wide student on a development task. The file is unchanged in size.
 
 **A single channel mattered more than the entire group containing it.** On 576 fresh calculations with half the working supplied, Wide Dual predicted 467 next tokens correctly. [Removing one gate row](#what-happens-if-we-remove-just-one-channel) cut that to 50. Removing its 255 neighbors instead gave 486. Removing all 256 gave 252. Scoring blocks as units can hide both a critical channel and a promising cut.
@@ -11887,6 +11889,44 @@ Give the same learning rule different teacher answers. Use the original size for
 
 The deliberating teacher produced the best complete-group counts on this comparison. **The test gave no advantage to removing the weakest direction.** Dropping the strongest instead changed only one recorded response on Union and none on Local, across all 240 items per file. Even the strongest perpendicular output can be largely irrelevant to this task. [Other reasoning and games](ACTIVATIONS.md#could-the-largest-adapter-output-be-dispensable-for-the-comparison-alone) test what else might have changed. Reloading the original file recovered every response on both layouts.
 
+### Can the smaller model learn both the decision and the citation?
+
+**One compact file solved 15 of 20 complete groups after training, up from four.** In each group we reversed the wording of a numeric comparison and varied an irrelevant measurement. All four answers had to give the right verdict, card and value. The smaller model had to produce each answer in one attempt with both records visible and no lookups left.
+
+We used the 120B teacher's responses to eight exhibits and kept another four out of fitting. We had already used those four for development. The deliberating teacher agreed with the exact answers throughout, so this task cannot distinguish training from that teacher and training from an exact solver.
+
+The [last-layer edit](ACTIVATIONS.md#can-a-compact-student-learn-the-decision-and-the-citation-together) learned when to write each token of the answer. During training both possible opening words led to the same citation. The model saw no part of the answer during evaluation. All student runs used 24 tokens per action, with a second pass reversing the request order.
+
+| System or training signal | Correct /80 | Complete groups /20 |
+|---|---:|---:|
+| 120B teacher, 768 tokens | 80 | 20 |
+| 120B teacher, 24 tokens | 59 | 7 |
+| 3.25B Wide Dual | 70 | 10 |
+| 2.63B Peak, original | 54 | 4 |
+| Extra capacity alone | 54 | 4 |
+| Shuffled verdicts, correct citation training | 44 | 4 |
+| Direct teacher verdicts, correct citation training | 58 | 6 |
+| Deliberating teacher verdicts alone | 66 | 11 |
+| Deliberating teacher verdicts and citations | 72 | 15 |
+
+The last two edits each got 72 verdicts right. Adding citation training raised correct citations from 71 to 79. It recovered four complete groups and lost none compared with learning the verdict alone. Three extra groups came from one exhibit and one came from another. Removing any one exhibit left at least one extra group.
+
+Against the unedited 2.63B model the complete edit gained 22 answers and lost four. Against Wide Dual it gained seven and lost five. It missed eight of the deliberating teacher's successes. All four exhibits share a format. The higher total than Wide Dual on this small sample does not establish equivalence or superior general reasoning.
+
+| Deployment | Parameters | Bytes | Buffers MiB | Seconds for 240 replies, forward / reverse |
+|---|---:|---:|---:|---:|
+| Wide Dual | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 13.00 / 12.91 |
+| Peak, original | 2,632,137,728 | 1,259,541,888 | 3,333.69 | 10.90 / 10.81 |
+| Peak, complete edit | 2,632,359,936 | 1,259,986,304 | 3,334.12 | 11.19 / 11.11 |
+
+The cost includes the adapter. The layer 25 expansion added 444,416 bytes. The resulting deployment used 18.9% fewer parameters, 17.3% fewer bytes and 7.0% less measured buffer memory than Wide Dual. Times are individual GB10 runs after loading. The teacher is absent during execution.
+
+### Does getting a valid answer back mean the reasoning survived?
+
+**No complete group survived in the 2.20B mean allocation on the four check exhibits.** The unedited model kept trying to search. Teaching full replies gave 16 correct answers, yet only 32 replies were valid submissions. On 160 fitting prompts the measured features predicted a preference for the right verdict over the opposite one 126 times. Only three times did either score reach the original winning score. That suggested [teaching when to stop separately from which verdict to choose](ACTIVATIONS.md#does-separating-the-decision-to-answer-from-the-polarity-improve-the-small-export).
+
+We changed only the two directions that write YES and NO. One part raises both scores. The other changes their difference. The citation weights stayed fixed. The resulting file gave 80 valid answers, 70 correct citations and 44 correct verdicts. Both components were correct 40 times. The model solved 22 of 40 complete groups on the fitting exhibits and zero of 20 on the check exhibits. The ability to submit an answer transferred much better than the comparison itself.
+
 ### What did the 2.20B files lose?
 
 **All three files lost the decision to submit a judgment.** Each saw the same 240 simulated comparisons. Both measurements were visible and the message explicitly said no lookups remained. The 120B teacher solved 240 with deliberation and 175 directly. The table gives results for the wider student and three smaller exports. The first-word counts include malformed requests. A timeout has no recorded first word.
@@ -12007,6 +12047,10 @@ Only three of the 25 measured layers had one channel above half of this projecte
 | Even allocation | 3 | 8 | 34 | 40 |
 
 The table counts changed replies out of 240 against each original compact model. The observer alone repeated every reply. Substituting even the model's own separately captured start changed some replies, so changes alone cannot establish that the wider model transferred a useful computation. Neither start intervention produced a single YES or NO opening. Each stored start costs 307,200 bytes. Combining adapter columns costs zero extra bytes.
+
+### Does the layer 2 result repeat elsewhere?
+
+The first two tests weaken the case for ranking channels by the size of their output alone. The channel chosen in layer 10 contributed 65.06% of the sum of individual squared contributions at the start marker. Removing it lost one of the original 205 complete decisions. Removing the layer 17 selection, at 92.98%, changed no reply. Removing their duplicates separately also changed no reply. The layer 2 result therefore remains specific to that location on this set of decisions. A near tie cannot rule out effects on other tasks. The [planned same-size comparisons](ACTIVATIONS.md#does-ranking-the-projected-start-contribution-predict-which-row-to-spare) measure the effect of keeping just one channel in each group.
 
 ### Can the two students follow a change of rule?
 

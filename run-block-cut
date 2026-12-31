@@ -49,6 +49,12 @@ elif [[ "${1:-}" == "--verdict-basis" ]]; then
 elif [[ "${1:-}" == "--paired-verdict" ]]; then
     script=dense_paired_verdict.py
     shift
+elif [[ "${1:-}" == "--split-action" ]]; then
+    script=dense_action_split.py
+    shift
+elif [[ "${1:-}" == "--action-fit" ]]; then
+    script=dense_action_fit.py
+    shift
 elif [[ "${1:-}" == "--start-scan" ]]; then
     script=dense_start_scan.py
     ram=6g

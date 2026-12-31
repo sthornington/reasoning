@@ -435,6 +435,11 @@ def sequence_jobs():
                             yield rule_vote_blind.teacher_job()
                             yield from rule_vote_scope.jobs()
                             yield from rule_vote_blind.diagnostic_jobs()
+                            import dense_action_broad
+                            import dense_action_capture
+                            import dense_action_fit
+                            import dense_action_split
+                            import dense_action_trial
                             import dense_additive_transfer
                             import dense_additive_trial
                             import dense_alias_direct
@@ -633,6 +638,8 @@ def sequence_jobs():
                             import dense_source_pack
                             import dense_source_swap
                             import dense_source_trial
+                            import dense_split_broad
+                            import dense_split_trial
                             import dense_stage
                             import dense_start
                             import dense_start_repeat
@@ -1114,10 +1121,46 @@ def sequence_jobs():
                                     yield from scalar[5:9]
                                     yield from cost_trials[4:]
                                     other_layers = list(dense_start_repeat.jobs())
-                                    yield from other_layers[:7]
+                                    action_traces = list(dense_action_capture.jobs())
+                                    yield from other_layers[:5]
+                                    yield from action_traces[:1]
+                                    yield from other_layers[5:7]
+                                    yield from action_traces[1:2]
+                                    action_fit = list(dense_action_fit.jobs())
+                                    action_runs = list(dense_action_trial.jobs(verdict.BOUND))
+                                    budget_transfer = list(dense_budget_trial.jobs(verdict.TRANSFER))
+                                    action_transfer = list(dense_action_trial.jobs(verdict.TRANSFER))
+                                    yield from action_fit[:2]
+                                    split_fit = list(dense_action_split.jobs())
+                                    split_runs = list(dense_split_trial.jobs(verdict.BOUND))
+                                    yield from split_fit[:2]
+                                    for i in (0, 5, 15, 10, 20, 25):
+                                        yield from action_runs[i:i+2]
+                                        if i == 20:
+                                            yield split_runs[1]
+                                            yield split_runs[0]
+                                    for i in (5, 10, 15, 20):
+                                        yield split_runs[i+1]
+                                    yield action_traces[2]
+                                    yield action_fit[2]
+                                    yield action_runs[2]
+                                    yield action_runs[7]
+                                    yield budget_transfer[0]
+                                    yield budget_transfer[5]
+                                    yield action_transfer[0]
+                                    yield from action_traces[3:]
+                                    yield from action_fit[3:]
+                                    yield from split_fit[2:]
                                     yield from copy_evals[3:6]
-                                    yield from transfer[:2]
                                     yield from other_layers[7:17]
+                                    for i, item in enumerate(split_runs):
+                                        if i and i % 5 != 1:
+                                            yield item
+                                    yield budget_transfer[2]
+                                    yield action_transfer[1]
+                                    yield from transfer[:2]
+                                    for i in range(0, len(action_runs), 5):
+                                        yield from action_runs[i + (3 if i < 10 else 2):i+5]
                                     yield from copy_evals[6:]
                                     yield from transfer[8:12]
                                     yield dense_probe_expand.job()
@@ -1131,8 +1174,14 @@ def sequence_jobs():
                                     verdict_reasoning = list(dense_verdict_broad.jobs())
                                     yield from verdict_reasoning[:4]
                                     yield from dense_budget_broad.jobs()
+                                    yield from dense_action_broad.jobs()
+                                    yield from dense_split_broad.jobs()
                                     yield from sorted_transfer[4:]
-                                    yield from dense_budget_trial.jobs(verdict.TRANSFER)
+                                    for j, work in enumerate(budget_transfer):
+                                        if j not in (0, 5, 2):
+                                            yield work
+                                    yield from action_transfer[2:]
+                                    yield from dense_split_trial.jobs(verdict.TRANSFER)
                                     yield from gate_decisions[10:]
                                     yield from scalar[9:]
                                     yield from other_layers[17:]
