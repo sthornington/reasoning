@@ -58,6 +58,20 @@ class Policy(unittest.TestCase):
         with self.assertRaises(ValueError):
             s.train(np.eye(12), 6)
 
+    def test_flattened_quantized_rows(self):
+        np = self.library()
+        old = np.arange(40, dtype="u1").reshape(1, 40)
+        new = old.copy()
+        selected = [3, 1]
+        values = np.full((2, 8), 42, dtype="u1")
+        new.reshape(5, 8)[selected] = values
+        s.verify_rows(old, new, 5, selected, values)
+        for pos in [0, 8]:
+            damaged = new.copy()
+            damaged[0, pos] += 1
+            with self.assertRaises(ValueError):
+                s.verify_rows(old, damaged, 5, selected, values)
+
     def test_guard_and_fit(self):
         np = self.library()
         x = np.eye(16)

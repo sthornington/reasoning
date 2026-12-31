@@ -48,6 +48,9 @@ elif [[ "${1:-}" == "--evidence-states" ]]; then
     script=dense_evidence_states.py
     ram=1750m
     shift
+elif [[ "${1:-}" == "--role-margin" ]]; then
+    script=dense_role_readout.py
+    shift
 elif [[ "${1:-}" == "--operands" ]]; then
     script=dense_operand_trial.py
     ram=1750m

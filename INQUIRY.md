@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**Neither 120B-trained file passed a complete four-way comparison when the quantities traded places.** [Guided fell from 139 correct replies to 18, and Peak from 102 to three](#did-the-student-understand-which-quantity-was-larger). [Changing one internal direction recovered many predicted verdicts](#where-did-the-operand-reversal-fail) in a diagnostic that had access to a second question.
+
 **The 120B teacher supplied every training sign for the new comparison.** [Both 2.63B students learned the same weights as with verified labels](#what-did-the-120b-teacher-add). Guided solved 344 of 384 and Peak solved 262. The teacher solved all 384 with a longer budget. Its extra training examples helped Guided much more than Peak. Each student still lost some of its own previous successes on these questions.
 
 **Combining the signs helped on Guided and failed to beat the direct verdict on Peak.** [With the same switch, Guided solved 68 conflicting pairs versus 52 for the direct control](#does-the-product-beat-a-direct-verdict-with-the-same-switch). Peak solved 40 versus 41. We also [isolated a citation failure](#which-number-was-wrong-after-a-correct-verdict) that affected the two layouts differently.
@@ -12758,6 +12760,48 @@ Switching from Wide to 120B gave Guided 56 newly correct replies and cost it sev
 **Deployment stayed constant.** Each student contains 2,632,359,936 parameters in 1,259,986,304 bytes including its adapter. Reported runtime buffers total 3,334.12 MiB per student. First-pass times for all 768 prompts were 26.30 and 25.59 seconds on the GB10. The teacher used 132.86 seconds at the short budget and 868.23 seconds at the long one. These are batch times with different inference engines. The previous 80 comparison replies stayed identical on both files.
 
 This transfers a constrained task into students already trained on related problems. It leaves a large gap on [complete, consistent decisions](#which-number-was-wrong-after-a-correct-verdict). We are testing [operand order](ACTIVATIONS.md#does-the-comparison-track-the-order-of-its-operands) separately from [knowing when to request evidence](ACTIVATIONS.md#can-a-second-edit-change-when-to-search-while-keeping-the-comparison). Neither the teacher’s perfect score on this panel nor the students’ gains establish intelligence conservation.
+
+### Did the student understand which quantity was larger?
+
+**Changing which quantity came first broke the comparison on both students.** We [kept exactly the same tokens](ACTIVATIONS.md#does-the-comparison-track-the-order-of-its-operands) when swapping the two quantities. We also switched the relation word independently. Each group of four questions has the same correct citation. The verdict must flip for either change and stay the same for both together. All twelve stations were new. The distance from the cutoff varied from one to three tenths.
+
+| Student | Reading first /192 | Cutoff first /192 | Both orders /192 | All four verdicts /96 | All four complete /96 |
+|---|---:|---:|---:|---:|---:|
+| Guided Joint | 58 | 55 | 0 | 0 | 0 |
+| Guided from 120B | 139 | 18 | 18 | 0 | 0 |
+| Peak Joint | 40 | 2 | 0 | 0 | 0 |
+| Peak from 120B | 102 | 3 | 2 | 3 | 0 |
+
+The first three columns require a fully correct submission. The 120B-trained Guided file got the verdict right 186 times in ordinary order and 39 in reverse. Peak got 161 and 86. Neither met the requirement to gain complete quartets over Joint. This finding already rules out robust transfer to these questions. The teacher and direct controls are separate comparisons.
+
+### Where did the operand reversal fail?
+
+**The learned question direction tracked the word even when the meaning changed.** We [reconstructed the decision](ACTIVATIONS.md#can-the-internal-question-signal-explain-failures-on-reversed-operands) from the last layer and the saved quantized weights. The predicted sign agreed with 376 of 378 valid Guided verdicts and 382 of 384 valid Peak verdicts. The half difference of two gate inputs should indicate which direction the reading must lie relative to the cutoff. It indicated the correct direction on all 192 ordinary questions on both files. On reversed questions Guided got that internal direction right zero times and Peak 36 times. The measurement signal also weakened on Peak, from 168 to 111 correct. Guided went from 169 to 176.
+
+We changed only that half difference, keeping its mean and the other inputs fixed. Meaning borrows from the ordinary question with equivalent meaning. Word borrows from the ordinary question using the same relation word. Value is a separate control that borrows only the two value inputs from the equivalent question.
+
+| Predicted verdict on reversed questions | Guided /192 | Peak /192 |
+|---|---:|---:|
+| Original | 39 | 85 |
+| Meaning | 160 | 110 |
+| Word | 25 | 83 |
+| Negate direction | 144 | 103 |
+| Remove direction | 97 | 97 |
+| Value only | 44 | 78 |
+
+Meaning helped all twelve Guided stations and ten Peak stations, tying on two. It recovered 126 Guided verdicts and lost five. It recovered 60 Peak verdicts and lost 35. The number of fully correct verdict quartets rose from zero to 66 for Guided and from three to 40 for Peak. These are two-token predictions using a second prompt and the same examples that exposed the problem. Only an actual [two-row edit on new data](ACTIVATIONS.md#can-two-gate-rows-acquire-operand-order-from-equivalent-questions) can test whether the student can do this independently.
+
+### Does the student recognize an irrelevant card?
+
+**Both compact files ignored every missing card when a different card was in its place.** We [changed a name or date by one token](ACTIVATIONS.md#can-we-tell-a-needed-lookup-from-a-redundant-one). The table counts the winning opening token across the entire vocabulary on twelve held-out exhibits with substituted records. FACT and WEB require a request for the right tool. Answer requires a verdict when the evidence is complete. Eight requires all eight action types in the same group. Neither an accurate verdict nor the rest of the request is required for that count.
+
+| Original file | FACT /48 | WEB /48 | Answer /96 | All eight actions /24 |
+|---|---:|---:|---:|---:|
+| Wide | 48 | 19 | 85 | 2 |
+| Guided | 0 | 30 | 77 | 0 |
+| Peak | 0 | 13 | 94 | 0 |
+
+Wide got all 24 groups right when missing lines were simply omitted under a different wording. The wording changed between contexts, so the gap cannot be assigned to distractors alone. The [five-channel search intervention](ACTIVATIONS.md#can-a-second-edit-change-when-to-search-while-keeping-the-comparison) now has two separate tests, recognizing missing evidence in supplied histories and completing searches from scratch.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

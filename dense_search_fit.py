@@ -207,6 +207,19 @@ def estimate(logits, delta):
     return int((np.where(best < 2, 0, best) == actions).sum())
 
 
+def verify_rows(before, after, width, selected, assignment):
+    import numpy as np
+
+    old = before.reshape(width, -1)
+    new = after.reshape(width, -1)
+    mask = np.ones(width, dtype=bool)
+    mask[selected] = False
+    if not np.array_equal(old[mask], new[mask]) or not np.array_equal(
+        new[selected], assignment
+    ):
+        raise ValueError("Changed comparison or unrelated rows")
+
+
 def run(k):
     import numpy as np
 
@@ -298,11 +311,14 @@ def run(k):
     marker(k).parent.mkdir(parents=True, exist_ok=True)
     sha = lib.rewrite(gg, parent, model(k), selected, u, v, down, current)
     fresh = layers(model(k))
-    for name in ("gate", "up"):
-        if not np.array_equal(
-            fresh[name].data[base["indices"]], current[name].data[base["indices"]]
-        ):
-            raise ValueError("Changed comparison rows")
+    for name, assignment in (("gate", u), ("up", v)):
+        verify_rows(
+            current[name].data,
+            fresh[name].data,
+            info["widths"][-1],
+            selected,
+            assignment,
+        )
     edits = {}
     print(k, "Replay, error, uplift", replay, error, scale, flush=True)
     for arm in RULES:

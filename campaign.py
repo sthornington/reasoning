@@ -641,6 +641,7 @@ def sequence_jobs():
                             import dense_response_trial
                             import dense_reversal_scale
                             import dense_reversal_trial
+                            import dense_role_readout
                             import dense_rollback
                             import dense_route_fit
                             import dense_route_native
@@ -1337,7 +1338,10 @@ def sequence_jobs():
                                     yield from large_donor[:6]
                                     operands = list(dense_operand_trial.jobs())
                                     yield from operands[:5]
-                                    yield from dense_evidence_capture.jobs()
+                                    evidence_runs = list(dense_evidence_capture.jobs())
+                                    yield from evidence_runs[:3]
+                                    yield from dense_role_readout.jobs()
+                                    yield from evidence_runs[3:]
                                     yield from large_donor[26:28]
                                     policy = list(dense_search_trial.sequence())
                                     yield from policy[:3]

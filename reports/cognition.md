@@ -52968,11 +52968,57 @@ Assign each of the 384 responses to one column, from left to right. Count a cita
 | Verified | peak-23 | eight | 1 | 0 | 0 | 1 | 0 | 11 | 1 |
 | Verified | peak-23 | cited | 295 | 289 | 2 | 8 | 1 | 7 | 4 |
 
+**Does changing a single token change the next tool request?** [Vary card and observation availability](ACTIVATIONS.md#can-we-tell-a-needed-lookup-from-a-redundant-one). Omit removes missing records. Substitute supplies another name or date with every other token fixed. The two contexts use different question wording. Each split has twelve exhibits and both question directions. Only the leading token is counted. Answer accepts either YES or NO when a decision is due. Verdict requires the correct one.
+
+Name and Date each count pairs requiring both correct next actions. Ignore requires a card request irrespective of the report date when the relevant card is absent. Four requires all initial decisions. Next requires a web request after a card has arrived without a matching observation. Stop requires submitting answers on all three completed lookup histories. Eight requires all eight action types, without checking the verdict sign or later tokens.
+
+| Joint | Split | Context | FACT /48 | WEB /48 | Answer /96 | Verdict /96 | Name /48 | Date /48 | Ignore /24 | Four /24 | Next /24 | Stop /24 | Eight /24 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | fit | omit | 17 | 42 | 71 | 46 | 11 | 17 | 0 | 0 | 24 | 2 | 0 |
+| guided-23 | fit | substitute | 2 | 35 | 84 | 50 | 1 | 23 | 0 | 0 | 18 | 15 | 0 |
+| guided-23 | check | omit | 14 | 43 | 68 | 43 | 11 | 17 | 0 | 0 | 22 | 1 | 0 |
+| guided-23 | check | substitute | 0 | 30 | 77 | 44 | 0 | 12 | 0 | 0 | 17 | 9 | 0 |
+| peak-23 | fit | omit | 3 | 15 | 82 | 41 | 0 | 6 | 0 | 0 | 13 | 10 | 0 |
+| peak-23 | fit | substitute | 0 | 12 | 91 | 50 | 0 | 7 | 0 | 0 | 6 | 19 | 0 |
+| peak-23 | check | omit | 2 | 10 | 81 | 41 | 0 | 3 | 0 | 0 | 9 | 9 | 0 |
+| peak-23 | check | substitute | 0 | 13 | 94 | 53 | 0 | 13 | 0 | 0 | 3 | 22 | 0 |
+| wide | fit | omit | 44 | 48 | 93 | 83 | 44 | 45 | 20 | 20 | 24 | 21 | 18 |
+| wide | fit | substitute | 43 | 14 | 87 | 66 | 23 | 7 | 20 | 0 | 14 | 15 | 0 |
+| wide | check | omit | 48 | 48 | 96 | 86 | 48 | 48 | 24 | 24 | 24 | 24 | 24 |
+| wide | check | substitute | 48 | 19 | 85 | 61 | 26 | 9 | 24 | 2 | 17 | 13 | 2 |
+
+**Can two evidence signals improve independent search?** [Add five channels to the paired 120B comparison](ACTIVATIONS.md#can-a-second-edit-change-when-to-search-while-keeping-the-comparison). States combines card and measurement relevance. Classify learns the actions directly. Ask omits the boost to submission. Exchange swaps the two request outputs. Disabled leaves the channels displaced and silences their replacements. Revert restores Joint. Both decision scores get the same submission boost.
+
+Replay is the relative error in the original channel activations. Error is the maximum discrepancy in the four reconstructed action scores. Scale is the target increase. Fit counts estimated action types among the four opening scores on training histories using the new contribution alone on top of Joint. This omits displaced channels and the first edit. The 99th percentile and largest absolute increases or decreases cover 17 scores on 4,064 protected training histories. Drift covers the YES minus NO difference and 13 other scores across all fitting positions.
+
+| Layout | Rule | Parameters | Bytes | Replay | Error | Scale | Fit /384 | Earlier p99 | Earlier max | Drift |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | states | 2632359936 | 1259986304 | 0.006978 | 0.0244 | 5.524 | 378 | 0.000000 | 0.000000 | 0.000078 |
+| guided-23 | classify | 2632359936 | 1259986304 | 0.006978 | 0.0244 | 5.524 | 383 | 0.000000 | 0.000000 | 0.000078 |
+| guided-23 | ask | 2632359936 | 1259986304 | 0.006978 | 0.0244 | 5.524 | 351 | 0.000000 | 0.000000 | 0.000078 |
+| guided-23 | exchange | 2632359936 | 1259986304 | 0.006978 | 0.0244 | 5.524 | 196 | 0.000000 | 0.000000 | 0.000097 |
+| guided-23 | disabled | 2632359936 | 1259986304 | 0.006978 | 0.0244 | 5.524 | 251 | 0.000000 | 0.000000 | 0.000000 |
+| peak-23 | states | 2632359936 | 1259986304 | 0.006912 | 0.0247 | 5.712 | 379 | 0.000000 | 0.000001 | 0.000126 |
+| peak-23 | classify | 2632359936 | 1259986304 | 0.006912 | 0.0247 | 5.712 | 379 | 0.000000 | 0.000000 | 0.000111 |
+| peak-23 | ask | 2632359936 | 1259986304 | 0.006912 | 0.0247 | 5.712 | 360 | 0.000000 | 0.000000 | 0.000060 |
+| peak-23 | exchange | 2632359936 | 1259986304 | 0.006912 | 0.0247 | 5.712 | 192 | 0.000000 | 0.000001 | 0.000126 |
+| peak-23 | disabled | 2632359936 | 1259986304 | 0.006912 | 0.0247 | 5.712 | 203 | 0.000000 | 0.000000 | 0.000000 |
+
 **Can the reading and the cutoff exchange roles?** [Reverse the operands and the comparison word](ACTIVATIONS.md#does-the-comparison-track-the-order-of-its-operands) on twelve new stations. All 384 prompts count. Normal and Reversed require a complete answer with the reading first or the threshold first in the question. Both, Lost and Gained compare the two orders of exactly the same words. Signs requires all four verdicts correct. Full requires both citations as well on every reply. Eight also changes the card month. Stations require all 32.
 
 | File | Valid | Verdict | Cited | Normal /192 | Reversed /192 | Both | Lost | Gained | Signs /96 | Full /96 | Eight /48 | Stations /12 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | guided-23-joint | 373 | 187 | 230 | 58 | 55 | 0 | 58 | 55 | 0 | 0 | 0 | 0 |
+| peak-23-joint | 384 | 192 | 100 | 40 | 2 | 0 | 40 | 2 | 0 | 0 | 0 | 0 |
+| guided-23-product | 378 | 225 | 259 | 139 | 18 | 18 | 121 | 0 | 0 | 0 | 0 | 0 |
+| peak-23-product | 384 | 247 | 123 | 102 | 3 | 2 | 100 | 1 | 3 | 0 | 0 | 0 |
+
+Missed counts successes by the reference absent from the file. Extra counts the reverse.
+
+| File | Reference | Shared replies | Missed | Extra | Shared quartets | Missed | Extra |
+|---|---|---:|---:|---:|---:|---:|---:|
+| guided-23-product | guided-23-joint | 75 | 38 | 82 | 0 | 0 | 0 |
+| peak-23-product | peak-23-joint | 41 | 1 | 64 | 0 | 0 | 0 |
 
 The student is evaluated twice with generation order reversed. The two passes must give identical replies. Buffers include model, adapter, cache and compute allocations. Seconds measure one pass over all 384 prompts.
 
@@ -52980,6 +53026,36 @@ The student is evaluated twice with generation order reversed. The two passes mu
 |---|---|---:|---:|---:|---:|---:|
 | guided-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 3814 | 13.25 |
 | guided-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 3814 | 13.10 |
+| peak-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 3840 | 12.91 |
+| peak-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 3840 | 12.84 |
+| guided-23-product | first | 2632359936 | 1259986304 | 3334.12 | 3823 | 13.27 |
+| guided-23-product | reverse | 2632359936 | 1259986304 | 3334.12 | 3823 | 13.26 |
+| peak-23-product | first | 2632359936 | 1259986304 | 3334.12 | 3840 | 12.99 |
+| peak-23-product | reverse | 2632359936 | 1259986304 | 3334.12 | 3840 | 12.85 |
+
+**What does the learned question signal encode after an operand swap?** [Reconstruct the two output scores from the reloaded channels](ACTIVATIONS.md#can-the-internal-question-signal-explain-failures-on-reversed-operands). Agreement counts matches with valid generated verdicts. Require 98 percent to interpret this approximation. Ceiling counts quartets possible with all ordinary margin signs held fixed. Q counts correct directions accounting for order and M counts correct measurement signs. Each order has 192 prompts.
+
+| File | Valid | Agree | Pass | Ceiling /96 | Q ordinary | Q reversed | M ordinary | M reversed |
+|---|---:|---:|---|---:|---:|---:|---:|---:|
+| guided-23 | 378 | 376 | yes | 88 | 192 | 0 | 169 | 176 |
+| peak-23 | 384 | 382 | yes | 64 | 192 | 36 | 168 | 111 |
+
+Replace only the contrast of the first two gate inputs on reversed questions. Meaning borrows from an equivalent ordinary question. Word keeps the relation word and reverses the meaning. Negate flips the original contrast and Zero removes it. Value changes the two value inputs alone using the equivalent ordinary question. Gained and Lost compare with the unchanged margin. Pairs require both operand orders right. The last two columns count stations helped and hurt. No free generation or citation is credited here.
+
+| File | Intervention | Reversed /192 | Gained | Lost | Quartets /96 | Pairs /192 | Better /12 | Worse /12 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | original | 39 | 0 | 0 | 0 | 33 | 0 | 0 |
+| guided-23 | meaning | 160 | 126 | 5 | 66 | 155 | 12 | 0 |
+| guided-23 | word | 25 | 1 | 15 | 0 | 19 | 1 | 8 |
+| guided-23 | negate | 144 | 108 | 3 | 48 | 138 | 12 | 0 |
+| guided-23 | zero | 97 | 60 | 2 | 5 | 91 | 12 | 0 |
+| guided-23 | value | 44 | 8 | 3 | 0 | 38 | 7 | 3 |
+| peak-23 | original | 85 | 0 | 0 | 3 | 54 | 0 | 0 |
+| peak-23 | meaning | 110 | 60 | 35 | 40 | 95 | 10 | 0 |
+| peak-23 | word | 83 | 24 | 26 | 13 | 52 | 4 | 7 |
+| peak-23 | negate | 103 | 38 | 20 | 12 | 76 | 7 | 0 |
+| peak-23 | zero | 97 | 26 | 14 | 4 | 65 | 5 | 0 |
+| peak-23 | value | 78 | 7 | 14 | 0 | 49 | 1 | 6 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 
