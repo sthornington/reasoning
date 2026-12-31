@@ -47485,6 +47485,23 @@ These estimates hold the last normalization scale fixed and consider only YES an
 | local | free | 44 | 160 | 1.0593 | 0.00564 | 0.08094 | 13.045 | 2632173568 | 1259685120 |
 | local | pad | 44 | 96 | 6.6417 | 0.00000 | 0.00000 | 13.045 | 2632173568 | 1259685120 |
 
+**Keeping the file size fixed.** The [sorted adapter](ACTIVATIONS.md#can-we-reserve-a-direction-for-a-decision-inside-the-same-four-slots) reserves one column for the original verdict component and its correction. The other three retain the most active perpendicular directions across 256 calibration histories. Remove keeps the original verdict component with no correction. Wrong discards the strongest direction and uses long supervision. Each sorted rule appears with its own prefix in the generation tables.
+
+Omitted measures the discarded share of perpendicular output energy. Error norm measures how much the full linear readout map differs from its target after rounding. Maximum measures the largest absolute shift from rounding in the estimated margin on calibration histories. Binary scores 160 fitting judgments under the original scale.
+
+| File | Rule | Omitted % | Error norm | Maximum | Binary | Parameters | Bytes |
+|---|---|---:|---:|---:|---:|---:|---:|
+| union | remove | 0.00245 | 0.000010 | 0.000034 | 121 | 2820942848 | 1340765568 |
+| union | long | 0.00245 | 0.000969 | 0.002921 | 159 | 2820942848 | 1340765568 |
+| union | short | 0.00245 | 0.000507 | 0.001139 | 116 | 2820942848 | 1340765568 |
+| union | shuffle | 0.00245 | 0.001364 | 0.006087 | 85 | 2820942848 | 1340765568 |
+| union | wrong | 99.77306 | 0.000969 | 0.002909 | 159 | 2820942848 | 1340765568 |
+| local | remove | 0.01026 | 0.000012 | 0.000077 | 96 | 2632137728 | 1259613440 |
+| local | long | 0.01026 | 0.000975 | 0.004598 | 160 | 2632137728 | 1259613440 |
+| local | short | 0.01026 | 0.000542 | 0.002050 | 116 | 2632137728 | 1259613440 |
+| local | shuffle | 0.01026 | 0.001251 | 0.005381 | 85 | 2632137728 | 1259613440 |
+| local | wrong | 99.81452 | 0.000975 | 0.004574 | 160 | 2632137728 | 1259613440 |
+
 **Complete responses after reload.** Count an answer only with the right verdict, card and value. A complete group requires both question directions and both unrelated readings. Fit covers eight names and 40 groups. Check covers four other names and 20 groups from this previously reported panel. Limit counts replies that exhausted the budget. Each student has 24 tokens. All replies must repeat with the request order reversed. Reset must reproduce the original.
 
 | File | Rule | Split | Questions | Limit | Correct | Cited | Groups |
@@ -47507,6 +47524,10 @@ These estimates hold the last normalization scale fixed and consider only YES an
 | union | free | Check | 80 | 0 | 64 | 80 | 8 |
 | union | reset | Fit | 160 | 0 | 121 | 160 | 12 |
 | union | reset | Check | 80 | 0 | 59 | 80 | 7 |
+| union | sorted remove | Fit | 160 | 0 | 121 | 160 | 12 |
+| union | sorted remove | Check | 80 | 0 | 59 | 80 | 7 |
+| union | sorted long | Fit | 160 | 0 | 159 | 160 | 39 |
+| union | sorted long | Check | 80 | 0 | 64 | 80 | 8 |
 | local | base | Fit | 160 | 0 | 70 | 121 | 0 |
 | local | base | Check | 80 | 0 | 34 | 58 | 0 |
 | local | long | Fit | 160 | 114 | 10 | 10 | 0 |
@@ -47521,6 +47542,39 @@ These estimates hold the last normalization scale fixed and consider only YES an
 | local | free | Check | 80 | 0 | 50 | 59 | 5 |
 | local | reset | Fit | 160 | 0 | 70 | 121 | 0 |
 | local | reset | Check | 80 | 0 | 34 | 58 | 0 |
+| local | sorted remove | Fit | 160 | 0 | 70 | 121 | 0 |
+| local | sorted remove | Check | 80 | 0 | 34 | 58 | 0 |
+| local | sorted long | Fit | 160 | 0 | 125 | 125 | 23 |
+| local | sorted long | Check | 80 | 0 | 50 | 59 | 5 |
+
+Count a changed response if its recorded text, completion or length differs from control. A timeout has no submitted text.
+
+| File | Rule | Control | Changed of 160 fit | Changed of 80 check |
+|---|---|---|---:|---:|
+| union | long | base | 160 | 80 |
+| union | short | base | 160 | 80 |
+| union | shuffle | base | 160 | 80 |
+| union | pad | base | 0 | 0 |
+| union | free | base | 40 | 23 |
+| union | free | pad | 40 | 23 |
+| union | reset | base | 0 | 0 |
+| union | sorted remove | base | 0 | 0 |
+| union | sorted remove | free | 40 | 23 |
+| union | sorted long | base | 40 | 23 |
+| union | sorted long | free | 0 | 0 |
+| union | sorted long | sorted remove | 40 | 23 |
+| local | long | base | 151 | 72 |
+| local | short | base | 160 | 80 |
+| local | shuffle | base | 160 | 80 |
+| local | pad | base | 0 | 0 |
+| local | free | base | 66 | 35 |
+| local | free | pad | 66 | 35 |
+| local | reset | base | 0 | 0 |
+| local | sorted remove | base | 0 | 0 |
+| local | sorted remove | free | 66 | 35 |
+| local | sorted long | base | 66 | 35 |
+| local | sorted long | free | 0 | 0 |
+| local | sorted long | sorted remove | 66 | 35 |
 
 Kept and missed refer to the teacher's successes at the indicated budget. Gains and losses count changes on that same subset versus the stated control.
 
@@ -47590,6 +47644,46 @@ Kept and missed refer to the teacher's successes at the indicated budget. Gains 
 | union | reset | Check | base | Answers | 24 | 59 | 38 | 21 | 0 | 0 |
 | union | reset | Check | base | Groups | 768 | 20 | 7 | 13 | 0 | 0 |
 | union | reset | Check | base | Answers | 768 | 80 | 59 | 21 | 0 | 0 |
+| union | sorted remove | Fit | base | Groups | 24 | 12 | 5 | 7 | 0 | 0 |
+| union | sorted remove | Fit | base | Answers | 24 | 116 | 79 | 37 | 0 | 0 |
+| union | sorted remove | Fit | base | Groups | 768 | 40 | 12 | 28 | 0 | 0 |
+| union | sorted remove | Fit | base | Answers | 768 | 160 | 121 | 39 | 0 | 0 |
+| union | sorted remove | Fit | free | Groups | 24 | 12 | 5 | 7 | 0 | 7 |
+| union | sorted remove | Fit | free | Answers | 24 | 116 | 79 | 37 | 0 | 37 |
+| union | sorted remove | Fit | free | Groups | 768 | 40 | 12 | 28 | 0 | 27 |
+| union | sorted remove | Fit | free | Answers | 768 | 160 | 121 | 39 | 1 | 39 |
+| union | sorted remove | Check | base | Groups | 24 | 7 | 3 | 4 | 0 | 0 |
+| union | sorted remove | Check | base | Answers | 24 | 59 | 38 | 21 | 0 | 0 |
+| union | sorted remove | Check | base | Groups | 768 | 20 | 7 | 13 | 0 | 0 |
+| union | sorted remove | Check | base | Answers | 768 | 80 | 59 | 21 | 0 | 0 |
+| union | sorted remove | Check | free | Groups | 24 | 7 | 3 | 4 | 1 | 0 |
+| union | sorted remove | Check | free | Answers | 24 | 59 | 38 | 21 | 4 | 14 |
+| union | sorted remove | Check | free | Groups | 768 | 20 | 7 | 13 | 2 | 3 |
+| union | sorted remove | Check | free | Answers | 768 | 80 | 59 | 21 | 9 | 14 |
+| union | sorted long | Fit | base | Groups | 24 | 12 | 12 | 0 | 7 | 0 |
+| union | sorted long | Fit | base | Answers | 24 | 116 | 116 | 0 | 37 | 0 |
+| union | sorted long | Fit | base | Groups | 768 | 40 | 39 | 1 | 27 | 0 |
+| union | sorted long | Fit | base | Answers | 768 | 160 | 159 | 1 | 39 | 1 |
+| union | sorted long | Fit | free | Groups | 24 | 12 | 12 | 0 | 0 | 0 |
+| union | sorted long | Fit | free | Answers | 24 | 116 | 116 | 0 | 0 | 0 |
+| union | sorted long | Fit | free | Groups | 768 | 40 | 39 | 1 | 0 | 0 |
+| union | sorted long | Fit | free | Answers | 768 | 160 | 159 | 1 | 0 | 0 |
+| union | sorted long | Fit | sorted remove | Groups | 24 | 12 | 12 | 0 | 7 | 0 |
+| union | sorted long | Fit | sorted remove | Answers | 24 | 116 | 116 | 0 | 37 | 0 |
+| union | sorted long | Fit | sorted remove | Groups | 768 | 40 | 39 | 1 | 27 | 0 |
+| union | sorted long | Fit | sorted remove | Answers | 768 | 160 | 159 | 1 | 39 | 1 |
+| union | sorted long | Check | base | Groups | 24 | 7 | 2 | 5 | 0 | 1 |
+| union | sorted long | Check | base | Answers | 24 | 59 | 48 | 11 | 14 | 4 |
+| union | sorted long | Check | base | Groups | 768 | 20 | 8 | 12 | 3 | 2 |
+| union | sorted long | Check | base | Answers | 768 | 80 | 64 | 16 | 14 | 9 |
+| union | sorted long | Check | free | Groups | 24 | 7 | 2 | 5 | 0 | 0 |
+| union | sorted long | Check | free | Answers | 24 | 59 | 48 | 11 | 0 | 0 |
+| union | sorted long | Check | free | Groups | 768 | 20 | 8 | 12 | 0 | 0 |
+| union | sorted long | Check | free | Answers | 768 | 80 | 64 | 16 | 0 | 0 |
+| union | sorted long | Check | sorted remove | Groups | 24 | 7 | 2 | 5 | 0 | 1 |
+| union | sorted long | Check | sorted remove | Answers | 24 | 59 | 48 | 11 | 14 | 4 |
+| union | sorted long | Check | sorted remove | Groups | 768 | 20 | 8 | 12 | 3 | 2 |
+| union | sorted long | Check | sorted remove | Answers | 768 | 80 | 64 | 16 | 14 | 9 |
 | local | base | Fit | base | Groups | 24 | 12 | 0 | 12 | 0 | 0 |
 | local | base | Fit | base | Answers | 24 | 116 | 70 | 46 | 0 | 0 |
 | local | base | Fit | base | Groups | 768 | 40 | 0 | 40 | 0 | 0 |
@@ -47654,6 +47748,46 @@ Kept and missed refer to the teacher's successes at the indicated budget. Gains 
 | local | reset | Check | base | Answers | 24 | 59 | 34 | 25 | 0 | 0 |
 | local | reset | Check | base | Groups | 768 | 20 | 0 | 20 | 0 | 0 |
 | local | reset | Check | base | Answers | 768 | 80 | 34 | 46 | 0 | 0 |
+| local | sorted remove | Fit | base | Groups | 24 | 12 | 0 | 12 | 0 | 0 |
+| local | sorted remove | Fit | base | Answers | 24 | 116 | 70 | 46 | 0 | 0 |
+| local | sorted remove | Fit | base | Groups | 768 | 40 | 0 | 40 | 0 | 0 |
+| local | sorted remove | Fit | base | Answers | 768 | 160 | 70 | 90 | 0 | 0 |
+| local | sorted remove | Fit | free | Groups | 24 | 12 | 0 | 12 | 0 | 5 |
+| local | sorted remove | Fit | free | Answers | 24 | 116 | 70 | 46 | 2 | 15 |
+| local | sorted remove | Fit | free | Groups | 768 | 40 | 0 | 40 | 0 | 23 |
+| local | sorted remove | Fit | free | Answers | 768 | 160 | 70 | 90 | 2 | 57 |
+| local | sorted remove | Check | base | Groups | 24 | 7 | 0 | 7 | 0 | 0 |
+| local | sorted remove | Check | base | Answers | 24 | 59 | 34 | 25 | 0 | 0 |
+| local | sorted remove | Check | base | Groups | 768 | 20 | 0 | 20 | 0 | 0 |
+| local | sorted remove | Check | base | Answers | 768 | 80 | 34 | 46 | 0 | 0 |
+| local | sorted remove | Check | free | Groups | 24 | 7 | 0 | 7 | 0 | 2 |
+| local | sorted remove | Check | free | Answers | 24 | 59 | 34 | 25 | 4 | 8 |
+| local | sorted remove | Check | free | Groups | 768 | 20 | 0 | 20 | 0 | 5 |
+| local | sorted remove | Check | free | Answers | 768 | 80 | 34 | 46 | 4 | 20 |
+| local | sorted long | Fit | base | Groups | 24 | 12 | 5 | 7 | 5 | 0 |
+| local | sorted long | Fit | base | Answers | 24 | 116 | 83 | 33 | 15 | 2 |
+| local | sorted long | Fit | base | Groups | 768 | 40 | 23 | 17 | 23 | 0 |
+| local | sorted long | Fit | base | Answers | 768 | 160 | 125 | 35 | 57 | 2 |
+| local | sorted long | Fit | free | Groups | 24 | 12 | 5 | 7 | 0 | 0 |
+| local | sorted long | Fit | free | Answers | 24 | 116 | 83 | 33 | 0 | 0 |
+| local | sorted long | Fit | free | Groups | 768 | 40 | 23 | 17 | 0 | 0 |
+| local | sorted long | Fit | free | Answers | 768 | 160 | 125 | 35 | 0 | 0 |
+| local | sorted long | Fit | sorted remove | Groups | 24 | 12 | 5 | 7 | 5 | 0 |
+| local | sorted long | Fit | sorted remove | Answers | 24 | 116 | 83 | 33 | 15 | 2 |
+| local | sorted long | Fit | sorted remove | Groups | 768 | 40 | 23 | 17 | 23 | 0 |
+| local | sorted long | Fit | sorted remove | Answers | 768 | 160 | 125 | 35 | 57 | 2 |
+| local | sorted long | Check | base | Groups | 24 | 7 | 2 | 5 | 2 | 0 |
+| local | sorted long | Check | base | Answers | 24 | 59 | 38 | 21 | 8 | 4 |
+| local | sorted long | Check | base | Groups | 768 | 20 | 5 | 15 | 5 | 0 |
+| local | sorted long | Check | base | Answers | 768 | 80 | 50 | 30 | 20 | 4 |
+| local | sorted long | Check | free | Groups | 24 | 7 | 2 | 5 | 0 | 0 |
+| local | sorted long | Check | free | Answers | 24 | 59 | 38 | 21 | 0 | 0 |
+| local | sorted long | Check | free | Groups | 768 | 20 | 5 | 15 | 0 | 0 |
+| local | sorted long | Check | free | Answers | 768 | 80 | 50 | 30 | 0 | 0 |
+| local | sorted long | Check | sorted remove | Groups | 24 | 7 | 2 | 5 | 2 | 0 |
+| local | sorted long | Check | sorted remove | Answers | 24 | 59 | 38 | 21 | 8 | 4 |
+| local | sorted long | Check | sorted remove | Groups | 768 | 20 | 5 | 15 | 5 | 0 |
+| local | sorted long | Check | sorted remove | Answers | 768 | 80 | 50 | 30 | 20 | 4 |
 
 Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
 
@@ -47673,6 +47807,10 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | union | free | reverse | 2820988928 | 1340857728 | 3411.25 | 2400 | 11.44 |
 | comparisons | union | reset | first | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.54 |
 | comparisons | union | reset | reverse | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.41 |
+| comparisons | union | sorted remove | first | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.66 |
+| comparisons | union | sorted remove | reverse | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.56 |
+| comparisons | union | sorted long | first | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.46 |
+| comparisons | union | sorted long | reverse | 2820942848 | 1340765568 | 3411.16 | 2400 | 11.38 |
 | comparisons | local | base | first | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.84 |
 | comparisons | local | base | reverse | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.75 |
 | comparisons | local | long | first | 2632137728 | 1259613440 | 3333.76 | 4497 | 14.14 |
@@ -47687,6 +47825,75 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | local | free | reverse | 2632173568 | 1259685120 | 3333.83 | 2400 | 10.79 |
 | comparisons | local | reset | first | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.93 |
 | comparisons | local | reset | reverse | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.83 |
+| comparisons | local | sorted remove | first | 2632137728 | 1259613440 | 3333.76 | 2400 | 11.02 |
+| comparisons | local | sorted remove | reverse | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.90 |
+| comparisons | local | sorted long | first | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.91 |
+| comparisons | local | sorted long | reverse | 2632137728 | 1259613440 | 3333.76 | 2400 | 10.81 |
+
+**Where does the short answer break?** The [token audit](ACTIVATIONS.md#where-does-the-short-answer-break) measures the actual file. Binary uses only the two verdict logits. Valid requires either verdict to win against every token. Correct requires the expected token to win. Suffix tests one position after the correct beginning of each answer, including stop. Protected and other measure first actions on separate tool training histories. Gains and losses refer to correct next tokens.
+
+| File | Rule | Prompt | Cases | Binary | Valid | Correct | Control | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---|---:|---:|
+| union | base | fit | 160 | 121 | 160 | 121 | base | 0 | 0 |
+| union | base | check | 80 | 59 | 80 | 59 | base | 0 | 0 |
+| union | base | protected | 96 | – | – | 48 | base | 0 | 0 |
+| union | base | other | 96 | – | – | 54 | base | 0 | 0 |
+| union | base | fit suffix | 160 | – | – | 160 | base | 0 | 0 |
+| union | base | check suffix | 80 | – | – | 80 | base | 0 | 0 |
+| union | long | fit | 160 | 159 | 147 | 146 | base | 26 | 1 |
+| union | long | check | 80 | 65 | 69 | 57 | base | 9 | 11 |
+| union | long | protected | 96 | – | – | 47 | base | 0 | 1 |
+| union | long | other | 96 | – | – | 73 | base | 25 | 6 |
+| union | long | fit suffix | 160 | – | – | 74 | base | 0 | 86 |
+| union | long | check suffix | 80 | – | – | 34 | base | 0 | 46 |
+| union | pad | fit | 160 | 121 | 160 | 121 | base | 0 | 0 |
+| union | pad | check | 80 | 59 | 80 | 59 | base | 0 | 0 |
+| union | pad | protected | 96 | – | – | 48 | base | 0 | 0 |
+| union | pad | other | 96 | – | – | 54 | base | 0 | 0 |
+| union | pad | fit suffix | 160 | – | – | 160 | base | 0 | 0 |
+| union | pad | check suffix | 80 | – | – | 80 | base | 0 | 0 |
+| union | free | fit | 160 | 159 | 160 | 159 | base | 39 | 1 |
+| union | free | fit | 160 | 159 | 160 | 159 | pad | 39 | 1 |
+| union | free | check | 80 | 64 | 80 | 64 | base | 14 | 9 |
+| union | free | check | 80 | 64 | 80 | 64 | pad | 14 | 9 |
+| union | free | protected | 96 | – | – | 48 | base | 0 | 0 |
+| union | free | protected | 96 | – | – | 48 | pad | 0 | 0 |
+| union | free | other | 96 | – | – | 50 | base | 0 | 4 |
+| union | free | other | 96 | – | – | 50 | pad | 0 | 4 |
+| union | free | fit suffix | 160 | – | – | 160 | base | 0 | 0 |
+| union | free | fit suffix | 160 | – | – | 160 | pad | 0 | 0 |
+| union | free | check suffix | 80 | – | – | 80 | base | 0 | 0 |
+| union | free | check suffix | 80 | – | – | 80 | pad | 0 | 0 |
+| local | base | fit | 160 | 96 | 160 | 96 | base | 0 | 0 |
+| local | base | check | 80 | 46 | 80 | 46 | base | 0 | 0 |
+| local | base | protected | 96 | – | – | 36 | base | 0 | 0 |
+| local | base | other | 96 | – | – | 29 | base | 0 | 0 |
+| local | base | fit suffix | 160 | – | – | 157 | base | 0 | 0 |
+| local | base | check suffix | 80 | – | – | 79 | base | 0 | 0 |
+| local | long | fit | 160 | 160 | 94 | 94 | base | 34 | 36 |
+| local | long | check | 80 | 67 | 56 | 48 | base | 21 | 19 |
+| local | long | protected | 96 | – | – | 36 | base | 0 | 0 |
+| local | long | other | 96 | – | – | 63 | base | 41 | 7 |
+| local | long | fit suffix | 160 | – | – | 118 | base | 0 | 39 |
+| local | long | check suffix | 80 | – | – | 65 | base | 0 | 14 |
+| local | pad | fit | 160 | 96 | 160 | 96 | base | 0 | 0 |
+| local | pad | check | 80 | 46 | 80 | 46 | base | 0 | 0 |
+| local | pad | protected | 96 | – | – | 36 | base | 0 | 0 |
+| local | pad | other | 96 | – | – | 29 | base | 0 | 0 |
+| local | pad | fit suffix | 160 | – | – | 157 | base | 0 | 0 |
+| local | pad | check suffix | 80 | – | – | 79 | base | 0 | 0 |
+| local | free | fit | 160 | 160 | 160 | 160 | base | 64 | 0 |
+| local | free | fit | 160 | 160 | 160 | 160 | pad | 64 | 0 |
+| local | free | check | 80 | 67 | 80 | 67 | base | 28 | 7 |
+| local | free | check | 80 | 67 | 80 | 67 | pad | 28 | 7 |
+| local | free | protected | 96 | – | – | 36 | base | 0 | 0 |
+| local | free | protected | 96 | – | – | 36 | pad | 0 | 0 |
+| local | free | other | 96 | – | – | 31 | base | 8 | 6 |
+| local | free | other | 96 | – | – | 31 | pad | 8 | 6 |
+| local | free | fit suffix | 160 | – | – | 157 | base | 0 | 0 |
+| local | free | fit suffix | 160 | – | – | 157 | pad | 0 | 0 |
+| local | free | check suffix | 80 | – | – | 79 | base | 0 | 0 |
+| local | free | check suffix | 80 | – | – | 79 | pad | 0 | 0 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

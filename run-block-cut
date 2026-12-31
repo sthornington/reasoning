@@ -22,6 +22,9 @@ elif [[ "${1:-}" == "--fork-sort" ]]; then
 elif [[ "${1:-}" == "--source-swap" ]]; then
     script=dense_source_pack.py
     shift
+elif [[ "${1:-}" == "--verdict-basis" ]]; then
+    script=dense_verdict_basis.py
+    shift
 elif [[ "${1:-}" == "--deliberation-fit" ]]; then
     script=dense_deliberation_fit.py
     shift

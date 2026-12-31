@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-**A small change in where the student writes a verdict helped on four development exhibits.** On 80 questions, [Union rose from 59 to 64 correct and Local from 34 to 50](#can-a-smaller-student-learn-a-verdict-and-still-cite-its-evidence). Both students also lost previously correct answers. The deliberating teacher solved all 80. The extra direction costs under 93 kB per file. We have yet to establish transfer or conservation.
+**Sorting made room for the learned correction inside both original files.** Across 480 comparisons the [four-slot version](#can-we-keep-the-gains-at-the-original-size) repeated every response from the larger adapter. The unedited students still got some questions right that the edited versions missed. We have a way to make this particular change at no size cost. We have yet to show broad reasoning transfer or further compression.
+
+**A small change in where the student writes a verdict helped on four development exhibits.** On 80 questions, [Union rose from 59 to 64 correct and Local from 34 to 50](#can-a-smaller-student-learn-a-verdict-and-still-cite-its-evidence). Both students also lost previously correct answers. The deliberating teacher solved all 80. The first version of this edit cost under 93 kB per file.
 
 **The 120B teacher solved [all 240 supplied comparisons](#what-does-the-teacher-gain-from-deliberating) with deliberation.** At 24 tokens the same teacher solved 175 and Wide Dual solved 205. Even so, Wide Dual lost 32 of the direct teacher's successes and missed every complete group at equality.
 
@@ -11788,6 +11790,23 @@ We tried writing the correction through the four existing output directions. To 
 | 120B with deliberation | 80 | – | – | 20 | – | – |
 
 The [original criterion](ACTIVATIONS.md#can-the-deliberating-teacher-change-a-compact-models-short-verdict-without-adding-parameters) failed. The fixed-size fit collapsed and even the independent direction lost two previously complete groups on Union. A group requires the right answer and citation for both directions of the question under both unrelated readings. These 80 questions came from four names excluded from fitting in a previously measured panel. They offer only four independent exhibit identities. See the [replay and comparison tables](reports/cognition.md#which-digit-acts-as-the-other-operand) for the controls. The [new temperature questions](ACTIVATIONS.md#does-teacher-supervision-survive-a-new-measurement-and-a-changed-question) and autonomous searches test different ways this result might fail to transfer.
+
+### Can we keep the gains at the original size?
+
+**Yes, on this comparison panel.** In the last layer we [reserved one of the four existing output directions](ACTIVATIONS.md#can-we-reserve-a-direction-for-a-decision-inside-the-same-four-slots) for the YES versus NO decision. That direction carries both the original contribution to the decision and the learned correction. We then sorted everything perpendicular to it by how strongly each direction responded on 160 comparison prompts and 96 earlier tool histories. We kept the three strongest directions. Without the learned correction, this reorganization and removal reproduced all 480 original replies.
+
+| Deployment | Parameters including adapter | Bytes | Runtime buffers in MiB | Check correct out of 80 | Responses differing from the larger edit out of 240 |
+|---|---:|---:|---:|---:|---:|
+| Union, independent write | 2,820,988,928 | 1,340,857,728 | 3,411.25 | 64 | – |
+| Union, sorted | 2,820,942,848 | 1,340,765,568 | 3,411.16 | 64 | 0 |
+| Local, independent write | 2,632,173,568 | 1,259,685,120 | 3,333.83 | 50 | – |
+| Local, sorted | 2,632,137,728 | 1,259,613,440 | 3,333.76 | 50 | 0 |
+
+Runtime buffers include the model, adapter, KV cache and computation. The [generation tables](reports/cognition.md#which-digit-acts-as-the-other-operand) give elapsed times for both request orders. Matching the larger edit also reproduces its errors. On the four check exhibits, Union passed 12 of the 16 equality questions after the change, up from eight. But changing an unrelated record flipped its answer on eight of 40 paired decisions, up from five. Local passed 15 equality questions, up from 11. It still supplied the wrong citation on 21 of the 80 questions.
+
+**Why the earlier fit failed.** On Union the original four output directions gave the correct first token for 146 of 160 fitting prompts after the edit. At one later position per prompt, after supplying the correct beginning, the same file predicted only 74 of 160 continuation tokens. The independent write predicted all 160. On Local the constrained fit won every binary comparison on those prompts but gave a valid verdict as the top token only 94 times. This [token test](ACTIVATIONS.md#where-does-the-short-answer-break) separates the first decision from completing the answer.
+
+Both independent writes kept the original first-token successes on 96 protected tool histories. On a separate 96 training histories, Union lost four successes and gained none. Local gained eight and lost six. These are single-token probes. The [broader checks](ACTIVATIONS.md#do-verdict-edits-spare-unrelated-reasoning-and-play) test whether both writes preserve unrelated reasoning, evidence use and games. Both students come from the same parent. A different model family would give a stronger test of the method.
 
 ### Can the two students follow a change of rule?
 

@@ -446,6 +446,7 @@ def sequence_jobs():
                             import dense_axis_files
                             import dense_axis_guard
                             import dense_axis_trial
+                            import dense_basis_trial
                             import dense_batch_path
                             import dense_bias
                             import dense_blind
@@ -649,6 +650,8 @@ def sequence_jobs():
                             import dense_value_probe
                             import dense_value_score
                             import dense_verdict
+                            import dense_verdict_basis
+                            import dense_verdict_broad
                             import dense_whole
                             import dense_width_slot_trial
                             import dense_work_replay
@@ -1043,10 +1046,26 @@ def sequence_jobs():
                                     yield from comparisons[:4]
                                     yield from month_trials[1:5]
                                     yield from comparisons[4:]
+                                    yield from dense_verdict_basis.jobs()
                                     yield from dense_deliberation_tokens.jobs()
+                                    basis_runs = list(dense_basis_trial.jobs(verdict.BOUND))
+                                    yield from basis_runs[:4]
                                     yield from month_trials[5:]
+                                    yield from basis_runs[4:]
                                     yield dense_deliberation_teacher.job()
-                                    yield from verdict.jobs(verdict.TRANSFER)
+                                    transfer = list(verdict.jobs(verdict.TRANSFER))
+                                    yield from transfer[:2]
+                                    yield from transfer[8:12]
+                                    sorted_transfer = list(dense_basis_trial.jobs(verdict.TRANSFER))
+                                    yield from sorted_transfer[:4]
+                                    card_panels = list(dense_card_panel.jobs())
+                                    yield card_panels[0]
+                                    verdict_reasoning = list(dense_verdict_broad.jobs())
+                                    yield from verdict_reasoning[:4]
+                                    yield from sorted_transfer[4:]
+                                    yield from transfer[2:8]
+                                    yield from transfer[12:]
+                                    yield from verdict_reasoning[4:]
                                     yield from dense_axis_guard.jobs()
                                     yield from dense_axis_files.jobs()
                                     yield from axis_runs[4:]
@@ -1054,7 +1073,7 @@ def sequence_jobs():
                                     yield from numeric_actions[3:]
                                     yield from fork_widths[12:]
                                     yield from source_trials[4:]
-                                    yield from dense_card_panel.jobs()
+                                    yield from card_panels[1:]
                                     yield from dense_card_panel.number_jobs()
                                     yield from dense_card_panel.axis_jobs()
                                     rule_alignments = list(dense_rule_align.jobs())
