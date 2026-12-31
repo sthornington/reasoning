@@ -46369,6 +46369,134 @@ The first-order costs include prompt processing, generation and gate changes wit
 | low | 3,411.16 | 0.00 | 0 | 0.00 | 26.904 | 4859 |
 | damage | 3,411.16 | 0.00 | 0 | 0.00 | 27.588 | 5008 |
 
+The transfer check uses another year of offline records with familiar and reworded questions. Both requires success with both phrasings. Paired search also requires both threshold directions. The distractor lies across the threshold and may provide a shortcut.
+
+The task suffix gives the teacher budget per action. Gained and lost compare individual teacher successes against the static union.
+
+| File and policy | Task | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| union | Familiar Search · 24 | 31 | 51 | 14 | 37 | 0 | 0 |
+| union | Reworded Search · 24 | 25 | 59 | 13 | 46 | 0 | 0 |
+| union | Both Search · 24 | 19 | 45 | 10 | 35 | 0 | 0 |
+| union | Familiar Read · 24 | 11 | 18 | 8 | 10 | 0 | 0 |
+| union | Reworded Read · 24 | 18 | 18 | 12 | 6 | 0 | 0 |
+| union | Both Read · 24 | 11 | 18 | 8 | 10 | 0 | 0 |
+| union | Familiar Paired search · 24 | 6 | 15 | 3 | 12 | 0 | 0 |
+| union | Reworded Paired search · 24 | 6 | 19 | 2 | 17 | 0 | 0 |
+| union | Both Paired search · 24 | 5 | 14 | 2 | 12 | 0 | 0 |
+| union | Familiar Search · 768 | 31 | 120 | 31 | 89 | 0 | 0 |
+| union | Reworded Search · 768 | 25 | 117 | 25 | 92 | 0 | 0 |
+| union | Both Search · 768 | 19 | 117 | 19 | 98 | 0 | 0 |
+| union | Familiar Read · 768 | 11 | 24 | 11 | 13 | 0 | 0 |
+| union | Reworded Read · 768 | 18 | 24 | 18 | 6 | 0 | 0 |
+| union | Both Read · 768 | 11 | 24 | 11 | 13 | 0 | 0 |
+| union | Familiar Paired search · 768 | 6 | 60 | 6 | 54 | 0 | 0 |
+| union | Reworded Paired search · 768 | 6 | 57 | 6 | 51 | 0 | 0 |
+| union | Both Paired search · 768 | 5 | 57 | 5 | 52 | 0 | 0 |
+| union / always-c | Familiar Search · 24 | 24 | 51 | 15 | 36 | 5 | 4 |
+| union / always-c | Reworded Search · 24 | 17 | 59 | 11 | 48 | 3 | 5 |
+| union / always-c | Both Search · 24 | 12 | 45 | 10 | 35 | 2 | 2 |
+| union / always-c | Familiar Read · 24 | 4 | 18 | 3 | 15 | 0 | 5 |
+| union / always-c | Reworded Read · 24 | 19 | 18 | 14 | 4 | 3 | 1 |
+| union / always-c | Both Read · 24 | 4 | 18 | 3 | 15 | 0 | 5 |
+| union / always-c | Familiar Paired search · 24 | 6 | 15 | 3 | 12 | 0 | 0 |
+| union / always-c | Reworded Paired search · 24 | 6 | 19 | 3 | 16 | 1 | 0 |
+| union / always-c | Both Paired search · 24 | 5 | 14 | 3 | 11 | 1 | 0 |
+| union / always-c | Familiar Search · 768 | 24 | 120 | 24 | 96 | 8 | 15 |
+| union / always-c | Reworded Search · 768 | 17 | 117 | 17 | 100 | 5 | 13 |
+| union / always-c | Both Search · 768 | 12 | 117 | 12 | 105 | 2 | 9 |
+| union / always-c | Familiar Read · 768 | 4 | 24 | 4 | 20 | 0 | 7 |
+| union / always-c | Reworded Read · 768 | 19 | 24 | 19 | 5 | 3 | 2 |
+| union / always-c | Both Read · 768 | 4 | 24 | 4 | 20 | 0 | 7 |
+| union / always-c | Familiar Paired search · 768 | 6 | 60 | 6 | 54 | 1 | 1 |
+| union / always-c | Reworded Paired search · 768 | 6 | 57 | 6 | 51 | 1 | 1 |
+| union / always-c | Both Paired search · 768 | 5 | 57 | 5 | 52 | 1 | 1 |
+| union / always-x | Familiar Search · 24 | 21 | 51 | 7 | 44 | 2 | 9 |
+| union / always-x | Reworded Search · 24 | 7 | 59 | 3 | 56 | 0 | 10 |
+| union / always-x | Both Search · 24 | 6 | 45 | 3 | 42 | 0 | 7 |
+| union / always-x | Familiar Read · 24 | 11 | 18 | 6 | 12 | 0 | 2 |
+| union / always-x | Reworded Read · 24 | 17 | 18 | 11 | 7 | 0 | 1 |
+| union / always-x | Both Read · 24 | 11 | 18 | 6 | 12 | 0 | 2 |
+| union / always-x | Familiar Paired search · 24 | 0 | 15 | 0 | 15 | 0 | 3 |
+| union / always-x | Reworded Paired search · 24 | 0 | 19 | 0 | 19 | 0 | 2 |
+| union / always-x | Both Paired search · 24 | 0 | 14 | 0 | 14 | 0 | 2 |
+| union / always-x | Familiar Search · 768 | 21 | 120 | 21 | 99 | 7 | 17 |
+| union / always-x | Reworded Search · 768 | 7 | 117 | 7 | 110 | 1 | 19 |
+| union / always-x | Both Search · 768 | 6 | 117 | 6 | 111 | 1 | 14 |
+| union / always-x | Familiar Read · 768 | 11 | 24 | 11 | 13 | 2 | 2 |
+| union / always-x | Reworded Read · 768 | 17 | 24 | 17 | 7 | 0 | 1 |
+| union / always-x | Both Read · 768 | 11 | 24 | 11 | 13 | 2 | 2 |
+| union / always-x | Familiar Paired search · 768 | 0 | 60 | 0 | 60 | 0 | 6 |
+| union / always-x | Reworded Paired search · 768 | 0 | 57 | 0 | 57 | 0 | 6 |
+| union / always-x | Both Paired search · 768 | 0 | 57 | 0 | 57 | 0 | 5 |
+| union / forward | Familiar Search · 24 | 23 | 51 | 14 | 37 | 4 | 4 |
+| union / forward | Reworded Search · 24 | 13 | 59 | 9 | 50 | 0 | 4 |
+| union / forward | Both Search · 24 | 11 | 45 | 8 | 37 | 1 | 3 |
+| union / forward | Familiar Read · 24 | 11 | 18 | 6 | 12 | 0 | 2 |
+| union / forward | Reworded Read · 24 | 17 | 18 | 11 | 7 | 0 | 1 |
+| union / forward | Both Read · 24 | 11 | 18 | 6 | 12 | 0 | 2 |
+| union / forward | Familiar Paired search · 24 | 7 | 15 | 5 | 10 | 2 | 0 |
+| union / forward | Reworded Paired search · 24 | 4 | 19 | 2 | 17 | 0 | 0 |
+| union / forward | Both Paired search · 24 | 3 | 14 | 2 | 12 | 0 | 0 |
+| union / forward | Familiar Search · 768 | 23 | 120 | 23 | 97 | 4 | 12 |
+| union / forward | Reworded Search · 768 | 13 | 117 | 13 | 104 | 0 | 12 |
+| union / forward | Both Search · 768 | 11 | 117 | 11 | 106 | 1 | 9 |
+| union / forward | Familiar Read · 768 | 11 | 24 | 11 | 13 | 2 | 2 |
+| union / forward | Reworded Read · 768 | 17 | 24 | 17 | 7 | 0 | 1 |
+| union / forward | Both Read · 768 | 11 | 24 | 11 | 13 | 2 | 2 |
+| union / forward | Familiar Paired search · 768 | 7 | 60 | 7 | 53 | 2 | 1 |
+| union / forward | Reworded Paired search · 768 | 4 | 57 | 4 | 53 | 0 | 2 |
+| union / forward | Both Paired search · 768 | 3 | 57 | 3 | 54 | 0 | 2 |
+| union / reverse | Familiar Search · 24 | 18 | 51 | 8 | 43 | 3 | 9 |
+| union / reverse | Reworded Search · 24 | 11 | 59 | 5 | 54 | 2 | 10 |
+| union / reverse | Both Search · 24 | 7 | 45 | 4 | 41 | 1 | 7 |
+| union / reverse | Familiar Read · 24 | 4 | 18 | 3 | 15 | 0 | 5 |
+| union / reverse | Reworded Read · 24 | 19 | 18 | 14 | 4 | 3 | 1 |
+| union / reverse | Both Read · 24 | 4 | 18 | 3 | 15 | 0 | 5 |
+| union / reverse | Familiar Paired search · 24 | 0 | 15 | 0 | 15 | 0 | 3 |
+| union / reverse | Reworded Paired search · 24 | 0 | 19 | 0 | 19 | 0 | 2 |
+| union / reverse | Both Paired search · 24 | 0 | 14 | 0 | 14 | 0 | 2 |
+| union / reverse | Familiar Search · 768 | 18 | 120 | 18 | 102 | 7 | 20 |
+| union / reverse | Reworded Search · 768 | 11 | 117 | 11 | 106 | 5 | 19 |
+| union / reverse | Both Search · 768 | 7 | 117 | 7 | 110 | 1 | 13 |
+| union / reverse | Familiar Read · 768 | 4 | 24 | 4 | 20 | 0 | 7 |
+| union / reverse | Reworded Read · 768 | 19 | 24 | 19 | 5 | 3 | 2 |
+| union / reverse | Both Read · 768 | 4 | 24 | 4 | 20 | 0 | 7 |
+| union / reverse | Familiar Paired search · 768 | 0 | 60 | 0 | 60 | 0 | 6 |
+| union / reverse | Reworded Paired search · 768 | 0 | 57 | 0 | 57 | 0 | 6 |
+| union / reverse | Both Paired search · 768 | 0 | 57 | 0 | 57 | 0 | 5 |
+| union / reset | Familiar Search · 24 | 31 | 51 | 14 | 37 | 0 | 0 |
+| union / reset | Reworded Search · 24 | 25 | 59 | 13 | 46 | 0 | 0 |
+| union / reset | Both Search · 24 | 19 | 45 | 10 | 35 | 0 | 0 |
+| union / reset | Familiar Read · 24 | 11 | 18 | 8 | 10 | 0 | 0 |
+| union / reset | Reworded Read · 24 | 18 | 18 | 12 | 6 | 0 | 0 |
+| union / reset | Both Read · 24 | 11 | 18 | 8 | 10 | 0 | 0 |
+| union / reset | Familiar Paired search · 24 | 6 | 15 | 3 | 12 | 0 | 0 |
+| union / reset | Reworded Paired search · 24 | 6 | 19 | 2 | 17 | 0 | 0 |
+| union / reset | Both Paired search · 24 | 5 | 14 | 2 | 12 | 0 | 0 |
+| union / reset | Familiar Search · 768 | 31 | 120 | 31 | 89 | 0 | 0 |
+| union / reset | Reworded Search · 768 | 25 | 117 | 25 | 92 | 0 | 0 |
+| union / reset | Both Search · 768 | 19 | 117 | 19 | 98 | 0 | 0 |
+| union / reset | Familiar Read · 768 | 11 | 24 | 11 | 13 | 0 | 0 |
+| union / reset | Reworded Read · 768 | 18 | 24 | 18 | 6 | 0 | 0 |
+| union / reset | Both Read · 768 | 11 | 24 | 11 | 13 | 0 | 0 |
+| union / reset | Familiar Paired search · 768 | 6 | 60 | 6 | 54 | 0 | 0 |
+| union / reset | Reworded Paired search · 768 | 6 | 57 | 6 | 51 | 0 | 0 |
+| union / reset | Both Paired search · 768 | 5 | 57 | 5 | 52 | 0 | 0 |
+
+The gate specification occupies 130 bytes as text. The union runner also reserves storage for 40 original blocks, one scratch block and one zero block even in the static control. Its code and runtime libraries are separate from weight bytes.
+
+The first-order costs include prompt processing, generation and gate changes with byte verification, including restoration. They exclude file loading, external tool latency and scoring. Buffers are the reported model, adapter, KV and compute allocations. Gate memory is the extra host payload. Neither figure measures peak process memory.
+
+| File and policy | Buffers MiB | Gate memory MiB | Switches | Switch ms | Seconds | Generated tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| union | 3,411.16 | 13.54 | 0 | 0.00 | 29.363 | 5652 |
+| union / always-c | 3,411.16 | 13.54 | 2 | 3.99 | 30.046 | 6251 |
+| union / always-x | 3,411.16 | 13.54 | 2 | 4.00 | 26.552 | 5100 |
+| union / forward | 3,411.16 | 13.54 | 5 | 10.02 | 28.111 | 5544 |
+| union / reverse | 3,411.16 | 13.54 | 5 | 10.56 | 30.505 | 6279 |
+| union / reset | 3,411.16 | 13.54 | 0 | 0.00 | 29.305 | 5652 |
+
 ### Do the joint repairs behave like the individual changes?
 
 Use the same 12 check exhibits throughout. Compare the [simultaneous restorations](ACTIVATIONS.md#do-two-individual-repairs-add-up-in-an-exported-file) against Contrast in the corresponding implementation. Add the two individual recoveries in name sensitivity to obtain the prediction. Interaction subtracts that prediction from the simultaneous gate result. Residual subtracts the gate improvement from the physical improvement. All intervals resample whole paired exhibits 2,000 times.
@@ -46423,6 +46551,40 @@ This exploratory split keeps pairs with both exact call sequences and both corre
 | restore | 3/10 | 2/12 | 2/5 | 0/2 | 2 |
 | damage | 2/11 | 3/12 | 2/2 | 0/5 | 5 |
 | low | 4/15 | 4/14 | 3/5 | 0/5 | 5 |
+
+### Does the student use the relevant record at and around a tie?
+
+The [boundary study](ACTIVATIONS.md#can-an-exported-student-handle-equality-and-ignore-an-unrelated-record) uses 12 new names and 240 supplied histories. The original tokenizer confirmed that each relevant change from equality and each irrelevant change edits exactly one token. No lookup is needed. The file labeled reopen repeats Dual. A budget of 24 tokens applies to students. Each must reproduce every response and its length in reverse request order.
+
+Cited requires the right card and value. Correct also requires the verdict. Answered twice counts matched changes to an irrelevant record with two parsed verdicts. Flips count changed verdicts in those pairs regardless of citation quality. A group passes only with four fully correct responses covering both question directions and both irrelevant measurements. Each file faces the same questions.
+
+| File | Change | Questions | Cited | Correct | Answered twice | Flips | Groups | Passed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| dual | Tie | 48 | 48 | 36 | 24 | 12 | 12 | 0 |
+| dual | Tenths | 96 | 96 | 73 | 48 | 21 | 24 | 5 |
+| dual | Whole | 96 | 96 | 96 | 48 | 0 | 24 | 24 |
+| dual | All | 240 | 240 | 205 | 120 | 33 | 60 | 29 |
+
+Exploratory breakdown after observing the wide student. Hold the actual value and threshold fixed. Step is the actual value minus the threshold. Raise the unrelated value from two tenths below to two tenths above the threshold. Follows means the verdict changes as if the unrelated value were the target. Opposes means it changes in the opposite direction. Only pairs with correct citations twice are classified. Each row covers 12 names.
+
+| File | Step | Relation | Both correct | Both wrong | Follows | Opposes | Missing citation or answer |
+|---|---:|---|---:|---:|---:|---:|---:|
+| dual | -1.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| dual | -1.0 | less than | 12 | 0 | 0 | 0 | 0 |
+| dual | -0.1 | at least | 3 | 1 | 0 | 8 | 0 |
+| dual | -0.1 | less than | 9 | 0 | 0 | 3 | 0 |
+| dual | +0.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| dual | +0.0 | less than | 0 | 0 | 0 | 12 | 0 |
+| dual | +0.1 | at least | 12 | 0 | 0 | 0 | 0 |
+| dual | +0.1 | less than | 2 | 0 | 0 | 10 | 0 |
+| dual | +1.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| dual | +1.0 | less than | 12 | 0 | 0 | 0 | 0 |
+
+First-order batched generation time includes prompt processing and excludes loading. The teacher and students use different engines and batch sizes. Compare times within the same engine. Buffers are allocated amounts, not peak memory.
+
+| File | Physical owner | Buffers MiB | Seconds | Generated tokens |
+|---|---|---:|---:|---:|
+| dual | dual | 3,585.38 | 12.91 | 2400 |
 
 ### Does the rotated direction transfer to five clues?
 

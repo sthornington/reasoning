@@ -446,6 +446,7 @@ def sequence_jobs():
                             import dense_batch_path
                             import dense_bias
                             import dense_blind
+                            import dense_boundary_trial
                             import dense_breadth
                             import dense_breadth_control
                             import dense_bridge
@@ -996,10 +997,18 @@ def sequence_jobs():
                                     yield from dense_card_engine.jobs()
                                     yield dense_card_joint.job()
                                     yield fork_widths[11]
-                                    yield from dense_card_engine.transfers()
+                                    alternate_year = list(dense_card_engine.transfers())
+                                    yield alternate_year[0]
+                                    boundary = list(dense_boundary_trial.jobs())
+                                    yield boundary[0]  # Validate single-token changes.
+                                    yield boundary[2]  # Pilot the wide reference.
                                     yield from dense_card_numbers.jobs()
                                     yield from dense_number_pack.jobs()
+                                    yield from alternate_year[1:]
+                                    yield from boundary[3:5]
                                     yield from dense_number_actions.jobs()
+                                    yield from boundary[5:]
+                                    yield boundary[1]  # Teacher, both budgets in one load.
                                     yield from fork_widths[12:]
                                     yield from source_trials[4:]
                                     yield from dense_card_panel.jobs()

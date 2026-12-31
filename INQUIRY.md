@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**Wide Dual cited the right number 240 times out of 240, yet changing an unrelated observation flipped 33 of its 120 matched decisions.** Every flip went in the direction expected if it used the extra number as the threshold. [The controlled reading test](#which-number-did-the-wider-student-compare-against) isolates a failure that predates the latest compression. More than one mechanism could explain this pattern.
+
 **Protecting the layers that changed the most next-token decisions when silenced still lost all 17 games won by the wider student.** That file kept 24 of the teacher's 80 unaided pairs and only one of 16 pairs with evidence supplied. [Three equal-size files](#which-skills-survived-the-contrast-cut) each preserved 14 grid pairs, yet differed sharply on ordering and games.
 
 **The clearest remaining failure is a wrong verdict even with the right evidence.** On 39 [matched pairs](#what-if-both-files-found-and-cited-the-same-evidence), both the compact Union and wide Dual made the right calls and cited the right records. The longer-budget teacher solved all 39 pairs. Dual solved 26 and Union 11. Union answered YES to both opposite questions in 28 pairs. These results are from two offline development catalogs.
@@ -11489,6 +11491,25 @@ Both switching orders had 106 matched first lookups with the corresponding const
 
 The runner allocated 3,411.16 MiB of buffers plus the host gate memory. On the first request order, all channels active took 26.90 seconds for 5,100 generated tokens. The forward switch took 27.09 seconds for 5,107 tokens. Its five weight changes, including reset and byte checks, took 10.16 milliseconds in total. Timings cover inference in batches and exclude model loading, external tool latency and scoring. Buffer sizes do not establish peak memory on a Mac.
 
+### Did the channel switch transfer to a different year?
+
+**Leaving all retained channels active again solved the most searches under both phrasings.** The forward switch beat the reverse switch but failed to beat the constant Contrast mask. That weakens the prediction that the best choice depends reliably on the stage of a search.
+
+| Policy | Familiar /120 | Reworded /120 | Both /120 | Both readings /24 | Both paired searches /60 |
+|---|---:|---:|---:|---:|---:|
+| All active | 31 | 25 | 19 | 11 | 5 |
+| Constant Contrast mask | 24 | 17 | 12 | 4 | 5 |
+| Constant two-exchange mask | 21 | 7 | 6 | 11 | 0 |
+| Forward switch | 23 | 13 | 11 | 11 | 3 |
+| Reverse switch | 18 | 11 | 7 | 4 | 0 |
+| All active after rollback | 31 | 25 | 19 | 11 | 5 |
+
+Both requires a minimal grounded decision in each phrasing. The final column requires both opposite decisions in both phrasings. The teacher solved 45 searches and 14 paired searches across phrasings with 24 tokens per action, rising to 117 and 57 with 768 tokens. The static student kept 10 of the 45 equal-budget successes and 19 of the 117 longer-budget successes. It kept two of the teacher's 14 equal-budget pairs and five of 57 at the longer budget.
+
+Within the 117 teacher successes, keeping all channels active gained nine and lost one compared with the forward switch. The net gain was eight with a paired 95% interval of one to 15. The forward switch gained seven and lost three against the reverse switch, a net gain of four with an interval of zero to eight. Against the constant Contrast mask it gained three and lost four, an interval of −6 to +4 for the net count. These intervals resample the 12 names 2,000 times, keeping all conditions for each name together.
+
+Every action repeated in reverse request order, and the static run repeated after rollback. The [transfer table](reports/cognition.md#can-a-single-compact-model-use-different-channels-before-and-after-a-lookup) uses a previously studied year. Its irrelevant measurement sits across the threshold from the target and could allow a shortcut.
+
 ### Did the layer rankings predict complete searches?
 
 **The main prediction failed.** Restore and Low cost the same. The layers selected for high sensitivity repair produced 42 complete searches. The lowest-ranked choices produced 62. Restore did better on supplied readings. Union finished one more search than Low and shared the same number of successes with the longer-budget teacher.
@@ -11545,6 +11566,23 @@ The [numerical test](ACTIVATIONS.md#which-restored-layers-make-the-verdict-respo
 All six ties where Union made the required calls and cited the correct evidence on both versions received YES twice. The right answers are YES to “at least” and NO to “less than”. Wide Dual answered 11 of its 13 eligible tie pairs correctly. Every compressed file in this [exploratory breakdown](reports/cognition.md#does-a-stronger-numerical-comparison-survive-export-and-autonomous-lookup) repeated YES on every eligible tie. Eligibility varies across files. All ties use the same threshold, and several questions reuse each exhibit.
 
 The [matched comparison](ACTIVATIONS.md#can-an-exported-student-handle-equality-and-ignore-an-unrelated-record) gives all files the correct evidence and changes the relevant measurement independently of a second record. The new cases include ties, tenths and whole-unit changes. We will test complete decisions on all four combinations of question direction and distractor value.
+
+### Which number did the wider student compare against?
+
+**Wide Dual got the card and value right every time.** With the history supplied, it answered 205 of 240 questions correctly. For each name and relevant measurement, we asked both “at least” and “less than” and moved a record from another month from just below to just above the question's threshold. The record should never affect the answer. All four responses had to be correct to pass a group.
+
+| Distance from threshold | Correct answers | Changed verdict after irrelevant edit | Complete groups |
+|---|---:|---:|---:|
+| Equal | 36/48 | 12/24 | 0/12 |
+| One tenth | 73/96 | 21/48 | 5/24 |
+| One whole unit | 96/96 | 0/48 | 24/24 |
+| Total | 205/240 | 33/120 | 29/60 |
+
+All 240 inputs matched the original tokenizer in the deployed model and all responses and lengths repeated in reverse order. The [detailed results](reports/cognition.md#does-the-student-use-the-relevant-record-at-and-around-a-tie) include complete citations and verdicts in aggregate. These are supplied readings. They require no independent lookup.
+
+**Every one of the 33 flips opposed the change in the irrelevant record.** When that record's magnitude rose, a changed “at least” answer went from YES to NO, and a changed “less than” answer went from NO to YES. In the 12 tie cases, “at least” always gave the correct YES. “Less than” switched on every name. This directional breakdown was exploratory.
+
+One explanation is that the model compared the correct observation with the other observation in place of the threshold. Another is that it learned to take the opposite side from the distractor. In this test the extra record always crossed the threshold and, on the close cases, the relevant measurement as well. Separating those changes is the next test.
 
 ### Can the two students follow a change of rule?
 

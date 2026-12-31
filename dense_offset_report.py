@@ -23,6 +23,7 @@ import dense_head_report as heads
 import dense_history_report as history
 import dense_history_year as history_year
 import dense_logic_time_report as logic_time
+import dense_number_boundary_report as boundaries
 import dense_number_report as physical_numbers
 import dense_offset_trial as t
 import dense_offset_year as season
@@ -699,6 +700,7 @@ def report(teachers):
         *card_joint.report(),
         *card_numbers.report(),
         *physical_numbers.report(teachers),
+        *boundaries.report(),
         *five.report(),
         *parent_slot.report(teachers),
         *opening_scope.report(),
