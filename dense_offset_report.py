@@ -6,6 +6,7 @@ from itertools import pairwise, permutations
 import dense_batch_path_report as batch_path
 import dense_breadth_report as breadth
 import dense_card_layers_report as card_layers
+import dense_card_report as card_union
 import dense_count_rule_report as rule_target
 import dense_finish_report as finish
 import dense_finish_site_report as finish_site
@@ -691,6 +692,7 @@ def report(teachers):
         *source_swap.report(teachers),
         *source_cross.report(teachers),
         *card_layers.report(),
+        *card_union.report(teachers),
         *five.report(),
         *parent_slot.report(teachers),
         *opening_scope.report(),

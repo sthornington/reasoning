@@ -46050,7 +46050,168 @@ The [layer experiment](ACTIVATIONS.md#does-the-same-layer-matter-before-and-afte
 
 All edits here are reversible gate interventions. Each layer change affects ten blocks of 256 channels. A restoration adds capacity and earns no deployment credit. Six layers already at full width have no repair entry.
 
-The paired prompts are verified. Layer measurements are pending.
+On fitting exhibits the sensitivity of wide Dual was 11.0583 and that of the simulated Contrast cut was 1.1341. Summing the 20 individual damage estimates gives 13.4192. The simultaneous damage was 9.9243.
+
+| Split | Layer | Harm | Midpoint | Cost | Repair | Midpoint | Cost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| fitting | 0 | +1.7866 | +0.6994 | -0.1506 | +0.7822 | -0.4500 | -0.2705 |
+| fitting | 1 | -0.0634 | +0.2679 | +0.0393 | -0.1732 | +0.1050 | +0.1421 |
+| fitting | 2 | +1.3949 | +0.5596 | -0.0231 | -0.0502 | +0.2564 | -0.2582 |
+| fitting | 3 | +0.9152 | +0.2350 | +0.0407 | -0.6959 | +1.1961 | -0.0610 |
+| fitting | 4 | +0.2527 | +0.8099 | +0.0134 | – | – | – |
+| fitting | 5 | +1.4428 | +0.8948 | +0.0049 | – | – | – |
+| fitting | 6 | +0.1978 | +0.8813 | +0.0118 | +0.1108 | -0.2208 | +0.0755 |
+| fitting | 7 | +1.6721 | -0.8189 | -0.0653 | +0.3457 | -0.3976 | -0.0451 |
+| fitting | 8 | +1.2173 | -0.0057 | -0.1381 | – | – | – |
+| fitting | 9 | +0.6090 | -0.6529 | +0.0141 | +0.5503 | -1.6783 | +0.3490 |
+| fitting | 10 | +2.0108 | +0.7036 | -0.0389 | -0.0821 | +0.3349 | -0.1624 |
+| fitting | 11 | +1.0325 | -0.4460 | -0.0194 | +0.6778 | -0.1807 | -0.2154 |
+| fitting | 12 | +2.9669 | +2.2350 | -0.2462 | -0.2226 | +1.1327 | +0.0735 |
+| fitting | 13 | +0.5389 | +0.0786 | +0.0112 | +0.2508 | -0.6647 | +0.0920 |
+| fitting | 14 | -0.3622 | -0.7490 | -0.0392 | -0.2457 | -0.1447 | +0.2478 |
+| fitting | 15 | +0.6600 | +0.3328 | -0.0115 | +0.0405 | -0.4886 | +0.0779 |
+| fitting | 16 | +0.7301 | +0.3338 | -0.0079 | +0.1275 | -1.5249 | +0.4886 |
+| fitting | 17 | +0.2128 | +0.5350 | -0.0101 | – | – | – |
+| fitting | 18 | +0.1238 | -0.3990 | -0.0002 | +0.0571 | -0.3873 | +0.0833 |
+| fitting | 19 | -0.5049 | -0.0162 | -0.0043 | +0.0678 | -0.1613 | +0.0293 |
+| fitting | 20 | +0.4134 | -0.1652 | -0.0044 | +0.0709 | -0.1991 | +0.0761 |
+| fitting | 21 | +0.5436 | +0.0381 | -0.0044 | – | – | – |
+| fitting | 22 | -0.1124 | -0.1479 | +0.0029 | – | – | – |
+| fitting | 23 | +0.0765 | -0.0128 | +0.0018 | +0.0576 | -0.0689 | +0.0052 |
+| fitting | 24 | +0.1033 | +0.2292 | -0.0039 | +0.0026 | +0.1730 | -0.0466 |
+| fitting | 25 | -0.8824 | +0.6027 | -0.0330 | +0.0133 | +0.7373 | -0.1338 |
+
+| Ranked by | Candidates | High | Low |
+|---|---|---:|---:|
+| harm | 0, 2, 3 | 0 | 3 |
+| harm | 7, 10, 12 | 12 | 7 |
+| harm | 13, 15, 18 | 15 | 18 |
+| harm | 20, 23, 25 | 20 | 25 |
+| harm | 1, 6, 9, 11 | 11 | 1 |
+| harm | 14, 16, 19, 24 | 16 | 19 |
+| repair | 0, 2, 3 | 0 | 3 |
+| repair | 7, 10, 12 | 7 | 12 |
+| repair | 13, 15, 18 | 13 | 15 |
+| repair | 20, 23, 25 | 20 | 25 |
+| repair | 1, 6, 9, 11 | 11 | 1 |
+| repair | 14, 16, 19, 24 | 16 | 14 |
+
+Use the original fitting selections. Within each layer group subtract the low layer’s effect from the high layer’s effect, then average the six groups equally. Positive sensitivity differences favor the high layers. The paired intervals resample 12 check exhibits 2,000 times.
+
+| Selected by | Check measure | Sensitivity difference | 95% interval | Midpoint difference | Cost difference |
+|---|---|---:|---|---:|---:|
+| harm | harm | +1.0381 | +0.7600 to +1.3224 | +0.3916 | -0.0626 |
+| harm | repair | +0.3124 | +0.2413 to +0.3787 | -0.4400 | +0.0165 |
+| repair | harm | +0.8173 | +0.5925 to +1.0457 | -0.3583 | -0.0101 |
+| repair | repair | +0.6861 | +0.5292 to +0.8400 | -0.9448 | -0.0306 |
+
+After the primary comparison we examined how much it depended on the choice of layers. Subtracting the repair gap obtained by ranking damage from the gap obtained by ranking restoration gave +0.3737 with a paired 95% interval of +0.2009 to +0.5461. This compares spreads between selected extremes. The low controls and sometimes the high layers differ between rules.
+
+Ranking by harm gave positive gaps in 4 of 6 groups. Omitting one group at a time gave mean gaps from +0.0673 to +0.5412.
+Ranking by repair gave positive gaps in 6 of 6 groups. Omitting one group at a time gave mean gaps from +0.5158 to +0.8105.
+
+| Ranked by | Layer group | High | Low | Check repair gap | 95% interval |
+|---|---:|---:|---:|---:|---|
+| harm | 1 | 0 | 3 | +1.5377 | +1.3108 to +1.7449 |
+| harm | 2 | 12 | 7 | -0.8316 | -1.2532 to -0.3938 |
+| harm | 3 | 15 | 18 | -0.0392 | -0.2022 to +0.1213 |
+| harm | 4 | 20 | 25 | +0.0642 | +0.0086 to +0.1102 |
+| harm | 5 | 11 | 1 | +1.0586 | +0.8749 to +1.2397 |
+| harm | 6 | 16 | 19 | +0.0847 | -0.0590 to +0.2346 |
+| repair | 1 | 0 | 3 | +1.5377 | +1.3108 to +1.7449 |
+| repair | 2 | 7 | 12 | +0.8316 | +0.3925 to +1.2526 |
+| repair | 3 | 13 | 15 | +0.2148 | -0.0087 to +0.4366 |
+| repair | 4 | 20 | 25 | +0.0642 | +0.0086 to +0.1102 |
+| repair | 5 | 11 | 1 | +1.0586 | +0.8749 to +1.2397 |
+| repair | 6 | 16 | 14 | +0.4097 | +0.2227 to +0.5767 |
+
+For reference we also show the individual layers eligible for the adapted placements. These intervals resample exhibits for the same layers and do not adjust for multiple comparisons.
+
+| Layer | Harm | 95% interval | Repair | 95% interval |
+|---:|---:|---|---:|---|
+| 0 | +2.1936 | +1.6949 to +2.7711 | +1.0051 | +0.8193 to +1.1999 |
+| 2 | +0.6420 | +0.4088 to +0.9008 | +0.1764 | +0.0316 to +0.3332 |
+| 3 | +0.9713 | +0.6404 to +1.3268 | -0.5327 | -0.7136 to -0.3462 |
+| 7 | +2.3333 | +1.4692 to +3.1897 | +0.6620 | +0.3771 to +0.9508 |
+| 10 | +1.7055 | +1.4788 to +1.9457 | -0.1154 | -0.3342 to +0.1545 |
+| 12 | +2.6920 | +1.9706 to +3.4357 | -0.1696 | -0.3757 to +0.0349 |
+| 13 | +0.7688 | +0.5078 to +1.0141 | +0.3184 | +0.1454 to +0.4853 |
+| 15 | +0.5827 | +0.2566 to +0.9006 | +0.1035 | -0.0242 to +0.2177 |
+| 18 | -0.0395 | -0.1634 to +0.0794 | +0.1427 | +0.0662 to +0.2152 |
+| 20 | +0.4211 | +0.3194 to +0.5091 | +0.0756 | +0.0425 to +0.1062 |
+| 23 | +0.0899 | +0.0308 to +0.1474 | +0.0571 | +0.0336 to +0.0795 |
+| 25 | -0.9798 | -1.2235 to -0.7452 | +0.0115 | -0.0394 to +0.0626 |
+
+On check exhibits the sensitivity of wide Dual was 12.6133 and that of the simulated Contrast cut was 1.1456. Summing the 20 individual damage estimates gives 12.7588. The simultaneous damage was 11.4678.
+
+| Split | Layer | Harm | Midpoint | Cost | Repair | Midpoint | Cost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| check | 0 | +2.1936 | +0.8751 | -0.1994 | +1.0051 | -0.5196 | -0.2785 |
+| check | 1 | -0.2993 | +0.2018 | +0.0060 | -0.1500 | +0.1326 | +0.1206 |
+| check | 2 | +0.6420 | +0.2018 | -0.0083 | +0.1764 | +0.1138 | -0.2535 |
+| check | 3 | +0.9713 | +0.2586 | -0.0057 | -0.5327 | +1.0783 | -0.1030 |
+| check | 4 | +1.4363 | +0.8381 | -0.0720 | – | – | – |
+| check | 5 | +1.1595 | +0.6828 | -0.0270 | – | – | – |
+| check | 6 | +0.1173 | +0.5449 | -0.0252 | +0.4346 | -0.1219 | +0.0162 |
+| check | 7 | +2.3333 | -0.2189 | -0.0773 | +0.6620 | -0.1923 | -0.0378 |
+| check | 8 | +0.9623 | +0.1325 | -0.1070 | – | – | – |
+| check | 9 | +0.7568 | -0.4824 | +0.0057 | +0.7730 | -1.8543 | +0.3480 |
+| check | 10 | +1.7055 | +0.5182 | -0.0283 | -0.1154 | +0.2882 | -0.1597 |
+| check | 11 | +0.9773 | -0.4235 | -0.0087 | +0.9086 | -0.1103 | -0.2858 |
+| check | 12 | +2.6920 | +1.8297 | -0.2360 | -0.1696 | +1.2238 | +0.0251 |
+| check | 13 | +0.7688 | +0.1972 | -0.0101 | +0.3184 | -0.7463 | +0.1033 |
+| check | 14 | -0.4371 | -0.5743 | +0.0080 | -0.2054 | -0.3107 | +0.2064 |
+| check | 15 | +0.5827 | +0.3722 | -0.0046 | +0.1035 | -0.3788 | +0.0653 |
+| check | 16 | +0.7396 | +0.3033 | -0.0159 | +0.2043 | -1.4584 | +0.4239 |
+| check | 17 | -0.0657 | +0.4291 | -0.0096 | – | – | – |
+| check | 18 | -0.0395 | -0.3935 | +0.0069 | +0.1427 | -0.3853 | +0.0652 |
+| check | 19 | -0.6082 | -0.0357 | -0.0007 | +0.1197 | -0.1328 | +0.0119 |
+| check | 20 | +0.4211 | -0.2097 | -0.0049 | +0.0756 | -0.1731 | +0.0762 |
+| check | 21 | +0.5484 | +0.0600 | -0.0033 | – | – | – |
+| check | 22 | -0.0833 | -0.1521 | +0.0036 | – | – | – |
+| check | 23 | +0.0899 | +0.0093 | +0.0007 | +0.0571 | -0.0661 | -0.0048 |
+| check | 24 | +0.1317 | +0.2358 | -0.0043 | +0.0063 | +0.1488 | -0.0437 |
+| check | 25 | -0.9798 | +0.5856 | -0.0230 | +0.0115 | +0.7234 | -0.1295 |
+
+### Can a single compact model use different channels before and after a lookup?
+
+The [shared model experiment](ACTIVATIONS.md#can-one-shared-model-support-both-the-opening-and-the-follow-up) retains all six wide layers of Contrast. Union adds the two other layers used in the two-exchange file. Restore adds the two best individual repairs on the first half of the name test. Low uses the two lowest repairs. Damage adds the two most damaging individual cuts. All choices were among the 12 adapted layers narrowed in Contrast. The adapter is included in each total.
+
+| File | Wide layers | Parameters | Bytes |
+|---|---|---:|---:|
+| union | 0, 4, 5, 8, 17, 21, 22, 25 | 2,820,942,848 | 1,340,765,568 |
+| restore | 0, 4, 5, 7, 8, 17, 21, 22 | 2,820,942,848 | 1,340,765,568 |
+| damage | 4, 5, 8, 10, 12, 17, 21, 22 | 2,820,942,848 | 1,340,765,568 |
+| low | 3, 4, 5, 8, 12, 17, 21, 22 | 2,820,942,848 | 1,340,765,568 |
+
+The four rules produced 4 distinct base files. Layers are numbered from zero. The static union can run without the switching program. The other union policies run with one resident base and adapter. At most four layers change their gate rows, according to whether an earlier call has been made. Always-c and always-x suppress the same channels throughout to approximate Contrast and the two-exchange file respectively. Forward uses the two-exchange mask for the first decision and Contrast for later decisions. Reverse swaps the roles. Reset restores the static union and must repeat every action.
+
+Each action receives 24 tokens. The runner uses 12 lanes, clears prompt memory before every batch and requires identical actions when reversing the request order. All controls here use the same runner. Do not attribute differences from the earlier server counts to an edit. The first four numbers trace searches solved by the 768-token teacher. The last two include all student successes.
+
+| File and policy | Teacher | Correct start | Then enough evidence | Then solved | Searches /192 | Readings /48 |
+|---|---:|---:|---:|---:|---:|---:|
+| contrast | 188 | 56 | 53 | 31 | 31 | 16 |
+| two | 188 | 111 | 72 | 29 | 31 | 23 |
+
+The task suffix gives the teacher budget per action. Gained and lost compare individual teacher successes against the physical Contrast cut on this runner.
+
+| File and policy | Task | Solved | Teacher | Kept | Missing | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| contrast | search · 24 | 31 | 47 | 13 | 34 | 0 | 0 |
+| contrast | reading · 24 | 16 | 33 | 11 | 22 | 0 | 0 |
+| contrast | search · 768 | 31 | 188 | 31 | 157 | 0 | 0 |
+| contrast | reading · 768 | 16 | 48 | 16 | 32 | 0 | 0 |
+| two | search · 24 | 31 | 47 | 4 | 43 | 1 | 10 |
+| two | reading · 24 | 23 | 33 | 12 | 21 | 4 | 3 |
+| two | search · 768 | 31 | 188 | 29 | 159 | 18 | 20 |
+| two | reading · 768 | 23 | 48 | 23 | 25 | 10 | 3 |
+
+The first-order costs include prompt processing, generation and gate changes with byte verification, including restoration. They exclude file loading, external tool latency and scoring. Buffers are the reported model, adapter, KV and compute allocations. Gate memory is the extra host payload. Neither figure measures peak process memory.
+
+| File and policy | Buffers MiB | Gate memory MiB | Switches | Switch ms | Seconds | Generated tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| contrast | 3,391.78 | 0.00 | 0 | 0.00 | 25.409 | 5366 |
+| two | 3,391.78 | 0.00 | 0 | 0.00 | 24.682 | 4686 |
 
 ### Does the rotated direction transfer to five clues?
 

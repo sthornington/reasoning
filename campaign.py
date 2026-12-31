@@ -450,7 +450,10 @@ def sequence_jobs():
                             import dense_breadth_control
                             import dense_bridge
                             import dense_bridge_trial
+                            import dense_card_engine
                             import dense_card_layers
+                            import dense_card_panel
+                            import dense_card_union
                             import dense_component
                             import dense_contrast
                             import dense_contrast_trial
@@ -985,8 +988,13 @@ def sequence_jobs():
                                     yield fork_widths[10]
                                     yield from dense_source_isolated.jobs()
                                     yield from dense_card_layers.jobs()
-                                    yield from fork_widths[11:]
+                                    yield dense_card_union.job()
+                                    yield from dense_card_engine.jobs()
+                                    yield fork_widths[11]
+                                    yield from dense_card_engine.transfers()
+                                    yield from fork_widths[12:]
                                     yield from source_trials[4:]
+                                    yield from dense_card_panel.jobs()
                                     rule_alignments = list(dense_rule_align.jobs())
                                     yield from rule_alignments[:2]
                                     rule_windows = list(dense_rule_window.jobs())

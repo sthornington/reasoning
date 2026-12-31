@@ -40,9 +40,16 @@ class CardEffects(unittest.TestCase):
         self.assertEqual(
             r.contrast(expected, effects[d.REPAIR]), [[gap, 0.0, 0.0]] * 12
         )
-        for line in r.compare(choices, effects):
-            if line.startswith("|"):
-                self.assertEqual(line.count("|"), 7)
+        tables = [
+            p
+            for p in "\n".join(r.compare(choices, effects)).split("\n\n")
+            if p.startswith("|")
+        ]
+        self.assertEqual(len(tables), 3)
+        for table, width in zip(tables, (7, 7, 6), strict=True):
+            self.assertTrue(
+                all(line.count("|") == width for line in table.splitlines())
+            )
         for line in r.split("check", self.base, data, effects):
             if line.startswith("|"):
                 self.assertEqual(line.count("|"), 9)

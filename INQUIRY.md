@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**A layer can be important to the intact student and a poor place to restore capacity after compression.** In a [one-layer experiment](#does-reversing-the-most-damaging-cut-repair-the-model), narrowing layer 12 in wide Dual reduced sensitivity to a name change by 2.69 log-odds units. Restoring it in the compact model gave no clear improvement. Ranking layers directly in the compressed model picked the better repair in all six groups on the second set of names. This measures the first token of a decision.
+
 **Two different sets of weights helped at different stages of a search.** In an [experiment exchanging the opening action](#does-the-order-of-the-two-files-matter), one compact file chose the first call and the other completed the search. That order solved 51 of 192 searches. Reversing it solved 16. The files on their own solved 31 and 33. This tells us where to look for damage. We needed two files, and even the better order fell well short of wider Dual's 124.
 
 **Changing where we kept capacity improved the first lookup and hurt follow-through.** At the same file size, [two layer exchanges](#can-changing-which-layers-stay-wide-repair-a-search) raised correct starts from 57 to 110 on the 188 searches the longer-budget teacher solved. [Complete successes fell from 33 to 29](#where-did-the-repaired-searches-fail). On a separate panel the [original Contrast cut](#which-skills-survived-the-contrast-cut) retained 21 of 80 teacher successes in unaided reasoning, down from 50 for wider Dual. These files fall far short of conserving intelligence.
@@ -11405,7 +11407,49 @@ Holding Dual's opening fixed, the two-exchange file finished 48 searches, Contra
 
 Even after that correction, two of 110 identical first calls in the better compact pairing had different continuations from Contrast's original run. Removing all credit for changed continuations leaves 50 searches, including 49 shared with the longer-budget teacher. We cannot rule out effects of batching on newly reached histories. The [full comparison](reports/cognition.md#what-happens-when-one-file-chooses-the-opening-and-another-finishes) gives these checks for each pairing.
 
-The next [layer experiment](ACTIVATIONS.md#does-the-same-layer-matter-before-and-after-other-layers-have-been-narrowed) changes one layer at a time on 24 new exhibit names. For each layer we measure how much sensitivity to the name disappears when we narrow it in Dual. Where the layer is narrow in Contrast we also measure how much returns when we restore it. The second half tests whether the first half identified reliable places to intervene.
+### Does reversing the most damaging cut repair the model?
+
+**The answer depends on which other weights have already been removed.** We [changed one layer at a time](ACTIVATIONS.md#does-the-same-layer-matter-before-and-after-other-layers-have-been-narrowed) using 24 new exhibit names, new card numbers and a new threshold. A single word distinguishes a matching card from a distractor. Sensitivity measures how much the wrong name raises the preference for a fresh lookup over the correct alternative. We measured first-token log odds with and without the observation, weighting the two conditions equally.
+
+On the 12 check exhibits, wide Dual's sensitivity was 12.61. Narrowing 20 layers together in a temporary copy reduced it to 1.15. The observed drop was 11.47. Adding the effects of 20 individual cuts would have predicted 12.76. We then restored each layer separately in the narrowed copy.
+
+| Layer | Lost when cut from Dual | Recovered when restored in Contrast |
+|---|---:|---:|
+| 0 | 2.19 | 1.01 |
+| 3 | 0.97 | −0.53 |
+| 7 | 2.33 | 0.66 |
+| 10 | 1.71 | −0.12 |
+| 11 | 0.98 | 0.91 |
+| 12 | 2.69 | −0.17 |
+| 25 | −0.98 | 0.01 |
+
+**The ranking repeated across names.** In each of six groups of layers we picked a high and a low candidate using only the first 12 exhibits. Then we compared the candidates on 12 different exhibits. The table gives the mean high-minus-low difference across the six groups. The intervals resample whole check exhibits. The same observations and task format recur, so this tests transfer to different names within one task.
+
+| How we chose layers | What we checked | Difference | 95% interval |
+|---|---|---:|---:|
+| Damage in Dual | Damage in Dual | 1.038 | 0.760 to 1.322 |
+| Damage in Dual | Repair in Contrast | 0.312 | 0.241 to 0.379 |
+| Repair in Contrast | Damage in Dual | 0.817 | 0.593 to 1.046 |
+| Repair in Contrast | Repair in Contrast | 0.686 | 0.529 to 0.840 |
+
+Ranking by direct repair picked the better repair in six of six groups, versus four of six when ranking by damage. The gap between the high and low choices was larger by 0.374 on average, with a paired 95% interval from 0.201 to 0.546. Each rule has its own controls. Omitting any one group left the direct repair gap between 0.516 and 0.811. These are follow-up comparisons on the same check exhibits.
+
+Layer 12's individual repair estimate was −0.17, with a 95% interval from −0.38 to +0.03. The sign is uncertain. Layer 7's estimate was +0.66, with an interval from +0.38 to +0.95. The [complete intervention table](reports/cognition.md#which-layers-preserve-the-effect-of-a-one-word-change-in-the-evidence) also tracks changes to the general preference for a lookup and the cost of the correct action. Every run restored the original gate bytes and reproduced the original logits in reverse prompt order.
+
+### Can one compact file handle both stages?
+
+We exported four [equally sized models](reports/cognition.md#can-a-single-compact-model-use-different-channels-before-and-after-a-lookup). Each has 2,820,942,848 parameters including its adapter and occupies 1,340,765,568 bytes. That saves 13.1% of Dual's parameters and 12.0% of its weight bytes. Each keeps the original six Contrast layers wide and adds two more. Only the first 12 exhibit names determined the sensitivity rankings. We restricted the choices to narrowed layers with adapters to hold storage constant.
+
+| File | Additional full-width layers | Selection |
+|---|---|---|
+| Union | 0 and 25 | Every layer needed by either compact file |
+| Restore | 0 and 7 | Highest measured repair in Contrast |
+| Damage | 10 and 12 | Largest individual losses in Dual |
+| Low | 3 and 12 | Lowest measured repair in Contrast |
+
+The [switching test](ACTIVATIONS.md#can-one-shared-model-support-both-the-opening-and-the-follow-up) uses the same Union model and adapter throughout. A 130-byte list identifies the channel blocks that differ between the two placements. The runner changes only those gate weights after a lookup. It sees whether a tool has been called and receives no hint about which tool is correct. It stores the original gate blocks and two work buffers in 13.54 MiB of extra host memory. This extra memory is also reserved in the static Union control.
+
+We reran the separate physical files on the same inference engine, clearing prompt memory before each batch. Both scored 31 of 192 searches with identical actions in reverse request order. Contrast kept 31 of the longer-budget teacher's 188 successes and the two-exchange file kept 29. The latter gained 18 and lost 20 relative to Contrast. Changes in batching can affect individual decisions, so the original server run is a separate comparison.
 
 ### Can the two students follow a change of rule?
 
