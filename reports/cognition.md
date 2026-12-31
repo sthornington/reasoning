@@ -45568,6 +45568,8 @@ Forks count pairs that diverge before either closes its work. Prior is the media
 |---|---|---:|---:|---:|---:|---:|---:|
 | common | discovery | 56 | 56 | 8.0 | 50 | 50 | 22 |
 | common | check | 56 | 56 | 8.0 | 51 | 51 | 24 |
+| local | discovery | 56 | 56 | 26.0 | 53 | 53 | 22 |
+| local | check | 56 | 55 | 32 | 50 | 50 | 15 |
 
 Each selected layer and discovery estimate comes from Common alone. The effect is the increase in the other token’s logit advantage after a single exchange. Estimates weight groups equally. Intervals resample the check groups. Swapped counts individual next choices that move to the other token. Silenced counts any change after independently zeroing that branch at this position. Neither intervention modifies stored weights.
 
@@ -45577,6 +45579,10 @@ Each selected layer and discovery estimate comes from Common alone. The effect i
 | common | attention | quiet | 12 | +0.0013 | 28 | -0.0113 | -0.0226 to -0.0010 | 102 | 1 | 9 |
 | common | feed-forward | largest | 21 | +0.4018 | 28 | +0.4121 | +0.3226 to +0.5104 | 102 | 36 | 42 |
 | common | feed-forward | quiet | 10 | -0.0001 | 28 | -0.0192 | -0.0559 to +0.0052 | 102 | 1 | 7 |
+| local | attention | largest | 16 | +0.2675 | 27 | +0.1355 | +0.0711 to +0.2063 | 100 | 12 | 39 |
+| local | attention | quiet | 12 | +0.0013 | 27 | +0.0269 | +0.0140 to +0.0404 | 100 | 6 | 15 |
+| local | feed-forward | largest | 21 | +0.4018 | 27 | +0.1421 | +0.0729 to +0.2341 | 100 | 10 | 41 |
+| local | feed-forward | quiet | 10 | -0.0001 | 27 | +0.0326 | +0.0101 to +0.0540 | 100 | 4 | 18 |
 
 This retrospective breakdown uses the original student answers on eligible check pairs. Solved requires both answers. Missed includes every other pair. The second subset requires the teacher to solve both questions under both deadlines. Swapped counts individual next choices that switched to the opposite token. The two outcome groups may differ in other ways.
 
@@ -45598,6 +45604,22 @@ This retrospective breakdown uses the original student answers on eligible check
 | common | both teacher runs | missed | attention | 12 | 11 | 22 | 1 | -0.0014 |
 | common | both teacher runs | missed | feed-forward | 21 | 11 | 22 | 10 | +0.2934 |
 | common | both teacher runs | missed | feed-forward | 10 | 11 | 22 | 0 | -0.0151 |
+| local | all | solved | attention | 16 | 0 | 0 | 0 | – |
+| local | all | solved | attention | 12 | 0 | 0 | 0 | – |
+| local | all | solved | feed-forward | 21 | 0 | 0 | 0 | – |
+| local | all | solved | feed-forward | 10 | 0 | 0 | 0 | – |
+| local | all | missed | attention | 16 | 50 | 100 | 12 | +0.1355 |
+| local | all | missed | attention | 12 | 50 | 100 | 6 | +0.0269 |
+| local | all | missed | feed-forward | 21 | 50 | 100 | 10 | +0.1421 |
+| local | all | missed | feed-forward | 10 | 50 | 100 | 4 | +0.0326 |
+| local | both teacher runs | solved | attention | 16 | 0 | 0 | 0 | – |
+| local | both teacher runs | solved | attention | 12 | 0 | 0 | 0 | – |
+| local | both teacher runs | solved | feed-forward | 21 | 0 | 0 | 0 | – |
+| local | both teacher runs | solved | feed-forward | 10 | 0 | 0 | 0 | – |
+| local | both teacher runs | missed | attention | 16 | 24 | 48 | 7 | +0.1740 |
+| local | both teacher runs | missed | attention | 12 | 24 | 48 | 5 | +0.0516 |
+| local | both teacher runs | missed | feed-forward | 21 | 24 | 48 | 8 | +0.1330 |
+| local | both teacher runs | missed | feed-forward | 10 | 24 | 48 | 4 | +0.0523 |
 
 ### When does the earlier calculation start to control the answer?
 
@@ -45892,6 +45914,10 @@ The four-clue comparison reuses 224 development questions. Gains and losses comp
 | parent | original | count | 12 | 59 | 5 | 54 | 0 | 0 |
 | parent | original | equivalent | 10 | 54 | 3 | 51 | 0 | 0 |
 | parent | original | groups | 0 | 15 | 0 | 15 | 0 | 0 |
+| parent | rotated | answers | 121 | 154 | 89 | 65 | 34 | 15 |
+| parent | rotated | count | 26 | 59 | 16 | 43 | 14 | 3 |
+| parent | rotated | equivalent | 25 | 54 | 13 | 41 | 12 | 2 |
+| parent | rotated | groups | 5 | 15 | 1 | 14 | 1 | 0 |
 
 | File | Method | Order | Path changes | Parameters | Bytes | Buffers MiB | Seconds | Tokens |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -45903,6 +45929,8 @@ The four-clue comparison reuses 224 development questions. Gains and losses comp
 | local | slice | mixed | 0 | 2,632,173,568 | 1,259,613,440 | 3,333.76 | 175.26 | 127032 |
 | parent | original | first | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 204.71 | 165524 |
 | parent | original | mixed | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 206.33 | 165524 |
+| parent | rotated | first | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 198.36 | 166501 |
+| parent | rotated | mixed | 0 | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 198.04 | 166501 |
 
 The same fixed student responses against the teacher with the matched answer deadline follow. Each comparison is relative to the unedited student at the same width.
 
@@ -45924,6 +45952,10 @@ The same fixed student responses against the teacher with the matched answer dea
 | parent | original | count | 12 | 79 | 10 | 69 | 0 | 0 |
 | parent | original | equivalent | 10 | 76 | 5 | 71 | 0 | 0 |
 | parent | original | groups | 0 | 30 | 0 | 30 | 0 | 0 |
+| parent | rotated | answers | 121 | 184 | 99 | 85 | 35 | 18 |
+| parent | rotated | count | 26 | 79 | 18 | 61 | 14 | 6 |
+| parent | rotated | equivalent | 25 | 76 | 14 | 62 | 13 | 4 |
+| parent | rotated | groups | 5 | 30 | 2 | 28 | 2 | 0 |
 
 The format check below was designed after inspecting the teacher's outputs. Apply the same rule to every model. Accept a bare candidate, one candidate inside a math box, or exactly the same name on both sides of a closing work marker with an optional period before the marker. Allow no other words. The rule never consults the correct answer. Boxed and repeated count accepted forms whether correct or wrong. The final four columns count overlaps with the reserved teacher under this rule. All other tables retain strict scoring.
 
@@ -45935,6 +45967,72 @@ The format check below was designed after inspecting the teacher's outputs. Appl
 | local paired | 0 | 0 | 48 | 47 | 2 | 2 | 0 |
 | local slice | 0 | 0 | 47 | 46 | 1 | 1 | 0 |
 | parent original | 0 | 0 | 95 | 94 | 12 | 10 | 0 |
+| parent rotated | 0 | 0 | 121 | 121 | 26 | 25 | 5 |
+
+### Do the same weights rescue the same decisions in two students?
+
+These are four-clue development results. The same rank-one term was applied to Self and Dual. The narrower Local file has a separate fit. Solved includes all successes on each task. Kept counts the overlap with the 120B teacher under the matched answer deadline. For rows labeled all answers, the comparison includes all 224 questions regardless of teacher outcome. Gains, losses and percentage-point differences use the indicated eligible set. The intervals resample 56 groups within structural class 2,000 times. They describe variation across problems for these fixed runs.
+
+| File | From | To | Task | Solved before | Solved after | Eligible | Kept before | Kept after | Gained | Lost | Difference | 95% interval |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| self | original | rotated | answers | 61 | 129 | 184 | 49 | 103 | 73 | 19 | +29.3 | +20.0 to +38.9 |
+| self | original | rotated | count | 5 | 37 | 79 | 2 | 26 | 25 | 1 | +30.4 | +19.5 to +42.0 |
+| self | original | rotated | equivalent | 15 | 40 | 76 | 11 | 26 | 22 | 7 | +19.7 | +6.2 to +33.3 |
+| self | original | rotated | groups | 1 | 6 | 30 | 0 | 4 | 4 | 0 | +13.3 | +3.0 to +26.1 |
+| self | original | rotated | all answers | 61 | 129 | 224 | 61 | 129 | 89 | 21 | +30.4 | +21.9 to +38.8 |
+| dual | original | rotated | answers | 95 | 121 | 184 | 82 | 99 | 35 | 18 | +9.2 | +2.2 to +16.8 |
+| dual | original | rotated | count | 12 | 26 | 79 | 10 | 18 | 14 | 6 | +10.1 | +0.0 to +21.4 |
+| dual | original | rotated | equivalent | 10 | 25 | 76 | 5 | 14 | 13 | 4 | +11.8 | +1.3 to +22.8 |
+| dual | original | rotated | groups | 0 | 5 | 30 | 0 | 2 | 2 | 0 | +6.7 | +0.0 to +16.7 |
+| dual | original | rotated | all answers | 95 | 121 | 224 | 95 | 121 | 47 | 21 | +11.6 | +4.5 to +19.2 |
+| local | original | paired | answers | 50 | 48 | 184 | 42 | 40 | 15 | 17 | -1.1 | -7.4 to +5.1 |
+| local | original | paired | count | 1 | 2 | 79 | 1 | 2 | 2 | 1 | +1.3 | -2.9 to +5.8 |
+| local | original | paired | equivalent | 2 | 2 | 76 | 2 | 2 | 2 | 2 | +0.0 | -5.3 to +5.2 |
+| local | original | paired | groups | 0 | 0 | 30 | 0 | 0 | 0 | 0 | +0.0 | +0.0 to +0.0 |
+| local | original | paired | all answers | 50 | 48 | 224 | 50 | 48 | 18 | 20 | -0.9 | -6.2 to +4.5 |
+
+Kept by both counts all teacher successes solved by both edited students. For the subset that both originals missed, the final four columns show how the edits divided the recoveries. The outcomes reflect two adapters on one base model, with the same questions throughout.
+
+| Task | Teacher | Kept by both | Both originals missed | Recovered by Self alone | By Dual alone | By both | By neither |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| answers | 184 | 59 | 76 | 24 | 12 | 13 | 27 |
+| count | 79 | 7 | 67 | 16 | 7 | 7 | 37 |
+| equivalent | 76 | 4 | 60 | 17 | 5 | 4 | 34 |
+| groups | 30 | 0 | 30 | 4 | 2 | 0 | 24 |
+
+As a retrospective reference, multiply the two observed recovery rates within each structural class and sum the expected counts across classes. For individual questions also separate the required counts of one and three. Excess is the observed joint recovery rate minus that independence reference in percentage points. Each group resample recomputes both rates. Difficulty can still vary within a class. This comparison cannot identify a shared mechanism.
+
+| Task | Both missed | Self recovered | Dual recovered | Both recovered | Expected | Excess | 95% interval |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| answers | 76 | 37 | 25 | 13 | 12.37 | +0.8 | -3.9 to +5.6 |
+| count | 67 | 23 | 14 | 7 | 5.20 | +2.7 | -1.7 to +7.2 |
+
+The [one-token control](ACTIVATIONS.md#can-one-token-explain-the-transfer-to-dual) forces the targeted opening in the original file. Reset disables the override and requires the original replies, lengths and stopping states in both orders.
+
+The one-token comparisons for Dual and Local are pending.
+
+### Do the same layers respond when we hold the entire prefix fixed?
+
+The [matched-history protocol](ACTIVATIONS.md#do-narrower-weights-preserve-the-same-response-on-identical-histories) starts with a retrospective comparison restricted to check pairs reproducible in both files. Common is Self with the fixed start. Local chooses its own start. The first table describes where the files first changed work after the one-word change. Equal means the same number of prior tokens. Their content may still differ.
+
+| Shared pairs | Groups | Median prior Common | Median prior Local | Equal position |
+|---:|---:|---:|---:|---:|
+| 46 | 26 | 10.0 | 32.5 | 1 |
+
+Both files use the same layer choices from Common. Hits count opposite next tokens after exchanging the branch, quiet hits count the corresponding control. Contrast is the difference between the two signed logit shifts. The final column pair subtracts Local’s contrast from Common’s within each group. All intervals use 2,000 group resamples. The two files still generate different histories.
+
+| Branch | Directions | Layer | Quiet | Common hits | Quiet hits | Common contrast | 95% interval | Local hits | Quiet hits | Local contrast | 95% interval | Difference | 95% interval |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| attention | 92 | 16 | 12 | 19 | 1 | +0.3073 | +0.1904 to +0.4230 | 11 | 6 | +0.1137 | +0.0406 to +0.1963 | +0.1936 | +0.0580 to +0.3210 |
+| feed-forward | 92 | 21 | 10 | 33 | 1 | +0.4282 | +0.3389 to +0.5279 | 10 | 4 | +0.1345 | +0.0638 to +0.2284 | +0.2937 | +0.1756 to +0.4038 |
+
+The same-prefix interventions on reloaded files are pending.
+
+### Does moving the same short edit change the final decision?
+
+The [fixed release experiment](ACTIVATIONS.md#which-short-intervals-can-change-a-complete-answer) holds the question and remaining allowance fixed. The model resumes independent decoding after half the length shared by the two calculations from their first difference. Own and half replay the original or opposite work up to that point. First, middle and last replace just 16 tokens of the original work. Restore puts those 16 original tokens back into the opposite work. Both original student answers must be correct. At least 48 positions must fit in the interval. This is a diagnostic on development data.
+
+The fixed release comparisons are pending.
 
 ### Can we choose compact attention weights from their effect on the final prediction?
 

@@ -570,8 +570,11 @@ def sequence_jobs():
                             import dense_route_fit
                             import dense_route_native
                             import dense_route_trial
+                            import dense_rule_align
+                            import dense_rule_control
                             import dense_rule_deadline
                             import dense_rule_fork
+                            import dense_rule_window
                             import dense_scale_export
                             import dense_scale_train
                             import dense_scale_trial
@@ -965,13 +968,24 @@ def sequence_jobs():
                                     yield rule_forks[4]
                                     fork_widths = list(dense_fork_trial.jobs())
                                     yield from fork_widths[:9]
+                                    # Compare the transferred wide file with the same
+                                    # first token alone, then test all physical cuts.
+                                    rule_controls = list(dense_rule_control.jobs())
+                                    yield rule_controls[0]
+                                    yield from fork_widths[9:]
+                                    rule_alignments = list(dense_rule_align.jobs())
+                                    yield from rule_alignments[:2]
+                                    rule_windows = list(dense_rule_window.jobs())
+                                    yield from rule_windows[:2]
+                                    yield from rule_alignments[2:]
+                                    yield from rule_controls[1:]
                                     yield from rule_openings[2:]
                                     yield from dense_opening_length.jobs()
                                     yield from confirmation[1:]
-                                    yield from fork_widths[9:]
                                     yield from width_slots[6:8]
                                     yield from work_replay[2:]
                                     yield from rule_forks[5:]
+                                    yield from rule_windows[2:]
                                     yield from width_slots[11:20]
                                     yield from parent_slots[7:]
                                     yield from width_slots[2:4]

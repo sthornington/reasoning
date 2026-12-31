@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-**The teacher gap widened when we gave both models the same answer deadline.** The 120B teacher solved [184 of 224 questions and 30 of 56 complete groups](#what-changed-under-the-same-answer-deadline). The 3.25B weight edit kept 103 of those answers and four groups. A [separate format check](#did-the-teacher-know-the-name-when-the-format-was-wrong) raised the teacher to 220 correct and left every student score unchanged.
+**One weight edit improved two wide students on four-clue logic.** [Transferring it to Dual](#did-the-same-edit-help-both-wide-students) raised correct answers from 95 to 121 of 224 with 0.6% more tokens. On Self it raised the score from 61 to 129, using 14 times as many tokens. The two edited students solved different groups. The smaller 2.63B Local file [showed no gain](#did-the-compact-activation-repair-help-whole-answers).
+
+**The teacher gap widened when we gave both models the same answer deadline.** The 120B teacher solved [184 of 224 questions and 30 of 56 complete groups](#what-changed-under-the-same-answer-deadline). Edited Self solved six groups and shared four with the teacher. Edited Dual solved five and shared two. A [separate format check](#did-the-teacher-know-the-name-when-the-format-was-wrong) raised the teacher to 220 correct and left every student score unchanged.
 
 **Two layers consistently carried the changed instruction into the calculation.** On separate problem groups, [exchanging the feed-forward activation at layer 21](#which-layers-changed-the-students-next-choice) moved 36 of 102 next choices to the other question's token. A comparison layer moved one. In a [separate experiment](#how-much-of-a-calculation-did-it-take-to-change-the-final-answer), copying only the first different token switched three of 52 final answers. Copying half the remaining work switched 27.
 
@@ -11049,6 +11051,27 @@ The first attempt stopped on a rank check before generating results. The compact
 
 **The exported Local files confirmed the opening effect.** Paired, Slice and Shifted each selected the opening 352 times. Empty selected it zero times. Even though Paired reduced squared error relative to Slice by factors of 548 on deductions and 91 on four-clue rules, these choices could not distinguish the methods. No variant changed a choice on the 64 middle or 64 ending histories. Every variant, including Empty, changed two of 64 tool choices relative to the original file. The aggregate counts cannot tell us whether the same two changed each time. Reopening the unedited file reproduced all 544 choices.
 
+### Did the same edit help both wide students?
+
+**Yes on four-clue logic, with little agreement on which hard cases they recovered.** We copied the learned direction from Self into Dual's final adapter without fitting it again. Both are 3.25B students with the same underlying model. We gave the teacher and students the same work and answer deadlines. The original question and its three variations form a group. Solving a group requires all four answers.
+
+| File | Correct /224 | Groups solved /56 | Teacher answers kept /184 | Teacher groups kept /30 | Answers gained vs original within teacher successes | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| Self | 61 | 1 | 49 | 0 | 0 | 0 |
+| Self edited | 129 | 6 | 103 | 4 | 73 | 19 |
+| Dual | 95 | 0 | 82 | 0 | 0 | 0 |
+| Dual edited | 121 | 5 | 99 | 2 | 35 | 18 |
+| Local | 50 | 0 | 42 | 0 | 0 | 0 |
+| Local with a compact fit | 48 | 0 | 40 | 0 | 15 | 17 |
+
+Dual gained 47 answers and lost 21 across all 224 questions. The gain was 11.6 percentage points, with a 95% interval from +4.5 to +19.2 points across problem groups. Of the teacher's 79 solved pairs where the answer had to change, Dual kept 10 before the edit and 18 after it. That gain of 10.1 points had a wider interval from 0.0 to +21.4. The evidence for a gain on complete changes is weaker.
+
+The [overlap analysis](reports/cognition.md#do-the-same-weights-rescue-the-same-decisions-in-two-students) starts with 76 answers that the teacher got right and both unedited wide students missed. Edited Self recovered 24 alone, edited Dual 12 alone and both recovered 13. Neither recovered the remaining 27. The two edited files had no complete group in common.
+
+How surprising were the 13 common recoveries? Multiplying the observed recovery rates within each problem type and requested count gives an expectation of 12.37 if the recoveries are independent within those categories. The observed rate exceeded that reference by 0.8 percentage points, with a 95% interval of −3.9 to +5.6. On complete count changes the edits recovered seven in common against an expectation of 5.20. These retrospective checks give little evidence that the edits fix the same errors systematically. They cannot tell whether the underlying mechanisms differ.
+
+Dual used 165,524 tokens before and 166,501 after the edit across all 224 questions. The first runs took 204.71 and 198.36 seconds respectively. Both files occupied 1,523,447,040 bytes and reported 3,585.38 MiB of buffers. Every path repeated after shuffling. These figures establish no size reduction. The [one-token comparison](ACTIVATIONS.md#can-one-token-explain-the-transfer-to-dual) tests how much of the gain survives without the weight edit. On separate broader tasks, the [same transfer missed all seven targeted logic pairs](#did-dual-gain-the-seven-missing-logic-pairs).
+
 ### Did the compact activation repair help whole answers?
 
 **Neither repair improved the compact student's score.** We let each exported file solve the four-clue questions independently. We counted which of the 120B teacher's successes it kept [under the same answer deadline](#what-changed-under-the-same-answer-deadline). A change requires solving both versions when one word changes the answer. Each group requires all four answers, including the two versions with reversed clues.
@@ -11179,6 +11202,14 @@ We chose layers on 28 problem groups, keeping both polarities of each problem to
 
 The first changed token could simply restate the instruction. We have yet to show that keeping these branches intact during compression preserves correct reasoning.
 
+### Did the same layers respond in the smaller student?
+
+**They responded more than the comparison layers, but the students were at different points in their work.** On 50 eligible check pairs in Local, exchanging the feed-forward activation at layer 21 switched 10 of 100 next choices, compared with four at layer 10. Exchanging attention at layer 16 switched 12, compared with six at layer 12. We used the layers originally selected in Self.
+
+We [restricted both files to the same 46 pairs](reports/cognition.md#do-the-same-layers-respond-when-we-hold-the-entire-prefix-fixed). The feed-forward contrast between layers 21 and 10 was +0.428 logit units in Self with a common opening and +0.135 in Local. But the median number of identical work tokens before the first difference was 10 in Self and 32.5 in Local. The fork occurred at the same position on just one pair.
+
+We cannot attribute the weaker response to the cut alone. The [next test](ACTIVATIONS.md#do-narrower-weights-preserve-the-same-response-on-identical-histories) makes each model read the exact same work and measures the same two possible next tokens. It includes Dual and five physical cuts made from Dual's own weights.
+
 ### How much of a calculation did it take to change the final answer?
 
 **A long stretch of copied work often changed the answer. The first different token alone rarely did.** We used Self with the common opening on the 26 pairs where the original teacher and student solved both problems. Each problem changes one word of the rule. Starting at the first difference, we copied some of the other calculation into the student's work and let the student finish on its own. The question stayed fixed. Each pair gave two trials.
@@ -11195,6 +11226,8 @@ The half condition copied 198 to 366 tokens, with a median of 276. It increased 
 **The third-token control was a poor match.** The copied token trailed the model's preferred token by 0.438 logit units on average. The closest allowed third token trailed by 2.510. Only three trials matched within 0.25 units. The identical switch totals for these two interventions leave their relative effects uncertain.
 
 The original paths repeated exactly on rollback. The longer copied work may already include a conclusion and leaves less time for revision within the 768-token allowance. We cannot infer the exact step where the model commits or credit any forced history toward independent reasoning. The result motivates testing short sections at different positions while holding their length and remaining time fixed.
+
+The [fixed release test](reports/cognition.md#does-moving-the-same-short-edit-change-the-final-decision) starts with 42 pairs solved both ways by the student. At the same point in the calculation, it lets the model continue after substituting only the first, middle or last 16 tokens of that half. The reverse intervention puts those 16 original tokens back into the copied work. We will count both inducing the opposite answer and recovering the original answer.
 
 ### Can we use the changed premise to choose what to keep?
 
