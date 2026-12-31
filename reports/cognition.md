@@ -56065,8 +56065,15 @@ First token when the requested card is already on display. All 96 cases per cond
 
 On 256 original development histories, compare native winners with the prediction from the saved gain. All changes and losses use the unedited native drift file as reference. Reload check pending.
 
-| File | Forecast misses /256 | Reasoning changes /192 | Tool changes /64 | Right /64 | Lost | Gained | Groups /8 | Both /16 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
+**Can a different scale for each contribution reduce drift?** [Rescaling stored outputs](ACTIVATIONS.md#can-rescaling-the-outputs-of-entire-layers-preserve-a-narrowed-network). Fitted changes range from -9.28% to +7.03%. Each of the three exports occupies 1,397,241,088 bytes with its adapter. Positive percentages indicate reductions in squared error against the wider parent on the shared coordinates after normalization. Fixed holds all later contributions unchanged and recomputes final normalization. Native runs the exported weights. The check histories informed the exploratory design.
+
+| Run | Scale | Prompt | Half | End | Tools | Prompt change | Half change | End change | Tool change |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| fixed | joint | +0.293 | +0.220 | +0.077 | +0.245 | +0.177 | +0.154 | +0.100 | +0.363 |
+| fixed | mean | +0.053 | +0.035 | +0.024 | +0.048 | +0.041 | +0.010 | +0.014 | -0.027 |
+| fixed | roll | -0.926 | -0.680 | -0.905 | -1.197 | -0.177 | -0.110 | -0.091 | -0.094 |
+
+Independent generation awaits the native trajectory check.
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

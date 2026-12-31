@@ -71,6 +71,7 @@ import dense_value_sites as value_sites
 import dense_value_sixteen as value_sixteen
 import dense_value_tools as value_tools
 import dense_value_trial as value_trial
+import dense_write_trial as rescaled
 from followups import row
 
 exports, t = deploy.exports, deploy.t
@@ -275,4 +276,5 @@ def report():
         *origin.report(),
         *common_gain.report(),
         *context_cross.report(),
+        *rescaled.report(),
     ]

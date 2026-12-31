@@ -769,6 +769,7 @@ def sequence_jobs():
                             import dense_whole
                             import dense_width_slot_trial
                             import dense_work_replay
+                            import dense_write_trial
                             import season_trial
 
                             yield Work("intact-codes-inputs", dense_repack.FIT, ("./torch-run", "dense_repack.py", "prepare"), (dense_repack.SOURCE,))
@@ -1466,6 +1467,7 @@ def sequence_jobs():
                                     yield from dense_common_gain.jobs()
                                     yield dense_blend_teacher.bounded(new_comparison[3])
                                     yield from dense_context_trial.jobs()
+                                    yield from dense_write_trial.jobs()
                                     yield from fresh_files[5:7]
                                     yield from new_comparison[4:7]
                                     yield from fresh_files[7:9]

@@ -157,8 +157,14 @@ def report():
         "On 256 original development histories, compare native winners with the prediction from the saved gain. All changes and losses use the unedited native drift file as reference. "
         + rollback,
         "",
-        "| File | Forecast misses /256 | Reasoning changes /192 | Tool changes /64 | Right /64 | Lost | Gained | Groups /8 | Both /16 |",
-        "|---|" + "---:|" * 8,
-        *checks,
-        "",
+        *(
+            [
+                "| File | Forecast misses /256 | Reasoning changes /192 | Tool changes /64 | Right /64 | Lost | Gained | Groups /8 | Both /16 |",
+                "|---|" + "---:|" * 8,
+                *checks,
+                "",
+            ]
+            if checks
+            else []
+        ),
     ]

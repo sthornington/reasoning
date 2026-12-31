@@ -2,7 +2,7 @@
 
 **The two 2.63B students [retained five of the teacher’s 81 unaided successes each](#did-the-two-263b-students-keep-the-same-five-answers). They shared none of those successes.** The Product edit on Guided retained four. Search improvements in the separate 2.98B models still need a broad reasoning check.
 
-**The wider student [started the right lookup 95 times out of 96](#does-one-name-change-the-first-request) until we supplied a measurement for the wrong month. Then it got zero.** The narrower repair also got zero but made different mistakes. [Reversing irrelevant cards](#does-the-student-follow-the-first-card) exposed a separate order effect. [A gain edit](#can-a-small-change-to-the-last-layer-preserve-other-choices) protected earlier decisions without recovering the missing behavior.
+**The wider student [started the right lookup 95 times out of 96](#does-one-name-change-the-first-request) until we supplied a measurement for the wrong month. Then it got zero.** The narrower repair also got zero but made different mistakes. [Reversing irrelevant cards](#does-the-student-follow-the-first-card) exposed a separate order effect. [A gain edit](#can-a-small-change-to-the-last-layer-preserve-other-choices) protected earlier decisions without recovering the missing behavior. We have also [rescaled 51 layer outputs](#can-rescaling-every-layer-help-the-compressed-model) in the stored model.
 
 **[Three 2.98B projections](#can-we-combine-two-residual-groups-before-shrinking-the-model) completed 106 to 108 of 192 searches and kept all 42 readings solved by our previous repair.** Each saved 15.2 MB more than that repair. The best search count came from shuffling the emphasis given to high-error examples. All three regressed on the second catalog and missed at least 83 of the 120B teacher's 188 search successes. The smaller files used 24 tokens per turn and the teacher had 768.
 
@@ -1052,6 +1052,14 @@ We kept two cards visible and changed [one name at the same token position](ACTI
 **The same zero hid two different errors.** With the matching card and a distracting observation, the parent requested the card again 84 times and began an answer 12 times. The repair began an answer in all 96 cases. In 90 of the parent’s 96 triples, changing the name from matching to unrelated still moved the catalog preference more than exchanging two unrelated names. Its scores responded to the right input while the wrong tool kept winning. Adding the observation also changes prompt length. The one-token control isolates the name effect within each condition.
 
 The [aggregate tables](reports/cognition.md) give the measures separately. The results concern the first token in a model with its usual adapter. They do not establish that the system will finish the search.
+
+### Can rescaling every layer help the compressed model?
+
+**The estimated improvement is small enough that rounding could matter.** We fitted 51 multipliers for the contributions that attention and feed-forward layers add to the running state. They range from a 9.28% decrease to a 7.03% increase. We applied each multiplier to the existing quantization scales in the shared rows, including the corresponding adapter outputs. The learned, constant and shifted versions each occupy 1,397,241,088 bytes with the adapter. There are no new parameters.
+
+The [calculation](ACTIVATIONS.md#can-rescaling-the-outputs-of-entire-layers-preserve-a-narrowed-network) uses the wider 3.25B parent as the reference. During fitting, each later layer contributes its original output and we account for the effect of the last normalization. On 256 other histories this predicts a 0.077% to 0.363% reduction in squared error across eight measures. A shift of the same multipliers to different layers worsened all eight measures. We used these histories during exploration, so this is a development estimate.
+
+An initial check on the exported weights flagged rounding error just over 0.2% on a sample of rows. The 4-bit format stores two separately rounded coefficients and subtracts the resulting terms. We verified every changed coefficient against its exact half-precision target and every packed code against its original value. Weight rounding and activation error use different denominators. The [results table](reports/cognition.md) separates estimates from the test that reruns every layer. A smaller estimated error alone says nothing about whether the model can finish more puzzles or searches.
 
 ## What can we repeat across students and teachers?
 

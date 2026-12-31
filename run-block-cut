@@ -97,6 +97,15 @@ elif [[ "${1:-}" == "--stream-table" ]]; then
 elif [[ "${1:-}" == "--context-cross" ]]; then
     script=dense_context_cross.py
     shift
+elif [[ "${1:-}" == "--write-pack" ]]; then
+    script=dense_write_pack.py
+    shift
+elif [[ "${1:-}" == "--write-analysis" ]]; then
+    script=dense_write_trial.py
+    shift
+elif [[ "${1:-}" == "--write-scale" ]]; then
+    script=dense_write_scale.py
+    shift
 elif [[ "${1:-}" == "--common-gain" ]]; then
     script=dense_common_gain.py
     shift
