@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**Both 2.63B students can start a reply, yet neither changed its decision reliably after the transfer.** [The first panel shows how a strong preference for NO overwhelms the comparison](#why-does-the-model-keep-answering-no). We are testing whether a small edit to the attention weights can restore complete answers on a single question.
+
 **We transferred a change in the comparison score on 192 of 192 conflicting pairs.** [The 2.20B student still chose neither YES nor NO](#what-can-a-change-of-month-tell-us-about-attention). This required a 3.25B donor and both versions of the question. The independent student remains far from the target.
 
 **Refitting the output adapter on the 2.20B student's own activations failed to rescue it.** [The full refit started 40 replies with a verdict. Shuffling the verdict targets produced 52 such openings](#did-the-student-need-to-relearn-the-output-adapter). Neither completed a single valid answer on this panel.
@@ -13163,6 +13165,26 @@ The donor's value difference made the comparison move in the expected direction 
 **Checking the decision threshold exposed a second problem.** With the transferred values, the score favored the right verdict on both sides of 37 of 96 conflicts in the first set. We [froze a threshold of 1.9511 logits](ACTIVATIONS.md#is-the-transferred-signal-strong-enough-to-reverse-a-verdict) from the first set's median score. Choosing only between YES and NO by this rule would separate 86 pairs there. On the second set the gain was smaller, from 60 to 66. On the same-answer controls it fell from 46 to 31, losing 31 former successes and gaining 16. The threshold failed its retention requirement. Neither score calculation changes the generated answer.
 
 The initial first-set run logged a running maximum numerical error across pairs. We reran it with an independent maximum for each pair. All 16,128 opening token identifiers and scores matched exactly, and the new maxima reproduced the earlier running bounds. The [full tables](reports/cognition.md) include separate batch-order counts. The [cross-layout replication](ACTIVATIONS.md#does-the-same-transfer-reach-a-model-that-can-start-a-reply) tests whether the same change affects actual opening tokens on students that can already follow the response format.
+
+### Why does the model keep answering NO?
+
+We repeated the month change in two 2.63B students that can follow the answer format. On the first twelve stations both models chose a verdict on all 384 questions in both batch orders. Giving them the change in Wide's attention values improved the ordering of their scores. Neither answered both sides of a single conflict correctly in both batch orders.
+
+The 32 questions per station let us [separate three contributions to the score](ACTIVATIONS.md#which-part-of-the-comparison-reaches-the-score). First, how much does the model generally favor YES over NO? Second, does it answer the comparison when either report would suffice? Third, does it answer when the dates decide which report to use? We measure all three in logits, then check how much of the squared score each explains. Each question contributes once per batch order.
+
+| First twelve stations | Right direction /96 | Both openings right /96 | Mean YES minus NO | Signed score on conflicts | Share from the overall preference |
+|---|---:|---:|---:|---:|---:|
+| Wide Joint, 3.25B | 96 | 74 | +0.36 | +2.58 | 14.5% |
+| Guided Joint, 2.63B | 76 | 0 | −7.32 | +0.82 | 96.8% |
+| Guided with Wide's value change | 95 | 0 | −7.51 | +1.80 | 95.2% |
+| Peak Joint, 2.63B | 40 | 0 | −7.14 | +0.33 | 97.5% |
+| Peak with Wide's value change | 71 | 0 | −7.44 | +0.85 | 97.4% |
+
+Moving a score from −9 to −5 would put the two questions in the right order while still answering NO twice. The large average preference suggests that preserving the part of the attention values shared between the two questions may have preserved a problem. It does not locate the cause of that preference.
+
+**The same failure repeated at the other twelve stations.** On Guided the value change improved the score ordering from 79 to 96 of 96 conflicts. The signed score more than doubled from +0.78 to +1.73. The preference for NO still accounted for 95.54% of squared scores. Combining the two sets, Guided ordered 191 of 192 conflicts correctly with the transfer and solved zero with its opening tokens. Wide solved 156. The [measurements for each control](reports/cognition.md) include both batch orders.
+
+The [next test](ACTIVATIONS.md#can-a-single-student-learn-the-change-and-the-shared-context) transfers the shared part alone, both parts together or the full values with the two questions swapped. We also fit small changes to the 25 value projections from the first twelve stations. Each student then has to answer by itself on the other twelve stations, including the card number and depth. This edit adds 409,600 parameters. We still need to establish whether the student benefits from them.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

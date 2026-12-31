@@ -40,6 +40,9 @@ import dense_search_report as search_policy
 import dense_selector_report as selector
 import dense_station_report as station
 import dense_sufficiency_fit as sufficiency
+import dense_value_lesson as value_lesson
+import dense_value_modes as value_modes
+import dense_value_trial as value_trial
 from followups import row
 
 exports, t = deploy.exports, deploy.t
@@ -210,4 +213,7 @@ def report():
         *memory_margin.report(),
         *curve_refit.report(),
         *memory_layout.report(),
+        *value_lesson.report(),
+        *value_trial.report(),
+        *value_modes.report(),
     ]

@@ -54817,6 +54817,69 @@ Time and token totals cover all 768 prompts per order. Buffers sum model, adapte
 | replay | first | 2202796032 | 1075137920 | 3157.84 | 3635 | 20.68 |
 | replay | reverse | 2202796032 | 1075137920 | 3157.84 | 3635 | 20.52 |
 
+**Do the transplanted values change actual verdicts in either 2.63B layout?** [Repeat on files that can already answer](ACTIVATIONS.md#does-the-same-transfer-reach-a-model-that-can-start-a-reply). Open counts actual YES or NO openings in both batch orders. Lost open compares with each unmodified recipient. Direction counts correctly ranked pairs using the score difference. Conflict and Equal count pairs with both opening tokens correct in both orders. Up counts improved stations. A and B show conflict counts by batch order. Values must pass in each order and on the intersection.
+
+| Set | Layout | Source | Open | Lost open | Direction | Conflict | Gained | Lost | Up | Equal | Gained | Lost | A | B | Pass |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| first | guided-23 | wide | 384 | 0 | 96 | 74 | 74 | 0 | 12 | 63 | 21 | 6 | 74 | 76 | — |
+| first | guided-23 | standard | 384 | 0 | 76 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| first | guided-23 | keys | 384 | 0 | 89 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| first | guided-23 | values | 384 | 0 | 95 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | no |
+| first | guided-23 | both | 384 | 0 | 95 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| first | guided-23 | reverse | 384 | 0 | 1 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| first | guided-23 | wrong | 384 | 0 | 22 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| first | peak-23 | wide | 384 | 0 | 96 | 74 | 74 | 0 | 12 | 63 | 21 | 6 | 74 | 76 | — |
+| first | peak-23 | standard | 384 | 0 | 40 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| first | peak-23 | keys | 384 | 0 | 68 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 1 | — |
+| first | peak-23 | values | 384 | 0 | 71 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | no |
+| first | peak-23 | both | 384 | 0 | 91 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| first | peak-23 | reverse | 384 | 0 | 5 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| first | peak-23 | wrong | 384 | 0 | 22 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| last | guided-23 | wide | 384 | 0 | 96 | 82 | 82 | 0 | 12 | 64 | 18 | 2 | 82 | 82 | — |
+| last | guided-23 | standard | 384 | 0 | 79 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| last | guided-23 | keys | 384 | 0 | 86 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| last | guided-23 | values | 384 | 0 | 96 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | no |
+| last | guided-23 | both | 384 | 0 | 96 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| last | guided-23 | reverse | 384 | 0 | 0 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| last | guided-23 | wrong | 384 | 0 | 21 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+
+**How much of the verdict score follows each rule?** [Split the score into independent components](ACTIVATIONS.md#which-part-of-the-comparison-reaches-the-score) per station and order. Bias is the mean YES minus NO score. Equal and Conflict give the mean signed score where the readings agree or disagree. Percentages divide the total squared scores across these three components and the residual. Positive counts stations with a positive conflict coefficient in both orders. These are score measurements only.
+
+| Set | File | Change | Bias | Equal | Conflict | Bias % | Equal % | Conflict % | Residual % | Positive /12 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| first | 3.25B | wide | 0.362 | 1.666 | 2.582 | 14.50 | 16.99 | 40.74 | 27.77 | 12 |
+| first | 2.20B | standard | 1.764 | -0.017 | 0.008 | 85.20 | 0.01 | 0.01 | 14.79 | 6 |
+| first | 2.20B | keys | 2.360 | -0.025 | 0.070 | 87.59 | 0.01 | 0.05 | 12.35 | 11 |
+| first | 2.20B | values | 2.053 | 0.042 | 1.831 | 64.59 | 0.02 | 21.89 | 13.50 | 12 |
+| first | 2.20B | both | 2.398 | 0.005 | 1.955 | 66.38 | 0.02 | 19.90 | 13.71 | 12 |
+| first | 2.20B | reverse | 2.229 | -0.001 | -1.944 | 63.93 | 0.02 | 21.59 | 14.46 | 0 |
+| first | 2.20B | wrong | 2.431 | -0.005 | -2.002 | 67.00 | 0.01 | 20.59 | 12.40 | 0 |
+| first | guided-23 | standard | -7.317 | 0.450 | 0.823 | 96.79 | 0.20 | 0.64 | 2.36 | 12 |
+| first | guided-23 | keys | -6.891 | 0.549 | 1.336 | 95.38 | 0.32 | 1.83 | 2.47 | 12 |
+| first | guided-23 | values | -7.513 | 0.720 | 1.798 | 95.16 | 0.46 | 2.76 | 1.62 | 12 |
+| first | guided-23 | both | -7.219 | 0.768 | 1.995 | 94.00 | 0.55 | 3.62 | 1.83 | 12 |
+| first | guided-23 | reverse | -7.253 | 0.761 | -1.983 | 94.13 | 0.53 | 3.54 | 1.79 | 0 |
+| first | guided-23 | wrong | -7.155 | 0.231 | -0.710 | 96.98 | 0.06 | 0.49 | 2.46 | 0 |
+| first | peak-23 | standard | -7.142 | 0.559 | 0.328 | 97.46 | 0.32 | 0.11 | 2.11 | 12 |
+| first | peak-23 | keys | -6.692 | 0.697 | 0.908 | 94.27 | 0.53 | 0.89 | 4.30 | 12 |
+| first | peak-23 | values | -7.435 | 0.599 | 0.852 | 97.39 | 0.34 | 0.64 | 1.62 | 12 |
+| first | peak-23 | both | -7.391 | 0.782 | 1.326 | 95.26 | 0.56 | 1.52 | 2.67 | 12 |
+| first | peak-23 | reverse | -7.378 | 0.773 | -1.325 | 95.20 | 0.55 | 1.53 | 2.73 | 0 |
+| first | peak-23 | wrong | -7.507 | 0.242 | -0.936 | 95.78 | 0.07 | 0.80 | 3.35 | 0 |
+| last | 3.25B | wide | -0.105 | 1.688 | 2.573 | 6.70 | 19.30 | 44.84 | 29.16 | 12 |
+| last | 2.20B | standard | 1.265 | -0.029 | 0.008 | 80.00 | 0.03 | 0.01 | 19.96 | 7 |
+| last | 2.20B | keys | 1.875 | -0.033 | 0.065 | 81.71 | 0.04 | 0.08 | 18.16 | 9 |
+| last | 2.20B | values | 1.494 | 0.039 | 1.804 | 53.35 | 0.02 | 29.06 | 17.57 | 12 |
+| last | 2.20B | both | 1.834 | -0.003 | 1.893 | 57.67 | 0.01 | 25.48 | 16.84 | 12 |
+| last | 2.20B | reverse | 1.676 | -0.018 | -1.872 | 55.11 | 0.02 | 27.35 | 17.52 | 0 |
+| last | 2.20B | wrong | 1.884 | -0.013 | -1.922 | 59.19 | 0.02 | 25.92 | 14.87 | 0 |
+| last | guided-23 | standard | -7.131 | 0.400 | 0.784 | 97.08 | 0.16 | 0.59 | 2.17 | 12 |
+| last | guided-23 | keys | -6.594 | 0.475 | 1.229 | 95.73 | 0.25 | 1.65 | 2.37 | 12 |
+| last | guided-23 | values | -7.324 | 0.630 | 1.725 | 95.54 | 0.36 | 2.63 | 1.48 | 12 |
+| last | guided-23 | both | -6.949 | 0.692 | 1.883 | 94.50 | 0.47 | 3.44 | 1.60 | 12 |
+| last | guided-23 | reverse | -7.024 | 0.691 | -1.866 | 94.64 | 0.46 | 3.31 | 1.59 | 0 |
+| last | guided-23 | wrong | -6.890 | 0.176 | -0.720 | 97.31 | 0.04 | 0.54 | 2.11 | 0 |
+
 ### Can a short intervention sweep predict the best unmeasured pair?
 
 The [short sweep](ACTIVATIONS.md#how-much-of-a-pair-search-could-we-skip) simulates predicting one unmeasured intervention using combinations with two reference layers. Use fitting names only. Higher is better in both columns of scores because the loss is negated. The first search is exploratory. The rule for the 60 exchanges was specified before testing those exchanges.
