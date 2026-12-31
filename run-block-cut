@@ -48,6 +48,16 @@ elif [[ "${1:-}" == "--evidence-states" ]]; then
     script=dense_evidence_states.py
     ram=1750m
     shift
+elif [[ "${1:-}" == "--cutoff-direction" ]]; then
+    script=dense_cutoff_direction.py
+    shift
+elif [[ "${1:-}" == "--cutoff-fresh" ]]; then
+    script=dense_cutoff_fresh.py
+    ram=1750m
+    shift
+elif [[ "${1:-}" == "--cutoff-rank" ]]; then
+    script=dense_cutoff_rank.py
+    shift
 elif [[ "${1:-}" == "--source-heads" ]]; then
     script=dense_source_pick.py
     shift

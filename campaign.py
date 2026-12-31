@@ -503,6 +503,9 @@ def sequence_jobs():
                             import dense_cue_map
                             import dense_cue_precision
                             import dense_cue_trial
+                            import dense_cutoff_direction
+                            import dense_cutoff_fresh
+                            import dense_cutoff_trial
                             import dense_decision_files
                             import dense_decision_fit
                             import dense_deduction
@@ -1368,12 +1371,16 @@ def sequence_jobs():
                                     yield query_tests[1]
                                     yield from dense_native_source.jobs()
                                     yield from dense_citation_capture.jobs()
-                                    yield from policy[6:10]
-                                    yield from policy[28:30]
-                                    yield from dense_search_check.jobs()
+                                    yield from dense_cutoff_trial.jobs()
+                                    yield from dense_cutoff_fresh.jobs()
+                                    yield from dense_cutoff_direction.jobs()
                                     yield from rotation[21:23]
                                     yield from rotation[29:31]
                                     yield from rotation[37:39]
+                                    yield from policy[6:10]
+                                    yield from policy[28:30]
+                                    yield rotation[20]
+                                    yield from dense_search_check.jobs()
                                     yield from station_runs[10:14]
                                     yield from preservation[12:24]
                                     yield from ready_runs[10:14]
@@ -1382,7 +1389,6 @@ def sequence_jobs():
                                     yield from large_donor[6:10]
                                     yield from operands[5:7]
                                     yield operands[13]
-                                    yield rotation[20]
                                     yield station_runs[44]
                                     yield from preservation[24:28]
                                     yield small_donor[26]

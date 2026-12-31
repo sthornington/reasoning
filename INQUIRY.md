@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**Peak and Guided make different citation errors.** [When forced to begin with NO on 384 earlier examples](#how-does-the-verdict-affect-the-citation), Peak copied the cutoff 103 times. Guided copied it zero times and selected the other report 35 times.
+
+**A second way of ranking attention heads failed to predict which edit would help.** [We changed only the cutoff to estimate which heads promote or suppress its last digit](#which-heads-push-the-cutoff-into-the-answer). Silencing or doubling either selected head hurt accuracy.
+
 **Neither borrowed attention query improved Peak's citation accuracy.** [The first hurt and the second left the number correct unchanged](#does-asking-the-wider-model-where-to-look-fix-the-citation). On 102 of its 103 original errors, Peak copied the cutoff.
 
 **A separate search edit made Guided worse.** [Completed searches fell from 32 to 11 of 192](#what-happened-to-the-first-lookup). On questions needing two calls, the student usually skipped the card that established which month to search.
@@ -12894,6 +12898,41 @@ At the first site, Peak received a single Wide query or a single Wide head outpu
 | Opposite-month head output | 76 | 78 | 100 |
 
 Neither query met the accuracy requirement for a permanent weight edit. All restorations matched here too. Wide is the wider student. This comparison does not measure the 120B teacher's accuracy.
+
+### How does the verdict affect the citation?
+
+**Peak's errors often involve copying the question. Guided's involve choosing the wrong report.** We [forced both verdicts](ACTIVATIONS.md#does-the-verdict-change-which-number-gets-cited) on the same 384 earlier training examples for each file. We supplied the rest of each answer through the decimal point. The original instructions, card and reports stayed fixed. We changed one verdict token and recorded the next digit. Each row sums to 384 across the three digit outcomes. Both requires a correct digit with each of the two possible months on 96 conflicting report pairs.
+
+| File | Opening | Correct | Cutoff | Other report | Both /96 |
+|---|---|---:|---:|---:|---:|
+| Peak | YES | 315 | 53 | 16 | 49 |
+| Peak | NO | 275 | 103 | 6 | 31 |
+| Guided | YES | 360 | 0 | 24 | 72 |
+| Guided | NO | 349 | 0 | 35 | 61 |
+| Wide | YES | 384 | 0 | 0 | 96 |
+| Wide | NO | 381 | 3 | 0 | 96 |
+
+Changing only the verdict changed Peak's selected digit on 63 examples, Guided's on 27 and Wide's on three. The correct citation should stay fixed when the supplied verdict changes. These are diagnostics on fitting examples and do not measure independent decision quality.
+
+### Which heads push the cutoff into the answer?
+
+**Peak's own layer 18 head 9 had a small effect in the predicted direction.** After the failed transplant we tested [silencing and doubling its output](ACTIVATIONS.md#does-head-189-inhibit-the-reading-in-the-compact-model). Silencing it gained five correct digits and lost one on the same-side questions. On conflicting reports it gained one and lost one. On equal readings it lost three without a gain. It met the diagnostic rule on both halves of the same-side questions. These histories suggested the hypothesis, so we [froze the test for a fresh replication](ACTIVATIONS.md#will-the-same-heads-behave-that-way-at-new-stations).
+
+**A separate test used the actual output weights of all 832 heads.** On pairs that changed only the cutoff, we estimated how much each head's output pushed the model toward the new cutoff digit. The estimate uses the last layer's digit scores directly and omits later transformations. We [ranked the heads](ACTIVATIONS.md#which-attention-heads-write-the-cutoff-into-the-answer) using only the first eight stations. Below, Positive was predicted to promote the cutoff and Negative to suppress it. The control in layer 25 had the estimated effect closest to zero in that layer. The layer 18 control shared the other head's keys and values. The unmodified file got 153 of 256 digits correct.
+
+| Layer and head | Reason for test | Silenced /256 | Gains | Losses | Doubled /256 | Gains | Losses |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 18/9 | Failed transplant | 157 | 5 | 1 | 145 | 0 | 8 |
+| 18/8 | Adjacent control | 154 | 2 | 1 | 152 | 0 | 1 |
+| 25/24 | Positive | 149 | 3 | 7 | 148 | 3 | 8 |
+| 25/17 | Control | 153 | 0 | 0 | 153 | 0 | 0 |
+| 25/10 | Negative | 148 | 4 | 9 | 150 | 3 | 6 |
+
+**Neither signed prediction passed on either half.** The control left every winning token unchanged, including the 128 extra histories with equal or conflicting reports. For both heads with large estimated effects, silencing and doubling each reduced the correct count. A high contrast located a sensitive head in these cases. It did not tell us which direction would improve the answer. The original states and predictions returned after each intervention.
+
+**The effect of layer 18 head 9 failed to replicate.** The new 16 stations used different names, months, cards and readings. Eight kept the earlier wording, eight changed it. Silencing the head moved accuracy from 80 to 81 of 128 in the first set and from 95 to 96 in the second, gaining three and losing one overall. In the first set silencing the adjacent head did equally well. In the second set the lead over the cutoff got worse at seven of eight stations when head 9 was silenced. Neither set passed the frozen test.
+
+**The predicted effect on a particular example depends on which change we make.** [We used the known answer to calculate the direct contribution](ACTIVATIONS.md#does-an-average-hide-an-effect-that-changes-with-the-example) to the correct digit's lead over the cutoff. On the original examples, that calculation predicted the direction of silencing 25/24 on 200 of 256 histories, but the direction of doubling it on just 116. The two changes moved the margin in the same direction on 88 histories. A model that treats one change as the exact opposite of the other cannot explain those cases.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

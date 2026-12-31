@@ -5,6 +5,8 @@ from statistics import fmean
 import dense_citation_capture as citation
 import dense_clutter_report as clutter
 import dense_crossing_report as crossing
+import dense_cutoff_direction as direction
+import dense_cutoff_report as cutoff
 import dense_digit_head_report as source_digits
 import dense_digit_report as digits
 import dense_evidence_capture as evidence_states
@@ -186,4 +188,6 @@ def report():
         *rotation.report(),
         *source_digits.report(),
         *native_source.report(),
+        *cutoff.report(),
+        *direction.report(),
     ]
