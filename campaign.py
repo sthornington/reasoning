@@ -742,6 +742,7 @@ def sequence_jobs():
                             import dense_scale_offset_trace
                             import dense_scale_offset_trial
                             import dense_scale_pack
+                            import dense_scale_path_trial as path_trial
                             import dense_scale_reader
                             import dense_scale_reader_sites
                             import dense_scale_reader_trace
@@ -1717,7 +1718,13 @@ def sequence_jobs():
                                     for suite in dense_scale_offset_trial.MODES:
                                         yield from dense_scale_offset_trial.jobs(suite)
                                     yield dense_scale_offset_held.job()
-                                    yield from dense_scale_entry_confirm.jobs()
+                                    for item in dense_scale_entry_confirm.jobs():
+                                        yield item
+                                        if item.key == "entry-confirm-120B":
+                                            yield path_trial.d.tr.job()
+                                            yield path_trial.d.job()
+                                    yield from path_trial.jobs(path_trial.TAG)
+                                    yield from path_trial.jobs(path_trial.CHECK)
                                     for suite in dense_scale_entry_trial.previous.MODES:
                                         yield from dense_scale_entry_trial.jobs(suite)
                                     yield from dense_scale_command_trace.jobs()
@@ -1725,6 +1732,8 @@ def sequence_jobs():
                                     for suite in dense_scale_command_trial.MODES:
                                         yield from dense_scale_command_trial.jobs(suite)
                                     yield from dense_scale_entry_broad.jobs()
+                                    yield from path_trial.jobs(path_trial.TOOLS)
+                                    yield from path_trial.jobs(dense_scale_transfer.LONG)
                                     yield from dense_switch_repeat.jobs(dense_switch_replay.LONG)
                                     yield from dense_compare_lead.jobs()
                                     yield from dense_switch_trial.jobs(dense_switch_trial.LONG)

@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[The compact gate gained 16 parcel answers and lost five across the other tasks](#did-the-parcel-gain-repeat-on-new-questions)** on a fresh 384 questions. [All three compact gate edits failed the first request](#did-the-gates-protect-real-searches) on every one of the 188 searches the teacher solved. The uncut student kept 88.
+
 **[The edited model started work on 64 new questions but diverged by the second token on every one](#how-soon-do-the-two-models-diverge-once-work-begins).** The uncut model’s preceding tokens let the unchanged compact file match 739 of 1,024 later choices. The work edit matched 728. The [new replication](#how-stable-were-the-small-gains) will test separate gains on final answers.
 
 **[The corrected work starts cost 21 teacher answers overall](#did-the-repaired-work-starts-lead-to-better-answers).** The file gained 35 and lost 56. Of the losses, 26 were invalid replies and 30 were wrong choices. A [separate gate edit](#did-suppressing-the-comparison-edit-help-outside-the-parcel-task) gained on parcels and slipped elsewhere.
@@ -1864,6 +1866,42 @@ These ranges describe this panel. Trying many edits on only eight problems per f
 Changing the premise while holding the uncut prefix fixed changed the uncut next prediction on 142 of those 1,024 positions. The compact model matched the predictions on **both** premises at 54 positions and the work edit at 55. The extra agreement is too small to support a reasoning claim.
 
 For each model we compared next choices under the same replay procedure. The uncut replay itself differed from free generation at six of 1,088 positions including the opening. Repeating each reference under identical conditions reproduced every choice. Different sequences can solve the same problem. The [independent answer test](#did-the-repaired-work-starts-lead-to-better-answers) remains the measure of reasoning.
+
+### Did the gates protect real searches?
+
+**None of the three compact edits made a correct first request on any of the 188 searches the 120B teacher solved.** The context gate made the comparison intervention go quiet on [384 recorded histories](#can-the-model-itself-tell-when-to-suppress-a-weight-edit). In an independent session, the 2.28B model still failed before it could receive evidence. The unchanged compact model had already lost this skill.
+
+| File | Right first request /188 | Search kept /188 | Reading kept /48 |
+|---|---:|---:|---:|
+| 2.98B unchanged | 139 | 88 | 41 |
+| 2.98B suppress after replies | 138 | 88 | 42 |
+| 2.98B context gate | 139 | 88 | 41 |
+| 2.98B opposite | 139 | 85 | 42 |
+| 2.28B unchanged | 0 | 0 | 6 |
+| 2.28B suppress after replies | 0 | 0 | 7 |
+| 2.28B context gate | 0 | 0 | 6 |
+| 2.28B opposite | 0 | 0 | 0 |
+
+The compact context gate answered immediately on 75 searches and gave a malformed request on 113. Supplying the evidence directly bypassed that step. The file kept the same six readings as the unchanged cut. Suppressing the edit after replies gained one reading and kept all six.
+
+At 2.98B the unchanged and context files each retained 88 searches. They shared 87, with one gain and one loss. Matching the score still left a teacher success behind. Reloading the reference reproduced the original tool actions.
+
+### Did the parcel gain repeat on new questions?
+
+**The gain repeated on parcels and the other tasks still lost ground overall.** We [froze the deployments](ACTIVATIONS.md#do-the-modest-gains-repeat-on-a-second-set-of-384-questions) and gave each student 24 tokens per answer on a second set of 384 questions. These counts use the answer key. Each task has 96 questions and 48 pairs where the correct choice reverses.
+
+| File | Parcel | Inventory | Order | Route | All /384 | Non-parcel pairs /144 |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.98B unchanged | 78 | 49 | 49 | 65 | 241 | 20 |
+| 2.28B unchanged | 48 | 46 | 47 | 50 | 191 | 6 |
+| 2.28B suppress after replies | 64 | 48 | 47 | 40 | 199 | 8 |
+| 2.28B context gate | 64 | 47 | 45 | 46 | 202 | 5 |
+
+The compact context gate added 16 parcel answers. On the other three tasks it moved from 143 to 138 correct out of 288. It solved both sides of five premise changes there, including none on routes. Three replies were invalid. Across the first and second draws, this edit’s net change outside parcels was −8 and −5. The unedited model reproduced its original answers on reload.
+
+Compared with the unchanged model, the context gate gained 63 correct answers and lost 52. Parcels accounted for 22 gains and six losses. Across the other tasks, five of the 24 underlying problem groups improved, nine tied and ten declined. [Resampling whole groups](ACTIVATIONS.md#how-much-do-a-few-underlying-problems-affect-these-changes) gave a middle 95% range of +10 to +22 on parcels and −13 to +4 elsewhere. The latter range includes zero. This panel provides no clear evidence of improvement outside parcels.
+
+The [next experiment](ACTIVATIONS.md#can-the-compact-model-maintain-a-line-of-reasoning-after-it-starts) holds the work opening fixed and changes how the model represents the next few steps. It includes a control that trains on the opposite premise with the exact same preceding tokens.
 
 ### Was the route failure a wrong choice or a failure to stop?
 

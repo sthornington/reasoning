@@ -63846,6 +63846,50 @@ Generation time excludes loading. Memory covers reported buffers.
 | repeat | wide-context | 768 | 3265.31 | 5.52 |
 | repeat | wide-opposite | 768 | 3265.31 | 5.50 |
 
+First actions and final results with the same definitions as the earlier refits.
+
+| File | Wrong source | Wrong key | Early | Bad format | Right request | Search | Invalid | Timeout | Extra | Answered | Read |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 35 | 0 | 14 | 0 | 139 | 88 | 1 | 0 | 0 | 47 | 41 |
+| fit | 0 | 0 | 75 | 113 | 0 | 0 | 31 | 0 | 0 | 17 | 6 |
+| own | 0 | 0 | 18 | 170 | 0 | 0 | 36 | 4 | 0 | 8 | 4 |
+| wide-origin | 35 | 0 | 14 | 0 | 139 | 89 | 1 | 0 | 0 | 47 | 41 |
+| small-post | 0 | 0 | 82 | 106 | 0 | 0 | 30 | 0 | 0 | 18 | 7 |
+| small-context | 0 | 0 | 75 | 113 | 0 | 0 | 31 | 0 | 0 | 17 | 6 |
+| small-opposite | 0 | 0 | 0 | 188 | 0 | 0 | 14 | 34 | 0 | 0 | 0 |
+| wide-post | 36 | 0 | 14 | 0 | 138 | 88 | 0 | 0 | 0 | 48 | 42 |
+| wide-context | 35 | 0 | 14 | 0 | 139 | 88 | 1 | 0 | 0 | 47 | 41 |
+| wide-opposite | 36 | 1 | 12 | 0 | 139 | 85 | 1 | 0 | 0 | 47 | 42 |
+
+Changes among teacher successes. Both requires exactly the same case. Seconds and inference buffers cover both tasks. The unedited control reproduced the original trajectories on reload.
+
+| Reference | File | Task | Teacher | Before | After | Both | Gained | Lost | Neither | MiB | Seconds |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| fit | small-post | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.56 | 9.24 |
+| fit | small-post | reading | 48 | 6 | 7 | 6 | 1 | 0 | 41 | 2979.56 | 9.24 |
+| own | small-post | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.56 | 9.24 |
+| own | small-post | reading | 48 | 4 | 7 | 3 | 4 | 1 | 40 | 2979.56 | 9.24 |
+| fit | small-context | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.56 | 9.84 |
+| fit | small-context | reading | 48 | 6 | 6 | 6 | 0 | 0 | 42 | 2979.56 | 9.84 |
+| own | small-context | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.56 | 9.84 |
+| own | small-context | reading | 48 | 4 | 6 | 2 | 4 | 2 | 40 | 2979.56 | 9.84 |
+| fit | small-opposite | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.56 | 12.75 |
+| fit | small-opposite | reading | 48 | 6 | 0 | 0 | 0 | 6 | 42 | 2979.56 | 12.75 |
+| own | small-opposite | search | 188 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.56 | 12.75 |
+| own | small-opposite | reading | 48 | 4 | 0 | 0 | 0 | 4 | 44 | 2979.56 | 12.75 |
+| padded | wide-post | search | 188 | 88 | 88 | 86 | 2 | 2 | 98 | 3265.31 | 19.56 |
+| padded | wide-post | reading | 48 | 41 | 42 | 41 | 1 | 0 | 6 | 3265.31 | 19.56 |
+| wide-origin | wide-post | search | 188 | 89 | 88 | 87 | 1 | 2 | 98 | 3265.31 | 19.56 |
+| wide-origin | wide-post | reading | 48 | 41 | 42 | 41 | 1 | 0 | 6 | 3265.31 | 19.56 |
+| padded | wide-context | search | 188 | 88 | 88 | 87 | 1 | 1 | 99 | 3265.31 | 19.35 |
+| padded | wide-context | reading | 48 | 41 | 41 | 41 | 0 | 0 | 7 | 3265.31 | 19.35 |
+| wide-origin | wide-context | search | 188 | 89 | 88 | 87 | 1 | 2 | 98 | 3265.31 | 19.35 |
+| wide-origin | wide-context | reading | 48 | 41 | 41 | 41 | 0 | 0 | 7 | 3265.31 | 19.35 |
+| padded | wide-opposite | search | 188 | 88 | 85 | 81 | 4 | 7 | 96 | 3265.31 | 19.53 |
+| padded | wide-opposite | reading | 48 | 41 | 42 | 41 | 1 | 0 | 6 | 3265.31 | 19.53 |
+| wide-origin | wide-opposite | search | 188 | 89 | 85 | 82 | 3 | 7 | 96 | 3265.31 | 19.53 |
+| wide-origin | wide-opposite | reading | 48 | 41 | 42 | 41 | 1 | 0 | 6 | 3265.31 | 19.53 |
+
 **Does suppressing the gates transfer to new evidence histories?** [Held inputs](ACTIVATIONS.md#will-the-gate-stay-quiet-on-new-evidence-states). Each row uses 384 identical branch inputs. Median and P90 describe output magnitude relative to the original training median at that size. Change is the median norm of the difference from Origin in those units. Tiny counts magnitudes below 0.1. Off requires both gate inputs below −11. These are local estimates before propagation.
 
 | Width | Panel | Offset | Median | P90 | Change | Tiny | Off |
