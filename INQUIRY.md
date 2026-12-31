@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**With the right evidence supplied, a change of context took the taught 2.63B model from 48 to 76 correct decisions out of 96.** [Removing two irrelevant cards and rephrasing the question](#what-changes-the-verdict-after-two-correct-lookups) together recovered 32 answers and lost four. Both halves went from 24 to 38. The untrained file got worse under the same change. In [autonomous search](#can-guided-find-the-evidence-on-its-own) the teaching edit still left the score at 32/192. The deliberating teacher scored 188.
+
+**The layer selection method worked at a second size.** [Fitting at 2.20B](#does-the-same-layer-rule-work-at-a-smaller-size) predicted the less disruptive cut in 26 of 32 omitted pairs. Applying the 2.63B coefficients unchanged got 19. At both sizes the proposed allocation matched the wider model's distribution best on separate prompts. The 2.20B Guided file still disagreed with the wider model’s top token on 70 of 96 histories and solved just two of 240 complete comparisons.
+
 **Layer placement is predictable, but preserving the overall prediction can hide a broken decision.** On the first 2.63B sweep, [a fitted rule](#can-we-predict-which-cut-will-change-the-model-less) picked the closer allocation in 29 of 32 omitted comparisons. On separate histories its proposed cut best matched the wider model's distribution on average. [The physical file](#what-did-the-new-layer-allocation-preserve) got all 240 citations right and answered YES every time.
 
 **The next edit recovered part of the search loss.** [Teaching what to do after a result arrives](#did-teaching-what-to-do-after-the-first-lookup-help) brought Peak from five completed searches to 11. The same model before either lookup correction completed 13. [Wide completed 132](#did-the-same-training-help-the-wider-model-search) with the same answer training. The deliberating teacher completed 188.
@@ -12069,6 +12073,69 @@ These comparisons reuse the same 48 histories. They are a diagnostic of which al
 | Reverse | 141 | 176 | 104 | 0 | 108 |
 
 These are the original 240 development comparisons, before any extra verdict teaching. The deliberating 120B teacher solved all 240. Guided answered YES on all questions. Best answered NO just twelve times and got all twelve right. Reverse answered NO 101 times and made two invalid submissions. This tradeoff motivates [testing whether the scores still order opposite verdicts correctly](ACTIVATIONS.md#does-constant-wording-hide-a-usable-choice-in-the-new-files).
+
+### Does the same layer rule work at a smaller size?
+
+**Learning the rule repeated better than reusing its coefficients.** Before inspecting the 2.20B sweep, we [froze the three predictors learned at 2.63B](ACTIVATIONS.md#can-we-predict-which-layers-to-spare-before-measuring-the-smaller-budget). We tested them on 32 new pairs of opposing allocations at an average of 16 groups per layer. Each comparison asks which cut keeps the distribution of next tokens closer to Wide Dual. A mistake costs the difference in divergence between the two candidates. The same 48 histories and the same parent model appear at both sizes.
+
+| Measure | Fit at 2.63B, test at 2.20B | Mean cost in nats | Coin flip cost | Refit at 2.20B, omit test pair |
+|---|---:|---:|---:|---:|
+| Both skills | 19/32 | 0.477 | 0.567 | 26/32 |
+| Reasoning only | 26/32 | 0.158 | 0.496 | 27/32 |
+| Tools only | 16/32 | 0.958 | 0.945 | 28/32 |
+
+The combined rule cleared the specified threshold by a small margin. The older local rankings picked 11 and 13 winners at this size and cost 0.861 and 0.866 nats. The reasoning rule transferred much better than the tool rule. These are correlated comparisons on one model. We would refit at each budget, particularly for tools.
+
+On 96 separate histories Guided again came closest to Wide Dual on average, with divergence 2.136. The best single measured training assignment gave 2.523, Even 2.828 and Peak 3.484. Yet Guided matched Wide's highest scoring token on only 19 of 48 reasoning histories and seven of 48 tool histories. Before further teaching, each of the three new exports contains 2,202,631,168 parameters and occupies 1,074,808,192 bytes.
+
+**The 2.20B Guided file failed the deployment test.** It gave a valid and correct response just twice in 240 comparisons. The other 238 began with both opposing verdicts. This was consistent across both run orders. In a separate diagnostic we removed the second word from those 238 replies and checked just the card and measurement. They were right 214 times. This earns no credit for a decision. It suggests that even this severe failure left some ability to copy the relevant evidence. The runner allocated 3,157.5 MiB and took 9.7 and 9.6 seconds after loading for the two passes.
+
+### Can Guided find the evidence on its own?
+
+**After a correct first lookup Guided selected the right second request in 50 out of 50 attempts.** That leaves 46 of the 96 two-call problems where it failed to start correctly. In 48 of the 50 successful sequences it returned a valid answer. Every one cited the right evidence and said YES. Only 23 were correct. These searches use frozen sources. Both tools accept a specific argument.
+
+| File | Right first call /96 | Both calls /96 | Correct after both | All searches /192 | Reading /48 |
+|---|---:|---:|---:|---:|---:|
+| Wide Dual | 94 | 94 | 76 | 127 | 40 |
+| Peak | 7 | 4 | 3 | 17 | 15 |
+| Guided | 50 | 50 | 23 | 32 | 2 |
+| Guided with Joint | 51 | 49 | 22 | 32 | 4 |
+
+The 192 searches include another 96 requiring one call. Relative to Peak, the untrained Guided file gained 25 searches and lost ten. Reading requires no calls. Guided requested one anyway on 44 of 48 questions. The 120B teacher with 768 tokens per action completed 188 searches and 48 readings. Students had 24 tokens per action.
+
+### Can teaching recover a decision behind a constant answer?
+
+**Guided rose from 40 to 65 fully correct decisions out of 80 on four development exhibits.** It gained 36 and lost 11. It solved 11 complete groups out of 20, up from zero. All citations were already correct. The same-size Peak model with the same training scored 72. The wider trained student scored 79. The deliberating teacher solved all 80.
+
+Before teaching, the YES score exceeded the NO score in all 160 training examples. Yet the difference between them tended to move in the right direction. It correctly ordered 68 of 80 pairs of opposite questions about the same evidence and 20 of 32 pairs where a digit changed the answer. Wide Dual ordered 74 and 32 correctly. A single constant adjustment cannot fix a reversed ordering.
+
+Using the 120B teacher's first word alone and its full response produced identical replies on all 240 prompts, including the 160 used for teaching. Increasing capacity alone left the check score at 40. The new projection added 222,208 parameters and 444,416 bytes. The taught model has 2,632,359,936 parameters, occupies 1,259,986,304 bytes and used 3,334.1 MiB of runner buffers. Its two 240-response passes took 11.1 and 11.0 seconds after loading.
+
+| Task | Guided | Guided with Joint | Gained | Lost | Trained Wide | Deliberating teacher |
+|---|---:|---:|---:|---:|---:|---:|
+| Search /192 | 32 | 32 | 3 | 3 | 132 | 188 |
+| Reading /48 | 2 | 4 | 2 | 0 | 41 | 48 |
+| Changed measurements /240 | 132 | 148 | 54 | 38 | 214 | 240 |
+| Select month /384 | 174 | 237 | 76 | 13 | 365 | 384 |
+
+The taught student missed 156 of the 188 searches the deliberating teacher solved, 44 readings, 92 changed measurements and 147 month selections. The month test gained the most correct answers. No complete month group survived. With two correct calls the taught student still answered YES on every valid submission. That makes the final decision a separate problem from finding evidence.
+
+### What changes the verdict after two correct lookups?
+
+**The taught model could give a correct NO on 33 of 48 negative cases in one context and only one of 48 in another.** We [supplied both correct tool results](ACTIVATIONS.md#why-does-a-correct-search-still-end-with-yes) for all 96 two-lookup questions. Each history included the same records the model would have seen if it had made both calls itself. Across the histories it actually reached, all 50 before teaching and all 49 afterward matched the autonomous action, argument and generated token count.
+
+We rewrote just the question using the sentence pattern seen during teaching. Separately we deleted the two irrelevant catalog cards. Neither change touched the requested exhibit, evidence, threshold, direction of the comparison or any extra measurement. We tested both changes together as well.
+
+| Prompt | Before teaching /96 | Taught /96 | Taught right YES /48 | Taught right NO /48 | Taught groups /24 | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original history | 47 | 48 | 47 | 1 | 0 | 0 | 0 |
+| Rewrite question | 45 | 56 | 45 | 11 | 0 | 11 | 3 |
+| Remove extra cards | 41 | 61 | 40 | 21 | 5 | 20 | 7 |
+| Both | 43 | 76 | 43 | 33 | 12 | 32 | 4 |
+
+Gains and losses compare each prompt with the taught model's original history. Success requires both the right decision and the exact evidence. A group requires both comparison directions with and without the unrelated measurement. On each of two 48-question panels the combination took the taught model from 24 to 38. On the changed prompts it also kept all 43 successes from before teaching. Without teaching the model never submitted NO on any of the 384 histories.
+
+This is a context dependence worth trying to remove from the weights. Removing cards also shortens the input and moves the remaining tokens. This test cannot separate those effects. The questions were reused, the relevant records were already present, and the evaluator knew which cards were irrelevant. The model still has to learn what to ignore for itself.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

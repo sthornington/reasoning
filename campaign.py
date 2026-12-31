@@ -505,6 +505,7 @@ def sequence_jobs():
                             import dense_deliberation_tokens
                             import dense_deliberation_trial
                             import dense_family_trial
+                            import dense_finish_context
                             import dense_finish_edit
                             import dense_finish_probe
                             import dense_finish_site
@@ -1200,8 +1201,14 @@ def sequence_jobs():
                                     yield from req_checks[1:]
                                     yield new_23[verdict.TRANSFER][0]
                                     yield from reallocation[3:]
+                                    final_context = list(dense_finish_context.jobs())
+                                    yield final_context[0]
+                                    yield final_context[1]
+                                    yield final_context[3]
                                     yield rebalance_runs.exports.job(16)
                                     yield from rebalance_runs.jobs(16, verdict.BOUND)
+                                    yield final_context[2]
+                                    yield final_context[4]
                                     yield from new_16[taught.CAPTURE]
                                     yield from new_16[taught.FIT]
                                     yield from new_16[verdict.BOUND][:3]
@@ -1223,6 +1230,7 @@ def sequence_jobs():
                                     for i in (12, 17, 22, 27):
                                         yield action_runs[i]
                                     yield from place[9:]
+                                    yield from final_context[5:]
                                     yield from new_16[verdict.BOUND][3:]
                                     yield mask_transfer[1]
                                     yield mask_transfer[3]

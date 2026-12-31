@@ -49750,6 +49750,7 @@ Omit each pair of allocations in turn. Predict which of the two will be closer. 
 | Budget | Correct /32 | Error | Null | Even | Best | Stable /26 | Seconds |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 23 | 29 | 0.10212 | 0.24670 | 0.97096 | 0.46227 | 21 | 147.7 |
+| 16 | 26 | 0.31082 | 0.56747 | 2.78582 | 2.39798 | 19 | 146.4 |
 
 Can a [different skill](ACTIVATIONS.md#does-a-ranking-learned-on-one-skill-predict-damage-to-another) predict the preferred assignment? Peak and Mean use the earlier local error estimates. Reasoning, Tools and Combined each fit on the other 31 pairs. Excess is mean added KL compared with always picking the better assignment for the measured skill.
 
@@ -49770,6 +49771,21 @@ Can a [different skill](ACTIVATIONS.md#does-a-ranking-learned-on-one-skill-predi
 | 23 | combined | reasoning | 27 | 0.07106 |
 | 23 | combined | tools | 28 | 0.03274 |
 | 23 | combined | combined | 29 | 0.02108 |
+| 16 | reasoning | peak | 9 | 0.67769 |
+| 16 | reasoning | mean | 9 | 0.78848 |
+| 16 | reasoning | reasoning | 27 | 0.05593 |
+| 16 | reasoning | tools | 20 | 0.40472 |
+| 16 | reasoning | combined | 24 | 0.22152 |
+| 16 | tools | peak | 11 | 1.35033 |
+| 16 | tools | mean | 13 | 1.25046 |
+| 16 | tools | reasoning | 19 | 0.65566 |
+| 16 | tools | tools | 28 | 0.09769 |
+| 16 | tools | combined | 26 | 0.28925 |
+| 16 | combined | peak | 11 | 0.86100 |
+| 16 | combined | mean | 13 | 0.86646 |
+| 16 | combined | reasoning | 21 | 0.20278 |
+| 16 | combined | tools | 26 | 0.09819 |
+| 16 | combined | combined | 26 | 0.10237 |
 
 Guided widens the layers with the greatest estimated benefit in each adapter class. Reverse swaps the wide and narrow assignments. Best uses the strongest individual training result. Random uses the first seeded draw. Even and Peak use the previous designs. Benefit is the fitted effect. Stable counts how often the layer kept its width when a pair was omitted. Final columns show retained groups.
 
@@ -49801,6 +49817,32 @@ Guided widens the layers with the greatest estimated benefit in each adapter cla
 | 23 | 23 | -0.01960 | 32 | 19 | 27 | 27 | 27 | 23 | 25 |
 | 23 | 24 | 0.01988 | 32 | 27 | 19 | 27 | 27 | 23 | 23 |
 | 23 | 25 | -0.00452 | 32 | 19 | 27 | 19 | 27 | 23 | 19 |
+| 16 | 0 | 0.28999 | 32 | 20 | 12 | 20 | 12 | 16 | 15 |
+| 16 | 1 | 0.05054 | 32 | 20 | 12 | 12 | 12 | 16 | 15 |
+| 16 | 2 | 0.05083 | 32 | 20 | 12 | 12 | 12 | 16 | 15 |
+| 16 | 3 | 0.11777 | 32 | 20 | 12 | 20 | 20 | 16 | 16 |
+| 16 | 4 | 0.04090 | 32 | 20 | 12 | 20 | 12 | 16 | 15 |
+| 16 | 5 | -0.04292 | 30 | 12 | 20 | 20 | 20 | 16 | 16 |
+| 16 | 6 | 0.07081 | 32 | 20 | 12 | 20 | 20 | 16 | 15 |
+| 16 | 7 | -0.06181 | 32 | 12 | 20 | 12 | 20 | 16 | 17 |
+| 16 | 8 | 0.07112 | 32 | 20 | 12 | 20 | 12 | 16 | 16 |
+| 16 | 9 | -0.03176 | 32 | 12 | 20 | 12 | 20 | 16 | 17 |
+| 16 | 10 | -0.02111 | 27 | 20 | 12 | 12 | 20 | 16 | 15 |
+| 16 | 11 | -0.03868 | 32 | 12 | 20 | 20 | 20 | 16 | 16 |
+| 16 | 12 | -0.01719 | 29 | 20 | 12 | 20 | 20 | 16 | 15 |
+| 16 | 13 | -0.14061 | 32 | 12 | 20 | 20 | 12 | 16 | 17 |
+| 16 | 14 | -0.10784 | 32 | 12 | 20 | 20 | 20 | 16 | 16 |
+| 16 | 15 | 0.11165 | 32 | 20 | 12 | 20 | 20 | 16 | 16 |
+| 16 | 16 | 0.08053 | 32 | 20 | 12 | 20 | 20 | 16 | 17 |
+| 16 | 17 | -0.15109 | 32 | 12 | 20 | 12 | 20 | 16 | 18 |
+| 16 | 18 | -0.03696 | 28 | 12 | 20 | 12 | 12 | 16 | 17 |
+| 16 | 19 | -0.05760 | 32 | 12 | 20 | 12 | 12 | 16 | 17 |
+| 16 | 20 | -0.11298 | 32 | 12 | 20 | 20 | 12 | 16 | 18 |
+| 16 | 21 | 0.01081 | 31 | 20 | 12 | 12 | 12 | 16 | 16 |
+| 16 | 22 | -0.05129 | 32 | 12 | 20 | 12 | 20 | 16 | 17 |
+| 16 | 23 | -0.03585 | 30 | 12 | 20 | 12 | 12 | 16 | 17 |
+| 16 | 24 | -0.01771 | 31 | 12 | 20 | 12 | 12 | 16 | 16 |
+| 16 | 25 | 0.03042 | 32 | 20 | 12 | 12 | 12 | 16 | 11 |
 
 On the other 96 histories, KL measures divergence at three stages of a calculation and on tool histories. The last two columns count matching the uncut model's highest scoring token. These are internal interventions. The uncut model can be wrong.
 
@@ -49812,6 +49854,26 @@ On the other 96 histories, KL measures divergence at three stages of a calculati
 | 23 | random | 1.51220 | 0.39600 | 0.85628 | 1.81164 | 1.36657 | 30 | 12 |
 | 23 | even | 1.06838 | 0.25350 | 0.40876 | 1.28481 | 0.93085 | 25 | 20 |
 | 23 | peak | 0.71842 | 0.22911 | 0.42373 | 1.72712 | 1.09210 | 35 | 16 |
+| 16 | guided | 1.85431 | 0.64528 | 1.79405 | 2.84078 | 2.13599 | 19 | 7 |
+| 16 | reverse | 4.85468 | 2.17390 | 4.18796 | 8.16196 | 5.95040 | 6 | 0 |
+| 16 | best | 2.52733 | 0.97518 | 2.24870 | 3.12887 | 2.52297 | 16 | 1 |
+| 16 | random | 5.71622 | 1.24600 | 3.77848 | 5.83141 | 4.70582 | 9 | 0 |
+| 16 | even | 3.13395 | 0.95659 | 2.57569 | 3.43353 | 2.82781 | 16 | 5 |
+| 16 | peak | 2.47504 | 1.07017 | 2.76616 | 4.86334 | 3.48357 | 12 | 3 |
+
+**Can one sweep predict a deeper cut?** [Freeze the 23-group rule](ACTIVATIONS.md#can-we-predict-which-layers-to-spare-before-measuring-the-smaller-budget) and predict the preferred assignment in 32 disjoint 16-group pairs. Excess is the mean cost in nats of a wrong choice relative to always picking the better allocation. Random is its expectation under a fair coin. The prompts and base network are shared.
+
+| Measured at 16 | Fitted at 23 | Correct /32 | Excess | Random |
+|---|---|---:|---:|---:|
+| reasoning | reasoning | 26 | 0.158192 | 0.495538 |
+| reasoning | tools | 20 | 0.345221 | 0.495538 |
+| reasoning | combined | 23 | 0.232226 | 0.495538 |
+| tools | reasoning | 20 | 0.774638 | 0.945429 |
+| tools | tools | 16 | 0.958227 | 0.945429 |
+| tools | combined | 17 | 1.027181 | 0.945429 |
+| combined | reasoning | 20 | 0.313401 | 0.567470 |
+| combined | tools | 18 | 0.498710 | 0.567470 |
+| combined | combined | 19 | 0.476690 | 0.567470 |
 
 **Exported files at 23 groups per layer on average.** Retain stored weight codes and the corresponding columns of the rank-four adapter. Include the complete adapter in the deployment cost.
 
@@ -49880,6 +49942,233 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | comparisons | best-23 | best-23 | reverse | 2632137728 | 1259541888 | 3333.69 | 2400 | 10.79 |
 | comparisons | restore | restore | first | 3245718528 | 1523447040 | 3585.38 | 2400 | 12.88 |
 | comparisons | restore | restore | reverse | 3245718528 | 1523447040 | 3585.38 | 2400 | 12.95 |
+
+**Complete answers after physical narrowing.** All compact runs use 24 tokens per action, with exact replay under reversed request order. Comparisons and temperature require a cited verdict across four variations. Month requires eight correct responses per group. Searches and readings use opposite questions in pairs. Changes compare with the uncut wide student.
+
+| File | Task | Items | Correct | Cited | Complete groups | Items gained | Items lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| wide | search | 192 | 127 | – | 52 | 0 | 0 |
+| wide | reading | 48 | 40 | – | 17 | 0 | 0 |
+| wide | cold | 240 | 195 | 228 | 27 | 0 | 0 |
+| wide | month | 384 | 353 | 384 | 17 | 0 | 0 |
+| guided-23 | search | 192 | 32 | – | 0 | 8 | 103 |
+| guided-23 | reading | 48 | 2 | – | 0 | 0 | 38 |
+| guided-23 | cold | 240 | 132 | 223 | 5 | 18 | 81 |
+| guided-23 | month | 384 | 174 | 265 | 0 | 1 | 180 |
+
+Kept and missed split the teacher's solved items or groups. Gains and losses count changes on the same subset relative to wide Dual.
+
+| File | Task | Unit | Teacher cap | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| wide | search | Items | 24 | 47 | 38 | 9 | 0 | 0 |
+| wide | search | Groups | 24 | 14 | 10 | 4 | 0 | 0 |
+| wide | search | Items | 768 | 188 | 123 | 65 | 0 | 0 |
+| wide | search | Groups | 768 | 93 | 50 | 43 | 0 | 0 |
+| wide | reading | Items | 24 | 33 | 30 | 3 | 0 | 0 |
+| wide | reading | Groups | 24 | 11 | 9 | 2 | 0 | 0 |
+| wide | reading | Items | 768 | 48 | 40 | 8 | 0 | 0 |
+| wide | reading | Groups | 768 | 24 | 17 | 7 | 0 | 0 |
+| wide | cold | Items | 24 | 161 | 136 | 25 | 0 | 0 |
+| wide | cold | Groups | 24 | 10 | 8 | 2 | 0 | 0 |
+| wide | cold | Items | 768 | 240 | 195 | 45 | 0 | 0 |
+| wide | cold | Groups | 768 | 60 | 27 | 33 | 0 | 0 |
+| wide | month | Items | 24 | 288 | 258 | 30 | 0 | 0 |
+| wide | month | Groups | 24 | 16 | 0 | 16 | 0 | 0 |
+| wide | month | Items | 768 | 384 | 353 | 31 | 0 | 0 |
+| wide | month | Groups | 768 | 48 | 17 | 31 | 0 | 0 |
+| guided-23 | search | Items | 24 | 47 | 8 | 39 | 0 | 30 |
+| guided-23 | search | Groups | 24 | 14 | 0 | 14 | 0 | 10 |
+| guided-23 | search | Items | 768 | 188 | 32 | 156 | 8 | 99 |
+| guided-23 | search | Groups | 768 | 93 | 0 | 93 | 0 | 50 |
+| guided-23 | reading | Items | 24 | 33 | 2 | 31 | 0 | 28 |
+| guided-23 | reading | Groups | 24 | 11 | 0 | 11 | 0 | 9 |
+| guided-23 | reading | Items | 768 | 48 | 2 | 46 | 0 | 38 |
+| guided-23 | reading | Groups | 768 | 24 | 0 | 24 | 0 | 17 |
+| guided-23 | cold | Items | 24 | 161 | 63 | 98 | 3 | 76 |
+| guided-23 | cold | Groups | 24 | 10 | 1 | 9 | 0 | 7 |
+| guided-23 | cold | Items | 768 | 240 | 132 | 108 | 18 | 81 |
+| guided-23 | cold | Groups | 768 | 60 | 5 | 55 | 0 | 22 |
+| guided-23 | month | Items | 24 | 288 | 105 | 183 | 0 | 153 |
+| guided-23 | month | Groups | 24 | 16 | 0 | 16 | 0 | 0 |
+| guided-23 | month | Items | 768 | 384 | 174 | 210 | 1 | 180 |
+| guided-23 | month | Groups | 768 | 48 | 0 | 48 | 0 | 17 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| transfer | wide | unchanged | first | 3245718528 | 1523447040 | 3585.38 | 11223 | 63.10 |
+| transfer | wide | unchanged | reverse | 3245718528 | 1523447040 | 3585.38 | 11223 | 62.75 |
+| transfer | guided-23 | guided-23 | first | 2632137728 | 1259541888 | 3333.69 | 12949 | 58.85 |
+| transfer | guided-23 | guided-23 | reverse | 2632137728 | 1259541888 | 3333.69 | 12949 | 58.87 |
+
+**Exported files at 16 groups per layer on average.** Retain stored weight codes and the corresponding columns of the rank-four adapter. Include the complete adapter in the deployment cost.
+
+| File | Parameters | Bytes | Narrowest layer | Widest layer |
+|---|---:|---:|---:|---:|
+| guided-16 | 2202631168 | 1074808192 | 3072 | 5120 |
+| reverse-16 | 2202631168 | 1074808192 | 3072 | 5120 |
+| best-16 | 2202631168 | 1074808192 | 3072 | 5120 |
+
+**Can a constant verdict conceal evidence sensitivity?** [Compare paired logit margins](ACTIVATIONS.md#does-constant-wording-hide-a-usable-choice-in-the-new-files) before further teaching on 160 training questions. Positive counts times YES scores higher than NO, regardless of other words. Wording compares opposite questions on identical evidence. Value varies a single digit from just below to just above the threshold at fixed wording. Count strict wins when the statement that should receive YES gets the larger YES minus NO score. Median differences use the same orientation.
+
+| File | Positive /160 | Median margin | Wording /80 | Median difference | Value /32 | Median difference |
+|---|---:|---:|---:|---:|---:|---:|
+| wide | 99 | 2.987 | 74 | 9.021 | 32 | 3.900 |
+| peak-23 | 106 | 0.404 | 74 | 1.100 | 30 | 0.737 |
+| even-23 | 60 | -0.483 | 70 | 2.147 | 31 | 0.749 |
+| mean-16 | 160 | 0.616 | 44 | 0.021 | 18 | 0.007 |
+| guided-23 | 160 | 3.700 | 68 | 0.933 | 20 | 0.298 |
+
+**Do the retained channels still support a decision?** Use the last four development exhibits only. Cut is the original narrowed file. Opening learns the teacher verdict. Joint also teaches citations. Shuffle and Direct replace the verdicts while preserving citation training. Pad adds capacity alone. Restore must reproduce the original replies.
+
+| File | Rule | Invalid | Right verdict | Right citation | Both /80 | Groups /20 |
+|---|---|---:|---:|---:|---:|---:|
+| guided-23 | cut | 0 | 40 | 80 | 40 | 0 |
+| guided-23 | joint | 0 | 65 | 80 | 65 | 11 |
+| guided-23 | opening | 0 | 65 | 80 | 65 | 11 |
+| guided-23 | pad | 0 | 40 | 80 | 40 | 0 |
+| reverse-23 | cut | 2 | 45 | 57 | 34 | 0 |
+| best-23 | cut | 0 | 43 | 80 | 43 | 1 |
+
+Changes are against the same physical file before teaching. All replies are generated independently.
+
+| File | Rule | Task | Correct | Groups | Gained | Lost | Groups gained | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| guided-23 | cut | comparisons | 40 | 0 | 0 | 0 | 0 | 0 |
+| guided-23 | joint | comparisons | 65 | 11 | 36 | 11 | 11 | 0 |
+| guided-23 | opening | comparisons | 65 | 11 | 36 | 11 | 11 | 0 |
+| guided-23 | pad | comparisons | 40 | 0 | 0 | 0 | 0 | 0 |
+| reverse-23 | cut | comparisons | 34 | 0 | 0 | 0 | 0 | 0 |
+| best-23 | cut | comparisons | 43 | 1 | 0 | 0 | 0 | 0 |
+
+Count teacher successes missed by the student at each teacher budget.
+
+| File | Rule | Task | Budget | Teacher | Lost | Teacher groups | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|
+| guided-23 | cut | comparisons | 24 | 59 | 40 | 7 | 7 |
+| guided-23 | cut | comparisons | 768 | 80 | 40 | 20 | 20 |
+| guided-23 | joint | comparisons | 24 | 59 | 4 | 7 | 1 |
+| guided-23 | joint | comparisons | 768 | 80 | 15 | 20 | 9 |
+| guided-23 | opening | comparisons | 24 | 59 | 4 | 7 | 1 |
+| guided-23 | opening | comparisons | 768 | 80 | 15 | 20 | 9 |
+| guided-23 | pad | comparisons | 24 | 59 | 40 | 7 | 7 |
+| guided-23 | pad | comparisons | 768 | 80 | 40 | 20 | 20 |
+| reverse-23 | cut | comparisons | 24 | 59 | 36 | 7 | 7 |
+| reverse-23 | cut | comparisons | 768 | 80 | 46 | 20 | 20 |
+| best-23 | cut | comparisons | 24 | 59 | 37 | 7 | 7 |
+| best-23 | cut | comparisons | 768 | 80 | 37 | 20 | 19 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| comparisons | guided-23 | joint | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.07 |
+| comparisons | guided-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.95 |
+| comparisons | guided-23 | opening | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.85 |
+| comparisons | guided-23 | opening | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.73 |
+| comparisons | guided-23 | pad | first | 2632359936 | 1259986304 | 3334.12 | 2400 | 11.06 |
+| comparisons | guided-23 | pad | reverse | 2632359936 | 1259986304 | 3334.12 | 2400 | 10.98 |
+
+**What follows a successful lookup?** On 96 searches requiring both tools, count correct first requests. Both requires a correct second request. Repeat, Wrong month and Other classify the remaining second moves. For the searches with both calls correct, count answer submissions, YES replies, correct citations and complete successes.
+
+| File | Rule | First | Both | Repeat | Wrong month | Other | Answer | YES | Cited | Correct |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| wide | original | 94 | 94 | 0 | 0 | 0 | 94 | 42 | 93 | 76 |
+| peak-23 | original | 7 | 4 | 1 | 1 | 1 | 4 | 4 | 4 | 3 |
+| guided-23 | cut | 50 | 50 | 0 | 0 | 0 | 48 | 48 | 48 | 23 |
+| guided-23 | joint | 51 | 49 | 0 | 0 | 2 | 47 | 47 | 47 | 22 |
+
+Changes are against the same physical file before teaching. All replies are generated independently.
+
+| File | Rule | Task | Correct | Groups | Gained | Lost | Groups gained | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| guided-23 | cut | search | 32 | 0 | 0 | 0 | 0 | 0 |
+| guided-23 | cut | reading | 2 | 0 | 0 | 0 | 0 | 0 |
+| guided-23 | cut | cold | 132 | 5 | 0 | 0 | 0 | 0 |
+| guided-23 | cut | month | 174 | 0 | 0 | 0 | 0 | 0 |
+| guided-23 | joint | search | 32 | 1 | 3 | 3 | 1 | 0 |
+| guided-23 | joint | reading | 4 | 0 | 2 | 0 | 0 | 0 |
+| guided-23 | joint | cold | 148 | 9 | 54 | 38 | 7 | 3 |
+| guided-23 | joint | month | 237 | 0 | 76 | 13 | 0 | 0 |
+
+Count teacher successes missed by the student at each teacher budget.
+
+| File | Rule | Task | Budget | Teacher | Lost | Teacher groups | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|
+| guided-23 | cut | search | 24 | 47 | 39 | 14 | 14 |
+| guided-23 | cut | search | 768 | 188 | 156 | 93 | 93 |
+| guided-23 | cut | reading | 24 | 33 | 31 | 11 | 11 |
+| guided-23 | cut | reading | 768 | 48 | 46 | 24 | 24 |
+| guided-23 | cut | cold | 24 | 161 | 98 | 10 | 9 |
+| guided-23 | cut | cold | 768 | 240 | 108 | 60 | 55 |
+| guided-23 | cut | month | 24 | 288 | 183 | 16 | 16 |
+| guided-23 | cut | month | 768 | 384 | 210 | 48 | 48 |
+| guided-23 | joint | search | 24 | 47 | 39 | 14 | 13 |
+| guided-23 | joint | search | 768 | 188 | 156 | 93 | 92 |
+| guided-23 | joint | reading | 24 | 33 | 29 | 11 | 11 |
+| guided-23 | joint | reading | 768 | 48 | 44 | 24 | 24 |
+| guided-23 | joint | cold | 24 | 161 | 61 | 10 | 8 |
+| guided-23 | joint | cold | 768 | 240 | 92 | 60 | 51 |
+| guided-23 | joint | month | 24 | 288 | 115 | 16 | 16 |
+| guided-23 | joint | month | 768 | 384 | 147 | 48 | 48 |
+
+Buffer allocation includes the model, adapter, KV cache and compute buffers. Elapsed seconds sum prompt and generation time within one order. They exclude file loading and external tool execution.
+
+| Panel | File | Rule | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| transfer | guided-23 | joint | first | 2632359936 | 1259986304 | 3334.12 | 12759 | 57.42 |
+| transfer | guided-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 12759 | 57.36 |
+
+**Do the retained channels still support a decision?** Use the last four development exhibits only. Cut is the original narrowed file. Opening learns the teacher verdict. Joint also teaches citations. Shuffle and Direct replace the verdicts while preserving citation training. Pad adds capacity alone. Restore must reproduce the original replies.
+
+| File | Rule | Invalid | Right verdict | Right citation | Both /80 | Groups /20 |
+|---|---|---:|---:|---:|---:|---:|
+| guided-16 | cut | 78 | 2 | 2 | 2 | 0 |
+| reverse-16 | cut | 80 | 0 | 0 | 0 | 0 |
+
+Changes are against the same physical file before teaching. All replies are generated independently.
+
+| File | Rule | Task | Correct | Groups | Gained | Lost | Groups gained | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| guided-16 | cut | comparisons | 2 | 0 | 0 | 0 | 0 | 0 |
+| reverse-16 | cut | comparisons | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Count teacher successes missed by the student at each teacher budget.
+
+| File | Rule | Task | Budget | Teacher | Lost | Teacher groups | Groups lost |
+|---|---|---|---:|---:|---:|---:|---:|
+| guided-16 | cut | comparisons | 24 | 59 | 58 | 7 | 7 |
+| guided-16 | cut | comparisons | 768 | 80 | 78 | 20 | 20 |
+| reverse-16 | cut | comparisons | 24 | 59 | 59 | 7 | 7 |
+| reverse-16 | cut | comparisons | 768 | 80 | 80 | 20 | 20 |
+
+**What changes a decision after the right calls?** [Replay the last action](ACTIVATIONS.md#why-does-a-correct-search-still-end-with-yes) on 96 known questions after supplying both lookups. Sentence uses the question template seen during training. Cards removed drops the two irrelevant cards. Both combines these changes. Gained and Lost compare with the unchanged final history on the same file. A group requires all four decisions on an exhibit. This is a reading test.
+
+| File | Context | YES | NO | Cited | Right YES /48 | Right NO /48 | Both right /96 | Groups /24 | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| guided-23-original | original | 92 | 0 | 92 | 47 | 0 | 47 | 0 | 0 | 0 |
+| guided-23-original | sentence | 93 | 0 | 92 | 45 | 0 | 45 | 0 | 0 | 2 |
+| guided-23-original | cards removed | 86 | 0 | 83 | 41 | 0 | 41 | 0 | 0 | 6 |
+| guided-23-original | both | 90 | 0 | 87 | 43 | 0 | 43 | 0 | 0 | 4 |
+| guided-23-joint | original | 91 | 1 | 92 | 47 | 1 | 48 | 0 | 0 | 0 |
+| guided-23-joint | sentence | 82 | 12 | 93 | 45 | 11 | 56 | 0 | 11 | 3 |
+| guided-23-joint | cards removed | 63 | 22 | 82 | 40 | 21 | 61 | 5 | 20 | 7 |
+| guided-23-joint | both | 57 | 33 | 87 | 43 | 33 | 76 | 12 | 32 | 4 |
+
+Compare the original context with the same file's autonomous searches where both requests succeeded. A change in action, argument or generated token count breaks the match. Interpret changes to the context only for rows with zero mismatches.
+
+| File | Reached | Mismatches |
+|---|---:|---:|
+| guided-23-original | 50 | 0 |
+| guided-23-joint | 49 | 0 |
+
+| File | Order | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---:|---:|---:|---:|---:|
+| guided-23-original | first | 2632137728 | 1259541888 | 3333.69 | 3822 | 17.58 |
+| guided-23-original | reverse | 2632137728 | 1259541888 | 3333.69 | 3822 | 17.56 |
+| guided-23-joint | first | 2632359936 | 1259986304 | 3334.12 | 3824 | 17.70 |
+| guided-23-joint | reverse | 2632359936 | 1259986304 | 3334.12 | 3824 | 17.55 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

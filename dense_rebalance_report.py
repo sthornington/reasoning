@@ -2,6 +2,7 @@
 
 from statistics import fmean
 
+import dense_finish_context_report as endpoint
 import dense_rebalance_margin as margins
 import dense_rebalance_scale as scale
 import dense_rebalance_transfer as compare
@@ -142,4 +143,5 @@ def report():
         *scale.report(),
         *(line for b in plan.BUDGETS for line in physical(b)),
         *margins.report(),
+        *endpoint.report(),
     ]
