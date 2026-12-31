@@ -53916,6 +53916,8 @@ Each test requires both accuracy and station margin effects in the predicted dir
 | original | 25/24 | no | no | no |
 | original | 25/10 | no | no | no |
 | new | 18/9 | no | no | no |
+| new | 25/24 | no | no | no |
+| new | 25/10 | no | no | no |
 
 The answers are supplied up to the final digit. Switch uses the paired cutoff query on same-side reports and the opposite month query on equal or conflicting reports. For layer 18 the query change always uses the other month. Gains and losses count correct tokens relative to the unmodified head. Both counts two correct tokens when the card month changes. Stations up and down count changes in the mean margin over the cutoff.
 
@@ -54071,6 +54073,96 @@ The answers are supplied up to the final digit. Switch uses the paired cutoff qu
 | new | 18/8 | 2 | equal | reflected | 32 | 32 | 0 | 16 | 13.0718 | 4.5548 | 0 | 0 | 5 | 3 |
 | new | 18/8 | 2 | equal | zero | 32 | 32 | 0 | 16 | 12.9739 | 4.5722 | 0 | 0 | 5 | 3 |
 | new | 18/8 | 2 | equal | double | 32 | 32 | 0 | 16 | 13.1228 | 4.4925 | 0 | 0 | 2 | 6 |
+| new | 25/24 | 1 | same | unchanged | 128 | 80 | 44 | 19 | 7.2030 | 0.4397 | 0 | 0 | 0 | 0 |
+| new | 25/24 | 1 | same | switch | 128 | 80 | 44 | 19 | 7.2289 | 0.4376 | 0 | 0 | 3 | 5 |
+| new | 25/24 | 1 | same | reflected | 128 | 80 | 44 | 19 | 7.1706 | 0.4530 | 0 | 0 | 6 | 2 |
+| new | 25/24 | 1 | same | zero | 128 | 80 | 44 | 19 | 6.4935 | 0.4574 | 3 | 3 | 5 | 3 |
+| new | 25/24 | 1 | same | double | 128 | 74 | 50 | 16 | 7.5313 | 0.3532 | 0 | 6 | 3 | 5 |
+| new | 25/24 | 1 | conflict | unchanged | 32 | 20 | 9 | 4 | 8.1800 | 1.8621 | 0 | 0 | 0 | 0 |
+| new | 25/24 | 1 | conflict | switch | 32 | 20 | 9 | 4 | 8.2273 | 1.8740 | 0 | 0 | 7 | 1 |
+| new | 25/24 | 1 | conflict | reflected | 32 | 20 | 9 | 4 | 8.1037 | 1.8361 | 0 | 0 | 1 | 7 |
+| new | 25/24 | 1 | conflict | zero | 32 | 21 | 8 | 5 | 7.3061 | 1.6783 | 1 | 0 | 3 | 5 |
+| new | 25/24 | 1 | conflict | double | 32 | 22 | 8 | 6 | 8.5258 | 1.7550 | 2 | 0 | 2 | 6 |
+| new | 25/24 | 1 | equal | unchanged | 32 | 25 | 7 | 9 | 12.0264 | 2.3284 | 0 | 0 | 0 | 0 |
+| new | 25/24 | 1 | equal | switch | 32 | 25 | 7 | 9 | 12.0236 | 2.3257 | 0 | 0 | 4 | 4 |
+| new | 25/24 | 1 | equal | reflected | 32 | 25 | 7 | 9 | 12.0207 | 2.3283 | 0 | 0 | 6 | 2 |
+| new | 25/24 | 1 | equal | zero | 32 | 25 | 7 | 9 | 10.8980 | 1.9932 | 0 | 0 | 2 | 6 |
+| new | 25/24 | 1 | equal | double | 32 | 25 | 7 | 9 | 12.4346 | 2.2818 | 0 | 0 | 4 | 4 |
+| new | 25/24 | 2 | same | unchanged | 128 | 95 | 18 | 31 | 6.4762 | 2.3702 | 0 | 0 | 0 | 0 |
+| new | 25/24 | 2 | same | switch | 128 | 95 | 18 | 31 | 6.4827 | 2.3623 | 0 | 0 | 4 | 4 |
+| new | 25/24 | 2 | same | reflected | 128 | 95 | 18 | 31 | 6.4666 | 2.3743 | 0 | 0 | 4 | 4 |
+| new | 25/24 | 2 | same | zero | 128 | 95 | 18 | 31 | 6.0843 | 2.1350 | 2 | 2 | 2 | 6 |
+| new | 25/24 | 2 | same | double | 128 | 95 | 16 | 31 | 6.3889 | 2.1868 | 1 | 1 | 3 | 5 |
+| new | 25/24 | 2 | conflict | unchanged | 32 | 28 | 0 | 12 | 7.1095 | 3.5278 | 0 | 0 | 0 | 0 |
+| new | 25/24 | 2 | conflict | switch | 32 | 28 | 0 | 12 | 7.1499 | 3.5484 | 0 | 0 | 5 | 3 |
+| new | 25/24 | 2 | conflict | reflected | 32 | 28 | 0 | 12 | 7.0544 | 3.4948 | 0 | 0 | 2 | 6 |
+| new | 25/24 | 2 | conflict | zero | 32 | 28 | 0 | 12 | 6.3385 | 3.0079 | 0 | 0 | 1 | 7 |
+| new | 25/24 | 2 | conflict | double | 32 | 27 | 1 | 11 | 7.3783 | 3.6434 | 0 | 1 | 4 | 4 |
+| new | 25/24 | 2 | equal | unchanged | 32 | 32 | 0 | 16 | 13.0700 | 4.5527 | 0 | 0 | 0 | 0 |
+| new | 25/24 | 2 | equal | switch | 32 | 32 | 0 | 16 | 13.0704 | 4.5542 | 0 | 0 | 4 | 4 |
+| new | 25/24 | 2 | equal | reflected | 32 | 32 | 0 | 16 | 13.0692 | 4.5527 | 0 | 0 | 4 | 4 |
+| new | 25/24 | 2 | equal | zero | 32 | 32 | 0 | 16 | 11.7677 | 3.8162 | 0 | 0 | 0 | 8 |
+| new | 25/24 | 2 | equal | double | 32 | 32 | 0 | 16 | 13.4838 | 4.6903 | 0 | 0 | 5 | 3 |
+| new | 25/17 | 1 | same | unchanged | 128 | 80 | 44 | 19 | 7.2030 | 0.4397 | 0 | 0 | 0 | 0 |
+| new | 25/17 | 1 | same | switch | 128 | 80 | 44 | 19 | 7.2034 | 0.4407 | 0 | 0 | 4 | 4 |
+| new | 25/17 | 1 | same | reflected | 128 | 80 | 44 | 19 | 7.2020 | 0.4378 | 0 | 0 | 1 | 7 |
+| new | 25/17 | 1 | same | zero | 128 | 80 | 44 | 19 | 7.2085 | 0.4412 | 0 | 0 | 4 | 4 |
+| new | 25/17 | 1 | same | double | 128 | 80 | 44 | 19 | 7.1988 | 0.4400 | 0 | 0 | 3 | 5 |
+| new | 25/17 | 1 | conflict | unchanged | 32 | 20 | 9 | 4 | 8.1800 | 1.8621 | 0 | 0 | 0 | 0 |
+| new | 25/17 | 1 | conflict | switch | 32 | 20 | 9 | 4 | 8.1745 | 1.8610 | 0 | 0 | 3 | 5 |
+| new | 25/17 | 1 | conflict | reflected | 32 | 20 | 9 | 4 | 8.1806 | 1.8624 | 0 | 0 | 4 | 4 |
+| new | 25/17 | 1 | conflict | zero | 32 | 20 | 9 | 4 | 8.1792 | 1.8655 | 0 | 0 | 4 | 4 |
+| new | 25/17 | 1 | conflict | double | 32 | 20 | 9 | 4 | 8.1758 | 1.8556 | 0 | 0 | 2 | 6 |
+| new | 25/17 | 1 | equal | unchanged | 32 | 25 | 7 | 9 | 12.0264 | 2.3284 | 0 | 0 | 0 | 0 |
+| new | 25/17 | 1 | equal | switch | 32 | 25 | 7 | 9 | 12.0267 | 2.3304 | 0 | 0 | 5 | 3 |
+| new | 25/17 | 1 | equal | reflected | 32 | 25 | 7 | 9 | 12.0264 | 2.3272 | 0 | 0 | 3 | 5 |
+| new | 25/17 | 1 | equal | zero | 32 | 25 | 7 | 9 | 12.0362 | 2.3343 | 0 | 0 | 5 | 3 |
+| new | 25/17 | 1 | equal | double | 32 | 25 | 7 | 9 | 12.0126 | 2.3222 | 0 | 0 | 3 | 5 |
+| new | 25/17 | 2 | same | unchanged | 128 | 95 | 18 | 31 | 6.4762 | 2.3702 | 0 | 0 | 0 | 0 |
+| new | 25/17 | 2 | same | switch | 128 | 95 | 18 | 31 | 6.4753 | 2.3702 | 0 | 0 | 4 | 4 |
+| new | 25/17 | 2 | same | reflected | 128 | 95 | 18 | 31 | 6.4755 | 2.3692 | 0 | 0 | 2 | 6 |
+| new | 25/17 | 2 | same | zero | 128 | 95 | 18 | 31 | 6.4809 | 2.3694 | 0 | 0 | 2 | 6 |
+| new | 25/17 | 2 | same | double | 128 | 95 | 18 | 31 | 6.4701 | 2.3696 | 0 | 0 | 4 | 4 |
+| new | 25/17 | 2 | conflict | unchanged | 32 | 28 | 0 | 12 | 7.1095 | 3.5278 | 0 | 0 | 0 | 0 |
+| new | 25/17 | 2 | conflict | switch | 32 | 28 | 0 | 12 | 7.1090 | 3.5296 | 0 | 0 | 4 | 4 |
+| new | 25/17 | 2 | conflict | reflected | 32 | 28 | 0 | 12 | 7.1114 | 3.5308 | 0 | 0 | 6 | 2 |
+| new | 25/17 | 2 | conflict | zero | 32 | 28 | 0 | 12 | 7.1134 | 3.5287 | 0 | 0 | 4 | 4 |
+| new | 25/17 | 2 | conflict | double | 32 | 28 | 0 | 12 | 7.1027 | 3.5291 | 0 | 0 | 6 | 2 |
+| new | 25/17 | 2 | equal | unchanged | 32 | 32 | 0 | 16 | 13.0700 | 4.5527 | 0 | 0 | 0 | 0 |
+| new | 25/17 | 2 | equal | switch | 32 | 32 | 0 | 16 | 13.0701 | 4.5535 | 0 | 0 | 5 | 3 |
+| new | 25/17 | 2 | equal | reflected | 32 | 32 | 0 | 16 | 13.0718 | 4.5520 | 0 | 0 | 3 | 5 |
+| new | 25/17 | 2 | equal | zero | 32 | 32 | 0 | 16 | 13.0760 | 4.5487 | 0 | 0 | 3 | 5 |
+| new | 25/17 | 2 | equal | double | 32 | 32 | 0 | 16 | 13.0598 | 4.5582 | 0 | 0 | 5 | 3 |
+| new | 25/10 | 1 | same | unchanged | 128 | 80 | 44 | 19 | 7.2030 | 0.4397 | 0 | 0 | 0 | 0 |
+| new | 25/10 | 1 | same | switch | 128 | 81 | 43 | 20 | 7.3421 | 0.4544 | 1 | 0 | 3 | 5 |
+| new | 25/10 | 1 | same | reflected | 128 | 81 | 43 | 19 | 7.1522 | 0.4832 | 1 | 0 | 7 | 1 |
+| new | 25/10 | 1 | same | zero | 128 | 78 | 46 | 19 | 7.6069 | 0.3967 | 2 | 4 | 4 | 4 |
+| new | 25/10 | 1 | same | double | 128 | 77 | 47 | 19 | 6.5401 | 0.4533 | 0 | 3 | 4 | 4 |
+| new | 25/10 | 1 | conflict | unchanged | 32 | 20 | 9 | 4 | 8.1800 | 1.8621 | 0 | 0 | 0 | 0 |
+| new | 25/10 | 1 | conflict | switch | 32 | 20 | 9 | 4 | 8.4045 | 1.9058 | 0 | 0 | 6 | 2 |
+| new | 25/10 | 1 | conflict | reflected | 32 | 20 | 9 | 4 | 8.0254 | 1.8166 | 0 | 0 | 2 | 6 |
+| new | 25/10 | 1 | conflict | zero | 32 | 21 | 8 | 5 | 8.5501 | 1.8650 | 1 | 0 | 3 | 5 |
+| new | 25/10 | 1 | conflict | double | 32 | 21 | 9 | 5 | 7.5461 | 1.6632 | 1 | 0 | 1 | 7 |
+| new | 25/10 | 1 | equal | unchanged | 32 | 25 | 7 | 9 | 12.0264 | 2.3284 | 0 | 0 | 0 | 0 |
+| new | 25/10 | 1 | equal | switch | 32 | 25 | 7 | 9 | 12.0485 | 2.3356 | 0 | 0 | 6 | 2 |
+| new | 25/10 | 1 | equal | reflected | 32 | 25 | 7 | 9 | 12.0203 | 2.3288 | 0 | 0 | 4 | 4 |
+| new | 25/10 | 1 | equal | zero | 32 | 25 | 7 | 9 | 12.6360 | 2.3634 | 0 | 0 | 3 | 5 |
+| new | 25/10 | 1 | equal | double | 32 | 25 | 7 | 9 | 10.9299 | 2.0113 | 0 | 0 | 0 | 8 |
+| new | 25/10 | 2 | same | unchanged | 128 | 95 | 18 | 31 | 6.4762 | 2.3702 | 0 | 0 | 0 | 0 |
+| new | 25/10 | 2 | same | switch | 128 | 95 | 17 | 31 | 6.5258 | 2.3274 | 0 | 0 | 2 | 6 |
+| new | 25/10 | 2 | same | reflected | 128 | 95 | 18 | 31 | 6.4497 | 2.3990 | 0 | 0 | 6 | 2 |
+| new | 25/10 | 2 | same | zero | 128 | 94 | 17 | 30 | 6.5253 | 1.9107 | 0 | 1 | 1 | 7 |
+| new | 25/10 | 2 | same | double | 128 | 94 | 21 | 30 | 6.0025 | 2.4821 | 1 | 2 | 6 | 2 |
+| new | 25/10 | 2 | conflict | unchanged | 32 | 28 | 0 | 12 | 7.1095 | 3.5278 | 0 | 0 | 0 | 0 |
+| new | 25/10 | 2 | conflict | switch | 32 | 28 | 0 | 12 | 7.2322 | 3.6001 | 0 | 0 | 6 | 2 |
+| new | 25/10 | 2 | conflict | reflected | 32 | 28 | 0 | 12 | 7.0263 | 3.4761 | 0 | 0 | 1 | 7 |
+| new | 25/10 | 2 | conflict | zero | 32 | 28 | 0 | 12 | 7.3444 | 3.5624 | 0 | 0 | 4 | 4 |
+| new | 25/10 | 2 | conflict | double | 32 | 28 | 0 | 12 | 6.5228 | 3.1879 | 0 | 0 | 3 | 5 |
+| new | 25/10 | 2 | equal | unchanged | 32 | 32 | 0 | 16 | 13.0700 | 4.5527 | 0 | 0 | 0 | 0 |
+| new | 25/10 | 2 | equal | switch | 32 | 32 | 0 | 16 | 13.0751 | 4.5555 | 0 | 0 | 7 | 1 |
+| new | 25/10 | 2 | equal | reflected | 32 | 32 | 0 | 16 | 13.0642 | 4.5512 | 0 | 0 | 3 | 5 |
+| new | 25/10 | 2 | equal | zero | 32 | 32 | 0 | 16 | 13.6109 | 4.5956 | 0 | 0 | 3 | 5 |
+| new | 25/10 | 2 | equal | double | 32 | 32 | 0 | 16 | 11.9715 | 4.1113 | 0 | 0 | 0 | 8 |
 
 **Can the direct projection predict the direction on individual histories?** [Predict changes in the correct reading’s lead over the cutoff](ACTIVATIONS.md#does-an-average-hide-an-effect-that-changes-with-the-example) on same-side histories using the known answer. Positive and Negative count predicted direct contributions by history. Up and Down count station means. Zero and Double count correct sign predictions out of 128. Same counts changes in the same direction under both interventions. Pass requires at least 96 correct signs for each intervention within a set. A head must pass every set on both panels. The predictions use answer labels and are only a diagnostic.
 
@@ -54082,6 +54174,50 @@ The answers are supplied up to the final digit. Switch uses the paired cutoff qu
 | original | neutral | 2 | 62 | 66 | 3 | 5 | 79 | 79 | 50 | no |
 | original | negative | 1 | 52 | 76 | 3 | 5 | 39 | 64 | 41 | no |
 | original | negative | 2 | 56 | 72 | 2 | 6 | 36 | 66 | 38 | no |
+| new | positive | 1 | 72 | 56 | 5 | 3 | 100 | 66 | 42 | no |
+| new | positive | 2 | 104 | 24 | 7 | 1 | 103 | 58 | 49 | no |
+| new | neutral | 1 | 70 | 58 | 4 | 4 | 67 | 78 | 47 | no |
+| new | neutral | 2 | 54 | 74 | 4 | 4 | 70 | 64 | 52 | no |
+| new | negative | 1 | 58 | 70 | 3 | 5 | 53 | 80 | 35 | no |
+| new | negative | 2 | 27 | 101 | 1 | 7 | 31 | 54 | 33 | no |
+
+**Does holding the last feed-forward response fixed restore the predicted direction?** [Replay the unmodified last SwiGLU activation](ACTIVATIONS.md#does-the-last-feed-forward-block-change-the-sign) during each intervention. Verify normal logits, the fixed branch and complete restoration. Zero and Double count correct sign predictions out of 128. Same counts histories where both changes moved the margin the same way. Improved requires more sign matches in total and fewer changes in the same direction. Reached requires at least 96 matches at both doses with the branch fixed. Each criterion applies independently to every set.
+
+| Panel | Site | Set | Zero | Double | Same | Fixed zero | Fixed double | Fixed same | Improved | Reached |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| original | 25/24 | 1 | 100 | 61 | 41 | 126 | 125 | 1 | yes | yes |
+| original | 25/24 | 2 | 100 | 55 | 47 | 127 | 126 | 1 | yes | yes |
+| new | 25/24 | 1 | 100 | 66 | 42 | 127 | 127 | 0 | yes | yes |
+| new | 25/24 | 2 | 103 | 58 | 49 | 126 | 124 | 2 | yes | yes |
+
+Base is the original correct count. Normal and Fixed score the same dose with and without the normal feed-forward response to the intervention. Gains and losses compare with the original file on the same histories. These fixed scores require the unmodified model’s activations.
+
+| Panel | Site | Set | Kind | N | Dose | Base | Normal | Gains | Losses | Fixed | Gains | Losses |
+|---|---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| original | 25/24 | 1 | same | 128 | zero | 76 | 74 | 1 | 3 | 71 | 4 | 9 |
+| original | 25/24 | 1 | same | 128 | double | 76 | 74 | 1 | 3 | 74 | 1 | 3 |
+| original | 25/24 | 1 | conflict | 32 | zero | 26 | 25 | 0 | 1 | 26 | 0 | 0 |
+| original | 25/24 | 1 | conflict | 32 | double | 26 | 25 | 0 | 1 | 25 | 0 | 1 |
+| original | 25/24 | 1 | equal | 32 | zero | 27 | 27 | 0 | 0 | 27 | 0 | 0 |
+| original | 25/24 | 1 | equal | 32 | double | 27 | 24 | 0 | 3 | 27 | 0 | 0 |
+| original | 25/24 | 2 | same | 128 | zero | 77 | 75 | 2 | 4 | 75 | 4 | 6 |
+| original | 25/24 | 2 | same | 128 | double | 77 | 74 | 2 | 5 | 75 | 1 | 3 |
+| original | 25/24 | 2 | conflict | 32 | zero | 23 | 23 | 1 | 1 | 21 | 0 | 2 |
+| original | 25/24 | 2 | conflict | 32 | double | 23 | 20 | 0 | 3 | 24 | 1 | 0 |
+| original | 25/24 | 2 | equal | 32 | zero | 23 | 23 | 1 | 1 | 23 | 1 | 1 |
+| original | 25/24 | 2 | equal | 32 | double | 23 | 22 | 0 | 1 | 21 | 0 | 2 |
+| new | 25/24 | 1 | same | 128 | zero | 80 | 80 | 3 | 3 | 80 | 5 | 5 |
+| new | 25/24 | 1 | same | 128 | double | 80 | 74 | 0 | 6 | 77 | 0 | 3 |
+| new | 25/24 | 1 | conflict | 32 | zero | 20 | 21 | 1 | 0 | 21 | 1 | 0 |
+| new | 25/24 | 1 | conflict | 32 | double | 20 | 22 | 2 | 0 | 22 | 2 | 0 |
+| new | 25/24 | 1 | equal | 32 | zero | 25 | 25 | 0 | 0 | 25 | 0 | 0 |
+| new | 25/24 | 1 | equal | 32 | double | 25 | 25 | 0 | 0 | 25 | 0 | 0 |
+| new | 25/24 | 2 | same | 128 | zero | 95 | 95 | 2 | 2 | 94 | 3 | 4 |
+| new | 25/24 | 2 | same | 128 | double | 95 | 95 | 1 | 1 | 95 | 2 | 2 |
+| new | 25/24 | 2 | conflict | 32 | zero | 28 | 28 | 0 | 0 | 28 | 0 | 0 |
+| new | 25/24 | 2 | conflict | 32 | double | 28 | 27 | 0 | 1 | 28 | 0 | 0 |
+| new | 25/24 | 2 | equal | 32 | zero | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
+| new | 25/24 | 2 | equal | 32 | double | 32 | 32 | 0 | 0 | 32 | 0 | 0 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

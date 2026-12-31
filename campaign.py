@@ -503,6 +503,7 @@ def sequence_jobs():
                             import dense_cue_map
                             import dense_cue_precision
                             import dense_cue_trial
+                            import dense_cutoff_clamp
                             import dense_cutoff_direction
                             import dense_cutoff_fresh
                             import dense_cutoff_trial
@@ -1374,12 +1375,15 @@ def sequence_jobs():
                                     yield from dense_cutoff_trial.jobs()
                                     yield from dense_cutoff_fresh.jobs()
                                     yield from dense_cutoff_direction.jobs()
+                                    clamps = list(dense_cutoff_clamp.jobs())
+                                    yield from clamps[:2]
                                     yield from rotation[21:23]
                                     yield from rotation[29:31]
                                     yield from rotation[37:39]
                                     yield from policy[6:10]
                                     yield from policy[28:30]
                                     yield rotation[20]
+                                    yield from clamps[2:]
                                     yield from dense_search_check.jobs()
                                     yield from station_runs[10:14]
                                     yield from preservation[12:24]

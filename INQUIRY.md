@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**We found a repeatable interaction between one attention head and the final feed-forward block.** [When we held that block's response fixed](#can-we-predict-a-head-change-if-we-hold-the-last-feed-forward-response-fixed), we predicted the direction of 504 of 512 score changes on new examples. Accuracy still fell. The method needs the original model's activations and the correct answer to assess its prediction.
+
 **Peak and Guided make different citation errors.** [When forced to begin with NO on 384 earlier examples](#how-does-the-verdict-affect-the-citation), Peak copied the cutoff 103 times. Guided copied it zero times and selected the other report 35 times.
 
 **A second way of ranking attention heads failed to predict which edit would help.** [We changed only the cutoff to estimate which heads promote or suppress its last digit](#which-heads-push-the-cutoff-into-the-answer). Silencing or doubling either selected head hurt accuracy.
@@ -12933,6 +12935,33 @@ Changing only the verdict changed Peak's selected digit on 63 examples, Guided's
 **The effect of layer 18 head 9 failed to replicate.** The new 16 stations used different names, months, cards and readings. Eight kept the earlier wording, eight changed it. Silencing the head moved accuracy from 80 to 81 of 128 in the first set and from 95 to 96 in the second, gaining three and losing one overall. In the first set silencing the adjacent head did equally well. In the second set the lead over the cutoff got worse at seven of eight stations when head 9 was silenced. Neither set passed the frozen test.
 
 **The predicted effect on a particular example depends on which change we make.** [We used the known answer to calculate the direct contribution](ACTIVATIONS.md#does-an-average-hide-an-effect-that-changes-with-the-example) to the correct digit's lead over the cutoff. On the original examples, that calculation predicted the direction of silencing 25/24 on 200 of 256 histories, but the direction of doubling it on just 116. The two changes moved the margin in the same direction on 88 histories. A model that treats one change as the exact opposite of the other cannot explain those cases.
+
+**The asymmetry repeated at new stations.** The direct score predicted the direction when silencing 25/24 on 203 of 256 histories and when doubling it on 124. Both changes moved the margin in the same direction 91 times. The ranking still failed to guide a beneficial edit. The unmodified file got 175 correct digits.
+
+| New same-side histories | Silenced /256 | Gains | Losses | Doubled /256 | Gains | Losses |
+|---|---:|---:|---:|---:|---:|---:|
+| 25/24 | 175 | 5 | 5 | 169 | 1 | 7 |
+| 25/17 | 175 | 0 | 0 | 175 | 0 | 0 |
+| 25/10 | 172 | 2 | 5 | 171 | 1 | 5 |
+
+The diagnostic used the correct digit to measure the direction of the score change. A deployed model would have to act without that information. Neither of the two ranked sites nor the earlier layer 18 candidate qualified for a weight edit.
+
+### Can we predict a head change if we hold the last feed-forward response fixed?
+
+**Yes for Peak's layer 25 head 24 in this test.** We [ran the same interventions twice](ACTIVATIONS.md#does-the-last-feed-forward-block-change-the-sign). In one run the final feed-forward block responded as usual. In the other we gave its down projection the exact activation from an unmodified pass over the same history. The attention change still reached the residual stream. We verified the earlier unmodified and intervened scores, the fixed contribution from the feed-forward block, and exact recovery after removing the interventions.
+
+We supplied the answer through the decimal point. Each prediction concerns whether the correct digit's score rises or falls relative to the cutoff digit. The calculation uses the correct digit. The table counts successful predictions out of 256 histories for each intervention. Same counts histories where silencing and doubling moved the score difference in the same direction.
+
+| Panel | Feed-forward response | Silenced | Doubled | Same |
+|---|---|---:|---:|---:|
+| Original | Normal | 200 | 116 | 88 |
+| Original | Fixed | 253 | 251 | 2 |
+| New stations | Normal | 203 | 124 | 91 |
+| New stations | Fixed | 253 | 251 | 2 |
+
+**All four sets of eight stations passed the direction test for this head.** With the final feed-forward response fixed, each set exceeded the threshold of 96 correct predictions out of 128 for both changes. The test implicates the downstream response in the reversal. It leaves open how much comes from [the base model and how much from its adapter](ACTIVATIONS.md#is-the-downstream-change-concentrated-in-the-small-adapter). Other heads have separate tests.
+
+**The student still lost correct answers.** With the response fixed and the head silenced, correct digits fell from 153 to 146 on the original panel and from 175 to 174 on the new one. On the new panel it gained eight correct digits and lost nine. Doubling the head with that response fixed gave 149 and 172 correct respectively. This experiment added a reference pass, changed no stored weights and saved no deployment bytes.
 
 ### Does getting a valid answer back mean the reasoning survived?
 
