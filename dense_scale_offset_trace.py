@@ -25,7 +25,7 @@ TOTAL = x.N + 2 * N + PARTIAL
 
 
 def subset(seqs, n):
-    if len(set(map(tuple, seqs))) != len(seqs) or min(map(len, seqs)) < 5:
+    if len(set(map(tuple, seqs))) != len(seqs) or min(map(len, seqs)) < 6:
         raise ValueError("Incomplete training sequences")
     choices = set()
     exclude = set(map(tuple, seqs))
@@ -34,15 +34,15 @@ def subset(seqs, n):
     rng.shuffle(order)
     for idx in order:
         seq = seqs[idx]
-        cut = len(seq) - 1 if idx % 3 == 0 else rng.randrange(4, len(seq))
+        cut = len(seq) - 1 if idx % 3 == 0 else rng.randrange(5, len(seq))
         key = tuple(seq[:cut])
-        if key not in exclude:
+        if len(key) >= 5 and key not in exclude:
             choices.add(key)
     if len(choices) < n:
         for idx in order:
             seq = seqs[idx]
             key = tuple(seq[: -rng.randint(2, 4)])
-            if key not in exclude:
+            if len(key) >= 5 and key not in exclude:
                 choices.add(key)
             if len(choices) >= n:
                 break
@@ -58,7 +58,11 @@ def inputs():
     if opened[:N] != seq[:N]:
         raise ValueError("Unexpected calibration")
     rows = opened + seq[N:] + subset(seq, PARTIAL)
-    if len(rows) != TOTAL or len(set(map(tuple, rows))) != TOTAL:
+    if (
+        len(rows) != TOTAL
+        or len(set(map(tuple, rows))) != TOTAL
+        or any(not 4 < len(seq) <= 512 for seq in rows)
+    ):
         raise ValueError("Invalid calibration")
     return {"train": rows}
 

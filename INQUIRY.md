@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[The 120B teacher solved 377 of 384 new questions](#how-much-of-the-teachers-reasoning-survived-on-the-new-questions).** The uncut student retained 249 successes. The strongest 2.28B file by individual score kept 197. All five compact versions missed the same 102 teacher answers. The teacher had a longer allowance.
+
 **[Two game wins survived both controls](#did-silencing-the-channels-explain-the-extra-wins)** at 2.98B, with two fewer unaided successes overall. At 2.28B the first failure is often much earlier. The [unchanged cut](#where-did-the-first-independent-lookup-fail) made no correct opening request on 188 teacher searches.
 
 **[The comparison gain repeated and the reading test failed](#did-the-gains-survive-the-reading-and-search-checks).** At 2.28B the stronger refit solved both sides of 56 premise changes, up from one. The 120B teacher solved all 192 with a longer allowance. Both refits lost every supplied reading the compact model had solved. Neither solved any of the teacher’s 188 searches.
@@ -1677,7 +1679,23 @@ The protected edit gained three unaided successes and lost five relative to eith
 
 Each model column counts correct answers. The last column also accepts incorrect replies in the requested format. On the three changed tasks the edit gained 18 individual replies and lost 69 versus the unchanged cut. It got three premise reversals right and eleven wrong. It did not solve any of the 72 cases that required both instruction directions under one code. All controls, including the uncut model, also scored zero on this stricter measure. The panel cannot separate them at that level.
 
-The edited model ran out of tokens on 89 of 96 route questions. The unchanged cut gave 96 valid replies. The [first token test](#was-the-route-failure-a-wrong-choice-or-a-failure-to-stop) separates the two errors. The 120B result and equal-budget student comparisons for these fresh tasks remain pending. The teacher's perfect result below is on the previous shifted panel.
+The edited model ran out of tokens on 89 of 96 route questions. The unchanged cut gave 96 valid replies. The [first token test](#was-the-route-failure-a-wrong-choice-or-a-failure-to-stop) separates the two errors. The [120B comparison](#how-much-of-the-teachers-reasoning-survived-on-the-new-questions) uses a longer allowance. The teacher's perfect result on the earlier shifted panel is a separate measurement.
+
+### How much of the teacher’s reasoning survived on the new questions?
+
+**The 120B teacher answered 377 of 384 correctly. The best of the five compact files recovered 197 of those answers.** All seven teacher mistakes were on routes. It answered all 96 questions in each other family correctly. The teacher generated 46,016 tokens in 585.75 seconds excluding loading. Its allowance was 768 tokens. These students had 24, so this gap mixes the effects of capacity, compression and deliberation time.
+
+| File | Correct /384 | Kept /377 | Missed /377 | Correct where teacher missed | Shared reversals /185 | Shared under both instructions /89 |
+|---|---:|---:|---:|---:|---:|---:|
+| Uncut 2.98B | 249 | 249 | 128 | 0 | 57 | 8 |
+| Unchanged 2.28B | 191 | 188 | 189 | 3 | 1 | 0 |
+| Original edit | 152 | 152 | 225 | 0 | 15 | 0 |
+| Requested-format refit | 192 | 192 | 185 | 0 | 32 | 4 |
+| Alternative-format refit | 197 | 197 | 180 | 0 | 22 | 1 |
+
+On the 288 non-parcel questions, the teacher got 281 right and followed both instructions correctly in 65 of 72 cases. Neither the uncut student nor any of the five compact files recovered a single one of those 65 at the direct allowance. The higher number of individual correct answers in the alternative-format refit also concealed fewer correct premise reversals than in the requested-format refit.
+
+**Would switching files help?** The [perfect selector test](#could-a-perfect-selector-recover-the-teachers-reasoning) found that 102 of the 377 teacher answers were missing from all five compact files. The teacher solved all twelve versions of 25 problems. Even switching files with the answer key for each individual reply could recover zero of those 25. All figures refer to the five versions from the stopping experiment. The twelve variations are related and cannot be counted as independent tests.
 
 ### Was the route failure a wrong choice or a failure to stop?
 
@@ -1758,6 +1776,22 @@ Both refits suppressed the change after an answer even though they trained on di
 | Alternative format | 0 | 0 | 188 | 0 | 0 | 0 | 0 |
 
 The last two files eliminated timeouts on comparisons but timed out on 29 and 28 supplied readings. Both the original cut and the later refits need attention. We are testing whether [suppressing the two gates on unrelated contexts](ACTIVATIONS.md#can-the-existing-silu-gates-suppress-an-edit-outside-a-decision) can protect existing actions. A [separate test of complete command prefixes](ACTIVATIONS.md#does-matching-a-whole-tool-command-change-the-first-action) targets what the original cut lost.
+
+### Could a perfect selector recover the teacher’s reasoning?
+
+**Even a selector with the answer key would miss 75 of 192 premise reversals on the repeat panel.** We [counted what could be recovered](ACTIVATIONS.md#would-selecting-among-the-five-compact-files-be-enough) by choosing among five 2.28B files. They were the unchanged model, the two-channel edit, half strength and the two refits. The 120B teacher solved every item on these two panels.
+
+| Test | Teacher | Best individual file | Three of five vote | Choose one file per unit | Switch per answer |
+|---|---:|---:|---:|---:|---:|
+| First, individual answers | 384 | 248 | 237 | 278 | 278 |
+| First, premise reversals | 192 | 64 | 52 | 80 | 87 |
+| First, all twelve versions | 32 | 1 | 0 | 1 | 2 |
+| Repeat, individual answers | 384 | 241 | 215 | 309 | 309 |
+| Repeat, premise reversals | 192 | 56 | 33 | 85 | 117 |
+| Repeat, both instructions at one code | 96 | 6 | 0 | 9 | 33 |
+| Repeat, all twelve versions | 32 | 0 | 0 | 0 | 1 |
+
+The two rightmost columns are upper bounds using the correct answers. A real selector would have to decide which file to trust without that information. On the repeat set, 32 extra pairs become possible only when a different file can handle each side of the change. Another 75 pairs have at least one side no file can solve. The majority vote costs five passes and achieved just 33 pairs. These limits apply to this particular set of edits and allowance. They do not bound what a better trained model can learn.
 
 ### Can the compact model still tell which premise changed?
 

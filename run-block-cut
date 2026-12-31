@@ -155,9 +155,17 @@ elif [[ "${1:-}" == "--reader-sites" ]]; then
     script=dense_scale_reader_sites.py
     ram=4g
     shift
+elif [[ "${1:-}" == "--command-fit" ]]; then
+    script=dense_scale_command_fit.py
+    ram=4g
+    shift
 elif [[ "${1:-}" == "--command-prefixes" ]]; then
     script=dense_scale_command_prefixes.py
     ram=3g
+    shift
+elif [[ "${1:-}" == "--offset-held" ]]; then
+    script=dense_scale_offset_held.py
+    ram=4g
     shift
 elif [[ "${1:-}" == "--offset-fit" ]]; then
     script=dense_scale_offset_fit.py

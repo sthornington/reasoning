@@ -50,9 +50,11 @@ class Offsets(unittest.TestCase):
         self.assertEqual(len(set(map(tuple, a))), 7)
         for p in a:
             self.assertNotIn(p, original)
+            self.assertGreater(len(p), 4)
             self.assertTrue(any(s[: len(p)] == p for s in original))
         self.assertRaises(ValueError, g.subset, original * 2, 2)
         self.assertRaises(ValueError, g.subset, original, 200)
+        self.assertRaises(ValueError, g.subset, [[1, 2, 3, 4, 5]], 1)
 
     def test_dependencies(self):
         records = list(g.jobs())
@@ -80,3 +82,17 @@ class Offsets(unittest.TestCase):
             alljobs += jobs
         self.assertEqual(len({j.marker for j in alljobs}), 32)
         self.assertEqual(len({j.key for j in alljobs}), 32)
+
+    def test_held_magnitude(self):
+        import dense_scale_offset_held as held
+
+        reference = np.array([[0.0, 2.0], [1.0, 0.0], [0.0, 3.0]])
+        peak = np.array([-12.0, -5.0, -16.0])
+        after = reference.copy()
+        after[2] = 0
+        med, p90, diff, tiny, off = held.summarize(reference, after, peak, 2.0)
+        self.assertEqual([med, diff, tiny, off], [0.5, 0, 1, 2])
+        self.assertAlmostEqual(p90, 0.9)
+        self.assertRaises(ValueError, held.summarize, reference, after, peak, 0)
+        self.assertRaises(ValueError, held.summarize, reference, after, peak[:2], 1)
+        self.assertIn(held.h.READY, held.job().requires)
