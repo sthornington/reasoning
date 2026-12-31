@@ -50248,6 +50248,25 @@ Buffer allocation includes the model, adapter, KV cache and compute buffers. Ela
 | transfer | guided-23 | joint | first | 2632359936 | 1259986304 | 3334.12 | 12759 | 57.42 |
 | transfer | guided-23 | joint | reverse | 2632359936 | 1259986304 | 3334.12 | 12759 | 57.36 |
 
+**Independent reasoning and play after learning citations.** Count stable results on 112 pairs and 24 games. Changes refer to the teacher's solved subset relative to the original file of that width.
+
+| File | Rule | Task | Solved | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| guided-23 | joint | balance | 0 | 16 | 0 | 16 | 0 | 0 |
+| guided-23 | joint | order | 5 | 16 | 5 | 11 | 1 | 0 |
+| guided-23 | joint | grid | 2 | 16 | 2 | 14 | 1 | 0 |
+| guided-23 | joint | evidence | 0 | 16 | 0 | 16 | 0 | 0 |
+| guided-23 | joint | logic | 0 | 15 | 0 | 15 | 0 | 0 |
+| guided-23 | joint | riddle | 0 | 14 | 0 | 14 | 0 | 0 |
+| guided-23 | joint | rule | 1 | 3 | 1 | 2 | 1 | 0 |
+| guided-23 | joint | unaided | 8 | 80 | 8 | 72 | 3 | 0 |
+| guided-23 | joint | games | 0 | 24 | 0 | 24 | 0 | 0 |
+
+| File | Rule | Order | Unstable pairs | Unstable games | Parameters | Bytes | Buffers MiB | Seconds | Tokens |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| guided-23 | joint | first | 0 | 0 | 2632359936 | 1259986304 | 3,334.12 | 230.92 | 187775 |
+| guided-23 | joint | mixed | 0 | 0 | 2632359936 | 1259986304 | 3,334.12 | 240.97 | 187775 |
+
 **Do the retained channels still support a decision?** Use the last four development exhibits only. Cut is the original narrowed file. Opening learns the teacher verdict. Joint also teaches citations. Shuffle and Direct replace the verdicts while preserving citation training. Pad adds capacity alone. Restore must reproduce the original replies.
 
 | File | Rule | Invalid | Right verdict | Right citation | Both /80 | Groups /20 |

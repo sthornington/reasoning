@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**The original answer training recovered three unaided pairs on Guided.** [It rose from five to eight out of 96](#did-teaching-complete-answers-recover-unaided-reasoning). The teacher solved 80. The student still solved no supplied-evidence pair and won no game on that same panel.
+
 **Both edited students kept only three of the wider student's 31 successful pairs with extra cards.** [On a separate package test](#can-the-student-use-the-same-comparison-for-package-masses), the wider student solved 23 of 48 pairs. The edited students retained two and zero of those 23 despite citing the right measurements every time.
 
 **The 17.3% file saving cost most of the unaided reasoning.** [Before answer training](#how-much-reasoning-survived-the-guided-cut), the narrower Guided student solved five of 96 unaided pairs and won no games. Wide solved 52 pairs and won 17 games. The 120B teacher solved 80 pairs and won all 24 games.
@@ -12303,7 +12305,29 @@ All three had a 768-token allowance per turn. A reasoning pair requires both ans
 | Wide Dual | 3,245,718,528 | 1,523,447,040 | 3,585.38 | 266.75 | 276.57 |
 | Guided | 2,632,137,728 | 1,259,541,888 | 3,333.69 | 238.09 | 241.25 |
 
-The cut saved 17.3% of file bytes and 7.0% of the runner’s buffers. These are batch times on the GB10. Wide generated 189,024 tokens per pass and Guided generated 184,472. There is no case here for accepting this cut on the strength of a short-answer gain. We will measure the subsequent training separately.
+The cut saved 17.3% of file bytes and 7.0% of the runner’s buffers. These are batch times on the GB10. Wide generated 189,024 tokens per pass and Guided generated 184,472. The [follow-up run](#did-teaching-complete-answers-recover-unaided-reasoning) measures the effect of answer training at this width.
+
+### Did teaching complete answers recover unaided reasoning?
+
+**Three more pairs, with no previously solved pair lost.** We tested the same Guided export after its original Joint training on complete verdicts and citations. This run precedes the later Interaction edit. The two files used the same 768-token allowance per turn and reproduced their results across the two orders.
+
+| Skill | Before training | Joint | 120B teacher | Teacher successes missed by Joint |
+|---|---:|---:|---:|---:|
+| Balance /16 | 0 | 0 | 16 | 16 |
+| Ordering /16 | 4 | 5 | 16 | 11 |
+| Grid /16 | 1 | 2 | 16 | 14 |
+| Logic /16 | 0 | 0 | 15 | 15 |
+| Riddle /16 | 0 | 0 | 14 | 14 |
+| Rule induction /16 | 0 | 1 | 3 | 2 |
+| Unaided pairs /96 | 5 | 8 | 80 | 72 |
+| Supplied evidence /16 | 0 | 0 | 16 | 16 |
+| Games /24 | 0 | 0 | 24 | 24 |
+
+The pair score hides individual losses. Of 192 unaided answers, 79 changed. Ten became right and six became wrong, taking the total from 25 to 29 correct. On 32 separate supplied-evidence questions two became right and three became wrong. Only six were correct after teaching. The game diagnostic still recovered seven wins when allowing spaces, and exact wins stayed at zero.
+
+Joint finished 223 of 224 questions. Its 2,632,359,936 parameters used 1,259,986,304 bytes on disk and the runner allocated 3,334.12 MiB. The first and mixed passes took 230.92 and 240.97 seconds with 187,775 generated tokens each. The smaller file still missed 72 of the 80 unaided pairs the teacher solved.
+
+Our [next causal test](ACTIVATIONS.md#which-layers-preserve-a-comparison-when-the-wrong-month-changes) keeps the wider donor’s trained adapter fixed. It measures the effect of giving back 768 channels at each layer and taking 768 more away, one layer at a time. We then trade channels at fixed total size. An opening score alone cannot show recovery on this longer reasoning test.
 
 ### Can the student learn when to reverse a decision?
 
