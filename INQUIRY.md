@@ -1,8 +1,14 @@
 # Can the student conserve reasoning and tool use?
 
+**On the [new comparison](#how-strong-is-the-teacher-on-the-residual-width-comparison), the 120B solved 79 of 96 unaided pairs, all 16 evidence pairs and all 24 games.** The same two draws will test the 3.25B parent and four 2.98B students. The teacher solved every logic pair but only three of sixteen rule-induction pairs. We track both.
+
+**We [predicted every first token](#did-the-stored-gain-edit-obey-the-activation-prediction) on 256 histories across three gain edits.** The unprotected edit lost 46 correct choices on a separate set of card displays. Protecting earlier decisions reduced those losses to one but recovered no new choices.
+
+**A [twelve-channel edit](#what-did-the-first-count-edit-actually-change) took the 2.98B repair from one to 137 correct pairs out of 192 when we recombined familiar clues.** Direct answer training reached 104. After changing the relationships, the count edit solved 39 pairs and zero complete groups. It also changed three unrelated decisions. This is a narrow improvement on synthetic puzzles and fails our conservation test.
+
 **The two 2.63B students [retained five of the teacher’s 81 unaided successes each](#did-the-two-263b-students-keep-the-same-five-answers). They shared none of those successes.** The Product edit on Guided retained four. Search improvements in the separate 2.98B models still need a broad reasoning check.
 
-**The wider student [started the right lookup 95 times out of 96](#does-one-name-change-the-first-request) until we supplied a measurement for the wrong month. Then it got zero.** The narrower repair also got zero but made different mistakes. [Reversing irrelevant cards](#does-the-student-follow-the-first-card) exposed a separate order effect. [A gain edit](#can-a-small-change-to-the-last-layer-preserve-other-choices) protected earlier decisions without recovering the missing behavior. We have also [rescaled 51 layer outputs](#can-rescaling-every-layer-help-the-compressed-model) in the stored model.
+**The wider student [started the right lookup 95 times out of 96](#does-one-name-change-the-first-request) until we supplied a measurement for the wrong month. Then it got zero.** The narrower repair also got zero but made different mistakes. [Reversing irrelevant cards](#does-the-student-follow-the-first-card) exposed a separate order effect. [A gain edit](#can-a-small-change-to-the-last-layer-preserve-other-choices) protected earlier decisions without recovering the missing behavior. [Rescaling 51 layer outputs](#can-rescaling-every-layer-help-the-compressed-model) improved seven of eight measures of activation error but lost one agreement at the end of reasoning.
 
 **[Three 2.98B projections](#can-we-combine-two-residual-groups-before-shrinking-the-model) completed 106 to 108 of 192 searches and kept all 42 readings solved by our previous repair.** Each saved 15.2 MB more than that repair. The best search count came from shuffling the emphasis given to high-error examples. All three regressed on the second catalog and missed at least 83 of the 120B teacher's 188 search successes. The smaller files used 24 tokens per turn and the teacher had 768.
 
@@ -1055,11 +1061,102 @@ The [aggregate tables](reports/cognition.md) give the measures separately. The r
 
 ### Can rescaling every layer help the compressed model?
 
-**The estimated improvement is small enough that rounding could matter.** We fitted 51 multipliers for the contributions that attention and feed-forward layers add to the running state. They range from a 9.28% decrease to a 7.03% increase. We applied each multiplier to the existing quantization scales in the shared rows, including the corresponding adapter outputs. The learned, constant and shifted versions each occupy 1,397,241,088 bytes with the adapter. There are no new parameters.
+**The fitted scales changed more than we predicted.** We fitted 51 multipliers for the contributions that attention and feed-forward layers add to the running state. They range from a 9.28% decrease to a 7.03% increase. We applied each multiplier to the existing quantization scales in the shared rows, including the corresponding adapter outputs. The learned, constant and shifted versions each occupy 1,397,241,088 bytes with the adapter. There are no new parameters.
 
 The [calculation](ACTIVATIONS.md#can-rescaling-the-outputs-of-entire-layers-preserve-a-narrowed-network) uses the wider 3.25B parent as the reference. During fitting, each later layer contributes its original output and we account for the effect of the last normalization. On 256 other histories this predicts a 0.077% to 0.363% reduction in squared error across eight measures. A shift of the same multipliers to different layers worsened all eight measures. We used these histories during exploration, so this is a development estimate.
 
 An initial check on the exported weights flagged rounding error just over 0.2% on a sample of rows. The 4-bit format stores two separately rounded coefficients and subtracts the resulting terms. We verified every changed coefficient against its exact half-precision target and every packed code against its original value. Weight rounding and activation error use different denominators. The [results table](reports/cognition.md) separates estimates from the test that reruns every layer. A smaller estimated error alone says nothing about whether the model can finish more puzzles or searches.
+
+**The physical edit improved seven of eight activation measures and failed the conservation test.** Relative to the original 2.98B file it reduced squared error on changes in tool decisions by 4.308% and on changes halfway through a reasoning trace by 4.052%. The error on the prompt itself rose by 0.328%. This was the one measure for which the uniform scale also beat the fit.
+
+| Agreement with the 3.25B parent /64 | Original | Learned | Uniform | Shifted |
+|---|---:|---:|---:|---:|
+| Prompt | 38 | 40 | 38 | 31 |
+| Halfway | 64 | 64 | 64 | 64 |
+| End | 60 | 59 | 60 | 60 |
+| Tool | 59 | 59 | 59 | 58 |
+
+The learned scales gained two agreements at the prompt without losing any there. At the end they lost one and gained none. Even though the total rose from 221 to 222 of 256, the end loss disqualifies the edit. The learned scales preserved all 53 correct tool openings with no gains. Shifting the same scales to other operations lost two. Reloading the original reproduced every recorded activation and score. Agreement measures fidelity to the wider local file, which can itself be wrong.
+
+### How strong is the teacher on the residual width comparison?
+
+We fixed five files before generating the two draws. The unedited 3.25B parent and the ordinary 2.98B repair provide references for the three 2.98B projections. The large teacher had a ceiling of 768 tokens per turn. It controlled its own stopping. The students reserve part of the same allowance for the final answer and must succeed in both request orders.
+
+| Skill | 120B successes | Possible |
+|---|---:|---:|
+| Balance | 15 | 16 |
+| Ordering | 16 | 16 |
+| Grids | 16 | 16 |
+| Logic | 16 | 16 |
+| Riddles | 13 | 16 |
+| Rule induction | 3 | 16 |
+| Unaided total | 79 | 96 |
+| Supplied evidence | 16 | 16 |
+| Games | 24 | 24 |
+
+The teacher solved 39 unaided pairs in the first draw and 40 in the second. It generated 96,787 tokens in 1,259.05 seconds including the game turns. An initial launch crossed the 24 GiB host memory floor before collecting answers. Reducing the allotted memory fraction from 0.695 to 0.670 kept the registered model, questions, batch size and token ceiling unchanged. The retry finished and passed the panel checks.
+
+This is a [separate comparison](ACTIVATIONS.md#does-the-shared-projection-transfer-to-new-reasoning-and-play) from the two 2.63B files tested on draws where the teacher earned 81 unaided successes. The [full tables](reports/cognition.md) separate teacher successes lost by each student from problems it solved that the teacher missed.
+
+### Did the stored gain edit obey the activation prediction?
+
+**Yes, across all three variants.** For each edit, the independently loaded file chose the predicted first token on all 256 development histories. The raw update changed six reasoning winners, the protected update changed none and the permuted control changed one. Each scored 53 of 64 tool openings with eight of sixteen complete contrasts. Reloading the starting file restored every recorded activation and score.
+
+The [one-name test](ACTIVATIONS.md#can-one-matching-name-change-a-lookup) keeps both cards on screen and changes one name. It was outside the gain fit and the original check histories. Drift initially chose the right opening on 396 of 576 displays. Each group has one matching name and two different irrelevant names.
+
+| Gain edit on Drift | Openings kept | Gained | Lost | All three correct /192 | Logic right /384 |
+|---|---:|---:|---:|---:|---:|
+| Original | 396 | 0 | 0 | 45 | 33 |
+| Unprotected | 350 | 16 | 46 | 6 | 33 |
+| Protected | 395 | 0 | 1 | 44 | 32 |
+| Permuted control | 396 | 1 | 0 | 45 | 34 |
+
+The raw gain made the model ask for the card too often. With the right card and no observation, correct web requests fell from 52 to six of 96. Protection preserved 51. With an irrelevant observation the correct web count stayed at zero under every edit. The raw gain improved retrieval when the name was missing but lost 41 previously complete groups and gained only two. None passed. The measurement method worked on known prefixes. It cannot tell us from those prefixes alone which decisions an edit will preserve elsewhere.
+
+### Can we read the number of true statements before the answer?
+
+We took the final prompt position immediately before the last feed-forward operation. From that single activation, we fitted four estimates of how far each candidate was from satisfying exactly one statement. The candidate with the smallest squared error won. We compared this with a direct prediction of the four answer indicators from the same activation, with the same regularization.
+
+| File | Held out | Count pairs /192 | Direct pairs /192 | Count groups /48 | Direct groups /48 |
+|---|---|---:|---:|---:|---:|
+| Ordinary repair | Letter permutations | 147 | 117 | 21 | 10 |
+| Drift | Letter permutations | 167 | 147 | 30 | 16 |
+| Ordinary repair | Presentation order | 47 | 12 | 0 | 0 |
+| Drift | Presentation order | 38 | 13 | 0 | 0 |
+
+Each group contains eight questions. One split trains on even permutations of the four letter roles and checks odd permutations, then reverses the split. All eight related questions stay together. This allows the earlier and later statement orders to be familiar. The second split holds out the order of the earlier statements and the placement of the relevant name in the final list together. A correct pair requires two correct answers when a single word changes the solution.
+
+These exploratory readouts are restricted to four letters. They could learn features specific to the question construction. To test whether the network can use them, we [changed twelve existing channels](ACTIVATIONS.md#can-twelve-channel-edits-make-the-student-use-four-inferred-counts) in the final feed-forward operation. Their input rows and output columns are changed by an adapter. Eight channels compute a penalty for an inferred count error and four compensate earlier letter preferences. The original student, direct answer fit, rotated output labels, silenced channels and reload provide controls. The next panels separate recombination of familiar orders from a change to the relations among candidates. The synthetic answer keys are independent of the teacher comparison.
+
+### What did the first count edit actually change?
+
+The student sees four statements and must decide which letter makes exactly one true. We score the first token over its entire vocabulary, without prompting it for intermediate work. The original 2.98B repair and every variant here produced a letter on every question. The count and direct answer edits both solved all 192 fitting checks. Neither needed a second call.
+
+| Ordinary repair | Recombined correct /384 | Pairs /192 | Groups /48 | Changed relations correct /384 | Pairs /192 | Groups /48 | Other reasoning changes /192 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original | 35 | 1 | 0 | 19 | 0 | 0 | 0 |
+| Count | 329 | 137 | 17 | 173 | 39 | 0 | 3 |
+| Direct answer | 288 | 104 | 5 | 145 | 24 | 1 | 1 |
+| Rotated count | 13 | 0 | 0 | 61 | 9 | 0 | 0 |
+| Silenced channels | 35 | 1 | 0 | 19 | 0 | 0 | 1 |
+| Reloaded original | 35 | 1 | 0 | 19 | 0 | 0 | 0 |
+
+The count edit beat direct answer prediction by 33 pairs on recombinations and 15 on changed relations. Changing the relations exposed a failure that single answers conceal. Across all 48 letter layouts, at least one of the eight answers was wrong every time. The layouts share a construction, so these are repeated variations of a narrow task.
+
+All 64 tool openings were unchanged, leaving 43 correct. One unrelated reasoning prefix changed its winner even with the selected channels silenced. That prefix also changed with both the count and the direct answer edits. The extra two changes appeared only under the count edit. These are differences from the original model. We do not know whether any of the three would change a completed answer. Reloading the original reproduced every score and recorded activation.
+
+The adapter added 675,840 parameters and 1,351,680 bytes to the 1,412,466,560-byte deployment. The sum of logged buffers rose from 1,838.32 to 1,839.61 MiB. The [native measurements](reports/cognition.md) include model load and full traces. This experiment increases storage slightly. It tests how to install a particular computation and does not measure intelligence retained from the teacher.
+
+### Did the eight count channels carry the choice?
+
+**Yes, on these puzzles. The same channels also carried sensitivity to an irrelevant change.** We kept the question and all other activations fixed and replaced the eight products with values recorded on a second question. Reversing the last inclusion word changes the correct letter. Exchanging a distractor leaves it unchanged.
+
+| Ordinary repair | Followed the reversed answer when both were correct | Kept the answer after a distractor swap when both were correct | Winner changed after reversal /384 | Winner changed after distractor /384 |
+|---|---:|---:|---:|---:|
+| Recombined | 274/274 | 296/296 | 300 | 70 |
+| Changed relations | 77/78 | 82/84 | 273 | 244 |
+
+The first two columns count both directions of swaps between previously correct choices. Conditioning on successes hides a problem. Across all changed-relation questions, a distractor moved the winner almost as often as a genuine change to the solution. The intervention localizes where the student uses the information, while leaving open how to make that information reliable. Recording alone changed no winner. Replaying the same values and removing the intervention both passed the identity checks.
 
 ## What can we repeat across students and teachers?
 

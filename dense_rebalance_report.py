@@ -9,6 +9,7 @@ import dense_citation_capture as citation
 import dense_clutter_report as clutter
 import dense_common_gain_report as common_gain
 import dense_context_report as context_cross
+import dense_count_cross_report as count_cross
 import dense_crossing_report as crossing
 import dense_curve_pack_report as curve_physical
 import dense_curve_refit as curve_refit
@@ -277,4 +278,5 @@ def report():
         *common_gain.report(),
         *context_cross.report(),
         *rescaled.report(),
+        *count_cross.report(),
     ]

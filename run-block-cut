@@ -94,6 +94,12 @@ elif [[ "${1:-}" == "--month-effect" ]]; then
 elif [[ "${1:-}" == "--stream-table" ]]; then
     script=dense_stream_table.py
     shift
+elif [[ "${1:-}" == "--count-cross" ]]; then
+    script=dense_count_cross.py
+    shift
+elif [[ "${1:-}" == "--count-rows" ]]; then
+    script=dense_count_rows.py
+    shift
 elif [[ "${1:-}" == "--context-cross" ]]; then
     script=dense_context_cross.py
     shift

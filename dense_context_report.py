@@ -87,6 +87,27 @@ def breakdown(rows, obs):
     return [*values, 96 - sum(values)]
 
 
+def differences(cases, baseline, modified):
+    targets = dict(zip(x.LETTERS, x.CODES, strict=True)) | g.tab.ACTIONS
+    truth = [targets[q["gold"]] for q, _ in cases]
+
+    def correct(rows):
+        if len(rows) != x.LOGIC + x.CARDS or len(rows) != len(truth):
+            raise ValueError("Unmatched cases")
+        valid = {i for i, v in enumerate(rows) if t.winner(v) == truth[i]}
+        return (
+            valid.intersection(range(x.LOGIC)),
+            valid.difference(range(x.LOGIC)),
+            {i for i in range(x.LOGIC, len(rows), 3) if {i, i + 1, i + 2} <= valid},
+        )
+
+    return [
+        v
+        for old, new in zip(correct(baseline), correct(modified), strict=True)
+        for v in (len(old & new), len(new - old), len(old - new))
+    ]
+
+
 def report():
     if not t.marker(t.PARENT).exists():
         return []
@@ -95,10 +116,15 @@ def report():
     first = []
     second = []
     choices = []
+    differences_table = []
     for a in t.ORDER:
         if not t.marker(a).is_file():
             continue
         data = t.checked(a)["rows"]
+        if a == t.DRIFT:
+            baseline = data[:-256]
+        if a in g.ARMS:
+            differences_table.append(row(a, *differences(cases, baseline, data[:-256])))
         first.append(row(a, *logic(cases[: x.LOGIC], data[: x.LOGIC])))
         for obs in (False, True):
             choices.append(
@@ -153,6 +179,18 @@ def report():
         "| File | Observation | WEB | FACT | YES | NO | Other |",
         "|---|---|" + "---:|" * 5,
         *choices,
+        "",
+        *(
+            [
+                "Changes from native Drift on the controlled test. Kept, gained and lost count exact first-token answers on 384 logic questions and 576 card displays, then all three actions on 192 groups of displays.",
+                "",
+                "| Edit | Logic kept | Gained | Lost | Cards kept | Gained | Lost | Triples kept | Gained | Lost |",
+                "|---|" + "---:|" * 9,
+                *differences_table,
+            ]
+            if differences_table
+            else []
+        ),
         "",
         "On 256 original development histories, compare native winners with the prediction from the saved gain. All changes and losses use the unedited native drift file as reference. "
         + rollback,

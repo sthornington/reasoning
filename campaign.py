@@ -495,6 +495,8 @@ def sequence_jobs():
                             import dense_copy_adapter
                             import dense_copy_trial
                             import dense_count
+                            import dense_count_cross_trial
+                            import dense_count_exchange
                             import dense_count_fit
                             import dense_count_rule
                             import dense_count_rule_trial
@@ -1468,8 +1470,14 @@ def sequence_jobs():
                                     yield dense_blend_teacher.bounded(new_comparison[3])
                                     yield from dense_context_trial.jobs()
                                     yield from dense_write_trial.jobs()
+                                    yield from dense_count_cross_trial.prepare()
+                                    yield from dense_count_cross_trial.jobs(dense_blend_draw.REPAIR)
+                                    yield from dense_count_exchange.jobs(dense_blend_draw.REPAIR)
                                     yield from fresh_files[5:7]
-                                    yield from new_comparison[4:7]
+                                    yield from new_comparison[4:5]
+                                    yield from dense_count_cross_trial.jobs(dense_blend_draw.b.DRIFT)
+                                    yield from dense_count_exchange.jobs(dense_blend_draw.b.DRIFT)
+                                    yield from new_comparison[5:7]
                                     yield from fresh_files[7:9]
                                     yield from new_comparison[7:]
                                     yield from fresh_files[9:]

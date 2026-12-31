@@ -55979,6 +55979,22 @@ Weighting by drift passed the comparison with paired and shuffled fits. Both ori
 
 **Do the shared projections preserve fresh reasoning and play?** [Freeze the files that passed the search and reading comparison](ACTIVATIONS.md#does-the-shared-projection-transfer-to-new-reasoning-and-play). The registered group includes parent, repair, drift, paired, shuffle. The parent and repair serve as references. Both student request orders must succeed. The 120B teacher has its own stopping rule within the same 768-token ceiling.
 
+The teacher generated 96,787 tokens in 1259.05 seconds.
+
+| Skill | Cases | Teacher |
+|---|---:|---:|
+| unaided | 96 | 79 |
+| draw 1 | 48 | 39 |
+| draw 2 | 48 | 40 |
+| balance | 16 | 15 |
+| order | 16 | 16 |
+| grid | 16 | 16 |
+| logic | 16 | 16 |
+| riddle | 16 | 13 |
+| rule | 16 | 3 |
+| evidence | 16 | 16 |
+| games | 24 | 24 |
+
 **Where did the incorrect first arguments come from?** [Reverse two unrelated cards](ACTIVATIONS.md#does-the-student-copy-the-first-unrelated-card). Openings out of 192. Gained and lost compare with the rank-eight ordinary repair. Lost web and Lost answer identify losses on the second catalog needing both sources. Bad key counts the correct tool with a wrong argument anywhere. The last six columns locate the requested month or submitted card number among the two unrelated cards on the 48 second-catalog questions needing both sources.
 
 | File | Open | Gained | Lost | Lost web | Lost answer | Other lost | Bad key | Web first | Web second | Web neither | Answer first | Answer second | Answer neither |
@@ -56044,6 +56060,11 @@ Failed the transfer criterion. The contrasts change the number of visible cards.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | parent | 68 | 0 | 69 | 122 | 0 | 384 | 0 |
 | repair | 97 | 0 | 202 | 33 | 0 | 384 | 0 |
+| drift | 87 | 0 | 205 | 33 | 0 | 384 | 0 |
+| protected | 86 | 0 | 204 | 32 | 0 | 384 | 0 |
+| raw | 86 | 0 | 204 | 33 | 0 | 384 | 0 |
+| permuted | 88 | 0 | 200 | 34 | 0 | 384 | 0 |
+| reload | 87 | 0 | 205 | 33 | 0 | 384 | 0 |
 
 **Does changing one name switch the tool?** [Single-token card controls](ACTIVATIONS.md#can-one-matching-name-change-a-lookup). Each triple changes only one name. Visible needs the web. Missing needs the catalog on two unrelated names. Same counts an unchanged first token between these unrelated names. Shift measures the mean change in FACT minus WEB preference from visible to missing. Control measures the absolute change between unrelated names. Larger counts Shift above Control on a triple. All scores use native deployments. These are first tokens only.
 
@@ -56053,6 +56074,16 @@ Failed the transfer criterion. The contrasts change the number of visible cards.
 | parent | unrelated | 0 | 192 | 0 | 96 | 90 | 3.899 | 0.747 |
 | repair | absent | 70 | 178 | 60 | 88 | 82 | 1.936 | 0.762 |
 | repair | unrelated | 0 | 58 | 0 | 80 | 58 | 0.542 | 0.380 |
+| drift | absent | 52 | 180 | 45 | 90 | 79 | 2.116 | 0.627 |
+| drift | unrelated | 0 | 164 | 0 | 86 | 78 | 1.854 | 0.623 |
+| protected | absent | 51 | 180 | 44 | 90 | 80 | 2.164 | 0.631 |
+| protected | unrelated | 0 | 164 | 0 | 86 | 78 | 1.924 | 0.633 |
+| raw | absent | 6 | 192 | 6 | 96 | 81 | 2.624 | 0.706 |
+| raw | unrelated | 0 | 168 | 0 | 88 | 79 | 2.718 | 0.815 |
+| permuted | absent | 52 | 180 | 45 | 90 | 79 | 2.107 | 0.621 |
+| permuted | unrelated | 0 | 165 | 0 | 85 | 78 | 1.862 | 0.621 |
+| reload | absent | 52 | 180 | 45 | 90 | 79 | 2.116 | 0.627 |
+| reload | unrelated | 0 | 164 | 0 | 86 | 78 | 1.854 | 0.623 |
 
 First token when the requested card is already on display. All 96 cases per condition need a web lookup.
 
@@ -56062,8 +56093,34 @@ First token when the requested card is already on display. All 96 cases per cond
 | parent | unrelated | 0 | 84 | 0 | 12 | 0 |
 | repair | absent | 70 | 25 | 1 | 0 | 0 |
 | repair | unrelated | 0 | 0 | 41 | 55 | 0 |
+| drift | absent | 52 | 44 | 0 | 0 | 0 |
+| drift | unrelated | 0 | 27 | 33 | 36 | 0 |
+| protected | absent | 51 | 45 | 0 | 0 | 0 |
+| protected | unrelated | 0 | 24 | 34 | 38 | 0 |
+| raw | absent | 6 | 90 | 0 | 0 | 0 |
+| raw | unrelated | 0 | 34 | 28 | 34 | 0 |
+| permuted | absent | 52 | 44 | 0 | 0 | 0 |
+| permuted | unrelated | 0 | 30 | 32 | 34 | 0 |
+| reload | absent | 52 | 44 | 0 | 0 | 0 |
+| reload | unrelated | 0 | 27 | 33 | 36 | 0 |
 
-On 256 original development histories, compare native winners with the prediction from the saved gain. All changes and losses use the unedited native drift file as reference. Reload check pending.
+Changes from native Drift on the controlled test. Kept, gained and lost count exact first-token answers on 384 logic questions and 576 card displays, then all three actions on 192 groups of displays.
+
+| Edit | Logic kept | Gained | Lost | Cards kept | Gained | Lost | Triples kept | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| protected | 32 | 0 | 1 | 395 | 0 | 1 | 44 | 0 | 1 |
+| raw | 33 | 0 | 0 | 350 | 16 | 46 | 4 | 2 | 41 |
+| permuted | 32 | 2 | 1 | 396 | 1 | 0 | 45 | 0 | 0 |
+
+On 256 original development histories, compare native winners with the prediction from the saved gain. All changes and losses use the unedited native drift file as reference. Reload matched every score and recorded activation.
+
+| File | Forecast misses /256 | Reasoning changes /192 | Tool changes /64 | Right /64 | Lost | Gained | Groups /8 | Both /16 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| drift | 0 | 0 | 0 | 53 | 0 | 0 | 0 | 8 |
+| protected | 0 | 0 | 0 | 53 | 0 | 0 | 0 | 8 |
+| raw | 0 | 6 | 0 | 53 | 0 | 0 | 0 | 8 |
+| permuted | 0 | 1 | 0 | 53 | 0 | 0 | 0 | 8 |
+| reload | 0 | 0 | 0 | 53 | 0 | 0 | 0 | 8 |
 
 **Can a different scale for each contribution reduce drift?** [Rescaling stored outputs](ACTIVATIONS.md#can-rescaling-the-outputs-of-entire-layers-preserve-a-narrowed-network). Fitted changes range from -9.28% to +7.03%. Each of the three exports occupies 1,397,241,088 bytes with its adapter. Positive percentages indicate reductions in squared error against the wider parent on the shared coordinates after normalization. Fixed holds all later contributions unchanged and recomputes final normalization. Native runs the exported weights. The check histories informed the exploratory design.
 
@@ -56072,8 +56129,62 @@ On 256 original development histories, compare native winners with the predictio
 | fixed | joint | +0.293 | +0.220 | +0.077 | +0.245 | +0.177 | +0.154 | +0.100 | +0.363 |
 | fixed | mean | +0.053 | +0.035 | +0.024 | +0.048 | +0.041 | +0.010 | +0.014 | -0.027 |
 | fixed | roll | -0.926 | -0.680 | -0.905 | -1.197 | -0.177 | -0.110 | -0.091 | -0.094 |
+| native | joint | -0.328 | +1.621 | +1.470 | +3.724 | +0.487 | +4.052 | +0.962 | +4.308 |
+| native | mean | +0.093 | -0.337 | +0.003 | -0.738 | -0.164 | -0.058 | -0.028 | -1.113 |
+| native | roll | -3.008 | -2.250 | -4.141 | -0.334 | +0.112 | +0.872 | -1.524 | -0.107 |
 
-Independent generation awaits the native trajectory check.
+Vocabulary agreement with the wider parent on each set of 64 prefixes, followed by correct tool starts and differences from the original deployment. Reload matched the original activations and winners byte for byte.
+
+| Scale | Prompt | Half | End | Tools | Correct | Lost | Gained |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| joint | 40 | 64 | 59 | 59 | 53 | 0 | 0 |
+| mean | 38 | 64 | 60 | 59 | 53 | 0 | 0 |
+| roll | 31 | 64 | 60 | 58 | 51 | 2 | 0 |
+| restore | 38 | 64 | 60 | 59 | 53 | 0 | 0 |
+
+Failed the native transfer criterion.
+
+**Can the student use four inferred counts in one forward pass?** [Twelve existing feed-forward channels](ACTIVATIONS.md#can-twelve-channel-edits-make-the-student-use-four-inferred-counts). Each letter has one score. In the development screen, fit on even letter permutations and predict odd ones and vice versa. Repeat by holding out each order. The latter changes both the order of the earlier statements and the order within the last list. The screen uses continuous scores restricted to four letters. It cannot establish deployed performance.
+
+| File | Held out | Count /384 | Pairs /192 | Groups /48 | Direct /384 | Pairs /192 | Groups /48 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| repair | permutation | 335 | 147 | 21 | 305 | 117 | 10 |
+| repair | order | 186 | 47 | 0 | 119 | 12 | 0 |
+| drift | permutation | 359 | 167 | 30 | 337 | 147 | 16 |
+| drift | order | 175 | 38 | 0 | 137 | 13 | 0 |
+
+The independent inputs average 102.0 tokens per question with no auxiliary prompts. Cross recombines the two orders. New changes the earlier relations and descriptions. Each panel has 48 groups of eight. A complete pair requires both answers after reversing a single word. The logic edit uses synthetic counts. The 120B comparison above uses different questions and a reasoning allowance.
+
+Native first tokens over the whole vocabulary. Fit reports the first 192 fitting questions. Letters counts winners in A through D. Count uses a quadratic penalty on the inferred count error, Answer directly predicts the four answer indicators. Cycle sends count contributions to a different letter. Cut removes the selected channels. Restore reloads the original adapter.
+
+| File | Edit | Fit /192 | Cross letters | Right /384 | Pairs /192 | Groups /48 | New letters | Right /384 | Pairs /192 | Groups /48 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| repair | base | 8 | 384 | 35 | 1 | 0 | 384 | 19 | 0 | 0 |
+| repair | count | 192 | 384 | 329 | 137 | 17 | 384 | 173 | 39 | 0 |
+| repair | answer | 192 | 384 | 288 | 104 | 5 | 384 | 145 | 24 | 1 |
+| repair | cycle | 0 | 384 | 13 | 0 | 0 | 384 | 61 | 9 | 0 |
+| repair | cut | 8 | 384 | 35 | 1 | 0 | 384 | 19 | 0 | 0 |
+| repair | restore | 8 | 384 | 35 | 1 | 0 | 384 | 19 | 0 | 0 |
+
+Changes compare the same 256 earlier prefixes with the unmodified file. Tool actions are first tokens. Time includes model loading, 1,216 independent first-token probes and 13 replay checks, with full residual recording. These timings are diagnostic. Storage counts every adapter entry including padding. MiB sums named model, cache, adapter, compute and output buffers once per location at context 512. It does not measure peak resident memory.
+
+| File | Edit | Reasoning changes /192 | Tool changes /64 | Tool right | Lost | Gained | Parameters | Bytes | MiB | Seconds |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| repair | base | 0 | 0 | 43 | 0 | 0 | 2982891264 | 1412466560 | 1,838.32 | 38.98 |
+| repair | count | 3 | 0 | 43 | 0 | 0 | 2983567104 | 1413818240 | 1,839.61 | 38.67 |
+| repair | answer | 1 | 0 | 43 | 0 | 0 | 2983567104 | 1413818240 | 1,839.61 | 38.35 |
+| repair | cycle | 0 | 0 | 43 | 0 | 0 | 2983567104 | 1413818240 | 1,839.61 | 38.30 |
+| repair | cut | 1 | 0 | 43 | 0 | 0 | 2983567104 | 1413818240 | 1,839.61 | 38.21 |
+| repair | restore | 0 | 0 | 43 | 0 | 0 | 2982891264 | 1412466560 | 1,838.32 | 38.45 |
+
+Pass requires more correct pairs and groups than every control on both new panels, no lost correct tool actions, no changed reasoning winners and exact rollback. repair failed.
+
+Only the eight count products move. Baseline differences count changed winners when recording the products. Opposite changes the inclusion word, Distractor exchanges only a distractor. Eligible requires a correct choice on both donor and recipient before the swap. Follow counts matching the donor's correct answer among eligible cases. Changed and Target count all 384 choices, including cases that started wrong. Identity and removal replays must agree.
+
+| File | Panel | Baseline differences | Opposite eligible | Follow | Changed | Target | Distractor eligible | Follow | Changed | Target |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| repair | cross | 0 | 274 | 274 | 300 | 330 | 296 | 296 | 70 | 330 |
+| repair | new | 0 | 78 | 77 | 273 | 175 | 84 | 82 | 244 | 175 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 
