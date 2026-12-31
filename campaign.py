@@ -734,6 +734,7 @@ def sequence_jobs():
                             import dense_scale_entry_fit
                             import dense_scale_entry_next
                             import dense_scale_entry_trial
+                            import dense_scale_exchange_trial as six_swaps
                             import dense_scale_export
                             import dense_scale_fit
                             import dense_scale_location_trial
@@ -1755,10 +1756,16 @@ def sequence_jobs():
                                     yield from memory_repeat.jobs(dense_scale_transfer.DIRECT)
                                     entry_comparisons = list(dense_scale_entry_broad.jobs())
                                     yield entry_comparisons[0]
+                                    memory_comparisons = list(memory_broad.jobs())
+                                    yield memory_comparisons[0]
+                                    yield six_swaps.d.export_job()
+                                    yield from six_swaps.jobs(six_swaps.TAG)
+                                    yield from six_swaps.jobs(six_swaps.OTHER)
                                     yield from split_reader.jobs(dense_scale_transfer.LONG)
                                     yield from path_boundary.jobs()
-                                    memory_comparisons = list(memory_broad.jobs())
-                                    yield from memory_comparisons[:3]
+                                    for suite in six_swaps.EARLY:
+                                        yield from six_swaps.jobs(suite)
+                                    yield from memory_comparisons[1:3]
                                     yield from next_memory.jobs(dense_scale_transfer.LONG)
                                     yield from memory_repeat.jobs(dense_scale_transfer.LONG)
                                     yield from memory_comparisons[3:]

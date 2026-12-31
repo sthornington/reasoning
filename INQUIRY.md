@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[The short-answer gains disappeared on broader tasks](#did-the-short-answer-gains-survive-on-broader-tasks).** The same 2.28B file retained **zero of 79** unaided problem pairs the 120B teacher solved, zero of 16 evidence pairs and zero of 24 games. It completed all 158 unaided replies. Only six were correct, and every game began with an invalid move.
+
 **[At 2.28B one control kept more teacher answers on all three short-answer sets](#did-protecting-keys-and-values-improve-the-decisions).** On the transfer set it kept 210 of 377 answers and 26 of 185 premise reversals, up from 188 and one. The uncut student kept 249 answers and 57 reversals. The [actual attention projections](#can-we-protect-what-the-next-attention-layer-reads) did better on local reconstruction and worse on that test.
 
 **[The short-answer gain repeated on a second draw](#did-the-heavier-cuts-gains-repeat).** The same 2.28B file kept 210 of 381 teacher answers, compared with 191 for Fit and 194 for Fit’s selection without scale changes. It completed [zero of 188 searches](#where-did-the-two-sizes-lose-the-search). The best 2.63B file on search kept 18.
@@ -2187,6 +2189,36 @@ The 120B teacher had 768 tokens. The students had 24. Both wrong counts premise 
 We resampled whole problem groups within each task. The central 95% range for the scrambled file’s gain over Fit was 10 to 27 answers and 16 to 31 reversals. Against the earlier original-scale file the ranges were 9 to 23 and 19 to 29. The normalized-input file's answer gain over that control ranged from a loss of seven to a gain of ten. These ranges describe this sample. Only one random permutation per layer was tested.
 
 The 2.28B scrambled file still missed 171 of the teacher's 381 answers. Compared with the uncut student it gained 66 and lost 97. It kept only five of the uncut student’s 50 teacher reversals. The two 2.28B controls differed by just six channel groups, yet the scrambled file gained 36 answers over the normalized-input file and lost 22. This gives a small set of physical changes to test individually. [Independent search still failed at 2.28B](#where-did-the-two-sizes-lose-the-search).
+
+### Did the short-answer gains survive on broader tasks?
+
+**No.** The [2.28B scrambled selection](#did-the-heavier-cuts-gains-repeat) kept 210 teacher answers on each of two short comparison sets. On the [broader test](ACTIVATIONS.md#do-the-same-removals-conserve-reasoning-beyond-short-comparisons), it lost every teacher success. We expected it to improve on Fit. It lost even the one ordering problem Fit solved.
+
+| Teacher successes retained | Teacher | Uncut 2.98B | Fit 2.28B | Scrambled 2.28B |
+|---|---:|---:|---:|---:|
+| Balance | 15 | 12 | 0 | 0 |
+| Ordering | 16 | 5 | 1 | 0 |
+| Grid transformations | 16 | 10 | 0 | 0 |
+| Logic | 16 | 0 | 0 | 0 |
+| Riddles | 13 | 1 | 0 | 0 |
+| Rule induction | 3 | 1 | 0 | 0 |
+| **All unaided** | **79** | **29** | **1** | **0** |
+| Supplied evidence | 16 | 9 | 0 | 0 |
+| Interactive games | 24 | 3 | 0 | 0 |
+
+Each problem pair requires both answers to be correct. The students had a 768-token budget per response. We also changed the order of the 224 questions and 24 games and required success both times. The two orders gave identical outcomes. The scrambled file solved no additional pairs outside the teacher’s set. The uncut student also has a large gap to the 120B teacher, including all 16 logic problems.
+
+**Finishing replies did little for accuracy.** On 158 individual unaided questions in the teacher’s successful pairs, the uncut student answered 70 correctly. Fit answered eight correctly and left 27 unfinished. The scrambled selection finished all 158 but answered only six correctly. The harness had to close the work field after 50 premature stops and 108 cases at the work limit. When given evidence, the model answered three of 32 individual questions correctly.
+
+**The game failure came before any feedback.** The uncut student made two legal moves in every game and won three. Fit gave 18 invalid first moves and failed to finish six. The scrambled file finished all 24 first replies but none was a legal move. These trials tell us little about how well the compressed model can infer the hidden rule after receiving feedback. The [independent search test](#where-did-the-two-sizes-lose-the-search) also found no correct first requests.
+
+| Deployment | Parameters | Bytes with adapter | Buffers in MiB | Generated tokens per order | Seconds in each order |
+|---|---:|---:|---:|---:|---:|
+| Uncut | 2,975,422,208 | 1,397,511,680 | 3,464.30 | 178,586 | 257.44 and 266.46 |
+| Fit | 2,278,835,968 | 1,097,882,240 | 3,178.55 | 90,779 | 165.94 and 193.50 |
+| Scrambled | 2,278,835,968 | 1,097,882,240 | 3,178.55 | 127,352 | 164.42 and 175.32 |
+
+The physical reduction saved 21.4% of file bytes and 8.2% of reported buffers. Buffers exclude other process memory. Timings cover the recorded calls on the GB10. A failed first move removes later calls, so elapsed time here cannot establish a speedup at comparable capability. The [six single-group interventions](ACTIVATIONS.md#which-of-six-channel-exchanges-change-a-decision-at-228b) now serve as diagnostics for what changed the short answers.
 
 ### Was the route failure a wrong choice or a failure to stop?
 

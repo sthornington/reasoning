@@ -65147,6 +65147,15 @@ Generation costs excluding load. The teacher had 768 tokens.
 | answer | 5–8 | 256 | 0 | 0 | 253 | 174 | 0 | 0 | 26 | 15 | 6 | 7 | 16 |
 | answer | 9–17 | 576 | 0 | 0 | 576 | 452 | 1 | 0 | 108 | 95 | 8 | 46 | 49 |
 
+**Does the work-opening intervention transfer to reasoning and games?** [Test](ACTIVATIONS.md#does-the-work-opening-intervention-improve-other-skills). Both request orders must succeed. Fit is the original physical cut and Zero uses the same factor count as Work. Solved includes any successes beyond the teacher. Before and After count teacher successes only.
+
+Timed calls and reported buffers. Repeat checks agreement between request orders.
+
+| File | Order | MiB | Seconds | Tokens | Repeat |
+|---|---|---:|---:|---:|---:|
+| fit | first | 3,178.55 | 165.94 | 90779 | yes |
+| fit | mixed | 3,178.55 | 193.50 | 90779 | yes |
+
 **Can later work states be restored while keeping the opening edit fixed?** [Design](ACTIVATIONS.md#can-the-compact-model-maintain-a-line-of-reasoning-after-it-starts). Start contains only the prior work intervention. Common adds a mean residual correction by position, Matched uses the actual uncut state and Swap uses the opposite premise with an identical history. Leak measures the added signal on protected training positions, relative to the average squared gap between widths.
 
 | File | Parameters | Bytes | Leak |
@@ -67742,6 +67751,85 @@ Inference buffers and decoding cost excluding loading.
 | direct | memory14 | 768 | 0 | 2979.56 | 5.08 |
 | direct | residual14 | 768 | 0 | 2979.56 | 5.10 |
 | direct | scrambled14 | 768 | 0 | 2979.56 | 5.02 |
+
+**Do the changes in attention memory carry over to reasoning and games?** [Protocol](ACTIVATIONS.md#do-the-same-removals-conserve-reasoning-beyond-short-comparisons). Both presentation orders must pass. Extra counts successes outside the teacher’s set. Before and After count successes shared with the teacher.
+
+| From | File | Skill | Teacher | Extra | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | scrambled14 | balance | 15 | 0 | 12 | 0 | 0 | 0 | 12 | 3 |
+| padded | scrambled14 | order | 16 | 0 | 5 | 0 | 0 | 0 | 5 | 11 |
+| padded | scrambled14 | grid | 16 | 0 | 10 | 0 | 0 | 0 | 10 | 6 |
+| padded | scrambled14 | evidence | 16 | 0 | 9 | 0 | 0 | 0 | 9 | 7 |
+| padded | scrambled14 | logic | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| padded | scrambled14 | riddle | 13 | 0 | 1 | 0 | 0 | 0 | 1 | 12 |
+| padded | scrambled14 | rule | 3 | 0 | 1 | 0 | 0 | 0 | 1 | 2 |
+| padded | scrambled14 | unaided | 79 | 0 | 29 | 0 | 0 | 0 | 29 | 50 |
+| padded | scrambled14 | games | 24 | 0 | 3 | 0 | 0 | 0 | 3 | 21 |
+| padded | scrambled14 | draw 1 | 39 | 0 | 13 | 0 | 0 | 0 | 13 | 26 |
+| padded | scrambled14 | draw 2 | 40 | 0 | 16 | 0 | 0 | 0 | 16 | 24 |
+| fit | scrambled14 | balance | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 15 |
+| fit | scrambled14 | order | 16 | 0 | 1 | 0 | 0 | 0 | 1 | 15 |
+| fit | scrambled14 | grid | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| fit | scrambled14 | evidence | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| fit | scrambled14 | logic | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| fit | scrambled14 | riddle | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 13 |
+| fit | scrambled14 | rule | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| fit | scrambled14 | unaided | 79 | 0 | 1 | 0 | 0 | 0 | 1 | 78 |
+| fit | scrambled14 | games | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| fit | scrambled14 | draw 1 | 39 | 0 | 0 | 0 | 0 | 0 | 0 | 39 |
+| fit | scrambled14 | draw 2 | 40 | 0 | 1 | 0 | 0 | 0 | 1 | 39 |
+
+Timed calls and reported buffers. Repeat checks agreement between request orders.
+
+| File | Order | MiB | Seconds | Tokens | Repeat |
+|---|---|---:|---:|---:|---:|
+| padded | first | 3,464.30 | 257.44 | 178586 | yes |
+| padded | mixed | 3,464.30 | 266.46 | 178586 | yes |
+| fit | first | 3,178.55 | 165.94 | 90779 | yes |
+| fit | mixed | 3,178.55 | 193.50 | 90779 | yes |
+| scrambled14 | first | 3,178.55 | 164.42 | 127352 | yes |
+| scrambled14 | mixed | 3,178.55 | 175.32 | 127352 | yes |
+
+**Did the model make the two legal moves before giving its answer?** Each row follows one order on the teacher’s successful games. Invalid includes a completed reply that failed to choose one available button. Unfinished means no completed reply. Missed and Won both require two valid moves. Missed includes an unfinished final response.
+
+| File | Order | Games | Invalid 1 | Unfinished 1 | Invalid 2 | Unfinished 2 | Missed | Won |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| padded | first | 24 | 0 | 0 | 0 | 0 | 21 | 3 |
+| padded | mixed | 24 | 0 | 0 | 0 | 0 | 21 | 3 |
+| fit | first | 24 | 18 | 6 | 0 | 0 | 0 | 0 |
+| fit | mixed | 24 | 18 | 6 | 0 | 0 | 0 | 0 |
+| scrambled14 | first | 24 | 24 | 0 | 0 | 0 | 0 | 0 |
+| scrambled14 | mixed | 24 | 24 | 0 | 0 | 0 | 0 | 0 |
+
+On the teacher’s successful question pairs, count individual replies before requiring both sides. Early and Limit mean the harness closed the work field after a premature end or the work budget. Closed means the model closed it. Unfinished and Blank concern the final answer. Pairs requires both answers correct in that order.
+
+| File | Order | Skill | Asked | Early | Limit | Closed | Unfinished | Blank | Correct | Pairs |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | first | unaided | 158 | 0 | 90 | 68 | 0 | 0 | 70 | 29 |
+| padded | first | evidence | 32 | 0 | 32 | 0 | 0 | 0 | 23 | 9 |
+| padded | mixed | unaided | 158 | 0 | 90 | 68 | 0 | 0 | 70 | 29 |
+| padded | mixed | evidence | 32 | 0 | 32 | 0 | 0 | 0 | 23 | 9 |
+| fit | first | unaided | 158 | 96 | 62 | 0 | 27 | 2 | 8 | 1 |
+| fit | first | evidence | 32 | 14 | 18 | 0 | 0 | 0 | 0 | 0 |
+| fit | mixed | unaided | 158 | 96 | 62 | 0 | 27 | 2 | 8 | 1 |
+| fit | mixed | evidence | 32 | 14 | 18 | 0 | 0 | 0 | 0 | 0 |
+| scrambled14 | first | unaided | 158 | 50 | 108 | 0 | 0 | 0 | 6 | 0 |
+| scrambled14 | first | evidence | 32 | 3 | 29 | 0 | 0 | 0 | 3 | 0 |
+| scrambled14 | mixed | unaided | 158 | 50 | 108 | 0 | 0 | 0 | 6 | 0 |
+| scrambled14 | mixed | evidence | 32 | 3 | 29 | 0 | 0 | 0 | 3 | 0 |
+
+**Which single group exchanges help in both backgrounds?** [Protocol](ACTIVATIONS.md#which-of-six-channel-exchanges-change-a-decision-at-228b). Twelve reversible edits each leave 2,278,835,968 parameters and 1,097,882,240 bytes including the adapter. The two endpoints agree on 431 of 437 retained groups. Add substitutes one group of 256 channels from scrambled14 into residual14. Omit performs the inverse on scrambled14. The transfer draws helped motivate this experiment. The comparisons are exploratory.
+
+Difference in the training score for removing one group at a time, incoming minus outgoing. Memory uses the actual key and value projections. Adapter indicates whether the corresponding adapter input also changed.
+
+| Layer | Adapter | Residual | Memory | Scrambled |
+|---|---|---:|---:|---:|
+| 1 | no | -0.00006612 | -0.00008040 | 0.00001503 |
+| 4 | no | -0.00003568 | 0.00015649 | 0.00004314 |
+| 5 | yes | -0.00006776 | -0.00002157 | 0.00001198 |
+| 8 | yes | -0.00011273 | -0.00042477 | 0.00009927 |
+| 13 | yes | -0.00007923 | 0.00103480 | 0.00003076 |
+| 15 | yes | -0.00002796 | -0.00088498 | 0.00005408 |
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 

@@ -227,6 +227,10 @@ elif [[ "${1:-}" == "--memory-rank" ]]; then
     script=dense_scale_memory.py
     ram=6g
     shift
+elif [[ "${1:-}" == "--exchange-six" ]]; then
+    script=dense_scale_six_exchanges.py
+    ram=6g
+    shift
 elif [[ "${1:-}" == "--memory-pack" ]]; then
     script=dense_scale_memory_pack.py
     ram=6g
