@@ -473,6 +473,8 @@ def sequence_jobs():
                             import dense_component
                             import dense_contrast
                             import dense_contrast_trial
+                            import dense_copy_adapter
+                            import dense_copy_trial
                             import dense_count
                             import dense_count_fit
                             import dense_count_rule
@@ -513,6 +515,7 @@ def sequence_jobs():
                             import dense_fork_trial
                             import dense_fresh
                             import dense_fresh_trial
+                            import dense_gate_decision
                             import dense_head_capture
                             import dense_head_factor
                             import dense_head_first
@@ -1072,6 +1075,7 @@ def sequence_jobs():
                                     yield dense_budget_gram.job()
                                     yield dense_budget_plan.job()
                                     yield dense_budget_pack.job()
+                                    yield dense_copy_adapter.job()
                                     cost_trials = list(dense_budget_trial.jobs(verdict.BOUND))
                                     yield from cost_trials[:4]
                                     yield dense_deliberation_teacher.job()
@@ -1094,11 +1098,19 @@ def sequence_jobs():
                                     start_runs = list(dense_start.jobs())
                                     yield from start_runs[:5]
                                     yield from dense_origin.jobs()
-                                    yield from start_runs[5:]
+                                    copy_evals = list(dense_copy_trial.jobs(verdict.BOUND))
+                                    yield from start_runs[5:14]
+                                    yield from copy_evals[:3]
+                                    yield from start_runs[14:17]
+                                    gate_decisions = list(dense_gate_decision.jobs())
+                                    yield from gate_decisions[:10]
+                                    yield from start_runs[17:]
+                                    yield from cost_trials[4:]
+                                    yield from copy_evals[3:6]
                                     yield from transfer[:2]
+                                    yield from copy_evals[6:]
                                     yield from transfer[8:12]
                                     yield dense_probe_expand.job()
-                                    yield from cost_trials[4:]
                                     yield from opening_trials[5:]
                                     yield switch_trials[2]
                                     sorted_transfer = list(dense_basis_trial.jobs(verdict.TRANSFER))
@@ -1111,6 +1123,8 @@ def sequence_jobs():
                                     yield from dense_budget_broad.jobs()
                                     yield from sorted_transfer[4:]
                                     yield from dense_budget_trial.jobs(verdict.TRANSFER)
+                                    yield from gate_decisions[10:]
+                                    yield from dense_copy_trial.jobs(verdict.TRANSFER)
                                     yield from transfer[2:8]
                                     yield from transfer[12:]
                                     yield from verdict_reasoning[4:]

@@ -49,6 +49,9 @@ elif [[ "${1:-}" == "--verdict-basis" ]]; then
 elif [[ "${1:-}" == "--paired-verdict" ]]; then
     script=dense_paired_verdict.py
     shift
+elif [[ "${1:-}" == "--copy-fold" ]]; then
+    script=dense_copy_adapter.py
+    shift
 elif [[ "${1:-}" == "--deliberation-fit" ]]; then
     script=dense_deliberation_fit.py
     shift

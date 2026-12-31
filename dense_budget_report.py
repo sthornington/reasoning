@@ -486,6 +486,8 @@ def switches():
 
 
 def report():
+    import dense_copy_report
+    import dense_gate_report
     import dense_paired_report as one_pass
     import dense_verdict_complement as complement
 
@@ -501,6 +503,8 @@ def report():
         *one_pass.positions(),
         *one_pass.origin(),
         *one_pass.starts(),
+        *dense_copy_report.report(),
+        *dense_gate_report.report(),
         *measures(t.TRANSFER),
         *unrelated(),
     ]

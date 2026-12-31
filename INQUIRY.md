@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**A single channel mattered more than the entire group containing it.** On 576 fresh calculations with half the working supplied, Wide Dual predicted 467 next tokens correctly. [Removing one gate row](#what-happens-if-we-remove-just-one-channel) cut that to 50. Removing its 255 neighbors instead gave 486. Removing all 256 gave 252. Scoring blocks as units can hide both a critical channel and a promising cut.
+
 **A control group led us to the first token.** We [switched off the same 256 channels](#what-did-the-control-group-reveal-about-the-first-token) at different positions in the wider model. At the first token alone, the number of correct continuations fell from 466 to 282 out of 576. At every other position together, the count was 473. That gives us a specific computation to protect and a separate test of what we might remove.
 
 **One compact student learned part of the comparison in a single pass.** On 80 development questions Union rose from 59 to 70 correct at the original file size. It also lost four of its original successes. [The same teaching rule](#can-a-compact-file-use-the-paired-signal-on-its-own) fell behind a simpler rule on Local.
@@ -11929,6 +11931,42 @@ We supplied half the verified working steps on 288 pairs of calculations. A succ
 Suppressing the activation everywhere reproduced every prediction from zeroing the gate weights. The first token alone caused more lost pairs than all other positions together in every draw. This token is always the same start marker. A ranking that relies on changes between prompts can miss a contribution that stays constant.
 
 One channel supplied 99.6% of group 0's squared activation at that position. We [registered a new test](ACTIVATIONS.md#can-one-weight-row-account-for-the-first-token-effect) of channel 0, its copy at channel 8352 and the other 255 channels on 576 fresh histories. All three 2.20B cuts already kept group 0 at this layer. Its removal cannot explain their failures. The question is whether the computation tied to the first position can be stored separately.
+
+### What happens if we remove just one channel?
+
+We repeated the intervention on [three fresh draws](ACTIVATIONS.md#can-one-weight-row-account-for-the-first-token-effect). This tests the next token of a supplied calculation. It can be punctuation. The two members of a pair require different continuations. Gains and losses count pairs where both predictions were right.
+
+| Layer 2 change in Wide Dual | Tokens /576 | Pairs /288 | Pairs gained | Pairs lost |
+|---|---:|---:|---:|---:|
+| Intact | 467 | 231 | 0 | 0 |
+| Zero gate row 0 | 50 | 25 | 6 | 212 |
+| Zero gate row 2 | 467 | 231 | 2 | 2 |
+| Zero gate row 8352 | 459 | 225 | 3 | 9 |
+| Zero gate rows 0 and 8352 | 18 | 9 | 0 | 222 |
+| Zero gate rows 1 through 255 | 486 | 240 | 11 | 2 |
+| Zero gate rows 0 through 255 | 252 | 120 | 10 | 121 |
+| Suppress channel 0 at every position | 50 | 25 | 6 | 212 |
+| Suppress it only at the start | 62 | 29 | 7 | 209 |
+| Suppress it everywhere after the start | 469 | 230 | 0 | 1 |
+| Reload original | 467 | 231 | 0 | 0 |
+
+Suppressing the activation everywhere reproduced every prediction of the physical gate edit. Most damage came from the fixed start marker. Removing the 255 neighbors partly rescued the loss from removing channel 0, so adding the separate effects would give a misleading estimate. Even the best condition lost two intact pairs. No bytes were saved by zeroing these rows.
+
+**Channels 0 and 8352 have identical input weights.** The base model has a zero output column for 8352, yet the trained adapter reads it. The two copies make very different contributions. The same pattern of duplicate inputs occurs in every layer, with 96 copies per layer. The adapter learned a nonzero output for each of the 1,536 copies in the 16 layers it changed.
+
+We [combined adapter columns whose inputs match](ACTIVATIONS.md#can-we-preserve-the-trained-contribution-of-duplicate-channels-during-export) in each of six physically narrower files. Between 1,370 and 1,477 of the copies still have a matching input in the smaller file. The rest lost both inputs. Combining columns leaves file size unchanged. A control sends each added column to the next surviving input instead.
+
+### Can the wide model repair the start of a smaller model?
+
+**Neither intervention recovered a single cited decision in the three 2.20B files.** We tested the same 240 development comparisons per file. First we [stored the wide model's state](ACTIVATIONS.md#can-a-fixed-start-state-help-the-220b-exports) on the start marker alone. Replacing all 25 states or just the state after block 2 left every file at zero. In a separate experiment we kept the compact model's own start and folded matching adapter columns together. All three files again scored zero. The uncut student solved 205, and the deliberating 120B teacher solved 240.
+
+| File | Own start | Wide start | Wide layer 2 only | Combined columns |
+|---|---:|---:|---:|---:|
+| Protect worst error | 8 | 31 | 28 | 26 |
+| Minimize mean error | 1 | 1 | 22 | 12 |
+| Even allocation | 3 | 8 | 34 | 40 |
+
+The table counts changed replies out of 240 against each original compact model. The observer alone repeated every reply. Substituting even the model's own separately captured start changed some replies, so changes alone cannot establish that the wider model transferred a useful computation. Neither start intervention produced a single YES or NO opening. Each stored start costs 307,200 bytes. Combining adapter columns costs zero extra bytes.
 
 ### Can the two students follow a change of rule?
 
