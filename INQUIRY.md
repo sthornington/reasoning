@@ -1564,16 +1564,16 @@ The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 M
 
 ### Can correcting the first position fix the layer 2 edit?
 
-**At 2.98B restoring the original starting state failed all four checks.** We suspected that moving the four fitted rows from the wider file had changed how the smaller student handled the shared starting token. We kept the entire prompt fixed and replaced only the first position after layer 2. All other positions retained their fitted states there. Subsequent layers ran normally.
+**Restoring the original starting state failed all four checks at both widths.** We suspected that moving the four fitted rows from the wider file had changed how the smaller student handled the shared starting token. We kept the entire prompt fixed and replaced only the first position after layer 2. All other positions retained their fitted states there. Subsequent layers ran normally.
 
-| Prompt | Work field | Change in final state error | Change in output score error |
-|---|---|---:|---:|
-| Reasoning | Open | −0.8% | +1.6% |
-| Reasoning | Closed | −2.5% | −11.9% |
-| Tools | Open | −3.1% | −9.5% |
-| Tools | Closed | +14.7% | +31.7% |
+| Prompt | Work field | 3.25B state error change | 3.25B output error change | 2.98B state error change | 2.98B output error change |
+|---|---|---:|---:|---:|---:|
+| Reasoning | Open | +1.8% | +4.5% | −0.8% | +1.6% |
+| Reasoning | Closed | −4.6% | −2.4% | −2.5% | −11.9% |
+| Tools | Open | +1.8% | −4.1% | −3.1% | −9.5% |
+| Tools | Closed | −7.1% | −9.5% | +14.7% | +31.7% |
 
-Negative values mean lower squared error relative to the original fit. The [criterion](ACTIVATIONS.md#does-the-shared-start-account-for-the-downstream-error) required both errors to fall by at least 50% in every prompt condition. Restoring the starting state changed the leading token on five of the 384 histories, including one partial work history. In the reverse direction, inserting the fitted start alone into Joint changed zero leading tokens. All seven unchanged conditions reproduced their earlier measurements. This rules out the proposed simple fix on these histories. It leaves room for interactions between the starting state and the remaining positions.
+Negative values mean lower squared error relative to the original fit. The [criterion](ACTIVATIONS.md#does-the-shared-start-account-for-the-downstream-error) required both errors to fall by at least 50% in every prompt condition. Restoring the starting state changed the leading token on six of the 384 histories at 3.25B and five at 2.98B. In the reverse direction, inserting the fitted start alone into Joint changed two leading tokens at 3.25B and none at 2.98B. All seven unchanged conditions reproduced their earlier measurements. This rules out the proposed simple fix on these histories. It leaves room for interactions between the starting state and the remaining positions.
 
 ### Where did the layer 2 edit go off course?
 
@@ -1587,6 +1587,8 @@ Negative values mean lower squared error relative to the original fit. The [crit
 | 2.98B | Tools | 0.825–0.828 | 0.589–0.670 | 77.1–83.3% |
 
 Each range covers the two endings on the archive. On the separate panel the perpendicular share of final error was 69.3–79.4% at 2.98B and 73.6–77.6% at 3.25B across logic and evidence conditions. Sliding the final state along that line could remove only the parallel component. Changing the earlier weights can move the final state in other directions. These percentages measure representation error and say nothing by themselves about the number of lost decisions. [The numerical report](reports/cognition.md) also gives the size of each component relative to the endpoint separation, including the midpoint and shuffled controls.
+
+Across the eight combinations of width, task and ending on the separate panel, the fitted rows beat both controls on the parallel component five times. They beat both on the perpendicular component only once, for immediate evidence actions at 3.25B. A useful next test is to locate the first later layer where the fitted rows lose their advantage over controls, then check whether intervening there changes actual decisions.
 
 ### Did the same four rows rescue the same searches?
 

@@ -57592,6 +57592,7 @@ Direct endings only. Correct counts the unrestricted first token matching the re
 | Width | Histories | Repeated | Seconds | Passed | Tested |
 |---|---:|---:|---:|---:|---:|
 | drift | 384 | 8 | 134.12 | 0 | 4 |
+| parent | 384 | 8 | 141.47 | 0 | 4 |
 
 State and logits use the squared errors and targets from the paired intervention. The two ratios divide Fixed by Fit. Values below one favor restoration. The last three counts compare first choices in Fit against Joint, Fixed against Fit, and Only against Joint. These counts measure changes in the leading token within a fixed history.
 
@@ -57603,6 +57604,12 @@ State and logits use the squared errors and targets from the paired intervention
 | drift | tool | direct | 0.80874 | 0.79452 | 0.92753 | 1.0464 | 0.98688 | 0.942 | 1.1469 | 1.317 | 1 | 3 | 0 |
 | drift | work | direct | 0.78503 | 0.86657 | 0.76527 | 0.76381 | 0.79204 | 0.83959 | 0.97483 | 0.88142 | 0 | 1 | 0 |
 | drift | tool | open | 0.81917 | 0.8328 | 0.79359 | 0.75408 | 1.0929 | 1.0866 | 0.96878 | 0.90547 | 0 | 0 | 0 |
+| parent | work | open | 0.77309 | 0.83521 | 0.78677 | 0.87308 | 0.76666 | 0.7958 | 1.0177 | 1.0453 | 1 | 0 | 0 |
+| parent | partial | open | 0.76319 | 0.83498 | 0.72431 | 0.81485 | 0.80189 | 0.85122 | 0.94905 | 0.97589 | 0 | 0 | 0 |
+| parent | complete | open | 0.76844 | 0.72815 | 0.7905 | 0.79159 | 0.79249 | 0.81385 | 1.0287 | 1.0871 | 0 | 0 | 0 |
+| parent | tool | direct | 0.75397 | 0.75258 | 0.70033 | 0.68088 | 0.97659 | 0.99521 | 0.92885 | 0.90473 | 0 | 0 | 1 |
+| parent | work | direct | 0.73659 | 0.78893 | 0.70253 | 0.77015 | 0.71182 | 0.82491 | 0.95376 | 0.9762 | 1 | 0 | 0 |
+| parent | tool | open | 0.74628 | 0.86432 | 0.75972 | 0.82867 | 0.95795 | 1.0645 | 1.018 | 0.95876 | 4 | 6 | 1 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 
