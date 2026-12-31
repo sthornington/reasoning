@@ -54842,6 +54842,30 @@ Time and token totals cover all 768 prompts per order. Buffers sum model, adapte
 | last | guided-23 | both | 384 | 0 | 96 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
 | last | guided-23 | reverse | 384 | 0 | 0 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
 | last | guided-23 | wrong | 384 | 0 | 21 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| last | peak-23 | wide | 384 | 0 | 96 | 82 | 82 | 0 | 12 | 64 | 18 | 2 | 82 | 82 | — |
+| last | peak-23 | standard | 384 | 0 | 36 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| last | peak-23 | keys | 384 | 0 | 58 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| last | peak-23 | values | 384 | 0 | 71 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | no |
+| last | peak-23 | both | 384 | 0 | 84 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| last | peak-23 | reverse | 384 | 0 | 8 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| last | peak-23 | wrong | 384 | 0 | 15 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+
+**Does transferring the shared part of the values change the answer?** [Compare the midpoint, contrast and full replacement](ACTIVATIONS.md#can-a-single-student-learn-the-change-and-the-shared-context) on the first twelve stations. Direction compares scores. Conflict and Equal require two correct opening tokens in both orders. A and B count conflicting pairs in the two orders separately. Changes refer to the unmodified student. These interventions require a second model.
+
+| Layout | Change | Direction | Conflict | Gained | Lost | Up | Equal | Gained | Lost | A | B | Pass |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| guided-23 | wide | 96 | 74 | 74 | 0 | 12 | 63 | 21 | 6 | 74 | 76 | — |
+| guided-23 | standard | 76 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| guided-23 | contrast | 95 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| guided-23 | center | 96 | 82 | 82 | 0 | 12 | 50 | 2 | 0 | 83 | 84 | — |
+| guided-23 | full | 96 | 91 | 91 | 0 | 12 | 54 | 6 | 0 | 92 | 92 | no |
+| guided-23 | swapped | 0 | 0 | 0 | 0 | 0 | 53 | 5 | 0 | 0 | 0 | — |
+| peak-23 | wide | 96 | 74 | 74 | 0 | 12 | 63 | 21 | 6 | 74 | 76 | — |
+| peak-23 | standard | 40 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| peak-23 | contrast | 71 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
+| peak-23 | center | 91 | 1 | 1 | 0 | 1 | 48 | 0 | 0 | 1 | 1 | — |
+| peak-23 | full | 96 | 4 | 4 | 0 | 2 | 48 | 0 | 0 | 4 | 4 | no |
+| peak-23 | swapped | 0 | 0 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | — |
 
 **How much of the verdict score follows each rule?** [Split the score into independent components](ACTIVATIONS.md#which-part-of-the-comparison-reaches-the-score) per station and order. Bias is the mean YES minus NO score. Equal and Conflict give the mean signed score where the readings agree or disagree. Percentages divide the total squared scores across these three components and the residual. Positive counts stations with a positive conflict coefficient in both orders. These are score measurements only.
 
@@ -54860,12 +54884,18 @@ Time and token totals cover all 768 prompts per order. Buffers sum model, adapte
 | first | guided-23 | both | -7.219 | 0.768 | 1.995 | 94.00 | 0.55 | 3.62 | 1.83 | 12 |
 | first | guided-23 | reverse | -7.253 | 0.761 | -1.983 | 94.13 | 0.53 | 3.54 | 1.79 | 0 |
 | first | guided-23 | wrong | -7.155 | 0.231 | -0.710 | 96.98 | 0.06 | 0.49 | 2.46 | 0 |
+| first | guided-23 | center | -2.228 | 2.336 | 2.284 | 37.89 | 19.64 | 18.81 | 23.67 | 12 |
+| first | guided-23 | full | -2.161 | 2.655 | 3.395 | 28.39 | 20.15 | 33.00 | 18.46 | 12 |
+| first | guided-23 | swapped | -2.442 | 2.602 | -3.203 | 35.05 | 19.16 | 29.02 | 16.77 | 0 |
 | first | peak-23 | standard | -7.142 | 0.559 | 0.328 | 97.46 | 0.32 | 0.11 | 2.11 | 12 |
 | first | peak-23 | keys | -6.692 | 0.697 | 0.908 | 94.27 | 0.53 | 0.89 | 4.30 | 12 |
 | first | peak-23 | values | -7.435 | 0.599 | 0.852 | 97.39 | 0.34 | 0.64 | 1.62 | 12 |
 | first | peak-23 | both | -7.391 | 0.782 | 1.326 | 95.26 | 0.56 | 1.52 | 2.67 | 12 |
 | first | peak-23 | reverse | -7.378 | 0.773 | -1.325 | 95.20 | 0.55 | 1.53 | 2.73 | 0 |
 | first | peak-23 | wrong | -7.507 | 0.242 | -0.936 | 95.78 | 0.07 | 0.80 | 3.35 | 0 |
+| first | peak-23 | center | -4.861 | 1.612 | 0.916 | 89.94 | 4.77 | 1.54 | 3.75 | 12 |
+| first | peak-23 | full | -4.961 | 1.716 | 1.877 | 85.22 | 4.93 | 5.88 | 3.97 | 12 |
+| first | peak-23 | swapped | -4.990 | 1.627 | -1.774 | 86.50 | 4.45 | 5.28 | 3.77 | 0 |
 | last | 3.25B | wide | -0.105 | 1.688 | 2.573 | 6.70 | 19.30 | 44.84 | 29.16 | 12 |
 | last | 2.20B | standard | 1.265 | -0.029 | 0.008 | 80.00 | 0.03 | 0.01 | 19.96 | 7 |
 | last | 2.20B | keys | 1.875 | -0.033 | 0.065 | 81.71 | 0.04 | 0.08 | 18.16 | 9 |
@@ -54879,6 +54909,12 @@ Time and token totals cover all 768 prompts per order. Buffers sum model, adapte
 | last | guided-23 | both | -6.949 | 0.692 | 1.883 | 94.50 | 0.47 | 3.44 | 1.60 | 12 |
 | last | guided-23 | reverse | -7.024 | 0.691 | -1.866 | 94.64 | 0.46 | 3.31 | 1.59 | 0 |
 | last | guided-23 | wrong | -6.890 | 0.176 | -0.720 | 97.31 | 0.04 | 0.54 | 2.11 | 0 |
+| last | peak-23 | standard | -7.796 | 0.462 | 0.278 | 97.80 | 0.18 | 0.07 | 1.95 | 12 |
+| last | peak-23 | keys | -7.331 | 0.619 | 0.804 | 95.54 | 0.34 | 0.58 | 3.53 | 12 |
+| last | peak-23 | values | -8.106 | 0.541 | 0.847 | 97.83 | 0.22 | 0.54 | 1.41 | 12 |
+| last | peak-23 | both | -8.091 | 0.678 | 1.278 | 96.25 | 0.34 | 1.19 | 2.21 | 12 |
+| last | peak-23 | reverse | -8.089 | 0.681 | -1.270 | 96.28 | 0.35 | 1.18 | 2.20 | 0 |
+| last | peak-23 | wrong | -8.247 | 0.179 | -1.063 | 96.71 | 0.03 | 0.83 | 2.43 | 0 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

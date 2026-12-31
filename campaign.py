@@ -735,6 +735,7 @@ def sequence_jobs():
                             import dense_turn_fit
                             import dense_turn_trial
                             import dense_value_lesson
+                            import dense_value_order
                             import dense_value_probe
                             import dense_value_score
                             import dense_value_trial
@@ -1415,6 +1416,7 @@ def sequence_jobs():
                                     yield from dense_value_lesson.jobs()
                                     yield from dense_value_write.jobs()
                                     yield from dense_value_trial.jobs()
+                                    yield from dense_value_order.jobs()
                                     yield from policy[6:10]
                                     yield from policy[28:30]
                                     yield from clamps[2:]

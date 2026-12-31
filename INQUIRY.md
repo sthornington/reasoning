@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**Supplying the shared attention values changed actual decisions on just one student.** [Guided solved 82 of 96 conflicts with its opening verdicts. Peak solved one](#what-happens-if-we-change-the-part-both-questions-share). This intervention still required a 3.25B donor and two versions of the question.
+
 **Both 2.63B students can start a reply, yet neither changed its decision reliably after the transfer.** [The first panel shows how a strong preference for NO overwhelms the comparison](#why-does-the-model-keep-answering-no). We are testing whether a small edit to the attention weights can restore complete answers on a single question.
 
 **We transferred a change in the comparison score on 192 of 192 conflicting pairs.** [The 2.20B student still chose neither YES nor NO](#what-can-a-change-of-month-tell-us-about-attention). This required a 3.25B donor and both versions of the question. The independent student remains far from the target.
@@ -13184,7 +13186,27 @@ Moving a score from −9 to −5 would put the two questions in the right order 
 
 **The same failure repeated at the other twelve stations.** On Guided the value change improved the score ordering from 79 to 96 of 96 conflicts. The signed score more than doubled from +0.78 to +1.73. The preference for NO still accounted for 95.54% of squared scores. Combining the two sets, Guided ordered 191 of 192 conflicts correctly with the transfer and solved zero with its opening tokens. Wide solved 156. The [measurements for each control](reports/cognition.md) include both batch orders.
 
-The [next test](ACTIVATIONS.md#can-a-single-student-learn-the-change-and-the-shared-context) transfers the shared part alone, both parts together or the full values with the two questions swapped. We also fit small changes to the 25 value projections from the first twelve stations. Each student then has to answer by itself on the other twelve stations, including the card number and depth. This edit adds 409,600 parameters. We still need to establish whether the student benefits from them.
+On Peak the same change improved the ordering from 36 to 71 on the second set. The signed score rose from +0.28 to +0.85, with 97.83% of squared scores still attributable to the preference for NO. The combined two-set change was from 76 to 142 correct orderings, again with zero conflicts solved. On both students, reversing the donor's change in both keys and values reversed the sign of the conflict score at all twelve stations in the second set. This helps identify a signal sensitive to the evidence. It has yet to produce usable decisions in the smaller model.
+
+### What happens if we change the part both questions share?
+
+At each position we can describe a pair of attention values by their average and their difference. The earlier intervention kept the student's average. We [tested the complementary intervention](ACTIVATIONS.md#can-a-single-student-learn-the-change-and-the-shared-context) on the first twelve stations. At each of 25 layers, we kept the difference that the student computed at that layer and supplied the average from Wide. Changes at earlier layers can affect the difference computed later.
+
+| Attention values from Wide | Guided conflicts /96 | Peak conflicts /96 | Guided same answer /96 | Peak same answer /96 |
+|---|---:|---:|---:|---:|
+| None | 0 | 0 | 48 | 48 |
+| Difference only | 0 | 0 | 48 | 48 |
+| Average only | 82 | 1 | 50 | 48 |
+| Full values | 91 | 4 | 54 | 48 |
+| Full values, questions switched | 0 | 0 | 53 | 48 |
+
+Each count requires correct opening tokens for both questions in both batch orders. Wide itself scored 74 on conflicts and 63 on questions with the same answer. Guided with the full transfer solved more conflicts than Wide while missing more same-answer pairs. The full transfer gained nine conflicts over the average alone on Guided and three on Peak. Both missed the minimum gain of twelve specified in advance.
+
+In Guided the preference for NO dropped from 96.79% of squared verdict scores to 37.89% when we supplied only the shared part. Supplying the full values cut it to 28.39%. In Peak it stayed at 85.22% even with full transfer. Giving each question the other question's donor values reversed the comparison and erased all the conflict successes. This links the change to the content of the values.
+
+The shared part includes the question wording and the evidence. It can contain information about how the two versions of the question are related. This experiment cannot tell us how well a fixed correction would work. It also counts only opening tokens, so a wrong measurement later in the answer is still possible.
+
+We use activations from the first twelve stations to fit changes to 25 value projections, adding 409,600 parameters. At evaluation the saved student sees one question at a time. It must include the right card number and measurement. We also [test changed wording and reversed comparisons](ACTIVATIONS.md#can-the-independent-value-edit-handle-reversed-questions). The 120B teacher solved all four variants in 48 of 96 groups at the short budget and 78 at the longer budget.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

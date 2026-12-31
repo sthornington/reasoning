@@ -42,6 +42,7 @@ import dense_station_report as station
 import dense_sufficiency_fit as sufficiency
 import dense_value_lesson as value_lesson
 import dense_value_modes as value_modes
+import dense_value_order as value_order
 import dense_value_trial as value_trial
 from followups import row
 
@@ -216,4 +217,5 @@ def report():
         *value_lesson.report(),
         *value_trial.report(),
         *value_modes.report(),
+        *value_order.report(),
     ]

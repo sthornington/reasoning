@@ -106,3 +106,22 @@ class Trace(unittest.TestCase):
             self.assertEqual(energy, [128, 144, 256, 0])
         with self.assertRaises(ValueError):
             modes.split([1] * 32, [design[0]] * 32)
+
+    def test_transfer_needs_both_directions_and_unrelated_target(self):
+        import dense_value_order as order
+
+        shared = set(range(12))
+        good = {"quartets": shared, "solved": set(range(48))}
+        old = {"quartets": set(), "solved": {0, 2}}
+        table = {order.JOINT: old, fit.FULL: good, fit.SHAM: old}
+        self.assertTrue(order.passed(table))
+        self.assertFalse(order.passed({**table, fit.SHAM: good}))
+        self.assertFalse(
+            order.passed(
+                {
+                    **table,
+                    order.JOINT: {**old, "solved": {i for i in range(48) if i & 2}},
+                }
+            )
+        )
+        self.assertEqual(len({w.marker for w in order.jobs()}), 10)
