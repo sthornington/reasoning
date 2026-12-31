@@ -718,7 +718,9 @@ def sequence_jobs():
                             import dense_scale_cut_trial
                             import dense_scale_export
                             import dense_scale_fit
+                            import dense_scale_location_trial
                             import dense_scale_pack
+                            import dense_scale_tail
                             import dense_scale_train
                             import dense_scale_trial
                             import dense_search_check
@@ -777,6 +779,7 @@ def sequence_jobs():
                             import dense_switch_quiet
                             import dense_switch_quiet_trial
                             import dense_switch_reason
+                            import dense_switch_reason_controls
                             import dense_switch_repeat
                             import dense_switch_repeat_trace
                             import dense_switch_replay
@@ -1641,8 +1644,13 @@ def sequence_jobs():
                                     for suite in dense_scale_cut_trial.MODES:
                                         yield from dense_scale_cut_trial.jobs(suite)
                                     yield from dense_switch_reason.jobs()
+                                    yield from dense_scale_tail.jobs()
                                     yield from dense_scale_cut_trace.jobs()
+                                    yield from dense_scale_location_trial.prepare()
+                                    for suite in dense_scale_location_trial.MODES:
+                                        yield from dense_scale_location_trial.jobs(suite)
                                     yield from dense_switch_repeat.jobs("teacher")
+                                    yield from dense_switch_reason_controls.jobs()
                                     yield from dense_switch_repeat.jobs(dense_switch_replay.LONG)
                                     yield from dense_compare_lead.jobs()
                                     yield from dense_switch_trial.jobs(dense_switch_trial.LONG)

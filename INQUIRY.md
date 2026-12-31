@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
+**[The protected 2.98B edit gained three games and lost five unaided pairs](#does-the-comparison-edit-generalize-to-reasoning-and-games).** The [next four cuts](#do-the-weights-look-different-when-we-sample-earlier-tokens) test whether the information at the changed premise can guide compression. Each file has 2,278,835,968 parameters and costs 1,097,882,240 bytes with its adapter.
+
 **[The 2.28B model lost the ability to follow many changes of premise](#what-survived-the-cut-to-228b).** We cut file size by 21.4%. Fitting the scales of surviving weights roughly halved the average error inside individual layers. On the first panel it answered both sides of only eleven of 192 premise changes correctly, down from 42. It also lost all 88 teacher searches that the uncut control solved. The [broader uncut comparison](#does-removing-only-padding-preserve-behavior) also showed a large gap between the 2.98B and 3.25B students on games.
 
-**[Protecting unrelated inputs and reducing the write to a quarter](#could-we-keep-the-puzzle-gain-and-protect-tool-use) preserved all 88 searches and 41 readings shared by the teacher and unedited student.** It gained one search. That still leaves 99 teacher searches and seven readings unsolved. It raised the number of correct replies on two comparison panels but lost 19 individual replies across them. This is a candidate for independent checks.
+**[Protecting unrelated inputs and reducing the write to a quarter](#could-we-keep-the-puzzle-gain-and-protect-tool-use) preserved all 88 searches and 41 readings shared by the teacher and unedited student.** It gained one search. That still leaves 99 teacher searches and seven readings unsolved. It raised the number of correct replies on two comparison panels but lost 19 individual replies across them. The [broader check](#does-the-comparison-edit-generalize-to-reasoning-and-games) found additional losses.
 
 **[The two-channel gain repeated on new comparisons, but the edit failed the tool-use test](#did-the-parcel-gain-repeat)**. It improved fresh parcel answers from 74 to 90 of 96. It also [lost 55 of the original student’s 88 successful teacher searches](#what-did-the-two-channel-edit-cost-on-tools) and gained two. We kept the unedited student as the reference.
 
@@ -1606,6 +1608,34 @@ The students chose identical tests in the same order in 20 games. The smaller fi
 The 3.25B model already chose every token of the fixed opening independently on these games. Substituting the smaller model's opening instead changed 86 choices. The larger student still got all 48 orders right when we removed spaces. It gained six exact wins and lost ten. Its exact pairs fell from ten to seven. The opening can change compliance with the reply format while leaving the order intact.
 
 The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 MiB of named buffers. Unmodified play took 97,943 tokens and 129.89 seconds of request time. The 2.98B deployment saved 126,220,288 bytes, about 8.3%, and 5.68 seconds on this run. All three players operated independently. This is one family of three-button games. [Full results](reports/cognition.md) include the reset checks.
+
+### Does the comparison edit generalize to reasoning and games?
+
+**The protected edit solved three extra games but lost five previously solved unaided pairs.** Both request orders had to agree for each success. The unedited 2.98B student solved two of the teacher's 24 games. The protected quarter edit kept both games and solved three more. On unaided reasoning it kept 24 of 29 and gained three. That left 27 of 79, including zero of sixteen logic pairs. Its supplied-evidence total rose from eight to nine out of sixteen while only five of the original eight survived.
+
+| Model | Teacher unaided /79 | Unaided gained / lost | Supplied evidence /16 | Evidence gained / lost | Games /24 | Games gained / lost |
+|---|---:|---:|---:|---:|---:|---:|
+| 3.25B counterpart | 44 | — | 14 | — | 16 | — |
+| 2.98B reference | 29 | — | 8 | — | 2 | — |
+| Protected quarter | 27 | 3 / 5 | 9 | 4 / 3 | 5 | 3 / 0 |
+| Unprotected quarter | 31 | 6 / 4 | 10 | 4 / 2 | 2 | 1 / 1 |
+
+The prediction that protection would cost fewer unaided pairs failed. The unprotected quarter lost 4 of the original 29, compared with five for the protected quarter. Gains and losses compare each edit with the 2.98B reference on the same cases. These familiar panels cannot validate generalization to unseen tasks. The [matched controls](ACTIVATIONS.md#could-storage-or-silencing-alone-explain-the-game-gains) test how many gains came from changing the stored representation or silencing the old channels. We have already seen a change of adapter storage move the game score even when the update was mathematically equivalent.
+
+### Do the weights look different when we sample earlier tokens?
+
+The 2.28B cuts in the [previous test](#what-survived-the-cut-to-228b) used the state just before the answer. To test whether that misses useful paths, we [sampled six positions](ACTIVATIONS.md#can-a-fit-that-sees-the-premise-token-keep-a-decision-at-228b), including the first token that changes when the premise flips. The three direct comparisons retain the same groups in the same order. They change only the scale fields that already exist in the surviving down projections. The fourth version also lets the sampled activations determine which groups to keep.
+
+| Fit on the same 48 training pairs | Groups replaced /437 | Corrections reaching the 50% limit /1,230,592 |
+|---|---:|---:|
+| Final position only | 0 | 366,587 |
+| Six positions, paired correctly | 0 | 219,432 |
+| Six positions, differences between unrelated pairs | 0 | 309,998 |
+| Six positions, paired correctly and groups selected again | 93 | 188,810 |
+
+The broader objective picked different groups in every layer, replacing 21.3% of the retained groups overall. This comparison with the previous mask changes both the calibration sample and the positions. Fewer corrections reached the limit. Neither count establishes that the model retained the skill.
+
+**A sampling issue matters for interpretation.** The question direction was tied to the way we generated measurements. All twelve histories with enough evidence to answer in each CPU sample called for NO. The [GPU replay](ACTIVATIONS.md#balance-the-decision-after-supplying-the-missing-card) includes the reversed instructions on those same names. A model must answer both directions correctly to earn a verdict pair. The autonomous search and reading panels are scored separately.
 
 ### What survived the cut to 2.28B?
 

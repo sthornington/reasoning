@@ -60809,6 +60809,68 @@ Compare teacher successes retained with Eight and locate the first failed step o
 | late | 0 | 0 | 0 | 13 | 17 | 0 | 9 | 0 | 1 | 48 |
 | both | 0 | 0 | 0 | 22 | 38 | 0 | 16 | 0 | 0 | 12 |
 
+**Does the guarded comparison edit preserve broader reasoning?** [Protocol](ACTIVATIONS.md#can-the-quarter-strength-edit-preserve-the-other-skills). Both orders must pass. Changes count teacher successes only.
+
+| Edit | Reference | Skill | Teacher | Solved | Before | After | Both | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| guard-quarter | eight | balance | 15 | 10 | 12 | 10 | 10 | 0 | 2 | 3 |
+| guard-quarter | parent | balance | 15 | 10 | 14 | 10 | 10 | 0 | 4 | 1 |
+| guard-quarter | eight | order | 16 | 5 | 5 | 5 | 3 | 2 | 2 | 9 |
+| guard-quarter | parent | order | 16 | 5 | 12 | 5 | 3 | 2 | 9 | 2 |
+| guard-quarter | eight | grid | 16 | 11 | 10 | 11 | 10 | 1 | 0 | 5 |
+| guard-quarter | parent | grid | 16 | 11 | 15 | 11 | 11 | 0 | 4 | 1 |
+| guard-quarter | eight | evidence | 16 | 9 | 8 | 9 | 5 | 4 | 3 | 4 |
+| guard-quarter | parent | evidence | 16 | 9 | 14 | 9 | 7 | 2 | 7 | 0 |
+| guard-quarter | eight | logic | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| guard-quarter | parent | logic | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| guard-quarter | eight | riddle | 13 | 0 | 1 | 0 | 0 | 0 | 1 | 12 |
+| guard-quarter | parent | riddle | 13 | 0 | 2 | 0 | 0 | 0 | 2 | 11 |
+| guard-quarter | eight | rule | 3 | 3 | 1 | 1 | 1 | 0 | 0 | 2 |
+| guard-quarter | parent | rule | 3 | 3 | 1 | 1 | 1 | 0 | 0 | 2 |
+| guard-quarter | eight | unaided | 79 | 29 | 29 | 27 | 24 | 3 | 5 | 47 |
+| guard-quarter | parent | unaided | 79 | 29 | 44 | 27 | 25 | 2 | 19 | 33 |
+| guard-quarter | eight | games | 24 | 5 | 2 | 5 | 2 | 3 | 0 | 19 |
+| guard-quarter | parent | games | 24 | 5 | 16 | 5 | 3 | 2 | 13 | 6 |
+| guard-quarter | eight | draw 1 | 39 | 12 | 13 | 11 | 10 | 1 | 3 | 25 |
+| guard-quarter | parent | draw 1 | 39 | 12 | 22 | 11 | 11 | 0 | 11 | 17 |
+| guard-quarter | eight | draw 2 | 40 | 17 | 16 | 16 | 14 | 2 | 2 | 22 |
+| guard-quarter | parent | draw 2 | 40 | 17 | 22 | 16 | 14 | 2 | 8 | 16 |
+| quarter | eight | balance | 15 | 12 | 12 | 12 | 12 | 0 | 0 | 3 |
+| quarter | parent | balance | 15 | 12 | 14 | 12 | 12 | 0 | 2 | 1 |
+| quarter | eight | order | 16 | 7 | 5 | 7 | 3 | 4 | 2 | 7 |
+| quarter | parent | order | 16 | 7 | 12 | 7 | 6 | 1 | 6 | 3 |
+| quarter | eight | grid | 16 | 10 | 10 | 10 | 9 | 1 | 1 | 5 |
+| quarter | parent | grid | 16 | 10 | 15 | 10 | 10 | 0 | 5 | 1 |
+| quarter | eight | evidence | 16 | 10 | 8 | 10 | 6 | 4 | 2 | 4 |
+| quarter | parent | evidence | 16 | 10 | 14 | 10 | 8 | 2 | 6 | 0 |
+| quarter | eight | logic | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| quarter | parent | logic | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| quarter | eight | riddle | 13 | 0 | 1 | 0 | 0 | 0 | 1 | 12 |
+| quarter | parent | riddle | 13 | 0 | 2 | 0 | 0 | 0 | 2 | 11 |
+| quarter | eight | rule | 3 | 4 | 1 | 2 | 1 | 1 | 0 | 1 |
+| quarter | parent | rule | 3 | 4 | 1 | 2 | 1 | 1 | 0 | 1 |
+| quarter | eight | unaided | 79 | 33 | 29 | 31 | 25 | 6 | 4 | 44 |
+| quarter | parent | unaided | 79 | 33 | 44 | 31 | 29 | 2 | 15 | 33 |
+| quarter | eight | games | 24 | 2 | 2 | 2 | 1 | 1 | 1 | 21 |
+| quarter | parent | games | 24 | 2 | 16 | 2 | 1 | 1 | 15 | 7 |
+| quarter | eight | draw 1 | 39 | 15 | 13 | 14 | 11 | 3 | 2 | 23 |
+| quarter | parent | draw 1 | 39 | 15 | 22 | 14 | 13 | 1 | 9 | 16 |
+| quarter | eight | draw 2 | 40 | 18 | 16 | 17 | 14 | 3 | 2 | 21 |
+| quarter | parent | draw 2 | 40 | 18 | 22 | 17 | 16 | 1 | 6 | 17 |
+
+Reported buffers and timed calls. Repeat checks agreement between orders.
+
+| File | Order | MiB | Seconds | Tokens | Repeat |
+|---|---|---:|---:|---:|---:|
+| parent | first | 3,585.46 | 259.99 | 188909 | yes |
+| parent | mixed | 3,585.46 | 267.83 | 188909 | yes |
+| eight | first | 3,464.13 | 248.06 | 175399 | yes |
+| eight | mixed | 3,464.13 | 259.41 | 175399 | yes |
+| guard-quarter | first | 3,464.30 | 247.54 | 176896 | yes |
+| guard-quarter | mixed | 3,464.30 | 259.52 | 176896 | yes |
+| quarter | first | 3,464.30 | 246.54 | 174069 | yes |
+| quarter | mixed | 3,464.30 | 263.94 | 174069 | yes |
+
 **What does fitting the surviving block scales preserve at 2.28B?** [Protocol](ACTIVATIONS.md#can-surviving-packed-weights-reconstruct-a-removed-branch-at-228b). Padded and Pair are the original uncut controls. Pair activates the protected quarter edit. All six smaller files keep 19 of 33 groups in the first 23 layers. Cut leaves surviving blocks unchanged. Fit corrects existing output scales. Rotate assigns those corrections to other rows. The last column counts modified block scales.
 
 | File | Parameters | Bytes | Changed |
@@ -60993,6 +61055,17 @@ First failure on each of the 188 teacher searches. The first four columns cover 
 | cut-pair | 0 | 0 | 140 | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | fit-pair | 0 | 0 | 79 | 108 | 0 | 0 | 0 | 0 | 0 | 1 |
 | rotate-pair | 0 | 0 | 0 | 188 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Can earlier positions carry decisions at the same 2.28B budget?** [Protocol](ACTIVATIONS.md#can-a-fit-that-sees-the-premise-token-keep-a-decision-at-228b). All new fits use 24 comparison pairs and 24 evidence pairs. Last sees only the final position. Matched adds five earlier positions. Shuffled reassigns the second state in each contrast while retaining the same individual states. Reselect uses the matched objective to choose groups again.
+
+Replaced counts new surviving groups relative to the previous mask. Changed counts modified block scales. Limit counts fitted corrections reaching the bound. Padded and Pair below are the uncut controls. All four cuts use the padded adapter with the appropriate slice. Their gains and losses are measured against Padded.
+
+| File | Parameters | Bytes | Replaced | Changed | Limit |
+|---|---:|---:|---:|---:|---:|
+| last | 2278835968 | 1097882240 | 0 | 1229864 | 366587 |
+| matched | 2278835968 | 1097882240 | 0 | 1229517 | 219432 |
+| shuffled | 2278835968 | 1097882240 | 0 | 1229724 | 309998 |
+| reselect | 2278835968 | 1097882240 | 93 | 1229490 | 188810 |
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 

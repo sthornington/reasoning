@@ -71,6 +71,7 @@ import dense_route_repeat_audit as repeat_audit
 import dense_route_runtime_report as route_runtime
 import dense_route_start_report as route_start
 import dense_scale_cut_report as scale_cut
+import dense_scale_location_report as scale_position
 import dense_search_check as policy_check
 import dense_search_report as search_policy
 import dense_selector_report as selector
@@ -95,6 +96,7 @@ import dense_switch_pair_report as pair_deployment
 import dense_switch_product_report as product_reader
 import dense_switch_quiet_report as quiet_product
 import dense_switch_reason as guarded_reason
+import dense_switch_reason_controls as guarded_controls
 import dense_switch_repeat_report as repeat_reader
 import dense_switch_report as answer_forms
 import dense_switch_steps_report as step_guards
@@ -354,6 +356,8 @@ def report():
         *quiet_product.report(),
         *step_guards.report(),
         *guarded_reason.report(),
+        *guarded_controls.report(),
         *scale_cut.report(),
+        *scale_position.report(),
         *premise_exchange.report(),
     ]
