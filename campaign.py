@@ -580,6 +580,7 @@ def sequence_jobs():
                             import dense_opening_small
                             import dense_opening_trial
                             import dense_operand_axis
+                            import dense_operand_trial
                             import dense_option_replay
                             import dense_origin
                             import dense_output_path
@@ -1334,6 +1335,8 @@ def sequence_jobs():
                                     yield from ready_runs[6:10]
                                     yield selectors[11]
                                     yield from large_donor[:6]
+                                    operands = list(dense_operand_trial.jobs())
+                                    yield from operands[:5]
                                     yield from dense_evidence_capture.jobs()
                                     yield from large_donor[26:28]
                                     policy = list(dense_search_trial.sequence())
@@ -1352,6 +1355,8 @@ def sequence_jobs():
                                     yield ready_runs[30]
                                     yield from small_donor[6:10]
                                     yield from large_donor[6:10]
+                                    yield from operands[5:7]
+                                    yield operands[13]
                                     yield station_runs[44]
                                     yield from preservation[24:28]
                                     yield small_donor[26]
@@ -1381,6 +1386,7 @@ def sequence_jobs():
                                     for donor_batch in (small_donor, large_donor):
                                         yield from donor_batch[10:26]
                                         yield from donor_batch[28 if donor_batch is large_donor else 27:30]
+                                    yield from operands[7:13]
                                     yield from preservation[28:38]
                                     yield from station_runs[24:32]
                                     yield from station_runs[36:42]

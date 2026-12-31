@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**The 120B teacher supplied every training sign for the new comparison.** [Both 2.63B students learned the same weights as with verified labels](#what-did-the-120b-teacher-add). Guided solved 344 of 384 and Peak solved 262. The teacher solved all 384 with a longer budget. Its extra training examples helped Guided much more than Peak. Each student still lost some of its own previous successes on these questions.
+
 **Combining the signs helped on Guided and failed to beat the direct verdict on Peak.** [With the same switch, Guided solved 68 conflicting pairs versus 52 for the direct control](#does-the-product-beat-a-direct-verdict-with-the-same-switch). Peak solved 40 versus 41. We also [isolated a citation failure](#which-number-was-wrong-after-a-correct-verdict) that affected the two layouts differently.
 
 **The two narrow files learned a comparison from the wider student's paired answers.** [Guided improved from 163 to 295 correct replies and Peak from 112 to 258](#can-we-learn-the-comparison-from-the-donors-answers-alone). Both reproduced all 80 earlier comparison replies. The edit used the known question reversal and donor responses, with no correct labels supplied for the new task. The donor was 3.25B. The comparison with the larger teacher is separate.
@@ -12728,6 +12730,34 @@ The same tendencies appeared before the edit. A matching number does not show ho
 | Peak supervised direct | 18 | 1 |
 | Peak supervised product | 15 | 0 |
 | Peak product from Wide | 13 | 0 |
+
+### What did the 120B teacher add?
+
+**It supplied 58 more usable question pairs than Wide.** We [fixed the selection rule](ACTIVATIONS.md#what-can-a-larger-donor-add-to-the-paired-replies) before collecting the teacher's replies. We kept a pair when both answers were valid and the verdicts reversed with the relation word. The teacher and Wide agreed on all 134 pairs that both supplied. The 120B teacher supplied all 58 remaining pairs as well. Checking against the answer key after fitting showed that every retained sign was correct for both donors.
+
+The code supplied the reversal rule, the choice of layer, the switch and the arithmetic for combining the two signs. The donor supplied verdicts. We did not copy the teacher’s internal activations or ask a model to generate the weights. Replacing the verified labels with the 120B verdicts reproduced the dense file and all five adapters byte for byte on each layout. The reloaded product also reproduced all 768 station replies in both generation orders on each layout. This is one intervention with two ways to supply the same targets.
+
+**The extra pairs helped one layout substantially.** The 384 scored questions cover twelve stations excluded from fitting. Both student files have a 24-token limit. Complete replies require the correct verdict, card and measurement. Every question has both reports.
+
+| File | Complete /384 | Conflict pairs /96 | All eight replies /24 | All 32 at a station /12 |
+|---|---:|---:|---:|---:|
+| Teacher at 24 tokens | 376 | 95 | 23 | 7 |
+| Teacher at 768 tokens | 384 | 96 | 24 | 12 |
+| Guided from Wide | 295 | 48 | 1 | 0 |
+| Guided from 120B | 344 | 68 | 6 | 0 |
+| Peak from Wide | 258 | 42 | 0 | 0 |
+| Peak from 120B | 262 | 40 | 0 | 0 |
+
+Switching from Wide to 120B gave Guided 56 newly correct replies and cost it seven. It gained 20 complete conflict pairs and lost none. Peak gained nine replies and lost five. It gained one complete conflict pair and lost three. Having more correct training signs did not consistently help the hardest cases.
+
+| 120B-trained file | Gained vs Joint | Lost vs Joint | Teacher successes missed at 24 | Extra at 24 | Teacher successes missed at 768 |
+|---|---:|---:|---:|---:|---:|
+| Guided | 186 | 5 | 40 | 8 | 40 |
+| Peak | 156 | 6 | 121 | 7 | 122 |
+
+**Deployment stayed constant.** Each student contains 2,632,359,936 parameters in 1,259,986,304 bytes including its adapter. Reported runtime buffers total 3,334.12 MiB per student. First-pass times for all 768 prompts were 26.30 and 25.59 seconds on the GB10. The teacher used 132.86 seconds at the short budget and 868.23 seconds at the long one. These are batch times with different inference engines. The previous 80 comparison replies stayed identical on both files.
+
+This transfers a constrained task into students already trained on related problems. It leaves a large gap on [complete, consistent decisions](#which-number-was-wrong-after-a-correct-verdict). We are testing [operand order](ACTIVATIONS.md#does-the-comparison-track-the-order-of-its-operands) separately from [knowing when to request evidence](ACTIVATIONS.md#can-a-second-edit-change-when-to-search-while-keeping-the-comparison). Neither the teacher’s perfect score on this panel nor the students’ gains establish intelligence conservation.
 
 ### Does getting a valid answer back mean the reasoning survived?
 

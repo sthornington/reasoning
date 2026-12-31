@@ -9,6 +9,7 @@ import dense_digit_report as digits
 import dense_evidence_capture as evidence_states
 import dense_finish_context_report as endpoint
 import dense_inherit_report as inherit
+import dense_operand_report as operands
 import dense_pair_report as pair_scan
 import dense_polar_report as polar
 import dense_preserve_report as preserve
@@ -176,4 +177,5 @@ def report():
         *evidence_states.report(),
         *search_policy.report(),
         *policy_check.report(),
+        *operands.report(),
     ]

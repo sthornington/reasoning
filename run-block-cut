@@ -48,6 +48,10 @@ elif [[ "${1:-}" == "--evidence-states" ]]; then
     script=dense_evidence_states.py
     ram=1750m
     shift
+elif [[ "${1:-}" == "--operands" ]]; then
+    script=dense_operand_trial.py
+    ram=1750m
+    shift
 elif [[ "${1:-}" == "--search-fit" ]]; then
     script=dense_search_fit.py
     shift
