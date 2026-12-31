@@ -61019,6 +61019,39 @@ Reported buffers and timed calls. Repeat checks agreement between orders.
 | padded | eight | draw 2 | 40 | 16 | 16 | 16 | 0 | 0 | 24 |
 | guard-quarter | padded | draw 2 | 40 | 16 | 16 | 14 | 2 | 2 | 22 |
 | quarter | padded | draw 2 | 40 | 16 | 17 | 14 | 3 | 2 | 21 |
+| muted | eight | balance | 15 | 12 | 12 | 12 | 0 | 0 | 3 |
+| guard-quarter | muted | balance | 15 | 12 | 10 | 10 | 0 | 2 | 3 |
+| quarter | muted | balance | 15 | 12 | 12 | 12 | 0 | 0 | 3 |
+| muted | eight | order | 16 | 5 | 5 | 4 | 1 | 1 | 10 |
+| guard-quarter | muted | order | 16 | 5 | 5 | 3 | 2 | 2 | 9 |
+| quarter | muted | order | 16 | 5 | 7 | 4 | 3 | 1 | 8 |
+| muted | eight | grid | 16 | 10 | 10 | 10 | 0 | 0 | 6 |
+| guard-quarter | muted | grid | 16 | 10 | 11 | 10 | 1 | 0 | 5 |
+| quarter | muted | grid | 16 | 10 | 10 | 9 | 1 | 1 | 5 |
+| muted | eight | evidence | 16 | 8 | 9 | 7 | 2 | 1 | 6 |
+| guard-quarter | muted | evidence | 16 | 9 | 9 | 5 | 4 | 4 | 3 |
+| quarter | muted | evidence | 16 | 9 | 10 | 7 | 3 | 2 | 4 |
+| muted | eight | logic | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| guard-quarter | muted | logic | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| quarter | muted | logic | 16 | 0 | 0 | 0 | 0 | 0 | 16 |
+| muted | eight | riddle | 13 | 1 | 1 | 1 | 0 | 0 | 12 |
+| guard-quarter | muted | riddle | 13 | 1 | 0 | 0 | 0 | 1 | 12 |
+| quarter | muted | riddle | 13 | 1 | 0 | 0 | 0 | 1 | 12 |
+| muted | eight | rule | 3 | 1 | 1 | 1 | 0 | 0 | 2 |
+| guard-quarter | muted | rule | 3 | 1 | 1 | 1 | 0 | 0 | 2 |
+| quarter | muted | rule | 3 | 1 | 2 | 1 | 1 | 0 | 1 |
+| muted | eight | unaided | 79 | 29 | 29 | 28 | 1 | 1 | 49 |
+| guard-quarter | muted | unaided | 79 | 29 | 27 | 24 | 3 | 5 | 47 |
+| quarter | muted | unaided | 79 | 29 | 31 | 26 | 5 | 3 | 45 |
+| muted | eight | games | 24 | 2 | 2 | 2 | 0 | 0 | 22 |
+| guard-quarter | muted | games | 24 | 2 | 5 | 2 | 3 | 0 | 19 |
+| quarter | muted | games | 24 | 2 | 2 | 1 | 1 | 1 | 21 |
+| muted | eight | draw 1 | 39 | 13 | 14 | 13 | 1 | 0 | 25 |
+| guard-quarter | muted | draw 1 | 39 | 14 | 11 | 10 | 1 | 4 | 24 |
+| quarter | muted | draw 1 | 39 | 14 | 14 | 12 | 2 | 2 | 23 |
+| muted | eight | draw 2 | 40 | 16 | 15 | 15 | 0 | 1 | 24 |
+| guard-quarter | muted | draw 2 | 40 | 15 | 16 | 14 | 2 | 1 | 23 |
+| quarter | muted | draw 2 | 40 | 15 | 17 | 14 | 3 | 1 | 22 |
 
 Gains and losses are measured against Eight. Shared counts the exact changes also observed with the indicated control.
 
@@ -61046,6 +61079,28 @@ Gains and losses are measured against Eight. Shared counts the exact changes als
 | quarter | padded | draw 1 | 3 | 0 | 2 | 0 |
 | guard-quarter | padded | draw 2 | 2 | 0 | 2 | 0 |
 | quarter | padded | draw 2 | 3 | 0 | 2 | 0 |
+| guard-quarter | muted | balance | 0 | 0 | 2 | 0 |
+| quarter | muted | balance | 0 | 0 | 0 | 0 |
+| guard-quarter | muted | order | 2 | 0 | 2 | 1 |
+| quarter | muted | order | 4 | 1 | 2 | 1 |
+| guard-quarter | muted | grid | 1 | 0 | 0 | 0 |
+| quarter | muted | grid | 1 | 0 | 1 | 0 |
+| guard-quarter | muted | evidence | 4 | 1 | 3 | 0 |
+| quarter | muted | evidence | 4 | 2 | 2 | 0 |
+| guard-quarter | muted | logic | 0 | 0 | 0 | 0 |
+| quarter | muted | logic | 0 | 0 | 0 | 0 |
+| guard-quarter | muted | riddle | 0 | 0 | 1 | 0 |
+| quarter | muted | riddle | 0 | 0 | 1 | 0 |
+| guard-quarter | muted | rule | 0 | 0 | 0 | 0 |
+| quarter | muted | rule | 1 | 0 | 0 | 0 |
+| guard-quarter | muted | unaided | 3 | 0 | 5 | 1 |
+| quarter | muted | unaided | 6 | 1 | 4 | 1 |
+| guard-quarter | muted | games | 3 | 0 | 0 | 0 |
+| quarter | muted | games | 1 | 0 | 1 | 0 |
+| guard-quarter | muted | draw 1 | 1 | 0 | 3 | 0 |
+| quarter | muted | draw 1 | 3 | 1 | 2 | 0 |
+| guard-quarter | muted | draw 2 | 2 | 0 | 2 | 1 |
+| quarter | muted | draw 2 | 3 | 0 | 2 | 1 |
 
 Reported runtime buffers and timed calls.
 
@@ -61053,6 +61108,8 @@ Reported runtime buffers and timed calls.
 |---|---|---:|---:|---:|---:|
 | padded | first | 3,464.30 | 257.44 | 178586 | yes |
 | padded | mixed | 3,464.30 | 266.46 | 178586 | yes |
+| muted | first | 3,464.30 | 249.00 | 170736 | yes |
+| muted | mixed | 3,464.30 | 262.40 | 170736 | yes |
 
 **What does fitting the surviving block scales preserve at 2.28B?** [Protocol](ACTIVATIONS.md#can-surviving-packed-weights-reconstruct-a-removed-branch-at-228b). Padded and Pair are the original uncut controls. Pair activates the protected quarter edit. All six smaller files keep 19 of 33 groups in the first 23 layers. Cut leaves surviving blocks unchanged. Fit corrects existing output scales. Rotate assigns those corrections to other rows. The last column counts modified block scales.
 
@@ -63066,6 +63123,17 @@ Solved includes successes outside the teacher’s set. Shared, gained and lost r
 | fit | other | reading | 48 | 0 | 6 | 0 | 0 | 0 | 6 | 42 | 2979.56 | 14.36 |
 | own | other | search | 188 | 0 | 0 | 0 | 0 | 0 | 0 | 188 | 2979.56 | 14.36 |
 | own | other | reading | 48 | 0 | 4 | 0 | 0 | 0 | 4 | 44 | 2979.56 | 14.36 |
+
+**Do the refits fail before the first search?** On the 188 teacher searches, the first four columns classify failures on the first turn. Right request means the first call used the required source and key. Search counts final successes. The last five columns concern the 48 supplied readings. Extra counts unnecessary lookups. Answered counts formatted answers, including wrong ones. Read counts correct answers with supporting evidence. Padded is the uncut 2.98B model. All other files are 2.28B.
+
+| File | Wrong source | Wrong key | Early | Bad format | Right request | Search | Invalid | Timeout | Extra | Answered | Read |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 35 | 0 | 14 | 0 | 139 | 88 | 1 | 0 | 0 | 47 | 41 |
+| fit | 0 | 0 | 75 | 113 | 0 | 0 | 31 | 0 | 0 | 17 | 6 |
+| own | 0 | 0 | 18 | 170 | 0 | 0 | 36 | 4 | 0 | 8 | 4 |
+| half | 0 | 0 | 66 | 122 | 0 | 0 | 32 | 0 | 0 | 16 | 6 |
+| finish | 0 | 0 | 0 | 188 | 0 | 0 | 19 | 29 | 0 | 0 | 0 |
+| other | 0 | 0 | 0 | 188 | 0 | 0 | 20 | 28 | 0 | 0 | 0 |
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 

@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[Two game wins survived both controls](#did-silencing-the-channels-explain-the-extra-wins)** at 2.98B, with two fewer unaided successes overall. At 2.28B the first failure is often much earlier. The [unchanged cut](#where-did-the-first-independent-lookup-fail) made no correct opening request on 188 teacher searches.
+
 **[The comparison gain repeated and the reading test failed](#did-the-gains-survive-the-reading-and-search-checks).** At 2.28B the stronger refit solved both sides of 56 premise changes, up from one. The 120B teacher solved all 192 with a longer allowance. Both refits lost every supplied reading the compact model had solved. Neither solved any of the teacher’s 188 searches.
 
 **[Two weight edits eliminated all 95 timeouts](#did-suppressing-the-edit-after-answers-work).** The better control still lost 63 answers the 2.28B model had solved. It scored 136 of 288 on the three changed tasks, below the unchanged model’s 143. [The original edit](#how-much-did-two-channels-change-the-result-inside-the-model) was already unusually strong before the first route answer.
@@ -1648,6 +1650,19 @@ The prediction that protection would cost fewer unaided pairs failed. The unprot
 
 The equal evidence totals conceal four cases lost and four gained. We therefore compare individual successes at the same physical cost before crediting an improvement.
 
+### Did silencing the channels explain the extra wins?
+
+**Two of the five games won by the protected file were missed by both controls.** The [silenced file](ACTIVATIONS.md#could-storage-or-silencing-alone-explain-the-game-gains) retained the same two games as the original 2.98B model and added none. Inactive slots had already accounted for the third win. The remaining two wins are candidates for replication. There are only 24 teacher wins in this test, and these games informed the analysis.
+
+| 2.98B model | Games /24 | Unaided /79 | Supplied evidence /16 |
+|---|---:|---:|---:|
+| Original | 2 | 29 | 8 |
+| With inactive adapter slots | 3 | 29 | 9 |
+| Two channels silenced | 2 | 29 | 9 |
+| Protected quarter-strength edit | 5 | 27 | 9 |
+
+The protected edit gained three unaided successes and lost five relative to either control. On evidence it gained four and lost four against each. The game improvement therefore fails the requirement to preserve other skills.
+
 ### Did the repair transfer to new problems?
 
 **It failed the transfer test.** We froze the two-channel edit and [drew 384 new questions](ACTIVATIONS.md#will-the-recipient-edit-transfer-to-new-problems). We changed the numbers in a familiar parcel comparison and added three other tasks. Each family has eight independent problems with twelve related variations. No fitting used these questions. Each file had the same direct 24-token allowance.
@@ -1728,6 +1743,21 @@ The half-strength version kept five of the previous six reading successes and ad
 | Alternative format | 5.628 | 0.590 | 0.521 |
 
 Both refits suppressed the change after an answer even though they trained on different answer formats. They also changed the opening in opposite directions relative to the original edit. This leaves the contribution of timing alone unresolved. A cleaner test would hold the first decision fixed while changing the same channels only on subsequent tokens.
+
+### Where did the first independent lookup fail?
+
+**No 2.28B version in this comparison started any of the 188 teacher searches with the right request.** We replayed the verified actions from each run, counting only the first failed step. Every model received the same tool definitions. The last two columns use the separate set of 48 teacher readings with evidence already supplied.
+
+| File | Wrong source or key | Premature answer | Invalid or unfinished | Correct opening | Completed searches | Formatted readings | Correct readings |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.98B with inactive slots | 35 | 14 | 0 | 139 | 88 | 47 | 41 |
+| 2.28B unchanged | 0 | 75 | 113 | 0 | 0 | 17 | 6 |
+| Original two-channel edit | 0 | 18 | 170 | 0 | 0 | 8 | 4 |
+| Half strength | 0 | 66 | 122 | 0 | 0 | 16 | 6 |
+| Requested format | 0 | 0 | 188 | 0 | 0 | 0 | 0 |
+| Alternative format | 0 | 0 | 188 | 0 | 0 | 0 | 0 |
+
+The last two files eliminated timeouts on comparisons but timed out on 29 and 28 supplied readings. Both the original cut and the later refits need attention. We are testing whether [suppressing the two gates on unrelated contexts](ACTIVATIONS.md#can-the-existing-silu-gates-suppress-an-edit-outside-a-decision) can protect existing actions. A [separate test of complete command prefixes](ACTIVATIONS.md#does-matching-a-whole-tool-command-change-the-first-action) targets what the original cut lost.
 
 ### Can the compact model still tell which premise changed?
 

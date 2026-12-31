@@ -721,12 +721,16 @@ def sequence_jobs():
                             import dense_scale_band_trial
                             import dense_scale_bridge_capture
                             import dense_scale_bridge_trial
+                            import dense_scale_command_trace
                             import dense_scale_curve
                             import dense_scale_cut_trace
                             import dense_scale_cut_trial
                             import dense_scale_export
                             import dense_scale_fit
                             import dense_scale_location_trial
+                            import dense_scale_offset_fit
+                            import dense_scale_offset_trace
+                            import dense_scale_offset_trial
                             import dense_scale_pack
                             import dense_scale_reader
                             import dense_scale_reader_sites
@@ -1689,7 +1693,12 @@ def sequence_jobs():
                                         yield from dense_scale_after_trial.jobs(suite)
                                     yield from dense_switch_reason_controls.jobs()
                                     yield from dense_scale_transfer.jobs(dense_scale_transfer.TEACHER)
+                                    yield from dense_scale_offset_trace.jobs()
+                                    yield dense_scale_offset_fit.job()
                                     yield from dense_scale_transfer.jobs(dense_scale_transfer.LONG)
+                                    for suite in dense_scale_offset_trial.MODES:
+                                        yield from dense_scale_offset_trial.jobs(suite)
+                                    yield from dense_scale_command_trace.jobs()
                                     yield from dense_switch_repeat.jobs(dense_switch_replay.LONG)
                                     yield from dense_compare_lead.jobs()
                                     yield from dense_switch_trial.jobs(dense_switch_trial.LONG)

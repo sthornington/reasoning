@@ -77,6 +77,7 @@ import dense_scale_bridge_report as scale_bridge
 import dense_scale_curve as scale_curve
 import dense_scale_cut_report as scale_cut
 import dense_scale_location_report as scale_position
+import dense_scale_offset_report as offset_report
 import dense_scale_reader as scale_reader
 import dense_scale_reader_sites as scale_reader_sites
 import dense_scale_recipient_trial as scale_recipient
@@ -379,5 +380,6 @@ def report():
         *scale_stop.report(),
         *after_impact.report(),
         *after_report.report(),
+        *offset_report.report(),
         *premise_exchange.report(),
     ]
