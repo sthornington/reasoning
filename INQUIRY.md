@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**The 120B teacher solved [all 240 supplied comparisons](#what-does-the-teacher-gain-from-deliberating) with deliberation.** At 24 tokens the same teacher solved 175 and Wide Dual solved 205. Even so, Wide Dual lost 32 of the direct teacher's successes and missed every complete group at equality.
+
 **A same-size placement recovered all 96 first decisions on simple numerical comparisons, then solved only 29 of 192 searches.** Layers 3 and 15 [retained all four answers together](#did-the-numerical-result-survive-physical-export) in each of 24 check groups. On autonomous tasks the file [lost many of the first calls](#did-preserving-the-weakest-verdict-help-complete-searches). The method recovered a narrow skill and left a large deficit in tool use.
 
 **Wide Dual cited the right number 240 times out of 240, yet changing an unrelated observation flipped 33 of its 120 matched decisions.** Every flip went in the direction expected if it used the extra number as the threshold. [The controlled reading test](#which-number-did-the-wider-student-compare-against) isolates a failure that predates the latest compression. More than one mechanism could explain this pattern.
@@ -11677,6 +11679,25 @@ Across all 60 groups, Worst loss gained one over Union and lost six. Resampling 
 
 Stability alone would give a misleading ranking. With the citations correct twice, Dual repeated a wrong verdict on just one pair of questions that differed only in the extra observation. Union did so on 19 pairs. The [directional breakdown](reports/cognition.md#does-the-student-use-the-relevant-record-at-and-around-a-tie) separates repeated errors from verdicts that flipped. These are new supplied cases. They differ in more ways than adding a second observation to the original numerical histories. The causal comparison is within each pair on this new panel.
 
+### What does the teacher gain from deliberating?
+
+**The 120B teacher solved all 240 supplied comparisons when allowed to deliberate. In direct mode it solved 175.** Wide Dual solved 205. All three runs cited the right card and measurement on every question. A correct citation did not guarantee that the model used the measurement correctly.
+
+| Model and mode | Correct /240 | Complete ties /12 | Tenths /24 | Whole units /24 | All groups /60 | Missed direct teacher answers /175 |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B direct | 175 | 7 | 0 | 12 | 19 | 0 |
+| 120B deliberating | 240 | 12 | 24 | 24 | 60 | 0 |
+| Wide Dual | 205 | 0 | 5 | 24 | 29 | 32 |
+| Contrast | 181 | 0 | 3 | 17 | 20 | 53 |
+| Union | 180 | 0 | 0 | 19 | 19 | 58 |
+| Signed | 169 | 0 | 1 | 14 | 15 | 71 |
+| Worst loss | 168 | 0 | 0 | 14 | 14 | 72 |
+| Minimum | 182 | 0 | 2 | 18 | 20 | 54 |
+
+Each group requires four correct answers and citations across two opposite questions and two versions of the unrelated record. Only the deliberating teacher handled every version. Reopening Wide Dual reproduced every answer. Its higher total than the direct teacher hides 32 losses and 62 gains. It missed seven complete groups that the direct teacher solved, all at equality.
+
+The direct teacher and students had a limit of 24 generated tokens. The teacher's second run enabled thinking and raised the limit to 768. It used 27,539 generated tokens across the panel, up from 2,400. Both mode and budget changed, so the experiment cannot identify the effect of extra tokens alone. These are simulated records on 12 development names. Neither retrieval skill nor transfer to new domains follows from the perfect run. The [paired results](reports/cognition.md#does-the-student-use-the-relevant-record-at-and-around-a-tie) show overlap at each distance and changes in verdict as the extra record moves.
+
 ### What happens if the extra value crosses only one number?
 
 **Wide Dual changed 20 of 32 verdicts when the extra number crossed the relevant measurement alone. It changed none when the extra number crossed only the threshold.** In each case we edited one digit in a record from another month. The question, the target observation, the card and all other text stayed fixed. The original comparison was always true or always false across this change.
@@ -11692,6 +11713,23 @@ The first three columns count changed verdicts out of 32 pairs on eight check na
 For example, suppose the real value is 7.4 and the threshold is 7.1. Moving an unrelated measurement from 7.3 to 7.5 crosses 7.4 while staying above 7.1. A rule that simply reverses the unrelated measurement's answer to the original question would give the same verdict both times. The observed flips weaken that explanation. They fit a model comparing the target measurement to the extra measurement in place of the threshold, although other mechanisms could give similar results.
 
 The distance to the threshold differed by one tenth between conditions. This was also a first-token probe on supplied histories. The [next control](ACTIVATIONS.md#does-the-comparison-depend-on-record-order-at-the-same-distance) matches the distance, exchanges the roles of the numbers, reverses record order and requires the complete citation.
+
+### Does putting the relevant observation first help?
+
+**Wide Dual went from 169 to 192 correct out of 192 when we moved the relevant observation to the front. Both smaller files got worse.** Every model saw the same 384 distinct prompts. Reversing the order of requests reproduced the full outputs. Reversing records within a request changed the results.
+
+| File | Relevant position | Correct /192 | Right citations /192 | Matched edits /64 | Flips across value | Flips across threshold |
+|---|---|---:|---:|---:|---:|---:|
+| Wide Dual | First | 192 | 192 | 64 | 0 | 0 |
+| Wide Dual | Last | 169 | 192 | 64 | 23 | 0 |
+| Union | First | 118 | 145 | 28 | 3 | 2 |
+| Union | Last | 135 | 179 | 55 | 24 | 2 |
+| Contrast | First | 94 | 117 | 16 | 0 | 1 |
+| Contrast | Last | 124 | 181 | 54 | 26 | 4 |
+
+To count flips, require the right card and measurement on both sides of both edits. The last three columns describe that subset. Both edits change the same digit of an unrelated measurement by two tenths. Exchanging the roles of the two fixed numbers changes which one the edit crosses. Their distance stays at two tenths. [Both groups of eight names](reports/cognition.md#which-digit-acts-as-the-other-operand) showed the same direction with the relevant record last. With the relevant record first the effect shrank or disappeared, and many compact answers lacked a verdict.
+
+Wide Dual completed 42 of 64 sets of eight decisions. Union completed five and Contrast one. These are supplied development histories. The relevant event had a predictable suffix, so we still need to test whether changing the month on the card actually selects the other record. The evidence order matters enough that a change tested with only one order could look helpful and fail in the other.
 
 ### Can the two students follow a change of rule?
 

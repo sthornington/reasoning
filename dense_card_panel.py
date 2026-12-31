@@ -4,6 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import dense_axis_trial as axis
 import dense_card_engine as engine
 import dense_finish_site_trial as controller
 import dense_number_actions as numeric
@@ -17,9 +18,13 @@ ROOT = u.ROOT / "panel"
 ORDER = (*u.ARMS, t.RESET)
 REOPEN = "numbers-reset"
 NUMERIC = (*numeric.n.METHODS, REOPEN)
+AXIS_RESET = "axis-panel-reset"
+AXIS = (*axis.f.RULES, AXIS_RESET)
 
 
 def marker(arm):
+    if arm in AXIS:
+        return axis.f.ROOT / "panel" / (arm + ".json")
     if arm in NUMERIC:
         return numeric.pack.ROOT / "panel" / (arm + ".json")
     if arm not in ORDER:
@@ -32,14 +37,19 @@ def original():
 
 
 def catalog(arm):
+    if arm in axis.f.RULES:
+        return axis, arm
     if arm in numeric.n.METHODS:
         return numeric, arm
-    return engine, u.D if arm in (t.RESET, REOPEN) else arm
+    return engine, u.D if arm in (t.RESET, REOPEN, AXIS_RESET) else arm
 
 
 def layout(arm, study):
     runner, name = catalog(arm)
-    if arm in NUMERIC:
+    if arm in AXIS:
+        info, files = axis.f.verify(name)
+        exports = axis.f.FILES
+    elif arm in NUMERIC:
         info, files = numeric.pack.verify(name)
         exports = numeric.pack.FILES
     else:
@@ -70,10 +80,14 @@ def layout(arm, study):
 
 def score(arm, setup, file):
     hits, data = p.checked(b.DUAL, file, setup)
-    if arm in (t.RESET, REOPEN):
+    if arm in (t.RESET, REOPEN, AXIS_RESET):
         t.replay_equal(data, read(original())["data"])
     if arm in numeric.n.METHODS:
         owner = numeric.pack.checked()[arm]["owner"]
+        if owner != arm:
+            t.replay_equal(data, read(marker(owner))["data"])
+    if arm in axis.f.RULES:
+        owner = axis.f.checked()[arm]["owner"]
         if owner != arm:
             t.replay_equal(data, read(marker(owner))["data"])
     return setup[0], hits, data
@@ -154,6 +168,21 @@ def number_jobs():
             *(marker(k) for k in (*u.ARMS, *NUMERIC[:j])),
         )
         yield Work("numbers-panel-" + arm, marker(arm), (*cmd, arm), needs)
+
+
+def axis_jobs():
+    from campaign import Work
+
+    cmd = (*u.m.rank.g.c.d.job().command[:-2], "dense_card_panel.py")
+    for j, arm in enumerate(AXIS):
+        runner, name = catalog(arm)
+        needs = (
+            original(),
+            axis.f.FILES,
+            runner.marker(name),
+            *(marker(k) for k in (*u.ARMS, *NUMERIC, *AXIS[:j])),
+        )
+        yield Work("axis-panel-" + arm, marker(arm), (*cmd, arm), needs)
 
 
 if __name__ == "__main__":

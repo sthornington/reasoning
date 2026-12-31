@@ -443,6 +443,9 @@ def sequence_jobs():
                             import dense_answer_boundary
                             import dense_atoms
                             import dense_atoms_trial
+                            import dense_axis_files
+                            import dense_axis_guard
+                            import dense_axis_trial
                             import dense_batch_path
                             import dense_bias
                             import dense_blind
@@ -1013,13 +1016,19 @@ def sequence_jobs():
                                     axes = list(dense_operand_axis.jobs())
                                     yield from axes[:2]
                                     yield boundary[1]  # Teacher, both budgets in one load.
+                                    axis_runs = list(dense_axis_trial.jobs())
+                                    yield from axis_runs[:4]
                                     yield from axes[2:]
+                                    yield from dense_axis_guard.jobs()
+                                    yield from dense_axis_files.jobs()
+                                    yield from axis_runs[4:]
                                     yield from alternate_year[1:]
                                     yield from numeric_actions[3:]
                                     yield from fork_widths[12:]
                                     yield from source_trials[4:]
                                     yield from dense_card_panel.jobs()
                                     yield from dense_card_panel.number_jobs()
+                                    yield from dense_card_panel.axis_jobs()
                                     rule_alignments = list(dense_rule_align.jobs())
                                     yield from rule_alignments[:2]
                                     rule_windows = list(dense_rule_window.jobs())

@@ -243,8 +243,8 @@ def tools(teachers, year):
     ]
 
 
-def broad():
-    ready = [k for k in panel.NUMERIC if panel.marker(k).exists()]
+def broad(arms=panel.NUMERIC):
+    ready = [k for k in arms if panel.marker(k).exists()]
     if not ready:
         return []
     t, r = card.t, card.r
@@ -269,7 +269,7 @@ def broad():
                 row(arm, mode, diff, games, *r.broad.r.parallel.cost(records[mode]))
             )
     return [
-        "The separate reasoning and game panel compares with wide Dual within the teacher's successes. Unstable paths earn no credit. Numbers-reset reopens wide Dual.",
+        "The separate reasoning and game panel compares with wide Dual within the teacher's successes. Unstable paths earn no credit. The reset run reopens wide Dual.",
         "",
         "| File | Task | Solved | Teacher | Kept | Missing | Gained | Lost |",
         "|---|---|---:|---:|---:|---:|---:|---:|",

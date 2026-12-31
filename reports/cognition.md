@@ -46871,6 +46871,14 @@ Cited requires the right card and value. Correct also requires the verdict. Answ
 
 | File | Change | Questions | Cited | Correct | Answered twice | Flips | Groups | Passed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
+| Teacher 24 | Tie | 48 | 48 | 43 | 24 | 5 | 12 | 7 |
+| Teacher 24 | Tenths | 96 | 96 | 60 | 48 | 12 | 24 | 0 |
+| Teacher 24 | Whole | 96 | 96 | 72 | 48 | 0 | 24 | 12 |
+| Teacher 24 | All | 240 | 240 | 175 | 120 | 17 | 60 | 19 |
+| Teacher 768 | Tie | 48 | 48 | 48 | 24 | 0 | 12 | 12 |
+| Teacher 768 | Tenths | 96 | 96 | 96 | 48 | 0 | 24 | 24 |
+| Teacher 768 | Whole | 96 | 96 | 96 | 48 | 0 | 24 | 24 |
+| Teacher 768 | All | 240 | 240 | 240 | 120 | 0 | 60 | 60 |
 | dual | Tie | 48 | 48 | 36 | 24 | 12 | 12 | 0 |
 | dual | Tenths | 96 | 96 | 73 | 48 | 21 | 24 | 5 |
 | dual | Whole | 96 | 96 | 96 | 48 | 0 | 24 | 24 |
@@ -46900,31 +46908,144 @@ Cited requires the right card and value. Correct also requires the verdict. Answ
 | reopen | Whole | 96 | 96 | 96 | 48 | 0 | 24 | 24 |
 | reopen | All | 240 | 240 | 205 | 120 | 33 | 60 | 29 |
 
+Compare each student with each teacher budget separately on groups of four. Extra counts groups the student alone completed.
+
+| Student | Reference | Change | Teacher groups | Kept | Missing | Extra |
+|---|---|---|---:|---:|---:|---:|
+| dual | Teacher 24 | Tie | 7 | 0 | 7 | 0 |
+| dual | Teacher 768 | Tie | 12 | 0 | 12 | 0 |
+| dual | Teacher 24 | Tenths | 0 | 0 | 0 | 5 |
+| dual | Teacher 768 | Tenths | 24 | 5 | 19 | 0 |
+| dual | Teacher 24 | Whole | 12 | 12 | 0 | 12 |
+| dual | Teacher 768 | Whole | 24 | 24 | 0 | 0 |
+| dual | Teacher 24 | All | 19 | 12 | 7 | 17 |
+| dual | Teacher 768 | All | 60 | 29 | 31 | 0 |
+| contrast | Teacher 24 | Tie | 7 | 0 | 7 | 0 |
+| contrast | Teacher 768 | Tie | 12 | 0 | 12 | 0 |
+| contrast | Teacher 24 | Tenths | 0 | 0 | 0 | 3 |
+| contrast | Teacher 768 | Tenths | 24 | 3 | 21 | 0 |
+| contrast | Teacher 24 | Whole | 12 | 9 | 3 | 8 |
+| contrast | Teacher 768 | Whole | 24 | 17 | 7 | 0 |
+| contrast | Teacher 24 | All | 19 | 9 | 10 | 11 |
+| contrast | Teacher 768 | All | 60 | 20 | 40 | 0 |
+| union | Teacher 24 | Tie | 7 | 0 | 7 | 0 |
+| union | Teacher 768 | Tie | 12 | 0 | 12 | 0 |
+| union | Teacher 24 | Tenths | 0 | 0 | 0 | 0 |
+| union | Teacher 768 | Tenths | 24 | 0 | 24 | 0 |
+| union | Teacher 24 | Whole | 12 | 8 | 4 | 11 |
+| union | Teacher 768 | Whole | 24 | 19 | 5 | 0 |
+| union | Teacher 24 | All | 19 | 8 | 11 | 11 |
+| union | Teacher 768 | All | 60 | 19 | 41 | 0 |
+| signed | Teacher 24 | Tie | 7 | 0 | 7 | 0 |
+| signed | Teacher 768 | Tie | 12 | 0 | 12 | 0 |
+| signed | Teacher 24 | Tenths | 0 | 0 | 0 | 1 |
+| signed | Teacher 768 | Tenths | 24 | 1 | 23 | 0 |
+| signed | Teacher 24 | Whole | 12 | 4 | 8 | 10 |
+| signed | Teacher 768 | Whole | 24 | 14 | 10 | 0 |
+| signed | Teacher 24 | All | 19 | 4 | 15 | 11 |
+| signed | Teacher 768 | All | 60 | 15 | 45 | 0 |
+| worst | Teacher 24 | Tie | 7 | 0 | 7 | 0 |
+| worst | Teacher 768 | Tie | 12 | 0 | 12 | 0 |
+| worst | Teacher 24 | Tenths | 0 | 0 | 0 | 0 |
+| worst | Teacher 768 | Tenths | 24 | 0 | 24 | 0 |
+| worst | Teacher 24 | Whole | 12 | 4 | 8 | 10 |
+| worst | Teacher 768 | Whole | 24 | 14 | 10 | 0 |
+| worst | Teacher 24 | All | 19 | 4 | 15 | 10 |
+| worst | Teacher 768 | All | 60 | 14 | 46 | 0 |
+| minimum | Teacher 24 | Tie | 7 | 0 | 7 | 0 |
+| minimum | Teacher 768 | Tie | 12 | 0 | 12 | 0 |
+| minimum | Teacher 24 | Tenths | 0 | 0 | 0 | 2 |
+| minimum | Teacher 768 | Tenths | 24 | 2 | 22 | 0 |
+| minimum | Teacher 24 | Whole | 12 | 10 | 2 | 8 |
+| minimum | Teacher 768 | Whole | 24 | 18 | 6 | 0 |
+| minimum | Teacher 24 | All | 19 | 10 | 9 | 10 |
+| minimum | Teacher 768 | All | 60 | 20 | 40 | 0 |
+| reopen | Teacher 24 | Tie | 7 | 0 | 7 | 0 |
+| reopen | Teacher 768 | Tie | 12 | 0 | 12 | 0 |
+| reopen | Teacher 24 | Tenths | 0 | 0 | 0 | 5 |
+| reopen | Teacher 768 | Tenths | 24 | 5 | 19 | 0 |
+| reopen | Teacher 24 | Whole | 12 | 12 | 0 | 12 |
+| reopen | Teacher 768 | Whole | 24 | 24 | 0 | 0 |
+| reopen | Teacher 24 | All | 19 | 12 | 7 | 17 |
+| reopen | Teacher 768 | All | 60 | 29 | 31 | 0 |
+
 Gains and losses in complete groups for the first file versus the second, either on all groups or on a teacher's successes. The intervals resample 12 exhibit names 2,000 times with all changes to one name kept together.
 
 | First | Second | Change | Reference | Groups | Gained | Lost | Net | 95% interval |
 |---|---|---|---|---:|---:|---:|---:|---|
 | union | dual | Tie | All | 12 | 0 | 0 | 0 | +0 to +0 |
+| union | dual | Tie | Teacher 24 | 7 | 0 | 0 | 0 | +0 to +0 |
+| union | dual | Tie | Teacher 768 | 12 | 0 | 0 | 0 | +0 to +0 |
 | union | dual | Tenths | All | 24 | 0 | 5 | -5 | -8 to -2 |
+| union | dual | Tenths | Teacher 24 | 0 | 0 | 0 | 0 | +0 to +0 |
+| union | dual | Tenths | Teacher 768 | 24 | 0 | 5 | -5 | -8 to -2 |
 | union | dual | Whole | All | 24 | 0 | 5 | -5 | -8 to -2 |
+| union | dual | Whole | Teacher 24 | 12 | 0 | 4 | -4 | -7 to -1 |
+| union | dual | Whole | Teacher 768 | 24 | 0 | 5 | -5 | -8 to -2 |
 | union | dual | All | All | 60 | 0 | 10 | -10 | -14 to -6 |
+| union | dual | All | Teacher 24 | 19 | 0 | 4 | -4 | -7 to -1 |
+| union | dual | All | Teacher 768 | 60 | 0 | 10 | -10 | -14 to -6 |
 | worst | union | Tie | All | 12 | 0 | 0 | 0 | +0 to +0 |
+| worst | union | Tie | Teacher 24 | 7 | 0 | 0 | 0 | +0 to +0 |
+| worst | union | Tie | Teacher 768 | 12 | 0 | 0 | 0 | +0 to +0 |
 | worst | union | Tenths | All | 24 | 0 | 0 | 0 | +0 to +0 |
+| worst | union | Tenths | Teacher 24 | 0 | 0 | 0 | 0 | +0 to +0 |
+| worst | union | Tenths | Teacher 768 | 24 | 0 | 0 | 0 | +0 to +0 |
 | worst | union | Whole | All | 24 | 1 | 6 | -5 | -8 to -2 |
+| worst | union | Whole | Teacher 24 | 12 | 0 | 4 | -4 | -7 to -1 |
+| worst | union | Whole | Teacher 768 | 24 | 1 | 6 | -5 | -8 to -2 |
 | worst | union | All | All | 60 | 1 | 6 | -5 | -8 to -2 |
+| worst | union | All | Teacher 24 | 19 | 0 | 4 | -4 | -7 to -1 |
+| worst | union | All | Teacher 768 | 60 | 1 | 6 | -5 | -8 to -2 |
 | signed | union | Tie | All | 12 | 0 | 0 | 0 | +0 to +0 |
+| signed | union | Tie | Teacher 24 | 7 | 0 | 0 | 0 | +0 to +0 |
+| signed | union | Tie | Teacher 768 | 12 | 0 | 0 | 0 | +0 to +0 |
 | signed | union | Tenths | All | 24 | 1 | 0 | 1 | +0 to +3 |
+| signed | union | Tenths | Teacher 24 | 0 | 0 | 0 | 0 | +0 to +0 |
+| signed | union | Tenths | Teacher 768 | 24 | 1 | 0 | 1 | +0 to +3 |
 | signed | union | Whole | All | 24 | 1 | 6 | -5 | -8 to -2 |
+| signed | union | Whole | Teacher 24 | 12 | 0 | 4 | -4 | -7 to -1 |
+| signed | union | Whole | Teacher 768 | 24 | 1 | 6 | -5 | -8 to -2 |
 | signed | union | All | All | 60 | 2 | 6 | -4 | -8 to +0 |
+| signed | union | All | Teacher 24 | 19 | 0 | 4 | -4 | -7 to -1 |
+| signed | union | All | Teacher 768 | 60 | 2 | 6 | -4 | -8 to +0 |
 | worst | minimum | Tie | All | 12 | 0 | 0 | 0 | +0 to +0 |
+| worst | minimum | Tie | Teacher 24 | 7 | 0 | 0 | 0 | +0 to +0 |
+| worst | minimum | Tie | Teacher 768 | 12 | 0 | 0 | 0 | +0 to +0 |
 | worst | minimum | Tenths | All | 24 | 0 | 2 | -2 | -5 to +0 |
+| worst | minimum | Tenths | Teacher 24 | 0 | 0 | 0 | 0 | +0 to +0 |
+| worst | minimum | Tenths | Teacher 768 | 24 | 0 | 2 | -2 | -5 to +0 |
 | worst | minimum | Whole | All | 24 | 4 | 8 | -4 | -7 to -1 |
+| worst | minimum | Whole | Teacher 24 | 12 | 0 | 6 | -6 | -9 to -2 |
+| worst | minimum | Whole | Teacher 768 | 24 | 4 | 8 | -4 | -7 to -1 |
 | worst | minimum | All | All | 60 | 4 | 10 | -6 | -9 to -3 |
+| worst | minimum | All | Teacher 24 | 19 | 0 | 6 | -6 | -9 to -2 |
+| worst | minimum | All | Teacher 768 | 60 | 4 | 10 | -6 | -9 to -3 |
 
 Exploratory breakdown after observing the wide student. Hold the actual value and threshold fixed. Step is the actual value minus the threshold. Raise the unrelated value from two tenths below to two tenths above the threshold. Follows means the verdict changes as if the unrelated value were the target. Opposes means it changes in the opposite direction. Only pairs with correct citations twice are classified. Each row covers 12 names.
 
 | File | Step | Relation | Both correct | Both wrong | Follows | Opposes | Missing citation or answer |
 |---|---:|---|---:|---:|---:|---:|---:|
+| Teacher 24 | -1.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| Teacher 24 | -1.0 | less than | 0 | 12 | 0 | 0 | 0 |
+| Teacher 24 | -0.1 | at least | 12 | 0 | 0 | 0 | 0 |
+| Teacher 24 | -0.1 | less than | 0 | 12 | 0 | 0 | 0 |
+| Teacher 24 | +0.0 | at least | 7 | 0 | 0 | 5 | 0 |
+| Teacher 24 | +0.0 | less than | 12 | 0 | 0 | 0 | 0 |
+| Teacher 24 | +0.1 | at least | 0 | 0 | 0 | 12 | 0 |
+| Teacher 24 | +0.1 | less than | 12 | 0 | 0 | 0 | 0 |
+| Teacher 24 | +1.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| Teacher 24 | +1.0 | less than | 12 | 0 | 0 | 0 | 0 |
+| Teacher 768 | -1.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| Teacher 768 | -1.0 | less than | 12 | 0 | 0 | 0 | 0 |
+| Teacher 768 | -0.1 | at least | 12 | 0 | 0 | 0 | 0 |
+| Teacher 768 | -0.1 | less than | 12 | 0 | 0 | 0 | 0 |
+| Teacher 768 | +0.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| Teacher 768 | +0.0 | less than | 12 | 0 | 0 | 0 | 0 |
+| Teacher 768 | +0.1 | at least | 12 | 0 | 0 | 0 | 0 |
+| Teacher 768 | +0.1 | less than | 12 | 0 | 0 | 0 | 0 |
+| Teacher 768 | +1.0 | at least | 12 | 0 | 0 | 0 | 0 |
+| Teacher 768 | +1.0 | less than | 12 | 0 | 0 | 0 | 0 |
 | dual | -1.0 | at least | 12 | 0 | 0 | 0 | 0 |
 | dual | -1.0 | less than | 12 | 0 | 0 | 0 | 0 |
 | dual | -0.1 | at least | 3 | 1 | 0 | 8 | 0 |
@@ -47000,6 +47121,8 @@ First-order batched generation time includes prompt processing and excludes load
 
 | File | Physical owner | Buffers MiB | Seconds | Generated tokens |
 |---|---|---:|---:|---:|
+| Teacher 24 | – | – | 58.67 | 2400 |
+| Teacher 768 | – | – | 240.25 | 27539 |
 | dual | dual | 3,585.38 | 12.91 | 2400 |
 | contrast | contrast | 3,391.78 | 11.39 | 2400 |
 | union | union | 3,411.16 | 11.45 | 2400 |
@@ -47035,6 +47158,80 @@ Subtract the threshold-only response from the value-only response within each ch
 | dual | +1.7779 | +1.5864 to +1.9882 |
 | contrast | +0.6252 | +0.4260 to +0.8612 |
 | union | +0.5613 | +0.3615 to +0.7640 |
+
+**Record order at equal distance.** The [matched test](ACTIVATIONS.md#does-the-comparison-depend-on-record-order-at-the-same-distance) fixes the gap at two tenths. All 384 distinct requests run twice. Reversing the request queue must reproduce every action and token count. An eight-answer group requires every combination of record order, question direction and unrelated value to be correct with both citations. Seconds cover batched generation including prompt processing. Buffers exclude peak overhead.
+
+| File | Owner | Queue | Correct /384 | Groups /64 | Parameters | Bytes | Buffers MiB | Tokens | Seconds |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| dual | dual | first | 361 | 42 | 3245718528 | 1523447040 | 3585.38 | 3840 | 18.25 |
+| dual | dual | reverse | 361 | 42 | 3245718528 | 1523447040 | 3585.38 | 3840 | 18.08 |
+| union | union | first | 253 | 5 | 2820942848 | 1340765568 | 3411.16 | 3821 | 16.67 |
+| union | union | reverse | 253 | 5 | 2820942848 | 1340765568 | 3411.16 | 3821 | 16.72 |
+| contrast | contrast | first | 218 | 1 | 2773736448 | 1320449408 | 3391.78 | 3909 | 16.44 |
+| contrast | contrast | reverse | 218 | 1 | 2773736448 | 1320449408 | 3391.78 | 3909 | 16.39 |
+
+Position refers to the relevant measurement in the supplied evidence. Each split uses eight names. Target and extra both require the right card. Other numeric errors can occur with a correct card. A repeated midpoint contributes once here. The target event label always ends in a, so a correct citation alone cannot establish that the model matched the month.
+
+| File | Split | Position | Correct /96 | Target cited | Extra cited | Wrong card | No verdict |
+|---|---:|---|---:|---:|---:|---:|---:|
+| dual | 1 | first | 96 | 96 | 0 | 0 | 0 |
+| dual | 1 | last | 84 | 96 | 0 | 0 | 0 |
+| dual | 2 | first | 96 | 96 | 0 | 0 | 0 |
+| dual | 2 | last | 85 | 96 | 0 | 0 | 0 |
+| union | 1 | first | 61 | 75 | 0 | 0 | 21 |
+| union | 1 | last | 69 | 89 | 1 | 0 | 6 |
+| union | 2 | first | 57 | 70 | 0 | 0 | 26 |
+| union | 2 | last | 66 | 90 | 0 | 0 | 6 |
+| contrast | 1 | first | 49 | 62 | 0 | 0 | 34 |
+| contrast | 1 | last | 62 | 91 | 3 | 0 | 2 |
+| contrast | 2 | first | 45 | 55 | 0 | 0 | 41 |
+| contrast | 2 | last | 62 | 90 | 1 | 0 | 4 |
+
+Move one digit of the extra record across either the target value or the question threshold. Each contrast uses 32 pairs. Count changed verdicts only within the indicated set of pairs citing the same type of record twice. A midpoint can participate in both contrasts.
+
+| File | Split | Position | Crossed | Two verdicts | Both target | Flips | Both extra | Flips |
+|---|---:|---|---|---:|---:|---:|---:|---:|
+| dual | 1 | first | value | 32 | 32 | 0 | 0 | 0 |
+| dual | 1 | first | threshold | 32 | 32 | 0 | 0 | 0 |
+| dual | 1 | last | value | 32 | 32 | 12 | 0 | 0 |
+| dual | 1 | last | threshold | 32 | 32 | 0 | 0 | 0 |
+| dual | 2 | first | value | 32 | 32 | 0 | 0 | 0 |
+| dual | 2 | first | threshold | 32 | 32 | 0 | 0 | 0 |
+| dual | 2 | last | value | 32 | 32 | 11 | 0 | 0 |
+| dual | 2 | last | threshold | 32 | 32 | 0 | 0 | 0 |
+| union | 1 | first | value | 21 | 21 | 2 | 0 | 0 |
+| union | 1 | first | threshold | 26 | 26 | 1 | 0 | 0 |
+| union | 1 | last | value | 29 | 29 | 12 | 0 | 0 |
+| union | 1 | last | threshold | 29 | 28 | 1 | 0 | 0 |
+| union | 2 | first | value | 21 | 21 | 1 | 0 | 0 |
+| union | 2 | first | threshold | 23 | 23 | 1 | 0 | 0 |
+| union | 2 | last | value | 30 | 30 | 14 | 0 | 0 |
+| union | 2 | last | threshold | 29 | 29 | 1 | 0 | 0 |
+| contrast | 1 | first | value | 19 | 19 | 0 | 0 | 0 |
+| contrast | 1 | first | threshold | 19 | 19 | 0 | 0 | 0 |
+| contrast | 1 | last | value | 30 | 29 | 14 | 0 | 0 |
+| contrast | 1 | last | threshold | 32 | 30 | 2 | 1 | 0 |
+| contrast | 2 | first | value | 17 | 17 | 0 | 0 | 0 |
+| contrast | 2 | first | threshold | 18 | 18 | 1 | 0 | 0 |
+| contrast | 2 | last | value | 29 | 29 | 13 | 0 | 0 |
+| contrast | 2 | last | threshold | 30 | 28 | 2 | 0 | 0 |
+
+Require correct citations for both sides of both edits before comparing flips. Compute the value flip rate minus the threshold flip rate for each qualifying name. The interval resamples those names 2,000 times. Names without a qualifying contrast have no weight. Compare with unconditional accuracy above.
+
+| File | Split | Position | Matched /32 | Value flips | Threshold flips | Names /8 | Mean difference | 95% interval |
+|---|---:|---|---:|---:|---:|---:|---:|---|
+| dual | 1 | first | 32 | 0 | 0 | 8 | +0.0000 | +0.0000 to +0.0000 |
+| dual | 1 | last | 32 | 12 | 0 | 8 | +0.3750 | +0.2500 to +0.5000 |
+| dual | 2 | first | 32 | 0 | 0 | 8 | +0.0000 | +0.0000 to +0.0000 |
+| dual | 2 | last | 32 | 11 | 0 | 8 | +0.3438 | +0.1875 to +0.4688 |
+| union | 1 | first | 15 | 2 | 1 | 8 | +0.0417 | -0.1458 to +0.2292 |
+| union | 1 | last | 26 | 10 | 1 | 7 | +0.3571 | +0.2143 to +0.4643 |
+| union | 2 | first | 13 | 1 | 1 | 6 | -0.0139 | -0.1667 to +0.1250 |
+| union | 2 | last | 29 | 14 | 1 | 8 | +0.5000 | +0.3125 to +0.6875 |
+| contrast | 1 | first | 7 | 0 | 0 | 4 | +0.0000 | +0.0000 to +0.0000 |
+| contrast | 1 | last | 28 | 14 | 2 | 8 | +0.4583 | +0.1562 to +0.7188 |
+| contrast | 2 | first | 9 | 0 | 1 | 4 | -0.1250 | -0.3750 to +0.0000 |
+| contrast | 2 | last | 26 | 12 | 2 | 8 | +0.3333 | +0.0938 to +0.5625 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

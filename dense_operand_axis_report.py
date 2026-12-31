@@ -95,4 +95,7 @@ def report():
                 ),
             ]
         )
+    from dense_axis_report import report as additional
+
+    lines.extend(additional())
     return lines

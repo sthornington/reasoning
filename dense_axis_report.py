@@ -1,0 +1,333 @@
+"""Aggregate paired record-order tests, six-condition selections and deployment."""
+
+from decimal import Decimal
+from statistics import fmean
+
+import dense_axis_trial as t
+import dense_card_report as card
+from followups import row
+
+o, f, u, e = t.o, t.f, t.u, t.e
+g, a = f.g, f.a
+
+
+def breakdown(items, outputs):
+    # Identical midpoint questions have a single answer in the accuracy table.
+    _, indices = o.distinct(items)
+    seen, extra, entries = set(), {}, {}
+    for q, j in zip(items, indices, strict=True):
+        key = q["key"]
+        verdict, cited, solved = o.b.score(q, outputs[j], 24)
+        wrong = bool(verdict and outputs[j][0].split()[1] != q["card"])
+        distractor = bool(
+            verdict
+            and not wrong
+            and Decimal(outputs[j][0].split()[2]) == Decimal(q["other"]) / 10
+        )
+        extra[key] = distractor
+        if j not in seen:
+            entries[j] = (
+                key[0],
+                key[3],
+                solved,
+                cited,
+                distractor,
+                wrong,
+                verdict is None,
+            )
+            seen.add(j)
+    return entries, extra
+
+
+def comparison(matched, extra, split, pos):
+    choices = {k: v for k, v in matched.items() if k[0] // 8 == split and k[2] == pos}
+    if len(choices) != 32:
+        raise ValueError("Missing matched edit")
+    by_role = []
+    for role in o.ROLES:
+        trials = [d[role] for d in choices.values()]
+        twice = []
+        for (i, low, p, op), outcome in choices.items():
+            high = (not low) if role == "value" else low
+            if all(extra[i, high, role, p, s, op] for s in (-1, 1)):
+                twice.append(outcome[role])
+        by_role.append(
+            (
+                role,
+                sum(v[0] for v in trials),
+                sum(v[1] for v in trials),
+                sum(v[1] and v[2] for v in trials),
+                len(twice),
+                sum(v[2] for v in twice),
+            )
+        )
+    names = {}
+    common = []
+    for key, v in choices.items():
+        x, y = (v[k] for k in o.ROLES)
+        if x[1] and y[1]:
+            names.setdefault(key[0], []).append(x[2] - y[2])
+            common.append((x[2], y[2]))
+    diff = [fmean(s) for s in names.values()]
+    return by_role, (
+        len(common),
+        sum(v[0] for v in common),
+        sum(v[1] for v in common),
+        len(names),
+        *card.r.interval(diff),
+    )
+
+
+def orders(results):
+    if not results:
+        return []
+    items = list(o.cases())
+    totals, detail, paired, times = [], [], [], []
+    for arm, (cfg, data, scores) in results.items():
+        hits, cited, _, groups, matched = scores["order"]
+        first = data["order"][e.ORDERS[0]]
+        entries, extra = breakdown(items, first["outputs"])
+        if len(hits) != sum(v[2] for v in entries.values()) or len(cited) != sum(
+            v[3] for v in entries.values()
+        ):
+            raise ValueError("Miscounted outcomes")
+        for split in (0, 1):
+            for pos in o.POSITIONS:
+                prefix = (arm, split + 1, pos)
+                batch = [
+                    v for v in entries.values() if v[0] // 8 == split and v[1] == pos
+                ]
+                if len(batch) != 96:
+                    raise ValueError("Missing unique responses")
+                totals.append(
+                    row(*prefix, *(sum(q[j] for q in batch) for j in range(2, 7)))
+                )
+                counts, common = comparison(matched, extra, split, pos)
+                detail.extend(row(*prefix, *v) for v in counts)
+                paired.append(row(*prefix, *common))
+        for order in e.ORDERS:
+            run = data["order"][order]
+            times.append(
+                row(
+                    arm,
+                    cfg["owner"],
+                    order,
+                    len(hits),
+                    len(groups),
+                    cfg["parameters"],
+                    cfg["bytes"],
+                    f"{sum(data['buffers'].values()):.2f}",
+                    run["tokens"],
+                    f"{run['seconds']:.2f}",
+                )
+            )
+    return [
+        "**Record order at equal distance.** The [matched test](ACTIVATIONS.md#does-the-comparison-depend-on-record-order-at-the-same-distance) fixes the gap at two tenths. All 384 distinct requests run twice. Reversing the request queue must reproduce every action and token count. An eight-answer group requires every combination of record order, question direction and unrelated value to be correct with both citations. Seconds cover batched generation including prompt processing. Buffers exclude peak overhead.",
+        "",
+        "| File | Owner | Queue | Correct /384 | Groups /64 | Parameters | Bytes | Buffers MiB | Tokens | Seconds |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+        *times,
+        "",
+        "Position refers to the relevant measurement in the supplied evidence. Each split uses eight names. Target and extra both require the right card. Other numeric errors can occur with a correct card. A repeated midpoint contributes once here. The target event label always ends in a, so a correct citation alone cannot establish that the model matched the month.",
+        "",
+        "| File | Split | Position | Correct /96 | Target cited | Extra cited | Wrong card | No verdict |",
+        "|---|---:|---|---:|---:|---:|---:|---:|",
+        *totals,
+        "",
+        "Move one digit of the extra record across either the target value or the question threshold. Each contrast uses 32 pairs. Count changed verdicts only within the indicated set of pairs citing the same type of record twice. A midpoint can participate in both contrasts.",
+        "",
+        "| File | Split | Position | Crossed | Two verdicts | Both target | Flips | Both extra | Flips |",
+        "|---|---:|---|---|---:|---:|---:|---:|---:|",
+        *detail,
+        "",
+        "Require correct citations for both sides of both edits before comparing flips. Compute the value flip rate minus the threshold flip rate for each qualifying name. The interval resamples those names 2,000 times. Names without a qualifying contrast have no weight. Compare with unconditional accuracy above.",
+        "",
+        "| File | Split | Position | Matched /32 | Value flips | Threshold flips | Names /8 | Mean difference | 95% interval |",
+        "|---|---:|---|---:|---:|---:|---:|---:|---|",
+        *paired,
+        "",
+    ]
+
+
+def guard():
+    if not g.FIT.exists():
+        return []
+    rows, desc = [], []
+    wide = u.plans()[u.UNION]
+    ref = a.mask(wide)
+    pairs = a.exchanges(wide)
+    plans, profiles, _ = g.checked()
+
+    def add(title, values):
+        for rule, layers in plans.items():
+            key = a.mask(layers)
+            change = g.differences(values[key], values[ref])
+            rows.append(
+                row(
+                    title,
+                    rule,
+                    *pairs[key],
+                    *(f"{v:+.5f}" for v in [*change, max(change)]),
+                )
+            )
+
+    add("Fit", profiles)
+    total = sum(max(g.differences(profiles[k], profiles[ref])) <= 0 for k in pairs)
+    desc.append(
+        f"**Six conditions.** Of 60 exchanges, {total} avoided any increase on fitting names. The four rules selected {len(set(map(tuple, plans.values())))} distinct placements. Guard minimizes the largest increase. Each entry is a change in loss relative to Union, so positive numbers indicate damage. The last two tasks use the mean worst loss within a group. The [selection protocol](ACTIVATIONS.md#can-one-placement-protect-both-the-first-call-and-the-final-decision) fixes each rule before evaluating the other names."
+    )
+    if g.TEST.exists():
+        add("Check gates", g.checked(True)[1])
+    if f.TEST.exists():
+        data = f.replay()
+        files = f.checked()
+        actual = {
+            ref if k == u.UNION else a.mask(plans[k]): g.costs(
+                g.split(True), p, a.inputs()[a.N :], q
+            )
+            for k, (p, q) in data.items()
+        }
+        add("Check files", actual)
+        owners = {r["owner"] for r in files.values()}
+        desc.extend(
+            [
+                "",
+                f"The four physical tests use {len(owners)} distinct owners. Each export including its adapter has {files[g.GUARD]['parameters']:,} parameters and {files[g.GUARD]['bytes']:,} bytes. Repeated owners are a replay check.",
+            ]
+        )
+    return [
+        *desc,
+        "",
+        "| Stage | Rule | Narrow | Restore | "
+        + " | ".join(g.CONDITIONS)
+        + " | Largest |",
+        "|---|---|" + "---:|" * 9,
+        *rows,
+        "",
+    ]
+
+
+def outcomes(results):
+    from dense_report import teacher
+
+    methods = [k for k in f.RULES if k in results]
+    if not methods:
+        return []
+    teachers = teacher()
+    golds = t.b.checked(t.b.TEACHER)[2]
+    rows, paired, costs, other = [], [], [], []
+    history = {}
+    for k in (u.D, u.UNION, *methods):
+        if k in methods:
+            _, record, score = results[k]
+            data = record["catalog"]
+            hits = score["search"]
+            supplied = score["history"]
+            boundary = score["boundary"]
+        else:
+            _, data, ref = e.checked(k)
+            hits = ref[e.STATIC][0]
+            supplied = t.h.checked(k)
+            boundary = t.b.checked(k)[2][e.ORDERS[0]]
+        costs.append(card.cost(k, e.STATIC, data))
+        history[k] = {
+            **hits,
+            "pairs": card.pairs(hits["search"]),
+            "boundary": boundary["groups"],
+        }
+        other.append(
+            row(
+                k,
+                len(hits["search"]),
+                len(supplied[1]),
+                len(supplied[2]),
+                len(boundary["grounded"]),
+                len(boundary["solved"]),
+                len(boundary["groups"]),
+            )
+        )
+        for budget, gold in zip(t.b.BUDGETS, teachers, strict=True):
+            target = {
+                **gold,
+                "pairs": card.pairs(gold["search"]),
+                "boundary": golds[str(budget)]["groups"],
+            }
+            for task, before in history[u.D].items():
+                rows.append(
+                    row(
+                        k,
+                        budget,
+                        task,
+                        *card.r.broad.earlier.overlap(
+                            target[task], before, history[k][task]
+                        ),
+                    )
+                )
+    groups = [
+        {("Search " + tag, q["name"]) for q in bench.panel()}
+        for tag, bench in (("A", e.g.t.task), ("B", e.g))
+    ]
+    if g.GUARD in history:
+        for other_file in (u.UNION, a.WORST):
+            for budget, teacher_hits in zip(t.b.BUDGETS, teachers, strict=True):
+                sets = [
+                    history[g.GUARD]["pairs"],
+                    history[other_file]["pairs"],
+                    card.pairs(teacher_hits["search"]),
+                ]
+                comparable = [
+                    {(label, (name, condition)) for label, name, condition in s}
+                    for s in sets
+                ]
+                paired.append(
+                    row(
+                        g.GUARD,
+                        other_file,
+                        budget,
+                        *card.paired_changes(*comparable, groups),
+                    )
+                )
+    return [
+        "Independent search requires the full action path and both citations. Supplied gives each model the right calls. Boundary uses the earlier 240 synthetic histories, grouped in fours.",
+        "",
+        "| File | Searches /192 | Supplied /192 | Correct citations /192 | Boundary citations | Correct /240 | Groups /60 |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *other,
+        "",
+        "Count gains and losses relative to wide Dual on teacher successes. Pairs require the model to find the evidence and correctly answer both opposite questions. Reading has no lookup. Boundary counts complete groups.",
+        "",
+        "| File | Teacher budget | Task | Solved | Teacher | Kept | Missing | Gained | Lost |",
+        "|---|---:|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
+        "",
+        "First order of autonomous and reading requests, with loading and tool latency excluded.",
+        "",
+        "| File | Buffers MiB | Host gates MiB | Switches | Switch ms | Seconds | Tokens |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *costs,
+        "",
+        *(
+            [
+                "Paired comparison of complete searches in both directions among the teacher's successes. Resample names separately within each catalog 2,000 times.",
+                "",
+                "| First | Second | Budget | Gained | Lost | Net | 95% interval |",
+                "|---|---|---:|---:|---:|---:|---|",
+                *paired,
+                "",
+            ]
+            if paired
+            else []
+        ),
+    ]
+
+
+def report():
+    import dense_number_report as previous
+
+    results = {k: t.checked(k) for k in t.ORDER if t.marker(k).exists()}
+    return [
+        *orders(results),
+        *guard(),
+        *outcomes(results),
+        *previous.broad(card.panel.AXIS),
+    ]
