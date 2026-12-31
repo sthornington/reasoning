@@ -624,6 +624,7 @@ def sequence_jobs():
                             import dense_request_trial
                             import dense_resident_capture
                             import dense_resident_trial
+                            import dense_response_trial
                             import dense_reversal_scale
                             import dense_reversal_trial
                             import dense_rollback
@@ -1259,12 +1260,27 @@ def sequence_jobs():
                                     play_23 = list(rebalance_runs.jobs(23, rebalance_runs.PLAY))
                                     play_16 = list(rebalance_runs.jobs(16, rebalance_runs.PLAY))
                                     yield play_23[0]
+                                    response = dense_response_trial
+                                    yield from response.fit.jobs()
+                                    answer_response = list(response.jobs(verdict.BOUND))
+                                    paired_response = list(response.heldout())
+                                    yield from answer_response[:2]
+                                    yield from paired_response[:2]
+                                    yield from answer_response[2:4]
+                                    yield from paired_response[2:4]
                                     yield new_23[taught.PLAY][0]
+                                    yield from answer_response[4:6]
+                                    yield from paired_response[4:6]
+                                    response_tools = list(response.jobs(verdict.TRANSFER))
+                                    yield from response_tools[:2]
                                     cl_play = list(dense_clutter_control.jobs(dense_clutter_control.PLAY))
                                     yield cl_play[0]
                                     yield extra_contexts[13]
+                                    yield from answer_response[6:]
+                                    yield from paired_response[6:]
                                     yield from digit_new[2:]
                                     yield from guarded.jobs(verdict.TRANSFER)
+                                    yield from response_tools[2:]
                                     yield from new_23[taught.CAPTURE][1:]
                                     yield from new_23[taught.FIT][1:]
                                     for index, work in enumerate(new_23[verdict.BOUND]):
@@ -1331,6 +1347,7 @@ def sequence_jobs():
                                         yield cl_use[j]
                                     yield from cl_play[1:]
                                     yield from guarded.jobs(guarded.PLAY)
+                                    yield from response.jobs(response.PLAY)
                                     yield from dense_split_broad.jobs()
                                     yield from sorted_transfer[4:]
                                     for j, work in enumerate(budget_transfer):
