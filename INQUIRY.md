@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[The fitted edit steered 140 of 144 evidence prompts more accurately than both controls at layer 14](#where-does-the-benefit-disappear)** along the intended direction. Only one kept that advantage at the output. No correct first-choice gain repeated across both widths and arithmetic settings.
+
+**[Three new 2.95B files](#which-weights-should-go-at-the-same-file-size) match the 2.98B file size within 0.05%.** They preserve the residual stream and final layer. A [separate CUDA test](#can-the-compressed-files-reproduce-the-expanded-calculation) matched every recorded measurement from the expanded files and took longer.
+
 **[Changing the computation in six layers changed how an edit spread](#does-the-numerical-path-explain-the-rapid-growth) on every one of 240 prompts at both widths.** At layer 8, all 240 showed at least a twofold reduction in sensitivity under both endings. By layer 14, none did. We saw no gain in immediate answer accuracy.
 
 **[Removing zero padding changed search decisions](#does-removing-only-padding-preserve-behavior) despite exact agreement of the scaled adapter factors.** The wider deployment gained three successful searches. The smaller one gained two and lost five. This gives us a control for how much behavior can change during export alone.
@@ -1569,6 +1573,41 @@ The students chose identical tests in the same order in 20 games. The smaller fi
 The 3.25B model already chose every token of the fixed opening independently on these games. Substituting the smaller model's opening instead changed 86 choices. The larger student still got all 48 orders right when we removed spaces. It gained six exact wins and lost ten. Its exact pairs fell from ten to seven. The opening can change compliance with the reply format while leaving the order intact.
 
 The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 MiB of named buffers. Unmodified play took 97,943 tokens and 129.89 seconds of request time. The 2.98B deployment saved 126,220,288 bytes, about 8.3%, and 5.68 seconds on this run. All three players operated independently. This is one family of three-button games. [Full results](reports/cognition.md) include the reset checks.
+
+### Which weights should go at the same file size?
+
+We exported three students that keep the full 3,072-wide residual stream and the entire final block, including its rank-32 adapter. All three have **2,951,052,288 parameters and 1,397,218,688 bytes**. This is 653,184 bytes below the 2.98B residual cut, a difference of 0.047%. Reloading confirmed every retained quantized group and adapter factor.
+
+Each file drops 125 feed-forward groups of 256 channels. Even keeps 28 groups per layer before the final block. Guided gives three additional groups to layers where an earlier paired intervention predicted more benefit and takes three from lower-ranked layers. Reverse swaps those choices. The [design](ACTIVATIONS.md#can-we-spare-more-by-protecting-the-residual-stream) keeps adapter costs equal too.
+
+The earlier local activation estimates favor Reverse slightly over Even, with Guided last. The earlier whole-model prediction favors Guided. Both estimates came from a different adapter on the same base. The relevant test is which method preserves the 120B teacher's successful decisions after export.
+
+### Where does the benefit disappear?
+
+**At layer 14 the fitted edit still beat both controls along the intended direction on 140 of 144 evidence prompts. At the output it did so on one.** The target was the state reached by exchanging an adapter, so getting closer need not mean a better answer. We required the same prompt to win under both endings, both widths and all three implementations. Two implementations gave identical measurement records. This is a sensitivity check on reused cases.
+
+| Location | Closer along the intended direction | Closer in the full space |
+|---|---:|---:|
+| Layer 8 | 144 | 130 |
+| Layer 14 | 140 | 87 |
+| Layer 20 | 59 | 13 |
+| After final normalization | 23 | 0 |
+| Output scores | 1 | 0 |
+
+The gap between columns matters for weight surgery. A projection can look good while changes perpendicular to it accumulate. In logic the target was to stay near Joint. The shuffled control did that better than the fit on all 96 prompts at layer 2. Across the 240 direct decisions, Fit corrected five evidence choices and two logic choices in at least one setting. **Zero corrections held across all settings.** No loss repeated across all settings either. The [method](ACTIVATIONS.md#which-part-of-the-edit-survives-different-calculations) measures a reproducible internal effect with no reproducible first-choice gain.
+
+### Can the compressed files reproduce the expanded calculation?
+
+**Yes for every recorded measurement at both widths.** We used a private CUDA library to change how 42 matrices at layers 3 through 8 multiply their inputs. The model files remained unchanged. For each width the complete record of 480 histories and ten repeats was byte-identical to the [expanded version](#does-the-numerical-path-explain-the-rapid-growth). That includes the controls, distances and leading choices we recorded. We did not save every hidden value.
+
+| Joint | Model and adapter bytes | Expanded bytes | Original seconds | Expanded seconds | On demand seconds |
+|---|---:|---:|---:|---:|---:|
+| 2.98B | 1,397,871,872 | 3,519,975,680 | 169.93 | 225.63 | 289.07 |
+| 3.25B | 1,524,092,160 | 3,839,114,496 | 177.16 | 242.61 | 325.92 |
+
+The test library occupies 78,275,304 bytes separately. Each timing includes instrumentation. Turning off CUDA graphs on ten selected histories plus one repeat gave all 121 expected dispatches at every selected matrix, with identical recorded measurements at both widths. That check covers the subset. The ordinary graph logs count dispatches during capture and do not measure every replay.
+
+The two ways of computing with higher precision gave the same evidence. We counted them once when interpreting the [cross-width comparison](reports/cognition.md). All three implementations used the same prompts.
 
 ### Does the numerical path explain the rapid growth?
 

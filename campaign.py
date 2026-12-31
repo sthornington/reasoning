@@ -581,6 +581,7 @@ def sequence_jobs():
                             import dense_interior_fit
                             import dense_interior_tools
                             import dense_isolated_trial
+                            import dense_joint_budget_trial
                             import dense_joint_compact_trial
                             import dense_joint_deadline
                             import dense_joint_memory
@@ -685,6 +686,7 @@ def sequence_jobs():
                             import dense_rollback
                             import dense_rotation_cases
                             import dense_rotation_trial
+                            import dense_route_autonomy
                             import dense_route_boundary
                             import dense_route_fit
                             import dense_route_graph
@@ -1555,7 +1557,14 @@ def sequence_jobs():
                                     yield dense_route_graph.job(dense_route_graph.v.a.NARROW)
                                     yield from runtime_trials[2:]
                                     yield dense_route_graph.job(dense_route_graph.v.a.WIDE)
+                                    autonomous = tuple(dense_route_autonomy.jobs())
+                                    physical = tuple(dense_joint_budget_trial.jobs())
+                                    yield from autonomous[:4]
+                                    yield from physical[:7]
+                                    yield from autonomous[4:]
+                                    yield from physical[7:8]
                                     yield from bridges[11:13]
+                                    yield from physical[8:]
                                     yield from single[2:8]
                                     yield from trace_paths[3:]
                                     yield from compact[5:]

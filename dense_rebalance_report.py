@@ -29,6 +29,7 @@ import dense_finish_context_report as endpoint
 import dense_game_signed as signed_game
 import dense_inherit_report as inherit
 import dense_input_report as input_edit
+import dense_joint_budget_results as budget_results
 import dense_joint_compact_report as joint_compact
 import dense_joint_memory_report as memory_exchange
 import dense_joint_prefix_report as prefix_exchange
@@ -53,6 +54,7 @@ import dense_region_report as regions
 import dense_response_report as response
 import dense_role_readout as role_readout
 import dense_rotation_report as rotation
+import dense_route_autonomy_report as route_autonomy
 import dense_route_boundary_report as route_boundary
 import dense_route_graph as route_graph
 import dense_route_path_report as route_path
@@ -309,4 +311,6 @@ def report():
         *route_precision.report(),
         *route_runtime.report(),
         *route_graph.report(),
+        *route_autonomy.report(),
+        *budget_results.report(),
     ]

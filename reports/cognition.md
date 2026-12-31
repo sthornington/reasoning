@@ -58296,6 +58296,251 @@ Weak is the squared displacement from Joint divided by that of the full edit in 
 | parent | cards | direct | norm | 0.663583 | 0.632335 | 0.952911 | 0.670996 | 0.645072 | 27.0143 | 22.3988 |
 | parent | cards | direct | scores | 0.738009 | 0.680302 | 0.921807 | 0.72073 | 0.702395 | 211.867 | 175.075 |
 
+**Can the original files keep a weak edit small?** [Procedure](ACTIVATIONS.md#can-we-test-the-multiplication-path-without-increasing-model-size). The original model and adapter stay on disk. Library bytes show the separate test backend. Min and max count recorded dispatches per matrix at the 42 sites. Timing includes instrumentation and repeated histories. Passed counts conditions where the ratio at the end of layer 8 fell below half the original. Identical compares the entire binary record with the expanded run, including repeats. Identical measurements count as one arithmetic result.
+
+| Width | File bytes | Library bytes | Histories | Seconds | Min | Max | Passed | Identical |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| drift | 1397871872 | 78275304 | 480 | 289.07 | 964 | 4402 | 4 | yes |
+| parent | 1524092160 | 78275304 | 480 | 325.92 | 964 | 4402 | 4 | yes |
+
+Exploratory paired check. Form the weak ratio within one history before comparing with the original. Both half counts prompts below half their previous ratio under both endings. Either half counts prompts below half under at least one ending. Both lower requires only a decrease under both endings.
+
+| Width | Task | Point | N | Both half | Either half | Both lower |
+|---|---|---|---:|---:|---:|---:|
+| drift | logic | F8 | 96 | 96 | 96 | 96 |
+| drift | cards | F8 | 144 | 144 | 144 | 144 |
+| drift | logic | F9 | 96 | 1 | 56 | 96 |
+| drift | cards | F9 | 144 | 126 | 144 | 144 |
+| drift | logic | F14 | 96 | 0 | 0 | 37 |
+| drift | cards | F14 | 144 | 0 | 0 | 98 |
+| drift | logic | norm | 96 | 0 | 0 | 32 |
+| drift | cards | norm | 144 | 0 | 39 | 79 |
+| drift | logic | scores | 96 | 2 | 25 | 29 |
+| drift | cards | scores | 144 | 12 | 69 | 43 |
+| parent | logic | F8 | 96 | 96 | 96 | 96 |
+| parent | cards | F8 | 144 | 144 | 144 | 144 |
+| parent | logic | F9 | 96 | 1 | 40 | 95 |
+| parent | cards | F9 | 144 | 117 | 144 | 144 |
+| parent | logic | F14 | 96 | 0 | 0 | 41 |
+| parent | cards | F14 | 144 | 0 | 0 | 90 |
+| parent | logic | norm | 96 | 0 | 0 | 24 |
+| parent | cards | norm | 144 | 2 | 12 | 68 |
+| parent | logic | scores | 96 | 4 | 28 | 25 |
+| parent | cards | scores | 144 | 12 | 62 | 56 |
+
+Each row compares the indicated reference with the on-demand calculation. Changed counts all differences in leading choice, including changes between two incorrect actions. Before and after count direct correct actions only.
+
+| Width | Reference | Task | Ending | Edit | N | Changed | Before | After | Gained | Lost |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| drift | original | logic | open | joint | 96 | 0 | — | — | — | — |
+| drift | original | logic | open | input | 96 | 0 | — | — | — | — |
+| drift | original | logic | open | weak | 96 | 0 | — | — | — | — |
+| drift | original | logic | open | reverse | 96 | 0 | — | — | — | — |
+| drift | original | logic | direct | joint | 96 | 1 | 13 | 13 | 0 | 0 |
+| drift | original | logic | direct | input | 96 | 2 | 13 | 13 | 0 | 0 |
+| drift | original | logic | direct | weak | 96 | 4 | 13 | 12 | 0 | 1 |
+| drift | original | logic | direct | reverse | 96 | 1 | 13 | 13 | 0 | 0 |
+| drift | original | cards | open | joint | 144 | 11 | — | — | — | — |
+| drift | original | cards | open | input | 144 | 7 | — | — | — | — |
+| drift | original | cards | open | weak | 144 | 9 | — | — | — | — |
+| drift | original | cards | open | reverse | 144 | 12 | — | — | — | — |
+| drift | original | cards | direct | joint | 144 | 5 | 96 | 96 | 2 | 2 |
+| drift | original | cards | direct | input | 144 | 3 | 96 | 96 | 1 | 1 |
+| drift | original | cards | direct | weak | 144 | 2 | 96 | 97 | 1 | 0 |
+| drift | original | cards | direct | reverse | 144 | 2 | 96 | 94 | 0 | 2 |
+| drift | expanded | logic | open | joint | 96 | 0 | — | — | — | — |
+| drift | expanded | logic | open | input | 96 | 0 | — | — | — | — |
+| drift | expanded | logic | open | weak | 96 | 0 | — | — | — | — |
+| drift | expanded | logic | open | reverse | 96 | 0 | — | — | — | — |
+| drift | expanded | logic | direct | joint | 96 | 0 | 13 | 13 | 0 | 0 |
+| drift | expanded | logic | direct | input | 96 | 0 | 13 | 13 | 0 | 0 |
+| drift | expanded | logic | direct | weak | 96 | 0 | 12 | 12 | 0 | 0 |
+| drift | expanded | logic | direct | reverse | 96 | 0 | 13 | 13 | 0 | 0 |
+| drift | expanded | cards | open | joint | 144 | 0 | — | — | — | — |
+| drift | expanded | cards | open | input | 144 | 0 | — | — | — | — |
+| drift | expanded | cards | open | weak | 144 | 0 | — | — | — | — |
+| drift | expanded | cards | open | reverse | 144 | 0 | — | — | — | — |
+| drift | expanded | cards | direct | joint | 144 | 0 | 96 | 96 | 0 | 0 |
+| drift | expanded | cards | direct | input | 144 | 0 | 96 | 96 | 0 | 0 |
+| drift | expanded | cards | direct | weak | 144 | 0 | 97 | 97 | 0 | 0 |
+| drift | expanded | cards | direct | reverse | 144 | 0 | 94 | 94 | 0 | 0 |
+| parent | original | logic | open | joint | 96 | 1 | — | — | — | — |
+| parent | original | logic | open | input | 96 | 0 | — | — | — | — |
+| parent | original | logic | open | weak | 96 | 0 | — | — | — | — |
+| parent | original | logic | open | reverse | 96 | 0 | — | — | — | — |
+| parent | original | logic | direct | joint | 96 | 2 | 21 | 21 | 1 | 1 |
+| parent | original | logic | direct | input | 96 | 0 | 22 | 22 | 0 | 0 |
+| parent | original | logic | direct | weak | 96 | 0 | 22 | 22 | 0 | 0 |
+| parent | original | logic | direct | reverse | 96 | 1 | 21 | 22 | 1 | 0 |
+| parent | original | cards | open | joint | 144 | 17 | — | — | — | — |
+| parent | original | cards | open | input | 144 | 17 | — | — | — | — |
+| parent | original | cards | open | weak | 144 | 15 | — | — | — | — |
+| parent | original | cards | open | reverse | 144 | 12 | — | — | — | — |
+| parent | original | cards | direct | joint | 144 | 2 | 114 | 114 | 1 | 1 |
+| parent | original | cards | direct | input | 144 | 1 | 116 | 115 | 0 | 1 |
+| parent | original | cards | direct | weak | 144 | 2 | 114 | 114 | 1 | 1 |
+| parent | original | cards | direct | reverse | 144 | 1 | 111 | 112 | 1 | 0 |
+| parent | expanded | logic | open | joint | 96 | 0 | — | — | — | — |
+| parent | expanded | logic | open | input | 96 | 0 | — | — | — | — |
+| parent | expanded | logic | open | weak | 96 | 0 | — | — | — | — |
+| parent | expanded | logic | open | reverse | 96 | 0 | — | — | — | — |
+| parent | expanded | logic | direct | joint | 96 | 0 | 21 | 21 | 0 | 0 |
+| parent | expanded | logic | direct | input | 96 | 0 | 22 | 22 | 0 | 0 |
+| parent | expanded | logic | direct | weak | 96 | 0 | 22 | 22 | 0 | 0 |
+| parent | expanded | logic | direct | reverse | 96 | 0 | 22 | 22 | 0 | 0 |
+| parent | expanded | cards | open | joint | 144 | 0 | — | — | — | — |
+| parent | expanded | cards | open | input | 144 | 0 | — | — | — | — |
+| parent | expanded | cards | open | weak | 144 | 0 | — | — | — | — |
+| parent | expanded | cards | open | reverse | 144 | 0 | — | — | — | — |
+| parent | expanded | cards | direct | joint | 144 | 0 | 114 | 114 | 0 | 0 |
+| parent | expanded | cards | direct | input | 144 | 0 | 115 | 115 | 0 | 0 |
+| parent | expanded | cards | direct | weak | 144 | 0 | 114 | 114 | 0 | 0 |
+| parent | expanded | cards | direct | reverse | 144 | 0 | 112 | 112 | 0 | 0 |
+
+Weak gives squared displacement from Joint relative to the full edit. Ratio divides the on-demand value by the original. Fit gives target error divided by the distance between endpoints, using squared distances throughout. Each calculation uses its own baselines.
+
+| Width | Task | Ending | Point | Original weak | Expanded weak | Runtime weak | Ratio | Original fit | Expanded fit | Runtime fit |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| drift | logic | open | F2 | 0.00390625 | 0.00390625 | 0.00390625 | 1 | 0.102944 | 0.102944 | 0.102944 |
+| drift | logic | open | A3 | 0.0304353 | 0.00440277 | 0.00440277 | 0.14466 | 0.117452 | 0.10959 | 0.10959 |
+| drift | logic | open | F3 | 0.111537 | 0.00460408 | 0.00460408 | 0.0412784 | 0.135047 | 0.109387 | 0.109387 |
+| drift | logic | open | F4 | 0.289259 | 0.00619763 | 0.00619763 | 0.0214259 | 0.184099 | 0.107431 | 0.107431 |
+| drift | logic | open | F6 | 0.483023 | 0.00888413 | 0.00888413 | 0.0183928 | 0.268559 | 0.109692 | 0.109692 |
+| drift | logic | open | F8 | 0.675075 | 0.0132827 | 0.0132827 | 0.019676 | 0.372745 | 0.114866 | 0.114866 |
+| drift | logic | open | A9 | 0.708644 | 0.125136 | 0.125136 | 0.176585 | 0.380122 | 0.148119 | 0.148119 |
+| drift | logic | open | F9 | 0.730713 | 0.352825 | 0.352825 | 0.48285 | 0.416299 | 0.225808 | 0.225808 |
+| drift | logic | open | F14 | 0.878974 | 0.803572 | 0.803572 | 0.914216 | 0.639302 | 0.569889 | 0.569889 |
+| drift | logic | open | F25 | 0.975848 | 0.928261 | 0.928261 | 0.951235 | 0.838973 | 0.757665 | 0.757665 |
+| drift | logic | open | norm | 0.974473 | 0.926764 | 0.926764 | 0.951042 | 0.833261 | 0.762313 | 0.762313 |
+| drift | logic | open | scores | 1.0303 | 0.915801 | 0.915801 | 0.888865 | 0.835966 | 0.765788 | 0.765788 |
+| drift | logic | direct | F2 | 0.00390625 | 0.00390625 | 0.00390625 | 1 | 0.180735 | 0.180735 | 0.180735 |
+| drift | logic | direct | A3 | 0.0616793 | 0.00509798 | 0.00509798 | 0.082653 | 0.166556 | 0.142927 | 0.142927 |
+| drift | logic | direct | F3 | 0.268457 | 0.00606841 | 0.00606841 | 0.0226048 | 0.248367 | 0.14328 | 0.14328 |
+| drift | logic | direct | F4 | 0.52786 | 0.0108452 | 0.0108452 | 0.0205457 | 0.331123 | 0.125975 | 0.125975 |
+| drift | logic | direct | F6 | 0.749256 | 0.019672 | 0.019672 | 0.0262554 | 0.451698 | 0.120902 | 0.120902 |
+| drift | logic | direct | F8 | 0.845396 | 0.0337822 | 0.0337822 | 0.0399602 | 0.598945 | 0.128311 | 0.128311 |
+| drift | logic | direct | A9 | 0.83956 | 0.268805 | 0.268805 | 0.320174 | 0.607703 | 0.25134 | 0.25134 |
+| drift | logic | direct | F9 | 0.868138 | 0.556754 | 0.556754 | 0.64132 | 0.65539 | 0.407804 | 0.407804 |
+| drift | logic | direct | F14 | 0.862406 | 0.867954 | 0.867954 | 1.00643 | 0.753757 | 0.708749 | 0.708749 |
+| drift | logic | direct | F25 | 0.891344 | 0.915066 | 0.915066 | 1.02661 | 0.710766 | 0.632275 | 0.632275 |
+| drift | logic | direct | norm | 0.891784 | 0.924012 | 0.924012 | 1.03614 | 0.736162 | 0.666396 | 0.666396 |
+| drift | logic | direct | scores | 0.835826 | 1.00784 | 1.00784 | 1.2058 | 0.763307 | 0.780711 | 0.780711 |
+| drift | cards | open | F2 | 0.00390625 | 0.00390625 | 0.00390625 | 1 | 0.0435997 | 0.0435997 | 0.0435997 |
+| drift | cards | open | A3 | 0.016273 | 0.00414095 | 0.00414095 | 0.254468 | 0.0730989 | 0.0509164 | 0.0509164 |
+| drift | cards | open | F3 | 0.0553272 | 0.00421627 | 0.00421627 | 0.0762062 | 0.109826 | 0.0470933 | 0.0470933 |
+| drift | cards | open | F4 | 0.14106 | 0.00477173 | 0.00477173 | 0.0338277 | 0.190773 | 0.0682149 | 0.0682149 |
+| drift | cards | open | F6 | 0.307493 | 0.00585908 | 0.00585908 | 0.0190543 | 0.320587 | 0.071621 | 0.071621 |
+| drift | cards | open | F8 | 0.459787 | 0.0073485 | 0.0073485 | 0.0159824 | 0.443419 | 0.0688666 | 0.0688666 |
+| drift | cards | open | A9 | 0.48832 | 0.0574894 | 0.0574894 | 0.117729 | 0.475838 | 0.121988 | 0.121988 |
+| drift | cards | open | F9 | 0.519995 | 0.177284 | 0.177284 | 0.340933 | 0.500061 | 0.223803 | 0.223803 |
+| drift | cards | open | F14 | 0.688392 | 0.600308 | 0.600308 | 0.872044 | 0.643116 | 0.598514 | 0.598514 |
+| drift | cards | open | F25 | 0.815344 | 0.617296 | 0.617296 | 0.757098 | 0.670651 | 0.634596 | 0.634596 |
+| drift | cards | open | norm | 0.792258 | 0.621193 | 0.621193 | 0.78408 | 0.672904 | 0.640884 | 0.640884 |
+| drift | cards | open | scores | 0.574919 | 0.542706 | 0.542706 | 0.943969 | 0.55396 | 0.42482 | 0.42482 |
+| drift | cards | direct | F2 | 0.00390625 | 0.00390625 | 0.00390625 | 1 | 0.0411946 | 0.0411946 | 0.0411946 |
+| drift | cards | direct | A3 | 0.0247846 | 0.00437119 | 0.00437119 | 0.176367 | 0.0930305 | 0.0626371 | 0.0626371 |
+| drift | cards | direct | F3 | 0.120999 | 0.00461369 | 0.00461369 | 0.0381301 | 0.174944 | 0.059533 | 0.059533 |
+| drift | cards | direct | F4 | 0.247934 | 0.0056697 | 0.0056697 | 0.0228678 | 0.270308 | 0.0783739 | 0.0783739 |
+| drift | cards | direct | F6 | 0.399974 | 0.00702607 | 0.00702607 | 0.0175663 | 0.386271 | 0.0861077 | 0.0861077 |
+| drift | cards | direct | F8 | 0.564329 | 0.010206 | 0.010206 | 0.0180852 | 0.523674 | 0.0856757 | 0.0856757 |
+| drift | cards | direct | A9 | 0.596512 | 0.105094 | 0.105094 | 0.17618 | 0.570236 | 0.183524 | 0.183524 |
+| drift | cards | direct | F9 | 0.64654 | 0.281381 | 0.281381 | 0.43521 | 0.61776 | 0.322209 | 0.322209 |
+| drift | cards | direct | F14 | 0.672429 | 0.612529 | 0.612529 | 0.91092 | 0.624994 | 0.574771 | 0.574771 |
+| drift | cards | direct | F25 | 0.760322 | 0.588566 | 0.588566 | 0.774101 | 0.763217 | 0.643963 | 0.643963 |
+| drift | cards | direct | norm | 0.753505 | 0.589262 | 0.589262 | 0.782028 | 0.755128 | 0.646061 | 0.646061 |
+| drift | cards | direct | scores | 0.845204 | 0.635882 | 0.635882 | 0.752342 | 0.812809 | 0.718968 | 0.718968 |
+| parent | logic | open | F2 | 0.00390625 | 0.00390625 | 0.00390625 | 1 | 0.0958112 | 0.0958112 | 0.0958112 |
+| parent | logic | open | A3 | 0.0267306 | 0.00445795 | 0.00445795 | 0.166773 | 0.102512 | 0.0952409 | 0.0952409 |
+| parent | logic | open | F3 | 0.120468 | 0.00472247 | 0.00472247 | 0.039201 | 0.122343 | 0.0949129 | 0.0949129 |
+| parent | logic | open | F4 | 0.358336 | 0.00673404 | 0.00673404 | 0.0187925 | 0.168943 | 0.0911739 | 0.0911739 |
+| parent | logic | open | F6 | 0.632818 | 0.0105246 | 0.0105246 | 0.0166312 | 0.275516 | 0.091702 | 0.091702 |
+| parent | logic | open | F8 | 0.801561 | 0.0173407 | 0.0173407 | 0.0216337 | 0.411021 | 0.0898499 | 0.0898499 |
+| parent | logic | open | A9 | 0.810716 | 0.165443 | 0.165443 | 0.20407 | 0.443929 | 0.127598 | 0.127598 |
+| parent | logic | open | F9 | 0.827025 | 0.431778 | 0.431778 | 0.522086 | 0.47535 | 0.214509 | 0.214509 |
+| parent | logic | open | F14 | 0.908407 | 0.854818 | 0.854818 | 0.941008 | 0.65931 | 0.544811 | 0.544811 |
+| parent | logic | open | F25 | 0.953101 | 0.959539 | 0.959539 | 1.00675 | 0.789268 | 0.79595 | 0.79595 |
+| parent | logic | open | norm | 0.962342 | 0.965476 | 0.965476 | 1.00326 | 0.802053 | 0.805766 | 0.805766 |
+| parent | logic | open | scores | 0.983175 | 0.965614 | 0.965614 | 0.982139 | 0.835372 | 0.857645 | 0.857645 |
+| parent | logic | direct | F2 | 0.00390625 | 0.00390625 | 0.00390625 | 1 | 0.104997 | 0.104997 | 0.104997 |
+| parent | logic | direct | A3 | 0.103082 | 0.00686056 | 0.00686056 | 0.0665542 | 0.12883 | 0.0933353 | 0.0933353 |
+| parent | logic | direct | F3 | 0.432611 | 0.0102321 | 0.0102321 | 0.023652 | 0.285294 | 0.0935423 | 0.0935423 |
+| parent | logic | direct | F4 | 0.698646 | 0.0238357 | 0.0238357 | 0.034117 | 0.427687 | 0.0875453 | 0.0875453 |
+| parent | logic | direct | F6 | 0.854374 | 0.044468 | 0.044468 | 0.0520474 | 0.606194 | 0.0908621 | 0.0908621 |
+| parent | logic | direct | F8 | 0.928155 | 0.0829125 | 0.0829125 | 0.0893305 | 0.744806 | 0.102175 | 0.102175 |
+| parent | logic | direct | A9 | 0.933009 | 0.391434 | 0.391434 | 0.419539 | 0.744195 | 0.272291 | 0.272291 |
+| parent | logic | direct | F9 | 0.931637 | 0.680305 | 0.680305 | 0.730225 | 0.771678 | 0.481067 | 0.481067 |
+| parent | logic | direct | F14 | 0.982335 | 0.939071 | 0.939071 | 0.955958 | 0.84091 | 0.789848 | 0.789848 |
+| parent | logic | direct | F25 | 0.968052 | 1.02174 | 1.02174 | 1.05546 | 0.863012 | 0.86221 | 0.86221 |
+| parent | logic | direct | norm | 0.952496 | 0.987662 | 0.987662 | 1.03692 | 0.875263 | 0.876407 | 0.876407 |
+| parent | logic | direct | scores | 0.767379 | 0.867674 | 0.867674 | 1.1307 | 1.09234 | 1.08049 | 1.08049 |
+| parent | cards | open | F2 | 0.00390625 | 0.00390625 | 0.00390625 | 1 | 0.0166619 | 0.0166619 | 0.0166619 |
+| parent | cards | open | A3 | 0.0129662 | 0.00405238 | 0.00405238 | 0.312534 | 0.0332108 | 0.0189394 | 0.0189394 |
+| parent | cards | open | F3 | 0.0472662 | 0.00409344 | 0.00409344 | 0.0866039 | 0.0667459 | 0.0180579 | 0.0180579 |
+| parent | cards | open | F4 | 0.135342 | 0.00459007 | 0.00459007 | 0.0339145 | 0.151623 | 0.0324669 | 0.0324669 |
+| parent | cards | open | F6 | 0.298475 | 0.00568157 | 0.00568157 | 0.0190354 | 0.29884 | 0.0395357 | 0.0395357 |
+| parent | cards | open | F8 | 0.435734 | 0.00721682 | 0.00721682 | 0.0165624 | 0.427996 | 0.036315 | 0.036315 |
+| parent | cards | open | A9 | 0.463856 | 0.0558995 | 0.0558995 | 0.12051 | 0.447946 | 0.0908797 | 0.0908797 |
+| parent | cards | open | F9 | 0.494708 | 0.172053 | 0.172053 | 0.347787 | 0.477938 | 0.196085 | 0.196085 |
+| parent | cards | open | F14 | 0.675682 | 0.583572 | 0.583572 | 0.863678 | 0.686285 | 0.547094 | 0.547094 |
+| parent | cards | open | F25 | 0.827969 | 0.65804 | 0.65804 | 0.794764 | 0.832523 | 0.775147 | 0.775147 |
+| parent | cards | open | norm | 0.827548 | 0.660222 | 0.660222 | 0.797805 | 0.8261 | 0.767897 | 0.767897 |
+| parent | cards | open | scores | 0.925004 | 0.658911 | 0.658911 | 0.712333 | 0.791505 | 0.675779 | 0.675779 |
+| parent | cards | direct | F2 | 0.00390625 | 0.00390625 | 0.00390625 | 1 | 0.00157566 | 0.00157566 | 0.00157566 |
+| parent | cards | direct | A3 | 0.0299734 | 0.00440826 | 0.00440826 | 0.147072 | 0.0648557 | 0.0297827 | 0.0297827 |
+| parent | cards | direct | F3 | 0.152221 | 0.00468567 | 0.00468567 | 0.0307819 | 0.186892 | 0.0285896 | 0.0285896 |
+| parent | cards | direct | F4 | 0.29105 | 0.00606062 | 0.00606062 | 0.0208233 | 0.298805 | 0.0402792 | 0.0402792 |
+| parent | cards | direct | F6 | 0.472225 | 0.00789732 | 0.00789732 | 0.0167236 | 0.457526 | 0.0455892 | 0.0455892 |
+| parent | cards | direct | F8 | 0.606088 | 0.0115025 | 0.0115025 | 0.0189783 | 0.598249 | 0.0472012 | 0.0472012 |
+| parent | cards | direct | A9 | 0.633476 | 0.126599 | 0.126599 | 0.199847 | 0.600891 | 0.175593 | 0.175593 |
+| parent | cards | direct | F9 | 0.694477 | 0.309748 | 0.309748 | 0.446016 | 0.656939 | 0.346728 | 0.346728 |
+| parent | cards | direct | F14 | 0.673454 | 0.614817 | 0.614817 | 0.912931 | 0.660256 | 0.581207 | 0.581207 |
+| parent | cards | direct | F25 | 0.662489 | 0.636308 | 0.636308 | 0.960482 | 0.670622 | 0.649112 | 0.649112 |
+| parent | cards | direct | norm | 0.663583 | 0.632335 | 0.632335 | 0.952911 | 0.670996 | 0.645072 | 0.645072 |
+| parent | cards | direct | scores | 0.738009 | 0.680302 | 0.680302 | 0.921807 | 0.72073 | 0.702395 | 0.702395 |
+
+**Which effects repeat across both widths and all three calculations?** [Protocol](ACTIVATIONS.md#which-part-of-the-edit-survives-different-calculations). Each count requires a strict win over both alternatives on the same prompt under all twelve conditions. The first three columns measure error along the line joining the two endpoints. The last three use the full distance. Target Joint on logic and the exchanged endpoint on cards.
+
+| Task | Point | N | Along fit | Along shuffle | Along center | Full fit | Full shuffle | Full center |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| cards | F2 | 144 | 72 | 0 | 0 | 72 | 0 | 0 |
+| cards | F8 | 144 | 144 | 0 | 0 | 130 | 0 | 0 |
+| cards | F14 | 144 | 140 | 0 | 0 | 87 | 0 | 0 |
+| cards | F20 | 144 | 59 | 0 | 0 | 13 | 0 | 0 |
+| cards | F25 | 144 | 19 | 0 | 0 | 1 | 0 | 0 |
+| cards | norm | 144 | 23 | 0 | 0 | 0 | 0 | 0 |
+| cards | scores | 144 | 1 | 0 | 1 | 0 | 0 | 0 |
+| logic | F2 | 96 | 0 | 96 | 0 | 0 | 96 | 0 |
+| logic | F8 | 96 | 0 | 85 | 0 | 0 | 0 | 0 |
+| logic | F14 | 96 | 0 | 14 | 0 | 1 | 0 | 0 |
+| logic | F20 | 96 | 0 | 0 | 0 | 0 | 0 | 0 |
+| logic | F25 | 96 | 0 | 0 | 0 | 1 | 0 | 0 |
+| logic | norm | 96 | 0 | 0 | 0 | 1 | 0 | 0 |
+| logic | scores | 96 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+For the direct ending only, count prompts where Fit corrected a wrong Joint choice or lost a correct one. All requires repetition across six settings. Any requires at least one.
+
+| Task | N | All gained | All lost | Any gained | Any lost |
+|---|---:|---:|---:|---:|---:|
+| cards | 144 | 0 | 0 | 5 | 1 |
+| logic | 96 | 0 | 0 | 2 | 0 |
+
+Follow-up after observing uneven dispatch counts. We disabled CUDA graphs for ten fixed histories plus one repeat at eleven conditions. Expected counts multiplications per selected matrix over the 11 recorded histories. Changed counts full binary measurement records differing from the cached run. The subset leaves coverage on the other histories unverified.
+
+| Width | Expected | Min | Max | Complete | Changed | Seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| drift | 121 | 121 | 121 | yes | 0 | 7.67 |
+| parent | 121 | 121 | 121 | yes | 0 | 8.77 |
+
+**Does protecting the residual stream help at the same file budget?** [Design](ACTIVATIONS.md#can-we-spare-more-by-protecting-the-residual-stream). Parent and Drift use Joint. The other files keep the residual width and the entire final block. Local error measures paired activation changes under a different adapter on the same base. It did not select the layouts.
+
+| Layout | Parameters | Bytes | Local error |
+|---|---:|---:|---:|
+| parent | 3246041088 | 1524092160 | — |
+| drift | 2975602432 | 1397871872 | — |
+| even | 2951052288 | 1397218688 | 0.091970 |
+| guided | 2951052288 | 1397218688 | 0.095917 |
+| reverse | 2951052288 | 1397218688 | 0.091671 |
+
 ### Can a short intervention sweep predict the best unmeasured pair?
 
 The [short sweep](ACTIVATIONS.md#how-much-of-a-pair-search-could-we-skip) simulates predicting one unmeasured intervention using combinations with two reference layers. Use fitting names only. Higher is better in both columns of scores because the loss is negated. The first search is exploratory. The rule for the 60 exchanges was specified before testing those exchanges.
