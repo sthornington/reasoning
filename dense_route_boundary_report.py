@@ -15,8 +15,11 @@ COLS = (
     ("Final state", 8, 10),
     ("Logits", 9, 11),
 )
-MEASURE = (v.FIT, v.CENTER, v.SHUFFLE, v.LAST)
-DIRECT = (v.JOINT, v.SEARCH, v.REST, v.LAST, v.FIT, v.CENTER, v.SHUFFLE)
+# The frozen native driver names the two control slots in reverse. The actual
+# adapters and record keys both follow the deployment order. Use those names.
+CONTROLS = (v.a.SHUFFLE, v.a.CENTER)
+MEASURE = (v.FIT, *CONTROLS, v.LAST)
+DIRECT = (v.JOINT, v.SEARCH, v.REST, v.LAST, v.FIT, *CONTROLS)
 WORK = ("work", "logic", "partial", "complete")
 
 
@@ -29,13 +32,41 @@ def ratio(records, arm, left, right, work):
     return err / scale
 
 
+def projection(items, arm, i, j, work):
+    # For one history, recover the projection on S-J from squared
+    # distances to J and S. Pool energies only after each projection.
+    mass, progress, target, along, across = 0.0, 0.0, 0.0, 0.0, 0.0
+    for item in items:
+        span = item[v.REST][i]
+        left, right = item[arm][i], item[arm][j]
+        if span <= 0:
+            raise ValueError("No endpoint contrast in a history")
+        x = (span + left - right) / (2 * span)
+        residual = left - span * x * x
+        if residual < -1e-9 * max(span, left, right):
+            raise ValueError("Inconsistent endpoint distances")
+        mass += span
+        progress += x * span
+        target += left if work else right
+        along += span * (x - (0 if work else 1)) ** 2
+        across += max(0, residual)
+    if mass <= 0 or not math.isclose(
+        target, along + across, rel_tol=1e-8, abs_tol=1e-12
+    ):
+        raise ValueError("Inconsistent error decomposition")
+    return (
+        progress / mass,
+        along / mass,
+        across / mass,
+        across / target if target else None,
+    )
+
+
 def stats(items, work):
     errors = {k: [ratio(items, k, i, j, work) for _, i, j in COLS] for k in MEASURE}
     changed = {m: sum(z[m][-1] != z[v.JOINT][-1] for z in items) for m in DIRECT}
     ok = all(
-        errors[v.FIT][index] < errors[m][index]
-        for m in (v.CENTER, v.SHUFFLE)
-        for index in (2, 3)
+        errors[v.FIT][index] < errors[m][index] for m in CONTROLS for index in (2, 3)
     )
     return errors, changed, ok
 
@@ -106,12 +137,36 @@ def metrics(labels, records):
 
 def report():
     panels, local, swaps, behavior = [], [], [], []
+    directions = []
     for group in v.PANELS:
         for w in (v.a.NARROW, v.a.WIDE):
             if not v.marker(w, group).is_file():
                 continue
             labels, records, seconds = v.checked(w, group)
             energy, change, hits = metrics(labels, records)
+            histories = defaultdict(list)
+            for (task, _, mode, _), record in zip(labels, records, strict=True):
+                histories[task, mode].append(record)
+            for (task, mode), items in histories.items():
+                for space, i, j in COLS[2:]:
+                    for arm in (v.FIT, *CONTROLS):
+                        pos, along, across, share = projection(
+                            items, arm, i, j, task in WORK
+                        )
+                        directions.append(
+                            row(
+                                group,
+                                w,
+                                task,
+                                mode,
+                                space,
+                                arm,
+                                f"{pos:.6g}",
+                                f"{along:.6g}",
+                                f"{across:.6g}",
+                                "—" if share is None else f"{100 * share:.3f}",
+                            )
+                        )
             valid = [
                 ok
                 for (k, _), (_, _, _, ok) in energy.items()
@@ -175,6 +230,13 @@ def report():
             "Panel/Width/Task/Ending/Edit/N/Last/Sample/All later/Final state/Logits/Changed/Pass",
             local,
             5,
+        ),
+        "Exploratory analysis. For each history, project the fitted response onto the line from Joint (0) to the later-position intervention (1). Position averages those projections with weight proportional to squared endpoint distance. Along and across split total relative squared error into components parallel and perpendicular to this line, projecting each history separately before adding energies. Across % is the share of target error perpendicular to the line. This share is undefined at zero error. The quantities describe geometry at the measured layer and do not predict the effect of a new weight change.",
+        "",
+        *table(
+            "Panel/Width/Task/Ending/Space/Edit/Position/Along/Across/Across %",
+            directions,
+            6,
         ),
         *(
             [

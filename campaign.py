@@ -687,6 +687,7 @@ def sequence_jobs():
                             import dense_route_boundary
                             import dense_route_fit
                             import dense_route_native
+                            import dense_route_start_probe
                             import dense_route_trial
                             import dense_rule_align
                             import dense_rule_control
@@ -1533,7 +1534,10 @@ def sequence_jobs():
                                     boundaries = tuple(dense_route_boundary.jobs())
                                     yield from boundaries[:4]
                                     yield from single[:2]
+                                    start_probes = tuple(dense_route_start_probe.jobs())
+                                    yield from start_probes[:2]
                                     yield from boundaries[4:]
+                                    yield from start_probes[2:]
                                     yield from bridges[11:13]
                                     yield from single[2:8]
                                     yield from sorted_trials[14:16]

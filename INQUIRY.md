@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[The four rows steered layer 2 on all 240 separate prompts at both widths](#does-the-separation-hold-on-different-questions).** The 3.25B model gained one correct logic answer and two correct first actions. The gains disappeared at 2.98B. [Restoring the starting state](#can-correcting-the-first-position-fix-the-layer-2-edit) did not rescue the smaller model's final representation.
+
+**[The layer 2 edit rescued three searches at each width](#did-the-same-four-rows-rescue-the-same-searches), but none of those gains were on the same question.** It also lost one previous success at 3.25B and four at 2.98B. On a separate set of 240 prompts the smaller model [again separated the two tasks locally](#does-the-separation-hold-on-different-questions) without increasing correct first choices.
+
 **[Changing the prompt ending did not reverse the layer 2 result](#does-the-layer-2-effect-follow-the-task-or-the-prompt-ending) on any of 128 prompts at either width.** By the final layer, only 84 of 128 at 2.98B and 89 at 3.25B stayed closer to the intended response under both endings. Neither file passed every control.
 
 **[The 3.25B student produced the right order in all 48 new games](#how-much-of-the-game-loss-was-formatting).** Nineteen replies contained extra spaces and lost under the exact rules. The 2.98B file made eleven errors even after removing spaces. Six of those errors occurred with the same observations in the same order as the 3.25B model.
@@ -1558,6 +1562,58 @@ The 3.25B model already chose every token of the fixed opening independently on 
 
 The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 MiB of named buffers. Unmodified play took 97,943 tokens and 129.89 seconds of request time. The 2.98B deployment saved 126,220,288 bytes, about 8.3%, and 5.68 seconds on this run. All three players operated independently. This is one family of three-button games. [Full results](reports/cognition.md) include the reset checks.
 
+### Can correcting the first position fix the layer 2 edit?
+
+**At 2.98B restoring the original starting state failed all four checks.** We suspected that moving the four fitted rows from the wider file had changed how the smaller student handled the shared starting token. We kept the entire prompt fixed and replaced only the first position after layer 2. All other positions retained their fitted states there. Subsequent layers ran normally.
+
+| Prompt | Work field | Change in final state error | Change in output score error |
+|---|---|---:|---:|
+| Reasoning | Open | −0.8% | +1.6% |
+| Reasoning | Closed | −2.5% | −11.9% |
+| Tools | Open | −3.1% | −9.5% |
+| Tools | Closed | +14.7% | +31.7% |
+
+Negative values mean lower squared error relative to the original fit. The [criterion](ACTIVATIONS.md#does-the-shared-start-account-for-the-downstream-error) required both errors to fall by at least 50% in every prompt condition. Restoring the starting state changed the leading token on five of the 384 histories, including one partial work history. In the reverse direction, inserting the fitted start alone into Joint changed zero leading tokens. All seven unchanged conditions reproduced their earlier measurements. This rules out the proposed simple fix on these histories. It leaves room for interactions between the starting state and the remaining positions.
+
+### Where did the layer 2 edit go off course?
+
+**At both widths most final state error lay outside the line between the two responses we wanted to reproduce.** We split the error for each history separately, using the original Joint response as zero and the search intervention after the starting token as one. A value near zero suits reasoning. A value near one suits tools. We then weighted each history by the squared distance between those endpoints. This is an exploratory analysis of measurements already collected.
+
+| Student | Prompt | Position at layer 2 | Position at final state | Final squared error perpendicular to the line |
+|---|---|---:|---:|---:|
+| 3.25B | Reasoning | 0.020–0.022 | 0.389–0.390 | 75.6–80.0% |
+| 3.25B | Tools | 0.943–0.945 | 0.590–0.629 | 73.2–79.7% |
+| 2.98B | Reasoning | 0.149–0.150 | 0.410–0.432 | 76.3–76.9% |
+| 2.98B | Tools | 0.825–0.828 | 0.589–0.670 | 77.1–83.3% |
+
+Each range covers the two endings on the archive. On the separate panel the perpendicular share of final error was 69.3–79.4% at 2.98B and 73.6–77.6% at 3.25B across logic and evidence conditions. Sliding the final state along that line could remove only the parallel component. Changing the earlier weights can move the final state in other directions. These percentages measure representation error and say nothing by themselves about the number of lost decisions. [The numerical report](reports/cognition.md) also gives the size of each component relative to the endpoint separation, including the midpoint and shuffled controls.
+
+### Did the same four rows rescue the same searches?
+
+**No search changed from failure to success at both widths.** The edit improved the count by two at 3.25B and reduced it by one at 2.98B. We ran each exported file independently through the same 192 searches and 48 reading controls. The teacher solved 188 searches and all 48 readings. We reused this panel from earlier experiments. The comparison is exploratory.
+
+| Model | Searches /192 | Teacher successes retained /188 | Gained vs Joint | Lost vs Joint | Readings /48 | Tool run seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| 3.25B Joint | 129 | 125 | — | — | 41 | 22.20 |
+| 3.25B fitted | 131 | 127 | 3 | 1 | 41 | 22.66 |
+| 2.98B Joint | 93 | 91 | — | — | 41 | 19.51 |
+| 2.98B fitted | 92 | 90 | 3 | 4 | 41 | 19.60 |
+
+All three gains at 2.98B were searches that the unedited wider student already solved. Two of the four losses were searches both unedited students solved. All gains and losses at either width were on teacher successes. Neither student gained or lost a reading. Deployment size at each width was unchanged. We can already rule out preserving every previous success with this edit, even before the controls and final rollback.
+
+### Does the separation hold on different questions?
+
+**At both widths every one of 96 logic problems and 144 evidence prompts stayed closer to its intended layer 2 response under both endings.** We used the last position alone and the average across all positions after the start. These prompts came from a previous controlled experiment. They were excluded from fitting and layer selection.
+
+| Student | Task | On target under both endings at final state | Original correct | Edited correct | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| 3.25B | Logic | 52/96 | 21 | 22 | 1 | 0 |
+| 3.25B | Evidence | 106/144 | 114 | 116 | 2 | 0 |
+| 2.98B | Logic | 53/96 | 13 | 13 | 0 | 0 |
+| 2.98B | Evidence | 96/144 | 96 | 96 | 1 | 1 |
+
+The 3.25B edit beat both controls in local and final error for both tasks under both endings. At 2.98B it did so for evidence under both endings and for logic under neither. Correct counts use only the first token when we required an immediate letter or tool action. The midpoint also got 116 evidence actions right at 3.25B. A correct opening leaves the rest of the lookup untested. [Complete measurements](reports/cognition.md) include every control and changes across prompt endings.
+
 ### Does the layer 2 effect follow the task or the prompt ending?
 
 **The last three control tokens alone cannot explain the separation on this archive.** For each prompt we allowed the model to begin working or made it answer immediately. We compared the same fitted rows to two responses. For reasoning we wanted the original Joint response. For tools we wanted the response produced by changing four rows to their search equivalents after the shared starting token. All other layers kept the Joint weights.
@@ -1571,7 +1627,7 @@ The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 M
 
 At layer 2 we measured every position after the shared start. We also got the same 64 of 64 in each row when measuring only the last position. The counts tell us which response the edit approached. They do not measure correct answers or completed searches.
 
-Each width beat both controls on three of four combinations of prompt family and ending when we required lower error both locally and at the final state. For immediate reasoning answers at 3.25B, final relative squared error was 0.737 versus 0.734 for the central fit. For open tool prompts at 2.98B it was 0.819 versus 0.776 for shuffled labels. The edit therefore missed the [predeclared criterion](ACTIVATIONS.md#does-layer-2-distinguish-the-task-or-its-ending).
+Each width beat both controls on three of four combinations of prompt family and ending when we required lower error both locally and at the final state. For immediate reasoning answers at 3.25B, final relative squared error was 0.737 versus 0.734 for shuffled labels. For open tool prompts at 2.98B it was 0.819 versus 0.776 for the central fit. The edit therefore missed the [predeclared criterion](ACTIVATIONS.md#does-layer-2-distinguish-the-task-or-its-ending).
 
 We reused the archive that helped select this layer. Differences in instructions, vocabulary or question structure could still explain the separation. At each width, all 384 histories passed exact checks on exchanging the full layer output and restoring the original weights. [Full measurements](reports/cognition.md) include partial and complete work histories.
 

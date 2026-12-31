@@ -114,6 +114,43 @@ def passed(ref, original, edits, stable):
     )
 
 
+def overlap(wide, edited_wide, narrow, edited_narrow, teacher):
+    gain, loss = edited_narrow - narrow, narrow - edited_narrow
+    return [
+        len(gain & (edited_wide - wide)),
+        len(loss & (wide - edited_wide)),
+        len(gain & wide),
+        len(loss & wide),
+        len(wide & narrow & teacher),
+        len(edited_wide & edited_narrow & teacher),
+    ]
+
+
+def transfer(data, gold):
+    rows = []
+    for method in a.EDITS:
+        records = [
+            data.get((width, version), {})
+            for width in (a.WIDE, a.NARROW)
+            for version in (t.j.JOINT, method)
+        ]
+        for skill, teacher in gold.items():
+            if all(skill in rec for rec in records):
+                values = overlap(*(rec[skill] for rec in records), teacher)
+                rows.append(row(method, skill, *values))
+    if not rows:
+        return []
+    return [
+        "Match individual successes across widths. Shared gains and losses count the same change at both widths relative to Joint. Recovered and broken count changes at 2.98B on cases the unedited 3.25B file solved. Before and after count teacher successes retained simultaneously at both widths.",
+        "",
+        *table(
+            "Edit/Skill/Shared gains/Shared losses/Recovered/Broken/Before/After",
+            rows,
+            2,
+        ),
+    ]
+
+
 def task_rows():
     stage = t.stage()
     if not any(stage.tool_marker(w, a.FIT).is_file() for w in u.WIDTHS):
@@ -197,6 +234,7 @@ def task_rows():
             3,
         ),
         *table("Width/Edit/Run/MiB/Seconds/Tokens/Repeat", timers, 3),
+        *transfer(data, gold),
         " ".join(verdict) or "Full comparison pending.",
         "",
     ]

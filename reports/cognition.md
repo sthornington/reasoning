@@ -57175,12 +57175,69 @@ Strength is in thirty-seconds of the fitted change from a search anchor that pre
 | drift | center | 2975602432 | 1397871872 | 33792 |
 | drift | restore | 2975602432 | 1397871872 | 0 |
 
+Counts below use the unmodified Joint at each width and the same edit at the wider width as references. Reading, search, unaided pairs, supplied evidence and games are scored separately.
+
+| Width | Edit | Skill | Solved | Teacher kept | Missed | Extra | Joint gain | Joint lost | Wide gain | Wide lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | joint | search | 129 | 125 | 63 | 4 | 0 | 0 | 0 | 0 |
+| parent | joint | reading | 41 | 41 | 7 | 0 | 0 | 0 | 0 | 0 |
+| parent | joint | balance | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parent | joint | order | 10 | 10 | 6 | 0 | 0 | 0 | 0 | 0 |
+| parent | joint | grid | 14 | 14 | 2 | 0 | 0 | 0 | 0 | 0 |
+| parent | joint | evidence | 12 | 12 | 4 | 0 | 0 | 0 | 0 | 0 |
+| parent | joint | logic | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| parent | joint | riddle | 2 | 2 | 11 | 0 | 0 | 0 | 0 | 0 |
+| parent | joint | rule | 3 | 1 | 2 | 2 | 0 | 0 | 0 | 0 |
+| parent | joint | unaided | 44 | 42 | 37 | 2 | 0 | 0 | 0 | 0 |
+| parent | joint | games | 12 | 12 | 12 | 0 | 0 | 0 | 0 | 0 |
+| parent | joint | draw 1 | 22 | 21 | 18 | 1 | 0 | 0 | 0 | 0 |
+| parent | joint | draw 2 | 22 | 21 | 19 | 1 | 0 | 0 | 0 | 0 |
+| parent | input | search | 131 | 127 | 61 | 4 | 3 | 1 | 0 | 0 |
+| parent | input | reading | 41 | 41 | 7 | 0 | 0 | 0 | 0 | 0 |
+| drift | joint | search | 93 | 91 | 97 | 2 | 0 | 0 | 14 | 50 |
+| drift | joint | reading | 41 | 41 | 7 | 0 | 0 | 0 | 3 | 3 |
+| drift | joint | balance | 13 | 13 | 2 | 0 | 0 | 0 | 0 | 2 |
+| drift | joint | order | 7 | 7 | 9 | 0 | 0 | 0 | 3 | 6 |
+| drift | joint | grid | 11 | 11 | 5 | 0 | 0 | 0 | 0 | 3 |
+| drift | joint | evidence | 9 | 9 | 7 | 0 | 0 | 0 | 2 | 5 |
+| drift | joint | logic | 0 | 0 | 16 | 0 | 0 | 0 | 0 | 0 |
+| drift | joint | riddle | 1 | 1 | 12 | 0 | 0 | 0 | 0 | 1 |
+| drift | joint | rule | 3 | 1 | 2 | 2 | 0 | 0 | 0 | 0 |
+| drift | joint | unaided | 35 | 33 | 46 | 2 | 0 | 0 | 3 | 12 |
+| drift | joint | games | 1 | 1 | 23 | 0 | 0 | 0 | 0 | 11 |
+| drift | joint | draw 1 | 15 | 14 | 25 | 1 | 0 | 0 | 0 | 7 |
+| drift | joint | draw 2 | 20 | 19 | 21 | 1 | 0 | 0 | 3 | 5 |
+| drift | input | search | 92 | 90 | 98 | 2 | 3 | 4 | 12 | 51 |
+| drift | input | reading | 41 | 41 | 7 | 0 | 0 | 0 | 3 | 3 |
+
+| Width | Edit | Run | MiB | Seconds | Tokens | Repeat |
+|---|---|---|---:|---:|---:|---:|
+| parent | joint | tools | 3370.88 | 22.20 | — | — |
+| parent | joint | first | 3,585.99 | 261.71 | 186934 | yes |
+| parent | joint | mixed | 3,585.99 | 269.54 | 186934 | yes |
+| parent | input | tools | 3370.88 | 22.66 | — | — |
+| drift | joint | tools | 3249.03 | 19.51 | — | — |
+| drift | joint | first | 3,464.65 | 251.02 | 173106 | yes |
+| drift | joint | mixed | 3,464.65 | 260.57 | 173106 | yes |
+| drift | input | tools | 3249.03 | 19.60 | — | — |
+
+Match individual successes across widths. Shared gains and losses count the same change at both widths relative to Joint. Recovered and broken count changes at 2.98B on cases the unedited 3.25B file solved. Before and after count teacher successes retained simultaneously at both widths.
+
+| Edit | Skill | Shared gains | Shared losses | Recovered | Broken | Before | After |
+|---|---|---:|---:|---:|---:|---:|---:|
+| input | search | 0 | 0 | 3 | 2 | 77 | 78 |
+| input | reading | 0 | 0 | 0 | 0 | 38 | 38 |
+
+Full comparison pending.
+
 **Does changing the work boundary reverse the layer 2 result?** [Paired intervention](ACTIVATIONS.md#does-layer-2-distinguish-the-task-or-its-ending). Parent uses 3.25B and Drift 2.98B. Both start from Joint. Only the layer 2 input rows differ in the donor, which uses the corresponding search rows. Restoring all layer outputs at that site reproduced the donor's final state and every logit. Restoring Joint after the weight edits reproduced the original. Seconds include duplicates but exclude the separate pilot. Start is squared displacement of the fitted start relative to the donor change. Passed counts task and ending combinations beating both controls on all later positions and on the final normalized state.
 
 | Panel | Width | Histories | Repeated | Seconds | Start | Passed | Tested |
 |---|---|---:|---:|---:|---:|---:|---:|
 | archive | drift | 384 | 8 | 134.13 | 5.9602e-05 | 3 | 4 |
 | archive | parent | 384 | 8 | 141.34 | 3.2283e-06 | 3 | 4 |
+| matched | drift | 480 | 10 | 138.47 | 5.4079e-05 | 2 | 4 |
+| matched | parent | 480 | 10 | 145.43 | 2.6323e-06 | 4 | 4 |
 
 The two prompts in a pair differ by three closing tokens. Count which state was closer to the fit with work open, then with work closed. J means the unmodified Joint. S means inserting the donor after the start. J to S follows the ending. J to J or S to S stays on one side. Ties include equality in either prompt.
 
@@ -57206,6 +57263,26 @@ The two prompts in a pair differ by three closing tokens. Count which state was 
 | parent | tool | All later | 0 | 0 | 0 | 64 | 0 |
 | parent | tool | Final state | 3 | 5 | 11 | 45 | 0 |
 | parent | tool | Logits | 6 | 6 | 22 | 30 | 0 |
+| drift | logic | Last | 96 | 0 | 0 | 0 | 0 |
+| drift | logic | Sample | 96 | 0 | 0 | 0 | 0 |
+| drift | logic | All later | 96 | 0 | 0 | 0 | 0 |
+| drift | logic | Final state | 53 | 27 | 11 | 5 | 0 |
+| drift | logic | Logits | 40 | 22 | 16 | 18 | 0 |
+| drift | cards | Last | 0 | 0 | 0 | 144 | 0 |
+| drift | cards | Sample | 0 | 1 | 0 | 143 | 0 |
+| drift | cards | All later | 0 | 0 | 0 | 144 | 0 |
+| drift | cards | Final state | 5 | 15 | 28 | 96 | 0 |
+| drift | cards | Logits | 11 | 23 | 31 | 79 | 0 |
+| parent | logic | Last | 96 | 0 | 0 | 0 | 0 |
+| parent | logic | Sample | 96 | 0 | 0 | 0 | 0 |
+| parent | logic | All later | 96 | 0 | 0 | 0 | 0 |
+| parent | logic | Final state | 52 | 29 | 8 | 7 | 0 |
+| parent | logic | Logits | 32 | 37 | 14 | 13 | 0 |
+| parent | cards | Last | 0 | 0 | 0 | 144 | 0 |
+| parent | cards | Sample | 0 | 0 | 0 | 144 | 0 |
+| parent | cards | All later | 0 | 0 | 0 | 144 | 0 |
+| parent | cards | Final state | 8 | 20 | 10 | 106 | 0 |
+| parent | cards | Logits | 18 | 41 | 16 | 69 | 0 |
 
 Work, logic, partial and complete target Joint. Tool and cards target the search rows after the shared start. Use squared distances divided by the distance between the two states, summing before division. Sample uses half the last position and one eighth for each of four earlier non-start positions. All later weights every non-start position equally within a history. Final state and logits measure downstream error. Last replaces the final position only. Changed counts unrestricted first choices different from Joint.
 
@@ -57259,6 +57336,273 @@ Work, logic, partial and complete target Joint. Tool and cards target the search
 | archive | parent | tool | open | shuffle | 64 | 0.0623027 | 0.396347 | 0.651489 | 0.860272 | 1.06793 | 5 | — |
 | archive | parent | tool | open | center | 64 | 0.240051 | 0.256795 | 0.274235 | 0.839034 | 0.916298 | 3 | — |
 | archive | parent | tool | open | last | 64 | 0 | 0.468628 | 0.995037 | 0.938547 | 0.856336 | 3 | — |
+| matched | drift | logic | open | input | 96 | 0.102944 | 0.103909 | 0.141938 | 0.833261 | 0.835966 | 0 | no |
+| matched | drift | logic | open | shuffle | 96 | 0.000583122 | 0.0504495 | 0.202648 | 0.809282 | 0.760519 | 0 | — |
+| matched | drift | logic | open | center | 96 | 0.245914 | 0.239034 | 0.228146 | 0.86558 | 0.903578 | 0 | — |
+| matched | drift | logic | open | last | 96 | 1 | 0.665197 | 0.0241601 | 0.70775 | 0.745402 | 0 | — |
+| matched | drift | logic | direct | input | 96 | 0.180735 | 0.143944 | 0.140751 | 0.736162 | 0.763307 | 1 | no |
+| matched | drift | logic | direct | shuffle | 96 | 0.0213916 | 0.122547 | 0.198771 | 0.717787 | 0.723737 | 3 | — |
+| matched | drift | logic | direct | center | 96 | 0.214125 | 0.223685 | 0.228171 | 0.727196 | 0.782953 | 2 | — |
+| matched | drift | logic | direct | last | 96 | 1 | 0.284627 | 0.00316161 | 0.367333 | 0.391631 | 1 | — |
+| matched | drift | cards | open | input | 144 | 0.0435997 | 0.177729 | 0.0586779 | 0.672904 | 0.55396 | 9 | yes |
+| matched | drift | cards | open | shuffle | 144 | 0.129945 | 0.548259 | 0.634261 | 0.752575 | 0.591599 | 8 | — |
+| matched | drift | cards | open | center | 144 | 0.209115 | 0.263026 | 0.277489 | 0.713874 | 0.563588 | 8 | — |
+| matched | drift | cards | open | last | 144 | 0 | 0.792636 | 0.998438 | 0.963142 | 0.983798 | 7 | — |
+| matched | drift | cards | direct | input | 144 | 0.0411946 | 0.0555104 | 0.0605941 | 0.755128 | 0.812809 | 3 | yes |
+| matched | drift | cards | direct | shuffle | 144 | 0.279462 | 0.4911 | 0.633553 | 1.06266 | 1.13135 | 2 | — |
+| matched | drift | cards | direct | center | 144 | 0.292035 | 0.282224 | 0.277392 | 0.79005 | 0.862539 | 3 | — |
+| matched | drift | cards | direct | last | 144 | 0 | 0.716324 | 0.998657 | 1.0016 | 1.04527 | 0 | — |
+| matched | parent | logic | open | input | 96 | 0.0958112 | 0.096088 | 0.136616 | 0.802053 | 0.835372 | 1 | yes |
+| matched | parent | logic | open | shuffle | 96 | 0.00265799 | 0.0553388 | 0.327557 | 0.874185 | 0.852835 | 1 | — |
+| matched | parent | logic | open | center | 96 | 0.244442 | 0.240685 | 0.231643 | 0.860078 | 0.854786 | 1 | — |
+| matched | parent | logic | open | last | 96 | 1 | 0.765587 | 0.0363859 | 0.752817 | 0.800031 | 1 | — |
+| matched | parent | logic | direct | input | 96 | 0.104997 | 0.125853 | 0.135764 | 0.875263 | 1.09234 | 1 | yes |
+| matched | parent | logic | direct | shuffle | 96 | 0.0110176 | 0.225903 | 0.323329 | 0.91825 | 1.08574 | 0 | — |
+| matched | parent | logic | direct | center | 96 | 0.208174 | 0.22579 | 0.231546 | 0.93139 | 0.943121 | 1 | — |
+| matched | parent | logic | direct | last | 96 | 1 | 0.203379 | 0.0020806 | 0.440248 | 0.507868 | 2 | — |
+| matched | parent | cards | open | input | 144 | 0.0166619 | 0.0798034 | 0.0246763 | 0.8261 | 0.791505 | 19 | yes |
+| matched | parent | cards | open | shuffle | 144 | 0.0197178 | 0.333944 | 0.67149 | 0.899111 | 0.8789 | 20 | — |
+| matched | parent | cards | open | center | 144 | 0.24004 | 0.256512 | 0.273804 | 0.907929 | 0.993354 | 22 | — |
+| matched | parent | cards | open | last | 144 | 0 | 0.472364 | 0.993855 | 1.01437 | 1.01583 | 12 | — |
+| matched | parent | cards | direct | input | 144 | 0.00157566 | 0.0203824 | 0.0252603 | 0.670996 | 0.72073 | 2 | yes |
+| matched | parent | cards | direct | shuffle | 144 | 0.393188 | 0.571466 | 0.66738 | 0.894655 | 0.948706 | 1 | — |
+| matched | parent | cards | direct | center | 144 | 0.300445 | 0.278702 | 0.273787 | 0.803138 | 0.838356 | 2 | — |
+| matched | parent | cards | direct | last | 144 | 0 | 0.840106 | 0.999319 | 1.0038 | 1.04786 | 1 | — |
+
+Exploratory analysis. For each history, project the fitted response onto the line from Joint (0) to the later-position intervention (1). Position averages those projections with weight proportional to squared endpoint distance. Along and across split total relative squared error into components parallel and perpendicular to this line, projecting each history separately before adding energies. Across % is the share of target error perpendicular to the line. This share is undefined at zero error. The quantities describe geometry at the measured layer and do not predict the effect of a new weight change.
+
+| Panel | Width | Task | Ending | Space | Edit | Position | Along | Across | Across % |
+|---|---|---|---|---|---|---:|---:|---:|---:|
+| archive | drift | work | open | All later | input | 0.14925 | 0.022298 | 0.0085358 | 27.683 |
+| archive | drift | work | open | All later | shuffle | 0.370242 | 0.138453 | 0.0935566 | 40.325 |
+| archive | drift | work | open | All later | center | 0.478844 | 0.229292 | 7.60643e-05 | 0.033 |
+| archive | drift | work | open | Final state | input | 0.431838 | 0.192167 | 0.641063 | 76.937 |
+| archive | drift | work | open | Final state | shuffle | 0.478528 | 0.232431 | 0.665951 | 74.128 |
+| archive | drift | work | open | Final state | center | 0.514646 | 0.270285 | 0.645387 | 70.482 |
+| archive | drift | work | open | Logits | input | 0.429436 | 0.24486 | 0.671936 | 73.292 |
+| archive | drift | work | open | Logits | shuffle | 0.499375 | 0.321889 | 0.651918 | 66.945 |
+| archive | drift | work | open | Logits | center | 0.551639 | 0.357519 | 0.674544 | 65.359 |
+| archive | drift | partial | open | All later | input | 0.145875 | 0.0213037 | 0.00891756 | 29.508 |
+| archive | drift | partial | open | All later | shuffle | 0.364302 | 0.134067 | 0.0960117 | 41.730 |
+| archive | drift | partial | open | All later | center | 0.478793 | 0.229243 | 7.45779e-05 | 0.033 |
+| archive | drift | partial | open | Final state | input | 0.407657 | 0.176244 | 0.606795 | 77.492 |
+| archive | drift | partial | open | Final state | shuffle | 0.447456 | 0.213297 | 0.639698 | 74.994 |
+| archive | drift | partial | open | Final state | center | 0.460633 | 0.228055 | 0.602147 | 72.530 |
+| archive | drift | partial | open | Logits | input | 0.404177 | 0.240532 | 0.572108 | 70.401 |
+| archive | drift | partial | open | Logits | shuffle | 0.417327 | 0.213789 | 0.546316 | 71.874 |
+| archive | drift | partial | open | Logits | center | 0.429812 | 0.246072 | 0.529655 | 68.279 |
+| archive | drift | complete | open | All later | input | 0.142407 | 0.0203072 | 0.00904532 | 30.816 |
+| archive | drift | complete | open | All later | shuffle | 0.362728 | 0.133066 | 0.0965283 | 42.043 |
+| archive | drift | complete | open | All later | center | 0.478635 | 0.229092 | 7.36453e-05 | 0.032 |
+| archive | drift | complete | open | Final state | input | 0.398102 | 0.166005 | 0.575794 | 77.621 |
+| archive | drift | complete | open | Final state | shuffle | 0.45196 | 0.211793 | 0.603961 | 74.037 |
+| archive | drift | complete | open | Final state | center | 0.482957 | 0.237962 | 0.566477 | 70.419 |
+| archive | drift | complete | open | Logits | input | 0.378291 | 0.190019 | 0.494545 | 72.242 |
+| archive | drift | complete | open | Logits | shuffle | 0.426076 | 0.245525 | 0.492169 | 66.717 |
+| archive | drift | complete | open | Logits | center | 0.420307 | 0.225839 | 0.492359 | 68.555 |
+| archive | drift | tool | direct | All later | input | 0.825179 | 0.0305884 | 0.0270694 | 46.948 |
+| archive | drift | tool | direct | All later | shuffle | 0.305163 | 0.482903 | 0.149409 | 23.629 |
+| archive | drift | tool | direct | All later | center | 0.473167 | 0.277553 | 0.000154616 | 0.056 |
+| archive | drift | tool | direct | Final state | input | 0.670224 | 0.134872 | 0.673871 | 83.323 |
+| archive | drift | tool | direct | Final state | shuffle | 0.471345 | 0.312188 | 0.681743 | 68.591 |
+| archive | drift | tool | direct | Final state | center | 0.481614 | 0.30618 | 0.687055 | 69.173 |
+| archive | drift | tool | direct | Logits | input | 0.613219 | 0.215844 | 0.578676 | 72.833 |
+| archive | drift | tool | direct | Logits | shuffle | 0.500436 | 0.323652 | 0.606853 | 65.218 |
+| archive | drift | tool | direct | Logits | center | 0.523439 | 0.287643 | 0.577091 | 66.736 |
+| archive | drift | work | direct | All later | input | 0.149897 | 0.0224911 | 0.00853655 | 27.513 |
+| archive | drift | work | direct | All later | shuffle | 0.366904 | 0.135986 | 0.0932238 | 40.672 |
+| archive | drift | work | direct | All later | center | 0.478933 | 0.229377 | 7.6146e-05 | 0.033 |
+| archive | drift | work | direct | Final state | input | 0.410195 | 0.186035 | 0.598998 | 76.302 |
+| archive | drift | work | direct | Final state | shuffle | 0.448205 | 0.220229 | 0.640705 | 74.420 |
+| archive | drift | work | direct | Final state | center | 0.487084 | 0.247572 | 0.566476 | 69.588 |
+| archive | drift | work | direct | Logits | input | 0.404424 | 0.240071 | 0.626495 | 72.296 |
+| archive | drift | work | direct | Logits | shuffle | 0.459765 | 0.270326 | 0.627148 | 69.879 |
+| archive | drift | work | direct | Logits | center | 0.521422 | 0.33328 | 0.525348 | 61.185 |
+| archive | drift | tool | open | All later | input | 0.827668 | 0.0297244 | 0.0264965 | 47.129 |
+| archive | drift | tool | open | All later | shuffle | 0.306064 | 0.481654 | 0.150443 | 23.801 |
+| archive | drift | tool | open | All later | center | 0.473092 | 0.277632 | 0.000154708 | 0.056 |
+| archive | drift | tool | open | Final state | input | 0.588748 | 0.187377 | 0.631789 | 77.126 |
+| archive | drift | tool | open | Final state | shuffle | 0.41698 | 0.365567 | 0.631003 | 63.317 |
+| archive | drift | tool | open | Final state | center | 0.527526 | 0.239857 | 0.536185 | 69.092 |
+| archive | drift | tool | open | Logits | input | 0.537481 | 0.292094 | 0.54071 | 64.926 |
+| archive | drift | tool | open | Logits | shuffle | 0.432781 | 0.418271 | 0.520044 | 55.423 |
+| archive | drift | tool | open | Logits | center | 0.512403 | 0.312977 | 0.457996 | 59.405 |
+| archive | parent | work | open | All later | input | 0.0196752 | 0.000487878 | 0.0041645 | 89.513 |
+| archive | parent | work | open | All later | shuffle | 0.371214 | 0.139474 | 0.102019 | 42.245 |
+| archive | parent | work | open | All later | center | 0.481754 | 0.232087 | 7.15396e-05 | 0.031 |
+| archive | parent | work | open | Final state | input | 0.38977 | 0.154512 | 0.618579 | 80.014 |
+| archive | parent | work | open | Final state | shuffle | 0.483604 | 0.238023 | 0.606048 | 71.801 |
+| archive | parent | work | open | Final state | center | 0.495828 | 0.248077 | 0.594937 | 70.573 |
+| archive | parent | work | open | Logits | input | 0.407861 | 0.220635 | 0.614575 | 73.583 |
+| archive | parent | work | open | Logits | shuffle | 0.479704 | 0.255913 | 0.550181 | 68.253 |
+| archive | parent | work | open | Logits | center | 0.482376 | 0.292993 | 0.66494 | 69.414 |
+| archive | parent | partial | open | All later | input | 0.0200957 | 0.000499798 | 0.00452912 | 90.062 |
+| archive | parent | partial | open | All later | shuffle | 0.364986 | 0.134955 | 0.107218 | 44.273 |
+| archive | parent | partial | open | All later | center | 0.481708 | 0.232043 | 6.9262e-05 | 0.030 |
+| archive | parent | partial | open | Final state | input | 0.422628 | 0.191621 | 0.571568 | 74.892 |
+| archive | parent | partial | open | Final state | shuffle | 0.458607 | 0.225241 | 0.614963 | 73.192 |
+| archive | parent | partial | open | Final state | center | 0.483837 | 0.251344 | 0.576372 | 69.634 |
+| archive | parent | partial | open | Logits | input | 0.413029 | 0.257966 | 0.577017 | 69.105 |
+| archive | parent | partial | open | Logits | shuffle | 0.491976 | 0.308577 | 0.562513 | 64.576 |
+| archive | parent | partial | open | Logits | center | 0.467245 | 0.298582 | 0.574236 | 65.791 |
+| archive | parent | complete | open | All later | input | 0.0214406 | 0.000539089 | 0.00470841 | 89.727 |
+| archive | parent | complete | open | All later | shuffle | 0.365565 | 0.135711 | 0.109688 | 44.698 |
+| archive | parent | complete | open | All later | center | 0.481543 | 0.231884 | 6.85598e-05 | 0.030 |
+| archive | parent | complete | open | Final state | input | 0.379517 | 0.150491 | 0.617948 | 80.416 |
+| archive | parent | complete | open | Final state | shuffle | 0.450072 | 0.21156 | 0.630793 | 74.885 |
+| archive | parent | complete | open | Final state | center | 0.487093 | 0.247766 | 0.628272 | 71.717 |
+| archive | parent | complete | open | Logits | input | 0.355082 | 0.151648 | 0.576504 | 79.174 |
+| archive | parent | complete | open | Logits | shuffle | 0.430085 | 0.242619 | 0.597827 | 71.132 |
+| archive | parent | complete | open | Logits | center | 0.466243 | 0.255465 | 0.575251 | 69.248 |
+| archive | parent | tool | direct | All later | input | 0.943337 | 0.00325661 | 0.0188226 | 85.250 |
+| archive | parent | tool | direct | All later | shuffle | 0.311837 | 0.473708 | 0.174999 | 26.977 |
+| archive | parent | tool | direct | All later | center | 0.476463 | 0.274091 | 0.000127742 | 0.047 |
+| archive | parent | tool | direct | Final state | input | 0.590107 | 0.201829 | 0.552141 | 73.231 |
+| archive | parent | tool | direct | Final state | shuffle | 0.441279 | 0.353156 | 0.593448 | 62.692 |
+| archive | parent | tool | direct | Final state | center | 0.500258 | 0.307284 | 0.535848 | 63.554 |
+| archive | parent | tool | direct | Logits | input | 0.595187 | 0.247596 | 0.504984 | 67.100 |
+| archive | parent | tool | direct | Logits | shuffle | 0.447925 | 0.359284 | 0.516964 | 58.997 |
+| archive | parent | tool | direct | Logits | center | 0.555092 | 0.282848 | 0.507582 | 64.216 |
+| archive | parent | work | direct | All later | input | 0.0216801 | 0.00056363 | 0.00449056 | 88.848 |
+| archive | parent | work | direct | All later | shuffle | 0.369041 | 0.137873 | 0.101967 | 42.515 |
+| archive | parent | work | direct | All later | center | 0.481772 | 0.232104 | 7.08786e-05 | 0.031 |
+| archive | parent | work | direct | Final state | input | 0.388615 | 0.179725 | 0.556864 | 75.600 |
+| archive | parent | work | direct | Final state | shuffle | 0.430792 | 0.20773 | 0.525969 | 71.687 |
+| archive | parent | work | direct | Final state | center | 0.490974 | 0.260516 | 0.496275 | 65.576 |
+| archive | parent | work | direct | Logits | input | 0.376844 | 0.187201 | 0.601727 | 76.271 |
+| archive | parent | work | direct | Logits | shuffle | 0.424356 | 0.232622 | 0.59994 | 72.060 |
+| archive | parent | work | direct | Logits | center | 0.48579 | 0.276577 | 0.530246 | 65.720 |
+| archive | parent | tool | open | All later | input | 0.944722 | 0.00310412 | 0.0185723 | 85.680 |
+| archive | parent | tool | open | All later | shuffle | 0.310522 | 0.475527 | 0.175962 | 27.009 |
+| archive | parent | tool | open | All later | center | 0.476448 | 0.274107 | 0.000127977 | 0.047 |
+| archive | parent | tool | open | Final state | input | 0.629129 | 0.151184 | 0.595093 | 79.742 |
+| archive | parent | tool | open | Final state | shuffle | 0.512341 | 0.25142 | 0.608852 | 70.774 |
+| archive | parent | tool | open | Final state | center | 0.476586 | 0.283843 | 0.555191 | 66.170 |
+| archive | parent | tool | open | Logits | input | 0.635151 | 0.195084 | 0.669233 | 77.429 |
+| archive | parent | tool | open | Logits | shuffle | 0.529074 | 0.303155 | 0.764775 | 71.613 |
+| archive | parent | tool | open | Logits | center | 0.471946 | 0.327587 | 0.588711 | 64.249 |
+| matched | drift | logic | open | All later | input | 0.348745 | 0.121625 | 0.0203125 | 14.311 |
+| matched | drift | logic | open | All later | shuffle | 0.321232 | 0.103275 | 0.0993729 | 49.037 |
+| matched | drift | logic | open | All later | center | 0.477538 | 0.228042 | 0.000104014 | 0.046 |
+| matched | drift | logic | open | Final state | input | 0.404901 | 0.171581 | 0.66168 | 79.409 |
+| matched | drift | logic | open | Final state | shuffle | 0.392042 | 0.16056 | 0.648722 | 80.160 |
+| matched | drift | logic | open | Final state | center | 0.512744 | 0.271006 | 0.594573 | 68.691 |
+| matched | drift | logic | open | Logits | input | 0.420242 | 0.235889 | 0.600077 | 71.782 |
+| matched | drift | logic | open | Logits | shuffle | 0.348857 | 0.185749 | 0.57477 | 75.576 |
+| matched | drift | logic | open | Logits | center | 0.560248 | 0.364361 | 0.539217 | 59.676 |
+| matched | drift | logic | direct | All later | input | 0.347375 | 0.120671 | 0.0200794 | 14.266 |
+| matched | drift | logic | direct | All later | shuffle | 0.313386 | 0.0982945 | 0.100477 | 50.549 |
+| matched | drift | logic | direct | All later | center | 0.477564 | 0.228067 | 0.000103618 | 0.045 |
+| matched | drift | logic | direct | Final state | input | 0.464664 | 0.225734 | 0.510428 | 69.336 |
+| matched | drift | logic | direct | Final state | shuffle | 0.430173 | 0.196434 | 0.521352 | 72.633 |
+| matched | drift | logic | direct | Final state | center | 0.486194 | 0.243782 | 0.483414 | 66.476 |
+| matched | drift | logic | direct | Logits | input | 0.4552 | 0.265669 | 0.497638 | 65.195 |
+| matched | drift | logic | direct | Logits | shuffle | 0.376344 | 0.227416 | 0.496321 | 68.578 |
+| matched | drift | logic | direct | Logits | center | 0.531637 | 0.337168 | 0.445785 | 56.936 |
+| matched | drift | cards | open | All later | input | 0.820083 | 0.0324376 | 0.0262402 | 44.719 |
+| matched | drift | cards | open | All later | shuffle | 0.311761 | 0.473809 | 0.160452 | 25.297 |
+| matched | drift | cards | open | All later | center | 0.473374 | 0.277335 | 0.000154296 | 0.056 |
+| matched | drift | cards | open | Final state | input | 0.637665 | 0.150936 | 0.521968 | 77.569 |
+| matched | drift | cards | open | Final state | shuffle | 0.536168 | 0.231858 | 0.520717 | 69.191 |
+| matched | drift | cards | open | Final state | center | 0.586711 | 0.187752 | 0.526122 | 73.700 |
+| matched | drift | cards | open | Logits | input | 0.740029 | 0.201107 | 0.352853 | 63.696 |
+| matched | drift | cards | open | Logits | shuffle | 0.588542 | 0.259676 | 0.331923 | 56.106 |
+| matched | drift | cards | open | Logits | center | 0.648522 | 0.215207 | 0.348381 | 61.815 |
+| matched | drift | cards | direct | All later | input | 0.81684 | 0.0336139 | 0.0269803 | 44.526 |
+| matched | drift | cards | direct | All later | shuffle | 0.311086 | 0.474736 | 0.158817 | 25.068 |
+| matched | drift | cards | direct | All later | center | 0.473467 | 0.277238 | 0.000154246 | 0.056 |
+| matched | drift | cards | direct | Final state | input | 0.605819 | 0.169985 | 0.585143 | 77.489 |
+| matched | drift | cards | direct | Final state | shuffle | 0.402121 | 0.384906 | 0.677757 | 63.779 |
+| matched | drift | cards | direct | Final state | center | 0.470791 | 0.292846 | 0.497204 | 62.933 |
+| matched | drift | cards | direct | Logits | input | 0.597389 | 0.219059 | 0.59375 | 73.049 |
+| matched | drift | cards | direct | Logits | shuffle | 0.392668 | 0.447841 | 0.683506 | 60.415 |
+| matched | drift | cards | direct | Logits | center | 0.488081 | 0.312022 | 0.550517 | 63.825 |
+| matched | parent | logic | open | All later | input | 0.321742 | 0.103526 | 0.0330902 | 24.221 |
+| matched | parent | logic | open | All later | shuffle | 0.378863 | 0.143633 | 0.183925 | 56.150 |
+| matched | parent | logic | open | All later | center | 0.481165 | 0.23152 | 0.000123579 | 0.053 |
+| matched | parent | logic | open | Final state | input | 0.434348 | 0.192875 | 0.609177 | 75.952 |
+| matched | parent | logic | open | Final state | shuffle | 0.425848 | 0.188943 | 0.685242 | 78.386 |
+| matched | parent | logic | open | Final state | center | 0.509649 | 0.264455 | 0.595623 | 69.252 |
+| matched | parent | logic | open | Logits | input | 0.438064 | 0.221939 | 0.613432 | 73.432 |
+| matched | parent | logic | open | Logits | shuffle | 0.398601 | 0.182101 | 0.670734 | 78.648 |
+| matched | parent | logic | open | Logits | center | 0.491562 | 0.270865 | 0.583922 | 68.312 |
+| matched | parent | logic | direct | All later | input | 0.321072 | 0.103095 | 0.0326686 | 24.063 |
+| matched | parent | logic | direct | All later | shuffle | 0.370931 | 0.137684 | 0.185646 | 57.417 |
+| matched | parent | logic | direct | All later | center | 0.481064 | 0.231422 | 0.000123645 | 0.053 |
+| matched | parent | logic | direct | Final state | input | 0.469204 | 0.23107 | 0.644193 | 73.600 |
+| matched | parent | logic | direct | Final state | shuffle | 0.484326 | 0.244691 | 0.673559 | 73.352 |
+| matched | parent | logic | direct | Final state | center | 0.536414 | 0.297779 | 0.633611 | 68.029 |
+| matched | parent | logic | direct | Logits | input | 0.555958 | 0.410071 | 0.68227 | 62.459 |
+| matched | parent | logic | direct | Logits | shuffle | 0.578077 | 0.427381 | 0.658363 | 60.637 |
+| matched | parent | logic | direct | Logits | center | 0.551251 | 0.381687 | 0.561434 | 59.529 |
+| matched | parent | cards | open | All later | input | 0.933347 | 0.00450506 | 0.0201712 | 81.743 |
+| matched | parent | cards | open | All later | shuffle | 0.304657 | 0.483726 | 0.187764 | 27.962 |
+| matched | parent | cards | open | All later | center | 0.476849 | 0.273687 | 0.000116877 | 0.043 |
+| matched | parent | cards | open | Final state | input | 0.584077 | 0.184699 | 0.641401 | 77.642 |
+| matched | parent | cards | open | Final state | shuffle | 0.470192 | 0.293117 | 0.605995 | 67.399 |
+| matched | parent | cards | open | Final state | center | 0.494451 | 0.265374 | 0.642555 | 70.771 |
+| matched | parent | cards | open | Logits | input | 0.531963 | 0.276417 | 0.515088 | 65.077 |
+| matched | parent | cards | open | Logits | shuffle | 0.450018 | 0.357693 | 0.521207 | 59.302 |
+| matched | parent | cards | open | Logits | center | 0.484523 | 0.346398 | 0.646956 | 65.128 |
+| matched | parent | cards | direct | All later | input | 0.931458 | 0.0047594 | 0.0205009 | 81.159 |
+| matched | parent | cards | direct | All later | shuffle | 0.306773 | 0.48078 | 0.186601 | 27.960 |
+| matched | parent | cards | direct | All later | center | 0.476865 | 0.27367 | 0.000116514 | 0.043 |
+| matched | parent | cards | direct | Final state | input | 0.646019 | 0.152666 | 0.51833 | 77.248 |
+| matched | parent | cards | direct | Final state | shuffle | 0.423911 | 0.358918 | 0.535737 | 59.882 |
+| matched | parent | cards | direct | Final state | center | 0.501706 | 0.279787 | 0.523351 | 65.163 |
+| matched | parent | cards | direct | Logits | input | 0.616982 | 0.198609 | 0.522121 | 72.443 |
+| matched | parent | cards | direct | Logits | shuffle | 0.434476 | 0.38739 | 0.561316 | 59.167 |
+| matched | parent | cards | direct | Logits | center | 0.52894 | 0.294513 | 0.543843 | 64.870 |
+
+Direct endings only. Correct counts the unrestricted first token matching the required choice or tool. A correct tool name need not lead to a successful lookup. Later inserts every donor position after the start. Donor also changes the start.
+
+| Width | Task | Edit | N | Correct | Gained | Lost | Changed |
+|---|---|---|---:|---:|---:|---:|---:|
+| drift | logic | joint | 96 | 13 | 0 | 0 | 0 |
+| drift | logic | donor | 96 | 13 | 2 | 2 | 11 |
+| drift | logic | later | 96 | 13 | 0 | 0 | 2 |
+| drift | logic | last | 96 | 13 | 0 | 0 | 1 |
+| drift | logic | input | 96 | 13 | 0 | 0 | 1 |
+| drift | logic | shuffle | 96 | 13 | 0 | 0 | 3 |
+| drift | logic | center | 96 | 12 | 0 | 1 | 2 |
+| drift | cards | joint | 144 | 96 | 0 | 0 | 0 |
+| drift | cards | donor | 144 | 93 | 4 | 7 | 23 |
+| drift | cards | later | 144 | 96 | 1 | 1 | 3 |
+| drift | cards | last | 144 | 96 | 0 | 0 | 0 |
+| drift | cards | input | 144 | 96 | 1 | 1 | 3 |
+| drift | cards | shuffle | 144 | 96 | 0 | 0 | 2 |
+| drift | cards | center | 144 | 96 | 1 | 1 | 3 |
+| parent | logic | joint | 96 | 21 | 0 | 0 | 0 |
+| parent | logic | donor | 96 | 22 | 2 | 1 | 4 |
+| parent | logic | later | 96 | 22 | 1 | 0 | 2 |
+| parent | logic | last | 96 | 21 | 1 | 1 | 2 |
+| parent | logic | input | 96 | 22 | 1 | 0 | 1 |
+| parent | logic | shuffle | 96 | 21 | 0 | 0 | 0 |
+| parent | logic | center | 96 | 20 | 0 | 1 | 1 |
+| parent | cards | joint | 144 | 114 | 0 | 0 | 0 |
+| parent | cards | donor | 144 | 116 | 4 | 2 | 8 |
+| parent | cards | later | 144 | 116 | 2 | 0 | 2 |
+| parent | cards | last | 144 | 115 | 1 | 0 | 1 |
+| parent | cards | input | 144 | 116 | 2 | 0 | 2 |
+| parent | cards | shuffle | 144 | 115 | 1 | 0 | 1 |
+| parent | cards | center | 144 | 116 | 2 | 0 | 2 |
+
+**Does restoring the first position reduce downstream error?** [Intervention](ACTIVATIONS.md#does-the-shared-start-account-for-the-downstream-error). Use each of the six groups of 64 archived histories. At layer 2, Fixed restores the Joint start in the fitted file. Only places the fitted start into Joint and leaves every other position alone. All seven unchanged conditions reproduced their archived measurements exactly. Seconds include repeats. Passed requires the restoration to halve both final errors for a prompt family and ending. Partial and complete work are reported separately.
+
+| Width | Histories | Repeated | Seconds | Passed | Tested |
+|---|---:|---:|---:|---:|---:|
+| drift | 384 | 8 | 134.12 | 0 | 4 |
+
+State and logits use the squared errors and targets from the paired intervention. The two ratios divide Fixed by Fit. Values below one favor restoration. The last three counts compare first choices in Fit against Joint, Fixed against Fit, and Only against Joint. These counts measure changes in the leading token within a fixed history.
+
+| Width | Task | Ending | Fit state | Fit logits | Fixed state | Fixed logits | Only state | Only logits | State ratio | Logit ratio | Fit changes | Fixed changes | Only changes |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| drift | work | open | 0.83323 | 0.9168 | 0.82666 | 0.93188 | 0.8412 | 0.86853 | 0.99212 | 1.0164 | 0 | 0 | 0 |
+| drift | partial | open | 0.78304 | 0.81264 | 0.78939 | 0.7153 | 0.76182 | 0.71646 | 1.0081 | 0.88022 | 1 | 1 | 0 |
+| drift | complete | open | 0.7418 | 0.68456 | 0.75788 | 0.70522 | 0.76288 | 0.67881 | 1.0217 | 1.0302 | 0 | 0 | 0 |
+| drift | tool | direct | 0.80874 | 0.79452 | 0.92753 | 1.0464 | 0.98688 | 0.942 | 1.1469 | 1.317 | 1 | 3 | 0 |
+| drift | work | direct | 0.78503 | 0.86657 | 0.76527 | 0.76381 | 0.79204 | 0.83959 | 0.97483 | 0.88142 | 0 | 1 | 0 |
+| drift | tool | open | 0.81917 | 0.8328 | 0.79359 | 0.75408 | 1.0929 | 1.0866 | 0.96878 | 0.90547 | 0 | 0 | 0 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

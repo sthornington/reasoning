@@ -53,6 +53,7 @@ import dense_response_report as response
 import dense_role_readout as role_readout
 import dense_rotation_report as rotation
 import dense_route_boundary_report as route_boundary
+import dense_route_start_report as route_start
 import dense_search_check as policy_check
 import dense_search_report as search_policy
 import dense_selector_report as selector
@@ -297,4 +298,5 @@ def report():
         *opening_play.report(),
         *input_edit.report(),
         *route_boundary.report(),
+        *route_start.report(),
     ]
