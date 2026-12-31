@@ -703,6 +703,8 @@ def sequence_jobs():
                             import dense_station_forecast
                             import dense_station_trial
                             import dense_stream_fold_trial
+                            import dense_stream_path_report
+                            import dense_stream_projection
                             import dense_stream_reconstruct
                             import dense_stream_trial
                             import dense_sufficiency_fit
@@ -1439,7 +1441,11 @@ def sequence_jobs():
                                     folds = tuple(dense_stream_fold_trial.jobs())
                                     yield from (v for v in folds if v.command[-1] != "reason")
                                     yield from dense_value_sixteen.jobs()
-                                    yield from dense_value_draw.jobs()
+                                    yield from dense_stream_projection.jobs()
+                                    fresh_files = tuple(dense_value_draw.jobs())
+                                    yield from fresh_files[:5]
+                                    yield from dense_stream_path_report.jobs()
+                                    yield from fresh_files[5:]
                                     yield from dense_value_sites.jobs()
                                     yield from (v for v in stream if v.command[-1] == "reason")
                                     yield from (v for v in folds if v.command[-1] == "reason")

@@ -41,6 +41,8 @@ import dense_search_report as search_policy
 import dense_selector_report as selector
 import dense_station_report as station
 import dense_stream_fold_trial as stream_folds
+import dense_stream_path_report as path_audit
+import dense_stream_projection as projection_audit
 import dense_stream_reconstruct as reconstruction
 import dense_stream_trial as stream_trial
 import dense_sufficiency_fit as sufficiency
@@ -245,4 +247,6 @@ def report():
         *reconstruction.report(),
         *stream_folds.fold.report(),
         *stream_folds.report(),
+        *projection_audit.report(),
+        *path_audit.report(),
     ]

@@ -55323,6 +55323,40 @@ Buffers measure allocated model and runtime memory. Time sums generation calls.
 | paired | 11 | 7604224 | 2982891264 | 1412466560 | 15225472 |
 | random | 4 | 7604224 | 2982891264 | 1412466560 | 15225472 |
 
+**Did the paired signal survive the rank-eight weight edit?** [Score the reopened weight factors](ACTIVATIONS.md#does-the-paired-advantage-survive-projection-through-the-stored-weights). Values show percent of squared projection error removed, averaging 127 projections. Missing supplies the exact omitted term with the reduced denominator on surviving columns. Unrestricted uses the full paired predictor. Each layer has intact upstream inputs. This is a calculation on stored weights with double precision arithmetic.
+
+| Group | Fit | Prompt | Half | End | Tool | Prompt change | Half change | End change | Tool change |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11 | zero | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| 11 | paired | 92.706 | 25.455 | 46.378 | 90.994 | 3.569 | 15.719 | 13.322 | 69.368 |
+| 11 | states | 92.949 | 44.992 | 72.605 | 88.360 | 0.481 | 4.727 | 3.416 | 13.681 |
+| 11 | artificial | 94.511 | 25.316 | 49.360 | 86.669 | 1.157 | 2.818 | 2.795 | 52.005 |
+| 11 | unrestricted | 97.258 | 71.664 | 89.262 | 95.968 | 15.744 | 42.799 | 63.902 | 88.136 |
+| 11 | missing | 97.883 | 96.235 | 95.927 | 96.756 | 99.390 | 98.887 | 98.339 | 99.014 |
+| 4 | zero | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| 4 | paired | 93.649 | 27.320 | 51.231 | 92.594 | 3.210 | 16.396 | 17.493 | 67.805 |
+| 4 | states | 93.895 | 48.039 | 75.380 | 90.470 | 0.602 | 4.496 | 3.586 | 12.244 |
+| 4 | artificial | 94.912 | 28.649 | 54.545 | 88.248 | 1.439 | 2.484 | 3.171 | 48.980 |
+| 4 | unrestricted | 98.048 | 75.381 | 92.051 | 97.469 | 16.569 | 43.359 | 69.523 | 88.847 |
+| 4 | missing | 98.605 | 97.744 | 97.809 | 98.105 | 99.563 | 99.241 | 99.153 | 99.371 |
+
+Counts below show projections with larger error than the cut. Paired leads on all eight changes, yes. Unrestricted gains five points on all eight, yes. Normalization requires a separate check, no.
+
+| Group | Fit | Prompt | Half | End | Tool | Prompt change | Half change | End change | Tool change |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 11 | zero | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 11 | paired | 0 | 0 | 0 | 0 | 2 | 2 | 0 | 0 |
+| 11 | states | 0 | 0 | 0 | 0 | 9 | 1 | 0 | 0 |
+| 11 | artificial | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 11 | unrestricted | 0 | 0 | 0 | 0 | 4 | 1 | 0 | 0 |
+| 11 | missing | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | zero | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | paired | 0 | 0 | 0 | 0 | 1 | 3 | 0 | 0 |
+| 4 | states | 0 | 0 | 0 | 0 | 19 | 0 | 0 | 0 |
+| 4 | artificial | 0 | 0 | 0 | 0 | 1 | 8 | 0 | 0 |
+| 4 | unrestricted | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 0 |
+| 4 | missing | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
 ### Can a short intervention sweep predict the best unmeasured pair?
 
 The [short sweep](ACTIVATIONS.md#how-much-of-a-pair-search-could-we-skip) simulates predicting one unmeasured intervention using combinations with two reference layers. Use fitting names only. Higher is better in both columns of scores because the loss is negated. The first search is exploratory. The rule for the 60 exchanges was specified before testing those exchanges.

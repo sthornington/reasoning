@@ -71,6 +71,13 @@ elif [[ "${1:-}" == "--stream-reconstruct" ]]; then
 elif [[ "${1:-}" == "--stream-fold" ]]; then
     script=dense_stream_fold.py
     shift
+elif [[ "${1:-}" == "--stream-projections" ]]; then
+    script=dense_stream_projection.py
+    ram=5g
+    shift
+elif [[ "${1:-}" == "--stream-path-score" ]]; then
+    script=dense_stream_path_report.py
+    shift
 elif [[ "${1:-}" == "--stream-plan" ]]; then
     script=dense_stream_plan.py
     shift

@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**Pairing survived in the saved weights, most clearly when tool evidence changed.** Across two cuts, the paired edits [removed 68–69% of the local projection error on changes in tool histories](#what-survived-in-the-stored-projections). On changes to the original question they removed just 3–4%. These figures measure the isolated computation at each layer. The independent search tests are still pending.
+
 **A repeatable result inside the model still needs an independent answer test.** Across 52 reads, [a linear predictor recovered over 99% of the missing prompt signal but under 10% of the change between paired prompts](#can-a-predictor-recover-what-changed-between-questions). Training on the pairs helped most halfway through reasoning. We wrote that correction into both narrower students. Their behavioral results are pending.
 
 **The cut predicted to be safest saved 126 MB and lost 108 of the parent's 136 successful searches.** A matched random cut lost 67. [We narrowed the residual stream across the entire model](#does-a-quiet-residual-group-cost-less-to-remove), keeping all attention heads and feed-forward channels. None of the three smaller files preserved tool use.
@@ -695,6 +697,29 @@ The original pilot at the input to feed-forward block 12 illustrates why we expa
 **How can we use this in a smaller model?** We [limited the predictor to eight directions and multiplied it by the actual removed columns](ACTIVATIONS.md#can-a-prediction-of-the-missing-coordinates-be-folded-into-the-smaller-weights). This gives the surviving projections a way to supply the missing contribution from their own inputs. We changed 127 projections and kept the token table shared. No donor or second prompt is required during generation.
 
 We reloaded each of the eight combinations of cut and fit, including zero controls. All passed a CPU forward check. Each deployment has 2,982,891,264 stored parameters and uses 1,412,466,560 bytes including one adapter. This adds 15,225,472 bytes to its cut and still saves 110,980,480 bytes against the parent. The table above used unrestricted linear fits. We still have to measure the smaller rank and the accumulation of errors in actual searches, reasoning and games.
+
+### What survived in the stored projections?
+
+**The paired edits won all eight comparisons of changed histories.** We read the actual rank-eight factors back from disk and [tested them at the 127 edited projections](ACTIVATIONS.md#does-the-paired-advantage-survive-projection-through-the-stored-weights) in each of two narrower models. We measured the difference the model would have to make up at each projection. This includes both the lost columns and the change in normalization at the narrower width.
+
+The figures below show the mean percentage of the cut's squared projection error removed on 256 development histories. Higher is better. Each column measures the difference between paired histories. Answer accuracy requires a separate test because each projection still received inputs from the intact parent. We calculated the effect of the stored weights in double precision.
+
+| Removed group | Fit | Prompt change | Halfway change | End change | Tool change |
+|---|---|---:|---:|---:|---:|
+| 11 | Ordinary states | 0.48% | 4.73% | 3.42% | 13.68% |
+| 11 | Artificial pairs | 1.16% | 2.82% | 2.80% | 52.01% |
+| 11 | Real pairs | 3.57% | 15.72% | 13.32% | 69.37% |
+| 11 | Real pairs, unrestricted | 15.74% | 42.80% | 63.90% | 88.14% |
+| 4 | Ordinary states | 0.60% | 4.50% | 3.59% | 12.24% |
+| 4 | Artificial pairs | 1.44% | 2.48% | 3.17% | 48.98% |
+| 4 | Real pairs | 3.21% | 16.40% | 17.49% | 67.81% |
+| 4 | Real pairs, unrestricted | 16.57% | 43.36% | 69.52% | 88.85% |
+
+**What does rank cost?** The unrestricted calculation has no deployment of its own. It sets aside the rank-eight limit while keeping the same training data and regression penalty. It recovered at least twelve extra percentage points in each comparison. Supplying the exact omitted contribution recovered over 98% in all eight, leaving a small share for the change in normalization alone. For this particular calculation the missing columns explain most of the error.
+
+**Where is the tradeoff?** On group 11 at the halfway point, ordinary training removed 44.99% of the error in the individual states. Pair training removed only 25.46%. The direction reversed when we scored changes between those same states. Both groups showed this tradeoff. The [full tables](reports/cognition.md) include individual states, changes, controls and counts of projections that got worse.
+
+**Does the improvement reach the next decision?** A separate [native replay](ACTIVATIONS.md#what-changes-when-every-earlier-layer-also-runs-narrow) follows the smaller model's own residuals. We will compare its retained coordinates with the same coordinates in the parent at all 52 boundaries and after the final normalization. Agreement with the parent's next token is a diagnostic. A parent can be wrong, and fixed histories can conceal a failure to choose good searches or sustain a line of reasoning.
 
 ## What can we repeat across students and teachers?
 
