@@ -147,6 +147,13 @@ elif [[ "${1:-}" == "--count-cross" ]]; then
 elif [[ "${1:-}" == "--count-rows" ]]; then
     script=dense_count_rows.py
     shift
+elif [[ "${1:-}" == "--short-fit" ]]; then
+    script=dense_recall_fit.py
+    ram=5g
+    shift
+elif [[ "${1:-}" == "--short-inputs" ]]; then
+    script=dense_recall_inputs.py
+    shift
 elif [[ "${1:-}" == "--identity-pairs" ]]; then
     script=dense_route_identity_inputs.py
     shift

@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[A small weight edit recovered two more comparison pairs at each width](#can-one-attention-edit-replace-a-second-lookup)** on new synthetic questions. It beat a control trained on the wrong card by one pair. The 2.98B model still solved only three of 48 pairs and the 3.25B model lost ground on autonomous search. There is no case for adopting the edit yet.
+
+**[The best group of attention layers came later than we predicted](#which-attention-layers-carry-the-effect)** at both widths. Copying the later outputs reproduced most of a change in model confidence. At 2.98B this helped seven decisions. At 3.25B it cost one net decision. We chose layer 15 for a test of whether a weight edit can replace a second lookup.
+
 **[Both student widths transferred information from a repeated card to the later text between layers 8 and 14](#where-does-the-repeated-information-move)** on a synthetic panel. The relevant repeat improved eight verdicts without a loss at 2.98B. It improved three and hurt three at 3.25B. The [matched card check](#does-repeating-the-relevant-card-help-the-verdict) separated decisions from citations.
 
 **[Keeping the full residual stream cost 16 net teacher search successes at matched bytes](#which-weights-should-go-at-the-same-file-size)** with uniform trimming. Allocating channels by a ranking from an earlier adapter did worse. [Changing precision](#does-the-precision-change-recover-teacher-searches) made the two 2.98B files agree more often without reliably improving accuracy.
@@ -1578,6 +1582,43 @@ The 3.25B model already chose every token of the fixed opening independently on 
 
 The 3.25B file used 3,246,041,088 parameters, 1,524,092,160 bytes and 3,585.99 MiB of named buffers. Unmodified play took 97,943 tokens and 129.89 seconds of request time. The 2.98B deployment saved 126,220,288 bytes, about 8.3%, and 5.68 seconds on this run. All three players operated independently. This is one family of three-button games. [Full results](reports/cognition.md) include the reset checks.
 
+### Can one attention edit replace a second lookup?
+
+**The edit passed the narrow test by one pair over the stronger control at each width. It did not preserve autonomous performance.** We picked layer 15 from the [attention exchanges](#which-attention-layers-carry-the-effect) and [fit a rank-four change](ACTIVATIONS.md#can-a-weight-edit-replace-a-useful-repeated-lookup) to its output projection. The training signal was the change in activations when the student saw the relevant card twice. We supplied no answers. Each model saw 24 names during fitting and 24 new names in this test.
+
+| File | Correction | Error on new names | Complete pairs of 48 | All four right of 24 | Teacher searches of 188 | Teacher readings of 48 |
+|---|---|---:|---:|---:|---:|---:|
+| 2.98B | None | 1 | 1 | 0 | 88 | 41 |
+| 2.98B | Other card | 0.725 | 2 | 0 | 93 | 42 |
+| 2.98B | Relevant card | 0.494 | 3 | 0 | 90 | 41 |
+| 2.98B | Projected from 3.25B | 0.991 | 5 | 0 | 91 | 40 |
+| 3.25B | None | 1 | 32 | 12 | 128 | 41 |
+| 3.25B | Other card | 0.721 | 33 | 13 | 123 | 41 |
+| 3.25B | Relevant card | 0.543 | 34 | 13 | 125 | 41 |
+
+Pairs require correct decisions on opposite questions with both citations. Each name has two pairs with the measured values exchanged. All 96 responses at each width included correct citations. Relative error compares the predicted activation change with the measured relevant repeat, keeping inputs fixed. The least accurate nonzero fit helped the smaller model most on complete pairs. Another edit trained on irrelevant repeats did best on searches. This weakens the case for choosing a weight edit by activation error alone.
+
+Against the unmodified compact file, the relevant-card edit at 2.98B gained eight teacher searches and lost six. At 3.25B it gained one and lost four. The wider projection into 2.98B gained six searches and lost three, plus a reading loss. The teacher here is 120B. Only the two smaller files supplied activations for these edits. The separate search panel has been used before.
+
+Adding zero factors reproduced the baseline scores. Reload restored every original reply and tool history. The edits added 55,424 or 57,472 bytes to the compact files. The 2.98B and 3.25B deployments were 1,397,386,624 and 1,523,596,672 bytes respectively. See [the aggregate tables](reports/cognition.md) for gains, losses, buffers and timings.
+
+### Which attention layers carry the effect?
+
+**We predicted layers 9 through 14 would matter most. Layers 15 through 20 came closer to reproducing the effect of the relevant card in both models.** For the same 48 questions as the [hidden state test](#where-does-the-repeated-information-move), we held all the input tokens fixed and copied attention outputs from the relevant repeat into the other history at positions after the last changed token. Each row is a separate intervention.
+
+| Layers copied | 2.98B error | 2.98B correct | 3.25B error | 3.25B correct |
+|---|---:|---:|---:|---:|
+| None | 1 | 26 | 1 | 42 |
+| 3–8 | 1.0032 | 25 | 0.7858 | 42 |
+| 9–14 | 0.1934 | 31 | 0.4238 | 42 |
+| 15–20 | 0.0368 | 33 | 0.0118 | 41 |
+| All except 9–14 | 0.0079 | 33 | 0.0054 | 41 |
+| All | 0 | 34 | 0 | 42 |
+
+Error is the squared discrepancy in the margin between verdicts relative to leaving the recipient unchanged. At 3.25B, copying the later group gained two answers and lost three. Even the donor itself gained three and lost three. A reliable way to move the margin can reproduce a mistake. Full replacement recovered the donor, and the self, repeat and original measurement checks agreed.
+
+We [specified the selection rule](ACTIVATIONS.md#can-a-weight-edit-replace-a-useful-repeated-lookup) before opening these results. Of 26 individual layers, layer 12 had the lowest error at 2.98B and layer 15 at 3.25B. Layer 15 won on average with errors of 0.531 and 0.427. A separate test uses only a single lookup and previously unseen names to evaluate the corresponding weight edit. See the [full layer and export tables](reports/cognition.md).
+
 ### Where does the repeated information move?
 
 **On Drift, the effect switched from the earlier positions to the later ones between layers 8 and 14.** The two prompts differed only in which visible card the model had been shown again. Both ended with the correct web observation and zero remaining calls. After each selected block we copied the hidden states from the relevant-card history into the other-card history at the positions through the last changed token, or at the unchanged positions after that token. The next layers ran normally.
@@ -1663,7 +1704,11 @@ The earlier local activation estimates favor Reverse slightly over Even, with Gu
 | Guided 2.95B | 37 | 32 | 9 | 63 | 3,247.88 | 19.50 |
 | Reverse 2.95B | 41 | 33 | 17 | 67 | 3,247.88 | 15.64 |
 
-All three files reproduced all 240 search and reading trajectories after reload. The initial evaluation driver rejected reload as an unknown layout before starting those checks. We fixed the mapping, repeated all three original runs, compared them with the earlier records and then performed separate reloads. The timing measures action batches. Shorter failed searches can take less time. Server MiB sums logged buffers. Reasoning and games require separate evaluation.
+All three files reproduced all 240 search and reading trajectories after reload. The initial evaluation driver rejected reload as an unknown layout before starting those checks. We fixed the mapping, repeated all three original runs, compared them with the earlier records and then performed separate reloads. The timing measures action batches. Shorter failed searches can take less time. Server MiB sums logged buffers.
+
+**Even also retained fewer complete unaided reasoning pairs.** Of 79 pairs solved by the teacher, Parent kept 42, Drift 33 and Even 27. Even gained seven over Drift and lost thirteen. Eight of the losses and one gain came from balance problems. Even kept 13 of 16 grid pairs to Drift's 11. Neither retained a complete logic pair in this test.
+
+On supplied evidence Even retained 10 of 16 teacher pairs against Drift's nine. Even retained none of 24 games, Drift one and Parent twelve. Both request orders for Even gave identical results on 224 questions and 24 games. The runs took 251 and 255 seconds with 3,465 MiB of reported buffers.
 
 ### Where does the benefit disappear?
 

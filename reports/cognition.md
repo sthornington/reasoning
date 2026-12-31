@@ -58580,8 +58580,30 @@ Only layouts with an exact tool reload are included. Solved covers all cases. Th
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | even | parent | search | 188 | 76 | 125 | 75 | 66 | 9 | 59 | 54 |
 | even | parent | reading | 48 | 31 | 41 | 31 | 29 | 2 | 12 | 5 |
+| even | parent | balance | 15 | 6 | 15 | 6 | 6 | 0 | 9 | 0 |
+| even | parent | order | 16 | 7 | 10 | 7 | 5 | 2 | 5 | 4 |
+| even | parent | grid | 16 | 13 | 14 | 13 | 12 | 1 | 2 | 1 |
+| even | parent | evidence | 16 | 10 | 12 | 10 | 8 | 2 | 4 | 2 |
+| even | parent | logic | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| even | parent | riddle | 13 | 0 | 2 | 0 | 0 | 0 | 2 | 11 |
+| even | parent | rule | 3 | 3 | 1 | 1 | 1 | 0 | 0 | 2 |
+| even | parent | unaided | 79 | 29 | 42 | 27 | 24 | 3 | 18 | 34 |
+| even | parent | games | 24 | 0 | 12 | 0 | 0 | 0 | 12 | 12 |
+| even | parent | draw 1 | 39 | 14 | 21 | 13 | 12 | 1 | 9 | 17 |
+| even | parent | draw 2 | 40 | 15 | 21 | 14 | 12 | 2 | 9 | 17 |
 | even | drift | search | 188 | 76 | 91 | 75 | 49 | 26 | 42 | 71 |
 | even | drift | reading | 48 | 31 | 41 | 31 | 30 | 1 | 11 | 6 |
+| even | drift | balance | 15 | 6 | 13 | 6 | 5 | 1 | 8 | 1 |
+| even | drift | order | 16 | 7 | 7 | 7 | 5 | 2 | 2 | 7 |
+| even | drift | grid | 16 | 13 | 11 | 13 | 9 | 4 | 2 | 1 |
+| even | drift | evidence | 16 | 10 | 9 | 10 | 6 | 4 | 3 | 3 |
+| even | drift | logic | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| even | drift | riddle | 13 | 0 | 1 | 0 | 0 | 0 | 1 | 12 |
+| even | drift | rule | 3 | 3 | 1 | 1 | 1 | 0 | 0 | 2 |
+| even | drift | unaided | 79 | 29 | 33 | 27 | 20 | 7 | 13 | 39 |
+| even | drift | games | 24 | 0 | 1 | 0 | 0 | 0 | 1 | 23 |
+| even | drift | draw 1 | 39 | 14 | 14 | 13 | 8 | 5 | 6 | 20 |
+| even | drift | draw 2 | 40 | 15 | 19 | 14 | 12 | 2 | 7 | 19 |
 | guided | parent | search | 188 | 39 | 125 | 37 | 33 | 4 | 92 | 59 |
 | guided | parent | reading | 48 | 32 | 41 | 32 | 31 | 1 | 10 | 6 |
 | guided | drift | search | 188 | 39 | 91 | 37 | 28 | 9 | 63 | 88 |
@@ -58606,6 +58628,8 @@ MiB counts logged buffers. Seconds sum timed calls. Repeat checks reloaded tool 
 | drift | first | 3,464.65 | 251.02 | 173106 | yes |
 | drift | mixed | 3,464.65 | 260.57 | 173106 | yes |
 | even | tools | 3244.85 | 18.45 | — | yes |
+| even | first | 3,465.00 | 251.22 | 196344 | yes |
+| even | mixed | 3,465.00 | 254.86 | 196344 | yes |
 | guided | tools | 3247.88 | 19.50 | — | yes |
 | reverse | tools | 3247.88 | 15.64 | — | yes |
 
@@ -58781,6 +58805,199 @@ Each row changes the recipient history with the irrelevant repeat. Prefix ends a
 | parent | 20-suffix | 0.00702597 | 6 | 0 | 42 | 3 | 3 | 18 | 18 | 6 |
 | parent | 24-prefix | 0.987458 | 0 | 6 | 42 | 0 | 0 | 19 | 18 | 7 |
 | parent | 24-suffix | 0.000595877 | 6 | 0 | 42 | 3 | 3 | 18 | 18 | 6 |
+
+**Which projected attention outputs transfer the card effect?** [Procedure](ACTIVATIONS.md#which-attention-outputs-carry-the-change). Changes in the unedited scores and leading token compare this measurement with the residual exchange. Time covers all conditions for the file. Substitution across all layers recovered the donor's final normalized state and recorded scores. Self replacement, rollback and repeats matched the original controls.
+
+| File | History | Scores changed | Token changed | Seconds |
+|---|---|---:|---:|---:|
+| drift | target | 0 | 0 | 83.23 |
+| drift | other | 0 | 0 | 83.23 |
+| parent | target | 0 | 0 | 88.84 |
+| parent | other | 0 | 0 | 88.84 |
+
+Before means layers 3 through 8, Middle means 9 through 14, After means 15 through 20 and Outside excludes only Middle. Each numbered row substitutes one layer. Error divides squared margin error from Target by the corresponding error of Other. Changed counts leading tokens differing from Other. Gains and losses compare with Other. The last three columns require both opposite decisions, both measurement assignments or all four decisions. No citations were generated.
+
+| File | Attention | Error | Changed | Solved | Gained | Lost | Comparisons | Assignments | Complete |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| drift | other | 1 | 0 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | target | 0 | 8 | 34 | 8 | 0 | 10 | 10 | 4 |
+| drift | before | 1.0032 | 1 | 25 | 0 | 1 | 1 | 1 | 0 |
+| drift | middle | 0.193409 | 5 | 31 | 5 | 0 | 7 | 7 | 2 |
+| drift | after | 0.0367524 | 7 | 33 | 7 | 0 | 9 | 9 | 4 |
+| drift | outside | 0.00792747 | 7 | 33 | 7 | 0 | 9 | 9 | 4 |
+| drift | 0 | 1.04914 | 0 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | 1 | 1.01944 | 0 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | 2 | 1.0146 | 1 | 25 | 0 | 1 | 1 | 1 | 0 |
+| drift | 3 | 1.08666 | 1 | 25 | 0 | 1 | 1 | 1 | 0 |
+| drift | 4 | 1.05355 | 0 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | 5 | 1.0916 | 0 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | 6 | 1.04869 | 0 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | 7 | 1.18133 | 1 | 25 | 0 | 1 | 1 | 1 | 0 |
+| drift | 8 | 0.903611 | 0 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | 9 | 0.88765 | 0 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | 10 | 0.955382 | 0 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | 11 | 0.992963 | 0 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | 12 | 0.395477 | 5 | 31 | 5 | 0 | 7 | 7 | 2 |
+| drift | 13 | 0.60343 | 2 | 28 | 2 | 0 | 4 | 4 | 0 |
+| drift | 14 | 0.588899 | 0 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | 15 | 0.531283 | 6 | 32 | 6 | 0 | 8 | 8 | 3 |
+| drift | 16 | 0.730415 | 0 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | 17 | 0.853661 | 1 | 25 | 0 | 1 | 1 | 1 | 0 |
+| drift | 18 | 0.873843 | 1 | 27 | 1 | 0 | 3 | 3 | 0 |
+| drift | 19 | 0.777974 | 0 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | 20 | 0.783603 | 1 | 27 | 1 | 0 | 3 | 3 | 0 |
+| drift | 21 | 0.718656 | 1 | 27 | 1 | 0 | 3 | 3 | 0 |
+| drift | 22 | 0.926291 | 1 | 25 | 0 | 1 | 1 | 1 | 0 |
+| drift | 23 | 0.843955 | 1 | 25 | 0 | 1 | 1 | 1 | 0 |
+| drift | 24 | 0.871552 | 0 | 26 | 0 | 0 | 2 | 2 | 0 |
+| drift | 25 | 1.05178 | 1 | 25 | 0 | 1 | 1 | 1 | 0 |
+| parent | other | 1 | 0 | 42 | 0 | 0 | 19 | 18 | 7 |
+| parent | target | 0 | 6 | 42 | 3 | 3 | 18 | 18 | 6 |
+| parent | before | 0.785823 | 6 | 42 | 3 | 3 | 18 | 18 | 7 |
+| parent | middle | 0.423845 | 4 | 42 | 2 | 2 | 19 | 18 | 7 |
+| parent | after | 0.0117662 | 5 | 41 | 2 | 3 | 17 | 17 | 5 |
+| parent | outside | 0.00541669 | 5 | 41 | 2 | 3 | 17 | 17 | 5 |
+| parent | 0 | 1.03681 | 3 | 43 | 2 | 1 | 20 | 19 | 8 |
+| parent | 1 | 1.04124 | 0 | 42 | 0 | 0 | 19 | 18 | 7 |
+| parent | 2 | 0.989822 | 4 | 42 | 2 | 2 | 19 | 18 | 8 |
+| parent | 3 | 1.00338 | 2 | 40 | 0 | 2 | 17 | 16 | 5 |
+| parent | 4 | 0.95827 | 2 | 42 | 1 | 1 | 19 | 18 | 7 |
+| parent | 5 | 1.07215 | 2 | 40 | 0 | 2 | 17 | 16 | 5 |
+| parent | 6 | 1.01566 | 3 | 43 | 2 | 1 | 20 | 19 | 8 |
+| parent | 7 | 0.993394 | 4 | 38 | 0 | 4 | 15 | 14 | 5 |
+| parent | 8 | 0.841376 | 2 | 42 | 1 | 1 | 19 | 18 | 7 |
+| parent | 9 | 0.792049 | 4 | 42 | 2 | 2 | 19 | 18 | 7 |
+| parent | 10 | 0.917164 | 7 | 39 | 2 | 5 | 16 | 15 | 7 |
+| parent | 11 | 1.42483 | 5 | 39 | 1 | 4 | 16 | 15 | 5 |
+| parent | 12 | 1.16263 | 4 | 44 | 3 | 1 | 21 | 20 | 9 |
+| parent | 13 | 1.26035 | 3 | 43 | 2 | 1 | 20 | 19 | 8 |
+| parent | 14 | 0.56777 | 3 | 41 | 1 | 2 | 18 | 17 | 6 |
+| parent | 15 | 0.426832 | 3 | 41 | 1 | 2 | 18 | 17 | 6 |
+| parent | 16 | 0.547671 | 4 | 42 | 2 | 2 | 19 | 18 | 7 |
+| parent | 17 | 0.831113 | 4 | 40 | 1 | 3 | 17 | 16 | 5 |
+| parent | 18 | 0.761345 | 3 | 41 | 1 | 2 | 18 | 17 | 6 |
+| parent | 19 | 0.583462 | 3 | 41 | 1 | 2 | 18 | 17 | 6 |
+| parent | 20 | 0.637 | 4 | 42 | 2 | 2 | 19 | 18 | 7 |
+| parent | 21 | 0.728178 | 3 | 41 | 1 | 2 | 18 | 17 | 6 |
+| parent | 22 | 0.819267 | 3 | 43 | 2 | 1 | 20 | 19 | 8 |
+| parent | 23 | 0.659355 | 2 | 42 | 1 | 1 | 19 | 18 | 7 |
+| parent | 24 | 0.730828 | 4 | 42 | 2 | 2 | 19 | 18 | 7 |
+| parent | 25 | 0.636004 | 5 | 41 | 2 | 3 | 17 | 17 | 6 |
+
+**Can the student internalize a repeated lookup?** [Method](ACTIVATIONS.md#can-a-weight-edit-replace-a-useful-repeated-lookup). Freeze one layer on the prior panel using mean normalized error across both widths. Values below one beat the unchanged recipient on that margin metric. Trace seconds include repeated cases and both projection taps on the compact Eight file.
+
+| Width | Layer | Relative error |
+|---|---:|---:|
+| parent | 15 | 0.426832 |
+| drift | 15 | 0.531283 |
+
+| Width | Histories | Repeats | Seconds |
+|---|---:|---:|---:|
+| parent | 640 | 10 | 31.23 |
+| drift | 640 | 10 | 28.96 |
+
+Eight has the compact adapter alone. Self learns from the relevant repeat. Irrelevant learns from the other card. Zero adds the same projection with a zero output factor. Wide uses the projected 3.25B change. Error divides squared prediction error by the energy of the student's relevant repeat effect with projection inputs fixed. Only Fit names contributed to regression.
+
+| Width | Correction | Parameters | Bytes | Fit error | Check error |
+|---|---|---:|---:|---:|---:|
+| drift | eight | 2975332096 | 1397331200 | 1 | 1 |
+| drift | zero | 2975359744 | 1397386624 | 1 | 1 |
+| drift | self | 2975359744 | 1397386624 | 0.447447 | 0.49364 |
+| drift | irrelevant | 2975359744 | 1397386624 | 0.702092 | 0.724633 |
+| drift | wide | 2975359744 | 1397386624 | 1.0214 | 0.991215 |
+| parent | eight | 3245764608 | 1523539200 | 1 | 1 |
+| parent | zero | 3245793280 | 1523596672 | 1 | 1 |
+| parent | self | 3245793280 | 1523596672 | 0.507362 | 0.543462 |
+| parent | irrelevant | 3245793280 | 1523596672 | 0.698026 | 0.720591 |
+
+All 96 held questions use the short history. Each completed width reproduced all original Eight records on reload. Extra counts further requests. Correct requires both citations and verdict. Opposite and Swapped count pairs out of 48. Complete counts all four questions per name out of 24. Changed counts replies or lengths differing from Eight.
+
+| Width | Correction | Extra | Answers | Citations | Verdict | Correct | Opposite | Swapped | Complete | Changed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| drift | eight | 0 | 96 | 96 | 49 | 49 | 1 | 1 | 0 | 0 |
+| drift | zero | 0 | 96 | 96 | 49 | 49 | 1 | 1 | 0 | 0 |
+| drift | self | 0 | 96 | 96 | 51 | 51 | 3 | 3 | 0 | 2 |
+| drift | irrelevant | 0 | 96 | 96 | 50 | 50 | 2 | 2 | 0 | 1 |
+| drift | wide | 0 | 96 | 96 | 53 | 53 | 5 | 5 | 0 | 4 |
+| parent | eight | 0 | 96 | 96 | 80 | 80 | 32 | 32 | 12 | 0 |
+| parent | zero | 0 | 96 | 96 | 80 | 80 | 32 | 32 | 12 | 0 |
+| parent | self | 0 | 96 | 96 | 82 | 82 | 34 | 34 | 13 | 4 |
+| parent | irrelevant | 0 | 96 | 96 | 81 | 81 | 33 | 33 | 13 | 1 |
+
+Gains and losses on complete opposite-question pairs.
+
+| Width | Correction | Control | Before | After | Both | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|
+| drift | self | eight | 1 | 3 | 1 | 2 | 0 |
+| drift | self | zero | 1 | 3 | 1 | 2 | 0 |
+| drift | self | irrelevant | 2 | 3 | 2 | 1 | 0 |
+| drift | wide | eight | 1 | 5 | 1 | 4 | 0 |
+| drift | wide | zero | 1 | 5 | 1 | 4 | 0 |
+| drift | wide | irrelevant | 2 | 5 | 2 | 3 | 0 |
+| drift | wide | self | 3 | 5 | 3 | 2 | 0 |
+| parent | self | eight | 32 | 34 | 31 | 3 | 1 |
+| parent | self | zero | 32 | 34 | 31 | 3 | 1 |
+| parent | self | irrelevant | 33 | 34 | 32 | 2 | 1 |
+
+Autonomous decisions with matching tools and full replay on reload. Solved counts all correct answers. The last six columns count cases solved by the teacher.
+
+| Width | Correction | Reference | Task | Teacher | Solved | Before | After | Both | Gained | Lost | Neither |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| drift | eight | joint | search | 188 | 90 | 91 | 88 | 86 | 2 | 5 | 95 |
+| drift | eight | joint | reading | 48 | 41 | 41 | 41 | 40 | 1 | 1 | 6 |
+| drift | zero | joint | search | 188 | 90 | 91 | 88 | 86 | 2 | 5 | 95 |
+| drift | zero | eight | search | 188 | 90 | 88 | 88 | 88 | 0 | 0 | 100 |
+| drift | zero | joint | reading | 48 | 41 | 41 | 41 | 40 | 1 | 1 | 6 |
+| drift | zero | eight | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
+| drift | self | joint | search | 188 | 91 | 91 | 90 | 84 | 6 | 7 | 91 |
+| drift | self | eight | search | 188 | 91 | 88 | 90 | 82 | 8 | 6 | 92 |
+| drift | self | joint | reading | 48 | 41 | 41 | 41 | 40 | 1 | 1 | 6 |
+| drift | self | eight | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
+| drift | irrelevant | joint | search | 188 | 94 | 91 | 93 | 86 | 7 | 5 | 90 |
+| drift | irrelevant | eight | search | 188 | 94 | 88 | 93 | 85 | 8 | 3 | 92 |
+| drift | irrelevant | joint | reading | 48 | 42 | 41 | 42 | 41 | 1 | 0 | 6 |
+| drift | irrelevant | eight | reading | 48 | 42 | 41 | 42 | 41 | 1 | 0 | 6 |
+| drift | wide | joint | search | 188 | 93 | 91 | 91 | 84 | 7 | 7 | 90 |
+| drift | wide | eight | search | 188 | 93 | 88 | 91 | 85 | 6 | 3 | 94 |
+| drift | wide | joint | reading | 48 | 40 | 41 | 40 | 40 | 0 | 1 | 7 |
+| drift | wide | eight | reading | 48 | 40 | 41 | 40 | 40 | 0 | 1 | 7 |
+| parent | eight | joint | search | 188 | 132 | 125 | 128 | 125 | 3 | 0 | 60 |
+| parent | eight | joint | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
+| parent | zero | joint | search | 188 | 132 | 125 | 128 | 125 | 3 | 0 | 60 |
+| parent | zero | eight | search | 188 | 132 | 128 | 128 | 128 | 0 | 0 | 60 |
+| parent | zero | joint | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
+| parent | zero | eight | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
+| parent | self | joint | search | 188 | 129 | 125 | 125 | 122 | 3 | 3 | 60 |
+| parent | self | eight | search | 188 | 129 | 128 | 125 | 124 | 1 | 4 | 59 |
+| parent | self | joint | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
+| parent | self | eight | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
+| parent | irrelevant | joint | search | 188 | 127 | 125 | 123 | 121 | 2 | 4 | 61 |
+| parent | irrelevant | eight | search | 188 | 127 | 128 | 123 | 122 | 1 | 6 | 59 |
+| parent | irrelevant | joint | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
+| parent | irrelevant | eight | reading | 48 | 41 | 41 | 41 | 41 | 0 | 0 | 7 |
+
+Reported server buffers and timed calls.
+
+| Width | Correction | Task | MiB | Seconds |
+|---|---|---|---:|---:|
+| drift | eight | held | 3248.51 | 3.96 |
+| drift | zero | held | 3248.56 | 3.96 |
+| drift | self | held | 3248.56 | 3.95 |
+| drift | irrelevant | held | 3248.56 | 3.95 |
+| drift | wide | held | 3248.56 | 3.95 |
+| drift | eight | tools | 3248.51 | 19.59 |
+| drift | zero | tools | 3248.56 | 19.08 |
+| drift | self | tools | 3248.56 | 18.26 |
+| drift | irrelevant | tools | 3248.56 | 18.82 |
+| drift | wide | tools | 3248.56 | 19.01 |
+| parent | eight | held | 3370.35 | 4.09 |
+| parent | zero | held | 3370.41 | 4.08 |
+| parent | self | held | 3370.41 | 4.09 |
+| parent | irrelevant | held | 3370.41 | 4.08 |
+| parent | eight | tools | 3370.35 | 22.05 |
+| parent | zero | tools | 3370.41 | 21.61 |
+| parent | self | tools | 3370.41 | 21.54 |
+| parent | irrelevant | tools | 3370.41 | 21.54 |
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

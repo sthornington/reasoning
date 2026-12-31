@@ -50,6 +50,7 @@ import dense_rebalance_margin as margins
 import dense_rebalance_scale as scale
 import dense_rebalance_transfer as compare
 import dense_rebalance_trial as deploy
+import dense_recall_report as distilled_lookup
 import dense_region_report as regions
 import dense_response_report as response
 import dense_role_readout as role_readout
@@ -323,4 +324,5 @@ def report():
         *repeat_audit.report(),
         *route_exchange.report(),
         *route_attention.report(),
+        *distilled_lookup.report(),
     ]

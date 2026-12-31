@@ -664,6 +664,8 @@ def sequence_jobs():
                             import dense_rebalance
                             import dense_rebalance_teach
                             import dense_rebalance_trial
+                            import dense_recall_trace
+                            import dense_recall_trial
                             import dense_recover_capture
                             import dense_recover_early
                             import dense_recover_hidden
@@ -1572,6 +1574,8 @@ def sequence_jobs():
                                     yield from autonomous[4:]
                                     yield from exchanges[3:]
                                     yield from dense_route_attention.jobs()
+                                    yield from dense_recall_trace.jobs()
+                                    yield from dense_recall_trial.jobs()
                                     yield from physical[7:8]
                                     yield from bridges[11:13]
                                     yield from physical[8:]
