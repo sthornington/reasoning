@@ -1,12 +1,14 @@
 # Can the student conserve reasoning and tool use?
 
+**[The compact model now matched the first two work tokens on 15 of 64 questions](#did-the-later-state-edit-get-past-the-second-token)** after previously matching none. Fitting on the opposite premise matched 16. The improvement may reflect a shared pattern of continuation.
+
 **[The better internal signal did not yield better short answers](#did-a-better-reconstruction-help-independent-answers).** The new paired edit kept 191 of 377 teacher successes on the original transfer draw. The earlier fit kept 194. Reversing the new correction kept 192.
 
 **[A direct-answer edit retained 190 of 381 teacher successes on a fresh draw](#did-the-small-gain-survive-an-equal-budget-on-the-fresh-draw)** with the same 768-token allowance. Zero retained 189. The [new paired fit](#does-matching-internal-states-preserve-a-change-of-premise) recovered more of the signal that changes with a premise, with mixed results across problems.
 
 **[The compact gate gained 16 parcel answers and lost five across the other tasks](#did-the-parcel-gain-repeat-on-new-questions)** on a fresh 384 questions. [All three compact gate edits failed the first request](#did-the-gates-protect-real-searches) on every one of the 188 searches the teacher solved. The uncut student kept 88.
 
-**[The edited model started work on 64 new questions but diverged by the second token on every one](#how-soon-do-the-two-models-diverge-once-work-begins).** The uncut model’s preceding tokens let the unchanged compact file match 739 of 1,024 later choices. The work edit matched 728. The [new replication](#how-stable-were-the-small-gains) will test separate gains on final answers.
+**[The edited model started work on 64 new questions but diverged by the second token on every one](#how-soon-do-the-two-models-diverge-once-work-begins).** The uncut model’s preceding tokens let the unchanged compact file match 739 of 1,024 later choices. The work edit matched 728. The [fresh replication](#did-the-small-gain-survive-an-equal-budget-on-the-fresh-draw) measured the separate change in final answers.
 
 **[The corrected work starts cost 21 teacher answers overall](#did-the-repaired-work-starts-lead-to-better-answers).** The file gained 35 and lost 56. Of the losses, 26 were invalid replies and 30 were wrong choices. A [separate gate edit](#did-suppressing-the-comparison-edit-help-outside-the-parcel-task) gained on parcels and slipped elsewhere.
 
@@ -16,7 +18,7 @@
 
 **[With the same 768-token allowance, the uncut student kept 270 of the teacher’s 377 correct answers. The compact model kept 187.](#did-matching-the-teachers-token-allowance-recover-the-lost-reasoning)** The 2.28B model spent six tokens on every reply. The 2.98B model improved on inventory and ordering but lost all 19 route pairs it had solved with the shorter allowance.
 
-**[A gate edit suppressed the same two channels on all 384 reserved evidence histories at both sizes](#can-the-model-itself-tell-when-to-suppress-a-weight-edit).** The effect also weakened some comparison signals. Independent tool use is the next test.
+**[A gate edit suppressed the same two channels on all 384 reserved evidence histories at both sizes](#can-the-model-itself-tell-when-to-suppress-a-weight-edit).** The effect also weakened some comparison signals. In [independent tool use](#did-the-gates-protect-real-searches), the compact model still failed at the first request.
 
 **[The 120B teacher solved 377 of 384 new questions](#how-much-of-the-teachers-reasoning-survived-on-the-new-questions).** The uncut student retained 249 successes. The strongest 2.28B file by individual score kept 197. All five compact versions missed the same 102 teacher answers. The teacher had a longer allowance.
 
@@ -1801,7 +1803,7 @@ The controls differ only in the vector written by the same detector. Repeating t
 
 The work edit finished every reply, but 50 replies fell outside the answer options. Of the 56 lost teacher successes, 26 became invalid replies and 30 became valid but wrong choices. This rules out timeouts as the cause. Even if the four extra reversals reflected better decisions, the edited model failed all 89 teacher cases requiring both opposite instructions to work.
 
-The direct-answer shift gained six teacher answers and lost one. It also preserved the two original reversals and gained two. It used the same number of tokens as the unchanged file. This small change on an exploratory panel needs replication. The [broader check](ACTIVATIONS.md#does-the-work-opening-intervention-improve-other-skills) evaluates both shifts on independent tasks in both request orders.
+The direct-answer shift gained six teacher answers and lost one. It also preserved the two original reversals and gained two. It used the same number of tokens as the unchanged file. On the [second draw](#did-the-small-gain-survive-an-equal-budget-on-the-fresh-draw) the shift retained two extra teacher answers over the unchanged cut and one more than the zero control. The [broader check](ACTIVATIONS.md#does-the-work-opening-intervention-improve-other-skills) evaluates both shifts on independent tasks in both request orders.
 
 ### Did suppressing the comparison edit help outside the parcel task?
 
@@ -1905,7 +1907,7 @@ The compact context gate added 16 parcel answers. On the other three tasks it mo
 
 Compared with the unchanged model, the context gate gained 63 correct answers and lost 52. Parcels accounted for 22 gains and six losses. Across the other tasks, five of the 24 underlying problem groups improved, nine tied and ten declined. [Resampling whole groups](ACTIVATIONS.md#how-much-do-a-few-underlying-problems-affect-these-changes) gave a middle 95% range of +10 to +22 on parcels and −13 to +4 elsewhere. The latter range includes zero. This panel provides no clear evidence of improvement outside parcels.
 
-The [next experiment](ACTIVATIONS.md#can-the-compact-model-maintain-a-line-of-reasoning-after-it-starts) holds the work opening fixed and changes how the model represents the next few steps. It includes a control that trains on the opposite premise with the exact same preceding tokens.
+The [later-state experiment](#does-matching-internal-states-preserve-a-change-of-premise) holds the work opening fixed and changes how the model represents the next few steps. It includes a control that trains on the opposite premise with the exact same preceding tokens.
 
 ### Did the small gain survive an equal budget on the fresh draw?
 
@@ -1926,6 +1928,8 @@ The [next experiment](ACTIVATIONS.md#can-the-compact-model-maintain-a-line-of-re
 The direct-answer shift recovered two route answers. It kept every teacher success of the unmodified compact file. The storage-matched zero update independently gained one inventory answer, which the shift missed. Against zero the shift improved two groups, tied 29 and declined on one. The middle 95% of net changes from resampling groups was −2 to +4. That leaves considerable uncertainty about whether the effect will hold. Reloading the unchanged file reproduced its answers.
 
 The opening correction repeated the damage to final decisions. It gained 42 teacher answers and lost 56. The uncut student used the extra allowance more successfully, keeping 287 teacher answers compared with 241 at 24 tokens. It also solved all three questions the teacher missed. All three were routes.
+
+On this run the cut reduced the deployed file from 1,397,511,680 to 1,097,882,240 bytes. The inference engine reported 3,265 MiB of buffers for the uncut student and 2,980 MiB for the cut. These figures cover inference buffers only. Generating 384 replies took 107.52 seconds for the uncut student, 6.12 seconds for the unchanged cut and 6.12 seconds for the direct-answer shift, excluding load. The uncut student generated nearly thirteen times as many tokens. The shorter runtime partly reflects how quickly the cut stopped.
 
 At 24 tokens the context gate [failed its separate test](#did-the-parcel-gain-repeat-on-new-questions). Outside parcels the teacher solved both sides on 141 pairs. The context gate retained five, the post-answer gate eight and the original compact file six. The context gate lost three reversals the post-answer gate had kept and added none.
 
@@ -1970,6 +1974,23 @@ At the second choice, separating the two signals helped even after excluding the
 Compared with the unchanged compact file, the matched edit gained 17 teacher successes and lost eleven. Compared with its opposite-premise control, it gained three and lost two. One teacher reversal solved by that control was lost. This falls short of the [criterion for premise-specific transfer](ACTIVATIONS.md#can-the-compact-model-maintain-a-line-of-reasoning-after-it-starts).
 
 Separating the two signals gained two teacher answers and lost five relative to the matched edit. It lost three teacher reversals and gained none. The [internal measurement](#does-matching-internal-states-preserve-a-change-of-premise) used work histories, while this test asks directly for the answer. The independent 768-token generation and search tasks check different behaviors.
+
+### Did the later-state edit get past the second token?
+
+**The matched fit reproduced 15 two-token prefixes and the opposite-premise control reproduced 16.** The [earlier work-opening intervention](#how-soon-do-the-two-models-diverge-once-work-begins) had matched no complete two-token prefixes. We tested the new files on those same 64 questions, using the uncut 2.98B student as a reference. The first two columns require the compact model to produce the whole prefix unaided. In the last three columns we supplied the reference history before each choice.
+
+| Compact file | First /64 | First two /64 | Second /64 | Steps 2–17 /1,024 | Both premises /142 |
+|---|---:|---:|---:|---:|---:|
+| Unchanged | 0 | 0 | 21 | 739 | 54 |
+| Zero | 0 | 0 | 21 | 739 | 54 |
+| Opening alone | 31 | 0 | 21 | 728 | 55 |
+| Common correction by position | 32 | 0 | 21 | 736 | 66 |
+| Matched | 33 | 15 | 35 | 748 | 62 |
+| Opposite premise | 33 | 16 | 36 | 748 | 63 |
+
+The uncut model changed its prediction on 142 later positions when we held every preceding token fixed and changed the premise. The last column requires the compact model to agree with both predictions. Matching the specific premise during fitting gave no consistent edge on these positions. A common correction by position matched both sides most often, despite getting none of the two-token openings right on its own.
+
+We repeated both references after the interventions and reproduced their earlier counts. The ability to repeat a prefix can help locate a failure. Multiple continuations can solve the same question, so we score [independent answers](#did-a-better-reconstruction-help-independent-answers) separately.
 
 ### Was the route failure a wrong choice or a failure to stop?
 
@@ -2070,7 +2091,7 @@ The fit kept the new direction perpendicular to all 288 training question ending
 
 **The direction transfers as a recipe across widths.** We estimated it separately in each model. The 2.28B result used the unit edit and the 2.98B result used the protected quarter edit. All 384 evidence histories used reserved names. They come from the same synthetic task, so they do not establish generalization to other tools.
 
-There is collateral change on unseen comparisons. At 2.98B the number of weak responses on the first panel rose from 25 to 84. These [local measurements](ACTIVATIONS.md#will-the-gate-stay-quiet-on-new-evidence-states) use the stored weights and fixed inputs to the layer. They tell us where the signal is small. We still need independent generation to determine whether the models retain the right answers and tool calls.
+There is collateral change on unseen comparisons. At 2.98B the number of weak responses on the first panel rose from 25 to 84. These [local measurements](ACTIVATIONS.md#will-the-gate-stay-quiet-on-new-evidence-states) use the stored weights and fixed inputs to the layer. They tell us where the signal is small. The [fresh comparisons](#did-the-parcel-gain-repeat-on-new-questions) and [independent searches](#did-the-gates-protect-real-searches) test whether a weak signal at this layer protects other behavior.
 
 ### Could a perfect selector recover the teacher’s reasoning?
 

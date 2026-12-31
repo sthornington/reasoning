@@ -65214,6 +65214,46 @@ Step counts work tokens supplied before the measurement. Error is the fraction o
 | held | swap | 4 | 144 | 0.118920 | 1.001578 |
 | held | swap | 8 | 144 | 0.313545 | 1.508080 |
 
+**How far do the later-state edits follow the original work?** [New draw](ACTIVATIONS.md#does-the-edit-recover-the-next-choice-or-only-suppress-stopping). Padded is the uncut 2.98B student. Count positions before its first end or close. Exact requires the entire unaided prefix through that choice to match. Active excludes early stops. The other columns give each model the same uncut prefix. Replay checks whether the uncut next prediction matches its original free choice. Match compares to that replay. Change counts positions where changing only the premise changes the uncut next prediction. On those positions Own and Other count agreement with either uncut choice, Both requires the correct match under both premises and Fixed counts identical student predictions. No task credit is awarded for reproducing a prefix.
+
+| File | Step | Count | Exact | Active | Replay | Match | End | Close | Change | Own | Other | Both | Fixed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 1 | 64 | 64 | 64 | 61 | 64 | 0 | 0 | 9 | 9 | 0 | 9 | 0 |
+| padded | 2 | 64 | 64 | 64 | 64 | 64 | 0 | 0 | 4 | 4 | 0 | 4 | 0 |
+| padded | 3–4 | 128 | 128 | 128 | 128 | 128 | 0 | 0 | 4 | 4 | 0 | 4 | 0 |
+| padded | 5–8 | 256 | 256 | 256 | 253 | 256 | 0 | 0 | 26 | 26 | 0 | 26 | 0 |
+| padded | 9–17 | 576 | 576 | 576 | 576 | 576 | 0 | 0 | 108 | 108 | 0 | 108 | 0 |
+| fit | 1 | 64 | 0 | 0 | 61 | 0 | 64 | 0 | 9 | 0 | 0 | 0 | 9 |
+| fit | 2 | 64 | 0 | 0 | 64 | 21 | 0 | 0 | 4 | 0 | 1 | 0 | 3 |
+| fit | 3–4 | 128 | 0 | 0 | 128 | 93 | 1 | 0 | 4 | 1 | 0 | 1 | 2 |
+| fit | 5–8 | 256 | 0 | 0 | 253 | 174 | 0 | 0 | 26 | 15 | 6 | 7 | 16 |
+| fit | 9–17 | 576 | 0 | 0 | 576 | 451 | 1 | 0 | 108 | 95 | 8 | 46 | 49 |
+| zero | 1 | 64 | 0 | 0 | 61 | 0 | 64 | 0 | 9 | 0 | 0 | 0 | 9 |
+| zero | 2 | 64 | 0 | 0 | 64 | 21 | 0 | 0 | 4 | 0 | 1 | 0 | 3 |
+| zero | 3–4 | 128 | 0 | 0 | 128 | 93 | 1 | 0 | 4 | 1 | 0 | 1 | 2 |
+| zero | 5–8 | 256 | 0 | 0 | 253 | 174 | 0 | 0 | 26 | 15 | 6 | 7 | 16 |
+| zero | 9–17 | 576 | 0 | 0 | 576 | 451 | 1 | 0 | 108 | 95 | 8 | 46 | 49 |
+| start | 1 | 64 | 31 | 64 | 61 | 33 | 0 | 0 | 9 | 3 | 4 | 0 | 9 |
+| start | 2 | 64 | 0 | 64 | 64 | 21 | 0 | 0 | 4 | 0 | 1 | 0 | 3 |
+| start | 3–4 | 128 | 0 | 128 | 128 | 93 | 0 | 0 | 4 | 1 | 1 | 0 | 1 |
+| start | 5–8 | 256 | 0 | 120 | 253 | 174 | 0 | 0 | 26 | 15 | 6 | 7 | 16 |
+| start | 9–17 | 576 | 0 | 84 | 576 | 440 | 0 | 0 | 108 | 85 | 8 | 48 | 44 |
+| common | 1 | 64 | 32 | 64 | 61 | 34 | 0 | 0 | 9 | 3 | 4 | 0 | 9 |
+| common | 2 | 64 | 0 | 64 | 64 | 21 | 0 | 0 | 4 | 0 | 1 | 0 | 4 |
+| common | 3–4 | 128 | 0 | 128 | 128 | 93 | 0 | 0 | 4 | 1 | 1 | 1 | 1 |
+| common | 5–8 | 256 | 0 | 224 | 253 | 175 | 0 | 0 | 26 | 15 | 6 | 7 | 16 |
+| common | 9–17 | 576 | 0 | 291 | 576 | 447 | 0 | 0 | 108 | 88 | 5 | 58 | 39 |
+| matched | 1 | 64 | 33 | 64 | 61 | 34 | 0 | 0 | 9 | 3 | 5 | 0 | 8 |
+| matched | 2 | 64 | 15 | 64 | 64 | 35 | 0 | 0 | 4 | 0 | 1 | 0 | 4 |
+| matched | 3–4 | 128 | 16 | 128 | 128 | 98 | 0 | 0 | 4 | 1 | 1 | 1 | 1 |
+| matched | 5–8 | 256 | 20 | 243 | 253 | 175 | 0 | 0 | 26 | 15 | 6 | 7 | 16 |
+| matched | 9–17 | 576 | 10 | 416 | 576 | 440 | 0 | 0 | 108 | 85 | 5 | 54 | 43 |
+| swap | 1 | 64 | 33 | 64 | 61 | 35 | 0 | 0 | 9 | 3 | 5 | 0 | 9 |
+| swap | 2 | 64 | 16 | 64 | 64 | 36 | 0 | 0 | 4 | 0 | 1 | 0 | 4 |
+| swap | 3–4 | 128 | 16 | 128 | 128 | 98 | 0 | 0 | 4 | 1 | 1 | 1 | 1 |
+| swap | 5–8 | 256 | 20 | 249 | 253 | 175 | 0 | 0 | 26 | 15 | 6 | 7 | 16 |
+| swap | 9–17 | 576 | 10 | 435 | 576 | 439 | 0 | 0 | 108 | 85 | 5 | 55 | 44 |
+
 Independent decisions with 24 tokens for direct answers and 768 for reserve. Padded is the uncut student and Eight the unchanged cut. Right and Wrong count premise reversals. Both requires both instructions, Complete all twelve variations. Kept and Pairs count answers and reversals also solved by the 120B teacher.
 
 | Mode | Family | File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
