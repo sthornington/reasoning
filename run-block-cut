@@ -97,6 +97,22 @@ elif [[ "${1:-}" == "--stream-table" ]]; then
 elif [[ "${1:-}" == "--joint-channels" ]]; then
     script=dense_joint_channels.py
     shift
+elif [[ "${1:-}" == "--input-site" ]]; then
+    script=dense_input_site.py
+    ram=2g
+    shift
+elif [[ "${1:-}" == "--input-families" ]]; then
+    script=dense_input_family.py
+    ram=2g
+    shift
+elif [[ "${1:-}" == "--input-balance" ]]; then
+    script=dense_input_balance.py
+    ram=2g
+    shift
+elif [[ "${1:-}" == "--input-sort" ]]; then
+    script=dense_input_sort.py
+    ram=2g
+    shift
 elif [[ "${1:-}" == "--sort-early" ]]; then
     script=dense_joint_sort.py
     shift

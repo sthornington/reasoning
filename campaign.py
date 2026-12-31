@@ -571,6 +571,11 @@ def sequence_jobs():
                             import dense_initial_capture
                             import dense_initial_fit
                             import dense_initial_metrics
+                            import dense_input_balance
+                            import dense_input_family
+                            import dense_input_site
+                            import dense_input_sort
+                            import dense_input_trial
                             import dense_interior
                             import dense_interior_direct
                             import dense_interior_fit
@@ -1519,11 +1524,20 @@ def sequence_jobs():
                                     yield from prefix_tests[2:]
                                     yield from dense_opening_games.jobs()
                                     yield from dense_opening_play.jobs()
+                                    yield dense_input_sort.job()
+                                    yield dense_input_balance.job()
+                                    yield dense_input_family.job()
+                                    yield dense_input_site.job()
+                                    single = tuple(dense_input_trial.jobs())
+                                    yield from single[:2]
                                     yield from bridges[11:13]
+                                    yield from single[2:8]
                                     yield from sorted_trials[14:16]
+                                    yield from single[8:10]
                                     yield from channel_trials[4:12]
                                     yield from deadlines[5:9]
                                     yield from memory_tests[4:5]
+                                    yield from single[10:]
                                     yield from new_comparison[7:]
                                     yield from structure_repair[3:]
                                     yield from structure_drift[2:]

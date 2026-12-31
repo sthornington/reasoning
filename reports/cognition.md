@@ -57017,6 +57017,155 @@ Other uses the next game with the same button names in panel order. Numbers refe
 | repeat | other128 | 0 | 3 | 0 | 1 | 0 | 24 | 488 | 2 | 7 | 15763 |
 | repeat | reset | 1 | 16 | 0 | 0 | 0 | 0 | 0 | — | — | 16255 |
 
+**Can a single frozen opening help autonomous play on unfamiliar button sets?** [Protocol](ACTIVATIONS.md#can-one-frozen-opening-help-a-model-play-on-its-own). Each player makes its own two tests in 48 games. Both targets in a pair use the same wiring. Free plays without intervention. Fixed uses the wider model's unanimous ten-position policy and modal uses the narrower model's own most frequent choices with ties broken by lowest token number. Both are learned offline on the same separate 24 development histories. Reset repeats free generation after both interventions.
+
+All 24 development histories agreed at each of the ten wider votes. Support for the smaller model's modal choices ranged from 10 to 24 of 24. The two policies differ in 8 positions.
+
+Exact requires three button letters together. Pairs require both exact replies. The two relaxed columns remove ordinary spaces only. Valid counts games with two legal tests. Seconds sum request times on the GB10. Tokens include all three turns and any imposed starting positions. Changed counts disagreements with the greedy choice at each forced step.
+
+| Model | Policy | Valid | Exact | Pairs | Relaxed | Relaxed pairs | Tokens | Seconds | Changed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | ordinary | 48 | 48 | 24 | 48 | 24 | 26394 | 240.51 | 0 |
+| 2.98B | free | 48 | 0 | 0 | 37 | 13 | 82918 | 124.21 | 0 |
+| 2.98B | fixed | 48 | 4 | 0 | 33 | 14 | 85067 | 124.70 | 79 |
+| 2.98B | modal | 48 | 2 | 0 | 35 | 13 | 82652 | 123.84 | 64 |
+| 2.98B | reset | 48 | 0 | 0 | 37 | 13 | 82918 | 124.25 | 0 |
+
+Kept and missed use the teacher's exact wins. Gains and losses use the same model's free play. The teacher row supplies the reference for both units.
+
+| Model | Policy | Kept | Missed | Gained | Lost | Pairs kept | Pairs missed | Pairs gained | Pairs lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | ordinary | 48 | 0 | 0 | 0 | 24 | 0 | 0 | 0 |
+| 2.98B | free | 0 | 48 | 0 | 0 | 0 | 24 | 0 | 0 |
+| 2.98B | fixed | 4 | 44 | 4 | 0 | 0 | 24 | 0 | 0 |
+| 2.98B | modal | 2 | 46 | 2 | 0 | 0 | 24 | 0 | 0 |
+| 2.98B | reset | 0 | 48 | 0 | 0 | 0 | 24 | 0 | 0 |
+
+Model bytes and parameters include the adapter. Each fixed or modal run uses one additional ten-entry policy of signed 32-bit token identifiers. Free and reset require none. Memory columns are named CUDA allocations in MiB. Elapsed time covers model load, four runs and rollback. To pass, fixed must retain every previous individual and paired win, add a teacher pair and exceed both controls in exact pairs.
+
+| Model | Parameters | Bytes | Policy bytes | Weights | Adapter | KV | Compute | Seconds | Pass |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.98B | 2975602432 | 1397871872 | 40 | 1323.64 | 1.98 | 1872.0 | 267.03 | 498.04 | no |
+
+**Can the full adapter inputs separate reasoning and tool use?** [Input fit](ACTIVATIONS.md#can-the-inputs-to-four-adapter-directions-separate-work-from-tool-use) and [calibration](ACTIVATIONS.md#can-separate-calibration-prevent-a-one-sided-fit). The 512 development histories contain three work stages for 128 prompts and 128 tool histories. Full fits all of them. Fourth and Families fit 384 and use 128 to calibrate the strength of the change. Fourth takes every fourth prompt. Families holds out complete families and topics. All checks reuse the same separate 192 work and 64 tool histories at the wider width.
+
+Input is the proposed fit. Center is a midpoint preserving Joint on the mean start input. Shuffle changes training labels and soft is the earlier output-space sort. Raw omits strength calibration on the smaller fitting set. Work and tool numbers are squared errors relative to the original difference at each site, averaged over sites. Lower is better. Start is absolute mean squared displacement in the output basis before the common adapter multiplier. The pass test checks both tasks against center and shuffle and their sum against soft.
+
+| Fit | Method | Work | Tools | Start | Pass |
+|---|---|---:|---:|---:|---:|
+| Full | input | 0.00080974 | 0.689859 | 9.05537e-09 | no |
+| Full | shuffle | 0.20345 | 3.89559 | 1.01167e-08 | — |
+| Full | center | 0.248659 | 0.252678 | 1.93058e-08 | — |
+| Full | soft | 0.146116 | 0.352259 | 1.23498 | — |
+| Fourth | input | 0.665966 | 0.0221902 | 1.17768e-07 | no |
+| Fourth | shuffle | 0.906768 | 0.0373902 | 7.61339e-08 | — |
+| Fourth | center | 0.248659 | 0.252678 | 1.93238e-08 | — |
+| Fourth | soft | 0.146116 | 0.352259 | 1.23498 | — |
+| Fourth | raw | 0.0010837 | 0.735193 | 6.51116e-08 | — |
+| Families | input | 0.547301 | 0.0564604 | 5.65019e-08 | no |
+| Families | shuffle | 0.822989 | 0.138037 | 1.89561e-08 | — |
+| Families | center | 0.248659 | 0.252678 | 1.93066e-08 | — |
+| Families | soft | 0.146116 | 0.352259 | 1.23498 | — |
+| Families | raw | 0.00105047 | 0.736986 | 4.4408e-08 | — |
+
+The same comparison at each site. The per-site screen was applied after the full changes failed. The three checks at one layer share examples.
+
+| Fit | Layer | Work | Tools | Start | Center work | Center tools | Shuffle work | Shuffle tools | Soft work | Soft tools | Pass |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Full | 0 | 0.000299205 | 0.679538 | 5.1953e-11 | 0.245216 | 0.258238 | 0.217695 | 0.987843 | 0.0266948 | 1.02635 | no |
+| Full | 2 | 0.0032554 | 0.0227572 | 1.21657e-07 | 0.23669 | 0.277681 | 0.198401 | 0.53723 | 0.170903 | 0.298537 | yes |
+| Full | 3 | 0.000178038 | 0.873875 | 2.34352e-12 | 0.25002 | 0.249921 | 0.20067 | 3.58633 | 0.225489 | 0.249801 | no |
+| Full | 5 | 0.000207663 | 0.865152 | 8.74472e-13 | 0.249958 | 0.250136 | 0.180285 | 2.24725 | 0.214092 | 0.183627 | no |
+| Full | 7 | 0.000145419 | 0.821362 | 9.28729e-12 | 0.249924 | 0.250493 | 0.17067 | 8.97578 | 0.121024 | 0.431466 | no |
+| Full | 8 | 0.00020122 | 0.885424 | 7.48527e-12 | 0.249962 | 0.25021 | 0.202067 | 7.13635 | 0.147364 | 0.176121 | no |
+| Full | 10 | 0.00173833 | 0.490091 | 1.68595e-10 | 0.249962 | 0.250092 | 0.198267 | 5.45526 | 0.0594734 | 0.27364 | no |
+| Full | 12 | 0.00104681 | 0.62849 | 4.45552e-11 | 0.249876 | 0.250127 | 0.206382 | 2.45181 | 0.0274485 | 0.415955 | no |
+| Full | 13 | 0.000266079 | 0.819929 | 7.77072e-11 | 0.250036 | 0.249788 | 0.195249 | 5.75448 | 0.172371 | 0.506237 | no |
+| Full | 15 | 0.000540741 | 0.80824 | 8.49263e-11 | 0.249945 | 0.250134 | 0.206939 | 3.2847 | 0.180227 | 0.260478 | no |
+| Full | 17 | 0.000347027 | 0.76381 | 2.08003e-10 | 0.249971 | 0.249963 | 0.234249 | 5.73074 | 0.107093 | 0.419102 | no |
+| Full | 18 | 0.000349185 | 0.764701 | 2.37022e-12 | 0.249987 | 0.250059 | 0.211371 | 5.04845 | 0.148582 | 0.26666 | no |
+| Full | 20 | 0.00029677 | 0.724963 | 1.4311e-10 | 0.249905 | 0.250455 | 0.192761 | 3.51361 | 0.162131 | 0.329192 | no |
+| Full | 22 | 0.00188311 | 0.599051 | 1.94705e-10 | 0.249336 | 0.25113 | 0.210838 | 1.6707 | 0.216648 | 0.227097 | no |
+| Full | 23 | 0.0013911 | 0.600504 | 1.31777e-08 | 0.2491 | 0.251747 | 0.225904 | 2.05333 | 0.212195 | 0.219619 | no |
+| Fourth | 0 | 0.553979 | 0.0587786 | 5.82361e-13 | 0.245216 | 0.258238 | 0.730633 | 0.0527725 | 0.0266948 | 1.02635 | no |
+| Fourth | 2 | 0.0209477 | 0.0265546 | 1.75446e-06 | 0.23669 | 0.277682 | 0.310697 | 0.331265 | 0.170903 | 0.298537 | yes |
+| Fourth | 3 | 0.822052 | 0.0082492 | 5.35518e-12 | 0.250019 | 0.249922 | 1.00011 | 1.64027e-06 | 0.225489 | 0.249801 | no |
+| Fourth | 5 | 0.821888 | 0.00807164 | 8.68288e-13 | 0.249958 | 0.250136 | 0.961368 | 0.00230044 | 0.214092 | 0.183627 | no |
+| Fourth | 7 | 0.821699 | 0.00937429 | 1.96407e-11 | 0.249924 | 0.25049 | 0.999775 | 1.28086e-05 | 0.121024 | 0.431466 | no |
+| Fourth | 8 | 0.765395 | 0.0145026 | 1.19727e-11 | 0.249962 | 0.25021 | 0.999864 | 4.41954e-05 | 0.147364 | 0.176121 | no |
+| Fourth | 10 | 0.564068 | 0.0317353 | 1.31486e-10 | 0.249962 | 0.250092 | 0.830766 | 0.151589 | 0.0594734 | 0.27364 | no |
+| Fourth | 12 | 0.518099 | 0.0523435 | 5.189e-11 | 0.249877 | 0.250127 | 0.927224 | 0.00735718 | 0.0274485 | 0.415955 | no |
+| Fourth | 13 | 0.661493 | 0.0310658 | 5.60672e-11 | 0.250036 | 0.249794 | 0.96301 | 0.00571171 | 0.172371 | 0.506237 | no |
+| Fourth | 15 | 0.82233 | 0.00726178 | 1.2434e-10 | 0.249946 | 0.250131 | 0.999764 | 4.09385e-05 | 0.180227 | 0.260478 | no |
+| Fourth | 17 | 0.661444 | 0.0286958 | 4.27764e-10 | 0.249971 | 0.249963 | 0.962413 | 0.00594605 | 0.107093 | 0.419102 | no |
+| Fourth | 18 | 0.76599 | 0.0120327 | 2.36345e-11 | 0.249987 | 0.250059 | 0.999963 | 4.04851e-06 | 0.148582 | 0.26666 | no |
+| Fourth | 20 | 0.765658 | 0.0122691 | 7.29767e-10 | 0.249906 | 0.250455 | 0.999712 | 2.6156e-05 | 0.162131 | 0.329192 | no |
+| Fourth | 22 | 0.713254 | 0.0149603 | 7.66798e-10 | 0.249336 | 0.251128 | 0.960197 | 0.00172824 | 0.216648 | 0.227097 | no |
+| Fourth | 23 | 0.711193 | 0.0169579 | 9.70897e-09 | 0.249099 | 0.251748 | 0.956024 | 0.0020525 | 0.212195 | 0.219619 | no |
+| Families | 0 | 0.247444 | 0.203035 | 1.52968e-11 | 0.245216 | 0.258238 | 0.438762 | 0.360649 | 0.0266948 | 1.02635 | no |
+| Families | 2 | 0.0206728 | 0.0211948 | 8.36765e-07 | 0.23669 | 0.277681 | 0.346263 | 0.337256 | 0.170903 | 0.298537 | yes |
+| Families | 3 | 0.766446 | 0.0142484 | 3.84433e-12 | 0.25002 | 0.249921 | 0.963347 | 0.00392123 | 0.225489 | 0.249801 | no |
+| Families | 5 | 0.821784 | 0.00779115 | 1.13453e-12 | 0.249958 | 0.250136 | 0.965814 | 0.00368382 | 0.214092 | 0.183627 | no |
+| Families | 7 | 0.660987 | 0.0321788 | 1.89997e-11 | 0.249924 | 0.250493 | 0.963883 | 0.00870923 | 0.121024 | 0.431466 | no |
+| Families | 8 | 0.562158 | 0.0557502 | 1.0707e-11 | 0.249962 | 0.25021 | 0.934551 | 0.0247145 | 0.147364 | 0.176121 | no |
+| Families | 10 | 0.660176 | 0.0181385 | 1.24886e-10 | 0.249962 | 0.250092 | 0.71289 | 0.518801 | 0.0594734 | 0.27364 | no |
+| Families | 12 | 0.222188 | 0.199927 | 8.62703e-11 | 0.249876 | 0.250127 | 0.482139 | 0.703024 | 0.0274485 | 0.415955 | yes |
+| Families | 13 | 0.474048 | 0.0861448 | 3.86276e-11 | 0.250036 | 0.249788 | 0.928367 | 0.0190954 | 0.172371 | 0.506237 | no |
+| Families | 15 | 0.662338 | 0.0292901 | 1.07638e-10 | 0.249945 | 0.250134 | 0.965517 | 0.00358682 | 0.180227 | 0.260478 | no |
+| Families | 17 | 0.51828 | 0.068683 | 3.1831e-11 | 0.249971 | 0.249963 | 0.889836 | 0.0524216 | 0.107093 | 0.419102 | no |
+| Families | 18 | 0.660519 | 0.0278839 | 3.28431e-11 | 0.249987 | 0.250059 | 0.966971 | 0.00700677 | 0.148582 | 0.26666 | no |
+| Families | 20 | 0.660159 | 0.0281079 | 7.34401e-10 | 0.249905 | 0.250455 | 0.932901 | 0.0157739 | 0.162131 | 0.329192 | no |
+| Families | 22 | 0.612597 | 0.0305644 | 5.70073e-10 | 0.249336 | 0.251131 | 0.927504 | 0.00591653 | 0.216648 | 0.227097 | no |
+| Families | 23 | 0.659711 | 0.0239679 | 8.98727e-09 | 0.2491 | 0.251747 | 0.926094 | 0.00599698 | 0.212195 | 0.219619 | no |
+
+Strength is in thirty-seconds of the fitted change from a search anchor that preserves the shared start. The first two pairs of errors use calibration histories. Raw check uses the independent rows of the archive before any strength calibration.
+
+| Fit | Layer | Strength | Raw cal work | Raw cal tools | Cal work | Cal tools | Raw check work | Raw check tools |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fourth | 0 | 8 | 0.000265895 | 3.96662 | 0.553307 | 0.527451 | 0.00041605 | 0.718322 |
+| Fourth | 2 | 28 | 0.00257477 | 0.0299963 | 0.018916 | 0.0233048 | 0.00376488 | 0.033813 |
+| Fourth | 3 | 3 | 0.001741 | 88.2715 | 0.823084 | 0.773329 | 0.000495015 | 0.943443 |
+| Fourth | 5 | 3 | 0.0018833 | 58.2789 | 0.822727 | 0.515951 | 0.000733252 | 0.914898 |
+| Fourth | 7 | 3 | 0.000280977 | 58.9232 | 0.821841 | 0.539642 | 0.000222401 | 1.04508 |
+| Fourth | 8 | 4 | 0.000595004 | 35.207 | 0.766421 | 0.562953 | 0.000311786 | 0.918732 |
+| Fourth | 10 | 8 | 0.00110351 | 8.18875 | 0.564474 | 0.510998 | 0.00148656 | 0.503821 |
+| Fourth | 12 | 9 | 0.00131262 | 6.99659 | 0.519901 | 0.553452 | 0.00138832 | 0.659809 |
+| Fourth | 13 | 6 | 0.000632135 | 18.5874 | 0.662012 | 0.649842 | 0.000413378 | 0.88741 |
+| Fourth | 15 | 3 | 0.00178512 | 63.3555 | 0.822677 | 0.528276 | 0.00136789 | 0.819452 |
+| Fourth | 17 | 6 | 0.000511254 | 18.4669 | 0.661545 | 0.650469 | 0.000527947 | 0.816544 |
+| Fourth | 18 | 4 | 0.000671869 | 36.1667 | 0.766403 | 0.572237 | 0.000470773 | 0.768096 |
+| Fourth | 20 | 4 | 0.000598499 | 28.9457 | 0.76621 | 0.506044 | 0.000443854 | 0.769441 |
+| Fourth | 22 | 5 | 0.00162361 | 20.5968 | 0.712567 | 0.590364 | 0.00260867 | 0.581261 |
+| Fourth | 23 | 5 | 0.000514534 | 20.3187 | 0.710628 | 0.614168 | 0.00160468 | 0.647783 |
+| Families | 0 | 16 | 0.000711557 | 0.971522 | 0.247949 | 0.259164 | 0.000291971 | 0.783131 |
+| Families | 2 | 28 | 0.00328182 | 0.0328654 | 0.0206937 | 0.0252463 | 0.00358132 | 0.02691 |
+| Families | 3 | 4 | 0.00250082 | 31.5465 | 0.767027 | 0.491651 | 0.000641272 | 0.914394 |
+| Families | 5 | 3 | 0.00290155 | 68.712 | 0.82299 | 0.607522 | 0.000952749 | 0.883478 |
+| Families | 7 | 6 | 0.000418004 | 15.4767 | 0.661215 | 0.552439 | 0.000238532 | 0.90757 |
+| Families | 8 | 8 | 0.000899125 | 8.31435 | 0.563787 | 0.52381 | 0.00039052 | 0.888581 |
+| Families | 10 | 6 | 0.000563926 | 17.2702 | 0.660789 | 0.605429 | 0.000643157 | 0.511375 |
+| Families | 12 | 17 | 0.00186794 | 0.754546 | 0.225034 | 0.213001 | 0.0012666 | 0.708326 |
+| Families | 13 | 10 | 0.000847657 | 4.88516 | 0.476977 | 0.475709 | 0.000433299 | 0.883979 |
+| Families | 15 | 6 | 0.00292192 | 19.0027 | 0.663458 | 0.676654 | 0.00142545 | 0.828725 |
+| Families | 17 | 9 | 0.00105506 | 5.34303 | 0.519354 | 0.422232 | 0.000538295 | 0.868476 |
+| Families | 18 | 6 | 0.00116542 | 14.6705 | 0.661433 | 0.516696 | 0.000595872 | 0.791997 |
+| Families | 20 | 6 | 0.000724582 | 15.658 | 0.660939 | 0.561422 | 0.000609953 | 0.791588 |
+| Families | 22 | 7 | 0.00304263 | 9.75839 | 0.612517 | 0.525983 | 0.00252342 | 0.620702 |
+| Families | 23 | 6 | 0.00145283 | 15.7851 | 0.659251 | 0.670716 | 0.00162462 | 0.645558 |
+
+[Single-site follow-up](ACTIVATIONS.md#does-the-repeatable-layer-2-fit-help-complete-decisions). Apply the full fit at the intersection of qualifying sites. Only layer 2 passed in every comparison. The four input rows transfer unchanged. The final site remains rank 32. Restore is the original Joint deployment. The entries column counts storage locations eligible for change. Rounding can leave some entries unchanged.
+
+| Width | Edit | Parameters | Bytes | Entries |
+|---|---|---:|---:|---:|
+| parent | input | 3246041088 | 1524092160 | 33792 |
+| parent | shuffle | 3246041088 | 1524092160 | 33792 |
+| parent | center | 3246041088 | 1524092160 | 33792 |
+| parent | restore | 3246041088 | 1524092160 | 0 |
+| drift | input | 2975602432 | 1397871872 | 33792 |
+| drift | shuffle | 2975602432 | 1397871872 | 33792 |
+| drift | center | 2975602432 | 1397871872 | 33792 |
+| drift | restore | 2975602432 | 1397871872 | 0 |
+
 ### Can a short intervention sweep predict the best unmeasured pair?
 
 The [short sweep](ACTIVATIONS.md#how-much-of-a-pair-search-could-we-skip) simulates predicting one unmeasured intervention using combinations with two reference layers. Use fitting names only. Higher is better in both columns of scores because the loss is negated. The first search is exploratory. The rule for the 60 exchanges was specified before testing those exchanges.

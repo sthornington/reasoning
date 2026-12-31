@@ -28,6 +28,7 @@ import dense_evidence_interaction as effect_date
 import dense_finish_context_report as endpoint
 import dense_game_signed as signed_game
 import dense_inherit_report as inherit
+import dense_input_report as input_edit
 import dense_joint_memory_report as memory_exchange
 import dense_joint_prefix_report as prefix_exchange
 import dense_joint_report as joint_bridge
@@ -293,4 +294,5 @@ def report():
         *memory_exchange.report(),
         *prefix_exchange.report(),
         *opening_play.report(),
+        *input_edit.report(),
     ]

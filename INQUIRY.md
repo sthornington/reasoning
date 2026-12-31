@@ -1,6 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[A ten-token opening shared within each panel](#can-the-smaller-writer-recover-with-a-few-early-choices) raised correct move orders from ten to 21 on one panel and from 16 to 20 on another when we ignored spaces.** Only two of 24 answers met the exact game rules on each panel. The [next test](ACTIVATIONS.md#can-one-frozen-opening-help-a-model-play-on-its-own) freezes one opening in advance and requires independent play on new games.
+**[The opening failed on new interactive games](#does-a-fixed-opening-help-in-independent-play).** The 120B teacher won all 24 pairs. The 2.98B student won zero exact pairs under all three conditions. Even when we ignored spaces, importing a fixed opening from the wider student fixed eight move orders and broke twelve.
+
+**[Layer 2 alone passed the activation checks in all three fits](#which-layer-can-handle-reasoning-and-tools-with-the-same-four-rows).** Across the full set of fifteen layers the same procedure favored one task at the expense of the other. We exported a single-layer edit and two controls at both 3.25B and 2.98B. The files have the same size as their respective Joint baselines. The activation results do not establish a gain in completed decisions.
+
+**[A ten-token opening shared within each panel](#can-the-smaller-writer-recover-with-a-few-early-choices) raised correct move orders from ten to 21 on one panel and from 16 to 20 on another when we ignored spaces.** Only two of 24 answers met the exact game rules on each panel. Each opening was derived from that same panel.
 
 **[Giving the smaller model the wider model's work](#does-the-smaller-model-lose-the-game-while-working-or-while-answering) raised exact final answers from one to twelve in 24 games and [from one to ten on a second panel](#did-the-work-transfer-repeat-on-different-games).** Changing the attention memory or final answer reader alone left it at one on each panel. The work itself may contain the solution. The [sorted weights](#does-sorting-the-adapter-directions-preserve-searches) improved net search scores at both widths under one method but still lost earlier successes.
 
@@ -1515,6 +1519,40 @@ On a different 24 games we repeated the same rule. Both panels had ten shared op
 | All within 128 positions | 3 | 2 / 0 | 21 | 0 / 3 |
 
 The shared opening fixed four move orders and broke none on the second panel when we ignored spaces. Across the two panels, 40 of 48 replies with that opening reached the work limit. The other eight all gave correct orders with extra spaces. Changing the deadline alone cannot explain the observed misses. These are still conditional replies. The [autonomous test](ACTIVATIONS.md#can-one-frozen-opening-help-a-model-play-on-its-own) uses only the first panel to fit the policy. See the [aggregate controls](reports/cognition.md).
+
+### Does a fixed opening help in independent play?
+
+**No. The student still failed every exact pair.** We froze a single ten-token opening using the 3.25B model's unanimous choices on the first 24 development histories. The control used the 2.98B model's most frequent choice at each step on the same histories. The two openings differed in eight places. Each took 40 bytes. No donor model ran during student play.
+
+We drew four unfamiliar sets of buttons and tested each of the six possible wirings twice. Each player had to choose two tests before seeing the requested lamp order. In the second game of each pair, we swapped two target positions. Each player completed both observation turns in all 48 games. Both answers in a pair must be correct. Extra spaces between button letters fail the game rules.
+
+| Player and opening | Exact games /48 | Exact pairs /24 | Orders ignoring spaces /48 | Pairs ignoring spaces /24 | Tokens | Request time |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B teacher | 48 | 24 | 48 | 24 | 26,394 | 240.51 s |
+| 2.98B unmodified | 0 | 0 | 37 | 13 | 82,918 | 124.21 s |
+| 2.98B with wider opening | 4 | 0 | 33 | 14 | 85,067 | 124.70 s |
+| 2.98B with its own opening | 2 | 0 | 35 | 13 | 82,652 | 123.84 s |
+| 2.98B restored | 0 | 0 | 37 | 13 | 82,918 | 124.25 s |
+
+The four exact wins with the wider opening came on different pairs. Even after removing spaces it missed fifteen orders. The apparent one-pair gain on that diagnostic hid six gains and five losses. The wider opening changed 79 token choices across 48 games. The original paths returned exactly after we removed it.
+
+The student has 2,975,602,432 parameters including its adapter and occupies 1,397,871,872 bytes before the optional opening. Its named GPU buffers totaled 3,464.65 MiB. Both players had 768 tokens per request. Request times exclude loading and use different inference engines. These results reject this fixed opening as a repair. They also show why a formatting fix alone would fall short. See the [frozen procedure](ACTIVATIONS.md#can-one-frozen-opening-help-a-model-play-on-its-own) and [aggregate measurements](reports/cognition.md).
+
+### Which layer can handle reasoning and tools with the same four rows?
+
+**Layer 2 was the only site to pass in all three analyses of the same archive.** We asked whether the same four input rows could behave like Joint on reasoning histories and like the search adapter on tool histories. The earlier [output sort](#does-sorting-the-adapter-directions-preserve-searches) used four numbers after projection. This fit can use all 8,448 values feeding each projection. It preserves Joint on the shared starting activation before rounding. The exported edit has no task switch.
+
+We fitted the rows using 512 histories at 3.25B. We checked the rounded weights on 192 other reasoning histories and 64 tool histories. The numbers below are squared errors divided by the squared difference between the two original responses. Zero reproduces the target at that site. A score of 0.25 is the error of an ordinary midpoint. These are local measurements with the input held fixed.
+
+| Input fit | Mean work error over 15 sites | Mean tool error over 15 sites | Layer 2 work | Layer 2 tools | Sites passing both controls and the soft comparison |
+|---|---:|---:|---:|---:|---|
+| Fit all 512 histories | 0.00081 | 0.690 | 0.00326 | 0.0228 | 2 |
+| Calibrate on every fourth prompt | 0.666 | 0.0222 | 0.0209 | 0.0266 | 2 |
+| Calibrate on whole families and topics | 0.547 | 0.0565 | 0.0207 | 0.0212 | 2 and 12 |
+
+The first calibration split was biased. Taking every fourth prompt picked only two of the eight tool contexts, both requiring a final answer. Holding out whole topics covered all eight contexts four times each. This correction left the trade-off across the fifteen sites unresolved. None of those complete fits qualified for export.
+
+At layer 2 the first fit had lower error on both tasks than the constrained midpoint (0.237 and 0.278) and the shuffled fit (0.198 and 0.537). The site was selected after seeing the results. We recalculated the first fit and transferred its four rows to the smaller file without refitting. Of 33,792 available entries, 33,712 changed at each width. We also exported the midpoint and shuffled controls. Restoring the one changed tensor recovered the original bytes in all six cases. The final adapter site retains rank 32. See the [protocol](ACTIVATIONS.md#does-the-repeatable-layer-2-fit-help-complete-decisions) and [per-layer comparisons](reports/cognition.md).
 
 ### Does sorting the adapter directions preserve searches?
 
