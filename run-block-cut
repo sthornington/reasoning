@@ -94,6 +94,12 @@ elif [[ "${1:-}" == "--month-effect" ]]; then
 elif [[ "${1:-}" == "--stream-table" ]]; then
     script=dense_stream_table.py
     shift
+elif [[ "${1:-}" == "--context-cross" ]]; then
+    script=dense_context_cross.py
+    shift
+elif [[ "${1:-}" == "--common-gain" ]]; then
+    script=dense_common_gain.py
+    shift
 elif [[ "${1:-}" == "--stream-blend" ]]; then
     script=dense_stream_blend.py
     shift

@@ -458,6 +458,7 @@ def sequence_jobs():
                             import dense_battery_trial
                             import dense_bias
                             import dense_blend_draw
+                            import dense_blend_teacher
                             import dense_blind
                             import dense_boundary_trial
                             import dense_branch_audit
@@ -486,7 +487,9 @@ def sequence_jobs():
                             import dense_clutter_check
                             import dense_clutter_control
                             import dense_clutter_fit
+                            import dense_common_gain
                             import dense_component
+                            import dense_context_trial
                             import dense_contrast
                             import dense_contrast_trial
                             import dense_copy_adapter
@@ -1460,8 +1463,11 @@ def sequence_jobs():
                                     yield from dense_stream_blend_trial.joblist()
                                     new_comparison = tuple(dense_blend_draw.jobs())
                                     yield from new_comparison[:3]
+                                    yield from dense_common_gain.jobs()
+                                    yield dense_blend_teacher.bounded(new_comparison[3])
+                                    yield from dense_context_trial.jobs()
                                     yield from fresh_files[5:7]
-                                    yield from new_comparison[3:7]
+                                    yield from new_comparison[4:7]
                                     yield from fresh_files[7:9]
                                     yield from new_comparison[7:]
                                     yield from fresh_files[9:]

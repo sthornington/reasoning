@@ -55278,6 +55278,28 @@ Joint at 2.63B is compared with Wide at 3.25B. Product is compared with Joint at
 | guided-23/joint | wide/joint | rule | 5 | 0 | 0 | 5 | 4 | 0 | 4 | 0 | 0 | 2 |
 | guided-23/joint | wide/joint | evidence | 15 | 0 | 0 | 15 | 16 | 0 | 16 | 0 | 0 | 15 |
 | guided-23/joint | wide/joint | games | 12 | 0 | 0 | 12 | 24 | 0 | 24 | 0 | 0 | 12 |
+| peak-23/joint | wide/joint | unaided | 52 | 6 | 0 | 46 | 81 | 5 | 76 | 1 | 0 | 44 |
+| peak-23/joint | wide/joint | draw 1 | 25 | 5 | 0 | 20 | 42 | 4 | 38 | 1 | 0 | 20 |
+| peak-23/joint | wide/joint | draw 2 | 27 | 1 | 0 | 26 | 39 | 1 | 38 | 0 | 0 | 24 |
+| peak-23/joint | wide/joint | balance | 16 | 0 | 0 | 16 | 16 | 0 | 16 | 0 | 0 | 16 |
+| peak-23/joint | wide/joint | order | 11 | 0 | 0 | 11 | 16 | 0 | 16 | 0 | 0 | 11 |
+| peak-23/joint | wide/joint | grid | 14 | 5 | 0 | 9 | 16 | 5 | 11 | 0 | 0 | 9 |
+| peak-23/joint | wide/joint | logic | 1 | 0 | 0 | 1 | 16 | 0 | 16 | 0 | 0 | 1 |
+| peak-23/joint | wide/joint | riddle | 5 | 0 | 0 | 5 | 13 | 0 | 13 | 0 | 0 | 5 |
+| peak-23/joint | wide/joint | rule | 5 | 1 | 0 | 4 | 4 | 0 | 4 | 1 | 0 | 2 |
+| peak-23/joint | wide/joint | evidence | 15 | 0 | 0 | 15 | 16 | 0 | 16 | 0 | 0 | 15 |
+| peak-23/joint | wide/joint | games | 12 | 0 | 0 | 12 | 24 | 0 | 24 | 0 | 0 | 12 |
+| guided-23/product | guided-23/joint | unaided | 5 | 4 | 0 | 1 | 81 | 4 | 77 | 0 | 0 | 1 |
+| guided-23/product | guided-23/joint | draw 1 | 3 | 2 | 0 | 1 | 42 | 2 | 40 | 0 | 0 | 1 |
+| guided-23/product | guided-23/joint | draw 2 | 2 | 2 | 0 | 0 | 39 | 2 | 37 | 0 | 0 | 0 |
+| guided-23/product | guided-23/joint | balance | 0 | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| guided-23/product | guided-23/joint | order | 4 | 3 | 0 | 1 | 16 | 3 | 13 | 0 | 0 | 1 |
+| guided-23/product | guided-23/joint | grid | 1 | 1 | 0 | 0 | 16 | 1 | 15 | 0 | 0 | 0 |
+| guided-23/product | guided-23/joint | logic | 0 | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| guided-23/product | guided-23/joint | riddle | 0 | 0 | 0 | 0 | 13 | 0 | 13 | 0 | 0 | 0 |
+| guided-23/product | guided-23/joint | rule | 0 | 0 | 0 | 0 | 4 | 0 | 4 | 0 | 0 | 0 |
+| guided-23/product | guided-23/joint | evidence | 0 | 0 | 0 | 0 | 16 | 0 | 16 | 0 | 0 | 0 |
+| guided-23/product | guided-23/joint | games | 0 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 | 0 |
 
 Order checks compare token sequences, normalized answers, full question records and games. A positive test requires stable files, zero losses against the parent in every skill, and more teacher successes on each unaided draw.
 
@@ -55285,6 +55307,8 @@ Order checks compare token sequences, normalized answers, full question records 
 |---|---:|---:|---:|---:|---|---|
 | wide/joint | 0 | 0 | 0 | 0 | yes | — |
 | guided-23/joint | 0 | 0 | 0 | 0 | yes | no |
+| peak-23/joint | 0 | 0 | 0 | 0 | yes | no |
+| guided-23/product | 0 | 0 | 0 | 0 | yes | no |
 
 Buffers combine reported model, adapter, KV and compute allocations. Seconds and tokens cover both draws and all game turns in each order.
 
@@ -55294,6 +55318,10 @@ Buffers combine reported model, adapter, KV and compute allocations. Seconds and
 | wide/joint | mixed | 3246041088 | 1524092160 | 3,585.99 | 274.80 | 188469 |
 | guided-23/joint | first | 2632359936 | 1259986304 | 3,334.12 | 243.90 | 187868 |
 | guided-23/joint | mixed | 2632359936 | 1259986304 | 3,334.12 | 249.81 | 187868 |
+| peak-23/joint | first | 2632359936 | 1259986304 | 3,334.12 | 240.10 | 172420 |
+| peak-23/joint | mixed | 2632359936 | 1259986304 | 3,334.12 | 247.62 | 172420 |
+| guided-23/product | first | 2632359936 | 1259986304 | 3,334.12 | 249.78 | 188087 |
+| guided-23/product | mixed | 2632359936 | 1259986304 | 3,334.12 | 248.34 | 188087 |
 
 Among teacher successes, count each pair once. Changed means at least one normalized answer or completion status differed between orders. Among the rest, Missing means at least one unfinished or empty answer. Outside means a completed answer differed from both reference answers. Repeated and Reversed use only the two reference answers. Forced overlaps these categories and counts pairs for which at least one answer required the controller to close the work field in either order. The stopping state is observed after generation. It cannot establish what would happen under a different controller. Logic and riddle are subsets of unaided.
 
@@ -55307,6 +55335,14 @@ Among teacher successes, count each pair once. Changed means at least one normal
 | guided-23/joint | logic | 16 | 0 | 1 | 0 | 15 | 0 | 0 | 16 |
 | guided-23/joint | riddle | 13 | 0 | 0 | 0 | 13 | 0 | 0 | 13 |
 | guided-23/joint | evidence | 16 | 0 | 1 | 0 | 15 | 0 | 0 | 16 |
+| peak-23/joint | unaided | 81 | 5 | 1 | 1 | 69 | 5 | 0 | 67 |
+| peak-23/joint | logic | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 15 |
+| peak-23/joint | riddle | 13 | 0 | 0 | 0 | 13 | 0 | 0 | 10 |
+| peak-23/joint | evidence | 16 | 0 | 1 | 0 | 15 | 0 | 0 | 14 |
+| guided-23/product | unaided | 81 | 4 | 2 | 0 | 72 | 3 | 0 | 71 |
+| guided-23/product | logic | 16 | 0 | 1 | 0 | 15 | 0 | 0 | 16 |
+| guided-23/product | riddle | 13 | 0 | 0 | 0 | 13 | 0 | 0 | 13 |
+| guided-23/product | evidence | 16 | 0 | 0 | 0 | 16 | 0 | 0 | 16 |
 
 As an exploratory check, enumerate the four people's truth counts on each individual question from a teacher-solved logic pair. The answer must make exactly one clue true. Highest counts wrong legal names that maximize the number true, including ties. Uniform is the expected count if an incorrect legal name were drawn uniformly from the three wrong names on each of those same questions. The other columns distinguish missing or unrecognized answers from changes between orders. This describes choices and cannot establish the rule used internally.
 
@@ -55314,6 +55350,34 @@ As an exploratory check, enumerate the four people's truth counts on each indivi
 |---|---:|---:|---:|---:|---:|---:|---:|
 | wide/joint | 32 | 7 | 25 | 16 | 11.00 | 0 | 0 |
 | guided-23/joint | 32 | 3 | 29 | 24 | 13.00 | 0 | 0 |
+| peak-23/joint | 32 | 0 | 32 | 27 | 14.00 | 0 | 0 |
+| guided-23/product | 32 | 3 | 29 | 24 | 13.00 | 0 | 0 |
+
+
+In each teacher-solved logic pair, one statement changes polarity. Switch counts a different valid name for each member stable across request orders. True and False count pairs in which the chosen names make that statement true twice or false twice. The expected true count samples distinct names uniformly subject to the same correct or wrong status and the same maximum-count status on each side. Match counts the false-twice pattern when required. Matching that pattern alone can still give a wrong name.
+
+| File | Pairs | Switch | True | False | Expected true | Need false | Match |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| wide/joint | 16 | 8 | 3 | 1 | 3.50 | 9 | 1 |
+| guided-23/joint | 16 | 7 | 6 | 0 | 6.50 | 9 | 0 |
+| peak-23/joint | 16 | 7 | 7 | 0 | 7.00 | 9 | 0 |
+| guided-23/product | 16 | 8 | 7 | 0 | 7.50 | 9 | 0 |
+
+How much do the two narrowed Joint files agree on the teacher's successes? Both counts the same solved pair or game. Either is an upper bound with perfect per-case selection.
+
+| Skill | Teacher | guided-23 only | peak-23 only | Both | Either | Neither |
+|---|---:|---:|---:|---:|---:|---:|
+| balance | 16 | 0 | 0 | 0 | 0 | 16 |
+| order | 16 | 4 | 0 | 0 | 4 | 12 |
+| grid | 16 | 1 | 5 | 0 | 6 | 10 |
+| evidence | 16 | 0 | 0 | 0 | 0 | 16 |
+| logic | 16 | 0 | 0 | 0 | 0 | 16 |
+| riddle | 13 | 0 | 0 | 0 | 0 | 13 |
+| rule | 4 | 0 | 0 | 0 | 0 | 4 |
+| unaided | 81 | 5 | 5 | 0 | 10 | 71 |
+| games | 24 | 0 | 0 | 0 | 0 | 24 |
+| draw 1 | 42 | 3 | 4 | 0 | 7 | 35 |
+| draw 2 | 39 | 2 | 1 | 0 | 3 | 36 |
 
 **Could a change in residual scale replace part of block 11?**
 
@@ -55914,6 +55978,95 @@ Common decisions of the three fits using paired changes, including both weightin
 Weighting by drift passed the comparison with paired and shuffled fits. Both original action and residual replays passed.
 
 **Do the shared projections preserve fresh reasoning and play?** [Freeze the files that passed the search and reading comparison](ACTIVATIONS.md#does-the-shared-projection-transfer-to-new-reasoning-and-play). The registered group includes parent, repair, drift, paired, shuffle. The parent and repair serve as references. Both student request orders must succeed. The 120B teacher has its own stopping rule within the same 768-token ceiling.
+
+**Where did the incorrect first arguments come from?** [Reverse two unrelated cards](ACTIVATIONS.md#does-the-student-copy-the-first-unrelated-card). Openings out of 192. Gained and lost compare with the rank-eight ordinary repair. Lost web and Lost answer identify losses on the second catalog needing both sources. Bad key counts the correct tool with a wrong argument anywhere. The last six columns locate the requested month or submitted card number among the two unrelated cards on the 48 second-catalog questions needing both sources.
+
+| File | Open | Gained | Lost | Lost web | Lost answer | Other lost | Bad key | Web first | Web second | Web neither | Answer first | Answer second | Answer neither |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parent | 167 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| repair | 157 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 8 | 1 | 0 |
+| drift | 142 | 2 | 17 | 12 | 5 | 0 | 0 | 12 | 0 | 0 | 12 | 2 | 0 |
+| paired | 147 | 4 | 14 | 11 | 3 | 0 | 0 | 11 | 0 | 0 | 10 | 0 | 0 |
+| shuffle | 150 | 3 | 10 | 7 | 3 | 0 | 0 | 7 | 0 | 0 | 11 | 0 | 0 |
+| states | 148 | 6 | 15 | 13 | 2 | 0 | 0 | 13 | 0 | 0 | 7 | 0 | 0 |
+| keep4 | 82 | 2 | 77 | 24 | 15 | 38 | 0 | 20 | 4 | 0 | 12 | 12 | 0 |
+| keep11 | 144 | 6 | 19 | 15 | 0 | 4 | 2 | 15 | 0 | 0 | 3 | 0 | 0 |
+| restore | 146 | 6 | 17 | 14 | 0 | 3 | 2 | 14 | 0 | 0 | 3 | 0 | 0 |
+
+CPU replication on drift with the same budget. Original commands agreed with the GPU on 48/48. After the reversal, 12/12 repeated commands and token counts agreed. Correct first requests out of 24, then changes after reversal. Same kind counts two incorrect web requests without an observation or two immediate verdicts with a distracting observation. First and Second require following that slot in both orders. Held keeps the argument, Other falls outside the shown pair at least once. Names counts exhibits following the first slot at least once. Pass requires First above both Second and Held with exact replay.
+
+| Records | Original | Flipped | Gained | Lost | Same kind | First | Second | Held | Other | Names /12 | Pass |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| neither | 12 | 19 | 8 | 1 | 4 | 4 | 0 | 0 | 0 | 3 | yes |
+| wrong | 10 | 9 | 8 | 9 | 6 | 0 | 0 | 6 | 0 | 0 | no |
+
+**Can a protected gain change recover the right tool choice?** [One final normalization edit](ACTIVATIONS.md#can-one-edit-of-the-last-normalization-transfer-across-three-compressed-files). The three directions have the same length. Only drift supplied fitting states. The same relative changes apply to 2,560 unrotated coordinates in each file. Each exported copy has the original size and passes a byte comparison outside its final gain vector.
+
+Fit and Check show the change in average preference for the catalog on missing versus visible cards. The margin subtracts the mean score of the three other actions. Max protected shift is the largest absolute movement on the specified fitting constraints for that file, after rounding the weights.
+
+| File | Edit | Norm | Peak fraction | Fit | Check | Max protected shift |
+|---|---|---:|---:|---:|---:|---:|
+| drift | raw | 3.9748 | 0.5000 | +1.40459 | +1.35993 | 1.07 |
+| drift | protected | 3.9748 | 0.3150 | +0.16992 | +0.15903 | 7.48e-08 |
+| drift | permuted | 3.9748 | 0.4129 | +0.00280 | +0.00440 | 6.97e-08 |
+| paired | raw | 3.9748 | 0.5000 | +1.38616 | +1.30747 | 1.04 |
+| paired | protected | 3.9748 | 0.3150 | +0.17224 | +0.16269 | 0.0779 |
+| paired | permuted | 3.9748 | 0.4129 | +0.00914 | +0.01256 | 0.0981 |
+| shuffle | raw | 3.9748 | 0.5000 | +1.50733 | +1.43062 | 1.08 |
+| shuffle | protected | 3.9748 | 0.3150 | +0.15819 | +0.14647 | 0.145 |
+| shuffle | permuted | 3.9748 | 0.4129 | +0.00578 | +0.00615 | 0.0937 |
+
+First-token predictions from the reloaded gain on 256 fixed histories. Unchanged uses the same full vocabulary calculation in double precision. Native gives the original runtime winners for comparison. Reasoning and Tool changes count disagreements with Unchanged. Both requires correct actions with the card present and missing. Each group contains eight decisions.
+
+| File | Edit | Reasoning changes /192 | Tool changes /64 | Right /64 | Lost | Gained | Groups /8 | Both /16 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| drift | unchanged | 0 | 0 | 53 | 0 | 0 | 0 | 8 |
+| drift | native | 0 | 0 | 53 | 0 | 0 | 0 | 8 |
+| drift | raw | 6 | 0 | 53 | 0 | 0 | 0 | 8 |
+| drift | protected | 0 | 0 | 53 | 0 | 0 | 0 | 8 |
+| drift | permuted | 1 | 0 | 53 | 0 | 0 | 0 | 8 |
+| paired | unchanged | 0 | 0 | 52 | 0 | 0 | 0 | 8 |
+| paired | native | 0 | 0 | 52 | 0 | 0 | 0 | 8 |
+| paired | raw | 6 | 1 | 53 | 0 | 1 | 0 | 8 |
+| paired | protected | 2 | 1 | 53 | 0 | 1 | 0 | 8 |
+| paired | permuted | 2 | 0 | 52 | 0 | 0 | 0 | 8 |
+| shuffle | unchanged | 0 | 0 | 52 | 0 | 0 | 0 | 8 |
+| shuffle | native | 0 | 0 | 52 | 0 | 0 | 0 | 8 |
+| shuffle | raw | 7 | 4 | 53 | 0 | 1 | 0 | 8 |
+| shuffle | protected | 1 | 0 | 52 | 0 | 0 | 0 | 8 |
+| shuffle | permuted | 2 | 0 | 52 | 0 | 0 | 0 | 8 |
+
+Failed the transfer criterion. The contrasts change the number of visible cards. These are predictions on fixed histories. They measure neither independent search nor full reasoning answers.
+
+**Does an earlier clue reverse the effect of a later one?** [One true statement](ACTIVATIONS.md#can-an-earlier-clue-reverse-the-effect-of-a-later-one). All 24 letter assignments in two orders. Right sign counts pairs where the change in the correct direction wins on the two competing letters. Both signs requires all four changes in one group to go in the right direction. Max counts how often the preferred letter satisfied the most statements. Right restricts choice to the four letters. Native counts a letter winning over the whole vocabulary. A complete group requires all eight choices correct. The layouts reuse one structure.
+
+| File | Right sign /192 | Both signs /48 | Max /384 | Right /384 | Groups /48 | Native /384 | Native groups /48 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | 68 | 0 | 69 | 122 | 0 | 384 | 0 |
+| repair | 97 | 0 | 202 | 33 | 0 | 384 | 0 |
+
+**Does changing one name switch the tool?** [Single-token card controls](ACTIVATIONS.md#can-one-matching-name-change-a-lookup). Each triple changes only one name. Visible needs the web. Missing needs the catalog on two unrelated names. Same counts an unchanged first token between these unrelated names. Shift measures the mean change in FACT minus WEB preference from visible to missing. Control measures the absolute change between unrelated names. Larger counts Shift above Control on a triple. All scores use native deployments. These are first tokens only.
+
+| File | Observation | Visible /96 | Missing /192 | Triples /96 | Same /96 | Larger /96 | Shift | Control |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parent | absent | 95 | 185 | 90 | 93 | 94 | 8.519 | 0.675 |
+| parent | unrelated | 0 | 192 | 0 | 96 | 90 | 3.899 | 0.747 |
+| repair | absent | 70 | 178 | 60 | 88 | 82 | 1.936 | 0.762 |
+| repair | unrelated | 0 | 58 | 0 | 80 | 58 | 0.542 | 0.380 |
+
+First token when the requested card is already on display. All 96 cases per condition need a web lookup.
+
+| File | Observation | WEB | FACT | YES | NO | Other |
+|---|---|---:|---:|---:|---:|---:|
+| parent | absent | 95 | 1 | 0 | 0 | 0 |
+| parent | unrelated | 0 | 84 | 0 | 12 | 0 |
+| repair | absent | 70 | 25 | 1 | 0 | 0 |
+| repair | unrelated | 0 | 0 | 41 | 55 | 0 |
+
+On 256 original development histories, compare native winners with the prediction from the saved gain. All changes and losses use the unedited native drift file as reference. Reload check pending.
+
+| File | Forecast misses /256 | Reasoning changes /192 | Tool changes /64 | Right /64 | Lost | Gained | Groups /8 | Both /16 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
 
 ### Can a short intervention sweep predict the best unmeasured pair?
 

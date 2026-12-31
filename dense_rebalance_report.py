@@ -3,9 +3,12 @@
 from statistics import fmean
 
 import dense_blend_draw_report as blend_draw
+import dense_blend_origin_report as origin
 import dense_branch_report as branch_parts
 import dense_citation_capture as citation
 import dense_clutter_report as clutter
+import dense_common_gain_report as common_gain
+import dense_context_report as context_cross
 import dense_crossing_report as crossing
 import dense_curve_pack_report as curve_physical
 import dense_curve_refit as curve_refit
@@ -269,4 +272,7 @@ def report():
         *policy_date.report(),
         *blend.report(),
         *blend_draw.report(),
+        *origin.report(),
+        *common_gain.report(),
+        *context_cross.report(),
     ]

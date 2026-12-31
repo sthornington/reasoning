@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**The two 2.63B students [retained five of the teacher’s 81 unaided successes each](#did-the-two-263b-students-keep-the-same-five-answers). They shared none of those successes.** The Product edit on Guided retained four. Search improvements in the separate 2.98B models still need a broad reasoning check.
+
+**The wider student [started the right lookup 95 times out of 96](#does-one-name-change-the-first-request) until we supplied a measurement for the wrong month. Then it got zero.** The narrower repair also got zero but made different mistakes. [Reversing irrelevant cards](#does-the-student-follow-the-first-card) exposed a separate order effect. [A gain edit](#can-a-small-change-to-the-last-layer-preserve-other-choices) protected earlier decisions without recovering the missing behavior.
+
 **[Three 2.98B projections](#can-we-combine-two-residual-groups-before-shrinking-the-model) completed 106 to 108 of 192 searches and kept all 42 readings solved by our previous repair.** Each saved 15.2 MB more than that repair. The best search count came from shuffling the emphasis given to high-error examples. All three regressed on the second catalog and missed at least 83 of the 120B teacher's 188 search successes. The smaller files used 24 tokens per turn and the teacher had 768.
 
 **The 2.63B Guided student kept only [5 of the teacher’s 81 unaided successes](#how-much-did-the-263b-guided-file-retain-on-the-same-draws).** It lost every supplied-evidence pair and every game the teacher solved. This is a separate family of edits. We are testing the 2.98B projections on their own [new comparison](ACTIVATIONS.md#does-the-shared-projection-transfer-to-new-reasoning-and-play).
@@ -991,6 +995,63 @@ The position rows use expected counts in the original student. Each position occ
 | shuffled adapter | 1 | 0 | 1 | 0 | 0 | 5 |
 
 These are restricted score comparisons on the earlier 1.52 GB uniform student. Ranking alone does not recover absolute counts or establish an independent puzzle solution. The 120B reference and the later Joint deployments are outside this check.
+
+### Did the two 2.63B students keep the same five answers?
+
+**No. The two sets had no overlap.** On the same 96 unaided pairs, the 120B solved 81. Both 2.63B files missed 76 of those 81. Even choosing perfectly between these two smaller models for each question would leave 71 teacher successes unsolved. All results below require the student to succeed in both request orders.
+
+| Deployment | Unaided solved /96 | Teacher successes kept /81 | Other wins | Supplied evidence /16 | Games /24 |
+|---|---:|---:|---:|---:|---:|
+| Wide Joint, 3.25B | 52 | 49 | 3 | 15 | 12 |
+| Guided Joint, 2.63B | 5 | 5 | 0 | 0 | 0 |
+| Peak Joint, 2.63B | 6 | 5 | 1 | 0 | 0 |
+| Guided Product, 2.63B | 4 | 4 | 0 | 0 | 0 |
+
+Peak retained five grid pairs and added a rule pair that the teacher missed. Wide solved all six. Of the 76 teacher successes Peak missed, 69 included a completed answer outside both reference answers. Five included a missing or unfinished answer. One repeated a reference answer and one reversed the two. Peak used 2,632,359,936 parameters and 1,259,986,304 bytes. Reported buffers totaled 3,334.12 MiB. It generated 172,420 tokens per order in 240.10 and 247.62 seconds. The Product edit on Guided left three ordering successes and one grid.
+
+**Why test logic this way?** Peak gave 32 valid names on 32 logic questions and got every one wrong. It picked a name satisfying the most statements 27 times. The task required exactly one true statement. On seven pairs it switched names and made the changing statement true both times. Guided did that on six of its seven switches. But those numbers are consistent with a simpler preference. Matching each choice on correctness and whether it maximized true statements predicts 7 and 6.5 respectively. The two explanations are confounded.
+
+The [controlled puzzle](ACTIVATIONS.md#can-an-earlier-clue-reverse-the-effect-of-a-later-one) keeps the target at one. Changing a single word in the last statement must favor opposite answers depending on the earlier context. The 3.25B parent got 122 individual answers right out of 384 and the 2.98B ordinary repair got 33. Both always chose a valid letter. Neither gave the required direction of change in all four contrasts for any of the 48 layouts. These layouts reuse one construction and elicit a direct first token. They are separate from the questions with a reasoning budget above.
+
+### Does the student follow the first card?
+
+**Sometimes. The error depends on what else is on the page.** On 192 autonomous searches the ordinary repair started 157 correctly. Drift started 142 correctly. It gained two openings and lost 17. All 17 lost openings occurred on one catalog when two sources were needed. Twelve requested a web search too early and five began an answer. The unweighted and shuffled fits also lost openings only in that condition.
+
+We [reversed two unrelated cards](ACTIVATIONS.md#does-the-student-copy-the-first-unrelated-card) for Drift on CPU. Original commands matched the recorded GPU commands on all 48 questions. The 12 repeated commands also matched in content and length.
+
+| Other evidence | Correct before /24 | Correct after /24 | Gained | Lost | Same type of mistake twice | Followed first slot | Kept same number or month |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| No measurement | 12 | 19 | 8 | 1 | 4 | 4 | 0 |
+| Unrelated measurement | 10 | 9 | 8 | 9 | 6 | 0 | 6 |
+
+Without a measurement all four persistent web mistakes changed the requested month with the first slot. Those four questions covered three exhibits. With an unrelated measurement, every persistent premature answer kept the same card number as it moved. No single rule about copying the first slot explains both. The remaining examples include mistakes that disappeared or newly appeared after reversal.
+
+### Can a small change to the last layer preserve other choices?
+
+**The protected update moved fewer reasoning predictions but failed the central test.** We [changed final normalization weights](ACTIVATIONS.md#can-one-edit-of-the-last-normalization-transfer-across-three-compressed-files) in nine separate GGUF copies without changing file size. One update learned on Drift was reused on two other files. Two controls used the same size of update, one without protection and one with the initial direction permuted. The protected fit kept 1,248 fitting constraints within 0.00000008 logit units on Drift after rounding. The constraints did not carry over exactly to the other files.
+
+| Projection | Right before /64 | Right after protection /64 | Changed reasoning winners, raw /192 | Changed reasoning winners, protected /192 | Complete contrasts, before and after /16 |
+|---|---:|---:|---:|---:|---:|
+| Drift | 53 | 53 | 6 | 0 | 8 |
+| Unweighted | 52 | 53 | 6 | 2 | 8 |
+| Shuffled | 52 | 52 | 7 | 1 | 8 |
+
+These are full-vocabulary predictions on fixed histories, computed from the saved weights and recorded states. A reasoning winner is one next token. A contrast requires both a correct request when a card is missing and a correct action when the card is shown. The extra correct action on the unweighted fit completed no additional contrasts. The update cap limited the protected change on Drift to 0.17 logit units on the fitting contrasts against a target of four.
+
+### Does one name change the first request?
+
+We kept two cards visible and changed [one name at the same token position](ACTIVATIONS.md#can-one-matching-name-change-a-lookup). The matching name calls for a web search. Either of two unrelated names calls for a catalog search. We used 24 exhibits, two question directions and two card orders. Both conditions below require the same correct action.
+
+| Deployment | Observation | Right with matching name /96 | Right with unrelated names /192 | All three right /96 |
+|---|---|---:|---:|---:|
+| Parent, 3.25B | Absent | 95 | 185 | 90 |
+| Parent, 3.25B | Wrong month | 0 | 192 | 0 |
+| Ordinary repair, 2.98B | Absent | 70 | 178 | 60 |
+| Ordinary repair, 2.98B | Wrong month | 0 | 58 | 0 |
+
+**The same zero hid two different errors.** With the matching card and a distracting observation, the parent requested the card again 84 times and began an answer 12 times. The repair began an answer in all 96 cases. In 90 of the parent’s 96 triples, changing the name from matching to unrelated still moved the catalog preference more than exchanging two unrelated names. Its scores responded to the right input while the wrong tool kept winning. Adding the observation also changes prompt length. The one-token control isolates the name effect within each condition.
+
+The [aggregate tables](reports/cognition.md) give the measures separately. The results concern the first token in a model with its usual adapter. They do not establish that the system will finish the search.
 
 ## What can we repeat across students and teachers?
 

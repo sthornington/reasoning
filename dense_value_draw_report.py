@@ -54,6 +54,100 @@ def result(runs, docs, draws):
     return prior.earlier.split(joint, draws), stable, (gaps[0], *gaps[3:])
 
 
+def pair_truth(first, second, left, right):
+    """Condition on correctness, a changed name and preference for maximum counts."""
+    from itertools import permutations
+
+    people, p, x = first
+    names, q, y = second
+    if names != people or [v for _, v in x] != [v for _, v in y]:
+        raise ValueError("Unmatched logic")
+    [j] = [i for i in range(4) if x[i] != y[i]]
+
+    def satisfied(side, k):
+        neg, group = side[j]
+        return (people[k] in group) != neg
+
+    def pattern(a, b):
+        return (satisfied(x, a), satisfied(y, b))
+
+    gold = pattern(p.index(1), q.index(1))
+    if min(left, right) < 0 or left == right:
+        return gold, None, 0.0
+
+    def signature(a, b):
+        return (p[a] == 1, q[b] == 1, p[a] == max(p), q[b] == max(q))
+
+    options = [
+        all(pattern(a, b))
+        for a, b in permutations(range(4), 2)
+        if signature(a, b) == signature(left, right)
+    ]
+    return gold, pattern(left, right), sum(options) / len(options)
+
+
+def changed_clues(name, gold, runs, questions):
+    import dense_logic_time as puzzle
+
+    pairs = {}
+    for q in questions:
+        pair = q.uid.rsplit("-", 1)[0]
+        if pair in gold["logic"]:
+            pairs.setdefault(pair, []).append(q)
+    if len(pairs) != len(gold["logic"]):
+        raise ValueError("Missing logic pair")
+
+    def index(q):
+        a, b = (runs[k][1][q.uid][0] for k in draw.earlier.p.ORDERS)
+        if not a["done"] or not b["done"]:
+            return -1
+        i = puzzle.choice(q, a["pred"])
+        return i if puzzle.choice(q, b["pred"]) == i else -1
+
+    switch = correct = wrong = needed = solved = 0
+    expected = 0.0
+    for a, b in pairs.values():
+        want, choice, baseline = pair_truth(
+            puzzle.parse(a), puzzle.parse(b), index(a), index(b)
+        )
+        expected += baseline
+        switch += choice is not None
+        correct += choice == (True, True)
+        wrong += choice == (False, False)
+        needed += not any(want)
+        solved += not any(want) and choice == (False, False)
+    return row(
+        name, len(pairs), switch, correct, wrong, f"{expected:.2f}", needed, solved
+    )
+
+
+def overlap(scores, gold):
+    candidates = [k for k in scores if k[0] != files.WIDE and k[1] == files.JOINT]
+    if len(candidates) != 2:
+        return []
+    a, b = candidates
+    return [
+        "How much do the two narrowed Joint files agree on the teacher's successes? Both counts the same solved pair or game. Either is an upper bound with perfect per-case selection.",
+        "",
+        f"| Skill | Teacher | {a[0]} only | {b[0]} only | Both | Either | Neither |",
+        "|---|" + "---:|" * 6,
+        *(
+            row(
+                s,
+                len(ref),
+                len(i - j),
+                len(j - i),
+                len(i & j),
+                len(i | j),
+                len(ref - i - j),
+            )
+            for s, ref in gold.items()
+            for i, j in [(ref & scores[a][s], ref & scores[b][s])]
+        ),
+        "",
+    ]
+
+
 def report():
     if not draw.INPUTS.is_file():
         return []
@@ -90,7 +184,7 @@ def report():
             "",
         ]
     )
-    categories, logic = [], []
+    categories, logic, polarity = [], [], []
     scores = {}
     changes_table = []
     checks = []
@@ -108,6 +202,7 @@ def report():
         categories.extend(
             prior.outcomes.entries(name, gold, runs, study[0][0], draw.earlier.p.ORDERS)
         )
+        polarity.append(changed_clues(name, gold, runs, study[0][0]))
         logic.append(
             prior.outcomes.logic(name, gold, runs, study[0][0], draw.earlier.p.ORDERS)
         )
@@ -157,4 +252,12 @@ def report():
         "",
         *prior.outcomes.table(categories),
         *prior.outcomes.logic_table(logic),
+        "",
+        "In each teacher-solved logic pair, one statement changes polarity. Switch counts a different valid name for each member stable across request orders. True and False count pairs in which the chosen names make that statement true twice or false twice. The expected true count samples distinct names uniformly subject to the same correct or wrong status and the same maximum-count status on each side. Match counts the false-twice pattern when required. Matching that pattern alone can still give a wrong name.",
+        "",
+        "| File | Pairs | Switch | True | False | Expected true | Need false | Match |",
+        "|---|" + "---:|" * 7,
+        *polarity,
+        "",
+        *overlap(scores, gold),
     ]
