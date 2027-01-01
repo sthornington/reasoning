@@ -78182,6 +78182,53 @@ First reply after the last required lookup. Parsed requires an answer with all t
 | Request | imported | Same | 27 | 10 | 7 | 0 | 10 | 0 |
 | Request | imported | Added | 11 | 1 | 0 | 0 | 0 | 0 |
 
+**Would the original student use the evidence that only the edited student found?** [Protocol](ACTIVATIONS.md#would-the-original-student-use-the-evidence-that-only-the-edited-student-found).
+
+<a id="would-the-original-student-use-the-evidence-that-only-the-edited-student-found"></a>
+
+Replaying both files with the same supplied evidence after the last required lookup. Shared searches reached this point on both files. New searches reached it on Combined only. Dropped searches reached it on Matched only. Changed compares full generated replies. Gained and Lost compare correct answers.
+
+| Searches | Count | Changed | Matched | Combined | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| Shared | 41 | 8 | 1 | 1 | 0 | 0 |
+| New | 28 | 4 | 3 | 3 | 0 | 0 |
+| Dropped | 4 | 2 | 1 | 1 | 0 | 0 |
+| Union | 73 | 14 | 5 | 5 | 0 | 0 |
+
+Diagnostic help on the union. First activates only the verdict role. Steps supplies the sequence of roles through stop. Address redirects only the identifier pointer. Both gives Steps and the correct address. Decoy gives Steps and another record. Hold uses Steps and freezes the student’s initial location. No intervention supplies the verdict or the measurement. Start counts correct verdict tokens even on invalid replies. Other fields require a parsed answer. Gains and losses are against the same file without help.
+
+| File | Condition | Start | Parsed | Verdict | Card | Value | All | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| matched | free | 35 | 36 | 23 | 7 | 32 | 5 | 0 | 0 |
+| matched | first | 43 | 46 | 31 | 11 | 42 | 8 | 3 | 0 |
+| matched | steps | 43 | 66 | 40 | 12 | 56 | 8 | 3 | 0 |
+| matched | address | 35 | 33 | 21 | 33 | 27 | 18 | 13 | 0 |
+| matched | both | 43 | 66 | 40 | 66 | 56 | 35 | 30 | 0 |
+| matched | decoy | 43 | 66 | 40 | 0 | 56 | 0 | 0 | 5 |
+| matched | hold | 43 | 66 | 40 | 12 | 56 | 8 | 3 | 0 |
+| combined | free | 35 | 36 | 23 | 7 | 32 | 5 | 0 | 0 |
+| combined | first | 43 | 46 | 31 | 11 | 42 | 8 | 3 | 0 |
+| combined | steps | 43 | 66 | 40 | 12 | 56 | 8 | 3 | 0 |
+| combined | address | 35 | 33 | 21 | 33 | 27 | 18 | 13 | 0 |
+| combined | both | 43 | 66 | 40 | 66 | 56 | 35 | 30 | 0 |
+| combined | decoy | 43 | 66 | 40 | 0 | 56 | 0 | 0 | 5 |
+| combined | hold | 43 | 66 | 40 | 12 | 56 | 8 | 3 | 0 |
+
+With both aids, separate correct first verdicts from correctly reported measurements. An invalid reply counts as missing the measurement. Restoration reproduced the free replies, including the earlier autonomous responses wherever available.
+
+| File | Both correct | Verdict alone | Value alone | Neither |
+|---|---:|---:|---:|---:|
+| matched | 35 | 8 | 21 | 9 |
+| combined | 35 | 8 | 21 | 9 |
+
+All figures here use supplied histories and do not change independent search scores.
+
+**Can a learned record selector and better lookups work together in one file?** [Protocol](ACTIVATIONS.md#can-a-learned-record-selector-and-better-lookups-work-together-in-one-file).
+
+<a id="can-a-learned-record-selector-and-better-lookups-work-together-in-one-file"></a>
+
+The files passed an exact check that applying the two edits in either order gives the same bytes. Matched is unchanged. Combined is the date and name edit. Single is the protected card selector alone. Composed joins those two changes. Plain and Opposite use the unprotected selector and the reversed protection respectively with the same lookup edit. Each compact file has 712,737,884 bytes.
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

@@ -12,6 +12,7 @@ import dense_three_bridge_report as bridge
 import dense_three_card_report as card
 import dense_three_compare_repeat_report as compare_repeat
 import dense_three_compare_report as compare
+import dense_three_compose_report as compose_study
 import dense_three_confirm_report as confirm
 import dense_three_coverage_report as coverage
 import dense_three_delivery_report as delivery
@@ -136,6 +137,7 @@ def milestones():
     yield from factorial_study.milestones()
     yield from after_study.milestones()
     yield from terminal_study.milestones()
+    yield from compose_study.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -440,4 +442,5 @@ def report():
         *factorial_study.report(),
         *after_study.report(),
         *terminal_study.report(),
+        *compose_study.report(),
     ]

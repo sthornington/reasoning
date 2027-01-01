@@ -70,6 +70,7 @@ class RefreshTests(TestCase):
             factorial_study=SimpleNamespace(milestones=list, report=list),
             after_study=SimpleNamespace(milestones=list, report=list),
             terminal_study=SimpleNamespace(milestones=list, report=list),
+            compose_study=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

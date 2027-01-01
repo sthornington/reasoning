@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The student gathered the right evidence on 69 searches, up from 45. It finished four of the teacher’s 188 successes.](#did-the-student-use-the-evidence-it-found)** It corrected no final answers on the 41 searches where both files reached identical evidence. Copying the requested identifier remains a major problem. [Reasoning comparisons](#did-the-repaired-student-switch-records-on-new-problems) also show losses on new tasks.
+**[The lookup edit changed which evidence the student obtained. It solved the same five cases when both files saw the same 73 histories.](#did-the-lookup-edit-improve-the-final-decision)** Supplying the correct identifier location and the answer structure raised that to 35. The [autonomous result](#did-the-student-use-the-evidence-it-found) remains four of the teacher’s 188 successful searches. We have yet to show that the student can recover those answers on its own.
 
 ## How the student reached 712.7 MB
+
+**[The student gathered the right evidence on 69 searches, up from 45. It finished four of the teacher’s 188 successes.](#did-the-student-use-the-evidence-it-found)** It corrected no final answers on the 41 searches where both files reached identical evidence. Copying the requested identifier remains a major problem. [Reasoning comparisons](#did-the-repaired-student-switch-records-on-new-problems) also show losses on new tasks.
 
 **[The 712.7 MB student retained 124 of the 120B teacher’s 356 earthquake successes, up from 67.](#did-better-date-requests-lead-to-better-tool-decisions)** It lost eight previously retained successes and kept none of the teacher’s 308 rainfall successes. [Preventing a restart](#what-happened-after-we-stopped-the-repeated-command) fixed the first three tokens but left every rainfall date request unfinished or incorrect. [Reasoning tests](#did-the-repaired-student-switch-records-on-new-problems) still show substantial losses.
 
@@ -2850,6 +2852,32 @@ We used the stored Wide repair called Boost. The [earlier comparison](#did-the-r
 Removing the name preference gained 131 teacher-solved parcel pairs and lost 43. On inventory it gained 26 and lost four. Resampling the eight scenarios gave middle 95% ranges of 42 to 144 and 5 to 39 additional pairs respectively. Some reasoning still deteriorated. Of all 96 inventory switches, correct pairs fell from 19 to 10. The weaker Quiet file also kept more teacher parcel pairs than this replay did, 353 versus 319.
 
 **The replay needed seven extra prompts.** We used it to design [a four-row correction](ACTIVATIONS.md#can-four-saved-rows-remove-the-preference-for-one-name) for normal single-prompt use. On calibration inputs the stored weights reduced the root mean square name preference from 0.335 to 0.080. The hard test is whether the independently running file also makes better decisions on new problems.
+
+### Did the lookup edit improve the final decision?
+
+**Given identical evidence, the original and edited files solved exactly the same five of 73 searches.** Fourteen replies changed. None of those changes corrected an answer or spoiled a correct one.
+
+We replayed every search where at least one file gathered all required evidence. The original could answer the same three newly reached searches as the edited file. Both files could also answer the one previously successful search that the edited file no longer reached. The [increase from two to four autonomous successes](#did-the-student-use-the-evidence-it-found) came entirely from which evidence the student obtained on this panel.
+
+#### Which part of the reply failed?
+
+We supplied parts of the writing process while leaving the student responsible for the verdict and the measurement. The two files produced the same totals in each condition.
+
+| Help after retrieval | Correct opening verdict | Well-formed answer | Complete and correct |
+|---|---:|---:|---:|
+| None | 35 | 36 | 5 |
+| Activate the verdict calculation at the first token | 43 | 46 | 8 |
+| Supply the sequence of fields | 43 | 66 | 8 |
+| Point at the requested identifier | 35 | 33 | 18 |
+| Supply the sequence and requested location | 43 | 66 | 35 |
+| Supply the sequence and a decoy location | 43 | 66 | 0 |
+| Supply the sequence and hold the initial location | 43 | 66 | 8 |
+
+The address and the sequence help most together. With both, 35 replies had the right verdict and measurement. Another 21 reported the right measurement but gave the wrong verdict. Eight started with the right verdict but failed to report the right measurement. Nine got neither. A better identifier alone leaves important reasoning failures.
+
+These interventions supplied information at inference. They earn no independent credit. The 73 histories also exclude 115 teacher-solved searches where neither compact file retrieved all the evidence.
+
+The [controlled replay](reports/cognition.md#would-the-original-student-use-the-evidence-that-only-the-edited-student-found) motivates testing a [saved combination of the lookup and identifier edits](ACTIVATIONS.md#can-a-learned-record-selector-and-better-lookups-work-together-in-one-file). We verified that applying the two changes in either order produces identical weights at the same 712.7 MB. Its independent scores are pending.
 
 ### Did the student use the evidence it found?
 
