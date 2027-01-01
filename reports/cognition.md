@@ -89230,6 +89230,105 @@ Rainfall requires 36 catalog requests, 36 date requests and 48 verdicts. The fir
 | combined | 3 | 25 | 91 | 3 | 11 | 39 |
 | opposite | 0 | 0 | 0 | 0 | 0 | 0 |
 
+First actions on 240 independent evidence sessions. First and Grounded count correct first requests and correct grounded outcomes on 192 searches. Unneeded counts calls on 48 reading controls. Seconds cover model generation. The unmodified file repeated the earlier sessions and all histories reproduced on rollback.
+
+| Write | Web | Facts | Invalid | Other parsed action | First | Grounded | Unneeded | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 8 | 83 | 135 | 14 | 64 | 2 | 13 | 20.59 |
+| detector | 8 | 83 | 135 | 14 | 64 | 2 | 13 | 20.57 |
+| actions | 5 | 142 | 78 | 15 | 106 | 12 | 19 | 23.01 |
+| combined | 5 | 142 | 78 | 15 | 106 | 12 | 19 | 23.02 |
+| opposite | 2 | 25 | 198 | 15 | 18 | 0 | 5 | 15.88 |
+
+Complete searches and matched reading outcomes. Gained and Lost are relative to Original on the same direct teacher successes.
+
+| Task | Write | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| search | original | 1 | 188 | 1 | 187 | 0 | 0 |
+| reading | original | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | detector | 1 | 188 | 1 | 187 | 0 | 0 |
+| reading | detector | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | actions | 10 | 188 | 10 | 178 | 9 | 0 |
+| reading | actions | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | combined | 10 | 188 | 10 | 178 | 9 | 0 |
+| reading | combined | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | opposite | 0 | 188 | 0 | 188 | 0 | 1 |
+| reading | opposite | 0 | 48 | 0 | 48 | 0 | 0 |
+
+First reply after exactly the required calls in order, or immediately for reading. Ended counts replies that reached the stop token. Extra counts new tool calls. Verdict counts a leading YES or NO with a word boundary. Right counts correct leading verdicts. Card and Magnitude count the required fields anywhere as separate items, allowing equivalent numeric values for magnitude. Each search subset depends on the model's own calls. These partial diagnostics earn no credit.
+
+| Task | Write | Replies | Ended | Extra | Verdict | Right | Card | Magnitude |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| search | original | 32 | 29 | 5 | 25 | 16 | 5 | 9 |
+| reading | original | 48 | 46 | 13 | 16 | 6 | 0 | 13 |
+| search | detector | 32 | 29 | 5 | 25 | 16 | 5 | 9 |
+| reading | detector | 48 | 46 | 13 | 16 | 6 | 0 | 13 |
+| search | actions | 63 | 62 | 6 | 56 | 34 | 22 | 42 |
+| reading | actions | 48 | 48 | 19 | 20 | 8 | 1 | 16 |
+| search | combined | 63 | 62 | 6 | 56 | 34 | 22 | 42 |
+| reading | combined | 48 | 48 | 19 | 20 | 8 | 1 | 16 |
+| search | opposite | 8 | 8 | 0 | 6 | 4 | 0 | 0 |
+| reading | opposite | 48 | 44 | 5 | 14 | 5 | 0 | 4 |
+
+**Can three rows separate missing evidence from a change of subject?** [Protocol](ACTIVATIONS.md#can-three-rows-separate-missing-evidence-from-a-change-of-subject).
+
+<a id="can-three-rows-separate-missing-evidence-from-a-change-of-subject"></a>
+
+Two new topics each test 192 histories in 24 groups of eight. Independently vary the requested name on a card, one date digit and an irrelevant card digit. Length stays fixed. Change requires both answers in 144 pairs with different required actions. Stable requires both in 144 pairs where the action stays the same. Groups require all eight. Each topic uses the same 12 held subjects. Pairs overlap within a group and topics differ in record order.
+
+**plain80**. Original uses the combined topic adjustment. Direct refits the differences among three opening rows. Projected makes these differences insensitive to the mean shifts across 16 calibration topics. Mixed shuffles topics separately inside each matched history before projection. No change to the deployment size or the other rows.
+
+Capture diagnostics before measuring free generation. Gate counts detector passes. Top counts the correct operation with all continuation rows competing before thresholds. Right also requires both thresholds. A correct operation to answer earns no verdict credit.
+
+| Topic | Write | Gate | Top | Right | Change | Stable | Group |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Oxygen | original | 192 | 96 | 96 | 0 | 96 | 0 |
+| Oxygen | direct | 192 | 96 | 96 | 0 | 96 | 0 |
+| Oxygen | projected | 192 | 96 | 96 | 0 | 96 | 0 |
+| Oxygen | mixed | 192 | 96 | 96 | 0 | 96 | 0 |
+| Solar | original | 192 | 102 | 102 | 6 | 98 | 0 |
+| Solar | direct | 192 | 104 | 104 | 8 | 100 | 0 |
+| Solar | projected | 192 | 99 | 94 | 3 | 88 | 0 |
+| Solar | mixed | 192 | 100 | 94 | 3 | 88 | 0 |
+
+Earlier tests retain the original 384 opening and 372 continuation positions. Earthquake and Rainfall count 120 openings each with 60 changed-action pairs and 36 stable pairs.
+
+| Write | Open | Next | Earthquake | Change | Stable | Rainfall | Change | Stable |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 347 | 372 | 100 | 33 | 28 | 53 | 2 | 5 |
+| direct | 317 | 372 | 96 | 29 | 25 | 80 | 16 | 19 |
+| projected | 321 | 372 | 96 | 28 | 25 | 76 | 12 | 20 |
+| mixed | 321 | 372 | 96 | 30 | 25 | 79 | 16 | 21 |
+
+Exploratory changes in the three opening scores. Move counts positive changes in the new action minus the old action. Larger requires a shift greater than changing the unrelated digit at either endpoint. Both requires each action to rank first on its own side among the three opening scores, before thresholds or competition with continuations. Conditional also tests the date shift against the absolute shift from changing that date without the requested card. Each transition includes both values of the unrelated digit. These are overlapping observations on 12 subjects.
+
+| Topic | Write | From | To | N | Move | Larger | Both | Conditional |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| Oxygen | original | Catalog | Date | 48 | 40 | 38 | 0 | – |
+| Oxygen | original | Catalog | Answer | 48 | 45 | 38 | 0 | – |
+| Oxygen | original | Date | Answer | 48 | 48 | 42 | 0 | 22 |
+| Solar | original | Catalog | Date | 48 | 16 | 15 | 0 | – |
+| Solar | original | Catalog | Answer | 48 | 48 | 45 | 6 | – |
+| Solar | original | Date | Answer | 48 | 29 | 12 | 0 | 15 |
+| Oxygen | direct | Catalog | Date | 48 | 46 | 42 | 0 | – |
+| Oxygen | direct | Catalog | Answer | 48 | 48 | 48 | 0 | – |
+| Oxygen | direct | Date | Answer | 48 | 48 | 43 | 0 | 27 |
+| Solar | direct | Catalog | Date | 48 | 20 | 17 | 0 | – |
+| Solar | direct | Catalog | Answer | 48 | 33 | 26 | 8 | – |
+| Solar | direct | Date | Answer | 48 | 36 | 20 | 0 | 15 |
+| Oxygen | projected | Catalog | Date | 48 | 47 | 42 | 0 | – |
+| Oxygen | projected | Catalog | Answer | 48 | 48 | 48 | 0 | – |
+| Oxygen | projected | Date | Answer | 48 | 48 | 45 | 0 | 27 |
+| Solar | projected | Catalog | Date | 48 | 20 | 20 | 0 | – |
+| Solar | projected | Catalog | Answer | 48 | 33 | 25 | 6 | – |
+| Solar | projected | Date | Answer | 48 | 37 | 20 | 0 | 15 |
+| Oxygen | mixed | Catalog | Date | 48 | 44 | 42 | 0 | – |
+| Oxygen | mixed | Catalog | Answer | 48 | 48 | 48 | 0 | – |
+| Oxygen | mixed | Date | Answer | 48 | 48 | 45 | 0 | 28 |
+| Solar | mixed | Catalog | Date | 48 | 20 | 17 | 0 | – |
+| Solar | mixed | Catalog | Answer | 48 | 34 | 25 | 6 | – |
+| Solar | mixed | Date | Answer | 48 | 35 | 21 | 0 | 14 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

@@ -365,6 +365,10 @@ elif [[ "${1:-}" == "--strong-fit" ]]; then
     script=dense_three_margin_control.py
     ram=2500m
     shift
+elif [[ "${1:-}" == "--domain-fit" ]]; then
+    script=dense_three_domain_fit.py
+    ram=4200m
+    shift
 elif [[ "${1:-}" == "--domain-panel" ]]; then
     script=dense_three_domain_panel.py
     ram=3500m

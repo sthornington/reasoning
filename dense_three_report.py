@@ -36,6 +36,7 @@ import dense_three_digit_report as digit
 import dense_three_digit_shift_report as numerical_shift
 import dense_three_direct_report as short_reference
 import dense_three_direction_report as rule_direction
+import dense_three_domain_report as domains
 import dense_three_donor_report as donor
 import dense_three_drift_gate_report as drift_gate
 import dense_three_drift_report as drift
@@ -245,6 +246,7 @@ def milestones():
     yield from card_prefix.milestones()
     yield from initial_requests.milestones()
     yield from recast.milestones()
+    yield from domains.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -604,4 +606,5 @@ def report():
         *card_prefix.report(),
         *initial_requests.report(),
         *recast.report(),
+        *domains.report(),
     ]

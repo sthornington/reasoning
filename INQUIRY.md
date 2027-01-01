@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[One detector row recovered 51 of 120 previously blocked rainfall actions.](#why-did-every-rainfall-question-fail)** Only four of 60 evidence changes got the right action on both sides. [Independent search](#can-the-student-finish-a-request-on-its-own) remains far behind the teacher. The 491 MB student kept [877 of 1,202 two-record decisions](#did-the-answer-format-repair-transfer-to-491-mb).
+**[The 515 MB student matched 10 of 188 teacher searches](#did-matching-topics-improve-independent-searches)** and lost five that another edit handled. In a [fresh test with matched evidence](#why-can-the-scores-move-correctly-while-the-model-never-changes-its-action), the score moved in the right direction on 142 of 144 oxygen comparisons without a single correct change of action.
 
 ## How the student reached 712.7 MB
+
+**[One detector row recovered 51 of 120 previously blocked rainfall actions.](#why-did-every-rainfall-question-fail)** Only four of 60 evidence changes got the right action on both sides. [Independent search](#can-the-student-finish-a-request-on-its-own) remains far behind the teacher. The 491 MB student kept [877 of 1,202 two-record decisions](#did-the-answer-format-repair-transfer-to-491-mb).
 
 **[The 515 MB student improved from 12 to 63 correct first requests.](#can-the-student-finish-a-request-on-its-own)** Only six searches matched the teacher’s 188 successes. On separate [two-record decisions](#did-the-answer-format-repair-transfer-to-491-mb), a 491 MB model preserved 877 of 1,202 teacher successes under both phrasings.
 
@@ -3087,6 +3089,36 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did matching topics improve independent searches?
+
+**The action edit raised correct first requests from 64 to 106 of 192. Ten searches matched the direct 120B teacher's successes, up from one.** The student retained its starting success and added nine. Against the earlier version with [only continuation rows changed](#can-the-student-finish-a-request-on-its-own), it kept one of six and lost five. It still missed 178 teacher successes in search and all 48 in reading.
+
+| 515 MB intervention | Correct first request / 192 | Grounded answer / 192 | Exact search / 192 | Unnecessary lookups on reading / 48 |
+|---|---:|---:|---:|---:|
+| Earlier continuation edit | 63 | 7 | 6 | 24 |
+| Starting joint edit | 64 | 2 | 1 | 13 |
+| Detector alone | 64 | 2 | 1 | 13 |
+| Action rows alone | 106 | 12 | 10 | 19 |
+| Detector and action rows | 106 | 12 | 10 | 19 |
+| Both changes reversed | 18 | 0 | 0 | 5 |
+
+The detector helped a separate rainfall test. On full searches, changing the 23 action rows with the detector fixed recovered the same ten cases as changing both together. The comparison direction and copy locations stayed fixed. All original histories repeated on rollback. This is a local gain on a development suite at unchanged file size. [Inspect the independent results](reports/cognition.md#does-matching-activations-across-topics-improve-tool-use).
+
+### Why can the scores move correctly while the model never changes its action?
+
+**Changing a name or one date digit moved the 515 MB student's scores toward the correct action in 142 of 144 oxygen comparisons. It never chose correctly on both sides.** The refit still favored requesting the catalog even when the requested record was present. With solar readings, only 89 of 144 score changes went the right way. The observation comes last in the oxygen questions and first in the solar questions. We cannot tell yet how much of the difference is due to order.
+
+We held the length of each prompt fixed. Each new group varies the name on one card, a digit of the observation date and an unrelated card digit independently. The same 12 subjects occur in both topics. Each pair counts twice across the unrelated-digit conditions. The score analysis below is exploratory.
+
+| Opening scores | Topic | Right direction / 144 | Larger than unrelated digit / 144 | Both actions right before thresholds / 144 |
+|---|---|---:|---:|---:|
+| Direct refit | Oxygen | 142 | 133 | 0 |
+| Direct refit | Solar | 89 | 63 | 8 |
+| Projected | Oxygen | 143 | 135 | 0 |
+| Projected | Solar | 90 | 65 | 6 |
+
+**Removing the average topic differences did not solve the problem.** We refitted only the relative weights for the three possible first actions. Projected also cancels the mean differences across 16 training topics with matched histories. Its correct solar actions after both thresholds fell from 104 to 94 of 192, exactly the count for a shuffled control. All versions got 96 oxygen actions right, the score from requesting the catalog every time. These are measurements of the action scores. They confer no credit for a complete reply or search. See the [full controls](reports/cognition.md#can-three-rows-separate-missing-evidence-from-a-change-of-subject) and [protocol](ACTIVATIONS.md#can-three-rows-separate-missing-evidence-from-a-change-of-subject).
 
 ### Why did every rainfall question fail?
 
