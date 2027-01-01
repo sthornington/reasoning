@@ -86459,6 +86459,122 @@ Internal checks hold out whole scenarios. A success requires the right sign unde
 | route | neutral | 257 | 65 | 120 | 14 | 1 | 215 | 148 | 14 | 29 | 192 | 90 | 27 | 85 |
 | route | opposite | 252 | 61 | 116 | 14 | 1 | 215 | 145 | 13 | 31 | 192 | 91 | 25 | 88 |
 
+Generated replies on earlier scenarios. The training formats and earlier results influenced design. The starting repair and rollback matched. Gained and Lost count changes on teacher successes relative to Start. Error checks the addition and sign reversal identities on all native traces for the panel. Memory is in MiB and milliseconds per prompt include repeats.
+
+**Generated answers for replica**
+
+| Budget | Unit | Edit | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| direct | answer | start | 885 | 1233 | 698 | 535 | 0 | 0 |
+| direct | answer | four | 1025 | 1233 | 816 | 417 | 292 | 174 |
+| direct | answer | only | 1181 | 1233 | 985 | 248 | 409 | 122 |
+| direct | answer | plus | 1167 | 1233 | 966 | 267 | 371 | 103 |
+| direct | answer | neutral | 1109 | 1233 | 914 | 319 | 338 | 122 |
+| direct | answer | opposite | 1035 | 1233 | 855 | 378 | 307 | 150 |
+| direct | flip | start | 177 | 494 | 158 | 336 | 0 | 0 |
+| direct | flip | four | 293 | 494 | 193 | 301 | 129 | 94 |
+| direct | flip | only | 433 | 494 | 304 | 190 | 196 | 50 |
+| direct | flip | plus | 420 | 494 | 287 | 207 | 182 | 53 |
+| direct | flip | neutral | 362 | 494 | 246 | 248 | 154 | 66 |
+| direct | flip | opposite | 295 | 494 | 207 | 287 | 127 | 78 |
+| direct | stable | start | 372 | 604 | 278 | 326 | 0 | 0 |
+| direct | stable | four | 442 | 604 | 348 | 256 | 161 | 91 |
+| direct | stable | only | 538 | 604 | 445 | 159 | 240 | 73 |
+| direct | stable | plus | 523 | 604 | 428 | 176 | 210 | 60 |
+| direct | stable | neutral | 471 | 604 | 382 | 222 | 180 | 76 |
+| direct | stable | opposite | 408 | 604 | 334 | 270 | 152 | 96 |
+| direct | both | start | 14 | 185 | 12 | 173 | 0 | 0 |
+| direct | both | four | 59 | 185 | 12 | 173 | 12 | 12 |
+| direct | both | only | 131 | 185 | 71 | 114 | 67 | 8 |
+| direct | both | plus | 113 | 185 | 50 | 135 | 48 | 10 |
+| direct | both | neutral | 75 | 185 | 24 | 161 | 22 | 10 |
+| direct | both | opposite | 72 | 185 | 21 | 164 | 21 | 12 |
+| direct | all | start | 0 | 57 | 0 | 57 | 0 | 0 |
+| direct | all | four | 6 | 57 | 1 | 56 | 1 | 0 |
+| direct | all | only | 29 | 57 | 17 | 40 | 17 | 0 |
+| direct | all | plus | 15 | 57 | 5 | 52 | 5 | 0 |
+| direct | all | neutral | 10 | 57 | 1 | 56 | 1 | 0 |
+| direct | all | opposite | 10 | 57 | 1 | 56 | 1 | 0 |
+
+Teacher successes gained and lost in separate comparisons. Right counts all successes of the second model. Before and After count successes in common with the short-budget teacher. Low and High are exploratory 95% intervals on the net change from 4,000 resamples of the eight scenarios within each task. Up and Down count scenarios with a positive or negative net change. Each total includes 32 scenarios.
+
+| Panel | Task | Unit | From | To | Right | Teacher | Before | After | Missed | Gained | Lost | Net | Low | High | Up | Down |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| replica | total | answer | four | only | 1181 | 1233 | 816 | 985 | 248 | 254 | 85 | 169 | 111 | 226 | 27 | 4 |
+| replica | total | answer | four | plus | 1167 | 1233 | 816 | 966 | 267 | 177 | 27 | 150 | 103 | 198 | 27 | 2 |
+| replica | total | answer | neutral | plus | 1167 | 1233 | 914 | 966 | 267 | 62 | 10 | 52 | 35 | 70 | 19 | 1 |
+| replica | total | answer | opposite | plus | 1167 | 1233 | 855 | 966 | 267 | 132 | 21 | 111 | 76 | 148 | 21 | 2 |
+| replica | total | both | four | only | 131 | 185 | 12 | 71 | 114 | 66 | 7 | 59 | 31 | 91 | 11 | 2 |
+| replica | total | both | four | plus | 113 | 185 | 12 | 50 | 135 | 42 | 4 | 38 | 15 | 64 | 9 | 2 |
+| replica | total | both | neutral | plus | 113 | 185 | 24 | 50 | 135 | 26 | 0 | 26 | 11 | 44 | 9 | 0 |
+| replica | total | both | opposite | plus | 113 | 185 | 21 | 50 | 135 | 30 | 1 | 29 | 11 | 50 | 9 | 1 |
+| replica | parcel | answer | four | only | 322 | 384 | 249 | 322 | 62 | 105 | 32 | 73 | 42 | 108 | 8 | 0 |
+| replica | parcel | answer | four | plus | 302 | 384 | 249 | 302 | 82 | 55 | 2 | 53 | 32 | 74 | 8 | 0 |
+| replica | parcel | answer | neutral | plus | 302 | 384 | 273 | 302 | 82 | 35 | 6 | 29 | 17 | 42 | 8 | 0 |
+| replica | parcel | answer | opposite | plus | 302 | 384 | 240 | 302 | 82 | 71 | 9 | 62 | 35 | 92 | 8 | 0 |
+| replica | parcel | both | four | only | 46 | 96 | 1 | 46 | 50 | 46 | 1 | 45 | 24 | 69 | 8 | 0 |
+| replica | parcel | both | four | plus | 25 | 96 | 1 | 25 | 71 | 24 | 0 | 24 | 8 | 43 | 6 | 0 |
+| replica | parcel | both | neutral | plus | 25 | 96 | 4 | 25 | 71 | 21 | 0 | 21 | 6 | 39 | 6 | 0 |
+| replica | parcel | both | opposite | plus | 25 | 96 | 2 | 25 | 71 | 23 | 0 | 23 | 6 | 43 | 6 | 0 |
+| replica | inventory | answer | four | only | 255 | 206 | 111 | 162 | 44 | 74 | 23 | 51 | 21 | 85 | 7 | 0 |
+| replica | inventory | answer | four | plus | 260 | 206 | 111 | 164 | 42 | 62 | 9 | 53 | 34 | 74 | 8 | 0 |
+| replica | inventory | answer | neutral | plus | 260 | 206 | 151 | 164 | 42 | 14 | 1 | 13 | 6 | 21 | 6 | 0 |
+| replica | inventory | answer | opposite | plus | 260 | 206 | 126 | 164 | 42 | 43 | 5 | 38 | 23 | 53 | 8 | 0 |
+| replica | inventory | both | four | only | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | inventory | both | four | plus | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | inventory | both | neutral | plus | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | inventory | both | opposite | plus | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | order | answer | four | only | 295 | 380 | 249 | 291 | 89 | 65 | 23 | 42 | 6 | 77 | 7 | 1 |
+| replica | order | answer | four | plus | 291 | 380 | 249 | 287 | 93 | 51 | 13 | 38 | 2 | 77 | 6 | 1 |
+| replica | order | answer | neutral | plus | 291 | 380 | 279 | 287 | 93 | 10 | 2 | 8 | 0 | 18 | 3 | 1 |
+| replica | order | answer | opposite | plus | 291 | 380 | 277 | 287 | 93 | 15 | 5 | 10 | -4 | 27 | 3 | 1 |
+| replica | order | both | four | only | 27 | 89 | 11 | 25 | 64 | 20 | 6 | 14 | -2 | 37 | 3 | 2 |
+| replica | order | both | four | plus | 27 | 89 | 11 | 25 | 64 | 18 | 4 | 14 | -2 | 34 | 3 | 2 |
+| replica | order | both | neutral | plus | 27 | 89 | 20 | 25 | 64 | 5 | 0 | 5 | 0 | 10 | 3 | 0 |
+| replica | order | both | opposite | plus | 27 | 89 | 19 | 25 | 64 | 7 | 1 | 6 | -1 | 15 | 3 | 1 |
+| replica | route | answer | four | only | 309 | 263 | 207 | 210 | 53 | 10 | 7 | 3 | -5 | 12 | 5 | 3 |
+| replica | route | answer | four | plus | 314 | 263 | 207 | 213 | 50 | 9 | 3 | 6 | 1 | 11 | 5 | 1 |
+| replica | route | answer | neutral | plus | 314 | 263 | 211 | 213 | 50 | 3 | 1 | 2 | 0 | 5 | 2 | 0 |
+| replica | route | answer | opposite | plus | 314 | 263 | 212 | 213 | 50 | 3 | 2 | 1 | -2 | 4 | 2 | 1 |
+| replica | route | both | four | only | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | route | both | four | plus | 51 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | route | both | neutral | plus | 51 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | route | both | opposite | plus | 51 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+The choice term is half of Plus minus Opposite on the native traces. Change a fact while asking about the affected record and again while asking about the other record. Relevant is the mean signed response aligned with the correct change. Other is the mean absolute response to the irrelevant change. Wins counts relevant responses larger than the absolute irrelevant response out of 192 contrasts.
+
+| Panel | Task | Signal | Relevant | Other | Wins |
+|---|---|---|---:|---:|---:|
+| replica | parcel | choice term | 0.65364 | 0.66965 | 97 |
+| replica | parcel | only | 1.51447 | 0.36866 | 186 |
+| replica | parcel | neutral | 1.90396 | 1.61593 | 119 |
+| replica | parcel | plus | 2.55760 | 1.09496 | 167 |
+| replica | parcel | opposite | 1.25032 | 2.26436 | 40 |
+| replica | inventory | choice term | 0.48576 | 0.46997 | 94 |
+| replica | inventory | only | 1.04604 | 0.29780 | 166 |
+| replica | inventory | neutral | 0.89702 | 0.72790 | 103 |
+| replica | inventory | plus | 1.38278 | 0.55904 | 150 |
+| replica | inventory | opposite | 0.41125 | 1.13049 | 28 |
+| replica | order | choice term | -0.00029 | 0.05317 | 44 |
+| replica | order | only | 1.11034 | 0.42117 | 170 |
+| replica | order | neutral | 1.71471 | 0.57958 | 166 |
+| replica | order | plus | 1.71442 | 0.59515 | 164 |
+| replica | order | opposite | 1.71500 | 0.56908 | 167 |
+| replica | route | choice term | 0.00102 | 0.04764 | 47 |
+| replica | route | only | 1.28472 | 0.21091 | 190 |
+| replica | route | neutral | 1.95466 | 0.31986 | 187 |
+| replica | route | plus | 1.95568 | 0.31391 | 190 |
+| replica | route | opposite | 1.95364 | 0.33230 | 183 |
+
+| Panel | Edit | KV | Device | Buffers | RSS | ms | Error |
+|---|---|---:|---:|---:|---:|---:|---:|
+| replica | start | 15.00 | 807.35 | 987.12 | 866.7 | 16.25 | 9.54e-07 |
+| replica | four | 15.00 | 807.35 | 987.12 | 866.6 | 15.91 | 9.54e-07 |
+| replica | only | 15.00 | 807.35 | 987.12 | 866.6 | 15.89 | 9.54e-07 |
+| replica | plus | 15.00 | 807.35 | 987.12 | 866.8 | 15.92 | 9.54e-07 |
+| replica | neutral | 15.00 | 807.35 | 987.12 | 866.9 | 15.88 | 9.54e-07 |
+| replica | opposite | 15.00 | 807.35 | 987.12 | 866.9 | 15.83 | 9.54e-07 |
+
 **spared53** has 1,161,256,192 model and adapter parameters. The comparison is stored separately. Rows and coefficients count the final input projections. File includes the entire comparison, Total adds the model and adapter. These counts exclude the executable. The largest absolute projection of a new row on the protected command inputs is 7.59e-07. Only replaces the original output, so a small projection alone cannot establish command preservation.
 
 | Edit | Rows | Coefficients | File bytes | Total bytes |

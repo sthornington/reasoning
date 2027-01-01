@@ -74,6 +74,40 @@ class RecordChoice(unittest.TestCase):
         with self.assertRaises(ValueError):
             f.packed(before, w.tobytes()[:-1], d)
 
+    def test_relevant_change(self):
+        p = t.trial.WORDS[0]
+        data = r.paired.words.data
+        qs = data.questions()[data.section(p)]
+        idx = data.prior.pairs(qs)
+        seq = [None] * len(qs)
+        for (_, _, x, y, q, rule, code), i in idx.items():
+            seq[i] = (2 * (x, y)[q] - 1) * (2 * rule - 1) * (-1 if code == "ba" else 1)
+
+        def get(p, a):
+            return None, [
+                x * {f.ONLY: 1, f.PLUS: 1, f.NONE: 0, f.WRONG: -1}[a] for x in seq
+            ]
+
+        rows = r.contrasts(SimpleNamespace(checked=get), p, qs)
+        self.assertEqual(len(rows), 20)
+        for line in rows[::5]:
+            self.assertIn("| choice term | 2.00000 | 0.00000 | 192 |", line)
+
+    def test_whole_scenario_retention(self):
+        a = {("parcel", i, 0) for i in range(8)}
+        b = {("parcel", i, 1) for i in range(8)}
+        t = {("route", 0, 0)}
+        self.assertEqual(
+            r.matched(t, a | b, a | t, "parcel"), [16, 8, 0, 8, 0, 8, 0, 8, 8, 8, 8, 0]
+        )
+        self.assertEqual(
+            r.matched(a, a | b, a | b), [16, 16, 8, 16, 0, 8, 0, 8, 8, 8, 8, 0]
+        )
+        self.assertEqual(r.matched(a, b, a | b)[5:], [8, 8, 0, 0, 0, 0, 0])
+        self.assertEqual(r.matched(a | t, b, a | t)[5:8], [0, 9, -9])
+        with self.assertRaises(ValueError):
+            r.matched(set(), {("parcel", 8, 0)}, {("parcel", 8, 0)})
+
     def test_native_check(self):
         v = {f.FULL: [2.0], f.ONLY: [1.0], f.PLUS: [3.0], f.NONE: [2.3], f.WRONG: [1.6]}
         stub = SimpleNamespace(checked=lambda p, a: (None, v[a]))

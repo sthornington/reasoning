@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Five learned projections recovered some complete numerical sets at both sizes.](#can-we-transfer-the-record-choice-into-the-student)** In internal checks the 565 MB student went from zero to five of 192 complete numerical sets and the 540 MB student from zero to ten. Both lost some route decisions. [On longer flight paths](#does-the-route-improvement-survive-a-change-in-the-middle), the earlier repair failed at both sizes.
+**[Five learned projections raised the 565 MB model from 1,025 to 1,181 correct generated replies.](#does-the-learned-record-choice-improve-generated-replies)** It kept 71 of the short-budget 120B teacher’s 185 complete sets, up from 12. It still missed 248 teacher answers on this familiar wording. Turning off record selection in a separate combined version cost 52 shared successes.
 
 ## How the student reached 712.7 MB
+
+**[Five learned projections recovered some complete numerical sets at both sizes.](#can-we-transfer-the-record-choice-into-the-student)** In internal checks the 565 MB student went from zero to five of 192 complete numerical sets and the 540 MB student from zero to ten. Both lost some route decisions. [On longer flight paths](#does-the-route-improvement-survive-a-change-in-the-middle), the earlier repair failed at both sizes.
 
 **[The 565 MB student’s route improvement broke down on longer paths.](#does-the-route-improvement-survive-a-change-in-the-middle)** The shared edit got 125 of 192 simple flight changes right and just two when the middle links changed. [Numerical tests](#where-does-the-numerical-signal-disappear) showed that the student’s own comparison lost much of the distinction a separate reader could recover.
 
@@ -3059,6 +3061,30 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Does the learned record choice improve generated replies?
+
+**The five-row comparison raised the 565 MB student from 1,025 to 1,181 correct replies on 1,536 problems.** It completed 131 of 384 sets of eight decisions, up from 59. It kept 71 of 185 complete sets solved by the 120B teacher under a 24-token budget. These problems use familiar language. The scenarios were separate from training, but earlier results on these scenarios informed the design. Each reply used only its own question.
+
+| Model or edit | Right / 1,536 | Complete sets / 384 | Teacher answers kept / 1,233 | Teacher sets kept / 185 |
+|---|---:|---:|---:|---:|
+| 120B teacher | 1,233 | 185 | 1,233 | 185 |
+| Starting repair | 885 | 14 | 698 | 12 |
+| Earlier four-description repair | 1,025 | 59 | 816 | 12 |
+| Five rows alone | 1,181 | 131 | 985 | 71 |
+| Earlier repair plus five rows | 1,167 | 113 | 966 | 50 |
+| Combined, choice zeroed | 1,109 | 75 | 914 | 24 |
+| Combined, choice reversed | 1,035 | 72 | 855 | 21 |
+
+**The small gap in overall totals hides 248 missed teacher answers.** Five rows alone gained 254 teacher successes and lost 85 relative to the previous four-description repair. The combined version gained 177 and lost 27. The five rows improved the number of shared successes in 27 of 32 scenarios and hurt four. The net change was +169, with an exploratory 95% interval of +111 to +226 from resampling scenarios within tasks.
+
+**What did the record choice contribute?** In the combined version we could turn the choice row off and negate it while keeping every other weight fixed. Restoring the learned choice from zero gained 62 teacher successes and lost 10. The net gain of 52 had a 95% interval of 35 to 70. Parcel and inventory accounted for 42 of those 52. Restoring the choice after reversing it gained 132 and lost 21. These interventions isolate one term in the combined decoder. They do not attribute the whole gain of the five-row replacement to that term.
+
+The internal comparison also became more selective. We changed the same digit once with its record requested and once with the other record requested. The relevant response had to move toward the correct answer by more than the absolute effect of the irrelevant change. Restoring the choice row raised this count from 119 to 167 of 192 parcel contrasts and from 103 to 150 of 192 inventory contrasts. Five rows alone passed 186 and 166 respectively.
+
+Reopening the starting repair reproduced all 1,536 replies and traces. The two arithmetic checks on the changed comparison agreed to within 0.000001. Measured latency was 15.89 ms per input with the five-row version and 15.91 ms with the earlier repair, including repeated inputs and tracing. Both used 866.6 MiB peak process memory as reported by the runtime. This single run gives no reliable evidence of a speed improvement.
+
+The [full measurements](reports/cognition.md#can-the-student-learn-the-two-records-and-the-choice-between-them) include direct comparisons, internal traces, runtime and memory. The student still has to handle unfamiliar wording and preserve separate reasoning and tool tasks. This screen cannot establish equivalence.
 
 ### Can we transfer the record choice into the student?
 

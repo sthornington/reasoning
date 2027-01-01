@@ -49,14 +49,104 @@ def calibration(c):
     ]
 
 
+def matched(before, after, teacher, task="total"):
+    """Keep all outcomes with the same scenario together and sample within task."""
+    from collections import Counter
+    from random import Random
+
+    tasks = fit.TASKS[1:] if task == "total" else (task,)
+
+    def take(hits):
+        return {x for x in hits if x[0] in tasks}
+
+    old, new, ref = (take(x) for x in (before, after, teacher))
+    gained, lost = (new - old) & ref, (old - new) & ref
+
+    def grouped(keys):
+        return Counter(k[:2] for k in keys)
+
+    pos, neg = grouped(gained), grouped(lost)
+    strata = [[pos[t, i] - neg[t, i] for i in range(8)] for t in tasks]
+    delta = [v for group in strata for v in group]
+    if sum(delta) != len(gained) - len(lost) or len(ref & old) + sum(delta) != len(
+        ref & new
+    ):
+        raise ValueError("Unmatched scenario gains")
+    rng = Random(711250)
+    draws = sorted(
+        sum(sum(rng.choices(row, k=8)) for row in strata) for _ in range(4000)
+    )
+    return [
+        len(new),
+        len(ref),
+        len(old & ref),
+        len(new & ref),
+        len(ref - new),
+        len(gained),
+        len(lost),
+        sum(delta),
+        draws[99],
+        draws[3899],
+        sum(x > 0 for x in delta),
+        sum(x < 0 for x in delta),
+    ]
+
+
+def retention(scores, refs):
+    rows = []
+    for panel, models in scores.items():
+        for task in fit.TASKS:
+            for unit in ("answer", "both"):
+                target = refs["direct"][panel][unit]
+                for left, right in [
+                    (fit.FULL, fit.ONLY),
+                    (fit.FULL, fit.PLUS),
+                    (fit.NONE, fit.PLUS),
+                    (fit.WRONG, fit.PLUS),
+                ]:
+                    summary = matched(
+                        models[left][unit], models[right][unit], target, task
+                    )
+                    rows.append(row(panel, task, unit, left, right, *summary))
+    return [
+        "Teacher successes gained and lost in separate comparisons. Right counts all successes of the second model. Before and After count successes in common with the short-budget teacher. Low and High are exploratory 95% intervals on the net change from 4,000 resamples of the eight scenarios within each task. Up and Down count scenarios with a positive or negative net change. Each total includes 32 scenarios.",
+        "",
+        *table(
+            "Panel/Task/Unit/From/To/Right/Teacher/Before/After/Missed/Gained/Lost/Net/Low/High/Up/Down",
+            rows,
+            5,
+        ),
+    ]
+
+
+def contrasts(z, p, qs):
+    """Measure an identical change in evidence with each record requested in turn."""
+    index = paired.words.data.prior.pairs(qs)
+    only, combined, neutral, mirrored = [z.checked(p, a)[1] for a in fit.EDITS]
+    term = [(x - y) / 2 for x, y in zip(combined, mirrored, strict=True)]
+    rows = []
+    for task in fit.TASKS[1:]:
+        for name, values in (
+            ("choice term", term),
+            (fit.ONLY, only),
+            (fit.NONE, neutral),
+            (fit.PLUS, combined),
+            (fit.WRONG, mirrored),
+        ):
+            gain, spill, wins = paired.graph.contrasts(index, values, task)
+            rows.append(row(p, task, name, f"{gain:.5f}", f"{spill:.5f}", wins))
+    return rows
+
+
 def wording(c):
-    scores, runtime = {}, []
+    scores, runtime, trace = {}, [], []
     for p in trial.WORDS:
         if not trial.marker(p, c, fit.RESET).exists():
             continue
         error = study.verify(p, c)
         z = study.stage(p, c)
         qs = paired.words.data.questions()[paired.words.data.section(p)]
+        trace.extend(contrasts(z, p, qs))
         scores[p] = {}
         for a in fit.ORDER[:-1]:
             raw, _, sec, rss = z.checked(p, a)
@@ -84,6 +174,14 @@ def wording(c):
         out.extend(paired.old.families(scores[paired.words.JOINT], refs))
     for p, v in scores.items():
         out.extend(paired.old.compare(p, v, refs))
+    out.extend(retention(scores, refs))
+    out.extend(
+        [
+            "The choice term is half of Plus minus Opposite on the native traces. Change a fact while asking about the affected record and again while asking about the other record. Relevant is the mean signed response aligned with the correct change. Other is the mean absolute response to the irrelevant change. Wins counts relevant responses larger than the absolute irrelevant response out of 192 contrasts.",
+            "",
+            *table("Panel/Task/Signal/Relevant/Other/Wins", trace, 3),
+        ]
+    )
     out.extend(table("Panel/Edit/KV/Device/Buffers/RSS/ms/Error", runtime, 2))
     return out
 
