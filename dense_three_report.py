@@ -15,6 +15,7 @@ import dense_three_boundary_report as boundary
 import dense_three_bridge_report as bridge
 import dense_three_budget_guard as thought_guard
 import dense_three_budget_report as budget_study
+import dense_three_card_prefix_report as card_prefix
 import dense_three_card_report as card
 import dense_three_command_fit_report as command_fit
 import dense_three_command_report as command
@@ -239,6 +240,7 @@ def milestones():
     yield from answer_layout.milestones()
     yield from rule_direction.milestones()
     yield from locations.milestones()
+    yield from card_prefix.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -595,4 +597,5 @@ def report():
         *answer_layout.report(),
         *rule_direction.report(),
         *locations.report(),
+        *card_prefix.report(),
     ]

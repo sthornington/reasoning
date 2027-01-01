@@ -936,6 +936,7 @@ def sequence_jobs():
                             import dense_three_budget_guard as thought_guard
                             import dense_three_budget_teacher as budget_teacher
                             import dense_three_budget_trial as reasoning_budget_trial
+                            import dense_three_card_prefix as card_prefix
                             import dense_three_card_tools as card_actions
                             import dense_three_card_trial as card_surgery
                             import dense_three_command_capture as command_capture
@@ -2405,12 +2406,17 @@ def sequence_jobs():
                                             yield locator_capture.build_job()
                                             yield locator_capture.job(new_states.CUTS[0])
                                             locator_checks = list(locator.jobs(new_states.CUTS[0]))
-                                            yield from (j for j in locator_checks if not j.key.startswith("locator-guard-"))
+                                            prefix_checks = list(card_prefix.jobs(new_states.CUTS[0]))
+                                            yield from locator_checks[:2]
+                                            yield from prefix_checks[:3]
+                                            yield from (j for j in locator_checks[2:] if not j.key.startswith("locator-guard-"))
+                                            yield from (j for j in prefix_checks[3:] if not j.key.startswith("card-prefix-guard-"))
                                             yield from alphabet.jobs(new_states.CUTS[1])
                                             yield from session_worker.jobs(new_states.CUTS[1])
                                             yield from (j for j in layout_checks if j.key.startswith("layout-guard-"))
                                             yield from (j for j in direction_checks if j.key.startswith("direction-guard-"))
                                             yield from (j for j in locator_checks if j.key.startswith("locator-guard-"))
+                                            yield from (j for j in prefix_checks[3:] if j.key.startswith("card-prefix-guard-"))
                                             yield single_calibration.job(new_states.CUTS[1])
                                             yield command_probe.job(new_states.CUTS[1])
                                             yield command_capture.job(new_states.CUTS[1])
@@ -2420,6 +2426,7 @@ def sequence_jobs():
                                             yield from direction_row.jobs(new_states.CUTS[1])
                                             yield locator_capture.job(new_states.CUTS[1])
                                             yield from locator.jobs(new_states.CUTS[1])
+                                            yield from card_prefix.jobs(new_states.CUTS[1])
                                             yield from (j for j in compact_checks if j.key.startswith("absorb-reword-"))
                                             yield from budget_sessions
                                             yield from delivery_tools.jobs()

@@ -365,6 +365,10 @@ elif [[ "${1:-}" == "--strong-fit" ]]; then
     script=dense_three_margin_control.py
     ram=2500m
     shift
+elif [[ "${1:-}" == "--card-prefix" ]]; then
+    script=dense_three_card_prefix.py
+    ram=2900m
+    shift
 elif [[ "${1:-}" == "--locator" ]]; then
     script=dense_three_locator.py
     ram=2900m

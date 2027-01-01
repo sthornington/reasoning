@@ -122,6 +122,7 @@ class RefreshTests(TestCase):
             answer_layout=SimpleNamespace(milestones=list, report=list),
             rule_direction=SimpleNamespace(milestones=list, report=list),
             locations=SimpleNamespace(milestones=list, report=list),
+            card_prefix=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],
