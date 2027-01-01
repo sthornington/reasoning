@@ -1,6 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 2.28B student carries a more useful decision signal at layer 13](#does-separating-the-instruction-from-the-answer-code-help).** Separating the instruction from the answer code raised complete sets from 18 to 31 and 18 to 27 on two additional draws. These were forced choices on saved activations. Gains were confined to ordering and parcel arithmetic.
+**[The 2.28B student carries a more useful decision signal at layer 13](#does-separating-the-instruction-from-the-answer-code-help).** Separating the instruction from the answer code raised complete sets from 18 to 31 and 18 to 27 on two additional draws. These were forced choices on saved activations. Gains were confined to ordering and parcel arithmetic. [The same calculation in four real channels damaged independent answers](#what-happened-when-the-student-generated-its-own-answers).
+
+**[Of 277 invalid answers, 140 began with the correct label](#when-did-the-generated-answers-go-wrong).** Counting only the first token gives 398 correct answers against 401 for the unedited layout. Neither solved any complete set of four in this direct-answer test.
+
+**[The 2.28B student made more correct lookup choices and lost existing decisions](#did-the-lookup-edit-transfer-to-the-228b-student).** With a distracting card first, copying a lookup change from 2.63B increased correct source choices from 10 to 50 of 72. With the card last it went from zero to 34. Neither student passed the combined decision test.
 
 **[Serving alone changed which searches the original model solved](#can-serving-alone-change-a-search).** Running one request at a time without caching matched all 192 first tokens from our activation probe. It retained 28 of the teacher’s searches against 31 for cached batches.
 
@@ -2531,6 +2535,52 @@ Each panel has 32 underlying problems. We resampled whole problems within each t
 
 These are forced choices from recorded states. The student did not generate these answers independently. The [protocol](ACTIVATIONS.md#does-separating-the-instruction-from-the-answer-code-transfer) and [full table](reports/cognition.md) include the other controls.
 
+### What happened when the student generated its own answers?
+
+**The promising score at layer 13 did not survive as a working calculation in the 2.28B student.** We changed four of 5,120 feed-forward channels and reclaimed unused adapter space elsewhere. Each rebuilt file has 2,278,841,088 parameters and 1,097,892,480 bytes, an increase of 5,120 parameters and 10,240 bytes. Recomputing the four channels with the saved factors and original training inputs gave the intended sign on 288 of 288 prompts. Then the actual files generated their own answers with a 24-token limit.
+
+| File | Valid on Factor | Valid on Review | Teacher answers on Factor | Teacher answers on Review | Teacher reversals on Factor | Teacher reversals on Review |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B reference | 384 | 384 | 381 | 379 | 189 | 187 |
+| Original 2.28B | 384 | 384 | 199 | 205 | 14 | 25 |
+| Same adapter layout, no calculation | 384 | 384 | 198 | 203 | 13 | 23 |
+| Four channels silenced | 384 | 384 | 198 | 204 | 14 | 23 |
+| Two factors | 4 | 1 | 1 | 0 | 0 | 0 |
+| Three factors | 245 | 246 | 128 | 130 | 0 | 3 |
+| Three factors, reversed sign | 273 | 282 | 140 | 138 | 5 | 4 |
+
+Each panel contains 384 questions. A valid reply follows its required answer convention. None of the three-factor replies hit the token limit. Even reversing the sign left many invalid answers. Every student here completed zero full sets of four under this direct-answer budget. The 120B teacher completed 93 and 91 with its original reasoning budget. The model comparisons are within the same student budget.
+
+The adapter layout alone lowered the two scores by one and two answers. The active computation did much more damage. Restoring the original file reproduced its answers. With twelve server slots the three-factor model used 2,962.9 MiB in reported buffers and took 5.7 seconds per panel. The original used 2,979.6 MiB and took 4.8 seconds. These timings exclude model loading and reflect the GB10 run. The [weight protocol](ACTIVATIONS.md#can-four-channels-implement-the-three-factor-reader) and [detailed results](reports/cognition.md) separate the training estimate from behavior.
+
+### Did the earlier tokens cause the problem?
+
+**For the first answer token, the earlier changes did more damage.** We compared the two physical models with the same adapter dimensions, one with the calculation and one without. Immediately after layer 13, we substituted the edited states at earlier positions, only the last prompt position, or both. Everything that followed used the same remaining weights. Full exchanges in both directions and restoring the original model reproduced the original scores.
+
+| Positions changed | Factor valid of 96 | Factor correct of 96 | Review valid of 96 | Review correct of 96 |
+|---|---:|---:|---:|---:|
+| None | 96 | 53 | 96 | 51 |
+| Earlier only | 94 | 47 | 93 | 45 |
+| Last only | 96 | 55 | 96 | 52 |
+| All | 94 | 48 | 93 | 49 |
+| All at one quarter strength | 96 | 48 | 96 | 49 |
+
+The training calculation used only the last prompt position. Once installed as weights, it also affected the preceding tokens. Applying the change only at the last position gave a small increase in correct first tokens on both panels. It did not solve any complete four-question group at full strength. Reducing the change everywhere to one quarter brought back the response format on this sample, with fewer correct first tokens than the unedited control.
+
+The [intervention](ACTIVATIONS.md#where-does-the-four-channel-write-disturb-generation) covered eight problems per transfer panel. It used individual prompts. The [independent generation runs](#what-happened-when-the-student-generated-its-own-answers) used cached batches, all 32 problems per panel and allowed further tokens before scoring.
+
+### When did the generated answers go wrong?
+
+**The edit often broke the student's ability to stop after a correct label.** All 768 direct replies reproduced for each of the three files in the [replay](ACTIVATIONS.md#at-what-point-does-an-independent-reply-become-invalid). The edited student gave 277 invalid replies. Only 12 started outside the allowed pair of labels. The other 265 started with a legal label, and 140 of those labels were correct.
+
+| Across both panels | Right first token of 768 | Right opening followed by invalid text | Correct complete reply | Sets of four correct openings of 192 |
+|---|---:|---:|---:|---:|
+| Same layout, no calculation | 401 | 0 | 401 | 0 |
+| Three factors | 398 | 140 | 258 | 0 |
+| Reversed sign | 385 | 107 | 278 | 1 |
+
+The first-token comparison uses the task's correct answer on every prompt. The three-factor edit gained 98 correct openings and lost 101 relative to the control. Even counting just the first token would leave zero complete sets for this edit. Preventing the extra text alone cannot recover the reasoning gain seen by the [separate reader](#does-separating-the-instruction-from-the-answer-code-help).
+
 ### Does keeping the same channels preserve a learned correction?
 
 **The original channel locations did not help on either diagnostic panel.** The 2.28B student kept 13 of the 21 channel groups at the edited layer. In every other reduced layer its channels are also a subset of the 2.63B file’s. We know exactly where to put the weights that survive. Their inputs have changed because all the earlier layers are smaller too.
@@ -2626,6 +2676,25 @@ The lookup-only edit retained all 13 correct verdicts with the card first. With 
 
 The largest estimated score change on the 1,272 protected training positions was just 0.0036 for the combined edit. That protection did not transfer. These counts score the **first token**. The [protocol](ACTIVATIONS.md#can-a-final-projection-preserve-the-decision-to-look-up-evidence) requires separate autonomous searches with correct arguments, evidence and decisions.
 
+### Did the lookup edit transfer to the 2.28B student?
+
+**The direction of the change repeated. The cost repeated too.** The smaller student picked the right source more often and became more likely to miss decisions it could already make. Each file uses 2,278,835,968 parameters and 1,097,882,240 bytes. Restoring the original reproduced every recorded score and winning token. These [single-prompt tests](ACTIVATIONS.md#can-a-final-projection-preserve-the-decision-to-look-up-evidence) measure which token wins at the decision point. They do not measure completed searches.
+
+| Extra card | Change | Right source of 72 | Right verdict of 24 | Former verdicts lost | All four of 24 |
+|---|---|---:|---:|---:|---:|
+| First | Original | 10 | 9 | 0 | 0 |
+| First | Source only | 34 | 8 | 1 | 1 |
+| First | Both refitted | 38 | 8 | 1 | 1 |
+| First | Copied lookup, refitted source | 50 | 7 | 2 | 2 |
+| Last | Original | 0 | 11 | 0 | 0 |
+| Last | Source only | 18 | 9 | 2 | 0 |
+| Last | Both refitted | 24 | 8 | 3 | 0 |
+| Last | Copied lookup, refitted source | 34 | 7 | 4 | 0 |
+
+Copying the lookup change from 2.63B produced the most correct source choices despite a poor fit. On training positions its squared error was 16.79 times the error of making no lookup change. Refitting at 2.28B reduced that ratio to 0.022. The two files share their final layer dimensions, but the earlier cuts changed what enters that layer.
+
+On 168 other completed histories the copied version gained five correct decisions and lost ten. The refitted version gained one and lost eight. It tied the source-only edit on complete groups with the card first and solved none with the card last. Both widths failed the requirement for consistent improvement.
+
 ### Did protecting evidence recover completed searches?
 
 **No. The revised file, Evidence, completed 29 searches that the teacher solved. Guide completed 30 and the original 2.63B student completed 31.** The 89% reduction in the edit’s squared effect on held evidence histories did not predict successful searches.
@@ -2659,7 +2728,9 @@ On the separate 24-token direct-answer draws, Evidence solved 204 and 213 of 384
 
 Every original action and token count repeated in the cached runs. On the original file alone, turning off reuse gained one successful teacher search and lost three. Moving to single uncached requests gained two and lost five relative to the original cached batches. The models had the same tools, budgets and opening questions. Later requests depended on their own actions.
 
-Only one of the twelve source switches from the original to Guide with caching repeated in uncached batches. Changing how requests run can affect which decisions we attribute to an edit. We have not isolated a particular numerical operation. See the [serving protocol](ACTIVATIONS.md#does-serving-change-the-apparent-effect-of-an-edit).
+Only one of the twelve source switches from the original to Guide with caching repeated in uncached batches. Changing how requests run can affect which decisions we attribute to an edit. We have not isolated a particular numerical operation.
+
+**With one uncached request at a time, all 576 first tokens agreed with the native probe across the three files.** Under this setting the original, Guide and Evidence retained 28, 26 and 27 of the teacher’s 188 searches respectively. All three kept 17 of 48 readings. Matching first tokens makes the probe useful for this setting. It does not explain the source changes in cached batches. See the [serving protocol](ACTIVATIONS.md#does-serving-change-the-apparent-effect-of-an-edit).
 
 ### Do the actual search losses follow the same pattern?
 

@@ -73353,7 +73353,7 @@ Among 187 requests where both serving runs called a source first, the single-pro
 
 **Does serving change the apparent effect of an edit?** [Protocol](ACTIVATIONS.md#does-serving-change-the-apparent-effect-of-an-edit). Served repeats the original twelve simultaneous requests with caching. Cold disables reuse for twelve. Alone uses one uncached request at a time. Warm uses one with caching. All keep twelve slots. The native tokenizer matched all 192 server search prefixes. Replaying the exact IDs reproduced every recorded Zero and Guide score and winner byte for byte.
 
-Reused counts search openings with at least one cached token. A and B count unrestricted first-token disagreements with native replay out of 72 and 120. Changed compares all 192 openings with Served for the same file. Searches and readings count completed teacher successes with autonomous follow-up calls.
+Reused counts search openings with at least one cached token. A and B count unrestricted first-token disagreements with native replay out of 72 and 120. Changed compares all 192 openings with Served for the same file. Searches and readings count completed teacher successes with autonomous follow-up calls. The single uncached prediction passed on all three files.
 
 | Policy | File | Reused | A | B | Disagree | Changed | Search of 188 | Read of 48 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -73364,6 +73364,8 @@ Reused counts search openings with at least one cached token. A and B count unre
 | cold | guide | 0 | 3 | 4 | 7 | 9 | 29 | 17 |
 | cold | evidence | 0 | 1 | 5 | 6 | 8 | 28 | 17 |
 | alone | zero | 0 | 0 | 0 | 0 | 11 | 28 | 17 |
+| alone | guide | 0 | 0 | 0 | 0 | 10 | 26 | 17 |
+| alone | evidence | 0 | 0 | 0 | 0 | 8 | 27 | 17 |
 
 Within the same file, which teacher successes changed relative to Served?
 
@@ -73373,6 +73375,8 @@ Within the same file, which teacher successes changed relative to Served?
 | cold | guide | 2 | 3 | 0 | 1 |
 | cold | evidence | 3 | 4 | 0 | 1 |
 | alone | zero | 2 | 5 | 0 | 0 |
+| alone | guide | 2 | 6 | 0 | 1 |
+| alone | evidence | 3 | 5 | 0 | 1 |
 
 Compare each weight edit with Zero under the same policy. A switch requires the first tokens to be different source commands. Original counts those switches in Served. Repeated requires matching both endpoints on the same request. Gained and lost count completed teacher tasks.
 
@@ -73382,6 +73386,8 @@ Compare each weight edit with Zero under the same policy. A switch requires the 
 | served | evidence | 9 | 9 | 9 | 0 | 2 | 4 | 1 | 0 |
 | cold | guide | 12 | 3 | 1 | 2 | 3 | 3 | 0 | 1 |
 | cold | evidence | 9 | 2 | 1 | 1 | 2 | 3 | 0 | 1 |
+| alone | guide | 12 | 3 | 2 | 1 | 2 | 4 | 0 | 0 |
+| alone | evidence | 9 | 3 | 1 | 2 | 2 | 3 | 0 | 0 |
 
 **Does one more irrelevant card trigger an answer?** [Protocol](ACTIVATIONS.md#can-an-irrelevant-third-card-make-the-student-answer-early). The card-specific prediction passed. All prompts require a lookup. Zero saw two cards, an extra unrelated card or an equally long service note with the same name, month and number as the extra card. First and Last specify where the new record appears relative to the two cards. Held originally had the extra card first. Search B originally had two. Each row uses the same 72 prompts within the panel.
 
@@ -73508,6 +73514,69 @@ Other completed histories. A correct decision requires the specific YES or NO to
 | mean | 70 | 1 | 20 |
 | shift | 68 | 1 | 22 |
 
+At joint14, each file has 2,278,835,968 parameters and 1,097,882,240 bytes. The final-position intervention increased the lookup margin on 38 of 72 lookup cases. The condition number of the source solve was 11.41.
+
+| Edit | Lookup error | Source error | Verdict max | Guard max | Guard RMS |
+|---|---:|---:|---:|---:|---:|
+| lookup | 0.021637 | 1.000000 | 0.000009 | 0.001141 | 0.000377 |
+| source | 1.000548 | 0.002538 | 0.001708 | 0.002184 | 0.000494 |
+| both | 0.021634 | 0.002538 | 0.001708 | 0.002184 | 0.000587 |
+| mean | 0.637241 | 0.002538 | 0.001709 | 0.002184 | 0.000501 |
+| shift | 0.756967 | 0.002538 | 0.001708 | 0.002191 | 0.000573 |
+| copy | 16.788901 | 0.002538 | 0.001714 | 3.014879 | 0.710770 |
+
+At joint14 the combined edit failed the held quartet requirement. Reopening the original adapter reproduced every recorded action score and winner. Each row has 72 prompts requiring lookup and 24 requiring a verdict. Right requires the correct opening token. Four counts all four correct in a linked set. Gains and losses are against Original. These are single-prompt replays.
+
+| Edit | Condition | Lookup | Right | Verdict | Lost verdict | Four | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| original | two | 25 | 7 | 9 | 0 | 0 | 0 | 0 |
+| original | card first | 16 | 10 | 9 | 0 | 0 | 0 | 0 |
+| original | note first | 20 | 18 | 9 | 0 | 0 | 0 | 0 |
+| original | card last | 4 | 0 | 11 | 0 | 0 | 0 | 0 |
+| original | note last | 20 | 5 | 9 | 0 | 0 | 0 | 0 |
+| lookup | two | 24 | 6 | 9 | 0 | 0 | 0 | 0 |
+| lookup | card first | 25 | 14 | 9 | 1 | 0 | 0 | 0 |
+| lookup | note first | 23 | 18 | 8 | 1 | 0 | 0 | 0 |
+| lookup | card last | 12 | 5 | 10 | 1 | 0 | 0 | 0 |
+| lookup | note last | 23 | 6 | 10 | 0 | 0 | 0 | 0 |
+| source | two | 30 | 28 | 8 | 1 | 0 | 0 | 0 |
+| source | card first | 36 | 34 | 8 | 1 | 1 | 1 | 0 |
+| source | note first | 52 | 45 | 7 | 3 | 3 | 3 | 0 |
+| source | card last | 18 | 18 | 9 | 2 | 0 | 0 | 0 |
+| source | note last | 37 | 33 | 7 | 3 | 1 | 1 | 0 |
+| both | two | 29 | 27 | 8 | 1 | 0 | 0 | 0 |
+| both | card first | 41 | 38 | 8 | 1 | 1 | 1 | 0 |
+| both | note first | 51 | 46 | 5 | 4 | 1 | 1 | 0 |
+| both | card last | 29 | 24 | 8 | 3 | 0 | 0 | 0 |
+| both | note last | 40 | 36 | 7 | 3 | 1 | 1 | 0 |
+| mean | two | 29 | 28 | 8 | 1 | 0 | 0 | 0 |
+| mean | card first | 35 | 33 | 8 | 1 | 0 | 0 | 0 |
+| mean | note first | 47 | 41 | 8 | 2 | 4 | 4 | 0 |
+| mean | card last | 20 | 19 | 9 | 2 | 0 | 0 | 0 |
+| mean | note last | 37 | 33 | 8 | 2 | 1 | 1 | 0 |
+| shift | two | 27 | 26 | 9 | 1 | 0 | 0 | 0 |
+| shift | card first | 32 | 30 | 8 | 1 | 0 | 0 | 0 |
+| shift | note first | 47 | 42 | 6 | 3 | 1 | 1 | 0 |
+| shift | card last | 20 | 20 | 8 | 3 | 0 | 0 | 0 |
+| shift | note last | 35 | 31 | 7 | 3 | 0 | 0 | 0 |
+| copy | two | 35 | 32 | 8 | 1 | 0 | 0 | 0 |
+| copy | card first | 54 | 50 | 7 | 2 | 2 | 2 | 0 |
+| copy | note first | 48 | 40 | 5 | 4 | 1 | 1 | 0 |
+| copy | card last | 40 | 34 | 7 | 4 | 0 | 0 | 0 |
+| copy | note last | 41 | 34 | 6 | 4 | 0 | 0 | 0 |
+
+Other completed histories. A correct decision requires the specific YES or NO token.
+
+| Edit | Right of 168 | Gained | Lost |
+|---|---:|---:|---:|
+| original | 50 | 0 | 0 |
+| lookup | 46 | 1 | 5 |
+| source | 45 | 2 | 7 |
+| both | 43 | 1 | 8 |
+| mean | 47 | 4 | 7 |
+| shift | 43 | 1 | 8 |
+| copy | 45 | 5 | 10 |
+
 **Does separating the instruction from the answer code transfer?** [Protocol](ACTIVATIONS.md#does-separating-the-instruction-from-the-answer-code-transfer). Forced choices at 2.28B on two additional draws. Layer 17 was selected on training data. Layer 13 was selected on earlier diagnostic panels. Both were fixed before these two draws. The teacher row is the denominator. The other rows count retained successes. Family columns count complete sets. Gained and lost compare three factors with two.
 
 | Draw | Layer | Reader | Answers | Reversals | Four | inventory | order | parcel | route | Gained | Lost |
@@ -73532,6 +73601,112 @@ Other completed histories. A correct decision requires the specific YES or NO to
 | review | 17 | two | 238 | 68 | 21 | 0 | 1 | 20 | 0 |  |  |
 | review | 17 | three | 236 | 57 | 20 | 0 | 0 | 20 | 0 | 0 | 1 |
 | review | 17 | recoded | 201 | 35 | 2 | 0 | 2 | 0 | 0 |  |  |
+
+**Can four channels implement the three-factor reader?** [Protocol](ACTIVATIONS.md#can-four-channels-implement-the-three-factor-reader). Each rebuilt file has 2,278,841,088 parameters and 1,097,892,480 bytes. That adds 5,120 parameters and 10,240 bytes to Joint 14. Pad tests the adapter layout alone. Mute disables the four channel outputs. Reverse changes only the sign of the intended three-factor write.
+
+Training calculations with serialized factors. Error is the residual difference norm divided by the target norm. Sign checks agreement with the intended calculation on 288 training prompts. Guard is the ratio of the RMS write on evidence endings to the target RMS write on training prompts. These are estimates using saved inputs before rounding in the inference engine.
+
+| File | Error | Sign of 288 | Guard |
+|---|---:|---:|---:|
+| two | 0.000427 | 288 | 0.00000037 |
+| three | 0.000604 | 288 | 0.00000017 |
+| recoded | 0.002800 | 287 | 0.00000033 |
+| reverse | 0.000602 | 288 | 0.00000017 |
+
+Independent generation in direct mode. Answers, premise reversals, complete sets of four and complete problems across all twelve versions count successes shared with the teacher. Gains and losses compare complete sets with Pad. Seconds measures timed decoding on each draw. Buffers sums reported model, adapter, KV and compute allocations in MiB. Original decisions repeated after restoration.
+
+| Draw | File | Valid | Cutoff | Answer | Reversal | Four | Twelve | Gain | Loss | Seconds | Buffers |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| factor | teacher | 384 | 0 | 381 | 189 | 93 | 29 |  |  |  |  |
+| factor | original | 384 | 0 | 199 | 14 | 0 | 0 | 0 | 0 | 4.8 | 2979.6 |
+| factor | pad | 384 | 0 | 198 | 13 | 0 | 0 | 0 | 0 | 4.7 | 2962.9 |
+| factor | mute | 384 | 0 | 198 | 14 | 0 | 0 | 0 | 0 | 4.8 | 2962.9 |
+| factor | two | 4 | 187 | 1 | 0 | 0 | 0 | 0 | 0 | 21.0 | 2962.9 |
+| factor | three | 245 | 0 | 128 | 0 | 0 | 0 | 0 | 0 | 5.7 | 2962.9 |
+| factor | recoded | 13 | 188 | 8 | 0 | 0 | 0 | 0 | 0 | 22.1 | 2962.9 |
+| factor | reverse | 273 | 0 | 140 | 5 | 0 | 0 | 0 | 0 | 5.5 | 2962.9 |
+| review | teacher | 384 | 0 | 379 | 187 | 91 | 27 |  |  |  |  |
+| review | original | 384 | 0 | 205 | 25 | 0 | 0 | 0 | 0 | 4.8 | 2979.6 |
+| review | pad | 384 | 0 | 203 | 23 | 0 | 0 | 0 | 0 | 4.8 | 2962.9 |
+| review | mute | 384 | 0 | 204 | 23 | 0 | 0 | 0 | 0 | 4.8 | 2962.9 |
+| review | two | 1 | 204 | 0 | 0 | 0 | 0 | 0 | 0 | 20.6 | 2962.9 |
+| review | three | 246 | 0 | 130 | 3 | 0 | 0 | 0 | 0 | 5.7 | 2962.9 |
+| review | recoded | 9 | 152 | 4 | 0 | 0 | 0 | 0 | 0 | 20.7 | 2962.9 |
+| review | reverse | 282 | 0 | 138 | 4 | 0 | 0 | 0 | 0 | 5.4 | 2962.9 |
+
+**Where does the four-channel write disturb generation?** [Protocol](ACTIVATIONS.md#where-does-the-four-channel-write-disturb-generation). Pad and Three share the same prefix states up to the layer 13 feed-forward block. Each value is the median ratio of the change in residual norm to the baseline norm in the named region, calculated as the norm of the difference divided by the norm of the original state.
+
+| Panel | Prompts | Earlier | Last |
+|---|---:|---:|---:|
+| train | 72 | 0.09273 | 0.35589 |
+| factor | 96 | 0.08597 | 0.14250 |
+| review | 96 | 0.08797 | 0.17230 |
+
+Replace Pad with Three on only the indicated positions at layer 13. Scale multiplies the activation difference. Preferred compares only the two possible labels. Legal and Right require an unrestricted winning token. Four requires all four first tokens to be right for the same underlying problem and response code. Full exchanges and original scores repeated exactly. No answer sequence is generated here.
+
+| Panel | Region | Scale | Preferred | Legal | Right | Four |
+|---|---|---:|---:|---:|---:|---:|
+| train | pad | 0 | 38 | 72 | 38 | 0 |
+| train | earlier | 1 | 37 | 72 | 37 | 0 |
+| train | last | 1 | 41 | 72 | 41 | 1 |
+| train | all | 1 | 41 | 72 | 41 | 2 |
+| train | earlier | 0.25 | 35 | 72 | 35 | 0 |
+| train | last | 0.25 | 38 | 72 | 38 | 0 |
+| train | all | 0.25 | 38 | 72 | 38 | 0 |
+| train | earlier | 0.0625 | 38 | 72 | 38 | 0 |
+| train | last | 0.0625 | 38 | 72 | 38 | 0 |
+| train | all | 0.0625 | 38 | 72 | 38 | 0 |
+| train | earlier | 0.015625 | 38 | 72 | 38 | 0 |
+| train | last | 0.015625 | 38 | 72 | 38 | 0 |
+| train | all | 0.015625 | 38 | 72 | 38 | 0 |
+| factor | pad | 0 | 53 | 96 | 53 | 0 |
+| factor | earlier | 1 | 48 | 94 | 47 | 0 |
+| factor | last | 1 | 55 | 96 | 55 | 0 |
+| factor | all | 1 | 49 | 94 | 48 | 0 |
+| factor | earlier | 0.25 | 48 | 96 | 48 | 0 |
+| factor | last | 0.25 | 55 | 96 | 55 | 1 |
+| factor | all | 0.25 | 48 | 96 | 48 | 0 |
+| factor | earlier | 0.0625 | 53 | 96 | 53 | 0 |
+| factor | last | 0.0625 | 54 | 96 | 54 | 1 |
+| factor | all | 0.0625 | 53 | 96 | 53 | 0 |
+| factor | earlier | 0.015625 | 53 | 96 | 53 | 0 |
+| factor | last | 0.015625 | 53 | 96 | 53 | 0 |
+| factor | all | 0.015625 | 53 | 96 | 53 | 0 |
+| review | pad | 0 | 51 | 96 | 51 | 0 |
+| review | earlier | 1 | 47 | 93 | 45 | 0 |
+| review | last | 1 | 52 | 96 | 52 | 0 |
+| review | all | 1 | 51 | 93 | 49 | 0 |
+| review | earlier | 0.25 | 50 | 96 | 50 | 0 |
+| review | last | 0.25 | 52 | 96 | 52 | 0 |
+| review | all | 0.25 | 49 | 96 | 49 | 0 |
+| review | earlier | 0.0625 | 49 | 96 | 49 | 0 |
+| review | last | 0.0625 | 51 | 96 | 51 | 0 |
+| review | all | 0.0625 | 50 | 96 | 50 | 0 |
+| review | earlier | 0.015625 | 51 | 96 | 51 | 0 |
+| review | last | 0.015625 | 50 | 96 | 50 | 0 |
+| review | all | 0.015625 | 50 | 96 | 50 | 0 |
+
+**At what point does an independent reply become invalid?** [Protocol](ACTIVATIONS.md#at-what-point-does-an-independent-reply-become-invalid). All recorded answers, lengths and completion states repeated. First counts invalid replies that started outside the two allowed tokens. Later counts invalid replies beginning with an allowed token. Ended counts an allowed token immediately followed by the stop token. Different compares first tokens with the single-prompt replay on 96 selected cases per draw.
+
+| Draw | File | Valid | First | Later | Ended | Different |
+|---|---|---:|---:|---:|---:|---:|
+| factor | pad | 384 | 0 | 0 | 384 | 1 |
+| review | pad | 384 | 0 | 0 | 384 | 2 |
+| factor | three | 245 | 9 | 130 | 245 | 2 |
+| review | three | 246 | 3 | 135 | 246 | 3 |
+| factor | reverse | 273 | 2 | 109 | 273 |  |
+| review | reverse | 282 | 0 | 102 | 282 |  |
+
+Right scores only the opening token against the task answer on all 384 prompts. Spoiled counts right openings followed by invalid replies. Four counts groups of four correct openings. Gains and losses compare the opening with Pad. Ignoring the continuation is a diagnostic only.
+
+| Draw | File | Right | Spoiled | Four | Gain | Loss |
+|---|---|---:|---:|---:|---:|---:|
+| factor | pad | 198 | 0 | 0 | 0 | 0 |
+| review | pad | 203 | 0 | 0 | 0 | 0 |
+| factor | three | 194 | 66 | 0 | 49 | 53 |
+| review | three | 204 | 74 | 0 | 49 | 48 |
+| factor | reverse | 194 | 54 | 1 | 44 | 48 |
+| review | reverse | 191 | 53 | 0 | 38 | 50 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

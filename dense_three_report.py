@@ -1,6 +1,8 @@
 """Score independently generated decisions after installing the layer 13 reader."""
 
 import dense_scale_transfer_report as scoring
+import dense_three_boundary_report as boundary
+import dense_three_opening as opening
 import dense_three_trial as t
 from dense_channel_report import table
 from followups import row
@@ -11,6 +13,8 @@ TITLE = "**Can four channels implement the three-factor reader?**"
 
 def milestones():
     yield w.READY
+    yield boundary.d.READY
+    yield opening.marker(w.REVERSE)
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
 
@@ -44,12 +48,17 @@ def generated(mode):
                 ]
             )
             change = ["", ""] if name == "teacher" else [len(s - z), len(z - s)]
-            rows.append(row(label, name, *held, *change, *cost))
+            replies = ref if name == "teacher" else records[name][label]["rows"]
+            valid = scoring.score(qs, replies, t.r.v.t.KINDS)[0][1]
+            cutoffs = sum(not item[3] for item in replies)
+            rows.append(row(label, name, valid, cutoffs, *held, *change, *cost))
     return [
         f"Independent generation in {mode} mode. Answers, premise reversals, complete sets of four and complete problems across all twelve versions count successes shared with the teacher. Gains and losses compare complete sets with Pad. Seconds measures timed decoding on each draw. Buffers sums reported model, adapter, KV and compute allocations in MiB. Original decisions repeated after restoration.",
         "",
         *table(
-            "Draw/File/Answer/Reversal/Four/Twelve/Gain/Loss/Seconds/Buffers", rows, 2
+            "Draw/File/Valid/Cutoff/Answer/Reversal/Four/Twelve/Gain/Loss/Seconds/Buffers",
+            rows,
+            2,
         ),
     ]
 
@@ -80,6 +89,71 @@ def tools():
     ]
 
 
+def first_answers(qs, items, baseline):
+    groups = {}
+    right = set()
+    lost_later = 0
+    for i, (q, (category, token, _, _)) in enumerate(zip(qs, items, strict=True)):
+        correct = token == boundary.d.LABELS[q.answer]
+        if correct:
+            right.add(i)
+            lost_later += category == "later"
+        groups.setdefault((q.group, q.code), []).append(correct)
+    if not groups or any(len(v) != 4 for v in groups.values()):
+        raise ValueError("Incomplete opening groups")
+    if baseline is None:
+        baseline = right
+    return right, (
+        len(right),
+        lost_later,
+        sum(map(all, groups.values())),
+        len(right - baseline),
+        len(baseline - right),
+    )
+
+
+def failures():
+    if not opening.marker(w.REVERSE).is_file():
+        return []
+    native = boundary.d.checked()
+    picked = boundary.d.inputs()
+    rows = []
+    first_rows = []
+    baseline = {}
+    for name in opening.ORDER:
+        for label, items in opening.checked(name).items():
+            categories = [v[0] for v in items]
+            count = [categories.count(k) for k in ("valid", "first", "later")]
+            ended = sum(end and ok for _, _, end, ok in items)
+            drift = ""
+            if name in (w.PAD, w.THREE):
+                k = 0 if name == w.PAD else 3
+                expected = [
+                    v[1][k][1]
+                    for q, v in zip(picked, native, strict=True)
+                    if q[0] == label
+                ]
+                actual = [items[i][1] for i in boundary.d.select(opening.draw(label))]
+                drift = sum(x != y for x, y in zip(expected, actual, strict=True))
+            if sum(count) != 384:
+                raise ValueError("Missing outcomes")
+            right, first = first_answers(
+                opening.draw(label), items, baseline.get(label)
+            )
+            if name == w.PAD:
+                baseline[label] = right
+            rows.append(row(label, name, *count, ended, drift))
+            first_rows.append(row(label, name, *first))
+    return [
+        "**At what point does an independent reply become invalid?** [Protocol](ACTIVATIONS.md#at-what-point-does-an-independent-reply-become-invalid). All recorded answers, lengths and completion states repeated. First counts invalid replies that started outside the two allowed tokens. Later counts invalid replies beginning with an allowed token. Ended counts an allowed token immediately followed by the stop token. Different compares first tokens with the single-prompt replay on 96 selected cases per draw.",
+        "",
+        *table("Draw/File/Valid/First/Later/Ended/Different", rows, 2),
+        "Right scores only the opening token against the task answer on all 384 prompts. Spoiled counts right openings followed by invalid replies. Four counts groups of four correct openings. Gains and losses compare the opening with Pad. Ignoring the continuation is a diagnostic only.",
+        "",
+        *table("Draw/File/Right/Spoiled/Four/Gain/Loss", first_rows, 2),
+    ]
+
+
 def report():
     if not w.READY.is_file():
         return []
@@ -96,6 +170,8 @@ def report():
         "",
         *table("File/Error/Sign of 288/Guard", rows, 1),
         *generated(t.DIRECT),
+        *boundary.report(),
+        *failures(),
         *tools(),
         *generated(t.LONG),
     ]

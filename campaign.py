@@ -897,6 +897,8 @@ def sequence_jobs():
                             import dense_thought_free
                             import dense_thought_target
                             import dense_thought_trial
+                            import dense_three_boundary as three_boundary
+                            import dense_three_opening as three_opening
                             import dense_three_replication as three_replication
                             import dense_three_trial as three_trial
                             import dense_threshold
@@ -1912,7 +1914,9 @@ def sequence_jobs():
                                             yield from lookup_jobs[5:]
                                             yield three_trial.w.job()
                                             yield from three_trial.jobs(three_trial.DIRECT)
+                                            yield from three_boundary.jobs()
                                             yield from serving[8:10]
+                                            yield from three_opening.jobs()
                                             yield from lookup_trial.jobs(lookup_trace.SMALL, lookup_trial.HELD)
                                             yield from lookup_trial.jobs(lookup_trace.WIDE, lookup_trial.service.SERVED)
                                             yield from three_trial.jobs(three_trial.TOOLS)
