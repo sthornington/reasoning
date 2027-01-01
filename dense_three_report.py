@@ -23,6 +23,7 @@ import dense_three_crossed_report as crossed_order
 import dense_three_cutoff_report as cutoff_study
 import dense_three_delivery_report as delivery
 import dense_three_depth_report as depth
+import dense_three_detour_report as connections
 import dense_three_digit_report as digit
 import dense_three_direct_report as short_reference
 import dense_three_donor_report as donor
@@ -198,6 +199,7 @@ def milestones():
     yield from plane_study.milestones()
     yield from twin_study.milestones()
     yield from derivatives.milestones()
+    yield from connections.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -533,4 +535,5 @@ def report():
         *plane_study.report(),
         *twin_study.report(),
         *derivatives.report(),
+        *connections.report(),
     ]

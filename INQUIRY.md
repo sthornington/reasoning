@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The best repair kept three of 172 complete teacher sets across both wordings.](#which-answers-survived-both-wordings)** The intact student kept one. [A new teacher-guided change to four value rows](#does-one-shared-change-help-the-student-trace-routes) improved internal route decisions at both sizes. It still needs to work in independent generation.
+**[A shared change to four rows raised the 565.48 MB result from 885 to 1,057 correct answers.](#did-the-shared-correction-survive-independent-generation)** The student completed 67 sets of eight, up from 14. Routes accounted for 142 of the 172 extra answers. A new test removes a shortcut in those questions.
 
 ## How the student reached 712.7 MB
+
+**[The best repair kept three of 172 complete teacher sets across both wordings.](#which-answers-survived-both-wordings)** The intact student kept one. [A new teacher-guided change to four value rows](#does-one-shared-change-help-the-student-trace-routes) improved internal route decisions at both sizes. It still needs to work in independent generation.
 
 **[On new problems, eight changed rows raised the 565.48 MB score from 676 to 885.](#how-much-of-the-repair-repeated-on-new-problems)** The student kept just 12 of 185 complete sets solved by the short-budget 120B teacher. [Teaching it about both records](#can-we-teach-the-student-which-record-to-use) reduced the accuracy of its internal comparison at both sizes.
 
@@ -3039,6 +3041,29 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did the shared correction survive independent generation?
+
+**The 565.48 MB student improved from 885 to 1,057 correct answers on 1,536 new decisions with familiar instructions. It completed 67 sets of eight, up from 14.** The intact 589.68 MB student completed 19. The rollback reproduced all 1,536 answers and their internal signals. The student needed no teacher at inference.
+
+| Same 565.48 MB file with different changes | Correct | Complete sets | Complete route sets | Kept of 185 direct teacher sets |
+|---|---:|---:|---:|---:|
+| Starting repair | 885 | 14 | 0 | 12 |
+| Shared change from longer teacher replies | 1,057 | 67 | 42 | 23 |
+| Separate changes to the four value rows | 1,029 | 32 | 16 | 14 |
+| Shared change from brief teacher replies | 1,019 | 51 | 20 | 29 |
+| Shared change from the student’s own replies | 933 | 29 | 0 | 29 |
+| Reverse the selected change | 619 | 1 | 0 | 1 |
+
+The edit learned from the longer teacher gained 286 answers the direct teacher got right and lost 116, keeping 868 of 1,233 overall. The short-budget teacher failed every complete route set. This is why the student can increase its total and still preserve fewer of the direct teacher’s sets than the short-answer control. The longer-budget reference will be scored separately.
+
+**What changed inside?** We changed only the four value rows, then repeated the test with the correction reversed. The two comparison signals summed to twice their starting value within 0.0000031. On 174 of 192 matched route changes, the correction itself moved the decision in the right direction more than it moved a decision about a different route. On inventory questions this happened on 83 of 192 changes. The edited student completed zero inventory sets.
+
+**A shortcut could explain much of the gain.** Routes accounted for 142 of the 172 additional correct answers. The gain appeared in all eight route scenarios. But a destination with an incoming flight was always reachable in these graphs. Checking that one feature would give the correct answer without tracing a path.
+
+We sealed 3,072 new questions after freezing the weights. The critical test exchanges two middle connections while leaving all arrivals and departures at both endpoints unchanged. Every airport retains its number of incoming and outgoing flights. The same graphs reappear as roads with the destination mentioned first.
+
+[Results and controls](reports/cognition.md#can-the-teacher-change-a-shared-value-while-keeping-the-gates-fixed) · [Internal signals and connection tests](reports/cognition.md#does-the-student-connect-flights-or-recognize-a-destination) · [How to rule out the shortcut](ACTIVATIONS.md#does-the-student-connect-flights-or-recognize-a-destination)
 
 ### Which answers survived both wordings?
 

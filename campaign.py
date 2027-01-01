@@ -939,6 +939,7 @@ def sequence_jobs():
                             import dense_three_delivery as three_delivery
                             import dense_three_depth_tools as depth_evidence
                             import dense_three_depth_trial as depth_three
+                            import dense_three_detour_trial as routes_probe
                             import dense_three_digit_path as digit_path
                             import dense_three_direct_reference as short_reference
                             import dense_three_donor as premise_donor
@@ -2312,6 +2313,8 @@ def sequence_jobs():
                                             yield from wording.trials()
                                             yield from tangent.jobs(tangent.trial.WORDS[0])
                                             yield from tangent.jobs(tangent.trial.WORDS[1])
+                                            yield from routes_probe.data.jobs()
+                                            yield from routes_probe.trials()
                                             for learner in residual_repair.fitted.CUTS:
                                                 yield from residual_repair.jobs(residual_repair.CROSS, learner)
                                             yield from twins.jobs(twins.WORDS[0])
@@ -2328,6 +2331,7 @@ def sequence_jobs():
                                             yield from tangent.jobs(tangent.trial.TOOLS)
                                             yield from twins.jobs(twins.TOOLS)
                                             yield wording.long_job()
+                                            yield routes_probe.long_job()
                                             yield from sketches.jobs(sketches.TOOLS)
                                             yield from narrow_trials.jobs(narrow_trials.TOOLS)
                                             yield from prompt_history.jobs(prompt_history.TOOLS)
