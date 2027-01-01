@@ -67,6 +67,7 @@ import dense_three_roles_report as roles
 import dense_three_route_fit_report as route_fit
 import dense_three_route_report as route
 import dense_three_selection_report as selection_study
+import dense_three_sketch_report as sketch
 import dense_three_span_report as span
 import dense_three_stock_report as stock_study
 import dense_three_stop_report as stop
@@ -172,6 +173,7 @@ def milestones():
     yield from components.milestones()
     yield from local_skip.milestones()
     yield from crossed_reason.milestones()
+    yield from sketch.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -494,4 +496,5 @@ def report():
         *components.report(),
         *local_skip.report(),
         *crossed_reason.report(),
+        *sketch.report(),
     ]

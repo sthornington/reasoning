@@ -1014,6 +1014,8 @@ def sequence_jobs():
                             import dense_three_route_trace as route_trace
                             import dense_three_route_trial as route_trial
                             import dense_three_selection_trial as selection_trial
+                            import dense_three_sketch_capture as sketch_states
+                            import dense_three_sketch_trial as sketches
                             import dense_three_space_audit as presence_split
                             import dense_three_span_audit as span_audit
                             import dense_three_span_fit as span_fit
@@ -2258,19 +2260,25 @@ def sequence_jobs():
                                             yield from local_tests[:3]
                                             yield from crossed_tests[3:]
                                             yield from local_tests[3:]
+                                            yield from sketch_states.jobs()
+                                            yield sketches.runner.job()
+                                            yield sketches.fit.job()
                                             yield from local_skip.jobs(local_skip.CROSS)
                                             yield crossed_thinking.job()
-                                            yield from delivery_gap.jobs(delivery_gap.STOCK)
-                                            yield from late_repair.jobs(late_repair.STOCK)
-                                            yield from late_transfer.jobs()
-                                            yield from contributions.jobs(contributions.REPLAY)
-                                            yield from contributions.jobs(contributions.CROSS)
+                                            yield from sketches.jobs(sketches.CROSS)
                                             yield from reasoning_budget_trial.jobs(reasoning_budget_trial.TOOLS)
                                             yield from delivery_tools.jobs()
                                             yield from late_repair.jobs(late_repair.TOOLS)
                                             yield from modes.jobs(modes.TOOLS)
                                             yield from local_skip.jobs(local_skip.TOOLS)
+                                            yield from sketches.jobs(sketches.TOOLS)
+                                            yield from delivery_gap.jobs(delivery_gap.STOCK)
+                                            yield from late_repair.jobs(late_repair.STOCK)
+                                            yield from late_transfer.jobs()
+                                            yield from contributions.jobs(contributions.REPLAY)
+                                            yield from contributions.jobs(contributions.CROSS)
                                             yield from contributions.jobs(contributions.TOOLS)
+                                            yield from sketches.jobs(sketches.REPLAY)
                                             yield from removal_transfer.jobs(removal_transfer.KNOWN)
                                             yield from removal_transfer.jobs(removal_transfer.CHANGED)
                                             yield from removal_transfer.jobs(removal_transfer.STOCK)

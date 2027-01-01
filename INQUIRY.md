@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[On fresh problems the weight edit kept 770 of 1,240 teacher successes, up from 672.](#did-the-ordering-gain-survive-a-change-in-what-mattered)** Ordering accounted for the entire net improvement. Inventory lost 55. The [sorting controls](#did-the-top-24-directions-beat-a-random-24-on-the-new-problems) reveal a reversal between absolute accuracy and teacher retention. On the earlier problems [one student now computes the swapped comparison in a single pass](#can-the-student-make-the-same-comparison-on-its-own), keeping 574 of 848 teacher successes.
+**[Four directions preserved 1,139 of 1,152 internal comparison signs.](#which-part-should-we-compress-at-block-13)** That is a calibration result. In [independent generation with the full edit](#did-the-two-groups-of-weights-still-need-each-other), the student kept 43 of 191 complete teacher successes. Thirty-three required both groups of weights.
 
 ## How the student reached 712.7 MB
+
+**[On fresh problems the weight edit kept 770 of 1,240 teacher successes, up from 672.](#did-the-ordering-gain-survive-a-change-in-what-mattered)** Ordering accounted for the entire net improvement. Inventory lost 55. The [sorting controls](#did-the-top-24-directions-beat-a-random-24-on-the-new-problems) reveal a reversal between absolute accuracy and teacher retention. On the earlier problems [one student now computes the swapped comparison in a single pass](#can-the-student-make-the-same-comparison-on-its-own), keeping 574 of 848 teacher successes.
 
 **[One value at block 13 restored 155 of 157 lost answers, at the cost of all 269 gains.](#did-the-first-comparison-explain-the-lost-answers)** Swapping the value the other way kept 573 of the direct 120B teacher’s 848 successes. That requires a second run. The [589.6 MB student on its own](#did-the-saved-weights-retain-more-of-the-teachers-reasoning) still keeps 551.
 
@@ -3009,6 +3011,49 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Which part should we compress at block 13?
+
+**Four directions preserved 1,139 of 1,152 comparison signs when we compressed the activations after applying the edit.** Choosing four from the weight change preserved 591. We have saved both versions for independent generation. These counts describe reconstruction of the full edit during calibration. They say nothing yet about how many reasoning questions the smaller projection can solve.
+
+The [earlier three-row shortcut](#can-the-student-make-the-same-comparison-on-its-own) approximated the change to the gates and values. The model already has a value in each of those channels. The correction can cancel much of it. If we compress only the correction, the cancellation can fail.
+
+We captured all eight coordinates on the same training inputs in the 15-block student. After combining them with the correction, the four value channels nearly agreed. The first two gates also summed to nearly the same value as the other two. That suggests three gate directions and one shared value. We tested the simple rule alongside a fitted projection.
+
+| Selection method | Directions | Error in eight values | Error in comparison | Same sign as Joint of 1,152 |
+|---|---:|---:|---:|---:|
+| Weight change | 4 | 92.88% | 103.34% | 591 |
+| Effect of change on training inputs | 4 | 36.45% | 78.35% | 746 |
+| Resulting activation | 4 | 0.54% | 1.48% | 1,139 |
+| Three gates and one shared value | 4 | 0.55% | 1.54% | 1,137 |
+| Resulting activation | 3 | 41.13% | 90.93% | 716 |
+| Fit the signed comparison directly | 3 | 67.01% | 15.41% | 1,115 |
+
+We held out whole scenarios in four folds when fitting the projections. The fixed rule was suggested by the full sample. The full edit itself was also trained on these prompts. Error is the size of the discrepancy relative to the full model’s activation or comparison, so it can exceed 100%. The direct fit sacrificed reconstruction of the individual channels to preserve their joint output.
+
+**The saving is small.** The four-direction version adds 45,192 bytes to Late, down from 90,120 for Joint. It brings the whole deployment to 589,636,516 bytes. The immediate question is whether this way of finding useful directions can transfer to larger parts of the network.
+
+The [protocol](ACTIVATIONS.md#should-the-projection-compress-the-change-or-the-resulting-activation) defines the fits and rollback checks. The [measurement log](reports/cognition.md#should-the-projection-compress-the-change-or-the-resulting-activation) covers the full set. We checked the compiled projection arithmetic against the numerical reference on all 1,152 recorded states for every file.
+
+### Did the two groups of weights still need each other?
+
+**On the [separate relevance test](#did-the-ordering-gain-survive-a-change-in-what-mattered), Joint kept 43 of 191 complete sets that the direct teacher solved. On 33 of those 43, neither group of weights worked alone.** The original Late file failed all 43. It did solve two other complete sets that Joint lost.
+
+| Change to Late at the first output token | Right of 1,536 | Kept of 1,240 teacher answers | Complete sets of 191 | All three codes of 62 |
+|---|---:|---:|---:|---:|
+| Zero control | 838 | 672 | 2 | 0 |
+| Gates alone | 883 | 741 | 4 | 0 |
+| Values alone | 865 | 685 | 6 | 2 |
+| Joint, both groups | 995 | 776 | 43 | 11 |
+| Pairs, three rows | 684 | 517 | 0 | 0 |
+| Mean value, one row | 870 | 680 | 6 | 2 |
+| Ridge, stored changes throughout inference | 986 | 770 | 42 | 11 |
+
+Only 53 of the 309 individual answers gained over Late required both groups among the combinations tested. On 25 of the 205 losses both single-group versions had been right. The interaction inside the model had a root mean square magnitude of 3.604, over twice the 1.574 net change. Reopening the zero control reproduced every Late output and internal signal.
+
+**The first-token intervention has a small edge over Ridge on these questions.** It gained eight and lost two individual answers the direct teacher solved. It gained one complete ordering set. That leaves 148 complete teacher sets unsolved. It also reversed its answer on 136 of 768 irrelevant changes, up from 127 for Ridge. Correct answers on both sides of a stable pair rose from 423 to 426. Those two counts can rise together because invalid answers can become valid choices.
+
+The [measurements](reports/cognition.md#can-one-model-reproduce-the-swapped-comparison) include actual generation costs and [the gate and value breakdown](ACTIVATIONS.md#how-much-do-gates-and-values-interact). Direct inference used the same 24-token allowance throughout. Tool use requires its own evaluation.
 
 ### Did the ordering gain survive a change in what mattered?
 

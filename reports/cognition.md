@@ -80610,6 +80610,121 @@ Model and adapter parameters. File bytes include the command head and output vec
 | replication | gates | 1275917568 | 589636388 | 15.00 | 830.43 | 1010.20 | 889.3 | 15.53 |
 | replication | one | 1275917568 | 589602596 | 15.00 | 830.43 | 1010.20 | 889.5 | 15.53 |
 
+Matched relevance questions. The zero control reproduced Late. Reopening it also reproduced all replies and comparisons. Gained and Lost compare each file with Ridge on teacher successes. Right includes cases the teacher missed.
+
+| Unit | File | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| answer | ridge | 986 | 1240 | 770 | 470 | 0 | 0 |
+| answer | zero | 838 | 1240 | 672 | 568 | 208 | 306 |
+| answer | joint | 995 | 1240 | 776 | 464 | 8 | 2 |
+| answer | pairs | 684 | 1240 | 517 | 723 | 212 | 465 |
+| answer | values | 865 | 1240 | 685 | 555 | 145 | 230 |
+| answer | gates | 883 | 1240 | 741 | 499 | 225 | 254 |
+| answer | one | 870 | 1240 | 680 | 560 | 147 | 237 |
+| flip | ridge | 242 | 502 | 234 | 268 | 0 | 0 |
+| flip | zero | 155 | 502 | 134 | 368 | 47 | 147 |
+| flip | joint | 246 | 502 | 234 | 268 | 2 | 2 |
+| flip | pairs | 18 | 502 | 5 | 497 | 4 | 233 |
+| flip | values | 199 | 502 | 165 | 337 | 12 | 81 |
+| flip | gates | 130 | 502 | 124 | 378 | 40 | 150 |
+| flip | one | 194 | 502 | 159 | 343 | 14 | 89 |
+| stable | ridge | 423 | 612 | 313 | 299 | 0 | 0 |
+| stable | zero | 346 | 612 | 272 | 340 | 114 | 155 |
+| stable | joint | 426 | 612 | 316 | 296 | 4 | 1 |
+| stable | pairs | 313 | 612 | 233 | 379 | 117 | 197 |
+| stable | values | 343 | 612 | 262 | 350 | 55 | 106 |
+| stable | gates | 385 | 612 | 312 | 300 | 129 | 130 |
+| stable | one | 357 | 612 | 269 | 343 | 67 | 111 |
+| joined | ridge | 114 | 489 | 111 | 378 | 0 | 0 |
+| joined | zero | 70 | 489 | 65 | 424 | 41 | 87 |
+| joined | joint | 116 | 489 | 113 | 376 | 3 | 1 |
+| joined | pairs | 8 | 489 | 1 | 488 | 1 | 111 |
+| joined | values | 88 | 489 | 66 | 423 | 5 | 50 |
+| joined | gates | 59 | 489 | 56 | 433 | 30 | 85 |
+| joined | one | 83 | 489 | 68 | 421 | 12 | 55 |
+| both | ridge | 42 | 191 | 42 | 149 | 0 | 0 |
+| both | zero | 2 | 191 | 2 | 189 | 2 | 42 |
+| both | joint | 43 | 191 | 43 | 148 | 1 | 0 |
+| both | pairs | 0 | 191 | 0 | 191 | 0 | 42 |
+| both | values | 6 | 191 | 6 | 185 | 0 | 36 |
+| both | gates | 4 | 191 | 4 | 187 | 0 | 38 |
+| both | one | 6 | 191 | 6 | 185 | 0 | 36 |
+| all | ridge | 11 | 62 | 11 | 51 | 0 | 0 |
+| all | zero | 0 | 62 | 0 | 62 | 0 | 11 |
+| all | joint | 11 | 62 | 11 | 51 | 0 | 0 |
+| all | pairs | 0 | 62 | 0 | 62 | 0 | 11 |
+| all | values | 2 | 62 | 2 | 60 | 0 | 9 |
+| all | gates | 0 | 62 | 0 | 62 | 0 | 11 |
+| all | one | 2 | 62 | 2 | 60 | 0 | 9 |
+
+On teacher successes only, Gained, Lost, Kept and Missed compare Joint with Zero. Columns describe which separate edits succeeded on those same cases. Neither and Both refer to the two single-group edits.
+
+| Unit | Change | Count | Neither | Gates only | Values only | Both |
+|---|---|---:|---:|---:|---:|---:|
+| answer | gained | 309 | 53 | 107 | 88 | 61 |
+| answer | lost | 205 | 70 | 88 | 22 | 25 |
+| answer | kept | 467 | 20 | 52 | 97 | 298 |
+| answer | missed | 259 | 99 | 66 | 50 | 44 |
+| flip | gained | 147 | 39 | 35 | 57 | 16 |
+| flip | lost | 47 | 30 | 16 | 1 | 0 |
+| flip | kept | 87 | 5 | 1 | 50 | 31 |
+| flip | missed | 221 | 186 | 25 | 10 | 0 |
+| stable | gained | 157 | 28 | 52 | 52 | 25 |
+| stable | lost | 113 | 40 | 56 | 9 | 8 |
+| stable | kept | 159 | 10 | 18 | 43 | 88 |
+| stable | missed | 183 | 97 | 49 | 21 | 16 |
+| joined | gained | 89 | 33 | 15 | 32 | 9 |
+| joined | lost | 41 | 38 | 1 | 2 | 0 |
+| joined | kept | 24 | 4 | 0 | 19 | 1 |
+| joined | missed | 335 | 302 | 30 | 3 | 0 |
+| both | gained | 43 | 33 | 4 | 6 | 0 |
+| both | lost | 2 | 2 | 0 | 0 | 0 |
+| both | kept | 0 | 0 | 0 | 0 | 0 |
+| both | missed | 146 | 146 | 0 | 0 | 0 |
+| all | gained | 11 | 9 | 0 | 2 | 0 |
+| all | lost | 0 | 0 | 0 | 0 | 0 |
+| all | kept | 0 | 0 | 0 | 0 | 0 |
+| all | missed | 51 | 51 | 0 | 0 | 0 |
+
+Root mean square changes in the comparison signal across all questions. Interaction is Joint minus Gates minus Values plus Zero. Each value is measured on the same inputs before writing the comparison to the final block. Cancellation can make the interaction larger than the net change.
+
+| Task | N | Gates | Values | Joint | Interaction |
+|---|---:|---:|---:|---:|---:|
+| all | 1536 | 1.2654 | 3.6599 | 1.5739 | 3.6036 |
+| parcel | 384 | 0.1996 | 1.3653 | 1.1433 | 0.6317 |
+| inventory | 384 | 0.3302 | 0.7836 | 1.3409 | 1.1497 |
+| order | 384 | 2.4758 | 7.1336 | 2.5887 | 7.0704 |
+| route | 384 | 0.3551 | 0.4623 | 0.3192 | 0.4838 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| crossed | zero | 1275917568 | 589602596 | 15.00 | 830.43 | 1010.20 | 889.6 | 16.20 |
+| crossed | joint | 1275917568 | 589681444 | 15.00 | 830.43 | 1010.20 | 889.6 | 16.06 |
+| crossed | pairs | 1275917568 | 589625124 | 15.00 | 830.43 | 1010.20 | 889.7 | 16.16 |
+| crossed | values | 1275917568 | 589636388 | 15.00 | 830.43 | 1010.20 | 889.2 | 16.08 |
+| crossed | gates | 1275917568 | 589636388 | 15.00 | 830.43 | 1010.20 | 889.4 | 15.89 |
+| crossed | one | 1275917568 | 589602596 | 15.00 | 830.43 | 1010.20 | 889.5 | 15.86 |
+
+**Should the projection compress the change or the resulting activation?** [Protocol](ACTIVATIONS.md#should-the-projection-compress-the-change-or-the-resulting-activation).
+
+<a id="should-the-projection-compress-the-change-or-the-resulting-activation"></a>
+
+Training diagnostics from 1,152 prompts. Each fold holds out eight whole scenarios while projecting the already fitted Joint model. State and Signal measure errors relative to the full activation and comparison norms. Same counts matching signs. Fit uses all training prompts. Parameters and Extra count the added projection weights and bytes. Total includes the compact model, adapter and entire output file.
+
+| File | Rank | Parameters | Extra | Total | State | Signal | Same | Fit state | Fit signal | Fit same |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| full | 8 | 22592 | 90376 | 589681700 | 0.00000 | 0.00000 | 1152 | 0.00000 | 0.00000 | 1152 |
+| merged4 | 4 | 11296 | 45192 | 589636516 | 0.00535 | 0.01476 | 1139 | 0.00534 | 0.01469 | 1139 |
+| fixed4 | 4 | 11296 | 45192 | 589636516 | 0.00549 | 0.01537 | 1137 | 0.00549 | 0.01537 | 1137 |
+| change4 | 4 | 11296 | 45192 | 589636516 | 0.36451 | 0.78353 | 746 | 0.36262 | 0.78263 | 741 |
+| weight4 | 4 | 11296 | 45192 | 589636516 | 0.92876 | 1.03338 | 591 | 0.92876 | 1.03338 | 591 |
+| readout3 | 3 | 8472 | 33896 | 589625220 | 0.67012 | 0.15408 | 1115 | 0.67507 | 0.14839 | 1116 |
+| merged3 | 3 | 8472 | 33896 | 589625220 | 0.41127 | 0.90934 | 716 | 0.38899 | 0.96475 | 658 |
+| change3 | 3 | 8472 | 33896 | 589625220 | 0.58330 | 1.02465 | 626 | 0.58094 | 1.02157 | 622 |
+| weight3 | 3 | 8472 | 33896 | 589625220 | 0.93296 | 1.03070 | 584 | 0.93296 | 1.03070 | 584 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |
