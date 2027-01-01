@@ -409,6 +409,10 @@ elif [[ "${1:-}" == "--subject-pool" ]]; then
     script=dense_three_subject_pool.py
     ram=2850m
     shift
+elif [[ "${1:-}" == "--decision-span" ]]; then
+    script=dense_three_numeric_span.py
+    ram=2850m
+    shift
 elif [[ "${1:-}" == "--subject-local" ]]; then
     script=dense_three_subject_local.py
     ram=2850m

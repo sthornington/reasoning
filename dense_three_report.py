@@ -77,6 +77,7 @@ import dense_three_mux_report as selector
 import dense_three_name_report as name_study
 import dense_three_narrow_report as narrow_width
 import dense_three_nuisance_report as nuisance
+import dense_three_numeric_report as numeric
 import dense_three_offset_report as offsets
 import dense_three_opening as opening
 import dense_three_order_report as record_order
@@ -271,6 +272,7 @@ def milestones():
     yield from generated_fields.milestones()
     yield from verdict.milestones()
     yield from verdict_writes.milestones()
+    yield from numeric.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -643,4 +645,5 @@ def report():
         *generated_fields.report(),
         *verdict.report(),
         *verdict_writes.report(),
+        *numeric.report(),
     ]

@@ -1037,6 +1037,7 @@ def sequence_jobs():
                             import dense_three_narrow_trial as narrow_trials
                             import dense_three_nuisance_trace as shelf_trace
                             import dense_three_nuisance_trial as distractor_trial
+                            import dense_three_numeric_trial as span_test
                             import dense_three_offset_teacher as premise_reference
                             import dense_three_offset_trial as premise_offset
                             import dense_three_opening as three_opening
@@ -2523,12 +2524,19 @@ def sequence_jobs():
                                             decision_jobs = list(decision_trial.jobs(new_states.CUTS[0]))
                                             yield from decision_jobs[:7]
                                             yield from evidence_tests[10:19]
+                                            yield span_test.fit.build()
+                                            yield span_test.fit.fit.job(new_states.CUTS[0])
+                                            yield span_test.fit.job(new_states.CUTS[0])
+                                            span_checks = list(span_test.jobs(new_states.CUTS[0]))
+                                            yield from span_checks[:5]
                                             yield from repeat_tests[7:14]
+                                            yield from span_checks[5:10]
                                             yield from subject_tests[9:18]
                                             yield subject_generate.reference()
                                             field_jobs = list(subject_generate.jobs(new_states.CUTS[0]))
                                             yield from field_jobs[:14]
                                             yield from decision_jobs[7:14]
+                                            yield from span_checks[10:20]
                                             yield from repeat_month.jobs(new_states.CUTS[0])
                                             yield from subject_month.jobs(new_states.CUTS[0])
                                             yield from order_checks[6:11]
@@ -2550,6 +2558,7 @@ def sequence_jobs():
                                             yield from repeat_tests[14:]
                                             yield from subject_tests[18:]
                                             yield from decision_jobs[14:]
+                                            yield from span_checks[20:]
                                             yield from field_jobs[14:]
                                             yield single_calibration.job(new_states.CUTS[1])
                                             yield command_probe.job(new_states.CUTS[1])
@@ -2591,6 +2600,9 @@ def sequence_jobs():
                                             yield decision_trace.job(new_states.CUTS[1])
                                             yield decision_trial.fit.job(new_states.CUTS[1])
                                             yield from decision_trial.jobs(new_states.CUTS[1])
+                                            yield span_test.fit.fit.job(new_states.CUTS[1])
+                                            yield span_test.fit.job(new_states.CUTS[1])
+                                            yield from span_test.jobs(new_states.CUTS[1])
                                             yield from subject_generate.jobs(new_states.CUTS[1])
                                             yield from repeat_month.jobs(new_states.CUTS[1])
                                             yield from subject_month.jobs(new_states.CUTS[1])
