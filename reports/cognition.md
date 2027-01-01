@@ -75592,6 +75592,13 @@ Independent sessions with up to three turns on the same evidence snapshot. Searc
 | throughout | 0 | 0 | 0 | 0 | 0 | 0 | 25.85 |
 | matched | 2 | 2 | 0 | 7 | 7 | 0 | 27.28 |
 
+Reinstalling Throughout reproduced all 1,152 transfer replies. There are 32 problems, three views and three answer conventions. The last four columns count complete four-answer sets, up to 96 per view. All requires success across all views. Students have 24 tokens and the teacher has 768.
+
+| File | Valid | Correct | Reversals | Familiar | Words | Structure | All |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| throughout | 1108 | 640 | 83 | 19 | 3 | 2 | 0 |
+| matched | 1108 | 640 | 83 | 19 | 3 | 2 | 0 |
+
 **Can the student ignore the topic and still respond to changed evidence?** [Protocol](ACTIVATIONS.md#can-the-student-ignore-the-topic-and-still-respond-to-changed-evidence). Each panel has 480 supplied histories about 12 subjects. Each file uses the same 24-token limit. WEB counts all literal WEB openings, including wrong ones. Opening counts correct initial action tokens. Three requires correct openings for the same request with no target record, a card, then a card and an observation. Ten requires all ten complete replies for that request. There are 48 groups per domain.
 
 <a id="can-the-student-ignore-the-topic-and-still-respond-to-changed-evidence"></a>
@@ -75672,6 +75679,28 @@ Development only. Drift measures changes on the original prefixes. The next two 
 | paired | 0.02618 | 0.03382 | 0.04655 | 0.44929 | 0.42454 | 0.34859 |
 | mean | 0.00138 | 0.13193 | 0.21062 | 0.52980 | 0.48120 | 0.34763 |
 | displaced | 0.04872 | 0.14851 | 0.16206 | 0.31998 | 0.18593 | 0.16564 |
+
+**Does the compact student select the wrong identifier or fail to write it?** [Protocol](ACTIVATIONS.md#does-the-compact-student-select-the-wrong-identifier-or-fail-to-write-it). These interventions supply the position of the requested or a distractor record to the selector for three digits. They measure possible recovery with privileged information. Search is restricted to the first answer opportunity on 45 successful request sequences. Reading contains all 48 controls. Wind uses 192 separate verdict requests.
+
+<a id="does-the-compact-student-select-the-wrong-identifier-or-fail-to-write-it"></a>
+
+The natural selector at the opening is correct in Initial. Among parsed replies, Active counts all three digit coordinates firing at positions two to four. Stable requires selecting one position in the prompt for all three digits. Requested and Followed count stable selections targeting the requested card and writing the selected digits respectively.
+
+| Panel | Count | Initial | Active | Stable | Requested | Followed |
+|---|---:|---:|---:|---:|---:|---:|
+| Reading | 48 | 23 | 21 | 21 | 8 | 21 |
+| Search | 45 | 5 | 25 | 25 | 3 | 25 |
+
+Parsed requires a terminated answer of the expected form. The next three columns count correct fields among parsed answers. All requires all three fields. Gains and losses compare complete answers with natural selection. Removing the intervention restored every response and pointer trace.
+
+| Panel | Pointer | Parsed | Verdict | Card | Measurement | All | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Reading | natural | 21 | 14 | 8 | 21 | 7 | 0 | 0 |
+| Reading | correct | 21 | 14 | 21 | 21 | 14 | 7 | 0 |
+| Reading | decoy | 21 | 14 | 0 | 21 | 0 | 0 | 7 |
+| Search | natural | 25 | 16 | 3 | 25 | 2 | 0 | 0 |
+| Search | correct | 20 | 13 | 20 | 20 | 13 | 11 | 0 |
+| Search | decoy | 21 | 13 | 0 | 21 | 0 | 0 | 2 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
