@@ -1,5 +1,6 @@
 """Test the value of shared coordinates after a further deployment cut."""
 
+import dense_scale_inherit_anatomy as anatomy
 import dense_scale_inherit_trial as trial
 import dense_scale_verdict_report as prior
 from dense_channel_report import table
@@ -14,6 +15,7 @@ FREE = "**What does the 2.28B student keep on its own?**"
 def milestones():
     yield t.READY
     yield t.HELD
+    yield anatomy.READY
     yield trial.writer.marker(w.WRITE, t.RESET)
 
 
@@ -63,6 +65,28 @@ def initialization():
                 f"Match {'passed' if transfer_passed(data) else 'failed'} the test of shared coordinates on unseen proposal activations. Lower relative squared error is better. The prompts here come from the same two diagnostic panels as the independent answer test.",
                 "",
                 *table("File/First/Second/Pooled", rows, 1),
+            ]
+        )
+    if anatomy.READY.is_file():
+        measurements = anatomy.checked()
+        contrast = []
+        for name in anatomy.PANELS:
+            for m in anatomy.METHODS:
+                *metrics, n = measurements[name][m]
+                contrast.append(
+                    row(name, anatomy.baseline(m), m, *(f"{x:.5f}" for x in metrics), n)
+                )
+        lines.extend(
+            [
+                "Exploratory analysis of the stored files. For Slice, compare with Pad. For Match and Shift, compare with Blank. The residual is the Guide update still missing from the comparison file. The change is the extra update introduced by the candidate. Size is the squared length of the change. Alignment is twice its inner product with the residual. Both divide by the squared length of Guide’s update. Size minus Alignment equals the increase in relative error. Cosine measures direction alone.",
+                "",
+                "Negative error changes favor the candidate. Low and High are the central 95% range across 20,000 paired resamples of whole problems within each panel and family. Wins counts problems with lower error, out of 16 per panel or 32 pooled. These ranges only describe this one pair of student widths.",
+                "",
+                *table(
+                    "Panel/From/To/Size/Alignment/Cosine/Error change/Low/High/Wins",
+                    contrast,
+                    3,
+                ),
             ]
         )
     return lines

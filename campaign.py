@@ -754,6 +754,7 @@ def sequence_jobs():
                             import dense_scale_factorial as factorial_six
                             import dense_scale_fit
                             import dense_scale_game_feedback as feedback_play
+                            import dense_scale_inherit_anatomy as inherit_anatomy
                             import dense_scale_inherit_capture as inherit_capture
                             import dense_scale_inherit_fit as inherit_fit
                             import dense_scale_inherit_trial as inherit_trial
@@ -1872,6 +1873,7 @@ def sequence_jobs():
                                             yield from swaps[:2]
                                             yield from inherit_capture.jobs()
                                             yield from inherit_fit.jobs()
+                                            yield inherit_anatomy.job()
                                             yield from shelter_tools.jobs()
                                             yield from review_jobs[3:5]
                                             yield from swaps[2:4]

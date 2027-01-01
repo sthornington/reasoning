@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[We cut another 348 million parameters and tested whether the same channels still worked](#does-keeping-the-same-channels-preserve-a-learned-correction).** Copying the surviving rows left 98.86% of the error of making no change. Fitting from the smaller model’s activations brought that down to 40.34%. Keeping the original channel alignment during fitting did slightly worse on both panels. These numbers measure an internal correction.
+
 **[The revised 2.63B student solved 57 of 96 arithmetic sets](#did-evidence-protection-keep-the-arithmetic-gain).** The original solved 51, Guide solved 56 and the teacher solved 96. Evidence lost ground by one answer on the second panel. On a [separate fresh draw](#how-did-the-teacher-perform-on-the-fresh-draw), the 120B teacher solved 379 of 384 questions. All five misses involved routing.
 
 **[We reduced the arithmetic edit’s effect on evidence histories by 89%](#can-we-keep-the-arithmetic-gain-and-protect-searches).** That measures the squared change inside the 2.63B student. The edit stayed close to the original at arithmetic decisions. Four of the five searches lost by the earlier file went wrong at the first source choice. On [matched evidence prompts](#did-the-edit-change-the-choice-between-lookup-sources), all three files usually answered too early to test the choice of source.
@@ -2505,6 +2507,26 @@ The first three columns count answers or sets that both teacher and student solv
 **The losses and extra work occurred in different tasks.** On parcels, Zero retained 23 teacher reversals for “less than” and 24 for “at least.” Copy retained 11 and 23. On inventory, the “less than” count fell from five to one while “at least” stayed at nine. Neither file hit the work limit on these tasks.
 
 The ordering task accounted for 60 of Copy’s 62 work limits and used 48,279 tokens, up from 12,556 for Zero. The files had the same allowance and used very different amounts of computation. Across the 93 four-answer sets solved by the teacher, the count with only one of the two instructions solved rose from 10 to 39. The final reload reproduced Zero’s 384 answers and lengths exactly. Copy failed the prespecified joint comparison at this allowance. We [separated generating the work from reading it](#did-the-loss-follow-the-work-or-the-reader) to locate the problem.
+
+### Does keeping the same channels preserve a learned correction?
+
+**The original channel locations did not help on either diagnostic panel.** The 2.28B student kept 13 of the 21 channel groups at the edited layer. In every other reduced layer its channels are also a subset of the 2.63B file’s. We know exactly where to put the weights that survive. Their inputs have changed because all the earlier layers are smaller too.
+
+Each exported candidate has **2,278,860,544 parameters and 1,097,931,392 bytes**. Guide has 2,627,227,392 parameters and 1,247,893,632 bytes. That saves 348,366,848 parameters and 12.02% of the bytes. This measures a further cut to an existing small model. It does not establish that the teacher’s intelligence survived.
+
+We asked the new files to reproduce the change Guide made immediately before an arithmetic answer. We used 188 training prefixes and measured the squared error on 381 eligible prefixes from the two earlier diagnostic draws. The denominator is the squared size of Guide’s change. A file that does nothing scores 100% error. Lower is better.
+
+| Starting point and adjustment | First | Second | Pooled |
+|---|---:|---:|---:|
+| No change | 100% | 100% | 100% |
+| Copy surviving rows directly | 99.51% | 98.21% | 98.86% |
+| Fit from zero | 37.29% | 43.40% | 40.34% |
+| Shift the groups and fit | 37.49% | 42.49% | 39.99% |
+| Keep the groups aligned and fit | 38.63% | 44.50% | 41.56% |
+
+**Fitting the smaller model’s activations mattered more than the starting coordinates.** The aligned fit reduced training error slightly compared with starting from zero. On held prefixes it increased pooled error by 1.22 percentage points. It helped on 16 of 32 underlying problems. In an exploratory check, the central 95% range for the pooled increase was 0.48 to 1.96 points, resampling whole problems within each panel and family. The second panel’s range by itself included zero. The small apparent advantage of shifting also had a range that included zero.
+
+[The protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut) scores independent answers separately. The [aggregate tables](reports/cognition.md) include the controls, rounding check and error analysis. We still need to measure whether a closer internal match actually preserves reasoning.
 
 ### Did evidence protection keep the arithmetic gain?
 

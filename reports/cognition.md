@@ -73141,6 +73141,45 @@ Generation time for both panels and reported buffers.
 | question | 43.02 | 3122.62 |
 | mirror | 39.68 | 3122.62 |
 
+**Does evidence protection recover searches?**
+
+**Initial answers after reloading.** Direct allows 24 tokens. Right and Wrong count pairs with both choices right or both wrong. Both requires both instructions and Complete all twelve replies. Kept and Pairs count the teacher’s successes retained.
+
+| File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 384 | 384 | 213 | 42 | 21 | 11 | 0 | 213 | 42 |
+| fit | 384 | 384 | 195 | 11 | 8 | 2 | 0 | 195 | 11 |
+| zero | 384 | 384 | 201 | 33 | 24 | 2 | 0 | 201 | 33 |
+| guide | 384 | 384 | 201 | 34 | 25 | 4 | 0 | 201 | 34 |
+| evidence | 384 | 384 | 204 | 36 | 24 | 3 | 0 | 204 | 36 |
+| question | 384 | 384 | 204 | 36 | 24 | 4 | 0 | 204 | 36 |
+| mirror | 384 | 384 | 202 | 34 | 24 | 3 | 0 | 202 | 34 |
+
+Changes on the same teacher successes.
+
+| From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| zero | evidence | answer | 384 | 201 | 204 | 199 | 5 | 2 | 178 |
+| zero | evidence | reversal | 192 | 33 | 36 | 33 | 3 | 0 | 156 |
+| guide | evidence | answer | 384 | 201 | 204 | 200 | 4 | 1 | 179 |
+| guide | evidence | reversal | 192 | 34 | 36 | 33 | 3 | 1 | 155 |
+| question | evidence | answer | 384 | 204 | 204 | 201 | 3 | 3 | 177 |
+| question | evidence | reversal | 192 | 36 | 36 | 33 | 3 | 3 | 153 |
+| mirror | evidence | answer | 384 | 202 | 204 | 201 | 3 | 1 | 179 |
+| mirror | evidence | reversal | 192 | 34 | 36 | 33 | 3 | 1 | 155 |
+
+Generation costs excluding loading and reported buffers.
+
+| File | Tokens | Unfinished | MiB | Seconds |
+|---|---:|---:|---:|---:|
+| padded | 768 | 0 | 3265.31 | 5.72 |
+| fit | 768 | 0 | 2979.56 | 4.88 |
+| zero | 768 | 0 | 3122.62 | 5.37 |
+| guide | 768 | 0 | 3122.62 | 5.41 |
+| evidence | 768 | 0 | 3122.62 | 5.37 |
+| question | 768 | 0 | 3122.62 | 5.36 |
+| mirror | 768 | 0 | 3122.62 | 5.35 |
+
 **Where does the edit change the source choice?** [Protocol](ACTIVATIONS.md#which-positions-change-the-first-choice-of-source). Swap disjoint ranges after layer 22 on the same prompt. System ends at the opening user delimiter. Question covers the user text. Closing includes work when present and stops before the last token. Earlier combines these three. A self swap, both full exchanges and restoration reproduced the entire vector of logits exactly. Sampled duplicates also repeated.
 
 The four middle columns are mean absolute contributions to the change in logit difference, averaging incremental changes over every replacement order for each prompt. Changes counts switches between the two source tokens as unrestricted winners, or between the two arithmetic symbols by preference. Earlier and Last count switches reproduced by each intervention alone. They may overlap. The prediction favors Earlier for search and Last for arithmetic. Held is an additional diagnostic.
@@ -73187,6 +73226,50 @@ Unrestricted first-token counts for these 72 prompts. All require a lookup. YES 
 | guide | evidence | earlier | 3 | 0 | 60 | 9 | 0 |
 | guide | evidence | last | 3 | 0 | 60 | 9 | 0 |
 | guide | evidence | all | 3 | 0 | 60 | 9 | 0 |
+
+**Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
+
+| File | Parameters | Bytes |
+|---|---:|---:|
+| Guide | 2627227392 | 1247893632 |
+| Original | 2278835968 | 1097882240 |
+| Each candidate | 2278860544 | 1097931392 |
+
+Pad adds unused capacity. Slice keeps the surviving rows. Reducing the stored rank from 16 to 8 changes 3 input coefficients through half-precision rounding. The largest absolute difference is 7.45e-09. Match fits the remaining difference after projecting Slice away from 1,820 directions in the smaller file. Blank and Shift use the same procedure starting at zero or with a six-group rotation. Training error compares the squared difference from Guide to the size of its update just before the 188 proposals. Protected measures unwanted squared activity on the locked positions with the same denominator.
+
+| Candidate | Training error | Protected |
+|---|---:|---:|
+| pad | 1.000000 | 0 |
+| slice | 1.000359 | 1.89026 |
+| blank | 0.037595 | 7.69509e-07 |
+| shift | 0.037511 | 1.01333e-06 |
+| match | 0.036887 | 1.19134e-06 |
+
+Match failed the test of shared coordinates on unseen proposal activations. Lower relative squared error is better. The prompts here come from the same two diagnostic panels as the independent answer test.
+
+| File | First | Second | Pooled |
+|---|---:|---:|---:|
+| pad | 1.000000 | 1.000000 | 1.000000 |
+| slice | 0.995114 | 0.982056 | 0.988599 |
+| blank | 0.372869 | 0.434040 | 0.403390 |
+| shift | 0.374916 | 0.424914 | 0.399862 |
+| match | 0.386291 | 0.445029 | 0.415597 |
+
+Exploratory analysis of the stored files. For Slice, compare with Pad. For Match and Shift, compare with Blank. The residual is the Guide update still missing from the comparison file. The change is the extra update introduced by the candidate. Size is the squared length of the change. Alignment is twice its inner product with the residual. Both divide by the squared length of Guide’s update. Size minus Alignment equals the increase in relative error. Cosine measures direction alone.
+
+Negative error changes favor the candidate. Low and High are the central 95% range across 20,000 paired resamples of whole problems within each panel and family. Wins counts problems with lower error, out of 16 per panel or 32 pooled. These ranges only describe this one pair of student widths.
+
+| Panel | From | To | Size | Alignment | Cosine | Error change | Low | High | Wins |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| signed | pad | slice | 0.34615 | 0.35104 | 0.29833 | -0.00489 | -0.07108 | 0.07950 | 10 |
+| signed | blank | match | 0.00452 | -0.00890 | -0.10841 | 0.01342 | 0.00684 | 0.01968 | 8 |
+| signed | blank | shift | 0.00161 | -0.00044 | -0.00890 | 0.00205 | -0.00211 | 0.00653 | 7 |
+| confirm | pad | slice | 0.35876 | 0.37671 | 0.31446 | -0.01794 | -0.10412 | 0.08031 | 9 |
+| confirm | blank | match | 0.00492 | -0.00607 | -0.06571 | 0.01099 | -0.00197 | 0.02490 | 8 |
+| confirm | blank | shift | 0.00407 | 0.01320 | 0.15697 | -0.00913 | -0.03059 | 0.00230 | 9 |
+| all | pad | slice | 0.35244 | 0.36384 | 0.30644 | -0.01140 | -0.06675 | 0.05105 | 19 |
+| all | blank | match | 0.00472 | -0.00749 | -0.08583 | 0.01221 | 0.00480 | 0.01961 | 16 |
+| all | blank | shift | 0.00284 | 0.00637 | 0.09407 | -0.00353 | -0.01386 | 0.00298 | 16 |
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 

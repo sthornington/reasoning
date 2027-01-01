@@ -63,6 +63,19 @@ class NestedTransfer(unittest.TestCase):
         scores[t.SHIFT][2].add(7)
         self.assertFalse(r.maintained(scores))
 
+    def test_error_identity_and_groups(self):
+        groups = [[[i] for i in range(8)]]
+        goal = np.ones((8, 2))
+        zeros = np.zeros_like(goal)
+        with patch.object(r.anatomy, "N", 100):
+            metrics = r.anatomy.stats(goal, zeros, goal / 2, groups)
+            np.testing.assert_allclose(metrics, [0.25, 1, 1, -0.75, -0.75, -0.75, 8])
+            wrong = r.anatomy.stats(goal, zeros, -goal / 2, groups)
+            self.assertEqual(wrong[3], 1.25)
+            self.assertEqual(wrong[-1], 0)
+            with self.assertRaises(ValueError):
+                r.anatomy.stats(goal, zeros, goal, groups * 2)
+
     def test_export_and_generation_order(self):
         jobs = [*t.capture.jobs(), *t.jobs(), *trial.jobs()]
         marks = set()
@@ -72,7 +85,7 @@ class NestedTransfer(unittest.TestCase):
                 all(p in marks for p in job.requires if p.is_relative_to(t.ROOT))
             )
             marks.add(job.marker)
-        self.assertTrue(set(r.milestones()) <= marks)
+        self.assertTrue(set(r.milestones()) <= marks | {r.anatomy.job().marker})
         self.assertIsNot(t.w, trial.writer)
         self.assertEqual(jobs[-1].command[-1], t.RESET)
 

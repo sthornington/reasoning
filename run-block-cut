@@ -223,6 +223,10 @@ elif [[ "${1:-}" == "--scale-pack" ]]; then
     script=dense_scale_pack.py
     ram=6g
     shift
+elif [[ "${1:-}" == "--inherit-anatomy" ]]; then
+    script=dense_scale_inherit_anatomy.py
+    ram=3g
+    shift
 elif [[ "${1:-}" == "--inherit-weights" ]]; then
     script=dense_scale_inherit_fit.py
     ram=6g
