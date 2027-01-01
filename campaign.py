@@ -980,6 +980,8 @@ def sequence_jobs():
                             import dense_three_drift_trial as drift_trial
                             import dense_three_early_rank as early_rank
                             import dense_three_early_trial as early_masks
+                            import dense_three_evidence_axes as evidence_axes
+                            import dense_three_evidence_depth as evidence_depth
                             import dense_three_evidence_worker as session_worker
                             import dense_three_factorial_trial as factorial_trial
                             import dense_three_fifth_tools as fifth_actions
@@ -2454,6 +2456,9 @@ def sequence_jobs():
                                             yield from order_checks[1:6]
                                             timing_checks = list(timed_operations.jobs(new_states.CUTS[0]))
                                             yield from timing_checks[:8]
+                                            yield evidence_depth.build_job()
+                                            yield evidence_depth.job(new_states.CUTS[0])
+                                            yield evidence_axes.job(new_states.CUTS[0])
                                             yield from change_checks[1:6]
                                             missing_checks = list(domain_fit.jobs(new_states.CUTS[0]))
                                             yield from (j for j in missing_checks if not j.key.startswith("domain-guard-"))
@@ -2486,6 +2491,8 @@ def sequence_jobs():
                                             yield domain_capture.job(new_states.CUTS[1])
                                             yield domain_fit.fit_job(new_states.CUTS[1])
                                             yield record_order.capture_job(new_states.CUTS[1])
+                                            yield evidence_depth.job(new_states.CUTS[1])
+                                            yield evidence_axes.job(new_states.CUTS[1])
                                             yield from recast.jobs(new_states.CUTS[1])
                                             yield from domain_trial.jobs(new_states.CUTS[1])
                                             yield from domain_fit.jobs(new_states.CUTS[1])

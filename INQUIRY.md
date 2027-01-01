@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 515 MB student completed 211 of 768 replies after learning from the 120B teacher. The mismatched control completed 213.](#did-the-student-learn-the-teachers-response-to-evidence)** Every success in both runs was a catalog request. On [independent searches](#did-matching-topics-improve-independent-searches), the best tested edit kept 10 of 188 teacher successes.
+**[The 515 MB student completed 118 requests instead of 52 when we stopped three opening choices from competing with later words.](#why-did-the-three-row-edit-help-finish-requests)** The opening actions stayed identical. No date request or verdict succeeded. On [independent searches](#did-matching-topics-improve-independent-searches), the best tested edit still kept only 10 of 188 teacher successes.
 
 ## How the student reached 712.7 MB
+
+**[The 515 MB student completed 211 of 768 replies after learning from the 120B teacher. The mismatched control completed 213.](#did-the-student-learn-the-teachers-response-to-evidence)** Every success in both runs was a catalog request. On [independent searches](#did-matching-topics-improve-independent-searches), the best tested edit kept 10 of 188 teacher successes.
 
 **[The teacher’s scores moved in the right direction in 1,127 of 1,152 training comparisons.](#what-can-we-learn-from-a-teacher-that-picks-the-wrong-action)** The 515 MB student learned some of that change, but fewer correct actions cleared its confidence checks. The [best independent search result](#did-matching-topics-improve-independent-searches) still kept only 10 of 188 teacher successes.
 
@@ -3097,6 +3099,23 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Why did the three-row edit help finish requests?
+
+**All 55 extra successes from the projection came back when we changed only the later tokens. The change at the first token alone recovered none of them.** The 515 MB student reuses the same weights for choosing an action and for every word that follows. We let it choose the action normally, then removed the three opening choices from the remaining steps. This recovered all 55 and another 11 without adding weights.
+
+| Where the three rows changed | Correct opening / 384 | Exact replies / 384 | New teacher successes kept | Earlier successes lost |
+|---|---:|---:|---:|---:|
+| Nowhere | 193 | 52 | 0 | 0 |
+| Every token | 188 | 107 | 55 | 0 |
+| First token only | 188 | 52 | 0 | 0 |
+| Later tokens only | 193 | 110 | 58 | 0 |
+| Omit after the first | 193 | 118 | 66 | 0 |
+| Project at the first and omit afterward | 188 | 115 | 63 | 0 |
+
+The strongest intervention kept 118 of the 120B teacher’s 247 successes. Every one was a catalog request. No version correctly finished a date request or verdict. This locates an interference effect during writing on a previously inspected panel. It gives us no evidence of better judgment about when to search. The independent search, reading and unaided controls are separate.
+
+The two temporary swaps each cost 101,376 extra bytes. Omitting the rows later saved no file space. That run took 13.08 seconds versus 20.95 for the original on 384 replies and 16 repeats. Replies can stop sooner, so these times cannot establish an increase in token throughput. Upstream comparison traces stayed fixed. Both baselines repeated and restoring the original file recovered every reply. [See paired effects, file sizes and peak memory](reports/cognition.md#which-generation-step-accounts-for-the-catalog-gains).
 
 ### Did the student learn the teacher’s response to evidence?
 

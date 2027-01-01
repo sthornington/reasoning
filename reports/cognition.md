@@ -89544,6 +89544,36 @@ Generation time in seconds includes repeated controls. RSS measures peak host pr
 | teacher | 27.35 | 818.3 |
 | displaced | 27.76 | 818.4 |
 
+**Which generation step accounts for the catalog gains?** [Protocol](ACTIVATIONS.md#which-generation-step-accounts-for-the-catalog-gains).
+
+<a id="which-generation-step-accounts-for-the-catalog-gains"></a>
+
+Original and Projected use the respective opening rows at every generation step. Start uses Projected only for the first token. Later uses it only for subsequent tokens. These diagnostic switches require 25,344 additional coefficients. Omit and Omit projected remove those three candidates after the first token without adding weights. All treatments choose their own actions, argument lengths and stops.
+
+**plain80**
+
+Supplied histories. First counts the correct opening action, including either verdict for answers. Catalog, Date and Answer require the exact complete reply and stop. Head bytes exclude the unchanged body. Seconds cover generation and 16 repeats. RSS is peak host process memory in MiB. Each of the original and projected baselines matched its earlier replies. The full histories and comparison traces passed the crossover and rollback checks.
+
+| Write | Head bytes | First | Catalog | Date | Answer | Right | Teacher | Kept | Missed | Gained | Lost | Seconds | RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 1036324 | 193 | 52 | 0 | 0 | 52 | 247 | 52 | 195 | 0 | 0 | 20.95 | 818.6 |
+| projected | 1036324 | 188 | 107 | 0 | 0 | 107 | 247 | 107 | 140 | 55 | 0 | 15.13 | 818.4 |
+| start | 1137700 | 188 | 52 | 0 | 0 | 52 | 247 | 52 | 195 | 0 | 0 | 20.61 | 818.5 |
+| later | 1137700 | 193 | 110 | 0 | 0 | 110 | 247 | 110 | 137 | 58 | 0 | 15.10 | 818.7 |
+| omit | 1036324 | 193 | 118 | 0 | 0 | 118 | 247 | 118 | 129 | 66 | 0 | 13.08 | 818.5 |
+| omit-projected | 1036324 | 188 | 115 | 0 | 0 | 115 | 247 | 115 | 132 | 63 | 0 | 13.36 | 818.5 |
+
+Among exact replies added or lost by Projected relative to Original, how many does each intervention solve? Both comparisons use the same cases, independently of teacher success.
+
+| Change | Action | N | Start | Later | Omit | Omit projected |
+|---|---|---:|---:|---:|---:|---:|
+| Added | Catalog | 55 | 0 | 55 | 55 | 55 |
+| Added | Date | 0 | 0 | 0 | 0 | 0 |
+| Added | Answer | 0 | 0 | 0 | 0 | 0 |
+| Lost | Catalog | 0 | 0 | 0 | 0 | 0 |
+| Lost | Date | 0 | 0 | 0 | 0 | 0 |
+| Lost | Answer | 0 | 0 | 0 | 0 | 0 |
+
 **Does transferring a change in confidence preserve more decisions?** [Protocol](ACTIVATIONS.md#does-transferring-a-change-in-confidence-preserve-more-decisions).
 
 <a id="does-transferring-a-change-in-confidence-preserve-more-decisions"></a>
