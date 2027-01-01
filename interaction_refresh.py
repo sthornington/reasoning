@@ -205,6 +205,7 @@ def recent(previous, changed):
         three.initial_requests,
         three.recast,
         three.domains,
+        three.record_order,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

@@ -1033,6 +1033,8 @@ def sequence_jobs():
                             import dense_three_offset_teacher as premise_reference
                             import dense_three_offset_trial as premise_offset
                             import dense_three_opening as three_opening
+                            import dense_three_order_distill as order_distill
+                            import dense_three_order_teacher as order_teacher
                             import dense_three_phase_trial as phase_trial
                             import dense_three_plane_capture as readout_capture
                             import dense_three_plane_trial as residual_repair
@@ -1053,6 +1055,7 @@ def sequence_jobs():
                             import dense_three_recast as recast
                             import dense_three_recast_capture as recast_capture
                             import dense_three_recast_trial as recast_trial
+                            import dense_three_record_order as record_order
                             import dense_three_refold as refold
                             import dense_three_refold_trace as refold_trace
                             import dense_three_refold_trial as refold_trial
@@ -2436,9 +2439,15 @@ def sequence_jobs():
                                             transfer_checks = list(recast.jobs(new_states.CUTS[0]))
                                             yield from (j for j in transfer_checks if not j.key.startswith("recast-guard-"))
                                             yield domain_panel.teacher_job()
+                                            yield record_order.job()
+                                            yield record_order.capture_job(new_states.CUTS[0])
                                             yield from domain_trial.jobs(new_states.CUTS[0])
+                                            yield order_teacher.job()
+                                            order_checks = list(order_distill.jobs(new_states.CUTS[0]))
+                                            yield from order_checks[:6]
                                             missing_checks = list(domain_fit.jobs(new_states.CUTS[0]))
                                             yield from (j for j in missing_checks if not j.key.startswith("domain-guard-"))
+                                            yield from order_checks[6:11]
                                             yield from recast_trial.jobs(new_states.CUTS[0])
                                             yield from (j for j in layout_checks if j.key.startswith("layout-guard-"))
                                             yield from (j for j in direction_checks if j.key.startswith("direction-guard-"))
@@ -2447,6 +2456,7 @@ def sequence_jobs():
                                             yield from (j for j in request_checks if j.key.startswith("requests-guard-"))
                                             yield from (j for j in transfer_checks if j.key.startswith("recast-guard-"))
                                             yield from (j for j in missing_checks if j.key.startswith("domain-guard-"))
+                                            yield from order_checks[11:]
                                             yield single_calibration.job(new_states.CUTS[1])
                                             yield command_probe.job(new_states.CUTS[1])
                                             yield command_capture.job(new_states.CUTS[1])
@@ -2461,9 +2471,11 @@ def sequence_jobs():
                                             yield recast.fit_job(new_states.CUTS[1])
                                             yield domain_capture.job(new_states.CUTS[1])
                                             yield domain_fit.fit_job(new_states.CUTS[1])
+                                            yield record_order.capture_job(new_states.CUTS[1])
                                             yield from recast.jobs(new_states.CUTS[1])
                                             yield from domain_trial.jobs(new_states.CUTS[1])
                                             yield from domain_fit.jobs(new_states.CUTS[1])
+                                            yield from order_distill.jobs(new_states.CUTS[1])
                                             yield from recast_trial.jobs(new_states.CUTS[1])
                                             yield locator_capture.job(new_states.CUTS[1])
                                             yield from locator.jobs(new_states.CUTS[1])

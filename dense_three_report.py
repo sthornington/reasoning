@@ -75,6 +75,7 @@ import dense_three_narrow_report as narrow_width
 import dense_three_nuisance_report as nuisance
 import dense_three_offset_report as offsets
 import dense_three_opening as opening
+import dense_three_order_report as record_order
 import dense_three_phase_report as phase_study
 import dense_three_plane_report as plane_study
 import dense_three_port_report as transfers_between_cuts
@@ -247,6 +248,7 @@ def milestones():
     yield from initial_requests.milestones()
     yield from recast.milestones()
     yield from domains.milestones()
+    yield from record_order.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -607,4 +609,5 @@ def report():
         *initial_requests.report(),
         *recast.report(),
         *domains.report(),
+        *record_order.report(),
     ]

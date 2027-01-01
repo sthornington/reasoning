@@ -89276,6 +89276,13 @@ First reply after exactly the required calls in order, or immediately for readin
 
 Two new topics each test 192 histories in 24 groups of eight. Independently vary the requested name on a card, one date digit and an irrelevant card digit. Length stays fixed. Change requires both answers in 144 pairs with different required actions. Stable requires both in 144 pairs where the action stays the same. Groups require all eight. Each topic uses the same 12 held subjects. Pairs overlap within a group and topics differ in record order.
 
+Direct local 120B teacher. First counts the correct opening action. Exact requires the whole response and termination.
+
+| Topic | First | Change | Stable | Group | Exact | Change | Stable | Group |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Oxygen | 143 | 47 | 119 | 0 | 131 | 35 | 113 | 0 |
+| Solar | 126 | 32 | 109 | 0 | 116 | 20 | 103 | 0 |
+
 **plain80**. Original uses the combined topic adjustment. Direct refits the differences among three opening rows. Projected makes these differences insensitive to the mean shifts across 16 calibration topics. Mixed shuffles topics separately inside each matched history before projection. No change to the deployment size or the other rows.
 
 Capture diagnostics before measuring free generation. Gate counts detector passes. Top counts the correct operation with all continuation rows competing before thresholds. Right also requires both thresholds. A correct operation to answer earns no verdict credit.
@@ -89328,6 +89335,38 @@ Exploratory changes in the three opening scores. Move counts positive changes in
 | Solar | mixed | Catalog | Date | 48 | 20 | 17 | 0 | – |
 | Solar | mixed | Catalog | Answer | 48 | 34 | 25 | 6 | – |
 | Solar | mixed | Date | Answer | 48 | 35 | 21 | 0 | 14 |
+
+**Can teacher confidence carry an evidence change across record orders?** [Protocol](ACTIVATIONS.md#can-teacher-confidence-carry-an-evidence-change-across-record-orders).
+
+<a id="can-teacher-confidence-carry-an-evidence-change-across-record-orders"></a>
+
+Move the observation from last to first or first to last, holding the question, records, answers and token count fixed. Original oxygen uses last and original solar uses first. The 120B teacher receives the same history with a 24-token allowance. First action counts the source or an attempt to answer. The following columns require a complete exact reply and stop. Each topic has 96 catalog, 48 date and 48 verdict cases, 144 changed and 144 stable pairs, and 24 groups.
+
+| Topic | Observation | First action | Catalog | Date | Answer | Total | Change | Stable | Groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Oxygen | Last | 143 | 96 | 0 | 35 | 131 | 35 | 113 | 0 |
+| Solar | First | 126 | 96 | 2 | 18 | 116 | 20 | 103 | 0 |
+
+**plain80**. Original and the three previously frozen edits. Move counts a positive margin shift toward the new action. Larger also exceeds the unrelated digit change at both endpoints. Both requires the correct first rank among the three openings at both endpoints. Each is out of 144 overlapping pairs. Conditional compares the date effect with and without the requested card over 48 pairs. These are score diagnostics before generation.
+
+| Topic | Observation | Write | Move | Larger | Both | Conditional |
+|---|---|---|---:|---:|---:|---:|
+| Oxygen | Last | original | 133 | 118 | 0 | 22 |
+| Solar | First | original | 93 | 72 | 6 | 15 |
+| Oxygen | Last | direct | 142 | 133 | 0 | 27 |
+| Solar | First | direct | 89 | 63 | 8 | 15 |
+| Oxygen | Last | projected | 143 | 135 | 0 | 27 |
+| Solar | First | projected | 90 | 65 | 6 | 15 |
+| Oxygen | Last | mixed | 140 | 135 | 0 | 28 |
+| Solar | First | mixed | 89 | 63 | 6 | 14 |
+| Oxygen | First | original | 120 | 96 | 0 | 22 |
+| Solar | Last | original | 116 | 88 | 0 | 12 |
+| Oxygen | First | direct | 122 | 108 | 0 | 24 |
+| Solar | Last | direct | 130 | 108 | 3 | 18 |
+| Oxygen | First | projected | 121 | 102 | 0 | 24 |
+| Solar | Last | projected | 132 | 104 | 10 | 18 |
+| Oxygen | First | mixed | 124 | 110 | 0 | 24 |
+| Solar | Last | mixed | 130 | 107 | 10 | 18 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

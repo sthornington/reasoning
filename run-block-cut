@@ -365,6 +365,14 @@ elif [[ "${1:-}" == "--strong-fit" ]]; then
     script=dense_three_margin_control.py
     ram=2500m
     shift
+elif [[ "${1:-}" == "--record-order-fit" ]]; then
+    script=dense_three_order_distill.py
+    ram=4600m
+    shift
+elif [[ "${1:-}" == "--record-orders" ]]; then
+    script=dense_three_record_order.py
+    ram=2900m
+    shift
 elif [[ "${1:-}" == "--domain-fit" ]]; then
     script=dense_three_domain_fit.py
     ram=4200m

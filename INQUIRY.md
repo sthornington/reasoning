@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 515 MB student matched 10 of 188 teacher searches](#did-matching-topics-improve-independent-searches)** and lost five that another edit handled. In a [fresh test with matched evidence](#why-can-the-scores-move-correctly-while-the-model-never-changes-its-action), the score moved in the right direction on 142 of 144 oxygen comparisons without a single correct change of action.
+**[Record order changed the 515 MB student's sensitivity to new evidence.](#does-record-order-change-how-the-student-uses-evidence)** The direct 120B teacher itself got only 2 of 96 date requests right in the new panel. On [independent searches](#did-matching-topics-improve-independent-searches) the best topic edit kept 10 of the teacher’s 188 successes.
 
 ## How the student reached 712.7 MB
+
+**[The 515 MB student matched 10 of 188 teacher searches](#did-matching-topics-improve-independent-searches)** and lost five that another edit handled. In a [fresh test with matched evidence](#why-can-the-scores-move-correctly-while-the-model-never-changes-its-action), the score moved in the right direction on 142 of 144 oxygen comparisons without a single correct change of action.
 
 **[One detector row recovered 51 of 120 previously blocked rainfall actions.](#why-did-every-rainfall-question-fail)** Only four of 60 evidence changes got the right action on both sides. [Independent search](#can-the-student-finish-a-request-on-its-own) remains far behind the teacher. The 491 MB student kept [877 of 1,202 two-record decisions](#did-the-answer-format-repair-transfer-to-491-mb).
 
@@ -3089,6 +3091,19 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Does record order change how the student uses evidence?
+
+**Moving the observation after both catalog cards improved the response to evidence in both topics.** We swapped the lines within each of the same 384 histories. Every name, question, card, date and expected action stayed fixed. Both orders used the same number of tokens. We reloaded the existing weights without training on the new order.
+
+| Direct refit, out of 144 changed-action pairs | Right shift with observation first | Right shift with observation last | Both actions right with observation first | Both actions right with observation last |
+|---|---:|---:|---:|---:|
+| Oxygen | 122 | 142 | 0 | 0 |
+| Solar | 89 | 130 | 8 | 3 |
+
+A right shift means that the new action gained ground against the old one. Both actions right means each ranked first on its own side among the three opening scores. On solar the better response to evidence came with fewer correct changes of action. The preference for a catalog lookup remained strong. These are exploratory measurements on the same 12 subjects and overlapping pairs.
+
+**The 120B teacher also struggled with a one-digit date mismatch.** In the original order the direct teacher completed 247 of 384 responses. It got all 192 catalog requests right, just two of 96 date requests and 53 of 96 verdicts. In the other 94 date cases it issued 82 catalog requests and 12 verdicts. None of the 48 groups had eight correct replies. The next fit compares learning from this teacher's confidence on separate training subjects with learning the correct actions directly. [Read the order comparison](reports/cognition.md#can-teacher-confidence-carry-an-evidence-change-across-record-orders) and [the distillation protocol](ACTIVATIONS.md#can-teacher-confidence-carry-an-evidence-change-across-record-orders).
 
 ### Did matching topics improve independent searches?
 

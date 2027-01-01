@@ -126,6 +126,7 @@ class RefreshTests(TestCase):
             initial_requests=SimpleNamespace(milestones=list, report=list),
             recast=SimpleNamespace(milestones=list, report=list),
             domains=SimpleNamespace(milestones=list, report=list),
+            record_order=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],
