@@ -963,6 +963,7 @@ def sequence_jobs():
                             import dense_three_digit_path as digit_path
                             import dense_three_digit_trial as digit_trials
                             import dense_three_direct_reference as short_reference
+                            import dense_three_direction as direction_row
                             import dense_three_donor as premise_donor
                             import dense_three_donor_fit as premise_fit
                             import dense_three_donor_guard as premise_guard
@@ -2397,15 +2398,19 @@ def sequence_jobs():
                                             yield answer_layout.build_job()
                                             layout_checks = list(answer_layout.jobs(new_states.CUTS[0]))
                                             yield from (j for j in layout_checks if not j.key.startswith("layout-guard-"))
+                                            direction_checks = list(direction_row.jobs(new_states.CUTS[0]))
+                                            yield from (j for j in direction_checks if not j.key.startswith("direction-guard-"))
                                             yield from alphabet.jobs(new_states.CUTS[1])
                                             yield from session_worker.jobs(new_states.CUTS[1])
                                             yield from (j for j in layout_checks if j.key.startswith("layout-guard-"))
+                                            yield from (j for j in direction_checks if j.key.startswith("direction-guard-"))
                                             yield single_calibration.job(new_states.CUTS[1])
                                             yield command_probe.job(new_states.CUTS[1])
                                             yield command_capture.job(new_states.CUTS[1])
                                             yield from command_trial.jobs(new_states.CUTS[1])
                                             yield answer_steps.job(new_states.CUTS[1])
                                             yield from answer_layout.jobs(new_states.CUTS[1])
+                                            yield from direction_row.jobs(new_states.CUTS[1])
                                             yield from (j for j in compact_checks if j.key.startswith("absorb-reword-"))
                                             yield from budget_sessions
                                             yield from delivery_tools.jobs()

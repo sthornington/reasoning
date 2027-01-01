@@ -120,6 +120,7 @@ class RefreshTests(TestCase):
             command_fit=SimpleNamespace(milestones=list, report=list),
             answer_steps=SimpleNamespace(milestones=list, report=list),
             answer_layout=SimpleNamespace(milestones=list, report=list),
+            rule_direction=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],
