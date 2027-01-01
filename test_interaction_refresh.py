@@ -66,6 +66,7 @@ class RefreshTests(TestCase):
             preference_study=SimpleNamespace(milestones=list, report=list),
             selection_study=SimpleNamespace(milestones=list, report=list),
             weather_study=SimpleNamespace(milestones=list, report=list),
+            phase_study=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

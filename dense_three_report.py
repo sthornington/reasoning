@@ -39,6 +39,7 @@ import dense_three_name_report as name_study
 import dense_three_nuisance_report as nuisance
 import dense_three_offset_report as offsets
 import dense_three_opening as opening
+import dense_three_phase_report as phase_study
 import dense_three_preference_report as preference_study
 import dense_three_prefix_report as prefixes
 import dense_three_presence_report as presence
@@ -128,6 +129,7 @@ def milestones():
     yield from preference_study.milestones()
     yield from selection_study.milestones()
     yield from weather_study.milestones()
+    yield from phase_study.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -428,4 +430,5 @@ def report():
         *preference_study.report(),
         *selection_study.report(),
         *weather_study.report(),
+        *phase_study.report(),
     ]

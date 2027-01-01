@@ -970,6 +970,7 @@ def sequence_jobs():
                             import dense_three_offset_teacher as premise_reference
                             import dense_three_offset_trial as premise_offset
                             import dense_three_opening as three_opening
+                            import dense_three_phase_trial as phase_trial
                             import dense_three_preference_trial as preference_trial
                             import dense_three_prefix_fit as selector_prefix_fit
                             import dense_three_prefix_lock as selector_prefix_lock
@@ -2186,16 +2187,20 @@ def sequence_jobs():
                                             yield preference_trial.fresh.job()
                                             yield from request_trial.jobs(request_trial.DIRECT)
                                             yield from weather_replay.jobs()
+                                            yield phase_trial.fit.job()
                                             yield from request_trial.jobs(request_trial.TOOLS)
                                             yield from preference_trial.jobs(preference_trial.NEW)
                                             yield preference_trial.fresh.reference_job()
                                             yield from selection_trial.jobs(selection_trial.NEW)
+                                            yield from phase_trial.jobs(phase_trial.DIRECT)
+                                            yield from phase_trial.jobs(phase_trial.WIND)
                                             yield action_teacher.job()
                                             yield action_trial.fit.job()
                                             yield request_trace.data.teacher_job()
                                             yield from preference_trial.jobs(preference_trial.KNOWN)
                                             yield from preference_trial.jobs(preference_trial.TOOLS)
                                             yield from selection_trial.jobs(selection_trial.TOOLS)
+                                            yield from phase_trial.jobs(phase_trial.TOOLS)
                                             yield from word_patch.jobs()
                                             yield from word_trial.jobs(word_trial.NEW)
                                             yield word_trial.fresh.reference_job()
@@ -2210,6 +2215,7 @@ def sequence_jobs():
                                             yield from action_trial.jobs(action_trial.WIND)
                                             yield from action_trial.jobs(action_trial.TRANSFER)
                                             yield from request_trial.jobs(request_trial.TRANSFER)
+                                            yield from phase_trial.jobs(phase_trial.TRANSFER)
                                             yield from word_trial.jobs(word_trial.TOOLS)
                                             yield from key_trial.jobs(key_trial.DIRECT)
                                             yield from general_tests[2:]
