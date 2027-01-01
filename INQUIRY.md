@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The student reacted to 376 of 384 date changes at block 13 but classified both dates correctly on only 25 pairs.](#where-does-the-student-detect-a-missing-record)** The [55 gains from the earlier projection](#why-did-the-three-row-edit-help-finish-requests) all came from completing requests. [Learning from differences in teacher scores](#did-learning-changes-in-teacher-confidence-improve-full-replies) added one complete reply over copying its scores.
+**[The 515 MB model kept 26 of 188 teacher searches, up from 10.](#did-the-easier-catalog-requests-help-independent-search)** It made eight more unnecessary calls on the 48 reading controls and solved none of them. [A layer comparison](#where-does-the-student-detect-a-missing-record) found stronger evidence of sensitivity to changes than of usable decisions.
 
 ## How the student reached 712.7 MB
+
+**[The student reacted to 376 of 384 date changes at block 13 but classified both dates correctly on only 25 pairs.](#where-does-the-student-detect-a-missing-record)** The [55 gains from the earlier projection](#why-did-the-three-row-edit-help-finish-requests) all came from completing requests. [Learning from differences in teacher scores](#did-learning-changes-in-teacher-confidence-improve-full-replies) added one complete reply over copying its scores.
 
 **[The 515 MB student completed 118 requests instead of 52 when we stopped three opening choices from competing with later words.](#why-did-the-three-row-edit-help-finish-requests)** The opening actions stayed identical. No date request or verdict succeeded. On [independent searches](#did-matching-topics-improve-independent-searches), the best tested edit still kept only 10 of 188 teacher successes.
 
@@ -3101,6 +3103,21 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did the easier catalog requests help independent search?
+
+**The 515 MB model kept 26 of the teacher's 188 successful searches, up from 10.** The simplest refit of three opening rows added 17 teacher successes and lost one. It still missed 162 searches the teacher solved and all 48 reading controls. The refit left deployment size unchanged.
+
+| Edit | Correct first request / 192 | Reached a reply after the required calls / 192 | Exact search / 192 | Needless calls with evidence supplied / 48 |
+|---|---:|---:|---:|---:|
+| Original | 106 | 63 | 10 | 19 |
+| Direct refit | 122 | 87 | 26 | 27 |
+| Project out topic differences | 120 | 85 | 24 | 28 |
+| Shuffle topics before projection | 121 | 86 | 24 | 26 |
+
+On supplied histories the projection had beaten the direct refit by 107 exact replies to 76. That ranking reversed on independent searches. Projecting away topic differences tied the shuffled control in total search successes. The direct refit made eight more unnecessary calls on the reading controls. Improving one step can make the model more likely to ask for evidence it already has.
+
+We used the same independent sessions and verified complete rollback. These are repeated development tests. [See all actions, teacher gains and losses](reports/cognition.md#can-three-rows-separate-missing-evidence-from-a-change-of-subject) and [the smaller readout test](ACTIVATIONS.md#can-two-residual-projections-replace-three-opening-rows-in-the-file).
 
 ### Where does the student detect a missing record?
 

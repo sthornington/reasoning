@@ -89395,6 +89395,41 @@ Generation time includes 16 repeated prompts. RSS reports peak host process memo
 | projected | 15.00 | 818.8 |
 | mixed | 15.45 | 818.6 |
 
+First actions on 240 independent evidence sessions. First and Grounded count correct first requests and correct grounded outcomes on 192 searches. Unneeded counts calls on 48 reading controls. Seconds cover model generation. The unmodified file repeated the earlier sessions and all histories reproduced on rollback.
+
+| Write | Web | Facts | Invalid | Other parsed action | First | Grounded | Unneeded | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 5 | 142 | 78 | 15 | 106 | 12 | 19 | 23.35 |
+| direct | 5 | 178 | 49 | 8 | 122 | 31 | 27 | 23.91 |
+| projected | 5 | 178 | 50 | 7 | 120 | 29 | 28 | 23.86 |
+| mixed | 6 | 175 | 49 | 10 | 121 | 29 | 26 | 23.67 |
+
+Complete searches and matched reading outcomes. Gained and Lost are relative to Original on the same direct teacher successes.
+
+| Task | Write | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| search | original | 10 | 188 | 10 | 178 | 0 | 0 |
+| reading | original | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | direct | 26 | 188 | 26 | 162 | 17 | 1 |
+| reading | direct | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | projected | 24 | 188 | 24 | 164 | 15 | 1 |
+| reading | projected | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | mixed | 24 | 188 | 24 | 164 | 15 | 1 |
+| reading | mixed | 0 | 48 | 0 | 48 | 0 | 0 |
+
+First reply after exactly the required calls in order, or immediately for reading. Ended counts replies that reached the stop token. Extra counts new tool calls. Verdict counts a leading YES or NO with a word boundary. Right counts correct leading verdicts. Card and Magnitude count the required fields anywhere as separate items, allowing equivalent numeric values for magnitude. Each search subset depends on the model's own calls. These partial diagnostics earn no credit.
+
+| Task | Write | Replies | Ended | Extra | Verdict | Right | Card | Magnitude |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| search | original | 63 | 62 | 6 | 56 | 34 | 22 | 42 |
+| reading | original | 48 | 48 | 19 | 20 | 8 | 1 | 16 |
+| search | direct | 87 | 86 | 5 | 82 | 49 | 44 | 70 |
+| reading | direct | 48 | 48 | 27 | 12 | 6 | 0 | 8 |
+| search | projected | 85 | 84 | 6 | 79 | 46 | 41 | 66 |
+| reading | projected | 48 | 48 | 28 | 11 | 6 | 0 | 7 |
+| search | mixed | 86 | 85 | 5 | 81 | 47 | 42 | 68 |
+| reading | mixed | 48 | 48 | 26 | 15 | 7 | 0 | 10 |
+
 **Can teacher confidence carry an evidence change across record orders?** [Protocol](ACTIVATIONS.md#can-teacher-confidence-carry-an-evidence-change-across-record-orders).
 
 <a id="can-teacher-confidence-carry-an-evidence-change-across-record-orders"></a>
@@ -89745,6 +89780,25 @@ Apply the two signed rows in sequence to each prompt. Labels uses exact signs. T
 | teacher | Reordered | 192 | 2 | 0 | 194 | 2 | 192 | 0 | 95 | 200 |
 | rotated | Initial | 184 | 20 | 7 | 211 | 23 | 197 | 0 | 86 | 205 |
 | rotated | Reordered | 192 | 1 | 1 | 194 | 3 | 192 | 0 | 104 | 195 |
+
+**Can two residual projections replace three opening rows in the file?** [Protocol](ACTIVATIONS.md#can-two-residual-projections-replace-three-opening-rows-in-the-file).
+
+<a id="can-two-residual-projections-replace-three-opening-rows-in-the-file"></a>
+
+Omit uses the three original opening rows on the first token only. Floor also removes the minimum score at that step. Three limits that competition to the opening actions. The smaller files remove those rows physically and read blocks 11 and 13. Labels uses exact interventions. Teacher and Rotated use the changes in the teacher’s scores or changes shifted by a group. Negate-card and Negate-date reverse one entire row of Labels. All retain the same detector, comparison and continuation mechanism.
+
+**plain80**. Total includes the base file, adapter and decision head. Savings compare with Omit. These are file sizes and changes in the number of stored coefficients. They exclude the executable and do not imply smaller runtime memory.
+
+| Write | Head bytes | Total bytes | Fewer coefficients | Fewer bytes |
+|---|---:|---:|---:|---:|
+| omit | 1036324 | 515256100 | 0 | 0 |
+| floor | 1036324 | 515256100 | 0 | 0 |
+| three | 1036324 | 515256100 | 0 | 0 |
+| labels | 957492 | 515177268 | 19710 | 78832 |
+| teacher | 957492 | 515177268 | 19710 | 78832 |
+| rotated | 957492 | 515177268 | 19710 | 78832 |
+| negate-card | 957492 | 515177268 | 19710 | 78832 |
+| negate-date | 957492 | 515177268 | 19710 | 78832 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
