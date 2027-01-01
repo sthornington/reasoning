@@ -110,6 +110,7 @@ import dense_three_span_report as span
 import dense_three_stock_report as stock_study
 import dense_three_stop_report as stop
 import dense_three_stream_report as stream_width
+import dense_three_subject_report as subject
 import dense_three_sum_report as sum_study
 import dense_three_syntax_report as wording_factors
 import dense_three_tail_report as continuation
@@ -263,6 +264,7 @@ def milestones():
     yield from evidence_means.milestones()
     yield from month.milestones()
     yield from repeat_vectors.milestones()
+    yield from subject.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -631,4 +633,5 @@ def report():
         *evidence_means.report(),
         *month.report(),
         *repeat_vectors.report(),
+        *subject.report(),
     ]

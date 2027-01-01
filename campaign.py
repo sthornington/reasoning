@@ -1104,6 +1104,10 @@ def sequence_jobs():
                             import dense_three_span_trial as span_trial
                             import dense_three_stop as three_stop
                             import dense_three_stream_trial as streamed
+                            import dense_three_subject_capture as subject_map
+                            import dense_three_subject_fit as subject_fit
+                            import dense_three_subject_runner as subject_run
+                            import dense_three_subject_trial as subject_trial
                             import dense_three_sum_cases as sum_inputs
                             import dense_three_sum_fit as removal_fit
                             import dense_three_sum_trial as removal_transfer
@@ -2483,8 +2487,14 @@ def sequence_jobs():
                                             repeat_tests = list(repeat_trial.jobs(new_states.CUTS[0]))
                                             yield from repeat_tests[:2]
                                             yield from mean_tests[1:7]
+                                            yield subject_run.job()
+                                            yield subject_map.job(new_states.CUTS[0])
+                                            yield subject_fit.job(new_states.CUTS[0])
+                                            subject_tests = list(subject_trial.jobs(new_states.CUTS[0]))
+                                            yield from subject_tests[:4]
                                             yield from month_trial.jobs(new_states.CUTS[0])
                                             yield from repeat_tests[2:7]
+                                            yield from subject_tests[4:9]
                                             yield from repeat_month.jobs(new_states.CUTS[0])
                                             missing_checks = list(domain_fit.jobs(new_states.CUTS[0]))
                                             yield from (j for j in missing_checks if not j.key.startswith("domain-guard-"))
@@ -2495,6 +2505,7 @@ def sequence_jobs():
                                             yield from evidence_tests[10:19]
                                             yield from mean_tests[7:13]
                                             yield from repeat_tests[7:14]
+                                            yield from subject_tests[9:18]
                                             yield from (j for j in layout_checks if j.key.startswith("layout-guard-"))
                                             yield from (j for j in direction_checks if j.key.startswith("direction-guard-"))
                                             yield from (j for j in locator_checks if j.key.startswith("locator-guard-"))
@@ -2508,6 +2519,7 @@ def sequence_jobs():
                                             yield from evidence_tests[19:]
                                             yield from mean_tests[13:]
                                             yield from repeat_tests[14:]
+                                            yield from subject_tests[18:]
                                             yield single_calibration.job(new_states.CUTS[1])
                                             yield command_probe.job(new_states.CUTS[1])
                                             yield command_capture.job(new_states.CUTS[1])
@@ -2536,7 +2548,10 @@ def sequence_jobs():
                                             yield from month_trial.jobs(new_states.CUTS[1])
                                             yield repeat_scores.job(new_states.CUTS[1])
                                             yield repeat_fit.job(new_states.CUTS[1])
+                                            yield subject_map.job(new_states.CUTS[1])
+                                            yield subject_fit.job(new_states.CUTS[1])
                                             yield from repeat_trial.jobs(new_states.CUTS[1])
+                                            yield from subject_trial.jobs(new_states.CUTS[1])
                                             yield from repeat_month.jobs(new_states.CUTS[1])
                                             yield from recast_trial.jobs(new_states.CUTS[1])
                                             yield locator_capture.job(new_states.CUTS[1])

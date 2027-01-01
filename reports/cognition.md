@@ -89891,6 +89891,46 @@ Action type predicted by the two stored rows on a single prompt. This omits the 
 | teacher | Initial | 192 | 11 | 16 | 219 | 29 | 202 | 1 |
 | teacher | Reordered | 184 | 8 | 14 | 206 | 19 | 191 | 0 |
 
+Each order repeats 384 questions. First counts correct opening actions. The three action columns require exact text and termination. Gained and Lost count changes on the same teacher successes relative to Labels. The earlier two-row baseline repeated on both orders, all comparison traces matched and rollback reproduced all 768 replies. All arms with the same first token also produced the same continuation.
+
+| Order | Write | First | Catalog | Date | Verdict | Exact | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Initial | labels | 209 | 118 | 3 | 0 | 121 | 247 | 118 | 129 | 0 | 0 |
+| Reordered | labels | 199 | 120 | 0 | 0 | 120 | 263 | 119 | 144 | 0 | 0 |
+| Initial | project | 215 | 118 | 0 | 2 | 120 | 247 | 120 | 127 | 2 | 0 |
+| Reordered | project | 203 | 112 | 0 | 2 | 114 | 263 | 111 | 152 | 0 | 8 |
+| Initial | shuffled | 180 | 95 | 7 | 2 | 104 | 247 | 97 | 150 | 2 | 23 |
+| Reordered | shuffled | 206 | 120 | 0 | 2 | 122 | 263 | 119 | 144 | 0 | 0 |
+| Initial | differences | 192 | 118 | 0 | 0 | 118 | 247 | 118 | 129 | 0 | 0 |
+| Reordered | differences | 192 | 120 | 0 | 0 | 120 | 263 | 119 | 144 | 0 | 0 |
+| Initial | teacher | 208 | 118 | 0 | 2 | 120 | 247 | 120 | 127 | 2 | 0 |
+| Reordered | teacher | 202 | 113 | 1 | 2 | 116 | 263 | 112 | 151 | 0 | 7 |
+
+Exact paired replies out of 288 changed and 288 stable pairs per order. Groups require all eight replies in a group of related histories, out of 48 groups.
+
+| Order | Write | Exact | Change | Stable | Groups |
+|---|---|---:|---:|---:|---:|
+| Initial | labels | 121 | 0 | 118 | 0 |
+| Reordered | labels | 120 | 0 | 120 | 0 |
+| Initial | project | 120 | 2 | 118 | 0 |
+| Reordered | project | 114 | 2 | 113 | 0 |
+| Initial | shuffled | 104 | 5 | 96 | 0 |
+| Reordered | shuffled | 122 | 2 | 121 | 0 |
+| Initial | differences | 118 | 0 | 117 | 0 |
+| Reordered | differences | 120 | 0 | 120 | 0 |
+| Initial | teacher | 120 | 2 | 118 | 0 |
+| Reordered | teacher | 116 | 3 | 113 | 0 |
+
+Seconds cover generation across both orders and the repeated controls. RSS is peak host process memory in MiB.
+
+| Write | Seconds | RSS |
+|---|---:|---:|
+| labels | 27.57 | 818.6 |
+| project | 28.08 | 818.6 |
+| shuffled | 29.75 | 818.6 |
+| differences | 26.47 | 818.6 |
+| teacher | 27.18 | 818.5 |
+
 **Do the two evidence rows generalize when the wrong month comes earlier?** [Protocol](ACTIVATIONS.md#do-the-two-evidence-rows-generalize-when-the-wrong-month-comes-earlier).
 
 <a id="do-the-two-evidence-rows-generalize-when-the-wrong-month-comes-earlier"></a>
@@ -89944,6 +89984,45 @@ Predicted action from the two scores alone, before the detector, vocabulary and 
 | teacher | Reordered | 176 | 40 | 75 | 291 | 127 | 229 | 10 |
 | rotated | Initial | 176 | 72 | 88 | 336 | 212 | 256 | 30 |
 | rotated | Reordered | 176 | 44 | 72 | 292 | 128 | 228 | 10 |
+
+**Can the student locate a date by binding it to the requested subject?** [Protocol](ACTIVATIONS.md#can-the-student-locate-a-date-by-binding-it-to-the-requested-subject).
+
+<a id="can-the-student-locate-a-date-by-binding-it-to-the-requested-subject"></a>
+
+Match uses a single key to select the date. Joint learns how activations at the requested name relate to the location of its date, then uses that location for both the opening comparison and copying. Read changes only the comparison. Copy changes only the copying position. Freeze holds the original position constant as the reply grows. Lag assumes a seven-token distance after the strongest two-token match. Other learns to select the distractor card. Shift displaces Joint by one token.
+
+**plain80**. Count only the coefficients used to locate the date. Total bytes include the whole deployment. Negative savings indicate growth.
+
+| Write | Coefficients | Head bytes | Total bytes | Bytes saved |
+|---|---:|---:|---:|---:|
+| match | 2816 | 935020 | 515154796 | 0 |
+| joint | 64 | 924012 | 515143788 | 11008 |
+| read | 2880 | 935276 | 515155052 | -256 |
+| copy | 2880 | 935276 | 515155052 | -256 |
+| freeze | 2816 | 935020 | 515154796 | 0 |
+| lag | 64 | 924012 | 515143788 | 11008 |
+| other | 64 | 924012 | 515143788 | 11008 |
+| shift | 64 | 924012 | 515143788 | 11008 |
+
+The requested card is present in 768 training and 192 histories per evaluation order. Half contain the wrong observation month. Target requires the actual location in the requested card, even if two dates have identical digits. Other counts selections of the distractor card. Mismatch and Equal split Target by whether the observation month matches.
+
+| Locator | Order | Target | Other | Mismatch | Equal |
+|---|---|---:|---:|---:|---:|
+| match | Train | 384 | 370 | 192 | 192 |
+| match | Initial | 48 | 0 | 24 | 24 |
+| match | Reordered | 48 | 8 | 24 | 24 |
+| joint | Train | 756 | 8 | 378 | 378 |
+| joint | Initial | 184 | 8 | 92 | 92 |
+| joint | Reordered | 184 | 8 | 92 | 92 |
+| lag | Train | 628 | 0 | 314 | 314 |
+| lag | Initial | 184 | 0 | 92 | 92 |
+| lag | Reordered | 184 | 0 | 92 | 92 |
+| other | Train | 59 | 642 | 29 | 30 |
+| other | Initial | 20 | 104 | 10 | 10 |
+| other | Reordered | 18 | 112 | 9 | 9 |
+| shift | Train | 0 | 0 | 0 | 0 |
+| shift | Initial | 0 | 0 | 0 | 0 |
+| shift | Reordered | 0 | 0 | 0 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

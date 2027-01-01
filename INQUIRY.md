@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Looking for repeated activations raised exact replies from 241 to 283 out of 768.](#does-looking-for-repeated-activations-help-the-student-act-on-changed-evidence)** The 515 MB student gained 15 teacher successes and lost 14. It answered both sides of 34 evidence changes correctly, up from zero. [Independent search](#did-the-easier-catalog-requests-help-independent-search) remains the larger test.
+**[The 515 MB model improved from 283 to 382 correct replies out of 768.](#can-the-student-find-the-date-on-the-right-card)** It recovered nine teacher successes and lost none in this comparison. The gain came from requesting the right month. A fixed seven-token shortcut tied the learned locator for finding the correct position. [Independent search](#did-the-easier-catalog-requests-help-independent-search) remains a separate test.
 
 ## How the student reached 712.7 MB
+
+**[Looking for repeated activations raised exact replies from 241 to 283 out of 768.](#does-looking-for-repeated-activations-help-the-student-act-on-changed-evidence)** The 515 MB student gained 15 teacher successes and lost 14. It answered both sides of 34 evidence changes correctly, up from zero. [Independent search](#did-the-easier-catalog-requests-help-independent-search) remains the larger test.
 
 **[The 120B teacher solved 814 of 1,152 histories on two new topics.](#how-reliable-is-the-teacher-when-the-month-changes)** Moving the observation to the end cost the teacher 94 correct replies and gained 14. The [515 MB student’s best independent search result](#did-the-easier-catalog-requests-help-independent-search) remains 26 of 188 teacher successes.
 
@@ -3107,6 +3109,40 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Can the student find the date on the right card?
+
+**The 515 MB student completed 382 of 768 supplied replies, up from 283.** It retained 247 of the teacher’s 510 successes, picking up nine and dropping none relative to the previous activation match. The entire net gain came from date requests. These are the same 384 histories under two record orders.
+
+| Measure | Activation match | New date location |
+|---|---:|---:|
+| Correct opening | 543 | 622 |
+| Exact catalog request | 224 | 224 |
+| Exact date request | 39 | 138 |
+| Exact verdict | 20 | 20 |
+| Both sides of a change out of 576 | 34 | 121 |
+| Complete groups out of 96 | 2 | 4 |
+| Missed teacher successes | 272 | 263 |
+
+The new weights score where to look relative to the requested subject. For each candidate position the model examines how closely the preceding 16 positions resemble the name at two different layers. We used the selected location to decide whether a month matched and to copy the date. The earlier baseline reproduced both orders. Repeated replies and upstream comparison traces matched. The separate reading and copying interventions, remaining controls, rollback and independent sessions are additional checks.
+
+**The layout is a serious confound.** The old pointer located the actual card date in 48 of 192 cases per order. The learned replacement found 184, as did simply looking seven tokens past the strongest name match. Those positions are scored against the actual card, even when the observation shares the same date. The [earlier digit check](#does-looking-for-repeated-activations-help-the-student-act-on-changed-evidence) accepted a matching month anywhere. Altering the order of fields within a card can distinguish a layout shortcut from a more general ability.
+
+The new projection has 64 coefficients versus 2,816. Deployment fell by 11,008 bytes to 515,143,788. Generation including repeats took 32.62 seconds compared with 31.66 seconds in this run. Both used 818.5 MiB peak host process memory. [Location measurements](reports/cognition.md#can-the-student-locate-a-date-by-binding-it-to-the-requested-subject) · [Protocol](ACTIVATIONS.md#can-the-student-locate-a-date-by-binding-it-to-the-requested-subject).
+
+### Did removing differences between questions improve the answers?
+
+**The 515 MB student chose ten more correct openings and finished seven fewer replies.** We removed 191 directions from the training activations before fitting the two decision rows. The shuffled control removed the same number after mixing the groups. Each file had the same size. The earlier replies and comparison traces reproduced, and rollback passed.
+
+| Training method | Correct opening out of 768 | Exact reply | Both sides of change out of 576 | Teacher successes out of 510 |
+|---|---:|---:|---:|---:|
+| Individual labels | 408 | 241 | 0 | 237 |
+| Remove directions of the question averages | 418 | 234 | 4 | 231 |
+| Same removal after shuffling | 386 | 226 | 7 | 216 |
+| Train on differences alone | 384 | 238 | 0 | 237 |
+| Removal with teacher weighting | 410 | 236 | 5 | 232 |
+
+The projected rows recovered two teacher successes in the first order and lost eight in the other. The shuffled control even solved more changes on both sides. On this panel the result gives no reason to favor projection for preserving the teacher’s successes. [Full comparison](reports/cognition.md#can-the-evidence-rows-ignore-a-questions-starting-score).
 
 ### Does looking for repeated activations help the student act on changed evidence?
 
