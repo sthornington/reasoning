@@ -223,6 +223,9 @@ elif [[ "${1:-}" == "--scale-pack" ]]; then
     script=dense_scale_pack.py
     ram=6g
     shift
+elif [[ "${1:-}" == "--three-coverage" ]]; then
+    script=dense_three_coverage.py
+    shift
 elif [[ "${1:-}" == "--three-bridge" ]]; then
     script=dense_three_bridge.py
     shift

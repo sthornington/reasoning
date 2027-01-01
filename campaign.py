@@ -901,6 +901,7 @@ def sequence_jobs():
                             import dense_three_bridge as three_bridge
                             import dense_three_bridge_tools as bridge_tools
                             import dense_three_confirm as confirm_gate
+                            import dense_three_coverage as three_coverage
                             import dense_three_delivery as three_delivery
                             import dense_three_gain as three_gain
                             import dense_three_gate as three_gate
@@ -1944,6 +1945,7 @@ def sequence_jobs():
                                             yield gate_checks[11]
                                             yield from bridge_width.jobs()
                                             yield from bridge_evidence[2:]
+                                            yield from three_coverage.jobs()
                                             yield from card_checks[4:6]
                                             yield from swaps[4:]
                                             yield from lookup_trial.jobs(lookup_trace.SMALL, lookup_trial.service.SERVED)

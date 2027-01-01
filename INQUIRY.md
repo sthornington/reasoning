@@ -2693,6 +2693,21 @@ The [controlled exchange](#where-did-the-useful-calculation-lose-its-effect) pre
 
 **Deployment cost.** The connection adds 2,816 parameters and 11,280 bytes, bringing the weights to 2,278,843,904 parameters and 1,097,903,760 bytes. On the GB10 the runtime reported 1,538.33 MiB of buffers, including 1,358.56 MiB on CUDA. Peak host process memory was 1,374.9 MiB. The measurements overlap. Single-request generation took 19.00 seconds for 800 requests including 32 repeats, compared with 19.16 seconds for the midpoint. A single timing run cannot establish a speed improvement. This implementation has not been tested on a Mac. [See the protocol](ACTIVATIONS.md#can-a-single-model-deliver-its-own-layer-13-signal-at-the-output) and [all controls](reports/cognition.md).
 
+### What went wrong on inventory and routing?
+
+The original layer 13 reader recognized the answer code on all 768 development prompts. Its premise score was near chance in the two failing families. We expanded the training set from 288 to 1,056 prompts using the 120B teacher's replies on two other draws, including its mistakes. The premise score then ranked the two versions in the right order on all 384 matched pairs. It still put both versions on the same side of the decision threshold in some cases.
+
+| Family | Original premise correct of 192 | Expanded premise correct of 192 | Original sets of 48 | Expanded sets of 48 |
+|---|---:|---:|---:|---:|
+| Inventory | 96 | 139 | 0 | 17 |
+| Routing | 94 | 187 | 0 | 43 |
+| Ordering | 159 | 192 | 20 | 48 |
+| Parcel comparison | 182 | 182 | 38 | 38 |
+
+**This is a forced-choice diagnostic on saved activations.** Updating the instruction and answer code alone took complete sets from 58 to 62 of 192. Updating the premise alone reached 95. Updating both reached 146. Reversing the teacher's premise labels on half the added problems gave 36. The scoring data were excluded from fitting, but the task templates were shared. These scores do not measure a model generating its own answers.
+
+There is a shortcut in the inventory template. The other shelf's count equals the threshold plus the quantity removed. Comparing the starting counts can therefore give the right decision without subtraction. A stronger test needs to vary the other shelf independently and change the quantity removed while holding the starting counts fixed. [Protocol](ACTIVATIONS.md#can-broader-teacher-examples-repair-the-premise-calculation) and [measurements by draw](reports/cognition.md).
+
 ### Did the single connection work on fresh problems?
 
 **Yes, in the same two families.** On a new set of 32 problems, the connection solved 18 complete sets of four, up from zero for each of the three controls. Nine sets were parcel comparisons and nine were ordering problems. No version solved a complete inventory or routing set. Each problem had twelve prompts covering both premises, both question directions and three ways of coding the answer.

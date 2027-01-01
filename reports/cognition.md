@@ -74056,6 +74056,53 @@ Fresh direct comparison with 24 tokens available. These are raw correct counts o
 | Selected | 384 | 206 | 25 | 0 | 0 | 2,278,841,088 | 1,097,892,480 | 5.1 | 2962.9 |
 | Opposite | 384 | 191 | 17 | 0 | 0 | 2,278,841,088 | 1,097,892,480 | 5.1 | 2962.9 |
 
+**Can broader teacher examples repair the premise calculation?** [Protocol](ACTIVATIONS.md#can-broader-teacher-examples-repair-the-premise-calculation). The expanded training set includes two earlier transfer draws. These tests reuse different development problems. Instruction updates both the rule and the answer code. Control flips the premise labels in half of the added problems.
+
+Forced choices on saved layer 13 inputs. Each row has 96 prompts, 48 matched pairs and 24 sets of four. Ordered counts pairs where the positive premise scored higher, even if both estimates fell on the same side of zero. The last two columns use the product of all three estimated factors.
+
+| Draw | Fit | Family | Premise | Rule | Code | Ordered | Correct | Four |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| factor | prior | parcel | 91 | 96 | 96 | 48 | 91 | 19 |
+| factor | prior | inventory | 48 | 60 | 96 | 12 | 46 | 0 |
+| factor | prior | order | 83 | 81 | 96 | 48 | 78 | 12 |
+| factor | prior | route | 49 | 79 | 96 | 8 | 50 | 0 |
+| review | prior | parcel | 91 | 96 | 96 | 48 | 91 | 19 |
+| review | prior | inventory | 48 | 54 | 96 | 10 | 50 | 0 |
+| review | prior | order | 76 | 81 | 96 | 48 | 69 | 8 |
+| review | prior | route | 45 | 83 | 96 | 6 | 48 | 0 |
+| factor | instruction | parcel | 91 | 96 | 96 | 48 | 91 | 19 |
+| factor | instruction | inventory | 48 | 96 | 96 | 12 | 48 | 0 |
+| factor | instruction | order | 83 | 96 | 96 | 48 | 83 | 13 |
+| factor | instruction | route | 49 | 96 | 96 | 8 | 49 | 0 |
+| review | instruction | parcel | 91 | 96 | 96 | 48 | 91 | 19 |
+| review | instruction | inventory | 48 | 96 | 96 | 10 | 48 | 0 |
+| review | instruction | order | 76 | 96 | 96 | 48 | 76 | 11 |
+| review | instruction | route | 45 | 96 | 96 | 6 | 45 | 0 |
+| factor | premise | parcel | 89 | 96 | 96 | 48 | 89 | 17 |
+| factor | premise | inventory | 70 | 60 | 96 | 48 | 54 | 3 |
+| factor | premise | order | 96 | 81 | 96 | 48 | 81 | 12 |
+| factor | premise | route | 95 | 79 | 96 | 48 | 78 | 14 |
+| review | premise | parcel | 93 | 96 | 96 | 48 | 93 | 21 |
+| review | premise | inventory | 69 | 54 | 96 | 48 | 51 | 0 |
+| review | premise | order | 96 | 81 | 96 | 48 | 81 | 13 |
+| review | premise | route | 92 | 83 | 96 | 48 | 79 | 15 |
+| factor | both | parcel | 89 | 96 | 96 | 48 | 89 | 17 |
+| factor | both | inventory | 70 | 96 | 96 | 48 | 70 | 8 |
+| factor | both | order | 96 | 96 | 96 | 48 | 96 | 24 |
+| factor | both | route | 95 | 96 | 96 | 48 | 95 | 23 |
+| review | both | parcel | 93 | 96 | 96 | 48 | 93 | 21 |
+| review | both | inventory | 69 | 96 | 96 | 48 | 69 | 9 |
+| review | both | order | 96 | 96 | 96 | 48 | 96 | 24 |
+| review | both | route | 92 | 96 | 96 | 48 | 92 | 20 |
+| factor | control | parcel | 74 | 96 | 96 | 43 | 74 | 11 |
+| factor | control | inventory | 44 | 96 | 96 | 18 | 44 | 0 |
+| factor | control | order | 56 | 96 | 96 | 33 | 56 | 6 |
+| factor | control | route | 40 | 96 | 96 | 15 | 40 | 1 |
+| review | control | parcel | 61 | 96 | 96 | 48 | 61 | 4 |
+| review | control | inventory | 46 | 96 | 96 | 16 | 46 | 1 |
+| review | control | order | 63 | 96 | 96 | 33 | 63 | 12 |
+| review | control | route | 39 | 96 | 96 | 25 | 39 | 1 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |
