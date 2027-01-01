@@ -75087,6 +75087,33 @@ First failure on a previously successful search. Opening, Request, Sequence and 
 
 Training diagnostics. The detector accepted 1128 of 1,128 command states, 0 of 1,632 unrelated states and 384 of 384 additional openings. The refitted action rows chose the intended category on 384 of 384 additional openings.
 
+Replicated all 1,224 outputs of Compare and restored them after the edits. On the same 192 comparisons, Search is a needless lookup. Other is an unrecognized opening. Wrong counts the wrong verdict and Detail counts a correct verdict with an incomplete or incorrect remainder. Whole requires the full independent decision. Reading and Threshold require both sides of the change out of 48 pairs each. Eight requires all changes for a subject and wording, out of 24.
+
+| Head | Search | Other | Wrong | Detail | Whole | Reading | Threshold | Eight |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| prior | 85 | 0 | 0 | 18 | 89 | 20 | 20 | 8 |
+| gate | 85 | 0 | 0 | 18 | 89 | 20 | 20 | 8 |
+| mix | 0 | 0 | 0 | 38 | 154 | 38 | 38 | 18 |
+| both | 0 | 0 | 0 | 38 | 154 | 38 | 38 | 18 |
+
+Whole commands on the same 48 previous histories, 384 evidence histories, 96 order pairs and 72 name changes as in the preceding comparison.
+
+| Head | Earlier | All | FACT | WEB | YES | NO | Four | Order | Eight | Name | Triples |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| prior | 41 | 313 | 96 | 75 | 66 | 76 | 31 | 22 | 4 | 46 | 5 |
+| gate | 41 | 313 | 96 | 75 | 66 | 76 | 31 | 22 | 4 | 46 | 5 |
+| mix | 42 | 273 | 96 | 54 | 55 | 68 | 31 | 72 | 15 | 62 | 16 |
+| both | 42 | 273 | 96 | 54 | 55 | 68 | 31 | 72 | 15 | 62 | 16 |
+
+Short answers compared with the zero-gain student. Changed and Valid cover 384. Answers, reversals and complete sets are restricted to teacher successes. Mean time per request and peak process RSS in MiB include all 1,224 prompts and repeats.
+
+| Head | Changed | Valid | Answers | Gained | Lost | Reversals | Gained | Lost | Four | Gained | Lost | ms per request | RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| prior | 17 | 365 | 335 | 0 | 16 | 146 | 0 | 13 | 64 | 0 | 8 | 55.29 | 1158.2 |
+| gate | 0 | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 | 54.78 | 1158.4 |
+| mix | 48 | 334 | 308 | 0 | 43 | 128 | 0 | 31 | 50 | 0 | 22 | 60.72 | 1158.2 |
+| both | 0 | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 | 59.89 | 1158.4 |
+
 **Can the same number of weights handle longer search arguments?** [Protocol](ACTIVATIONS.md#can-the-same-number-of-weights-handle-longer-search-arguments). Retrospective audit of all 144 opening requests requiring the local catalog, including cases missed by the teacher. Original is the comparison before the task detector and source refit. Length counts tokens in the name. Verb checks both tokens of the action, First also requires the first name token and Exact requires the complete request and a stop. Wrong second and Stopped count longer names with a correct first name token. Stopped is a subset of Wrong second.
 
 <a id="can-the-same-number-of-weights-handle-longer-search-arguments"></a>

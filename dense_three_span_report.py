@@ -3,6 +3,7 @@
 import dense_three_compare_report as previous
 import dense_three_span_audit as audit
 import dense_three_span_teacher as reference
+import dense_three_span_transfer_report as transfer
 from dense_channel_report import table
 from followups import row
 
@@ -17,6 +18,7 @@ def milestones():
     yield x.sessions().marker(e.RESET)
     yield x.stage().marker(e.RESET)
     yield reference.DEST
+    yield transfer.trial.stage().marker(transfer.trial.RESET)
 
 
 def names():
@@ -182,4 +184,5 @@ def report():
         "",
         *previous.actions.evidence_rows("the longer arguments", x.sessions(), e.ORDER),
         *fresh(),
+        *transfer.report(),
     ]

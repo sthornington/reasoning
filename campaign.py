@@ -944,6 +944,7 @@ def sequence_jobs():
                             import dense_three_span_fit as span_fit
                             import dense_three_span_teacher as span_teacher
                             import dense_three_span_trace as span_trace
+                            import dense_three_span_transfer as span_transfer
                             import dense_three_span_trial as span_trial
                             import dense_three_stop as three_stop
                             import dense_three_transfer as generalization
@@ -2029,6 +2030,7 @@ def sequence_jobs():
                                             yield from address_evidence.jobs()
                                             yield from finish_transfer.jobs()
                                             yield from format_trial.jobs(format_trial.LONG)
+                                            yield from span_transfer.jobs()
                                             yield from balance_trial.jobs(balance_trial.LONG)
                                             yield from route_trial.jobs("keep7")
                                             yield from route_tools.jobs()
