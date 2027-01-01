@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Learning both wordings raised the 565 MB student from zero to 21 complete sets across both descriptions.](#did-the-student-learn-to-handle-both-wordings-on-its-own)** It retained nine of 172 sets solved by the 120B teacher. The student answered each prompt alone. It had seen both wording patterns in training.
+**[Varying how a question is phrased improved consistency at both sizes.](#does-varying-one-phrase-at-a-time-improve-consistency)** With the same training budget, correct internal decisions under both mixed descriptions rose from 121 to 245 at 565 MB and from 136 to 237 at 540 MB. [The gate and value changes worked best together.](#which-part-of-the-repair-should-we-protect)
 
 ## How the student reached 712.7 MB
+
+**[Learning both wordings raised the 565 MB student from zero to 21 complete sets across both descriptions.](#did-the-student-learn-to-handle-both-wordings-on-its-own)** It retained nine of 172 sets solved by the 120B teacher. The student answered each prompt alone. It had seen both wording patterns in training.
 
 **[The 565 MB student completed 67 sets under familiar wording and three after rewording. It shared zero across both.](#which-part-of-the-route-gain-survived-rewording)** [Swapping two parts of the correction together](#why-test-both-parts-of-the-correction) recovered much of the internal route signal at both sizes. This test still needs a second prompt.
 
@@ -3047,6 +3049,38 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Which part of the repair should we protect?
+
+**The gate and value changes worked best together.** The 565.48 MB model answered all eight questions correctly under both wordings in 21 of 384 sets. Changing the gates alone gave four sets. Changing the values alone gave one. These are generated replies. The comparison uses the same starting weights and training pairs.
+
+| Edit at 565.48 MB | Right under both | Complete sets in both | Kept of 1,202 teacher answers | Kept of 172 teacher sets |
+|---|---:|---:|---:|---:|
+| Shared value correction | 572 | 0 | 464 | 0 |
+| Then change gates only | 652 | 4 | 500 | 4 |
+| Then change values only | 597 | 1 | 477 | 1 |
+| Then change both | 786 | 21 | 654 | 9 |
+
+The comparison multiplies each activated gate by its value. Changing both produces a third contribution, the product of the two changes. We subtracted just that contribution from the internal comparison on the same eight route scenarios. Under the two familiar phrasings, the 565 MB model fell from 21 to zero complete sets out of 96. The 540 MB model fell from 17 to zero. The internal check supplies the answer alphabet. Its 21 route sets differ from the 21 generated sets across all four tasks above.
+
+### Does varying one phrase at a time improve consistency?
+
+**We found a repeatable way to improve the internal comparison at a fixed training budget.** Previously the style of the question always changed with the style of the evidence. When the styles were recombined, the joint edit completed zero sets under both new combinations at either size. We kept two prompts per training example but rotated which part of the description changed. The models then completed 18 and 11 sets respectively under both new combinations.
+
+| Size and training | Right in both original forms | Right in both recombinations | Right in all eight forms | Complete sets in all eight forms |
+|---|---:|---:|---:|---:|
+| 565 MB, original pair | 276 | 121 | 53 | 0 |
+| 565 MB, rotate the second description | 278 | 245 | 165 | 0 |
+| 565 MB, all four combinations | 298 | 270 | 174 | 1 |
+| 565 MB, shuffled targets | 164 | 123 | 60 | 0 |
+| 540 MB, original pair | 268 | 136 | 79 | 0 |
+| 540 MB, rotate the second description | 242 | 237 | 132 | 0 |
+| 540 MB, all four combinations | 271 | 273 | 172 | 0 |
+| 540 MB, shuffled targets | 167 | 136 | 69 | 0 |
+
+Each answer column counts the same 384 decisions. The last column counts 96 possible sets. A complete set there requires 64 correct internal predictions. The scripts replace eight rows in the existing files. They add no storage and remove no further parameters. The 540 MB rotating fit gave up 26 decisions under the two original forms.
+
+**The present evidence is narrow.** These eight route scenarios helped us design the experiment. They permit a shortcut based on the last connection. The [next generation check](reports/cognition.md#does-the-repair-work-when-the-evidence-and-question-change-separately) uses 3,072 sealed questions across 32 new scenarios, with one recombination and one unfamiliar description per decision. A separate [connection test](reports/cognition.md#does-the-student-connect-flights-or-recognize-a-destination) changes the middle of a path without changing the edges at either endpoint.
 
 ### Did the student learn to handle both wordings on its own?
 

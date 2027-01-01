@@ -84419,6 +84419,261 @@ Paired cases by task. Teacher counts use the direct budget. Change measures abso
 | paired | hybrid | 860 | 186 | 356 | 26 | 2 |
 | paired | shuffled | 549 | 40 | 218 | 0 | 0 |
 
+**Does the repair work when the evidence and question change separately?** [Protocol](ACTIVATIONS.md#does-the-repair-work-when-the-evidence-and-question-change-separately).
+
+<a id="does-the-repair-work-when-the-evidence-and-question-change-separately"></a>
+
+Each physical cut removes groups of 256 channels. Joint saw two descriptions of every calibration question. Rotate uses the same number of prompts, varying which part changes in the second description. Four learns from all four combinations. Scramble uses all four but shuffles the target histories within task, rule and code and matches the weight change in Four.
+
+The comparison multiplies each activated gate by a value. Additive removes only the product of their two changes from Joint. It is an internal diagnostic. Match-gates and Match-values use the corresponding rows in the actual files. Shared precedes these changes.
+
+**Internal signs on eight earlier route scenarios.** Original requires success on both previous phrasings, Mixed on both recombinations, Order on four versions with the endpoints in reverse order and Every on all eight descriptions. Counts use 384 decisions, 192 pairs of each kind, 96 complete sets and 32 groups covering all answer codes. The correct answer alphabet is supplied.
+
+**Independent generation on new scenarios.** Composed combines familiar facts and questions. Novel uses different language for all four tasks. Each panel contains 1,536 questions, 768 pairs of each kind, 384 sets and 128 groups. Paired requires success on the same cases in both panels. These route problems still permit an endpoint shortcut. The separate connection test changes middle links.
+
+**spared26** has 1,219,666,176 model and adapter parameters and uses 565,477,156 bytes with the comparison. The new solver reproduced the earlier Joint weights to within 1.19e-07. Maximum command drift was 2.39e-06. The largest error in the interaction identity was 1.11e-15.
+
+| Phrasing | Edit | Signs | Flip | Stable | Sets | All |
+|---|---|---:|---:|---:|---:|---:|
+| original | start | 96 | 2 | 39 | 0 | 0 |
+| original | shared | 160 | 16 | 69 | 0 | 0 |
+| original | match-gates | 174 | 4 | 80 | 0 | 0 |
+| original | match-values | 173 | 31 | 67 | 0 | 0 |
+| original | additive | 187 | 11 | 88 | 0 | 0 |
+| original | joint | 276 | 102 | 120 | 21 | 1 |
+| original | rotate | 278 | 100 | 126 | 31 | 4 |
+| original | four | 298 | 116 | 139 | 44 | 5 |
+| original | scramble | 164 | 9 | 66 | 0 | 0 |
+| mixed | start | 112 | 0 | 51 | 0 | 0 |
+| mixed | shared | 120 | 3 | 53 | 0 | 0 |
+| mixed | match-gates | 95 | 2 | 37 | 0 | 0 |
+| mixed | match-values | 116 | 10 | 44 | 0 | 0 |
+| mixed | additive | 105 | 1 | 42 | 0 | 0 |
+| mixed | joint | 121 | 20 | 47 | 0 | 0 |
+| mixed | rotate | 245 | 79 | 112 | 18 | 3 |
+| mixed | four | 270 | 95 | 124 | 34 | 6 |
+| mixed | scramble | 123 | 2 | 48 | 0 | 0 |
+| order | start | 63 | 0 | 27 | 0 | 0 |
+| order | shared | 66 | 0 | 27 | 0 | 0 |
+| order | match-gates | 92 | 0 | 40 | 0 | 0 |
+| order | match-values | 104 | 12 | 39 | 0 | 0 |
+| order | additive | 108 | 0 | 47 | 0 | 0 |
+| order | joint | 114 | 10 | 40 | 0 | 0 |
+| order | rotate | 188 | 34 | 76 | 1 | 0 |
+| order | four | 181 | 32 | 77 | 1 | 0 |
+| order | scramble | 74 | 0 | 26 | 0 | 0 |
+| every | start | 49 | 0 | 20 | 0 | 0 |
+| every | shared | 41 | 0 | 15 | 0 | 0 |
+| every | match-gates | 49 | 0 | 19 | 0 | 0 |
+| every | match-values | 67 | 0 | 25 | 0 | 0 |
+| every | additive | 44 | 0 | 17 | 0 | 0 |
+| every | joint | 53 | 0 | 16 | 0 | 0 |
+| every | rotate | 165 | 22 | 67 | 0 | 0 |
+| every | four | 174 | 31 | 73 | 1 | 0 |
+| every | scramble | 60 | 0 | 21 | 0 | 0 |
+| flights-travel | start | 209 | 25 | 93 | 3 | 0 |
+| flights-travel | shared | 327 | 137 | 155 | 57 | 15 |
+| flights-travel | match-gates | 328 | 139 | 160 | 59 | 15 |
+| flights-travel | match-values | 331 | 141 | 156 | 52 | 12 |
+| flights-travel | additive | 329 | 141 | 156 | 45 | 4 |
+| flights-travel | joint | 331 | 143 | 157 | 53 | 11 |
+| flights-travel | rotate | 321 | 130 | 152 | 50 | 6 |
+| flights-travel | four | 336 | 144 | 160 | 62 | 14 |
+| flights-travel | scramble | 324 | 134 | 154 | 47 | 8 |
+| flights-back | start | 190 | 9 | 86 | 0 | 0 |
+| flights-back | shared | 285 | 101 | 132 | 23 | 2 |
+| flights-back | match-gates | 294 | 102 | 138 | 22 | 3 |
+| flights-back | match-values | 300 | 114 | 138 | 29 | 3 |
+| flights-back | additive | 305 | 113 | 144 | 27 | 2 |
+| flights-back | joint | 309 | 118 | 147 | 30 | 3 |
+| flights-back | rotate | 296 | 105 | 140 | 29 | 1 |
+| flights-back | four | 296 | 105 | 137 | 25 | 4 |
+| flights-back | scramble | 284 | 97 | 128 | 24 | 3 |
+| flights-front | start | 191 | 11 | 85 | 0 | 0 |
+| flights-front | shared | 197 | 25 | 83 | 0 | 0 |
+| flights-front | match-gates | 210 | 26 | 94 | 0 | 0 |
+| flights-front | match-values | 200 | 40 | 88 | 0 | 0 |
+| flights-front | additive | 218 | 41 | 99 | 0 | 0 |
+| flights-front | joint | 254 | 75 | 112 | 3 | 0 |
+| flights-front | rotate | 307 | 115 | 144 | 32 | 4 |
+| flights-front | four | 293 | 103 | 133 | 20 | 1 |
+| flights-front | scramble | 215 | 38 | 91 | 0 | 0 |
+| flights-reach | start | 188 | 7 | 87 | 0 | 0 |
+| flights-reach | shared | 194 | 20 | 86 | 0 | 0 |
+| flights-reach | match-gates | 213 | 39 | 94 | 0 | 0 |
+| flights-reach | match-values | 179 | 32 | 77 | 0 | 0 |
+| flights-reach | additive | 207 | 46 | 90 | 0 | 0 |
+| flights-reach | joint | 202 | 59 | 90 | 2 | 0 |
+| flights-reach | rotate | 306 | 114 | 144 | 32 | 4 |
+| flights-reach | four | 322 | 131 | 154 | 47 | 9 |
+| flights-reach | scramble | 210 | 26 | 93 | 2 | 0 |
+| roads-travel | start | 181 | 6 | 86 | 0 | 0 |
+| roads-travel | shared | 204 | 21 | 95 | 1 | 0 |
+| roads-travel | match-gates | 205 | 26 | 94 | 0 | 0 |
+| roads-travel | match-values | 243 | 73 | 108 | 19 | 4 |
+| roads-travel | additive | 227 | 40 | 108 | 0 | 0 |
+| roads-travel | joint | 255 | 75 | 111 | 8 | 0 |
+| roads-travel | rotate | 292 | 107 | 137 | 37 | 8 |
+| roads-travel | four | 308 | 117 | 148 | 50 | 10 |
+| roads-travel | scramble | 217 | 34 | 91 | 1 | 0 |
+| roads-back | start | 187 | 6 | 86 | 0 | 0 |
+| roads-back | shared | 200 | 15 | 93 | 0 | 0 |
+| roads-back | match-gates | 188 | 17 | 86 | 0 | 0 |
+| roads-back | match-values | 268 | 96 | 118 | 27 | 5 |
+| roads-back | additive | 213 | 26 | 102 | 0 | 0 |
+| roads-back | joint | 248 | 77 | 107 | 5 | 0 |
+| roads-back | rotate | 288 | 99 | 132 | 22 | 1 |
+| roads-back | four | 294 | 104 | 140 | 39 | 4 |
+| roads-back | scramble | 203 | 21 | 85 | 1 | 0 |
+| roads-front | start | 186 | 6 | 89 | 0 | 0 |
+| roads-front | shared | 189 | 15 | 85 | 0 | 0 |
+| roads-front | match-gates | 193 | 6 | 91 | 0 | 0 |
+| roads-front | match-values | 193 | 46 | 84 | 1 | 0 |
+| roads-front | additive | 199 | 11 | 94 | 0 | 0 |
+| roads-front | joint | 294 | 105 | 134 | 14 | 0 |
+| roads-front | rotate | 295 | 106 | 134 | 19 | 1 |
+| roads-front | four | 281 | 93 | 133 | 19 | 1 |
+| roads-front | scramble | 194 | 17 | 88 | 0 | 0 |
+| roads-reach | start | 177 | 7 | 85 | 0 | 0 |
+| roads-reach | shared | 191 | 17 | 89 | 0 | 0 |
+| roads-reach | match-gates | 196 | 7 | 92 | 0 | 0 |
+| roads-reach | match-values | 195 | 44 | 79 | 0 | 0 |
+| roads-reach | additive | 205 | 16 | 98 | 0 | 0 |
+| roads-reach | joint | 320 | 129 | 149 | 37 | 5 |
+| roads-reach | rotate | 313 | 127 | 145 | 43 | 7 |
+| roads-reach | four | 317 | 126 | 151 | 51 | 9 |
+| roads-reach | scramble | 199 | 20 | 84 | 0 | 0 |
+
+**Actual generation on the earlier two descriptions.** Start and Shared reproduced their earlier responses and comparison traces. The final rollback of the full series is pending. These rows cover all four tasks. Teacher successes are exact intersections under both descriptions with the 24-token limit. Changes use Shared as reference.
+
+| Edit | Unit | First | Second | Both | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| shared | answer | 1057 | 776 | 572 | 1202 | 464 | 738 | 0 | 0 |
+| shared | both | 67 | 3 | 0 | 172 | 0 | 172 | 0 | 0 |
+| shared | all | 9 | 0 | 0 | 44 | 0 | 44 | 0 | 0 |
+| match-gates | answer | 1058 | 850 | 652 | 1202 | 500 | 702 | 154 | 118 |
+| match-gates | both | 76 | 15 | 4 | 172 | 4 | 168 | 4 | 0 |
+| match-gates | all | 10 | 2 | 0 | 44 | 0 | 44 | 0 | 0 |
+| match-values | answer | 1029 | 810 | 597 | 1202 | 477 | 725 | 202 | 189 |
+| match-values | both | 51 | 10 | 1 | 172 | 1 | 171 | 1 | 0 |
+| match-values | all | 3 | 0 | 0 | 44 | 0 | 44 | 0 | 0 |
+| joint | answer | 1024 | 1027 | 786 | 1202 | 654 | 548 | 295 | 105 |
+| joint | both | 54 | 68 | 21 | 172 | 9 | 163 | 9 | 0 |
+| joint | all | 5 | 5 | 1 | 44 | 0 | 44 | 0 | 0 |
+
+**spared53** has 1,161,256,192 model and adapter parameters and uses 540,351,780 bytes with the comparison. The new solver reproduced the earlier Joint weights to within 1.19e-07. Maximum command drift was 1.49e-06. The largest error in the interaction identity was 3.55e-15.
+
+| Phrasing | Edit | Signs | Flip | Stable | Sets | All |
+|---|---|---:|---:|---:|---:|---:|
+| original | start | 115 | 2 | 45 | 0 | 0 |
+| original | shared | 169 | 8 | 70 | 0 | 0 |
+| original | match-gates | 162 | 3 | 68 | 0 | 0 |
+| original | match-values | 200 | 51 | 87 | 2 | 0 |
+| original | additive | 165 | 12 | 69 | 0 | 0 |
+| original | joint | 268 | 84 | 117 | 17 | 1 |
+| original | rotate | 242 | 66 | 103 | 4 | 0 |
+| original | four | 271 | 92 | 117 | 16 | 0 |
+| original | scramble | 167 | 5 | 73 | 0 | 0 |
+| mixed | start | 123 | 0 | 50 | 0 | 0 |
+| mixed | shared | 116 | 1 | 45 | 0 | 0 |
+| mixed | match-gates | 53 | 0 | 20 | 0 | 0 |
+| mixed | match-values | 98 | 1 | 37 | 0 | 0 |
+| mixed | additive | 54 | 1 | 21 | 0 | 0 |
+| mixed | joint | 136 | 0 | 57 | 0 | 0 |
+| mixed | rotate | 237 | 68 | 102 | 11 | 0 |
+| mixed | four | 273 | 94 | 119 | 16 | 3 |
+| mixed | scramble | 136 | 0 | 59 | 0 | 0 |
+| order | start | 66 | 0 | 27 | 0 | 0 |
+| order | shared | 76 | 0 | 31 | 0 | 0 |
+| order | match-gates | 31 | 0 | 10 | 0 | 0 |
+| order | match-values | 45 | 1 | 11 | 0 | 0 |
+| order | additive | 35 | 0 | 12 | 0 | 0 |
+| order | joint | 97 | 0 | 33 | 0 | 0 |
+| order | rotate | 160 | 25 | 59 | 0 | 0 |
+| order | four | 207 | 42 | 75 | 2 | 0 |
+| order | scramble | 83 | 0 | 34 | 0 | 0 |
+| every | start | 54 | 0 | 21 | 0 | 0 |
+| every | shared | 65 | 0 | 26 | 0 | 0 |
+| every | match-gates | 21 | 0 | 7 | 0 | 0 |
+| every | match-values | 21 | 0 | 3 | 0 | 0 |
+| every | additive | 30 | 0 | 9 | 0 | 0 |
+| every | joint | 79 | 0 | 25 | 0 | 0 |
+| every | rotate | 132 | 15 | 46 | 0 | 0 |
+| every | four | 172 | 23 | 60 | 0 | 0 |
+| every | scramble | 69 | 0 | 26 | 0 | 0 |
+| flights-travel | start | 211 | 30 | 89 | 1 | 0 |
+| flights-travel | shared | 336 | 145 | 155 | 47 | 8 |
+| flights-travel | match-gates | 334 | 142 | 155 | 51 | 11 |
+| flights-travel | match-values | 350 | 161 | 163 | 58 | 10 |
+| flights-travel | additive | 339 | 149 | 157 | 44 | 10 |
+| flights-travel | joint | 351 | 160 | 164 | 56 | 9 |
+| flights-travel | rotate | 333 | 141 | 155 | 46 | 8 |
+| flights-travel | four | 339 | 148 | 158 | 54 | 11 |
+| flights-travel | scramble | 331 | 141 | 156 | 48 | 7 |
+| flights-back | start | 181 | 1 | 83 | 0 | 0 |
+| flights-back | shared | 291 | 101 | 125 | 17 | 1 |
+| flights-back | match-gates | 294 | 107 | 129 | 18 | 2 |
+| flights-back | match-values | 313 | 123 | 139 | 20 | 1 |
+| flights-back | additive | 314 | 125 | 139 | 22 | 1 |
+| flights-back | joint | 318 | 128 | 142 | 25 | 2 |
+| flights-back | rotate | 303 | 114 | 135 | 18 | 1 |
+| flights-back | four | 335 | 145 | 153 | 48 | 10 |
+| flights-back | scramble | 252 | 65 | 109 | 6 | 0 |
+| flights-front | start | 195 | 13 | 83 | 0 | 0 |
+| flights-front | shared | 198 | 11 | 91 | 0 | 0 |
+| flights-front | match-gates | 194 | 3 | 95 | 0 | 0 |
+| flights-front | match-values | 191 | 15 | 84 | 0 | 0 |
+| flights-front | additive | 191 | 3 | 92 | 0 | 0 |
+| flights-front | joint | 193 | 11 | 90 | 0 | 0 |
+| flights-front | rotate | 295 | 108 | 130 | 10 | 0 |
+| flights-front | four | 316 | 127 | 143 | 27 | 2 |
+| flights-front | scramble | 204 | 40 | 87 | 0 | 0 |
+| flights-reach | start | 190 | 13 | 79 | 0 | 0 |
+| flights-reach | shared | 192 | 8 | 86 | 0 | 0 |
+| flights-reach | match-gates | 199 | 9 | 96 | 0 | 0 |
+| flights-reach | match-values | 190 | 15 | 83 | 0 | 0 |
+| flights-reach | additive | 198 | 7 | 96 | 0 | 0 |
+| flights-reach | joint | 194 | 15 | 89 | 0 | 0 |
+| flights-reach | rotate | 308 | 121 | 137 | 24 | 6 |
+| flights-reach | four | 335 | 144 | 154 | 41 | 7 |
+| flights-reach | scramble | 206 | 22 | 89 | 0 | 0 |
+| roads-travel | start | 194 | 10 | 87 | 0 | 0 |
+| roads-travel | shared | 211 | 27 | 96 | 0 | 0 |
+| roads-travel | match-gates | 195 | 13 | 87 | 0 | 0 |
+| roads-travel | match-values | 193 | 11 | 89 | 0 | 0 |
+| roads-travel | additive | 196 | 11 | 90 | 0 | 0 |
+| roads-travel | joint | 182 | 10 | 77 | 0 | 0 |
+| roads-travel | rotate | 279 | 89 | 126 | 19 | 0 |
+| roads-travel | four | 298 | 114 | 137 | 30 | 5 |
+| roads-travel | scramble | 223 | 36 | 99 | 1 | 0 |
+| roads-back | start | 183 | 9 | 80 | 0 | 0 |
+| roads-back | shared | 198 | 12 | 92 | 0 | 0 |
+| roads-back | match-gates | 193 | 9 | 87 | 0 | 0 |
+| roads-back | match-values | 195 | 13 | 90 | 0 | 0 |
+| roads-back | additive | 198 | 11 | 91 | 0 | 0 |
+| roads-back | joint | 187 | 11 | 84 | 0 | 0 |
+| roads-back | rotate | 254 | 67 | 113 | 8 | 0 |
+| roads-back | four | 288 | 105 | 126 | 27 | 3 |
+| roads-back | scramble | 196 | 12 | 88 | 0 | 0 |
+| roads-front | start | 182 | 6 | 83 | 0 | 0 |
+| roads-front | shared | 193 | 10 | 91 | 0 | 0 |
+| roads-front | match-gates | 196 | 7 | 92 | 0 | 0 |
+| roads-front | match-values | 218 | 59 | 96 | 4 | 0 |
+| roads-front | additive | 194 | 6 | 93 | 0 | 0 |
+| roads-front | joint | 288 | 106 | 129 | 33 | 2 |
+| roads-front | rotate | 282 | 94 | 130 | 26 | 5 |
+| roads-front | four | 281 | 96 | 127 | 24 | 4 |
+| roads-front | scramble | 196 | 15 | 86 | 0 | 0 |
+| roads-reach | start | 190 | 6 | 89 | 0 | 0 |
+| roads-reach | shared | 197 | 12 | 91 | 0 | 0 |
+| roads-reach | match-gates | 194 | 9 | 90 | 0 | 0 |
+| roads-reach | match-values | 219 | 58 | 100 | 3 | 0 |
+| roads-reach | additive | 198 | 13 | 92 | 0 | 0 |
+| roads-reach | joint | 281 | 94 | 127 | 25 | 4 |
+| roads-reach | rotate | 267 | 83 | 117 | 11 | 0 |
+| roads-reach | four | 288 | 106 | 129 | 26 | 4 |
+| roads-reach | scramble | 187 | 6 | 85 | 0 | 0 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

@@ -54,6 +54,7 @@ import dense_three_local_report as local_skip
 import dense_three_logic_profile as logic_profile
 import dense_three_logic_report as logic_signals
 import dense_three_mask_report as mask_width
+import dense_three_mix_report as mixed_language
 import dense_three_mode_report as mode_order
 import dense_three_mux_report as selector
 import dense_three_name_report as name_study
@@ -206,6 +207,7 @@ def milestones():
     yield from transfers_between_cuts.milestones()
     yield from wording_factors.milestones()
     yield from learned_wording.milestones()
+    yield from mixed_language.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -545,4 +547,5 @@ def report():
         *transfers_between_cuts.report(),
         *wording_factors.report(),
         *learned_wording.report(),
+        *mixed_language.report(),
     ]

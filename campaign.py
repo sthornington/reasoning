@@ -987,6 +987,10 @@ def sequence_jobs():
                             import dense_three_key_trial as key_trial
                             import dense_three_local_trial as local_skip
                             import dense_three_logic_trial as logic_delivery
+                            import dense_three_mix as mixed_training
+                            import dense_three_mix_fit as mixed_fit
+                            import dense_three_mix_study as mixed_sign
+                            import dense_three_mix_trial as mixed_generation
                             import dense_three_mode_cause as handoff
                             import dense_three_mode_trial as modes
                             import dense_three_mux_trial as record_selector
@@ -2323,10 +2327,15 @@ def sequence_jobs():
                                             yield from new_training_views.jobs()
                                             yield from joint_changes.calibration()
                                             yield from tangent.jobs(tangent.trial.WORDS[1])
+                                            yield from mixed_training.jobs()
+                                            yield from mixed_fit.jobs()
+                                            yield from mixed_sign.jobs()
                                             yield from joint_changes.pairs()
                                             yield from routes_probe.data.jobs()
                                             yield from routes_probe.trials()
                                             yield from joint_changes.external()
+                                            yield from mixed_generation.exam.jobs()
+                                            yield from mixed_generation.jobs()
                                             for learner in residual_repair.fitted.CUTS:
                                                 yield from residual_repair.jobs(residual_repair.CROSS, learner)
                                             yield from twins.jobs(twins.WORDS[0])
@@ -2344,6 +2353,7 @@ def sequence_jobs():
                                                 yield from residual_repair.jobs(residual_repair.TOOLS, learner)
                                             yield from tangent.jobs(tangent.trial.TOOLS)
                                             yield from joint_changes.jobs(joint_changes.trial.TOOLS)
+                                            yield from mixed_generation.transfer(mixed_generation.trial.TOOLS)
                                             yield from twins.jobs(twins.TOOLS)
                                             yield from ported.jobs(ported.trial.TOOLS)
                                             yield wording.long_job()
@@ -2375,6 +2385,7 @@ def sequence_jobs():
                                                 yield from residual_repair.jobs(residual_repair.REPLAY, learner)
                                             yield from tangent.jobs(tangent.trial.REPLAY)
                                             yield from joint_changes.jobs(joint_changes.trial.REPLAY)
+                                            yield from mixed_generation.transfer(mixed_generation.trial.REPLAY)
                                             yield from twins.jobs(twins.REPLAY)
                                             yield from ported.jobs(ported.trial.REPLAY)
                                             yield from streamed.jobs(streamed.REPLAY)
