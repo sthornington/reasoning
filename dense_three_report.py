@@ -3,6 +3,7 @@
 import dense_scale_transfer_report as scoring
 import dense_three_action_report as action_transfer
 import dense_three_address_report as address
+import dense_three_after_report as after_study
 import dense_three_axis_report as selector_axis
 import dense_three_balance_report as balance
 import dense_three_binding_report as binding
@@ -21,6 +22,7 @@ import dense_three_donor_report as donor
 import dense_three_drift_gate_report as drift_gate
 import dense_three_drift_report as drift
 import dense_three_drift_transfer_report as drift_transfer
+import dense_three_factorial_report as factorial_study
 import dense_three_fifth_report as fifth
 import dense_three_finish_report as finish
 import dense_three_finish_tools_report as finish_tools
@@ -130,6 +132,8 @@ def milestones():
     yield from selection_study.milestones()
     yield from weather_study.milestones()
     yield from phase_study.milestones()
+    yield from factorial_study.milestones()
+    yield from after_study.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -431,4 +435,6 @@ def report():
         *selection_study.report(),
         *weather_study.report(),
         *phase_study.report(),
+        *factorial_study.report(),
+        *after_study.report(),
     ]

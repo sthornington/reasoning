@@ -252,6 +252,10 @@ elif [[ "${1:-}" == "--premise-donor-fit" ]]; then
 elif [[ "${1:-}" == "--premise-rule-panel" ]]; then
     script=dense_three_word_testbed.py
     shift
+elif [[ "${1:-}" == "--phase-factorial-inputs" ]]; then
+    script=dense_three_factorial_data.py
+    ram=5g
+    shift
 elif [[ "${1:-}" == "--compact-phase-fit" ]]; then
     script=dense_three_phase_fit.py
     ram=6g

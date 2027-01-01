@@ -941,6 +941,7 @@ def sequence_jobs():
                             import dense_three_drift_trace as drift_trace
                             import dense_three_drift_transfer as drift_transfer
                             import dense_three_drift_trial as drift_trial
+                            import dense_three_factorial_trial as factorial_trial
                             import dense_three_fifth_tools as fifth_actions
                             import dense_three_fifth_trial as fifth
                             import dense_three_finish_tools as stop_evidence
@@ -2188,11 +2189,13 @@ def sequence_jobs():
                                             yield from request_trial.jobs(request_trial.DIRECT)
                                             yield from weather_replay.jobs()
                                             yield phase_trial.fit.job()
+                                            yield factorial_trial.data.job()
                                             yield from request_trial.jobs(request_trial.TOOLS)
                                             yield from preference_trial.jobs(preference_trial.NEW)
                                             yield preference_trial.fresh.reference_job()
                                             yield from selection_trial.jobs(selection_trial.NEW)
                                             yield from phase_trial.jobs(phase_trial.DIRECT)
+                                            yield from factorial_trial.jobs()
                                             yield from phase_trial.jobs(phase_trial.WIND)
                                             yield action_teacher.job()
                                             yield action_trial.fit.job()

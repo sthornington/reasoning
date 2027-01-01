@@ -8370,3 +8370,19 @@ Start with Date and hold its pointer, detector, continuation rows, verdict calcu
 Train on 1,104 earthquake continuations and 2,064 prefixes apiece for tides and electrical demand. Orthogonally project out 4,104 earlier states including 960 earthquake openings. Fit all four directions by ridge regression with penalty 0.01. Reopen each binary, verify the untouched bytes and measure maximum drift on protected states and deviation from the intended common or centered update after rounding. Report opening, continuation and restart counts on development prefixes alone.
 
 Test without supplying roles, argument positions, prefixes or phase labels. Compare the same Date file and the original Matched file. Check complete responses on the existing earthquake and rainfall histories and short reasoning prompts, then the existing wind panel, autonomous searches and separate structural checks. Restore Matched after each panel. The subjects have been studied before. Any gain requires replication on a fresh subject before a transfer claim.
+
+### Can the same stored edit handle a new measurement and a different question order?
+
+Freeze all files before drawing the panel. Choose twelve previously unused names across three token lengths. Draw new dates, measurements, event identifiers and catalog numbers. Give each subject two thresholds that straddle its measurement and the same ten evidence histories as the earlier study. Balance "at least" and "less than" across subjects within each name length.
+
+Present each history four ways. Cross the earthquake task with a new synthetic light sensor task and place the requested subject near the beginning or end of the question. Changing the topic changes the record labels, source and system description. Moving the subject leaves the evidence and system description unchanged within a topic. The required answer stays the same in all four presentations. Check that changing the expected answer does not affect input tokens.
+
+Use ordinary independent generation for the 1.82B reference, the 1.54B original, Date, Phase, Align, Combined and Opposite. Require exact restoration of the original. Run the local 120B on the same 960 inputs with the same 24-token response limit. Each model gets the same specified history, without live lookups or help choosing its next action.
+
+Report each presentation separately and count both gains and losses for one change at a time. Require all four presentations to be correct, then require all eight under both thresholds. A lookup must be unchanged across thresholds and a verdict must reverse with both supporting fields correct. Compare the eight-reply successes with the teacher and count losses against Date. The repeated presentations measure consistency within twelve subjects.
+
+### Did better lookup arguments lead to better answers on the same evidence?
+
+Take the autonomous search sessions after verification and restoration. For each search the teacher solved, identify the first reply after all required lookups in order. Disallow a later reply after a redundant lookup. Check every source and argument against the case and confirm the final outcome against the independent scorer. Keep the model's actual evidence tokens and generated reply for local comparisons.
+
+Compare each request edit with Matched and each opening edit with Date. Separate searches that reach this point on both files from those that newly reach it or fail earlier. Require identical evidence tokens on every shared case. Count changed replies and both newly solved and lost cases in that group. Count successes on newly reached and dropped searches separately. The latter comparisons describe changes in access. They cannot tell us how the other file would have answered had it seen the same evidence. Report verdict, identifier and measurement correctness among well-formed answers.
