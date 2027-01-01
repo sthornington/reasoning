@@ -79293,6 +79293,58 @@ Training diagnostics on 576 decisions, 1,152 continuations and 564 tool prefixes
 
 Late uses the seven largest directions of the missing update. Tokens reserves five places for answer and stop directions. Permuted reassigns the Tokens targets within each of the three phases. All use an identical output vector to deliver the comparison.
 
+On pilot, all 384 original signals were reproduced across conditions. Reloading Thought reproduced every response.
+
+Start requires the requested answer token immediately. Lost counts correct starts that fail to finish correctly. Recovered includes responses with leading whitespace. Stopped counts end tokens within budget. Tokens exclude repeats.
+
+| File | N | Start | Lost | Recovered | Right | Stopped | Tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| thought | 384 | 246 | 0 | 7 | 253 | 384 | 789 |
+| short | 384 | 62 | 61 | 0 | 1 | 374 | 1979 |
+| late | 384 | 244 | 0 | 8 | 252 | 384 | 789 |
+| tokens | 384 | 194 | 0 | 53 | 247 | 384 | 890 |
+| permuted | 384 | 86 | 0 | 44 | 130 | 384 | 944 |
+
+Pilot on a fixed subset of the earlier diagnostic prompts. Each file sees one question per request and has 24 tokens. Follow weak and Follow strong compare the generated answer with the original internal sign. Valid requires a completed answer in the requested format. Changes compare with Thought. Low and High resample eight whole scenarios. Better and Worse count scenarios.
+
+| Task | File | N | Weak | Follow weak | Follow strong | Valid | Right | Plus | Minus | Net | Low | High | Better | Worse |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| inventory | thought | 192 | 107 | 79 | 85 | 183 | 112 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | short | 192 | 107 | 0 | 0 | 0 | 0 | 0 | 112 | -112 | -126 | -97 | 0 | 8 |
+| inventory | late | 192 | 107 | 90 | 85 | 191 | 117 | 10 | 5 | 5 | 1 | 9 | 4 | 0 |
+| inventory | tokens | 192 | 107 | 62 | 79 | 192 | 109 | 18 | 21 | -3 | -11 | 4 | 1 | 2 |
+| inventory | permuted | 192 | 107 | 16 | 35 | 79 | 48 | 15 | 79 | -64 | -69 | -59 | 0 | 8 |
+| parcel | thought | 192 | 50 | 36 | 142 | 187 | 141 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parcel | short | 192 | 50 | 0 | 1 | 1 | 1 | 0 | 140 | -140 | -159 | -121 | 0 | 8 |
+| parcel | late | 192 | 50 | 26 | 142 | 172 | 135 | 1 | 7 | -6 | -12 | 0 | 1 | 5 |
+| parcel | tokens | 192 | 50 | 29 | 139 | 192 | 138 | 5 | 8 | -3 | -12 | 6 | 3 | 4 |
+| parcel | permuted | 192 | 50 | 22 | 77 | 120 | 82 | 7 | 66 | -59 | -76 | -44 | 0 | 8 |
+
+Responses retained within the direct 120B teacher’s successes. Gains and losses compare with Thought.
+
+| Task | File | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| inventory | thought | 103 | 48 | 55 | 0 | 0 |
+| inventory | short | 103 | 0 | 103 | 0 | 48 |
+| inventory | late | 103 | 52 | 51 | 5 | 1 |
+| inventory | tokens | 103 | 56 | 47 | 13 | 5 |
+| inventory | permuted | 103 | 35 | 68 | 14 | 27 |
+| parcel | thought | 192 | 141 | 51 | 0 | 0 |
+| parcel | short | 192 | 1 | 191 | 0 | 140 |
+| parcel | late | 192 | 135 | 57 | 1 | 7 |
+| parcel | tokens | 192 | 138 | 54 | 5 | 8 |
+| parcel | permuted | 192 | 82 | 110 | 7 | 66 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| pilot | thought | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.4 | 17.88 |
+| pilot | short | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.1 | 28.10 |
+| pilot | late | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.2 | 15.19 |
+| pilot | tokens | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.2 | 15.96 |
+| pilot | permuted | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.1 | 16.78 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

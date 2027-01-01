@@ -958,6 +958,7 @@ def sequence_jobs():
                             import dense_three_format_trial as format_trial
                             import dense_three_gain as three_gain
                             import dense_three_gap_fit as late_fit
+                            import dense_three_gap_fresh as late_fresh
                             import dense_three_gap_repair as late_repair
                             import dense_three_gap_states as delivery_states
                             import dense_three_gap_tools as delivery_tools
@@ -2234,6 +2235,7 @@ def sequence_jobs():
                                             yield from delivery_states.jobs()
                                             yield late_fit.job()
                                             yield from late_repair.jobs(late_repair.PILOT)
+                                            yield from late_fresh.jobs()
                                             yield from reasoning_budget_trial.jobs(reasoning_budget_trial.STOCK)
                                             yield budget_teacher.job(budget_teacher.EXAM)
                                             yield from delivery_gap.jobs(delivery_gap.STOCK)

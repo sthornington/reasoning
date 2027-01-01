@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The smaller deployment preserved all 384 internal comparisons and lost 252 correct replies.](#what-happens-if-we-remove-the-blocks-after-the-decision)** Removing four blocks cut the file from 712.7 to 589.6 MB. A stronger output signal helped the original model and failed to rescue the cut. [The 24-token teacher also struggled when we reversed the instruction.](#does-the-student-use-the-amount-removed)
+**[The 589.6 MB student kept 241 of 253 parent successes after a four-block cut.](#can-we-recover-those-answers-without-putting-the-blocks-back)** On the same 384 diagnostic prompts it solved 252 in total, up from one before repair. It retained 187 of the direct 120B teacher’s 295 successes. The smaller file still has to pass broader tests.
 
 ## How the student reached 712.7 MB
+
+**[The smaller deployment preserved all 384 internal comparisons and lost 252 correct replies.](#what-happens-if-we-remove-the-blocks-after-the-decision)** Removing four blocks cut the file from 712.7 to 589.6 MB. A stronger output signal helped the original model and failed to rescue the cut. [The 24-token teacher also struggled when we reversed the instruction.](#does-the-student-use-the-amount-removed)
 
 **[Removing four blocks reduced the deployment from 712.7 to 589.6 MB.](#what-happens-if-we-remove-the-blocks-after-the-decision)** We are testing whether the smaller file can still use the comparison computed at block 13. On separate problems the original student [followed a change in the amount removed on 27 of 384 pairs](#does-the-student-use-the-amount-removed).
 
@@ -2995,6 +2997,26 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Can we recover those answers without putting the blocks back?
+
+**The 589.6 MB repair retained 241 of the parent’s 253 successes on this diagnostic subset.** It also solved 11 cases the parent missed. We kept the four-block cut and filled seven unused ranks in its final adapter. Each of the three saved repairs was byte-identical to Short outside those seven rank pairs.
+
+The [training run](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) compared the last hidden states of Thought and Short on 2,292 separate prefixes. Late learned the seven largest directions of the missing update. Tokens reserved five directions for answer and stop tokens. Permuted used the Tokens directions with the targets reassigned among prefixes in the same phase.
+
+| File | Complete answers correct of 384 | Parent successes kept of 253 | Direct 120B successes kept of 295 | Peak process MiB | ms per request |
+|---|---:|---:|---:|---:|---:|
+| Thought, 712.7 MB | 253 | 253 | 189 | 1,006.4 | 17.88 |
+| Short, 589.6 MB | 1 | 1 | 1 | 889.1 | 28.10 |
+| Late, 589.6 MB | 252 | 241 | 187 | 889.2 | 15.19 |
+| Tokens, 589.6 MB | 247 | 224 | 194 | 889.2 | 15.96 |
+| Permuted, 589.6 MB | 130 | 108 | 117 | 889.1 | 16.78 |
+
+Late and Thought each generated 789 tokens across the same 384 prompts, excluding repeats. Late used 117.2 MiB less peak process memory and took about 15% less time per request in this run. Latencies include tracing and repeat checks. Reopening Thought reproduced the original replies and signals.
+
+Late lost seven previously correct parcel answers and five subtraction answers. Tokens had the highest overlap with the 120B teacher but still missed 101 teacher successes. Its higher overlap came with more changes to the parent’s replies. [Detailed results](reports/cognition.md#can-seven-unused-ranks-recover-the-missing-four-blocks) separate those effects by task. The parent and the teacher have different strengths, so retaining the parent alone does not demonstrate teacher-level reasoning.
+
+The [replication](ACTIVATIONS.md#does-the-smaller-repair-work-on-new-ordering-and-route-problems) uses 32 new problems, three presentations per problem and 1,152 prompts in total. It includes ordering and directed routes. The comparison and tool tests remain separate.
 
 ### Did the teacher’s internal selection signal beat a shuffled control?
 

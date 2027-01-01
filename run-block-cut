@@ -284,6 +284,10 @@ elif [[ "${1:-}" == "--stock-cases" ]]; then
     script=dense_three_stock_cases.py
     ram=5g
     shift
+elif [[ "${1:-}" == "--late-replication" ]]; then
+    script=dense_three_gap_fresh.py
+    ram=5g
+    shift
 elif [[ "${1:-}" == "--late-fit" ]]; then
     script=dense_three_gap_fit.py
     ram=5g
