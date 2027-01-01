@@ -20,6 +20,67 @@ def milestones():
     yield run.DEST
 
 
+def retention(qs, outputs, reference):
+    """Distinguish agreeing with a correct answer from copying an error."""
+    replies = {}
+    hits = {}
+    for arm, records in outputs.items():
+        _, hits[arm] = score.score(qs, records, run.panel.FAMILIES)
+        replies[arm] = {
+            q.uid: score.response(q, value) if done else 0
+            for q, (_, value, _, done, _) in zip(qs, records, strict=True)
+        }
+    base = replies[fit.BASE]
+    errors = {q.uid for q in qs if base[q.uid] == -score.response(q, q.answer)}
+    before = hits[fit.BASE]["answer"]
+    rows, overlap = [], []
+    for arm, values in replies.items():
+        if arm == TEACHER:
+            continue
+        now = hits[arm]["answer"]
+        same = {k for k in errors if base[k] == values[k]}
+        rows.append(
+            row(
+                arm,
+                len(now),
+                len(before & now),
+                len(before - now),
+                len(now - before),
+                len(errors),
+                len(same),
+                sum(values[k] == 0 for k in errors),
+            )
+        )
+        if reference:
+            for unit, target in hits[TEACHER].items():
+                parent = hits[fit.BASE][unit] & target
+                kept = hits[arm][unit] & target
+                overlap.append(
+                    row(
+                        arm,
+                        unit,
+                        len(target),
+                        len(parent),
+                        len(kept),
+                        len(target - kept),
+                        len(parent - kept),
+                        len(kept - parent),
+                    )
+                )
+    lines = [
+        "All 1,152 prompts. Kept, Lost and Gained compare correct answers with the parent. Of the parent’s valid wrong answers, Repeated means the same wrong choice and Invalid means the student returned no valid choice.",
+        "",
+        *table("File/Right/Kept/Lost/Gained/Parent wrong/Repeated/Invalid", rows, 1),
+    ]
+    if reference:
+        lines += [
+            "Across all four tasks, count only direct teacher successes. Lost and Gained compare each file with its parent.",
+            "",
+            *table("File/Unit/Teacher/Parent/Kept/Missed/Lost/Gained", overlap, 2),
+        ]
+    return lines
+
+
 def paired(qs, outputs, reference):
     rows, changes, kept = [], [], []
     for kind in run.panel.FAMILIES:
@@ -115,6 +176,7 @@ def report():
         "",
         "All student files reproduced the earlier comparison signal on every prompt. Restoring the parent reproduced all 1,152 generated replies. The instances and order are fresh. Task templates are shared with an earlier test.",
         "",
+        *retention(qs, outputs, TEACHER in outputs),
         *paired(qs, outputs, TEACHER in outputs),
         *r.cost_table(runtime),
     ]

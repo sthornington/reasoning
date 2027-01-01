@@ -79351,25 +79351,64 @@ Model and adapter parameters. File bytes include the command head and output vec
 
 All student files reproduced the earlier comparison signal on every prompt. Restoring the parent reproduced all 1,152 generated replies. The instances and order are fresh. Task templates are shared with an earlier test.
 
+All 1,152 prompts. Kept, Lost and Gained compare correct answers with the parent. Of the parent’s valid wrong answers, Repeated means the same wrong choice and Invalid means the student returned no valid choice.
+
+| File | Right | Kept | Lost | Gained | Parent wrong | Repeated | Invalid |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| thought | 599 | 599 | 0 | 0 | 539 | 539 | 0 |
+| late | 600 | 588 | 11 | 12 | 539 | 528 | 4 |
+| tokens | 594 | 571 | 28 | 23 | 539 | 522 | 0 |
+| permuted | 323 | 309 | 290 | 14 | 539 | 275 | 253 |
+| short | 6 | 6 | 593 | 0 | 539 | 8 | 531 |
+
+Across all four tasks, count only direct teacher successes. Lost and Gained compare each file with its parent.
+
+| File | Unit | Teacher | Parent | Kept | Missed | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|---:|
+| thought | answer | 848 | 441 | 441 | 407 | 0 | 0 |
+| thought | reversal | 280 | 34 | 34 | 246 | 0 | 0 |
+| thought | both | 113 | 3 | 3 | 110 | 0 | 0 |
+| thought | complete | 29 | 0 | 0 | 29 | 0 | 0 |
+| late | answer | 848 | 441 | 439 | 409 | 11 | 9 |
+| late | reversal | 280 | 34 | 34 | 246 | 6 | 6 |
+| late | both | 113 | 3 | 2 | 111 | 1 | 0 |
+| late | complete | 29 | 0 | 0 | 29 | 0 | 0 |
+| tokens | answer | 848 | 441 | 437 | 411 | 21 | 17 |
+| tokens | reversal | 280 | 34 | 39 | 241 | 6 | 11 |
+| tokens | both | 113 | 3 | 4 | 109 | 1 | 2 |
+| tokens | complete | 29 | 0 | 0 | 29 | 0 | 0 |
+| permuted | answer | 848 | 441 | 250 | 598 | 201 | 10 |
+| permuted | reversal | 280 | 34 | 18 | 262 | 21 | 5 |
+| permuted | both | 113 | 3 | 2 | 111 | 2 | 1 |
+| permuted | complete | 29 | 0 | 0 | 29 | 0 | 0 |
+| short | answer | 848 | 441 | 5 | 843 | 436 | 0 |
+| short | reversal | 280 | 34 | 0 | 280 | 34 | 0 |
+| short | both | 113 | 3 | 0 | 113 | 3 | 0 |
+| short | complete | 29 | 0 | 0 | 29 | 0 | 0 |
+
 New draw of eight underlying problems per task. Each has three presentations with two evidence states, two instructions and three response codes. Reverse needs both states correct. Both requires reversals in both instructions. Complete requires all twelve answers for that presentation.
 
 | Task | File | N | Valid | Right | Reverse | Both | Complete |
 |---|---|---:|---:|---:|---:|---:|---:|
+| parcel | 120B | 288 | 288 | 288 | 144 | 72 | 24 |
 | parcel | thought | 288 | 282 | 169 | 26 | 3 | 0 |
 | parcel | late | 288 | 272 | 163 | 21 | 2 | 0 |
 | parcel | tokens | 288 | 287 | 168 | 26 | 4 | 0 |
 | parcel | permuted | 288 | 177 | 104 | 12 | 2 | 0 |
 | parcel | short | 288 | 2 | 1 | 0 | 0 | 0 |
+| inventory | 120B | 288 | 288 | 165 | 21 | 5 | 0 |
 | inventory | thought | 288 | 287 | 145 | 5 | 1 | 0 |
 | inventory | late | 288 | 288 | 146 | 6 | 1 | 0 |
 | inventory | tokens | 288 | 288 | 142 | 6 | 1 | 0 |
 | inventory | permuted | 288 | 109 | 56 | 1 | 0 | 0 |
 | inventory | short | 288 | 0 | 0 | 0 | 0 | 0 |
+| order | 120B | 288 | 288 | 237 | 94 | 36 | 5 |
 | order | thought | 288 | 288 | 141 | 13 | 0 | 0 |
 | order | late | 288 | 288 | 145 | 16 | 1 | 0 |
 | order | tokens | 288 | 288 | 142 | 18 | 1 | 0 |
 | order | permuted | 288 | 205 | 101 | 12 | 1 | 0 |
 | order | short | 288 | 2 | 0 | 0 | 0 | 0 |
+| route | 120B | 288 | 288 | 158 | 21 | 0 | 0 |
 | route | thought | 288 | 281 | 144 | 10 | 0 | 0 |
 | route | late | 288 | 288 | 146 | 10 | 0 | 0 |
 | route | tokens | 288 | 288 | 142 | 8 | 0 | 0 |
@@ -79444,6 +79483,75 @@ Changes from the 19-block parent Thought. Low and High are the middle 95% of net
 | route | complete | tokens | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | route | complete | permuted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | route | complete | short | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Direct 120B successes at the same 24-token limit. Parent counts the cases also solved by Thought. Lost and Gained are relative to Thought within those teacher successes.
+
+| Task | Unit | File | Teacher | Parent | Kept | Missed | Lost | Gained |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| parcel | answer | late | 288 | 169 | 163 | 125 | 8 | 2 |
+| parcel | answer | tokens | 288 | 169 | 168 | 120 | 10 | 9 |
+| parcel | answer | permuted | 288 | 169 | 104 | 184 | 71 | 6 |
+| parcel | answer | short | 288 | 169 | 1 | 287 | 168 | 0 |
+| parcel | reversal | late | 144 | 26 | 21 | 123 | 6 | 1 |
+| parcel | reversal | tokens | 144 | 26 | 26 | 118 | 6 | 6 |
+| parcel | reversal | permuted | 144 | 26 | 12 | 132 | 18 | 4 |
+| parcel | reversal | short | 144 | 26 | 0 | 144 | 26 | 0 |
+| parcel | both | late | 72 | 3 | 2 | 70 | 1 | 0 |
+| parcel | both | tokens | 72 | 3 | 4 | 68 | 1 | 2 |
+| parcel | both | permuted | 72 | 3 | 2 | 70 | 2 | 1 |
+| parcel | both | short | 72 | 3 | 0 | 72 | 3 | 0 |
+| parcel | complete | late | 24 | 0 | 0 | 24 | 0 | 0 |
+| parcel | complete | tokens | 24 | 0 | 0 | 24 | 0 | 0 |
+| parcel | complete | permuted | 24 | 0 | 0 | 24 | 0 | 0 |
+| parcel | complete | short | 24 | 0 | 0 | 24 | 0 | 0 |
+| inventory | answer | late | 165 | 84 | 85 | 80 | 0 | 1 |
+| inventory | answer | tokens | 165 | 84 | 81 | 84 | 4 | 1 |
+| inventory | answer | permuted | 165 | 84 | 41 | 124 | 45 | 2 |
+| inventory | answer | short | 165 | 84 | 0 | 165 | 84 | 0 |
+| inventory | reversal | late | 21 | 1 | 1 | 20 | 0 | 0 |
+| inventory | reversal | tokens | 21 | 1 | 1 | 20 | 0 | 0 |
+| inventory | reversal | permuted | 21 | 1 | 0 | 21 | 1 | 0 |
+| inventory | reversal | short | 21 | 1 | 0 | 21 | 1 | 0 |
+| inventory | both | late | 5 | 0 | 0 | 5 | 0 | 0 |
+| inventory | both | tokens | 5 | 0 | 0 | 5 | 0 | 0 |
+| inventory | both | permuted | 5 | 0 | 0 | 5 | 0 | 0 |
+| inventory | both | short | 5 | 0 | 0 | 5 | 0 | 0 |
+| inventory | complete | late | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | complete | tokens | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | complete | permuted | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | complete | short | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | answer | late | 237 | 112 | 116 | 121 | 0 | 4 |
+| order | answer | tokens | 237 | 112 | 113 | 124 | 4 | 5 |
+| order | answer | permuted | 237 | 112 | 86 | 151 | 27 | 1 |
+| order | answer | short | 237 | 112 | 0 | 237 | 112 | 0 |
+| order | reversal | late | 94 | 7 | 10 | 84 | 0 | 3 |
+| order | reversal | tokens | 94 | 7 | 11 | 83 | 0 | 4 |
+| order | reversal | permuted | 94 | 7 | 6 | 88 | 2 | 1 |
+| order | reversal | short | 94 | 7 | 0 | 94 | 7 | 0 |
+| order | both | late | 36 | 0 | 0 | 36 | 0 | 0 |
+| order | both | tokens | 36 | 0 | 0 | 36 | 0 | 0 |
+| order | both | permuted | 36 | 0 | 0 | 36 | 0 | 0 |
+| order | both | short | 36 | 0 | 0 | 36 | 0 | 0 |
+| order | complete | late | 5 | 0 | 0 | 5 | 0 | 0 |
+| order | complete | tokens | 5 | 0 | 0 | 5 | 0 | 0 |
+| order | complete | permuted | 5 | 0 | 0 | 5 | 0 | 0 |
+| order | complete | short | 5 | 0 | 0 | 5 | 0 | 0 |
+| route | answer | late | 158 | 76 | 75 | 83 | 3 | 2 |
+| route | answer | tokens | 158 | 76 | 75 | 83 | 3 | 2 |
+| route | answer | permuted | 158 | 76 | 19 | 139 | 58 | 1 |
+| route | answer | short | 158 | 76 | 4 | 154 | 72 | 0 |
+| route | reversal | late | 21 | 0 | 2 | 19 | 0 | 2 |
+| route | reversal | tokens | 21 | 0 | 1 | 20 | 0 | 1 |
+| route | reversal | permuted | 21 | 0 | 0 | 21 | 0 | 0 |
+| route | reversal | short | 21 | 0 | 0 | 21 | 0 | 0 |
+| route | both | late | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | tokens | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | permuted | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | short | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | complete | late | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | complete | tokens | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | complete | permuted | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | complete | short | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
 

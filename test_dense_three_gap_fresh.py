@@ -10,6 +10,21 @@ z = r.run
 
 
 class FreshTest(TestCase):
+    def test_errors_and_missing_replies(self):
+        qs = z.panel.generate(z.SEED)[z.s.TEST]
+        gold = [[q.uid, q.answer, 2, True, z.panel.t.DIRECT] for q in qs]
+        parent = [v[:] for v in gold]
+        for i, q in enumerate(qs[:3]):
+            parent[i][1] = next(v for v in z.s.CODES[q.code] if v != q.answer)
+        child = [v[:] for v in parent]
+        child[1][3] = False
+        child[2] = gold[2]
+        child[3][1] = "?"
+        out = {r.TEACHER: gold, z.fit.BASE: parent, z.fit.MATCH: child}
+        lines = r.retention(qs, out, True)
+        self.assertIn("| late | 1149 | 1148 | 1 | 1 | 3 | 1 | 1 |", lines)
+        self.assertIn("| late | answer | 1152 | 1149 | 1149 | 3 | 1 | 1 |", lines)
+
     def test_score(self):
         qs = z.panel.generate(z.SEED)[z.s.TEST]
         self.assertEqual(z.s.CODES, base.s.CODES)

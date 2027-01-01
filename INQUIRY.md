@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 589.6 MB student kept 588 correct answers and repeated 528 mistakes.](#did-the-smaller-file-keep-the-same-mistakes)** On 32 new problems, the [four-block cut and repair](#can-we-recover-those-answers-without-putting-the-blocks-back) preserved 98.2% of the larger student’s correct replies. Neither solved any of the 96 presentations consistently across changes in evidence, instructions and answer codes.
+**[The 589.6 MB student kept 98.2% of its parent’s correct answers and 51.8% of the 120B teacher’s.](#did-the-smaller-file-keep-the-same-mistakes)** On 32 new problems, the [four-block cut and repair](#can-we-recover-those-answers-without-putting-the-blocks-back) also preserved most mistakes. The teacher solved 29 of 96 sets consistently across changes in evidence, instructions and answer codes. Neither student solved one.
 
 ## How the student reached 712.7 MB
 
@@ -3008,11 +3008,14 @@ We tested each problem in three presentations. Each presentation required twelve
 
 | File | Correct of 1,152 | Both evidence states correct of 576 | Both instructions correct of 288 | All twelve correct of 96 |
 |---|---:|---:|---:|---:|
+| Direct 120B teacher | 848 | 280 | 113 | 29 |
 | Thought, 712.7 MB | 599 | 54 | 4 | 0 |
 | Short, 589.6 MB | 6 | 0 | 0 | 0 |
 | Late, 589.6 MB | 600 | 53 | 4 | 0 |
 | Tokens, 589.6 MB | 594 | 58 | 6 | 0 |
 | Permuted, 589.6 MB | 323 | 26 | 3 | 0 |
+
+**The gap to the teacher starts before the cut.** With the same 24-token limit, the teacher solved all 24 complete parcel sets and five ordering sets. It missed every complete inventory and route set. Of its 848 individual successes, Thought kept 441. Late kept 439, losing 11 of those 441 and picking up nine others. Of the 113 cases where the teacher handled both instructions and both evidence states for a given answer code, Thought kept three, Late kept two and Tokens kept four.
 
 Late lost 11 correct replies and gained 12. It lost nine correct evidence reversals and gained eight. The net score hides these losses. Late used 889.1 MiB of peak process memory and took 15.05 ms per request. Thought used 1,006.5 MiB and took 18.18 ms in the same instrumented test. Both used the same command output weights. Restoring Thought reproduced all 1,152 replies.
 
