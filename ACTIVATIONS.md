@@ -8191,3 +8191,32 @@ Fit four up rows in six ways while keeping those gate targets fixed.
 Fit additive changes to the measured gate and up values. Orthogonally project the design matrix away from 1,128 training command states. Use a ridge penalty of 0.01 times the mean squared length of the projected inputs. Check the sign of the calculated signal after the SiLU gates on two held-out scenarios at a time, using four folds. These measurements informed the choice of scale and penalty. They assess agreement with the student's own estimates. They cannot establish accuracy on the task.
 
 Write the full calibration fit into the original half-precision rows. Reopen each adapter and verify all bytes outside those eight rows, the gate match between files and the residual change at the protected command inputs. Keep the base model and the original delivery vector fixed. Test independent replies on the previous numerical controls, earlier reasoning transfer and tool sessions. Verify restoration for every evaluation. Inspect disagreements, stable controls, full sets, losses within the teacher's successes, and any effects on other tasks.
+
+### Why did the teacher transfer lose replies when the wording changed?
+
+We observed that changed wording accounted for 94 of the 130 individual teacher successes lost by Donor. The following audit uses that same draw. The subsequent weight fits use only the earlier training questions and commands. Keep the audit data out of training.
+
+#### Read the factors and intervene
+
+Capture the normalized layer 13 input, four gate values, four up values and their four products after the SiLU gates. Read both the original adapter and the one fitted from 120B state exchanges. Require the input and gate bytes to match and compare each recorded sum of signed products to the corresponding unmodified generation trace. The estimated gate orientation is the signed sum of the four activated gates. Its sign should reflect which literal answer would be correct for a positive premise. Measure this separately from the sign of the mean of the four up values. These factors approximate delivery. Count discrepancies against the measured signal.
+
+Pair two presentations of each problem with the same evidence, question direction and answer mapping. One has familiar wording and the other has changed wording. Each presentation has two versions with opposing premises. Write its signal as the mean of those two plus half their difference, taking the recipient first. Compare Native to five first-token interventions.
+
+- Exchange takes the signal from the other wording with the same premise.
+- Opposite takes the signal from the other wording with the opposite premise.
+- Mean replaces just the pair mean with that from the other wording.
+- Change replaces just the signed half difference.
+- Center removes the mean from the current presentation.
+
+All treatments use privileged inputs. Leave all structural controls untouched. Recheck the upstream signal for every prompt, confirm that identical first tokens lead to identical continuations and reproduce the original replies and signals after removing the intervention. Measure losses and gains on teacher successes in both directions.
+
+#### Separate the instruction from the teacher’s estimate
+
+Keep the original 1,152 calibration inputs, the 120B block 65 contrasts and the 1,128 protected command inputs. Use the same normalized ridge fit and command projection as the original Donor model. Use the instruction orientation and answer code during training. The answer key is excluded.
+
+1. Factor keeps Donor’s premise rows. Encode each instruction direction and the usual or reversed response code as a sign. Fit four gate preactivations to 0.75 times their sum, its negative, their difference and its negative. The signed combination of SiLU gates should recover their product.
+2. Unit leaves the gates unchanged. Give all nonzero teacher contrasts equal magnitude, retaining their sign. Leave ties at zero. Scale the targets to the root mean square of the original mean up value. Apply a common change to all four up rows.
+3. Joint combines Factor gates with Unit up rows. Verify both sets of bytes against their separate controls.
+4. Single keeps the Unit up rows and fits the product of rule and code directly, with a multiplier of 0.5 on the first two gates and −0.5 on the others. This tests whether decomposing the rule helps.
+
+Hold out two whole problems per family at a time for the gate measurements. Score the independent files after loading the stored rows. Check unchanged bytes outside the intended offsets and measure drift on the protected prefixes. The trials use a separate 1,152-question draw, the earlier draw and then independent tool sessions. The fresh draw has new entities, premise values and phrases. Verify token disjointness and give the local teacher and every student the same prompt and 24-token budget. Only ordinary single-prompt inference counts for these edits. Compare to Donor and report individual losses as well as complete sets.

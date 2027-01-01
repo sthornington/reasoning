@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Teacher training raised the student from 11 to 57 complete sets on new questions.](#did-the-teacher-transfer-survive-new-wording-and-names)** [Of the teacher’s 101 complete sets](#which-teacher-successes-did-the-student-retain), it kept 47, up from seven. Ordinary output training kept 46. The gains concentrated in parcel comparisons and ordering. A [separate activation study](#does-the-model-know-which-name-we-asked-about) found that the student could identify the requested position even when it failed to use the right value.
+**[Separating the two record values improved switching between parcels.](#did-routing-the-two-parcel-values-separately-change-the-answers)** The student kept 31 of the teacher’s 88 successful switches, up from 19. Reversing the paths kept three. Every edit hurt inventory. A [separate replay of the teacher transfer](#what-went-wrong-inside-the-student-after-a-change-of-wording) traced 82 of 94 lost reworded answers to cases where the internal signal changed sign.
 
 ## How the student reached 712.7 MB
+
+**[Teacher training raised the student from 11 to 57 complete sets on new questions.](#did-the-teacher-transfer-survive-new-wording-and-names)** [Of the teacher’s 101 complete sets](#which-teacher-successes-did-the-student-retain), it kept 47, up from seven. Ordinary output training kept 46. The gains concentrated in parcel comparisons and ordering. A [separate activation study](#does-the-model-know-which-name-we-asked-about) found that the student could identify the requested position even when it failed to use the right value.
 
 **[The student improved on parcel comparisons and lost track of which parcel we asked about.](#did-the-student-use-the-number-from-the-requested-record)** The combined edit raised the score from 711 to 832 of 1,152. When changing only the name required the opposite answer, the [120B teacher solved 88 pairs](#what-the-teacher-kept-straight). The original student kept 19 of them and the edited student kept seven. Inventory fell from 555 to 535 of 1,152.
 
@@ -2800,6 +2802,22 @@ This is a 20.8% smaller deployment than the 2.28B parent. Average request time f
 
 The fitted and double-strength files each lost 21 of the parent's complete sets and gained one. The first tokens were unchanged in both cases. The corrected model used 869.6 MB including the direct connection. Its 321 allowed first tokens included 127 of 128 when A meant yes and all 128 when B meant yes. When the prompt requested YES or NO, it opened with an allowed word only 66 times. On 56 of those 128 prompts it began with A or B. The [format test](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format) measures how many decisions can be recovered by raising the two word scores equally.
 
+### What went wrong inside the student after a change of wording?
+
+We replayed all 1,152 questions from the [teacher transfer test](#did-the-teacher-transfer-survive-new-wording-and-names) on the original and edited students. At layer 13 the same four gates control how the model turns a comparison into an answer such as YES, A or B. We inspected the sign of their combined response and the average of the four values they act on. The product of these two signs predicted the sign of the edited model’s measured output signal in 1,146 of 1,152 cases. The replayed inputs and gate values matched exactly across files.
+
+| Presentation | Gate correct of 384 | Original value correct | Edited value correct | Correct signal after edit | Lost teacher replies | Losses with a signal reversal |
+|---|---:|---:|---:|---:|---:|---:|
+| Familiar | 379 | 224 | 284 | 279 | 23 | 19 |
+| Reworded | 315 | 206 | 226 | 225 | 94 | 82 |
+| Changed structure | 384 | 190 | 207 | 207 | 13 | 12 |
+
+All 69 gate errors on the reworded prompts came from inventory and route finding. On parcel comparisons, the gate sign was correct in all 96 cases, yet all 27 lost teacher replies coincided with the signal changing to the wrong sign. Fixing the gates alone leaves a separate problem with the values being compared.
+
+We measured the four channels in the reloaded model because estimating them by applying the weight difference to stored inputs disagreed with three recorded signs. Replaying the calculation at native precision reproduced all the signs. A sign reversal is an observation. The [planned interventions](ACTIVATIONS.md#why-did-the-teacher-transfer-lose-replies-when-the-wording-changed) exchange the signal between the same problem in two wordings and isolate the effect of the changed premise.
+
+On separate calibration inputs we fitted an instruction and answer code separately in the gates. Holding two problems out per family, this recovered the intended mapping in 1,152 of 1,152 predictions. The original gates recovered 1,067 and training directly on the combined mapping recovered 1,005. These are [internal checks](reports/cognition.md#why-did-the-teacher-transfer-lose-replies-when-the-wording-changed). We also saved separate files to test whether giving weak and strong teacher responses equal weight affects actual answers.
+
 ### Did the teacher transfer survive new wording and names?
 
 **Training four existing rows on the teacher’s responses raised the student from 11 to 57 complete sets on a separate draw.** The [block 65 swap](#does-swapping-a-teacher-activation-teach-the-student-something-different) and ordinary output scores gave almost identical gains. Reversing the training signal for half the problems removed the gain.
@@ -2835,6 +2853,24 @@ The swap fit preserved 33 of the teacher’s 72 parcel sets and 14 of its 29 ord
 **Changed wording accounted for 94 of the 130 lost replies.** On the 277 teacher successes with alternative wording, the student went from 148 correct answers to 121, gaining 67 and losing 94. With familiar wording it improved from 156 to 240 of 308. With a changed structure it improved from 101 to 140 of 256. Across presentations the route questions declined from 69 to 54 of 158 teacher successes. Wording and route finding therefore need separate checks before accepting this edit.
 
 The comparison with ordinary output training was much closer. The two students generated identical replies on 1,109 of 1,152 questions. Their internal signals correlated at 0.99962. The extra gain for swaps was one set, with an interval from zero to three percentage points. This draw supports transfer from the teacher. It gives little evidence that the more expensive internal swap improves on paired output scores.
+
+### Did routing the two parcel values separately change the answers?
+
+**The edited student got 32 of 96 name switches right. Reversing the paths reduced that to four.** We rewrote the same four gate rows in all six edits and changed what each of the four value rows learned. Each reloaded file used 712,737,884 bytes and generated answers to the same [numerical controls](#did-the-student-use-the-number-from-the-requested-record) without access to a second question. Restoring the original reproduced all 2,304 replies and internal signals.
+
+| Version | Parcel answers of 1,152 | Invalid parcel replies | Name switches of 96 | Stable names of 480 | Inventory answers of 1,152 |
+|---|---:|---:|---:|---:|---:|
+| Original | 711 | 22 | 19 | 236 | 555 |
+| One requested value | 769 | 75 | 10 | 287 | 455 |
+| Average of both values | 774 | 76 | 8 | 287 | 477 |
+| Separate values | 752 | 123 | 32 | 233 | 412 |
+| Reversed paths | 736 | 54 | 4 | 263 | 514 |
+| Four times the difference | 616 | 218 | 37 | 102 | 382 |
+| Four times the reversed difference | 625 | 34 | 7 | 140 | 512 |
+
+A name switch requires two correct answers when only the requested parcel changes and the answer must reverse. Stable names require two correct answers when the answer should stay the same. Invalid counts unfinished or unrecognized replies. The separate paths improved name switching even as invalid responses increased. The [full measurements](reports/cognition.md#can-the-four-channels-select-between-two-record-values) include weight changes that require the answer to switch and those where it should stay fixed.
+
+Of the teacher’s 88 successful name switches, the original student kept 19. Separate paths kept 31, gaining 23 and losing 11. Five of eight underlying scenarios improved, two tied and one declined. Reversing the paths kept three. Only one of the teacher’s 40 complete eight-way sets survived with separate paths. The stronger version kept 35 switches but lost 163 previously successful stable pairs while gaining only 29. Every edit hurt inventory accuracy. The comparison supports a role for these weights in selecting records and rules out accepting the files as general replacements.
 
 ### Does the model know which name we asked about?
 

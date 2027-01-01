@@ -137,6 +137,7 @@ def recent(previous, changed):
         three.donor,
         three.roles,
         three.selector,
+        three.wording_transfer,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

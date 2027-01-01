@@ -76719,6 +76719,289 @@ Each stored file has the same four gates. Gate and Up give the largest relative 
 | wide | 0.000213 | 0.000268 | 0.002037 | 0.005834 | 0.000704 | 0.002519 |
 | other | 0.000213 | 0.000267 | 0.002037 | 0.005834 | 0.000699 | 0.001985 |
 
+Previously studied numerical controls. Matched reproduced every reply and signal on restoration. Flip requires two correct and different answers. Stable and Irrelevant require two correct and equal answers. Invalid takes precedence. Inconsistent counts valid pairs that changed when they should stay fixed or stayed fixed when they should change. Wrong includes all remaining errors. Eight middle requires both requested names and all four quantity combinations at the middle threshold. Units overlap.
+
+| File | Condition | Total | Correct | Invalid | Inconsistent | Wrong |
+|---|---|---:|---:|---:|---:|---:|
+| 120B | parcel answer | 1152 | 1143 | 0 | 0 | 9 |
+| 120B | parcel target flip | 192 | 184 | 0 | 8 | 0 |
+| 120B | parcel target stable | 384 | 383 | 0 | 1 | 0 |
+| 120B | parcel irrelevant | 576 | 567 | 0 | 9 | 0 |
+| 120B | parcel query flip | 96 | 88 | 0 | 8 | 0 |
+| 120B | parcel query stable | 480 | 479 | 0 | 1 | 0 |
+| 120B | parcel eight middle | 48 | 40 | 0 | 0 | 8 |
+| 120B | inventory answer | 1152 | 608 | 0 | 0 | 544 |
+| 120B | inventory target flip | 192 | 16 | 0 | 171 | 5 |
+| 120B | inventory target stable | 384 | 182 | 0 | 41 | 161 |
+| 120B | inventory irrelevant | 576 | 273 | 0 | 62 | 241 |
+| 120B | inventory query flip | 96 | 19 | 0 | 73 | 4 |
+| 120B | inventory query stable | 480 | 198 | 0 | 101 | 181 |
+| 120B | inventory eight middle | 48 | 0 | 0 | 0 | 48 |
+| matched | parcel answer | 1152 | 711 | 22 | 0 | 419 |
+| matched | parcel target flip | 192 | 43 | 5 | 143 | 1 |
+| matched | parcel target stable | 384 | 222 | 15 | 26 | 121 |
+| matched | parcel irrelevant | 576 | 323 | 20 | 56 | 177 |
+| matched | parcel query flip | 96 | 19 | 3 | 64 | 10 |
+| matched | parcel query stable | 480 | 236 | 19 | 121 | 104 |
+| matched | parcel eight middle | 48 | 0 | 5 | 0 | 43 |
+| matched | inventory answer | 1152 | 555 | 24 | 0 | 573 |
+| matched | inventory target flip | 192 | 8 | 8 | 169 | 7 |
+| matched | inventory target stable | 384 | 168 | 13 | 21 | 182 |
+| matched | inventory irrelevant | 576 | 252 | 20 | 42 | 262 |
+| matched | inventory query flip | 96 | 5 | 6 | 81 | 4 |
+| matched | inventory query stable | 480 | 192 | 16 | 70 | 202 |
+| matched | inventory eight middle | 48 | 0 | 4 | 0 | 44 |
+| direct | parcel answer | 1152 | 769 | 75 | 0 | 308 |
+| direct | parcel target flip | 192 | 61 | 22 | 102 | 7 |
+| direct | parcel target stable | 384 | 238 | 36 | 35 | 75 |
+| direct | parcel irrelevant | 576 | 317 | 64 | 102 | 93 |
+| direct | parcel query flip | 96 | 10 | 11 | 66 | 9 |
+| direct | parcel query stable | 480 | 287 | 53 | 73 | 67 |
+| direct | parcel eight middle | 48 | 0 | 16 | 0 | 32 |
+| direct | inventory answer | 1152 | 455 | 217 | 0 | 480 |
+| direct | inventory target flip | 192 | 4 | 44 | 139 | 5 |
+| direct | inventory target stable | 384 | 133 | 93 | 20 | 138 |
+| direct | inventory irrelevant | 576 | 205 | 135 | 23 | 213 |
+| direct | inventory query flip | 96 | 10 | 23 | 50 | 13 |
+| direct | inventory query stable | 480 | 108 | 141 | 115 | 116 |
+| direct | inventory eight middle | 48 | 0 | 20 | 0 | 28 |
+| pool | parcel answer | 1152 | 774 | 76 | 0 | 302 |
+| pool | parcel target flip | 192 | 59 | 20 | 105 | 8 |
+| pool | parcel target stable | 384 | 244 | 37 | 36 | 67 |
+| pool | parcel irrelevant | 576 | 319 | 63 | 106 | 88 |
+| pool | parcel query flip | 96 | 8 | 7 | 71 | 10 |
+| pool | parcel query stable | 480 | 287 | 57 | 75 | 61 |
+| pool | parcel eight middle | 48 | 0 | 13 | 0 | 35 |
+| pool | inventory answer | 1152 | 477 | 204 | 0 | 471 |
+| pool | inventory target flip | 192 | 2 | 43 | 141 | 6 |
+| pool | inventory target stable | 384 | 141 | 85 | 23 | 135 |
+| pool | inventory irrelevant | 576 | 213 | 127 | 31 | 205 |
+| pool | inventory query flip | 96 | 8 | 28 | 50 | 10 |
+| pool | inventory query stable | 480 | 120 | 133 | 110 | 117 |
+| pool | inventory eight middle | 48 | 0 | 21 | 0 | 27 |
+| route | parcel answer | 1152 | 752 | 123 | 0 | 277 |
+| route | parcel target flip | 192 | 78 | 33 | 74 | 7 |
+| route | parcel target stable | 384 | 221 | 60 | 39 | 64 |
+| route | parcel irrelevant | 576 | 313 | 90 | 91 | 82 |
+| route | parcel query flip | 96 | 32 | 14 | 46 | 4 |
+| route | parcel query stable | 480 | 233 | 98 | 106 | 43 |
+| route | parcel eight middle | 48 | 1 | 23 | 0 | 24 |
+| route | inventory answer | 1152 | 412 | 305 | 0 | 435 |
+| route | inventory target flip | 192 | 6 | 59 | 122 | 5 |
+| route | inventory target stable | 384 | 118 | 128 | 14 | 124 |
+| route | inventory irrelevant | 576 | 181 | 184 | 27 | 184 |
+| route | inventory query flip | 96 | 9 | 36 | 42 | 9 |
+| route | inventory query stable | 480 | 99 | 182 | 87 | 112 |
+| route | inventory eight middle | 48 | 0 | 26 | 0 | 22 |
+| swap | parcel answer | 1152 | 736 | 54 | 0 | 362 |
+| swap | parcel target flip | 192 | 30 | 17 | 137 | 8 |
+| swap | parcel target stable | 384 | 230 | 31 | 54 | 69 |
+| swap | parcel irrelevant | 576 | 285 | 49 | 147 | 95 |
+| swap | parcel query flip | 96 | 4 | 4 | 51 | 37 |
+| swap | parcel query stable | 480 | 263 | 48 | 118 | 51 |
+| swap | parcel eight middle | 48 | 0 | 14 | 0 | 34 |
+| swap | inventory answer | 1152 | 514 | 84 | 0 | 554 |
+| swap | inventory target flip | 192 | 6 | 21 | 158 | 7 |
+| swap | inventory target stable | 384 | 136 | 53 | 41 | 154 |
+| swap | inventory irrelevant | 576 | 209 | 73 | 55 | 239 |
+| swap | inventory query flip | 96 | 15 | 10 | 57 | 14 |
+| swap | inventory query stable | 480 | 113 | 69 | 160 | 138 |
+| swap | inventory eight middle | 48 | 0 | 15 | 0 | 33 |
+| wide | parcel answer | 1152 | 616 | 218 | 0 | 318 |
+| wide | parcel target flip | 192 | 54 | 55 | 79 | 4 |
+| wide | parcel target stable | 384 | 150 | 98 | 70 | 66 |
+| wide | parcel irrelevant | 576 | 228 | 154 | 103 | 91 |
+| wide | parcel query flip | 96 | 37 | 30 | 24 | 5 |
+| wide | parcel query stable | 480 | 102 | 155 | 214 | 9 |
+| wide | parcel eight middle | 48 | 0 | 24 | 0 | 24 |
+| wide | inventory answer | 1152 | 382 | 385 | 0 | 385 |
+| wide | inventory target flip | 192 | 4 | 73 | 112 | 3 |
+| wide | inventory target stable | 384 | 108 | 149 | 21 | 106 |
+| wide | inventory irrelevant | 576 | 165 | 225 | 20 | 166 |
+| wide | inventory query flip | 96 | 8 | 41 | 38 | 9 |
+| wide | inventory query stable | 480 | 100 | 208 | 74 | 98 |
+| wide | inventory eight middle | 48 | 0 | 29 | 0 | 19 |
+| other | parcel answer | 1152 | 625 | 34 | 0 | 493 |
+| other | parcel target flip | 192 | 10 | 10 | 148 | 24 |
+| other | parcel target stable | 384 | 174 | 21 | 94 | 95 |
+| other | parcel irrelevant | 576 | 214 | 34 | 181 | 147 |
+| other | parcel query flip | 96 | 7 | 3 | 28 | 58 |
+| other | parcel query stable | 480 | 140 | 30 | 281 | 29 |
+| other | parcel eight middle | 48 | 0 | 9 | 0 | 39 |
+| other | inventory answer | 1152 | 512 | 77 | 0 | 563 |
+| other | inventory target flip | 192 | 8 | 22 | 149 | 13 |
+| other | inventory target stable | 384 | 148 | 33 | 35 | 168 |
+| other | inventory irrelevant | 576 | 217 | 54 | 63 | 242 |
+| other | inventory query flip | 96 | 12 | 11 | 55 | 18 |
+| other | inventory query stable | 480 | 137 | 58 | 133 | 152 |
+| other | inventory eight middle | 48 | 0 | 10 | 0 | 38 |
+
+Middle thresholds only. Right counts changes of the upstream signal in the expected direction when the requested quantity rises. Selective requires that change to exceed the mean absolute effect of changing the other quantity at the two requested amounts. Target and Other are medians.
+
+| File | Family | Pairs | Right | Selective | Target | Other |
+|---|---|---:|---:|---:|---:|---:|
+| matched | inventory | 192 | 92 | 35 | -0.0040 | 0.0671 |
+| matched | parcel | 192 | 175 | 101 | 0.1775 | 0.1730 |
+| direct | inventory | 192 | 87 | 40 | -0.0038 | 0.0429 |
+| direct | parcel | 192 | 168 | 94 | 0.1173 | 0.1285 |
+| pool | inventory | 192 | 82 | 36 | -0.0051 | 0.0398 |
+| pool | parcel | 192 | 167 | 94 | 0.1078 | 0.1296 |
+| route | inventory | 192 | 85 | 31 | -0.0053 | 0.0565 |
+| route | parcel | 192 | 173 | 141 | 0.1734 | 0.0927 |
+| swap | inventory | 192 | 90 | 39 | -0.0017 | 0.0335 |
+| swap | parcel | 192 | 139 | 43 | 0.0620 | 0.2040 |
+| wide | inventory | 192 | 95 | 39 | -0.0014 | 0.1308 |
+| wide | parcel | 192 | 178 | 136 | 0.3515 | 0.2112 |
+| other | inventory | 192 | 91 | 49 | -0.0105 | 0.0979 |
+| other | parcel | 192 | 69 | 6 | -0.0548 | 0.4111 |
+
+Compare gains and losses with Matched only within the 120B teacher’s correct answers, pairs and sets.
+
+| File | Condition | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| matched | parcel answer | 1143 | 702 | 441 | 0 | 0 |
+| matched | parcel target flip | 184 | 39 | 145 | 0 | 0 |
+| matched | parcel target stable | 383 | 221 | 162 | 0 | 0 |
+| matched | parcel irrelevant | 567 | 314 | 253 | 0 | 0 |
+| matched | parcel query flip | 88 | 19 | 69 | 0 | 0 |
+| matched | parcel query stable | 479 | 236 | 243 | 0 | 0 |
+| matched | parcel eight middle | 40 | 0 | 40 | 0 | 0 |
+| matched | inventory answer | 608 | 160 | 448 | 0 | 0 |
+| matched | inventory target flip | 16 | 0 | 16 | 0 | 0 |
+| matched | inventory target stable | 182 | 40 | 142 | 0 | 0 |
+| matched | inventory irrelevant | 273 | 57 | 216 | 0 | 0 |
+| matched | inventory query flip | 19 | 0 | 19 | 0 | 0 |
+| matched | inventory query stable | 198 | 29 | 169 | 0 | 0 |
+| matched | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+| direct | parcel answer | 1143 | 763 | 380 | 228 | 167 |
+| direct | parcel target flip | 184 | 58 | 126 | 39 | 20 |
+| direct | parcel target stable | 383 | 237 | 146 | 81 | 65 |
+| direct | parcel irrelevant | 567 | 312 | 255 | 109 | 111 |
+| direct | parcel query flip | 88 | 10 | 78 | 9 | 18 |
+| direct | parcel query stable | 479 | 287 | 192 | 126 | 75 |
+| direct | parcel eight middle | 40 | 0 | 40 | 0 | 0 |
+| direct | inventory answer | 608 | 206 | 402 | 151 | 105 |
+| direct | inventory target flip | 16 | 0 | 16 | 0 | 0 |
+| direct | inventory target stable | 182 | 45 | 137 | 32 | 27 |
+| direct | inventory irrelevant | 273 | 79 | 194 | 61 | 39 |
+| direct | inventory query flip | 19 | 1 | 18 | 1 | 0 |
+| direct | inventory query stable | 198 | 22 | 176 | 22 | 29 |
+| direct | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+| pool | parcel answer | 1143 | 768 | 375 | 219 | 153 |
+| pool | parcel target flip | 184 | 56 | 128 | 35 | 18 |
+| pool | parcel target stable | 383 | 243 | 140 | 80 | 58 |
+| pool | parcel irrelevant | 567 | 313 | 254 | 102 | 103 |
+| pool | parcel query flip | 88 | 7 | 81 | 6 | 18 |
+| pool | parcel query stable | 479 | 287 | 192 | 118 | 67 |
+| pool | parcel eight middle | 40 | 0 | 40 | 0 | 0 |
+| pool | inventory answer | 608 | 232 | 376 | 173 | 101 |
+| pool | inventory target flip | 16 | 0 | 16 | 0 | 0 |
+| pool | inventory target stable | 182 | 57 | 125 | 44 | 27 |
+| pool | inventory irrelevant | 273 | 89 | 184 | 70 | 38 |
+| pool | inventory query flip | 19 | 1 | 18 | 1 | 0 |
+| pool | inventory query stable | 198 | 34 | 164 | 34 | 29 |
+| pool | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+| route | parcel answer | 1143 | 746 | 397 | 193 | 149 |
+| route | parcel target flip | 184 | 74 | 110 | 48 | 13 |
+| route | parcel target stable | 383 | 220 | 163 | 62 | 63 |
+| route | parcel irrelevant | 567 | 307 | 260 | 85 | 92 |
+| route | parcel query flip | 88 | 31 | 57 | 23 | 11 |
+| route | parcel query stable | 479 | 233 | 246 | 81 | 84 |
+| route | parcel eight middle | 40 | 1 | 39 | 1 | 0 |
+| route | inventory answer | 608 | 174 | 434 | 127 | 113 |
+| route | inventory target flip | 16 | 0 | 16 | 0 | 0 |
+| route | inventory target stable | 182 | 37 | 145 | 27 | 30 |
+| route | inventory irrelevant | 273 | 66 | 207 | 51 | 42 |
+| route | inventory query flip | 19 | 1 | 18 | 1 | 0 |
+| route | inventory query stable | 198 | 21 | 177 | 21 | 29 |
+| route | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+| swap | parcel answer | 1143 | 730 | 413 | 211 | 183 |
+| swap | parcel target flip | 184 | 27 | 157 | 15 | 27 |
+| swap | parcel target stable | 383 | 229 | 154 | 74 | 66 |
+| swap | parcel irrelevant | 567 | 279 | 288 | 89 | 124 |
+| swap | parcel query flip | 88 | 3 | 85 | 3 | 19 |
+| swap | parcel query stable | 479 | 263 | 216 | 106 | 79 |
+| swap | parcel eight middle | 40 | 0 | 40 | 0 | 0 |
+| swap | inventory answer | 608 | 300 | 308 | 224 | 84 |
+| swap | inventory target flip | 16 | 1 | 15 | 1 | 0 |
+| swap | inventory target stable | 182 | 71 | 111 | 52 | 21 |
+| swap | inventory irrelevant | 273 | 112 | 161 | 86 | 31 |
+| swap | inventory query flip | 19 | 6 | 13 | 6 | 0 |
+| swap | inventory query stable | 198 | 54 | 144 | 52 | 27 |
+| swap | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+| wide | parcel answer | 1143 | 613 | 530 | 181 | 270 |
+| wide | parcel target flip | 184 | 52 | 132 | 36 | 23 |
+| wide | parcel target stable | 383 | 150 | 233 | 43 | 114 |
+| wide | parcel irrelevant | 567 | 226 | 341 | 67 | 155 |
+| wide | parcel query flip | 88 | 35 | 53 | 22 | 6 |
+| wide | parcel query stable | 479 | 102 | 377 | 29 | 163 |
+| wide | parcel eight middle | 40 | 0 | 40 | 0 | 0 |
+| wide | inventory answer | 608 | 157 | 451 | 121 | 124 |
+| wide | inventory target flip | 16 | 0 | 16 | 0 | 0 |
+| wide | inventory target stable | 182 | 35 | 147 | 28 | 33 |
+| wide | inventory irrelevant | 273 | 56 | 217 | 45 | 46 |
+| wide | inventory query flip | 19 | 0 | 19 | 0 | 0 |
+| wide | inventory query stable | 198 | 28 | 170 | 28 | 29 |
+| wide | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+| other | parcel answer | 1143 | 619 | 524 | 196 | 279 |
+| other | parcel target flip | 184 | 8 | 176 | 4 | 35 |
+| other | parcel target stable | 383 | 173 | 210 | 64 | 112 |
+| other | parcel irrelevant | 567 | 210 | 357 | 76 | 180 |
+| other | parcel query flip | 88 | 6 | 82 | 6 | 19 |
+| other | parcel query stable | 479 | 140 | 339 | 50 | 146 |
+| other | parcel eight middle | 40 | 0 | 40 | 0 | 0 |
+| other | inventory answer | 608 | 369 | 239 | 276 | 67 |
+| other | inventory target flip | 16 | 2 | 14 | 2 | 0 |
+| other | inventory target stable | 182 | 105 | 77 | 80 | 15 |
+| other | inventory irrelevant | 273 | 156 | 117 | 124 | 25 |
+| other | inventory query flip | 19 | 3 | 16 | 3 | 0 |
+| other | inventory query stable | 198 | 95 | 103 | 80 | 14 |
+| other | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| cross | matched | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.0 | 17.91 |
+| cross | direct | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.1 | 18.59 |
+| cross | pool | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.0 | 18.50 |
+| cross | route | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.8 | 18.97 |
+| cross | swap | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.9 | 18.09 |
+| cross | wide | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.9 | 19.88 |
+| cross | other | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.1 | 18.06 |
+
+**Why did the teacher transfer lose replies when the wording changed?** [Protocol](ACTIVATIONS.md#why-did-the-teacher-transfer-lose-replies-when-the-wording-changed). Training uses 32 separate problems. Gate sign accuracy below is calculated by holding out two problems per family at a time. The target is the rule and answer mapping, independent of the right answer. Old uses the inherited gates, Factor learns the instruction and code separately and Single learns their product directly.
+
+<a id="why-did-the-teacher-transfer-lose-replies-when-the-wording-changed"></a>
+
+| Gate | All of 1152 | Reworded of 384 |
+|---|---:|---:|
+| old | 1067 | 301 |
+| factor | 1152 | 384 |
+| single | 1005 | 315 |
+
+After reloading, RMS changes on 1,128 protected training inputs were 0.000925, 0.001008, 0.001852 for Factor gates, Single gates and Unit premise rows respectively. Unit equalizes the strength of nonzero teacher responses. Joint combines Unit and Factor. Single combines Unit with the single product fit.
+
+On the earlier draw the four gates and their inputs were identical in both files. Gate counts correct rule and code signs. Before and After count correct signs of the mean up value. Signal counts correct signs of the measured delivery signal after the edit. Exceptions count sign differences with the product of the two factors. Lost counts previously correct teacher successes. Flipped counts how many losses also changed the signal from the correct sign to the wrong sign or zero.
+
+| View | Task | Total | Gate | Before | After | Signal | Exceptions | Lost | Flipped |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| familiar | all | 384 | 379 | 224 | 284 | 279 | 0 | 23 | 19 |
+| familiar | parcel | 96 | 96 | 63 | 86 | 86 | 0 | 6 | 6 |
+| familiar | inventory | 96 | 96 | 52 | 50 | 50 | 0 | 10 | 10 |
+| familiar | order | 96 | 91 | 57 | 90 | 85 | 0 | 4 | 3 |
+| familiar | route | 96 | 96 | 52 | 58 | 58 | 0 | 3 | 0 |
+| words | all | 384 | 315 | 206 | 226 | 225 | 6 | 94 | 82 |
+| words | parcel | 96 | 96 | 48 | 65 | 66 | 1 | 27 | 27 |
+| words | inventory | 96 | 48 | 48 | 46 | 51 | 3 | 19 | 13 |
+| words | order | 96 | 96 | 62 | 58 | 58 | 0 | 16 | 15 |
+| words | route | 96 | 75 | 48 | 57 | 50 | 2 | 32 | 27 |
+| structure | all | 384 | 384 | 190 | 207 | 207 | 0 | 13 | 12 |
+| structure | parcel | 96 | 96 | 48 | 64 | 64 | 0 | 0 | 0 |
+| structure | inventory | 96 | 96 | 54 | 45 | 45 | 0 | 6 | 6 |
+| structure | order | 96 | 96 | 49 | 50 | 50 | 0 | 3 | 3 |
+| structure | route | 96 | 96 | 39 | 48 | 48 | 0 | 4 | 3 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

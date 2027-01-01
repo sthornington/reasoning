@@ -52,6 +52,7 @@ import dense_three_transfer_report as transfer
 import dense_three_translate_report as translate
 import dense_three_trial as t
 import dense_three_wind_alias_report as wind_alias
+import dense_three_word_report as wording_transfer
 from dense_channel_report import table
 from followups import row
 
@@ -112,6 +113,7 @@ def milestones():
     yield from donor.milestones()
     yield from roles.milestones()
     yield from selector.milestones()
+    yield from wording_transfer.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -404,4 +406,5 @@ def report():
         *donor.report(),
         *roles.report(),
         *selector.report(),
+        *wording_transfer.report(),
     ]
