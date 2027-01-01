@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Removing a competing A/B output eliminated the letters, but the student then gave the same answer distribution for YES and NO questions.](#did-removing-the-letter-output-recover-judgment)** It said NO 89 times in each group of 96. Complete answers stayed at 20 of 192, including ten of the teacher’s 114 successes. The remaining controls are running.
+**[Removing two competing contributions together recovered 13 complete decisions without losing any.](#what-happens-when-both-competing-signals-are-removed)** The same edit matched every token produced by forcing the model’s own verdict. It retained 17 of 114 teacher verdicts. The next experiment targets the evidence needed to finish those answers.
 
 ## How the student reached 712.7 MB
+
+**[Removing a competing A/B output eliminated the letters, but the student then gave the same answer distribution for YES and NO questions.](#did-removing-the-letter-output-recover-judgment)** It said NO 89 times in each group of 96. Complete answers stayed at 20 of 192, including ten of the teacher’s 114 successes. The remaining controls are running.
 
 **[On 114 decisions the teacher got right, the student proposed 75 correct verdicts but finished only ten answers.](#where-did-the-correct-decisions-go)** The vocabulary overrode 28 correct proposals with letters. Copying the wrong card or value cost another 37 answers. The trace reproduced every output token across 768 histories.
 
@@ -3121,6 +3123,23 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### What happens when both competing signals are removed?
+
+**The student recovered 13 complete decisions without losing any, all on questions requiring YES.** Two contributions to the last residual stream were switched off together when the model detected evidence and chose a verdict. We kept the comparison itself, including the numbers it selected. We removed its contribution to the ordinary vocabulary score and the separate contribution used to express an A/B choice.
+
+| Intervention | Right opening on 192 | Complete on 192 | Kept of 114 teacher successes |
+|---|---:|---:|---:|
+| Original | 62 | 20 | 10 |
+| Remove A/B | 92 | 20 | 10 |
+| Remove comparison contribution | 29 | 9 | 2 |
+| Remove both | 122 | 33 | 17 |
+| Reverse A/B | 92 | 20 | 10 |
+| Force the proposed verdict | 122 | 33 | 17 |
+
+The [comparison by sign and order](reports/cognition.md#which-internal-write-overrides-a-correct-verdict) shows six additional successes with one record order and seven with the other. Seven of those 13 occurred where the teacher succeeded. Across all actions the student moved from 382 to 395 complete replies and retained 254 of 510 teacher successes. The same 384 questions occur in both orders.
+
+Removing both contributions reproduced every generated token of the forced-proposal control. Negating the A/B contribution reproduced every token obtained by removing it alone. Restoring the baseline recovered every original reply. Even after both contributions were removed, 89 correct openings failed to become complete answers. These tests show that the output can suppress an existing proposal. They do not establish better comparison skills or reduce the size of the deployment. Independent sessions and unaided controls are separate tests.
 
 ### Did removing the letter output recover judgment?
 

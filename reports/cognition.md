@@ -90321,6 +90321,103 @@ Valid counts valid proposed verdicts. Proposed and Emitted require the correct s
 | plain80 | All | 192 | 184 | 122 | 60 | 62 | 90 | 14 | 0 |
 | plain80 | Teacher | 114 | 109 | 75 | 28 | 47 | 52 | 9 | 0 |
 
+**Which internal write overrides a correct verdict?** [Protocol](ACTIVATIONS.md#which-internal-write-overrides-a-correct-verdict).
+
+<a id="which-internal-write-overrides-a-correct-verdict"></a>
+
+Joint is the unmodified locator. Letters-off removes the A/B contribution. Compare-off removes the comparison write, holding the original scale of the A/B contribution fixed. Both-off removes both. Flip negates the A/B contribution. Force bypasses vocabulary arbitration for the model’s own verdict. The latter is a diagnostic. Each file keeps the original parameter count and byte size.
+
+**plain80**. Letters counts actual A or B openings. Signs counts correct first verdict tokens. Exact also requires the evidence and stop. Gains and losses compare each outcome with Joint. Teacher limits the panel to correct teacher replies.
+
+| Subset | Write | Total | Letters | Signs | Gained | Lost | Exact | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| All | joint | 192 | 90 | 62 | 0 | 0 | 20 | 0 | 0 |
+| All | letters-off | 192 | 0 | 92 | 30 | 0 | 20 | 0 | 0 |
+| All | compare-off | 192 | 149 | 29 | 14 | 47 | 9 | 4 | 15 |
+| All | both-off | 192 | 0 | 122 | 60 | 0 | 33 | 13 | 0 |
+| All | flip | 192 | 0 | 92 | 30 | 0 | 20 | 0 | 0 |
+| All | force | 192 | 0 | 122 | 60 | 0 | 33 | 13 | 0 |
+| Teacher | joint | 114 | 52 | 47 | 0 | 0 | 10 | 0 | 0 |
+| Teacher | letters-off | 114 | 0 | 71 | 24 | 0 | 10 | 0 | 0 |
+| Teacher | compare-off | 114 | 90 | 16 | 8 | 39 | 2 | 2 | 10 |
+| Teacher | both-off | 114 | 0 | 75 | 28 | 0 | 17 | 7 | 0 |
+| Teacher | flip | 114 | 0 | 71 | 24 | 0 | 10 | 0 | 0 |
+| Teacher | force | 114 | 0 | 75 | 28 | 0 | 17 | 7 | 0 |
+
+Split by the required answer to detect a shift toward a single response. Other includes every opening outside YES and NO. Right checks only the first token.
+
+| Subset | Required | Write | Total | YES | NO | Other | Right | Exact |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| All | YES | joint | 96 | 2 | 31 | 63 | 2 | 0 |
+| All | YES | letters-off | 96 | 3 | 89 | 4 | 3 | 0 |
+| All | YES | compare-off | 96 | 14 | 2 | 80 | 14 | 4 |
+| All | YES | both-off | 96 | 60 | 32 | 4 | 60 | 13 |
+| All | YES | flip | 96 | 3 | 89 | 4 | 3 | 0 |
+| All | YES | force | 96 | 60 | 32 | 4 | 60 | 13 |
+| All | NO | joint | 96 | 1 | 60 | 35 | 60 | 20 |
+| All | NO | letters-off | 96 | 3 | 89 | 4 | 89 | 20 |
+| All | NO | compare-off | 96 | 4 | 15 | 77 | 15 | 5 |
+| All | NO | both-off | 96 | 30 | 62 | 4 | 62 | 20 |
+| All | NO | flip | 96 | 3 | 89 | 4 | 89 | 20 |
+| All | NO | force | 96 | 30 | 62 | 4 | 62 | 20 |
+| Teacher | YES | joint | 39 | 1 | 9 | 29 | 1 | 0 |
+| Teacher | YES | letters-off | 39 | 1 | 37 | 1 | 1 | 0 |
+| Teacher | YES | compare-off | 39 | 9 | 1 | 29 | 9 | 2 |
+| Teacher | YES | both-off | 39 | 29 | 9 | 1 | 29 | 7 |
+| Teacher | YES | flip | 39 | 1 | 37 | 1 | 1 | 0 |
+| Teacher | YES | force | 39 | 29 | 9 | 1 | 29 | 7 |
+| Teacher | NO | joint | 75 | 1 | 46 | 28 | 46 | 10 |
+| Teacher | NO | letters-off | 75 | 1 | 70 | 4 | 70 | 10 |
+| Teacher | NO | compare-off | 75 | 2 | 7 | 66 | 7 | 0 |
+| Teacher | NO | both-off | 75 | 25 | 46 | 4 | 46 | 10 |
+| Teacher | NO | flip | 75 | 1 | 70 | 4 | 70 | 10 |
+| Teacher | NO | force | 75 | 25 | 46 | 4 | 46 | 10 |
+
+Each order contains 384 histories. Joint matched the original student. All comparison signals, replies outside the model’s verdict gate and continuations after identical opening tokens matched. Force reproduced the model’s proposals at gated verdicts. Rollback restored every reply. Gains and losses compare with Joint on the same teacher successes.
+
+| Order | Write | First | Catalog | Date | Verdict | Exact | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Initial | joint | 301 | 112 | 69 | 10 | 191 | 247 | 123 | 124 | 0 | 0 |
+| Reordered | joint | 321 | 112 | 69 | 10 | 191 | 263 | 124 | 139 | 0 | 0 |
+| Initial | letters-off | 352 | 112 | 69 | 10 | 191 | 247 | 123 | 124 | 0 | 0 |
+| Reordered | letters-off | 360 | 112 | 69 | 10 | 191 | 263 | 124 | 139 | 0 | 0 |
+| Initial | compare-off | 271 | 112 | 69 | 0 | 181 | 247 | 113 | 134 | 0 | 10 |
+| Reordered | compare-off | 292 | 112 | 69 | 9 | 190 | 263 | 126 | 137 | 2 | 0 |
+| Initial | both-off | 352 | 112 | 69 | 16 | 197 | 247 | 128 | 119 | 5 | 0 |
+| Reordered | both-off | 360 | 112 | 69 | 17 | 198 | 263 | 126 | 137 | 2 | 0 |
+| Initial | flip | 352 | 112 | 69 | 10 | 191 | 247 | 123 | 124 | 0 | 0 |
+| Reordered | flip | 360 | 112 | 69 | 10 | 191 | 263 | 124 | 139 | 0 | 0 |
+| Initial | force | 352 | 112 | 69 | 16 | 197 | 247 | 128 | 119 | 5 | 0 |
+| Reordered | force | 360 | 112 | 69 | 17 | 198 | 263 | 126 | 137 | 2 | 0 |
+
+Exact paired replies out of 288 changed and 288 stable pairs per order. Groups require all eight replies in a group of related histories, out of 48 groups.
+
+| Order | Write | Exact | Change | Stable | Groups |
+|---|---|---:|---:|---:|---:|
+| Initial | joint | 191 | 60 | 150 | 2 |
+| Reordered | joint | 191 | 61 | 150 | 2 |
+| Initial | letters-off | 191 | 60 | 150 | 2 |
+| Reordered | letters-off | 191 | 61 | 150 | 2 |
+| Initial | compare-off | 181 | 46 | 145 | 0 |
+| Reordered | compare-off | 190 | 61 | 149 | 2 |
+| Initial | both-off | 197 | 70 | 153 | 4 |
+| Reordered | both-off | 198 | 72 | 153 | 4 |
+| Initial | flip | 191 | 60 | 150 | 2 |
+| Reordered | flip | 191 | 61 | 150 | 2 |
+| Initial | force | 197 | 70 | 153 | 4 |
+| Reordered | force | 198 | 72 | 153 | 4 |
+
+Seconds cover generation across both orders and the repeated controls. RSS is peak host process memory in MiB.
+
+| Write | Seconds | RSS |
+|---|---:|---:|
+| joint | 31.68 | 818.5 |
+| letters-off | 35.01 | 818.5 |
+| compare-off | 29.82 | 818.5 |
+| both-off | 34.27 | 818.5 |
+| flip | 34.92 | 818.5 |
+| force | 34.60 | 818.5 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |
