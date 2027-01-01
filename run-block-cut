@@ -223,6 +223,16 @@ elif [[ "${1:-}" == "--scale-pack" ]]; then
     script=dense_scale_pack.py
     ram=6g
     shift
+elif [[ "${1:-}" == "--span-audit" ]]; then
+    script=dense_three_span_audit.py
+    shift
+elif [[ "${1:-}" == "--span-fit" ]]; then
+    script=dense_three_span_fit.py
+    ram=5g
+    shift
+elif [[ "${1:-}" == "--span-cases" ]]; then
+    script=dense_three_span.py
+    shift
 elif [[ "${1:-}" == "--compare-refit" ]]; then
     script=dense_three_compare_refit.py
     ram=5g

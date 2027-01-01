@@ -940,6 +940,11 @@ def sequence_jobs():
                             import dense_three_route_tools as route_tools
                             import dense_three_route_trace as route_trace
                             import dense_three_route_trial as route_trial
+                            import dense_three_span_audit as span_audit
+                            import dense_three_span_fit as span_fit
+                            import dense_three_span_teacher as span_teacher
+                            import dense_three_span_trace as span_trace
+                            import dense_three_span_trial as span_trial
                             import dense_three_stop as three_stop
                             import dense_three_transfer as generalization
                             import dense_three_trial as three_trial
@@ -2006,7 +2011,12 @@ def sequence_jobs():
                                             yield from compare_guard.jobs()
                                             yield compare_refit.job()
                                             yield from compare_actions.jobs()
+                                            yield span_audit.job()
+                                            yield from span_trace.jobs()
+                                            yield span_fit.job()
                                             yield from compare_repeat.jobs()
+                                            yield from span_trial.jobs()
+                                            yield span_teacher.job()
                                             yield from repeats_command.jobs()
                                             yield from card_surgery.jobs()
                                             yield from deletions[4:]

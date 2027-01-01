@@ -75065,9 +75065,39 @@ All heads use 1,815,547,392 parameters and 870,546,524 bytes with the base model
 | compare | 7734 | 0 | 54.92 | 1158.2 |
 | reverse | 7736 | 0 | 55.51 | 1158.4 |
 
+Autonomous evidence sessions for the learned comparison. Base is the original reference for all changes. Searches and readings count retained successes among 188 and 48 solved by the teacher. Earlier stops compare the first reply on all 240 prompts with Base. Reloading Base reproduced the original trajectories.
+
+| File | Search | Gained | Lost | Reading | Gained | Lost | Earlier stops | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| zero | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10.13 |
+| direct | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20.17 |
+| compare | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20.54 |
+| reverse | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20.66 |
+
+First failure on a previously successful search. Opening, Request, Sequence and Solved count cumulative progress on the teacher's 188 successes. Request includes the argument. Sequence requires all necessary requests in order. The remaining columns divide losses relative to Original into mutually exclusive groups. Second includes a missing or incorrect second request. Extra is a needless call after the required sequence. Invalid includes timeouts. Answer is a parsed but incorrect final decision or supporting detail.
+
+| Edit | Opening | Request | Sequence | Solved | Source | Argument | Second | Extra | Invalid | Answer |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| zero | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 153 | 26 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| compare | 153 | 26 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reverse | 153 | 26 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
 **Can the model stop calling tools on unrelated questions?** [Protocol](ACTIVATIONS.md#can-the-model-stop-calling-tools-on-unrelated-questions). Prior uses the learned comparison. Gate changes one inactive row to detect whether a tool command is appropriate. Mix retrains only the three action rows. Both combines the changes. The comparison and copying weights are fixed.
 
 Training diagnostics. The detector accepted 1128 of 1,128 command states, 0 of 1,632 unrelated states and 384 of 384 additional openings. The refitted action rows chose the intended category on 384 of 384 additional openings.
+
+**Can the same number of weights handle longer search arguments?** [Protocol](ACTIVATIONS.md#can-the-same-number-of-weights-handle-longer-search-arguments). Retrospective audit of all 144 opening requests requiring the local catalog, including cases missed by the teacher. Original is the comparison before the task detector and source refit. Length counts tokens in the name. Verb checks both tokens of the action, First also requires the first name token and Exact requires the complete request and a stop. Wrong second and Stopped count longer names with a correct first name token. Stopped is a subset of Wrong second.
+
+<a id="can-the-same-number-of-weights-handle-longer-search-arguments"></a>
+
+| Head | Length | Total | Verb | First | Exact | Wrong second | Stopped |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original | 1 | 12 | 12 | 12 | 12 | 0 | 0 |
+| Original | 2 | 126 | 119 | 119 | 0 | 119 | 76 |
+| Original | 3 | 6 | 6 | 0 | 0 | 0 | 0 |
+
+Prior includes the task detector and source refit. Source replaces three action rows. Fields replaces twenty rows for generating arguments, formatting and stopping. Joint combines them. All use 1,815,547,392 parameters and 870,546,524 bytes before runner code. On development inputs the new rows selected 960 of 960 opening actions and 1104 of 1,104 continuation positions. They fired on 0 of 1,632 unrelated positions. The second and third name tokens were selected on 32 of 32 and 16 of 16 training prefixes.
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

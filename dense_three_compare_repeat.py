@@ -62,6 +62,7 @@ def stage():
     x = t.f.p.tr.trial.isolate(t)
     x.ROOT, x.BUILD, x.e = ROOT, BUILD, edit
     x.program, x.config, x.checked = program, config, checked
+    x.inputs = t.inputs
     spec, built = x.spec, x.built
     x.spec = lambda: {**spec(), "refit": checksum(SCRIPT)}
     x.built = lambda file=BUILD: built(file)
