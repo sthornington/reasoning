@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Eight replacement rows lifted the 565.48 MB student from 686 to 920 correct answers.](#how-much-reasoning-came-back-without-a-donor)** It recovered 28 of the intact student’s 43 complete sets and solved 14 different ones. The 120B teacher solved 191. [Swapping one internal comparison](#which-comparison-did-the-cut-damage) helped identify what to repair.
+**[A second choice of removed weights raised the 565.48 MB score from 738 to 903 after repair.](#does-the-eight-row-repair-survive-a-different-choice-of-weights)** The gain repeated on the same questions. Inventory showed no net improvement. [A new test](#will-the-repair-work-on-new-problems-and-wording) now checks the same decisions in two wordings.
 
 ## How the student reached 712.7 MB
+
+**[Eight replacement rows lifted the 565.48 MB student from 686 to 920 correct answers.](#how-much-reasoning-came-back-without-a-donor)** It recovered 28 of the intact student’s 43 complete sets and solved 14 different ones. The 120B teacher solved 191. [Swapping one internal comparison](#which-comparison-did-the-cut-damage) helped identify what to repair.
 
 **[Measuring the whole prompt raised the 565.48 MB student from 686 to 738 correct answers.](#did-measuring-the-whole-prompt-protect-reasoning)** It kept none of the teacher’s 191 complete sets. [Replacing eight existing rows](#can-the-smaller-student-relearn-the-comparison) improved agreement with the intact student on all three cuts in calibration.
 
@@ -3031,6 +3033,36 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Does the eight-row repair survive a different choice of weights?
+
+**Yes for the overall gain on this panel. The two cuts favor different kinds of success.** Both 565.48 MB files remove the same number of channels in each block. The first selection used the final position to estimate what mattered. The second also measured earlier words. Each file learned its own replacement rows using the same recipe.
+
+| Selection and edit | Right of 1,536 | Kept of 1,240 | Complete of 191 | All codes of 62 |
+|---|---:|---:|---:|---:|
+| Intact student | 995 | 776 | 43 | 11 |
+| Final position, untouched | 686 | 606 | 0 | 0 |
+| Final position, signed sum | 920 | 751 | 42 | 5 |
+| Whole prompt, untouched | 738 | 610 | 0 | 0 |
+| Whole prompt, signed sum | 903 | 734 | 33 | 9 |
+
+The last three columns count the short-budget 120B teacher’s successes. The whole-prompt repair recovered 27 of the 43 complete sets originally shared with the teacher and added six. It preserved seven of the original eleven successes under all three answer codes. The final-position repair preserved three of those eleven. Counting only single answers would miss the difference.
+
+For the whole-prompt cut, 229 of the 294 recovered teacher answers came with a return to the intact comparison sign after compression flipped it. Another 64 had kept the same sign through compression. One returned despite the changed sign. The repair dropped 232 other teacher successes. Against the longer-budget teacher, it kept 897 of 1,521 successes.
+
+Of the 165 extra correct answers, ordering supplied 80, parcel comparisons 56 and routes 29. Inventory had no net gain. The whole-prompt repair still cost 565,477,156 bytes, used 867.7 MiB peak host memory and took 15.85 ms per traced request on this run.
+
+[Outcomes by task and exact losses](reports/cognition.md#can-eight-existing-rows-recover-the-comparison-after-a-physical-cut) · [New paired test](#will-the-repair-work-on-new-problems-and-wording)
+
+### Will the repair work on new problems and wording?
+
+The decision to repair eight rows came from an earlier panel. We froze the repaired files, then drew 32 new scenarios. Each produces 48 related questions under familiar wording. Another 48 express the same decisions with different terms. For example, one version asks whether travel is possible from one airport to another. The other asks whether a destination is reachable from the starting point on a directed road network. Both use the same connections.
+
+**The main test counts the very same eight-answer sets solved twice.** First identify the sets that the direct 120B teacher completes in both wordings. How many can the 565.48 MB student also complete in both, before and after the signed-sum repair? We also count lost sets, recoveries of the intact student’s own successes and answers consistent under all three response codes. Thirty-two scenarios supply 3,072 related decisions.
+
+The other two cuts test repeatability. We also compare fitting the intact student’s coordinates, copying the teacher’s output change and copying a change caused by an intervention inside the teacher. The teacher with extra thinking time provides a separate target. Each test requires independently generated replies, with the unchanged student run first and last.
+
+[Protocol](ACTIVATIONS.md#does-the-repaired-comparison-survive-a-change-of-wording) · [Verified tables](reports/cognition.md#does-the-repaired-comparison-survive-a-change-of-wording)
 
 ### How much reasoning came back without a donor?
 

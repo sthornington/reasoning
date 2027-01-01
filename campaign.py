@@ -1060,6 +1060,7 @@ def sequence_jobs():
                             import dense_three_word_replay as word_replay
                             import dense_three_word_trace as word_trace
                             import dense_three_word_trial as word_trial
+                            import dense_three_wording_trial as wording
                             import dense_threshold
                             import dense_tile_calibrate
                             import dense_tile_check
@@ -2297,16 +2298,19 @@ def sequence_jobs():
                                             for learner in relearn.fitted.CUTS:
                                                 yield relearn.fitted.job(learner)
                                                 yield from relearn.jobs(relearn.CROSS, learner)
+                                            yield from wording.data.jobs()
+                                            yield from wording.trials()
                                             yield from budget_sessions
                                             yield from delivery_tools.jobs()
                                             yield from late_repair.jobs(late_repair.TOOLS)
                                             yield from modes.jobs(modes.TOOLS)
                                             yield from local_skip.jobs(local_skip.TOOLS)
+                                            for learner in relearn.fitted.CUTS:
+                                                yield from relearn.jobs(relearn.TOOLS, learner)
+                                            yield wording.long_job()
                                             yield from sketches.jobs(sketches.TOOLS)
                                             yield from narrow_trials.jobs(narrow_trials.TOOLS)
                                             yield from prompt_history.jobs(prompt_history.TOOLS)
-                                            for learner in relearn.fitted.CUTS:
-                                                yield from relearn.jobs(relearn.TOOLS, learner)
                                             yield from early_masks.jobs(early_masks.CROSS)
                                             yield streamed.pilot.job()
                                             yield first_block.stop.job()

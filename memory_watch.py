@@ -16,10 +16,32 @@ def available():
     raise RuntimeError("Missing host memory counter")
 
 
+def prepare_student(args):
+    """Make free pages for native CUDA initialization under the campaign GPU lock."""
+    if (
+        not args
+        or not Path(args[0]).name.startswith("dense_three_")
+        or Path(sys.prefix).resolve() != Path(".local/research-tools").resolve()
+    ):
+        return
+    import teacher_cache
+
+    before = teacher_cache.unused()
+    count = teacher_cache.release(Path(".local/results/inquiry"))
+    if count:
+        print(
+            f"Student cache advice on {count} files, free {before / GIB:.1f} to "
+            f"{teacher_cache.unused() / GIB:.1f} GiB",
+            file=sys.stderr,
+            flush=True,
+        )
+
+
 def main(args):
     lowest = available()
     if lowest < FLOOR:
         raise RuntimeError("Host has less than 24 GiB available")
+    prepare_student(args)
     with subprocess.Popen([sys.executable, "-u", *args]) as child:
         next_log = 0
         while child.poll() is None:

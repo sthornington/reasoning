@@ -91,6 +91,7 @@ import dense_three_trial as t
 import dense_three_weather_report as weather_study
 import dense_three_wind_alias_report as wind_alias
 import dense_three_word_report as wording_transfer
+import dense_three_wording_report as wording_check
 from dense_channel_report import table
 from followups import row
 
@@ -190,6 +191,7 @@ def milestones():
     yield from stop_test.milestones()
     yield from prompt_history.milestones()
     yield from relearn.milestones()
+    yield from wording_check.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -521,4 +523,5 @@ def report():
         *stop_test.report(),
         *prompt_history.report(),
         *relearn.report(),
+        *wording_check.report(),
     ]
