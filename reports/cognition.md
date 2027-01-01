@@ -89613,6 +89613,139 @@ Relative scores among three actions only. Move counts shifts toward the required
 | Oxygen | First | opposite | 66 | 40 | 4 | 11 |
 | Solar | Last | opposite | 85 | 41 | 3 | 16 |
 
+Exact next replies on 768 supplied histories. Center, Scaled and Opposite use the changes in the teacher’s scores described above. The original baseline replies repeated under both replay and rollback. All comparison traces matched.
+
+| Topic | Observation | Write | Exact | Change | Stable | Groups |
+|---|---|---|---:|---:|---:|---:|
+| Oxygen | Last | original | 28 | 0 | 26 | 0 |
+| Solar | First | original | 24 | 0 | 24 | 0 |
+| Oxygen | First | original | 28 | 0 | 25 | 0 |
+| Solar | Last | original | 8 | 0 | 8 | 0 |
+| Oxygen | Last | center | 66 | 0 | 65 | 0 |
+| Solar | First | center | 32 | 0 | 32 | 0 |
+| Oxygen | First | center | 66 | 0 | 65 | 0 |
+| Solar | Last | center | 48 | 0 | 48 | 0 |
+| Oxygen | Last | scaled | 69 | 0 | 68 | 0 |
+| Solar | First | scaled | 19 | 0 | 17 | 0 |
+| Oxygen | First | scaled | 72 | 3 | 68 | 0 |
+| Solar | Last | scaled | 39 | 0 | 38 | 0 |
+| Oxygen | Last | opposite | 52 | 0 | 47 | 0 |
+| Solar | First | opposite | 19 | 0 | 16 | 0 |
+| Oxygen | First | opposite | 62 | 3 | 58 | 0 |
+| Solar | Last | opposite | 26 | 0 | 22 | 0 |
+
+Initial order only. Rank counts correct choices among 23 slots. Blocked counts correct rankings below either threshold. Saved counts those blocked cases that still opened correctly. Pass counts correct rankings above both thresholds. Miss counts those passes that did not yield the right opening word. Other counts correct openings without a correct first rank. Start and Exact measure actual openings and complete replies. A verdict opening may have either sign. These are matched observations before any intervention on thresholds.
+
+| Write | Action | Rank | Blocked | Saved | Pass | Miss | Other | Start | Exact |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | Catalog | 192 | 0 | 0 | 192 | 0 | 0 | 192 | 52 |
+| original | Date | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| original | Answer | 6 | 0 | 0 | 6 | 5 | 0 | 1 | 0 |
+| center | Catalog | 170 | 20 | 0 | 150 | 0 | 0 | 150 | 98 |
+| center | Date | 10 | 8 | 0 | 2 | 0 | 0 | 2 | 0 |
+| center | Answer | 18 | 10 | 0 | 8 | 2 | 0 | 6 | 0 |
+| scaled | Catalog | 156 | 17 | 0 | 139 | 0 | 0 | 139 | 88 |
+| scaled | Date | 11 | 8 | 0 | 3 | 0 | 0 | 3 | 0 |
+| scaled | Answer | 38 | 6 | 0 | 32 | 18 | 0 | 14 | 0 |
+| opposite | Catalog | 153 | 20 | 0 | 133 | 0 | 0 | 133 | 71 |
+| opposite | Date | 11 | 3 | 0 | 8 | 0 | 0 | 8 | 0 |
+| opposite | Answer | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Teacher overlap by required action, pooled across the two topics for each order. Gains and losses are against Original on the same teacher successes.
+
+| Panel | Action | Write | N | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Initial | Catalog | original | 192 | 52 | 192 | 52 | 140 | 0 | 0 |
+| Initial | Date | original | 96 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Initial | Answer | original | 96 | 0 | 53 | 0 | 53 | 0 | 0 |
+| Reordered | Catalog | original | 192 | 36 | 189 | 36 | 153 | 0 | 0 |
+| Reordered | Date | original | 96 | 0 | 13 | 0 | 13 | 0 | 0 |
+| Reordered | Answer | original | 96 | 0 | 61 | 0 | 61 | 0 | 0 |
+| Initial | Catalog | center | 192 | 98 | 192 | 98 | 94 | 54 | 8 |
+| Initial | Date | center | 96 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Initial | Answer | center | 96 | 0 | 53 | 0 | 53 | 0 | 0 |
+| Reordered | Catalog | center | 192 | 114 | 189 | 113 | 76 | 77 | 0 |
+| Reordered | Date | center | 96 | 0 | 13 | 0 | 13 | 0 | 0 |
+| Reordered | Answer | center | 96 | 0 | 61 | 0 | 61 | 0 | 0 |
+| Initial | Catalog | scaled | 192 | 88 | 192 | 88 | 104 | 44 | 8 |
+| Initial | Date | scaled | 96 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Initial | Answer | scaled | 96 | 0 | 53 | 0 | 53 | 0 | 0 |
+| Reordered | Catalog | scaled | 192 | 108 | 189 | 107 | 82 | 72 | 1 |
+| Reordered | Date | scaled | 96 | 3 | 13 | 0 | 13 | 0 | 0 |
+| Reordered | Answer | scaled | 96 | 0 | 61 | 0 | 61 | 0 | 0 |
+| Initial | Catalog | opposite | 192 | 71 | 192 | 71 | 121 | 33 | 14 |
+| Initial | Date | opposite | 96 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Initial | Answer | opposite | 96 | 0 | 53 | 0 | 53 | 0 | 0 |
+| Reordered | Catalog | opposite | 192 | 85 | 189 | 84 | 105 | 48 | 0 |
+| Reordered | Date | opposite | 96 | 3 | 13 | 0 | 13 | 0 | 0 |
+| Reordered | Answer | opposite | 96 | 0 | 61 | 0 | 61 | 0 | 0 |
+
+Generation time in seconds includes repeated controls. RSS measures peak host process memory in MiB.
+
+| Write | Seconds | RSS |
+|---|---:|---:|
+| original | 43.22 | 818.4 |
+| center | 30.09 | 818.4 |
+| scaled | 33.10 | 818.4 |
+| opposite | 28.71 | 818.4 |
+
+Paired changes on the same replies. Added and Dropped count every exact reply gained and lost against the named reference. Gained and Lost restrict those changes to teacher successes.
+
+| Order | Reference | Write | Before | Added | Dropped | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Initial | labels | center | 94 | 9 | 5 | 98 | 247 | 98 | 149 | 9 | 3 |
+| Initial | labels | scaled | 94 | 5 | 11 | 88 | 247 | 88 | 159 | 5 | 9 |
+| Initial | teacher | center | 97 | 1 | 0 | 98 | 247 | 98 | 149 | 1 | 0 |
+| Initial | teacher | scaled | 97 | 7 | 16 | 88 | 247 | 88 | 159 | 7 | 16 |
+| Initial | opposite | center | 71 | 34 | 7 | 98 | 247 | 98 | 149 | 34 | 7 |
+| Initial | opposite | scaled | 71 | 28 | 11 | 88 | 247 | 88 | 159 | 28 | 11 |
+| Reordered | labels | center | 112 | 3 | 1 | 114 | 263 | 113 | 150 | 3 | 1 |
+| Reordered | labels | scaled | 112 | 8 | 9 | 111 | 263 | 107 | 156 | 5 | 9 |
+| Reordered | teacher | center | 114 | 0 | 0 | 114 | 263 | 113 | 150 | 0 | 0 |
+| Reordered | teacher | scaled | 114 | 9 | 12 | 111 | 263 | 107 | 156 | 6 | 12 |
+| Reordered | opposite | center | 88 | 29 | 3 | 114 | 263 | 113 | 150 | 29 | 0 |
+| Reordered | opposite | scaled | 88 | 29 | 6 | 111 | 263 | 107 | 156 | 26 | 3 |
+
+**Which blocks represent the evidence needed for a search decision?** [Protocol](ACTIVATIONS.md#which-blocks-represent-the-evidence-needed-for-a-search-decision).
+
+<a id="which-blocks-represent-the-evidence-needed-for-a-search-decision"></a>
+
+At each residual output and the final gated features, fit separate rows to detect a requested card, matching month and unrelated digit. The first two columns count independent signs on 128 validation histories with different requested subjects and topics from the 768 used for selection. Choose the card and date sites separately on the 515 MB student. Freeze the sites across sizes. Each final fit uses all 1,536 training histories at its own size. All 2,304 instrumented final vectors reproduced the earlier measurements exactly.
+
+The other columns cover 384 different questions under two record orders, for 768 observations per factor. Right counts individual signs. Move counts shifts toward the new sign on 384 pairs. Both requires correct signs at both endpoints. The month comparison also covers cards for another subject where that comparison should have no effect on the action. The digit is an intentionally irrelevant control.
+
+**plain80**. The selected card row reads Block 11 and the date row reads Block 13. The two rows and intercepts occupy 22,536 bytes in the diagnostic file.
+
+| Site | Card validation | Date validation | Card right | Move | Both | Date right | Move | Both | Digit right | Move | Both |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Block 0 | 59 | 64 | 408 | 311 | 24 | 383 | 232 | 0 | 434 | 384 | 50 |
+| Block 1 | 59 | 65 | 394 | 257 | 10 | 391 | 217 | 16 | 441 | 378 | 57 |
+| Block 2 | 56 | 73 | 366 | 259 | 0 | 386 | 203 | 14 | 453 | 320 | 73 |
+| Block 3 | 63 | 67 | 383 | 227 | 0 | 393 | 212 | 15 | 396 | 296 | 17 |
+| Block 4 | 66 | 67 | 392 | 268 | 8 | 385 | 238 | 12 | 399 | 302 | 18 |
+| Block 5 | 61 | 65 | 425 | 289 | 52 | 392 | 256 | 13 | 387 | 290 | 3 |
+| Block 6 | 64 | 68 | 411 | 337 | 27 | 410 | 294 | 29 | 385 | 296 | 2 |
+| Block 7 | 70 | 64 | 453 | 340 | 77 | 416 | 321 | 32 | 391 | 306 | 10 |
+| Block 8 | 64 | 64 | 479 | 346 | 97 | 408 | 322 | 28 | 405 | 314 | 23 |
+| Block 9 | 68 | 66 | 481 | 349 | 97 | 405 | 324 | 21 | 408 | 350 | 24 |
+| Block 10 | 72 | 66 | 479 | 347 | 95 | 410 | 346 | 27 | 402 | 362 | 18 |
+| Block 11 | 84 | 68 | 450 | 346 | 66 | 424 | 373 | 40 | 412 | 366 | 29 |
+| Block 12 | 79 | 66 | 463 | 349 | 79 | 429 | 371 | 45 | 429 | 372 | 46 |
+| Block 13 | 83 | 75 | 445 | 352 | 61 | 409 | 376 | 25 | 392 | 374 | 8 |
+| Block 14 | 73 | 70 | 412 | 349 | 28 | 385 | 379 | 1 | 463 | 381 | 79 |
+| Final FFN | 76 | 73 | 476 | 356 | 94 | 451 | 376 | 67 | 485 | 384 | 101 |
+
+Apply the two signed rows in sequence to each prompt. Labels uses exact signs. Teacher weights the signs by signed changes in teacher log odds. Rotated moves the changes one group of eight. Both use the training interventions. Report correctly chosen action types by role out of 192 catalog, 96 date and 96 verdict cases per order. Change and Stable count pairs correct on both sides out of 288 each. Groups require all eight correct out of 48 groups. The last columns show the total right when negating one row and its intercept. This test chooses no verdict sign, writes no arguments and executes no searches.
+
+| Fit | Order | Catalog | Date | Verdict | Right | Change | Stable | Groups | Flip card | Flip date |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| labels | Initial | 184 | 25 | 9 | 218 | 31 | 197 | 0 | 80 | 211 |
+| labels | Reordered | 192 | 5 | 2 | 199 | 9 | 194 | 1 | 96 | 198 |
+| teacher | Initial | 184 | 25 | 8 | 217 | 29 | 198 | 0 | 78 | 213 |
+| teacher | Reordered | 192 | 2 | 0 | 194 | 2 | 192 | 0 | 95 | 200 |
+| rotated | Initial | 184 | 20 | 7 | 211 | 23 | 197 | 0 | 86 | 205 |
+| rotated | Reordered | 192 | 1 | 1 | 194 | 3 | 192 | 0 | 104 | 195 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

@@ -129,6 +129,7 @@ class RefreshTests(TestCase):
             record_order=SimpleNamespace(milestones=list, report=list),
             operation_time=SimpleNamespace(milestones=list, report=list),
             teacher_changes=SimpleNamespace(milestones=list, report=list),
+            evidence_axes=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 515 MB student completed 118 requests instead of 52 when we stopped three opening choices from competing with later words.](#why-did-the-three-row-edit-help-finish-requests)** The opening actions stayed identical. No date request or verdict succeeded. On [independent searches](#did-matching-topics-improve-independent-searches), the best tested edit still kept only 10 of 188 teacher successes.
+**[The student reacted to 376 of 384 date changes at block 13 but classified both dates correctly on only 25 pairs.](#where-does-the-student-detect-a-missing-record)** The [55 gains from the earlier projection](#why-did-the-three-row-edit-help-finish-requests) all came from completing requests. [Learning from differences in teacher scores](#did-learning-changes-in-teacher-confidence-improve-full-replies) added one complete reply over copying its scores.
 
 ## How the student reached 712.7 MB
+
+**[The 515 MB student completed 118 requests instead of 52 when we stopped three opening choices from competing with later words.](#why-did-the-three-row-edit-help-finish-requests)** The opening actions stayed identical. No date request or verdict succeeded. On [independent searches](#did-matching-topics-improve-independent-searches), the best tested edit still kept only 10 of 188 teacher successes.
 
 **[The 515 MB student completed 211 of 768 replies after learning from the 120B teacher. The mismatched control completed 213.](#did-the-student-learn-the-teachers-response-to-evidence)** Every success in both runs was a catalog request. On [independent searches](#did-matching-topics-improve-independent-searches), the best tested edit kept 10 of 188 teacher successes.
 
@@ -3099,6 +3101,28 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Where does the student detect a missing record?
+
+**The 515 MB model usually reacts to a relevant change. It also reacts to an irrelevant one.** We measured the residual output of every block and the final feed-forward features on the same inputs. We chose two blocks on separate validation examples, before scoring the two diagnostic topics. All 2,304 final vectors matched the earlier capture byte for byte.
+
+| Signal and site | Moved in the expected direction / 384 pairs | Right on both sides / 384 pairs | Right on single histories / 768 |
+|---|---:|---:|---:|
+| Requested card present, selected block 11 | 346 | 66 | 450 |
+| Dates match, selected block 13 | 376 | 25 | 409 |
+| Requested card present, final features | 356 | 94 | 476 |
+| Dates match, final features | 376 | 67 | 451 |
+| Unrelated digit, final features | 384 | 101 | 485 |
+
+The final features beat the validation winners on both factors here. A probe can track a changed digit perfectly across a pair and still get both individual decisions right on only 101 pairs. Movement alone is weak evidence of a usable reasoning mechanism.
+
+Combining the selected card and date rows gave 218 correct action types in the initial order and 199 in the reordered set, each out of 384. Weighting the training examples by the teacher’s changes gave 217 and 194. Rotating those changes between training groups gave 211 and 194. The teacher-weighted version chose the right kind of action on both sides of only two of 288 changed pairs in the reordered set. These are [scores from two projections](reports/cognition.md#which-blocks-represent-the-evidence-needed-for-a-search-decision) on repeated questions. Complete answers and independent searches still need direct testing.
+
+### Did learning changes in teacher confidence improve full replies?
+
+Replacing the teacher's average preferences with the training action frequencies produced 212 exact replies on the 768 histories. It kept every success from copying the teacher's scores and added one. Scaling the changes produced 199 exact replies. Three were date requests. None of those three overlapped the teacher's correct date requests, and no student verdict succeeded.
+
+Reversing the scaled changes gave 159 exact replies. The direction matters compared with reversing it, but [the mismatched control](#did-the-student-learn-the-teachers-response-to-evidence) still scored 213. None of these small changes establishes transfer of the teacher's reasoning. [See paired gains and losses](reports/cognition.md#does-transferring-a-change-in-confidence-preserve-more-decisions).
 
 ### Why did the three-row edit help finish requests?
 
