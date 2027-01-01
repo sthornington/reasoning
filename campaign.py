@@ -898,6 +898,7 @@ def sequence_jobs():
                             import dense_thought_target
                             import dense_thought_trial
                             import dense_three_boundary as three_boundary
+                            import dense_three_bridge as three_bridge
                             import dense_three_confirm as confirm_gate
                             import dense_three_delivery as three_delivery
                             import dense_three_gain as three_gain
@@ -1931,13 +1932,15 @@ def sequence_jobs():
                                             yield from three_trial.jobs(three_trial.TOOLS)
                                             yield from three_delivery.jobs()
                                             yield from three_gain.jobs()
+                                            yield from three_bridge.jobs(three_bridge.DEV)
                                             gate_checks = list(confirm_gate.jobs())
-                                            yield from gate_checks[:11]
+                                            yield from gate_checks[:3]
+                                            yield from three_bridge.jobs(three_bridge.FRESH)
+                                            yield from gate_checks[3:12]
                                             yield from card_checks[4:6]
                                             yield from swaps[4:]
                                             yield from lookup_trial.jobs(lookup_trace.SMALL, lookup_trial.service.SERVED)
                                             yield from gate_trial.jobs(three_trial.TOOLS)
-                                            yield gate_checks[11]
                                             yield from review_jobs[7:9]
                                             yield from gate_checks[12:]
                                             yield from serving[10:]

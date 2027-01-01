@@ -73444,6 +73444,8 @@ Flips counts prompts that started a verdict with a card and a lookup with a note
 | Search B | first | 5 | 1.1393 | 1.0390 | 0.0921 | 0.0082 | 20 | 17 | 12 | 8 | 3 | 1 | 0 | supports |
 | Held | first | 24 | 1.5317 | -0.0352 | 0.0906 | 1.4763 | 60 | 0 | 0 | 0 | 3 | 58 | 60 | supports |
 | Search B | first | 24 | 1.1393 | -0.0208 | 0.0623 | 1.0979 | 20 | 1 | 0 | 3 | 0 | 20 | 17 | supports |
+| Held | last | 5 | 0.4910 | 0.4761 | 0.0190 | -0.0040 | 13 | 6 | 13 | 1 | 7 | 0 | 1 | supports |
+| Search B | last | 5 | 0.2747 | 0.2748 | 0.0089 | -0.0089 | 9 | 8 | 6 | 2 | 1 | 2 | 0 | supports |
 
 Among the same flips, how many began the correct source command after swapping only the span, following text, final token or the complete state? The full swap reproduces the note. We score neither the rest of the command nor its execution in this replay.
 
@@ -73453,6 +73455,8 @@ Among the same flips, how many began the correct source command after swapping o
 | Search B | first | 5 | 20 | 10 | 5 | 1 | 13 |
 | Held | first | 24 | 60 | 0 | 0 | 37 | 38 |
 | Search B | first | 24 | 20 | 1 | 3 | 13 | 13 |
+| Held | last | 5 | 13 | 4 | 0 | 0 | 7 |
+| Search B | last | 5 | 9 | 3 | 0 | 0 | 2 |
 
 **Can a final projection preserve the decision to look up evidence?** [Protocol](ACTIVATIONS.md#can-a-final-projection-preserve-the-decision-to-look-up-evidence). Lookup targets the change caused by a final-position swap at layer 24. Source targets the correct source margin. Both combines these at layer 25. Mean and Shift replace only the lookup targets. Copy transfers the larger student's lookup weights with the smaller student's source fit.
 
@@ -73753,6 +73757,18 @@ Live counts independent Three replies that began with a permitted token. Disagre
 | review | last + answer | 74 | 78 | 40 | 0 | 13 | -0.161 | 95 | 9 |
 | review | all | 71 | 74 | 47 | 0 | 0 | -0.910 | 95 | 1 |
 
+Autonomous tools, cached batches. Gains and losses on the teacher's successes are relative to Pad. Restoring the original repeated its actions.
+
+| File | Search of 188 | Gain | Loss | Read of 48 | Gain | Loss |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 0 | 0 | 0 | 3 | 0 | 0 |
+| pad | 0 | 0 | 0 | 3 | 0 | 0 |
+| mute | 0 | 0 | 0 | 3 | 0 | 0 |
+| two | 0 | 0 | 0 | 0 | 0 | 3 |
+| three | 0 | 0 | 0 | 1 | 1 | 3 |
+| recoded | 0 | 0 | 0 | 0 | 0 | 3 |
+| reverse | 0 | 0 | 0 | 1 | 0 | 2 |
+
 **Can the four channels switch off away from the decision?** [Protocol](ACTIVATIONS.md#can-the-four-channels-switch-off-away-from-the-decision). Each deployed file has 2,278,841,088 parameters and 1,097,892,480 bytes. Earlier and Answer add a common offset to the four gates to suppress their activity on the indicated training positions. Both sums these offsets. Back reverses the output of Both. Reader uses the original reader without projecting its scores away from evidence endings and adds an offset to suppress the gates there too. Flip reverses the output of Reader.
 
 Training estimates from the saved weights. Error measures relative deviation from the target update at the decision. Sign counts agreement with the intended direction. The last three columns measure RMS output per position relative to the intended decision output. Three is the previous edit. These calculations exclude other channel outputs.
@@ -73800,6 +73816,232 @@ Changes in retained premise reversals. The 95% range resamples whole problems wi
 | review | both | back | 20 | 6 | 14 | 6 | 22 |
 | review | reader | pad | 8 | 4 | 4 | -2 | 10 |
 | review | reader | flip | 18 | 8 | 10 | 3 | 17 |
+
+**Does the decision survive the remaining layers?** [Protocol](ACTIVATIONS.md#does-the-decision-survive-the-remaining-layers). Give the unedited layout half the measured difference between Reader and Flip, only at the end of the prompt. Site zero is the control. Site 25 bypasses the remaining layers. Only site 13 uses the natural location. These tests predict the first token only. No gate is supplied the right answer.
+
+Pair and Right count teacher successes retained by comparing the two allowed tokens and by selecting from the entire vocabulary. Legal counts all valid opening labels out of 384. Pair four and Right four require retaining every teacher answer in a complete set. Toward counts increases in the correct margin on all 384. Size gives the median absolute margin change.
+
+| Draw | Site | Scale | Pair | Right | Legal | Pair four | Right four | Toward | Size |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| factor | 0 | 0 | 201 | 201 | 384 | 0 | 0 | 0 | 0.000 |
+| factor | 13 | 1 | 206 | 206 | 384 | 0 | 0 | 215 | 0.118 |
+| factor | 13 | -1 | 192 | 192 | 384 | 1 | 1 | 164 | 0.120 |
+| factor | 13 | 4 | 226 | 218 | 375 | 5 | 5 | 229 | 0.402 |
+| factor | 13 | -4 | 159 | 155 | 368 | 1 | 1 | 157 | 0.448 |
+| factor | 13 | 16 | 247 | 177 | 289 | 17 | 3 | 248 | 3.632 |
+| factor | 13 | -16 | 137 | 109 | 286 | 0 | 0 | 133 | 4.257 |
+| factor | 13 | 64 | 262 | 128 | 200 | 27 | 2 | 261 | 15.900 |
+| factor | 13 | -64 | 132 | 81 | 196 | 2 | 2 | 123 | 15.753 |
+| factor | 25 | 1 | 237 | 237 | 384 | 9 | 9 | 267 | 0.933 |
+| factor | 25 | -1 | 151 | 151 | 384 | 0 | 0 | 117 | 0.930 |
+| factor | 25 | 4 | 256 | 256 | 384 | 23 | 23 | 267 | 3.729 |
+| factor | 25 | -4 | 133 | 133 | 384 | 0 | 0 | 117 | 3.726 |
+| factor | 25 | 16 | 264 | 264 | 384 | 29 | 29 | 267 | 14.354 |
+| factor | 25 | -16 | 121 | 121 | 384 | 1 | 1 | 117 | 14.372 |
+| factor | 25 | 64 | 266 | 266 | 384 | 32 | 32 | 267 | 39.332 |
+| factor | 25 | -64 | 115 | 115 | 384 | 0 | 0 | 117 | 38.794 |
+| review | 0 | 0 | 206 | 206 | 384 | 0 | 0 | 0 | 0.000 |
+| review | 13 | 1 | 204 | 204 | 384 | 0 | 0 | 214 | 0.119 |
+| review | 13 | -1 | 197 | 197 | 384 | 0 | 0 | 166 | 0.118 |
+| review | 13 | 4 | 228 | 218 | 373 | 5 | 5 | 232 | 0.425 |
+| review | 13 | -4 | 163 | 159 | 371 | 0 | 0 | 147 | 0.506 |
+| review | 13 | 16 | 254 | 183 | 287 | 23 | 4 | 250 | 4.001 |
+| review | 13 | -16 | 135 | 114 | 286 | 0 | 0 | 134 | 4.440 |
+| review | 13 | 64 | 260 | 128 | 199 | 27 | 8 | 253 | 18.121 |
+| review | 13 | -64 | 129 | 81 | 206 | 0 | 0 | 127 | 17.967 |
+| review | 25 | 1 | 241 | 241 | 384 | 8 | 8 | 258 | 1.020 |
+| review | 25 | -1 | 153 | 153 | 384 | 0 | 0 | 126 | 1.021 |
+| review | 25 | 4 | 256 | 256 | 384 | 26 | 26 | 258 | 4.028 |
+| review | 25 | -4 | 136 | 136 | 384 | 0 | 0 | 126 | 4.058 |
+| review | 25 | 16 | 258 | 258 | 384 | 29 | 29 | 258 | 15.421 |
+| review | 25 | -16 | 129 | 129 | 384 | 0 | 0 | 126 | 15.540 |
+| review | 25 | 64 | 259 | 259 | 384 | 28 | 28 | 258 | 40.592 |
+| review | 25 | -64 | 122 | 122 | 384 | 0 | 0 | 126 | 41.328 |
+
+**Can a stronger write help the reloaded student?** [Protocol](ACTIVATIONS.md#can-a-stronger-write-help-the-reloaded-student). The exported files interpolate the four signed output columns around the midpoint of Reader and Flip. The deployment size stays constant. Actual is the realized multiple of the signed direction after saving. Error is the norm of the discrepancy relative to the target signed component, using unit strength for the midpoint.
+
+| File | Target | Actual | Error |
+|---|---:|---:|---:|
+| midpoint | 0 | 0.00000005 | 0.00001500 |
+| plus4 | 4 | 4.00000486 | 0.00021111 |
+| minus4 | -4 | -3.99998628 | 0.00021056 |
+| plus16 | 16 | 15.99994720 | 0.00021293 |
+| minus16 | -16 | -16.00004144 | 0.00021347 |
+| plus64 | 64 | 63.99960616 | 0.00022047 |
+| minus64 | -64 | -64.00033800 | 0.00022017 |
+
+Independent generation in direct mode. Answers, premise reversals, complete sets of four and complete problems across all twelve versions count successes shared with the teacher. Gains and losses compare complete sets with Pad. Seconds measures timed decoding on each draw. Buffers sums reported model, adapter, KV and compute allocations in MiB. Original decisions repeated after restoration.
+
+| Draw | File | Valid | Cutoff | Answer | Reversal | Four | Twelve | Gain | Loss | Seconds | Buffers |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| factor | teacher | 384 | 0 | 381 | 189 | 93 | 29 |  |  |  |  |
+| factor | pad | 384 | 0 | 198 | 13 | 0 | 0 | 0 | 0 | 4.8 | 2962.9 |
+| factor | midpoint | 384 | 0 | 199 | 15 | 0 | 0 | 0 | 0 | 4.8 | 2962.9 |
+| factor | plus4 | 377 | 0 | 215 | 38 | 4 | 0 | 4 | 0 | 4.8 | 2962.9 |
+| factor | minus4 | 366 | 0 | 154 | 14 | 0 | 0 | 0 | 0 | 4.9 | 2962.9 |
+| factor | plus16 | 292 | 0 | 182 | 29 | 4 | 0 | 4 | 0 | 4.9 | 2962.9 |
+| factor | minus16 | 284 | 0 | 108 | 12 | 0 | 0 | 0 | 0 | 4.9 | 2962.9 |
+| factor | plus64 | 213 | 0 | 136 | 21 | 3 | 0 | 3 | 0 | 4.9 | 2962.9 |
+| factor | minus64 | 204 | 0 | 77 | 10 | 2 | 0 | 2 | 0 | 4.9 | 2962.9 |
+| review | teacher | 384 | 0 | 379 | 187 | 91 | 27 |  |  |  |  |
+| review | pad | 384 | 0 | 203 | 23 | 0 | 0 | 0 | 0 | 4.9 | 2962.9 |
+| review | midpoint | 384 | 0 | 205 | 23 | 0 | 0 | 0 | 0 | 4.8 | 2962.9 |
+| review | plus4 | 374 | 0 | 220 | 46 | 6 | 0 | 6 | 0 | 4.8 | 2962.9 |
+| review | minus4 | 373 | 0 | 159 | 14 | 0 | 0 | 0 | 0 | 4.8 | 2962.9 |
+| review | plus16 | 286 | 0 | 183 | 31 | 3 | 0 | 3 | 0 | 4.9 | 2962.9 |
+| review | minus16 | 287 | 0 | 113 | 10 | 0 | 0 | 0 | 0 | 4.9 | 2962.9 |
+| review | plus64 | 209 | 0 | 134 | 27 | 8 | 0 | 8 | 0 | 5.0 | 2962.9 |
+| review | minus64 | 203 | 0 | 79 | 9 | 1 | 0 | 1 | 0 | 4.9 | 2962.9 |
+
+Changes in retained premise reversals. The 95% range resamples whole problems within task families. These are diagnostic comparisons on previously inspected panels.
+
+| Draw | Edit | Reference | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|
+| factor | plus4 | midpoint | 26 | 3 | 23 | 17 | 30 |
+| factor | plus4 | minus4 | 31 | 7 | 24 | 18 | 31 |
+| factor | plus16 | midpoint | 24 | 10 | 14 | 3 | 25 |
+| factor | plus16 | minus16 | 27 | 10 | 17 | 7 | 28 |
+| factor | plus64 | midpoint | 16 | 10 | 6 | -1 | 13 |
+| factor | plus64 | minus64 | 20 | 9 | 11 | 4 | 18 |
+| review | plus4 | midpoint | 28 | 5 | 23 | 17 | 29 |
+| review | plus4 | minus4 | 40 | 8 | 32 | 23 | 41 |
+| review | plus16 | midpoint | 19 | 11 | 8 | -2 | 18 |
+| review | plus16 | minus16 | 28 | 7 | 21 | 8 | 33 |
+| review | plus64 | midpoint | 18 | 14 | 4 | -7 | 15 |
+| review | plus64 | minus64 | 26 | 8 | 18 | 10 | 26 |
+
+**Can a single model deliver its own layer 13 signal at the output?** [Protocol](ACTIVATIONS.md#can-a-single-model-deliver-its-own-layer-13-signal-at-the-output). One model and a custom inference runner. Four neuron outputs feed one scalar into a learned direction just before final normalization. This connection adds 2,816 parameters and 11,280 bytes including four indices. The complete weights total 2,278,843,904 parameters and 1,097,903,760 bytes. The relative norm error from using one direction for the four signed columns is 0.0001288. The runner is required for this architecture. It receives prompt token IDs alone.
+
+Independent development replies, 24 tokens per request. Counts retain correct teacher replies. Valid includes only complete replies with an allowed label. Each panel has 384 prompts, 192 premise changes, 96 sets of four and 32 sets of twelve. Midpoint and Pad both use a zero connection. Reopening Pad reproduced its sequences exactly.
+
+| Panel | File | Valid | Cutoff | Answer | Reversal | Four | Twelve |
+|---|---|---:|---:|---:|---:|---:|---:|
+| factor | teacher |  |  | 381 | 189 | 93 | 29 |
+| factor | pad | 384 | 0 | 201 | 17 | 0 | 0 |
+| factor | middle | 384 | 0 | 202 | 17 | 0 | 0 |
+| factor | plus16 | 384 | 0 | 264 | 74 | 29 | 7 |
+| factor | minus16 | 384 | 0 | 121 | 9 | 1 | 0 |
+| factor | plus64 | 384 | 0 | 266 | 78 | 32 | 8 |
+| factor | minus64 | 384 | 0 | 115 | 4 | 0 | 0 |
+| review | teacher |  |  | 379 | 187 | 91 | 27 |
+| review | pad | 384 | 0 | 206 | 25 | 0 | 0 |
+| review | middle | 384 | 0 | 208 | 26 | 0 | 0 |
+| review | plus16 | 384 | 0 | 257 | 71 | 28 | 7 |
+| review | minus16 | 384 | 0 | 129 | 11 | 0 | 0 |
+| review | plus64 | 384 | 0 | 259 | 74 | 28 | 8 |
+| review | minus64 | 384 | 0 | 122 | 8 | 0 | 0 |
+
+Complete sets of four by task family. Each panel includes 24 sets per family.
+
+| Panel | File | parcel | inventory | order | route |
+|---|---|---:|---:|---:|---:|
+| factor | pad | 0 | 0 | 0 | 0 |
+| factor | middle | 0 | 0 | 0 | 0 |
+| factor | plus16 | 18 | 0 | 11 | 0 |
+| factor | minus16 | 0 | 0 | 0 | 1 |
+| factor | plus64 | 20 | 0 | 12 | 0 |
+| factor | minus64 | 0 | 0 | 0 | 0 |
+| review | pad | 0 | 0 | 0 | 0 |
+| review | middle | 0 | 0 | 0 | 0 |
+| review | plus16 | 19 | 0 | 9 | 0 |
+| review | minus16 | 0 | 0 | 0 | 0 |
+| review | plus64 | 19 | 0 | 9 | 0 |
+| review | minus64 | 0 | 0 | 0 | 0 |
+
+Gains and losses on the same measure. The 95% range resamples underlying problems within task families.
+
+| Panel | Edit | Reference | Measure | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| factor | plus16 | pad | answer | 85 | 22 | 63 | 49 | 77 |
+| factor | plus16 | pad | reversal | 64 | 7 | 57 | 44 | 69 |
+| factor | plus16 | pad | four | 29 | 0 | 29 | 20 | 38 |
+| factor | plus16 | middle | answer | 84 | 22 | 62 | 48 | 75 |
+| factor | plus16 | middle | reversal | 65 | 8 | 57 | 44 | 70 |
+| factor | plus16 | middle | four | 29 | 0 | 29 | 20 | 38 |
+| factor | plus16 | minus16 | answer | 243 | 100 | 143 | 118 | 167 |
+| factor | plus16 | minus16 | reversal | 74 | 9 | 65 | 51 | 79 |
+| factor | plus16 | minus16 | four | 29 | 1 | 28 | 19 | 37 |
+| factor | plus64 | pad | answer | 89 | 24 | 65 | 49 | 80 |
+| factor | plus64 | pad | reversal | 68 | 7 | 61 | 48 | 73 |
+| factor | plus64 | pad | four | 32 | 0 | 32 | 24 | 40 |
+| factor | plus64 | middle | answer | 88 | 24 | 64 | 48 | 79 |
+| factor | plus64 | middle | reversal | 69 | 8 | 61 | 48 | 74 |
+| factor | plus64 | middle | four | 32 | 0 | 32 | 24 | 40 |
+| factor | plus64 | minus64 | answer | 260 | 109 | 151 | 123 | 176 |
+| factor | plus64 | minus64 | reversal | 78 | 4 | 74 | 60 | 87 |
+| factor | plus64 | minus64 | four | 32 | 0 | 32 | 24 | 40 |
+| review | plus16 | pad | answer | 79 | 28 | 51 | 34 | 67 |
+| review | plus16 | pad | reversal | 54 | 8 | 46 | 32 | 59 |
+| review | plus16 | pad | four | 28 | 0 | 28 | 19 | 37 |
+| review | plus16 | middle | answer | 78 | 29 | 49 | 31 | 66 |
+| review | plus16 | middle | reversal | 54 | 9 | 45 | 30 | 59 |
+| review | plus16 | middle | four | 28 | 0 | 28 | 19 | 37 |
+| review | plus16 | minus16 | answer | 235 | 107 | 128 | 95 | 158 |
+| review | plus16 | minus16 | reversal | 71 | 11 | 60 | 43 | 76 |
+| review | plus16 | minus16 | four | 28 | 0 | 28 | 19 | 37 |
+| review | plus64 | pad | answer | 85 | 32 | 53 | 35 | 70 |
+| review | plus64 | pad | reversal | 59 | 10 | 49 | 34 | 64 |
+| review | plus64 | pad | four | 28 | 0 | 28 | 19 | 37 |
+| review | plus64 | middle | answer | 84 | 33 | 51 | 32 | 69 |
+| review | plus64 | middle | reversal | 59 | 11 | 48 | 32 | 63 |
+| review | plus64 | middle | four | 28 | 0 | 28 | 19 | 37 |
+| review | plus64 | minus64 | answer | 254 | 117 | 137 | 102 | 170 |
+| review | plus64 | minus64 | reversal | 74 | 8 | 66 | 49 | 83 |
+| review | plus64 | minus64 | four | 28 | 0 | 28 | 19 | 37 |
+
+Elapsed generation time includes repeated requests and local input and output. RSS is peak host process memory including mapped pages. GPU and All are separate totals of the reported inference buffers, in MiB. All includes mapped and host buffers. These figures overlap in memory and should not be added.
+
+| File | Scale | Requests | Seconds | Ms per request | Peak RSS MiB | GPU | All |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| pad | 0 | 800 | 19.01 | 23.77 | 1374.8 | 1358.56 | 1538.33 |
+| middle | 0 | 800 | 19.16 | 23.94 | 1374.9 | 1358.56 | 1538.33 |
+| plus16 | 16 | 800 | 19.00 | 23.75 | 1374.9 | 1358.56 | 1538.33 |
+| minus16 | -16 | 800 | 19.06 | 23.82 | 1374.9 | 1358.56 | 1538.33 |
+| plus64 | 64 | 800 | 18.93 | 23.66 | 1374.9 | 1358.56 | 1538.33 |
+| minus64 | -64 | 800 | 19.06 | 23.82 | 1374.8 | 1358.56 | 1538.33 |
+
+Independent new replies, 24 tokens per request. These are raw correct counts against the task key. Valid includes only complete replies with an allowed label. Each panel has 384 prompts, 192 premise changes, 96 sets of four and 32 sets of twelve. Midpoint and Pad both use a zero connection. Reopening Pad reproduced its sequences exactly.
+
+| Panel | File | Valid | Cutoff | Answer | Reversal | Four | Twelve |
+|---|---|---:|---:|---:|---:|---:|---:|
+| new | pad | 384 | 0 | 197 | 17 | 0 | 0 |
+| new | middle | 384 | 0 | 203 | 20 | 0 | 0 |
+| new | plus16 | 384 | 0 | 241 | 59 | 18 | 4 |
+| new | minus16 | 384 | 0 | 153 | 18 | 0 | 0 |
+
+Complete sets of four by task family. Each panel includes 24 sets per family.
+
+| Panel | File | parcel | inventory | order | route |
+|---|---|---:|---:|---:|---:|
+| new | pad | 0 | 0 | 0 | 0 |
+| new | middle | 0 | 0 | 0 | 0 |
+| new | plus16 | 9 | 0 | 9 | 0 |
+| new | minus16 | 0 | 0 | 0 | 0 |
+
+Gains and losses on the same measure. The 95% range resamples underlying problems within task families.
+
+| Panel | Edit | Reference | Measure | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| new | plus16 | pad | answer | 73 | 29 | 44 | 21 | 67 |
+| new | plus16 | pad | reversal | 50 | 8 | 42 | 25 | 59 |
+| new | plus16 | pad | four | 18 | 0 | 18 | 8 | 29 |
+| new | plus16 | middle | answer | 71 | 33 | 38 | 16 | 60 |
+| new | plus16 | middle | reversal | 49 | 10 | 39 | 22 | 56 |
+| new | plus16 | middle | four | 18 | 0 | 18 | 8 | 29 |
+| new | plus16 | minus16 | answer | 218 | 130 | 88 | 44 | 130 |
+| new | plus16 | minus16 | reversal | 59 | 18 | 41 | 18 | 63 |
+| new | plus16 | minus16 | four | 18 | 0 | 18 | 8 | 29 |
+
+Elapsed generation time includes repeated requests and local input and output. RSS is peak host process memory including mapped pages. GPU and All are separate totals of the reported inference buffers, in MiB. All includes mapped and host buffers. These figures overlap in memory and should not be added.
+
+| File | Scale | Requests | Seconds | Ms per request | Peak RSS MiB | GPU | All |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| pad | 0 | 400 | 9.56 | 23.90 | 1374.6 | 1358.56 | 1538.33 |
+| middle | 0 | 400 | 9.61 | 24.02 | 1374.7 | 1358.56 | 1538.33 |
+| plus16 | 16 | 400 | 9.53 | 23.84 | 1374.8 | 1358.56 | 1538.33 |
+| minus16 | -16 | 400 | 9.53 | 23.82 | 1374.6 | 1358.56 | 1538.33 |
+
+**Does suppression travel to fresh problems?** [Protocol](ACTIVATIONS.md#does-suppression-travel-to-fresh-problems). The two earlier panels selected a Reader strength of 1 before the draw. Opposite reverses its sign. Both and Back compare the original suppression and its reversed sign at unit strength. No teacher answers enter inference.
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

@@ -2,6 +2,7 @@
 
 import dense_scale_transfer_report as scoring
 import dense_three_boundary_report as boundary
+import dense_three_bridge_report as bridge
 import dense_three_confirm_report as confirm
 import dense_three_delivery_report as delivery
 import dense_three_gain as gain
@@ -26,6 +27,7 @@ def milestones():
     yield gain.READY
     yield gain.stage().marker(t.DIRECT, gain.RESET)
     yield from confirm.markers()
+    yield from bridge.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -274,5 +276,6 @@ def report():
         *gate_report(),
         *delivery.report(),
         *strengths(),
+        *bridge.report(),
         *confirm.report(),
     ]

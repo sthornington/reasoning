@@ -1,5 +1,11 @@
 # Can the student conserve reasoning and tool use?
 
+**[The 2.28B student solved 18 of 96 complete sets on a fresh draw, up from zero](#did-the-single-connection-work-on-fresh-problems).** A single connection from [layer 13](#does-separating-the-instruction-from-the-answer-code-help) raised correct premise changes from 17 to 59. All replies were valid, including the controls. The gain was confined to parcel comparisons and ordering. The fresh scores use the task key.
+
+**[A single new connection took the 2.28B student from zero to 57 of the teacher’s 184 complete sets](#can-the-student-use-its-own-signal-without-a-second-model).** Four channels in [layer 13](#does-separating-the-instruction-from-the-answer-code-help) send one number straight to the final layer. It costs 11,280 bytes and requires a custom runner. Every reply was valid. All the new complete sets were in parcel comparisons and ordering. Inventory and routing stayed at zero. These two panels helped us design the method.
+
+**[The same signal lost most of its effect as it passed through the model](#where-did-the-useful-calculation-lose-its-effect).** At strength 16 the original placement retained seven complete sets in the controlled comparison. Sending the signal to the end retained 58. The [stronger ordinary weights](#how-far-can-the-ordinary-weights-carry-a-stronger-signal) repeated the small gain and disrupted reply formatting.
+
 **[The 2.28B student carries a more useful decision signal at layer 13](#does-separating-the-instruction-from-the-answer-code-help).** Separating the instruction from the answer code raised complete sets from 18 to 31 and 18 to 27 on two additional draws. These were forced choices on saved activations. Gains were confined to ordering and parcel arithmetic. [The same calculation in four real channels damaged independent answers](#what-happened-when-the-student-generated-its-own-answers).
 
 **[A targeted weight edit restored all 768 valid answers at the same size](#can-a-weight-change-restore-stopping-and-preserve-a-useful-decision).** Correct premise changes rose from 13 to 21 and from 23 to 29 on two panels. Both changes beat reversing the sign. The student still retained zero of the teacher’s 184 complete sets. [We isolated the stopping failure by exchanging the answer state alone](#did-we-find-what-made-the-model-keep-writing).
@@ -2622,6 +2628,91 @@ Suppressing both gained 11 premise changes and lost three on Factor. It gained e
 Both positive files retained **zero of the teacher’s 184 complete sets of four**. The reversed original reader retained one. The students had 24 tokens per response. The teacher used its longer reasoning budget. We need to measure whether the internal calculation reaches the final answer strongly enough and whether it preserves longer reasoning and tools.
 
 Each [new file](ACTIVATIONS.md#can-the-four-channels-switch-off-away-from-the-decision) has 2,278,841,088 parameters and takes 1,097,892,480 bytes. Reported buffers were 2,962.9 MiB. The combined edit took 4.8 and 4.9 seconds per panel, compared with 4.8 and 4.8 for the unedited layout. Restoring the layout reproduced its original replies.
+
+### Where did the useful calculation lose its effect?
+
+**The same change had a far greater effect near the output.** We used opposite signs of the four-channel calculation to measure what it wrote at the end of each prompt. We inserted half that difference into a third file, either at layer 13 or just before final normalization at layer 25. The two placements received the same vector on each question. The model saw no correct label in the computation.
+
+| Placement | Strength | Legal openings of 768 | Correct openings shared with teacher of 760 | Complete sets shared with teacher of 184 |
+|---|---:|---:|---:|---:|
+| Unchanged layout | 0 | 768 | 407 | 0 |
+| Layer 13 | 1 | 768 | 410 | 0 |
+| Layer 25 | 1 | 768 | 478 | 17 |
+| Layer 13 | 4 | 748 | 436 | 10 |
+| Layer 25 | 4 | 768 | 512 | 49 |
+| Layer 13 | 16 | 576 | 360 | 7 |
+| Layer 25 | 16 | 768 | 522 | 58 |
+| Layer 13 | 64 | 399 | 256 | 10 |
+| Layer 25 | 64 | 768 | 525 | 60 |
+
+At unit strength the median absolute change in the score gap between the two labels was 0.118 and 0.119 at layer 13 on the two panels. At layer 25 it was 0.933 and 1.020. Increasing the earlier change to compensate caused the model to choose tokens outside the permitted pair. At 16 times the strength, the late positive change retained 29 complete sets on each panel. Its reversed sign retained one and zero.
+
+These are **first tokens only** on two familiar panels. The [experiment](ACTIVATIONS.md#does-the-decision-survive-the-remaining-layers) involved multiple model passes. We also need to test [real weight changes](ACTIVATIONS.md#can-a-stronger-write-help-the-reloaded-student) and a [single-model connection](ACTIVATIONS.md#can-a-single-model-deliver-its-own-layer-13-signal-at-the-output) during generation.
+
+### How far can the ordinary weights carry a stronger signal?
+
+**At four times the original strength, the model changed its answer correctly on 46 more premise pairs.** That gain was relative to the same model with the signed contribution set to zero. We varied only four columns at layer 13. The files have the same parameter count and byte size. Unlike the [layer exchange](#where-did-the-useful-calculation-lose-its-effect), these are complete, independently generated replies.
+
+| Strength and sign | Valid of 768 | Teacher answers of 760 | Teacher premise changes of 376 | Complete sets of 184 |
+|---|---:|---:|---:|---:|
+| Original layout | 768 | 401 | 36 | 0 |
+| Midpoint | 768 | 404 | 38 | 0 |
+| +1 | 768 | 411 | 49 | 0 |
+| −1 | 768 | 388 | 28 | 1 |
+| +4 | 751 | 435 | 84 | 10 |
+| −4 | 739 | 313 | 28 | 0 |
+| +16 | 578 | 365 | 60 | 7 |
+| −16 | 571 | 221 | 22 | 0 |
+| +64 | 422 | 270 | 48 | 11 |
+| −64 | 407 | 156 | 19 | 3 |
+
+The +4 file gained 26 and lost three premise changes on Factor. It gained 28 and lost five on Review. Resampling the underlying problems gave 95% ranges of +17 to +30 and +17 to +29. Neither panel was new to the project. Both stronger positive edits disrupted the required response format. The highest count of complete sets came at the cost of 346 invalid replies.
+
+The [predeclared choice](ACTIVATIONS.md#does-suppression-travel-to-fresh-problems) required both signs to produce at least 377 valid replies in each panel. At +4 the file achieved 377 and 374. At −4 it achieved 366 and 373. Only unit strength qualified. We froze those files for the new comparison. This selection does not change the primary goal of retaining all teacher successes.
+
+### Can the student use its own signal without a second model?
+
+**One 2.28B student retained 57 of 184 complete sets the teacher solved, up from zero.** The ordinary weight edit had difficulty carrying the signal through the next twelve layers. We added a connection that sends one number from four existing channels in layer 13 directly to the last layer. It is applied on every prediction, including after the first token. The runner takes only prompt tokens. It has no access to the permissible labels, task type, teacher answer or another model.
+
+This is an architecture change. The connection requires a custom inference runner, four channel indices and one learned vector. The student still generates its own answer from the entire vocabulary. A matched control used the same runner and set the vector to zero. A second control reversed its sign.
+
+| File | Individual answers of 760 | Premise changes of 376 | Complete sets of 184 | All twelve versions of 56 |
+|---|---:|---:|---:|---:|
+| Unedited layout | 407 | 42 | 0 | 0 |
+| Midpoint with zero connection | 410 | 43 | 0 | 0 |
+| Primary connection, +16 | 521 | 145 | 57 | 14 |
+| Reversed, −16 | 250 | 20 | 1 | 0 |
+| Stronger connection, +64 | 525 | 152 | 60 | 16 |
+| Reversed, −64 | 237 | 12 | 0 | 0 |
+
+Every file returned 768 valid replies. Restoring the original layout reproduced all its answers. Each count above credits a success only when the teacher also solved it. The primary comparison gained 118 premise changes and lost 15 against the unedited layout. It gained 164 individual answers and lost 50. It still missed 127 complete sets.
+
+**Where it helped matters.** On Factor, the primary connection retained 18 parcel sets and 11 ordering sets. On Review, it retained 19 and nine. It retained zero inventory and routing sets on both. Resampling underlying problems within families gave 95% ranges for the improvement over the midpoint of 20 to 38 complete sets on Factor and 19 to 37 on Review. These panels helped us design the method. We fixed the primary strength before a separate draw.
+
+The [controlled exchange](#where-did-the-useful-calculation-lose-its-effect) predicted 58 sets for the primary connection from first tokens alone. Independent generation retained 57. The student had 24 tokens per response. The reference used up to 768. These tests measure short-answer behavior, with no evidence of equivalent longer reasoning or tool use.
+
+**Deployment cost.** The connection adds 2,816 parameters and 11,280 bytes, bringing the weights to 2,278,843,904 parameters and 1,097,903,760 bytes. On the GB10 the runtime reported 1,538.33 MiB of buffers, including 1,358.56 MiB on CUDA. Peak host process memory was 1,374.9 MiB. The measurements overlap. Single-request generation took 19.00 seconds for 800 requests including 32 repeats, compared with 19.16 seconds for the midpoint. A single timing run cannot establish a speed improvement. This implementation has not been tested on a Mac. [See the protocol](ACTIVATIONS.md#can-a-single-model-deliver-its-own-layer-13-signal-at-the-output) and [all controls](reports/cognition.md).
+
+### Did the single connection work on fresh problems?
+
+**Yes, in the same two families.** On a new set of 32 problems, the connection solved 18 complete sets of four, up from zero for each of the three controls. Nine sets were parcel comparisons and nine were ordering problems. No version solved a complete inventory or routing set. Each problem had twelve prompts covering both premises, both question directions and three ways of coding the answer.
+
+| One model, 24 tokens per prompt | Correct of 384 | Correct premise changes of 192 | All four of 96 | All twelve of 32 |
+|---|---:|---:|---:|---:|
+| Original layout | 197 | 17 | 0 | 0 |
+| Midpoint with no connection | 203 | 20 | 0 | 0 |
+| Primary connection | 241 | 59 | 18 | 4 |
+| Reversed connection | 153 | 18 | 0 | 0 |
+
+The primary connection gained 73 individual answers over the original layout and lost 29. It gained 50 premise changes and lost eight. Resampling whole problems within families gave 95% ranges for the net change of +21 to +67 answers, +25 to +59 premise changes and +8 to +29 complete sets. All replies were valid. Reopening the original layout reproduced every reply.
+
+The [design and strength](ACTIVATIONS.md#can-a-single-model-deliver-its-own-layer-13-signal-at-the-output) were fixed before drawing these new prompts. We reused the task templates. This tests new instances and gives no evidence of transfer to a different kind of problem. These are scores against the task key. The [detailed results](reports/cognition.md) report teacher overlap separately when available.
+
+### How much tool use did the unedited 2.28B file retain?
+
+**None of the teacher’s 188 successful searches, even before this intervention.** The original 2.28B file and the matched layout each kept three of 48 reading successes in the cached simulation. The earlier four-channel edit kept one, losing the three previous successes and gaining a different one. Restoring the original file reproduced its actions.
+
+This is a limitation of the starting point for the [layer 13 test](#can-a-weight-change-restore-stopping-and-preserve-a-useful-decision). Matching zero searches cannot establish that the repair preserves tool use. On the same task the [2.63B comparison](#did-better-source-choices-lead-to-better-searches) has 31 retained searches and 17 readings available to lose. These are different files and the gap alone cannot identify which weight cuts caused it.
 
 ### Does keeping the same channels preserve a learned correction?
 
