@@ -75,6 +75,7 @@ import dense_three_premature_report as stop_test
 import dense_three_presence_report as presence
 import dense_three_prompt_report as prompt_history
 import dense_three_quartet_report as matched_slopes
+import dense_three_readapt_report as new_readers
 import dense_three_refold_report as refold
 import dense_three_reinstate_report as block_tests
 import dense_three_relearn_report as relearn
@@ -223,6 +224,7 @@ def milestones():
     yield from deeper_cuts.milestones()
     yield from block_tests.milestones()
     yield from paid_repair.milestones()
+    yield from new_readers.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -571,4 +573,5 @@ def report():
         *deeper_cuts.report(),
         *block_tests.report(),
         *paid_repair.report(),
+        *new_readers.report(),
     ]

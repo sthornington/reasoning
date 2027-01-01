@@ -114,6 +114,7 @@ class RefreshTests(TestCase):
             deeper_cuts=SimpleNamespace(milestones=list, report=list),
             block_tests=SimpleNamespace(milestones=list, report=list),
             paid_repair=SimpleNamespace(milestones=list, report=list),
+            new_readers=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],
