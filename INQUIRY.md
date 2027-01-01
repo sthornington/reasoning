@@ -2693,6 +2693,25 @@ The [controlled exchange](#where-did-the-useful-calculation-lose-its-effect) pre
 
 **Deployment cost.** The connection adds 2,816 parameters and 11,280 bytes, bringing the weights to 2,278,843,904 parameters and 1,097,903,760 bytes. On the GB10 the runtime reported 1,538.33 MiB of buffers, including 1,358.56 MiB on CUDA. Peak host process memory was 1,374.9 MiB. The measurements overlap. Single-request generation took 19.00 seconds for 800 requests including 32 repeats, compared with 19.16 seconds for the midpoint. A single timing run cannot establish a speed improvement. This implementation has not been tested on a Mac. [See the protocol](ACTIVATIONS.md#can-a-single-model-deliver-its-own-layer-13-signal-at-the-output) and [all controls](reports/cognition.md).
 
+### How did the connection compare with larger files on the same runner?
+
+The smaller connected student solved more whole sets and fewer individual prompts than the 2.98B student. The difference on premise changes was one pair. The teacher solved 380 prompts, 188 changes and 92 sets. The figures below count teacher successes retained by each student on the same 32 underlying problems. All students gave 384 valid replies.
+
+| Single request at a time | Prompts | Changes | Sets of four | Sets of twelve | File MB | ms per request |
+|---|---:|---:|---:|---:|---:|---:|
+| Unedited 2.28B | 197 | 17 | 0 | 0 | 1,097.9 | 24.3 |
+| Ordinary 2.63B | 223 | 46 | 2 | 0 | 1,247.9 | 27.3 |
+| Ordinary 2.98B | 250 | 58 | 7 | 0 | 1,397.5 | 29.8 |
+| Connected 2.28B | 241 | 59 | 18 | 4 | 1,097.9 | 23.8 |
+
+The connection adds 11,280 bytes. Times include 16 repeated requests and exclude startup. These measurements compare four specific files on the GB10. They do not establish a general relationship between intelligence and parameter count.
+
+### Did the connection repair independent tool use?
+
+**No.** Of 188 searches the teacher solved with the local evidence tools, the connected student chose the right source on 30. Eleven requests also had the right argument. None led to a correct final decision. Giving the student the evidence directly led to three correct decisions among the teacher’s 48. The original and the reversed connection also solved zero searches and three reading controls.
+
+The original completed 12 correct request sequences and the connected student completed 11. The midpoint with a zero connection also completed 11. The [full experiment](ACTIVATIONS.md#does-the-new-connection-preserve-independent-tool-use) repeated calls after restoring the original and checked all token histories. This test used the original connection. The expanded fit requires its own tool test.
+
 ### What went wrong on inventory and routing?
 
 The original layer 13 reader recognized the answer code on all 768 development prompts. Its premise score was near chance in the two failing families. We expanded the training set from 288 to 1,056 prompts using the 120B teacher's replies on two other draws, including its mistakes. The premise score then ranked the two versions in the right order on all 384 matched pairs. It still put both versions on the same side of the decision threshold in some cases.

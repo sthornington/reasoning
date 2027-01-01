@@ -74083,6 +74083,43 @@ Elapsed generation time includes repeated requests and local input and output. R
 | plus16 | 16 | 400 | 9.53 | 23.84 | 1374.8 | 1358.56 | 1538.33 |
 | minus16 | -16 | 400 | 9.53 | 23.82 | 1374.6 | 1358.56 | 1538.33 |
 
+**Does the new connection preserve independent tool use?** [Protocol](ACTIVATIONS.md#does-the-new-connection-preserve-independent-tool-use). Single requests with simulated MCP evidence. Gains and losses compare against Pad on the teacher's successes. Restoring Pad repeated all actions and token histories. Timing includes repeated requests and excludes server or model startup.
+
+| File | Search of 188 | Gained | Lost | Reading of 48 | Gained | Lost | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| pad | 0 | 0 | 0 | 3 | 0 | 0 | 51.61 |
+| middle | 0 | 0 | 0 | 3 | 0 | 0 | 53.65 |
+| plus16 | 0 | 0 | 0 | 3 | 0 | 0 | 53.95 |
+| minus16 | 0 | 0 | 0 | 3 | 0 | 0 | 53.88 |
+
+First failure on a previously successful search. Opening, Request, Sequence and Solved count cumulative progress on the teacher's 188 successes. Request includes the argument. Sequence requires all necessary requests in order. The remaining columns divide losses relative to Original into mutually exclusive groups. Second includes a missing or incorrect second request. Extra is a needless call after the required sequence. Invalid includes timeouts. Answer is a parsed but incorrect final decision or supporting detail.
+
+| Edit | Opening | Request | Sequence | Solved | Source | Argument | Second | Extra | Invalid | Answer |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| pad | 30 | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| middle | 30 | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plus16 | 30 | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| minus16 | 30 | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**How do the larger students score with the same inference path?** [Protocol](ACTIVATIONS.md#how-do-the-larger-students-score-with-the-same-inference-path). Raw correct counts for single requests on the fresh panel with a 24-token limit. Pad reproduced the earlier native records before and after running both larger references. Times cover 400 requests including 16 repeats. RSS measures peak host resident memory in MiB. Costs on the references exclude the disabled test connection.
+
+| File | Valid | Answer | Reversal | Four | Twelve | Parameters | Bytes | Seconds | RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Pad | 384 | 197 | 17 | 0 | 0 | 2,278,841,088 | 1,097,892,480 | 9.71 | 1374.5 |
+| 2.63B | 384 | 223 | 46 | 2 | 0 | 2,627,227,392 | 1,247,893,632 | 10.90 | 1517.5 |
+| 2.98B | 384 | 250 | 58 | 7 | 0 | 2,975,422,208 | 1,397,511,680 | 11.93 | 1660.0 |
+| Connected | 384 | 241 | 59 | 18 | 4 | 2,278,843,904 | 1,097,903,760 | 9.53 | 1374.8 |
+
+Shared successes on those same questions against the longer teacher run.
+
+| File | Answer | Reversal | Four | Twelve |
+|---|---:|---:|---:|---:|
+| 120B | 380 | 188 | 92 | 28 |
+| Pad | 197 | 17 | 0 | 0 |
+| 2.63B | 223 | 46 | 2 | 0 |
+| 2.98B | 250 | 58 | 7 | 0 |
+| Connected | 241 | 59 | 18 | 4 |
+
 **Does suppression travel to fresh problems?** [Protocol](ACTIVATIONS.md#does-suppression-travel-to-fresh-problems). The two earlier panels selected a Reader strength of 1 before the draw. Opposite reverses its sign. Both and Back compare the original suppression and its reversed sign at unit strength. No teacher answers enter inference.
 
 Fresh direct comparison with 24 tokens available. These are raw correct counts on 384 questions, 192 premise changes, 96 groups of four and 32 groups of twelve. Restoring Pad reproduced its replies. Seconds measures timed generation. Buffers totals reported MiB on the GB10.
@@ -74188,6 +74225,15 @@ Forced choices on saved layer 13 inputs. Each row has 96 prompts, 48 matched pai
 | review | control | inventory | 46 | 96 | 96 | 16 | 46 | 1 |
 | review | control | order | 63 | 96 | 96 | 33 | 63 | 12 |
 | review | control | route | 39 | 96 | 96 | 25 | 39 | 1 |
+
+**Can we remove later blocks once the premise signal has a direct path?** [Protocol](ACTIVATIONS.md#can-we-remove-later-blocks-once-the-premise-signal-has-a-direct-path). Keep minimizes the largest relative change among candidates that have an equal-cost control. Cost maximizes it at the selected size. The ratios measure squared norms of summed updates on the original training states. New states after removal can differ. Layer numbers start at zero.
+
+| File | Removed | Parameters | Bytes | Common | Premise | Rule | Interaction | Tool |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| keep4 | 14, 15, 16, 18 | 2,012,133,888 | 967,225,392 | 0.0685 | 0.0754 | 0.0659 | 0.0584 | 0.0625 |
+| cost4 | 16, 17, 18, 19 | 2,012,133,888 | 967,225,392 | 0.0807 | 0.1207 | 0.1168 | 0.1219 | 0.0702 |
+| keep7 | 14, 15, 16, 17, 18, 20, 21 | 1,815,226,368 | 869,442,640 | 0.2068 | 0.2158 | 0.2166 | 0.2101 | 0.1834 |
+| cost7 | 14, 16, 17, 18, 19, 20, 21 | 1,815,226,368 | 869,442,640 | 0.2232 | 0.2503 | 0.2615 | 0.2527 | 0.1987 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
