@@ -8423,3 +8423,24 @@ Start from Quiet. Take half the sum of the student’s scalar at the two outer c
 Fit only the four value rows on 2,304 existing calibration inputs, without the answer key. Freeze the gates, protect 1,128 command inputs and remove the leading four continuation modes from the available update space. Measure the actual change after writing and reopening the half-precision adapter. No extra prompt, threshold flag or change in the decoder is used at evaluation.
 
 Freeze the files before generating a new panel of eight scenarios. Within each scenario vary the two quantities, requested name, comparison direction and cutoff. Each of the resulting 384 cases appears six ways. Use the same final quantities for a parcel comparison, a direct shelf count, a shelf with zero removed, and a shelf with nonzero removal from larger starting counts. With the latter starting counts held fixed, change the removal by ten in each direction. Only one digit changes. These two controls require opposite answers. Verify equal answers for the first four variants, all one-token removal controls and input independence from the expected answer. Evaluate the compact files and 120B teacher independently with the same 24-token limit and no external evidence. Count reversals, agreement on all four equivalent questions, correctness on all six and teacher successes lost. Keep earlier numerical prompts and independent tool sessions separate.
+
+### Can the student read either record from the same values?
+
+Use the same 2,304 questions on which Quiet made independent decisions. This is a retrospective diagnosis. Record the four gate inputs, four value inputs and four products in layer 13 on the last prompt token. Require exact repeated captures, reconstruction of the original signed sum from the products, and agreement of a separate calculation from gates and values within rounding tolerance.
+
+Reverse the requested name alone. At the first decision, deliver the signed sum formed using the other request’s gates, the other request’s values, or both. Separately recompute the original as a rounding control. Deliver the ordinary signal again and require exact restoration of every reply and measured signal. Count whether each intervention produces the answer appropriate to the **other** request. Score the cases requiring a switch and those requiring stability separately, including invalid responses as failures. These interventions use matched prompts and cannot serve as independently deployed solutions.
+
+### Can four rows learn what the teacher gains from deliberation?
+
+Use 768 calibration questions in YES or NO format. Compare the 120B teacher’s direct mode with a 24-token answer cap against its thinking mode with a total allowance of 768 tokens. The latter reserves a final answer opportunity if reasoning reaches its limit. Both use the same user and system messages without tools. Mode, prefix handling and budget change together. Store only the final answer, timing, completion status and token charges locally with the prompt fingerprint.
+
+Fit the four existing layer 13 value rows of Quiet. Freeze the gates, protect 1,128 command inputs and remove the four leading continuation directions. Map a completed YES or NO to +0.25 or −0.25, reverse the sign for the reversed answer code and assign zero to missing or malformed answers. Use all 2,304 presentations without consulting the answer key.
+
+- **Rapid** fits ordinary student signals to the short teacher answers.
+- **Thought** fits ordinary signals to the deliberated teacher answers.
+- **Switch-gate** adds a second constraint to Thought. Hold the student’s value inputs fixed and use its gates from the paired question about the other record. Aim for the deliberated teacher answer to that other question.
+- **Fixed-goal** uses the same extra states, but keeps the original question’s deliberated answer as the second target.
+
+Give each of the two constraints half weight to keep total weight and ridge strength matched. Reopen every file, verify all bytes outside the four rows and report rounding drift on protected states. Count agreement with natural and interchanged targets separately. Independently generate the 2,304 subtraction controls without providing paired questions at runtime. Recheck unchanged files and roll back. Repeat independent tool use and reading.
+
+For a direct comparison with deliberation, select all 128 middle-cutoff cases in each of the six presentations before measuring them. Count solved pairs under a change of requested name, reversals under a change in the amount removed, complete six-presentation answers and lost teacher successes. Compare against direct teacher answers on these exact questions. Calibration is separate from this test. The compact student has 24 tokens in both comparisons. The thinking teacher measures how much of a more expensive process survives at deployment.

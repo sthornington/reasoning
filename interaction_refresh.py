@@ -152,6 +152,8 @@ def recent(previous, changed):
         three.compose_study,
         three.cutoff_study,
         three.stock_study,
+        three.budget_study,
+        three.gate_study,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 712.7 MB student kept 317 of the teacher’s 572 successful comparison pairs, up from 227.](#does-the-student-follow-the-comparison-cutoff)** With subtraction it fell from 41 to 26 of 216. Both models had 24 tokens per answer. [Independent search](#did-the-student-use-the-evidence-it-found) remains a separate gap.
+**[Teaching from an intervention in the 120B model retained 296 comparison pairs. A shuffled control retained 295.](#did-the-teachers-internal-selection-signal-beat-a-shuffled-control)** The [milder student edit](#does-the-student-follow-the-comparison-cutoff) kept 317 of 572, with substantial losses on subtraction. [Independent search](#did-the-student-use-the-evidence-it-found) remains a separate gap.
 
 ## How the student reached 712.7 MB
+
+**[The 712.7 MB student kept 317 of the teacher’s 572 successful comparison pairs, up from 227.](#does-the-student-follow-the-comparison-cutoff)** With subtraction it fell from 41 to 26 of 216. Both models had 24 tokens per answer. [Independent search](#did-the-student-use-the-evidence-it-found) remains a separate gap.
 
 **[The lookup edit changed which evidence the student obtained. It solved the same five cases when both files saw the same 73 histories.](#did-the-lookup-edit-improve-the-final-decision)** Supplying the correct identifier location and the answer structure raised that to 35. The [autonomous result](#did-the-student-use-the-evidence-it-found) remains four of the teacher’s 188 successful searches. We have yet to show that the student can recover those answers on its own.
 
@@ -2854,6 +2856,43 @@ We used the stored Wide repair called Boost. The [earlier comparison](#did-the-r
 Removing the name preference gained 131 teacher-solved parcel pairs and lost 43. On inventory it gained 26 and lost four. Resampling the eight scenarios gave middle 95% ranges of 42 to 144 and 5 to 39 additional pairs respectively. Some reasoning still deteriorated. Of all 96 inventory switches, correct pairs fell from 19 to 10. The weaker Quiet file also kept more teacher parcel pairs than this replay did, 353 versus 319.
 
 **The replay needed seven extra prompts.** We used it to design [a four-row correction](ACTIVATIONS.md#can-four-saved-rows-remove-the-preference-for-one-name) for normal single-prompt use. On calibration inputs the stored weights reduced the root mean square name preference from 0.335 to 0.080. The hard test is whether the independently running file also makes better decisions on new problems.
+
+### How reliable are the teacher’s training answers?
+
+The 120B teacher gave a valid answer on every calibration question in direct mode. It answered **380 of 384** parcel comparisons correctly and **206 of 384** inventory questions correctly. Both sets averaged two generated tokens with a cap of 24. A response that conforms perfectly to the required format can still be an unreliable training target.
+
+We are measuring the same teacher with up to 768 tokens in thinking mode on those exact prompts. [The experiment](ACTIVATIONS.md#can-four-rows-learn-what-the-teacher-gains-from-deliberation) keeps training and independent tests separate. The [measurement tables](reports/cognition.md#can-four-rows-learn-what-the-teacher-gains-from-deliberation) track cases solved only with deliberation, so we can check whether the compact model actually recovers the extra capability.
+
+### Did the gate recognize when the name mattered?
+
+**The gate responded to the name even when the two records implied the same answer.** We captured all four gate inputs, value inputs and products from the 712.7 MB Quiet student on the earlier 2,304 questions. The products reproduced the original signed sum on every question. We recomputed that sum after taking either the gates or the values from the paired question about the other name.
+
+| Task | Sign changed when required, gates alone | Sign changed when unnecessary, gates alone | Correct before and after a required switch, gates alone | Same test with values alone |
+|---|---:|---:|---:|---:|
+| Parcel | 70 of 192 (36.5%) | 179 of 960 (18.6%) | 69 of 192 | 9 of 192 |
+| Inventory after subtraction | 95 of 192 (49.5%) | 437 of 960 (45.5%) | 50 of 192 | 7 of 192 |
+
+The parcel signal was almost twice as likely to change when the answer depended on the requested name. The distinction largely disappeared after subtraction. In each task only 23 of 96 pairs had the correct original and switched signs in **both** directions after swapping gates.
+
+These are [internal signals](reports/cognition.md#can-the-student-read-either-record-from-the-same-values) on eight scenarios per task. Both directions use the same underlying pair. On a required switch, the result of swapping gates in one direction equals the result of swapping values in the reverse direction. The two scores share information. The [replay](ACTIVATIONS.md#can-the-student-read-either-record-from-the-same-values) measures generated responses separately. The [transfer experiment](ACTIVATIONS.md#can-four-rows-learn-what-the-teacher-gains-from-deliberation) asks whether four stored value rows can learn to serve both requests with no second prompt at inference.
+
+### Did the teacher’s internal selection signal beat a shuffled control?
+
+**We found no clear advantage.** On the same 2,304 fresh questions, the file trained from the block 65 intervention kept 296 of the teacher’s 572 successful parcel pairs. The control that shuffled the intervention kept 295. Each file ran independently, using just the question and the same 24-token limit. Restoring the original student reproduced its answers and recorded signals.
+
+| File | Parcel switches of 92 | Stable parcel pairs of 480 | Parcel total of 572 | Complete parcel sets of 45 | Inventory pairs of 216 |
+|---|---:|---:|---:|---:|---:|
+| Quiet, milder edit | 25 | 292 | 317 | 5 | 26 |
+| Boost with name preference reduced | 61 | 208 | 269 | 5 | 42 |
+| Teacher’s ordinary preference | 38 | 254 | 292 | 5 | 43 |
+| Teacher’s response to the intervention | 33 | 263 | 296 | 3 | 43 |
+| Teacher’s response to a shuffled intervention | 25 | 270 | 295 | 3 | 44 |
+
+Each new file changed the same four value rows. The [teacher intervention](ACTIVATIONS.md#can-the-teacher-transfer-the-effect-of-choosing-between-records) measured how much the teacher’s preference changed when we removed a signal associated with choosing a record. The control permuted the coordinates of that signal before removing it. The third file used the original teacher preference. No answer key entered the fit.
+
+Against the shuffled control the intervention gained 16 teacher-solved parcel pairs and lost 15. It did better when switching was required and worse when the answer should stay the same. Across eight scenarios, the middle 95% of resampled net changes ran from −11 to +14. Against the teacher’s ordinary preference it gained 13 pairs and lost nine, with a range of −1 to +10. Both comparisons leave room for a loss. Inventory required subtraction. There the intervention matched the ordinary preference on exactly the same 43 teacher successes and lost one compared with the shuffle.
+
+The [full results](reports/cognition.md#can-the-teacher-transfer-the-effect-of-choosing-between-records) give the paired comparisons. The [next study](ACTIVATIONS.md#can-the-student-read-either-record-from-the-same-values) holds the student’s value inputs fixed while switching its gates. A separate [deliberation study](ACTIVATIONS.md#can-four-rows-learn-what-the-teacher-gains-from-deliberation) asks whether the responses used for teaching were reliable in the first place.
 
 ### Does the student follow the comparison cutoff?
 

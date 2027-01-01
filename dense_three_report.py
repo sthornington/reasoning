@@ -9,6 +9,7 @@ import dense_three_balance_report as balance
 import dense_three_binding_report as binding
 import dense_three_boundary_report as boundary
 import dense_three_bridge_report as bridge
+import dense_three_budget_report as budget_study
 import dense_three_card_report as card
 import dense_three_compare_repeat_report as compare_repeat
 import dense_three_compare_report as compare
@@ -30,6 +31,7 @@ import dense_three_finish_report as finish
 import dense_three_finish_tools_report as finish_tools
 import dense_three_format_report as format_answers
 import dense_three_gain as gain
+import dense_three_gate_report as gate_study
 import dense_three_gate_trial as gate
 import dense_three_gqa_report as groups
 import dense_three_identifier_report as identifier
@@ -142,6 +144,8 @@ def milestones():
     yield from compose_study.milestones()
     yield from cutoff_study.milestones()
     yield from stock_study.milestones()
+    yield from budget_study.milestones()
+    yield from gate_study.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -449,4 +453,6 @@ def report():
         *compose_study.report(),
         *cutoff_study.report(),
         *stock_study.report(),
+        *budget_study.report(),
+        *gate_study.report(),
     ]

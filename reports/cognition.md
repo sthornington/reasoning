@@ -78361,6 +78361,291 @@ Training on 2,304 student states with 768 teacher prompts. Guard measures maximu
 | causal | 0.00237 | 0.41165 | 0.04324 | 0.37344 | 0.12783 | 0.07473 | 0.05959 | 2087 |
 | shuffled | 0.00210 | 0.41366 | 0.00616 | 0.38516 | 0.13411 | 0.07417 | 0.07041 | 2017 |
 
+Fresh scenarios and identifiers, sealed after fitting. Matched reproduced every reply and signal on restoration. Flip requires two correct and different answers. Stable and Irrelevant require two correct and equal answers. Invalid takes precedence. Inconsistent counts valid pairs that changed when they should stay fixed or stayed fixed when they should change. Wrong includes all remaining errors. Eight middle requires both requested names and all four quantity combinations at the middle threshold. Units overlap.
+
+| File | Condition | Total | Correct | Invalid | Inconsistent | Wrong |
+|---|---|---:|---:|---:|---:|---:|
+| 120B | parcel answer | 1152 | 1148 | 0 | 0 | 4 |
+| 120B | parcel target flip | 192 | 188 | 0 | 4 | 0 |
+| 120B | parcel target stable | 384 | 384 | 0 | 0 | 0 |
+| 120B | parcel irrelevant | 576 | 572 | 0 | 4 | 0 |
+| 120B | parcel query flip | 96 | 92 | 0 | 4 | 0 |
+| 120B | parcel query stable | 480 | 480 | 0 | 0 | 0 |
+| 120B | parcel eight middle | 48 | 45 | 0 | 0 | 3 |
+| 120B | inventory answer | 1152 | 606 | 0 | 0 | 546 |
+| 120B | inventory target flip | 192 | 20 | 0 | 171 | 1 |
+| 120B | inventory target stable | 384 | 180 | 0 | 35 | 169 |
+| 120B | inventory irrelevant | 576 | 280 | 0 | 46 | 250 |
+| 120B | inventory query flip | 96 | 23 | 0 | 66 | 7 |
+| 120B | inventory query stable | 480 | 193 | 0 | 108 | 179 |
+| 120B | inventory eight middle | 48 | 0 | 0 | 0 | 48 |
+| matched | parcel answer | 1152 | 679 | 24 | 0 | 449 |
+| matched | parcel target flip | 192 | 33 | 6 | 150 | 3 |
+| matched | parcel target stable | 384 | 210 | 15 | 28 | 131 |
+| matched | parcel irrelevant | 576 | 295 | 22 | 78 | 181 |
+| matched | parcel query flip | 96 | 11 | 4 | 62 | 19 |
+| matched | parcel query stable | 480 | 216 | 20 | 151 | 93 |
+| matched | parcel eight middle | 48 | 0 | 6 | 0 | 42 |
+| matched | inventory answer | 1152 | 554 | 48 | 0 | 550 |
+| matched | inventory target flip | 192 | 6 | 15 | 160 | 11 |
+| matched | inventory target stable | 384 | 165 | 27 | 39 | 153 |
+| matched | inventory irrelevant | 576 | 239 | 43 | 60 | 234 |
+| matched | inventory query flip | 96 | 12 | 8 | 62 | 14 |
+| matched | inventory query stable | 480 | 170 | 34 | 111 | 165 |
+| matched | inventory eight middle | 48 | 0 | 10 | 0 | 38 |
+| boost | parcel answer | 1152 | 769 | 29 | 0 | 354 |
+| boost | parcel target flip | 192 | 99 | 8 | 83 | 2 |
+| boost | parcel target stable | 384 | 185 | 19 | 105 | 75 |
+| boost | parcel irrelevant | 576 | 314 | 26 | 129 | 107 |
+| boost | parcel query flip | 96 | 64 | 5 | 26 | 1 |
+| boost | parcel query stable | 480 | 186 | 22 | 226 | 46 |
+| boost | parcel eight middle | 48 | 2 | 7 | 0 | 39 |
+| boost | inventory answer | 1152 | 568 | 21 | 0 | 563 |
+| boost | inventory target flip | 192 | 6 | 5 | 172 | 9 |
+| boost | inventory target stable | 384 | 171 | 11 | 36 | 166 |
+| boost | inventory irrelevant | 576 | 259 | 17 | 42 | 258 |
+| boost | inventory query flip | 96 | 18 | 3 | 51 | 24 |
+| boost | inventory query stable | 480 | 128 | 18 | 213 | 121 |
+| boost | inventory eight middle | 48 | 0 | 4 | 0 | 44 |
+| quiet | parcel answer | 1152 | 804 | 51 | 0 | 297 |
+| quiet | parcel target flip | 192 | 81 | 19 | 90 | 2 |
+| quiet | parcel target stable | 384 | 238 | 26 | 49 | 71 |
+| quiet | parcel irrelevant | 576 | 345 | 42 | 95 | 94 |
+| quiet | parcel query flip | 96 | 25 | 10 | 60 | 1 |
+| quiet | parcel query stable | 480 | 292 | 35 | 81 | 72 |
+| quiet | parcel eight middle | 48 | 5 | 13 | 0 | 30 |
+| quiet | inventory answer | 1152 | 578 | 20 | 0 | 554 |
+| quiet | inventory target flip | 192 | 10 | 9 | 171 | 2 |
+| quiet | inventory target stable | 384 | 172 | 10 | 34 | 168 |
+| quiet | inventory irrelevant | 576 | 261 | 20 | 45 | 250 |
+| quiet | inventory query flip | 96 | 27 | 4 | 46 | 19 |
+| quiet | inventory query stable | 480 | 126 | 16 | 217 | 121 |
+| quiet | inventory eight middle | 48 | 0 | 6 | 0 | 42 |
+| remove | parcel answer | 1152 | 780 | 30 | 0 | 342 |
+| remove | parcel target flip | 192 | 102 | 7 | 82 | 1 |
+| remove | parcel target stable | 384 | 194 | 22 | 88 | 80 |
+| remove | parcel irrelevant | 576 | 318 | 28 | 130 | 100 |
+| remove | parcel query flip | 96 | 64 | 4 | 28 | 0 |
+| remove | parcel query stable | 480 | 208 | 25 | 193 | 54 |
+| remove | parcel eight middle | 48 | 5 | 7 | 0 | 36 |
+| remove | inventory answer | 1152 | 560 | 35 | 0 | 557 |
+| remove | inventory target flip | 192 | 7 | 10 | 170 | 5 |
+| remove | inventory target stable | 384 | 170 | 22 | 22 | 170 |
+| remove | inventory irrelevant | 576 | 254 | 28 | 43 | 251 |
+| remove | inventory query flip | 96 | 11 | 5 | 75 | 5 |
+| remove | inventory query stable | 480 | 183 | 28 | 78 | 191 |
+| remove | inventory eight middle | 48 | 0 | 7 | 0 | 41 |
+| contrast | parcel answer | 1152 | 791 | 25 | 0 | 336 |
+| contrast | parcel target flip | 192 | 80 | 10 | 100 | 2 |
+| contrast | parcel target stable | 384 | 226 | 14 | 61 | 83 |
+| contrast | parcel irrelevant | 576 | 345 | 24 | 88 | 119 |
+| contrast | parcel query flip | 96 | 39 | 2 | 50 | 5 |
+| contrast | parcel query stable | 480 | 254 | 21 | 140 | 65 |
+| contrast | parcel eight middle | 48 | 5 | 8 | 0 | 35 |
+| contrast | inventory answer | 1152 | 556 | 46 | 0 | 550 |
+| contrast | inventory target flip | 192 | 9 | 10 | 168 | 5 |
+| contrast | inventory target stable | 384 | 168 | 29 | 20 | 167 |
+| contrast | inventory irrelevant | 576 | 250 | 40 | 37 | 249 |
+| contrast | inventory query flip | 96 | 9 | 4 | 77 | 6 |
+| contrast | inventory query stable | 480 | 188 | 40 | 54 | 198 |
+| contrast | inventory eight middle | 48 | 0 | 8 | 0 | 40 |
+| causal | parcel answer | 1152 | 792 | 22 | 0 | 338 |
+| causal | parcel target flip | 192 | 75 | 12 | 103 | 2 |
+| causal | parcel target stable | 384 | 235 | 9 | 53 | 87 |
+| causal | parcel irrelevant | 576 | 346 | 22 | 88 | 120 |
+| causal | parcel query flip | 96 | 34 | 4 | 53 | 5 |
+| causal | parcel query stable | 480 | 263 | 17 | 132 | 68 |
+| causal | parcel eight middle | 48 | 3 | 10 | 0 | 35 |
+| causal | inventory answer | 1152 | 558 | 41 | 0 | 553 |
+| causal | inventory target flip | 192 | 9 | 11 | 168 | 4 |
+| causal | inventory target stable | 384 | 166 | 26 | 21 | 171 |
+| causal | inventory irrelevant | 576 | 254 | 36 | 34 | 252 |
+| causal | inventory query flip | 96 | 8 | 6 | 77 | 5 |
+| causal | inventory query stable | 480 | 192 | 34 | 54 | 200 |
+| causal | inventory eight middle | 48 | 0 | 9 | 0 | 39 |
+| shuffled | parcel answer | 1152 | 787 | 29 | 0 | 336 |
+| shuffled | parcel target flip | 192 | 69 | 12 | 109 | 2 |
+| shuffled | parcel target stable | 384 | 236 | 15 | 49 | 84 |
+| shuffled | parcel irrelevant | 576 | 344 | 27 | 87 | 118 |
+| shuffled | parcel query flip | 96 | 26 | 6 | 58 | 6 |
+| shuffled | parcel query stable | 480 | 270 | 23 | 120 | 67 |
+| shuffled | parcel eight middle | 48 | 3 | 11 | 0 | 34 |
+| shuffled | inventory answer | 1152 | 559 | 43 | 0 | 550 |
+| shuffled | inventory target flip | 192 | 7 | 11 | 169 | 5 |
+| shuffled | inventory target stable | 384 | 168 | 29 | 18 | 169 |
+| shuffled | inventory irrelevant | 576 | 256 | 37 | 32 | 251 |
+| shuffled | inventory query flip | 96 | 7 | 6 | 78 | 5 |
+| shuffled | inventory query stable | 480 | 195 | 36 | 51 | 198 |
+| shuffled | inventory eight middle | 48 | 0 | 9 | 0 | 39 |
+
+Middle thresholds only. Right counts changes of the upstream signal in the expected direction when the requested quantity rises. Selective requires that change to exceed the mean absolute effect of changing the other quantity at the two requested amounts. Target and Other are medians.
+
+| File | Family | Pairs | Right | Selective | Target | Other |
+|---|---|---:|---:|---:|---:|---:|
+| matched | inventory | 192 | 89 | 33 | -0.0064 | 0.0685 |
+| matched | parcel | 192 | 169 | 97 | 0.2022 | 0.1852 |
+| boost | inventory | 192 | 95 | 39 | -0.0029 | 0.1510 |
+| boost | parcel | 192 | 179 | 149 | 0.4129 | 0.1808 |
+| quiet | inventory | 192 | 100 | 50 | 0.0009 | 0.0607 |
+| quiet | parcel | 192 | 177 | 133 | 0.2410 | 0.1370 |
+| remove | inventory | 192 | 103 | 39 | 0.0085 | 0.1258 |
+| remove | parcel | 192 | 178 | 147 | 0.3867 | 0.1656 |
+| contrast | inventory | 192 | 96 | 39 | 0.0018 | 0.1101 |
+| contrast | parcel | 192 | 176 | 141 | 0.2801 | 0.1251 |
+| causal | inventory | 192 | 97 | 42 | 0.0010 | 0.1060 |
+| causal | parcel | 192 | 177 | 140 | 0.2579 | 0.1299 |
+| shuffled | inventory | 192 | 97 | 40 | 0.0012 | 0.0976 |
+| shuffled | parcel | 192 | 174 | 131 | 0.2365 | 0.1382 |
+
+Compare gains and losses with Matched only within the 120B teacher’s correct answers, pairs and sets.
+
+| File | Condition | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| matched | parcel answer | 1148 | 676 | 472 | 0 | 0 |
+| matched | parcel target flip | 188 | 33 | 155 | 0 | 0 |
+| matched | parcel target stable | 384 | 210 | 174 | 0 | 0 |
+| matched | parcel irrelevant | 572 | 292 | 280 | 0 | 0 |
+| matched | parcel query flip | 92 | 11 | 81 | 0 | 0 |
+| matched | parcel query stable | 480 | 216 | 264 | 0 | 0 |
+| matched | parcel eight middle | 45 | 0 | 45 | 0 | 0 |
+| matched | inventory answer | 606 | 199 | 407 | 0 | 0 |
+| matched | inventory target flip | 20 | 0 | 20 | 0 | 0 |
+| matched | inventory target stable | 180 | 51 | 129 | 0 | 0 |
+| matched | inventory irrelevant | 280 | 72 | 208 | 0 | 0 |
+| matched | inventory query flip | 23 | 3 | 20 | 0 | 0 |
+| matched | inventory query stable | 193 | 38 | 155 | 0 | 0 |
+| matched | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+| boost | parcel answer | 1148 | 766 | 382 | 303 | 213 |
+| boost | parcel target flip | 188 | 97 | 91 | 77 | 13 |
+| boost | parcel target stable | 384 | 185 | 199 | 81 | 106 |
+| boost | parcel irrelevant | 572 | 311 | 261 | 147 | 128 |
+| boost | parcel query flip | 92 | 62 | 30 | 55 | 4 |
+| boost | parcel query stable | 480 | 186 | 294 | 99 | 129 |
+| boost | parcel eight middle | 45 | 2 | 43 | 2 | 0 |
+| boost | inventory answer | 606 | 180 | 426 | 111 | 130 |
+| boost | inventory target flip | 20 | 1 | 19 | 1 | 0 |
+| boost | inventory target stable | 180 | 39 | 141 | 26 | 38 |
+| boost | inventory irrelevant | 280 | 59 | 221 | 40 | 53 |
+| boost | inventory query flip | 23 | 1 | 22 | 1 | 3 |
+| boost | inventory query stable | 193 | 16 | 177 | 12 | 34 |
+| boost | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+| quiet | parcel answer | 1148 | 802 | 346 | 312 | 186 |
+| quiet | parcel target flip | 188 | 79 | 109 | 66 | 20 |
+| quiet | parcel target stable | 384 | 238 | 146 | 109 | 81 |
+| quiet | parcel irrelevant | 572 | 343 | 229 | 161 | 110 |
+| quiet | parcel query flip | 92 | 25 | 67 | 25 | 11 |
+| quiet | parcel query stable | 480 | 292 | 188 | 155 | 79 |
+| quiet | parcel eight middle | 45 | 5 | 40 | 5 | 0 |
+| quiet | inventory answer | 606 | 224 | 382 | 126 | 101 |
+| quiet | inventory target flip | 20 | 2 | 18 | 2 | 0 |
+| quiet | inventory target stable | 180 | 51 | 129 | 31 | 31 |
+| quiet | inventory irrelevant | 280 | 83 | 197 | 51 | 40 |
+| quiet | inventory query flip | 23 | 2 | 21 | 2 | 3 |
+| quiet | inventory query stable | 193 | 24 | 169 | 19 | 33 |
+| quiet | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+| remove | parcel answer | 1148 | 777 | 371 | 308 | 207 |
+| remove | parcel target flip | 188 | 101 | 87 | 80 | 12 |
+| remove | parcel target stable | 384 | 194 | 190 | 89 | 105 |
+| remove | parcel irrelevant | 572 | 315 | 257 | 151 | 128 |
+| remove | parcel query flip | 92 | 61 | 31 | 53 | 3 |
+| remove | parcel query stable | 480 | 208 | 272 | 115 | 123 |
+| remove | parcel eight middle | 45 | 5 | 40 | 5 | 0 |
+| remove | inventory answer | 606 | 198 | 408 | 139 | 140 |
+| remove | inventory target flip | 20 | 3 | 17 | 3 | 0 |
+| remove | inventory target stable | 180 | 47 | 133 | 38 | 42 |
+| remove | inventory irrelevant | 280 | 69 | 211 | 54 | 57 |
+| remove | inventory query flip | 23 | 4 | 19 | 4 | 3 |
+| remove | inventory query stable | 193 | 38 | 155 | 37 | 37 |
+| remove | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+| contrast | parcel answer | 1148 | 789 | 359 | 315 | 202 |
+| contrast | parcel target flip | 188 | 79 | 109 | 66 | 20 |
+| contrast | parcel target stable | 384 | 226 | 158 | 105 | 89 |
+| contrast | parcel irrelevant | 572 | 343 | 229 | 162 | 111 |
+| contrast | parcel query flip | 92 | 38 | 54 | 35 | 8 |
+| contrast | parcel query stable | 480 | 254 | 226 | 143 | 105 |
+| contrast | parcel eight middle | 45 | 5 | 40 | 5 | 0 |
+| contrast | inventory answer | 606 | 195 | 411 | 136 | 140 |
+| contrast | inventory target flip | 20 | 4 | 16 | 4 | 0 |
+| contrast | inventory target stable | 180 | 45 | 135 | 36 | 42 |
+| contrast | inventory irrelevant | 280 | 67 | 213 | 53 | 58 |
+| contrast | inventory query flip | 23 | 3 | 20 | 3 | 3 |
+| contrast | inventory query stable | 193 | 40 | 153 | 39 | 37 |
+| contrast | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+| causal | parcel answer | 1148 | 790 | 358 | 308 | 194 |
+| causal | parcel target flip | 188 | 74 | 114 | 59 | 18 |
+| causal | parcel target stable | 384 | 235 | 149 | 105 | 80 |
+| causal | parcel irrelevant | 572 | 344 | 228 | 160 | 108 |
+| causal | parcel query flip | 92 | 33 | 59 | 30 | 8 |
+| causal | parcel query stable | 480 | 263 | 217 | 146 | 99 |
+| causal | parcel eight middle | 45 | 3 | 42 | 3 | 0 |
+| causal | inventory answer | 606 | 198 | 408 | 137 | 138 |
+| causal | inventory target flip | 20 | 5 | 15 | 5 | 0 |
+| causal | inventory target stable | 180 | 45 | 135 | 36 | 42 |
+| causal | inventory irrelevant | 280 | 70 | 210 | 54 | 56 |
+| causal | inventory query flip | 23 | 3 | 20 | 3 | 3 |
+| causal | inventory query stable | 193 | 40 | 153 | 39 | 37 |
+| causal | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+| shuffled | parcel answer | 1148 | 785 | 363 | 306 | 197 |
+| shuffled | parcel target flip | 188 | 68 | 120 | 53 | 18 |
+| shuffled | parcel target stable | 384 | 236 | 148 | 106 | 80 |
+| shuffled | parcel irrelevant | 572 | 342 | 230 | 158 | 108 |
+| shuffled | parcel query flip | 92 | 25 | 67 | 22 | 8 |
+| shuffled | parcel query stable | 480 | 270 | 210 | 148 | 94 |
+| shuffled | parcel eight middle | 45 | 3 | 42 | 3 | 0 |
+| shuffled | inventory answer | 606 | 198 | 408 | 137 | 138 |
+| shuffled | inventory target flip | 20 | 4 | 16 | 4 | 0 |
+| shuffled | inventory target stable | 180 | 46 | 134 | 37 | 42 |
+| shuffled | inventory irrelevant | 280 | 72 | 208 | 56 | 56 |
+| shuffled | inventory query flip | 23 | 3 | 20 | 3 | 3 |
+| shuffled | inventory query stable | 193 | 41 | 152 | 40 | 37 |
+| shuffled | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| unseen | matched | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.4 | 18.05 |
+| unseen | boost | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.9 | 17.98 |
+| unseen | quiet | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.8 | 17.95 |
+| unseen | remove | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.8 | 17.85 |
+| unseen | contrast | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.8 | 18.21 |
+| unseen | causal | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.6 | 18.09 |
+| unseen | shuffled | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.4 | 17.88 |
+
+Compare the four-row change directly to Boost. Gain and Loss count individual answers. Switch and Stable require both replies. Plus and Minus count paired gains and losses. Low and High resample eight scenarios within each family. The teacher rows include only teacher successes.
+
+| Scope | File | Task | Gain | Loss | Switch | Stable | Total | Plus | Minus | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | contrast | parcel | 151 | 129 | 39 | 254 | 293 | 107 | 64 | 43 | 2 | 78 |
+| teacher | contrast | parcel | 151 | 128 | 38 | 254 | 292 | 107 | 63 | 44 | 5 | 78 |
+| all | causal | parcel | 161 | 138 | 34 | 263 | 297 | 116 | 69 | 47 | 6 | 80 |
+| teacher | causal | parcel | 161 | 137 | 33 | 263 | 296 | 116 | 68 | 48 | 9 | 80 |
+| all | shuffled | parcel | 173 | 155 | 26 | 270 | 296 | 125 | 79 | 46 | -8 | 90 |
+| teacher | shuffled | parcel | 173 | 154 | 25 | 270 | 295 | 125 | 78 | 47 | -5 | 90 |
+| all | contrast | inventory | 117 | 129 | 9 | 188 | 197 | 74 | 23 | 51 | 28 | 72 |
+| teacher | contrast | inventory | 69 | 54 | 3 | 40 | 43 | 31 | 5 | 26 | 16 | 35 |
+| all | causal | inventory | 120 | 130 | 8 | 192 | 200 | 78 | 24 | 54 | 31 | 75 |
+| teacher | causal | inventory | 71 | 53 | 3 | 40 | 43 | 31 | 5 | 26 | 16 | 35 |
+| all | shuffled | inventory | 119 | 128 | 7 | 195 | 202 | 80 | 24 | 56 | 31 | 78 |
+| teacher | shuffled | inventory | 70 | 52 | 3 | 41 | 44 | 32 | 5 | 27 | 16 | 36 |
+
+Causal versus each reference. Pair changes cover switches and stable cases together. Low and High resample eight whole scenarios. Last two columns count complete sets of eight.
+
+| Scope | Reference | Task | Gained | Lost | Net | Low | High | Set gain | Set loss |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| all | remove | parcel | 72 | 47 | 25 | 1 | 55 | 1 | 3 |
+| all | remove | inventory | 11 | 5 | 6 | -2 | 14 | 0 | 0 |
+| all | contrast | parcel | 13 | 9 | 4 | -1 | 10 | 0 | 2 |
+| all | contrast | inventory | 5 | 2 | 3 | -4 | 11 | 0 | 0 |
+| all | shuffled | parcel | 16 | 15 | 1 | -11 | 14 | 1 | 1 |
+| all | shuffled | inventory | 2 | 4 | -2 | -5 | 0 | 0 | 0 |
+| teacher | remove | parcel | 72 | 45 | 27 | 3 | 58 | 1 | 3 |
+| teacher | remove | inventory | 2 | 1 | 1 | 0 | 3 | 0 | 0 |
+| teacher | contrast | parcel | 13 | 9 | 4 | -1 | 10 | 0 | 2 |
+| teacher | contrast | inventory | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| teacher | shuffled | parcel | 16 | 15 | 1 | -11 | 14 | 1 | 1 |
+| teacher | shuffled | inventory | 0 | 1 | -1 | -3 | 0 | 0 | 0 |
+
 **Why does the student restart a date request when the subject changes?** [Protocol](ACTIVATIONS.md#why-does-the-student-restart-a-date-request-when-the-subject-changes).
 
 <a id="why-does-the-student-restart-a-date-request-when-the-subject-changes"></a>
@@ -78517,6 +78802,9 @@ Same subject, quantities, instruction and answer code. Only the cutoff changes. 
 | emphasis | parcel | 374 | 120 | 116 | 4 | 87 |
 | selection | parcel | 357 | 144 | 137 | 7 | 105 |
 | rotated | parcel | 366 | 101 | 96 | 5 | 73 |
+| contrast | parcel | 369 | 141 | 140 | 1 | 108 |
+| causal | parcel | 375 | 148 | 147 | 1 | 111 |
+| shuffled | parcel | 368 | 149 | 148 | 1 | 112 |
 | 120B | inventory | 384 | 13 | 12 | 1 | 7 |
 | matched | inventory | 358 | 35 | 22 | 13 | 9 |
 | boost | inventory | 371 | 32 | 19 | 13 | 10 |
@@ -78525,6 +78813,9 @@ Same subject, quantities, instruction and answer code. Only the cutoff changes. 
 | emphasis | inventory | 359 | 30 | 17 | 13 | 6 |
 | selection | inventory | 370 | 27 | 16 | 11 | 7 |
 | rotated | inventory | 370 | 26 | 15 | 11 | 6 |
+| contrast | inventory | 353 | 25 | 13 | 12 | 6 |
+| causal | inventory | 360 | 28 | 14 | 14 | 7 |
+| shuffled | inventory | 358 | 26 | 14 | 12 | 6 |
 
 Layer 13 signal. Positive counts shifts toward the required change. Cross requires the correct sign at both extremes. Mean and Median are signed differences, Absolute uses magnitudes. Scales may differ between edits. Each family contains eight distinct scenarios.
 
@@ -78537,6 +78828,9 @@ Layer 13 signal. Positive counts shifts toward the required change. Cross requir
 | emphasis | parcel | 322 | 116 | 0.2209 | 0.1750 | 0.2475 |
 | selection | parcel | 328 | 155 | 0.2109 | 0.1763 | 0.2386 |
 | rotated | parcel | 307 | 105 | 0.2013 | 0.1501 | 0.2413 |
+| contrast | parcel | 337 | 156 | 0.2281 | 0.1787 | 0.2470 |
+| causal | parcel | 340 | 159 | 0.2285 | 0.1804 | 0.2460 |
+| shuffled | parcel | 342 | 164 | 0.2288 | 0.1893 | 0.2437 |
 | matched | inventory | 222 | 35 | 0.0164 | 0.0164 | 0.0966 |
 | boost | inventory | 188 | 23 | 0.0085 | -0.0052 | 0.1906 |
 | quiet | inventory | 185 | 29 | 0.0060 | -0.0034 | 0.0921 |
@@ -78544,6 +78838,9 @@ Layer 13 signal. Positive counts shifts toward the required change. Cross requir
 | emphasis | inventory | 209 | 24 | 0.0028 | 0.0089 | 0.1647 |
 | selection | inventory | 191 | 22 | 0.0077 | -0.0015 | 0.1796 |
 | rotated | inventory | 186 | 16 | 0.0153 | -0.0082 | 0.1770 |
+| contrast | inventory | 198 | 19 | 0.0006 | 0.0023 | 0.1550 |
+| causal | inventory | 201 | 20 | 0.0008 | 0.0069 | 0.1540 |
+| shuffled | inventory | 202 | 19 | 0.0008 | 0.0067 | 0.1527 |
 
 Teacher successes. Gains and losses compare each file with Matched on the same pairs and triplets.
 
@@ -78556,6 +78853,9 @@ Teacher successes. Gains and losses compare each file with Matched on the same p
 | emphasis | parcel | 116 | 268 | 93 | 53 | 85 | 295 | 72 | 36 |
 | selection | parcel | 137 | 247 | 102 | 41 | 103 | 277 | 82 | 28 |
 | rotated | parcel | 96 | 288 | 75 | 55 | 71 | 309 | 59 | 37 |
+| contrast | parcel | 140 | 244 | 104 | 40 | 106 | 274 | 82 | 25 |
+| causal | parcel | 147 | 237 | 110 | 39 | 110 | 270 | 85 | 24 |
+| shuffled | parcel | 148 | 236 | 116 | 44 | 111 | 269 | 91 | 29 |
 | matched | inventory | 2 | 10 | 0 | 0 | 0 | 7 | 0 | 0 |
 | boost | inventory | 1 | 11 | 1 | 2 | 1 | 6 | 1 | 0 |
 | quiet | inventory | 0 | 12 | 0 | 2 | 0 | 7 | 0 | 0 |
@@ -78563,6 +78863,9 @@ Teacher successes. Gains and losses compare each file with Matched on the same p
 | emphasis | inventory | 1 | 11 | 1 | 2 | 0 | 7 | 0 | 0 |
 | selection | inventory | 0 | 12 | 0 | 2 | 0 | 7 | 0 | 0 |
 | rotated | inventory | 1 | 11 | 1 | 2 | 1 | 6 | 1 | 0 |
+| contrast | inventory | 0 | 12 | 0 | 2 | 0 | 7 | 0 | 0 |
+| causal | inventory | 0 | 12 | 0 | 2 | 0 | 7 | 0 | 0 |
+| shuffled | inventory | 1 | 11 | 1 | 2 | 0 | 7 | 0 | 0 |
 
 **Can the student and teacher follow a change in the amount removed?** [Protocol](ACTIVATIONS.md#can-the-student-and-teacher-follow-a-change-in-the-amount-removed).
 
@@ -78593,6 +78896,48 @@ Development signals on 2,304 examples. All changes start from Quiet. Midpoint re
 | reverse-cut | 0.00174 | 0.16754 | 0.30102 | 0.08918 | 343 | 319 | 18 | 65 |
 
 New panel sealed after fitting. Eight scenarios, two requested records, two levels for each quantity, three cutoffs and two comparison directions. The generated answer must be exactly YES or NO after trimming. The teacher and students each have 24 tokens. The 384 related cases are repeated across six presentations.
+
+**Can four rows learn what the teacher gains from deliberation?** [Protocol](ACTIVATIONS.md#can-four-rows-learn-what-the-teacher-gains-from-deliberation).
+
+<a id="can-four-rows-learn-what-the-teacher-gains-from-deliberation"></a>
+
+Calibration only. The same 768 requests in the two teacher modes. Gains and losses compare each mode with direct answers. Limit counts forced endings of the reasoning phase. Tokens are mean generation charges. The direct teacher can spend 24 tokens. Thinking mode allows up to 768, with time reserved for a final response.
+
+| Mode | Task | Count | Valid | Right | Gained | Lost | Limit | Tokens |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | parcel | 384 | 384 | 380 | 0 | 0 | 0 | 2.0 |
+| direct | inventory | 384 | 384 | 206 | 0 | 0 | 0 | 2.0 |
+
+**Can the student read either record from the same values?** [Protocol](ACTIVATIONS.md#can-the-student-read-either-record-from-the-same-values).
+
+<a id="can-the-student-read-either-record-from-the-same-values"></a>
+
+Quiet on the earlier 2,304 questions. Change only the requested name. The recipient keeps the original prompt, and the donor is the matching question about the other name. Original counts correct unmodified responses to the recipient. Donor requires the donor’s answer after intervention. Both requires both to be correct on that trial. Changed counts any response change. Two ways requires Both in each direction and counts each unordered pair once.
+
+Measured layer 13 signals only. Gate and Value exchange one input to the product. Both copies the donor scalar, Roundtrip recomputes the recipient scalar and Undo uses the original. On switches, opposite directions of the gate and value swaps use the same two products in reverse order. Their donor scores therefore complement each other in the absence of ties.
+
+| Family | Request | Swap | Trials | Original | Donor | Both | Changed | Two ways |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| parcel | switch | gate | 192 | 125 | 135 | 69 | 70 | 23 |
+| parcel | switch | value | 192 | 125 | 57 | 9 | 28 | 0 |
+| parcel | switch | both | 192 | 125 | 125 | 62 | 66 | 31 |
+| parcel | switch | roundtrip | 192 | 125 | 67 | 0 | 0 | 0 |
+| parcel | switch | undo | 192 | 125 | 67 | 0 | 0 | 0 |
+| parcel | stable | gate | 960 | 718 | 757 | 648 | 179 | 287 |
+| parcel | stable | value | 960 | 718 | 757 | 676 | 123 | 287 |
+| parcel | stable | both | 960 | 718 | 718 | 612 | 212 | 306 |
+| parcel | stable | roundtrip | 960 | 718 | 718 | 718 | 0 | 306 |
+| parcel | stable | undo | 960 | 718 | 718 | 718 | 0 | 306 |
+| inventory | switch | gate | 192 | 100 | 97 | 50 | 95 | 23 |
+| inventory | switch | value | 192 | 100 | 95 | 7 | 11 | 1 |
+| inventory | switch | both | 192 | 100 | 100 | 56 | 104 | 28 |
+| inventory | switch | roundtrip | 192 | 100 | 92 | 0 | 0 | 0 |
+| inventory | switch | undo | 192 | 100 | 92 | 0 | 0 | 0 |
+| inventory | stable | gate | 960 | 487 | 494 | 272 | 437 | 124 |
+| inventory | stable | value | 960 | 487 | 494 | 466 | 49 | 124 |
+| inventory | stable | both | 960 | 487 | 487 | 250 | 474 | 125 |
+| inventory | stable | roundtrip | 960 | 487 | 487 | 487 | 0 | 125 |
+| inventory | stable | undo | 960 | 487 | 487 | 487 | 0 | 125 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
