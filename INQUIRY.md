@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-**[We reduced the arithmetic edit’s effect on evidence histories by 89%](#can-we-keep-the-arithmetic-gain-and-protect-searches).** That measures the squared change inside the 2.63B student. The edit stayed close to the original at arithmetic decisions. Four of the five searches lost by the earlier file went wrong at the first source choice. The next test checks whether the revised file recovers those searches.
+**[The revised 2.63B student solved 57 of 96 arithmetic sets](#did-evidence-protection-keep-the-arithmetic-gain).** The original solved 51, Guide solved 56 and the teacher solved 96. Evidence lost ground by one answer on the second panel. On a [separate fresh draw](#how-did-the-teacher-perform-on-the-fresh-draw), the 120B teacher solved 379 of 384 questions. All five misses involved routing.
+
+**[We reduced the arithmetic edit’s effect on evidence histories by 89%](#can-we-keep-the-arithmetic-gain-and-protect-searches).** That measures the squared change inside the 2.63B student. The edit stayed close to the original at arithmetic decisions. Four of the five searches lost by the earlier file went wrong at the first source choice. On [matched evidence prompts](#did-the-edit-change-the-choice-between-lookup-sources), all three files usually answered too early to test the choice of source.
 
 **[A teacher-guided change at the point of decision recovered five complete sets of four](#did-the-weight-edit-improve-independent-reasoning).** The 2.63B student solved 56 of the teacher’s 96 sets, up from 51. It generated its own work and kept every proposed answer in place. It missed one comparison with a control and [lost one search on balance](#what-did-teacher-guidance-cost-on-searches). The larger gap remains 40 sets.
 
@@ -2503,6 +2505,40 @@ The first three columns count answers or sets that both teacher and student solv
 **The losses and extra work occurred in different tasks.** On parcels, Zero retained 23 teacher reversals for “less than” and 24 for “at least.” Copy retained 11 and 23. On inventory, the “less than” count fell from five to one while “at least” stayed at nine. Neither file hit the work limit on these tasks.
 
 The ordering task accounted for 60 of Copy’s 62 work limits and used 48,279 tokens, up from 12,556 for Zero. The files had the same allowance and used very different amounts of computation. Across the 93 four-answer sets solved by the teacher, the count with only one of the two instructions solved rose from 10 to 39. The final reload reproduced Zero’s 384 answers and lengths exactly. Copy failed the prespecified joint comparison at this allowance. We [separated generating the work from reading it](#did-the-loss-follow-the-work-or-the-reader) to locate the problem.
+
+### Did evidence protection keep the arithmetic gain?
+
+**Evidence kept 57 complete sets of four against Guide’s 56. It missed the predeclared check by one answer on the second panel.** Both panels are the same arithmetic diagnostics used to investigate Guide. They contain 32 underlying problems, each asked with two premises, two instructions and three answer codes. The 120B teacher solved every version. All students generated their own work. Reopening the original file repeated every answer and work sequence.
+
+| 2.63B file | First answers of 192 | Second answers of 192 | First sets of 48 | Second sets of 48 | All codes correct of 32 |
+|---|---:|---:|---:|---:|---:|
+| Zero | 156 | 149 | 28 | 23 | 15 |
+| Guide | 157 | 158 | 32 | 24 | 16 |
+| Evidence | 159 | 157 | 33 | 24 | 16 |
+| Question | 157 | 154 | 31 | 24 | 15 |
+| Mirror | 161 | 152 | 32 | 23 | 16 |
+
+On the first panel Evidence recovered two Guide errors and lost none of its successes. On the second, it gained three answers and lost four. On that draw it also lost one successful premise reversal and gained another under each instruction. The [test specified in advance](ACTIVATIONS.md#can-we-preserve-teacher-guidance-and-spare-whole-searches) requires preserving each count on each draw.
+
+When given identical work, Evidence preferred the right symbol on 310 of 381 eligible prefixes. Guide did so on 312 and Zero on 303. The [89% reduction](#can-we-keep-the-arithmetic-gain-and-protect-searches) measures activity inside the model. We score search and reading separately.
+
+### Did the edit change the choice between lookup sources?
+
+**The students usually answered before looking anything up.** We tested 24 matched triplets describing 12 subjects. Every prompt required a lookup. In each triplet, changing one name made a supplied card relevant, so the next step should change from a catalog lookup to a web lookup. Changing a single month digit instead should leave the catalog request in place.
+
+| First token on 72 prefixes | Catalog | Web | YES | NO | All three right of 24 |
+|---|---:|---:|---:|---:|---:|
+| Zero | 3 | 0 | 60 | 9 | 0 |
+| Guide | 3 | 0 | 60 | 9 | 0 |
+| Evidence | 3 | 0 | 60 | 9 | 0 |
+
+We [exchanged layer 22 activations](ACTIVATIONS.md#which-positions-change-the-first-choice-of-source) for the system instructions, user text, closing text and final token in all 16 combinations. For both pairs of files, replacing the entire layer output reproduced the other file’s scores for every vocabulary token. Removing the intervention restored the original scores.
+
+These interventions moved the relative scores of the two sources. Neither file change flipped a first token from one source to the other. The matched panel cannot tell us which positions caused Guide’s four lost searches that began at the wrong source. The [aggregate report](reports/cognition.md) separates this diagnostic from the replay of actual search requests.
+
+### How did the teacher perform on the fresh draw?
+
+The [new comparison](ACTIVATIONS.md#does-reconsideration-transfer-across-three-physical-sizes) uses a different set of 32 problems, including ordering and routing. The 120B teacher got all 96 versions of each arithmetic family and all 96 ordering questions right. It solved 91 of 96 routing questions. Across the four families it solved 379 of 384 questions, 91 of 96 complete sets of four and 27 of 32 problems under every answer code. Student comparisons use the same 768-token allowance. We count any teacher errors the students solve separately from teacher successes they lose. See the [verified measurements](reports/cognition.md).
 
 ### Can we keep the arithmetic gain and protect searches?
 

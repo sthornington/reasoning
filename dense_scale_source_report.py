@@ -76,6 +76,14 @@ def overview(panel, m, rows, arithmetic=False):
     return row(panel, s.PAIRS[m], m, len(rows), *means, *flips(rows, arithmetic))
 
 
+def opening(m, rows):
+    yes, no = [s.states.WORDS[k][0] for k in (s.states.YES, s.states.NO)]
+    for k, name in MASKS.items():
+        winners = [q[k][1] for q in rows]
+        counts = [winners.count(symbol) for symbol in (*s.SOURCES, yes, no)]
+        yield row(s.PAIRS[m], m, name, *counts, len(rows) - sum(counts))
+
+
 def matched(m, rows):
     if len(rows) != 72:
         raise ValueError("Expected 24 matched triplets")
@@ -163,6 +171,7 @@ def audit(m, rows):
 
 def report():
     effects, triplets, comparisons, performance = [], [], [], []
+    starts = []
     for mode in s.MODES:
         last = None
         for m in s.PAIRS:
@@ -174,6 +183,7 @@ def report():
             last = [x[15] for x in data]
             if mode == s.MATCHED:
                 triplets.extend(matched(m, data))
+                starts.extend(opening(m, data))
                 effects.append(overview("Held", m, data))
                 continue
             panels = defaultdict(list)
@@ -222,6 +232,13 @@ def report():
                 *table(
                     "From/To/Swap/Name/Month/Contrast/Triplets/Subjects", triplets, 3
                 ),
+            ]
+        )
+        lines.extend(
+            [
+                "Unrestricted first-token counts for these 72 prompts. All require a lookup. YES and NO indicate a premature decision. FACT and WEB here denote only the first token of each command.",
+                "",
+                *table("From/To/Swap/FACT/WEB/YES/NO/Other", starts, 3),
             ]
         )
     if performance:

@@ -72933,6 +72933,16 @@ Total generation time on both panels and reported buffers.
 | shuffle | 39.34 | 3122.62 |
 | reverse | 45.89 | 3122.62 |
 
+**Does the live rule travel across sizes?** [Protocol](ACTIVATIONS.md#does-reconsideration-transfer-across-three-physical-sizes). The fresh 120B reference is complete. The three-size comparison awaits the student runs and restoration checks. Each underlying problem appears with two premises, two rules and three answer codes. Four requires both rules on both premises. Twelve requires all answer codes too.
+
+| Family | Asked | Correct | Rule 1 | Rule 2 | Four | Twelve |
+|---|---:|---:|---:|---:|---:|---:|
+| parcel | 96 | 96 | 24 | 24 | 24 | 8 |
+| inventory | 96 | 96 | 24 | 24 | 24 | 8 |
+| order | 96 | 96 | 24 | 24 | 24 | 8 |
+| route | 96 | 91 | 19 | 24 | 19 | 3 |
+| All | 384 | 379 | 91 | 96 | 91 | 27 |
+
 **Did the teacher correction change searches?** [Protocol](ACTIVATIONS.md#does-changing-the-proposal-cost-searches). Initial and Repeat use earlier question panels with a direct answer and no supplied work. The autonomous research control uses the same simulated sources and reading tasks for each model.
 
 **Initial answers after reloading.** Direct allows 24 tokens. Right and Wrong count pairs with both choices right or both wrong. Both requires both instructions and Complete all twelve replies. Kept and Pairs count the teacher’s successes retained.
@@ -73043,6 +73053,140 @@ First error on teacher searches whose outcome changed. For a gain, the error bel
 |---|---|---|---:|---:|---:|---:|
 | zero | guide | gained | 4 | 3 | 1 | 0 |
 | zero | guide | lost | 5 | 4 | 1 | 0 |
+
+Preference between the two answer symbols on identical work. Changes are relative to Guide. Reopening Zero restored the original scores and recorded activations.
+
+| Panel | File | Eligible | Correct | Gained | Lost |
+|---|---|---:|---:|---:|---:|
+| signed | zero | 190 | 155 | 2 | 5 |
+| signed | guide | 190 | 158 | 0 | 0 |
+| signed | evidence | 190 | 156 | 0 | 2 |
+| signed | question | 190 | 154 | 0 | 4 |
+| signed | mirror | 190 | 158 | 0 | 0 |
+| confirm | zero | 191 | 148 | 3 | 9 |
+| confirm | guide | 191 | 154 | 0 | 0 |
+| confirm | evidence | 191 | 154 | 0 | 0 |
+| confirm | question | 191 | 153 | 1 | 2 |
+| confirm | mirror | 191 | 153 | 0 | 1 |
+
+**Does evidence protection keep independent answers?** Evidence failed the arithmetic check against Guide. Each student generated its own work. Four requires both instruction directions on both premises. Twelve requires all codes too. The original file repeated every answer and work sequence.
+
+| Panel | File | Answers | Less | At least | Four | Twelve | Tokens | Limits |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| signed | 120B | 192 | 48 | 48 | 48 | 16 | – | – |
+| signed | zero | 156 | 30 | 34 | 28 | 8 | 9239 | 0 |
+| signed | guide | 157 | 32 | 36 | 32 | 9 | 8996 | 0 |
+| signed | evidence | 159 | 34 | 36 | 33 | 9 | 9053 | 0 |
+| signed | question | 157 | 32 | 35 | 31 | 8 | 9219 | 0 |
+| signed | mirror | 161 | 33 | 36 | 32 | 9 | 8992 | 0 |
+| confirm | 120B | 192 | 48 | 48 | 48 | 16 | – | – |
+| confirm | zero | 149 | 26 | 30 | 23 | 7 | 8493 | 0 |
+| confirm | guide | 158 | 28 | 36 | 24 | 7 | 8403 | 0 |
+| confirm | evidence | 157 | 28 | 36 | 24 | 7 | 8628 | 0 |
+| confirm | question | 154 | 29 | 33 | 24 | 7 | 8529 | 0 |
+| confirm | mirror | 152 | 26 | 35 | 23 | 7 | 8346 | 0 |
+
+Paired changes from each control on teacher successes. The central 95% ranges resample whole problems within each family. The two panels supplied earlier diagnostic results.
+
+| Panel | File | Control | Skill | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| signed | evidence | zero | answers | 10 | 7 | 3 | -2 | 8 |
+| signed | evidence | zero | less | 5 | 1 | 4 | 1 | 8 |
+| signed | evidence | zero | at least | 3 | 1 | 2 | -2 | 6 |
+| signed | evidence | zero | four | 6 | 1 | 5 | 1 | 9 |
+| signed | evidence | zero | twelve | 1 | 0 | 1 | 0 | 3 |
+| signed | evidence | guide | answers | 2 | 0 | 2 | 0 | 5 |
+| signed | evidence | guide | less | 2 | 0 | 2 | 0 | 5 |
+| signed | evidence | guide | at least | 0 | 0 | 0 | 0 | 0 |
+| signed | evidence | guide | four | 1 | 0 | 1 | 0 | 3 |
+| signed | evidence | guide | twelve | 0 | 0 | 0 | 0 | 0 |
+| signed | evidence | question | answers | 5 | 3 | 2 | -3 | 6 |
+| signed | evidence | question | less | 3 | 1 | 2 | -2 | 6 |
+| signed | evidence | question | at least | 2 | 1 | 1 | -2 | 4 |
+| signed | evidence | question | four | 3 | 1 | 2 | -2 | 6 |
+| signed | evidence | question | twelve | 1 | 0 | 1 | 0 | 3 |
+| signed | evidence | mirror | answers | 2 | 4 | -2 | -7 | 2 |
+| signed | evidence | mirror | less | 2 | 1 | 1 | -2 | 4 |
+| signed | evidence | mirror | at least | 0 | 0 | 0 | 0 | 0 |
+| signed | evidence | mirror | four | 1 | 0 | 1 | 0 | 3 |
+| signed | evidence | mirror | twelve | 0 | 0 | 0 | 0 | 0 |
+| confirm | evidence | zero | answers | 13 | 5 | 8 | 1 | 16 |
+| confirm | evidence | zero | less | 3 | 1 | 2 | -2 | 6 |
+| confirm | evidence | zero | at least | 7 | 1 | 6 | 2 | 11 |
+| confirm | evidence | zero | four | 2 | 1 | 1 | -2 | 4 |
+| confirm | evidence | zero | twelve | 0 | 0 | 0 | 0 | 0 |
+| confirm | evidence | guide | answers | 3 | 4 | -1 | -7 | 5 |
+| confirm | evidence | guide | less | 1 | 1 | 0 | -3 | 3 |
+| confirm | evidence | guide | at least | 1 | 1 | 0 | -3 | 3 |
+| confirm | evidence | guide | four | 0 | 0 | 0 | 0 | 0 |
+| confirm | evidence | guide | twelve | 0 | 0 | 0 | 0 | 0 |
+| confirm | evidence | question | answers | 6 | 3 | 3 | -4 | 12 |
+| confirm | evidence | question | less | 1 | 2 | -1 | -4 | 2 |
+| confirm | evidence | question | at least | 3 | 0 | 3 | 0 | 7 |
+| confirm | evidence | question | four | 1 | 1 | 0 | -3 | 3 |
+| confirm | evidence | question | twelve | 0 | 0 | 0 | 0 | 0 |
+| confirm | evidence | mirror | answers | 6 | 1 | 5 | 0 | 12 |
+| confirm | evidence | mirror | less | 2 | 0 | 2 | 0 | 5 |
+| confirm | evidence | mirror | at least | 2 | 1 | 1 | -2 | 4 |
+| confirm | evidence | mirror | four | 1 | 0 | 1 | 0 | 3 |
+| confirm | evidence | mirror | twelve | 0 | 0 | 0 | 0 | 0 |
+
+Generation time for both panels and reported buffers.
+
+| File | Seconds | MiB |
+|---|---:|---:|
+| zero | 43.96 | 3122.62 |
+| guide | 39.14 | 3122.62 |
+| evidence | 41.82 | 3122.62 |
+| question | 43.02 | 3122.62 |
+| mirror | 39.68 | 3122.62 |
+
+**Where does the edit change the source choice?** [Protocol](ACTIVATIONS.md#which-positions-change-the-first-choice-of-source). Swap disjoint ranges after layer 22 on the same prompt. System ends at the opening user delimiter. Question covers the user text. Closing includes work when present and stops before the last token. Earlier combines these three. A self swap, both full exchanges and restoration reproduced the entire vector of logits exactly. Sampled duplicates also repeated.
+
+The four middle columns are mean absolute contributions to the change in logit difference, averaging incremental changes over every replacement order for each prompt. Changes counts switches between the two source tokens as unrestricted winners, or between the two arithmetic symbols by preference. Earlier and Last count switches reproduced by each intervention alone. They may overlap. The prediction favors Earlier for search and Last for arithmetic. Held is an additional diagnostic.
+
+| Panel | From | To | Count | System | Question | Closing | Final | Changes | Earlier | Last | Prediction |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Held | zero | guide | 72 | 0.01446 | 0.01187 | 0.00997 | 0.00813 | 0 | 0 | 0 | inconclusive |
+| Held | guide | evidence | 72 | 0.01364 | 0.00876 | 0.00763 | 0.00716 | 0 | 0 | 0 | inconclusive |
+
+On held evidence histories, Name measures the increase in WEB over FACT preference when the catalog card becomes relevant. Month measures the same increase for an observation that leaves the card missing. Contrast subtracts Month from Name. Triplets counts all three opening tokens correct out of 24. Subjects requires success on both questions for each of 12 subjects.
+
+| From | To | Swap | Name | Month | Contrast | Triplets | Subjects |
+|---|---|---|---:|---:|---:|---:|---:|
+| zero | guide | original | 0.0426 | 0.2115 | -0.1689 | 0 | 0 |
+| zero | guide | system | 0.0360 | 0.2054 | -0.1694 | 0 | 0 |
+| zero | guide | question | 0.0325 | 0.2043 | -0.1719 | 0 | 0 |
+| zero | guide | closing | 0.0383 | 0.2148 | -0.1765 | 0 | 0 |
+| zero | guide | earlier | 0.0279 | 0.2014 | -0.1735 | 0 | 0 |
+| zero | guide | last | 0.0317 | 0.2028 | -0.1711 | 0 | 0 |
+| zero | guide | all | 0.0302 | 0.1937 | -0.1635 | 0 | 0 |
+| guide | evidence | original | 0.0302 | 0.1937 | -0.1635 | 0 | 0 |
+| guide | evidence | system | 0.0415 | 0.2094 | -0.1679 | 0 | 0 |
+| guide | evidence | question | 0.0282 | 0.2056 | -0.1775 | 0 | 0 |
+| guide | evidence | closing | 0.0262 | 0.1966 | -0.1705 | 0 | 0 |
+| guide | evidence | earlier | 0.0427 | 0.2109 | -0.1681 | 0 | 0 |
+| guide | evidence | last | 0.0364 | 0.2077 | -0.1712 | 0 | 0 |
+| guide | evidence | all | 0.0388 | 0.2078 | -0.1690 | 0 | 0 |
+
+Unrestricted first-token counts for these 72 prompts. All require a lookup. YES and NO indicate a premature decision. FACT and WEB here denote only the first token of each command.
+
+| From | To | Swap | FACT | WEB | YES | NO | Other |
+|---|---|---|---:|---:|---:|---:|---:|
+| zero | guide | original | 3 | 0 | 60 | 9 | 0 |
+| zero | guide | system | 3 | 0 | 60 | 9 | 0 |
+| zero | guide | question | 3 | 0 | 60 | 9 | 0 |
+| zero | guide | closing | 3 | 0 | 60 | 9 | 0 |
+| zero | guide | earlier | 3 | 0 | 60 | 9 | 0 |
+| zero | guide | last | 3 | 0 | 60 | 9 | 0 |
+| zero | guide | all | 3 | 0 | 60 | 9 | 0 |
+| guide | evidence | original | 3 | 0 | 60 | 9 | 0 |
+| guide | evidence | system | 3 | 0 | 61 | 8 | 0 |
+| guide | evidence | question | 3 | 0 | 60 | 9 | 0 |
+| guide | evidence | closing | 3 | 0 | 60 | 9 | 0 |
+| guide | evidence | earlier | 3 | 0 | 60 | 9 | 0 |
+| guide | evidence | last | 3 | 0 | 60 | 9 | 0 |
+| guide | evidence | all | 3 | 0 | 60 | 9 | 0 |
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 

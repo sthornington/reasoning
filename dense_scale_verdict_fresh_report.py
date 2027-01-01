@@ -24,9 +24,34 @@ def family_counts(scores, kindmap):
     return [sum(kindmap[a[0]] == k for a in scores[0]) for k in t.KINDS]
 
 
+def teacher_marker():
+    return f.study().teacher().marker(t.s.TEST)
+
+
+def teacher_table(qs, ref):
+    rows = []
+    for label, kinds in [*((k, [k]) for k in t.KINDS), ("All", t.KINDS)]:
+        scores = z.split(z.scoring.score(qs, ref["rows"], kinds)[1])
+        rows.append(row(label, sum(q.kind in kinds for q in qs), *z.counts(scores)))
+    return table("Family/Asked/Correct/Rule 1/Rule 2/Four/Twelve", rows, 1)
+
+
+def reference():
+    if not teacher_marker().is_file():
+        return []
+    qs = f.questions()
+    ref = f.study().teacher().checked(t.s.TEST)
+    return [
+        TITLE
+        + " [Protocol](ACTIVATIONS.md#does-reconsideration-transfer-across-three-physical-sizes). The fresh 120B reference is complete. The three-size comparison awaits the student runs and restoration checks. Each underlying problem appears with two premises, two rules and three answer codes. Four requires both rules on both premises. Twelve requires all answer codes too.",
+        "",
+        *teacher_table(qs, ref),
+    ]
+
+
 def report():
     if not marker().is_file():
-        return []
+        return reference()
     f.checked(f.w.WRITE, f.c.RESET)
     f.study().student().checked(f.c.RESET, t.LONG)
     teacher = f.study().teacher().checked(t.s.TEST)
@@ -44,6 +69,7 @@ def report():
     ]
     resources = []
     changes = []
+    independent = []
     gates = []
     for m in f.ARMS[:-1]:
         ref = f.deployment(m)[1]
@@ -57,6 +83,18 @@ def report():
                 x & g for x, g in zip(split, goal, strict=True)
             ]
             right = current[mode]
+            independent.append(
+                row(
+                    m,
+                    mode,
+                    len(split[0]),
+                    len(goal[0] - split[0]),
+                    len(split[0] - goal[0]),
+                    len(split[3]),
+                    len(goal[3] - split[3]),
+                    len(split[3] - goal[3]),
+                )
+            )
             results.append(
                 row(
                     m,
@@ -113,10 +151,18 @@ def report():
         + " [Protocol](ACTIVATIONS.md#does-reconsideration-transfer-across-three-physical-sizes). On the new draw we count teacher successes retained. Missed counts teacher answers lost. Eight is the 2.63B Zero file. All runs had a 768-token allowance. Both Zero reloads restored the original decisions in their respective modes. "
         + " ".join(gates),
         "",
+        "Independent scores for the 120B teacher by family.",
+        "",
+        *teacher_table(qs, teacher),
         *table(
             "File/Mode/Answers/Rule 1/Rule 2/Four/Twelve/Missed/Parcel/Inventory/Order/Route",
             results,
             2,
+        ),
+        "Independently correct answers and groups of four. Lost counts teacher successes the student missed. Added counts teacher misses the student solved. Neither measure offsets the other.",
+        "",
+        *table(
+            "File/Mode/Correct/Lost/Added/Four/Lost four/Added four", independent, 2
         ),
         "Paired changes from each listed control to Drop. Ranges resample whole problems within family.",
         "",

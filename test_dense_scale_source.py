@@ -39,6 +39,19 @@ class FactorialExchange(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(r.matched(s.f.SAFE, rows[:-1]))
 
+    def test_lookup_can_be_displaced_by_an_answer(self):
+        a, b = s.SOURCES
+        yes, no = (s.states.WORDS[k][0] for k in (s.states.YES, s.states.NO))
+        rows = [[(1, winner)] * 16 for winner in (a, b, yes, yes, no, 3)]
+        self.assertEqual(len(list(r.opening(s.f.GUIDE, rows))), len(r.MASKS))
+        self.assertTrue(
+            all(
+                text.endswith("| 1 | 1 | 2 | 1 | 1 |")
+                for text in r.opening(s.f.GUIDE, rows)
+            )
+        )
+        self.assertEqual(r.flips(rows), (0, 0, 0, "inconclusive"))
+
     def test_duplicate_and_score_checks(self):
         row = s.REC.pack(4, 3, 99, 4) * 16
         seq = [[99, 100]]

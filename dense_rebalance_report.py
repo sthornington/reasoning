@@ -92,6 +92,7 @@ import dense_scale_factor_report as factor_report
 import dense_scale_factor_specificity_report as factor_specificity_report
 import dense_scale_factorial_report as factorial_report
 import dense_scale_feedback_report as feedback_report
+import dense_scale_inherit_report as inherit_report
 import dense_scale_location_report as scale_position
 import dense_scale_memory_report as memory_report
 import dense_scale_minimax_report as minimax_report
@@ -461,5 +462,6 @@ def report():
         *proposal_tools.report(),
         *shelter.report(),
         *source_effects.report(),
+        *inherit_report.report(),
         *premise_exchange.report(),
     ]

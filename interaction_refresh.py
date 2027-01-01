@@ -8,6 +8,7 @@ import dense_scale_context_losses as losses
 import dense_scale_context_report as context
 import dense_scale_context_subjects as subjects
 import dense_scale_factor_fresh_report as fresh
+import dense_scale_inherit_report as inherit_report
 import dense_scale_operator_report as operator_report
 import dense_scale_response_positions_report as positions
 import dense_scale_response_report as response
@@ -43,10 +44,12 @@ def milestones():
     yield operator_report.capture.READY
     yield suffix.s.marker(suffix.s.c.RESET)
     yield from verdict.milestones()
+    yield review_fresh.teacher_marker()
     yield review_fresh.marker()
     yield from proposal_tools.milestones()
     yield from shelter.milestones()
     yield from source_effects.milestones()
+    yield from inherit_report.milestones()
     control = operator_report.trial
     for m in control.ORDER:
         yield control.writer.marker(control.w.WRITE, m)
@@ -104,6 +107,7 @@ def update(root):
             + proposal_tools.report()
             + shelter.report()
             + source_effects.report()
+            + inherit_report.report()
         )
         after = render(text, rows)
         if captures != snapshot():
