@@ -174,6 +174,7 @@ def recent(previous, changed):
         three.mask_width,
         three.stream_width,
         three.stop_test,
+        three.prompt_history,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

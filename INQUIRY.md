@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Choosing three directions for the decision signal kept 780 teacher successes. Reconstructing the activation kept 573.](#which-three-directions-matter-to-the-decision)** Both used the same space. The full comparison kept 776. The saving was only 56,480 bytes. [Tracing earlier errors](#why-did-the-student-stop-before-answering) also showed how a cut can disrupt the student as it reads.
+**[The 583.69 MB repair kept all 776 answers the original student and teacher got right and added six.](#does-the-small-physical-cut-hold-up-on-all-1536-decisions)** The teacher solved all four of the student’s lost answers when given extra thinking time. Against that stronger target the repair kept 982 of 1,521 successes. The size saving was 1%.
 
 ## How the student reached 712.7 MB
+
+**[Choosing three directions for the decision signal kept 780 teacher successes. Reconstructing the activation kept 573.](#which-three-directions-matter-to-the-decision)** Both used the same space. The full comparison kept 776. The saving was only 56,480 bytes. [Tracing earlier errors](#why-did-the-student-stop-before-answering) also showed how a cut can disrupt the student as it reads.
 
 **[The teacher improved from 1,240 to 1,521 out of 1,536 with more thinking time.](#how-much-does-thinking-time-change-the-target)** The 589.68 MB student scored 995. It completed none of the 170 extra eight-answer sets the teacher solved. [Larger physical cuts](#what-did-spreading-the-cut-across-thirteen-blocks-cost) broke the student’s ability to answer even on a small pilot.
 
@@ -3023,6 +3025,49 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Does measuring the whole prompt change the choice of weights?
+
+The earlier [position intervention](#why-did-the-student-stop-before-answering) showed that reading a prompt can fail before the last token. We therefore measured what each group contributes throughout the prompt. We used the same 144 training questions and 64 command histories as the last-position ranking, reserving 48 questions and 32 command histories for local checks. All candidates protect the first block.
+
+| Removal budget | Selection rule | Overlap with last-position cut | Earlier tokens, questions | Earlier tokens, commands | Last-token evidence change | Worst local error |
+|---|---|---:|---:|---:|---:|---:|
+| 26 | Final position | 26 | 20.55% | 20.30% | 25.20% | 42.97% |
+| 26 | Whole prompt | 22 | 20.04% | 20.11% | 25.29% | 42.97% |
+| 26 | Redistributed | 17 | 21.27% | 21.49% | 25.48% | 38.11% |
+| 53 | Final position | 53 | 31.74% | 31.58% | 36.88% | 49.40% |
+| 53 | Whole prompt | 45 | 31.09% | 30.94% | 37.11% | 50.02% |
+| 53 | Redistributed | 37 | 31.43% | 31.36% | 37.50% | 52.13% |
+
+Keeping the number of cuts per layer fixed, the whole-prompt rule chose the same 26 and 53 groups under two independent projections of the earlier tokens. It lowered local error on those tokens slightly and increased the error on changes in evidence. Moving cuts across layers to limit the largest error helped that measure at 26 groups and hurt it at 53.
+
+All ten files including the random controls were rebuilt and reopened at exactly 565,477,156 or 540,351,780 bytes. These local errors measure changes in block outputs. The full generation tests measure decisions, including 576 outside the three CPU pilots, and separate search and reading tests.
+
+[All controls and verified file sizes](reports/cognition.md#does-protecting-earlier-prompt-positions-improve-real-cuts) · [Measurement and testing protocol](ACTIVATIONS.md#does-protecting-earlier-prompt-positions-improve-real-cuts)
+
+### Does the small physical cut hold up on all 1,536 decisions?
+
+The ordinary rank-128 repair retained **782 of 1,240 direct teacher successes**. It kept every one of the original student’s 776 successes shared with the teacher and added six. It also lost four correct answers on questions the teacher missed. Counting all answers, the student went from 995 to 997.
+
+**The longer-budget teacher solved all four of those lost cases.** With a separate reasoning phase it solved 1,521 questions. The original student retained 980 and the repair retained 982. The six gains came from five route questions and one ordering question. The student lost four inventory questions. This is why an evaluation against only the quick teacher can hide a regression.
+
+The repair reduced the model and adapter from 1,275,917,568 to 1,259,336,960 parameters. Total runtime buffers fell from 1,010.20 to 1,004.48 MiB. Measured time per input went from 16.56 to 16.45 ms on one run with tracing and repeat controls. That difference is too small to establish a speedup.
+
+| Version | MB | Right | Kept | Gained | Lost | Complete of 191 | All codes of 62 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original | 589.68 | 995 | 776 | 0 | 0 | 43 | 11 |
+| Bare cut | 582.18 | 999 | 782 | 10 | 4 | 43 | 11 |
+| Empty correction slots | 583.69 | 999 | 782 | 10 | 4 | 43 | 11 |
+| Ordinary repair, rank 128 | 583.69 | 997 | 782 | 6 | 0 | 45 | 11 |
+| Paired repair, rank 128 | 583.69 | 994 | 779 | 7 | 4 | 43 | 11 |
+| Shuffled repair, rank 128 | 583.69 | 903 | 714 | 14 | 76 | 35 | 7 |
+| Paired repair, rank 32 | 582.56 | 994 | 777 | 3 | 2 | 43 | 11 |
+
+The experiment removes 40% of the feed-forward channels in block 13. The ordinary repair predicts the missing output from the remaining output. The paired repair also fits changes when evidence changes. The shuffled control breaks the pairing of inputs and missing outputs. Kept, Gained and Lost count correct answers shared with the direct teacher. Complete requires all eight related answers. All codes requires that success under three answer mappings.
+
+The [64-question pilot](#what-survived-the-first-physical-cut) missed the bare cut’s four lost teacher successes. The full panel repeats 32 underlying scenarios. The original reproduced exactly after the edits. The repair saved 5,992,448 bytes, about 1% of the deployment. This is a small result on one task. The repair still missed 458 correct teacher answers and 146 complete sets. Search, reading and other reasoning tasks need separate checks.
+
+[Verified sizes, memory, timing and results](reports/cognition.md#how-did-the-narrower-block-behave-after-export) · [Repair protocol](ACTIVATIONS.md#how-did-the-narrower-block-behave-after-export)
 
 ### Which three directions matter to the decision?
 

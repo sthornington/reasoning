@@ -95,6 +95,7 @@ class RefreshTests(TestCase):
             mask_width=SimpleNamespace(milestones=list, report=list),
             stream_width=SimpleNamespace(milestones=list, report=list),
             stop_test=SimpleNamespace(milestones=list, report=list),
+            prompt_history=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

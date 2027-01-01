@@ -52,6 +52,52 @@ def training(doc):
     ]
 
 
+def transitions(base, hits, direct, long):
+    gained, lost = hits - base, base - hits
+    return (
+        len(long),
+        len(hits & long),
+        len(long - hits),
+        len(gained & long),
+        len(lost & long),
+        len((gained & long) - direct),
+        len((lost & long) - direct),
+    )
+
+
+def longer(qs, direct, total, measure):
+    import dense_three_crossed_thinking as exam
+
+    if not exam.DEST.exists():
+        return []
+    short = exam.data.reference().checked()["rows"]
+    slower = exam.stage().checked(exam.EXAM)["rows"]
+    if [q.uid for q in exam.requests(qs, short)] != [x[0] for x in slower]:
+        raise ValueError("Mismatched inference budgets")
+    target = measure(
+        [
+            [q.uid, text.strip() if done else "", n, done, None]
+            for q, (_, text, n, done, *_) in zip(qs, slower, strict=True)
+        ]
+    )
+    rows = [
+        row(
+            unit,
+            a,
+            *transitions(total[fit.BASE][unit], hits[unit], direct[unit], target[unit]),
+        )
+        for unit in ("answer", "both", "all")
+        for a, hits in total.items()
+    ]
+    return [
+        "The same student replies against the 120B teacher with a separate reasoning phase and a 768-token limit. Gained and Lost count changes on teacher successes relative to Joint. The last two columns restrict those changes to cases missed by the short-budget teacher. These extra cases are included in the preceding counts.",
+        "",
+        *table(
+            "Unit/File/Long/Kept/Missed/Gained/Lost/Extra gained/Extra lost", rows, 2
+        ),
+    ]
+
+
 def logic(p):
     if not trial.marker(p, fit.RESET).exists():
         return []
@@ -115,7 +161,10 @@ def logic(p):
         *table("File/Error/Sign/Same", signals, 1),
         "Right includes all cases. Kept, Missed, Gained and Lost refer to teacher successes. Changes compare with Joint. The final column counts all correct Joint decisions lost, including those the teacher missed.",
         "",
-        *table("Unit/File/Right/Teacher/Kept/Missed/Gained/Lost/All Joint losses", rows, 2),
+        *table(
+            "Unit/File/Right/Teacher/Kept/Missed/Gained/Lost/All Joint losses", rows, 2
+        ),
+        *(longer(qs, target, total, measure) if fresh else []),
         *cost.cost_table(runtime),
     ]
 

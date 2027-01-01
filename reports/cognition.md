@@ -81059,6 +81059,38 @@ Right includes all cases. Kept, Missed, Gained and Lost refer to teacher success
 | all | change3 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
 | all | weight3 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
 
+The same student replies against the 120B teacher with a separate reasoning phase and a 768-token limit. Gained and Lost count changes on teacher successes relative to Joint. The last two columns restrict those changes to cases missed by the short-budget teacher. These extra cases are included in the preceding counts.
+
+| Unit | File | Long | Kept | Missed | Gained | Lost | Extra gained | Extra lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| answer | full | 1521 | 980 | 541 | 0 | 0 | 0 | 0 |
+| answer | merged4 | 1521 | 981 | 540 | 3 | 2 | 1 | 2 |
+| answer | fixed4 | 1521 | 978 | 543 | 2 | 4 | 0 | 3 |
+| answer | change4 | 1521 | 826 | 695 | 199 | 353 | 23 | 84 |
+| answer | weight4 | 1521 | 702 | 819 | 264 | 542 | 54 | 94 |
+| answer | readout3 | 1521 | 987 | 534 | 28 | 21 | 10 | 7 |
+| answer | merged3 | 1521 | 749 | 772 | 134 | 365 | 12 | 40 |
+| answer | change3 | 1521 | 801 | 720 | 262 | 441 | 35 | 85 |
+| answer | weight3 | 1521 | 693 | 828 | 269 | 556 | 56 | 92 |
+| both | full | 361 | 43 | 318 | 0 | 0 | 0 | 0 |
+| both | merged4 | 361 | 45 | 316 | 2 | 0 | 0 | 0 |
+| both | fixed4 | 361 | 45 | 316 | 2 | 0 | 0 | 0 |
+| both | change4 | 361 | 22 | 339 | 0 | 21 | 0 | 0 |
+| both | weight4 | 361 | 0 | 361 | 0 | 43 | 0 | 0 |
+| both | readout3 | 361 | 45 | 316 | 2 | 0 | 0 | 0 |
+| both | merged3 | 361 | 0 | 361 | 0 | 43 | 0 | 0 |
+| both | change3 | 361 | 1 | 360 | 0 | 42 | 0 | 0 |
+| both | weight3 | 361 | 0 | 361 | 0 | 43 | 0 | 0 |
+| all | full | 105 | 11 | 94 | 0 | 0 | 0 | 0 |
+| all | merged4 | 105 | 11 | 94 | 0 | 0 | 0 | 0 |
+| all | fixed4 | 105 | 11 | 94 | 0 | 0 | 0 | 0 |
+| all | change4 | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | weight4 | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | readout3 | 105 | 11 | 94 | 0 | 0 | 0 | 0 |
+| all | merged3 | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | change3 | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | weight3 | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+
 Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
 
 | Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
@@ -81189,6 +81221,156 @@ Each task has 16 questions. Invalid includes unfinished replies and replies outs
 | paired32 | parcel | 12 | 16 | 12 | 6 | 0 | 0 | 0 |
 | paired32 | route | 10 | 12 | 6 | 14 | 0 | 0 | 0 |
 
+Relevance test. Separate inference using one saved factorization per run. The full and restored files reproduced Joint exactly. Sign compares with Joint. Same counts exact token records. Error is relative to Joint’s signal norm.
+
+| File | Error | Sign | Same |
+|---|---:|---:|---:|
+| original | 0.00000 | 1536 | 1536 |
+| bare | 0.00000 | 1536 | 1495 |
+| padded | 0.00000 | 1536 | 1497 |
+| plain128 | 0.00000 | 1536 | 1516 |
+| paired128 | 0.00000 | 1536 | 1508 |
+| shuffle128 | 0.00000 | 1536 | 1299 |
+| paired32 | 0.00000 | 1536 | 1518 |
+
+Right includes all cases. Kept, Missed, Gained and Lost refer to teacher successes. Changes compare with Joint. The final column counts all correct Joint decisions lost, including those the teacher missed.
+
+| Unit | File | Right | Teacher | Kept | Missed | Gained | Lost | All Joint losses |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| answer | original | 995 | 1240 | 776 | 464 | 0 | 0 | 0 |
+| answer | bare | 999 | 1240 | 782 | 458 | 10 | 4 | 9 |
+| answer | padded | 999 | 1240 | 782 | 458 | 10 | 4 | 9 |
+| answer | plain128 | 997 | 1240 | 782 | 458 | 6 | 0 | 4 |
+| answer | paired128 | 994 | 1240 | 779 | 461 | 7 | 4 | 8 |
+| answer | shuffle128 | 903 | 1240 | 714 | 526 | 14 | 76 | 110 |
+| answer | paired32 | 994 | 1240 | 777 | 463 | 3 | 2 | 5 |
+| flip | original | 246 | 502 | 234 | 268 | 0 | 0 | 0 |
+| flip | bare | 248 | 502 | 238 | 264 | 6 | 2 | 7 |
+| flip | padded | 248 | 502 | 238 | 264 | 6 | 2 | 7 |
+| flip | plain128 | 247 | 502 | 236 | 266 | 2 | 0 | 4 |
+| flip | paired128 | 246 | 502 | 236 | 266 | 3 | 1 | 6 |
+| flip | shuffle128 | 219 | 502 | 207 | 295 | 4 | 31 | 35 |
+| flip | paired32 | 245 | 502 | 236 | 266 | 3 | 1 | 4 |
+| stable | original | 426 | 612 | 316 | 296 | 0 | 0 | 0 |
+| stable | bare | 428 | 612 | 320 | 292 | 5 | 1 | 4 |
+| stable | padded | 428 | 612 | 320 | 292 | 5 | 1 | 4 |
+| stable | plain128 | 428 | 612 | 320 | 292 | 4 | 0 | 2 |
+| stable | paired128 | 427 | 612 | 319 | 293 | 5 | 2 | 4 |
+| stable | shuffle128 | 382 | 612 | 289 | 323 | 7 | 34 | 53 |
+| stable | paired32 | 426 | 612 | 318 | 294 | 2 | 0 | 2 |
+| joined | original | 116 | 489 | 113 | 376 | 0 | 0 | 0 |
+| joined | bare | 120 | 489 | 116 | 373 | 4 | 1 | 1 |
+| joined | padded | 120 | 489 | 116 | 373 | 4 | 1 | 1 |
+| joined | plain128 | 121 | 489 | 117 | 372 | 4 | 0 | 0 |
+| joined | paired128 | 120 | 489 | 116 | 373 | 4 | 1 | 1 |
+| joined | shuffle128 | 100 | 489 | 95 | 394 | 5 | 23 | 24 |
+| joined | paired32 | 116 | 489 | 113 | 376 | 1 | 1 | 1 |
+| both | original | 43 | 191 | 43 | 148 | 0 | 0 | 0 |
+| both | bare | 43 | 191 | 43 | 148 | 0 | 0 | 0 |
+| both | padded | 43 | 191 | 43 | 148 | 0 | 0 | 0 |
+| both | plain128 | 45 | 191 | 45 | 146 | 2 | 0 | 0 |
+| both | paired128 | 43 | 191 | 43 | 148 | 0 | 0 | 0 |
+| both | shuffle128 | 35 | 191 | 35 | 156 | 2 | 10 | 10 |
+| both | paired32 | 43 | 191 | 43 | 148 | 0 | 0 | 0 |
+| all | original | 11 | 62 | 11 | 51 | 0 | 0 | 0 |
+| all | bare | 11 | 62 | 11 | 51 | 0 | 0 | 0 |
+| all | padded | 11 | 62 | 11 | 51 | 0 | 0 | 0 |
+| all | plain128 | 11 | 62 | 11 | 51 | 0 | 0 | 0 |
+| all | paired128 | 11 | 62 | 11 | 51 | 0 | 0 | 0 |
+| all | shuffle128 | 7 | 62 | 7 | 55 | 0 | 4 | 4 |
+| all | paired32 | 11 | 62 | 11 | 51 | 0 | 0 | 0 |
+
+The same student replies against the 120B teacher with a separate reasoning phase and a 768-token limit. Gained and Lost count changes on teacher successes relative to Joint. The last two columns restrict those changes to cases missed by the short-budget teacher. These extra cases are included in the preceding counts.
+
+| Unit | File | Long | Kept | Missed | Gained | Lost | Extra gained | Extra lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| answer | original | 1521 | 980 | 541 | 0 | 0 | 0 | 0 |
+| answer | bare | 1521 | 984 | 537 | 13 | 9 | 3 | 5 |
+| answer | padded | 1521 | 984 | 537 | 13 | 9 | 3 | 5 |
+| answer | plain128 | 1521 | 982 | 539 | 6 | 4 | 0 | 4 |
+| answer | paired128 | 1521 | 979 | 542 | 7 | 8 | 0 | 4 |
+| answer | shuffle128 | 1521 | 902 | 619 | 18 | 96 | 4 | 20 |
+| answer | paired32 | 1521 | 979 | 542 | 4 | 5 | 1 | 3 |
+| both | original | 361 | 43 | 318 | 0 | 0 | 0 | 0 |
+| both | bare | 361 | 43 | 318 | 0 | 0 | 0 | 0 |
+| both | padded | 361 | 43 | 318 | 0 | 0 | 0 | 0 |
+| both | plain128 | 361 | 45 | 316 | 2 | 0 | 0 | 0 |
+| both | paired128 | 361 | 43 | 318 | 0 | 0 | 0 | 0 |
+| both | shuffle128 | 361 | 35 | 326 | 2 | 10 | 0 | 0 |
+| both | paired32 | 361 | 43 | 318 | 0 | 0 | 0 | 0 |
+| all | original | 105 | 11 | 94 | 0 | 0 | 0 | 0 |
+| all | bare | 105 | 11 | 94 | 0 | 0 | 0 | 0 |
+| all | padded | 105 | 11 | 94 | 0 | 0 | 0 | 0 |
+| all | plain128 | 105 | 11 | 94 | 0 | 0 | 0 | 0 |
+| all | paired128 | 105 | 11 | 94 | 0 | 0 | 0 | 0 |
+| all | shuffle128 | 105 | 7 | 98 | 0 | 4 | 0 | 0 |
+| all | paired32 | 105 | 11 | 94 | 0 | 0 | 0 | 0 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| crossed | original | 1275917568 | 589681444 | 15.00 | 830.43 | 1010.20 | 890.6 | 16.56 |
+| crossed | bare | 1258583296 | 582181668 | 15.00 | 823.28 | 1003.05 | 883.7 | 16.39 |
+| crossed | padded | 1259336960 | 583688996 | 15.00 | 824.71 | 1004.48 | 883.7 | 16.47 |
+| crossed | plain128 | 1259336960 | 583688996 | 15.00 | 824.71 | 1004.48 | 883.7 | 16.45 |
+| crossed | paired128 | 1259336960 | 583688996 | 15.00 | 824.71 | 1004.48 | 883.7 | 16.29 |
+| crossed | shuffle128 | 1259336960 | 583688996 | 15.00 | 824.71 | 1004.48 | 883.5 | 17.17 |
+| crossed | paired32 | 1258771712 | 582558500 | 15.00 | 823.64 | 1003.41 | 883.7 | 16.20 |
+
+Results by task on the relevance panel. False changes count opposite valid answers to a change in irrelevant evidence.
+
+| File | Task | Right | Teacher | Kept | Missed | Gained | Lost | False changes |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| original | parcel | 284 | 383 | 283 | 100 | 0 | 0 | 71 |
+| original | inventory | 200 | 209 | 54 | 155 | 0 | 0 | 14 |
+| original | order | 296 | 384 | 296 | 88 | 0 | 0 | 26 |
+| original | route | 215 | 264 | 143 | 121 | 0 | 0 | 25 |
+| bare | parcel | 284 | 383 | 283 | 100 | 0 | 0 | 71 |
+| bare | inventory | 196 | 209 | 54 | 155 | 0 | 0 | 14 |
+| bare | order | 297 | 384 | 297 | 87 | 1 | 0 | 27 |
+| bare | route | 222 | 264 | 148 | 116 | 9 | 4 | 27 |
+| padded | parcel | 284 | 383 | 283 | 100 | 0 | 0 | 71 |
+| padded | inventory | 196 | 209 | 54 | 155 | 0 | 0 | 14 |
+| padded | order | 297 | 384 | 297 | 87 | 1 | 0 | 27 |
+| padded | route | 222 | 264 | 148 | 116 | 9 | 4 | 27 |
+| plain128 | parcel | 284 | 383 | 283 | 100 | 0 | 0 | 71 |
+| plain128 | inventory | 196 | 209 | 54 | 155 | 0 | 0 | 14 |
+| plain128 | order | 297 | 384 | 297 | 87 | 1 | 0 | 25 |
+| plain128 | route | 220 | 264 | 148 | 116 | 5 | 0 | 27 |
+| paired128 | parcel | 284 | 383 | 283 | 100 | 0 | 0 | 71 |
+| paired128 | inventory | 196 | 209 | 54 | 155 | 0 | 0 | 14 |
+| paired128 | order | 296 | 384 | 296 | 88 | 0 | 0 | 26 |
+| paired128 | route | 218 | 264 | 146 | 118 | 7 | 4 | 25 |
+| shuffle128 | parcel | 279 | 383 | 278 | 105 | 0 | 5 | 70 |
+| shuffle128 | inventory | 195 | 209 | 51 | 158 | 1 | 4 | 14 |
+| shuffle128 | order | 274 | 384 | 274 | 110 | 1 | 23 | 19 |
+| shuffle128 | route | 155 | 264 | 111 | 153 | 12 | 44 | 16 |
+| paired32 | parcel | 284 | 383 | 283 | 100 | 0 | 0 | 71 |
+| paired32 | inventory | 198 | 209 | 54 | 155 | 0 | 0 | 16 |
+| paired32 | order | 296 | 384 | 296 | 88 | 0 | 0 | 26 |
+| paired32 | route | 216 | 264 | 144 | 120 | 3 | 2 | 22 |
+
+Head-to-head comparison restricted to teacher successes. Both requires a full set of eight matched decisions. All requires that set across three answer codes.
+
+| First | Second | Unit | Teacher | Both students | First only | Second only | Neither |
+|---|---|---|---:|---:|---:|---:|---:|
+| paired128 | plain128 | answer | 1240 | 777 | 2 | 5 | 456 |
+| paired128 | plain128 | both | 191 | 43 | 0 | 2 | 146 |
+| paired128 | plain128 | all | 62 | 11 | 0 | 0 | 51 |
+| paired128 | shuffle128 | answer | 1240 | 704 | 75 | 10 | 451 |
+| paired128 | shuffle128 | both | 191 | 33 | 10 | 2 | 146 |
+| paired128 | shuffle128 | all | 62 | 7 | 4 | 0 | 51 |
+| paired128 | paired32 | answer | 1240 | 773 | 6 | 4 | 457 |
+| paired128 | paired32 | both | 191 | 43 | 0 | 0 | 148 |
+| paired128 | paired32 | all | 62 | 11 | 0 | 0 | 51 |
+| paired128 | bare | answer | 1240 | 777 | 2 | 5 | 456 |
+| paired128 | bare | both | 191 | 43 | 0 | 0 | 148 |
+| paired128 | bare | all | 62 | 11 | 0 | 0 | 51 |
+| padded | bare | answer | 1240 | 782 | 0 | 0 | 458 |
+| padded | bare | both | 191 | 43 | 0 | 0 | 148 |
+| padded | bare | all | 62 | 11 | 0 | 0 | 51 |
+
 **Which earlier channels should we test together?** [Protocol](ACTIVATIONS.md#which-earlier-channels-should-we-test-together).
 
 <a id="which-earlier-channels-should-we-test-together"></a>
@@ -81314,6 +81496,43 @@ Matched effect of sparing block zero. The two teacher columns restrict the same 
 | 53 | 7 | 0 | 5 | 0 |
 | 26 | 13 | 0 | 11 | 0 |
 | 106 | 0 | 0 | 0 | 0 |
+
+**Does protecting earlier prompt positions improve real cuts?** [Protocol](ACTIVATIONS.md#does-protecting-earlier-prompt-positions-improve-real-cuts).
+
+<a id="does-protecting-earlier-prompt-positions-improve-real-cuts"></a>
+
+Each group contains 256 channels. All candidates protect the first block. Spared uses the earlier final-position ranking. History uses the same number of cuts per block and adds the preceding positions to its objective. Shuffled is their common random control. Spread uses the largest estimated local error to redistribute the cuts while matching the byte budget. Control randomizes its choices within each block.
+
+Shared counts groups also chosen by Spared. Repeat is the overlap of selections fitted separately with two random projections of the earlier tokens. The five relative errors use held-out calibration states. Final and Past split the reasoning prompt, Change uses a final-position evidence contrast and the two Command columns split command histories. Worst is the largest single-block error across all measurements and either projection.
+
+| File | Groups | Shared | Repeat | Final | Change | Command final | Past | Command past | Worst |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| spared26 | 26 | 26 | — | 21.10% | 25.20% | 20.96% | 20.55% | 20.30% | 42.97% |
+| shuffled26 | 26 | 5 | — | 26.85% | 27.98% | 25.94% | 23.14% | 23.64% | 46.00% |
+| history26 | 26 | 22 | 26 | 21.06% | 25.29% | 21.01% | 20.04% | 20.11% | 42.97% |
+| spread26 | 26 | 17 | 25 | 22.23% | 25.48% | 21.81% | 21.27% | 21.49% | 38.11% |
+| control26 | 26 | 4 | — | 27.54% | 28.78% | 27.13% | 24.88% | 25.00% | 41.88% |
+| spared53 | 53 | 53 | — | 31.86% | 36.88% | 31.30% | 31.74% | 31.58% | 49.40% |
+| shuffled53 | 53 | 16 | — | 40.14% | 40.75% | 38.13% | 35.30% | 35.51% | 56.15% |
+| history53 | 53 | 45 | 53 | 32.27% | 37.11% | 31.13% | 31.09% | 30.94% | 50.02% |
+| spread53 | 53 | 37 | 52 | 33.26% | 37.50% | 32.46% | 31.43% | 31.36% | 52.13% |
+| control53 | 53 | 16 | — | 38.69% | 40.52% | 37.96% | 34.97% | 35.44% | 56.14% |
+
+Each removed group contains 256 channels. Each export was rebuilt in temporary storage, reopened and verified against its checksums. Each deployment needs one GGUF model, its own adapter and the unchanged output file. Parameters cover the model and adapter. Total counts all three files.
+
+| File | Groups | Parameters | Model plus adapter | Output | Total | Saved | Reduction |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| original | 0 | 1275917568 | 588656384 | 1025060 | 589681444 | 0 | 0.00% |
+| spared26 | 26 | 1219666176 | 564452096 | 1025060 | 565477156 | 24204288 | 4.10% |
+| shuffled26 | 26 | 1219666176 | 564452096 | 1025060 | 565477156 | 24204288 | 4.10% |
+| history26 | 26 | 1219666176 | 564452096 | 1025060 | 565477156 | 24204288 | 4.10% |
+| spread26 | 26 | 1219666176 | 564452096 | 1025060 | 565477156 | 24204288 | 4.10% |
+| control26 | 26 | 1219666176 | 564452096 | 1025060 | 565477156 | 24204288 | 4.10% |
+| spared53 | 53 | 1161256192 | 539326720 | 1025060 | 540351780 | 49329664 | 8.37% |
+| shuffled53 | 53 | 1161256192 | 539326720 | 1025060 | 540351780 | 49329664 | 8.37% |
+| history53 | 53 | 1161256192 | 539326720 | 1025060 | 540351780 | 49329664 | 8.37% |
+| spread53 | 53 | 1161256192 | 539326720 | 1025060 | 540351780 | 49329664 | 8.37% |
+| control53 | 53 | 1161256192 | 539326720 | 1025060 | 540351780 | 49329664 | 8.37% |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

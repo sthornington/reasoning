@@ -1006,6 +1006,7 @@ def sequence_jobs():
                             import dense_three_presence_fit as presence_fit
                             import dense_three_presence_probe as presence_probe
                             import dense_three_presence_trace as presence_trace
+                            import dense_three_prompt_trial as prompt_history
                             import dense_three_reallocate as reallocated
                             import dense_three_refold as refold
                             import dense_three_refold_trace as refold_trace
@@ -2283,13 +2284,21 @@ def sequence_jobs():
                                             yield crossed_thinking.job()
                                             yield from sketches.jobs(sketches.CROSS)
                                             yield from narrow_trials.jobs(narrow_trials.CROSS)
-                                            yield from reasoning_budget_trial.jobs(reasoning_budget_trial.TOOLS)
+                                            budget_sessions = iter(reasoning_budget_trial.jobs(reasoning_budget_trial.TOOLS))
+                                            # Run the matched tool control while the CPU finishes prompt statistics.
+                                            yield next(budget_sessions)
+                                            yield prompt_history.plan.stats.scan.job()
+                                            yield prompt_history.plan.job()
+                                            yield prompt_history.export_job()
+                                            yield from prompt_history.jobs(prompt_history.CROSS)
+                                            yield from budget_sessions
                                             yield from delivery_tools.jobs()
                                             yield from late_repair.jobs(late_repair.TOOLS)
                                             yield from modes.jobs(modes.TOOLS)
                                             yield from local_skip.jobs(local_skip.TOOLS)
                                             yield from sketches.jobs(sketches.TOOLS)
                                             yield from narrow_trials.jobs(narrow_trials.TOOLS)
+                                            yield from prompt_history.jobs(prompt_history.TOOLS)
                                             yield from early_masks.jobs(early_masks.CROSS)
                                             yield streamed.pilot.job()
                                             yield first_block.stop.job()
@@ -2306,6 +2315,7 @@ def sequence_jobs():
                                             yield from contributions.jobs(contributions.TOOLS)
                                             yield from sketches.jobs(sketches.REPLAY)
                                             yield from narrow_trials.jobs(narrow_trials.REPLAY)
+                                            yield from prompt_history.jobs(prompt_history.REPLAY)
                                             yield from streamed.jobs(streamed.REPLAY)
                                             yield from removal_transfer.jobs(removal_transfer.KNOWN)
                                             yield from removal_transfer.jobs(removal_transfer.CHANGED)
