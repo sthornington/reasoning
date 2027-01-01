@@ -82068,6 +82068,63 @@ Model and adapter parameters. File bytes include the command head and output vec
 | crossed | cause | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.5 | 15.88 |
 | crossed | reversed | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.7 | 15.81 |
 
+Earlier transfer problems. Separate inference using one saved factorization per run. The full and restored files reproduced Joint exactly. Sign compares with Joint. Same counts exact token records. Error is relative to Joint’s signal norm.
+
+| File | Error | Sign | Same |
+|---|---:|---:|---:|
+| original | 0.00000 | 1152 | 1152 |
+| untouched | 0.98632 | 604 | 433 |
+| state | 0.54590 | 900 | 819 |
+| signal | 0.54067 | 888 | 807 |
+| output | 0.58613 | 873 | 794 |
+| cause | 0.58440 | 872 | 795 |
+| reversed | 0.82430 | 738 | 691 |
+
+Right includes all cases. Kept, Missed, Gained and Lost refer to teacher successes. Changes compare with Joint. The final column counts all correct Joint decisions lost, including those the teacher missed.
+
+| Unit | File | Right | Teacher | Kept | Missed | Gained | Lost | All Joint losses |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| answer | original | 747 | 848 | 574 | 274 | 0 | 0 | 0 |
+| answer | untouched | 548 | 848 | 419 | 429 | 133 | 288 | 374 |
+| answer | state | 686 | 848 | 548 | 300 | 76 | 102 | 159 |
+| answer | signal | 678 | 848 | 542 | 306 | 75 | 107 | 167 |
+| answer | output | 670 | 848 | 538 | 310 | 78 | 114 | 180 |
+| answer | cause | 669 | 848 | 538 | 310 | 78 | 114 | 180 |
+| answer | reversed | 643 | 848 | 517 | 331 | 108 | 165 | 244 |
+| reversal | original | 198 | 280 | 144 | 136 | 0 | 0 | 0 |
+| reversal | untouched | 16 | 280 | 7 | 273 | 4 | 141 | 193 |
+| reversal | state | 154 | 280 | 119 | 161 | 28 | 53 | 88 |
+| reversal | signal | 147 | 280 | 115 | 165 | 26 | 55 | 91 |
+| reversal | output | 133 | 280 | 102 | 178 | 22 | 64 | 101 |
+| reversal | cause | 131 | 280 | 101 | 179 | 22 | 65 | 102 |
+| reversal | reversed | 102 | 280 | 72 | 208 | 22 | 94 | 135 |
+| both | original | 66 | 113 | 50 | 63 | 0 | 0 | 0 |
+| both | untouched | 0 | 113 | 0 | 113 | 0 | 50 | 66 |
+| both | state | 43 | 113 | 35 | 78 | 9 | 24 | 33 |
+| both | signal | 45 | 113 | 36 | 77 | 11 | 25 | 32 |
+| both | output | 39 | 113 | 33 | 80 | 11 | 28 | 39 |
+| both | cause | 39 | 113 | 33 | 80 | 11 | 28 | 39 |
+| both | reversed | 26 | 113 | 21 | 92 | 6 | 35 | 50 |
+| complete | original | 15 | 29 | 10 | 19 | 0 | 0 | 0 |
+| complete | untouched | 0 | 29 | 0 | 29 | 0 | 10 | 15 |
+| complete | state | 7 | 29 | 4 | 25 | 3 | 9 | 11 |
+| complete | signal | 6 | 29 | 3 | 26 | 2 | 9 | 11 |
+| complete | output | 6 | 29 | 4 | 25 | 1 | 7 | 10 |
+| complete | cause | 6 | 29 | 4 | 25 | 1 | 7 | 10 |
+| complete | reversed | 3 | 29 | 2 | 27 | 1 | 9 | 13 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| replication | original | 1275917568 | 589681444 | 15.00 | 830.43 | 1010.20 | 889.6 | 15.15 |
+| replication | untouched | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.5 | 16.12 |
+| replication | state | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.5 | 15.30 |
+| replication | signal | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.2 | 15.49 |
+| replication | output | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.4 | 15.38 |
+| replication | cause | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.3 | 15.44 |
+| replication | reversed | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.3 | 15.42 |
+
 **Independent results for history26**
 
 Independent generation on the full panel and its 12 scenarios outside the CPU pilots. Each row counts short-budget teacher successes. Gained and Lost compare with the untouched cut. Damage counts intact student successes lost to that cut. Recovered counts the same cases won back. New counts successes missed by both students before repair. Flip requires both decisions when the decisive premise changes, Both requires eight linked answers and All requires all three answer codes.
@@ -87283,6 +87340,76 @@ Right counts all correct outcomes of the second student. Before and After count 
 | replica | total | stable | spared26 | spared53 | 511 | 604 | 445 | 436 | 168 | 67 | 76 | -9 | -39 | 25 | 10 | 15 |
 | replica | total | both | spared26 | spared53 | 122 | 185 | 71 | 62 | 123 | 30 | 39 | -9 | -37 | 17 | 7 | 7 |
 | replica | total | all | spared26 | spared53 | 24 | 57 | 17 | 10 | 47 | 3 | 10 | -7 | -17 | 2 | 2 | 4 |
+| replica | total | answer | reference | plain80 | 543 | 1233 | 963 | 482 | 751 | 95 | 576 | -481 | -539 | -421 | 0 | 31 |
+| replica | total | flip | reference | plain80 | 14 | 494 | 305 | 7 | 487 | 3 | 301 | -298 | -344 | -250 | 0 | 25 |
+| replica | total | stable | reference | plain80 | 243 | 604 | 436 | 214 | 390 | 60 | 282 | -222 | -254 | -190 | 0 | 31 |
+| replica | total | both | reference | plain80 | 0 | 185 | 62 | 0 | 185 | 0 | 62 | -62 | -84 | -43 | 0 | 16 |
+| replica | total | all | reference | plain80 | 0 | 57 | 10 | 0 | 57 | 0 | 10 | -10 | -18 | -3 | 0 | 6 |
+| replica | total | answer | reference | mean80 | 551 | 1233 | 963 | 493 | 740 | 96 | 566 | -470 | -526 | -411 | 1 | 31 |
+| replica | total | flip | reference | mean80 | 12 | 494 | 305 | 9 | 485 | 4 | 300 | -296 | -341 | -249 | 1 | 25 |
+| replica | total | stable | reference | mean80 | 247 | 604 | 436 | 218 | 386 | 61 | 279 | -218 | -250 | -185 | 0 | 31 |
+| replica | total | both | reference | mean80 | 0 | 185 | 62 | 0 | 185 | 0 | 62 | -62 | -84 | -43 | 0 | 16 |
+| replica | total | all | reference | mean80 | 0 | 57 | 10 | 0 | 57 | 0 | 10 | -10 | -18 | -3 | 0 | 6 |
+| replica | total | answer | reference | rotate80 | 547 | 1233 | 963 | 488 | 745 | 99 | 574 | -475 | -535 | -412 | 0 | 31 |
+| replica | total | flip | reference | rotate80 | 7 | 494 | 305 | 7 | 487 | 3 | 301 | -298 | -345 | -248 | 0 | 25 |
+| replica | total | stable | reference | rotate80 | 246 | 604 | 436 | 216 | 388 | 62 | 282 | -220 | -252 | -187 | 0 | 31 |
+| replica | total | both | reference | rotate80 | 0 | 185 | 62 | 0 | 185 | 0 | 62 | -62 | -84 | -43 | 0 | 16 |
+| replica | total | all | reference | rotate80 | 0 | 57 | 10 | 0 | 57 | 0 | 10 | -10 | -18 | -3 | 0 | 6 |
+| replica | total | answer | reference | fitted80 | 552 | 1233 | 963 | 496 | 737 | 98 | 565 | -467 | -520 | -414 | 0 | 31 |
+| replica | total | flip | reference | fitted80 | 9 | 494 | 305 | 5 | 489 | 3 | 303 | -300 | -345 | -253 | 0 | 25 |
+| replica | total | stable | reference | fitted80 | 247 | 604 | 436 | 220 | 384 | 62 | 278 | -216 | -247 | -185 | 0 | 31 |
+| replica | total | both | reference | fitted80 | 0 | 185 | 62 | 0 | 185 | 0 | 62 | -62 | -84 | -43 | 0 | 16 |
+| replica | total | all | reference | fitted80 | 0 | 57 | 10 | 0 | 57 | 0 | 10 | -10 | -18 | -3 | 0 | 6 |
+| replica | total | answer | reference | plain106 | 421 | 1233 | 963 | 328 | 905 | 72 | 707 | -635 | -694 | -574 | 1 | 31 |
+| replica | total | flip | reference | plain106 | 8 | 494 | 305 | 5 | 489 | 3 | 303 | -300 | -346 | -253 | 0 | 25 |
+| replica | total | stable | reference | plain106 | 187 | 604 | 436 | 139 | 465 | 38 | 335 | -297 | -332 | -260 | 1 | 30 |
+| replica | total | both | reference | plain106 | 0 | 185 | 62 | 0 | 185 | 0 | 62 | -62 | -84 | -43 | 0 | 16 |
+| replica | total | all | reference | plain106 | 0 | 57 | 10 | 0 | 57 | 0 | 10 | -10 | -18 | -3 | 0 | 6 |
+| replica | total | answer | reference | mean106 | 423 | 1233 | 963 | 330 | 903 | 75 | 708 | -633 | -693 | -571 | 1 | 31 |
+| replica | total | flip | reference | mean106 | 11 | 494 | 305 | 9 | 485 | 6 | 302 | -296 | -343 | -248 | 0 | 25 |
+| replica | total | stable | reference | mean106 | 188 | 604 | 436 | 141 | 463 | 40 | 335 | -295 | -332 | -256 | 1 | 31 |
+| replica | total | both | reference | mean106 | 0 | 185 | 62 | 0 | 185 | 0 | 62 | -62 | -84 | -43 | 0 | 16 |
+| replica | total | all | reference | mean106 | 0 | 57 | 10 | 0 | 57 | 0 | 10 | -10 | -18 | -3 | 0 | 6 |
+| replica | total | answer | reference | rotate106 | 417 | 1233 | 963 | 327 | 906 | 73 | 709 | -636 | -693 | -575 | 1 | 31 |
+| replica | total | flip | reference | rotate106 | 9 | 494 | 305 | 9 | 485 | 3 | 299 | -296 | -339 | -252 | 0 | 25 |
+| replica | total | stable | reference | rotate106 | 185 | 604 | 436 | 137 | 467 | 38 | 337 | -299 | -334 | -261 | 1 | 30 |
+| replica | total | both | reference | rotate106 | 0 | 185 | 62 | 0 | 185 | 0 | 62 | -62 | -84 | -43 | 0 | 16 |
+| replica | total | all | reference | rotate106 | 0 | 57 | 10 | 0 | 57 | 0 | 10 | -10 | -18 | -3 | 0 | 6 |
+| replica | total | answer | reference | fitted106 | 421 | 1233 | 963 | 331 | 902 | 77 | 709 | -632 | -693 | -568 | 1 | 31 |
+| replica | total | flip | reference | fitted106 | 4 | 494 | 305 | 2 | 492 | 0 | 303 | -303 | -348 | -255 | 0 | 25 |
+| replica | total | stable | reference | fitted106 | 187 | 604 | 436 | 140 | 464 | 42 | 338 | -296 | -332 | -258 | 1 | 30 |
+| replica | total | both | reference | fitted106 | 0 | 185 | 62 | 0 | 185 | 0 | 62 | -62 | -84 | -43 | 0 | 16 |
+| replica | total | all | reference | fitted106 | 0 | 57 | 10 | 0 | 57 | 0 | 10 | -10 | -18 | -3 | 0 | 6 |
+| replica | total | answer | plain80 | fitted80 | 552 | 1233 | 482 | 496 | 737 | 44 | 30 | 14 | -2 | 31 | 12 | 9 |
+| replica | total | flip | plain80 | fitted80 | 9 | 494 | 7 | 5 | 489 | 3 | 5 | -2 | -7 | 4 | 3 | 5 |
+| replica | total | stable | plain80 | fitted80 | 247 | 604 | 214 | 220 | 384 | 21 | 15 | 6 | -4 | 16 | 10 | 8 |
+| replica | total | both | plain80 | fitted80 | 0 | 185 | 0 | 0 | 185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | total | all | plain80 | fitted80 | 0 | 57 | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | total | answer | mean80 | fitted80 | 552 | 1233 | 493 | 496 | 737 | 44 | 41 | 3 | -13 | 20 | 11 | 11 |
+| replica | total | flip | mean80 | fitted80 | 9 | 494 | 9 | 5 | 489 | 3 | 7 | -4 | -11 | 3 | 2 | 6 |
+| replica | total | stable | mean80 | fitted80 | 247 | 604 | 218 | 220 | 384 | 20 | 18 | 2 | -8 | 11 | 8 | 7 |
+| replica | total | both | mean80 | fitted80 | 0 | 185 | 0 | 0 | 185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | total | all | mean80 | fitted80 | 0 | 57 | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | total | answer | rotate80 | fitted80 | 552 | 1233 | 488 | 496 | 737 | 44 | 36 | 8 | -10 | 25 | 14 | 7 |
+| replica | total | flip | rotate80 | fitted80 | 9 | 494 | 7 | 5 | 489 | 3 | 5 | -2 | -10 | 5 | 2 | 3 |
+| replica | total | stable | rotate80 | fitted80 | 247 | 604 | 216 | 220 | 384 | 20 | 16 | 4 | -9 | 16 | 10 | 6 |
+| replica | total | both | rotate80 | fitted80 | 0 | 185 | 0 | 0 | 185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | total | all | rotate80 | fitted80 | 0 | 57 | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | total | answer | plain106 | fitted106 | 421 | 1233 | 328 | 331 | 902 | 24 | 21 | 3 | -7 | 13 | 6 | 6 |
+| replica | total | flip | plain106 | fitted106 | 4 | 494 | 5 | 2 | 492 | 1 | 4 | -3 | -7 | 1 | 1 | 4 |
+| replica | total | stable | plain106 | fitted106 | 187 | 604 | 139 | 140 | 464 | 9 | 8 | 1 | -5 | 6 | 5 | 3 |
+| replica | total | both | plain106 | fitted106 | 0 | 185 | 0 | 0 | 185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | total | all | plain106 | fitted106 | 0 | 57 | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | total | answer | mean106 | fitted106 | 421 | 1233 | 330 | 331 | 902 | 35 | 34 | 1 | -11 | 14 | 10 | 7 |
+| replica | total | flip | mean106 | fitted106 | 4 | 494 | 9 | 2 | 492 | 1 | 8 | -7 | -13 | -1 | 1 | 6 |
+| replica | total | stable | mean106 | fitted106 | 187 | 604 | 141 | 140 | 464 | 13 | 14 | -1 | -11 | 7 | 7 | 6 |
+| replica | total | both | mean106 | fitted106 | 0 | 185 | 0 | 0 | 185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | total | all | mean106 | fitted106 | 0 | 57 | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | total | answer | rotate106 | fitted106 | 421 | 1233 | 327 | 331 | 902 | 47 | 43 | 4 | -11 | 17 | 12 | 8 |
+| replica | total | flip | rotate106 | fitted106 | 4 | 494 | 9 | 2 | 492 | 2 | 9 | -7 | -13 | -1 | 1 | 5 |
+| replica | total | stable | rotate106 | fitted106 | 187 | 604 | 137 | 140 | 464 | 21 | 18 | 3 | -6 | 11 | 7 | 4 |
+| replica | total | both | rotate106 | fitted106 | 0 | 185 | 0 | 0 | 185 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | total | all | rotate106 | fitted106 | 0 | 57 | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | reword | total | answer | spared26 | spared53 | 1015 | 1249 | 1002 | 873 | 376 | 107 | 236 | -129 | -191 | -67 | 6 | 23 |
 | reword | total | flip | spared26 | spared53 | 322 | 499 | 332 | 248 | 251 | 55 | 139 | -84 | -131 | -37 | 4 | 23 |
 | reword | total | stable | spared26 | spared53 | 446 | 608 | 445 | 375 | 233 | 64 | 134 | -70 | -105 | -34 | 4 | 24 |
@@ -87313,9 +87440,218 @@ On each wording, partition lost teacher successes by the comparison sign recorde
 | Panel | From | To | Lost | Sign | Invalid with correct sign | Wrong with correct sign |
 |---|---|---|---:|---:|---:|---:|
 | replica | spared26 | spared53 | 144 | 80 | 63 | 1 |
+| replica | reference | plain80 | 576 | 468 | 108 | 0 |
+| replica | reference | mean80 | 566 | 476 | 90 | 0 |
+| replica | reference | rotate80 | 574 | 475 | 99 | 0 |
+| replica | reference | fitted80 | 565 | 473 | 92 | 0 |
+| replica | reference | plain106 | 707 | 486 | 221 | 0 |
+| replica | reference | mean106 | 708 | 505 | 203 | 0 |
+| replica | reference | rotate106 | 709 | 503 | 206 | 0 |
+| replica | reference | fitted106 | 709 | 494 | 215 | 0 |
+| replica | plain80 | fitted80 | 30 | 24 | 6 | 0 |
+| replica | mean80 | fitted80 | 41 | 24 | 17 | 0 |
+| replica | rotate80 | fitted80 | 36 | 24 | 12 | 0 |
+| replica | plain106 | fitted106 | 21 | 14 | 7 | 0 |
+| replica | mean106 | fitted106 | 34 | 24 | 10 | 0 |
+| replica | rotate106 | fitted106 | 43 | 36 | 7 | 0 |
 | reword | spared26 | spared53 | 236 | 156 | 77 | 3 |
 
-The deeper cuts are awaiting independent generation and rollback.
+Independent replies after successful rollback. Invalid includes unfinished or unrecognized answers. Memory is in MiB. Milliseconds per input include trace collection and repeats.
+
+| Panel | Edit | Invalid | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|
+| replica | reference | 186 | 15.00 | 783.38 | 963.15 | 842.5 | 14.93 |
+| replica | plain80 | 481 | 15.00 | 759.45 | 939.22 | 818.5 | 14.60 |
+| replica | fitted80 | 443 | 15.00 | 759.45 | 939.22 | 818.4 | 14.73 |
+| replica | plain106 | 676 | 15.00 | 736.38 | 916.15 | 795.5 | 14.00 |
+| replica | fitted106 | 676 | 15.00 | 736.38 | 916.15 | 795.5 | 13.72 |
+| replica | mean80 | 443 | 15.00 | 759.45 | 939.22 | 818.5 | 14.67 |
+| replica | rotate80 | 456 | 15.00 | 759.45 | 939.22 | 818.5 | 14.75 |
+| replica | mean106 | 672 | 15.00 | 736.38 | 916.15 | 795.6 | 13.80 |
+| replica | rotate106 | 671 | 15.00 | 736.38 | 916.15 | 795.6 | 14.10 |
+
+**Does removing a particular block’s groups break the comparison?** [Protocol](ACTIVATIONS.md#does-removing-a-particular-blocks-groups-break-the-comparison).
+
+<a id="does-removing-a-particular-blocks-groups-break-the-comparison"></a>
+
+Keep the five projections fixed. Remove the indicated block’s groups from the 540 MB model and return them separately to the unscaled 515 MB model. Other repeats the intervention on groups from other blocks with identical cost and adapter status. These are 192 calibration questions, with no independent teacher comparison in this screen.
+
+The working model got both replies right on 3 of 96 pairs. The unscaled cut got 3 and lost 3 of the original successes. Removal loss counts working pairs lost. Recovery counts those missing pairs restored. Cost counts working pairs the smaller model kept and then lost on return. Differences subtract the matched control. Positive effects in both differences support investigating the block.
+
+| Block | Groups | Loss | Other loss | Difference | Recovery | Other recovery | Difference | Cost | Other cost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 6 | 2 | 3 | -1 | 0 | 0 | 0 | 0 | 0 |
+| 2 | 2 | 3 | 3 | 0 | 0 | 1 | -1 | 0 | 0 |
+| 3 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | 1 | 2 | 3 | -1 | 0 | 0 | 0 | 0 | 0 |
+| 6 | 2 | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 9 | 2 | 3 | 2 | 1 | 1 | 0 | 1 | 0 | 0 |
+| 10 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 11 | 8 | 3 | 2 | 1 | 0 | 0 | 0 | 0 | 0 |
+
+All 32 distinct file pairs passed their checks. Repeated models and the final rollback reproduced all replies and signals. Sign supplies the answer alphabet. Drift is the root mean squared change in the signed evidence contrast against the 540 MB reference. RSS is peak process memory in MiB. Timings per input include tracing and repeats.
+
+| File | Parameters | Total bytes | Valid | Sign | Right | Pairs | Drift | RSS | ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| reference | 1161256192 | 540317988 | 171 | 90 | 82 | 3 | 0.0000 | 842.4 | 15.04 |
+| plain80 | 1102855424 | 515211044 | 146 | 97 | 71 | 3 | 2.5453 | 818.4 | 14.50 |
+| remove1 | 1148280064 | 534742308 | 155 | 102 | 80 | 6 | 0.5828 | 837.2 | 14.78 |
+| return1 | 1115831552 | 520786724 | 156 | 96 | 77 | 1 | 2.6107 | 823.9 | 14.50 |
+| other-remove1 | 1148280064 | 534742308 | 180 | 95 | 91 | 1 | 0.9684 | 837.0 | 14.73 |
+| other-return1 | 1115831552 | 520786724 | 137 | 98 | 73 | 4 | 1.5728 | 823.7 | 14.61 |
+| remove2 | 1156928768 | 538455332 | 143 | 89 | 69 | 3 | 0.6554 | 840.6 | 14.82 |
+| return2 | 1107182848 | 517073700 | 139 | 98 | 71 | 2 | 2.3859 | 820.2 | 14.54 |
+| other-remove2 | 1156928768 | 538455332 | 171 | 86 | 74 | 0 | 0.5292 | 840.8 | 14.71 |
+| other-return2 | 1107182848 | 517073700 | 129 | 103 | 73 | 9 | 1.7681 | 819.9 | 14.01 |
+| remove3 | 1154765056 | 537524004 | 162 | 101 | 85 | 10 | 0.4884 | 839.7 | 14.94 |
+| return3 | 1109346560 | 518005028 | 130 | 94 | 66 | 0 | 3.0464 | 821.3 | 14.13 |
+| other-remove3 | 1154765056 | 537524004 | 170 | 88 | 78 | 1 | 0.7603 | 839.6 | 15.04 |
+| other-return3 | 1109346560 | 518005028 | 139 | 96 | 71 | 2 | 1.7817 | 821.0 | 14.83 |
+| remove4 | 1159093504 | 539388708 | 166 | 98 | 85 | 8 | 0.4935 | 841.5 | 14.95 |
+| return4 | 1105018112 | 516140324 | 151 | 95 | 74 | 0 | 1.8186 | 819.4 | 14.97 |
+| other-remove4 | 1159093504 | 539388708 | 160 | 93 | 81 | 5 | 0.7522 | 841.4 | 15.58 |
+| other-return4 | 1105018112 | 516140324 | 143 | 98 | 75 | 0 | 1.8558 | 819.6 | 14.44 |
+| remove6 | 1156930816 | 538459428 | 170 | 99 | 90 | 4 | 1.0070 | 840.6 | 14.99 |
+| return6 | 1107180800 | 517069604 | 163 | 93 | 79 | 0 | 2.4847 | 820.3 | 14.34 |
+| other-remove6 | 1156930816 | 538459428 | 162 | 94 | 82 | 6 | 0.8728 | 840.6 | 15.18 |
+| other-return6 | 1107180800 | 517069604 | 156 | 97 | 79 | 1 | 1.6563 | 820.3 | 13.93 |
+| remove9 | 1156930816 | 538459428 | 151 | 86 | 69 | 1 | 0.4486 | 840.6 | 14.71 |
+| return9 | 1107180800 | 517069604 | 113 | 94 | 51 | 1 | 1.8092 | 820.3 | 14.75 |
+| other-remove9 | 1156930816 | 538459428 | 162 | 94 | 82 | 6 | 0.8728 | 840.6 | 15.13 |
+| other-return9 | 1107180800 | 517069604 | 156 | 97 | 79 | 1 | 1.6563 | 820.3 | 14.03 |
+| remove10 | 1154765056 | 537524004 | 179 | 100 | 91 | 1 | 0.7365 | 839.5 | 15.07 |
+| return10 | 1109346560 | 518005028 | 154 | 98 | 78 | 0 | 2.1843 | 821.2 | 14.57 |
+| other-remove10 | 1154765056 | 537524004 | 141 | 97 | 69 | 1 | 0.7967 | 839.6 | 15.07 |
+| other-return10 | 1109346560 | 518005028 | 137 | 101 | 74 | 6 | 2.3556 | 821.1 | 14.74 |
+| remove11 | 1143954688 | 532883748 | 176 | 100 | 90 | 3 | 1.6594 | 835.4 | 14.83 |
+| return11 | 1120156928 | 522645284 | 143 | 95 | 70 | 0 | 0.9506 | 825.8 | 15.18 |
+| other-remove11 | 1143954688 | 532883748 | 152 | 96 | 69 | 2 | 0.8133 | 835.3 | 14.85 |
+| other-return11 | 1120156928 | 522645284 | 160 | 90 | 76 | 3 | 2.0520 | 825.4 | 14.21 |
+
+**Which block should the 515 MB file protect?** [Protocol](ACTIVATIONS.md#which-block-should-the-515-mb-file-protect).
+
+<a id="which-block-should-the-515-mb-file-protect"></a>
+
+Repeat both directions and both byte-matched controls on 192 prompts with familiar phrasing. The earlier calibration questions had only three successful pairs to lose. This is a new development screen using the first four scenarios per task.
+
+The working model got both replies right on 51 of 96 pairs. The unscaled cut got 1 and lost 50 of the original successes. Removal loss counts working pairs lost. Recovery counts those missing pairs restored. Cost counts working pairs the smaller model kept and then lost on return. Differences subtract the matched control. Positive effects in both differences support investigating the block.
+
+| Block | Groups | Loss | Other loss | Difference | Recovery | Other recovery | Difference | Cost | Other cost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 6 | 40 | 51 | -11 | 2 | 4 | -2 | 1 | 1 |
+| 2 | 2 | 25 | 39 | -14 | 1 | 4 | -3 | 1 | 1 |
+| 3 | 3 | 26 | 44 | -18 | 1 | 1 | 0 | 1 | 1 |
+| 4 | 1 | 22 | 41 | -19 | 0 | 2 | -2 | 0 | 1 |
+| 6 | 2 | 47 | 42 | 5 | 1 | 1 | 0 | 1 | 1 |
+| 9 | 2 | 35 | 42 | -7 | 2 | 1 | 1 | 1 | 1 |
+| 10 | 3 | 50 | 31 | 19 | 0 | 1 | -1 | 1 | 1 |
+| 11 | 8 | 46 | 40 | 6 | 2 | 7 | -5 | 1 | 1 |
+
+All 32 distinct file pairs passed their checks. Repeated models and the final rollback reproduced all replies and signals. Sign supplies the answer alphabet. Drift is the root mean squared change in the signed evidence contrast against the 540 MB reference. RSS is peak process memory in MiB. Timings per input include tracing and repeats.
+
+| File | Parameters | Total bytes | Valid | Sign | Right | Pairs | Drift | RSS | ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| reference | 1161256192 | 540317988 | 168 | 153 | 140 | 51 | 0.0000 | 842.5 | 15.55 |
+| plain80 | 1102855424 | 515211044 | 128 | 96 | 65 | 1 | 3.0690 | 818.4 | 15.10 |
+| remove1 | 1148280064 | 534742308 | 142 | 116 | 94 | 15 | 0.8587 | 837.2 | 15.37 |
+| return1 | 1115831552 | 520786724 | 156 | 92 | 79 | 4 | 3.5802 | 823.6 | 14.87 |
+| other-remove1 | 1148280064 | 534742308 | 156 | 98 | 81 | 0 | 1.5134 | 837.0 | 15.74 |
+| other-return1 | 1115831552 | 520786724 | 105 | 100 | 58 | 7 | 2.0318 | 823.8 | 14.98 |
+| remove2 | 1156928768 | 538455332 | 113 | 144 | 92 | 30 | 0.7798 | 840.5 | 15.67 |
+| return2 | 1107182848 | 517073700 | 142 | 100 | 72 | 1 | 3.3043 | 820.2 | 15.23 |
+| other-remove2 | 1156928768 | 538455332 | 176 | 120 | 109 | 17 | 0.5130 | 840.6 | 15.74 |
+| other-return2 | 1107182848 | 517073700 | 99 | 101 | 54 | 5 | 3.7409 | 820.2 | 14.49 |
+| remove3 | 1154765056 | 537524004 | 172 | 143 | 125 | 34 | 0.4631 | 839.6 | 15.79 |
+| return3 | 1109346560 | 518005028 | 102 | 97 | 53 | 1 | 5.3172 | 821.0 | 14.76 |
+| other-remove3 | 1154765056 | 537524004 | 152 | 117 | 92 | 12 | 0.6331 | 839.7 | 15.65 |
+| other-return3 | 1109346560 | 518005028 | 125 | 94 | 63 | 2 | 3.1170 | 821.1 | 14.96 |
+| remove4 | 1159093504 | 539388708 | 160 | 146 | 122 | 35 | 0.5857 | 841.6 | 15.81 |
+| return4 | 1105018112 | 516140324 | 134 | 101 | 69 | 1 | 2.7233 | 819.4 | 15.01 |
+| other-remove4 | 1159093504 | 539388708 | 151 | 114 | 90 | 14 | 1.2448 | 841.7 | 16.02 |
+| other-return4 | 1105018112 | 516140324 | 126 | 94 | 65 | 2 | 3.0159 | 819.5 | 15.03 |
+| remove6 | 1156930816 | 538459428 | 153 | 105 | 87 | 12 | 1.1042 | 840.6 | 15.60 |
+| return6 | 1107180800 | 517069604 | 138 | 95 | 67 | 3 | 3.4307 | 820.2 | 15.09 |
+| other-remove6 | 1156930816 | 538459428 | 154 | 113 | 89 | 11 | 1.0035 | 840.7 | 15.64 |
+| other-return6 | 1107180800 | 517069604 | 124 | 95 | 63 | 1 | 2.6970 | 820.2 | 14.92 |
+| remove9 | 1156930816 | 538459428 | 169 | 137 | 127 | 34 | 0.5571 | 840.5 | 15.55 |
+| return9 | 1107180800 | 517069604 | 79 | 98 | 38 | 2 | 2.7097 | 820.0 | 14.84 |
+| other-remove9 | 1156930816 | 538459428 | 154 | 113 | 89 | 11 | 1.0035 | 840.5 | 15.79 |
+| other-return9 | 1107180800 | 517069604 | 124 | 95 | 63 | 1 | 2.6970 | 820.2 | 14.91 |
+| remove10 | 1154765056 | 537524004 | 169 | 93 | 84 | 1 | 0.8270 | 839.7 | 15.56 |
+| return10 | 1109346560 | 518005028 | 140 | 101 | 71 | 1 | 2.9061 | 821.1 | 15.18 |
+| other-remove10 | 1154765056 | 537524004 | 106 | 142 | 79 | 25 | 1.1060 | 839.5 | 15.73 |
+| other-return10 | 1109346560 | 518005028 | 144 | 103 | 78 | 3 | 3.5041 | 821.2 | 15.27 |
+| remove11 | 1143954688 | 532883748 | 152 | 101 | 81 | 5 | 2.4490 | 835.3 | 15.54 |
+| return11 | 1120156928 | 522645284 | 112 | 102 | 58 | 4 | 1.7043 | 825.5 | 16.87 |
+| other-remove11 | 1143954688 | 532883748 | 140 | 98 | 76 | 12 | 1.5621 | 835.4 | 15.71 |
+| other-return11 | 1120156928 | 522645284 | 127 | 105 | 70 | 8 | 2.5601 | 825.6 | 14.92 |
+
+Block 6 ranked first by the smaller of the two differences, with a loss difference of 5 pairs and a recovery difference of 0. No block passed both comparisons. Treat this selection as exploratory. The individual interventions changed file size. Only a separate equal-size test can measure the cost of returning these groups.
+
+Protected returns 2 groups to block 6. Matched returns the same number to other blocks. Both make the same additional cuts. Plain80 is the original cut. Each model and adapter has 1,102,855,424 parameters. Each file set occupies 515,211,044 bytes with the five-row comparison.
+
+The other four scenarios per task supply 768 questions, 384 requested changes, 384 stable pairs, 192 overlapping sets of eight and 64 groups spanning all three response codes. Each reply participates in two such sets. These scenarios stayed out of the block ranking. Earlier aggregate results on them informed the design. Paired requires the same decision or set to be correct in both phrasings. Gained and Lost count changes on teacher successes against the original 515 MB cut.
+
+Teacher budget direct
+
+| Panel | Unit | File | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| replica | answer | plain80 | 273 | 615 | 246 | 369 | 0 | 0 |
+| replica | flip | plain80 | 7 | 246 | 5 | 241 | 0 | 0 |
+| replica | stable | plain80 | 117 | 302 | 105 | 197 | 0 | 0 |
+| replica | both | plain80 | 0 | 91 | 0 | 91 | 0 | 0 |
+| replica | all | plain80 | 0 | 27 | 0 | 27 | 0 | 0 |
+| replica | answer | matched | 266 | 615 | 217 | 398 | 98 | 127 |
+| replica | flip | matched | 43 | 246 | 25 | 221 | 25 | 5 |
+| replica | stable | matched | 118 | 302 | 95 | 207 | 47 | 57 |
+| replica | both | matched | 1 | 91 | 1 | 90 | 1 | 0 |
+| replica | all | matched | 0 | 27 | 0 | 27 | 0 | 0 |
+| replica | answer | protected | 262 | 615 | 242 | 373 | 100 | 104 |
+| replica | flip | protected | 18 | 246 | 18 | 228 | 18 | 5 |
+| replica | stable | protected | 108 | 302 | 98 | 204 | 45 | 52 |
+| replica | both | protected | 0 | 91 | 0 | 91 | 0 | 0 |
+| replica | all | protected | 0 | 27 | 0 | 27 | 0 | 0 |
+| reword | answer | plain80 | 269 | 627 | 228 | 399 | 0 | 0 |
+| reword | flip | plain80 | 3 | 253 | 2 | 251 | 0 | 0 |
+| reword | stable | plain80 | 123 | 306 | 100 | 206 | 0 | 0 |
+| reword | both | plain80 | 0 | 89 | 0 | 89 | 0 | 0 |
+| reword | all | plain80 | 0 | 25 | 0 | 25 | 0 | 0 |
+| reword | answer | matched | 246 | 627 | 220 | 407 | 87 | 95 |
+| reword | flip | matched | 13 | 253 | 9 | 244 | 9 | 2 |
+| reword | stable | matched | 98 | 306 | 86 | 220 | 31 | 45 |
+| reword | both | matched | 0 | 89 | 0 | 89 | 0 | 0 |
+| reword | all | matched | 0 | 25 | 0 | 25 | 0 | 0 |
+| reword | answer | protected | 250 | 627 | 216 | 411 | 65 | 77 |
+| reword | flip | protected | 7 | 253 | 6 | 247 | 6 | 2 |
+| reword | stable | protected | 109 | 306 | 94 | 212 | 28 | 34 |
+| reword | both | protected | 0 | 89 | 0 | 89 | 0 | 0 |
+| reword | all | protected | 0 | 25 | 0 | 25 | 0 | 0 |
+| paired | answer | plain80 | 159 | 601 | 143 | 458 | 0 | 0 |
+| paired | flip | plain80 | 0 | 239 | 0 | 239 | 0 | 0 |
+| paired | stable | plain80 | 64 | 293 | 56 | 237 | 0 | 0 |
+| paired | both | plain80 | 0 | 87 | 0 | 87 | 0 | 0 |
+| paired | all | plain80 | 0 | 23 | 0 | 23 | 0 | 0 |
+| paired | answer | matched | 106 | 601 | 94 | 507 | 38 | 87 |
+| paired | flip | matched | 3 | 239 | 1 | 238 | 1 | 0 |
+| paired | stable | matched | 39 | 293 | 34 | 259 | 13 | 35 |
+| paired | both | matched | 0 | 87 | 0 | 87 | 0 | 0 |
+| paired | all | matched | 0 | 23 | 0 | 23 | 0 | 0 |
+| paired | answer | protected | 114 | 601 | 108 | 493 | 41 | 76 |
+| paired | flip | protected | 0 | 239 | 0 | 239 | 0 | 0 |
+| paired | stable | protected | 42 | 293 | 39 | 254 | 16 | 33 |
+| paired | both | protected | 0 | 87 | 0 | 87 | 0 | 0 |
+| paired | all | protected | 0 | 23 | 0 | 23 | 0 | 0 |
+
+Invalid counts unfinished or unrecognized replies. Runtime memory is in MiB. Timings per input include repeats. Both starting and rollback files produced identical answers and traces.
+
+| Panel | File | Invalid | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|
+| replica | plain80 | 239 | 15.00 | 759.45 | 939.22 | 818.3 | 14.72 |
+| replica | matched | 291 | 15.00 | 759.44 | 939.21 | 818.4 | 14.77 |
+| replica | protected | 268 | 15.00 | 759.44 | 939.21 | 818.5 | 15.16 |
+| reword | plain80 | 231 | 15.00 | 759.45 | 939.22 | 818.4 | 15.93 |
+| reword | matched | 300 | 15.00 | 759.44 | 939.21 | 818.5 | 15.16 |
+| reword | protected | 280 | 15.00 | 759.44 | 939.21 | 818.3 | 15.74 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

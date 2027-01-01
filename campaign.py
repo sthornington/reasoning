@@ -1035,7 +1035,10 @@ def sequence_jobs():
                             import dense_three_refold as refold
                             import dense_three_refold_trace as refold_trace
                             import dense_three_refold_trial as refold_trial
+                            import dense_three_reinstate as block_tests
+                            import dense_three_reinstate_repeat as block_repeat
                             import dense_three_relearn_trial as relearn
+                            import dense_three_repay as paid_repair
                             import dense_three_repetition as repeats_command
                             import dense_three_rephrase as new_training_views
                             import dense_three_rephrase_trial as joint_changes
@@ -2356,6 +2359,9 @@ def sequence_jobs():
                                             yield from selector_trials.words()
                                             compact_checks = list(deeper_cuts.jobs())
                                             yield from (j for j in compact_checks if not j.key.startswith("absorb-reword-"))
+                                            yield from block_tests.jobs()
+                                            yield block_repeat.job()
+                                            yield from paid_repair.jobs()
                                             # Test the fixed selector on independent reasoning and tools before further language variants.
                                             for learner in relearn.fitted.CUTS:
                                                 yield from relearn.jobs(relearn.REPLAY, learner)

@@ -1,8 +1,12 @@
 # Can the student conserve reasoning and tool use?
 
-**[Of 834 teacher successes shared by the 565 MB student under both phrasings, the 540 MB model kept 579.](#where-did-the-540-mb-student-lose-ground)** It added 128 different successes. Rewording exposed the largest losses. Further physical cuts to 515 and 491 MB keep the five-row comparison fixed to isolate what the surviving weights can do.
+**[Returning two groups to block 6 while preserving the 515 MB budget reduced shared teacher answers from 143 to 108 of 601.](#could-a-targeted-swap-protect-the-515-mb-model)** Some evidence reversals returned on familiar wording. None of those survived both phrasings. No tested block showed superior results on both removal and restoration.
 
 ## How the student reached 712.7 MB
+
+**[The 540 MB student kept 305 of the teacher’s 494 correct evidence reversals. At 515 MB the best variant kept nine.](#how-far-did-the-fixed-five-row-comparison-survive)** Rescaling the surviving groups failed to preserve the comparison. We are testing which groups must stay in place while keeping the file size fixed.
+
+**[Of 834 teacher successes shared by the 565 MB student under both phrasings, the 540 MB model kept 579.](#where-did-the-540-mb-student-lose-ground)** It added 128 different successes. Rewording exposed the largest losses. Further physical cuts to 515 and 491 MB keep the five-row comparison fixed to isolate what the surviving weights can do.
 
 **[The 565 MB model kept 834 of the teacher’s 1,202 correct decisions across both phrasings, up from 615.](#does-the-five-row-gain-survive-both-phrasings)** Requiring eight decisions right both ways raised the shared count from four to 46 of 172 sets. All four earlier successes were lost. The clearest gains were on parcels, inventory and ordering.
 
@@ -3067,6 +3071,52 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Could a targeted swap protect the 515 MB model?
+
+**No block showed both a larger loss on removal and a larger recovery on return than the equal-size controls.** The original 540 MB file solved 51 of 96 evidence pairs on the second screen, compared with one for the 515 MB model. Starting from each of these two files led to different conclusions.
+
+Taking three groups from block 10 caused 19 more losses of previously solved pairs than taking three groups from other blocks. Returning them to the damaged file recovered one fewer than the control. This suggests that keeping those groups could matter in the wider network, but restoring them alone did little for the smaller one. Block 6 ranked first by the [predefined two-way comparison](ACTIVATIONS.md#which-block-should-the-515-mb-file-protect). Its two groups caused five extra losses on removal and no extra recoveries on return. We treated this as a weak candidate.
+
+**Test with no extra bytes.** Protected restores two groups in block 6. Matched restores one in block 1 and one in block 11. Both give up one additional group each from blocks 4 and 9. Every version has 1,102,855,424 model and adapter parameters and occupies 515,211,044 bytes including the unchanged comparison. The earlier screen used four scenarios per task. The test here uses the other four. Earlier aggregate results on these problems informed the design.
+
+| Teacher successes kept | Plain | Matched | Protected | Teacher |
+|---|---:|---:|---:|---:|
+| Familiar wording | 246 | 217 | 242 | 615 |
+| Reworded | 228 | 220 | 216 | 627 |
+| Correct under both phrasings | 143 | 94 | 108 | 601 |
+| Reversals under both phrasings | 0 | 1 | 0 | 239 |
+| Complete sets under both phrasings | 0 | 0 | 0 | 87 |
+
+**The proposed repair lost ground.** Across both phrasings the targeted swap gained 41 teacher successes and lost 76. The matched swap gained 38 and lost 87. On familiar wording alone the targeted swap improved reversals from five to 18, while the matched swap reached 25. None of the targeted swap’s 18 survived rewording. The controls give no reason to promote this block as a general solution.
+
+The [detailed results](reports/cognition.md#which-block-should-the-515-mb-file-protect) include valid replies, activation changes, matched interventions, latency and memory. Both panels passed exact rollback. Each decision appears in two overlapping sets of eight, once in a comparison where the relevant record changes and once where the irrelevant one changes. A single error can therefore break two sets. The separate logic and tool tests remain necessary.
+
+### How far did the fixed five-row comparison survive?
+
+**The next 25 MB cut erased nearly all correct reversals.** We started with the same 540 MB model and kept the trained five-row comparison byte for byte. In each pair, changing just the requested evidence required the opposite decision. Of the 494 such pairs the short-budget 120B teacher solved, the 540 MB model kept 305. After the cut the best of four alternatives kept nine. No smaller file retained a complete set of eight decisions.
+
+| File | Right / 1,536 | Teacher answers kept / 1,233 | Teacher reversals kept / 494 | Invalid replies |
+|---|---:|---:|---:|---:|
+| 540 MB reference | 1,111 | 963 | 305 | 186 |
+| 515 MB plain | 543 | 482 | 7 | 481 |
+| 515 MB fitted | 552 | 496 | 5 | 443 |
+| 491 MB plain | 421 | 328 | 5 | 676 |
+| 491 MB fitted | 421 | 331 | 2 | 676 |
+
+Fitting one multiplier for each retained group gained 44 teacher answers and lost 30 compared with the plain 515 MB file. The exploratory 95% interval for the net change ranged from −2 to +31. Against the simpler layer mean, the advantage was three answers with an interval of −13 to +20. At 491 MB the fitted version kept three more teacher successes than the plain cut. The [full controls](reports/cognition.md#can-nearby-channel-groups-compensate-for-a-deeper-physical-cut) include the reassigned gains. Every rollback reply and signal matched.
+
+**The comparison itself deteriorated.** Of the 565 teacher successes lost from the 540 MB file to the fitted 515 MB file, 473 had the wrong internal sign or no sign. The remaining 92 had the correct sign given the requested alphabet but an invalid reply. This is a diagnostic split. Replacing a signal may leave other failures untouched.
+
+| Fitted file | Body and adapter parameters | Total bytes with comparison | Peak process MiB | Traced ms per input |
+|---|---:|---:|---:|---:|
+| 540 MB reference | 1,161,256,192 | 540,317,988 | 842.5 | 14.93 |
+| 515 MB | 1,102,855,424 | 515,211,044 | 818.4 | 14.73 |
+| 491 MB | 1,046,616,320 | 491,031,332 | 795.5 | 13.72 |
+
+These single timings include repeats. The 491 MB file saved 9.1% of deployment bytes but failed the decision task. The figures use familiar wording. All sizes need separate checks of rewording and other reasoning and tool behaviors.
+
+**The first attempt to localize the failure had a floor effect.** We [removed and returned groups within each of eight blocks](reports/cognition.md#does-removing-a-particular-blocks-groups-break-the-comparison). The original calibration questions gave the 540 MB file only three successful pairs out of 96. One pair determined the apparent lead. We therefore [specified another screen and a fixed-size repair](ACTIVATIONS.md#which-block-should-the-515-mb-file-protect) on a task where the uncut comparison works.
 
 ### Where did the 540 MB student lose ground?
 
