@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[A small weight edit helped on fresh premise changes](#did-the-signed-edit-repeat-on-new-questions) and [cost six independent searches](#did-more-correct-premise-changes-come-with-better-search).** At 2.63B, Copy solved 44 of 192 fresh premise changes. The original file solved 34, the same-size zero update 33 and the opposite edit 17. On the existing search test Copy kept 25 of 188 teacher successes, down from 31 with the zero update.
+
+**[A saved layer 22 edit improved independent premise changes on both draws](#did-the-weight-edit-help-when-the-model-saw-only-one-question).** At 2.63B, Copy kept 40 and 50 teacher reversals, up from 33 and 40 with the same-size zero update. That control itself changed nine replies across the two draws. The [four-prompt intervention](#could-the-model-use-a-restored-interaction-inside-layer-22) gave larger gains, but [unrelated donors](#was-the-matching-donor-necessary) matched or beat it on reversals. The teacher solved 185 and 189.
+
 **[Reducing the worst activation error by 24% still cost correct premise changes](#did-protecting-the-most-disturbed-layer-preserve-reasoning).** At 2.28B, the new file kept four and nine more individual teacher answers on two draws. It lost four and five correct reversals. [Giving the same answer twice](#why-did-individual-answers-improve-while-reversals-got-worse) accounted for the apparent improvement. At 2.63B the new allocation kept 30 of the teacher’s 188 searches, up from 18.
 
 **[The same weight edit helped or hurt depending on the other edits](#did-the-effect-of-one-exchange-depend-on-the-other-five).** On two sets of questions, changing one group in layer 4 lost seven and four teacher premise reversals on its own. With the other five groups already changed, it gained five and four. None of the six exchanges met the full consistency test.
@@ -2239,6 +2243,23 @@ Each problem pair requires both answers to be correct. The students had a 768-to
 
 The physical reduction saved 21.4% of file bytes and 8.2% of reported buffers. Buffers exclude other process memory. Timings cover the recorded calls on the GB10. A failed first move removes later calls, so elapsed time here cannot establish a speedup at comparable capability. The [six single-group interventions](ACTIVATIONS.md#which-of-six-channel-exchanges-change-a-decision-at-228b) now serve as diagnostics for what changed the short answers.
 
+### Did giving the student both observations rescue the lamp game?
+
+**Neither 2.28B file won a single game, even with both observations supplied.** The scrambled 2.63B file made both moves legally in 44 games but still won none under the exact rule. Its only success after allowing spaces stayed unpaired. These failures extend beyond choosing which tests to run.
+
+Each player has to infer which button controls each lamp, then return a sequence of three letters. Pairs keep the wiring fixed and change the requested order. The teacher won all 48 games and 24 pairs independently. In the [assisted condition](ACTIVATIONS.md#can-a-compact-model-use-game-feedback-if-the-first-moves-are-supplied), every file received the same observations from trying the first two buttons. The same 768-token limit applied per reply.
+
+| File | Both legal moves | Exact wins in play | Exact wins with help | Wins ignoring spaces in play | Wins ignoring spaces with help |
+|---|---:|---:|---:|---:|---:|
+| Padded 2.98B | 48 | 1 | 2 | 29 | 33 |
+| Scrambled 2.63B | 44 | 0 | 0 | 1 | 1 |
+| Fit 2.28B | 0 | 0 | 0 | 0 | 0 |
+| Scrambled 2.28B | 0 | 0 | 0 | 0 | 0 |
+
+No student won both games of a pair under exact scoring. Removing ordinary spaces from the final sequence gave the padded student nine complete pairs in play and twelve with help. **Formatting explains many of the uncut student's losses.** The same adjustment recovered no complete pairs for any compressed file. This is a diagnostic on previously used games. Only independent play with exact responses counts toward the target.
+
+The uncut file reproduced both runs after reloading. [Response counts and times](reports/cognition.md) reflect early termination after illegal moves. The 2.28B files each made 48 independent calls compared with 144 for the uncut file, so the shorter duration includes the cost of the missing turns.
+
 ### Did the effect of one exchange depend on the other five?
 
 **Yes.** In layer 4, replacing the same 256 channels reduced the number of teacher premise reversals retained when we made that change alone. It improved that count when the other five changes were already present. This happened on both draws, even though the two starting selections agree on 431 of their 437 retained groups.
@@ -2324,6 +2345,120 @@ The interaction can have the right sign and still be too small to overcome anoth
 We also measured the last prompt position just after layer 22, before the three blocks whose weights were left unchanged. In Joint at 2.63B, the interaction vector retained 64% and 67% of the original norm on the two draws. Its cosine similarity to the original was 0.39 and 0.53, compared with 0.92 on both draws for the mean. Joint at 2.28B retained about 40% of the interaction norm, with similarities of 0.25 and 0.16.
 
 The [full depth measurements](reports/cognition.md) cover 53 sites in each file. The next test is to intervene inside the network at layer 22 and let the remaining blocks run. The result could differ from changing the two output scores, since the later attention layers still read the model's earlier history.
+
+### Could the model use a restored interaction inside layer 22?
+
+**Yes, with assistance.** On the two development draws, the Joint 2.63B student correctly handled both sides of 33 and 40 premise changes in first-token replay. Replacing only the interaction after layer 22 raised those counts to 62 and 64. The opposite change lowered them to 20 and 24. This test used the 2.98B padded student as donor. The 120B model supplied the performance comparison.
+
+We [changed only the last prompt position](ACTIVATIONS.md#can-restoring-the-interaction-inside-layer-22-recover-decisions) and let the remaining three layers run. Each set of four crosses two premises with two instructions. The interaction is the part that changes sign if we switch either one alone. To estimate it, we ran all four related prompts on both models. The following table counts correct first tokens, correct answers on both sides of a premise change, and sets with all four decisions correct.
+
+| Change at the last position | Answers out of 384 | Reversals out of 192 | Full sets out of 96 |
+|---|---:|---:|---:|
+| No change | 215, 224 | 33, 40 | 3, 3 |
+| Replace the mean | 211, 209 | 22, 21 | 0, 0 |
+| Replace the premise effect | 208, 208 | 36, 35 | 1, 0 |
+| Replace the instruction effect | 218, 222 | 33, 39 | 1, 1 |
+| Replace the interaction | **249, 254** | **62, 64** | **16, 13** |
+| Apply the opposite change | 177, 185 | 20, 24 | 1, 1 |
+| Replace the entire last vector | 241, 234 | 49, 42 | 6, 4 |
+
+The full vocabulary and the two-symbol scores agreed throughout. Every self-write, rollback and duplicate matched. Of the 185 premise changes solved by the teacher on the first draw, the interaction intervention gained 30 and lost one relative to the untouched first token. Of 189 on the second, it gained 24 and lost none. Even with this help, it still missed 123 and 125 teacher reversals.
+
+**The use of four related prompts is consequential.** The positions of the questions in the set supply information about how to orient the answer. An interaction could help simply by pushing toward a symbol consistent with that orientation. We tested this possibility by using an unrelated donor and by changing just the student's own signal. The [numerical tables](reports/cognition.md) keep these results separate from independent generation.
+
+### Was the matching donor necessary?
+
+**No evidence of that.** We [repeated the interaction intervention](ACTIVATIONS.md#does-layer-22-need-the-interaction-from-this-specific-question) with a different question family that used the same answer code. Every score and winner in the original intervention reproduced exactly. The unrelated donor beat the matching donor on the first draw and tied it on reversals and complete sets on the second.
+
+| Assisted first token at 2.63B | Reversals on the two draws | Full sets on the two draws |
+|---|---:|---:|
+| Original | 33, 40 | 3, 3 |
+| Matching correction | 62, 64 | 16, 13 |
+| Correction from another question family | 76, 64 | 26, 13 |
+| Training average at the same code | 35, 42 | 3, 3 |
+| Double the student's interaction | 51, 54 | 13, 11 |
+| Remove the student's interaction | 21, 26 | 0, 0 |
+| Scale the student's interaction to the donor's length | 43, 48 | 10, 8 |
+
+Both donors use the ordering of the four prompts to decide which way to apply the correction. That can reveal the correct answer. These results do not establish that the donor transferred the reasoning for a particular problem.
+
+**The student's own interaction affects its decisions.** Doubling it increased correct reversals on both draws, and removing it reduced them on both. These operations give identical changes if the two premises or the two instructions are relabeled. They still require a complete set of related prompts, which a deployed system ordinarily lacks.
+
+### Did the weight edit help when the model saw only one question?
+
+**One edit improved retained premise reversals on both draws against a control of the same size. The experiment failed the exact control check.** These results warrant a new comparison on unfamiliar questions. They do not establish preservation of the teacher's reasoning.
+
+We [fitted a rank twelve change](ACTIVATIONS.md#can-a-single-call-restore-a-crossed-decision-with-a-rank-twelve-change) to the down projection at layer 22. Copy predicts the difference between the original and compressed interaction. Gain predicts a second copy of the compressed model's own interaction. Each run loads a saved file and receives one question at a time. No donor, alternate premise or answer is available at inference. Training used 288 questions from three different families and 384 evidence histories. The 2.98B student supplied the training target for Copy. The 120B teacher supplied the comparison.
+
+| File | Retained answers | Retained premise reversals | Full groups of four |
+|---|---:|---:|---:|
+| Teacher successes | 377, 381 | 185, 189 | 89, 93 |
+| Padded 2.98B | 249, 241 | 57, 50 | 8, 8 |
+| Joint 2.63B | 214, 219 | 33, 38 | 2, 3 |
+| Expanded with a zero update | 215, 221 | 33, 40 | 2, 3 |
+| Copy | **217, 236** | **40, 50** | **4, 5** |
+| Opposite of Copy | 199, 202 | 23, 29 | 0, 0 |
+| Gain | 214, 223 | 30, 41 | 3, 5 |
+| Opposite of Gain | 205, 204 | 33, 34 | 2, 1 |
+
+The first two columns count the teacher's successes also solved independently by the file. Full groups count all groups solved by the file out of 96. The direct student had 24 tokens and the deliberating teacher had 768. These are the two development draws used for the activation study. Three answer codes per problem give only 32 independent problem groups per draw.
+
+**Copy gained 16 reversals and lost nine on the first draw. It gained 19 and lost nine on the second.** Resampling whole problem groups within task gave central 95% ranges for the net gains of −2 to +16 and +2 to +18. Individual teacher answers rose by two and fifteen, with ranges of −8 to +12 and +5 to +24. Copy still missed 145 and 139 reversals that the teacher solved.
+
+The edit added 98,304 parameters and 196,608 bytes including its storage in the adapter. The resulting files contain 2,627,227,392 parameters and occupy 1,247,893,632 bytes. Copy reported 3,122.62 MiB of buffers and spent 5.44 and 5.43 seconds generating the 384 direct responses on the GB10. The [detailed figures](reports/cognition.md) separate these buffers from file size and exclude model loading from generation time.
+
+**The fit generalized poorly outside the desired interaction.** We excluded 2,616 training vectors from the update, including the average, the individual input effects and selected earlier positions. The first matrix decomposition failed to converge. Keeping one of each of the 1,393 distinct constraints resolved this. We checked the resulting projection against all 2,616 vectors. On the two transfer draws Copy reduced squared interaction error by 23% and 17%, yet its unwanted change to the mean had 2.34 and 2.74 times the energy of the entire target correction. A change at an earlier token can also affect what later attention reads. The independent gains cannot be attributed solely to the desired interaction.
+
+### Did expanding the adapter change the original behavior?
+
+**Yes. The zero update changed five replies on the first draw and four on the second.** The original four input rows and their scaled output contributions were preserved exactly. All twelve new input rows were zero. The two files computed the same linear map in exact arithmetic.
+
+In a [separate replay](ACTIVATIONS.md#can-the-execution-change-be-localized-when-the-written-update-is-zero), all 1,440 histories agreed exactly through the attention branch of layer 22. Every history first differed at its feed-forward output. Reloading the original adapter reproduced the entire original trace.
+
+Only one question per draw changed the sign of the score difference in the instrumented replay. Neither of those questions changed answers on the generation server. The two execution paths differ in how they run prompts. We located the first difference in the replay. Its size and sign do not explain the server's individual changes. This agrees with the earlier [effect of removing padding](#does-removing-only-padding-preserve-behavior). Comparisons between Copy, its opposite and Zero keep rank and storage fixed.
+
+### Did more correct premise changes come with better search?
+
+**Copy lost six independent searches relative to Zero.** It gained five searches, lost eleven and shared twenty. When given the evidence, it gained three readings and lost one. Neither Copy nor Gain met the combined rule. This conclusion holds even if we disregard the zero-control discrepancy.
+
+| File | Earlier draw 1 reversals | Earlier draw 2 reversals | Searches out of 188 | Readings out of 48 |
+|---|---:|---:|---:|---:|
+| Joint 2.63B | 35 | 46 | 30 | 18 |
+| Zero | 33 | 46 | 31 | 17 |
+| Copy | 35 | 66 | 25 | 19 |
+
+The earlier draws each contain 192 premise changes solved by the teacher. Copy retained 204 and 243 individual answers on those draws compared with 201 and 212 for Zero. The original reference reload on the first attempt caught a mismatch between the early and transfer panel configurations. These numbers come from the rerun with the correct earlier reference and an exact reload on each panel. The search and supplied-reading tests used the same verified earlier reference. Search failures count against the goal independently of answer gains.
+
+### Did the signed edit repeat on new questions?
+
+**The direction repeated on answer-key scoring.** After freezing the files we [drew 384 new questions](ACTIVATIONS.md#does-the-rank-twelve-correction-transfer-to-new-cases-without-a-paired-prompt) from the four familiar task families. Each of 32 problems has three answer codes, two instructions and two premises. The prompts were checked against the earlier panels. All seven files produced 384 valid replies. The final reload reproduced Zero exactly.
+
+| Independent 24-token file | Correct out of 384 | Reversals out of 192 | Both wrong | All four out of 96 |
+|---|---:|---:|---:|---:|
+| Padded 2.98B | 240 | 48 | 0 | 4 |
+| Joint 2.63B | 213 | 34 | 13 | 2 |
+| Zero | 214 | 33 | 11 | 2 |
+| Copy | 223 | 44 | 13 | 4 |
+| Opposite of Copy | 187 | 17 | 22 | 0 |
+| Gain | 215 | 33 | 10 | 4 |
+| Opposite of Gain | 202 | 32 | 22 | 0 |
+
+The extra nine correct answers for Copy relative to Zero came from eleven more pairs with both choices correct, offset by two more with both wrong. That differs from the earlier [gain due to fewer double mistakes](#why-did-individual-answers-improve-while-reversals-got-worse). No file completed all twelve variants of any problem.
+
+These are independent answers against the key. A teacher comparison requires knowing which exact questions the teacher solved. The 120B comparison and the students' separate 768-token evaluation were pending at this checkpoint. The [earlier search loss](#did-more-correct-premise-changes-come-with-better-search) remains a failure on a separate capability.
+
+### Did the current position carry a decision or just a familiar next word?
+
+In a [separate diagnostic](ACTIVATIONS.md#does-the-second-choice-depend-on-the-current-state-or-on-the-earlier-attention-history) we replaced activations from the original 2.98B student after layer 22. We could supply the current token, the earlier history, or both. To see whether the specific premise mattered, we also borrowed the current token from the opposite premise. The first draw had 32 pairs of equal length. The teacher answered 62 of the 64 questions correctly.
+
+| Shared teacher answers on the first token | Unchanged | Earlier positions | Last position | Last from opposite premise | All positions |
+|---|---:|---:|---:|---:|---:|
+| Fit 2.28B | 30 | 32 | 39 | 24 | 40 |
+| Earlier matched correction | 31 | 33 | 40 | 24 | 40 |
+
+For a direct answer, replacing just the last position in Fit gained 20 teacher answers and lost 11. The opposite premise gained 12 and lost 18. This is evidence that the current position can carry a specific decision, though even replacing the whole history transferred only 40 of the 62 answers.
+
+**Predicting the start of a written solution behaved differently.** With one work token supplied, replacing the last position in Fit raised matches to the uncut student's next token from 22 to 45 of 64. The opposite premise also gave 45. Both donors gave 47 with the matched correction. The uncut student's prediction differed between premises in only three pairs, and neither last-position intervention in Fit recovered both correct donor predictions on any of those pairs. Agreement on this step gives little evidence of using the changed information. The repeat is a separate test.
 
 ### Was the route failure a wrong choice or a failure to stop?
 

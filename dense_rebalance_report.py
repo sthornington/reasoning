@@ -79,7 +79,12 @@ import dense_scale_curve as scale_curve
 import dense_scale_cut_report as scale_cut
 import dense_scale_entry_report as entry_report
 import dense_scale_exchange_report as exchange_report
+import dense_scale_factor_file_report as factor_file_report
+import dense_scale_factor_fresh_report as factor_fresh_report
+import dense_scale_factor_null_report as factor_null_report
+import dense_scale_factor_patch_report as factor_patch_report
 import dense_scale_factor_report as factor_report
+import dense_scale_factor_specificity_report as factor_specificity_report
 import dense_scale_factorial_report as factorial_report
 import dense_scale_feedback_report as feedback_report
 import dense_scale_location_report as scale_position
@@ -417,5 +422,10 @@ def report():
         *factorial_report.report(),
         *minimax_report.report(),
         *factor_report.report(),
+        *factor_patch_report.report(),
+        *factor_file_report.report(),
+        *factor_specificity_report.report(),
+        *factor_null_report.report(),
+        *factor_fresh_report.report(),
         *premise_exchange.report(),
     ]

@@ -737,7 +737,14 @@ def sequence_jobs():
                             import dense_scale_exchange_trial as six_swaps
                             import dense_scale_export
                             import dense_scale_factor_analysis as factor_analysis
+                            import dense_scale_factor_features as factor_features
+                            import dense_scale_factor_fit as factor_fit
+                            import dense_scale_factor_fresh as factor_fresh
+                            import dense_scale_factor_null as factor_null
+                            import dense_scale_factor_patch as factor_patch
+                            import dense_scale_factor_specificity as specificity
                             import dense_scale_factor_trace as factor_states
+                            import dense_scale_factor_trial as factor_trial
                             import dense_scale_factorial as factorial_six
                             import dense_scale_fit
                             import dense_scale_game_feedback as feedback_play
@@ -1778,6 +1785,22 @@ def sequence_jobs():
                                     yield from factor_states.jobs()
                                     yield factor_analysis.job()
                                     yield from feedback_tests[2:]
+                                    inputs_by_file = list(factor_features.jobs())
+                                    yield inputs_by_file[0]
+                                    interventions = list(factor_patch.jobs())
+                                    yield interventions[0]
+                                    factor_files = list(factor_trial.jobs())
+                                    first_two = 2 * (len(factor_fit.ARMS) + 1)
+                                    for i, features in enumerate(inputs_by_file[1:]):
+                                        yield from interventions[1 + i * 2 : 3 + i * 2]
+                                        yield features
+                                        if i == 0:
+                                            yield from factor_fit.jobs()
+                                            yield from factor_files[:first_two]
+                                            yield from specificity.jobs()
+                                            yield from factor_null.jobs()
+                                            yield from factor_files[first_two:]
+                                            yield from factor_fresh.jobs()
                                     yield from path_boundary.jobs()
                                     yield from combinations_six[2:]
                                     for suite in six_swaps.EARLY:
