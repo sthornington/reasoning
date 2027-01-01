@@ -998,6 +998,8 @@ def sequence_jobs():
                             import dense_three_offset_trial as premise_offset
                             import dense_three_opening as three_opening
                             import dense_three_phase_trial as phase_trial
+                            import dense_three_plane_capture as readout_capture
+                            import dense_three_plane_trial as residual_repair
                             import dense_three_preference_trial as preference_trial
                             import dense_three_prefix_fit as selector_prefix_fit
                             import dense_three_prefix_lock as selector_prefix_lock
@@ -2298,8 +2300,14 @@ def sequence_jobs():
                                             for learner in relearn.fitted.CUTS:
                                                 yield relearn.fitted.job(learner)
                                                 yield from relearn.jobs(relearn.CROSS, learner)
+                                            yield from readout_capture.jobs()
+                                            yield from residual_repair.runner.jobs()
+                                            for learner in residual_repair.fitted.CUTS:
+                                                yield residual_repair.fitted.job(learner)
                                             yield from wording.data.jobs()
                                             yield from wording.trials()
+                                            for learner in residual_repair.fitted.CUTS:
+                                                yield from residual_repair.jobs(residual_repair.CROSS, learner)
                                             yield from budget_sessions
                                             yield from delivery_tools.jobs()
                                             yield from late_repair.jobs(late_repair.TOOLS)
@@ -2307,6 +2315,8 @@ def sequence_jobs():
                                             yield from local_skip.jobs(local_skip.TOOLS)
                                             for learner in relearn.fitted.CUTS:
                                                 yield from relearn.jobs(relearn.TOOLS, learner)
+                                            for learner in residual_repair.fitted.CUTS:
+                                                yield from residual_repair.jobs(residual_repair.TOOLS, learner)
                                             yield wording.long_job()
                                             yield from sketches.jobs(sketches.TOOLS)
                                             yield from narrow_trials.jobs(narrow_trials.TOOLS)
@@ -2331,6 +2341,8 @@ def sequence_jobs():
                                             yield from prompt_history.jobs(prompt_history.REPLAY)
                                             for learner in relearn.fitted.CUTS:
                                                 yield from relearn.jobs(relearn.REPLAY, learner)
+                                            for learner in residual_repair.fitted.CUTS:
+                                                yield from residual_repair.jobs(residual_repair.REPLAY, learner)
                                             yield from streamed.jobs(streamed.REPLAY)
                                             yield from removal_transfer.jobs(removal_transfer.KNOWN)
                                             yield from removal_transfer.jobs(removal_transfer.CHANGED)

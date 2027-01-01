@@ -98,6 +98,7 @@ class RefreshTests(TestCase):
             prompt_history=SimpleNamespace(milestones=list, report=list),
             relearn=SimpleNamespace(milestones=list, report=list),
             wording_check=SimpleNamespace(milestones=list, report=list),
+            plane_study=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

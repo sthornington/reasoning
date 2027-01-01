@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[A second choice of removed weights raised the 565.48 MB score from 738 to 903 after repair.](#does-the-eight-row-repair-survive-a-different-choice-of-weights)** The gain repeated on the same questions. Inventory showed no net improvement. [A new test](#will-the-repair-work-on-new-problems-and-wording) now checks the same decisions in two wordings.
+**[The 540.35 MB repair reached 767 correct replies.](#where-does-the-540-mb-student-lose-a-correct-comparison)** In 209 cases the internal comparison indicated the right answer but the student returned a different format, a blank or an immediate stop. [A new test](#will-the-repair-work-on-new-problems-and-wording) checks whether the reasoning gain survives different wording.
 
 ## How the student reached 712.7 MB
+
+**[A second choice of removed weights raised the 565.48 MB score from 738 to 903 after repair.](#does-the-eight-row-repair-survive-a-different-choice-of-weights)** The gain repeated on the same questions. Inventory showed no net improvement. [A new test](#will-the-repair-work-on-new-problems-and-wording) now checks the same decisions in two wordings.
 
 **[Eight replacement rows lifted the 565.48 MB student from 686 to 920 correct answers.](#how-much-reasoning-came-back-without-a-donor)** It recovered 28 of the intact student’s 43 complete sets and solved 14 different ones. The 120B teacher solved 191. [Swapping one internal comparison](#which-comparison-did-the-cut-damage) helped identify what to repair.
 
@@ -3033,6 +3035,26 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Where does the 540 MB student lose a correct comparison?
+
+**The signed-sum repair raised the 540.35 MB result from 471 to 767 correct answers, but it still completed zero sets across all three answer codes.** It kept 684 of the short-budget 120B teacher’s 1,240 answers and 757 of the longer-budget teacher’s 1,521. Of 27 complete sets shared with the short-budget teacher, twelve were among the intact student’s original 43.
+
+The internal comparison predicts one of two tokens. As a diagnostic we supplied the correct pair of tokens for each question and read the sign. This gives the diagnostic information that the deployed student must infer. Compare that with what the same student actually generated.
+
+| File with signed-sum repair | Correct sign | Correct replies | Lost after correct sign | Wrong code, blank or immediate stop | Right despite wrong sign |
+|---|---:|---:|---:|---:|---:|
+| 565.48 MB, final position | 1,008 | 920 | 136 | 88 | 48 |
+| 565.48 MB, whole prompt | 933 | 903 | 72 | 40 | 42 |
+| 540.35 MB, final position | 977 | 767 | 218 | 209 | 8 |
+
+**At 540.35 MB, 209 of 218 losses after a correct sign involved the response format.** The student returned the wrong kind of token 98 times, gave a blank reply 101 times and stopped immediately ten times. The other nine were incorrect valid answers. The diagnostic also missed eight answers the student got right. Its score is neither a deployment result nor an upper bound.
+
+The repair added 167 correct ordering judgments, 138 parcel comparisons and three inventory answers. It lost twelve route answers on balance. The 1,161,256,192 model and adapter parameters, plus the output file, occupied 540,351,780 bytes. This saved 8.37% of the intact deployment. Peak host memory declined from 890.9 to 843.7 MiB. Per-request time including repeats and tracing fell from 16.06 to 14.99 ms in this comparison. Failed replies can shorten a run.
+
+The next intervention holds the comparison fixed. Two learned directions try to recover the missing final state, one shared by all answers and one sensitive to the requested format. Training uses the difference between the intact and compressed states. We will count actual generated answers, including cases where the correction breaks a previously correct response.
+
+[Diagnostic and independent delivery edits](reports/cognition.md#can-a-final-residual-edit-preserve-how-the-answer-is-expressed) · [Method](ACTIVATIONS.md#can-a-final-residual-edit-preserve-how-the-answer-is-expressed)
 
 ### Does the eight-row repair survive a different choice of weights?
 

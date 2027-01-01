@@ -82292,6 +82292,230 @@ Model and adapter parameters. File bytes include the command head and output vec
 | crossed | cause | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.7 | 15.88 |
 | crossed | reversed | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.5 | 15.81 |
 
+**Independent results for spared53**
+
+Independent generation on the full panel and its 12 scenarios outside the CPU pilots. Each row counts short-budget teacher successes. Gained and Lost compare with the untouched cut. Damage counts intact student successes lost to that cut. Recovered counts the same cases won back. New counts successes missed by both students before repair. Flip requires both decisions when the decisive premise changes, Both requires eight linked answers and All requires all three answer codes.
+
+| Panel | Unit | Edit | Teacher | Kept | Missed | Gained | Lost | Damage | Recovered | New |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Full | answer | untouched | 1240 | 352 | 888 | 0 | 0 | 531 | 0 | 0 |
+| Full | answer | state | 1240 | 656 | 584 | 445 | 141 | 531 | 362 | 83 |
+| Full | answer | signal | 1240 | 684 | 556 | 477 | 145 | 531 | 363 | 114 |
+| Full | answer | output | 1240 | 652 | 588 | 441 | 141 | 531 | 338 | 103 |
+| Full | answer | cause | 1240 | 654 | 586 | 444 | 142 | 531 | 339 | 105 |
+| Full | answer | reversed | 1240 | 517 | 723 | 354 | 189 | 531 | 275 | 79 |
+| Full | flip | untouched | 502 | 21 | 481 | 0 | 0 | 221 | 0 | 0 |
+| Full | flip | state | 502 | 150 | 352 | 134 | 5 | 221 | 104 | 30 |
+| Full | flip | signal | 502 | 153 | 349 | 137 | 5 | 221 | 109 | 28 |
+| Full | flip | output | 502 | 122 | 380 | 110 | 9 | 221 | 90 | 20 |
+| Full | flip | cause | 502 | 124 | 378 | 112 | 9 | 221 | 91 | 21 |
+| Full | flip | reversed | 502 | 42 | 460 | 37 | 16 | 221 | 22 | 15 |
+| Full | both | untouched | 191 | 0 | 191 | 0 | 0 | 43 | 0 | 0 |
+| Full | both | state | 191 | 24 | 167 | 24 | 0 | 43 | 11 | 13 |
+| Full | both | signal | 191 | 27 | 164 | 27 | 0 | 43 | 12 | 15 |
+| Full | both | output | 191 | 5 | 186 | 5 | 0 | 43 | 3 | 2 |
+| Full | both | cause | 191 | 6 | 185 | 6 | 0 | 43 | 4 | 2 |
+| Full | both | reversed | 191 | 2 | 189 | 2 | 0 | 43 | 1 | 1 |
+| Full | all | untouched | 62 | 0 | 62 | 0 | 0 | 11 | 0 | 0 |
+| Full | all | state | 62 | 0 | 62 | 0 | 0 | 11 | 0 | 0 |
+| Full | all | signal | 62 | 0 | 62 | 0 | 0 | 11 | 0 | 0 |
+| Full | all | output | 62 | 0 | 62 | 0 | 0 | 11 | 0 | 0 |
+| Full | all | cause | 62 | 0 | 62 | 0 | 0 | 11 | 0 | 0 |
+| Full | all | reversed | 62 | 0 | 62 | 0 | 0 | 11 | 0 | 0 |
+| Outside | answer | untouched | 464 | 141 | 323 | 0 | 0 | 195 | 0 | 0 |
+| Outside | answer | state | 464 | 259 | 205 | 172 | 54 | 195 | 151 | 21 |
+| Outside | answer | signal | 464 | 269 | 195 | 180 | 52 | 195 | 148 | 32 |
+| Outside | answer | output | 464 | 250 | 214 | 163 | 54 | 195 | 135 | 28 |
+| Outside | answer | cause | 464 | 251 | 213 | 165 | 55 | 195 | 135 | 30 |
+| Outside | answer | reversed | 464 | 192 | 272 | 132 | 81 | 195 | 107 | 25 |
+| Outside | flip | untouched | 189 | 10 | 179 | 0 | 0 | 82 | 0 | 0 |
+| Outside | flip | state | 189 | 65 | 124 | 58 | 3 | 82 | 46 | 12 |
+| Outside | flip | signal | 189 | 70 | 119 | 62 | 2 | 82 | 49 | 13 |
+| Outside | flip | output | 189 | 55 | 134 | 50 | 5 | 82 | 40 | 10 |
+| Outside | flip | cause | 189 | 56 | 133 | 51 | 5 | 82 | 40 | 11 |
+| Outside | flip | reversed | 189 | 9 | 180 | 8 | 9 | 82 | 6 | 2 |
+| Outside | both | untouched | 72 | 0 | 72 | 0 | 0 | 20 | 0 | 0 |
+| Outside | both | state | 72 | 11 | 61 | 11 | 0 | 20 | 5 | 6 |
+| Outside | both | signal | 72 | 17 | 55 | 17 | 0 | 20 | 7 | 10 |
+| Outside | both | output | 72 | 1 | 71 | 1 | 0 | 20 | 1 | 0 |
+| Outside | both | cause | 72 | 1 | 71 | 1 | 0 | 20 | 1 | 0 |
+| Outside | both | reversed | 72 | 0 | 72 | 0 | 0 | 20 | 0 | 0 |
+| Outside | all | untouched | 24 | 0 | 24 | 0 | 0 | 5 | 0 | 0 |
+| Outside | all | state | 24 | 0 | 24 | 0 | 0 | 5 | 0 | 0 |
+| Outside | all | signal | 24 | 0 | 24 | 0 | 0 | 5 | 0 | 0 |
+| Outside | all | output | 24 | 0 | 24 | 0 | 0 | 5 | 0 | 0 |
+| Outside | all | cause | 24 | 0 | 24 | 0 | 0 | 5 | 0 | 0 |
+| Outside | all | reversed | 24 | 0 | 24 | 0 | 0 | 5 | 0 | 0 |
+
+Breakdown by task. Each has 384 questions and 96 linked sets. Right includes all correct cases. The two Kept columns refer to short and long teacher budgets. Missed counts long-budget successes lost. Change compares Right with the untouched cut. Low and High give the central 95% of changes when resampling eight whole scenarios within the task. These descriptive ranges use a previously studied panel.
+
+| Task | Unit | Edit | Right | Short | Kept | Long | Kept | Missed | Change | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parcel | answer | original | 284 | 383 | 283 | 384 | 284 | 100 | 179 | 156 | 208 |
+| parcel | answer | untouched | 105 | 383 | 105 | 384 | 105 | 279 | 0 | 0 | 0 |
+| parcel | answer | state | 244 | 383 | 244 | 384 | 244 | 140 | 139 | 127 | 149 |
+| parcel | answer | signal | 243 | 383 | 243 | 384 | 243 | 141 | 138 | 125 | 152 |
+| parcel | answer | output | 241 | 383 | 241 | 384 | 241 | 143 | 136 | 123 | 148 |
+| parcel | answer | cause | 241 | 383 | 241 | 384 | 241 | 143 | 136 | 123 | 147 |
+| parcel | answer | reversed | 212 | 383 | 212 | 384 | 212 | 172 | 107 | 74 | 138 |
+| parcel | both | original | 6 | 94 | 6 | 96 | 6 | 90 | 6 | 0 | 18 |
+| parcel | both | untouched | 0 | 94 | 0 | 96 | 0 | 96 | 0 | 0 | 0 |
+| parcel | both | state | 2 | 94 | 2 | 96 | 2 | 94 | 2 | 0 | 6 |
+| parcel | both | signal | 4 | 94 | 4 | 96 | 4 | 92 | 4 | 0 | 12 |
+| parcel | both | output | 0 | 94 | 0 | 96 | 0 | 96 | 0 | 0 | 0 |
+| parcel | both | cause | 0 | 94 | 0 | 96 | 0 | 96 | 0 | 0 | 0 |
+| parcel | both | reversed | 0 | 94 | 0 | 96 | 0 | 96 | 0 | 0 | 0 |
+| inventory | answer | original | 200 | 209 | 54 | 384 | 200 | 184 | 82 | 52 | 112 |
+| inventory | answer | untouched | 118 | 209 | 47 | 384 | 118 | 266 | 0 | 0 | 0 |
+| inventory | answer | state | 113 | 209 | 45 | 384 | 113 | 271 | -5 | -21 | 13 |
+| inventory | answer | signal | 121 | 209 | 71 | 384 | 121 | 263 | 3 | -15 | 18 |
+| inventory | answer | output | 103 | 209 | 61 | 384 | 103 | 281 | -15 | -38 | 7 |
+| inventory | answer | cause | 102 | 209 | 60 | 384 | 102 | 282 | -16 | -38 | 6 |
+| inventory | answer | reversed | 111 | 209 | 45 | 384 | 111 | 273 | -7 | -28 | 11 |
+| inventory | both | original | 0 | 0 | 0 | 96 | 0 | 96 | 0 | 0 | 0 |
+| inventory | both | untouched | 0 | 0 | 0 | 96 | 0 | 96 | 0 | 0 | 0 |
+| inventory | both | state | 0 | 0 | 0 | 96 | 0 | 96 | 0 | 0 | 0 |
+| inventory | both | signal | 0 | 0 | 0 | 96 | 0 | 96 | 0 | 0 | 0 |
+| inventory | both | output | 0 | 0 | 0 | 96 | 0 | 96 | 0 | 0 | 0 |
+| inventory | both | cause | 0 | 0 | 0 | 96 | 0 | 96 | 0 | 0 | 0 |
+| inventory | both | reversed | 0 | 0 | 0 | 96 | 0 | 96 | 0 | 0 | 0 |
+| order | answer | original | 296 | 384 | 296 | 384 | 296 | 88 | 196 | 142 | 249 |
+| order | answer | untouched | 100 | 384 | 100 | 384 | 100 | 284 | 0 | 0 | 0 |
+| order | answer | state | 270 | 384 | 270 | 384 | 270 | 114 | 170 | 132 | 204 |
+| order | answer | signal | 267 | 384 | 267 | 384 | 267 | 117 | 167 | 125 | 208 |
+| order | answer | output | 236 | 384 | 236 | 384 | 236 | 148 | 136 | 99 | 173 |
+| order | answer | cause | 239 | 384 | 239 | 384 | 239 | 145 | 139 | 101 | 176 |
+| order | answer | reversed | 161 | 384 | 161 | 384 | 161 | 223 | 61 | 23 | 96 |
+| order | both | original | 37 | 96 | 37 | 96 | 37 | 59 | 37 | 15 | 61 |
+| order | both | untouched | 0 | 96 | 0 | 96 | 0 | 96 | 0 | 0 | 0 |
+| order | both | state | 22 | 96 | 22 | 96 | 22 | 74 | 22 | 14 | 31 |
+| order | both | signal | 23 | 96 | 23 | 96 | 23 | 73 | 23 | 9 | 39 |
+| order | both | output | 5 | 96 | 5 | 96 | 5 | 91 | 5 | 2 | 7 |
+| order | both | cause | 6 | 96 | 6 | 96 | 6 | 90 | 6 | 2 | 10 |
+| order | both | reversed | 2 | 96 | 2 | 96 | 2 | 94 | 2 | 0 | 5 |
+| route | answer | original | 215 | 264 | 143 | 369 | 200 | 169 | 67 | 40 | 91 |
+| route | answer | untouched | 148 | 264 | 100 | 369 | 133 | 236 | 0 | 0 | 0 |
+| route | answer | state | 128 | 264 | 97 | 369 | 117 | 252 | -20 | -49 | 4 |
+| route | answer | signal | 136 | 264 | 103 | 369 | 126 | 243 | -12 | -31 | 6 |
+| route | answer | output | 136 | 264 | 114 | 369 | 129 | 240 | -12 | -43 | 14 |
+| route | answer | cause | 137 | 264 | 114 | 369 | 130 | 239 | -11 | -43 | 15 |
+| route | answer | reversed | 132 | 264 | 99 | 369 | 121 | 248 | -16 | -41 | 4 |
+| route | both | original | 0 | 1 | 0 | 73 | 0 | 73 | 0 | 0 | 0 |
+| route | both | untouched | 0 | 1 | 0 | 73 | 0 | 73 | 0 | 0 | 0 |
+| route | both | state | 0 | 1 | 0 | 73 | 0 | 73 | 0 | 0 | 0 |
+| route | both | signal | 1 | 1 | 0 | 73 | 0 | 73 | 1 | 0 | 3 |
+| route | both | output | 0 | 1 | 0 | 73 | 0 | 73 | 0 | 0 | 0 |
+| route | both | cause | 0 | 1 | 0 | 73 | 0 | 73 | 0 | 0 | 0 |
+| route | both | reversed | 0 | 1 | 0 | 73 | 0 | 73 | 0 | 0 | 0 |
+
+Why did the untouched cut lose an answer that the short-budget teacher and intact student both got right? Changed counts cases where compression also changed the sign of the measured comparison. Restored counts returns to the original sign. The next two columns count recovered answers with and without sign restoration among those changed cases. Same counts losses where the cut preserved the sign. The last column counts recovered answers among them. This association uses ordinary generation without substitutions.
+
+| Edit | Lost | Changed | Restored | Right restored | Right still changed | Same | Right same |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| untouched | 531 | 374 | 0 | 0 | 0 | 157 | 0 |
+| state | 531 | 374 | 300 | 266 | 1 | 157 | 95 |
+| signal | 531 | 374 | 293 | 269 | 2 | 157 | 92 |
+| output | 531 | 374 | 281 | 244 | 4 | 157 | 90 |
+| cause | 531 | 374 | 282 | 245 | 4 | 157 | 90 |
+| reversed | 531 | 374 | 232 | 191 | 1 | 157 | 83 |
+
+Relevance test. Separate inference using one saved factorization per run. The full and restored files reproduced Joint exactly. Sign compares with Joint. Same counts exact token records. Error is relative to Joint’s signal norm.
+
+| File | Error | Sign | Same |
+|---|---:|---:|---:|
+| original | 0.00000 | 1536 | 1536 |
+| untouched | 0.99769 | 811 | 527 |
+| state | 0.70476 | 1055 | 818 |
+| signal | 0.79197 | 969 | 776 |
+| output | 0.78712 | 915 | 721 |
+| cause | 0.78470 | 920 | 726 |
+| reversed | 0.87772 | 955 | 683 |
+
+Right includes all cases. Kept, Missed, Gained and Lost refer to teacher successes. Changes compare with Joint. The final column counts all correct Joint decisions lost, including those the teacher missed.
+
+| Unit | File | Right | Teacher | Kept | Missed | Gained | Lost | All Joint losses |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| answer | original | 995 | 1240 | 776 | 464 | 0 | 0 | 0 |
+| answer | untouched | 471 | 1240 | 352 | 888 | 107 | 531 | 643 |
+| answer | state | 755 | 1240 | 656 | 584 | 121 | 241 | 367 |
+| answer | signal | 767 | 1240 | 684 | 556 | 155 | 247 | 389 |
+| answer | output | 716 | 1240 | 652 | 588 | 146 | 270 | 435 |
+| answer | cause | 719 | 1240 | 654 | 586 | 147 | 269 | 433 |
+| answer | reversed | 616 | 1240 | 517 | 723 | 112 | 371 | 501 |
+| flip | original | 246 | 502 | 234 | 268 | 0 | 0 | 0 |
+| flip | untouched | 23 | 502 | 21 | 481 | 8 | 221 | 233 |
+| flip | state | 166 | 502 | 150 | 352 | 36 | 120 | 132 |
+| flip | signal | 170 | 502 | 153 | 349 | 34 | 115 | 127 |
+| flip | output | 134 | 502 | 122 | 380 | 24 | 136 | 148 |
+| flip | cause | 137 | 502 | 124 | 378 | 25 | 135 | 147 |
+| flip | reversed | 59 | 502 | 42 | 460 | 17 | 209 | 221 |
+| stable | original | 426 | 612 | 316 | 296 | 0 | 0 | 0 |
+| stable | untouched | 208 | 612 | 149 | 463 | 60 | 227 | 287 |
+| stable | state | 309 | 612 | 264 | 348 | 65 | 117 | 186 |
+| stable | signal | 321 | 612 | 284 | 328 | 83 | 115 | 190 |
+| stable | output | 290 | 612 | 261 | 351 | 81 | 136 | 224 |
+| stable | cause | 290 | 612 | 261 | 351 | 81 | 136 | 224 |
+| stable | reversed | 254 | 612 | 213 | 399 | 64 | 167 | 239 |
+| joined | original | 116 | 489 | 113 | 376 | 0 | 0 | 0 |
+| joined | untouched | 13 | 489 | 12 | 477 | 4 | 105 | 108 |
+| joined | state | 93 | 489 | 87 | 402 | 33 | 59 | 62 |
+| joined | signal | 93 | 489 | 86 | 403 | 31 | 58 | 61 |
+| joined | output | 58 | 489 | 51 | 438 | 10 | 72 | 75 |
+| joined | cause | 59 | 489 | 53 | 436 | 11 | 71 | 74 |
+| joined | reversed | 20 | 489 | 13 | 476 | 9 | 109 | 112 |
+| both | original | 43 | 191 | 43 | 148 | 0 | 0 | 0 |
+| both | untouched | 0 | 191 | 0 | 191 | 0 | 43 | 43 |
+| both | state | 24 | 191 | 24 | 167 | 13 | 32 | 32 |
+| both | signal | 28 | 191 | 27 | 164 | 15 | 31 | 31 |
+| both | output | 5 | 191 | 5 | 186 | 2 | 40 | 40 |
+| both | cause | 6 | 191 | 6 | 185 | 2 | 39 | 39 |
+| both | reversed | 2 | 191 | 2 | 189 | 1 | 42 | 42 |
+| all | original | 11 | 62 | 11 | 51 | 0 | 0 | 0 |
+| all | untouched | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | state | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | signal | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | output | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | cause | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | reversed | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+
+The same student replies against the 120B teacher with a separate reasoning phase and a 768-token limit. Gained and Lost count changes on teacher successes relative to Joint. The last two columns restrict those changes to cases missed by the short-budget teacher. These extra cases are included in the preceding counts.
+
+| Unit | File | Long | Kept | Missed | Gained | Lost | Extra gained | Extra lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| answer | original | 1521 | 980 | 541 | 0 | 0 | 0 | 0 |
+| answer | untouched | 1521 | 456 | 1065 | 119 | 643 | 12 | 112 |
+| answer | state | 1521 | 744 | 777 | 127 | 363 | 6 | 122 |
+| answer | signal | 1521 | 757 | 764 | 161 | 384 | 6 | 137 |
+| answer | output | 1521 | 709 | 812 | 156 | 427 | 10 | 157 |
+| answer | cause | 1521 | 712 | 809 | 157 | 425 | 10 | 156 |
+| answer | reversed | 1521 | 605 | 916 | 122 | 497 | 10 | 126 |
+| both | original | 361 | 43 | 318 | 0 | 0 | 0 | 0 |
+| both | untouched | 361 | 0 | 361 | 0 | 43 | 0 | 0 |
+| both | state | 361 | 24 | 337 | 13 | 32 | 0 | 0 |
+| both | signal | 361 | 27 | 334 | 15 | 31 | 0 | 0 |
+| both | output | 361 | 5 | 356 | 2 | 40 | 0 | 0 |
+| both | cause | 361 | 6 | 355 | 2 | 39 | 0 | 0 |
+| both | reversed | 361 | 2 | 359 | 1 | 42 | 0 | 0 |
+| all | original | 105 | 11 | 94 | 0 | 0 | 0 | 0 |
+| all | untouched | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | state | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | signal | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | output | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | cause | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | reversed | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| crossed | original | 1275917568 | 589681444 | 15.00 | 830.43 | 1010.20 | 890.9 | 16.06 |
+| crossed | untouched | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 843.9 | 14.97 |
+| crossed | state | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 843.7 | 15.18 |
+| crossed | signal | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 843.7 | 14.99 |
+| crossed | output | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 843.6 | 15.25 |
+| crossed | cause | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 843.5 | 15.06 |
+| crossed | reversed | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 843.7 | 15.17 |
+
 **Does the repaired comparison survive a change of wording?** [Protocol](ACTIVATIONS.md#does-the-repaired-comparison-survive-a-change-of-wording).
 
 <a id="does-the-repaired-comparison-survive-a-change-of-wording"></a>
@@ -82299,6 +82523,27 @@ Model and adapter parameters. File bytes include the command head and output vec
 All 3,072 prompts were sealed after freezing the edits. Replica uses new scenarios with familiar wording. Reword describes the same problems differently. Paired requires the identical case correct in both wordings. Each cut removes groups of 256 channels. No tools, gold answers or donor comparisons enter generation.
 
 The primary comparison is the signed-sum repair against the untouched 565.48 MB final-position cut on complete direct teacher sets across both wordings. Flip and Stable measure two-sided decisions for relevant and irrelevant changes. Both requires all eight linked answers and All requires consistency across all three codes.
+
+**Can a final residual edit preserve how the answer is expressed?** [Protocol](ACTIVATIONS.md#can-a-final-residual-edit-preserve-how-the-answer-is-expressed).
+
+<a id="can-a-final-residual-edit-preserve-how-the-answer-is-expressed"></a>
+
+Sign predicts a token pair from the measured comparison using the known answer code. This diagnostic has access to the code and earns no deployment credit. Right scores actual generation. Lost counts correct predictions followed by unsuccessful answers. Wrong is an incorrect valid answer. Format uses a symbol from a different code. Blank is whitespace or empty text after emitting a token. Stop means immediate termination. Gained counts correct replies despite a failed sign prediction. Sets requires eight linked decisions and All requires all three codes.
+
+| Cut | Edit | Sign | Right | Lost | Wrong | Format | Blank | Stop | Unfinished | Other | Gained | Sign sets | Sets | Sign all | All |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| spared53 | original | 1014 | 995 | 40 | 29 | 3 | 0 | 0 | 0 | 8 | 21 | 47 | 43 | 11 | 11 |
+| spared53 | untouched | 769 | 471 | 301 | 2 | 46 | 189 | 64 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| spared53 | state | 991 | 755 | 249 | 10 | 101 | 115 | 23 | 0 | 0 | 13 | 46 | 24 | 5 | 0 |
+| spared53 | signal | 977 | 767 | 218 | 9 | 98 | 101 | 10 | 0 | 0 | 8 | 46 | 28 | 6 | 0 |
+| spared26 | original | 1014 | 995 | 40 | 29 | 3 | 0 | 0 | 0 | 8 | 21 | 47 | 43 | 11 | 11 |
+| spared26 | untouched | 729 | 686 | 186 | 116 | 66 | 3 | 0 | 0 | 1 | 143 | 0 | 0 | 0 | 0 |
+| spared26 | state | 1017 | 915 | 130 | 45 | 84 | 0 | 0 | 0 | 1 | 28 | 50 | 42 | 9 | 5 |
+| spared26 | signal | 1008 | 920 | 136 | 48 | 88 | 0 | 0 | 0 | 0 | 48 | 46 | 43 | 9 | 5 |
+| history26 | original | 1014 | 995 | 40 | 29 | 3 | 0 | 0 | 0 | 8 | 21 | 47 | 43 | 11 | 11 |
+| history26 | untouched | 791 | 738 | 148 | 96 | 50 | 1 | 0 | 0 | 1 | 95 | 3 | 0 | 0 | 0 |
+| history26 | state | 956 | 902 | 95 | 40 | 54 | 0 | 0 | 0 | 1 | 41 | 34 | 25 | 9 | 4 |
+| history26 | signal | 933 | 903 | 72 | 29 | 40 | 0 | 0 | 0 | 3 | 42 | 29 | 33 | 6 | 9 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

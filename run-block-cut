@@ -321,6 +321,10 @@ elif [[ "${1:-}" == "--component-fit" ]]; then
     script=dense_three_component_fit.py
     ram=1650m
     shift
+elif [[ "${1:-}" == "--readout-fit" ]]; then
+    script=dense_three_plane_fit.py
+    ram=1600m
+    shift
 elif [[ "${1:-}" == "--confirmation" ]]; then
     script=dense_three_wording_fresh.py
     ram=5g

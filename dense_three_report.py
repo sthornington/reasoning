@@ -61,6 +61,7 @@ import dense_three_nuisance_report as nuisance
 import dense_three_offset_report as offsets
 import dense_three_opening as opening
 import dense_three_phase_report as phase_study
+import dense_three_plane_report as plane_study
 import dense_three_preference_report as preference_study
 import dense_three_prefix_report as prefixes
 import dense_three_premature_report as stop_test
@@ -192,6 +193,7 @@ def milestones():
     yield from prompt_history.milestones()
     yield from relearn.milestones()
     yield from wording_check.milestones()
+    yield from plane_study.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -524,4 +526,5 @@ def report():
         *prompt_history.report(),
         *relearn.report(),
         *wording_check.report(),
+        *plane_study.report(),
     ]
