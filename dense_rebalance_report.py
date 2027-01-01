@@ -94,6 +94,7 @@ import dense_scale_factorial_report as factorial_report
 import dense_scale_feedback_report as feedback_report
 import dense_scale_inherit_report as inherit_report
 import dense_scale_location_report as scale_position
+import dense_scale_lookup_report as lookup
 import dense_scale_memory_report as memory_report
 import dense_scale_minimax_report as minimax_report
 import dense_scale_offset_held as offset_held
@@ -155,6 +156,7 @@ import dense_switch_reason_controls as guarded_controls
 import dense_switch_repeat_report as repeat_reader
 import dense_switch_report as answer_forms
 import dense_switch_steps_report as step_guards
+import dense_three_report as three
 import dense_value_binding as value_binding
 import dense_value_draw_report as value_draw
 import dense_value_lesson as value_lesson
@@ -468,6 +470,8 @@ def report():
         *serving.report(),
         *source_card.report(),
         *card_map.report(),
+        *lookup.report(),
+        *three.report(),
         *inherit_report.report(),
         *premise_exchange.report(),
     ]

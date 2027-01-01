@@ -7,6 +7,7 @@ import subprocess
 import time
 from dataclasses import dataclass
 from datetime import datetime
+from functools import cache
 from pathlib import Path
 
 from inquiry import write
@@ -29,6 +30,15 @@ class Work:
 
 def ready(p):
     return p.is_file() and p.stat().st_size > 0
+
+
+def lookup_schedule(trial):
+    # The file choices depend only on width. Resolve them once per plan,
+    # without caching any files or checks in the actual experiment runner.
+    schedule = trial.j.d.previous.isolate(trial)
+    schedule.fit = trial.j.d.previous.isolate(trial.fit)
+    schedule.fit.arms = cache(trial.fit.arms)
+    return schedule
 
 
 def sequence_jobs():
@@ -759,6 +769,9 @@ def sequence_jobs():
                             import dense_scale_inherit_fit as inherit_fit
                             import dense_scale_inherit_trial as inherit_trial
                             import dense_scale_location_trial
+                            import dense_scale_lookup_fit as lookup_fit
+                            import dense_scale_lookup_trace as lookup_trace
+                            import dense_scale_lookup_trial as lookup_driver
                             import dense_scale_memory_broad as memory_broad
                             import dense_scale_memory_confirm as memory_repeat
                             import dense_scale_memory_trial as next_memory
@@ -884,6 +897,8 @@ def sequence_jobs():
                             import dense_thought_free
                             import dense_thought_target
                             import dense_thought_trial
+                            import dense_three_replication as three_replication
+                            import dense_three_trial as three_trial
                             import dense_threshold
                             import dense_tile_calibrate
                             import dense_tile_check
@@ -1887,12 +1902,29 @@ def sequence_jobs():
                                             yield from review_jobs[5:7]
                                             serving = list(serve_choice.jobs())
                                             yield from serving[:7]
+                                            lookup_jobs = list(lookup_trace.jobs())
+                                            lookup_trial = lookup_schedule(lookup_driver)
+                                            yield from lookup_fit.jobs()
+                                            yield from lookup_jobs[:5]
+                                            yield from serving[7:8]
+                                            yield from three_replication.jobs()
+                                            yield from lookup_trial.jobs(lookup_trace.WIDE, lookup_trial.HELD)
+                                            yield from lookup_jobs[5:]
+                                            yield three_trial.w.job()
+                                            yield from three_trial.jobs(three_trial.DIRECT)
+                                            yield from serving[8:10]
+                                            yield from lookup_trial.jobs(lookup_trace.SMALL, lookup_trial.HELD)
+                                            yield from lookup_trial.jobs(lookup_trace.WIDE, lookup_trial.service.SERVED)
+                                            yield from three_trial.jobs(three_trial.TOOLS)
                                             yield from card_checks[4:6]
-                                            yield from serving[7:10]
                                             yield from swaps[4:]
+                                            yield from lookup_trial.jobs(lookup_trace.SMALL, lookup_trial.service.SERVED)
                                             yield from review_jobs[7:9]
                                             yield from serving[10:]
+                                            yield from three_trial.jobs(three_trial.LONG)
+                                            yield from lookup_trial.jobs(lookup_trace.WIDE, lookup_trial.service.ALONE)
                                             yield from review_jobs[9:]
+                                            yield from lookup_trial.jobs(lookup_trace.SMALL, lookup_trial.service.ALONE)
                                             yield from inherit_trial.jobs()
                                             yield from card_checks[2:4]
                                             yield from card_checks[6:]

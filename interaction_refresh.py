@@ -9,6 +9,7 @@ import dense_scale_context_report as context
 import dense_scale_context_subjects as subjects
 import dense_scale_factor_fresh_report as fresh
 import dense_scale_inherit_report as inherit_report
+import dense_scale_lookup_report as lookup
 import dense_scale_operator_report as operator_report
 import dense_scale_response_positions_report as positions
 import dense_scale_response_report as response
@@ -25,6 +26,7 @@ import dense_scale_verdict_tools_report as proposal_tools
 import dense_scale_work_suffix_report as suffix
 import dense_scale_work_swap_report as work_swap
 import dense_switch_exchange_report as exchange
+import dense_three_report as three
 import numerical_refresh
 
 
@@ -55,6 +57,8 @@ def milestones():
     yield from serving.milestones()
     yield source_card.card.READY
     yield from card_map.milestones()
+    yield from lookup.milestones()
+    yield from three.milestones()
     yield from inherit_report.milestones()
     control = operator_report.trial
     for m in control.ORDER:
@@ -116,6 +120,8 @@ def update(root):
             + serving.report()
             + source_card.report()
             + card_map.report()
+            + lookup.report()
+            + three.report()
             + inherit_report.report()
         )
         after = render(text, rows)

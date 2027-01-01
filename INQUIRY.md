@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[The 2.28B student carries a more useful decision signal at layer 13](#does-separating-the-instruction-from-the-answer-code-help).** Separating the instruction from the answer code raised complete sets from 18 to 31 and 18 to 27 on two additional draws. These were forced choices on saved activations. Gains were confined to ordering and parcel arithmetic.
+
+**[Serving alone changed which searches the original model solved](#can-serving-alone-change-a-search).** Running one request at a time without caching matched all 192 first tokens from our activation probe. It retained 28 of the teacher’s searches against 31 for cached batches.
+
 **[An irrelevant card made the 2.63B student answer before searching](#can-an-extra-card-make-the-student-skip-a-lookup).** With an extra card first, the student answered early on 69 of 72 held prompts and 21 of 72 search replays. An equally long service note produced 9 and 1. The earlier weight edit [did not recover completed searches](#did-protecting-evidence-recover-completed-searches). [See the layer exchanges](#where-does-the-model-decide-to-skip-the-lookup).
 
 **[We cut another 348 million parameters and tested whether the same channels still worked](#does-keeping-the-same-channels-preserve-a-learned-correction).** Copying the surviving rows left 98.86% of the error of making no change. Fitting from the smaller model’s activations brought that down to 40.34%. Keeping the original channel alignment during fitting did slightly worse on both panels. These numbers measure an internal correction.
@@ -2510,6 +2514,23 @@ The first three columns count answers or sets that both teacher and student solv
 
 The ordering task accounted for 60 of Copy’s 62 work limits and used 48,279 tokens, up from 12,556 for Zero. The files had the same allowance and used very different amounts of computation. Across the 93 four-answer sets solved by the teacher, the count with only one of the two instructions solved rose from 10 to 39. The final reload reproduced Zero’s 384 answers and lengths exactly. Copy failed the prespecified joint comparison at this allowance. We [separated generating the work from reading it](#did-the-loss-follow-the-work-or-the-reader) to locate the problem.
 
+### Does separating the instruction from the answer code help?
+
+**At layer 13 of the 2.28B model, yes for two kinds of problem.** A reader learned three separate scores from 288 training examples. One describes the answer implied by the premise using the 120B teacher’s decision. The others represent the direction of the question and which answer label means yes. An earlier reader combined the last two. We used the same stored activations to predict the binary answer with both methods.
+
+Both methods picked layer 17 using training examples alone. We noticed layer 13 while exploring two earlier panels. It improved complete sets from 18 to 28 and from 16 to 28 there. We froze both layers and tested the same readers on two additional panels with existing 120B answers. The panels had not been used to choose these readers. A complete set requires both answers after changing the premise under both instructions.
+
+| Panel | Layer | Two scores | Three scores | Teacher sets | Gained | Lost | 95% interval for change |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Factor | 13 | 18 | 31 | 93 | 14 | 1 | +5 to +20 |
+| Review | 13 | 18 | 27 | 91 | 10 | 1 | +3 to +15 |
+| Factor | 17 | 19 | 18 | 93 | 1 | 2 | −4 to +2 |
+| Review | 17 | 21 | 20 | 91 | 0 | 1 | −3 to 0 |
+
+Each panel has 32 underlying problems. We resampled whole problems within each task family, keeping all three answer codes together. At layer 13, retained premise reversals also rose from 61 to 77 and from 62 to 75. Giving the same training answers with an alternative factorization retained only one and five complete sets. **Neither reader at layer 13 completed a single inventory or routing set.** All gains came from ordering and parcel arithmetic.
+
+These are forced choices from recorded states. The student did not generate these answers independently. The [protocol](ACTIVATIONS.md#does-separating-the-instruction-from-the-answer-code-transfer) and [full table](reports/cognition.md) include the other controls.
+
 ### Does keeping the same channels preserve a learned correction?
 
 **The original channel locations did not help on either diagnostic panel.** The 2.28B student kept 13 of the 21 channel groups at the edited layer. In every other reduced layer its channels are also a subset of the 2.63B file’s. We know exactly where to put the weights that survive. Their inputs have changed because all the earlier layers are smaller too.
@@ -2583,6 +2604,28 @@ We replayed each prompt with the extra record first. On Held, 60 cases started w
 
 The [exchange protocol](ACTIVATIONS.md#where-does-a-third-card-become-a-premature-decision) required reversals in both directions. Restoring the original state restored all vocabulary scores exactly. This is a causal test on two prompts per case. An independently deployable file cannot rely on having the note prompt available. The [aggregate tables](reports/cognition.md) separate placements and layers.
 
+### Did the permanent lookup edit work?
+
+**It changed when the model starts a search, but the combined edit failed the test.** We used only training prompts to turn the [layer 24 exchange](#where-does-the-model-decide-to-skip-the-lookup) into changes to layer 25. An unused adapter slot raised the scores for both sources together. A separate adjustment favored whichever source the model predicted was needed. Each reloaded 2.63B file occupied exactly 1,247,893,632 bytes. No donor prompt was available at inference.
+
+We tested twelve other names, each with two question directions. Every group of four contained three cases that needed a lookup and one that already had the evidence. The original file repeated the same scores after the edits were removed.
+
+| Extra card placement | Edit | Lookup starts of 72 | Right source of 72 | Right verdict of 24 | All four of 24 |
+|---|---|---:|---:|---:|---:|
+| First | Original | 3 | 3 | 13 | 0 |
+| First | Lookup only | 41 | 21 | 13 | 0 |
+| First | Source only | 36 | 27 | 9 | 0 |
+| First | Both | 60 | 32 | 9 | 2 |
+| First | Source plus mean increase | 65 | 35 | 9 | 2 |
+| Last | Original | 7 | 6 | 14 | 0 |
+| Last | Lookup only | 33 | 18 | 12 | 0 |
+| Last | Source only | 42 | 28 | 1 | 0 |
+| Last | Both | 60 | 33 | 0 | 0 |
+
+The lookup-only edit retained all 13 correct verdicts with the card first. With the card last, it lost two. The combined edit matched the mean control on complete groups with the card first, then lost every previously correct verdict with the card last. On 168 other completed histories the combined edit gained one correct decision and lost 22. The source-only edit lost 23. Changing the relative scores of the two lookup tokens also changes whether either of them beats the answer tokens.
+
+The largest estimated score change on the 1,272 protected training positions was just 0.0036 for the combined edit. That protection did not transfer. These counts score the **first token**. The [protocol](ACTIVATIONS.md#can-a-final-projection-preserve-the-decision-to-look-up-evidence) requires separate autonomous searches with correct arguments, evidence and decisions.
+
 ### Did protecting evidence recover completed searches?
 
 **No. The revised file, Evidence, completed 29 searches that the teacher solved. Guide completed 30 and the original 2.63B student completed 31.** The 89% reduction in the edit’s squared effect on held evidence histories did not predict successful searches.
@@ -2600,6 +2643,23 @@ Zero and Guide repeated all earlier records exactly. Of five previously successf
 Compared with Guide, Evidence gained two searches by correcting the first source choice. It lost one on the source choice and two at the final verdict. The student had access to the same simulated tools, source records and reading controls throughout. The [aggregate tables](reports/cognition.md) include each comparison.
 
 On the separate 24-token direct-answer draws, Evidence solved 204 and 213 of 384 questions. Guide solved 201 and 213. Requiring all four related answers to be right, Evidence solved three sets on the first draw and two on the second. Guide solved four and two.
+
+### Can serving alone change a search?
+
+**Yes. The original student completed 31 teacher searches with cached batches, 29 with uncached batches and 28 with single uncached requests.** On the same 192 opening prompts the first tokens disagreed with our activation probe 11, nine and zero times respectively. All 192 sets of prompt tokens matched the native tokenizer. Using the exact server tokens in the probe reproduced every stored score and winner for the original student and Guide.
+
+| Twelve requests at once | Teacher searches of 188 | Teacher readings of 48 | Opening tokens changed by disabling reuse |
+|---|---:|---:|---:|
+| Original, cached | 31 | 17 | — |
+| Original, uncached | 29 | 18 | 10 |
+| Guide, cached | 30 | 18 | — |
+| Guide, uncached | 29 | 17 | 9 |
+| Evidence, cached | 29 | 18 | — |
+| Evidence, uncached | 28 | 17 | 8 |
+
+Every original action and token count repeated in the cached runs. On the original file alone, turning off reuse gained one successful teacher search and lost three. Moving to single uncached requests gained two and lost five relative to the original cached batches. The models had the same tools, budgets and opening questions. Later requests depended on their own actions.
+
+Only one of the twelve source switches from the original to Guide with caching repeated in uncached batches. Changing how requests run can affect which decisions we attribute to an edit. We have not isolated a particular numerical operation. See the [serving protocol](ACTIVATIONS.md#does-serving-change-the-apparent-effect-of-an-edit).
 
 ### Do the actual search losses follow the same pattern?
 

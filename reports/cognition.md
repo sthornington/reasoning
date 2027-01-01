@@ -73351,6 +73351,38 @@ Among 187 requests where both serving runs called a source first, the single-pro
 | guide | evidence | gained | 2 | 0 | 0 | 0 |
 | guide | evidence | other | 0 | 0 | 0 | 0 |
 
+**Does serving change the apparent effect of an edit?** [Protocol](ACTIVATIONS.md#does-serving-change-the-apparent-effect-of-an-edit). Served repeats the original twelve simultaneous requests with caching. Cold disables reuse for twelve. Alone uses one uncached request at a time. Warm uses one with caching. All keep twelve slots. The native tokenizer matched all 192 server search prefixes. Replaying the exact IDs reproduced every recorded Zero and Guide score and winner byte for byte.
+
+Reused counts search openings with at least one cached token. A and B count unrestricted first-token disagreements with native replay out of 72 and 120. Changed compares all 192 openings with Served for the same file. Searches and readings count completed teacher successes with autonomous follow-up calls.
+
+| Policy | File | Reused | A | B | Disagree | Changed | Search of 188 | Read of 48 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| served | zero | 182 | 2 | 9 | 11 | 0 | 31 | 17 |
+| served | guide | 182 | 3 | 7 | 10 | 0 | 30 | 18 |
+| served | evidence | 182 | 4 | 4 | 8 | 0 | 29 | 18 |
+| cold | zero | 0 | 1 | 8 | 9 | 10 | 29 | 18 |
+| cold | guide | 0 | 3 | 4 | 7 | 9 | 29 | 17 |
+| cold | evidence | 0 | 1 | 5 | 6 | 8 | 28 | 17 |
+| alone | zero | 0 | 0 | 0 | 0 | 11 | 28 | 17 |
+
+Within the same file, which teacher successes changed relative to Served?
+
+| Policy | File | Search gained | Search lost | Read gained | Read lost |
+|---|---|---:|---:|---:|---:|
+| cold | zero | 1 | 3 | 1 | 0 |
+| cold | guide | 2 | 3 | 0 | 1 |
+| cold | evidence | 3 | 4 | 0 | 1 |
+| alone | zero | 2 | 5 | 0 | 0 |
+
+Compare each weight edit with Zero under the same policy. A switch requires the first tokens to be different source commands. Original counts those switches in Served. Repeated requires matching both endpoints on the same request. Gained and lost count completed teacher tasks.
+
+| Policy | File | Original | Switches | Repeated | New | Search gained | Search lost | Read gained | Read lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| served | guide | 12 | 12 | 12 | 0 | 4 | 5 | 1 | 0 |
+| served | evidence | 9 | 9 | 9 | 0 | 2 | 4 | 1 | 0 |
+| cold | guide | 12 | 3 | 1 | 2 | 3 | 3 | 0 | 1 |
+| cold | evidence | 9 | 2 | 1 | 1 | 2 | 3 | 0 | 1 |
+
 **Does one more irrelevant card trigger an answer?** [Protocol](ACTIVATIONS.md#can-an-irrelevant-third-card-make-the-student-answer-early). The card-specific prediction passed. All prompts require a lookup. Zero saw two cards, an extra unrelated card or an equally long service note with the same name, month and number as the extra card. First and Last specify where the new record appears relative to the two cards. Held originally had the extra card first. Search B originally had two. Each row uses the same 72 prompts within the panel.
 
 Early counts YES or NO. FACT and WEB count the first token of each command. Correct requires that token to start the right command. These are single-prompt replays. We did not score a key or complete a search here.
@@ -73415,6 +73447,91 @@ Among the same flips, how many began the correct source command after swapping o
 | Search B | first | 5 | 20 | 10 | 5 | 1 | 13 |
 | Held | first | 24 | 60 | 0 | 0 | 37 | 38 |
 | Search B | first | 24 | 20 | 1 | 3 | 13 | 13 |
+
+**Can a final projection preserve the decision to look up evidence?** [Protocol](ACTIVATIONS.md#can-a-final-projection-preserve-the-decision-to-look-up-evidence). Lookup targets the change caused by a final-position swap at layer 24. Source targets the correct source margin. Both combines these at layer 25. Mean and Shift replace only the lookup targets. Copy transfers the larger student's lookup weights with the smaller student's source fit.
+
+Training diagnostics on the serialized factors. First two columns give squared error relative to no change. Verdict max measures the largest unintended change to YES or NO on training lookup histories. Guard max and RMS cover all four scores on 1,272 protected positions. All use the original normalization. Lower is better.
+
+At zero, each file has 2,627,227,392 parameters and 1,247,893,632 bytes. The final-position intervention increased the lookup margin on 72 of 72 lookup cases. The condition number of the source solve was 11.41.
+
+| Edit | Lookup error | Source error | Verdict max | Guard max | Guard RMS |
+|---|---:|---:|---:|---:|---:|
+| lookup | 0.002660 | 0.999999 | 0.000016 | 0.001863 | 0.000490 |
+| source | 1.000509 | 0.000983 | 0.000966 | 0.002578 | 0.000809 |
+| both | 0.002663 | 0.000983 | 0.000966 | 0.003592 | 0.001025 |
+| mean | 0.093913 | 0.000983 | 0.000966 | 0.003033 | 0.000829 |
+| shift | 0.158686 | 0.000983 | 0.000966 | 0.003755 | 0.000915 |
+
+At zero the combined edit failed the held quartet requirement. Reopening the original adapter reproduced every recorded action score and winner. Each row has 72 prompts requiring lookup and 24 requiring a verdict. Right requires the correct opening token. Four counts all four correct in a linked set. Gains and losses are against Original. These are single-prompt replays.
+
+| Edit | Condition | Lookup | Right | Verdict | Lost verdict | Four | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| original | two | 49 | 14 | 13 | 0 | 0 | 0 | 0 |
+| original | card first | 3 | 3 | 13 | 0 | 0 | 0 | 0 |
+| original | note first | 63 | 41 | 14 | 0 | 0 | 0 | 0 |
+| original | card last | 7 | 6 | 14 | 0 | 0 | 0 | 0 |
+| original | note last | 19 | 12 | 11 | 0 | 0 | 0 | 0 |
+| lookup | two | 44 | 13 | 13 | 1 | 0 | 0 | 0 |
+| lookup | card first | 41 | 21 | 13 | 0 | 0 | 0 | 0 |
+| lookup | note first | 58 | 39 | 15 | 0 | 0 | 0 | 0 |
+| lookup | card last | 33 | 18 | 12 | 2 | 0 | 0 | 0 |
+| lookup | note last | 41 | 18 | 9 | 3 | 1 | 1 | 0 |
+| source | two | 51 | 44 | 7 | 6 | 3 | 3 | 0 |
+| source | card first | 36 | 27 | 9 | 4 | 0 | 0 | 0 |
+| source | note first | 67 | 45 | 7 | 7 | 3 | 3 | 0 |
+| source | card last | 42 | 28 | 1 | 13 | 0 | 0 | 0 |
+| source | note last | 39 | 26 | 1 | 10 | 0 | 0 | 0 |
+| both | two | 51 | 46 | 9 | 5 | 4 | 4 | 0 |
+| both | card first | 60 | 32 | 9 | 4 | 2 | 2 | 0 |
+| both | note first | 66 | 43 | 9 | 5 | 2 | 2 | 0 |
+| both | card last | 60 | 33 | 0 | 14 | 0 | 0 | 0 |
+| both | note last | 48 | 29 | 1 | 10 | 0 | 0 | 0 |
+| mean | two | 52 | 45 | 8 | 6 | 3 | 3 | 0 |
+| mean | card first | 65 | 35 | 9 | 4 | 2 | 2 | 0 |
+| mean | note first | 67 | 44 | 9 | 5 | 3 | 3 | 0 |
+| mean | card last | 62 | 32 | 0 | 14 | 0 | 0 | 0 |
+| mean | note last | 52 | 29 | 2 | 9 | 0 | 0 | 0 |
+| shift | two | 55 | 48 | 8 | 6 | 3 | 3 | 0 |
+| shift | card first | 67 | 35 | 8 | 5 | 1 | 1 | 0 |
+| shift | note first | 70 | 46 | 8 | 6 | 3 | 3 | 0 |
+| shift | card last | 67 | 35 | 0 | 14 | 0 | 0 | 0 |
+| shift | note last | 50 | 29 | 1 | 10 | 0 | 0 | 0 |
+
+Other completed histories. A correct decision requires the specific YES or NO token.
+
+| Edit | Right of 168 | Gained | Lost |
+|---|---:|---:|---:|
+| original | 89 | 0 | 0 |
+| lookup | 88 | 1 | 2 |
+| source | 67 | 1 | 23 |
+| both | 68 | 1 | 22 |
+| mean | 70 | 1 | 20 |
+| shift | 68 | 1 | 22 |
+
+**Does separating the instruction from the answer code transfer?** [Protocol](ACTIVATIONS.md#does-separating-the-instruction-from-the-answer-code-transfer). Forced choices at 2.28B on two additional draws. Layer 17 was selected on training data. Layer 13 was selected on earlier diagnostic panels. Both were fixed before these two draws. The teacher row is the denominator. The other rows count retained successes. Family columns count complete sets. Gained and lost compare three factors with two.
+
+| Draw | Layer | Reader | Answers | Reversals | Four | inventory | order | parcel | route | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| factor | 13 | teacher | 381 | 189 | 93 | 24 | 24 | 24 | 21 |  |  |
+| factor | 13 | direct | 198 | 26 | 0 | 0 | 0 | 0 | 0 |  |  |
+| factor | 13 | two | 235 | 61 | 18 | 0 | 2 | 16 | 0 |  |  |
+| factor | 13 | three | 265 | 77 | 31 | 0 | 12 | 19 | 0 | 14 | 1 |
+| factor | 13 | recoded | 195 | 22 | 1 | 0 | 0 | 1 | 0 |  |  |
+| factor | 17 | teacher | 381 | 189 | 93 | 24 | 24 | 24 | 21 |  |  |
+| factor | 17 | direct | 202 | 26 | 3 | 0 | 0 | 3 | 0 |  |  |
+| factor | 17 | two | 236 | 66 | 19 | 0 | 2 | 17 | 0 |  |  |
+| factor | 17 | three | 231 | 54 | 18 | 0 | 1 | 17 | 0 | 1 | 2 |
+| factor | 17 | recoded | 193 | 39 | 0 | 0 | 0 | 0 | 0 |  |  |
+| review | 13 | teacher | 379 | 187 | 91 | 24 | 24 | 24 | 19 |  |  |
+| review | 13 | direct | 203 | 30 | 1 | 0 | 0 | 1 | 0 |  |  |
+| review | 13 | two | 231 | 62 | 18 | 0 | 2 | 16 | 0 |  |  |
+| review | 13 | three | 258 | 75 | 27 | 0 | 8 | 19 | 0 | 10 | 1 |
+| review | 13 | recoded | 194 | 26 | 5 | 0 | 5 | 0 | 0 |  |  |
+| review | 17 | teacher | 379 | 187 | 91 | 24 | 24 | 24 | 19 |  |  |
+| review | 17 | direct | 206 | 34 | 8 | 0 | 0 | 8 | 0 |  |  |
+| review | 17 | two | 238 | 68 | 21 | 0 | 1 | 20 | 0 |  |  |
+| review | 17 | three | 236 | 57 | 20 | 0 | 0 | 20 | 0 | 0 | 1 |
+| review | 17 | recoded | 201 | 35 | 2 | 0 | 2 | 0 | 0 |  |  |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
