@@ -1013,6 +1013,7 @@ def sequence_jobs():
                             import dense_three_translate_trace as translate_trace
                             import dense_three_translate_trial as translate_trial
                             import dense_three_trial as three_trial
+                            import dense_three_weather_replay as weather_replay
                             import dense_three_width as bridge_width
                             import dense_three_word_fit as word_fit
                             import dense_three_word_patch as word_patch
@@ -2184,6 +2185,7 @@ def sequence_jobs():
                                             yield selection_trial.fit.job()
                                             yield preference_trial.fresh.job()
                                             yield from request_trial.jobs(request_trial.DIRECT)
+                                            yield from weather_replay.jobs()
                                             yield from request_trial.jobs(request_trial.TOOLS)
                                             yield from preference_trial.jobs(preference_trial.NEW)
                                             yield preference_trial.fresh.reference_job()

@@ -57,6 +57,7 @@ import dense_three_topic_report as topic
 import dense_three_transfer_report as transfer
 import dense_three_translate_report as translate
 import dense_three_trial as t
+import dense_three_weather_report as weather_study
 import dense_three_wind_alias_report as wind_alias
 import dense_three_word_report as wording_transfer
 from dense_channel_report import table
@@ -126,6 +127,7 @@ def milestones():
     yield from name_study.milestones()
     yield from preference_study.milestones()
     yield from selection_study.milestones()
+    yield from weather_study.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -425,4 +427,5 @@ def report():
         *name_study.report(),
         *preference_study.report(),
         *selection_study.report(),
+        *weather_study.report(),
     ]
