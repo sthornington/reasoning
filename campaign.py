@@ -962,6 +962,7 @@ def sequence_jobs():
                             import dense_three_gap_repair as late_repair
                             import dense_three_gap_states as delivery_states
                             import dense_three_gap_tools as delivery_tools
+                            import dense_three_gap_transplant as late_transfer
                             import dense_three_gap_trial as delivery_gap
                             import dense_three_gate as three_gate
                             import dense_three_gate_capture as gate_capture
@@ -2240,6 +2241,7 @@ def sequence_jobs():
                                             yield budget_teacher.job(budget_teacher.EXAM)
                                             yield from delivery_gap.jobs(delivery_gap.STOCK)
                                             yield from late_repair.jobs(late_repair.STOCK)
+                                            yield from late_transfer.jobs()
                                             yield from removal_transfer.jobs(removal_transfer.KNOWN)
                                             yield from removal_transfer.jobs(removal_transfer.CHANGED)
                                             yield from removal_transfer.jobs(removal_transfer.STOCK)

@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 589.6 MB student kept 241 of 253 parent successes after a four-block cut.](#can-we-recover-those-answers-without-putting-the-blocks-back)** On the same 384 diagnostic prompts it solved 252 in total, up from one before repair. It retained 187 of the direct 120B teacher’s 295 successes. The smaller file still has to pass broader tests.
+**[The 589.6 MB student kept 588 correct answers and repeated 528 mistakes.](#did-the-smaller-file-keep-the-same-mistakes)** On 32 new problems, the [four-block cut and repair](#can-we-recover-those-answers-without-putting-the-blocks-back) preserved 98.2% of the larger student’s correct replies. Neither solved any of the 96 presentations consistently across changes in evidence, instructions and answer codes.
 
 ## How the student reached 712.7 MB
+
+**[The 589.6 MB student kept 241 of 253 parent successes after a four-block cut.](#can-we-recover-those-answers-without-putting-the-blocks-back)** On the same 384 diagnostic prompts it solved 252 in total, up from one before repair. It retained 187 of the direct 120B teacher’s 295 successes. The smaller file still has to pass broader tests.
 
 **[The smaller deployment preserved all 384 internal comparisons and lost 252 correct replies.](#what-happens-if-we-remove-the-blocks-after-the-decision)** Removing four blocks cut the file from 712.7 to 589.6 MB. A stronger output signal helped the original model and failed to rescue the cut. [The 24-token teacher also struggled when we reversed the instruction.](#does-the-student-use-the-amount-removed)
 
@@ -2997,6 +2999,24 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did the smaller file keep the same mistakes?
+
+**The repair retained 588 of the larger student’s 599 correct answers. It also repeated 528 of its 539 valid wrong answers.** On 32 new problems, cutting four blocks and repairing the last one preserved much of the student’s behavior. Its most important weakness survived too. Neither student could solve a single presentation across all changes in evidence, instructions and answer codes.
+
+We tested each problem in three presentations. Each presentation required twelve answers, giving 1,152 prompts. These are related observations. The [replication](ACTIVATIONS.md#does-the-smaller-repair-work-on-new-ordering-and-route-problems) included comparing parcels, subtracting from an inventory, ordering and finding routes.
+
+| File | Correct of 1,152 | Both evidence states correct of 576 | Both instructions correct of 288 | All twelve correct of 96 |
+|---|---:|---:|---:|---:|
+| Thought, 712.7 MB | 599 | 54 | 4 | 0 |
+| Short, 589.6 MB | 6 | 0 | 0 | 0 |
+| Late, 589.6 MB | 600 | 53 | 4 | 0 |
+| Tokens, 589.6 MB | 594 | 58 | 6 | 0 |
+| Permuted, 589.6 MB | 323 | 26 | 3 | 0 |
+
+Late lost 11 correct replies and gained 12. It lost nine correct evidence reversals and gained eight. The net score hides these losses. Late used 889.1 MiB of peak process memory and took 15.05 ms per request. Thought used 1,006.5 MiB and took 18.18 ms in the same instrumented test. Both used the same command output weights. Restoring Thought reproduced all 1,152 replies.
+
+[Results by task](reports/cognition.md#does-the-smaller-repair-work-on-new-ordering-and-route-problems) include each repair and the shuffled control. A [follow-up](ACTIVATIONS.md#can-the-final-repair-transfer-to-a-different-comparison-without-fitting-again) moves the saved repairs to a student with a different comparison at block 13. It uses the same new problems without refitting.
 
 ### Can we recover those answers without putting the blocks back?
 

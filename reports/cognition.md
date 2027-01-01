@@ -79345,6 +79345,116 @@ Model and adapter parameters. File bytes include the command head and output vec
 | pilot | tokens | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.2 | 15.96 |
 | pilot | permuted | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.1 | 16.78 |
 
+**Does the smaller repair work on new ordering and route problems?** [Protocol](ACTIVATIONS.md#does-the-smaller-repair-work-on-new-ordering-and-route-problems).
+
+<a id="does-the-smaller-repair-work-on-new-ordering-and-route-problems"></a>
+
+All student files reproduced the earlier comparison signal on every prompt. Restoring the parent reproduced all 1,152 generated replies. The instances and order are fresh. Task templates are shared with an earlier test.
+
+New draw of eight underlying problems per task. Each has three presentations with two evidence states, two instructions and three response codes. Reverse needs both states correct. Both requires reversals in both instructions. Complete requires all twelve answers for that presentation.
+
+| Task | File | N | Valid | Right | Reverse | Both | Complete |
+|---|---|---:|---:|---:|---:|---:|---:|
+| parcel | thought | 288 | 282 | 169 | 26 | 3 | 0 |
+| parcel | late | 288 | 272 | 163 | 21 | 2 | 0 |
+| parcel | tokens | 288 | 287 | 168 | 26 | 4 | 0 |
+| parcel | permuted | 288 | 177 | 104 | 12 | 2 | 0 |
+| parcel | short | 288 | 2 | 1 | 0 | 0 | 0 |
+| inventory | thought | 288 | 287 | 145 | 5 | 1 | 0 |
+| inventory | late | 288 | 288 | 146 | 6 | 1 | 0 |
+| inventory | tokens | 288 | 288 | 142 | 6 | 1 | 0 |
+| inventory | permuted | 288 | 109 | 56 | 1 | 0 | 0 |
+| inventory | short | 288 | 0 | 0 | 0 | 0 | 0 |
+| order | thought | 288 | 288 | 141 | 13 | 0 | 0 |
+| order | late | 288 | 288 | 145 | 16 | 1 | 0 |
+| order | tokens | 288 | 288 | 142 | 18 | 1 | 0 |
+| order | permuted | 288 | 205 | 101 | 12 | 1 | 0 |
+| order | short | 288 | 2 | 0 | 0 | 0 | 0 |
+| route | thought | 288 | 281 | 144 | 10 | 0 | 0 |
+| route | late | 288 | 288 | 146 | 10 | 0 | 0 |
+| route | tokens | 288 | 288 | 142 | 8 | 0 | 0 |
+| route | permuted | 288 | 130 | 62 | 1 | 0 | 0 |
+| route | short | 288 | 11 | 5 | 0 | 0 | 0 |
+
+Changes from the 19-block parent Thought. Low and High are the middle 95% of net changes from resampling eight underlying problems per task. Gains do not cancel lost cases when assessing preservation.
+
+| Task | Unit | File | Parent | Kept | Missed | Gained | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parcel | answer | late | 169 | 161 | 8 | 2 | -6 | -11 | -2 |
+| parcel | answer | tokens | 169 | 159 | 10 | 9 | -1 | -6 | 4 |
+| parcel | answer | permuted | 169 | 98 | 71 | 6 | -65 | -73 | -57 |
+| parcel | answer | short | 169 | 1 | 168 | 0 | -168 | -176 | -159 |
+| parcel | reversal | late | 26 | 20 | 6 | 1 | -5 | -9 | -1 |
+| parcel | reversal | tokens | 26 | 20 | 6 | 6 | 0 | -6 | 5 |
+| parcel | reversal | permuted | 26 | 8 | 18 | 4 | -14 | -21 | -6 |
+| parcel | reversal | short | 26 | 0 | 26 | 0 | -26 | -34 | -16 |
+| parcel | both | late | 3 | 2 | 1 | 0 | -1 | -3 | 0 |
+| parcel | both | tokens | 3 | 2 | 1 | 2 | 1 | -2 | 4 |
+| parcel | both | permuted | 3 | 1 | 2 | 1 | -1 | -4 | 2 |
+| parcel | both | short | 3 | 0 | 3 | 0 | -3 | -6 | -1 |
+| parcel | complete | late | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parcel | complete | tokens | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parcel | complete | permuted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parcel | complete | short | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | answer | late | 145 | 145 | 0 | 1 | 1 | 0 | 3 |
+| inventory | answer | tokens | 145 | 140 | 5 | 2 | -3 | -6 | -1 |
+| inventory | answer | permuted | 145 | 54 | 91 | 2 | -89 | -96 | -80 |
+| inventory | answer | short | 145 | 0 | 145 | 0 | -145 | -149 | -141 |
+| inventory | reversal | late | 5 | 5 | 0 | 1 | 1 | 0 | 3 |
+| inventory | reversal | tokens | 5 | 5 | 0 | 1 | 1 | 0 | 3 |
+| inventory | reversal | permuted | 5 | 1 | 4 | 0 | -4 | -8 | -1 |
+| inventory | reversal | short | 5 | 0 | 5 | 0 | -5 | -9 | -1 |
+| inventory | both | late | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | tokens | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | permuted | 1 | 0 | 1 | 0 | -1 | -3 | 0 |
+| inventory | both | short | 1 | 0 | 1 | 0 | -1 | -3 | 0 |
+| inventory | complete | late | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | complete | tokens | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | complete | permuted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | complete | short | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | answer | late | 141 | 141 | 0 | 4 | 4 | 1 | 8 |
+| order | answer | tokens | 141 | 136 | 5 | 6 | 1 | -2 | 4 |
+| order | answer | permuted | 141 | 100 | 41 | 1 | -40 | -50 | -30 |
+| order | answer | short | 141 | 0 | 141 | 0 | -141 | -146 | -136 |
+| order | reversal | late | 13 | 13 | 0 | 3 | 3 | 1 | 6 |
+| order | reversal | tokens | 13 | 13 | 0 | 5 | 5 | 2 | 7 |
+| order | reversal | permuted | 13 | 11 | 2 | 1 | -1 | -6 | 3 |
+| order | reversal | short | 13 | 0 | 13 | 0 | -13 | -20 | -7 |
+| order | both | late | 0 | 0 | 0 | 1 | 1 | 0 | 3 |
+| order | both | tokens | 0 | 0 | 0 | 1 | 1 | 0 | 3 |
+| order | both | permuted | 0 | 0 | 0 | 1 | 1 | 0 | 3 |
+| order | both | short | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | complete | late | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | complete | tokens | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | complete | permuted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | complete | short | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | answer | late | 144 | 141 | 3 | 5 | 2 | -4 | 8 |
+| route | answer | tokens | 144 | 136 | 8 | 6 | -2 | -7 | 2 |
+| route | answer | permuted | 144 | 57 | 87 | 5 | -82 | -90 | -74 |
+| route | answer | short | 144 | 5 | 139 | 0 | -139 | -150 | -128 |
+| route | reversal | late | 10 | 7 | 3 | 3 | 0 | -5 | 4 |
+| route | reversal | tokens | 10 | 7 | 3 | 1 | -2 | -5 | 0 |
+| route | reversal | permuted | 10 | 1 | 9 | 0 | -9 | -15 | -3 |
+| route | reversal | short | 10 | 0 | 10 | 0 | -10 | -15 | -5 |
+| route | both | late | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | tokens | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | permuted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | short | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | complete | late | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | complete | tokens | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | complete | permuted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | complete | short | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| replication | thought | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.5 | 18.18 |
+| replication | late | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.1 | 15.05 |
+| replication | tokens | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.2 | 15.48 |
+| replication | permuted | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.2 | 19.65 |
+| replication | short | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.2 | 34.65 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

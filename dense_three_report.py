@@ -35,6 +35,7 @@ import dense_three_gain as gain
 import dense_three_gap_fresh_report as fresh_late
 import dense_three_gap_repair as late_repair
 import dense_three_gap_report as delivery_gap
+import dense_three_gap_transplant as late_transfer
 import dense_three_gate_report as gate_study
 import dense_three_gate_trial as gate
 import dense_three_gqa_report as groups
@@ -158,6 +159,7 @@ def milestones():
     yield from delivery_gap.milestones()
     yield from late_repair.milestones()
     yield from fresh_late.milestones()
+    yield from late_transfer.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -473,4 +475,5 @@ def report():
         *delivery_gap.report(),
         *late_repair.report(),
         *fresh_late.report(),
+        *late_transfer.report(),
     ]
