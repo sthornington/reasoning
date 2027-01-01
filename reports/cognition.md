@@ -90024,6 +90024,25 @@ The requested card is present in 768 training and 192 histories per evaluation o
 | shift | Initial | 0 | 0 | 0 | 0 |
 | shift | Reordered | 0 | 0 | 0 | 0 |
 
+**Does the date locator follow a change of field order?** [Protocol](ACTIVATIONS.md#does-the-date-locator-follow-a-change-of-field-order).
+
+<a id="does-the-date-locator-follow-a-change-of-field-order"></a>
+
+Each row covers 192 cases with a requested card. Before and After count positions on that card before and after moving the catalog number ahead of the month. Both requires the correct position in both layouts. Old slot counts choices at the former date position after the change. Mismatch and Equal split After by whether the observation date was wrong. All weights were held fixed. These are positions computed from the recorded activations.
+
+| Locator | Order | Before | After | Both | Gained | Lost | Old slot | Mismatch | Equal |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| match | Initial | 48 | 8 | 0 | 8 | 48 | 0 | 4 | 4 |
+| match | Reordered | 48 | 15 | 15 | 0 | 33 | 0 | 8 | 7 |
+| joint | Initial | 184 | 0 | 0 | 0 | 184 | 188 | 0 | 0 |
+| joint | Reordered | 184 | 0 | 0 | 0 | 184 | 188 | 0 | 0 |
+| lag | Initial | 184 | 0 | 0 | 0 | 184 | 184 | 0 | 0 |
+| lag | Reordered | 184 | 0 | 0 | 0 | 184 | 184 | 0 | 0 |
+| other | Initial | 20 | 0 | 0 | 0 | 20 | 24 | 0 | 0 |
+| other | Reordered | 18 | 0 | 0 | 0 | 18 | 44 | 0 | 0 |
+| shift | Initial | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| shift | Reordered | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

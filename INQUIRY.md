@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 515 MB model improved from 283 to 382 correct replies out of 768.](#can-the-student-find-the-date-on-the-right-card)** It recovered nine teacher successes and lost none in this comparison. The gain came from requesting the right month. A fixed seven-token shortcut tied the learned locator for finding the correct position. [Independent search](#did-the-easier-catalog-requests-help-independent-search) remains a separate test.
+**[Moving the date inside a card dropped the learned locator from 184 of 192 correct positions to zero.](#was-the-student-just-counting-positions)** It kept choosing the old position. On the [original layout](#can-the-student-find-the-date-on-the-right-card), combining reading and copying changes recovered 99 exact replies and nine teacher successes. All 99 were date requests.
 
 ## How the student reached 712.7 MB
+
+**[The 515 MB model improved from 283 to 382 correct replies out of 768.](#can-the-student-find-the-date-on-the-right-card)** It recovered nine teacher successes and lost none in this comparison. The gain came from requesting the right month. A fixed seven-token shortcut tied the learned locator for finding the correct position. [Independent search](#did-the-easier-catalog-requests-help-independent-search) remains a separate test.
 
 **[Looking for repeated activations raised exact replies from 241 to 283 out of 768.](#does-looking-for-repeated-activations-help-the-student-act-on-changed-evidence)** The 515 MB student gained 15 teacher successes and lost 14. It answered both sides of 34 evidence changes correctly, up from zero. [Independent search](#did-the-easier-catalog-requests-help-independent-search) remains the larger test.
 
@@ -3110,6 +3112,20 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Was the student just counting positions?
+
+**Moving the date within each card broke the new locator completely.** We exchanged the sample month and catalog number on both cards, preserved every token count and verified the correct answer was unchanged. We recorded the new activations with the same student and scored the original weights without retraining. Each column counts 192 histories containing the requested card.
+
+| Locator | First order before | First order after | Second order before | Second order after |
+|---|---:|---:|---:|---:|
+| Original date key | 48 | 8 | 48 | 15 |
+| Learned relative position | 184 | 0 | 184 | 0 |
+| Fixed seven-token distance | 184 | 0 | 184 | 0 |
+
+On both orders the learned locator selected the former date position 188 times after the date moved. The fixed-distance rule did so 184 times. The [99 additional correct replies](#can-the-student-find-the-date-on-the-right-card) demonstrate a real effect on that layout, with no evidence that the locator learned a general rule for choosing the right date. This test measures selected positions. It does not score generated answers on the changed layout.
+
+[Paired results and controls](reports/cognition.md#does-the-date-locator-follow-a-change-of-field-order) · [Protocol](ACTIVATIONS.md#does-the-date-locator-follow-a-change-of-field-order).
+
 ### Can the student find the date on the right card?
 
 **The 515 MB student completed 382 of 768 supplied replies, up from 283.** It retained 247 of the teacher’s 510 successes, picking up nine and dropping none relative to the previous activation match. The entire net gain came from date requests. These are the same 384 histories under two record orders.
@@ -3124,7 +3140,16 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 | Complete groups out of 96 | 2 | 4 |
 | Missed teacher successes | 272 | 263 |
 
-The new weights score where to look relative to the requested subject. For each candidate position the model examines how closely the preceding 16 positions resemble the name at two different layers. We used the selected location to decide whether a month matched and to copy the date. The earlier baseline reproduced both orders. Repeated replies and upstream comparison traces matched. The separate reading and copying interventions, remaining controls, rollback and independent sessions are additional checks.
+The new weights score where to look relative to the requested subject. For each candidate position the model examines how closely the preceding 16 positions resemble the name at two different layers. We used the selected location to decide whether a month matched and to copy the date. The earlier baseline reproduced both orders. Repeated replies and upstream comparison traces matched. We ran both changes separately on exactly the same prompts. Editing the copy position left the opening token unchanged in all 768 cases under each reading method. With each copying method fixed, replies with the same opening also had identical continuations.
+
+| Use the new position for | Right opening | Exact dates | All exact | Correct changes | Retained teacher successes |
+|---|---:|---:|---:|---:|---:|
+| Neither | 543 | 39 | 283 | 34 | 238 |
+| Reading only | 622 | 39 | 283 | 34 | 238 |
+| Copying only | 543 | 93 | 337 | 86 | 239 |
+| Reading and copying | 622 | 138 | 382 | 121 | 247 |
+
+The extra 79 correct openings produced no additional exact replies with the original copying method. Using the new location for copying added 54 correct replies. Combining the changes added a further 45. Each of the 99 gains was a date request and every previous exact reply survived. The remaining controls, full rollback and independent searches are separate checks.
 
 **The layout is a serious confound.** The old pointer located the actual card date in 48 of 192 cases per order. The learned replacement found 184, as did simply looking seven tokens past the strongest name match. Those positions are scored against the actual card, even when the observation shares the same date. The [earlier digit check](#does-looking-for-repeated-activations-help-the-student-act-on-changed-evidence) accepted a matching month anywhere. Altering the order of fields within a card can distinguish a layout shortcut from a more general ability.
 

@@ -1,6 +1,9 @@
 """Separate evidence location, action selection and copying."""
 
 import dense_three_evidence_trial_report as old
+import dense_three_repeat_report as prior
+import dense_three_subject_month as month
+import dense_three_subject_shift as shift
 import dense_three_subject_trial as m
 from dense_action_parent import isolated
 from dense_channel_report import table
@@ -14,11 +17,15 @@ paired = isolated(old)
 paired.study = m.study
 audit = isolated(old.prior.first.tools)
 audit.study, audit.fit = m.sessions, m.model
+crossed = isolated(prior)
+crossed.replicate, crossed.f = month, f
 
 
 def milestones():
     for c in f.CUTS:
         yield f.marker(c)
+        yield shift.marker(c)
+        yield month.marker(c)
         yield m.trial.marker(c)
         yield m.sessions.engine.marker(c)
         for p in old.prior.first.tools.PANELS:
@@ -59,6 +66,26 @@ def replies(c):
     return out
 
 
+def field_order(doc):
+    return [
+        "**Does the date locator follow a change of field order?** [Protocol](ACTIVATIONS.md#does-the-date-locator-follow-a-change-of-field-order).",
+        "",
+        '<a id="does-the-date-locator-follow-a-change-of-field-order"></a>',
+        "",
+        "Each row covers 192 cases with a requested card. Before and After count positions on that card before and after moving the catalog number ahead of the month. Both requires the correct position in both layouts. Old slot counts choices at the former date position after the change. Mismatch and Equal split After by whether the observation date was wrong. All weights were held fixed. These are positions computed from the recorded activations.",
+        "",
+        *table(
+            "Locator/Order/Before/After/Both/Gained/Lost/Old slot/Mismatch/Equal",
+            [
+                row(a, k, *v)
+                for a in shift.ARMS
+                for k, v in zip(("Initial", "Reordered"), doc[a], strict=True)
+            ],
+            2,
+        ),
+    ]
+
+
 def report():
     cuts = [c for c in f.CUTS if f.marker(c).exists()]
     if not cuts:
@@ -71,10 +98,23 @@ def report():
         "Match uses a single key to select the date. Joint learns how activations at the requested name relate to the location of its date, then uses that location for both the opening comparison and copying. Read changes only the comparison. Copy changes only the copying position. Freeze holds the original position constant as the reply grows. Lag assumes a seven-token distance after the strongest two-token match. Other learns to select the distractor card. Shift displaces Joint by one token.",
         "",
     ]
+    anchored = False
     for c in cuts:
         out.extend(tables(c, f.checked(c)))
+        if shift.marker(c).exists():
+            section = field_order(shift.checked(c))
+            out.extend(section[4:] if anchored else section)
+            anchored = True
         if m.trial.marker(c).exists():
             out.extend(replies(c))
+        if month.marker(c).exists():
+            out.extend(
+                s.replace("relative to Residual", "relative to Match").replace(
+                    "The residual baseline reproduced the previous Labels arm",
+                    "The earlier Match arm reproduced its replies",
+                )
+                for s in crossed.transfer(c)
+            )
         if m.sessions.engine.marker(c).exists():
             out.extend(
                 line.replace("relative to Initial", "relative to Match")
