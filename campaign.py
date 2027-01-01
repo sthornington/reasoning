@@ -780,6 +780,9 @@ def sequence_jobs():
                             import dense_scale_response_probe as response_probe
                             import dense_scale_response_trial as response_trial
                             import dense_scale_response_year as response_year
+                            import dense_scale_shelter_fit as shelter_fit
+                            import dense_scale_shelter_tools as shelter_tools
+                            import dense_scale_shelter_trial as shelter_trial
                             import dense_scale_sixteen_opening as opening_test
                             import dense_scale_sixteen_order_trial as group_order
                             import dense_scale_sixteen_trial as small_groups
@@ -1857,7 +1860,11 @@ def sequence_jobs():
                                             yield from review_jobs[:2]
                                             yield from verdict_tools.jobs()
                                             yield broad_checks[1]
-                                            yield from review_jobs[2:]
+                                            yield shelter_fit.job()
+                                            yield review_jobs[2]
+                                            yield from shelter_trial.jobs()
+                                            yield from shelter_tools.jobs()
+                                            yield from review_jobs[3:]
                                             yield from broad_checks[2:]
                                             yield from operator_checks[1:]
                                             yield from response_year.jobs()

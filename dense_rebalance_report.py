@@ -110,6 +110,7 @@ import dense_scale_response_positions_report as response_positions
 import dense_scale_response_report as response_results
 import dense_scale_response_year_report as year_results_aim
 import dense_scale_selection as selection
+import dense_scale_shelter_report as shelter
 import dense_scale_sixteen_report as sixteen_report
 import dense_scale_splice_report as splice_results
 import dense_scale_start_report as work_start
@@ -457,5 +458,6 @@ def report():
         *verdict.report(),
         *review_fresh.report(),
         *proposal_tools.report(),
+        *shelter.report(),
         *premise_exchange.report(),
     ]

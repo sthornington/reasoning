@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[We reduced the arithmetic edit’s effect on evidence histories by 89%](#can-we-keep-the-arithmetic-gain-and-protect-searches).** That measures the squared change inside the 2.63B student. The edit stayed close to the original at arithmetic decisions. Four of the five searches lost by the earlier file went wrong at the first source choice. The next test checks whether the revised file recovers those searches.
+
 **[A teacher-guided change at the point of decision recovered five complete sets of four](#did-the-weight-edit-improve-independent-reasoning).** The 2.63B student solved 56 of the teacher’s 96 sets, up from 51. It generated its own work and kept every proposed answer in place. It missed one comparison with a control and [lost one search on balance](#what-did-teacher-guidance-cost-on-searches). The larger gap remains 40 sets.
 
 **[Removing a proposed answer before rereading the work recovered 46 answers on Copy](#can-the-student-reconsider-its-own-answer).** Copy solved 48 complete groups of four, up from 22. The same procedure on Zero solved 51. The teacher solved all 96. We tested the rule on two previously studied arithmetic panels. A separate experiment [steered the proposed answer directly](#can-we-steer-the-proposal-before-it-appears).
@@ -2501,6 +2503,21 @@ The first three columns count answers or sets that both teacher and student solv
 **The losses and extra work occurred in different tasks.** On parcels, Zero retained 23 teacher reversals for “less than” and 24 for “at least.” Copy retained 11 and 23. On inventory, the “less than” count fell from five to one while “at least” stayed at nine. Neither file hit the work limit on these tasks.
 
 The ordering task accounted for 60 of Copy’s 62 work limits and used 48,279 tokens, up from 12,556 for Zero. The files had the same allowance and used very different amounts of computation. Across the 93 four-answer sets solved by the teacher, the count with only one of the two instructions solved rose from 10 to 39. The final reload reproduced Zero’s 384 answers and lengths exactly. Copy failed the prespecified joint comparison at this allowance. We [separated generating the work from reading it](#did-the-loss-follow-the-work-or-the-reader) to locate the problem.
+
+### Can we keep the arithmetic gain and protect searches?
+
+**Four of Guide’s five lost searches went wrong when choosing the first source.** The fifth reached the evidence and gave a wrong verdict. Of the four gains, three fixed the source and one fixed the verdict. The next experiment asks whether we can isolate the arithmetic change in the weights.
+
+We kept Guide’s four output directions and protected the activations preceding 188 proposed answers from separate training questions. We then adjusted the input weights to reduce the change that Guide makes while processing 384 training histories with evidence. [The protocol](ACTIVATIONS.md#can-we-preserve-teacher-guidance-and-spare-whole-searches) specifies two comparisons. Question suppresses the change on ordinary question prompts. Mirror reverses the adjustment made by Evidence.
+
+| Reloaded file | Squared effect on 384 held evidence histories, relative to Guide | Squared difference from Guide at new proposal positions, relative to Guide’s effect |
+|---|---:|---:|
+| Guide | 100% | 0% |
+| Evidence | 11.03% | 0.049% |
+| Question | 91.36% | 0.036% |
+| Mirror | 328.23% | 0.049% |
+
+**The weight edit separates these internal responses.** Each file still uses 2.63B parameters and 1.248 GB on disk. We need the student to retain the arithmetic scores on each panel and recover complete searches without losing reading performance. A change in an activation cannot establish either result. The [measurement tables](reports/cognition.md) include each comparison after verification.
 
 ### Did the weight edit improve independent reasoning?
 

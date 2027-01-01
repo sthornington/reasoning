@@ -73026,6 +73026,24 @@ Reported buffers and total generation time across both tasks.
 
 Guide lost ground against Zero on at least one task.
 
+**Can the arithmetic edit leave evidence histories alone?** [Protocol](ACTIVATIONS.md#can-we-preserve-teacher-guidance-and-spare-whole-searches). The exported edit passed the internal check. Each file uses 2,627,227,392 parameters and 1,247,893,632 bytes. The fit protected a subspace with 2,002 independent directions, including the training positions immediately before the student proposed an answer.
+
+Question and Evidence reduce the squared change that Guide makes across whole question prompts or evidence histories. Mirror applies the opposite adjustment to Guide. The first three columns compare the squared size of the edit with Guide. The last two compare the squared difference from Guide with Guide's squared effect just before an arithmetic proposal. A small difference there is desirable. None of these measures scores the answer.
+
+| File | Questions | Evidence | Held evidence | Proposal difference | New proposal difference |
+|---|---:|---:|---:|---:|---:|
+| guide | 100.00000% | 100.00000% | 100.00000% | 0.00000% | 0.00000% |
+| evidence | 77.55747% | 9.02128% | 11.02898% | 0.00001% | 0.04853% |
+| question | 7.97355% | 90.92959% | 91.36195% | 0.00000% | 0.03636% |
+| mirror | 160.92313% | 331.77511% | 328.22748% | 0.00001% | 0.04866% |
+
+First error on teacher searches whose outcome changed. For a gain, the error belongs to the earlier file. For a loss, it belongs to the later one.
+
+| From | To | Change | Count | Wrong source | Wrong verdict | Other |
+|---|---|---|---:|---:|---:|---:|
+| zero | guide | gained | 4 | 3 | 1 | 0 |
+| zero | guide | lost | 5 | 4 | 1 | 0 |
+
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 
 | File | Combinations | Passed | Word | AB | BA | Seconds |
