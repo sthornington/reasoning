@@ -8856,3 +8856,23 @@ For each training scenario hold the requested record, rule, response code and wo
 In the second experiment, Pairs fits half the difference of the two normalized scores using half the difference of the signed teacher votes as its target vote. Keep the irrelevant record fixed. Separate uses all four low to high combinations. Unlinked repeats Pairs on the rotated quartets. Use the same weighted squared hinge loss as Mean, adding eight times the average contrast loss to the original average pointwise loss. Scale multiplies only the original pointwise loss by nine. The weight penalty is unchanged.
 
 Read the actual four gated products using the trained rows on single withheld inputs. For summaries of contrast direction only, remove the known rule and code polarity. Count correctly ordered high and low values under all four descriptions, then test the fixed zero threshold and the diagnostic quartet mean. The latter needs three extra prompts and cannot qualify as a single-prompt repair. Reserve fresh generation and tool trials for methods with evidence beyond these controls.
+
+### Can the student learn the two records and the choice between them?
+
+**Separate the shared evidence from the requested record.** At each size take the same four descriptions of the earlier 1,536 decisions. Use the longer-budget 120B votes as in the previous fits. For parcel and inventory, pair two training questions with the same evidence, rule and code but opposite requests. Call the votes for the first and second records L and R, with rule and code orientation removed. Fit five linear projections from block 13.
+
+| Row | Numerical training target | Graph training target |
+|---|---|---|
+| Rule | Direction of comparison | Direction of rule |
+| Code | Response orientation | Response orientation |
+| Average | (L + R) / 2 | Vote for the requested relation |
+| Choice | +1 for the first record and −1 for the second | 0 |
+| Difference | (L − R) / 2 | 0 |
+
+The graph records do not have stable positions in the shuffled list of edges. We used that distinction when constructing training targets after seeing the earlier probe results. These are task-specific training assumptions. The decoder receives no task flag, record position, response code or second prompt at inference. The internal sign check still supplies the alphabet when converting a score into an answer.
+
+Remove the protected command directions from the inputs used to fit the rows. Apply ridge regression with a weight penalty of 0.001 times the mean squared projected training length. Store the five rows in float32. Multiply the predicted rule and code by the sum of the predicted average and the product of predicted choice and difference. Keep the choice continuous. Rebuild both this calculation and the previous eight rows on each training partition independently. Withhold whole scenarios from both. The exploratory design used earlier results on these same scenario folds.
+
+**Modify the skip connection for the first token.** Only replaces the previous comparison with the five-row result. Plus adds the result to the earlier Four correction. Neutral zeros the choice row of Plus. Opposite negates exactly that row. These two controls preserve file length. The four versions share the same body, answer machinery and decoding budget at a given size. A command input orthogonal to the five projections has a zero addition in Plus. In Only it loses the earlier comparison, which can affect other behaviors.
+
+Build both readers with `python3 -B dense_three_select_runner.py`. Use `./run-block-cut --selection-fit CUT` after the preceding four-description calibrations. Check the serialized comparisons and all earlier Four counts. Run `dense_three_select_trial.py` through the campaign to compare independent replies, verify rollback and test new scenarios, transfer and tools separately. Check the generated traces for Plus equal to Four plus Only and for Plus and Opposite averaging to Neutral, within 0.00002 allowing for rounding. These numerical checks do not establish behavioral conservation.

@@ -81,6 +81,7 @@ import dense_three_request_report as request_transfer
 import dense_three_roles_report as roles
 import dense_three_route_fit_report as route_fit
 import dense_three_route_report as route
+import dense_three_select_report as record_selection
 import dense_three_selection_report as selection_study
 import dense_three_sketch_report as sketch
 import dense_three_span_report as span
@@ -213,6 +214,7 @@ def milestones():
     yield from mixed_language.milestones()
     yield from weak_comparison.milestones()
     yield from matched_slopes.milestones()
+    yield from record_selection.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -556,4 +558,5 @@ def report():
         *weak_comparison.report(),
         *detour_errors.report(),
         *matched_slopes.report(),
+        *record_selection.report(),
     ]

@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 565 MB student’s route improvement broke down on longer paths.](#does-the-route-improvement-survive-a-change-in-the-middle)** The shared edit got 125 of 192 simple flight changes right and just two when the middle links changed. [Numerical tests](#where-does-the-numerical-signal-disappear) showed that the student’s own comparison lost much of the distinction a separate reader could recover.
+**[Five learned projections recovered some complete numerical sets at both sizes.](#can-we-transfer-the-record-choice-into-the-student)** In internal checks the 565 MB student went from zero to five of 192 complete numerical sets and the 540 MB student from zero to ten. Both lost some route decisions. [On longer flight paths](#does-the-route-improvement-survive-a-change-in-the-middle), the earlier repair failed at both sizes.
 
 ## How the student reached 712.7 MB
+
+**[The 565 MB student’s route improvement broke down on longer paths.](#does-the-route-improvement-survive-a-change-in-the-middle)** The shared edit got 125 of 192 simple flight changes right and just two when the middle links changed. [Numerical tests](#where-does-the-numerical-signal-disappear) showed that the student’s own comparison lost much of the distinction a separate reader could recover.
 
 **[A reader trained on student activations usually detects when a number increases.](#can-the-student-tell-which-number-changed)** On parcel problems at 565 MB this happened 758 times in 768 trials. A fixed cutoff worked consistently in just one of 96 groups. The same problem appeared at 540 MB. [In generated answers](#where-did-the-lost-decisions-first-go-wrong), the two students kept 9 and 0 of the teacher’s 172 complete sets.
 
@@ -3058,6 +3060,31 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Can we transfer the record choice into the student?
+
+**Five learned rows recovered some complete numerical sets at both sizes.** Four, the earlier comparison trained on four descriptions, completed none on withheld scenarios. Replacing it with five projections completed five of 192 numerical sets at 565 MB and ten at 540 MB. This is a check of the internal decision under the requested alphabet. Generated replies and tool use need independent tests.
+
+For each training problem with two numbers, ask the 120B teacher about each record. Teach the student to predict the average of those two judgments, half their difference and which record the question asks for. The student can then move from the average toward the selected answer. Two more projections carry the rule and the response orientation. [The training protocol](ACTIVATIONS.md#can-the-student-learn-the-two-records-and-the-choice-between-them) explains the separate treatment of shuffled graph inputs. The new decoder uses one prompt with no task label at inference.
+
+| Student and comparison | Right / 1,536 | Numerical sets / 192 | All sets / 384 | Earlier successes kept / 995 |
+|---|---:|---:|---:|---:|
+| 565 MB, Four | 865 | 0 | 42 | 616 |
+| Five rows only | 968 | 5 | 46 | 635 |
+| Four plus five rows | 965 | 2 | 55 | 664 |
+| Plus with choice zeroed | 929 | 0 | 53 | 630 |
+| Plus with choice reversed | 873 | 0 | 45 | 606 |
+| 540 MB, Four | 806 | 0 | 23 | 544 |
+| Five rows only | 945 | 10 | 43 | 658 |
+| Four plus five rows | 942 | 4 | 49 | 652 |
+| Plus with choice zeroed | 909 | 1 | 50 | 645 |
+| Plus with choice reversed | 842 | 0 | 45 | 599 |
+
+All four descriptions must have the correct sign. A complete set requires eight linked decisions under every description. Earlier successes are the wider student’s 995 correct generated answers under the first description. The table compares signs on those decisions. The 565 MB combined version regained 101 of the wider student’s successes and lost 53 relative to Four. At 540 MB it regained 164 and lost 56.
+
+**The trade-off is visible by task.** Five rows alone improved numerical ordering, separating high from low on 84 of 96 parcel groups at 565 MB and 76 at 540 MB, up from 18 and 15. But a fixed cutoff worked throughout only two and four of those groups. The number of correct route decisions fell from 268 to 249 and from 242 to 224. At 540 MB the combined variant completed one fewer set than the zeroed-choice control.
+
+Both the decoder calculation and the learned weights changed. Five rows alone save 33,792 bytes per file, while adding them to the previous comparison costs 56,320 bytes. These are small changes in size. The [full results](reports/cognition.md#can-the-student-learn-the-two-records-and-the-choice-between-them) separate model parameters, comparison files and internal checks. The same scenario folds informed earlier experiments. Treat this as a development result.
+
 ### Does the route improvement survive a change in the middle?
 
 **The earlier 565 MB route improvement failed on longer paths.** We kept the first and last connections fixed, exchanged two middle connections and preserved the number of links entering and leaving every place. Deciding whether a trip is possible now requires following the route. We also tested changes to the first and last connections separately.
@@ -3074,6 +3101,8 @@ The 120B teacher with 24 answer tokens gave the same reachability verdict on 182
 | 565 MB opposite edit, middle | 65 | 4 | 3 | 57 | 128 |
 
 **Two things went wrong.** On the middle-link flights, the 565 MB shared edit answered all 128 word prompts in the required format. All 256 letter prompts received the wrong alphabet. Separately, the [activation trace](reports/cognition.md#does-the-student-connect-flights-or-recognize-a-destination) showed that the increment from the edit favored a relevant change more strongly than an irrelevant one in 184 of 192 simple pairs and just 36 of 192 middle-link pairs. The opposite edit reversed the internal increment to within 0.000001. The original answers and comparisons reproduced after rollback.
+
+**The 540 MB result repeated the failure.** With the shared edit, correct responses fell from 309 of 384 simple flight questions to 61 of 384 questions with a change in the middle. The student switched correctly in 119 of 192 simple pairs and zero middle-link pairs. Its middle-link responses included 252 in the wrong alphabet. The rollback matched.
 
 The [reply breakdown](reports/cognition.md#how-often-did-the-model-ignore-a-changed-route) counts a pair as incomplete if either reply failed the requested format or did not finish. Long prompts, more links and a change in the reasoning required all distinguish the simple test from the harder one. Comparing the three longer conditions helps separate those effects.
 

@@ -116,7 +116,7 @@ def calibration(cut, fit=fit):
     ]
 
 
-def independent(cut):
+def independent(cut, test=test, note="These edits all use the strong penalty."):
     trial = test.trial
     out = []
     if any(test.fresh.marker(p, cut, trial.RESET).exists() for p in test.exam.PANELS):
@@ -127,7 +127,8 @@ def independent(cut):
         z.fresh, z.trial, z.fit = test.fresh, trial, test.fit
         out.extend(
             [
-                "The repeated Original, Start and Four controls matched the previous experiment. These edits all use the strong penalty.",
+                "The repeated Original, Start and Four controls matched the previous experiment. "
+                + note,
                 "",
             ]
         )

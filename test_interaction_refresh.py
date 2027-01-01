@@ -109,6 +109,7 @@ class RefreshTests(TestCase):
             weak_comparison=SimpleNamespace(milestones=list, report=list),
             detour_errors=SimpleNamespace(milestones=list, report=list),
             matched_slopes=SimpleNamespace(milestones=list, report=list),
+            record_selection=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

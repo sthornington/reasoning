@@ -1033,6 +1033,7 @@ def sequence_jobs():
                             import dense_three_route_tools as route_tools
                             import dense_three_route_trace as route_trace
                             import dense_three_route_trial as route_trial
+                            import dense_three_select_trial as selector_trials
                             import dense_three_selection_trial as selection_trial
                             import dense_three_sketch_capture as sketch_states
                             import dense_three_sketch_trial as sketches
@@ -2336,12 +2337,15 @@ def sequence_jobs():
                                             yield from margin_trials.controls.jobs()
                                             yield from slope_training.earlier.jobs()
                                             yield from slope_training.jobs()
+                                            yield from selector_trials.native_jobs()
                                             yield from joint_changes.pairs()
+                                            yield from selector_trials.words()
                                             yield from routes_probe.data.jobs()
                                             yield from routes_probe.trials()
                                             yield from joint_changes.external()
                                             yield from mixed_generation.exam.jobs()
                                             yield from mixed_generation.jobs()
+                                            yield from selector_trials.jobs()
                                             yield from margin_trials.jobs()
                                             for learner in residual_repair.fitted.CUTS:
                                                 yield from residual_repair.jobs(residual_repair.CROSS, learner)
@@ -2361,6 +2365,7 @@ def sequence_jobs():
                                             yield from tangent.jobs(tangent.trial.TOOLS)
                                             yield from joint_changes.jobs(joint_changes.trial.TOOLS)
                                             yield from mixed_generation.transfer(mixed_generation.trial.TOOLS)
+                                            yield from selector_trials.transfer(selector_trials.trial.TOOLS)
                                             yield from margin_trials.transfer(margin_trials.trial.TOOLS)
                                             yield from twins.jobs(twins.TOOLS)
                                             yield from ported.jobs(ported.trial.TOOLS)
@@ -2394,6 +2399,7 @@ def sequence_jobs():
                                             yield from tangent.jobs(tangent.trial.REPLAY)
                                             yield from joint_changes.jobs(joint_changes.trial.REPLAY)
                                             yield from mixed_generation.transfer(mixed_generation.trial.REPLAY)
+                                            yield from selector_trials.transfer(selector_trials.trial.REPLAY)
                                             yield from margin_trials.transfer(margin_trials.trial.REPLAY)
                                             yield from twins.jobs(twins.REPLAY)
                                             yield from ported.jobs(ported.trial.REPLAY)
