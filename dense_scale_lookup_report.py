@@ -1,5 +1,6 @@
 """Aggregate training diagnostics, unrestricted actions and independent searches."""
 
+import dense_scale_lookup_steps as steps
 import dense_scale_lookup_trial as t
 import dense_three_replication as three
 from dense_channel_report import table
@@ -108,10 +109,12 @@ def tool_table(size, mode):
     t.checked(size, mode, fit.RESTORE)
     teacher = t.service.source.previous.mm.entry.dense_report.teacher()[1]
     hits = {}
+    outcomes = {}
     rows = []
     for name in (fit.BASE, *fit.arms(size)):
-        scores, _, data = t.checked(size, mode, name)
+        scores, seq, data = t.checked(size, mode, name)
         s, r = hits[name] = [teacher[k] & scores[k] for k in ("search", "reading")]
+        outcomes[name] = steps.stages(seq, data, teacher["search"], s)
         bs, br = hits[fit.BASE]
         rows.append(
             row(
@@ -134,6 +137,7 @@ def tool_table(size, mode):
             rows,
             1,
         ),
+        *steps.report(outcomes, fit.BASE),
     ]
 
 

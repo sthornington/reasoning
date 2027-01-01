@@ -2,6 +2,10 @@
 
 **[The 2.28B student carries a more useful decision signal at layer 13](#does-separating-the-instruction-from-the-answer-code-help).** Separating the instruction from the answer code raised complete sets from 18 to 31 and 18 to 27 on two additional draws. These were forced choices on saved activations. Gains were confined to ordering and parcel arithmetic. [The same calculation in four real channels damaged independent answers](#what-happened-when-the-student-generated-its-own-answers).
 
+**[A targeted weight edit restored all 768 valid answers at the same size](#can-a-weight-change-restore-stopping-and-preserve-a-useful-decision).** Correct premise changes rose from 13 to 21 and from 23 to 29 on two panels. Both changes beat reversing the sign. The student still retained zero of the teacher’s 184 complete sets. [We isolated the stopping failure by exchanging the answer state alone](#did-we-find-what-made-the-model-keep-writing).
+
+**[Choosing the right tool more often did not improve searches](#did-better-source-choices-lead-to-better-searches).** The 2.63B source edit started with the right tool on 149 of the teacher’s 188 searches, up from 124. Correct first requests including the argument fell from 102 to 91. Completed searches fell from 31 to 16.
+
 **[Of 277 invalid answers, 140 began with the correct label](#when-did-the-generated-answers-go-wrong).** Counting only the first token gives 398 correct answers against 401 for the unedited layout. Neither solved any complete set of four in this direct-answer test.
 
 **[The 2.28B student made more correct lookup choices and lost existing decisions](#did-the-lookup-edit-transfer-to-the-228b-student).** With a distracting card first, copying a lookup change from 2.63B increased correct source choices from 10 to 50 of 72. With the card last it went from zero to 34. Neither student passed the combined decision test.
@@ -2581,6 +2585,44 @@ The [intervention](ACTIVATIONS.md#where-does-the-four-channel-write-disturb-gene
 
 The first-token comparison uses the task's correct answer on every prompt. The three-factor edit gained 98 correct openings and lost 101 relative to the control. Even counting just the first token would leave zero complete sets for this edit. Preventing the extra text alone cannot recover the reasoning gain seen by the [separate reader](#does-separating-the-instruction-from-the-answer-code-help).
 
+### Did we find what made the model keep writing?
+
+**The new calculation ran again on the answer token itself.** We supplied both allowed labels in turn on each of the 192 questions from the [earlier exchange](#did-the-earlier-tokens-cause-the-problem). That made 384 prefixes. Holding the supplied answer fixed let us change the preceding prompt separately. We measured whether the stop token won against the whole vocabulary.
+
+| Where we used the edited state at layer 13 | Stopped on Factor of 192 | Stopped on Review of 192 |
+|---|---:|---:|
+| Nowhere | 192 | 192 |
+| Whole prompt, excluding the answer | 192 | 192 |
+| Answer only | 150 | 151 |
+| Earlier prompt and answer, excluding the last prompt token | 144 | 143 |
+| Everywhere | 146 | 145 |
+
+With the original answer state the model always stopped, including when the entire prompt had changed. Changing just the answer state cost 83 stops. The entire change cost 93. The two sets of failures overlap imperfectly. With all positions changed, the replay agreed with the actual decision to stop on 187 of the 189 independent replies that began with a legal label. The [protocol](ACTIVATIONS.md#which-part-of-a-question-disrupts-stopping) includes the other three combinations and checks that reversing the exchange restores every score.
+
+### Can a weight change restore stopping and preserve a useful decision?
+
+**We restored all 768 valid replies at no extra cost over the failed four-channel model.** The student also changed its answer correctly more often when a premise changed. It still failed the complete reasoning test.
+
+The [exchange](#did-we-find-what-made-the-model-keep-writing) suggested the new calculation should stay quiet except at a decision. We trained a shared offset for four existing gate rows on 20,832 earlier positions, 576 possible answers and 384 evidence endings. It pushes the gates toward zero at those positions while leaving the 288 training decisions unchanged before rounding. At inference the weights alone control this. The same calculation can turn on and off without a prompt template rule or an external reader.
+
+| Layer 13 file | Valid replies of 768 | Correct answers shared with teacher | Correct premise changes on Factor | Correct premise changes on Review |
+|---|---:|---:|---:|---:|
+| 120B reference | 768 | 760 | 189 | 187 |
+| Same layout without the calculation | 768 | 401 | 13 | 23 |
+| Previous three-factor edit | 491 | 258 | 0 | 3 |
+| Suppress earlier positions | 560 | 292 | 7 | 11 |
+| Suppress answer positions | 751 | 394 | 5 | 13 |
+| Suppress both | 768 | 411 | 21 | 29 |
+| Both with reversed sign | 768 | 385 | 12 | 15 |
+| Original reader with suppression | 768 | 411 | 22 | 27 |
+| Original reader with reversed sign | 768 | 388 | 11 | 17 |
+
+Suppressing both gained 11 premise changes and lost three on Factor. It gained eight and lost two on Review. Resampling entire problems within families gave 95% ranges for the net change of +3 to +12 and 0 to +12. Both positive versions beat their sign controls on premise changes on both panels. The second panel remains inconclusive against the unedited layout. Earlier work on these same problems informed the design.
+
+Both positive files retained **zero of the teacher’s 184 complete sets of four**. The reversed original reader retained one. The students had 24 tokens per response. The teacher used its longer reasoning budget. We need to measure whether the internal calculation reaches the final answer strongly enough and whether it preserves longer reasoning and tools.
+
+Each [new file](ACTIVATIONS.md#can-the-four-channels-switch-off-away-from-the-decision) has 2,278,841,088 parameters and takes 1,097,892,480 bytes. Reported buffers were 2,962.9 MiB. The combined edit took 4.8 and 4.9 seconds per panel, compared with 4.8 and 4.8 for the unedited layout. Restoring the layout reproduced its original replies.
+
 ### Does keeping the same channels preserve a learned correction?
 
 **The original channel locations did not help on either diagnostic panel.** The 2.28B student kept 13 of the 21 channel groups at the edited layer. In every other reduced layer its channels are also a subset of the 2.63B file’s. We know exactly where to put the weights that survive. Their inputs have changed because all the earlier layers are smaller too.
@@ -2694,6 +2736,23 @@ The largest estimated score change on the 1,272 protected training positions was
 Copying the lookup change from 2.63B produced the most correct source choices despite a poor fit. On training positions its squared error was 16.79 times the error of making no lookup change. Refitting at 2.28B reduced that ratio to 0.022. The two files share their final layer dimensions, but the earlier cuts changed what enters that layer.
 
 On 168 other completed histories the copied version gained five correct decisions and lost ten. The refitted version gained one and lost eight. It tied the source-only edit on complete groups with the card first and solved none with the card last. Both widths failed the requirement for consistent improvement.
+
+### Did better source choices lead to better searches?
+
+**No. On 188 searches solved by the teacher, the 2.63B source adjustment made 25 more correct openings and 11 fewer correct requests.** A correct request must also supply the right argument. We gave each model the same simulated tools. The student chose its own actions in cached batches. Restoring the original weights reproduced the action histories.
+
+| Adjustment | Right source | Right first request | All required requests in order | Search solved | Reading solved of 48 |
+|---|---:|---:|---:|---:|---:|
+| None | 124 | 102 | 68 | 31 | 17 |
+| Lookup only | 96 | 80 | 48 | 21 | 25 |
+| Source only | 149 | 91 | 52 | 16 | 10 |
+| Both | 135 | 82 | 44 | 19 | 17 |
+| Source plus mean increase | 128 | 78 | 38 | 18 | 17 |
+| Source plus shifted targets | 134 | 83 | 45 | 18 | 18 |
+
+The source adjustment lost 25 previous search successes while gaining ten others. Of those 25 losses, ten began with the wrong source token and ten began with the right token but failed to supply the correct request. One missed the second request and four made an unnecessary call after gathering the evidence.
+
+The lookup-only version kept every original reading success and gained eight. It lost 13 searches and gained three. Eight losses came at the source token and five at the second request. This separates reading supplied evidence from knowing what to request. See the [decision test](#did-the-permanent-lookup-edit-work) and [full measurements](reports/cognition.md).
 
 ### Did protecting evidence recover completed searches?
 

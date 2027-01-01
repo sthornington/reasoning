@@ -2,7 +2,9 @@
 
 import dense_scale_transfer_report as scoring
 import dense_three_boundary_report as boundary
+import dense_three_gate_trial as gate
 import dense_three_opening as opening
+import dense_three_stop_report as stop
 import dense_three_trial as t
 from dense_channel_report import table
 from followups import row
@@ -15,16 +17,20 @@ def milestones():
     yield w.READY
     yield boundary.d.READY
     yield opening.marker(w.REVERSE)
+    yield stop.s.READY
+    yield gate.g.READY
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
+        yield gate.stage().marker(mode, gate.g.RESET)
 
 
-def generated(mode):
+def generated(mode, t=t, w=w):
     if not t.marker(mode, w.RESET).is_file():
         return []
     t.checked(mode, w.RESET)
     records = {name: t.checked(mode, name) for name in w.ORDER[:-1]}
     rows = []
+    changes = []
     for label, draw in t.r.DRAWS.items():
         teacher = draw.study().teacher()
         qs = teacher.s.study()[t.r.tr.s.TEST]
@@ -35,9 +41,34 @@ def generated(mode):
 
         goal = measure(ref)
         scores = {name: measure(doc[label]["rows"]) for name, doc in records.items()}
+        if w is gate.g:
+            grouped = gate.g.m.grouped
+            groups = [
+                sorted({q.group for q in qs if q.kind == kind})
+                for kind in t.r.v.t.KINDS
+            ]
+            if list(map(len, groups)) != [8] * 4:
+                raise ValueError("Different scoring families")
+            for key, reverse in ((w.BOTH, w.BACK), (w.RAW, w.FLIP)):
+                for refname in (w.ORIGINAL, reverse):
+                    baseline = scores[refname]["reversal"] & goal["reversal"]
+                    used = scores[key]["reversal"] & goal["reversal"]
+                    dist = grouped.describe(
+                        grouped.change(groups, baseline, used, goal["reversal"])
+                    )
+                    changes.append(
+                        row(
+                            label,
+                            key,
+                            refname,
+                            len(used - baseline),
+                            len(baseline - used),
+                            *dist[-3:],
+                        )
+                    )
         for name, score in {"teacher": goal, **scores}.items():
             held = [len(score[k] & goal[k]) for k in scoring.UNITS]
-            z = scores[w.PAD]["both"] & goal["both"]
+            z = scores["pad"]["both"] & goal["both"]
             s = score["both"] & goal["both"]
             cost = (
                 ["", ""]
@@ -52,6 +83,15 @@ def generated(mode):
             valid = scoring.score(qs, replies, t.r.v.t.KINDS)[0][1]
             cutoffs = sum(not item[3] for item in replies)
             rows.append(row(label, name, valid, cutoffs, *held, *change, *cost))
+    extra = (
+        [
+            "Changes in retained premise reversals. The 95% range resamples whole problems within task families. These are diagnostic comparisons on previously inspected panels.",
+            "",
+            *table("Draw/Edit/Reference/Gained/Lost/Net/Low/High", changes, 3),
+        ]
+        if changes
+        else []
+    )
     return [
         f"Independent generation in {mode} mode. Answers, premise reversals, complete sets of four and complete problems across all twelve versions count successes shared with the teacher. Gains and losses compare complete sets with Pad. Seconds measures timed decoding on each draw. Buffers sums reported model, adapter, KV and compute allocations in MiB. Original decisions repeated after restoration.",
         "",
@@ -60,10 +100,11 @@ def generated(mode):
             rows,
             2,
         ),
+        *extra,
     ]
 
 
-def tools():
+def tools(t=t, w=w):
     if not t.marker(t.TOOLS, w.RESET).is_file():
         return []
     t.checked(t.TOOLS, w.RESET)
@@ -78,7 +119,7 @@ def tools():
     for name, results in hits.items():
         stats = [
             v
-            for z, h in zip(hits[w.PAD], results, strict=True)
+            for z, h in zip(hits["pad"], results, strict=True)
             for v in (len(h), len(h - z), len(z - h))
         ]
         rows.append(row(name, *stats))
@@ -154,6 +195,30 @@ def failures():
     ]
 
 
+def gate_report():
+    g = gate.g
+    if not g.READY.exists():
+        return []
+    trial = gate.stage()
+    doc = g.checked()
+    ref = doc["refs"][g.BOTH]
+    values = [
+        row(k, f"{err:.7f}", n, *(f"{v:.7f}" for v in ratios))
+        for k, (err, n, *ratios) in doc["training"].items()
+    ]
+    return [
+        "**Can the four channels switch off away from the decision?** [Protocol](ACTIVATIONS.md#can-the-four-channels-switch-off-away-from-the-decision). "
+        + f"Each deployed file has {ref['parameters']:,} parameters and {ref['bytes']:,} bytes. Earlier and Answer add a common offset to the four gates to suppress their activity on the indicated training positions. Both sums these offsets. Back reverses the output of Both. Reader uses the original reader without projecting its scores away from evidence endings and adds an offset to suppress the gates there too. Flip reverses the output of Reader.",
+        "",
+        "Training estimates from the saved weights. Error measures relative deviation from the target update at the decision. Sign counts agreement with the intended direction. The last three columns measure RMS output per position relative to the intended decision output. Three is the previous edit. These calculations exclude other channel outputs.",
+        "",
+        *table("File/Error/Sign of 288/Earlier/Answer/Evidence", values, 1),
+        *generated(t.DIRECT, trial, g),
+        *tools(trial, g),
+        *generated(t.LONG, trial, g),
+    ]
+
+
 def report():
     if not w.READY.is_file():
         return []
@@ -172,6 +237,8 @@ def report():
         *generated(t.DIRECT),
         *boundary.report(),
         *failures(),
+        *stop.report(),
         *tools(),
         *generated(t.LONG),
+        *gate_report(),
     ]

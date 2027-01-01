@@ -223,6 +223,10 @@ elif [[ "${1:-}" == "--scale-pack" ]]; then
     script=dense_scale_pack.py
     ram=6g
     shift
+elif [[ "${1:-}" == "--three-gate" ]]; then
+    script=dense_three_gate.py
+    ram=6g
+    shift
 elif [[ "${1:-}" == "--three-write" ]]; then
     script=dense_three_write.py
     ram=6g

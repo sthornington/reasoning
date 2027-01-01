@@ -73514,6 +73514,28 @@ Other completed histories. A correct decision requires the specific YES or NO to
 | mean | 70 | 1 | 20 |
 | shift | 68 | 1 | 22 |
 
+Autonomous simulated tools for zero under served. The original action histories repeated on reload. Seconds totals timed inference for both panels. Buffers sums the reported model, adapter, KV and compute allocations in MiB.
+
+| Edit | Search of 188 | Gained | Lost | Read of 48 | Gained | Lost | Seconds | Buffers |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 31 | 0 | 0 | 17 | 0 | 0 | 18.05 | 3122.6 |
+| lookup | 21 | 3 | 13 | 25 | 8 | 0 | 15.41 | 3122.6 |
+| source | 16 | 10 | 25 | 10 | 0 | 7 | 21.03 | 3122.6 |
+| both | 19 | 11 | 23 | 17 | 1 | 1 | 19.12 | 3122.6 |
+| mean | 18 | 10 | 23 | 17 | 1 | 1 | 18.35 | 3122.6 |
+| shift | 18 | 11 | 24 | 18 | 2 | 1 | 18.97 | 3122.6 |
+
+First failure on a previously successful search. Opening, Request, Sequence and Solved count cumulative progress on the teacher's 188 successes. Request includes the argument. Sequence requires all necessary requests in order. The remaining columns divide losses relative to Original into mutually exclusive groups. Second includes a missing or incorrect second request. Extra is a needless call after the required sequence. Invalid includes timeouts. Answer is a parsed but incorrect final decision or supporting detail.
+
+| Edit | Opening | Request | Sequence | Solved | Source | Argument | Second | Extra | Invalid | Answer |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 124 | 102 | 68 | 31 | 0 | 0 | 0 | 0 | 0 | 0 |
+| lookup | 96 | 80 | 48 | 21 | 8 | 0 | 5 | 0 | 0 | 0 |
+| source | 149 | 91 | 52 | 16 | 10 | 10 | 1 | 4 | 0 | 0 |
+| both | 135 | 82 | 44 | 19 | 13 | 8 | 0 | 1 | 1 | 0 |
+| mean | 128 | 78 | 38 | 18 | 13 | 9 | 1 | 0 | 0 | 0 |
+| shift | 134 | 83 | 45 | 18 | 12 | 9 | 1 | 1 | 1 | 0 |
+
 At joint14, each file has 2,278,835,968 parameters and 1,097,882,240 bytes. The final-position intervention increased the lookup margin on 38 of 72 lookup cases. The condition number of the source solve was 11.41.
 
 | Edit | Lookup error | Source error | Verdict max | Guard max | Guard RMS |
@@ -73707,6 +73729,77 @@ Right scores only the opening token against the task answer on all 384 prompts. 
 | review | three | 204 | 74 | 0 | 49 | 48 |
 | factor | reverse | 194 | 54 | 1 | 44 | 48 |
 | review | reverse | 191 | 53 | 0 | 38 | 50 |
+
+**Which part of a question disrupts stopping?** [Protocol](ACTIVATIONS.md#which-part-of-a-question-disrupts-stopping). Supply both permitted answers separately on 96 selected prompts. Each row counts cases where stop wins over the entire vocabulary after exchanging the named regions. Right and Wrong refer to which answer was supplied. Lost and gained compare with the unedited layout. Different compares stop decisions with the full exchange. Margin is the median change in stop score minus best alternative relative to the unedited layout.
+
+Live counts independent Three replies that began with a permitted token. Disagree compares stopping after that actual token with the indicated exchange. Only the all row uses the whole Three state. This replay uses one prompt at a time and includes the supplied answer in the prefix.
+
+| Draw | Region | Right | Wrong | Lost | Gained | Different | Margin | Live | Disagree |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| factor | unchanged | 96 | 96 | 0 | 0 | 46 | 0.000 | 94 | 33 |
+| factor | earlier | 96 | 96 | 0 | 0 | 46 | 0.084 | 94 | 33 |
+| factor | last | 96 | 96 | 0 | 0 | 46 | 0.004 | 94 | 33 |
+| factor | prompt | 96 | 96 | 0 | 0 | 46 | 0.090 | 94 | 33 |
+| factor | answer | 72 | 78 | 42 | 0 | 10 | -0.196 | 94 | 5 |
+| factor | earlier + answer | 71 | 73 | 48 | 0 | 2 | -1.391 | 94 | 1 |
+| factor | last + answer | 72 | 77 | 43 | 0 | 9 | -0.205 | 94 | 4 |
+| factor | all | 72 | 74 | 46 | 0 | 0 | -1.380 | 94 | 1 |
+| review | unchanged | 96 | 96 | 0 | 0 | 47 | 0.000 | 95 | 34 |
+| review | earlier | 96 | 96 | 0 | 0 | 47 | -0.013 | 95 | 34 |
+| review | last | 96 | 96 | 0 | 0 | 47 | 0.008 | 95 | 34 |
+| review | prompt | 96 | 96 | 0 | 0 | 47 | -0.033 | 95 | 34 |
+| review | answer | 73 | 78 | 41 | 0 | 12 | -0.162 | 95 | 8 |
+| review | earlier + answer | 70 | 73 | 49 | 0 | 2 | -0.927 | 95 | 2 |
+| review | last + answer | 74 | 78 | 40 | 0 | 13 | -0.161 | 95 | 9 |
+| review | all | 71 | 74 | 47 | 0 | 0 | -0.910 | 95 | 1 |
+
+**Can the four channels switch off away from the decision?** [Protocol](ACTIVATIONS.md#can-the-four-channels-switch-off-away-from-the-decision). Each deployed file has 2,278,841,088 parameters and 1,097,892,480 bytes. Earlier and Answer add a common offset to the four gates to suppress their activity on the indicated training positions. Both sums these offsets. Back reverses the output of Both. Reader uses the original reader without projecting its scores away from evidence endings and adds an offset to suppress the gates there too. Flip reverses the output of Reader.
+
+Training estimates from the saved weights. Error measures relative deviation from the target update at the decision. Sign counts agreement with the intended direction. The last three columns measure RMS output per position relative to the intended decision output. Three is the previous edit. These calculations exclude other channel outputs.
+
+| File | Error | Sign of 288 | Earlier | Answer | Evidence |
+|---|---:|---:|---:|---:|---:|
+| three | 0.0006045 | 288 | 2.3166758 | 5.3495201 | 0.0000002 |
+| earlier | 0.0006736 | 288 | 0.0000564 | 5.3275556 | 0.0000723 |
+| answer | 0.0006479 | 288 | 2.2611338 | 0.0001215 | 0.0000568 |
+| both | 0.0008334 | 288 | 0.0000475 | 0.0001148 | 0.0000892 |
+| back | 0.0008326 | 288 | 0.0000475 | 0.0001148 | 0.0000892 |
+| reader | 0.0005438 | 288 | 0.0000310 | 0.0000663 | 0.0000008 |
+| flip | 0.0005431 | 288 | 0.0000310 | 0.0000663 | 0.0000008 |
+
+Independent generation in direct mode. Answers, premise reversals, complete sets of four and complete problems across all twelve versions count successes shared with the teacher. Gains and losses compare complete sets with Pad. Seconds measures timed decoding on each draw. Buffers sums reported model, adapter, KV and compute allocations in MiB. Original decisions repeated after restoration.
+
+| Draw | File | Valid | Cutoff | Answer | Reversal | Four | Twelve | Gain | Loss | Seconds | Buffers |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| factor | teacher | 384 | 0 | 381 | 189 | 93 | 29 |  |  |  |  |
+| factor | pad | 384 | 0 | 198 | 13 | 0 | 0 | 0 | 0 | 4.8 | 2962.9 |
+| factor | earlier | 286 | 0 | 148 | 7 | 0 | 0 | 0 | 0 | 5.5 | 2962.9 |
+| factor | answer | 373 | 0 | 191 | 5 | 0 | 0 | 0 | 0 | 4.9 | 2962.9 |
+| factor | both | 384 | 0 | 204 | 21 | 0 | 0 | 0 | 0 | 4.8 | 2962.9 |
+| factor | back | 384 | 0 | 192 | 12 | 0 | 0 | 0 | 0 | 4.8 | 2962.9 |
+| factor | reader | 384 | 0 | 206 | 22 | 0 | 0 | 0 | 0 | 4.8 | 2962.9 |
+| factor | flip | 384 | 0 | 190 | 11 | 1 | 0 | 1 | 0 | 4.8 | 2962.9 |
+| review | teacher | 384 | 0 | 379 | 187 | 91 | 27 |  |  |  |  |
+| review | pad | 384 | 0 | 203 | 23 | 0 | 0 | 0 | 0 | 4.8 | 2962.9 |
+| review | earlier | 274 | 0 | 144 | 11 | 0 | 0 | 0 | 0 | 5.7 | 2962.9 |
+| review | answer | 378 | 0 | 203 | 13 | 0 | 0 | 0 | 0 | 4.8 | 2962.9 |
+| review | both | 384 | 0 | 207 | 29 | 0 | 0 | 0 | 0 | 4.9 | 2962.9 |
+| review | back | 384 | 0 | 193 | 15 | 0 | 0 | 0 | 0 | 4.8 | 2962.9 |
+| review | reader | 384 | 0 | 205 | 27 | 0 | 0 | 0 | 0 | 4.8 | 2962.9 |
+| review | flip | 384 | 0 | 198 | 17 | 0 | 0 | 0 | 0 | 4.8 | 2962.9 |
+
+Changes in retained premise reversals. The 95% range resamples whole problems within task families. These are diagnostic comparisons on previously inspected panels.
+
+| Draw | Edit | Reference | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|
+| factor | both | pad | 11 | 3 | 8 | 3 | 12 |
+| factor | both | back | 14 | 5 | 9 | 4 | 13 |
+| factor | reader | pad | 9 | 0 | 9 | 5 | 13 |
+| factor | reader | flip | 13 | 2 | 11 | 6 | 16 |
+| review | both | pad | 8 | 2 | 6 | 0 | 12 |
+| review | both | back | 20 | 6 | 14 | 6 | 22 |
+| review | reader | pad | 8 | 4 | 4 | -2 | 10 |
+| review | reader | flip | 18 | 8 | 10 | 3 | 17 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

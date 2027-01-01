@@ -898,8 +898,11 @@ def sequence_jobs():
                             import dense_thought_target
                             import dense_thought_trial
                             import dense_three_boundary as three_boundary
+                            import dense_three_gate as three_gate
+                            import dense_three_gate_trial as gate_trial
                             import dense_three_opening as three_opening
                             import dense_three_replication as three_replication
+                            import dense_three_stop as three_stop
                             import dense_three_trial as three_trial
                             import dense_threshold
                             import dense_tile_calibrate
@@ -1917,15 +1920,20 @@ def sequence_jobs():
                                             yield from three_boundary.jobs()
                                             yield from serving[8:10]
                                             yield from three_opening.jobs()
+                                            yield from three_stop.jobs()
+                                            yield three_gate.job()
                                             yield from lookup_trial.jobs(lookup_trace.SMALL, lookup_trial.HELD)
                                             yield from lookup_trial.jobs(lookup_trace.WIDE, lookup_trial.service.SERVED)
+                                            yield from gate_trial.jobs(three_trial.DIRECT)
                                             yield from three_trial.jobs(three_trial.TOOLS)
                                             yield from card_checks[4:6]
                                             yield from swaps[4:]
                                             yield from lookup_trial.jobs(lookup_trace.SMALL, lookup_trial.service.SERVED)
+                                            yield from gate_trial.jobs(three_trial.TOOLS)
                                             yield from review_jobs[7:9]
                                             yield from serving[10:]
                                             yield from three_trial.jobs(three_trial.LONG)
+                                            yield from gate_trial.jobs(three_trial.LONG)
                                             yield from lookup_trial.jobs(lookup_trace.WIDE, lookup_trial.service.ALONE)
                                             yield from review_jobs[9:]
                                             yield from lookup_trial.jobs(lookup_trace.SMALL, lookup_trial.service.ALONE)
