@@ -8981,3 +8981,29 @@ Use the original split by scenario group. Fit on 384 openings, 744 continuation 
 Export the original weights, detector only, 23 coordinates only, both, both with just the two source rows exchanged, and the original again. Require the same file size, unchanged comparison, direction and format weights, and a byte-level check of each intervention. Run complete tool sessions with matched reading controls. Reproduce the opening reference histories and repeat all commands on rollback. Test the combination on independent single-record and two-record logic panels for unwanted effects. Require the same comparison traces and rollback for these panels too.
 
 Use `./run-block-cut --command-adjust CUT` and `dense_three_command_trial.py` through the local queue.
+
+### Can the student answer when we supply only the next operation?
+
+We distinguish three failures after retrieval. The student may fail to switch into answer mode, choose the wrong part of the reply to produce, or select the wrong evidence. The [independent tool test](#can-a-fixed-size-command-refit-restore-evidence-sessions) remains the only test of actual searches here.
+
+Run `dense_three_answer_steps.py build`, then each physical cut through the guarded campaign. Fix the head with both command edits. Render all 240 problems with the necessary tools called in the required order, including the 48 reading controls with no calls. Keep the original questions, records, chat renderer and native tokenizer. Check that every turn actually reached by the unassisted model with exactly that history reproduces its original input tokens, reply tokens and text. Keep this matched subset separate from the full diagnostic.
+
+1. Generate normally. Record the natural next token, detector, selected operation, comparison direction and four evidence positions under every history.
+2. Raise only the detector above threshold for the first ten positions. Separately, set only the operation for those positions to verdict, separator, three card digits, separator, three magnitude characters and stop. Native vocabulary competition and early termination still apply.
+3. Apply both interventions. The student still selects the verdict, two separators and every character with its own comparison and copying mechanisms. Each emitted token goes back into the decoder. No expected answer or correct pointer enters it.
+4. Repeat with both interventions and negate the learned direction for the verdict only. Compare the effect on the first token and subsequent fields. Restore the untouched state after every counterfactual choice and repeat the full natural run in another process.
+
+Check repeated examples, intervention traces, model identity, equality of pre-intervention states and rollback. Score replies with the ordinary answer parser. Check the card and magnitude separately at the scheduled positions. Also test whether the learned pointers initially address the correct characters. A pointer can address an identical string elsewhere, so these are content matches. No assisted answer counts toward teacher retention or independent search. A repair must use separate training data and succeed on its own generated histories.
+
+**Correction to the first schedule.** The first probe repeated the label mapping used to train the command head. That mapping uses the old separator positions 14 and 18. The current decoder uses those positions for the second and third tokens of a name. It uses position 6 for a space. The old probe therefore tests the trained schedule, not the intended answer grammar. Retain the old run for a matched comparison.
+
+### Can three rows repair the command layout?
+
+The stored command histories show 48 examples of each obsolete separator label during training and 24 of each on the held continuation split. Every affected token was a space. Recover the labels with the original multi-token name encoder in `dense_three_span_fit.py`. Treat the earlier synthetic accuracy as agreement with obsolete labels. Score independently generated sessions from their text as before.
+
+Use `dense_three_answer_layout.py` for the following comparisons on both physical cuts.
+
+1. Keep the deployed file fixed. Repeat the six assisted arms above with position 6 substituted only at the two separators. Require identical prompts, first decisions and complete unforced replies. The measured difference estimates the effect of fixing operation identity when operation timing is supplied.
+2. Start again from the original questions without any lookup history or provided operation. Use a fresh process for each intervention and hold the questions and tools fixed. First reload the previous jointly edited file. Then switch the decoder to the older vocabulary, leaving the weights fixed. This control cannot emit longer names through the extra positions.
+3. Keep the newer decoder. Add the three original space projections into row 6 and clear 14 and 18. With the same inputs and regularization, ridge regression is linear in the targets. Pooling the fitted rows gives the shared-space fit up to rounding. Also test restoring the two pre-refit name rows in place of the zeros. Check all non-target bytes, payload length, independence from answer labels and rollback. Test the latter edit on both reasoning phrasings and the single-record panel.
+4. Score independent searches, unnecessary calls and correct decisions using evidence, including losses on teacher successes. A format gain in an assisted history alone is insufficient. If the independent measurement fails, measure opening selection and evidence addresses separately before changing any further decoder logic.

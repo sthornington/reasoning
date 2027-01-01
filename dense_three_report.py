@@ -6,6 +6,8 @@ import dense_three_action_report as action_transfer
 import dense_three_address_report as address
 import dense_three_after_report as after_study
 import dense_three_alphabet_report as alphabet
+import dense_three_answer_layout_report as answer_layout
+import dense_three_answer_steps_report as answer_steps
 import dense_three_axis_report as selector_axis
 import dense_three_balance_report as balance
 import dense_three_binding_report as binding
@@ -231,6 +233,8 @@ def milestones():
     yield from alphabet.milestones()
     yield from command.milestones()
     yield from command_fit.milestones()
+    yield from answer_steps.milestones()
+    yield from answer_layout.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -583,4 +587,6 @@ def report():
         *alphabet.report(),
         *command.report(),
         *command_fit.report(),
+        *answer_steps.report(),
+        *answer_layout.report(),
     ]

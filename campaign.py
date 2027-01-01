@@ -919,6 +919,8 @@ def sequence_jobs():
                             import dense_three_address_trace as address_trace
                             import dense_three_address_trial as address_trial
                             import dense_three_alphabet_trial as alphabet
+                            import dense_three_answer_layout as answer_layout
+                            import dense_three_answer_steps as answer_steps
                             import dense_three_axis_trial as selector_axis
                             import dense_three_balance_trial as balance_trial
                             import dense_three_binding_external as binding_external
@@ -2390,12 +2392,20 @@ def sequence_jobs():
                                             yield compact_states[1]
                                             yield from new_readers.jobs(new_states.CUTS[1])
                                             yield from (j for j in command_checks if j.key.startswith("commands-guard-"))
+                                            yield answer_steps.build_job()
+                                            yield answer_steps.job(new_states.CUTS[0])
+                                            yield answer_layout.build_job()
+                                            layout_checks = list(answer_layout.jobs(new_states.CUTS[0]))
+                                            yield from (j for j in layout_checks if not j.key.startswith("layout-guard-"))
                                             yield from alphabet.jobs(new_states.CUTS[1])
                                             yield from session_worker.jobs(new_states.CUTS[1])
+                                            yield from (j for j in layout_checks if j.key.startswith("layout-guard-"))
                                             yield single_calibration.job(new_states.CUTS[1])
                                             yield command_probe.job(new_states.CUTS[1])
                                             yield command_capture.job(new_states.CUTS[1])
                                             yield from command_trial.jobs(new_states.CUTS[1])
+                                            yield answer_steps.job(new_states.CUTS[1])
+                                            yield from answer_layout.jobs(new_states.CUTS[1])
                                             yield from (j for j in compact_checks if j.key.startswith("absorb-reword-"))
                                             yield from budget_sessions
                                             yield from delivery_tools.jobs()

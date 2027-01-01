@@ -80,11 +80,18 @@ def speed(p, a, z, sec, rss, n):
 def generated(c, panels, runtime):
     scores, diagnosis = {}, []
     starts = []
+    previous = cap.CUTS[0]
+    smaller = c != previous and all(study.marker(previous, p).exists() for p in panels)
+    comparisons = (*WIDER, "515 MB repaired") if smaller else WIDER
     refs = paired.words.teachers()
     for p in panels:
         study.verify(c, p)
         qs = paired.words.data.questions()[paired.words.data.section(p)]
         runs = scores[p] = {}
+        if smaller:
+            study.verify(previous, p)
+            raw, h, *_ = study.stage(previous, p).checked(p, fit.ROUTE)
+            runs["515 MB repaired"] = earlier.assess(qs, raw, h)
         for name, cut in zip(WIDER, fit.old.old.CUTS, strict=True):
             z = study.physical.original.stage(p, cut)
             raw, h, *_ = z.checked(p, fit.old.old.ONLY)
@@ -123,13 +130,13 @@ def generated(c, panels, runtime):
             starts,
             2,
         ),
-        "The two wider model references are their original five-row files without this intervention. Paired requires both phrasings. Flip needs both answers when evidence changes. Stable needs both answers when only irrelevant evidence changes. Both requires all eight decisions. All requires all three response codes. Before and After count teacher successes retained. Gained and Lost count changes on those successes. Low and High give exploratory 95% intervals from 4,000 within-task scenario resamples.",
+        "The 565 MB and 540 MB references use their original five-row files without this intervention. The 515 MB repaired reference includes its own learned format correction. Paired requires both phrasings. Flip needs both answers when evidence changes. Stable needs both answers when only irrelevant evidence changes. Both requires all eight decisions. All requires all three response codes. Before and After count teacher successes retained. Gained and Lost count changes on those successes. Low and High give exploratory 95% intervals from 4,000 within-task scenario resamples.",
         "",
     ]
     for budget, ref in refs.items():
         rows = []
         for p, runs in scores.items():
-            for a in (fit.BASE, fit.BOTH, fit.SWAP, *WIDER):
+            for a in (fit.BASE, fit.BOTH, fit.SWAP, *comparisons):
                 for unit in paired.words.UNITS:
                     tasks = (
                         fit.old.old.TASKS

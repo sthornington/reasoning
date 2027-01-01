@@ -198,6 +198,8 @@ def report():
         "",
         '<a id="' + ANCHOR + '"></a>',
         "",
+        "Correction. The original position labels used two obsolete separator operations. They conflict with the deployed decoder on 96 training and 48 held continuations. Next below measures agreement with those original labels and overstates successful text generation. The independent scores use actual replies.",
+        "",
         "Initial includes the previous format correction. Detector replaces one command row. Coordinates replaces 23 timing and action rows. Joint replaces both. Swapped exchanges only facts and web after the joint refit. All other deployment bytes are identical.",
         "",
     ]
