@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Separating local cues from name matches recovered 80 of 384 date locations across two layouts.](#can-the-location-score-work-in-both-field-orders)** The [earlier locator](#was-the-student-just-counting-positions) failed every time the date moved. The new results measure internal positions. The [99 additional exact replies](#can-the-student-find-the-date-on-the-right-card) still apply only to the original layout.
+**[Using the activation before a date found it across both layouts on 176 of 384 histories, up from 25.](#which-activation-identifies-the-date-across-two-layouts)** These are location measurements. In the [complete new-topic comparison](#did-the-two-row-improvement-hold-up-on-new-topics), the best of six earlier variants kept 200 of 814 teacher successes and the direction of the change depended on the topic.
 
 ## How the student reached 712.7 MB
+
+**[Separating local cues from name matches recovered 80 of 384 date locations across two layouts.](#can-the-location-score-work-in-both-field-orders)** The [earlier locator](#was-the-student-just-counting-positions) failed every time the date moved. The new results measure internal positions. The [99 additional exact replies](#can-the-student-find-the-date-on-the-right-card) still apply only to the original layout.
 
 **[Moving the date inside a card dropped the learned locator from 184 of 192 correct positions to zero.](#was-the-student-just-counting-positions)** It kept choosing the old position. On the [original layout](#can-the-student-find-the-date-on-the-right-card), combining reading and copying changes recovered 99 exact replies and nine teacher successes. All 99 were date requests.
 
@@ -3114,6 +3116,22 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Which activation identifies the date across two layouts?
+
+**The state just before a candidate date worked better than the state on its first digit.** Using the preceding state and the pooled name score located the right date in both layouts on 176 of 384 histories. Using the first digit’s state gave 25. The difference appeared in both record orders, with 70 versus two and 106 versus 23 paired successes. The input sequences are related.
+
+| Source of the local score | First layout | Moved date | Both layouts |
+|---|---:|---:|---:|
+| Seven nearby positions compared with the name | 176 | 80 | 80 |
+| Current position at block 12 | 203 | 26 | 25 |
+| Preceding position at block 12 | 235 | 203 | 176 |
+| Preceding position without the subject score | 88 | 83 | 49 |
+| Pooled name score alone | 0 | 15 | 0 |
+
+The first three fits use 28 local coefficients and four pooled name coefficients. The preceding state cannot see the year’s first digit. The candidates differ in other ways too, so this does not isolate the digit as the cause. The student still misses 208 of 384 on the paired measure. A generated request must also choose the right action and write the correct date. These offline location results do not establish either capability.
+
+[Measurements](reports/cognition.md#can-the-state-before-a-date-locate-it-independently-of-the-year) · [Protocol](ACTIVATIONS.md#can-the-state-before-a-date-locate-it-independently-of-the-year).
+
 ### Can the location score work in both field orders?
 
 **Removing the distance to the name from one part of the score recovered 80 of 384 card locations across both layouts.** The earlier learned position and fixed-distance shortcut each got zero on this paired measure. The new score uses 28 features describing the activations around a candidate date plus four scores for how closely the name matches somewhere nearby.
@@ -3202,11 +3220,28 @@ The projected rows recovered two teacher successes in the first order and lost e
 | All eight variations out of 96 groups | 0 | 2 |
 | Teacher successes retained out of 510 | 237 | 238 |
 
-These initial results use two orders of the same 384 histories on a development panel. Both runs passed repeat checks. The earlier baseline reproduced its replies, comparison traces agreed, and equal starting tokens produced equal continuations. The shifted-position controls, full rollback and independent searches are separate checks. The [two new topics](#how-reliable-is-the-teacher-when-the-month-changes) test whether the pattern transfers.
+These initial results use two orders of the same 384 histories on a development panel. Both runs passed repeat checks. The earlier baseline reproduced its replies, comparison traces agreed, and equal starting tokens produced equal continuations. Full rollback passed. Teacher weighting and rotating those weights both gave the same 283 exact replies by count. Shifting the name comparison by one token gave 291 exact replies and kept 246 teacher successes. Moving the date comparison kept 238. This weakens any attribution to the exact name position or to teacher weighting. Independent searches are a separate check. The [two new topics](#how-reliable-is-the-teacher-when-the-month-changes) test whether the pattern transfers.
 
 On the first order the student picked up ten teacher successes and lost six. On the second it picked up five and lost eight. Its learned pointers located the right name in 368 of 384 cases in either order. With the requested card present, the date pointer located the right month in 96 of 192 cases in the first order and 48 in the second. This leaves a concrete weakness to test even when the opening action improves.
 
 The deployment shrank by 22,472 bytes to 515,154,796 bytes. Generation including repeats took 31.57 seconds versus 27.59 seconds in this single comparison. Peak host process memory was 818.6 versus 818.3 MiB. The extra comparisons cost time. [Fit and deployment details](reports/cognition.md#does-a-repeated-pattern-in-the-residual-stream-identify-missing-evidence) · [Protocol](ACTIVATIONS.md#does-a-repeated-pattern-in-the-residual-stream-identify-missing-evidence).
+
+### Did the two-row improvement hold up on new topics?
+
+**The best of six 515 MB variants kept 200 of 814 teacher successes.** Removing the directions of the training question averages gained 83 teacher successes and lost 67 versus the two original rows. That net gain of 16 concealed opposite changes. Retained successes on vapor pressure fell from 162 to 96 while pollen rose from 22 to 104.
+
+| Method | Exact out of 1,152 | Teacher successes retained | Missed |
+|---|---:|---:|---:|
+| Three opening rows | 189 | 137 | 677 |
+| Two rows from individual labels | 239 | 184 | 630 |
+| Two rows using teacher changes | 237 | 185 | 629 |
+| Remove 191 directions | 242 | 200 | 614 |
+| Shuffled removal control | 223 | 186 | 628 |
+| Removal plus teacher changes | 227 | 184 | 630 |
+
+Across the twelve subject pairs the removal improved four, tied five and hurt three. Leaving out one pair at a time changed the net gain to anywhere from a loss of eight to a gain of 30. The same method [lost six teacher successes on the earlier panel](#did-removing-differences-between-questions-improve-the-answers). No tested file got all 12 replies right in any group, or got both replies right when a change from a wrong month to a matching one required switching from a date request to a verdict. All comparison traces agreed and rollback passed.
+
+These six variants precede the subject-based location tests. [Detailed results and sensitivity check](reports/cognition.md#do-the-two-evidence-rows-generalize-when-the-wrong-month-comes-earlier).
 
 ### How reliable is the teacher when the month changes?
 
@@ -3221,7 +3256,7 @@ The deployment shrank by 22,472 bytes to 515,154,796 bytes. Generation including
 
 Moving the observation from first to last left every answer unchanged in the key. The teacher got 447 of 576 right with the observation first and 367 right with it last. It kept 353 successes, lost 94 and picked up 14. It got every variation right in only nine of 96 groups. These are related histories, so the 1,152 replies do not represent 1,152 independent questions.
 
-This sets two distinct targets. We can measure which of the teacher’s 814 successes a student preserves and how often the student responds correctly to changes the teacher misses. Full independent searches and unaided reasoning need their own tests. [Aggregate comparisons](reports/cognition.md#do-the-two-evidence-rows-generalize-when-the-wrong-month-comes-earlier) will include the student once all controls pass.
+This sets two distinct targets. We can measure which of the teacher’s 814 successes a student preserves and how often the student responds correctly to changes the teacher misses. Full independent searches and unaided reasoning need their own tests. [Aggregate comparisons](reports/cognition.md#do-the-two-evidence-rows-generalize-when-the-wrong-month-comes-earlier) include the six earlier student variants.
 
 ### Can the smaller two-row file keep the earlier successes?
 

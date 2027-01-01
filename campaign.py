@@ -1106,10 +1106,12 @@ def sequence_jobs():
                             import dense_three_stream_trial as streamed
                             import dense_three_subject_capture as subject_map
                             import dense_three_subject_fit as subject_fit
+                            import dense_three_subject_local as subject_local
                             import dense_three_subject_month as subject_month
                             import dense_three_subject_pool as subject_pool
                             import dense_three_subject_runner as subject_run
                             import dense_three_subject_shift as subject_shift
+                            import dense_three_subject_state as subject_state
                             import dense_three_subject_trial as subject_trial
                             import dense_three_sum_cases as sum_inputs
                             import dense_three_sum_fit as removal_fit
@@ -2499,6 +2501,9 @@ def sequence_jobs():
                                             yield from subject_shift.jobs(new_states.CUTS[0])
                                             yield subject_pool.job(new_states.CUTS[0])
                                             yield from month_trial.jobs(new_states.CUTS[0])
+                                            yield subject_state.build()
+                                            yield subject_state.job(new_states.CUTS[0])
+                                            yield subject_local.job(new_states.CUTS[0])
                                             yield from repeat_tests[2:7]
                                             yield from subject_tests[4:9]
                                             # Check autonomous searches before more supplied histories.
@@ -2560,6 +2565,8 @@ def sequence_jobs():
                                             yield subject_fit.job(new_states.CUTS[1])
                                             yield from subject_shift.jobs(new_states.CUTS[1])
                                             yield subject_pool.job(new_states.CUTS[1])
+                                            yield subject_state.job(new_states.CUTS[1])
+                                            yield subject_local.job(new_states.CUTS[1])
                                             yield from repeat_trial.jobs(new_states.CUTS[1])
                                             yield from subject_trial.jobs(new_states.CUTS[1])
                                             yield from repeat_month.jobs(new_states.CUTS[1])

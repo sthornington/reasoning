@@ -89941,6 +89941,79 @@ These two topics and subject names were withheld from the fits. The 120B teacher
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B | 833 | 814 | 560 | 106 | 148 | 244 | 49 | 211 | 34 | 9 | 353 |
 
+**plain80**. Omit uses the larger opening head. Labels and Teacher read two residuals. Project and Shuffled remove training directions. Weighted applies teacher changes to Project. Equal opening tokens yielded equal continuations. All upstream comparison traces matched and rollback restored the original replies.
+
+| Write | First | Exact | Catalog | Date | Verdict | Earlier pairs | Date pair | Later pairs | Date pair | Groups | Both orders |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| omit | 360 | 189 | 103 | 84 | 2 | 0 | 0 | 0 | 0 | 0 | 57 |
+| labels | 480 | 239 | 182 | 51 | 6 | 4 | 0 | 4 | 0 | 0 | 92 |
+| teacher | 473 | 237 | 183 | 48 | 6 | 4 | 0 | 4 | 0 | 0 | 89 |
+| project | 476 | 242 | 193 | 37 | 12 | 8 | 0 | 7 | 0 | 0 | 89 |
+| shuffled | 416 | 223 | 182 | 33 | 8 | 2 | 0 | 3 | 0 | 0 | 77 |
+| weighted | 455 | 227 | 177 | 38 | 12 | 8 | 0 | 8 | 0 | 0 | 81 |
+
+Added and Dropped are changes in exact replies against the reference. Gained and Lost restrict these to teacher successes.
+
+| Reference | Write | Added | Dropped | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| omit | labels | 209 | 159 | 239 | 814 | 184 | 630 | 154 | 107 |
+| labels | teacher | 3 | 5 | 237 | 814 | 185 | 629 | 3 | 2 |
+| labels | project | 89 | 86 | 242 | 814 | 200 | 614 | 83 | 67 |
+| shuffled | project | 76 | 57 | 242 | 814 | 200 | 614 | 69 | 55 |
+| project | weighted | 5 | 20 | 227 | 814 | 184 | 630 | 4 | 20 |
+| omit | project | 197 | 144 | 242 | 814 | 200 | 614 | 155 | 92 |
+
+Sensitivity to the twelve subject pairs. Net counts the change in retained teacher successes. Win, Tie and Loss count subject pairs across both topics and placements. Low and High are the smallest and largest net changes when leaving out one subject pair. This is a descriptive check on related histories.
+
+| Reference | Write | Net | Win | Tie | Loss | Low | High |
+|---|---|---:|---:|---:|---:|---:|---:|
+| omit | labels | 47 | 7 | 2 | 3 | 32 | 54 |
+| labels | teacher | 1 | 1 | 11 | 0 | 0 | 1 |
+| labels | project | 16 | 4 | 5 | 3 | -8 | 30 |
+| shuffled | project | 14 | 4 | 5 | 3 | -6 | 37 |
+| project | weighted | -16 | 1 | 7 | 4 | -17 | -9 |
+| omit | project | 63 | 6 | 2 | 4 | 32 | 70 |
+
+By topic and placement of the observation, 288 histories per row. Gains and losses refer to Labels.
+
+| Topic | Observation | Write | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| chamber | First | omit | 57 | 252 | 42 | 210 | 33 | 69 |
+| chamber | First | labels | 79 | 252 | 78 | 174 | 0 | 0 |
+| chamber | First | teacher | 79 | 252 | 78 | 174 | 0 | 0 |
+| chamber | First | project | 50 | 252 | 45 | 207 | 0 | 33 |
+| chamber | First | shuffled | 44 | 252 | 41 | 211 | 0 | 37 |
+| chamber | First | weighted | 53 | 252 | 48 | 204 | 0 | 30 |
+| chamber | Last | omit | 36 | 190 | 1 | 189 | 1 | 84 |
+| chamber | Last | labels | 88 | 190 | 84 | 106 | 0 | 0 |
+| chamber | Last | teacher | 88 | 190 | 84 | 106 | 0 | 0 |
+| chamber | Last | project | 53 | 190 | 51 | 139 | 1 | 34 |
+| chamber | Last | shuffled | 14 | 190 | 13 | 177 | 0 | 71 |
+| chamber | Last | weighted | 54 | 190 | 52 | 138 | 1 | 33 |
+| meadow | First | omit | 26 | 195 | 26 | 169 | 17 | 1 |
+| meadow | First | labels | 56 | 195 | 10 | 185 | 0 | 0 |
+| meadow | First | teacher | 59 | 195 | 13 | 182 | 3 | 0 |
+| meadow | First | project | 98 | 195 | 68 | 127 | 58 | 0 |
+| meadow | First | shuffled | 92 | 195 | 65 | 130 | 55 | 0 |
+| meadow | First | weighted | 89 | 195 | 58 | 137 | 48 | 0 |
+| meadow | Last | omit | 70 | 177 | 68 | 109 | 56 | 0 |
+| meadow | Last | labels | 16 | 177 | 12 | 165 | 0 | 0 |
+| meadow | Last | teacher | 11 | 177 | 10 | 167 | 0 | 2 |
+| meadow | Last | project | 41 | 177 | 36 | 141 | 24 | 0 |
+| meadow | Last | shuffled | 73 | 177 | 67 | 110 | 55 | 0 |
+| meadow | Last | weighted | 31 | 177 | 26 | 151 | 14 | 0 |
+
+Head bytes exclude the unchanged body. Seconds measure generation including repeated prompts. RSS is peak host process memory in MiB.
+
+| Write | Head bytes | Seconds | RSS |
+|---|---:|---:|---:|
+| omit | 1036324 | 55.45 | 818.5 |
+| labels | 957492 | 51.21 | 818.5 |
+| teacher | 957492 | 50.08 | 818.5 |
+| project | 957492 | 49.67 | 818.5 |
+| shuffled | 957492 | 48.50 | 818.6 |
+| weighted | 957492 | 50.01 | 818.6 |
+
 **Does a repeated pattern in the residual stream identify missing evidence?** [Protocol](ACTIVATIONS.md#does-a-repeated-pattern-in-the-residual-stream-identify-missing-evidence).
 
 <a id="does-a-repeated-pattern-in-the-residual-stream-identify-missing-evidence"></a>
@@ -89984,6 +90057,51 @@ Predicted action from the two scores alone, before the detector, vocabulary and 
 | teacher | Reordered | 176 | 40 | 75 | 291 | 127 | 229 | 10 |
 | rotated | Initial | 176 | 72 | 88 | 336 | 212 | 256 | 30 |
 | rotated | Reordered | 176 | 44 | 72 | 292 | 128 | 228 | 10 |
+
+Each order repeats 384 questions. First counts correct opening actions. The three action columns require exact text and termination. Gained and Lost count changes on the same teacher successes relative to Residual. The earlier two-row baseline repeated on both orders, all comparison traces matched and rollback reproduced all 768 replies. All arms with the same first token also produced the same continuation.
+
+| Order | Write | First | Catalog | Date | Verdict | Exact | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Initial | residual | 209 | 118 | 3 | 0 | 121 | 247 | 118 | 129 | 0 | 0 |
+| Reordered | residual | 199 | 120 | 0 | 0 | 120 | 263 | 119 | 144 | 0 | 0 |
+| Initial | match | 289 | 112 | 15 | 10 | 137 | 247 | 122 | 125 | 10 | 6 |
+| Reordered | match | 254 | 112 | 24 | 10 | 146 | 263 | 116 | 147 | 5 | 8 |
+| Initial | teacher | 289 | 112 | 15 | 10 | 137 | 247 | 122 | 125 | 10 | 6 |
+| Reordered | teacher | 255 | 112 | 24 | 10 | 146 | 263 | 116 | 147 | 5 | 8 |
+| Initial | rotated | 289 | 112 | 15 | 10 | 137 | 247 | 122 | 125 | 10 | 6 |
+| Reordered | rotated | 258 | 112 | 24 | 10 | 146 | 263 | 116 | 147 | 5 | 8 |
+| Initial | move-name | 297 | 112 | 15 | 10 | 137 | 247 | 122 | 125 | 10 | 6 |
+| Reordered | move-name | 270 | 120 | 24 | 10 | 154 | 263 | 124 | 139 | 5 | 0 |
+| Initial | move-date | 279 | 112 | 15 | 10 | 137 | 247 | 122 | 125 | 10 | 6 |
+| Reordered | move-date | 262 | 112 | 24 | 10 | 146 | 263 | 116 | 147 | 5 | 8 |
+
+Exact paired replies out of 288 changed and 288 stable pairs per order. Groups require all eight replies in a group of related histories, out of 48 groups.
+
+| Order | Write | Exact | Change | Stable | Groups |
+|---|---|---:|---:|---:|---:|
+| Initial | residual | 121 | 0 | 118 | 0 |
+| Reordered | residual | 120 | 0 | 120 | 0 |
+| Initial | match | 137 | 8 | 123 | 0 |
+| Reordered | match | 146 | 26 | 129 | 2 |
+| Initial | teacher | 137 | 8 | 123 | 0 |
+| Reordered | teacher | 146 | 26 | 129 | 2 |
+| Initial | rotated | 137 | 8 | 123 | 0 |
+| Reordered | rotated | 146 | 26 | 129 | 2 |
+| Initial | move-name | 137 | 8 | 123 | 0 |
+| Reordered | move-name | 154 | 32 | 137 | 3 |
+| Initial | move-date | 137 | 8 | 123 | 0 |
+| Reordered | move-date | 146 | 26 | 129 | 2 |
+
+Seconds cover generation across both orders and the repeated controls. RSS is peak host process memory in MiB.
+
+| Write | Seconds | RSS |
+|---|---:|---:|
+| residual | 27.59 | 818.3 |
+| match | 31.57 | 818.6 |
+| teacher | 31.67 | 818.7 |
+| rotated | 31.71 | 818.5 |
+| move-name | 31.39 | 818.3 |
+| move-date | 32.19 | 818.5 |
 
 **Can the student locate a date by binding it to the requested subject?** [Protocol](ACTIVATIONS.md#can-the-student-locate-a-date-by-binding-it-to-the-requested-subject).
 
@@ -90059,6 +90177,31 @@ The same 192 card locations per order. Both requires the correct position on the
 | subject | Reordered | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | other | Initial | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
 | other | Reordered | 2 | 0 | 0 | 0 | 2 | 8 | 0 | 0 |
+
+**Can the state before a date locate it independently of the year?** [Protocol](ACTIVATIONS.md#can-the-state-before-a-date-locate-it-independently-of-the-year).
+
+<a id="can-the-state-before-a-date-locate-it-independently-of-the-year"></a>
+
+Each score uses 28 coordinates at block 12 and four pooled name scores, or a subset in the two single-source controls. Before uses the preceding state. Current includes the first token at the candidate position. First layout and Moved each count positions out of 192 requested cards. Both requires the correct position in each layout for the same question. Subject repeats the previous pooled control.
+
+| State | Locator | Order | First layout | Moved | Both | Gained | Lost | Old slot | Mismatch | Equal |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| before | combined | Initial | 105 | 96 | 70 | 26 | 35 | 30 | 49 | 47 |
+| before | combined | Reordered | 130 | 107 | 106 | 1 | 24 | 14 | 52 | 55 |
+| before | local | Initial | 32 | 44 | 12 | 32 | 20 | 0 | 22 | 22 |
+| before | local | Reordered | 56 | 39 | 37 | 2 | 19 | 0 | 19 | 20 |
+| before | subject | Initial | 0 | 15 | 0 | 15 | 0 | 0 | 8 | 7 |
+| before | subject | Reordered | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| before | other | Initial | 0 | 4 | 0 | 4 | 0 | 0 | 2 | 2 |
+| before | other | Reordered | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| current | combined | Initial | 99 | 3 | 2 | 1 | 97 | 36 | 1 | 2 |
+| current | combined | Reordered | 104 | 23 | 23 | 0 | 81 | 60 | 12 | 11 |
+| current | local | Initial | 34 | 0 | 0 | 0 | 34 | 12 | 0 | 0 |
+| current | local | Reordered | 8 | 0 | 0 | 0 | 8 | 29 | 0 | 0 |
+| current | subject | Initial | 0 | 15 | 0 | 15 | 0 | 0 | 8 | 7 |
+| current | subject | Reordered | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| current | other | Initial | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
+| current | other | Reordered | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

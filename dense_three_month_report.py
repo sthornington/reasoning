@@ -46,6 +46,26 @@ def summary(hits, qs):
     ]
 
 
+def sensitivity(qs, before, after, teacher):
+    changes = []
+    for i in range(12):
+        group = {j for j, q in enumerate(qs) if q["subject"] == i}
+        if len(group) != 96:
+            raise ValueError("Incomplete subject group")
+        changes.append(len(after & teacher & group) - len(before & teacher & group))
+    total = sum(changes)
+    if len(qs) != 1152 or total != len(after & teacher) - len(before & teacher):
+        raise ValueError("Unmatched teacher groups")
+    return [
+        total,
+        sum(x > 0 for x in changes),
+        changes.count(0),
+        sum(x < 0 for x in changes),
+        total - max(changes),
+        total - min(changes),
+    ]
+
+
 def comparison(c, qs, teacher):
     t.verify(c)
     z = t.stage(c)
@@ -59,6 +79,7 @@ def comparison(c, qs, teacher):
         rows.append(row(m, len(first), *summary(hits, qs)))
         costs.append(row(m, t.head(c, m).stat().st_size, f"{sec:.2f}", f"{rss:.1f}"))
     overlap = []
+    groups = []
     for a, b in [
         (t.BASE, t.LABEL),
         (t.LABEL, t.TEACHER),
@@ -68,6 +89,7 @@ def comparison(c, qs, teacher):
         (t.BASE, t.PROJECT),
     ]:
         l, r = arms[a], arms[b]
+        groups.append(row(a, b, *sensitivity(qs, l, r, teacher)))
         overlap.append(
             row(
                 a, b, len(r - l), len(l - r), *base.tools.prior.retention(l, r, teacher)
@@ -103,6 +125,9 @@ def comparison(c, qs, teacher):
             overlap,
             2,
         ),
+        "Sensitivity to the twelve subject pairs. Net counts the change in retained teacher successes. Win, Tie and Loss count subject pairs across both topics and placements. Low and High are the smallest and largest net changes when leaving out one subject pair. This is a descriptive check on related histories.",
+        "",
+        *table("Reference/Write/Net/Win/Tie/Loss/Low/High", groups, 2),
         "By topic and placement of the observation, 288 histories per row. Gains and losses refer to Labels.",
         "",
         *table(

@@ -2,6 +2,7 @@
 
 import dense_three_evidence_trial_report as old
 import dense_three_repeat_report as prior
+import dense_three_subject_local as local
 import dense_three_subject_month as month
 import dense_three_subject_pool as pool
 import dense_three_subject_shift as shift
@@ -27,6 +28,7 @@ def milestones():
         yield f.marker(c)
         yield shift.marker(c)
         yield pool.marker(c)
+        yield local.marker(c)
         yield month.marker(c)
         yield m.trial.marker(c)
         yield m.sessions.engine.marker(c)
@@ -108,6 +110,29 @@ def pooled(doc):
     ]
 
 
+def states(doc):
+    return [
+        "**Can the state before a date locate it independently of the year?** [Protocol](ACTIVATIONS.md#can-the-state-before-a-date-locate-it-independently-of-the-year).",
+        "",
+        '<a id="can-the-state-before-a-date-locate-it-independently-of-the-year"></a>',
+        "",
+        "Each score uses 28 coordinates at block 12 and four pooled name scores, or a subset in the two single-source controls. Before uses the preceding state. Current includes the first token at the candidate position. First layout and Moved each count positions out of 192 requested cards. Both requires the correct position in each layout for the same question. Subject repeats the previous pooled control.",
+        "",
+        *table(
+            "State/Locator/Order/First layout/Moved/Both/Gained/Lost/Old slot/Mismatch/Equal",
+            [
+                row(t, a, k, *v)
+                for t in local.TIMINGS
+                for a in pool.ORDER
+                for k, v in zip(
+                    ("Initial", "Reordered"), doc[t]["rows"][a], strict=True
+                )
+            ],
+            3,
+        ),
+    ]
+
+
 def report():
     cuts = [c for c in f.CUTS if f.marker(c).exists()]
     if not cuts:
@@ -122,6 +147,7 @@ def report():
     ]
     anchored = False
     pooling = False
+    recorded = False
     for c in cuts:
         out.extend(tables(c, f.checked(c)))
         if shift.marker(c).exists():
@@ -132,6 +158,10 @@ def report():
             section = pooled(pool.checked(c))
             out.extend(section[4:] if pooling else section)
             pooling = True
+        if local.marker(c).exists():
+            section = states(local.checked(c))
+            out.extend(section[4:] if recorded else section)
+            recorded = True
         if m.trial.marker(c).exists():
             out.extend(replies(c))
         if month.marker(c).exists():

@@ -6,6 +6,17 @@ data, t = r.data, r.t
 
 
 class MonthTests(unittest.TestCase):
+    def test_subject_sensitivity_includes_only_teacher_hits(self):
+        questions = [{"subject": i // 96} for i in range(1152)]
+        before = {1, 96, 97, 210}
+        after = {1, 2, 3, 4}
+        teacher = {1, 2, 3, 4, 96, 97}
+        self.assertEqual(
+            r.sensitivity(questions, before, after, teacher), [1, 1, 10, 1, -2, 3]
+        )
+        with self.assertRaises(ValueError):
+            r.sensitivity(questions[1:], before, after, teacher)
+
     @classmethod
     def setUpClass(cls):
         cls.qs = data.examples(["subject" + str(i) for i in range(24)])
