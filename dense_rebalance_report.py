@@ -111,6 +111,7 @@ import dense_scale_response_positions_report as response_positions
 import dense_scale_response_report as response_results
 import dense_scale_response_year_report as year_results_aim
 import dense_scale_selection as selection
+import dense_scale_serving_report as serving
 import dense_scale_shelter_report as shelter
 import dense_scale_sixteen_report as sixteen_report
 import dense_scale_source_card_report as source_card
@@ -464,6 +465,7 @@ def report():
         *proposal_tools.report(),
         *shelter.report(),
         *source_effects.report(),
+        *serving.report(),
         *source_card.report(),
         *card_map.report(),
         *inherit_report.report(),

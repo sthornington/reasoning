@@ -784,6 +784,7 @@ def sequence_jobs():
                             import dense_scale_response_probe as response_probe
                             import dense_scale_response_trial as response_trial
                             import dense_scale_response_year as response_year
+                            import dense_scale_serving as serve_choice
                             import dense_scale_shelter_fit as shelter_fit
                             import dense_scale_shelter_tools as shelter_tools
                             import dense_scale_shelter_trial as shelter_trial
@@ -1884,9 +1885,14 @@ def sequence_jobs():
                                             yield from card_checks[:2]
                                             yield from swaps[2:4]
                                             yield from review_jobs[5:7]
+                                            serving = list(serve_choice.jobs())
+                                            yield from serving[:7]
                                             yield from card_checks[4:6]
+                                            yield from serving[7:10]
                                             yield from swaps[4:]
-                                            yield from review_jobs[7:]
+                                            yield from review_jobs[7:9]
+                                            yield from serving[10:]
+                                            yield from review_jobs[9:]
                                             yield from inherit_trial.jobs()
                                             yield from card_checks[2:4]
                                             yield from card_checks[6:]

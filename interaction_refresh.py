@@ -13,6 +13,7 @@ import dense_scale_operator_report as operator_report
 import dense_scale_response_positions_report as positions
 import dense_scale_response_report as response
 import dense_scale_response_year_report as year
+import dense_scale_serving_report as serving
 import dense_scale_shelter_report as shelter
 import dense_scale_source_card_report as source_card
 import dense_scale_source_mechanism_report as card_map
@@ -51,6 +52,7 @@ def milestones():
     yield from proposal_tools.milestones()
     yield from shelter.milestones()
     yield from source_effects.milestones()
+    yield from serving.milestones()
     yield source_card.card.READY
     yield from card_map.milestones()
     yield from inherit_report.milestones()
@@ -111,6 +113,7 @@ def update(root):
             + proposal_tools.report()
             + shelter.report()
             + source_effects.report()
+            + serving.report()
             + source_card.report()
             + card_map.report()
             + inherit_report.report()
