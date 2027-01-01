@@ -80,3 +80,55 @@ class TopicTest(unittest.TestCase):
             [5, 2, 3, 2, 1, 1],
         )
         self.assertRaises(ValueError, r.changes, {42}, {1}, set(), 40)
+
+    def test_final_fields_count_only_parsed_answers(self):
+        from types import SimpleNamespace
+
+        tasks = [{"month": "M", "card": "165"}] * 5
+        turns = [
+            [["answer", "YES 165 5.2", 6]],
+            [["answer", "NO 165 5.2", 6]],
+            [["answer", "YES 166 5.2", 6]],
+            [["answer", "YES 165 5.1", 6]],
+            [["cutoff", "", 24]],
+        ]
+        self.assertEqual(
+            r.answer_fields(
+                tasks,
+                turns,
+                {"M": {"magnitude": 5.2}},
+                SimpleNamespace(target=lambda q, catalog: "YES"),
+            ),
+            [5, 4, 3, 3, 3, 2, 1],
+        )
+
+    def test_extra_call_cannot_recover_first_failure(self):
+        from types import SimpleNamespace as NS
+        from unittest.mock import patch
+
+        q = {
+            "name": "A",
+            "condition": "C",
+            "above": True,
+            "need": "one",
+            "card": "165",
+            "month": "M",
+        }
+        e = NS(
+            NEEDS={"one": ["web"]},
+            keys=lambda q: {"web": "M"},
+            target=lambda q, c: "YES",
+        )
+        service = NS(
+            PANELS=[("a", NS(panel=lambda: [q])), ("b", NS(panel=list))],
+            g=NS(e=e, h=NS(x=NS(h=NS(SNAPSHOT=None)))),
+        )
+        actions = [["web", "M", 4], ["web", "M", 4], ["answer", "YES 165 5.2", 6]]
+        doc = {"a": {"rows": [{"actions": actions}]}, "b": {"rows": []}}
+        with patch.object(r, "read", return_value={"M": {"magnitude": 5.2}}):
+            self.assertEqual(
+                r.terminal(
+                    doc, {("Search A", ("A", "C", True)): "extra"}, service, set()
+                ),
+                [1, 0, 0, 0, 0, 0, 0],
+            )

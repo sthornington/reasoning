@@ -7,6 +7,7 @@ import dense_three_translate_report as previous
 from dense_action_parent import isolated
 from dense_channel_report import table
 from followups import row
+from width_study import read
 
 TITLE = "**Can the student ignore the topic and still respond to changed evidence?**"
 trial = teacher.trial
@@ -161,6 +162,112 @@ def followups():
     ]
 
 
+def answer_fields(tasks, turns, catalog, evidence):
+    results = []
+    for q, actions in zip(tasks, turns, strict=True):
+        kind, text, _ = actions[-1]
+        if kind != "answer":
+            continue
+        verdict, card, value = text.split()
+        results.append(
+            (
+                verdict == evidence.target(q, catalog),
+                card == q["card"],
+                float(value) == catalog[q["month"]]["magnitude"],
+            )
+        )
+    return [
+        len(tasks),
+        len(results),
+        *(sum(v[j] for v in results) for j in range(3)),
+        sum(b and c for _, b, c in results),
+        sum(all(v) for v in results),
+    ]
+
+
+def terminal(doc, outcomes, service, goal):
+    catalog = read(service.g.h.x.h.SNAPSHOT)
+    tasks, turns = [], []
+    for title, (label, bench) in zip(
+        ("Search A", "Search B"), service.PANELS, strict=True
+    ):
+        for q, record in zip(bench.panel(), doc[label]["rows"], strict=True):
+            key = title, (q["name"], q["condition"], q["above"])
+            if outcomes.get(key) in ("extra", "invalid", "answer", "success"):
+                # A redundant lookup is already a failure. Any answer after it
+                # belongs to a later state with a different evidence budget.
+                need = service.g.e.NEEDS[q["need"]]
+                required = [(k, service.g.e.keys(q)[k]) for k in need]
+                turns0 = record["actions"][: len(need) + 1]
+                if [tuple(a[:2]) for a in turns0[:-1]] != required:
+                    raise ValueError("Incorrect prefix before final decision")
+                tasks.append(q)
+                turns.append(turns0)
+    stats = answer_fields(tasks, turns, catalog, service.g.e)
+    if stats[-1] != len(goal) or stats[1] != sum(
+        v in ("answer", "success") for v in outcomes.values()
+    ):
+        raise ValueError("Different terminal counts")
+    return stats
+
+
+def independent():
+    sessions = previous.tools.stage()
+    if not sessions.marker(fit.parent.RESET).exists():
+        return []
+    sessions.checked(fit.parent.RESET)
+    larger = trial.x.sessions()
+    larger.checked(trial.x.edit.RESET)
+    comparisons = [
+        (trial.JOINT, larger),
+        (fit.parent.BASE, sessions),
+        (fit.parent.BOTH, sessions),
+    ]
+    goal = previous.route.tools.control.depth.s.source.previous.mm.entry.dense_report.teacher()[
+        1
+    ]
+    steps = previous.route.br.steps
+    outcomes = {}
+    fields = []
+    rows = []
+    for arm, engine in comparisons:
+        hits, seq, doc, _, _ = engine.checked(arm)
+        common = [hits[k] & goal[k] for k in ("search", "reading")]
+        if arm == trial.JOINT:
+            baseline = common
+        outcomes[arm] = steps.stages(seq, doc, goal["search"], common[0])
+        fields.append(row(arm, *terminal(doc, outcomes[arm], steps.service, common[0])))
+        rows.append(
+            row(
+                arm,
+                *(
+                    v
+                    for a, b in zip(common, baseline, strict=True)
+                    for v in (len(a), len(a & b), len(a - b), len(b - a))
+                ),
+            )
+        )
+    failures = [
+        row(arm, *(list(outcomes[arm].values()).count(k) for k in steps.STAGES))
+        for arm in outcomes
+    ]
+    return [
+        "Independent searches on the same evidence snapshot. Shared, Gained and Lost compare each compact file to Joint within the teacher's successes. The openings use literal first tokens.",
+        "",
+        *table("File/Search/Shared/Gained/Lost/Reading/Shared/Gained/Lost", rows, 1),
+        "First failure across all 188 teacher-solved searches. Each case contributes once. Extra, Invalid and Answer follow a complete request sequence.",
+        "",
+        *table("File/Source/Argument/Second/Extra/Invalid/Answer/Solved", failures, 1),
+        "Once the required requests were complete, Parsed counts terminal answers in the expected format. The next three columns count correct fields among those answers. Details requires both supporting numbers. These subsets differ by file.",
+        "",
+        *table("File/Sequence/Parsed/Verdict/Card/Value/Details/All", fields, 1),
+        *[
+            s.replace("relative to Original", "relative to Joint")
+            for s in steps.report(outcomes, trial.JOINT)
+        ],
+    ]
+
+
 def report():
     if not trial.old.marker(fit.parent.RESET).exists():
         return []
@@ -175,6 +282,7 @@ def report():
         "",
         *histories((trial.JOINT, *fit.parent.ORDER[:-1]), trial.old, fit.parent.CHOICE),
     ]
+    lines.extend(independent())
     if fit.READY.exists():
         doc = fit.checked()
         rows = [

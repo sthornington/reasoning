@@ -75585,6 +75585,13 @@ Changes on all short prompts relative to Throughout. Changed counts different to
 | matched | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shifted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
+Independent sessions with up to three turns on the same evidence snapshot. Search and Reading count retained teacher successes out of 188 and 48 respectively. Restoring Throughout reproduced every session.
+
+| File | Search | Gained | Lost | Reading | Gained | Lost | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| throughout | 0 | 0 | 0 | 0 | 0 | 0 | 25.85 |
+| matched | 2 | 2 | 0 | 7 | 7 | 0 | 27.28 |
+
 **Can the student ignore the topic and still respond to changed evidence?** [Protocol](ACTIVATIONS.md#can-the-student-ignore-the-topic-and-still-respond-to-changed-evidence). Each panel has 480 supplied histories about 12 subjects. Each file uses the same 24-token limit. WEB counts all literal WEB openings, including wrong ones. Opening counts correct initial action tokens. Three requires correct openings for the same request with no target record, a card, then a card and an observation. Ten requires all ten complete replies for that request. There are 48 groups per domain.
 
 <a id="can-the-student-ignore-the-topic-and-still-respond-to-changed-evidence"></a>
@@ -75624,6 +75631,47 @@ Among teacher successes, gains and losses are relative to coordinates. Better an
 | coordinates | Rain | 0 | 308 | 0 | 0 | 0 | 0 |
 | matched | Rain | 0 | 308 | 0 | 0 | 0 | 0 |
 | shifted | Rain | 0 | 308 | 0 | 0 | 0 | 0 |
+
+Independent searches on the same evidence snapshot. Shared, Gained and Lost compare each compact file to Joint within the teacher's successes. The openings use literal first tokens.
+
+| File | Search | Shared | Gained | Lost | Reading | Shared | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| joint | 11 | 11 | 0 | 0 | 20 | 20 | 0 | 0 |
+| throughout | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 20 |
+| matched | 2 | 0 | 2 | 11 | 7 | 6 | 1 | 14 |
+
+First failure across all 188 teacher-solved searches. Each case contributes once. Extra, Invalid and Answer follow a complete request sequence.
+
+| File | Source | Argument | Second | Extra | Invalid | Answer | Solved |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| joint | 30 | 80 | 39 | 0 | 17 | 11 | 11 |
+| throughout | 183 | 4 | 1 | 0 | 0 | 0 | 0 |
+| matched | 71 | 47 | 25 | 5 | 15 | 23 | 2 |
+
+Once the required requests were complete, Parsed counts terminal answers in the expected format. The next three columns count correct fields among those answers. Details requires both supporting numbers. These subsets differ by file.
+
+| File | Sequence | Parsed | Verdict | Card | Value | Details | All |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| joint | 39 | 22 | 16 | 12 | 22 | 12 | 11 |
+| throughout | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| matched | 45 | 25 | 16 | 3 | 25 | 3 | 2 |
+
+First failure on a previously successful search. Opening, Request, Sequence and Solved count cumulative progress on the teacher's 188 successes. Request includes the argument. Sequence requires all necessary requests in order. The remaining columns divide losses relative to Joint into mutually exclusive groups. Second includes a missing or incorrect second request. Extra is a needless call after the required sequence. Invalid includes timeouts. Answer is a parsed but incorrect final decision or supporting detail.
+
+| Edit | Opening | Request | Sequence | Solved | Source | Argument | Second | Extra | Invalid | Answer |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| joint | 158 | 78 | 39 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
+| throughout | 5 | 1 | 0 | 0 | 11 | 0 | 0 | 0 | 0 | 0 |
+| matched | 117 | 70 | 45 | 2 | 4 | 4 | 0 | 2 | 0 | 1 |
+
+Development only. Drift measures changes on the original prefixes. The next two columns measure changes from recasting the same prefixes. The last three measure sensitivity of the three action scores to adding evidence in each domain. All figures are root mean squares.
+
+| File | Drift | Tides | Power | Evidence quakes | Evidence tides | Evidence power |
+|---|---:|---:|---:|---:|---:|---:|
+| matched | 0.00000 | 0.15126 | 0.34304 | 0.53031 | 0.47107 | 0.36996 |
+| paired | 0.02618 | 0.03382 | 0.04655 | 0.44929 | 0.42454 | 0.34859 |
+| mean | 0.00138 | 0.13193 | 0.21062 | 0.52980 | 0.48120 | 0.34763 |
+| displaced | 0.04872 | 0.14851 | 0.16206 | 0.31998 | 0.18593 | 0.16564 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
