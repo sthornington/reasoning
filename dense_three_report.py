@@ -35,6 +35,7 @@ import dense_three_route_report as route
 import dense_three_span_report as span
 import dense_three_stop_report as stop
 import dense_three_transfer_report as transfer
+import dense_three_translate_report as translate
 import dense_three_trial as t
 from dense_channel_report import table
 from followups import row
@@ -80,6 +81,7 @@ def milestones():
     yield from drift_gate.milestones()
     yield from drift.milestones()
     yield from drift_transfer.milestones()
+    yield from translate.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -356,4 +358,5 @@ def report():
         *drift_gate.report(),
         *drift.report(),
         *drift_transfer.report(),
+        *translate.report(),
     ]

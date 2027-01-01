@@ -967,6 +967,10 @@ def sequence_jobs():
                             import dense_three_span_trial as span_trial
                             import dense_three_stop as three_stop
                             import dense_three_transfer as generalization
+                            import dense_three_translate as translate_fit
+                            import dense_three_translate_tools as translate_tools
+                            import dense_three_translate_trace as translate_trace
+                            import dense_three_translate_trial as translate_trial
                             import dense_three_trial as three_trial
                             import dense_three_width as bridge_width
                             import dense_threshold
@@ -2061,6 +2065,11 @@ def sequence_jobs():
                                             yield from drift_gate.jobs()
                                             yield from drift_trace.jobs()
                                             yield drift_fit.job()
+                                            yield from translate_trace.jobs()
+                                            yield translate_fit.job()
+                                            yield from translate_trial.jobs(translate_trial.DIRECT)
+                                            yield from translate_tools.jobs()
+                                            yield from translate_trial.jobs(translate_trial.TRANSFER)
                                             yield from drift_trial.jobs()
                                             yield from drift_transfer.jobs()
                                             yield from general_tests[2:-1]

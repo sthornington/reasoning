@@ -42,6 +42,7 @@ class RefreshTests(TestCase):
             drift_gate=SimpleNamespace(milestones=list, report=list),
             drift=SimpleNamespace(milestones=list, report=list),
             drift_transfer=SimpleNamespace(milestones=list, report=list),
+            translate=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

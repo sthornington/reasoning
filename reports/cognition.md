@@ -75383,6 +75383,154 @@ Runtime costs in MiB and milliseconds. Device includes KV. Process RSS may overl
 | end | 19.0 | 951.87 | 1131.64 | 1008.5 | 143.13 |
 | throughout | 19.0 | 951.87 | 1131.64 | 1008.4 | 89.46 |
 
+**Did attention compression change task detection or action selection?** [Protocol](ACTIVATIONS.md#did-attention-compression-change-task-detection-or-action-selection). Each domain contains 480 supplied histories. Enabled counts positive task detections. Selected counts all selected coordinates, including continuations. Opening counts selections of one of the three action coordinates. Active requires both opening and detection.
+
+<a id="did-attention-compression-change-task-detection-or-action-selection"></a>
+
+| Recipient | Domain | Enabled | Selected | Opening | Active |
+|---|---|---:|---:|---:|---:|
+| joint | Quakes | 480 | 478 | 478 | 478 |
+| joint | Rain | 480 | 476 | 476 | 476 |
+| throughout | Quakes | 480 | 480 | 480 | 480 |
+| throughout | Rain | 0 | 480 | 480 | 0 |
+
+Correct first action tokens after exchanging detector or coordinate outputs with the other file. Shifted uses both from a different evidence state of the same question. Gains, losses and changes compare against the unmodified recipient. Short counts changes on 384 reasoning questions. Reinstating each original decision recovered every recorded first token. These exchanges can convey answer information and use both models.
+
+| Recipient | Domain | Exchange | Correct | Gained | Lost | Changed |
+|---|---|---|---:|---:|---:|---:|
+| joint | Quakes | Natural | 438 | 0 | 0 | 0 |
+| joint | Quakes | Detector | 438 | 0 | 0 | 0 |
+| joint | Quakes | Coordinate | 169 | 4 | 273 | 282 |
+| joint | Quakes | Both | 169 | 4 | 273 | 282 |
+| joint | Quakes | Shifted | 153 | 4 | 289 | 298 |
+| joint | Rain | Natural | 376 | 0 | 0 | 0 |
+| joint | Rain | Detector | 0 | 0 | 376 | 476 |
+| joint | Rain | Coordinate | 165 | 29 | 240 | 321 |
+| joint | Rain | Both | 0 | 0 | 376 | 476 |
+| joint | Rain | Shifted | 0 | 0 | 376 | 476 |
+| joint | Short | Natural | — | — | — | 0 |
+| joint | Short | Detector | — | — | — | 0 |
+| joint | Short | Coordinate | — | — | — | 0 |
+| joint | Short | Both | — | — | — | 0 |
+| throughout | Quakes | Natural | 107 | 0 | 0 | 0 |
+| throughout | Quakes | Detector | 107 | 0 | 0 | 0 |
+| throughout | Quakes | Coordinate | 377 | 273 | 3 | 282 |
+| throughout | Quakes | Both | 377 | 273 | 3 | 282 |
+| throughout | Quakes | Shifted | 2 | 1 | 106 | 298 |
+| throughout | Rain | Natural | 1 | 0 | 0 | 0 |
+| throughout | Rain | Detector | 96 | 95 | 0 | 469 |
+| throughout | Rain | Coordinate | 1 | 0 | 0 | 0 |
+| throughout | Rain | Both | 319 | 318 | 0 | 473 |
+| throughout | Rain | Shifted | 23 | 23 | 1 | 470 |
+| throughout | Short | Natural | — | — | — | 0 |
+| throughout | Short | Detector | — | — | — | 0 |
+| throughout | Short | Coordinate | — | — | — | 0 |
+| throughout | Short | Both | — | — | — | 0 |
+
+**How much of the attention error comes from earlier blocks?** [Protocol](ACTIVATIONS.md#how-much-of-the-attention-error-comes-from-earlier-blocks). For each block, compare the same 2,048 features and projection using intact inputs and those arriving from the preceding compact blocks. The relative squared difference of the surviving features entering the first projection was 6.2927e-08.
+
+<a id="how-much-of-the-attention-error-comes-from-earlier-blocks"></a>
+
+Local is the error measured on intact inputs. Propagated measures the change in the projected output caused by using compact inputs instead. These two terms plus the signed cross term give Total. First is the earliest zero-based block where Propagated exceeds Local. Half and Full are errors after refitting on the compact model's captured inputs. All errors are divided by the original write energy. Means weight the 19 blocks equally.
+
+| Panel | First | Local | Propagated | Cross | Total | Half | Full |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Question end | 3 | 0.00933 | 0.01710 | -0.00125 | 0.02518 | 0.01849 | 0.01485 |
+| Question prefix | 11 | 0.04031 | 0.03751 | -0.00336 | 0.07446 | 0.06415 | 0.05966 |
+| Evidence end | 3 | 0.00985 | 0.06482 | -0.00032 | 0.07435 | 0.03631 | 0.02094 |
+| Evidence prefix | 4 | 0.05465 | 0.07843 | -0.00264 | 0.13043 | 0.10164 | 0.08876 |
+
+| Panel | Block | Local | Propagated | Cross | Total | Half | Full |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Question end | 0 | 0.00035 | 0.00000 | -0.00000 | 0.00035 | 0.00040 | 0.00026 |
+| Question end | 1 | 0.00509 | 0.00190 | -0.00022 | 0.00677 | 0.00697 | 0.00553 |
+| Question end | 2 | 0.00922 | 0.00509 | -0.00285 | 0.01146 | 0.01319 | 0.00974 |
+| Question end | 3 | 0.00829 | 0.00935 | 0.00014 | 0.01778 | 0.01311 | 0.01086 |
+| Question end | 4 | 0.00626 | 0.00652 | -0.00002 | 0.01276 | 0.00987 | 0.00771 |
+| Question end | 5 | 0.00584 | 0.00766 | -0.00030 | 0.01320 | 0.01008 | 0.00802 |
+| Question end | 6 | 0.00732 | 0.00550 | -0.00030 | 0.01252 | 0.01116 | 0.00887 |
+| Question end | 7 | 0.00861 | 0.00717 | -0.00048 | 0.01530 | 0.01432 | 0.01103 |
+| Question end | 8 | 0.00913 | 0.00802 | -0.00007 | 0.01708 | 0.01526 | 0.01275 |
+| Question end | 9 | 0.00813 | 0.00908 | -0.00087 | 0.01634 | 0.01286 | 0.01038 |
+| Question end | 10 | 0.00883 | 0.01366 | -0.00064 | 0.02184 | 0.01619 | 0.01290 |
+| Question end | 11 | 0.01574 | 0.01996 | -0.00120 | 0.03451 | 0.02782 | 0.02380 |
+| Question end | 12 | 0.01077 | 0.01737 | -0.00135 | 0.02679 | 0.01991 | 0.01728 |
+| Question end | 13 | 0.01280 | 0.02575 | -0.00176 | 0.03679 | 0.02713 | 0.02159 |
+| Question end | 14 | 0.01518 | 0.03305 | -0.00339 | 0.04484 | 0.03162 | 0.02683 |
+| Question end | 15 | 0.01006 | 0.02901 | -0.00094 | 0.03813 | 0.02736 | 0.02224 |
+| Question end | 16 | 0.01327 | 0.04588 | -0.00366 | 0.05548 | 0.03461 | 0.02651 |
+| Question end | 17 | 0.01479 | 0.05007 | -0.00418 | 0.06068 | 0.03746 | 0.02882 |
+| Question end | 18 | 0.00762 | 0.02981 | -0.00163 | 0.03580 | 0.02197 | 0.01699 |
+| Question prefix | 0 | 0.00060 | 0.00000 | -0.00000 | 0.00060 | 0.00059 | 0.00049 |
+| Question prefix | 1 | 0.01026 | 0.00204 | 0.00017 | 0.01246 | 0.01096 | 0.00888 |
+| Question prefix | 2 | 0.03681 | 0.00994 | -0.00345 | 0.04329 | 0.03801 | 0.03066 |
+| Question prefix | 3 | 0.04281 | 0.01206 | -0.00137 | 0.05350 | 0.04909 | 0.04751 |
+| Question prefix | 4 | 0.04595 | 0.01517 | -0.00078 | 0.06034 | 0.05534 | 0.05262 |
+| Question prefix | 5 | 0.04021 | 0.01826 | -0.00141 | 0.05706 | 0.05121 | 0.04855 |
+| Question prefix | 6 | 0.05123 | 0.02604 | -0.00367 | 0.07360 | 0.06722 | 0.06430 |
+| Question prefix | 7 | 0.05002 | 0.02872 | -0.00366 | 0.07508 | 0.06805 | 0.06400 |
+| Question prefix | 8 | 0.07145 | 0.04242 | -0.00613 | 0.10774 | 0.09701 | 0.09243 |
+| Question prefix | 9 | 0.05059 | 0.04014 | -0.00511 | 0.08562 | 0.07630 | 0.07140 |
+| Question prefix | 10 | 0.05909 | 0.04876 | -0.00417 | 0.10368 | 0.09051 | 0.08441 |
+| Question prefix | 11 | 0.05327 | 0.07417 | -0.00707 | 0.12036 | 0.10523 | 0.09904 |
+| Question prefix | 12 | 0.04994 | 0.06414 | -0.00344 | 0.11063 | 0.09423 | 0.08893 |
+| Question prefix | 13 | 0.05108 | 0.08399 | -0.00913 | 0.12594 | 0.10923 | 0.10507 |
+| Question prefix | 14 | 0.04753 | 0.05528 | -0.00609 | 0.09672 | 0.08138 | 0.07576 |
+| Question prefix | 15 | 0.02301 | 0.03273 | -0.00150 | 0.05424 | 0.04512 | 0.04099 |
+| Question prefix | 16 | 0.03181 | 0.04735 | -0.00195 | 0.07720 | 0.05978 | 0.05245 |
+| Question prefix | 17 | 0.02986 | 0.07340 | -0.00288 | 0.10039 | 0.07722 | 0.06864 |
+| Question prefix | 18 | 0.02031 | 0.03819 | -0.00226 | 0.05624 | 0.04236 | 0.03747 |
+| Evidence end | 0 | 0.00038 | 0.00000 | 0.00000 | 0.00038 | 0.00042 | 0.00029 |
+| Evidence end | 1 | 0.00527 | 0.00220 | -0.00034 | 0.00713 | 0.00710 | 0.00601 |
+| Evidence end | 2 | 0.00978 | 0.00933 | 0.00485 | 0.02395 | 0.02185 | 0.01008 |
+| Evidence end | 3 | 0.00848 | 0.15927 | -0.00007 | 0.16768 | 0.08111 | 0.04592 |
+| Evidence end | 4 | 0.00694 | 0.06458 | -0.00111 | 0.07041 | 0.03233 | 0.01605 |
+| Evidence end | 5 | 0.00656 | 0.05289 | -0.00113 | 0.05832 | 0.02524 | 0.01385 |
+| Evidence end | 6 | 0.00822 | 0.04782 | -0.00072 | 0.05532 | 0.02944 | 0.01549 |
+| Evidence end | 7 | 0.01029 | 0.04561 | -0.00005 | 0.05585 | 0.03134 | 0.01957 |
+| Evidence end | 8 | 0.01171 | 0.03998 | -0.00234 | 0.04935 | 0.03025 | 0.02097 |
+| Evidence end | 9 | 0.00906 | 0.03738 | -0.00165 | 0.04480 | 0.02402 | 0.01515 |
+| Evidence end | 10 | 0.01011 | 0.05822 | -0.00143 | 0.06689 | 0.03338 | 0.01917 |
+| Evidence end | 11 | 0.01338 | 0.05813 | -0.00042 | 0.07109 | 0.03733 | 0.02386 |
+| Evidence end | 12 | 0.00876 | 0.06735 | -0.00027 | 0.07584 | 0.03326 | 0.01687 |
+| Evidence end | 13 | 0.00962 | 0.07134 | 0.00011 | 0.08107 | 0.03579 | 0.01953 |
+| Evidence end | 14 | 0.01457 | 0.07240 | -0.00323 | 0.08373 | 0.04507 | 0.03287 |
+| Evidence end | 15 | 0.00838 | 0.05618 | -0.00024 | 0.06432 | 0.03221 | 0.01931 |
+| Evidence end | 16 | 0.01398 | 0.10146 | -0.00023 | 0.11521 | 0.05332 | 0.03046 |
+| Evidence end | 17 | 0.02471 | 0.20966 | 0.00253 | 0.23691 | 0.09817 | 0.04927 |
+| Evidence end | 18 | 0.00695 | 0.07773 | -0.00026 | 0.08442 | 0.03827 | 0.02322 |
+| Evidence prefix | 0 | 0.00105 | 0.00000 | 0.00000 | 0.00105 | 0.00101 | 0.00087 |
+| Evidence prefix | 1 | 0.02511 | 0.00222 | 0.00031 | 0.02764 | 0.02476 | 0.02173 |
+| Evidence prefix | 2 | 0.07810 | 0.01848 | -0.00346 | 0.09312 | 0.07903 | 0.06823 |
+| Evidence prefix | 3 | 0.07322 | 0.07148 | 0.00152 | 0.14622 | 0.10921 | 0.09458 |
+| Evidence prefix | 4 | 0.04776 | 0.06212 | 0.00077 | 0.11064 | 0.08589 | 0.07404 |
+| Evidence prefix | 5 | 0.05330 | 0.06623 | -0.00162 | 0.11791 | 0.09079 | 0.07901 |
+| Evidence prefix | 6 | 0.06485 | 0.07329 | -0.00585 | 0.13229 | 0.10920 | 0.09824 |
+| Evidence prefix | 7 | 0.08266 | 0.07482 | -0.00394 | 0.15355 | 0.12819 | 0.11514 |
+| Evidence prefix | 8 | 0.09713 | 0.10863 | -0.00724 | 0.19852 | 0.16354 | 0.14746 |
+| Evidence prefix | 9 | 0.07239 | 0.09215 | -0.00274 | 0.16180 | 0.13006 | 0.11408 |
+| Evidence prefix | 10 | 0.07629 | 0.10856 | -0.00466 | 0.18019 | 0.14367 | 0.12611 |
+| Evidence prefix | 11 | 0.05846 | 0.12968 | -0.00667 | 0.18148 | 0.14518 | 0.12863 |
+| Evidence prefix | 12 | 0.05102 | 0.09823 | -0.00193 | 0.14732 | 0.11407 | 0.10065 |
+| Evidence prefix | 13 | 0.06485 | 0.17212 | -0.00934 | 0.22763 | 0.17441 | 0.15271 |
+| Evidence prefix | 14 | 0.07412 | 0.10855 | -0.00222 | 0.18044 | 0.13915 | 0.12250 |
+| Evidence prefix | 15 | 0.02692 | 0.05166 | -0.00078 | 0.07780 | 0.05799 | 0.04882 |
+| Evidence prefix | 16 | 0.04713 | 0.10660 | -0.00064 | 0.15309 | 0.11075 | 0.09416 |
+| Evidence prefix | 17 | 0.02629 | 0.09108 | -0.00154 | 0.11583 | 0.07785 | 0.06257 |
+| Evidence prefix | 18 | 0.01765 | 0.05426 | -0.00021 | 0.07170 | 0.04641 | 0.03691 |
+
+**Can the compact model learn to activate its own command head?** [Protocol](ACTIVATIONS.md#can-the-compact-model-learn-to-activate-its-own-command-head). The fit uses the 1.82B student's scores on 5,208 development prefixes. Matched replaces 25 existing rows, detector only the last row and coordinates the other 24. Shifted uses the wrong pairing within groups. Each head has the same byte count.
+
+<a id="can-the-compact-model-learn-to-activate-its-own-command-head"></a>
+
+Training errors only. Root mean squared differences from the larger student's scores on unrelated reasoning and stopping positions and two groups of argument examples. Action covers the first 24 outputs and Gate the detector.
+
+| File | Unrelated action | Gate | Group 1 action | Gate | Group 2 action | Gate |
+|---|---:|---:|---:|---:|---:|---:|
+| throughout | 0.09423 | 0.01185 | 0.48643 | 0.09612 | 0.25070 | 0.18317 |
+| matched | 0.02491 | 0.00454 | 0.07720 | 0.00564 | 0.04804 | 0.01218 |
+| shifted | 0.02538 | 0.00705 | 0.19273 | 0.01884 | 0.30137 | 0.04471 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

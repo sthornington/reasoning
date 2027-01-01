@@ -121,6 +121,7 @@ def recent(previous, changed):
         three.drift_gate,
         three.drift,
         three.drift_transfer,
+        three.translate,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):
