@@ -242,6 +242,13 @@ elif [[ "${1:-}" == "--selector-axis" ]]; then
     script=dense_three_axis_fit.py
     ram=5g
     shift
+elif [[ "${1:-}" == "--reason-offset-inputs" ]]; then
+    script=dense_three_offset_data.py
+    shift
+elif [[ "${1:-}" == "--reason-offset-fit" ]]; then
+    script=dense_three_offset_fit.py
+    ram=5g
+    shift
 elif [[ "${1:-}" == "--topic-fit" ]]; then
     script=dense_three_topic_fit.py
     ram=7g

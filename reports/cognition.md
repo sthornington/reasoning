@@ -76042,6 +76042,92 @@ Rule larger counts sets where the absolute instruction effect exceeds the absolu
 | order | 36 | 8 | 32 | 20 | 0.1103 | 0.1105 |
 | route | 1 | 0 | 1 | 1 | 0.0118 | 0.0076 |
 
+Natural, Removed, Negative and Restore run independently. Removed zeros the stored vector and Negative reverses it for every step. Difference, Shared and Swap are paired activation probes at the first step only. Difference supplies half the change with the premise. Shared supplies the pair mean. Swap uses the opposite premise's signal. These three have access to another prompt.
+
+Changed compares full replies with Natural. Four counts all correct sets. Kept through Lost count sets within direct teacher successes against Natural. Rescued counts correct sets that initially changed only with the rule. Rule counts how many teacher successes now show that pattern. Restoring the original file reproduced every natural reply and unmodified signal.
+
+| Treatment | Changed | Valid | Answers | Reversals | Four | Kept | Missed | Gained | Lost | Rescued | Rule |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| natural | 0 | 1108 | 640 | 83 | 24 | 15 | 94 | 0 | 0 | 0 | 66 |
+| removed | 716 | 791 | 403 | 7 | 0 | 0 | 109 | 0 | 15 | 0 | 1 |
+| negative | 1078 | 1092 | 449 | 4 | 0 | 0 | 109 | 0 | 15 | 0 | 67 |
+| difference | 540 | 1013 | 770 | 323 | 124 | 81 | 28 | 66 | 0 | 47 | 0 |
+| shared | 127 | 1113 | 559 | 2 | 0 | 0 | 109 | 0 | 15 | 0 | 91 |
+| swap | 237 | 1111 | 467 | 2 | 0 | 0 | 109 | 0 | 15 | 0 | 66 |
+| restore | 0 | 1108 | 640 | 83 | 24 | 15 | 94 | 0 | 0 | 0 | 66 |
+
+Head bytes include the delivery vector and command weights. The total deployment remains 712.7 MB. Latency in milliseconds per request includes repeated inputs and tracing. RSS is in MiB.
+
+| Treatment | Head bytes | ms | RSS |
+|---|---:|---:|---:|
+| natural | 934940 | 18.81 | 1007.0 |
+| removed | 934940 | 19.95 | 1007.4 |
+| negative | 934940 | 18.84 | 1007.1 |
+| difference | 934940 | 19.21 | 1007.3 |
+| shared | 934940 | 18.61 | 1007.3 |
+| swap | 934940 | 18.65 | 1007.4 |
+| restore | 934940 | 18.71 | 1007.5 |
+
+**Can four stored rows recover the difference without another prompt?** [Protocol](ACTIVATIONS.md#can-four-stored-rows-recover-the-difference-without-another-prompt). Calibration uses a distinct panel. Each fold holds out one underlying problem from each family in all views. Compare the predicted signal to half the difference between the two prompt signals. Both requires agreement in sign on each side of a pair. This measures agreement with a diagnostic target. Correct task answers are scored separately.
+
+<a id="can-four-stored-rows-recover-the-difference-without-another-prompt"></a>
+
+| Fit | Ridge | Both of 576 | Agree of 1152 | RMS | Selected |
+|---|---|---:|---:|---:|---:|
+| original | — | 108 | 684 | 0.6152 |  |
+| signal | 0.0001 | 163 | 711 | 0.1399 |  |
+| signal | 0.01 | 165 | 729 | 0.1475 |  |
+| signal | 1.0 | 133 | 706 | 0.2471 |  |
+| premise | 0.0001 | 160 | 716 | 0.1351 |  |
+| premise | 0.01 | 171 | 734 | 0.1460 | yes |
+| premise | 1.0 | 133 | 704 | 0.2595 |  |
+
+Previously studied problems. Restoring the earlier adapter reproduced all 1,152 outputs. Rule counts sets that changed only with the instruction. All requires success across all three views.
+
+| File | Valid | Correct | Reversals | Four | Familiar | Words | Structure | All | Rule |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 1152 | 851 | 281 | 109 | 43 | 36 | 30 | 27 | 65 |
+| matched | 1108 | 640 | 83 | 24 | 19 | 3 | 2 | 0 | 156 |
+| centered | 1016 | 684 | 176 | 53 | 33 | 12 | 8 | 3 | 71 |
+| reflected | 1121 | 616 | 55 | 14 | 13 | 0 | 1 | 0 | 177 |
+
+Teacher successes define the denominator for each unit. Extra counts correct sets outside those successes. Gains and losses compare with Matched. Both requires four correct answers.
+
+| File | Unit | Teacher | Correct in scope | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| matched | answer | 851 | 497 | 354 | 0 | 0 |
+| matched | reversal | 281 | 60 | 221 | 0 | 0 |
+| matched | both | 109 | 15 | 94 | 0 | 0 |
+| centered | answer | 851 | 535 | 316 | 154 | 116 |
+| centered | reversal | 281 | 127 | 154 | 81 | 14 |
+| centered | both | 109 | 37 | 72 | 25 | 3 |
+| reflected | answer | 851 | 484 | 367 | 11 | 24 |
+| reflected | reversal | 281 | 43 | 238 | 2 | 19 |
+| reflected | both | 109 | 9 | 100 | 1 | 7 |
+
+| File | Family | Sets in scope | Kept | Missed | Extra | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| matched | parcel | 71 | 9 | 62 | 0 | 0 | 0 |
+| matched | inventory | 1 | 0 | 1 | 1 | 0 | 0 |
+| matched | order | 36 | 6 | 30 | 6 | 0 | 0 |
+| matched | route | 1 | 0 | 1 | 2 | 0 | 0 |
+| centered | parcel | 71 | 24 | 47 | 0 | 16 | 1 |
+| centered | inventory | 1 | 0 | 1 | 4 | 0 | 0 |
+| centered | order | 36 | 13 | 23 | 7 | 9 | 2 |
+| centered | route | 1 | 0 | 1 | 5 | 0 | 0 |
+| reflected | parcel | 71 | 4 | 67 | 0 | 1 | 6 |
+| reflected | inventory | 1 | 0 | 1 | 0 | 0 | 0 |
+| reflected | order | 36 | 5 | 31 | 3 | 0 | 1 |
+| reflected | route | 1 | 0 | 1 | 2 | 0 | 0 |
+
+Model and adapter parameter count, full deployment bytes including the unchanged command head, buffers and process RSS in MiB, and milliseconds per request including repeated trials.
+
+| File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| matched | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.5 | 19.19 |
+| centered | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.5 | 19.48 |
+| reflected | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.4 | 18.64 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

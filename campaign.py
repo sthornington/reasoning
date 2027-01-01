@@ -954,6 +954,8 @@ def sequence_jobs():
                             import dense_three_logic_trial as logic_delivery
                             import dense_three_nuisance_trace as shelf_trace
                             import dense_three_nuisance_trial as distractor_trial
+                            import dense_three_offset_teacher as premise_reference
+                            import dense_three_offset_trial as premise_offset
                             import dense_three_opening as three_opening
                             import dense_three_prefix_fit as selector_prefix_fit
                             import dense_three_prefix_lock as selector_prefix_lock
@@ -2108,8 +2110,14 @@ def sequence_jobs():
                                             axis_tools = list(selector_axis.jobs(selector_axis.TOOLS))
                                             yield from axis_tools[:2]
                                             yield from logic_jobs[2:]
+                                            yield from premise_offset.fit.trace.jobs()
+                                            yield premise_offset.fit.job()
+                                            yield from premise_offset.jobs(premise_offset.KNOWN)
                                             yield from axis_tools[2:]
+                                            yield from premise_offset.jobs(premise_offset.NEW)
                                             yield from selector_axis.jobs(selector_axis.LOCK)
+                                            yield from premise_offset.jobs(premise_offset.TOOLS)
+                                            yield premise_reference.job()
                                             yield from key_trial.jobs(key_trial.DIRECT)
                                             yield from general_tests[2:]
                                             yield from selector_prefix.jobs(selector_prefix.DIRECT)

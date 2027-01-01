@@ -8082,3 +8082,22 @@ Classify the four answers together. A correct response reverses with either fact
 Record the signed sum of the four selected activations on the first generation step of the 1.54B Matched file. Require exact agreement of every token and decoded reply with the original 1,152 responses. Compare two independent files that set the stored delivery vector to zero or reverse its sign, including during later generation steps. Keep the other bytes unchanged. Removing delivery leaves the ordinary residual computation in place.
 
 Separately pair the two versions of the premise within the same problem, view, instruction and code. At the final block change only the scalar delivered through that connection for the first token. Use half the difference, half the sum, or the other prompt's scalar. The first isolates the component that changes with the premise. The second removes that component. The third preserves the average and reverses the change. These paired probes require another prompt. They cannot be scored as standalone students. Reject any first-step intervention that changes only a later token. Require all original pre-intervention signals to agree across runs and restore every original reply at the end.
+
+### Can four stored rows recover the difference without another prompt?
+
+The earlier probe used both versions of the problem at inference time. Test whether a single-prompt student can learn to remove the shared component of that signal using only calibration pairs. Keep all models, generated text and prompts local.
+
+Generate 32 separate calibration problems and 32 replication problems. Use a different set of letters in entity names on each partition and on the earlier test. Vary evidence, instruction, answer convention and presentation inside each problem. The replication also changes the phrasing of the wording condition in all four families. Verify that no tokenized question is reused across the three panels. Independently re-encode all earlier prompts to check the tokenizer against the actual runner.
+
+Capture the normalized input, up and gate values and four resulting channel activations at the last prompt position of block 13. Repeat 48 captures and reconstruct each activation from its gated product. Pair prompts with the same underlying problem, instruction, answer convention and presentation but opposite premises. The fitting procedure knows the pairs reverse the answer. It never uses which answer is correct.
+
+Let s be the scalar delivered to the output. Let u be the mean of the four up values and g the signed sum of the four activated gates. Adding the same linear correction to each up row changes s by g times that correction. Fit two models of the offset.
+
+- Signal predicts the negative pair mean of s from the normalized input multiplied by g.
+- Premise predicts the negative pair mean of u from the normalized input alone.
+
+Compare ridge penalties of 0.0001, 0.01 and 1 times the mean diagonal of the training Gram matrix. Hold out one whole problem per family in each of eight folds. Select by agreement with the sign of the paired difference on both sides of each pair, breaking ties by root mean squared error. These grouped results select the fit and cannot establish success on unseen tasks.
+
+Change the four existing block 13 up rows in the rank-four adapter. Correct for the normalization weights and adapter scale. Check that every other byte matches the parent and that reopening each half-precision row reproduces the change with less than five percent relative error. Reflect the update in the opposite direction as a control.
+
+Reopen Matched, Centered, Reflected and the original file in order. Measure independent generation on the earlier questions, the separate replication, and autonomous work with tools. No paired input, intervention code or additional model is available at inference. Compare against the same direct 120B teacher on each reasoning draw. Require exact restoration and report gains and losses separately, including when a formerly successful answer becomes invalid.

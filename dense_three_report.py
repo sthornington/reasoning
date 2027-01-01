@@ -33,6 +33,7 @@ import dense_three_key_report as key_transfer
 import dense_three_logic_profile as logic_profile
 import dense_three_logic_report as logic_signals
 import dense_three_nuisance_report as nuisance
+import dense_three_offset_report as offsets
 import dense_three_opening as opening
 import dense_three_prefix_report as prefixes
 import dense_three_presence_report as presence
@@ -102,6 +103,7 @@ def milestones():
     yield from selector_axis.milestones()
     yield from logic_profile.milestones()
     yield from logic_signals.milestones()
+    yield from offsets.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -389,4 +391,5 @@ def report():
         *selector_axis.report(),
         *logic_profile.report(),
         *logic_signals.report(),
+        *offsets.report(),
     ]
