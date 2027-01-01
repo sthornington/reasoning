@@ -77824,6 +77824,101 @@ All 216 requests per type, irrespective of teacher performance. Source counts co
 
 Restoring Matched reproduced all 432 responses. Total student seconds per file include repeated checks. matched 31.4, date 31.8, length 32.4, combined 32.7, rotated 30.1, imported 36.9.
 
+Supplied histories. Opening includes the verdict. Three and Ten require all three correct openings or all ten complete replies, respectively, across the 48 groups in each domain.
+
+| File | Domain | WEB | Opening | Three | Reply | Ten |
+|---|---|---:|---:|---:|---:|---:|
+| 120B | Quakes | — | — | — | 356 | 0 |
+| matched | Quakes | 188 | 379 | 13 | 97 | 0 |
+| date | Quakes | 188 | 379 | 13 | 141 | 0 |
+| length | Quakes | 188 | 379 | 13 | 111 | 0 |
+| combined | Quakes | 188 | 379 | 13 | 155 | 0 |
+| rotated | Quakes | 188 | 379 | 13 | 70 | 0 |
+| imported | Quakes | 188 | 379 | 13 | 111 | 0 |
+| 120B | Rain | — | — | — | 308 | 0 |
+| matched | Rain | 480 | 144 | 0 | 0 | 0 |
+| date | Rain | 480 | 144 | 0 | 0 | 0 |
+| length | Rain | 480 | 144 | 0 | 0 | 0 |
+| combined | Rain | 480 | 144 | 0 | 0 | 0 |
+| rotated | Rain | 480 | 144 | 0 | 0 | 0 |
+| imported | Rain | 480 | 144 | 0 | 0 | 0 |
+
+Among teacher successes, gains and losses are relative to matched. Better and Worse count subjects with a net gain or loss over 40 related prompts each.
+
+| File | Domain | Kept | Missed | Gained | Lost | Better | Worse |
+|---|---|---:|---:|---:|---:|---:|---:|
+| matched | Quakes | 67 | 289 | 0 | 0 | 0 | 0 |
+| date | Quakes | 111 | 245 | 52 | 8 | 8 | 2 |
+| length | Quakes | 80 | 276 | 13 | 0 | 3 | 0 |
+| combined | Quakes | 124 | 232 | 65 | 8 | 9 | 1 |
+| rotated | Quakes | 49 | 307 | 8 | 26 | 1 | 6 |
+| imported | Quakes | 88 | 268 | 37 | 16 | 6 | 3 |
+| matched | Rain | 0 | 308 | 0 | 0 | 0 | 0 |
+| date | Rain | 0 | 308 | 0 | 0 | 0 | 0 |
+| length | Rain | 0 | 308 | 0 | 0 | 0 | 0 |
+| combined | Rain | 0 | 308 | 0 | 0 | 0 | 0 |
+| rotated | Rain | 0 | 308 | 0 | 0 | 0 | 0 |
+| imported | Rain | 0 | 308 | 0 | 0 | 0 | 0 |
+
+Restoring Matched reproduced all 1,344 replies. Joint is the 1.82B reference. Opening and Action count correct first tokens. Short and History require complete answers. Stopped counts terminations on both panels.
+
+| File | Opening | Valid | Short | Action | History | Stopped |
+|---|---:|---:|---:|---:|---:|---:|
+| joint | 353 | 381 | 353 | 814 | 440 | 1304 |
+| matched | 273 | 363 | 274 | 523 | 97 | 1312 |
+| date | 273 | 363 | 274 | 523 | 141 | 1313 |
+| length | 273 | 363 | 274 | 523 | 111 | 1218 |
+| combined | 273 | 363 | 274 | 523 | 155 | 1216 |
+| rotated | 273 | 363 | 274 | 523 | 70 | 1344 |
+| imported | 273 | 363 | 274 | 523 | 111 | 1310 |
+
+Retained reasoning successes. Gains and losses are among the teacher's successes, relative to Joint on the same prompts.
+
+| File | Answer | Gained | Lost | Reversal | Gained | Lost | Four | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| joint | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 |
+| matched | 271 | 12 | 92 | 82 | 5 | 82 | 33 | 3 | 42 |
+| date | 271 | 12 | 92 | 82 | 5 | 82 | 33 | 3 | 42 |
+| length | 271 | 12 | 92 | 82 | 5 | 82 | 33 | 3 | 42 |
+| combined | 271 | 12 | 92 | 82 | 5 | 82 | 33 | 3 | 42 |
+| rotated | 271 | 12 | 92 | 82 | 5 | 82 | 33 | 3 | 42 |
+| imported | 271 | 12 | 92 | 82 | 5 | 82 | 33 | 3 | 42 |
+
+Retained complete replies among the teacher's 664 correct one-step responses, with gains and losses relative to Joint.
+
+| File | Retained | Gained | Lost | Missed | Student only |
+|---|---:|---:|---:|---:|---:|
+| joint | 304 | 0 | 0 | 360 | 136 |
+| matched | 67 | 16 | 253 | 597 | 30 |
+| date | 111 | 62 | 255 | 553 | 30 |
+| length | 80 | 19 | 243 | 584 | 31 |
+| combined | 124 | 65 | 245 | 540 | 31 |
+| rotated | 49 | 7 | 262 | 615 | 21 |
+| imported | 88 | 53 | 269 | 576 | 23 |
+
+Runtime costs in MiB and milliseconds. Device includes KV. Process RSS may overlap the buffers. Mean request time includes repeats.
+
+| File | KV | Device | All buffers | RSS | ms per request |
+|---|---:|---:|---:|---:|---:|
+| joint | 38.0 | 1126.85 | 1306.62 | 1158.2 | 60.49 |
+| matched | 19.0 | 951.87 | 1131.64 | 1008.5 | 64.29 |
+| date | 19.0 | 951.87 | 1131.64 | 1006.6 | 65.91 |
+| length | 19.0 | 951.87 | 1131.64 | 1006.6 | 71.32 |
+| combined | 19.0 | 951.87 | 1131.64 | 1006.6 | 70.37 |
+| rotated | 19.0 | 951.87 | 1131.64 | 1006.8 | 52.96 |
+| imported | 19.0 | 951.87 | 1131.64 | 1006.8 | 66.33 |
+
+Changes on all short prompts relative to Matched. Changed counts different token sequences or decoded replies. Gains and losses include all correct outcomes regardless of teacher success.
+
+| File | Changed | Gained answers | Lost answers | Gained reversals | Lost reversals | Gained sets | Lost sets |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| matched | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| date | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| length | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| combined | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| rotated | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| imported | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
 **Does changing the requested name cause too many reversals?** [Protocol](ACTIVATIONS.md#does-changing-the-requested-name-cause-too-many-reversals).
 
 <a id="does-changing-the-requested-name-cause-too-many-reversals"></a>
@@ -77971,6 +78066,62 @@ Training on 2,304 student states with 768 teacher prompts. Guard measures maximu
 | contrast | 0.00169 | 0.41143 | 0.06713 | 0.36792 | 0.12670 | 0.07529 | 0.05785 | 2101 |
 | causal | 0.00237 | 0.41165 | 0.04324 | 0.37344 | 0.12783 | 0.07473 | 0.05959 | 2087 |
 | shuffled | 0.00210 | 0.41366 | 0.00616 | 0.38516 | 0.13411 | 0.07417 | 0.07041 | 2017 |
+
+**Why does the student restart a date request when the subject changes?** [Protocol](ACTIVATIONS.md#why-does-the-student-restart-a-date-request-when-the-subject-changes).
+
+<a id="why-does-the-student-restart-a-date-request-when-the-subject-changes"></a>
+
+Only the 144 histories per topic requiring a date. The same date projection was used throughout. After supplying WEB, Restart counts a second WEB decision, Next counts the correct second role, and Off counts a bypassed writer. Excluding WEB measures how often the next eligible role would then be correct. Margin is the median restart score minus the next role score.
+
+| Topic | Restart | Next | Off | Excluding WEB | Margin |
+|---|---:|---:|---:|---:|---:|
+| Quakes | 0 | 144 | 0 | 144 | -1.089 |
+| Rain | 136 | 8 | 0 | 144 | 0.270 |
+
+Free is ordinary generation. Source supplies WEB. The remaining diagnostics also supply WEB. Second supplies only the next role too. Address supplies the correct date location. Steps supplies the entire sequence of roles, leaving the date location to the student. Both supplies location and roles. Mask suppresses the WEB role after the first step, keeping the original thresholds.
+
+| Topic | Condition | Two | Three | Full | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| Quakes | free | 132 | 132 | 69 | 0 | 0 |
+| Quakes | source | 144 | 144 | 77 | 8 | 0 |
+| Quakes | second | 144 | 144 | 77 | 0 | 0 |
+| Quakes | address | 144 | 144 | 136 | 59 | 0 |
+| Quakes | steps | 144 | 144 | 85 | 8 | 0 |
+| Quakes | both | 144 | 144 | 144 | 67 | 0 |
+| Quakes | mask | 144 | 144 | 85 | 8 | 0 |
+| Rain | free | 8 | 8 | 0 | 0 | 0 |
+| Rain | source | 8 | 8 | 0 | 0 | 0 |
+| Rain | second | 144 | 144 | 0 | 0 | 0 |
+| Rain | address | 8 | 8 | 0 | 0 | 0 |
+| Rain | steps | 144 | 144 | 42 | 42 | 0 |
+| Rain | both | 144 | 144 | 144 | 144 | 0 |
+| Rain | mask | 144 | 144 | 0 | 0 | 0 |
+
+Two and Three require exact prefixes. Full requires all tokens including stop. Changes compare source with free and other interventions with source. Free generation and restoration both reproduced every earlier response. Assisted replies receive no credit toward independent performance.
+
+**Can the student keep opening decisions out of unfinished commands?** [Protocol](ACTIVATIONS.md#can-the-student-keep-opening-decisions-out-of-unfinished-commands).
+
+<a id="can-the-student-keep-opening-decisions-out-of-unfinished-commands"></a>
+
+Development only. The date projection stays fixed. Phase changes the three opening scores together. Align changes their relative values. Combined applies both. Opposite reverses Phase. Norm is the size of the edit from Date. Guard is maximum score drift on 4,104 protected states. Opening and Next count correct decisions when given the prefix. Restart counts an active opening role inside a partial reply.
+
+| Subject | File | Norm | Guard | Opening of 960 | Next of 1104 | Restart |
+|---|---|---:|---:|---:|---:|---:|
+| Quakes | date | 0.0 | 0 | 940 | 1100 | 0 |
+| Quakes | phase | 137.8 | 8e-08 | 940 | 1100 | 0 |
+| Quakes | align | 73.4 | 6.4e-08 | 940 | 1100 | 0 |
+| Quakes | combined | 156.2 | 1.1e-07 | 940 | 1100 | 0 |
+| Quakes | opposite | 137.8 | 1e-07 | 940 | 485 | 618 |
+| Tides | date | 0.0 | 0 | 632 | 1086 | 12 |
+| Tides | phase | 137.8 | 8e-08 | 630 | 1096 | 0 |
+| Tides | align | 73.4 | 6.4e-08 | 873 | 1087 | 10 |
+| Tides | combined | 156.2 | 1.1e-07 | 873 | 1096 | 0 |
+| Tides | opposite | 137.8 | 1e-07 | 632 | 39 | 1065 |
+| Power | date | 0.0 | 0 | 463 | 458 | 617 |
+| Power | phase | 137.8 | 8e-08 | 463 | 977 | 11 |
+| Power | align | 73.4 | 6.4e-08 | 630 | 460 | 615 |
+| Power | combined | 156.2 | 1.1e-07 | 614 | 979 | 9 |
+| Power | opposite | 137.8 | 1e-07 | 463 | 4 | 1100 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

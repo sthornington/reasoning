@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[One refitted row raised correct date requests from 55 to 163 of 216 on unseen names.](#could-one-row-recover-the-date-on-unseen-requests)** The same row copied from the larger student scored 27. All three files chose the same first token on every request. The [reasoning comparison](#did-the-repaired-student-switch-records-on-new-problems) still shows substantial gaps against the 120B teacher. A [new teacher intervention](#does-the-120b-teacher-use-the-same-kind-of-selection-signal) isolates a signal the model uses to choose between two records.
+**[The 712.7 MB student retained 124 of the 120B teacher’s 356 earthquake successes, up from 67.](#did-better-date-requests-lead-to-better-tool-decisions)** It lost eight previously retained successes and kept none of the teacher’s 308 rainfall successes. [Preventing a restart](#what-happened-after-we-stopped-the-repeated-command) fixed the first three tokens but left every rainfall date request unfinished or incorrect. [Reasoning tests](#did-the-repaired-student-switch-records-on-new-problems) still show substantial losses.
 
 ## How the student reached 712.7 MB
+
+**[One refitted row raised correct date requests from 55 to 163 of 216 on unseen names.](#could-one-row-recover-the-date-on-unseen-requests)** The same row copied from the larger student scored 27. All three files chose the same first token on every request. The [reasoning comparison](#did-the-repaired-student-switch-records-on-new-problems) still shows substantial gaps against the 120B teacher. A [new teacher intervention](#does-the-120b-teacher-use-the-same-kind-of-selection-signal) isolates a signal the model uses to choose between two records.
 
 **[The smaller routing change did better across all 576 parcel pairs.](#did-the-repaired-student-switch-records-on-new-problems)** It solved 353, up from 232. The stronger edit gained 45 pairs where the answer needed to change and lost 45 where it should stay the same. Both edits hurt inventory reasoning. A [controlled replay](#can-we-separate-a-name-preference-from-choosing-the-right-record) recovered some of the losses using additional prompts. The [earlier teacher comparison](#could-the-saved-weights-fix-the-reply-without-a-stopping-rule) uses different questions.
 
@@ -2847,6 +2849,47 @@ Removing the name preference gained 131 teacher-solved parcel pairs and lost 43.
 
 **The replay needed seven extra prompts.** We used it to design [a four-row correction](ACTIVATIONS.md#can-four-saved-rows-remove-the-preference-for-one-name) for normal single-prompt use. On calibration inputs the stored weights reduced the root mean square name preference from 0.335 to 0.080. The hard test is whether the independently running file also makes better decisions on new problems.
 
+### What happened after we stopped the repeated command?
+
+**All 144 rainfall requests began correctly. All 144 then failed on the first date token.** These are the histories where a date request is appropriate. With no intervention, the student repeated WEB on 136 of them. The writer was active and the correct next step was the strongest remaining option on all 136.
+
+We replayed the same 712.7 MB file with its date edit. Each topic had 144 date requests. After the free run we supplied the first WEB and varied what else the model had to decide. A complete reply needs the full date and a stop.
+
+| Diagnostic help | Complete earthquake requests | Complete rainfall requests |
+|---|---:|---:|
+| None | 69 | 0 |
+| Opening only | 77 | 0 |
+| Opening and next step | 77 | 0 |
+| Opening and block another WEB | 85 | 0 |
+| Opening and date location | 136 | 0 |
+| All command steps, model finds the date | 85 | 42 |
+| All command steps and date location | 144 | 144 |
+
+Blocking another WEB got the first three tokens right on every rainfall date request. At the fourth token, 73 emitted a verdict instead of starting the date. With the command steps supplied, 67 got the first date token right and 42 got the entire request right. So even a perfect command sequence would leave 102 address or copying failures. All six assisted conditions are diagnostic. Restoring free generation reproduced the prior responses.
+
+[The replay](reports/cognition.md#why-does-the-student-restart-a-date-request-when-the-subject-changes) helps interpret a separate test of [three stored rows](reports/cognition.md#can-the-student-keep-opening-decisions-out-of-unfinished-commands) that compete with the copy operation. On electrical-demand training prefixes, lowering all three opening scores together reduced restarts from 617 to 11 and improved correct next steps from 458 to 977 of 1,104. Reversing the same edit left only four correct. We need independent generation to learn whether the edit helps the deployed student.
+
+### Did better date requests lead to better tool decisions?
+
+**Only on the familiar subject.** With the earthquake history supplied, the two edits together improved complete replies from 97 to 155 out of 480. The same file got zero of 480 rainfall replies. The 120B teacher solved 356 earthquake and 308 rainfall histories.
+
+| Saved change | Earthquake replies | Teacher successes kept | Gained | Lost |
+|---|---:|---:|---:|---:|
+| Original compact student | 97 | 67 | 0 | 0 |
+| Date | 141 | 111 | 52 | 8 |
+| Name length | 111 | 80 | 13 | 0 |
+| Both | 155 | 124 | 65 | 8 |
+| Wrong training targets | 70 | 49 | 8 | 26 |
+| Date row copied from larger student | 111 | 88 | 37 | 16 |
+
+Gains and losses compare the same teacher successes against the original student. With both edits, nine of the twelve earthquake subjects improved on that measure, one regressed and two tied. The 40 prompts within a subject are related. The name edit helped here and hurt on [new first requests](#could-one-row-recover-the-date-on-unseen-requests).
+
+Every file started all 480 rainfall replies with WEB, even though only 144 histories needed that source. With the date edit, 461 repeated WEB immediately. A better date selector cannot fix the 336 histories that require a different action. Autonomous searches also require the student to get the evidence on its own.
+
+The student still answered only **274 of 384 short reasoning prompts** correctly, against 353 for the 1.82B student. All compact variants gave the same short replies. On the mixed run the original and the two edits together used the same 1,131.64 MiB of reported buffers. They averaged 64.29 and 70.37 milliseconds per request respectively. The lengths of generated replies differ. The 712,737,884-byte deployment did not shrink in this experiment.
+
+[Complete measurements and controls](reports/cognition.md#can-the-student-select-a-date-and-stop-at-the-end-of-a-name) include the unedited file and the copied row and wrong-target comparison.
+
 ### Could one row recover the date on unseen requests?
 
 **Yes. Refitting 2,816 existing weights raised correct date requests from 55 to 163 of 216.** The file stayed at 712,737,884 bytes. No source, name index, date or partial reply was provided to the decoder. The original answers repeated exactly when we restored the unedited file.
@@ -2868,7 +2911,7 @@ The improvement held in all four groups of exhibits. Each group had 54 date ques
 
 The date edit gained 117 correct requests and lost nine. It preserved the opening token on every prompt. The student chose the correct source for 185 date questions, so another 31 failed before date selection could help. The same catalog requests remained correct, although some wrong replies changed. The name edit gained six catalog replies and lost 15. No file got even one of the 72 three-token catalog requests right.
 
-A separate first pass through previously studied problems reproduced all 384 short reasoning replies with the date edit. With supplied earthquake histories it solved 141 of 480 requests, up from 97. It kept 111 of the 120B teacher’s 356 successes, up from 67, gaining 52 and losing eight. With rainfall histories both students scored zero of 480 while the teacher solved 308. This test supplies the history and the full set of file comparisons is still running.
+A separate first pass through previously studied problems reproduced all 384 short reasoning replies with the date edit. With supplied earthquake histories it solved 141 of 480 requests, up from 97. It kept 111 of the 120B teacher’s 356 successes, up from 67, gaining 52 and losing eight. With rainfall histories both students scored zero of 480 while the teacher solved 308. Every file reproduced all 384 short replies. Restoring the original reproduced all 1,344 replies.
 
 These are **independent first requests**. Completing a search requires using the returned evidence, deciding when to stop looking and producing a grounded answer. We score those separately. [Training and single-request measurements](reports/cognition.md#can-the-student-select-a-date-and-stop-at-the-end-of-a-name) include the copied projection and wrong-target controls.
 
