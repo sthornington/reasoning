@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Restricting the weight change helped both students on held-out scenarios.](#how-far-should-the-comparison-weights-move)** The 565 MB model improved from 42 to 57 complete sets in the internal check. The 540 MB model went from 23 to 29. Neither solved a full quantity set. [Tracing earlier losses](#where-did-the-lost-decisions-first-go-wrong) found incorrect comparisons in 133 of 152 cases.
+**[A reader trained on student activations usually detects when a number increases.](#can-the-student-tell-which-number-changed)** On parcel problems at 565 MB this happened 758 times in 768 trials. A fixed cutoff worked consistently in just one of 96 groups. The same problem appeared at 540 MB. [In generated answers](#where-did-the-lost-decisions-first-go-wrong), the two students kept 9 and 0 of the teacher’s 172 complete sets.
 
 ## How the student reached 712.7 MB
+
+**[Restricting the weight change helped both students on held-out scenarios.](#how-far-should-the-comparison-weights-move)** The 565 MB model improved from 42 to 57 complete sets in the internal check. The 540 MB model went from 23 to 29. Neither solved a full quantity set. [Tracing earlier losses](#where-did-the-lost-decisions-first-go-wrong) found incorrect comparisons in 133 of 152 cases.
 
 **[The 565 MB edit gained 361 teacher successes and lost 152 previously shared by the wider student.](#how-much-of-the-intact-student-survived-the-joint-edit)** It still missed 548 of the 120B teacher’s 1,202 decisions. [Varying question and evidence phrasing separately](#did-one-easy-scenario-account-for-the-improvement) helped on the internal check across all eight graph scenarios at both sizes when training on four combinations.
 
@@ -3054,6 +3056,45 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Can the student tell which number changed?
+
+**The signal for a larger number usually moves in the right direction. Where to put the cutoff is much harder.** On parcel problems at 565 MB, a reader trained on block 13 activations gave a higher score on 758 of 768 paired increases in the requested weight. A fixed threshold of zero classified every example across four descriptions in only one of 96 groups. Both observations repeated at 540 MB.
+
+These [diagnostic readers](ACTIVATIONS.md#how-do-we-distinguish-which-record-matters-from-where-the-cutoff-belongs) use labels from the problem generator. We held out whole scenarios from the reader fit. The underlying student had already been studied on these training problems. No student weights changed.
+
+**Which record matters?** A single set of readers trained across all four tasks could usually identify which parcel or shelf the question referred to. For the harder cases where the two records give opposite answers, predicting each record separately and then selecting the requested one beat predicting the requested result directly. Deliberately selecting the other record hurt every time we compared methods.
+
+| Size | Task | Correct record / 1,536 | Direct / 768 | Select / 768 | Select other / 768 |
+|---|---|---:|---:|---:|---:|
+| 565 MB | Parcel | 1532 | 410 | 493 | 219 |
+| 565 MB | Inventory | 1531 | 436 | 547 | 214 |
+| 540 MB | Parcel | 1535 | 416 | 481 | 249 |
+| 540 MB | Inventory | 1535 | 455 | 521 | 237 |
+
+**Where should the cutoff go?** Hold the question, rule and answer code fixed. Vary the two quantities independently to make four cases. For a clean separation, both high scores for the requested quantity must exceed both low scores, regardless of the irrelevant quantity. Across descriptions we allow a different cutoff in each version. The last column instead requires zero to work everywhere.
+
+| Size | Task | Score rose / 768 | Separated / 384 | Separated in all four descriptions / 96 | Zero worked in all four / 96 |
+|---|---|---:|---:|---:|---:|
+| 565 MB | Parcel | 758 | 361 | 83 | 1 |
+| 565 MB | Inventory | 750 | 352 | 74 | 9 |
+| 540 MB | Parcel | 759 | 343 | 76 | 4 |
+| 540 MB | Inventory | 758 | 354 | 71 | 1 |
+
+The distinction matters because finding a cutoff after seeing every alternative is much easier than giving a correct answer from a single prompt. As a check, we subtracted the mean score of the four alternatives from the direct prediction. This leaves every pairwise difference unchanged. The gain below requires three extra prompts. It is a diagnostic of the reader, with no deployment credit.
+
+| Size | Task | Direct / 1,536 | Direct with mean removed / 1,536 | Select / 1,536 |
+|---|---|---:|---:|---:|
+| 565 MB | Parcel | 1010 | 1273 | 1081 |
+| 565 MB | Inventory | 1013 | 1291 | 1141 |
+| 565 MB | Order | 1227 | 1496 | 794 |
+| 565 MB | Route | 1215 | 1452 | 993 |
+| 540 MB | Parcel | 986 | 1295 | 1035 |
+| 540 MB | Inventory | 1057 | 1294 | 1108 |
+| 540 MB | Order | 1287 | 1484 | 826 |
+| 540 MB | Route | 1123 | 1478 | 962 |
+
+Explicit selection hurt both graph tasks. The two chains have no fixed left and right positions in the shuffled edge list. The next test is whether we can learn the cutoff from training scenarios alone, preserve the comparison when irrelevant quantities change and improve independent replies.
+
 ### Where did the lost decisions first go wrong?
 
 The earlier 565 MB joint edit [lost 152 decisions](#how-much-of-the-intact-student-survived-the-joint-edit) the wider student and 120B teacher had both solved. **On 133 of them, at least one failed reply already had a wrong sign in the block 13 comparison.** This includes 65 of the 71 lost parcel decisions. The other 19 cases had the correct sign on every failed wording. The sign check assumes the requested answer format. It locates a discrepancy without establishing its cause.
@@ -3065,7 +3106,7 @@ The earlier 565 MB joint edit [lost 152 decisions](#how-much-of-the-intact-stude
 | Order | 167 | 61 | 56 | 5 |
 | Routes | 55 | 13 | 6 | 7 |
 
-The 540 MB student also improved on individual answers with the same joint edit. It got 544 correct under both previous descriptions, up from 298 with the starting repair. The edit retained 464 of the short-budget teacher’s 1,202 individual successes, up from 241. It solved zero complete sets across both descriptions. The starting file reproduced its earlier answers and comparisons when reopened. The remaining controls are reported with the [two-description results](reports/cognition.md#can-one-file-learn-to-make-the-same-decision-in-two-wordings).
+The 540 MB student also improved on individual answers with the same joint edit. It got 544 correct under both previous descriptions, up from 298 with the starting repair. The edit retained 464 of the short-budget teacher’s 1,202 individual successes, up from 241. It solved zero complete sets across both descriptions. The starting file reproduced its earlier answers and comparisons when reopened. Of the 445 decisions the wider student and teacher solved together, the smaller edit kept 198, lost 247 and picked up 266 other teacher successes. On 199 of those 247 losses the internal comparison already had an incorrect sign for at least one failed reply. The controls and rollback are reported with the [two-description results](reports/cognition.md#can-one-file-learn-to-make-the-same-decision-in-two-wordings).
 
 ### How far should the comparison weights move?
 
