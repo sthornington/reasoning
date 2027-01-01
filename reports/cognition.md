@@ -74555,6 +74555,59 @@ Storage includes the direct connection. Timing includes repeats. Peak resident m
 | reverse | 22 | 2,012,224,000 | 967,405,616 | 122.40 | 1249.7 | 1226.11 | 1405.88 |
 | twice | 22 | 2,012,224,000 | 967,405,616 | 20.64 | 1249.7 | 1226.11 | 1405.88 |
 
+Independent 24-token replies for keep7 on 384 previously studied prompts. Base and rollback reproduced the original tokens. Zero keeps the expanded adapter layout. Only complete replies count toward task success.
+
+| File | Allowed first | Correct first | Later invalid | Correct then invalid |
+|---|---:|---:|---:|---:|
+| base | 321 | 297 | 321 | 297 |
+| zero | 321 | 297 | 321 | 297 |
+| fit | 321 | 297 | 0 | 0 |
+| reverse | 320 | 296 | 320 | 296 |
+| twice | 321 | 297 | 0 | 0 |
+
+| File | Valid | Cutoff | Answers | Reversals | Four | Twelve |
+|---|---:|---:|---:|---:|---:|---:|
+| base | 0 | 384 | 0 | 0 | 0 | 0 |
+| zero | 0 | 384 | 0 | 0 | 0 | 0 |
+| fit | 321 | 5 | 297 | 115 | 52 | 2 |
+| reverse | 0 | 384 | 0 | 0 | 0 | 0 |
+| twice | 321 | 0 | 297 | 115 | 52 | 2 |
+
+Successes also achieved by the 120B teacher. The second table compares the fitted direction at unit strength against each reference on those successes.
+
+| File | Answers | Reversals | Four | Twelve |
+|---|---:|---:|---:|---:|
+| base | 0 | 0 | 0 | 0 |
+| zero | 0 | 0 | 0 | 0 |
+| fit | 297 | 115 | 52 | 2 |
+| reverse | 0 | 0 | 0 | 0 |
+| twice | 297 | 115 | 52 | 2 |
+
+| Reference | Measure | Gained | Lost |
+|---|---|---:|---:|
+| base | answer | 297 | 0 |
+| base | reversal | 115 | 0 |
+| base | four | 52 | 0 |
+| base | complete | 2 | 0 |
+| zero | answer | 297 | 0 |
+| zero | reversal | 115 | 0 |
+| zero | four | 52 | 0 |
+| zero | complete | 2 | 0 |
+| reverse | answer | 297 | 0 |
+| reverse | reversal | 115 | 0 |
+| reverse | four | 52 | 0 |
+| reverse | complete | 2 | 0 |
+
+Storage includes the direct connection. Timing includes repeats. Peak resident memory and allocated buffers are separate measures in MiB.
+
+| File | Layers | Parameters | Bytes | ms per request | RSS | GPU buffers | All buffers |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| base | 19 | 1,815,226,368 | 869,442,640 | 151.15 | 1157.5 | 1126.68 | 1306.45 |
+| zero | 19 | 1,815,316,480 | 869,622,864 | 148.97 | 1157.7 | 1126.85 | 1306.62 |
+| fit | 19 | 1,815,316,480 | 869,622,864 | 21.41 | 1157.4 | 1126.85 | 1306.62 |
+| reverse | 19 | 1,815,316,480 | 869,622,864 | 147.99 | 1157.4 | 1126.85 | 1306.62 |
+| twice | 19 | 1,815,316,480 | 869,622,864 | 19.04 | 1157.4 | 1126.85 | 1306.62 |
+
 **Which parts of a tool decision can we read after cutting layers?** [Protocol](ACTIVATIONS.md#which-parts-of-a-tool-decision-can-we-read-after-cutting-layers). Exploratory predictions on 384 early histories before the stopping edit. Hold out two of twelve subjects at once. Need and Direction each have 384 trials. Source, Verdict, Value and Combined each have 192. Value tests the side of the threshold and Combined uses its predicted sign with the instruction direction. Action requires the correct lookup or decision and the correct choice within that category. Four requires all four initial evidence states, out of 48 groups.
 
 | File | Fit | Need | Source | Verdict | Direction | Value | Combined | Action | Four |
@@ -74565,6 +74618,64 @@ Storage includes the direct connection. Timing includes repeats. Peak resident m
 | keep4 | protected | 288 | 168 | 97 | 351 | 78 | 75 | 208 | 8 |
 | keep7 | raw | 347 | 192 | 98 | 381 | 122 | 120 | 263 | 19 |
 | keep7 | protected | 353 | 192 | 97 | 382 | 107 | 106 | 266 | 19 |
+
+Greedy next tokens with the double stopping correction and no probe, on 12 other subjects. Search and Decide count exact first tokens out of 192 each and Four is out of 48. On 48 full commands with correct prefixes, Opening has 48 tokens, Verb 24, Argument 300 and End 48. Early counts stop tokens in other positions. Entire requires every token correct. The full command uses supplied histories and does not test independent search.
+
+| File | Search | Decide | Four | Opening | Verb | Argument | End | Early | Entire |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| keep4 | 58 | 7 | 0 | 11 | 24 | 140 | 48 | 116 | 0 |
+| keep7 | 0 | 0 | 0 | 0 | 0 | 32 | 37 | 213 | 0 |
+
+**Can the shorter file finish a command and still stop after a short answer?** [Protocol](ACTIVATIONS.md#can-the-shorter-file-finish-a-command-and-still-stop-after-a-short-answer). Training diagnostics after reopening each file. The changes are mean absolute target shifts in logit units. Error is relative residual norm. Rounding measures relative output change after serialization. Drift is the largest estimated change on the protected short prompts, their continuations and command endings.
+
+| File | Continue change | Error | Choose change | Error | Rounding | Drift |
+|---|---:|---:|---:|---:|---:|---:|
+| keep4 | 3.09934 | 0.02330 | 7.15918 | 0.25988 | 0.00059 | 0.00457 |
+| keep7 | 4.83502 | 0.02424 | 9.85244 | 0.19615 | 0.00069 | 0.00470 |
+
+**Does the shorter student know the answer in the wrong format?** [Protocol](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format). On training activations the stored unit correction increased the two word logits by 3.9896 on average. The largest predicted change on protected positions was 0.00432. The maximum predicted change in the difference between YES and NO was 0.000026. These estimates hold the final normalization fixed.
+
+Independent answers on the inspected panel of 384 prompts. Base and rollback matched the double-strength stopping file exactly. The word correction uses no answer labels. Timing includes repeats.
+
+| File | Valid | Cutoff | Answers | Reversals | Four | Twelve | ms per request |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| base | 321 | 0 | 297 | 115 | 52 | 2 | 19.23 |
+| fit | 381 | 0 | 353 | 161 | 74 | 21 | 19.06 |
+| reverse | 256 | 0 | 237 | 109 | 51 | 0 | 19.30 |
+| twice | 382 | 0 | 354 | 162 | 75 | 22 | 19.12 |
+
+Word denotes YES and NO. The other instructions use A and B with opposite meanings. Wrong code counts starting in the other alphabet. Four requires four correct and complete answers. Gains and losses compare complete sets against Base.
+
+| File | Code | N | Allowed first | Correct first | Valid | Wrong code | Four | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | word | 128 | 66 | 61 | 66 | 56 | 2 | 0 | 0 |
+| base | ab | 128 | 127 | 118 | 127 | 0 | 25 | 0 | 0 |
+| base | ba | 128 | 128 | 118 | 128 | 0 | 25 | 0 | 0 |
+| fit | word | 128 | 126 | 117 | 126 | 0 | 24 | 22 | 0 |
+| fit | ab | 128 | 127 | 118 | 127 | 0 | 25 | 0 | 0 |
+| fit | ba | 128 | 128 | 118 | 128 | 0 | 25 | 0 | 0 |
+| reverse | word | 128 | 0 | 0 | 0 | 120 | 0 | 0 | 2 |
+| reverse | ab | 128 | 127 | 118 | 128 | 0 | 26 | 1 | 0 |
+| reverse | ba | 128 | 128 | 118 | 128 | 0 | 25 | 0 | 0 |
+| twice | word | 128 | 127 | 118 | 127 | 0 | 25 | 23 | 0 |
+| twice | ab | 128 | 127 | 118 | 127 | 0 | 25 | 0 | 0 |
+| twice | ba | 128 | 128 | 118 | 128 | 0 | 25 | 0 | 0 |
+
+Teacher successes retained and movements relative to Base within those successes.
+
+| File | Answers | Reversals | Four | Twelve |
+|---|---:|---:|---:|---:|
+| base | 297 | 115 | 52 | 2 |
+| fit | 351 | 159 | 72 | 20 |
+| reverse | 237 | 109 | 51 | 0 |
+| twice | 351 | 159 | 72 | 20 |
+
+| File | Answers gained | Lost | Reversals gained | Lost | Four gained | Lost | Twelve gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| fit | 54 | 0 | 44 | 0 | 20 | 0 | 18 | 0 |
+| reverse | 1 | 61 | 1 | 7 | 1 | 2 | 0 | 2 |
+| twice | 54 | 0 | 44 | 0 | 20 | 0 | 18 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

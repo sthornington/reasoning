@@ -909,6 +909,8 @@ def sequence_jobs():
                             import dense_three_finish_trace as finish_trace
                             import dense_three_finish_transfer as finish_transfer
                             import dense_three_finish_trial as finish_trial
+                            import dense_three_format_tools as format_tools
+                            import dense_three_format_trial as format_trial
                             import dense_three_gain as three_gain
                             import dense_three_gate as three_gate
                             import dense_three_gate_trial as gate_trial
@@ -917,7 +919,9 @@ def sequence_jobs():
                             import dense_three_nuisance_trial as distractor_trial
                             import dense_three_opening as three_opening
                             import dense_three_replication as three_replication
+                            import dense_three_route_tools as route_tools
                             import dense_three_route_trace as route_trace
+                            import dense_three_route_trial as route_trial
                             import dense_three_stop as three_stop
                             import dense_three_transfer as generalization
                             import dense_three_trial as three_trial
@@ -1969,11 +1973,17 @@ def sequence_jobs():
                                             yield shelves[-1]
                                             yield from route_trace.jobs()
                                             yield from finish_trial.jobs("keep7")
+                                            yield from format_trial.jobs(format_trial.SHORT)
+                                            yield from route_trial.jobs("keep4")
                                             yield from depth_evidence.jobs()
-                                            yield from stop_evidence.jobs()
                                             general_tests = list(generalization.jobs())
                                             yield from general_tests[:-1]
+                                            yield from stop_evidence.jobs()
+                                            yield from format_tools.jobs()
                                             yield from finish_transfer.jobs()
+                                            yield from format_trial.jobs(format_trial.LONG)
+                                            yield from route_trial.jobs("keep7")
+                                            yield from route_tools.jobs()
                                             yield distractors[-1]
                                             yield general_tests[-1]
                                             yield from card_checks[4:6]

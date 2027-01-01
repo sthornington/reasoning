@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 2.01B student matched the 2.28B parent’s total on a familiar test](#did-teaching-the-shorter-model-when-to-stop-recover-complete-answers) with an 11.9% smaller file.** Teaching it when to stop raised complete sets from five to 63 at the planned strength and 72 at double strength. The parent reached [72 sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18](#did-the-single-connection-work-on-fresh-problems), after broader training of [four layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help). The best smaller file lost one of the parent’s sets and gained another. The 120B teacher still solved 20 sets it missed. On [inventory problems that break a shortcut](#does-changing-only-the-irrelevant-number-change-the-answer), the teacher scored 480 of 480 and the parent 289. A [targeted weight edit](#did-removing-the-distracting-signal-help-on-new-inventory-problems) left the accuracy gap open on a second draw.
+**[The 1.82B file matched the 2.28B parent on 72 of 92 teacher-solved sets](#did-the-182b-file-have-the-right-decision-in-the-wrong-format) with a 20.8% smaller file.** After removing seven blocks we repaired stopping and the requested answer format. The smaller model gained one set and lost another on 32 previously studied problems. The [2.01B file](#did-teaching-the-shorter-model-when-to-stop-recover-complete-answers) needed only the stopping repair. The parent reached [72 sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18](#did-the-single-connection-work-on-fresh-problems), after broader training of [four layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help). [Inventory reasoning](#does-changing-only-the-irrelevant-number-change-the-answer) and [tool commands](#where-did-the-repaired-201b-file-fail-inside-a-command) remain major gaps.
 
 **[The 2.28B student retained 72 of the teacher’s 92 complete sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18 on the same problems](#did-the-single-connection-work-on-fresh-problems).** We trained four [layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help) on a wider range of teacher examples. At the same file size, the student retained 159 of 188 correct premise changes. This test reused familiar task templates. [Changing only an irrelevant count](#does-changing-only-the-irrelevant-number-change-the-answer) flipped 104 of 192 inventory answers. [Independent search remains a major gap](#did-the-connection-repair-independent-tool-use).
 
@@ -2712,6 +2712,52 @@ The [controlled exchange](#where-did-the-useful-calculation-lose-its-effect) pre
 The removal test requires answering all four questions correctly when the quantity removed changes, then doing it again with a different number on the unused shelf. **Every file failed every such test.** The protected edit held the earlier total at 72 by gaining two teacher sets and losing two others. Restoring the original weights reproduced the original responses.
 
 The comparison isolates a real sensitivity in the weights. Reducing it can also make the model less willing to change its answer when the relevant quantity changes. The next test of a repair should require both kinds of behavior on the same problem.
+
+### Did the 1.82B file have the right decision in the wrong format?
+
+**Often, yes.** The smaller file gave 61 correct opening words on 128 prompts requesting YES or NO. Raising both word scores equally brought that to 117. Correct first choices stayed at 118 of 128 under each A/B convention. The number of teacher-solved sets of four that the student also solved rose from 52 to 72. It gained 20 and lost none relative to the same short file with the stopping correction alone.
+
+| Answer format experiment | Valid of 384 | Answers of 380 | Premise changes of 188 | Four of 92 | Twelve of 28 | ms per request |
+|---|---:|---:|---:|---:|---:|---:|
+| 2.28B parent | 384 | 351 | 159 | 72 | 19 | 24.26 |
+| 1.82B with stopping correction | 321 | 297 | 115 | 52 | 2 | 19.23 |
+| Add format correction | 381 | 351 | 159 | 72 | 20 | 19.06 |
+| Reverse format correction | 256 | 237 | 109 | 51 | 0 | 19.30 |
+| Double format correction | 382 | 351 | 159 | 72 | 20 | 19.12 |
+
+The [format correction](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format) learned which instructions requested words. We supplied no correct choices during that step. Both scores rose about four logit units on training prompts requesting words. The largest predicted change in their difference was below 0.00003 before recalculating normalization. Reversing the sign left zero correct word openings. The original replies returned exactly after restoring the weights.
+
+**The two files got the same totals on three measures but solved slightly different problems.** Among the teacher's successes the format correction gained two answers and lost two relative to the parent. It gained two premise changes and lost two. It gained an inventory set and lost a parcel set. It kept all 19 twelve-question groups that the parent shared with the teacher and added one. The student still missed 29 teacher answers, 29 premise changes, 20 sets of four and eight entire groups.
+
+| Deployment on GB10 | Parameters | Bytes | Resident peak MiB | GPU buffers MiB | All buffers MiB |
+|---|---:|---:|---:|---:|---:|
+| Parent | 2,278,843,904 | 1,097,903,760 | 1,374.8 | 1,358.56 | 1,538.33 |
+| Stopping plus format | 1,815,316,480 | 869,622,864 | 1,157.4 | 1,126.85 | 1,306.62 |
+
+This is a 20.8% smaller deployment than the 2.28B parent. Average request time fell 21.4% in these runs including repeats. The files use a custom runner and a 24-token allowance. The 120B teacher had 768 tokens. These 384 prompts come from 32 previously studied problems. We chose the repair after examining how the model failed on them. The [transfer comparison](ACTIVATIONS.md#does-the-stopping-repair-transfer-to-unfamiliar-decisions) and independent tool tests are separate.
+
+### Did the stopping correction also help after removing seven blocks?
+
+**The 1.82B file recovered 52 of the teacher's 92 complete sets, up from zero.** Before the repair every reply reached the limit. At the planned strength 321 of 384 replies were valid. Double strength removed the five remaining timeouts without increasing the number of valid replies. Reversing the sign gave 384 timeouts. Restoring the original file reproduced every token.
+
+| File | Valid replies | Retained answers of 380 | Premise changes of 188 | Four of 92 | Twelve of 28 | ms per request |
+|---|---:|---:|---:|---:|---:|---:|
+| Parent 2.28B | 384 | 351 | 159 | 72 | 19 | 24.26 |
+| 1.82B before | 0 | 0 | 0 | 0 | 0 | 151.15 |
+| New layout at zero | 0 | 0 | 0 | 0 | 0 | 148.97 |
+| Fitted change | 321 | 297 | 115 | 52 | 2 | 21.41 |
+| Reversed | 0 | 0 | 0 | 0 | 0 | 147.99 |
+| Twice the change | 321 | 297 | 115 | 52 | 2 | 19.04 |
+
+The fitted and double-strength files each lost 21 of the parent's complete sets and gained one. The first tokens were unchanged in both cases. The corrected model used 869.6 MB including the direct connection. Its 321 allowed first tokens included 127 of 128 when A meant yes and all 128 when B meant yes. When the prompt requested YES or NO, it opened with an allowed word only 66 times. On 56 of those 128 prompts it began with A or B. The [format test](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format) measures how many decisions can be recovered by raising the two word scores equally.
+
+### Where did the repaired 2.01B file fail inside a command?
+
+**The model stopped early at 116 of 300 argument positions.** For this diagnostic we supplied the exact correct prefix before every next token. This separates continuing an argument from choosing the right action in the first place. The model stopped correctly at all 48 command endings. It predicted the right first token on 11 of those commands and every token of the command on zero.
+
+The 1.82B file failed earlier. It predicted the wrong first token on all 384 held histories. It stopped early at 213 of the 324 positions that required another token after the opening. It correctly stopped at 37 of the 48 command endings. Both files predicted zero whole commands correctly. This is a severe limitation despite the [strong source-choice readout](#is-the-correct-next-action-still-visible-after-the-cut) on the earlier subjects.
+
+The [next experiment](ACTIVATIONS.md#can-the-shorter-file-finish-a-command-and-still-stop-after-a-short-answer) changes four unused directions of the final projection at the same file size. One targets premature stopping. Three target the opening choice of source or verdict. We will check the [independent evidence sessions](ACTIVATIONS.md#does-a-short-answer-repair-interrupt-requests-for-evidence) separately from these supplied prefixes.
 
 ### Is the correct next action still visible after the cut?
 
