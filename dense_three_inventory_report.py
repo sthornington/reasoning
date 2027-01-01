@@ -36,6 +36,37 @@ def joint(groups):
     }
 
 
+def irrelevant(qs, rows):
+    """Change the unused shelf from low to high with all other details fixed."""
+    seen = {}
+    for q, (uid, text, _, done, _) in zip(qs, rows, strict=True):
+        if uid != q.uid:
+            raise ValueError("Mismatched inventory prompt")
+        if q.kind == "linked":
+            continue
+        task, level = q.kind.split("_")
+        tag = (task, q.group.rsplit("-", 1)[1], q.side, q.direction, q.code)
+        value = bridge.scoring.response(q, text) if done else 0
+        if level in seen.setdefault(tag, {}):
+            raise ValueError("Repeated shelf level")
+        # The positive sign always means the inferred total meets the limit.
+        seen[tag][level] = value * (2 * q.direction - 1)
+    if len(seen) != 192 or any(set(v) != {"low", "high"} for v in seen.values()):
+        raise ValueError("Incomplete distractor pairs")
+    out = {}
+    for key in ("start", "remove"):
+        pairs = [(v["low"], v["high"]) for tag, v in seen.items() if tag[0] == key]
+        if len(pairs) != 96:
+            raise ValueError("Wrong inventory pair count")
+        out[key] = [
+            sum(a == p and b == q for a, b in pairs) for p, q in ((1, -1), (-1, 1))
+        ]
+        out[key].extend(
+            [sum(a == b != 0 for a, b in pairs), sum(a * b == 0 for a, b in pairs)]
+        )
+    return out
+
+
 def report():
     if not x.marker(b.RESET).exists():
         return []
@@ -65,7 +96,9 @@ def report():
         data["120B"] = teacher.checked(s.TEST)["rows"]
     totals, versions, shares, changes = [], [], [], []
     results = {}
+    changes_only = []
     for key, answers in data.items():
+        changes_only.extend(row(key, k, *v) for k, v in irrelevant(qs, answers).items())
         counts, scores = score(qs, answers, x.KINDS)
         totals.append(row(key, counts[1], counts[2], counts[3], counts[5], counts[6]))
         results[key] = joint(scores["both"])
@@ -90,6 +123,11 @@ def report():
         "Each column counts up to 24 combinations of problem and code with every premise and instruction correct. Pairs require success for both irrelevant counts. All requires all five versions. The primary result is Remove pair.",
         "",
         *table(head, versions, 1),
+        "Exploratory comparison after seeing the primary result. Raise only the irrelevant shelf count. Down means the student switches from inferring that the target meets the threshold to inferring that it falls short. Up is the reverse. Each row has 96 matched pairs. Invalid covers pairs missing either answer.",
+        "",
+        *table(
+            "File/Changed operand in the task/Down/Up/Same/Invalid", changes_only, 2
+        ),
         "Single-request costs. Peak resident memory and registered buffers are in MiB.",
         "",
         *table("File/ms per request/Peak RSS/GPU buffers/All buffers", costs, 1),

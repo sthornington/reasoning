@@ -909,9 +909,11 @@ def sequence_jobs():
                             import dense_three_gate as three_gate
                             import dense_three_gate_trial as gate_trial
                             import dense_three_inventory as shelf_trial
+                            import dense_three_nuisance_trace as shelf_trace
                             import dense_three_opening as three_opening
                             import dense_three_replication as three_replication
                             import dense_three_stop as three_stop
+                            import dense_three_transfer as generalization
                             import dense_three_trial as three_trial
                             import dense_three_width as bridge_width
                             import dense_threshold
@@ -1951,9 +1953,11 @@ def sequence_jobs():
                                             yield from three_coverage.jobs()
                                             shelves = list(shelf_trial.jobs())
                                             yield from shelves[:-1]
+                                            yield shelf_trace.job()
                                             yield from depth_three.jobs()
                                             yield shelves[-1]
                                             yield from depth_evidence.jobs()
+                                            yield from generalization.jobs()
                                             yield from card_checks[4:6]
                                             yield from swaps[4:]
                                             yield from lookup_trial.jobs(lookup_trace.SMALL, lookup_trial.service.SERVED)

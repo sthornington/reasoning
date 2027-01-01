@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 2.28B student retained 72 of the teacher’s 92 complete sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18 on the same problems](#did-the-single-connection-work-on-fresh-problems).** We trained four [layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help) on a wider range of teacher examples. At the same file size, the student retained 159 of 188 correct premise changes. This test reused familiar task templates. [Independent search remains a major gap](#did-the-connection-repair-independent-tool-use).
+**[The 2.28B student retained 72 of the teacher’s 92 complete sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18 on the same problems](#did-the-single-connection-work-on-fresh-problems).** We trained four [layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help) on a wider range of teacher examples. At the same file size, the student retained 159 of 188 correct premise changes. This test reused familiar task templates. [Changing only an irrelevant count](#does-changing-only-the-irrelevant-number-change-the-answer) flipped 104 of 192 inventory answers. [Independent search remains a major gap](#did-the-connection-repair-independent-tool-use).
 
 **[The 2.28B student kept 18 of the 120B teacher’s 92 complete sets on a fresh draw, up from zero](#did-the-single-connection-work-on-fresh-problems).** A single connection from [layer 13](#does-separating-the-instruction-from-the-answer-code-help) raised correct premise changes from 17 to 59 of the teacher’s 188. The teacher had 768 tokens per prompt and the student had 24. The gains came from parcel comparisons and ordering. [A follow-up on saved activations](#what-went-wrong-on-inventory-and-routing) points to a way to improve the other two families.
 
@@ -2694,6 +2694,23 @@ Every file returned 768 valid replies. Restoring the original layout reproduced 
 The [controlled exchange](#where-did-the-useful-calculation-lose-its-effect) predicted 58 sets for the primary connection from first tokens alone. Independent generation retained 57. The student had 24 tokens per response. The reference used up to 768. These tests measure short-answer behavior, with no evidence of equivalent longer reasoning or tool use.
 
 **Deployment cost.** The connection adds 2,816 parameters and 11,280 bytes, bringing the weights to 2,278,843,904 parameters and 1,097,903,760 bytes. On the GB10 the runtime reported 1,538.33 MiB of buffers, including 1,358.56 MiB on CUDA. Peak host process memory was 1,374.9 MiB. The measurements overlap. Single-request generation took 19.00 seconds for 800 requests including 32 repeats, compared with 19.16 seconds for the midpoint. A single timing run cannot establish a speed improvement. This implementation has not been tested on a Mac. [See the protocol](ACTIVATIONS.md#can-a-single-model-deliver-its-own-layer-13-signal-at-the-output) and [all controls](reports/cognition.md).
+
+### Does changing only the irrelevant number change the answer?
+
+**Yes, in 104 of 192 matched comparisons.** We raised the count on a different shelf without changing the target shelf, the quantity removed or the question. All 104 changes made the student switch from saying the target met the threshold to saying it fell short. Reversing the new connection produced 102 switches in the opposite direction and none in the original direction. All 480 replies in each condition were valid.
+
+| Student | Switched to below threshold | Switched to meeting threshold | Stayed the same |
+|---|---:|---:|---:|
+| Ordinary 2.98B, cached | 6 | 8 | 178 |
+| Unedited 2.28B | 18 | 2 | 172 |
+| Previous connection | 5 | 2 | 185 |
+| Expanded fit at zero | 20 | 0 | 172 |
+| Expanded fit reversed | 0 | 102 | 90 |
+| Expanded fit active | 104 | 0 | 88 |
+
+The [primary test](ACTIVATIONS.md#can-the-student-subtract-when-comparing-the-shelves-would-fail) required correct replies for both quantities removed, both directions of the question and both settings of the irrelevant shelf. **Every student scored zero of 24.** The expanded fit solved 10 of 24 sets when the other shelf happened to equal the threshold plus the amount removed. It solved three when that shelf was low and the amount removed changed, and zero when the shelf was high.
+
+The direction of the switches was an exploratory follow-up. The 192 comparisons come from eight independent problems. This isolates a strong dependence on an irrelevant number. It does not tell us that all the gains on other tasks were shortcuts. The [next test](ACTIVATIONS.md#does-the-new-connection-follow-the-rule-when-the-template-changes) changes wording and structure separately across four families.
 
 ### Did the broader teacher fit work in the deployed student?
 

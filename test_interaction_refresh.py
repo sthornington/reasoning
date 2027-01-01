@@ -18,7 +18,10 @@ class RefreshTests(TestCase):
 
         self.items = [study(s) for s in ("cover", "inventory", "depth")]
         obj = SimpleNamespace(
-            coverage=self.items[0], inventory=self.items[1], depth=self.items[2]
+            transfer=SimpleNamespace(milestones=list, report=list),
+            coverage=self.items[0],
+            inventory=self.items[1],
+            depth=self.items[2],
         )
         self.patch = patch.object(r, "three", obj)
         self.patch.start()

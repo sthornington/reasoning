@@ -12,6 +12,7 @@ import dense_three_gate_trial as gate
 import dense_three_inventory_report as inventory
 import dense_three_opening as opening
 import dense_three_stop_report as stop
+import dense_three_transfer_report as transfer
 import dense_three_trial as t
 from dense_channel_report import table
 from followups import row
@@ -34,6 +35,7 @@ def milestones():
     yield from coverage.milestones()
     yield from inventory.milestones()
     yield from depth.milestones()
+    yield from transfer.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -287,4 +289,5 @@ def report():
         *coverage.report(),
         *inventory.report(),
         *depth.report(),
+        *transfer.report(),
     ]

@@ -74282,6 +74282,60 @@ Successes shared with the 120B teacher. The changes compare the combined fit aga
 | reverse | reversal | 159 | 0 | 159 | 139 | 176 |
 | reverse | four | 72 | 0 | 72 | 61 | 83 |
 
+**Can the student subtract when comparing the shelves would fail?** [Protocol](ACTIVATIONS.md#can-the-student-subtract-when-comparing-the-shelves-would-fail). Eight independent problems have five versions each. Students use 24 tokens. The 120B comparison uses 768. The larger student uses a cached server.
+
+| File | Valid | Correct | Reversals | Four | Twelve |
+|---|---:|---:|---:|---:|---:|
+| 2.98B cached | 480 | 244 | 8 | 0 | 0 |
+| pad | 480 | 238 | 9 | 0 | 0 |
+| prior | 480 | 239 | 5 | 0 | 0 |
+| control | 480 | 222 | 17 | 3 | 0 |
+| zero | 480 | 235 | 5 | 0 | 0 |
+| reverse | 480 | 193 | 1 | 0 | 0 |
+| both | 480 | 289 | 49 | 17 | 1 |
+
+Each column counts up to 24 combinations of problem and code with every premise and instruction correct. Pairs require success for both irrelevant counts. All requires all five versions. The primary result is Remove pair.
+
+| File | Linked | Start low | Start high | Remove low | Remove high | Start pair | Remove pair | All |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.98B cached | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| pad | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| prior | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| control | 0 | 0 | 1 | 0 | 2 | 0 | 0 | 0 |
+| zero | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reverse | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| both | 10 | 4 | 0 | 3 | 0 | 0 | 0 | 0 |
+
+Exploratory comparison after seeing the primary result. Raise only the irrelevant shelf count. Down means the student switches from inferring that the target meets the threshold to inferring that it falls short. Up is the reverse. Each row has 96 matched pairs. Invalid covers pairs missing either answer.
+
+| File | Changed operand in the task | Down | Up | Same | Invalid |
+|---|---|---:|---:|---:|---:|
+| 2.98B cached | start | 3 | 5 | 88 | 0 |
+| 2.98B cached | remove | 3 | 3 | 90 | 0 |
+| pad | start | 10 | 1 | 85 | 0 |
+| pad | remove | 8 | 1 | 87 | 0 |
+| prior | start | 2 | 0 | 94 | 0 |
+| prior | remove | 3 | 2 | 91 | 0 |
+| control | start | 4 | 13 | 79 | 0 |
+| control | remove | 5 | 10 | 81 | 0 |
+| zero | start | 11 | 0 | 85 | 0 |
+| zero | remove | 9 | 0 | 87 | 0 |
+| reverse | start | 0 | 52 | 44 | 0 |
+| reverse | remove | 0 | 50 | 46 | 0 |
+| both | start | 56 | 0 | 40 | 0 |
+| both | remove | 48 | 0 | 48 | 0 |
+
+Single-request costs. Peak resident memory and registered buffers are in MiB.
+
+| File | ms per request | Peak RSS | GPU buffers | All buffers |
+|---|---:|---:|---:|---:|
+| pad | 24.76 | 1374.7 | 1358.56 | 1538.33 |
+| prior | 24.59 | 1374.7 | 1358.56 | 1538.33 |
+| control | 25.21 | 1374.7 | 1358.56 | 1538.33 |
+| zero | 24.80 | 1374.7 | 1358.56 | 1538.33 |
+| reverse | 24.70 | 1374.6 | 1358.56 | 1538.33 |
+| both | 24.64 | 1374.6 | 1358.56 | 1538.33 |
+
 **Can we remove later blocks once the premise signal has a direct path?** [Protocol](ACTIVATIONS.md#can-we-remove-later-blocks-once-the-premise-signal-has-a-direct-path). Keep minimizes the largest relative change among candidates that have an equal-cost control. Cost maximizes it at the selected size. The ratios measure squared norms of summed updates on the original training states. New states after removal can differ. Layer numbers start at zero.
 
 | File | Removed | Parameters | Bytes | Common | Premise | Rule | Interaction | Tool |
