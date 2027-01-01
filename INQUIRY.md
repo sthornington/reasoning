@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 712.7 MB student retained 124 of the 120B teacher’s 356 earthquake successes, up from 67.](#did-better-date-requests-lead-to-better-tool-decisions)** It lost eight previously retained successes and kept none of the teacher’s 308 rainfall successes. [Preventing a restart](#what-happened-after-we-stopped-the-repeated-command) fixed the first three tokens but left every rainfall date request unfinished or incorrect. [Reasoning tests](#did-the-repaired-student-switch-records-on-new-problems) still show substantial losses.
+**[The student gathered the right evidence on 69 searches, up from 45. It finished four of the teacher’s 188 successes.](#did-the-student-use-the-evidence-it-found)** It corrected no final answers on the 41 searches where both files reached identical evidence. Copying the requested identifier remains a major problem. [Reasoning comparisons](#did-the-repaired-student-switch-records-on-new-problems) also show losses on new tasks.
 
 ## How the student reached 712.7 MB
+
+**[The 712.7 MB student retained 124 of the 120B teacher’s 356 earthquake successes, up from 67.](#did-better-date-requests-lead-to-better-tool-decisions)** It lost eight previously retained successes and kept none of the teacher’s 308 rainfall successes. [Preventing a restart](#what-happened-after-we-stopped-the-repeated-command) fixed the first three tokens but left every rainfall date request unfinished or incorrect. [Reasoning tests](#did-the-repaired-student-switch-records-on-new-problems) still show substantial losses.
 
 **[One refitted row raised correct date requests from 55 to 163 of 216 on unseen names.](#could-one-row-recover-the-date-on-unseen-requests)** The same row copied from the larger student scored 27. All three files chose the same first token on every request. The [reasoning comparison](#did-the-repaired-student-switch-records-on-new-problems) still shows substantial gaps against the 120B teacher. A [new teacher intervention](#does-the-120b-teacher-use-the-same-kind-of-selection-signal) isolates a signal the model uses to choose between two records.
 
@@ -2848,6 +2850,27 @@ We used the stored Wide repair called Boost. The [earlier comparison](#did-the-r
 Removing the name preference gained 131 teacher-solved parcel pairs and lost 43. On inventory it gained 26 and lost four. Resampling the eight scenarios gave middle 95% ranges of 42 to 144 and 5 to 39 additional pairs respectively. Some reasoning still deteriorated. Of all 96 inventory switches, correct pairs fell from 19 to 10. The weaker Quiet file also kept more teacher parcel pairs than this replay did, 353 versus 319.
 
 **The replay needed seven extra prompts.** We used it to design [a four-row correction](ACTIVATIONS.md#can-four-saved-rows-remove-the-preference-for-one-name) for normal single-prompt use. On calibration inputs the stored weights reduced the root mean square name preference from 0.335 to 0.080. The hard test is whether the independently running file also makes better decisions on new problems.
+
+### Did the student use the evidence it found?
+
+**The two edits together doubled completed searches from two to four of 188. All three new successes came from searches where the old student failed to gather the evidence.** The same edit lost access to one earlier success. When both files reached identical evidence, it corrected no final answers.
+
+We compared the 712.7 MB student with the 120B teacher on independent searches over the same archived evidence. Each file had to pick the sources, supply their arguments and answer within three turns. The table covers only the teacher’s successes. Reached means the file made all required lookups in order. Same requires the same search and identical evidence tokens in the original and edited files. Changed counts different replies on those shared histories.
+
+| Saved edit | Reached | Same | Newly reached | No longer reached | Changed | Solved |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 45 | 45 | 0 | 0 | 0 | 2 |
+| Date | 56 | 45 | 11 | 0 | 6 | 2 |
+| Name length | 52 | 41 | 11 | 4 | 3 | 3 |
+| Both | 69 | 41 | 28 | 4 | 8 | 4 |
+| Wrong training targets | 4 | 3 | 1 | 42 | 3 | 0 |
+| Date copied from larger student | 38 | 27 | 11 | 18 | 6 | 0 |
+
+Of the 69 searches that reached the evidence with both edits, six continued looking, 29 gave invalid or incomplete replies and 34 wrote an answer in the required format. Those 34 contained 30 correct measurements, 21 correct verdicts and only six correct identifiers. Four got all three fields right.
+
+On the 41 shared histories, eight replies changed. The same single success survived. On the 28 newly reached searches the student wrote eleven well-formed answers and got three right. The access comparison alone cannot tell us how the original would have answered those questions with the same evidence.
+
+[Verified responses on shared and newly reached evidence](reports/cognition.md#did-better-lookup-arguments-lead-to-better-answers-on-the-same-evidence) and the [new test separating the measurement from question order](ACTIVATIONS.md#can-the-same-stored-edit-handle-a-new-measurement-and-a-different-question-order) address different questions. The latter supplies the history and scores one reply.
 
 ### What happened after we stopped the repeated command?
 

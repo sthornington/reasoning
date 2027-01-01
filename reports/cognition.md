@@ -77860,6 +77860,17 @@ Among teacher successes, gains and losses are relative to matched. Better and Wo
 | rotated | Rain | 0 | 308 | 0 | 0 | 0 | 0 |
 | imported | Rain | 0 | 308 | 0 | 0 | 0 | 0 |
 
+Independent sessions. First failure among the 188 search successes of the 120B teacher. Source and Argument refer to the first request. Extra, Invalid and Answer come after the necessary lookups. Answer counts well-formed wrong replies.
+
+| File | Source | Argument | Second | Extra | Invalid | Answer | Solved |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| matched | 71 | 47 | 25 | 5 | 15 | 23 | 2 |
+| date | 71 | 47 | 14 | 5 | 25 | 24 | 2 |
+| length | 71 | 31 | 34 | 4 | 20 | 25 | 3 |
+| combined | 71 | 31 | 17 | 6 | 29 | 30 | 4 |
+| rotated | 71 | 103 | 10 | 0 | 4 | 0 | 0 |
+| imported | 71 | 50 | 29 | 5 | 22 | 11 | 0 |
+
 Restoring Matched reproduced all 1,344 replies. Joint is the 1.82B reference. Opening and Action count correct first tokens. Short and History require complete answers. Stopped counts terminations on both panels.
 
 | File | Opening | Valid | Short | Action | History | Stopped |
@@ -77918,6 +77929,17 @@ Changes on all short prompts relative to Matched. Changed counts different token
 | combined | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | rotated | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | imported | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Independent sessions with up to three turns on the same evidence snapshot. Search and Reading count retained teacher successes out of 188 and 48 respectively. Restoring Matched reproduced every session.
+
+| File | Search | Gained | Lost | Reading | Gained | Lost | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| matched | 2 | 0 | 0 | 7 | 0 | 0 | 28.32 |
+| date | 2 | 0 | 0 | 7 | 0 | 0 | 29.24 |
+| length | 3 | 2 | 1 | 7 | 0 | 0 | 31.84 |
+| combined | 4 | 3 | 1 | 7 | 0 | 0 | 33.14 |
+| rotated | 0 | 0 | 2 | 7 | 0 | 0 | 14.02 |
+| imported | 0 | 0 | 2 | 7 | 0 | 0 | 26.66 |
 
 **Does changing the requested name cause too many reversals?** [Protocol](ACTIVATIONS.md#does-changing-the-requested-name-cause-too-many-reversals).
 
@@ -78122,6 +78144,43 @@ Development only. The date projection stays fixed. Phase changes the three openi
 | Power | align | 73.4 | 6.4e-08 | 630 | 460 | 615 |
 | Power | combined | 156.2 | 1.1e-07 | 614 | 979 | 9 |
 | Power | opposite | 137.8 | 1e-07 | 463 | 4 | 1100 |
+
+**Can the same stored edit handle a new measurement and a different question order?** [Protocol](ACTIVATIONS.md#can-the-same-stored-edit-handle-a-new-measurement-and-a-different-question-order).
+
+<a id="can-the-same-stored-edit-handle-a-new-measurement-and-a-different-question-order"></a>
+
+Sealed after fitting. Twelve new names, ten evidence histories, two thresholds and four presentations give 960 prompts. Quake uses earthquake magnitudes and Light uses sensor intensities. First and last refer to the requested name in the question. All versions of each history have identical correct replies. The models receive the records and any specified prior actions. This measures the next reply only. Each new name supplies twenty related histories per presentation.
+
+**Did better lookup arguments lead to better answers on the same evidence?** [Protocol](ACTIVATIONS.md#did-better-lookup-arguments-lead-to-better-answers-on-the-same-evidence).
+
+<a id="did-better-lookup-arguments-lead-to-better-answers-on-the-same-evidence"></a>
+
+Autonomous searches within the 188 solved by the 120B teacher. Request compares each file to Matched. Phase compares to Date. Reached requires all necessary lookups in order. Same requires the same search and identical evidence tokens on both files. Added and Dropped count changes in which searches got that far. Changed counts different replies on Same. Win and Loss count changed successes on Same. New win and Lost access count successes gained or lost through retrieval alone.
+
+| Study | File | Reached | Same | Added | Dropped | Changed | Solved | Win | Loss | New win | Lost access |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Request | matched | 45 | 45 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Request | date | 56 | 45 | 11 | 0 | 6 | 2 | 0 | 0 | 0 | 0 |
+| Request | length | 52 | 41 | 11 | 4 | 3 | 3 | 0 | 0 | 2 | 1 |
+| Request | combined | 69 | 41 | 28 | 4 | 8 | 4 | 0 | 0 | 3 | 1 |
+| Request | rotated | 4 | 3 | 1 | 42 | 3 | 0 | 0 | 0 | 0 | 2 |
+| Request | imported | 38 | 27 | 11 | 18 | 6 | 0 | 0 | 0 | 0 | 2 |
+
+First reply after the last required lookup. Parsed requires an answer with all three fields. Field counts use only those parsed replies. An additional lookup or invalid reply cannot earn credit. Added rows describe a different set of searches from Same.
+
+| Study | File | Group | Reached | Parsed | Verdict | Card | Value | All |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Request | matched | Same | 45 | 25 | 16 | 3 | 25 | 2 |
+| Request | date | Same | 45 | 25 | 16 | 3 | 25 | 2 |
+| Request | date | Added | 11 | 1 | 0 | 0 | 0 | 0 |
+| Request | length | Same | 41 | 23 | 14 | 2 | 23 | 1 |
+| Request | length | Added | 11 | 5 | 4 | 2 | 5 | 2 |
+| Request | combined | Same | 41 | 23 | 14 | 2 | 23 | 1 |
+| Request | combined | Added | 28 | 11 | 7 | 4 | 7 | 3 |
+| Request | rotated | Same | 3 | 0 | 0 | 0 | 0 | 0 |
+| Request | rotated | Added | 1 | 0 | 0 | 0 | 0 | 0 |
+| Request | imported | Same | 27 | 10 | 7 | 0 | 10 | 0 |
+| Request | imported | Added | 11 | 1 | 0 | 0 | 0 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
