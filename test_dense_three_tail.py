@@ -12,6 +12,22 @@ states = fit.states
 
 
 class ContinuationTests(TestCase):
+    def test_offsetting_name_changes(self):
+        change, same = study.score.QUERY, study.score.SAME
+        key = (("parcel", 0), ("parcel", 0))
+        alt = (("parcel", 1), ("parcel", 1))
+        old = {change: {key: "wrong"}, same: {alt: "correct"}}
+        new = {change: {key: "correct"}, same: {alt: "wrong"}}
+        both = {change: new[change], same: old[same]}
+        self.assertEqual(
+            study.query_totals(old, new, both)[:8], [1, 1, 1, 0, 1, 1, 1, 0]
+        )
+        self.assertEqual(
+            study.query_totals(old, new, old)[:8], [0, 0, 1, 0, 0, 0, 1, -1]
+        )
+        with self.assertRaises(ValueError):
+            study.query_totals(old, new, {change: new[change], same: new[change]})
+
     def test_clustered(self):
         self.assertEqual(study.clustered([2] * 8), (16, 16, 16))
         self.assertEqual(study.clustered([-1, 1] * 4), (0, -6, 6))

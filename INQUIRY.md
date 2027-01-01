@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[On fresh problems, the student got both answers right on 59 of 96 parcel switches, up from 14.](#did-the-repaired-student-switch-records-on-new-problems)** That same file solved only one of 48 complete parcel sets. It lost 40 inventory answers on net. These scores cover all 2,304 questions. The [earlier teacher comparison](#could-the-saved-weights-fix-the-reply-without-a-stopping-rule) uses a different set of questions.
+**[The smaller routing change did better across all 576 parcel pairs.](#did-the-repaired-student-switch-records-on-new-problems)** It solved 353, up from 232. The stronger edit gained 45 pairs where the answer needed to change and lost 45 where it should stay the same. Both edits hurt inventory reasoning. The [earlier teacher comparison](#could-the-saved-weights-fix-the-reply-without-a-stopping-rule) uses different questions.
 
 ## How the student reached 712.7 MB
 
@@ -2812,7 +2812,7 @@ The fitted and double-strength files each lost 21 of the parent's complete sets 
 
 ### Did the repaired student switch records on new problems?
 
-**The gain repeated when the question changed names. It rarely survived all eight changes to a problem.** We froze the repairs before testing 2,304 prompts with new identifiers and quantities. Each file had the same 712,737,884 bytes and 24-token allowance. Restoring the original reproduced every answer and recorded decision signal.
+**The stronger edit made the student more willing to change its answer, even when it should have kept it.** We froze the repairs before testing 2,304 prompts with new identifiers and quantities. Each file had the same 712,737,884 bytes and 24-token allowance. Restoring the original reproduced every answer and recorded decision signal.
 
 On a switch, the two records disagree and changing only the requested name reverses the answer. Both responses must be right. A complete set requires all eight combinations of two values in each record and two choices of name at the middle threshold. This is a stricter check on whether the student applies the rule consistently. The table scores all questions against their known answers, including any the teacher misses.
 
@@ -2828,7 +2828,37 @@ On a switch, the two records disagree and changing only the requested name rever
 
 The Wide repair improved on Wide by 15 parcel switches and 188 inventory answers. Against the original, it gained 340 parcel answers while losing 240. In inventory it gained 185 and lost 225. Every edit reduced the inventory total. Route with repair had the highest parcel accuracy, yet the shuffled control finished one more complete set. We tested only eight scenarios per family. Variants of the same scenario share much of their structure.
 
-The practical lesson is to keep measuring both the response to a single change and consistency across changes. Selecting a file on the strength of the switch score alone would hide most of its reasoning errors.
+#### What if selecting the other parcel should leave the answer alone?
+
+For every pair requiring a switch there were five pairs where the answer should stay the same. Count each pair once. This gives more weight to stability. Keep the two columns visible because the mixture in real use could differ.
+
+| File | Must change of 96 | Must stay of 480 | Parcel total of 576 | Inventory total of 576 |
+|---|---:|---:|---:|---:|
+| Original | 14 | 218 | 232 | 230 |
+| Route with repair | 30 | 323 | 353 | 138 |
+| Route with shuffled repair | 31 | 293 | 324 | 121 |
+| Wide with repair | 59 | 173 | 232 | 149 |
+| Balance | 22 | 278 | 300 | 206 |
+
+The strongest edit gained 45 correct parcel switches and lost 45 stable pairs on net. It gave two different valid answers on 275 pairs where the answer should stay the same, up from 140. The smaller edit with the repair improved both kinds of pair here. It also improved both on the earlier questions, from 19 to 30 switches and from 236 to 277 stable pairs. On both draws the smaller edit cost inventory successes. A useful next test is whether the student can limit changes to cases where the two records lie on opposite sides of the threshold.
+
+#### How many of the 120B teacher’s successes survived on this draw?
+
+The 120B model independently answered the same 2,304 prompts with the same 24-token budget. Its parcel score was 1,149 of 1,152. On inventory it solved 601 of 1,152 questions and no complete eight-question sets. The teacher itself is weak on this inventory test. We therefore show both overlap with the teacher and absolute performance above.
+
+| Teacher successes retained | Original | Route with repair | Wide with repair |
+|---|---:|---:|---:|
+| Parcel switches of 93 | 14 | 30 | 58 |
+| Stable parcel pairs of 480 | 218 | 323 | 173 |
+| All parcel pairs of 573 | 232 | 353 | 231 |
+| Complete parcel sets of 45 | 0 | 7 | 1 |
+| Inventory switches of 16 | 1 | 0 | 1 |
+| Stable inventory pairs of 188 | 22 | 19 | 21 |
+| All inventory pairs of 204 | 23 | 19 | 22 |
+
+Route with repair gained 183 teacher-solved parcel pairs and lost 62. Resampling eight whole scenarios gave a middle 95% range of 78 to 162 for the net gain of 121. It gained 13 inventory pairs and lost 17, with a range of −24 to +15 for the net change of −4. The inventory loss on all pairs was much larger, 92 pairs, with a range from −105 to −76. These comparisons share prompts and use only eight scenarios per family.
+
+The same file kept more individual answers that the teacher got right in both families. It kept 850 parcel answers, up from 674, and 223 inventory answers, up from 163. Of those earlier successes it lost 148 parcel answers and 62 inventory answers. These changes illustrate why we require exact paired comparisons in addition to individual scores.
 
 ### Could the saved weights fix the reply without a stopping rule?
 

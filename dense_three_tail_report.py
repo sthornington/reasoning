@@ -213,6 +213,60 @@ def reply_delta(qs, family, old, new, before, after):
     )
 
 
+def query_totals(before, after, scope):
+    """Count both sorts of name changes once, including offsetting gains and losses."""
+    groups = (score.QUERY, score.SAME)
+    allowed = [hits(scope, k) for k in groups]
+    old = [hits(before, k) & valid for k, valid in zip(groups, allowed, strict=True)]
+    new = [hits(after, k) & valid for k, valid in zip(groups, allowed, strict=True)]
+    a, b = set().union(*old), set().union(*new)
+    if sum(map(len, allowed)) != len(set().union(*allowed)):
+        raise ValueError("Overlapping name-change pairs")
+    plus = Counter(left[1] for left, _ in b - a)
+    minus = Counter(left[1] for left, _ in a - b)
+    delta, lo, hi = clustered([plus[i] - minus[i] for i in range(8)])
+    if delta != len(b) - len(a):
+        raise ValueError("Unknown scenario")
+    return [
+        len(allowed[0]),
+        len(new[0]),
+        len(allowed[1]),
+        len(new[1]),
+        len(b),
+        len(b - a),
+        len(a - b),
+        delta,
+        lo,
+        hi,
+    ]
+
+
+def query_table(qs, scores, teacher):
+    all_correct = score.comparisons(qs, [q.answer for q in qs])
+    scopes = [("all", all_correct)]
+    if teacher is not None:
+        scopes.append(("teacher", teacher))
+    return [
+        "Changing only the requested name. Both replies must be correct. Change and Same split pairs by whether the correct reply changes. Each N is the number available in that column. All uses the known answers. Teacher restricts both columns to pairs the teacher solved. Gained and Lost compare individual pairs to Matched. Low and High resample eight whole scenarios as above. The relative counts of Change and Same reflect this test design.",
+        "",
+        *table(
+            "Scope/File/Task/N/Change/N/Same/Total/Gained/Lost/Net/Low/High",
+            [
+                row(
+                    label,
+                    arm,
+                    kind,
+                    *query_totals(scores[fit.BASE][kind], outcome[kind], scope[kind]),
+                )
+                for label, scope in scopes
+                for arm, outcome in scores.items()
+                for kind in score.cases.FAMILIES
+            ],
+            3,
+        ),
+    ]
+
+
 def exported(panel):
     if not trial.marker(panel, fit.RESET).is_file():
         return []
@@ -256,6 +310,7 @@ def exported(panel):
             ),
         ]
     )
+    teacher = None
     if z.teacher.DEST.is_file():
         teacher = score.comparisons(
             qs,
@@ -272,6 +327,7 @@ def exported(panel):
                 ]
             )
         )
+    lines.extend(query_table(qs, scores, teacher))
     if panel == trial.CROSS:
         lines[0] = lines[0].replace(
             "New numerical controls.", "Previously studied numerical controls."
