@@ -13,6 +13,7 @@ import dense_scale_response_positions_report as positions
 import dense_scale_response_report as response
 import dense_scale_response_year_report as year
 import dense_scale_shelter_report as shelter
+import dense_scale_source_report as source_effects
 import dense_scale_splice_report as splice
 import dense_scale_verdict_fresh_report as review_fresh
 import dense_scale_verdict_report as verdict
@@ -45,6 +46,7 @@ def milestones():
     yield review_fresh.marker()
     yield from proposal_tools.milestones()
     yield from shelter.milestones()
+    yield from source_effects.milestones()
     control = operator_report.trial
     for m in control.ORDER:
         yield control.writer.marker(control.w.WRITE, m)
@@ -101,6 +103,7 @@ def update(root):
             + review_fresh.report()
             + proposal_tools.report()
             + shelter.report()
+            + source_effects.report()
         )
         after = render(text, rows)
         if captures != snapshot():

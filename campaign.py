@@ -786,6 +786,7 @@ def sequence_jobs():
                             import dense_scale_sixteen_opening as opening_test
                             import dense_scale_sixteen_order_trial as group_order
                             import dense_scale_sixteen_trial as small_groups
+                            import dense_scale_source_trial as source_swap
                             import dense_scale_splice_native as splice_native
                             import dense_scale_splice_trial as splice_trial
                             import dense_scale_start
@@ -1862,9 +1863,16 @@ def sequence_jobs():
                                             yield broad_checks[1]
                                             yield shelter_fit.job()
                                             yield review_jobs[2]
+                                            yield source_swap.native.job()
                                             yield from shelter_trial.jobs()
+                                            swaps = list(source_swap.jobs())
+                                            yield from swaps[:2]
                                             yield from shelter_tools.jobs()
-                                            yield from review_jobs[3:]
+                                            yield from review_jobs[3:5]
+                                            yield from swaps[2:4]
+                                            yield from review_jobs[5:7]
+                                            yield from swaps[4:]
+                                            yield from review_jobs[7:]
                                             yield from broad_checks[2:]
                                             yield from operator_checks[1:]
                                             yield from response_year.jobs()

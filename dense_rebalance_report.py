@@ -112,6 +112,7 @@ import dense_scale_response_year_report as year_results_aim
 import dense_scale_selection as selection
 import dense_scale_shelter_report as shelter
 import dense_scale_sixteen_report as sixteen_report
+import dense_scale_source_report as source_effects
 import dense_scale_splice_report as splice_results
 import dense_scale_start_report as work_start
 import dense_scale_stop as scale_stop
@@ -459,5 +460,6 @@ def report():
         *review_fresh.report(),
         *proposal_tools.report(),
         *shelter.report(),
+        *source_effects.report(),
         *premise_exchange.report(),
     ]
