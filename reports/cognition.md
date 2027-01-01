@@ -89891,6 +89891,16 @@ Action type predicted by the two stored rows on a single prompt. This omits the 
 | teacher | Initial | 192 | 11 | 16 | 219 | 29 | 202 | 1 |
 | teacher | Reordered | 184 | 8 | 14 | 206 | 19 | 191 | 0 |
 
+**Do the two evidence rows generalize when the wrong month comes earlier?** [Protocol](ACTIVATIONS.md#do-the-two-evidence-rows-generalize-when-the-wrong-month-comes-earlier).
+
+<a id="do-the-two-evidence-rows-generalize-when-the-wrong-month-comes-earlier"></a>
+
+These two topics and subject names were withheld from the fits. The 120B teacher and the smaller students receive the same history and a 24-token next reply. First counts opening actions and Exact requires the entire response and stop. The 1,152 histories contain 576 catalog requests, 384 date requests and 192 verdicts. Each direction has 576 changed pairs including 192 date-to-verdict pairs. These overlap on the in-month records. Groups require all twelve replies, out of 96 groups. Both orders counts identical questions solved in both placements out of 576.
+
+| Write | First | Exact | Catalog | Date | Verdict | Earlier pairs | Date pair | Later pairs | Date pair | Groups | Both orders |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 833 | 814 | 560 | 106 | 148 | 244 | 49 | 211 | 34 | 9 | 353 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

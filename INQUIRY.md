@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 515 MB model kept 26 of 188 teacher searches, up from 10.](#did-the-easier-catalog-requests-help-independent-search)** It made eight more unnecessary calls on the 48 reading controls and solved none of them. [A layer comparison](#where-does-the-student-detect-a-missing-record) found stronger evidence of sensitivity to changes than of usable decisions.
+**[The 120B teacher solved 814 of 1,152 histories on two new topics.](#how-reliable-is-the-teacher-when-the-month-changes)** Moving the observation to the end cost the teacher 94 correct replies and gained 14. The [515 MB student’s best independent search result](#did-the-easier-catalog-requests-help-independent-search) remains 26 of 188 teacher successes.
 
 ## How the student reached 712.7 MB
+
+**[The 515 MB model kept 26 of 188 teacher searches, up from 10.](#did-the-easier-catalog-requests-help-independent-search)** It made eight more unnecessary calls on the 48 reading controls and solved none of them. [A layer comparison](#where-does-the-student-detect-a-missing-record) found stronger evidence of sensitivity to changes than of usable decisions.
 
 **[The student reacted to 376 of 384 date changes at block 13 but classified both dates correctly on only 25 pairs.](#where-does-the-student-detect-a-missing-record)** The [55 gains from the earlier projection](#why-did-the-three-row-edit-help-finish-requests) all came from completing requests. [Learning from differences in teacher scores](#did-learning-changes-in-teacher-confidence-improve-full-replies) added one complete reply over copying its scores.
 
@@ -3103,6 +3105,21 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### How reliable is the teacher when the month changes?
+
+**The 120B teacher answered 814 of 1,152 supplied histories exactly, including the stop.** It picked the right action 833 times. This test uses two new topics and 24 new names. Each model gets the same history and up to 24 tokens for one response. [The protocol](ACTIVATIONS.md#do-the-two-evidence-rows-generalize-when-the-wrong-month-comes-earlier) fixes the student comparisons in advance.
+
+| Required action | Exact | Total |
+|---|---:|---:|
+| Request missing catalog record | 560 | 576 |
+| Request data when the observation is a month early | 62 | 192 |
+| Request data when the observation is a month late | 44 | 192 |
+| Decide using a matching observation | 148 | 192 |
+
+Moving the observation from first to last left every answer unchanged in the key. The teacher got 447 of 576 right with the observation first and 367 right with it last. It kept 353 successes, lost 94 and picked up 14. It got every variation right in only nine of 96 groups. These are related histories, so the 1,152 replies do not represent 1,152 independent questions.
+
+This sets two distinct targets. We can measure which of the teacher’s 814 successes a student preserves and how often the student responds correctly to changes the teacher misses. Full independent searches and unaided reasoning need their own tests. [Aggregate comparisons](reports/cognition.md#do-the-two-evidence-rows-generalize-when-the-wrong-month-comes-earlier) will include the student once all controls pass.
 
 ### Can the smaller two-row file keep the earlier successes?
 
