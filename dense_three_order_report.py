@@ -103,6 +103,69 @@ def teacher():
     return questions, targets, rows
 
 
+def stages(masks, actual, exact):
+    ranked, passed = masks
+    if not passed <= ranked or not exact <= actual:
+        raise ValueError("Inconsistent action stages")
+    rejected = ranked - passed
+    return (
+        len(ranked),
+        len(rejected),
+        len(rejected & actual),
+        len(passed),
+        len(passed - actual),
+        len(actual - ranked),
+        len(actual),
+        len(exact),
+    )
+
+
+def opening_checks(c, method, roles):
+    # Replay the initial history only. Avoid recomputing the common rows for each head.
+    model = method.study
+    earlier = model.s.earlier.probe.diag.probe
+    doc = model.checked(c)["held"]
+    width, d = fit.f.WIDTH, fit.f.source.D
+    with panel.first.checked(c).open("rb") as file:
+        file.seek(panel.data.TRAIN * width)
+        x = [array.array("f", file.read(width)) for _ in roles]
+    if any(len(v) != d for v in x):
+        raise ValueError("Incomplete opening measurements")
+    norms = [math.hypot(*v) for v in x]
+
+    def project(a, start, end):
+        with method.head(c, a).open("rb") as f:
+            f.seek(fit.ROWS.start + start * width)
+            weights = [array.array("f", f.read(width)) for _ in range(start, end)]
+        if any(len(w) != d for w in weights):
+            raise ValueError("Incomplete readout")
+        return [
+            [sum(map(mul, w, v)) / n for w in weights]
+            for v, n in zip(x, norms, strict=True)
+        ]
+
+    remaining = project(method.BASE, 3, 25)
+    results = {}
+    for a in method.ORDER[:-1]:
+        ranked, passed = set(), set()
+        opening = project(a, 0, 3)
+        for i, k in enumerate(roles):
+            scores = opening[i] + remaining[i]
+            winner = max(range(23), key=scores.__getitem__)
+            if winner == k:
+                ranked.add(i)
+                if scores[24] >= earlier.DETECT and scores[k] >= earlier.MINIMUM:
+                    passed.add(i)
+        for j in (0, 1):
+            group = set(range(192 * j, 192 * (j + 1)))
+            if [len(ranked & group), len(passed & group)] != doc[a][
+                9 + 6 * j : 11 + 6 * j
+            ]:
+                raise ValueError("Opening scores did not repeat")
+        results[a] = ranked, passed
+    return results
+
+
 def replies(c, qs, teacher_results, method=study, *, description=None):
     if len(qs) != 2:
         raise ValueError("Missing teacher order")
@@ -110,6 +173,8 @@ def replies(c, qs, teacher_results, method=study, *, description=None):
     t.verify(c)
     z = t.stage(c)
     roles = first.fit.held_roles()
+    comparisons = opening_checks(c, method, roles)
+    diagnostics = []
     before = {}
     matches, groups, costs = [], [], []
     for a in method.ORDER[:-1]:
@@ -126,9 +191,23 @@ def replies(c, qs, teacher_results, method=study, *, description=None):
                 )[0]
             ):
                 raise ValueError("Original answers changed on replay")
-            _, hits = first.outcomes(
+            starts, hits = first.outcomes(
                 qs[index], [(text, tok[-1] == 2) for tok, text in cut]
             )
+            if not index:
+                for k, role in enumerate(first.ROLES):
+                    mask = {i for i, v in enumerate(roles) if v == k}
+                    diagnostics.append(
+                        row(
+                            a,
+                            role,
+                            *stages(
+                                [v & mask for v in comparisons[a]],
+                                starts & mask,
+                                hits & mask,
+                            ),
+                        )
+                    )
             before.setdefault(index, hits)
             for k, name in enumerate(first.DOMAINS):
                 groups.append(
@@ -160,6 +239,13 @@ def replies(c, qs, teacher_results, method=study, *, description=None):
         f"Exact next replies on 768 supplied histories. {description} The original baseline replies repeated under both replay and rollback. All comparison traces matched.",
         "",
         *table("Topic/Observation/Write/Exact/Change/Stable/Groups", groups, 3),
+        "Initial order only. Rank counts correct choices among 23 slots. Blocked counts correct rankings below either threshold. Saved counts those blocked cases that still opened correctly. Pass counts correct rankings above both thresholds. Miss counts those passes that did not yield the right opening word. Other counts correct openings without a correct first rank. Start and Exact measure actual openings and complete replies. A verdict opening may have either sign. These are matched observations before any intervention on thresholds.",
+        "",
+        *table(
+            "Write/Action/Rank/Blocked/Saved/Pass/Miss/Other/Start/Exact",
+            diagnostics,
+            2,
+        ),
         "Teacher overlap by required action, pooled across the two topics for each order. Gains and losses are against Original on the same teacher successes.",
         "",
         *table(

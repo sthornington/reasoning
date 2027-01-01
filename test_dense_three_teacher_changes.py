@@ -9,6 +9,14 @@ stage, earlier = report.stage, report.earlier
 
 
 class ChangeTests(unittest.TestCase):
+    def test_pass_and_fallback(self):
+        measured = earlier.stages(({0, 1, 2, 3}, {1, 2}), {0, 2, 4}, {2, 4})
+        self.assertEqual(measured, (4, 2, 1, 2, 1, 1, 3, 2))
+        with self.assertRaises(ValueError):
+            earlier.stages(({0}, {1}), set(), set())
+        with self.assertRaises(ValueError):
+            earlier.stages(({0}, {0}), set(), {0})
+
     def test_pair_offsets_and_sign(self):
         logp = np.random.default_rng(9033).normal(size=(16, 4))
         targets = stage.targets(logp)

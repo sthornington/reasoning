@@ -89468,6 +89468,82 @@ Same measurements after training with 1,536 separate examples. No parameters add
 | Oxygen | First | displaced | 121 | 99 | 0 | 22 |
 | Solar | Last | displaced | 130 | 107 | 22 | 18 |
 
+Exact next replies on 768 supplied histories. Teacher uses the soft labels, Labels the exact actions and Displaced the teacher distribution from the opposite card condition. The original baseline replies repeated under both replay and rollback. All comparison traces matched.
+
+| Topic | Observation | Write | Exact | Change | Stable | Groups |
+|---|---|---|---:|---:|---:|---:|
+| Oxygen | Last | original | 28 | 0 | 26 | 0 |
+| Solar | First | original | 24 | 0 | 24 | 0 |
+| Oxygen | First | original | 28 | 0 | 25 | 0 |
+| Solar | Last | original | 8 | 0 | 8 | 0 |
+| Oxygen | Last | labels | 69 | 0 | 67 | 0 |
+| Solar | First | labels | 25 | 2 | 22 | 0 |
+| Oxygen | First | labels | 67 | 0 | 66 | 0 |
+| Solar | Last | labels | 45 | 0 | 43 | 0 |
+| Oxygen | Last | teacher | 66 | 0 | 65 | 0 |
+| Solar | First | teacher | 31 | 0 | 30 | 0 |
+| Oxygen | First | teacher | 66 | 0 | 65 | 0 |
+| Solar | Last | teacher | 48 | 0 | 48 | 0 |
+| Oxygen | Last | displaced | 66 | 0 | 65 | 0 |
+| Solar | First | displaced | 35 | 0 | 33 | 0 |
+| Oxygen | First | displaced | 64 | 0 | 64 | 0 |
+| Solar | Last | displaced | 48 | 0 | 48 | 0 |
+
+Initial order only. Rank counts correct choices among 23 slots. Blocked counts correct rankings below either threshold. Saved counts those blocked cases that still opened correctly. Pass counts correct rankings above both thresholds. Miss counts those passes that did not yield the right opening word. Other counts correct openings without a correct first rank. Start and Exact measure actual openings and complete replies. A verdict opening may have either sign. These are matched observations before any intervention on thresholds.
+
+| Write | Action | Rank | Blocked | Saved | Pass | Miss | Other | Start | Exact |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | Catalog | 192 | 0 | 0 | 192 | 0 | 0 | 192 | 52 |
+| original | Date | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| original | Answer | 6 | 0 | 0 | 6 | 5 | 0 | 1 | 0 |
+| labels | Catalog | 156 | 18 | 0 | 138 | 0 | 0 | 138 | 92 |
+| labels | Date | 14 | 5 | 0 | 9 | 0 | 0 | 9 | 2 |
+| labels | Answer | 35 | 7 | 0 | 28 | 15 | 0 | 13 | 0 |
+| teacher | Catalog | 159 | 20 | 0 | 139 | 0 | 0 | 139 | 97 |
+| teacher | Date | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| teacher | Answer | 41 | 14 | 0 | 27 | 17 | 0 | 10 | 0 |
+| displaced | Catalog | 174 | 11 | 0 | 163 | 0 | 0 | 163 | 101 |
+| displaced | Date | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| displaced | Answer | 12 | 4 | 0 | 8 | 2 | 0 | 6 | 0 |
+
+Teacher overlap by required action, pooled across the two topics for each order. Gains and losses are against Original on the same teacher successes.
+
+| Panel | Action | Write | N | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Initial | Catalog | original | 192 | 52 | 192 | 52 | 140 | 0 | 0 |
+| Initial | Date | original | 96 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Initial | Answer | original | 96 | 0 | 53 | 0 | 53 | 0 | 0 |
+| Reordered | Catalog | original | 192 | 36 | 189 | 36 | 153 | 0 | 0 |
+| Reordered | Date | original | 96 | 0 | 13 | 0 | 13 | 0 | 0 |
+| Reordered | Answer | original | 96 | 0 | 61 | 0 | 61 | 0 | 0 |
+| Initial | Catalog | labels | 192 | 92 | 192 | 92 | 100 | 49 | 9 |
+| Initial | Date | labels | 96 | 2 | 2 | 0 | 2 | 0 | 0 |
+| Initial | Answer | labels | 96 | 0 | 53 | 0 | 53 | 0 | 0 |
+| Reordered | Catalog | labels | 192 | 112 | 189 | 111 | 78 | 75 | 0 |
+| Reordered | Date | labels | 96 | 0 | 13 | 0 | 13 | 0 | 0 |
+| Reordered | Answer | labels | 96 | 0 | 61 | 0 | 61 | 0 | 0 |
+| Initial | Catalog | teacher | 192 | 97 | 192 | 97 | 95 | 53 | 8 |
+| Initial | Date | teacher | 96 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Initial | Answer | teacher | 96 | 0 | 53 | 0 | 53 | 0 | 0 |
+| Reordered | Catalog | teacher | 192 | 114 | 189 | 113 | 76 | 77 | 0 |
+| Reordered | Date | teacher | 96 | 0 | 13 | 0 | 13 | 0 | 0 |
+| Reordered | Answer | teacher | 96 | 0 | 61 | 0 | 61 | 0 | 0 |
+| Initial | Catalog | displaced | 192 | 101 | 192 | 101 | 91 | 54 | 5 |
+| Initial | Date | displaced | 96 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Initial | Answer | displaced | 96 | 0 | 53 | 0 | 53 | 0 | 0 |
+| Reordered | Catalog | displaced | 192 | 112 | 189 | 111 | 78 | 75 | 0 |
+| Reordered | Date | displaced | 96 | 0 | 13 | 0 | 13 | 0 | 0 |
+| Reordered | Answer | displaced | 96 | 0 | 61 | 0 | 61 | 0 | 0 |
+
+Generation time in seconds includes repeated controls. RSS measures peak host process memory in MiB.
+
+| Write | Seconds | RSS |
+|---|---:|---:|
+| original | 42.59 | 818.3 |
+| labels | 31.97 | 818.4 |
+| teacher | 27.35 | 818.3 |
+| displaced | 27.76 | 818.4 |
+
 **Does transferring a change in confidence preserve more decisions?** [Protocol](ACTIVATIONS.md#does-transferring-a-change-in-confidence-preserve-more-decisions).
 
 <a id="does-transferring-a-change-in-confidence-preserve-more-decisions"></a>

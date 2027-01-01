@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The teacher’s scores moved in the right direction in 1,127 of 1,152 training comparisons.](#what-can-we-learn-from-a-teacher-that-picks-the-wrong-action)** The 515 MB student learned some of that change, but fewer correct actions cleared its confidence checks. The [best independent search result](#did-matching-topics-improve-independent-searches) still kept only 10 of 188 teacher successes.
+**[The 515 MB student completed 211 of 768 replies after learning from the 120B teacher. The mismatched control completed 213.](#did-the-student-learn-the-teachers-response-to-evidence)** Every success in both runs was a catalog request. On [independent searches](#did-matching-topics-improve-independent-searches), the best tested edit kept 10 of 188 teacher successes.
 
 ## How the student reached 712.7 MB
+
+**[The teacher’s scores moved in the right direction in 1,127 of 1,152 training comparisons.](#what-can-we-learn-from-a-teacher-that-picks-the-wrong-action)** The 515 MB student learned some of that change, but fewer correct actions cleared its confidence checks. The [best independent search result](#did-matching-topics-improve-independent-searches) still kept only 10 of 188 teacher successes.
 
 **[The 515 MB student improved from 52 to 107 exact replies out of 384.](#what-did-better-score-separation-recover-in-complete-replies)** Every success was a catalog request. The [120B teacher got 247](#does-record-order-change-how-the-student-uses-evidence), including only two of 96 date requests. On [independent searches](#did-matching-topics-improve-independent-searches) the student kept 10 of 188 teacher successes.
 
@@ -3095,6 +3097,24 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did the student learn the teacher’s response to evidence?
+
+**The 515 MB student completed more requests. A control trained with teacher scores for the wrong evidence completed two more.** We changed three existing rows and replayed 384 questions in two record orders. Only the supplied histories changed order. The teacher and student each chose and wrote the next reply. A reply had to finish correctly and stop.
+
+| Training signal | Initial / 384 | Reordered / 384 | Same question correct both ways / 384 | Shared teacher successes / 510 |
+|---|---:|---:|---:|---:|
+| Original student | 52 | 36 | 34 | 88 |
+| Exact actions | 94 | 112 | 86 | 203 |
+| Matched teacher scores | 97 | 114 | 95 | 210 |
+| Teacher scores from opposite card condition | 101 | 112 | 97 | 212 |
+| Direct 120B teacher | 247 | 263 | 223 | 510 |
+
+For the control, we paired each training example with the teacher’s scores when the requested card was absent instead of present or vice versa. We kept the date and unrelated digit fixed. The two models shared 209 exact successes across the two orders. Correctly matching the scores added two and lost four. All 211 successes with matched scores were catalog requests. Training on exact actions recovered two date requests. No student completed a verdict. These repeated questions cannot establish equivalence between treatments.
+
+On the initial order, the student trained on matched scores ranked the right action first 200 times. The unchanged thresholds blocked 34 of those choices, and none of those 34 recovered through the underlying model. Another 17 passed both checks but failed to start the expected verdict. That leaves 149 correct openings, down from 193 before the edit. Yet the student completed 97 replies, up from 52. A gain in finishing a request can hide a loss in choosing the right action.
+
+The comparison traces matched and restoring the original rows recovered the earlier replies. File sizes were unchanged. [See each stage, teacher misses and measured generation costs](reports/cognition.md#can-teacher-confidence-carry-an-evidence-change-across-record-orders). [The next intervention](ACTIVATIONS.md#which-generation-step-accounts-for-the-catalog-gains) changes the rows separately for the first token and the rest of the reply.
 
 ### What can we learn from a teacher that picks the wrong action?
 
