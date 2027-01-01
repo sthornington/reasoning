@@ -8128,3 +8128,20 @@ Capture the sum of the residual and branch at the last input position after bloc
 Block 65 is the preselected source for the student. The final block provides a control for whether the procedure reaches the opposite output. Earlier blocks tell us how much the earlier prompt positions still influence the answer. A change in the teacher’s preference is a candidate training signal. Only a successful independent student test supports transferring it.
 
 For each rule, measure the change in preference caused by replacing the last state. Average opposite directions of the swap with opposite signs. Then reverse the sign for the opposite rule and average across both rules. This leaves one signed response for each premise in each view. Compare against applying the same procedure to the teacher’s original output preferences across the two prompts. The transfer code must recover the sign from the teacher, without using the answer key. Assign that response to all three student answer conventions for the same example. Test against controls with the sign reversed for half the underlying problems.
+
+#### Put the response into the smaller model
+
+For each calibration prompt take the average of the original and replayed preference margins. At the teacher site, subtract the margin measured after the state swap. Subtract the corresponding change of the opposite premise and divide by four. For the output-only comparison take half the difference of the two unmodified margins. Align each result with the question direction and average over both directions. A full interchange would give identical targets by the two methods.
+
+Normalize each target to the root mean square of the current average up value. At the last prompt position of layer 13 fit a common additive change to the four existing up projections. Use ridge regression with a penalty of 0.01 times the mean squared norm of the design rows. Leave the gates and output vector fixed.
+
+Use the normalized layer 13 inputs from 1,128 training prefixes of tool commands as a protected subspace. Project the reasoning design rows orthogonally away from that subspace before fitting. Compare four weight updates.
+
+- Output uses the teacher’s original margins.
+- Donor uses the effect at block 65.
+- Reversed changes the Donor sign for four of the eight problems in each family, across all views and answer codes.
+- Free uses the Donor target without protecting tool prefixes.
+
+Check the written half-precision rows after reopening the adapter. Measure rounding and remaining changes at protected input positions. Verify the bytes outside those rows. Preservation of these measured up values alone cannot guarantee that an earlier token, a later layer or an independent search is unaffected.
+
+After freezing the weights, encode 1,152 separate questions with new three-digit identifiers and alternative wording. Verify that none of their token sequences occurred in training, the two earlier panels or the 2,304 numerical controls. Reopen the original, the earlier self-distillation with amplification, the four new files and finally the original again. Use the same 24-token allowance for students and the 120B teacher on the new draw. Require correct independent replies and compare losses as well as gains within teacher successes, grouped by underlying problem. Repeat on the numerical controls and separately on tool sessions. Require exact student restoration. The distinction between the effect of an internal exchange and paired output supervision depends on the direct Donor versus Output comparison.

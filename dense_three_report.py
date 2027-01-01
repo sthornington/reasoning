@@ -16,6 +16,7 @@ import dense_three_delivery_report as delivery
 import dense_three_depth_report as depth
 import dense_three_digit_report as digit
 import dense_three_direct_report as short_reference
+import dense_three_donor_report as donor
 import dense_three_drift_gate_report as drift_gate
 import dense_three_drift_report as drift
 import dense_three_drift_transfer_report as drift_transfer
@@ -106,6 +107,7 @@ def milestones():
     yield from logic_signals.milestones()
     yield from offsets.milestones()
     yield from threshold.milestones()
+    yield from donor.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -395,4 +397,5 @@ def report():
         *logic_signals.report(),
         *offsets.report(),
         *threshold.report(),
+        *donor.report(),
     ]

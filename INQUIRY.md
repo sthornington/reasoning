@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[Strengthening a connection and editing four rows](#what-happened-when-we-restored-the-signal-strength) raised retention from 18 to 30 of the 120B teacher’s 104 complete sets.** We used the same 712.7 MB student on previously studied questions. The [four rows alone](#did-the-four-row-edit-hold-up-on-fresh-problems) kept 21 sets. In a [separate tool experiment](#did-protecting-the-requested-record-help-with-tools), the student kept just five of 188 teacher-solved searches.
+**[Swapping the 120B teacher’s internal state](#does-swapping-a-teacher-activation-teach-the-student-something-different) reversed both preferences on 55 of 87 stable pairs.** The resulting training signal closely tracked the teacher’s ordinary output scores. We are testing both in the same 712.7 MB student. [Strengthening a connection and editing four rows](#what-happened-when-we-restored-the-signal-strength) raised retention from 18 to 30 of the 120B teacher’s 104 complete sets. We used the same 712.7 MB student on previously studied questions. The [four rows alone](#did-the-four-row-edit-hold-up-on-fresh-problems) kept 21 sets. In a [separate tool experiment](#did-protecting-the-requested-record-help-with-tools), the student kept just five of 188 teacher-solved searches.
 
 ## How the student reached 712.7 MB
 
@@ -2795,6 +2795,27 @@ This is a 20.8% smaller deployment than the 2.28B parent. Average request time f
 | Twice the change | 321 | 297 | 115 | 52 | 2 | 19.04 |
 
 The fitted and double-strength files each lost 21 of the parent's complete sets and gained one. The first tokens were unchanged in both cases. The corrected model used 869.6 MB including the direct connection. Its 321 allowed first tokens included 127 of 128 when A meant yes and all 128 when B meant yes. When the prompt requested YES or NO, it opened with an allowed word only 66 times. On 56 of those 128 prompts it began with A or B. The [format test](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format) measures how many decisions can be recovered by raising the two word scores equally.
+
+### Does swapping a teacher activation teach the student something different?
+
+**The teacher’s internal state mattered, but its ordinary answer scores carried almost the same training information.** We asked the local 120B model 384 calibration questions. In each of 192 pairs the instruction stayed fixed and one premise changed. We measured how strongly the teacher preferred YES over NO at its first output position. These measurements describe preferences. The student still has to produce complete answers on its own.
+
+On 87 pairs the teacher strictly preferred opposite answers and kept those preferences on replay. Each time we exchanged the final prompt state at a single block, leaving earlier positions alone. A successful exchange here means both preferences reversed. We also tried shuffling the coordinates of the block 65 change, keeping its length.
+
+| Intervention | Both preferences reversed out of 87 | Individual reversals out of 174 |
+|---|---:|---:|
+| Block 21 | 0 | 0 |
+| Block 43 | 0 | 1 |
+| Block 65 | 55 | 142 |
+| Block 87, the final block | 85 | 172 |
+| Shuffled block 65 change | 0 | 0 |
+| Replay with the hooks removed | 0 | 0 |
+
+The block 65 exchange worked on 27 of 46 stable parcel comparisons, 19 of 23 ordering pairs, eight of 12 routes and one of six inventories. Only six of the original 48 inventory pairs qualified. Across all 384 prompts, 12 preferences moved into or out of a tie during replay. None strictly reversed.
+
+**Can we get the same training example without running an intervention?** We compared two ways of scoring the effect of a changed premise. One used the change after the block 65 swap. The other used the difference in the original output scores between the two prompts. After combining opposing instructions they agreed in sign on 95 of 96 comparisons, with one tie. The correlation was 0.9987. These 96 comparisons share 32 underlying problems. All were calibration examples.
+
+We wrote the two signals into separate copies of the same four existing rows in the 712.7 MB student. Both fits protected 1,128 tool training inputs. For the block 65 fit, the root mean square change in the four internal values at those inputs fell from 3.234 without protection to 0.00149 after protection and reloading. Independent searches still have to test whether that preserves behavior. We also made controls that reverse the sign on half the problems or omit the tool protection. A separate draw changes the names and wording. The decisive comparison is between the student trained on internal swaps and the student trained on output scores alone. [Protocol](ACTIVATIONS.md#can-the-teachers-response-to-an-internal-swap-guide-four-student-rows) and [calibration measurements](reports/cognition.md#can-the-teachers-response-to-an-internal-swap-guide-four-student-rows).
 
 ### What happened when we restored the signal strength?
 

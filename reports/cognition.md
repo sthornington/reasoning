@@ -76309,6 +76309,71 @@ Model and adapter parameters. File bytes include the command head and output vec
 | repeat | strong | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.4 | 18.81 |
 | repeat | rescaled | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.2 | 19.30 |
 
+**Can the teacher’s response to an internal swap guide four student rows?** [Protocol](ACTIVATIONS.md#can-the-teachers-response-to-an-internal-swap-guide-four-student-rows). Calibration only. Compare YES against NO on the first token of 384 prompts from 32 problems. The original and replay had 18 and 16 exact ties. There were 0 strict reversals and 12 transitions between a tie and a strict preference on replay.
+
+<a id="can-the-teachers-response-to-an-internal-swap-guide-four-student-rows"></a>
+
+Of 192 pairs, 87 gave strictly opposite preferences that also survived replay. Both requires both sides of such a pair to reverse. Individual counts reversals on the 174 prompts in those pairs. Ties and median absolute movement in log odds cover all 384 prompts. Permuted shuffles the coordinates of the block 65 change without changing its length.
+
+| Block | Stable pairs | Both | Individual | Ties | Median movement |
+|---|---:|---:|---:|---:|---:|
+| 21 | 87 | 0 | 0 | 16 | 0.000 |
+| 43 | 87 | 0 | 1 | 20 | 0.500 |
+| 65 | 87 | 55 | 142 | 34 | 1.500 |
+| 87 | 87 | 85 | 172 | 17 | 1.500 |
+| permuted | 87 | 0 | 0 | 14 | 0.000 |
+| replay | 87 | 0 | 0 | 16 | 0.000 |
+
+Correct counts stable opposing pairs where both original preferences were correct. Blocks are numbered from zero. The score is a first-token preference, not an independent solution.
+
+| Family | Pairs | Stable | Correct | 21 | 43 | 65 | 87 | Permuted |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parcel | 48 | 46 | 46 | 0 | 0 | 27 | 46 | 0 |
+| inventory | 48 | 6 | 6 | 0 | 0 | 1 | 6 | 0 |
+| order | 48 | 23 | 23 | 0 | 0 | 19 | 23 | 0 |
+| route | 48 | 12 | 12 | 0 | 0 | 8 | 10 | 0 |
+
+Do state swaps supply a different training target from the original output margins? Pool the two instructions and count only one orientation of each matched contrast. These 96 views share 32 underlying problems. Equal and Opposite count strict signs. Tie means at least one target was zero. Correlation is Pearson’s r on these signed values.
+
+| Block | Family | Views | Equal | Opposite | Tie | Correlation |
+|---|---|---:|---:|---:|---:|---:|
+| 21 | all | 96 | 32 | 62 | 2 | -0.0972 |
+| 21 | parcel | 24 | 7 | 17 | 0 | -0.1200 |
+| 21 | inventory | 24 | 10 | 12 | 2 | 0.0927 |
+| 21 | order | 24 | 7 | 17 | 0 | -0.2653 |
+| 21 | route | 24 | 8 | 16 | 0 | 0.1824 |
+| 43 | all | 96 | 85 | 10 | 1 | 0.9431 |
+| 43 | parcel | 24 | 24 | 0 | 0 | 0.8052 |
+| 43 | inventory | 24 | 19 | 4 | 1 | 0.5834 |
+| 43 | order | 24 | 23 | 1 | 0 | 0.9213 |
+| 43 | route | 24 | 19 | 5 | 0 | 0.8681 |
+| 65 | all | 96 | 95 | 0 | 1 | 0.9987 |
+| 65 | parcel | 24 | 24 | 0 | 0 | 0.9825 |
+| 65 | inventory | 24 | 23 | 0 | 1 | 0.9438 |
+| 65 | order | 24 | 24 | 0 | 0 | 0.9977 |
+| 65 | route | 24 | 24 | 0 | 0 | 0.9906 |
+| 87 | all | 96 | 94 | 1 | 1 | 0.9990 |
+| 87 | parcel | 24 | 24 | 0 | 0 | 0.9926 |
+| 87 | inventory | 24 | 22 | 1 | 1 | 0.9184 |
+| 87 | order | 24 | 24 | 0 | 0 | 0.9979 |
+| 87 | route | 24 | 24 | 0 | 0 | 0.9914 |
+| permuted | all | 96 | 45 | 50 | 1 | 0.2899 |
+| permuted | parcel | 24 | 16 | 8 | 0 | 0.0585 |
+| permuted | inventory | 24 | 10 | 13 | 1 | 0.0484 |
+| permuted | order | 24 | 8 | 16 | 0 | -0.0921 |
+| permuted | route | 24 | 11 | 13 | 0 | 0.2140 |
+
+Four existing up rows at layer 13. Output uses paired teacher preferences. Donor uses the effect at block 65. Reversed changes the sign on half the training problems. Free removes the constraint on tool inputs. The other three fits project the update away from the 1128 dimensions spanned by 1,128 independent training prefixes. Self uses the earlier four-row change with the stronger output vector.
+
+Calibration only. Agreement counts how often the mean up value has the sign of its assigned target on 1,152 prompts. Error is the root mean square deviation from that target. Norm is the size of the update and Rounding is its largest relative error on reload. Guard and Max measure root mean square and maximum absolute changes of the four up values on the protected prefixes after reload. Signal is the final scalar’s root mean square.
+
+| File | Agreement | Error | Norm | Rounding | Guard | Max | Signal |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| output | 921 | 0.514360 | 410.176393 | 0.000229 | 0.001664 | 0.005350 | 0.575218 |
+| donor | 933 | 0.509287 | 409.690678 | 0.000224 | 0.001491 | 0.004057 | 0.576418 |
+| reversed | 910 | 0.670159 | 430.712425 | 0.000214 | 0.001504 | 0.004077 | 0.392789 |
+| free | 897 | 0.688278 | 124.579467 | 0.000313 | 3.233751 | 7.274008 | 0.380352 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |
