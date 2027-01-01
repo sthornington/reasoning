@@ -13,6 +13,28 @@ teacher, transfer = fit.teacher, fit.transfer
 
 
 class TransferTests(unittest.TestCase):
+    def test_paired_problem_resampling(self):
+        from dense_three_donor_report import paired_interval
+
+        qs = trial.fresh.questions()
+        target = {(q.group, q.code) for q in qs}
+        self.assertEqual(len(target), 288)
+        self.assertEqual(
+            paired_interval(qs, target, set(), target, 100), (100, 100, 100)
+        )
+        self.assertEqual(paired_interval(qs, target, target, target, 100), (0, 0, 0))
+        affected = {k for k in target if k[0].endswith("-parcel-2")}
+        self.assertEqual(len(affected), 9)
+        change, low, high = paired_interval(qs, target, affected, set(), 500)
+        self.assertEqual(change, -3.125)
+        self.assertEqual(high, 0)
+        self.assertLess(low, change)
+        self.assertEqual(
+            (change, low, high), paired_interval(qs[::-1], target, affected, set(), 500)
+        )
+        with self.assertRaises(ValueError):
+            paired_interval(qs, set(), target, target)
+
     def test_right_does_not_depend_on_convention_or_answer_key(self):
         qs = teacher.questions()
         out = np.array(

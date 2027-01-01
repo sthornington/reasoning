@@ -76567,6 +76567,7 @@ Independent draw with longer identifiers and new wording. All students answered 
 
 | File | Valid | Correct | Reversals | Four | Familiar | Words | Structure | All |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 1152 | 841 | 278 | 101 | 45 | 27 | 29 | 24 |
 | matched | 1057 | 581 | 50 | 11 | 7 | 2 | 2 | 0 |
 | self | 1090 | 624 | 85 | 24 | 8 | 15 | 1 | 0 |
 | output | 1042 | 647 | 135 | 56 | 36 | 11 | 9 | 2 |
@@ -76584,6 +76585,111 @@ Model and adapter parameters. File bytes include the command head and output vec
 | fresh | donor | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.1 | 20.51 |
 | fresh | reversed | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.0 | 19.99 |
 | fresh | free | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.3 | 21.05 |
+
+Teacher successes retained relative to Matched. Both requires all four answers.
+
+| File | Unit | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| matched | answer | 841 | 405 | 436 | 0 | 0 |
+| matched | reversal | 278 | 37 | 241 | 0 | 0 |
+| matched | both | 101 | 7 | 94 | 0 | 0 |
+| self | answer | 841 | 433 | 408 | 128 | 100 |
+| self | reversal | 278 | 61 | 217 | 40 | 16 |
+| self | both | 101 | 14 | 87 | 10 | 3 |
+| output | answer | 841 | 495 | 346 | 223 | 133 |
+| output | reversal | 278 | 118 | 160 | 92 | 11 |
+| output | both | 101 | 46 | 55 | 39 | 0 |
+| donor | answer | 841 | 501 | 340 | 226 | 130 |
+| donor | reversal | 278 | 122 | 156 | 96 | 11 |
+| donor | both | 101 | 47 | 54 | 40 | 0 |
+| reversed | answer | 841 | 414 | 427 | 191 | 182 |
+| reversed | reversal | 278 | 25 | 253 | 21 | 33 |
+| reversed | both | 101 | 6 | 95 | 5 | 6 |
+| free | answer | 841 | 494 | 347 | 215 | 126 |
+| free | reversal | 278 | 116 | 162 | 89 | 10 |
+| free | both | 101 | 41 | 60 | 36 | 2 |
+
+| File | Family | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| matched | parcel | 72 | 3 | 69 | 0 | 0 |
+| matched | inventory | 0 | 0 | 0 | 0 | 0 |
+| matched | order | 29 | 4 | 25 | 0 | 0 |
+| matched | route | 0 | 0 | 0 | 0 | 0 |
+| self | parcel | 72 | 10 | 62 | 8 | 1 |
+| self | inventory | 0 | 0 | 0 | 0 | 0 |
+| self | order | 29 | 4 | 25 | 2 | 2 |
+| self | route | 0 | 0 | 0 | 0 | 0 |
+| output | parcel | 72 | 32 | 40 | 29 | 0 |
+| output | inventory | 0 | 0 | 0 | 0 | 0 |
+| output | order | 29 | 14 | 15 | 10 | 0 |
+| output | route | 0 | 0 | 0 | 0 | 0 |
+| donor | parcel | 72 | 33 | 39 | 30 | 0 |
+| donor | inventory | 0 | 0 | 0 | 0 | 0 |
+| donor | order | 29 | 14 | 15 | 10 | 0 |
+| donor | route | 0 | 0 | 0 | 0 | 0 |
+| reversed | parcel | 72 | 0 | 72 | 0 | 3 |
+| reversed | inventory | 0 | 0 | 0 | 0 | 0 |
+| reversed | order | 29 | 6 | 23 | 5 | 3 |
+| reversed | route | 0 | 0 | 0 | 0 | 0 |
+| free | parcel | 72 | 26 | 46 | 25 | 2 |
+| free | inventory | 0 | 0 | 0 | 0 | 0 |
+| free | order | 29 | 15 | 14 | 11 | 0 |
+| free | route | 0 | 0 | 0 | 0 | 0 |
+
+Individual teacher-correct answers by presentation and by task. Each answer belongs to one row in each breakdown for a given file. Words changes the wording and Structure changes how the evidence is presented.
+
+| File | Subset | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| matched | familiar | 308 | 156 | 152 | 0 | 0 |
+| self | familiar | 308 | 177 | 131 | 42 | 21 |
+| output | familiar | 308 | 237 | 71 | 104 | 23 |
+| donor | familiar | 308 | 240 | 68 | 107 | 23 |
+| matched | structure | 256 | 101 | 155 | 0 | 0 |
+| self | structure | 256 | 119 | 137 | 27 | 9 |
+| output | structure | 256 | 138 | 118 | 50 | 13 |
+| donor | structure | 256 | 140 | 116 | 52 | 13 |
+| matched | words | 277 | 148 | 129 | 0 | 0 |
+| self | words | 277 | 137 | 140 | 59 | 70 |
+| output | words | 277 | 120 | 157 | 69 | 97 |
+| donor | words | 277 | 121 | 156 | 67 | 94 |
+| matched | inventory | 163 | 52 | 111 | 0 | 0 |
+| self | inventory | 163 | 82 | 81 | 55 | 25 |
+| output | inventory | 163 | 82 | 81 | 65 | 35 |
+| donor | inventory | 163 | 83 | 80 | 66 | 35 |
+| matched | order | 232 | 123 | 109 | 0 | 0 |
+| self | order | 232 | 135 | 97 | 19 | 7 |
+| output | order | 232 | 146 | 86 | 46 | 23 |
+| donor | order | 232 | 147 | 85 | 47 | 23 |
+| matched | parcel | 288 | 161 | 127 | 0 | 0 |
+| self | parcel | 288 | 177 | 111 | 36 | 20 |
+| output | parcel | 288 | 215 | 73 | 87 | 33 |
+| donor | parcel | 288 | 217 | 71 | 89 | 33 |
+| matched | route | 158 | 69 | 89 | 0 | 0 |
+| self | route | 158 | 39 | 119 | 18 | 48 |
+| output | route | 158 | 52 | 106 | 25 | 42 |
+| donor | route | 158 | 54 | 104 | 24 | 39 |
+
+Output and Donor produced identical token sequences and text on 1,109 of 1,152 prompts. The correlation between their layer 13 signals was 0.99962. The signals had opposite signs on 20 prompts.
+
+Donor compared to each file on complete teacher sets. Better, Equal and Worse count underlying problems. Min and Max count the smallest and largest changes on one problem.
+
+| Comparator | Gained | Lost | Better | Equal | Worse | Min | Max |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| matched | 40 | 0 | 12 | 20 | 0 | 0 | 7 |
+| self | 40 | 7 | 12 | 17 | 3 | -3 | 7 |
+| output | 1 | 0 | 1 | 31 | 0 | 0 | 1 |
+| reversed | 43 | 2 | 11 | 20 | 1 | -1 | 7 |
+| free | 13 | 7 | 5 | 24 | 3 | -3 | 3 |
+
+Donor minus each comparator, in percentage points of the teacher’s complete sets retained. Approximate 95% intervals resample eight problems within each family 4,000 times. Every presentation and answer code stays with its problem. These exploratory intervals describe this draw and do not establish equivalence.
+
+| Comparator | Change | Low | High |
+|---|---:|---:|---:|
+| matched | 39.60 | 24.51 | 53.54 |
+| self | 32.67 | 12.75 | 50.98 |
+| output | 0.99 | 0.00 | 3.00 |
+| reversed | 40.59 | 23.53 | 56.44 |
+| free | 5.94 | -6.93 | 17.65 |
 
 **Can the four channels select between two record values?** [Protocol](ACTIVATIONS.md#can-the-four-channels-select-between-two-record-values). Calibration uses comparisons of parcel weights from eight separate scenarios. In each fold two scenarios were held out. These are predictions from measured activations. The deployment tests below require independent generation.
 

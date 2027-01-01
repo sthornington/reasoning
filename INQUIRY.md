@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[Teacher training raised the student from 11 to 57 complete sets on new questions.](#did-the-teacher-transfer-survive-new-wording-and-names)** The gains concentrated in parcel comparisons and ordering. Ordinary output scores reached 56. A [separate activation study](#does-the-model-know-which-name-we-asked-about) found that the student could identify the requested position even when it failed to use the right value.
+**[Teacher training raised the student from 11 to 57 complete sets on new questions.](#did-the-teacher-transfer-survive-new-wording-and-names)** [Of the teacher’s 101 complete sets](#which-teacher-successes-did-the-student-retain), it kept 47, up from seven. Ordinary output training kept 46. The gains concentrated in parcel comparisons and ordering. A [separate activation study](#does-the-model-know-which-name-we-asked-about) found that the student could identify the requested position even when it failed to use the right value.
 
 ## How the student reached 712.7 MB
 
@@ -2816,6 +2816,25 @@ All six 1.54B students used 712,737,884 bytes. Each answered 1,152 questions wit
 | Swaps without protecting command inputs | 626 | 52 | 26 | 23 | 0 | 3 |
 
 Across all questions the swap fit gained 49 complete sets and lost three relative to the original. Of the 32 problems, 15 improved, 16 tied and one declined. Relative to output training alone it gained two sets and lost one. Only two combinations of problem and answer code survived all three presentations for either teacher fit. The clearest gains are in parcel comparison and ordering. Route finding and inventory remain weak.
+
+#### Which teacher successes did the student retain?
+
+**The swap fit kept 47 of the teacher’s 101 complete sets, up from seven.** It kept all seven and gained 40. The 120B model solved all 72 parcel sets and 29 ordering sets. It solved no complete route or inventory sets under the same 24-token limit. That leaves no denominator for estimating retention of those two skills on this measure.
+
+| Student | Teacher replies kept out of 841 | Teacher reversals kept out of 278 | Teacher sets kept out of 101 | Gained sets | Lost sets |
+|---|---:|---:|---:|---:|---:|
+| Original | 405 | 37 | 7 | 0 | 0 |
+| Earlier self-distillation with amplification | 433 | 61 | 14 | 10 | 3 |
+| Teacher output scores | 495 | 118 | 46 | 39 | 0 |
+| Teacher block 65 swaps | 501 | 122 | 47 | 40 | 0 |
+| Half the swap targets reversed | 414 | 25 | 6 | 5 | 6 |
+| Swaps without protecting command inputs | 494 | 116 | 41 | 36 | 2 |
+
+The swap fit preserved 33 of the teacher’s 72 parcel sets and 14 of its 29 ordering sets. Resampling the 32 underlying problems within families gives an estimated gain of 39.6 percentage points over the original, with an approximate 95% interval from 24.5 to 53.5 points. It still missed 54 teacher successes. Counting teacher-solved sets by underlying problem, 12 problems improved and 20 tied. On individual teacher-solved questions the swap fit gained 226 correct replies and lost 130. The gain in consistency came with many regressions on individual decisions.
+
+**Changed wording accounted for 94 of the 130 lost replies.** On the 277 teacher successes with alternative wording, the student went from 148 correct answers to 121, gaining 67 and losing 94. With familiar wording it improved from 156 to 240 of 308. With a changed structure it improved from 101 to 140 of 256. Across presentations the route questions declined from 69 to 54 of 158 teacher successes. Wording and route finding therefore need separate checks before accepting this edit.
+
+The comparison with ordinary output training was much closer. The two students generated identical replies on 1,109 of 1,152 questions. Their internal signals correlated at 0.99962. The extra gain for swaps was one set, with an interval from zero to three percentage points. This draw supports transfer from the teacher. It gives little evidence that the more expensive internal swap improves on paired output scores.
 
 ### Does the model know which name we asked about?
 

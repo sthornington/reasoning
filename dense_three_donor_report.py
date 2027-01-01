@@ -1,5 +1,7 @@
 """Independent effects of exchanging teacher states and of editing the compact weights."""
 
+import random
+from collections import Counter, defaultdict
 from statistics import StatisticsError, correlation, median
 
 import dense_three_donor_trial as trial
@@ -151,6 +153,52 @@ def reader():
     return z
 
 
+def paired_interval(questions, teacher_sets, before, after, repeats=4000):
+    """Paired change in retention, stratified by family and clustered by problem."""
+
+    def problem(label):
+        _, _, family, index = label.split("-")
+        return family, index
+
+    clusters = defaultdict(set)
+    for q in questions:
+        family, i = problem(q.group)
+        clusters[family].add((family, i))
+    if len(clusters) != 4 or any(len(c) != 8 for c in clusters.values()):
+        raise ValueError("Expected eight problems in each family")
+
+    def counts(items):
+        return Counter(problem(k[0]) for k in items)
+
+    total = counts(teacher_sets)
+    gain = counts(teacher_sets & (after - before))
+    loss = counts(teacher_sets & (before - after))
+    if not total or total.keys() - set().union(*clusters.values()):
+        raise ValueError("Missing or unrecognized reference sets")
+    strata = [
+        [(gain[k] - loss[k], total[k]) for k in sorted(clusters[f])]
+        for f in sorted(clusters)
+    ]
+    rng = random.Random(3614207)
+    draws = []
+    for _ in range(repeats):
+        delta = n = 0
+        for records in strata:
+            for d, m in rng.choices(records, k=len(records)):
+                delta += d
+                n += m
+        if n:
+            draws.append(100 * delta / n)
+    if len(draws) < repeats * 0.99:
+        raise ValueError("Too few reference sets for clustered intervals")
+    draws.sort()
+    return (
+        100 * (sum(gain.values()) - sum(loss.values())) / len(teacher_sets),
+        draws[len(draws) // 40],
+        draws[len(draws) * 39 // 40],
+    )
+
+
 def independent():
     panel = trial.FRESH
     if not engine.marker(panel, fit.RESET).exists():
@@ -211,10 +259,46 @@ def independent():
     if retention:
         teacher_sets = hits[control.REF]["both"]
         donor = hits[fit.transfer.SWAP]["both"] & teacher_sets
+        native, a, *_ = engine.checked(panel, fit.transfer.OUTPUT)
+        swapped, b, *_ = engine.checked(panel, fit.transfer.SWAP)
+        same = sum(x == y for x, y in zip(native, swapped, strict=True))
+        opposite = sum(x * y < 0 for x, y in zip(a, b, strict=True))
+        answer_checks = []
+        responses = hits[control.REF]["answer"]
+        for field in (1, 2):
+            strata = defaultdict(set)
+            for item in responses:
+                strata[item[0].split("-")[field]].add(item)
+            for tag, group in sorted(strata.items()):
+                for arm in (
+                    fit.BASE,
+                    trial.SELF,
+                    fit.transfer.OUTPUT,
+                    fit.transfer.SWAP,
+                ):
+                    answer_checks.append(
+                        report.relative(
+                            arm,
+                            tag,
+                            hits[arm]["answer"],
+                            hits[fit.BASE]["answer"],
+                            group,
+                        )
+                    )
+        intervals = []
         for arm in trial.ORDER[:-1]:
             if arm == fit.transfer.SWAP:
                 continue
             before = hits[arm]["both"] & teacher_sets
+            intervals.append(
+                row(
+                    arm,
+                    *(
+                        f"{x:.2f}"
+                        for x in paired_interval(questions, teacher_sets, before, donor)
+                    ),
+                )
+            )
             comparison.append(
                 row(
                     arm,
@@ -229,11 +313,19 @@ def independent():
                 "",
                 *table("File/Unit/Teacher/Kept/Missed/Gained/Lost", retention, 2),
                 *table("File/Family/Teacher/Kept/Missed/Gained/Lost", domains, 2),
+                "Individual teacher-correct answers by presentation and by task. Each answer belongs to one row in each breakdown for a given file. Words changes the wording and Structure changes how the evidence is presented.",
+                "",
+                *table("File/Subset/Teacher/Kept/Missed/Gained/Lost", answer_checks, 2),
+                f"Output and Donor produced identical token sequences and text on {same:,} of {len(questions):,} prompts. The correlation between their layer 13 signals was {correlation(a, b):.5f}. The signals had opposite signs on {opposite} prompts.",
+                "",
                 "Donor compared to each file on complete teacher sets. Better, Equal and Worse count underlying problems. Min and Max count the smallest and largest changes on one problem.",
                 "",
                 *table(
                     "Comparator/Gained/Lost/Better/Equal/Worse/Min/Max", comparison, 1
                 ),
+                "Donor minus each comparator, in percentage points of the teacher’s complete sets retained. Approximate 95% intervals resample eight problems within each family 4,000 times. Every presentation and answer code stays with its problem. These exploratory intervals describe this draw and do not establish equivalence.",
+                "",
+                *table("Comparator/Change/Low/High", intervals, 1),
             ]
         )
     return lines

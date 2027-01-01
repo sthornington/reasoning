@@ -8146,6 +8146,10 @@ Check the written half-precision rows after reopening the adapter. Measure round
 
 After freezing the weights, encode 1,152 separate questions with new three-digit identifiers and alternative wording. Verify that none of their token sequences occurred in training, the two earlier panels or the 2,304 numerical controls. Reopen the original, the earlier self-distillation with amplification, the four new files and finally the original again. Use the same 24-token allowance for students and the 120B teacher on the new draw. Require correct independent replies and compare losses as well as gains within teacher successes, grouped by underlying problem. Repeat on the numerical controls and separately on tool sessions. Require exact student restoration. The distinction between the effect of an internal exchange and paired output supervision depends on the direct Donor versus Output comparison.
 
+#### How much does the estimate depend on the problems?
+
+For each student, compare its overlap with the teacher’s complete four-answer sets to the overlap achieved by Donor. Calculate the difference in percentage points using the teacher’s successes as the common denominator. Resample eight problems with replacement within each of the four families. Keep all views, codes, instructions and opposing premises for each sampled problem together. Use the same sample for both students and the teacher. Repeat 4,000 times with seed 3614207 and report the 2.5th and 97.5th percentiles. The 32 problems limit precision, particularly for individual families. These intervals do not account for exploration across many experiments.
+
 ### Can we separate record selection from sensitivity to either number?
 
 We observed a failure on parcel comparisons. Keep the two records fixed and change only the requested identifier. Sometimes both records are above a threshold or both below. Otherwise, answering correctly requires changing the answer. Measure both kinds separately. The 2,304 questions here have already been studied.
