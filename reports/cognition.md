@@ -78985,19 +78985,165 @@ Signal reconstruction from stored files on 2,304 calibration inputs. Guard is th
 | switch-gate | 0.00129 | 0.21099 | 0.20063 | 0.17462 | 0.17505 | 1985 | 1979 |
 | fixed-goal | 0.00107 | 0.23189 | 0.20368 | 0.17835 | 0.18367 | 1943 | 1888 |
 
+Independent 24-token generation on all 2,304 stock questions. Restoring Matched reproduced every signal and answer.
+
+Six presentations of each of 384 cases. Parcel, Shelf, Zero and Subtract preserve the right answer. Four requires all four. Valid and Changed cover both controls where changing one digit of the removed quantity must reverse the answer. Right requires a correct reversal. Six requires every response to be correct.
+
+| File | Parcel | Shelf | Zero | Subtract | Four | Valid | Changed | Right | Six |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 383 | 329 | 285 | 191 | 186 | 384 | 113 | 113 | 46 |
+| matched | 207 | 216 | 215 | 188 | 118 | 384 | 40 | 27 | 2 |
+| quiet | 294 | 226 | 199 | 190 | 119 | 384 | 24 | 13 | 0 |
+| rapid | 288 | 212 | 206 | 188 | 78 | 384 | 36 | 27 | 2 |
+| thought | 286 | 173 | 204 | 189 | 139 | 384 | 16 | 8 | 2 |
+| switch-gate | 290 | 176 | 201 | 190 | 146 | 384 | 20 | 10 | 3 |
+| fixed-goal | 288 | 184 | 195 | 188 | 154 | 384 | 21 | 15 | 1 |
+
+Effect of increasing the amount removed. Positive and Cross count shifts in the expected direction and correct signs at both endpoints, over 384 pairs. Mean and Absolute give signed and absolute changes at layer 13.
+
+| File | Positive | Cross | Mean | Absolute |
+|---|---:|---:|---:|---:|
+| matched | 221 | 14 | 0.0026 | 0.0629 |
+| quiet | 177 | 18 | -0.0013 | 0.0461 |
+| rapid | 221 | 6 | 0.0069 | 0.0318 |
+| thought | 210 | 29 | 0.0079 | 0.0383 |
+| switch-gate | 212 | 33 | 0.0097 | 0.0368 |
+| fixed-goal | 217 | 24 | 0.0097 | 0.0376 |
+
+Flip only the instruction from at least to less than. Each pair must reverse. YY, NN, YN, NY and Invalid describe the responses in that order on ordinary subtraction. The next six columns count pairs with both answers right in each presentation. Joint requires all four answers across the two instructions and the two changed removal amounts.
+
+| File | Pairs | YY | NN | YN | NY | Invalid | Parcel | Shelf | Zero | Subtract | Less | More | Joint |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 192 | 0 | 157 | 35 | 0 | 0 | 191 | 149 | 95 | 17 | 114 | 0 | 0 |
+| matched | 192 | 15 | 27 | 1 | 149 | 0 | 98 | 63 | 55 | 73 | 5 | 125 | 1 |
+| quiet | 192 | 158 | 2 | 8 | 24 | 0 | 119 | 72 | 48 | 15 | 16 | 28 | 0 |
+| rapid | 192 | 6 | 134 | 46 | 6 | 0 | 110 | 44 | 43 | 24 | 42 | 13 | 1 |
+| thought | 192 | 169 | 0 | 0 | 23 | 0 | 107 | 12 | 30 | 10 | 2 | 26 | 1 |
+| switch-gate | 192 | 168 | 0 | 0 | 24 | 0 | 110 | 6 | 28 | 11 | 2 | 26 | 1 |
+| fixed-goal | 192 | 164 | 0 | 0 | 28 | 0 | 105 | 2 | 21 | 12 | 1 | 36 | 0 |
+
+Paired teacher successes. Changes are against Quiet. Removal requires both controls.
+
+| File | Task | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| matched | subtract | 191 | 84 | 107 | 71 | 16 |
+| quiet | subtract | 191 | 29 | 162 | 0 | 0 |
+| rapid | subtract | 191 | 152 | 39 | 135 | 12 |
+| thought | subtract | 191 | 24 | 167 | 3 | 8 |
+| switch-gate | subtract | 191 | 25 | 166 | 4 | 8 |
+| fixed-goal | subtract | 191 | 25 | 166 | 5 | 9 |
+| matched | removal | 113 | 14 | 99 | 14 | 5 |
+| quiet | removal | 113 | 5 | 108 | 0 | 0 |
+| rapid | removal | 113 | 13 | 100 | 12 | 4 |
+| thought | removal | 113 | 5 | 108 | 4 | 4 |
+| switch-gate | removal | 113 | 7 | 106 | 7 | 5 |
+| fixed-goal | removal | 113 | 7 | 106 | 7 | 5 |
+| matched | all six | 46 | 1 | 45 | 1 | 0 |
+| quiet | all six | 46 | 0 | 46 | 0 | 0 |
+| rapid | all six | 46 | 0 | 46 | 0 | 0 |
+| thought | all six | 46 | 0 | 46 | 0 | 0 |
+| switch-gate | all six | 46 | 0 | 46 | 0 | 0 |
+| fixed-goal | all six | 46 | 0 | 46 | 0 | 0 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| stock | matched | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.5 | 18.15 |
+| stock | quiet | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.5 | 17.92 |
+| stock | rapid | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.4 | 18.16 |
+| stock | thought | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.6 | 17.95 |
+| stock | switch-gate | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.5 | 18.05 |
+| stock | fixed-goal | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.6 | 18.09 |
+
 Middle cutoffs on the independent stock panel. There are 128 cases per presentation from eight scenarios. Switch and Stable require both requested names after subtraction, 32 pairs each. Removal requires the correct change under a one-digit intervention. Six requires all six answers. Each of these last two tests covers 128 groups.
 
 | File | Parcel | Shelf | Zero | Subtract | Less | More | Switch | Stable | Removal | Six |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | direct | 127 | 110 | 94 | 71 | 103 | 64 | 6 | 15 | 39 | 22 |
+| matched | 68 | 69 | 63 | 59 | 35 | 99 | 4 | 11 | 9 | 0 |
+| quiet | 91 | 72 | 69 | 63 | 58 | 72 | 0 | 15 | 4 | 0 |
+| rapid | 91 | 73 | 68 | 66 | 70 | 61 | 3 | 13 | 5 | 0 |
+| thought | 90 | 56 | 69 | 62 | 54 | 73 | 0 | 13 | 2 | 0 |
+| switch-gate | 92 | 61 | 70 | 62 | 55 | 73 | 0 | 13 | 3 | 1 |
+| fixed-goal | 88 | 64 | 67 | 60 | 53 | 75 | 0 | 13 | 2 | 0 |
 
 Teacher successes and losses. Gains and losses for student files compare with Quiet within each teacher’s successes. The Long row compares the deliberating teacher with the direct teacher.
+
+| Teacher | File | Unit | Solved | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|
+| direct | matched | parcel | 127 | 67 | 60 | 12 | 35 |
+| direct | matched | shelf | 110 | 59 | 51 | 33 | 37 |
+| direct | matched | zero | 94 | 38 | 56 | 15 | 16 |
+| direct | matched | subtract | 71 | 30 | 41 | 26 | 7 |
+| direct | matched | less | 103 | 26 | 77 | 11 | 26 |
+| direct | matched | more | 64 | 49 | 15 | 42 | 3 |
+| direct | matched | switch | 6 | 0 | 6 | 0 | 0 |
+| direct | matched | stable | 15 | 5 | 10 | 5 | 0 |
+| direct | matched | removal | 39 | 4 | 35 | 4 | 1 |
+| direct | matched | six | 22 | 0 | 22 | 0 | 0 |
+| direct | quiet | parcel | 127 | 90 | 37 | 0 | 0 |
+| direct | quiet | shelf | 110 | 63 | 47 | 0 | 0 |
+| direct | quiet | zero | 94 | 39 | 55 | 0 | 0 |
+| direct | quiet | subtract | 71 | 11 | 60 | 0 | 0 |
+| direct | quiet | less | 103 | 41 | 62 | 0 | 0 |
+| direct | quiet | more | 64 | 10 | 54 | 0 | 0 |
+| direct | quiet | switch | 6 | 0 | 6 | 0 | 0 |
+| direct | quiet | stable | 15 | 0 | 15 | 0 | 0 |
+| direct | quiet | removal | 39 | 1 | 38 | 0 | 0 |
+| direct | quiet | six | 22 | 0 | 22 | 0 | 0 |
+| direct | rapid | parcel | 127 | 90 | 37 | 6 | 6 |
+| direct | rapid | shelf | 110 | 64 | 46 | 32 | 31 |
+| direct | rapid | zero | 94 | 60 | 34 | 36 | 15 |
+| direct | rapid | subtract | 71 | 57 | 14 | 51 | 5 |
+| direct | rapid | less | 103 | 69 | 34 | 57 | 29 |
+| direct | rapid | more | 64 | 59 | 5 | 49 | 0 |
+| direct | rapid | switch | 6 | 1 | 5 | 1 | 0 |
+| direct | rapid | stable | 15 | 12 | 3 | 12 | 0 |
+| direct | rapid | removal | 39 | 3 | 36 | 3 | 1 |
+| direct | rapid | six | 22 | 0 | 22 | 0 | 0 |
+| direct | thought | parcel | 127 | 89 | 38 | 8 | 9 |
+| direct | thought | shelf | 110 | 38 | 72 | 6 | 31 |
+| direct | thought | zero | 94 | 35 | 59 | 4 | 8 |
+| direct | thought | subtract | 71 | 10 | 61 | 0 | 1 |
+| direct | thought | less | 103 | 36 | 67 | 0 | 5 |
+| direct | thought | more | 64 | 10 | 54 | 2 | 2 |
+| direct | thought | switch | 6 | 0 | 6 | 0 | 0 |
+| direct | thought | stable | 15 | 0 | 15 | 0 | 0 |
+| direct | thought | removal | 39 | 1 | 38 | 1 | 1 |
+| direct | thought | six | 22 | 0 | 22 | 0 | 0 |
+| direct | switch-gate | parcel | 127 | 91 | 36 | 8 | 7 |
+| direct | switch-gate | shelf | 110 | 43 | 67 | 5 | 25 |
+| direct | switch-gate | zero | 94 | 36 | 58 | 4 | 7 |
+| direct | switch-gate | subtract | 71 | 10 | 61 | 0 | 1 |
+| direct | switch-gate | less | 103 | 37 | 66 | 0 | 4 |
+| direct | switch-gate | more | 64 | 10 | 54 | 2 | 2 |
+| direct | switch-gate | switch | 6 | 0 | 6 | 0 | 0 |
+| direct | switch-gate | stable | 15 | 0 | 15 | 0 | 0 |
+| direct | switch-gate | removal | 39 | 2 | 37 | 2 | 1 |
+| direct | switch-gate | six | 22 | 0 | 22 | 0 | 0 |
+| direct | fixed-goal | parcel | 127 | 87 | 40 | 9 | 12 |
+| direct | fixed-goal | shelf | 110 | 46 | 64 | 5 | 22 |
+| direct | fixed-goal | zero | 94 | 33 | 61 | 5 | 11 |
+| direct | fixed-goal | subtract | 71 | 10 | 61 | 0 | 1 |
+| direct | fixed-goal | less | 103 | 35 | 68 | 1 | 7 |
+| direct | fixed-goal | more | 64 | 12 | 52 | 4 | 2 |
+| direct | fixed-goal | switch | 6 | 0 | 6 | 0 | 0 |
+| direct | fixed-goal | stable | 15 | 0 | 15 | 0 | 0 |
+| direct | fixed-goal | removal | 39 | 1 | 38 | 1 | 1 |
+| direct | fixed-goal | six | 22 | 0 | 22 | 0 | 0 |
 
 Flip only the instruction from at least to less than. Each pair must reverse. YY, NN, YN, NY and Invalid describe the responses in that order on ordinary subtraction. The next six columns count pairs with both answers right in each presentation. Joint requires all four answers across the two instructions and the two changed removal amounts.
 
 | File | Pairs | YY | NN | YN | NY | Invalid | Parcel | Shelf | Zero | Subtract | Less | More | Joint |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | direct | 64 | 0 | 55 | 9 | 0 | 0 | 63 | 46 | 31 | 8 | 39 | 0 | 0 |
+| matched | 64 | 8 | 11 | 1 | 44 | 0 | 33 | 20 | 12 | 20 | 3 | 36 | 0 |
+| quiet | 64 | 53 | 0 | 2 | 9 | 0 | 37 | 21 | 19 | 5 | 4 | 10 | 0 |
+| rapid | 64 | 2 | 48 | 12 | 2 | 0 | 37 | 18 | 13 | 8 | 8 | 2 | 0 |
+| thought | 64 | 54 | 0 | 0 | 10 | 0 | 34 | 2 | 11 | 4 | 0 | 9 | 0 |
+| switch-gate | 64 | 54 | 0 | 0 | 10 | 0 | 36 | 1 | 12 | 4 | 0 | 9 | 0 |
+| fixed-goal | 64 | 54 | 0 | 0 | 10 | 0 | 31 | 1 | 8 | 3 | 0 | 11 | 0 |
 
 **Can the student read either record from the same values?** [Protocol](ACTIVATIONS.md#can-the-student-read-either-record-from-the-same-values).
 
@@ -79562,6 +79708,33 @@ Model and adapter parameters. File bytes include the command head and output vec
 | replication | tokens | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.2 | 15.48 |
 | replication | permuted | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.2 | 19.65 |
 | replication | short | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.2 | 34.65 |
+
+**Do the directions most sensitive to evidence preserve teacher decisions?** [Protocol](ACTIVATIONS.md#do-the-directions-most-sensitive-to-evidence-preserve-teacher-decisions).
+
+<a id="do-the-directions-most-sensitive-to-evidence-preserve-teacher-decisions"></a>
+
+Only training data. Teacher share is the fraction of the squared block 65 contrast in each band. Ratio measures squared response to evidence relative to other variation and the ridge penalty. Rank uses only the student inputs and pairings.
+
+| Directions | Highest ratio | Lowest ratio | Teacher share |
+|---|---:|---:|---:|
+| 1–12 | 11.9015 | 2.3020 | 19.45% |
+| 13–24 | 2.2098 | 1.1413 | 58.27% |
+| 25–36 | 1.1149 | 0.6597 | 3.38% |
+| 37–48 | 0.6472 | 0.4371 | 5.57% |
+| 49–60 | 0.4357 | 0.2861 | 6.46% |
+| 61–72 | 0.2749 | 0.1915 | 2.89% |
+| 73–84 | 0.1851 | 0.1327 | 2.06% |
+| 85–96 | 0.1319 | 0.0770 | 1.93% |
+
+Four training folds hold out two underlying problems per task. Sign measures agreement with the teacher’s evidence preference on 1,152 inputs. Order compares the two states after averaging the six readings of each. All requires twelve agreements per presentation. Both use 96 presentations. Stored measures agreement after refitting on all inputs. Norm measures the common row change. Drift is the largest absolute change on 1,128 protected training command inputs. Rounding measures relative row error.
+
+| Edit | Sign | Order | All | Stored | Norm | Drift | Rounding |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ridge | 721 | 79 | 13 | 935 | 465.17 | 0.00525 | 0.00022 |
+| first | 706 | 78 | 11 | 873 | 413.94 | 0.00362 | 0.00023 |
+| rest | 669 | 67 | 5 | 835 | 227.90 | 0.00295 | 0.00024 |
+| random | 703 | 72 | 7 | 870 | 360.32 | 0.00335 | 0.00023 |
+| null | 667 | 77 | 4 | 810 | 79.89 | 0.00133 | 0.00033 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

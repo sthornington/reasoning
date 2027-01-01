@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 589.6 MB student kept 98.2% of its parent’s correct answers and 51.8% of the 120B teacher’s.](#did-the-smaller-file-keep-the-same-mistakes)** On 32 new problems, the [four-block cut and repair](#can-we-recover-those-answers-without-putting-the-blocks-back) also preserved most mistakes. The teacher solved 29 of 96 sets consistently across changes in evidence, instructions and answer codes. Neither student solved one.
+**[The leading quarter of the activation directions captured 77.7% of the squared teacher signal in training.](#can-sorting-the-activations-isolate-the-teachers-response-to-evidence)** We saved five edits at 589.6 MB to test whether the ranking improves reasoning. On [new subtraction problems](#did-the-longer-teacher-fit-transfer-to-new-subtraction-problems) none of the earlier students preserved a complete six-answer group that the teacher solved.
 
 ## How the student reached 712.7 MB
+
+**[The 589.6 MB student kept 98.2% of its parent’s correct answers and 51.8% of the 120B teacher’s.](#did-the-smaller-file-keep-the-same-mistakes)** On 32 new problems, the [four-block cut and repair](#can-we-recover-those-answers-without-putting-the-blocks-back) also preserved most mistakes. The teacher solved 29 of 96 sets consistently across changes in evidence, instructions and answer codes. Neither student solved one.
 
 **[The 589.6 MB student kept 241 of 253 parent successes after a four-block cut.](#can-we-recover-those-answers-without-putting-the-blocks-back)** On the same 384 diagnostic prompts it solved 252 in total, up from one before repair. It retained 187 of the direct 120B teacher’s 295 successes. The smaller file still has to pass broader tests.
 
@@ -2999,6 +3001,42 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Can sorting the activations isolate the teacher’s response to evidence?
+
+**The leading 24 directions accounted for 77.7% of the squared teacher signal on the calibration problems.** The first twelve accounted for 19.5%. The strongest response to a change in evidence does not necessarily carry the most useful part of the teacher’s decision.
+
+At block 13 we collected the student’s inputs to four channels. For each of 96 presentations we averaged the difference between two evidence states across six instruction and answer-code combinations. We ranked directions in the input space by the strength of that response relative to other variation. The [ranking](ACTIVATIONS.md#do-the-directions-most-sensitive-to-evidence-preserve-teacher-decisions) used only student activations and the pairing. To fit the new weights we used the change in the 120B teacher’s preference when [swapping its internal state](#does-swapping-a-teacher-activation-teach-the-student-something-different).
+
+| Directions allowed in the fit | Teacher ordering of 96 | All twelve signs of 96 |
+|---|---:|---:|
+| Full ridge fit | 79 | 13 |
+| Leading quarter | 78 | 11 |
+| Remaining three quarters | 67 | 5 |
+| Random quarter | 72 | 7 |
+| Suppress unrelated variation only | 77 | 4 |
+
+These [measurements](reports/cognition.md#do-the-directions-most-sensitive-to-evidence-preserve-teacher-decisions) hold out two underlying problems per task at a time within the training set. Even the last control often puts the states in the right order. Both can still be on the wrong side of the decision threshold. The full fit did best on getting all twelve signs right.
+
+We wrote each fit into the same four value rows of the 589.6 MB file. The five variants share their gate weights, final repair and command outputs. The behavioral test checks actual answers on the [previous 32 problems](#did-the-smaller-file-keep-the-same-mistakes).
+
+### Did the longer teacher fit transfer to new subtraction problems?
+
+**None of the six 712.7 MB students kept any of the 22 six-answer groups that the direct teacher solved.** We used eight new inventory scenarios. At the middle cutoff each of 128 groups asks for the same decision in four equivalent forms, then changes the amount removed in either direction. Each model sees only one request at a time.
+
+| File | Correct after subtraction of 128 | Both changes in removal correct of 128 | Correct on all six of 128 | Teacher groups kept of 22 |
+|---|---:|---:|---:|---:|
+| Direct 120B | 71 | 39 | 22 | 22 |
+| Matched | 59 | 9 | 0 | 0 |
+| Quiet | 63 | 4 | 0 | 0 |
+| Rapid | 66 | 5 | 0 | 0 |
+| Thought | 62 | 2 | 0 | 0 |
+| Switch training | 62 | 3 | 1 | 0 |
+| Fixed answer control | 60 | 2 | 0 | 0 |
+
+Rapid learned from direct answers. Thought learned from final answers after the teacher had time to deliberate. Both changed four rows in Quiet. The earlier [subtraction gain](#does-the-student-learn-more-from-the-longer-teacher-answers) came mostly from easier cutoffs. Here the direct-answer fit did better than Thought on both subtraction and the paired change. The switch edit solved one whole group the teacher missed.
+
+The [complete tables](reports/cognition.md#can-four-rows-learn-what-the-teacher-gains-from-deliberation) include all 2,304 prompts with outer cutoffs and the separate middle-cutoff comparison. The direct reference had the same 24-token limit as the students. The longer teacher run is a separate reference for this comparison.
 
 ### Did the smaller file keep the same mistakes?
 

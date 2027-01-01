@@ -45,6 +45,7 @@ import dense_three_key_lock_report as key_lock
 import dense_three_key_report as key_transfer
 import dense_three_logic_profile as logic_profile
 import dense_three_logic_report as logic_signals
+import dense_three_mode_report as mode_order
 import dense_three_mux_report as selector
 import dense_three_name_report as name_study
 import dense_three_nuisance_report as nuisance
@@ -160,6 +161,7 @@ def milestones():
     yield from late_repair.milestones()
     yield from fresh_late.milestones()
     yield from late_transfer.milestones()
+    yield from mode_order.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -476,4 +478,5 @@ def report():
         *late_repair.report(),
         *fresh_late.report(),
         *late_transfer.report(),
+        *mode_order.report(),
     ]
