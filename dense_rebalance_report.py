@@ -97,6 +97,7 @@ import dense_scale_memory_report as memory_report
 import dense_scale_minimax_report as minimax_report
 import dense_scale_offset_held as offset_held
 import dense_scale_offset_report as offset_report
+import dense_scale_operator_report as operator_results
 import dense_scale_path_balance_report as path_balance_report
 import dense_scale_path_boundary as path_boundary
 import dense_scale_path_controls as path_controls
@@ -115,6 +116,8 @@ import dense_scale_start_report as work_start
 import dense_scale_stop as scale_stop
 import dense_scale_teacher_retention as teacher_retention
 import dense_scale_transfer_report as scale_transfer
+import dense_scale_work_suffix_report as suffix
+import dense_scale_work_swap_report as work_swap
 import dense_search_check as policy_check
 import dense_search_report as search_policy
 import dense_selector_report as selector
@@ -445,5 +448,8 @@ def report():
         *year_results_aim.report(),
         *carry_results.report(),
         *splice_results.report(),
+        *work_swap.report(),
+        *operator_results.report(),
+        *suffix.report(),
         *premise_exchange.report(),
     ]

@@ -763,6 +763,8 @@ def sequence_jobs():
                             import dense_scale_offset_held
                             import dense_scale_offset_trace
                             import dense_scale_offset_trial
+                            import dense_scale_operator_capture as operator_capture
+                            import dense_scale_operator_trial as operator_trial
                             import dense_scale_pack
                             import dense_scale_path_balance_trial as split_reader
                             import dense_scale_path_boundary as path_boundary
@@ -789,6 +791,8 @@ def sequence_jobs():
                             import dense_scale_train
                             import dense_scale_transfer
                             import dense_scale_trial
+                            import dense_scale_work_suffix as work_suffix
+                            import dense_scale_work_swap as work_swap
                             import dense_search_check
                             import dense_search_trial
                             import dense_select
@@ -1827,7 +1831,15 @@ def sequence_jobs():
                                             yield from splice_native.jobs()
                                             yield splice_trial.evaluation.job()
                                             yield from factor_fresh.jobs()
-                                            yield from context_broad.jobs()
+                                            yield from operator_capture.jobs()
+                                            yield from work_swap.jobs()
+                                            operator_checks = list(operator_trial.jobs())
+                                            yield operator_checks[0]
+                                            broad_checks = list(context_broad.jobs())
+                                            yield broad_checks[0]
+                                            yield from work_suffix.jobs()
+                                            yield from broad_checks[1:]
+                                            yield from operator_checks[1:]
                                             yield from response_year.jobs()
                                             yield from carry_trial.jobs()
                                             yield from splice_trial.jobs()

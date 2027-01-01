@@ -70590,6 +70590,13 @@ Logits counts any difference in the ten stored output statistics. Native counts 
 | 24 | negcopy | 384 | 384 | 187 | 17 | 22 | 0 | 0 | 187 | 17 |
 | 24 | gain | 384 | 384 | 215 | 33 | 10 | 4 | 0 | 215 | 33 |
 | 24 | neggain | 384 | 384 | 202 | 32 | 22 | 0 | 0 | 202 | 32 |
+| 768 | padded | 384 | 384 | 285 | 101 | 8 | 36 | 6 | 282 | 101 |
+| 768 | joint7 | 384 | 384 | 241 | 66 | 17 | 26 | 7 | 240 | 65 |
+| 768 | zero | 384 | 384 | 240 | 65 | 17 | 27 | 7 | 239 | 64 |
+| 768 | copy | 384 | 384 | 254 | 73 | 11 | 16 | 0 | 251 | 73 |
+| 768 | negcopy | 384 | 384 | 218 | 42 | 16 | 12 | 0 | 217 | 41 |
+| 768 | gain | 384 | 384 | 225 | 53 | 20 | 6 | 0 | 222 | 51 |
+| 768 | neggain | 384 | 384 | 217 | 35 | 10 | 0 | 0 | 214 | 35 |
 
 Independent answers broken down by task.
 
@@ -70623,6 +70630,34 @@ Independent answers broken down by task.
 | 24 | neggain | inventory | 51 | 4 | 0 |
 | 24 | neggain | order | 50 | 5 | 0 |
 | 24 | neggain | route | 53 | 8 | 0 |
+| 768 | padded | parcel | 86 | 38 | 14 |
+| 768 | padded | inventory | 93 | 45 | 21 |
+| 768 | padded | order | 61 | 18 | 1 |
+| 768 | padded | route | 45 | 0 | 0 |
+| 768 | joint7 | parcel | 95 | 47 | 23 |
+| 768 | joint7 | inventory | 59 | 14 | 3 |
+| 768 | joint7 | order | 47 | 3 | 0 |
+| 768 | joint7 | route | 40 | 2 | 0 |
+| 768 | zero | parcel | 95 | 47 | 23 |
+| 768 | zero | inventory | 59 | 14 | 4 |
+| 768 | zero | order | 49 | 3 | 0 |
+| 768 | zero | route | 37 | 1 | 0 |
+| 768 | copy | parcel | 82 | 34 | 11 |
+| 768 | copy | inventory | 56 | 10 | 1 |
+| 768 | copy | order | 57 | 15 | 2 |
+| 768 | copy | route | 59 | 14 | 2 |
+| 768 | negcopy | parcel | 75 | 28 | 11 |
+| 768 | negcopy | inventory | 48 | 4 | 0 |
+| 768 | negcopy | order | 46 | 1 | 0 |
+| 768 | negcopy | route | 49 | 9 | 1 |
+| 768 | gain | parcel | 75 | 27 | 5 |
+| 768 | gain | inventory | 58 | 10 | 0 |
+| 768 | gain | order | 48 | 10 | 0 |
+| 768 | gain | route | 44 | 6 | 1 |
+| 768 | neggain | parcel | 58 | 11 | 0 |
+| 768 | neggain | inventory | 57 | 9 | 0 |
+| 768 | neggain | order | 52 | 8 | 0 |
+| 768 | neggain | route | 50 | 7 | 0 |
 
 Changes among teacher successes and the prespecified comparison for Copy when available.
 
@@ -70652,10 +70687,35 @@ Changes among teacher successes and the prespecified comparison for Copy when av
 | 24 | neggain | gain | reversal | 189 | 32 | 33 | 16 | 17 | 16 | 140 |
 | 24 | neggain | gain | both | 93 | 0 | 4 | 0 | 4 | 0 | 89 |
 | 24 | neggain | gain | complete | 29 | 0 | 0 | 0 | 0 | 0 | 29 |
+| 768 | zero | copy | answer | 381 | 239 | 251 | 180 | 71 | 59 | 71 |
+| 768 | zero | copy | reversal | 189 | 64 | 73 | 43 | 30 | 21 | 95 |
+| 768 | zero | copy | both | 93 | 27 | 16 | 12 | 4 | 15 | 62 |
+| 768 | zero | copy | complete | 29 | 7 | 0 | 0 | 0 | 7 | 22 |
+| 768 | joint7 | copy | answer | 381 | 240 | 251 | 181 | 70 | 59 | 71 |
+| 768 | joint7 | copy | reversal | 189 | 65 | 73 | 44 | 29 | 21 | 95 |
+| 768 | joint7 | copy | both | 93 | 26 | 16 | 12 | 4 | 14 | 63 |
+| 768 | joint7 | copy | complete | 29 | 7 | 0 | 0 | 0 | 7 | 22 |
+| 768 | negcopy | copy | answer | 381 | 217 | 251 | 143 | 108 | 74 | 56 |
+| 768 | negcopy | copy | reversal | 189 | 41 | 73 | 22 | 51 | 19 | 97 |
+| 768 | negcopy | copy | both | 93 | 12 | 16 | 2 | 14 | 10 | 67 |
+| 768 | negcopy | copy | complete | 29 | 0 | 0 | 0 | 0 | 0 | 29 |
+| 768 | zero | gain | answer | 381 | 239 | 222 | 178 | 44 | 61 | 98 |
+| 768 | zero | gain | reversal | 189 | 64 | 51 | 29 | 22 | 35 | 103 |
+| 768 | zero | gain | both | 93 | 27 | 6 | 4 | 2 | 23 | 64 |
+| 768 | zero | gain | complete | 29 | 7 | 0 | 0 | 0 | 7 | 22 |
+| 768 | joint7 | gain | answer | 381 | 240 | 222 | 180 | 42 | 60 | 99 |
+| 768 | joint7 | gain | reversal | 189 | 65 | 51 | 30 | 21 | 35 | 103 |
+| 768 | joint7 | gain | both | 93 | 26 | 6 | 4 | 2 | 22 | 65 |
+| 768 | joint7 | gain | complete | 29 | 7 | 0 | 0 | 0 | 7 | 22 |
+| 768 | neggain | gain | answer | 381 | 214 | 222 | 145 | 77 | 69 | 90 |
+| 768 | neggain | gain | reversal | 189 | 35 | 51 | 13 | 38 | 22 | 116 |
+| 768 | neggain | gain | both | 93 | 0 | 6 | 0 | 6 | 0 | 87 |
+| 768 | neggain | gain | complete | 29 | 0 | 0 | 0 | 0 | 0 | 29 |
 
 | Tokens | Result |
 |---|---|
 | 24 | pass |
+| 768 | fail |
 
 Changes to Copy by task among the local teacher’s successes.
 
@@ -70697,6 +70757,42 @@ Changes to Copy by task among the local teacher’s successes.
 | 24 | route | zero | both | 21 | 0 | 0 | 0 | 0 | 0 | 21 |
 | 24 | route | joint7 | both | 21 | 0 | 0 | 0 | 0 | 0 | 21 |
 | 24 | route | negcopy | both | 21 | 0 | 0 | 0 | 0 | 0 | 21 |
+| 768 | parcel | zero | answer | 96 | 95 | 82 | 82 | 0 | 13 | 1 |
+| 768 | parcel | joint7 | answer | 96 | 95 | 82 | 82 | 0 | 13 | 1 |
+| 768 | parcel | negcopy | answer | 96 | 75 | 82 | 64 | 18 | 11 | 3 |
+| 768 | parcel | zero | reversal | 48 | 47 | 34 | 34 | 0 | 13 | 1 |
+| 768 | parcel | joint7 | reversal | 48 | 47 | 34 | 34 | 0 | 13 | 1 |
+| 768 | parcel | negcopy | reversal | 48 | 28 | 34 | 17 | 17 | 11 | 3 |
+| 768 | parcel | zero | both | 24 | 23 | 11 | 11 | 0 | 12 | 1 |
+| 768 | parcel | joint7 | both | 24 | 23 | 11 | 11 | 0 | 12 | 1 |
+| 768 | parcel | negcopy | both | 24 | 11 | 11 | 2 | 9 | 9 | 4 |
+| 768 | inventory | zero | answer | 96 | 59 | 56 | 40 | 16 | 19 | 21 |
+| 768 | inventory | joint7 | answer | 96 | 59 | 56 | 39 | 17 | 20 | 20 |
+| 768 | inventory | negcopy | answer | 96 | 48 | 56 | 25 | 31 | 23 | 17 |
+| 768 | inventory | zero | reversal | 48 | 14 | 10 | 7 | 3 | 7 | 31 |
+| 768 | inventory | joint7 | reversal | 48 | 14 | 10 | 7 | 3 | 7 | 31 |
+| 768 | inventory | negcopy | reversal | 48 | 4 | 10 | 2 | 8 | 2 | 36 |
+| 768 | inventory | zero | both | 24 | 4 | 1 | 1 | 0 | 3 | 20 |
+| 768 | inventory | joint7 | both | 24 | 3 | 1 | 1 | 0 | 2 | 21 |
+| 768 | inventory | negcopy | both | 24 | 0 | 1 | 0 | 1 | 0 | 23 |
+| 768 | order | zero | answer | 96 | 49 | 57 | 30 | 27 | 19 | 20 |
+| 768 | order | joint7 | answer | 96 | 47 | 57 | 29 | 28 | 18 | 21 |
+| 768 | order | negcopy | answer | 96 | 46 | 57 | 28 | 29 | 18 | 21 |
+| 768 | order | zero | reversal | 48 | 3 | 15 | 2 | 13 | 1 | 32 |
+| 768 | order | joint7 | reversal | 48 | 3 | 15 | 2 | 13 | 1 | 32 |
+| 768 | order | negcopy | reversal | 48 | 1 | 15 | 1 | 14 | 0 | 33 |
+| 768 | order | zero | both | 24 | 0 | 2 | 0 | 2 | 0 | 22 |
+| 768 | order | joint7 | both | 24 | 0 | 2 | 0 | 2 | 0 | 22 |
+| 768 | order | negcopy | both | 24 | 0 | 2 | 0 | 2 | 0 | 22 |
+| 768 | route | zero | answer | 93 | 36 | 56 | 28 | 28 | 8 | 29 |
+| 768 | route | joint7 | answer | 93 | 39 | 56 | 31 | 25 | 8 | 29 |
+| 768 | route | negcopy | answer | 93 | 48 | 56 | 26 | 30 | 22 | 15 |
+| 768 | route | zero | reversal | 45 | 0 | 14 | 0 | 14 | 0 | 31 |
+| 768 | route | joint7 | reversal | 45 | 1 | 14 | 1 | 13 | 0 | 31 |
+| 768 | route | negcopy | reversal | 45 | 8 | 14 | 2 | 12 | 6 | 25 |
+| 768 | route | zero | both | 21 | 0 | 2 | 0 | 2 | 0 | 19 |
+| 768 | route | joint7 | both | 21 | 0 | 2 | 0 | 2 | 0 | 19 |
+| 768 | route | negcopy | both | 21 | 1 | 2 | 0 | 2 | 1 | 18 |
 
 Sensitivity to the choice of problems. Resample eight whole problems per family with replacement, keeping each set of twelve responses together. Low and High delimit the central 95% of net changes in teacher successes under this resampling.
 
@@ -70720,6 +70816,24 @@ Sensitivity to the choice of problems. Resample eight whole problems per family 
 | 24 | neggain | gain | answer | 32 | 11 | 12 | 9 | 13 | 2 | 24 |
 | 24 | neggain | gain | reversal | 32 | 6 | 17 | 9 | 1 | -8 | 10 |
 | 24 | neggain | gain | both | 32 | 4 | 28 | 0 | 4 | 1 | 7 |
+| 768 | zero | copy | answer | 32 | 14 | 2 | 16 | 12 | -7 | 31 |
+| 768 | zero | copy | reversal | 32 | 15 | 4 | 13 | 9 | -3 | 22 |
+| 768 | zero | copy | both | 32 | 3 | 18 | 11 | -11 | -16 | -5 |
+| 768 | joint7 | copy | answer | 32 | 14 | 2 | 16 | 11 | -8 | 30 |
+| 768 | joint7 | copy | reversal | 32 | 15 | 4 | 13 | 8 | -4 | 21 |
+| 768 | joint7 | copy | both | 32 | 3 | 19 | 10 | -10 | -15 | -4 |
+| 768 | negcopy | copy | answer | 32 | 20 | 7 | 5 | 34 | 16 | 52 |
+| 768 | negcopy | copy | reversal | 32 | 20 | 10 | 2 | 32 | 20 | 45 |
+| 768 | negcopy | copy | both | 32 | 5 | 24 | 3 | 4 | -3 | 12 |
+| 768 | zero | gain | answer | 32 | 11 | 3 | 18 | -17 | -35 | 2 |
+| 768 | zero | gain | reversal | 32 | 9 | 12 | 11 | -13 | -27 | 1 |
+| 768 | zero | gain | both | 32 | 1 | 19 | 12 | -21 | -26 | -15 |
+| 768 | joint7 | gain | answer | 32 | 10 | 4 | 18 | -18 | -36 | 1 |
+| 768 | joint7 | gain | reversal | 32 | 9 | 10 | 13 | -14 | -28 | 0 |
+| 768 | joint7 | gain | both | 32 | 1 | 20 | 11 | -20 | -25 | -14 |
+| 768 | neggain | gain | answer | 32 | 13 | 6 | 13 | 8 | -10 | 27 |
+| 768 | neggain | gain | reversal | 32 | 13 | 11 | 8 | 16 | 0 | 32 |
+| 768 | neggain | gain | both | 32 | 5 | 27 | 0 | 6 | 2 | 10 |
 
 Generation costs and reported buffers.
 
@@ -70733,6 +70847,13 @@ Generation costs and reported buffers.
 | 24 | negcopy | 768 | 3122.62 | 5.24 |
 | 24 | gain | 768 | 3122.62 | 5.16 |
 | 24 | neggain | 768 | 3122.62 | 5.20 |
+| 768 | padded | 28391 | 3265.31 | 106.43 |
+| 768 | joint7 | 33480 | 3122.43 | 120.08 |
+| 768 | zero | 33587 | 3122.62 | 120.07 |
+| 768 | copy | 71953 | 3122.62 | 365.93 |
+| 768 | negcopy | 31017 | 3122.62 | 101.10 |
+| 768 | gain | 49605 | 3122.62 | 210.87 |
+| 768 | neggain | 32465 | 3122.62 | 143.01 |
 
 **Which step failed on the searches that Copy lost?**
 
@@ -72265,6 +72386,219 @@ First-token diagnostic on the replication. A pair requires both first choices to
 | inject14 | 17 | 3 | 19 | 1 |
 
 The independent reasoning and tool comparison is incomplete.
+
+**Does the loss on less than follow the work or the reader?** [Protocol](ACTIVATIONS.md#did-the-signed-edit-change-the-work-or-the-reader). Signed is the panel where the asymmetry was found. Confirm uses 16 other problems from a previous study. For each panel the two student files independently answer 192 questions with a 768-token allowance. The counts are successes shared with the local 120B teacher. Less and At least require both premises. Four requires both instructions and Twelve requires all three answer codes as well.
+
+| Panel | File | Answers | Less | At least | Four | Twelve | Tokens | Limits |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| signed | 120B | 192 | 48 | 48 | 48 | 16 | – | – |
+| signed | zero | 156 | 30 | 34 | 28 | 8 | 9239 | 0 |
+| signed | copy | 136 | 12 | 31 | 12 | 0 | 9692 | 0 |
+| confirm | 120B | 192 | 48 | 48 | 48 | 16 | – | – |
+| confirm | zero | 149 | 26 | 30 | 23 | 7 | 8493 | 0 |
+| confirm | copy | 136 | 15 | 28 | 10 | 1 | 8682 | 0 |
+
+Controls count differences in final answers including completion status. Full compares with the earlier 384-question batch. Replay compares independent generation with the same reader supplied its own work. Empty counts cases with zero work tokens. Reopening Zero reproduced all three read conditions.
+
+| Panel | File | Full | Replay | Empty |
+|---|---|---:|---:|---:|
+| signed | zero | 8 | 0 | 0 |
+| signed | copy | 10 | 0 | 0 |
+| confirm | zero | – | 0 | 0 |
+| confirm | copy | – | 2 | 0 |
+
+Forced histories. A reader sees the original question and either no work or the work from that same question. The final answer gets 24 tokens. These are diagnostic comparisons only.
+
+| Panel | Work | Reader | Answers | Less | At least | Four | Twelve |
+|---|---|---|---:|---:|---:|---:|---:|
+| signed | empty | zero | 112 | 3 | 22 | 3 | 0 |
+| signed | zero | zero | 156 | 30 | 34 | 28 | 8 |
+| signed | copy | zero | 138 | 12 | 31 | 12 | 0 |
+| signed | empty | copy | 123 | 6 | 28 | 3 | 0 |
+| signed | zero | copy | 156 | 30 | 34 | 28 | 8 |
+| signed | copy | copy | 136 | 12 | 31 | 12 | 0 |
+| confirm | empty | zero | 116 | 3 | 22 | 2 | 0 |
+| confirm | zero | zero | 149 | 26 | 30 | 23 | 7 |
+| confirm | copy | zero | 135 | 16 | 25 | 10 | 1 |
+| confirm | empty | copy | 121 | 6 | 21 | 4 | 0 |
+| confirm | zero | copy | 150 | 26 | 30 | 23 | 7 |
+| confirm | copy | copy | 134 | 15 | 28 | 10 | 1 |
+
+Loss when switching from Zero to Copy on one side, averaged over the other side. Positive means fewer correct teacher reversals. The prediction requires a loss with both readers for Less, larger than the absolute average reader effect and larger than the work loss for At least. Disagree counts self-replay differences across both files.
+
+| Panel | Less work | Less reader | At least work | Test | Disagree |
+|---|---:|---:|---:|---:|---:|
+| signed | 18.0 | 0.0 | 3.0 | pass | 0 |
+| confirm | 10.5 | 0.5 | 3.5 | pass | 2 |
+
+The fixed column names the unchanged reader or author. Loss is before minus after. Low and High give central 95% ranges from resampling entire problems within each family.
+
+| Panel | Rule | Change | Fixed | Before | After | Lost | Gained | Loss | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| signed | less | work | zero | 30 | 12 | 19 | 1 | 18 | 14 | 22 |
+| signed | less | work | copy | 30 | 12 | 19 | 1 | 18 | 14 | 22 |
+| signed | less | reader | zero | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
+| signed | less | reader | copy | 12 | 12 | 0 | 0 | 0 | 0 | 0 |
+| signed | at least | work | zero | 34 | 31 | 8 | 5 | 3 | -5 | 12 |
+| signed | at least | work | copy | 34 | 31 | 8 | 5 | 3 | -5 | 12 |
+| signed | at least | reader | zero | 34 | 34 | 0 | 0 | 0 | 0 | 0 |
+| signed | at least | reader | copy | 31 | 31 | 0 | 0 | 0 | 0 | 0 |
+| confirm | less | work | zero | 26 | 16 | 14 | 4 | 10 | 2 | 18 |
+| confirm | less | work | copy | 26 | 15 | 14 | 3 | 11 | 3 | 18 |
+| confirm | less | reader | zero | 26 | 26 | 0 | 0 | 0 | 0 | 0 |
+| confirm | less | reader | copy | 16 | 15 | 1 | 0 | 1 | 0 | 3 |
+| confirm | at least | work | zero | 30 | 25 | 9 | 4 | 5 | -2 | 12 |
+| confirm | at least | work | copy | 30 | 28 | 7 | 5 | 2 | -5 | 9 |
+| confirm | at least | reader | zero | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
+| confirm | at least | reader | copy | 25 | 28 | 0 | 3 | -3 | -6 | 0 |
+
+Generation time and reported buffers across both panels.
+
+| Run | File | Seconds | MiB |
+|---|---|---:|---:|
+| independent | zero | 41.33 | 3122.62 |
+| independent | copy | 50.51 | 3122.62 |
+| three read conditions | zero | 26.23 | 3122.62 |
+| three read conditions | copy | 26.06 | 3122.62 |
+
+**Can an edit spare the less than instruction?** [Protocol](ACTIVATIONS.md#can-a-stored-adapter-spare-the-comparative-instruction). The correction in layer 22 has twelve new directions. Less changes only their input weights to suppress their response on the two words less than, while protecting the opposite comparison and selected question and evidence positions. Atleast swaps those roles. Next targets the following two tokens instead. Mirror reverses the Less adjustment. Step divides the size of each weight change by the size of Copy's input weights. Before and After measure squared change on protected inputs relative to Copy before and after storing the half-precision adapter.
+
+| File | Parameters | Bytes | Step | Before | After |
+|---|---:|---:|---:|---:|---:|
+| less | 2627227392 | 1247893632 | 0.055684 | 1.56e-31 | 3.69e-07 |
+| atleast | 2627227392 | 1247893632 | 0.059046 | 8.7e-31 | 1.3e-06 |
+| next | 2627227392 | 1247893632 | 0.118894 | 3.98e-31 | 6.5e-07 |
+| mirror | 2627227392 | 1247893632 | 0.055684 | 1.61e-31 | 3.83e-07 |
+
+Each panel used 192 separate questions. Copy and Less had identical inputs at every position. Duplicates agreed and reloading Copy restored the original records byte for byte. Residual is the fraction of squared change at the final position after layer 22 left unexplained by multiplying the input by the stored update. Selective means the response energy on less than was smaller for Less than for Next. Protected means the squared change on at least was under 1% of Copy’s response energy there.
+
+| Panel | Residual | Selective | Protected |
+|---|---:|---:|---:|
+| signed | 0.031994 | yes | yes |
+| confirm | 0.026484 | yes | yes |
+
+Response energy and energy of the difference, both divided by the corresponding Copy energy. Next and Near are the two following positions in less than and at least prompts respectively. Open and Answer are the start of work and the final position of the direct prompt on less than questions.
+
+| Panel | Site | File | Response | Difference |
+|---|---|---|---:|---:|
+| training | less | less | 0.003938 | 0.987755 |
+| training | less | atleast | 1.000110 | 0.000000 |
+| training | less | next | 1.177221 | 0.057251 |
+| training | less | mirror | 3.971820 | 0.987879 |
+| training | atleast | less | 1.000062 | 0.000000 |
+| training | atleast | atleast | 0.001415 | 0.995378 |
+| training | atleast | next | 0.999907 | 0.000000 |
+| training | atleast | mirror | 0.999855 | 0.000000 |
+| training | next | less | 0.973671 | 0.017228 |
+| training | next | atleast | 1.000192 | 0.004083 |
+| training | next | next | 0.001910 | 0.974521 |
+| training | next | mirror | 1.060809 | 0.017225 |
+| training | near | less | 0.948137 | 0.015196 |
+| training | near | atleast | 0.954891 | 0.017923 |
+| training | near | next | 0.411631 | 0.557838 |
+| training | near | mirror | 1.082230 | 0.015188 |
+| training | open | less | 0.927403 | 0.008324 |
+| training | open | atleast | 0.996954 | 0.001516 |
+| training | open | next | 0.853381 | 0.025307 |
+| training | open | mirror | 1.089377 | 0.008331 |
+| training | answer | less | 0.999967 | 0.000006 |
+| training | answer | atleast | 0.999943 | 0.000002 |
+| training | answer | next | 0.999970 | 0.000017 |
+| training | answer | mirror | 1.000043 | 0.000006 |
+| signed | less | less | 0.284582 | 0.511176 |
+| signed | less | atleast | 1.035496 | 0.006131 |
+| signed | less | next | 1.012483 | 0.037176 |
+| signed | less | mirror | 2.737963 | 0.511291 |
+| signed | atleast | less | 0.987009 | 0.001993 |
+| signed | atleast | atleast | 0.124785 | 1.068859 |
+| signed | atleast | next | 1.034858 | 0.005674 |
+| signed | atleast | mirror | 1.016930 | 0.001991 |
+| signed | next | less | 0.917734 | 0.025339 |
+| signed | next | atleast | 0.957487 | 0.004710 |
+| signed | next | next | 0.307098 | 0.716685 |
+| signed | next | mirror | 1.133032 | 0.025344 |
+| signed | near | less | 0.866192 | 0.022400 |
+| signed | near | atleast | 0.989115 | 0.006357 |
+| signed | near | next | 0.374932 | 0.443876 |
+| signed | near | mirror | 1.178719 | 0.022407 |
+| signed | open | less | 0.938759 | 0.007010 |
+| signed | open | atleast | 1.008168 | 0.001381 |
+| signed | open | next | 0.844013 | 0.024429 |
+| signed | open | mirror | 1.075394 | 0.007016 |
+| signed | answer | less | 0.991486 | 0.000686 |
+| signed | answer | atleast | 0.998766 | 0.000505 |
+| signed | answer | next | 1.044776 | 0.003671 |
+| signed | answer | mirror | 1.009708 | 0.000684 |
+| confirm | less | less | 0.286963 | 0.523932 |
+| confirm | less | atleast | 1.035921 | 0.006545 |
+| confirm | less | next | 1.005532 | 0.035960 |
+| confirm | less | mirror | 2.761114 | 0.524053 |
+| confirm | atleast | less | 0.987031 | 0.001903 |
+| confirm | atleast | atleast | 0.123114 | 1.063518 |
+| confirm | atleast | next | 1.033033 | 0.005613 |
+| confirm | atleast | mirror | 1.016728 | 0.001900 |
+| confirm | next | less | 0.904880 | 0.030624 |
+| confirm | next | atleast | 0.972955 | 0.004699 |
+| confirm | next | next | 0.293459 | 0.683544 |
+| confirm | next | mirror | 1.156467 | 0.030635 |
+| confirm | near | less | 0.850352 | 0.028208 |
+| confirm | near | atleast | 0.993443 | 0.006354 |
+| confirm | near | next | 0.399378 | 0.417891 |
+| confirm | near | mirror | 1.206179 | 0.028220 |
+| confirm | open | less | 0.939255 | 0.007663 |
+| confirm | open | atleast | 1.008926 | 0.001290 |
+| confirm | open | next | 0.838893 | 0.025929 |
+| confirm | open | mirror | 1.076196 | 0.007669 |
+| confirm | answer | less | 0.994718 | 0.000642 |
+| confirm | answer | atleast | 1.002054 | 0.000392 |
+| confirm | answer | next | 1.032217 | 0.003045 |
+| confirm | answer | mirror | 1.006452 | 0.000640 |
+
+**Independent generation at 768 tokens.** Interim results pending the remaining controls and reload. These students receive only the question. Counts show the 120B successes retained. Less and At least require both premises. Four and Twelve add the opposite instruction and the remaining answer codes. These panels test a narrow question family.
+
+| Panel | File | Answers | Less | At least | Four | Twelve | Tokens | Limits |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| signed | 120B | 192 | 48 | 48 | 48 | 16 | – | – |
+| signed | zero | 156 | 30 | 34 | 28 | 8 | 9239 | 0 |
+| signed | copy | 136 | 12 | 31 | 12 | 0 | 9692 | 0 |
+| signed | less | 132 | 11 | 32 | 10 | 0 | 9244 | 0 |
+| confirm | 120B | 192 | 48 | 48 | 48 | 16 | – | – |
+| confirm | zero | 149 | 26 | 30 | 23 | 7 | 8493 | 0 |
+| confirm | copy | 136 | 15 | 28 | 10 | 1 | 8682 | 0 |
+| confirm | less | 131 | 10 | 28 | 8 | 0 | 8411 | 0 |
+
+Changes from each comparison file to Less on the same teacher successes. The central 95% ranges resample whole problems within each family.
+
+| Panel | From | Score | Before | After | Up | Down | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| signed | zero | answers | 156 | 132 | 12 | 36 | -24 | -37 | -11 |
+| signed | zero | less | 30 | 11 | 1 | 20 | -19 | -24 | -14 |
+| signed | zero | at least | 34 | 32 | 4 | 6 | -2 | -10 | 4 |
+| signed | zero | four | 28 | 10 | 0 | 18 | -18 | -21 | -15 |
+| signed | zero | twelve | 8 | 0 | 0 | 8 | -8 | -8 | -8 |
+| signed | copy | answers | 136 | 132 | 5 | 9 | -4 | -12 | 3 |
+| signed | copy | less | 12 | 11 | 2 | 3 | -1 | -4 | 2 |
+| signed | copy | at least | 31 | 32 | 2 | 1 | 1 | -3 | 6 |
+| signed | copy | four | 12 | 10 | 1 | 3 | -2 | -5 | 0 |
+| signed | copy | twelve | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| confirm | zero | answers | 149 | 131 | 18 | 36 | -18 | -30 | -6 |
+| confirm | zero | less | 26 | 10 | 1 | 17 | -16 | -21 | -11 |
+| confirm | zero | at least | 30 | 28 | 7 | 9 | -2 | -10 | 5 |
+| confirm | zero | four | 23 | 8 | 1 | 16 | -15 | -20 | -9 |
+| confirm | zero | twelve | 7 | 0 | 0 | 7 | -7 | -8 | -5 |
+| confirm | copy | answers | 136 | 131 | 3 | 8 | -5 | -13 | 2 |
+| confirm | copy | less | 15 | 10 | 0 | 5 | -5 | -10 | -1 |
+| confirm | copy | at least | 28 | 28 | 2 | 2 | 0 | -4 | 4 |
+| confirm | copy | four | 10 | 8 | 1 | 3 | -2 | -6 | 2 |
+| confirm | copy | twelve | 1 | 0 | 0 | 1 | -1 | -3 | 0 |
+
+Combined time and reported buffers for the two panels.
+
+| File | Seconds | MiB |
+|---|---:|---:|
+| zero | 41.33 | 3122.62 |
+| copy | 50.51 | 3122.62 |
+| less | 47.83 | 3122.62 |
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 

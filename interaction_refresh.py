@@ -8,10 +8,13 @@ import dense_scale_context_losses as losses
 import dense_scale_context_report as context
 import dense_scale_context_subjects as subjects
 import dense_scale_factor_fresh_report as fresh
+import dense_scale_operator_report as operator_report
 import dense_scale_response_positions_report as positions
 import dense_scale_response_report as response
 import dense_scale_response_year_report as year
 import dense_scale_splice_report as splice
+import dense_scale_work_suffix_report as suffix
+import dense_scale_work_swap_report as work_swap
 import dense_switch_exchange_report as exchange
 import numerical_refresh
 
@@ -31,6 +34,14 @@ def milestones():
     yield carry.d.READY
     yield carry.evaluation.READY
     yield splice.evaluation.READY
+    yield work_swap.w.marker(work_swap.w.READ, work_swap.w.c.RESET)
+    yield operator_report.capture.READY
+    yield suffix.s.marker(suffix.s.c.RESET)
+    control = operator_report.trial
+    for m in control.ORDER:
+        yield control.writer.marker(control.w.WRITE, m)
+    for name in control.PANELS:
+        yield control.panel(name).stage().marker(control.c.RESET)
     for name in splice.trial.MODES:
         yield splice.trial.stage(name).marker(splice.c.RESET)
     for name in carry.trial.MODES:
@@ -75,6 +86,9 @@ def update(root):
             + year.report()
             + carry.report()
             + splice.report()
+            + work_swap.report()
+            + operator_report.report()
+            + suffix.report()
         )
         after = render(text, rows)
         if captures != snapshot():

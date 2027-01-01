@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[The “less than” failure followed the model that wrote the working steps](#did-the-loss-follow-the-work-or-the-reader).** On the second panel, either reader solved 26 teacher reversals from Zero’s work. From Copy’s work they solved 16 and 15. A [new weight edit](#could-we-protect-the-words-less-than) reduced the correction’s effect at those two words by 71%, yet retained only 10 reversals independently.
+
 **[Exchanging only the first layer changed the error 22 layers later in the predicted direction at both sizes](#did-the-first-cut-cause-the-later-error).** At 2.28B the repair recovered all of the extra activation error on two panels. It still missed 43 of 48 first action tokens on the new panel. In a [separate equal-budget reasoning test](#did-the-signed-edit-still-help-when-the-student-had-time-to-reason), Copy retained nine more teacher premise reversals but lost eleven complete sets of four.
 
 **[A pruning rule that looked better on held activations made both exported models worse on the same measurement](#did-the-effects-of-weight-cuts-cancel-across-layers).** The estimate predicted 2.5% and 4.0% less error at 2.63B and 2.28B. The reloaded files had 13.7% and 5.5% more. We can already see a discrepancy at the next layer after the first deletion. The independent reasoning and tool comparisons are separate tests.
@@ -2479,6 +2481,9 @@ This is a narrow restoration of a behavior seen in the larger 2.98B student. Tha
 | Joint 2.63B | 240 | 65 | 26 | 7 | 33,480 | 120.08 | 3,122.4 |
 | Zero 2.63B | 239 | 64 | 27 | 7 | 33,587 | 120.07 | 3,122.6 |
 | Copy 2.63B | 251 | 73 | 16 | 0 | 71,953 | 365.93 | 3,122.6 |
+| Opposite of Copy | 217 | 41 | 12 | 0 | 31,017 | 101.10 | 3,122.6 |
+| Gain | 222 | 51 | 6 | 0 | 49,605 | 210.87 | 3,122.6 |
+| Opposite of Gain | 214 | 35 | 0 | 0 | 32,465 | 143.01 | 3,122.6 |
 
 The first three columns count answers or sets that both teacher and student solved. Copy gained 30 teacher reversals and lost 21 compared with Zero. It gained four complete sets of four but lost 15. Resampling whole problems within each family gave a central 95% range of −3 to +22 for the change in reversals and −16 to −5 for complete sets of four. There are eight independent problems per family. File loading is excluded from generation time. The buffers are runtime reports and do not measure peak system memory.
 
@@ -2491,7 +2496,47 @@ The first three columns count answers or sets that both teacher and student solv
 
 **The losses and extra work occurred in different tasks.** On parcels, Zero retained 23 teacher reversals for “less than” and 24 for “at least.” Copy retained 11 and 23. On inventory, the “less than” count fell from five to one while “at least” stayed at nine. Neither file hit the work limit on these tasks.
 
-The ordering task accounted for 60 of Copy’s 62 work limits and used 48,279 tokens, up from 12,556 for Zero. The files had the same allowance and used very different amounts of computation. Across the 93 four-answer sets solved by the teacher, the count with only one of the two instructions solved rose from 10 to 39. This interim comparison uses four verified runs. The remaining signed controls and final reload will complete the test.
+The ordering task accounted for 60 of Copy’s 62 work limits and used 48,279 tokens, up from 12,556 for Zero. The files had the same allowance and used very different amounts of computation. Across the 93 four-answer sets solved by the teacher, the count with only one of the two instructions solved rose from 10 to 39. The final reload reproduced Zero’s 384 answers and lengths exactly. Copy failed the prespecified joint comparison at this allowance. We [separated generating the work from reading it](#did-the-loss-follow-the-work-or-the-reader) to locate the problem.
+
+### Did the loss follow the work or the reader?
+
+**The working steps carried most of the difference.** We gave the same arithmetic questions to Zero and Copy, two versions of the 2.63B file. Each generated its own working steps. We then [exchanged those steps](ACTIVATIONS.md#did-the-signed-edit-change-the-work-or-the-reader) on the same question, giving each reader the same 24 tokens to answer. Each panel had 192 parcel and inventory questions from 16 problems. The 120B teacher solved all of them. The second panel came from a different draw used in earlier research.
+
+| Supplied work | Final reader | First panel “less than” of 48 | Second panel “less than” of 48 |
+|---|---|---:|---:|
+| Empty | Zero | 3 | 3 |
+| Empty | Copy | 6 | 6 |
+| Zero | Zero | 30 | 26 |
+| Zero | Copy | 30 | 26 |
+| Copy | Zero | 12 | 16 |
+| Copy | Copy | 12 | 15 |
+
+A reversal requires both questions correct after changing one premise. With Zero reading the result, changing the author from Zero to Copy cost 18 reversals on the first panel and 10 on the second. Central 95% ranges were 14 to 22 and 2 to 18 losses when resampling entire problems within each family. With Copy reading, the respective losses were 18 and 11. On “at least,” changing the author cost only three and 3.5 reversals on average over the two readers.
+
+The checks matter here. Regenerating the arithmetic questions in a different batch changed eight Zero and ten Copy answers relative to the earlier four-task run. Each reader supplied with its own work reproduced all first-panel decisions. Two Copy answers changed on the second panel. Reopening Zero reproduced every fixed-work reply.
+
+Many histories already contain an offered answer symbol among the final two work tokens. Replaying such histories can transfer the proposed answer. These exchanges earn no credit for independent reasoning. A [one-token intervention](ACTIVATIONS.md#is-the-answer-already-written-in-the-work) tests how much that symbol matters.
+
+### Could we protect the words “less than”?
+
+**We changed the intended internal response. The independent answers got worse.** We located two tokens that distinguish “less than” from “at least” in matched training prompts. The [stored edit](ACTIVATIONS.md#can-a-stored-adapter-spare-the-comparative-instruction) reduces the response of Copy’s twelve added directions at those positions in layer 22. It keeps the same output directions and the same 2,627,227,392 parameters and 1,247,893,632 deployed bytes. Inference gets only the question.
+
+| Measurement relative to Copy | First panel | Second panel |
+|---|---:|---:|
+| Response energy on “less than” | 28.46% | 28.70% |
+| Response energy on “at least” | 98.70% | 98.70% |
+| Energy of change on “at least” | 0.20% | 0.19% |
+| Energy of change at start of work on “less than” | 0.70% | 0.77% |
+
+The controls that targeted the next two tokens retained 101.25% and 100.55% of Copy’s response energy at “less than.” The inputs to the edited projection matched across files at every recorded position. The recordings also matched after reloading Copy. This establishes a selective weight intervention on new examples.
+
+| Independent file at 768 tokens | First panel reversals of 48 | Second panel reversals of 48 | First panel complete sets of 48 | Second panel complete sets of 48 |
+|---|---:|---:|---:|---:|
+| Zero | 30 | 26 | 28 | 23 |
+| Copy | 12 | 15 | 12 | 10 |
+| Less | 11 | 10 | 10 | 8 |
+
+Reversals cover the “less than” instruction. Complete sets require both instructions under both premises. Compared with Copy on the second panel, Less lost five reversals and gained none. The central 95% range was one to ten losses when resampling problems. The fit used only the training questions. Neither panel supplied training targets. These independent answers are interim measurements while the comparison edits and final reload run. The observed losses already fail the requirement for improvement over Copy.
 
 ### Can we keep the edit from disrupting evidence histories?
 
