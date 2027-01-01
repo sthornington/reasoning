@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 540.35 MB repair reached 767 correct replies.](#where-does-the-540-mb-student-lose-a-correct-comparison)** In 209 cases the internal comparison indicated the right answer but the student returned a different format, a blank or an immediate stop. [A new test](#will-the-repair-work-on-new-problems-and-wording) checks whether the reasoning gain survives different wording.
+**[The 540.35 MB repair reached 767 correct replies.](#where-does-the-540-mb-student-lose-a-correct-comparison)** In 209 cases the internal comparison indicated the right answer but the student returned a different format, a blank or an immediate stop. [The 120B teacher](#what-did-the-teacher-solve-under-both-wordings) completed 172 of 384 sets in both versions of the new test.
 
 ## How the student reached 712.7 MB
 
@@ -3075,6 +3075,22 @@ For the whole-prompt cut, 229 of the 294 recovered teacher answers came with a r
 Of the 165 extra correct answers, ordering supplied 80, parcel comparisons 56 and routes 29. Inventory had no net gain. The whole-prompt repair still cost 565,477,156 bytes, used 867.7 MiB peak host memory and took 15.85 ms per traced request on this run.
 
 [Outcomes by task and exact losses](reports/cognition.md#can-eight-existing-rows-recover-the-comparison-after-a-physical-cut) · [New paired test](#will-the-repair-work-on-new-problems-and-wording)
+
+### What did the teacher solve under both wordings?
+
+**The 120B teacher solved 172 of 384 complete sets under both descriptions with a 24-token limit. All 172 came from parcel comparisons and ordering.** That makes this teacher score a poor measure of the student’s inventory arithmetic or routing ability on its own.
+
+| Task | Familiar wording of 384 | Changed wording of 384 | Right in both of 384 | Complete sets in both of 96 |
+|---|---:|---:|---:|---:|
+| Parcel weights | 384 | 381 | 381 | 90 |
+| Remaining inventory | 206 | 216 | 188 | 0 |
+| Order | 380 | 378 | 376 | 82 |
+| Routes | 263 | 274 | 257 | 0 |
+| **Total** | **1,233** | **1,249** | **1,202** | **172** |
+
+The changed wording added 47 correct answers while losing 31. It cost ten complete sets on balance. Requiring all three answer codes in both wordings left the teacher with 44 of 128 groups. Counting only shared successes would conceal some student gains and losses, so we also track each student’s absolute score. The longer teacher budget will provide a separate comparison.
+
+[How the questions were paired](#will-the-repair-work-on-new-problems-and-wording) · [Verified direct teacher scores](reports/cognition.md#does-the-repaired-comparison-survive-a-change-of-wording)
 
 ### Will the repair work on new problems and wording?
 

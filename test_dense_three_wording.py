@@ -79,6 +79,23 @@ class Wording(unittest.TestCase):
         self.assertEqual(t.models.model(*t.identity(t.RESET)), t.BASE)
         self.assertEqual(t.stage(d.PLAIN).gain.RESET, t.RESET)
 
+    def test_runtime_buffers(self):
+        for p in d.PANELS:
+            z = t.stage(p)
+            with (
+                patch.object(
+                    Path, "read_text", autospec=True, return_value="decode"
+                ) as log,
+                patch.object(
+                    t.models.parent.base.prior.runner, "memory", return_value=(1, 2, 3)
+                ) as reader,
+            ):
+                self.assertEqual(z.buffers(p, t.BASE), (1, 2, 3))
+                log.assert_called_once_with(
+                    t.marker(p, t.BASE).with_suffix(".log"), errors="replace"
+                )
+                reader.assert_called_once_with("decode")
+
     def test_blocked_donor(self):
         with patch.object(d, "checked", return_value=[[1, 17, 850]] * d.N):
             for p in d.PANELS:

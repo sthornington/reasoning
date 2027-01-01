@@ -82524,6 +82524,14 @@ All 3,072 prompts were sealed after freezing the edits. Replica uses new scenari
 
 The primary comparison is the signed-sum repair against the untouched 565.48 MB final-position cut on complete direct teacher sets across both wordings. Flip and Stable measure two-sided decisions for relevant and irrelevant changes. Both requires all eight linked answers and All requires consistency across all three codes.
 
+Teacher counts with a direct 24-token answer or an extended reasoning allowance of 768 tokens.
+
+| Budget | Panel | Answers | Flip | Stable | Both | All |
+|---|---|---:|---:|---:|---:|---:|
+| direct | replica | 1233 | 494 | 604 | 185 | 57 |
+| direct | reword | 1249 | 499 | 608 | 175 | 47 |
+| direct | paired | 1202 | 478 | 585 | 172 | 44 |
+
 **Can a final residual edit preserve how the answer is expressed?** [Protocol](ACTIVATIONS.md#can-a-final-residual-edit-preserve-how-the-answer-is-expressed).
 
 <a id="can-a-final-residual-edit-preserve-how-the-answer-is-expressed"></a>
@@ -82544,6 +82552,31 @@ Sign predicts a token pair from the measured comparison using the known answer c
 | history26 | untouched | 791 | 738 | 148 | 96 | 50 | 1 | 0 | 0 | 1 | 95 | 3 | 0 | 0 | 0 |
 | history26 | state | 956 | 902 | 95 | 40 | 54 | 0 | 0 | 0 | 1 | 41 | 34 | 25 | 9 | 4 |
 | history26 | signal | 933 | 903 | 72 | 29 | 40 | 0 | 0 | 0 | 3 | 42 | 29 | 33 | 6 | 9 |
+
+The new edit writes two directions into the last residual state. Common estimates the mean compression error, Format the difference between words and letters. Both combines them. Reversed negates the format direction. Principal uses two directions of greatest residual energy. Equal-size controls pad unused rows with zeroes.
+
+Bytes includes model, adapter and output file. Extra counts stored correction bytes. Drift measures the largest added coordinate on 96 protected command states. Cosine checks overlap with the comparison write vector. Error is the relative residual reconstruction error on fitting data. Tool performance requires separate generation.
+
+| Cut | Edit | Bytes | Extra | Drift | Cosine | Error |
+|---|---|---:|---:|---:|---:|---:|
+| spared53 | zero | 540396836 | 45056 | 0.00e+00 | 0.00e+00 | 1.0000 |
+| spared53 | common | 540396836 | 45056 | 3.49e-09 | 4.80e-10 | 0.4080 |
+| spared53 | format | 540396836 | 45056 | 9.35e-09 | 2.00e-10 | 0.9626 |
+| spared53 | both | 540396836 | 45056 | 1.10e-08 | 4.80e-10 | 0.3051 |
+| spared53 | reversed | 540396836 | 45056 | 7.84e-09 | 4.80e-10 | 0.6208 |
+| spared53 | principal | 540396836 | 45056 | 1.99e-08 | 7.66e-10 | 0.2820 |
+| spared26 | zero | 565522212 | 45056 | 0.00e+00 | 0.00e+00 | 1.0000 |
+| spared26 | common | 565522212 | 45056 | 1.64e-09 | 2.11e-10 | 0.4997 |
+| spared26 | format | 565522212 | 45056 | 3.75e-09 | 9.07e-10 | 0.9584 |
+| spared26 | both | 565522212 | 45056 | 4.19e-09 | 9.07e-10 | 0.4100 |
+| spared26 | reversed | 565522212 | 45056 | 3.55e-09 | 9.07e-10 | 0.7022 |
+| spared26 | principal | 565522212 | 45056 | 1.50e-08 | 6.29e-10 | 0.3753 |
+| history26 | zero | 565522212 | 45056 | 0.00e+00 | 0.00e+00 | 1.0000 |
+| history26 | common | 565522212 | 45056 | 1.47e-09 | 3.40e-10 | 0.5047 |
+| history26 | format | 565522212 | 45056 | 4.68e-09 | 5.63e-11 | 0.9576 |
+| history26 | both | 565522212 | 45056 | 3.82e-09 | 3.40e-10 | 0.4143 |
+| history26 | reversed | 565522212 | 45056 | 5.53e-09 | 3.40e-10 | 0.7090 |
+| history26 | principal | 565522212 | 45056 | 9.76e-09 | 1.10e-10 | 0.3790 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

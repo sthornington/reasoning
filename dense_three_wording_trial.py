@@ -57,9 +57,6 @@ def stage(p):
     z.gain.BASE, z.gain.RESET = BASE, RESET
     z.gain.head = z.fit.head
     z.requests = inputs
-    z.buffers = lambda panel, a: runner.memory(
-        z.marker(panel, a).with_suffix(".log").read_text(errors="replace")
-    )
 
     def config(panel, a):
         if p != panel:
