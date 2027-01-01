@@ -23,6 +23,7 @@ import dense_three_crossed_report as crossed_order
 import dense_three_cutoff_report as cutoff_study
 import dense_three_delivery_report as delivery
 import dense_three_depth_report as depth
+import dense_three_detour_errors as detour_errors
 import dense_three_detour_report as connections
 import dense_three_digit_report as digit
 import dense_three_direct_report as short_reference
@@ -71,6 +72,7 @@ import dense_three_prefix_report as prefixes
 import dense_three_premature_report as stop_test
 import dense_three_presence_report as presence
 import dense_three_prompt_report as prompt_history
+import dense_three_quartet_report as matched_slopes
 import dense_three_refold_report as refold
 import dense_three_relearn_report as relearn
 import dense_three_repetition_report as repetition
@@ -210,6 +212,7 @@ def milestones():
     yield from learned_wording.milestones()
     yield from mixed_language.milestones()
     yield from weak_comparison.milestones()
+    yield from matched_slopes.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -551,4 +554,6 @@ def report():
         *learned_wording.report(),
         *mixed_language.report(),
         *weak_comparison.report(),
+        *detour_errors.report(),
+        *matched_slopes.report(),
     ]

@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[A reader trained on student activations usually detects when a number increases.](#can-the-student-tell-which-number-changed)** On parcel problems at 565 MB this happened 758 times in 768 trials. A fixed cutoff worked consistently in just one of 96 groups. The same problem appeared at 540 MB. [In generated answers](#where-did-the-lost-decisions-first-go-wrong), the two students kept 9 and 0 of the teacher’s 172 complete sets.
+**[The 565 MB student’s route improvement broke down on longer paths.](#does-the-route-improvement-survive-a-change-in-the-middle)** The shared edit got 125 of 192 simple flight changes right and just two when the middle links changed. [Numerical tests](#where-does-the-numerical-signal-disappear) showed that the student’s own comparison lost much of the distinction a separate reader could recover.
 
 ## How the student reached 712.7 MB
+
+**[A reader trained on student activations usually detects when a number increases.](#can-the-student-tell-which-number-changed)** On parcel problems at 565 MB this happened 758 times in 768 trials. A fixed cutoff worked consistently in just one of 96 groups. The same problem appeared at 540 MB. [In generated answers](#where-did-the-lost-decisions-first-go-wrong), the two students kept 9 and 0 of the teacher’s 172 complete sets.
 
 **[Restricting the weight change helped both students on held-out scenarios.](#how-far-should-the-comparison-weights-move)** The 565 MB model improved from 42 to 57 complete sets in the internal check. The 540 MB model went from 23 to 29. Neither solved a full quantity set. [Tracing earlier losses](#where-did-the-lost-decisions-first-go-wrong) found incorrect comparisons in 133 of 152 cases.
 
@@ -3055,6 +3057,51 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Does the route improvement survive a change in the middle?
+
+**The earlier 565 MB route improvement failed on longer paths.** We kept the first and last connections fixed, exchanged two middle connections and preserved the number of links entering and leaving every place. Deciding whether a trip is possible now requires following the route. We also tested changes to the first and last connections separately.
+
+The 120B teacher with 24 answer tokens gave the same reachability verdict on 182 of 192 changed flight pairs and 167 of 192 road pairs in the middle-link condition. It gave a valid response every time. It got both sides of just one middle-link change right across both wordings, down from 90 of 192 on simple routes. These are short-budget results. The longer reasoning run is scheduled separately.
+
+| Flight task | Correct replies / 384 | Correct changes / 192 | Reversed changes | Same verdict | Incomplete pairs |
+|---|---:|---:|---:|---:|---:|
+| 120B simple | 275 | 99 | 16 | 77 | 0 |
+| 120B middle | 192 | 5 | 5 | 182 | 0 |
+| 565 MB shared edit, simple | 317 | 125 | 0 | 48 | 19 |
+| 565 MB shared edit, middle | 63 | 2 | 3 | 59 | 128 |
+| 565 MB opposite edit, simple | 58 | 0 | 117 | 58 | 17 |
+| 565 MB opposite edit, middle | 65 | 4 | 3 | 57 | 128 |
+
+**Two things went wrong.** On the middle-link flights, the 565 MB shared edit answered all 128 word prompts in the required format. All 256 letter prompts received the wrong alphabet. Separately, the [activation trace](reports/cognition.md#does-the-student-connect-flights-or-recognize-a-destination) showed that the increment from the edit favored a relevant change more strongly than an irrelevant one in 184 of 192 simple pairs and just 36 of 192 middle-link pairs. The opposite edit reversed the internal increment to within 0.000001. The original answers and comparisons reproduced after rollback.
+
+The [reply breakdown](reports/cognition.md#how-often-did-the-model-ignore-a-changed-route) counts a pair as incomplete if either reply failed the requested format or did not finish. Long prompts, more links and a change in the reasoning required all distinguish the simple test from the harder one. Comparing the three longer conditions helps separate those effects.
+
+### Where does the numerical signal disappear?
+
+**A separate reader can recover more than the comparison the student actually uses.** We measured the student's block 13 comparison on the same withheld training scenarios as the [earlier readers](#can-the-student-tell-which-number-changed). Each row has 96 groups of four combinations of the two records. A group passes the ordering test if both high scores exceed both low scores in each of four descriptions. The cutoff can differ between descriptions.
+
+| Size | Task | Ordered by the separate reader | Ordered by the student | Student correct at zero | After subtracting the group mean |
+|---|---|---:|---:|---:|---:|
+| 565 MB | Parcel | 83 | 18 | 0 | 6 |
+| 565 MB | Inventory | 74 | 10 | 0 | 4 |
+| 540 MB | Parcel | 76 | 15 | 0 | 7 |
+| 540 MB | Inventory | 71 | 22 | 3 | 10 |
+
+The reader had separate estimates for each record and privileged training labels. The student used Four, the earlier eight-row edit trained on the 120B teacher. Even with access to every alternative, moving the cutoff alone cannot recover a group whose high and low scores overlap.
+
+**Two weight experiments tested this explanation.** We trained the same eight rows and withheld whole scenarios. The first experiment penalized shifts of the cutoff and sensitivity to irrelevant changes. The second trained directly on the difference between teacher votes when the requested fact changed. [The complete tables](reports/cognition.md#can-a-single-prompt-use-the-contrast-between-two-training-examples) include the single-penalty fits and matched controls.
+
+| Weight objective | 565 MB correct | 565 MB sets | 540 MB correct | 540 MB sets |
+|---|---:|---:|---:|---:|
+| Original pointwise fit | 878 | 48 | 814 | 25 |
+| Both penalties | 873 | 49 | 799 | 27 |
+| Both penalties with unrelated scenarios | 883 | 51 | 800 | 26 |
+| Matched changes | 890 | 51 | 825 | 25 |
+| All low to high pairs | 890 | 53 | 819 | 28 |
+| Changes across unrelated scenarios | 899 | 49 | 818 | 27 |
+
+Here a correct decision requires the right internal sign in four descriptions. There are 1,536 decisions and 384 sets of eight. The answer alphabet is supplied. The controls sometimes did as well or better. No fit completed a parcel or inventory set at either size. We have no evidence from these edits that preserving the matched contrast alone restores numerical reasoning.
 
 ### Can the student tell which number changed?
 

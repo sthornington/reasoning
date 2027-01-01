@@ -186,6 +186,8 @@ def recent(previous, changed):
         three.learned_wording,
         three.mixed_language,
         three.weak_comparison,
+        three.detour_errors,
+        three.matched_slopes,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

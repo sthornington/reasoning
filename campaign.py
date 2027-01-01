@@ -1036,6 +1036,7 @@ def sequence_jobs():
                             import dense_three_selection_trial as selection_trial
                             import dense_three_sketch_capture as sketch_states
                             import dense_three_sketch_trial as sketches
+                            import dense_three_slope_fit as slope_training
                             import dense_three_space_audit as presence_split
                             import dense_three_span_audit as span_audit
                             import dense_three_span_fit as span_fit
@@ -2333,6 +2334,8 @@ def sequence_jobs():
                                             yield from mixed_sign.jobs()
                                             yield from margin_trials.controls.first.jobs()
                                             yield from margin_trials.controls.jobs()
+                                            yield from slope_training.earlier.jobs()
+                                            yield from slope_training.jobs()
                                             yield from joint_changes.pairs()
                                             yield from routes_probe.data.jobs()
                                             yield from routes_probe.trials()

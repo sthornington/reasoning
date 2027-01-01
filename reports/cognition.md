@@ -83786,6 +83786,21 @@ The earlier route answers were predictable from whether any flight entered the d
 
 Simple repeats the two-hop structure. Arrival and Departure close a longer path at the last or first leg. Interior exchanges two middle links, leaving every vertex degree and both endpoint edges unchanged. The primary test is complete Interior sets under both descriptions. Check absolute counts even when the short-budget teacher fails.
 
+| Budget | Panel | Task | Right | Flip | Stable | Sets | All |
+|---|---|---|---:|---:|---:|---:|---:|
+| direct | flight | simple | 275 | 99 | 130 | 2 | 0 |
+| direct | flight | arrival | 254 | 66 | 118 | 4 | 0 |
+| direct | flight | departure | 244 | 65 | 112 | 0 | 0 |
+| direct | flight | interior | 192 | 5 | 93 | 0 | 0 |
+| direct | road | simple | 264 | 91 | 126 | 0 | 0 |
+| direct | road | arrival | 254 | 72 | 119 | 1 | 0 |
+| direct | road | departure | 259 | 82 | 121 | 1 | 0 |
+| direct | road | interior | 197 | 15 | 87 | 0 | 0 |
+| direct | paired | simple | 255 | 90 | 124 | 0 | 0 |
+| direct | paired | arrival | 222 | 48 | 104 | 0 | 0 |
+| direct | paired | departure | 225 | 59 | 105 | 0 | 0 |
+| direct | paired | interior | 164 | 1 | 74 | 0 | 0 |
+
 **Earlier tasks for spared26**
 
 Each task has 384 questions in eight independent scenarios. Flip and Stable count correct pairs out of 192 each, Sets counts all eight linked answers out of 96 sets and All counts all three codes out of 32 groups. Change and its 95% scenario resampling interval compare correct answers with Start. Paired requires the exact same successes under both descriptions.
@@ -83885,6 +83900,176 @@ For the same change to a fact, Relevant measures the average signed change in th
 | reword | inventory | shared | 0.1932 | 0.2182 | 84 | 2.38e-06 |
 | reword | order | shared | 0.5024 | 0.3510 | 105 | 2.38e-06 |
 | reword | route | shared | -0.0263 | 0.0665 | 73 | 2.38e-06 |
+
+**Connection test for spared26**
+
+Each task has 384 questions in eight independent scenarios. Flip and Stable count correct pairs out of 192 each, Sets counts all eight linked answers out of 96 sets and All counts all three codes out of 32 groups. Change and its 95% scenario resampling interval compare correct answers with Start. Paired requires the exact same successes under both descriptions.
+
+| Panel | Task | Edit | Right | Flip | Stable | Sets | All | Change | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| flight | simple | original | 232 | 44 | 100 | 3 | 0 | 50 | 24 | 77 |
+| flight | simple | untouched | 162 | 6 | 70 | 0 | 0 | -20 | -42 | 3 |
+| flight | simple | start | 182 | 18 | 77 | 0 | 0 | 0 | 0 | 0 |
+| flight | simple | shared | 317 | 125 | 148 | 38 | 7 | 135 | 106 | 163 |
+| flight | simple | values | 275 | 84 | 121 | 6 | 0 | 93 | 70 | 117 |
+| flight | simple | brief | 256 | 68 | 118 | 15 | 2 | 74 | 27 | 126 |
+| flight | simple | student | 213 | 36 | 87 | 0 | 0 | 31 | 12 | 53 |
+| flight | simple | reverse | 58 | 0 | 21 | 0 | 0 | -124 | -167 | -81 |
+| flight | arrival | original | 145 | 1 | 67 | 0 | 0 | 80 | 63 | 94 |
+| flight | arrival | untouched | 64 | 1 | 31 | 0 | 0 | -1 | -8 | 5 |
+| flight | arrival | start | 65 | 2 | 28 | 0 | 0 | 0 | 0 | 0 |
+| flight | arrival | shared | 55 | 0 | 22 | 0 | 0 | -10 | -21 | 2 |
+| flight | arrival | values | 81 | 0 | 38 | 0 | 0 | 16 | 3 | 34 |
+| flight | arrival | brief | 60 | 0 | 28 | 0 | 0 | -5 | -15 | 4 |
+| flight | arrival | student | 64 | 4 | 26 | 0 | 0 | -1 | -8 | 6 |
+| flight | arrival | reverse | 84 | 16 | 36 | 0 | 0 | 19 | 10 | 28 |
+| flight | departure | original | 164 | 1 | 77 | 0 | 0 | 102 | 84 | 115 |
+| flight | departure | untouched | 60 | 1 | 25 | 0 | 0 | -2 | -12 | 7 |
+| flight | departure | start | 62 | 2 | 26 | 0 | 0 | 0 | 0 | 0 |
+| flight | departure | shared | 69 | 9 | 28 | 0 | 0 | 7 | -1 | 14 |
+| flight | departure | values | 76 | 1 | 36 | 0 | 0 | 14 | -4 | 38 |
+| flight | departure | brief | 64 | 6 | 24 | 0 | 0 | 2 | -3 | 7 |
+| flight | departure | student | 67 | 2 | 30 | 1 | 0 | 5 | -3 | 13 |
+| flight | departure | reverse | 59 | 3 | 24 | 0 | 0 | -3 | -13 | 9 |
+| flight | interior | original | 133 | 1 | 59 | 0 | 0 | 67 | 48 | 91 |
+| flight | interior | untouched | 63 | 1 | 30 | 0 | 0 | -3 | -8 | 2 |
+| flight | interior | start | 66 | 3 | 31 | 0 | 0 | 0 | 0 | 0 |
+| flight | interior | shared | 63 | 2 | 28 | 0 | 0 | -3 | -8 | 2 |
+| flight | interior | values | 64 | 0 | 32 | 0 | 0 | -2 | -7 | 2 |
+| flight | interior | brief | 67 | 3 | 32 | 0 | 0 | 1 | -2 | 4 |
+| flight | interior | student | 68 | 5 | 31 | 0 | 0 | 2 | -4 | 8 |
+| flight | interior | reverse | 65 | 4 | 27 | 0 | 0 | -1 | -6 | 4 |
+
+For the same change to a fact, Relevant measures the average signed change in the internal comparison when the question depends on it. Irrelevant measures the average absolute change when the question asks about the other record. Selective counts pairs where the first is larger than the second, out of 192. Increment isolates the weight change using half the difference between Shared and Reverse. Error checks the maximum discrepancy of their sum from twice Start across the entire panel.
+
+| Panel | Task | Signal | Relevant | Irrelevant | Selective | Error |
+|---|---|---|---:|---:|---:|---:|
+| flight | simple | start | 0.0236 | 0.0414 | 80 | 4.77e-07 |
+| flight | arrival | start | -0.0019 | 0.0079 | 43 | 4.77e-07 |
+| flight | departure | start | -0.0012 | 0.0125 | 45 | 4.77e-07 |
+| flight | interior | start | 0.0004 | 0.0098 | 50 | 4.77e-07 |
+| flight | simple | increment | 0.7372 | 0.1638 | 184 | 4.77e-07 |
+| flight | arrival | increment | -0.0382 | 0.0160 | 6 | 4.77e-07 |
+| flight | departure | increment | 0.0053 | 0.0179 | 90 | 4.77e-07 |
+| flight | interior | increment | -0.0028 | 0.0137 | 36 | 4.77e-07 |
+| flight | simple | shared | 0.7608 | 0.1783 | 183 | 4.77e-07 |
+| flight | arrival | shared | -0.0401 | 0.0201 | 5 | 4.77e-07 |
+| flight | departure | shared | 0.0041 | 0.0217 | 85 | 4.77e-07 |
+| flight | interior | shared | -0.0024 | 0.0194 | 42 | 4.77e-07 |
+
+All controls and rollbacks matched. Gains and losses count teacher successes relative to Start. The direct reference has 24 answer tokens. Long includes a separate reasoning phase with a total allowance of 768 tokens.
+
+| Panel | Budget | Task | Unit | Edit | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---|---|---:|---:|---:|---:|---:|
+| flight | direct | simple | answer | original | 275 | 153 | 122 | 52 | 18 |
+| flight | direct | simple | answer | untouched | 275 | 112 | 163 | 69 | 76 |
+| flight | direct | simple | answer | start | 275 | 119 | 156 | 0 | 0 |
+| flight | direct | simple | answer | shared | 275 | 231 | 44 | 120 | 8 |
+| flight | direct | simple | answer | values | 275 | 202 | 73 | 109 | 26 |
+| flight | direct | simple | answer | brief | 275 | 193 | 82 | 93 | 19 |
+| flight | direct | simple | answer | student | 275 | 154 | 121 | 55 | 20 |
+| flight | direct | simple | answer | reverse | 275 | 32 | 243 | 10 | 97 |
+| flight | direct | simple | both | original | 2 | 0 | 2 | 0 | 0 |
+| flight | direct | simple | both | untouched | 2 | 0 | 2 | 0 | 0 |
+| flight | direct | simple | both | start | 2 | 0 | 2 | 0 | 0 |
+| flight | direct | simple | both | shared | 2 | 0 | 2 | 0 | 0 |
+| flight | direct | simple | both | values | 2 | 0 | 2 | 0 | 0 |
+| flight | direct | simple | both | brief | 2 | 0 | 2 | 0 | 0 |
+| flight | direct | simple | both | student | 2 | 0 | 2 | 0 | 0 |
+| flight | direct | simple | both | reverse | 2 | 0 | 2 | 0 | 0 |
+| flight | direct | simple | all | original | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | simple | all | untouched | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | simple | all | start | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | simple | all | shared | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | simple | all | values | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | simple | all | brief | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | simple | all | student | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | simple | all | reverse | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | arrival | answer | original | 254 | 86 | 168 | 67 | 7 |
+| flight | direct | arrival | answer | untouched | 254 | 17 | 237 | 4 | 13 |
+| flight | direct | arrival | answer | start | 254 | 26 | 228 | 0 | 0 |
+| flight | direct | arrival | answer | shared | 254 | 27 | 227 | 9 | 8 |
+| flight | direct | arrival | answer | values | 254 | 72 | 182 | 60 | 14 |
+| flight | direct | arrival | answer | brief | 254 | 29 | 225 | 10 | 7 |
+| flight | direct | arrival | answer | student | 254 | 26 | 228 | 12 | 12 |
+| flight | direct | arrival | answer | reverse | 254 | 40 | 214 | 26 | 12 |
+| flight | direct | arrival | both | original | 4 | 0 | 4 | 0 | 0 |
+| flight | direct | arrival | both | untouched | 4 | 0 | 4 | 0 | 0 |
+| flight | direct | arrival | both | start | 4 | 0 | 4 | 0 | 0 |
+| flight | direct | arrival | both | shared | 4 | 0 | 4 | 0 | 0 |
+| flight | direct | arrival | both | values | 4 | 0 | 4 | 0 | 0 |
+| flight | direct | arrival | both | brief | 4 | 0 | 4 | 0 | 0 |
+| flight | direct | arrival | both | student | 4 | 0 | 4 | 0 | 0 |
+| flight | direct | arrival | both | reverse | 4 | 0 | 4 | 0 | 0 |
+| flight | direct | arrival | all | original | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | arrival | all | untouched | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | arrival | all | start | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | arrival | all | shared | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | arrival | all | values | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | arrival | all | brief | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | arrival | all | student | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | arrival | all | reverse | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | departure | answer | original | 244 | 89 | 155 | 80 | 15 |
+| flight | direct | departure | answer | untouched | 244 | 19 | 225 | 10 | 15 |
+| flight | direct | departure | answer | start | 244 | 24 | 220 | 0 | 0 |
+| flight | direct | departure | answer | shared | 244 | 35 | 209 | 16 | 5 |
+| flight | direct | departure | answer | values | 244 | 71 | 173 | 54 | 7 |
+| flight | direct | departure | answer | brief | 244 | 28 | 216 | 8 | 4 |
+| flight | direct | departure | answer | student | 244 | 27 | 217 | 6 | 3 |
+| flight | direct | departure | answer | reverse | 244 | 24 | 220 | 8 | 8 |
+| flight | direct | departure | both | original | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | departure | both | untouched | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | departure | both | start | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | departure | both | shared | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | departure | both | values | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | departure | both | brief | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | departure | both | student | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | departure | both | reverse | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | departure | all | original | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | departure | all | untouched | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | departure | all | start | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | departure | all | shared | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | departure | all | values | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | departure | all | brief | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | departure | all | student | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | departure | all | reverse | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | interior | answer | original | 192 | 50 | 142 | 29 | 10 |
+| flight | direct | interior | answer | untouched | 192 | 19 | 173 | 1 | 13 |
+| flight | direct | interior | answer | start | 192 | 31 | 161 | 0 | 0 |
+| flight | direct | interior | answer | shared | 192 | 35 | 157 | 8 | 4 |
+| flight | direct | interior | answer | values | 192 | 44 | 148 | 32 | 19 |
+| flight | direct | interior | answer | brief | 192 | 37 | 155 | 6 | 0 |
+| flight | direct | interior | answer | student | 192 | 24 | 168 | 8 | 15 |
+| flight | direct | interior | answer | reverse | 192 | 24 | 168 | 4 | 11 |
+| flight | direct | interior | both | original | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | interior | both | untouched | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | interior | both | start | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | interior | both | shared | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | interior | both | values | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | interior | both | brief | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | interior | both | student | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | interior | both | reverse | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | interior | all | original | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | interior | all | untouched | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | interior | all | start | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | interior | all | shared | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | interior | all | values | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | interior | all | brief | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | interior | all | student | 0 | 0 | 0 | 0 | 0 |
+| flight | direct | interior | all | reverse | 0 | 0 | 0 | 0 | 0 |
+
+Parameters cover model and adapter. Bytes include the comparison file. Memory in MiB. Milliseconds per traced input include repeats.
+
+| Panel | Edit | Parameters | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| flight | original | 1275917568 | 589681444 | 15.00 | 830.43 | 1010.20 | 889.7 | 20.37 |
+| flight | untouched | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.7 | 20.15 |
+| flight | start | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.5 | 20.10 |
+| flight | shared | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.6 | 19.78 |
+| flight | values | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.7 | 19.00 |
+| flight | brief | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.7 | 19.93 |
+| flight | student | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.7 | 19.70 |
+| flight | reverse | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.5 | 19.55 |
 
 **Earlier tasks for spared53**
 
@@ -85583,6 +85768,416 @@ There are 1,536 individual decisions, 768 pairs of each kind, 384 sets and 128 g
 | route | shared | 55 | 22 | 33 | 23 | 10 | 0 |
 | route | joint | 55 | 28 | 27 | 17 | 10 | 1 |
 | route | hybrid | 55 | 26 | 29 | 16 | 13 | 1 |
+
+**How often did the model ignore a changed route?**
+
+<a id="how-often-did-the-model-ignore-a-changed-route"></a>
+
+Each row partitions 192 pairs in which changing links changes the correct decision. Decode the response using the requested rule and answer code. Correct switches from unreachable to reachable. Reversed switches in the opposite direction. Open and Closed give the same verdict on both. Incomplete means at least one answer was unfinished or invalid. Only students with a verified rollback appear.
+
+| Model | Edit | Panel | Task | Correct | Reversed | Open | Closed | Incomplete |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| 120B | direct | flight | simple | 99 | 16 | 62 | 15 | 0 |
+| 120B | direct | flight | arrival | 66 | 4 | 77 | 45 | 0 |
+| 120B | direct | flight | departure | 65 | 13 | 80 | 34 | 0 |
+| 120B | direct | flight | interior | 5 | 5 | 144 | 38 | 0 |
+| 120B | direct | road | simple | 91 | 19 | 68 | 14 | 0 |
+| 120B | direct | road | arrival | 72 | 10 | 71 | 39 | 0 |
+| 120B | direct | road | departure | 82 | 15 | 71 | 24 | 0 |
+| 120B | direct | road | interior | 15 | 10 | 133 | 34 | 0 |
+| spared26 | original | flight | simple | 44 | 1 | 61 | 78 | 8 |
+| spared26 | original | flight | arrival | 1 | 3 | 46 | 90 | 52 |
+| spared26 | original | flight | departure | 1 | 0 | 44 | 98 | 49 |
+| spared26 | original | flight | interior | 1 | 2 | 44 | 74 | 71 |
+| spared26 | untouched | flight | simple | 6 | 3 | 22 | 114 | 47 |
+| spared26 | untouched | flight | arrival | 1 | 1 | 28 | 34 | 128 |
+| spared26 | untouched | flight | departure | 1 | 6 | 28 | 29 | 128 |
+| spared26 | untouched | flight | interior | 1 | 2 | 28 | 33 | 128 |
+| spared26 | start | flight | simple | 18 | 8 | 60 | 63 | 43 |
+| spared26 | start | flight | arrival | 2 | 4 | 31 | 27 | 128 |
+| spared26 | start | flight | departure | 2 | 6 | 17 | 40 | 127 |
+| spared26 | start | flight | interior | 3 | 1 | 38 | 22 | 128 |
+| spared26 | shared | flight | simple | 125 | 0 | 38 | 10 | 19 |
+| spared26 | shared | flight | arrival | 0 | 16 | 41 | 9 | 126 |
+| spared26 | shared | flight | departure | 9 | 4 | 16 | 35 | 128 |
+| spared26 | shared | flight | interior | 2 | 3 | 42 | 17 | 128 |
+| spared26 | values | flight | simple | 84 | 1 | 87 | 11 | 9 |
+| spared26 | values | flight | arrival | 0 | 0 | 37 | 37 | 118 |
+| spared26 | values | flight | departure | 1 | 3 | 32 | 39 | 117 |
+| spared26 | values | flight | interior | 0 | 0 | 32 | 32 | 128 |
+| spared26 | brief | flight | simple | 68 | 0 | 100 | 0 | 24 |
+| spared26 | brief | flight | arrival | 0 | 9 | 44 | 12 | 127 |
+| spared26 | brief | flight | departure | 6 | 7 | 15 | 37 | 127 |
+| spared26 | brief | flight | interior | 3 | 0 | 45 | 16 | 128 |
+| spared26 | student | flight | simple | 36 | 2 | 69 | 53 | 32 |
+| spared26 | student | flight | arrival | 4 | 8 | 22 | 31 | 127 |
+| spared26 | student | flight | departure | 2 | 3 | 14 | 49 | 124 |
+| spared26 | student | flight | interior | 5 | 1 | 21 | 37 | 128 |
+| spared26 | reverse | flight | simple | 0 | 117 | 18 | 40 | 17 |
+| spared26 | reverse | flight | arrival | 16 | 0 | 3 | 47 | 126 |
+| spared26 | reverse | flight | departure | 3 | 12 | 16 | 35 | 126 |
+| spared26 | reverse | flight | interior | 4 | 3 | 20 | 37 | 128 |
+
+Each row below partitions 384 single replies. Words and Letters count responses in the requested alphabet out of 128 and 256 respectively, regardless of correctness. Wrong alphabet counts a recognizable reply in the other format. Other includes unfinished or unrecognized replies.
+
+| Model | Edit | Panel | Task | Words | Letters | Wrong alphabet | Other |
+|---|---|---|---|---:|---:|---:|---:|
+| 120B | direct | flight | simple | 128 | 256 | 0 | 0 |
+| 120B | direct | flight | arrival | 128 | 256 | 0 | 0 |
+| 120B | direct | flight | departure | 128 | 256 | 0 | 0 |
+| 120B | direct | flight | interior | 128 | 256 | 0 | 0 |
+| 120B | direct | road | simple | 128 | 256 | 0 | 0 |
+| 120B | direct | road | arrival | 128 | 256 | 0 | 0 |
+| 120B | direct | road | departure | 128 | 256 | 0 | 0 |
+| 120B | direct | road | interior | 128 | 256 | 0 | 0 |
+| spared26 | original | flight | simple | 128 | 247 | 0 | 9 |
+| spared26 | original | flight | arrival | 128 | 166 | 86 | 4 |
+| spared26 | original | flight | departure | 128 | 182 | 69 | 5 |
+| spared26 | original | flight | interior | 128 | 139 | 103 | 14 |
+| spared26 | untouched | flight | simple | 128 | 192 | 64 | 0 |
+| spared26 | untouched | flight | arrival | 128 | 0 | 256 | 0 |
+| spared26 | untouched | flight | departure | 128 | 2 | 254 | 0 |
+| spared26 | untouched | flight | interior | 128 | 0 | 256 | 0 |
+| spared26 | start | flight | simple | 128 | 205 | 51 | 0 |
+| spared26 | start | flight | arrival | 128 | 7 | 249 | 0 |
+| spared26 | start | flight | departure | 128 | 3 | 253 | 0 |
+| spared26 | start | flight | interior | 128 | 0 | 256 | 0 |
+| spared26 | shared | flight | simple | 128 | 237 | 19 | 0 |
+| spared26 | shared | flight | arrival | 128 | 13 | 243 | 0 |
+| spared26 | shared | flight | departure | 128 | 6 | 247 | 3 |
+| spared26 | shared | flight | interior | 128 | 0 | 256 | 0 |
+| spared26 | values | flight | simple | 128 | 247 | 9 | 0 |
+| spared26 | values | flight | arrival | 128 | 31 | 225 | 0 |
+| spared26 | values | flight | departure | 128 | 28 | 225 | 3 |
+| spared26 | values | flight | interior | 128 | 0 | 256 | 0 |
+| spared26 | brief | flight | simple | 128 | 228 | 28 | 0 |
+| spared26 | brief | flight | arrival | 128 | 10 | 246 | 0 |
+| spared26 | brief | flight | departure | 128 | 3 | 251 | 2 |
+| spared26 | brief | flight | interior | 128 | 0 | 256 | 0 |
+| spared26 | student | flight | simple | 128 | 217 | 39 | 0 |
+| spared26 | student | flight | arrival | 128 | 9 | 247 | 0 |
+| spared26 | student | flight | departure | 128 | 9 | 245 | 2 |
+| spared26 | student | flight | interior | 128 | 0 | 256 | 0 |
+| spared26 | reverse | flight | simple | 128 | 238 | 18 | 0 |
+| spared26 | reverse | flight | arrival | 128 | 7 | 249 | 0 |
+| spared26 | reverse | flight | departure | 128 | 10 | 246 | 0 |
+| spared26 | reverse | flight | interior | 128 | 0 | 256 | 0 |
+
+**Can a single prompt use the contrast between two training examples?** [Protocol](ACTIVATIONS.md#can-a-single-prompt-use-the-contrast-between-two-training-examples).
+
+<a id="can-a-single-prompt-use-the-contrast-between-two-training-examples"></a>
+
+These edits use 120B training votes. The comparison takes a single block 13 input. We withheld two of eight scenarios per task in each fold, together with all their descriptions. We repeated Four and Mean from the previous experiment exactly. Training uses the final file on its training examples. The other predictions use the fold-specific weights. First and Second count signs under each wording, Paired requires both and All four includes both mixed descriptions. Flip and Stable count pairs, Sets count all eight decisions, Codes require all three answer orientations. Intact counts successes by the wider student on the first description. Kept requires a correct sign under all four descriptions on those successes. Gained and Lost compare against Four. The answer alphabet is supplied.
+
+For each quartet we fix the scenario, requested record, rule and answer code and vary both facts. After orienting the actual comparison by rule and answer code, Rose counts positive responses to the requested increase across all four descriptions. Ordered requires both highs above both lows in each description. Zero uses the original threshold. Centered subtracts the quartet mean in each description. Gain and Loss are changes from Zero to Centered. Only this last diagnostic uses other prompts to make the decision. Each task has 384 decisions, 192 pairs and 96 quartets. The sets of eight and the quartets of four are different groupings. No generation or tool-use credit is assigned here.
+
+Offset penalizes the quartet mean, Ignore penalizes changes due to the other record and Both does both. Rotate applies both penalties after mixing the four cells across scenarios.
+
+**spared26** has 1,219,666,176 model and adapter parameters and occupies 565,477,156 bytes including the comparison. The four-description baseline reproduced exactly. Each new file changes only the final eight rows. Compare the optimization objective before and after within each row. Change measures the Euclidean norm of the change in the eight rows. Drift is the largest absolute change on protected command projections.
+
+| Edit | Steps | Before | After | Change | Drift |
+|---|---:|---:|---:|---:|---:|
+| mean | 28 | 671.39 | 238.22 | 0.894 | 3.20e-06 |
+| offset | 28 | 1933.13 | 331.59 | 1.205 | 2.22e-06 |
+| ignore | 28 | 1022.12 | 395.41 | 1.118 | 4.01e-06 |
+| both | 28 | 2283.86 | 459.27 | 1.315 | 2.01e-06 |
+| rotate | 28 | 2198.96 | 472.83 | 1.311 | 2.30e-06 |
+
+| Task | Edit | Training | First | Second | Paired | All four | Flip | Stable | Sets | Codes | Intact | Kept | Gained | Lost | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| total | four | 1224 | 1146 | 1099 | 965 | 865 | 212 | 364 | 42 | 3 | 995 | 616 | 0 | 0 | 379 |
+| total | mean | 1288 | 1151 | 1110 | 977 | 878 | 212 | 367 | 48 | 5 | 995 | 602 | 29 | 43 | 393 |
+| total | offset | 1314 | 1153 | 1098 | 972 | 879 | 213 | 372 | 50 | 3 | 995 | 606 | 36 | 46 | 389 |
+| total | ignore | 1295 | 1148 | 1106 | 971 | 870 | 209 | 359 | 45 | 3 | 995 | 597 | 28 | 47 | 398 |
+| total | both | 1310 | 1146 | 1096 | 962 | 873 | 211 | 367 | 49 | 3 | 995 | 603 | 35 | 48 | 392 |
+| total | rotate | 1305 | 1156 | 1107 | 980 | 883 | 218 | 376 | 51 | 3 | 995 | 610 | 40 | 46 | 385 |
+| parcel | four | 240 | 245 | 233 | 194 | 160 | 4 | 63 | 0 | 0 | 284 | 127 | 0 | 0 | 157 |
+| parcel | mean | 266 | 245 | 224 | 190 | 158 | 3 | 61 | 0 | 0 | 284 | 116 | 13 | 24 | 168 |
+| parcel | offset | 280 | 241 | 220 | 185 | 160 | 2 | 65 | 0 | 0 | 284 | 118 | 12 | 21 | 166 |
+| parcel | ignore | 274 | 243 | 226 | 190 | 156 | 3 | 58 | 0 | 0 | 284 | 114 | 12 | 25 | 170 |
+| parcel | both | 283 | 237 | 219 | 180 | 156 | 1 | 61 | 0 | 0 | 284 | 117 | 14 | 24 | 167 |
+| parcel | rotate | 279 | 241 | 224 | 188 | 159 | 2 | 64 | 0 | 0 | 284 | 118 | 14 | 23 | 166 |
+| inventory | four | 229 | 217 | 214 | 148 | 123 | 2 | 47 | 0 | 0 | 200 | 83 | 0 | 0 | 117 |
+| inventory | mean | 256 | 219 | 228 | 158 | 130 | 2 | 50 | 0 | 0 | 200 | 76 | 4 | 11 | 124 |
+| inventory | offset | 267 | 220 | 224 | 158 | 129 | 3 | 47 | 0 | 0 | 200 | 73 | 6 | 16 | 127 |
+| inventory | ignore | 255 | 219 | 223 | 153 | 129 | 2 | 47 | 0 | 0 | 200 | 75 | 5 | 13 | 125 |
+| inventory | both | 260 | 218 | 223 | 153 | 128 | 3 | 46 | 0 | 0 | 200 | 73 | 5 | 15 | 127 |
+| inventory | rotate | 260 | 222 | 224 | 157 | 129 | 3 | 47 | 0 | 0 | 200 | 74 | 5 | 14 | 126 |
+| order | four | 383 | 351 | 347 | 332 | 314 | 122 | 143 | 28 | 2 | 296 | 243 | 0 | 0 | 53 |
+| order | mean | 384 | 352 | 348 | 334 | 317 | 125 | 145 | 31 | 4 | 296 | 246 | 5 | 2 | 50 |
+| order | offset | 384 | 355 | 345 | 335 | 319 | 128 | 147 | 35 | 3 | 296 | 249 | 11 | 5 | 47 |
+| order | ignore | 384 | 352 | 348 | 333 | 317 | 126 | 144 | 30 | 2 | 296 | 245 | 5 | 3 | 51 |
+| order | both | 384 | 355 | 343 | 333 | 317 | 126 | 146 | 32 | 3 | 296 | 247 | 9 | 5 | 49 |
+| order | rotate | 384 | 357 | 348 | 338 | 323 | 132 | 151 | 35 | 3 | 296 | 253 | 14 | 4 | 43 |
+| route | four | 372 | 333 | 305 | 291 | 268 | 84 | 111 | 14 | 1 | 215 | 163 | 0 | 0 | 52 |
+| route | mean | 382 | 335 | 310 | 295 | 273 | 82 | 111 | 17 | 1 | 215 | 164 | 7 | 6 | 51 |
+| route | offset | 383 | 337 | 309 | 294 | 271 | 80 | 113 | 15 | 0 | 215 | 166 | 7 | 4 | 49 |
+| route | ignore | 382 | 334 | 309 | 295 | 268 | 78 | 110 | 15 | 1 | 215 | 163 | 6 | 6 | 52 |
+| route | both | 383 | 336 | 311 | 296 | 272 | 81 | 114 | 17 | 0 | 215 | 166 | 7 | 4 | 49 |
+| route | rotate | 382 | 336 | 311 | 297 | 272 | 81 | 114 | 16 | 0 | 215 | 165 | 7 | 5 | 50 |
+
+| Task | Edit | Rose | Ordered | Zero | Centered | Gain | Loss |
+|---|---|---:|---:|---:|---:|---:|---:|
+| total | four | 575 | 195 | 77 | 153 | 80 | 4 |
+| total | mean | 596 | 204 | 74 | 169 | 97 | 2 |
+| total | offset | 590 | 204 | 78 | 166 | 91 | 3 |
+| total | ignore | 579 | 203 | 73 | 166 | 94 | 1 |
+| total | both | 579 | 205 | 79 | 168 | 92 | 3 |
+| total | rotate | 576 | 205 | 83 | 164 | 82 | 1 |
+| parcel | four | 118 | 18 | 0 | 6 | 6 | 0 |
+| parcel | mean | 117 | 18 | 0 | 8 | 8 | 0 |
+| parcel | offset | 115 | 17 | 0 | 7 | 7 | 0 |
+| parcel | ignore | 108 | 14 | 0 | 7 | 7 | 0 |
+| parcel | both | 108 | 16 | 0 | 7 | 7 | 0 |
+| parcel | rotate | 106 | 16 | 0 | 7 | 7 | 0 |
+| inventory | four | 88 | 10 | 0 | 4 | 4 | 0 |
+| inventory | mean | 100 | 11 | 0 | 6 | 6 | 0 |
+| inventory | offset | 99 | 11 | 0 | 6 | 6 | 0 |
+| inventory | ignore | 91 | 11 | 0 | 4 | 4 | 0 |
+| inventory | both | 92 | 11 | 0 | 5 | 5 | 0 |
+| inventory | rotate | 90 | 11 | 0 | 4 | 4 | 0 |
+| order | four | 186 | 87 | 48 | 73 | 28 | 3 |
+| order | mean | 188 | 89 | 49 | 80 | 33 | 2 |
+| order | offset | 185 | 90 | 52 | 78 | 29 | 3 |
+| order | ignore | 189 | 92 | 49 | 80 | 32 | 1 |
+| order | both | 188 | 92 | 51 | 81 | 32 | 2 |
+| order | rotate | 189 | 92 | 56 | 78 | 23 | 1 |
+| route | four | 183 | 80 | 29 | 70 | 42 | 1 |
+| route | mean | 191 | 86 | 25 | 75 | 50 | 0 |
+| route | offset | 191 | 86 | 26 | 75 | 49 | 0 |
+| route | ignore | 191 | 86 | 24 | 75 | 51 | 0 |
+| route | both | 191 | 86 | 28 | 75 | 48 | 1 |
+| route | rotate | 191 | 86 | 27 | 75 | 48 | 0 |
+
+**spared53** has 1,161,256,192 model and adapter parameters and occupies 540,351,780 bytes including the comparison. The four-description baseline reproduced exactly. Each new file changes only the final eight rows. Compare the optimization objective before and after within each row. Change measures the Euclidean norm of the change in the eight rows. Drift is the largest absolute change on protected command projections.
+
+| Edit | Steps | Before | After | Change | Drift |
+|---|---:|---:|---:|---:|---:|
+| mean | 28 | 583.61 | 244.46 | 0.685 | 2.28e-06 |
+| offset | 28 | 1599.73 | 371.76 | 0.977 | 2.14e-06 |
+| ignore | 28 | 994.37 | 453.79 | 0.955 | 1.00e-06 |
+| both | 28 | 2010.49 | 549.20 | 1.127 | 1.77e-06 |
+| rotate | 28 | 1878.36 | 572.24 | 1.136 | 2.29e-06 |
+
+| Task | Edit | Training | First | Second | Paired | All four | Flip | Stable | Sets | Codes | Intact | Kept | Gained | Lost | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| total | four | 1242 | 1102 | 1091 | 916 | 806 | 172 | 331 | 23 | 0 | 995 | 544 | 0 | 0 | 451 |
+| total | mean | 1305 | 1129 | 1082 | 920 | 814 | 181 | 329 | 25 | 2 | 995 | 548 | 33 | 29 | 447 |
+| total | offset | 1322 | 1131 | 1089 | 921 | 802 | 172 | 320 | 24 | 2 | 995 | 544 | 33 | 33 | 451 |
+| total | ignore | 1310 | 1127 | 1076 | 914 | 810 | 182 | 332 | 29 | 2 | 995 | 547 | 33 | 30 | 448 |
+| total | both | 1327 | 1125 | 1083 | 914 | 799 | 175 | 324 | 27 | 2 | 995 | 542 | 33 | 35 | 453 |
+| total | rotate | 1316 | 1124 | 1081 | 912 | 800 | 175 | 326 | 26 | 2 | 995 | 545 | 36 | 35 | 450 |
+| parcel | four | 246 | 239 | 225 | 180 | 144 | 1 | 53 | 0 | 0 | 284 | 123 | 0 | 0 | 161 |
+| parcel | mean | 268 | 248 | 216 | 168 | 138 | 2 | 45 | 0 | 0 | 284 | 118 | 12 | 17 | 166 |
+| parcel | offset | 281 | 248 | 216 | 166 | 136 | 0 | 43 | 0 | 0 | 284 | 118 | 10 | 15 | 166 |
+| parcel | ignore | 272 | 241 | 214 | 164 | 133 | 0 | 45 | 0 | 0 | 284 | 113 | 10 | 20 | 171 |
+| parcel | both | 285 | 242 | 213 | 162 | 132 | 0 | 44 | 0 | 0 | 284 | 113 | 9 | 19 | 171 |
+| parcel | rotate | 279 | 241 | 215 | 163 | 133 | 0 | 44 | 0 | 0 | 284 | 114 | 9 | 18 | 170 |
+| inventory | four | 261 | 255 | 231 | 167 | 142 | 11 | 55 | 0 | 0 | 200 | 69 | 0 | 0 | 131 |
+| inventory | mean | 277 | 262 | 230 | 173 | 145 | 13 | 56 | 0 | 0 | 200 | 71 | 7 | 5 | 129 |
+| inventory | offset | 279 | 265 | 229 | 172 | 144 | 13 | 56 | 0 | 0 | 200 | 71 | 6 | 4 | 129 |
+| inventory | ignore | 278 | 266 | 227 | 172 | 143 | 12 | 55 | 0 | 0 | 200 | 72 | 7 | 4 | 128 |
+| inventory | both | 280 | 264 | 227 | 170 | 143 | 13 | 55 | 0 | 0 | 200 | 72 | 6 | 3 | 128 |
+| inventory | rotate | 275 | 265 | 227 | 169 | 140 | 11 | 55 | 0 | 0 | 200 | 71 | 6 | 4 | 129 |
+| order | four | 373 | 317 | 342 | 298 | 278 | 101 | 117 | 15 | 0 | 296 | 225 | 0 | 0 | 71 |
+| order | mean | 382 | 322 | 348 | 305 | 283 | 105 | 119 | 14 | 0 | 296 | 229 | 7 | 3 | 67 |
+| order | offset | 383 | 319 | 351 | 302 | 279 | 103 | 115 | 15 | 0 | 296 | 224 | 9 | 10 | 72 |
+| order | ignore | 382 | 322 | 347 | 303 | 285 | 107 | 121 | 18 | 0 | 296 | 232 | 10 | 3 | 64 |
+| order | both | 383 | 322 | 352 | 306 | 280 | 103 | 117 | 16 | 0 | 296 | 227 | 10 | 8 | 69 |
+| order | rotate | 383 | 320 | 349 | 302 | 279 | 102 | 116 | 15 | 0 | 296 | 228 | 13 | 10 | 68 |
+| route | four | 362 | 291 | 293 | 271 | 242 | 59 | 106 | 8 | 0 | 215 | 127 | 0 | 0 | 88 |
+| route | mean | 378 | 297 | 288 | 274 | 248 | 61 | 109 | 11 | 2 | 215 | 130 | 7 | 4 | 85 |
+| route | offset | 379 | 299 | 293 | 281 | 243 | 56 | 106 | 9 | 2 | 215 | 131 | 8 | 4 | 84 |
+| route | ignore | 378 | 298 | 288 | 275 | 249 | 63 | 111 | 11 | 2 | 215 | 130 | 6 | 3 | 85 |
+| route | both | 379 | 297 | 291 | 276 | 244 | 59 | 108 | 11 | 2 | 215 | 130 | 8 | 5 | 85 |
+| route | rotate | 379 | 298 | 290 | 278 | 248 | 62 | 111 | 11 | 2 | 215 | 132 | 8 | 3 | 83 |
+
+| Task | Edit | Rose | Ordered | Zero | Centered | Gain | Loss |
+|---|---|---:|---:|---:|---:|---:|---:|
+| total | four | 558 | 171 | 61 | 124 | 66 | 3 |
+| total | mean | 567 | 185 | 61 | 131 | 73 | 3 |
+| total | offset | 560 | 183 | 57 | 133 | 78 | 2 |
+| total | ignore | 555 | 187 | 64 | 134 | 71 | 1 |
+| total | both | 551 | 184 | 60 | 133 | 74 | 1 |
+| total | rotate | 553 | 185 | 64 | 135 | 73 | 2 |
+| parcel | four | 111 | 15 | 0 | 7 | 7 | 0 |
+| parcel | mean | 107 | 18 | 0 | 5 | 5 | 0 |
+| parcel | offset | 105 | 17 | 0 | 6 | 6 | 0 |
+| parcel | ignore | 102 | 17 | 0 | 7 | 7 | 0 |
+| parcel | both | 101 | 16 | 0 | 7 | 7 | 0 |
+| parcel | rotate | 101 | 17 | 0 | 7 | 7 | 0 |
+| inventory | four | 106 | 22 | 3 | 10 | 7 | 0 |
+| inventory | mean | 108 | 24 | 2 | 9 | 7 | 0 |
+| inventory | offset | 105 | 21 | 2 | 9 | 7 | 0 |
+| inventory | ignore | 105 | 24 | 2 | 9 | 7 | 0 |
+| inventory | both | 103 | 23 | 2 | 9 | 7 | 0 |
+| inventory | rotate | 103 | 23 | 2 | 9 | 7 | 0 |
+| order | four | 166 | 67 | 38 | 57 | 22 | 3 |
+| order | mean | 166 | 68 | 39 | 57 | 21 | 3 |
+| order | offset | 167 | 69 | 37 | 58 | 23 | 2 |
+| order | ignore | 167 | 71 | 39 | 60 | 22 | 1 |
+| order | both | 166 | 71 | 37 | 59 | 23 | 1 |
+| order | rotate | 167 | 71 | 38 | 59 | 23 | 2 |
+| route | four | 175 | 67 | 20 | 50 | 30 | 0 |
+| route | mean | 186 | 75 | 20 | 60 | 40 | 0 |
+| route | offset | 183 | 76 | 18 | 60 | 42 | 0 |
+| route | ignore | 181 | 75 | 23 | 58 | 35 | 0 |
+| route | both | 181 | 74 | 21 | 58 | 37 | 0 |
+| route | rotate | 182 | 74 | 24 | 60 | 36 | 0 |
+
+Pairs adds a margin on the teacher vote difference for matched changes. Separate compares both highs with both lows. Unlinked breaks the scenario match. Scale multiplies the pointwise objective by nine with no pairing.
+
+**spared26** has 1,219,666,176 model and adapter parameters and occupies 565,477,156 bytes including the comparison. The four-description baseline reproduced exactly. Each new file changes only the final eight rows. Compare the optimization objective before and after within each row. Change measures the Euclidean norm of the change in the eight rows. Drift is the largest absolute change on protected command projections.
+
+| Edit | Steps | Before | After | Change | Drift |
+|---|---:|---:|---:|---:|---:|
+| mean | 28 | 671.39 | 238.22 | 0.894 | 3.20e-06 |
+| scale | 28 | 6042.55 | 1022.82 | 2.474 | 2.35e-06 |
+| pairs | 28 | 1507.69 | 453.48 | 1.593 | 2.00e-06 |
+| separate | 28 | 1707.64 | 622.59 | 1.846 | 3.98e-06 |
+| unlinked | 28 | 2080.61 | 439.85 | 1.670 | 2.43e-06 |
+
+| Task | Edit | Training | First | Second | Paired | All four | Flip | Stable | Sets | Codes | Intact | Kept | Gained | Lost | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| total | four | 1224 | 1146 | 1099 | 965 | 865 | 212 | 364 | 42 | 3 | 995 | 616 | 0 | 0 | 379 |
+| total | mean | 1288 | 1151 | 1110 | 977 | 878 | 212 | 367 | 48 | 5 | 995 | 602 | 29 | 43 | 393 |
+| total | scale | 1416 | 1153 | 1113 | 985 | 887 | 206 | 369 | 46 | 4 | 995 | 605 | 43 | 54 | 390 |
+| total | pairs | 1311 | 1153 | 1115 | 992 | 890 | 211 | 367 | 51 | 8 | 995 | 612 | 41 | 45 | 383 |
+| total | separate | 1334 | 1152 | 1113 | 990 | 890 | 212 | 365 | 53 | 6 | 995 | 612 | 40 | 44 | 383 |
+| total | unlinked | 1317 | 1154 | 1117 | 993 | 899 | 214 | 378 | 49 | 4 | 995 | 619 | 39 | 36 | 376 |
+| parcel | four | 240 | 245 | 233 | 194 | 160 | 4 | 63 | 0 | 0 | 284 | 127 | 0 | 0 | 157 |
+| parcel | mean | 266 | 245 | 224 | 190 | 158 | 3 | 61 | 0 | 0 | 284 | 116 | 13 | 24 | 168 |
+| parcel | scale | 347 | 241 | 229 | 195 | 165 | 2 | 65 | 0 | 0 | 284 | 120 | 12 | 19 | 164 |
+| parcel | pairs | 274 | 243 | 226 | 193 | 163 | 3 | 63 | 0 | 0 | 284 | 119 | 15 | 23 | 165 |
+| parcel | separate | 294 | 243 | 227 | 195 | 162 | 2 | 61 | 0 | 0 | 284 | 119 | 13 | 21 | 165 |
+| parcel | unlinked | 281 | 247 | 224 | 195 | 165 | 2 | 66 | 0 | 0 | 284 | 122 | 11 | 16 | 162 |
+| inventory | four | 229 | 217 | 214 | 148 | 123 | 2 | 47 | 0 | 0 | 200 | 83 | 0 | 0 | 117 |
+| inventory | mean | 256 | 219 | 228 | 158 | 130 | 2 | 50 | 0 | 0 | 200 | 76 | 4 | 11 | 124 |
+| inventory | scale | 301 | 221 | 233 | 165 | 137 | 1 | 51 | 0 | 0 | 200 | 81 | 14 | 16 | 119 |
+| inventory | pairs | 270 | 220 | 236 | 170 | 139 | 2 | 50 | 0 | 0 | 200 | 84 | 13 | 12 | 116 |
+| inventory | separate | 273 | 218 | 234 | 166 | 137 | 1 | 48 | 0 | 0 | 200 | 83 | 13 | 13 | 117 |
+| inventory | unlinked | 269 | 219 | 239 | 167 | 143 | 4 | 54 | 0 | 0 | 200 | 87 | 13 | 9 | 113 |
+| order | four | 383 | 351 | 347 | 332 | 314 | 122 | 143 | 28 | 2 | 296 | 243 | 0 | 0 | 53 |
+| order | mean | 384 | 352 | 348 | 334 | 317 | 125 | 145 | 31 | 4 | 296 | 246 | 5 | 2 | 50 |
+| order | scale | 384 | 353 | 343 | 331 | 315 | 123 | 142 | 28 | 2 | 296 | 244 | 10 | 9 | 52 |
+| order | pairs | 384 | 352 | 344 | 332 | 315 | 124 | 142 | 33 | 6 | 296 | 246 | 7 | 4 | 50 |
+| order | separate | 384 | 353 | 344 | 333 | 317 | 126 | 143 | 34 | 4 | 296 | 246 | 8 | 5 | 50 |
+| order | unlinked | 384 | 351 | 342 | 332 | 316 | 124 | 144 | 30 | 2 | 296 | 247 | 9 | 5 | 49 |
+| route | four | 372 | 333 | 305 | 291 | 268 | 84 | 111 | 14 | 1 | 215 | 163 | 0 | 0 | 52 |
+| route | mean | 382 | 335 | 310 | 295 | 273 | 82 | 111 | 17 | 1 | 215 | 164 | 7 | 6 | 51 |
+| route | scale | 384 | 338 | 308 | 294 | 270 | 80 | 111 | 18 | 2 | 215 | 160 | 7 | 10 | 55 |
+| route | pairs | 383 | 338 | 309 | 297 | 273 | 82 | 112 | 18 | 2 | 215 | 163 | 6 | 6 | 52 |
+| route | separate | 383 | 338 | 308 | 296 | 274 | 83 | 113 | 19 | 2 | 215 | 164 | 6 | 5 | 51 |
+| route | unlinked | 383 | 337 | 312 | 299 | 275 | 84 | 114 | 19 | 2 | 215 | 163 | 6 | 6 | 52 |
+
+| Task | Edit | Rose | Ordered | Zero | Centered | Gain | Loss |
+|---|---|---:|---:|---:|---:|---:|---:|
+| total | four | 575 | 195 | 77 | 153 | 80 | 4 |
+| total | mean | 596 | 204 | 74 | 169 | 97 | 2 |
+| total | scale | 595 | 203 | 71 | 170 | 101 | 2 |
+| total | pairs | 600 | 204 | 72 | 174 | 105 | 3 |
+| total | separate | 604 | 203 | 73 | 173 | 102 | 2 |
+| total | unlinked | 604 | 206 | 75 | 169 | 96 | 2 |
+| parcel | four | 118 | 18 | 0 | 6 | 6 | 0 |
+| parcel | mean | 117 | 18 | 0 | 8 | 8 | 0 |
+| parcel | scale | 110 | 14 | 0 | 7 | 7 | 0 |
+| parcel | pairs | 118 | 17 | 0 | 9 | 9 | 0 |
+| parcel | separate | 117 | 16 | 0 | 9 | 9 | 0 |
+| parcel | unlinked | 118 | 17 | 0 | 8 | 8 | 0 |
+| inventory | four | 88 | 10 | 0 | 4 | 4 | 0 |
+| inventory | mean | 100 | 11 | 0 | 6 | 6 | 0 |
+| inventory | scale | 107 | 12 | 0 | 7 | 7 | 0 |
+| inventory | pairs | 107 | 12 | 0 | 8 | 8 | 0 |
+| inventory | separate | 111 | 12 | 0 | 8 | 8 | 0 |
+| inventory | unlinked | 108 | 13 | 0 | 7 | 7 | 0 |
+| order | four | 186 | 87 | 48 | 73 | 28 | 3 |
+| order | mean | 188 | 89 | 49 | 80 | 33 | 2 |
+| order | scale | 188 | 90 | 47 | 79 | 34 | 2 |
+| order | pairs | 186 | 89 | 47 | 80 | 36 | 3 |
+| order | separate | 186 | 89 | 48 | 79 | 33 | 2 |
+| order | unlinked | 186 | 88 | 49 | 78 | 31 | 2 |
+| route | four | 183 | 80 | 29 | 70 | 42 | 1 |
+| route | mean | 191 | 86 | 25 | 75 | 50 | 0 |
+| route | scale | 190 | 87 | 24 | 77 | 53 | 0 |
+| route | pairs | 189 | 86 | 25 | 77 | 52 | 0 |
+| route | separate | 190 | 86 | 25 | 77 | 52 | 0 |
+| route | unlinked | 192 | 88 | 26 | 76 | 50 | 0 |
+
+**spared53** has 1,161,256,192 model and adapter parameters and occupies 540,351,780 bytes including the comparison. The four-description baseline reproduced exactly. Each new file changes only the final eight rows. Compare the optimization objective before and after within each row. Change measures the Euclidean norm of the change in the eight rows. Drift is the largest absolute change on protected command projections.
+
+| Edit | Steps | Before | After | Change | Drift |
+|---|---:|---:|---:|---:|---:|
+| mean | 28 | 583.61 | 244.46 | 0.685 | 2.28e-06 |
+| scale | 28 | 5252.46 | 1079.88 | 1.943 | 1.66e-06 |
+| pairs | 28 | 1374.34 | 475.12 | 1.188 | 1.63e-06 |
+| separate | 28 | 1597.78 | 636.72 | 1.382 | 1.87e-06 |
+| unlinked | 28 | 2234.17 | 494.11 | 1.306 | 1.50e-06 |
+
+| Task | Edit | Training | First | Second | Paired | All four | Flip | Stable | Sets | Codes | Intact | Kept | Gained | Lost | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| total | four | 1242 | 1102 | 1091 | 916 | 806 | 172 | 331 | 23 | 0 | 995 | 544 | 0 | 0 | 451 |
+| total | mean | 1305 | 1129 | 1082 | 920 | 814 | 181 | 329 | 25 | 2 | 995 | 548 | 33 | 29 | 447 |
+| total | scale | 1418 | 1142 | 1092 | 930 | 808 | 181 | 327 | 23 | 2 | 995 | 545 | 41 | 40 | 450 |
+| total | pairs | 1316 | 1137 | 1091 | 932 | 825 | 188 | 337 | 25 | 2 | 995 | 557 | 43 | 30 | 438 |
+| total | separate | 1326 | 1136 | 1092 | 928 | 819 | 186 | 332 | 28 | 2 | 995 | 553 | 41 | 32 | 442 |
+| total | unlinked | 1327 | 1139 | 1092 | 931 | 818 | 183 | 332 | 27 | 3 | 995 | 553 | 38 | 29 | 442 |
+| parcel | four | 246 | 239 | 225 | 180 | 144 | 1 | 53 | 0 | 0 | 284 | 123 | 0 | 0 | 161 |
+| parcel | mean | 268 | 248 | 216 | 168 | 138 | 2 | 45 | 0 | 0 | 284 | 118 | 12 | 17 | 166 |
+| parcel | scale | 351 | 254 | 218 | 167 | 133 | 1 | 45 | 0 | 0 | 284 | 113 | 9 | 19 | 171 |
+| parcel | pairs | 275 | 249 | 219 | 170 | 139 | 3 | 47 | 0 | 0 | 284 | 119 | 12 | 16 | 165 |
+| parcel | separate | 281 | 247 | 221 | 167 | 135 | 1 | 45 | 0 | 0 | 284 | 115 | 11 | 19 | 169 |
+| parcel | unlinked | 284 | 253 | 218 | 172 | 140 | 3 | 46 | 0 | 0 | 284 | 121 | 13 | 15 | 163 |
+| inventory | four | 261 | 255 | 231 | 167 | 142 | 11 | 55 | 0 | 0 | 200 | 69 | 0 | 0 | 131 |
+| inventory | mean | 277 | 262 | 230 | 173 | 145 | 13 | 56 | 0 | 0 | 200 | 71 | 7 | 5 | 129 |
+| inventory | scale | 303 | 268 | 231 | 177 | 146 | 16 | 53 | 0 | 0 | 200 | 72 | 11 | 8 | 128 |
+| inventory | pairs | 281 | 269 | 229 | 179 | 148 | 14 | 57 | 0 | 0 | 200 | 73 | 9 | 5 | 127 |
+| inventory | separate | 285 | 269 | 231 | 178 | 146 | 15 | 54 | 0 | 0 | 200 | 72 | 9 | 6 | 128 |
+| inventory | unlinked | 283 | 268 | 229 | 174 | 144 | 14 | 55 | 0 | 0 | 200 | 69 | 6 | 6 | 131 |
+| order | four | 373 | 317 | 342 | 298 | 278 | 101 | 117 | 15 | 0 | 296 | 225 | 0 | 0 | 71 |
+| order | mean | 382 | 322 | 348 | 305 | 283 | 105 | 119 | 14 | 0 | 296 | 229 | 7 | 3 | 67 |
+| order | scale | 384 | 322 | 345 | 304 | 279 | 106 | 118 | 13 | 0 | 296 | 226 | 9 | 8 | 70 |
+| order | pairs | 381 | 323 | 347 | 305 | 283 | 107 | 120 | 14 | 0 | 296 | 228 | 9 | 6 | 68 |
+| order | separate | 381 | 324 | 345 | 304 | 284 | 107 | 120 | 16 | 0 | 296 | 230 | 9 | 4 | 66 |
+| order | unlinked | 382 | 323 | 350 | 306 | 285 | 107 | 121 | 17 | 1 | 296 | 230 | 8 | 3 | 66 |
+| route | four | 362 | 291 | 293 | 271 | 242 | 59 | 106 | 8 | 0 | 215 | 127 | 0 | 0 | 88 |
+| route | mean | 378 | 297 | 288 | 274 | 248 | 61 | 109 | 11 | 2 | 215 | 130 | 7 | 4 | 85 |
+| route | scale | 380 | 298 | 298 | 282 | 250 | 58 | 111 | 10 | 2 | 215 | 134 | 12 | 5 | 81 |
+| route | pairs | 379 | 296 | 296 | 278 | 255 | 64 | 113 | 11 | 2 | 215 | 137 | 13 | 3 | 78 |
+| route | separate | 379 | 296 | 295 | 279 | 254 | 63 | 113 | 12 | 2 | 215 | 136 | 12 | 3 | 79 |
+| route | unlinked | 378 | 295 | 295 | 279 | 249 | 59 | 110 | 10 | 2 | 215 | 133 | 11 | 5 | 82 |
+
+| Task | Edit | Rose | Ordered | Zero | Centered | Gain | Loss |
+|---|---|---:|---:|---:|---:|---:|---:|
+| total | four | 558 | 171 | 61 | 124 | 66 | 3 |
+| total | mean | 567 | 185 | 61 | 131 | 73 | 3 |
+| total | scale | 577 | 197 | 63 | 145 | 83 | 1 |
+| total | pairs | 577 | 194 | 66 | 144 | 79 | 1 |
+| total | separate | 581 | 193 | 64 | 145 | 82 | 1 |
+| total | unlinked | 576 | 192 | 63 | 140 | 80 | 3 |
+| parcel | four | 111 | 15 | 0 | 7 | 7 | 0 |
+| parcel | mean | 107 | 18 | 0 | 5 | 5 | 0 |
+| parcel | scale | 107 | 19 | 0 | 5 | 5 | 0 |
+| parcel | pairs | 108 | 18 | 0 | 5 | 5 | 0 |
+| parcel | separate | 109 | 19 | 0 | 5 | 5 | 0 |
+| parcel | unlinked | 110 | 18 | 0 | 6 | 6 | 0 |
+| inventory | four | 106 | 22 | 3 | 10 | 7 | 0 |
+| inventory | mean | 108 | 24 | 2 | 9 | 7 | 0 |
+| inventory | scale | 113 | 26 | 3 | 10 | 7 | 0 |
+| inventory | pairs | 115 | 26 | 3 | 10 | 7 | 0 |
+| inventory | separate | 118 | 26 | 3 | 11 | 8 | 0 |
+| inventory | unlinked | 113 | 26 | 3 | 10 | 7 | 0 |
+| order | four | 166 | 67 | 38 | 57 | 22 | 3 |
+| order | mean | 166 | 68 | 39 | 57 | 21 | 3 |
+| order | scale | 168 | 71 | 40 | 60 | 21 | 1 |
+| order | pairs | 167 | 72 | 41 | 63 | 23 | 1 |
+| order | separate | 166 | 70 | 40 | 63 | 24 | 1 |
+| order | unlinked | 166 | 70 | 40 | 58 | 21 | 3 |
+| route | four | 175 | 67 | 20 | 50 | 30 | 0 |
+| route | mean | 186 | 75 | 20 | 60 | 40 | 0 |
+| route | scale | 189 | 81 | 20 | 70 | 50 | 0 |
+| route | pairs | 187 | 78 | 22 | 66 | 44 | 0 |
+| route | separate | 188 | 78 | 21 | 66 | 45 | 0 |
+| route | unlinked | 187 | 78 | 20 | 66 | 46 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
