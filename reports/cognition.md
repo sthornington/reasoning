@@ -86461,6 +86461,83 @@ Internal checks hold out whole scenarios. A success requires the right sign unde
 
 Generated replies on earlier scenarios. The training formats and earlier results influenced design. The starting repair and rollback matched. Gained and Lost count changes on teacher successes relative to Start. Error checks the addition and sign reversal identities on all native traces for the panel. Memory is in MiB and milliseconds per prompt include repeats.
 
+Paired cases by task. Teacher counts use the direct budget. Change measures absolute count differences from Start with scenario resampling.
+
+| Task | Unit | Edit | Right | Teacher | Kept | Missed | Change | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parcel | answer | start | 152 | 381 | 151 | 230 | 0 | 0 | 0 |
+| parcel | answer | four | 179 | 381 | 177 | 204 | 27 | -15 | 63 |
+| parcel | answer | only | 286 | 381 | 283 | 98 | 134 | 94 | 176 |
+| parcel | answer | plus | 238 | 381 | 236 | 145 | 86 | 55 | 118 |
+| parcel | answer | neutral | 210 | 381 | 208 | 173 | 58 | 23 | 93 |
+| parcel | answer | opposite | 184 | 381 | 184 | 197 | 32 | 6 | 63 |
+| parcel | both | start | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | four | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | only | 32 | 90 | 29 | 61 | 32 | 10 | 58 |
+| parcel | both | plus | 5 | 90 | 5 | 85 | 5 | 1 | 10 |
+| parcel | both | neutral | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | opposite | 1 | 90 | 1 | 89 | 1 | 0 | 3 |
+| parcel | all | start | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | four | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | only | 6 | 26 | 4 | 22 | 6 | 0 | 14 |
+| parcel | all | plus | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | neutral | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | opposite | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| inventory | answer | start | 70 | 188 | 41 | 147 | 0 | 0 | 0 |
+| inventory | answer | four | 129 | 188 | 50 | 138 | 59 | 18 | 104 |
+| inventory | answer | only | 197 | 188 | 110 | 78 | 127 | 56 | 201 |
+| inventory | answer | plus | 183 | 188 | 102 | 86 | 113 | 61 | 172 |
+| inventory | answer | neutral | 151 | 188 | 83 | 105 | 81 | 37 | 133 |
+| inventory | answer | opposite | 125 | 188 | 65 | 123 | 55 | 15 | 99 |
+| inventory | both | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | four | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | only | 10 | 0 | 0 | 0 | 10 | 2 | 22 |
+| inventory | both | plus | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | neutral | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | opposite | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | four | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | only | 1 | 0 | 0 | 0 | 1 | 0 | 3 |
+| inventory | all | plus | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | neutral | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | opposite | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | answer | start | 174 | 376 | 166 | 210 | 0 | 0 | 0 |
+| order | answer | four | 232 | 376 | 226 | 150 | 58 | 29 | 90 |
+| order | answer | only | 277 | 376 | 271 | 105 | 103 | 74 | 133 |
+| order | answer | plus | 277 | 376 | 271 | 105 | 103 | 75 | 130 |
+| order | answer | neutral | 269 | 376 | 263 | 113 | 95 | 68 | 122 |
+| order | answer | opposite | 268 | 376 | 262 | 114 | 94 | 65 | 124 |
+| order | both | start | 1 | 82 | 1 | 81 | 0 | 0 | 0 |
+| order | both | four | 4 | 82 | 4 | 78 | 3 | -2 | 8 |
+| order | both | only | 19 | 82 | 17 | 65 | 18 | 8 | 29 |
+| order | both | plus | 19 | 82 | 17 | 65 | 18 | 6 | 31 |
+| order | both | neutral | 13 | 82 | 13 | 69 | 12 | 5 | 20 |
+| order | both | opposite | 14 | 82 | 12 | 70 | 13 | 4 | 22 |
+| order | all | start | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | four | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | only | 4 | 18 | 2 | 16 | 4 | 1 | 8 |
+| order | all | plus | 3 | 18 | 2 | 16 | 3 | 0 | 7 |
+| order | all | neutral | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | opposite | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| route | answer | start | 61 | 257 | 45 | 212 | 0 | 0 | 0 |
+| route | answer | four | 249 | 257 | 162 | 95 | 188 | 143 | 227 |
+| route | answer | only | 252 | 257 | 170 | 87 | 191 | 128 | 246 |
+| route | answer | plus | 267 | 257 | 179 | 78 | 206 | 149 | 252 |
+| route | answer | neutral | 258 | 257 | 177 | 80 | 197 | 139 | 247 |
+| route | answer | opposite | 255 | 257 | 175 | 82 | 194 | 135 | 247 |
+| route | both | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | four | 22 | 0 | 0 | 0 | 22 | 10 | 35 |
+| route | both | only | 24 | 0 | 0 | 0 | 24 | 11 | 37 |
+| route | both | plus | 28 | 0 | 0 | 0 | 28 | 13 | 42 |
+| route | both | neutral | 25 | 0 | 0 | 0 | 25 | 10 | 42 |
+| route | both | opposite | 25 | 0 | 0 | 0 | 25 | 11 | 42 |
+| route | all | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | four | 1 | 0 | 0 | 0 | 1 | 0 | 3 |
+| route | all | only | 2 | 0 | 0 | 0 | 2 | 0 | 5 |
+| route | all | plus | 1 | 0 | 0 | 0 | 1 | 0 | 3 |
+| route | all | neutral | 1 | 0 | 0 | 0 | 1 | 0 | 3 |
+| route | all | opposite | 1 | 0 | 0 | 0 | 1 | 0 | 3 |
+
 **Generated answers for replica**
 
 | Budget | Unit | Edit | Right | Teacher | Kept | Missed | Gained | Lost |
@@ -86495,6 +86572,76 @@ Generated replies on earlier scenarios. The training formats and earlier results
 | direct | all | plus | 15 | 57 | 5 | 52 | 5 | 0 |
 | direct | all | neutral | 10 | 57 | 1 | 56 | 1 | 0 |
 | direct | all | opposite | 10 | 57 | 1 | 56 | 1 | 0 |
+
+**Generated answers for reword**
+
+| Budget | Unit | Edit | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| direct | answer | start | 785 | 1249 | 684 | 565 | 0 | 0 |
+| direct | answer | four | 1000 | 1249 | 822 | 427 | 343 | 205 |
+| direct | answer | only | 1195 | 1249 | 1002 | 247 | 419 | 101 |
+| direct | answer | plus | 1145 | 1249 | 959 | 290 | 401 | 126 |
+| direct | answer | neutral | 1089 | 1249 | 917 | 332 | 386 | 153 |
+| direct | answer | opposite | 1041 | 1249 | 881 | 368 | 378 | 181 |
+| direct | flip | start | 127 | 499 | 115 | 384 | 0 | 0 |
+| direct | flip | four | 290 | 499 | 224 | 275 | 157 | 48 |
+| direct | flip | only | 478 | 499 | 332 | 167 | 252 | 35 |
+| direct | flip | plus | 420 | 499 | 303 | 196 | 223 | 35 |
+| direct | flip | neutral | 364 | 499 | 273 | 226 | 195 | 37 |
+| direct | flip | opposite | 316 | 499 | 251 | 248 | 181 | 45 |
+| direct | stable | start | 339 | 608 | 287 | 321 | 0 | 0 |
+| direct | stable | four | 443 | 608 | 357 | 251 | 174 | 104 |
+| direct | stable | only | 543 | 608 | 445 | 163 | 213 | 55 |
+| direct | stable | plus | 523 | 608 | 429 | 179 | 207 | 65 |
+| direct | stable | neutral | 465 | 608 | 385 | 223 | 188 | 90 |
+| direct | stable | opposite | 420 | 608 | 349 | 259 | 178 | 116 |
+| direct | both | start | 4 | 175 | 4 | 171 | 0 | 0 |
+| direct | both | four | 79 | 175 | 41 | 134 | 39 | 2 |
+| direct | both | only | 167 | 175 | 72 | 103 | 70 | 2 |
+| direct | both | plus | 117 | 175 | 61 | 114 | 59 | 2 |
+| direct | both | neutral | 96 | 175 | 50 | 125 | 49 | 3 |
+| direct | both | opposite | 99 | 175 | 53 | 122 | 52 | 3 |
+| direct | all | start | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | all | four | 7 | 47 | 5 | 42 | 5 | 0 |
+| direct | all | only | 34 | 47 | 10 | 37 | 10 | 0 |
+| direct | all | plus | 19 | 47 | 8 | 39 | 8 | 0 |
+| direct | all | neutral | 18 | 47 | 7 | 40 | 7 | 0 |
+| direct | all | opposite | 18 | 47 | 7 | 40 | 7 | 0 |
+
+**Generated answers for paired**
+
+| Budget | Unit | Edit | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| direct | answer | start | 457 | 1202 | 403 | 799 | 0 | 0 |
+| direct | answer | four | 789 | 1202 | 615 | 587 | 370 | 158 |
+| direct | answer | only | 1012 | 1202 | 834 | 368 | 519 | 88 |
+| direct | answer | plus | 965 | 1202 | 788 | 414 | 480 | 95 |
+| direct | answer | neutral | 888 | 1202 | 731 | 471 | 441 | 113 |
+| direct | answer | opposite | 832 | 1202 | 686 | 516 | 415 | 132 |
+| direct | flip | start | 56 | 478 | 54 | 424 | 0 | 0 |
+| direct | flip | four | 160 | 478 | 110 | 368 | 94 | 38 |
+| direct | flip | only | 342 | 478 | 236 | 242 | 203 | 21 |
+| direct | flip | plus | 286 | 478 | 201 | 277 | 170 | 23 |
+| direct | flip | neutral | 233 | 478 | 170 | 308 | 141 | 25 |
+| direct | flip | opposite | 193 | 478 | 142 | 336 | 118 | 30 |
+| direct | stable | start | 158 | 585 | 132 | 453 | 0 | 0 |
+| direct | stable | four | 324 | 585 | 250 | 335 | 179 | 61 |
+| direct | stable | only | 439 | 585 | 356 | 229 | 268 | 44 |
+| direct | stable | plus | 408 | 585 | 330 | 255 | 235 | 37 |
+| direct | stable | neutral | 342 | 585 | 281 | 304 | 197 | 48 |
+| direct | stable | opposite | 292 | 585 | 241 | 344 | 173 | 64 |
+| direct | both | start | 1 | 172 | 1 | 171 | 0 | 0 |
+| direct | both | four | 26 | 172 | 4 | 168 | 4 | 1 |
+| direct | both | only | 85 | 172 | 46 | 126 | 46 | 1 |
+| direct | both | plus | 52 | 172 | 22 | 150 | 22 | 1 |
+| direct | both | neutral | 38 | 172 | 13 | 159 | 13 | 1 |
+| direct | both | opposite | 40 | 172 | 13 | 159 | 13 | 1 |
+| direct | all | start | 0 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | four | 1 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | only | 13 | 44 | 6 | 38 | 6 | 0 |
+| direct | all | plus | 4 | 44 | 2 | 42 | 2 | 0 |
+| direct | all | neutral | 1 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | opposite | 1 | 44 | 0 | 44 | 0 | 0 |
 
 Teacher successes gained and lost in separate comparisons. Right counts all successes of the second model. Before and After count successes in common with the short-budget teacher. Low and High are exploratory 95% intervals on the net change from 4,000 resamples of the eight scenarios within each task. Up and Down count scenarios with a positive or negative net change. Each total includes 32 scenarios.
 
@@ -86540,6 +86687,86 @@ Teacher successes gained and lost in separate comparisons. Right counts all succ
 | replica | route | both | four | plus | 51 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | replica | route | both | neutral | plus | 51 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | replica | route | both | opposite | plus | 51 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reword | total | answer | four | only | 1195 | 1249 | 822 | 1002 | 247 | 261 | 81 | 180 | 120 | 242 | 25 | 7 |
+| reword | total | answer | four | plus | 1145 | 1249 | 822 | 959 | 290 | 158 | 21 | 137 | 95 | 182 | 26 | 3 |
+| reword | total | answer | neutral | plus | 1145 | 1249 | 917 | 959 | 290 | 64 | 22 | 42 | 20 | 65 | 16 | 5 |
+| reword | total | answer | opposite | plus | 1145 | 1249 | 881 | 959 | 290 | 117 | 39 | 78 | 40 | 117 | 16 | 7 |
+| reword | total | both | four | only | 167 | 175 | 41 | 72 | 103 | 51 | 20 | 31 | 8 | 56 | 11 | 3 |
+| reword | total | both | four | plus | 117 | 175 | 41 | 61 | 114 | 31 | 11 | 20 | 2 | 39 | 10 | 2 |
+| reword | total | both | neutral | plus | 117 | 175 | 50 | 61 | 114 | 16 | 5 | 11 | 0 | 22 | 6 | 2 |
+| reword | total | both | opposite | plus | 117 | 175 | 53 | 61 | 114 | 19 | 11 | 8 | -6 | 21 | 5 | 3 |
+| reword | parcel | answer | four | only | 314 | 381 | 220 | 311 | 70 | 110 | 19 | 91 | 64 | 117 | 8 | 0 |
+| reword | parcel | answer | four | plus | 270 | 381 | 220 | 268 | 113 | 51 | 3 | 48 | 27 | 69 | 7 | 0 |
+| reword | parcel | answer | neutral | plus | 270 | 381 | 244 | 268 | 113 | 35 | 11 | 24 | 8 | 41 | 6 | 1 |
+| reword | parcel | answer | opposite | plus | 270 | 381 | 224 | 268 | 113 | 63 | 19 | 44 | 15 | 76 | 6 | 1 |
+| reword | parcel | both | four | only | 41 | 90 | 0 | 36 | 54 | 36 | 0 | 36 | 20 | 56 | 8 | 0 |
+| reword | parcel | both | four | plus | 14 | 90 | 0 | 14 | 76 | 14 | 0 | 14 | 5 | 23 | 5 | 0 |
+| reword | parcel | both | neutral | plus | 14 | 90 | 5 | 14 | 76 | 12 | 3 | 9 | 0 | 18 | 4 | 1 |
+| reword | parcel | both | opposite | plus | 14 | 90 | 2 | 14 | 76 | 14 | 2 | 12 | 3 | 21 | 4 | 0 |
+| reword | inventory | answer | four | only | 258 | 216 | 84 | 152 | 64 | 84 | 16 | 68 | 28 | 108 | 7 | 1 |
+| reword | inventory | answer | four | plus | 231 | 216 | 84 | 135 | 81 | 52 | 1 | 51 | 27 | 77 | 8 | 0 |
+| reword | inventory | answer | neutral | plus | 231 | 216 | 118 | 135 | 81 | 22 | 5 | 17 | 4 | 31 | 6 | 1 |
+| reword | inventory | answer | opposite | plus | 231 | 216 | 101 | 135 | 81 | 41 | 7 | 34 | 13 | 56 | 6 | 1 |
+| reword | inventory | both | four | only | 36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reword | inventory | both | four | plus | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reword | inventory | both | neutral | plus | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reword | inventory | both | opposite | plus | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reword | order | answer | four | only | 328 | 378 | 323 | 323 | 55 | 30 | 30 | 0 | -24 | 28 | 3 | 5 |
+| reword | order | answer | four | plus | 339 | 378 | 323 | 335 | 43 | 24 | 12 | 12 | -6 | 30 | 4 | 2 |
+| reword | order | answer | neutral | plus | 339 | 378 | 336 | 335 | 43 | 3 | 4 | -1 | -7 | 5 | 2 | 3 |
+| reword | order | answer | opposite | plus | 339 | 378 | 339 | 335 | 43 | 4 | 8 | -4 | -12 | 5 | 1 | 4 |
+| reword | order | both | four | only | 41 | 85 | 41 | 36 | 49 | 15 | 20 | -5 | -20 | 10 | 3 | 3 |
+| reword | order | both | four | plus | 50 | 85 | 41 | 47 | 38 | 17 | 11 | 6 | -10 | 22 | 5 | 2 |
+| reword | order | both | neutral | plus | 50 | 85 | 45 | 47 | 38 | 4 | 2 | 2 | -4 | 8 | 2 | 1 |
+| reword | order | both | opposite | plus | 50 | 85 | 51 | 47 | 38 | 5 | 9 | -4 | -15 | 6 | 1 | 3 |
+| reword | route | answer | four | only | 295 | 274 | 195 | 216 | 58 | 37 | 16 | 21 | -5 | 46 | 7 | 1 |
+| reword | route | answer | four | plus | 305 | 274 | 195 | 221 | 53 | 31 | 5 | 26 | 4 | 49 | 7 | 1 |
+| reword | route | answer | neutral | plus | 305 | 274 | 219 | 221 | 53 | 4 | 2 | 2 | 0 | 5 | 2 | 0 |
+| reword | route | answer | opposite | plus | 305 | 274 | 217 | 221 | 53 | 9 | 5 | 4 | -4 | 14 | 3 | 1 |
+| reword | route | both | four | only | 49 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reword | route | both | four | plus | 47 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reword | route | both | neutral | plus | 47 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reword | route | both | opposite | plus | 47 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | total | answer | four | only | 1012 | 1202 | 615 | 834 | 368 | 318 | 99 | 219 | 142 | 294 | 24 | 5 |
+| paired | total | answer | four | plus | 965 | 1202 | 615 | 788 | 414 | 201 | 28 | 173 | 121 | 226 | 26 | 3 |
+| paired | total | answer | neutral | plus | 965 | 1202 | 731 | 788 | 414 | 74 | 17 | 57 | 33 | 82 | 18 | 2 |
+| paired | total | answer | opposite | plus | 965 | 1202 | 686 | 788 | 414 | 137 | 35 | 102 | 65 | 141 | 21 | 3 |
+| paired | total | both | four | only | 85 | 172 | 4 | 46 | 126 | 46 | 4 | 42 | 19 | 67 | 12 | 1 |
+| paired | total | both | four | plus | 52 | 172 | 4 | 22 | 150 | 22 | 4 | 18 | 5 | 31 | 8 | 1 |
+| paired | total | both | neutral | plus | 52 | 172 | 13 | 22 | 150 | 9 | 0 | 9 | 3 | 16 | 5 | 0 |
+| paired | total | both | opposite | plus | 52 | 172 | 13 | 22 | 150 | 11 | 2 | 9 | 3 | 16 | 5 | 0 |
+| paired | parcel | answer | four | only | 286 | 381 | 177 | 283 | 98 | 135 | 29 | 106 | 55 | 162 | 8 | 0 |
+| paired | parcel | answer | four | plus | 238 | 381 | 177 | 236 | 145 | 62 | 3 | 59 | 29 | 87 | 7 | 0 |
+| paired | parcel | answer | neutral | plus | 238 | 381 | 208 | 236 | 145 | 38 | 10 | 28 | 8 | 49 | 5 | 1 |
+| paired | parcel | answer | opposite | plus | 238 | 381 | 184 | 236 | 145 | 71 | 19 | 52 | 24 | 83 | 7 | 1 |
+| paired | parcel | both | four | only | 32 | 90 | 0 | 29 | 61 | 29 | 0 | 29 | 9 | 52 | 6 | 0 |
+| paired | parcel | both | four | plus | 5 | 90 | 0 | 5 | 85 | 5 | 0 | 5 | 1 | 10 | 3 | 0 |
+| paired | parcel | both | neutral | plus | 5 | 90 | 0 | 5 | 85 | 5 | 0 | 5 | 1 | 10 | 3 | 0 |
+| paired | parcel | both | opposite | plus | 5 | 90 | 1 | 5 | 85 | 5 | 1 | 4 | 0 | 10 | 2 | 0 |
+| paired | inventory | answer | four | only | 197 | 188 | 50 | 110 | 78 | 84 | 24 | 60 | 22 | 97 | 7 | 0 |
+| paired | inventory | answer | four | plus | 183 | 188 | 50 | 102 | 86 | 57 | 5 | 52 | 36 | 73 | 8 | 0 |
+| paired | inventory | answer | neutral | plus | 183 | 188 | 83 | 102 | 86 | 21 | 2 | 19 | 10 | 29 | 8 | 0 |
+| paired | inventory | answer | opposite | plus | 183 | 188 | 65 | 102 | 86 | 42 | 5 | 37 | 22 | 54 | 8 | 0 |
+| paired | inventory | both | four | only | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | inventory | both | four | plus | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | inventory | both | neutral | plus | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | inventory | both | opposite | plus | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | order | answer | four | only | 277 | 376 | 226 | 271 | 105 | 76 | 31 | 45 | 11 | 74 | 6 | 2 |
+| paired | order | answer | four | plus | 277 | 376 | 226 | 271 | 105 | 61 | 16 | 45 | 9 | 81 | 6 | 1 |
+| paired | order | answer | neutral | plus | 277 | 376 | 263 | 271 | 105 | 10 | 2 | 8 | 0 | 18 | 3 | 1 |
+| paired | order | answer | opposite | plus | 277 | 376 | 262 | 271 | 105 | 15 | 6 | 9 | -4 | 23 | 4 | 1 |
+| paired | order | both | four | only | 19 | 82 | 4 | 17 | 65 | 17 | 4 | 13 | 2 | 24 | 6 | 1 |
+| paired | order | both | four | plus | 19 | 82 | 4 | 17 | 65 | 17 | 4 | 13 | 1 | 26 | 5 | 1 |
+| paired | order | both | neutral | plus | 19 | 82 | 13 | 17 | 65 | 4 | 0 | 4 | 0 | 10 | 2 | 0 |
+| paired | order | both | opposite | plus | 19 | 82 | 12 | 17 | 65 | 6 | 1 | 5 | 1 | 10 | 3 | 0 |
+| paired | route | answer | four | only | 252 | 257 | 162 | 170 | 87 | 23 | 15 | 8 | -14 | 36 | 3 | 3 |
+| paired | route | answer | four | plus | 267 | 257 | 162 | 179 | 78 | 21 | 4 | 17 | -1 | 40 | 5 | 2 |
+| paired | route | answer | neutral | plus | 267 | 257 | 177 | 179 | 78 | 5 | 3 | 2 | 0 | 5 | 2 | 0 |
+| paired | route | answer | opposite | plus | 267 | 257 | 175 | 179 | 78 | 9 | 5 | 4 | -2 | 13 | 2 | 1 |
+| paired | route | both | four | only | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | route | both | four | plus | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | route | both | neutral | plus | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | route | both | opposite | plus | 28 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 The choice term is half of Plus minus Opposite on the native traces. Change a fact while asking about the affected record and again while asking about the other record. Relevant is the mean signed response aligned with the correct change. Other is the mean absolute response to the irrelevant change. Wins counts relevant responses larger than the absolute irrelevant response out of 192 contrasts.
 
@@ -86565,6 +86792,26 @@ The choice term is half of Plus minus Opposite on the native traces. Change a fa
 | replica | route | neutral | 1.95466 | 0.31986 | 187 |
 | replica | route | plus | 1.95568 | 0.31391 | 190 |
 | replica | route | opposite | 1.95364 | 0.33230 | 183 |
+| reword | parcel | choice term | 0.54254 | 0.56118 | 94 |
+| reword | parcel | only | 1.32132 | 0.36751 | 181 |
+| reword | parcel | neutral | 1.48652 | 1.35117 | 103 |
+| reword | parcel | plus | 2.02906 | 0.93221 | 163 |
+| reword | parcel | opposite | 0.94398 | 1.86232 | 34 |
+| reword | inventory | choice term | 0.44502 | 0.41851 | 80 |
+| reword | inventory | only | 1.08353 | 0.39889 | 134 |
+| reword | inventory | neutral | 0.94453 | 0.88974 | 92 |
+| reword | inventory | plus | 1.38955 | 0.64223 | 125 |
+| reword | inventory | opposite | 0.49951 | 1.26798 | 44 |
+| reword | order | choice term | 0.02688 | 0.07190 | 50 |
+| reword | order | only | 1.34193 | 0.40992 | 183 |
+| reword | order | neutral | 2.20500 | 0.61788 | 182 |
+| reword | order | plus | 2.23188 | 0.63122 | 183 |
+| reword | order | opposite | 2.17812 | 0.61256 | 182 |
+| reword | route | choice term | -0.08399 | 0.08581 | 37 |
+| reword | route | only | 1.12872 | 0.23426 | 165 |
+| reword | route | neutral | 1.75873 | 0.32704 | 177 |
+| reword | route | plus | 1.67474 | 0.29817 | 178 |
+| reword | route | opposite | 1.84271 | 0.37852 | 175 |
 
 | Panel | Edit | KV | Device | Buffers | RSS | ms | Error |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -86574,6 +86821,12 @@ The choice term is half of Plus minus Opposite on the native traces. Change a fa
 | replica | plus | 15.00 | 807.35 | 987.12 | 866.8 | 15.92 | 9.54e-07 |
 | replica | neutral | 15.00 | 807.35 | 987.12 | 866.9 | 15.88 | 9.54e-07 |
 | replica | opposite | 15.00 | 807.35 | 987.12 | 866.9 | 15.83 | 9.54e-07 |
+| reword | start | 15.00 | 807.35 | 987.12 | 866.7 | 16.44 | 9.54e-07 |
+| reword | four | 15.00 | 807.35 | 987.12 | 866.6 | 16.10 | 9.54e-07 |
+| reword | only | 15.00 | 807.35 | 987.12 | 866.3 | 15.53 | 9.54e-07 |
+| reword | plus | 15.00 | 807.35 | 987.12 | 866.3 | 15.49 | 9.54e-07 |
+| reword | neutral | 15.00 | 807.35 | 987.12 | 866.6 | 15.51 | 9.54e-07 |
+| reword | opposite | 15.00 | 807.35 | 987.12 | 866.4 | 15.65 | 9.54e-07 |
 
 **spared53** has 1,161,256,192 model and adapter parameters. The comparison is stored separately. Rows and coefficients count the final input projections. File includes the entire comparison, Total adds the model and adapter. These counts exclude the executable. The largest absolute projection of a new row on the protected command inputs is 7.59e-07. Only replaces the original output, so a small projection alone cannot establish command preservation.
 

@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[At 540 MB the five-row edit kept 963 of the teacher’s 1,233 correct answers, up from 797.](#does-the-record-choice-still-help-at-540-mb)** It still missed 123 of 185 complete sets. The benefit of switching on the learned choice was concentrated in two numerical tasks. A new test reverses a possible shortcut without changing any answer.
+**[The 565 MB model kept 834 of the teacher’s 1,202 correct decisions across both phrasings, up from 615.](#does-the-five-row-gain-survive-both-phrasings)** Requiring eight decisions right both ways raised the shared count from four to 46 of 172 sets. All four earlier successes were lost. The clearest gains were on parcels, inventory and ordering.
 
 ## How the student reached 712.7 MB
+
+**[At 540 MB the five-row edit kept 963 of the teacher’s 1,233 correct answers, up from 797.](#does-the-record-choice-still-help-at-540-mb)** It still missed 123 of 185 complete sets. The benefit of switching on the learned choice was concentrated in two numerical tasks. A new test reverses a possible shortcut without changing any answer.
 
 **[Five learned projections raised the 565 MB model from 1,025 to 1,181 correct generated replies.](#does-the-learned-record-choice-improve-generated-replies)** It kept 71 of the short-budget 120B teacher’s 185 complete sets, up from 12. It still missed 248 teacher answers on this familiar wording. Turning off record selection in a separate combined version cost 52 shared successes.
 
@@ -3063,6 +3065,31 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Does the five-row gain survive both phrasings?
+
+**Yes for many individual answers. The 565 MB replacement also lost all four complete sets the earlier repair shared with the teacher.** Requiring success on both phrasings reveals how much of the improvement came from solving different problems. We scored the same 1,536 decisions twice, each time in a separate prompt. The student had to get both right to earn credit. The short-budget 120B teacher did that on 1,202 decisions.
+
+| Teacher successes kept | Earlier repair | Five rows alone | Combined | Teacher |
+|---|---:|---:|---:|---:|
+| Familiar wording | 816 | 985 | 966 | 1,233 |
+| Reworded | 822 | 1,002 | 959 | 1,249 |
+| Both phrasings | 615 | 834 | 788 | 1,202 |
+| Complete sets in both phrasings | 4 | 46 | 22 | 172 |
+| Complete across all three response codes too | 0 | 6 | 2 | 44 |
+
+On the reworded questions alone the five-row version gained 261 teacher successes and lost 81. Across both phrasings it gained 318 and lost 99, for a net gain of 219. The exploratory 95% interval was 142 to 294 from resampling scenarios within tasks. The combined version lost fewer (28) and gained fewer (201). Within the combined version, reactivating the choice row from zero gained 74 and lost 17. All independent replies and traces passed rollback checks.
+
+| Task in both phrasings | Earlier shared | Five rows shared | Teacher | Net change | Exploratory 95% interval |
+|---|---:|---:|---:|---:|---:|
+| Parcel | 177 | 283 | 381 | +106 | +55 to +162 |
+| Inventory | 50 | 110 | 188 | +60 | +22 to +97 |
+| Ordering | 226 | 271 | 376 | +45 | +11 to +74 |
+| Routes | 162 | 170 | 257 | +8 | −14 to +36 |
+
+Ordering provides evidence beyond the two numerical tasks. The route result is inconclusive. Of the 46 complete sets shared with the teacher, 29 were parcel and 17 ordering. The 24-token teacher solved no complete inventory or route sets under both phrasings. It gives us no measure of full-set conservation on those tasks. The student itself completed 10 inventory and 24 route sets under both phrasings.
+
+The [full comparison](reports/cognition.md#can-the-student-learn-the-two-records-and-the-choice-between-them) includes the neutral and reversed controls. The design drew on earlier results from these scenarios. Rewording retains the same numerical patterns, so a [separate test](ACTIVATIONS.md#can-changing-the-final-digits-fool-the-five-row-selector) changes those patterns. Independent reasoning and tool trials are still required.
 
 ### Does the record choice still help at 540 MB?
 
