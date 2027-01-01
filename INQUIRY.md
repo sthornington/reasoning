@@ -2601,6 +2601,16 @@ Compared with Guide, Evidence gained two searches by correcting the first source
 
 On the separate 24-token direct-answer draws, Evidence solved 204 and 213 of 384 questions. Guide solved 201 and 213. Requiring all four related answers to be right, Evidence solved three sets on the first draw and two on the second. Guide solved four and two.
 
+### Do the actual search losses follow the same pattern?
+
+**We cannot tell from the single-prompt replay.** We presented all 192 original opening requests to Zero and Guide individually and exchanged the output of layer 22. In the original serving runs 186 requests began with a source call from both files. The individual replays disagreed with those first sources 10 times for Zero and nine times for Guide.
+
+Twelve requests switched between catalog and web calls when we changed from Zero to Guide in the serving runs. Only **two of the twelve** switches repeated at both endpoints of the individual replay. Of four lost teacher searches that began with a source error, just one reproduced the switch. Neither the earlier positions alone nor the final position alone reproduced that one change.
+
+Changing from Guide to Evidence switched the source on three requests during serving. Those changes accounted for two regained searches and one loss. **None of the three switches repeated** when we replayed each request individually.
+
+The [extra-card experiment](#where-does-the-model-decide-to-skip-the-lookup) changes the input while keeping the model fixed. The actual search losses followed a weight change with the input held fixed. The two effects require separate tests. The serving runs themselves repeated exactly. The cause of the difference between batched serving and the single-prompt replay is unresolved.
+
 ### Did the edit change the choice between lookup sources?
 
 **The students usually answered before looking anything up.** We tested 24 matched triplets describing 12 subjects. Every prompt required a lookup. In each triplet, changing one name made a supplied card relevant, so the next step should change from a catalog lookup to a web lookup. Changing a single month digit instead should leave the catalog request in place.

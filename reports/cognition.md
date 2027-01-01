@@ -73281,6 +73281,10 @@ The four middle columns are mean absolute contributions to the change in logit d
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Held | zero | guide | 72 | 0.01446 | 0.01187 | 0.00997 | 0.00813 | 0 | 0 | 0 | inconclusive |
 | Held | guide | evidence | 72 | 0.01364 | 0.00876 | 0.00763 | 0.00716 | 0 | 0 | 0 | inconclusive |
+| Search A | zero | guide | 72 | 0.01177 | 0.01177 | 0.00658 | 0.00701 | 2 | 1 | 1 | inconclusive |
+| Search B | zero | guide | 120 | 0.01049 | 0.00966 | 0.00691 | 0.00754 | 1 | 1 | 1 | inconclusive |
+| Search A | guide | evidence | 72 | 0.01255 | 0.00745 | 0.00856 | 0.00618 | 2 | 2 | 2 | inconclusive |
+| Search B | guide | evidence | 120 | 0.01003 | 0.00675 | 0.00735 | 0.00602 | 2 | 0 | 0 | inconclusive |
 
 On held evidence histories, Name measures the increase in WEB over FACT preference when the catalog card becomes relevant. Month measures the same increase for an observation that leaves the card missing. Contrast subtracts Month from Name. Triplets counts all three opening tokens correct out of 24. Subjects requires success on both questions for each of 12 subjects.
 
@@ -73319,6 +73323,33 @@ Unrestricted first-token counts for these 72 prompts. All require a lookup. YES 
 | guide | evidence | earlier | 3 | 0 | 60 | 9 | 0 |
 | guide | evidence | last | 3 | 0 | 60 | 9 | 0 |
 | guide | evidence | all | 3 | 0 | 60 | 9 | 0 |
+
+Correct first token on search prompts or correct arithmetic preference on fixed work. A correct opening token does not establish a completed search or an independent answer.
+
+| Panel | From | To | Count | Original | System | Question | Closing | Earlier | Last | All |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Search A | zero | guide | 72 | 57 | 58 | 58 | 57 | 57 | 58 | 57 |
+| Search B | zero | guide | 120 | 68 | 68 | 68 | 68 | 66 | 68 | 67 |
+| Search A | guide | evidence | 72 | 57 | 57 | 58 | 57 | 57 | 57 | 57 |
+| Search B | guide | evidence | 120 | 67 | 69 | 67 | 65 | 68 | 67 | 67 |
+
+Among 186 requests where both serving runs called a source first, the single-prompt replay disagreed with zero on 10 and with guide on 9. The table restricts attribution to first calls that switched between sources and agreed at both endpoints. Lost and Gained require a teacher success and a source error for the failing file.
+
+| From | To | Outcome | Served switches | Reproduced | Earlier | Last |
+|---|---|---|---:|---:|---:|---:|
+| zero | guide | all | 12 | 2 | 1 | 1 |
+| zero | guide | lost | 4 | 1 | 0 | 0 |
+| zero | guide | gained | 3 | 0 | 0 | 0 |
+| zero | guide | other | 5 | 1 | 1 | 1 |
+
+Among 187 requests where both serving runs called a source first, the single-prompt replay disagreed with guide on 9 and with evidence on 8. The table restricts attribution to first calls that switched between sources and agreed at both endpoints. Lost and Gained require a teacher success and a source error for the failing file.
+
+| From | To | Outcome | Served switches | Reproduced | Earlier | Last |
+|---|---|---|---:|---:|---:|---:|
+| guide | evidence | all | 3 | 0 | 0 | 0 |
+| guide | evidence | lost | 1 | 0 | 0 | 0 |
+| guide | evidence | gained | 2 | 0 | 0 | 0 |
+| guide | evidence | other | 0 | 0 | 0 | 0 |
 
 **Does one more irrelevant card trigger an answer?** [Protocol](ACTIVATIONS.md#can-an-irrelevant-third-card-make-the-student-answer-early). The card-specific prediction passed. All prompts require a lookup. Zero saw two cards, an extra unrelated card or an equally long service note with the same name, month and number as the extra card. First and Last specify where the new record appears relative to the two cards. Held originally had the extra card first. Search B originally had two. Each row uses the same 72 prompts within the panel.
 
