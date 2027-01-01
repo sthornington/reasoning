@@ -903,6 +903,7 @@ def sequence_jobs():
                             import dense_three_confirm as confirm_gate
                             import dense_three_coverage as three_coverage
                             import dense_three_delivery as three_delivery
+                            import dense_three_depth_tools as depth_evidence
                             import dense_three_depth_trial as depth_three
                             import dense_three_gain as three_gain
                             import dense_three_gate as three_gate
@@ -1952,6 +1953,7 @@ def sequence_jobs():
                                             yield from shelves[:-1]
                                             yield from depth_three.jobs()
                                             yield shelves[-1]
+                                            yield from depth_evidence.jobs()
                                             yield from card_checks[4:6]
                                             yield from swaps[4:]
                                             yield from lookup_trial.jobs(lookup_trace.SMALL, lookup_trial.service.SERVED)

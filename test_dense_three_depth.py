@@ -63,3 +63,18 @@ class DepthTests(TestCase):
         self.assertRaises(ValueError, t.program, 11)
         self.assertRaises(ValueError, t.deployment, "other")
         self.assertRaises(ValueError, f.plan, None, [13, 14])
+
+    def test_evidence_stage_is_isolated_and_uses_renumbered_blocks(self):
+        import dense_three_depth_tools as tools
+
+        for n in f.COUNTS:
+            self.assertIn(f"l_out-{25 - n}", tools.source(n))
+            self.assertIn("llama_tokenize(", tools.source(n))
+        stage = tools.stage()
+        self.assertEqual(stage.ORDER, tools.ORDER)
+        self.assertEqual(stage.b.PAD, t.ORIGINAL)
+        self.assertNotEqual(stage.ROOT, tools.original.ROOT)
+        self.assertNotEqual(stage.b.PAD, tools.original.b.PAD)
+        self.assertIs(stage.Engine, tools.Engine)
+        self.assertIs(stage.b.adapter, tools.adapter)
+        self.assertRaises(ValueError, tools.source, 1)

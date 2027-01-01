@@ -1,6 +1,7 @@
 """Distinguish training predictions of block importance from physical outcomes."""
 
 import dense_three_bridge_report as br
+import dense_three_depth_tools as tools
 import dense_three_depth_trial as trial
 from dense_channel_report import table
 from followups import row
@@ -12,6 +13,32 @@ TITLE = "**Can we remove later blocks once the premise signal has a direct path?
 def milestones():
     yield f.READY
     yield trial.marker(trial.RESET)
+    yield tools.stage().marker(trial.RESET)
+
+
+def evidence():
+    stage = tools.stage()
+    if not stage.marker(trial.RESET).exists():
+        return []
+    stage.checked(trial.RESET)
+    goal = tools.s.source.previous.mm.entry.dense_report.teacher()[1]
+    outcomes, rows, hits = {}, [], {}
+    for key in tools.ORDER[:-1]:
+        scores, seq, doc, sec, _ = stage.checked(key)
+        hits[key] = [scores[u] & goal[u] for u in ("search", "reading")]
+        values = [
+            x
+            for a, base in zip(hits[key], hits[trial.ORIGINAL], strict=True)
+            for x in (len(a), len(a - base), len(base - a))
+        ]
+        rows.append(row(key, *values, f"{sec:.2f}"))
+        outcomes[key] = br.steps.stages(seq, doc, goal["search"], hits[key][0])
+    return [
+        "Independent tool use after the physical cuts. Original uses the expanded 2.28B fit. Each turn has 24 tokens. Gains and losses refer to the same 188 searches and 48 readings solved by the teacher. Restoring the original reproduced the exact requests and answers.",
+        "",
+        *table("File/Search/Gained/Lost/Reading/Gained/Lost/Seconds", rows, 1),
+        *br.steps.report(outcomes, trial.ORIGINAL),
+    ]
 
 
 def generated():
@@ -118,4 +145,5 @@ def report():
             2,
         ),
         *generated(),
+        *evidence(),
     ]

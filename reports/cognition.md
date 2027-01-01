@@ -74226,6 +74226,62 @@ Forced choices on saved layer 13 inputs. Each row has 96 prompts, 48 matched pai
 | review | control | order | 63 | 96 | 96 | 33 | 63 | 12 |
 | review | control | route | 39 | 96 | 96 | 25 | 39 | 1 |
 
+Independent generation on the previously inspected 384 prompts, capped at 24 tokens. Each deployment uses 2,278,843,904 parameters and 1,097,903,760 bytes. Timing includes repeats. Resident memory and registered buffers are in MiB. The prior run and its rollback must reproduce the original connection exactly.
+
+| Fit | Valid | Cutoff | Correct | Reversals | Four | Twelve | ms per request | Peak RSS | GPU buffers | All buffers |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| prior | 384 | 0 | 241 | 59 | 18 | 4 | 24.56 | 1374.7 | 1358.56 | 1538.33 |
+| instruction | 384 | 0 | 247 | 58 | 22 | 6 | 24.64 | 1374.8 | 1358.56 | 1538.33 |
+| premise | 384 | 0 | 307 | 128 | 42 | 7 | 24.90 | 1374.7 | 1358.56 | 1538.33 |
+| control | 384 | 0 | 229 | 60 | 23 | 4 | 24.98 | 1374.8 | 1358.56 | 1538.33 |
+| zero | 384 | 0 | 200 | 19 | 0 | 0 | 24.53 | 1374.7 | 1358.56 | 1538.33 |
+| reverse | 384 | 0 | 29 | 0 | 0 | 0 | 24.43 | 1374.7 | 1358.56 | 1538.33 |
+| both | 384 | 0 | 353 | 161 | 73 | 20 | 24.53 | 1374.8 | 1358.56 | 1538.33 |
+
+| Fit | parcel | inventory | order | route |
+|---|---:|---:|---:|---:|
+| prior | 9 | 0 | 9 | 0 |
+| instruction | 9 | 0 | 13 | 0 |
+| premise | 16 | 3 | 11 | 12 |
+| control | 7 | 1 | 13 | 2 |
+| zero | 0 | 0 | 0 | 0 |
+| reverse | 0 | 0 | 0 | 0 |
+| both | 16 | 15 | 24 | 18 |
+
+Successes shared with the 120B teacher. The changes compare the combined fit against each reference on teacher successes. The 95% ranges resample whole problems within families.
+
+| Fit | Answers | Reversals | Four | Twelve |
+|---|---:|---:|---:|---:|
+| 120B | 380 | 188 | 92 | 28 |
+| prior | 241 | 59 | 18 | 4 |
+| instruction | 247 | 58 | 22 | 6 |
+| premise | 305 | 126 | 42 | 7 |
+| control | 228 | 60 | 23 | 4 |
+| zero | 200 | 19 | 0 | 0 |
+| reverse | 28 | 0 | 0 | 0 |
+| both | 351 | 159 | 72 | 19 |
+
+| Reference | Unit | Gained | Lost | Net | Low | High |
+|---|---|---:|---:|---:|---:|---:|
+| prior | answer | 121 | 11 | 110 | 82 | 137 |
+| prior | reversal | 101 | 1 | 100 | 76 | 122 |
+| prior | four | 54 | 0 | 54 | 41 | 66 |
+| instruction | answer | 114 | 10 | 104 | 80 | 127 |
+| instruction | reversal | 101 | 0 | 101 | 77 | 124 |
+| instruction | four | 50 | 0 | 50 | 37 | 63 |
+| premise | answer | 53 | 7 | 46 | 31 | 61 |
+| premise | reversal | 34 | 1 | 33 | 22 | 44 |
+| premise | four | 30 | 0 | 30 | 20 | 40 |
+| control | answer | 128 | 5 | 123 | 91 | 155 |
+| control | reversal | 101 | 2 | 99 | 75 | 123 |
+| control | four | 50 | 1 | 49 | 36 | 62 |
+| zero | answer | 165 | 14 | 151 | 132 | 168 |
+| zero | reversal | 140 | 0 | 140 | 121 | 157 |
+| zero | four | 72 | 0 | 72 | 61 | 83 |
+| reverse | answer | 350 | 27 | 323 | 285 | 356 |
+| reverse | reversal | 159 | 0 | 159 | 139 | 176 |
+| reverse | four | 72 | 0 | 72 | 61 | 83 |
+
 **Can we remove later blocks once the premise signal has a direct path?** [Protocol](ACTIVATIONS.md#can-we-remove-later-blocks-once-the-premise-signal-has-a-direct-path). Keep minimizes the largest relative change among candidates that have an equal-cost control. Cost maximizes it at the selected size. The ratios measure squared norms of summed updates on the original training states. New states after removal can differ. Layer numbers start at zero.
 
 | File | Removed | Parameters | Bytes | Common | Premise | Rule | Interaction | Tool |

@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[The 2.28B student retained 72 of the teacher’s 92 complete sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18 on the same problems](#did-the-single-connection-work-on-fresh-problems).** We trained four [layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help) on a wider range of teacher examples. At the same file size, the student retained 159 of 188 correct premise changes. This test reused familiar task templates. [Independent search remains a major gap](#did-the-connection-repair-independent-tool-use).
+
 **[The 2.28B student kept 18 of the 120B teacher’s 92 complete sets on a fresh draw, up from zero](#did-the-single-connection-work-on-fresh-problems).** A single connection from [layer 13](#does-separating-the-instruction-from-the-answer-code-help) raised correct premise changes from 17 to 59 of the teacher’s 188. The teacher had 768 tokens per prompt and the student had 24. The gains came from parcel comparisons and ordering. [A follow-up on saved activations](#what-went-wrong-on-inventory-and-routing) points to a way to improve the other two families.
 
 **[A single new connection took the 2.28B student from zero to 57 of the teacher’s 184 complete sets](#can-the-student-use-its-own-signal-without-a-second-model).** Four channels in [layer 13](#does-separating-the-instruction-from-the-answer-code-help) send one number straight to the final layer. It costs 11,280 bytes and requires a custom runner. Every reply was valid. All the new complete sets were in parcel comparisons and ordering. Inventory and routing stayed at zero. These two panels helped us design the method.
@@ -2692,6 +2694,26 @@ Every file returned 768 valid replies. Restoring the original layout reproduced 
 The [controlled exchange](#where-did-the-useful-calculation-lose-its-effect) predicted 58 sets for the primary connection from first tokens alone. Independent generation retained 57. The student had 24 tokens per response. The reference used up to 768. These tests measure short-answer behavior, with no evidence of equivalent longer reasoning or tool use.
 
 **Deployment cost.** The connection adds 2,816 parameters and 11,280 bytes, bringing the weights to 2,278,843,904 parameters and 1,097,903,760 bytes. On the GB10 the runtime reported 1,538.33 MiB of buffers, including 1,358.56 MiB on CUDA. Peak host process memory was 1,374.9 MiB. The measurements overlap. Single-request generation took 19.00 seconds for 800 requests including 32 repeats, compared with 19.16 seconds for the midpoint. A single timing run cannot establish a speed improvement. This implementation has not been tested on a Mac. [See the protocol](ACTIVATIONS.md#can-a-single-model-deliver-its-own-layer-13-signal-at-the-output) and [all controls](reports/cognition.md).
+
+### Did the broader teacher fit work in the deployed student?
+
+**Yes, on familiar tasks.** We changed the projections feeding four layer 13 neurons. We kept the number of parameters, file size and strength of the connection to the final layer fixed. A single reloaded 2.28B student generated each answer with no evaluator hints or teacher input. All seven conditions returned 384 valid replies, and restoring the original reproduced every reply.
+
+| Teacher successes retained | Answers of 380 | Premise changes of 188 | Complete sets of 92 | All twelve of 28 |
+|---|---:|---:|---:|---:|
+| Original connection | 241 | 59 | 18 | 4 |
+| Expanded instruction and code | 247 | 58 | 22 | 6 |
+| Expanded premise alone | 305 | 126 | 42 | 7 |
+| Half the added problems given inverted premise labels | 228 | 60 | 23 | 4 |
+| Expanded fit, connection zero | 200 | 19 | 0 | 0 |
+| Expanded fit, connection reversed | 28 | 0 | 0 | 0 |
+| Expanded fit, connection active | 351 | 159 | 72 | 19 |
+
+The combined edit gained 54 teacher-complete sets over the previous connection and lost none. Resampling the 32 underlying problems within task families gave a 95% range from 41 to 66 additional sets. The same edit lost 11 previously correct teacher answers and one premise change. In total it missed 29 answers, 29 premise changes, 20 complete sets and nine entire problems that the teacher solved.
+
+Against the task key, the combined edit got 353 of 384 prompts right, including two teacher errors. It solved 73 sets of four, comprising 16 parcel comparisons, 15 inventory, 24 ordering and 18 routing. The 120B teacher had 768 tokens per prompt and the student had 24. Timed generation with repeats averaged 24.53 ms per request on the GB10. The student used 1,097,903,760 bytes of weights and 1,538 MiB of registered inference buffers. It still needs the custom inference runner.
+
+**What this establishes.** The [broader training set](#what-went-wrong-on-inventory-and-routing) included two different draws of the same templates. We had inspected the test problems before designing this change. The result measures independent generation on a development comparison. We still need independent evidence on different wording, structure, tool calls and judgments. The [controlled inventory test](ACTIVATIONS.md#can-the-student-subtract-when-comparing-the-shelves-would-fail) addresses the most obvious shortcut. A separate [physical reduction](ACTIVATIONS.md#can-we-remove-later-blocks-once-the-premise-signal-has-a-direct-path) compares a 2.01B and a 1.82B version with equal-size controls.
 
 ### How did the connection compare with larger files on the same runner?
 
