@@ -8953,3 +8953,7 @@ Common preserves the total boost in the linear approximation while removing the 
 Build with `python3 -B dense_three_alphabet_runner.py`, fit with `./run-block-cut --alphabet-fit CUT` and run `dense_three_alphabet_trial.py CUT PANEL` under the local campaign. All activation records, learned projections and generated replies stay local.
 
 After the first 515 MB results, separate invalid replies by the first generated token. Count exact matches to the required token, the other token in the requested alphabet and all others. Use only full replies for retention. Test the same edit on the 240 existing evidence sessions with the original source and reading controls using `dense_three_alphabet_tools.py`. Compare Zero, Requested, Common and a repeat of Zero. Require restoration of complete requests, outputs and histories.
+
+### Does a comparison fitted to two records transfer to one?
+
+First collect the block 13 normalized inputs, gate and value features on 1,152 separate single-record calibration questions with `dense_three_blend_capture.py`. The generator, seed and changed surface wording come from the existing offset experiment. Check prompt separation from the single-record transfer set, both two-record evaluation descriptions, all four calibration descriptions and the protected command histories. Rebuild the physical model, reproduce the sampled rows and verify the model files. This capture can be paired with the teacher’s existing intervention measurements on the same training scenarios. No evaluation answers enter the capture.

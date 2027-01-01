@@ -206,6 +206,20 @@ def independent(c, runtime):
     ]
 
 
+def actions(doc, labels):
+    from collections import Counter
+
+    counts = Counter(
+        case["actions"][0][0] for key in labels for case in doc[key]["rows"]
+    )
+    return [
+        counts["web"],
+        counts["facts"],
+        counts["invalid"],
+        sum(n for k, n in counts.items() if k not in ("web", "facts", "invalid")),
+    ]
+
+
 def evidence(c):
     z = tools.stage(c)
     z.checked(fit.RESET)
@@ -213,9 +227,10 @@ def evidence(c):
         1
     ]
     before = z.checked(fit.BASE)[0]
-    rows = []
+    rows, first = [], []
     for a in tools.ORDER[:-1]:
-        hits = z.checked(a)[0]
+        hits, _, doc, *_ = z.checked(a)
+        first.append(row(a, *actions(doc, [k for k, _ in z.s.PANELS])))
         for k in ("search", "reading"):
             if teacher[k] is None:
                 raise ValueError("Missing reference sessions")
@@ -224,6 +239,9 @@ def evidence(c):
         "**Search and reading.** The same weights ran complete evidence sessions and matched reading controls with the existing search interface. Restoration reproduced both histories and replies. Gains and losses use the same direct teacher successes as Zero.",
         "",
         *table("Task/Write/Right/Teacher/Kept/Missed/Gained/Lost", rows, 2),
+        "First actions across both panels. A valid call can still request the wrong evidence.",
+        "",
+        *table("Write/Web/Facts/Invalid/Other parsed action", first, 1),
     ]
 
 

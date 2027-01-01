@@ -90,6 +90,17 @@ class AlphabetTests(unittest.TestCase):
             self.assertIn(t.runner.native(t.runner.LOGIC).BUILD, jobs[1].requires)
         self.assertEqual(len(set(r.milestones())), 10)
 
+    def test_first_tool_action_only(self):
+        doc = {
+            "part": {
+                "rows": [
+                    {"actions": [[k], ["invalid"]]}
+                    for k in ("invalid", "facts", "web", "web", "answer")
+                ]
+            }
+        }
+        self.assertEqual(r.actions(doc, ["part"]), [2, 1, 1, 1])
+
     def test_compiled_program_has_no_format_flag(self):
         for k in t.runner.KINDS:
             code = t.runner.program(k)

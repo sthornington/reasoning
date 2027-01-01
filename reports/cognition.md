@@ -86999,6 +86999,63 @@ The choice term is half of Plus minus Opposite on the native traces. Change a fa
 | reword | neutral | 15.00 | 807.35 | 987.12 | 866.6 | 15.51 | 9.54e-07 |
 | reword | opposite | 15.00 | 807.35 | 987.12 | 866.4 | 15.65 | 9.54e-07 |
 
+Earlier transfer problems. Separate inference using one saved factorization per run. The full and restored files reproduced Joint exactly. Sign compares with Joint. Same counts exact token records. Error is relative to Joint’s signal norm.
+
+| File | Error | Sign | Same |
+|---|---:|---:|---:|
+| original | 0.00000 | 1152 | 1152 |
+| start | 0.54067 | 888 | 807 |
+| four | 2.46184 | 606 | 583 |
+| only | 2.23232 | 636 | 598 |
+| plus | 3.73025 | 630 | 596 |
+| neutral | 3.22268 | 630 | 593 |
+| opposite | 3.38974 | 626 | 586 |
+
+Right includes all cases. Kept, Missed, Gained and Lost refer to teacher successes. Changes compare with Joint. The final column counts all correct Joint decisions lost, including those the teacher missed.
+
+| Unit | File | Right | Teacher | Kept | Missed | Gained | Lost | All Joint losses |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| answer | original | 747 | 848 | 574 | 274 | 0 | 0 | 0 |
+| answer | start | 678 | 848 | 542 | 306 | 75 | 107 | 167 |
+| answer | four | 626 | 848 | 490 | 358 | 139 | 223 | 316 |
+| answer | only | 583 | 848 | 412 | 436 | 108 | 270 | 338 |
+| answer | plus | 611 | 848 | 454 | 394 | 126 | 246 | 325 |
+| answer | neutral | 619 | 848 | 464 | 384 | 132 | 242 | 320 |
+| answer | opposite | 635 | 848 | 478 | 370 | 137 | 233 | 315 |
+| reversal | original | 198 | 280 | 144 | 136 | 0 | 0 | 0 |
+| reversal | start | 147 | 280 | 115 | 165 | 26 | 55 | 91 |
+| reversal | four | 89 | 280 | 69 | 211 | 28 | 103 | 151 |
+| reversal | only | 52 | 280 | 32 | 248 | 15 | 127 | 177 |
+| reversal | plus | 71 | 280 | 47 | 233 | 17 | 114 | 162 |
+| reversal | neutral | 78 | 280 | 58 | 222 | 20 | 106 | 155 |
+| reversal | opposite | 97 | 280 | 68 | 212 | 24 | 100 | 145 |
+| both | original | 66 | 113 | 50 | 63 | 0 | 0 | 0 |
+| both | start | 45 | 113 | 36 | 77 | 11 | 25 | 32 |
+| both | four | 23 | 113 | 17 | 96 | 9 | 42 | 54 |
+| both | only | 9 | 113 | 9 | 104 | 6 | 47 | 63 |
+| both | plus | 18 | 113 | 15 | 98 | 8 | 43 | 58 |
+| both | neutral | 23 | 113 | 19 | 94 | 11 | 42 | 57 |
+| both | opposite | 29 | 113 | 20 | 93 | 10 | 40 | 53 |
+| complete | original | 15 | 29 | 10 | 19 | 0 | 0 | 0 |
+| complete | start | 6 | 29 | 3 | 26 | 2 | 9 | 11 |
+| complete | four | 4 | 29 | 2 | 27 | 2 | 10 | 13 |
+| complete | only | 1 | 29 | 1 | 28 | 1 | 10 | 15 |
+| complete | plus | 4 | 29 | 3 | 26 | 2 | 9 | 14 |
+| complete | neutral | 3 | 29 | 3 | 26 | 2 | 9 | 14 |
+| complete | opposite | 5 | 29 | 2 | 27 | 2 | 10 | 13 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| replication | original | 1275917568 | 589681444 | 15.00 | 830.43 | 1010.20 | 889.5 | 15.24 |
+| replication | start | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.3 | 15.45 |
+| replication | four | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.3 | 14.97 |
+| replication | only | 1219666176 | 565443364 | 15.00 | 807.35 | 987.12 | 866.1 | 15.02 |
+| replication | plus | 1219666176 | 565533476 | 15.00 | 807.35 | 987.12 | 866.4 | 14.75 |
+| replication | neutral | 1219666176 | 565533476 | 15.00 | 807.35 | 987.12 | 866.4 | 15.00 |
+| replication | opposite | 1219666176 | 565533476 | 15.00 | 807.35 | 987.12 | 866.3 | 15.02 |
+
 **spared53** has 1,161,256,192 model and adapter parameters. The comparison is stored separately. Rows and coefficients count the final input projections. File includes the entire comparison, Total adds the model and adapter. These counts exclude the executable. The largest absolute projection of a new row on the protected command inputs is 7.59e-07. Only replaces the original output, so a small projection alone cannot establish command preservation.
 
 | Edit | Rows | Coefficients | File bytes | Total bytes |
@@ -88163,6 +88220,25 @@ Runtime memory is in MiB. Milliseconds per input include traces and repeats.
 | replication | requested | 15.00 | 759.45 | 939.22 | 818.2 | 14.30 |
 | replication | common | 15.00 | 759.45 | 939.22 | 818.5 | 14.34 |
 | replication | opposite | 15.00 | 759.45 | 939.22 | 818.3 | 13.91 |
+
+**Search and reading.** The same weights ran complete evidence sessions and matched reading controls with the existing search interface. Restoration reproduced both histories and replies. Gains and losses use the same direct teacher successes as Zero.
+
+| Task | Write | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| search | zero | 0 | 188 | 0 | 188 | 0 | 0 |
+| reading | zero | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | requested | 0 | 188 | 0 | 188 | 0 | 0 |
+| reading | requested | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | common | 0 | 188 | 0 | 188 | 0 | 0 |
+| reading | common | 0 | 48 | 0 | 48 | 0 | 0 |
+
+First actions across both panels. A valid call can still request the wrong evidence.
+
+| Write | Web | Facts | Invalid | Other parsed action |
+|---|---:|---:|---:|---:|
+| zero | 0 | 0 | 240 | 0 |
+| requested | 0 | 0 | 240 | 0 |
+| common | 0 | 0 | 240 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

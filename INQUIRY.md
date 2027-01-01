@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[A 45 KB edit raised the 515 MB student from 428 to 712 of the teacher’s 1,202 correct decisions across both phrasings.](#what-did-the-answer-format-hide-at-515-mb)** The same comparison produced more usable answers. The earlier 540 MB model kept 707, including 209 that the smaller model still missed.
+**[A 45 KB edit raised the 515 MB student from 428 to 712 of the teacher’s 1,202 correct decisions across both phrasings.](#what-did-the-answer-format-hide-at-515-mb)** The same comparison produced more usable answers. The earlier 540 MB model kept 707, including 209 that the smaller model still missed. All 240 search and reading sessions failed on the first action.
 
 ## How the student reached 712.7 MB
 
@@ -3099,6 +3099,8 @@ We trained two projections to predict whether a prompt requests words or letters
 **Where the next error occurs.** On reworded prompts, invalid answers fell from 623 to 247. All 247 started with a token from the requested pair. In 184 cases the first token was correct but the full response failed. We give these replies zero credit. A follow-up should test when to stop without truncating longer work or tool calls.
 
 **Transfer to single-record questions was limited.** Without any refitting, the projection increased valid replies from 775 to 1,065 and correct replies from 408 to 558 of 1,152. It retained 413 of the teacher’s 848 answers, gaining 96 and losing none relative to the zero change. But the comparison itself had the correct sign on just 602 prompts. The model kept 27 of 280 teacher reversals, eight of 113 sets covering both directions, and none of 29 sets across all three codes. Even perfect delivery of those signs would leave a large reasoning gap.
+
+**Tool use failed before the first request.** The 120B teacher solved 188 of 192 searches and all 48 reading controls. Neither the 515 MB baseline nor either output boost solved any. All 240 first actions were invalid in each condition. The learned format edit did change the outputs, so the shared zero score is insufficient evidence that the tool pathway is intact. The tool rollback reproduced complete histories. The 96 command histories protected during fitting did not guarantee useful behavior on these cases.
 
 The new file contains 1,102,855,424 body and adapter parameters plus a 1,036,324-byte comparison and output projection. Total size is 515,256,100 bytes. The runner reported 759.45 MiB on device and 14.94 to 16.46 ms per input including repeats and traces. Restoring the zero edit reproduced every baseline reply and signal. See the [measurements](reports/cognition.md#can-the-smaller-student-learn-which-alphabet-to-use) and [intervention protocol](ACTIVATIONS.md#can-the-smaller-student-learn-which-alphabet-to-use).
 
