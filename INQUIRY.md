@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[One value at block 13 restored 155 of 157 lost answers, at the cost of all 269 gains.](#did-the-first-comparison-explain-the-lost-answers)** Swapping the value the other way kept 573 of the direct 120B teacher’s 848 successes. That requires a second run. The [589.6 MB student on its own](#did-the-saved-weights-retain-more-of-the-teachers-reasoning) still keeps 551.
+**[On fresh problems the weight edit kept 770 of 1,240 teacher successes, up from 672.](#did-the-ordering-gain-survive-a-change-in-what-mattered)** Ordering accounted for the entire net improvement. Inventory lost 55. On the earlier problems [one student now computes the swapped comparison in a single pass](#can-the-student-make-the-same-comparison-on-its-own), keeping 574 of 848 teacher successes.
 
 ## How the student reached 712.7 MB
+
+**[One value at block 13 restored 155 of 157 lost answers, at the cost of all 269 gains.](#did-the-first-comparison-explain-the-lost-answers)** Swapping the value the other way kept 573 of the direct 120B teacher’s 848 successes. That requires a second run. The [589.6 MB student on its own](#did-the-saved-weights-retain-more-of-the-teachers-reasoning) still keeps 551.
 
 **[The 120B teacher solved all 768 comparison prompts with deliberation.](#could-the-student-copy-what-the-teacher-learned-by-thinking-longer)** Training on its final answers left the student at 404. In [a separate test of the learned weights](#how-much-does-the-parcel-comparison-affect-other-tasks), we can now measure how much learning one task changes the student’s response to another.
 
@@ -3008,9 +3010,62 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Did the ordering gain survive a change in what mattered?
+
+**On 32 new scenarios Ridge kept 770 of 1,240 teacher successes, up from 672 for Late.** The net gain was 98. Ordering alone contributed 99. The comparison gained 306 answers and lost 208 on the questions the teacher solved. Both students use 589.6 MB.
+
+The 1,536 questions gave two independent pieces of evidence. For instance, changing a weight might matter when asking about the first parcel and be irrelevant when asking about the other. We held the change fixed and asked both questions before and after it. A complete set requires all four answers under both instructions. Each of the 32 scenarios contributes 48 related prompts. We froze these students before making the new problems.
+
+| Task | Direct 120B correct of 384 | Late kept | Ridge kept | Net change with 95% range | Complete sets kept by Ridge of those solved by the teacher |
+|---|---:|---:|---:|---:|---:|
+| Parcels | 383 | 256 | 283 | +27 [0, 56] | 6 of 94 |
+| Inventory | 209 | 106 | 51 | −55 [−64, −44] | 0 of 0 |
+| Ordering | 384 | 195 | 294 | +99 [41, 150] | 36 of 96 |
+| Routes | 264 | 115 | 142 | +27 [3, 52] | 0 of 1 |
+| Total | 1,240 | 672 | 770 | +98 | 42 of 191 |
+
+The ranges resample all eight scenarios per task as whole units. The teacher’s 24-token answers give us very little evidence on complete inventory or route sets. Across all questions, including teacher errors, Late answered 838 correctly and Ridge answered 986. **Ridge lost both complete sets that Late had kept** and gained 42 others. Requiring all three answer codes reduced retention to 11 of 62 teacher successes.
+
+Ridge changed its answer on 127 of 768 pairs where it should have stayed put, up from 118 for Late. The count rose by 24 on parcels, fell by 22 on inventory, stayed level on ordering and rose by seven on routes. Invalid replies do not count as reversals. We also require correct answers on both sides, which Ridge achieved on 423 stable pairs, up from 346.
+
+**What did the four-block cut cost?** The uncut 712.7 MB version with the same comparison kept 752 teacher successes. The smaller file kept 744 of those, lost eight and gained 26. On complete sets it lost three and gained two. Both kept the same 11 sets across all three answer codes. The comparison includes the repair after the cut.
+
+| Deployment measure | 19 blocks | 15 blocks |
+|---|---:|---:|
+| Model and adapter parameters | 1,541,373,184 | 1,275,917,568 |
+| Bytes including output file | 712,737,884 | 589,591,324 |
+| Device buffers in MiB | 951.87 | 830.43 |
+| Attention cache in MiB | 19 | 15 |
+| Peak process RSS in MiB | 1,006.8 | 889.6 |
+| Milliseconds per prompt on GB10 | 19.79 | 16.07 |
+
+These are single runs with tracing and 24 tokens per answer. The memory figures can overlap. The file shrank by 17.3% and measured time per prompt fell by 18.8%.
+
+The [protocol](ACTIVATIONS.md#can-the-student-tell-when-the-same-evidence-change-should-be-ignored) fixes the relevance test. The [detailed counts](reports/cognition.md#can-the-student-tell-when-the-same-evidence-change-should-be-ignored) track the remaining controls and the final reopening of Late.
+
+### Can the student make the same comparison on its own?
+
+**One forward pass per token kept 574 of 848 teacher successes.** The [earlier swap](#did-the-first-comparison-explain-the-lost-answers) needed another model run to reach 573. The single-pass version, Joint, kept 25 teacher successes Ridge had missed and lost two that Ridge had kept. It uses a custom decoder and 90,120 extra bytes. This comparison reuses the 32 problems that motivated the change.
+
+Instead of loading Ridge, we stored the differences between Late and Ridge in four gate rows and four value rows. The decoder reads the block 13 input and computes how those eight rows would change the signal sent directly to the final block. It does that only when choosing the first token. Late’s original computations still supply the attention cache and the rest of the response.
+
+| Model | Additional bytes over Late | Correct of 1,152 | Teacher successes kept of 848 | Four answers of 113 | Twelve answers of 29 |
+|---|---:|---:|---:|---:|---:|
+| Late | 0 | 600 | 439 | 2 | 0 |
+| Ridge | 0 | 722 | 551 | 49 | 10 |
+| Late given Ridge’s signal | Requires a second run | 745 | 573 | 51 | 10 |
+| Joint, eight rows | 90,120 | 747 | 574 | 50 | 10 |
+| Pairs, three rows | 33,800 | 550 | 407 | 1 | 0 |
+
+Joint matched 1,143 of 1,152 signal polarities and 1,138 complete replies from the two-run swap. The difference in the signals was 2.22% of the Ridge signal norm. The zeroed control reproduced all 1,152 Late replies and signals. At 589,681,444 bytes including the output file, Joint took 15.72 ms per request in this run. The zeroed control took 15.48 ms. The runner reported 830.43 MiB of device buffers and a 15 MiB attention cache in both runs. These timings include tracing. One run cannot resolve small speed differences.
+
+**A smaller approximation failed.** Two opposing gate directions and one mean value direction came within 6.42% of the gate weight changes and 12.93% of the value weight changes by relative norm. Yet the comparison sign agreed with Ridge only 592 times. Small errors in these particular weight differences were a poor guide to the effect on answers.
+
+The [protocol](ACTIVATIONS.md#can-one-model-reproduce-the-swapped-comparison) separates the gates and values. The [measurement log](reports/cognition.md#can-one-model-reproduce-the-swapped-comparison) tracks controls and the separate relevance and tool tests.
+
 ### Did the first comparison explain the lost answers?
 
-**One number at block 13 controlled most of the tradeoff.** The [four-row edit](#did-the-saved-weights-retain-more-of-the-teachers-reasoning) gained 269 teacher-correct answers and lost 157. We reran the same 1,152 prompts, substituting the other student’s comparison value at the first step only. Each student finished its own answer. The direct 120B teacher answered 848 of those prompts correctly.
+**One number at block 13 controlled most of the tradeoff.** The [change from Late to Ridge](#did-the-saved-weights-retain-more-of-the-teachers-reasoning) gained 269 teacher-correct answers and lost 157. We reran the same 1,152 prompts, substituting the other student’s comparison value at the first step only. Each student finished its own answer. The direct 120B teacher answered 848 of those prompts correctly.
 
 | Student generating the reply | First comparison from | Teacher successes kept of 848 | Earlier losses recovered of 157 | New gains kept of 269 | Shared successes kept of 282 |
 |---|---|---:|---:|---:|---:|
@@ -3081,6 +3136,8 @@ The 120B teacher and all students had 24 tokens per answer. Each column counts o
 | Rest, remaining 72 | 496 | 103 | 25 | 3 |
 | Random, 24 dimensions | 522 | 106 | 36 | 6 |
 | Null, common offset only | 507 | 107 | 25 | 2 |
+
+**Which weights changed?** All five sorted fits share the same four gate rows. Only four value rows vary among them. Comparing Late with Ridge changes both groups, eight rows in total. The [one-pass test](ACTIVATIONS.md#can-one-model-reproduce-the-swapped-comparison) separates their contributions.
 
 **What did sorting add?** First beat Random by nine four-answer sets, gaining 18 and losing nine. First and Ridge each retained ten twelve-answer sets but disagreed on four of them. All five new fits use the same storage. They differ in which directions were allowed to shape four value rows during fitting.
 

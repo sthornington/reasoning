@@ -979,6 +979,7 @@ def sequence_jobs():
                             import dense_three_key_lock as key_lock
                             import dense_three_key_trace as key_trace
                             import dense_three_key_trial as key_trial
+                            import dense_three_local_trial as local_skip
                             import dense_three_logic_trial as logic_delivery
                             import dense_three_mode_cause as handoff
                             import dense_three_mode_trial as modes
@@ -2248,7 +2249,15 @@ def sequence_jobs():
                                             yield contributions.fit.job()
                                             yield from handoff.jobs()
                                             yield from crossed_modes.cases.jobs()
-                                            yield from crossed_modes.jobs()
+                                            yield local_skip.runner.job()
+                                            yield local_skip.fit.job()
+                                            crossed_tests = tuple(crossed_modes.jobs())
+                                            local_tests = tuple(local_skip.jobs(local_skip.REPLAY))
+                                            yield from crossed_tests[:3]
+                                            yield from local_tests[:3]
+                                            yield from crossed_tests[3:]
+                                            yield from local_tests[3:]
+                                            yield from local_skip.jobs(local_skip.CROSS)
                                             yield from delivery_gap.jobs(delivery_gap.STOCK)
                                             yield from late_repair.jobs(late_repair.STOCK)
                                             yield from late_transfer.jobs()
@@ -2258,6 +2267,7 @@ def sequence_jobs():
                                             yield from delivery_tools.jobs()
                                             yield from late_repair.jobs(late_repair.TOOLS)
                                             yield from modes.jobs(modes.TOOLS)
+                                            yield from local_skip.jobs(local_skip.TOOLS)
                                             yield from contributions.jobs(contributions.TOOLS)
                                             yield from removal_transfer.jobs(removal_transfer.KNOWN)
                                             yield from removal_transfer.jobs(removal_transfer.CHANGED)

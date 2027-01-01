@@ -18,6 +18,7 @@ UNITS = ("answer", "flip", "stable", "joined", "both", "all")
 
 def milestones():
     yield data.DEST
+    yield trial.marker(fit.FULL)
     yield trial.marker(fit.RESET)
 
 
@@ -71,7 +72,7 @@ def measure(qs, records):
 def compare(qs, answers, signals):
     scores = {a: measure(qs, items) for a, items in answers.items()}
     target = scores[TEACHER][0]
-    rows, overlap, paired, transfer = [], [], [], []
+    rows, overlap, paired, transfer, errors = [], [], [], [], []
     for a, (out, spurious) in scores.items():
         rows.append(row(a, *(len(out[k]) for k in UNITS), len(spurious)))
         if a == TEACHER:
@@ -103,6 +104,8 @@ def compare(qs, answers, signals):
         (fit.NULL, fit.FIRST),
         (fit.BASE, fit.FULL),
     ]:
+        if a not in scores or b not in scores:
+            continue
         for k in UNITS:
             first, second = scores[a][0][k], scores[b][0][k]
             transfer.append(
@@ -117,7 +120,21 @@ def compare(qs, answers, signals):
                 )
             )
         for family in data.panel.FAMILIES:
-            for k in ("joined", "both"):
+            old_errors, new_errors = (
+                {t for t in scores[x][1] if t[0] == family} for x in (a, b)
+            )
+            errors.append(
+                row(
+                    family,
+                    a,
+                    b,
+                    len(old_errors),
+                    len(new_errors),
+                    len(new_errors - old_errors),
+                    len(old_errors - new_errors),
+                )
+            )
+            for k in ("answer", "joined", "both"):
                 scope = {t for t in target[k] if t[0] == family}
                 old = scope & scores[a][0][k]
                 new = scope & scores[b][0][k]
@@ -153,15 +170,20 @@ def compare(qs, answers, signals):
         *table(
             "Task/Unit/From/To/Teacher/Before/After/Gained/Lost/Net/Low/High", paired, 4
         ),
+        "False flips among 192 stable pairs per task, including cases the teacher missed. An invalid response does not count as a false flip or as a correct stable pair.",
+        "",
+        *table("Task/From/To/Before/After/New/Removed", errors, 3),
     ]
 
 
 def report():
     p = trial.PANEL
-    if not data.DEST.exists() or not trial.marker(fit.RESET).exists():
+    if not data.DEST.exists() or not trial.marker(fit.FULL).exists():
         return []
     z = trial.stage()
-    z.checked(p, fit.RESET)
+    complete = trial.marker(fit.RESET).exists()
+    if complete:
+        z.checked(p, fit.RESET)
     qs = data.questions()
     answers = {
         TEACHER: [
@@ -175,7 +197,7 @@ def report():
     cost.trial, cost.gain = z, z.gain
     signals = {}
     runtime = []
-    for a in trial.ORDER[:-1]:
+    for a in trial.ORDER[:-1] if complete else trial.ORDER[:3]:
         items, h, sec, rss = z.checked(p, a)
         signals[a] = h
         answers[a] = prev.direct.score.bridge.decode(qs, items)
@@ -185,7 +207,12 @@ def report():
         "",
         '<a id="' + ANCHOR + '"></a>',
         "",
-        "Previously unseen matched questions with independent generation. Reopening Late reproduced every response and comparison. Ridge19 is the uncut 19-block parent of Ridge.",
+        "Previously unseen matched questions with independent generation. Ridge19 is the uncut 19-block parent of Ridge. "
+        + (
+            "Reopening Late reproduced every response and comparison."
+            if complete
+            else "Interim results. The additional controls and final reopening of Late are pending."
+        ),
         "",
         *compare(qs, answers, signals),
         *cost.cost_table(runtime),

@@ -80228,6 +80228,111 @@ Model and adapter parameters. File bytes include the command head and output vec
 | replication | random | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.2 | 15.95 |
 | replication | null | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.3 | 16.39 |
 
+**Can the student tell when the same evidence change should be ignored?** [Protocol](ACTIVATIONS.md#can-the-student-tell-when-the-same-evidence-change-should-be-ignored).
+
+<a id="can-the-student-tell-when-the-same-evidence-change-should-be-ignored"></a>
+
+Previously unseen matched questions with independent generation. Ridge19 is the uncut 19-block parent of Ridge. Interim results. The additional controls and final reopening of Late are pending.
+
+Each of 32 scenarios contributes 48 prompts. Flip and Stable count correct pairs out of 768. Joined requires both pairs for the same evidence change. Both requires Joined for both instructions out of 384. All requires both instructions and three answer codes out of 128. False flips count changes between valid choices on the stable pairs.
+
+| File | Answer | Flip | Stable | Joined | Both | All | False flips |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 1240 | 502 | 612 | 489 | 191 | 62 | 16 |
+| late | 838 | 155 | 346 | 70 | 2 | 0 | 118 |
+| ridge19 | 966 | 235 | 413 | 112 | 43 | 11 | 118 |
+| ridge | 986 | 242 | 423 | 114 | 42 | 11 | 127 |
+
+Teacher successes. Signal uses the block 13 comparison. Kept uses the completed reply. Gains and losses compare with Late.
+
+| File | Unit | Teacher | Signal | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| late | answer | 1240 | 697 | 672 | 568 | 0 | 0 |
+| late | flip | 502 | 149 | 134 | 368 | 0 | 0 |
+| late | stable | 612 | 286 | 272 | 340 | 0 | 0 |
+| late | joined | 489 | 83 | 65 | 424 | 0 | 0 |
+| late | both | 191 | 3 | 2 | 189 | 0 | 0 |
+| late | all | 62 | 0 | 0 | 62 | 0 | 0 |
+| ridge19 | answer | 1240 | 788 | 752 | 488 | 296 | 216 |
+| ridge19 | flip | 502 | 238 | 230 | 272 | 143 | 47 |
+| ridge19 | stable | 612 | 323 | 305 | 307 | 149 | 116 |
+| ridge19 | joined | 489 | 118 | 109 | 380 | 83 | 39 |
+| ridge19 | both | 191 | 44 | 43 | 148 | 43 | 2 |
+| ridge19 | all | 62 | 11 | 11 | 51 | 11 | 0 |
+| ridge | answer | 1240 | 788 | 770 | 470 | 306 | 208 |
+| ridge | flip | 502 | 238 | 234 | 268 | 147 | 47 |
+| ridge | stable | 612 | 323 | 313 | 299 | 155 | 114 |
+| ridge | joined | 489 | 118 | 111 | 378 | 87 | 41 |
+| ridge | both | 191 | 44 | 42 | 149 | 42 | 2 |
+| ridge | all | 62 | 11 | 11 | 51 | 11 | 0 |
+
+All cases including teacher errors. Ridge19 and Ridge have identical comparison weights and signals.
+
+| From | To | Unit | Before | Kept | Lost | Gained |
+|---|---|---|---:|---:|---:|---:|
+| ridge19 | ridge | answer | 966 | 951 | 15 | 35 |
+| ridge19 | ridge | flip | 235 | 230 | 5 | 12 |
+| ridge19 | ridge | stable | 413 | 404 | 9 | 19 |
+| ridge19 | ridge | joined | 112 | 107 | 5 | 7 |
+| ridge19 | ridge | both | 43 | 40 | 3 | 2 |
+| ridge19 | ridge | all | 11 | 11 | 0 | 0 |
+| late | ridge | answer | 838 | 582 | 256 | 404 |
+| late | ridge | flip | 155 | 88 | 67 | 154 |
+| late | ridge | stable | 346 | 207 | 139 | 216 |
+| late | ridge | joined | 70 | 24 | 46 | 90 |
+| late | ridge | both | 2 | 0 | 2 | 42 |
+| late | ridge | all | 0 | 0 | 0 | 11 |
+
+Within teacher successes by task. Low and High are the middle 95% of the net change from resampling eight whole scenarios within each task.
+
+| Task | Unit | From | To | Teacher | Before | After | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parcel | answer | ridge19 | ridge | 383 | 284 | 283 | 0 | 1 | -1 | -3 | 0 |
+| parcel | joined | ridge19 | ridge | 190 | 20 | 18 | 0 | 2 | -2 | -6 | 0 |
+| parcel | both | ridge19 | ridge | 94 | 6 | 6 | 0 | 0 | 0 | 0 | 0 |
+| inventory | answer | ridge19 | ridge | 209 | 52 | 51 | 0 | 1 | -1 | -3 | 0 |
+| inventory | joined | ridge19 | ridge | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | ridge19 | ridge | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | answer | ridge19 | ridge | 384 | 298 | 294 | 1 | 5 | -4 | -11 | 1 |
+| order | joined | ridge19 | ridge | 192 | 86 | 85 | 2 | 3 | -1 | -7 | 5 |
+| order | both | ridge19 | ridge | 96 | 37 | 36 | 2 | 3 | -1 | -7 | 5 |
+| route | answer | ridge19 | ridge | 264 | 118 | 142 | 25 | 1 | 24 | 12 | 36 |
+| route | joined | ridge19 | ridge | 97 | 3 | 8 | 5 | 0 | 5 | 1 | 10 |
+| route | both | ridge19 | ridge | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parcel | answer | late | ridge | 383 | 256 | 283 | 56 | 29 | 27 | 0 | 56 |
+| parcel | joined | late | ridge | 190 | 20 | 18 | 15 | 17 | -2 | -24 | 27 |
+| parcel | both | late | ridge | 94 | 2 | 6 | 6 | 2 | 4 | -6 | 18 |
+| inventory | answer | late | ridge | 209 | 106 | 51 | 27 | 82 | -55 | -64 | -44 |
+| inventory | joined | late | ridge | 10 | 1 | 0 | 0 | 1 | -1 | -3 | 0 |
+| inventory | both | late | ridge | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | answer | late | ridge | 384 | 195 | 294 | 141 | 42 | 99 | 41 | 150 |
+| order | joined | late | ridge | 192 | 39 | 85 | 64 | 18 | 46 | 6 | 88 |
+| order | both | late | ridge | 96 | 0 | 36 | 36 | 0 | 36 | 14 | 60 |
+| route | answer | late | ridge | 264 | 115 | 142 | 82 | 55 | 27 | 3 | 52 |
+| route | joined | late | ridge | 97 | 5 | 8 | 8 | 5 | 3 | -3 | 9 |
+| route | both | late | ridge | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+False flips among 192 stable pairs per task, including cases the teacher missed. An invalid response does not count as a false flip or as a correct stable pair.
+
+| Task | From | To | Before | After | New | Removed |
+|---|---|---|---:|---:|---:|---:|
+| parcel | ridge19 | ridge | 71 | 72 | 2 | 1 |
+| inventory | ridge19 | ridge | 8 | 11 | 3 | 0 |
+| order | ridge19 | ridge | 26 | 23 | 0 | 3 |
+| route | ridge19 | ridge | 13 | 21 | 9 | 1 |
+| parcel | late | ridge | 48 | 72 | 44 | 20 |
+| inventory | late | ridge | 33 | 11 | 9 | 31 |
+| order | late | ridge | 23 | 23 | 20 | 20 |
+| route | late | ridge | 14 | 21 | 21 | 14 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| crossed | late | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.5 | 16.06 |
+| crossed | ridge19 | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.8 | 19.79 |
+| crossed | ridge | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.6 | 16.07 |
+
 **Did the first comparison cause the lost teacher answers?** [Protocol](ACTIVATIONS.md#did-the-first-comparison-cause-the-lost-teacher-answers).
 
 <a id="did-the-first-comparison-cause-the-lost-teacher-answers"></a>
@@ -80301,6 +80406,62 @@ All five files reproduce Ridge outside four existing value rows. Norm is the len
 | mixed | 382.673248 | 0.000222 | 0.003596 |
 | sign | 458.426068 | 0.000221 | 0.004620 |
 | no-parcel | 174.538808 | 0.000251 | 0.001856 |
+
+**Can one model reproduce the swapped comparison?** [Protocol](ACTIVATIONS.md#can-one-model-reproduce-the-swapped-comparison).
+
+<a id="can-one-model-reproduce-the-swapped-comparison"></a>
+
+Joint stores four gate and four value changes. Pairs stores two opposing gate changes and one shared value change. Their relative weight errors are 6.42% and 12.93%. Values and Gates test the two groups in isolation. One averages the value changes. Zero uses the same runtime with a zero vector. All six use a single copy of Late. The extra parameters belong to the output file.
+
+| File | Extra parameters | Extra bytes | Total bytes |
+|---|---:|---:|---:|
+| zero | 2816 | 11272 | 589602596 |
+| joint | 22528 | 90120 | 589681444 |
+| pairs | 8448 | 33800 | 589625124 |
+| values | 11264 | 45064 | 589636388 |
+| gates | 11264 | 45064 | 589636388 |
+| one | 2816 | 11272 | 589602596 |
+
+Earlier reasoning questions. The zero control reproduced Late. Interim results. The single-group controls and final reopening are pending. Gained and Lost compare each file with Ridge on teacher successes. Right includes cases the teacher missed.
+
+| Unit | File | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| answer | ridge | 722 | 848 | 551 | 297 | 0 | 0 |
+| answer | swap | 745 | 848 | 573 | 275 | 22 | 0 |
+| answer | zero | 600 | 848 | 439 | 409 | 157 | 269 |
+| answer | joint | 747 | 848 | 574 | 274 | 25 | 2 |
+| answer | pairs | 550 | 848 | 407 | 441 | 151 | 295 |
+| reversal | ridge | 182 | 280 | 137 | 143 | 0 | 0 |
+| reversal | swap | 197 | 280 | 144 | 136 | 7 | 0 |
+| reversal | zero | 53 | 280 | 34 | 246 | 15 | 118 |
+| reversal | joint | 198 | 280 | 144 | 136 | 8 | 1 |
+| reversal | pairs | 15 | 280 | 10 | 270 | 5 | 132 |
+| both | ridge | 64 | 113 | 49 | 64 | 0 | 0 |
+| both | swap | 66 | 113 | 51 | 62 | 2 | 0 |
+| both | zero | 4 | 113 | 2 | 111 | 0 | 47 |
+| both | joint | 66 | 113 | 50 | 63 | 2 | 1 |
+| both | pairs | 1 | 113 | 1 | 112 | 0 | 48 |
+| complete | ridge | 13 | 29 | 10 | 19 | 0 | 0 |
+| complete | swap | 15 | 29 | 10 | 19 | 0 | 0 |
+| complete | zero | 0 | 29 | 0 | 29 | 0 | 10 |
+| complete | joint | 15 | 29 | 10 | 19 | 0 | 0 |
+| complete | pairs | 0 | 29 | 0 | 29 | 0 | 10 |
+
+The reference swap uses a second run. Error is the norm of the numerical difference divided by the norm of the Ridge signal. Sign counts matching polarities. Same counts identical completed token records against the swap, including termination. All counts use 1,152 prompts.
+
+| File | Error | Sign | Same |
+|---|---:|---:|---:|
+| zero | 2.37995 | 580 | 531 |
+| joint | 0.02221 | 1143 | 1138 |
+| pairs | 1.01691 | 592 | 486 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| replication | zero | 1275917568 | 589602596 | 15.00 | 830.43 | 1010.20 | 889.6 | 15.48 |
+| replication | joint | 1275917568 | 589681444 | 15.00 | 830.43 | 1010.20 | 889.4 | 15.72 |
+| replication | pairs | 1275917568 | 589625124 | 15.00 | 830.43 | 1010.20 | 889.7 | 15.68 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

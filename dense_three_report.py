@@ -46,6 +46,7 @@ import dense_three_identifier_report as identifier
 import dense_three_inventory_report as inventory
 import dense_three_key_lock_report as key_lock
 import dense_three_key_report as key_transfer
+import dense_three_local_report as local_skip
 import dense_three_logic_profile as logic_profile
 import dense_three_logic_report as logic_signals
 import dense_three_mode_report as mode_order
@@ -168,6 +169,7 @@ def milestones():
     yield from crossed_order.milestones()
     yield from mode_swap.milestones()
     yield from components.milestones()
+    yield from local_skip.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -488,4 +490,5 @@ def report():
         *crossed_order.report(),
         *mode_swap.report(),
         *components.report(),
+        *local_skip.report(),
     ]
