@@ -966,6 +966,11 @@ def sequence_jobs():
                             import dense_three_span_transfer as span_transfer
                             import dense_three_span_trial as span_trial
                             import dense_three_stop as three_stop
+                            import dense_three_topic as topic_cases
+                            import dense_three_topic_fit as topic_fit
+                            import dense_three_topic_teacher as topic_teacher
+                            import dense_three_topic_trace as topic_trace
+                            import dense_three_topic_trial as topic_trial
                             import dense_three_transfer as generalization
                             import dense_three_translate as translate_fit
                             import dense_three_translate_tools as translate_tools
@@ -2069,8 +2074,16 @@ def sequence_jobs():
                                             yield translate_fit.job()
                                             yield from translate_trial.jobs(translate_trial.DIRECT)
                                             yield from translate_tools.jobs()
+                                            yield topic_cases.job()
+                                            yield from topic_trace.jobs()
+                                            yield topic_fit.job()
                                             yield from translate_trial.jobs(translate_trial.TRANSFER)
+                                            yield from topic_trial.jobs(topic_trial.WIND)
                                             yield from drift_trial.jobs()
+                                            yield from topic_trial.jobs(topic_trial.DIRECT)
+                                            yield from topic_trial.jobs("sessions")
+                                            yield from topic_trial.jobs(topic_trial.TRANSFER)
+                                            yield topic_teacher.job()
                                             yield from drift_transfer.jobs()
                                             yield from general_tests[2:-1]
                                             yield from transplants[5:]

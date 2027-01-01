@@ -75531,6 +75531,100 @@ Training errors only. Root mean squared differences from the larger student's sc
 | matched | 0.02491 | 0.00454 | 0.07720 | 0.00564 | 0.04804 | 0.01218 |
 | shifted | 0.02538 | 0.00705 | 0.19273 | 0.01884 | 0.30137 | 0.04471 |
 
+Reinstalling the original head reproduced all 1,344 compact replies. Joint is the 1.82B reference. Throughout is the 1.54B control. Opening and Action count correct first tokens. Short and History count complete answers on 384 and 960 prompts. Stopped counts terminations across both panels.
+
+| File | Opening | Valid | Short | Action | History | Stopped |
+|---|---:|---:|---:|---:|---:|---:|
+| joint | 353 | 381 | 353 | 814 | 440 | 1304 |
+| throughout | 273 | 363 | 274 | 108 | 0 | 845 |
+| detector | 273 | 363 | 274 | 203 | 0 | 714 |
+| coordinates | 273 | 363 | 274 | 380 | 86 | 901 |
+| matched | 273 | 363 | 274 | 523 | 97 | 1312 |
+| shifted | 273 | 363 | 274 | 290 | 0 | 1329 |
+
+Retained reasoning successes. Gains and losses are among the teacher's successes, relative to Joint on the same prompts.
+
+| File | Answer | Gained | Lost | Reversal | Gained | Lost | Four | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| joint | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 |
+| throughout | 271 | 12 | 92 | 82 | 5 | 82 | 33 | 3 | 42 |
+| detector | 271 | 12 | 92 | 82 | 5 | 82 | 33 | 3 | 42 |
+| coordinates | 271 | 12 | 92 | 82 | 5 | 82 | 33 | 3 | 42 |
+| matched | 271 | 12 | 92 | 82 | 5 | 82 | 33 | 3 | 42 |
+| shifted | 271 | 12 | 92 | 82 | 5 | 82 | 33 | 3 | 42 |
+
+Retained complete replies among the teacher's 664 correct one-step responses, with gains and losses relative to Joint.
+
+| File | Retained | Gained | Lost | Missed | Student only |
+|---|---:|---:|---:|---:|---:|
+| joint | 304 | 0 | 0 | 360 | 136 |
+| throughout | 0 | 0 | 304 | 664 | 0 |
+| detector | 0 | 0 | 304 | 664 | 0 |
+| coordinates | 61 | 7 | 250 | 603 | 25 |
+| matched | 67 | 16 | 253 | 597 | 30 |
+| shifted | 0 | 0 | 304 | 664 | 0 |
+
+Runtime costs in MiB and milliseconds. Device includes KV. Process RSS may overlap the buffers. Mean request time includes repeats.
+
+| File | KV | Device | All buffers | RSS | ms per request |
+|---|---:|---:|---:|---:|---:|
+| joint | 38.0 | 1126.85 | 1306.62 | 1158.2 | 60.49 |
+| throughout | 19.0 | 951.87 | 1131.64 | 1008.4 | 89.46 |
+| detector | 19.0 | 951.87 | 1131.64 | 1008.4 | 97.49 |
+| coordinates | 19.0 | 951.87 | 1131.64 | 1008.4 | 78.42 |
+| matched | 19.0 | 951.87 | 1131.64 | 1008.5 | 64.29 |
+| shifted | 19.0 | 951.87 | 1131.64 | 1008.4 | 29.33 |
+
+Changes on all short prompts relative to Throughout. Changed counts different token sequences or decoded replies. Gains and losses include all correct outcomes regardless of teacher success.
+
+| File | Changed | Gained answers | Lost answers | Gained reversals | Lost reversals | Gained sets | Lost sets |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| throughout | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| detector | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| coordinates | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| matched | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| shifted | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Can the student ignore the topic and still respond to changed evidence?** [Protocol](ACTIVATIONS.md#can-the-student-ignore-the-topic-and-still-respond-to-changed-evidence). Each panel has 480 supplied histories about 12 subjects. Each file uses the same 24-token limit. WEB counts all literal WEB openings, including wrong ones. Opening counts correct initial action tokens. Three requires correct openings for the same request with no target record, a card, then a card and an observation. Ten requires all ten complete replies for that request. There are 48 groups per domain.
+
+<a id="can-the-student-ignore-the-topic-and-still-respond-to-changed-evidence"></a>
+
+Discovery on the original command edits. Compare both learned components with coordinates alone.
+
+| File | Domain | WEB | Opening | Three | Reply | Ten |
+|---|---|---:|---:|---:|---:|---:|
+| 120B | Quakes | — | — | — | 356 | 0 |
+| joint | Quakes | 141 | 438 | 37 | 249 | 0 |
+| throughout | Quakes | 0 | 107 | 0 | 0 | 0 |
+| detector | Quakes | 0 | 107 | 0 | 0 | 0 |
+| coordinates | Quakes | 188 | 379 | 13 | 86 | 0 |
+| matched | Quakes | 188 | 379 | 13 | 97 | 0 |
+| shifted | Quakes | 147 | 229 | 0 | 0 | 0 |
+| 120B | Rain | — | — | — | 308 | 0 |
+| joint | Rain | 100 | 376 | 13 | 191 | 0 |
+| throughout | Rain | 0 | 1 | 0 | 0 | 0 |
+| detector | Rain | 0 | 96 | 0 | 0 | 0 |
+| coordinates | Rain | 0 | 1 | 0 | 0 | 0 |
+| matched | Rain | 480 | 144 | 0 | 0 | 0 |
+| shifted | Rain | 27 | 61 | 0 | 0 | 0 |
+
+Among teacher successes, gains and losses are relative to coordinates. Better and Worse count subjects with a net gain or loss over 40 related prompts each.
+
+| File | Domain | Kept | Missed | Gained | Lost | Better | Worse |
+|---|---|---:|---:|---:|---:|---:|---:|
+| joint | Quakes | 163 | 193 | 109 | 7 | 12 | 0 |
+| throughout | Quakes | 0 | 356 | 0 | 61 | 0 | 11 |
+| detector | Quakes | 0 | 356 | 0 | 61 | 0 | 11 |
+| coordinates | Quakes | 61 | 295 | 0 | 0 | 0 | 0 |
+| matched | Quakes | 67 | 289 | 12 | 6 | 4 | 1 |
+| shifted | Quakes | 0 | 356 | 0 | 61 | 0 | 11 |
+| joint | Rain | 141 | 167 | 141 | 0 | 11 | 0 |
+| throughout | Rain | 0 | 308 | 0 | 0 | 0 | 0 |
+| detector | Rain | 0 | 308 | 0 | 0 | 0 | 0 |
+| coordinates | Rain | 0 | 308 | 0 | 0 | 0 | 0 |
+| matched | Rain | 0 | 308 | 0 | 0 | 0 | 0 |
+| shifted | Rain | 0 | 308 | 0 | 0 | 0 | 0 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

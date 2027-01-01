@@ -230,6 +230,13 @@ elif [[ "${1:-}" == "--binding-weights" ]]; then
     script=dense_three_binding_fit.py
     ram=5g
     shift
+elif [[ "${1:-}" == "--topic-fit" ]]; then
+    script=dense_three_topic_fit.py
+    ram=7g
+    shift
+elif [[ "${1:-}" == "--topic-cases" ]]; then
+    script=dense_three_topic.py
+    shift
 elif [[ "${1:-}" == "--translate-head" ]]; then
     script=dense_three_translate.py
     ram=5g
