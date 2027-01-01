@@ -157,6 +157,7 @@ def recent(previous, changed):
         three.thought_guard,
         three.transport_study,
         three.sum_study,
+        three.delivery_gap,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

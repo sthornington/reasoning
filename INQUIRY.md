@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The student solved 48 more subtraction problems but kept 49 fewer of the direct teacher’s successes.](#does-the-student-learn-more-from-the-longer-teacher-answers)** The four-row edit raised the score from 598 to 646 out of 1,152. The gain came from easier comparisons. On harder middle cutoffs the score fell by 11. The next test checks whether the student follows the quantity removed.
+**[Removing four blocks reduced the deployment from 712.7 to 589.6 MB.](#what-happens-if-we-remove-the-blocks-after-the-decision)** We are testing whether the smaller file can still use the comparison computed at block 13. On separate problems the original student [followed a change in the amount removed on 27 of 384 pairs](#does-the-student-use-the-amount-removed).
 
 ## How the student reached 712.7 MB
+
+**[The student solved 48 more subtraction problems but kept 49 fewer of the direct teacher’s successes.](#does-the-student-learn-more-from-the-longer-teacher-answers)** The four-row edit raised the score from 598 to 646 out of 1,152. The gain came from easier comparisons. On harder middle cutoffs the score fell by 11. The next test checks whether the student follows the quantity removed.
 
 **[Swapping the student’s selection gates changed 92 replies when it should and 91 when it shouldn’t.](#did-the-gate-recognize-when-the-name-mattered)** Each group contained 192 subtraction questions. [Training on the teacher’s deliberated answers](#does-the-student-learn-more-from-the-longer-teacher-answers) predicts gains mainly on easier comparisons where either record gives the same verdict.
 
@@ -2924,6 +2926,45 @@ The projected gain appeared in seven of eight scenarios. The middle 95% of chang
 The deliberated fit fixed 370 answers and broke 322. The net gain of 48 varied across eight scenarios. The middle 95% of changes from resampling whole scenarios ran from −36 to +121. On the subset solved by the 120B teacher with the same 24-token budget, the edit gained 148 and lost 197. Extra training on swapped gates gave no clear advantage over keeping the answer fixed. The longer budget of 768 tokens applied to teacher training answers only. The 712.7 MB deployment size stayed the same.
 
 The [next test](ACTIVATIONS.md#can-the-student-follow-the-amount-removed-as-well-as-the-cutoff) holds the cutoff constant and changes how many parts the worker removes. This makes a cutoff shortcut fail even when it handled both extremes before.
+
+### Does the student use the amount removed?
+
+**One digit changed the right answer in every pair. The original 712.7 MB student got both answers right in 27 of 384 pairs.** The cutoff edits did worse. We froze those files before drawing this panel. It contains eight scenarios and six related wordings per case, with the same 24-token answer limit.
+
+| Student | Direct shelf count | After subtracting zero | After real subtraction | Both answers right when removal changed | All six answers right |
+|---|---:|---:|---:|---:|---:|
+| Original | 216 | 215 | 188 | 27 | 2 |
+| Quiet | 226 | 199 | 190 | 13 | 0 |
+| Center the comparison | 206 | 210 | 189 | 5 | 1 |
+| Transfer cutoff sensitivity | 238 | 203 | 190 | 11 | 2 |
+| Combine both | 191 | 201 | 187 | 3 | 0 |
+| Reverse the sensitivity change | 225 | 213 | 194 | 12 | 4 |
+
+Each column is out of 384. All six requires a parcel comparison as well as each of the other five answers. All files returned two valid answers for every removal pair. The original changed its answer on just 40 pairs. The combined edit changed it on eight. The failure usually comes from giving the same answer when a reversal is required. A [separate set of edits](ACTIVATIONS.md#can-the-student-follow-the-amount-removed-as-well-as-the-cutoff) teaches the same comparison by changing the amount removed. The [complete table](reports/cognition.md#can-the-student-and-teacher-follow-a-change-in-the-amount-removed) includes the internal signals and reloaded controls.
+
+### Do weak decisions get lost on the way to the answer?
+
+**All 111 missed subtraction answers with a correct internal sign went wrong at the first token.** We checked the exported Thought file on the 2,304 diagnostic questions, allowing 24 tokens. We chose the threshold of 1/16 after examining these data. It needs an independent test.
+
+| Task and internal signal strength | Questions | Reply followed sign | Correct sign | Correct reply |
+|---|---:|---:|---:|---:|
+| Parcels, below 1/16 | 312 | 223 | 171 | 147 |
+| Parcels, at least 1/16 | 840 | 840 | 685 | 685 |
+| Subtraction, below 1/16 | 684 | 469 | 365 | 317 |
+| Subtraction, at least 1/16 | 468 | 468 | 329 | 329 |
+
+Stronger delivery can also amplify a wrong answer. Among 684 weak subtraction signals, 319 already favored the wrong answer. The student corrected 63 of them while generating its reply. The [paired intervention](ACTIVATIONS.md#can-a-shorter-model-still-turn-its-internal-comparison-into-an-answer) measures how often stronger delivery helps, hurts or breaks the reply format.
+
+### What happens if we remove the blocks after the decision?
+
+We removed blocks 14 through 17 of the 19-block student. Block 13 computes the signed comparison. The last block supplies features for tool commands and receives that comparison. We retained both and reopened the shorter deployment to compare every surviving tensor with the source.
+
+| Export | Model and adapter parameters | Bytes including output and command weights |
+|---|---:|---:|
+| Original Thought | 1,541,373,184 | 712,737,884 |
+| Short | 1,275,917,568 | 589,591,324 |
+
+That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut. The [reloaded tests](reports/cognition.md#can-a-shorter-model-still-turn-its-internal-comparison-into-an-answer) track whether the shorter file keeps the same calculation, correct replies and tool behavior. We require each to be measured separately.
 
 ### Did the teacher’s internal selection signal beat a shuffled control?
 

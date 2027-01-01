@@ -957,6 +957,8 @@ def sequence_jobs():
                             import dense_three_format_tools as format_tools
                             import dense_three_format_trial as format_trial
                             import dense_three_gain as three_gain
+                            import dense_three_gap_tools as delivery_tools
+                            import dense_three_gap_trial as delivery_gap
                             import dense_three_gate as three_gate
                             import dense_three_gate_capture as gate_capture
                             import dense_three_gate_replay as gate_replay
@@ -2223,13 +2225,18 @@ def sequence_jobs():
                                             yield sum_exam
                                             yield from cutoff_trial.jobs(cutoff_trial.STOCK)
                                             yield cutoff_trial.stock.reference_job()
+                                            yield delivery_gap.cut.job()
+                                            yield delivery_gap.runner.job()
+                                            yield from delivery_gap.jobs(delivery_gap.PILOT)
                                             yield from reasoning_budget_trial.jobs(reasoning_budget_trial.STOCK)
                                             yield budget_teacher.job(budget_teacher.EXAM)
+                                            yield from delivery_gap.jobs(delivery_gap.STOCK)
                                             yield from removal_transfer.jobs(removal_transfer.KNOWN)
                                             yield from removal_transfer.jobs(removal_transfer.CHANGED)
                                             yield from removal_transfer.jobs(removal_transfer.STOCK)
                                             yield sum_teacher
                                             yield from thought_guard.jobs()
+                                            yield from delivery_gap.jobs(delivery_gap.LOGIC)
                                             yield from compose_trial.jobs(compose_trial.TOOLS)
                                             yield from phase_trial.jobs(phase_trial.DIRECT)
                                             yield from cutoff_trial.jobs(cutoff_trial.KNOWN)
@@ -2244,6 +2251,7 @@ def sequence_jobs():
                                             yield from selection_trial.jobs(selection_trial.TOOLS)
                                             yield from cutoff_trial.jobs(cutoff_trial.TOOLS)
                                             yield from reasoning_budget_trial.jobs(reasoning_budget_trial.TOOLS)
+                                            yield from delivery_tools.jobs()
                                             yield from removal_transfer.jobs(removal_transfer.TOOLS)
                                             yield from phase_trial.jobs(phase_trial.TOOLS)
                                             yield from compose_trial.jobs(compose_trial.DIRECT)

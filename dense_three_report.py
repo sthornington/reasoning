@@ -32,6 +32,7 @@ import dense_three_finish_report as finish
 import dense_three_finish_tools_report as finish_tools
 import dense_three_format_report as format_answers
 import dense_three_gain as gain
+import dense_three_gap_report as delivery_gap
 import dense_three_gate_report as gate_study
 import dense_three_gate_trial as gate
 import dense_three_gqa_report as groups
@@ -152,6 +153,7 @@ def milestones():
     yield from thought_guard.milestones()
     yield from transport_study.milestones()
     yield from sum_study.milestones()
+    yield from delivery_gap.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -464,4 +466,5 @@ def report():
         *thought_guard.report(),
         *transport_study.report(),
         *sum_study.report(),
+        *delivery_gap.report(),
     ]

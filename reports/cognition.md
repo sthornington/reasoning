@@ -78897,6 +78897,32 @@ Development signals on 2,304 examples. All changes start from Quiet. Midpoint re
 
 New panel sealed after fitting. Eight scenarios, two requested records, two levels for each quantity, three cutoffs and two comparison directions. The generated answer must be exactly YES or NO after trimming. The teacher and students each have 24 tokens. The 384 related cases are repeated across six presentations.
 
+Restoring Matched reproduced every response and layer 13 signal.
+
+Six presentations of each of 384 cases. Parcel, Shelf, Zero and Subtract preserve the right answer. Four requires all four. Valid and Changed cover both controls where changing one digit of the removed quantity must reverse the answer. Right requires a correct reversal. Six requires every response to be correct.
+
+| File | Parcel | Shelf | Zero | Subtract | Four | Valid | Changed | Right | Six |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| matched | 207 | 216 | 215 | 188 | 118 | 384 | 40 | 27 | 2 |
+| quiet | 294 | 226 | 199 | 190 | 119 | 384 | 24 | 13 | 0 |
+| boost | 251 | 208 | 180 | 189 | 90 | 384 | 19 | 12 | 1 |
+| midpoint | 294 | 206 | 210 | 189 | 138 | 384 | 15 | 5 | 1 |
+| slope | 287 | 238 | 203 | 190 | 131 | 384 | 21 | 11 | 2 |
+| joint-cut | 277 | 191 | 201 | 187 | 137 | 384 | 8 | 3 | 0 |
+| reverse-cut | 294 | 225 | 213 | 194 | 136 | 384 | 22 | 12 | 4 |
+
+Effect of increasing the amount removed. Positive and Cross count shifts in the expected direction and correct signs at both endpoints, over 384 pairs. Mean and Absolute give signed and absolute changes at layer 13.
+
+| File | Positive | Cross | Mean | Absolute |
+|---|---:|---:|---:|---:|
+| matched | 221 | 14 | 0.0026 | 0.0629 |
+| quiet | 177 | 18 | -0.0013 | 0.0461 |
+| boost | 179 | 17 | -0.0062 | 0.0977 |
+| midpoint | 203 | 35 | 0.0036 | 0.0272 |
+| slope | 174 | 17 | -0.0017 | 0.0491 |
+| joint-cut | 200 | 32 | 0.0031 | 0.0302 |
+| reverse-cut | 208 | 36 | 0.0040 | 0.0259 |
+
 **Can four rows learn what the teacher gains from deliberation?** [Protocol](ACTIVATIONS.md#can-four-rows-learn-what-the-teacher-gains-from-deliberation).
 
 <a id="can-four-rows-learn-what-the-teacher-gains-from-deliberation"></a>
@@ -79110,6 +79136,32 @@ Guard is the maximum projection change on protected commands. After measures con
 | moved | 0.00161 | 0.24093 | 0.05339 | 1146 | 805 | 833 |
 | middle-only | 0.00168 | 0.20803 | 0.06834 | 1146 | 776 | 657 |
 | reversed | 0.00174 | 0.20777 | 0.11941 | 1146 | 806 | 474 |
+
+**Can a shorter model still turn its internal comparison into an answer?** [Protocol](ACTIVATIONS.md#can-a-shorter-model-still-turn-its-internal-comparison-into-an-answer).
+
+<a id="can-a-shorter-model-still-turn-its-internal-comparison-into-an-answer"></a>
+
+The shorter GGUF removes blocks 14 through 17. Block 13 computes the comparison. The former final block 18 now runs at 14. Parameters count model and adapter. File bytes include the separate output and command weights.
+
+| Blocks | Parameters | Bytes |
+|---:|---:|---:|
+| 19 | 1541373184 | 712737884 |
+| 15 | 1275917568 | 589591324 |
+
+Earlier diagnostic panel. We chose the split after examining these results. Weak means absolute decision signal below 1/16. Follows requires a complete response matching the sign, whether correct or wrong. Of the correct signals, First lost counts wrong first tokens and Later lost counts failures after a correct first token. Recovered counts correct replies from wrong signals.
+
+| File | Task | Strength | N | Follows | Correct signal | First lost | Later lost | Recovered | Correct reply |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| rapid | inventory | weak | 103 | 69 | 46 | 13 | 0 | 18 | 51 |
+| rapid | inventory | strong | 1049 | 1049 | 547 | 0 | 0 | 0 | 547 |
+| rapid | parcel | weak | 279 | 188 | 148 | 53 | 0 | 20 | 115 |
+| rapid | parcel | strong | 873 | 873 | 705 | 0 | 0 | 0 | 705 |
+| thought | inventory | weak | 684 | 469 | 365 | 111 | 0 | 63 | 317 |
+| thought | inventory | strong | 468 | 468 | 329 | 0 | 0 | 0 | 329 |
+| thought | parcel | weak | 312 | 223 | 171 | 46 | 0 | 22 | 147 |
+| thought | parcel | strong | 840 | 840 | 685 | 0 | 0 | 0 | 685 |
+
+Fourfold and Quarter scale the stored output weights by four or one quarter at every step. Short and Short-fourfold use the smaller deployment. Strengthen and Opposite are interventions on the first decision only. They replace weak nonzero signals with magnitude 1/16 in the original or opposite direction. Neither uses the answer key.
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
