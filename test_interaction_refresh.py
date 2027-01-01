@@ -93,6 +93,7 @@ class RefreshTests(TestCase):
             narrow_width=SimpleNamespace(milestones=list, report=list),
             early_width=SimpleNamespace(milestones=list, report=list),
             mask_width=SimpleNamespace(milestones=list, report=list),
+            stream_width=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

@@ -224,7 +224,8 @@ def run():
         steps = path(train, arm, max(BUDGETS))
         result[arm] = {}
         for n in BUDGETS:
-            ids = steps[:n]
+            # The result store fingerprints repr before and after the JSON round trip.
+            ids = [list(pair) for pair in steps[:n]]
             result[arm][str(n)] = [ids, loss(train, ids), loss(check, ids)]
             print(arm, n, result[arm][str(n)][2], flush=True)
     fit.local.STORE.save(READY, cfg, result, checked)

@@ -75,6 +75,7 @@ import dense_three_sketch_report as sketch
 import dense_three_span_report as span
 import dense_three_stock_report as stock_study
 import dense_three_stop_report as stop
+import dense_three_stream_report as stream_width
 import dense_three_sum_report as sum_study
 import dense_three_tail_report as continuation
 import dense_three_terminal_report as terminal_study
@@ -182,6 +183,7 @@ def milestones():
     yield from narrow_width.milestones()
     yield from early_width.milestones()
     yield from mask_width.milestones()
+    yield from stream_width.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -509,4 +511,5 @@ def report():
         *narrow_width.report(),
         *early_width.report(),
         *mask_width.report(),
+        *stream_width.report(),
     ]

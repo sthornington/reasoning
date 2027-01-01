@@ -80841,6 +80841,45 @@ Each task has 16 questions. Invalid includes unfinished replies and replies outs
 | paired32 | parcel | 12 | 16 | 12 | 6 | 0 | 0 | 0 |
 | paired32 | route | 10 | 12 | 6 | 14 | 0 | 0 | 0 |
 
+**Which earlier channels should we test together?** [Protocol](ACTIVATIONS.md#which-earlier-channels-should-we-test-together).
+
+<a id="which-earlier-channels-should-we-test-together"></a>
+
+The original 15-block student supplied activations on 192 reasoning inputs and 96 command histories. All 13 earlier blocks used the same prompts. Repeated rows and the independently computed comparison must reproduce exactly.
+
+Bytes are the theoretical base matrix reduction. Shared counts groups also selected by the paired criterion. Errors are root mean square relative discrepancies across blocks if each block receives its original input. A changed state can propagate into later blocks. Only a separate execution can measure that effect.
+
+| Groups | Choice | Bytes | Shared | Fit prompt | Fit change | Fit command | Check prompt | Check change | Check command |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 26 | plain | 24161280 | 22 | 16.93% | 23.93% | 16.81% | 16.99% | 24.93% | 16.80% |
+| 26 | diagonal | 24161280 | 25 | 16.89% | 23.47% | 17.19% | 16.93% | 24.33% | 17.18% |
+| 26 | paired | 24161280 | 26 | 16.84% | 23.45% | 17.16% | 16.87% | 24.40% | 17.14% |
+| 26 | random | 24161280 | 9 | 24.15% | 26.52% | 24.84% | 24.23% | 27.64% | 24.86% |
+| 53 | plain | 49251840 | 44 | 28.04% | 36.19% | 28.16% | 28.17% | 36.45% | 28.30% |
+| 53 | diagonal | 49251840 | 48 | 28.50% | 35.14% | 28.74% | 28.57% | 35.77% | 28.73% |
+| 53 | paired | 49251840 | 53 | 28.37% | 35.12% | 28.46% | 28.45% | 35.73% | 28.48% |
+| 53 | random | 49251840 | 17 | 37.05% | 39.03% | 36.68% | 37.11% | 40.07% | 36.88% |
+| 106 | plain | 98503680 | 95 | 45.10% | 53.61% | 44.92% | 45.17% | 54.28% | 45.15% |
+| 106 | diagonal | 98503680 | 98 | 45.72% | 52.96% | 45.22% | 45.79% | 53.61% | 45.32% |
+| 106 | paired | 98503680 | 106 | 45.54% | 52.95% | 44.92% | 45.60% | 53.56% | 45.02% |
+| 106 | random | 98503680 | 48 | 55.70% | 57.32% | 53.92% | 55.76% | 58.27% | 54.13% |
+
+**How much of the original model survived the larger physical cuts?** [Protocol](ACTIVATIONS.md#how-much-of-the-original-model-survived-the-larger-physical-cuts).
+
+<a id="how-much-of-the-original-model-survived-the-larger-physical-cuts"></a>
+
+Each removed group contains 256 channels. Each export was rebuilt in temporary storage, reopened and verified against its checksums. Each deployment needs one GGUF model, its own adapter and the unchanged output file. Parameters cover the model and adapter. Total counts all three files.
+
+| File | Groups | Parameters | Model plus adapter | Output | Total | Saved | Reduction |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| original | 0 | 1275917568 | 588656384 | 1025060 | 589681444 | 0 | 0.00% |
+| paired106 | 106 | 1046603008 | 490013440 | 1025060 | 491038500 | 98642944 | 16.73% |
+| random106 | 106 | 1046603008 | 490013440 | 1025060 | 491038500 | 98642944 | 16.73% |
+| paired53 | 53 | 1161256192 | 539326720 | 1025060 | 540351780 | 49329664 | 8.37% |
+| random53 | 53 | 1161256192 | 539326720 | 1025060 | 540351780 | 49329664 | 8.37% |
+| paired26 | 26 | 1219666176 | 564452096 | 1025060 | 565477156 | 24204288 | 4.10% |
+| random26 | 26 | 1219666176 | 564452096 | 1025060 | 565477156 | 24204288 | 4.10% |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

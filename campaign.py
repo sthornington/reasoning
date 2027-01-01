@@ -5,7 +5,7 @@ import json
 import shutil
 import subprocess
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from functools import cache
 from pathlib import Path
@@ -1028,6 +1028,7 @@ def sequence_jobs():
                             import dense_three_span_transfer as span_transfer
                             import dense_three_span_trial as span_trial
                             import dense_three_stop as three_stop
+                            import dense_three_stream_trial as streamed
                             import dense_three_sum_cases as sum_inputs
                             import dense_three_sum_fit as removal_fit
                             import dense_three_sum_trial as removal_transfer
@@ -2275,6 +2276,7 @@ def sequence_jobs():
                                             yield from early_rank.states.jobs()
                                             yield early_rank.job()
                                             yield from early_masks.fit.jobs()
+                                            yield replace(streamed.fit.job(), key="packed-width-export")
                                             yield from local_skip.jobs(local_skip.CROSS)
                                             yield crossed_thinking.job()
                                             yield from sketches.jobs(sketches.CROSS)
@@ -2287,7 +2289,10 @@ def sequence_jobs():
                                             yield from sketches.jobs(sketches.TOOLS)
                                             yield from narrow_trials.jobs(narrow_trials.TOOLS)
                                             yield from early_masks.jobs(early_masks.CROSS)
+                                            yield streamed.pilot.job()
+                                            yield from streamed.jobs(streamed.CROSS)
                                             yield from early_masks.jobs(early_masks.TOOLS)
+                                            yield from streamed.jobs(streamed.TOOLS)
                                             yield from delivery_gap.jobs(delivery_gap.STOCK)
                                             yield from late_repair.jobs(late_repair.STOCK)
                                             yield from late_transfer.jobs()
@@ -2296,6 +2301,7 @@ def sequence_jobs():
                                             yield from contributions.jobs(contributions.TOOLS)
                                             yield from sketches.jobs(sketches.REPLAY)
                                             yield from narrow_trials.jobs(narrow_trials.REPLAY)
+                                            yield from streamed.jobs(streamed.REPLAY)
                                             yield from removal_transfer.jobs(removal_transfer.KNOWN)
                                             yield from removal_transfer.jobs(removal_transfer.CHANGED)
                                             yield from removal_transfer.jobs(removal_transfer.STOCK)

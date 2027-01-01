@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[A 7.50 MB cut kept all 45 original successes in a 64-question pilot.](#what-survived-the-first-physical-cut)** It added one correct route decision. The narrower student kept 36 of 54 teacher successes, and every version still gave the same answer to every inventory question. The full relevance, search and reading tests remain open.
+**[The largest physical cut reduced 589.68 MB to 491.04 MB.](#how-much-signal-did-the-selection-rule-preserve-across-thirteen-blocks)** Evidence-aware selection reduced local error relative to random selection at every budget. The decision and tool tests assess what happens when those errors propagate.
 
 ## How the student reached 712.7 MB
+
+**[A 7.50 MB cut kept all 45 original successes in a 64-question pilot.](#what-survived-the-first-physical-cut)** It added one correct route decision. The narrower student kept 36 of 54 teacher successes, and every version still gave the same answer to every inventory question. The full relevance, search and reading tests remain open.
 
 **[The narrower student now runs at 582.18 MB.](#how-did-the-narrower-block-behave-after-export)** Cutting 40% of one block saved 1.27% of the full deployment. Keeping a learned correction uses another 0.38 to 1.51 MB. The wider student kept 776 of 1,240 direct teacher successes and 43 of 191 complete sets on the [full relevance test](#did-the-two-groups-of-weights-still-need-each-other).
 
@@ -3017,6 +3019,22 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### How much signal did the selection rule preserve across thirteen blocks?
+
+**The evidence-aware ranking reduced internal error compared with random removal at every size.** Its advantage over ordinary activation ranking was much smaller. After removing 106 groups, relative error on changes in the evidence was 53.56% with paired selection, 54.28% with the ordinary ranking and 58.27% with random selection.
+
+| Groups removed | Paired change error | Ordinary change error | Random change error | Exported file bundle | Saving |
+|---|---:|---:|---:|---:|---:|
+| 26 | 24.40% | 24.93% | 27.64% | 565.48 MB | 4.10% |
+| 53 | 35.73% | 36.45% | 40.07% | 540.35 MB | 8.37% |
+| 106 | 53.56% | 54.28% | 58.27% | 491.04 MB | 16.73% |
+
+Each paired and random export removes the same number of groups from every affected layer. Both start from the 589.68 MB student. The smaller block 13 from the earlier pilot is a separate experiment. The ordinary ranking appears here only as an internal comparison.
+
+We fitted the rankings on 144 reasoning prompts and 64 command histories. The check uses 48 other prompts and 32 other histories from the calibration pool. Each block sees its original input when measuring local error. The physical exports allow a change in one block to affect every later block. They also test what happens at earlier positions in the prompt.
+
+See [all internal measurements](reports/cognition.md#which-earlier-channels-should-we-test-together), [verified export sizes](reports/cognition.md#how-much-of-the-original-model-survived-the-larger-physical-cuts) and [the protocol for testing the exports](ACTIVATIONS.md#how-much-of-the-original-model-survived-the-larger-physical-cuts).
 
 ### What survived the first physical cut?
 
