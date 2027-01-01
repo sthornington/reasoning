@@ -75268,6 +75268,22 @@ Counterfactual swaps inside the isolated action readout. Intact counts pairs wit
 | Rain | Correction after lookup | 6 | 0 | 5 | 6 |
 | Rain | Still missing card | 48 | 48 | 48 | 48 |
 
+Autonomous evidence sessions for one transplanted projection at a time. Base is the original reference for all changes. Searches and readings count retained successes among 188 and 48 solved by the teacher. Earlier stops compare the first reply on all 240 prompts with Base. Reloading Base reproduced the original trajectories.
+
+| File | Search | Gained | Lost | Reading | Gained | Lost | Earlier stops | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| joint | 11 | 0 | 0 | 20 | 0 | 0 | 0 | 29.57 |
+| month | 17 | 6 | 0 | 20 | 0 | 0 | 0 | 29.86 |
+| value | 10 | 1 | 2 | 15 | 0 | 5 | 0 | 30.54 |
+
+First failure on a previously successful search. Opening, Request, Sequence and Solved count cumulative progress on the teacher's 188 successes. Request includes the argument. Sequence requires all necessary requests in order. The remaining columns divide losses relative to Original into mutually exclusive groups. Second includes a missing or incorrect second request. Extra is a needless call after the required sequence. Invalid includes timeouts. Answer is a parsed but incorrect final decision or supporting detail.
+
+| Edit | Opening | Request | Sequence | Solved | Source | Argument | Second | Extra | Invalid | Answer |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| joint | 158 | 78 | 39 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
+| month | 158 | 87 | 59 | 17 | 0 | 0 | 0 | 0 | 0 | 0 |
+| value | 158 | 78 | 40 | 10 | 0 | 0 | 0 | 0 | 2 | 0 |
+
 **Can the student keep reasoning with half its attention groups?** [Protocol](ACTIVATIONS.md#can-the-student-keep-reasoning-with-half-its-attention-groups). Selected protects the six development contrasts. Opposite keeps the four other groups in every block. All files include the unchanged adapter and command weights. Counts exclude runner code.
 
 <a id="can-the-student-keep-reasoning-with-half-its-attention-groups"></a>
@@ -75330,6 +75346,42 @@ Average relative squared error of the quantized projection in 19 individual bloc
 | throughout | 0.0093 | 0.0403 | 0.0098 | 0.0546 |
 
 Throughout had lower error than End in 19 of 19 blocks on the earlier question positions and 19 of 19 on the earlier tool positions. At the final position these counts were 11 and 9. These diagnostics use intact inputs to each block.
+
+Restoring the compact file reproduced its 1,344 original replies. Joint is the intact 1.82B student. Selected is the uncorrected 1.54B cut. Opening and Action score only the first token. Short and History require complete answers on 384 and 960 prompts. Stopped counts terminations in both panels.
+
+| File | Opening | Valid | Short | Action | History | Stopped |
+|---|---:|---:|---:|---:|---:|---:|
+| joint | 353 | 381 | 353 | 814 | 440 | 1304 |
+| selected | 7 | 0 | 0 | 4 | 0 | 0 |
+| end | 22 | 0 | 0 | 0 | 0 | 9 |
+| throughout | 273 | 363 | 274 | 108 | 0 | 845 |
+
+Retained reasoning successes. Gains and losses are among the teacher's successes, relative to Joint on the same prompts.
+
+| File | Answer | Gained | Lost | Reversal | Gained | Lost | Four | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| joint | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 |
+| selected | 0 | 0 | 351 | 0 | 0 | 159 | 0 | 0 | 72 |
+| end | 0 | 0 | 351 | 0 | 0 | 159 | 0 | 0 | 72 |
+| throughout | 271 | 12 | 92 | 82 | 5 | 82 | 33 | 3 | 42 |
+
+Retained complete replies among the teacher's 664 correct one-step responses, with gains and losses relative to Joint.
+
+| File | Retained | Gained | Lost | Missed | Student only |
+|---|---:|---:|---:|---:|---:|
+| joint | 304 | 0 | 0 | 360 | 136 |
+| selected | 0 | 0 | 304 | 664 | 0 |
+| end | 0 | 0 | 304 | 664 | 0 |
+| throughout | 0 | 0 | 304 | 664 | 0 |
+
+Runtime costs in MiB and milliseconds. Device includes KV. Process RSS may overlap the buffers. Mean request time includes repeats.
+
+| File | KV | Device | All buffers | RSS | ms per request |
+|---|---:|---:|---:|---:|---:|
+| joint | 38.0 | 1126.85 | 1306.62 | 1158.2 | 60.49 |
+| selected | 19.0 | 951.87 | 1131.64 | 1008.3 | 144.00 |
+| end | 19.0 | 951.87 | 1131.64 | 1008.5 | 143.13 |
+| throughout | 19.0 | 951.87 | 1131.64 | 1008.4 | 89.46 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

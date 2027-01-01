@@ -14,6 +14,9 @@ import dense_three_coverage_report as coverage
 import dense_three_delivery_report as delivery
 import dense_three_depth_report as depth
 import dense_three_digit_report as digit
+import dense_three_drift_gate_report as drift_gate
+import dense_three_drift_report as drift
+import dense_three_drift_transfer_report as drift_transfer
 import dense_three_fifth_report as fifth
 import dense_three_finish_report as finish
 import dense_three_finish_tools_report as finish_tools
@@ -74,6 +77,9 @@ def milestones():
     yield from presence.milestones()
     yield from groups.milestones()
     yield from refold.milestones()
+    yield from drift_gate.milestones()
+    yield from drift.milestones()
+    yield from drift_transfer.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -347,4 +353,7 @@ def report():
         *presence.report(),
         *groups.report(),
         *refold.report(),
+        *drift_gate.report(),
+        *drift.report(),
+        *drift_transfer.report(),
     ]

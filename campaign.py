@@ -924,6 +924,11 @@ def sequence_jobs():
                             import dense_three_depth_tools as depth_evidence
                             import dense_three_depth_trial as depth_three
                             import dense_three_digit_path as digit_path
+                            import dense_three_drift as drift_fit
+                            import dense_three_drift_gate as drift_gate
+                            import dense_three_drift_trace as drift_trace
+                            import dense_three_drift_transfer as drift_transfer
+                            import dense_three_drift_trial as drift_trial
                             import dense_three_fifth_tools as fifth_actions
                             import dense_three_fifth_trial as fifth
                             import dense_three_finish_tools as stop_evidence
@@ -2053,6 +2058,12 @@ def sequence_jobs():
                                             yield from availability[1:3]
                                             yield refold.job()
                                             yield from refold_trial.jobs()
+                                            yield from drift_gate.jobs()
+                                            yield from drift_trace.jobs()
+                                            yield drift_fit.job()
+                                            yield from drift_trial.jobs()
+                                            yield from drift_transfer.jobs()
+                                            yield from general_tests[2:-1]
                                             yield from transplants[5:]
                                             yield from availability[3:7]
                                             yield from bindings[2:]
@@ -2061,7 +2072,7 @@ def sequence_jobs():
                                             yield from repeats_command.jobs()
                                             yield from card_surgery.jobs()
                                             yield from deletions[4:]
-                                            yield from general_tests[2:-1]
+                                            yield general_tests[-1]
                                             yield from fifth.jobs(fifth.GENERAL)
                                             yield from stop_evidence.jobs()
                                             yield from format_tools.jobs()
@@ -2075,7 +2086,6 @@ def sequence_jobs():
                                             yield from fifth_actions.jobs()
                                             yield from card_actions.jobs()
                                             yield distractors[-1]
-                                            yield general_tests[-1]
                                             yield from card_checks[4:6]
                                             yield from swaps[4:]
                                             yield from lookup_trial.jobs(lookup_trace.SMALL, lookup_trial.service.SERVED)

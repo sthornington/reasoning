@@ -230,6 +230,10 @@ elif [[ "${1:-}" == "--binding-weights" ]]; then
     script=dense_three_binding_fit.py
     ram=5g
     shift
+elif [[ "${1:-}" == "--drift-fit" ]]; then
+    script=dense_three_drift.py
+    ram=7g
+    shift
 elif [[ "${1:-}" == "--refold" ]]; then
     script=dense_three_refold.py
     ram=7g
