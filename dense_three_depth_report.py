@@ -1,5 +1,6 @@
 """Distinguish training predictions of block importance from physical outcomes."""
 
+import dense_three_boundary as boundary
 import dense_three_bridge_report as br
 import dense_three_depth_tools as tools
 import dense_three_depth_trial as trial
@@ -41,6 +42,19 @@ def evidence():
     ]
 
 
+def openings(qs, items):
+    allowed = right = later = lost = 0
+    for q, (tok, text) in zip(qs, items, strict=True):
+        legal = tok[0] in {boundary.LABELS[v] for v in b.t.s.CODES[q.code]}
+        hit = tok[0] == boundary.LABELS[q.answer]
+        valid = tok[-1] == 2 and br.scoring.response(q, text) != 0
+        allowed += legal
+        right += hit
+        later += legal and not valid
+        lost += hit and not valid
+    return allowed, right, later, lost
+
+
 def generated():
     if not trial.marker(trial.RESET).is_file():
         return []
@@ -49,11 +63,13 @@ def generated():
     teacher = b.confirm.study().teacher().checked(b.t.s.TEST)["rows"]
     goal = br.scoring.score(qs, teacher, b.t.KINDS)[1]
     answers, costs, losses, shared, family = [], [], [], [], []
+    first = []
     groups = [sorted({q.group for q in qs if q.kind == k}) for k in b.t.KINDS]
     found = {}
     for key in trial.ORDER[:-1]:
         items, sec, rss = trial.checked(key)
         valid, timeout, hits = br.score(qs, br.decode(qs, items), None)
+        first.append(row(key, *openings(qs, items)))
         answers.append(
             row(key, valid, timeout, *(len(hits[u]) for u in br.scoring.UNITS))
         )
@@ -107,6 +123,13 @@ def generated():
         *table("File/Answers/Reversals/Four/Twelve", shared, 1),
         *table("File/" + "/".join(b.t.KINDS), family, 1),
         *table("File/Reference/Measure/Gained/Lost/Net/Low/High", losses, 3),
+        "Exploratory opening-token check against the task key. Later invalid counts replies that started with an allowed symbol and ultimately failed the response format. Correct then invalid counts the subset that started with the correct symbol. Only complete replies count in the main comparison.",
+        "",
+        *table(
+            "File/Allowed first/Correct first/Later invalid/Correct then invalid",
+            first,
+            1,
+        ),
         "Storage includes the one-vector connection. Timing includes repeats. Peak resident memory and buffers in MiB are separate measures.",
         "",
         *table(

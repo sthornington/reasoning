@@ -87,7 +87,13 @@ def render(previous, lines):
 
 def recent(previous, changed):
     """Rebuild the smallest closed suffix containing the newer results."""
-    suffix = (three.coverage, three.inventory, three.depth, three.transfer)
+    suffix = (
+        three.coverage,
+        three.inventory,
+        three.depth,
+        three.transfer,
+        three.nuisance,
+    )
     current = {path for section in suffix for path in section.milestones()}
     if not changed or not changed <= current:
         return None

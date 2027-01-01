@@ -74345,6 +74345,104 @@ Single-request costs. Peak resident memory and registered buffers are in MiB.
 | keep7 | 14, 15, 16, 17, 18, 20, 21 | 1,815,226,368 | 869,442,640 | 0.2068 | 0.2158 | 0.2166 | 0.2101 | 0.1834 |
 | cost7 | 14, 16, 17, 18, 19, 20, 21 | 1,815,226,368 | 869,442,640 | 0.2232 | 0.2503 | 0.2615 | 0.2527 | 0.1987 |
 
+Independent 24-token answers on the same 384 prompts. Original uses the expanded teacher fit. Zero disables only the direct path on the selected smaller file. Restoring the original reproduced all generated tokens.
+
+| File | Valid | Cutoff | Answers | Reversals | Four | Twelve |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 384 | 0 | 353 | 161 | 73 | 20 |
+| keep4 | 72 | 99 | 67 | 19 | 5 | 0 |
+| cost4 | 332 | 8 | 309 | 121 | 45 | 7 |
+| zero4 | 86 | 106 | 43 | 0 | 0 | 0 |
+| keep7 | 0 | 384 | 0 | 0 | 0 | 0 |
+| cost7 | 0 | 384 | 0 | 0 | 0 | 0 |
+| zero7 | 0 | 384 | 0 | 0 | 0 | 0 |
+
+Correct decisions also reached by the 120B teacher with 768 tokens. Family columns count complete sets of four. The change table counts gains and losses on teacher successes and gives a 95% range from resampling problems within families.
+
+| File | Answers | Reversals | Four | Twelve |
+|---|---:|---:|---:|---:|
+| original | 351 | 159 | 72 | 19 |
+| keep4 | 67 | 19 | 5 | 0 |
+| cost4 | 307 | 119 | 45 | 7 |
+| zero4 | 43 | 0 | 0 | 0 |
+| keep7 | 0 | 0 | 0 | 0 |
+| cost7 | 0 | 0 | 0 | 0 |
+| zero7 | 0 | 0 | 0 | 0 |
+
+| File | parcel | inventory | order | route |
+|---|---:|---:|---:|---:|
+| original | 16 | 15 | 24 | 17 |
+| keep4 | 5 | 0 | 0 | 0 |
+| cost4 | 14 | 6 | 17 | 8 |
+| zero4 | 0 | 0 | 0 | 0 |
+| keep7 | 0 | 0 | 0 | 0 |
+| cost7 | 0 | 0 | 0 | 0 |
+| zero7 | 0 | 0 | 0 | 0 |
+
+| File | Reference | Measure | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|
+| keep4 | original | answer | 0 | 284 | -284 | -301 | -266 |
+| keep4 | original | reversal | 0 | 140 | -140 | -156 | -122 |
+| keep4 | original | four | 0 | 67 | -67 | -76 | -57 |
+| keep4 | cost4 | answer | 2 | 242 | -240 | -256 | -223 |
+| keep4 | cost4 | reversal | 1 | 101 | -100 | -114 | -86 |
+| keep4 | cost4 | four | 0 | 40 | -40 | -49 | -31 |
+| keep4 | zero4 | answer | 28 | 4 | 24 | 19 | 29 |
+| keep4 | zero4 | reversal | 19 | 0 | 19 | 14 | 24 |
+| keep4 | zero4 | four | 5 | 0 | 5 | 2 | 7 |
+| keep7 | original | answer | 0 | 351 | -351 | -368 | -331 |
+| keep7 | original | reversal | 0 | 159 | -159 | -176 | -139 |
+| keep7 | original | four | 0 | 72 | -72 | -83 | -61 |
+| keep7 | cost7 | answer | 0 | 0 | 0 | 0 | 0 |
+| keep7 | cost7 | reversal | 0 | 0 | 0 | 0 | 0 |
+| keep7 | cost7 | four | 0 | 0 | 0 | 0 | 0 |
+| keep7 | zero7 | answer | 0 | 0 | 0 | 0 | 0 |
+| keep7 | zero7 | reversal | 0 | 0 | 0 | 0 | 0 |
+| keep7 | zero7 | four | 0 | 0 | 0 | 0 | 0 |
+
+Exploratory opening-token check against the task key. Later invalid counts replies that started with an allowed symbol and ultimately failed the response format. Correct then invalid counts the subset that started with the correct symbol. Only complete replies count in the main comparison.
+
+| File | Allowed first | Correct first | Later invalid | Correct then invalid |
+|---|---:|---:|---:|---:|
+| original | 384 | 353 | 0 | 0 |
+| keep4 | 382 | 355 | 310 | 288 |
+| cost4 | 329 | 307 | 1 | 1 |
+| zero4 | 384 | 193 | 298 | 150 |
+| keep7 | 321 | 297 | 321 | 297 |
+| cost7 | 251 | 233 | 251 | 233 |
+| zero7 | 159 | 83 | 159 | 83 |
+
+Storage includes the one-vector connection. Timing includes repeats. Peak resident memory and buffers in MiB are separate measures.
+
+| File | Layers | Parameters | Bytes | ms per request | RSS | GPU buffers | All buffers |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| original | 26 | 2,278,843,904 | 1,097,903,760 | 24.26 | 1374.8 | 1358.56 | 1538.33 |
+| keep4 | 22 | 2,012,133,888 | 967,225,392 | 78.91 | 1249.8 | 1225.93 | 1405.70 |
+| cost4 | 22 | 2,012,133,888 | 967,225,392 | 23.97 | 1249.8 | 1225.93 | 1405.70 |
+| zero4 | 22 | 2,012,133,888 | 967,225,392 | 76.83 | 1249.4 | 1225.93 | 1405.70 |
+| keep7 | 19 | 1,815,226,368 | 869,442,640 | 140.53 | 1156.5 | 1126.68 | 1306.45 |
+| cost7 | 19 | 1,815,226,368 | 869,442,640 | 142.61 | 1156.3 | 1126.68 | 1306.45 |
+| zero7 | 19 | 1,815,226,368 | 869,442,640 | 140.36 | 1156.6 | 1126.68 | 1306.45 |
+
+**Can we remove a distracting comparison from the premise signal?** [Protocol](ACTIVATIONS.md#can-we-remove-a-distracting-comparison-from-the-premise-signal). The first table holds out each inventory problem in turn. Forced decisions use saved inputs. Flips are changes under an irrelevant intervention. Correct and Wrong require opposite answers under a real change. Ranked counts a positive movement even if both scores stay on the same side of zero. Each count has 192 pairs.
+
+| Fit | Flips | Correct | Ranked | Wrong |
+|---|---:|---:|---:|---:|
+| prior | 104 | 21 | 112 | 1 |
+| plain | 23 | 18 | 116 | 7 |
+| protected | 41 | 28 | 118 | 9 |
+| relevant | 108 | 18 | 114 | 2 |
+| mirror | 11 | 20 | 122 | 1 |
+
+Full fits before new data. Size is correction norm relative to the original premise vector. Error is the largest relative rounding error. Drift is the largest change of any of four scores on the 1,440 training and guard positions. Remaining is the distractor contrast norm ratio on the fitting problems using the average change across the four stored rows.
+
+| Fit | Size | Error | Drift | Remaining |
+|---|---:|---:|---:|---:|
+| plain | 0.439968 | 0.000424 | 2.731734 | 0.000026 |
+| protected | 1.181814 | 0.000278 | 0.001560 | 0.000033 |
+| relevant | 1.077255 | 0.000288 | 0.000974 | 0.959422 |
+| mirror | 2.363628 | 0.000228 | 0.002281 | 0.999976 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

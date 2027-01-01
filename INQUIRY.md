@@ -2695,6 +2695,22 @@ The [controlled exchange](#where-did-the-useful-calculation-lose-its-effect) pre
 
 **Deployment cost.** The connection adds 2,816 parameters and 11,280 bytes, bringing the weights to 2,278,843,904 parameters and 1,097,903,760 bytes. On the GB10 the runtime reported 1,538.33 MiB of buffers, including 1,358.56 MiB on CUDA. Peak host process memory was 1,374.9 MiB. The measurements overlap. Single-request generation took 19.00 seconds for 800 requests including 32 repeats, compared with 19.16 seconds for the midpoint. A single timing run cannot establish a speed improvement. This implementation has not been tested on a Mac. [See the protocol](ACTIVATIONS.md#can-a-single-model-deliver-its-own-layer-13-signal-at-the-output) and [all controls](reports/cognition.md).
 
+### What survived removing four or seven whole blocks?
+
+The [activation ranking](ACTIVATIONS.md#can-we-remove-later-blocks-once-the-premise-signal-has-a-direct-path) failed to predict which four-block cut would preserve complete replies. The predicted safer file deleted blocks 14, 15, 16 and 18. The comparison file deleted 16, 17, 18 and 19. The two files have identical parameter counts and bytes. Each had the same direct connection from layer 13.
+
+| Deployment | Correct opening of 384 | Valid reply of 384 | Retained answers of 380 | Retained sets of 92 | File MB | Buffers MiB | ms per request |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Parent 2.28B | 353 | 384 | 351 | 72 | 1,097.9 | 1,538 | 24.26 |
+| Selected 2.01B | 355 | 72 | 67 | 5 | 967.2 | 1,406 | 78.91 |
+| Control 2.01B | 307 | 332 | 307 | 45 | 967.2 | 1,406 | 23.97 |
+| Selected 1.82B | 297 | 0 | 0 | 0 | 869.4 | 1,306 | 140.53 |
+| Control 1.82B | 233 | 0 | 0 | 0 | 869.4 | 1,306 | 142.61 |
+
+**The selected 2.01B file lost 288 correct openings to invalid completions.** That suggests a concrete repair target. Disabling its direct connection reduced correct openings from 355 to 193. The 1.82B file timed out on all 384 requests and ran much slower despite the smaller weights. Turning off its connection reduced correct openings from 297 to 83 and left all timeouts in place.
+
+The opening check uses the task key and was added after inspecting completion failures. The principal measures require a correct, complete reply independently generated within 24 tokens. Both smaller pairs failed to conserve the parent's reasoning performance. The 120B teacher had 768 tokens. These results reuse the same 32 underlying problems as the broader fit.
+
 ### Does changing only the irrelevant number change the answer?
 
 **Yes, in 104 of 192 matched comparisons.** We raised the count on a different shelf without changing the target shelf, the quantity removed or the question. All 104 changes made the student switch from saying the target met the threshold to saying it fell short. Reversing the new connection produced 102 switches in the opposite direction and none in the original direction. All 480 replies in each condition were valid.

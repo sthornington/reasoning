@@ -18,6 +18,7 @@ class RefreshTests(TestCase):
 
         self.items = [study(s) for s in ("cover", "inventory", "depth")]
         obj = SimpleNamespace(
+            nuisance=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

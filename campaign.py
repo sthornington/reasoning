@@ -910,6 +910,7 @@ def sequence_jobs():
                             import dense_three_gate_trial as gate_trial
                             import dense_three_inventory as shelf_trial
                             import dense_three_nuisance_trace as shelf_trace
+                            import dense_three_nuisance_trial as distractor_trial
                             import dense_three_opening as three_opening
                             import dense_three_replication as three_replication
                             import dense_three_stop as three_stop
@@ -1955,9 +1956,14 @@ def sequence_jobs():
                                             yield from shelves[:-1]
                                             yield shelf_trace.job()
                                             yield from depth_three.jobs()
+                                            distractors = list(distractor_trial.jobs())
+                                            yield from distractors[:-1]
                                             yield shelves[-1]
                                             yield from depth_evidence.jobs()
-                                            yield from generalization.jobs()
+                                            general_tests = list(generalization.jobs())
+                                            yield from general_tests[:-1]
+                                            yield distractors[-1]
+                                            yield general_tests[-1]
                                             yield from card_checks[4:6]
                                             yield from swaps[4:]
                                             yield from lookup_trial.jobs(lookup_trace.SMALL, lookup_trial.service.SERVED)
