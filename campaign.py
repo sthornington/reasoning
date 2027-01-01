@@ -975,6 +975,8 @@ def sequence_jobs():
                             import dense_three_refold_trial as refold_trial
                             import dense_three_repetition as repeats_command
                             import dense_three_replication as three_replication
+                            import dense_three_roles as record_roles
+                            import dense_three_roles_data as record_calibration
                             import dense_three_route_tools as route_tools
                             import dense_three_route_trace as route_trace
                             import dense_three_route_trial as route_trial
@@ -2136,8 +2138,10 @@ def sequence_jobs():
                                             yield boundary_reference.job()
                                             yield from premise_transfer.jobs(premise_transfer.FRESH)
                                             yield premise_transfer.fresh.reference_job()
+                                            yield from record_calibration.jobs()
                                             yield from record_boundary.jobs(record_boundary.TOOLS)
                                             yield from premise_transfer.jobs(premise_transfer.TOOLS)
+                                            yield from record_roles.jobs()
                                             yield from premise_transfer.jobs(premise_transfer.CROSS)
                                             yield from key_trial.jobs(key_trial.DIRECT)
                                             yield from general_tests[2:]

@@ -249,6 +249,9 @@ elif [[ "${1:-}" == "--premise-donor-fit" ]]; then
     script=dense_three_donor_fit.py
     ram=5g
     shift
+elif [[ "${1:-}" == "--record-role-inputs" ]]; then
+    script=dense_three_roles_data.py
+    shift
 elif [[ "${1:-}" == "--boundary-inputs" ]]; then
     script=dense_three_boundary_cases.py
     shift

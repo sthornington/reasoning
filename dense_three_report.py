@@ -40,6 +40,7 @@ import dense_three_prefix_report as prefixes
 import dense_three_presence_report as presence
 import dense_three_refold_report as refold
 import dense_three_repetition_report as repetition
+import dense_three_roles_report as roles
 import dense_three_route_fit_report as route_fit
 import dense_three_route_report as route
 import dense_three_span_report as span
@@ -108,6 +109,7 @@ def milestones():
     yield from offsets.milestones()
     yield from threshold.milestones()
     yield from donor.milestones()
+    yield from roles.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -398,4 +400,5 @@ def report():
         *offsets.report(),
         *threshold.report(),
         *donor.report(),
+        *roles.report(),
     ]

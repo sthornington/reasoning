@@ -8161,3 +8161,9 @@ Project the eight signals onto the constant, common and selection terms. Give th
 Replay the natural model before and after. Require identical upstream signals in every condition, exact application of the requested values and full restoration. Record full replies with the same 24-token allowance. Changing the selection coefficient must have no effect on a reply where the two signs agree. Keep an account of losses and gains on the switch pairs and on controls where the answer should stay fixed.
 
 This test borrows seven other prompts and the identities of the requested and competing records. It can tell us if an interaction in the model’s signal can change its decisions. It cannot demonstrate that the student can identify the record without help. An independent weight edit would have to work with one prompt at a time.
+
+#### Calibrate separately for a weight edit
+
+Create 2,304 additional prompts with a new random seed and a different set of letters in the record names. Check that none of their token sequences occur in the numerical evaluation, the earlier training or reasoning panels or the teacher transfer test. Verify that changing the name or a quantity changes exactly one input token. Changing the stored answer key must leave the input tokens unchanged.
+
+Capture the original compact student’s normalized layer 13 inputs and four up, gate and activated values at the last prompt position. Record each family separately and verify repeated inputs byte for byte. These groups can support a weight fit using the student’s own responses to changes in the records. They cannot serve as the independent test of a resulting edit.
