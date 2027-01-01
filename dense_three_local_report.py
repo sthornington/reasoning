@@ -40,6 +40,68 @@ def agreement(raw, h, reference, donor):
     )
 
 
+def contrasts(target, baseline, gates, values, joint):
+    """Partition the reference successes by all four actual outputs."""
+    groups = []
+    for label, case in (
+        ("gained", joint - baseline),
+        ("lost", baseline - joint),
+        ("kept", baseline & joint),
+        ("missed", target - baseline - joint),
+    ):
+        part = target & case
+        groups.append(
+            (
+                label,
+                len(part),
+                len(part - gates - values),
+                len((part & gates) - values),
+                len((part & values) - gates),
+                len(part & gates & values),
+            )
+        )
+    if sum(x[1] for x in groups) != len(target) or any(
+        n != sum(v) for _, n, *v in groups
+    ):
+        raise ValueError("Incorrect partition")
+    return groups
+
+
+def strength(h0, hg, hv, hj):
+    """Use the four signals before the output nonlinearity."""
+    if not h0:
+        raise ValueError("Missing factorial observations")
+    sums = [0.0] * 4
+    for b, g, v, j in zip(h0, hg, hv, hj, strict=True):
+        for k, x in enumerate((g - b, v - b, j - b, j - g - v + b)):
+            if not math.isfinite(x):
+                raise ValueError("Nonfinite signal")
+            sums[k] += x * x
+    return tuple(math.sqrt(s / len(h0)) for s in sums)
+
+
+def interaction(qs, targets, outcomes, files):
+    arms = (fit.BASE, fit.GATE, fit.VALUE, fit.FULL)
+    rows = []
+    for k, ids in targets.items():
+        groups = contrasts(ids, *(outcomes[a][k] for a in arms))
+        for values in groups:
+            rows.append(row(k, *values))
+    signals = []
+    for task in ("all", *cross.data.panel.FAMILIES):
+        pos = [i for i, q in enumerate(qs) if task == "all" or task == q.kind]
+        measured = strength(*([files[a][1][i] for i in pos] for a in arms))
+        signals.append(row(task, len(pos), *(f"{v:.4f}" for v in measured)))
+    return [
+        "On teacher successes only, Gained, Lost, Kept and Missed compare Joint with Zero. Columns describe which separate edits succeeded on those same cases. Neither and Both refer to the two single-group edits.",
+        "",
+        *table("Unit/Change/Count/Neither/Gates only/Values only/Both", rows, 2),
+        "Root mean square changes in the comparison signal across all questions. Interaction is Joint minus Gates minus Values plus Zero. Each value is measured on the same inputs before writing the comparison to the final block. Cancellation can make the interaction larger than the net change.",
+        "",
+        *table("Task/N/Gates/Values/Joint/Interaction", signals, 1),
+    ]
+
+
 def logic(p):
     other = p == t.CROSS
     final = t.marker(p, fit.RESET).exists()
@@ -119,6 +181,7 @@ def logic(p):
         "",
         *table("Unit/File/Right/Teacher/Kept/Missed/Gained/Lost", rows, 2),
         *details,
+        *(interaction(qs, targets, outcomes, files) if final else []),
         *cost.cost_table(timing),
     ]
 

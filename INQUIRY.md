@@ -3072,12 +3072,30 @@ Instead of loading Ridge, we stored the differences between Late and Ridge in fo
 | Late given Ridge’s signal | Requires a second run | 745 | 573 | 51 | 10 |
 | Joint, eight rows | 90,120 | 747 | 574 | 50 | 10 |
 | Pairs, three rows | 33,800 | 550 | 407 | 1 | 0 |
+| Values, four rows | 45,064 | 612 | 465 | 21 | 5 |
+| Gates, four rows | 45,064 | 642 | 513 | 6 | 0 |
+| Mean value, one row | 11,272 | 627 | 480 | 21 | 5 |
 
 Joint matched 1,143 of 1,152 signal polarities and 1,138 complete replies from the two-run swap. The difference in the signals was 2.22% of the Ridge signal norm. The zeroed control reproduced all 1,152 Late replies and signals. At 589,681,444 bytes including the output file, Joint took 15.72 ms per request in this run. The zeroed control took 15.48 ms. The runner reported 830.43 MiB of device buffers and a 15 MiB attention cache in both runs. These timings include tracing. One run cannot resolve small speed differences.
 
 **A smaller approximation failed.** Two opposing gate directions and one mean value direction came within 6.42% of the gate weight changes and 12.93% of the value weight changes by relative norm. Yet the comparison sign agreed with Ridge only 592 times. Small errors in these particular weight differences were a poor guide to the effect on answers.
 
-The [protocol](ACTIVATIONS.md#can-one-model-reproduce-the-swapped-comparison) separates the gates and values. The [measurement log](reports/cognition.md#can-one-model-reproduce-the-swapped-comparison) tracks controls and the separate relevance and tool tests.
+The [protocol](ACTIVATIONS.md#can-one-model-reproduce-the-swapped-comparison) separates the gates and values to [measure their interaction](#can-we-predict-the-joint-edit-by-testing-each-part-alone). The [measurement log](reports/cognition.md#can-one-model-reproduce-the-swapped-comparison) tracks controls and the separate relevance and tool tests.
+
+### Can we predict the joint edit by testing each part alone?
+
+**Together, the gates and values corrected 281 earlier mistakes and lost 146 answers the smaller model had right.** These counts start with Late and restrict attention to the 848 questions solved by the direct teacher. The zeroed projection reproduces Late. Gates alone retained 513 of those successes, Values alone retained 465 and Joint retained 574.
+
+| What changed from Late to Joint | Questions | Neither separate edit right | Only Gates right | Only Values right | Both separate edits right |
+|---|---:|---:|---:|---:|---:|
+| Gained | 281 | 17 | 100 | 117 | 47 |
+| Lost | 146 | 39 | 81 | 13 | 13 |
+| Kept | 293 | 36 | 38 | 41 | 178 |
+| Missed by both Late and Joint | 128 | 51 | 21 | 21 | 35 |
+
+Seventeen corrections required changing both groups of rows among the four settings tested. On 13 other questions, Late and both separate edits were correct, but Joint failed. The two changes can either reinforce or cancel one another. The table uses known outcomes to diagnose the effect. A deployed student would have to choose without seeing those outcomes.
+
+We also measured this interaction inside the model. If effects simply added, Joint’s change from Late would equal the sum of the two separate changes. The gap between those quantities had a root mean square magnitude of 2.7424, larger than Joint’s net change of 1.5881. On ordering problems the gap was 4.9771. The [measurements](reports/cognition.md#can-one-model-reproduce-the-swapped-comparison) include the same calculation for the other three tasks. These are results from the earlier 32 problems.
 
 ### Did the first comparison explain the lost answers?
 

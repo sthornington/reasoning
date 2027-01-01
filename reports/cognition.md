@@ -80520,7 +80520,7 @@ Joint stores four gate and four value changes. Pairs stores two opposing gate ch
 | gates | 11264 | 45064 | 589636388 |
 | one | 2816 | 11272 | 589602596 |
 
-Earlier reasoning questions. The zero control reproduced Late. Interim results. The single-group controls and final reopening are pending. Gained and Lost compare each file with Ridge on teacher successes. Right includes cases the teacher missed.
+Earlier reasoning questions. The zero control reproduced Late. Reopening it also reproduced all replies and comparisons. Gained and Lost compare each file with Ridge on teacher successes. Right includes cases the teacher missed.
 
 | Unit | File | Right | Teacher | Kept | Missed | Gained | Lost |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -80529,21 +80529,33 @@ Earlier reasoning questions. The zero control reproduced Late. Interim results. 
 | answer | zero | 600 | 848 | 439 | 409 | 157 | 269 |
 | answer | joint | 747 | 848 | 574 | 274 | 25 | 2 |
 | answer | pairs | 550 | 848 | 407 | 441 | 151 | 295 |
+| answer | values | 612 | 848 | 465 | 383 | 100 | 186 |
+| answer | gates | 642 | 848 | 513 | 335 | 161 | 199 |
+| answer | one | 627 | 848 | 480 | 368 | 127 | 198 |
 | reversal | ridge | 182 | 280 | 137 | 143 | 0 | 0 |
 | reversal | swap | 197 | 280 | 144 | 136 | 7 | 0 |
 | reversal | zero | 53 | 280 | 34 | 246 | 15 | 118 |
 | reversal | joint | 198 | 280 | 144 | 136 | 8 | 1 |
 | reversal | pairs | 15 | 280 | 10 | 270 | 5 | 132 |
+| reversal | values | 129 | 280 | 102 | 178 | 11 | 46 |
+| reversal | gates | 75 | 280 | 61 | 219 | 20 | 96 |
+| reversal | one | 125 | 280 | 97 | 183 | 12 | 52 |
 | both | ridge | 64 | 113 | 49 | 64 | 0 | 0 |
 | both | swap | 66 | 113 | 51 | 62 | 2 | 0 |
 | both | zero | 4 | 113 | 2 | 111 | 0 | 47 |
 | both | joint | 66 | 113 | 50 | 63 | 2 | 1 |
 | both | pairs | 1 | 113 | 1 | 112 | 0 | 48 |
+| both | values | 21 | 113 | 21 | 92 | 0 | 28 |
+| both | gates | 7 | 113 | 6 | 107 | 1 | 44 |
+| both | one | 22 | 113 | 21 | 92 | 0 | 28 |
 | complete | ridge | 13 | 29 | 10 | 19 | 0 | 0 |
 | complete | swap | 15 | 29 | 10 | 19 | 0 | 0 |
 | complete | zero | 0 | 29 | 0 | 29 | 0 | 10 |
 | complete | joint | 15 | 29 | 10 | 19 | 0 | 0 |
 | complete | pairs | 0 | 29 | 0 | 29 | 0 | 10 |
+| complete | values | 5 | 29 | 5 | 24 | 0 | 5 |
+| complete | gates | 0 | 29 | 0 | 29 | 0 | 10 |
+| complete | one | 5 | 29 | 5 | 24 | 0 | 5 |
 
 The reference swap uses a second run. Error is the norm of the numerical difference divided by the norm of the Ridge signal. Sign counts matching polarities. Same counts identical completed token records against the swap, including termination. All counts use 1,152 prompts.
 
@@ -80552,6 +80564,40 @@ The reference swap uses a second run. Error is the norm of the numerical differe
 | zero | 2.37995 | 580 | 531 |
 | joint | 0.02221 | 1143 | 1138 |
 | pairs | 1.01691 | 592 | 486 |
+| values | 4.04480 | 720 | 722 |
+| gates | 1.06484 | 650 | 584 |
+| one | 4.10730 | 680 | 635 |
+
+On teacher successes only, Gained, Lost, Kept and Missed compare Joint with Zero. Columns describe which separate edits succeeded on those same cases. Neither and Both refer to the two single-group edits.
+
+| Unit | Change | Count | Neither | Gates only | Values only | Both |
+|---|---|---:|---:|---:|---:|---:|
+| answer | gained | 281 | 17 | 100 | 117 | 47 |
+| answer | lost | 146 | 39 | 81 | 13 | 13 |
+| answer | kept | 293 | 36 | 38 | 41 | 178 |
+| answer | missed | 128 | 51 | 21 | 21 | 35 |
+| reversal | gained | 125 | 34 | 15 | 62 | 14 |
+| reversal | lost | 15 | 11 | 1 | 1 | 2 |
+| reversal | kept | 19 | 1 | 1 | 5 | 12 |
+| reversal | missed | 121 | 99 | 16 | 6 | 0 |
+| both | gained | 48 | 25 | 4 | 17 | 2 |
+| both | lost | 0 | 0 | 0 | 0 | 0 |
+| both | kept | 2 | 0 | 0 | 2 | 0 |
+| both | missed | 63 | 63 | 0 | 0 | 0 |
+| complete | gained | 10 | 5 | 0 | 5 | 0 |
+| complete | lost | 0 | 0 | 0 | 0 | 0 |
+| complete | kept | 0 | 0 | 0 | 0 | 0 |
+| complete | missed | 19 | 19 | 0 | 0 | 0 |
+
+Root mean square changes in the comparison signal across all questions. Interaction is Joint minus Gates minus Values plus Zero. Each value is measured on the same inputs before writing the comparison to the final block. Cancellation can make the interaction larger than the net change.
+
+| Task | N | Gates | Values | Joint | Interaction |
+|---|---:|---:|---:|---:|---:|
+| all | 1152 | 1.4322 | 2.8312 | 1.5881 | 2.7424 |
+| parcel | 288 | 1.5096 | 2.4001 | 1.9338 | 1.8935 |
+| inventory | 288 | 0.8253 | 0.8995 | 0.8210 | 0.9290 |
+| order | 288 | 2.1373 | 4.9440 | 2.1842 | 4.9771 |
+| route | 288 | 0.8229 | 1.0248 | 0.9504 | 0.9288 |
 
 Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
 
@@ -80560,6 +80606,9 @@ Model and adapter parameters. File bytes include the command head and output vec
 | replication | zero | 1275917568 | 589602596 | 15.00 | 830.43 | 1010.20 | 889.6 | 15.48 |
 | replication | joint | 1275917568 | 589681444 | 15.00 | 830.43 | 1010.20 | 889.4 | 15.72 |
 | replication | pairs | 1275917568 | 589625124 | 15.00 | 830.43 | 1010.20 | 889.7 | 15.68 |
+| replication | values | 1275917568 | 589636388 | 15.00 | 830.43 | 1010.20 | 889.4 | 15.63 |
+| replication | gates | 1275917568 | 589636388 | 15.00 | 830.43 | 1010.20 | 889.3 | 15.53 |
+| replication | one | 1275917568 | 589602596 | 15.00 | 830.43 | 1010.20 | 889.5 | 15.53 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

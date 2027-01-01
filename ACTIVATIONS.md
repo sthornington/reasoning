@@ -8561,6 +8561,12 @@ At the last prompt position only, use the normalized block input to predict both
 4. Run the four value rows alone, the four gate rows alone and the single mean value row alone. No selection by question type or answer.
 5. On the [1,536 prompts about relevance](#can-the-student-tell-when-the-same-evidence-change-should-be-ignored), compare the full and three-row versions with independently generated Late and Ridge replies. The primary comparison counts teacher-correct sets requiring sensitivity and stability under both instructions. Count all correct responses and losses on teacher successes separately. The paired test is a transfer check on this task family. Confirm search and matched reading separately with the same weights and the same tool access.
 
+### How much do gates and values interact?
+
+After seeing the earlier single-group results, partition the teacher successes by the four possible combinations of an unchanged or changed gate and an unchanged or changed value. For each change from Zero to Joint, count how often both isolated changes, only one or neither gave a correct reply. Keep this analysis fixed for the relevance test. A partition that uses known answers cannot serve as a selector during generation.
+
+Measure the discrepancy from additive effects at the scalar sent to the final block. For each input compute Joint minus Gates minus Values plus Zero. Report the root mean square of this discrepancy by task alongside the magnitudes of all three changes from Zero. Estimate each directly from the independently generated runs.
+
 ### Does more teacher deliberation change which student looks strongest?
 
 On the [matched relevance test](#can-the-student-tell-when-the-same-evidence-change-should-be-ignored), two students ranked in opposite orders on absolute accuracy and retention of direct teacher successes. Test that observation on the same set. This is a follow-up on measured outcomes. Freeze the direct teacher and all student replies for the sorting and single-pass comparisons before generating longer answers. Check that each of the 1,536 ordered system and user prompts has the same identifier in the direct run and the deliberation run. Do not supply the teacher’s answers to the student.

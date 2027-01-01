@@ -115,3 +115,20 @@ class TestLocal(TestCase):
         self.assertEqual(engine["binary"](11), r.native(r.TOOLS).EXE)
         self.assertEqual(engine["b"].vector(f.FULL), f.head(f.FULL))
         self.assertEqual((z.b.PAD, z.b.RESET), (f.BASE, f.RESET))
+
+    def test_factorial(self):
+        from dense_three_local_report import contrasts, strength
+
+        target = set(range(16))
+        arms = [{i for i in target if i & k} | {32} for k in (1, 2, 4, 8)]
+        groups = contrasts(target, *arms)
+        self.assertTrue(all(row[1:] == (4, 1, 1, 1, 1) for row in groups))
+        observed = contrasts({0, 1}, {0}, {0}, {0}, {1})
+        self.assertEqual(observed[0], ("gained", 1, 1, 0, 0, 0))
+        self.assertEqual(observed[1], ("lost", 1, 0, 0, 0, 1))
+        self.assertEqual(strength([3], [4], [5], [6]), (1, 2, 3, 0))
+        self.assertEqual(strength([3], [4], [5], [3]), (1, 2, 0, 3))
+        with self.assertRaises(ValueError):
+            strength([1], [2, 3], [4], [5])
+        with self.assertRaises(ValueError):
+            strength([1], [2], [3], [float("nan")])
