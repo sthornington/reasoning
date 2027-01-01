@@ -52,6 +52,7 @@ import dense_three_key_report as key_transfer
 import dense_three_local_report as local_skip
 import dense_three_logic_profile as logic_profile
 import dense_three_logic_report as logic_signals
+import dense_three_mask_report as mask_width
 import dense_three_mode_report as mode_order
 import dense_three_mux_report as selector
 import dense_three_name_report as name_study
@@ -180,6 +181,7 @@ def milestones():
     yield from group_screen.milestones()
     yield from narrow_width.milestones()
     yield from early_width.milestones()
+    yield from mask_width.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -506,4 +508,5 @@ def report():
         *group_screen.report(),
         *narrow_width.report(),
         *early_width.report(),
+        *mask_width.report(),
     ]

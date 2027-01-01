@@ -951,6 +951,7 @@ def sequence_jobs():
                             import dense_three_drift_transfer as drift_transfer
                             import dense_three_drift_trial as drift_trial
                             import dense_three_early_rank as early_rank
+                            import dense_three_early_trial as early_masks
                             import dense_three_factorial_trial as factorial_trial
                             import dense_three_fifth_tools as fifth_actions
                             import dense_three_fifth_trial as fifth
@@ -2273,6 +2274,7 @@ def sequence_jobs():
                                             yield narrow_trials.pilot.job()
                                             yield from early_rank.states.jobs()
                                             yield early_rank.job()
+                                            yield from early_masks.fit.jobs()
                                             yield from local_skip.jobs(local_skip.CROSS)
                                             yield crossed_thinking.job()
                                             yield from sketches.jobs(sketches.CROSS)
@@ -2284,6 +2286,8 @@ def sequence_jobs():
                                             yield from local_skip.jobs(local_skip.TOOLS)
                                             yield from sketches.jobs(sketches.TOOLS)
                                             yield from narrow_trials.jobs(narrow_trials.TOOLS)
+                                            yield from early_masks.jobs(early_masks.CROSS)
+                                            yield from early_masks.jobs(early_masks.TOOLS)
                                             yield from delivery_gap.jobs(delivery_gap.STOCK)
                                             yield from late_repair.jobs(late_repair.STOCK)
                                             yield from late_transfer.jobs()
