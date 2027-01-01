@@ -899,6 +899,7 @@ def sequence_jobs():
                             import dense_thought_trial
                             import dense_three_boundary as three_boundary
                             import dense_three_bridge as three_bridge
+                            import dense_three_bridge_tools as bridge_tools
                             import dense_three_confirm as confirm_gate
                             import dense_three_delivery as three_delivery
                             import dense_three_gain as three_gain
@@ -908,6 +909,7 @@ def sequence_jobs():
                             import dense_three_replication as three_replication
                             import dense_three_stop as three_stop
                             import dense_three_trial as three_trial
+                            import dense_three_width as bridge_width
                             import dense_threshold
                             import dense_tile_calibrate
                             import dense_tile_check
@@ -1936,7 +1938,12 @@ def sequence_jobs():
                                             gate_checks = list(confirm_gate.jobs())
                                             yield from gate_checks[:3]
                                             yield from three_bridge.jobs(three_bridge.FRESH)
-                                            yield from gate_checks[3:12]
+                                            yield from gate_checks[3:11]
+                                            bridge_evidence = list(bridge_tools.jobs())
+                                            yield from bridge_evidence[:2]
+                                            yield gate_checks[11]
+                                            yield from bridge_width.jobs()
+                                            yield from bridge_evidence[2:]
                                             yield from card_checks[4:6]
                                             yield from swaps[4:]
                                             yield from lookup_trial.jobs(lookup_trace.SMALL, lookup_trial.service.SERVED)

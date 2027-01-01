@@ -2,8 +2,11 @@
 
 import re
 
+import dense_scale_lookup_steps as steps
 import dense_scale_transfer_report as scoring
 import dense_three_bridge as b
+import dense_three_bridge_tools as actions
+import dense_three_width as width
 from dense_channel_report import table
 from followups import row
 
@@ -13,6 +16,8 @@ TITLE = "**Can a single model deliver its own layer 13 signal at the output?**"
 
 def milestones():
     yield b.READY
+    yield actions.marker(b.RESET)
+    yield width.marker(b.RESET)
     for panel in (b.DEV, b.FRESH):
         yield b.marker(panel, b.RESET)
 
@@ -174,6 +179,95 @@ def study(panel, raw=False):
     ]
 
 
+def tools():
+    if not actions.marker(b.RESET).exists():
+        return []
+    actions.checked(b.RESET)
+    teacher = actions.s.source.previous.mm.entry.dense_report.teacher()[1]
+    rows = []
+    outcomes = {}
+    retained = {}
+    for name in actions.ORDER[:-1]:
+        scores, seq, doc, sec, _ = actions.checked(name)
+        retained[name] = [scores[k] & teacher[k] for k in ("search", "reading")]
+        values = [
+            v
+            for a, base in zip(retained[name], retained[b.PAD], strict=True)
+            for v in (len(a), len(a - base), len(base - a))
+        ]
+        outcomes[name] = steps.stages(seq, doc, teacher["search"], retained[name][0])
+        rows.append(row(name, *values, f"{sec:.2f}"))
+    return [
+        "**Does the new connection preserve independent tool use?** [Protocol](ACTIVATIONS.md#does-the-new-connection-preserve-independent-tool-use). Single requests with simulated MCP evidence. Gains and losses compare against Pad on the teacher's successes. Restoring Pad repeated all actions and token histories. Timing includes repeated requests and excludes server or model startup.",
+        "",
+        *table(
+            "File/Search of 188/Gained/Lost/Reading of 48/Gained/Lost/Seconds", rows, 1
+        ),
+        *steps.report(outcomes, b.PAD),
+    ]
+
+
+def size_controls():
+    if not width.marker(b.RESET).is_file():
+        return []
+    width.checked(b.RESET)
+    qs = b.confirm.questions()
+    rows = []
+    controls = (*width.ORDER[:-1], b.MAIN)
+    teacher = b.confirm.study().teacher()
+    goal = None
+    if teacher.marker(t.s.TEST).exists():
+        goal = scoring.score(qs, teacher.checked(t.s.TEST)["rows"], t.KINDS)[1]
+    shared = []
+    if goal:
+        shared.append(row("120B", *(len(goal[k]) for k in scoring.UNITS)))
+    for name in controls:
+        if name == b.MAIN:
+            raw, sec, rss = b.checked(b.FRESH, name)
+            ref = b.checked_files()
+            label = "Connected"
+        else:
+            raw, sec, rss = width.checked(name)
+            ref = width.weights(name)[1]
+            label = "Pad"
+            if name != b.PAD:
+                label = f"{ref['parameters'] / 1e9:.2f}B"
+        answers = decode(qs, raw)
+        valid, _, hits = score(qs, answers, None)
+        rows.append(
+            row(
+                label,
+                valid,
+                *(len(hits[u]) for u in scoring.UNITS),
+                f"{ref['parameters']:,}",
+                f"{ref['bytes']:,}",
+                f"{sec:.2f}",
+                f"{rss:.1f}",
+            )
+        )
+        if goal:
+            shared.append(row(label, *(len(hits[u] & goal[u]) for u in scoring.UNITS)))
+    extra = (
+        [
+            "Shared successes on those same questions against the longer teacher run.",
+            "",
+            *table("File/Answer/Reversal/Four/Twelve", shared, 1),
+        ]
+        if shared
+        else []
+    )
+    return [
+        "**How do the larger students score with the same inference path?** [Protocol](ACTIVATIONS.md#how-do-the-larger-students-score-with-the-same-inference-path). Raw correct counts for single requests on the fresh panel with a 24-token limit. Pad reproduced the earlier native records before and after running both larger references. Times cover 400 requests including 16 repeats. RSS measures peak host resident memory in MiB. Costs on the references exclude the disabled test connection.",
+        "",
+        *table(
+            "File/Valid/Answer/Reversal/Four/Twelve/Parameters/Bytes/Seconds/RSS",
+            rows,
+            1,
+        ),
+        *extra,
+    ]
+
+
 def report():
     if not b.READY.exists():
         return []
@@ -186,4 +280,6 @@ def report():
         *study(b.DEV),
         *study(b.FRESH, raw=True),
         *study(b.FRESH),
+        *tools(),
+        *size_controls(),
     ]

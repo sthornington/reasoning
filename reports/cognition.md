@@ -74043,6 +74043,19 @@ Elapsed generation time includes repeated requests and local input and output. R
 
 **Does suppression travel to fresh problems?** [Protocol](ACTIVATIONS.md#does-suppression-travel-to-fresh-problems). The two earlier panels selected a Reader strength of 1 before the draw. Opposite reverses its sign. Both and Back compare the original suppression and its reversed sign at unit strength. No teacher answers enter inference.
 
+Fresh direct comparison with 24 tokens available. These are raw correct counts on 384 questions, 192 premise changes, 96 groups of four and 32 groups of twelve. Restoring Pad reproduced its replies. Seconds measures timed generation. Buffers totals reported MiB on the GB10.
+
+| File | Valid | Correct | Reversals | Four | Twelve | Parameters | Bytes | Seconds | Buffers |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.98B | 384 | 248 | 57 | 7 | 0 | 2,975,422,208 | 1,397,511,680 | 5.8 | 3265.3 |
+| 2.63B | 384 | 223 | 48 | 2 | 0 | 2,627,227,392 | 1,247,893,632 | 5.5 | 3122.6 |
+| Pad | 384 | 201 | 20 | 0 | 0 | 2,278,841,088 | 1,097,892,480 | 5.0 | 2962.9 |
+| Both | 384 | 206 | 26 | 0 | 0 | 2,278,841,088 | 1,097,892,480 | 5.0 | 2962.9 |
+| Back | 384 | 199 | 20 | 0 | 0 | 2,278,841,088 | 1,097,892,480 | 5.0 | 2962.9 |
+| Midpoint | 384 | 203 | 20 | 0 | 0 | 2,278,841,088 | 1,097,892,480 | 5.0 | 2962.9 |
+| Selected | 384 | 206 | 25 | 0 | 0 | 2,278,841,088 | 1,097,892,480 | 5.1 | 2962.9 |
+| Opposite | 384 | 191 | 17 | 0 | 0 | 2,278,841,088 | 1,097,892,480 | 5.1 | 2962.9 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

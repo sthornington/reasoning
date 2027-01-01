@@ -2708,6 +2708,22 @@ The primary connection gained 73 individual answers over the original layout and
 
 The [design and strength](ACTIVATIONS.md#can-a-single-model-deliver-its-own-layer-13-signal-at-the-output) were fixed before drawing these new prompts. We reused the task templates. This tests new instances and gives no evidence of transfer to a different kind of problem. These are scores against the task key. The [detailed results](reports/cognition.md) report teacher overlap separately when available.
 
+### How did the three ordinary student sizes compare?
+
+With the usual cached batches and the 24-token limit, the larger students retained more correct premise changes on the same fresh draw. All 384 replies from each file were valid. These are scores against the task key. The 120B teacher’s overlap and longer-budget comparisons are separate measurements.
+
+| Ordinary file | Correct of 384 | Premise changes of 192 | All four of 96 | All twelve of 32 | Bytes |
+|---|---:|---:|---:|---:|---:|
+| 2.98B | 248 | 57 | 7 | 0 | 1,397,511,680 |
+| 2.63B | 223 | 48 | 2 | 0 | 1,247,893,632 |
+| 2.28B Pad | 201 | 20 | 0 | 0 | 1,097,892,480 |
+| 2.28B Both | 206 | 26 | 0 | 0 | 1,097,892,480 |
+| 2.28B Both reversed | 199 | 20 | 0 | 0 | 1,097,892,480 |
+| 2.28B selected Reader | 206 | 25 | 0 | 0 | 1,097,892,480 |
+| 2.28B Reader reversed | 191 | 17 | 0 | 0 | 1,097,892,480 |
+
+Both ordinary edits helped on premise changes and failed the complete-set requirement. Restoring Pad reproduced its replies. Pad solved 201 individual prompts in this setting and 197 in the single-request run. A direct comparison to the [new connection](#did-the-single-connection-work-on-fresh-problems) needs the [matched single-request controls](ACTIVATIONS.md#how-do-the-larger-students-score-with-the-same-inference-path). The weights differ across sizes in several ways, so these results alone cannot tell us what caused the gap.
+
 ### How much tool use did the unedited 2.28B file retain?
 
 **None of the teacher’s 188 successful searches, even before this intervention.** The original 2.28B file and the matched layout each kept three of 48 reading successes in the cached simulation. The earlier four-channel edit kept one, losing the three previous successes and gaining a different one. Restoring the original file reproduced its actions.

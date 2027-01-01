@@ -87,3 +87,40 @@ class IndependentBridge(unittest.TestCase):
         self.assertEqual(report.memory(data), (32, 39))
         with self.assertRaises(ValueError):
             report.memory("")
+
+    def test_bridge_tools_reuse_inputs(self):
+        m = report.actions
+        ids = [1, 17, 5, 34, 35, 6566, 1058]
+        self.assertEqual(m.labels([ids, ids], 1), [ids])
+        with self.assertRaises(ValueError):
+            m.labels([ids, [1, 17, 9, *ids[3:]]], 1)
+        with self.assertRaises(ValueError):
+            m.labels([ids[:-1], ids[:-1]], 1)
+        program = m.program()
+        self.assertIn("llama_tokenize(v,prompt.data()", program)
+        self.assertIn("bridge.stage==2", program)
+        self.assertIn("r[i]+=b.value*b.output[i]", program)
+        self.assertNotIn("Invalid prompt token", program)
+        tasks = list(m.jobs())
+        self.assertEqual(tasks[1].marker, m.marker(b.PAD))
+        self.assertEqual(tasks[-1].marker, m.marker(b.RESET))
+        self.assertIn(tasks[1].marker, tasks[-1].requires)
+        self.assertIn(b.marker(b.DEV, b.RESET), tasks[1].requires)
+
+    def test_fresh_native_controls(self):
+        width = report.width
+        code = width.program()
+        self.assertIn("ggml_nelements(t)-t->ne[0]", code)
+        self.assertIn("t->ne[0]>=hidden", code)
+        self.assertIn("r[i]+=b.value*b.output[i]", code)
+        self.assertEqual(
+            width.ORDER, (b.PAD, b.confirm.MIDDLE, b.confirm.t.REF, b.RESET)
+        )
+        jobs = list(width.jobs())
+        self.assertIn(b.marker(b.FRESH, b.RESET), jobs[1].requires)
+        self.assertIn(
+            b.confirm.study().student().marker(b.confirm.c.RESET, b.t.DIRECT),
+            jobs[1].requires,
+        )
+        self.assertIn(jobs[-2].marker, jobs[-1].requires)
+        self.assertIn(width.marker(b.RESET), list(report.milestones()))
