@@ -980,6 +980,7 @@ def sequence_jobs():
                             import dense_three_refold_trial as refold_trial
                             import dense_three_repetition as repeats_command
                             import dense_three_replication as three_replication
+                            import dense_three_request_trace as request_trace
                             import dense_three_roles as record_roles
                             import dense_three_roles_data as record_calibration
                             import dense_three_route_tools as route_tools
@@ -2167,10 +2168,12 @@ def sequence_jobs():
                                             yield from premise_transfer.jobs(premise_transfer.TOOLS)
                                             yield from tail_export.jobs(tail_export.CROSS)
                                             yield from action_fields.jobs()
+                                            yield from request_trace.jobs()
                                             yield from tail_export.jobs(tail_export.NEW)
                                             yield tail_export.fresh.reference_job()
                                             yield action_teacher.job()
                                             yield action_trial.fit.job()
+                                            yield request_trace.data.teacher_job()
                                             yield from word_patch.jobs()
                                             yield from word_trial.jobs(word_trial.NEW)
                                             yield word_trial.fresh.reference_job()
