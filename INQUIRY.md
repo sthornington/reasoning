@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[On 114 decisions the teacher got right, the student proposed 75 correct verdicts but finished only ten answers.](#where-did-the-correct-decisions-go)** The vocabulary overrode 28 correct proposals with letters. Copying the wrong card or value cost another 37 answers. The trace reproduced every output token across 768 histories.
+**[Removing a competing A/B output eliminated the letters, but the student then gave the same answer distribution for YES and NO questions.](#did-removing-the-letter-output-recover-judgment)** It said NO 89 times in each group of 96. Complete answers stayed at 20 of 192, including ten of the teacher’s 114 successes. The remaining controls are running.
 
 ## How the student reached 712.7 MB
+
+**[On 114 decisions the teacher got right, the student proposed 75 correct verdicts but finished only ten answers.](#where-did-the-correct-decisions-go)** The vocabulary overrode 28 correct proposals with letters. Copying the wrong card or value cost another 37 answers. The trace reproduced every output token across 768 histories.
 
 **[A fixed seven-token rule reproduced all 768 replies of the learned date locator, including its errors.](#can-the-student-find-the-date-on-the-right-card)** The 515 MB student kept 14 of 15 correct teacher date requests but only 10 of 114 verdicts. [Moving the date](#was-the-student-just-counting-positions) broke the shortcut. [Reading an earlier activation](#which-activation-identifies-the-date-across-two-layouts) helped locate it across layouts in an offline test.
 
@@ -3119,6 +3121,22 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did removing the letter output recover judgment?
+
+**The first intervention produced a strong bias toward NO.** With the A/B contribution switched off at predicted verdict openings, the student stopped emitting letters on these 192 decisions. Its 184 yes or no openings split into 178 NO and six YES. The original comparison signal matched on all 768 histories. The intervention changed 106 replies, all inside the predicted gate. That includes 16 histories in which the correct next action was a tool call.
+
+| Required answer | Cases | Correct opening before | Correct opening after |
+|---|---:|---:|---:|
+| YES | 96 | 2 | 3 |
+| NO | 96 | 60 | 89 |
+| Both | 192 | 62 | 92 |
+
+The model answered NO 89 times, YES three times and something else four times **for each required answer**. On this balanced set, always answering NO would give 96 correct openings. The model still produced only 20 complete answers.
+
+Of the 114 verdicts the teacher solved, 75 required NO. Turning off the letter contribution raised correct openings from 47 to 71. All 24 gains came on NO cases. Teacher successes retained through the final token stayed at ten. The [first trace](#where-did-the-correct-decisions-go) found 52 letters on this subset. All 52 became NO even though the comparison had proposed YES. A different output can still override the proposal.
+
+These are the first two verified runs of the [controlled comparison](ACTIVATIONS.md#which-internal-write-overrides-a-correct-verdict) on the 515 MB deployment. Interpret them as an interim diagnostic until the other interventions, rollback and independent sessions are checked.
 
 ### Where did the correct decisions go?
 

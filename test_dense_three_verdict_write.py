@@ -48,6 +48,14 @@ class WriteTests(unittest.TestCase):
             rows[-1], "| Teacher | letters-off | 1 | 0 | 1 | 1 | 0 | 1 | 1 | 0 |"
         )
 
+    def test_constant_opening(self):
+        qs = [{"gold": "YES a 123"}, {"gold": "NO b 456"}]
+        records = [([r.trace.NO, 2], "NO b 456")] * 2
+        rows = r.by_sign(qs, {0}, {f.BASE: records})
+        self.assertEqual(rows[0], "| All | YES | joint | 1 | 0 | 1 | 0 | 0 | 0 |")
+        self.assertEqual(rows[1], "| All | NO | joint | 1 | 0 | 1 | 0 | 1 | 1 |")
+        self.assertEqual(rows[3], "| Teacher | NO | joint | 0 | 0 | 0 | 0 | 0 | 0 |")
+
     def test_runners(self):
         for kind in f.KINDS:
             src = f.program(kind)

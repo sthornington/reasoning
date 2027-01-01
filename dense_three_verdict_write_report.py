@@ -65,15 +65,42 @@ def score(qs, teacher, variants):
     return counts
 
 
+def by_sign(qs, teacher, variants):
+    rows = []
+    for label, subset in (("All", range(len(qs))), ("Teacher", teacher)):
+        for word, token in (("YES", trace.YES), ("NO", trace.NO)):
+            cases = [i for i in subset if qs[i]["gold"].startswith(word + " ")]
+            for a, records in variants.items():
+                yes = no = exact = 0
+                for i in cases:
+                    ids, text = records[i]
+                    yes += ids[0] == trace.YES
+                    no += ids[0] == trace.NO
+                    exact += ids[-1] == 2 and text.strip() == qs[i]["gold"]
+                right = yes if token == trace.YES else no
+                rows.append(
+                    row(
+                        label,
+                        word,
+                        a,
+                        len(cases),
+                        yes,
+                        no,
+                        len(cases) - yes - no,
+                        right,
+                        exact,
+                    )
+                )
+    return rows
+
+
 def verdicts(c, arms):
     questions, targets, _ = old.prior.teacher()
     teacher = {j + 384 * i for i, v in enumerate(targets) for j in v[1]}
     z = m.trial.stage(c)
-    return score(
-        questions[0] + questions[1],
-        teacher,
-        {a: z.checked(m.PANEL, a)[0] for a in arms},
-    )
+    qs = questions[0] + questions[1]
+    variants = {a: z.checked(m.PANEL, a)[0] for a in arms}
+    return score(qs, teacher, variants), by_sign(qs, teacher, variants)
 
 
 def report():
@@ -90,6 +117,7 @@ def report():
     ]
     for c in cuts:
         body = paired.replies(c)
+        counts, signs = verdicts(c, f.ORDER[:-1])
         body[0] = (
             "Each order contains 384 histories. Joint matched the original student. All comparison signals, replies outside the model’s verdict gate and continuations after identical opening tokens matched. Force reproduced the model’s proposals at gated verdicts. Rollback restored every reply. Gains and losses compare with Joint on the same teacher successes."
         )
@@ -99,8 +127,13 @@ def report():
                 "",
                 *table(
                     "Subset/Write/Total/Letters/Signs/Gained/Lost/Exact/Gained/Lost",
-                    verdicts(c, f.ORDER[:-1]),
+                    counts,
                     2,
+                ),
+                "Split by the required answer to detect a shift toward a single response. Other includes every opening outside YES and NO. Right checks only the first token.",
+                "",
+                *table(
+                    "Subset/Required/Write/Total/YES/NO/Other/Right/Exact", signs, 3
                 ),
                 *body,
             ]
