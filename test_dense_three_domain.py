@@ -8,6 +8,13 @@ s, d = report.fit, report.data
 
 
 class DomainTest(unittest.TestCase):
+    def test_first_differing_token(self):
+        expected = (19267, 4061, 27, 33, 2)
+        for i in range(5):
+            old = (*expected[:i], 14, *expected[i + 1 :])
+            self.assertEqual(report.first_difference(old, expected), i)
+        self.assertEqual(report.first_difference(expected, expected[:-1]), 5)
+
     def test_independent_bits(self):
         grid = [[12, i // 4, (i // 2) % 2, i % 2] for i in range(8)]
         d.factorial(grid)

@@ -89336,6 +89336,65 @@ Exploratory changes in the three opening scores. Move counts positive changes in
 | Solar | mixed | Catalog | Answer | 48 | 34 | 25 | 6 | – |
 | Solar | mixed | Date | Answer | 48 | 35 | 21 | 0 | 14 |
 
+Freely generated replies to supplied histories. First recognizes the opening word, treating either verdict as an attempt to answer. Exact requires the whole correct command or judgment followed by a stop, ignoring surrounding whitespace. Both measures count changed pairs, stable pairs and groups separately. Every comparison trace repeated, and the restored file reproduced the original replies.
+
+| Topic | Write | First | Change | Stable | Group | Exact | Change | Stable | Group |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Oxygen | original | 96 | 0 | 96 | 0 | 28 | 0 | 26 | 0 |
+| Oxygen | direct | 96 | 0 | 96 | 0 | 30 | 0 | 27 | 0 |
+| Oxygen | projected | 96 | 0 | 96 | 0 | 62 | 0 | 61 | 0 |
+| Oxygen | mixed | 96 | 0 | 96 | 0 | 55 | 0 | 50 | 0 |
+| Solar | original | 97 | 1 | 96 | 0 | 24 | 0 | 24 | 0 |
+| Solar | direct | 102 | 6 | 99 | 0 | 46 | 0 | 44 | 0 |
+| Solar | projected | 92 | 3 | 87 | 0 | 45 | 0 | 44 | 0 |
+| Solar | mixed | 92 | 3 | 87 | 0 | 45 | 0 | 44 | 0 |
+
+Exact teacher successes retained and missed. Gains and losses are among teacher successes, relative to Original. The teacher and student get the same history and 24 tokens. These replies do not count as independent multi-turn searches.
+
+| Topic | Action | Write | N | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Oxygen | Catalog | original | 96 | 28 | 96 | 28 | 68 | 0 | 0 |
+| Oxygen | Catalog | direct | 96 | 30 | 96 | 30 | 66 | 13 | 11 |
+| Oxygen | Catalog | projected | 96 | 62 | 96 | 62 | 34 | 34 | 0 |
+| Oxygen | Catalog | mixed | 96 | 55 | 96 | 55 | 41 | 30 | 3 |
+| Oxygen | Date | original | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Oxygen | Date | direct | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Oxygen | Date | projected | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Oxygen | Date | mixed | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Oxygen | Answer | original | 48 | 0 | 35 | 0 | 35 | 0 | 0 |
+| Oxygen | Answer | direct | 48 | 0 | 35 | 0 | 35 | 0 | 0 |
+| Oxygen | Answer | projected | 48 | 0 | 35 | 0 | 35 | 0 | 0 |
+| Oxygen | Answer | mixed | 48 | 0 | 35 | 0 | 35 | 0 | 0 |
+| Solar | Catalog | original | 96 | 24 | 96 | 24 | 72 | 0 | 0 |
+| Solar | Catalog | direct | 96 | 46 | 96 | 46 | 50 | 22 | 0 |
+| Solar | Catalog | projected | 96 | 45 | 96 | 45 | 51 | 21 | 0 |
+| Solar | Catalog | mixed | 96 | 45 | 96 | 45 | 51 | 21 | 0 |
+| Solar | Date | original | 48 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Solar | Date | direct | 48 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Solar | Date | projected | 48 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Solar | Date | mixed | 48 | 0 | 2 | 0 | 2 | 0 | 0 |
+| Solar | Answer | original | 48 | 0 | 18 | 0 | 18 | 0 | 0 |
+| Solar | Answer | direct | 48 | 0 | 18 | 0 | 18 | 0 | 0 |
+| Solar | Answer | projected | 48 | 0 | 18 | 0 | 18 | 0 | 0 |
+| Solar | Answer | mixed | 48 | 0 | 18 | 0 | 18 | 0 | 0 |
+
+Among new exact catalog replies, locate the first token that differed from Original. Command 1 and 2 form the catalog operation. Name 1 and 2 form its argument. Other includes different tokenizations.
+
+| Write | Gained | Command 1 | Command 2 | Name 1 | Name 2 | Stop | Other |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | 35 | 0 | 0 | 0 | 28 | 7 | 0 |
+| projected | 55 | 0 | 0 | 0 | 47 | 8 | 0 |
+| mixed | 51 | 0 | 0 | 0 | 43 | 8 | 0 |
+
+Generation time includes 16 repeated prompts. RSS reports peak host process memory in MiB.
+
+| Write | Seconds | RSS |
+|---|---:|---:|
+| original | 21.18 | 818.7 |
+| direct | 15.90 | 819.0 |
+| projected | 15.00 | 818.8 |
+| mixed | 15.45 | 818.6 |
+
 **Can teacher confidence carry an evidence change across record orders?** [Protocol](ACTIVATIONS.md#can-teacher-confidence-carry-an-evidence-change-across-record-orders).
 
 <a id="can-teacher-confidence-carry-an-evidence-change-across-record-orders"></a>

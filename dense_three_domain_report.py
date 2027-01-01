@@ -63,6 +63,30 @@ def generated(c):
     return answers
 
 
+def first_difference(before, after):
+    if len(after) != 5 or tuple(after[:2]) != (19267, 4061) or after[-1] != 2:
+        return 5
+    return next(
+        (i for i, (a, b) in enumerate(zip(before, after, strict=False)) if a != b), 5
+    )
+
+
+def divergence(c, roles, parsed):
+    z = trial.stage(c)
+    before = z.checked(trial.PANEL, fit.BASE)[0]
+    rows = []
+    for a in fit.EDITS:
+        raw = z.checked(trial.PANEL, a)[0]
+        cases = [i for i in parsed[a][1] - parsed[fit.BASE][1] if roles[i] == 0]
+        diff = [first_difference(before[i][0], raw[i][0]) for i in cases]
+        rows.append(row(a, len(cases), *(diff.count(i) for i in range(6))))
+    return [
+        "Among new exact catalog replies, locate the first token that differed from Original. Command 1 and 2 form the catalog operation. Name 1 and 2 form its argument. Other includes different tokenizations.",
+        "",
+        *table("Write/Gained/Command 1/Command 2/Name 1/Name 2/Stop/Other", rows, 1),
+    ]
+
+
 def comparison(c, qs, targets):
     answers = generated(c)
     parsed = {a: outcomes(qs, v[0]) for a, v in answers.items()}
@@ -109,6 +133,7 @@ def comparison(c, qs, targets):
         *table(
             "Topic/Action/Write/N/Right/Teacher/Kept/Missed/Gained/Lost", results, 3
         ),
+        *divergence(c, roles, parsed),
         "Generation time includes 16 repeated prompts. RSS reports peak host process memory in MiB.",
         "",
         *table(

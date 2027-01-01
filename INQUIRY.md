@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Record order changed the 515 MB student's sensitivity to new evidence.](#does-record-order-change-how-the-student-uses-evidence)** The direct 120B teacher itself got only 2 of 96 date requests right in the new panel. On [independent searches](#did-matching-topics-improve-independent-searches) the best topic edit kept 10 of the teacher’s 188 successes.
+**[The 515 MB student improved from 52 to 107 exact replies out of 384.](#what-did-better-score-separation-recover-in-complete-replies)** Every success was a catalog request. The [120B teacher got 247](#does-record-order-change-how-the-student-uses-evidence), including only two of 96 date requests. On [independent searches](#did-matching-topics-improve-independent-searches) the student kept 10 of 188 teacher successes.
 
 ## How the student reached 712.7 MB
+
+**[Record order changed the 515 MB student's sensitivity to new evidence.](#does-record-order-change-how-the-student-uses-evidence)** The direct 120B teacher itself got only 2 of 96 date requests right in the new panel. On [independent searches](#did-matching-topics-improve-independent-searches) the best topic edit kept 10 of the teacher’s 188 successes.
 
 **[The 515 MB student matched 10 of 188 teacher searches](#did-matching-topics-improve-independent-searches)** and lost five that another edit handled. In a [fresh test with matched evidence](#why-can-the-scores-move-correctly-while-the-model-never-changes-its-action), the score moved in the right direction on 142 of 144 oxygen comparisons without a single correct change of action.
 
@@ -3091,6 +3093,22 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### What did better score separation recover in complete replies?
+
+**The 515 MB student completed 107 of 384 next replies after the projection, up from 52. Every correct reply was a catalog request.** It preserved all 52 of the original successes and added 55. It missed 140 of the direct 120B teacher’s 247 successes. Neither the student nor the teacher solved a complete group of eight.
+
+| Complete response on the original order | Catalog / 192 | Date / 96 | Verdict / 96 | Total / 384 | Teacher successes lost vs original student |
+|---|---:|---:|---:|---:|---:|
+| Direct teacher | 192 | 2 | 53 | 247 | — |
+| Original student | 52 | 0 | 0 | 52 | 0 |
+| Direct refit | 76 | 0 | 0 | 76 | 11 |
+| Projected | 107 | 0 | 0 | 107 | 0 |
+| Shuffled control | 100 | 0 | 0 | 100 | 3 |
+
+The shuffled control also recovered 48 replies on net. The seven-reply net difference between projections came from the oxygen topic. Each topic shares the same 12 subjects. Both edits changed only the relative scores of three opening rows. Those rows compete again at every step of generation, including while the student writes a name. For all 55 newly successful catalog requests, the original model had started with the correct command. The first different token came at the second name token in 47 cases and at the stop token in eight.
+
+All comparison traces stayed fixed. Rollback reproduced the original replies. These are one-turn responses with the earlier history supplied. A catalog request earns no credit for completing an independent search. [See all actions, paired tests and measured generation costs](reports/cognition.md#can-three-rows-separate-missing-evidence-from-a-change-of-subject).
 
 ### Does record order change how the student uses evidence?
 
