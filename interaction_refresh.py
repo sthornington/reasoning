@@ -115,6 +115,7 @@ def recent(previous, changed):
         three.compare_repeat,
         three.span,
         three.binding,
+        three.presence,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

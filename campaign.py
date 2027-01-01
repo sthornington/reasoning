@@ -939,6 +939,11 @@ def sequence_jobs():
                             import dense_three_nuisance_trace as shelf_trace
                             import dense_three_nuisance_trial as distractor_trial
                             import dense_three_opening as three_opening
+                            import dense_three_presence_fit as presence_fit
+                            import dense_three_presence_probe as presence_probe
+                            import dense_three_presence_split as presence_split
+                            import dense_three_presence_trace as presence_trace
+                            import dense_three_presence_trial as presence_trial
                             import dense_three_repetition as repeats_command
                             import dense_three_replication as three_replication
                             import dense_three_route_tools as route_tools
@@ -2024,16 +2029,25 @@ def sequence_jobs():
                                             yield binding_fit.job()
                                             bindings = list(binding_trial.jobs())
                                             yield from bindings[:2]
+                                            yield presence_trace.job()
+                                            yield presence_fit.job()
+                                            availability = list(presence_trial.jobs())
+                                            yield availability[0]
                                             yield from span_trial.jobs()
+                                            yield from presence_probe.jobs()
                                             yield span_teacher.job()
+                                            yield from depth_evidence.jobs()
+                                            general_tests = list(generalization.jobs())
+                                            yield from general_tests[:2]
+                                            yield from presence_split.jobs()
+                                            yield from availability[1:7]
                                             yield from bindings[2:]
                                             yield from binding_external.jobs()
+                                            yield from availability[7:]
                                             yield from repeats_command.jobs()
                                             yield from card_surgery.jobs()
                                             yield from deletions[4:]
-                                            yield from depth_evidence.jobs()
-                                            general_tests = list(generalization.jobs())
-                                            yield from general_tests[:-1]
+                                            yield from general_tests[2:-1]
                                             yield from fifth.jobs(fifth.GENERAL)
                                             yield from stop_evidence.jobs()
                                             yield from format_tools.jobs()

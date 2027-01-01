@@ -75156,6 +75156,28 @@ First failure on a previously successful search. Opening, Request, Sequence and 
 | fields | 171 | 115 | 65 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
 | joint | 158 | 78 | 39 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
 
+The student generated all 1,344 original replies again after restoration. Each new domain uses 480 supplied histories across 12 subjects. All requires a complete reply and termination within 24 tokens. FACT covers 144 catalog requests, split equally by name length. WEB covers 144 month requests. Decide covers 192 verdicts with supporting values. Four requires both thresholds in both instruction directions for a given subject and evidence state, out of 48 groups.
+
+| Domain | Head | All | FACT | One | Two | Three | WEB | Decide | Four |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Quakes | prior | 121 | 48 | 48 | 0 | 0 | 2 | 71 | 13 |
+| Quakes | source | 164 | 48 | 48 | 0 | 0 | 21 | 95 | 17 |
+| Quakes | fields | 208 | 91 | 48 | 41 | 2 | 34 | 83 | 16 |
+| Quakes | joint | 249 | 98 | 48 | 48 | 2 | 40 | 111 | 23 |
+| Rain | prior | 38 | 32 | 32 | 0 | 0 | 0 | 6 | 0 |
+| Rain | source | 119 | 48 | 48 | 0 | 0 | 2 | 69 | 10 |
+| Rain | fields | 84 | 60 | 34 | 18 | 8 | 9 | 15 | 0 |
+| Rain | joint | 191 | 88 | 48 | 36 | 4 | 22 | 81 | 13 |
+
+Earlier reasoning on 384 prompts. Changed compares with the zero-gain student. Gains and losses are against that same reference within teacher successes. Mean elapsed time per request and peak process RSS in MiB cover all 1,344 generations and repeats.
+
+| Head | Changed | Valid | Answers | Gained | Lost | Reversals | Gained | Lost | Four | Gained | Lost | ms per request | RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| prior | 0 | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 | 79.13 | 1158.2 |
+| source | 0 | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 | 61.54 | 1158.1 |
+| fields | 0 | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 | 65.90 | 1157.8 |
+| joint | 0 | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 | 60.49 | 1158.2 |
+
 **Can we remove a preference for a record without losing the requested name?** [Protocol](ACTIVATIONS.md#can-we-remove-a-preference-for-a-record-without-losing-the-requested-name). Development only. Joint uses the existing pointer. Plain retrains one column on 288 contexts. Remove subtracts the component that favors a record across requests. Add reverses that change and Permuted shuffles its channels. All three edits have the same length relative to Plain. Bias measures the root mean square of the centered score averaged across requests. Signal measures the mean requested score above the three-record average.
 
 | Head | Locations | Triples | Bias | Signal | Edit norm |
@@ -75186,6 +75208,30 @@ Reasoning guard on the previous 384 replies. Changed compares to the smaller stu
 | Head | Changed | Valid | Answers | Gained | Lost | Reversals | Gained | Lost | Four | Gained | Lost | ms per request | RSS |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | prior | 0 | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 | 68.53 | 1158.1 |
+
+**Do evidence scores tell the model when it can answer?** [Protocol](ACTIVATIONS.md#do-evidence-scores-tell-the-model-when-it-can-answer). Joint is the existing longer argument model. Locate retrains two context projections. Evidence also uses their scores to select the action. Compact replaces three action rows with their sum. Reverse flips both score contributions with the intercept fixed.
+
+Development only. Month localization succeeded on 168 of 168 supplied records and the missing month was detected on 72 of 72. Measurement localization succeeded on 96 of 96 supported decisions and the model detected insufficient evidence on 143 of 144. The classifier chose 235 of 240 actions. Compact removes 16,887 parameters and 67,548 bytes relative to Joint before runner code.
+
+Unseen names on 480 supplied histories per domain. The first four columns count exact location and missing evidence for the month (336 present, 144 missing) and the usable measurement (192 ready, 288 unavailable until more evidence arrives). Readout measures the isolated three-way choice. Active counts accepted opening slots. First requires the actual first token to select the right type of action, combining both verdicts. Needless counts searches after sufficient evidence. Premature counts verdicts with missing evidence.
+
+| Domain | Month | Missing | Measurement | Missing | Readout | Active | First | Needless | Premature |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Quakes | 317 | 144 | 159 | 275 | 439 | 478 | 426 | 26 | 6 |
+| Rain | 336 | 144 | 86 | 286 | 394 | 476 | 366 | 75 | 2 |
+
+Counterfactual swaps inside the isolated action readout. Intact counts pairs with both actions correct before the swap, out of 48. Month and Measurement swap only that score in both directions. Both exchanges the full input to the readout and must reproduce the donor by construction. The last row for each domain should retain the same action when a measurement changes but the subject record is still absent. No answer or tool session is scored from a patched state.
+
+| Domain | Pair | Intact | Month | Measurement | Both |
+|---|---|---:|---:|---:|---:|
+| Quakes | Card appears | 42 | 41 | 0 | 42 |
+| Quakes | Measurement corrected | 34 | 0 | 34 | 34 |
+| Quakes | Correction after lookup | 33 | 0 | 32 | 33 |
+| Quakes | Still missing card | 48 | 48 | 48 | 48 |
+| Rain | Card appears | 44 | 44 | 0 | 44 |
+| Rain | Measurement corrected | 20 | 0 | 20 | 20 |
+| Rain | Correction after lookup | 6 | 0 | 5 | 6 |
+| Rain | Still missing card | 48 | 48 | 48 | 48 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
