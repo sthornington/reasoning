@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The lookup edit changed which evidence the student obtained. It solved the same five cases when both files saw the same 73 histories.](#did-the-lookup-edit-improve-the-final-decision)** Supplying the correct identifier location and the answer structure raised that to 35. The [autonomous result](#did-the-student-use-the-evidence-it-found) remains four of the teacher’s 188 successful searches. We have yet to show that the student can recover those answers on its own.
+**[The 712.7 MB student kept 317 of the teacher’s 572 successful comparison pairs, up from 227.](#does-the-student-follow-the-comparison-cutoff)** With subtraction it fell from 41 to 26 of 216. Both models had 24 tokens per answer. [Independent search](#did-the-student-use-the-evidence-it-found) remains a separate gap.
 
 ## How the student reached 712.7 MB
+
+**[The lookup edit changed which evidence the student obtained. It solved the same five cases when both files saw the same 73 histories.](#did-the-lookup-edit-improve-the-final-decision)** Supplying the correct identifier location and the answer structure raised that to 35. The [autonomous result](#did-the-student-use-the-evidence-it-found) remains four of the teacher’s 188 successful searches. We have yet to show that the student can recover those answers on its own.
 
 **[The student gathered the right evidence on 69 searches, up from 45. It finished four of the teacher’s 188 successes.](#did-the-student-use-the-evidence-it-found)** It corrected no final answers on the 41 searches where both files reached identical evidence. Copying the requested identifier remains a major problem. [Reasoning comparisons](#did-the-repaired-student-switch-records-on-new-problems) also show losses on new tasks.
 
@@ -2852,6 +2854,28 @@ We used the stored Wide repair called Boost. The [earlier comparison](#did-the-r
 Removing the name preference gained 131 teacher-solved parcel pairs and lost 43. On inventory it gained 26 and lost four. Resampling the eight scenarios gave middle 95% ranges of 42 to 144 and 5 to 39 additional pairs respectively. Some reasoning still deteriorated. Of all 96 inventory switches, correct pairs fell from 19 to 10. The weaker Quiet file also kept more teacher parcel pairs than this replay did, 353 versus 319.
 
 **The replay needed seven extra prompts.** We used it to design [a four-row correction](ACTIVATIONS.md#can-four-saved-rows-remove-the-preference-for-one-name) for normal single-prompt use. On calibration inputs the stored weights reduced the root mean square name preference from 0.335 to 0.080. The hard test is whether the independently running file also makes better decisions on new problems.
+
+### Does the student follow the comparison cutoff?
+
+**The milder edit kept 317 of the 120B teacher’s 572 successful parcel pairs, up from 227. With subtraction it kept 26 of 216, down from 41.** Both models had 24 tokens to answer directly. These results tell us little about what a teacher with time to work through the arithmetic could do.
+
+We tested 2,304 fresh prompts across eight scenarios per task. In each pair we changed only which record the question asked about. Both replies had to be correct. The table includes only pairs the teacher solved. The denominators differ because the teacher solved 572 of 576 parcel pairs and 216 of 576 inventory pairs.
+
+| Student file | Parcel switches of 92 | Stable parcel pairs of 480 | Parcel total of 572 | Inventory total of 216 |
+|---|---:|---:|---:|---:|
+| Matched baseline | 11 | 216 | 227 | 41 |
+| Quiet, milder edit | 25 | 292 | 317 | 26 |
+| Boost, stronger edit | 62 | 186 | 248 | 17 |
+| Boost with name preference reduced | 61 | 208 | 269 | 42 |
+| Boost with a different scenario’s correction | 53 | 180 | 233 | 32 |
+
+Quiet gained 180 teacher-solved parcel pairs and lost 90. Of the net gain of 90, 76 came from pairs where the answer should stay the same. When all eight related middle comparisons had to be right, Quiet kept only five of the teacher’s 45 complete parcel sets. The teacher completed no inventory sets.
+
+The [four saved rows](reports/cognition.md#can-four-saved-rows-remove-the-preference-for-one-name) recovered 21 parcel pairs and 25 inventory pairs on net over Boost. Resampling scenarios gave middle 95% ranges of −7 to 46 and 15 to 34. Applying a different scenario’s correction also recovered 15 inventory pairs. The corrected file kept only one more inventory pair than the baseline. The large parcel benefit in the earlier replay remains uncertain in the independently running file.
+
+**We also changed just the cutoff.** We moved it from below both quantities to above both, so even reading the wrong record should give the correct reversal. On parcels the teacher reversed correctly 384 times out of 384. The baseline managed 76 and Quiet managed 163. Quiet’s layer 13 signal moved in the right direction 363 times, but crossed zero correctly just 184 times. The [full comparison](reports/cognition.md#does-the-student-change-its-answer-when-the-cutoff-crosses-both-records) separates internal changes from actual replies.
+
+After subtraction the teacher reversed correctly just 12 times out of 384. Quiet reversed correctly 18 times and missed all 12 teacher successes. The [next test](ACTIVATIONS.md#can-the-student-and-teacher-follow-a-change-in-the-amount-removed) holds the starting numbers fixed and changes one digit in the amount removed. It also compares the same final numbers given directly, after zero removal and after subtraction. Four edits were frozen before generating those cases. [Calibration measurements](reports/cognition.md#can-the-student-and-teacher-follow-a-change-in-the-amount-removed) describe signals inside the model.
 
 ### Did the lookup edit improve the final decision?
 

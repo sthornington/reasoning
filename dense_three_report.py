@@ -15,6 +15,7 @@ import dense_three_compare_report as compare
 import dense_three_compose_report as compose_study
 import dense_three_confirm_report as confirm
 import dense_three_coverage_report as coverage
+import dense_three_cutoff_report as cutoff_study
 import dense_three_delivery_report as delivery
 import dense_three_depth_report as depth
 import dense_three_digit_report as digit
@@ -54,6 +55,7 @@ import dense_three_route_fit_report as route_fit
 import dense_three_route_report as route
 import dense_three_selection_report as selection_study
 import dense_three_span_report as span
+import dense_three_stock_report as stock_study
 import dense_three_stop_report as stop
 import dense_three_tail_report as continuation
 import dense_three_terminal_report as terminal_study
@@ -138,6 +140,8 @@ def milestones():
     yield from after_study.milestones()
     yield from terminal_study.milestones()
     yield from compose_study.milestones()
+    yield from cutoff_study.milestones()
+    yield from stock_study.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -443,4 +447,6 @@ def report():
         *after_study.report(),
         *terminal_study.report(),
         *compose_study.report(),
+        *cutoff_study.report(),
+        *stock_study.report(),
     ]

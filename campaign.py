@@ -928,6 +928,8 @@ def sequence_jobs():
                             import dense_three_compose_trial as compose_trial
                             import dense_three_confirm as confirm_gate
                             import dense_three_coverage as three_coverage
+                            import dense_three_cutoff_fit as cutoff_fit
+                            import dense_three_cutoff_trial as cutoff_trial
                             import dense_three_delivery as three_delivery
                             import dense_three_depth_tools as depth_evidence
                             import dense_three_depth_trial as depth_three
@@ -2197,9 +2199,14 @@ def sequence_jobs():
                                             yield compose_trial.fit.job()
                                             yield from preference_trial.jobs(preference_trial.NEW)
                                             yield preference_trial.fresh.reference_job()
+                                            yield cutoff_fit.job()
+                                            yield cutoff_trial.stock.job()
                                             yield from selection_trial.jobs(selection_trial.NEW)
+                                            yield from cutoff_trial.jobs(cutoff_trial.STOCK)
+                                            yield cutoff_trial.stock.reference_job()
                                             yield from compose_trial.jobs(compose_trial.TOOLS)
                                             yield from phase_trial.jobs(phase_trial.DIRECT)
+                                            yield from cutoff_trial.jobs(cutoff_trial.KNOWN)
                                             yield from factorial_trial.jobs()
                                             yield from compose_trial.jobs(compose_trial.FRESH)
                                             yield from phase_trial.jobs(phase_trial.WIND)
@@ -2209,6 +2216,7 @@ def sequence_jobs():
                                             yield from preference_trial.jobs(preference_trial.KNOWN)
                                             yield from preference_trial.jobs(preference_trial.TOOLS)
                                             yield from selection_trial.jobs(selection_trial.TOOLS)
+                                            yield from cutoff_trial.jobs(cutoff_trial.TOOLS)
                                             yield from phase_trial.jobs(phase_trial.TOOLS)
                                             yield from compose_trial.jobs(compose_trial.DIRECT)
                                             yield from word_patch.jobs()

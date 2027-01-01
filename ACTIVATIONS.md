@@ -8402,3 +8402,24 @@ Join the previously verified date and name edit with the single protected identi
 Score the files against both independent components. For autonomous tools, use the same archived evidence with identical source and response budgets. Measure retention of the union of teacher successes kept by either component. Also report cases solved by neither component nor the original compact file. Use the existing independently generated component runs, rerun the unchanged compact reference, and verify full restoration. Separate access to evidence from answers on the same histories.
 
 Test the new files on the sealed four-presentation panel using the same independent 120B responses and check reproduction of the reference. The files were fixed before seeing any results from that panel. Also repeat the existing 960 histories with 384 short reasoning controls and the 1,152 altered reasoning prompts. The combined file has no run-time router, additional tool call, supplied field or per-task choice of weights.
+
+### Does the student change its answer when the cutoff crosses both records?
+
+Use the sealed numerical replication. Hold both records, their names, the requested record, amounts, instruction and response code fixed. Change only the comparison cutoff. The low and high cutoffs give opposite correct answers even if the student reads the other record. The middle cutoff requires the requested record when the two amounts fall on different sides. Score exact answers on both outer prompts and separately on all three, counting invalid replies as failures.
+
+Orient the layer 13 signal by multiplying by the comparison direction and reversing the sign again when B encodes yes. A positive value then favors the quantity being at least the cutoff. Count how often the low-cutoff signal exceeds the high-cutoff signal and how often the two straddle zero in the correct direction. Show the mean, median and mean absolute size of the change. A small signed average can hide large shifts in opposite directions. These measurements are descriptive. The 384 triplets per family come from eight underlying scenarios.
+
+### Can the student and teacher follow a change in the amount removed?
+
+Examine the teacher’s recorded word-format calibration margins across the three cutoffs. Inspect the original, replay, name-bias subtraction, selection subtraction and permuted control from the [block 65 study](#can-the-teacher-transfer-the-effect-of-choosing-between-records). Use only the original and replay values for fitting.
+
+Start from Quiet. Take half the sum of the student’s scalar at the two outer cutoffs as its midpoint, and half the difference as its slope. The slope is a two-point contrast, without division by the distance between cutoffs. For the corresponding word-format teacher cases, average the original and replay YES minus NO log probabilities. Convert each to a probability difference by applying the hyperbolic tangent to half the margin. Scale the teacher slope by 0.25 and change its sign for the reversed A/B encoding.
+
+- **Midpoint** subtracts the student midpoint at all three cutoffs.
+- **Slope** replaces the student slope with the teacher slope. The two outer changes are equal and opposite. The middle change is zero.
+- **Joint-cut** applies both corrections.
+- **Reverse-cut** retains the midpoint correction and reverses the slope correction.
+
+Fit only the four value rows on 2,304 existing calibration inputs, without the answer key. Freeze the gates, protect 1,128 command inputs and remove the leading four continuation modes from the available update space. Measure the actual change after writing and reopening the half-precision adapter. No extra prompt, threshold flag or change in the decoder is used at evaluation.
+
+Freeze the files before generating a new panel of eight scenarios. Within each scenario vary the two quantities, requested name, comparison direction and cutoff. Each of the resulting 384 cases appears six ways. Use the same final quantities for a parcel comparison, a direct shelf count, a shelf with zero removed, and a shelf with nonzero removal from larger starting counts. With the latter starting counts held fixed, change the removal by ten in each direction. Only one digit changes. These two controls require opposite answers. Verify equal answers for the first four variants, all one-token removal controls and input independence from the expected answer. Evaluate the compact files and 120B teacher independently with the same 24-token limit and no external evidence. Count reversals, agreement on all four equivalent questions, correctness on all six and teacher successes lost. Keep earlier numerical prompts and independent tool sessions separate.

@@ -280,6 +280,14 @@ elif [[ "${1:-}" == "--name-value-cases" ]]; then
     script=dense_three_preference_cases.py
     ram=5g
     shift
+elif [[ "${1:-}" == "--stock-cases" ]]; then
+    script=dense_three_stock_cases.py
+    ram=5g
+    shift
+elif [[ "${1:-}" == "--cutoff-fit" ]]; then
+    script=dense_three_cutoff_fit.py
+    ram=5g
+    shift
 elif [[ "${1:-}" == "--selection-transfer-fit" ]]; then
     script=dense_three_selection_fit.py
     ram=5g
