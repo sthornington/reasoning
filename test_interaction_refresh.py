@@ -26,6 +26,7 @@ class RefreshTests(TestCase):
             route=SimpleNamespace(milestones=list, report=list),
             route_fit=SimpleNamespace(milestones=list, report=list),
             format_answers=SimpleNamespace(milestones=list, report=list),
+            balance=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

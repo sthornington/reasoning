@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 1.82B file matched the 2.28B parent on 72 of 92 teacher-solved sets](#did-the-182b-file-have-the-right-decision-in-the-wrong-format) with a 20.8% smaller file.** After removing seven blocks we repaired stopping and the requested answer format. The smaller model gained one set and lost another on 32 previously studied problems. The [2.01B file](#did-teaching-the-shorter-model-when-to-stop-recover-complete-answers) needed only the stopping repair. The parent reached [72 sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18](#did-the-single-connection-work-on-fresh-problems), after broader training of [four layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help). [Inventory reasoning](#does-changing-only-the-irrelevant-number-change-the-answer) and [tool commands](#where-did-the-repaired-201b-file-fail-inside-a-command) remain major gaps.
+**[The 1.82B file matched the 2.28B parent on 72 of 92 teacher-solved sets](#did-the-182b-file-have-the-right-decision-in-the-wrong-format) with a 20.8% smaller file.** After removing seven blocks we repaired stopping and the requested answer format. The smaller model gained one set and lost another on 32 previously studied problems. The [2.01B file](#did-teaching-the-shorter-model-when-to-stop-recover-complete-answers) needed only the stopping repair. The parent reached [72 sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18](#did-the-single-connection-work-on-fresh-problems), after broader training of [four layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help). [Inventory reasoning](#does-changing-only-the-irrelevant-number-change-the-answer) and [tool commands](#where-did-the-repaired-201b-file-fail-inside-a-command) remain major gaps. The [new inventory edits](#could-the-182b-student-learn-which-quantity-matters-without-losing-other-skills) all cost prior reasoning successes. The 2.01B student [wrote three of 48 commands correctly](#did-repairing-two-tool-decisions-recover-complete-commands). A separate [test of numerical details](#could-the-shorter-models-recover-the-numbers-in-a-tool-command) recovered 96 of 132 digits from the 2.01B model and 40 from the 1.82B model.
 
 **[The 2.28B student retained 72 of the teacher’s 92 complete sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18 on the same problems](#did-the-single-connection-work-on-fresh-problems).** We trained four [layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help) on a wider range of teacher examples. At the same file size, the student retained 159 of 188 correct premise changes. This test reused familiar task templates. [Changing only an irrelevant count](#does-changing-only-the-irrelevant-number-change-the-answer) flipped 104 of 192 inventory answers. [Independent search remains a major gap](#did-the-connection-repair-independent-tool-use).
 
@@ -2713,6 +2713,27 @@ The removal test requires answering all four questions correctly when the quanti
 
 The comparison isolates a real sensitivity in the weights. Reducing it can also make the model less willing to change its answer when the relevant quantity changes. The next test of a repair should require both kinds of behavior on the same problem.
 
+### Could the 1.82B student learn which quantity matters without losing other skills?
+
+**Every edit improved some inventory decisions and lost earlier reasoning successes.** The strongest reduction in distraction came with a fall from 72 to 30 of 92 teacher-solved short-answer sets. We kept the previous file as the reference.
+
+We used [the teacher's decisions on eight inventory problems](ACTIVATIONS.md#can-a-teacher-show-the-smaller-model-which-quantity-matters) to change the same four channels in layer 13. We tested the exported weights on a second draw of eight problems, with five variations, three answer codes and four questions per combination. These are 480 related prompts. Both draws have already informed our experiments.
+
+| Training signal | Correct of 480 | Irrelevant flips of 192 | Invalid pairs of 192 | Removal of 24 | All of 24 | Prior reasoning of 92 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 278 | 158 | 4 | 0 | 0 | 72 |
+| Teacher decisions | 320 | 32 | 6 | 3 | 0 | 51 |
+| Emphasize paired changes | 299 | 29 | 3 | 5 | 0 | 26 |
+| Include distance to threshold | 293 | 20 | 3 | 4 | 0 | 54 |
+| Distance and paired changes | 299 | 12 | 1 | 6 | 1 | 30 |
+| Reverse the paired update | 195 | 73 | 6 | 0 | 0 | 32 |
+
+Removal requires the correct response when changing the amount removed, under both instructions and both values of the irrelevant count. All requires every variation for that problem and answer code. Fewer flips alone can result from always making the same choice. Reversing the paired update also reduced flips, while losing 83 correct inventory answers.
+
+**The paired fit solved two more removal sets and 25 fewer prior reasoning sets than the direct fit.** Emphasizing pairs raised removal from three to five compared with using teacher decisions directly. It reduced the earlier score from 51 to 26. Using the teacher decisions directly gave the best inventory accuracy among these files, at 320 of 480.
+
+All files used 869,622,864 bytes. Each edit was constrained to have almost no direct effect on 1,440 training positions. That protection failed to extend to previously tested short questions outside those positions. The paired correction was about ten times the norm of the original premise readout. The next question is whether we can constrain sensitivity to new inputs while preserving useful responses to changes in the amount removed.
+
 ### Did the 1.82B file have the right decision in the wrong format?
 
 **Often, yes.** The smaller file gave 61 correct opening words on 128 prompts requesting YES or NO. Raising both word scores equally brought that to 117. Correct first choices stayed at 118 of 128 under each A/B convention. The number of teacher-solved sets of four that the student also solved rose from 52 to 72. It gained 20 and lost none relative to the same short file with the stopping correction alone.
@@ -2750,6 +2771,36 @@ This is a 20.8% smaller deployment than the 2.28B parent. Average request time f
 | Twice the change | 321 | 297 | 115 | 52 | 2 | 19.04 |
 
 The fitted and double-strength files each lost 21 of the parent's complete sets and gained one. The first tokens were unchanged in both cases. The corrected model used 869.6 MB including the direct connection. Its 321 allowed first tokens included 127 of 128 when A meant yes and all 128 when B meant yes. When the prompt requested YES or NO, it opened with an allowed word only 66 times. On 56 of those 128 prompts it began with A or B. The [format test](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format) measures how many decisions can be recovered by raising the two word scores equally.
+
+### Could the shorter models recover the numbers in a tool command?
+
+**The 2.01B file yielded more correct digits on all twelve comparison subjects.** Both models had strong short-answer results after repairs. Their internal signals differed sharply on details needed to use evidence. We tested what a [linear predictor](ACTIVATIONS.md#does-the-deeper-cut-leave-enough-information-to-write-a-number) could read from each model after the stopping repair, before changing word format or tool choices. The model received the correct command up to the digit being tested.
+
+| Predictor | Development of 264 | Other subjects of 132 | Month of 12 | Card of 72 | Magnitude of 48 |
+|---|---:|---:|---:|---:|---:|
+| Most common digit by position | 34 | 29 | 1 | 12 | 16 |
+| 2.01B activations | 161 | 96 | 6 | 51 | 39 |
+| 1.82B activations | 90 | 40 | 1 | 21 | 18 |
+
+The last three columns break down the 132 positions on the other subjects. We excluded the fixed leading zero of each month. Neither predictor recovered every digit for any of those subjects at the central penalty. The 2.01B lead held at both other penalties, with scores of 91 against 39 and 104 against 35. A lower score could mean that the information moved to another layer or became harder to read. This comparison alone cannot show that it disappeared.
+
+We fitted the readouts on twelve development subjects, leaving out two at a time for the first column. We then fitted on all twelve to compare predictions on the other twelve. Each subject contributes multiple related digits. Those twelve also appear in the command experiment. The next test is whether restoring the relevant activity helps the smaller model write complete commands independently.
+
+### Did repairing two tool decisions recover complete commands?
+
+**The 2.01B student wrote three of 48 commands correctly, up from zero.** It selected the right source more often and almost stopped cutting arguments short. It still struggled to copy the right details. The 48 commands came with a supplied history. The model had to generate each command from its first token through its final stop. This test measures one action at a time. Autonomous searches require a separate test.
+
+| Weight change | Right source of 192 | Right verdict opening of 192 | Early stops of 324 | Exact commands of 48 | Prior reasoning sets of 92 |
+|---|---:|---:|---:|---:|---:|
+| Starting file | 58 | 7 | 116 | 0 | 72 |
+| Continue arguments | 58 | 7 | 1 | 1 | 72 |
+| Choose action | 142 | 83 | 116 | 0 | 71 |
+| Both | 142 | 83 | 1 | 3 | 71 |
+| Both with sources exchanged | 50 | 68 | 1 | 1 | 71 |
+
+The [two edits](ACTIVATIONS.md#can-the-shorter-file-finish-a-command-and-still-stop-after-a-short-answer) used separate parts of the last layer at unchanged file size. The opening test used 384 histories. To count early stops we gave the model the correct command prefix at each internal step. Continuing arguments alone preserved all earlier reasoning successes. Changing the opening cost two previously correct answers and one complete set. Restoring the original weights reproduced all the original tokens.
+
+**Of the 45 commands that failed with both edits, 20 failed at the opening.** Nine first missed the name, eight the month and eight the card number. These counts use the first error in each independent reply. A wrong opening can hide additional mistakes. The three successes were all name lookups.
 
 ### Where did the repaired 2.01B file fail inside a command?
 

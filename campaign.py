@@ -897,6 +897,7 @@ def sequence_jobs():
                             import dense_thought_free
                             import dense_thought_target
                             import dense_thought_trial
+                            import dense_three_balance_trial as balance_trial
                             import dense_three_boundary as three_boundary
                             import dense_three_bridge as three_bridge
                             import dense_three_bridge_tools as bridge_tools
@@ -1975,6 +1976,7 @@ def sequence_jobs():
                                             yield from finish_trial.jobs("keep7")
                                             yield from format_trial.jobs(format_trial.SHORT)
                                             yield from route_trial.jobs("keep4")
+                                            yield from balance_trial.jobs(balance_trial.SHORT)
                                             yield from depth_evidence.jobs()
                                             general_tests = list(generalization.jobs())
                                             yield from general_tests[:-1]
@@ -1982,6 +1984,7 @@ def sequence_jobs():
                                             yield from format_tools.jobs()
                                             yield from finish_transfer.jobs()
                                             yield from format_trial.jobs(format_trial.LONG)
+                                            yield from balance_trial.jobs(balance_trial.LONG)
                                             yield from route_trial.jobs("keep7")
                                             yield from route_tools.jobs()
                                             yield distractors[-1]

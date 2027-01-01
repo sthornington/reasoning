@@ -74633,6 +74633,41 @@ Greedy next tokens with the double stopping correction and no probe, on 12 other
 | keep4 | 3.09934 | 0.02330 | 7.15918 | 0.25988 | 0.00059 | 0.00457 |
 | keep7 | 4.83502 | 0.02424 | 9.85244 | 0.19615 | 0.00069 | 0.00470 |
 
+Independent generation at keep4 with exact restoration. Base is twice the stopping correction. Off disables it. Continue changes stopping within tool arguments. Choose changes the opening action. Both combines them. Swap exchanges the two source directions in Both. All use identical parameter counts and bytes.
+
+Search and Decide are correct initial tokens among 192 histories each. Four requires all initial evidence states, out of 48 groups. On 48 held commands with correct earlier tokens, Opening, Verb, Argument and End have 48, 24, 300 and 48 positions respectively. Early counts premature stops and Entire requires every forced step correct. Exact measures the whole independently generated token sequence and Ended counts terminations within budget. Timing includes repeats, peak resident memory is in MiB.
+
+| Edit | Search | Decide | Four | Opening | Verb | Argument | End | Early | Entire | Exact | Ended | ms per request | RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | 58 | 7 | 0 | 11 | 24 | 140 | 48 | 116 | 0 | 0 | 48 | 35.33 | 1250.6 |
+| off | 58 | 7 | 0 | 11 | 24 | 208 | 0 | 0 | 0 | 0 | 12 | 133.38 | 1250.5 |
+| continue | 58 | 7 | 0 | 11 | 24 | 208 | 48 | 1 | 1 | 1 | 48 | 47.08 | 1250.8 |
+| choose | 142 | 83 | 10 | 28 | 24 | 140 | 47 | 116 | 0 | 0 | 48 | 37.15 | 1250.5 |
+| both | 142 | 83 | 10 | 28 | 24 | 209 | 48 | 1 | 3 | 3 | 48 | 51.66 | 1250.8 |
+| swap | 50 | 68 | 0 | 10 | 24 | 206 | 48 | 1 | 1 | 1 | 48 | 50.64 | 1250.5 |
+
+First mismatch in each of the 48 independently generated commands. Format includes spaces and punctuation. An early stop counts against the field that should have been written next.
+
+| Edit | Choice | Verb | Name | Year | Month | Card | Value | Format | End | Exact |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | 37 | 0 | 8 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| off | 37 | 0 | 7 | 0 | 0 | 3 | 0 | 0 | 1 | 0 |
+| continue | 37 | 0 | 7 | 0 | 0 | 3 | 0 | 0 | 0 | 1 |
+| choose | 20 | 0 | 12 | 0 | 1 | 1 | 0 | 14 | 0 | 0 |
+| both | 20 | 0 | 9 | 0 | 8 | 8 | 0 | 0 | 0 | 3 |
+| swap | 38 | 0 | 4 | 0 | 0 | 5 | 0 | 0 | 0 | 1 |
+
+Separate short-answer comparison. Teacher successes and changes relative to Base on the 384 previously inspected prompts.
+
+| Edit | Valid | Answers | Gained | Lost | Reversals | Gained | Lost | Four | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | 382 | 352 | 0 | 0 | 160 | 0 | 0 | 72 | 0 | 0 |
+| off | 72 | 67 | 0 | 285 | 19 | 0 | 141 | 5 | 0 | 67 |
+| continue | 382 | 352 | 0 | 0 | 160 | 0 | 0 | 72 | 0 | 0 |
+| choose | 380 | 350 | 0 | 2 | 158 | 0 | 2 | 71 | 0 | 1 |
+| both | 380 | 350 | 0 | 2 | 158 | 0 | 2 | 71 | 0 | 1 |
+| swap | 380 | 350 | 0 | 2 | 158 | 0 | 2 | 71 | 0 | 1 |
+
 **Does the shorter student know the answer in the wrong format?** [Protocol](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format). On training activations the stored unit correction increased the two word logits by 3.9896 on average. The largest predicted change on protected positions was 0.00432. The maximum predicted change in the difference between YES and NO was 0.000026. These estimates hold the final normalization fixed.
 
 Independent answers on the inspected panel of 384 prompts. Base and rollback matched the double-strength stopping file exactly. The word correction uses no answer labels. Timing includes repeats.
@@ -74676,6 +74711,49 @@ Teacher successes retained and movements relative to Base within those successes
 | fit | 54 | 0 | 44 | 0 | 20 | 0 | 18 | 0 |
 | reverse | 1 | 61 | 1 | 7 | 1 | 2 | 0 | 2 |
 | twice | 54 | 0 | 44 | 0 | 20 | 0 | 18 | 0 |
+
+**Can a teacher show the smaller model which quantity matters?** [Protocol](ACTIVATIONS.md#can-a-teacher-show-the-smaller-model-which-quantity-matters). Leave one of eight shelf problems out at a time. Signs use all 480 prompts. Flips count 192 comparisons changing only the other shelf. Start and Remove count correct decisions on both sides of 96 real changes each. Ranked measures the correct direction even when both scores have the same sign. These predictions use saved activations before weight export.
+
+| Fit | Signs | Flips | Start | Ranked | Remove | Ranked |
+|---|---:|---:|---:|---:|---:|---:|
+| base | 286 | 104 | 11 | 63 | 10 | 49 |
+| direct | 292 | 38 | 16 | 54 | 31 | 69 |
+| paired | 288 | 51 | 20 | 47 | 31 | 68 |
+| distance | 277 | 20 | 13 | 61 | 22 | 68 |
+| combined | 291 | 28 | 16 | 54 | 27 | 67 |
+| reverse | 229 | 73 | 4 | 58 | 1 | 32 |
+
+Direct uses teacher signs. Paired emphasizes changes in those signs. Distance uses the training problem's numerical gap and Combined also emphasizes paired changes. Reverse subtracts the paired correction. Relative size compares correction norm to the original premise readout. Error measures rounding and Drift covers 1,440 protected positions.
+
+| Fit | Relative size | Error | Drift |
+|---|---:|---:|---:|
+| direct | 3.484522 | 0.000219 | 0.001961 |
+| paired | 9.992172 | 0.000207 | 0.008988 |
+| distance | 3.213616 | 0.000222 | 0.004434 |
+| combined | 7.632127 | 0.000215 | 0.007107 |
+| reverse | 9.992172 | 0.000211 | 0.011198 |
+
+Second inventory draw with eight separate problems. Valid and Correct cover 480 replies, Right and Wrong require opposite answers, Flips and Invalid count the 192 irrelevant changes. Start and Remove require successful decisions under both distractor levels. All requires every variation. Each of these three tests has 24 sets. Timing covers all 864 requests plus repeats. Peak resident memory is in MiB. Rollback reproduced all tokens.
+
+| Edit | Valid | Correct | Right | Wrong | Flips | Invalid | Start | Remove | All | ms per request | RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | 476 | 278 | 52 | 12 | 158 | 4 | 0 | 0 | 0 | 18.93 | 1157.7 |
+| direct | 473 | 320 | 84 | 3 | 32 | 6 | 2 | 3 | 0 | 19.07 | 1157.6 |
+| paired | 477 | 299 | 62 | 2 | 29 | 3 | 0 | 5 | 0 | 19.08 | 1157.5 |
+| distance | 476 | 293 | 59 | 6 | 20 | 3 | 2 | 4 | 0 | 19.00 | 1157.5 |
+| combined | 478 | 299 | 59 | 0 | 12 | 1 | 3 | 6 | 1 | 18.99 | 1157.6 |
+| reverse | 474 | 195 | 10 | 49 | 73 | 6 | 0 | 0 | 0 | 19.02 | 1157.7 |
+
+Original short-answer comparison. Changes relative to Base count gains and losses on the same teacher successes.
+
+| Edit | Valid | Answers | Gained | Lost | Reversals | Gained | Lost | Four | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 |
+| direct | 381 | 317 | 6 | 40 | 125 | 6 | 40 | 51 | 5 | 26 |
+| paired | 383 | 254 | 13 | 110 | 69 | 8 | 98 | 26 | 3 | 49 |
+| distance | 382 | 318 | 6 | 39 | 126 | 6 | 39 | 54 | 4 | 22 |
+| combined | 382 | 266 | 8 | 93 | 75 | 4 | 88 | 30 | 3 | 45 |
+| reverse | 382 | 277 | 15 | 89 | 89 | 5 | 75 | 32 | 3 | 43 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

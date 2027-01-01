@@ -1,6 +1,7 @@
 """Score independently generated decisions after installing the layer 13 reader."""
 
 import dense_scale_transfer_report as scoring
+import dense_three_balance_report as balance
 import dense_three_boundary_report as boundary
 import dense_three_bridge_report as bridge
 import dense_three_confirm_report as confirm
@@ -48,6 +49,7 @@ def milestones():
     yield from route.milestones()
     yield from route_fit.milestones()
     yield from format_answers.milestones()
+    yield from balance.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -308,4 +310,5 @@ def report():
         *route.report(),
         *route_fit.report(),
         *format_answers.report(),
+        *balance.report(),
     ]

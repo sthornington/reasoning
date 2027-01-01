@@ -1,5 +1,7 @@
 """Score independent tool decisions, full commands and protected reasoning."""
 
+from collections import Counter
+
 import dense_three_bridge_report as br
 import dense_three_finish_tools_report as old
 import dense_three_route_tools as tools
@@ -17,13 +19,58 @@ def milestones():
         yield tools.stage(key).marker(edit.RESET)
 
 
-def commands(items):
-    exact = ended = 0
+FIELDS = ("choice", "verb", "name", "year", "month", "card", "value", "format", "end")
+
+
+def first_error(kind, expected, output):
+    if kind == "FACT":
+        fields = ["choice", "verb", "name", "end"]
+    elif kind == "WEB":
+        fields = [
+            "choice",
+            "verb",
+            "format",
+            *["year"] * 4,
+            "format",
+            "month",
+            "month",
+            "end",
+        ]
+    elif kind in ("YES", "NO"):
+        fields = [
+            "choice",
+            "format",
+            "card",
+            "card",
+            "card",
+            "format",
+            "value",
+            "format",
+            "value",
+            "end",
+        ]
+    else:
+        raise ValueError("Unexpected command")
+    if len(fields) != len(expected) or expected[-1] != 2:
+        raise ValueError("Unexpected command layout")
+    for i, target in enumerate(expected):
+        if i >= len(output) or output[i] != target:
+            return fields[i]
+    return "exact" if len(output) == len(expected) else "end"
+
+
+def command_counts(items):
+    counts = Counter()
     for q in tr.commands.p.checked()[tr.commands.p.N_TRAIN :]:
         tok = items[q["index"] - trial.FIRST][0]
-        exact += list(tok) == q["ids"]
-        ended += tok[-1] == 2
-    return exact, ended
+        counts[first_error(q["kind"], q["ids"], tok)] += 1
+        counts["ended"] += tok[-1] == 2
+    return counts
+
+
+def commands(items):
+    counts = command_counts(items)
+    return counts["exact"], counts["ended"]
 
 
 def generated(key):
@@ -37,14 +84,16 @@ def generated(key):
     index = tr.commands.manifest()[0]
     history = tr.probe.states.checked()
     original = trial.reference.winners(tr.checked(key))
-    scored, prior = [], []
+    scored, prior, errors = [], [], []
     for arm in edit.ORDER[:-1]:
         items, sec, rss = trial.checked(key, arm)
         predicted = original.copy()
         for i, (tok, _) in zip(trial.held(), items[: -trial.SHORT], strict=True):
             predicted[i] = tok[0]
         scores = trial.reference.score(predicted, index, history)
-        exact, ended = commands(items)
+        counts = command_counts(items)
+        exact, ended = counts["exact"], counts["ended"]
+        errors.append(row(arm, *(counts[k] for k in FIELDS), exact))
         n = trial.COUNT + len(tr.b.d.source.repeats(trial.COUNT))
         scored.append(
             row(arm, *scores, exact, ended, f"{1000 * sec / n:.2f}", f"{rss:.1f}")
@@ -76,6 +125,11 @@ def generated(key):
             "Edit/Search/Decide/Four/Opening/Verb/Argument/End/Early/Entire/Exact/Ended/ms per request/RSS",
             scored,
             1,
+        ),
+        "First mismatch in each of the 48 independently generated commands. Format includes spaces and punctuation. An early stop counts against the field that should have been written next.",
+        "",
+        *table(
+            "Edit/Choice/Verb/Name/Year/Month/Card/Value/Format/End/Exact", errors, 1
         ),
         "Separate short-answer comparison. Teacher successes and changes relative to Base on the 384 previously inspected prompts.",
         "",

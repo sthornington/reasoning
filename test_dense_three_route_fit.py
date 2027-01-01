@@ -9,6 +9,21 @@ edit, trial, tools = report.edit, report.trial, report.tools
 
 
 class ToolEdit(TestCase):
+    def test_first_error_counts_the_missing_field_once(self):
+        for kind, n, pos, expected in (
+            ("FACT", 4, 2, "name"),
+            ("WEB", 11, 8, "month"),
+            ("YES", 10, 3, "card"),
+            ("NO", 10, 5, "format"),
+        ):
+            truth = [5] * (n - 1) + [2]
+            self.assertEqual(report.first_error(kind, truth, truth), "exact")
+            self.assertEqual(
+                report.first_error(kind, truth, truth[:pos] + [2]), expected
+            )
+            self.assertEqual(report.first_error(kind, truth, truth[:-1]), "end")
+            self.assertRaises(ValueError, report.first_error, kind, truth[1:], truth)
+
     def test_only_suppress_stops_at_interior_positions(self):
         import numpy as np
 
