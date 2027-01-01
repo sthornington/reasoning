@@ -26,6 +26,7 @@ import dense_three_depth_report as depth
 import dense_three_detour_errors as detour_errors
 import dense_three_detour_report as connections
 import dense_three_digit_report as digit
+import dense_three_digit_shift_report as numerical_shift
 import dense_three_direct_report as short_reference
 import dense_three_donor_report as donor
 import dense_three_drift_gate_report as drift_gate
@@ -215,6 +216,7 @@ def milestones():
     yield from weak_comparison.milestones()
     yield from matched_slopes.milestones()
     yield from record_selection.milestones()
+    yield from numerical_shift.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -559,4 +561,5 @@ def report():
         *detour_errors.report(),
         *matched_slopes.report(),
         *record_selection.report(),
+        *numerical_shift.report(),
     ]

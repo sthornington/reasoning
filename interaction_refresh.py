@@ -189,6 +189,7 @@ def recent(previous, changed):
         three.detour_errors,
         three.matched_slopes,
         three.record_selection,
+        three.numerical_shift,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

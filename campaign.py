@@ -32,6 +32,18 @@ def ready(p):
     return p.is_file() and p.stat().st_size > 0
 
 
+def selector_transfer(study, panel):
+    """Transfer reads the frozen weights and earlier controls, never the new language panel."""
+    if panel not in (study.trial.TOOLS, study.trial.REPLAY):
+        raise ValueError("Unknown selector transfer")
+    for job in study.trial.jobs(panel):
+        yield replace(
+            job,
+            key=job.key.replace("twin-", "selection-", 1),
+            requires=(*job.requires, study.runner.native(study.runner.TOOLS).BUILD),
+        )
+
+
 def lookup_schedule(trial):
     # The file choices depend only on width. Resolve them once per plan,
     # without caching any files or checks in the actual experiment runner.
@@ -941,6 +953,7 @@ def sequence_jobs():
                             import dense_three_depth_trial as depth_three
                             import dense_three_detour_trial as routes_probe
                             import dense_three_digit_path as digit_path
+                            import dense_three_digit_trial as digit_trials
                             import dense_three_direct_reference as short_reference
                             import dense_three_donor as premise_donor
                             import dense_three_donor_fit as premise_fit
@@ -2340,6 +2353,20 @@ def sequence_jobs():
                                             yield from selector_trials.native_jobs()
                                             yield from joint_changes.pairs()
                                             yield from selector_trials.words()
+                                            # Test the fixed selector on independent reasoning and tools before further language variants.
+                                            for learner in relearn.fitted.CUTS:
+                                                yield from relearn.jobs(relearn.REPLAY, learner)
+                                            yield from selector_transfer(selector_trials, selector_trials.trial.REPLAY)
+                                            yield from budget_sessions
+                                            yield from delivery_tools.jobs()
+                                            yield from late_repair.jobs(late_repair.TOOLS)
+                                            yield from modes.jobs(modes.TOOLS)
+                                            yield from local_skip.jobs(local_skip.TOOLS)
+                                            for learner in relearn.fitted.CUTS:
+                                                yield from relearn.jobs(relearn.TOOLS, learner)
+                                            yield from selector_transfer(selector_trials, selector_trials.trial.TOOLS)
+                                            yield from digit_trials.data.jobs()
+                                            yield from digit_trials.jobs()
                                             yield from routes_probe.data.jobs()
                                             yield from routes_probe.trials()
                                             yield from joint_changes.external()
@@ -2353,19 +2380,11 @@ def sequence_jobs():
                                             yield from twins.jobs(twins.WORDS[1])
                                             yield from ported.jobs(ported.trial.WORDS[0])
                                             yield from ported.jobs(ported.trial.WORDS[1])
-                                            yield from budget_sessions
-                                            yield from delivery_tools.jobs()
-                                            yield from late_repair.jobs(late_repair.TOOLS)
-                                            yield from modes.jobs(modes.TOOLS)
-                                            yield from local_skip.jobs(local_skip.TOOLS)
-                                            for learner in relearn.fitted.CUTS:
-                                                yield from relearn.jobs(relearn.TOOLS, learner)
                                             for learner in residual_repair.fitted.CUTS:
                                                 yield from residual_repair.jobs(residual_repair.TOOLS, learner)
                                             yield from tangent.jobs(tangent.trial.TOOLS)
                                             yield from joint_changes.jobs(joint_changes.trial.TOOLS)
                                             yield from mixed_generation.transfer(mixed_generation.trial.TOOLS)
-                                            yield from selector_trials.transfer(selector_trials.trial.TOOLS)
                                             yield from margin_trials.transfer(margin_trials.trial.TOOLS)
                                             yield from twins.jobs(twins.TOOLS)
                                             yield from ported.jobs(ported.trial.TOOLS)
@@ -2392,14 +2411,11 @@ def sequence_jobs():
                                             yield from sketches.jobs(sketches.REPLAY)
                                             yield from narrow_trials.jobs(narrow_trials.REPLAY)
                                             yield from prompt_history.jobs(prompt_history.REPLAY)
-                                            for learner in relearn.fitted.CUTS:
-                                                yield from relearn.jobs(relearn.REPLAY, learner)
                                             for learner in residual_repair.fitted.CUTS:
                                                 yield from residual_repair.jobs(residual_repair.REPLAY, learner)
                                             yield from tangent.jobs(tangent.trial.REPLAY)
                                             yield from joint_changes.jobs(joint_changes.trial.REPLAY)
                                             yield from mixed_generation.transfer(mixed_generation.trial.REPLAY)
-                                            yield from selector_trials.transfer(selector_trials.trial.REPLAY)
                                             yield from margin_trials.transfer(margin_trials.trial.REPLAY)
                                             yield from twins.jobs(twins.REPLAY)
                                             yield from ported.jobs(ported.trial.REPLAY)

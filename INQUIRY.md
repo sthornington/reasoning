@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Five learned projections raised the 565 MB model from 1,025 to 1,181 correct generated replies.](#does-the-learned-record-choice-improve-generated-replies)** It kept 71 of the short-budget 120B teacher’s 185 complete sets, up from 12. It still missed 248 teacher answers on this familiar wording. Turning off record selection in a separate combined version cost 52 shared successes.
+**[At 540 MB the five-row edit kept 963 of the teacher’s 1,233 correct answers, up from 797.](#does-the-record-choice-still-help-at-540-mb)** It still missed 123 of 185 complete sets. The benefit of switching on the learned choice was concentrated in two numerical tasks. A new test reverses a possible shortcut without changing any answer.
 
 ## How the student reached 712.7 MB
+
+**[Five learned projections raised the 565 MB model from 1,025 to 1,181 correct generated replies.](#does-the-learned-record-choice-improve-generated-replies)** It kept 71 of the short-budget 120B teacher’s 185 complete sets, up from 12. It still missed 248 teacher answers on this familiar wording. Turning off record selection in a separate combined version cost 52 shared successes.
 
 **[Five learned projections recovered some complete numerical sets at both sizes.](#can-we-transfer-the-record-choice-into-the-student)** In internal checks the 565 MB student went from zero to five of 192 complete numerical sets and the 540 MB student from zero to ten. Both lost some route decisions. [On longer flight paths](#does-the-route-improvement-survive-a-change-in-the-middle), the earlier repair failed at both sizes.
 
@@ -3061,6 +3063,26 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Does the record choice still help at 540 MB?
+
+**The smaller student kept 963 of the teacher’s 1,233 correct replies, up from 797.** It kept 62 of 185 complete sets, up from 14. This repeats the direction of the 565 MB result on the same 1,536 questions. Both sizes use a new calculation in the decoder as well as learned weights. The test used familiar wording and earlier results on these scenarios informed the design.
+
+| 540 MB student | Right / 1,536 | Complete sets / 384 | Teacher answers kept / 1,233 | Teacher sets kept / 185 |
+|---|---:|---:|---:|---:|
+| Earlier four-description repair | 931 | 44 | 797 | 14 |
+| Five rows alone | 1,111 | 122 | 963 | 62 |
+| Earlier repair plus five rows | 1,079 | 104 | 931 | 40 |
+| Combined, choice zeroed | 1,033 | 85 | 893 | 27 |
+| Combined, choice reversed | 973 | 82 | 838 | 25 |
+
+Five rows alone gained 244 teacher successes and lost 78. The net gain of 166 had an exploratory 95% interval of 115 to 218 from resampling scenarios within each of the four tasks. It helped in 25 scenarios and hurt in five of 32. The combination lost fewer previously shared replies (39), but also gained fewer (173).
+
+**Which part changed the decisions?** Restoring the record choice from zero in the combined version gained 64 teacher successes and lost 26. Of the net 38, parcels accounted for 31 and inventory for six. The exploratory 95% interval was 19 to 56. Restoring the choice from its reversed state netted 93. This isolates a useful part of the computation, with nearly all the measured benefit of switching it on in just two tasks.
+
+The model and adapter contain 1,161,256,192 parameters. The five-row version occupies 540,317,988 bytes including the comparison file, saving 33,792 bytes over the earlier repair. The replacement changed decisions with little change in size. The traced run used 842.8 MiB peak process memory and 15.21 ms per input, compared with 842.7 MiB and 15.81 ms before. One timing run cannot establish a speedup. Reopening the starting repair reproduced every reply and trace. Both arithmetic checks agreed to within 0.000001.
+
+**A numerical shortcut could explain the gains.** On the earlier questions the effective cutoff ended in five. We [sealed a separate test](ACTIVATIONS.md#can-changing-the-final-digits-fool-the-five-row-selector) where a rule using just the last digit scores 75% before a shift and 25% after it. The correct answers never change. These two scores describe the shortcut alone.
 
 ### Does the learned record choice improve generated replies?
 

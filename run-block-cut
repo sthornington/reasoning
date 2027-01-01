@@ -349,6 +349,10 @@ elif [[ "${1:-}" == "--mix-sign" ]]; then
     script=dense_three_mix_study.py
     ram=1400m
     shift
+elif [[ "${1:-}" == "--digit-shift" ]]; then
+    script=dense_three_digit_shift.py
+    ram=5g
+    shift
 elif [[ "${1:-}" == "--mix-test" ]]; then
     script=dense_three_mix_exam.py
     ram=5g
