@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The saved repair kept 54 of the teacher’s 88 parcel switches, up from 19 in the original compact student.](#could-the-saved-weights-fix-the-reply-without-a-stopping-rule)** It also lost 196 individual parcel answers and 112 inventory answers that the original student shared with the teacher. The experiment improved one part of record selection. It still failed all 40 complete parcel sets the teacher solved. The [search replay](#why-do-so-few-searches-start-with-a-measurement-lookup) shows where else the student loses useful decisions.
+**[On fresh problems, the student got both answers right on 59 of 96 parcel switches, up from 14.](#did-the-repaired-student-switch-records-on-new-problems)** That same file solved only one of 48 complete parcel sets. It lost 40 inventory answers on net. These scores cover all 2,304 questions. The [earlier teacher comparison](#could-the-saved-weights-fix-the-reply-without-a-stopping-rule) uses a different set of questions.
 
 ## How the student reached 712.7 MB
+
+**[The saved repair kept 54 of the teacher’s 88 parcel switches, up from 19 in the original compact student.](#could-the-saved-weights-fix-the-reply-without-a-stopping-rule)** It also lost 196 individual parcel answers and 112 inventory answers that the original student shared with the teacher. The experiment improved one part of record selection. It still failed all 40 complete parcel sets the teacher solved. The [search replay](#why-do-so-few-searches-start-with-a-measurement-lookup) shows where else the student loses useful decisions.
 
 **[The student can start the command writer and still choose the wrong tool.](#why-do-so-few-searches-start-with-a-measurement-lookup)** It requested the measurement first on just three of 48 occasions when it should have. Supplying the correct type of request raised the number of correct first requests from 70 to 100 across the teacher’s 188 successful searches. A [second intervention](#did-the-model-lose-its-place-in-the-request-or-in-the-evidence) separated copying a month from finishing a name.
 
@@ -2807,6 +2809,26 @@ This is a 20.8% smaller deployment than the 2.28B parent. Average request time f
 | Twice the change | 321 | 297 | 115 | 52 | 2 | 19.04 |
 
 The fitted and double-strength files each lost 21 of the parent's complete sets and gained one. The first tokens were unchanged in both cases. The corrected model used 869.6 MB including the direct connection. Its 321 allowed first tokens included 127 of 128 when A meant yes and all 128 when B meant yes. When the prompt requested YES or NO, it opened with an allowed word only 66 times. On 56 of those 128 prompts it began with A or B. The [format test](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format) measures how many decisions can be recovered by raising the two word scores equally.
+
+### Did the repaired student switch records on new problems?
+
+**The gain repeated when the question changed names. It rarely survived all eight changes to a problem.** We froze the repairs before testing 2,304 prompts with new identifiers and quantities. Each file had the same 712,737,884 bytes and 24-token allowance. Restoring the original reproduced every answer and recorded decision signal.
+
+On a switch, the two records disagree and changing only the requested name reverses the answer. Both responses must be right. A complete set requires all eight combinations of two values in each record and two choices of name at the middle threshold. This is a stricter check on whether the student applies the rule consistently. The table scores all questions against their known answers, including any the teacher misses.
+
+| File | Parcel replies of 1,152 | Parcel switches of 96 | Complete parcel sets of 48 | Inventory replies of 1,152 | Inventory switches of 96 | Complete inventory sets of 48 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 677 | 14 | 0 | 599 | 5 | 0 |
+| Route | 811 | 31 | 6 | 445 | 9 | 0 |
+| Route with repair | 850 | 30 | 7 | 557 | 18 | 0 |
+| Route with shuffled repair | 817 | 31 | 8 | 452 | 8 | 0 |
+| Wide | 673 | 44 | 0 | 371 | 8 | 0 |
+| Wide with repair | 777 | 59 | 1 | 559 | 19 | 0 |
+| Balance | 776 | 22 | 0 | 574 | 4 | 0 |
+
+The Wide repair improved on Wide by 15 parcel switches and 188 inventory answers. Against the original, it gained 340 parcel answers while losing 240. In inventory it gained 185 and lost 225. Every edit reduced the inventory total. Route with repair had the highest parcel accuracy, yet the shuffled control finished one more complete set. We tested only eight scenarios per family. Variants of the same scenario share much of their structure.
+
+The practical lesson is to keep measuring both the response to a single change and consistency across changes. Selecting a file on the strength of the switch score alone would hide most of its reasoning errors.
 
 ### Could the saved weights fix the reply without a stopping rule?
 

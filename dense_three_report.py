@@ -42,6 +42,7 @@ import dense_three_prefix_report as prefixes
 import dense_three_presence_report as presence
 import dense_three_refold_report as refold
 import dense_three_repetition_report as repetition
+import dense_three_request_report as request_transfer
 import dense_three_roles_report as roles
 import dense_three_route_fit_report as route_fit
 import dense_three_route_report as route
@@ -118,6 +119,7 @@ def milestones():
     yield from wording_transfer.milestones()
     yield from continuation.milestones()
     yield from action_transfer.milestones()
+    yield from request_transfer.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -413,4 +415,5 @@ def report():
         *wording_transfer.report(),
         *continuation.report(),
         *action_transfer.report(),
+        *request_transfer.report(),
     ]

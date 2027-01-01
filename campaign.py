@@ -981,6 +981,7 @@ def sequence_jobs():
                             import dense_three_repetition as repeats_command
                             import dense_three_replication as three_replication
                             import dense_three_request_trace as request_trace
+                            import dense_three_request_trial as request_trial
                             import dense_three_roles as record_roles
                             import dense_three_roles_data as record_calibration
                             import dense_three_route_tools as route_tools
@@ -2171,6 +2172,8 @@ def sequence_jobs():
                                             yield from request_trace.jobs()
                                             yield from tail_export.jobs(tail_export.NEW)
                                             yield tail_export.fresh.reference_job()
+                                            yield request_trial.fit.job()
+                                            yield from request_trial.jobs(request_trial.FRESH)
                                             yield action_teacher.job()
                                             yield action_trial.fit.job()
                                             yield request_trace.data.teacher_job()
@@ -2179,6 +2182,8 @@ def sequence_jobs():
                                             yield word_trial.fresh.reference_job()
                                             yield from action_trial.jobs(action_trial.DIRECT)
                                             yield from action_trial.jobs(action_trial.TOOLS)
+                                            yield from request_trial.jobs(request_trial.DIRECT)
+                                            yield from request_trial.jobs(request_trial.TOOLS)
                                             yield from record_roles.jobs()
                                             yield from word_trial.jobs(word_trial.FRESH)
                                             yield from record_selector.jobs(record_selector.FRESH)
@@ -2187,6 +2192,7 @@ def sequence_jobs():
                                             yield from tail_export.jobs(tail_export.TOOLS)
                                             yield from action_trial.jobs(action_trial.WIND)
                                             yield from action_trial.jobs(action_trial.TRANSFER)
+                                            yield from request_trial.jobs(request_trial.TRANSFER)
                                             yield from word_trial.jobs(word_trial.TOOLS)
                                             yield from key_trial.jobs(key_trial.DIRECT)
                                             yield from general_tests[2:]
