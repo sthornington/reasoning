@@ -179,6 +179,7 @@ def recent(previous, changed):
         three.wording_check,
         three.plane_study,
         three.twin_study,
+        three.derivatives,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

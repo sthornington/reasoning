@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[On new problems, eight changed rows raised the 565.48 MB score from 676 to 885.](#how-much-of-the-repair-repeated-on-new-problems)** The student kept just 12 of 185 complete sets solved by the short-budget 120B teacher. [Teaching it about both records](#can-we-teach-the-student-which-record-to-use) reduced the accuracy of its internal comparison at both sizes.
+**[The best repair kept three of 172 complete teacher sets across both wordings.](#which-answers-survived-both-wordings)** The intact student kept one. [A new teacher-guided change to four value rows](#does-one-shared-change-help-the-student-trace-routes) improved internal route decisions at both sizes. It still needs to work in independent generation.
 
 ## How the student reached 712.7 MB
+
+**[On new problems, eight changed rows raised the 565.48 MB score from 676 to 885.](#how-much-of-the-repair-repeated-on-new-problems)** The student kept just 12 of 185 complete sets solved by the short-budget 120B teacher. [Teaching it about both records](#can-we-teach-the-student-which-record-to-use) reduced the accuracy of its internal comparison at both sizes.
 
 **[The 540.35 MB repair reached 767 correct replies.](#where-does-the-540-mb-student-lose-a-correct-comparison)** In 209 cases the internal comparison indicated the right answer but the student returned a different format, a blank or an immediate stop. [The 120B teacher](#what-did-the-teacher-solve-under-both-wordings) completed 172 of 384 sets in both versions of the new test.
 
@@ -3037,6 +3039,46 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Which answers survived both wordings?
+
+**The 120B teacher completed the same 172 sets of eight decisions under both descriptions. The intact 589.68 MB student retained one of them. The main 565.48 MB repair retained one different set.** Keeping the same score concealed the loss of the original success. We still face a large gap even if the last round of compression can be fully repaired.
+
+The two tests cover the same 32 new scenarios. We changed the wording, including the order in which the start and end of a route appear in the question. We matched decisions by their underlying facts, query, rule and answer code. The short-budget teacher answered 1,202 individual questions correctly under both descriptions. It completed 44 groups that also required every answer code. No student completed any of those 44 groups.
+
+| File and edit | Right under familiar wording | Right under rewording | Right under both | Kept of 1,202 teacher answers | Kept of 172 teacher sets |
+|---|---:|---:|---:|---:|---:|
+| 589.68 MB intact | 968 | 827 | 554 | 445 | 1 |
+| 565.48 MB final position | 676 | 684 | 403 | 359 | 0 |
+| Fit eight coordinates | 890 | 771 | 518 | 433 | 3 |
+| Fit the signed comparison | 885 | 785 | 457 | 403 | 1 |
+| 565.48 MB whole prompt, comparison repair | 899 | 700 | 424 | 353 | 0 |
+| 540.35 MB final position | 465 | 422 | 272 | 184 | 0 |
+| 540.35 MB comparison repair | 711 | 534 | 298 | 241 | 0 |
+
+Fitting the eight coordinates kept 30 more teacher answers across both descriptions than fitting their signed comparison. Its three complete sets were all ordering tasks. Resampling the eight ordering scenarios gave a range from zero to seven additional sets relative to the untouched cut. No repair recovered the exact set the intact student shared with the teacher. The direct teacher itself had no complete sets for routing or inventory, so its short-budget scores cannot resolve those gaps.
+
+[Verified comparisons by task, teacher budget and deployment](reports/cognition.md#does-the-repaired-comparison-survive-a-change-of-wording) · [Why the wording changed](#will-the-repair-work-on-new-problems-and-wording)
+
+### Does one shared change help the student trace routes?
+
+**A single change shared across four value rows was the strongest of 72 settings at both sizes on the earlier calibration panel.** It keeps the gates fixed. We use the 120B teacher’s longer answers to estimate the desired comparison, measure how the student’s current weights influence it, then apply the same small correction to each value row. The exported files stay the same size.
+
+These counts use the internal decision sign with the correct answer alphabet supplied. They come from scenarios excluded from each individual fit but used to choose the method. A set requires eight correct decisions. The same sign check can overestimate what the model will say.
+
+| Internal check | 565.48 MB | 540.35 MB |
+|---|---:|---:|
+| Starting repair, complete sets of 384 | 46 | 46 |
+| Allow all eight rows to move independently | 19 | 33 |
+| Separate changes to the four value rows | 44 | 49 |
+| Shared change from the student’s own votes | 49 | 36 |
+| Shared change from brief 120B votes | 64 | 39 |
+| Shared change from longer 120B votes | 95 | 73 |
+| Reverse the selected change | 0 | 1 |
+
+Route sets rose from 6 to 48 at 565.48 MB and from 3 to 36 at 540.35 MB. At the smaller size the new edit lost all six complete parcel sets. The independent test now asks whether a student with only these modified weights can actually produce the right answers, especially when the question changes how it describes a route. Tool use and reading need their own checks.
+
+[All settings and independent tests](reports/cognition.md#can-the-teacher-change-a-shared-value-while-keeping-the-gates-fixed) · [Derivation and controls](ACTIVATIONS.md#can-the-teacher-change-a-shared-value-while-keeping-the-gates-fixed)
 
 ### How much of the repair repeated on new problems?
 

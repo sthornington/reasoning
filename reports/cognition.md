@@ -82532,6 +82532,205 @@ Teacher counts with a direct 24-token answer or an extended reasoning allowance 
 | direct | reword | 1249 | 499 | 608 | 175 | 47 |
 | direct | paired | 1202 | 478 | 585 | 172 | 44 |
 
+**Results for paired**
+
+Right counts all correct cases. Kept and Missed refer to teacher successes. Gained and Lost compare with the corresponding untouched cut. For the intact student this comparison uses the 565.48 MB final-position cut. Damage counts teacher successes that the intact student solved and the cut lost. Recovered counts those cases won back. New counts successes missed by both intact and untouched students. Last counts teacher successes preserved by the intact student but missed here.
+
+| Budget | Unit | Model | Right | Teacher | Kept | Missed | Gained | Lost | Damage | Recovered | New | Last |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | answer | original | 554 | 1202 | 445 | 757 | 266 | 180 | 266 | 266 | 0 | 0 |
+| direct | answer | spared26-untouched | 403 | 1202 | 359 | 843 | 0 | 0 | 266 | 0 | 0 | 266 |
+| direct | answer | spared26-state | 518 | 1202 | 433 | 769 | 235 | 161 | 266 | 155 | 80 | 158 |
+| direct | answer | spared26-signal | 457 | 1202 | 403 | 799 | 240 | 196 | 266 | 132 | 108 | 209 |
+| direct | answer | spared26-output | 467 | 1202 | 386 | 816 | 204 | 177 | 266 | 141 | 63 | 185 |
+| direct | answer | spared26-cause | 471 | 1202 | 390 | 812 | 207 | 176 | 266 | 145 | 62 | 180 |
+| direct | answer | spared26-reversed | 418 | 1202 | 354 | 848 | 163 | 168 | 266 | 92 | 71 | 223 |
+| direct | answer | history26-untouched | 380 | 1202 | 307 | 895 | 0 | 0 | 296 | 0 | 0 | 296 |
+| direct | answer | history26-signal | 424 | 1202 | 353 | 849 | 229 | 183 | 296 | 120 | 109 | 248 |
+| direct | answer | spared53-untouched | 272 | 1202 | 184 | 1018 | 0 | 0 | 358 | 0 | 0 | 358 |
+| direct | answer | spared53-signal | 298 | 1202 | 241 | 961 | 202 | 145 | 358 | 117 | 85 | 307 |
+| direct | flip | original | 87 | 478 | 80 | 398 | 80 | 1 | 80 | 80 | 0 | 0 |
+| direct | flip | spared26-untouched | 1 | 478 | 1 | 477 | 0 | 0 | 80 | 0 | 0 | 80 |
+| direct | flip | spared26-state | 63 | 478 | 60 | 418 | 60 | 1 | 80 | 27 | 33 | 53 |
+| direct | flip | spared26-signal | 56 | 478 | 54 | 424 | 54 | 1 | 80 | 23 | 31 | 57 |
+| direct | flip | spared26-output | 51 | 478 | 48 | 430 | 48 | 1 | 80 | 25 | 23 | 55 |
+| direct | flip | spared26-cause | 53 | 478 | 49 | 429 | 49 | 1 | 80 | 26 | 23 | 54 |
+| direct | flip | spared26-reversed | 9 | 478 | 8 | 470 | 8 | 1 | 80 | 4 | 4 | 76 |
+| direct | flip | history26-untouched | 3 | 478 | 3 | 475 | 0 | 0 | 78 | 0 | 0 | 78 |
+| direct | flip | history26-signal | 40 | 478 | 38 | 440 | 36 | 1 | 78 | 15 | 21 | 63 |
+| direct | flip | spared53-untouched | 2 | 478 | 2 | 476 | 0 | 0 | 79 | 0 | 0 | 79 |
+| direct | flip | spared53-signal | 9 | 478 | 8 | 470 | 7 | 1 | 79 | 4 | 3 | 75 |
+| direct | stable | original | 190 | 585 | 138 | 447 | 79 | 98 | 79 | 79 | 0 | 0 |
+| direct | stable | spared26-untouched | 176 | 585 | 157 | 428 | 0 | 0 | 79 | 0 | 0 | 79 |
+| direct | stable | spared26-state | 188 | 585 | 149 | 436 | 74 | 82 | 79 | 38 | 36 | 59 |
+| direct | stable | spared26-signal | 158 | 585 | 132 | 453 | 77 | 102 | 79 | 33 | 44 | 75 |
+| direct | stable | spared26-output | 167 | 585 | 131 | 454 | 65 | 91 | 79 | 37 | 28 | 65 |
+| direct | stable | spared26-cause | 166 | 585 | 130 | 455 | 65 | 92 | 79 | 38 | 27 | 64 |
+| direct | stable | spared26-reversed | 169 | 585 | 146 | 439 | 67 | 78 | 79 | 26 | 41 | 67 |
+| direct | stable | history26-untouched | 163 | 585 | 128 | 457 | 0 | 0 | 98 | 0 | 0 | 98 |
+| direct | stable | history26-signal | 137 | 585 | 109 | 476 | 71 | 90 | 98 | 28 | 43 | 93 |
+| direct | stable | spared53-untouched | 109 | 585 | 67 | 518 | 0 | 0 | 117 | 0 | 0 | 117 |
+| direct | stable | spared53-signal | 100 | 585 | 80 | 505 | 71 | 58 | 117 | 31 | 40 | 103 |
+| direct | both | original | 2 | 172 | 1 | 171 | 1 | 0 | 1 | 1 | 0 | 0 |
+| direct | both | spared26-untouched | 0 | 172 | 0 | 172 | 0 | 0 | 1 | 0 | 0 | 1 |
+| direct | both | spared26-state | 3 | 172 | 3 | 169 | 3 | 0 | 1 | 0 | 3 | 1 |
+| direct | both | spared26-signal | 1 | 172 | 1 | 171 | 1 | 0 | 1 | 0 | 1 | 1 |
+| direct | both | spared26-output | 1 | 172 | 1 | 171 | 1 | 0 | 1 | 0 | 1 | 1 |
+| direct | both | spared26-cause | 1 | 172 | 1 | 171 | 1 | 0 | 1 | 0 | 1 | 1 |
+| direct | both | spared26-reversed | 0 | 172 | 0 | 172 | 0 | 0 | 1 | 0 | 0 | 1 |
+| direct | both | history26-untouched | 0 | 172 | 0 | 172 | 0 | 0 | 1 | 0 | 0 | 1 |
+| direct | both | history26-signal | 0 | 172 | 0 | 172 | 0 | 0 | 1 | 0 | 0 | 1 |
+| direct | both | spared53-untouched | 0 | 172 | 0 | 172 | 0 | 0 | 1 | 0 | 0 | 1 |
+| direct | both | spared53-signal | 0 | 172 | 0 | 172 | 0 | 0 | 1 | 0 | 0 | 1 |
+| direct | all | original | 0 | 44 | 0 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | spared26-untouched | 0 | 44 | 0 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | spared26-state | 0 | 44 | 0 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | spared26-signal | 0 | 44 | 0 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | spared26-output | 0 | 44 | 0 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | spared26-cause | 0 | 44 | 0 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | spared26-reversed | 0 | 44 | 0 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | history26-untouched | 0 | 44 | 0 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | history26-signal | 0 | 44 | 0 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | spared53-untouched | 0 | 44 | 0 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | spared53-signal | 0 | 44 | 0 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Per-task scores require success on both wordings. Teacher, Kept and Missed use the direct teacher. Original losses includes all intact successes missed by this student. Change compares absolute correct counts against the untouched cut. Low and High are the central 95% of changes from resampling eight whole scenarios per task, keeping the two wordings together.
+
+| Task | Unit | Model | Right | Teacher | Kept | Missed | Original losses | Change | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| parcel | answer | original | 207 | 381 | 205 | 176 | 0 | 82 | 52 | 106 |
+| parcel | answer | spared26-untouched | 125 | 381 | 125 | 256 | 126 | 0 | 0 | 0 |
+| parcel | answer | spared26-state | 168 | 381 | 167 | 214 | 62 | 43 | 20 | 61 |
+| parcel | answer | spared26-signal | 152 | 381 | 151 | 230 | 88 | 27 | 5 | 48 |
+| parcel | answer | spared26-output | 128 | 381 | 127 | 254 | 93 | 3 | -27 | 34 |
+| parcel | answer | spared26-cause | 130 | 381 | 129 | 252 | 91 | 5 | -23 | 34 |
+| parcel | answer | spared26-reversed | 154 | 381 | 154 | 227 | 100 | 29 | -2 | 58 |
+| parcel | answer | history26-untouched | 109 | 381 | 106 | 275 | 144 | 0 | 0 | 0 |
+| parcel | answer | history26-signal | 160 | 381 | 159 | 222 | 89 | 51 | 19 | 78 |
+| parcel | answer | spared53-untouched | 81 | 381 | 79 | 302 | 157 | 0 | 0 | 0 |
+| parcel | answer | spared53-signal | 119 | 381 | 119 | 262 | 123 | 38 | 8 | 67 |
+| parcel | both | original | 0 | 90 | 0 | 90 | 0 | 0 | 0 | 0 |
+| parcel | both | spared26-untouched | 0 | 90 | 0 | 90 | 0 | 0 | 0 | 0 |
+| parcel | both | spared26-state | 0 | 90 | 0 | 90 | 0 | 0 | 0 | 0 |
+| parcel | both | spared26-signal | 0 | 90 | 0 | 90 | 0 | 0 | 0 | 0 |
+| parcel | both | spared26-output | 0 | 90 | 0 | 90 | 0 | 0 | 0 | 0 |
+| parcel | both | spared26-cause | 0 | 90 | 0 | 90 | 0 | 0 | 0 | 0 |
+| parcel | both | spared26-reversed | 0 | 90 | 0 | 90 | 0 | 0 | 0 | 0 |
+| parcel | both | history26-untouched | 0 | 90 | 0 | 90 | 0 | 0 | 0 | 0 |
+| parcel | both | history26-signal | 0 | 90 | 0 | 90 | 0 | 0 | 0 | 0 |
+| parcel | both | spared53-untouched | 0 | 90 | 0 | 90 | 0 | 0 | 0 | 0 |
+| parcel | both | spared53-signal | 0 | 90 | 0 | 90 | 0 | 0 | 0 | 0 |
+| parcel | all | original | 0 | 26 | 0 | 26 | 0 | 0 | 0 | 0 |
+| parcel | all | spared26-untouched | 0 | 26 | 0 | 26 | 0 | 0 | 0 | 0 |
+| parcel | all | spared26-state | 0 | 26 | 0 | 26 | 0 | 0 | 0 | 0 |
+| parcel | all | spared26-signal | 0 | 26 | 0 | 26 | 0 | 0 | 0 | 0 |
+| parcel | all | spared26-output | 0 | 26 | 0 | 26 | 0 | 0 | 0 | 0 |
+| parcel | all | spared26-cause | 0 | 26 | 0 | 26 | 0 | 0 | 0 | 0 |
+| parcel | all | spared26-reversed | 0 | 26 | 0 | 26 | 0 | 0 | 0 | 0 |
+| parcel | all | history26-untouched | 0 | 26 | 0 | 26 | 0 | 0 | 0 | 0 |
+| parcel | all | history26-signal | 0 | 26 | 0 | 26 | 0 | 0 | 0 | 0 |
+| parcel | all | spared53-untouched | 0 | 26 | 0 | 26 | 0 | 0 | 0 | 0 |
+| parcel | all | spared53-signal | 0 | 26 | 0 | 26 | 0 | 0 | 0 | 0 |
+| inventory | answer | original | 57 | 188 | 18 | 170 | 0 | -22 | -44 | 4 |
+| inventory | answer | spared26-untouched | 79 | 188 | 67 | 121 | 49 | 0 | 0 | 0 |
+| inventory | answer | spared26-state | 74 | 188 | 34 | 154 | 29 | -5 | -32 | 24 |
+| inventory | answer | spared26-signal | 70 | 188 | 41 | 147 | 38 | -9 | -52 | 33 |
+| inventory | answer | spared26-output | 73 | 188 | 32 | 156 | 28 | -6 | -29 | 19 |
+| inventory | answer | spared26-cause | 74 | 188 | 32 | 156 | 28 | -5 | -28 | 19 |
+| inventory | answer | spared26-reversed | 49 | 188 | 23 | 165 | 31 | -30 | -54 | -4 |
+| inventory | answer | history26-untouched | 101 | 188 | 38 | 150 | 31 | 0 | 0 | 0 |
+| inventory | answer | history26-signal | 79 | 188 | 27 | 161 | 30 | -22 | -60 | 18 |
+| inventory | answer | spared53-untouched | 76 | 188 | 30 | 158 | 44 | 0 | 0 | 0 |
+| inventory | answer | spared53-signal | 63 | 188 | 34 | 154 | 47 | -13 | -46 | 20 |
+| inventory | both | original | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | spared26-untouched | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | spared26-state | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | spared26-signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | spared26-output | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | spared26-cause | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | spared26-reversed | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | history26-untouched | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | history26-signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | spared53-untouched | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | spared53-signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | original | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | spared26-untouched | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | spared26-state | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | spared26-signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | spared26-output | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | spared26-cause | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | spared26-reversed | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | history26-untouched | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | history26-signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | spared53-untouched | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | spared53-signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | answer | original | 171 | 376 | 167 | 209 | 0 | 27 | -18 | 75 |
+| order | answer | spared26-untouched | 144 | 376 | 141 | 235 | 89 | 0 | 0 | 0 |
+| order | answer | spared26-state | 197 | 376 | 189 | 187 | 59 | 53 | 9 | 90 |
+| order | answer | spared26-signal | 174 | 376 | 166 | 210 | 71 | 30 | 1 | 57 |
+| order | answer | spared26-output | 188 | 376 | 180 | 196 | 55 | 44 | -4 | 82 |
+| order | answer | spared26-cause | 189 | 376 | 182 | 194 | 52 | 45 | -3 | 84 |
+| order | answer | spared26-reversed | 138 | 376 | 133 | 243 | 77 | -6 | -40 | 24 |
+| order | answer | history26-untouched | 134 | 376 | 133 | 243 | 98 | 0 | 0 | 0 |
+| order | answer | history26-signal | 144 | 376 | 144 | 232 | 106 | 10 | -14 | 34 |
+| order | answer | spared53-untouched | 37 | 376 | 31 | 345 | 150 | 0 | 0 | 0 |
+| order | answer | spared53-signal | 87 | 376 | 82 | 294 | 122 | 50 | 39 | 59 |
+| order | both | original | 2 | 82 | 1 | 81 | 0 | 2 | 0 | 6 |
+| order | both | spared26-untouched | 0 | 82 | 0 | 82 | 2 | 0 | 0 | 0 |
+| order | both | spared26-state | 3 | 82 | 3 | 79 | 2 | 3 | 0 | 7 |
+| order | both | spared26-signal | 1 | 82 | 1 | 81 | 2 | 1 | 0 | 3 |
+| order | both | spared26-output | 1 | 82 | 1 | 81 | 2 | 1 | 0 | 3 |
+| order | both | spared26-cause | 1 | 82 | 1 | 81 | 2 | 1 | 0 | 3 |
+| order | both | spared26-reversed | 0 | 82 | 0 | 82 | 2 | 0 | 0 | 0 |
+| order | both | history26-untouched | 0 | 82 | 0 | 82 | 2 | 0 | 0 | 0 |
+| order | both | history26-signal | 0 | 82 | 0 | 82 | 2 | 0 | 0 | 0 |
+| order | both | spared53-untouched | 0 | 82 | 0 | 82 | 2 | 0 | 0 | 0 |
+| order | both | spared53-signal | 0 | 82 | 0 | 82 | 2 | 0 | 0 | 0 |
+| order | all | original | 0 | 18 | 0 | 18 | 0 | 0 | 0 | 0 |
+| order | all | spared26-untouched | 0 | 18 | 0 | 18 | 0 | 0 | 0 | 0 |
+| order | all | spared26-state | 0 | 18 | 0 | 18 | 0 | 0 | 0 | 0 |
+| order | all | spared26-signal | 0 | 18 | 0 | 18 | 0 | 0 | 0 | 0 |
+| order | all | spared26-output | 0 | 18 | 0 | 18 | 0 | 0 | 0 | 0 |
+| order | all | spared26-cause | 0 | 18 | 0 | 18 | 0 | 0 | 0 | 0 |
+| order | all | spared26-reversed | 0 | 18 | 0 | 18 | 0 | 0 | 0 | 0 |
+| order | all | history26-untouched | 0 | 18 | 0 | 18 | 0 | 0 | 0 | 0 |
+| order | all | history26-signal | 0 | 18 | 0 | 18 | 0 | 0 | 0 | 0 |
+| order | all | spared53-untouched | 0 | 18 | 0 | 18 | 0 | 0 | 0 | 0 |
+| order | all | spared53-signal | 0 | 18 | 0 | 18 | 0 | 0 | 0 | 0 |
+| route | answer | original | 119 | 257 | 55 | 202 | 0 | 64 | 40 | 89 |
+| route | answer | spared26-untouched | 55 | 257 | 26 | 231 | 85 | 0 | 0 | 0 |
+| route | answer | spared26-state | 79 | 257 | 43 | 214 | 63 | 24 | 9 | 36 |
+| route | answer | spared26-signal | 61 | 257 | 45 | 212 | 92 | 6 | -14 | 25 |
+| route | answer | spared26-output | 78 | 257 | 47 | 210 | 67 | 23 | 5 | 39 |
+| route | answer | spared26-cause | 78 | 257 | 47 | 210 | 67 | 23 | 5 | 39 |
+| route | answer | spared26-reversed | 77 | 257 | 44 | 213 | 79 | 22 | 6 | 38 |
+| route | answer | history26-untouched | 36 | 257 | 30 | 227 | 116 | 0 | 0 | 0 |
+| route | answer | history26-signal | 41 | 257 | 23 | 234 | 103 | 5 | -14 | 23 |
+| route | answer | spared53-untouched | 78 | 257 | 44 | 213 | 75 | 0 | 0 | 0 |
+| route | answer | spared53-signal | 29 | 257 | 6 | 251 | 98 | -49 | -79 | -19 |
+| route | both | original | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | spared26-untouched | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | spared26-state | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | spared26-signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | spared26-output | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | spared26-cause | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | spared26-reversed | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | history26-untouched | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | history26-signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | spared53-untouched | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | spared53-signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | original | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | spared26-untouched | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | spared26-state | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | spared26-signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | spared26-output | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | spared26-cause | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | spared26-reversed | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | history26-untouched | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | history26-signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | spared53-untouched | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | spared53-signal | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
 **Results for replica**
 
 Right counts all correct cases. Kept and Missed refer to teacher successes. Gained and Lost compare with the corresponding untouched cut. For the intact student this comparison uses the 565.48 MB final-position cut. Damage counts teacher successes that the intact student solved and the cut lost. Recovered counts those cases won back. New counts successes missed by both intact and untouched students. Last counts teacher successes preserved by the intact student but missed here.
@@ -82594,6 +82793,68 @@ Right counts all correct cases. Kept and Missed refer to teacher successes. Gain
 | direct | all | spared53-untouched | 0 | 57 | 0 | 57 | 0 | 0 | 2 | 0 | 0 | 2 |
 | direct | all | spared53-signal | 0 | 57 | 0 | 57 | 0 | 0 | 2 | 0 | 0 | 2 |
 
+**Results for reword**
+
+Right counts all correct cases. Kept and Missed refer to teacher successes. Gained and Lost compare with the corresponding untouched cut. For the intact student this comparison uses the 565.48 MB final-position cut. Damage counts teacher successes that the intact student solved and the cut lost. Recovered counts those cases won back. New counts successes missed by both intact and untouched students. Last counts teacher successes preserved by the intact student but missed here.
+
+| Budget | Unit | Model | Right | Teacher | Kept | Missed | Gained | Lost | Damage | Recovered | New | Last |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | answer | original | 827 | 1249 | 704 | 545 | 311 | 165 | 311 | 311 | 0 | 0 |
+| direct | answer | spared26-untouched | 684 | 1249 | 558 | 691 | 0 | 0 | 311 | 0 | 0 | 311 |
+| direct | answer | spared26-state | 771 | 1249 | 669 | 580 | 279 | 168 | 311 | 191 | 88 | 195 |
+| direct | answer | spared26-signal | 785 | 1249 | 684 | 565 | 353 | 227 | 311 | 197 | 156 | 248 |
+| direct | answer | spared26-output | 731 | 1249 | 629 | 620 | 242 | 171 | 311 | 169 | 73 | 225 |
+| direct | answer | spared26-cause | 737 | 1249 | 634 | 615 | 245 | 169 | 311 | 173 | 72 | 218 |
+| direct | answer | spared26-reversed | 703 | 1249 | 607 | 642 | 205 | 156 | 311 | 126 | 79 | 263 |
+| direct | answer | history26-untouched | 562 | 1249 | 452 | 797 | 0 | 0 | 462 | 0 | 0 | 462 |
+| direct | answer | history26-signal | 700 | 1249 | 599 | 650 | 357 | 210 | 462 | 229 | 128 | 334 |
+| direct | answer | spared53-untouched | 422 | 1249 | 331 | 918 | 0 | 0 | 486 | 0 | 0 | 486 |
+| direct | answer | spared53-signal | 534 | 1249 | 440 | 809 | 319 | 210 | 486 | 187 | 132 | 442 |
+| direct | flip | original | 145 | 499 | 125 | 374 | 116 | 18 | 116 | 116 | 0 | 0 |
+| direct | flip | spared26-untouched | 39 | 499 | 27 | 472 | 0 | 0 | 116 | 0 | 0 | 116 |
+| direct | flip | spared26-state | 139 | 499 | 123 | 376 | 113 | 17 | 116 | 50 | 63 | 69 |
+| direct | flip | spared26-signal | 127 | 499 | 115 | 384 | 112 | 24 | 116 | 43 | 69 | 80 |
+| direct | flip | spared26-output | 114 | 499 | 99 | 400 | 87 | 15 | 116 | 39 | 48 | 79 |
+| direct | flip | spared26-cause | 120 | 499 | 103 | 396 | 90 | 14 | 116 | 41 | 49 | 77 |
+| direct | flip | spared26-reversed | 52 | 499 | 35 | 464 | 29 | 21 | 116 | 10 | 19 | 112 |
+| direct | flip | history26-untouched | 22 | 499 | 15 | 484 | 0 | 0 | 118 | 0 | 0 | 118 |
+| direct | flip | history26-signal | 89 | 499 | 73 | 426 | 68 | 10 | 118 | 27 | 41 | 94 |
+| direct | flip | spared53-untouched | 3 | 499 | 3 | 496 | 0 | 0 | 123 | 0 | 0 | 123 |
+| direct | flip | spared53-signal | 22 | 499 | 20 | 479 | 18 | 1 | 123 | 5 | 13 | 119 |
+| direct | stable | original | 347 | 608 | 286 | 322 | 128 | 90 | 128 | 128 | 0 | 0 |
+| direct | stable | spared26-untouched | 311 | 608 | 248 | 360 | 0 | 0 | 128 | 0 | 0 | 128 |
+| direct | stable | spared26-state | 324 | 608 | 273 | 335 | 116 | 91 | 128 | 70 | 46 | 98 |
+| direct | stable | spared26-signal | 339 | 608 | 287 | 321 | 158 | 119 | 128 | 73 | 85 | 118 |
+| direct | stable | spared26-output | 310 | 608 | 259 | 349 | 99 | 88 | 128 | 63 | 36 | 107 |
+| direct | stable | spared26-cause | 311 | 608 | 259 | 349 | 99 | 88 | 128 | 64 | 35 | 105 |
+| direct | stable | spared26-reversed | 315 | 608 | 270 | 338 | 95 | 73 | 128 | 47 | 48 | 111 |
+| direct | stable | history26-untouched | 237 | 608 | 185 | 423 | 0 | 0 | 205 | 0 | 0 | 205 |
+| direct | stable | history26-signal | 294 | 608 | 246 | 362 | 159 | 98 | 205 | 85 | 74 | 159 |
+| direct | stable | spared53-untouched | 182 | 608 | 137 | 471 | 0 | 0 | 207 | 0 | 0 | 207 |
+| direct | stable | spared53-signal | 222 | 608 | 180 | 428 | 135 | 92 | 207 | 61 | 74 | 203 |
+| direct | both | original | 7 | 175 | 5 | 170 | 5 | 0 | 5 | 5 | 0 | 0 |
+| direct | both | spared26-untouched | 0 | 175 | 0 | 175 | 0 | 0 | 5 | 0 | 0 | 5 |
+| direct | both | spared26-state | 5 | 175 | 5 | 170 | 5 | 0 | 5 | 0 | 5 | 5 |
+| direct | both | spared26-signal | 4 | 175 | 4 | 171 | 4 | 0 | 5 | 0 | 4 | 5 |
+| direct | both | spared26-output | 2 | 175 | 2 | 173 | 2 | 0 | 5 | 0 | 2 | 5 |
+| direct | both | spared26-cause | 2 | 175 | 2 | 173 | 2 | 0 | 5 | 0 | 2 | 5 |
+| direct | both | spared26-reversed | 0 | 175 | 0 | 175 | 0 | 0 | 5 | 0 | 0 | 5 |
+| direct | both | history26-untouched | 0 | 175 | 0 | 175 | 0 | 0 | 5 | 0 | 0 | 5 |
+| direct | both | history26-signal | 2 | 175 | 2 | 173 | 2 | 0 | 5 | 0 | 2 | 5 |
+| direct | both | spared53-untouched | 0 | 175 | 0 | 175 | 0 | 0 | 5 | 0 | 0 | 5 |
+| direct | both | spared53-signal | 0 | 175 | 0 | 175 | 0 | 0 | 5 | 0 | 0 | 5 |
+| direct | all | original | 0 | 47 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | spared26-untouched | 0 | 47 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | spared26-state | 0 | 47 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | spared26-signal | 0 | 47 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | spared26-output | 0 | 47 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | spared26-cause | 0 | 47 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | spared26-reversed | 0 | 47 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | history26-untouched | 0 | 47 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | history26-signal | 0 | 47 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | spared53-untouched | 0 | 47 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | all | spared53-signal | 0 | 47 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 |
+
 The original replies and signals reproduced after rollback. Parameters include model and adapter. Bytes include the output file. Memory is in MiB and time includes repeats and tracing. Error, matching signs and exact token records compare against the intact student.
 
 | Panel | Model | Parameters | Bytes | KV | Device | Buffers | RSS | ms | Error | Signs | Exact |
@@ -82609,6 +82870,17 @@ The original replies and signals reproduced after rollback. Parameters include m
 | replica | history26-signal | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.9 | 16.39 | 0.57534 | 1214 | 1079 |
 | replica | spared53-untouched | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 843.1 | 16.03 | 0.99033 | 827 | 559 |
 | replica | spared53-signal | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 843.0 | 15.86 | 0.82290 | 1115 | 818 |
+| reword | original | 1275917568 | 589681444 | 15.00 | 830.43 | 1010.20 | 890.2 | 16.71 | 0.00000 | 1536 | 1536 |
+| reword | spared26-untouched | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.2 | 17.67 | 0.98375 | 870 | 598 |
+| reword | spared26-state | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.0 | 16.82 | 0.76409 | 1147 | 893 |
+| reword | spared26-signal | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.9 | 16.50 | 1.04089 | 943 | 721 |
+| reword | spared26-output | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.8 | 17.22 | 0.80747 | 1105 | 848 |
+| reword | spared26-cause | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.1 | 17.12 | 0.80066 | 1111 | 856 |
+| reword | spared26-reversed | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.0 | 17.20 | 1.04352 | 995 | 765 |
+| reword | history26-untouched | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.1 | 17.89 | 1.11784 | 633 | 310 |
+| reword | history26-signal | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.9 | 16.80 | 1.06326 | 817 | 582 |
+| reword | spared53-untouched | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 843.0 | 15.57 | 1.01794 | 769 | 417 |
+| reword | spared53-signal | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 842.8 | 15.47 | 2.30346 | 865 | 486 |
 
 **Can a final residual edit preserve how the answer is expressed?** [Protocol](ACTIVATIONS.md#can-a-final-residual-edit-preserve-how-the-answer-is-expressed).
 
@@ -82735,6 +83007,258 @@ Switch the requested record while leaving both facts fixed. Differ and Same coun
 | route | opposite | 246 | 62 | 95 | 2 | 0 | 43 | 0 | 43 | 38 |
 | route | direct | 226 | 49 | 87 | 1 | 0 | 26 | 0 | 41 | 38 |
 | route | self | 218 | 44 | 82 | 1 | 0 | 23 | 1 | 36 | 31 |
+
+**Can the teacher change a shared value while keeping the gates fixed?** [Protocol](ACTIVATIONS.md#can-the-teacher-change-a-shared-value-while-keeping-the-gates-fixed).
+
+<a id="can-the-teacher-change-a-shared-value-while-keeping-the-gates-fixed"></a>
+
+**Selected on the earlier calibration panel.** Four folds held out whole scenarios. The shared update at ridge 0.0001 and step 0.5 was selected after comparing 72 settings. Inspecting the sign assumes the right alphabet. There are 1,536 decisions, 768 relevant and 768 irrelevant pairs, 384 eight-answer sets and 128 groups covering all three codes. Each task has a quarter of those counts. These are internal predictions.
+
+Start uses the earlier repair. Shared gives all four value rows the same increment, leaving the gates untouched. All, Gates and Values allow separate changes to all eight, the gates or the values respectively. Brief and Student use the same shared rule with direct teacher or student votes. Reverse negates the selected correction. Only generated answers on separate tasks can show whether the edit helps.
+
+**spared26** uses 1,219,666,176 model and adapter parameters and 565,477,156 bytes with the comparison. Each removed group has 256 channels. Maximum change on protected command inputs is 1.51e-06.
+
+| Task | Edit | Signs | Flip | Stable | Sets | All |
+|---|---|---:|---:|---:|---:|---:|
+| total | start | 1008 | 257 | 441 | 46 | 9 |
+| total | shared | 1161 | 396 | 510 | 95 | 21 |
+| total | all | 936 | 207 | 419 | 19 | 0 |
+| total | gates | 879 | 203 | 350 | 16 | 0 |
+| total | values | 1083 | 323 | 465 | 44 | 4 |
+| total | brief | 1056 | 292 | 471 | 64 | 10 |
+| total | student | 1003 | 245 | 435 | 49 | 10 |
+| total | reverse | 624 | 56 | 245 | 0 | 0 |
+| parcel | start | 245 | 53 | 103 | 3 | 0 |
+| parcel | shared | 269 | 79 | 106 | 5 | 0 |
+| parcel | all | 225 | 33 | 97 | 0 | 0 |
+| parcel | gates | 209 | 38 | 76 | 3 | 0 |
+| parcel | values | 239 | 48 | 98 | 0 | 0 |
+| parcel | brief | 255 | 63 | 104 | 4 | 0 |
+| parcel | student | 231 | 40 | 95 | 0 | 0 |
+| parcel | reverse | 211 | 22 | 90 | 0 | 0 |
+| inventory | start | 201 | 20 | 89 | 1 | 0 |
+| inventory | shared | 240 | 49 | 101 | 3 | 1 |
+| inventory | all | 213 | 34 | 93 | 3 | 0 |
+| inventory | gates | 190 | 20 | 79 | 0 | 0 |
+| inventory | values | 232 | 45 | 93 | 1 | 0 |
+| inventory | brief | 203 | 15 | 92 | 0 | 0 |
+| inventory | student | 196 | 11 | 88 | 0 | 0 |
+| inventory | reverse | 179 | 12 | 74 | 0 | 0 |
+| order | start | 308 | 117 | 146 | 36 | 9 |
+| order | shared | 326 | 134 | 150 | 39 | 8 |
+| order | all | 295 | 107 | 134 | 16 | 0 |
+| order | gates | 260 | 93 | 112 | 13 | 0 |
+| order | values | 321 | 130 | 149 | 33 | 4 |
+| order | brief | 332 | 140 | 154 | 46 | 9 |
+| order | student | 323 | 133 | 152 | 41 | 8 |
+| order | reverse | 170 | 22 | 58 | 0 | 0 |
+| route | start | 254 | 67 | 103 | 6 | 0 |
+| route | shared | 326 | 134 | 153 | 48 | 12 |
+| route | all | 203 | 33 | 95 | 0 | 0 |
+| route | gates | 220 | 52 | 83 | 0 | 0 |
+| route | values | 291 | 100 | 125 | 10 | 0 |
+| route | brief | 266 | 74 | 121 | 14 | 1 |
+| route | student | 253 | 61 | 100 | 8 | 2 |
+| route | reverse | 64 | 0 | 23 | 0 | 0 |
+
+All 72 exploratory settings, including the selected one. Long and direct fit the longer and shorter teacher votes. Margin only pushes weak or incorrect comparisons toward a quarter of the starting RMS magnitude. These rows describe the same scenarios used to select the edit.
+
+| Rows | Ridge | Target | Step | Signs | Flip | Stable | Sets | All |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| all | 0.01 | long | 0.5 | 994 | 241 | 435 | 41 | 10 |
+| all | 0.01 | long | 1.0 | 911 | 181 | 396 | 16 | 1 |
+| all | 0.01 | direct | 0.5 | 962 | 209 | 432 | 43 | 11 |
+| all | 0.01 | direct | 1.0 | 937 | 186 | 423 | 24 | 2 |
+| all | 0.01 | margin | 0.5 | 1015 | 265 | 439 | 49 | 11 |
+| all | 0.01 | margin | 1.0 | 1017 | 267 | 432 | 47 | 10 |
+| all | 0.0001 | long | 0.5 | 936 | 207 | 419 | 19 | 0 |
+| all | 0.0001 | long | 1.0 | 837 | 124 | 369 | 1 | 0 |
+| all | 0.0001 | direct | 0.5 | 986 | 245 | 442 | 39 | 2 |
+| all | 0.0001 | direct | 1.0 | 858 | 139 | 379 | 5 | 0 |
+| all | 0.0001 | margin | 0.5 | 1026 | 276 | 445 | 45 | 6 |
+| all | 0.0001 | margin | 1.0 | 988 | 237 | 430 | 28 | 1 |
+| all | 1e-06 | long | 0.5 | 862 | 164 | 373 | 5 | 0 |
+| all | 1e-06 | long | 1.0 | 800 | 123 | 349 | 3 | 0 |
+| all | 1e-06 | direct | 0.5 | 950 | 219 | 419 | 20 | 2 |
+| all | 1e-06 | direct | 1.0 | 844 | 148 | 357 | 0 | 0 |
+| all | 1e-06 | margin | 0.5 | 1033 | 285 | 457 | 52 | 4 |
+| all | 1e-06 | margin | 1.0 | 965 | 223 | 414 | 15 | 0 |
+| gates | 0.01 | long | 0.5 | 978 | 231 | 421 | 33 | 3 |
+| gates | 0.01 | long | 1.0 | 841 | 162 | 348 | 14 | 0 |
+| gates | 0.01 | direct | 0.5 | 982 | 236 | 428 | 38 | 5 |
+| gates | 0.01 | direct | 1.0 | 824 | 144 | 346 | 13 | 0 |
+| gates | 0.01 | margin | 0.5 | 1002 | 257 | 442 | 46 | 9 |
+| gates | 0.01 | margin | 1.0 | 997 | 255 | 433 | 38 | 8 |
+| gates | 0.0001 | long | 0.5 | 879 | 203 | 350 | 16 | 0 |
+| gates | 0.0001 | long | 1.0 | 782 | 153 | 293 | 1 | 0 |
+| gates | 0.0001 | direct | 0.5 | 859 | 171 | 353 | 17 | 0 |
+| gates | 0.0001 | direct | 1.0 | 771 | 135 | 295 | 5 | 0 |
+| gates | 0.0001 | margin | 0.5 | 1006 | 266 | 434 | 48 | 5 |
+| gates | 0.0001 | margin | 1.0 | 890 | 218 | 340 | 18 | 0 |
+| gates | 1e-06 | long | 0.5 | 742 | 120 | 265 | 0 | 0 |
+| gates | 1e-06 | long | 1.0 | 737 | 122 | 264 | 1 | 0 |
+| gates | 1e-06 | direct | 0.5 | 737 | 118 | 269 | 2 | 0 |
+| gates | 1e-06 | direct | 1.0 | 728 | 116 | 266 | 1 | 0 |
+| gates | 1e-06 | margin | 0.5 | 894 | 212 | 345 | 3 | 0 |
+| gates | 1e-06 | margin | 1.0 | 790 | 150 | 287 | 0 | 0 |
+| values | 0.01 | long | 0.5 | 1017 | 264 | 447 | 50 | 9 |
+| values | 0.01 | long | 1.0 | 1018 | 269 | 440 | 50 | 10 |
+| values | 0.01 | direct | 0.5 | 972 | 218 | 428 | 49 | 8 |
+| values | 0.01 | direct | 1.0 | 956 | 198 | 434 | 50 | 12 |
+| values | 0.01 | margin | 0.5 | 1024 | 272 | 446 | 44 | 9 |
+| values | 0.01 | margin | 1.0 | 1003 | 257 | 428 | 42 | 8 |
+| values | 0.0001 | long | 0.5 | 1083 | 323 | 465 | 44 | 4 |
+| values | 0.0001 | long | 1.0 | 1088 | 326 | 472 | 46 | 3 |
+| values | 0.0001 | direct | 0.5 | 1027 | 274 | 453 | 55 | 10 |
+| values | 0.0001 | direct | 1.0 | 1014 | 257 | 454 | 47 | 4 |
+| values | 0.0001 | margin | 0.5 | 1052 | 294 | 457 | 50 | 5 |
+| values | 0.0001 | margin | 1.0 | 1041 | 284 | 442 | 32 | 3 |
+| values | 1e-06 | long | 0.5 | 1034 | 276 | 447 | 28 | 1 |
+| values | 1e-06 | long | 1.0 | 1000 | 247 | 437 | 17 | 0 |
+| values | 1e-06 | direct | 0.5 | 1032 | 284 | 452 | 47 | 8 |
+| values | 1e-06 | direct | 1.0 | 1018 | 266 | 450 | 41 | 6 |
+| values | 1e-06 | margin | 0.5 | 1052 | 291 | 461 | 42 | 4 |
+| values | 1e-06 | margin | 1.0 | 1048 | 286 | 446 | 29 | 1 |
+| shared | 0.01 | long | 0.5 | 1079 | 320 | 479 | 79 | 19 |
+| shared | 0.01 | long | 1.0 | 1091 | 326 | 488 | 82 | 19 |
+| shared | 0.01 | direct | 0.5 | 1000 | 246 | 448 | 63 | 16 |
+| shared | 0.01 | direct | 1.0 | 994 | 228 | 451 | 64 | 17 |
+| shared | 0.01 | margin | 0.5 | 1036 | 280 | 452 | 51 | 10 |
+| shared | 0.01 | margin | 1.0 | 1052 | 294 | 449 | 55 | 9 |
+| shared | 0.0001 | long | 0.5 | 1161 | 396 | 510 | 95 | 21 |
+| shared | 0.0001 | long | 1.0 | 1120 | 357 | 503 | 89 | 18 |
+| shared | 0.0001 | direct | 0.5 | 1056 | 292 | 471 | 64 | 10 |
+| shared | 0.0001 | direct | 1.0 | 1031 | 267 | 467 | 65 | 10 |
+| shared | 0.0001 | margin | 0.5 | 1071 | 311 | 473 | 65 | 9 |
+| shared | 0.0001 | margin | 1.0 | 1112 | 348 | 480 | 60 | 9 |
+| shared | 1e-06 | long | 0.5 | 988 | 248 | 412 | 37 | 3 |
+| shared | 1e-06 | long | 1.0 | 948 | 209 | 404 | 33 | 2 |
+| shared | 1e-06 | direct | 0.5 | 943 | 197 | 403 | 30 | 1 |
+| shared | 1e-06 | direct | 1.0 | 925 | 182 | 391 | 31 | 1 |
+| shared | 1e-06 | margin | 0.5 | 1031 | 276 | 440 | 45 | 5 |
+| shared | 1e-06 | margin | 1.0 | 974 | 220 | 413 | 28 | 0 |
+
+**spared53** uses 1,161,256,192 model and adapter parameters and 540,351,780 bytes with the comparison. Each removed group has 256 channels. Maximum change on protected command inputs is 1.00e-06.
+
+| Task | Edit | Signs | Flip | Stable | Sets | All |
+|---|---|---:|---:|---:|---:|---:|
+| total | start | 977 | 232 | 422 | 46 | 6 |
+| total | shared | 1098 | 334 | 489 | 73 | 13 |
+| total | all | 1029 | 284 | 441 | 33 | 5 |
+| total | gates | 870 | 188 | 339 | 7 | 0 |
+| total | values | 1088 | 327 | 471 | 49 | 6 |
+| total | brief | 1007 | 246 | 444 | 39 | 8 |
+| total | student | 982 | 233 | 416 | 36 | 8 |
+| total | reverse | 742 | 111 | 309 | 13 | 1 |
+| parcel | start | 252 | 60 | 101 | 6 | 0 |
+| parcel | shared | 248 | 58 | 103 | 0 | 0 |
+| parcel | all | 247 | 58 | 97 | 0 | 0 |
+| parcel | gates | 234 | 56 | 90 | 2 | 0 |
+| parcel | values | 256 | 65 | 101 | 1 | 0 |
+| parcel | brief | 260 | 68 | 104 | 4 | 0 |
+| parcel | student | 249 | 58 | 94 | 1 | 0 |
+| parcel | reverse | 234 | 46 | 91 | 4 | 0 |
+| inventory | start | 197 | 18 | 84 | 0 | 0 |
+| inventory | shared | 243 | 52 | 105 | 3 | 0 |
+| inventory | all | 228 | 40 | 96 | 2 | 0 |
+| inventory | gates | 193 | 21 | 79 | 0 | 0 |
+| inventory | values | 242 | 54 | 101 | 2 | 0 |
+| inventory | brief | 201 | 13 | 93 | 0 | 0 |
+| inventory | student | 200 | 18 | 89 | 0 | 0 |
+| inventory | reverse | 166 | 6 | 71 | 0 | 0 |
+| order | start | 303 | 114 | 143 | 37 | 6 |
+| order | shared | 303 | 112 | 138 | 34 | 5 |
+| order | all | 308 | 119 | 141 | 31 | 5 |
+| order | gates | 240 | 76 | 95 | 4 | 0 |
+| order | values | 318 | 126 | 149 | 36 | 6 |
+| order | brief | 288 | 99 | 131 | 26 | 8 |
+| order | student | 294 | 106 | 134 | 32 | 8 |
+| order | reverse | 235 | 59 | 101 | 9 | 1 |
+| route | start | 225 | 40 | 94 | 3 | 0 |
+| route | shared | 304 | 112 | 143 | 36 | 8 |
+| route | all | 246 | 67 | 107 | 0 | 0 |
+| route | gates | 203 | 35 | 75 | 1 | 0 |
+| route | values | 272 | 82 | 120 | 10 | 0 |
+| route | brief | 258 | 66 | 116 | 9 | 0 |
+| route | student | 239 | 51 | 99 | 3 | 0 |
+| route | reverse | 107 | 0 | 46 | 0 | 0 |
+
+All 72 exploratory settings, including the selected one. Long and direct fit the longer and shorter teacher votes. Margin only pushes weak or incorrect comparisons toward a quarter of the starting RMS magnitude. These rows describe the same scenarios used to select the edit.
+
+| Rows | Ridge | Target | Step | Signs | Flip | Stable | Sets | All |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| all | 0.01 | long | 0.5 | 1012 | 265 | 436 | 54 | 12 |
+| all | 0.01 | long | 1.0 | 992 | 236 | 421 | 45 | 5 |
+| all | 0.01 | direct | 0.5 | 976 | 225 | 431 | 53 | 12 |
+| all | 0.01 | direct | 1.0 | 963 | 208 | 430 | 40 | 6 |
+| all | 0.01 | margin | 0.5 | 1000 | 248 | 434 | 45 | 6 |
+| all | 0.01 | margin | 1.0 | 993 | 242 | 425 | 42 | 8 |
+| all | 0.0001 | long | 0.5 | 1029 | 284 | 441 | 33 | 5 |
+| all | 0.0001 | long | 1.0 | 913 | 197 | 398 | 12 | 0 |
+| all | 0.0001 | direct | 0.5 | 1005 | 251 | 438 | 41 | 8 |
+| all | 0.0001 | direct | 1.0 | 934 | 193 | 408 | 15 | 0 |
+| all | 0.0001 | margin | 0.5 | 1022 | 268 | 441 | 46 | 7 |
+| all | 0.0001 | margin | 1.0 | 1026 | 277 | 437 | 45 | 8 |
+| all | 1e-06 | long | 0.5 | 987 | 251 | 428 | 22 | 0 |
+| all | 1e-06 | long | 1.0 | 835 | 159 | 344 | 1 | 0 |
+| all | 1e-06 | direct | 0.5 | 995 | 243 | 435 | 34 | 5 |
+| all | 1e-06 | direct | 1.0 | 897 | 175 | 387 | 8 | 0 |
+| all | 1e-06 | margin | 0.5 | 1022 | 269 | 438 | 39 | 5 |
+| all | 1e-06 | margin | 1.0 | 999 | 256 | 424 | 24 | 2 |
+| gates | 0.01 | long | 0.5 | 991 | 244 | 429 | 47 | 7 |
+| gates | 0.01 | long | 1.0 | 955 | 212 | 413 | 22 | 1 |
+| gates | 0.01 | direct | 0.5 | 990 | 237 | 429 | 46 | 7 |
+| gates | 0.01 | direct | 1.0 | 919 | 188 | 389 | 12 | 0 |
+| gates | 0.01 | margin | 0.5 | 974 | 230 | 419 | 44 | 6 |
+| gates | 0.01 | margin | 1.0 | 981 | 228 | 425 | 44 | 7 |
+| gates | 0.0001 | long | 0.5 | 870 | 188 | 339 | 7 | 0 |
+| gates | 0.0001 | long | 1.0 | 768 | 137 | 282 | 1 | 0 |
+| gates | 0.0001 | direct | 0.5 | 880 | 176 | 362 | 11 | 0 |
+| gates | 0.0001 | direct | 1.0 | 753 | 117 | 278 | 2 | 0 |
+| gates | 0.0001 | margin | 0.5 | 977 | 233 | 420 | 42 | 5 |
+| gates | 0.0001 | margin | 1.0 | 910 | 206 | 375 | 18 | 0 |
+| gates | 1e-06 | long | 0.5 | 797 | 175 | 299 | 2 | 0 |
+| gates | 1e-06 | long | 1.0 | 766 | 155 | 279 | 1 | 0 |
+| gates | 1e-06 | direct | 0.5 | 764 | 134 | 268 | 0 | 0 |
+| gates | 1e-06 | direct | 1.0 | 743 | 134 | 259 | 2 | 0 |
+| gates | 1e-06 | margin | 0.5 | 877 | 202 | 341 | 4 | 0 |
+| gates | 1e-06 | margin | 1.0 | 830 | 182 | 307 | 1 | 0 |
+| values | 0.01 | long | 0.5 | 995 | 247 | 424 | 46 | 9 |
+| values | 0.01 | long | 1.0 | 997 | 247 | 426 | 42 | 9 |
+| values | 0.01 | direct | 0.5 | 965 | 212 | 424 | 39 | 8 |
+| values | 0.01 | direct | 1.0 | 955 | 197 | 427 | 42 | 9 |
+| values | 0.01 | margin | 0.5 | 999 | 250 | 429 | 43 | 6 |
+| values | 0.01 | margin | 1.0 | 995 | 245 | 423 | 45 | 9 |
+| values | 0.0001 | long | 0.5 | 1088 | 327 | 471 | 49 | 6 |
+| values | 0.0001 | long | 1.0 | 1074 | 313 | 467 | 48 | 5 |
+| values | 0.0001 | direct | 0.5 | 1015 | 261 | 436 | 40 | 7 |
+| values | 0.0001 | direct | 1.0 | 1005 | 246 | 447 | 39 | 5 |
+| values | 0.0001 | margin | 0.5 | 1028 | 274 | 438 | 44 | 9 |
+| values | 0.0001 | margin | 1.0 | 1060 | 301 | 457 | 46 | 6 |
+| values | 1e-06 | long | 0.5 | 1062 | 306 | 460 | 43 | 4 |
+| values | 1e-06 | long | 1.0 | 1025 | 272 | 443 | 22 | 0 |
+| values | 1e-06 | direct | 0.5 | 1020 | 264 | 437 | 37 | 5 |
+| values | 1e-06 | direct | 1.0 | 998 | 245 | 442 | 35 | 2 |
+| values | 1e-06 | margin | 0.5 | 1052 | 293 | 459 | 43 | 5 |
+| values | 1e-06 | margin | 1.0 | 1052 | 296 | 459 | 44 | 3 |
+| shared | 0.01 | long | 0.5 | 1027 | 269 | 445 | 51 | 8 |
+| shared | 0.01 | long | 1.0 | 1076 | 313 | 473 | 64 | 12 |
+| shared | 0.01 | direct | 0.5 | 982 | 225 | 433 | 47 | 7 |
+| shared | 0.01 | direct | 1.0 | 982 | 221 | 445 | 44 | 9 |
+| shared | 0.01 | margin | 0.5 | 1005 | 255 | 438 | 45 | 7 |
+| shared | 0.01 | margin | 1.0 | 1006 | 253 | 437 | 46 | 6 |
+| shared | 0.0001 | long | 0.5 | 1098 | 334 | 489 | 73 | 13 |
+| shared | 0.0001 | long | 1.0 | 1070 | 310 | 480 | 71 | 13 |
+| shared | 0.0001 | direct | 0.5 | 1007 | 246 | 444 | 39 | 8 |
+| shared | 0.0001 | direct | 1.0 | 974 | 218 | 431 | 34 | 3 |
+| shared | 0.0001 | margin | 0.5 | 1051 | 289 | 462 | 52 | 8 |
+| shared | 0.0001 | margin | 1.0 | 1068 | 305 | 474 | 59 | 7 |
+| shared | 1e-06 | long | 0.5 | 950 | 218 | 386 | 33 | 2 |
+| shared | 1e-06 | long | 1.0 | 927 | 197 | 370 | 34 | 1 |
+| shared | 1e-06 | direct | 0.5 | 933 | 193 | 391 | 25 | 1 |
+| shared | 1e-06 | direct | 1.0 | 883 | 153 | 358 | 14 | 0 |
+| shared | 1e-06 | margin | 0.5 | 1038 | 282 | 458 | 56 | 7 |
+| shared | 1e-06 | margin | 1.0 | 991 | 237 | 426 | 39 | 4 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
