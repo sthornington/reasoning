@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 120B teacher solved 814 of 1,152 histories on two new topics.](#how-reliable-is-the-teacher-when-the-month-changes)** Moving the observation to the end cost the teacher 94 correct replies and gained 14. The [515 MB student’s best independent search result](#did-the-easier-catalog-requests-help-independent-search) remains 26 of 188 teacher successes.
+**[Looking for repeated activations raised exact replies from 241 to 283 out of 768.](#does-looking-for-repeated-activations-help-the-student-act-on-changed-evidence)** The 515 MB student gained 15 teacher successes and lost 14. It answered both sides of 34 evidence changes correctly, up from zero. [Independent search](#did-the-easier-catalog-requests-help-independent-search) remains the larger test.
 
 ## How the student reached 712.7 MB
+
+**[The 120B teacher solved 814 of 1,152 histories on two new topics.](#how-reliable-is-the-teacher-when-the-month-changes)** Moving the observation to the end cost the teacher 94 correct replies and gained 14. The [515 MB student’s best independent search result](#did-the-easier-catalog-requests-help-independent-search) remains 26 of 188 teacher successes.
 
 **[The 515 MB model kept 26 of 188 teacher searches, up from 10.](#did-the-easier-catalog-requests-help-independent-search)** It made eight more unnecessary calls on the 48 reading controls and solved none of them. [A layer comparison](#where-does-the-student-detect-a-missing-record) found stronger evidence of sensitivity to changes than of usable decisions.
 
@@ -3105,6 +3107,28 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Does looking for repeated activations help the student act on changed evidence?
+
+**The 515 MB student gave 42 more exact replies but kept only one more teacher success overall.** The new readout compares sequences of internal activations near the positions the student would copy for a name or date. It uses 18 learned coefficients in place of 5,634. The comparison assumes two tokens per name and seven per date. The model still has to select the positions and write the reply.
+
+| On the same 768 histories | Earlier two rows | Repeated activations |
+|---|---:|---:|
+| Predicted action before generation | 417 | 626 |
+| Correct opening in generated reply | 408 | 543 |
+| Exact catalog requests | 238 | 224 |
+| Exact date requests | 3 | 39 |
+| Exact verdicts | 0 | 20 |
+| All exact replies | 241 | 283 |
+| Both sides of an action change out of 576 pairs | 0 | 34 |
+| All eight variations out of 96 groups | 0 | 2 |
+| Teacher successes retained out of 510 | 237 | 238 |
+
+These initial results use two orders of the same 384 histories on a development panel. Both runs passed repeat checks. The earlier baseline reproduced its replies, comparison traces agreed, and equal starting tokens produced equal continuations. The shifted-position controls, full rollback and independent searches are separate checks. The [two new topics](#how-reliable-is-the-teacher-when-the-month-changes) test whether the pattern transfers.
+
+On the first order the student picked up ten teacher successes and lost six. On the second it picked up five and lost eight. Its learned pointers located the right name in 368 of 384 cases in either order. With the requested card present, the date pointer located the right month in 96 of 192 cases in the first order and 48 in the second. This leaves a concrete weakness to test even when the opening action improves.
+
+The deployment shrank by 22,472 bytes to 515,154,796 bytes. Generation including repeats took 31.57 seconds versus 27.59 seconds in this single comparison. Peak host process memory was 818.6 versus 818.3 MiB. The extra comparisons cost time. [Fit and deployment details](reports/cognition.md#does-a-repeated-pattern-in-the-residual-stream-identify-missing-evidence) · [Protocol](ACTIVATIONS.md#does-a-repeated-pattern-in-the-residual-stream-identify-missing-evidence).
 
 ### How reliable is the teacher when the month changes?
 

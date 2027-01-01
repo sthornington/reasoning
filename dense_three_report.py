@@ -95,6 +95,7 @@ import dense_three_refold_report as refold
 import dense_three_reinstate_report as block_tests
 import dense_three_relearn_report as relearn
 import dense_three_repay_report as paid_repair
+import dense_three_repeat_report as repeat_vectors
 import dense_three_repetition_report as repetition
 import dense_three_rephrase_report as learned_wording
 import dense_three_request_report as request_transfer
@@ -261,6 +262,7 @@ def milestones():
     yield from evidence_reader.milestones()
     yield from evidence_means.milestones()
     yield from month.milestones()
+    yield from repeat_vectors.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -628,4 +630,5 @@ def report():
         *evidence_reader.report(),
         *evidence_means.report(),
         *month.report(),
+        *repeat_vectors.report(),
     ]

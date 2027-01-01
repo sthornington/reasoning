@@ -89901,6 +89901,50 @@ These two topics and subject names were withheld from the fits. The 120B teacher
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B | 833 | 814 | 560 | 106 | 148 | 244 | 49 | 211 | 34 | 9 | 353 |
 
+**Does a repeated pattern in the residual stream identify missing evidence?** [Protocol](ACTIVATIONS.md#does-a-repeated-pattern-in-the-residual-stream-identify-missing-evidence).
+
+<a id="does-a-repeated-pattern-in-the-residual-stream-identify-missing-evidence"></a>
+
+Residual reads two individual activations at the end of the history. Match compares sequences of activations at the learned name and date positions with other spans. It assumes two tokens per name and seven per date. Teacher weights the training signals by teacher changes. Rotated moves these weights between questions. Move-name and Move-date shift just the indicated comparison by one token while keeping the copying positions fixed.
+
+**plain80**. Coefficients count only the two decision rows including their biases. Total bytes include the model and head. Scanning other spans adds computation and a temporary cache. Compare runtime and memory separately.
+
+| Fit | Head bytes | Total bytes | Coefficients | Bytes saved |
+|---|---:|---:|---:|---:|
+| residual | 957492 | 515177268 | 5634 | 0 |
+| match | 935020 | 515154796 | 18 | 22472 |
+| teacher | 935020 | 515154796 | 18 | 22472 |
+| rotated | 935020 | 515154796 | 18 | 22472 |
+
+Positions checked after fitting against the answer in the corresponding request. Each order has 384 names and 192 dates with the relevant card present. These checks use the existing selectors shared by all fits.
+
+| Order | Name | Date |
+|---|---:|---:|
+| Initial | 368 | 96 |
+| Reordered | 368 | 48 |
+
+Right counts correct signs out of 768. Move counts changes in the right direction and Both counts pairs with two correct signs, each out of 384.
+
+| Fit | Factor | Right | Move | Both |
+|---|---|---:|---:|---:|
+| match | Card | 720 | 368 | 336 |
+| match | Date | 581 | 267 | 199 |
+| teacher | Card | 720 | 368 | 336 |
+| teacher | Date | 582 | 266 | 199 |
+| rotated | Card | 720 | 368 | 336 |
+| rotated | Date | 583 | 270 | 199 |
+
+Predicted action from the two scores alone, before the detector, vocabulary and generation. Each order has 384 histories, 288 changed pairs, 288 stable pairs and 48 groups.
+
+| Fit | Order | Catalog | Date | Answer | Right | Change | Stable | Groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| match | Initial | 176 | 72 | 88 | 336 | 212 | 256 | 30 |
+| match | Reordered | 176 | 39 | 75 | 290 | 126 | 228 | 10 |
+| teacher | Initial | 176 | 72 | 88 | 336 | 212 | 256 | 30 |
+| teacher | Reordered | 176 | 40 | 75 | 291 | 127 | 229 | 10 |
+| rotated | Initial | 176 | 72 | 88 | 336 | 212 | 256 | 30 |
+| rotated | Reordered | 176 | 44 | 72 | 292 | 128 | 228 | 10 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |
