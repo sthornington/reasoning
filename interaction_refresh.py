@@ -74,7 +74,14 @@ def milestones():
 
 
 def snapshot():
-    return {p: p.stat().st_mtime_ns for p in milestones() if p.is_file()}
+    # A pending result may be written before a refresh and renamed into
+    # place only after validation. On this Linux host rename advances ctime.
+    times = {}
+    for path in milestones():
+        if path.is_file():
+            stat = path.stat()
+            times[path] = max(stat.st_mtime_ns, stat.st_ctime_ns)
+    return times
 
 
 def render(previous, lines):
@@ -93,19 +100,26 @@ def recent(previous, changed):
         three.depth,
         three.transfer,
         three.nuisance,
+        three.finish,
     )
-    current = {path for section in suffix for path in section.milestones()}
-    if not changed or not changed <= current:
+    markers = [set(section.milestones()) for section in suffix]
+    if not changed or not changed <= set().union(*markers):
         return None
-    # The inventory section appears only after rollback. Include the stable
-    # coverage heading so the first inventory results have an insertion point.
+    # First publication of a study needs an earlier heading to insert after.
+    # On later checks skip expensive verification of unaffected studies.
     lines = previous.splitlines()
-    start = [s for s in lines if s.startswith(three.coverage.TITLE)]
     end = [s for s in lines if s.startswith(inherit_report.TITLE)]
-    if len(start) != 1 or len(end) != 1:
+    if len(end) != 1:
         return None
-    rows = [line for section in suffix for line in section.report()]
-    return numerical_refresh.replace(previous, rows, start[0], end[0])
+    first = next(i for i, marks in enumerate(markers) if marks & changed)
+    for index in range(first, -1, -1):
+        start = [s for s in lines if s.startswith(suffix[index].TITLE)]
+        if len(start) > 1:
+            return None
+        if start:
+            rows = [line for section in suffix[index:] for line in section.report()]
+            return numerical_refresh.replace(previous, rows, start[0], end[0])
+    return None
 
 
 def update(root):

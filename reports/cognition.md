@@ -74443,6 +74443,26 @@ Full fits before new data. Size is correction norm relative to the original prem
 | relevant | 1.077255 | 0.000288 | 0.000974 | 0.959422 |
 | mirror | 2.363628 | 0.000228 | 0.002281 | 0.999976 |
 
+New shelves, eight independent problems, 480 prompts. Right and wrong changes require two opposite decisions. Flips count valid responses changed by the irrelevant shelf alone. Bad counts incomplete distractor pairs. Start, Remove and All require complete sets under both distractor levels or all five views, out of 24. Timing over all 864 requests includes repeats. Peak resident memory is in MiB.
+
+| File | Valid | Correct | Right changes | Wrong changes | Flips | Bad | Start | Remove | All | ms per request | RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| prior | 480 | 279 | 50 | 11 | 161 | 0 | 0 | 0 | 0 | 23.91 | 1374.1 |
+| plain | 480 | 250 | 16 | 6 | 20 | 0 | 0 | 0 | 0 | 23.58 | 1374.2 |
+| protected | 480 | 279 | 47 | 8 | 75 | 0 | 0 | 0 | 0 | 23.57 | 1374.1 |
+| relevant | 480 | 273 | 44 | 11 | 151 | 0 | 0 | 0 | 0 | 23.60 | 1374.3 |
+| mirror | 480 | 275 | 41 | 6 | 28 | 0 | 0 | 0 | 0 | 23.56 | 1374.3 |
+
+Earlier 384 prompts. Each measure counts teacher successes retained, then gained and lost compared with the expanded fit before projection.
+
+| File | Valid | Answer | Gain | Loss | Reversal | Gain | Loss | Four | Gain | Loss |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| prior | 384 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 |
+| plain | 384 | 304 | 11 | 58 | 112 | 10 | 57 | 45 | 5 | 32 |
+| protected | 384 | 353 | 5 | 3 | 161 | 5 | 3 | 72 | 2 | 2 |
+| relevant | 384 | 356 | 9 | 4 | 164 | 9 | 4 | 75 | 6 | 3 |
+| mirror | 384 | 342 | 6 | 15 | 150 | 6 | 15 | 65 | 3 | 10 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

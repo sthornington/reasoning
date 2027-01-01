@@ -905,6 +905,8 @@ def sequence_jobs():
                             import dense_three_delivery as three_delivery
                             import dense_three_depth_tools as depth_evidence
                             import dense_three_depth_trial as depth_three
+                            import dense_three_finish_trace as finish_trace
+                            import dense_three_finish_trial as finish_trial
                             import dense_three_gain as three_gain
                             import dense_three_gate as three_gate
                             import dense_three_gate_trial as gate_trial
@@ -1958,7 +1960,11 @@ def sequence_jobs():
                                             yield from depth_three.jobs()
                                             distractors = list(distractor_trial.jobs())
                                             yield from distractors[:-1]
+                                            yield from finish_trace.jobs()
+                                            yield finish_trial.f.job()
+                                            yield from finish_trial.jobs("keep4")
                                             yield shelves[-1]
+                                            yield from finish_trial.jobs("keep7")
                                             yield from depth_evidence.jobs()
                                             general_tests = list(generalization.jobs())
                                             yield from general_tests[:-1]

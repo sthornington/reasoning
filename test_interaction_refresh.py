@@ -1,5 +1,7 @@
 """Only fast-refresh a closed set of studies and preserve old tables."""
 
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import Mock, patch
@@ -19,6 +21,7 @@ class RefreshTests(TestCase):
         self.items = [study(s) for s in ("cover", "inventory", "depth")]
         obj = SimpleNamespace(
             nuisance=SimpleNamespace(milestones=list, report=list),
+            finish=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],
@@ -53,3 +56,22 @@ class RefreshTests(TestCase):
     def test_loss_of_a_measurement_fails_closed(self):
         self.items[-1].report.return_value = ["depth", ""]
         self.assertRaises(ValueError, r.recent, self.previous, {"depth.json"})
+
+    def test_later_study_does_not_refresh_earlier_ones(self):
+        self.assertEqual(r.recent(self.previous, {"depth.json"}), self.previous)
+        for section in self.items[:2]:
+            section.report.assert_not_called()
+        self.items[-1].report.assert_called_once()
+
+    def test_pending_result_appears_only_after_rename(self):
+        import os
+
+        with TemporaryDirectory() as tmp:
+            target = Path(tmp) / "ready.json"
+            pending = target.with_suffix(".pending")
+            pending.write_text("{}")
+            os.utime(pending, ns=(1, 1))
+            with patch.object(r, "milestones", return_value=[target]):
+                self.assertEqual(r.snapshot(), {})
+                pending.replace(target)
+                self.assertGreater(r.snapshot()[target], 1)

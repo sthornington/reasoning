@@ -2695,6 +2695,22 @@ The [controlled exchange](#where-did-the-useful-calculation-lose-its-effect) pre
 
 **Deployment cost.** The connection adds 2,816 parameters and 11,280 bytes, bringing the weights to 2,278,843,904 parameters and 1,097,903,760 bytes. On the GB10 the runtime reported 1,538.33 MiB of buffers, including 1,358.56 MiB on CUDA. Peak host process memory was 1,374.9 MiB. The measurements overlap. Single-request generation took 19.00 seconds for 800 requests including 32 repeats, compared with 19.16 seconds for the midpoint. A single timing run cannot establish a speed improvement. This implementation has not been tested on a Mac. [See the protocol](ACTIVATIONS.md#can-a-single-model-deliver-its-own-layer-13-signal-at-the-output) and [all controls](reports/cognition.md).
 
+### Did removing the distracting signal help on new inventory problems?
+
+**The weight edit cut switches caused by an irrelevant number from 161 to 75 in 192 comparisons. It recovered no additional correct answers overall.** We used [matched activation differences](ACTIVATIONS.md#can-we-remove-a-distracting-comparison-from-the-premise-signal) to change four rows in layer 13. We fitted them on eight earlier problems, then reloaded the files and tested eight new problems. Each had five versions, three answer codes and four questions per code. Every reply was valid.
+
+| Edit | Irrelevant switches of 192 | Correct answers of 480 | Correct changes of 192 | Passed removal test of 24 | Earlier teacher sets of 92 |
+|---|---:|---:|---:|---:|---:|
+| Original | 161 | 279 | 50 | 0 | 72 |
+| Remove distracting signal | 20 | 250 | 16 | 0 | 45 |
+| Protect earlier states as well | 75 | 279 | 47 | 0 | 72 |
+| Remove a relevant signal instead | 151 | 273 | 44 | 0 | 75 |
+| Double the protected correction | 28 | 275 | 41 | 0 | 65 |
+
+The removal test requires answering all four questions correctly when the quantity removed changes, then doing it again with a different number on the unused shelf. **Every file failed every such test.** The protected edit held the earlier total at 72 by gaining two teacher sets and losing two others. Restoring the original weights reproduced the original responses.
+
+The comparison isolates a real sensitivity in the weights. Reducing it can also make the model less willing to change its answer when the relevant quantity changes. The next test of a repair should require both kinds of behavior on the same problem.
+
 ### What survived removing four or seven whole blocks?
 
 The [activation ranking](ACTIVATIONS.md#can-we-remove-later-blocks-once-the-premise-signal-has-a-direct-path) failed to predict which four-block cut would preserve complete replies. The predicted safer file deleted blocks 14, 15, 16 and 18. The comparison file deleted 16, 17, 18 and 19. The two files have identical parameter counts and bytes. Each had the same direct connection from layer 13.
