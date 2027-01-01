@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Using the activation before a date found it across both layouts on 176 of 384 histories, up from 25.](#which-activation-identifies-the-date-across-two-layouts)** These are location measurements. In the [complete new-topic comparison](#did-the-two-row-improvement-hold-up-on-new-topics), the best of six earlier variants kept 200 of 814 teacher successes and the direction of the change depended on the topic.
+**[A fixed seven-token rule reproduced all 768 replies of the learned date locator, including its errors.](#can-the-student-find-the-date-on-the-right-card)** The 515 MB student kept 14 of 15 correct teacher date requests but only 10 of 114 verdicts. [Moving the date](#was-the-student-just-counting-positions) broke the shortcut. [Reading an earlier activation](#which-activation-identifies-the-date-across-two-layouts) helped locate it across layouts in an offline test.
 
 ## How the student reached 712.7 MB
+
+**[Using the activation before a date found it across both layouts on 176 of 384 histories, up from 25.](#which-activation-identifies-the-date-across-two-layouts)** These are location measurements. In the [complete new-topic comparison](#did-the-two-row-improvement-hold-up-on-new-topics), the best of six earlier variants kept 200 of 814 teacher successes and the direction of the change depended on the topic.
 
 **[Separating local cues from name matches recovered 80 of 384 date locations across two layouts.](#can-the-location-score-work-in-both-field-orders)** The [earlier locator](#was-the-student-just-counting-positions) failed every time the date moved. The new results measure internal positions. The [99 additional exact replies](#can-the-student-find-the-date-on-the-right-card) still apply only to the original layout.
 
@@ -3184,7 +3186,18 @@ The new weights score where to look relative to the requested subject. For each 
 | Copying only | 543 | 93 | 337 | 86 | 239 |
 | Reading and copying | 622 | 138 | 382 | 121 | 247 |
 
-The extra 79 correct openings produced no additional exact replies with the original copying method. Using the new location for copying added 54 correct replies. Combining the changes added a further 45. Each of the 99 gains was a date request and every previous exact reply survived. The remaining controls, full rollback and independent searches are separate checks.
+The extra 79 correct openings produced no additional exact replies with the original copying method. Using the new location for copying added 54 correct replies. Combining the changes added a further 45. Each of the 99 gains was a date request and every previous exact reply survived. All repeated inputs and comparison traces matched. Reloading the earlier file reproduced every original reply.
+
+**The fixed seven-token rule generated exactly the same 768 replies as the learned locator**, including every error. Freezing the old position changed five replies and recovered no correct ones. Moving the learned location by one token left the opening score at 622 but eliminated all 138 correct date requests. Training on the other card recovered only two date requests.
+
+| Required action | Teacher exact | Student exact | Both correct | Teacher successes missed |
+|---|---:|---:|---:|---:|
+| Catalog request | 381 | 224 | 223 | 158 |
+| Date request | 15 | 138 | 14 | 1 |
+| Verdict | 114 | 20 | 10 | 104 |
+| Total | 510 | 382 | 247 | 263 |
+
+The teacher itself solved only 15 of the 192 date requests in these short replies. The student got 124 right that the teacher missed. Those gains do not recover the 158 lost catalog requests or 104 lost verdicts. Independent searches are a separate comparison.
 
 **The layout is a serious confound.** The old pointer located the actual card date in 48 of 192 cases per order. The learned replacement found 184, as did simply looking seven tokens past the strongest name match. Those positions are scored against the actual card, even when the observation shares the same date. The [earlier digit check](#does-looking-for-repeated-activations-help-the-student-act-on-changed-evidence) accepted a matching month anywhere. Altering the order of fields within a card can distinguish a layout shortcut from a more general ability.
 

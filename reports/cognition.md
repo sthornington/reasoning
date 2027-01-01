@@ -90203,6 +90203,61 @@ Each score uses 28 coordinates at block 12 and four pooled name scores, or a sub
 | current | other | Initial | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | current | other | Reordered | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
+Each order contains 384 supplied histories. First counts correct opening actions. Exact requires correct text and termination. Gained and Lost count changes in retained teacher successes relative to Match. The earlier Match baseline and its rollback agreed, and all comparison traces repeated. Copy-only edits preserved opening tokens. Changing how the date was read left continuations identical whenever both the starting token and the copying policy matched.
+
+| Order | Write | First | Catalog | Date | Verdict | Exact | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Initial | match | 289 | 112 | 15 | 10 | 137 | 247 | 122 | 125 | 0 | 0 |
+| Reordered | match | 254 | 112 | 24 | 10 | 146 | 263 | 116 | 147 | 0 | 0 |
+| Initial | joint | 301 | 112 | 69 | 10 | 191 | 247 | 123 | 124 | 1 | 0 |
+| Reordered | joint | 321 | 112 | 69 | 10 | 191 | 263 | 124 | 139 | 8 | 0 |
+| Initial | read | 301 | 112 | 15 | 10 | 137 | 247 | 122 | 125 | 0 | 0 |
+| Reordered | read | 321 | 112 | 24 | 10 | 146 | 263 | 116 | 147 | 0 | 0 |
+| Initial | copy | 289 | 112 | 63 | 10 | 185 | 247 | 123 | 124 | 1 | 0 |
+| Reordered | copy | 254 | 112 | 30 | 10 | 152 | 263 | 116 | 147 | 0 | 0 |
+| Initial | freeze | 289 | 112 | 15 | 10 | 137 | 247 | 122 | 125 | 0 | 0 |
+| Reordered | freeze | 254 | 112 | 24 | 10 | 146 | 263 | 116 | 147 | 0 | 0 |
+| Initial | lag | 301 | 112 | 69 | 10 | 191 | 247 | 123 | 124 | 1 | 0 |
+| Reordered | lag | 321 | 112 | 69 | 10 | 191 | 263 | 124 | 139 | 8 | 0 |
+| Initial | other | 223 | 112 | 2 | 10 | 124 | 247 | 122 | 125 | 0 | 0 |
+| Reordered | other | 239 | 112 | 0 | 10 | 122 | 263 | 111 | 152 | 0 | 5 |
+| Initial | shift | 301 | 112 | 0 | 10 | 122 | 247 | 122 | 125 | 0 | 0 |
+| Reordered | shift | 321 | 112 | 0 | 10 | 122 | 263 | 111 | 152 | 0 | 5 |
+
+Exact paired replies out of 288 changed and 288 stable pairs per order. Groups require all eight replies in a group of related histories, out of 48 groups.
+
+| Order | Write | Exact | Change | Stable | Groups |
+|---|---|---:|---:|---:|---:|
+| Initial | match | 137 | 8 | 123 | 0 |
+| Reordered | match | 146 | 26 | 129 | 2 |
+| Initial | joint | 191 | 60 | 150 | 2 |
+| Reordered | joint | 191 | 61 | 150 | 2 |
+| Initial | read | 137 | 8 | 123 | 0 |
+| Reordered | read | 146 | 26 | 129 | 2 |
+| Initial | copy | 185 | 54 | 147 | 2 |
+| Reordered | copy | 152 | 32 | 130 | 2 |
+| Initial | freeze | 137 | 8 | 123 | 0 |
+| Reordered | freeze | 146 | 26 | 129 | 2 |
+| Initial | lag | 191 | 60 | 150 | 2 |
+| Reordered | lag | 191 | 61 | 150 | 2 |
+| Initial | other | 124 | 4 | 117 | 0 |
+| Reordered | other | 122 | 4 | 117 | 0 |
+| Initial | shift | 122 | 4 | 117 | 0 |
+| Reordered | shift | 122 | 4 | 117 | 0 |
+
+Seconds cover generation across both orders and the repeated controls. RSS is peak host process memory in MiB.
+
+| Write | Seconds | RSS |
+|---|---:|---:|
+| match | 31.66 | 818.5 |
+| joint | 32.62 | 818.5 |
+| read | 31.99 | 818.5 |
+| copy | 31.98 | 818.5 |
+| freeze | 31.53 | 818.3 |
+| lag | 32.27 | 818.5 |
+| other | 29.73 | 818.5 |
+| shift | 30.82 | 818.6 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |
