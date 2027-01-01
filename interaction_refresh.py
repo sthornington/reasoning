@@ -85,6 +85,23 @@ def render(previous, lines):
     return numerical_refresh.replace(previous, lines, start[0], end[0])
 
 
+def recent(previous, changed):
+    """Rebuild the smallest closed suffix containing the newer results."""
+    suffix = (three.coverage, three.inventory, three.depth)
+    current = {path for section in suffix for path in section.milestones()}
+    if not changed or not changed <= current:
+        return None
+    # The inventory section appears only after rollback. Include the stable
+    # coverage heading so the first inventory results have an insertion point.
+    lines = previous.splitlines()
+    start = [s for s in lines if s.startswith(three.coverage.TITLE)]
+    end = [s for s in lines if s.startswith(inherit_report.TITLE)]
+    if len(start) != 1 or len(end) != 1:
+        return None
+    rows = [line for section in suffix for line in section.report()]
+    return numerical_refresh.replace(previous, rows, start[0], end[0])
+
+
 def update(root):
     import inquiry_report
     from route_revision import report_identifiers
@@ -95,36 +112,41 @@ def update(root):
     initial = inquiry_report.versions(root)
     with report_identifiers():
         captures = snapshot()
-        if not any(v > initial[path] for v in captures.values()):
+        changed = {p for p, v in captures.items() if v > initial[path]}
+        if not changed:
             return
         text = path.read_text()
-        rows = (
-            fresh.report()
-            + losses.report()
-            + subjects.report()
-            + context.report()
-            + broad.report()
-            + response.report()
-            + positions.report()
-            + year.report()
-            + carry.report()
-            + splice.report()
-            + work_swap.report()
-            + operator_report.report()
-            + suffix.report()
-            + verdict.report()
-            + review_fresh.report()
-            + proposal_tools.report()
-            + shelter.report()
-            + source_effects.report()
-            + serving.report()
-            + source_card.report()
-            + card_map.report()
-            + lookup.report()
-            + three.report()
-            + inherit_report.report()
-        )
-        after = render(text, rows)
+        after = recent(text, changed)
+        if after is None:
+            after = render(
+                text,
+                (
+                    fresh.report()
+                    + losses.report()
+                    + subjects.report()
+                    + context.report()
+                    + broad.report()
+                    + response.report()
+                    + positions.report()
+                    + year.report()
+                    + carry.report()
+                    + splice.report()
+                    + work_swap.report()
+                    + operator_report.report()
+                    + suffix.report()
+                    + verdict.report()
+                    + review_fresh.report()
+                    + proposal_tools.report()
+                    + shelter.report()
+                    + source_effects.report()
+                    + serving.report()
+                    + source_card.report()
+                    + card_map.report()
+                    + lookup.report()
+                    + three.report()
+                    + inherit_report.report()
+                ),
+            )
         if captures != snapshot():
             print("A new interaction result arrived. Retrying on the next check.")
             return

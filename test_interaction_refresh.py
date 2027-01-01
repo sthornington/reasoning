@@ -1,0 +1,51 @@
+"""Only fast-refresh a closed set of studies and preserve old tables."""
+
+from types import SimpleNamespace
+from unittest import TestCase
+from unittest.mock import Mock, patch
+
+import interaction_refresh as r
+
+
+class RefreshTests(TestCase):
+    def setUp(self):
+        def study(name):
+            return SimpleNamespace(
+                TITLE=name,
+                milestones=lambda: [name + ".json"],
+                report=Mock(return_value=[name, "", "| " + name + " |", ""]),
+            )
+
+        self.items = [study(s) for s in ("cover", "inventory", "depth")]
+        obj = SimpleNamespace(
+            coverage=self.items[0], inventory=self.items[1], depth=self.items[2]
+        )
+        self.patch = patch.object(r, "three", obj)
+        self.patch.start()
+        self.addCleanup(self.patch.stop)
+        self.previous = (
+            "head\n\ncover\n\n| cover |\n\ndepth\n\n| depth |\n\n"
+            + r.inherit_report.TITLE
+            + " suffix"
+        )
+
+    def test_new_results_preserve_adjacent_sections(self):
+        text = r.recent(self.previous, {"inventory.json"})
+        self.assertEqual(
+            text,
+            self.previous.replace(
+                "\ndepth\n", "\ninventory\n\n| inventory |\n\ndepth\n"
+            ),
+        )
+        self.assertEqual(r.recent(text, {"depth.json"}), text)
+
+    def test_no_shortcut_for_mixed_or_unknown_updates(self):
+        for changes in [set(), {"teacher.json", "depth.json"}, {"prior.json"}]:
+            self.assertIsNone(r.recent(self.previous, changes))
+        self.assertIsNone(r.recent("no anchor", {"depth.json"}))
+        for section in self.items:
+            section.report.assert_not_called()
+
+    def test_loss_of_a_measurement_fails_closed(self):
+        self.items[-1].report.return_value = ["depth", ""]
+        self.assertRaises(ValueError, r.recent, self.previous, {"depth.json"})
