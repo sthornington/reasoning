@@ -1,8 +1,12 @@
 # Can the student conserve reasoning and tool use?
 
-**[The student often started with the right answer and then spoiled it.](#was-the-model-still-trying-to-answer-after-it-had-decided)** With the strongest routing edit, silencing one signal after the first token recovered 182 inventory replies and lost 12. The student kept 52 of the teacher’s 88 successful parcel switches, up from 35. It still missed all 40 complete parcel sets the teacher solved. [Independent search remains weak.](#did-stronger-comparisons-help-the-student-use-tools)
+**[The saved repair kept 54 of the teacher’s 88 parcel switches, up from 19 in the original compact student.](#could-the-saved-weights-fix-the-reply-without-a-stopping-rule)** It also lost 196 individual parcel answers and 112 inventory answers that the original student shared with the teacher. The experiment improved one part of record selection. It still failed all 40 complete parcel sets the teacher solved. The [search replay](#why-do-so-few-searches-start-with-a-measurement-lookup) shows where else the student loses useful decisions.
 
 ## How the student reached 712.7 MB
+
+**[The student can start the command writer and still choose the wrong tool.](#why-do-so-few-searches-start-with-a-measurement-lookup)** It requested the measurement first on just three of 48 occasions when it should have. Supplying the correct type of request raised the number of correct first requests from 70 to 100 across the teacher’s 188 successful searches. The student still had to supply the arguments.
+
+**[The student often started with the right answer and then spoiled it.](#was-the-model-still-trying-to-answer-after-it-had-decided)** With the strongest routing edit, silencing one signal after the first token recovered 182 inventory replies and lost 12. The student kept 52 of the teacher’s 88 successful parcel switches, up from 35. It still missed all 40 complete parcel sets the teacher solved. [Independent search remains weak.](#did-stronger-comparisons-help-the-student-use-tools)
 
 **[Separating the two record values improved switching between parcels.](#did-routing-the-two-parcel-values-separately-change-the-answers)** The student kept 31 of the teacher’s 88 successful switches, up from 19. Reversing the paths kept three. Every edit hurt inventory. A [separate replay of the teacher transfer](#what-went-wrong-inside-the-student-after-a-change-of-wording) traced 82 of 94 lost reworded answers to cases where the internal signal changed sign.
 
@@ -2804,6 +2808,53 @@ This is a 20.8% smaller deployment than the 2.28B parent. Average request time f
 
 The fitted and double-strength files each lost 21 of the parent's complete sets and gained one. The first tokens were unchanged in both cases. The corrected model used 869.6 MB including the direct connection. Its 321 allowed first tokens included 127 of 128 when A meant yes and all 128 when B meant yes. When the prompt requested YES or NO, it opened with an allowed word only 66 times. On 56 of those 128 prompts it began with A or B. The [format test](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format) measures how many decisions can be recovered by raising the two word scores equally.
 
+### Could the saved weights fix the reply without a stopping rule?
+
+**Yes, on the earlier questions. The repair also changed some initial decisions.** The stronger routing edit with the four-direction correction kept 54 of the 120B teacher's 88 successful switches. Changing only the requested name had to reverse the answer, and both replies had to be correct. The same routing edit kept 35 before correction and 52 with [the runtime intervention](#was-the-model-still-trying-to-answer-after-it-had-decided). The original compact student kept 19.
+
+Each stored file used 712,737,884 bytes and the same 24-token budget. We changed four gate and four value projections and let the student generate normally. No step counter, forced answer, second question or teacher was available to the repair. The original, Route and Wide files reproduced the earlier answers and decision signals. Reinstalling the original repeated all 2,304 responses and signals.
+
+| File | Parcel answers of 1,152 | Invalid | Teacher switches kept of 88 | Inventory answers of 1,152 | Invalid |
+|---|---:|---:|---:|---:|---:|
+| Original | 711 | 22 | 19 | 555 | 24 |
+| Route | 752 | 123 | 31 | 412 | 305 |
+| Route with repair | 802 | 50 | 29 | 552 | 43 |
+| Route with shuffled repair | 754 | 117 | 30 | 440 | 262 |
+| Wide | 616 | 218 | 35 | 382 | 385 |
+| Wide with repair | 735 | 28 | 54 | 557 | 27 |
+| Balance | 744 | 69 | 19 | 562 | 14 |
+
+The Wide repair gained 19 teacher switches and lost none relative to Wide. All eight parcel scenarios improved. Resampling the eight scenarios with replacement gave a middle 95% range of 12 to 28 additional switches. Compared with the original student it gained 38 and lost three. The weaker Route repair lost two switches on net despite a higher overall parcel score. Shuffling the correction was tested on Route only.
+
+The Wide repair fixed 121 invalid parcel replies and 172 invalid inventory replies without changing the first token. It also changed the first token on 40 parcel questions and 231 inventory questions. The change in the weights had effects beyond the stopping errors we targeted.
+
+#### How many correct answers changed hands?
+
+The original and repaired students had nearly the same inventory score. Comparing answers individually shows substantial turnover. The first two columns cover all questions. The remaining columns count only questions the teacher solved.
+
+| Wide with repair versus original | Gained | Lost | Teacher correct | Original kept | Repair kept | Gained from teacher set | Lost from teacher set |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Parcels | 222 | 198 | 1,143 | 702 | 728 | 222 | 196 |
+| Inventory | 240 | 238 | 608 | 160 | 189 | 141 | 112 |
+
+**The repaired student missed all 40 complete parcel sets that the teacher solved.** Each set required eight correct answers as both quantities and the requested name varied. The 54 successful switches show progress on one narrower skill. The tests above reuse the cases that exposed the problem. The [independent draw and complete measurements](reports/cognition.md#does-the-comparison-signal-keep-steering-the-reply-after-a-decision) use the [same scoring rules](ACTIVATIONS.md#does-the-comparison-signal-keep-steering-the-reply-after-a-decision).
+
+### Why do so few searches start with a measurement lookup?
+
+**In 30 of 48 cases the student asked for a catalog card when it already had the information needed to look up the measurement.** It tried to answer directly in another 15 cases. It chose the right source three times.
+
+We replayed the first turn of 240 sessions from the [712.7 MB student](#can-the-7127-mb-model-finish-a-search-without-help). The command writer was already active on all 188 searches and 48 readings the 120B teacher solved. Forcing it on changed no scores. We then supplied only the type of action that the available evidence called for. The student still selected the record, generated the argument or verdict and decided when to stop. With the intervention removed it reproduced all 240 original replies.
+
+| Required action | Teacher successes | Chose the right action unaided | Correct first reply unaided | Correct first reply with action supplied |
+|---|---:|---:|---:|---:|
+| Request a catalog card | 140 | 114 | 67 | 76 |
+| Request a measurement | 48 | 3 | 3 | 24 |
+| Answer from supplied evidence | 48 | 23 | 7 | 13 |
+
+**The assisted student still lost 88 first requests.** It failed to produce a valid catalog request 64 times. On measurements, it supplied 22 wrong months and produced two invalid requests. Those are separate problems from deciding where to look. Giving it a deliberately wrong action yielded zero correct first replies. This experiment supplied information about the correct action and stopped after the first reply. It cannot demonstrate independent search success.
+
+The [weight experiment](ACTIVATIONS.md#does-the-student-turn-on-the-command-writer-but-choose-the-wrong-tool) compares the 120B teacher's normal choices with the effect of exchanging internal states between paired histories. The student gets changes to three existing rows. Tests of the reloaded files use ordinary generation with no supplied action. [Full measurements and controls](reports/cognition.md#does-the-student-turn-on-the-command-writer-but-choose-the-wrong-tool).
+
 ### Was the model still trying to answer after it had decided?
 
 **The same signal that helps choose an answer can spoil the rest of the reply.** We let the student choose its first token normally. Then we set the contribution of four comparison channels to zero for the rest of generation. The model had to finish its answer on its own within 24 tokens. Every first token and its upstream comparison signal stayed the same. Returning to the usual settings reproduced all 2,304 replies.
@@ -2953,6 +3004,8 @@ The [same four versions](reports/cognition.md#can-the-student-tell-when-a-change
 | Both | 3 | 6 |
 
 The extra parcel accuracy did little for independent searches. The row edit gained one search and lost one reading answer. Amplification added no further teacher successes. The tool gap remains large even when the student receives the evidence directly.
+
+A separate [120B transfer to the comparison rows](#did-the-teacher-transfer-survive-new-wording-and-names) also failed to improve search. Output training and the activation transfer each kept the original two teacher searches. Output training kept seven readings. The activation transfer kept six, losing one without a gain. The restored baseline replayed all 240 sessions.
 
 ### Does swapping a teacher activation teach the student something different?
 

@@ -190,6 +190,29 @@ def intervention():
     ]
 
 
+def reply_delta(qs, family, old, new, before, after):
+    same = {
+        q.uid
+        for q, (x, _), (y, _) in zip(qs, old, new, strict=True)
+        if q.kind == family and x[0] == y[0]
+    }
+    a, b = hits(before, "answer"), hits(after, "answer")
+    invalid = {uid for uid, v in before["answer"].items() if v == "invalid"}
+    if (
+        before["answer"].keys() != after["answer"].keys()
+        or not same <= before["answer"].keys()
+    ):
+        raise ValueError("Different answer panels")
+    return (
+        len(before["answer"]) - len(same),
+        len(b - a),
+        len(a - b),
+        len((b - a) & same),
+        len((a - b) & same),
+        len(invalid & same & b),
+    )
+
+
 def exported(panel):
     if not trial.marker(panel, fit.RESET).is_file():
         return []
@@ -201,8 +224,39 @@ def exported(panel):
     if panel == trial.NEW:
         z.teacher = trial.fresh
     lines = z.cross()
+    qs = z.trial.cases.questions()
+    replies = {a: z.trial.checked(panel, a)[0] for a in fit.ORDER[:-1]}
+    scores = {a: counts(qs, records) for a, records in replies.items()}
+    pairs = [
+        (fit.QUIET, fit.ROUTE),
+        (fit.QUIET, fit.SHAM),
+        (fit.BOOST, fit.WIDE),
+        (fit.BOOST, fit.BASE),
+        (fit.BALANCE, fit.BASE),
+    ]
+    changes = [
+        row(
+            a + " vs " + b,
+            kind,
+            *reply_delta(
+                qs, kind, replies[b], replies[a], scores[b][kind], scores[a][kind]
+            ),
+        )
+        for a, b in pairs
+        for kind in score.cases.FAMILIES
+    ]
+    lines.extend(
+        [
+            "Changes across all 1,152 questions per family. First counts different first tokens. Gained and Lost count complete replies. Same gains and Same losses are the subsets whose first token stayed the same. Invalid fixed counts the same-token gains that previously failed to finish with a valid response. A shared first token does not guarantee unchanged internal states.",
+            "",
+            *table(
+                "Comparison/Task/First/Gained/Lost/Same gains/Same losses/Invalid fixed",
+                changes,
+                2,
+            ),
+        ]
+    )
     if z.teacher.DEST.is_file():
-        qs = z.trial.cases.questions()
         teacher = score.comparisons(
             qs,
             [
@@ -210,14 +264,6 @@ def exported(panel):
                 for _, text, _, done in z.teacher.reference().checked()["rows"]
             ],
         )
-        scores = {a: counts(qs, z.trial.checked(panel, a)[0]) for a in fit.ORDER[:-1]}
-        pairs = [
-            (fit.QUIET, fit.ROUTE),
-            (fit.QUIET, fit.SHAM),
-            (fit.BOOST, fit.WIDE),
-            (fit.BOOST, fit.BASE),
-            (fit.BALANCE, fit.BASE),
-        ]
         lines.extend(
             switch_table(
                 [

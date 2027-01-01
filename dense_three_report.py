@@ -1,6 +1,7 @@
 """Score independently generated decisions after installing the layer 13 reader."""
 
 import dense_scale_transfer_report as scoring
+import dense_three_action_report as action_transfer
 import dense_three_address_report as address
 import dense_three_axis_report as selector_axis
 import dense_three_balance_report as balance
@@ -116,6 +117,7 @@ def milestones():
     yield from selector.milestones()
     yield from wording_transfer.milestones()
     yield from continuation.milestones()
+    yield from action_transfer.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -410,4 +412,5 @@ def report():
         *selector.report(),
         *wording_transfer.report(),
         *continuation.report(),
+        *action_transfer.report(),
     ]

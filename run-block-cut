@@ -252,6 +252,14 @@ elif [[ "${1:-}" == "--premise-donor-fit" ]]; then
 elif [[ "${1:-}" == "--premise-rule-panel" ]]; then
     script=dense_three_word_testbed.py
     shift
+elif [[ "${1:-}" == "--tool-fields-inputs" ]]; then
+    script=dense_three_action_fields.py
+    ram=5g
+    shift
+elif [[ "${1:-}" == "--tool-action-fit" ]]; then
+    script=dense_three_action_fit.py
+    ram=5g
+    shift
 elif [[ "${1:-}" == "--selector-tail-fit" ]]; then
     script=dense_three_tail_fit.py
     ram=5g

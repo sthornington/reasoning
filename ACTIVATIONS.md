@@ -8242,3 +8242,61 @@ Use the earlier 2,304 numerical questions. Run Route normally, then test Matched
 Compare Matched, Route, Wide, Quiet, Shuffle, Boost and Balance with normal delivery throughout generation. Restore Matched after each panel. On the familiar panel reproduce the three unchanged files. For replication, freeze the weights before encoding 2,304 additional questions with fresh names and resampled quantities in the same templates. Verify that the input sequences differ from earlier draws, the intervention pairs change one token, and the answer key cannot affect the encoding. Match the local 120B teacher's prompts, evidence and 24-token limit.
 
 Assess Quiet against Route and Shuffle on complete replies, teacher successes lost and retained, and parcel switches. Compare Boost with Wide and Balance with Matched on inventory. Check reading and independent search separately. A reduction in malformed replies alone is insufficient. The new draw tests the same two task families and cannot establish broad conservation. All variants use the existing parameter count and file size. Track memory and time from the independent runs.
+
+### Does the student turn on the command writer but choose the wrong tool?
+
+The compact model has separate learned scores for enabling a command, choosing its next part, picking a record and comparing numbers. The first request can fail even if the right record is available. Isolate the decision to ask the catalog, request a measurement or supply an answer before changing any projection.
+
+#### Force one decision for diagnosis
+
+Reopen every initial token sequence from the 240 independent tool sessions of the translated 1.54B student. Check the original session records against the offline tools. Use the existing 24-token limit and the same weights. Capture the winning output coordinate, its strength, the task detector score and the reply with the command contribution absent. For each initial prompt evaluate six conditions.
+
+1. Use the normal settings.
+2. Enable the task detector at the first token only. Leave the model's choice of action alone.
+3. Supply the action category indicated by the missing evidence. The detector can still decline to use it. Where evidence is complete, ask for a verdict and let the model choose YES or NO.
+4. Supply the category and enable the detector.
+5. Enable a wrong category. Exchange the two sources on searches and request a measurement on readings.
+6. Restore the original settings.
+
+Immediately restore the scores after each first choice. Generate the rest normally with no answer key or teacher tokens. Check every untreated score across conditions, every output from the repeated prompts and every original reply. Require equal continuations whenever the first token is identical. Count correct source, complete request and accurate reading separately within the 120B teacher's successes. This test uses privileged knowledge of the type of action. A valid request cannot stand in for a successful search.
+
+#### Separate field choice from copying
+
+On the same 192 initial searches, supply the correct source at the first step in every condition. Verify that the expected argument tokens occur exactly once in the input. Then vary which copy position the model uses and which output field it requests at subsequent steps.
+
+- Address supplies the argument's start position to the existing record selector. The student chooses the next field and decides when to stop.
+- Sequence supplies only the order of the output fields, including the correct name length and the stopping position. The student selects where to copy from.
+- Both combines these two aids. Offset moves the supplied address by one token. Check every output token in both conditions against the corresponding input span.
+- Hold freezes the student's own initial copy position, leaving the field order to the student. It receives the same initial source cue as the other conditions.
+
+Check that the natural continuation with only the source supplied reproduces the previous experiment, including after removing the interventions. Group the teacher's first requests by source and name length. These are diagnostic replays. No supplied position or field sequence is used to test the saved weights.
+
+#### Exchange the teacher’s evidence states
+
+Use 24 separate development subjects, four variants of each question and ten histories per variant. Keep each question fixed within a batch. Exchange the last prompt residual between two histories in both directions at either block 43 or 65 in the 120B model. Measure the unrestricted opening token and log probabilities of the four tokens that begin the catalog command, measurement command and two verdicts. These tokens do not establish whether the teacher could finish the command.
+
+| Histories | Evidence change | Required action |
+|---|---|---|
+| 0 and 3 | Requested card becomes available | Catalog to measurement |
+| 1 and 4 | Same change with an irrelevant observation | Catalog to measurement |
+| 2 and 5 | Same change with the relevant observation | Catalog to answer |
+| 6 and 7 | A relevant observation replaces a distractor after the catalog call | Measurement to answer |
+| 8 and 9 | Both records remain available through different histories | Answer in both |
+
+Compare the unmodified pass, both exchanges, a fixed permutation of the block 65 change with its norm preserved and a fresh unmodified pass. Alternate the order of the three interventions across groups. Keep all 960 inputs for fitting. For the causal summary, separately count the cases where both original action categories were correct and stable. Keep natural variation on unmodified replay visible.
+
+#### Transfer to three stored rows
+
+Use the compact student's final feed-forward activations from the same 960 development prompts. Normalize each vector. Protect 1,632 unrelated states and 1,848 partial commands by projecting out their span. Restrict changes to the three opening rows. Remove the common component of the three score changes per example, so the update has rank at most two. Leave the task detector, copying, comparison, termination and decoder unchanged. Use ridge regularization of 0.01 for each fit.
+
+Normalize the four measured teacher probabilities within these choices. Combine YES and NO into an answer probability. Average the two untreated distributions. Compare six training signals.
+
+- **Soft** uses each untreated teacher distribution directly.
+- **Paired** uses differences between the two untreated distributions in a pair.
+- **Early** and **Causal** use the two directional effects of exchanging teacher activations at blocks 43 and 65. Take half the difference between the two receivers' changes from patched to original.
+- **Shuffle** uses the same calculation with the permuted block 65 change.
+- **Labels** uses the difference between the two known development actions. This control can succeed without a large teacher.
+
+For every contrast, subtract the existing difference between the student scores and divide the correction equally with opposite signs across the pair. Fit both endpoints. This penalizes moving the average of the pair. A development check using the known actions motivated this choice. Fitting the differences alone reduced complete three-action groups from 93 to 50 of 96. Penalizing movement of the average restored 93. These are training results.
+
+Reload each file, verify unchanged bytes outside the three rows and check the protected positions after rounding. Run ordinary generation with independent tools, supplied histories about three subjects of study, 384 short reasoning questions and the separate 1,152-question transfer panel. Restore the original file. Compare the causal transfer to output training, the permutation control and direct labels. Report both the number of complete searches and the stage of the first error. Success on these previously studied benchmarks needs fresh replication.

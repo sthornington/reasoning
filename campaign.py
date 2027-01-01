@@ -897,6 +897,10 @@ def sequence_jobs():
                             import dense_thought_free
                             import dense_thought_target
                             import dense_thought_trial
+                            import dense_three_action_cross as action_cross
+                            import dense_three_action_fields as action_fields
+                            import dense_three_action_teacher as action_teacher
+                            import dense_three_action_trial as action_trial
                             import dense_three_address_layout as address_layout
                             import dense_three_address_tools as address_evidence
                             import dense_three_address_trace as address_trace
@@ -2159,19 +2163,27 @@ def sequence_jobs():
                                             yield from tail_trial.jobs()
                                             yield tail_export.fit.job()
                                             yield tail_export.fresh.job()
+                                            yield from action_cross.jobs()
                                             yield from premise_transfer.jobs(premise_transfer.TOOLS)
                                             yield from tail_export.jobs(tail_export.CROSS)
+                                            yield from action_fields.jobs()
+                                            yield from tail_export.jobs(tail_export.NEW)
+                                            yield tail_export.fresh.reference_job()
+                                            yield action_teacher.job()
+                                            yield action_trial.fit.job()
                                             yield from word_patch.jobs()
                                             yield from word_trial.jobs(word_trial.NEW)
                                             yield word_trial.fresh.reference_job()
-                                            yield from tail_export.jobs(tail_export.NEW)
-                                            yield tail_export.fresh.reference_job()
+                                            yield from action_trial.jobs(action_trial.DIRECT)
+                                            yield from action_trial.jobs(action_trial.TOOLS)
                                             yield from record_roles.jobs()
                                             yield from word_trial.jobs(word_trial.FRESH)
                                             yield from record_selector.jobs(record_selector.FRESH)
                                             yield from premise_transfer.jobs(premise_transfer.CROSS)
                                             yield from record_selector.jobs(record_selector.TOOLS)
                                             yield from tail_export.jobs(tail_export.TOOLS)
+                                            yield from action_trial.jobs(action_trial.WIND)
+                                            yield from action_trial.jobs(action_trial.TRANSFER)
                                             yield from word_trial.jobs(word_trial.TOOLS)
                                             yield from key_trial.jobs(key_trial.DIRECT)
                                             yield from general_tests[2:]

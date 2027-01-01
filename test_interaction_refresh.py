@@ -60,6 +60,7 @@ class RefreshTests(TestCase):
             selector=SimpleNamespace(milestones=list, report=list),
             wording_transfer=SimpleNamespace(milestones=list, report=list),
             continuation=SimpleNamespace(milestones=list, report=list),
+            action_transfer=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

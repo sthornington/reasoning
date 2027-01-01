@@ -109,6 +109,21 @@ class ContinuationTests(TestCase):
         )
         old[i] = ([states.LABELS[qs[i].answer]], qs[i].answer)
         a, b = study.changes(qs, "parcel", old, raw, scores["parcel"])
+        previous = study.counts(qs, old)["parcel"]
+        self.assertEqual(
+            study.reply_delta(qs, "parcel", old, raw, previous, scores["parcel"]),
+            (0, 1, 0, 1, 0, 1),
+        )
+        self.assertEqual(
+            study.reply_delta(qs, "parcel", raw, old, scores["parcel"], previous),
+            (0, 0, 1, 0, 1, 0),
+        )
+        wrong = list(old)
+        wrong[i] = ([9], "")
+        self.assertEqual(
+            study.reply_delta(qs, "parcel", wrong, raw, previous, scores["parcel"]),
+            (1, 1, 0, 0, 0, 0),
+        )
         self.assertEqual(a, [1152, 1, 1, 1151, 1152, 1, 0, 1, 0])
         self.assertEqual(b, [1152, 1151, 1152, 1, 0, 96, 95, 96, 48])
 
