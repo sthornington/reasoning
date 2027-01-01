@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The repaired 515 MB model made 12 correct first requests in 192 searches and completed none.](#did-the-repaired-command-head-complete-a-search)** The [format repair](#what-did-the-answer-format-hide-at-515-mb) retained 712 of 1,202 teacher decisions under both phrasings. [The earlier five-row repair repeated at 491 MB](#did-the-five-row-repair-repeat-at-491-mb), recovering 73 teacher reversals from zero.
+**[The 515 MB student found all the missing evidence in 12 searches but never supplied the required numbers.](#what-happened-once-the-student-had-both-records)** Its [answer format repair](#what-did-the-answer-format-hide-at-515-mb) kept 712 of the 120B teacher’s 1,202 correct decisions under both phrasings. A [smaller 491 MB student](#did-the-five-row-repair-repeat-at-491-mb) is testing whether the same repairs transfer.
 
 ## How the student reached 712.7 MB
+
+**[The repaired 515 MB model made 12 correct first requests in 192 searches and completed none.](#did-the-repaired-command-head-complete-a-search)** The [format repair](#what-did-the-answer-format-hide-at-515-mb) retained 712 of 1,202 teacher decisions under both phrasings. [The earlier five-row repair repeated at 491 MB](#did-the-five-row-repair-repeat-at-491-mb), recovering 73 teacher reversals from zero.
 
 **[A 45 KB edit raised the 515 MB student from 428 to 712 of the teacher’s 1,202 correct decisions across both phrasings.](#what-did-the-answer-format-hide-at-515-mb)** The same comparison produced more usable answers. The earlier 540 MB model kept 707, including 209 that the smaller model still missed. [All 240 search and reading sessions failed on the first action.](#where-did-the-515-mb-student-lose-tool-use) [Refitting the command head](#can-the-student-learn-the-command-sequence-again) recovered most internal choices on synthetic histories.
 
@@ -3077,6 +3079,21 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### What happened once the student had both records?
+
+**It never returned either required number as a separate field.** In 12 of 192 searches, the 515 MB student with both command edits made exactly the necessary requests in order. On the very next reply, seven began with a recognizable verdict. Five agreed with the evidence. All 12 replies ended before the token limit. Two asked for another record. None completed the task.
+
+| First reply with all evidence present | Cases | Leading YES or NO | Correct verdict | Correct card | Correct magnitude | Extra calls |
+|---|---:|---:|---:|---:|---:|---:|
+| After correct requests, both edits | 12 | 7 | 5 | 0 | 0 | 2 |
+| Supplied from the start, original | 48 | 13 | 7 | 0 | 0 | 0 |
+| Supplied from the start, detector only | 48 | 48 | 24 | 0 | 0 | 0 |
+| Supplied from the start, both edits | 48 | 0 | 0 | 0 | 0 | 14 |
+
+The 12 searches are a small subset selected by the student's own behavior. The 48 reading controls use the same questions across edits. The detector alone let the student start every reading with a verdict, with exactly half correct. Adding the command selection edit removed all 48 recognizable starts. A change that enables some searches can interfere with knowing when to answer.
+
+These [diagnostics](reports/cognition.md#can-a-fixed-size-command-refit-restore-evidence-sessions) look for a leading verdict at a word boundary and the two requested numbers anywhere as separate fields. They earn no partial credit. The next test is to supply the answer position internally while leaving the model to select the record and value. That separates choosing when to copy from choosing what to copy.
 
 ### Did the five-row repair repeat at 491 MB?
 

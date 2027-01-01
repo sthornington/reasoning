@@ -9,6 +9,17 @@ f = r.fit
 
 
 class CommandRefitTests(unittest.TestCase):
+    def test_partial_answers(self):
+        self.assertEqual(
+            r.parts(" NO 012 7.00", "YES", "012", 7.0),
+            {"total": 1, "verdict": 1, "right": 0, "card": 1, "magnitude": 1},
+        )
+        self.assertEqual(
+            r.parts("YES012 107.0", "YES", "012", 7.0),
+            {"total": 1, "verdict": 0, "right": 0, "card": 0, "magnitude": 0},
+        )
+        self.assertEqual(r.parts("YES.", "YES", "012", 7.0)["right"], 1)
+
     def test_exact_payload_preservation(self):
         source = bytearray(f.LENGTH + 8 + 9 * 4 * f.source.W)
         struct.pack_into("<iff", source, 11280, 4, 0.35, 48)

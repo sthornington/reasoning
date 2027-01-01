@@ -88501,6 +88501,8 @@ First actions across both panels. A valid call can still request the wrong evide
 | requested | 0 | 0 | 240 | 0 |
 | common | 0 | 0 | 240 | 0 |
 
+**plain106** has 1,046,616,320 body and adapter parameters. Including the 1,036,324-byte comparison and residual, deployment takes 491,076,388 bytes. Each treatment adds 11,264 coefficients in 45,056 bytes. With whole scenarios held out, format predictions agreed with the request under all four training descriptions for 512 of 512 word requests and 1024 of 1,024 letter requests. The largest absolute projected value on the 96 protected command histories was 2.86e-08.
+
 **Why did the 515 MB model make no valid tool calls?** [Protocol](ACTIVATIONS.md#why-did-the-515-mb-model-make-no-valid-tool-calls).
 
 <a id="why-did-the-515-mb-model-make-no-valid-tool-calls"></a>
@@ -88564,6 +88566,54 @@ Complete searches and matched reading outcomes. Gained and Lost are relative to 
 | reading | joint | 0 | 48 | 0 | 48 | 0 | 0 |
 | search | swapped | 0 | 188 | 0 | 188 | 0 | 0 |
 | reading | swapped | 0 | 48 | 0 | 48 | 0 | 0 |
+
+First reply after exactly the required calls in order, or immediately for reading. Ended counts replies that reached the stop token. Extra counts new tool calls. Verdict counts a leading YES or NO with a word boundary. Right counts correct leading verdicts. Card and Magnitude count the required fields anywhere as separate items, allowing equivalent numeric values for magnitude. Each search subset depends on the model's own calls. These partial diagnostics earn no credit.
+
+| Task | Write | Replies | Ended | Extra | Verdict | Right | Card | Magnitude |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| search | initial | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reading | initial | 48 | 48 | 0 | 13 | 7 | 0 | 0 |
+| search | detector | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reading | detector | 48 | 33 | 0 | 48 | 24 | 0 | 0 |
+| search | coordinates | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reading | coordinates | 48 | 48 | 0 | 13 | 7 | 0 | 0 |
+| search | joint | 12 | 12 | 2 | 7 | 5 | 0 | 0 |
+| reading | joint | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+| search | swapped | 10 | 10 | 0 | 0 | 0 | 0 | 0 |
+| reading | swapped | 48 | 47 | 21 | 0 | 0 | 0 | 0 |
+
+Unaided decisions with unchanged comparison signals. Replication uses the single-record transfer set. Each pair of files reproduced the original format correction before editing and after rollback.
+
+| Panel | Unit | Write | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| replication | answer | initial | 558 | 848 | 413 | 435 | 0 | 0 |
+| replication | reversal | initial | 44 | 280 | 27 | 253 | 0 | 0 |
+| replication | both | initial | 10 | 113 | 8 | 105 | 0 | 0 |
+| replication | complete | initial | 0 | 29 | 0 | 29 | 0 | 0 |
+| replication | answer | joint | 558 | 848 | 413 | 435 | 0 | 0 |
+| replication | reversal | joint | 44 | 280 | 27 | 253 | 0 | 0 |
+| replication | both | joint | 10 | 113 | 8 | 105 | 0 | 0 |
+| replication | complete | joint | 0 | 29 | 0 | 29 | 0 | 0 |
+| replica | answer | initial | 1239 | 1233 | 1038 | 195 | 0 | 0 |
+| replica | flip | initial | 482 | 494 | 329 | 165 | 0 | 0 |
+| replica | stable | initial | 580 | 604 | 476 | 128 | 0 | 0 |
+| replica | both | initial | 159 | 185 | 67 | 118 | 0 | 0 |
+| replica | all | initial | 36 | 57 | 13 | 44 | 0 | 0 |
+| replica | answer | joint | 1239 | 1233 | 1038 | 195 | 0 | 0 |
+| replica | flip | joint | 482 | 494 | 329 | 165 | 0 | 0 |
+| replica | stable | joint | 580 | 604 | 476 | 128 | 0 | 0 |
+| replica | both | joint | 159 | 185 | 67 | 118 | 0 | 0 |
+| replica | all | joint | 36 | 57 | 13 | 44 | 0 | 0 |
+| reword | answer | initial | 989 | 1249 | 820 | 429 | 0 | 0 |
+| reword | flip | initial | 337 | 499 | 234 | 265 | 0 | 0 |
+| reword | stable | initial | 450 | 608 | 360 | 248 | 0 | 0 |
+| reword | both | initial | 87 | 175 | 47 | 128 | 0 | 0 |
+| reword | all | initial | 10 | 47 | 2 | 45 | 0 | 0 |
+| reword | answer | joint | 989 | 1249 | 820 | 429 | 0 | 0 |
+| reword | flip | joint | 337 | 499 | 234 | 265 | 0 | 0 |
+| reword | stable | joint | 450 | 608 | 360 | 248 | 0 | 0 |
+| reword | both | joint | 87 | 175 | 47 | 128 | 0 | 0 |
+| reword | all | joint | 10 | 47 | 2 | 45 | 0 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

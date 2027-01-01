@@ -1,5 +1,8 @@
 """Keep synthetic command selection distinct from independent searches and reading."""
 
+import re
+from collections import Counter
+
 import dense_three_alphabet_report as prior
 import dense_three_command_trial as study
 from dense_channel_report import table
@@ -32,6 +35,53 @@ def first_choices(doc, s):
     return a["first"] + len(b["first"]), a["grounded"] + len(b["correct"]), unneeded
 
 
+def parts(text, verdict, card, value):
+    fields = text.split()
+    first = re.match(r"^(YES|NO)\b", text.strip())
+    return {
+        "total": 1,
+        "verdict": int(bool(first)),
+        "right": int(bool(first) and first[1] == verdict),
+        "card": int(card in fields),
+        "magnitude": int(
+            any(
+                re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", field) and float(field) == value
+                for field in fields
+            )
+        ),
+    }
+
+
+def supplied(z, a, doc):
+    """Inspect just the first turn after the exact required history, including empty histories."""
+    e = z.s.g.e
+    cat = read(z.s.g.h.x.h.SNAPSHOT)
+    counts = {"search": Counter(), "reading": Counter()}
+    for key, bench in z.s.PANELS:
+        panel = bench.panel()
+        actions = [x["actions"] for x in doc[key]["rows"]]
+        active = list(range(len(panel)))
+        for step in range(len(doc[key]["records"])):
+            _, replies, _, _ = z.collect(z.batches(a, key, step), len(active))
+            for i, (tokens, text) in zip(active, replies, strict=True):
+                q = panel[i]
+                required = [(x, e.keys(q)[x]) for x in e.NEEDS[q["need"]]]
+                if [tuple(v[:2]) for v in actions[i][:step]] != required:
+                    continue
+                c = counts["search" if required else "reading"]
+                c.update(
+                    parts(
+                        text, e.target(q, cat), q["card"], cat[q["month"]]["magnitude"]
+                    )
+                )
+                c["extra"] += int(actions[i][step][0] in ("web", "facts"))
+                c["ended"] += int(tokens[-1] == 2)
+            active = [i for i in active if actions[i][step][0] in ("web", "facts")]
+    if counts["reading"]["total"] != 48:
+        raise ValueError("Reading controls omitted")
+    return counts
+
+
 def tools(c):
     study.verify(c)
     z = study.engine.stage(c)
@@ -39,9 +89,28 @@ def tools(c):
         1
     ]
     before = z.checked(fit.BASE)[0]
-    first, rows = [], []
+    first, rows, replies = [], [], []
     for a in fit.ORDER[:-1]:
         hits, _, doc, sec, _ = z.checked(a)
+        for group, totals in supplied(z, a, doc).items():
+            replies.append(
+                row(
+                    group,
+                    a,
+                    *(
+                        totals[k]
+                        for k in (
+                            "total",
+                            "ended",
+                            "extra",
+                            "verdict",
+                            "right",
+                            "card",
+                            "magnitude",
+                        )
+                    ),
+                )
+            )
         first.append(
             row(
                 a,
@@ -63,6 +132,11 @@ def tools(c):
         "Complete searches and matched reading outcomes. Gained and Lost are relative to Initial on the same direct teacher successes.",
         "",
         *table("Task/Write/Right/Teacher/Kept/Missed/Gained/Lost", rows, 2),
+        "First reply after exactly the required calls in order, or immediately for reading. Ended counts replies that reached the stop token. Extra counts new tool calls. Verdict counts a leading YES or NO with a word boundary. Right counts correct leading verdicts. Card and Magnitude count the required fields anywhere as separate items, allowing equivalent numeric values for magnitude. Each search subset depends on the model's own calls. These partial diagnostics earn no credit.",
+        "",
+        *table(
+            "Task/Write/Replies/Ended/Extra/Verdict/Right/Card/Magnitude", replies, 2
+        ),
     ]
 
 
