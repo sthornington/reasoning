@@ -1141,6 +1141,7 @@ def sequence_jobs():
                             import dense_three_trial as three_trial
                             import dense_three_twin_trial as twins
                             import dense_three_verdict_trace as decision_trace
+                            import dense_three_verdict_trial as decision_trial
                             import dense_three_weather_replay as weather_replay
                             import dense_three_width as bridge_width
                             import dense_three_word_fit as word_fit
@@ -2517,12 +2518,17 @@ def sequence_jobs():
                                             yield from timing_checks[8:15]
                                             yield decision_trace.build()
                                             yield decision_trace.job(new_states.CUTS[0])
+                                            yield decision_trial.fit.build()
+                                            yield decision_trial.fit.job(new_states.CUTS[0])
+                                            decision_jobs = list(decision_trial.jobs(new_states.CUTS[0]))
+                                            yield from decision_jobs[:7]
                                             yield from evidence_tests[10:19]
                                             yield from repeat_tests[7:14]
                                             yield from subject_tests[9:18]
                                             yield subject_generate.reference()
                                             field_jobs = list(subject_generate.jobs(new_states.CUTS[0]))
                                             yield from field_jobs[:14]
+                                            yield from decision_jobs[7:14]
                                             yield from repeat_month.jobs(new_states.CUTS[0])
                                             yield from subject_month.jobs(new_states.CUTS[0])
                                             yield from order_checks[6:11]
@@ -2543,6 +2549,7 @@ def sequence_jobs():
                                             yield from mean_tests[13:]
                                             yield from repeat_tests[14:]
                                             yield from subject_tests[18:]
+                                            yield from decision_jobs[14:]
                                             yield from field_jobs[14:]
                                             yield single_calibration.job(new_states.CUTS[1])
                                             yield command_probe.job(new_states.CUTS[1])
@@ -2582,6 +2589,8 @@ def sequence_jobs():
                                             yield from repeat_trial.jobs(new_states.CUTS[1])
                                             yield from subject_trial.jobs(new_states.CUTS[1])
                                             yield decision_trace.job(new_states.CUTS[1])
+                                            yield decision_trial.fit.job(new_states.CUTS[1])
+                                            yield from decision_trial.jobs(new_states.CUTS[1])
                                             yield from subject_generate.jobs(new_states.CUTS[1])
                                             yield from repeat_month.jobs(new_states.CUTS[1])
                                             yield from subject_month.jobs(new_states.CUTS[1])

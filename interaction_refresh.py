@@ -216,6 +216,7 @@ def recent(previous, changed):
         three.subject,
         three.generated_fields,
         three.verdict,
+        three.verdict_writes,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

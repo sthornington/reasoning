@@ -127,6 +127,7 @@ import dense_three_transport_report as transport_study
 import dense_three_trial as t
 import dense_three_twin_report as twin_study
 import dense_three_verdict_report as verdict
+import dense_three_verdict_write_report as verdict_writes
 import dense_three_weather_report as weather_study
 import dense_three_wind_alias_report as wind_alias
 import dense_three_word_report as wording_transfer
@@ -269,6 +270,7 @@ def milestones():
     yield from subject.milestones()
     yield from generated_fields.milestones()
     yield from verdict.milestones()
+    yield from verdict_writes.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -640,4 +642,5 @@ def report():
         *subject.report(),
         *generated_fields.report(),
         *verdict.report(),
+        *verdict_writes.report(),
     ]

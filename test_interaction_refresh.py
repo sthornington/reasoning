@@ -137,6 +137,7 @@ class RefreshTests(TestCase):
             subject=SimpleNamespace(milestones=list, report=list),
             generated_fields=SimpleNamespace(milestones=list, report=list),
             verdict=SimpleNamespace(milestones=list, report=list),
+            verdict_writes=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],
