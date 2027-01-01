@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[A pruning rule that looked better on held activations made both exported models worse on the same measurement](#did-the-effects-of-weight-cuts-cancel-across-layers).** The estimate predicted 2.5% and 4.0% less error at 2.63B and 2.28B. The reloaded files had 13.7% and 5.5% more. We can already see a discrepancy at the next layer after the first deletion. The independent reasoning and tool comparisons are separate tests.
+
 **[The teacher-guided edit learned the training choices and lost ground on both development draws](#could-the-120b-teacher-choose-a-better-direction-for-the-edit).** Rotating twelve directions toward the 120B replies gave 32 and 42 correct premise reversals shared with the teacher. The same procedure using the student’s own preferences gave 41 and 49. Copy retained 40 and 50.
 
 **[Protecting whole evidence histories recovered nine teacher searches over Copy](#did-protecting-evidence-recover-independent-searches).** At 2.63B, the saved file retained 34 of 188 searches, up from 25 with Copy and 31 with Zero. It gave back one and four of Copy's premise reversals on the two earlier draws. The combined test failed.
@@ -2463,7 +2465,7 @@ The extra nine correct answers for Copy relative to Zero came from eleven more p
 
 We resampled whole problems within each family, keeping the twelve prompts of a problem together. On reversals, twelve problems improved, sixteen tied and four worsened. Parcel and inventory problems contributed five extra reversals each. Ordering contributed one. On routes the model exchanged three wins for three losses. The reversal gain held up better under resampling than the changes in individual answers and complete sets. There are only eight problems per family.
 
-This is a narrow restoration of a behavior seen in the larger 2.98B student. That file still retained 48 reversals. Its internal activations supplied the training target. The 120B teacher supplied the comparison scores. The [earlier search loss](#did-more-correct-premise-changes-come-with-better-search) remains a failure on a separate capability. The equal-budget student comparison at 768 tokens was still pending at this checkpoint.
+This is a narrow restoration of a behavior seen in the larger 2.98B student. That file still retained 48 reversals. Its internal activations supplied the training target. The 120B teacher supplied the comparison scores. The [earlier search loss](#did-more-correct-premise-changes-come-with-better-search) remains a failure on a separate capability. The first two files have now completed the same 768-token allowance as the teacher. The 2.98B parent retained 282 of 381 answers and 101 of 189 reversals. Joint retained 240 answers and 65 reversals. Joint generated 33,480 tokens in total, compared with 28,391 for the parent. These are interim results pending the final control reload and the remaining signed edits.
 
 ### Can we keep the edit from disrupting evidence histories?
 
@@ -2536,6 +2538,22 @@ The teacher rotation increased the model's preference for the correct symbol on 
 
 This does not establish an advantage for self-distillation in general. We tested one way of steering a fixed small space with final choices. To distinguish failures to transfer across questions from changes caused by applying the edit throughout the prompt, we [exchanged earlier and final positions](ACTIVATIONS.md#where-does-the-teacher-guided-rotation-change-a-decision) between deployments.
 
+### Did the teacher rotation improve independent tool use?
+
+**It tied the unchanged correction on searches.** On the 188 searches solved by the teacher, Aim recovered three that Zero missed and lost three that Zero solved. On the 48 supplied readings it gained two and lost none. The protocol gave the student 24 tokens per reply and the teacher 768. The sources were simulated.
+
+| 2.63B file | Teacher searches retained out of 188 | Teacher readings retained out of 48 |
+|---|---:|---:|
+| Zero | 31 | 17 |
+| Copy | 25 | 19 |
+| Evidence | 34 | 18 |
+| Aim using 120B replies | 31 | 19 |
+| Aim using the student's preferred symbols | 33 | 16 |
+| Shuffle teacher votes within each answer code | 33 | 18 |
+| Opposite of the teacher rotation | 24 | 18 |
+
+The uncut 2.98B student retained 88 searches and 41 readings. Aim gained seven searches over Evidence and lost ten. The three reloaded references matched their previous tool runs. The teacher-guided rotation failed to improve reasoning and tool use together.
+
 ### How much of the loss came from earlier prompt positions?
 
 **Earlier positions contributed to the loss. The last-position change alone also transferred poorly.** We tested Aim on the same 1,056 prompts in both directions. On the edited file we restored the last residual after layer 22 from Zero. On Zero we inserted that residual from the edited file. That isolates changes reaching later layers through earlier positions from the change at the last position.
@@ -2552,6 +2570,28 @@ On training questions the last position alone gained eight reversals and lost tw
 The last position alone reproduced 31 of the 37 changes to the winning first token on the first draw and 37 of 42 on the second. The earlier positions alone reproduced seven and five. These counts overlap when either change was sufficient. Adding the two isolated changes in answer scores left 1.51% and 1.86% of the full change’s squared magnitude unexplained. A relatively small change in scores can still flip a close decision.
 
 We verified that the input to the edited branch matched across files, that repeated prompts and self writes were exact, and that undoing the intervention restored the original scores. This [diagnostic](ACTIVATIONS.md#where-does-the-teacher-guided-rotation-change-a-decision) measures first tokens. Production generation can reach different decisions. The training control here uses expanded Zero, while the fit used the original Joint model. [Changing the adapter rank alone](#did-expanding-the-adapter-change-the-original-behavior) affects numerical results.
+
+### Did the effects of weight cuts cancel across layers?
+
+**The prediction failed at both sizes.** To study [which groups to keep](ACTIVATIONS.md#can-the-effects-of-physical-cuts-cancel-across-layers-and-prompt-positions), we measured the contributions of 759 groups across 23 layers of the 2.98B student. Carry selected groups whose missing contributions appeared to offset one another at the input to layer 23. The estimate assumes the changes pass through intermediate layers unchanged. We tested that assumption by reloading every file and measuring what actually arrived.
+
+Joint fixed how many groups to remove in each layer. Each group contained 256 feed-forward channels. Carry exchanged 56 of Joint’s 161 deletions at 2.63B and 98 of 322 at 2.28B. All files within each size had identical parameter counts, quantization and byte budgets. The larger group of files used 1,247,697,024 bytes each and the smaller 1,097,882,240 bytes each, including the adapter. The original used 1,397,511,680 bytes.
+
+| Selection method | 2.63B estimated | 2.63B measured | 2.28B estimated | 2.28B measured |
+|---|---:|---:|---:|---:|
+| Joint, original | 0.1151 | 0.5079 | 0.2278 | 0.7654 |
+| Block, ignore cross-layer terms | 0.1157 | 0.5652 | 0.2264 | 0.8033 |
+| Signs, reverse some layer signs | 0.1158 | 0.4824 | 0.2302 | 0.7436 |
+| Last, optimize the last position alone | 0.1215 | 1.1866 | 0.2300 | 1.5489 |
+| Carry, use all positions and layer interactions | 0.1122 | 0.5776 | 0.2187 | 0.8074 |
+
+Lower is better. The metric averages relative squared errors for questions, premise changes, evidence and evidence changes. We selected groups on 48 matched pairs and used 48 different pairs for both columns at each size. Every replay included four repeated prompts. The input to the first edited block matched across files. Reloading the uncut file reproduced the entire recording byte for byte.
+
+The estimate favored Carry at both sizes. In the actual networks it lost to every method except Last. Signs had the lowest measured error both times. This is one seeded control and does not establish that flipping signs is a useful selection rule.
+
+**Where did the files diverge?** In a follow-up inspection we compared the raw input to the second feed-forward block with the uncut student. For each of six positions we divided summed squared differences by summed squared parent values over the 96 prompts and averaged the six ratios. At 2.63B the error was about 0.036 for Carry and 0.0075 for Joint. At 2.28B it was 0.065 and 0.019. The files already differ after the first cut. This comparison cannot tell us how much of the later error that cut caused. A direct test can swap just the first layer’s selection between files and keep the remaining 22 fixed.
+
+These measurements concern the student’s internal signals. The independent reasoning, search and reading results determine whether the physical reductions conserve the teacher’s capabilities.
 
 ### Did the current position carry a decision or just a familiar next word?
 

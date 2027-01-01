@@ -721,6 +721,8 @@ def sequence_jobs():
                             import dense_scale_band_trial
                             import dense_scale_bridge_capture
                             import dense_scale_bridge_trial
+                            import dense_scale_carry_native as carry_native
+                            import dense_scale_carry_trial as carry_trial
                             import dense_scale_command_fit
                             import dense_scale_command_trace
                             import dense_scale_command_trial
@@ -1817,9 +1819,13 @@ def sequence_jobs():
                                             position_tests = list(response_positions.jobs())
                                             yield from position_tests[:3]
                                             yield from response_trial.jobs()
+                                            yield from carry_native.pack.jobs()
+                                            yield from carry_native.jobs()
+                                            yield carry_trial.evaluation.job()
                                             yield from factor_fresh.jobs()
                                             yield from context_broad.jobs()
                                             yield from response_year.jobs()
+                                            yield from carry_trial.jobs()
                                             yield from position_tests[3:]
                                     yield from path_boundary.jobs()
                                     yield from combinations_six[2:]

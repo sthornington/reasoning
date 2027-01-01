@@ -74,6 +74,7 @@ import dense_scale_after_impact as after_impact
 import dense_scale_after_report as after_report
 import dense_scale_band_trial as scale_band
 import dense_scale_bridge_report as scale_bridge
+import dense_scale_carry_report as carry_results
 import dense_scale_command_report as command_report
 import dense_scale_context_broad as context_broad
 import dense_scale_context_losses as context_losses
@@ -441,5 +442,6 @@ def report():
         *response_results.report(),
         *response_positions.report(),
         *year_results_aim.report(),
+        *carry_results.report(),
         *premise_exchange.report(),
     ]

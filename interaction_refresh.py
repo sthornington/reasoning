@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import dense_scale_carry_report as carry
 import dense_scale_context_broad as broad
 import dense_scale_context_losses as losses
 import dense_scale_context_report as context
@@ -26,6 +27,10 @@ def milestones():
     for name in response.trial.MODES:
         yield response.trial.stage(name).marker(response.c.RESET)
     yield year.y.marker(year.y.c.RESET)
+    yield carry.d.READY
+    yield carry.evaluation.READY
+    for name in carry.trial.MODES:
+        yield carry.trial.stage(name).marker(carry.c.RESET)
     for key in positions.pos.EDITS:
         yield positions.pos.marker(key, positions.pos.LATE)
 
@@ -64,6 +69,7 @@ def update(root):
             + response.report()
             + positions.report()
             + year.report()
+            + carry.report()
         )
         after = render(text, rows)
         if captures != snapshot():

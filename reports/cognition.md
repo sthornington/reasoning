@@ -71915,6 +71915,179 @@ Generation costs excluding loading and reported buffers.
 
 On second, the three reference files matched the earlier replies exactly on all three files.
 
+**Initial answers after reloading.** Direct allows 24 tokens. Right and Wrong count pairs with both choices right or both wrong. Both requires both instructions and Complete all twelve replies. Kept and Pairs count the teacher’s successes retained.
+
+| File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 384 | 384 | 213 | 42 | 21 | 11 | 0 | 213 | 42 |
+| fit | 384 | 384 | 195 | 11 | 8 | 2 | 0 | 195 | 11 |
+| joint7 | 384 | 384 | 203 | 35 | 24 | 3 | 0 | 203 | 35 |
+| zero | 384 | 384 | 201 | 33 | 24 | 2 | 0 | 201 | 33 |
+| copy | 384 | 384 | 204 | 35 | 23 | 5 | 0 | 204 | 35 |
+| evidence | 384 | 384 | 204 | 36 | 24 | 5 | 0 | 204 | 36 |
+| aim | 384 | 384 | 217 | 38 | 13 | 7 | 0 | 217 | 38 |
+| selfaim | 384 | 384 | 209 | 41 | 24 | 6 | 0 | 209 | 41 |
+| shuffle | 384 | 384 | 192 | 28 | 28 | 2 | 0 | 192 | 28 |
+| opposite | 384 | 384 | 197 | 32 | 27 | 0 | 0 | 197 | 32 |
+
+Changes on the same teacher successes.
+
+| From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| zero | evidence | answer | 384 | 201 | 204 | 176 | 28 | 25 | 155 |
+| zero | evidence | reversal | 192 | 33 | 36 | 23 | 13 | 10 | 146 |
+| zero | aim | answer | 384 | 201 | 217 | 189 | 28 | 12 | 155 |
+| zero | aim | reversal | 192 | 33 | 38 | 28 | 10 | 5 | 149 |
+| copy | aim | answer | 384 | 204 | 217 | 196 | 21 | 8 | 159 |
+| copy | aim | reversal | 192 | 35 | 38 | 30 | 8 | 5 | 149 |
+| evidence | aim | answer | 384 | 204 | 217 | 194 | 23 | 10 | 157 |
+| evidence | aim | reversal | 192 | 36 | 38 | 30 | 8 | 6 | 148 |
+| selfaim | aim | answer | 384 | 209 | 217 | 194 | 23 | 15 | 152 |
+| selfaim | aim | reversal | 192 | 41 | 38 | 33 | 5 | 8 | 146 |
+| shuffle | aim | answer | 384 | 192 | 217 | 161 | 56 | 31 | 136 |
+| shuffle | aim | reversal | 192 | 28 | 38 | 19 | 19 | 9 | 145 |
+| opposite | aim | answer | 384 | 197 | 217 | 166 | 51 | 31 | 136 |
+| opposite | aim | reversal | 192 | 32 | 38 | 22 | 16 | 10 | 144 |
+| evidence | selfaim | answer | 384 | 204 | 209 | 201 | 8 | 3 | 172 |
+| evidence | selfaim | reversal | 192 | 36 | 41 | 36 | 5 | 0 | 151 |
+| evidence | shuffle | answer | 384 | 204 | 192 | 154 | 38 | 50 | 142 |
+| evidence | shuffle | reversal | 192 | 36 | 28 | 18 | 10 | 18 | 146 |
+| evidence | opposite | answer | 384 | 204 | 197 | 157 | 40 | 47 | 140 |
+| evidence | opposite | reversal | 192 | 36 | 32 | 19 | 13 | 17 | 143 |
+
+Generation costs excluding loading and reported buffers.
+
+| File | Tokens | Unfinished | MiB | Seconds |
+|---|---:|---:|---:|---:|
+| padded | 768 | 0 | 3265.31 | 5.72 |
+| fit | 768 | 0 | 2979.56 | 4.88 |
+| joint7 | 768 | 0 | 3122.43 | 5.29 |
+| zero | 768 | 0 | 3122.62 | 5.49 |
+| copy | 768 | 0 | 3122.62 | 5.48 |
+| evidence | 768 | 0 | 3122.62 | 5.43 |
+| aim | 768 | 0 | 3122.62 | 5.42 |
+| selfaim | 768 | 0 | 3122.62 | 5.37 |
+| shuffle | 768 | 0 | 3122.62 | 5.32 |
+| opposite | 768 | 0 | 3122.62 | 5.34 |
+
+On initial, the three reference files matched the earlier replies exactly on all three files.
+
+**Repeat answers after reloading.** Direct allows 24 tokens. Right and Wrong count pairs with both choices right or both wrong. Both requires both instructions and Complete all twelve replies. Kept and Pairs count the teacher’s successes retained.
+
+| File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 384 | 384 | 257 | 65 | 0 | 10 | 0 | 257 | 65 |
+| fit | 384 | 384 | 191 | 1 | 2 | 0 | 0 | 191 | 1 |
+| joint7 | 384 | 384 | 212 | 46 | 26 | 3 | 0 | 212 | 46 |
+| zero | 384 | 384 | 212 | 46 | 26 | 3 | 0 | 212 | 46 |
+| copy | 384 | 384 | 243 | 66 | 15 | 13 | 0 | 243 | 66 |
+| evidence | 384 | 384 | 243 | 66 | 15 | 12 | 0 | 243 | 66 |
+| aim | 384 | 384 | 218 | 43 | 17 | 7 | 0 | 218 | 43 |
+| selfaim | 384 | 384 | 240 | 63 | 15 | 10 | 0 | 240 | 63 |
+| shuffle | 384 | 384 | 221 | 50 | 21 | 3 | 0 | 221 | 50 |
+| opposite | 384 | 384 | 215 | 42 | 19 | 2 | 0 | 215 | 42 |
+
+Changes on the same teacher successes.
+
+| From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| zero | evidence | answer | 384 | 212 | 243 | 197 | 46 | 15 | 126 |
+| zero | evidence | reversal | 192 | 46 | 66 | 41 | 25 | 5 | 121 |
+| zero | aim | answer | 384 | 212 | 218 | 196 | 22 | 16 | 150 |
+| zero | aim | reversal | 192 | 46 | 43 | 33 | 10 | 13 | 136 |
+| copy | aim | answer | 384 | 243 | 218 | 209 | 9 | 34 | 132 |
+| copy | aim | reversal | 192 | 66 | 43 | 43 | 0 | 23 | 126 |
+| evidence | aim | answer | 384 | 243 | 218 | 207 | 11 | 36 | 130 |
+| evidence | aim | reversal | 192 | 66 | 43 | 41 | 2 | 25 | 124 |
+| selfaim | aim | answer | 384 | 240 | 218 | 203 | 15 | 37 | 129 |
+| selfaim | aim | reversal | 192 | 63 | 43 | 39 | 4 | 24 | 125 |
+| shuffle | aim | answer | 384 | 221 | 218 | 174 | 44 | 47 | 119 |
+| shuffle | aim | reversal | 192 | 50 | 43 | 29 | 14 | 21 | 128 |
+| opposite | aim | answer | 384 | 215 | 218 | 184 | 34 | 31 | 135 |
+| opposite | aim | reversal | 192 | 42 | 43 | 28 | 15 | 14 | 135 |
+| evidence | selfaim | answer | 384 | 243 | 240 | 231 | 9 | 12 | 132 |
+| evidence | selfaim | reversal | 192 | 66 | 63 | 58 | 5 | 8 | 121 |
+| evidence | shuffle | answer | 384 | 243 | 221 | 181 | 40 | 62 | 101 |
+| evidence | shuffle | reversal | 192 | 66 | 50 | 40 | 10 | 26 | 116 |
+| evidence | opposite | answer | 384 | 243 | 215 | 186 | 29 | 57 | 112 |
+| evidence | opposite | reversal | 192 | 66 | 42 | 37 | 5 | 29 | 121 |
+
+Generation costs excluding loading and reported buffers.
+
+| File | Tokens | Unfinished | MiB | Seconds |
+|---|---:|---:|---:|---:|
+| padded | 768 | 0 | 3265.31 | 5.68 |
+| fit | 768 | 0 | 2979.56 | 4.76 |
+| joint7 | 768 | 0 | 3122.43 | 5.22 |
+| zero | 768 | 0 | 3122.62 | 5.27 |
+| copy | 768 | 0 | 3122.62 | 5.30 |
+| evidence | 768 | 0 | 3122.62 | 5.28 |
+| aim | 768 | 0 | 3122.62 | 5.30 |
+| selfaim | 768 | 0 | 3122.62 | 5.32 |
+| shuffle | 768 | 0 | 3122.62 | 5.30 |
+| opposite | 768 | 0 | 3122.62 | 5.27 |
+
+On repeat, the three reference files matched the earlier replies exactly on all three files.
+
+Independent research with simulated sources. Right request requires the correct source and key. Read counts correct decisions with citations when evidence was supplied.
+
+| File | Wrong source | Wrong key | Early | Bad format | Right request | Search | Invalid | Timeout | Extra | Answered | Read |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 35 | 0 | 14 | 0 | 139 | 88 | 1 | 0 | 0 | 47 | 41 |
+| fit | 0 | 0 | 75 | 113 | 0 | 0 | 31 | 0 | 0 | 17 | 6 |
+| joint7 | 62 | 22 | 6 | 0 | 98 | 30 | 0 | 0 | 17 | 31 | 18 |
+| zero | 58 | 22 | 5 | 1 | 102 | 31 | 0 | 0 | 17 | 31 | 17 |
+| copy | 66 | 26 | 6 | 3 | 87 | 25 | 0 | 0 | 13 | 35 | 19 |
+| evidence | 64 | 23 | 3 | 4 | 94 | 34 | 0 | 0 | 18 | 30 | 18 |
+| aim | 53 | 23 | 5 | 2 | 105 | 31 | 0 | 0 | 16 | 32 | 19 |
+| selfaim | 62 | 19 | 8 | 1 | 98 | 33 | 1 | 0 | 20 | 27 | 16 |
+| shuffle | 57 | 24 | 6 | 0 | 101 | 33 | 0 | 0 | 18 | 30 | 18 |
+| opposite | 67 | 24 | 3 | 2 | 92 | 24 | 0 | 0 | 17 | 31 | 18 |
+
+Changes on the teacher’s searches and readings.
+
+| From | To | Task | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| zero | evidence | search | 188 | 31 | 34 | 26 | 8 | 5 | 149 |
+| zero | evidence | reading | 48 | 17 | 18 | 17 | 1 | 0 | 30 |
+| zero | aim | search | 188 | 31 | 31 | 28 | 3 | 3 | 154 |
+| zero | aim | reading | 48 | 17 | 19 | 17 | 2 | 0 | 29 |
+| copy | aim | search | 188 | 25 | 31 | 18 | 13 | 7 | 150 |
+| copy | aim | reading | 48 | 19 | 19 | 17 | 2 | 2 | 27 |
+| evidence | aim | search | 188 | 34 | 31 | 24 | 7 | 10 | 147 |
+| evidence | aim | reading | 48 | 18 | 19 | 18 | 1 | 0 | 29 |
+| selfaim | aim | search | 188 | 33 | 31 | 21 | 10 | 12 | 145 |
+| selfaim | aim | reading | 48 | 16 | 19 | 16 | 3 | 0 | 29 |
+| shuffle | aim | search | 188 | 33 | 31 | 27 | 4 | 6 | 151 |
+| shuffle | aim | reading | 48 | 18 | 19 | 18 | 1 | 0 | 29 |
+| opposite | aim | search | 188 | 24 | 31 | 21 | 10 | 3 | 154 |
+| opposite | aim | reading | 48 | 18 | 19 | 18 | 1 | 0 | 29 |
+| evidence | selfaim | search | 188 | 34 | 33 | 27 | 6 | 7 | 148 |
+| evidence | selfaim | reading | 48 | 18 | 16 | 16 | 0 | 2 | 30 |
+| evidence | shuffle | search | 188 | 34 | 33 | 27 | 6 | 7 | 148 |
+| evidence | shuffle | reading | 48 | 18 | 18 | 18 | 0 | 0 | 30 |
+| evidence | opposite | search | 188 | 34 | 24 | 23 | 1 | 11 | 153 |
+| evidence | opposite | reading | 48 | 18 | 18 | 18 | 0 | 0 | 30 |
+
+Reported buffers and total generation time across both tasks.
+
+| File | MiB | Seconds |
+|---|---:|---:|
+| padded | 3265.31 | 19.91 |
+| fit | 2979.56 | 10.15 |
+| joint7 | 3122.43 | 17.45 |
+| zero | 3122.62 | 18.41 |
+| copy | 3122.62 | 17.49 |
+| evidence | 3122.62 | 17.86 |
+| aim | 3122.62 | 18.04 |
+| selfaim | 3122.62 | 18.16 |
+| shuffle | 3122.62 | 18.59 |
+| opposite | 3122.62 | 18.43 |
+
+On tools, the three reference files matched the earlier replies exactly on all three files.
+
+Aim failed the combined test on the development panels. The fresh questions were excluded.
+
 **Does the last position explain how the exported edit changes a decision?** [Protocol](ACTIVATIONS.md#where-does-the-teacher-guided-rotation-change-a-decision). Each exchange matches the same prompt across the two loaded files at layer 22. Earlier keeps only the impact on previous positions. Last keeps only the final prompt position. Errors compare either component or their sum with the full change in the difference between the two requested scores, divided by the full change’s squared magnitude.
 
 Aim passed the predicted error ordering on the two development draws. Of the first tokens changed by the full edit, how often does neither intervention, only Last, only Earlier or either on its own reproduce the full winner?
@@ -71965,6 +72138,64 @@ Compared with Zero among the 120B teacher's correct responses. The full vocabula
 | aim | second | full | answer | 381 | 223 | 223 | 202 | 21 | 21 | 137 |
 | aim | second | full | reversal | 189 | 39 | 39 | 31 | 8 | 8 | 142 |
 | aim | second | full | four | 93 | 3 | 4 | 2 | 2 | 1 | 88 |
+
+**Do cuts that cancel across layers preserve reasoning and search?** [Protocol](ACTIVATIONS.md#can-the-effects-of-physical-cuts-cancel-across-layers-and-prompt-positions). Each size holds Joint’s per-layer widths fixed. Carry allows the contributions of deleted groups in different layers to cancel. Block ignores interactions between layers. Signs reverses a seeded subset of layer signs. Last uses only the final position. Changed counts groups newly removed relative to Joint. Swaps counts all accepted exchanges, including those superseded later.
+
+| File | Parameters | Bytes | Removed | Changed | Swaps |
+|---|---:|---:|---:|---:|---:|
+| joint7 | 2627129088 | 1247697024 | 161 | 0 | 0 |
+| carry7 | 2627129088 | 1247697024 | 161 | 56 | 58 |
+| block7 | 2627129088 | 1247697024 | 161 | 29 | 29 |
+| signs7 | 2627129088 | 1247697024 | 161 | 40 | 42 |
+| last7 | 2627129088 | 1247697024 | 161 | 80 | 98 |
+| joint14 | 2278835968 | 1097882240 | 322 | 0 | 0 |
+| carry14 | 2278835968 | 1097882240 | 322 | 98 | 125 |
+| block14 | 2278835968 | 1097882240 | 322 | 31 | 31 |
+| signs14 | 2278835968 | 1097882240 | 322 | 62 | 71 |
+| last14 | 2278835968 | 1097882240 | 322 | 116 | 128 |
+
+Relative squared error in the normalized input to layer 23. The mean gives equal weight to questions, premise changes, evidence and evidence changes. The fit and held estimates assume omitted writes travel unchanged through all intervening layers. Each split has 24 premise and 24 evidence pairs. The held measurement reloads the actual files and includes every upstream change. Lower error on this internal signal alone cannot establish improved reasoning.
+
+| File | Measurement | Mean | Questions | Premise change | Evidence | Evidence change |
+|---|---|---:|---:|---:|---:|---:|
+| joint7 | fit | 0.113122 | 0.078063 | 0.145621 | 0.075577 | 0.153230 |
+| joint7 | held estimate | 0.115088 | 0.077144 | 0.147380 | 0.074120 | 0.161708 |
+| joint7 | held measured | 0.507930 | 0.172473 | 0.855225 | 0.155644 | 0.848377 |
+| carry7 | fit | 0.109313 | 0.075093 | 0.146228 | 0.069658 | 0.146274 |
+| carry7 | held estimate | 0.112217 | 0.074939 | 0.148653 | 0.068738 | 0.156539 |
+| carry7 | held measured | 0.577571 | 0.204707 | 0.893541 | 0.193896 | 1.018142 |
+| block7 | fit | 0.112824 | 0.078052 | 0.146013 | 0.076280 | 0.150953 |
+| block7 | held estimate | 0.115668 | 0.077468 | 0.148340 | 0.075438 | 0.161424 |
+| block7 | held measured | 0.565214 | 0.171026 | 0.932559 | 0.172019 | 0.985251 |
+| signs7 | fit | 0.114206 | 0.079364 | 0.148611 | 0.076887 | 0.151962 |
+| signs7 | held estimate | 0.115793 | 0.078239 | 0.147895 | 0.075803 | 0.161235 |
+| signs7 | held measured | 0.482405 | 0.170251 | 0.763245 | 0.167522 | 0.828603 |
+| last7 | fit | 0.121595 | 0.083667 | 0.152787 | 0.083769 | 0.166155 |
+| last7 | held estimate | 0.121472 | 0.081951 | 0.151724 | 0.081115 | 0.171097 |
+| last7 | held measured | 1.186631 | 1.255855 | 1.114238 | 1.324056 | 1.052373 |
+| joint14 | fit | 0.224491 | 0.162746 | 0.276168 | 0.165541 | 0.293509 |
+| joint14 | held estimate | 0.227797 | 0.162125 | 0.275198 | 0.163415 | 0.310451 |
+| joint14 | held measured | 0.765350 | 0.358223 | 1.179270 | 0.358113 | 1.165795 |
+| carry14 | fit | 0.213511 | 0.152364 | 0.272310 | 0.149640 | 0.279729 |
+| carry14 | held estimate | 0.218683 | 0.152089 | 0.272785 | 0.148662 | 0.301198 |
+| carry14 | held measured | 0.807418 | 0.446029 | 1.192700 | 0.571311 | 1.019632 |
+| block14 | fit | 0.223302 | 0.162034 | 0.277460 | 0.163432 | 0.290283 |
+| block14 | held estimate | 0.226425 | 0.160654 | 0.275169 | 0.161889 | 0.307988 |
+| block14 | held measured | 0.803281 | 0.363612 | 1.196657 | 0.359625 | 1.293227 |
+| signs14 | fit | 0.227532 | 0.165941 | 0.277887 | 0.170672 | 0.295629 |
+| signs14 | held estimate | 0.230189 | 0.164463 | 0.274996 | 0.168798 | 0.312499 |
+| signs14 | held measured | 0.743626 | 0.369106 | 1.070210 | 0.435406 | 1.099784 |
+| last14 | fit | 0.228731 | 0.166781 | 0.278220 | 0.168356 | 0.301565 |
+| last14 | held estimate | 0.229990 | 0.164434 | 0.274202 | 0.165652 | 0.315672 |
+| last14 | held measured | 1.548885 | 2.141559 | 1.007641 | 2.061451 | 0.984890 |
+
+The four duplicate prompts matched for each file. Inputs before the first cut matched the uncut model, and reloading it restored the full capture byte for byte.
+
+Carry7 failed the prediction of lower measured mean error than both Block and Signs at the same size.
+
+Carry14 failed the prediction of lower measured mean error than both Block and Signs at the same size.
+
+The independent reasoning and tool comparisons are incomplete.
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 
