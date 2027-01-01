@@ -3,6 +3,7 @@
 from collections import Counter
 
 import dense_three_identifier as probe
+import dense_three_identifier_wind as wind
 from dense_channel_report import table
 from followups import row
 
@@ -56,7 +57,7 @@ def copied(case, record):
 
 
 def summary(panel):
-    states = probe.checked(panel)
+    states = (wind.stage() if panel == probe.WIND else probe).checked(panel)
     pointer = []
     rows = []
     for group in dict.fromkeys(case.group for case, _ in states):

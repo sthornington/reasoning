@@ -943,8 +943,11 @@ def sequence_jobs():
                             import dense_three_gqa as group_pack
                             import dense_three_gqa_trace as group_trace
                             import dense_three_gqa_trial as group_trial
-                            import dense_three_identifier as identifier
+                            import dense_three_identifier_wind as identifier
                             import dense_three_inventory as shelf_trial
+                            import dense_three_key_fit as key_fit
+                            import dense_three_key_trace as key_trace
+                            import dense_three_key_trial as key_trial
                             import dense_three_nuisance_trace as shelf_trace
                             import dense_three_nuisance_trial as distractor_trial
                             import dense_three_opening as three_opening
@@ -2081,13 +2084,17 @@ def sequence_jobs():
                                             yield from translate_trial.jobs(translate_trial.TRANSFER)
                                             yield from topic_trial.jobs(topic_trial.WIND)
                                             yield from identifier.jobs()
+                                            yield from key_trace.jobs()
+                                            yield key_fit.job()
+                                            yield from key_trial.jobs(key_trial.TOOLS)
+                                            yield topic_teacher.job()
+                                            yield from key_trial.jobs(key_trial.DIRECT)
+                                            yield from general_tests[2:]
                                             yield from drift_trial.jobs()
                                             yield from topic_trial.jobs(topic_trial.DIRECT)
                                             yield from topic_trial.jobs("sessions")
                                             yield from topic_trial.jobs(topic_trial.TRANSFER)
-                                            yield topic_teacher.job()
                                             yield from drift_transfer.jobs()
-                                            yield from general_tests[2:-1]
                                             yield from transplants[5:]
                                             yield from availability[3:7]
                                             yield from bindings[2:]
@@ -2096,7 +2103,6 @@ def sequence_jobs():
                                             yield from repeats_command.jobs()
                                             yield from card_surgery.jobs()
                                             yield from deletions[4:]
-                                            yield general_tests[-1]
                                             yield from fifth.jobs(fifth.GENERAL)
                                             yield from stop_evidence.jobs()
                                             yield from format_tools.jobs()

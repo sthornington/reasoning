@@ -75680,6 +75680,26 @@ Development only. Drift measures changes on the original prefixes. The next two 
 | mean | 0.00138 | 0.13193 | 0.21062 | 0.52980 | 0.48120 | 0.34763 |
 | displaced | 0.04872 | 0.14851 | 0.16206 | 0.31998 | 0.18593 | 0.16564 |
 
+Held-out wind-speed requests. Reinstalling Matched reproduced all 480 replies.
+
+| File | Domain | WEB | Opening | Three | Reply | Ten |
+|---|---|---:|---:|---:|---:|---:|
+| joint | Wind | 93 | 331 | 23 | 157 | 0 |
+| matched | Wind | 254 | 140 | 0 | 0 | 0 |
+| paired | Wind | 309 | 181 | 0 | 48 | 0 |
+| mean | Wind | 346 | 145 | 0 | 0 | 0 |
+| displaced | Wind | 150 | 104 | 0 | 0 | 0 |
+
+Wind deployment measurements in MiB and milliseconds per request, including repeat checks. Device includes the KV cache.
+
+| File | KV | Device | All buffers | RSS | ms |
+|---|---:|---:|---:|---:|---:|
+| joint | 38.00 | 1126.85 | 1306.62 | 1158.7 | 84.55 |
+| matched | 19.00 | 951.87 | 1131.64 | 1008.3 | 82.28 |
+| paired | 19.00 | 951.87 | 1131.64 | 1008.2 | 76.51 |
+| mean | 19.00 | 951.87 | 1131.64 | 1007.9 | 93.50 |
+| displaced | 19.00 | 951.87 | 1131.64 | 1008.4 | 58.03 |
+
 **Does the compact student select the wrong identifier or fail to write it?** [Protocol](ACTIVATIONS.md#does-the-compact-student-select-the-wrong-identifier-or-fail-to-write-it). These interventions supply the position of the requested or a distractor record to the selector for three digits. They measure possible recovery with privileged information. Search is restricted to the first answer opportunity on 45 successful request sequences. Reading contains all 48 controls. Wind uses 192 separate verdict requests.
 
 <a id="does-the-compact-student-select-the-wrong-identifier-or-fail-to-write-it"></a>
@@ -75701,6 +75721,34 @@ Parsed requires a terminated answer of the expected form. The next three columns
 | Search | natural | 25 | 16 | 3 | 25 | 2 | 0 | 0 |
 | Search | correct | 20 | 13 | 20 | 20 | 13 | 11 | 0 |
 | Search | decoy | 21 | 13 | 0 | 21 | 0 | 0 | 2 |
+
+The natural selector at the opening is correct in Initial. Among parsed replies, Active counts all three digit coordinates firing at positions two to four. Stable requires selecting one position in the prompt for all three digits. Requested and Followed count stable selections targeting the requested card and writing the selected digits respectively.
+
+| Panel | Count | Initial | Active | Stable | Requested | Followed |
+|---|---:|---:|---:|---:|---:|---:|
+| Wind | 192 | 130 | 0 | 0 | 0 | 0 |
+
+Parsed requires a terminated answer of the expected form. The next three columns count correct fields among parsed answers. All requires all three fields. Gains and losses compare complete answers with natural selection. Removing the intervention restored every response and pointer trace.
+
+| Panel | Pointer | Parsed | Verdict | Card | Measurement | All | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Wind | natural | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Wind | correct | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Wind | decoy | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Can one projection recover the requested record after compression?** [Protocol](ACTIVATIONS.md#can-one-projection-recover-the-requested-record-after-compression). Only one row of 2,816 weights changes. The 712.7 MB student runs independently. Joint is the 1.82B donor, Matched the starting compact file, Ordinary matches all token scores, Contrast emphasizes changes with the requested name, and Rotated pairs those changes incorrectly.
+
+<a id="can-one-projection-recover-the-requested-record-after-compression"></a>
+
+Development data only. Correct counts the requested position winning among all tokens on 216 prompts. Three requires choosing all three records as the request changes. The last columns are root mean squared errors against the donor on token scores and on changes at the same records.
+
+| Key | Correct | Three of 72 | Score error | Change error |
+|---|---:|---:|---:|---:|
+| joint | 216 | 72 | 0.0000 | 0.0000 |
+| matched | 163 | 33 | 1.4692 | 4.3880 |
+| ordinary | 210 | 66 | 0.7658 | 2.3145 |
+| contrast | 213 | 69 | 1.0151 | 0.8161 |
+| rotated | 4 | 0 | 1.8188 | 8.2905 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
