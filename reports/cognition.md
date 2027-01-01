@@ -74807,6 +74807,54 @@ The leading single attention path on discovery was a21. Changes compare Net agai
 | Other | full | minus20 | 5.273 | 12 | 0 |
 | Other | full | minus21 | 3.906 | 12 | 0 |
 
+**Can block 20 take the place of block 19 at the same size?** [Protocol](ACTIVATIONS.md#can-block-20-take-the-place-of-block-19-at-the-same-size). Each deployment has 1,815,316,480 parameters and 869,622,864 bytes including the residual connection. Relative error on the converted value projection was 0.0716. Every token matched on restoring Base.
+
+Base uses the word correction. Stack adds continuation and action corrections. Control substitutes block 15. The other three rows substitute attention alone, the feed-forward update alone or the whole of block 20. Each substitution starts from Stack.
+
+Each test covers 96 new histories with changed numbers. Exact requires the entire command independently. For Card and Suffix we supply the verdict and following space. Card requires three correct digits and Suffix requires every remaining token including termination. Four requires all changes to the requested and irrelevant numbers, out of 24 sets.
+
+| Model | Exact | Four | Card | Four | Suffix | Four |
+|---|---:|---:|---:|---:|---:|---:|
+| base | 0 | 0 | 0 | 0 | 0 | 0 |
+| stack | 0 | 0 | 0 | 0 | 0 | 0 |
+| control15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| attention20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ffn20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| whole20 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Earlier diagnostic. Search and Decide count correct openings out of 192 each. Four covers 48 sets of opening tokens. Argument counts correct tokens among 300 supplied prefixes. Early counts premature stops. Exact and Ended refer to 48 independent commands. Mean time and peak resident memory in MiB cover all 1,332 requests plus repeats.
+
+| Model | Search | Decide | Four | Argument | Early | Exact | Ended | ms per request | RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | 0 | 0 | 0 | 14 | 184 | 0 | 48 | 30.50 | 1157.5 |
+| stack | 173 | 91 | 19 | 52 | 2 | 0 | 25 | 91.52 | 1157.6 |
+| control15 | 0 | 96 | 0 | 29 | 8 | 0 | 14 | 102.56 | 1157.2 |
+| attention20 | 96 | 37 | 0 | 29 | 1 | 0 | 13 | 117.75 | 1157.5 |
+| ffn20 | 6 | 93 | 0 | 64 | 116 | 0 | 48 | 37.78 | 1157.5 |
+| whole20 | 0 | 96 | 0 | 12 | 43 | 0 | 1 | 98.41 | 1157.1 |
+
+Exploratory check of slow replies. There are 948 tool requests and 384 short answers. Limits count hitting the 24-token maximum without a stop. Repeat requires three identical consecutive spans at the end of a limited reply. Final NO counts limited tool replies that ended on the NO token. Tokens include stop tokens and exclude timing repeats.
+
+| Model | Tool tokens | Limits | Repeat | Final NO | Short tokens | Limits |
+|---|---:|---:|---:|---:|---:|---:|
+| base | 2491 | 9 | 9 | 9 | 769 | 0 |
+| stack | 15911 | 557 | 485 | 523 | 769 | 0 |
+| control15 | 18211 | 516 | 299 | 338 | 994 | 6 |
+| attention20 | 20975 | 865 | 673 | 434 | 2315 | 53 |
+| ffn20 | 4294 | 73 | 73 | 73 | 899 | 3 |
+| whole20 | 18620 | 751 | 503 | 409 | 772 | 0 |
+
+Previous reasoning comparison on 384 prompts. Gains and losses are relative to Base within the teacher's successes.
+
+| Model | Valid | Answers | Gained | Lost | Reversals | Gained | Lost | Four | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 |
+| stack | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 |
+| control15 | 252 | 235 | 0 | 116 | 104 | 0 | 55 | 46 | 0 | 26 |
+| attention20 | 228 | 205 | 2 | 148 | 63 | 2 | 98 | 22 | 1 | 51 |
+| ffn20 | 301 | 277 | 1 | 75 | 105 | 1 | 55 | 34 | 0 | 38 |
+| whole20 | 209 | 195 | 1 | 157 | 75 | 1 | 85 | 27 | 0 | 45 |
+
 **What survives deleting one more block from the 2.01B file?** [Protocol](ACTIVATIONS.md#what-survives-deleting-one-more-block-from-the-201b-file). Each file removes the named block in original numbering. Counts include the residual connection. All surviving model and adapter tensors matched the original after renumbering.
 
 | File | Parameters | Bytes | Parameters saved | Bytes saved |
@@ -74861,6 +74909,76 @@ Tool tokens include stops for 432 tool requests before timing repeats. Limits co
 |---|---:|---:|---:|---:|---:|---:|
 | original | 2977 | 0 | 0 | 0 | 45.54 | 1250.6 |
 | omit17 | 5453 | 76 | 48 | 0 | 68.51 | 1217.6 |
+
+**Which tool correction keeps the smaller model repeating?** [Protocol](ACTIVATIONS.md#which-tool-correction-keeps-the-smaller-model-repeating). Stack combines word, action, continuation and stopping corrections. Neither removes both verdict and continuation. NoSource removes the two source directions as a control. The first 144 responses reproduced the earlier replies and restoring Stack reproduced all 240.
+
+Exact requires a whole independent command on 48 histories. Last and First count correct three-digit numbers among 96 histories with the verdict and space supplied. Both counts successes in both orders. Suffix requires the entire remaining sequence.
+
+| Model | Exact | Last | First | Both | Suffix last | Suffix first |
+|---|---:|---:|---:|---:|---:|---:|
+| stack | 0 | 0 | 0 | 0 | 0 | 0 |
+| noVerdict | 0 | 0 | 0 | 0 | 0 | 0 |
+| noContinue | 0 | 0 | 0 | 0 | 0 | 0 |
+| neither | 0 | 0 | 0 | 0 | 0 | 0 |
+| noSource | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Limits count running out of 24 tokens. Repeat and Final NO count limited replies ending in a tripled span or the NO token. Three columns split the limits by task. Tokens exclude repeat requests. Time and peak resident memory in MiB include them.
+
+| Model | Tokens | Limits | Repeat | Final NO | Independent | Last | First | Seconds | RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| stack | 3579 | 116 | 97 | 107 | 23 | 51 | 42 | 26.52 | 1157.2 |
+| noVerdict | 3610 | 130 | 128 | 129 | 19 | 61 | 50 | 25.71 | 1157.5 |
+| noContinue | 412 | 0 | 0 | 0 | 0 | 0 | 0 | 7.13 | 1157.4 |
+| neither | 479 | 2 | 2 | 2 | 2 | 0 | 0 | 7.49 | 1157.5 |
+| noSource | 3466 | 104 | 94 | 101 | 22 | 53 | 29 | 25.00 | 1157.2 |
+
+**Can a small learned connection copy from the requested record?** [Protocol](ACTIVATIONS.md#can-a-small-learned-connection-copy-from-the-requested-record). Each 72-prompt split contains 24 triples and 12 distinct names. Only the requested name changes within a triple. Direct scores the first digit at layer 12. Offset scores the name at layer 6 and advances 17 positions. Shifted trains on a different record. The highest scoring position anywhere in the prompt must land on the right digit. Restricted scores only the three candidates. First counts selections of the first record.
+
+<a id="can-a-small-learned-connection-copy-from-the-requested-record"></a>
+
+| Head | Fit | Triples | Held | Triples | Restricted | First |
+|---|---:|---:|---:|---:|---:|---:|
+| direct | 72 | 24 | 72 | 24 | 72 | 24 |
+| offset | 72 | 24 | 72 | 24 | 72 | 24 |
+| shifted | 0 | 0 | 0 | 0 | 0 | 29 |
+
+On a separate timing diagnostic with correct prefixes, the output gate chose the intended digit slot on 71 of 72 opportunities, chose a wrong slot on 0 and fired on 0 of 684 other positions. These tests use stored activations. Independent generation is reported separately after rollback.
+
+After reloading each head, disabling the output gain reproduced 624 earlier replies. Restoring that control reproduced all 1,104. On 72 held-out name changes, Verdict and Number check the first token and the three number slots in the independent reply. Whole requires every token. First, Card and Suffix supply the verdict and space and check one digit, three digits or the entire remainder. Triples require success on all three names with identical records, out of 24.
+
+| Head | Verdict | Number | Whole | First | Card | Suffix | Whole triples | Card triples |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| zero | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| direct | 0 | 0 | 0 | 72 | 65 | 0 | 0 | 17 |
+| offset | 0 | 0 | 0 | 72 | 65 | 0 | 0 | 17 |
+| shifted | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Earlier counts whole commands on 48 previous histories. Last and First measure the requested number with the verdict supplied on 96 changed-number histories per order. Whole both requires independent commands in both orders. Card both requires the correct three digits after the supplied prefix in both orders. Eight requires all four number changes in both orders, out of 24 groups.
+
+| Head | Earlier | Last | First | Whole both | Card both | Eight |
+|---|---:|---:|---:|---:|---:|---:|
+| zero | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 0 | 68 | 89 | 0 | 65 | 11 |
+| offset | 0 | 92 | 89 | 0 | 89 | 20 |
+| shifted | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Earlier reasoning panel. Valid covers 384 replies. Answers, reversals and four-prompt sets are restricted to the teacher’s 380, 188 and 92 successes. Gained and lost compare against zero output gain.
+
+| Head | Valid | Answers | Gained | Lost | Reversals | Gained | Lost | Four | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| zero | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 |
+| direct | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 |
+| offset | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 |
+| shifted | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 |
+
+The loaded model, adapter, bridge and copy head total 1,815,344,640 parameters and 869,735,520 bytes. All controls use the same extra computation. Tokens and limits cover 1,104 requests. Elapsed time per prompt and peak process RSS in MiB include repeats. RSS does not measure full GPU memory.
+
+| Head | Tokens | Limits | ms per request | RSS |
+|---|---:|---:|---:|---:|
+| zero | 2453 | 0 | 27.94 | 1157.4 |
+| direct | 3236 | 0 | 32.54 | 1157.6 |
+| offset | 3246 | 0 | 32.90 | 1157.6 |
+| shifted | 3287 | 1 | 32.82 | 1157.4 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

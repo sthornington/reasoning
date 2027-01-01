@@ -897,6 +897,10 @@ def sequence_jobs():
                             import dense_thought_free
                             import dense_thought_target
                             import dense_thought_trial
+                            import dense_three_address_layout as address_layout
+                            import dense_three_address_tools as address_evidence
+                            import dense_three_address_trace as address_trace
+                            import dense_three_address_trial as address_trial
                             import dense_three_balance_trial as balance_trial
                             import dense_three_boundary as three_boundary
                             import dense_three_bridge as three_bridge
@@ -1986,6 +1990,9 @@ def sequence_jobs():
                                             yield from digit_path.jobs()
                                             deletions = list(fifth.jobs(fifth.PANEL))
                                             yield from deletions[:4]
+                                            yield from address_trace.jobs()
+                                            yield from address_trial.jobs()
+                                            yield from address_layout.jobs()
                                             yield from repeats_command.jobs()
                                             yield from card_surgery.jobs()
                                             yield from deletions[4:]
@@ -1995,6 +2002,7 @@ def sequence_jobs():
                                             yield from fifth.jobs(fifth.GENERAL)
                                             yield from stop_evidence.jobs()
                                             yield from format_tools.jobs()
+                                            yield from address_evidence.jobs()
                                             yield from finish_transfer.jobs()
                                             yield from format_trial.jobs(format_trial.LONG)
                                             yield from balance_trial.jobs(balance_trial.LONG)

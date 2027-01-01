@@ -1,6 +1,7 @@
 """Score independently generated decisions after installing the layer 13 reader."""
 
 import dense_scale_transfer_report as scoring
+import dense_three_address_report as address
 import dense_three_balance_report as balance
 import dense_three_boundary_report as boundary
 import dense_three_bridge_report as bridge
@@ -58,6 +59,7 @@ def milestones():
     yield from card.milestones()
     yield from fifth.milestones()
     yield from repetition.milestones()
+    yield from address.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -323,4 +325,5 @@ def report():
         *card.report(),
         *fifth.report(),
         *repetition.report(),
+        *address.report(),
     ]
