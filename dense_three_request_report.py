@@ -87,11 +87,13 @@ def held():
         )
     ready = trial.marker(trial.FRESH, fit.RESET).exists()
     times = {}
+    openings = {}
     if ready:
         s = trial.fresh()
         s.checked(fit.RESET, panel=trial.FRESH)
         for arm in fit.ORDER[:-1]:
             replies = s.checked(arm, panel=trial.FRESH)[0]
+            openings[arm] = [ids[0] for ids, _ in replies]
             hits[arm] = score(
                 qs, [text if ids[-1] == 2 else "" for ids, text in replies]
             )
@@ -130,8 +132,28 @@ def held():
         ),
     ]
     if ready:
+        changes = []
+        for kind in (data.WEB, data.FACT):
+            ids = {i for i, q in enumerate(qs) if q["kind"] == kind}
+            expected = 1488 if kind == data.WEB else 19267
+            old = hits[fit.BASE] & ids
+            for arm, tokens in openings.items():
+                own = hits[arm] & ids
+                changes.append(
+                    row(
+                        arm,
+                        kind,
+                        sum(tokens[i] == expected for i in ids),
+                        sum(tokens[i] != openings[fit.BASE][i] for i in ids),
+                        len(own - old),
+                        len(old - own),
+                    )
+                )
         out.extend(
             [
+                "All 216 requests per type, irrespective of teacher performance. Source counts correct first tokens. Changed counts different first tokens from Matched. Gained and Lost compare complete requests to Matched.",
+                "",
+                *table("File/Request/Source/Changed/Gained/Lost", changes, 2),
                 "Restoring Matched reproduced all 432 responses. Total student seconds per file include repeated checks. "
                 + ", ".join(f"{arm} {sec:.1f}" for arm, sec in times.items())
                 + ".",

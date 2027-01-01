@@ -77788,6 +77788,94 @@ Development only. Date measures choosing among six positions after a supplied pr
 | rotated | 184.41 | 5.8e-08 | 1.7e-07 | 0 | 0 | 216 | 0 | 11 | 205 |
 | imported | 94.44 | 0 | 0 | 301 | 55 | 454 | 105 | 10 | 339 |
 
+Independent single requests on 12 unseen stems. Each reply must finish with exactly the right command after trimming outer whitespace. One, Two and Three split by name length. All requires the entire matched triple. Kept counts teacher successes. Gained and Lost compare those successes to Matched.
+
+| File | Request | Correct of 216 | One of 72 | Two of 72 | Three of 72 | All of 72 | Kept | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| matched | date | 55 | 21 | 17 | 17 | 0 | — | — | — |
+| date | date | 163 | 65 | 51 | 47 | 38 | — | — | — |
+| length | date | 55 | 21 | 17 | 17 | 0 | — | — | — |
+| combined | date | 163 | 65 | 51 | 47 | 38 | — | — | — |
+| rotated | date | 0 | 0 | 0 | 0 | 0 | — | — | — |
+| imported | date | 27 | 14 | 9 | 4 | 0 | — | — | — |
+| matched | catalog | 48 | 37 | 11 | 0 | 0 | — | — | — |
+| date | catalog | 48 | 37 | 11 | 0 | 0 | — | — | — |
+| length | catalog | 39 | 29 | 10 | 0 | 0 | — | — | — |
+| combined | catalog | 39 | 29 | 10 | 0 | 0 | — | — | — |
+| rotated | catalog | 19 | 16 | 3 | 0 | 0 | — | — | — |
+| imported | catalog | 48 | 37 | 11 | 0 | 0 | — | — | — |
+
+All 216 requests per type, irrespective of teacher performance. Source counts correct first tokens. Changed counts different first tokens from Matched. Gained and Lost compare complete requests to Matched.
+
+| File | Request | Source | Changed | Gained | Lost |
+|---|---|---:|---:|---:|---:|
+| matched | date | 185 | 0 | 0 | 0 |
+| date | date | 185 | 0 | 117 | 9 |
+| length | date | 185 | 0 | 0 | 0 |
+| combined | date | 185 | 0 | 117 | 9 |
+| rotated | date | 185 | 0 | 0 | 55 |
+| imported | date | 185 | 0 | 27 | 55 |
+| matched | catalog | 139 | 0 | 0 | 0 |
+| date | catalog | 139 | 0 | 0 | 0 |
+| length | catalog | 139 | 0 | 6 | 15 |
+| combined | catalog | 139 | 0 | 6 | 15 |
+| rotated | catalog | 139 | 0 | 2 | 31 |
+| imported | catalog | 139 | 0 | 0 | 0 |
+
+Restoring Matched reproduced all 432 responses. Total student seconds per file include repeated checks. matched 31.4, date 31.8, length 32.4, combined 32.7, rotated 30.1, imported 36.9.
+
+**Does changing the requested name cause too many reversals?** [Protocol](ACTIVATIONS.md#does-changing-the-requested-name-cause-too-many-reversals).
+
+<a id="does-changing-the-requested-name-cause-too-many-reversals"></a>
+
+Name is the mean absolute effect of changing which record is requested, averaging over quantities within each group of eight first-token signals. Selection is the signed interaction with the difference between high and low values, aligned to the rule and answer code. Positive counts positive interactions of 48. Exceeds name counts those larger than the absolute preference. Only at the middle threshold should the answer depend on record selection. These are measurements of the student before any intervention.
+
+Earlier questions.
+
+| File | Task | Threshold | Name | Selection | Positive | Exceeds name |
+|---|---|---|---:|---:|---:|---:|
+| matched | parcel | low | 0.1453 | 0.0168 | 32 | 0 |
+| matched | parcel | middle | 0.1285 | 0.0211 | 36 | 0 |
+| matched | inventory | low | 0.0916 | 0.0016 | 24 | 4 |
+| matched | inventory | high | 0.0850 | 0.0030 | 22 | 4 |
+| matched | inventory | middle | 0.0855 | -0.0005 | 22 | 4 |
+| matched | parcel | high | 0.1251 | 0.0107 | 30 | 0 |
+| quiet | parcel | low | 0.0442 | 0.0468 | 46 | 26 |
+| quiet | parcel | middle | 0.0557 | 0.0643 | 45 | 29 |
+| quiet | inventory | low | 0.1317 | 0.0087 | 25 | 2 |
+| quiet | inventory | high | 0.1228 | 0.0083 | 31 | 4 |
+| quiet | inventory | middle | 0.1193 | 0.0156 | 26 | 3 |
+| quiet | parcel | high | 0.0814 | 0.0542 | 48 | 20 |
+| boost | parcel | low | 0.1376 | 0.1821 | 46 | 36 |
+| boost | parcel | middle | 0.1901 | 0.2492 | 46 | 28 |
+| boost | inventory | low | 0.2939 | 0.0327 | 29 | 3 |
+| boost | inventory | high | 0.2780 | 0.0275 | 32 | 3 |
+| boost | inventory | middle | 0.2750 | 0.0466 | 29 | 3 |
+| boost | parcel | high | 0.1851 | 0.2086 | 46 | 30 |
+
+Second draw.
+
+| File | Task | Threshold | Name | Selection | Positive | Exceeds name |
+|---|---|---|---:|---:|---:|---:|
+| matched | inventory | middle | 0.1158 | -0.0016 | 23 | 3 |
+| matched | inventory | low | 0.1136 | -0.0043 | 17 | 1 |
+| matched | inventory | high | 0.1127 | -0.0044 | 23 | 0 |
+| matched | parcel | high | 0.1442 | -0.0014 | 19 | 0 |
+| matched | parcel | low | 0.1727 | -0.0016 | 18 | 0 |
+| matched | parcel | middle | 0.1473 | 0.0059 | 26 | 0 |
+| quiet | inventory | middle | 0.1851 | 0.0197 | 33 | 4 |
+| quiet | inventory | low | 0.1878 | 0.0106 | 29 | 4 |
+| quiet | inventory | high | 0.1909 | 0.0127 | 25 | 2 |
+| quiet | parcel | high | 0.0663 | 0.0461 | 44 | 19 |
+| quiet | parcel | low | 0.0486 | 0.0379 | 38 | 18 |
+| quiet | parcel | middle | 0.0455 | 0.0656 | 44 | 28 |
+| boost | inventory | middle | 0.4767 | 0.0515 | 32 | 5 |
+| boost | inventory | low | 0.4728 | 0.0364 | 32 | 4 |
+| boost | inventory | high | 0.4948 | 0.0303 | 27 | 2 |
+| boost | parcel | high | 0.2050 | 0.1796 | 43 | 28 |
+| boost | parcel | low | 0.2120 | 0.1390 | 42 | 19 |
+| boost | parcel | middle | 0.1902 | 0.2605 | 48 | 29 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

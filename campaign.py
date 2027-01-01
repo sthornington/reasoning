@@ -963,6 +963,8 @@ def sequence_jobs():
                             import dense_three_key_trial as key_trial
                             import dense_three_logic_trial as logic_delivery
                             import dense_three_mux_trial as record_selector
+                            import dense_three_name_effect as name_effect
+                            import dense_three_name_teacher as name_teacher
                             import dense_three_nuisance_trace as shelf_trace
                             import dense_three_nuisance_trial as distractor_trial
                             import dense_three_offset_teacher as premise_reference
@@ -2174,6 +2176,10 @@ def sequence_jobs():
                                             yield tail_export.fresh.reference_job()
                                             yield request_trial.fit.job()
                                             yield from request_trial.jobs(request_trial.FRESH)
+                                            yield from name_effect.jobs()
+                                            yield name_teacher.job()
+                                            yield from request_trial.jobs(request_trial.DIRECT)
+                                            yield from request_trial.jobs(request_trial.TOOLS)
                                             yield action_teacher.job()
                                             yield action_trial.fit.job()
                                             yield request_trace.data.teacher_job()
@@ -2182,8 +2188,6 @@ def sequence_jobs():
                                             yield word_trial.fresh.reference_job()
                                             yield from action_trial.jobs(action_trial.DIRECT)
                                             yield from action_trial.jobs(action_trial.TOOLS)
-                                            yield from request_trial.jobs(request_trial.DIRECT)
-                                            yield from request_trial.jobs(request_trial.TOOLS)
                                             yield from record_roles.jobs()
                                             yield from word_trial.jobs(word_trial.FRESH)
                                             yield from record_selector.jobs(record_selector.FRESH)

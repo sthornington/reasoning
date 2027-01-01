@@ -35,6 +35,7 @@ import dense_three_key_report as key_transfer
 import dense_three_logic_profile as logic_profile
 import dense_three_logic_report as logic_signals
 import dense_three_mux_report as selector
+import dense_three_name_report as name_study
 import dense_three_nuisance_report as nuisance
 import dense_three_offset_report as offsets
 import dense_three_opening as opening
@@ -120,6 +121,7 @@ def milestones():
     yield from continuation.milestones()
     yield from action_transfer.milestones()
     yield from request_transfer.milestones()
+    yield from name_study.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -416,4 +418,5 @@ def report():
         *continuation.report(),
         *action_transfer.report(),
         *request_transfer.report(),
+        *name_study.report(),
     ]

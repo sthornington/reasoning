@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The smaller routing change did better across all 576 parcel pairs.](#did-the-repaired-student-switch-records-on-new-problems)** It solved 353, up from 232. The stronger edit gained 45 pairs where the answer needed to change and lost 45 where it should stay the same. Both edits hurt inventory reasoning. The [earlier teacher comparison](#could-the-saved-weights-fix-the-reply-without-a-stopping-rule) uses different questions.
+**[One refitted row raised correct date requests from 55 to 163 of 216 on unseen names.](#could-one-row-recover-the-date-on-unseen-requests)** The same row copied from the larger student scored 27. All three files chose the same first token on every request. The [reasoning comparison](#did-the-repaired-student-switch-records-on-new-problems) still shows substantial gaps against the 120B teacher.
 
 ## How the student reached 712.7 MB
+
+**[The smaller routing change did better across all 576 parcel pairs.](#did-the-repaired-student-switch-records-on-new-problems)** It solved 353, up from 232. The stronger edit gained 45 pairs where the answer needed to change and lost 45 where it should stay the same. Both edits hurt inventory reasoning. The [earlier teacher comparison](#could-the-saved-weights-fix-the-reply-without-a-stopping-rule) uses different questions.
 
 **[The saved repair kept 54 of the teacher’s 88 parcel switches, up from 19 in the original compact student.](#could-the-saved-weights-fix-the-reply-without-a-stopping-rule)** It also lost 196 individual parcel answers and 112 inventory answers that the original student shared with the teacher. The experiment improved one part of record selection. It still failed all 40 complete parcel sets the teacher solved. The [search replay](#why-do-so-few-searches-start-with-a-measurement-lookup) shows where else the student loses useful decisions.
 
@@ -2809,6 +2811,27 @@ This is a 20.8% smaller deployment than the 2.28B parent. Average request time f
 | Twice the change | 321 | 297 | 115 | 52 | 2 | 19.04 |
 
 The fitted and double-strength files each lost 21 of the parent's complete sets and gained one. The first tokens were unchanged in both cases. The corrected model used 869.6 MB including the direct connection. Its 321 allowed first tokens included 127 of 128 when A meant yes and all 128 when B meant yes. When the prompt requested YES or NO, it opened with an allowed word only 66 times. On 56 of those 128 prompts it began with A or B. The [format test](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format) measures how many decisions can be recovered by raising the two word scores equally.
+
+### Could one row recover the date on unseen requests?
+
+**Yes. Refitting 2,816 existing weights raised correct date requests from 55 to 163 of 216.** The file stayed at 712,737,884 bytes. No source, name index, date or partial reply was provided to the decoder. The original answers repeated exactly when we restored the unedited file.
+
+We trained one projection on the compact student's activations at the three dates in each prompt and its three strongest competing positions. We also tested a different edit to three rows deciding whether to keep copying a name or stop. The 432 test prompts use 12 unseen name stems, two phrasings and three record orders. These related prompts share four groups of subjects. A correct reply must choose a source, supply the whole argument and stop.
+
+| Stored change | Correct dates of 216 | All three dates of 72 groups | Correct catalog requests of 216 |
+|---|---:|---:|---:|
+| Original | 55 | 0 | 48 |
+| Refit date selection | 163 | 38 | 48 |
+| Refit name length | 55 | 0 | 39 |
+| Both changes | 163 | 38 | 39 |
+| Wrong training targets for both | 0 | 0 | 19 |
+| Date projection copied from the 1.82B file | 27 | 0 | 48 |
+
+For the three-date score, the records stay fixed and the question asks for each exhibit in turn. The original student never got all three requests right. After refitting, date accuracy improved at every name length. One-token names went from 21 to 65 correct, two-token names from 17 to 51 and three-token names from 17 to 47. Each group has 72 questions.
+
+The date edit gained 117 correct requests and lost nine. It preserved the opening token on every prompt. The student chose the correct source for 185 date questions, so another 31 failed before date selection could help. The same catalog requests remained correct, although some wrong replies changed. The name edit gained six catalog replies and lost 15. No file got even one of the 72 three-token catalog requests right.
+
+These are **independent first requests**. Completing a search requires using the returned evidence, deciding when to stop looking and producing a grounded answer. We score those separately. [Training and single-request measurements](reports/cognition.md#can-the-student-select-a-date-and-stop-at-the-end-of-a-name) include the copied projection and wrong-target controls.
 
 ### Did the repaired student switch records on new problems?
 
