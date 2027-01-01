@@ -135,6 +135,7 @@ class RefreshTests(TestCase):
             month=SimpleNamespace(milestones=list, report=list),
             repeat_vectors=SimpleNamespace(milestones=list, report=list),
             subject=SimpleNamespace(milestones=list, report=list),
+            generated_fields=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

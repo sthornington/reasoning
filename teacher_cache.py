@@ -7,7 +7,9 @@ from pathlib import Path
 
 from memory_watch import FLOOR, GIB, available
 
-START = 8 * GIB
+# The GB10 driver can fail to allocate its initial context while the host
+# still reports ample reclaimable cache. Keep a margin before CUDA starts.
+START = 14 * GIB
 TARGET = 20 * GIB
 
 

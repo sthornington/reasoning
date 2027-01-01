@@ -1104,8 +1104,10 @@ def sequence_jobs():
                             import dense_three_span_trial as span_trial
                             import dense_three_stop as three_stop
                             import dense_three_stream_trial as streamed
+                            import dense_three_subject_apply as subject_apply
                             import dense_three_subject_capture as subject_map
                             import dense_three_subject_fit as subject_fit
+                            import dense_three_subject_generate as subject_generate
                             import dense_three_subject_local as subject_local
                             import dense_three_subject_month as subject_month
                             import dense_three_subject_pool as subject_pool
@@ -2504,6 +2506,8 @@ def sequence_jobs():
                                             yield subject_state.build()
                                             yield subject_state.job(new_states.CUTS[0])
                                             yield subject_local.job(new_states.CUTS[0])
+                                            yield subject_apply.build()
+                                            yield subject_apply.job(new_states.CUTS[0])
                                             yield from repeat_tests[2:7]
                                             yield from subject_tests[4:9]
                                             # Check autonomous searches before more supplied histories.
@@ -2513,6 +2517,9 @@ def sequence_jobs():
                                             yield from evidence_tests[10:19]
                                             yield from repeat_tests[7:14]
                                             yield from subject_tests[9:18]
+                                            yield subject_generate.reference()
+                                            field_jobs = list(subject_generate.jobs(new_states.CUTS[0]))
+                                            yield from field_jobs[:14]
                                             yield from repeat_month.jobs(new_states.CUTS[0])
                                             yield from subject_month.jobs(new_states.CUTS[0])
                                             yield from order_checks[6:11]
@@ -2533,6 +2540,7 @@ def sequence_jobs():
                                             yield from mean_tests[13:]
                                             yield from repeat_tests[14:]
                                             yield from subject_tests[18:]
+                                            yield from field_jobs[14:]
                                             yield single_calibration.job(new_states.CUTS[1])
                                             yield command_probe.job(new_states.CUTS[1])
                                             yield command_capture.job(new_states.CUTS[1])
@@ -2567,8 +2575,10 @@ def sequence_jobs():
                                             yield subject_pool.job(new_states.CUTS[1])
                                             yield subject_state.job(new_states.CUTS[1])
                                             yield subject_local.job(new_states.CUTS[1])
+                                            yield subject_apply.job(new_states.CUTS[1])
                                             yield from repeat_trial.jobs(new_states.CUTS[1])
                                             yield from subject_trial.jobs(new_states.CUTS[1])
+                                            yield from subject_generate.jobs(new_states.CUTS[1])
                                             yield from repeat_month.jobs(new_states.CUTS[1])
                                             yield from subject_month.jobs(new_states.CUTS[1])
                                             yield from recast_trial.jobs(new_states.CUTS[1])
