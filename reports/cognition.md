@@ -74463,6 +74463,66 @@ Earlier 384 prompts. Each measure counts teacher successes retained, then gained
 | relevant | 384 | 356 | 9 | 4 | 164 | 9 | 4 | 75 | 6 | 3 |
 | mirror | 384 | 342 | 6 | 15 | 150 | 6 | 15 | 65 | 3 | 10 |
 
+**Can the shortened model learn when its parent stops?** [Protocol](ACTIVATIONS.md#can-the-shortened-model-learn-when-its-parent-stops). Parent and child count how often stopping beat every other next token at 576 training continuations before the edit. Margins are medians. Error is the relative residual of the approximate fit after reopening the saved factors. Drift is its largest absolute predicted change on the 1,440 protected positions. Shift is the median predicted increase on continuations. Generation also changes normalization and rival logits.
+
+| File | Parent | Child | Parent margin | Child margin | Error | Drift | Shift |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| keep4 | 576 | 324 | 3.09157 | 0.11509 | 0.01375 | 0.00101 | 3.31888 |
+| keep7 | 576 | 0 | 3.09157 | -3.49387 | 0.00632 | 0.00056 | 7.23940 |
+
+Independent 24-token replies for keep4 on 384 previously studied prompts. Base and rollback reproduced the original tokens. Zero keeps the expanded adapter layout. Only complete replies count toward task success.
+
+| File | Allowed first | Correct first | Later invalid | Correct then invalid |
+|---|---:|---:|---:|---:|
+| base | 382 | 355 | 310 | 288 |
+| zero | 382 | 355 | 310 | 288 |
+| fit | 382 | 355 | 25 | 23 |
+| reverse | 382 | 355 | 377 | 350 |
+| twice | 382 | 355 | 0 | 0 |
+
+| File | Valid | Cutoff | Answers | Reversals | Four | Twelve |
+|---|---:|---:|---:|---:|---:|---:|
+| base | 72 | 99 | 67 | 19 | 5 | 0 |
+| zero | 72 | 99 | 67 | 19 | 5 | 0 |
+| fit | 357 | 0 | 332 | 145 | 66 | 16 |
+| reverse | 5 | 227 | 5 | 0 | 0 | 0 |
+| twice | 382 | 0 | 355 | 163 | 75 | 21 |
+
+Successes also achieved by the 120B teacher. The second table compares the fitted direction at unit strength against each reference on those successes.
+
+| File | Answers | Reversals | Four | Twelve |
+|---|---:|---:|---:|---:|
+| base | 67 | 19 | 5 | 0 |
+| zero | 67 | 19 | 5 | 0 |
+| fit | 329 | 142 | 63 | 14 |
+| reverse | 5 | 0 | 0 | 0 |
+| twice | 352 | 160 | 72 | 19 |
+
+| Reference | Measure | Gained | Lost |
+|---|---|---:|---:|
+| base | answer | 262 | 0 |
+| base | reversal | 123 | 0 |
+| base | four | 58 | 0 |
+| base | complete | 14 | 0 |
+| zero | answer | 262 | 0 |
+| zero | reversal | 123 | 0 |
+| zero | four | 58 | 0 |
+| zero | complete | 14 | 0 |
+| reverse | answer | 324 | 0 |
+| reverse | reversal | 142 | 0 |
+| reverse | four | 63 | 0 |
+| reverse | complete | 14 | 0 |
+
+Storage includes the direct connection. Timing includes repeats. Peak resident memory and allocated buffers are separate measures in MiB.
+
+| File | Layers | Parameters | Bytes | ms per request | RSS | GPU buffers | All buffers |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| base | 22 | 2,012,133,888 | 967,225,392 | 76.05 | 1249.6 | 1225.93 | 1405.70 |
+| zero | 22 | 2,012,224,000 | 967,405,616 | 76.28 | 1249.7 | 1226.11 | 1405.88 |
+| fit | 22 | 2,012,224,000 | 967,405,616 | 22.06 | 1249.6 | 1226.11 | 1405.88 |
+| reverse | 22 | 2,012,224,000 | 967,405,616 | 122.40 | 1249.7 | 1226.11 | 1405.88 |
+| twice | 22 | 2,012,224,000 | 967,405,616 | 20.64 | 1249.7 | 1226.11 | 1405.88 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

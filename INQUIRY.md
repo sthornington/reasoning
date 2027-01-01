@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[The 2.01B student matched the 2.28B parent’s total on a familiar test](#did-teaching-the-shorter-model-when-to-stop-recover-complete-answers) with an 11.9% smaller file.** Teaching it when to stop raised complete sets from five to 63 at the planned strength and 72 at double strength. The parent reached [72 sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18](#did-the-single-connection-work-on-fresh-problems), after broader training of [four layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help). The best smaller file lost one of the parent’s sets and gained another. The 120B teacher still solved 20 sets it missed. A [separate test with new inventory problems](#did-removing-the-distracting-signal-help-on-new-inventory-problems) exposed a shortcut in the parent.
+
 **[The 2.28B student retained 72 of the teacher’s 92 complete sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18 on the same problems](#did-the-single-connection-work-on-fresh-problems).** We trained four [layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help) on a wider range of teacher examples. At the same file size, the student retained 159 of 188 correct premise changes. This test reused familiar task templates. [Changing only an irrelevant count](#does-changing-only-the-irrelevant-number-change-the-answer) flipped 104 of 192 inventory answers. [Independent search remains a major gap](#did-the-connection-repair-independent-tool-use).
 
 **[The 2.28B student kept 18 of the 120B teacher’s 92 complete sets on a fresh draw, up from zero](#did-the-single-connection-work-on-fresh-problems).** A single connection from [layer 13](#does-separating-the-instruction-from-the-answer-code-help) raised correct premise changes from 17 to 59 of the teacher’s 188. The teacher had 768 tokens per prompt and the student had 24. The gains came from parcel comparisons and ordering. [A follow-up on saved activations](#what-went-wrong-on-inventory-and-routing) points to a way to improve the other two families.
@@ -2710,6 +2712,25 @@ The [controlled exchange](#where-did-the-useful-calculation-lose-its-effect) pre
 The removal test requires answering all four questions correctly when the quantity removed changes, then doing it again with a different number on the unused shelf. **Every file failed every such test.** The protected edit held the earlier total at 72 by gaining two teacher sets and losing two others. Restoring the original weights reproduced the original responses.
 
 The comparison isolates a real sensitivity in the weights. Reducing it can also make the model less willing to change its answer when the relevant quantity changes. The next test of a repair should require both kinds of behavior on the same problem.
+
+### Did teaching the shorter model when to stop recover complete answers?
+
+**The 2.01B file recovered 63 of the teacher's 92 complete sets at the planned strength, up from five. Doubling the correction recovered 72, matching the 2.28B parent's total.** One previously solved set was lost and one new set gained. The smaller file still missed 20 sets the 120B teacher solved.
+
+We [fitted one direction in the last feed-forward projection](ACTIVATIONS.md#can-the-shortened-model-learn-when-its-parent-stops) to reproduce the parent's preference for stopping after an answer. All 384 first tokens were identical across the shorter models. **The repair preserved the smaller model’s first choices and let it finish.** It required no forced stopping, output filter or second model during inference. Restoring the original weights reproduced every generated token.
+
+| Model or edit | Valid replies of 384 | Teacher answers of 380 | Premise changes of 188 | Sets of four of 92 | Sets of twelve of 28 | ms per request |
+|---|---:|---:|---:|---:|---:|---:|
+| Parent 2.28B | 384 | 351 | 159 | 72 | 19 | 24.26 |
+| Shortened 2.01B | 72 | 67 | 19 | 5 | 0 | 76.05 |
+| New layout, zero change | 72 | 67 | 19 | 5 | 0 | 76.28 |
+| Fitted correction | 357 | 329 | 142 | 63 | 14 | 22.06 |
+| Reversed correction | 5 | 5 | 0 | 0 | 0 | 122.40 |
+| Twice the correction | 382 | 352 | 160 | 72 | 19 | 20.64 |
+
+The saved correction added 90,112 parameters and 180,224 bytes to the four-block cut. The complete deployment, including the layer 13 connection, fell from 1,097.9 MB to 967.4 MB. The strongest result came from the secondary strength check. It took about 15% less time per request than the parent in these runs on the GB10. Timing includes repeat prompts. Both models use a custom runner and a 24-token allowance.
+
+These 384 questions share 32 previously inspected problems. The parent and the twice-strength file each lost one teacher-complete set of twelve that the other solved. The next [transfer comparison](ACTIVATIONS.md#does-the-stopping-repair-transfer-to-unfamiliar-decisions) changes both wording and problem structure. Tool use requires its own test.
 
 ### What survived removing four or seven whole blocks?
 

@@ -2,7 +2,9 @@
 
 import dense_three_bridge_report as br
 import dense_three_depth_report as depth
+import dense_three_finish_transfer as follow
 import dense_three_finish_trial as trial
+import dense_three_transfer_report as transfer
 from dense_channel_report import table
 from followups import row
 
@@ -14,6 +16,70 @@ def milestones():
     yield f.READY
     for key in f.CUTS:
         yield trial.marker(key, f.RESET)
+        yield follow.marker(key, f.RESET)
+
+
+def transferred(key):
+    if not follow.marker(key, f.RESET).is_file():
+        return []
+    follow.checked(key, f.RESET)
+    panel = follow.panel
+    z = panel.stage()
+    qs = z.questions()
+    records = {"parent": z.checked(c.BOTH)}
+    records.update((arm, follow.checked(key, arm)) for arm in follow.ORDER[:-1])
+    teacher = z.study().teacher()
+    target = None
+    if teacher.marker(panel.s.TEST).is_file():
+        rows = teacher.checked(panel.s.TEST)["rows"]
+        target = br.scoring.score(qs, rows, panel.FAMILIES)[1]["both"]
+    outcomes, overlap = [], []
+    for arm, (items, sec, _) in records.items():
+        raw, hits = br.scoring.score(qs, br.decode(qs, items), panel.FAMILIES)
+        n = len(items) + len(b.d.source.repeats(len(items)))
+        outcomes.append(
+            row(
+                arm,
+                depth.openings(qs, items)[1],
+                raw[1],
+                raw[2],
+                raw[3],
+                *transfer.counts(hits["both"])[:4],
+                f"{1000 * sec / n:.2f}",
+            )
+        )
+        if target is not None:
+            now = hits["both"] & target
+            if arm == "parent":
+                baseline = now
+            overlap.append(
+                row(
+                    arm,
+                    *transfer.counts(now)[:4],
+                    len(now - baseline),
+                    len(baseline - now),
+                )
+            )
+    if target is not None:
+        overlap.insert(0, row("120B", *transfer.counts(target)[:4], 0, 0))
+    return [
+        f"Transfer for {key} on 1,152 fresh prompts. The primary test is fit against zero. The parent uses the expanded connection at 2.28B. Each view has 96 sets of four, drawn from 32 problems. All requires the same complete set across every view. Restoring zero reproduced every token.",
+        "",
+        *table(
+            "File/Correct first/Valid/Correct/Reversals/Familiar/Words/Structure/All/ms per request",
+            outcomes,
+            1,
+        ),
+        *(
+            [
+                "Complete sets also solved by the 120B teacher. Gains and losses for students compare with the parent across the 288 individual sets, counting each view separately.",
+                "",
+                *table("File/Familiar/Words/Structure/All/Gained/Lost", overlap, 1),
+            ]
+            if overlap
+            else []
+        ),
+    ]
 
 
 def generated(key):
@@ -103,4 +169,5 @@ def report():
             "File/Parent/Child/Parent margin/Child margin/Error/Drift/Shift", rows, 1
         ),
         *(line for key in f.CUTS for line in generated(key)),
+        *(line for key in f.CUTS for line in transferred(key)),
     ]

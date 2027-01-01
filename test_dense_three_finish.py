@@ -1,5 +1,6 @@
 """Check isolation and rank scaling of the stopping repair."""
 
+import itertools
 from unittest import TestCase
 
 import dense_three_finish as f
@@ -51,3 +52,24 @@ class FinishTests(TestCase):
             self.assertIn("bridge.stage==3", code)
             self.assertNotIn("reply.push_back", code)
         self.assertRaises(ValueError, f.d.program, 9)
+
+    def test_transfer_controls_and_rollback(self):
+        from unittest.mock import patch
+
+        import dense_three_finish_transfer as x
+
+        jobs = list(x.jobs())
+        self.assertEqual(len(jobs), 8)
+        self.assertEqual(len({job.marker for job in jobs}), 8)
+        for i, key in enumerate(f.CUTS):
+            group = jobs[4 * i : 4 * i + 4]
+            self.assertEqual(
+                [job.marker for job in group], [x.marker(key, a) for a in x.ORDER]
+            )
+            for previous, job in itertools.pairwise(group):
+                self.assertIn(previous.marker, job.requires)
+            with patch.object(x.f, "deployment", side_effect=lambda k, a: (k, a)):
+                self.assertEqual(x.deployment(key, f.RESET), x.deployment(key, f.ZERO))
+                self.assertEqual(x.deployment(key, f.PLUS), (key, f.PLUS))
+                self.assertRaises(ValueError, x.deployment, key, f.MINUS)
+        self.assertLessEqual(x.panel.N + len(x.b.d.source.repeats(x.panel.N)), 1440)
