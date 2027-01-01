@@ -918,6 +918,8 @@ def sequence_jobs():
                             import dense_three_address_tools as address_evidence
                             import dense_three_address_trace as address_trace
                             import dense_three_address_trial as address_trial
+                            import dense_three_alphabet_tools as alphabet_tools
+                            import dense_three_alphabet_trial as alphabet
                             import dense_three_axis_trial as selector_axis
                             import dense_three_balance_trial as balance_trial
                             import dense_three_binding_external as binding_external
@@ -2367,12 +2369,17 @@ def sequence_jobs():
                                             compact_states = list(new_states.jobs())
                                             yield compact_states[0]
                                             yield from new_readers.jobs(new_states.CUTS[0])
+                                            yield alphabet.runner.job()
+                                            yield from alphabet.jobs(new_states.CUTS[0])
+                                            yield from alphabet_tools.jobs(new_states.CUTS[0])
                                             # Test the fixed selector on independent reasoning and tools before further language variants.
                                             for learner in relearn.fitted.CUTS:
                                                 yield from relearn.jobs(relearn.REPLAY, learner)
                                             yield from selector_transfer(selector_trials, selector_trials.trial.REPLAY)
                                             yield compact_states[1]
                                             yield from new_readers.jobs(new_states.CUTS[1])
+                                            yield from alphabet.jobs(new_states.CUTS[1])
+                                            yield from alphabet_tools.jobs(new_states.CUTS[1])
                                             yield from (j for j in compact_checks if j.key.startswith("absorb-reword-"))
                                             yield from budget_sessions
                                             yield from delivery_tools.jobs()

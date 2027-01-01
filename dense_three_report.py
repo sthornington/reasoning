@@ -5,6 +5,7 @@ import dense_three_absorb_report as deeper_cuts
 import dense_three_action_report as action_transfer
 import dense_three_address_report as address
 import dense_three_after_report as after_study
+import dense_three_alphabet_report as alphabet
 import dense_three_axis_report as selector_axis
 import dense_three_balance_report as balance
 import dense_three_binding_report as binding
@@ -225,6 +226,7 @@ def milestones():
     yield from block_tests.milestones()
     yield from paid_repair.milestones()
     yield from new_readers.milestones()
+    yield from alphabet.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -574,4 +576,5 @@ def report():
         *block_tests.report(),
         *paid_repair.report(),
         *new_readers.report(),
+        *alphabet.report(),
     ]

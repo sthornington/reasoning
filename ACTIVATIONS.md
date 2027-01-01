@@ -8931,3 +8931,25 @@ Collect the same four training descriptions of 1,536 decisions and 96 command in
 The source model for Aligned and Exchanged was itself trained with the 120B votes. No new teacher calls are needed to copy it. These are task-specific training targets. Test internal comparisons with the expected response alphabet supplied for scoring only. Withhold complete scenarios from the new fits in four folds. The 540 MB source saw all training scenarios, so the internal counts favor the source and its derivatives. Do not treat them as independent evidence of transfer.
 
 Run `dense_three_readapt_trial.py` through the campaign for the existing evaluation scenarios on both phrasings. Each reply is independent. No answer alphabet, comparison sign, model output or second prompt enters the deployed model. Reopen Frozen after the other variants, check every reply and trace against the opening run and compare to earlier matching physical trials wherever available. Check shared successes with the 120B teacher, gains and losses against Frozen and the 540 MB model, full reversals and complete sets. Report performance on both phrasings jointly. Compare Aligned to Exchanged to isolate the importance of matching the request. Separate a wrong or zero internal sign from failure to produce the required response with the correct sign. These development tasks still admit numerical shortcuts and cannot demonstrate general intelligence or tool conservation.
+
+### Can the smaller student learn which alphabet to use?
+
+Freeze the five comparison rows copied from the 540 MB responses in [the preceding experiment](#can-new-projections-recover-the-decision-after-pruning). At 515 MB the first comparison is the same in every condition. Repeat the design separately at 491 MB. These tests use the earlier development panels. The 515 MB results motivated the intervention.
+
+Fit two rows from the last prompt position at the normalized feed-forward input in block 13. Use one-hot format targets for words and letters. No correct choice or teacher answer enters this fit. A/B and reversed A/B have the same target. Reuse 1,536 training decisions in four descriptions. Withhold all variants of each scenario together for four-fold evaluation. Require the format to be correct in all four descriptions. Project the training activations away from the span of 96 command histories. Fit by ridge with the same relative penalty of 0.001. Verify these histories separately after float32 rounding.
+
+Use the frozen vocabulary and final normalization weights to find two minimum-norm output vectors. In a linear approximation before final RMS normalization, one increases the YES and NO scores together by 12 units, the other increases A and B together by 12. Hold both source-command scores and end-of-sequence fixed in that approximation. This exploratory gain was chosen before scoring generated replies. The actual normalization can change all logits. Use the current residual RMS to set the scale. Only the first output position receives the resulting rank-two residual. The decoder receives one prompt with no supplied format, forced output or vocabulary restriction. The existing tool mechanism remains in place.
+
+| Variant | Vectors attached to the two learned responses |
+|---|---|
+| Zero | Two zero vectors |
+| Requested | The corresponding word and letter vectors |
+| Common | The average of the two vectors for both responses |
+| Opposite | The two vectors exchanged |
+| Restore | Reload Zero and repeat every reply and trace |
+
+Common preserves the total boost in the linear approximation while removing the distinction between formats. All deployments add 11,264 float32 coefficients, or 45,056 bytes. Require the native comparison trace to match for all five treatments, exact rollback, and exact reproduction of the earlier aligned model by Zero on both existing descriptions. Score actual independent replies against the same teacher, including paired gains and losses, reversals, complete sets, and all three codes. Keep the 1,152 single-record transfer decisions separate. The intervention can change formatting or suppress a valid reply without improving the underlying decision.
+
+Build with `python3 -B dense_three_alphabet_runner.py`, fit with `./run-block-cut --alphabet-fit CUT` and run `dense_three_alphabet_trial.py CUT PANEL` under the local campaign. All activation records, learned projections and generated replies stay local.
+
+After the first 515 MB results, separate invalid replies by the first generated token. Count exact matches to the required token, the other token in the requested alphabet and all others. Use only full replies for retention. Test the same edit on the 240 existing evidence sessions with the original source and reading controls using `dense_three_alphabet_tools.py`. Compare Zero, Requested, Common and a repeat of Zero. Require restoration of complete requests, outputs and histories.

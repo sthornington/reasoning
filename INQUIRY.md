@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Refitting five rows recovered 89 of the teacher’s 478 correct evidence reversals across both phrasings.](#can-five-refitted-rows-rescue-the-515-mb-student)** The same 515 MB file with the old rows kept zero. The 540 MB model kept 160. Ordering, routes and parcels improved. Inventory stayed flat.
+**[A 45 KB edit raised the 515 MB student from 428 to 712 of the teacher’s 1,202 correct decisions across both phrasings.](#what-did-the-answer-format-hide-at-515-mb)** The same comparison produced more usable answers. The earlier 540 MB model kept 707, including 209 that the smaller model still missed.
 
 ## How the student reached 712.7 MB
+
+**[Refitting five rows recovered 89 of the teacher’s 478 correct evidence reversals across both phrasings.](#can-five-refitted-rows-rescue-the-515-mb-student)** The same 515 MB file with the old rows kept zero. The 540 MB model kept 160. Ordering, routes and parcels improved. Inventory stayed flat.
 
 **[Returning two groups to block 6 while preserving the 515 MB budget reduced shared teacher answers from 143 to 108 of 601.](#could-a-targeted-swap-protect-the-515-mb-model)** Some evidence reversals returned on familiar wording. None of those survived both phrasings. No tested block showed superior results on both removal and restoration.
 
@@ -3073,6 +3075,32 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### What did the answer format hide at 515 MB?
+
+**A 45,056-byte edit recovered 284 teacher successes under both phrasings without losing any of the previous 428.** The internal comparison stayed identical on every prompt. This is evidence that some of the drop after compression came from getting a decision into the requested format. It does not show a stronger underlying comparison.
+
+We trained two projections to predict whether a prompt requests words or letters. They use the same activation as the five decision rows. One direction in the last hidden state raises YES and NO together, the other raises A and B together. At inference the model sees only one prompt and can generate any token. The fit used the requested alphabet alone. The preceding comparison used supervision from the 120B teacher.
+
+| Teacher successes kept on both phrasings | Decisions | Evidence reversals | Eight decisions | All three codes |
+|---|---:|---:|---:|---:|
+| 120B teacher, short budget | 1,202 | 478 | 172 | 44 |
+| 565 MB, previous comparison | 834 | 236 | 46 | 6 |
+| 540 MB, previous comparison | 707 | 160 | 19 | 1 |
+| 515 MB, no output change | 428 | 89 | 8 | 0 |
+| 515 MB, boost both alphabets equally | 472 | 110 | 14 | 0 |
+| 515 MB, learned format | 712 | 179 | 22 | 0 |
+| 515 MB, swap the two output directions | 0 | 0 | 0 | 0 |
+
+**The format choice mattered.** Relative to the equal boost, it retained 240 more teacher answers and 69 more reversals. The wrong direction yielded no valid replies under either phrasing. Against the unchanged 515 MB comparison the gains were 30 parcel, 80 inventory, 112 ordering and 62 route answers. The exploratory 95% interval for the total gain was 239 to 331. These are development scenarios that informed the experiment, with eight scenarios per task. A complete set includes overlapping decisions.
+
+**Similar totals still conceal losses.** The new file retained 498 of the 540 MB version’s 707 successes, lost 209 and added 214. The net difference of five has a 95% interval of −74 to +87. The wider files have yet to receive the same format edit. On familiar wording alone the new student answered 1,239 of 1,536 correctly, six more than the teacher. It still missed 195 that the teacher solved. Requiring both wordings leaves 490 of 1,202 teacher decisions missing.
+
+**Where the next error occurs.** On reworded prompts, invalid answers fell from 623 to 247. All 247 started with a token from the requested pair. In 184 cases the first token was correct but the full response failed. We give these replies zero credit. A follow-up should test when to stop without truncating longer work or tool calls.
+
+**Transfer to single-record questions was limited.** Without any refitting, the projection increased valid replies from 775 to 1,065 and correct replies from 408 to 558 of 1,152. It retained 413 of the teacher’s 848 answers, gaining 96 and losing none relative to the zero change. But the comparison itself had the correct sign on just 602 prompts. The model kept 27 of 280 teacher reversals, eight of 113 sets covering both directions, and none of 29 sets across all three codes. Even perfect delivery of those signs would leave a large reasoning gap.
+
+The new file contains 1,102,855,424 body and adapter parameters plus a 1,036,324-byte comparison and output projection. Total size is 515,256,100 bytes. The runner reported 759.45 MiB on device and 14.94 to 16.46 ms per input including repeats and traces. Restoring the zero edit reproduced every baseline reply and signal. See the [measurements](reports/cognition.md#can-the-smaller-student-learn-which-alphabet-to-use) and [intervention protocol](ACTIVATIONS.md#can-the-smaller-student-learn-which-alphabet-to-use).
 
 ### Can five refitted rows rescue the 515 MB student?
 
