@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[One weight row raised correct verdicts from 38 to 62 in 78 assisted cases with the right values located.](#what-did-one-comparison-row-recover)** The 515 MB student finished only four searches independently. The [491 MB comparison](#did-the-answer-format-repair-transfer-to-491-mb) retained 877 of 1,202 teacher successes under both phrasings, with a large gap on separate problems.
+**[The 515 MB student improved from 12 to 63 correct first requests.](#can-the-student-finish-a-request-on-its-own)** Only six searches matched the teacher’s 188 successes. On separate [two-record decisions](#did-the-answer-format-repair-transfer-to-491-mb), a 491 MB model preserved 877 of 1,202 teacher successes under both phrasings.
 
 ## How the student reached 712.7 MB
+
+**[One weight row raised correct verdicts from 38 to 62 in 78 assisted cases with the right values located.](#what-did-one-comparison-row-recover)** The 515 MB student finished only four searches independently. The [491 MB comparison](#did-the-answer-format-repair-transfer-to-491-mb) retained 877 of 1,202 teacher successes under both phrasings, with a large gap on separate problems.
 
 **[The 491 MB student kept 877 of 1,202 teacher decisions across two phrasings.](#did-the-answer-format-repair-transfer-to-491-mb)** A 45 KB format correction recovered 500 decisions. On a separate single-record test it kept 403 of 848. [A command-label error](#did-the-decoder-know-how-to-write-the-answer) hid serious weaknesses in selecting evidence and comparing values.
 
@@ -3083,6 +3085,25 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Can the student finish a request on its own?
+
+**Rewriting 20 rows that control the rest of the request raised correct first calls from 12 to 63 out of 192. Only six searches matched the teacher's successful use of the tools, up from four.** The 515 MB student kept two of its earlier successes, lost two and gained four. A seventh grounded answer used an unnecessary call. On the 48 reading controls, the same edit increased unnecessary lookups from 14 to 24. No edit solved a reading control with the required response and no calls.
+
+| Weights changed | Correct first call / 192 | Grounded answer / 192 | Exact search / 192 | Teacher successes lost / 188 | Unneeded calls on reading / 48 |
+|---|---:|---:|---:|---:|---:|
+| None | 12 | 4 | 4 | 184 | 14 |
+| Three opening rows | 16 | 0 | 0 | 188 | 2 |
+| Twenty continuation rows | 63 | 7 | 6 | 182 | 24 |
+| Both | 64 | 2 | 1 | 187 | 13 |
+| Both with matched differences | 5 | 0 | 0 | 188 | 3 |
+| Both with source rows exchanged | 11 | 0 | 0 | 188 | 11 |
+
+The direct 120B teacher solved 188 searches and all 48 reading controls. Exact search requires the right calls in order with no extras, a supported verdict, the correct evidence identifier and the right value. The same student reproduced its original sessions on rollback. All edits kept the same deployment size.
+
+**Choosing the tool explains only part of the failure.** In the 144 cases requiring a catalog lookup first, the original student started with the right tool 114 times and finished the exact request just 11 times. Supplying the tool raised that to 12. With a fixed two-token name schedule it reached 121. Trying all three lengths and taking whichever worked reached 139. That last number uses the answer to choose among attempts and earns no independent credit. Even with a full date schedule the model got only 24 of 48 date requests right.
+
+On separate synthetic histories the joint edit raised correct opening actions from 62 to 90 out of 120 earthquake questions. It still failed all 120 rainfall openings. The next test matches histories across topics and edits the detector and action rows separately. [See the measurements](reports/cognition.md#is-the-first-failure-choosing-the-source-or-finishing-the-request) and [the transfer test](ACTIVATIONS.md#does-matching-activations-across-topics-improve-tool-use).
 
 ### Did preventing premature stops improve the answer?
 

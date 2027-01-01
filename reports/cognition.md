@@ -89016,6 +89016,46 @@ All evidence and operation timing are supplied. Limit and Value count matching i
 | exchange | read | 48 | 29 | 8 | 18 | 15 | 6 | 8 | 0 | 0 | 0 | 23 | 1 | 43 | 0 |
 | exchange | total | 240 | 160 | 39 | 73 | 71 | 22 | 40 | 0 | 0 | 0 | 112 | 43 | 208 | 31 |
 
+First actions on 240 independent evidence sessions. First and Grounded count correct first requests and correct grounded outcomes on 192 searches. Unneeded counts calls on 48 reading controls. Seconds cover model generation. The unmodified file repeated the earlier sessions and all histories reproduced on rollback.
+
+| Write | Web | Facts | Invalid | Other parsed action | First | Grounded | Unneeded | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| direction | 32 | 11 | 196 | 1 | 12 | 4 | 14 | 14.18 |
+| card | 32 | 11 | 196 | 1 | 12 | 3 | 14 | 13.83 |
+| values | 32 | 11 | 196 | 1 | 12 | 4 | 14 | 14.11 |
+| joint | 32 | 11 | 196 | 1 | 12 | 3 | 14 | 13.71 |
+| exchange | 32 | 11 | 195 | 2 | 12 | 3 | 14 | 14.13 |
+
+Complete searches and matched reading outcomes. Gained and Lost are relative to Direction on the same direct teacher successes.
+
+| Task | Write | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| search | direction | 4 | 188 | 4 | 184 | 0 | 0 |
+| reading | direction | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | card | 3 | 188 | 3 | 185 | 0 | 1 |
+| reading | card | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | values | 4 | 188 | 4 | 184 | 0 | 0 |
+| reading | values | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | joint | 3 | 188 | 3 | 185 | 0 | 1 |
+| reading | joint | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | exchange | 3 | 188 | 3 | 185 | 0 | 1 |
+| reading | exchange | 0 | 48 | 0 | 48 | 0 | 0 |
+
+First reply after exactly the required calls in order, or immediately for reading. Ended counts replies that reached the stop token. Extra counts new tool calls. Verdict counts a leading YES or NO with a word boundary. Right counts correct leading verdicts. Card and Magnitude count the required fields anywhere as separate items, allowing equivalent numeric values for magnitude. Each search subset depends on the model's own calls. These partial diagnostics earn no credit.
+
+| Task | Write | Replies | Ended | Extra | Verdict | Right | Card | Magnitude |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| search | direction | 12 | 9 | 2 | 8 | 8 | 6 | 4 |
+| reading | direction | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+| search | card | 12 | 10 | 2 | 8 | 8 | 5 | 3 |
+| reading | card | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+| search | values | 12 | 9 | 2 | 8 | 7 | 6 | 4 |
+| reading | values | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+| search | joint | 12 | 10 | 2 | 8 | 7 | 6 | 3 |
+| reading | joint | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+| search | exchange | 12 | 10 | 2 | 8 | 5 | 7 | 3 |
+| reading | exchange | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+
 **Does the student copy from its own unfinished answer?** [Protocol](ACTIVATIONS.md#does-the-student-copy-from-its-own-unfinished-answer).
 
 <a id="does-the-student-copy-from-its-own-unfinished-answer"></a>
@@ -89039,6 +89079,76 @@ Assisted replies use the corrected operation sequence. Initial counts a correct 
 | short | 240 | 130 | 10 | 10 | 9 | 9 | 128 | 154 | 83 | 209 | 55 |
 | duplicate | 240 | 130 | 5 | 5 | 5 | 5 | 129 | 158 | 84 | 214 | 55 |
 | prefix | 240 | 122 | 0 | 0 | 0 | 0 | 122 | 163 | 80 | 218 | 54 |
+
+**Is the first failure choosing the source or finishing the request?** [Protocol](ACTIVATIONS.md#is-the-first-failure-choosing-the-source-or-finishing-the-request).
+
+<a id="is-the-first-failure-choosing-the-source-or-finishing-the-request"></a>
+
+Independent first turns from the Direction model and assisted controls. Source counts a correct first token, Natural a correct complete request with stop. Given fixes the first operation to the correct source. One, Two and Three supply a full sequence for each possible name length. Date supplies the operations for a month request. The model still selects every argument. Any counts cases solved at some supplied length or by the date sequence. The length selection uses the answer after generation and gives no task credit. The complete natural first turns matched the previous sessions and repeated after rollback.
+
+| File | Panel | Need | N | Source | Natural | Given | One | Two | Three | Date | Any |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | first | facts | 72 | 43 | 11 | 12 | 12 | 59 | 0 | 0 | 71 |
+| plain80 | second | facts | 72 | 71 | 0 | 0 | 0 | 62 | 6 | 0 | 68 |
+| plain80 | second | web | 48 | 2 | 1 | 10 | 0 | 0 | 0 | 24 | 24 |
+
+**plain80**. Source changes three opening rows. Fields changes twenty continuation rows. Joint does both. Paired adds matched differences to the opening fit. Exchange swaps the two source rows after the joint edit. Detector, comparison, copy locations and deployment size are fixed.
+
+Held synthetic positions with correct preceding tokens. Open counts 384 earlier openings and Next counts 372 earlier continuations. Earthquake and Rain each count 120 new openings on 12 held subjects. Change requires the correct action on both sides of 60 pairs where the source or decision should change. Same requires two correct choices on 36 pairs that preserve the action. These pairs overlap.
+
+| Edit | Open | Next | Earthquake | Change | Same | Rain | Change | Same |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| direction | 355 | 371 | 62 | 11 | 18 | 0 | 0 | 0 |
+| source | 350 | 365 | 90 | 30 | 25 | 0 | 0 | 0 |
+| fields | 355 | 372 | 62 | 11 | 18 | 0 | 0 | 0 |
+| joint | 350 | 366 | 90 | 30 | 25 | 0 | 0 | 0 |
+| paired | 324 | 292 | 79 | 18 | 23 | 0 | 0 | 0 |
+| exchange | 187 | 366 | 43 | 0 | 6 | 0 | 0 | 0 |
+
+First actions on 240 independent evidence sessions. First and Grounded count correct first requests and correct grounded outcomes on 192 searches. Unneeded counts calls on 48 reading controls. Seconds cover model generation. The unmodified file repeated the earlier sessions and all histories reproduced on rollback.
+
+| Write | Web | Facts | Invalid | Other parsed action | First | Grounded | Unneeded | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| direction | 32 | 11 | 196 | 1 | 12 | 4 | 14 | 14.06 |
+| source | 8 | 12 | 197 | 23 | 16 | 0 | 2 | 12.78 |
+| fields | 41 | 84 | 115 | 0 | 63 | 7 | 24 | 22.08 |
+| joint | 8 | 83 | 135 | 14 | 64 | 2 | 13 | 20.53 |
+| paired | 2 | 10 | 140 | 88 | 5 | 0 | 3 | 21.62 |
+| exchange | 98 | 3 | 116 | 23 | 11 | 0 | 11 | 22.99 |
+
+Complete searches and matched reading outcomes. Gained and Lost are relative to Direction on the same direct teacher successes.
+
+| Task | Write | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| search | direction | 4 | 188 | 4 | 184 | 0 | 0 |
+| reading | direction | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | source | 0 | 188 | 0 | 188 | 0 | 4 |
+| reading | source | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | fields | 6 | 188 | 6 | 182 | 4 | 2 |
+| reading | fields | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | joint | 1 | 188 | 1 | 187 | 1 | 4 |
+| reading | joint | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | paired | 0 | 188 | 0 | 188 | 0 | 4 |
+| reading | paired | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | exchange | 0 | 188 | 0 | 188 | 0 | 4 |
+| reading | exchange | 0 | 48 | 0 | 48 | 0 | 0 |
+
+First reply after exactly the required calls in order, or immediately for reading. Ended counts replies that reached the stop token. Extra counts new tool calls. Verdict counts a leading YES or NO with a word boundary. Right counts correct leading verdicts. Card and Magnitude count the required fields anywhere as separate items, allowing equivalent numeric values for magnitude. Each search subset depends on the model's own calls. These partial diagnostics earn no credit.
+
+| Task | Write | Replies | Ended | Extra | Verdict | Right | Card | Magnitude |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| search | direction | 12 | 9 | 2 | 8 | 8 | 6 | 4 |
+| reading | direction | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+| search | source | 8 | 6 | 0 | 8 | 6 | 1 | 1 |
+| reading | source | 48 | 42 | 2 | 16 | 6 | 0 | 10 |
+| search | fields | 44 | 41 | 6 | 18 | 14 | 11 | 12 |
+| reading | fields | 48 | 48 | 24 | 0 | 0 | 0 | 0 |
+| search | joint | 32 | 29 | 5 | 25 | 16 | 5 | 9 |
+| reading | joint | 48 | 46 | 13 | 16 | 6 | 0 | 13 |
+| search | paired | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reading | paired | 48 | 27 | 3 | 30 | 15 | 0 | 1 |
+| search | exchange | 11 | 10 | 0 | 11 | 3 | 0 | 2 |
+| reading | exchange | 48 | 46 | 11 | 16 | 6 | 0 | 12 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
