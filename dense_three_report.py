@@ -3,6 +3,7 @@
 import dense_scale_transfer_report as scoring
 import dense_three_address_report as address
 import dense_three_balance_report as balance
+import dense_three_binding_report as binding
 import dense_three_boundary_report as boundary
 import dense_three_bridge_report as bridge
 import dense_three_card_report as card
@@ -66,6 +67,7 @@ def milestones():
     yield from compare.milestones()
     yield from compare_repeat.milestones()
     yield from span.milestones()
+    yield from binding.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -335,4 +337,5 @@ def report():
         *compare.report(),
         *compare_repeat.report(),
         *span.report(),
+        *binding.report(),
     ]

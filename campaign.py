@@ -902,6 +902,10 @@ def sequence_jobs():
                             import dense_three_address_trace as address_trace
                             import dense_three_address_trial as address_trial
                             import dense_three_balance_trial as balance_trial
+                            import dense_three_binding_external as binding_external
+                            import dense_three_binding_fit as binding_fit
+                            import dense_three_binding_trace as binding_trace
+                            import dense_three_binding_trial as binding_trial
                             import dense_three_boundary as three_boundary
                             import dense_three_bridge as three_bridge
                             import dense_three_bridge_tools as bridge_tools
@@ -2016,8 +2020,14 @@ def sequence_jobs():
                                             yield from span_trace.jobs()
                                             yield span_fit.job()
                                             yield from compare_repeat.jobs()
+                                            yield from binding_trace.jobs()
+                                            yield binding_fit.job()
+                                            bindings = list(binding_trial.jobs())
+                                            yield from bindings[:2]
                                             yield from span_trial.jobs()
                                             yield span_teacher.job()
+                                            yield from bindings[2:]
+                                            yield from binding_external.jobs()
                                             yield from repeats_command.jobs()
                                             yield from card_surgery.jobs()
                                             yield from deletions[4:]

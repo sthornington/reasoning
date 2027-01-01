@@ -75123,8 +75123,69 @@ Short answers compared with the zero-gain student. Changed and Valid cover 384. 
 | Original | 1 | 12 | 12 | 12 | 12 | 0 | 0 |
 | Original | 2 | 126 | 119 | 119 | 0 | 119 | 76 |
 | Original | 3 | 6 | 6 | 0 | 0 | 0 | 0 |
+| prior | 1 | 12 | 12 | 12 | 12 | 0 | 0 |
+| prior | 2 | 126 | 119 | 119 | 0 | 119 | 69 |
+| prior | 3 | 6 | 6 | 0 | 0 | 0 | 0 |
+| source | 1 | 12 | 12 | 12 | 12 | 0 | 0 |
+| source | 2 | 126 | 125 | 125 | 0 | 125 | 48 |
+| source | 3 | 6 | 6 | 0 | 0 | 0 | 0 |
+| fields | 1 | 12 | 12 | 12 | 12 | 0 | 0 |
+| fields | 2 | 126 | 119 | 119 | 84 | 35 | 11 |
+| fields | 3 | 6 | 6 | 0 | 0 | 0 | 0 |
+| joint | 1 | 12 | 12 | 12 | 12 | 0 | 0 |
+| joint | 2 | 126 | 125 | 125 | 57 | 58 | 1 |
+| joint | 3 | 6 | 6 | 0 | 0 | 0 | 0 |
 
 Prior includes the task detector and source refit. Source replaces three action rows. Fields replaces twenty rows for generating arguments, formatting and stopping. Joint combines them. All use 1,815,547,392 parameters and 870,546,524 bytes before runner code. On development inputs the new rows selected 960 of 960 opening actions and 1104 of 1,104 continuation positions. They fired on 0 of 1,632 unrelated positions. The second and third name tokens were selected on 32 of 32 and 16 of 16 training prefixes.
+
+Autonomous evidence sessions for the longer arguments. Base is the original reference for all changes. Searches and readings count retained successes among 188 and 48 solved by the teacher. Earlier stops compare the first reply on all 240 prompts with Base. Reloading Base reproduced the original trajectories.
+
+| File | Search | Gained | Lost | Reading | Gained | Lost | Earlier stops | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| prior | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 24.42 |
+| source | 0 | 0 | 0 | 17 | 14 | 2 | 15 | 23.66 |
+| fields | 8 | 8 | 0 | 7 | 2 | 0 | 6 | 34.42 |
+| joint | 11 | 11 | 0 | 20 | 16 | 1 | 0 | 28.92 |
+
+First failure on a previously successful search. Opening, Request, Sequence and Solved count cumulative progress on the teacher's 188 successes. Request includes the argument. Sequence requires all necessary requests in order. The remaining columns divide losses relative to Original into mutually exclusive groups. Second includes a missing or incorrect second request. Extra is a needless call after the required sequence. Invalid includes timeouts. Answer is a parsed but incorrect final decision or supporting detail.
+
+| Edit | Opening | Request | Sequence | Solved | Source | Argument | Second | Extra | Invalid | Answer |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| prior | 171 | 31 | 25 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| source | 158 | 22 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| fields | 171 | 115 | 65 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint | 158 | 78 | 39 | 11 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Can we remove a preference for a record without losing the requested name?** [Protocol](ACTIVATIONS.md#can-we-remove-a-preference-for-a-record-without-losing-the-requested-name). Development only. Joint uses the existing pointer. Plain retrains one column on 288 contexts. Remove subtracts the component that favors a record across requests. Add reverses that change and Permuted shuffles its channels. All three edits have the same length relative to Plain. Bias measures the root mean square of the centered score averaged across requests. Signal measures the mean requested score above the three-record average.
+
+| Head | Locations | Triples | Bias | Signal | Edit norm |
+|---|---:|---:|---:|---:|---:|
+| joint | 288 | 96 | 1.1375 | 6.2635 | 12.4969 |
+| plain | 288 | 96 | 1.0978 | 6.2138 | 0.0000 |
+| remove | 288 | 96 | 0.0037 | 1.8395 | 32.2663 |
+| add | 288 | 96 | 2.1952 | 10.5882 | 32.2663 |
+| permuted | 288 | 96 | 1.0579 | 6.2171 | 32.2663 |
+
+Only the earlier comparison is ready. Other edits await restoration. Prior reproduced the earlier 192 decisions and 384 reasoning replies. Each new domain has 432 prompts from 12 groups of names. Start counts correct card locations before decoding. Exact requires the whole correct reply. Subsequent columns partition errors by first divergence. Opening covers the first two tokens. During the card, Key chose another input position, Generated chose a position in the reply, Field selected the wrong coordinate or none, Gate suppressed the head, and Logit retained the ordinary token despite a correct copy proposal. After covers errors following a correct card.
+
+| Head | Domain | Start | Exact | Opening | Key | Generated | Field | Gate | Logit | After |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| prior | Quakes | 432 | 369 | 38 | 0 | 0 | 25 | 0 | 0 | 0 |
+| prior | Rain | 428 | 210 | 139 | 4 | 1 | 26 | 0 | 0 | 52 |
+| prior | Earlier | 170 | 154 | 0 | 22 | 0 | 16 | 0 | 0 | 0 |
+
+Triple requires changing just the requested subject across all three records. Twelve requires all three subjects under both instructions on both sides of the threshold. One, Two and Three divide correct replies by requested name length in the question. Each length has 144 prompts.
+
+| Head | Domain | Full | Triple | Twelve | One | Two | Three |
+|---|---|---:|---:|---:|---:|---:|---:|
+| prior | Quakes | 369 | 102 | 18 | 116 | 132 | 121 |
+| prior | Rain | 210 | 25 | 1 | 66 | 76 | 68 |
+
+Reasoning guard on the previous 384 replies. Changed compares to the smaller student with the command head disabled. Gains and losses compare against the same reference within teacher successes. Time per request and process RSS in MiB cover the 1,440 prompts, repeated requests and diagnostic recording.
+
+| Head | Changed | Valid | Answers | Gained | Lost | Reversals | Gained | Lost | Four | Gained | Lost | ms per request | RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| prior | 0 | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 | 68.53 | 1158.1 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
