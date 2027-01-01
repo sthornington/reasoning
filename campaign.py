@@ -1012,6 +1012,7 @@ def sequence_jobs():
                             import dense_three_refold as refold
                             import dense_three_refold_trace as refold_trace
                             import dense_three_refold_trial as refold_trial
+                            import dense_three_relearn_trial as relearn
                             import dense_three_repetition as repeats_command
                             import dense_three_replication as three_replication
                             import dense_three_request_trace as request_trace
@@ -2292,6 +2293,10 @@ def sequence_jobs():
                                             yield prompt_history.plan.job()
                                             yield prompt_history.export_job()
                                             yield from prompt_history.jobs(prompt_history.CROSS)
+                                            yield from relearn.fitted.cap.jobs()
+                                            for learner in relearn.fitted.CUTS:
+                                                yield relearn.fitted.job(learner)
+                                                yield from relearn.jobs(relearn.CROSS, learner)
                                             yield from budget_sessions
                                             yield from delivery_tools.jobs()
                                             yield from late_repair.jobs(late_repair.TOOLS)
@@ -2300,6 +2305,8 @@ def sequence_jobs():
                                             yield from sketches.jobs(sketches.TOOLS)
                                             yield from narrow_trials.jobs(narrow_trials.TOOLS)
                                             yield from prompt_history.jobs(prompt_history.TOOLS)
+                                            for learner in relearn.fitted.CUTS:
+                                                yield from relearn.jobs(relearn.TOOLS, learner)
                                             yield from early_masks.jobs(early_masks.CROSS)
                                             yield streamed.pilot.job()
                                             yield first_block.stop.job()
@@ -2318,6 +2325,8 @@ def sequence_jobs():
                                             yield from sketches.jobs(sketches.REPLAY)
                                             yield from narrow_trials.jobs(narrow_trials.REPLAY)
                                             yield from prompt_history.jobs(prompt_history.REPLAY)
+                                            for learner in relearn.fitted.CUTS:
+                                                yield from relearn.jobs(relearn.REPLAY, learner)
                                             yield from streamed.jobs(streamed.REPLAY)
                                             yield from removal_transfer.jobs(removal_transfer.KNOWN)
                                             yield from removal_transfer.jobs(removal_transfer.CHANGED)

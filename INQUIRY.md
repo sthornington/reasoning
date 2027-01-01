@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Protecting the first block raised the 565.48 MB score from 3 to 42 out of 96.](#did-protecting-the-first-block-preserve-the-decision)** The student solved both sides of just one of 48 decisive input changes. [A smaller cut](#does-the-small-physical-cut-hold-up-on-all-1536-decisions) held up better, saving about 1% of the deployment.
+**[Measuring the whole prompt raised the 565.48 MB student from 686 to 738 correct answers.](#did-measuring-the-whole-prompt-protect-reasoning)** It kept none of the teacher’s 191 complete sets. [Replacing eight existing rows](#can-the-smaller-student-relearn-the-comparison) improved agreement with the intact student on all three cuts in calibration.
 
 ## How the student reached 712.7 MB
+
+**[Protecting the first block raised the 565.48 MB score from 3 to 42 out of 96.](#did-protecting-the-first-block-preserve-the-decision)** The student solved both sides of just one of 48 decisive input changes. [A smaller cut](#does-the-small-physical-cut-hold-up-on-all-1536-decisions) held up better, saving about 1% of the deployment.
 
 **[The 583.69 MB repair kept all 776 answers the original student and teacher got right and added six.](#does-the-small-physical-cut-hold-up-on-all-1536-decisions)** The teacher solved all four of the student’s lost answers when given extra thinking time. Against that stronger target the repair kept 982 of 1,521 successes. The size saving was 1%.
 
@@ -3027,6 +3029,42 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did measuring the whole prompt protect reasoning?
+
+**At both sizes, measuring earlier words helped us choose which channels to keep. The student still rarely changed its mind when the evidence changed.** The comparison below holds deployment size and the number of cuts per block fixed within each group. All cuts protect the first block. Each model generated its own replies.
+
+| Selection | MB | Right of 1,536 | Kept of 1,240 | Changed correctly of 502 | Complete of 191 |
+|---|---:|---:|---:|---:|---:|
+| Intact student | 589.68 | 995 | 776 | 234 | 43 |
+| Random within blocks | 565.48 | 634 | 488 | 39 | 0 |
+| Final position | 565.48 | 686 | 606 | 19 | 0 |
+| Whole prompt | 565.48 | 738 | 610 | 35 | 0 |
+| Random within blocks | 540.35 | 53 | 49 | 0 | 0 |
+| Final position | 540.35 | 471 | 352 | 21 | 0 |
+| Whole prompt | 540.35 | 550 | 441 | 33 | 0 |
+
+Right includes every correct answer. The last three columns count successes shared with the short-budget 120B teacher. A change requires correct answers before and after the decisive input changes. Complete requires eight linked answers, including cases where the same change is irrelevant. The longer-budget teacher solved 1,521 questions. The two whole-prompt files kept 732 and 536 of those successes.
+
+At 565.48 MB, measuring earlier positions bought 52 more correct answers than measuring the last position alone. The net gain on teacher successes was only four. Random selection even preserved four more correct changes than whole-prompt selection. Redistributing the 26 cuts across blocks kept two complete sets but just 425 individual teacher successes.
+
+The same pattern of higher individual scores held on the 12 scenarios outside the CPU pilots. Of 576 answers, whole-prompt selection scored 280 versus 260 at 565.48 MB and 211 versus 189 at 540.35 MB. These are correlated decisions from the same panel. They show how to reduce damage, with a large gap still to close.
+
+[Matched trials, longer teacher budget, memory and latency](reports/cognition.md#does-protecting-earlier-prompt-positions-improve-real-cuts)
+
+### Can the smaller student relearn the comparison?
+
+We replaced eight rows already present in the student’s comparison file. The student has to infer the intact comparison from its own altered inputs. Each edit uses the same storage as the corresponding unedited cut.
+
+| Model | Intact sign before | Fit eight coordinates | Fit signed sum | Teacher outputs | Teacher intervention | Reversed control |
+|---|---:|---:|---:|---:|---:|---:|
+| 565.48 MB final position | 574 | 801 | 779 | 789 | 797 | 729 |
+| 565.48 MB whole prompt | 580 | 806 | 780 | 795 | 793 | 752 |
+| 540.35 MB final position | 581 | 737 | 730 | 729 | 727 | 674 |
+
+Each count measures agreement with the intact student on 1,152 calibration questions, with whole scenarios held out of each repair fit. The intact student saw these questions during training. Fitting eight coordinates led all three comparisons. Using the 120B teacher’s intervention did better than reversing its direction on half the problems, but did not improve on fitting the intact student. A matching sign can still produce the wrong answer. The decisive tests require independent generation and rollback.
+
+[Reconstruction and independent trials](reports/cognition.md#can-eight-existing-rows-recover-the-comparison-after-a-physical-cut)
 
 ### Did protecting the first block preserve the decision?
 

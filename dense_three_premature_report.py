@@ -266,6 +266,15 @@ def allocation():
     ]
 
 
+def linked(qs, hits):
+    right = {
+        (q.group, q.code, q.direction, q.side) for i, q in enumerate(qs) if i in hits
+    }
+    pairs = {(g, c, r) for g, c, r, s in right if (g, c, r, 1 - s) in right}
+    sets = {(g, c) for g, c, r in pairs if (g, c, 1 - r) in pairs}
+    return pairs, sets
+
+
 def exchanges():
     if not swap.READY.exists():
         return []
@@ -274,7 +283,10 @@ def exchanges():
     qs = [move.data.questions()[i] for i in idx]
     teacher = move.data.reference().checked()["rows"]
     target = previous.hits(qs, [(teacher[i][1], teacher[i][3]) for i in idx])
-    rows = []
+    rows, overlaps = [], []
+    intact = swap.checked(swap.BASE)[0]
+    original = scores(qs, intact)[0]
+    ref_pairs, ref_sets = linked(qs, original)
     for a in swap.ORDER[:-1]:
         recipient = swap.ARMS[a][0]
         old = move.stage().results(recipient)[0]
@@ -282,6 +294,23 @@ def exchanges():
         base = scores(qs, old)[0]
         hits, valid, stop = scores(qs, raw)
         summary = paired(qs, [(s, t[-1] == probe.STOP) for t, s in raw])
+        pairs, sets = linked(qs, hits)
+        if len(pairs) != summary[0] or len(sets) != summary[8]:
+            raise ValueError("Inconsistent linked answers")
+        overlaps.append(
+            row(
+                a,
+                len(ref_pairs & pairs),
+                len(ref_pairs - pairs),
+                len(pairs - ref_pairs),
+                len(ref_sets & sets),
+                len(ref_sets - sets),
+                len(sets - ref_sets),
+                len(original - hits),
+                len(hits - original),
+                sum(x == y for x, y in zip(raw, intact, strict=True)),
+            )
+        )
         rows.append(
             row(
                 a,
@@ -307,5 +336,12 @@ def exchanges():
             "Swap/Recipient/Right/Kept/Gained/Lost/Valid/Stop/Input/Rule/Four/Changed",
             rows,
             2,
+        ),
+        "Identity check relative to the intact student. Pairs require both sides of a decisive input change. Sets also require both rules. New and Lost compare exact cases. Same counts identical token records.",
+        "",
+        *table(
+            "Swap/Pairs kept/Lost/New/Sets kept/Lost/New/Answers lost/New/Same",
+            overlaps,
+            1,
         ),
     ]

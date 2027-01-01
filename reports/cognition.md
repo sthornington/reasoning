@@ -81577,6 +81577,243 @@ Each removed group contains 256 channels. Each export was rebuilt in temporary s
 | spread53 | 53 | 1161256192 | 539326720 | 1025060 | 540351780 | 49329664 | 8.37% |
 | control53 | 53 | 1161256192 | 539326720 | 1025060 | 540351780 | 49329664 | 8.37% |
 
+Twelve scenarios outside all three CPU pilots. These 576 decisions come from the existing relevance panel. Both requires eight linked answers and All requires the set under all three answer codes. Changes compare with the original and count direct 120B teacher successes only.
+
+| Unit | File | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| answer | original | 375 | 464 | 294 | 170 | 0 | 0 |
+| answer | spared26 | 260 | 464 | 225 | 239 | 90 | 159 |
+| answer | shuffled26 | 235 | 464 | 186 | 278 | 67 | 175 |
+| answer | history26 | 280 | 464 | 231 | 233 | 83 | 146 |
+| answer | spread26 | 211 | 464 | 166 | 298 | 36 | 164 |
+| answer | control26 | 173 | 464 | 151 | 313 | 53 | 196 |
+| answer | spared53 | 189 | 464 | 141 | 323 | 42 | 195 |
+| answer | shuffled53 | 20 | 464 | 20 | 444 | 15 | 289 |
+| answer | history53 | 211 | 464 | 164 | 300 | 42 | 172 |
+| answer | spread53 | 85 | 464 | 63 | 401 | 22 | 253 |
+| answer | control53 | 91 | 464 | 74 | 390 | 28 | 248 |
+| both | original | 20 | 72 | 20 | 52 | 0 | 0 |
+| both | spared26 | 0 | 72 | 0 | 72 | 0 | 20 |
+| both | shuffled26 | 0 | 72 | 0 | 72 | 0 | 20 |
+| both | history26 | 0 | 72 | 0 | 72 | 0 | 20 |
+| both | spread26 | 2 | 72 | 2 | 70 | 0 | 18 |
+| both | control26 | 0 | 72 | 0 | 72 | 0 | 20 |
+| both | spared53 | 0 | 72 | 0 | 72 | 0 | 20 |
+| both | shuffled53 | 0 | 72 | 0 | 72 | 0 | 20 |
+| both | history53 | 0 | 72 | 0 | 72 | 0 | 20 |
+| both | spread53 | 0 | 72 | 0 | 72 | 0 | 20 |
+| both | control53 | 0 | 72 | 0 | 72 | 0 | 20 |
+| all | original | 5 | 24 | 5 | 19 | 0 | 0 |
+| all | spared26 | 0 | 24 | 0 | 24 | 0 | 5 |
+| all | shuffled26 | 0 | 24 | 0 | 24 | 0 | 5 |
+| all | history26 | 0 | 24 | 0 | 24 | 0 | 5 |
+| all | spread26 | 0 | 24 | 0 | 24 | 0 | 5 |
+| all | control26 | 0 | 24 | 0 | 24 | 0 | 5 |
+| all | spared53 | 0 | 24 | 0 | 24 | 0 | 5 |
+| all | shuffled53 | 0 | 24 | 0 | 24 | 0 | 5 |
+| all | history53 | 0 | 24 | 0 | 24 | 0 | 5 |
+| all | spread53 | 0 | 24 | 0 | 24 | 0 | 5 |
+| all | control53 | 0 | 24 | 0 | 24 | 0 | 5 |
+
+Pairwise comparison on the same teacher successes outside the pilots.
+
+| Unit | After | Before | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|
+| answer | history26 | spared26 | 96 | 135 | 129 | 104 |
+| answer | history26 | shuffled26 | 108 | 123 | 78 | 155 |
+| answer | spread26 | history26 | 116 | 50 | 115 | 183 |
+| answer | spread26 | control26 | 86 | 80 | 65 | 233 |
+| answer | history53 | spared53 | 87 | 77 | 54 | 246 |
+| answer | history53 | shuffled53 | 1 | 163 | 19 | 281 |
+| answer | spread53 | history53 | 26 | 37 | 138 | 263 |
+| answer | spread53 | control53 | 21 | 42 | 53 | 348 |
+| both | history26 | spared26 | 0 | 0 | 0 | 72 |
+| both | history26 | shuffled26 | 0 | 0 | 0 | 72 |
+| both | spread26 | history26 | 0 | 2 | 0 | 70 |
+| both | spread26 | control26 | 0 | 2 | 0 | 70 |
+| both | history53 | spared53 | 0 | 0 | 0 | 72 |
+| both | history53 | shuffled53 | 0 | 0 | 0 | 72 |
+| both | spread53 | history53 | 0 | 0 | 0 | 72 |
+| both | spread53 | control53 | 0 | 0 | 0 | 72 |
+| all | history26 | spared26 | 0 | 0 | 0 | 24 |
+| all | history26 | shuffled26 | 0 | 0 | 0 | 24 |
+| all | spread26 | history26 | 0 | 0 | 0 | 24 |
+| all | spread26 | control26 | 0 | 0 | 0 | 24 |
+| all | history53 | spared53 | 0 | 0 | 0 | 24 |
+| all | history53 | shuffled53 | 0 | 0 | 0 | 24 |
+| all | spread53 | history53 | 0 | 0 | 0 | 24 |
+| all | spread53 | control53 | 0 | 0 | 0 | 24 |
+
+Relevance test. Separate inference using one saved factorization per run. The full and restored files reproduced Joint exactly. Sign compares with Joint. Same counts exact token records. Error is relative to Joint’s signal norm.
+
+| File | Error | Sign | Same |
+|---|---:|---:|---:|
+| original | 0.00000 | 1536 | 1536 |
+| spared26 | 1.10485 | 721 | 438 |
+| shuffled26 | 1.01334 | 654 | 497 |
+| history26 | 0.97801 | 687 | 548 |
+| spread26 | 0.94970 | 879 | 473 |
+| control26 | 1.03973 | 729 | 404 |
+| spared53 | 0.99769 | 811 | 527 |
+| shuffled53 | 1.01912 | 764 | 13 |
+| history53 | 1.00278 | 792 | 415 |
+| spread53 | 0.99601 | 825 | 282 |
+| control53 | 1.00657 | 682 | 254 |
+
+Right includes all cases. Kept, Missed, Gained and Lost refer to teacher successes. Changes compare with Joint. The final column counts all correct Joint decisions lost, including those the teacher missed.
+
+| Unit | File | Right | Teacher | Kept | Missed | Gained | Lost | All Joint losses |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| answer | original | 995 | 1240 | 776 | 464 | 0 | 0 | 0 |
+| answer | spared26 | 686 | 1240 | 606 | 634 | 234 | 404 | 568 |
+| answer | shuffled26 | 634 | 1240 | 488 | 752 | 186 | 474 | 580 |
+| answer | history26 | 738 | 1240 | 610 | 630 | 237 | 403 | 516 |
+| answer | spread26 | 543 | 1240 | 425 | 815 | 99 | 450 | 563 |
+| answer | control26 | 457 | 1240 | 399 | 841 | 140 | 517 | 688 |
+| answer | spared53 | 471 | 1240 | 352 | 888 | 107 | 531 | 643 |
+| answer | shuffled53 | 53 | 1240 | 49 | 1191 | 42 | 769 | 988 |
+| answer | history53 | 550 | 1240 | 441 | 799 | 116 | 451 | 573 |
+| answer | spread53 | 251 | 1240 | 182 | 1058 | 64 | 658 | 810 |
+| answer | control53 | 249 | 1240 | 205 | 1035 | 80 | 651 | 833 |
+| flip | original | 246 | 502 | 234 | 268 | 0 | 0 | 0 |
+| flip | spared26 | 21 | 502 | 19 | 483 | 12 | 227 | 238 |
+| flip | shuffled26 | 42 | 502 | 39 | 463 | 13 | 208 | 219 |
+| flip | history26 | 37 | 502 | 35 | 467 | 10 | 209 | 221 |
+| flip | spread26 | 42 | 502 | 36 | 466 | 12 | 210 | 222 |
+| flip | control26 | 15 | 502 | 15 | 487 | 4 | 223 | 235 |
+| flip | spared53 | 23 | 502 | 21 | 481 | 8 | 221 | 233 |
+| flip | shuffled53 | 0 | 502 | 0 | 502 | 0 | 234 | 246 |
+| flip | history53 | 33 | 502 | 33 | 469 | 9 | 210 | 222 |
+| flip | spread53 | 6 | 502 | 6 | 496 | 4 | 232 | 244 |
+| flip | control53 | 14 | 502 | 14 | 488 | 6 | 226 | 238 |
+| stable | original | 426 | 612 | 316 | 296 | 0 | 0 | 0 |
+| stable | spared26 | 321 | 612 | 283 | 329 | 138 | 171 | 259 |
+| stable | shuffled26 | 288 | 612 | 213 | 399 | 111 | 214 | 268 |
+| stable | history26 | 351 | 612 | 286 | 326 | 145 | 175 | 234 |
+| stable | spread26 | 235 | 612 | 177 | 435 | 55 | 194 | 254 |
+| stable | control26 | 199 | 612 | 170 | 442 | 78 | 224 | 313 |
+| stable | spared53 | 208 | 612 | 149 | 463 | 60 | 227 | 287 |
+| stable | shuffled53 | 22 | 612 | 21 | 591 | 18 | 313 | 423 |
+| stable | history53 | 242 | 612 | 187 | 425 | 70 | 199 | 262 |
+| stable | spread53 | 108 | 612 | 75 | 537 | 43 | 284 | 363 |
+| stable | control53 | 112 | 612 | 90 | 522 | 43 | 269 | 361 |
+| joined | original | 116 | 489 | 113 | 376 | 0 | 0 | 0 |
+| joined | spared26 | 9 | 489 | 8 | 481 | 7 | 112 | 115 |
+| joined | shuffled26 | 23 | 489 | 22 | 467 | 9 | 100 | 103 |
+| joined | history26 | 17 | 489 | 17 | 472 | 11 | 107 | 110 |
+| joined | spread26 | 13 | 489 | 11 | 478 | 6 | 108 | 111 |
+| joined | control26 | 7 | 489 | 7 | 482 | 3 | 109 | 112 |
+| joined | spared53 | 13 | 489 | 12 | 477 | 4 | 105 | 108 |
+| joined | shuffled53 | 0 | 489 | 0 | 489 | 0 | 113 | 116 |
+| joined | history53 | 14 | 489 | 14 | 475 | 6 | 105 | 108 |
+| joined | spread53 | 2 | 489 | 2 | 487 | 2 | 113 | 116 |
+| joined | control53 | 6 | 489 | 6 | 483 | 2 | 109 | 112 |
+| both | original | 43 | 191 | 43 | 148 | 0 | 0 | 0 |
+| both | spared26 | 0 | 191 | 0 | 191 | 0 | 43 | 43 |
+| both | shuffled26 | 0 | 191 | 0 | 191 | 0 | 43 | 43 |
+| both | history26 | 0 | 191 | 0 | 191 | 0 | 43 | 43 |
+| both | spread26 | 2 | 191 | 2 | 189 | 0 | 41 | 41 |
+| both | control26 | 0 | 191 | 0 | 191 | 0 | 43 | 43 |
+| both | spared53 | 0 | 191 | 0 | 191 | 0 | 43 | 43 |
+| both | shuffled53 | 0 | 191 | 0 | 191 | 0 | 43 | 43 |
+| both | history53 | 0 | 191 | 0 | 191 | 0 | 43 | 43 |
+| both | spread53 | 0 | 191 | 0 | 191 | 0 | 43 | 43 |
+| both | control53 | 0 | 191 | 0 | 191 | 0 | 43 | 43 |
+| all | original | 11 | 62 | 11 | 51 | 0 | 0 | 0 |
+| all | spared26 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | shuffled26 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | history26 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | spread26 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | control26 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | spared53 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | shuffled53 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | history53 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | spread53 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | control53 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+
+The same student replies against the 120B teacher with a separate reasoning phase and a 768-token limit. Gained and Lost count changes on teacher successes relative to Joint. The last two columns restrict those changes to cases missed by the short-budget teacher. These extra cases are included in the preceding counts.
+
+| Unit | File | Long | Kept | Missed | Gained | Lost | Extra gained | Extra lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| answer | original | 1521 | 980 | 541 | 0 | 0 | 0 | 0 |
+| answer | spared26 | 1521 | 671 | 850 | 259 | 568 | 25 | 164 |
+| answer | shuffled26 | 1521 | 620 | 901 | 219 | 579 | 33 | 105 |
+| answer | history26 | 1521 | 732 | 789 | 259 | 507 | 22 | 104 |
+| answer | spread26 | 1521 | 528 | 993 | 111 | 563 | 12 | 113 |
+| answer | control26 | 1521 | 442 | 1079 | 150 | 688 | 10 | 171 |
+| answer | spared53 | 1521 | 456 | 1065 | 119 | 643 | 12 | 112 |
+| answer | shuffled53 | 1521 | 53 | 1468 | 46 | 973 | 4 | 204 |
+| answer | history53 | 1521 | 536 | 985 | 128 | 572 | 12 | 121 |
+| answer | spread53 | 1521 | 239 | 1282 | 66 | 807 | 2 | 149 |
+| answer | control53 | 1521 | 234 | 1287 | 87 | 833 | 7 | 182 |
+| both | original | 361 | 43 | 318 | 0 | 0 | 0 | 0 |
+| both | spared26 | 361 | 0 | 361 | 0 | 43 | 0 | 0 |
+| both | shuffled26 | 361 | 0 | 361 | 0 | 43 | 0 | 0 |
+| both | history26 | 361 | 0 | 361 | 0 | 43 | 0 | 0 |
+| both | spread26 | 361 | 2 | 359 | 0 | 41 | 0 | 0 |
+| both | control26 | 361 | 0 | 361 | 0 | 43 | 0 | 0 |
+| both | spared53 | 361 | 0 | 361 | 0 | 43 | 0 | 0 |
+| both | shuffled53 | 361 | 0 | 361 | 0 | 43 | 0 | 0 |
+| both | history53 | 361 | 0 | 361 | 0 | 43 | 0 | 0 |
+| both | spread53 | 361 | 0 | 361 | 0 | 43 | 0 | 0 |
+| both | control53 | 361 | 0 | 361 | 0 | 43 | 0 | 0 |
+| all | original | 105 | 11 | 94 | 0 | 0 | 0 | 0 |
+| all | spared26 | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | shuffled26 | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | history26 | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | spread26 | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | control26 | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | spared53 | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | shuffled53 | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | history53 | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | spread53 | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+| all | control53 | 105 | 0 | 105 | 0 | 11 | 0 | 0 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| crossed | original | 1275917568 | 589681444 | 15.00 | 830.43 | 1010.20 | 890.9 | 16.38 |
+| crossed | spared26 | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.7 | 17.70 |
+| crossed | shuffled26 | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.5 | 17.27 |
+| crossed | history26 | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.3 | 17.10 |
+| crossed | spread26 | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.4 | 16.88 |
+| crossed | control26 | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.5 | 16.68 |
+| crossed | spared53 | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 843.5 | 15.10 |
+| crossed | shuffled53 | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 843.7 | 11.77 |
+| crossed | history53 | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 843.8 | 16.87 |
+| crossed | spread53 | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 843.8 | 13.63 |
+| crossed | control53 | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 843.6 | 14.79 |
+
+**Can eight existing rows recover the comparison after a physical cut?** [Protocol](ACTIVATIONS.md#can-eight-existing-rows-recover-the-comparison-after-a-physical-cut).
+
+<a id="can-eight-existing-rows-recover-the-comparison-after-a-physical-cut"></a>
+
+Each cut removes groups of 256 channels. Untouched uses the old comparison in the smaller file. State fits all eight inputs to the intact student’s comparison. Signal refines that fit against the resulting signed sum. Output and Cause replace the common value target with a contrast from the 120B teacher’s outputs or a block intervention. Reversed inverts the intervention target on alternating problems.
+
+Four folds hold out entire scenarios within the 1,152 training prompts. The intact target already saw these prompts. State and Signal are relative errors. Same counts matching signs. Drift is the maximum absolute effect of the final stored edit on 96 fixed command states. Search and reading require independent tests. Parameters cover the model and adapter. Bytes also include the entire output file.
+
+| Cut | Edit | Parameters | Bytes | State | Signal | Same | Drift |
+|---|---|---:|---:|---:|---:|---:|---:|
+| spared26 | untouched | 1219666176 | 565477156 | 1.9615 | 1.0279 | 574 | — |
+| spared26 | state | 1219666176 | 565477156 | 0.3344 | 0.7615 | 801 | 5.69e-07 |
+| spared26 | signal | 1219666176 | 565477156 | 0.4401 | 0.8053 | 779 | 6.92e-07 |
+| spared26 | output | 1219666176 | 565477156 | 0.3434 | 0.7801 | 789 | 5.69e-07 |
+| spared26 | cause | 1219666176 | 565477156 | 0.3427 | 0.7793 | 797 | 5.69e-07 |
+| spared26 | reversed | 1219666176 | 565477156 | 0.4009 | 0.8984 | 729 | 5.69e-07 |
+| history26 | untouched | 1219666176 | 565477156 | 1.5752 | 1.2943 | 580 | — |
+| history26 | state | 1219666176 | 565477156 | 0.3843 | 0.9174 | 806 | 5.47e-07 |
+| history26 | signal | 1219666176 | 565477156 | 0.4770 | 1.0419 | 780 | 6.53e-07 |
+| history26 | output | 1219666176 | 565477156 | 0.3956 | 0.9365 | 795 | 4.68e-07 |
+| history26 | cause | 1219666176 | 565477156 | 0.3952 | 0.9364 | 793 | 5.36e-07 |
+| history26 | reversed | 1219666176 | 565477156 | 0.4118 | 0.9424 | 752 | 3.74e-07 |
+| spared53 | untouched | 1161256192 | 540351780 | 2.2131 | 1.0198 | 581 | — |
+| spared53 | state | 1161256192 | 540351780 | 0.4047 | 0.8810 | 737 | 5.74e-07 |
+| spared53 | signal | 1161256192 | 540351780 | 0.5244 | 0.9915 | 730 | 6.57e-07 |
+| spared53 | output | 1161256192 | 540351780 | 0.4219 | 0.9217 | 729 | 5.74e-07 |
+| spared53 | cause | 1161256192 | 540351780 | 0.4208 | 0.9193 | 727 | 5.74e-07 |
+| spared53 | reversed | 1161256192 | 540351780 | 0.4520 | 0.9775 | 674 | 5.74e-07 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

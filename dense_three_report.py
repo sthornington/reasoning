@@ -67,6 +67,7 @@ import dense_three_premature_report as stop_test
 import dense_three_presence_report as presence
 import dense_three_prompt_report as prompt_history
 import dense_three_refold_report as refold
+import dense_three_relearn_report as relearn
 import dense_three_repetition_report as repetition
 import dense_three_request_report as request_transfer
 import dense_three_roles_report as roles
@@ -188,6 +189,7 @@ def milestones():
     yield from stream_width.milestones()
     yield from stop_test.milestones()
     yield from prompt_history.milestones()
+    yield from relearn.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -518,4 +520,5 @@ def report():
         *stream_width.report(),
         *stop_test.report(),
         *prompt_history.report(),
+        *relearn.report(),
     ]

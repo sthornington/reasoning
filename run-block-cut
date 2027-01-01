@@ -289,6 +289,10 @@ elif [[ "${1:-}" == "--prompt-statistics" ]]; then
     ram=5g
     mounts=(-v "${READING_DIRECTORY:?}:/reading:ro")
     shift
+elif [[ "${1:-}" == "--relearn" ]]; then
+    script=dense_three_relearn_fit.py
+    ram=2700m
+    shift
 elif [[ "${1:-}" == "--prompt-select" ]]; then
     script=dense_three_prompt_plan.py
     ram=2g
