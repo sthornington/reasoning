@@ -196,6 +196,7 @@ def recent(previous, changed):
         three.new_readers,
         three.alphabet,
         three.command,
+        three.command_fit,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

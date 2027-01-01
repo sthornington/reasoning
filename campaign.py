@@ -938,6 +938,7 @@ def sequence_jobs():
                             import dense_three_card_trial as card_surgery
                             import dense_three_command_capture as command_capture
                             import dense_three_command_probe as command_probe
+                            import dense_three_command_trial as command_trial
                             import dense_three_compare_fit as compare_fit
                             import dense_three_compare_guard as compare_guard
                             import dense_three_compare_refit as compare_refit
@@ -2380,17 +2381,21 @@ def sequence_jobs():
                                             yield command_probe.job(new_states.CUTS[0])
                                             yield command_capture.build_job()
                                             yield command_capture.job(new_states.CUTS[0])
+                                            command_checks = list(command_trial.jobs(new_states.CUTS[0]))
+                                            yield from (j for j in command_checks if not j.key.startswith("commands-guard-"))
                                             # Test the fixed selector on independent reasoning and tools before further language variants.
                                             for learner in relearn.fitted.CUTS:
                                                 yield from relearn.jobs(relearn.REPLAY, learner)
                                             yield from selector_transfer(selector_trials, selector_trials.trial.REPLAY)
                                             yield compact_states[1]
                                             yield from new_readers.jobs(new_states.CUTS[1])
+                                            yield from (j for j in command_checks if j.key.startswith("commands-guard-"))
                                             yield from alphabet.jobs(new_states.CUTS[1])
                                             yield from session_worker.jobs(new_states.CUTS[1])
                                             yield single_calibration.job(new_states.CUTS[1])
                                             yield command_probe.job(new_states.CUTS[1])
                                             yield command_capture.job(new_states.CUTS[1])
+                                            yield from command_trial.jobs(new_states.CUTS[1])
                                             yield from (j for j in compact_checks if j.key.startswith("absorb-reword-"))
                                             yield from budget_sessions
                                             yield from delivery_tools.jobs()

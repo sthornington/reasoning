@@ -88320,6 +88320,24 @@ Replay of the first generated token. Search includes the next three rows. Read p
 
 All first tokens matched the independent sessions. The two runs produced identical detector and slot values. Each local intervention restored the natural token. Reopening the original weights reproduced every score and intervention.
 
+**Can a fixed-size command refit restore evidence sessions?** [Protocol](ACTIVATIONS.md#can-a-fixed-size-command-refit-restore-evidence-sessions).
+
+<a id="can-a-fixed-size-command-refit-restore-evidence-sessions"></a>
+
+Initial includes the previous format correction. Detector replaces one command row. Coordinates replaces 23 timing and action rows. Joint replaces both. Swapped exchanges only facts and web after the joint refit. All other deployment bytes are identical.
+
+**plain80** occupies 515,256,100 bytes including the readout. These are internal decisions on 384 held-out synthetic openings and 372 held-out continuation histories. Open counts detector passes. Top counts correct opening coordinates before thresholds. Selected requires both thresholds and the correct coordinate. Next counts correctly selected continuation steps with the preceding tokens supplied. Guards counts unwanted activations on the 384 training controls.
+
+| Write | Open | Top | Selected | Continue open | Next | Guards |
+|---|---:|---:|---:|---:|---:|---:|
+| initial | 0 | 192 | 0 | 1 | 0 | 0 |
+| detector | 384 | 192 | 192 | 372 | 0 | 0 |
+| coordinates | 0 | 355 | 0 | 1 | 1 | 0 |
+| joint | 384 | 355 | 355 | 372 | 371 | 0 |
+| swapped | 384 | 189 | 189 | 372 | 371 | 0 |
+
+Independent tool sessions and rollback are pending.
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

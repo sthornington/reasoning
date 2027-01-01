@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[A 45 KB edit raised the 515 MB student from 428 to 712 of the teacher’s 1,202 correct decisions across both phrasings.](#what-did-the-answer-format-hide-at-515-mb)** The same comparison produced more usable answers. The earlier 540 MB model kept 707, including 209 that the smaller model still missed. [All 240 search and reading sessions failed on the first action.](#where-did-the-515-mb-student-lose-tool-use)
+**[A 45 KB edit raised the 515 MB student from 428 to 712 of the teacher’s 1,202 correct decisions across both phrasings.](#what-did-the-answer-format-hide-at-515-mb)** The same comparison produced more usable answers. The earlier 540 MB model kept 707, including 209 that the smaller model still missed. [All 240 search and reading sessions failed on the first action.](#where-did-the-515-mb-student-lose-tool-use) [Refitting the command head](#can-the-student-learn-the-command-sequence-again) recovered most internal choices on synthetic histories.
 
 ## How the student reached 712.7 MB
 
@@ -3075,6 +3075,22 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Can the student learn the command sequence again?
+
+**The 515 MB student selected the right internal command position in 355 of 384 synthetic openings and 371 of 372 continuations after refitting 24 existing rows.** Each continuation received the correct preceding history. A model producing its own requests can make errors at earlier steps, copy the wrong argument or stop too soon.
+
+| Changed rows | Detector passes on openings | Right opening selected | Right continuation selected |
+|---|---:|---:|---:|
+| None | 0 | 0 | 0 |
+| Detector only | 384 | 192 | 0 |
+| 23 command coordinates only | 0 | 0 | 1 |
+| Detector and coordinates | 384 | 355 | 371 |
+| Both, with source choice exchanged | 384 | 189 | 371 |
+
+Each file is 515,256,100 bytes. The detector alone accepted all openings. The original coordinates then selected the right first action only half the time and never selected the correct continuation. Swapping just the two source rows in the combined fit removed 166 correct openings. This separates detecting a command from choosing how to begin it.
+
+These counts are from held-out synthetic histories. The [independent session results](reports/cognition.md#can-a-fixed-size-command-refit-restore-evidence-sessions) require full responses, matched reading controls and a verified rollback. See the [protocol](ACTIVATIONS.md#can-a-fixed-size-command-refit-restore-evidence-sessions).
 
 ### Where did the 515 MB student lose tool use?
 
