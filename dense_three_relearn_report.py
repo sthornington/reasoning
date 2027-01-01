@@ -64,6 +64,84 @@ def changes(teacher, original, cut, edited):
     )
 
 
+def interval(before, after):
+    deltas = [
+        sum(k[1] == n for k in after) - sum(k[1] == n for k in before) for n in range(8)
+    ]
+    if sum(deltas) != len(after) - len(before):
+        raise ValueError("Unexpected scenario index")
+    return base.earlier.cross.clustered(deltas)
+
+
+def families(qs, teacher, target, total):
+    import dense_three_crossed_thinking as exam
+
+    if not exam.DEST.exists():
+        return []
+    slower = exam.stage().checked(exam.EXAM)["rows"]
+    if [q.uid for q in exam.requests(qs, teacher)] != [x[0] for x in slower]:
+        raise ValueError("Mismatched teacher records")
+    long = base.earlier.cross.measure(
+        qs,
+        [
+            [q.uid, text.strip() if done else "", n, done, None]
+            for q, (_, text, n, done, *_) in zip(qs, slower, strict=True)
+        ],
+    )[0]
+    rows = []
+    for kind in exam.data.panel.FAMILIES:
+        for unit in ("answer", "both"):
+
+            def pick(score, kind=kind, unit=unit):
+                return {k for k in score[unit] if k[0] == kind}
+
+            direct, slow, initial = map(pick, (target, long, total[trial.RAW]))
+            for a, score in total.items():
+                right = pick(score)
+                rows.append(
+                    row(
+                        kind,
+                        unit,
+                        a,
+                        len(right),
+                        len(direct),
+                        len(direct & right),
+                        len(slow),
+                        len(slow & right),
+                        len(slow - right),
+                        *interval(initial, right),
+                    )
+                )
+    return [
+        "Breakdown by task. Each has 384 questions and 96 linked sets. Right includes all correct cases. The two Kept columns refer to short and long teacher budgets. Missed counts long-budget successes lost. Change compares Right with the untouched cut. Low and High give the central 95% of changes when resampling eight whole scenarios within the task. These descriptive ranges use a previously studied panel.",
+        "",
+        *table(
+            "Task/Unit/Edit/Right/Short/Kept/Long/Kept/Missed/Change/Low/High", rows, 3
+        ),
+    ]
+
+
+def trace(rows, lost, recovered, original, before, after):
+    if not len(original) == len(before) == len(after) == len(rows):
+        raise ValueError("Mismatched comparison signals")
+    changed = {
+        key for key in lost if (before[rows[key]] > 0) != (original[rows[key]] > 0)
+    }
+    restored = {
+        key for key in changed if (after[rows[key]] > 0) == (original[rows[key]] > 0)
+    }
+    unchanged = lost - changed
+    return (
+        len(lost),
+        len(changed),
+        len(restored),
+        len(restored & recovered),
+        len((changed - restored) & recovered),
+        len(unchanged),
+        len(unchanged & recovered),
+    )
+
+
 def recovery(cut):
     p = trial.CROSS
     if not trial.marker(p, cut, trial.RESET).exists():
@@ -90,6 +168,18 @@ def recovery(cut):
         a: measure(qs, base.prev.direct.score.bridge.decode(qs, z.checked(p, a)[0]))[0]
         for a in trial.ORDER[:-1]
     }
+    index = data.pairs(qs)
+    lost = (target["answer"] & total[trial.BASE]["answer"]) - total[trial.RAW]["answer"]
+    original, before = (z.checked(p, a)[1] for a in (trial.BASE, trial.RAW))
+    traces = [
+        row(
+            a,
+            *trace(
+                index, lost, total[a]["answer"], original, before, z.checked(p, a)[1]
+            ),
+        )
+        for a in trial.ORDER[1:-1]
+    ]
     rows = []
     for panel, select in (("Full", set), ("Outside", prior.subset)):
         for unit in ("answer", "flip", "both", "all"):
@@ -107,6 +197,14 @@ def recovery(cut):
             "Panel/Unit/Edit/Teacher/Kept/Missed/Gained/Lost/Damage/Recovered/New",
             rows,
             3,
+        ),
+        *families(qs, teacher, target, total),
+        "Why did the untouched cut lose an answer that the short-budget teacher and intact student both got right? Changed counts cases where compression also changed the sign of the measured comparison. Restored counts returns to the original sign. The next two columns count recovered answers with and without sign restoration among those changed cases. Same counts losses where the cut preserved the sign. The last column counts recovered answers among them. This association uses ordinary generation without substitutions.",
+        "",
+        *table(
+            "Edit/Lost/Changed/Restored/Right restored/Right still changed/Same/Right same",
+            traces,
+            1,
         ),
     ]
 

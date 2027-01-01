@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Measuring the whole prompt raised the 565.48 MB student from 686 to 738 correct answers.](#did-measuring-the-whole-prompt-protect-reasoning)** It kept none of the teacher’s 191 complete sets. [Replacing eight existing rows](#can-the-smaller-student-relearn-the-comparison) improved agreement with the intact student on all three cuts in calibration.
+**[Eight replacement rows lifted the 565.48 MB student from 686 to 920 correct answers.](#how-much-reasoning-came-back-without-a-donor)** It recovered 28 of the intact student’s 43 complete sets and solved 14 different ones. The 120B teacher solved 191. [Swapping one internal comparison](#which-comparison-did-the-cut-damage) helped identify what to repair.
 
 ## How the student reached 712.7 MB
+
+**[Measuring the whole prompt raised the 565.48 MB student from 686 to 738 correct answers.](#did-measuring-the-whole-prompt-protect-reasoning)** It kept none of the teacher’s 191 complete sets. [Replacing eight existing rows](#can-the-smaller-student-relearn-the-comparison) improved agreement with the intact student on all three cuts in calibration.
 
 **[Protecting the first block raised the 565.48 MB score from 3 to 42 out of 96.](#did-protecting-the-first-block-preserve-the-decision)** The student solved both sides of just one of 48 decisive input changes. [A smaller cut](#does-the-small-physical-cut-hold-up-on-all-1536-decisions) held up better, saving about 1% of the deployment.
 
@@ -3029,6 +3031,64 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### How much reasoning came back without a donor?
+
+**Replacing eight existing rows lifted the 565.48 MB student from 686 to 920 correct answers.** The intact 589.68 MB student answered 995 correctly. The 120B teacher answered 1,240 correctly with the same response allowance and 1,521 with more time. This is recovery of a smaller student’s behavior on a previously studied test. The teacher gap remains large.
+
+All five repairs used the same 1,219,666,176 model and adapter parameters, the same physical cut selected at the final position, and the same 565,477,156 deployed bytes. Only the 90,112 bytes for the eight rows were eligible to change. The intact file reproduced its original behavior after the trial.
+
+| Comparison | Correct of 1,536 | Kept of 1,240 | Changed of 502 | Sets of 191 | Original sets of 43 |
+|---|---:|---:|---:|---:|---:|
+| Intact student | 995 | 776 | 234 | 43 | 43 |
+| Cut alone | 686 | 606 | 19 | 0 | 0 |
+| Fit eight coordinates | 915 | 737 | 191 | 42 | 30 |
+| Refine the signed sum | 920 | 751 | 193 | 42 | 28 |
+| Use teacher output change | 878 | 706 | 153 | 28 | 18 |
+| Use teacher block intervention | 873 | 702 | 151 | 26 | 16 |
+| Reverse half the intervention targets | 782 | 610 | 78 | 6 | 5 |
+
+Changed requires correct answers on both sides of a decisive change. A complete set requires all eight linked responses. Both count short-budget teacher successes. The signed-sum repair matched 42 of those sets, only one short of the intact total. Yet it preserved just 28 of the original 43 and added 14 different ones. Requiring consistency across three answer codes reduced the score to five of the teacher’s 62, against eleven for the intact student.
+
+The signed-sum repair completed 43 sets in total. The short-budget teacher missed one of them. Against the teacher with more thinking time the repair kept 905 of 1,521 answers and 43 of 361 complete sets. On the 12 scenarios outside the CPU pilots, it matched 294 of 464 short-budget teacher answers, the same count as the intact student. It preserved 16 of 72 sets there, compared with 20 for the intact student.
+
+**Deployment cost.** The cut saved 24.20 MB, or 4.10%. Device buffers fell from 830.43 to 807.35 MiB, and peak host memory from 890.9 to 867.7 MiB. At 16.07 ms per request versus 15.60 ms for the intact file in this run, the repair showed no speedup. Timing includes tracing and repeats.
+
+**Where the repair worked.** Each row has 384 questions built from eight scenarios. The repaired student did best on ordering. Inventory remained close to chance. On routes it still lost 53 correct answers relative to the intact score.
+
+| Task | Cut alone | Signed sum | Intact student | Teacher with more time |
+|---|---:|---:|---:|---:|
+| Compare parcel weights | 192 | 247 | 284 | 384 |
+| Count remaining inventory | 182 | 201 | 200 | 384 |
+| Infer an ordering | 190 | 310 | 296 | 384 |
+| Follow connecting routes | 122 | 162 | 215 | 369 |
+
+**What changed inside.** The cut lost 404 answers the intact student and short-budget teacher both solved. On 300 the comparison changed sign. The repair restored the original sign on 223 and recovered 209 of those answers. It recovered five more despite a different sign, and 79 of the 104 where the sign had stayed intact. That makes 293 lost answers recovered. It also added 55 new teacher successes and dropped 203 successes the untouched cut had kept. The net improvement was 145.
+
+The strongest calibration fit and the highest answer count came from different edits. The two transfers from the 120B teacher trailed both student fits, though both beat the reversed control. This result tests one way to use a teacher signal. Search, reading, other cuts and new problems require separate checks.
+
+[Full results, runtime and losses](reports/cognition.md#can-eight-existing-rows-recover-the-comparison-after-a-physical-cut) · [Comparison swaps](#which-comparison-did-the-cut-damage)
+
+### Which comparison did the cut damage?
+
+**Supplying one internal number from the intact student restored all six complete sets that it solved.** This happened at both 565.48 and 540.35 MB. The exchange required the intact student at inference. It establishes how much the value could change behavior in this pilot.
+
+The 96 questions form 48 pairs with opposite answers when the evidence changes. A set includes both directions of the rule. The intact student answered 57 questions, solved 13 pairs and completed six sets. The table counts how many of those exact pairs and sets each intervention preserved.
+
+| Recipient | Comparison supplied at the first token | Right of 96 | Same pairs of 13 | Same sets of 6 |
+|---|---|---:|---:|---:|
+| 565.48 MB | Own | 42 | 0 | 0 |
+| 565.48 MB | Intact student | 54 | 13 | 6 |
+| 565.48 MB | Intact student, opposite evidence | 37 | 0 | 0 |
+| Intact | 565.48 MB | 44 | 0 | 0 |
+| 540.35 MB | Own | 24 | 0 | 0 |
+| 540.35 MB | Intact student | 46 | 12 | 6 |
+| 540.35 MB | Intact student, opposite evidence | 25 | 0 | 0 |
+| Intact | 540.35 MB | 41 | 0 | 0 |
+
+The 565.48 MB student solved one different pair on its own. Giving the intact student the compressed value left it with one pair at the smaller cut and zero at the larger cut. Changing only the source of the comparison changed which decisions survived. Even with the correct donor the 540.35 MB model lost 13 individual answers the intact model got right and gained two. The remaining damage extends beyond this one intervention.
+
+[Swaps, controls and exact overlap](reports/cognition.md#what-made-the-compressed-student-stop-before-answering)
 
 ### Did measuring the whole prompt protect reasoning?
 

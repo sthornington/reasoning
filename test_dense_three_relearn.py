@@ -94,6 +94,21 @@ class Comparison(unittest.TestCase):
 
     def test_paired_damage(self):
         self.assertEqual(
+            report.trace(
+                {"a": 0, "b": 1, "c": 2, "d": 3},
+                {"a", "b", "c"},
+                {"a", "b", "d"},
+                [1, -1, 1, -1],
+                [-1, 1, 1, 1],
+                [1, 1, 1, -1],
+            ),
+            (3, 2, 1, 1, 1, 1, 0),
+        )
+        cases = {("reason", i) for i in range(8)}
+        self.assertEqual(report.interval(set(), cases), (8, 8, 8))
+        self.assertEqual(report.interval(cases, set()), (-8, -8, -8))
+        self.assertEqual(report.interval(set(), {("reason", 1)}), (1, 0, 3))
+        self.assertEqual(
             report.changes({1, 2, 3, 4}, {1, 3, 5}, {2, 5}, {1, 4, 6}),
             (4, 2, 2, 2, 1, 2, 1, 1),
         )
