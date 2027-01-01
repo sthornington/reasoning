@@ -78907,6 +78907,17 @@ Calibration only. The same 768 requests in the two teacher modes. Gains and loss
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | direct | parcel | 384 | 384 | 380 | 0 | 0 | 0 | 2.0 |
 | direct | inventory | 384 | 384 | 206 | 0 | 0 | 0 | 2.0 |
+| long | parcel | 384 | 384 | 384 | 4 | 0 | 0 | 49.8 |
+| long | inventory | 384 | 384 | 384 | 178 | 0 | 0 | 75.1 |
+
+Signal reconstruction from stored files on 2,304 calibration inputs. Guard is the largest change on protected commands. After is the root mean square drift on continuation inputs. Short and Long are root mean square errors against the two teachers. Swap uses the deliberated answer for the other name after interchanging gates. The final two columns count signed agreement with the deliberated answer before and after swapping the gates, respectively.
+
+| File | Guard | After | Short | Long | Swap | Agree | Swap agree |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| rapid | 0.00153 | 0.31483 | 0.11645 | 0.23677 | 0.25879 | 1715 | 1681 |
+| thought | 0.00155 | 0.22857 | 0.19826 | 0.17020 | 0.18866 | 2006 | 1873 |
+| switch-gate | 0.00129 | 0.21099 | 0.20063 | 0.17462 | 0.17505 | 1985 | 1979 |
+| fixed-goal | 0.00107 | 0.23189 | 0.20368 | 0.17835 | 0.18367 | 1943 | 1888 |
 
 **Can the student read either record from the same values?** [Protocol](ACTIVATIONS.md#can-the-student-read-either-record-from-the-same-values).
 
@@ -78938,6 +78949,35 @@ Measured layer 13 signals only. Gate and Value exchange one input to the product
 | inventory | stable | both | 960 | 487 | 487 | 250 | 474 | 125 |
 | inventory | stable | roundtrip | 960 | 487 | 487 | 487 | 0 | 125 |
 | inventory | stable | undo | 960 | 487 | 487 | 487 | 0 | 125 |
+
+Compare the same middle cutoff in both groups. Each has N trials. Switch counts changes with one record at or above the cutoff and the other below. Same counts changes when the records agree. Outer counts changes on four times as many stable trials outside both records. Gap is the switch rate minus the same rate at the middle cutoff in percentage points. Positive and Negative count scenarios by sign of that gap. Changes can include incorrect answers.
+
+| Family | Code | Swap | N | Switch | Same | Outer | Gap | Positive | Negative |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parcel | all | gate | 192 | 70 | 29 | 150 | 21.4 | 5 | 3 |
+| parcel | all | value | 192 | 28 | 31 | 92 | -1.6 | 4 | 4 |
+| parcel | all | both | 192 | 66 | 36 | 176 | 15.6 | 4 | 3 |
+| parcel | word | gate | 64 | 25 | 11 | 40 | 21.9 | 5 | 3 |
+| parcel | word | value | 64 | 11 | 11 | 26 | 0.0 | 3 | 4 |
+| parcel | word | both | 64 | 26 | 10 | 48 | 25.0 | 4 | 1 |
+| parcel | ab | gate | 64 | 25 | 5 | 52 | 31.2 | 5 | 1 |
+| parcel | ab | value | 64 | 11 | 15 | 28 | -6.2 | 2 | 3 |
+| parcel | ab | both | 64 | 22 | 14 | 60 | 12.5 | 4 | 2 |
+| parcel | ba | gate | 64 | 20 | 13 | 58 | 10.9 | 5 | 3 |
+| parcel | ba | value | 64 | 6 | 5 | 38 | 1.6 | 4 | 3 |
+| parcel | ba | both | 64 | 18 | 12 | 68 | 9.4 | 4 | 2 |
+| inventory | all | gate | 192 | 95 | 93 | 344 | 1.0 | 4 | 3 |
+| inventory | all | value | 192 | 11 | 9 | 40 | 1.0 | 4 | 2 |
+| inventory | all | both | 192 | 104 | 102 | 372 | 1.0 | 3 | 2 |
+| inventory | word | gate | 64 | 21 | 22 | 83 | -1.6 | 3 | 3 |
+| inventory | word | value | 64 | 7 | 2 | 21 | 7.8 | 4 | 0 |
+| inventory | word | both | 64 | 28 | 24 | 98 | 6.2 | 3 | 1 |
+| inventory | ab | gate | 64 | 45 | 44 | 163 | 1.6 | 3 | 3 |
+| inventory | ab | value | 64 | 3 | 6 | 15 | -4.7 | 1 | 4 |
+| inventory | ab | both | 64 | 48 | 50 | 176 | -3.1 | 1 | 2 |
+| inventory | ba | gate | 64 | 29 | 27 | 98 | 3.1 | 2 | 0 |
+| inventory | ba | value | 64 | 1 | 1 | 4 | 0.0 | 1 | 1 |
+| inventory | ba | both | 64 | 28 | 28 | 98 | 0.0 | 0 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

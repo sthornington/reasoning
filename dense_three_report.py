@@ -9,6 +9,7 @@ import dense_three_balance_report as balance
 import dense_three_binding_report as binding
 import dense_three_boundary_report as boundary
 import dense_three_bridge_report as bridge
+import dense_three_budget_guard as thought_guard
 import dense_three_budget_report as budget_study
 import dense_three_card_report as card
 import dense_three_compare_repeat_report as compare_repeat
@@ -146,6 +147,7 @@ def milestones():
     yield from stock_study.milestones()
     yield from budget_study.milestones()
     yield from gate_study.milestones()
+    yield from thought_guard.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -455,4 +457,5 @@ def report():
         *stock_study.report(),
         *budget_study.report(),
         *gate_study.report(),
+        *thought_guard.report(),
     ]

@@ -5,6 +5,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 import dense_three_boundary_cases as base
+import dense_three_budget_guard as guard
 import dense_three_budget_report as budget
 import dense_three_gate_report as gates
 
@@ -142,3 +143,31 @@ class Deliberation(TestCase):
         for j in r.jobs():
             self.assertTrue(all(a.marker in j.requires for a in r.data.jobs()))
         self.assertNotIn(r.RESET, (r.control.gain.RESET, r.control.gain.BASE))
+
+    def test_dependence_on_cutoff_alone(self):
+        qs = base.questions()
+        y = [q.answer for q in qs]
+        counter = [x if q.limit != 1 else "flipped" for q, x in zip(qs, y, strict=True)]
+        j = r.opposite(qs)
+        result = gates.matched(
+            qs, y, {r.GATE: counter, r.VALUE: y, r.BOTH: [y[i] for i in j]}
+        )
+        self.assertIn(
+            "| inventory | all | gate | 192 | 192 | 192 | 0 | 0.0 | 0 | 0 |", result
+        )
+        self.assertIn(
+            "| parcel | word | both | 64 | 64 | 0 | 0 | 100.0 | 8 | 0 |", result
+        )
+        self.assertIn("| parcel | ba | value | 64 | 0 | 0 | 0 | 0.0 | 0 | 0 |", result)
+
+    def test_guard_panel(self):
+        jobs = list(guard.jobs())
+        self.assertEqual(len(jobs), len(b.ORDER))
+        self.assertEqual(jobs[-1].marker, guard.marker(b.RESET))
+        self.assertIn(guard.direct.run.DEST, jobs[0].requires)
+        self.assertIn(z.marker(z.STOCK, b.RESET), jobs[0].requires)
+        seq = guard.logic.panel.generate(1267)[guard.logic.panel.s.TEST]
+        gold = [[q.uid, q.answer, 2, True, "direct"] for q in seq]
+        rows = guard.compare(seq, gold, {b.QUIET: gold, b.SHORT: gold})
+        self.assertIn("| route | quiet | answer | 288 | 288 | 0 | 0 | 0 | 0 |", rows)
+        self.assertIn("| order | rapid | complete | 24 | 24 | 0 | 0 | 0 | 0 |", rows)

@@ -65,6 +65,60 @@ def answers(records):
     return [text.strip() if ids[-1] == 2 else "" for ids, text in records]
 
 
+def matched(qs, own, values):
+    """Distinguish reacting to the middle cutoff from reacting to disagreement."""
+    other = r.opposite(qs)
+    rows = []
+    for k in r.data.KINDS:
+        for code in ("all", "word", "ab", "ba"):
+            groups = {}
+            for i, q in enumerate(qs):
+                if q.kind != k or code not in ("all", q.code):
+                    continue
+                switch = q.answer != qs[other[i]].answer
+                if switch != (q.limit == 1 and q.left != q.right):
+                    raise ValueError("Unexpected name dependence")
+                which = 0 if switch else 1 if q.limit == 1 else 2
+                groups.setdefault((q.world, which), []).append(i)
+            size = 24 if code == "all" else 8
+            if len(groups) != 24 or any(
+                len(groups[w, c]) != size * (4 if c == 2 else 1)
+                for w in range(8)
+                for c in range(3)
+            ):
+                raise ValueError("Unbalanced within-scenario controls")
+            for arm in (r.GATE, r.VALUE, r.BOTH):
+                after = values[arm]
+                if not len(after) == len(own) == len(qs):
+                    raise ValueError("Missing intervention")
+                changed = [int(a != b) for a, b in zip(own, after, strict=True)]
+                counts = [
+                    [sum(changed[i] for i in groups[w, c]) for c in range(3)]
+                    for w in range(8)
+                ]
+                x, y, z = map(sum, zip(*counts, strict=True))
+                n = 8 * size
+                rows.append(
+                    row(
+                        k,
+                        code,
+                        arm,
+                        n,
+                        x,
+                        y,
+                        z,
+                        f"{100 * (x - y) / n:.1f}",
+                        sum(a > b for a, b, _ in counts),
+                        sum(a < b for a, b, _ in counts),
+                    )
+                )
+    return [
+        "Compare the same middle cutoff in both groups. Each has N trials. Switch counts changes with one record at or above the cutoff and the other below. Same counts changes when the records agree. Outer counts changes on four times as many stable trials outside both records. Gap is the switch rate minus the same rate at the middle cutoff in percentage points. Positive and Negative count scenarios by sign of that gap. Changes can include incorrect answers.",
+        "",
+        *table("Family/Code/Swap/N/Switch/Same/Outer/Gap/Positive/Negative", rows, 3),
+    ]
+
+
 def report():
     *inputs, last = milestones()
     if not all(p.is_file() for p in inputs):
@@ -84,6 +138,7 @@ def report():
         "Measured layer 13 signals only. Gate and Value exchange one input to the product. Both copies the donor scalar, Roundtrip recomputes the recipient scalar and Undo uses the original. On switches, opposite directions of the gate and value swaps use the same two products in reverse order. Their donor scores therefore complement each other in the absence of ties.",
         "",
         *table(headers, counts(qs, natural, signals), 3),
+        *matched(qs, natural, signals),
     ]
     if last.exists():
         output = {
@@ -94,6 +149,7 @@ def report():
                 "Independent continuations after changing the first decision signal. Restoring the recipient exactly reproduced every reply and upstream signal. Swaps require paired inputs and remain diagnostic.",
                 "",
                 *table(headers, counts(qs, answers(r.source()[0]), output), 3),
+                *matched(qs, answers(r.source()[0]), output),
             ]
         )
     return lines

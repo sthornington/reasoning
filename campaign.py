@@ -916,6 +916,7 @@ def sequence_jobs():
                             import dense_three_boundary_trial as record_boundary
                             import dense_three_bridge as three_bridge
                             import dense_three_bridge_tools as bridge_tools
+                            import dense_three_budget_guard as thought_guard
                             import dense_three_budget_teacher as budget_teacher
                             import dense_three_budget_trial as reasoning_budget_trial
                             import dense_three_card_tools as card_actions
@@ -2214,6 +2215,7 @@ def sequence_jobs():
                                             yield cutoff_trial.stock.reference_job()
                                             yield from reasoning_budget_trial.jobs(reasoning_budget_trial.STOCK)
                                             yield budget_teacher.job(budget_teacher.EXAM)
+                                            yield from thought_guard.jobs()
                                             yield from compose_trial.jobs(compose_trial.TOOLS)
                                             yield from phase_trial.jobs(phase_trial.DIRECT)
                                             yield from cutoff_trial.jobs(cutoff_trial.KNOWN)

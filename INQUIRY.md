@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Teaching from an intervention in the 120B model retained 296 comparison pairs. A shuffled control retained 295.](#did-the-teachers-internal-selection-signal-beat-a-shuffled-control)** The [milder student edit](#does-the-student-follow-the-comparison-cutoff) kept 317 of 572, with substantial losses on subtraction. [Independent search](#did-the-student-use-the-evidence-it-found) remains a separate gap.
+**[Giving the 120B teacher time to reason raised its subtraction score from 206 to 384 of 384.](#how-reliable-are-the-teachers-training-answers)** These are training questions. We are testing how much transfers to four rows in the compact student. The [earlier teacher intervention](#did-the-teachers-internal-selection-signal-beat-a-shuffled-control) barely differed from a shuffled control.
 
 ## How the student reached 712.7 MB
+
+**[Teaching from an intervention in the 120B model retained 296 comparison pairs. A shuffled control retained 295.](#did-the-teachers-internal-selection-signal-beat-a-shuffled-control)** The [milder student edit](#does-the-student-follow-the-comparison-cutoff) kept 317 of 572, with substantial losses on subtraction. [Independent search](#did-the-student-use-the-evidence-it-found) remains a separate gap.
 
 **[The 712.7 MB student kept 317 of the teacher’s 572 successful comparison pairs, up from 227.](#does-the-student-follow-the-comparison-cutoff)** With subtraction it fell from 41 to 26 of 216. Both models had 24 tokens per answer. [Independent search](#did-the-student-use-the-evidence-it-found) remains a separate gap.
 
@@ -2859,9 +2861,18 @@ Removing the name preference gained 131 teacher-solved parcel pairs and lost 43.
 
 ### How reliable are the teacher’s training answers?
 
-The 120B teacher gave a valid answer on every calibration question in direct mode. It answered **380 of 384** parcel comparisons correctly and **206 of 384** inventory questions correctly. Both sets averaged two generated tokens with a cap of 24. A response that conforms perfectly to the required format can still be an unreliable training target.
+**The 120B teacher solved all 768 calibration questions in thinking mode.** In direct mode it made 178 subtraction errors and four parcel errors even though every answer had the correct format. Both modes used identical questions and system instructions without tools. The mode, answer prefix and time available to think changed together.
 
-We are measuring the same teacher with up to 768 tokens in thinking mode on those exact prompts. [The experiment](ACTIVATIONS.md#can-four-rows-learn-what-the-teacher-gains-from-deliberation) keeps training and independent tests separate. The [measurement tables](reports/cognition.md#can-four-rows-learn-what-the-teacher-gains-from-deliberation) track cases solved only with deliberation, so we can check whether the compact model actually recovers the extra capability.
+| Calibration task | Direct, 24-token cap | Thinking, 768-token cap | Mean direct tokens | Mean thinking tokens |
+|---|---:|---:|---:|---:|
+| Compare two records | 380 of 384 | 384 of 384 | 2.0 | 49.8 |
+| Subtract before comparing | 206 of 384 | 384 of 384 | 2.0 | 75.1 |
+
+We can now teach from both sets of responses. The key test is whether the compact student can recover the teacher’s extra successes on **different problems**, within its own 24-token budget. [Four edits](ACTIVATIONS.md#can-four-rows-learn-what-the-teacher-gains-from-deliberation) compare the teacher’s two modes and the effect of changing the student’s selection gates during training. The [measurement tables](reports/cognition.md#can-four-rows-learn-what-the-teacher-gains-from-deliberation) separate calibration, independent outcomes and teacher successes lost. A [regression check](ACTIVATIONS.md#does-learning-from-deliberation-preserve-other-reasoning) includes earlier ordering and route problems.
+
+**What has transferred so far?** On the same calibration inputs, the stored model trained on deliberated answers matched the sign of those answers on 2,006 of 2,304 presentations. Training on direct answers gave 1,715 matches. Forcing each set of values to serve both possible requests raised agreement after swapping the gates from 1,873 to 1,979 and reduced ordinary agreement from 2,006 to 1,985. The variant trained to keep the original answer after the swap scored 1,888 and 1,943 respectively.
+
+The three presentations per question are correlated. These numbers measure a signal calculated from saved weights and training activations. They cannot establish that the student generates correct answers outside training.
 
 ### Did the gate recognize when the name mattered?
 
@@ -2873,6 +2884,8 @@ We are measuring the same teacher with up to 768 tokens in thinking mode on thos
 | Inventory after subtraction | 95 of 192 (49.5%) | 437 of 960 (45.5%) | 50 of 192 | 7 of 192 |
 
 The parcel signal was almost twice as likely to change when the answer depended on the requested name. The distinction largely disappeared after subtraction. In each task only 23 of 96 pairs had the correct original and switched signs in **both** directions after swapping gates.
+
+**Holding the cutoff fixed** avoids comparing hard decisions against easy ones where both quantities lie far beyond the cutoff. At the middle cutoff, the gates changed the parcel sign on 70 of 192 required switches and 29 of 192 stable trials. The difference was positive in five scenarios and negative in three. On inventory, the counts were 95 and 93, a gap of just one percentage point. Four scenarios had a positive difference, three a negative difference and one a tie.
 
 These are [internal signals](reports/cognition.md#can-the-student-read-either-record-from-the-same-values) on eight scenarios per task. Both directions use the same underlying pair. On a required switch, the result of swapping gates in one direction equals the result of swapping values in the reverse direction. The two scores share information. The [replay](ACTIVATIONS.md#can-the-student-read-either-record-from-the-same-values) measures generated responses separately. The [transfer experiment](ACTIVATIONS.md#can-four-rows-learn-what-the-teacher-gains-from-deliberation) asks whether four stored value rows can learn to serve both requests with no second prompt at inference.
 
