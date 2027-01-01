@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Swapping the student’s selection gates changed 92 replies when it should and 91 when it shouldn’t.](#did-the-gate-recognize-when-the-name-mattered)** Each group contained 192 subtraction questions. [Training on the teacher’s deliberated answers](#does-the-student-learn-more-from-the-longer-teacher-answers) predicts gains mainly on easier comparisons where either record gives the same verdict.
+**[The student solved 48 more subtraction problems but kept 49 fewer of the direct teacher’s successes.](#does-the-student-learn-more-from-the-longer-teacher-answers)** The four-row edit raised the score from 598 to 646 out of 1,152. The gain came from easier comparisons. On harder middle cutoffs the score fell by 11. The next test checks whether the student follows the quantity removed.
 
 ## How the student reached 712.7 MB
+
+**[Swapping the student’s selection gates changed 92 replies when it should and 91 when it shouldn’t.](#did-the-gate-recognize-when-the-name-mattered)** Each group contained 192 subtraction questions. [Training on the teacher’s deliberated answers](#does-the-student-learn-more-from-the-longer-teacher-answers) predicts gains mainly on easier comparisons where either record gives the same verdict.
 
 **[Giving the 120B teacher time to reason raised its subtraction score from 206 to 384 of 384.](#how-reliable-are-the-teachers-training-answers)** These are training questions. We are testing how much transfers to four rows in the compact student. The [earlier teacher intervention](#did-the-teachers-internal-selection-signal-beat-a-shuffled-control) barely differed from a shuffled control.
 
@@ -2907,6 +2909,21 @@ The [four-row fit](#how-reliable-are-the-teachers-training-answers) improved cal
 | Total correct predicted signs, 1,152 | 594 | 696 | +102 |
 
 The projected gain appeared in seven of eight scenarios. The middle 95% of changes from resampling whole scenarios ran from 32 to 166. The largest gain came where the choice of record did not affect the right answer. The control trained to keep the answer fixed after swapping the gates reached 705 correct predicted signs, including 97 on required switches. The [deployed test](reports/cognition.md#can-recorded-activations-predict-what-an-edit-will-do) separately measures the actual scalar and generated answer.
+
+**What happened after loading the edited files?** The deliberated fit matched 2,286 of the 2,304 predicted signs across the two tasks. On subtraction, 694 observed signs pointed to the correct answer. The student then lost 111 of those and recovered 63 other cases during generation. Restoring the original file reproduced every measured sign and response.
+
+| Generated subtraction answers | Short teacher fit | Deliberated teacher fit | Switch training | Fixed answer control |
+|---|---:|---:|---:|---:|
+| Outer cutoffs, 768 | 396 | 455 | 457 | 463 |
+| Middle cutoff, required switch, 192 | 104 | 99 | 96 | 92 |
+| Middle cutoff, same answer, 192 | 98 | 92 | 93 | 98 |
+| Total correct, 1,152 | 598 | 646 | 646 | 653 |
+| Retained of 606 direct teacher successes | 349 | 300 | 304 | 295 |
+| Retained of 216 direct teacher pairs | 107 | 75 | 80 | 69 |
+
+The deliberated fit fixed 370 answers and broke 322. The net gain of 48 varied across eight scenarios. The middle 95% of changes from resampling whole scenarios ran from −36 to +121. On the subset solved by the 120B teacher with the same 24-token budget, the edit gained 148 and lost 197. Extra training on swapped gates gave no clear advantage over keeping the answer fixed. The longer budget of 768 tokens applied to teacher training answers only. The 712.7 MB deployment size stayed the same.
+
+The [next test](ACTIVATIONS.md#can-the-student-follow-the-amount-removed-as-well-as-the-cutoff) holds the cutoff constant and changes how many parts the worker removes. This makes a cutoff shortcut fail even when it handled both extremes before.
 
 ### Did the teacher’s internal selection signal beat a shuffled control?
 

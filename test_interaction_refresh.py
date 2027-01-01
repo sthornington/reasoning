@@ -77,6 +77,7 @@ class RefreshTests(TestCase):
             gate_study=SimpleNamespace(milestones=list, report=list),
             thought_guard=SimpleNamespace(milestones=list, report=list),
             transport_study=SimpleNamespace(milestones=list, report=list),
+            sum_study=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

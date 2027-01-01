@@ -60,6 +60,7 @@ import dense_three_selection_report as selection_study
 import dense_three_span_report as span
 import dense_three_stock_report as stock_study
 import dense_three_stop_report as stop
+import dense_three_sum_report as sum_study
 import dense_three_tail_report as continuation
 import dense_three_terminal_report as terminal_study
 import dense_three_threshold_report as threshold
@@ -150,6 +151,7 @@ def milestones():
     yield from gate_study.milestones()
     yield from thought_guard.milestones()
     yield from transport_study.milestones()
+    yield from sum_study.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -461,4 +463,5 @@ def report():
         *gate_study.report(),
         *thought_guard.report(),
         *transport_study.report(),
+        *sum_study.report(),
     ]

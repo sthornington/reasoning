@@ -284,6 +284,14 @@ elif [[ "${1:-}" == "--stock-cases" ]]; then
     script=dense_three_stock_cases.py
     ram=5g
     shift
+elif [[ "${1:-}" == "--sum-fit" ]]; then
+    script=dense_three_sum_fit.py
+    ram=5g
+    shift
+elif [[ "${1:-}" == "--sum-cases" ]]; then
+    script=dense_three_sum_cases.py
+    ram=5g
+    shift
 elif [[ "${1:-}" == "--transport-signals" ]]; then
     script=dense_three_transport.py
     ram=5g

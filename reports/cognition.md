@@ -79054,6 +79054,63 @@ Out of 1,152 trials per task, 768 use cutoffs outside both quantities. Of the re
 | predicted | inventory | switch-gate | 684 | 485 | 97 | 102 | 310 | 220 | 90 | 22 | 152 | 7 | 1 |
 | predicted | inventory | fixed-goal | 705 | 500 | 97 | 108 | 331 | 220 | 111 | 27 | 185 | 7 | 1 |
 
+Deployed results. Quiet reuses its earlier verified run. Matched and its restoration reproduced the earlier responses and signals. Error is the absolute difference between predicted and observed scalar. Sign changes count disagreement between them. Lost and Recovered compare actual signed decisions with final replies.
+
+| Task | File | Mean error | Max error | Sign changes | Good signal | Right answer | Lost | Recovered |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parcel | quiet | 0.000000 | 0.000000 | 0 | 843 | 804 | 62 | 23 |
+| parcel | rapid | 0.002687 | 0.019400 | 7 | 853 | 820 | 53 | 20 |
+| parcel | thought | 0.002750 | 0.040347 | 6 | 856 | 832 | 46 | 22 |
+| parcel | switch-gate | 0.002787 | 0.026045 | 7 | 865 | 830 | 53 | 18 |
+| parcel | fixed-goal | 0.002774 | 0.016257 | 4 | 859 | 822 | 50 | 13 |
+| inventory | quiet | 0.000000 | 0.000000 | 0 | 587 | 578 | 42 | 33 |
+| inventory | rapid | 0.001578 | 0.014303 | 3 | 593 | 598 | 13 | 18 |
+| inventory | thought | 0.001617 | 0.015360 | 12 | 694 | 646 | 111 | 63 |
+| inventory | switch-gate | 0.001837 | 0.021103 | 9 | 687 | 646 | 103 | 62 |
+| inventory | fixed-goal | 0.001571 | 0.015397 | 6 | 705 | 653 | 110 | 58 |
+
+| Measure | Task | File | Right | Outer | Switch | Stable | Plus | Minus | Net | Low | High | Better | Worse |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| reply | parcel | quiet | 804 | 538 | 116 | 150 | 67 | 83 | -16 | -76 | 29 | 3 | 4 |
+| reply | parcel | rapid | 820 | 552 | 116 | 152 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reply | parcel | thought | 832 | 561 | 111 | 160 | 57 | 45 | 12 | -9 | 33 | 4 | 3 |
+| reply | parcel | switch-gate | 830 | 563 | 107 | 160 | 63 | 53 | 10 | -16 | 37 | 4 | 4 |
+| reply | parcel | fixed-goal | 822 | 568 | 97 | 157 | 69 | 67 | 2 | -10 | 17 | 2 | 4 |
+| reply | inventory | quiet | 578 | 382 | 103 | 93 | 289 | 309 | -20 | -37 | -3 | 2 | 6 |
+| reply | inventory | rapid | 598 | 396 | 104 | 98 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reply | inventory | thought | 646 | 455 | 99 | 92 | 370 | 322 | 48 | -36 | 121 | 6 | 2 |
+| reply | inventory | switch-gate | 646 | 457 | 96 | 93 | 359 | 311 | 48 | -26 | 119 | 6 | 2 |
+| reply | inventory | fixed-goal | 653 | 463 | 92 | 98 | 373 | 318 | 55 | -14 | 120 | 6 | 1 |
+
+Teacher successes at the same 24-token limit. Gains and losses compare each file with Rapid. Pairs require two right answers when only the requested name changes.
+
+| Task | File | Teacher | Kept | Missed | Gained | Lost | Teacher switch | Kept | Teacher stable | Kept | Pairs kept |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| parcel | quiet | 1148 | 802 | 346 | 67 | 83 | 92 | 25 | 480 | 292 | 317 |
+| parcel | rapid | 1148 | 818 | 330 | 0 | 0 | 92 | 26 | 480 | 297 | 323 |
+| parcel | thought | 1148 | 829 | 319 | 56 | 45 | 92 | 19 | 480 | 309 | 328 |
+| parcel | switch-gate | 1148 | 827 | 321 | 62 | 53 | 92 | 16 | 480 | 311 | 327 |
+| parcel | fixed-goal | 1148 | 819 | 329 | 68 | 67 | 92 | 9 | 480 | 326 | 335 |
+| inventory | quiet | 606 | 224 | 382 | 92 | 217 | 23 | 2 | 193 | 24 | 26 |
+| inventory | rapid | 606 | 349 | 257 | 0 | 0 | 23 | 4 | 193 | 103 | 107 |
+| inventory | thought | 606 | 300 | 306 | 148 | 197 | 23 | 7 | 193 | 68 | 75 |
+| inventory | switch-gate | 606 | 304 | 302 | 145 | 190 | 23 | 8 | 193 | 72 | 80 |
+| inventory | fixed-goal | 606 | 295 | 311 | 145 | 199 | 23 | 5 | 193 | 64 | 69 |
+
+**Can the student follow the amount removed as well as the cutoff?** [Protocol](ACTIVATIONS.md#can-the-student-follow-the-amount-removed-as-well-as-the-cutoff).
+
+<a id="can-the-student-follow-the-amount-removed-as-well-as-the-cutoff"></a>
+
+Training only. Fix the comparison cutoff and move its change into the quantity removed. Moved keeps the equivalent teacher answer. Middle-only ignores the removal change. Reversed swaps the endpoint targets. Each edit changes four rows and keeps the same training weight.
+
+Guard is the maximum projection change on protected commands. After measures continuation drift. Difference measures disagreement of the two equivalent signals. Both use root mean squares. The final three columns count internal signs agreeing with the deliberated teacher out of 1,152 per presentation.
+
+| File | Guard | After | Difference | Parcel | Original | Shifted |
+|---|---:|---:|---:|---:|---:|---:|
+| moved | 0.00161 | 0.24093 | 0.05339 | 1146 | 805 | 833 |
+| middle-only | 0.00168 | 0.20803 | 0.06834 | 1146 | 776 | 657 |
+| reversed | 0.00174 | 0.20777 | 0.11941 | 1146 | 806 | 474 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |
