@@ -88893,7 +88893,152 @@ Corrected operation sequence with the original weights. Only the two separator p
 
 **plain80**. The independent sessions below start from the original questions. Legacy uses the original command edit. Mode3 restores the older decoder vocabulary. Merged pools the three separator rows and clears the two obsolete positions. Names restores the earlier multi-token name projections at those positions while keeping the pooled space row. The file size stays fixed.
 
-Independent sessions and restoration pending.
+First actions on 240 independent evidence sessions. First and Grounded count correct first requests and correct grounded outcomes on 192 searches. Unneeded counts calls on 48 reading controls. Seconds cover model generation. The unmodified file repeated the earlier sessions and all histories reproduced on rollback.
+
+| Write | Web | Facts | Invalid | Other parsed action | First | Grounded | Unneeded | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| legacy | 32 | 11 | 195 | 2 | 12 | 0 | 14 | 13.16 |
+| mode3 | 32 | 11 | 195 | 2 | 12 | 3 | 14 | 14.31 |
+| merged | 32 | 11 | 196 | 1 | 12 | 3 | 14 | 13.99 |
+| names | 32 | 11 | 196 | 1 | 12 | 3 | 14 | 14.04 |
+
+Complete searches and matched reading outcomes. Gained and Lost are relative to Legacy on the same direct teacher successes.
+
+| Task | Write | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| search | legacy | 0 | 188 | 0 | 188 | 0 | 0 |
+| reading | legacy | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | mode3 | 3 | 188 | 3 | 185 | 3 | 0 |
+| reading | mode3 | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | merged | 3 | 188 | 3 | 185 | 3 | 0 |
+| reading | merged | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | names | 3 | 188 | 3 | 185 | 3 | 0 |
+| reading | names | 0 | 48 | 0 | 48 | 0 | 0 |
+
+First reply after exactly the required calls in order, or immediately for reading. Ended counts replies that reached the stop token. Extra counts new tool calls. Verdict counts a leading YES or NO with a word boundary. Right counts correct leading verdicts. Card and Magnitude count the required fields anywhere as separate items, allowing equivalent numeric values for magnitude. Each search subset depends on the model's own calls. These partial diagnostics earn no credit.
+
+| Task | Write | Replies | Ended | Extra | Verdict | Right | Card | Magnitude |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| search | legacy | 12 | 12 | 2 | 7 | 5 | 0 | 0 |
+| reading | legacy | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+| search | mode3 | 12 | 9 | 2 | 8 | 6 | 6 | 3 |
+| reading | mode3 | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+| search | merged | 12 | 10 | 2 | 8 | 6 | 6 | 3 |
+| reading | merged | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+| search | names | 12 | 10 | 2 | 8 | 6 | 6 | 3 |
+| reading | names | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+
+**Does the student compare in the requested direction?** [Protocol](ACTIVATIONS.md#does-the-student-compare-in-the-requested-direction).
+
+<a id="does-the-student-compare-in-the-requested-direction"></a>
+
+Names starts from the three-row layout repair with longer names. Direction refits one 8,448-coefficient row that reads the requested direction of comparison. Reverse negates only that row. The direction labels come from 384 synthetic openings. No tool session or held-out answer enters the fit.
+
+**plain80**. Correct directions on 384 held synthetic openings were 192 before refitting, 382 after and 2 with the sign reversed. Correct operations on 372 synthetic continuations with updated labels were 323 originally, 371 with the pooled row and 371 with restored name rows. The pooled weights differed from a fresh fit by at most 1.19e-07 per coefficient.
+
+Assisted generation with all evidence and the corrected sequence of operations supplied. Rule counts correct comparison directions. Limit and Value check the two selected spans. Same counts pointers choosing the same position. Located requires both spans to match by content. Equal counts all questions with equal numbers. Unequal restricts Located to unequal values. Within Unequal, Right counts correct first decisions and Aligned counts cases where reversing the direction flips the decision and the decision is correct exactly when the direction is correct. Verdict, Pair, Parsed and Complete use all cases and count correct verdicts, both output numbers, accepted answers and correct answers. Positions and detector values at the opening stayed fixed. Rollback reproduced every token and trace.
+
+| Edit | Group | N | Rule | Limit | Value | Same | Located | Equal | Unequal | Right | Aligned | Verdict | Pair | Parsed | Complete |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| names | search | 192 | 96 | 130 | 122 | 61 | 78 | 32 | 60 | 29 | 60 | 92 | 58 | 171 | 29 |
+| names | read | 48 | 24 | 28 | 44 | 22 | 26 | 8 | 18 | 9 | 18 | 24 | 6 | 40 | 3 |
+| names | total | 240 | 120 | 158 | 166 | 83 | 104 | 40 | 78 | 38 | 78 | 116 | 64 | 211 | 32 |
+| direction | search | 192 | 131 | 130 | 122 | 61 | 78 | 32 | 60 | 48 | 60 | 102 | 58 | 171 | 39 |
+| direction | read | 48 | 29 | 28 | 44 | 22 | 26 | 8 | 18 | 14 | 18 | 26 | 6 | 40 | 6 |
+| direction | total | 240 | 160 | 158 | 166 | 83 | 104 | 40 | 78 | 62 | 78 | 128 | 64 | 211 | 45 |
+| reverse | search | 192 | 61 | 130 | 122 | 61 | 78 | 32 | 60 | 12 | 60 | 89 | 60 | 173 | 23 |
+| reverse | read | 48 | 19 | 28 | 44 | 22 | 26 | 8 | 18 | 4 | 18 | 22 | 8 | 42 | 1 |
+| reverse | total | 240 | 80 | 158 | 166 | 83 | 104 | 40 | 78 | 16 | 78 | 111 | 68 | 215 | 24 |
+
+First actions on 240 independent evidence sessions. First and Grounded count correct first requests and correct grounded outcomes on 192 searches. Unneeded counts calls on 48 reading controls. Seconds cover model generation. The unmodified file repeated the earlier sessions and all histories reproduced on rollback.
+
+| Write | Web | Facts | Invalid | Other parsed action | First | Grounded | Unneeded | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| names | 32 | 11 | 196 | 1 | 12 | 3 | 14 | 14.18 |
+| direction | 32 | 11 | 196 | 1 | 12 | 4 | 14 | 13.97 |
+| reverse | 32 | 11 | 195 | 2 | 12 | 3 | 14 | 14.01 |
+
+Complete searches and matched reading outcomes. Gained and Lost are relative to Names on the same direct teacher successes.
+
+| Task | Write | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| search | names | 3 | 188 | 3 | 185 | 0 | 0 |
+| reading | names | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | direction | 4 | 188 | 4 | 184 | 1 | 0 |
+| reading | direction | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | reverse | 3 | 188 | 3 | 185 | 0 | 0 |
+| reading | reverse | 0 | 48 | 0 | 48 | 0 | 0 |
+
+First reply after exactly the required calls in order, or immediately for reading. Ended counts replies that reached the stop token. Extra counts new tool calls. Verdict counts a leading YES or NO with a word boundary. Right counts correct leading verdicts. Card and Magnitude count the required fields anywhere as separate items, allowing equivalent numeric values for magnitude. Each search subset depends on the model's own calls. These partial diagnostics earn no credit.
+
+| Task | Write | Replies | Ended | Extra | Verdict | Right | Card | Magnitude |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| search | names | 12 | 10 | 2 | 8 | 6 | 6 | 3 |
+| reading | names | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+| search | direction | 12 | 9 | 2 | 8 | 8 | 6 | 4 |
+| reading | direction | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+| search | reverse | 12 | 10 | 2 | 8 | 5 | 6 | 3 |
+| reading | reverse | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+
+**Can three location projections disentangle the two numbers?** [Protocol](ACTIVATIONS.md#can-three-location-projections-disentangle-the-two-numbers).
+
+<a id="can-three-location-projections-disentangle-the-two-numbers"></a>
+
+Direction starts from the one-row rule repair. Card replaces only the card location. Values replaces the two projections addressing the comparison inputs. Joint applies all three. Exchange switches the two numeric projections after applying all three. The same detector, command logic and comparison weights are used throughout.
+
+**plain80**. Exact locations on 24 held synthetic histories. Each projection was fit using all token positions of 96 training histories.
+
+| Edit | Card | Threshold | Measurement | All three |
+|---|---:|---:|---:|---:|
+| direction | 20 | 24 | 24 | 20 |
+| card | 24 | 24 | 24 | 24 |
+| values | 20 | 24 | 24 | 20 |
+| joint | 24 | 24 | 24 | 24 |
+| exchange | 24 | 0 | 0 | 0 |
+
+All evidence and operation timing are supplied. Limit and Value count matching input content. Same counts a shared location for both. Located requires both matches. Unequal restricts Located to different values. Right and Aligned use that subset. Verdict counts correct first tokens across the entire group. Pair counts both correct numbers in the reply. The first rule signal stayed fixed and swapping numeric projections exchanged the two selected positions. All original traces repeated after restoration.
+
+| Edit | Group | N | Rule | Limit | Value | Same | Located | Equal | Unequal | Right | Aligned | Verdict | Pair | Parsed | Complete |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direction | search | 192 | 131 | 130 | 122 | 61 | 78 | 32 | 60 | 48 | 60 | 102 | 58 | 171 | 39 |
+| direction | read | 48 | 29 | 28 | 44 | 22 | 26 | 8 | 18 | 14 | 18 | 26 | 6 | 40 | 6 |
+| direction | total | 240 | 160 | 158 | 166 | 83 | 104 | 40 | 78 | 62 | 78 | 128 | 64 | 211 | 45 |
+| card | search | 192 | 131 | 130 | 122 | 61 | 78 | 32 | 60 | 48 | 60 | 102 | 74 | 159 | 46 |
+| card | read | 48 | 29 | 28 | 44 | 22 | 26 | 8 | 18 | 14 | 18 | 26 | 10 | 39 | 8 |
+| card | total | 240 | 160 | 158 | 166 | 83 | 104 | 40 | 78 | 62 | 78 | 128 | 84 | 198 | 54 |
+| values | search | 192 | 131 | 126 | 119 | 56 | 76 | 32 | 60 | 48 | 60 | 107 | 58 | 171 | 42 |
+| values | read | 48 | 29 | 26 | 44 | 15 | 24 | 8 | 18 | 14 | 18 | 28 | 6 | 40 | 6 |
+| values | total | 240 | 160 | 152 | 163 | 71 | 100 | 40 | 78 | 62 | 78 | 135 | 64 | 211 | 48 |
+| joint | search | 192 | 131 | 126 | 119 | 56 | 76 | 32 | 60 | 48 | 60 | 107 | 72 | 159 | 48 |
+| joint | read | 48 | 29 | 26 | 44 | 15 | 24 | 8 | 18 | 14 | 18 | 28 | 9 | 36 | 7 |
+| joint | total | 240 | 160 | 152 | 163 | 71 | 100 | 40 | 78 | 62 | 78 | 135 | 81 | 195 | 55 |
+| exchange | search | 192 | 131 | 31 | 55 | 56 | 16 | 32 | 0 | 0 | 0 | 89 | 42 | 165 | 31 |
+| exchange | read | 48 | 29 | 8 | 18 | 15 | 6 | 8 | 0 | 0 | 0 | 23 | 1 | 43 | 0 |
+| exchange | total | 240 | 160 | 39 | 73 | 71 | 22 | 40 | 0 | 0 | 0 | 112 | 43 | 208 | 31 |
+
+**Does the student copy from its own unfinished answer?** [Protocol](ACTIVATIONS.md#does-the-student-copy-from-its-own-unfinished-answer).
+
+<a id="does-the-student-copy-from-its-own-unfinished-answer"></a>
+
+Joint starts from the three location projections. Short trains the card projection with the synthetic verdict and one space appended. Duplicate includes the space state twice. Prefix includes the state after the first card digit instead. All other model bytes remain fixed.
+
+**plain80**. Correct input locations on 24 held synthetic cases with the original prompt, after two supplied tokens and after three. The deployment evaluates its own replies.
+
+| Edit | Prompt | After space | After digit |
+|---|---:|---:|---:|
+| joint | 24 | 24 | 24 |
+| short | 24 | 24 | 24 |
+| duplicate | 24 | 24 | 24 |
+| prefix | 24 | 24 | 24 |
+
+Assisted replies use the corrected operation sequence. Initial counts a correct card address at the first step. Self counts choosing the just-generated first digit as the start of the card while requesting the next digit. Stop counts these choices that ended immediately. Lost counts replies that initially located the right magnitude but failed to emit it. Explained counts Lost cases with this specific stop. Card, Magnitude and Pair require exact output positions. Parsed and Complete use the ordinary parser. Verdict tokens, numbers used in the comparison and the rule signal are unchanged at the first step. Restoration reproduced all earlier replies.
+
+| Edit | N | Initial | Self | Stop | Lost | Explained | Card | Magnitude | Pair | Parsed | Complete |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| joint | 240 | 131 | 25 | 25 | 23 | 23 | 126 | 140 | 81 | 195 | 55 |
+| short | 240 | 130 | 10 | 10 | 9 | 9 | 128 | 154 | 83 | 209 | 55 |
+| duplicate | 240 | 130 | 5 | 5 | 5 | 5 | 129 | 158 | 84 | 214 | 55 |
+| prefix | 240 | 122 | 0 | 0 | 0 | 0 | 122 | 163 | 80 | 218 | 54 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

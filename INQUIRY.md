@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 491 MB student kept 877 of 1,202 teacher decisions across two phrasings.](#did-the-answer-format-repair-transfer-to-491-mb)** A 45 KB format correction recovered 500 decisions. On a separate single-record test it kept 403 of 848. [A command-label error](#did-the-decoder-know-how-to-write-the-answer) hid serious weaknesses in selecting evidence and comparing values.
+**[One weight row raised correct verdicts from 38 to 62 in 78 assisted cases with the right values located.](#what-did-one-comparison-row-recover)** The 515 MB student finished only four searches independently. The [491 MB comparison](#did-the-answer-format-repair-transfer-to-491-mb) retained 877 of 1,202 teacher successes under both phrasings, with a large gap on separate problems.
 
 ## How the student reached 712.7 MB
+
+**[The 491 MB student kept 877 of 1,202 teacher decisions across two phrasings.](#did-the-answer-format-repair-transfer-to-491-mb)** A 45 KB format correction recovered 500 decisions. On a separate single-record test it kept 403 of 848. [A command-label error](#did-the-decoder-know-how-to-write-the-answer) hid serious weaknesses in selecting evidence and comparing values.
 
 **[The 515 MB student found all the missing evidence in 12 searches but never supplied the required numbers.](#what-happened-once-the-student-had-both-records)** Its [answer format repair](#what-did-the-answer-format-hide-at-515-mb) kept 712 of the 120B teacher’s 1,202 correct decisions under both phrasings. A [smaller 491 MB student](#did-the-five-row-repair-repeat-at-491-mb) is testing whether the same repairs transfer.
 
@@ -3081,6 +3083,55 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did preventing premature stops improve the answer?
+
+**The edit prevented all 25 stops of this kind and recovered all 23 missing measurements. It also displaced nine correct card addresses.** The net result was one fewer fully correct reply. This is a useful failure to reproduce because it shows exactly what a local fix costs.
+
+We changed one projection of 2,816 coefficients in the 515 MB file. The target is always the start of the card number in the input. During training we let the pointer also see the beginning of the answer. One control repeated the space state instead of including the first digit. At evaluation the student wrote its own tokens, with evidence and the operation sequence supplied. All four versions located the card in every one of 24 held synthetic histories. That test missed the problem.
+
+| Assisted results on 240 histories | Early stops of this kind | Correct card | Correct measurement | Parseable replies | Fully correct |
+|---|---:|---:|---:|---:|---:|
+| Previous joint edit | 25 | 126 | 140 | 195 | 55 |
+| Train through the space | 10 | 128 | 154 | 209 | 55 |
+| Repeat the space activation | 5 | 129 | 158 | 214 | 55 |
+| Include the first digit | 0 | 122 | 163 | 218 | 54 |
+
+The first-digit treatment recovered five card numbers and lost nine. It gained one complete answer and lost two. Initial comparison values, the rule signal and the first two tokens stayed fixed. We reproduced the baseline after rollback. A future edit has to protect earlier card locations as well as prevent choosing generated text. See the [activation and output checks](reports/cognition.md#does-the-student-copy-from-its-own-unfinished-answer).
+
+### Did the student find the right numbers?
+
+**Often it found a number and failed while writing it.** We kept the comparison row fixed and refitted three projections from block 12, one for the card and two for the comparison. On 24 held synthetic histories the new projections located all three correctly every time. The 240 assisted tool histories exposed failures that small test missed.
+
+| With complete evidence and the operation sequence supplied | Both comparison values located | Same position used twice | Correct verdict | Both output numbers | Complete reply |
+|---|---:|---:|---:|---:|---:|
+| Previous direction repair | 104 | 83 | 128 | 64 | 45 |
+| Card only | 104 | 83 | 128 | 84 | 54 |
+| Numeric positions only | 100 | 71 | 135 | 64 | 48 |
+| All three | 100 | 71 | 135 | 81 | 55 |
+| All three, exchange numeric positions | 22 | 71 | 112 | 43 | 31 |
+
+All three changes together helped some replies while slightly reducing how often both comparison values matched. The exchange control selected the two positions in reverse on each identical prompt. Exchanging the numeric rows reduced correctly addressed unequal comparisons from 78 to zero. Exact content can match even when both positions point to the same value.
+
+In 23 cases with all three edits, the first measurement address contained the right number but the student failed to write it. Every one ended at the second card digit. The card projection selected the first digit the student had just written. With no second digit there yet, the decoder used the unassisted next token, which was the stop token in all 23 cases. These [position tests](reports/cognition.md#can-three-location-projections-disentangle-the-two-numbers) give the model the history and operation sequence. They earn no independent search credit.
+
+### What did one comparison row recover?
+
+**With both unequal numbers located, the 515 MB student got 62 of 78 verdicts right after a single-row edit, up from 38.** Reversing just that row reduced the score to 16. We learned the direction of the requested comparison from 384 separate synthetic questions. The 8,448 weights replace an existing row. All evidence positions, initial detector scores and initial operation choices stayed fixed.
+
+| Assisted decision on complete histories | Previous | Refit | Reverse refit |
+|---|---:|---:|---:|
+| Requested direction recognized out of 240 | 120 | 160 | 80 |
+| Correct verdict when both unequal values matched out of 78 | 38 | 62 | 16 |
+| Correct verdict overall out of 240 | 116 | 128 | 111 |
+| Both required numbers in the reply out of 240 | 64 | 64 | 68 |
+| Complete correct replies out of 240 | 32 | 45 | 24 |
+
+These results use the corrected operation sequence with all records supplied. The original direction score was never positive. Refitting recovered 25 verdicts and lost one in the 78-case subset. With both values correctly located and unequal, reversing the direction flipped the verdict in every case. The effect was much smaller across all questions. The input positions matched both required numbers in just 104 of 240 cases, including 26 ties. In 83 cases both projections pointed to the very same position. Location checks count matching content, so identical values can mask a mistaken source.
+
+**Independent searches remain far behind the teacher.** With no assistance the teacher finished 188 of 192 searches and all 48 readings. The 515 MB student started 12 searches correctly with each edit. Repairing the answer layout increased completed searches from zero to three. The three-row weight edit and the decoder-only control solved the same three teacher successes. Adding the direction projection yielded four completions. Reversing it yielded three. All variants still missed all 48 readings. The one additional search gives little evidence of reliable independent tool use.
+
+The [assisted and independent comparisons](reports/cognition.md#does-the-student-compare-in-the-requested-direction) use the same questions but different information at inference time. Each rollback reproduced the original histories. The contrast with 382 of 384 correct directions on held synthetic openings shows why we need independent tests.
 
 ### Did the answer format repair transfer to 491 MB?
 
