@@ -669,13 +669,18 @@ def overview():
             for name, value in zip(["3B", "8B", "14B"], values)
         )
         charts.append(f'<div class="plot"><h3>{label}</h3>{bars}</div>')
-    lead = Path("INQUIRY.md").read_text().split("\n\n")[1]
+    inquiry = Path("INQUIRY.md").read_text()
+    lead = inquiry.split("\n\n")[1]
     lead_html = markdown.markdown(lead.replace("](#", "](inquiry.html#"))
+    history = inquiry.partition("\n## How the student reached 712.7 MB\n")[2]
+    history = history.partition("\n## Other experiments\n")[0]
+    history_html = markdown.markdown(history.replace("](#", "](inquiry.html#"))
     return f"""
 <h1>Can we conserve intelligence?</h1>
 {queue_status()}
 <p class="lead">We seek the smallest local model that preserves 100% of a strong teacher’s reasoning, logic, tool use and judgment. <a href="mission.html">How we test it →</a></p>
 <section class="latest"><small>Current study</small>{lead_html}
+<details><summary>How the student reached 712.7 MB</summary>{history_html}</details>
 <a href="inquiry.html#can-the-compact-model-still-tell-which-premise-changed">Reading decisions after compression →</a> &nbsp;
 <a href="inquiry.html#did-the-new-reader-work-in-the-weights">Changing two channels →</a> &nbsp;
 <a href="inquiry.html#could-the-smaller-model-learn-the-final-correction">Independent weight repair →</a> &nbsp;

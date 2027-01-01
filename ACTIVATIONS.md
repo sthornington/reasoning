@@ -8101,3 +8101,20 @@ Compare ridge penalties of 0.0001, 0.01 and 1 times the mean diagonal of the tra
 Change the four existing block 13 up rows in the rank-four adapter. Correct for the normalization weights and adapter scale. Check that every other byte matches the parent and that reopening each half-precision row reproduces the change with less than five percent relative error. Reflect the update in the opposite direction as a control.
 
 Reopen Matched, Centered, Reflected and the original file in order. Measure independent generation on the earlier questions, the separate replication, and autonomous work with tools. No paired input, intervention code or additional model is available at inference. Compare against the same direct 120B teacher on each reasoning draw. Require exact restoration and report gains and losses separately, including when a formerly successful answer becomes invalid.
+
+### Can the student tell when a change should matter?
+
+The earlier pair always reversed the correct answer. A student could improve on that test while becoming more sensitive to every numerical change. This trial tests whether it can ignore a change, use it, or change which record it uses as the question demands.
+
+Use 16 new worlds, eight with parcels and eight with inventories. In an inventory, subtract the same stated amount from each shelf before comparing quantities. Each world has two named records with independently varied amounts. Cross the four combinations of amounts with both queried names, three thresholds, two opposite instructions and three answer codes. Generate 2,304 independent replies per model in randomized order. Each record change or query switch alters one input token. Check every pair, disjointness from the earlier tokenized panels and invariance of the encoded inputs to changes of the gold label.
+
+- At the middle threshold the correct answer changes when the requested amount changes. The identical amount change must leave the answer alone at both outer thresholds.
+- Changing only the unrequested amount must never change the answer.
+- For the same two unequal sides at the middle threshold, switching the requested record must change the answer. With both records on the same side, the answer must stay fixed.
+- Require both answers to be correct in every paired score. Also count valid but inconsistent changes on the stable controls, invalid replies and the number of times a model solves all four amount combinations for both requested names. Report by family. These overlapping tests share worlds and cannot be treated as independent samples.
+
+Measure the signed scalar carried by the four layer 13 channels on the first step of each independent reply. Reverse its sign for the reversed answer code and align it with the comparison instruction. Compare how strongly it responds to the requested amount and the other amount at a fixed middle threshold. No test pair or imposed activation is supplied during inference.
+
+The four-row correction reduced calibration signal strength. Reconstruct the change in the four gated products from the original states and the two half-precision adapters. Multiply the existing output vector by the ratio of the original to the adjusted root mean square signal. Use only calibration states for that ratio. Leave the four channel indices and all command weights untouched.
+
+Reopen Matched and Centered with the original readout. Strong uses the amplified readout with Matched and Rescaled uses it with Centered. Include the reverse four-row change on the new numerical controls. Check that amplifying the readout leaves the recorded upstream signals identical. On the earlier replication require exact unmodified replies and on both panels restore the original file, reproduce all its replies and signals and check repeated measurements. Compare to the 120B teacher at the same 24-token limit, score gains and losses separately, and check independent searches and reading with the same tools. The earlier replication motivated the scale test. Only the new controls are fresh for this hypothesis.

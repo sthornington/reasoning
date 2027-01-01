@@ -908,6 +908,8 @@ def sequence_jobs():
                             import dense_three_binding_trace as binding_trace
                             import dense_three_binding_trial as binding_trial
                             import dense_three_boundary as three_boundary
+                            import dense_three_boundary_teacher as boundary_reference
+                            import dense_three_boundary_trial as record_boundary
                             import dense_three_bridge as three_bridge
                             import dense_three_bridge_tools as bridge_tools
                             import dense_three_card_tools as card_actions
@@ -2115,9 +2117,16 @@ def sequence_jobs():
                                             yield from premise_offset.jobs(premise_offset.KNOWN)
                                             yield from axis_tools[2:]
                                             yield from premise_offset.jobs(premise_offset.NEW)
+                                            yield premise_reference.job()
+                                            yield record_boundary.cases.job()
+                                            yield record_boundary.gain.job()
+                                            yield record_boundary.runner.job()
                                             yield from selector_axis.jobs(selector_axis.LOCK)
                                             yield from premise_offset.jobs(premise_offset.TOOLS)
-                                            yield premise_reference.job()
+                                            yield from record_boundary.jobs(record_boundary.REPEAT)
+                                            yield from record_boundary.jobs(record_boundary.CROSS)
+                                            yield boundary_reference.job()
+                                            yield from record_boundary.jobs(record_boundary.TOOLS)
                                             yield from key_trial.jobs(key_trial.DIRECT)
                                             yield from general_tests[2:]
                                             yield from selector_prefix.jobs(selector_prefix.DIRECT)

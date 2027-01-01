@@ -37,7 +37,7 @@ def outcomes(panel):
         return []
     trial.checked(panel, fit.RESET)
     qs, ref = questions(panel)
-    performances, retention, costs, details = [], [], [], []
+    performances, costs = [], []
     hits = {}
     styles = {}
     for arm in (("120B",) if ref is not None else ()) + fit.ORDER[:-1]:
@@ -75,44 +75,10 @@ def outcomes(panel):
                 sum(value == "rule" for value in styles[arm].values()),
             )
         )
-        if arm != "120B":
-            for unit in ("answer", "reversal", "both"):
-                original = hits[fit.BASE][unit]
-                target = hits["120B"][unit] if ref is not None else None
-                retained = hit[unit]
-                if target is not None:
-                    original = original & target
-                    retained = retained & target
-                retention.append(
-                    row(
-                        arm,
-                        unit,
-                        len(target) if target is not None else "—",
-                        len(retained),
-                        len(target - retained) if target is not None else "—",
-                        len(retained - original),
-                        len(original - retained),
-                    )
-                )
-            for kind in logic.panel.FAMILIES:
-                base = hits[fit.BASE]["both"]
-                target = hits["120B"]["both"] if ref is not None else set(styles[arm])
-                k, shared, miss, extra = p.direct.compare(
-                    target, hit["both"], kind, None
-                )
-                _, _, lost, gain = p.direct.compare(
-                    base & target, hit["both"] & target, kind, None
-                )
-                details.append(row(arm, kind, k, shared, miss, extra, gain, lost))
     label = (
         "Previously studied problems"
         if panel == trial.KNOWN
         else "Independent replication with new entities, quantities and wording"
-    )
-    scope = (
-        "Teacher successes define the denominator for each unit. Extra counts correct sets outside those successes."
-        if ref is not None
-        else "The direct teacher is pending. Counts cover all sets until that comparison is available."
     )
     return [
         f"{label}. Restoring the earlier adapter reproduced all 1,152 outputs. Rule counts sets that changed only with the instruction. All requires success across all three views.",
@@ -122,14 +88,56 @@ def outcomes(panel):
             performances,
             1,
         ),
+        *(retained(hits, styles, False) if panel == trial.NEW else []),
+        *(retained(hits, styles, True) if ref is not None else []),
+        "Model and adapter parameter count, full deployment bytes including the unchanged command head, buffers and process RSS in MiB, and milliseconds per request including repeated trials.",
+        "",
+        *table("File/Params/Bytes/KV/Device/Buffers/RSS/ms", costs, 1),
+    ]
+
+
+def retained(hits, styles, teacher_scope):
+    """Keep the whole-panel results when the separate teacher comparison arrives."""
+    retention, details = [], []
+    for arm in fit.ORDER[:-1]:
+        hit = hits[arm]
+        for unit in ("answer", "reversal", "both"):
+            original = hits[fit.BASE][unit]
+            target = hits["120B"][unit] if teacher_scope else None
+            retained = hit[unit]
+            if target is not None:
+                original = original & target
+                retained = retained & target
+            retention.append(
+                row(
+                    arm,
+                    unit,
+                    len(target) if target is not None else "—",
+                    len(retained),
+                    len(target - retained) if target is not None else "—",
+                    len(retained - original),
+                    len(original - retained),
+                )
+            )
+        for kind in logic.panel.FAMILIES:
+            base = hits[fit.BASE]["both"]
+            target = hits["120B"]["both"] if teacher_scope else set(styles[arm])
+            k, shared, miss, extra = p.direct.compare(target, hit["both"], kind, None)
+            _, _, lost, gain = p.direct.compare(
+                base & target, hit["both"] & target, kind, None
+            )
+            details.append(row(arm, kind, k, shared, miss, extra, gain, lost))
+    scope = (
+        "Teacher successes define the denominator for each unit. Extra counts correct sets outside those successes."
+        if teacher_scope
+        else "All problems, including those the teacher missed. A dash means the teacher filter is off."
+    )
+    return [
         scope
         + " Gains and losses compare with Matched. Both requires four correct answers.",
         "",
         *table("File/Unit/Teacher/Correct in scope/Missed/Gained/Lost", retention, 2),
         *table("File/Family/Sets in scope/Kept/Missed/Extra/Gained/Lost", details, 2),
-        "Model and adapter parameter count, full deployment bytes including the unchanged command head, buffers and process RSS in MiB, and milliseconds per request including repeated trials.",
-        "",
-        *table("File/Params/Bytes/KV/Device/Buffers/RSS/ms", costs, 1),
     ]
 
 

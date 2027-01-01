@@ -75970,6 +75970,30 @@ Development only. Max is the largest absolute score change on the 648 protected 
 | centered | contrast | 23.391 | 8.72e-07 | 0.0613 | 0 | 213 | 69 | 0 | 0 | 1.000 |
 | opposite | ordinary | 15.850 | 3.47e-07 | 0.0415 | 0 | 210 | 66 | 204 | 198 | -17.443 |
 
+Independent sessions on the previously studied evidence panels. Within teacher successes, compare each file to its source selector before the new constraint and to the original Matched model. Seconds cover both panels. The original selector reproduced the earlier control and restoring it reproduced all 240 sessions.
+
+| Key | Task | Source | Teacher | Before | After | Missed | Gained | Lost | New vs original | Lost vs original | Seconds |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| matched | search | matched | 188 | 2 | 2 | 186 | 0 | 0 | 0 | 0 | 28.41 |
+| matched | reading | matched | 48 | 7 | 7 | 41 | 0 | 0 | 0 | 0 | 28.41 |
+| single | search | ordinary | 188 | 5 | 5 | 183 | 0 | 0 | 3 | 0 | 28.73 |
+| single | reading | ordinary | 48 | 4 | 8 | 40 | 4 | 0 | 1 | 0 | 28.73 |
+| centered | search | contrast | 188 | 4 | 5 | 183 | 1 | 0 | 3 | 0 | 29.03 |
+| centered | reading | contrast | 48 | 2 | 6 | 42 | 4 | 0 | 0 | 1 | 29.03 |
+| opposite | search | ordinary | 188 | 5 | 0 | 188 | 0 | 5 | 0 | 2 | 30.23 |
+| opposite | reading | ordinary | 48 | 4 | 0 | 48 | 0 | 4 | 0 | 7 | 30.23 |
+
+Reopen each model's own responses on identical prompts after correct requests or with evidence supplied. Right counts initial selection of the requested record. Self counts use of a generated token during a card digit. Displaced counts a correct initial selection followed by self-copying. Each pair compares the source and edited selectors. All replays reproduced the independent replies and restored their original traces.
+
+| Key | Task | Source | Cases | Right before | Right after | Self before | Self after | Displaced before | Displaced after |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| single | Search | ordinary | 45 | 17 | 16 | 4 | 0 | 1 | 0 |
+| single | Reading | ordinary | 48 | 31 | 31 | 7 | 0 | 5 | 0 |
+| centered | Search | contrast | 45 | 18 | 17 | 18 | 0 | 9 | 0 |
+| centered | Reading | contrast | 48 | 14 | 14 | 18 | 2 | 4 | 0 |
+| opposite | Search | ordinary | 45 | 17 | 19 | 4 | 33 | 1 | 16 |
+| opposite | Reading | ordinary | 48 | 31 | 31 | 7 | 23 | 5 | 10 |
+
 **Does the model follow the instruction while ignoring the changed premise?** [Protocol](ACTIVATIONS.md#does-the-model-follow-the-instruction-while-ignoring-the-changed-premise). Decode meaning under each answer convention before classifying each group of four. Right and Inverse change with both the premise and the instruction. Constant never changes. Premise and Rule change only with the named factor, in either direction. Mixed splits three answers to one. Invalid takes priority if any reply is incomplete or cannot be parsed. These are output patterns, not claims about internal mechanisms.
 
 <a id="does-the-model-follow-the-instruction-while-ignoring-the-changed-premise"></a>
@@ -76127,6 +76151,127 @@ Model and adapter parameter count, full deployment bytes including the unchanged
 | matched | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.5 | 19.19 |
 | centered | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.5 | 19.48 |
 | reflected | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.4 | 18.64 |
+
+Independent replication with new entities, quantities and wording. Restoring the earlier adapter reproduced all 1,152 outputs. Rule counts sets that changed only with the instruction. All requires success across all three views.
+
+| File | Valid | Correct | Reversals | Four | Familiar | Words | Structure | All | Rule |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 1152 | 856 | 291 | 104 | 47 | 27 | 30 | 24 | 51 |
+| matched | 1003 | 587 | 81 | 19 | 13 | 3 | 3 | 0 | 119 |
+| centered | 925 | 554 | 103 | 27 | 20 | 2 | 5 | 0 | 67 |
+| reflected | 1039 | 570 | 52 | 14 | 12 | 0 | 2 | 0 | 147 |
+
+All problems, including those the teacher missed. A dash means the teacher filter is off. Gains and losses compare with Matched. Both requires four correct answers.
+
+| File | Unit | Teacher | Correct in scope | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| matched | answer | — | 587 | — | 0 | 0 |
+| matched | reversal | — | 81 | — | 0 | 0 |
+| matched | both | — | 19 | — | 0 | 0 |
+| centered | answer | — | 554 | — | 199 | 232 |
+| centered | reversal | — | 103 | — | 53 | 31 |
+| centered | both | — | 27 | — | 15 | 7 |
+| reflected | answer | — | 570 | — | 30 | 47 |
+| reflected | reversal | — | 52 | — | 7 | 36 |
+| reflected | both | — | 14 | — | 2 | 7 |
+
+| File | Family | Sets in scope | Kept | Missed | Extra | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| matched | parcel | 72 | 12 | 60 | 0 | 0 | 0 |
+| matched | inventory | 72 | 0 | 72 | 0 | 0 | 0 |
+| matched | order | 72 | 6 | 66 | 0 | 0 | 0 |
+| matched | route | 72 | 1 | 71 | 0 | 0 | 0 |
+| centered | parcel | 72 | 13 | 59 | 0 | 7 | 6 |
+| centered | inventory | 72 | 2 | 70 | 0 | 2 | 0 |
+| centered | order | 72 | 11 | 61 | 0 | 5 | 0 |
+| centered | route | 72 | 1 | 71 | 0 | 1 | 1 |
+| reflected | parcel | 72 | 8 | 64 | 0 | 2 | 6 |
+| reflected | inventory | 72 | 0 | 72 | 0 | 0 | 0 |
+| reflected | order | 72 | 5 | 67 | 0 | 0 | 1 |
+| reflected | route | 72 | 1 | 71 | 0 | 0 | 0 |
+
+Teacher successes define the denominator for each unit. Extra counts correct sets outside those successes. Gains and losses compare with Matched. Both requires four correct answers.
+
+| File | Unit | Teacher | Correct in scope | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| matched | answer | 856 | 447 | 409 | 0 | 0 |
+| matched | reversal | 291 | 68 | 223 | 0 | 0 |
+| matched | both | 104 | 18 | 86 | 0 | 0 |
+| centered | answer | 856 | 431 | 425 | 147 | 163 |
+| centered | reversal | 291 | 81 | 210 | 37 | 24 |
+| centered | both | 104 | 21 | 83 | 9 | 6 |
+| reflected | answer | 856 | 424 | 432 | 19 | 42 |
+| reflected | reversal | 291 | 42 | 249 | 5 | 31 |
+| reflected | both | 104 | 13 | 91 | 2 | 7 |
+
+| File | Family | Sets in scope | Kept | Missed | Extra | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| matched | parcel | 72 | 12 | 60 | 0 | 0 | 0 |
+| matched | inventory | 2 | 0 | 2 | 0 | 0 | 0 |
+| matched | order | 30 | 6 | 24 | 0 | 0 | 0 |
+| matched | route | 0 | 0 | 0 | 1 | 0 | 0 |
+| centered | parcel | 72 | 13 | 59 | 0 | 7 | 6 |
+| centered | inventory | 2 | 0 | 2 | 2 | 0 | 0 |
+| centered | order | 30 | 8 | 22 | 3 | 2 | 0 |
+| centered | route | 0 | 0 | 0 | 1 | 0 | 0 |
+| reflected | parcel | 72 | 8 | 64 | 0 | 2 | 6 |
+| reflected | inventory | 2 | 0 | 2 | 0 | 0 | 0 |
+| reflected | order | 30 | 5 | 25 | 0 | 0 | 1 |
+| reflected | route | 0 | 0 | 0 | 1 | 0 | 0 |
+
+Model and adapter parameter count, full deployment bytes including the unchanged command head, buffers and process RSS in MiB, and milliseconds per request including repeated trials.
+
+| File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| matched | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.5 | 19.65 |
+| centered | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.4 | 20.73 |
+| reflected | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.6 | 19.19 |
+
+Autonomous evidence sessions. Reinstalling Matched reproduced all 240 sessions.
+
+| File | Task | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| matched | search | 188 | 2 | 186 | 0 | 0 |
+| matched | reading | 48 | 7 | 41 | 0 | 0 |
+| centered | search | 188 | 3 | 185 | 1 | 0 |
+| centered | reading | 48 | 6 | 42 | 0 | 1 |
+| reflected | search | 188 | 2 | 186 | 0 | 0 |
+| reflected | reading | 48 | 7 | 41 | 1 | 1 |
+
+**Can the student tell when a change should matter?** [Protocol](ACTIVATIONS.md#can-the-student-tell-when-a-change-should-matter). Calibration only. The original root mean square signal was 0.6255. Reconstructing the edited rows gave 0.1101. The new output vector multiplies the original by 5.683. Strong uses that vector alone. Rescaled combines it with Centered. The deployment size stays fixed.
+
+<a id="can-the-student-tell-when-a-change-should-matter"></a>
+
+Compare independent answers with Matched on each 1,152-question panel. Fixed and Spoiled count gains and losses where both replies were valid. Recovered counts invalid to correct, and Broken counts correct to invalid. Four requires all four combinations of instruction and evidence. These totals include every problem.
+
+| Panel | File | Valid | Correct | Four | Fixed | Spoiled | Recovered | Broken |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| earlier | centered | 1016 | 684 | 53 | 190 | 105 | 10 | 51 |
+| repeat | centered | 925 | 554 | 27 | 182 | 173 | 17 | 59 |
+
+Count each of the 32 underlying problems once. Combine all views and codes first. Min and Max are the smallest and largest score changes on one problem. Both counts complete sets of four.
+
+| Panel | File | Unit | Better | Equal | Worse | Min | Max |
+|---|---|---|---:|---:|---:|---:|---:|
+| earlier | centered | answer | 16 | 6 | 10 | -6 | 10 |
+| earlier | centered | teacher answer | 16 | 6 | 10 | -6 | 10 |
+| earlier | centered | both | 16 | 14 | 2 | -2 | 4 |
+| earlier | centered | teacher both | 9 | 22 | 1 | -2 | 4 |
+| repeat | centered | answer | 8 | 5 | 19 | -6 | 6 |
+| repeat | centered | teacher answer | 8 | 9 | 15 | -6 | 10 |
+| repeat | centered | both | 7 | 22 | 3 | -1 | 2 |
+| repeat | centered | teacher both | 3 | 27 | 2 | -1 | 2 |
+
+Within complete sets the teacher solved, by presentation. Teacher rows above also restrict the comparison to teacher successes. Problems with none count as ties.
+
+| Panel | File | View | Teacher | Matched | Edited | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|
+| earlier | centered | familiar | 43 | 13 | 22 | 12 | 3 |
+| earlier | centered | words | 36 | 1 | 9 | 8 | 0 |
+| earlier | centered | structure | 30 | 1 | 6 | 5 | 0 |
+| repeat | centered | familiar | 47 | 13 | 17 | 5 | 1 |
+| repeat | centered | words | 27 | 3 | 1 | 1 | 3 |
+| repeat | centered | structure | 30 | 2 | 3 | 3 | 2 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

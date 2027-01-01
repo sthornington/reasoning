@@ -54,6 +54,7 @@ class RefreshTests(TestCase):
             logic_profile=SimpleNamespace(milestones=list, report=list),
             logic_signals=SimpleNamespace(milestones=list, report=list),
             offsets=SimpleNamespace(milestones=list, report=list),
+            threshold=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

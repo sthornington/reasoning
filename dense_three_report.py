@@ -43,6 +43,7 @@ import dense_three_route_fit_report as route_fit
 import dense_three_route_report as route
 import dense_three_span_report as span
 import dense_three_stop_report as stop
+import dense_three_threshold_report as threshold
 import dense_three_topic_report as topic
 import dense_three_transfer_report as transfer
 import dense_three_translate_report as translate
@@ -104,6 +105,7 @@ def milestones():
     yield from logic_profile.milestones()
     yield from logic_signals.milestones()
     yield from offsets.milestones()
+    yield from threshold.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -392,4 +394,5 @@ def report():
         *logic_profile.report(),
         *logic_signals.report(),
         *offsets.report(),
+        *threshold.report(),
     ]
