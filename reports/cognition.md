@@ -77876,6 +77876,38 @@ Second draw.
 | boost | parcel | low | 0.2120 | 0.1390 | 42 | 19 |
 | boost | parcel | middle | 0.1902 | 0.2605 | 48 | 29 |
 
+First-step causal replay on the second draw. Only Boost answers independently. Debiased removes the name preference, No selection removes the name by quantity interaction and Both removes the two together. Permuted subtracts a preference from a different scenario. All 2,304 untreated replies and signals repeated on restoration.
+
+Right, Switch, Stable and Eight cover all problems. Kept counts name pairs shared with the teacher. Gained, Lost and Net compare teacher pairs to Boost. Low and High resample eight scenarios per family.
+
+| File | Task | Right | Switch | Stable | Eight | Kept | Gained | Lost | Net | Low | High |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| boost | parcel | 777 | 59 | 173 | 1 | 231 | 0 | 0 | 0 | 0 | 0 |
+| boost | inventory | 559 | 19 | 130 | 0 | 22 | 0 | 0 | 0 | 0 | 0 |
+| debiased | parcel | 857 | 65 | 256 | 6 | 319 | 131 | 43 | 88 | 42 | 144 |
+| debiased | inventory | 584 | 10 | 207 | 0 | 44 | 26 | 4 | 22 | 5 | 39 |
+| no_selection | parcel | 727 | 24 | 182 | 0 | 205 | 22 | 48 | -26 | -54 | -3 |
+| no_selection | inventory | 559 | 13 | 136 | 0 | 24 | 3 | 1 | 2 | -2 | 7 |
+| both | parcel | 807 | 10 | 297 | 0 | 305 | 144 | 70 | 74 | 30 | 128 |
+| both | inventory | 575 | 3 | 213 | 0 | 46 | 28 | 4 | 24 | 7 | 40 |
+| permuted | parcel | 772 | 61 | 168 | 2 | 227 | 71 | 75 | -4 | -38 | 33 |
+| permuted | inventory | 572 | 20 | 147 | 0 | 21 | 11 | 12 | -1 | -18 | 14 |
+
+**Can four saved rows remove the preference for one name?** [Protocol](ACTIVATIONS.md#can-four-saved-rows-remove-the-preference-for-one-name).
+
+<a id="can-four-saved-rows-remove-the-preference-for-one-name"></a>
+
+Calibration only, 2,304 prompts. All four edits start from Boost. Remove targets the name preference, Emphasis gives extra weight to the middle comparisons with different levels, Selection targets the useful interaction instead and Rotated uses the preference from another scenario.
+
+Norm measures the stored change. Guard gives maximum drift on command inputs. After measures change in value inputs following a reply. Error and Initial give signal error against each intended intervention after and before fitting. Rounding is relative weight error. Before and Remaining give the name effect. Interaction gives the change in the selection effect. These signal and continuation measurements use root mean squares. Agree counts matching signs with each intended signal.
+
+| Edit | Norm | Guard | After | Error | Initial | Rounding | Before | Remaining | Interaction | Agree |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| remove | 160.68884 | 0.00189 | 0.35820 | 0.11502 | 0.33536 | 0.00051 | 0.33536 | 0.08028 | 0.02689 | 2147 |
+| emphasis | 194.92301 | 0.00215 | 0.40266 | 0.10547 | 0.33536 | 0.00045 | 0.33536 | 0.07254 | 0.02558 | 2148 |
+| selection | 139.50560 | 0.00148 | 0.19948 | 0.08531 | 0.18839 | 0.00047 | 0.33536 | 0.33143 | 0.12583 | 2115 |
+| rotated | 200.40692 | 0.00247 | 0.59106 | 0.15305 | 0.33536 | 0.00044 | 0.33536 | 0.25111 | 0.01985 | 2155 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

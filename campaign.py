@@ -970,6 +970,7 @@ def sequence_jobs():
                             import dense_three_offset_teacher as premise_reference
                             import dense_three_offset_trial as premise_offset
                             import dense_three_opening as three_opening
+                            import dense_three_preference_trial as preference_trial
                             import dense_three_prefix_fit as selector_prefix_fit
                             import dense_three_prefix_lock as selector_prefix_lock
                             import dense_three_prefix_trace as prefix_trace
@@ -2178,11 +2179,17 @@ def sequence_jobs():
                                             yield from request_trial.jobs(request_trial.FRESH)
                                             yield from name_effect.jobs()
                                             yield name_teacher.job()
+                                            yield preference_trial.fit.job()
+                                            yield preference_trial.fresh.job()
                                             yield from request_trial.jobs(request_trial.DIRECT)
                                             yield from request_trial.jobs(request_trial.TOOLS)
+                                            yield from preference_trial.jobs(preference_trial.NEW)
+                                            yield preference_trial.fresh.reference_job()
                                             yield action_teacher.job()
                                             yield action_trial.fit.job()
                                             yield request_trace.data.teacher_job()
+                                            yield from preference_trial.jobs(preference_trial.KNOWN)
+                                            yield from preference_trial.jobs(preference_trial.TOOLS)
                                             yield from word_patch.jobs()
                                             yield from word_trial.jobs(word_trial.NEW)
                                             yield word_trial.fresh.reference_job()

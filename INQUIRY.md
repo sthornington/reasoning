@@ -4,7 +4,7 @@
 
 ## How the student reached 712.7 MB
 
-**[The smaller routing change did better across all 576 parcel pairs.](#did-the-repaired-student-switch-records-on-new-problems)** It solved 353, up from 232. The stronger edit gained 45 pairs where the answer needed to change and lost 45 where it should stay the same. Both edits hurt inventory reasoning. The [earlier teacher comparison](#could-the-saved-weights-fix-the-reply-without-a-stopping-rule) uses different questions.
+**[The smaller routing change did better across all 576 parcel pairs.](#did-the-repaired-student-switch-records-on-new-problems)** It solved 353, up from 232. The stronger edit gained 45 pairs where the answer needed to change and lost 45 where it should stay the same. Both edits hurt inventory reasoning. A [controlled replay](#can-we-separate-a-name-preference-from-choosing-the-right-record) recovered some of the losses using additional prompts. The [earlier teacher comparison](#could-the-saved-weights-fix-the-reply-without-a-stopping-rule) uses different questions.
 
 **[The saved repair kept 54 of the teacher’s 88 parcel switches, up from 19 in the original compact student.](#could-the-saved-weights-fix-the-reply-without-a-stopping-rule)** It also lost 196 individual parcel answers and 112 inventory answers that the original student shared with the teacher. The experiment improved one part of record selection. It still failed all 40 complete parcel sets the teacher solved. The [search replay](#why-do-so-few-searches-start-with-a-measurement-lookup) shows where else the student loses useful decisions.
 
@@ -2811,6 +2811,24 @@ This is a 20.8% smaller deployment than the 2.28B parent. Average request time f
 | Twice the change | 321 | 297 | 115 | 52 | 2 | 19.04 |
 
 The fitted and double-strength files each lost 21 of the parent's complete sets and gained one. The first tokens were unchanged in both cases. The corrected model used 869.6 MB including the direct connection. Its 321 allowed first tokens included 127 of 128 when A meant yes and all 128 when B meant yes. When the prompt requested YES or NO, it opened with an allowed word only 66 times. On 56 of those 128 prompts it began with A or B. The [format test](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format) measures how many decisions can be recovered by raising the two word scores equally.
+
+### Can we separate a name preference from choosing the right record?
+
+**In a controlled replay, removing the preference recovered 88 teacher-solved parcel pairs and 22 inventory pairs on net.** Subtracting the same kind of signal from a different scenario lost four parcel pairs and one inventory pair on net. The effect depended on which information we removed.
+
+We used the stored Wide repair called Boost. The [earlier comparison](#did-the-repaired-student-switch-records-on-new-problems) showed that it switched too often. We held the instruction and threshold fixed, varied the two quantities and asked about each record. The resulting eight measurements let us isolate how much the model favored one name on average, independently of the quantities. We separately measured how that preference changed when the high and low quantities exchanged places. Each intervention changed only the first decision. Restoring the original signal reproduced all 2,304 replies.
+
+| Intervention | Correct parcel switches of 96 | Stable parcel pairs of 480 | Complete parcel sets of 48 | Teacher parcel pairs kept of 573 | Teacher inventory pairs kept of 204 |
+|---|---:|---:|---:|---:|---:|
+| Original Boost | 59 | 173 | 1 | 231 | 22 |
+| Remove name preference | 65 | 256 | 6 | 319 | 44 |
+| Remove the interaction | 24 | 182 | 0 | 205 | 24 |
+| Remove both | 10 | 297 | 0 | 305 | 46 |
+| Subtract a different scenario’s preference | 61 | 168 | 2 | 227 | 21 |
+
+Removing the name preference gained 131 teacher-solved parcel pairs and lost 43. On inventory it gained 26 and lost four. Resampling the eight scenarios gave middle 95% ranges of 42 to 144 and 5 to 39 additional pairs respectively. Some reasoning still deteriorated. Of all 96 inventory switches, correct pairs fell from 19 to 10. The weaker Quiet file also kept more teacher parcel pairs than this replay did, 353 versus 319.
+
+**The replay needed seven extra prompts.** We used it to design [a four-row correction](ACTIVATIONS.md#can-four-saved-rows-remove-the-preference-for-one-name) for normal single-prompt use. On calibration inputs the stored weights reduced the root mean square name preference from 0.335 to 0.080. The hard test is whether the independently running file also makes better decisions on new problems.
 
 ### Could one row recover the date on unseen requests?
 

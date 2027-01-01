@@ -39,6 +39,7 @@ import dense_three_name_report as name_study
 import dense_three_nuisance_report as nuisance
 import dense_three_offset_report as offsets
 import dense_three_opening as opening
+import dense_three_preference_report as preference_study
 import dense_three_prefix_report as prefixes
 import dense_three_presence_report as presence
 import dense_three_refold_report as refold
@@ -122,6 +123,7 @@ def milestones():
     yield from action_transfer.milestones()
     yield from request_transfer.milestones()
     yield from name_study.milestones()
+    yield from preference_study.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -419,4 +421,5 @@ def report():
         *action_transfer.report(),
         *request_transfer.report(),
         *name_study.report(),
+        *preference_study.report(),
     ]

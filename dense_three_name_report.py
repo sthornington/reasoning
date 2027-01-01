@@ -99,6 +99,50 @@ def replay():
     ]
 
 
+def stability(qs, data):
+    """Exclude any disagreement or tie between untreated margins on the same item."""
+    before, after = data[teacher.BASE], data[teacher.RESET]
+    if any(len(col) != len(qs) for col in data.values()):
+        raise ValueError("Incomplete teacher comparison")
+    rows = []
+    for kind in score.cases.FAMILIES:
+        for part in ("switch", "stable"):
+            items = [
+                i
+                for i, q in enumerate(qs)
+                if q.kind == kind
+                and ((q.left != q.right and q.limit == 1) == (part == "switch"))
+            ]
+            keep = [i for i in items if before[i] * after[i] > 0]
+            signs = [1 if q.answer == "YES" else -1 for q in qs]
+            for a in (teacher.BIAS, teacher.ROLE, teacher.SHAM):
+                y = data[a]
+                rows.append(
+                    [
+                        kind,
+                        part,
+                        a,
+                        len(items),
+                        len(keep),
+                        sum(signs[i] * before[i] > 0 for i in keep),
+                        sum(signs[i] * y[i] > 0 for i in keep),
+                        sum(
+                            signs[i] * before[i] < 0 and signs[i] * y[i] > 0
+                            for i in keep
+                        ),
+                        sum(
+                            signs[i] * before[i] > 0 and signs[i] * y[i] <= 0
+                            for i in keep
+                        ),
+                        sum(
+                            qs[i].left == qs[i].right and y[i] * before[i] < 0
+                            for i in keep
+                        ),
+                    ]
+                )
+    return rows
+
+
 def teacher_report():
     if not teacher.READY.exists():
         return []
@@ -135,6 +179,13 @@ def teacher_report():
         f"Development prompts only. In the 120B model, subtract a measured component from the final prompt state at block 65. Name and Selection use the YES minus NO log probability. Right counts correct forced choices of 128. Flip measures a sign change from the average of the original and replay. Largest replay drift was {drift:.5f}. Thresholds 0, 1 and 2 are low, middle and high.",
         "",
         *table("Treatment/Task/Threshold/Name/Selection/Right/Flip", rows, 3),
+        "Single prompts in the same calibration. Keep requires two untreated preferences of the same sign without a tie. Switch means the correct response depends on the requested name. Before, After, Gained and Lost count individual answers among the kept prompts. Inactive counts sign changes where both records have the same high or low condition. Selection and Shuffled make no intervention there, so changes give a check on numerical variability.",
+        "",
+        *table(
+            "Task/Type/Edit/Total/Keep/Before/After/Gained/Lost/Inactive",
+            [row(*v) for v in stability(qs, data)],
+            3,
+        ),
     ]
 
 
