@@ -223,6 +223,13 @@ elif [[ "${1:-}" == "--scale-pack" ]]; then
     script=dense_scale_pack.py
     ram=6g
     shift
+elif [[ "${1:-}" == "--three-repeat" ]]; then
+    script=dense_three_repetition.py
+    shift
+elif [[ "${1:-}" == "--three-fifth" ]]; then
+    script=dense_three_fifth.py
+    ram=6g
+    shift
 elif [[ "${1:-}" == "--card-edit" ]]; then
     script=dense_three_card_edit.py
     ram=6g

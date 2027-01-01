@@ -108,6 +108,8 @@ def recent(previous, changed):
         three.balance,
         three.digit,
         three.card,
+        three.fifth,
+        three.repetition,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

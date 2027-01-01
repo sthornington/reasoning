@@ -909,6 +909,8 @@ def sequence_jobs():
                             import dense_three_depth_tools as depth_evidence
                             import dense_three_depth_trial as depth_three
                             import dense_three_digit_path as digit_path
+                            import dense_three_fifth_tools as fifth_actions
+                            import dense_three_fifth_trial as fifth
                             import dense_three_finish_tools as stop_evidence
                             import dense_three_finish_trace as finish_trace
                             import dense_three_finish_transfer as finish_transfer
@@ -922,6 +924,7 @@ def sequence_jobs():
                             import dense_three_nuisance_trace as shelf_trace
                             import dense_three_nuisance_trial as distractor_trial
                             import dense_three_opening as three_opening
+                            import dense_three_repetition as repeats_command
                             import dense_three_replication as three_replication
                             import dense_three_route_tools as route_tools
                             import dense_three_route_trace as route_trace
@@ -1981,10 +1984,15 @@ def sequence_jobs():
                                             yield from route_trial.jobs("keep4")
                                             yield from balance_trial.jobs(balance_trial.SHORT)
                                             yield from digit_path.jobs()
+                                            deletions = list(fifth.jobs(fifth.PANEL))
+                                            yield from deletions[:4]
+                                            yield from repeats_command.jobs()
                                             yield from card_surgery.jobs()
+                                            yield from deletions[4:]
                                             yield from depth_evidence.jobs()
                                             general_tests = list(generalization.jobs())
                                             yield from general_tests[:-1]
+                                            yield from fifth.jobs(fifth.GENERAL)
                                             yield from stop_evidence.jobs()
                                             yield from format_tools.jobs()
                                             yield from finish_transfer.jobs()
@@ -1992,6 +2000,7 @@ def sequence_jobs():
                                             yield from balance_trial.jobs(balance_trial.LONG)
                                             yield from route_trial.jobs("keep7")
                                             yield from route_tools.jobs()
+                                            yield from fifth_actions.jobs()
                                             yield from card_actions.jobs()
                                             yield distractors[-1]
                                             yield general_tests[-1]

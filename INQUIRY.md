@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 1.82B file matched the 2.28B parent on 72 of 92 teacher-solved sets](#did-the-182b-file-have-the-right-decision-in-the-wrong-format) with a 20.8% smaller file.** After removing seven blocks we repaired stopping and the requested answer format. The smaller model gained one set and lost another on 32 previously studied problems. The [2.01B file](#did-teaching-the-shorter-model-when-to-stop-recover-complete-answers) needed only the stopping repair. The parent reached [72 sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18](#did-the-single-connection-work-on-fresh-problems), after broader training of [four layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help). [Inventory reasoning](#does-changing-only-the-irrelevant-number-change-the-answer) and [tool commands](#where-did-the-repaired-201b-file-fail-inside-a-command) remain major gaps. The [new inventory edits](#could-the-182b-student-learn-which-quantity-matters-without-losing-other-skills) all cost prior reasoning successes. The 2.01B student [wrote three of 48 commands correctly](#did-repairing-two-tool-decisions-recover-complete-commands). [Switching off block 20 or 21](#which-blocks-helped-the-model-copy-the-right-card-number) took four-way digit tests from 26 of 72 to zero on the second panel. A separate [test of numerical details](#could-the-shorter-models-recover-the-numbers-in-a-tool-command) recovered 96 of 132 digits from the 2.01B model and 40 from the 1.82B model.
+**[The 1.82B file matched the 2.28B parent on 72 of 92 teacher-solved sets](#did-the-182b-file-have-the-right-decision-in-the-wrong-format) with a 20.8% smaller file.** After removing seven blocks we repaired stopping and the requested answer format. The smaller model gained one set and lost another on 32 previously studied problems. The [2.01B file](#did-teaching-the-shorter-model-when-to-stop-recover-complete-answers) needed only the stopping repair. The parent reached [72 sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18](#did-the-single-connection-work-on-fresh-problems), after broader training of [four layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help). [Inventory reasoning](#does-changing-only-the-irrelevant-number-change-the-answer) and [tool commands](#where-did-the-repaired-201b-file-fail-inside-a-command) remain major gaps. The [new inventory edits](#could-the-182b-student-learn-which-quantity-matters-without-losing-other-skills) all cost prior reasoning successes. The 2.01B student [wrote three of 48 commands correctly](#did-repairing-two-tool-decisions-recover-complete-commands). [Switching off block 20 or 21](#which-blocks-helped-the-model-copy-the-right-card-number) took four-way digit tests from 26 of 72 to zero on the second panel. In a [check on record order](#did-the-model-find-the-requested-card-or-copy-the-first-one), the model copied the first card on 184 of 192 prompts. A separate [test of numerical details](#could-the-shorter-models-recover-the-numbers-in-a-tool-command) recovered 96 of 132 digits from the 2.01B model and 40 from the 1.82B model.
 
 **[The 2.28B student retained 72 of the teacher’s 92 complete sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18 on the same problems](#did-the-single-connection-work-on-fresh-problems).** We trained four [layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help) on a wider range of teacher examples. At the same file size, the student retained 159 of 188 correct premise changes. This test reused familiar task templates. [Changing only an irrelevant count](#does-changing-only-the-irrelevant-number-change-the-answer) flipped 104 of 192 inventory answers. [Independent search remains a major gap](#did-the-connection-repair-independent-tool-use).
 
@@ -2771,6 +2771,28 @@ This is a 20.8% smaller deployment than the 2.28B parent. Average request time f
 | Twice the change | 321 | 297 | 115 | 52 | 2 | 19.04 |
 
 The fitted and double-strength files each lost 21 of the parent's complete sets and gained one. The first tokens were unchanged in both cases. The corrected model used 869.6 MB including the direct connection. Its 321 allowed first tokens included 127 of 128 when A meant yes and all 128 when B meant yes. When the prompt requested YES or NO, it opened with an allowed word only 66 times. On 56 of those 128 prompts it began with A or B. The [format test](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format) measures how many decisions can be recovered by raising the two word scores equally.
+
+### Did the model find the requested card or copy the first one?
+
+**The 2.01B student copied the first card's number on 184 of 192 prompts.** It did so even when that card described a different subject. The earlier single-digit test had measured a real response to the number in a supplied prefix. The new test shows why that result could not establish that the model knew which record to use.
+
+We supplied the verdict and one space. We asked the model to continue, giving it no digits of the requested number. We exchanged the first and last card lines while holding the question, names, numbers and remaining evidence constant.
+
+| Requested card | Copied first | Copied middle | Copied last | Matched none | Correct of 96 |
+|---|---:|---:|---:|---:|---:|
+| Last | 91 | 0 | 3 | 2 | 3 |
+| First | 93 | 0 | 3 | 0 | 93 |
+
+Only three of 96 cases were correct in both orders. The 96 cases share twelve subjects. The model produced zero complete correct commands independently on either layout. The number by itself was also insufficient to finish the suffix, which required additional evidence.
+
+**A physical cut that looked tolerable on individual digits damaged other capabilities.** We [deleted block 17](ACTIVATIONS.md#what-survives-deleting-one-more-block-from-the-201b-file) from the 2.01B file with the tool corrections. The earlier suppression experiment used only the stopping correction. Each surviving tensor matched the four-block cut byte for byte after export. We are retaining the parent for comparison.
+
+| File | Parameters | Bytes | Right number with target first of 96 | Valid short answers | Teacher sets of 92 | Mean ms per request | Peak resident MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2.01B | 2,012,224,000 | 967,405,616 | 93 | 380 | 71 | 45.54 | 1,250.6 |
+| Delete block 17 | 1,942,260,736 | 932,700,880 | 41 | 236 | 27 | 68.51 | 1,217.6 |
+
+This deletion saved 34,704,736 bytes. Short replies began with the right answer 300 times, down from 353 of 384. In 78 cases the new model began correctly but failed to finish with a valid reply. It lost 44 previously solved sets and gained none. It retained zero of the three earlier complete tool commands. Mean time includes repeats over the same 816 prompts. These are interim results pending two additional deletion controls and rollback.
 
 ### Which blocks helped the model copy the right card number?
 

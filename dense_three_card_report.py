@@ -31,6 +31,26 @@ def challenge(cases, items):
     return out
 
 
+def unfinished(items):
+    seq = [tokens for tokens, _ in items]
+    limited = [x for x in seq if x[-1] != 2]
+    repeated = [
+        x
+        for x in limited
+        if any(
+            x[-k:] == x[-2 * k : -k] == x[-3 * k : -2 * k]
+            for k in range(1, len(x) // 3 + 1)
+        )
+    ]
+    no = p.tr.probe.states.WORDS["NO"][0]
+    return [
+        sum(map(len, seq)),
+        len(limited),
+        len(repeated),
+        sum(x[-1] == no for x in limited),
+    ]
+
+
 def generated():
     if not trial.marker(edit.RESET).is_file():
         return []
@@ -45,12 +65,19 @@ def generated():
     original = route.reference.winners(p.tr.checked(edit.KEY))
     history = p.tr.probe.states.checked()
     positions = p.tr.commands.manifest()[0]
-    copies, earlier, prior = [], [], []
+    copies, earlier, prior, limits = [], [], [], []
     for arm in edit.ORDER[:-1]:
         items, sec, rss = trial.checked(arm)
         cases = trial.cases()
         copies.append(row(arm, *challenge(cases, items[route.COUNT :])))
         regular = items[: route.COUNT]
+        limits.append(
+            row(
+                arm,
+                *unfinished(regular[: -route.SHORT] + items[route.COUNT :]),
+                *unfinished(regular[-route.SHORT :])[:2],
+            )
+        )
         starts = original.copy()
         for k, (tokens, _) in zip(route.held(), regular[: -route.SHORT], strict=True):
             starts[k] = tokens[0]
@@ -100,6 +127,11 @@ def generated():
             "Model/Search/Decide/Four/Argument/Early/Exact/Ended/ms per request/RSS",
             earlier,
             1,
+        ),
+        "Exploratory check of slow replies. There are 948 tool requests and 384 short answers. Limits count hitting the 24-token maximum without a stop. Repeat requires three identical consecutive spans at the end of a limited reply. Final NO counts limited tool replies that ended on the NO token. Tokens include stop tokens and exclude timing repeats.",
+        "",
+        *table(
+            "Model/Tool tokens/Limits/Repeat/Final NO/Short tokens/Limits", limits, 1
         ),
         "Previous reasoning comparison on 384 prompts. Gains and losses are relative to Base within the teacher's successes.",
         "",

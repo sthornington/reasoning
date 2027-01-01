@@ -74807,6 +74807,61 @@ The leading single attention path on discovery was a21. Changes compare Net agai
 | Other | full | minus20 | 5.273 | 12 | 0 |
 | Other | full | minus21 | 3.906 | 12 | 0 |
 
+**What survives deleting one more block from the 2.01B file?** [Protocol](ACTIVATIONS.md#what-survives-deleting-one-more-block-from-the-201b-file). Each file removes the named block in original numbering. Counts include the residual connection. All surviving model and adapter tensors matched the original after renumbering.
+
+| File | Parameters | Bytes | Parameters saved | Bytes saved |
+|---|---:|---:|---:|---:|
+| original | 2,012,224,000 | 967,405,616 | 0 | 0 |
+| omit17 | 1,942,260,736 | 932,700,880 | 69,963,264 | 34,704,736 |
+| omit20 | 1,946,588,160 | 934,563,536 | 65,635,840 | 32,842,080 |
+| omit21 | 1,950,915,584 | 937,169,616 | 61,308,416 | 30,236,000 |
+
+Interim comparison pending two control files and rollback. The first 432 predictions from Original matched the previous action file. Last and First refer to the position of the requested card. Each has 96 new-number histories. Exact requires a complete command. Card and Suffix supply the first two tokens and require three correct digits or the whole remainder. Four requires all four number changes, out of 24 sets.
+
+| File | Position | Exact | Four | Card | Four | Suffix | Four |
+|---|---|---:|---:|---:|---:|---:|---:|
+| original | Last | 0 | 0 | 3 | 0 | 0 | 0 |
+| original | First | 0 | 0 | 93 | 22 | 0 | 0 |
+| omit17 | Last | 0 | 0 | 2 | 0 | 0 | 0 |
+| omit17 | First | 0 | 0 | 41 | 6 | 0 | 0 |
+
+Which card did the three generated digits match after the supplied verdict and space? Multiple means more than one card shared that number. None includes incomplete numbers.
+
+| File | Requested | First | Middle | Last | Multiple | None |
+|---|---|---:|---:|---:|---:|---:|
+| original | Last | 91 | 0 | 3 | 0 | 2 |
+| original | First | 93 | 0 | 3 | 0 | 0 |
+| omit17 | Last | 58 | 2 | 2 | 0 | 34 |
+| omit17 | First | 41 | 3 | 7 | 0 | 45 |
+
+Earlier counts whole commands among the 48 earlier histories. Gained and Lost compare those cases with Original. Across the 96 changes, Exact and Card require success with both card orders. Eight requires every digit string in both orders and all four number changes, out of 24 sets.
+
+| File | Earlier | Gained | Lost | Exact both | Card both | Eight |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 3 | 0 | 0 | 0 | 3 | 0 |
+| omit17 | 0 | 0 | 3 | 0 | 2 | 0 |
+
+Short questions previously solved by the teacher. Valid covers all 384. Answers, Reversals and Four have ceilings of 380, 188 and 92. Gained and Lost compare with Original.
+
+| File | Valid | Answers | Gained | Lost | Reversals | Gained | Lost | Four | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 380 | 350 | 0 | 0 | 158 | 0 | 0 | 71 | 0 | 0 |
+| omit17 | 236 | 221 | 2 | 131 | 73 | 0 | 85 | 27 | 0 | 44 |
+
+The first two columns count permitted and correct first tokens on 384 questions. Invalid after counts replies that started with a permitted token and ended invalid. Lost right counts those that started correctly and ended invalid. Limits count running out of tokens.
+
+| File | Permitted | Correct first | Invalid after | Lost right | Tokens | Limits |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 380 | 353 | 0 | 0 | 769 | 0 |
+| omit17 | 323 | 300 | 87 | 78 | 1653 | 17 |
+
+Tool tokens include stops for 432 tool requests before timing repeats. Limits count running out of tokens. Repeat counts limited replies that end in three identical spans. Final NO counts limited replies ending in that token. Time and peak resident memory in MiB cover all 816 prompts plus repeats.
+
+| File | Tool tokens | Limits | Repeat | Final NO | ms per request | RSS |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 2977 | 0 | 0 | 0 | 45.54 | 1250.6 |
+| omit17 | 5453 | 76 | 48 | 0 | 68.51 | 1217.6 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |
