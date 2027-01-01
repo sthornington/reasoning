@@ -76313,6 +76313,20 @@ New numerical controls. Matched reproduced every reply and signal on restoration
 
 | File | Condition | Total | Correct | Invalid | Inconsistent | Wrong |
 |---|---|---:|---:|---:|---:|---:|
+| 120B | parcel answer | 1152 | 1143 | 0 | 0 | 9 |
+| 120B | parcel target flip | 192 | 184 | 0 | 8 | 0 |
+| 120B | parcel target stable | 384 | 383 | 0 | 1 | 0 |
+| 120B | parcel irrelevant | 576 | 567 | 0 | 9 | 0 |
+| 120B | parcel query flip | 96 | 88 | 0 | 8 | 0 |
+| 120B | parcel query stable | 480 | 479 | 0 | 1 | 0 |
+| 120B | parcel eight middle | 48 | 40 | 0 | 0 | 8 |
+| 120B | inventory answer | 1152 | 608 | 0 | 0 | 544 |
+| 120B | inventory target flip | 192 | 16 | 0 | 171 | 5 |
+| 120B | inventory target stable | 384 | 182 | 0 | 41 | 161 |
+| 120B | inventory irrelevant | 576 | 273 | 0 | 62 | 241 |
+| 120B | inventory query flip | 96 | 19 | 0 | 73 | 4 |
+| 120B | inventory query stable | 480 | 198 | 0 | 101 | 181 |
+| 120B | inventory eight middle | 48 | 0 | 0 | 0 | 48 |
 | matched | parcel answer | 1152 | 711 | 22 | 0 | 419 |
 | matched | parcel target flip | 192 | 43 | 5 | 143 | 1 |
 | matched | parcel target stable | 384 | 222 | 15 | 26 | 121 |
@@ -76399,7 +76413,80 @@ Middle thresholds only. Right counts changes of the upstream signal in the expec
 | rescaled | inventory | 192 | 86 | 39 | -0.0062 | 0.0318 |
 | rescaled | parcel | 192 | 175 | 101 | 0.1536 | 0.1550 |
 
-The direct teacher comparison is pending.
+Compare gains and losses with Matched only within the 120B teacher’s correct answers, pairs and sets.
+
+| File | Condition | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| matched | parcel answer | 1143 | 702 | 441 | 0 | 0 |
+| matched | parcel target flip | 184 | 39 | 145 | 0 | 0 |
+| matched | parcel target stable | 383 | 221 | 162 | 0 | 0 |
+| matched | parcel irrelevant | 567 | 314 | 253 | 0 | 0 |
+| matched | parcel query flip | 88 | 19 | 69 | 0 | 0 |
+| matched | parcel query stable | 479 | 236 | 243 | 0 | 0 |
+| matched | parcel eight middle | 40 | 0 | 40 | 0 | 0 |
+| matched | inventory answer | 608 | 160 | 448 | 0 | 0 |
+| matched | inventory target flip | 16 | 0 | 16 | 0 | 0 |
+| matched | inventory target stable | 182 | 40 | 142 | 0 | 0 |
+| matched | inventory irrelevant | 273 | 57 | 216 | 0 | 0 |
+| matched | inventory query flip | 19 | 0 | 19 | 0 | 0 |
+| matched | inventory query stable | 198 | 29 | 169 | 0 | 0 |
+| matched | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+| centered | parcel answer | 1143 | 807 | 336 | 172 | 67 |
+| centered | parcel target flip | 184 | 61 | 123 | 30 | 8 |
+| centered | parcel target stable | 383 | 256 | 127 | 59 | 24 |
+| centered | parcel irrelevant | 567 | 331 | 236 | 71 | 54 |
+| centered | parcel query flip | 88 | 3 | 85 | 2 | 18 |
+| centered | parcel query stable | 479 | 334 | 145 | 109 | 11 |
+| centered | parcel eight middle | 40 | 0 | 40 | 0 | 0 |
+| centered | inventory answer | 608 | 324 | 284 | 213 | 49 |
+| centered | inventory target flip | 16 | 0 | 16 | 0 | 0 |
+| centered | inventory target stable | 182 | 91 | 91 | 63 | 12 |
+| centered | inventory irrelevant | 273 | 136 | 137 | 96 | 17 |
+| centered | inventory query flip | 19 | 0 | 19 | 0 | 0 |
+| centered | inventory query stable | 198 | 99 | 99 | 74 | 4 |
+| centered | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+| reflected | parcel answer | 1143 | 656 | 487 | 27 | 73 |
+| reflected | parcel target flip | 184 | 25 | 159 | 4 | 18 |
+| reflected | parcel target stable | 383 | 209 | 174 | 9 | 21 |
+| reflected | parcel irrelevant | 567 | 301 | 266 | 16 | 29 |
+| reflected | parcel query flip | 88 | 20 | 68 | 3 | 2 |
+| reflected | parcel query stable | 479 | 204 | 275 | 6 | 38 |
+| reflected | parcel eight middle | 40 | 0 | 40 | 0 | 0 |
+| reflected | inventory answer | 608 | 151 | 457 | 7 | 16 |
+| reflected | inventory target flip | 16 | 0 | 16 | 0 | 0 |
+| reflected | inventory target stable | 182 | 39 | 143 | 3 | 4 |
+| reflected | inventory irrelevant | 273 | 57 | 216 | 4 | 4 |
+| reflected | inventory query flip | 19 | 0 | 19 | 0 | 0 |
+| reflected | inventory query stable | 198 | 27 | 171 | 0 | 2 |
+| reflected | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+| strong | parcel answer | 1143 | 709 | 434 | 18 | 11 |
+| strong | parcel target flip | 184 | 43 | 141 | 5 | 1 |
+| strong | parcel target stable | 383 | 221 | 162 | 5 | 5 |
+| strong | parcel irrelevant | 567 | 315 | 252 | 7 | 6 |
+| strong | parcel query flip | 88 | 18 | 70 | 0 | 1 |
+| strong | parcel query stable | 479 | 243 | 236 | 10 | 3 |
+| strong | parcel eight middle | 40 | 0 | 40 | 0 | 0 |
+| strong | inventory answer | 608 | 165 | 443 | 11 | 6 |
+| strong | inventory target flip | 16 | 0 | 16 | 0 | 0 |
+| strong | inventory target stable | 182 | 40 | 142 | 3 | 3 |
+| strong | inventory irrelevant | 273 | 62 | 211 | 7 | 2 |
+| strong | inventory query flip | 19 | 1 | 18 | 1 | 0 |
+| strong | inventory query stable | 198 | 30 | 168 | 2 | 1 |
+| strong | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
+| rescaled | parcel answer | 1143 | 823 | 320 | 189 | 68 |
+| rescaled | parcel target flip | 184 | 69 | 115 | 36 | 6 |
+| rescaled | parcel target stable | 383 | 259 | 124 | 64 | 26 |
+| rescaled | parcel irrelevant | 567 | 342 | 225 | 82 | 54 |
+| rescaled | parcel query flip | 88 | 7 | 81 | 6 | 18 |
+| rescaled | parcel query stable | 479 | 327 | 152 | 109 | 18 |
+| rescaled | parcel eight middle | 40 | 0 | 40 | 0 | 0 |
+| rescaled | inventory answer | 608 | 338 | 270 | 211 | 33 |
+| rescaled | inventory target flip | 16 | 0 | 16 | 0 | 0 |
+| rescaled | inventory target stable | 182 | 95 | 87 | 66 | 11 |
+| rescaled | inventory irrelevant | 273 | 141 | 132 | 97 | 13 |
+| rescaled | inventory query flip | 19 | 1 | 18 | 1 | 0 |
+| rescaled | inventory query stable | 198 | 100 | 98 | 74 | 3 |
+| rescaled | inventory eight middle | 0 | 0 | 0 | 0 | 0 |
 
 Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
 

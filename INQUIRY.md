@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[The student improved on parcel comparisons and lost track of which parcel we asked about.](#did-the-student-use-the-number-from-the-requested-record)** The combined edit raised the score from 711 to 832 of 1,152. When changing only the name required the opposite answer, it dropped from 19 to eight correct pairs out of 96. Inventory fell from 555 to 535 of 1,152.
+**[The student improved on parcel comparisons and lost track of which parcel we asked about.](#did-the-student-use-the-number-from-the-requested-record)** The combined edit raised the score from 711 to 832 of 1,152. When changing only the name required the opposite answer, the [120B teacher solved 88 pairs](#what-the-teacher-kept-straight). The original student kept 19 of them and the edited student kept seven. Inventory fell from 555 to 535 of 1,152.
 
 ## How the student reached 712.7 MB
 
@@ -2817,6 +2817,25 @@ We varied two quantities, the requested name, a cutoff, the direction of the com
 The combined edit improved the total parcel score in all eight scenarios. On the parcel pairs that required switching answers when the name changed, it improved in zero scenarios, tied in four and declined in four. It gained seven such pairs and lost 18. In 84 of the 96 pairs the edited student gave the same valid answer for both names. Only one pair had a format or stopping error. None of the student variants passed all eight combinations of name and quantities in even one of the 48 central comparisons per family.
 
 The layer 13 signal moved in the expected direction on 175 of 192 changes to the requested parcel weight, both before and after the four-row edit. Only 101 of those changes had a larger effect than varying the other weight. On inventory, that count went from 35 to 39. Amplifying this signal also amplifies sensitivity to the other record. The results give us a specific failure to locate before trying a further size reduction.
+
+#### What the teacher kept straight
+
+The local 120B teacher answered the same 2,304 questions under the same 24-token limit, without extended thinking. We counted exactly which of its successes each student retained. Gains and losses compare the combined edit to the original student on that subset.
+
+| Check | Teacher correct | Original kept | Both edits kept | Gained | Lost |
+|---|---:|---:|---:|---:|---:|
+| Parcel answers | 1,143 | 702 | 823 | 189 | 68 |
+| Changing the parcel weight should reverse the answer | 184 | 39 | 69 | 36 | 6 |
+| Asking about the other parcel should reverse the answer | 88 | 19 | 7 | 6 | 18 |
+| All eight central parcel combinations | 40 | 0 | 0 | 0 | 0 |
+| Inventory answers | 608 | 160 | 338 | 211 | 33 |
+| Changing the stock should reverse the answer | 16 | 0 | 0 | 0 | 0 |
+| Asking about the other shelf should reverse the answer | 19 | 0 | 1 | 1 | 0 |
+| All eight central inventory combinations | 0 | — | — | — | — |
+
+On the parcel test, the edited student missed 81 of the teacher’s 88 successful switches. It got one additional pair right that the teacher missed. The 40 complete parcel comparisons give us a way to tell whether a future repair works across both changes of name and changes of quantity.
+
+On inventory, the student kept 178 more teacher successes while getting 20 fewer questions right overall. The cutoff helps explain that discrepancy. Of 384 questions where both shelves cleared the cutoff, the teacher got 325 right and the combined edit improved the student from 96 to 249. Where neither shelf cleared it, the teacher got only 80 of 384 right and the edit dropped the student from 269 to 108. A shared tendency to put stock above the cutoff can increase the overlap score. Neither model passed a complete eight-way inventory comparison on this budget. We cannot use that measure to establish retention of the teacher’s arithmetic.
 
 ### Does swapping a teacher activation teach the student something different?
 
