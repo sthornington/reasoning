@@ -89150,6 +89150,32 @@ First reply after exactly the required calls in order, or immediately for readin
 | search | exchange | 11 | 10 | 0 | 11 | 3 | 0 | 2 |
 | reading | exchange | 48 | 46 | 11 | 16 | 6 | 0 | 12 |
 
+**Does matching activations across topics improve tool use?** [Protocol](ACTIVATIONS.md#does-matching-activations-across-topics-improve-tool-use).
+
+<a id="does-matching-activations-across-topics-improve-tool-use"></a>
+
+**plain80**. Original starts with the joint request refit. Match each of 2,064 training positions across earthquake, tide and power. Adjust only the detector, only the action rows, both, or reverse both changes. The signed comparison, copy rows and deployment size remain fixed.
+
+Held diagnostic positions. Open and Next count earlier openings and continuations out of 384 and 372. For each topic Gate counts detector passes out of 120, Top counts correct highest action scores before either threshold and Right counts correct selections after both. Change and Same require both positions correct on 60 changed-action and 36 stable-action pairs. Pairs overlap.
+
+| Write | Open | Next | Quake gate | Top | Right | Change | Same | Rain gate | Top | Right | Change | Same |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 350 | 366 | 120 | 90 | 90 | 30 | 25 | 0 | 51 | 0 | 0 | 0 |
+| detector | 350 | 366 | 120 | 90 | 90 | 30 | 25 | 119 | 51 | 51 | 4 | 9 |
+| actions | 347 | 372 | 120 | 100 | 100 | 33 | 28 | 0 | 53 | 0 | 0 | 0 |
+| combined | 347 | 372 | 120 | 100 | 100 | 33 | 28 | 119 | 53 | 53 | 2 | 5 |
+| opposite | 353 | 352 | 120 | 86 | 86 | 29 | 23 | 0 | 46 | 0 | 0 | 0 |
+
+Rainfall requires 36 catalog requests, 36 date requests and 48 verdicts. The first three columns count selections after both thresholds. The last three count correct selections by required action. A verdict here means choosing to answer. Its contents are scored separately on the complete histories.
+
+| Write | Catalog | Date | Verdict | Right catalog | Right date | Right verdict |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 0 | 0 | 0 | 0 | 0 | 0 |
+| detector | 4 | 69 | 44 | 4 | 26 | 21 |
+| actions | 0 | 0 | 0 | 0 | 0 | 0 |
+| combined | 3 | 25 | 91 | 3 | 11 | 39 |
+| opposite | 0 | 0 | 0 | 0 | 0 | 0 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

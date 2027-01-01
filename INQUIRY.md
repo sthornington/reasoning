@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 515 MB student improved from 12 to 63 correct first requests.](#can-the-student-finish-a-request-on-its-own)** Only six searches matched the teacher’s 188 successes. On separate [two-record decisions](#did-the-answer-format-repair-transfer-to-491-mb), a 491 MB model preserved 877 of 1,202 teacher successes under both phrasings.
+**[One detector row recovered 51 of 120 previously blocked rainfall actions.](#why-did-every-rainfall-question-fail)** Only four of 60 evidence changes got the right action on both sides. [Independent search](#can-the-student-finish-a-request-on-its-own) remains far behind the teacher. The 491 MB student kept [877 of 1,202 two-record decisions](#did-the-answer-format-repair-transfer-to-491-mb).
 
 ## How the student reached 712.7 MB
+
+**[The 515 MB student improved from 12 to 63 correct first requests.](#can-the-student-finish-a-request-on-its-own)** Only six searches matched the teacher’s 188 successes. On separate [two-record decisions](#did-the-answer-format-repair-transfer-to-491-mb), a 491 MB model preserved 877 of 1,202 teacher successes under both phrasings.
 
 **[One weight row raised correct verdicts from 38 to 62 in 78 assisted cases with the right values located.](#what-did-one-comparison-row-recover)** The 515 MB student finished only four searches independently. The [491 MB comparison](#did-the-answer-format-repair-transfer-to-491-mb) retained 877 of 1,202 teacher successes under both phrasings, with a large gap on separate problems.
 
@@ -3085,6 +3087,22 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Why did every rainfall question fail?
+
+**The detector blocked all 120 rainfall openings even though the correct action already ranked first in 51.** We changed a single detector row using the difference between matched earthquake, tide and power activations. The row then passed 119 rainfall cases and recovered all 51 correct choices without changing which action ranked highest. Reversing both the detector and action edits restored the zero. The model size stayed at 515 MB.
+
+| Edit | Earthquake right / 120 | Rainfall right / 120 | Both sides of changed action right on rainfall / 60 | Both sides of stable action right on rainfall / 36 |
+|---|---:|---:|---:|---:|
+| Original | 90 | 0 | 0 | 0 |
+| Detector | 90 | 51 | 4 | 9 |
+| Action rows | 100 | 0 | 0 | 0 |
+| Both | 100 | 53 | 2 | 5 |
+| Both reversed | 86 | 0 | 0 | 0 |
+
+**Changing both groups made the student answer too soon.** Only 48 rainfall questions were ready for a verdict. It tried to answer 91. Among the 36 that needed a catalog request first, it made the right choice only three times. Always choosing to answer would already score 48 out of 120. The paired test exposes how rarely the student responds correctly when the missing evidence changes.
+
+These are opening actions on previously studied histories from 12 held subjects, with overlapping pairs. No credit for a completed search follows from choosing the right action. The [measurements](reports/cognition.md#does-matching-activations-across-topics-improve-tool-use) separate these diagnostics from whole replies and sessions. The [protocol](ACTIVATIONS.md#does-matching-activations-across-topics-improve-tool-use) repeats the test at 491 MB.
 
 ### Can the student finish a request on its own?
 

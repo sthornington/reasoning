@@ -1046,7 +1046,9 @@ def sequence_jobs():
                             import dense_three_readapt_capture as new_states
                             import dense_three_readapt_trial as new_readers
                             import dense_three_reallocate as reallocated
+                            import dense_three_recast as recast
                             import dense_three_recast_capture as recast_capture
+                            import dense_three_recast_trial as recast_trial
                             import dense_three_refold as refold
                             import dense_three_refold_trace as refold_trace
                             import dense_three_refold_trial as refold_trial
@@ -2420,14 +2422,19 @@ def sequence_jobs():
                                             request_checks = list(request_rows.jobs(new_states.CUTS[0]))
                                             yield from (j for j in request_checks if not j.key.startswith("requests-guard-"))
                                             yield from recast_capture.jobs(new_states.CUTS[0])
+                                            yield recast.fit_job(new_states.CUTS[0])
                                             yield from (j for j in prefix_checks[3:] if not j.key.startswith("card-prefix-guard-"))
                                             yield from alphabet.jobs(new_states.CUTS[1])
                                             yield from session_worker.jobs(new_states.CUTS[1])
+                                            transfer_checks = list(recast.jobs(new_states.CUTS[0]))
+                                            yield from (j for j in transfer_checks if not j.key.startswith("recast-guard-"))
+                                            yield from recast_trial.jobs(new_states.CUTS[0])
                                             yield from (j for j in layout_checks if j.key.startswith("layout-guard-"))
                                             yield from (j for j in direction_checks if j.key.startswith("direction-guard-"))
                                             yield from (j for j in locator_checks if j.key.startswith("locator-guard-"))
                                             yield from (j for j in prefix_checks[3:] if j.key.startswith("card-prefix-guard-"))
                                             yield from (j for j in request_checks if j.key.startswith("requests-guard-"))
+                                            yield from (j for j in transfer_checks if j.key.startswith("recast-guard-"))
                                             yield single_calibration.job(new_states.CUTS[1])
                                             yield command_probe.job(new_states.CUTS[1])
                                             yield command_capture.job(new_states.CUTS[1])
@@ -2439,6 +2446,9 @@ def sequence_jobs():
                                             yield request_probe.job(new_states.CUTS[1])
                                             yield from request_rows.jobs(new_states.CUTS[1])
                                             yield from recast_capture.jobs(new_states.CUTS[1])
+                                            yield recast.fit_job(new_states.CUTS[1])
+                                            yield from recast.jobs(new_states.CUTS[1])
+                                            yield from recast_trial.jobs(new_states.CUTS[1])
                                             yield locator_capture.job(new_states.CUTS[1])
                                             yield from locator.jobs(new_states.CUTS[1])
                                             yield from card_prefix.jobs(new_states.CUTS[1])

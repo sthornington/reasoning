@@ -365,6 +365,10 @@ elif [[ "${1:-}" == "--strong-fit" ]]; then
     script=dense_three_margin_control.py
     ram=2500m
     shift
+elif [[ "${1:-}" == "--recast" ]]; then
+    script=dense_three_recast.py
+    ram=4500m
+    shift
 elif [[ "${1:-}" == "--request-rows" ]]; then
     script=dense_three_request.py
     ram=3400m
