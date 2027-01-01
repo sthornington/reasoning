@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[A small weight edit helped on fresh premise changes](#did-the-signed-edit-repeat-on-new-questions) and [cost six independent searches](#did-more-correct-premise-changes-come-with-better-search).** At 2.63B, Copy solved 44 of 192 fresh premise changes. The original file solved 34, the same-size zero update 33 and the opposite edit 17. On the existing search test Copy kept 25 of 188 teacher successes, down from 31 with the zero update.
+**[The 2.63B edit retained eleven more of the teacher's premise reversals on fresh problems](#did-the-signed-edit-repeat-on-new-questions).** Copy retained 44 of 189, the equal-size Zero control 33 and the original Joint file 34. The central 95% range for the gain over Zero was +1 to +21 when resampling whole problems. The student had 24 tokens and the teacher 768. Copy still [lost six searches overall](#did-more-correct-premise-changes-come-with-better-search).
 
 **[A saved layer 22 edit improved independent premise changes on both draws](#did-the-weight-edit-help-when-the-model-saw-only-one-question).** At 2.63B, Copy kept 40 and 50 teacher reversals, up from 33 and 40 with the same-size zero update. That control itself changed nine replies across the two draws. The [four-prompt intervention](#could-the-model-use-a-restored-interaction-inside-layer-22) gave larger gains, but [unrelated donors](#was-the-matching-donor-necessary) matched or beat it on reversals. The teacher solved 185 and 189.
 
@@ -2429,6 +2429,10 @@ Only one question per draw changed the sign of the score difference in the instr
 
 The earlier draws each contain 192 premise changes solved by the teacher. Copy retained 204 and 243 individual answers on those draws compared with 201 and 212 for Zero. The original reference reload on the first attempt caught a mismatch between the early and transfer panel configurations. These numbers come from the rerun with the correct earlier reference and an exact reload on each panel. The search and supplied-reading tests used the same verified earlier reference. Search failures count against the goal independently of answer gains.
 
+Five of the eleven lost searches first went wrong when choosing the source. One model answer came before the required lookup, one later request failed and four final decisions were wrong. Of the five gains, two fixed the source, two fixed a later request and one fixed the verdict. No single stage accounts for the loss. The [failure breakdown](reports/cognition.md) follows the first failed action in each search.
+
+The original fit constrained four positions per training prompt. That leaves most of the history unconstrained, and later layers can read every earlier position. We [registered a follow-up](ACTIVATIONS.md#can-we-protect-the-search-history-without-changing-the-fitted-interaction) that adjusts the twelve new input directions to reduce the edit's effect across whole training histories while preserving its output at the protected positions. A separate [reasoning and games test](ACTIVATIONS.md#does-the-small-interaction-edit-help-unaided-reasoning-and-games) compares the original Joint model with Zero and both signs of Copy.
+
 ### Did the signed edit repeat on new questions?
 
 **The direction repeated on answer-key scoring.** After freezing the files we [drew 384 new questions](ACTIVATIONS.md#does-the-rank-twelve-correction-transfer-to-new-cases-without-a-paired-prompt) from the four familiar task families. Each of 32 problems has three answer codes, two instructions and two premises. The prompts were checked against the earlier panels. All seven files produced 384 valid replies. The final reload reproduced Zero exactly.
@@ -2445,7 +2449,35 @@ The earlier draws each contain 192 premise changes solved by the teacher. Copy r
 
 The extra nine correct answers for Copy relative to Zero came from eleven more pairs with both choices correct, offset by two more with both wrong. That differs from the earlier [gain due to fewer double mistakes](#why-did-individual-answers-improve-while-reversals-got-worse). No file completed all twelve variants of any problem.
 
-These are independent answers against the key. A teacher comparison requires knowing which exact questions the teacher solved. The 120B comparison and the students' separate 768-token evaluation were pending at this checkpoint. The [earlier search loss](#did-more-correct-premise-changes-come-with-better-search) remains a failure on a separate capability.
+**Copy passed the prespecified 24-token comparison.** The local 120B teacher used a 768-token budget. It solved 381 individual questions, 189 premise reversals and 93 sets of four. Every correct student answer was also correct for the teacher. Copy retained 223 of those 381 answers and **44 of 189 reversals**. It missed 145 reversals and completed none of the 29 twelve-question problems that the teacher solved in full.
+
+| Change from Zero to Copy on teacher successes | Shared | Gained | Lost | Net | Central 95% range |
+|---|---:|---:|---:|---:|---:|
+| Individual answers | 186 | 37 | 28 | +9 | −3 to +22 |
+| Premise reversals | 27 | 17 | 6 | +11 | +1 to +21 |
+| All four decisions | 2 | 2 | 0 | +2 | 0 to +5 |
+
+We resampled whole problems within each family, keeping the twelve prompts of a problem together. On reversals, twelve problems improved, sixteen tied and four worsened. Parcel and inventory problems contributed five extra reversals each. Ordering contributed one. On routes the model exchanged three wins for three losses. The reversal gain held up better under resampling than the changes in individual answers and complete sets. There are only eight problems per family.
+
+This is a narrow restoration of a behavior seen in the larger 2.98B student. That file still retained 48 reversals. Its internal activations supplied the training target. The 120B teacher supplied the comparison scores. The [earlier search loss](#did-more-correct-premise-changes-come-with-better-search) remains a failure on a separate capability. The equal-budget student comparison at 768 tokens was still pending at this checkpoint.
+
+### Can we keep the edit from disrupting evidence histories?
+
+**We can selectively reduce the size of the change inside the model.** On 384 separate histories with new subjects, the Evidence file reduced the squared output of Copy's twelve added directions by 89%. Reversing the adjustment more than tripled it. Neither number measures whether the model chose the right tool or made a better decision.
+
+We recorded the layer 22 input at all 222,480 positions across 288 training questions, 384 training histories and 384 separate histories. The 2,688 positions we protected contained 1,465 distinct vectors. Those vectors span 1,465 of 5,376 directions. The [constrained fit](ACTIVATIONS.md#can-we-protect-the-search-history-without-changing-the-fitted-interaction) used the remaining directions to reduce the response on training histories. It left the four original adapter directions and all twelve new output directions fixed. Every file uses 2,627,227,392 parameters and 1,247,893,632 bytes.
+
+| Edit | Training questions | Training histories | Separate histories | Error on the training interaction |
+|---|---:|---:|---:|---:|
+| Copy | 100% | 100% | 100% | 12.50% |
+| Evidence | 82.0% | 8.8% | 11.0% | 12.50% |
+| Opposite displacement | 168.0% | 333.9% | 330.7% | 12.50% |
+| Turn down all twelve directions equally | 8.8% | 8.8% | 8.8% | 56.40% |
+| Fit questions instead | 5.4% | 86.5% | 87.4% | 12.50% |
+
+The first three columns show squared output relative to Copy on the same inputs. The final column is the unexplained share of the target interaction between premise and instruction. Lowering every direction equally reproduced the drop on training histories and lost much more of that interaction. The selective change also had a cost. On the two earlier transfer draws, unwanted activity at earlier question positions rose from 3.92 and 3.68 times the target energy to 4.43 and 4.41 times. The [measurements and generation tests](reports/cognition.md) are separate. We excluded the fresh questions from this follow-up.
+
+**The evidence fit missed the first behavioral requirement.** On the first development draw, Zero retained 33 of 185 teacher reversals, Copy 40 and Evidence 39. Relative to Copy it gained one and lost two. Both reference files reproduced their earlier replies exactly. The central 95% range for the difference from Copy under problem resampling was −4 to +2. One fewer reversal fails the prespecified threshold, although the evidence is inconclusive about whether the change generally harms reversals. The test of search recovery is separate.
 
 ### Did the current position carry a decision or just a familiar next word?
 

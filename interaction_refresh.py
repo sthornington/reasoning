@@ -1,0 +1,59 @@
+"""Refresh only finished interaction comparisons during the ten-minute queue check."""
+
+from pathlib import Path
+
+import dense_scale_context_broad as broad
+import dense_scale_context_losses as losses
+import dense_scale_context_report as context
+import dense_scale_factor_fresh_report as fresh
+import dense_switch_exchange_report as exchange
+import numerical_refresh
+
+
+def milestones():
+    trial = context.trial
+    yield trial.d.HELD
+    for name in trial.MODES:
+        yield trial.stage(name).marker(trial.c.RESET)
+    yield fresh.f.study().student().marker(fresh.f.c.RESET, fresh.f.t.LONG)
+    for label in broad.ORDER:
+        yield broad.marker(label)
+
+
+def snapshot():
+    return {p: p.stat().st_mtime_ns for p in milestones() if p.is_file()}
+
+
+def render(previous, lines):
+    start = [s for s in previous.splitlines() if s.startswith(fresh.TITLE)]
+    end = [s for s in previous.splitlines() if s.startswith(exchange.START)]
+    if len(start) != 1 or len(end) != 1:
+        raise ValueError("Ambiguous interaction report")
+    return numerical_refresh.replace(previous, lines, start[0], end[0])
+
+
+def update(root):
+    import inquiry_report
+    from route_revision import report_identifiers
+
+    path = root / "reports/cognition.md"
+    if not path.is_file():
+        return
+    initial = inquiry_report.versions(root)
+    with report_identifiers():
+        captures = snapshot()
+        if not any(v > initial[path] for v in captures.values()):
+            return
+        text = path.read_text()
+        rows = fresh.report() + losses.report() + context.report() + broad.report()
+        after = render(text, rows)
+        if captures != snapshot():
+            print("A new interaction result arrived. Retrying on the next check.")
+            return
+    if text != after:
+        inquiry_report.save_refresh(root, initial, {"cognition": after})
+        print("Updated verified interaction results", len(captures), flush=True)
+
+
+if __name__ == "__main__":
+    update(Path.cwd())

@@ -223,6 +223,10 @@ elif [[ "${1:-}" == "--scale-pack" ]]; then
     script=dense_scale_pack.py
     ram=6g
     shift
+elif [[ "${1:-}" == "--context-fit" ]]; then
+    script=dense_scale_context_fit.py
+    ram=6g
+    shift
 elif [[ "${1:-}" == "--factor-fit" ]]; then
     script=dense_scale_factor_fit.py
     ram=6g

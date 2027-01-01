@@ -304,6 +304,16 @@ def main(until):
         tmp = STATE.with_suffix(".tmp")
         tmp.write_text(json.dumps(record))
         tmp.replace(STATE)
+        # Only completed and revalidated comparisons may change the aggregate.
+        # Keep the last verified tables visible if a report cannot be refreshed.
+        try:
+            refresh = subprocess.run(
+                ["python3", "-B", "interaction_refresh.py"], timeout=300, check=False
+            )
+            if refresh.returncode:
+                print("Interaction report needs review", flush=True)
+        except subprocess.TimeoutExpired:
+            print("Interaction refresh exceeded five minutes", flush=True)
         # Rebuild the site from the same aggregate sources used by run-pages.
         subprocess.run(["python3", "publish.py"], check=True)
     if until is not None and now + 600 >= until:

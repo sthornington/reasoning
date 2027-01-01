@@ -70578,17 +70578,18 @@ Logits counts any difference in the ten stored output statistics. Native counts 
 | transfer | 384 | 384 | 1 | 5 | 0 | 0 |
 | second | 384 | 384 | 1 | 4 | 0 | 0 |
 
-**Does the signed correction generalize to 384 new questions?** [Protocol](ACTIVATIONS.md#does-the-rank-twelve-correction-transfer-to-new-cases-without-a-paired-prompt). The same four families with a new draw of names and values. The student works independently. Its final reload must match the rank sixteen zero control exactly. Each prompt belongs to one of 32 groups of twelve. Right and Wrong require both sides of a premise change. Both requires both instructions at one answer code. Complete requires all twelve. Kept and Pairs count teacher successes retained and remain blank pending the local 120B run.
+**Does the signed correction generalize to 384 new questions?** [Protocol](ACTIVATIONS.md#does-the-rank-twelve-correction-transfer-to-new-cases-without-a-paired-prompt). The same four families with a new draw of names and values. The student works independently. Its final reload must match the rank sixteen zero control exactly. Each prompt belongs to one of 32 groups of twelve. Right and Wrong require both sides of a premise change. Both requires both instructions at one answer code. Complete requires all twelve. Kept and Pairs count teacher successes retained.
 
 | Tokens | File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 24 | padded | 384 | 384 | 240 | 48 | 0 | 4 | 0 | – | – |
-| 24 | joint7 | 384 | 384 | 213 | 34 | 13 | 2 | 0 | – | – |
-| 24 | zero | 384 | 384 | 214 | 33 | 11 | 2 | 0 | – | – |
-| 24 | copy | 384 | 384 | 223 | 44 | 13 | 4 | 0 | – | – |
-| 24 | negcopy | 384 | 384 | 187 | 17 | 22 | 0 | 0 | – | – |
-| 24 | gain | 384 | 384 | 215 | 33 | 10 | 4 | 0 | – | – |
-| 24 | neggain | 384 | 384 | 202 | 32 | 22 | 0 | 0 | – | – |
+| 768 | 120B | 384 | 384 | 381 | 189 | 0 | 93 | 29 | – | – |
+| 24 | padded | 384 | 384 | 240 | 48 | 0 | 4 | 0 | 240 | 48 |
+| 24 | joint7 | 384 | 384 | 213 | 34 | 13 | 2 | 0 | 213 | 34 |
+| 24 | zero | 384 | 384 | 214 | 33 | 11 | 2 | 0 | 214 | 33 |
+| 24 | copy | 384 | 384 | 223 | 44 | 13 | 4 | 0 | 223 | 44 |
+| 24 | negcopy | 384 | 384 | 187 | 17 | 22 | 0 | 0 | 187 | 17 |
+| 24 | gain | 384 | 384 | 215 | 33 | 10 | 4 | 0 | 215 | 33 |
+| 24 | neggain | 384 | 384 | 202 | 32 | 22 | 0 | 0 | 202 | 32 |
 
 Independent answers broken down by task.
 
@@ -70625,10 +70626,106 @@ Independent answers broken down by task.
 
 Changes among teacher successes and the prespecified comparison for Copy when available.
 
+| Tokens | From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 24 | zero | copy | answer | 381 | 214 | 223 | 186 | 37 | 28 | 130 |
+| 24 | zero | copy | reversal | 189 | 33 | 44 | 27 | 17 | 6 | 139 |
+| 24 | zero | copy | both | 93 | 2 | 4 | 2 | 2 | 0 | 89 |
+| 24 | zero | copy | complete | 29 | 0 | 0 | 0 | 0 | 0 | 29 |
+| 24 | joint7 | copy | answer | 381 | 213 | 223 | 184 | 39 | 29 | 129 |
+| 24 | joint7 | copy | reversal | 189 | 34 | 44 | 27 | 17 | 7 | 138 |
+| 24 | joint7 | copy | both | 93 | 2 | 4 | 2 | 2 | 0 | 89 |
+| 24 | joint7 | copy | complete | 29 | 0 | 0 | 0 | 0 | 0 | 29 |
+| 24 | negcopy | copy | answer | 381 | 187 | 223 | 134 | 89 | 53 | 105 |
+| 24 | negcopy | copy | reversal | 189 | 17 | 44 | 11 | 33 | 6 | 139 |
+| 24 | negcopy | copy | both | 93 | 0 | 4 | 0 | 4 | 0 | 89 |
+| 24 | negcopy | copy | complete | 29 | 0 | 0 | 0 | 0 | 0 | 29 |
+| 24 | zero | gain | answer | 381 | 214 | 215 | 190 | 25 | 24 | 142 |
+| 24 | zero | gain | reversal | 189 | 33 | 33 | 25 | 8 | 8 | 148 |
+| 24 | zero | gain | both | 93 | 2 | 4 | 2 | 2 | 0 | 89 |
+| 24 | zero | gain | complete | 29 | 0 | 0 | 0 | 0 | 0 | 29 |
+| 24 | joint7 | gain | answer | 381 | 213 | 215 | 189 | 26 | 24 | 142 |
+| 24 | joint7 | gain | reversal | 189 | 34 | 33 | 25 | 8 | 9 | 147 |
+| 24 | joint7 | gain | both | 93 | 2 | 4 | 2 | 2 | 0 | 89 |
+| 24 | joint7 | gain | complete | 29 | 0 | 0 | 0 | 0 | 0 | 29 |
+| 24 | neggain | gain | answer | 381 | 202 | 215 | 153 | 62 | 49 | 117 |
+| 24 | neggain | gain | reversal | 189 | 32 | 33 | 16 | 17 | 16 | 140 |
+| 24 | neggain | gain | both | 93 | 0 | 4 | 0 | 4 | 0 | 89 |
+| 24 | neggain | gain | complete | 29 | 0 | 0 | 0 | 0 | 0 | 29 |
+
+| Tokens | Result |
+|---|---|
+| 24 | pass |
+
+Changes to Copy by task among the local teacher’s successes.
+
+| Limit | Family | From | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 24 | parcel | zero | answer | 96 | 60 | 67 | 60 | 7 | 0 | 29 |
+| 24 | parcel | joint7 | answer | 96 | 60 | 67 | 60 | 7 | 0 | 29 |
+| 24 | parcel | negcopy | answer | 96 | 43 | 67 | 43 | 24 | 0 | 29 |
+| 24 | parcel | zero | reversal | 48 | 20 | 25 | 20 | 5 | 0 | 23 |
+| 24 | parcel | joint7 | reversal | 48 | 20 | 25 | 20 | 5 | 0 | 23 |
+| 24 | parcel | negcopy | reversal | 48 | 10 | 25 | 10 | 15 | 0 | 23 |
+| 24 | parcel | zero | both | 24 | 2 | 4 | 2 | 2 | 0 | 20 |
+| 24 | parcel | joint7 | both | 24 | 2 | 4 | 2 | 2 | 0 | 20 |
+| 24 | parcel | negcopy | both | 24 | 0 | 4 | 0 | 4 | 0 | 20 |
+| 24 | inventory | zero | answer | 96 | 51 | 56 | 42 | 14 | 9 | 31 |
+| 24 | inventory | joint7 | answer | 96 | 50 | 56 | 40 | 16 | 10 | 30 |
+| 24 | inventory | negcopy | answer | 96 | 48 | 56 | 34 | 22 | 14 | 26 |
+| 24 | inventory | zero | reversal | 48 | 4 | 9 | 3 | 6 | 1 | 38 |
+| 24 | inventory | joint7 | reversal | 48 | 4 | 9 | 3 | 6 | 1 | 38 |
+| 24 | inventory | negcopy | reversal | 48 | 1 | 9 | 1 | 8 | 0 | 39 |
+| 24 | inventory | zero | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| 24 | inventory | joint7 | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| 24 | inventory | negcopy | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| 24 | order | zero | answer | 96 | 49 | 46 | 35 | 11 | 14 | 36 |
+| 24 | order | joint7 | answer | 96 | 50 | 46 | 36 | 10 | 14 | 36 |
+| 24 | order | negcopy | answer | 96 | 49 | 46 | 27 | 19 | 22 | 28 |
+| 24 | order | zero | reversal | 48 | 3 | 4 | 1 | 3 | 2 | 42 |
+| 24 | order | joint7 | reversal | 48 | 4 | 4 | 1 | 3 | 3 | 41 |
+| 24 | order | negcopy | reversal | 48 | 5 | 4 | 0 | 4 | 5 | 39 |
+| 24 | order | zero | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| 24 | order | joint7 | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| 24 | order | negcopy | both | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| 24 | route | zero | answer | 93 | 54 | 54 | 49 | 5 | 5 | 34 |
+| 24 | route | joint7 | answer | 93 | 53 | 54 | 48 | 6 | 5 | 34 |
+| 24 | route | negcopy | answer | 93 | 47 | 54 | 30 | 24 | 17 | 22 |
+| 24 | route | zero | reversal | 45 | 6 | 6 | 3 | 3 | 3 | 36 |
+| 24 | route | joint7 | reversal | 45 | 6 | 6 | 3 | 3 | 3 | 36 |
+| 24 | route | negcopy | reversal | 45 | 1 | 6 | 0 | 6 | 1 | 38 |
+| 24 | route | zero | both | 21 | 0 | 0 | 0 | 0 | 0 | 21 |
+| 24 | route | joint7 | both | 21 | 0 | 0 | 0 | 0 | 0 | 21 |
+| 24 | route | negcopy | both | 21 | 0 | 0 | 0 | 0 | 0 | 21 |
+
+Sensitivity to the choice of problems. Resample eight whole problems per family with replacement, keeping each set of twelve responses together. Low and High delimit the central 95% of net changes in teacher successes under this resampling.
+
+| Limit | From | To | Unit | Groups | Up | Tie | Down | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 24 | zero | copy | answer | 32 | 13 | 10 | 9 | 9 | -3 | 22 |
+| 24 | zero | copy | reversal | 32 | 12 | 16 | 4 | 11 | 1 | 21 |
+| 24 | zero | copy | both | 32 | 2 | 30 | 0 | 2 | 0 | 5 |
+| 24 | joint7 | copy | answer | 32 | 14 | 10 | 8 | 10 | -2 | 23 |
+| 24 | joint7 | copy | reversal | 32 | 13 | 13 | 6 | 10 | -1 | 21 |
+| 24 | joint7 | copy | both | 32 | 2 | 30 | 0 | 2 | 0 | 5 |
+| 24 | negcopy | copy | answer | 32 | 18 | 11 | 3 | 36 | 24 | 49 |
+| 24 | negcopy | copy | reversal | 32 | 18 | 11 | 3 | 27 | 18 | 36 |
+| 24 | negcopy | copy | both | 32 | 4 | 28 | 0 | 4 | 1 | 7 |
+| 24 | zero | gain | answer | 32 | 9 | 14 | 9 | 1 | -8 | 10 |
+| 24 | zero | gain | reversal | 32 | 7 | 18 | 7 | 0 | -8 | 8 |
+| 24 | zero | gain | both | 32 | 2 | 30 | 0 | 2 | 0 | 5 |
+| 24 | joint7 | gain | answer | 32 | 9 | 15 | 8 | 2 | -7 | 11 |
+| 24 | joint7 | gain | reversal | 32 | 7 | 17 | 8 | -1 | -10 | 8 |
+| 24 | joint7 | gain | both | 32 | 2 | 30 | 0 | 2 | 0 | 5 |
+| 24 | neggain | gain | answer | 32 | 11 | 12 | 9 | 13 | 2 | 24 |
+| 24 | neggain | gain | reversal | 32 | 6 | 17 | 9 | 1 | -8 | 10 |
+| 24 | neggain | gain | both | 32 | 4 | 28 | 0 | 4 | 1 | 7 |
+
 Generation costs and reported buffers.
 
 | Limit | File | Tokens | MiB | Seconds |
 |---|---|---:|---:|---:|
+| 768 | 120B | 48545 | – | 618.26 |
 | 24 | padded | 768 | 3265.31 | 5.52 |
 | 24 | joint7 | 768 | 3122.43 | 5.22 |
 | 24 | zero | 768 | 3122.62 | 5.13 |
@@ -70636,6 +70733,277 @@ Generation costs and reported buffers.
 | 24 | negcopy | 768 | 3122.62 | 5.24 |
 | 24 | gain | 768 | 3122.62 | 5.16 |
 | 24 | neggain | 768 | 3122.62 | 5.20 |
+
+**Which step failed on the searches that Copy lost?**
+
+Each search the local 120B teacher completed receives one outcome. Source and Key describe the first request. Later describes a subsequent request. Verdict means the model reached a final decision and chose incorrectly.
+
+| File | Searches | Source | Key | Answer | Format | Later | Extra | Invalid | Citation | Verdict | Success |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| zero | 188 | 58 | 22 | 5 | 1 | 34 | 7 | 6 | 0 | 24 | 31 |
+| copy | 188 | 66 | 26 | 6 | 3 | 25 | 4 | 3 | 1 | 29 | 25 |
+| negcopy | 188 | 56 | 25 | 15 | 0 | 33 | 4 | 11 | 4 | 13 | 27 |
+| gain | 188 | 73 | 26 | 2 | 2 | 25 | 4 | 5 | 2 | 26 | 23 |
+| neggain | 188 | 53 | 22 | 16 | 0 | 36 | 4 | 8 | 3 | 17 | 29 |
+
+For losses the columns describe where the new file failed. For gains they describe where the old file failed. These are observed failure stages. They do not identify which internal operation caused the change.
+
+| From | To | Change | Count | Source | Key | Answer | Format | Later | Extra | Invalid | Citation | Verdict |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| zero | copy | lost | 11 | 5 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 4 |
+| zero | copy | gained | 5 | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 1 |
+| zero | negcopy | lost | 11 | 1 | 0 | 4 | 0 | 3 | 0 | 2 | 0 | 1 |
+| zero | negcopy | gained | 7 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 5 |
+| zero | gain | lost | 12 | 7 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 3 |
+| zero | gain | gained | 4 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| zero | neggain | lost | 13 | 0 | 0 | 4 | 0 | 3 | 0 | 1 | 0 | 5 |
+| zero | neggain | gained | 11 | 1 | 0 | 0 | 0 | 1 | 2 | 0 | 0 | 7 |
+
+**Can the edit be made quieter on evidence without losing the gains?** [Protocol](ACTIVATIONS.md#can-we-protect-the-search-history-without-changing-the-fitted-interaction). Evidence fits every position in 384 training histories. Mirror reverses the displacement from Copy. Scalar multiplies Copy by 0.296587 to match the training evidence response. Question fits the same objective on 288 training questions.
+
+Only the twelve new input directions can move. The 2,688 protected positions contain 1,465 distinct vectors spanning 1,465 directions. Q and Train are response energies on training questions and evidence relative to Copy. Held uses 384 histories with separate subjects. Each history receives equal weight. Solve and Stored measure squared deviation from Copy on protected inputs relative to Copy energy before and after writing half precision weights.
+
+| File | Parameters | Bytes | Q | Train | Held | Solve | Stored |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| copy | 2627227392 | 1247893632 | 1 | 1 | 1 | 0 | 0 |
+| evidence | 2627227392 | 1247893632 | 0.820045 | 0.087964 | 0.11016 | 4.55528e-28 | 1.72442e-05 |
+| mirror | 2627227392 | 1247893632 | 1.68 | 3.3391 | 3.30722 | 4.54683e-28 | 1.59305e-05 |
+| scalar | 2627227392 | 1247893632 | 0.08796 | 0.0879656 | 0.0879655 | 0.49479 | 0.494787 |
+| question | 2627227392 | 1247893632 | 0.0541559 | 0.865151 | 0.874418 | 1.28037e-28 | 1.57554e-05 |
+
+Interaction diagnostics on fixed inputs. Error is unexplained interaction energy divided by the Copy target energy. Output measures the predicted interaction. The last four columns use the same scale to show changes outside the target.
+
+| Panel | File | Error | Output | Mean | Premise | Instruction | Earlier |
+|---|---|---:|---:|---:|---:|---:|---:|
+| train | copy | 0.124952 | 0.845678 | 3.36498e-06 | 2.13615e-08 | 2.38516e-08 | 1.77741e-06 |
+| train | evidence | 0.124951 | 0.8457 | 4.84696e-06 | 7.88669e-08 | 1.47221e-07 | 3.83042e-06 |
+| train | mirror | 0.124953 | 0.845683 | 5.87592e-06 | 5.83634e-08 | 1.10096e-07 | 3.56178e-06 |
+| train | scalar | 0.564044 | 0.0743894 | 8.05098e-07 | 4.44277e-09 | 4.20514e-09 | 5.25499e-07 |
+| train | question | 0.124953 | 0.845628 | 7.67982e-06 | 4.11275e-08 | 6.5962e-08 | 2.6106e-06 |
+| transfer | copy | 0.773283 | 0.196505 | 2.34281 | 0.155979 | 0.409006 | 3.91814 |
+| transfer | evidence | 0.772962 | 0.192061 | 2.15913 | 0.148162 | 0.368194 | 4.42553 |
+| transfer | mirror | 0.774637 | 0.201983 | 2.58583 | 0.166567 | 0.466076 | 4.88127 |
+| transfer | scalar | 0.891766 | 0.017285 | 0.206068 | 0.013721 | 0.035977 | 0.344601 |
+| transfer | question | 0.771755 | 0.194095 | 2.47522 | 0.153058 | 0.413544 | 2.18441 |
+| second | copy | 0.830185 | 0.294972 | 2.73581 | 0.265572 | 0.560209 | 3.67953 |
+| second | evidence | 0.825319 | 0.285933 | 2.53005 | 0.250915 | 0.518385 | 4.4058 |
+| second | mirror | 0.836591 | 0.305554 | 3.00106 | 0.284768 | 0.618944 | 4.64077 |
+| second | scalar | 0.8881 | 0.0259465 | 0.240637 | 0.0233618 | 0.0492776 | 0.323648 |
+| second | question | 0.825442 | 0.28785 | 2.81793 | 0.262788 | 0.563774 | 2.30073 |
+
+**Transfer answers after reloading.** Direct allows 24 tokens. Right and Wrong count pairs with both choices right or both wrong. Both requires both instructions and Complete all twelve replies. Kept and Pairs count the teacher’s successes retained.
+
+| File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 384 | 384 | 249 | 57 | 0 | 8 | 0 | 249 | 57 |
+| fit | 384 | 384 | 191 | 2 | 3 | 0 | 0 | 188 | 1 |
+| joint7 | 384 | 384 | 214 | 33 | 11 | 2 | 0 | 214 | 33 |
+| zero | 384 | 384 | 215 | 33 | 10 | 2 | 0 | 215 | 33 |
+| copy | 384 | 384 | 217 | 40 | 15 | 4 | 0 | 217 | 40 |
+| evidence | 384 | 384 | 220 | 39 | 11 | 4 | 0 | 220 | 39 |
+| mirror | 384 | 384 | 218 | 41 | 15 | 3 | 0 | 218 | 41 |
+| scalar | 384 | 384 | 223 | 40 | 9 | 3 | 0 | 223 | 40 |
+| question | 384 | 384 | 219 | 39 | 12 | 4 | 0 | 219 | 39 |
+
+Changes on the same teacher successes.
+
+| From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| zero | copy | answer | 377 | 215 | 217 | 173 | 44 | 42 | 118 |
+| zero | copy | reversal | 185 | 33 | 40 | 24 | 16 | 9 | 136 |
+| zero | evidence | answer | 377 | 215 | 220 | 174 | 46 | 41 | 116 |
+| zero | evidence | reversal | 185 | 33 | 39 | 24 | 15 | 9 | 137 |
+| copy | evidence | answer | 377 | 217 | 220 | 212 | 8 | 5 | 152 |
+| copy | evidence | reversal | 185 | 40 | 39 | 38 | 1 | 2 | 144 |
+| zero | mirror | answer | 377 | 215 | 218 | 174 | 44 | 41 | 118 |
+| zero | mirror | reversal | 185 | 33 | 41 | 23 | 18 | 10 | 134 |
+| copy | mirror | answer | 377 | 217 | 218 | 211 | 7 | 6 | 153 |
+| copy | mirror | reversal | 185 | 40 | 41 | 36 | 5 | 4 | 140 |
+| zero | scalar | answer | 377 | 215 | 223 | 201 | 22 | 14 | 140 |
+| zero | scalar | reversal | 185 | 33 | 40 | 30 | 10 | 3 | 142 |
+| copy | scalar | answer | 377 | 217 | 223 | 195 | 28 | 22 | 132 |
+| copy | scalar | reversal | 185 | 40 | 40 | 28 | 12 | 12 | 133 |
+| zero | question | answer | 377 | 215 | 219 | 171 | 48 | 44 | 114 |
+| zero | question | reversal | 185 | 33 | 39 | 22 | 17 | 11 | 135 |
+| copy | question | answer | 377 | 217 | 219 | 206 | 13 | 11 | 147 |
+| copy | question | reversal | 185 | 40 | 39 | 32 | 7 | 8 | 138 |
+| mirror | evidence | answer | 377 | 218 | 220 | 206 | 14 | 12 | 145 |
+| mirror | evidence | reversal | 185 | 41 | 39 | 34 | 5 | 7 | 139 |
+| scalar | evidence | answer | 377 | 223 | 220 | 196 | 24 | 27 | 130 |
+| scalar | evidence | reversal | 185 | 40 | 39 | 28 | 11 | 12 | 134 |
+| question | evidence | answer | 377 | 219 | 220 | 205 | 15 | 14 | 143 |
+| question | evidence | reversal | 185 | 39 | 39 | 31 | 8 | 8 | 138 |
+
+Exploratory response patterns across 96 sets of four prompts. Each crosses two premises with opposite instructions at a fixed answer code. Constant gives the same answer throughout. Premise and Rule vary only with that factor, in either direction. Right and Wrong require all four choices to have the stated outcome. One and Three count sets with exactly that many correct replies. Invalid includes any malformed reply.
+
+| File | Constant | Premise | Rule | Right | Wrong | One | Three | Invalid |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| teacher | 0 | 0 | 0 | 89 | 0 | 0 | 7 | 0 |
+| padded | 41 | 0 | 6 | 8 | 0 | 0 | 41 | 0 |
+| fit | 86 | 0 | 5 | 0 | 0 | 3 | 2 | 0 |
+| joint7 | 58 | 9 | 5 | 2 | 0 | 2 | 20 | 0 |
+| zero | 58 | 8 | 5 | 2 | 0 | 2 | 21 | 0 |
+| copy | 42 | 11 | 14 | 4 | 0 | 4 | 21 | 0 |
+| evidence | 45 | 10 | 15 | 4 | 0 | 1 | 21 | 0 |
+| mirror | 45 | 11 | 9 | 3 | 0 | 4 | 24 | 0 |
+| scalar | 53 | 7 | 4 | 3 | 0 | 2 | 27 | 0 |
+| question | 50 | 10 | 9 | 4 | 0 | 2 | 21 | 0 |
+
+Net changes on pairs the teacher solved. Same means the reply stayed fixed across a premise change. Paired counts the net teacher answers gained on those pairs. Other counts the remaining individual teacher successes. When every reply is valid, Paired equals the change in Right minus the change in Wrong.
+
+| From | To | Teacher pairs | Right | Same | Wrong | Invalid | Paired | Other | Total |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| zero | copy | 185 | 7 | -12 | 5 | 0 | 2 | 0 | 2 |
+| zero | evidence | 185 | 6 | -7 | 1 | 0 | 5 | 0 | 5 |
+| copy | evidence | 185 | -1 | 5 | -4 | 0 | 3 | 0 | 3 |
+| zero | mirror | 185 | 8 | -13 | 5 | 0 | 3 | 0 | 3 |
+| copy | mirror | 185 | 1 | -1 | 0 | 0 | 1 | 0 | 1 |
+| zero | scalar | 185 | 7 | -6 | -1 | 0 | 8 | 0 | 8 |
+| copy | scalar | 185 | 0 | 6 | -6 | 0 | 6 | 0 | 6 |
+| zero | question | 185 | 6 | -8 | 2 | 0 | 4 | 0 | 4 |
+| copy | question | 185 | -1 | 4 | -3 | 0 | 2 | 0 | 2 |
+| mirror | evidence | 185 | -2 | 6 | -4 | 0 | 2 | 0 | 2 |
+| scalar | evidence | 185 | -1 | -1 | 2 | 0 | -3 | 0 | -3 |
+| question | evidence | 185 | 0 | 1 | -1 | 0 | 1 | 0 | 1 |
+
+Transitions among those teacher pairs. Each row starts in the named state before the change. Columns show its state afterward.
+
+| From | To | Before | Right | Same | Wrong | Invalid |
+|---|---|---|---:|---:|---:|---:|
+| zero | copy | right | 24 | 9 | 0 | 0 |
+| zero | copy | same | 14 | 119 | 9 | 0 |
+| zero | copy | wrong | 2 | 2 | 6 | 0 |
+| zero | copy | invalid | 0 | 0 | 0 | 0 |
+| zero | evidence | right | 24 | 9 | 0 | 0 |
+| zero | evidence | same | 13 | 124 | 5 | 0 |
+| zero | evidence | wrong | 2 | 2 | 6 | 0 |
+| zero | evidence | invalid | 0 | 0 | 0 | 0 |
+| copy | evidence | right | 38 | 2 | 0 | 0 |
+| copy | evidence | same | 1 | 129 | 0 | 0 |
+| copy | evidence | wrong | 0 | 4 | 11 | 0 |
+| copy | evidence | invalid | 0 | 0 | 0 | 0 |
+| zero | mirror | right | 23 | 10 | 0 | 0 |
+| zero | mirror | same | 16 | 117 | 9 | 0 |
+| zero | mirror | wrong | 2 | 2 | 6 | 0 |
+| zero | mirror | invalid | 0 | 0 | 0 | 0 |
+| copy | mirror | right | 36 | 4 | 0 | 0 |
+| copy | mirror | same | 5 | 123 | 2 | 0 |
+| copy | mirror | wrong | 0 | 2 | 13 | 0 |
+| copy | mirror | invalid | 0 | 0 | 0 | 0 |
+| zero | scalar | right | 30 | 3 | 0 | 0 |
+| zero | scalar | same | 10 | 130 | 2 | 0 |
+| zero | scalar | wrong | 0 | 3 | 7 | 0 |
+| zero | scalar | invalid | 0 | 0 | 0 | 0 |
+| copy | scalar | right | 28 | 12 | 0 | 0 |
+| copy | scalar | same | 12 | 115 | 3 | 0 |
+| copy | scalar | wrong | 0 | 9 | 6 | 0 |
+| copy | scalar | invalid | 0 | 0 | 0 | 0 |
+| zero | question | right | 22 | 11 | 0 | 0 |
+| zero | question | same | 16 | 120 | 6 | 0 |
+| zero | question | wrong | 1 | 3 | 6 | 0 |
+| zero | question | invalid | 0 | 0 | 0 | 0 |
+| copy | question | right | 32 | 8 | 0 | 0 |
+| copy | question | same | 7 | 122 | 1 | 0 |
+| copy | question | wrong | 0 | 4 | 11 | 0 |
+| copy | question | invalid | 0 | 0 | 0 | 0 |
+| mirror | evidence | right | 34 | 7 | 0 | 0 |
+| mirror | evidence | same | 5 | 124 | 0 | 0 |
+| mirror | evidence | wrong | 0 | 4 | 11 | 0 |
+| mirror | evidence | invalid | 0 | 0 | 0 | 0 |
+| scalar | evidence | right | 28 | 12 | 0 | 0 |
+| scalar | evidence | same | 11 | 120 | 5 | 0 |
+| scalar | evidence | wrong | 0 | 3 | 6 | 0 |
+| scalar | evidence | invalid | 0 | 0 | 0 | 0 |
+| question | evidence | right | 31 | 8 | 0 | 0 |
+| question | evidence | same | 8 | 124 | 2 | 0 |
+| question | evidence | wrong | 0 | 3 | 9 | 0 |
+| question | evidence | invalid | 0 | 0 | 0 | 0 |
+
+Teacher successes by task.
+
+| Task | File | Answers | Kept | Reversals | Kept |
+|---|---|---:|---:|---:|---:|
+| inventory | padded | 96 | 53 | 48 | 5 |
+| inventory | fit | 96 | 48 | 48 | 0 |
+| inventory | joint7 | 96 | 53 | 48 | 5 |
+| inventory | zero | 96 | 53 | 48 | 5 |
+| inventory | copy | 96 | 47 | 48 | 1 |
+| inventory | evidence | 96 | 49 | 48 | 1 |
+| inventory | mirror | 96 | 48 | 48 | 3 |
+| inventory | scalar | 96 | 55 | 48 | 7 |
+| inventory | question | 96 | 49 | 48 | 4 |
+| order | padded | 96 | 52 | 48 | 4 |
+| order | fit | 96 | 49 | 48 | 1 |
+| order | joint7 | 96 | 50 | 48 | 5 |
+| order | zero | 96 | 51 | 48 | 5 |
+| order | copy | 96 | 50 | 48 | 9 |
+| order | evidence | 96 | 50 | 48 | 8 |
+| order | mirror | 96 | 52 | 48 | 11 |
+| order | scalar | 96 | 54 | 48 | 9 |
+| order | question | 96 | 52 | 48 | 8 |
+| parcel | padded | 96 | 77 | 48 | 29 |
+| parcel | fit | 96 | 48 | 48 | 0 |
+| parcel | joint7 | 96 | 60 | 48 | 19 |
+| parcel | zero | 96 | 60 | 48 | 19 |
+| parcel | copy | 96 | 67 | 48 | 24 |
+| parcel | evidence | 96 | 67 | 48 | 24 |
+| parcel | mirror | 96 | 65 | 48 | 22 |
+| parcel | scalar | 96 | 63 | 48 | 20 |
+| parcel | question | 96 | 66 | 48 | 23 |
+| route | padded | 89 | 67 | 41 | 19 |
+| route | fit | 89 | 43 | 41 | 0 |
+| route | joint7 | 89 | 51 | 41 | 4 |
+| route | zero | 89 | 51 | 41 | 4 |
+| route | copy | 89 | 53 | 41 | 6 |
+| route | evidence | 89 | 54 | 41 | 6 |
+| route | mirror | 89 | 53 | 41 | 5 |
+| route | scalar | 89 | 51 | 41 | 4 |
+| route | question | 89 | 52 | 41 | 4 |
+
+Central 95% ranges for the net change by resampling whole problem groups within each task.
+
+| From | To | Unit | Groups | Up | Tie | Down | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| zero | copy | answer | 32 | 10 | 14 | 8 | 2 | -8 | 12 |
+| zero | copy | reversal | 32 | 11 | 17 | 4 | 7 | -2 | 16 |
+| zero | evidence | answer | 32 | 12 | 14 | 6 | 5 | -5 | 15 |
+| zero | evidence | reversal | 32 | 11 | 17 | 4 | 6 | -2 | 14 |
+| copy | evidence | answer | 32 | 4 | 27 | 1 | 3 | -1 | 7 |
+| copy | evidence | reversal | 32 | 1 | 29 | 2 | -1 | -4 | 2 |
+| zero | mirror | answer | 32 | 11 | 13 | 8 | 3 | -10 | 16 |
+| zero | mirror | reversal | 32 | 11 | 16 | 5 | 8 | -2 | 18 |
+| copy | mirror | answer | 32 | 6 | 20 | 6 | 1 | -6 | 8 |
+| copy | mirror | reversal | 32 | 4 | 24 | 4 | 1 | -5 | 7 |
+| zero | scalar | answer | 32 | 10 | 19 | 3 | 8 | 1 | 15 |
+| zero | scalar | reversal | 32 | 8 | 21 | 3 | 7 | 0 | 14 |
+| copy | scalar | answer | 32 | 11 | 14 | 7 | 6 | -6 | 17 |
+| copy | scalar | reversal | 32 | 9 | 14 | 9 | 0 | -10 | 9 |
+| zero | question | answer | 32 | 12 | 12 | 8 | 4 | -8 | 17 |
+| zero | question | reversal | 32 | 12 | 14 | 6 | 6 | -5 | 17 |
+| copy | question | answer | 32 | 8 | 17 | 7 | 2 | -6 | 10 |
+| copy | question | reversal | 32 | 5 | 20 | 7 | -1 | -8 | 6 |
+| mirror | evidence | answer | 32 | 8 | 19 | 5 | 2 | -6 | 9 |
+| mirror | evidence | reversal | 32 | 5 | 21 | 6 | -2 | -9 | 5 |
+| scalar | evidence | answer | 32 | 8 | 15 | 9 | -3 | -13 | 7 |
+| scalar | evidence | reversal | 32 | 8 | 16 | 8 | -1 | -9 | 7 |
+| question | evidence | answer | 32 | 7 | 20 | 5 | 1 | -7 | 8 |
+| question | evidence | reversal | 32 | 6 | 21 | 5 | 0 | -7 | 7 |
+
+Generation costs excluding loading and reported buffers.
+
+| File | Tokens | Unfinished | MiB | Seconds |
+|---|---:|---:|---:|---:|
+| padded | 768 | 0 | 3265.31 | 5.99 |
+| fit | 768 | 0 | 2979.56 | 5.22 |
+| joint7 | 768 | 0 | 3122.43 | 5.50 |
+| zero | 768 | 0 | 3122.62 | 5.68 |
+| copy | 768 | 0 | 3122.62 | 5.66 |
+| evidence | 768 | 0 | 3122.62 | 5.67 |
+| mirror | 768 | 0 | 3122.62 | 5.64 |
+| scalar | 768 | 0 | 3122.62 | 5.66 |
+| question | 768 | 0 | 3122.62 | 5.67 |
+
+On transfer, the two reference files matched the earlier replies exactly as a pair.
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 

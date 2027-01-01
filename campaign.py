@@ -724,6 +724,10 @@ def sequence_jobs():
                             import dense_scale_command_fit
                             import dense_scale_command_trace
                             import dense_scale_command_trial
+                            import dense_scale_context_broad as context_broad
+                            import dense_scale_context_fit as context_fit
+                            import dense_scale_context_inputs as context_inputs
+                            import dense_scale_context_trial as context_trial
                             import dense_scale_curve
                             import dense_scale_cut_trace
                             import dense_scale_cut_trial
@@ -1800,7 +1804,11 @@ def sequence_jobs():
                                             yield from specificity.jobs()
                                             yield from factor_null.jobs()
                                             yield from factor_files[first_two:]
+                                            yield from context_inputs.jobs()
+                                            yield from context_fit.jobs()
+                                            yield from context_trial.jobs()
                                             yield from factor_fresh.jobs()
+                                            yield from context_broad.jobs()
                                     yield from path_boundary.jobs()
                                     yield from combinations_six[2:]
                                     for suite in six_swaps.EARLY:

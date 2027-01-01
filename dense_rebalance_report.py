@@ -75,6 +75,9 @@ import dense_scale_after_report as after_report
 import dense_scale_band_trial as scale_band
 import dense_scale_bridge_report as scale_bridge
 import dense_scale_command_report as command_report
+import dense_scale_context_broad as context_broad
+import dense_scale_context_losses as context_losses
+import dense_scale_context_report as context_results
 import dense_scale_curve as scale_curve
 import dense_scale_cut_report as scale_cut
 import dense_scale_entry_report as entry_report
@@ -427,5 +430,8 @@ def report():
         *factor_specificity_report.report(),
         *factor_null_report.report(),
         *factor_fresh_report.report(),
+        *context_losses.report(),
+        *context_results.report(),
+        *context_broad.report(),
         *premise_exchange.report(),
     ]
