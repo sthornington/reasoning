@@ -907,6 +907,13 @@ def sequence_jobs():
                             import dense_three_bridge_tools as bridge_tools
                             import dense_three_card_tools as card_actions
                             import dense_three_card_trial as card_surgery
+                            import dense_three_compare_fit as compare_fit
+                            import dense_three_compare_guard as compare_guard
+                            import dense_three_compare_refit as compare_refit
+                            import dense_three_compare_repeat as compare_repeat
+                            import dense_three_compare_tools as compare_actions
+                            import dense_three_compare_trace as compare_trace
+                            import dense_three_compare_trial as compare_trial
                             import dense_three_confirm as confirm_gate
                             import dense_three_coverage as three_coverage
                             import dense_three_delivery as three_delivery
@@ -1993,6 +2000,13 @@ def sequence_jobs():
                                             yield from address_trace.jobs()
                                             yield from address_trial.jobs()
                                             yield from address_layout.jobs()
+                                            yield from compare_trace.jobs()
+                                            yield compare_fit.job()
+                                            yield from compare_trial.jobs()
+                                            yield from compare_guard.jobs()
+                                            yield compare_refit.job()
+                                            yield from compare_actions.jobs()
+                                            yield from compare_repeat.jobs()
                                             yield from repeats_command.jobs()
                                             yield from card_surgery.jobs()
                                             yield from deletions[4:]

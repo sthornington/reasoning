@@ -223,6 +223,20 @@ elif [[ "${1:-}" == "--scale-pack" ]]; then
     script=dense_scale_pack.py
     ram=6g
     shift
+elif [[ "${1:-}" == "--compare-refit" ]]; then
+    script=dense_three_compare_refit.py
+    ram=5g
+    shift
+elif [[ "${1:-}" == "--compare-guard" ]]; then
+    script=dense_three_compare_guard.py
+    shift
+elif [[ "${1:-}" == "--compare-fit" ]]; then
+    script=dense_three_compare_fit.py
+    ram=5g
+    shift
+elif [[ "${1:-}" == "--compare-cases" ]]; then
+    script=dense_three_compare.py
+    shift
 elif [[ "${1:-}" == "--address-layout" ]]; then
     script=dense_three_address_layout.py
     shift

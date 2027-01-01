@@ -74864,7 +74864,7 @@ Previous reasoning comparison on 384 prompts. Gains and losses are relative to B
 | omit20 | 1,946,588,160 | 934,563,536 | 65,635,840 | 32,842,080 |
 | omit21 | 1,950,915,584 | 937,169,616 | 61,308,416 | 30,236,000 |
 
-Interim comparison pending two control files and rollback. The first 432 predictions from Original matched the previous action file. Last and First refer to the position of the requested card. Each has 96 new-number histories. Exact requires a complete command. Card and Suffix supply the first two tokens and require three correct digits or the whole remainder. Four requires all four number changes, out of 24 sets.
+Restoring the parent reproduced all 816 replies. The first 432 predictions from Original matched the previous action file. Last and First refer to the position of the requested card. Each has 96 new-number histories. Exact requires a complete command. Card and Suffix supply the first two tokens and require three correct digits or the whole remainder. Four requires all four number changes, out of 24 sets.
 
 | File | Position | Exact | Four | Card | Four | Suffix | Four |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -74872,6 +74872,10 @@ Interim comparison pending two control files and rollback. The first 432 predict
 | original | First | 0 | 0 | 93 | 22 | 0 | 0 |
 | omit17 | Last | 0 | 0 | 2 | 0 | 0 | 0 |
 | omit17 | First | 0 | 0 | 41 | 6 | 0 | 0 |
+| omit20 | Last | 0 | 0 | 1 | 0 | 0 | 0 |
+| omit20 | First | 0 | 0 | 6 | 0 | 0 | 0 |
+| omit21 | Last | 0 | 0 | 12 | 0 | 0 | 0 |
+| omit21 | First | 0 | 0 | 60 | 8 | 0 | 0 |
 
 Which card did the three generated digits match after the supplied verdict and space? Multiple means more than one card shared that number. None includes incomplete numbers.
 
@@ -74881,6 +74885,10 @@ Which card did the three generated digits match after the supplied verdict and s
 | original | First | 93 | 0 | 3 | 0 | 0 |
 | omit17 | Last | 58 | 2 | 2 | 0 | 34 |
 | omit17 | First | 41 | 3 | 7 | 0 | 45 |
+| omit20 | Last | 8 | 0 | 1 | 0 | 87 |
+| omit20 | First | 6 | 2 | 3 | 0 | 85 |
+| omit21 | Last | 34 | 0 | 12 | 0 | 50 |
+| omit21 | First | 60 | 0 | 0 | 0 | 36 |
 
 Earlier counts whole commands among the 48 earlier histories. Gained and Lost compare those cases with Original. Across the 96 changes, Exact and Card require success with both card orders. Eight requires every digit string in both orders and all four number changes, out of 24 sets.
 
@@ -74888,6 +74896,8 @@ Earlier counts whole commands among the 48 earlier histories. Gained and Lost co
 |---|---:|---:|---:|---:|---:|---:|
 | original | 3 | 0 | 0 | 0 | 3 | 0 |
 | omit17 | 0 | 0 | 3 | 0 | 2 | 0 |
+| omit20 | 0 | 0 | 3 | 0 | 1 | 0 |
+| omit21 | 0 | 0 | 3 | 0 | 6 | 0 |
 
 Short questions previously solved by the teacher. Valid covers all 384. Answers, Reversals and Four have ceilings of 380, 188 and 92. Gained and Lost compare with Original.
 
@@ -74895,6 +74905,8 @@ Short questions previously solved by the teacher. Valid covers all 384. Answers,
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | original | 380 | 350 | 0 | 0 | 158 | 0 | 0 | 71 | 0 | 0 |
 | omit17 | 236 | 221 | 2 | 131 | 73 | 0 | 85 | 27 | 0 | 44 |
+| omit20 | 339 | 310 | 3 | 43 | 124 | 3 | 37 | 50 | 1 | 22 |
+| omit21 | 284 | 264 | 3 | 89 | 114 | 3 | 47 | 51 | 1 | 21 |
 
 The first two columns count permitted and correct first tokens on 384 questions. Invalid after counts replies that started with a permitted token and ended invalid. Lost right counts those that started correctly and ended invalid. Limits count running out of tokens.
 
@@ -74902,6 +74914,8 @@ The first two columns count permitted and correct first tokens on 384 questions.
 |---|---:|---:|---:|---:|---:|---:|
 | original | 380 | 353 | 0 | 0 | 769 | 0 |
 | omit17 | 323 | 300 | 87 | 78 | 1653 | 17 |
+| omit20 | 337 | 312 | 0 | 0 | 902 | 0 |
+| omit21 | 341 | 316 | 57 | 51 | 1578 | 13 |
 
 Tool tokens include stops for 432 tool requests before timing repeats. Limits count running out of tokens. Repeat counts limited replies that end in three identical spans. Final NO counts limited replies ending in that token. Time and peak resident memory in MiB cover all 816 prompts plus repeats.
 
@@ -74909,6 +74923,8 @@ Tool tokens include stops for 432 tool requests before timing repeats. Limits co
 |---|---:|---:|---:|---:|---:|---:|
 | original | 2977 | 0 | 0 | 0 | 45.54 | 1250.6 |
 | omit17 | 5453 | 76 | 48 | 0 | 68.51 | 1217.6 |
+| omit20 | 2098 | 0 | 0 | 0 | 37.55 | 1219.3 |
+| omit21 | 2872 | 3 | 0 | 0 | 48.55 | 1221.6 |
 
 **Which tool correction keeps the smaller model repeating?** [Protocol](ACTIVATIONS.md#which-tool-correction-keeps-the-smaller-model-repeating). Stack combines word, action, continuation and stopping corrections. Neither removes both verdict and continuation. NoSource removes the two source directions as a control. The first 144 responses reproduced the earlier replies and restoring Stack reproduced all 240.
 
@@ -74979,6 +74995,79 @@ The loaded model, adapter, bridge and copy head total 1,815,344,640 parameters a
 | direct | 3236 | 0 | 32.54 | 1157.6 |
 | offset | 3246 | 0 | 32.90 | 1157.6 |
 | shifted | 3287 | 1 | 32.82 | 1157.4 |
+
+Layout sensitivity on the same 72 held-out prompts. Each variant adds one token per record. After adds whitespace after the number, Early adds it after the exhibit description, Space adds it immediately before the number, and Word inserts the word number. All variants were retokenized. Every head reproduced the original 144 replies. Restoring zero gain reproduced all 720.
+
+Whole requires the independent command. All other scores supply the verdict and space. First checks one digit and Card checks all three. Gains and losses compare to that head’s original layout. Triples require all three names, out of 24.
+
+| Head | Layout | Whole | First | Card | Gained | Lost | Triples |
+|---|---|---:|---:|---:|---:|---:|---:|
+| zero | original | 0 | 3 | 0 | 0 | 0 | 0 |
+| zero | after | 0 | 2 | 0 | 0 | 0 | 0 |
+| zero | early | 0 | 3 | 0 | 0 | 0 | 0 |
+| zero | space | 0 | 3 | 0 | 0 | 0 | 0 |
+| zero | word | 0 | 3 | 0 | 0 | 0 | 0 |
+| direct | original | 0 | 72 | 65 | 0 | 0 | 17 |
+| direct | after | 0 | 72 | 64 | 0 | 1 | 16 |
+| direct | early | 0 | 71 | 65 | 1 | 1 | 18 |
+| direct | space | 0 | 72 | 65 | 0 | 0 | 17 |
+| direct | word | 0 | 68 | 61 | 0 | 4 | 14 |
+| offset | original | 0 | 72 | 65 | 0 | 0 | 17 |
+| offset | after | 0 | 72 | 64 | 0 | 1 | 16 |
+| offset | early | 0 | 0 | 0 | 0 | 65 | 0 |
+| offset | space | 0 | 0 | 0 | 0 | 65 | 0 |
+| offset | word | 0 | 0 | 0 | 0 | 65 | 0 |
+| shifted | original | 0 | 0 | 0 | 0 | 0 | 0 |
+| shifted | after | 0 | 0 | 0 | 0 | 0 | 0 |
+| shifted | early | 0 | 0 | 0 | 0 | 0 | 0 |
+| shifted | space | 0 | 0 | 0 | 0 | 0 | 0 |
+| shifted | word | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Can a learned comparison make the shorter student finish a decision?** [Protocol](ACTIVATIONS.md#can-a-learned-comparison-make-the-shorter-student-finish-a-decision). Zero disables the extra head. Direct reads the verdict in one projection. Compare combines the learned instruction direction with a learned difference between two selected spans. Reverse negates the difference. The custom decoder knows the output vocabulary and field widths. It receives no answers, candidate positions or numeric parser.
+
+<a id="can-a-learned-comparison-make-the-shorter-student-finish-a-decision"></a>
+
+On stored features of other subjects, the action type was correct on 364 of 384 openings, the next field or stop on 372 of 372 supplied prefixes, and the instruction direction on 381 of 384 openings. Training checks found 24 of 24 names, 24 of 24 months, 96 of 96 thresholds and 96 of 96 readings. The comparison sign was correct on 192 of 192 training prompts at the labeled positions.
+
+All 1,224 replies matched after restoration. The zero-gain control reproduced all 696 previous replies. No command prefixes were supplied. The new 192 prompts use different names from training and larger numerical changes. Verdict checks the first token. Remainder checks all subsequent tokens including termination. Whole requires both. Reading and Threshold require both sides of each change, out of 48 pairs each. Eight requires all changes and both instruction directions, out of 24 groups.
+
+| Head | Verdict | Reading | Threshold | Eight | Remainder | Whole | Reading | Threshold | Eight |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| zero | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 55 | 2 | 1 | 0 | 85 | 44 | 2 | 1 | 0 |
+| compare | 107 | 26 | 26 | 12 | 89 | 89 | 20 | 20 | 8 |
+| reverse | 0 | 0 | 0 | 0 | 89 | 0 | 0 | 0 | 0 |
+
+Earlier counts exact commands on 48 previous histories. All covers 384 histories on the same subjects with 96 per command type. Four requires all four initial evidence states, out of 48 groups. Order requires the correct independent command in both layouts on 96 changed-number histories. Eight requires all four number changes in both layouts, out of 24 groups. Name counts whole commands on 72 one-name changes. Triples require all three names, out of 24 groups.
+
+| Head | Earlier | All | FACT | WEB | YES | NO | Four | Order | Eight | Name | Triples |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| zero | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | 31 | 243 | 96 | 75 | 53 | 19 | 15 | 8 | 1 | 30 | 2 |
+| compare | 41 | 313 | 96 | 75 | 66 | 76 | 31 | 22 | 4 | 46 | 5 |
+| reverse | 20 | 171 | 96 | 75 | 0 | 0 | 0 | 0 | 0 | 6 | 0 |
+
+Earlier reasoning panel. Changed and Valid cover 384 short replies. Gains and losses compare with zero gain among the 120B teacher’s 380 answers, 188 reversals and 92 complete sets.
+
+| Head | Changed | Valid | Answers | Gained | Lost | Reversals | Gained | Lost | Four | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| zero | 0 | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 |
+| direct | 17 | 365 | 335 | 0 | 16 | 146 | 0 | 13 | 64 | 0 | 8 |
+| compare | 17 | 365 | 335 | 0 | 16 | 146 | 0 | 13 | 64 | 0 | 8 |
+| reverse | 17 | 365 | 335 | 0 | 16 | 146 | 0 | 13 | 64 | 0 | 8 |
+
+All heads use 1,815,547,392 parameters and 870,546,524 bytes with the base model, adapter and bridge. This count excludes runner code. Tokens and limits count 1,224 requests. Mean decoding time per request and peak process RSS in MiB include repeats. RSS does not measure total GPU memory.
+
+| Head | Tokens | Limits | ms per request | RSS |
+|---|---:|---:|---:|---:|
+| zero | 3424 | 0 | 34.80 | 1158.4 |
+| direct | 7739 | 0 | 55.14 | 1158.2 |
+| compare | 7734 | 0 | 54.92 | 1158.2 |
+| reverse | 7736 | 0 | 55.51 | 1158.4 |
+
+**Can the model stop calling tools on unrelated questions?** [Protocol](ACTIVATIONS.md#can-the-model-stop-calling-tools-on-unrelated-questions). Prior uses the learned comparison. Gate changes one inactive row to detect whether a tool command is appropriate. Mix retrains only the three action rows. Both combines the changes. The comparison and copying weights are fixed.
+
+Training diagnostics. The detector accepted 1128 of 1,128 command states, 0 of 1,632 unrelated states and 384 of 384 additional openings. The refitted action rows chose the intended category on 384 of 384 additional openings.
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

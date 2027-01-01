@@ -6,6 +6,8 @@ import dense_three_balance_report as balance
 import dense_three_boundary_report as boundary
 import dense_three_bridge_report as bridge
 import dense_three_card_report as card
+import dense_three_compare_repeat_report as compare_repeat
+import dense_three_compare_report as compare
 import dense_three_confirm_report as confirm
 import dense_three_coverage_report as coverage
 import dense_three_delivery_report as delivery
@@ -60,6 +62,8 @@ def milestones():
     yield from fifth.milestones()
     yield from repetition.milestones()
     yield from address.milestones()
+    yield from compare.milestones()
+    yield from compare_repeat.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -326,4 +330,6 @@ def report():
         *fifth.report(),
         *repetition.report(),
         *address.report(),
+        *compare.report(),
+        *compare_repeat.report(),
     ]

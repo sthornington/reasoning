@@ -32,6 +32,8 @@ class RefreshTests(TestCase):
             fifth=SimpleNamespace(milestones=list, report=list),
             repetition=SimpleNamespace(milestones=list, report=list),
             address=SimpleNamespace(milestones=list, report=list),
+            compare=SimpleNamespace(milestones=list, report=list),
+            compare_repeat=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],
