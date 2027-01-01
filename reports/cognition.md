@@ -89800,6 +89800,61 @@ Omit uses the three original opening rows on the first token only. Floor also re
 | negate-card | 957492 | 515177268 | 19710 | 78832 |
 | negate-date | 957492 | 515177268 | 19710 | 78832 |
 
+Each order repeats 384 questions. First counts correct opening actions. The three action columns require exact text and termination. Gained and Lost count changes on the same teacher successes relative to Omit. The initial omission baseline repeated, all comparison traces matched and rollback reproduced all 768 replies. All arms with the same first token also produced the same continuation.
+
+| Order | Write | First | Catalog | Date | Verdict | Exact | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Initial | omit | 193 | 118 | 0 | 0 | 118 | 247 | 118 | 129 | 0 | 0 |
+| Reordered | omit | 192 | 120 | 0 | 0 | 120 | 263 | 119 | 144 | 0 | 0 |
+| Initial | floor | 193 | 118 | 0 | 0 | 118 | 247 | 118 | 129 | 0 | 0 |
+| Reordered | floor | 192 | 120 | 0 | 0 | 120 | 263 | 119 | 144 | 0 | 0 |
+| Initial | three | 193 | 118 | 0 | 0 | 118 | 247 | 118 | 129 | 0 | 0 |
+| Reordered | three | 192 | 120 | 0 | 0 | 120 | 263 | 119 | 144 | 0 | 0 |
+| Initial | labels | 209 | 118 | 3 | 0 | 121 | 247 | 118 | 129 | 0 | 0 |
+| Reordered | labels | 199 | 120 | 0 | 0 | 120 | 263 | 119 | 144 | 0 | 0 |
+| Initial | teacher | 208 | 118 | 2 | 0 | 120 | 247 | 118 | 129 | 0 | 0 |
+| Reordered | teacher | 194 | 120 | 0 | 0 | 120 | 263 | 119 | 144 | 0 | 0 |
+| Initial | rotated | 203 | 118 | 2 | 0 | 120 | 247 | 118 | 129 | 0 | 0 |
+| Reordered | rotated | 194 | 120 | 0 | 0 | 120 | 263 | 119 | 144 | 0 | 0 |
+| Initial | negate-card | 76 | 0 | 12 | 2 | 14 | 247 | 2 | 245 | 2 | 118 |
+| Reordered | negate-card | 91 | 0 | 20 | 4 | 24 | 263 | 5 | 258 | 5 | 119 |
+| Initial | negate-date | 192 | 118 | 0 | 0 | 118 | 247 | 118 | 129 | 0 | 0 |
+| Reordered | negate-date | 195 | 120 | 0 | 0 | 120 | 263 | 119 | 144 | 0 | 0 |
+
+Exact paired replies out of 288 changed and 288 stable pairs per order. Groups require all eight replies in a group of related histories, out of 48 groups.
+
+| Order | Write | Exact | Change | Stable | Groups |
+|---|---|---:|---:|---:|---:|
+| Initial | omit | 118 | 0 | 117 | 0 |
+| Reordered | omit | 120 | 0 | 120 | 0 |
+| Initial | floor | 118 | 0 | 117 | 0 |
+| Reordered | floor | 120 | 0 | 120 | 0 |
+| Initial | three | 118 | 0 | 117 | 0 |
+| Reordered | three | 120 | 0 | 120 | 0 |
+| Initial | labels | 121 | 0 | 118 | 0 |
+| Reordered | labels | 120 | 0 | 120 | 0 |
+| Initial | teacher | 120 | 0 | 118 | 0 |
+| Reordered | teacher | 120 | 0 | 120 | 0 |
+| Initial | rotated | 120 | 0 | 118 | 0 |
+| Reordered | rotated | 120 | 0 | 120 | 0 |
+| Initial | negate-card | 14 | 0 | 5 | 0 |
+| Reordered | negate-card | 24 | 2 | 12 | 0 |
+| Initial | negate-date | 118 | 0 | 117 | 0 |
+| Reordered | negate-date | 120 | 0 | 120 | 0 |
+
+Seconds cover generation across both orders and the repeated controls. RSS is peak host process memory in MiB.
+
+| Write | Seconds | RSS |
+|---|---:|---:|
+| omit | 25.89 | 818.5 |
+| floor | 25.74 | 818.5 |
+| three | 25.76 | 818.5 |
+| labels | 26.84 | 818.5 |
+| teacher | 26.94 | 818.4 |
+| rotated | 26.66 | 818.3 |
+| negate-card | 42.26 | 818.5 |
+| negate-date | 26.01 | 818.5 |
+
 **Can the evidence rows ignore a question’s starting score?** [Protocol](ACTIVATIONS.md#can-the-evidence-rows-ignore-a-questions-starting-score).
 
 <a id="can-the-evidence-rows-ignore-a-questions-starting-score"></a>

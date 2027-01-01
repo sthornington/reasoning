@@ -132,6 +132,7 @@ class RefreshTests(TestCase):
             evidence_axes=SimpleNamespace(milestones=list, report=list),
             evidence_reader=SimpleNamespace(milestones=list, report=list),
             evidence_means=SimpleNamespace(milestones=list, report=list),
+            month=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

@@ -3104,6 +3104,25 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Can the smaller two-row file keep the earlier successes?
+
+**In this development comparison the smaller file kept the same 237 of 510 teacher successes on 768 replies.** The two learned rows also recovered three date requests that the teacher missed. On the 576 pairs where the required action changed, neither file produced a complete correct reply on both sides even once. The same 384 histories appear under both record orders.
+
+| Opening choice | Correct first action | Catalog exact | Date exact | Verdict exact | Shared teacher successes |
+|---|---:|---:|---:|---:|---:|
+| Three rows, omit after first | 385 | 238 | 0 | 0 | 237 |
+| Also remove confidence floor | 385 | 238 | 0 | 0 | 237 |
+| Also restrict first step to three choices | 385 | 238 | 0 | 0 | 237 |
+| Two residual rows, exact training signs | 408 | 238 | 3 | 0 | 237 |
+| Two residual rows, teacher changes | 402 | 238 | 2 | 0 | 237 |
+| Two residual rows, rotated changes | 397 | 238 | 2 | 0 | 237 |
+| Reverse only the card row | 167 | 0 | 32 | 6 | 7 |
+| Reverse only the date row | 387 | 238 | 0 | 0 | 237 |
+
+Reversing the card decision erased every catalog success but exposed six complete verdicts and 32 correct date requests. This points to a choice that can suppress useful behavior. Reversing the date decision alone mainly affected the first action. All arms with the same first token produced identical continuations. Recompiling the control reproduced its earlier replies and rollback was exact.
+
+The model, adapter and head shrank from 515,256,100 to 515,177,268 bytes. The reduction was 19,710 coefficients and 78,832 bytes, about 0.015% of the deployment. Both processes peaked at 818.5 MiB of host memory. The two-row file took 26.84 seconds versus 25.89 on this replay including repeats. The smaller file has no demonstrated speed advantage. [See all controls](reports/cognition.md#can-two-residual-projections-replace-three-opening-rows-in-the-file) and [the prospective comparison on new topics](ACTIVATIONS.md#do-the-two-evidence-rows-generalize-when-the-wrong-month-comes-earlier).
+
 ### Can we reduce the bias between questions?
 
 **Removing 191 directions from each of two learned rows raised correct action choices from 417 to 436 out of 768.** These are choices on previously inspected histories, before the detector, vocabulary or generation. The two rows read blocks 11 and 13. We measured their typical starting scores across versions of each question. On new topics the starting scores varied more between questions than they changed with the evidence.

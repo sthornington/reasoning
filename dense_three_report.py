@@ -72,6 +72,7 @@ import dense_three_margin_report as weak_comparison
 import dense_three_mask_report as mask_width
 import dense_three_mix_report as mixed_language
 import dense_three_mode_report as mode_order
+import dense_three_month_report as month
 import dense_three_mux_report as selector
 import dense_three_name_report as name_study
 import dense_three_narrow_report as narrow_width
@@ -259,6 +260,7 @@ def milestones():
     yield from evidence_axes.milestones()
     yield from evidence_reader.milestones()
     yield from evidence_means.milestones()
+    yield from month.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -625,4 +627,5 @@ def report():
         *evidence_axes.report(),
         *evidence_reader.report(),
         *evidence_means.report(),
+        *month.report(),
     ]

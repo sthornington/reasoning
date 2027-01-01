@@ -1029,6 +1029,8 @@ def sequence_jobs():
                             import dense_three_mix_trial as mixed_generation
                             import dense_three_mode_cause as handoff
                             import dense_three_mode_trial as modes
+                            import dense_three_month_test as month_panel
+                            import dense_three_month_trial as month_trial
                             import dense_three_mux_trial as record_selector
                             import dense_three_name_effect as name_effect
                             import dense_three_name_teacher as name_teacher
@@ -2469,7 +2471,9 @@ def sequence_jobs():
                                             mean_tests = list(evidence_means.jobs(new_states.CUTS[0]))
                                             yield mean_tests[0]
                                             yield from evidence_tests[1:10]
+                                            yield from month_panel.jobs()
                                             yield from mean_tests[1:7]
+                                            yield from month_trial.jobs(new_states.CUTS[0])
                                             missing_checks = list(domain_fit.jobs(new_states.CUTS[0]))
                                             yield from (j for j in missing_checks if not j.key.startswith("domain-guard-"))
                                             yield from order_checks[6:11]
@@ -2515,6 +2519,7 @@ def sequence_jobs():
                                             yield from timed_operations.jobs(new_states.CUTS[1])
                                             yield from evidence_trial.jobs(new_states.CUTS[1])
                                             yield from evidence_means.jobs(new_states.CUTS[1])
+                                            yield from month_trial.jobs(new_states.CUTS[1])
                                             yield from recast_trial.jobs(new_states.CUTS[1])
                                             yield locator_capture.job(new_states.CUTS[1])
                                             yield from locator.jobs(new_states.CUTS[1])
