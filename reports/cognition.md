@@ -75164,10 +75164,12 @@ The student generated all 1,344 original replies again after restoration. Each n
 | Quakes | source | 164 | 48 | 48 | 0 | 0 | 21 | 95 | 17 |
 | Quakes | fields | 208 | 91 | 48 | 41 | 2 | 34 | 83 | 16 |
 | Quakes | joint | 249 | 98 | 48 | 48 | 2 | 40 | 111 | 23 |
+| Quakes | 120B | 356 | 128 | 36 | 45 | 47 | 120 | 108 | 0 |
 | Rain | prior | 38 | 32 | 32 | 0 | 0 | 0 | 6 | 0 |
 | Rain | source | 119 | 48 | 48 | 0 | 0 | 2 | 69 | 10 |
 | Rain | fields | 84 | 60 | 34 | 18 | 8 | 9 | 15 | 0 |
 | Rain | joint | 191 | 88 | 48 | 36 | 4 | 22 | 81 | 13 |
+| Rain | 120B | 308 | 141 | 48 | 45 | 48 | 49 | 118 | 10 |
 
 Earlier reasoning on 384 prompts. Changed compares with the zero-gain student. Gains and losses are against that same reference within teacher successes. Mean elapsed time per request and peak process RSS in MiB cover all 1,344 generations and repeats.
 
@@ -75177,6 +75179,19 @@ Earlier reasoning on 384 prompts. Changed compares with the zero-gain student. G
 | source | 0 | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 | 61.54 | 1158.1 |
 | fields | 0 | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 | 65.90 | 1157.8 |
 | joint | 0 | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 | 60.49 | 1158.2 |
+
+The 120B teacher received the same 960 histories with the same 24-token direct limit. Student only counts correct replies missed by the teacher. Gained and Lost compare retained teacher successes with Prior.
+
+| Domain | Head | Teacher | Retained | Missed | Student only | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Quakes | prior | 356 | 78 | 278 | 43 | 0 | 0 |
+| Quakes | source | 356 | 98 | 258 | 66 | 25 | 5 |
+| Quakes | fields | 356 | 148 | 208 | 60 | 70 | 0 |
+| Quakes | joint | 356 | 163 | 193 | 86 | 88 | 3 |
+| Rain | prior | 308 | 38 | 270 | 0 | 0 | 0 |
+| Rain | source | 308 | 97 | 211 | 22 | 62 | 3 |
+| Rain | fields | 308 | 75 | 233 | 9 | 37 | 0 |
+| Rain | joint | 308 | 141 | 167 | 50 | 105 | 2 |
 
 **Can we remove a preference for a record without losing the requested name?** [Protocol](ACTIVATIONS.md#can-we-remove-a-preference-for-a-record-without-losing-the-requested-name). Development only. Joint uses the existing pointer. Plain retrains one column on 288 contexts. Remove subtracts the component that favors a record across requests. Add reverses that change and Permuted shuffles its channels. All three edits have the same length relative to Plain. Bias measures the root mean square of the centered score averaged across requests. Signal measures the mean requested score above the three-record average.
 
