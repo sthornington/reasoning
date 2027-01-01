@@ -38,6 +38,7 @@ class RefreshTests(TestCase):
             binding=SimpleNamespace(milestones=list, report=list),
             presence=SimpleNamespace(milestones=list, report=list),
             groups=SimpleNamespace(milestones=list, report=list),
+            refold=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

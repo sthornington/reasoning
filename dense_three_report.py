@@ -25,6 +25,7 @@ import dense_three_inventory_report as inventory
 import dense_three_nuisance_report as nuisance
 import dense_three_opening as opening
 import dense_three_presence_report as presence
+import dense_three_refold_report as refold
 import dense_three_repetition_report as repetition
 import dense_three_route_fit_report as route_fit
 import dense_three_route_report as route
@@ -72,6 +73,7 @@ def milestones():
     yield from binding.milestones()
     yield from presence.milestones()
     yield from groups.milestones()
+    yield from refold.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -344,4 +346,5 @@ def report():
         *binding.report(),
         *presence.report(),
         *groups.report(),
+        *refold.report(),
     ]

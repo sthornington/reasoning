@@ -3,6 +3,7 @@
 import dense_three_compare_report as earlier
 import dense_three_presence_probe as probe
 import dense_three_presence_split as split
+import dense_three_space_audit as space_audit
 import dense_three_span_report as span
 from dense_channel_report import table
 from followups import row
@@ -235,10 +236,12 @@ def report():
         f"Development only. Month localization succeeded on {a} of 168 supplied records and the missing month was detected on {b} of 72. Measurement localization succeeded on {c} of 96 supported decisions and the model detected insufficient evidence on {f} of 144. The classifier chose {g} of 240 actions. Compact removes {e.SAVING // 4:,} parameters and {e.SAVING:,} bytes relative to Joint before runner code.",
         "",
         *audit(),
-        *earlier.actions.evidence_rows("the evidence margins", x.sessions(), e.ORDER),
+        *earlier.actions.evidence_rows(
+            "the evidence margins", space_audit.sessions("presence"), e.ORDER
+        ),
         *trials(),
         *earlier.actions.evidence_rows(
-            "one transplanted projection at a time", split.sessions(), split.ORDER
+            "one transplanted projection at a time", space_audit.sessions(), split.ORDER
         ),
         *trials(split, split),
     ]

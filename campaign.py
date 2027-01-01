@@ -944,14 +944,16 @@ def sequence_jobs():
                             import dense_three_opening as three_opening
                             import dense_three_presence_fit as presence_fit
                             import dense_three_presence_probe as presence_probe
-                            import dense_three_presence_split as presence_split
                             import dense_three_presence_trace as presence_trace
-                            import dense_three_presence_trial as presence_trial
+                            import dense_three_refold as refold
+                            import dense_three_refold_trace as refold_trace
+                            import dense_three_refold_trial as refold_trial
                             import dense_three_repetition as repeats_command
                             import dense_three_replication as three_replication
                             import dense_three_route_tools as route_tools
                             import dense_three_route_trace as route_trace
                             import dense_three_route_trial as route_trial
+                            import dense_three_space_audit as presence_split
                             import dense_three_span_audit as span_audit
                             import dense_three_span_fit as span_fit
                             import dense_three_span_teacher as span_teacher
@@ -2034,7 +2036,7 @@ def sequence_jobs():
                                             yield from bindings[:2]
                                             yield presence_trace.job()
                                             yield presence_fit.job()
-                                            availability = list(presence_trial.jobs())
+                                            availability = list(presence_split.jobs("presence"))
                                             yield availability[0]
                                             yield from span_trial.jobs()
                                             yield from presence_probe.jobs()
@@ -2045,8 +2047,14 @@ def sequence_jobs():
                                             yield from group_trace.jobs()
                                             yield group_pack.job()
                                             yield from group_trial.jobs()
-                                            yield from presence_split.jobs()
-                                            yield from availability[1:7]
+                                            yield from refold_trace.jobs()
+                                            transplants = list(presence_split.jobs())
+                                            yield from transplants[:5]
+                                            yield from availability[1:3]
+                                            yield refold.job()
+                                            yield from refold_trial.jobs()
+                                            yield from transplants[5:]
+                                            yield from availability[3:7]
                                             yield from bindings[2:]
                                             yield from binding_external.jobs()
                                             yield from availability[7:]

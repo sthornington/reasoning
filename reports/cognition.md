@@ -75285,6 +75285,52 @@ Mean relative squared error across 19 blocks on 1,872 development contexts. Each
 | selected | 0.3067 | 0.3242 | 0.2810 | 0.3081 | 0.3091 | 0.3262 |
 | opposite | 0.6268 | 0.6676 | 0.7057 | 0.6695 | 0.6133 | 0.5973 |
 
+Restoring Joint reproduced all 1,344 reference replies. Gains and losses use exact prompt identities relative to Joint. All correct replies, including those missed by the teacher, are counted first.
+
+| File | Short of 384 | Gained | Lost | History of 960 | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| joint | 353 | 0 | 0 | 440 | 0 | 0 |
+| selected | 0 | 0 | 353 | 0 | 0 | 440 |
+| opposite | 0 | 0 | 353 | 0 | 0 | 440 |
+
+Short reasoning within teacher successes. Valid counts allowed replies with a stop, including incorrect ones.
+
+| File | Valid | Answer | Gained | Lost | Reversal | Gained | Lost | Four | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| joint | 381 | 351 | 0 | 0 | 159 | 0 | 0 | 72 | 0 | 0 |
+| selected | 0 | 0 | 0 | 351 | 0 | 0 | 159 | 0 | 0 | 72 |
+| opposite | 0 | 0 | 0 | 351 | 0 | 0 | 159 | 0 | 0 | 72 |
+
+Single replies on supplied histories, with 24 tokens for each model. Missed counts teacher successes absent from the student.
+
+| File | Retained | Gained | Lost | Missed | Student only |
+|---|---:|---:|---:|---:|---:|
+| joint | 304 | 0 | 0 | 360 | 136 |
+| selected | 0 | 0 | 304 | 664 | 0 |
+| opposite | 0 | 0 | 304 | 664 | 0 |
+
+Memory in MiB for a 512-token context. Device includes KV. All buffers includes device and host. Peak process RSS overlaps some of those allocations. Mean request time includes repeats.
+
+| File | KV | Device | All buffers | RSS | ms per request |
+|---|---:|---:|---:|---:|---:|
+| joint | 38.0 | 1126.85 | 1306.62 | 1158.2 | 60.49 |
+| selected | 19.0 | 951.87 | 1131.64 | 1008.3 | 144.00 |
+| opposite | 19.0 | 951.87 | 1131.64 | 1008.4 | 142.97 |
+
+**Can surviving heads reconstruct the missing attention output?** [Protocol](ACTIVATIONS.md#can-surviving-heads-reconstruct-the-missing-attention-output). Selected keeps the original projections after the attention cut. End fits the missing output on the last token. Throughout includes six earlier tokens per prompt. Each 1.54B deployment uses 712,737,884 bytes before runner code. Only the output matrices differ.
+
+<a id="can-surviving-heads-reconstruct-the-missing-attention-output"></a>
+
+Average relative squared error of the quantized projection in 19 individual blocks. We reserved 384 short questions and 60 tool contexts from fitting. Selection had already used the development contexts. Prefix measures six sampled earlier positions per input.
+
+| File | Short end | Short prefix | Tool end | Tool prefix |
+|---|---:|---:|---:|---:|
+| selected | 0.3061 | 0.4059 | 0.3262 | 0.3997 |
+| end | 0.0117 | 0.2991 | 0.0119 | 0.3014 |
+| throughout | 0.0093 | 0.0403 | 0.0098 | 0.0546 |
+
+Throughout had lower error than End in 19 of 19 blocks on the earlier question positions and 19 of 19 on the earlier tool positions. At the final position these counts were 11 and 9. These diagnostics use intact inputs to each block.
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |
