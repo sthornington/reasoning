@@ -87463,6 +87463,63 @@ The choice term is half of Plus minus Opposite on the native traces. Change a fa
 | reword | neutral | 15.00 | 783.38 | 963.15 | 842.6 | 15.27 | 9.54e-07 |
 | reword | opposite | 15.00 | 783.38 | 963.15 | 842.6 | 15.08 | 9.54e-07 |
 
+Earlier transfer problems. Separate inference using one saved factorization per run. The full and restored files reproduced Joint exactly. Sign compares with Joint. Same counts exact token records. Error is relative to Joint’s signal norm.
+
+| File | Error | Sign | Same |
+|---|---:|---:|---:|
+| original | 0.00000 | 1152 | 1152 |
+| start | 0.78416 | 721 | 523 |
+| four | 2.20087 | 616 | 493 |
+| only | 2.01764 | 683 | 578 |
+| plus | 3.11110 | 669 | 571 |
+| neutral | 2.96125 | 660 | 553 |
+| opposite | 3.64838 | 632 | 531 |
+
+Right includes all cases. Kept, Missed, Gained and Lost refer to teacher successes. Changes compare with Joint. The final column counts all correct Joint decisions lost, including those the teacher missed.
+
+| Unit | File | Right | Teacher | Kept | Missed | Gained | Lost | All Joint losses |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| answer | original | 747 | 848 | 574 | 274 | 0 | 0 | 0 |
+| answer | start | 516 | 848 | 413 | 435 | 81 | 242 | 352 |
+| answer | four | 495 | 848 | 398 | 450 | 108 | 284 | 410 |
+| answer | only | 565 | 848 | 399 | 449 | 96 | 271 | 340 |
+| answer | plus | 563 | 848 | 417 | 431 | 109 | 266 | 355 |
+| answer | neutral | 566 | 848 | 429 | 419 | 125 | 270 | 365 |
+| answer | opposite | 567 | 848 | 435 | 413 | 134 | 273 | 373 |
+| reversal | original | 198 | 280 | 144 | 136 | 0 | 0 | 0 |
+| reversal | start | 93 | 280 | 72 | 208 | 22 | 94 | 139 |
+| reversal | four | 14 | 280 | 10 | 270 | 5 | 139 | 192 |
+| reversal | only | 85 | 280 | 58 | 222 | 20 | 106 | 151 |
+| reversal | plus | 71 | 280 | 50 | 230 | 19 | 113 | 157 |
+| reversal | neutral | 75 | 280 | 55 | 225 | 24 | 113 | 158 |
+| reversal | opposite | 69 | 280 | 46 | 234 | 18 | 116 | 160 |
+| both | original | 66 | 113 | 50 | 63 | 0 | 0 | 0 |
+| both | start | 28 | 113 | 22 | 91 | 8 | 36 | 49 |
+| both | four | 0 | 113 | 0 | 113 | 0 | 50 | 66 |
+| both | only | 30 | 113 | 20 | 93 | 10 | 40 | 52 |
+| both | plus | 16 | 113 | 10 | 103 | 7 | 47 | 60 |
+| both | neutral | 17 | 113 | 11 | 102 | 8 | 47 | 61 |
+| both | opposite | 16 | 113 | 9 | 104 | 6 | 47 | 60 |
+| complete | original | 15 | 29 | 10 | 19 | 0 | 0 | 0 |
+| complete | start | 4 | 29 | 2 | 27 | 1 | 9 | 13 |
+| complete | four | 0 | 29 | 0 | 29 | 0 | 10 | 15 |
+| complete | only | 5 | 29 | 2 | 27 | 2 | 10 | 13 |
+| complete | plus | 2 | 29 | 1 | 28 | 1 | 10 | 15 |
+| complete | neutral | 2 | 29 | 1 | 28 | 1 | 10 | 15 |
+| complete | opposite | 1 | 29 | 0 | 29 | 0 | 10 | 15 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| replication | original | 1275917568 | 589681444 | 15.00 | 830.43 | 1010.20 | 889.4 | 15.22 |
+| replication | start | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 842.1 | 14.32 |
+| replication | four | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 842.3 | 14.26 |
+| replication | only | 1161256192 | 540317988 | 15.00 | 783.38 | 963.15 | 842.4 | 14.24 |
+| replication | plus | 1161256192 | 540408100 | 15.00 | 783.38 | 963.15 | 842.4 | 14.26 |
+| replication | neutral | 1161256192 | 540408100 | 15.00 | 783.38 | 963.15 | 842.5 | 14.45 |
+| replication | opposite | 1161256192 | 540408100 | 15.00 | 783.38 | 963.15 | 842.5 | 14.24 |
+
 **Can changing the final digits fool the five-row selector?** [Protocol](ACTIVATIONS.md#can-changing-the-final-digits-fool-the-five-row-selector).
 
 <a id="can-changing-the-final-digits-fool-the-five-row-selector"></a>
@@ -88239,6 +88296,29 @@ First actions across both panels. A valid call can still request the wrong evide
 | zero | 0 | 0 | 240 | 0 |
 | requested | 0 | 0 | 240 | 0 |
 | common | 0 | 0 | 240 | 0 |
+
+**Why did the 515 MB model make no valid tool calls?** [Protocol](ACTIVATIONS.md#why-did-the-515-mb-model-make-no-valid-tool-calls).
+
+<a id="why-did-the-515-mb-model-make-no-valid-tool-calls"></a>
+
+Replay of the first generated token. Search includes the next three rows. Read provides evidence. Logic samples 192 single-record problems. Detector counts calls crossing the detector threshold. Confident counts any of 23 coordinates crossing the slot threshold. Facts and Web count those respective winners before either threshold. The next four columns count a source token under ordinary vocabulary scores, actual generation, the detector held open, and both thresholds removed. Either counts prompts on which setting the detector and selecting each source separately produced both tokens in turn. These are diagnostic interventions. They receive no task credit.
+
+| File | Format | Group | N | Detector | Confident | Facts | Web | Vocabulary | Actual | Open | Top | Either |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | zero | search | 192 | 0 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| plain80 | zero | catalog | 48 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 48 |
+| plain80 | zero | web | 48 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 48 |
+| plain80 | zero | both | 96 | 0 | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 96 |
+| plain80 | zero | read | 48 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 48 |
+| plain80 | zero | logic | 192 | 0 | 192 | 23 | 14 | 0 | 0 | 37 | 37 | 192 |
+| plain80 | requested | search | 192 | 0 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 192 |
+| plain80 | requested | catalog | 48 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 48 |
+| plain80 | requested | web | 48 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 48 |
+| plain80 | requested | both | 96 | 0 | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 96 |
+| plain80 | requested | read | 48 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 48 |
+| plain80 | requested | logic | 192 | 0 | 192 | 23 | 14 | 0 | 0 | 37 | 37 | 192 |
+
+All first tokens matched the independent sessions. The two runs produced identical detector and slot values. Each local intervention restored the natural token. Reopening the original weights reproduced every score and intervention.
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

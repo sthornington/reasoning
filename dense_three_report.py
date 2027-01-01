@@ -14,6 +14,7 @@ import dense_three_bridge_report as bridge
 import dense_three_budget_guard as thought_guard
 import dense_three_budget_report as budget_study
 import dense_three_card_report as card
+import dense_three_command_report as command
 import dense_three_compare_repeat_report as compare_repeat
 import dense_three_compare_report as compare
 import dense_three_component_report as components
@@ -227,6 +228,7 @@ def milestones():
     yield from paid_repair.milestones()
     yield from new_readers.milestones()
     yield from alphabet.milestones()
+    yield from command.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -577,4 +579,5 @@ def report():
         *paid_repair.report(),
         *new_readers.report(),
         *alphabet.report(),
+        *command.report(),
     ]

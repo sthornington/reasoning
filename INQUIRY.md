@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[A 45 KB edit raised the 515 MB student from 428 to 712 of the teacher’s 1,202 correct decisions across both phrasings.](#what-did-the-answer-format-hide-at-515-mb)** The same comparison produced more usable answers. The earlier 540 MB model kept 707, including 209 that the smaller model still missed. All 240 search and reading sessions failed on the first action.
+**[A 45 KB edit raised the 515 MB student from 428 to 712 of the teacher’s 1,202 correct decisions across both phrasings.](#what-did-the-answer-format-hide-at-515-mb)** The same comparison produced more usable answers. The earlier 540 MB model kept 707, including 209 that the smaller model still missed. [All 240 search and reading sessions failed on the first action.](#where-did-the-515-mb-student-lose-tool-use)
 
 ## How the student reached 712.7 MB
 
@@ -3075,6 +3075,23 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Where did the 515 MB student lose tool use?
+
+**The detector never opened, and the selector never preferred a source on the 192 searches.** We held the student's vocabulary scores fixed and intervened at each decision point in turn. The same pattern appeared with and without the format correction. Each replay matched the independently generated first token and survived rollback.
+
+| First-token diagnostic | Searches | Reading controls | Unaided logic |
+|---|---:|---:|---:|
+| Prompts | 192 | 48 | 192 |
+| Detector accepted | 0 | 0 | 0 |
+| Some command coordinate above threshold | 192 | 48 | 192 |
+| A source token appeared naturally | 0 | 0 | 0 |
+| A source token appeared with the detector open | 0 | 0 | 37 |
+| Both source tokens reachable when each was selected in turn | 192 | 48 | 192 |
+
+**Lowering a threshold would leave the source choice broken.** Opening the detector caused false source calls on 37 logic questions. Removing the slot threshold as well changed none of these counts. The current output weights can deliver the first token if we supply a source. That observation says nothing yet about forming the rest of the request or answering correctly.
+
+We will remeasure the activations used by the command head on separate synthetic histories before refitting it. See the [intervention protocol](ACTIVATIONS.md#why-did-the-515-mb-model-make-no-valid-tool-calls) and [full breakdown](reports/cognition.md#why-did-the-515-mb-model-make-no-valid-tool-calls).
 
 ### What did the answer format hide at 515 MB?
 

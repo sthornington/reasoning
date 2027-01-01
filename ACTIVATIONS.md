@@ -8957,3 +8957,17 @@ After the first 515 MB results, separate invalid replies by the first generated 
 ### Does a comparison fitted to two records transfer to one?
 
 First collect the block 13 normalized inputs, gate and value features on 1,152 separate single-record calibration questions with `dense_three_blend_capture.py`. The generator, seed and changed surface wording come from the existing offset experiment. Check prompt separation from the single-record transfer set, both two-record evaluation descriptions, all four calibration descriptions and the protected command histories. Rebuild the physical model, reproduce the sampled rows and verify the model files. This capture can be paired with the teacher’s existing intervention measurements on the same training scenarios. No evaluation answers enter the capture.
+
+### Why did the 515 MB model make no valid tool calls?
+
+Replay the opening tokens from 192 searches, 48 matched reading prompts and a fixed random sample of 192 single-record logic prompts (seed 90147). Read the original input token sequences and hold the recipient logits fixed. The independent tool and logic sessions must reproduce every natural opening in this separate decoder. Use the 515 MB deployment with zero format correction, the learned correction, then zero again. Repeat on the 491 MB deployment after its full tool sessions finish.
+
+Measure the learned command detector against its 0.7 threshold and the largest of the 23 slot scores against 0.35. Record which coordinate wins even when neither passes. The vocabulary choice is the top token before the command head. Restore the natural first token after each series of diagnostic changes.
+
+1. Set the detector to one and retain the chosen slot, including rejection.
+2. Also remove the slot threshold and use the top coordinate.
+3. Select the facts and web coordinates separately to test whether either can reach the output at the deployed gain. Check non-search prompts for false calls.
+
+These are interventions on the first token only. Supplying a coordinate cannot count as a successful lookup or even a correct independent choice of source. Require exact repeat rows, identical upstream detector and coordinate values under the format correction and exact restoration of all measurements on reopening the baseline. Use `dense_three_command_probe.py build` followed by the queued runs for each physical file.
+
+For the follow-up, record the 8,448-dimensional input to the command projections in the last block. Use the 1,884 synthetic opening and continuation histories from the original command curriculum, preserving its train and held-out partition. Add 192 single-record and 192 two-record prompts sampled from training as guards. Keep all 2,268 inputs distinct from the 240 opening prompts, the single-record transfer panel and both two-record evaluation descriptions. Verify every sampled repeat and physical deployment on capture. Use `dense_three_command_capture.py build` and the queued capture at each size.

@@ -116,6 +116,7 @@ class RefreshTests(TestCase):
             paid_repair=SimpleNamespace(milestones=list, report=list),
             new_readers=SimpleNamespace(milestones=list, report=list),
             alphabet=SimpleNamespace(milestones=list, report=list),
+            command=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],
