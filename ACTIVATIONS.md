@@ -8145,3 +8145,19 @@ Use the normalized layer 13 inputs from 1,128 training prefixes of tool commands
 Check the written half-precision rows after reopening the adapter. Measure rounding and remaining changes at protected input positions. Verify the bytes outside those rows. Preservation of these measured up values alone cannot guarantee that an earlier token, a later layer or an independent search is unaffected.
 
 After freezing the weights, encode 1,152 separate questions with new three-digit identifiers and alternative wording. Verify that none of their token sequences occurred in training, the two earlier panels or the 2,304 numerical controls. Reopen the original, the earlier self-distillation with amplification, the four new files and finally the original again. Use the same 24-token allowance for students and the 120B teacher on the new draw. Require correct independent replies and compare losses as well as gains within teacher successes, grouped by underlying problem. Repeat on the numerical controls and separately on tool sessions. Require exact student restoration. The distinction between the effect of an internal exchange and paired output supervision depends on the direct Donor versus Output comparison.
+
+### Can we separate record selection from sensitivity to either number?
+
+We observed a failure on parcel comparisons. Keep the two records fixed and change only the requested identifier. Sometimes both records are above a threshold or both below. Otherwise, answering correctly requires changing the answer. Measure both kinds separately. The 2,304 questions here have already been studied.
+
+Use the compact student with the four-row edit and the stronger output vector. Group the eight final layer 13 signals from varying which record we ask about and independently increasing either number. Keep the wording, answer convention, rule and cutoff fixed. Represent each number as −1 for the lower value and +1 for the higher value it took in this group. Average those two signs to represent a change common to both records. Take half the requested sign minus half the other sign to represent selection. One term is zero whenever the other is active.
+
+Project the eight signals onto the constant, common and selection terms. Give the common and selection terms separate coefficients from the observed activations. Use the same procedure at every cutoff, without consulting the correct answers or aligning signs with the rule. Compare these interventions at the first generated token.
+
+- Keep the mean and the common term only. This discards information that changes with the requested name.
+- Add the selection term or its negative. These treatments preserve the same signal energy within a group.
+- Amplify that term eightfold in both directions to check whether too little of it reaches the answer. This scale is exploratory.
+
+Replay the natural model before and after. Require identical upstream signals in every condition, exact application of the requested values and full restoration. Record full replies with the same 24-token allowance. Changing the selection coefficient must have no effect on a reply where the two signs agree. Keep an account of losses and gains on the switch pairs and on controls where the answer should stay fixed.
+
+This test borrows seven other prompts and the identities of the requested and competing records. It can tell us if an interaction in the model’s signal can change its decisions. It cannot demonstrate that the student can identify the record without help. An independent weight edit would have to work with one prompt at a time.

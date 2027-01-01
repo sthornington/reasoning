@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Swapping the 120B teacher’s internal state](#does-swapping-a-teacher-activation-teach-the-student-something-different) reversed both preferences on 55 of 87 stable pairs.** The resulting training signal closely tracked the teacher’s ordinary output scores. We are testing both in the same 712.7 MB student. [Strengthening a connection and editing four rows](#what-happened-when-we-restored-the-signal-strength) raised retention from 18 to 30 of the 120B teacher’s 104 complete sets. We used the same 712.7 MB student on previously studied questions. The [four rows alone](#did-the-four-row-edit-hold-up-on-fresh-problems) kept 21 sets. In a [separate tool experiment](#did-protecting-the-requested-record-help-with-tools), the student kept just five of 188 teacher-solved searches.
+**[The student improved on parcel comparisons and lost track of which parcel we asked about.](#did-the-student-use-the-number-from-the-requested-record)** The combined edit raised the score from 711 to 832 of 1,152. When changing only the name required the opposite answer, it dropped from 19 to eight correct pairs out of 96. Inventory fell from 555 to 535 of 1,152.
 
 ## How the student reached 712.7 MB
+
+**[Swapping the 120B teacher’s internal state](#does-swapping-a-teacher-activation-teach-the-student-something-different) reversed both preferences on 55 of 87 stable pairs.** The resulting training signal closely tracked the teacher’s ordinary output scores. We are testing both in the same 712.7 MB student. [Strengthening a connection and editing four rows](#what-happened-when-we-restored-the-signal-strength) raised retention from 18 to 30 of the 120B teacher’s 104 complete sets. We used the same 712.7 MB student on previously studied questions. The [four rows alone](#did-the-four-row-edit-hold-up-on-fresh-problems) kept 21 sets. In a [separate tool experiment](#did-protecting-the-requested-record-help-with-tools), the student kept just five of 188 teacher-solved searches.
 
 **[The 1.82B file matched the 2.28B parent on 72 of 92 teacher-solved sets](#did-the-182b-file-have-the-right-decision-in-the-wrong-format) with a 20.8% smaller file.** After removing seven blocks we repaired stopping and the requested answer format. The smaller model gained one set and lost another on 32 previously studied problems. The [2.01B file](#did-teaching-the-shorter-model-when-to-stop-recover-complete-answers) needed only the stopping repair. The parent reached [72 sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18](#did-the-single-connection-work-on-fresh-problems), after broader training of [four layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help). [Inventory reasoning](#does-changing-only-the-irrelevant-number-change-the-answer) and [tool commands](#where-did-the-repaired-201b-file-fail-inside-a-command) remain major gaps. The [new inventory edits](#could-the-182b-student-learn-which-quantity-matters-without-losing-other-skills) all cost prior reasoning successes.
 
@@ -2795,6 +2797,26 @@ This is a 20.8% smaller deployment than the 2.28B parent. Average request time f
 | Twice the change | 321 | 297 | 115 | 52 | 2 | 19.04 |
 
 The fitted and double-strength files each lost 21 of the parent's complete sets and gained one. The first tokens were unchanged in both cases. The corrected model used 869.6 MB including the direct connection. Its 321 allowed first tokens included 127 of 128 when A meant yes and all 128 when B meant yes. When the prompt requested YES or NO, it opened with an allowed word only 66 times. On 56 of those 128 prompts it began with A or B. The [format test](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format) measures how many decisions can be recovered by raising the two word scores equally.
+
+### Did the student use the number from the requested record?
+
+The [712.7 MB student](reports/cognition.md#can-the-student-tell-when-a-change-should-matter) got better at comparing parcel weights. It got worse at switching between parcels. This distinction matters when a search returns two plausible records and the user names one of them.
+
+We varied two quantities, the requested name, a cutoff, the direction of the comparison and three answer formats. An inventory question required an extra subtraction. Each family used eight independent scenarios. The 1,152 questions per family are variations on those scenarios. A pair counts only if both answers were correct.
+
+| Check | Original | Four rows | Amplifier alone | Both |
+|---|---:|---:|---:|---:|
+| Parcel answers out of 1,152 | 711 | 816 | 718 | 832 |
+| Changing the parcel weight should reverse the answer, out of 192 | 43 | 67 | 47 | 75 |
+| Asking about the other parcel should reverse the answer, out of 96 | 19 | 3 | 18 | 8 |
+| Asking about the other parcel should leave the answer unchanged, out of 480 | 236 | 334 | 243 | 327 |
+| Inventory answers out of 1,152 | 555 | 494 | 567 | 535 |
+| Changing the stock should reverse the answer, out of 192 | 8 | 6 | 8 | 8 |
+| Asking about the other shelf should reverse the answer, out of 96 | 5 | 4 | 7 | 3 |
+
+The combined edit improved the total parcel score in all eight scenarios. On the parcel pairs that required switching answers when the name changed, it improved in zero scenarios, tied in four and declined in four. It gained seven such pairs and lost 18. In 84 of the 96 pairs the edited student gave the same valid answer for both names. Only one pair had a format or stopping error. None of the student variants passed all eight combinations of name and quantities in even one of the 48 central comparisons per family.
+
+The layer 13 signal moved in the expected direction on 175 of 192 changes to the requested parcel weight, both before and after the four-row edit. Only 101 of those changes had a larger effect than varying the other weight. On inventory, that count went from 35 to 39. Amplifying this signal also amplifies sensitivity to the other record. The results give us a specific failure to locate before trying a further size reduction.
 
 ### Does swapping a teacher activation teach the student something different?
 

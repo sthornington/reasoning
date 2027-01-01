@@ -76309,6 +76309,108 @@ Model and adapter parameters. File bytes include the command head and output vec
 | repeat | strong | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.4 | 18.81 |
 | repeat | rescaled | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.2 | 19.30 |
 
+New numerical controls. Matched reproduced every reply and signal on restoration. Flip requires two correct and different answers. Stable and Irrelevant require two correct and equal answers. Invalid takes precedence. Inconsistent counts valid pairs that changed when they should stay fixed or stayed fixed when they should change. Wrong includes all remaining errors. Eight middle requires both requested names and all four quantity combinations at the middle threshold. Units overlap.
+
+| File | Condition | Total | Correct | Invalid | Inconsistent | Wrong |
+|---|---|---:|---:|---:|---:|---:|
+| matched | parcel answer | 1152 | 711 | 22 | 0 | 419 |
+| matched | parcel target flip | 192 | 43 | 5 | 143 | 1 |
+| matched | parcel target stable | 384 | 222 | 15 | 26 | 121 |
+| matched | parcel irrelevant | 576 | 323 | 20 | 56 | 177 |
+| matched | parcel query flip | 96 | 19 | 3 | 64 | 10 |
+| matched | parcel query stable | 480 | 236 | 19 | 121 | 104 |
+| matched | parcel eight middle | 48 | 0 | 5 | 0 | 43 |
+| matched | inventory answer | 1152 | 555 | 24 | 0 | 573 |
+| matched | inventory target flip | 192 | 8 | 8 | 169 | 7 |
+| matched | inventory target stable | 384 | 168 | 13 | 21 | 182 |
+| matched | inventory irrelevant | 576 | 252 | 20 | 42 | 262 |
+| matched | inventory query flip | 96 | 5 | 6 | 81 | 4 |
+| matched | inventory query stable | 480 | 192 | 16 | 70 | 202 |
+| matched | inventory eight middle | 48 | 0 | 4 | 0 | 44 |
+| centered | parcel answer | 1152 | 816 | 42 | 0 | 294 |
+| centered | parcel target flip | 192 | 67 | 9 | 113 | 3 |
+| centered | parcel target stable | 384 | 257 | 30 | 33 | 64 |
+| centered | parcel irrelevant | 576 | 340 | 40 | 106 | 90 |
+| centered | parcel query flip | 96 | 3 | 8 | 82 | 3 |
+| centered | parcel query stable | 480 | 334 | 31 | 43 | 72 |
+| centered | parcel eight middle | 48 | 0 | 8 | 0 | 40 |
+| centered | inventory answer | 1152 | 494 | 109 | 0 | 549 |
+| centered | inventory target flip | 192 | 6 | 26 | 151 | 9 |
+| centered | inventory target stable | 384 | 142 | 51 | 31 | 160 |
+| centered | inventory irrelevant | 576 | 216 | 79 | 41 | 240 |
+| centered | inventory query flip | 96 | 4 | 12 | 74 | 6 |
+| centered | inventory query stable | 480 | 178 | 70 | 38 | 194 |
+| centered | inventory eight middle | 48 | 0 | 10 | 0 | 38 |
+| reflected | parcel answer | 1152 | 665 | 24 | 0 | 463 |
+| reflected | parcel target flip | 192 | 27 | 10 | 155 | 0 |
+| reflected | parcel target stable | 384 | 210 | 12 | 22 | 140 |
+| reflected | parcel irrelevant | 576 | 310 | 20 | 39 | 207 |
+| reflected | parcel query flip | 96 | 20 | 5 | 62 | 9 |
+| reflected | parcel query stable | 480 | 205 | 19 | 143 | 113 |
+| reflected | parcel eight middle | 48 | 0 | 9 | 0 | 39 |
+| reflected | inventory answer | 1152 | 568 | 8 | 0 | 576 |
+| reflected | inventory target flip | 192 | 8 | 2 | 177 | 5 |
+| reflected | inventory target stable | 384 | 178 | 6 | 14 | 186 |
+| reflected | inventory irrelevant | 576 | 265 | 7 | 34 | 270 |
+| reflected | inventory query flip | 96 | 4 | 2 | 84 | 6 |
+| reflected | inventory query stable | 480 | 208 | 5 | 55 | 212 |
+| reflected | inventory eight middle | 48 | 0 | 2 | 0 | 46 |
+| strong | parcel answer | 1152 | 718 | 4 | 0 | 430 |
+| strong | parcel target flip | 192 | 47 | 0 | 144 | 1 |
+| strong | parcel target stable | 384 | 222 | 4 | 34 | 124 |
+| strong | parcel irrelevant | 576 | 324 | 4 | 68 | 180 |
+| strong | parcel query flip | 96 | 18 | 0 | 68 | 10 |
+| strong | parcel query stable | 480 | 243 | 4 | 125 | 108 |
+| strong | parcel eight middle | 48 | 0 | 0 | 0 | 48 |
+| strong | inventory answer | 1152 | 567 | 0 | 0 | 585 |
+| strong | inventory target flip | 192 | 8 | 0 | 177 | 7 |
+| strong | inventory target stable | 384 | 175 | 0 | 24 | 185 |
+| strong | inventory irrelevant | 576 | 260 | 0 | 47 | 269 |
+| strong | inventory query flip | 96 | 7 | 0 | 81 | 8 |
+| strong | inventory query stable | 480 | 198 | 0 | 76 | 206 |
+| strong | inventory eight middle | 48 | 0 | 0 | 0 | 48 |
+| rescaled | parcel answer | 1152 | 832 | 8 | 0 | 312 |
+| rescaled | parcel target flip | 192 | 75 | 1 | 113 | 3 |
+| rescaled | parcel target stable | 384 | 260 | 7 | 44 | 73 |
+| rescaled | parcel irrelevant | 576 | 351 | 8 | 123 | 94 |
+| rescaled | parcel query flip | 96 | 8 | 1 | 84 | 3 |
+| rescaled | parcel query stable | 480 | 327 | 7 | 75 | 71 |
+| rescaled | parcel eight middle | 48 | 0 | 1 | 0 | 47 |
+| rescaled | inventory answer | 1152 | 535 | 31 | 0 | 586 |
+| rescaled | inventory target flip | 192 | 8 | 8 | 160 | 16 |
+| rescaled | inventory target stable | 384 | 154 | 17 | 42 | 171 |
+| rescaled | inventory irrelevant | 576 | 229 | 26 | 65 | 256 |
+| rescaled | inventory query flip | 96 | 3 | 5 | 80 | 8 |
+| rescaled | inventory query stable | 480 | 186 | 18 | 73 | 203 |
+| rescaled | inventory eight middle | 48 | 0 | 5 | 0 | 43 |
+
+Middle thresholds only. Right counts changes of the upstream signal in the expected direction when the requested quantity rises. Selective requires that change to exceed the mean absolute effect of changing the other quantity at the two requested amounts. Target and Other are medians. Changing the readout left upstream signals unchanged.
+
+| File | Family | Pairs | Right | Selective | Target | Other |
+|---|---|---:|---:|---:|---:|---:|
+| matched | inventory | 192 | 92 | 35 | -0.0040 | 0.0671 |
+| matched | parcel | 192 | 175 | 101 | 0.1775 | 0.1730 |
+| centered | inventory | 192 | 86 | 39 | -0.0062 | 0.0318 |
+| centered | parcel | 192 | 175 | 101 | 0.1536 | 0.1550 |
+| reflected | inventory | 192 | 94 | 36 | -0.0039 | 0.0976 |
+| reflected | parcel | 192 | 165 | 97 | 0.2114 | 0.2112 |
+| strong | inventory | 192 | 92 | 35 | -0.0040 | 0.0671 |
+| strong | parcel | 192 | 175 | 101 | 0.1775 | 0.1730 |
+| rescaled | inventory | 192 | 86 | 39 | -0.0062 | 0.0318 |
+| rescaled | parcel | 192 | 175 | 101 | 0.1536 | 0.1550 |
+
+The direct teacher comparison is pending.
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| cross | matched | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.4 | 17.96 |
+| cross | centered | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.9 | 17.97 |
+| cross | reflected | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.9 | 17.97 |
+| cross | strong | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.1 | 17.85 |
+| cross | rescaled | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.1 | 17.90 |
+
 **Can the teacher’s response to an internal swap guide four student rows?** [Protocol](ACTIVATIONS.md#can-the-teachers-response-to-an-internal-swap-guide-four-student-rows). Calibration only. Compare YES against NO on the first token of 384 prompts from 32 problems. The original and replay had 18 and 16 exact ties. There were 0 strict reversals and 12 transitions between a tie and a strict preference on replay.
 
 <a id="can-the-teachers-response-to-an-internal-swap-guide-four-student-rows"></a>
