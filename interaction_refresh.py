@@ -130,6 +130,8 @@ def recent(previous, changed):
         three.prefixes,
         three.short_reference,
         three.selector_axis,
+        three.logic_profile,
+        three.logic_signals,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

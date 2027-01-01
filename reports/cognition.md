@@ -75892,6 +75892,72 @@ Reopen each model's own responses on identical prompts after correct requests or
 | prompt | Search | ordinary | 45 | 17 | 16 | 4 | 6 | 1 | 2 |
 | prompt | Reading | ordinary | 48 | 31 | 30 | 7 | 7 | 5 | 5 |
 
+**How much reasoning survives the same 24-token budget?** [Protocol](ACTIVATIONS.md#how-much-reasoning-survives-the-same-24-token-budget). All direct rows have identical instructions and a 24-token generation limit. The separate 120B long run, when present, allows 768 tokens. The 1,152 prompts share 32 underlying problems. Four requires two opposing rules on two states of the evidence. Twelve requires all three answer conventions in one view. All requires the same four-answer set in every view.
+
+<a id="how-much-reasoning-survives-the-same-24-token-budget"></a>
+
+| Model | Valid | Correct | Reversals | Four | Twelve | Familiar | Words | Structure | All |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B direct | 1152 | 851 | 281 | 109 | 26 | 43 | 36 | 30 | 27 |
+| 2.98B | 1152 | 689 | 125 | 14 | 0 | 7 | 6 | 1 | 0 |
+| 1.54B throughout | 1108 | 640 | 83 | 24 | 2 | 19 | 3 | 2 | 0 |
+| 1.54B matched | 1108 | 640 | 83 | 24 | 2 | 19 | 3 | 2 | 0 |
+
+Matched successes against 120B direct. Both requires a correct reversal under both rules. Extra counts correct outcomes that the direct teacher missed. They do not cancel losses.
+
+| Model | Unit | Teacher | Kept | Missed | Extra |
+|---|---|---:|---:|---:|---:|
+| 2.98B | answer | 851 | 509 | 342 | 180 |
+| 2.98B | reversal | 281 | 89 | 192 | 36 |
+| 2.98B | both | 109 | 13 | 96 | 1 |
+| 1.54B throughout | answer | 851 | 497 | 354 | 143 |
+| 1.54B throughout | reversal | 281 | 60 | 221 | 23 |
+| 1.54B throughout | both | 109 | 15 | 94 | 9 |
+| 1.54B matched | answer | 851 | 497 | 354 | 143 |
+| 1.54B matched | reversal | 281 | 60 | 221 | 23 |
+| 1.54B matched | both | 109 | 15 | 94 | 9 |
+
+Complete four-answer sets by capability and presentation. Each row has eight underlying problems and 24 sets.
+
+| Model | Family | View | Teacher | Kept | Missed | Extra |
+|---|---|---|---:|---:|---:|---:|
+| 2.98B | parcel | familiar | 23 | 7 | 16 | 0 |
+| 2.98B | parcel | words | 24 | 6 | 18 | 0 |
+| 2.98B | parcel | structure | 24 | 0 | 24 | 0 |
+| 2.98B | inventory | familiar | 1 | 0 | 1 | 0 |
+| 2.98B | inventory | words | 0 | 0 | 0 | 0 |
+| 2.98B | inventory | structure | 0 | 0 | 0 | 1 |
+| 2.98B | order | familiar | 18 | 0 | 18 | 0 |
+| 2.98B | order | words | 12 | 0 | 12 | 0 |
+| 2.98B | order | structure | 6 | 0 | 6 | 0 |
+| 2.98B | route | familiar | 1 | 0 | 1 | 0 |
+| 2.98B | route | words | 0 | 0 | 0 | 0 |
+| 2.98B | route | structure | 0 | 0 | 0 | 0 |
+| 1.54B throughout | parcel | familiar | 23 | 8 | 15 | 0 |
+| 1.54B throughout | parcel | words | 24 | 0 | 24 | 0 |
+| 1.54B throughout | parcel | structure | 24 | 1 | 23 | 0 |
+| 1.54B throughout | inventory | familiar | 1 | 0 | 1 | 1 |
+| 1.54B throughout | inventory | words | 0 | 0 | 0 | 0 |
+| 1.54B throughout | inventory | structure | 0 | 0 | 0 | 0 |
+| 1.54B throughout | order | familiar | 18 | 5 | 13 | 3 |
+| 1.54B throughout | order | words | 12 | 1 | 11 | 2 |
+| 1.54B throughout | order | structure | 6 | 0 | 6 | 1 |
+| 1.54B throughout | route | familiar | 1 | 0 | 1 | 2 |
+| 1.54B throughout | route | words | 0 | 0 | 0 | 0 |
+| 1.54B throughout | route | structure | 0 | 0 | 0 | 0 |
+| 1.54B matched | parcel | familiar | 23 | 8 | 15 | 0 |
+| 1.54B matched | parcel | words | 24 | 0 | 24 | 0 |
+| 1.54B matched | parcel | structure | 24 | 1 | 23 | 0 |
+| 1.54B matched | inventory | familiar | 1 | 0 | 1 | 1 |
+| 1.54B matched | inventory | words | 0 | 0 | 0 | 0 |
+| 1.54B matched | inventory | structure | 0 | 0 | 0 | 0 |
+| 1.54B matched | order | familiar | 18 | 5 | 13 | 3 |
+| 1.54B matched | order | words | 12 | 1 | 11 | 2 |
+| 1.54B matched | order | structure | 6 | 0 | 6 | 1 |
+| 1.54B matched | route | familiar | 1 | 0 | 1 | 2 |
+| 1.54B matched | route | words | 0 | 0 | 0 | 0 |
+| 1.54B matched | route | structure | 0 | 0 | 0 | 0 |
+
 **Can one direction suppress reply tokens while preserving input scores?** [Protocol](ACTIVATIONS.md#can-one-direction-suppress-reply-tokens-while-preserving-input-scores). The same direction is subtracted from Ordinary and Contrast with separate scales. Opposite adds it to Ordinary at the same scale. One row changes in the 712.7 MB file.
 
 <a id="can-one-direction-suppress-reply-tokens-while-preserving-input-scores"></a>
@@ -75903,6 +75969,78 @@ Development only. Max is the largest absolute score change on the 648 protected 
 | single | ordinary | 15.850 | 3.05e-07 | 0.0415 | 0 | 210 | 66 | 0 | 0 | 1.000 |
 | centered | contrast | 23.391 | 8.72e-07 | 0.0613 | 0 | 213 | 69 | 0 | 0 | 1.000 |
 | opposite | ordinary | 15.850 | 3.47e-07 | 0.0415 | 0 | 210 | 66 | 204 | 198 | -17.443 |
+
+**Does the model follow the instruction while ignoring the changed premise?** [Protocol](ACTIVATIONS.md#does-the-model-follow-the-instruction-while-ignoring-the-changed-premise). Decode meaning under each answer convention before classifying each group of four. Right and Inverse change with both the premise and the instruction. Constant never changes. Premise and Rule change only with the named factor, in either direction. Mixed splits three answers to one. Invalid takes priority if any reply is incomplete or cannot be parsed. These are output patterns, not claims about internal mechanisms.
+
+<a id="does-the-model-follow-the-instruction-while-ignoring-the-changed-premise"></a>
+
+| Model | View | Sets | Right | Inverse | Constant | Premise | Rule | Mixed | Invalid |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B direct | all | 288 | 109 | 0 | 46 | 1 | 65 | 67 | 0 |
+| 120B direct | familiar | 96 | 43 | 0 | 14 | 1 | 9 | 29 | 0 |
+| 120B direct | words | 96 | 36 | 0 | 7 | 0 | 34 | 19 | 0 |
+| 120B direct | structure | 96 | 30 | 0 | 25 | 0 | 22 | 19 | 0 |
+| 2.98B | all | 288 | 14 | 0 | 142 | 1 | 24 | 107 | 0 |
+| 2.98B | familiar | 96 | 7 | 0 | 44 | 0 | 8 | 37 | 0 |
+| 2.98B | words | 96 | 6 | 0 | 52 | 0 | 9 | 29 | 0 |
+| 2.98B | structure | 96 | 1 | 0 | 46 | 1 | 7 | 41 | 0 |
+| 1.54B throughout | all | 288 | 24 | 0 | 43 | 0 | 156 | 30 | 35 |
+| 1.54B throughout | familiar | 96 | 19 | 0 | 4 | 0 | 41 | 16 | 16 |
+| 1.54B throughout | words | 96 | 3 | 0 | 36 | 0 | 48 | 3 | 6 |
+| 1.54B throughout | structure | 96 | 2 | 0 | 3 | 0 | 67 | 11 | 13 |
+| 1.54B matched | all | 288 | 24 | 0 | 43 | 0 | 156 | 30 | 35 |
+| 1.54B matched | familiar | 96 | 19 | 0 | 4 | 0 | 41 | 16 | 16 |
+| 1.54B matched | words | 96 | 3 | 0 | 36 | 0 | 48 | 3 | 6 |
+| 1.54B matched | structure | 96 | 2 | 0 | 3 | 0 | 67 | 11 | 13 |
+
+The same comparison restricted to complete sets solved by the 120B direct teacher. Each underlying problem contributes up to nine sets.
+
+| Model | View | Sets | Right | Inverse | Constant | Premise | Rule | Mixed | Invalid |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.98B | all | 109 | 13 | 0 | 40 | 1 | 3 | 52 | 0 |
+| 2.98B | familiar | 43 | 7 | 0 | 18 | 0 | 0 | 18 | 0 |
+| 2.98B | words | 36 | 6 | 0 | 15 | 0 | 1 | 14 | 0 |
+| 2.98B | structure | 30 | 0 | 0 | 7 | 1 | 2 | 20 | 0 |
+| 1.54B throughout | all | 109 | 15 | 0 | 4 | 0 | 66 | 16 | 8 |
+| 1.54B throughout | familiar | 43 | 13 | 0 | 0 | 0 | 14 | 9 | 7 |
+| 1.54B throughout | words | 36 | 1 | 0 | 4 | 0 | 29 | 2 | 0 |
+| 1.54B throughout | structure | 30 | 1 | 0 | 0 | 0 | 23 | 5 | 1 |
+| 1.54B matched | all | 109 | 15 | 0 | 4 | 0 | 66 | 16 | 8 |
+| 1.54B matched | familiar | 43 | 13 | 0 | 0 | 0 | 14 | 9 | 7 |
+| 1.54B matched | words | 36 | 1 | 0 | 4 | 0 | 29 | 2 | 0 |
+| 1.54B matched | structure | 30 | 1 | 0 | 0 | 0 | 23 | 5 | 1 |
+
+| Model | Family | Sets | Right | Inverse | Constant | Premise | Rule | Mixed | Invalid |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.98B | parcel | 71 | 13 | 0 | 9 | 1 | 2 | 46 | 0 |
+| 2.98B | inventory | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 2.98B | order | 36 | 0 | 0 | 30 | 0 | 1 | 5 | 0 |
+| 2.98B | route | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 1.54B throughout | parcel | 71 | 9 | 0 | 0 | 0 | 47 | 8 | 7 |
+| 1.54B throughout | inventory | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 1.54B throughout | order | 36 | 6 | 0 | 4 | 0 | 18 | 8 | 0 |
+| 1.54B throughout | route | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| 1.54B matched | parcel | 71 | 9 | 0 | 0 | 0 | 47 | 8 | 7 |
+| 1.54B matched | inventory | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 1.54B matched | order | 36 | 6 | 0 | 4 | 0 | 18 | 8 | 0 |
+| 1.54B matched | route | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+
+**Does the connection carry the change in evidence?** [Protocol](ACTIVATIONS.md#does-the-model-follow-the-instruction-while-ignoring-the-changed-premise). The instrument reproduced all 1,152 Matched replies. Record the first layer 13 signal before it enters the last block output. Reverse its orientation for the inverted letter code. Sign requires all four signals to point toward the correct answer. Ordered requires both premise changes to move in the correct direction, even when they never cross zero.
+
+<a id="does-the-connection-carry-the-change-in-evidence"></a>
+
+Rule larger counts sets where the absolute instruction effect exceeds the absolute interaction between instruction and premise. The last columns are medians of the absolute instruction effect and the signed interaction. Family rows include only direct teacher successes. These are measurements of the signal, without any intervention.
+
+| Selection | Sets | Sign | Ordered | Rule larger | Rule size | Interaction |
+|---|---:|---:|---:|---:|---:|---:|
+| All | 288 | 39 | 180 | 229 | 0.2015 | 0.0394 |
+| Teacher | 109 | 24 | 96 | 75 | 0.2383 | 0.1171 |
+| Teacher and student | 15 | 15 | 15 | 0 | 0.0653 | 0.2236 |
+| Teacher and rule only | 66 | 0 | 55 | 66 | 0.4834 | 0.1112 |
+| parcel | 71 | 16 | 63 | 53 | 0.3549 | 0.1222 |
+| inventory | 1 | 0 | 0 | 1 | 0.4865 | 0.0437 |
+| order | 36 | 8 | 32 | 20 | 0.1103 | 0.1105 |
+| route | 1 | 0 | 1 | 1 | 0.0118 | 0.0076 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
