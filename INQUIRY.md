@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The student improved on parcel comparisons and lost track of which parcel we asked about.](#did-the-student-use-the-number-from-the-requested-record)** The combined edit raised the score from 711 to 832 of 1,152. When changing only the name required the opposite answer, the [120B teacher solved 88 pairs](#what-the-teacher-kept-straight). The original student kept 19 of them and the edited student kept seven. Inventory fell from 555 to 535 of 1,152.
+**[Teacher training raised the student from 11 to 57 complete sets on new questions.](#did-the-teacher-transfer-survive-new-wording-and-names)** The gains concentrated in parcel comparisons and ordering. Ordinary output scores reached 56. A [separate activation study](#does-the-model-know-which-name-we-asked-about) found that the student could identify the requested position even when it failed to use the right value.
 
 ## How the student reached 712.7 MB
+
+**[The student improved on parcel comparisons and lost track of which parcel we asked about.](#did-the-student-use-the-number-from-the-requested-record)** The combined edit raised the score from 711 to 832 of 1,152. When changing only the name required the opposite answer, the [120B teacher solved 88 pairs](#what-the-teacher-kept-straight). The original student kept 19 of them and the edited student kept seven. Inventory fell from 555 to 535 of 1,152.
 
 **[Swapping the 120B teacher’s internal state](#does-swapping-a-teacher-activation-teach-the-student-something-different) reversed both preferences on 55 of 87 stable pairs.** The resulting training signal closely tracked the teacher’s ordinary output scores. We are testing both in the same 712.7 MB student. [Strengthening a connection and editing four rows](#what-happened-when-we-restored-the-signal-strength) raised retention from 18 to 30 of the 120B teacher’s 104 complete sets. We used the same 712.7 MB student on previously studied questions. The [four rows alone](#did-the-four-row-edit-hold-up-on-fresh-problems) kept 21 sets. In a [separate tool experiment](#did-protecting-the-requested-record-help-with-tools), the student kept just five of 188 teacher-solved searches.
 
@@ -2797,6 +2799,29 @@ This is a 20.8% smaller deployment than the 2.28B parent. Average request time f
 | Twice the change | 321 | 297 | 115 | 52 | 2 | 19.04 |
 
 The fitted and double-strength files each lost 21 of the parent's complete sets and gained one. The first tokens were unchanged in both cases. The corrected model used 869.6 MB including the direct connection. Its 321 allowed first tokens included 127 of 128 when A meant yes and all 128 when B meant yes. When the prompt requested YES or NO, it opened with an allowed word only 66 times. On 56 of those 128 prompts it began with A or B. The [format test](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format) measures how many decisions can be recovered by raising the two word scores equally.
+
+### Did the teacher transfer survive new wording and names?
+
+**Training four existing rows on the teacher’s responses raised the student from 11 to 57 complete sets on a separate draw.** The [block 65 swap](#does-swapping-a-teacher-activation-teach-the-student-something-different) and ordinary output scores gave almost identical gains. Reversing the training signal for half the problems removed the gain.
+
+All six 1.54B students used 712,737,884 bytes. Each answered 1,152 questions with a limit of 24 generated tokens. A set requires four correct answers when the evidence and instruction change independently. There are 288 such sets drawn from 32 underlying problems. The [full measurements](reports/cognition.md#can-the-teachers-response-to-an-internal-swap-guide-four-student-rows) include latency, memory and performance on different presentations. Restoring the original student reproduced every reply and recorded signal.
+
+| Student | Correct replies | Complete sets | Parcel | Ordering | Route | Inventory |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 581 | 11 | 3 | 6 | 0 | 2 |
+| Earlier self-distillation with amplification | 624 | 24 | 10 | 12 | 0 | 2 |
+| Teacher output scores | 647 | 56 | 32 | 20 | 2 | 2 |
+| Teacher block 65 swaps | 651 | 57 | 33 | 21 | 2 | 1 |
+| Half the swap targets reversed | 540 | 10 | 0 | 10 | 0 | 0 |
+| Swaps without protecting command inputs | 626 | 52 | 26 | 23 | 0 | 3 |
+
+Across all questions the swap fit gained 49 complete sets and lost three relative to the original. Of the 32 problems, 15 improved, 16 tied and one declined. Relative to output training alone it gained two sets and lost one. Only two combinations of problem and answer code survived all three presentations for either teacher fit. The clearest gains are in parcel comparison and ordering. Route finding and inventory remain weak.
+
+### Does the model know which name we asked about?
+
+The [calibration study](ACTIVATIONS.md#can-the-four-channels-select-between-two-record-values) found a useful separation in the original model. A linear readout of layer 13 identified whether the question mentioned the first or second parcel on all 1,152 predictions. Each fit excluded two of the eight scenarios. On the 192 prompts where the amounts disagreed at the central cutoff, a separate readout recovered the sign of the requested internal value on just 102. Recognizing a position and using the value at that position are separate tests.
+
+We reorganized four existing channels to give each parcel a separate path to each answer sign. We estimated each value from the student’s responses when both parcel weights moved together. Giving the difference between the two paths four times the weight raised agreement with the internal target from 107 to 132 of 192 disagreements, and reversing the stronger paths reduced it to 63. The stronger fit also reduced overall agreement from 850 to 738 of 1,152. These estimates helped choose the settings. They measure [internal signals](reports/cognition.md#can-the-four-channels-select-between-two-record-values), and the files still need to pass independent generation and tool tests.
 
 ### Did the student use the number from the requested record?
 

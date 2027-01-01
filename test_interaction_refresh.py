@@ -57,6 +57,7 @@ class RefreshTests(TestCase):
             threshold=SimpleNamespace(milestones=list, report=list),
             donor=SimpleNamespace(milestones=list, report=list),
             roles=SimpleNamespace(milestones=list, report=list),
+            selector=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

@@ -249,6 +249,10 @@ elif [[ "${1:-}" == "--premise-donor-fit" ]]; then
     script=dense_three_donor_fit.py
     ram=5g
     shift
+elif [[ "${1:-}" == "--record-selector-fit" ]]; then
+    script=dense_three_mux_fit.py
+    ram=5g
+    shift
 elif [[ "${1:-}" == "--record-role-inputs" ]]; then
     script=dense_three_roles_data.py
     shift

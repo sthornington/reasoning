@@ -33,6 +33,7 @@ import dense_three_key_lock_report as key_lock
 import dense_three_key_report as key_transfer
 import dense_three_logic_profile as logic_profile
 import dense_three_logic_report as logic_signals
+import dense_three_mux_report as selector
 import dense_three_nuisance_report as nuisance
 import dense_three_offset_report as offsets
 import dense_three_opening as opening
@@ -110,6 +111,7 @@ def milestones():
     yield from threshold.milestones()
     yield from donor.milestones()
     yield from roles.milestones()
+    yield from selector.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -401,4 +403,5 @@ def report():
         *threshold.report(),
         *donor.report(),
         *roles.report(),
+        *selector.report(),
     ]

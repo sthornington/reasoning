@@ -76563,6 +76563,56 @@ Calibration only. Agreement counts how often the mean up value has the sign of i
 | reversed | 910 | 0.670159 | 430.712425 | 0.000214 | 0.001504 | 0.004077 | 0.392789 |
 | free | 897 | 0.688278 | 124.579467 | 0.000313 | 3.233751 | 7.274008 | 0.380352 |
 
+Independent draw with longer identifiers and new wording. All students answered 1,152 questions one at a time with the same 24-token limit. Restoring the original reproduced all its replies and signals. Four counts complete sets and All requires success on all three presentations with the same code.
+
+| File | Valid | Correct | Reversals | Four | Familiar | Words | Structure | All |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| matched | 1057 | 581 | 50 | 11 | 7 | 2 | 2 | 0 |
+| self | 1090 | 624 | 85 | 24 | 8 | 15 | 1 | 0 |
+| output | 1042 | 647 | 135 | 56 | 36 | 11 | 9 | 2 |
+| donor | 1043 | 651 | 140 | 57 | 37 | 11 | 9 | 2 |
+| reversed | 1065 | 540 | 41 | 10 | 4 | 3 | 3 | 0 |
+| free | 995 | 626 | 146 | 52 | 35 | 8 | 9 | 1 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| fresh | matched | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.0 | 19.83 |
+| fresh | self | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.9 | 19.92 |
+| fresh | output | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.0 | 20.50 |
+| fresh | donor | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.1 | 20.51 |
+| fresh | reversed | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.0 | 19.99 |
+| fresh | free | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.3 | 21.05 |
+
+**Can the four channels select between two record values?** [Protocol](ACTIVATIONS.md#can-the-four-channels-select-between-two-record-values). Calibration uses comparisons of parcel weights from eight separate scenarios. In each fold two scenarios were held out. These are predictions from measured activations. The deployment tests below require independent generation.
+
+<a id="can-the-four-channels-select-between-two-record-values"></a>
+
+Linear probes recovered the requested position on 1152 of 1,152 prompts and the combined rule and answer code on 1143. On 192 disagreements at the central cutoff, the direction of the difference between the two internal record values was recovered on 140 prompts and the sign of the requested value on 102. The training targets come from the student’s own activation on matching amounts. The calibration groups and instructions tell us which record to use.
+
+Agreement with the internal training target. Disagree covers the 192 prompts where changing the requested name should change the answer. Remaining covers the other 960 prompts. Direct fits one requested value, Pool averages the two values, Route learns each separately, and Swap interchanges the two. Wide and Other multiply the difference in Route and Swap by four.
+
+| File | Overall | Disagree | Remaining |
+|---|---:|---:|---:|
+| direct | 840 | 96 | 744 |
+| pool | 848 | 95 | 753 |
+| route | 850 | 107 | 743 |
+| swap | 806 | 82 | 724 |
+| wide | 738 | 132 | 606 |
+| other | 699 | 63 | 636 |
+
+Each stored file has the same four gates. Gate and Up give the largest relative rounding errors of the changes written to each type of row. The update was projected away from 1128 training command directions. RMS and Max measure residual changes on those inputs after reloading the file.
+
+| File | Gate | Up | Gate RMS | Gate max | Up RMS | Up max |
+|---|---:|---:|---:|---:|---:|---:|
+| direct | 0.000213 | 0.000468 | 0.002037 | 0.005834 | 0.000505 | 0.001658 |
+| pool | 0.000213 | 0.000496 | 0.002037 | 0.005834 | 0.000504 | 0.001365 |
+| route | 0.000213 | 0.000428 | 0.002037 | 0.005834 | 0.000969 | 0.002148 |
+| swap | 0.000213 | 0.000433 | 0.002037 | 0.005834 | 0.000541 | 0.001851 |
+| wide | 0.000213 | 0.000268 | 0.002037 | 0.005834 | 0.000704 | 0.002519 |
+| other | 0.000213 | 0.000267 | 0.002037 | 0.005834 | 0.000699 | 0.001985 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

@@ -8167,3 +8167,23 @@ This test borrows seven other prompts and the identities of the requested and co
 Create 2,304 additional prompts with a new random seed and a different set of letters in the record names. Check that none of their token sequences occur in the numerical evaluation, the earlier training or reasoning panels or the teacher transfer test. Verify that changing the name or a quantity changes exactly one input token. Changing the stored answer key must leave the input tokens unchanged.
 
 Capture the original compact student’s normalized layer 13 inputs and four up, gate and activated values at the last prompt position. Record each family separately and verify repeated inputs byte for byte. These groups can support a weight fit using the student’s own responses to changes in the records. They cannot serve as the independent test of a resulting edit.
+
+### Can the four channels select between two record values?
+
+We found that answering about a different parcel was harder than responding to a different parcel weight. The following development test separates recognizing the requested name, estimating two record values and using the right estimate in the final decision. It uses only the separate parcel calibration set. On 48 central comparisons the original mean of four up projections rose on all 48 when both parcel weights increased together. On the corresponding inventory calibration it rose on 15 of 48. Inventory stays out of this fit.
+
+For each scenario and cutoff average the original four up projections over the 12 prompts with both parcels at their lower values and separately over the 12 with both at their higher values. Subtract the scenario mean of the six estimates to reduce a persistent preference. Assign each of the two records its corresponding estimate. In a mixed case one assignment comes from each agreement group. Use the structure of the calibration questions, including the requested name, the direction of the comparison and the answer convention. No correct answer or teacher reply enters this fit.
+
+At the final prompt position, use normalized layer 13 inputs to predict which of the two records is requested and which output sign corresponds to the high side of the cutoff. The same input feeds four existing gate rows. Each gate represents one combination of position and sign. Add one for a position match and subtract one for a mismatch. Do the same for the sign. Subtract one from the sum and multiply by 1.5. The four targets therefore contain one positive gate, two weakly negative gates and one strongly negative gate.
+
+Fit four up rows in six ways while keeping those gate targets fixed.
+
+- Direct repeats the requested estimate in all four channels.
+- Pool repeats the mean of both estimates.
+- Route assigns each gate its own record’s estimate.
+- Swap assigns each gate the competing estimate.
+- Wide and Other multiply each deviation from Pool by four for Route and Swap respectively.
+
+Fit additive changes to the measured gate and up values. Orthogonally project the design matrix away from 1,128 training command states. Use a ridge penalty of 0.01 times the mean squared length of the projected inputs. Check the sign of the calculated signal after the SiLU gates on two held-out scenarios at a time, using four folds. These measurements informed the choice of scale and penalty. They assess agreement with the student's own estimates. They cannot establish accuracy on the task.
+
+Write the full calibration fit into the original half-precision rows. Reopen each adapter and verify all bytes outside those eight rows, the gate match between files and the residual change at the protected command inputs. Keep the base model and the original delivery vector fixed. Test independent replies on the previous numerical controls, earlier reasoning transfer and tool sessions. Verify restoration for every evaluation. Inspect disagreements, stable controls, full sets, losses within the teacher's successes, and any effects on other tasks.
