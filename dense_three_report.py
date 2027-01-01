@@ -61,6 +61,7 @@ import dense_three_gqa_report as groups
 import dense_three_group_report as group_screen
 import dense_three_handoff_report as mode_swap
 import dense_three_identifier_report as identifier
+import dense_three_inequality_report as inequality_transfer
 import dense_three_inventory_report as inventory
 import dense_three_key_lock_report as key_lock
 import dense_three_key_report as key_transfer
@@ -277,6 +278,7 @@ def milestones():
     yield from numeric.milestones()
     yield from numeric_pairs.milestones()
     yield from local_rule.milestones()
+    yield from inequality_transfer.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -652,4 +654,5 @@ def report():
         *numeric.report(),
         *numeric_pairs.report(),
         *local_rule.report(),
+        *inequality_transfer.report(),
     ]

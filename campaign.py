@@ -1013,6 +1013,7 @@ def sequence_jobs():
                             import dense_three_gqa_trial as group_trial
                             import dense_three_group_repair as group_repair
                             import dense_three_identifier_wind as identifier
+                            import dense_three_inequality_trial as rule_transfer
                             import dense_three_inventory as shelf_trial
                             import dense_three_key_fit as key_fit
                             import dense_three_key_lock as key_lock
@@ -2536,16 +2537,20 @@ def sequence_jobs():
                                             yield inequality.fit.job(new_states.CUTS[0])
                                             rule_checks = list(inequality.jobs(new_states.CUTS[0]))
                                             yield from rule_checks[:3]
+                                            yield from rule_transfer.data.jobs()
+                                            transfer_replies = list(rule_transfer.jobs(new_states.CUTS[0]))
+                                            yield from transfer_replies[:3]
                                             yield from repeat_tests[7:14]
                                             yield from span_checks[5:10]
                                             yield from rule_checks[3:7]
+                                            yield from transfer_replies[3:]
                                             yield from subject_tests[9:18]
-                                            yield subject_generate.reference()
-                                            field_jobs = list(subject_generate.jobs(new_states.CUTS[0]))
-                                            yield from field_jobs[:14]
                                             yield from decision_jobs[7:14]
                                             yield from span_checks[10:20]
                                             yield from rule_checks[7:14]
+                                            yield subject_generate.reference()
+                                            field_jobs = list(subject_generate.jobs(new_states.CUTS[0]))
+                                            yield from field_jobs[:14]
                                             yield from span_layout.jobs(new_states.CUTS[0])
                                             yield from repeat_month.jobs(new_states.CUTS[0])
                                             yield from subject_month.jobs(new_states.CUTS[0])
@@ -2617,6 +2622,7 @@ def sequence_jobs():
                                             yield inequality.fit.fit.job(new_states.CUTS[1])
                                             yield inequality.fit.job(new_states.CUTS[1])
                                             yield from inequality.jobs(new_states.CUTS[1])
+                                            yield from rule_transfer.jobs(new_states.CUTS[1])
                                             yield from span_layout.jobs(new_states.CUTS[1])
                                             yield from subject_generate.jobs(new_states.CUTS[1])
                                             yield from repeat_month.jobs(new_states.CUTS[1])
