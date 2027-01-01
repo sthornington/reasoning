@@ -952,6 +952,10 @@ def sequence_jobs():
                             import dense_three_nuisance_trace as shelf_trace
                             import dense_three_nuisance_trial as distractor_trial
                             import dense_three_opening as three_opening
+                            import dense_three_prefix_fit as selector_prefix_fit
+                            import dense_three_prefix_lock as selector_prefix_lock
+                            import dense_three_prefix_trace as prefix_trace
+                            import dense_three_prefix_trial as selector_prefix
                             import dense_three_presence_fit as presence_fit
                             import dense_three_presence_probe as presence_probe
                             import dense_three_presence_trace as presence_trace
@@ -2090,8 +2094,13 @@ def sequence_jobs():
                                             yield from key_trial.jobs(key_trial.TOOLS)
                                             yield from key_lock.jobs()
                                             yield topic_teacher.job()
+                                            yield prefix_trace.job()
+                                            yield selector_prefix_fit.job()
+                                            yield from selector_prefix.jobs(selector_prefix.TOOLS)
+                                            yield from selector_prefix_lock.jobs()
                                             yield from key_trial.jobs(key_trial.DIRECT)
                                             yield from general_tests[2:]
+                                            yield from selector_prefix.jobs(selector_prefix.DIRECT)
                                             yield from drift_trial.jobs()
                                             yield from topic_trial.jobs(topic_trial.DIRECT)
                                             yield from topic_trial.jobs("sessions")

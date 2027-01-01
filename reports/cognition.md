@@ -75684,11 +75684,22 @@ Held-out wind-speed requests. Reinstalling Matched reproduced all 480 replies.
 
 | File | Domain | WEB | Opening | Three | Reply | Ten |
 |---|---|---:|---:|---:|---:|---:|
+| 120B | Wind | — | — | — | 179 | 0 |
 | joint | Wind | 93 | 331 | 23 | 157 | 0 |
 | matched | Wind | 254 | 140 | 0 | 0 | 0 |
 | paired | Wind | 309 | 181 | 0 | 48 | 0 |
 | mean | Wind | 346 | 145 | 0 | 0 | 0 |
 | displaced | Wind | 150 | 104 | 0 | 0 | 0 |
+
+Among teacher successes, gains and losses are relative to matched. Better and Worse count subjects with a net gain or loss over 40 related prompts each.
+
+| File | Domain | Kept | Missed | Gained | Lost | Better | Worse |
+|---|---|---:|---:|---:|---:|---:|---:|
+| joint | Wind | 45 | 134 | 45 | 0 | 11 | 0 |
+| matched | Wind | 0 | 179 | 0 | 0 | 0 | 0 |
+| paired | Wind | 22 | 157 | 22 | 0 | 7 | 0 |
+| mean | Wind | 0 | 179 | 0 | 0 | 0 | 0 |
+| displaced | Wind | 0 | 179 | 0 | 0 | 0 | 0 |
 
 Wind deployment measurements in MiB and milliseconds per request, including repeat checks. Device includes the KV cache.
 
@@ -75803,6 +75814,59 @@ Natural responses match each original session. Fixed uses the initial winning po
 | matched | Reading | Natural | 0 | 21 | 8 | 14 | 21 | 7 | 0 | 0 |
 | matched | Reading | Fixed | 0 | 21 | 8 | 14 | 21 | 7 | 0 | 0 |
 | matched | Reading | Next | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 7 |
+
+**Did the airport name format affect teacher retention?** The 480 histories share 12 subjects. The original exact score is unchanged. In a separate analysis after inspecting errors, strip the trailing word “airport” only from a finished FACT command with one name and that exact suffix. Apply this to every model before comparing with the target. An incorrect name still fails. This measures sensitivity to command syntax. The tool was never invoked on the alternate spelling.
+
+<a id="did-the-airport-name-format-affect-teacher-retention"></a>
+
+Shared counts the same successes as the teacher. Extra counts additional correct commands under the alternate rule. Missed and Student only use that same rule.
+
+| Model | Exact | Shared exact | Extra | Alternate | Shared alternate | Missed | Student only |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 179 | 179 | 144 | 323 | 323 | 0 | 0 |
+| joint | 157 | 45 | 0 | 157 | 102 | 221 | 55 |
+| matched | 0 | 0 | 0 | 0 | 0 | 323 | 0 |
+| paired | 48 | 22 | 0 | 48 | 22 | 301 | 26 |
+| mean | 0 | 0 | 0 | 0 | 0 | 323 | 0 |
+| displaced | 0 | 0 | 0 | 0 | 0 | 323 | 0 |
+
+Complete replies by type. Shared uses the alternate rule for both models.
+
+| Model | Task | Cases | Exact | Alternate | Shared |
+|---|---|---:|---:|---:|---:|
+| 120B | Catalog | 144 | 0 | 144 | 144 |
+| 120B | Month | 144 | 50 | 50 | 50 |
+| 120B | Verdict | 192 | 129 | 129 | 129 |
+| joint | Catalog | 144 | 57 | 57 | 57 |
+| joint | Month | 144 | 23 | 23 | 0 |
+| joint | Verdict | 192 | 77 | 77 | 45 |
+| matched | Catalog | 144 | 0 | 0 | 0 |
+| matched | Month | 144 | 0 | 0 | 0 |
+| matched | Verdict | 192 | 0 | 0 | 0 |
+| paired | Catalog | 144 | 0 | 0 | 0 |
+| paired | Month | 144 | 29 | 29 | 5 |
+| paired | Verdict | 192 | 19 | 19 | 17 |
+| mean | Catalog | 144 | 0 | 0 | 0 |
+| mean | Month | 144 | 0 | 0 | 0 |
+| mean | Verdict | 192 | 0 | 0 | 0 |
+| displaced | Catalog | 144 | 0 | 0 | 0 |
+| displaced | Month | 144 | 0 | 0 | 0 |
+| displaced | Verdict | 192 | 0 | 0 | 0 |
+
+**Can a weight edit keep generated tokens from displacing evidence?** [Protocol](ACTIVATIONS.md#can-a-weight-edit-keep-generated-tokens-from-displacing-evidence). Answer protects reply prefixes during the Ordinary transfer. Paired does the same for Contrast. Prompt protects an equal number of prompt positions during Ordinary. Each changes the same 2,816 weights in the 712.7 MB file. The decoder stays unchanged.
+
+<a id="can-a-weight-edit-keep-generated-tokens-from-displacing-evidence"></a>
+
+Development only. Initial counts correct choices on 216 prompts. Three counts groups of three with every request correct. Overtaken means one of four supplied answer tokens outranks the prompt winner. Displaced counts overtaken cases that started right. Drift is the root mean squared change from Matched at the four reply positions.
+
+| Key | Initial | Three of 72 | Overtaken | Displaced | Drift |
+|---|---:|---:|---:|---:|---:|
+| matched | 163 | 33 | 0 | 0 | 0.0000 |
+| ordinary | 210 | 66 | 62 | 57 | 5.8502 |
+| answer | 209 | 65 | 1 | 1 | 0.1341 |
+| prompt | 210 | 66 | 68 | 63 | 5.8926 |
+| contrast | 213 | 69 | 182 | 179 | 11.4746 |
+| paired | 213 | 69 | 0 | 0 | 0.3055 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

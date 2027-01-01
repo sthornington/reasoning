@@ -234,6 +234,10 @@ elif [[ "${1:-}" == "--key-transfer" ]]; then
     script=dense_three_key_fit.py
     ram=6g
     shift
+elif [[ "${1:-}" == "--prefix-fit" ]]; then
+    script=dense_three_prefix_fit.py
+    ram=5g
+    shift
 elif [[ "${1:-}" == "--topic-fit" ]]; then
     script=dense_three_topic_fit.py
     ram=7g

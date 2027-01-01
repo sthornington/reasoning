@@ -30,6 +30,7 @@ import dense_three_key_lock_report as key_lock
 import dense_three_key_report as key_transfer
 import dense_three_nuisance_report as nuisance
 import dense_three_opening as opening
+import dense_three_prefix_report as prefixes
 import dense_three_presence_report as presence
 import dense_three_refold_report as refold
 import dense_three_repetition_report as repetition
@@ -41,6 +42,7 @@ import dense_three_topic_report as topic
 import dense_three_transfer_report as transfer
 import dense_three_translate_report as translate
 import dense_three_trial as t
+import dense_three_wind_alias_report as wind_alias
 from dense_channel_report import table
 from followups import row
 
@@ -90,6 +92,8 @@ def milestones():
     yield from identifier.milestones()
     yield from key_transfer.milestones()
     yield from key_lock.milestones()
+    yield from wind_alias.milestones()
+    yield from prefixes.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -371,4 +375,6 @@ def report():
         *identifier.report(),
         *key_transfer.report(),
         *key_lock.report(),
+        *wind_alias.report(),
+        *prefixes.report(),
     ]
