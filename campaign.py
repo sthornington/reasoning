@@ -1004,6 +1004,7 @@ def sequence_jobs():
                             import dense_three_tail_export as tail_export
                             import dense_three_tail_states as tail_states
                             import dense_three_tail_trial as tail_trial
+                            import dense_three_terminal_access as terminal_access
                             import dense_three_topic as topic_cases
                             import dense_three_topic_fit as topic_fit
                             import dense_three_topic_teacher as topic_teacher
@@ -2191,6 +2192,7 @@ def sequence_jobs():
                                             yield phase_trial.fit.job()
                                             yield factorial_trial.data.job()
                                             yield from request_trial.jobs(request_trial.TOOLS)
+                                            yield from terminal_access.jobs()
                                             yield from preference_trial.jobs(preference_trial.NEW)
                                             yield preference_trial.fresh.reference_job()
                                             yield from selection_trial.jobs(selection_trial.NEW)
